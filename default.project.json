@@ -1,0 +1,9 @@
+{
+  "name":"You Asked For This!",
+  "tree":{
+    "$className":"DataModel",
+    "ReplicatedStorage":{"Contracts":{"$path":"src/shared"}},
+    "ServerScriptService":{"StudioGame":{"$path":"src/server"}},
+    "StarterPlayer":{"StarterPlayerScripts":{"StudioGame":{"$path":"src/client"}}}
+  }
+}
