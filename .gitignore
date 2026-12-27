@@ -7,3 +7,14 @@ sourcemap.json
 .DS_Store
 .env*
 __pycache__/
+
+# Blender recovery files, simulations and workstation-specific settings
+*.blend[0-9]*
+*.blend@
+*.blend.tmp
+blendcache_*/
+assets/.cache/
+assets/.local/
+assets/previews/drafts/
+scripts/blender/.venv/
+/.codex/config.toml

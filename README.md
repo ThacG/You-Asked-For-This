@@ -11,3 +11,4 @@ A cooperative contract game. Catch the bird at the far end of the supermarket an
 The server owns the clock, proximity checks and result. A five-second interval separates shifts. The prototype cycles through 16 configurations, including two objective labels with the same capture mechanic. It has one greybox supermarket and no persistence, backend secrets, AI requests or automatic publishing.
 
 See [design](docs/DESIGN.md), [production checklist](docs/QA.md) and [asset guide](docs/ASSETS.md).
+For source models and Studio exports, follow the [Blender setup and handoff](docs/BLENDER_SETUP.md).
