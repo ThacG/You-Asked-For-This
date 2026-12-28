@@ -7,5 +7,5 @@ AGENTS.md is the canonical instruction file for every agent. Follow it in full a
 
 ## Claude Code only
 
-- Roblox_Studio and blender MCP servers are registered at local scope for this folder. Reload the VS Code window if their tools are missing.
+- Roblox_Studio MCP is registered at local scope for this folder and blender MCP at user scope. Reload the VS Code window if their tools are missing.
 - Keep project knowledge in the repository. Private Claude memory is invisible to Codex.

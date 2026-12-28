@@ -15,18 +15,16 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 29 December 2026 · Claude Code
 
-**Completed:** verified, exported and checked DG_MaintenanceToolbox_01 with approval from Thac. Set up this shared documentation and Git LFS. Fixed players being stranded under the market after dying or falling.
+**Completed:** wrote the Dispatch HQ lobby [brief](../maps/DispatchLobby/BRIEF.md) and rendered concept version 1 in Blender. Thac chose this direction with pneumatic tubes. Earlier the same day: exported and verified the toolbox, set up shared documentation and Git LFS, and fixed respawning.
 
-**Files:** src/server/Shift.server.lua, .gitattributes, DoubleGLiftPanel files, CLAUDE.md, AGENTS.md, README.md, docs/ai, the asset [cards](../assets/DG_MaintenanceToolbox_01.md) and the setup and asset pipeline guides.
+**Files:** docs/maps/DispatchLobby, assets/previews/DispatchLobby_Concept_v1.png, the matching Blender scene in assets/blender/environments, scripts/blender/dispatch_lobby_concept.py, CLAUDE.md and docs/ai.
 
-**Gameplay change:** joining and respawning players now arrive in the lift. After a catch, dying or falling sends them to the same setback point as the hazard, so nobody can extract by resetting.
+**Outside Git:** Blender MCP for Claude Code moved from local to user scope. The Codex registration is unchanged. The exported toolbox is saved in the ignored lab file.
 
-**Outside Git:** registered Studio and Blender MCP for Claude Code and installed its Flare skill. The Codex configuration is unchanged. The exported toolbox is saved in the ignored lab file.
+**Tests:** Blender doctor and a live scene read passed. Concept renders were reviewed by eye. The brief's acceptance numbers have not been measured. The respawn fix was tested earlier with one client. Two clients and touch are untested.
 
-**Tests:** runtime tested with one client in a throwaway local place: joining, respawning and falling in both phases, extraction and the next round. The original script reproduced the fault. Contract cases passed 16 of 16, all source parsed and the Rojo build passed. Two clients, touch and the cloud place in Play mode are untested.
+**Git:** the lobby work is committed locally on feature/doubleg-development-pipeline and not pushed.
 
-**Git:** feature/doubleg-development-pipeline is pushed to GitHub with its LFS files. No pull request is open. The source fix synced through Rojo to the open cloud place, which has not been published.
+**Needed from Thac or Mint:** approve or change the lobby brief and concept.
 
-**Needed from Thac:** choose a lobby concept direction. The server size and two-client test are deferred.
-
-**Next:** lobby brief and concept art, then the greybox. See the roadmap in [tasks](TASKS.md). Do not regenerate or export the toolbox again.
+**Next:** after approval, greybox the lobby in Draft Pro from the brief and measure its acceptance numbers. An illustrated concept is optional once the Codex limit resets. Do not regenerate or export the toolbox again.

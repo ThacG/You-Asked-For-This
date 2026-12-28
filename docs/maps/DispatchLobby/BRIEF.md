@@ -1,0 +1,90 @@
+# Dispatch HQ lobby brief
+
+**Status:** draft. Thac chose the direction on 29 December 2026: a cheerful company lobby with pneumatic tubes carrying requests to the contract board. Layout, numbers and concept art still need approval. Building starts after that.
+
+## Experience
+
+Up to six new employees arrive at a proud, tidy company that has badly underestimated its work. The lift is the biggest thing in the room and always in view. Request capsules rattle overhead and drop into the board, which flips to the next absurd contract.
+
+**First five seconds:** spawn facing the lift, see the board flip above it, hear a capsule land and read where to go.
+
+**Return trip:** the lift opens to a cheerful chime. Players walk out past the evidence of the last shift.
+
+## Answers
+
+| Topic | Choice | Source |
+| --- | --- | --- |
+| Direction | Dispatch HQ with pneumatic request tubes | Thac |
+| Players | 1 to 6, desktop and mobile | Project |
+| Style and palette | [Art direction](../../ART_DIRECTION.md) | Project |
+| Landmark | Oversized industrial lift under a split-flap contract board | Proposed |
+| Size | 64 × 56 studs, ceiling 24 | Default, not asked |
+| Lighting | Warm daytime office light, cooler glow inside the lift, no darkness in routes | Default, not asked |
+| Density | Clutter against the walls. The centre route stays clear. | Default, not asked |
+| Construction | Parts for walls and floors, Blender for the lift, Asset Studio for props | Project |
+
+## Layout
+
+North is −Z. Coordinates are studs from the room centre.
+
+```text
+        x -32                    0                    +32
+z -42            +------------------------+
+                 |     LIFT CAB 16 x 14   |
+z -28  +---------+====== DOORS 14 =======+----------+
+       | STAFF        CONTRACT BOARD above          |
+       | WALL                                 TUBES |
+z -12  | noticeboard     GATHER ZONE           down |
+       | safety joke     24 x 12               the  |
+       |                                       wall |
+z   2  | WAITING      [ RECEPTION 12 ]     REQUEST  |
+       | bench        low, 3.5 high        COUNTER  |
+       | plant                                      |
+z  20  |                 SPAWN                      |
+z  28  +--------------------------------------------+
+```
+
+| Element | Position | Purpose |
+| --- | --- | --- |
+| Spawn | 0, 0, 20 | Faces the lift |
+| Reception | 0, 0, 2 | Low island that splits the route without hiding the doors |
+| Gather zone | 0, 0, −14 | Space for six players before departure |
+| Lift doors | 0, 0, −28 | Mint frame and open-door symbol when boarding is safe |
+| Contract board | 0, 16, −27.5 | 20 × 6 studs, readable from spawn |
+| Request counter | 26, 0, 2 | Future home of player ideas. Display only at first. |
+| Tubes | East wall, then ceiling to the board | Show where contracts come from |
+| Staff wall | −31, 0, −10 | Company jokes and incident counter |
+
+## Acceptance numbers
+
+| Check | Target |
+| --- | --- |
+| Clear route on each side of reception | At least 12 studs |
+| Spawn to lift doors | 48 studs in a straight line, about 3 seconds at 16 studs per second |
+| Eye-level view from spawn to the doors | Unblocked at 4.5 studs high |
+| Door opening | 14 wide, 12 high |
+| Lift standing room | Six avatars with space to turn |
+| Camera clearance on main routes | At least 14 studs high |
+| Budget before profiling | 600 parts and 60,000 visible triangles |
+
+These are targets. None has been measured yet.
+
+## Concept
+
+[Version 1](../../../assets/previews/DispatchLobby_Concept_v1.png) shows a main view, a cutaway, the lift and board, and the request counter with its tubes. It was modelled to this layout in Blender, one unit per stud. The main camera sits behind the south wall, so it is wider than a player's view.
+
+The [Blender scene](../../../assets/blender/environments/DispatchLobby_Concept_v1.blend) and [build script](../../../scripts/blender/dispatch_lobby_concept.py) are concept massing, not game-ready assets. No illustrated version exists. The Codex image attempt on 29 December 2026 hit its usage limit before drawing anything.
+
+## Gates
+
+1. Approve this brief and the concept.
+2. Greybox in Draft Pro, with the numbers above measured and a walk test in a private Studio place.
+3. Approve the asset line-up. Every upload needs separate approval.
+4. Final stills and Studio review.
+
+## Limits and risks
+
+- Real player submissions need text filtering and moderation. The counter stays decorative until that exists.
+- Draft exports one flat folder and has one spawn. Interactive parts need tags and separate setup.
+- The board needs a plain on-screen contract summary for small screens and accessibility.
+- Moving capsules and split flaps must stop or simplify under reduced effects.

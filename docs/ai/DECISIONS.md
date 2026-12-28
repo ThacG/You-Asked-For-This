@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | Lobby direction is Dispatch HQ with pneumatic request tubes | Chosen by Thac. It fits the art direction, keeps the lift central and shows where contracts come from. |
 | 2026-12-29 | Players who die or fall return to the lift, or to the hazard setback point once the bird is caught | They were stranded under the market. A lift respawn after the catch would extract at once. |
 | 2026-12-29 | Agents may commit without asking each time. Pushing still needs authorisation. | Direction from Thac |
 | 2026-12-29 | Git LFS stores .blend, .fbx and PNG files under assets | Approved by Thac |

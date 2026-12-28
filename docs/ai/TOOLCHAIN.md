@@ -20,8 +20,9 @@ Last checked 29 December 2026 on the Windows 11 workstation with an RTX 5070 Ti.
 | Capability | Codex | Claude Code |
 | --- | --- | --- |
 | Instructions | AGENTS.md | CLAUDE.md, which imports AGENTS.md |
-| Studio and Blender MCP | Global Codex configuration | Local scope for this folder, names Roblox_Studio and blender |
+| Studio and Blender MCP | Global Codex configuration | Roblox_Studio at local scope for this folder, blender at user scope |
 | Draft, Asset Studio, Anim Studio, Flare | Skills in the user's .agents/skills | Skills in the user's .claude/skills |
+| Concept images | Built-in image generation | Draft can call Codex for images, using the same subscription. Blender renders are the fallback. |
 | Asset Studio generation | Uses the Codex subscription | Runs the same CLI and still uses the Codex subscription. It stops when that limit runs out. |
 
 The `claude` command is not on PATH. The VS Code extension bundles it. After a paid tool updates, check that both skill copies changed.
