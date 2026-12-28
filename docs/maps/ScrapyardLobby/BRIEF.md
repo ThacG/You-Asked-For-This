@@ -1,5 +1,7 @@
 # Scrapyard Launchpad lobby brief
 
+> Dropped by Thac on 29 December 2026 after the build. Kept as reference only.
+
 **Status:** Thac chose [concept B](../../../assets/previews/Lobby_Concept_v3B.png) on 29 December 2026 and asked for the layout in Draft Pro, detailed models within Roblox limits, and effects made with the Story Method. This brief replaces the [Dispatch HQ brief](../DispatchLobby/BRIEF.md).
 
 ![The lobby in Studio](../../../assets/previews/ScrapyardLobby_Studio.jpg)

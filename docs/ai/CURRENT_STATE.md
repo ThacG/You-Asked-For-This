@@ -2,7 +2,7 @@
 
 ## Current playable
 
-One server-built supermarket, one capture mechanic and 16 deterministic combinations of objective label, bird, hazard and timer. Extraction by one player can complete the contract for the group. The design backlog and blank-entry proposal are future work. The Scrapyard Launchpad lobby exists only in a private local place.
+One server-built supermarket, one capture mechanic and 16 deterministic combinations of objective label, bird, hazard and timer. Extraction by one player can complete the contract for the group. The design backlog and blank-entry proposal are future work. The Scrapyard Launchpad lobby exists only in a private local place and was dropped by Thac.
 
 | Area | Status |
 | --- | --- |

@@ -17,6 +17,8 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Completed:** Thac chose take B. Built the Scrapyard Launchpad lobby in a private local place: five detailed capsules, about 30 supporting models, the Draft layout, a sunset sky, live signs and consoles, and the PodLaunch effect made with the Story Method.
 
+**Outcome:** Thac does not like this lobby and will try a new one once image generation is available. Do not continue, upload or refine it. The reason was not given, so ask. The files stay as reference, and the room code, launch effect and build tools may be reusable.
+
 **Files:** docs/maps/ScrapyardLobby, maps/ScrapyardLobby, scripts/blender/scrapyard_lobby, vfx/PodLaunch, src/lobby, lobby.project.json and two captures in assets/previews. The default Rojo project does not map src/lobby, so the cloud place is unaffected.
 
 **Outside Git:** models, textures and the lab place are in assets/.local/Scrapyard. Studio's content folder holds preview copies. The [map README](../../maps/ScrapyardLobby/README.md) rebuilds all of it.
@@ -29,6 +31,8 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Git:** committed locally on feature/doubleg-development-pipeline and not pushed.
 
-**Needed from Thac or Mint:** review the lobby in Scrapyard_Lab.rbxlx, then approve or refuse uploading its models and images to the studio group.
+**Audio:** use ElevenLabs for music, voice lines and sound effects. The connector works in new Claude Code sessions. Nothing has been generated.
 
-**Next:** apply review notes, then build the room rules in RoomService. Do not regenerate the models unless a review note needs it.
+**Needed from Thac or Mint:** what they disliked, and the direction for the new lobby.
+
+**Next:** when Codex image generation is available, draw new illustrated lobby concepts with several room capsules and no lift. After a concept is chosen, get the brief approved, then show a plain Draft Pro layout and wait for approval before any detailed models or effects.

@@ -6,8 +6,8 @@ Statuses: Planned, In progress, Implemented, Tested, Blocked. Use Tested only wi
 
 Order set by Thac on 29 December 2026. Tool setup is complete.
 
-1. Visual identity and lobby concept art. Done. Thac chose take B.
-2. Lobby greybox and player flow. **Current.** Built in the private lab, waiting for review.
+1. Visual identity and lobby concept art. **Current.** The Scrapyard lobby was built and dropped. New concepts are needed.
+2. Lobby greybox and player flow. Waits for a new concept.
 3. Room capsules and matchmaking, with a teleport to the real game
 4. Modular Blender environment assets
 5. Production-quality lobby
@@ -21,8 +21,8 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
-| 1 | Review the Scrapyard lobby | In progress | Built and tested with one client. Waiting for Thac and Mint. See the [brief](../maps/ScrapyardLobby/BRIEF.md). |
-| 1 | Upload the lobby models, sky and effect images to the studio group | Blocked | Needs approval. Until then they show only on the workstation. |
+| 1 | New lobby concept images | Blocked | Needs Codex image generation and Thac's direction. Several room capsules, no lift. |
+| 1 | New lobby brief, then plain layout | Planned | Each needs Thac's approval before the next step |
 | 1 | Room rules and teleport | Planned | Host, player limit, friends-only, leave, then teleport to the game. Extend RoomService. |
 | 2 | Lobby on phones, with several players and with reduced motion | Planned | One desktop client only so far |
 | 2 | Lobby sound | Planned | No audio exists yet. Use ElevenLabs. |
