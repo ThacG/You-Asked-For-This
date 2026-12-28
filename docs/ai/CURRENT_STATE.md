@@ -11,6 +11,7 @@ One server-built supermarket, one capture mechanic and 16 deterministic combinat
 | HUD | Implemented as one status label. Touch layout untested. |
 | Elevator interaction with animation and effects | One-client test passed in the private lab. Not part of the game. |
 | [Scrapyard lobby](../maps/ScrapyardLobby/BRIEF.md) space, models and launch effect | Runtime tested with one desktop client in the private lab. All five capsules launched and reset, two overlapped, and a launch pressed from off the deck was refused. Not uploaded and not in the cloud place. |
+| [Boss's Desk lobby](../maps/BossDeskLobby/BRIEF.md) plain layout | Runtime tested with one desktop client in a private place on 29 December 2026. Blocks only, waiting for Thac's approval. |
 | Lobby room rules and teleport | Not built. The console only has a Studio test button. |
 | Contract selection, inventory, NPCs, progression, rewards, moderation, analytics | Planned only |
 

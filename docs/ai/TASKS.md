@@ -7,7 +7,7 @@ Statuses: Planned, In progress, Implemented, Tested, Blocked. Use Tested only wi
 Order set by Thac on 29 December 2026. Tool setup is complete.
 
 1. Visual identity and lobby concept art. **Current.** The Scrapyard lobby was built and dropped. Thac chose concept v4A, the Boss's Desk.
-2. Lobby greybox and player flow. Waits for approval of the [brief](../maps/BossDeskLobby/BRIEF.md).
+2. Lobby greybox and player flow. The plain layout is built and waits for Thac's approval.
 3. Room capsules and matchmaking, with a teleport to the real game
 4. Modular Blender environment assets
 5. Production-quality lobby
@@ -22,7 +22,7 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
 | 1 | New lobby concept images | Implemented | Thac chose v4A, the Boss's Desk |
-| 1 | New lobby brief, then plain layout | In progress | [Brief](../maps/BossDeskLobby/BRIEF.md) drafted. Each needs Thac's approval before the next step |
+| 1 | New lobby brief, then plain layout | In progress | [Brief](../maps/BossDeskLobby/BRIEF.md) approved. Plain layout walked by one client and waiting for approval. Each needs Thac's approval before the next step |
 | 1 | Room rules and teleport | Planned | Host, player limit, friends-only, leave, then teleport to the game. Extend RoomService. |
 | 2 | Lobby on phones, with several players and with reduced motion | Planned | One desktop client only so far |
 | 2 | Lobby sound | Planned | No audio exists yet. Use ElevenLabs. |

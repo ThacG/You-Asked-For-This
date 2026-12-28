@@ -1,0 +1,3456 @@
+{
+ "draft": 1,
+ "name": "BossDeskLobby",
+ "size": [
+  1200,
+  1000
+ ],
+ "center": [
+  0,
+  -100
+ ],
+ "spawn": [
+  0,
+  7.5,
+  -10
+ ],
+ "lighting": {
+  "time": 15,
+  "brightness": 2,
+  "ambient": "#8A7F9C",
+  "sky": "#5B4A8C"
+ },
+ "cameras": {
+  "spawn": {
+   "pos": [
+    0,
+    12,
+    1
+   ],
+   "target": [
+    0,
+    9,
+    -90
+   ],
+   "fov": 70
+  },
+  "behind": {
+   "pos": [
+    0,
+    13,
+    -36
+   ],
+   "target": [
+    0,
+    24,
+    40
+   ],
+   "fov": 70
+  },
+  "terrace": {
+   "pos": [
+    -34,
+    7,
+    -52
+   ],
+   "target": [
+    30,
+    9,
+    -92
+   ],
+   "fov": 70
+  },
+  "plan": {
+   "pos": [
+    0,
+    420,
+    -5.99
+   ],
+   "target": [
+    0,
+    0,
+    -6
+   ],
+   "fov": 36
+  },
+  "aerial": {
+   "pos": [
+    0,
+    170,
+    190
+   ],
+   "target": [
+    0,
+    0,
+    -20
+   ],
+   "fov": 55
+  },
+  "south": {
+   "pos": [
+    40,
+    60,
+    -110
+   ],
+   "target": [
+    0,
+    10,
+    40
+   ],
+   "fov": 65
+  }
+ },
+ "reach": {
+  "targets": [
+   "Room1_Pad",
+   "Room2_Pad",
+   "Room3_Pad",
+   "Room4_Pad",
+   "Room5_Pad",
+   [
+    -92,
+    17,
+    14
+   ],
+   [
+    -46,
+    15,
+    72
+   ],
+   [
+    52,
+    13,
+    70
+   ],
+   [
+    98,
+    5,
+    14
+   ],
+   [
+    2,
+    1,
+    72
+   ],
+   "Balcony20"
+  ],
+  "clearance": 6,
+  "no_jump": true
+ },
+ "pieces": [
+  {
+   "id": "Desk",
+   "part": "Block",
+   "size": [
+    460,
+    8,
+    246
+   ],
+   "pos": [
+    0,
+    -4.0,
+    -6
+   ],
+   "color": "#8A5A3B",
+   "material": "Wood",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "OfficeFloor",
+   "part": "Block",
+   "size": [
+    1100,
+    4,
+    760
+   ],
+   "pos": [
+    0,
+    -230.0,
+    -160
+   ],
+   "color": "#2B2438",
+   "material": "SmoothPlastic",
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "OfficeWall",
+   "part": "Block",
+   "size": [
+    1100,
+    620,
+    8
+   ],
+   "pos": [
+    0,
+    80.0,
+    -470
+   ],
+   "color": "#2B2438",
+   "material": "SmoothPlastic",
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Window0",
+   "part": "Block",
+   "size": [
+    190,
+    330,
+    2
+   ],
+   "pos": [
+    -330,
+    145.0,
+    -465
+   ],
+   "color": "#7D63C9",
+   "material": "SmoothPlastic",
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Window1",
+   "part": "Block",
+   "size": [
+    190,
+    330,
+    2
+   ],
+   "pos": [
+    -110,
+    145.0,
+    -465
+   ],
+   "color": "#7D63C9",
+   "material": "SmoothPlastic",
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Window2",
+   "part": "Block",
+   "size": [
+    190,
+    330,
+    2
+   ],
+   "pos": [
+    110,
+    145.0,
+    -465
+   ],
+   "color": "#7D63C9",
+   "material": "SmoothPlastic",
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Window3",
+   "part": "Block",
+   "size": [
+    190,
+    330,
+    2
+   ],
+   "pos": [
+    330,
+    145.0,
+    -465
+   ],
+   "color": "#7D63C9",
+   "material": "SmoothPlastic",
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "ChairBack",
+   "part": "Block",
+   "size": [
+    120,
+    170,
+    30
+   ],
+   "pos": [
+    165,
+    55.0,
+    -300
+   ],
+   "color": "#191521",
+   "material": "SmoothPlastic",
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "ChairSeat",
+   "part": "Block",
+   "size": [
+    140,
+    26,
+    90
+   ],
+   "pos": [
+    165,
+    -77.0,
+    -262
+   ],
+   "color": "#191521",
+   "material": "SmoothPlastic",
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "KeepN",
+   "part": "Block",
+   "size": [
+    260,
+    70,
+    1
+   ],
+   "pos": [
+    0.0,
+    35.0,
+    -122
+   ],
+   "color": "#808080",
+   "material": "SmoothPlastic",
+   "transparency": 1,
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "KeepS",
+   "part": "Block",
+   "size": [
+    260,
+    70,
+    1
+   ],
+   "pos": [
+    0.0,
+    35.0,
+    108
+   ],
+   "color": "#808080",
+   "material": "SmoothPlastic",
+   "transparency": 1,
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "KeepW",
+   "part": "Block",
+   "size": [
+    1,
+    70,
+    230
+   ],
+   "pos": [
+    -130,
+    35.0,
+    -7.0
+   ],
+   "color": "#808080",
+   "material": "SmoothPlastic",
+   "transparency": 1,
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "KeepE",
+   "part": "Block",
+   "size": [
+    1,
+    70,
+    230
+   ],
+   "pos": [
+    130,
+    35.0,
+    -7.0
+   ],
+   "color": "#808080",
+   "material": "SmoothPlastic",
+   "transparency": 1,
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "PlazaStep1",
+   "part": "Cylinder",
+   "size": [
+    1,
+    100,
+    100
+   ],
+   "pos": [
+    0,
+    0.5,
+    0
+   ],
+   "color": "#E8C58F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "PlazaStep2",
+   "part": "Cylinder",
+   "size": [
+    1,
+    96,
+    96
+   ],
+   "pos": [
+    0,
+    1.5,
+    0
+   ],
+   "color": "#D8B27A",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "PlazaStep3",
+   "part": "Cylinder",
+   "size": [
+    1,
+    92,
+    92
+   ],
+   "pos": [
+    0,
+    2.5,
+    0
+   ],
+   "color": "#E8C58F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "PlazaStep4",
+   "part": "Cylinder",
+   "size": [
+    1,
+    88,
+    88
+   ],
+   "pos": [
+    0,
+    3.5,
+    0
+   ],
+   "color": "#C98F55",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Pool",
+   "part": "Cylinder",
+   "size": [
+    0.06,
+    38,
+    38
+   ],
+   "pos": [
+    0,
+    4.03,
+    24
+   ],
+   "color": "#4FB8B0",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Mug",
+   "part": "Cylinder",
+   "size": [
+    36,
+    28,
+    28
+   ],
+   "pos": [
+    0,
+    22.0,
+    24
+   ],
+   "color": "#F5F0E4",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Coffee",
+   "part": "Cylinder",
+   "size": [
+    0.1,
+    25.0,
+    25.0
+   ],
+   "pos": [
+    0,
+    40.05,
+    24
+   ],
+   "color": "#4A2C1B",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Face0",
+   "part": "Block",
+   "size": [
+    2,
+    4,
+    0.5
+   ],
+   "pos": [
+    -4,
+    27.0,
+    10.5
+   ],
+   "color": "#20262D",
+   "material": "SmoothPlastic",
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Face1",
+   "part": "Block",
+   "size": [
+    2,
+    4,
+    0.5
+   ],
+   "pos": [
+    4,
+    27.0,
+    10.5
+   ],
+   "color": "#20262D",
+   "material": "SmoothPlastic",
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Face2",
+   "part": "Block",
+   "size": [
+    8,
+    1.4,
+    0.5
+   ],
+   "pos": [
+    0,
+    19.7,
+    9.9
+   ],
+   "color": "#20262D",
+   "material": "SmoothPlastic",
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Balcony01",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    12.336,
+    4.5,
+    12.892
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -48.0,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony02",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    14.643,
+    5.5,
+    16.18
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -61.895,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony03",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    16.092,
+    6.5,
+    19.925
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -75.789,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony04",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    16.6,
+    7.5,
+    23.909
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -89.684,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony05",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    16.136,
+    8.5,
+    27.897
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -103.579,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony06",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    14.728,
+    9.5,
+    31.658
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -117.474,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony07",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    12.458,
+    10.5,
+    34.971
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -131.368,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony08",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    9.459,
+    11.5,
+    37.642
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -145.263,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony09",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    5.906,
+    12.5,
+    39.514
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -159.158,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony10",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    2.008,
+    13.5,
+    40.478
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -173.053,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony11",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    -2.008,
+    14.5,
+    40.478
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -186.947,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony12",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    -5.906,
+    15.5,
+    39.514
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -200.842,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony13",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    -9.459,
+    16.5,
+    37.642
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -214.737,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony14",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    -12.458,
+    17.5,
+    34.971
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -228.632,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony15",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    -14.728,
+    18.5,
+    31.658
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -242.526,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony16",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    -16.136,
+    19.5,
+    27.897
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -256.421,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony17",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    -16.6,
+    20.5,
+    23.909
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -270.316,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony18",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    -16.092,
+    21.5,
+    19.925
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -284.211,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony19",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    -14.643,
+    22.5,
+    16.18
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -298.105,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Balcony20",
+   "part": "Block",
+   "size": [
+    5.4,
+    1,
+    5
+   ],
+   "pos": [
+    -12.336,
+    23.5,
+    12.892
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -312.0,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room1_Pad",
+   "part": "Block",
+   "size": [
+    14,
+    0.4,
+    12
+   ],
+   "pos": [
+    -64.952,
+    0.2,
+    -37.5
+   ],
+   "color": "#65F5BE",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    60,
+    0
+   ],
+   "tags": [
+    "Room1",
+    "BoardingDeck"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room1_Base",
+   "part": "Block",
+   "size": [
+    24,
+    0.6,
+    16
+   ],
+   "pos": [
+    -77.942,
+    0.3,
+    -45.0
+   ],
+   "color": "#20262D",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    60,
+    0
+   ],
+   "tags": [
+    "Room1"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room1_Body",
+   "part": "Block",
+   "size": [
+    24,
+    8,
+    16
+   ],
+   "pos": [
+    -77.942,
+    4.6,
+    -45.0
+   ],
+   "color": "#D9483B",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    60,
+    0
+   ],
+   "tags": [
+    "Room1",
+    "Capsule"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room1_Jaw",
+   "part": "Block",
+   "size": [
+    22,
+    4,
+    11
+   ],
+   "pos": [
+    -78.442,
+    12.1,
+    -44.134
+   ],
+   "color": "#B5382E",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    60,
+    6
+   ],
+   "tags": [
+    "Room1",
+    "Capsule"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room1_Door",
+   "part": "Block",
+   "size": [
+    9,
+    8,
+    0.4
+   ],
+   "pos": [
+    -70.927,
+    4.6,
+    -40.95
+   ],
+   "color": "#FFD98A",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    60,
+    0
+   ],
+   "tags": [
+    "Room1",
+    "Capsule"
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Room1_Sign",
+   "part": "Block",
+   "size": [
+    8,
+    3.6,
+    0.6
+   ],
+   "pos": [
+    -69.975,
+    18.3,
+    -40.4
+   ],
+   "color": "#23356B",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    60,
+    0
+   ],
+   "tags": [
+    "Room1",
+    "RoomScreen"
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Room2_Pad",
+   "part": "Block",
+   "size": [
+    14,
+    0.4,
+    12
+   ],
+   "pos": [
+    -38.0,
+    0.2,
+    -65.818
+   ],
+   "color": "#65F5BE",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "tags": [
+    "Room2",
+    "BoardingDeck"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room2_Base",
+   "part": "Block",
+   "size": [
+    20,
+    0.6,
+    14
+   ],
+   "pos": [
+    -45.0,
+    0.3,
+    -77.942
+   ],
+   "color": "#20262D",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "tags": [
+    "Room2"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room2_Body",
+   "part": "Cylinder",
+   "size": [
+    12,
+    20,
+    20
+   ],
+   "pos": [
+    -45.0,
+    10.6,
+    -77.942
+   ],
+   "color": "#D9483B",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    120,
+    0
+   ],
+   "tags": [
+    "Room2",
+    "Capsule"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room2_Bell0",
+   "part": "Ball",
+   "size": [
+    6.5,
+    6.5,
+    6.5
+   ],
+   "pos": [
+    -50.629,
+    20.85,
+    -74.692
+   ],
+   "color": "#EFB53A",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "tags": [
+    "Room2",
+    "Capsule"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room2_Bell2",
+   "part": "Ball",
+   "size": [
+    6.5,
+    6.5,
+    6.5
+   ],
+   "pos": [
+    -39.371,
+    20.85,
+    -81.192
+   ],
+   "color": "#EFB53A",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "tags": [
+    "Room2",
+    "Capsule"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room2_Door",
+   "part": "Block",
+   "size": [
+    9,
+    8,
+    0.4
+   ],
+   "pos": [
+    -41.95,
+    4.6,
+    -72.66
+   ],
+   "color": "#FFD98A",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "tags": [
+    "Room2",
+    "Capsule"
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Room2_Sign",
+   "part": "Block",
+   "size": [
+    8,
+    3.6,
+    0.6
+   ],
+   "pos": [
+    -40.9,
+    28.3,
+    -70.841
+   ],
+   "color": "#23356B",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "tags": [
+    "Room2",
+    "RoomScreen"
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Room3_Pad",
+   "part": "Block",
+   "size": [
+    14,
+    0.4,
+    12
+   ],
+   "pos": [
+    0.0,
+    0.2,
+    -75.0
+   ],
+   "color": "#65F5BE",
+   "material": "SmoothPlastic",
+   "tags": [
+    "Room3",
+    "BoardingDeck"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room3_Base",
+   "part": "Block",
+   "size": [
+    24,
+    0.6,
+    16
+   ],
+   "pos": [
+    0.0,
+    0.3,
+    -90.0
+   ],
+   "color": "#20262D",
+   "material": "SmoothPlastic",
+   "tags": [
+    "Room3"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room3_Body",
+   "part": "Block",
+   "size": [
+    24,
+    11,
+    16
+   ],
+   "pos": [
+    0.0,
+    6.1,
+    -90.0
+   ],
+   "color": "#398AFF",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "tags": [
+    "Room3",
+    "Capsule"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room3_Handle",
+   "part": "Block",
+   "size": [
+    9,
+    2.4,
+    2
+   ],
+   "pos": [
+    0.0,
+    12.8,
+    -90.0
+   ],
+   "color": "#20262D",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "tags": [
+    "Room3",
+    "Capsule"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room3_Door",
+   "part": "Block",
+   "size": [
+    9,
+    8,
+    0.4
+   ],
+   "pos": [
+    0.0,
+    4.6,
+    -81.9
+   ],
+   "color": "#FFD98A",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "tags": [
+    "Room3",
+    "Capsule"
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Room3_Sign",
+   "part": "Block",
+   "size": [
+    8,
+    3.6,
+    0.6
+   ],
+   "pos": [
+    0.0,
+    18.3,
+    -80.8
+   ],
+   "color": "#23356B",
+   "material": "SmoothPlastic",
+   "tags": [
+    "Room3",
+    "RoomScreen"
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Room4_Pad",
+   "part": "Block",
+   "size": [
+    14,
+    0.4,
+    12
+   ],
+   "pos": [
+    37.5,
+    0.2,
+    -64.952
+   ],
+   "color": "#65F5BE",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "tags": [
+    "Room4",
+    "BoardingDeck"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room4_Base",
+   "part": "Block",
+   "size": [
+    24,
+    0.6,
+    16
+   ],
+   "pos": [
+    45.0,
+    0.3,
+    -77.942
+   ],
+   "color": "#20262D",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "tags": [
+    "Room4"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room4_Body",
+   "part": "Block",
+   "size": [
+    24,
+    8,
+    16
+   ],
+   "pos": [
+    45.0,
+    4.6,
+    -77.942
+   ],
+   "color": "#3F9A5C",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "tags": [
+    "Room4",
+    "Capsule"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room4_Roll",
+   "part": "Cylinder",
+   "size": [
+    8,
+    14,
+    14
+   ],
+   "pos": [
+    43.268,
+    9.1,
+    -78.942
+   ],
+   "color": "#EFE6D2",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    60,
+    0
+   ],
+   "tags": [
+    "Room4",
+    "Capsule"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room4_Door",
+   "part": "Block",
+   "size": [
+    9,
+    8,
+    0.4
+   ],
+   "pos": [
+    40.95,
+    4.6,
+    -70.927
+   ],
+   "color": "#FFD98A",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "tags": [
+    "Room4",
+    "Capsule"
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Room4_Sign",
+   "part": "Block",
+   "size": [
+    8,
+    3.6,
+    0.6
+   ],
+   "pos": [
+    40.4,
+    20.3,
+    -69.975
+   ],
+   "color": "#23356B",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "tags": [
+    "Room4",
+    "RoomScreen"
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Room5_Pad",
+   "part": "Block",
+   "size": [
+    14,
+    0.4,
+    12
+   ],
+   "pos": [
+    62.354,
+    0.2,
+    -36.0
+   ],
+   "color": "#65F5BE",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -60,
+    0
+   ],
+   "tags": [
+    "Room5",
+    "BoardingDeck"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room5_Base",
+   "part": "Block",
+   "size": [
+    22,
+    0.6,
+    22
+   ],
+   "pos": [
+    77.942,
+    0.3,
+    -45.0
+   ],
+   "color": "#20262D",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -60,
+    0
+   ],
+   "tags": [
+    "Room5"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room5_Foot",
+   "part": "Block",
+   "size": [
+    20,
+    3,
+    20
+   ],
+   "pos": [
+    77.942,
+    2.1,
+    -45.0
+   ],
+   "color": "#7A4B2E",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -60,
+    0
+   ],
+   "tags": [
+    "Room5",
+    "Capsule"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room5_Globe",
+   "part": "Ball",
+   "size": [
+    20,
+    20,
+    20
+   ],
+   "pos": [
+    77.942,
+    12.0,
+    -45.0
+   ],
+   "color": "#BFE6FF",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -60,
+    0
+   ],
+   "transparency": 0.35,
+   "tags": [
+    "Room5",
+    "Capsule"
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Room5_Door",
+   "part": "Block",
+   "size": [
+    9,
+    8,
+    0.4
+   ],
+   "pos": [
+    68.329,
+    4.6,
+    -39.45
+   ],
+   "color": "#FFD98A",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -60,
+    0
+   ],
+   "tags": [
+    "Room5",
+    "Capsule"
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "Room5_Sign",
+   "part": "Block",
+   "size": [
+    8,
+    3.6,
+    0.6
+   ],
+   "pos": [
+    67.377,
+    26.3,
+    -38.9
+   ],
+   "color": "#23356B",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -60,
+    0
+   ],
+   "tags": [
+    "Room5",
+    "RoomScreen"
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "BonsaiPot",
+   "part": "Cylinder",
+   "size": [
+    16,
+    52.0,
+    52.0
+   ],
+   "pos": [
+    -100,
+    8.0,
+    24
+   ],
+   "color": "#5C6670",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "BonsaiGrass",
+   "part": "Cylinder",
+   "size": [
+    0.1,
+    49.0,
+    49.0
+   ],
+   "pos": [
+    -100,
+    16.05,
+    24
+   ],
+   "color": "#4E8F57",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "BonsaiTrunk",
+   "part": "Cylinder",
+   "size": [
+    22,
+    7.0,
+    7.0
+   ],
+   "pos": [
+    -110,
+    27.0,
+    30
+   ],
+   "color": "#6B4630",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "BonsaiLeaves0",
+   "part": "Ball",
+   "size": [
+    30,
+    30,
+    30
+   ],
+   "pos": [
+    -110,
+    44,
+    30
+   ],
+   "color": "#3F7F4F",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "BonsaiLeaves1",
+   "part": "Ball",
+   "size": [
+    18,
+    18,
+    18
+   ],
+   "pos": [
+    -96,
+    39,
+    24
+   ],
+   "color": "#3F7F4F",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "BonsaiLeaves2",
+   "part": "Ball",
+   "size": [
+    18,
+    18,
+    18
+   ],
+   "pos": [
+    -120,
+    38,
+    18
+   ],
+   "color": "#3F7F4F",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "MonitorDeck",
+   "part": "Block",
+   "size": [
+    56,
+    14,
+    28
+   ],
+   "pos": [
+    -46,
+    7.0,
+    80
+   ],
+   "color": "#8C7A66",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "MonitorBody",
+   "part": "Block",
+   "size": [
+    46,
+    40,
+    12
+   ],
+   "pos": [
+    -46,
+    34.0,
+    88
+   ],
+   "color": "#D6CDBB",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "MonitorScreen",
+   "part": "Block",
+   "size": [
+    38,
+    27,
+    0.4
+   ],
+   "pos": [
+    -46,
+    36.5,
+    81.8
+   ],
+   "color": "#398AFF",
+   "material": "SmoothPlastic",
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "ShopDeck",
+   "part": "Block",
+   "size": [
+    44,
+    12,
+    30
+   ],
+   "pos": [
+    52,
+    6.0,
+    80
+   ],
+   "color": "#6F6A8C",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "ShopCup",
+   "part": "Cylinder",
+   "size": [
+    20,
+    24,
+    24
+   ],
+   "pos": [
+    52,
+    24,
+    86
+   ],
+   "color": "#9AA3B5",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "ShopDoor",
+   "part": "Block",
+   "size": [
+    13,
+    13,
+    0.4
+   ],
+   "pos": [
+    52,
+    18.5,
+    75.8
+   ],
+   "color": "#FFD98A",
+   "material": "SmoothPlastic",
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "DrawerFloor",
+   "part": "Block",
+   "size": [
+    38,
+    4,
+    56
+   ],
+   "pos": [
+    103,
+    2.0,
+    22
+   ],
+   "color": "#A8703F",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "DrawerBack",
+   "part": "Block",
+   "size": [
+    2,
+    14,
+    56
+   ],
+   "pos": [
+    121.0,
+    11.0,
+    22
+   ],
+   "color": "#8A5A3B",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "DrawerSide0",
+   "part": "Block",
+   "size": [
+    38,
+    9,
+    2
+   ],
+   "pos": [
+    103,
+    8.5,
+    -5.0
+   ],
+   "color": "#8A5A3B",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "DrawerSide2",
+   "part": "Block",
+   "size": [
+    38,
+    9,
+    2
+   ],
+   "pos": [
+    103,
+    8.5,
+    49.0
+   ],
+   "color": "#8A5A3B",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "DrawerBench",
+   "part": "Block",
+   "size": [
+    6,
+    3.4,
+    24
+   ],
+   "pos": [
+    114,
+    5.7,
+    28
+   ],
+   "color": "#C98F55",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "RulerBridge",
+   "part": "Block",
+   "size": [
+    12,
+    1.0,
+    36.729
+   ],
+   "pos": [
+    -59.16,
+    9.527,
+    14.533
+   ],
+   "color": "#E9C46A",
+   "material": "SmoothPlastic",
+   "rot": [
+    19.07,
+    101.634,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "MonitorRamp",
+   "part": "Block",
+   "size": [
+    14,
+    1.0,
+    35.609
+   ],
+   "pos": [
+    -31.049,
+    8.52,
+    51.131
+   ],
+   "color": "#E9C46A",
+   "material": "SmoothPlastic",
+   "rot": [
+    16.31,
+    159.444,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "ShopRamp",
+   "part": "Block",
+   "size": [
+    14,
+    1.0,
+    36.225
+   ],
+   "pos": [
+    34.05,
+    7.512,
+    50.348
+   ],
+   "color": "#F29AC0",
+   "material": "SmoothPlastic",
+   "rot": [
+    12.758,
+    -153.072,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "DrawerRamp",
+   "part": "Block",
+   "size": [
+    12,
+    1.0,
+    42.793
+   ],
+   "pos": [
+    63.75,
+    3.5,
+    11.5
+   ],
+   "color": "#F29AC0",
+   "material": "SmoothPlastic",
+   "rot": [
+    0.0,
+    -96.71,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Key00",
+   "part": "Block",
+   "size": [
+    9,
+    2,
+    8
+   ],
+   "pos": [
+    -120,
+    1.0,
+    -20
+   ],
+   "color": "#6F7C8C",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Key01",
+   "part": "Block",
+   "size": [
+    9,
+    4,
+    8
+   ],
+   "pos": [
+    -118,
+    2.0,
+    -10
+   ],
+   "color": "#6F7C8C",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Key10",
+   "part": "Block",
+   "size": [
+    9,
+    3,
+    8
+   ],
+   "pos": [
+    -109,
+    1.5,
+    -20
+   ],
+   "color": "#6F7C8C",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Key11",
+   "part": "Block",
+   "size": [
+    9,
+    5,
+    8
+   ],
+   "pos": [
+    -107,
+    2.5,
+    -10
+   ],
+   "color": "#6F7C8C",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Key20",
+   "part": "Block",
+   "size": [
+    9,
+    4,
+    8
+   ],
+   "pos": [
+    -98,
+    2.0,
+    -20
+   ],
+   "color": "#6F7C8C",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Key21",
+   "part": "Block",
+   "size": [
+    9,
+    6,
+    8
+   ],
+   "pos": [
+    -96,
+    3.0,
+    -10
+   ],
+   "color": "#6F7C8C",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Key30",
+   "part": "Block",
+   "size": [
+    9,
+    5,
+    8
+   ],
+   "pos": [
+    -87,
+    2.5,
+    -20
+   ],
+   "color": "#6F7C8C",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Key31",
+   "part": "Block",
+   "size": [
+    9,
+    7,
+    8
+   ],
+   "pos": [
+    -85,
+    3.5,
+    -10
+   ],
+   "color": "#6F7C8C",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "StickyPad0",
+   "part": "Block",
+   "size": [
+    10,
+    1,
+    10
+   ],
+   "pos": [
+    88,
+    0.5,
+    -22
+   ],
+   "color": "#FFE27A",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "StickyPad1",
+   "part": "Block",
+   "size": [
+    10,
+    2,
+    10
+   ],
+   "pos": [
+    99,
+    1.0,
+    -18
+   ],
+   "color": "#F29AC0",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    8,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "StickyPad2",
+   "part": "Block",
+   "size": [
+    10,
+    3,
+    10
+   ],
+   "pos": [
+    110,
+    1.5,
+    -22
+   ],
+   "color": "#65C8F5",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    16,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "StickyPad3",
+   "part": "Block",
+   "size": [
+    10,
+    4.5,
+    10
+   ],
+   "pos": [
+    120,
+    2.25,
+    -17
+   ],
+   "color": "#FF9F6B",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    24,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "MousePad",
+   "part": "Block",
+   "size": [
+    26,
+    0.4,
+    26
+   ],
+   "pos": [
+    2,
+    0.2,
+    88
+   ],
+   "color": "#4B4F8C",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Mouse",
+   "part": "Block",
+   "size": [
+    10,
+    5,
+    14
+   ],
+   "pos": [
+    4,
+    2.9,
+    90
+   ],
+   "color": "#D6CDBB",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "CornerBook0a",
+   "part": "Block",
+   "size": [
+    34,
+    5,
+    26
+   ],
+   "pos": [
+    -106,
+    2.5,
+    -96
+   ],
+   "color": "#5B4A8C",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -12,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "CornerBook0b",
+   "part": "Block",
+   "size": [
+    28,
+    4,
+    20
+   ],
+   "pos": [
+    -108,
+    7.0,
+    -98
+   ],
+   "color": "#D9703B",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    6,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "CornerBlock0",
+   "part": "Block",
+   "size": [
+    12,
+    5,
+    8
+   ],
+   "pos": [
+    -78,
+    2.5,
+    -100
+   ],
+   "color": "#F2C6C0",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -30,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "NorthPen0",
+   "part": "Block",
+   "size": [
+    62,
+    4,
+    4
+   ],
+   "pos": [
+    -42,
+    2.0,
+    -114
+   ],
+   "color": "#398AFF",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    4,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "EdgeBook00",
+   "part": "Block",
+   "size": [
+    12,
+    9,
+    34
+   ],
+   "pos": [
+    -135,
+    4.5,
+    -62
+   ],
+   "color": "#5B4A8C",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "EdgeBook01",
+   "part": "Block",
+   "size": [
+    12,
+    15,
+    28
+   ],
+   "pos": [
+    -135,
+    7.5,
+    -28
+   ],
+   "color": "#3E7C86",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -4,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "EdgeBook02",
+   "part": "Block",
+   "size": [
+    12,
+    7,
+    58
+   ],
+   "pos": [
+    -135,
+    3.5,
+    20
+   ],
+   "color": "#B5573E",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "EdgeBook03",
+   "part": "Block",
+   "size": [
+    12,
+    17,
+    38
+   ],
+   "pos": [
+    -135,
+    8.5,
+    72
+   ],
+   "color": "#7A5BA8",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -4,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "SouthBook0",
+   "part": "Block",
+   "size": [
+    92,
+    5,
+    12
+   ],
+   "pos": [
+    -60,
+    2.5,
+    112
+   ],
+   "color": "#3E7C86",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "SouthNotes0",
+   "part": "Block",
+   "size": [
+    18,
+    2,
+    18
+   ],
+   "pos": [
+    -100,
+    1.0,
+    84
+   ],
+   "color": "#FFE27A",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -15,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Paper0",
+   "part": "Block",
+   "size": [
+    20,
+    0.1,
+    26
+   ],
+   "pos": [
+    -62,
+    0.05,
+    36
+   ],
+   "color": "#F5F0E4",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -14,
+    0
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "CornerBook2a",
+   "part": "Block",
+   "size": [
+    34,
+    5,
+    26
+   ],
+   "pos": [
+    106,
+    2.5,
+    -96
+   ],
+   "color": "#5B4A8C",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    12,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "CornerBook2b",
+   "part": "Block",
+   "size": [
+    28,
+    4,
+    20
+   ],
+   "pos": [
+    108,
+    7.0,
+    -98
+   ],
+   "color": "#D9703B",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -6,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "CornerBlock2",
+   "part": "Block",
+   "size": [
+    12,
+    5,
+    8
+   ],
+   "pos": [
+    78,
+    2.5,
+    -100
+   ],
+   "color": "#F2C6C0",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    30,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "NorthPen2",
+   "part": "Block",
+   "size": [
+    62,
+    4,
+    4
+   ],
+   "pos": [
+    42,
+    2.0,
+    -114
+   ],
+   "color": "#D9483B",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    -4,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "EdgeBook20",
+   "part": "Block",
+   "size": [
+    12,
+    9,
+    34
+   ],
+   "pos": [
+    135,
+    4.5,
+    -62
+   ],
+   "color": "#5B4A8C",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "EdgeBook21",
+   "part": "Block",
+   "size": [
+    12,
+    15,
+    28
+   ],
+   "pos": [
+    135,
+    7.5,
+    -28
+   ],
+   "color": "#3E7C86",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    4,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "EdgeBook22",
+   "part": "Block",
+   "size": [
+    12,
+    7,
+    58
+   ],
+   "pos": [
+    135,
+    3.5,
+    20
+   ],
+   "color": "#B5573E",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "EdgeBook23",
+   "part": "Block",
+   "size": [
+    12,
+    17,
+    38
+   ],
+   "pos": [
+    135,
+    8.5,
+    72
+   ],
+   "color": "#7A5BA8",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    4,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "SouthBook2",
+   "part": "Block",
+   "size": [
+    92,
+    11,
+    12
+   ],
+   "pos": [
+    60,
+    5.5,
+    112
+   ],
+   "color": "#3E7C86",
+   "material": "SmoothPlastic",
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "SouthNotes2",
+   "part": "Block",
+   "size": [
+    18,
+    4,
+    18
+   ],
+   "pos": [
+    100,
+    2.0,
+    84
+   ],
+   "color": "#FFE27A",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "Paper2",
+   "part": "Block",
+   "size": [
+    20,
+    0.1,
+    26
+   ],
+   "pos": [
+    62,
+    0.05,
+    36
+   ],
+   "color": "#F5F0E4",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    14,
+    0
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "LampBase",
+   "part": "Cylinder",
+   "size": [
+    3,
+    18,
+    18
+   ],
+   "pos": [
+    122,
+    1.5,
+    92
+   ],
+   "color": "#B58A3C",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "ignore": [
+    "overlap",
+    "float"
+   ]
+  },
+  {
+   "id": "LampArmLow",
+   "part": "Cylinder",
+   "size": [
+    77.363,
+    2.4,
+    2.4
+   ],
+   "pos": [
+    125.0,
+    40.5,
+    83.0
+   ],
+   "color": "#B58A3C",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    71.565,
+    75.803
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "LampArmHigh",
+   "part": "Cylinder",
+   "size": [
+    103.962,
+    2.4,
+    2.4
+   ],
+   "pos": [
+    81.0,
+    91.0,
+    56.0
+   ],
+   "color": "#B58A3C",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    159.044,
+    14.483
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  },
+  {
+   "id": "LampHead",
+   "part": "Cylinder",
+   "size": [
+    12,
+    40,
+    40
+   ],
+   "pos": [
+    28,
+    98,
+    36
+   ],
+   "color": "#D9A94A",
+   "material": "SmoothPlastic",
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "collide": false,
+   "ignore": [
+    "overlap",
+    "float",
+    "reach"
+   ]
+  }
+ ]
+}

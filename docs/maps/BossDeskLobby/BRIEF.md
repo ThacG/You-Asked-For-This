@@ -1,6 +1,6 @@
 # The Boss's Desk lobby brief
 
-**Status:** draft, waiting for Thac's approval. Nothing is built. Thac chose [concept v4A](../../../assets/previews/Lobby_Concept_v4A.png) on 29 December 2026. This replaces the dropped [Scrapyard lobby](../ScrapyardLobby/BRIEF.md).
+**Status:** Thac approved this brief on 29 December 2026, with one change: players spawn in the middle and the capsules face them. The plain layout is ready for Thac's review. No detail is built. Thac chose [concept v4A](../../../assets/previews/Lobby_Concept_v4A.png) on 29 December 2026. This replaces the dropped [Scrapyard lobby](../ScrapyardLobby/BRIEF.md).
 
 ![Concept v4A](../../../assets/previews/Lobby_Concept_v4A.png)
 
@@ -8,7 +8,7 @@
 
 To save on office space, the company shrank its staff. They now live in a tiny village on the boss's desk. It is late, the lamp is on and the giant chair is empty. Every job starts by climbing into something from the desk.
 
-**First five seconds:** players arrive on a raised notebook. They see five capsules with glowing mint pads, the smiling mug behind them and the giant dark office beyond.
+**First five seconds:** players arrive in the middle of the plaza. The capsules stand in a half ring around them with glowing mint pads, in front of the giant window and empty chair. The smiling mug is right behind them.
 
 ## What must be better than last time
 
@@ -23,7 +23,9 @@ Thac found the Scrapyard walls bland and disliked the overall look.
 
 ![Top-down plan](../../../assets/previews/BossDeskLobby_Plan.png)
 
-The play area is about 264 × 254 studs. North is at the top. [plan.py](plan.py) holds the positions and redraws the picture.
+The play area is 260 × 230 studs. North is at the top, and players face north when they spawn. [build_plan.py](../../../maps/BossDeskLobby/build_plan.py) holds every position. The [map README](../../../maps/BossDeskLobby/README.md) explains how to rebuild it.
+
+![Spawn view of the plain layout in Studio](../../../assets/previews/BossDeskLobby_Layout.jpg)
 
 | Place | What players do there | First version |
 | --- | --- | --- |
@@ -68,34 +70,35 @@ This lobby milestone covers the space, models, signs and launches. The host menu
 
 ## Targets
 
-The planned numbers are calculated from the plan. None has been tested in Studio.
+The planned numbers are calculated from the layout. On 29 December 2026 one desktop client in the private Studio place walked from spawn to every pad in 3.9 to 4.3 seconds, reached all four places and climbed the mug balcony without jumping. Output had no errors. Phones and several players are untested.
 
 | Check | Target | Planned |
 | --- | --- | --- |
-| Walk from spawn to a pad, at 16 studs per second | At most 5 seconds | 3.3 to 4.9 |
-| Walk from spawn to the plaza | At most 7 seconds | 6.1 |
-| Gap between neighbouring capsules | At least 10 studs | 12.8 to 20.8 |
+| Walk from spawn to a pad, at 16 studs per second | At most 5 seconds | 4.1 to 4.4 |
+| Walk from spawn to the shop, workshop, monitor or park | At most 8 seconds | About 6.3 to 6.7 in a straight line. The real route round the mug is longer. |
+| Gap between neighbouring capsules | At least 10 studs | 19.3 to 21.5 |
 | Boarding pad | Room for six avatars | 14 × 12 |
 | Stairs and bridges | At least 12 studs wide | 12 to 14 |
-| Mug seen from spawn | At least half | Top 28 of 36 studs |
-| Space above each capsule | Nothing in the launch path | Check in the layout |
+| Capsules seen from spawn | All five by turning less than 70 degrees each way | Three ahead. The stapler and snow globe are 66 degrees to the sides, so narrow screens must turn to see them. |
+| Pads seen from spawn | Visible over the plaza edge | Yes for the three in front. The plaza was lowered to 4 studs for this. |
+| Space above each capsule | Nothing in the launch path | Clear. The lamp hangs over the plaza. |
 | Whole lobby | At most 120,000 triangles, 1,500 instances and seven 1,024 px textures | Same limits as the last lobby |
 
 Single models stay under the [project limits](../../ASSET_PIPELINE.md). Large pieces such as the mug and bonsai are split into parts. The lobby must also be checked on a phone, with several players and with reduced effects.
 
 ## Steps and approvals
 
-1. **This brief.** Thac approves or changes it.
+1. **This brief.** Approved with one change.
 2. **Plain layout.** Simple blocks in Draft Pro, walked through in a private Studio place. Thac approves it before any detail.
 3. **First look.** The mug, the lunchbox capsule and the lighting are finished first. Thac approves the style before the rest is made.
 4. **Full build.** Remaining models, effects and sound.
 5. **Final review.** Thac and Mint. Uploading or publishing needs a separate yes.
 
-## Questions for Thac
+## Defaults in use
 
-Without an answer, the default is used.
+Thac asked for no other changes, so these stand.
 
-| Question | Default |
+| Question | Answer |
 | --- | --- |
 | Is "the company shrank its staff" the story? | Yes |
 | Are the five capsules and names right? | Yes |

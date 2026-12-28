@@ -25,7 +25,9 @@ Update the section below before stopping and after each milestone, since a limit
 - Lobby_Concept_v4B: the Wandering Head Office, a town on a giant tortoise above the clouds.
 - Lobby_Concept_v4C: Grocery Falls, a valley village among giant spilled groceries.
 
-**Chosen:** Thac picked v4A. The [Boss's Desk brief](../maps/BossDeskLobby/BRIEF.md) is drafted with a top-down plan and waits for approval. Its distances are calculated, not tested. Redraw the plan with docs/maps/BossDeskLobby/plan.py, which needs Pillow.
+**Chosen:** Thac picked v4A. The [Boss's Desk brief](../maps/BossDeskLobby/BRIEF.md) is approved, with players spawning in the middle and the capsules in a half ring facing them.
+
+**Plain layout:** built in Draft Pro from maps/BossDeskLobby and imported into a private place, assets/.local/BossDesk/BossDesk_Lab.rbxlx. Draft reported no errors or warnings. One desktop client reached every pad and place and climbed the mug balcony without jumping. It is blocks only, with daylight and review labels. Room code, lighting, models, effects and sound are not in it. The [map README](../../maps/BossDeskLobby/README.md) rebuilds it.
 
 **Scrapyard files:** docs/maps/ScrapyardLobby, maps/ScrapyardLobby, scripts/blender/scrapyard_lobby, vfx/PodLaunch, src/lobby, lobby.project.json and two captures in assets/previews. The default Rojo project does not map src/lobby, so the cloud place is unaffected.
 
@@ -41,6 +43,6 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Audio:** use ElevenLabs for music, voice lines and sound effects. Thac gave standing permission for anything sound related. The connector works in Claude Code. No audio has been generated.
 
-**Needed from Thac or Mint:** approval of the Boss's Desk brief, including its three questions.
+**Needed from Thac or Mint:** approval of the Boss's Desk plain layout.
 
-**Next:** After the brief is approved, show a plain Draft Pro layout and wait for approval before any detailed models or effects.
+**Next:** After the layout is approved, finish only the mug, the lunchbox capsule and the lighting, then show Thac before making the rest.
