@@ -4,9 +4,12 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | Players who die or fall return to the lift, or to the hazard setback point once the bird is caught | They were stranded under the market. A lift respawn after the catch would extract at once. |
+| 2026-12-29 | Agents may commit without asking each time. Pushing still needs authorisation. | Direction from Thac |
+| 2026-12-29 | Git LFS stores .blend, .fbx and PNG files under assets | Approved by Thac |
 | 2026-12-29 | AGENTS.md is canonical and CLAUDE.md imports it | Two instruction sets would drift apart |
 | 2026-12-29 | Shared state lives in docs/ai. Existing guides stay in place and are linked. | Either agent can resume without chat history, and moving guides would only break links |
-| 2026-12-29 | Agents never push without authorisation, and commit when asked | Direction from Thac. Replaces the earlier rule to push completed branches. |
+| 2026-12-29 | Agents never push without authorisation | Direction from Thac. Replaces the earlier rule to push completed branches. |
 | 2026-12-29 | Thac or Mint presses Export in Asset Studio | Uploads are permanent and belong to the studio group |
 | 2026-12-29 | Accept the toolbox at 7.3 as a supporting prop | The only failed check expects a grip near one end, which does not suit a toolbox |
 | 2026-12-29 | Keep the elevator rehearsal in a private local place, outside Rojo | Protects the playable prototype from test assets and scripts |

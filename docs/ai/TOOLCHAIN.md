@@ -4,7 +4,7 @@ Last checked 29 December 2026 on the Windows 11 workstation with an RTX 5070 Ti.
 
 | Tool | Version | Check | State |
 | --- | --- | --- | --- |
-| Rojo | CLI 7.7.0, plugin 7.8.1 | `rojo build` | Build passes and the server answers on 34872. The cloud place holds a Rojo session lock. Live change sync untested. |
+| Rojo | CLI 7.7.0, plugin 7.8.1 | `rojo build` | Build passes and the server answers on 34872. The cloud place holds a Rojo session lock. Live edits to src reach its Edit session, so test risky changes in a local build first. |
 | Blender and rust-blender-mcp | 5.2 LTS and 0.7.0 | `rust-blender-mcp doctor` | Connected in guarded mode |
 | Roblox Studio MCP | Bundled with Studio | List Studio instances | Connected |
 | Asset Studio | 0.8.3 | `asset.bat doctor` | No failures. Companion on 3077, plugin paired, upload configured. |
@@ -12,7 +12,7 @@ Last checked 29 December 2026 on the Windows 11 workstation with an RTX 5070 Ti.
 | Flare | 1.8.1 | `flare.bat doctor` | Activated. Its own cloud upload is not configured. |
 | Draft Pro | 1.0.5 | `draft.bat tier` | Works. Installed under Downloads, so do not move or clean that folder. |
 | Codex CLI and Claude Code | 0.170.0 and 2.1.358 | `--version` | Codex signed in |
-| Node, Git, Git LFS | 26.13.0, 2.55.0, 3.7.1 | `--version` | LFS patterns not agreed |
+| Node, Git, Git LFS | 26.13.0, 2.55.0, 3.7.1 | `--version` | LFS patterns are in .gitattributes |
 | Selene and StyLua | Unpinned | None | Rokit shims fail because no manifest lists them |
 
 ## Differences between agents
@@ -30,5 +30,5 @@ The `claude` command is not on PATH. The VS Code extension bundles it. After a p
 
 - The cloud game and the elevator lab can be open together. List instances and pass the studio ID on every call.
 - Plugin management APIs are denied to agents. To open Text to 3D, enable its widget in PluginGuiService, then use the plugin GUI tools.
-- Selecting an asset in the Library starts Showcase. Never press Export or read Settings fields.
+- Selecting an asset in the Library starts Showcase. Press Export only with explicit approval, and never read Settings fields. Textures can take several seconds to load.
 - Saving the cloud place creates a Roblox version. Saving the lab writes a local file.

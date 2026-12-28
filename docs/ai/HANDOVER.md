@@ -11,20 +11,22 @@ Codex and Claude Code alternate on this repository. When one reaches its usage l
 
 ## Handing over
 
-Update the section below before stopping and after each milestone, since a limit can arrive without warning. Record what is verified, what is only assumed, the next step, anything waiting on Thac or Mint, and local files outside Git. Leave uncommitted work described here. Name the agent in the trailer of any requested commit. Never record keys, tokens or session IDs.
+Update the section below before stopping and after each milestone, since a limit can arrive without warning. Record what is verified, what is only assumed, the next step, anything waiting on Thac or Mint, and local files outside Git. Leave uncommitted work described here. Name the agent in the commit trailer. Never record keys, tokens or session IDs.
 
 ## Latest session · 29 December 2026 · Claude Code
 
-**Completed:** verified the Asset Studio integration that Codex began, showcased and reviewed DG_MaintenanceToolbox_01, audited the source and both open places, and set up this shared documentation. No gameplay code changed.
+**Completed:** verified, exported and checked DG_MaintenanceToolbox_01 with approval from Thac. Set up this shared documentation and Git LFS. Fixed players being stranded under the market after dying or falling.
 
-**Files:** CLAUDE.md, AGENTS.md, README.md, docs/ai, the toolbox [card](../assets/DG_MaintenanceToolbox_01.md), and links in the setup and asset pipeline guides. PROGRESS.md became CURRENT_STATE.md and HANDOFF.md became this page.
+**Files:** src/server/Shift.server.lua, .gitattributes, DoubleGLiftPanel files, CLAUDE.md, AGENTS.md, README.md, docs/ai, the asset [cards](../assets/DG_MaintenanceToolbox_01.md) and the setup and asset pipeline guides.
 
-**Outside Git:** registered Studio and Blender MCP for Claude Code and installed its Flare skill. The Codex configuration is unchanged.
+**Gameplay change:** joining and respawning players now arrive in the lift. After a catch, dying or falling sends them to the same setback point as the hazard, so nobody can extract by resetting.
 
-**Tests:** contract cases passed 16 of 16. The Rojo build passed. Asset Studio, Blender and Anim Studio doctors reported no failures. Flare is activated, with its own cloud upload unconfigured. No playtest was run.
+**Outside Git:** registered Studio and Blender MCP for Claude Code and installed its Flare skill. The Codex configuration is unchanged. The exported toolbox is saved in the ignored lab file.
 
-**Remaining issues:** the toolbox export is pending. Reading the source suggests a respawn shortcut to extraction. Neither it nor multiplayer has been tested. See [tasks](TASKS.md).
+**Tests:** runtime tested with one client in a throwaway local place: joining, respawning and falling in both phases, extraction and the next round. The original script reproduced the fault. Contract cases passed 16 of 16, all source parsed and the Rojo build passed. Two clients, touch and the cloud place in Play mode are untested.
 
-**Needed from Thac:** press Export to Studio in the DG_Elevator_Lab window, not in the cloud game. Decide on Git LFS patterns for the untracked DoubleGLiftPanel files.
+**Git:** committed locally on feature/doubleg-development-pipeline. The branch has not been pushed. The source fix synced through Rojo to the open cloud place, which has not been published.
 
-**Next:** verify the exported toolbox. Then reproduce and fix the respawn shortcut and run a two-client supermarket playtest. Do not regenerate the toolbox.
+**Needed from Thac:** set the server size to 6 in the experience settings and approve a push when ready.
+
+**Next:** two-client supermarket playtest, then touch checks. See [tasks](TASKS.md). Do not regenerate or export the toolbox again.
