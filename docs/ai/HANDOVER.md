@@ -25,11 +25,13 @@ Update the section below before stopping and after each milestone, since a limit
 - Lobby_Concept_v4B: the Wandering Head Office, a town on a giant tortoise above the clouds.
 - Lobby_Concept_v4C: Grocery Falls, a valley village among giant spilled groceries.
 
-**Files:** docs/maps/ScrapyardLobby, maps/ScrapyardLobby, scripts/blender/scrapyard_lobby, vfx/PodLaunch, src/lobby, lobby.project.json and two captures in assets/previews. The default Rojo project does not map src/lobby, so the cloud place is unaffected.
+**Chosen:** Thac picked v4A. The [Boss's Desk brief](../maps/BossDeskLobby/BRIEF.md) is drafted with a top-down plan and waits for approval. Its distances are calculated, not tested. Redraw the plan with docs/maps/BossDeskLobby/plan.py, which needs Pillow.
+
+**Scrapyard files:** docs/maps/ScrapyardLobby, maps/ScrapyardLobby, scripts/blender/scrapyard_lobby, vfx/PodLaunch, src/lobby, lobby.project.json and two captures in assets/previews. The default Rojo project does not map src/lobby, so the cloud place is unaffected.
 
 **Outside Git:** models, textures and the lab place are in assets/.local/Scrapyard. Studio's content folder holds preview copies. The [map README](../../maps/ScrapyardLobby/README.md) rebuilds all of it.
 
-**Tests:** Draft reported no errors or warnings. One desktop client walked to every deck, launched all five capsules, overlapped two launches and was refused when pressing from off the deck. Every capsule returned and the effect cleaned up. Output had no errors. The measured numbers are in the [brief](../maps/ScrapyardLobby/BRIEF.md).
+**Scrapyard tests:** Draft reported no errors or warnings. One desktop client walked to every deck, launched all five capsules, overlapped two launches and was refused when pressing from off the deck. Every capsule returned and the effect cleaned up. Output had no errors. The measured numbers are in the [brief](../maps/ScrapyardLobby/BRIEF.md).
 
 **Not tested:** phones, several players, reduced motion, late joining, streaming on slow devices.
 
@@ -39,6 +41,6 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Audio:** use ElevenLabs for music, voice lines and sound effects. Thac gave standing permission for anything sound related. The connector works in Claude Code. No audio has been generated.
 
-**Needed from Thac or Mint:** a choice between concepts v4A, v4B and v4C, or changes to them.
+**Needed from Thac or Mint:** approval of the Boss's Desk brief, including its three questions.
 
-**Next:** After a concept is chosen, get the brief approved, then show a plain Draft Pro layout and wait for approval before any detailed models or effects.
+**Next:** After the brief is approved, show a plain Draft Pro layout and wait for approval before any detailed models or effects.

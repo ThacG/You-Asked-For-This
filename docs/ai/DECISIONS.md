@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | The new lobby is concept v4A, the Boss's Desk | Chosen by Thac |
 | 2026-12-29 | Lobbies avoid bland boxed-in walls. Aim for open layered spaces with a strong centrepiece, clear glowing pads and rich light. | Thac disliked the Scrapyard walls and overall look, and shared screenshots of two Roblox lobbies as the quality bar. Use them for quality only and keep our design original. |
 | 2026-12-29 | Agents may use ElevenLabs for anything sound related without asking each time | Standing permission from Thac. Check for an existing result first. |
 | 2026-12-29 | ElevenLabs drew the version 4 lobby concepts | Requested by Thac |
