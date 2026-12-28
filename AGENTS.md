@@ -1,0 +1,44 @@
+# DoubleG Studio · You Asked For This!
+
+Thac and Mint's original Roblox co-op game serves 1–6 players. The lift issues absurd contracts. Players explore, finish an objective, evade hazards and extract before closing. Preserve the tension, workplace comedy, cooperative rules and existing mechanics unless asked to change them.
+
+## Start here
+
+- Inspect Git status, branch, remotes, local changes and applicable instructions first. Read [progress](docs/PROGRESS.md), [design](docs/DESIGN.md), [architecture and setup](docs/DEVELOPMENT_SETUP.md), [assets](docs/ASSETS.md) and affected source before substantial changes. Separate plans from shipped behavior.
+- Work independently within scope. Reuse working systems, diagnose failures, try safe alternatives and continue independent work. Report material assumptions, evidence, blockers and the smallest manual step left. Keep docs and progress current, including tools, verified work, open tasks and next milestone.
+- Read the installed skill and relevant local guide before using any purchased tool. Discover paths at run time and confirm syntax with local help. Prefer the following tools when suitable. Explain unavailable capabilities and fallbacks. Use native Luau, UI, lighting or tweens when simpler. Greybox layouts freely during validation. Explain limitations before substituting primitive Parts for a finished custom model.
+
+## Production tools
+
+| Tool | Default responsibility |
+| --- | --- |
+| Draft Pro | Whole maps, lobby architecture, buildings, interiors, modular levels, supported terrain planning, routes, sightlines, composition, generated asset placement, inspection and iteration |
+| Standalone Roblox Asset Studio | First choice for individual stylised meshes, collectibles, furniture, interactive props, weapons, industrial equipment, decorations, trees, rocks, creatures, monsters and static character forms where supported. Preserve Draft's bundled fallback and dependencies. |
+| Blender MCP | Precision and hero work, vehicles, mechanical details, separating moving components, correcting generated assets, custom characters, retopology, UVs, textures, skinning, rigging, optimisation, VFX meshes and renders |
+| Roblox Anim Studio | Compatible rig animation for characters and NPCs, idles, locomotion, carrying, combat, paired interactions, supported creatures, cinematics, markers, previews and lint |
+| Flare | Procedural textures, animated meshes, particles, environmental, ability, teleport, spawn, objective and hazard effects, cinematic transitions, lift and marker-synced VFX |
+| Roblox Studio MCP | Identify the exact place, inspect and configure instances, verify imports, integrate gameplay, playtest, inspect Output and capture evidence |
+| Rojo | Reproducible Git-managed source sync. Verify the running project before serving. Avoid duplicate servers. Keep manual Workspace content outside the default mapping. |
+
+## Visual and production gates
+
+- Follow [art direction](docs/ART_DIRECTION.md). Use chunky industrial silhouettes, intentional bevels, retro technology, readable warnings, corporate jokes and environmental clues. Mint signals safety, success and extraction, yellow objectives, red immediate danger and blue information. Pair colour with shape, text, sound or movement.
+- Follow [map workflow](docs/MAP_WORKFLOW.md). Start from the approved brief and concept, player experience, top-down routes, landmarks, objectives and avatar scale. Validate the greybox in Studio for traversal, sightlines, camera collision, multiplayer spacing, mobile and accessibility before detailing. Then assemble reusable modules, props, storytelling, lighting, effects and ambience. Optimise, playtest and review captures.
+- Follow [asset pipeline](docs/ASSET_PIPELINE.md) for every substantial mesh. Plan dimensions in studs, budget, pivots, collision and moving parts. Use supplied art and inspect important references before sculpting. Run one Asset Studio Blender build at a time with authenticated Codex, standard quality by default. Avoid batches without an explicit request. Preserve successful versions and limit paid refinements to one or two. Inspect previews and reports yourself. Respect ceilings of 2,000 prop, 3,500 creature and 5,000 environment triangles for generated assets. Target 8/10 for production, 9 for heroes. Six is prototype only, seven supporting.
+- Preserve editable sources and meaningful names. Apply appropriate transforms, inspect topology, shading, normals, UVs and texture use. Simplify, share materials, separate collision and interactive parts. Check materials and SurfaceAppearance in Studio beside an avatar. Blender shaders need explicit verification. Treat generated creatures as static until rigging, weights and deformation are verified.
+- Follow [animation](docs/ANIMATION_WORKFLOW.md). Verify purpose, rig, anticipation, weight, momentum, easing, foot contact, clipping, recovery, transitions, loops and markers. Use TweenService for doors and buttons. Synchronise sound and Flare on a shared timeline or markers. Server gameplay must never depend on client markers.
+- Follow the [Story Method](https://flare.klerbuilds.com/guides/story-method/) and [VFX workflow](docs/VFX_WORKFLOW.md). Plan purpose, timing, space, audience, cost, cancellation and cleanup. Read the silhouette at normal speed. Avoid particle spam, excessive bloom, constant shake and unnecessary camera control. Support reduced effects.
+
+## Code and evidence
+
+- Keep the server authoritative for match state, objectives, extraction, contracts, currency, purchases, inventory ownership, damage and rewards. Validate every remote's caller, input, state, distance, rate and cooldown. Clients handle input, UI, camera, animation and presentation.
+- Prefer modular typed Luau where compatible. Avoid duplicate systems, mutable globals, runaway loops and needless per-frame work. Disconnect events and cancel tasks, tweens and effects on interruption. Rounds must reset repeatedly.
+- Design for mobile, desktop and multiple players. Profile instances, triangles, texture memory, draw calls, particles, physics, collision, animation, network, streaming, script time and leaks. Simplify distant assets and cull offscreen effects where practical. Back performance claims with measurements.
+- Follow [QA](docs/QA.md). Run relevant tests, syntax and available static checks. Inspect Output, Play mode, multiplayer and touch where possible. Check cancellation, reset, regressions and visual evidence. Never invent imports, IDs, results, captures or FPS. State missing coverage.
+- Use a separate private place for experiments. Verify instance, file, place ID and mode before any Studio edit. Guard unfinished code with RunService:IsStudio() and isolate it from the prototype. Protect unsaved work in Studio and Blender.
+
+## Git, credentials and licensing
+
+Use the existing GitHub Desktop clone. Preserve all unrelated work. Branch substantial work under feature/, fix/, assets/, animation/, vfx/, map/ or chore/. Review staged files, make meaningful commits and push completed branches. Check LFS suitability and agree patterns before large binaries. Never force push, rewrite unrelated history, delete unrelated files or merge to main without permission.
+
+Keep paid tools, installers, vendor source and skills, dependencies, activation records, tokens, payment data, caches and machine configuration out of Git. Respect each licence. Use local paths and environment settings. Never ask for secrets in chat or print them. Keep Gumroad, Roblox, Discord, OpenAI, Railway and Supabase credentials private. Never use bot keys, production credentials or unapproved paid APIs for generation. Obtain explicit approval before changing production access, activation ownership, security or publishing settings, uploading assets or publishing games or animations. Never copy vendor documentation into this repo.

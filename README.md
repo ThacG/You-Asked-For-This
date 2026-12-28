@@ -12,3 +12,7 @@ The server owns the clock, proximity checks and result. A five-second interval s
 
 See [design](docs/DESIGN.md), [production checklist](docs/QA.md) and [asset guide](docs/ASSETS.md).
 For source models and Studio exports, follow the [Blender setup and handoff](docs/BLENDER_SETUP.md).
+
+## DoubleG development
+
+Start with the [repository instructions](AGENTS.md), [current progress](docs/PROGRESS.md) and [workstation guide](docs/DEVELOPMENT_SETUP.md). See [art direction](docs/ART_DIRECTION.md), [maps](docs/MAP_WORKFLOW.md), [meshes](docs/ASSET_PIPELINE.md), [animation](docs/ANIMATION_WORKFLOW.md) and [effects](docs/VFX_WORKFLOW.md). The [private elevator rehearsal](tests/elevator/README.md) is separate from the supermarket and the default Rojo project.

@@ -1,0 +1,127 @@
+{
+  "draft": 1,
+  "name": "DGDispatch",
+  "size": [
+    32,
+    32
+  ],
+  "spawn": [
+    0,
+    3.5,
+    10
+  ],
+  "reach": {
+    "targets": [
+      [
+        6.5,
+        1,
+        -8
+      ],
+      [
+        0,
+        1,
+        -9
+      ]
+    ],
+    "clearance": 5,
+    "no_jump": true
+  },
+  "cameras": {
+    "approach": {
+      "pos": [
+        -5,
+        6,
+        10
+      ],
+      "target": [
+        1,
+        5,
+        -12
+      ],
+      "fov": 62
+    },
+    "controls": {
+      "pos": [
+        -1,
+        5,
+        -3
+      ],
+      "target": [
+        5,
+        4,
+        -12
+      ],
+      "fov": 55
+    }
+  },
+  "lights": [
+    {
+      "id": "West",
+      "pos": [
+        -8,
+        14,
+        -4
+      ],
+      "brightness": 1.8,
+      "range": 26,
+      "color": "#ddedff"
+    },
+    {
+      "id": "East",
+      "pos": [
+        8,
+        14,
+        -4
+      ],
+      "brightness": 1.8,
+      "range": 26,
+      "color": "#ddedff"
+    }
+  ],
+  "pieces": [
+    {"id":"Deck","part":"Block","size":[32,1,32],"pos":[0,-0.5,0],"color":"#20262D","material":"Concrete"},
+    {"id":"Ceiling","part":"Block","size":[32,0.5,32],"pos":[0,17.75,0],"color":"#64717C","material":"Metal"},
+    {"id":"LSide0","part":"Block","size":[0.5,17.5,8],"pos":[-15.75,8.75,-12],"color":"#475465","material":"Metal"},
+    {"id":"LSide1","part":"Block","size":[0.5,17.5,8],"pos":[-15.75,8.75,-4],"color":"#64717C","material":"Metal"},
+    {"id":"LSide2","part":"Block","size":[0.5,17.5,8],"pos":[-15.75,8.75,4],"color":"#475465","material":"Metal"},
+    {"id":"LSide3","part":"Block","size":[0.5,17.5,8],"pos":[-15.75,8.75,12],"color":"#64717C","material":"Metal"},
+    {"id":"LLobby","part":"Block","size":[9.5,17.5,1],"pos":[-10.75,8.75,-13],"color":"#64717C","material":"Metal"},
+    {"id":"LFrame","part":"Block","size":[1,12,2],"pos":[-5.5,6,-12.5],"color":"#20262D","material":"Metal"},
+    {"id":"LDoor","part":"Block","size":[5,11,0.5],"pos":[-2.5,5.5,-12.55],"color":"#8996A0","material":"Metal"},
+    {"id":"LRail","part":"Block","size":[0.16,10,0.12],"pos":[-5.5,5.5,-11.44],"color":"#398AFF","material":"Neon"},
+    {"id":"LLight","part":"Block","size":[1,0.4,14],"pos":[-8,17.3,-4],"color":"#EFE6D2","material":"Neon"},
+    {"id":"LTrim0","part":"Block","size":[9.5,0.12,0.2],"pos":[-10.75,1,-12.4],"color":"#20262D","material":"Metal"},
+    {"id":"LTrim1","part":"Block","size":[9.5,0.12,0.2],"pos":[-10.75,5,-12.4],"color":"#20262D","material":"Metal"},
+    {"id":"LTrim2","part":"Block","size":[9.5,0.12,0.2],"pos":[-10.75,9,-12.4],"color":"#20262D","material":"Metal"},
+    {"id":"LTrim3","part":"Block","size":[9.5,0.12,0.2],"pos":[-10.75,13,-12.4],"color":"#20262D","material":"Metal"},
+    {"id":"RSide0","part":"Block","size":[0.5,17.5,8],"pos":[15.75,8.75,-12],"color":"#475465","material":"Metal"},
+    {"id":"RSide1","part":"Block","size":[0.5,17.5,8],"pos":[15.75,8.75,-4],"color":"#64717C","material":"Metal"},
+    {"id":"RSide2","part":"Block","size":[0.5,17.5,8],"pos":[15.75,8.75,4],"color":"#475465","material":"Metal"},
+    {"id":"RSide3","part":"Block","size":[0.5,17.5,8],"pos":[15.75,8.75,12],"color":"#64717C","material":"Metal"},
+    {"id":"RLobby","part":"Block","size":[9.5,17.5,1],"pos":[10.75,8.75,-13],"color":"#64717C","material":"Metal"},
+    {"id":"RFrame","part":"Block","size":[1,12,2],"pos":[5.5,6,-12.5],"color":"#20262D","material":"Metal"},
+    {"id":"RDoor","part":"Block","size":[5,11,0.5],"pos":[2.5,5.5,-12.55],"color":"#8996A0","material":"Metal"},
+    {"id":"RRail","part":"Block","size":[0.16,10,0.12],"pos":[5.5,5.5,-11.44],"color":"#398AFF","material":"Neon"},
+    {"id":"RLight","part":"Block","size":[1,0.4,14],"pos":[8,17.3,-4],"color":"#EFE6D2","material":"Neon"},
+    {"id":"RTrim0","part":"Block","size":[9.5,0.12,0.2],"pos":[10.75,1,-12.4],"color":"#20262D","material":"Metal"},
+    {"id":"RTrim1","part":"Block","size":[7,0.12,0.2],"pos":[12,5,-12.4],"color":"#20262D","material":"Metal"},
+    {"id":"RTrim2","part":"Block","size":[9.5,0.12,0.2],"pos":[10.75,9,-12.4],"color":"#20262D","material":"Metal"},
+    {"id":"RTrim3","part":"Block","size":[9.5,0.12,0.2],"pos":[10.75,13,-12.4],"color":"#20262D","material":"Metal"},
+    {"id":"Overhead","part":"Block","size":[12,5.5,1],"pos":[0,14.75,-13],"color":"#20262D","material":"Metal"},
+    {"id":"Lintel","part":"Block","size":[10,1,2],"pos":[0,11.5,-12.5],"color":"#20262D","material":"Metal"},
+    {"id":"North","part":"Block","size":[31,17.5,0.5],"pos":[0,8.75,-15.75],"color":"#20262D","material":"Metal"},
+    {"id":"South","part":"Block","size":[31,17.5,0.5],"pos":[0,8.75,15.75],"color":"#64717C","material":"Metal"},
+    {"id":"Mount","part":"Block","size":[2,4.1,0.5],"pos":[7.5,3.75,-12.25],"color":"#20262D","material":"Metal"},
+    {"id":"Gauge5","part":"Block","size":[2,5,1],"pos":[12,2.5,-7],"color":"#EFE6D2","material":"Metal"},
+    {"id":"Hazard0","part":"Block","size":[0.47,0.8,0.14],"pos":[-4.5,11.5,-11.42],"color":"#FFCA38","material":"SmoothPlastic","rot":[0,0,-24]},
+    {"id":"Hazard1","part":"Block","size":[0.47,0.8,0.14],"pos":[-3.5,11.5,-11.42],"color":"#FFCA38","material":"SmoothPlastic","rot":[0,0,-24]},
+    {"id":"Hazard2","part":"Block","size":[0.47,0.8,0.14],"pos":[-2.5,11.5,-11.42],"color":"#FFCA38","material":"SmoothPlastic","rot":[0,0,-24]},
+    {"id":"Hazard3","part":"Block","size":[0.47,0.8,0.14],"pos":[-1.5,11.5,-11.42],"color":"#FFCA38","material":"SmoothPlastic","rot":[0,0,-24]},
+    {"id":"Hazard4","part":"Block","size":[0.47,0.8,0.14],"pos":[-0.5,11.5,-11.42],"color":"#FFCA38","material":"SmoothPlastic","rot":[0,0,-24]},
+    {"id":"Hazard5","part":"Block","size":[0.47,0.8,0.14],"pos":[0.5,11.5,-11.42],"color":"#FFCA38","material":"SmoothPlastic","rot":[0,0,-24]},
+    {"id":"Hazard6","part":"Block","size":[0.47,0.8,0.14],"pos":[1.5,11.5,-11.42],"color":"#FFCA38","material":"SmoothPlastic","rot":[0,0,-24]},
+    {"id":"Hazard7","part":"Block","size":[0.47,0.8,0.14],"pos":[2.5,11.5,-11.42],"color":"#FFCA38","material":"SmoothPlastic","rot":[0,0,-24]},
+    {"id":"Hazard8","part":"Block","size":[0.47,0.8,0.14],"pos":[3.5,11.5,-11.42],"color":"#FFCA38","material":"SmoothPlastic","rot":[0,0,-24]},
+    {"id":"Hazard9","part":"Block","size":[0.47,0.8,0.14],"pos":[4.5,11.5,-11.42],"color":"#FFCA38","material":"SmoothPlastic","rot":[0,0,-24]}
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "name": "DGPress",
+  "rig": "R15",
+  "prop": "none",
+  "style": "martial_clean",
+  "alive": 0,
+  "overlap_f": 0,
+  "beats": [
+    {
+      "name": "ready",
+      "f": 0,
+      "pose": "neutral"
+    },
+    {
+      "name": "prepare",
+      "f": 7,
+      "chest": {
+        "pitch": 2,
+        "yaw": 4
+      },
+      "hand_R": {
+        "pos": [
+          1.13,
+          2.42,
+          -0.36
+        ]
+      }
+    },
+    {
+      "name": "reach",
+      "f": 14,
+      "chest": {
+        "yaw": -5,
+        "pitch": 5
+      },
+      "hand_R": {
+        "pos": [
+          0.99,
+          3.32,
+          -1.18
+        ]
+      }
+    },
+    {
+      "name": "press",
+      "f": 19,
+      "marker": "ButtonPress",
+      "chest": {
+        "yaw": -10,
+        "pitch": 7
+      },
+      "hand_R": {
+        "pos": [
+          0.85,
+          3.62,
+          -1.82
+        ]
+      }
+    },
+    {
+      "name": "settle",
+      "f": 22,
+      "hand_R": {
+        "pos": [
+          0.85,
+          3.62,
+          -1.82
+        ]
+      }
+    },
+    {
+      "name": "withdraw",
+      "f": 30,
+      "chest": {
+        "yaw": -2,
+        "pitch": 3
+      },
+      "hand_R": {
+        "pos": [
+          1.08,
+          2.88,
+          -0.73
+        ]
+      }
+    },
+    {
+      "name": "rest",
+      "f": 41,
+      "pose": "neutral",
+      "marker": "Recover"
+    }
+  ]
+}
