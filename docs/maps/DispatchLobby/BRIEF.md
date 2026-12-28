@@ -13,16 +13,20 @@ The lobby is a shared social space with several room capsules. It has no lift. T
 
 Proposed additions, not yet approved: a friends-only or public setting, and a leave button for everyone.
 
-Thac also found the lifts and pods too bland. Each capsule therefore needs its own silhouette and personality. Concept art must be illustrated images, not Blender renders.
+Thac also found the lifts and pods too bland. Each capsule therefore needs its own silhouette and personality.
 
 | Take | Idea |
 | --- | --- |
-| A. Capsule Machine | A building-sized toy capsule machine rolls themed ball rooms onto pads around a plaza |
-| B. Scrapyard Launchpad | Mismatched rockets built from a shopping trolley, toaster, submarine, egg and vending machine |
-| C. Sky Dock | Flying capsules moored to a floating island station |
-| D. Monster Depot | Friendly giant creatures carry the capsules in an underground night station |
+| [A. Capsule Machine](../../../assets/previews/Lobby_Concept_v3A.png) | A building-sized toy capsule machine rolls themed ball rooms onto pads around a plaza |
+| [B. Scrapyard Launchpad](../../../assets/previews/Lobby_Concept_v3B.png) | Mismatched rockets built from a shopping trolley, toaster, submarine, egg and vending machine |
+| [C. Sky Dock](../../../assets/previews/Lobby_Concept_v3C.png) | Flying capsules moored to a floating island station |
+| [D. Monster Depot](../../../assets/previews/Lobby_Concept_v3D.png) | Friendly giant creatures carry the capsules in an underground night station |
 
-Prompts are in [concept_prompts_v3.py](concept_prompts_v3.py). Layout, size and acceptance numbers follow once a take is chosen.
+All four are drawn. Codex was the only image generator available and was locked, so Thac asked for them in Blender. They have ink lines and a painted finish. The editable scenes are the Lobby_Concept_v3 files in assets/blender/environments, and the [build scripts](../../../scripts/blender/lobby_v3) recreate them. They are concept massing, not game-ready assets.
+
+**Recommendation, not yet approved:** B, the Scrapyard Launchpad.
+
+Optional Codex prompts for the same takes are in [concept_prompts_v3.py](concept_prompts_v3.py). That script skips a take whose PNG already exists in its output folder. Layout, size and acceptance numbers follow once a take is chosen.
 
 # Superseded: versions 1 and 2
 

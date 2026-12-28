@@ -15,9 +15,9 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 29 December 2026 · Claude Code
 
-**Completed:** drew five version 2 lobby concepts in Blender, takes A to E, with the futuristic layer Thac asked for. Earlier the same day: wrote the Dispatch HQ lobby [brief](../maps/DispatchLobby/BRIEF.md) and concept version 1, exported and verified the toolbox, set up shared documentation and Git LFS, and fixed respawning.
+**Completed:** drew four version 3 lobby concepts in Blender with ink lines and a painted finish. Each shows several themed room capsules and no lift. Earlier the same day: concept versions 1 and 2, both rejected, the toolbox export, shared documentation, Git LFS and the respawn fix.
 
-**Files:** docs/maps/DispatchLobby, the DispatchLobby_Concept files in assets/previews and assets/blender/environments, scripts/blender/dispatch_lobby_v2, scripts/blender/dispatch_lobby_concept.py, CLAUDE.md and docs/ai.
+**Files:** docs/maps/DispatchLobby, the Lobby_Concept_v3 files in assets/previews and assets/blender/environments, scripts/blender/lobby_v3, which imports scripts/blender/dispatch_lobby_v2/kit.py, and docs/ai.
 
 **Outside Git:** Blender MCP for Claude Code moved from local to user scope. The Codex registration is unchanged. The exported toolbox is saved in the ignored lab file.
 
@@ -25,10 +25,10 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Git:** the lobby work is committed locally on feature/doubleg-development-pipeline and not pushed.
 
-**Feedback:** Thac rejected all lobby concepts so far. The lobby needs several room capsules where a host sets the player count, then launches the group into the real game. It needs no lift, bolder capsule designs, and illustrated images instead of Blender renders.
+**Feedback:** Thac rejected versions 1 and 2. The lobby needs several room capsules where a host sets the player count, then launches the group into the real game. It needs no lift and bolder capsule designs. Thac first asked for illustrated images, then asked for Blender because Codex was the only image generator and was locked.
 
-**Waiting:** the Codex image limit resets at 05:56 on 29 December 2026. Claude Code scheduled the four version 3 takes for shortly after 06:00, but only while its session stays open. Check assets/previews for Lobby_Concept_v3 files first, then draw only the missing ones with docs/maps/DispatchLobby/concept_prompts_v3.py, using the Python in the Draft install.
+**Waiting:** nothing is scheduled. The planned Codex image run was cancelled.
 
-**Needed from Thac or Mint:** choose a version 3 take once drawn.
+**Needed from Thac or Mint:** choose a version 3 take or a mix. The recommendation is B, the Scrapyard Launchpad.
 
-**Next:** draw and review the version 3 takes. After one is chosen, write its layout and numbers in the brief, get approval, then greybox in Draft Pro. Do not regenerate or export the toolbox again.
+**Next:** write the layout and numbers for the chosen take in the brief, get approval, then greybox in Draft Pro. Render the concept scenes one at a time, since two at once ran out of GPU memory. Do not regenerate or export the toolbox again.
