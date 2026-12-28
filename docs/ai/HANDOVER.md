@@ -25,8 +25,8 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Tests:** runtime tested with one client in a throwaway local place: joining, respawning and falling in both phases, extraction and the next round. The original script reproduced the fault. Contract cases passed 16 of 16, all source parsed and the Rojo build passed. Two clients, touch and the cloud place in Play mode are untested.
 
-**Git:** committed locally on feature/doubleg-development-pipeline. The branch has not been pushed. The source fix synced through Rojo to the open cloud place, which has not been published.
+**Git:** feature/doubleg-development-pipeline is pushed to GitHub with its LFS files. No pull request is open. The source fix synced through Rojo to the open cloud place, which has not been published.
 
-**Needed from Thac:** set the server size to 6 in the experience settings and approve a push when ready.
+**Needed from Thac:** choose a lobby concept direction. The server size and two-client test are deferred.
 
-**Next:** two-client supermarket playtest, then touch checks. See [tasks](TASKS.md). Do not regenerate or export the toolbox again.
+**Next:** lobby brief and concept art, then the greybox. See the roadmap in [tasks](TASKS.md). Do not regenerate or export the toolbox again.
