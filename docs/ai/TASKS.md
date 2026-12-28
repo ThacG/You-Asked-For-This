@@ -21,8 +21,8 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
-| 1 | Lobby brief and concept art | In progress | [Brief](../maps/DispatchLobby/BRIEF.md) and concept version 1 await approval. |
-| 1 | Lobby greybox | Blocked | Needs approval of the brief and concept |
+| 1 | Lobby brief and concept art | In progress | Version 1 was too simple. Three illustrated version 2 takes are planned. See the [brief](../maps/DispatchLobby/BRIEF.md). |
+| 1 | Lobby greybox | Blocked | Needs a chosen version 2 take and a revised layout |
 | 3 | Playtest the supermarket with two clients | Planned | Deferred by Thac. Follow [QA](../QA.md). Include simultaneous catches, disconnects and resets. |
 | 2 | Touch, small-screen and low-end checks | Planned | Supermarket and elevator lab |
 | 3 | Set the server size to 6 | Planned | Deferred by Thac. Players.MaxPlayers read 60 in the cloud place, but the design is 1 to 6. Change it in the experience settings. |

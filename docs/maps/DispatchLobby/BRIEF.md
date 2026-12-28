@@ -2,6 +2,28 @@
 
 **Status:** draft. Thac chose the direction on 29 December 2026: a cheerful company lobby with pneumatic tubes carrying requests to the contract board. Layout, numbers and concept art still need approval. Building starts after that.
 
+**Feedback on version 1:** Thac found it too simple, wants more space for later and prefers a few illustrated concepts. The layout and acceptance numbers below describe version 1 and will be redrawn around the chosen version 2 take.
+
+## Version 2 direction
+
+A multi-level headquarters with room to grow. These numbers are proposals.
+
+| Topic | Proposal |
+| --- | --- |
+| Footprint | About 120 × 100 studs, with a central hall up to 40 high |
+| Levels | Main floor plus a mezzanine reached by broad stairs |
+| Open at launch | Lift hall, reception, request counter and staff room |
+| Reserved for later | Staff shop, trophy or leaderboard area and an events bay behind striped shutters |
+| Small groups | The main route stays short, about 4 to 5 seconds from spawn to lift, so one player never crosses empty space |
+
+| Take | Idea | Strength | Risk |
+| --- | --- | --- | --- |
+| A. Grand Atrium | Bright three-storey company hall with balconies and a lift tower | Easiest to read and expand | Can feel ordinary without strong jokes |
+| B. Request Machine | The tubes become a giant sorting machine around the lift | Most distinctive and tied to player ideas | Most moving parts and the highest mobile cost |
+| C. The Shaft | Round hall and bridge around a vast lift shaft | Strongest tension and spectacle | Needs railings, fall recovery and careful cameras |
+
+Prompts and the drawing command are in [concept_prompts.py](concept_prompts.py).
+
 ## Experience
 
 Up to six new employees arrive at a proud, tidy company that has badly underestimated its work. The lift is the biggest thing in the room and always in view. Request capsules rattle overhead and drop into the board, which flips to the next absurd contract.
@@ -18,7 +40,7 @@ Up to six new employees arrive at a proud, tidy company that has badly underesti
 | Players | 1 to 6, desktop and mobile | Project |
 | Style and palette | [Art direction](../../ART_DIRECTION.md) | Project |
 | Landmark | Oversized industrial lift under a split-flap contract board | Proposed |
-| Size | 64 × 56 studs, ceiling 24 | Default, not asked |
+| Size | Version 1 used 64 × 56 studs, ceiling 24 | Superseded by the larger version 2 proposal |
 | Lighting | Warm daytime office light, cooler glow inside the lift, no darkness in routes | Default, not asked |
 | Density | Clutter against the walls. The centre route stays clear. | Default, not asked |
 | Construction | Parts for walls and floors, Blender for the lift, Asset Studio for props | Project |
