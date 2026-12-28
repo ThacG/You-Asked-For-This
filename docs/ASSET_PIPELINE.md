@@ -34,7 +34,7 @@ For a fast single invocation the supported alternative is `asset.bat make`. Chec
 
 ## Studio and publishing
 
-In the intended private Studio window, use Text to 3D → Library → Refresh → Showcase. Compare against R15 and the room. Verify scale, orientation, contact with the ground, pivot, collision, shading, camera and repeated cost via MCP. A successful local preview proves only that preview path.
+In the intended private Studio window, use Text to 3D → Library → Refresh → Showcase. Selecting a finished asset in the Library starts its Showcase. An agent can open the plugin by enabling its PluginGuiService widget through Studio MCP. Never press Export or read the Settings fields. Compare against R15 and the room. Verify scale, orientation, contact with the ground, pivot, collision, shading, camera and repeated cost via MCP. A successful local preview proves only that preview path.
 
 The CLI has no upload command. Export in the plugin is a separate creator action. Obtain explicit approval for the owner, destination and assets before any upload. The owner supplies credentials privately in the appropriate UI. Never ask for a key in chat. Verify resulting assets and SurfaceAppearance in Studio and record real IDs only after review.
 
