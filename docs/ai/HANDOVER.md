@@ -25,10 +25,10 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Git:** the lobby work is committed locally on feature/doubleg-development-pipeline and not pushed.
 
-**Feedback:** Thac found version 1 too simple, wants more space for later and a cooler, more futuristic design. Thac said the drawings do not have to come from Codex, so the takes are Blender renders with a painterly pass.
+**Feedback:** Thac rejected all lobby concepts so far. The lobby needs several room capsules where a host sets the player count, then launches the group into the real game. It needs no lift, bolder capsule designs, and illustrated images instead of Blender renders.
 
-**Waiting:** nothing is scheduled. The planned Codex image run was cancelled. Do not redraw the takes unless asked.
+**Waiting:** the Codex image limit resets at 05:56 on 29 December 2026. Claude Code scheduled the four version 3 takes for shortly after 06:00, but only while its session stays open. Check assets/previews for Lobby_Concept_v3 files first, then draw only the missing ones with docs/maps/DispatchLobby/concept_prompts_v3.py, using the Python in the Draft install.
 
-**Needed from Thac or Mint:** choose a version 2 take or a mix. The recommendation is E with D's launch capsule as the lift.
+**Needed from Thac or Mint:** choose a version 3 take once drawn.
 
-**Next:** redraw the layout and numbers in the brief around the chosen take, get approval, then greybox in Draft Pro. Do not regenerate or export the toolbox again.
+**Next:** draw and review the version 3 takes. After one is chosen, write its layout and numbers in the brief, get approval, then greybox in Draft Pro. Do not regenerate or export the toolbox again.

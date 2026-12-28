@@ -1,8 +1,30 @@
 # Dispatch HQ lobby brief
 
-**Status:** draft. Thac chose the direction on 29 December 2026: a cheerful company lobby with pneumatic tubes carrying requests to the contract board. Layout, numbers and concept art still need approval. Building starts after that.
+**Status:** draft, direction changed on 29 December 2026. Thac rejected concept versions 1 and 2, including the central lift. Version 3 below is current. Everything under "Superseded" is history and must not be built.
 
-**Feedback on version 1:** Thac found it too simple, wants more space for later and prefers a few illustrated concepts. The layout and acceptance numbers below describe version 1 and will be redrawn around the chosen version 2 take.
+## Version 3 direction
+
+The lobby is a shared social space with several room capsules. It has no lift. Thac's reference for the flow is the lobby in A Dusty Trip. The steps below come from Thac's description, not from a check of that game.
+
+1. A player steps onto the pad of a free capsule and becomes its host.
+2. The host sets the number of players, from 1 to 6.
+3. Others step in. A sign above the capsule shows the count.
+4. The host starts, the capsule launches and the group is teleported to the real game.
+
+Proposed additions, not yet approved: a friends-only or public setting, and a leave button for everyone.
+
+Thac also found the lifts and pods too bland. Each capsule therefore needs its own silhouette and personality. Concept art must be illustrated images, not Blender renders.
+
+| Take | Idea |
+| --- | --- |
+| A. Capsule Machine | A building-sized toy capsule machine rolls themed ball rooms onto pads around a plaza |
+| B. Scrapyard Launchpad | Mismatched rockets built from a shopping trolley, toaster, submarine, egg and vending machine |
+| C. Sky Dock | Flying capsules moored to a floating island station |
+| D. Monster Depot | Friendly giant creatures carry the capsules in an underground night station |
+
+Prompts are in [concept_prompts_v3.py](concept_prompts_v3.py). Layout, size and acceptance numbers follow once a take is chosen.
+
+# Superseded: versions 1 and 2
 
 ## Version 2 direction
 

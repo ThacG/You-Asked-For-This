@@ -8,7 +8,7 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 
 1. Visual identity and lobby concept art. **Current.**
 2. Lobby greybox and player flow
-3. Functional elevator and matchmaking
+3. Room capsules and matchmaking, with a teleport to the real game
 4. Modular Blender environment assets
 5. Production-quality lobby
 6. Production supermarket map
@@ -21,8 +21,8 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
-| 1 | Lobby brief and concept art | In progress | Version 1 was too simple. Five version 2 takes with a futuristic layer are drawn. Waiting for a choice. See the [brief](../maps/DispatchLobby/BRIEF.md). |
-| 1 | Lobby greybox | Blocked | Needs a chosen version 2 take and a revised layout |
+| 1 | Lobby brief and concept art | In progress | Version 1 was too simple. Thac rejected versions 1 and 2. Version 3 has several room capsules and no lift. Four illustrated takes are waiting to be drawn. See the [brief](../maps/DispatchLobby/BRIEF.md). |
+| 1 | Lobby greybox | Blocked | Needs a chosen version 3 take and a new layout |
 | 3 | Playtest the supermarket with two clients | Planned | Deferred by Thac. Follow [QA](../QA.md). Include simultaneous catches, disconnects and resets. |
 | 2 | Touch, small-screen and low-end checks | Planned | Supermarket and elevator lab |
 | 3 | Set the server size to 6 | Planned | Deferred by Thac. Players.MaxPlayers read 60 in the cloud place, but the design is 1 to 6. Change it in the experience settings. |
