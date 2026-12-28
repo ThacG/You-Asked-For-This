@@ -1,0 +1,30 @@
+# Agent handover
+
+Codex and Claude Code alternate on this repository. When one reaches its usage limit, the other continues. [AGENTS.md](../../AGENTS.md) governs both. Keep only the latest session here and move lasting evidence to [current state](CURRENT_STATE.md).
+
+## Taking over
+
+1. Read AGENTS.md, this page and [current state](CURRENT_STATE.md). Check Git status, branch and recent commits. Treat uncommitted files as the other agent's work until shown otherwise.
+2. Verify the claims you depend on. Check for existing output before any generation. Look in the Asset Studio Library, its assets folder and the ignored assets/.local folder.
+3. List Studio instances and pin the intended one by ID. Session IDs change on restart.
+4. Confirm the other agent is idle. Only one agent at a time edits the repository, Studio, Blender or an Asset Studio build.
+
+## Handing over
+
+Update the section below before stopping and after each milestone, since a limit can arrive without warning. Record what is verified, what is only assumed, the next step, anything waiting on Thac or Mint, and local files outside Git. Leave uncommitted work described here. Name the agent in the trailer of any requested commit. Never record keys, tokens or session IDs.
+
+## Latest session · 29 December 2026 · Claude Code
+
+**Completed:** verified the Asset Studio integration that Codex began, showcased and reviewed DG_MaintenanceToolbox_01, audited the source and both open places, and set up this shared documentation. No gameplay code changed.
+
+**Files:** CLAUDE.md, AGENTS.md, README.md, docs/ai, the toolbox [card](../assets/DG_MaintenanceToolbox_01.md), and links in the setup and asset pipeline guides. PROGRESS.md became CURRENT_STATE.md and HANDOFF.md became this page.
+
+**Outside Git:** registered Studio and Blender MCP for Claude Code and installed its Flare skill. The Codex configuration is unchanged.
+
+**Tests:** contract cases passed 16 of 16. The Rojo build passed. Asset Studio, Blender and Anim Studio doctors reported no failures. Flare is activated, with its own cloud upload unconfigured. No playtest was run.
+
+**Remaining issues:** the toolbox export is pending. Reading the source suggests a respawn shortcut to extraction. Neither it nor multiplayer has been tested. See [tasks](TASKS.md).
+
+**Needed from Thac:** press Export to Studio in the DG_Elevator_Lab window, not in the cloud game. Decide on Git LFS patterns for the untracked DoubleGLiftPanel files.
+
+**Next:** verify the exported toolbox. Then reproduce and fix the respawn shortcut and run a two-client supermarket playtest. Do not regenerate the toolbox.

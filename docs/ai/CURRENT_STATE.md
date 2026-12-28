@@ -1,12 +1,22 @@
-# Development progress · 29 December 2026
+# Current state · 29 December 2026
 
 ## Current playable
 
 One server-built supermarket, one capture mechanic and 16 deterministic combinations of objective label, bird, hazard and timer. Extraction by one player can complete the contract for the group. The design backlog and blank-entry proposal are future work. No full lobby or replacement map was built in this setup pass.
 
+| Area | Status |
+| --- | --- |
+| Contract catalogue and round rules | Tested outside Roblox, 16 configurations |
+| Server round loop, prompts, hazard and extraction | Implemented and synced to the cloud place. No recorded multiplayer test. |
+| HUD | Implemented as one status label. Touch layout untested. |
+| Elevator interaction with animation and effects | One-client test passed in the private lab. Not part of the game. |
+| Lobby, contract selection, inventory, NPCs, progression, rewards, moderation, analytics | Planned only |
+
+The cloud place contains the synced scripts, a Baseplate, a SpawnLocation and lighting. The market is built at runtime. Open problems are in [tasks](TASKS.md).
+
 ## Private tool rehearsal
 
-The local DoubleG Elevator Interaction Test is isolated from Rojo. See [run instructions](../tests/elevator/README.md), [QA](QA.md) and [setup](DEVELOPMENT_SETUP.md). Generated art, temporary IDs, workstation previews, vendor payloads and the private place stay out of the default build.
+The local DoubleG Elevator Interaction Test is isolated from Rojo. See [run instructions](../../tests/elevator/README.md), [QA](../QA.md) and [setup](../DEVELOPMENT_SETUP.md). Generated art, temporary IDs, workstation previews, vendor payloads and the private place stay out of the default build.
 
 | Area | Evidence |
 | --- | --- |
@@ -16,11 +26,11 @@ The local DoubleG Elevator Interaction Test is isolated from Rojo. See [run inst
 | Draft Pro 1.0.5 | Corrected a 0.2-stud trim collision. The 44-piece fixture passed checks, with an open 23.16-stud sightline and two-view sheet. Imported the room, pulled one gauge and applied one colour edit with no deletions. FBX study retained 7,072 triangles. |
 | Roblox Anim Studio 0.8.3 | Companion on 3078. R6/R15 self-tests, standard R15 press and direct take passed. Generated RBXMX, contact sheets, lint reports and video. Client marker observed on R15. |
 | Flare 1.8.1 | Activated locally. One 128 × 128 mask and 128-triangle double-sided wave baked. Preview install, removal and reinstall verified. Client cleanup and mint confirmation observed. |
-| Roblox Asset Studio 0.8.3 | Doctor reported 16 passes and no failures. Companion on 3077, plugin paired, Codex signed in, Open Cloud export configured for the studio group. [Toolbox](assets/DG_MaintenanceToolbox_01.md) generated once and showcased from the plugin. Export pending. |
+| Roblox Asset Studio 0.8.3 | Doctor reported 16 passes and no failures. Companion on 3077, plugin paired, Codex signed in, Open Cloud export configured for the studio group. [Toolbox](../assets/DG_MaintenanceToolbox_01.md) generated once and showcased from the plugin. Export pending. |
 | Source checks | Lua 5.4 parsed the existing source and passed all 16 contract cases. Selene found zero errors and 12 existing warnings in src. The isolated lab Luau passed Selene and StyLua. |
 
 A single client triggered the real prompt. A distant request failed, one of two immediate requests succeeded, and the door and display reset. Tested walking away, character reload and interrupting playback. The private demo uses a fixed R15 stance and a server clock. The panel measured 1.286 × 2.857 × 0.357 studs and the cube measured 4 × 4 × 4 using an explicit local FBX conversion. The base-colour atlas rendered correctly. Full panel PBR and native importer defaults remain unverified.
 
 ## Next milestone
 
-Rehearse with two actual clients, then touch emulation and low-end hardware. Verify simultaneous requests, camera clearance, cancellation, scaled avatars, streaming, plugin previews and performance before considering transfer. Keep the test isolated. Open Cloud is configured for Asset Studio exports. Nothing has been uploaded or published. See [handoff](HANDOFF.md) for the current step. The private mesh URLs are version-specific and need restaging after Studio updates. Draft is still installed under Downloads. Preserve its folder until a planned relocation.
+Rehearse with two actual clients, then touch emulation and low-end hardware. Verify simultaneous requests, camera clearance, cancellation, scaled avatars, streaming, plugin previews and performance before considering transfer. Keep the test isolated. Open Cloud is configured for Asset Studio exports. Nothing has been uploaded or published. See [handoff](HANDOVER.md) for the current step. The private mesh URLs are version-specific and need restaging after Studio updates. Draft is still installed under Downloads. Preserve its folder until a planned relocation.
