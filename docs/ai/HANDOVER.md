@@ -25,9 +25,9 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Git:** the lobby work is committed locally on feature/doubleg-development-pipeline and not pushed.
 
-**Feedback:** Thac found version 1 too simple and wants more space for later, plus a few illustrated concepts. Version 2 directions are in the brief.
+**Feedback:** Thac found version 1 too simple and wants more space for later, plus a few illustrated concepts. Thac also asked for a cooler, more futuristic design. Version 2 directions are in the brief.
 
-**Waiting:** the Codex image limit resets at 05:56 on 29 December 2026. Claude Code scheduled the three takes for shortly after 06:00, but only while its session stays open. Whichever agent is active first should check assets/previews for DispatchLobby_Concept_v2 files, then draw only the missing ones with docs/maps/DispatchLobby/concept_prompts.py.
+**Waiting:** the Codex image limit resets at 05:56 on 29 December 2026. Claude Code scheduled the five takes for shortly after 06:00, but only while its session stays open. Whichever agent is active first should check assets/previews for DispatchLobby_Concept_v2 files, then draw only the missing ones with docs/maps/DispatchLobby/concept_prompts.py.
 
 **Needed from Thac or Mint:** choose a version 2 take once drawn.
 

@@ -21,6 +21,10 @@ A multi-level headquarters with room to grow. These numbers are proposals.
 | A. Grand Atrium | Bright three-storey company hall with balconies and a lift tower | Easiest to read and expand | Can feel ordinary without strong jokes |
 | B. Request Machine | The tubes become a giant sorting machine around the lift | Most distinctive and tied to player ideas | Most moving parts and the highest mobile cost |
 | C. The Shaft | Round hall and bridge around a vast lift shaft | Strongest tension and spectacle | Needs railings, fall recovery and careful cameras |
+| D. Launch Bay | The lift is an armoured capsule in a futuristic departure terminal | Coolest first impression, and every contract feels like a launch | Could lose the workplace comedy |
+| E. Living HQ | Room pods slide and dock around a central lift core | New areas can arrive as new pods | Moving rooms are costly, so most should stay static |
+
+**Futuristic layer:** requested by Thac for every take. It adds holograms, courier drones, robots, light seams and magnetic capsule rails. It stays chunky and tactile, keeps the approved palette and avoids generic cyberpunk.
 
 Prompts and the drawing command are in [concept_prompts.py](concept_prompts.py).
 

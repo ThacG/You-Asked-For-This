@@ -21,7 +21,7 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
-| 1 | Lobby brief and concept art | In progress | Version 1 was too simple. Three illustrated version 2 takes are planned. See the [brief](../maps/DispatchLobby/BRIEF.md). |
+| 1 | Lobby brief and concept art | In progress | Version 1 was too simple. Five illustrated version 2 takes with a futuristic layer are planned. See the [brief](../maps/DispatchLobby/BRIEF.md). |
 | 1 | Lobby greybox | Blocked | Needs a chosen version 2 take and a revised layout |
 | 3 | Playtest the supermarket with two clients | Planned | Deferred by Thac. Follow [QA](../QA.md). Include simultaneous catches, disconnects and resets. |
 | 2 | Touch, small-screen and low-end checks | Planned | Supermarket and elevator lab |
