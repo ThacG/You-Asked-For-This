@@ -37,12 +37,19 @@ local function position(player)
     local h=c and c:FindFirstChildOfClass("Humanoid")
     if root and h and h.Health>0 then return root.Position end
 end
+local LIFT_Z, SETBACK_Z, FALL_Y = 40, -23, 6
+local current
 local function spawn(player)
-    if player.Character then player.Character:PivotTo(CFrame.new(0,13,40)) end
+    -- Returning to the lift after the catch would extract immediately, so apply the hazard setback instead.
+    local z = current and current.phase=="returning" and SETBACK_Z or LIFT_Z
+    if player.Character then player.Character:PivotTo(CFrame.new(0,13,z)) end
 end
 local function join(player)
     player.CharacterAdded:Connect(function(c)
-        if c:WaitForChild("HumanoidRootPart",10) then spawn(player) end
+        if not c:WaitForChild("HumanoidRootPart",10) then return end
+        -- Roblox moves new characters to the default spawn after this event fires.
+        task.wait()
+        if player.Character==c then spawn(player) end
     end)
     spawn(player)
 end
@@ -52,6 +59,7 @@ for _,p in ipairs(Players:GetPlayers()) do join(p) end
 local function shift(seed)
     local spec=Contract.roll(seed)
     local round=Contract.begin(spec,time())
+    current=round
     local duck=spec.target=="Duck"
     local spot=v(math.random(-5,5),10.5,-35)
     local bird=block(spec.target,v(3,3,3),spot,duck and "FFE345" or "FFFFEF")
@@ -89,8 +97,10 @@ local function shift(seed)
         for _,p in ipairs(Players:GetPlayers()) do
             local pos=position(p)
             if pos then
-                if enemy and (pos-enemy.Position).Magnitude<5 then
-                    p.Character:PivotTo(CFrame.new(0,13,round.phase=="search" and 32 or -23))
+                if pos.Y<FALL_Y then
+                    spawn(p)
+                elseif enemy and (pos-enemy.Position).Magnitude<5 then
+                    p.Character:PivotTo(CFrame.new(0,13,round.phase=="search" and 32 or SETBACK_Z))
                 elseif math.abs(pos.X)<9 and math.abs(pos.Z-40)<6 and math.abs(pos.Y-12)<5 then
                     Contract.step(round,now,"extract",true)
                 end
