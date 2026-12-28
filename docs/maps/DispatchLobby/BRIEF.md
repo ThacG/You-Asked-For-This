@@ -18,15 +18,19 @@ A multi-level headquarters with room to grow. These numbers are proposals.
 
 | Take | Idea | Strength | Risk |
 | --- | --- | --- | --- |
-| A. Grand Atrium | Bright three-storey company hall with balconies and a lift tower | Easiest to read and expand | Can feel ordinary without strong jokes |
-| B. Request Machine | The tubes become a giant sorting machine around the lift | Most distinctive and tied to player ideas | Most moving parts and the highest mobile cost |
-| C. The Shaft | Round hall and bridge around a vast lift shaft | Strongest tension and spectacle | Needs railings, fall recovery and careful cameras |
-| D. Launch Bay | The lift is an armoured capsule in a futuristic departure terminal | Coolest first impression, and every contract feels like a launch | Could lose the workplace comedy |
-| E. Living HQ | Room pods slide and dock around a central lift core | New areas can arrive as new pods | Moving rooms are costly, so most should stay static |
+| [A. Grand Atrium](../../../assets/previews/DispatchLobby_Concept_v2A.png) | Bright three-storey company hall with balconies and a lift tower | Easiest to read and expand | Can feel ordinary without strong jokes |
+| [B. Request Machine](../../../assets/previews/DispatchLobby_Concept_v2B.png) | The tubes become a giant sorting machine around the lift | Most distinctive and tied to player ideas | Most moving parts and the highest mobile cost |
+| [C. The Shaft](../../../assets/previews/DispatchLobby_Concept_v2C.png) | Round hall and bridge around a vast lift shaft | Strongest tension and spectacle | Needs railings, fall recovery and careful cameras |
+| [D. Launch Bay](../../../assets/previews/DispatchLobby_Concept_v2D.png) | The lift is an armoured capsule in a futuristic departure terminal | Coolest first impression, and every contract feels like a launch | Could lose the workplace comedy |
+| [E. Living HQ](../../../assets/previews/DispatchLobby_Concept_v2E.png) | Room pods slide and dock around a central lift core | New areas can arrive as new pods | Moving rooms are costly, so most should stay static |
 
 **Futuristic layer:** requested by Thac for every take. It adds holograms, courier drones, robots, light seams and magnetic capsule rails. It stays chunky and tactile, keeps the approved palette and avoids generic cyberpunk.
 
-Prompts and the drawing command are in [concept_prompts.py](concept_prompts.py).
+**Recommendation, not yet approved:** develop E, with D's launch capsule as its lift. Pods give later features an obvious place to arrive, and the capsule gives the hall a stronger centre. Keep the pods static at first and move one only as a rare event.
+
+All five takes are drawn. They are Blender renders with a light painterly pass, not illustrations. The editable scenes are the DispatchLobby_Concept_v2 files in assets/blender/environments, and the [build scripts](../../../scripts/blender/dispatch_lobby_v2) recreate them. They show mood and composition. Their dimensions have not been checked against the numbers above.
+
+Optional Codex prompts for the same takes are in [concept_prompts.py](concept_prompts.py). That script skips any take whose PNG already exists in its output folder, so give it another folder.
 
 ## Experience
 
@@ -99,7 +103,7 @@ These are targets. None has been measured yet.
 
 [Version 1](../../../assets/previews/DispatchLobby_Concept_v1.png) shows a main view, a cutaway, the lift and board, and the request counter with its tubes. It was modelled to this layout in Blender, one unit per stud. The main camera sits behind the south wall, so it is wider than a player's view.
 
-The [Blender scene](../../../assets/blender/environments/DispatchLobby_Concept_v1.blend) and [build script](../../../scripts/blender/dispatch_lobby_concept.py) are concept massing, not game-ready assets. No illustrated version exists. The Codex image attempt on 29 December 2026 hit its usage limit before drawing anything.
+The [Blender scene](../../../assets/blender/environments/DispatchLobby_Concept_v1.blend) and [build script](../../../scripts/blender/dispatch_lobby_concept.py) are concept massing, not game-ready assets. The version 2 takes above replace it as the current concept art.
 
 ## Gates
 

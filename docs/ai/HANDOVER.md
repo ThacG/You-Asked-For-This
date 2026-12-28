@@ -15,20 +15,20 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 29 December 2026 · Claude Code
 
-**Completed:** wrote the Dispatch HQ lobby [brief](../maps/DispatchLobby/BRIEF.md) and rendered concept version 1 in Blender. Thac chose this direction with pneumatic tubes. Earlier the same day: exported and verified the toolbox, set up shared documentation and Git LFS, and fixed respawning.
+**Completed:** drew five version 2 lobby concepts in Blender, takes A to E, with the futuristic layer Thac asked for. Earlier the same day: wrote the Dispatch HQ lobby [brief](../maps/DispatchLobby/BRIEF.md) and concept version 1, exported and verified the toolbox, set up shared documentation and Git LFS, and fixed respawning.
 
-**Files:** docs/maps/DispatchLobby, assets/previews/DispatchLobby_Concept_v1.png, the matching Blender scene in assets/blender/environments, scripts/blender/dispatch_lobby_concept.py, CLAUDE.md and docs/ai.
+**Files:** docs/maps/DispatchLobby, the DispatchLobby_Concept files in assets/previews and assets/blender/environments, scripts/blender/dispatch_lobby_v2, scripts/blender/dispatch_lobby_concept.py, CLAUDE.md and docs/ai.
 
 **Outside Git:** Blender MCP for Claude Code moved from local to user scope. The Codex registration is unchanged. The exported toolbox is saved in the ignored lab file.
 
-**Tests:** Blender doctor and a live scene read passed. Concept renders were reviewed by eye. The brief's acceptance numbers have not been measured. The respawn fix was tested earlier with one client. Two clients and touch are untested.
+**Tests:** Blender doctor and a live scene read passed. All concept renders were reviewed by eye. The brief's acceptance numbers have not been measured. The respawn fix was tested earlier with one client. Two clients and touch are untested.
 
 **Git:** the lobby work is committed locally on feature/doubleg-development-pipeline and not pushed.
 
-**Feedback:** Thac found version 1 too simple and wants more space for later, plus a few illustrated concepts. Thac also asked for a cooler, more futuristic design. Version 2 directions are in the brief.
+**Feedback:** Thac found version 1 too simple, wants more space for later and a cooler, more futuristic design. Thac said the drawings do not have to come from Codex, so the takes are Blender renders with a painterly pass.
 
-**Waiting:** the Codex image limit resets at 05:56 on 29 December 2026. Claude Code scheduled the five takes for shortly after 06:00, but only while its session stays open. Whichever agent is active first should check assets/previews for DispatchLobby_Concept_v2 files, then draw only the missing ones with docs/maps/DispatchLobby/concept_prompts.py.
+**Waiting:** nothing is scheduled. The planned Codex image run was cancelled. Do not redraw the takes unless asked.
 
-**Needed from Thac or Mint:** choose a version 2 take once drawn.
+**Needed from Thac or Mint:** choose a version 2 take or a mix. The recommendation is E with D's launch capsule as the lift.
 
-**Next:** draw and review the version 2 takes. After one is chosen, redraw the layout and numbers in the brief, get approval, then greybox in Draft Pro. Do not regenerate or export the toolbox again.
+**Next:** redraw the layout and numbers in the brief around the chosen take, get approval, then greybox in Draft Pro. Do not regenerate or export the toolbox again.
