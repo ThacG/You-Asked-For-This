@@ -4,6 +4,9 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | Lobbies avoid bland boxed-in walls. Aim for open layered spaces with a strong centrepiece, clear glowing pads and rich light. | Thac disliked the Scrapyard walls and overall look, and shared screenshots of two Roblox lobbies as the quality bar. Use them for quality only and keep our design original. |
+| 2026-12-29 | Agents may use ElevenLabs for anything sound related without asking each time | Standing permission from Thac. Check for an existing result first. |
+| 2026-12-29 | ElevenLabs drew the version 4 lobby concepts | Requested by Thac |
 | 2026-12-29 | The Scrapyard Launchpad lobby is dropped. A new lobby starts from new concept images. | Thac did not like the built version. Replaces the take B entry below. |
 | 2026-12-29 | Every map stops for approval at the brief and again at the plain layout | The Scrapyard lobby skipped both |
 | 2026-12-29 | ElevenLabs makes all music, voice lines and sound effects | Requested by Thac |

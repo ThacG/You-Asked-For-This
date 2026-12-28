@@ -17,7 +17,13 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Completed:** Thac chose take B. Built the Scrapyard Launchpad lobby in a private local place: five detailed capsules, about 30 supporting models, the Draft layout, a sunset sky, live signs and consoles, and the PodLaunch effect made with the Story Method.
 
-**Outcome:** Thac does not like this lobby and will try a new one once image generation is available. Do not continue, upload or refine it. The reason was not given, so ask. The files stay as reference, and the room code, launch effect and build tools may be reusable.
+**Outcome:** Thac does not like this lobby and will try a new one once image generation is available. Do not continue, upload or refine it. Thac found the walls bland and disliked the overall look. The files stay as reference, and the room code, launch effect and build tools may be reusable.
+
+**New concepts:** three images drawn with ElevenLabs are in assets/previews. The prompts are in the ElevenLabs flow "Lobby concepts v4".
+
+- Lobby_Concept_v4A: the Boss's Desk, a tiny village on a giant office desk at night.
+- Lobby_Concept_v4B: the Wandering Head Office, a town on a giant tortoise above the clouds.
+- Lobby_Concept_v4C: Grocery Falls, a valley village among giant spilled groceries.
 
 **Files:** docs/maps/ScrapyardLobby, maps/ScrapyardLobby, scripts/blender/scrapyard_lobby, vfx/PodLaunch, src/lobby, lobby.project.json and two captures in assets/previews. The default Rojo project does not map src/lobby, so the cloud place is unaffected.
 
@@ -31,8 +37,8 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Git:** committed locally on feature/doubleg-development-pipeline and not pushed.
 
-**Audio:** use ElevenLabs for music, voice lines and sound effects. The connector works in new Claude Code sessions. Nothing has been generated.
+**Audio:** use ElevenLabs for music, voice lines and sound effects. Thac gave standing permission for anything sound related. The connector works in Claude Code. No audio has been generated.
 
-**Needed from Thac or Mint:** what they disliked, and the direction for the new lobby.
+**Needed from Thac or Mint:** a choice between concepts v4A, v4B and v4C, or changes to them.
 
-**Next:** when Codex image generation is available, draw new illustrated lobby concepts with several room capsules and no lift. After a concept is chosen, get the brief approved, then show a plain Draft Pro layout and wait for approval before any detailed models or effects.
+**Next:** After a concept is chosen, get the brief approved, then show a plain Draft Pro layout and wait for approval before any detailed models or effects.
