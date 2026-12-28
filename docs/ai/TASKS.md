@@ -6,8 +6,8 @@ Statuses: Planned, In progress, Implemented, Tested, Blocked. Use Tested only wi
 
 Order set by Thac on 29 December 2026. Tool setup is complete.
 
-1. Visual identity and lobby concept art. **Current.**
-2. Lobby greybox and player flow
+1. Visual identity and lobby concept art. Done. Thac chose take B.
+2. Lobby greybox and player flow. **Current.** Built in the private lab, waiting for review.
 3. Room capsules and matchmaking, with a teleport to the real game
 4. Modular Blender environment assets
 5. Production-quality lobby
@@ -21,8 +21,12 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
-| 1 | Lobby brief and concept art | In progress | Version 1 was too simple. Thac rejected versions 1 and 2. Version 3 has several room capsules and no lift. Four takes are drawn. Waiting for a choice. See the [brief](../maps/DispatchLobby/BRIEF.md). |
-| 1 | Lobby greybox | Blocked | Needs a chosen version 3 take and a new layout |
+| 1 | Review the Scrapyard lobby | In progress | Built and tested with one client. Waiting for Thac and Mint. See the [brief](../maps/ScrapyardLobby/BRIEF.md). |
+| 1 | Upload the lobby models, sky and effect images to the studio group | Blocked | Needs approval. Until then they show only on the workstation. |
+| 1 | Room rules and teleport | Planned | Host, player limit, friends-only, leave, then teleport to the game. Extend RoomService. |
+| 2 | Lobby on phones, with several players and with reduced motion | Planned | One desktop client only so far |
+| 2 | Lobby sound | Planned | No audio exists yet |
+| 3 | Split Shift.server.lua into services | Planned | Matches the lobby code layout. Do it as its own change with the contract tests. |
 | 3 | Playtest the supermarket with two clients | Planned | Deferred by Thac. Follow [QA](../QA.md). Include simultaneous catches, disconnects and resets. |
 | 2 | Touch, small-screen and low-end checks | Planned | Supermarket and elevator lab |
 | 3 | Set the server size to 6 | Planned | Deferred by Thac. Players.MaxPlayers read 60 in the cloud place, but the design is 1 to 6. Change it in the experience settings. |

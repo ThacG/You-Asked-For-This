@@ -29,6 +29,10 @@ The `claude` command is not on PATH. The VS Code extension bundles it. After a p
 
 ## Studio MCP notes
 
+- Studio blocks HTTP requests to localhost. To run a large installer, pack it into a local place with Rojo and load its source in Edit mode, as in the [lobby build](../../maps/ScrapyardLobby/README.md).
+- Local `rbxasset://` meshes and images live in a version-specific Studio folder and show only on this computer.
+- Closing a place gives that Studio a new ID. Save first to avoid a prompt.
+- Several Studios, Blender and a video recording can exhaust memory. If a tool reports an allocation failure, close what you started before retrying.
 - The cloud game and the elevator lab can be open together. List instances and pass the studio ID on every call.
 - Plugin management APIs are denied to agents. To open Text to 3D, enable its widget in PluginGuiService, then use the plugin GUI tools.
 - Selecting an asset in the Library starts Showcase. Press Export only with explicit approval, and never read Settings fields. Textures can take several seconds to load.

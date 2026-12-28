@@ -15,20 +15,20 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 29 December 2026 · Claude Code
 
-**Completed:** drew four version 3 lobby concepts in Blender with ink lines and a painted finish. Each shows several themed room capsules and no lift. Earlier the same day: concept versions 1 and 2, both rejected, the toolbox export, shared documentation, Git LFS and the respawn fix.
+**Completed:** Thac chose take B. Built the Scrapyard Launchpad lobby in a private local place: five detailed capsules, about 30 supporting models, the Draft layout, a sunset sky, live signs and consoles, and the PodLaunch effect made with the Story Method.
 
-**Files:** docs/maps/DispatchLobby, the Lobby_Concept_v3 files in assets/previews and assets/blender/environments, scripts/blender/lobby_v3, which imports scripts/blender/dispatch_lobby_v2/kit.py, and docs/ai.
+**Files:** docs/maps/ScrapyardLobby, maps/ScrapyardLobby, scripts/blender/scrapyard_lobby, vfx/PodLaunch, src/lobby, lobby.project.json and two captures in assets/previews. The default Rojo project does not map src/lobby, so the cloud place is unaffected.
 
-**Outside Git:** Blender MCP for Claude Code moved from local to user scope. The Codex registration is unchanged. The exported toolbox is saved in the ignored lab file.
+**Outside Git:** models, textures and the lab place are in assets/.local/Scrapyard. Studio's content folder holds preview copies. The [map README](../../maps/ScrapyardLobby/README.md) rebuilds all of it.
 
-**Tests:** Blender doctor and a live scene read passed. All concept renders were reviewed by eye. The brief's acceptance numbers have not been measured. The respawn fix was tested earlier with one client. Two clients and touch are untested.
+**Tests:** Draft reported no errors or warnings. One desktop client walked to every deck, launched all five capsules, overlapped two launches and was refused when pressing from off the deck. Every capsule returned and the effect cleaned up. Output had no errors. The measured numbers are in the [brief](../maps/ScrapyardLobby/BRIEF.md).
 
-**Git:** the lobby work is committed locally on feature/doubleg-development-pipeline and not pushed.
+**Not tested:** phones, several players, reduced motion, late joining, streaming on slow devices.
 
-**Feedback:** Thac rejected versions 1 and 2. The lobby needs several room capsules where a host sets the player count, then launches the group into the real game. It needs no lift and bolder capsule designs. Thac first asked for illustrated images, then asked for Blender because Codex was the only image generator and was locked.
+**Not built:** host choice, player limit, friends-only rooms, leaving, the teleport and sound. The "Test launch" button exists only in Studio.
 
-**Waiting:** nothing is scheduled. The planned Codex image run was cancelled.
+**Git:** committed locally on feature/doubleg-development-pipeline and not pushed.
 
-**Needed from Thac or Mint:** choose a version 3 take or a mix. The recommendation is B, the Scrapyard Launchpad.
+**Needed from Thac or Mint:** review the lobby in Scrapyard_Lab.rbxlx, then approve or refuse uploading its models and images to the studio group.
 
-**Next:** write the layout and numbers for the chosen take in the brief, get approval, then greybox in Draft Pro. Render the concept scenes one at a time, since two at once ran out of GPU memory. Do not regenerate or export the toolbox again.
+**Next:** apply review notes, then build the room rules in RoomService. Do not regenerate the models unless a review note needs it.

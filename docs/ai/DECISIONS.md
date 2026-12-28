@@ -4,6 +4,8 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | New code uses plain service and controller modules with a small loader, and no outside framework | Thac asked for a known, organised structure. This is the Knit pattern without Knit, which is no longer maintained. The supermarket scripts keep their old layout for now. |
+| 2026-12-29 | The lobby is take B, the Scrapyard Launchpad | Chosen by Thac |
 | 2026-12-29 | The lobby uses several room capsules where a host sets the player count and starts. It has no lift. | Requested by Thac. Replaces the Dispatch HQ lift lobby below. The lift in the supermarket round is unchanged. |
 | 2026-12-29 | Lobby concepts add a futuristic layer to the retro workplace look | Requested by Thac. Update the general art direction only after a take is approved. |
 | 2026-12-29 | Lobby direction is Dispatch HQ with pneumatic request tubes | Chosen by Thac. It fits the art direction, keeps the lift central and shows where contracts come from. |

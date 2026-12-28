@@ -1,0 +1,14 @@
+{
+  "name": "PodLaunch",
+  "config": {
+    "Key": "",
+    "ClientCast": false,
+    "Targeting": "self",
+    "Audience": 400,
+    "Lead": 0.2,
+    "Duration": 13,
+    "LateSkip": 11,
+    "Cooldown": 0,
+    "MaxConcurrent": 3
+  }
+}

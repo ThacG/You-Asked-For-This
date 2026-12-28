@@ -2,7 +2,7 @@
 
 ## Current playable
 
-One server-built supermarket, one capture mechanic and 16 deterministic combinations of objective label, bird, hazard and timer. Extraction by one player can complete the contract for the group. The design backlog and blank-entry proposal are future work. No full lobby or replacement map was built in this setup pass.
+One server-built supermarket, one capture mechanic and 16 deterministic combinations of objective label, bird, hazard and timer. Extraction by one player can complete the contract for the group. The design backlog and blank-entry proposal are future work. The Scrapyard Launchpad lobby exists only in a private local place.
 
 | Area | Status |
 | --- | --- |
@@ -10,7 +10,9 @@ One server-built supermarket, one capture mechanic and 16 deterministic combinat
 | Server round loop, prompts, hazard and extraction | Implemented and synced to the cloud place. One client tested catching, extraction, reset, respawning and falling. No multiplayer test. |
 | HUD | Implemented as one status label. Touch layout untested. |
 | Elevator interaction with animation and effects | One-client test passed in the private lab. Not part of the game. |
-| Lobby, contract selection, inventory, NPCs, progression, rewards, moderation, analytics | Planned only |
+| [Scrapyard lobby](../maps/ScrapyardLobby/BRIEF.md) space, models and launch effect | Runtime tested with one desktop client in the private lab. All five capsules launched and reset, two overlapped, and a launch pressed from off the deck was refused. Not uploaded and not in the cloud place. |
+| Lobby room rules and teleport | Not built. The console only has a Studio test button. |
+| Contract selection, inventory, NPCs, progression, rewards, moderation, analytics | Planned only |
 
 The cloud place contains the synced scripts, a Baseplate, a SpawnLocation and lighting. The market is built at runtime. Open problems are in [tasks](TASKS.md).
 

@@ -18,3 +18,9 @@ assets/.local/
 assets/previews/drafts/
 scripts/blender/.venv/
 /.codex/config.toml
+
+# Flare output is rebuilt from vfx/*/assets.py
+vfx/*/baked/
+vfx/*/build/
+vfx/*/attempts/
+maps/*/out/

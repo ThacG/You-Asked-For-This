@@ -1,0 +1,17 @@
+{
+  "name": "Scrapyard Lobby",
+  "servePort": 34873,
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "Lobby": { "$path": "src/lobby/shared" } },
+    "ServerScriptService": { "Lobby": { "$path": "src/lobby/server" } },
+    "StarterPlayer": { "StarterPlayerScripts": { "Lobby": { "$path": "src/lobby/client" } } },
+    "Workspace": { "$properties": { "StreamingEnabled": true } },
+    "Lighting": {
+      "$properties": { "ClockTime": 17.45, "GeographicLatitude": 12, "Brightness": 2.1, "ExposureCompensation": 0.1, "EnvironmentDiffuseScale": 0.6, "EnvironmentSpecularScale": 0.5, "GlobalShadows": true, "Ambient": [0.408, 0.329, 0.439], "OutdoorAmbient": [0.573, 0.439, 0.533], "ColorShift_Top": [1, 0.69, 0.431] },
+      "Atmosphere": { "$className": "Atmosphere", "$properties": { "Density": 0.25, "Offset": 0, "Color": [1, 0.588, 0.502], "Decay": [0.588, 0.275, 0.588], "Glare": 0, "Haze": 0 } },
+      "Bloom": { "$className": "BloomEffect", "$properties": { "Intensity": 0.2, "Size": 18, "Threshold": 1.6 } },
+      "Grade": { "$className": "ColorCorrectionEffect", "$properties": { "Contrast": 0.08, "Saturation": 0.14, "TintColor": [1, 0.97, 0.94] } }
+    }
+  }
+}

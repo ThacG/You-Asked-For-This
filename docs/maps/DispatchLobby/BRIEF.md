@@ -1,5 +1,7 @@
 # Dispatch HQ lobby brief
 
+> Thac chose take B. Work continues in the [Scrapyard Launchpad brief](../ScrapyardLobby/BRIEF.md). This page is history.
+
 **Status:** draft, direction changed on 29 December 2026. Thac rejected concept versions 1 and 2, including the central lift. Version 3 below is current. Everything under "Superseded" is history and must not be built.
 
 ## Version 3 direction
