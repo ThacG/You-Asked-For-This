@@ -93,8 +93,8 @@ Rendering read about 77 draw calls idle and 94 with two launches, at about 60 fr
 
 ## Gates
 
-1. This brief. Approved by the request to build it.
-2. Greybox checks in Draft, then a walk test in a private place. Passed.
+1. This brief. Skipped. Thac was not shown it for approval before the build.
+2. Greybox review. Skipped. Draft checks and the walk test passed, but on the detailed version.
 3. Model line-up. Reviewed by Claude Code. Uploading needs a separate yes from Thac or Mint.
 4. Studio review. Waiting for Thac and Mint.
 

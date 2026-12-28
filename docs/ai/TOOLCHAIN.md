@@ -10,6 +10,7 @@ Last checked 29 December 2026 on the Windows 11 workstation with an RTX 5070 Ti.
 | Asset Studio | 0.8.3 | `asset.bat doctor` | No failures. Companion on 3077, plugin paired, upload configured. |
 | Anim Studio | 0.8.3 | `anim.cmd doctor` | All good. Companion on 3078. FFmpeg missing from PATH, so previews use mp4v. |
 | Flare | 1.8.1 | `flare.bat doctor` | Activated. Its own cloud upload is not configured. |
+| ElevenLabs | claude.ai connector | `claude mcp list` | Connected for Claude Code on 29 December 2026. Nothing generated yet. Codex access is not set up or checked. |
 | Draft Pro | 1.0.5 | `draft.bat tier` | Works. Installed under Downloads, so do not move or clean that folder. |
 | Codex CLI and Claude Code | 0.170.0 and 2.1.358 | `--version` | Codex signed in |
 | Node, Git, Git LFS | 26.13.0, 2.55.0, 3.7.1 | `--version` | LFS patterns are in .gitattributes |

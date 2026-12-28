@@ -25,7 +25,7 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | 1 | Upload the lobby models, sky and effect images to the studio group | Blocked | Needs approval. Until then they show only on the workstation. |
 | 1 | Room rules and teleport | Planned | Host, player limit, friends-only, leave, then teleport to the game. Extend RoomService. |
 | 2 | Lobby on phones, with several players and with reduced motion | Planned | One desktop client only so far |
-| 2 | Lobby sound | Planned | No audio exists yet |
+| 2 | Lobby sound | Planned | No audio exists yet. Use ElevenLabs. |
 | 3 | Split Shift.server.lua into services | Planned | Matches the lobby code layout. Do it as its own change with the contract tests. |
 | 3 | Playtest the supermarket with two clients | Planned | Deferred by Thac. Follow [QA](../QA.md). Include simultaneous catches, disconnects and resets. |
 | 2 | Touch, small-screen and low-end checks | Planned | Supermarket and elevator lab |
