@@ -20,14 +20,20 @@ local HALF_TURN = math.pi
 local pieces: { [string]: { BasePart } } = {}
 function ShopDress.Load(): boolean
 	table.clear(pieces)
-	local folder = ReplicatedStorage:FindFirstChild("ShopPieces")
-	for _, part in if folder then folder:GetChildren() else {} do
-		if part:IsA("BasePart") then
-			pieces[part.Name] = pieces[part.Name] or {}
-			table.insert(pieces[part.Name], part)
+	for _, set in { "ShopPieces", "OfficePieces" } do
+		local folder = ReplicatedStorage:FindFirstChild(set)
+		for _, part in if folder then folder:GetChildren() else {} do
+			if part:IsA("BasePart") then
+				pieces[part.Name] = pieces[part.Name] or {}
+				table.insert(pieces[part.Name], part)
+			end
 		end
 	end
-	return folder ~= nil
+	return ReplicatedStorage:FindFirstChild("ShopPieces") ~= nil
+end
+
+function ShopDress.Has(name: string): boolean
+	return pieces[name] ~= nil
 end
 
 -- Places one model. Returns its glowing parts, which shine in the wet floor too.

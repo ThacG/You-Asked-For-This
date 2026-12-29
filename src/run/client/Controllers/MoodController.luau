@@ -23,6 +23,9 @@ local NIGHT = { Ambient = Color3.fromRGB(40, 43, 56), OutdoorAmbient = Color3.fr
 -- A blackout for the whole contract. Your torch is all you have, and it can be seen from far away.
 local PITCH = table.clone(NIGHT)
 PITCH.Ambient, PITCH.OutdoorAmbient, PITCH.FogEnd = Color3.fromRGB(17, 18, 26), Color3.fromRGB(17, 18, 26), 150
+-- The back office: a sick yellow haze between the few lamps that still work. Then its power goes, too.
+local OFFICE = { Ambient = Color3.fromRGB(44, 43, 28), OutdoorAmbient = Color3.fromRGB(44, 43, 28), Brightness = 0, ClockTime = 14, FogColor = Color3.fromRGB(9, 9, 4), FogStart = 35, FogEnd = 220 } :: { [string]: any }
+local DUSK = { Ambient = Color3.fromRGB(24, 23, 14), OutdoorAmbient = Color3.fromRGB(24, 23, 14), Brightness = 0, ClockTime = 14, FogColor = Color3.fromRGB(6, 6, 3), FogStart = 30, FogEnd = 170 } :: { [string]: any }
 -- On the way only the lamps and the window light the capsule.
 local FLIGHT = { Ambient = Color3.fromRGB(66, 64, 74), OutdoorAmbient = Color3.fromRGB(66, 64, 74), Brightness = 0 } :: { [string]: any }
 local OFF = Color3.fromRGB(46, 48, 54)
@@ -39,13 +42,28 @@ local closedAt: number? -- when the power went
 local glowing = 0 -- the red lamps
 local thump = 0
 local beat: AudioPlayer?
+local hum: AudioPlayer? -- the lamps of the back office
 local lights: { [Player]: { head: BasePart, light: SpotLight } } = {}
 local mine: Part?
 local drawTorch: () -> () = function() end
 
+-- You only notice how loud the lamps were when they stop.
+local function drone()
+	local on = worn == OFFICE
+	if on and not hum then
+		local sound = Sfx.make("OfficeHum", 0.22)
+		sound.Looping = true
+		sound:Play()
+		hum = sound
+	elseif not on and hum then
+		hum:Destroy()
+		hum = nil
+	end
+end
+
 local function dress()
 	local docked = SceneryController.Docked()
-	local want: { [string]: any }? = if Players.LocalPlayer:GetAttribute("InCinematic") then nil elseif not docked or not workspace:FindFirstChild("ContractMap") then FLIGHT elseif shop then (if dark then PITCH else NIGHT) else nil
+	local want: { [string]: any }? = if Players.LocalPlayer:GetAttribute("InCinematic") then nil elseif not docked or not workspace:FindFirstChild("ContractMap") then FLIGHT elseif shop then (if dark then PITCH elseif shop:GetAttribute("Mood") ~= "Office" then NIGHT elseif closedAt and os.clock() - closedAt > 2 then DUSK else OFFICE) else nil
 	if want == worn then
 		return
 	end
@@ -62,11 +80,12 @@ local function dress()
 		end
 		before = old
 	end
+	drone()
 end
 
 -- Any map can be dark all night, or only while the power is out.
 local function refresh(map: Instance)
-	if map.Parent and (map:GetAttribute("Dark") or map:GetAttribute("PowerCut")) then
+	if map.Parent and (map:GetAttribute("Dark") or map:GetAttribute("Mood") or map:GetAttribute("PowerCut")) then
 		shop, dark = map, map:GetAttribute("Blackout") == true or map:GetAttribute("PowerCut") == true
 	elseif shop == map then
 		shop, dark = nil, false
@@ -215,7 +234,7 @@ end
 
 -- Everyone has a lamp on their head. Your own follows your eyes, the others follow their heads.
 local function drawHeadlamps()
-	local on = worn == NIGHT or worn == PITCH
+	local on = worn == NIGHT or worn == PITCH or worn == OFFICE or worn == DUSK
 	for _, player in Players:GetPlayers() do
 		local character = player.Character
 		local head = character and character:FindFirstChild("Head") :: BasePart?

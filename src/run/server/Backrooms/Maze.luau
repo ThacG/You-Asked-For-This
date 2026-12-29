@@ -391,6 +391,9 @@ local function furnish(random: Random, rooms: { Room }, links: { Link }, walls: 
 			add("Desk", side * 39, -15, 9, 5, 3.4)
 			add("Chair", side * 39, -10, 3, 3, 3.5)
 			add("Plant", -side * 54, -16, 3, 3, 5)
+			for _, x in { -20, 20 } do
+				add("Pillar", x, 2, 4, 4, 12)
+			end
 		elseif kind == "Corridor" then
 			-- The jambs line up for the length of the passage. Files fill the blind bays.
 			for _, sign in { -1, 1 } do
@@ -411,7 +414,15 @@ local function furnish(random: Random, rooms: { Room }, links: { Link }, walls: 
 				end
 			end
 		elseif kind == "Waiting" then
+			-- One chair among the pillars. Half a wall hides a crouching person and nothing else.
 			add("Chair", side * 13, -7, 3, 3, 3.5)
+			for _, x in { -20, 20 } do
+				for _, z in { -20, 20 } do
+					add("Pillar", x, z, 4, 4, 12)
+				end
+			end
+			add("HalfWall", -side * 6, 20, 14, 1, 5)
+			add("HalfWall", side * 6, -20, 14, 1, 5)
 		elseif kind == "Hall" then
 			-- One corner of the old office still stands among the columns.
 			local corner = if random:NextInteger(0, 1) == 1 then 20 else -20

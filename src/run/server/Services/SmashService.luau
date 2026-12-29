@@ -72,6 +72,17 @@ function SmashService.Watch(floor: any, body: number, ignore: { [string]: boolea
 	end
 end
 
+-- A wall went up, or came down.
+function SmashService.Wall(rect: any, closed: boolean)
+	if scene then
+		Smash.wall(scene.state, rect, closed)
+	end
+end
+
+function SmashService.Broken(): { [number]: boolean }? -- the live list
+	return scene and scene.state.broken
+end
+
 -- A hunter runs into something. False when that stops it.
 function SmashService.Ram(mind: any, floor: any, x: number, z: number, body: number): boolean
 	local now = scene

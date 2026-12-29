@@ -16,6 +16,7 @@ Blanks.Things = {
 	},
 	Place = {
 		{ id = "Supermarket", words = { "supermarket", "store", "shop", "grocery", "market", "minimart", "warehouse", "hypermarket" }, also = { "mall", "megastore", "bakery", "freezer", "checkout" } },
+		{ id = "Backrooms", words = { "backroom", "office", "maze", "labyrinth", "hallway", "basement", "corridor", "cubicle" }, also = { "backrooms", "liminal", "workplace", "headquarters", "wallpaper", "nowhere", "limbo", "endless", "lobby", "storeroom", "attic" } },
 	},
 	Monster = {
 		{ id = "Dinosaur", words = { "dinosaur", "raptor", "lizard", "reptile", "fossil", "tyrannosaur", "carnivore", "predator" }, also = { "security", "dino", "trex", "rex", "guard", "tyrannosaurus", "dragon", "crocodile", "velociraptor" } },

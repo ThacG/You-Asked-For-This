@@ -12,7 +12,7 @@ import winreg
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 LOCAL = ROOT / "assets/.local/CapsuleRun"
 FOLDER = "doubleg_run"
-SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": "Window/models", "FilmPieces": "Film/models", "ShopPieces": "Shop/models", "SmashPieces": "Smash/models"}
+SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": "Window/models", "FilmPieces": "Film/models", "ShopPieces": "Shop/models", "SmashPieces": "Smash/models", "OfficePieces": "Office/models"}
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
 sys.path.insert(0, str(ROOT / "maps/BossDeskLobby"))
 from dress import item, mesh_bytes
@@ -82,6 +82,8 @@ def main():
         shutil.copyfile(f, dst / f"{f.stem if f.stem.startswith('Planet') else 'Sky' + f.stem}.png")
     for f in (ROOT / "vfx/ShopSurfaces/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"ShopSurface{f.name}")
+    for f in (ROOT / "vfx/OfficeSurfaces/baked").glob("*.png"):
+        shutil.copyfile(f, dst / f"OfficeSurface{f.name}")
     for f in (ROOT / "vfx/CapsuleRun/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"Fx{f.name}")
     for f in (LOCAL / "audio").glob("*.mp3"):

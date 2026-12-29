@@ -7,6 +7,8 @@ Contract.catalog = {
     hazard = {"Microwave", "Quiet"},
     modifier = {"Normal", "Overtime"},
 }
+-- Only capsule runs go here, because the dice below would send the first prototype there too.
+Contract.places = {"Supermarket", "Backrooms"}
 
 function Contract.roll(seed)
     local out = {}
@@ -21,6 +23,7 @@ end
 -- seconds: optional time limit. Without it, Overtime decides between 25 and 45.
 function Contract.begin(spec, now, seconds)
     for key, options in pairs(Contract.catalog) do
+        if key == "location" then options = Contract.places end
         local valid = false
         for _, value in ipairs(options) do
             if spec[key] == value then valid = true end

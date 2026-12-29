@@ -10,7 +10,7 @@ local CapsuleService = require(script.Parent.CapsuleService)
 local Chicken = require(script.Parent.Parent.Creatures.Chicken)
 local Dinosaur = require(script.Parent.Parent.Creatures.Dinosaur)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
-local Layout = require(script.Parent.Parent.Shop.Layout)
+local Shifts = require(script.Parent.Parent.Backrooms.Shifts)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
 local RunText = require(game:GetService("ReplicatedStorage").Run.RunText)
 local Smash = require(script.Parent.Parent.Smash)
@@ -109,7 +109,7 @@ end
 -- Workspace attributes for testing: DevNature for the chicken, DevDinosaur for the dinosaur's nature or "Off".
 function CreatureService.Load(map: any, seed: number, depth: number, twists: Twists?, monster: Size?, size: number?): Model
 	CreatureService.Unload()
-	local plan, noises, crew = map.plan, Stimuli.new(), #Players:GetPlayers()
+	local plan, Layout, noises, crew = map.plan, map.layout, Stimuli.new(), #Players:GetPlayers()
 	local spots, rooms = {}, {}
 	for _, list in { plan.loot, plan.food, plan.hides } do
 		for _, spot in list do
@@ -218,6 +218,27 @@ end
 function CreatureService.Dark(dark: boolean)
 	if scene then
 		scene.twists.dark = dark
+	end
+end
+
+-- Where everything that hunts is, in map space.
+function CreatureService.Hunters(): { Grid.Point }
+	local list = {}
+	for _, hunter in if scene then scene.hunters else {} do
+		table.insert(list, { x = hunter.mind.x, z = hunter.mind.z })
+	end
+	return list
+end
+
+-- A wall went up. Whoever was on their way through it looks for another way.
+function CreatureService.Reroute()
+	if scene then
+		if not scene.caught then
+			Shifts.reroute(scene.chicken.mind, scene.chicken.world.floor)
+		end
+		for _, hunter in scene.hunters do
+			Shifts.reroute(hunter.mind, hunter.world.floor)
+		end
 	end
 end
 

@@ -39,6 +39,20 @@ local LOOKS = {
 	Trolleys = { bits = { "ChunkPost", "ChunkPost", "ChunkPost" }, sound = "SmashShelf" },
 	Basket = { bits = { "ChunkPost" }, sound = "SmashCans" },
 } :: { [string]: Look }
+-- The same things look different in the back office.
+local PAPERS = { "OnePaper", "OneFolder", "OnePaper", "OneBinder", "OnePaper", "OneFolder", "OnePaper" }
+local OFFICE = {
+	Desk = { wreck = "WreckOfficeDesk", size = Vector3.new(9, 1, 6), bits = { "ChunkPlank", "OneKeyboard", "OneMug", "OnePaper", "OneStapler", "OnePaper" }, sound = "SmashWood" },
+	Table = { wreck = "WreckTable", size = Vector3.new(14, 1, 7), bits = { "ChunkPlank", "OneMug", "OneMug", "OnePaper", "OnePaper", "OneFolder" }, sound = "SmashWood" },
+	Cabinet = { wreck = "WreckCabinet", size = Vector3.new(5, 1, 6), bits = PAPERS, sound = "SmashShelf" },
+	CabinetRow = { wreck = "WreckFiling", size = Vector3.new(18, 1, 7), bits = { "OnePaper", "OneFolder", "OnePaper", "OneBinder", "OnePaper", "OneFolder", "OnePaper", "OneBinder", "OneFolder", "OnePaper", "OnePaper", "ChunkPanel" }, sound = "SmashShelf" },
+	ServerRack = { wreck = "WreckRackIT", size = Vector3.new(5, 1, 7), bits = { "ChunkScreen", "ChunkPanel", "ChunkPost" }, sound = "SmashShelf" },
+	Copier = { wreck = "WreckCopier", size = Vector3.new(5, 1, 5), bits = { "ChunkPanel", "ChunkScreen", "OnePaper", "OnePaper", "OnePaper", "OnePaper", "OnePaper" }, sound = "SmashGlass" },
+	Cubicle = { wreck = "WreckCubicle", size = Vector3.new(10, 1, 5), bits = { "ChunkPanel", "OnePaper" }, sound = "SmashWood" },
+	HalfWall = { wreck = "WreckCubicle", size = Vector3.new(10, 1, 5), bits = { "ChunkPanel", "ChunkPlank" }, sound = "SmashWood" },
+	Boxes = { wreck = "WreckBoxes", size = Vector3.new(5, 1, 5), bits = PAPERS, sound = "SmashWood" },
+	Counter = { wreck = "WreckOfficeCounter", size = Vector3.new(14, 1, 5), bits = { "ChunkPlank", "OneMug", "OneMug", "ChunkPanel" }, sound = "SmashWood" },
+} :: { [string]: Look }
 local PLAIN: Look = { bits = METAL, sound = "SmashShelf" }
 
 -- A single one of what stands on a shelf.
@@ -50,17 +64,20 @@ local FAR = 190 -- nobody sees goods fly further away than this
 local DROP = 95
 local random = Random.new()
 local art: Folder
+local office = false
 
 local pieces: { [string]: { BasePart } }?
 local function find(name: string): { BasePart }
 	local ready = pieces
 	if not ready then
 		local list: { [string]: { BasePart } } = {}
-		local folder = ReplicatedStorage:FindFirstChild("SmashPieces")
-		for _, part in if folder then folder:GetChildren() else {} do
-			if part:IsA("BasePart") then
-				list[part.Name] = list[part.Name] or {}
-				table.insert(list[part.Name], part)
+		for _, set in { "SmashPieces", "OfficePieces" } do
+			local folder = ReplicatedStorage:FindFirstChild(set)
+			for _, part in if folder then folder:GetChildren() else {} do
+				if part:IsA("BasePart") then
+					list[part.Name] = list[part.Name] or {}
+					table.insert(list[part.Name], part)
+				end
 			end
 		end
 		pieces, ready = list, list
@@ -266,7 +283,7 @@ local function broken(home: Instance)
 		task.defer(late.Destroy, late)
 	end)
 	table.insert(jobs, {
-		home = home, look = LOOKS[kind] or PLAIN, how = how, starts = starts, lasts = if how == "Topple" then 0.55 elseif how == "Throw" then 0.6 else 0, at = at, land = spot, way = if way.Magnitude > 0.1 then way.Unit else Vector3.zAxis,
+		home = home, look = (office and OFFICE[kind]) or LOOKS[kind] or PLAIN, how = how, starts = starts, lasts = if how == "Topple" then 0.55 elseif how == "Throw" then 0.6 else 0, at = at, land = spot, way = if way.Magnitude > 0.1 then way.Unit else Vector3.zAxis,
 		size = size, pieces = list, goods = goods, axis = random:NextUnitVector(), alongX = core == nil or core.Size.X >= core.Size.Z, done = false,
 	})
 end
@@ -299,6 +316,13 @@ function SmashController.Start()
 	local function map(folder: Instance)
 		if folder.Name == "ContractMap" then
 			clear()
+			office = folder:GetAttribute("Mood") == "Office"
+			folder:GetAttributeChangedSignal("Shifts"):Connect(function() -- a wall moved somewhere
+				local at = folder:GetAttribute("ShiftAt") :: Vector3?
+				if at then
+					Sfx.at(at, "OfficeShift", 0.9, 130, random:NextNumber(0.85, 1.1))
+				end
+			end)
 			for _, item in folder:GetDescendants() do
 				look(item)
 			end

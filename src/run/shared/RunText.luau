@@ -11,6 +11,12 @@ function RunText.clock(seconds: number): string
 	return if left >= 60 then string.format("%d:%02d", left // 60, left % 60) else `{left}s`
 end
 
+-- What places are called on screens and paper.
+RunText.Places = { Supermarket = "Supermarket", Backrooms = "Back office" } :: { [string]: string }
+function RunText.name(id: string): string
+	return RunText.Places[id] or id
+end
+
 RunText.Twists = { -- short is for the line under the clock, which holds about 36 characters
 	LowGravity = { name = "LOW GRAVITY", tip = "Loot floats. Jump for it.", short = "Jump for the loot." },
 	Slippery = { name = "SLIPPERY FLOORS", tip = "Brake early. Everything else slides too.", short = "Brake early." },

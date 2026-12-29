@@ -10,13 +10,17 @@ export type Fate = {
 	x: number, z: number, -- the way it goes
 	landX: number, landZ: number, w: number, d: number, -- the middle and the size of what ends up on the floor
 }
+type Rect = { x: number, z: number, w: number, d: number }
 type Watched = { floor: any, base: { boolean }, body: number, ignore: { [string]: boolean }, wide: boolean }
-export type State = { plan: any, layout: any, broken: { [number]: boolean }, watched: { Watched }, random: Random }
+export type State = {
+	plan: any, layout: any, broken: { [number]: boolean }, watched: { Watched }, random: Random,
+	walls: { Rect }, sight: { boolean }?,
+}
 
 -- Light things fly at a touch. Firm ones only give way to something heavy. Tall ones tip over. Fixed ones hold the roof up.
 Smash.Class = {
 	Basket = "Light", Display = "Light", Crate = "Light", Chair = "Light", Boxes = "Light", Plant = "Light", Cooler = "Light",
-	Trolleys = "Firm", Pallet = "Firm", Till = "Firm", Counter = "Firm", Freezer = "Firm", Desk = "Firm", Table = "Firm", Copier = "Firm", Cubicle = "Firm",
+	Trolleys = "Firm", Pallet = "Firm", Till = "Firm", Counter = "Firm", Freezer = "Firm", Desk = "Firm", Table = "Firm", Copier = "Firm", Cubicle = "Firm", HalfWall = "Firm",
 	Shelf = "Tall", Rack = "Tall", Locker = "Tall", Fridge = "Tall", Oven = "Tall", Cabinet = "Tall", CabinetRow = "Tall", ServerRack = "Tall",
 	Pillar = "Fixed",
 } :: { [string]: Class }
@@ -28,7 +32,7 @@ Smash.Chain = 3 -- shelves that take each other down
 Smash.Fly = 22 -- how far light things are thrown by a charge
 
 function Smash.new(plan: any, layout: any, seed: number): State
-	return { plan = plan, layout = layout, broken = {}, watched = {}, random = Random.new(seed) }
+	return { plan = plan, layout = layout, broken = {}, watched = {}, random = Random.new(seed), walls = table.clone(plan.walls) }
 end
 
 function Smash.class(state: State, index: number): Class
@@ -51,28 +55,35 @@ local function covers(thing: any, edge: number, x: number, z: number): boolean
 	return math.abs(x - thing.x) <= thing.w / 2 + edge and math.abs(z - thing.z) <= thing.d / 2 + edge
 end
 
--- Keeps a creature's floor true from now on. ignore: classes this floor never counted. wide: its body cannot enter staff rooms.
-function Smash.watch(state: State, floor: any, body: number, ignore: { [string]: boolean }?, wide: boolean?)
-	local bare = table.clone(state.plan)
-	bare.things = {}
-	table.insert(state.watched, { floor = floor, base = state.layout.blocked(bare, body), body = body, ignore = ignore or {}, wide = wide == true })
-end
-
 local TALL, LOW = 6, 3 -- as in Grid
 
-local function clear(state: State, index: number)
+local function refresh(state: State, gone: Rect, only: Watched?, removed: Class?)
 	local layout, things = state.layout, state.plan.things
-	local gone = things[index]
 	local step, side, half = layout.Step, layout.Side, layout.Half
 	for _, watched in state.watched do
 		local floor, body = watched.floor, watched.body - 0.01
-		if watched.wide and not state.plan.rooms[gone.room].wide then
+		if (only and only ~= watched) or (removed and watched.ignore[removed]) then
 			continue
 		end
+		-- A door or counter can strand a pocket beyond its own footprint. Every hunter can reach reception.
+		local wide = watched.wide and state.plan.shifts
+		local standing = {}
 		local near = {}
 		for i, thing in things do
-			if not state.broken[i] and math.abs(thing.x - gone.x) < (thing.w + gone.w) / 2 + body * 2 + 1 and math.abs(thing.z - gone.z) < (thing.d + gone.d) / 2 + body * 2 + 1 then
+			if state.broken[i] or watched.ignore[Smash.Class[thing.kind] or "Firm"] then
+				continue
+			end
+			if wide then
+				table.insert(standing, thing)
+			end
+			if math.abs(thing.x - gone.x) < (thing.w + gone.w) / 2 + body * 2 + 1 and math.abs(thing.z - gone.z) < (thing.d + gone.d) / 2 + body * 2 + 1 then
 				table.insert(near, thing)
+			end
+		end
+		if wide then
+			local reached = layout.walk({ rooms = state.plan.rooms, walls = state.walls, things = standing }, watched.body)
+			for id = 1, #floor.blocked do
+				floor.blocked[id] = reached[id] == nil
 			end
 		end
 		for row = math.ceil((gone.z - gone.d / 2 - body) / step), math.floor((gone.z + gone.d / 2 + body) / step) do
@@ -81,18 +92,49 @@ local function clear(state: State, index: number)
 					continue
 				end
 				local id, x, z = row * side + column + 1, column * step - half, row * step
-				local blocked, tall, low = watched.base[id], false, false
+				local blocked, cover = watched.base[id], (state.sight :: { boolean })[id]
+				for i = #state.plan.walls + 1, #state.walls do
+					local wall = state.walls[i]
+					blocked = blocked or covers(wall, body, x, z)
+					cover = cover or covers(wall, -0.01, x, z)
+				end
+				local tall, low = cover, cover
 				for _, thing in near do
-					blocked = blocked or (not watched.ignore[Smash.Class[thing.kind] or "Firm"] and covers(thing, body, x, z))
+					blocked = blocked or covers(thing, body, x, z)
 					tall = tall or (thing.h >= TALL and covers(thing, -0.01, x, z))
 					low = low or (thing.h >= LOW and covers(thing, -0.01, x, z))
 				end
-				floor.blocked[id] = blocked
-				if covers(gone, -0.01, x, z) then -- nothing to hide behind any more
-					floor.tall[id], floor.low[id] = tall, low
+				if not wide then
+					floor.blocked[id] = blocked
 				end
+				floor.tall[id], floor.low[id] = tall, low
 			end
 		end
+	end
+end
+
+-- Keep the permanent walls separate so opening a door never clears its jambs.
+function Smash.wall(state: State, rect: Rect, closed: boolean)
+	local index = table.find(state.walls, rect, #state.plan.walls + 1)
+	if closed and not index then
+		table.insert(state.walls, rect)
+	elseif not closed and index then
+		table.remove(state.walls, index)
+	else
+		return
+	end
+	refresh(state, rect)
+end
+
+-- ignore: classes this floor never counted. wide: its body cannot enter staff rooms.
+function Smash.watch(state: State, floor: any, body: number, ignore: { [string]: boolean }?, wide: boolean?)
+	local bare = table.clone(state.plan)
+	bare.things = {}
+	state.sight = state.sight or state.layout.blocked(bare, 0)
+	local watched = { floor = floor, base = state.layout.blocked(bare, body), body = body, ignore = ignore or {}, wide = wide == true }
+	table.insert(state.watched, watched)
+	for i = #state.plan.walls + 1, #state.walls do
+		refresh(state, state.walls[i], watched)
 	end
 end
 
@@ -110,7 +152,7 @@ end
 -- How far something can go from here before a wall stops it.
 local function room(state: State, x: number, z: number, dx: number, dz: number, most: number, half: number): number
 	local far = most
-	for _, wall in state.plan.walls do
+	for _, wall in state.walls do
 		for _, way in { 0, -half, half } do -- its middle and both ends
 			local ax, az = x - dz * way, z + dx * way
 			local near, last = 0, far
@@ -149,7 +191,7 @@ function Smash.hit(state: State, index: number, dx: number, dz: number, charge: 
 			return
 		end
 		state.broken[i] = true
-		clear(state, i)
+		refresh(state, thing, nil, class)
 		local fate: Fate = { index = i, how = "Burst", wait = wait, x = wayX, z = wayZ, landX = thing.x, landZ = thing.z, w = thing.w, d = thing.d }
 		table.insert(fates, fate)
 		if class == "Light" then

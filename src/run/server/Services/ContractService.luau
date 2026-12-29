@@ -12,6 +12,7 @@ local Fit = require(ReplicatedStorage.Run.Fit)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
+local ShiftService = require(script.Parent.ShiftService)
 local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
@@ -164,6 +165,7 @@ function ContractService.Unload()
 	SurpriseService.Unload()
 	CreatureService.Unload()
 	SmashService.Unload()
+	ShiftService.Unload()
 	if bird then
 		bird:Destroy()
 	end
@@ -206,8 +208,11 @@ function ContractService.Load(newSheet: any)
 	sheet = newSheet
 	local random = Random.new(sheet.seed)
 	-- The generated shop is for Studio until its playtest passes: Workspace attribute BigShop.
-	local big = sheet.spec.location == "Supermarket" and RunService:IsStudio() and workspace:GetAttribute("BigShop") == true
-	map = (require :: any)(script.Parent.Parent.Maps[if big then "BigShop" else sheet.spec.location]).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery") })
+	local big = RunService:IsStudio() and workspace:GetAttribute("BigShop") == true
+	if not big then -- the first shop is the only place without a generator
+		sheet.spec.location = "Supermarket"
+	end
+	map = (require :: any)(script.Parent.Parent.Maps[if big and sheet.spec.location == "Supermarket" then "BigShop" else sheet.spec.location]).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery") })
 	if map.seconds then -- a bigger map needs a longer clock, with the same cuts
 		sheet.share = sheet.share or sheet.seconds / RunConfig.ContractTime
 		sheet.seconds, sheet.big, sheet.threats = math.floor(map.seconds * sheet.share + 0.5), true, 1
@@ -249,7 +254,7 @@ function ContractService.Load(newSheet: any)
 				break
 			end
 		end
-		local lift = if has("LowGravity") then Vector3.yAxis * RunConfig.FloatHeight else Vector3.zero
+		local lift = if has("LowGravity") then Vector3.yAxis * math.min(RunConfig.FloatHeight, map.float or math.huge) else Vector3.zero
 		StorageService.Spawn(pick, math.floor(RunConfig.Loot[pick].value * RunConfig.depth(sheet.depth).reward + 0.5), map.place(Vector3.new(at.X, LootArt.height(pick) / 2 - 0.05, at.Z) + lift) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
 	end
 
@@ -258,6 +263,7 @@ function ContractService.Load(newSheet: any)
 	if map.calm then
 		SmashService.Load(map, sheet.seed)
 		bird = CreatureService.Load(map, sheet.seed, sheet.depth, { slick = has("Slippery"), dark = has("Blackout"), echo = has("Echoes"), rage = has("Rage"), double = has("Double") }, sheet.monster, sheet.size)
+		ShiftService.Load(map, sheet.seed)
 		map.folder:SetAttribute("Echoes", has("Echoes"))
 	else
 		bird = makeBird(map.place(map.objective[random:NextInteger(1, #map.objective)]))
@@ -295,6 +301,7 @@ end
 function ContractService.Open(now: number)
 	round = Contract.begin(sheet.spec, now, sheet.seconds)
 	CreatureService.Open()
+	ShiftService.Open(now)
 	SurpriseService.Open(now, sheet.seconds)
 	talkAt = now + 4
 	table.clear(hitAt)
@@ -449,6 +456,7 @@ function ContractService.Step(crew: { Player }, now: number): string?
 		chatter(crew, now)
 	end
 	SmashService.Step(now)
+	ShiftService.Step(now, ContractService.Target() ~= "Loose")
 	SurpriseService.Step(now, ContractService.Target() ~= "Loose", round.leaveAt ~= nil)
 	local result = Contract.watch(round, now, count(crew))
 	return if result == "search" or result == "returning" then nil else result

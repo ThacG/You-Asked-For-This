@@ -127,6 +127,12 @@ local SUITES: { [string]: () -> string } = {
 	maze = function()
 		return load("tests/maze.luau")(load(maze))
 	end,
+	shifts = function()
+		return load("tests/shifts.luau")(load(maze), load(`{SERVER}/Backrooms/Shifts.luau`), load(`{SERVER}/Smash.luau`), creatures)
+	end,
+	["shifts-floors"] = function()
+		return load("tests/shifts.luau")(load(maze), load(`{SERVER}/Backrooms/Shifts.luau`), load(`{SERVER}/Smash.luau`), creatures, true)
+	end,
 	["maze-dinosaur"] = function()
 		return load("tests/dinosaur.luau")(load(maze), creatures, nil, nil, "solo, careful")
 	end,

@@ -73,7 +73,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 		local twist = if turn % 2 == 0 or not sheet.big then RunText.Twists[sheet.twists[1 + math.floor(turn / 2) % math.max(1, #sheet.twists)]] else nil
 		return `{sheet.spec.objective:upper()} THE {sheet.spec.target:upper()}`, if news then news elseif twist then `{twist.name}: {if giant and twist.giant then twist.giant else twist.short}` elseif sheet.big then tips[1 + math.floor(turn / 2) % #tips] else "At the far end. Grab loot too."
 	elseif phase == "Travel" and sheet then
-		return RunText.Phases.Travel, if State.get("EndsAt") then `Depth {State.get("Depth")} · {sheet.spec.location}` else "Waiting for the rest of the crew"
+		return RunText.Phases.Travel, if State.get("EndsAt") then `Depth {State.get("Depth")} · {RunText.name(sheet.spec.location)}` else "Waiting for the rest of the crew"
 	elseif phase == "Vote" then
 		return RunText.Phases.Vote, "Put your loot away and vote"
 	elseif phase == "Write" then

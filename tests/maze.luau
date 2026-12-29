@@ -3,7 +3,7 @@
 local sizes = {
 	Desk = { 9, 5, 3.4 }, Cabinet = { 5, 3, 7 }, CabinetRow = { 18, 4, 7 }, Cubicle = { 10, 1, 5 },
 	Copier = { 5, 4, 4 }, Cooler = { 2.5, 2.5, 5 }, Chair = { 3, 3, 3.5 }, Table = { 14, 6, 3.2 },
-	Boxes = { 5, 5, 4 }, Plant = { 3, 3, 5 }, Pillar = { 4, 4, 12 }, Counter = { 14, 4, 4 }, ServerRack = { 5, 4, 8 },
+	Boxes = { 5, 5, 4 }, Plant = { 3, 3, 5 }, Pillar = { 4, 4, 12 }, Counter = { 14, 4, 4 }, HalfWall = { 14, 1, 5 }, ServerRack = { 5, 4, 8 },
 } :: { [string]: { number } }
 
 type Check = (string, boolean) -> ()
@@ -98,8 +98,8 @@ local function building(Maze: any, plan: any, check: Check): ({ [number]: number
 		check("furniture size", size ~= nil and size[3] == item.h and ((size[1] == item.w and size[2] == item.d) or (size[1] == item.d and size[2] == item.w)))
 		check("furniture inside its room", math.abs(item.x - box.x) * 2 + item.w < box.w and math.abs(item.z - box.z) * 2 + item.d < box.d)
 		if item.room == kinds.Waiting then
-			check("waiting room is empty except for a chair", item.kind == "Chair")
-			chairs += 1
+			check("waiting room holds a chair, pillars and half walls", item.kind == "Chair" or item.kind == "Pillar" or item.kind == "HalfWall")
+			chairs += if item.kind == "Chair" then 1 else 0
 		elseif item.room == kinds.Hall and item.kind == "Pillar" then
 			pillars += 1
 		end

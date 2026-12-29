@@ -19,6 +19,7 @@ Fit.Rows = {
 	-- has: what a creature or a problem can count on. Ground to walk on, Lamps to fail, Roof to come through, Air to fly in, Water to swim in.
 	Places = {
 		Supermarket = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		Backrooms = { high = 10.5, wide = 12, has = { Ground = true, Lamps = true, Roof = true } }, -- low ceilings: even the dinosaur has to duck
 	},
 	Monsters = {
 		Dinosaur = { high = 12, wide = 6, least = 0.6, needs = "Ground" },

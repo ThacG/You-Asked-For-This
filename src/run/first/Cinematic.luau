@@ -211,7 +211,7 @@ local function wakeScreen(copy: Model): (number) -> ()
 	local known, sheet = pcall(function()
 		return game:GetService("HttpService"):JSONDecode(text2 :: string)
 	end)
-	local target = if known and sheet and sheet.spec then string.upper(sheet.spec.location) else "SOMEWHERE"
+	local target = if known and sheet and sheet.spec then (if sheet.spec.location == "Backrooms" then "BACK OFFICE" else string.upper(sheet.spec.location)) else "SOMEWHERE"
 	local guesses = { "THE MOON", "HEAD OFFICE", "YOUR HOUSE", "NOWHERE" }
 	return function(t)
 		needle.Rotation = -60 + 95 * smooth(1.25, 1.75, t) + math.sin(t * 40) * 9 * (1 - smooth(1.5, 2, t))

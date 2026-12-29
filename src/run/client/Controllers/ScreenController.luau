@@ -34,7 +34,7 @@ local function board(part: BasePart): () -> ()
 			return
 		end
 		lines[1].Text = `{sheet.spec.objective:upper()} THE {sheet.spec.target:upper()}`
-		lines[2].Text = `{sheet.spec.location}`
+		lines[2].Text = RunText.name(sheet.spec.location)
 		lines[3].Text = `Pay {RunText.money(sheet.pay)}`
 		lines[4].Text = `Time {RunText.clock(sheet.seconds)}`
 		for i = 1, 2 do
