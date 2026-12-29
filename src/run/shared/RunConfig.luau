@@ -17,6 +17,7 @@ local RunConfig = {
 	WriteAgain = 60, -- Roblox allows one unknown text per player in this time
 	RevealStep = 1.1, -- for every line of the finished contract
 	RevealRest = 2.2, -- to read all of it
+	RevealSkip = 3, -- the same after a skip, when every line appears at once
 	VoteTime = 30,
 	SettleTime = 3, -- once everyone has voted, this long to change their mind
 	ResultTime = 10,
@@ -60,6 +61,7 @@ local RunConfig = {
 		Briefcase = { name = "Squeaking briefcase", value = 60, odds = 1, shape = "Block", size = Vector3.new(1.6, 1.1, 0.5), color = Color3.fromHex("6B4630") },
 		Meat = { name = "Mystery meat crate", value = 75, odds = 1, shape = "Block", size = Vector3.new(2.4, 1.6, 1.8), color = Color3.fromHex("A8483E"), food = true, meat = true, heavy = true },
 		Register = { name = "Cash register", value = 95, odds = 1, shape = "Block", size = Vector3.new(2.2, 1.8, 1.9), color = Color3.fromHex("8C9AA3"), heavy = true },
+		Parcel = { name = "Special delivery", value = 110, odds = 0, shape = "Block", size = Vector3.new(2.2, 1.8, 2.2), color = Color3.fromHex("C08A4E"), heavy = true }, -- never on a shelf, see Surprises
 	} :: { [string]: Loot },
 
 	-- Threats
@@ -67,21 +69,28 @@ local RunConfig = {
 	Bite = 35, -- creature attacks cost health and nothing else
 	Charge = 45, -- plus a push, because it ran into you
 	HitRest = 1.5, -- seconds before the same player can be hit again
-	TalkEvery = 7, -- how often the talking objective gives someone away
+	TalkEvery = 7, -- old shop: how often an echo gives someone away
+	Echo = 1.7, -- every sound carries this many times as far
+	Rage = 1.35, -- old shop: how much faster threats run when they are angry
+	Twin = 0.85, -- two monsters are a little smaller than one
+	Rubble = 25, -- a piece of ceiling. Always announced by a shadow on the floor.
+	Stomp = 45, -- a foot through the roof, from a monster that is too big to come in
+	BonusPay = 0.3, -- on top of a contract's pay for bringing the extra loot
+	BonusLoot = { Base = 40, Mate = 20 }, -- how much extra, times the depth's reward
 	Slip = { Grip = 1.5, Glide = 1.1 }, -- slippery floors: how quickly you get going, and how quickly you stop. Lower is worse.
 	LowGravity = 55,
 	LowGravityJump = 15,
 	FloatHeight = 13, -- how far loot drifts up in low gravity. Too high to reach without a jump.
 
 	-- What gets harder the deeper you go. twists: problems head office adds to the one the crew wrote. lamps: share that still works.
-	-- The dinosaur gets faster and busier with every depth too, see Creatures/Dinosaur. threats only count in the old shop.
+	-- Monsters get faster and busier with every depth too, see Creatures. Surprises come more often, see Surprises. threats only count in the old shop.
 	-- Depths past DepthLimit are designed but not built. The crew can only return from there.
 	DepthLimit = 3,
 	Depths = {
 		{ reward = 1, time = 1, threats = 0, twists = 0, lamps = 1, harder = { "Only what you wrote" } },
-		{ reward = 1.5, time = 0.9, threats = 1, twists = 0, lamps = 0.8, harder = { "The dinosaur hunts harder", "More broken lamps", "10% less time" } },
-		{ reward = 2, time = 0.9, threats = 1, twists = 1, lamps = 0.6, harder = { "Head office adds a problem", "The dinosaur never rests", "Hardly any light" } },
-		{ reward = 3, time = 0.9, threats = 1, twists = 1, lamps = 0.6, harder = { "A second hunter", "Two chickens, one is fake" } },
+		{ reward = 1.5, time = 0.9, threats = 1, twists = 0, lamps = 0.8, harder = { "Everything hunts harder", "More surprises", "Less light, 10% less time" } },
+		{ reward = 2, time = 0.9, threats = 1, twists = 1, lamps = 0.6, harder = { "Head office adds a problem", "Nothing out there rests", "Hardly any light" } },
+		{ reward = 3, time = 0.9, threats = 1, twists = 1, lamps = 0.6, harder = { "Three surprises", "One of the targets is fake" } },
 		{ reward = 3.25, time = 0.9, threats = 1, twists = 2, lamps = 0.4, harder = { "Two problems from head office", "Something big might show up" } },
 	} :: { Depth },
 	RewardStep = 0.25, -- for each depth after the last row

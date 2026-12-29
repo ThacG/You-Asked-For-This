@@ -1,0 +1,116 @@
+--!strict
+-- Does everything the crew asked for fit together? Every new map, monster, target or problem gets one row in here, and the tests try
+-- all combinations. What does not fit is never refused. The first of these that works is what the crew gets:
+--   Whole     it fits as it is
+--   Smaller   it shrinks until it passes the doors, but never below the size at which it is still itself
+--   Outside   too big for that, so it stays outside at full size and reaches in: a foot through the roof, a tail through the wall
+--   Swap      head office sends the nearest thing that does work here
+-- Pure rules, sizes in studs.
+local Fit = {}
+
+export type Place = { high: number, wide: number, has: { [string]: boolean } } -- high, wide: the smallest opening a monster has to pass
+export type Body = { high: number, wide: number, least: number, needs: string?, outside: string? } -- least: smallest scale. outside: how it reaches in.
+export type Problem = { needs: string?, clash: { string }? } -- clash: together they would be no fun
+export type Result = { id: string, form: string, scale: number }
+export type Rows = { Places: { [string]: Place }, Monsters: { [string]: Body }, Targets: { [string]: Body }, Problems: { [string]: Problem } }
+
+Fit.Arms = 4.5 -- the biggest thing two arms can carry
+Fit.Rows = {
+	-- has: what a creature or a problem can count on. Ground to walk on, Lamps to fail, Roof to come through, Air to fly in, Water to swim in.
+	Places = {
+		Supermarket = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+	},
+	Monsters = {
+		Dinosaur = { high = 12, wide = 6, least = 0.6, needs = "Ground" },
+	},
+	Targets = {
+		Chicken = { high = 4.4, wide = 3, least = 0.6, needs = "Ground" },
+		Duck = { high = 4.4, wide = 3, least = 0.6, needs = "Ground" },
+	},
+	Problems = {
+		LowGravity = {},
+		Slippery = { needs = "Ground" },
+		Blackout = { needs = "Lamps" },
+		Overtime = {},
+		Echoes = {},
+		Rage = { clash = { "Double" } },
+		Double = { clash = { "Rage" } },
+	},
+} :: Rows
+
+-- One body and one opening. Nil when there is no way at all.
+function Fit.size(place: Place, body: Body): (string?, number)
+	if body.needs and not place.has[body.needs] then
+		return nil, 0
+	end
+	local scale = math.min(1, place.high / body.high, place.wide / body.wide)
+	if scale >= 1 then
+		return "Whole", 1
+	elseif scale >= body.least then
+		return "Smaller", scale
+	elseif body.outside and place.has[body.outside] then
+		return "Outside", 1
+	end
+	return nil, 0
+end
+
+local function sorted(list: { [string]: any }): { string }
+	local names = {}
+	for name in list do
+		table.insert(names, name)
+	end
+	table.sort(names)
+	return names
+end
+
+-- What the crew really gets. Ends with an error when nothing at all fits a place, so a test finds it and never a player.
+function Fit.monster(place: string, id: string, rows: Rows?): Result
+	local all = rows or Fit.Rows
+	local here = all.Places[place]
+	local form, scale = Fit.size(here, all.Monsters[id])
+	if form then
+		return { id = id, form = form, scale = scale }
+	end
+	for _, other in sorted(all.Monsters) do
+		local instead, size = Fit.size(here, all.Monsters[other])
+		if instead then
+			return { id = other, form = "Swap", scale = size }
+		end
+	end
+	error(`no monster fits into {place}`)
+end
+
+-- A target has to be able to live there, and somebody has to be able to carry it home.
+function Fit.target(place: string, id: string, rows: Rows?): Result
+	local all = rows or Fit.Rows
+	local here = all.Places[place]
+	local arms: Place = { high = math.min(here.high, Fit.Arms), wide = math.min(here.wide, Fit.Arms), has = here.has }
+	local form, scale = Fit.size(arms, all.Targets[id])
+	if form then
+		return { id = id, form = form, scale = scale }
+	end
+	for _, other in sorted(all.Targets) do
+		local instead, size = Fit.size(arms, all.Targets[other])
+		if instead then
+			return { id = other, form = "Swap", scale = size }
+		end
+	end
+	error(`no target fits into {place}`)
+end
+
+-- May this problem join the ones that are already on the contract?
+function Fit.problem(place: string, id: string, others: { string }, rows: Rows?): boolean
+	local all = rows or Fit.Rows
+	local row = all.Problems[id]
+	if row.needs and not all.Places[place].has[row.needs] then
+		return false
+	end
+	for _, other in others do
+		if other == id or table.find(row.clash or {}, other) or table.find(all.Problems[other].clash or {}, id) then
+			return false
+		end
+	end
+	return true
+end
+
+return Fit

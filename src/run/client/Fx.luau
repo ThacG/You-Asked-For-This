@@ -102,7 +102,8 @@ function Fx.Roar(mouth: CFrame, ground: number)
 	end
 end
 
-local function chips(at: Vector3, back: Vector3)
+-- Pieces that break off and jump away.
+function Fx.Chips(at: Vector3, back: Vector3)
 	local folder = Instance.new("Folder")
 	folder.Name, folder.Parent = "FxChips", workspace
 	Debris:AddItem(folder, 3.5)
@@ -142,7 +143,7 @@ function Fx.Crash(nose: CFrame, ground: number)
 			end
 		end)
 	end
-	chips(at - nose.LookVector * 1.2, -nose.LookVector)
+	Fx.Chips(at - nose.LookVector * 1.2, -nose.LookVector)
 	local crack = Instance.new("Part")
 	crack.Name, crack.Size, crack.Transparency = "Fx", V(15, 0.05, 15), 1
 	crack.CFrame = CFrame.new(at.X, ground + 0.06, at.Z) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0)

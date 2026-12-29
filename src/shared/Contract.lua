@@ -43,21 +43,26 @@ function Contract.step(round, now, event, nearby)
 end
 
 -- Capsule runs. config is RunConfig, crew is {alive=, aboard=} as counted by the server.
-Contract.twists = {"LowGravity","Slippery","Blackout","Overtime","Talker"}
+Contract.twists = {"LowGravity","Slippery","Blackout","Overtime","Echoes","Rage","Double"}
 
 -- One job as shown on the contract board. Everything in it can be saved and sent.
 -- written: what the crew asked for, {target=, location=, twist=}. Deeper down head office adds twists of its own.
+-- written.fits(twist, others): optional, false when a twist cannot join the others in this place.
 function Contract.sheet(config, seed, depth, crew, written)
     local spec = Contract.roll(seed)
     local row = config.depth(depth)
     spec.objective, spec.target, spec.location = "Catch", written.target, written.location
-    local twists, left = {written.twist}, {}
-    for _, twist in ipairs(Contract.twists) do
-        if twist ~= written.twist then table.insert(left, twist) end
-    end
+    local twists = {written.twist}
     local pick = seed * 7 + depth
-    for _ = 1, math.min(row.twists, #left) do
-        table.insert(twists, table.remove(left, pick % #left + 1))
+    for _ = 1, row.twists do
+        local left = {}
+        for _, twist in ipairs(Contract.twists) do
+            local fine = not written.fits or written.fits(twist, twists)
+            for _, other in ipairs(twists) do fine = fine and twist ~= other end
+            if fine then table.insert(left, twist) end
+        end
+        if #left == 0 then break end
+        table.insert(twists, left[pick % #left + 1])
         pick = math.floor(pick / 5)
     end
     local overtime = false

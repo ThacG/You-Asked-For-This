@@ -13,15 +13,34 @@ end
 
 RunText.Twists = { -- short is for the line under the clock, which holds about 36 characters
 	LowGravity = { name = "LOW GRAVITY", tip = "Loot floats. Jump for it.", short = "Jump for the loot." },
-	Slippery = { name = "SLIPPERY FLOORS", tip = "Brake early. The dinosaur slides too.", short = "Brake early." },
+	Slippery = { name = "SLIPPERY FLOORS", tip = "Brake early. Everything else slides too.", short = "Brake early." },
 	Blackout = { name = "BLACKOUT", tip = "Your torch gives you away. Switch it off to hide.", short = "Torch off to hide." },
 	Overtime = { name = "OVERTIME", tip = "15% less time, 25% more pay.", short = "Hurry up." },
-	Talker = { name = "LOUD CHICKEN", tip = "It tells the dinosaur where it is. And you, too.", short = "It tells on you." },
+	Echoes = { name = "ECHOES", tip = "Every sound carries much further. Yours too.", short = "Walk softly." },
+	Rage = { name = "RAGE", tip = "Everything that hunts you is faster and angrier.", short = "Do not get seen.", giant = "It stomps more often." },
+	Double = { name = "DOUBLE TROUBLE", tip = "Two hunters. They never share a target.", short = "There are two.", giant = "Two feet at a time." },
 }
+
+-- When something had to be made to fit the place. Outside keeps its full size.
+RunText.Fits = {
+	Smaller = "Travel size, or it would not get through the door.",
+	Outside = "Too big for the building. It waits outside. Watch the roof.",
+	Swap = "Does not fit in there. You get a %s.",
+}
+
+-- What head office springs on you. line stays under the clock while it lasts, so it holds about 36 characters.
+RunText.Surprises = {
+	PowerCut = { title = "POWER CUT", warn = "Somebody forgot to pay the bill.", line = "Restart the generator." },
+	Quake = { title = "EARTHQUAKE", warn = "Get out of the red circles.", line = "Stay out of the red circles." },
+	Jam = { title = "THE DOOR IS JAMMING", warn = "Hold the capsule door to force it open.", line = "Force the capsule door open." },
+	Parcel = { title = "SPECIAL DELIVERY", warn = "Valuable, heavy, and it beeps. Everything hears it.", line = "Get the parcel. It beeps." },
+	Bonus = { title = "HEAD OFFICE CALLING", warn = "Bring extra loot for 30% more pay.", line = "Extra loot %s of %s for +30%%" },
+} :: { [string]: { title: string, warn: string, line: string } }
 
 -- Head office is out of whatever the crew asked for. The second word is what they get.
 RunText.Substitutes = { "Out of stock. You get a %s.", "Never heard of it. A %s will do.", "Too expensive. Enjoy the %s.", "Recalled. Replaced by a %s." }
 RunText.NoSuchProblem = "Not a listed problem, so:"
+RunText.NoSuchPlace = "Cannot happen there, so:"
 
 RunText.Phases = {
 	Boarding = "WAITING FOR THE CREW",
@@ -57,6 +76,13 @@ RunText.Notices = {
 	JobDone = { "CAUGHT", "Carry it to the capsule. It will not shut up.", "warn" },
 	TargetDown = { "IT IS ON THE FLOOR", "Somebody pick it up. It is worth your pay.", "warn" },
 	Delivered = { "JOB DONE", "It is aboard. Press LEAVE, or go back for more loot.", "good" },
+	Rubble = { "MIND YOUR HEAD", "A shadow on the floor means something is falling.", "danger" },
+	Stomp = { "STEPPED ON", "Still out there. Move when a shadow comes.", "danger" },
+	Repaired = { "LIGHTS ON", "Nobody has to pay the bill now.", "good" },
+	PaidBill = { "LIGHTS ON", "Head office paid the bill. Reluctantly.", "info" },
+	Forced = { "DOOR OPEN", "That will leave a mark.", "good" },
+	BonusReady = { "BONUS SAFE", "That is enough extra loot. Now bring it home.", "good" },
+	BonusPaid = { "BONUS PAID", "Head office liked the extra loot.", "good" },
 	Leaving = { "DOORS CLOSING", "Get aboard now.", "danger" },
 	NotDone = { "NOT YET", "Bring it aboard first.", "info" },
 	Late = { "WELCOME BACK", "Your seat and locker are where you left them.", "good" },
@@ -81,7 +107,6 @@ RunText.Chicken = {
 	Peep = { "...bk." },
 	Pant = { "*huff* *huff*", "*wheeze*" },
 	Caught = { "BA-GAWK!" },
-	Tattle = { "OVER HERE! CHICKEN! RIGHT HERE!", "I HEARD FOOTSTEPS! DID YOU HEAR FOOTSTEPS?", "GOOD EVENING, SHOPPERS!", "SOMEBODY IS SNEAKING! BADLY!" },
 	Carried = { "HELP! POULTRY THEFT!", "BOK! UNION REP! BOK!", "THIS IS NOT IN MY CONTRACT!", "PUT ME DOWN, INTERN!" },
 } :: { [string]: { string } }
 -- What loss prevention has to say. One line for every sound it makes.
@@ -96,7 +121,8 @@ RunText.Dinosaur = {
 	Munch = { "Evidence. Delicious." },
 } :: { [string]: { string } }
 
-RunText.Tips = { "Listen for clucks, follow feathers.", "Sneak up behind it, slowly.", "A long chase tires the chicken.", "Drop food near it and wait.", "It is too big for staff doors.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Heavy things slow you down.", "Drop what you carry and run." }
+RunText.Tips = { "Listen for clucks, follow feathers.", "Sneak up behind it, slowly.", "A long chase tires the chicken.", "Drop food near it and wait.", "Nothing that hunts fits a staff door.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Heavy things slow you down.", "Drop what you carry and run." }
+RunText.GiantTips = { "It is on the roof. Watch the floor.", "A big shadow means a big foot.", "Keep moving, it aims at you.", "Listen for clucks, follow feathers.", "Heavy things slow you down." } -- when the monster is too big to come in
 
 RunText.Chatter = {
 	Lure = { "OVER HERE! THEY'RE OVER HERE!", "HELLO? YES, THEY'RE NEAR THE SHELVES!", "I CAN SEE THEM! LOUDLY!", "WARMER. WARMER. RIGHT THERE!", "THIS ONE IS SNEAKING. BADLY." },

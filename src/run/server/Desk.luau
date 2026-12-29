@@ -1,12 +1,13 @@
 --!strict
 -- Head office's paper desk: turns what the crew wrote into a job that exists. Pure rules, the caller brings the modules.
 -- A word the game knows is printed and delivered. One it does not know is printed too, and replaced. A missing one is picked by the dice.
+-- What does not fit into the place is made to fit, see Fit.
 local Desk = {}
 
 export type Word = { word: string, id: string?, by: string? } -- as checked by the server. No id: nothing real goes by that name.
-export type Line = { blank: string, word: string?, by: string?, id: string, swap: boolean? } -- blank "Office": a problem head office added
+export type Line = { blank: string, word: string?, by: string?, id: string, swap: boolean?, fit: string? } -- blank "Office": a problem head office added. fit: how it was made to fit.
 
-function Desk.new(Contract: any, Config: any, Blanks: any): any
+function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 	return {
 		share = Blanks.deal,
 		compose = function(seed: number, depth: number, crew: number, words: { [string]: Word }): any
@@ -21,7 +22,31 @@ function Desk.new(Contract: any, Config: any, Blanks: any): any
 					by = if wrote then wrote.by else nil, swap = if wrote and not wrote.id then true else nil,
 				})
 			end
-			local sheet = Contract.sheet(Config, seed, depth, crew, { target = real.Target, location = real.Place, twist = real.Twist })
+			local monster, target = Fit.monster(real.Place, real.Monster), Fit.target(real.Place, real.Target)
+			for blank, result in { Monster = monster, Target = target } do
+				if result.form ~= "Whole" then
+					local line = lines[table.find(Blanks.Order, blank) :: number]
+					line.id, line.fit = result.id, result.form
+				end
+			end
+			local twist = real.Twist
+			local function fits(id: string, others: { string }): boolean
+				return Fit.problem(real.Place, id, others)
+			end
+			if not fits(twist, {}) then -- the first problem that can happen here, starting anywhere
+				local from = random:NextInteger(1, #Contract.twists)
+				for i = 0, #Contract.twists - 1 do
+					local other = Contract.twists[(from + i) % #Contract.twists + 1]
+					if fits(other, {}) then
+						twist = other
+						break
+					end
+				end
+				local line = lines[#Blanks.Order]
+				line.id, line.fit = twist, "Swap"
+			end
+			local sheet = Contract.sheet(Config, seed, depth, crew, { target = target.id, location = real.Place, twist = twist, fits = fits })
+			sheet.monster, sheet.size = monster, target.scale
 			for i = 2, #sheet.twists do
 				table.insert(lines, { blank = "Office", id = sheet.twists[i] })
 			end

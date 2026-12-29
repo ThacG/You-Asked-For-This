@@ -139,10 +139,23 @@ function StorageService.Snapshot(): { Ledger.Item }
 	return copy
 end
 
-function StorageService.Spawn(kind: string, value: number, at: CFrame)
+function StorageService.Spawn(kind: string, value: number, at: CFrame): (Ledger.Item, BasePart?)
 	local item = Ledger.add(ledger, kind, value)
 	floor[item.id] = at
 	show(item)
+	return item, bodies[item.id]
+end
+
+-- Where this item is right now: on the floor or in somebody's hands. Nil once it is on a shelf or gone.
+function StorageService.Where(item: Ledger.Item): Vector3?
+	if item.place == "World" then
+		return floor[item.id].Position
+	elseif item.place == "Hand" then
+		local player = Players:GetPlayerByUserId(item.owner)
+		local root = player and Body.root(player)
+		return if root then root.Position else nil
+	end
+	return nil
 end
 
 local function after(player: Player, item: Ledger.Item?, ok: boolean, why: string?): boolean

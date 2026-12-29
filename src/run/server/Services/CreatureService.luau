@@ -11,6 +11,7 @@ local Chicken = require(script.Parent.Parent.Creatures.Chicken)
 local Dinosaur = require(script.Parent.Parent.Creatures.Dinosaur)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local Layout = require(script.Parent.Parent.Shop.Layout)
+local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
 local RunText = require(game:GetService("ReplicatedStorage").Run.RunText)
 local Stimuli = require(script.Parent.Parent.Creatures.Stimuli)
 local StorageService = require(script.Parent.StorageService)
@@ -20,10 +21,14 @@ local CreatureService = {}
 local STEP, THINK = 1 / 20, 0.2
 local HEIGHT = 1.5 -- from the floor to the middle of the body
 local CLATTER = 70 -- how far a dropped item is heard
-type Animal = { name: string, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number }
-type Twists = { slick: boolean?, dark: boolean?, loud: boolean? }
-type Scene = { map: any, now: number, noises: Stimuli.List, chicken: Animal, dinosaur: Animal, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists }
+type Animal = { name: string, tall: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number }
+type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean? }
+type Size = { id: string, form: string, scale: number } -- from Fit
+type Scene = { map: any, now: number, noises: Stimuli.List, chicken: Animal, hunters: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists }
 local scene: Scene?
+-- Every monster that can hunt: its brain, how high its bubble floats. Sizes are in Fit.
+local HUNTERS = { Dinosaur = { brain = Dinosaur, tall = 13 } } :: { [string]: { brain: any, tall: number } }
+local BUSY = { Stalk = true, Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Proud = true } :: { [string]: boolean }
 local last: { [Player]: { x: number, z: number, at: number, speed: number } } = {}
 
 CreatureService.Hit = nil :: ((Player, string, Vector3) -> ())? -- set by ContractService: who, "Bite" or "Charge", and which way it pushes
@@ -44,17 +49,18 @@ local function show(now: Scene, animal: Animal)
 	root.CFrame = CFrame.lookAlong(at.Position, toWorld(math.sin(mind.yaw), math.cos(mind.yaw)))
 end
 
-local function makeBody(name: string, tall: number): (Model, any)
+local function makeBody(name: string, tall: number, scale: number): (Model, any)
 	local model = Instance.new("Model")
 	model.Name = name
 	model.ModelStreamingMode = Enum.ModelStreamingMode.Persistent -- its sound and bubble have to reach everyone
 	model:SetAttribute("Creature", name)
+	model:SetAttribute("Scale", scale)
 	local body = Instance.new("Part")
 	body.Name, body.Size, body.Transparency = "Body", Vector3.new(3, HEIGHT * 2, 3), 1
 	body.Anchored, body.CanCollide, body.CanTouch, body.CanQuery, body.Massless, body.CastShadow = true, false, false, false, true, false
 	body.Parent, model.PrimaryPart = model, body
 	local bubble = Instance.new("BillboardGui")
-	bubble.Name, bubble.Size, bubble.StudsOffset, bubble.AlwaysOnTop, bubble.Enabled = "Bubble", UDim2.fromScale(9, 1.7), Vector3.new(0, tall, 0), true, false
+	bubble.Name, bubble.Size, bubble.StudsOffset, bubble.AlwaysOnTop, bubble.Enabled = "Bubble", UDim2.fromScale(9, 1.7), Vector3.new(0, tall * scale, 0), true, false
 	bubble.MaxDistance = 160
 	local words = Instance.new("TextLabel")
 	words.Name, words.Size, words.TextScaled = "Words", UDim2.fromScale(1, 1), true
@@ -86,18 +92,19 @@ function CreatureService.Unload()
 	table.clear(last)
 end
 
-local function hatch(name: string, brain: any, mind: Brain.Mind, world: Brain.World, tall: number, map: any): Animal
-	local model, bubble = makeBody(name, tall)
+local function hatch(name: string, brain: any, mind: Brain.Mind, world: Brain.World, tall: number, map: any, scale: number): Animal
+	local model, bubble = makeBody(name, tall, scale)
 	model:SetAttribute("Nature", mind.nature)
 	model:SetAttribute("Mode", mind.mode)
-	local animal: Animal = { name = name, brain = brain, mind = mind, world = world, model = model, bubble = bubble, thinkAt = 0 }
+	local animal: Animal = { name = name, tall = tall, brain = brain, mind = mind, world = world, model = model, bubble = bubble, thinkAt = 0 }
 	show({ map = map } :: any, animal)
 	return animal
 end
 
--- Builds both animals and returns the model of the one that has to be caught.
+-- Builds the target and whatever hunts, and returns the model of the one that has to be caught. No hunter walks in here when the
+-- monster is too big for the place, see Fit and SurpriseService.
 -- Workspace attributes for testing: DevNature for the chicken, DevDinosaur for the dinosaur's nature or "Off".
-function CreatureService.Load(map: any, seed: number, depth: number, twists: Twists?): Model
+function CreatureService.Load(map: any, seed: number, depth: number, twists: Twists?, monster: Size?, size: number?): Model
 	CreatureService.Unload()
 	local plan, noises, crew = map.plan, Stimuli.new(), #Players:GetPlayers()
 	local spots, rooms = {}, {}
@@ -118,19 +125,42 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	end
 	local chicken = Chicken.new(plan.chicken.x, plan.chicken.z, seed, workspace:GetAttribute("DevNature") :: any)
 	local wanted = workspace:GetAttribute("DevDinosaur") :: any
-	local dinosaur = Dinosaur.new(plan.hunter.x, plan.hunter.z, seed, if Dinosaur.Natures[wanted] then wanted else nil)
-	if twists and twists.slick then -- nobody has grip, so they start, stop and turn badly too
+	local odd: Twists = twists or {}
+	noises.echo = if odd.echo then RunConfig.Echo else 1
+	if odd.slick then -- nobody has grip, so they start, stop and turn badly too
 		chicken.push, chicken.twist = 45, 6
-		dinosaur.push, dinosaur.twist, dinosaur.slick = 24, 2.8, true
 	end
 	local new: Scene = {
-		map = map, now = 0, noises = noises, open = false, caught = false, held = false, cryAt = 8, twists = twists or {},
-		chicken = hatch("Chicken", Chicken, chicken, world(Grid.new(Layout, plan, Chicken.Body)), 4.4, map),
-		dinosaur = hatch("Dinosaur", Dinosaur, dinosaur, world(wide), 13, map),
+		map = map, now = 0, noises = noises, open = false, caught = false, held = false, cryAt = 8, twists = table.clone(odd),
+		chicken = hatch("Chicken", Chicken, chicken, world(Grid.new(Layout, plan, Chicken.Body)), 4.4, map, size or 1), hunters = {},
 	}
-	new.dinosaur.thinkAt = THINK / 2 -- they take turns thinking
-	if wanted ~= "Off" then
-		new.dinosaur.model.Parent = map.folder
+	local want: Size = monster or { id = "Dinosaur", form = "Whole", scale = 1 }
+	local kind = HUNTERS[want.id]
+	local count = if wanted == "Off" or want.form == "Outside" then 0 elseif odd.double then 2 else 1
+	for i = 1, count do
+		local at = plan.hunter
+		if i > 1 then -- the second one starts as far from the first as it can, and just as far from the capsule
+			local best = -math.huge
+			for _, room in rooms do
+				local score = Brain.away(room, plan.hunter) - 4 * math.max(0, Layout.Safe - Brain.away(room, { x = 0, z = 0 }))
+				if score > best then
+					at, best = room, score
+				end
+			end
+		end
+		local mind = kind.brain.new(at.x, at.z, seed + (i - 1) * 101, if i == 1 and kind.brain.Natures[wanted] then wanted else nil)
+		local scale = want.scale * (if count > 1 then RunConfig.Twin else 1)
+		mind.size = scale
+		if odd.slick then
+			mind.push, mind.twist, mind.slick = 24, 2.8, true
+		end
+		local animal = hatch(want.id, kind.brain, mind, world(wide), kind.tall, map, scale)
+		animal.world.rage = odd.rage == true
+		animal.model:SetAttribute("Hunter", true)
+		animal.model:SetAttribute("Rage", odd.rage == true)
+		animal.thinkAt = THINK * i / (count + 1) -- they take turns thinking
+		animal.model.Parent = map.folder
+		table.insert(new.hunters, animal)
 	end
 	scene = new
 	return new.chicken.model
@@ -171,8 +201,25 @@ function CreatureService.Noise(kind: string, position: Vector3, loud: number)
 	end
 end
 
-function CreatureService.Look(name: string?): any -- for tests
-	local animal: any = scene and (if name == "Dinosaur" then scene.dinosaur else scene.chicken)
+-- The lights went out, or came back. In the dark everyone sees less of you.
+function CreatureService.Dark(dark: boolean)
+	if scene then
+		scene.twists.dark = dark
+	end
+end
+
+-- Is anybody running for their life right now?
+function CreatureService.Hunting(): boolean
+	for _, hunter in if scene then scene.hunters else {} do
+		if BUSY[hunter.mind.mode] then
+			return true
+		end
+	end
+	return false
+end
+
+function CreatureService.Look(name: string?, number: number?): any -- for tests
+	local animal: any = scene and (if name == "Dinosaur" then scene.hunters[number or 1] else scene.chicken)
 	local mind = animal and animal.mind
 	return mind and { mode = mind.mode, nature = mind.nature, x = mind.x, z = mind.z, stamina = mind.stamina, speed = mind.speed, mind = mind, now = scene.now }
 end
@@ -235,31 +282,31 @@ end
 local function think(now: Scene, animal: Animal)
 	local world, mind = animal.world, animal.mind
 	world.crew = math.max(1, #Players:GetPlayers())
-	world.lures = lures(animal == now.dinosaur)
+	world.lures = lures(animal ~= now.chicken)
 	animal.brain.think(mind, world)
 	animal.model:SetAttribute("Mode", if mind.mode == "Eat" and not Brain.arrived(mind) then "Wander" else mind.mode)
 end
 
 local function step(now: Scene)
 	now.now += STEP
-	local chicken, dinosaur = now.chicken, now.dinosaur
-	chicken.world.now, dinosaur.world.now = now.now, now.now
-	local hunts = dinosaur.model.Parent ~= nil
+	local chicken = now.chicken
+	chicken.world.now = now.now
 
 	if now.now >= chicken.thinkAt then
 		chicken.thinkAt = now.now + THINK
 		local crowd = people(now.now, now.twists.dark)
-		dinosaur.world.people, dinosaur.world.alarm = crowd, now.caught
-		Brain.footsteps(dinosaur.world)
+		chicken.world.people = crowd
+		Brain.footsteps(chicken.world)
 		chicken.world.people = table.clone(crowd)
-		if hunts then -- the chicken wants nothing to do with it either
-			table.insert(chicken.world.people, { id = "Dinosaur", x = dinosaur.mind.x, z = dinosaur.mind.z, speed = dinosaur.mind.speed, crouched = false })
+		for i, hunter in now.hunters do -- the chicken wants nothing to do with them either
+			hunter.world.people, hunter.world.alarm = crowd, now.caught
+			table.insert(chicken.world.people, { id = `Hunter{i}`, x = hunter.mind.x, z = hunter.mind.z, speed = hunter.mind.speed, crouched = false })
 		end
 		if now.caught then
 			local mind = chicken.mind
 			mind.x, mind.z = toMap((chicken.model.PrimaryPart :: BasePart).Position)
 			if now.held and now.now >= now.cryAt then
-				now.cryAt = now.now + mind.random:NextNumber(4, 7) * (if now.twists.loud then 0.6 else 1)
+				now.cryAt = now.now + mind.random:NextNumber(4, 7)
 				if mind.z > 0 then -- quiet once it is aboard
 					Stimuli.add(now.noises, now.now, "Squawk", mind.x, mind.z, 100, mind)
 				end
@@ -267,11 +314,6 @@ local function step(now: Scene)
 			end
 		else
 			think(now, chicken)
-			if now.twists.loud and now.now >= now.cryAt then -- this one cannot shut up
-				now.cryAt = now.now + chicken.mind.random:NextNumber(7, 11)
-				Stimuli.add(now.noises, now.now, "Squawk", chicken.mind.x, chicken.mind.z, 120, chicken.mind)
-				voice(chicken, "Tattle")
-			end
 		end
 	end
 	if not now.caught then
@@ -280,22 +322,25 @@ local function step(now: Scene)
 		events(chicken)
 	end
 
-	if hunts then
-		if now.now >= dinosaur.thinkAt then
-			dinosaur.thinkAt = now.now + THINK
-			think(now, dinosaur)
+	-- Between two thoughts they still have to know where everyone really is, or a charge would miss.
+	for _, person in if now.hunters[1] then now.hunters[1].world.people else {} do
+		local player = Players:GetPlayerByUserId(person.id)
+		local root = player and Body.root(player)
+		if root then
+			person.x, person.z = toMap(root.Position)
 		end
-		-- Between two thoughts it still has to know where everyone really is, or a charge would miss.
-		for _, person in dinosaur.world.people do
-			local player = Players:GetPlayerByUserId(person.id)
-			local root = player and Body.root(player)
-			if root then
-				person.x, person.z = toMap(root.Position)
-			end
+	end
+	for i, hunter in now.hunters do
+		hunter.world.now = now.now
+		if now.now >= hunter.thinkAt then
+			hunter.thinkAt = now.now + THINK
+			hunter.world.taken = Brain.taken(now.hunters, i, BUSY)
+			hunter.world.ease = Brain.ease(#Players:GetPlayers(), #now.hunters)
+			think(now, hunter)
 		end
-		Dinosaur.move(dinosaur.mind, dinosaur.world, STEP)
-		show(now, dinosaur)
-		events(dinosaur)
+		hunter.brain.move(hunter.mind, hunter.world, STEP)
+		show(now, hunter)
+		events(hunter)
 	end
 end
 

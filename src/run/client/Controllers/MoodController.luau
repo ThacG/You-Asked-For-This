@@ -32,7 +32,7 @@ type Lamp = { part: BasePart, light: Light, bright: number, color: Color3, state
 local lamps: { Lamp } = {}
 local alarms: { { part: BasePart, light: Light } } = {}
 local shop: Instance?
-local dark = false -- a blackout
+local dark = false -- a blackout, for the whole contract or until somebody restarts the generator
 local before: { [string]: any }?
 local worn: { [string]: any }? -- NIGHT, FLIGHT or nothing
 local closedAt: number? -- when the power went
@@ -41,6 +41,7 @@ local thump = 0
 local beat: AudioPlayer?
 local lights: { [Player]: { head: BasePart, light: SpotLight } } = {}
 local mine: Part?
+local drawTorch: () -> () = function() end
 
 local function dress()
 	local docked = SceneryController.Docked()
@@ -63,12 +64,36 @@ local function dress()
 	end
 end
 
+-- Any map can be dark all night, or only while the power is out.
+local function refresh(map: Instance)
+	if map.Parent and (map:GetAttribute("Dark") or map:GetAttribute("PowerCut")) then
+		shop, dark = map, map:GetAttribute("Blackout") == true or map:GetAttribute("PowerCut") == true
+	elseif shop == map then
+		shop, dark = nil, false
+	end
+	dress()
+	drawTorch()
+end
+
 local function enter(map: Instance)
-	if map.Name ~= "ContractMap" or not map:GetAttribute("Dark") then
+	if map.Name ~= "ContractMap" then
 		return
 	end
-	shop, closedAt, dark = map, nil, map:GetAttribute("Blackout") == true
-	dress()
+	closedAt = nil
+	refresh(map)
+	map:GetAttributeChangedSignal("PowerCut"):Connect(function()
+		if map:GetAttribute("PowerCut") then
+			Sfx.play("ShopPowerCut", 0.8)
+			for _, lamp in lamps do -- some of them do not survive it
+				if lamp.state == "On" and math.random() < 0.25 then
+					Fx.Lamp(lamp.part)
+				end
+			end
+		else
+			Sfx.play("ShopPowerCut", 0.5, 1.6)
+		end
+		refresh(map)
+	end)
 end
 
 local function leave(map: Instance)
@@ -120,13 +145,21 @@ local function close()
 	end)
 end
 
-local function hunter(): (Vector3?, string)
-	local model = shop and shop:FindFirstChild("Dinosaur")
-	local body = model and model:FindFirstChild("Body") :: BasePart?
-	return if body then body.Position else nil, if model then model:GetAttribute("Mode") or "" else ""
+-- Whatever hunts out there, one or more of them.
+type Beast = { at: Vector3, mode: string }
+local function hunters(): { Beast }
+	local list = {}
+	local map = workspace:FindFirstChild("ContractMap")
+	for _, model in if map then map:GetChildren() else {} do
+		local body = model:GetAttribute("Hunter") and model:FindFirstChild("Body") :: BasePart?
+		if body then
+			table.insert(list, { at = body.Position, mode = model:GetAttribute("Mode") or "" })
+		end
+	end
+	return list
 end
 
-local function drawLamps(now: number, beast: Vector3?)
+local function drawLamps(now: number, beasts: { Beast })
 	local calm = GuiService.ReducedMotionEnabled
 	for _, lamp in lamps do
 		local dead = lamp.state == "Dead" or (dark and lamp.state ~= "Exit") -- the way home keeps its light
@@ -141,8 +174,11 @@ local function drawLamps(now: number, beast: Vector3?)
 			if lamp.state == "Flicker" and math.noise(now * 5, lamp.seed) > 0.12 then
 				level = 0.25
 			end
-			if beast and (lamp.at - beast).Magnitude < 42 then -- whatever comes with it, lamps do not like it
-				level *= if math.noise(now * 11, lamp.seed) > 0 then 0.15 else 0.9
+			for _, beast in beasts do
+				if (lamp.at - beast.at).Magnitude < 42 then -- whatever comes with it, lamps do not like it
+					level *= if math.noise(now * 11, lamp.seed) > 0 then 0.15 else 0.9
+					break
+				end
 			end
 			if lamp.diesAt - now < 0.5 then
 				level *= if math.noise(now * 25, lamp.seed) > 0 then 0 else 1
@@ -250,6 +286,7 @@ local function buildTorch()
 		face.Text = if touch then "TORCH" elseif input == Enum.PreferredInput.Gamepad then "TORCH ▲" else "TORCH T"
 		face.BackgroundColor3 = if Players.LocalPlayer:GetAttribute("TorchOff") then Kit.SLATE else Kit.YELLOW
 	end
+	drawTorch = draw
 	State.on({ "Phase", "EndsAt" }, draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("TorchOff"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
@@ -262,7 +299,7 @@ function MoodController.Thump(strength: number)
 	end
 end
 
-local function drawFear(dt: number, beast: Vector3?, mode: string)
+local function drawFear(dt: number, beasts: { Beast })
 	local character = Players.LocalPlayer.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
@@ -271,8 +308,10 @@ local function drawFear(dt: number, beast: Vector3?, mode: string)
 		humanoid.CameraOffset = if thump > 0.01 then Vector3.new(0, -0.45 * thump * math.cos(thump * 9), 0) else Vector3.zero
 	end
 	local fear = 0
-	if beast and root and humanoid and humanoid.Health > 0 and State.get("Phase") == "Contract" then
-		fear = (HUNTS[mode] or 0) * math.clamp(1.25 - (root.Position - beast).Magnitude / 100, 0, 1)
+	if root and humanoid and humanoid.Health > 0 and State.get("Phase") == "Contract" then
+		for _, beast in beasts do
+			fear = math.max(fear, (HUNTS[beast.mode] or 0) * math.clamp(1.25 - (root.Position - beast.at).Magnitude / 100, 0, 1))
+		end
 	end
 	local sound = beat
 	if fear > 0.02 and not sound then
@@ -329,14 +368,14 @@ function MoodController.Start()
 	end)
 	local wait = 0
 	RunService.PreRender:Connect(function(dt)
-		local beast, mode = hunter()
+		local beasts = hunters()
 		dress()
 		drawHeadlamps()
-		drawFear(dt, beast, mode)
+		drawFear(dt, beasts)
 		wait += dt
-		if shop and wait > 1 / 20 then
+		if (shop or #lamps > 0) and wait > 1 / 20 then
 			wait = 0
-			drawLamps(os.clock(), beast)
+			drawLamps(os.clock(), beasts)
 		end
 	end)
 end

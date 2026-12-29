@@ -198,10 +198,13 @@ local function writeRow(row: Row, line: any, index: number, seed: number)
 		else
 			row.note.Text = ""
 		end
+		if line.fit and not line.swap then -- it had to be made to fit
+			row.note.Text = if twist then `{RunText.NoSuchPlace} {twist.name}. {twist.tip}` else string.format(RunText.Fits[line.fit], line.id:lower())
+		end
 	end
-	row.note.TextColor3 = if line.swap or line.blank == "Office" then INK_RED else Color3.fromHex("17694A")
+	row.note.TextColor3 = if line.swap or line.fit or line.blank == "Office" then INK_RED else Color3.fromHex("17694A")
 	row.by.Text = if line.by then `by {line.by}` elseif line.blank == "Office" then "" else "by the dice"
-	row.strike.Visible = line.swap == true
+	row.strike.Visible = line.swap == true or line.fit == "Swap"
 	row.strike.Size = UDim2.fromOffset(row.word.TextBounds.X / math.max(0.1, (paper:FindFirstChildOfClass("UIScale") :: UIScale).Scale) + 4, 3)
 end
 
@@ -234,13 +237,19 @@ local function drawPaper()
 		return
 	end
 	local left = State.left() or 0
-	local upTo = math.clamp(#sheet.lines - math.ceil((left - RunConfig.RevealRest) / RunConfig.RevealStep) + 1, 1, #sheet.lines)
+	local upTo = if State.get("Shown") then #sheet.lines else math.clamp(#sheet.lines - math.ceil((left - RunConfig.RevealRest) / RunConfig.RevealStep) + 1, 1, #sheet.lines)
 	while printed < upTo do
 		printed += 1
 		rows[printed].base.Visible = true
 		writeRow(rows[printed], sheet.lines[printed], printed, sheet.seed) -- again, now that its width is known
-		Sfx.play(CLICK, 1, if sheet.lines[printed].blank == "Office" then 0.5 else 0.9)
+		Sfx.play(CLICK, if printed == upTo then 1 else 0.4, if sheet.lines[printed].blank == "Office" then 0.5 else 0.9)
 	end
+	-- Nothing left to skip once it is all there.
+	local base = skip.Parent :: Frame
+	if base.Visible and printed == #sheet.lines and GuiService.SelectedObject == skip then
+		GuiService.SelectedObject = nil
+	end
+	base.Visible = printed < #sheet.lines
 	local skips, here = 0, 0
 	for _, mate in State.list("Crew") or {} do
 		here += if mate.here then 1 else 0

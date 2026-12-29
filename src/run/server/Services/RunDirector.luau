@@ -16,6 +16,7 @@ local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local ContractService = require(script.Parent.ContractService)
 local CreatureService = require(script.Parent.CreatureService)
 local Desk = require(script.Parent.Parent.Desk)
+local Fit = require(ReplicatedStorage.Run.Fit)
 local GaitService = require(script.Parent.GaitService)
 local Ledger = require(script.Parent.Parent.Ledger)
 local Records = require(ServerScriptService.Common.Records)
@@ -41,7 +42,7 @@ local function clock(): number
 	return workspace:GetServerTimeNow()
 end
 
-local desk = Desk.new(Contract, RunConfig, Blanks)
+local desk = Desk.new(Contract, RunConfig, Blanks, Fit)
 local reading: { [Player]: boolean } = {} -- their form is at the filter
 local filteredAt: { [number]: number } = {} -- when each player last sent a word of their own
 
@@ -240,6 +241,7 @@ local function publish()
 	StateService.Set("Done", current.done)
 	StateService.Set("Pot", current.pot)
 	StateService.SetTable("Sheet", current.sheet)
+	StateService.Set("Shown", current.shown)
 	if current.phase == "Write" then -- who fills what, never the words themselves
 		local sent = {}
 		for id in current.sent do
@@ -344,7 +346,13 @@ local function close(result: string)
 		end
 	end
 	StorageService.Sweep()
-	Run.settleContract(current, result, forced, clock(), CarryService.Share(left))
+	local bonus = ContractService.Bonus()
+	Run.settleContract(current, result, forced, clock(), CarryService.Share(left) + bonus)
+	if result == "won" and bonus > 0 then
+		for _, player in crew() do
+			StateService.Tell(player, "BonusPaid")
+		end
+	end
 	if result == "won" and left > 0 then
 		for _, player in crew() do
 			StateService.Tell(player, "CrewLeft", math.floor(100 * (1 - CarryService.Share(left)) + 0.5))

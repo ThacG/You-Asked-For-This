@@ -40,23 +40,38 @@ local function buildStrip()
 	detail = text(strip, "", 104, 34, 310, 20, 15.5, Kit.MINT, nil, Kit.BOLD)
 end
 
+-- What head office is up to right now. It goes before tips, and takes turns with the offer of a bonus.
+local function surpriseText(turn: number): string?
+	local now, bonus = State.list("Surprise"), State.list("Bonus")
+	if now and now.step == "on" and RunText.Surprises[now.id] then
+		return RunText.Surprises[now.id].line
+	elseif bonus and turn % 2 == 0 then
+		return if bonus.have >= bonus.need then "Extra loot is enough. Bring it home." else string.format(RunText.Surprises.Bonus.line, RunText.money(bonus.have), RunText.money(bonus.need))
+	end
+	return nil
+end
+
 local function goalText(phase: string, sheet: any): (string, string)
 	if phase == "Contract" and sheet then
 		if State.get("Job") == "returning" then
 			local me = State.me()
 			local target, where = sheet.spec.target:upper(), State.get("Target")
+			local news = surpriseText(math.floor(workspace:GetServerTimeNow() / 8))
 			if where == "Floor" then
 				return `PICK UP THE {target}`, "It is on the floor. No bird, no pay."
 			elseif where == "Carried" then
-				return `{target} TO THE CAPSULE`, if Players.LocalPlayer:GetAttribute("Carrying") == sheet.spec.target then "It is heavy, and everything can hear it." else "Cover whoever carries it."
+				return `{target} TO THE CAPSULE`, if news then news elseif Players.LocalPlayer:GetAttribute("Carrying") == sheet.spec.target then "It is heavy, and everything can hear it." else "Cover whoever carries it."
 			elseif State.get("Soon") then
 				return "DOORS CLOSING", if me and me.aboard then "You are aboard" else "Run to the capsule!"
 			end
-			return "BACK TO THE CAPSULE", if me and me.aboard then "Press LEAVE when everyone is ready" else "Grab more loot, or go inside"
+			return "BACK TO THE CAPSULE", if news then news elseif me and me.aboard then "Press LEAVE when everyone is ready" else "Grab more loot, or go inside"
 		end
 		local turn = math.floor(workspace:GetServerTimeNow() / 8) -- today's problems and ordinary tips take turns
+		local news = surpriseText(turn)
+		local giant = sheet.monster ~= nil and sheet.monster.form == "Outside"
+		local tips = if giant then RunText.GiantTips else RunText.Tips
 		local twist = if turn % 2 == 0 or not sheet.big then RunText.Twists[sheet.twists[1 + math.floor(turn / 2) % math.max(1, #sheet.twists)]] else nil
-		return `{sheet.spec.objective:upper()} THE {sheet.spec.target:upper()}`, if twist then `{twist.name}: {twist.short}` elseif sheet.big then RunText.Tips[1 + math.floor(turn / 2) % #RunText.Tips] else "At the far end. Grab loot too."
+		return `{sheet.spec.objective:upper()} THE {sheet.spec.target:upper()}`, if news then news elseif twist then `{twist.name}: {if giant and twist.giant then twist.giant else twist.short}` elseif sheet.big then tips[1 + math.floor(turn / 2) % #tips] else "At the far end. Grab loot too."
 	elseif phase == "Travel" and sheet then
 		return RunText.Phases.Travel, if State.get("EndsAt") then `Depth {State.get("Depth")} · {sheet.spec.location}` else "Waiting for the rest of the crew"
 	elseif phase == "Vote" then
@@ -326,17 +341,18 @@ local function buildHurt()
 end
 
 local function notify(reason: string, value: any)
-	if reason == "Bite" or reason == "Charge" then
+	if reason == "Bite" or reason == "Charge" or reason == "Rubble" or reason == "Stomp" then
 		hurt.BackgroundTransparency = 0.55
 		TweenService:Create(hurt, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play()
 	end
-	local words = RunText.Notices[reason]
+	local news = if reason == "Surprise" then RunText.Surprises[value] else nil
+	local words = if news then { news.title, news.warn, if value == "Bonus" then "info" else "warn" } else RunText.Notices[reason]
 	if not words then
 		return
 	end
 	toastTurn += 1
 	local turn = toastTurn
-	toastTitle.Text, toastLine.Text, toastFace.BackgroundColor3 = words[1], if words[2]:find("%%") then words[2]:format(value) else words[2], Kit.Signal[words[3]]
+	toastTitle.Text, toastLine.Text, toastFace.BackgroundColor3 = words[1], if words[2]:find("%%") and not news then words[2]:format(value) else words[2], Kit.Signal[words[3]]
 	toast.Visible = false
 	Ui.show(toast, UDim2.new(0.5, 0, 0, strip.AbsoluteSize.Y + 10), true, Vector2.new(0, -14))
 	task.delay(3.2, function()
@@ -425,7 +441,7 @@ function HudController.Start()
 	buildToast()
 	bindHands()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) -- it listens to the same keys
-	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending" }, draw)
+	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus" }, draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
 	for _, name in { "Carrying", "Slot", "Holding" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)

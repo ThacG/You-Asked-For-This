@@ -32,6 +32,7 @@ export type Run = {
 	sent: { [any]: boolean },
 	sheet: Sheet?, -- nil until it is written
 	loaded: boolean,
+	shown: boolean, -- more than half skipped: the whole contract is on the table at once
 	outcome: Outcome?,
 	missed: boolean,
 }
@@ -45,7 +46,7 @@ local function build(rules: any, desk: Desk, saved: Saved, now: number, wait: nu
 		rules = rules, desk = desk, id = saved.id, capsule = saved.capsule, crew = crew,
 		depth = saved.depth, damage = saved.damage, done = saved.done, pot = saved.pot, seed = saved.seed,
 		phase = "Boarding", resume = saved.resume, endsAt = now + wait, settleAt = nil, votes = {},
-		asks = {}, words = {}, sent = {}, sheet = saved.sheet, loaded = false, outcome = nil, missed = false,
+		asks = {}, words = {}, sent = {}, sheet = saved.sheet, loaded = false, shown = false, outcome = nil, missed = false,
 	}
 end
 
@@ -134,7 +135,7 @@ end
 local function enter(run: Run, phase: Phase, seconds: number?, now: number)
 	run.phase, run.votes, run.settleAt = phase, {}, nil
 	run.endsAt = if seconds then now + seconds else nil
-	run.loaded = false
+	run.loaded, run.shown = false, false
 end
 
 -- Returns the player's seat, or nil when they are not part of this crew.
@@ -219,8 +220,9 @@ function Run.vote(run: Run, id: any, choice: any, now: number): boolean
 			return false
 		end
 		run.votes[id] = choice
-		if Run.count(run, "Skip") * 2 > #Run.here(run) then
-			run.endsAt = math.min(run.endsAt :: number, now)
+		if not run.shown and Run.count(run, "Skip") * 2 > #Run.here(run) then -- everything at once, and a moment to read it
+			run.shown = true
+			run.endsAt = math.min(run.endsAt :: number, now + run.rules.RevealSkip)
 		end
 		return true
 	else

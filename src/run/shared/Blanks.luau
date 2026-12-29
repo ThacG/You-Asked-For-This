@@ -25,7 +25,9 @@ Blanks.Things = {
 		{ id = "Slippery", words = { "slippery", "ice", "soap", "butter", "banana", "grease", "skating", "wax" }, also = { "slip", "slide", "sliding", "oil", "wet", "water", "floor", "floors", "mop", "frost", "puddle" } },
 		{ id = "Blackout", words = { "darkness", "blackout", "night", "electricity", "lightbulbs", "midnight", "shadows" }, also = { "dark", "power", "light", "lights", "lamp", "outage", "blind", "torch", "flashlight", "nightmare" } },
 		{ id = "Overtime", words = { "deadline", "overtime", "hurry", "lateness", "stopwatch", "monday", "traffic" }, also = { "time", "clock", "rush", "late", "timer", "speed", "schedule", "boss" } },
-		{ id = "Talker", words = { "gossip", "noise", "karaoke", "screaming", "megaphone", "opera", "snitch" }, also = { "loud", "sound", "talking", "singing", "shouting", "music", "alarm", "scream", "secret", "voice" } },
+		{ id = "Echoes", words = { "echo", "noise", "karaoke", "screaming", "megaphone", "opera", "gossip" }, also = { "loud", "sound", "talking", "singing", "shouting", "music", "alarm", "scream", "secret", "voice", "snitch" } },
+		{ id = "Rage", words = { "rage", "anger", "fury", "tantrum", "caffeine", "grumpy", "hangry" }, also = { "angry", "mad", "furious", "coffee", "berserk", "aggressive", "fast", "faster", "monsters", "stress" } },
+		{ id = "Double", words = { "twins", "double", "clones", "twice", "copies", "duplicate" }, also = { "two", "pair", "clone", "copy", "couple", "friends", "more", "family", "second", "triplets" } },
 	},
 } :: { [string]: { Thing } }
 

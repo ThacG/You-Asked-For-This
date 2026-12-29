@@ -8,11 +8,13 @@ local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local CreatureService = require(script.Parent.CreatureService)
+local Fit = require(ReplicatedStorage.Run.Fit)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local SurpriseService = require(script.Parent.SurpriseService)
 local Threats = require(ReplicatedStorage.Run.Threats)
 
 local ContractService = {}
@@ -135,7 +137,7 @@ end
 
 local function addThreat(kind: string, path: { [string]: any })
 	local look = Threats.Kinds[kind]
-	local full: Threats.Threat = { kind = kind, axis = path.axis, from = path.from, to = path.to, period = path.period, offset = path.offset or 0, home = path.lane, lureFrom = path.lane, lureTo = path.lane, lureAt = 0 }
+	local full: Threats.Threat = { kind = kind, axis = path.axis, from = path.from, to = path.to, period = path.period / (if has("Rage") then RunConfig.Rage else 1), offset = path.offset or 0, home = path.lane, lureFrom = path.lane, lureTo = path.lane, lureAt = 0 }
 	-- The painted lane is the warning: it shows where the threat runs before it arrives.
 	local middle, long = (full.from + full.to) / 2, full.to - full.from
 	local lane = Instance.new("Part")
@@ -158,6 +160,7 @@ function ContractService.Unload()
 	if carrier then
 		place(nil)
 	end
+	SurpriseService.Unload()
 	CreatureService.Unload()
 	if bird then
 		bird:Destroy()
@@ -209,6 +212,12 @@ function ContractService.Load(newSheet: any)
 		sheet.spec = table.clone(sheet.spec)
 		sheet.spec.target = "Chicken" -- the only animal that can live in there so far
 	end
+	local giant = workspace:GetAttribute("DevGiant")
+	if giant and RunService:IsStudio() then -- testing: a monster of this size, as a share of the real one. Too big ones stay outside.
+		local real = Fit.Rows.Monsters.Dinosaur
+		local form, scale = Fit.size(Fit.Rows.Places[sheet.spec.location], { high = real.high * giant, wide = real.wide * giant, least = 0.5, needs = real.needs, outside = "Roof" })
+		sheet.monster = { id = "Dinosaur", form = form or "Outside", scale = scale * giant }
+	end
 	for _, twist in { "Slippery", "Blackout" } do -- clients do the sliding and the darkness, see SlipController and MoodController
 		map.folder:SetAttribute(twist, has(twist))
 	end
@@ -242,8 +251,11 @@ function ContractService.Load(newSheet: any)
 		StorageService.Spawn(pick, math.floor(RunConfig.Loot[pick].value * RunConfig.depth(sheet.depth).reward + 0.5), map.place(Vector3.new(at.X, LootArt.height(pick) / 2 - 0.05, at.Z) + lift) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
 	end
 
+	SurpriseService.Load(map, sheet, if #spots > 0 then spots else map.loot)
+
 	if map.calm then
-		bird = CreatureService.Load(map, sheet.seed, sheet.depth, { slick = has("Slippery"), dark = has("Blackout"), loud = has("Talker") })
+		bird = CreatureService.Load(map, sheet.seed, sheet.depth, { slick = has("Slippery"), dark = has("Blackout"), echo = has("Echoes"), rage = has("Rage"), double = has("Double") }, sheet.monster, sheet.size)
+		map.folder:SetAttribute("Echoes", has("Echoes"))
 	else
 		bird = makeBird(map.place(map.objective[random:NextInteger(1, #map.objective)]))
 	end
@@ -263,7 +275,7 @@ function ContractService.Load(newSheet: any)
 		addThreat("Microwave", { axis = "X", from = -31, to = 31, period = 3.9, lane = 25 })
 	end
 	local trolleys = { { lane = 5, offset = 0 }, { lane = -5, offset = 0.5 }, { lane = 0, offset = 0.25 } }
-	for index = 1, math.min(sheet.threats - #threats, #trolleys) do
+	for index = 1, math.min((if has("Double") then math.max(2, sheet.threats * 2) else sheet.threats) - #threats, #trolleys) do
 		addThreat("Trolley", { axis = "Z", from = 12, to = 58, period = 6, lane = trolleys[index].lane, offset = trolleys[index].offset })
 	end
 end
@@ -280,6 +292,7 @@ end
 function ContractService.Open(now: number)
 	round = Contract.begin(sheet.spec, now, sheet.seconds)
 	CreatureService.Open()
+	SurpriseService.Open(now, sheet.seconds)
 	talkAt = now + 4
 	table.clear(hitAt)
 	if has("LowGravity") then
@@ -429,15 +442,35 @@ function ContractService.Step(crew: { Player }, now: number): string?
 			end
 		end
 	end
-	if has("Talker") and not map.calm then
+	if has("Echoes") and not map.calm then
 		chatter(crew, now)
 	end
+	SurpriseService.Step(now, ContractService.Target() ~= "Loose", round.leaveAt ~= nil)
 	local result = Contract.watch(round, now, count(crew))
 	return if result == "search" or result == "returning" then nil else result
 end
 
+-- Something fell on somebody. The same short mercy as after a bite.
+local function crush(player: Player, damage: number, why: string)
+	local now = workspace:GetServerTimeNow()
+	local humanoid = Body.humanoid(player)
+	if ContractService.IsOpen() and humanoid and now - (hitAt[player] or 0) >= RunConfig.HitRest then
+		hitAt[player] = now
+		humanoid:TakeDamage(damage)
+		if humanoid.Health > 0 then
+			StateService.Tell(player, why)
+		end
+	end
+end
+
 function ContractService.Start()
 	CreatureService.Hit = strike
+	SurpriseService.Hit = crush
+end
+
+-- What the crew earned on top of the pay, as a share of it. Ask before the map is gone.
+function ContractService.Bonus(): number
+	return SurpriseService.Bonus()
 end
 
 function ContractService.Ending(): (boolean, string?)

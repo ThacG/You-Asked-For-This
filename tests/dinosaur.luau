@@ -384,7 +384,9 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?)
 	end
 
 	-- 5. Whole contracts. Bots look for the chicken, carry it home and run from the dinosaur the way a careful player would.
-	local function contract(seed: number, crew: number, brave: boolean): any
+	local BUSY = { Stalk = true, Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Proud = true }
+	-- odd: "Rage" or "Double", the problems that change how it hunts.
+	local function contract(seed: number, crew: number, brave: boolean, odd: string?): any
 		local w = world(seed, crew)
 		local here = shop(seed)
 		local plan = here.plan
@@ -392,6 +394,20 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?)
 		coop.floor = here.small
 		local dino, bird = Dinosaur.new(plan.hunter.x, plan.hunter.z, seed), Chicken.new(plan.chicken.x, plan.chicken.z, seed)
 		local random = Random.new(seed)
+		w.rage = odd == "Rage"
+		local hunters = { { mind = dino, world = w } }
+		if odd == "Double" then
+			local at, best = here.rooms[1], -math.huge
+			for _, room in here.rooms do
+				local score = Brain.away(room, plan.hunter) - 4 * math.max(0, 120 - Brain.away(room, DOOR))
+				if score > best then
+					at, best = room, score
+				end
+			end
+			hunters[2] = { mind = Dinosaur.new(at.x, at.z, seed + 101), world = table.clone(w) }
+			hunters[1].mind.size, hunters[2].mind.size = 0.85, 0.85
+		end
+		local both = 0 -- times two of them went for the same person
 		local bots = {}
 		for i = 1, crew do
 			bots[i] = { id = i, x = (i - 2) * 4, z = 8, speed = 0, crouched = false, health = 100, energy = 4, spent = false, way = {}, step = 1, hold = 0, planAt = 0, clue = nil :: any, scared = 0, spotted = -99, dinoAt = nil :: any, aboard = false, wary = 0, lookX = 0, lookZ = 1, pause = 0 }
@@ -412,7 +428,10 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?)
 			end
 			w.people = up
 			coop.people = table.clone(up)
-			table.insert(coop.people, { id = "Dino", x = dino.x, z = dino.z, speed = dino.speed, crouched = false })
+			for i, hunter in hunters do
+				hunter.world.people, hunter.world.now, hunter.world.alarm = up, w.now, caught
+				table.insert(coop.people, { id = `Dino{i}`, x = hunter.mind.x, z = hunter.mind.z, speed = hunter.mind.speed, crouched = false })
+			end
 			if trace and dino.mode ~= was then
 				was = dino.mode
 				table.insert(trace, string.format("%.0f %s %d,%d · bot %d,%d hp %d · bird %s", w.now, dino.mode, dino.x, dino.z, bots[1].x, bots[1].z, bots[1].health, if carrier then "carried" else bird.mode))
@@ -420,7 +439,12 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?)
 			if w.now >= nextThink then
 				nextThink = w.now + 0.2
 				Brain.footsteps(w)
-				think(w, dino)
+				for i, hunter in hunters do
+					hunter.world.taken, hunter.world.ease = Brain.taken(hunters, i, BUSY), Brain.ease(crew, #hunters)
+					think(hunter.world, hunter.mind)
+				end
+				local a, b = hunters[1].mind, hunters[2] and hunters[2].mind
+				both += if b and a.mode == "Chase" and b.mode == "Chase" and a.target == b.target and Brain.away(a, a.lost or a) < 40 and Brain.away(b, b.lost or b) < 40 and a.sightAt == w.now and b.sightAt == w.now then 1 else 0
 				if carrier then
 					if math.floor(w.now * 5) % 27 == 0 then
 						Stimuli.add(w.noises, w.now, "Squawk", carrier.x, carrier.z, 100)
@@ -429,21 +453,22 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?)
 					Chicken.think(bird, coop)
 				end
 			end
-			Dinosaur.move(dino, w, DT)
-			seenBy += if dino.mode == "Chase" then DT else 0
-			for _, event in dino.events do
-				if event[1] == "Hit" then
-					local bot = bots[event[2]]
-					bot.health -= if event[3] == "Charge" then 45 else 35
-					if event[3] == "Charge" then charges += 1 else bites += 1 end
-					if bot.health <= 0 and carrier == bot then
-						carrier, laid = nil, { x = bot.x, z = bot.z }
+			for _, hunter in hunters do
+				Dinosaur.move(hunter.mind, hunter.world, DT)
+				seenBy += if hunter.mind.mode == "Chase" then DT else 0
+				for _, event in hunter.mind.events do
+					if event[1] == "Hit" then
+						local bot = bots[event[2]]
+						bot.health -= if event[3] == "Charge" then 45 else 35
+						if event[3] == "Charge" then charges += 1 else bites += 1 end
+						if bot.health <= 0 and carrier == bot then
+							carrier, laid = nil, { x = bot.x, z = bot.z }
+						end
 					end
 				end
+				table.clear(hunter.mind.events)
 			end
-			table.clear(dino.events)
 			local loud = 0
-			w.alarm = caught
 			if laid then
 				bird.x, bird.z = laid.x, laid.z
 			elseif carrier then
@@ -481,6 +506,10 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?)
 					carrier, laid, caught = bot, nil, true
 				end
 				-- A bot only knows about the dinosaur what a player would: where it was last seen.
+				local dino = dino
+				if hunters[2] and Brain.away(bot, hunters[2].mind) < Brain.away(bot, dino) then
+					dino = hunters[2].mind
+				end
 				local close = Brain.away(bot, dino)
 				local facing = close < 0.1 or ((dino.x - bot.x) * bot.lookX + (dino.z - bot.z) * bot.lookZ) / close > 0.3
 				if (facing and close < 130 and Grid.sees(here.small, bot, dino)) or close < (if dino.mode == "Stalk" then 12 else 30) then
@@ -586,19 +615,20 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?)
 		for _, bot in bots do
 			downs += if bot.health <= 0 then 1 else 0
 		end
-		return { result = result, time = w.now, bites = bites, charges = charges, downs = downs, chased = seenBy }
+		return { result = result, time = w.now, bites = bites, charges = charges, downs = downs, chased = seenBy, both = both }
 	end
 	if count == 0 then
 		contract(5, 1, false)
 		return table.concat(trace or {}, "\n")
 	end
-	local lines = {}
-	for _, case in { { "solo, careful", 1, false }, { "solo, brave", 1, true }, { "two, careful", 2, false }, { "four, careful", 4, false } } :: { { any } } do
+	local lines, together = {}, 0
+	for _, case in { { "solo, careful", 1, false }, { "solo, brave", 1, true }, { "two, careful", 2, false }, { "four, careful", 4, false }, { "solo, rage", 1, false, "Rage" }, { "two, rage", 2, false, "Rage" }, { "solo, double", 1, false, "Double" }, { "two, double", 2, false, "Double" }, { "four, double", 4, false, "Double" } } :: { { any } } do
 		local total = count or 20
 		local tally: { [string]: number } = { home = 0, down = 0, late = 0 }
 		local bites, charges, downs, chased, times = 0, 0, 0, 0, {}
 		for seed = 1, total do
-			local r = contract(seed, case[2], case[3])
+			local r = contract(seed, case[2], case[3], case[4])
+			together += r.both
 			tally[r.result] += 1
 			bites, charges, downs, chased = bites + r.bites, charges + r.charges, downs + r.downs, chased + r.chased
 			table.insert(times, r.time)
@@ -609,6 +639,7 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?)
 		table.sort(times)
 		table.insert(lines, string.format("%s: home %d, all down %d, too late %d · per contract: bites %.1f, charges %.1f, downs %.1f, chased %.0f s · median %.0f s", case[1], tally.home, tally.down, tally.late, bites / total, charges / total, downs / total, chased / total, times[math.ceil(#times / 2)]))
 	end
+	check(`two hunters never chase one person, {together} times`, together == 0)
 	check("thinking stays cheap", slowest < 0.06)
 	return `{checks - #failed}/{checks} passed. Thinking {string.format("%.2f", thinking / thoughts * 1000)} ms on average, {string.format("%.1f", slowest * 1000)} at worst.\nAlways moving, 30 s: {table.concat(moving, " · ")}\n{table.concat(lines, "\n")}{if #failed > 0 then "\nFAILED: " .. table.concat(failed, " | ") else ""}`
 end

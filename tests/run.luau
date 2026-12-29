@@ -1,8 +1,8 @@
 --!strict
 -- Rules for a capsule run, without players, places or waiting.
 -- Run it in Studio: call the returned function with the modules named below.
-return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsules: any, Blanks: any, Desk: any }): string
-	local Run, Ledger, Contract, Config, Capsules, Blanks, Desk = M.Run, M.Ledger, M.Contract, M.RunConfig, M.Capsules, M.Blanks, M.Desk
+return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsules: any, Blanks: any, Desk: any, Fit: any, Surprises: any }): string
+	local Run, Ledger, Contract, Config, Capsules, Blanks, Desk, Fit, Surprises = M.Run, M.Ledger, M.Contract, M.RunConfig, M.Capsules, M.Blanks, M.Desk, M.Fit, M.Surprises
 	local passed, failed = 0, {}
 	local function test(name: string, fn: () -> ())
 		local ok, problem = pcall(fn)
@@ -17,7 +17,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 			error(`expected {want}, got {got}`, 2)
 		end
 	end
-	local desk = Desk.new(Contract, Config, Blanks)
+	local desk = Desk.new(Contract, Config, Blanks, Fit)
 	local function start(...: string): any
 		local crew = { ... }
 		local run = Run.new(Config, desk, "run-1", "Stapler", crew, 7, 0)
@@ -151,13 +151,22 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 		Run.arrive(run, "ann", 0); Run.tick(run, 40); Run.begin(run, 40); Run.arrive(run, "bob", 45)
 		eq(Run.write(run, "bob", {}, 46), false); Run.write(run, "ann", {}, 47); eq(Run.tick(run, 47), "reveal")
 	end)
-	test("more than half can skip the reveal", function()
+	test("a skip shows every word at once and then closes", function()
 		local run = writing("ann", "bob", "cat", "dan")
 		for _, id in { "ann", "bob", "cat", "dan" } do Run.write(run, id, {}, 1) end
 		Run.tick(run, 1)
 		eq(Run.vote(run, "ann", "Deeper", 2), false); eq(Run.vote(run, "ann", "Skip", 2), true); eq(Run.vote(run, "ann", "Skip", 2), true)
-		Run.vote(run, "bob", "Skip", 2); eq(Run.tick(run, 2), nil)
-		Run.vote(run, "cat", "Skip", 2.5); eq(Run.tick(run, 2.5), "travel")
+		Run.vote(run, "bob", "Skip", 2); eq(Run.tick(run, 2), nil); eq(run.shown, false)
+		Run.vote(run, "cat", "Skip", 2.5); eq(run.shown, true)
+		eq(Run.tick(run, 2.5), nil); eq(run.endsAt, 2.5 + Config.RevealSkip)
+		Run.vote(run, "dan", "Skip", 4); eq(run.endsAt, 2.5 + Config.RevealSkip) -- a late vote changes nothing
+		eq(Run.tick(run, 2.5 + Config.RevealSkip), "travel"); eq(run.shown, false)
+	end)
+	test("a late skip never makes the paper stay longer", function()
+		local run = writing("ann")
+		Run.write(run, "ann", {}, 1); Run.tick(run, 1)
+		local ends = run.endsAt
+		Run.vote(run, "ann", "Skip", ends - 1); eq(run.endsAt, ends)
 	end)
 	test("an unknown word is printed and replaced by something real", function()
 		local run = writing("ann")
@@ -176,7 +185,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 		eq(Blanks.clean(nil), "")
 	end)
 	test("words find their meaning, typos included", function()
-		for word, want in { gravity = "LowGravity", GRAVITY = "LowGravity", gravty = "LowGravity", graivty = "LowGravity", gravitational = "LowGravity", moon = "LowGravity", bananas = "Slippery", slippy = "Slippery", slipperiness = "Slippery", dark = "Blackout", lamps = "Blackout", deadlines = "Overtime", noisy = "Talker", spoon = false, a = false } :: { [string]: any } do
+		for word, want in { gravity = "LowGravity", GRAVITY = "LowGravity", gravty = "LowGravity", graivty = "LowGravity", gravitational = "LowGravity", moon = "LowGravity", bananas = "Slippery", slippy = "Slippery", slipperiness = "Slippery", dark = "Blackout", lamps = "Blackout", deadlines = "Overtime", noisy = "Echoes", angry = "Rage", clones = "Double", spoon = false, a = false } :: { [string]: any } do
 			eq(Blanks.match("Twist", word) or false, want)
 		end
 		eq(Blanks.match("Target", "chiken"), "Chicken"); eq(Blanks.match("Monster", "TRex"), "Dinosaur"); eq(Blanks.match("Target", "gravity"), nil)
@@ -201,7 +210,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 		local random, seen = Random.new(3), {}
 		for _, blank in Blanks.Order do
 			local before = ""
-			for _ = 1, 300 do
+			for _ = 1, 500 do
 				local word, id = Blanks.dice(blank, random, before:upper())
 				assert(word ~= before, "the same word twice in a row"); eq(Blanks.match(blank, word), id)
 				before = word; seen[id] = (seen[id] or 0) + 1
@@ -576,6 +585,118 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 		end
 		for _, twist in Contract.twists do eq(seen[twist] or false, twist ~= "Slippery") end
 	end)
+	-- Fitting things together
+	local function world(high: number, wide: number, ...: string): any
+		local has = {}
+		for _, name in { ... } do has[name] = true end
+		return { high = high, wide = wide, has = has }
+	end
+	local many = { -- today's rows and some that may come one day
+		Places = { Supermarket = Fit.Rows.Places.Supermarket, City = world(200, 60, "Ground", "Lamps", "Air"), Reef = world(80, 80, "Water"), Submarine = world(8, 5, "Ground", "Lamps", "Water", "Roof"), Desert = world(500, 500, "Ground", "Air") },
+		Monsters = { Dinosaur = Fit.Rows.Monsters.Dinosaur, Kaiju = { high = 90, wide = 40, least = 0.5, needs = "Ground", outside = "Roof" }, Shark = { high = 6, wide = 5, least = 0.4, needs = "Water" }, Bear = { high = 14, wide = 8, least = 0.5, needs = "Ground" }, Ghost = { high = 8, wide = 4, least = 0.2 } },
+		Targets = { Chicken = Fit.Rows.Targets.Chicken, Whale = { high = 40, wide = 30, least = 0.05, needs = "Water" }, Piano = { high = 9, wide = 9, least = 0.45 } },
+		Problems = Fit.Rows.Problems,
+	}
+	test("a giant is itself in the city, stays outside the shop and never fits a door", function()
+		local city, shop, reef = Fit.monster("City", "Kaiju", many), Fit.monster("Supermarket", "Kaiju", many), Fit.monster("Reef", "Kaiju", many)
+		eq(city.form, "Whole"); eq(city.scale, 1); eq(shop.form, "Outside"); eq(shop.id, "Kaiju"); eq(reef.form, "Swap"); eq(reef.id == "Kaiju", false)
+		local bear = Fit.monster("Supermarket", "Bear", many); eq(bear.form, "Smaller"); assert(bear.scale * 14 <= 12.001 and bear.scale < 1, "still too tall")
+		eq(Fit.monster("Supermarket", "Shark", many).form, "Swap"); eq(Fit.monster("Reef", "Shark", many).form, "Whole")
+		eq(Fit.target("Reef", "Whale", many).form, "Smaller"); eq(Fit.target("Supermarket", "Whale", many).form, "Swap"); eq(Fit.target("City", "Piano", many).form, "Smaller")
+	end)
+	local function everything(rows: any)
+		for name, place in rows.Places do
+			for id in rows.Monsters do
+				local got = Fit.monster(name, id, rows)
+				local body = rows.Monsters[got.id]
+				assert(got.form == "Outside" or (body.high * got.scale <= place.high + 0.001 and body.wide * got.scale <= place.wide + 0.001 and got.scale >= body.least), `{id} in {name}`)
+				assert(not body.needs or place.has[body.needs], `{got.id} cannot live in {name}`)
+			end
+			for id in rows.Targets do
+				local got = Fit.target(name, id, rows)
+				local body = rows.Targets[got.id]
+				assert(math.max(body.high, body.wide) * got.scale <= Fit.Arms + 0.001 and got.scale >= body.least, `{id} in {name}`)
+			end
+		end
+	end
+	test("every monster and target works in every place, today and with later ones", function()
+		everything(Fit.Rows)
+		many.Targets.Piano.needs = nil
+		everything(many)
+	end)
+	test("everything the crew can write has a row, and every problem has a place", function()
+		for _, id in Contract.catalog.location do assert(Fit.Rows.Places[id], id) end
+		for _, id in Contract.catalog.target do assert(Fit.Rows.Targets[id], id) end
+		for _, thing in Blanks.Things.Monster do assert(Fit.Rows.Monsters[thing.id], thing.id) end
+		for _, id in Contract.twists do
+			assert(Fit.Rows.Problems[id], id)
+			for place in Fit.Rows.Places do assert(Fit.problem(place, id, {}), `{id} in {place}`) end
+		end
+		eq(Fit.problem("Desert", "Blackout", {}, many), false); eq(Fit.problem("City", "Blackout", {}, many), true)
+	end)
+	test("problems that clash never meet, and the sheet says what fits", function()
+		for seed = 1, 120 do
+			for _, first in { "Rage", "Double", "Overtime" } do
+				local sheet = desk.compose(seed, 5, 2, { Twist = { word = "x", id = first } })
+				eq(sheet.twists[1], first); eq(#sheet.twists, 3)
+				eq(table.find(sheet.twists, "Rage") ~= nil and table.find(sheet.twists, "Double") ~= nil, false)
+				eq(sheet.monster.id, "Dinosaur"); eq(sheet.monster.form, "Whole"); eq(sheet.size <= 1, true)
+			end
+		end
+	end)
+
+	-- Surprises
+	test("surprises come one at a time, in time, and never the same twice", function()
+		local seen = {}
+		for seed = 1, 300 do
+			for depth = 1, 5 do
+				local seconds = 180 + seed % 180
+				local plan = Surprises.plan(seed, depth, seconds, Fit.Rows.Places.Supermarket.has, if seed % 2 == 0 then { "Blackout" } else {})
+				assert(#plan >= 1 and #plan <= Surprises.Count[depth], `{#plan} surprises at depth {depth}`)
+				local free, names = 0, {}
+				for _, item in plan do
+					local kind = Surprises.Kinds[item.id]
+					assert(item.at >= Surprises.First and item.at <= seconds - Surprises.End, `{item.id} at {item.at} of {seconds}`)
+					assert(item.at >= free, "too close together"); eq(names[item.id], nil); names[item.id] = true
+					assert(depth >= kind.depth, `{item.id} at depth {depth}`); eq(item.id == "PowerCut" and seed % 2 == 0, false)
+					free = item.at + kind.warn + (if kind.lasts == math.huge then 0 else kind.lasts) + Surprises.Gap
+					seen[item.id] = (seen[item.id] or 0) + 1
+				end
+			end
+		end
+		for _, id in Surprises.Order do assert((seen[id] or 0) > 100, `{id} hardly ever comes`) end
+		eq(#Surprises.plan(1, 5, 60, {}, {}), 0)
+		for _, item in Surprises.plan(3, 5, 300, {}, {}) do eq(item.id == "PowerCut", false) end -- no lamps, no power cut
+	end)
+	test("a surprise warns first, waits for a fair moment and always ends", function()
+		for seed = 1, 60 do
+			local state = Surprises.new(Surprises.plan(seed, 3, 300, { Lamps = true }, {}), 100, 300)
+			local open, warned, last = nil :: string?, nil :: string?, -math.huge
+			for tick = 1000, 4000 do
+				local now = tick / 10
+				local event, id = Surprises.step(state, now, function() return (tick // 70) % 3 ~= 0 end)
+				if event == "warn" then
+					eq(open, nil); eq(warned, nil); warned = id; assert(now - last >= Surprises.Gap - 0.01 or last < 0, "no peace"); assert(now <= 100 + 300 - Surprises.End, "too late")
+					eq((tick // 70) % 3 ~= 0, true)
+				elseif event == "start" then
+					eq(warned, id); warned = nil
+					if Surprises.Kinds[id].lasts == math.huge then last = now else open = id end
+				elseif event == "stop" then
+					eq(open, id); open = nil; last = now
+				end
+			end
+			eq(open, nil); eq(warned, nil)
+		end
+	end)
+	test("the crew can end a surprise early, and what never suits stays away", function()
+		local state = Surprises.new({ { id = "PowerCut", at = 10 } }, 0, 300)
+		eq(Surprises.step(state, 10, function() return true end), "warn"); eq(Surprises.step(state, 13, function() return true end), "start")
+		Surprises.stop(state, 20); eq(state.now, nil); eq(Surprises.step(state, 90, function() return true end), nil)
+		state = Surprises.new({ { id = "Jam", at = 10 } }, 0, 300)
+		for now = 0, 400 do eq(Surprises.step(state, now, function() return false end), nil) end
+		eq(#state.plan, 0)
+	end)
+
 	test("overtime pays more for less time, whoever asked for it", function()
 		local normal, rush = job(4, 1, 1), job(4, 1, 1, "Overtime")
 		eq(rush.pay, math.floor(normal.pay * Config.OvertimePay + 0.5)); assert(rush.seconds < normal.seconds, "no rush")

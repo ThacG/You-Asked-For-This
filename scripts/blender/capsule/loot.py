@@ -1,4 +1,4 @@
-"""The ten things a crew can carry. One mesh each, centred when exported, front -Y. Uses the Boss's Desk kit, 1 unit is 1 stud."""
+"""The eleven things a crew can carry. One mesh each, centred when exported, front -Y. Uses the Boss's Desk kit, 1 unit is 1 stud."""
 import os
 import sys
 
@@ -138,6 +138,23 @@ def register():
     box((.52, .1, 1.5), (.4, .02, .5), "paper", 0, (-20, 0, 0))
 
 
+def parcel():
+    rbox((0, 0, 0), (2.2, 2.0, 1.55), "woodL", .08, .05, seg=2)
+    for x in (-.62, .62):                                                                 # yellow and black straps
+        box((x, 0, .78), (.26, 2.05, 1.6), "yellow", .03, seg=1)
+        for k in range(3):
+            box((x, -1.03, .3 + k * .48), (.27, .03, .16), "ink", 0, (0, 28, 0))
+    for x in (-1.06, 1.06):
+        for y in (-.96, .96):
+            box((x, y, .78), (.22, .22, 1.62), "gunmetal", .04, seg=1)
+    box((0, -1.02, .82), (.66, .05, .62), "paper", .01, seg=1), text("URGENT", (0, -1.06, .96), .15, "red", depth=.02)
+    for k in range(3):
+        box((-.16 + k * .16, -1.055, .72), (.06, .01, .2), "ink", 0)
+    rbox((0, .1, 1.55), (.82, .62, .28), "charcoal", .08, .05, seg=2)                     # the tracker that will not shut up
+    cyl((.2, .1, 1.84), .12, .1, "red", b=.03, n=12), box((-.14, -.03, 1.835), (.34, .22, .02), "mint", 0)
+    sweep([(-.32, .32, 1.8), (-.36, .34, 2.35)], .03, "chrome", 6), ball((-.36, .34, 2.4), .08, "red", n=8)
+
+
 def of(make):
     def build():
         make()
@@ -147,4 +164,4 @@ def of(make):
 
 if __name__ == "__main__":
     run({k: of(f) for k, f in {"Beans": beans, "Mug": mug, "Fish": fish, "Pizza": pizza, "Cheese": cheese, "Plush": plush, "Pineapple": pineapple,
-                               "Briefcase": briefcase, "Meat": meat, "Register": register}.items()})
+                               "Briefcase": briefcase, "Meat": meat, "Register": register, "Parcel": parcel}.items()})

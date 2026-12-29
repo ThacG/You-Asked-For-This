@@ -12,7 +12,9 @@ export type World = {
 	floor: Grid.Floor, now: number, people: { Person }, noises: Stimuli.List, crew: number,
 	food: { Grid.Point }, hides: { Grid.Point }, spots: { Grid.Point },
 	lures: { { id: any, x: number, z: number } }, -- food that players put down
-	rooms: { Grid.Point }, depth: number?, alarm: boolean?, -- alarm: the chicken is gone from its coop
+	rooms: { Grid.Point }, depth: number?, alarm: boolean?, -- alarm: the target is gone from its place
+	rage: boolean?, taken: { [any]: boolean }?, -- taken: people another hunter is already after
+	ease: number?, -- two hunters give a small crew longer breaks, see Brain.ease
 }
 export type Senses = { sight: number, crouched: number, view: number, close: number } -- view: cosine of half the field of view
 export type Mind = {
@@ -42,7 +44,7 @@ function Brain.footsteps(world: World)
 	for _, person in world.people do
 		local loud = Brain.Loud[Brain.gait(person)]
 		if loud then
-			Stimuli.add(world.noises, world.now, "Steps", person.x, person.z, loud, person.id)
+			Stimuli.add(world.noises, world.now, "Steps", person.x, person.z, loud, person.id, loud == Brain.Loud.Sprint)
 		end
 	end
 end
@@ -63,7 +65,7 @@ function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise 
 	local others = {}
 	for _, noise in heard do
 		if noise.kind == "Steps" then
-			mind.known[noise.by] = { id = noise.by, x = noise.x, z = noise.z, at = world.now, seen = false, gait = if noise.loud >= Brain.Loud.Sprint then "Sprint" else "Walk" }
+			mind.known[noise.by] = { id = noise.by, x = noise.x, z = noise.z, at = world.now, seen = false, gait = if noise.sprint then "Sprint" else "Walk" }
 		elseif noise.by ~= mind then
 			table.insert(others, noise)
 		end
@@ -85,6 +87,23 @@ function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise 
 		end
 	end
 	return others
+end
+
+-- How much more peace each of several hunters leaves a crew of this size.
+function Brain.ease(crew: number, hunters: number): number
+	return if hunters < 2 then 1 else math.max(1, 3 - 0.7 * (crew - 1))
+end
+
+-- Hunters do not gang up on one person. Whoever is after somebody keeps them, and between two the first in the list does.
+function Brain.taken(hunters: { any }, index: number, busy: { [string]: boolean }): { [any]: boolean }
+	local list, mine = {}, hunters[index].mind
+	for i, other in hunters do
+		local mind = other.mind
+		if i ~= index and busy[mind.mode] and mind.target and (i < index or not busy[mine.mode] or mine.target ~= mind.target) then
+			list[mind.target] = true
+		end
+	end
+	return list
 end
 
 function Brain.become(mind: Mind, now: number, mode: string)

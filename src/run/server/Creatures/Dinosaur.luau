@@ -42,9 +42,9 @@ Dinosaur.Natures = {
 } :: { [string]: Nature }
 Dinosaur.Order = { "Hungry", "Aggressive", "Curious", "Territorial", "Cautious" }
 
-function Dinosaur.legs(crew: number, depth: number, alarm: boolean?): number
+function Dinosaur.legs(crew: number, depth: number, alarm: boolean?, rage: boolean?): number
 	-- Sprinting and catching your breath averages 17.7, so running alone never shakes it off. Breaking its view does.
-	return math.min(19.4 + (math.clamp(crew, 1, 4) - 1) * 0.3 + (math.clamp(depth, 1, 5) - 1) * 0.3 + (if alarm then 0.6 else 0), 20.8)
+	return math.min(19.4 + (math.clamp(crew, 1, 4) - 1) * 0.3 + (math.clamp(depth, 1, 5) - 1) * 0.3 + (if alarm then 0.6 else 0) + (if rage then 1.1 else 0), if rage then 21 else 20.8)
 end
 
 -- 0 at the first depth. Every step down it rests less, forgets less and charges more often.
@@ -75,6 +75,7 @@ function Dinosaur.new(x: number, z: number, seed: number, nature: string?): Mind
 	mind.deaf = 0 -- it does not follow sounds near the capsule before this time
 	mind.checks = {}
 	mind.push, mind.twist = 45, 4.5 -- heavy: slow to start and slow to turn
+	mind.size = 1 -- a smaller one has a shorter neck
 	return mind
 end
 
@@ -144,7 +145,7 @@ end
 
 local function leave(mind: Mind, world: World)
 	Brain.become(mind, world.now, "Leave")
-	local peace = 9 - 2 * deep(world)
+	local peace = (9 - 2 * deep(world)) * (if world.rage then 0.5 else 1) * (world.ease or 1)
 	mind.deaf, mind.near, mind.until_ = world.now + peace, 0, world.now + peace
 	mind.hunger = 0
 	roam(mind, world, true)
@@ -199,7 +200,7 @@ end
 -- Called about 5 times a second.
 function Dinosaur.think(mind: Mind, world: World)
 	local now, nature = world.now, Dinosaur.Natures[mind.nature]
-	local pace = Dinosaur.legs(world.crew, world.depth or 1, world.alarm)
+	local pace = Dinosaur.legs(world.crew, world.depth or 1, world.alarm, world.rage)
 	local noises = Brain.sense(mind, world, Dinosaur.Senses)
 	local mode, since = mind.mode, now - mind.since
 
@@ -227,7 +228,7 @@ function Dinosaur.think(mind: Mind, world: World)
 	local target: Brain.Known? = nil
 	local near = math.huge
 	for id, known in mind.known do
-		local fresh = now - known.at < 0.3 and now >= (mind.bored[id] or 0)
+		local fresh = now - known.at < 0.3 and now >= (mind.bored[id] or 0) and not (world.taken and world.taken[id])
 		if fresh and known.seen and id == mind.target then
 			mind.sightAt = now
 		end
@@ -241,7 +242,7 @@ function Dinosaur.think(mind: Mind, world: World)
 	end
 
 	if not target then
-		mind.hunger = math.min(1, mind.hunger + 0.2 / (if world.alarm then 20 else 45) * (1 + 0.4 * deep(world)))
+		mind.hunger = math.min(1, mind.hunger + 0.2 / (if world.alarm then 20 else 45) * (1 + 0.4 * deep(world)) * (if world.rage then 1.6 else 1) / (world.ease or 1))
 	end
 
 	-- Never wait around at the capsule.
@@ -330,7 +331,7 @@ function Dinosaur.think(mind: Mind, world: World)
 		local far = gap
 		-- Standing on a crate or in a corner is no safe place: as close as it can get, it stretches its neck.
 		local cornered = Brain.arrived(mind) and Brain.away(mind, Dinosaur.closest(world, mind, target :: any)) < 3
-		if far <= (if cornered then Dinosaur.Stretch else Dinosaur.Reach) and ahead(mind, target :: any, 0.2) and (target :: Brain.Known).seen then
+		if far <= (if cornered then Dinosaur.Stretch else Dinosaur.Reach * mind.size) and ahead(mind, target :: any, 0.2) and (target :: Brain.Known).seen then
 			Brain.stop(mind)
 			mind.hit, mind.held = nil, nil
 			Brain.become(mind, now, "Snap")
@@ -348,8 +349,8 @@ function Dinosaur.think(mind: Mind, world: World)
 		mind.stuck += if Brain.arrived(mind) and far > Dinosaur.Stretch then 0.2 else -0.05
 		mind.stuck = math.max(0, mind.stuck)
 		local far0 = nature.home and Brain.away(mind, mind.den) > 150
-		if mind.stuck > 3.5 or now - mind.chasing > 32 * nature.chase or far0 then
-			mind.bored[id] = now + 10 - 2 * deep(world)
+		if mind.stuck > 3.5 or now - mind.chasing > 32 * nature.chase * (if world.rage then 1.3 else 1) / (world.ease or 1) or far0 then
+			mind.bored[id] = now + (10 - 2 * deep(world)) * (world.ease or 1)
 			leave(mind, world)
 			return
 		end
@@ -509,7 +510,7 @@ local function attack(mind: Mind, world: World, prey: any, dt: number)
 			end
 		end
 		if since >= Dinosaur.Snap then
-			local jaw = if mind.held then Dinosaur.Stretch else Dinosaur.Bite
+			local jaw = if mind.held then Dinosaur.Stretch else Dinosaur.Bite * mind.size
 			for _, person in world.people do
 				if Brain.away(mind, person) <= jaw and ahead(mind, person, 0.3) and Grid.sees(world.floor, mind, person) then
 					table.insert(mind.events, { "Hit", person.id, "Bite" })
@@ -550,7 +551,7 @@ local function attack(mind: Mind, world: World, prey: any, dt: number)
 		local free = advance(mind, world, pace, dt)
 		mind.run = (mind.run or 60) - pace * dt
 		for _, person in world.people do
-			if Brain.away(mind, person) <= Dinosaur.Wide then
+			if Brain.away(mind, person) <= Dinosaur.Wide * mind.size then
 				mind.hit = true
 				table.insert(mind.events, { "Hit", person.id, "Charge" })
 			end
@@ -558,7 +559,7 @@ local function attack(mind: Mind, world: World, prey: any, dt: number)
 		if mind.hit or not free or mind.run <= 0 or since > 2 then
 			local crashed = not free and not mind.hit
 			mind.speed = 0
-			mind.chargeAt = now + 5.5 * nature.charge * (1 - 0.12 * deep(world))
+			mind.chargeAt = now + 5.5 * nature.charge * (1 - 0.12 * deep(world)) * (if world.rage then 0.65 else 1) * (world.ease or 1)
 			mind.until_ = now + (if mind.hit then Dinosaur.Rest elseif crashed then Dinosaur.Stun else Dinosaur.Skid * (if mind.slick then 2.4 else 1))
 			Brain.become(mind, now, if mind.hit then "Proud" elseif crashed then "Stunned" else "Miss")
 			Brain.say(mind, if crashed then "Crash" else "Snort", 70, world)

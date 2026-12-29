@@ -27,7 +27,6 @@ local Art: { [string]: Art } = {
 			Cluck = { BASE .. "ChickenCluck.mp3", 0.7, 90 },
 			Startle = { BASE .. "ChickenStartle.mp3", 0.9, 110 },
 			Squawk = { BASE .. "ChickenSquawk.mp3", 0.9, 150 },
-			Tattle = { BASE .. "ChickenSquawk.mp3", 1, 190 },
 			Peep = { BASE .. "ChickenCluck.mp3", 0.3, 45 },
 			Pant = { BASE .. "ChickenPant.mp3", 0.8, 70 },
 			Caught = { BASE .. "ChickenCaught.mp3", 1, 150 },

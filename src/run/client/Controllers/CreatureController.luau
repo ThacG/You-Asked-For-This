@@ -19,13 +19,13 @@ local CreatureController = {}
 type Piece = { part: BasePart, joint: string, offset: CFrame }
 type Pose = { [string]: number } -- angles in radians, distances in studs
 type Animal = {
-	model: Model, body: BasePart, kind: string, art: any, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
+	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 }
 local animals: { [Model]: Animal } = {}
 local art: Folder
 local random = Random.new()
 
-local function dress(kind: string): ({ Piece }, any)
+local function dress(kind: string, scale: number): ({ Piece }, any)
 	local look = CreatureArt[kind]
 	local folder = ReplicatedStorage:FindFirstChild("CreaturePieces")
 	local pieces: { Piece } = {}
@@ -46,6 +46,7 @@ local function dress(kind: string): ({ Piece }, any)
 		for _, item in parts do
 			local part = item.part
 			part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
+			part.Size *= scale
 			part.Name, part.Parent = joint, art
 			table.insert(pieces, { part = part, joint = joint, offset = item.at })
 		end
@@ -86,9 +87,9 @@ local function torch(pieces: { Piece }): Torch?
 	return { lens = lens, eyes = eyes, light = light, cone = cone }
 end
 
-local function shine(lamp: Torch, mode: string, clock: number, dt: number)
+local function shine(lamp: Torch, mode: string, clock: number, dt: number, rage: boolean)
 	local dizzy = mode == "Stunned" and math.noise(clock * 9, 3) > -0.1
-	local goal = if ATTACKS[mode] then ANGRY else WARM
+	local goal = if ATTACKS[mode] or rage then ANGRY else WARM
 	local color = lamp.light.Color:Lerp(goal, 1 - math.exp(-12 * dt))
 	lamp.light.Color, lamp.light.Brightness, lamp.cone.Enabled = color, if dizzy then 0 else 5, not dizzy
 	lamp.cone.Color, lamp.lens.Color = ColorSequence.new(color), if dizzy then Color3.fromHex("3A342A") else color
@@ -118,7 +119,7 @@ local function feather(at: Vector3, ground: number)
 	TweenService:Create(part, TweenInfo.new(4, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, 0, false, 26), { Transparency = 1 }):Play()
 end
 
-local function speak(animal: Animal, kind: string, soft: number?)
+local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?)
 	local sound = animal.art.sounds[kind]
 	if kind ~= "Step" and kind ~= "Breath" then
 		animal.say = animal.clock
@@ -128,7 +129,7 @@ local function speak(animal: Animal, kind: string, soft: number?)
 	end
 	animal.voice:SetDistanceAttenuation({ [0] = 1, [sound[3] * 0.2] = 0.75, [sound[3]] = 0 })
 	local player = Instance.new("AudioPlayer")
-	player.Asset, player.Volume, player.PlaybackSpeed = sound[1], sound[2] * (soft or 1), 0.94 + math.random() * 0.14
+	player.Asset, player.Volume, player.PlaybackSpeed = sound[1], sound[2] * (soft or 1), (0.94 + math.random() * 0.14) / math.sqrt(animal.scale) -- small ones have small voices
 	local wire = Instance.new("Wire")
 	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, animal.voice, player
 	player.Parent = animal.voice
@@ -136,6 +137,13 @@ local function speak(animal: Animal, kind: string, soft: number?)
 		player:Destroy()
 	end)
 	player:Play()
+	if animal.echo and kind ~= "Breath" and not echo then
+		task.delay(0.32, function()
+			if animal.body.Parent then
+				speak(animal, kind, (soft or 1) * 0.45, true)
+			end
+		end)
+	end
 end
 
 local function add(model: Model)
@@ -144,11 +152,12 @@ local function add(model: Model)
 		return
 	end
 	local kind = model:GetAttribute("Creature") :: string
-	local pieces, look = dress(kind)
+	local scale = model:GetAttribute("Scale") or 1
+	local pieces, look = dress(kind, scale)
 	local voice = Instance.new("AudioEmitter")
 	voice.Parent = body
 	local animal: Animal = {
-		model = model, body = body, kind = kind, art = look, warning = nil, torch = torch(pieces), stars = nil, steps = 0, breath = 0, pieces = pieces, at = body.CFrame, phase = 0, clock = 0, since = 0, mode = "", say = -9, feather = body.Position, voice = voice,
+		scale = scale, echo = (model.Parent :: Instance):GetAttribute("Echoes") == true, rage = model:GetAttribute("Rage") == true, model = model, body = body, kind = kind, art = look, warning = nil, torch = torch(pieces), stars = nil, steps = 0, breath = 0, pieces = pieces, at = body.CFrame, phase = 0, clock = 0, since = 0, mode = "", say = -9, feather = body.Position, voice = voice,
 		pose = {},
 	}
 	animals[model] = animal
@@ -386,19 +395,23 @@ local function draw(animal: Animal, dt: number)
 	local placed: { [string]: CFrame } = {}
 	for _, joint in animal.art.order do
 		local info = animal.art.joints[joint]
-		local under = if info.parent then placed[info.parent] else feet
+		local under = if info.parent then placed[info.parent] else CFrame.identity
 		placed[joint] = under * CFrame.new(info.at) * bend[joint] * CFrame.new(-info.at)
 	end
+	local scale = animal.scale -- it is posed at its full size and shrinks afterwards
+	local function world(at: CFrame): CFrame
+		return feet * (at.Rotation + at.Position * scale)
+	end
 	for _, piece in animal.pieces do
-		piece.part.CFrame = placed[piece.joint] * piece.offset
+		piece.part.CFrame = world(placed[piece.joint] * piece.offset)
 	end
 
 	if animal.kind == "Dinosaur" then
 		warn(animal, feet)
 		if animal.torch then
-			shine(animal.torch, mode, animal.clock, dt)
+			shine(animal.torch, mode, animal.clock, dt, animal.rage)
 		end
-		shake(animal, last, placed.Head * CFrame.new(animal.art.joints.Head.at), feet)
+		shake(animal, last, world(placed.Head * CFrame.new(animal.art.joints.Head.at)), feet)
 		if mode == "Stalk" and animal.clock > animal.breath then
 			animal.breath = animal.clock + 9
 			speak(animal, "Breath")
@@ -412,7 +425,7 @@ local function draw(animal: Animal, dt: number)
 				Fx.Step((feet * CFrame.new(if steps % 2 == 0 then 2 else -2, 0, 0.6)).Position, if mode == "Charge" then random:NextNumber(0.6, 1) else 0.25, mode == "Charge" and steps % 2 == 0)
 			end
 			local far = (workspace.CurrentCamera.CFrame.Position - animal.at.Position).Magnitude
-			MoodController.Thump(math.clamp(1 - far / 60, 0, 1) * (if sneaks then 0.15 elseif mode == "Charge" then 1 else 0.6))
+			MoodController.Thump(math.clamp(1 - far / 60, 0, 1) * (if sneaks then 0.15 elseif mode == "Charge" then 1 else 0.6) * animal.scale)
 		end
 	elseif mode == "Run" and (animal.at.Position - animal.feather).Magnitude > 8 then
 		animal.feather = animal.at.Position
