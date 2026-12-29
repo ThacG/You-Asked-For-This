@@ -85,20 +85,22 @@ local function shine(lamp: Torch, mode: string, clock: number, dt: number, rage:
 	end
 end
 
--- Feathers: a trail to follow after a chase. They fall, lie there for a while and are used again.
+-- Feathers, or whatever else falls off: a trail to follow after a chase. They fall, lie there for a while and are used again.
 local feathers: { BasePart } = {}
 local nextFeather = 0
-local function feather(at: Vector3, ground: number)
+local WHITE = Color3.fromHex("FFFDF6")
+local function feather(at: Vector3, ground: number, color: Color3?)
 	nextFeather = nextFeather % 40 + 1
 	local part = feathers[nextFeather]
 	if not part then
 		local new = Instance.new("Part")
-		new.Name, new.Size, new.Color, new.Material = "Feather", Vector3.new(0.34, 0.06, 1), Color3.fromHex("FFFDF6"), Enum.Material.SmoothPlastic
+		new.Name, new.Size, new.Color, new.Material = "Feather", Vector3.new(0.34, 0.06, 1), WHITE, Enum.Material.SmoothPlastic
 		new.Anchored, new.CanCollide, new.CanTouch, new.CanQuery, new.CastShadow = true, false, false, false, false
 		part = new
 		feathers[nextFeather] = new
 	end
-	part.Transparency = 0
+	part.Transparency, part.Color = 0, color or WHITE
+	part.Size = if color then Vector3.new(0.5, 0.1, 0.5) else Vector3.new(0.34, 0.06, 1) -- crumbs, notes, lettuce
 	part.CFrame = CFrame.new(at) * CFrame.Angles(math.random(), math.random() * 6, 1)
 	part.Parent = art
 	local rest = Vector3.new(at.X + math.random(-12, 12) / 10, ground + 0.05 + math.random() * 0.05, at.Z + math.random(-12, 12) / 10)
@@ -116,7 +118,7 @@ local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?
 	end
 	animal.voice:SetDistanceAttenuation({ [0] = 1, [sound[3] * 0.2] = 0.75, [sound[3]] = 0 })
 	local player = Instance.new("AudioPlayer")
-	player.Asset, player.Volume, player.PlaybackSpeed = sound[1], sound[2] * (soft or 1), (0.94 + math.random() * 0.14) / math.sqrt(animal.scale) -- small ones have small voices
+	player.Asset, player.Volume, player.PlaybackSpeed = sound[1], sound[2] * (soft or 1), (0.94 + math.random() * 0.14) * (animal.art.pitch or 1) / math.sqrt(animal.scale) -- small ones have small voices
 	local wire = Instance.new("Wire")
 	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, animal.voice, player
 	player.Parent = animal.voice
@@ -155,10 +157,12 @@ local function add(model: Model)
 	model:GetAttributeChangedSignal("Say"):Connect(function()
 		local said = (model:GetAttribute("Say") :: string):match("^%a+") :: string
 		speak(animal, said)
-		if kind == "Chicken" and (said == "Startle" or said == "Caught") then
-			Fx.Feathers(body.Position + Vector3.yAxis, if said == "Caught" then 26 else 14)
+		if (kind == "Chicken" or look.trail) and (said == "Startle" or said == "Gasp" or said == "Caught") then
+			if look.moves ~= "Thing" then
+				Fx.Feathers(body.Position + Vector3.yAxis, if said == "Caught" then 26 else 14)
+			end
 			for _ = 1, 6 do
-				feather(body.Position + Vector3.new(math.random(-10, 10) / 10, 1.5, math.random(-10, 10) / 10), body.Position.Y - 1.5)
+				feather(body.Position + Vector3.new(math.random(-10, 10) / 10, 1.5, math.random(-10, 10) / 10), body.Position.Y - 1.5, look.trail and Color3.fromHex(look.trail))
 			end
 		end
 	end)
@@ -177,7 +181,7 @@ local function remove(model: Model)
 		if animal.stars then
 			animal.stars.done()
 		end
-		if animal.kind == "Chicken" then
+		if not animal.model:GetAttribute("Hunter") then
 			for _, part in feathers do
 				part.Parent = nil
 			end
@@ -237,7 +241,7 @@ function turns.Chicken(animal: Animal, pose: Pose): { [string]: CFrame }
 		Body = CFrame.new(0, pose.lift, 0) * CFrame.Angles(pose.lean, 0, pose.roll),
 		Head = CFrame.Angles(pose.head, 0, pose.tilt),
 		Jaw = CFrame.Angles(pose.jaw, 0, 0),
-		Lids = CFrame.Angles(pose.lids, 0, 0),
+		Lids = CFrame.Angles(pose.lids - (animal.art.awake or 0), 0, 0),
 		WingL = CFrame.Angles(0, 0, beat),
 		WingR = CFrame.Angles(0, 0, -beat),
 		LegL = CFrame.new(0, flight + math.max(0, math.cos(animal.phase)) * 0.35 * pose.stride, 0) * CFrame.Angles(-swing, 0, 0),
@@ -252,6 +256,12 @@ function poses.Cat(animal: Animal, speed: number): Pose
 	if speed > 1 then
 		pose.walk = math.clamp(0.3 + speed / 26, 0, 0.62)
 		pose.lift, pose.roll, pose.head = math.abs(sin(step)) * 0.07, sin(step) * 0.05, sin(step * 2) * 0.04
+	end
+	if animal.art.wag then
+		pose.sway, pose.tail = sin(t * 13) * 0.5, 0.1
+	end
+	if animal.art.hop and speed > 1 then
+		pose.walk, pose.bound, pose.lift, pose.lean = 0, 0.6, math.max(0, sin(step)) * (0.25 + speed * 0.02), math.cos(step) * 0.12
 	end
 	if mode == "Startle" then -- the classic: straight up, back arched, tail like a brush
 		pose.lift, pose.arch, pose.lids, pose.tail, pose.head = math.max(0, sin(math.min(s / 0.32, 1) * math.pi)) * 1.6 + 0.1, 1, -0.7, 0.5, -0.2
@@ -294,7 +304,7 @@ function turns.Cat(animal: Animal, pose: Pose): { [string]: CFrame }
 	return {
 		Body = CFrame.new(0, pose.lift, 0) * CFrame.Angles(pose.lean, pose.turn, pose.roll),
 		Head = CFrame.Angles(pose.head - pose.lean * 0.6, pose.look, pose.tilt),
-		Lids = CFrame.Angles(pose.lids, 0, 0),
+		Lids = CFrame.Angles(pose.lids - (animal.art.awake or 0), 0, 0),
 		Tail = CFrame.Angles(pose.tail, 0, pose.sway),
 		TailTip = CFrame.Angles(pose.tail * 0.35, 0, pose.curl),
 		PawFL = leg(1, true, 0),
@@ -302,6 +312,31 @@ function turns.Cat(animal: Animal, pose: Pose): { [string]: CFrame }
 		PawBL = leg(1, false, math.pi),
 		PawBR = leg(-1, false, 0),
 	}
+end
+
+-- Lunch, phones and money. They have no head, so the whole body nods, and long arms to panic with.
+function poses.Thing(animal: Animal, speed: number): Pose
+	local pose, mode, t = poses.Chicken(animal, speed), animal.mode, animal.clock
+	pose.tall = 1 + math.sin(t * 2.4) * 0.02 + math.abs(math.sin(animal.phase)) * 0.05 * pose.stride
+	if mode == "Startle" then
+		pose.tall = 1.16
+	elseif mode == "Hide" then
+		pose.tall, pose.lift = 0.82, -0.35
+	elseif mode == "Tired" then
+		pose.tall, pose.lift = 0.88 + math.sin(t * 9) * 0.04, -0.35
+	end
+	return pose
+end
+
+function turns.Thing(animal: Animal, pose: Pose): { [string]: CFrame }
+	local bend = turns.Chicken(animal, pose)
+	local swing, panic = math.sin(animal.phase) * pose.stride, math.clamp(pose.wings, 0, 1.5) * 1.5
+	local wave = math.sin(animal.clock * 21) * pose.flap * 0.8
+	bend.Body = CFrame.new(0, pose.lift, 0) * CFrame.Angles(pose.lean + pose.head * 0.3, 0, pose.roll + pose.tilt * 0.4)
+	bend.Lids = CFrame.Angles(math.min(pose.lids, 0.9) * 0.8 - 1.05, 0, 0) -- modelled half shut
+	bend.WingL = CFrame.Angles(swing * 0.8, 0, panic + wave)
+	bend.WingR = CFrame.Angles(-swing * 0.8, 0, -panic + wave)
+	return bend
 end
 
 function poses.Dinosaur(animal: Animal, speed: number): Pose
@@ -497,7 +532,7 @@ local function draw(animal: Animal, dt: number)
 	local pose = animal.pose
 	local ease = 1 - math.exp(-(if mode == "Startle" or mode == "Snap" then 40 elseif rig and (mode == "Windup" or mode == "Air" or mode == "Pop") then 26 else 16) * dt)
 	if not still or next(pose) == nil then -- a statue that arrives while somebody looks still needs its first pose
-		for key, value in (if rig then rig.pose(animal, speed) else poses[animal.kind](animal, speed)) do
+		for key, value in (if rig then rig.pose(animal, speed) else poses[animal.art.moves or animal.kind](animal, speed)) do
 			local now = pose[key] or value
 			pose[key] = if animal.art.shy then value else now + (value - now) * ease
 		end
@@ -508,7 +543,7 @@ local function draw(animal: Animal, dt: number)
 	if rig then
 		bend, hidden = rig.turns(animal, pose)
 	else
-		bend = turns[animal.kind](animal, pose)
+		bend = turns[animal.art.moves or animal.kind](animal, pose)
 	end
 	local placed = CreatureArt.solve(animal.kind, bend)
 	local scale = (animal.model:GetAttribute("Scale") or 1) :: number -- it is posed at its full size and shrinks afterwards
@@ -576,14 +611,14 @@ local function draw(animal: Animal, dt: number)
 			local far = (workspace.CurrentCamera.CFrame.Position - animal.at.Position).Magnitude
 			MoodController.Thump(math.clamp(1 - far / 60, 0, 1) * (if sneaks then 0.15 elseif mode == "Charge" then 1 else 0.6) * animal.scale)
 		end
-	elseif animal.kind == "Cat" then
+	elseif animal.kind == "Cat" or animal.art.moves == "Cat" then
 		if mode == "Run" and (animal.at.Position - animal.feather).Magnitude > 7 then -- dust where the chicken has feathers
 			animal.feather = animal.at.Position
 			Fx.Step(feet.Position, 0.12)
 		end
 	elseif mode == "Run" and (animal.at.Position - animal.feather).Magnitude > 8 then
 		animal.feather = animal.at.Position
-		feather(animal.at.Position + Vector3.yAxis, feet.Position.Y)
+		feather(animal.at.Position + Vector3.yAxis, feet.Position.Y, animal.art.trail and Color3.fromHex(animal.art.trail))
 	end
 end
 

@@ -9,7 +9,9 @@ Contract.catalog = {
 }
 -- Only capsule runs go here, because the dice below would send the first prototype there too.
 Contract.places = {"Supermarket", "Backrooms"}
-Contract.targets = {"Chicken", "Duck", "Cat"}
+Contract.targets = {"Chicken", "Duck", "Cat",
+    "Dog", "Pig", "Cow", "Rabbit", "Monkey", "Capybara", "Penguin", "Pizza", "Burger", "Donut", "Banana", "Taco",
+    "Cake", "IceCream", "Cheese", "Coffee", "Phone", "Toilet", "Money", "Diamond", "Sock", "Homework", "Fish"}
 
 function Contract.roll(seed)
     local out = {}

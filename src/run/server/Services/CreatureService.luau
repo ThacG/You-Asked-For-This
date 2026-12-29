@@ -14,6 +14,7 @@ local Fit = require(game:GetService("ReplicatedStorage").Run.Fit)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local Hunter = require(script.Parent.Parent.Creatures.Hunter)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
+local Pets = require(script.Parent.Parent.Creatures.Pets)
 local Shifts = require(script.Parent.Parent.Backrooms.Shifts)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
 local RunText = require(game:GetService("ReplicatedStorage").Run.RunText)
@@ -34,6 +35,9 @@ type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunter
 local scene: Scene?
 -- Every monster that can hunt, and everything that can be caught: its brain, how high its bubble floats. Sizes are in Fit.
 local TARGETS = { Chicken = { brain = Chicken, tall = 4.4 }, Cat = { brain = Cat, tall = 5.2 } } :: { [string]: { brain: any, tall: number } }
+for name, brain in Pets do
+	TARGETS[name] = { brain = brain, tall = 5 }
+end
 local HUNTERS = { Dinosaur = { brain = Dinosaur, tall = 13 } } :: { [string]: { brain: any, tall: number } } -- all others are rows in Kinds, played by Hunter
 local BUSY = { Stalk = true, Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Proud = true, Air = true, Pop = true, Rest = true, Won = true } :: { [string]: boolean }
 local BREAKS = { Light = true, Firm = true, Tall = true }
@@ -86,6 +90,9 @@ end
 local function voice(animal: Animal, kind: string)
 	animal.model:SetAttribute("Say", `{kind}#{math.random(1, 1e6)}`)
 	local lines = ((RunText :: any)[animal.name] or {})[kind]
+	if not lines and RunText.Pets[animal.name] then
+		lines = RunText.Pets[animal.name][kind] or RunText.Pets.Any[kind]
+	end
 	if lines then
 		local line, bubble = lines[math.random(#lines)], animal.bubble
 		bubble.Words.Text, bubble.Enabled = line, true

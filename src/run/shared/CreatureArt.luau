@@ -8,7 +8,8 @@ local V = Vector3.new
 export type Joint = { parent: string?, at: Vector3 }
 export type Plain = { size: Vector3, at: Vector3, color: string }
 export type Shape = { part: BasePart, at: CFrame }
-export type Art = { joints: { [string]: Joint }, order: { string }, sounds: { [string]: { any } }, plain: { [string]: { Plain } }, pace: number, rig: string?, style: any, clear: number?, glow: string?, shy: boolean?, boxed: boolean?, lamp: { range: number, angle: number }? } -- the last ones: see CrowdArt
+export type Art = { joints: { [string]: Joint }, order: { string }, sounds: { [string]: { any } }, plain: { [string]: { Plain } }, pace: number, rig: string?, style: any, clear: number?, glow: string?, shy: boolean?, boxed: boolean?, lamp: { range: number, angle: number }?,
+	moves: string?, pitch: number?, trail: string?, hop: boolean?, wag: boolean?, awake: number?, borrow: { from: string, at: { [string]: Vector3 } }? } -- the last ones: see CrowdArt and PetArt
 
 local Art: { [string]: any } = {
 	Chicken = {
@@ -159,8 +160,10 @@ local Art: { [string]: any } = {
 	},
 }
 
-for name, look in require(script.Parent:WaitForChild("CrowdArt")) do
-	Art[name] = look
+for _, more in { require(script.Parent:WaitForChild("CrowdArt")) :: any, require(script.Parent:WaitForChild("PetArt")) :: any } do
+	for name, look in more do
+		Art[name] = look
+	end
 end
 
 -- Clones the pieces of one joint, or its stand-in, at full size. at: where each one goes in the shared space. For CreatureController and
@@ -169,16 +172,21 @@ local folder: Folder?
 local function pieces(kind: string, joint: string): { Shape }
 	folder = folder or game:GetService("ReplicatedStorage"):FindFirstChild("CreaturePieces") :: Folder?
 	local parts: { Shape } = {}
+	local borrow, shift = Art[kind].borrow, Vector3.zero
+	local from = kind
+	if borrow and borrow.at[joint] then -- shared by many, modelled in one place and moved to where this one has it
+		from, shift = borrow.from, Art[kind].joints[joint].at - borrow.at[joint]
+	end
 	for _, ready in if folder then folder:GetChildren() else {} do -- a joint can have glowing parts too
-		if ready.Name == kind .. joint then
-			table.insert(parts, { part = ready:Clone() :: BasePart, at = CFrame.new(ready:GetAttribute("Centre") :: Vector3) })
+		if ready.Name == from .. joint then
+			table.insert(parts, { part = ready:Clone() :: BasePart, at = CFrame.new(ready:GetAttribute("Centre") :: Vector3 + shift) })
 		end
 	end
 	if #parts == 0 then -- a stand-in when the modelled pieces are not in the place
 		for _, shape in Art[kind].plain[joint] do
 			local part = Instance.new("Part")
 			part.Size, part.Color, part.Material = shape.size, Color3.fromHex(shape.color), Enum.Material.SmoothPlastic
-			table.insert(parts, { part = part :: BasePart, at = CFrame.new(shape.at) })
+			table.insert(parts, { part = part :: BasePart, at = CFrame.new(shape.at + shift) })
 		end
 	end
 	for _, item in parts do

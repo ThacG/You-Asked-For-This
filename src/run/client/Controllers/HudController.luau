@@ -55,10 +55,10 @@ local function goalText(phase: string, sheet: any): (string, string)
 	if phase == "Contract" and sheet then
 		if State.get("Job") == "returning" then
 			local me = State.me()
-			local target, where = sheet.spec.target:upper(), State.get("Target")
+			local target, where = RunText.name(sheet.spec.target):upper(), State.get("Target")
 			local news = surpriseText(math.floor(workspace:GetServerTimeNow() / 8))
 			if where == "Floor" then
-				return `PICK UP THE {target}`, `It is on the floor. No {sheet.spec.target:lower()}, no pay.`
+				return `PICK UP THE {target}`, `It is on the floor. No {RunText.name(sheet.spec.target):lower()}, no pay.`
 			elseif where == "Carried" then
 				return `{target} TO THE CAPSULE`, if news then news elseif Players.LocalPlayer:GetAttribute("Carrying") == sheet.spec.target then "It is heavy, and everything can hear it." else "Cover whoever carries it."
 			elseif State.get("Soon") then
@@ -74,7 +74,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 		local count = math.floor(turn / 2)
 		local tip = if count % 2 == 0 then about[1 + count // 2 % #about] else danger[1 + count // 2 % #danger]
 		local twist = if turn % 2 == 0 or not sheet.big then RunText.Twists[sheet.twists[1 + math.floor(turn / 2) % math.max(1, #sheet.twists)]] else nil
-		return `{sheet.spec.objective:upper()} THE {sheet.spec.target:upper()}`, if news then news elseif twist then `{twist.name}: {if giant and twist.giant then twist.giant else twist.short}` elseif sheet.big then tip else "At the far end. Grab loot too."
+		return `{sheet.spec.objective:upper()} THE {RunText.name(sheet.spec.target):upper()}`, if news then news elseif twist then `{twist.name}: {if giant and twist.giant then twist.giant else twist.short}` elseif sheet.big then tip else "At the far end. Grab loot too."
 	elseif phase == "Travel" and sheet then
 		return RunText.Phases.Travel, if State.get("EndsAt") then `Depth {State.get("Depth")} · {RunText.name(sheet.spec.location)}` else "Waiting for the rest of the crew"
 	elseif phase == "Vote" then

@@ -15,8 +15,32 @@ Blanks.Longest = 14
 -- Every id has to be real: something in Contract.catalog, Contract.twists or the creatures of the shop.
 Blanks.Things = {
 	Target = {
-		{ id = "Chicken", is = "birds, poultry, eggs", words = { "chicken", "rooster", "hen", "poultry", "nugget", "drumstick", "cockerel", "fowl", "omelette" }, also = { "bird", "chick", "duck", "goose", "turkey", "egg", "wings" }, close = { "penguin", "parrot", "owl", "eagle", "pigeon", "flamingo", "ostrich", "peacock", "dodo", "seagull", "crow", "swan", "burger", "pizza", "sandwich", "donut", "cake", "taco", "hotdog", "noodle", "cookie", "fries", "dinosaur", "dragon", "alien", "frog", "fish" } },
-		{ id = "Cat", is = "cats and other furry animals", words = { "cat", "kitten", "tabby", "feline", "kitty", "tomcat", "furball" }, also = { "meow", "paws", "whiskers", "tiger", "lion", "pet", "fluffy", "mouser" }, close = { "dog", "puppy", "rabbit", "bunny", "hamster", "mouse", "rat", "fox", "bear", "wolf", "monkey", "squirrel", "panda", "pig", "cow", "sheep", "goat", "horse", "unicorn", "deer", "teddy", "toy", "sock", "shoe", "baby", "capybara", "raccoon", "koala", "hedgehog", "boss", "money", "gold", "diamond", "phone", "keys", "toilet", "homework" } },
+		{ id = "Chicken", is = "birds with feathers, eggs, reptiles, dragons", words = { "chicken", "rooster", "hen", "poultry", "nugget", "drumstick", "cockerel", "fowl", "omelette" }, also = { "bird", "chick", "turkey", "egg", "eggs", "wings", "nuggets" }, close = { "parrot", "owl", "eagle", "pigeon", "ostrich", "peacock", "dodo", "crow", "raven", "dinosaur", "dragon", "alien", "trex", "bat", "bee", "butterfly" }, meant = { "kfc" } },
+		{ id = "Cat", is = "cats, also big ones like lions", words = { "cat", "kitten", "tabby", "feline", "kitty", "tomcat", "furball" }, also = { "meow", "paws", "whiskers", "tiger", "lion", "pet", "fluffy", "mouser", "leopard", "panther", "cheetah", "lynx" }, close = { "furry", "animal" }, meant = { "garfield" } },
+		{ id = "Dog", is = "dogs, wolves, bears and other loyal animals", words = { "dog", "puppy", "hound", "poodle", "corgi", "mutt" }, also = { "doggy", "doggo", "doge", "pug", "husky", "chihuahua", "dachshund", "bulldog", "labrador", "retriever", "beagle", "pup" }, close = { "wolf", "fox", "bear", "panda", "teddy", "koala", "polarbear", "hyena" }, meant = { "bluey", "scooby", "snoopy" } },
+		{ id = "Pig", is = "pigs, ham, thick grey animals", words = { "pig", "piglet", "hog", "boar" }, also = { "piggy", "bacon", "ham", "oink", "swine", "sausage" }, close = { "elephant", "rhino", "hippo", "warthog" }, meant = { "peppa" } },
+		{ id = "Cow", is = "farm animals, everything with hooves or horns", words = { "cow", "cattle", "bull", "calf" }, also = { "milk", "beef", "steak", "moo", "ox", "bison" }, close = { "horse", "sheep", "goat", "deer", "unicorn", "pony", "llama", "alpaca", "donkey", "giraffe", "camel", "zebra", "moose", "buffalo", "reindeer", "lamb" } },
+		{ id = "Rabbit", is = "rabbits, mice and other small quick animals", words = { "rabbit", "bunny", "hare" }, also = { "bunnies" }, close = { "squirrel", "hamster", "mouse", "rat", "kangaroo", "chinchilla", "ferret", "chipmunk", "gerbil" }, meant = { "labubu" } },
+		{ id = "Monkey", is = "monkeys and people", words = { "monkey", "chimp", "baboon" }, also = { "ape", "gorilla", "chimpanzee", "orangutan", "gibbon", "lemur" }, close = { "human", "baby", "person", "boss", "people", "friend", "brother", "sister", "mom", "dad", "teacher", "kid", "boy", "girl", "noob", "thief", "grandma", "man", "woman" } },
+		{ id = "Capybara", is = "slow round animals, things that stay calm", words = { "capybara", "rodent" }, also = { "guineapig", "capybaras" }, close = { "raccoon", "hedgehog", "beaver", "otter", "platypus", "mole", "turtle", "tortoise", "sloth", "badger", "skunk", "armadillo" } },
+		{ id = "Duck", is = "ducks, geese and water birds, frogs", words = { "duck", "duckling", "mallard" }, also = { "ducky", "quack", "goose", "rubberduck", "geese" }, close = { "swan", "flamingo", "seagull", "pelican", "frog", "toad" }, meant = { "donald" } },
+		{ id = "Penguin", is = "penguins and animals that live in the cold", words = { "penguin", "puffin" }, also = { "penguins" }, close = { "walrus", "seal", "snowman", "iceberg", "yeti" } },
+		{ id = "Pizza", is = "pizza, pasta, noodles, food in general", words = { "pizza", "pepperoni", "calzone" }, also = { "slice", "pizzas" }, close = { "spaghetti", "pasta", "noodle", "noodles", "ramen", "lasagna", "food", "soup", "dinner" } },
+		{ id = "Burger", is = "fast food, sandwiches, meat", words = { "burger", "hamburger", "cheeseburger" }, also = { "patty", "burgers" }, close = { "sandwich", "hotdog", "fries", "kebab", "meatball", "lunch", "meat", "snack" }, meant = { "mcdonalds", "bigmac", "whopper" } },
+		{ id = "Donut", is = "bakery, cookies, sweets", words = { "donut", "doughnut", "bagel", "pretzel" }, also = { "donuts" }, close = { "cookie", "biscuit", "croissant", "bread", "pancake", "waffle", "toast", "candy", "lollipop", "gum", "sugar" } },
+		{ id = "Banana", is = "fruit and vegetables, plants", words = { "banana", "plantain" }, also = { "bananas", "fruit" }, close = { "apple", "mango", "orange", "lemon", "pineapple", "strawberry", "watermelon", "grape", "grapes", "pear", "peach", "avocado", "potato", "carrot", "tomato", "cucumber", "broccoli", "pickle", "corn", "onion", "vegetable", "coconut", "cherry", "flower", "tree", "plant", "mushroom" } },
+		{ id = "Taco", is = "tacos and other food you roll or fold, rice", words = { "taco", "burrito", "nacho", "quesadilla" }, also = { "tacos", "nachos" }, close = { "salad", "wrap", "sushi", "rice", "shawarma", "dumpling", "popcorn", "chips" } },
+		{ id = "Cake", is = "cakes, chocolate, birthdays, presents", words = { "cake", "cupcake", "brownie", "muffin" }, also = { "birthday", "cheesecake", "dessert", "gateau", "cakes" }, close = { "chocolate", "pie", "pudding", "present", "gift", "balloon", "candle" } },
+		{ id = "IceCream", is = "ice cream and cold or white soft things", words = { "icecream", "gelato", "sundae", "popsicle" }, also = { "sorbet", "ice", "cone" }, close = { "milkshake", "yogurt", "snow", "snowball", "cloud", "cream" } },
+		{ id = "Cheese", is = "cheese, yellow or smelly things", words = { "cheese", "cheddar", "mozzarella", "gouda" }, also = { "parmesan", "cheesy" }, close = { "butter", "soap", "sponge", "honey", "stinky" }, meant = { "spongebob" } },
+		{ id = "Coffee", is = "drinks, cups and bottles", words = { "coffee", "espresso", "latte", "cappuccino" }, also = { "mocha", "caffeine", "mug", "tea", "decaf" }, close = { "soda", "juice", "water", "cola", "drink", "bottle", "energy", "boba", "smoothie", "lemonade", "cup" }, meant = { "starbucks" } },
+		{ id = "Phone", is = "phones, computers, electronic things, machines, vehicles", words = { "phone", "smartphone", "cellphone" }, also = { "telephone", "mobile" }, close = { "computer", "laptop", "tablet", "tv", "television", "camera", "remote", "charger", "keyboard", "console", "headphones", "radio", "robot", "car", "printer", "clock", "watch", "microphone", "wifi" }, meant = { "iphone", "ipad", "nintendo", "xbox", "playstation" } },
+		{ id = "Toilet", is = "bathrooms, furniture, disgusting things", words = { "toilet", "loo", "potty" }, also = { "bathroom", "poop", "toiletpaper", "bidet", "plunger", "turd" }, close = { "chair", "sink", "shower", "bathtub", "fart", "fridge", "lamp", "table", "door", "sofa", "bed", "trash", "garbage", "stapler" }, meant = { "skibidi" } },
+		{ id = "Money", is = "money, being rich or poor", words = { "money", "cash", "dollar", "banknote", "wallet", "paycheck" }, also = { "bucks", "coin", "coins", "bill", "salary", "taxes", "lottery", "million", "millionaire" }, close = { "credit", "bank", "loot", "job" }, meant = { "robux", "vbucks" } },
+		{ id = "Diamond", is = "precious or shiny things, treasure, tools and weapons", words = { "diamond", "jewel", "gemstone", "ruby", "emerald", "crystal" }, also = { "gem", "gold", "treasure", "sapphire", "ring", "necklace", "crown", "diamonds" }, close = { "trophy", "star", "rock", "key", "keys", "sword", "gun", "ball" } },
+		{ id = "Sock", is = "clothes, soft things, toys", words = { "sock", "stocking", "slipper" }, also = { "socks", "shoe", "shoes", "sneaker" }, close = { "hat", "shirt", "pants", "underwear", "glove", "clothes", "laundry", "backpack", "pillow", "toy", "doll", "blanket", "jacket" }, meant = { "crocs" } },
+		{ id = "Homework", is = "school, books, paper, secrets", words = { "homework", "textbook", "notebook", "exam" }, also = { "essay", "test", "school", "math", "book", "paper" }, close = { "pencil", "pen", "letter", "secret", "password", "report", "contract", "work", "box" } },
+		{ id = "Fish", is = "fish and everything that lives in the sea, worms and snakes", words = { "fish", "goldfish", "tuna", "salmon", "clownfish" }, also = { "cod", "sardine", "carp", "trout" }, close = { "shark", "whale", "dolphin", "octopus", "jellyfish", "crab", "lobster", "squid", "shrimp", "seahorse", "snail", "worm", "snake", "eel", "starfish", "mermaid", "crocodile", "lizard", "spider" }, meant = { "nemo" } },
 	},
 	Place = {
 		{ id = "Supermarket", is = "shops, food places, anywhere people buy things", words = { "supermarket", "store", "shop", "grocery", "market", "minimart", "warehouse", "hypermarket" }, also = { "mall", "megastore", "bakery", "freezer", "checkout" }, close = { "restaurant", "cafe", "pizzeria", "farm", "barn", "airport", "station", "garage", "factory", "gasstation", "stadium", "museum", "library", "cinema", "gym", "aquarium", "kitchen", "beach", "island", "jungle", "forest", "city", "street", "park", "zoo", "circus", "playground", "desert", "volcano", "arcade", "casino", "pool" } },
@@ -65,9 +89,19 @@ Blanks.Say = {
 	Twist = { lead = "TODAY'S PROBLEM:", ask = "A PROBLEM", article = false },
 } :: { [string]: { lead: string, ask: string, article: boolean } }
 
+-- Words that take no "a".
+Blanks.Some = {}
+for _, word in { "money", "cash", "gold", "cheese", "cheddar", "mozzarella", "gouda", "parmesan", "poultry", "cattle", "milk", "beef", "bacon", "ham", "bread", "toast", "rice", "corn", "fruit", "food", "meat", "candy", "sugar", "snow", "water", "tea", "soup", "pasta", "spaghetti", "sushi", "popcorn", "honey", "butter", "homework", "paper", "math", "school", "work", "laundry", "underwear", "trash", "garbage", "loot", "wifi", "people", "slime", "goo", "ooze", "mud", "infected" } do
+	Blanks.Some[word] = true
+end
+
 function Blanks.lead(blank: string, word: string): string
 	local say = Blanks.Say[blank]
 	if not say.article then
+		return say.lead
+	end
+	local low = string.lower(word)
+	if Blanks.Some[low] or (string.find(low, "[^sui]s$") and #low > 3) then -- some cheese, many wings
 		return say.lead
 	end
 	return say.lead .. (if string.find(word, "^[aeiouAEIOU]") then " AN" else " A")

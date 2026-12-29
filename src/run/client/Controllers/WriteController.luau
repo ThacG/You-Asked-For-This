@@ -194,14 +194,14 @@ local function writeRow(row: Row, line: any, index: number, seed: number)
 		if twist then
 			row.note.Text = `{if line.swap then RunText.NoSuchProblem .. " " elseif line.near then "Close to: " else ""}{twist.name}. {twist.tip}`
 		elseif line.swap then
-			row.note.Text = string.format(RunText.Substitutes[(seed + index) % #RunText.Substitutes + 1], RunText.name(line.id):lower())
+			row.note.Text = RunText.with(RunText.Substitutes[(seed + index) % #RunText.Substitutes + 1], line.id)
 		elseif line.near then
-			row.note.Text = string.format(RunText.Near[(seed + index) % #RunText.Near + 1], RunText.name(line.id):lower())
+			row.note.Text = RunText.with(RunText.Near[(seed + index) % #RunText.Near + 1], line.id)
 		else
 			row.note.Text = ""
 		end
 		if line.fit and not line.swap and (not line.near or line.fit == "Swap") then -- it had to be made to fit
-			row.note.Text = if twist then `{RunText.NoSuchPlace} {twist.name}. {twist.tip}` else string.format(RunText.Fits[line.fit], RunText.name(line.id):lower())
+			row.note.Text = if twist then `{RunText.NoSuchPlace} {twist.name}. {twist.tip}` else RunText.with(RunText.Fits[line.fit], line.id)
 		end
 	end
 	row.note.TextColor3 = if line.swap or line.fit or line.blank == "Office" then INK_RED else Color3.fromHex("17694A")

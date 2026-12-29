@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
+local CreatureArt = require(ReplicatedStorage.Run.CreatureArt)
 local CreatureService = require(script.Parent.CreatureService)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local GiantService = require(script.Parent.GiantService)
@@ -39,6 +40,12 @@ local HOLD = CFrame.new(0, -0.45, -2) * CFrame.Angles(0, math.rad(65), 0) -- in 
 
 local function has(twist: string): boolean
 	return sheet ~= nil and table.find(sheet.twists, twist) ~= nil
+end
+
+-- Animals on four legs are held higher.
+local function long(name: string): boolean
+	local art = CreatureArt.Kinds[name]
+	return name == "Cat" or (art ~= nil and art.moves == "Cat")
 end
 
 local function makeBird(at: CFrame): Model
@@ -106,7 +113,7 @@ local function place(player: Player?, at: CFrame?)
 				part.Anchored = false
 			end
 		end
-		bird:PivotTo(root.CFrame * (if bird.Name == "Cat" then CFrame.new(0, 0.4, 0) else CFrame.identity) * HOLD) -- a cat is long, its paws hang down
+		bird:PivotTo(root.CFrame * (if long(bird.Name) then CFrame.new(0, 0.4, 0) else CFrame.identity) * HOLD) -- its paws hang down
 		local weld = Instance.new("WeldConstraint")
 		weld.Name, weld.Part0, weld.Part1, weld.Parent = "Hold", root, body, body
 		body.Anchored = false
@@ -221,7 +228,7 @@ function ContractService.Load(newSheet: any)
 		sheet.spec.location = "Supermarket"
 	end
 	map = (require :: any)(script.Parent.Parent.Maps[if big and sheet.spec.location == "Supermarket" then "BigShop" else sheet.spec.location]).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery") })
-	if not map.seconds and sheet.spec.target == "Cat" then -- the first shop only has birds
+	if not map.seconds and sheet.spec.target ~= "Duck" then -- the first shop only has birds
 		sheet.spec = table.clone(sheet.spec)
 		sheet.spec.target = "Chicken"
 	end
@@ -287,7 +294,7 @@ function ContractService.Load(newSheet: any)
 	local body = (bird :: Model).PrimaryPart
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "Catch"
-	prompt.ObjectText, prompt.ActionText = sheet.spec.target, sheet.spec.objective
+	prompt.ObjectText, prompt.ActionText = RunText.name(sheet.spec.target), sheet.spec.objective
 	prompt.MaxActivationDistance, prompt.HoldDuration, prompt.RequiresLineOfSight = 8, 0.35, false
 	prompt.Parent = body
 	prompt.Triggered:Connect(ContractService.Catch);

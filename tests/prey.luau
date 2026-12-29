@@ -1,11 +1,14 @@
 --!strict
--- Plays something that has to be caught, the chicken or the cat, against simple bots in generated maps, without parts or players.
+-- Plays something that has to be caught against simple bots in generated maps, without parts or players.
 -- Pass a map's Layout module, the server's Creatures folder and the kind. part: "rules" or one of the hunts, so they can run side by
--- side. class: what breaks how, from Smash.
+-- side. "pet" is the rules and both hunts alone, for the many in Pets. class: what breaks how, from Smash.
 return function(Layout: any, creatures: any, count: number?, name: string?, part: string?, class: any?): string
 	local Grid, Stimuli = require(creatures.Grid) :: any, require(creatures.Stimuli) :: any
-	local Brain, Prey = require(creatures.Brain) :: any, require(creatures[name or "Chicken"]) :: any
+	local pets = require(creatures.Pets) :: any
+	local pet = name ~= nil and pets[name] ~= nil -- one of the many, with habits of its own
+	local Brain, Prey = require(creatures.Brain) :: any, if pet then pets[name] else require(creatures[name or "Chicken"]) :: any
 	local cat = name == "Cat"
+	local like = if Prey.Natures.Grumpy then "Grumpy" else "Greedy"
 	local failed: { string } = {}
 	local checks = 0
 	local function check(rule: string, pass: boolean)
@@ -77,7 +80,7 @@ return function(Layout: any, creatures: any, count: number?, name: string?, part
 	end
 
 	-- 1. Every nature lives alone for a while: it moves about, eats, makes noise and never stands inside anything.
-	local rules = part == nil or part == "rules"
+	local rules = part == nil or part == "rules" or part == "pet"
 	for i, nature in if rules then Prey.Order else {} do
 		local w = world(i, 1)
 		local plan = shop(i).plan
@@ -136,7 +139,31 @@ return function(Layout: any, creatures: any, count: number?, name: string?, part
 		end)
 		return seen
 	end
-	if rules and not cat then
+	if rules and pet then
+		check("a sprint from the front scares it", meet(like, "Sprint", 60, false, nil, 1) == "Startle")
+		check("a sprint from behind is heard", meet(like, "Sprint", 60, true, nil, 1) == "Startle")
+		check("sneaking up from behind works", meet(like, "Sneak", 20, true, nil, 1) == "caught")
+		check("standing far away does not scare it", meet(like, "Still", 30, false, nil, 0) == "")
+		check("food tempts it", meet(if like == "Grumpy" then "Clingy" else like, "Still", 25, false, true, 0) == "Eat")
+		if name == "Capybara" then
+			check("walking up to it is fine", meet("Lazy", "Walk", 34, false, nil, 0) == "caught")
+		elseif name == "Dog" then
+			for i, nature in Prey.Order do
+				local w = world(3, 1)
+				w.plan = { walls = {}, things = {} }
+				w.floor = { blocked = {}, tall = {}, low = {}, step = w.floor.step, side = w.floor.side, half = w.floor.half }
+				local mind = Prey.new(0, 40, i, nature) -- with room to walk
+				mind.yaw = 0
+				local person = { id = 1, x = 0, z = 65, speed = 9, crouched = false, lookX = 0, lookZ = 1 }
+				w.people = { person }
+				local came = play(w, mind, 14, function()
+					person.z += person.speed * DT
+					return Brain.away(mind, person) < 8 -- an arm's length
+				end)
+				check(`{nature} follows whoever walks away`, came ~= nil)
+			end
+		end
+	elseif rules and not cat then
 		check("a sprint from the front scares it", meet("Greedy", "Sprint", 60, false) == "Startle")
 		check("a sprint from behind is heard", meet("Greedy", "Sprint", 60, true) == "Startle")
 		check("walking up to it scares it", meet("Greedy", "Walk", 40, false) == "Startle")
@@ -178,7 +205,7 @@ return function(Layout: any, creatures: any, count: number?, name: string?, part
 	if rules then
 		local w = world(4, 1)
 		local home = shop(4).plan.chicken
-		local mind = Prey.new(home.x, home.z, 4, Prey.Order[if cat then 1 else 2])
+		local mind = Prey.new(home.x, home.z, 4, like)
 		local tired, ran, path = nil, 0, 0
 		play(w, mind, 40, function(now)
 			w.people = { { id = 1, x = mind.x - math.sin(mind.yaw) * 12, z = mind.z - math.cos(mind.yaw) * 12, speed = 21, crouched = false } }
@@ -189,8 +216,8 @@ return function(Layout: any, creatures: any, count: number?, name: string?, part
 		end)
 		check("it tires", tired ~= nil)
 		local legs = Prey.legs(1)
-		check(`after about {legs.stamina} seconds`, math.abs(ran - legs.stamina) < 1.6)
-		check("and got somewhere", path > 80)
+		check(`after about {legs.stamina} seconds`, math.abs(ran - legs.stamina) < 1.6 + legs.stamina * 0.1)
+		check("and got somewhere", path > legs.run * legs.stamina * 0.45)
 		local since = w.now
 		play(w, mind, 60, function()
 			return mind.mode ~= "Tired"
@@ -304,7 +331,7 @@ return function(Layout: any, creatures: any, count: number?, name: string?, part
 	end
 	local lines = {}
 	for _, case in { { "solo, rushing", 1, false }, { "solo, sneaking", 1, true }, { "two, rushing", 2, false }, { "four, rushing", 4, false } } :: { { any } } do
-		if part and part ~= case[1] then
+		if part and part ~= case[1] and not (part == "pet" and case[2] == 1) then -- alone is the hardest
 			continue
 		end
 		local times, missed, chases = {}, 0, 0

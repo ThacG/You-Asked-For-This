@@ -154,6 +154,13 @@ for _, part in { "rules", "solo, rushing", "solo, sneaking", "two, rushing", "fo
 		end
 	end
 end
+for name in load(creatures.Pets) do -- fewer rounds each, because there are so many of them
+	for where, map in { [""] = layout, ["maze-"] = maze } do
+		SUITES[`{where}pet-{string.lower(name)}`] = function()
+			return load("tests/prey.luau")(load(map), creatures, 8, name, "pet", load(`{SERVER}/Smash.luau`).Class)
+		end
+	end
+end
 for _, part in { "solo, careful", "two, careful", "four, careful", "brave", "rage", "solo, double", "two, double", "four, double" } do -- the longest suite, in parts
 	SUITES[`dinosaur-{string.gsub(part, ", ", "-")}`] = function()
 		return load("tests/dinosaur.luau")(load(layout), creatures, nil, nil, part, load(`{SERVER}/Smash.luau`))

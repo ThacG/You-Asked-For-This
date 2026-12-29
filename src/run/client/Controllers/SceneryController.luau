@@ -332,7 +332,8 @@ function SceneryController.Start()
 	end
 	State.on({ "Target" }, function()
 		local map = workspace:FindFirstChild("ContractMap")
-		local bird = map and (map:FindFirstChild("Chicken") or map:FindFirstChild("Cat") or map:FindFirstChild("Duck")) :: Model?
+		local sheet = State.list("Sheet") :: any
+		local bird = map and sheet and map:FindFirstChild(sheet.spec.target) :: Model?
 		if State.get("Target") == "Aboard" and bird and home then
 			local at = bird:GetPivot().Position
 			Fx.Aboard(Vector3.new(at.X, home.Position.Y, at.Z))

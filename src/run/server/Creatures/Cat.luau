@@ -35,6 +35,7 @@ function Cat.legs(crew: number): { run: number, stamina: number, rest: number }
 	return { run = 25 + more * 0.4, stamina = 5 + more * 0.7, rest = 3.6 - more * 0.3 }
 end
 
+-- mind.follows: it also comes after people who walk away, like the dog.
 -- Staring makes it nervous. A back does not. Somebody who runs is always bad news.
 function Cat.nerve(known: Brain.Known): number
 	local look = known.look
@@ -45,7 +46,7 @@ local function ignored(mind: Mind, now: number): Brain.Known?
 	local best, near = nil, 50
 	for _, known in mind.known do
 		local far = Brain.away(mind, known)
-		if known.seen and now - known.at < 1 and (known.look or 1) < -0.2 and (known.gait == "Still" or known.gait == "Sneak") and far < near then
+		if known.seen and now - known.at < 1 and (known.look or 1) < -0.2 and (known.gait == "Still" or known.gait == "Sneak" or (mind.follows and known.gait == "Walk")) and far < near then
 			best, near = known, far
 		end
 	end
@@ -94,8 +95,8 @@ Cat.acts = {
 		elseif changed or now >= mind.planAt then
 			local gap = Brain.away(mind, friend)
 			local short = 1 - Cat.Rub / gap
-			Prey.go(mind, world, { x = mind.x + (friend.x - mind.x) * short, z = mind.z + (friend.z - mind.z) * short }, Cat.Walk + 1)
-			mind.planAt = now + 1
+			Prey.go(mind, world, { x = mind.x + (friend.x - mind.x) * short, z = mind.z + (friend.z - mind.z) * short }, if mind.follows then math.clamp(gap * 1.5, 7, 17) else Cat.Walk + 1) -- a dog keeps up
+			mind.planAt = now + (if mind.follows then 0.4 else 1)
 		end
 	end,
 	Loaf = function(mind: Mind, world: World, changed: boolean, around: Prey.Around)

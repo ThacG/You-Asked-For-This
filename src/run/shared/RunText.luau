@@ -11,10 +11,22 @@ function RunText.clock(seconds: number): string
 	return if left >= 60 then string.format("%d:%02d", left // 60, left % 60) else `{left}s`
 end
 
--- What places are called on screens and paper.
-RunText.Places = { Supermarket = "Supermarket", Backrooms = "Back office" } :: { [string]: string }
+-- What things are called on screens and paper, when that is not their id.
+RunText.Names = { Backrooms = "Back office", IceCream = "Ice cream" } :: { [string]: string }
 function RunText.name(id: string): string
-	return RunText.Places[id] or id
+	return RunText.Names[id] or id
+end
+
+-- Puts something into a sentence that says "a %s".
+local SOME = { Money = true, Cheese = true, Homework = true } :: { [string]: boolean }
+function RunText.with(line: string, id: string): string
+	local name = RunText.name(id):lower()
+	if SOME[id] then
+		line = line:gsub("A %%s", "Some %%s"):gsub(" a %%s", " some %%s")
+	elseif name:find("^[aeiou]") then
+		line = line:gsub("A %%s", "An %%s"):gsub(" a %%s", " an %%s")
+	end
+	return string.format(line, name)
 end
 
 RunText.Twists = { -- short is for the line under the clock, which holds about 36 characters
@@ -167,6 +179,37 @@ RunText.Cat = {
 	Caught = { "HOW DARE YOU." },
 	Carried = { "PUT ME DOWN, PEASANT!", "I WANT TO SPEAK TO MY LAWYER!", "MIND THE TIE!", "I WAS NAPPING!" },
 } :: { [string]: { string } }
+-- Everybody else. Any: for whoever has nothing of their own to say about it. The sounds are the same for all, see PetArt.
+RunText.Pets = {
+	Any = {
+		Talk = { "Hm-hm-hm.", "La la la.", "Nobody saw me." }, Gasp = { "!!!", "EEK!" }, Yell = { "AAAAH!", "NOPE NOPE NOPE!" }, Peep = { "...", "shhh." },
+		Pant = { "*huff* *huff*", "*wheeze*" }, Caught = { "OH COME ON!" }, Carried = { "PUT ME DOWN!", "THIS IS A KIDNAPPING!", "I HAVE A LAWYER!" }, Knock = { "Oops.", "Was like that already." },
+	},
+	Dog = { Talk = { "Woof!", "Play?", "Friend?" }, Gasp = { "Arf?!" }, Yell = { "WOOF WOOF!", "BEST GAME EVER!" }, Peep = { "...boof." }, Caught = { "YOU GOT ME! AGAIN!" }, Carried = { "ARE WE GOING FOR A WALK?!", "WOOF! WOOF! WOOF!", "I LOVE THIS JOB!" } },
+	Pig = { Talk = { "Oink.", "Snack?" }, Gasp = { "Oink?!" }, Yell = { "SQUEEEEE!" }, Peep = { "...oink." }, Caught = { "I WAS EATING!" }, Carried = { "SQUEEE! NOT THE CANTEEN!", "I AM NOT BACON!", "IS THERE FOOD THERE?!" } },
+	Cow = { Talk = { "Moo.", "Moo?", "Mmmmeeting." }, Gasp = { "Moo?!" }, Yell = { "MOOOOOVE!" }, Peep = { "...mm." }, Caught = { "HOW ARE YOU LIFTING ME?" }, Carried = { "MOOOO!", "MIND YOUR BACK!", "THIS IS UDDER NONSENSE!" } },
+	Rabbit = { Talk = { "*sniff*", "Late, late, late." }, Gasp = { "!!" }, Yell = { "MEETING! MEETING!", "SO LATE!" }, Peep = { "*sniff*" }, Caught = { "I HAVE A SCHEDULE!" }, Carried = { "I HAVE NINE MEETINGS!", "MY EARS! MIND MY EARS!", "WALK FASTER THEN!" } },
+	Monkey = { Talk = { "Ook?", "Ooh. Shiny." }, Gasp = { "OOK?!" }, Yell = { "OOK OOK AAH!" }, Peep = { "...ook." }, Knock = { "Hihi.", "Ook. Broke.", "Ten points!" }, Caught = { "EEEK!" }, Carried = { "OOK! THAT IS MY SPOT!", "GIVE BANANA! NOW!", "AAH! AAH! AAH!" } },
+	Capybara = { Talk = { "It is fine.", "No rush.", "Ahh." }, Gasp = { "Oh." }, Yell = { "I suppose I should run." }, Peep = { "Still fine." }, Pant = { "That was enough." }, Caught = { "Okay." }, Carried = { "This is fine.", "NICE BREEZE UP HERE.", "NO RUSH, REALLY." } },
+	Duck = { Talk = { "Quack.", "Quack?" }, Gasp = { "QUACK?!" }, Yell = { "QUACK QUACK QUACK!" }, Peep = { "...quack." }, Caught = { "QUAAACK!" }, Carried = { "QUACK! LIFEGUARD!", "I CAN'T SWIM! HELP!", "QUACK! MIND THE RING!" } },
+	Penguin = { Talk = { "Honk.", "Noot." }, Gasp = { "HONK?!" }, Yell = { "NOT THE TUXEDO!" }, Peep = { "...honk." }, Caught = { "UNDIGNIFIED!" }, Carried = { "I HAVE A GALA AT EIGHT!", "HONK! HONK! HONK!", "MIND THE BOW TIE!" } },
+	Pizza = { Talk = { "Thirty minutes or free.", "Extra me, please." }, Yell = { "NOT DELIVERY!", "I AM STILL HOT!" }, Carried = { "DO NOT TILT ME!", "HANDS OFF MY CRUST!", "WHO ORDERED THIS?!" } },
+	Burger = { Talk = { "Mmm. Me.", "Want fries?" }, Yell = { "NOT ON THE MENU!" }, Carried = { "I COME WITH NO SAUCE!", "WATCH THE LETTUCE!", "I WANT THE MANAGER!" } },
+	Donut = { Talk = { "Wheee.", "Round and round." }, Yell = { "YOU CAN'T CATCH A CIRCLE!" }, Carried = { "FINGERS OUT OF THE HOLE!", "I AM ON A BREAK!", "SPRINKLES! I'M LOSING SPRINKLES!" } },
+	Banana = { Talk = { "Appealing, no?", "I split." }, Yell = { "LET'S SPLIT!" }, Carried = { "DON'T PEEL ME!", "I BRUISE EASILY!", "NOT NEAR THE MONKEY!" } },
+	Taco = { Talk = { "Let's taco 'bout it.", "Crunch." }, Yell = { "I'M SPILLING!" }, Carried = { "HOLD ME LEVEL!", "I'M FALLING APART!", "IT'S NOT EVEN TUESDAY!" } },
+	Cake = { Talk = { "Is it my birthday?", "Make a wish." }, Yell = { "NOBODY SANG!" }, Carried = { "MIND THE ICING!", "BLOW THE CANDLE OUT FIRST!", "NOBODY SANG FOR ME!" } },
+	IceCream = { Talk = { "Brr. Nice.", "Drip." }, Yell = { "I'M MELTING!" }, Carried = { "YOUR HANDS ARE WARM!", "HURRY! I'M MELTING!", "DON'T YOU DARE LICK!" } },
+	Cheese = { Talk = { "Say me.", "I'm grate." }, Yell = { "NO CRACKERS!" }, Carried = { "THIS STINKS!", "THAT WAS NOT VERY GOUDA!", "NOT THE FRIDGE!" } },
+	Coffee = { Talk = { "HiHiHi!", "MoreMoreMore." }, Yell = { "GOGOGOGO!" }, Carried = { "CAREFUL! CONTENTS HOT!", "I HAVEN'T SLEPT IN DAYS!", "WHY ARE YOU SO SLOW?!" } },
+	Phone = { Talk = { "RING RING!", "41 missed calls." }, Yell = { "1% BATTERY!" }, Peep = { "bzzt." }, Carried = { "RING RING! IT'S YOUR MUM!", "PLEASE HOLD THE LINE!", "WE'VE BEEN TRYING TO REACH YOU!" } },
+	Toilet = { Talk = { "Occupied.", "*flush*" }, Yell = { "I NEED TO GO!" }, Carried = { "WASH YOUR HANDS!", "OCCUPIED! OCCUPIED!", "THIS JOB STINKS!" } },
+	Money = { Talk = { "Ka-ching.", "Time is me." }, Yell = { "I'M OUT OF HERE!" }, Carried = { "YOU CAN'T AFFORD THIS!", "I WAS JUST GETTING INTEREST!", "THAT'S TAXABLE!" } },
+	Diamond = { Talk = { "*sparkle*", "Shine on." }, Yell = { "DON'T TOUCH! SMUDGES!" }, Carried = { "FINGERPRINTS! EVERYWHERE!", "UNDER PRESSURE AGAIN!", "GLOVES! WEAR GLOVES!" } },
+	Sock = { Talk = { "Alone again.", "Where's Gary?" }, Yell = { "NOT THE WASHING MACHINE!" }, Carried = { "I'M MISSING GARY!", "THAT'S NOT YOUR SIZE!", "I SMELL FEAR. NO, THAT'S ME." } },
+	Homework = { Talk = { "Remember me?", "Due tomorrow." }, Yell = { "THE DOG ATE ME!" }, Carried = { "YOU CAN'T HIDE FROM ME!", "SHOW YOUR WORKING!", "I'M DUE IN FIVE MINUTES!" } },
+	Fish = { Talk = { "Blub.", "Who are you again?" }, Yell = { "BLUB BLUB BLUB!" }, Carried = { "WATER! WATER!", "BLUB! WHO ARE YOU?!", "WHERE ARE WE GOING? WHERE?" } },
+} :: { [string]: { [string]: { string } } }
 -- What loss prevention has to say. One line for every sound it makes.
 RunText.Dinosaur = {
 	Spot = { "!" },
@@ -193,6 +236,30 @@ RunText.Slime = { Spot = { "BLORP!" }, Attack = { "BLLL..." }, Land = { "SPLAT!"
 RunText.TargetTips = {
 	Chicken = { "Listen for clucks, follow feathers.", "Sneak up behind it, slowly.", "A long chase tires the chicken.", "Drop food near it and wait." },
 	Cat = { "Do not stare at it. Turn your back.", "Ignore the cat and it comes to you.", "Something fell over? Cat.", "It is fast, but soon out of breath.", "A napping cat hears less." },
+	Dog = { "Walk away from it. It follows.", "Turn round and it plays catch.", "It barks a lot. Follow the noise.", "Drop food near it and wait." },
+	Pig = { "It cannot resist food. Drop some.", "It is slow. Just keep going.", "Follow the oinks.", "While it eats, sneak up." },
+	Cow = { "Everybody hears it. Hunters, too.", "It is slow, but it runs for long.", "Walk, do not run. It hardly cares.", "A napping cow hears less." },
+	Rabbit = { "Fast, but only for three seconds.", "It hides. Look behind shelves.", "Chase it twice, then grab it.", "Sneak up behind it, slowly." },
+	Monkey = { "Something fell over? Monkey.", "Turn your back and it gets curious.", "It is fast, but soon out of breath.", "Drop food near it and wait." },
+	Capybara = { "Do not run. It minds nothing else.", "Walk slowly and pick it up.", "It naps a lot.", "Turn your back and it comes to you." },
+	Duck = { "Listen for quacks.", "Sneak up behind it, slowly.", "A long chase tires the duck.", "Drop food near it and wait." },
+	Penguin = { "It is slow, but it never gives up.", "Two of you? Cut off its way.", "Sneak up behind it, slowly.", "Drop food near it and wait." },
+	Pizza = { "Follow the yellow drops.", "Sneak up behind it, slowly.", "A long chase tires it." },
+	Burger = { "It is slow and not very shy.", "Lost lettuce shows where it went.", "Sneak up behind it, slowly." },
+	Donut = { "It dashes about. Wait for it.", "Fast, but soon out of breath.", "Follow the pink crumbs." },
+	Banana = { "It likes to hide. Check corners.", "Sneak up behind it, slowly.", "A long chase tires it." },
+	Taco = { "It loses salad when it runs.", "It is shy. Sneak from far away.", "Soon out of breath." },
+	Cake = { "It wants to be noticed. Wait.", "It is slow. A sprint is enough.", "Stand still and it comes closer." },
+	IceCream = { "Running melts it. Make it run.", "Follow the drops.", "It rests for long. Do not wait." },
+	Cheese = { "It keeps quiet and hides.", "Look for crumbs.", "Sneak up behind it, slowly." },
+	Coffee = { "Very fast for four seconds.", "It cannot sit still. Wait for it.", "Chase it once, then grab it." },
+	Phone = { "It rings. Hunters hear it, too.", "Wait for the next call.", "Get it aboard before it rings.", "Sneak up behind it, slowly." },
+	Toilet = { "Follow the flush.", "It is slow, but it runs for long.", "Hunters hear it, too." },
+	Money = { "It never stays with anyone.", "Follow the lost notes.", "It is very shy. Sneak early.", "Two of you? Cut off its way." },
+	Diamond = { "It glows. Look for blue light.", "It hides and keeps quiet.", "It is very shy. Sneak early." },
+	Sock = { "It hides and says nothing.", "Look behind and between things.", "Soon out of breath." },
+	Homework = { "Stop looking. It finds you.", "Stand still and it comes closer.", "It is slow. A sprint is enough." },
+	Fish = { "It needs water. Three seconds.", "Chase it once, then grab it.", "It rests for long. Take your time." },
 } :: { [string]: { string } }
 RunText.MonsterTips = {
 	Dinosaur = { "Nothing that hunts fits a staff door.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Drop what you carry and run." },
