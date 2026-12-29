@@ -58,7 +58,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 			local target, where = sheet.spec.target:upper(), State.get("Target")
 			local news = surpriseText(math.floor(workspace:GetServerTimeNow() / 8))
 			if where == "Floor" then
-				return `PICK UP THE {target}`, "It is on the floor. No bird, no pay."
+				return `PICK UP THE {target}`, `It is on the floor. No {sheet.spec.target:lower()}, no pay.`
 			elseif where == "Carried" then
 				return `{target} TO THE CAPSULE`, if news then news elseif Players.LocalPlayer:GetAttribute("Carrying") == sheet.spec.target then "It is heavy, and everything can hear it." else "Cover whoever carries it."
 			elseif State.get("Soon") then
@@ -69,9 +69,12 @@ local function goalText(phase: string, sheet: any): (string, string)
 		local turn = math.floor(workspace:GetServerTimeNow() / 8) -- today's problems and ordinary tips take turns
 		local news = surpriseText(turn)
 		local giant = sheet.monster ~= nil and sheet.monster.form == "Outside"
-		local tips = if giant then RunText.GiantTips else RunText.Tips
+		local about = RunText.TargetTips[sheet.spec.target] or RunText.TargetTips.Chicken
+		local danger = if giant then RunText.GiantTips else RunText.Tips
+		local count = math.floor(turn / 2)
+		local tip = if count % 2 == 0 then about[1 + count // 2 % #about] else danger[1 + count // 2 % #danger]
 		local twist = if turn % 2 == 0 or not sheet.big then RunText.Twists[sheet.twists[1 + math.floor(turn / 2) % math.max(1, #sheet.twists)]] else nil
-		return `{sheet.spec.objective:upper()} THE {sheet.spec.target:upper()}`, if news then news elseif twist then `{twist.name}: {if giant and twist.giant then twist.giant else twist.short}` elseif sheet.big then tips[1 + math.floor(turn / 2) % #tips] else "At the far end. Grab loot too."
+		return `{sheet.spec.objective:upper()} THE {sheet.spec.target:upper()}`, if news then news elseif twist then `{twist.name}: {if giant and twist.giant then twist.giant else twist.short}` elseif sheet.big then tip else "At the far end. Grab loot too."
 	elseif phase == "Travel" and sheet then
 		return RunText.Phases.Travel, if State.get("EndsAt") then `Depth {State.get("Depth")} · {RunText.name(sheet.spec.location)}` else "Waiting for the rest of the crew"
 	elseif phase == "Vote" then
@@ -341,7 +344,7 @@ local function buildHurt()
 end
 
 local function notify(reason: string, value: any)
-	if reason == "Bite" or reason == "Charge" or reason == "Rubble" or reason == "Shelf" or reason == "Stomp" then
+	if reason == "Bite" or reason == "Charge" or reason == "Rubble" or reason == "Shelf" or reason == "Stomp" or reason == "Club" then
 		hurt.BackgroundTransparency = 0.55
 		TweenService:Create(hurt, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play()
 	end

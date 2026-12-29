@@ -101,7 +101,7 @@ local function place(player: Player?, at: CFrame?)
 				part.Anchored = false
 			end
 		end
-		bird:PivotTo(root.CFrame * HOLD)
+		bird:PivotTo(root.CFrame * (if bird.Name == "Cat" then CFrame.new(0, 0.4, 0) else CFrame.identity) * HOLD) -- a cat is long, its paws hang down
 		local weld = Instance.new("WeldConstraint")
 		weld.Name, weld.Part0, weld.Part1, weld.Parent = "Hold", root, body, body
 		body.Anchored = false
@@ -213,17 +213,21 @@ function ContractService.Load(newSheet: any)
 		sheet.spec.location = "Supermarket"
 	end
 	map = (require :: any)(script.Parent.Parent.Maps[if big and sheet.spec.location == "Supermarket" then "BigShop" else sheet.spec.location]).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery") })
+	if not map.seconds and sheet.spec.target == "Cat" then -- the first shop only has birds
+		sheet.spec = table.clone(sheet.spec)
+		sheet.spec.target = "Chicken"
+	end
 	if map.seconds then -- a bigger map needs a longer clock, with the same cuts
 		sheet.share = sheet.share or sheet.seconds / RunConfig.ContractTime
 		sheet.seconds, sheet.big, sheet.threats = math.floor(map.seconds * sheet.share + 0.5), true, 1
 		sheet.spec = table.clone(sheet.spec)
-		sheet.spec.target = "Chicken" -- the only animal that can live in there so far
+		sheet.spec.target = if CreatureService.Knows(sheet.spec.target) then sheet.spec.target else "Chicken"
 	end
 	local giant = workspace:GetAttribute("DevGiant")
 	if giant and RunService:IsStudio() then -- testing: a monster of this size, as a share of the real one. Too big ones stay outside.
 		local real = Fit.Rows.Monsters.Dinosaur
 		local form, scale = Fit.size(Fit.Rows.Places[sheet.spec.location], { high = real.high * giant, wide = real.wide * giant, least = 0.5, needs = real.needs, outside = "Roof" })
-		sheet.monster = { id = "Dinosaur", form = form or "Outside", scale = scale * giant }
+		sheet.monster = { id = if form == "Outside" or not form then "Kaiju" else "Dinosaur", form = form or "Outside", scale = scale * giant }
 	end
 	for _, twist in { "Slippery", "Blackout" } do -- clients do the sliding and the darkness, see SlipController and MoodController
 		map.folder:SetAttribute(twist, has(twist))
@@ -262,7 +266,7 @@ function ContractService.Load(newSheet: any)
 
 	if map.calm then
 		SmashService.Load(map, sheet.seed)
-		bird = CreatureService.Load(map, sheet.seed, sheet.depth, { slick = has("Slippery"), dark = has("Blackout"), echo = has("Echoes"), rage = has("Rage"), double = has("Double") }, sheet.monster, sheet.size)
+		bird = CreatureService.Load(map, sheet.seed, sheet.depth, { slick = has("Slippery"), dark = has("Blackout"), echo = has("Echoes"), rage = has("Rage"), double = has("Double") }, sheet.monster, sheet.spec.target, sheet.size)
 		ShiftService.Load(map, sheet.seed)
 		map.folder:SetAttribute("Echoes", has("Echoes"))
 	else

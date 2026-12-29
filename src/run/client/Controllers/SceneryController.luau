@@ -194,6 +194,12 @@ local function show(name: string)
 	end
 end
 
+-- The middle of the capsule's floor. The window looks towards its -Z, and outside begins at SceneryController.Edge.
+SceneryController.Edge = EDGE
+function SceneryController.Home(): CFrame?
+	return home
+end
+
 -- True once the car park is outside. Until then the shop's darkness has to wait.
 function SceneryController.Docked(): boolean
 	return home == nil or shown == nil or parked()
@@ -326,7 +332,7 @@ function SceneryController.Start()
 	end
 	State.on({ "Target" }, function()
 		local map = workspace:FindFirstChild("ContractMap")
-		local bird = map and (map:FindFirstChild("Chicken") or map:FindFirstChild("Duck")) :: Model?
+		local bird = map and (map:FindFirstChild("Chicken") or map:FindFirstChild("Cat") or map:FindFirstChild("Duck")) :: Model?
 		if State.get("Target") == "Aboard" and bird and home then
 			local at = bird:GetPivot().Position
 			Fx.Aboard(Vector3.new(at.X, home.Position.Y, at.Z))

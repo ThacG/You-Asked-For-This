@@ -13,6 +13,7 @@ Blanks.Longest = 14
 Blanks.Things = {
 	Target = {
 		{ id = "Chicken", words = { "chicken", "rooster", "hen", "poultry", "nugget", "drumstick", "cockerel", "fowl", "omelette" }, also = { "bird", "chick", "duck", "goose", "turkey", "egg", "wings" } },
+		{ id = "Cat", words = { "cat", "kitten", "tabby", "feline", "kitty", "tomcat", "furball" }, also = { "meow", "paws", "whiskers", "tiger", "lion", "pet", "fluffy", "mouser" } },
 	},
 	Place = {
 		{ id = "Supermarket", words = { "supermarket", "store", "shop", "grocery", "market", "minimart", "warehouse", "hypermarket" }, also = { "mall", "megastore", "bakery", "freezer", "checkout" } },
@@ -20,6 +21,7 @@ Blanks.Things = {
 	},
 	Monster = {
 		{ id = "Dinosaur", words = { "dinosaur", "raptor", "lizard", "reptile", "fossil", "tyrannosaur", "carnivore", "predator" }, also = { "security", "dino", "trex", "rex", "guard", "tyrannosaurus", "dragon", "crocodile", "velociraptor" } },
+		{ id = "Kaiju", words = { "kaiju", "giant", "titan", "colossus", "behemoth", "golem", "leviathan" }, also = { "huge", "gigantic", "monster", "mountain", "volcano", "earthquake", "crystal", "rock", "skyscraper", "boss" } },
 	},
 	Twist = {
 		{ id = "LowGravity", words = { "gravity", "moon", "floating", "weightless", "balloons", "bouncing", "helium" }, also = { "float", "bouncy", "bounce", "jumping", "jump", "space", "astronaut", "flying", "levitation", "antigravity" } },

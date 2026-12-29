@@ -29,9 +29,9 @@ BUILD = """return function()
 		local part = AssetService:CreateMeshPartAsync(Content.fromUri("rbxasset://textures/doubleg_run/" .. v[7]), { CollisionFidelity = Enum.CollisionFidelity.Box })
 		part.Name, part.Size, part.Material = v[8], Vector3.new(v[4], v[5], v[6]), Enum.Material.SmoothPlastic
 		if v[9] == "Body" then
-			part.TextureID, part.Color = "rbxasset://textures/doubleg_run/CreaturePalette.png", Color3.new(1, 1, 1)
+			part.TextureID, part.Color = "rbxasset://textures/doubleg_run/__PALETTE__", Color3.new(1, 1, 1)
 		else -- a lamp or an eye
-			part.Material, part.Color = Enum.Material.Neon, Color3.fromHex("FFE2A0")
+			part.Material, part.Color = Enum.Material.Neon, Color3.fromHex(({ Glow_iceA = "7FC8F2", Glow_iceB = "2F86E0", Glow_iceC = "1548B0", Glow_core = "38B0FF" })[v[9]] or "FFE2A0")
 		end
 		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
 		part:SetAttribute("Surface", v[9])
@@ -57,13 +57,18 @@ def main():
             name = f"{f.stem}_{slot}_{tag}.mesh"
             (dst / name).write_bytes(mesh_bytes(np.load(npz)[slot]))
             data.append([*p["centre"], *p["size"], name, f.stem, slot])
-    shutil.copyfile(LOCAL / "textures/Palette.png", dst / "CreaturePalette.png")
+    colours = LOCAL / "textures/Palette.png"
+    palette = f"CreaturePalette{int(colours.stat().st_mtime) % 10 ** 7}.png"       # also remembered by name
+    for stale in dst.glob("CreaturePalette[0-9]*.png"):
+        stale.unlink()
+    shutil.copyfile(colours, dst / palette)
+    shutil.copyfile(colours, dst / "CreaturePalette.png")                          # for the capsule and the loot
     for f in (LOCAL / "audio").glob("*.mp3"):
         shutil.copyfile(f, dst / f.name)
     n = 1 + max([int(f.stem[6:]) for f in dst.glob("Pieces*.rbxmx")] or [0])
     for f in dst.glob("Pieces*.rbxmx"):
         f.unlink()
-    (dst / f"Pieces{n}.rbxmx").write_text(f'<roblox version="4">{item("Pieces", text=BUILD.replace("__DATA__", json.dumps(data)))}</roblox>', encoding="utf-8")
+    (dst / f"Pieces{n}.rbxmx").write_text(f'<roblox version="4">{item("Pieces", text=BUILD.replace("__PALETTE__", palette).replace("__DATA__", json.dumps(data)))}</roblox>', encoding="utf-8")
     print(len(data), "pieces")
     print(f'return require(game:GetObjects("rbxasset://textures/{FOLDER}/Pieces{n}.rbxmx")[1])()')
 

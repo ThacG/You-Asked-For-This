@@ -94,6 +94,13 @@ function SmashService.Ram(mind: any, floor: any, x: number, z: number, body: num
 	return free
 end
 
+-- Somebody pushes one thing over. by: the creature that did it, which will not be startled by its own noise.
+function SmashService.Knock(index: number, x: number, z: number, by: any?)
+	if scene then
+		act(scene, Smash.hit(scene.state, index, x, z), by)
+	end
+end
+
 -- Something heavy came down here.
 function SmashService.Crush(at: Vector3, radius: number)
 	local now = scene

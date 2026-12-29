@@ -1,9 +1,11 @@
 --!strict
--- Plays the chicken against simple bots in generated shops, without parts or players. Run it in Studio.
--- Pass the server's Shop Layout module and its Creatures folder.
-return function(Layout: any, creatures: any, count: number?): string
+-- Plays something that has to be caught, the chicken or the cat, against simple bots in generated maps, without parts or players.
+-- Pass a map's Layout module, the server's Creatures folder and the kind. part: "rules" or one of the hunts, so they can run side by
+-- side. class: what breaks how, from Smash.
+return function(Layout: any, creatures: any, count: number?, name: string?, part: string?, class: any?): string
 	local Grid, Stimuli = require(creatures.Grid) :: any, require(creatures.Stimuli) :: any
-	local Brain, Chicken = require(creatures.Brain) :: any, require(creatures.Chicken) :: any
+	local Brain, Prey = require(creatures.Brain) :: any, require(creatures[name or "Chicken"]) :: any
+	local cat = name == "Cat"
 	local failed: { string } = {}
 	local checks = 0
 	local function check(rule: string, pass: boolean)
@@ -18,7 +20,7 @@ return function(Layout: any, creatures: any, count: number?): string
 	local function shop(seed: number): any
 		if not floors[seed] then
 			local plan = Layout.plan(seed)
-			floors[seed] = { plan = plan, floor = Grid.new(Layout, plan, Chicken.Body) }
+			floors[seed] = { plan = plan, floor = Grid.new(Layout, plan, Prey.Body) }
 		end
 		return floors[seed]
 	end
@@ -30,7 +32,7 @@ return function(Layout: any, creatures: any, count: number?): string
 				table.insert(spots, spot)
 			end
 		end
-		return { floor = here.floor, plan = here.plan, turn = 0, now = 0, people = {}, noises = Stimuli.new(), crew = crew, food = here.plan.food, hides = here.plan.hides, spots = spots, lures = {}, rooms = {} }
+		return { floor = here.floor, plan = here.plan, turn = 0, now = 0, people = {}, noises = Stimuli.new(), crew = crew, food = here.plan.food, hides = here.plan.hides, spots = spots, lures = {}, rooms = {}, toys = if class then Prey.toys and Prey.toys(here.plan, class) else nil }
 	end
 
 	local function inside(plan: any, x: number, z: number): boolean
@@ -58,13 +60,13 @@ return function(Layout: any, creatures: any, count: number?): string
 				think = w.now + 0.2
 				Brain.footsteps(w)
 				local start = os.clock()
-				Chicken.think(mind, w)
+				Prey.think(mind, w)
 				local took = os.clock() - start
 				slowest, thinking, thoughts = math.max(slowest, took), thinking + took, thoughts + 1
 			end
 			local x, z = mind.x, mind.z
-			Chicken.move(mind, w, DT)
-			jumped += if math.sqrt((mind.x - x) ^ 2 + (mind.z - z) ^ 2) > 26 * DT then 1 else 0
+			Prey.move(mind, w, DT)
+			jumped += if math.sqrt((mind.x - x) ^ 2 + (mind.z - z) ^ 2) > Prey.legs(4).run * 1.06 * DT then 1 else 0
 			w.turn += 1
 			if w.turn % 7 == 0 and inside(w.plan, mind.x, mind.z) then
 				blocked += 1
@@ -75,31 +77,38 @@ return function(Layout: any, creatures: any, count: number?): string
 	end
 
 	-- 1. Every nature lives alone for a while: it moves about, eats, makes noise and never stands inside anything.
-	for i, nature in Chicken.Order do
+	local rules = part == nil or part == "rules"
+	for i, nature in if rules then Prey.Order else {} do
 		local w = world(i, 1)
 		local plan = shop(i).plan
-		local mind = Chicken.new(plan.chicken.x, plan.chicken.z, i, nature)
-		local far, clucks, ate = 0, 0, false
+		local mind = Prey.new(plan.chicken.x, plan.chicken.z, i, nature)
+		local far, clucks, ate, did = 0, 0, false, {} :: { [string]: boolean }
 		play(w, mind, 150, function()
 			far = math.max(far, Brain.away(mind, plan.chicken))
 			ate = ate or mind.mode == "Eat"
+			did[mind.mode] = true
 			for _, event in mind.events do
-				clucks += if event[1] == "Cluck" then 1 else 0
+				clucks += if event[1] == Prey.Says.Calm.kind or event[1] == "Purr" then 1 else 0
+				did[event[1]] = true
 			end
 			table.clear(mind.events)
 			return nil
 		end)
 		check(`{nature} explores`, far > 40)
 		check(`{nature} eats`, ate)
+		if cat then
+			check(`{nature} naps`, did.Loaf)
+			check(`{nature} pushes something over`, did.Knock)
+		end
 		check(`{nature} can be heard`, clucks >= 8)
 		check(`{nature} is calm alone`, mind.mode ~= "Run" and mind.mode ~= "Tired")
 	end
 
 	-- 2. How it reacts to somebody it can see, in the open.
-	local function meet(nature: string, gait: string, from: number, behind: boolean, bait: boolean?): string
+	local function meet(nature: string, gait: string, from: number, behind: boolean, bait: boolean?, look: number?): string
 		local w = world(3, 1)
 		local home = shop(3).plan.chicken
-		local mind = Chicken.new(home.x, home.z, 5, nature)
+		local mind = Prey.new(home.x, home.z, 5, nature)
 		mind.yaw, mind.cluckAt = 0, 99
 		-- somewhere straight ahead or straight behind with a clear view
 		local z = 0
@@ -107,7 +116,7 @@ return function(Layout: any, creatures: any, count: number?): string
 		w.floor = { blocked = {}, tall = {}, low = {}, step = w.floor.step, side = w.floor.side, half = w.floor.half }
 		mind.x, mind.z, z = 0, 180, 180 + (if behind then -from else from)
 		local speed = ({ Sprint = 21, Walk = 16, Sneak = 8, Still = 0 } :: any)[gait]
-		local person = { id = 1, x = 0, z = z, speed = speed, crouched = gait == "Sneak" }
+		local person = { id = 1, x = 0, z = z, speed = speed, crouched = gait == "Sneak", lookX = if look then 0 else nil, lookZ = if look then -look * math.sign(z - mind.z) else nil } -- look: 1 is a stare, -1 a back
 		w.people = { person }
 		if bait then
 			w.lures = { { id = 7, x = 0, z = 190 } }
@@ -127,19 +136,49 @@ return function(Layout: any, creatures: any, count: number?): string
 		end)
 		return seen
 	end
-	check("a sprint from the front scares it", meet("Greedy", "Sprint", 60, false) == "Startle")
-	check("a sprint from behind is heard", meet("Greedy", "Sprint", 60, true) == "Startle")
-	check("walking up to it scares it", meet("Greedy", "Walk", 40, false) == "Startle")
-	check("sneaking up from behind works", meet("Greedy", "Sneak", 20, true) == "caught")
-	check("sneaking up from behind works on a timid one", meet("Timid", "Sneak", 20, true) == "caught")
-	check("standing far away does not scare it", meet("Greedy", "Still", 30, false) == "")
-	check("food tempts it", meet("Greedy", "Still", 25, false, true) == "Eat")
+	if rules and not cat then
+		check("a sprint from the front scares it", meet("Greedy", "Sprint", 60, false) == "Startle")
+		check("a sprint from behind is heard", meet("Greedy", "Sprint", 60, true) == "Startle")
+		check("walking up to it scares it", meet("Greedy", "Walk", 40, false) == "Startle")
+		check("sneaking up from behind works", meet("Greedy", "Sneak", 20, true) == "caught")
+		check("sneaking up from behind works on a timid one", meet("Timid", "Sneak", 20, true) == "caught")
+		check("standing far away does not scare it", meet("Greedy", "Still", 30, false) == "")
+		check("food tempts it", meet("Greedy", "Still", 25, false, true) == "Eat")
+	elseif rules then
+		check("a sprint scares it", meet("Grumpy", "Sprint", 55, false, nil, 1) == "Startle")
+		check("a sprint scares it even backwards", meet("Grumpy", "Sprint", 55, false, nil, -1) == "Startle")
+		check("walking up to it with a stare scares it", meet("Grumpy", "Walk", 34, false, nil, 1) == "Startle")
+		check("sneaking up from behind works", meet("Grumpy", "Sneak", 20, true, nil, 1) == "caught")
+		check("sneaking up in full view does not", meet("Posh", "Sneak", 20, false, nil, 1) == "Startle")
+		check("food tempts it", meet("Clingy", "Still", 25, false, true, 1) == "Eat")
+
+		-- Turn your back on it and it comes. Turn round, and it is gone.
+		for i, nature in Prey.Order do
+			local w = world(3, 1)
+			w.plan = { walls = {}, things = {} }
+			w.floor = { blocked = {}, tall = {}, low = {}, step = w.floor.step, side = w.floor.side, half = w.floor.half }
+			local mind = Prey.new(0, 180, i, nature)
+			mind.yaw = 0
+			local person = { id = 1, x = 0, z = 210, speed = 0, crouched = false, lookX = 0, lookZ = 1 }
+			w.people = { person }
+			local came = play(w, mind, 14, function()
+				return Brain.away(mind, person) < Prey.Rub + 0.6
+			end)
+			check(`{nature} comes to a turned back`, came ~= nil)
+			local grab = w.now + 1
+			play(w, mind, grab, function() end)
+			check(`{nature} stays long enough to be grabbed`, Brain.away(mind, person) < 7 and mind.mode ~= "Startle")
+			person.lookZ = -1
+			play(w, mind, w.now + 1.5, function() end)
+			check(`{nature} leaves when you turn round`, mind.mode == "Startle" or mind.mode == "Run")
+		end
+	end
 
 	-- 3. It cannot run for ever.
-	do
+	if rules then
 		local w = world(4, 1)
 		local home = shop(4).plan.chicken
-		local mind = Chicken.new(home.x, home.z, 4, "Greedy")
+		local mind = Prey.new(home.x, home.z, 4, Prey.Order[if cat then 1 else 2])
 		local tired, ran, path = nil, 0, 0
 		play(w, mind, 40, function(now)
 			w.people = { { id = 1, x = mind.x - math.sin(mind.yaw) * 12, z = mind.z - math.cos(mind.yaw) * 12, speed = 21, crouched = false } }
@@ -149,20 +188,21 @@ return function(Layout: any, creatures: any, count: number?): string
 			return tired ~= nil
 		end)
 		check("it tires", tired ~= nil)
-		check("after about 8 seconds", ran > 6.5 and ran < 9.5)
+		local legs = Prey.legs(1)
+		check(`after about {legs.stamina} seconds`, math.abs(ran - legs.stamina) < 1.6)
 		check("and got somewhere", path > 80)
 		local since = w.now
 		play(w, mind, 60, function()
 			return mind.mode ~= "Tired"
 		end)
-		check("then rests about 3 seconds the first time", w.now - since > 2.5 and w.now - since < 3.5)
+		check(`then rests about {legs.rest} seconds the first time`, math.abs(w.now - since - legs.rest) < 0.6)
 	end
 
 	-- 4. Bots catch it. They only use what a player has: eyes, ears and legs.
 	local function hunt(seed: number, crew: number, careful: boolean, trace: { string }?): (number?, string, number)
 		local w = world(seed, crew)
 		local plan = shop(seed).plan
-		local mind = Chicken.new(plan.chicken.x, plan.chicken.z, seed)
+		local mind = Prey.new(plan.chicken.x, plan.chicken.z, seed)
 		local random = Random.new(seed)
 		local bots = {}
 		for i = 1, crew do
@@ -180,7 +220,9 @@ return function(Layout: any, creatures: any, count: number?): string
 			was = mind.mode
 			local loud = 0
 			for _, event in mind.events do
-				loud = math.max(loud, ({ Squawk = 90, Cluck = 55, Startle = 60, Peep = 34, Pant = 40 } :: any)[event[1]] or 0)
+				for _, call in Prey.Says do
+					loud = math.max(loud, if call.kind == event[1] then call.loud elseif event[1] == "Knock" then 60 else 0)
+				end
 			end
 			table.clear(mind.events)
 			for _, bot in bots do
@@ -262,6 +304,9 @@ return function(Layout: any, creatures: any, count: number?): string
 	end
 	local lines = {}
 	for _, case in { { "solo, rushing", 1, false }, { "solo, sneaking", 1, true }, { "two, rushing", 2, false }, { "four, rushing", 4, false } } :: { { any } } do
+		if part and part ~= case[1] then
+			continue
+		end
 		local times, missed, chases = {}, 0, 0
 		local byNature: { [string]: { number } } = {}
 		for seed = 1, count or 30 do
@@ -288,5 +333,5 @@ return function(Layout: any, creatures: any, count: number?): string
 	check(`it never stands inside anything {blocked} {where}`, blocked == 0)
 	check("it never jumps", jumped == 0)
 	check("thinking stays cheap", typeof(game) ~= "Instance" or slowest < 0.05) -- only Studio is a fair clock
-	return `{checks - #failed}/{checks} passed. Thinking {string.format("%.2f", thinking / thoughts * 1000)} ms on average, {string.format("%.1f", slowest * 1000)} at worst.\n{table.concat(lines, "\n")}{if #failed > 0 then "\nFAILED: " .. table.concat(failed, " | ") else ""}`
+	return `{checks - #failed}/{checks} passed. Thinking {string.format("%.2f", thinking / math.max(1, thoughts) * 1000)} ms on average, {string.format("%.1f", slowest * 1000)} at worst.\n{table.concat(lines, "\n")}{if #failed > 0 then "\nFAILED: " .. table.concat(failed, " | ") else ""}`
 end

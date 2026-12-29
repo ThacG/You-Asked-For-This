@@ -11,7 +11,7 @@ models, tex, out, sp, turn, *names = sys.argv[sys.argv.index("--") + 1:]
 sp, turn = float(sp), float(turn)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-GLOW = {"state": (.15, 1, .6), "warm": (1, .62, .22), "cyan": (.2, .75, 1), "red": (1, .12, .1), "pink": (1, .25, .6), "violet": (.45, .25, 1), "yellow": (1, .7, .1), "mint": (.15, 1, .6), "torch": (1, .9, .6)}
+GLOW = {"state": (.15, 1, .6), "warm": (1, .62, .22), "cyan": (.2, .75, 1), "red": (1, .12, .1), "pink": (1, .25, .6), "violet": (.45, .25, 1), "yellow": (1, .7, .1), "mint": (.15, 1, .6), "torch": (1, .9, .6), "iceA": (.6, .9, 1), "iceB": (.2, .58, 1), "iceC": (.06, .26, .8), "core": (.12, .5, 1)}
 
 
 def mat(slot):
@@ -26,7 +26,7 @@ def mat(slot):
     if slot.startswith("Glow_"):
         c = GLOW[slot[5:]]
         b.inputs["Base Color"].default_value = (*c, 1)
-        b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (*c, 1), 3.2
+        b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (*c, 1), 1.1 if slot[5:8] in ("ice", "cor") else 3.2
     elif slot == "Glass":
         b.inputs["Base Color"].default_value, b.inputs["Alpha"].default_value, b.inputs["Roughness"].default_value = (.8, .95, 1, 1), .16, .05
         m.surface_render_method = "BLENDED"
@@ -86,7 +86,7 @@ W, H = cols * sp, (rows - 1) * sp
 cam = bpy.data.objects.new("c", bpy.data.cameras.new("c"))
 sc.collection.objects.link(cam)
 t = Vector((0, H * .42, top * .42))
-D = max(W * 1.25, H * 1.75, top * 2.3)
+D = max(W * 1.25, H * 1.75, top * 2.3) if sp else top * 2.2
 cam.location = t + Vector((D * .22, -D * 1.0, D * (.38 + .12 * (rows > 1))))
 cam.rotation_euler = (t - cam.location).to_track_quat("-Z", "Y").to_euler()
 cam.data.lens, cam.data.clip_end = 40, 5000

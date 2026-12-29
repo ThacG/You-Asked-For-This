@@ -85,6 +85,7 @@ RunText.Notices = {
 	Rubble = { "MIND YOUR HEAD", "A shadow on the floor means something is falling.", "danger" },
 	Shelf = { "TIMBER", "Shelves fall over when something runs into them.", "danger" },
 	Stomp = { "STEPPED ON", "Still out there. Move when a shadow comes.", "danger" },
+	Club = { "FLATTENED", "That was only the tail.", "danger" },
 	Repaired = { "LIGHTS ON", "Nobody has to pay the bill now.", "good" },
 	PaidBill = { "LIGHTS ON", "Head office paid the bill. Reluctantly.", "info" },
 	Forced = { "DOOR OPEN", "That will leave a mark.", "good" },
@@ -116,6 +117,18 @@ RunText.Chicken = {
 	Caught = { "BA-GAWK!" },
 	Carried = { "HELP! POULTRY THEFT!", "BOK! UNION REP! BOK!", "THIS IS NOT IN MY CONTRACT!", "PUT ME DOWN, INTERN!" },
 } :: { [string]: { string } }
+-- The cat has opinions.
+RunText.Cat = {
+	Meow = { "Meow.", "Mrrp.", "Meh." },
+	Purr = { "prrrrrr", "prrrr..." },
+	Hiss = { "HSSS!" },
+	Yowl = { "MRRROWW!", "REEEOW!" },
+	Peep = { "...mew." },
+	Pant = { "*wheeze*", "Too... fat..." },
+	Knock = { "Oops.", "It was in my way.", "Gravity test: passed." },
+	Caught = { "HOW DARE YOU." },
+	Carried = { "PUT ME DOWN, PEASANT!", "I WANT TO SPEAK TO MY LAWYER!", "MIND THE TIE!", "I WAS NAPPING!" },
+} :: { [string]: { string } }
 -- What loss prevention has to say. One line for every sound it makes.
 RunText.Dinosaur = {
 	Spot = { "!" },
@@ -128,8 +141,13 @@ RunText.Dinosaur = {
 	Munch = { "Evidence. Delicious." },
 } :: { [string]: { string } }
 
-RunText.Tips = { "Listen for clucks, follow feathers.", "Sneak up behind it, slowly.", "A long chase tires the chicken.", "Drop food near it and wait.", "Nothing that hunts fits a staff door.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Heavy things slow you down.", "Drop what you carry and run." }
-RunText.GiantTips = { "It is on the roof. Watch the floor.", "A big shadow means a big foot.", "Keep moving, it aims at you.", "Listen for clucks, follow feathers.", "Heavy things slow you down." } -- when the monster is too big to come in
+-- Tips for whatever has to be caught, and for what is after the crew. The clock takes them in turns.
+RunText.TargetTips = {
+	Chicken = { "Listen for clucks, follow feathers.", "Sneak up behind it, slowly.", "A long chase tires the chicken.", "Drop food near it and wait." },
+	Cat = { "Do not stare at it. Turn your back.", "Ignore the cat and it comes to you.", "Something fell over? Cat.", "It is fast, but soon out of breath.", "A napping cat hears less." },
+} :: { [string]: { string } }
+RunText.Tips = { "Nothing that hunts fits a staff door.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Heavy things slow you down.", "Drop what you carry and run." }
+RunText.GiantTips = { "It is on the roof. Watch the floor.", "A big shadow means a big foot.", "Keep moving, it aims at you.", "The lights turn blue before it steps.", "Heavy things slow you down." } -- when the monster is too big to come in
 
 RunText.Chatter = {
 	Lure = { "OVER HERE! THEY'RE OVER HERE!", "HELLO? YES, THEY'RE NEAR THE SHELVES!", "I CAN SEE THEM! LOUDLY!", "WARMER. WARMER. RIGHT THERE!", "THIS ONE IS SNEAKING. BADLY." },

@@ -7,6 +7,7 @@ local V = Vector3.new
 
 export type Joint = { parent: string?, at: Vector3 }
 export type Plain = { size: Vector3, at: Vector3, color: string }
+export type Shape = { part: BasePart, at: CFrame }
 export type Art = { joints: { [string]: Joint }, order: { string }, sounds: { [string]: { any } }, plain: { [string]: { Plain } }, pace: number }
 
 local Art: { [string]: Art } = {
@@ -41,6 +42,77 @@ local Art: { [string]: Art } = {
 			WingR = { { size = V(0.3, 1.2, 1.2), at = V(-1, 2.2, -0.3), color = "E6E3DB" } },
 			LegL = { { size = V(0.6, 1.4, 1), at = V(0.43, 0.7, 0), color = "F5772A" } },
 			LegR = { { size = V(0.6, 1.4, 1), at = V(-0.43, 0.7, 0), color = "F5772A" } },
+		},
+	},
+	Cat = {
+		pace = 0.95,
+		joints = {
+			Body = { at = V(0, 1.5, -0.4) },
+			Head = { parent = "Body", at = V(0, 2.6, 1.15) },
+			Lids = { parent = "Head", at = V(0, 3.12, 2.4) },
+			Tail = { parent = "Body", at = V(0, 2.4, -2.1) },
+			TailTip = { parent = "Tail", at = V(0, 4.2, -2.95) },
+			PawFL = { parent = "Body", at = V(0.86, 1.75, 0.95) },
+			PawFR = { parent = "Body", at = V(-0.86, 1.75, 0.95) },
+			PawBL = { parent = "Body", at = V(0.92, 1.75, -1.4) },
+			PawBR = { parent = "Body", at = V(-0.92, 1.75, -1.4) },
+		},
+		order = { "Body", "Head", "Lids", "Tail", "TailTip", "PawFL", "PawFR", "PawBL", "PawBR" },
+		sounds = {
+			Meow = { BASE .. "CatMeow.mp3", 0.8, 90 },
+			Purr = { BASE .. "CatPurr.mp3", 0.9, 60 },
+			Hiss = { BASE .. "CatHiss.mp3", 0.9, 110 },
+			Yowl = { BASE .. "CatYowl.mp3", 0.9, 150 },
+			Peep = { BASE .. "CatMeow.mp3", 0.3, 45 },
+			Pant = { BASE .. "CatPurr.mp3", 0.4, 60 },
+			Caught = { BASE .. "CatCaught.mp3", 1, 150 },
+			Carried = { BASE .. "CatCaught.mp3", 0.75, 150 },
+		},
+		plain = {
+			Body = { { size = V(3, 2.6, 4.4), at = V(0, 2, -0.3), color = "7B7499" } },
+			Head = { { size = V(2.6, 2, 1.8), at = V(0, 2.8, 1.8), color = "7B7499" }, { size = V(0.7, 1.2, 0.2), at = V(0, 1.4, 2.2), color = "2F7FF2" } },
+			Lids = {},
+			Tail = { { size = V(0.9, 1.8, 0.9), at = V(0, 3.3, -2.8), color = "373248" } },
+			TailTip = { { size = V(1.1, 1.1, 1.8), at = V(0, 4.6, -2.2), color = "7B7499" } },
+			PawFL = { { size = V(1, 1.6, 1), at = V(0.86, 0.8, 1), color = "F0E4CB" } },
+			PawFR = { { size = V(1, 1.6, 1), at = V(-0.86, 0.8, 1), color = "F0E4CB" } },
+			PawBL = { { size = V(1, 1.6, 1), at = V(0.92, 0.8, -1.4), color = "F0E4CB" } },
+			PawBR = { { size = V(1, 1.6, 1), at = V(-0.92, 0.8, -1.4), color = "F0E4CB" } },
+		},
+	},
+	-- Never walks in anywhere: SurpriseController puts its foot through the roof, SceneryController stands it outside the window.
+	Kaiju = {
+		pace = 0.3,
+		joints = {
+			Body = { at = V(0, 4.8, -0.6) },
+			Head = { parent = "Body", at = V(0, 10.1, 1.6) },
+			Jaw = { parent = "Head", at = V(0, 10.1, 2.0) },
+			Tail = { parent = "Body", at = V(0, 4.8, -2) },
+			TailTip = { parent = "Tail", at = V(0, 2.3, -5.8) },
+			ArmL = { parent = "Body", at = V(2.6, 8.3, 0.8) },
+			ArmR = { parent = "Body", at = V(-2.6, 8.3, 0.8) },
+			LegL = { at = V(2.2, 5.4, -0.3) },
+			LegR = { at = V(-2.2, 5.4, -0.3) },
+			ShinL = { parent = "LegL", at = V(2.4, 3.1, 0) },
+			ShinR = { parent = "LegR", at = V(-2.4, 3.1, 0) },
+		},
+		order = { "Body", "Head", "Jaw", "Tail", "TailTip", "ArmL", "ArmR", "LegL", "LegR", "ShinL", "ShinR" },
+		sounds = {
+			Step = { BASE .. "KaijuStep.mp3", 1, 420 },
+			Roar = { BASE .. "KaijuRoar.mp3", 0.9, 600 },
+		},
+		plain = {
+			Body = { { size = V(5, 6.5, 5), at = V(0, 7, 0), color = "2A313B" }, { size = V(1.6, 4.5, 0.6), at = V(0, 11, -2.4), color = "2F86E0" } },
+			Head = { { size = V(3.8, 1.8, 4), at = V(0, 11.2, 3.4), color = "2A313B" } },
+			Jaw = { { size = V(3, 0.9, 3.2), at = V(0, 9.6, 3.4), color = "2A313B" } },
+			Tail = { { size = V(3, 3, 4), at = V(0, 3.4, -4), color = "2A313B" } },
+			TailTip = { { size = V(2.8, 2.8, 2.8), at = V(0, 2, -10.5), color = "2A313B" } },
+			ArmL = { { size = V(1.8, 4, 1.8), at = V(3.3, 6.5, 1.5), color = "2A313B" } },
+			ArmR = { { size = V(1.8, 4, 1.8), at = V(-3.3, 6.5, 1.5), color = "2A313B" } },
+			LegL = { { size = V(3, 4, 3.6), at = V(2.3, 4.4, -0.3), color = "2A313B" } },
+			LegR = { { size = V(3, 4, 3.6), at = V(-2.3, 4.4, -0.3), color = "2A313B" } },
+			ShinL = { { size = V(3.2, 3, 4.6), at = V(2.4, 1.5, 0.4), color = "2A313B" } },
+			ShinR = { { size = V(3.2, 3, 4.6), at = V(-2.4, 1.5, 0.4), color = "2A313B" } },
 		},
 	},
 	Dinosaur = {
@@ -87,4 +159,39 @@ local Art: { [string]: Art } = {
 	},
 }
 
-return Art
+-- Clones the pieces of one joint, or its stand-in, at full size. at: where each one goes in the shared space. For CreatureController and
+-- everything else that shows part of an animal.
+local folder: Folder?
+local function pieces(kind: string, joint: string): { Shape }
+	folder = folder or game:GetService("ReplicatedStorage"):FindFirstChild("CreaturePieces") :: Folder?
+	local parts: { Shape } = {}
+	for _, ready in if folder then folder:GetChildren() else {} do -- a joint can have glowing parts too
+		if ready.Name == kind .. joint then
+			table.insert(parts, { part = ready:Clone() :: BasePart, at = CFrame.new(ready:GetAttribute("Centre") :: Vector3) })
+		end
+	end
+	if #parts == 0 then -- a stand-in when the modelled pieces are not in the place
+		for _, shape in Art[kind].plain[joint] do
+			local part = Instance.new("Part")
+			part.Size, part.Color, part.Material = shape.size, Color3.fromHex(shape.color), Enum.Material.SmoothPlastic
+			table.insert(parts, { part = part :: BasePart, at = CFrame.new(shape.at) })
+		end
+	end
+	for _, item in parts do
+		item.part.Anchored, item.part.CanCollide, item.part.CanTouch, item.part.CanQuery = true, false, false, false
+	end
+	return parts
+end
+
+-- Where every joint ends up when each one is bent like this.
+local function solve(kind: string, bend: { [string]: CFrame }): { [string]: CFrame }
+	local placed: { [string]: CFrame } = {}
+	for _, joint in Art[kind].order do
+		local info = Art[kind].joints[joint]
+		local under = if info.parent then placed[info.parent] else CFrame.identity
+		placed[joint] = under * CFrame.new(info.at) * (bend[joint] or CFrame.identity) * CFrame.new(-info.at)
+	end
+	return placed
+end
+
+return { Kinds = Art, pieces = pieces, solve = solve }

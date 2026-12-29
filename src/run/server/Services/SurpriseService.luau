@@ -24,7 +24,7 @@ local job: Job?
 
 SurpriseService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractService: who, how much health, and the notice
 
-local SHADOW = { Rubble = 1.7, Parcel = 4, Foot = 2.1 } -- how long the floor warns before something lands
+local SHADOW = { Rubble = 1.7, Parcel = 4, Foot = 2.1, Club = 1.8 } -- how long the floor warns before something lands
 local ROOM = 14 -- nothing falls this close to the capsule
 local GENERATOR = 0.62 -- the big one from the shop, in a size that stands anywhere
 
@@ -374,7 +374,11 @@ function SurpriseService.Step(clock: number, caught: boolean, leaving: boolean)
 		local list = outside()
 		if #list > 0 then
 			local at, side = list[now.random:NextInteger(1, #list)].Position, now.random:NextNumber(0, 6.28)
-			zone(now, "Foot", floorOf(at), 9, RunConfig.Stomp, "Stomp")
+			if now.random:NextNumber() < 0.3 then -- now and then it is only the tail
+				zone(now, "Club", floorOf(at), 7, RunConfig.Club, "Club")
+			else
+				zone(now, "Foot", floorOf(at), 9, RunConfig.Stomp, "Stomp")
+			end
 			if table.find(now.sheet.twists, "Double") then
 				zone(now, "Foot", floorOf(at + Vector3.new(math.cos(side), 0, math.sin(side)) * 26), 9, RunConfig.Stomp, "Stomp")
 			end

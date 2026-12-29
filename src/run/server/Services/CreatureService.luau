@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local Body = require(script.Parent.Parent.Body)
 local Brain = require(script.Parent.Parent.Creatures.Brain)
 local CapsuleService = require(script.Parent.CapsuleService)
+local Cat = require(script.Parent.Parent.Creatures.Cat)
 local Chicken = require(script.Parent.Parent.Creatures.Chicken)
 local Dinosaur = require(script.Parent.Parent.Creatures.Dinosaur)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
@@ -26,9 +27,10 @@ local CLATTER = 70 -- how far a dropped item is heard
 type Animal = { name: string, tall: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number }
 type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean? }
 type Size = { id: string, form: string, scale: number } -- from Fit
-type Scene = { map: any, now: number, noises: Stimuli.List, chicken: Animal, hunters: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists }
+type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists }
 local scene: Scene?
--- Every monster that can hunt: its brain, how high its bubble floats. Sizes are in Fit.
+-- Every monster that can hunt, and everything that can be caught: its brain, how high its bubble floats. Sizes are in Fit.
+local TARGETS = { Chicken = { brain = Chicken, tall = 4.4 }, Cat = { brain = Cat, tall = 5.2 } } :: { [string]: { brain: any, tall: number } }
 local HUNTERS = { Dinosaur = { brain = Dinosaur, tall = 13 } } :: { [string]: { brain: any, tall: number } }
 local BUSY = { Stalk = true, Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Proud = true } :: { [string]: boolean }
 local BREAKS = { Light = true, Firm = true, Tall = true }
@@ -106,8 +108,8 @@ end
 
 -- Builds the target and whatever hunts, and returns the model of the one that has to be caught. No hunter walks in here when the
 -- monster is too big for the place, see Fit and SurpriseService.
--- Workspace attributes for testing: DevNature for the chicken, DevDinosaur for the dinosaur's nature or "Off".
-function CreatureService.Load(map: any, seed: number, depth: number, twists: Twists?, monster: Size?, size: number?): Model
+-- Workspace attributes for testing: DevNature for the target, DevDinosaur for the dinosaur's nature or "Off".
+function CreatureService.Load(map: any, seed: number, depth: number, twists: Twists?, monster: Size?, target: string, size: number?): Model
 	CreatureService.Unload()
 	local plan, Layout, noises, crew = map.plan, map.layout, Stimuli.new(), #Players:GetPlayers()
 	local spots, rooms = {}, {}
@@ -131,18 +133,20 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	local rough, hard = Dinosaur.floor(Layout, Smash.without(plan, small)), Dinosaur.floor(Layout, Smash.without(plan, BREAKS))
 	SmashService.Watch(rough, Dinosaur.Body, small, true)
 	SmashService.Watch(hard, Dinosaur.Body, BREAKS, true)
-	local coop = Grid.new(Layout, plan, Chicken.Body)
-	SmashService.Watch(coop, Chicken.Body)
-	local chicken = Chicken.new(plan.chicken.x, plan.chicken.z, seed, workspace:GetAttribute("DevNature") :: any)
+	local quarry = TARGETS[target]
+	local coop = Grid.new(Layout, plan, quarry.brain.Body)
+	SmashService.Watch(coop, quarry.brain.Body)
+	local nature = workspace:GetAttribute("DevNature") :: any
+	local prey = quarry.brain.new(plan.chicken.x, plan.chicken.z, seed, if quarry.brain.Natures[nature] then nature else nil)
 	local wanted = workspace:GetAttribute("DevDinosaur") :: any
 	local odd: Twists = twists or {}
 	noises.echo = if odd.echo then RunConfig.Echo else 1
 	if odd.slick then -- nobody has grip, so they start, stop and turn badly too
-		chicken.push, chicken.twist = 45, 6
+		prey.push, prey.twist = 45, 6
 	end
 	local new: Scene = {
 		map = map, now = 0, noises = noises, open = false, caught = false, held = false, cryAt = 8, twists = table.clone(odd),
-		chicken = hatch("Chicken", Chicken, chicken, world(coop), 4.4, map, size or 1), hunters = {},
+		prey = hatch(target, quarry.brain, prey, world(coop), quarry.tall, map, size or 1), hunters = {},
 	}
 	local want: Size = monster or { id = "Dinosaur", form = "Whole", scale = 1 }
 	local kind = HUNTERS[want.id]
@@ -176,7 +180,7 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 		table.insert(new.hunters, animal)
 	end
 	scene = new
-	return new.chicken.model
+	return new.prey.model
 end
 
 function CreatureService.Open()
@@ -188,7 +192,7 @@ end
 -- From now on somebody carries it, and it lets everyone know.
 function CreatureService.Caught()
 	if scene then
-		local animal = scene.chicken
+		local animal = scene.prey
 		scene.caught, scene.held = true, true
 		scene.cryAt = scene.now + 2.5
 		animal.model:SetAttribute("Mode", "Carried")
@@ -202,7 +206,7 @@ end
 function CreatureService.Held(held: boolean)
 	if scene then
 		scene.held = held
-		scene.chicken.model:SetAttribute("Mode", if held then "Carried" else "Tired")
+		scene.prey.model:SetAttribute("Mode", if held then "Carried" else "Tired")
 	end
 end
 
@@ -231,10 +235,15 @@ function CreatureService.Hunters(): { Grid.Point }
 end
 
 -- A wall went up. Whoever was on their way through it looks for another way.
+-- Has a target got a brain of its own yet?
+function CreatureService.Knows(target: string): boolean
+	return TARGETS[target] ~= nil
+end
+
 function CreatureService.Reroute()
 	if scene then
 		if not scene.caught then
-			Shifts.reroute(scene.chicken.mind, scene.chicken.world.floor)
+			Shifts.reroute(scene.prey.mind, scene.prey.world.floor)
 		end
 		for _, hunter in scene.hunters do
 			Shifts.reroute(hunter.mind, hunter.world.floor)
@@ -253,7 +262,7 @@ function CreatureService.Hunting(): boolean
 end
 
 function CreatureService.Look(name: string?, number: number?): any -- for tests
-	local animal: any = scene and (if name == "Dinosaur" then scene.hunters[number or 1] else scene.chicken)
+	local animal: any = scene and (if name == "Dinosaur" then scene.hunters[number or 1] else scene.prey)
 	local mind = animal and animal.mind
 	return mind and { mode = mind.mode, nature = mind.nature, x = mind.x, z = mind.z, stamina = mind.stamina, speed = mind.speed, mind = mind, now = scene.now }
 end
@@ -286,6 +295,9 @@ local function events(animal: Animal)
 	for _, event in mind.events :: { any } do
 		if event[1] == "Ate" then
 			StorageService.Eat(event[2])
+		elseif event[1] == "Knock" then -- a paw, and something falls
+			SmashService.Knock(event[2], math.sin(mind.yaw), math.cos(mind.yaw), mind)
+			voice(animal, "Knock")
 		elseif event[1] == "Hit" then
 			local player = Players:GetPlayerByUserId(event[2])
 			local root = player and Body.root(player)
@@ -316,44 +328,47 @@ end
 local function think(now: Scene, animal: Animal)
 	local world, mind = animal.world, animal.mind
 	world.crew = math.max(1, #Players:GetPlayers())
-	world.lures = lures(animal ~= now.chicken)
+	world.lures = lures(animal ~= now.prey)
+	if animal.brain.toys then
+		world.toys = animal.brain.toys(now.map.plan, Smash.Class, SmashService.Broken())
+	end
 	animal.brain.think(mind, world)
 	animal.model:SetAttribute("Mode", if mind.mode == "Eat" and not Brain.arrived(mind) then "Wander" else mind.mode)
 end
 
 local function step(now: Scene)
 	now.now += STEP
-	local chicken = now.chicken
-	chicken.world.now = now.now
+	local prey = now.prey
+	prey.world.now = now.now
 
-	if now.now >= chicken.thinkAt then
-		chicken.thinkAt = now.now + THINK
+	if now.now >= prey.thinkAt then
+		prey.thinkAt = now.now + THINK
 		local crowd = people(now.now, now.twists.dark)
-		chicken.world.people = crowd
-		Brain.footsteps(chicken.world)
-		chicken.world.people = table.clone(crowd)
-		for i, hunter in now.hunters do -- the chicken wants nothing to do with them either
+		prey.world.people = crowd
+		Brain.footsteps(prey.world)
+		prey.world.people = table.clone(crowd)
+		for i, hunter in now.hunters do -- the target wants nothing to do with them either
 			hunter.world.people, hunter.world.alarm = crowd, now.caught
-			table.insert(chicken.world.people, { id = `Hunter{i}`, x = hunter.mind.x, z = hunter.mind.z, speed = hunter.mind.speed, crouched = false })
+			table.insert(prey.world.people, { id = `Hunter{i}`, x = hunter.mind.x, z = hunter.mind.z, speed = hunter.mind.speed, crouched = false })
 		end
 		if now.caught then
-			local mind = chicken.mind
-			mind.x, mind.z = toMap((chicken.model.PrimaryPart :: BasePart).Position)
+			local mind = prey.mind
+			mind.x, mind.z = toMap((prey.model.PrimaryPart :: BasePart).Position)
 			if now.held and now.now >= now.cryAt then
 				now.cryAt = now.now + mind.random:NextNumber(4, 7)
 				if mind.z > 0 then -- quiet once it is aboard
 					Stimuli.add(now.noises, now.now, "Squawk", mind.x, mind.z, 100, mind)
 				end
-				voice(chicken, "Carried")
+				voice(prey, "Carried")
 			end
 		else
-			think(now, chicken)
+			think(now, prey)
 		end
 	end
 	if not now.caught then
-		Chicken.move(chicken.mind, chicken.world, STEP)
-		show(now, chicken)
-		events(chicken)
+		prey.brain.move(prey.mind, prey.world, STEP)
+		show(now, prey)
+		events(prey)
 	end
 
 	-- Between two thoughts they still have to know where everyone really is, or a charge would miss.
@@ -391,7 +406,7 @@ function CreatureService.Start()
 		while waiting >= STEP do
 			waiting -= STEP
 			local now = scene
-			if now and now.open and now.chicken.model.Parent then
+			if now and now.open and now.prey.model.Parent then
 				step(now)
 			end
 		end

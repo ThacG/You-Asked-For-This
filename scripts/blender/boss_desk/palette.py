@@ -21,6 +21,7 @@ SWATCHES = {
     "leather": ("2B2440", .4, 0), "leatherL": ("43376A", .4, 0), "wall": ("2A2342", .9, 0), "wallL": ("3A3160", .85, 0),
     "matt": ("262B45", .92, 0), "mattL": ("39406A", .85, 0), "glaze": ("1F4E79", .12, 0), "glazeL": ("3D86B8", .12, 0),
     "snow": ("F4F9FF", .6, 0), "brick": ("B5573E", .8, 0), "tan": ("C9A27A", .8, 0), "mint": ("65F5BE", .4, 0),
+    "fur": ("7B7499", .75, 0), "furD": ("373248", .8, 0),
 }
 NAMES = list(SWATCHES)
 MARGIN = .08

@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 
 local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
+local CreatureArt = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("CreatureArt"))
 local LootArt = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("LootArt"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -15,11 +16,14 @@ local State = require(Client:WaitForChild("State"))
 
 local SurpriseController = {}
 
-type Fall = { zone: BasePart, kind: string, at: Vector3, radius: number, from: number, lands: number, disc: BasePart, ring: UIStroke, thing: { { part: BasePart, at: CFrame } }, down: boolean }
+type Fall = { zone: BasePart, kind: string, at: Vector3, radius: number, from: number, lands: number, disc: BasePart, ring: UIStroke, glow: PointLight?, thing: { { part: BasePart, at: CFrame } }, down: boolean }
 local falls: { [Instance]: Fall } = {}
 local RED = Color3.fromHex("E03A30")
-local HIGH = { Rubble = 21, Parcel = 60, Foot = 46 } :: { [string]: number }
-local FALL = { Rubble = 0.45, Parcel = 1.6, Foot = 0.5 } :: { [string]: number } -- the last part of the wait, in which it can be seen coming down
+local HIGH = { Rubble = 21, Parcel = 60, Foot = 46, Club = 46 } :: { [string]: number }
+local FALL = { Rubble = 0.45, Parcel = 1.6, Foot = 0.5, Club = 0.32 } :: { [string]: number } -- the last part of the wait, in which it can be seen coming down
+
+local BIG = 4.5 -- the whole kaiju, see Fit
+local BLUE = Color3.fromHex("38B0FF")
 
 local function plain(name: string, size: Vector3, color: Color3): BasePart
 	local part = Instance.new("Part")
@@ -44,7 +48,7 @@ local function circle(at: Vector3, radius: number): (BasePart, UIStroke)
 end
 
 -- What comes down, built around the spot where it ends up.
-local function build(kind: string, radius: number): { { part: BasePart, at: CFrame } }
+local function build(kind: string, radius: number, spot: Vector3): { { part: BasePart, at: CFrame } }
 	local list = {}
 	if kind == "Parcel" then
 		table.insert(list, { part = LootArt.make("Parcel"), at = CFrame.new(0, LootArt.height("Parcel") / 2, 0) })
@@ -54,12 +58,21 @@ local function build(kind: string, radius: number): { { part: BasePart, at: CFra
 		local rock = if ready then ready:Clone() else plain("Rubble", Vector3.new(4, 2.4, 3), Color3.fromHex("7C8286"))
 		rock.Size *= radius / 4
 		table.insert(list, { part = rock, at = CFrame.new(0, rock.Size.Y * 0.4, 0) * CFrame.Angles(0, math.random() * 6, 0.2) })
-	else -- a stand-in until the first monster of that size is modelled
-		local skin = Color3.fromHex("3E5B4A")
-		table.insert(list, { part = plain("Foot", Vector3.new(radius * 1.5, 5, radius * 1.7), skin), at = CFrame.new(0, 2.5, 0) })
-		table.insert(list, { part = plain("Leg", Vector3.new(radius * 1.05, 60, radius * 1.05), skin:Lerp(Color3.new(), 0.15)), at = CFrame.new(0, 34, -radius * 0.2) })
-		for side = -1, 1 do
-			table.insert(list, { part = plain("Claw", Vector3.new(radius * 0.3, 2.4, radius * 0.5), Color3.fromHex("E8DFC8")), at = CFrame.new(side * radius * 0.5, 1.2, radius) })
+	else -- a leg, or the end of the tail hanging down, of something that is 54 studs tall
+		local club = kind == "Club"
+		local eye = workspace.CurrentCamera.CFrame.Position - spot -- the toes, or the crystals, point more or less at whoever is looking
+		local turn = CFrame.Angles(0, math.atan2(eye.X, eye.Z) + math.random() * 1.2 - 0.6 + (if club then math.pi else 0), 0)
+		local middle = if club then CFrame.Angles(-math.pi / 2, 0, 0) * CFrame.new(0, -2.2, 12.3) else CFrame.new(-2.4, 0, -0.1)
+		for _, joint in if club then { "TailTip" } else { "ShinL", "LegL" } do
+			for _, item in CreatureArt.pieces("Kaiju", joint) do
+				local at = middle * item.at
+				item.part.Size *= BIG
+				if #list == 0 then -- its own glow, so it is not a black shape in the dark
+					local light = Instance.new("PointLight")
+					light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = BLUE, 30, 1.6, false, item.part
+				end
+				table.insert(list, { part = item.part, at = turn * CFrame.new(at.Position * BIG) * at.Rotation })
+			end
 		end
 	end
 	return list
@@ -75,7 +88,14 @@ local function add(zone: Instance)
 	end
 	local disc, ring = circle(zone.Position, radius)
 	disc.Parent = workspace
-	falls[zone] = { zone = zone, kind = kind, at = zone.Position, radius = radius, from = workspace:GetServerTimeNow(), lands = lands, disc = disc, ring = ring, thing = build(kind, radius), down = false }
+	local glow: PointLight?
+	if kind == "Foot" or kind == "Club" then -- its crystals light up first, and that comes through every crack
+		local light = Instance.new("PointLight")
+		light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = BLUE, radius * 4, 0, false, disc
+		glow = light
+		Sfx.at(zone.Position + Vector3.yAxis * 30, "KaijuStep", 0.45, 260, 0.8)
+	end
+	falls[zone] = { zone = zone, kind = kind, at = zone.Position, radius = radius, from = workspace:GetServerTimeNow(), lands = lands, disc = disc, ring = ring, glow = glow, thing = build(kind, radius, zone.Position), down = false }
 end
 
 local function remove(zone: Instance)
@@ -92,12 +112,15 @@ end
 local function crash(fall: Fall)
 	fall.down = true
 	fall.disc:Destroy()
-	local foot = fall.kind == "Foot"
+	local foot = fall.kind == "Foot" or fall.kind == "Club"
 	Fx.Step(fall.at, 1, true)
 	if fall.kind ~= "Parcel" then
 		Fx.Chips(fall.at + Vector3.yAxis, Vector3.yAxis)
 	end
 	Sfx.at(fall.at, "SurpriseCrash", if foot then 1 else 0.8, if foot then 260 else 120, if foot then 0.6 else 0.9 + math.random() * 0.25)
+	if foot then
+		Sfx.at(fall.at, "KaijuStep", 1, 420)
+	end
 	MoodController.Thump(math.clamp(1.2 - (workspace.CurrentCamera.CFrame.Position - fall.at).Magnitude / (if foot then 150 else 60), 0, 1))
 	if fall.kind == "Parcel" then -- from here on it is loot like any other
 		for _, piece in fall.thing do
@@ -113,6 +136,9 @@ local function draw(now: number)
 			local done = math.clamp(1 - left / math.max(0.1, fall.lands - fall.from), 0, 1)
 			local fill = (fall.ring.Parent :: Instance):FindFirstChild("Fill") :: Frame
 			fill.Size = UDim2.fromScale(done, done)
+			if fall.glow then
+				fall.glow.Brightness = 5 * done * (0.75 + 0.25 * math.noise(now * 14, fall.at.X))
+			end
 		end
 		if left <= 0 and not fall.down then
 			crash(fall)
@@ -121,7 +147,7 @@ local function draw(now: number)
 		local high = HIGH[fall.kind] * math.clamp(left / FALL[fall.kind], 0, 1) ^ 0.8
 		if left < -1 then
 			local gone = math.clamp((-left - 1) / 1.4, 0, 1)
-			high = if fall.kind == "Foot" then HIGH.Foot * gone ^ 2 else -4 * gone
+			high = if fall.kind == "Foot" or fall.kind == "Club" then HIGH.Foot * gone ^ 2 else -4 * gone
 		end
 		for _, piece in fall.thing do
 			if left < FALL[fall.kind] and not (fall.down and fall.kind == "Parcel") then

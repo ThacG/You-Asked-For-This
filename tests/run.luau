@@ -171,7 +171,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 	test("an unknown word is printed and replaced by something real", function()
 		local run = writing("ann")
 		Run.write(run, "ann", { Target = said("spoon"), Twist = said("spoon") }, 1); Run.tick(run, 1)
-		eq(run.sheet.lines[1].word, "SPOON"); eq(run.sheet.lines[1].swap, true); eq(run.sheet.lines[1].id, "Chicken"); eq(run.sheet.spec.target, "Chicken")
+		eq(run.sheet.lines[1].word, "SPOON"); eq(run.sheet.lines[1].swap, true); assert(table.find(Contract.targets, run.sheet.lines[1].id), "not real"); eq(run.sheet.spec.target, run.sheet.lines[1].id)
 		eq(run.sheet.lines[4].swap, true); assert(table.find(Contract.twists, run.sheet.twists[1]), "no real problem")
 	end)
 	test("one word means one word", function()
@@ -188,10 +188,10 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 		for word, want in { gravity = "LowGravity", GRAVITY = "LowGravity", gravty = "LowGravity", graivty = "LowGravity", gravitational = "LowGravity", moon = "LowGravity", bananas = "Slippery", slippy = "Slippery", slipperiness = "Slippery", dark = "Blackout", lamps = "Blackout", deadlines = "Overtime", noisy = "Echoes", angry = "Rage", clones = "Double", spoon = false, a = false } :: { [string]: any } do
 			eq(Blanks.match("Twist", word) or false, want)
 		end
-		eq(Blanks.match("Target", "chiken"), "Chicken"); eq(Blanks.match("Monster", "TRex"), "Dinosaur"); eq(Blanks.match("Target", "gravity"), nil)
+		eq(Blanks.match("Target", "chiken"), "Chicken"); eq(Blanks.match("Monster", "TRex"), "Dinosaur"); eq(Blanks.match("Target", "gravity"), nil); eq(Blanks.match("Target", "kitties"), "Cat"); eq(Blanks.match("Monster", "titans"), "Kaiju")
 	end)
 	test("every word means one real thing, and is one word", function()
-		local real = { Target = Contract.catalog.target, Place = Contract.places, Monster = { "Dinosaur" }, Twist = Contract.twists }
+		local real = { Target = Contract.targets, Place = Contract.places, Monster = { "Dinosaur", "Kaiju" }, Twist = Contract.twists }
 		for blank, things in Blanks.Things do
 			local seen = {}
 			for _, thing in things do
@@ -626,7 +626,8 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 	end)
 	test("everything the crew can write has a row, and every problem has a place", function()
 		for _, id in Contract.places do assert(Fit.Rows.Places[id], id) end
-		for _, id in Contract.catalog.target do assert(Fit.Rows.Targets[id], id) end
+		for _, id in Contract.targets do assert(Fit.Rows.Targets[id], id) end
+		for place in Fit.Rows.Places do eq(Fit.monster(place, "Kaiju").form, "Outside"); eq(Fit.target(place, "Cat").form, "Whole") end
 		for _, thing in Blanks.Things.Monster do assert(Fit.Rows.Monsters[thing.id], thing.id) end
 		for _, id in Contract.twists do
 			assert(Fit.Rows.Problems[id], id)
@@ -640,7 +641,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 				local sheet = desk.compose(seed, 5, 2, { Twist = { word = "x", id = first } })
 				eq(sheet.twists[1], first); eq(#sheet.twists, 3)
 				eq(table.find(sheet.twists, "Rage") ~= nil and table.find(sheet.twists, "Double") ~= nil, false)
-				eq(sheet.monster.id, "Dinosaur"); eq(sheet.monster.form, if sheet.spec.location == "Backrooms" then "Smaller" else "Whole"); eq(sheet.size <= 1, true)
+				eq(sheet.monster.form, if sheet.monster.id == "Kaiju" then "Outside" elseif sheet.spec.location == "Backrooms" then "Smaller" else "Whole"); eq(sheet.size <= 1, true)
 			end
 		end
 	end)

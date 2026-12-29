@@ -23,9 +23,11 @@ Fit.Rows = {
 	},
 	Monsters = {
 		Dinosaur = { high = 12, wide = 6, least = 0.6, needs = "Ground" },
+		Kaiju = { high = 54, wide = 30, least = 0.8, needs = "Ground", outside = "Roof" }, -- a small one would only be a lizard
 	},
 	Targets = {
 		Chicken = { high = 4.4, wide = 3, least = 0.6, needs = "Ground" },
+		Cat = { high = 4.4, wide = 3.3, least = 0.6, needs = "Ground" },
 		Duck = { high = 4.4, wide = 3, least = 0.6, needs = "Ground" },
 	},
 	Problems = {

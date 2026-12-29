@@ -26,26 +26,11 @@ local art: Folder
 local random = Random.new()
 
 local function dress(kind: string, scale: number): ({ Piece }, any)
-	local look = CreatureArt[kind]
-	local folder = ReplicatedStorage:FindFirstChild("CreaturePieces")
+	local look = CreatureArt.Kinds[kind]
 	local pieces: { Piece } = {}
 	for _, joint in look.order do
-		local parts = {}
-		for _, ready in if folder then folder:GetChildren() else {} do -- a joint can have glowing parts too
-			if ready.Name == kind .. joint then
-				table.insert(parts, { part = ready:Clone() :: BasePart, at = CFrame.new(ready:GetAttribute("Centre")) })
-			end
-		end
-		if #parts == 0 then -- a stand-in when the modelled pieces are not in the place
-			for _, shape in look.plain[joint] do
-				local part = Instance.new("Part")
-				part.Size, part.Color, part.Material = shape.size, Color3.fromHex(shape.color), Enum.Material.SmoothPlastic
-				table.insert(parts, { part = part :: BasePart, at = CFrame.new(shape.at) })
-			end
-		end
-		for _, item in parts do
+		for _, item in CreatureArt.pieces(kind, joint) do
 			local part = item.part
-			part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
 			part.Size *= scale
 			part.Name, part.Parent = joint, art
 			table.insert(pieces, { part = part, joint = joint, offset = item.at })
@@ -164,7 +149,7 @@ local function add(model: Model)
 	model:GetAttributeChangedSignal("Say"):Connect(function()
 		local said = (model:GetAttribute("Say") :: string):match("^%a+") :: string
 		speak(animal, said)
-		if said == "Startle" or said == "Caught" then
+		if kind == "Chicken" and (said == "Startle" or said == "Caught") then
 			Fx.Feathers(body.Position + Vector3.yAxis, if said == "Caught" then 26 else 14)
 			for _ = 1, 6 do
 				feather(body.Position + Vector3.new(math.random(-10, 10) / 10, 1.5, math.random(-10, 10) / 10), body.Position.Y - 1.5)
@@ -251,6 +236,65 @@ function turns.Chicken(animal: Animal, pose: Pose): { [string]: CFrame }
 		WingR = CFrame.Angles(0, 0, -beat),
 		LegL = CFrame.new(0, flight + math.max(0, math.cos(animal.phase)) * 0.35 * pose.stride, 0) * CFrame.Angles(-swing, 0, 0),
 		LegR = CFrame.new(0, flight + math.max(0, -math.cos(animal.phase)) * 0.35 * pose.stride, 0) * CFrame.Angles(swing, 0, 0),
+	}
+end
+
+function poses.Cat(animal: Animal, speed: number): Pose
+	local mode, t, s, sin = animal.mode, animal.clock, animal.clock - animal.since, math.sin
+	local step = animal.phase
+	local pose: Pose = { lift = sin(t * 2) * 0.015, lean = 0, roll = 0, turn = 0, head = 0, look = 0, tilt = 0, lids = if t % 4.2 < 0.16 then 0.5 else 0, tail = 0, sway = sin(t * 1.4) * 0.22, curl = sin(t * 1.4 - 1) * 0.3, walk = 0, bound = 0, tuck = 0, paw = 0, limp = 0, arch = 0 }
+	if speed > 1 then
+		pose.walk = math.clamp(0.3 + speed / 26, 0, 0.62)
+		pose.lift, pose.roll, pose.head = math.abs(sin(step)) * 0.07, sin(step) * 0.05, sin(step * 2) * 0.04
+	end
+	if mode == "Startle" then -- the classic: straight up, back arched, tail like a brush
+		pose.lift, pose.arch, pose.lids, pose.tail, pose.head = math.max(0, sin(math.min(s / 0.32, 1) * math.pi)) * 1.6 + 0.1, 1, -0.7, 0.5, -0.2
+	elseif mode == "Run" then -- both pairs of legs reach out and gather again
+		pose.walk, pose.bound, pose.lids, pose.head, pose.tail, pose.sway = 0, 1, -0.7, -0.1, -0.95, 0
+		pose.lift, pose.lean = 0.1 + math.max(0, sin(step)) * 0.5, math.cos(step) * 0.16
+	elseif mode == "Loaf" then -- a loaf of bread with a face
+		pose.lift, pose.tuck, pose.lids, pose.head, pose.tilt = -0.72 + sin(t * 1.5) * 0.03, 1, 0.42, 0.1 + sin(t * 1.5) * 0.02, 0.06
+		pose.tail, pose.sway, pose.curl = -1.25, 0.6, if sin(t * 0.8) > 0.7 then sin(t * 7) * 0.25 else 0.7
+	elseif mode == "Visit" and speed < 1 then -- it leans against your legs
+		pose.turn, pose.roll, pose.lids, pose.tilt, pose.tail = sin(t * 1.6) * 0.5, sin(t * 1.6) * 0.12, 0.4, sin(t * 1.6) * 0.25, 0.15
+	elseif mode == "Knock" and speed < 1 then
+		local push = math.clamp((s - 0.25) % 1.4 / 0.5, 0, 1)
+		pose.paw, pose.look, pose.lids, pose.head, pose.sway = sin(push * math.pi) * 1.15, sin(t * 2) * 0.12, 0.12, 0.12, sin(t * 6) * 0.35
+	elseif mode == "Eat" then
+		pose.lean, pose.head, pose.lids = 0.16, 0.42 + sin(t * 8) * 0.07, 0.35
+	elseif mode == "Hide" then
+		pose.lift, pose.tuck, pose.head, pose.tail, pose.roll, pose.lids = -0.6, 0.85, 0.15, -1.1, sin(t * 38) * 0.01, -0.5
+	elseif mode == "Tired" then
+		pose.lift, pose.tuck, pose.head, pose.tail, pose.lids = -0.66 + sin(t * 9) * 0.06, 0.8, 0.3 + sin(t * 9) * 0.05, -1.15, 0.45
+	elseif mode == "Carried" then -- every cat owner knows this one
+		pose.limp, pose.head, pose.lids, pose.tail, pose.roll = 1, 0.3 + sin(t * 1.7) * 0.05, 0.25, -1.7, sin(t * 2.3) * 0.05
+		pose.sway, pose.curl = sin(t * 2.3) * 0.2, sin(t * 2.3 - 0.8) * 0.3
+	elseif mode == "Watch" then
+		pose.tilt, pose.sway = if sin(t * 0.9) > 0 then 0.18 else -0.12, sin(t * 5) * 0.3
+	end
+	return pose
+end
+
+function turns.Cat(animal: Animal, pose: Pose): { [string]: CFrame }
+	local step, sin = animal.phase, math.sin
+	local reach, gather = sin(step) * pose.bound, sin(step - 0.6) * pose.bound
+	-- Turns a leg forward. Tucked in they fold under the body, limp they hang and swing.
+	local function leg(side: number, front: boolean, beat: number): CFrame
+		local swing = -sin(step + beat) * pose.walk - (if front then reach else -gather) * 0.95
+		local limp = pose.limp * (0.12 + sin(animal.clock * 2.3 + beat) * 0.12)
+		local lift = math.max(0, math.cos(step + beat)) * 0.32 * pose.walk
+		return CFrame.new(0, lift + pose.tuck * 0.5 - pose.limp * 0.35 - pose.arch * 0.1, 0) * CFrame.Angles(swing + limp + pose.tuck * (if front then -1.1 else 0.5) * 0.6 + (if front then -0.18 else 0.18) * pose.arch, 0, side * pose.tuck * -0.12)
+	end
+	return {
+		Body = CFrame.new(0, pose.lift, 0) * CFrame.Angles(pose.lean, pose.turn, pose.roll),
+		Head = CFrame.Angles(pose.head - pose.lean * 0.6, pose.look, pose.tilt),
+		Lids = CFrame.Angles(pose.lids, 0, 0),
+		Tail = CFrame.Angles(pose.tail, 0, pose.sway),
+		TailTip = CFrame.Angles(pose.tail * 0.35, 0, pose.curl),
+		PawFL = leg(1, true, 0),
+		PawFR = leg(-1, true, math.pi) * CFrame.Angles(-pose.paw, 0, 0),
+		PawBL = leg(1, false, math.pi),
+		PawBR = leg(-1, false, 0),
 	}
 end
 
@@ -391,13 +435,7 @@ local function draw(animal: Animal, dt: number)
 	end
 
 	local feet = animal.at * CFrame.new(0, -animal.body.Size.Y / 2, 0) * CFrame.Angles(0, math.pi, 0)
-	local bend = turns[animal.kind](animal, pose)
-	local placed: { [string]: CFrame } = {}
-	for _, joint in animal.art.order do
-		local info = animal.art.joints[joint]
-		local under = if info.parent then placed[info.parent] else CFrame.identity
-		placed[joint] = under * CFrame.new(info.at) * bend[joint] * CFrame.new(-info.at)
-	end
+	local placed = CreatureArt.solve(animal.kind, turns[animal.kind](animal, pose))
 	local scale = animal.scale -- it is posed at its full size and shrinks afterwards
 	local function world(at: CFrame): CFrame
 		return feet * (at.Rotation + at.Position * scale)
@@ -426,6 +464,11 @@ local function draw(animal: Animal, dt: number)
 			end
 			local far = (workspace.CurrentCamera.CFrame.Position - animal.at.Position).Magnitude
 			MoodController.Thump(math.clamp(1 - far / 60, 0, 1) * (if sneaks then 0.15 elseif mode == "Charge" then 1 else 0.6) * animal.scale)
+		end
+	elseif animal.kind == "Cat" then
+		if mode == "Run" and (animal.at.Position - animal.feather).Magnitude > 7 then -- dust where the chicken has feathers
+			animal.feather = animal.at.Position
+			Fx.Step(feet.Position, 0.12)
 		end
 	elseif mode == "Run" and (animal.at.Position - animal.feather).Magnitude > 8 then
 		animal.feather = animal.at.Position

@@ -7,11 +7,12 @@ local Stimuli = require(script.Parent.Stimuli)
 local Brain = {}
 
 export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, lookX: number?, lookZ: number? } -- speed is measured, not claimed. unlit: no torch, in the dark
-export type Known = { id: any, x: number, z: number, at: number, seen: boolean, gait: string } -- the last thing noticed about someone
+export type Known = { id: any, x: number, z: number, at: number, seen: boolean, gait: string, look: number? } -- the last thing noticed about someone. look: 1 when they look straight at it, -1 with their back to it
 export type World = {
 	floor: Grid.Floor, now: number, people: { Person }, noises: Stimuli.List, crew: number,
 	food: { Grid.Point }, hides: { Grid.Point }, spots: { Grid.Point },
 	lures: { { id: any, x: number, z: number } }, -- food that players put down
+	toys: { { index: number, x: number, z: number } }?, -- small things that a paw can push over
 	rooms: { Grid.Point }, depth: number?, alarm: boolean?, -- alarm: the target is gone from its place
 	rage: boolean?, taken: { [any]: boolean }?, -- taken: people another hunter is already after
 	rough: Grid.Floor?, hard: Grid.Floor?, -- the floor without small things, and with nothing but walls
@@ -85,7 +86,7 @@ function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise 
 		end
 		local inView = hot or far < 0.1 or (dx * lookX + dz * lookZ) / far >= senses.view
 		if (inView and Grid.sees(world.floor, mind, person, ducked)) or far <= senses.close then
-			mind.known[person.id] = { id = person.id, x = person.x, z = person.z, at = world.now, seen = true, gait = Brain.gait(person) }
+			mind.known[person.id] = { id = person.id, x = person.x, z = person.z, at = world.now, seen = true, gait = Brain.gait(person), look = if person.lookX and person.lookZ then -(dx * person.lookX + dz * person.lookZ) / math.max(far, 0.1) else nil }
 		end
 	end
 	return others

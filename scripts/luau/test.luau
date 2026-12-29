@@ -136,14 +136,18 @@ local SUITES: { [string]: () -> string } = {
 	["maze-dinosaur"] = function()
 		return load("tests/dinosaur.luau")(load(maze), creatures, nil, nil, "solo, careful")
 	end,
-	["maze-chicken"] = function()
-		return load("tests/chicken.luau")(load(maze), creatures)
-	end,
-	chicken = function()
-		return load("tests/chicken.luau")(load(layout), creatures)
-	end,
 }
 
+for _, part in { "rules", "solo, rushing", "solo, sneaking", "two, rushing", "four, rushing" } do
+	local tail = string.gsub(part, ", ", "-")
+	for _, name in { "Chicken", "Cat" } do
+		for where, map in { [""] = layout, ["maze-"] = maze } do
+			SUITES[`{where}{string.lower(name)}-{tail}`] = function()
+				return load("tests/prey.luau")(load(map), creatures, nil, name, part, load(`{SERVER}/Smash.luau`).Class)
+			end
+		end
+	end
+end
 for _, part in { "solo, careful", "two, careful", "four, careful", "brave", "rage", "solo, double", "two, double", "four, double" } do -- the longest suite, in parts
 	SUITES[`dinosaur-{string.gsub(part, ", ", "-")}`] = function()
 		return load("tests/dinosaur.luau")(load(layout), creatures, nil, nil, part, load(`{SERVER}/Smash.luau`))
