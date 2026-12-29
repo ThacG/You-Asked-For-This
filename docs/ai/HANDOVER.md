@@ -15,31 +15,34 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 30 December 2026 · Claude Code
 
-Thac's second playtest passed: the shop, the dinosaur and the darkness are good. Thac then asked for a commit of everything, a dice button, one word per blank, my choice of what gets harder with depth, and step 1. **Step 1, writing the contract, is built and tested. Depths 4 and 5 are only designed.**
+Thac asked for universal problems, surprises, a skip that still shows every word, a way to track unknown words, and rules for things that do not fit. **All of it is built. The website and bot parts are not live yet.**
 
 | Work | State |
 | --- | --- |
-| Form, dice, reading out, five problems, harder depths 2 and 3 | Runtime tested with one and two players. [Results](../plans/SUPERMARKET_SLICE.md) |
-| Rule tests on the final code | 75 run, 60 shops, 38 chicken and 45 dinosaur checks pass |
-| Two simulated players on the final code | 67 writing and rescue checks, left behind three times, and 51 old-shop checks pass |
+| Echoes, Rage and Double, five surprises, fit rules, skip | Runtime tested. [Results](../plans/SUPERMARKET_SLICE.md) |
+| Regression, final code | 86 run, 46 dinosaur, 38 chicken checks, 60 shops, both shops alone, 67 and 51 checks with two players |
+| Unknown words | Branch `game-words` in ThacG/AI-Game-Studio and ThacG/DoubleG-Website, 148 and 34 tests pass. Their FUTURE.md files have the operator steps. |
 
-**Next step:** Thac plays it. Then step 2 of the plan, surprises during a contract.
+**Next step:** Thac plays it. Then step 3 of the plan: more monsters, places and things to catch. A kaiju first would show the outside rule and replace the stand-in foot.
 
-**Before any two-player test, check that about 8 GB of memory is free.** The test opens three more Studio windows and used about 5 GB. Running out likely caused the hang on 29 December. Run one check at a time.
+**To switch the word count on:** merge game-words in the bots, then the website. Set `GAME_WORDS_KEY` in Netlify, save the same value as the secret `WordsKey` for doubleg.cc in Creator Hub, and allow HTTP requests in the experience. Without the key the words wait in a data store. Studio sends nothing.
+
+**Before any two-player test, check that about 8 GB of memory is free.** Run one check at a time. The lowest today was 6.4 GB free.
 
 **Needed from Thac or Mint**
 
-- A playtest of the contract writing
-- Approval to upload: about 325 mesh pieces, their pictures and 22 sounds
+- A playtest of the contract writing and the surprises
+- A yes to merge `game-words` into main in the bots and the website, which puts it live
+- Approval to upload: about 326 mesh pieces, their pictures and 27 sounds
 - A HUD choice and approval of [UI style](../art/UI_STYLE.md). The run uses plain placeholder panels until then.
 - A verdict on the lobby
 - Permission to create a private run place, for real teleports, saves and the text filter
 - The game server size set to 4 in Creator Hub
 - A quick check with a real controller and a real phone, including typing in the form
 
-**Git:** the lobby and the run up to the second playtest are committed in 50fa78c, a556500, 342455e and 859a2da. The contract writing is the commit after those. Thac allows committing and pushing at any time.
+**Git:** the lobby and the run up to the second playtest are committed in 50fa78c, a556500, 342455e and 859a2da. The contract writing is f4821d6, the surprises 6dece71, and the word count the commit after those. Thac allows committing and pushing at any time.
 
-**Capsule run code:** a run goes Boarding, Write, Reveal, Travel, Contract, Vote, and back to Write. The words and their matching are in src/run/shared/Blanks.luau, turning them into a contract in src/run/server/Desk.luau, the text filter in RunDirector, and the form in WriteController on the client. SlipController does the slippery floors. The shop rules are in src/run/server/Shop/Layout.luau, the solid parts in src/run/server/Maps/BigShop.luau, and the models placed over them in ShopDress.luau beside it. Creature brains are in src/run/server/Creatures without any Roblox parts, CreatureService puts them in the map, CarryService handles rescues. StorageService owns the slots. On the client, CreatureController draws the animals, SceneryController the space view and cabin light, MoodController the shop's lamps, blackouts and torches, MirrorController the reflections in the wet floor (off on touch devices), and Fx.luau every Flare effect. The Workspace attribute BigShop turns the new shop on, in Studio only. Run rules and services are in src/run, shared saves, teleports and the loading screen in src/common, the film in src/run/first (Cinematic.luau for the shots, Sets.luau for the scenery), launch and rejoin in src/lobby. RunPlace and LobbyPlace are 0, which keeps every teleport a labelled stand-in. The lab holds a test-only script called RunDrive that is not in the repository.
+**Capsule run code:** a run goes Boarding, Write, Reveal, Travel, Contract, Vote, and back to Write. The words and their matching are in src/run/shared/Blanks.luau, turning them into a contract in src/run/server/Desk.luau, the text filter in RunDirector, and the form in WriteController on the client. SlipController does the slippery floors. What fits where is in src/run/shared/Fit.luau, when surprises come in src/run/server/Surprises.luau, what they do in SurpriseService, and how they look in SurpriseController. WordService sends the unknown words, packed by Words.luau. DevSurprise and DevGiant on Workspace force them for testing. The shop rules are in src/run/server/Shop/Layout.luau, the solid parts in src/run/server/Maps/BigShop.luau, and the models placed over them in ShopDress.luau beside it. Creature brains are in src/run/server/Creatures without any Roblox parts, CreatureService puts them in the map, CarryService handles rescues. StorageService owns the slots. On the client, CreatureController draws the animals, SceneryController the space view and cabin light, MoodController the shop's lamps, blackouts and torches, MirrorController the reflections in the wet floor (off on touch devices), and Fx.luau every Flare effect. The Workspace attribute BigShop turns the new shop on, in Studio only. Run rules and services are in src/run, shared saves, teleports and the loading screen in src/common, the film in src/run/first (Cinematic.luau for the shots, Sets.luau for the scenery), launch and rejoin in src/lobby. RunPlace and LobbyPlace are 0, which keeps every teleport a labelled stand-in. The lab holds a test-only script called RunDrive that is not in the repository.
 
 **Lab places, outside Git**
 
@@ -63,7 +66,7 @@ Thac's second playtest passed: the shop, the dinosaur and the darkness are good.
 
 Bake the effects, skies and shop surfaces with `flare bake` on vfx/CapsuleRun, vfx/SpaceSky and vfx/ShopSurfaces. The capsule stage script copies them too. The first dinosaur and chicken are in assets/.local/Creatures/first. LightingStyle is Realistic, a place setting that must be set in Edit. Sounds are in assets/.local/Creatures/audio.
 
-**Traps:** a night ClockTime turns the space sky black, so it stays at 14. Studio does not load local pictures into MaterialVariants, so surfaces are plain Textures. Anything behind Glass material hides pictures and particles, so the window pane is plain plastic. Call Body.unseat before moving a player by script, because a seated player drags the seat along. Lights without shadows shine through walls, so aim them away from rooms. Phones on the lowest graphics level clip bright walls to white. The Studio test tool sends controller buttons as keyboard keys, so it cannot test them.
+**Traps:** Studio's capture tool leaves out labels that are always on top, so look at the window itself. Studio scripts may not call this computer, so the word count cannot be tested end to end there. a night ClockTime turns the space sky black, so it stays at 14. Studio does not load local pictures into MaterialVariants, so surfaces are plain Textures. Anything behind Glass material hides pictures and particles, so the window pane is plain plastic. Call Body.unseat before moving a player by script, because a seated player drags the seat along. Lights without shadows shine through walls, so aim them away from rooms. Phones on the lowest graphics level clip bright walls to white. The Studio test tool sends controller buttons as keyboard keys, so it cannot test them.
 
 **Boss's Desk lobby:** finished and waiting for review. The [brief](../maps/BossDeskLobby/BRIEF.md) has the numbers and the [map README](../../maps/BossDeskLobby/README.md) rebuilds it. The widest view draws about 665,000 triangles, so measure on a phone before any upload. The default Rojo project does not map src/lobby or src/run, so the cloud place is unaffected.
 

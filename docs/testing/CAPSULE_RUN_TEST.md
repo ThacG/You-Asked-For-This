@@ -10,7 +10,7 @@
 2. You start in your seat. Jump to stand up. A loading screen and a short film play first, and the door opens about 11 seconds after you arrive.
 3. Pick up loot with E. Press E at your locker or a cargo shelf to put it away, or to open the shelf when your hands are empty. G drops what you carry.
 4. Catch the bird at the far end, get back inside and press LEAVE.
-5. Vote RETURN or GO DEEPER, with the buttons on screen or on the control under the window. Depth 3 is the last one for now.
+5. Vote RETURN or GO DEEPER, with the buttons on screen or on the control under the window. Depth 3 is the last one for now. Surprises arrive on the way, and a line under the clock says what to do.
 
 To play with several people, use Studio's Server & Clients test and set the DevCrew attribute on Workspace to the number of players first. DevSeed set to any number repeats the same contracts.
 

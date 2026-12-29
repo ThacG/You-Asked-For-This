@@ -6,8 +6,11 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 | --- | --- | --- |
 | 2026-12-30 | Agents may commit and push whenever they want. Merging to main, force pushing, publishing and uploading assets still need a yes. | Direction from Thac. Replaces the two older entries about committing and pushing below. |
 | 2026-12-30 | Problems and surprises are universal: they work on any map, with any monster and any target | Direction from Thac, because many more of each are coming |
+| 2026-12-30 | What does not fit a place is shrunk, then kept outside at full size, then swapped, in that order. The rows are in Fit.luau. | Thac asked how a kaiju would fit into a supermarket. The word a player wrote should survive whenever it can. |
+| 2026-12-30 | Skipping shows the whole contract for three seconds and then closes | Requested by Thac |
+| 2026-12-30 | Unknown words are counted on Yuki's database through doubleg.cc, without names or IDs. Only words a founder marks are public. | Thac wants them with the Discord bots or the website. The game gets its own key, so a leak cannot open the bridge. |
 | 2026-12-30 | Players write the contract: one word per blank, with a dice for a random fitting word. Replaces the three ready-made offers. | Thac's idea of the game. Whole sentences are cut to one word. |
-| 2026-12-30 | Known words are printed in our own spelling. Unknown words go through Roblox's text filter on the server, are shown once and never saved. | Roblox requires filtering for text that other players see |
+| 2026-12-30 | Known words are printed in our own spelling. Unknown words go through Roblox's text filter on the server, are shown once and never saved with a player. | Roblox requires filtering for text that other players see |
 | 2026-12-30 | A word the game does not know is printed, crossed out and replaced | Any word can be typed without making a contract that does not exist |
 | 2026-12-30 | What gets harder: a fiercer dinosaur, fewer lamps and less time at depth 2, a problem added by head office at depth 3. Depths 4 and 5 are designed only. | Chosen by Claude Code, because Thac asked it to decide |
 | 2026-12-30 | Phases 1 to 3 of the supermarket are good enough to build on | Thac's second playtest |

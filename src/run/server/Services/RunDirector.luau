@@ -26,6 +26,7 @@ local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local TravelService = require(script.Parent.TravelService)
 local Vault = require(ServerScriptService.Common.Vault)
+local WordService = require(script.Parent.WordService)
 
 local RunDirector = {}
 
@@ -487,7 +488,9 @@ local function write(player: Player, raw: any)
 		for _, word in words do
 			word.by = player.DisplayName
 		end
-		Run.write(current, id, words, clock())
+		if Run.write(current, id, words, clock()) then
+			WordService.Count(words)
+		end
 	end
 end
 

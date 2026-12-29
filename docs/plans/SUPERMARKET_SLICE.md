@@ -1,6 +1,76 @@
 # Procedural supermarket plan
 
-**Status: phases 1 to 3 passed Thac's playtest on 30 December 2026. Writing the contract, with five problems to pick from, is built and tested in Studio with one and two players. It waits for Thac to play it.** Written from Thac's playtest and the gameplay vision that Codex wrote for Thac.
+**Status: phases 1 to 3 passed Thac's playtest on 30 December 2026. Writing the contract and the surprises are built and tested in Studio with one and two players. They wait for Thac to play them.** Written from Thac's playtest and the gameplay vision that Codex wrote for Thac.
+
+## Fifth round, surprises that work on any map
+
+**To play it:** open `assets/.local/CapsuleRun/CapsuleRun_Work.rbxlx` and press Play. Surprises come by themselves, one or two at depth 1 and 2, two or three below.
+
+![The ground shakes and red circles show where rocks land](../../assets/previews/Surprise_Quake.jpg)
+
+![A parcel that beeps](../../assets/previews/Surprise_Parcel.jpg)
+
+| Surprise | What happens | What the crew can do |
+| --- | --- | --- |
+| Power cut | All lamps go out for 45 seconds | Find the generator and hold the button for two seconds |
+| Earthquake | Rocks fall three times where people stand. Each hit costs 25 health. | Step out of the red circles |
+| Jammed door | The capsule shuts for 25 seconds. From depth 2 only, and never during a hunt. | Hold the door for three seconds |
+| Special delivery | A heavy parcel worth $110 at depth 1 lands and beeps every four seconds. Everything hears it. | Carry it home or leave it |
+| Bonus | Head office wants extra loot | Bring that much and the job pays 30% more |
+
+Every surprise is announced, only one runs at a time, there are 45 quiet seconds after each, and none comes in the last minute. They use only what every map has: free floor, the clock and the capsule.
+
+### Problems for any map
+
+Loud chicken is gone, because it needed a chicken. Low gravity, slippery floors, blackout and overtime stay. New are:
+
+| Problem | Words that give it, for example | What changes |
+| --- | --- | --- |
+| Echoes | echo, noise, opera | Every sound carries 1.7 times as far |
+| Rage | rage, tantrum, hangry | Everything that hunts is faster and angrier |
+| Double trouble | twins, clones, twice | Two hunters, each a bit smaller. They never go for the same person while there is a choice. |
+
+### When something does not fit
+
+Each place says how high and wide it is and what it has, such as water. Each monster and target says how big it is, how small it may get and what it needs. The rows are in `src/run/shared/Fit.luau`. In this order:
+
+1. **It fits.** It comes at full size.
+2. **A little too big.** It shrinks until it fits the doors and the ceiling, but never below the size at which it still looks right.
+3. **Far too big**, such as a kaiju in the supermarket. It stays outside at full size and stomps through the roof. A shadow warns for two seconds, a hit costs 45 health.
+4. **It cannot be there at all**, such as a shark without water. Head office crosses it out, sends something else and says so.
+
+Two problems that spoil each other never come together. A test tries every monster, target and problem in every place, with invented ones too, so a new row that fits nowhere is noticed.
+
+![A monster that is too big stomps through the roof](../../assets/previews/Fit_Stomp.jpg)
+
+The foot is a plain stand-in until the first giant is modelled. A kaiju is the best next monster, because it proves the third rule.
+
+### Skipping
+
+When more than half the crew skips, the whole contract appears at once for three seconds and then closes.
+
+### Words the game does not know
+
+The game counts them and sends the totals to the studio. Only words that passed Roblox's text filter count, once per player and contract, without names or IDs. Founders see them with `/words` in Discord or on the Words tab in Mission Control, most written first, with the last seven days. **Plan** makes a normal ticket. The public Lab page shows only what a founder marked as planned or built. If the website does not answer, the words wait and go out later, also from the next server.
+
+The website and bot parts are on the branch `game-words` in both repositories and are not live yet.
+
+### Results, 30 December 2026
+
+| Check | Result |
+| --- | --- |
+| Rule tests | 86 run, 46 dinosaur and 38 chicken checks pass. 60 shops, none broken. |
+| Simulated contracts, 20 of each | One careful player gets home in 14 without a problem, 11 with rage and 15 with two hunters. Four players with two hunters get home in 19. |
+| Each surprise in Play | Announced, started, answered and ended as planned, with real button presses for generator, door and parcel. The bonus paid 52 instead of 40. |
+| Fit in Play | A dinosaur 1.4 times as big shrank to fit. One 6 times as big stayed outside and stomped. |
+| One player, both shops | All storage, slot, winning, depth and losing checks pass |
+| Two simulated players | 67 writing and rescue checks, 51 old-shop checks and three left-behind rounds pass |
+| Speed on the workstation | 60 fps with two dinosaurs |
+| Words | The game's own batch went through the website and bot code on this computer: 4 counted, 0 when sent again, a wrong key refused. 148 bot tests and 34 website tests pass. |
+
+**Not proven:** the last step from a Roblox server to the website, because Studio may not call this computer. Phone sizes were not looked at again, since the new texts use the same panels. The five new sounds need Thac's ear.
+
+**Test switches on Workspace:** DevSurprise is Off or a list such as `Jam Quake`. DevGiant is a size as a multiple of the real dinosaur, such as 6 or 1.4.
 
 ## Fourth round, players write the contract
 
@@ -23,7 +93,7 @@
 | Slippery floors | ice, soap, wax | You need about three seconds to stop. The animals slide too. |
 | Blackout | dark, night, midnight | Only the way out stays lit. Your torch helps you see and gives you away. T, D-pad up or the TORCH button turns it off. |
 | Overtime | late, hurry | 15% less time, 25% more pay |
-| Loud chicken | noise, scream | It calls out every 7 to 11 seconds and the dinosaur hears it |
+| Loud chicken | noise, scream | Replaced by Echoes in the fifth round |
 
 Only one thing to catch, one place and one monster exist so far, so those three blanks change the words and not yet the game. More of them come in step 3 below.
 
@@ -59,8 +129,8 @@ Fixed on the way: two floodlights outside the capsule shone through its hull, SP
 ### Next steps
 
 1. Done: writing the contract, with the five problems.
-2. Surprises during a contract: a power cut the crew can repair, shutters, falling shelves, and head office changing the job for more pay.
-3. More things to catch, more monsters and more places, so every blank changes the game.
+2. Done: surprises during a contract, on any map.
+3. **Next:** more things to catch, more monsters and more places, so every blank changes the game.
 
 ## Third round, after the concept pick
 

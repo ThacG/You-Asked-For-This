@@ -15,6 +15,7 @@ local RunConfig = {
 	WriteTime = 20, -- to fill in the blanks
 	WriteGrace = 1.5, -- words sent at the last moment may arrive this late
 	WriteAgain = 60, -- Roblox allows one unknown text per player in this time
+	Words = { Url = "https://doubleg.cc/.netlify/functions/words", Secret = "WordsKey", Every = 45 }, -- where words the game does not know are counted
 	RevealStep = 1.1, -- for every line of the finished contract
 	RevealRest = 2.2, -- to read all of it
 	RevealSkip = 3, -- the same after a skip, when every line appears at once

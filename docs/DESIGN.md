@@ -16,7 +16,7 @@ The mixed-radix catalogue in src/shared/Contract.lua chooses objective, target, 
 
 ## Next iteration
 
-The crew already writes its own contract in the capsule run, one word per blank. Next come surprises during a contract, then more things to catch, monsters and places. Never run player text as instructions or scripts. Check reachability, party size, required tools, reset behaviour and time budget before adding a word that changes the game.
+The crew already writes its own contract in the capsule run, one word per blank. Surprises arrive during a contract, and whatever is too big for a place shrinks, waits outside or is swapped. Next come more things to catch, monsters and places. Never run player text as instructions or scripts. Check reachability, party size, required tools, reset behaviour and time budget before adding a word that changes the game.
 
 ## Backlog
 

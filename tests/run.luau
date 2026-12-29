@@ -1,8 +1,8 @@
 --!strict
 -- Rules for a capsule run, without players, places or waiting.
 -- Run it in Studio: call the returned function with the modules named below.
-return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsules: any, Blanks: any, Desk: any, Fit: any, Surprises: any }): string
-	local Run, Ledger, Contract, Config, Capsules, Blanks, Desk, Fit, Surprises = M.Run, M.Ledger, M.Contract, M.RunConfig, M.Capsules, M.Blanks, M.Desk, M.Fit, M.Surprises
+return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsules: any, Blanks: any, Desk: any, Fit: any, Surprises: any, Words: any }): string
+	local Run, Ledger, Contract, Config, Capsules, Blanks, Desk, Fit, Surprises, Words = M.Run, M.Ledger, M.Contract, M.RunConfig, M.Capsules, M.Blanks, M.Desk, M.Fit, M.Surprises, M.Words
 	local passed, failed = 0, {}
 	local function test(name: string, fn: () -> ())
 		local ok, problem = pcall(fn)
@@ -764,6 +764,53 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 				assert(math.abs(a[1] - b[1]) >= (a[3] + b[3]) / 2 - 0.01 or math.abs(a[2] - b[2]) >= (a[4] + b[4]) / 2 - 0.01, `spots {i} and {j} overlap`)
 			end
 		end
+	end)
+
+	-- Words the game does not know
+	local names = 0
+	local function name(): string
+		names += 1
+		return `batch-{names}`
+	end
+	test("unknown words are counted without their case", function()
+		local box, queue = {}, {}
+		Words.add(box, "Monster", "Shark")
+		Words.add(box, "Monster", "shark")
+		Words.add(box, "Place", "shark")
+		Words.pack(box, queue, name)
+		eq(#queue, 1)
+		eq(#queue[1].words, 2)
+		for _, item in queue[1].words do
+			eq(item.n, if item.blank == "Monster" then 2 else 1)
+			eq(item.word, "shark")
+		end
+		eq(next(box), nil)
+		Words.pack(box, queue, name)
+		eq(#queue, 1)
+	end)
+	test("a full bag becomes several batches with their own names, and the queue has an end", function()
+		local box, queue = {}, {}
+		for i = 1, Words.Most * 2 + 1 do
+			Words.add(box, "Twist", `word{i}`)
+		end
+		Words.pack(box, queue, name)
+		eq(#queue, 3)
+		assert(queue[1].batch ~= queue[2].batch, "two names")
+		eq(#queue[1].words + #queue[2].words + #queue[3].words, Words.Most * 2 + 1)
+		for i = 1, Words.Keep + 5 do
+			Words.add(box, "Twist", `more{i}`)
+			Words.pack(box, queue, name)
+		end
+		eq(#queue, Words.Keep)
+	end)
+	test("only a batch that arrived or can never arrive is let go", function()
+		eq(Words.after(true, 200), "done")
+		eq(Words.after(true, 400), "drop")
+		eq(Words.after(true, 413), "drop")
+		for _, status in { 301, 401, 404, 408, 429, 500, 502, 503 } do
+			eq(Words.after(true, status), "keep")
+		end
+		eq(Words.after(false, 0), "keep")
 	end)
 
 	return `{passed} passed, {#failed} failed\n{table.concat(failed, "\n")}`
