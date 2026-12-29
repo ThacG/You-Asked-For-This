@@ -53,6 +53,8 @@ end
 -- through: spots that must stay visible. Whatever is in front of them turns to glass.
 local function place(beast: Beast, feet: CFrame, placed: { [string]: CFrame }, t: number, hot: number, through: { Vector3 }?)
 	local parts, frames = table.create(#beast.shown), table.create(#beast.shown)
+	local map = workspace:FindFirstChild("ContractMap")
+	local clear = if map and map:GetAttribute("Invisible") then 0.94 else 0
 	for i, piece in beast.shown do
 		local at = placed[piece.joint] * piece.at
 		parts[i], frames[i] = piece.part, feet * (at.Rotation + at.Position * SCALE)
@@ -62,7 +64,7 @@ local function place(beast: Beast, feet: CFrame, placed: { [string]: CFrame }, t
 				local off = frames[i]:PointToObjectSpace(spot):Abs()
 				covers = covers or (off.X < half.X and off.Y < half.Y and off.Z < half.Z)
 			end
-			piece.part.LocalTransparencyModifier += ((if covers then 0.85 else 0) - piece.part.LocalTransparencyModifier) * 0.25
+			piece.part.LocalTransparencyModifier += ((if covers then 0.85 else clear) - piece.part.LocalTransparencyModifier) * 0.25
 		end
 		if piece.color then -- the glow runs from the tail to the head
 			local wave = 0.72 + 0.28 * math.sin(t * 3 - piece.along * 0.5)

@@ -172,7 +172,7 @@ local function notice(mind: Mind, world: World): (any, number)
 	for _, person in world.people do
 		local known = mind.known[person.id]
 		local gap = Brain.away(mind, person)
-		if row.walls and gap < (if person.crouched then row.crouched else row.sight) then -- walls do not stop its eyes either
+		if row.walls and gap < (if person.crouched then row.crouched else row.sight) * (world.sight or 1) then -- walls do not stop its eyes either
 			known = { id = person.id, x = person.x, z = person.z, at = now, seen = true, gait = Brain.gait(person) }
 			mind.known[person.id] = known
 		end

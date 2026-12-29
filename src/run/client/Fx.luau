@@ -182,6 +182,28 @@ function Fx.Mist(room: BasePart)
 	mist.Parent = room
 end
 
+-- Knee deep in water, one step.
+function Fx.Splash(at: Vector3)
+	if seen(at) then
+		sparks(stand(CFrame.new(at), 1), 7, 15, {
+			EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(50, 50), Lifetime = N(0.25, 0.55), Drag = 0, LightEmission = 0, LightInfluence = 0.6, Brightness = 1,
+			Color = ColorSequence.new(Color3.fromHex("D6F6FA")), Squash = S(0.4),
+		})
+	end
+end
+
+-- Dust that flies through a box, the way the box looks. The caller sets how much.
+function Fx.Wind(box: BasePart): ParticleEmitter
+	local lines = Instance.new("ParticleEmitter")
+	lines.Texture, lines.Rate, lines.EmissionDirection = `{BASE}FxSpark.png`, 0, Enum.NormalId.Front
+	lines.Size, lines.Squash, lines.Orientation = S(0.7, 0.4), S(2.6), Enum.ParticleOrientation.VelocityParallel
+	lines.Speed, lines.Lifetime, lines.SpreadAngle = N(58, 90), N(0.5, 0.8), Vector2.new(4, 4)
+	lines.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.3, 0.55), NumberSequenceKeypoint.new(1, 1) })
+	lines.Color, lines.LightInfluence, lines.LightEmission = ColorSequence.new(Color3.fromHex("E8F0F2")), 0.3, 0.2
+	lines.Parent = box
+	return lines
+end
+
 -- A lamp gives up, always at one end of the tube.
 function Fx.Lamp(lamp: BasePart)
 	local at = lamp.CFrame * CFrame.new(lamp.Size.X * 0.42 * (if random:NextNumber() < 0.5 then -1 else 1), -0.4, 0)

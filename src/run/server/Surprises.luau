@@ -15,8 +15,8 @@ Surprises.Shortest = 70 -- contracts shorter than this have enough going on
 Surprises.Count = { 1, 2, 2, 3, 3 } -- for every depth
 Surprises.Order = { "PowerCut", "Quake", "Jam", "Parcel", "Bonus" }
 Surprises.Kinds = {
-	PowerCut = { warn = 3, lasts = 45, depth = 1, needs = "Lamps", clash = { "Blackout" } }, -- comes back by itself if nobody repairs it
-	Quake = { warn = 3, lasts = 10, depth = 1 },
+	PowerCut = { warn = 3, lasts = 45, depth = 1, needs = "Lamps", clash = { "Blackout", "Fog" } }, -- comes back by itself if nobody repairs it
+	Quake = { warn = 3, lasts = 10, depth = 1, clash = { "Meteors", "Lava" } }, -- the floor is busy enough
 	Jam = { warn = 4, lasts = 25, depth = 2 },
 	Parcel = { warn = 4, lasts = 50, depth = 1 },
 	Bonus = { warn = 0, lasts = math.huge, depth = 1 }, -- an offer, until the doors shut. It does not keep others away.

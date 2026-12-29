@@ -1,0 +1,216 @@
+--!strict
+-- Makes the problems of a contract happen: puddles of lava, meteors, swapped places, the whistle and tiny people. What they are and when
+-- they come is in Problems. Wind, fog, water and mirrored controls only touch the own screen or character, see ProblemController.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Body = require(script.Parent.Parent.Body)
+local CapsuleService = require(script.Parent.CapsuleService)
+local CreatureService = require(script.Parent.CreatureService)
+local Problems = require(ReplicatedStorage.Run.Problems)
+local SmashService = require(script.Parent.SmashService)
+local StateService = require(script.Parent.StateService)
+local StrikeService = require(script.Parent.StrikeService)
+
+local ProblemService = {}
+
+ProblemService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractService: who, how much health, and the notice
+
+type Job = { map: any, twists: { string }, seed: number, spots: { Vector3 }, random: Random, openAt: number?, done: { [string]: number }, caught: { [Player]: boolean } }
+local job: Job?
+
+local function outside(): { { player: Player, root: BasePart } }
+	local list = {}
+	for _, player in Players:GetPlayers() do
+		local root = Body.root(player)
+		if root and not CapsuleService.Contains(root.Position) then
+			table.insert(list, { player = player, root = root })
+		end
+	end
+	return list
+end
+
+local function toMap(position: Vector3): (number, number)
+	local at = CapsuleService.Threshold:PointToObjectSpace(position)
+	return -at.X, at.Z
+end
+
+local function resize(player: Player, size: number)
+	local character = player.Character
+	if character and math.abs(character:GetScale() - size) > 0.01 then
+		local root = character.PrimaryPart
+		local feet = if root then root.Position.Y - root.Size.Y / 2 else 0
+		character:ScaleTo(size)
+		if root then -- grown people do not start inside the floor
+			character:PivotTo(character:GetPivot() + Vector3.yAxis * math.max(0, feet - (root.Position.Y - root.Size.Y / 2) + (size - 0.5)))
+		end
+	end
+end
+
+function ProblemService.Unload()
+	if job then
+		for _, player in Players:GetPlayers() do
+			resize(player, 1)
+		end
+	end
+	job = nil
+end
+
+-- spots: free places on the floor, in map space.
+function ProblemService.Load(map: any, sheet: any, spots: { Vector3 })
+	ProblemService.Unload()
+	job = { map = map, twists = sheet.twists, seed = sheet.seed, spots = spots, random = Random.new(sheet.seed + 59), openAt = nil, done = {}, caught = {} }
+	for _, id in sheet.twists do
+		if Problems.Kinds[id] then
+			map.folder:SetAttribute(id, true)
+		end
+	end
+	map.folder:SetAttribute("Seed", sheet.seed)
+end
+
+function ProblemService.Open(now: number)
+	if job then
+		job.openAt = now
+		job.map.folder:SetAttribute("OpenAt", now)
+	end
+end
+
+-- Whoever arrives, or gets a new body, has the size of today.
+function ProblemService.Prepare(player: Player)
+	if job and job.openAt then
+		resize(player, Problems.factor(job.twists, "size"))
+	end
+end
+
+-- How fast everybody walks today.
+function ProblemService.Legs(): number
+	return if job and job.openAt then Problems.factor(job.twists, "legs") else 1
+end
+
+local acts: { [string]: (Job, number, number, boolean) -> () } = {} -- job, clock, which wave, and is this its first moment
+
+local function puddle(now: Job, clock: number, x: number, z: number)
+	local lava = Problems.Lava
+	StrikeService.Add({ kind = "Lava", x = x, z = z, radius = now.random:NextNumber(lava.least, lava.most), lands = clock + lava.warn, lasts = lava.lasts, hurts = lava.hurts, why = "Lava" })
+end
+
+function acts.Lava(now, clock, _, first)
+	for _, one in if first then outside() else {} do
+		local x, z = toMap(one.root.Position + one.root.AssemblyLinearVelocity * Vector3.new(1.3, 0, 1.3))
+		puddle(now, clock, x, z)
+		local turn, far = now.random:NextNumber(0, 6.28), now.random:NextNumber(11, 24)
+		puddle(now, clock, x + math.sin(turn) * far, z + math.cos(turn) * far)
+	end
+end
+
+function acts.Meteors(now, clock, _, first)
+	local meteor = Problems.Meteor
+	for i, one in if first then outside() else {} do
+		local x, z = toMap(one.root.Position + one.root.AssemblyLinearVelocity * Vector3.new(1.1, 0, 1.1))
+		local turn, far = now.random:NextNumber(0, 6.28), now.random:NextNumber(15, 34)
+		for n, at in { { x, z }, { x + math.sin(turn) * far, z + math.cos(turn) * far } } do
+			StrikeService.Add({ kind = "Meteor", x = at[1], z = at[2], radius = meteor.radius, lands = clock + meteor.warn + (i + n - 2) * 0.35, hurts = meteor.hurts, why = "Meteor" })
+		end
+	end
+end
+
+function acts.Freeze(now, _, _, first)
+	if first then
+		table.clear(now.caught)
+	end
+	for _, one in outside() do
+		local pace = (one.root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
+		if pace > Problems.Move and not now.caught[one.player] and not (Body.humanoid(one.player) :: Humanoid).Sit then
+			now.caught[one.player] = true
+			CreatureService.Noise("Clatter", one.root.Position, Problems.Shout)
+			if ProblemService.Hit then
+				ProblemService.Hit(one.player, Problems.Caught, "Moved")
+			end
+		end
+	end
+end
+
+-- A free place far away from whatever hunts, from the capsule and from here.
+local function elsewhere(now: Job, from: Vector3): Vector3?
+	local best, most = nil, -math.huge
+	local hunters = CreatureService.Hunters()
+	for _ = 1, math.min(30, #now.spots) do
+		local spot = now.spots[now.random:NextInteger(1, #now.spots)]
+		local near = math.huge
+		for _, hunter in hunters do
+			near = math.min(near, math.sqrt((hunter.x - spot.X) ^ 2 + (hunter.z - spot.Z) ^ 2))
+		end
+		local at = now.map.place(spot).Position
+		local score = math.min(near, 70) + math.min(60, (at - from).Magnitude) + math.min(40, Vector3.new(spot.X, 0, spot.Z).Magnitude) + now.random:NextNumber(0, 20)
+		if score > most then
+			best, most = at, score
+		end
+	end
+	return best
+end
+
+function acts.Swap(now, _, _, first)
+	if not first then
+		return
+	end
+	local list, places = outside(), {}
+	for i, one in list do
+		places[i] = (one.player.Character :: Model):GetPivot()
+	end
+	local order = Problems.swap(#list)
+	for i, one in list do
+		local to = places[order[i]]
+		if #list == 1 then
+			local spot = elsewhere(now, one.root.Position)
+			to = if spot then CFrame.new(spot.X, one.root.Position.Y, spot.Z) * one.root.CFrame.Rotation else to
+		end
+		(one.player.Character :: Model):PivotTo(to)
+		one.root.AssemblyLinearVelocity = Vector3.zero
+		StateService.Tell(one.player, "Swapped")
+	end
+end
+
+-- A gust takes whatever is light with it.
+function acts.Wind(now, _, index, first)
+	local look = if first then SmashService.Look() else nil
+	if not look then
+		return
+	end
+	local turn = Problems.gust(now.seed, index)
+	local way = CapsuleService.Threshold:VectorToObjectSpace(Vector3.new(math.sin(turn), 0, math.cos(turn)))
+	local crowd = outside()
+	local left = 6
+	for i, thing in look.state.plan.things do
+		if left > 0 and not look.state.broken[i] and SmashService.Light(thing.kind) then
+			for _, one in crowd do
+				local x, z = toMap(one.root.Position)
+				if (thing.x - x) ^ 2 + (thing.z - z) ^ 2 < 45 ^ 2 then
+					SmashService.Knock(i, -way.X, way.Z)
+					left -= 1
+					break
+				end
+			end
+		end
+	end
+end
+
+function ProblemService.Step(clock: number)
+	local now = job
+	if not now or not now.openAt then
+		return
+	end
+	for _, id in now.twists do
+		if acts[id] then
+			local since = clock - now.openAt
+			local wave = Problems.wave(id, now.seed, since)
+			local lasts = ((Problems.Kinds[id].wave :: any).lasts) :: number
+			if wave.step == "On" and (id ~= "Freeze" or lasts - wave.left > Problems.Grace) then
+				local first = now.done[id] ~= wave.index
+				now.done[id] = wave.index
+				acts[id](now, clock, wave.index, first)
+			end
+		end
+	end
+end
+
+return ProblemService

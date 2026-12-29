@@ -7,6 +7,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
 local Kit = require(Client:WaitForChild("Kit"))
+local Problems = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Problems"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
 local State = require(Client:WaitForChild("State"))
 
@@ -36,7 +37,8 @@ local function set(new: string, hold: boolean?)
 	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	if humanoid and not (new == "Sprint" and player:GetAttribute("Spent")) then
 		local speed = (RunConfig.Speed :: any)[new] -- at once, without waiting for the server
-		humanoid.WalkSpeed = if player:GetAttribute("Carrying") then math.min(speed, RunConfig.Speed.Carry) else speed
+		local sheet = State.list("Sheet")
+		humanoid.WalkSpeed = (if player:GetAttribute("Carrying") then math.min(speed, RunConfig.Speed.Carry) else speed) * (if sheet and State.get("Phase") == "Contract" then Problems.factor(sheet.twists, "legs") else 1)
 	end
 	for name, button in buttons do
 		button.BackgroundColor3 = if name == want then Kit.YELLOW else Kit.IVORY

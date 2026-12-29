@@ -345,6 +345,11 @@ function SmashService.Knock(index: number, x: number, z: number, by: any?)
 	end
 end
 
+-- Could the wind move this?
+function SmashService.Light(kind: string): boolean
+	return Smash.Class[kind] == "Light"
+end
+
 -- Something heavy came down here. mighty: heavy enough for anything.
 function SmashService.Crush(x: number, z: number, radius: number, mighty: boolean?)
 	local now = scene

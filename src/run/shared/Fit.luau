@@ -46,6 +46,18 @@ Fit.Rows = {
 		Echoes = {},
 		Rage = { clash = { "Double" } },
 		Double = { clash = { "Rage" } },
+		Fog = { clash = { "Blackout" } },
+		Flood = { needs = "Ground", clash = { "Slippery" } },
+		Lava = { needs = "Ground", clash = { "Flood", "Meteors", "Slippery" } },
+		Meteors = {},
+		Tiny = {},
+		Speed = { clash = { "Rage", "Sleepy" } },
+		Sleepy = { clash = { "Overtime" } },
+		Backwards = { clash = { "Slippery", "Lava" } },
+		Wind = { clash = { "Slippery", "Backwards" } },
+		Invisible = { clash = { "Blackout", "Fog", "Double", "Rage" } },
+		Freeze = { clash = { "Slippery", "Wind", "Lava", "Meteors", "Backwards" } }, -- standing still has to be possible, and safe
+		Swap = { clash = { "Backwards" } },
 	},
 } :: Rows
 

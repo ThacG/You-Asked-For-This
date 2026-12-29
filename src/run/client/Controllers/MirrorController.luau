@@ -97,7 +97,11 @@ local function enter(map: Instance)
 	leave()
 	local floor = map:WaitForChild("Shell", 20) and (map :: any).Shell:WaitForChild("Floor", 20) :: BasePart?
 	local roof = floor and (map :: any).Shell:WaitForChild("Roof", 20) :: BasePart?
-	if not floor or not roof or map.Parent ~= workspace then
+	local patience = os.clock() + 10
+	while map.Parent and not map:GetAttribute("Seed") and os.clock() < patience do -- the problems of this contract come last
+		task.wait()
+	end
+	if not floor or not roof or map.Parent ~= workspace or map:GetAttribute("Fog") or map:GetAttribute("Flood") then -- nothing to see in it
 		return
 	end
 	local folder = Instance.new("Folder")

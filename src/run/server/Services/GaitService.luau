@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Body = require(script.Parent.Parent.Body)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
+local ProblemService = require(script.Parent.ProblemService)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 
 local GaitService = {}
@@ -38,6 +39,7 @@ local function apply(player: Player, mine: Legs)
 		if player:GetAttribute("Carrying") then
 			speed = math.min(speed, RunConfig.Speed.Carry)
 		end
+		speed *= ProblemService.Legs()
 		if (player:GetAttribute("SlowUntil") or 0) > workspace:GetServerTimeNow() then
 			speed *= Kinds.Slow
 		end

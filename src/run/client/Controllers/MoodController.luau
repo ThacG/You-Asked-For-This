@@ -38,6 +38,7 @@ local shop: Instance?
 local dark = false -- a blackout, for the whole contract or until somebody restarts the generator
 local before: { [string]: any }?
 local worn: { [string]: any }? -- NIGHT, FLIGHT or nothing
+local misty = false
 local closedAt: number? -- when the power went
 local glowing = 0 -- the red lamps
 local thump = 0
@@ -64,10 +65,15 @@ end
 local function dress()
 	local docked = SceneryController.Docked()
 	local want: { [string]: any }? = if Players.LocalPlayer:GetAttribute("InCinematic") then nil elseif not docked or not workspace:FindFirstChild("ContractMap") then FLIGHT elseif shop then (if dark then PITCH elseif shop:GetAttribute("Mood") ~= "Office" then NIGHT elseif closedAt and os.clock() - closedAt > 2 then DUSK else OFFICE) else nil
-	if want == worn then
+	local fog = shop ~= nil and want ~= nil and want ~= FLIGHT and shop:GetAttribute("Fog") == true
+	if want == worn and fog == misty then
 		return
 	end
-	worn = want
+	worn, misty = want, fog
+	if want and fog then -- a grey wall that comes along with you
+		want = table.clone(want)
+		want.FogStart, want.FogEnd, want.FogColor = 4, 52, want.FogColor:Lerp(Color3.fromRGB(150, 158, 160), 0.42)
+	end
 	for key, value in before or {} :: { [string]: any } do
 		(Lighting :: any)[key] = value
 	end

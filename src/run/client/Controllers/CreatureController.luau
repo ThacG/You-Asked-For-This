@@ -20,7 +20,7 @@ local CreatureController = {}
 type Piece = { part: BasePart, joint: string, offset: CFrame, size: Vector3 }
 type Pose = { [string]: number } -- angles in radians, distances in studs
 type Animal = {
-	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
+	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
 }
 local animals: { [Model]: Animal } = {}
@@ -144,7 +144,7 @@ local function add(model: Model)
 	local voice = Instance.new("AudioEmitter")
 	voice.Parent = body
 	local animal: Animal = {
-		scale = scale, echo = (model.Parent :: Instance):GetAttribute("Echoes") == true, rage = model:GetAttribute("Rage") == true, model = model, body = body, kind = kind, art = look, warning = nil, torch = torch(pieces, look.lamp), stars = nil, steps = 0, breath = 0, pieces = pieces, at = body.CFrame, phase = 0, clock = 0, since = 0, mode = "", say = -9, feather = body.Position, voice = voice,
+		scale = scale, echo = (model.Parent :: Instance):GetAttribute("Echoes") == true, rage = model:GetAttribute("Rage") == true, model = model, body = body, kind = kind, art = look, shimmer = nil, warning = nil, torch = torch(pieces, look.lamp), stars = nil, steps = 0, breath = 0, pieces = pieces, at = body.CFrame, phase = 0, clock = 0, since = 0, mode = "", say = -9, feather = body.Position, voice = voice,
 		pose = {}, seed = random:NextNumber(0, 60), near = 999, freeze = 0, heldAt = 0, rig = if look.rig then Rigs.All[look.rig] else nil, tall = 1, first = scale, fade = 0,
 	}
 	animals[model] = animal
@@ -525,15 +525,24 @@ local function draw(animal: Animal, dt: number)
 		animal.tall, animal.scale = tall, scale
 	end
 	local fade = pose.fade or 0
+	local unseen = animal.model:GetAttribute("Hunter") == true and (animal.model.Parent :: Instance):GetAttribute("Invisible") == true
+	if unseen then -- a shimmer, and a little more of it in the moment it strikes
+		animal.shimmer = (animal.shimmer or 0.97) + ((if ATTACKS[mode] then 0.72 else 0.97) - (animal.shimmer or 0.97)) * (1 - math.exp(-8 * dt))
+		fade = math.max(fade, animal.shimmer)
+		if speed > 1 and (animal.at.Position - animal.feather).Magnitude > 3.5 then
+			animal.feather = animal.at.Position
+			Fx.Step(feet.Position, 0.35)
+		end
+	end
 	for _, piece in animal.pieces do
 		piece.part.CFrame = world(placed[piece.joint] * piece.offset)
-		if rig then
+		if rig or unseen then
 			local clear = if hidden and hidden[piece.joint] then 1 else fade
 			if piece.part.LocalTransparencyModifier ~= clear then
 				piece.part.LocalTransparencyModifier = clear
 				local lamp = piece.part:FindFirstChildWhichIsA("Light")
 				if lamp then
-					lamp.Enabled = clear < 1
+					lamp.Enabled = clear < 1 or unseen -- its light still gives it away
 				end
 			end
 		end

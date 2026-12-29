@@ -47,7 +47,8 @@ function Contract.step(round, now, event, nearby)
 end
 
 -- Capsule runs. config is RunConfig, crew is {alive=, aboard=} as counted by the server.
-Contract.twists = {"LowGravity","Slippery","Blackout","Overtime","Echoes","Rage","Double"}
+Contract.twists = {"LowGravity","Slippery","Blackout","Overtime","Echoes","Rage","Double",
+    "Fog","Flood","Lava","Meteors","Tiny","Speed","Sleepy","Backwards","Wind","Invisible","Freeze","Swap"}
 
 -- One job as shown on the contract board. Everything in it can be saved and sent.
 -- written: what the crew asked for, {target=, location=, twist=}. Deeper down head office adds twists of its own.

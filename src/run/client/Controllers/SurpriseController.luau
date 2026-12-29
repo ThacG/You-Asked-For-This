@@ -18,11 +18,12 @@ local SurpriseController = {}
 type Fall = { zone: BasePart, kind: string, at: Vector3, radius: number, from: number, lands: number, over: number, marks: { BasePart }, ring: UIStroke?, glow: PointLight?, thing: { { part: BasePart, at: CFrame } }, down: boolean, sound: any? }
 local falls: { [Instance]: Fall } = {}
 local RED = Color3.fromHex("E03A30")
-local HIGH = { Rubble = 21, Parcel = 60 } :: { [string]: number }
-local FALL = { Rubble = 0.45, Parcel = 1.6 } :: { [string]: number } -- the last part of the wait, in which it can be seen coming down
+local HIGH = { Rubble = 21, Parcel = 60, Meteor = 75 } :: { [string]: number }
+local FALL = { Rubble = 0.45, Parcel = 1.6, Meteor = 0.8 } :: { [string]: number } -- the last part of the wait, in which it can be seen coming down
 local HEAVY = { Step = true, Bite = true } :: { [string]: boolean }
 
 local BLUE = Color3.fromHex("38B0FF")
+local HOT = Color3.fromHex("FF7A1F")
 
 local function plain(name: string, size: Vector3, color: Color3): BasePart
 	local part = Instance.new("Part")
@@ -51,11 +52,18 @@ local function build(kind: string, radius: number): { { part: BasePart, at: CFra
 	local list = {}
 	if kind == "Parcel" then
 		table.insert(list, { part = LootArt.make("Parcel"), at = CFrame.new(0, LootArt.height("Parcel") / 2, 0) })
-	elseif kind == "Rubble" then
+	elseif kind == "Rubble" or kind == "Meteor" then
 		local rocks = ReplicatedStorage:FindFirstChild("WindowPieces")
 		local ready = rocks and rocks:FindFirstChild("RockC") :: BasePart?
 		local rock = if ready then ready:Clone() else plain("Rubble", Vector3.new(4, 2.4, 3), Color3.fromHex("7C8286"))
 		rock.Size *= radius / 4
+		if kind == "Meteor" then -- the same rock, on fire
+			rock.Size *= 0.75
+			rock.Color = Color3.fromHex("5A3226")
+			local light, fire = Instance.new("PointLight"), Instance.new("Fire")
+			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = HOT, 44, 5, false, rock
+			fire.Size, fire.Heat, fire.Color, fire.SecondaryColor, fire.Parent = 15, 22, HOT, Color3.fromHex("FFD23F"), rock
+		end
 		table.insert(list, { part = rock, at = CFrame.new(0, rock.Size.Y * 0.4, 0) * CFrame.Angles(0, math.random() * 6, 0.2) })
 	end
 	return list
@@ -98,6 +106,26 @@ local function lane(zone: BasePart, radius: number): { BasePart }
 	}
 end
 
+-- A puddle that nobody wants to stand in: glowing lava with a dark crust around it and a few bright bubbles.
+local function puddle(at: Vector3, radius: number): { BasePart }
+	local list = {}
+	local function disc(size: number, high: number, x: number, z: number, color: string, material: Enum.Material)
+		local part = plain("Lava", Vector3.new(high, radius * 2 * size, radius * 2 * size), Color3.fromHex(color)) :: Part
+		part.Shape, part.Material, part.CastShadow = Enum.PartType.Cylinder, material, false
+		part.CFrame, part.Parent = CFrame.new(at + Vector3.new(x * radius, high / 2, z * radius)) * CFrame.Angles(0, 0, math.pi / 2), workspace
+		table.insert(list, part)
+	end
+	disc(1, 0.1, 0, 0, "4A2219", Enum.Material.Slate)
+	disc(0.9, 0.17, 0, 0, "FF6A1E", Enum.Material.CrackedLava)
+	for i = 1, 5 do
+		local turn = i * 2.4 + at.X
+		disc(0.05 + i % 3 * 0.03, 0.24 + i * 0.02, math.sin(turn) * (0.2 + i * 0.1), math.cos(turn) * (0.2 + i * 0.1), if i % 2 == 0 then "FFC23A" else "FF7A1A", Enum.Material.Neon)
+	end
+	local light = Instance.new("PointLight")
+	light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = HOT, 12 + radius * 2.4, 2.4, false, list[2]
+	return list
+end
+
 -- Crystals that the beam leaves behind. They are hot for as long as they glow.
 local function embers(at: Vector3, radius: number): { BasePart }
 	local list = {}
@@ -130,7 +158,7 @@ local function add(zone: Instance)
 		marks = lane(zone, radius)
 	elseif kind ~= "Burn" then
 		local disc
-		disc, ring = circle(zone.Position, radius, if kind == "Peek" then BLUE else RED)
+		disc, ring = circle(zone.Position, radius, if kind == "Peek" then BLUE elseif kind == "Lava" then HOT else RED)
 		disc.Parent = workspace
 		marks = { disc }
 		if HEAVY[kind] or kind == "Peek" then -- its crystals shine through every crack before it comes
@@ -184,9 +212,14 @@ local function crash(fall: Fall)
 	elseif fall.kind == "Burn" then
 		fall.marks = embers(fall.at, fall.radius)
 		return
-	elseif fall.kind == "Peek" then
+	elseif fall.kind == "Peek" or fall.kind == "Lava" then
 		for _, mark in fall.marks do
 			mark:Destroy()
+		end
+		if fall.kind == "Lava" then
+			fall.marks, fall.ring = puddle(fall.at, fall.radius), nil
+			Sfx.at(fall.at, "ProblemLava", 0.8, 80, 0.9 + math.random() * 0.2)
+			Fx.Step(fall.at, 0.4, true)
 		end
 		return
 	end
@@ -198,7 +231,7 @@ local function crash(fall: Fall)
 		MoodController.Thump(math.clamp(0.8 - near(fall.at) / 45, 0, 1))
 		return
 	end
-	local heavy = HEAVY[fall.kind] == true
+	local heavy = HEAVY[fall.kind] == true or fall.kind == "Meteor"
 	Fx.Step(fall.at, 1, true)
 	if fall.kind ~= "Parcel" then
 		Fx.Chips(fall.at + Vector3.yAxis, Vector3.yAxis)
@@ -209,7 +242,7 @@ local function crash(fall: Fall)
 		end
 	end
 	Sfx.at(fall.at, "SurpriseCrash", if heavy then 1 else 0.7, if heavy then 260 else 110, if heavy then 0.6 else 0.9 + math.random() * 0.25)
-	if heavy then
+	if HEAVY[fall.kind] then
 		Sfx.at(fall.at, if fall.kind == "Bite" then "KaijuBite" else "KaijuStep", 1, 420)
 	end
 	MoodController.Thump(math.clamp(1.2 - near(fall.at) / (if heavy then 170 else 45), 0, 1))
@@ -232,6 +265,15 @@ local function draw(now: number)
 				local gone = if fall.kind == "Sweep" then math.ceil(i / 4) / WEDGES < passed else passed >= 1
 				mark.Transparency = if gone then 1 elseif glows then 1 - done else blink
 			end
+		elseif fall.kind == "Lava" and fall.down then
+			local glow = 0.85 + 0.15 * math.sin(now * 3 + fall.at.X)
+			for i, mark in fall.marks do -- it cools down at the end
+				local cold = math.clamp((now - fall.over + 1.2) / 1.2, 0, 1)
+				if i > 1 then
+					mark.Color = Color3.fromHex(if i == 2 then "FF5A12" else "FFC23A"):Lerp(Color3.fromHex("5B2A1C"), 1 - glow * (1 - cold))
+				end
+				mark.Transparency = if now > fall.over then math.clamp((now - fall.over) / 0.8, 0, 1) else 0
+			end
 		elseif fall.kind == "Burn" then
 			if fall.down and now > fall.over - 0.6 then
 				for _, mark in fall.marks do
@@ -245,6 +287,10 @@ local function draw(now: number)
 				fall.glow.Brightness = 5 * done * (0.75 + 0.25 * math.noise(now * 14, fall.at.X))
 			end
 		end
+		if fall.kind == "Meteor" and left < 1.9 and not fall.sound then
+			fall.sound = true
+			Sfx.at(fall.at, "ProblemMeteor", 0.8, 150, 1.1)
+		end
 		if left <= 0 and not fall.down then
 			crash(fall)
 		end
@@ -256,7 +302,7 @@ local function draw(now: number)
 			end
 			for _, piece in fall.thing do
 				if left < FALL[fall.kind] and not (fall.down and fall.kind == "Parcel") then
-					piece.part.CFrame = CFrame.new(fall.at + Vector3.yAxis * high) * piece.at
+					piece.part.CFrame = CFrame.new(fall.at + (if fall.kind == "Meteor" and high > 0 then Vector3.new(high * 0.6, high, high * 0.25) else Vector3.yAxis * high)) * piece.at
 					if not piece.part.Parent then
 						piece.part.Parent = workspace
 					end

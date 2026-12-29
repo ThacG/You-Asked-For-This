@@ -17,6 +17,7 @@ export type World = {
 	rage: boolean?, taken: { [any]: boolean }?, -- taken: people another hunter is already after
 	rough: Grid.Floor?, hard: Grid.Floor?, -- the floor without small things, and with nothing but walls
 	smash: ((Mind, number, number) -> boolean)?, -- it runs into something here: can it go on?
+	sight: number?, -- how far everybody sees today, as a share: fog, or very small people
 	ease: number?, -- two hunters give a small crew longer breaks, see Brain.ease
 }
 export type Senses = { sight: number, crouched: number, view: number, close: number } -- view: cosine of half the field of view
@@ -80,7 +81,7 @@ function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise 
 		-- Something that is after you and this close does not lose you because you duck or it turns its head.
 		local hot = mind.mode == "Chase" and mind.target == person.id and far < 14
 		local ducked = person.crouched and not hot
-		local reach = if ducked then senses.crouched else senses.sight
+		local reach = (if ducked then senses.crouched else senses.sight) * (world.sight or 1)
 		if far > (if person.unlit and not hot then reach * Brain.Unlit else reach) then
 			continue
 		end

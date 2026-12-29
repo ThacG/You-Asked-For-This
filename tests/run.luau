@@ -1,8 +1,9 @@
 --!strict
 -- Rules for a capsule run, without players, places or waiting.
 -- Run it in Studio: call the returned function with the modules named below.
-return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsules: any, Blanks: any, Desk: any, Fit: any, Surprises: any, Words: any }): string
+return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsules: any, Blanks: any, Desk: any, Fit: any, Surprises: any, Words: any, Problems: any, RunText: any }): string
 	local Run, Ledger, Contract, Config, Capsules, Blanks, Desk, Fit, Surprises, Words = M.Run, M.Ledger, M.Contract, M.RunConfig, M.Capsules, M.Blanks, M.Desk, M.Fit, M.Surprises, M.Words
+	local Problems = M.Problems
 	local passed, failed = 0, {}
 	local function test(name: string, fn: () -> ())
 		local ok, problem = pcall(fn)
@@ -236,7 +237,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 		local random, seen = Random.new(3), {}
 		for _, blank in Blanks.Order do
 			local before = ""
-			for _ = 1, 500 do
+			for _ = 1, 1500 do
 				local word, id = Blanks.dice(blank, random, before:upper())
 				assert(word ~= before, "the same word twice in a row"); eq(Blanks.match(blank, word), id)
 				before = word; seen[id] = (seen[id] or 0) + 1
@@ -669,6 +670,52 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 				eq(table.find(sheet.twists, "Rage") ~= nil and table.find(sheet.twists, "Double") ~= nil, false)
 				eq(sheet.monster.form, if sheet.monster.id == "Kaiju" then "Outside" elseif sheet.monster.id == "Dinosaur" and sheet.spec.location == "Backrooms" then "Smaller" else "Whole"); eq(sheet.size <= 1, true)
 			end
+		end
+	end)
+
+	-- Problems
+	test("problems that come and go are announced, never overlap and are the same for everybody", function()
+		for id, kind in Problems.Kinds do
+			assert(table.find(Contract.twists, id), id)
+			if kind.wave then
+				local wave = kind.wave
+				assert(wave.warn + wave.lasts + wave.shaky < wave.every, `{id} runs into itself`)
+				for seed = 1, 20 do
+					local last, lastIndex, counts = "Calm", -1, { Calm = 0, Warn = 0, On = 0 }
+					for i = 0, 1300 do
+						local since = i * 0.2
+						local now = Problems.wave(id, seed, since)
+						assert(now.left > 0 and now.left < wave.every * 2 + wave.first, `{id} {now.left}`)
+						eq(Problems.wave(id, seed, since).left, now.left)
+						if now.step ~= last then
+							eq(now.step, if last == "Calm" then "Warn" elseif last == "Warn" then "On" else "Calm")
+							if now.step == "Warn" then assert(now.index == lastIndex + 1, `{id} skipped a wave`); lastIndex = now.index end
+							last = now.step
+						end
+						counts[now.step] += 1
+					end
+					assert(counts.On > 0 and counts.Calm > counts.On, `{id} is on too often`)
+				end
+			end
+		end
+		eq(Problems.wave("Fog", 3, 50).step, "Calm"); eq(Problems.wave("LowGravity", 3, 50).step, "Calm")
+	end)
+	test("factors multiply, and a swap moves everybody exactly once", function()
+		eq(Problems.factor({}, "legs"), 1); eq(Problems.factor({ "Slippery", "Fog" }, "legs"), 1)
+		assert(math.abs(Problems.factor({ "Flood", "Tiny" }, "legs") - 0.82 * 0.88) < 1e-6, "legs"); assert(Problems.factor({ "Tiny" }, "size") == 0.5, "size")
+		for count = 1, 4 do
+			local seen = {}
+			for from, to in Problems.swap(count) do assert(not seen[to] and (count == 1 or from ~= to), "swap"); seen[to] = true end
+			eq(#Problems.swap(count), count)
+		end
+	end)
+	test("every problem says what it does", function()
+		for _, id in Contract.twists do
+			local text = M.RunText.Twists[id]
+			assert(text and text.name and text.tip and text.short and #text.name + #text.short <= 48, id)
+		end
+		for id, kind in Problems.Kinds do
+			if kind.wave and kind.wave.lasts >= 0.5 then assert(M.RunText.Signals[id].Warn and M.RunText.Signals[id].On, id) end
 		end
 	end)
 

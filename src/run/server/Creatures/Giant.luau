@@ -382,6 +382,8 @@ function Giant.hits(one: Strike, x: number, z: number, high: number, before: num
 		local dx, dz = (one.toX :: number) - one.x, (one.toZ :: number) - one.z
 		local t = math.clamp(((x - one.x) * dx + (z - one.z) * dz) / math.max(dx * dx + dz * dz, 0.1), 0, 1)
 		return (x - one.x - dx * t) ^ 2 + (z - one.z - dz * t) ^ 2 <= one.radius ^ 2
+	elseif one.kind == "Lava" and high > 1.1 then -- jumped, or standing on something
+		return false
 	elseif one.kind == "Burst" and high > 2.4 then -- from up there it cannot reach you
 		return false
 	elseif one.kind == "Beam" then

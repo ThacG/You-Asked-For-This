@@ -28,7 +28,7 @@ local STEP, THINK = 1 / 20, 0.2
 local HEIGHT = 1.5 -- from the floor to the middle of the body
 local CLATTER = 70 -- how far a dropped item is heard
 type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number }
-type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean? }
+type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean?, pace: number?, sight: number?, loud: number? } -- the last three are factors, see Problems
 type Size = { id: string, form: string, scale: number } -- from Fit
 type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists }
 local scene: Scene?
@@ -125,7 +125,7 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 		end
 	end
 	local function world(floor: Grid.Floor): Brain.World
-		return { floor = floor, now = 0, people = {}, noises = noises, crew = crew, depth = depth, food = plan.food, hides = plan.hides, spots = spots, rooms = rooms, lures = {} }
+		return { floor = floor, now = 0, people = {}, noises = noises, crew = crew, depth = depth, food = plan.food, hides = plan.hides, spots = spots, rooms = rooms, lures = {}, sight = (twists or {} :: Twists).sight }
 	end
 	local quarry = TARGETS[target]
 	local coop = Grid.new(Layout, plan, quarry.brain.Body)
@@ -133,7 +133,7 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	local nature = workspace:GetAttribute("DevNature") :: any
 	local prey = quarry.brain.new(plan.chicken.x, plan.chicken.z, seed, if quarry.brain.Natures[nature] then nature else nil)
 	local odd: Twists = twists or {}
-	noises.echo = if odd.echo then RunConfig.Echo else 1
+	noises.echo = (if odd.echo then RunConfig.Echo else 1) * (odd.loud or 1)
 	if odd.slick then -- nobody has grip, so they start, stop and turn badly too
 		prey.push, prey.twist = 45, 6
 	end
@@ -444,7 +444,7 @@ local function step(now: Scene)
 		end
 	end
 	if not now.caught then
-		prey.brain.move(prey.mind, prey.world, STEP)
+		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1))
 		show(now, prey)
 		events(prey)
 	end
@@ -466,7 +466,7 @@ local function step(now: Scene)
 			think(now, hunter)
 		end
 		local mind = hunter.mind
-		hunter.brain.move(mind, hunter.world, STEP)
+		hunter.brain.move(mind, hunter.world, STEP * (now.twists.pace or 1))
 		if mind.kind then
 			if mind.kind.climbs then
 				local over = if mind.mode == "Air" then 0 else SmashService.Top(mind.x, mind.z)

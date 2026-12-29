@@ -1,0 +1,246 @@
+--!strict
+-- What a contract's problems do to this screen and to your own legs: water on the floor, gusts, mirrored controls, music that stops, and
+-- the sign that says what is coming. The moments come from Problems, the same for everybody. ProblemService does what has to be fair.
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Client = script.Parent.Parent
+local Fx = require(Client:WaitForChild("Fx"))
+local Kit = require(Client:WaitForChild("Kit"))
+local Problems = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Problems"))
+local RunText = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunText"))
+local Sfx = require(Client:WaitForChild("Sfx"))
+local State = require(Client:WaitForChild("State"))
+
+local ProblemController = {}
+
+local FLAT = Vector3.new(1, 0, 1)
+local WAVES = { "Backwards", "Wind", "Freeze", "Swap" }
+local CUES = { Backwards = { "Warn", "ProblemFlip" }, Wind = { "Warn", "ProblemGust" }, Freeze = { "On", "ProblemWhistle" }, Swap = { "On", "ProblemSwap" } } :: { [string]: { string } }
+local DEEP = 1.7 -- how high the water stands
+
+local player = Players.LocalPlayer
+local controls: any
+local sign: Frame, words: TextLabel, bar: Frame
+local steps: { [string]: string } = {}
+local music: AudioPlayer?
+local water: BasePart?
+local streaks: ParticleEmitter?
+local splash, yawnAt = Vector3.zero, 0
+
+local function map(): Instance?
+	return workspace:FindFirstChild("ContractMap")
+end
+
+local function body(): (BasePart?, Humanoid?)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	return root, if humanoid and humanoid.Health > 0 then humanoid else nil
+end
+
+local function aboard(at: Vector3): boolean
+	local capsule: any = workspace:FindFirstChild("Capsule")
+	local floor = capsule and capsule:FindFirstChild("Room") and capsule.Room:FindFirstChild("Floor") :: BasePart?
+	if not floor then
+		return false
+	end
+	local spot = floor.CFrame:PointToObjectSpace(at)
+	return math.abs(spot.X) < floor.Size.X / 2 and math.abs(spot.Z) < floor.Size.Z / 2
+end
+
+-- What a problem on this map is doing right now. Nil when the map does not have it.
+local function wave(folder: Instance, id: string): Problems.Now?
+	local open = folder:GetAttribute("OpenAt") :: number?
+	if not folder:GetAttribute(id) or not open or State.get("Phase") ~= "Contract" then
+		return nil
+	end
+	return Problems.wave(id, folder:GetAttribute("Seed") :: number, workspace:GetServerTimeNow() - open)
+end
+
+-- What the thumbs or keys ask for, as a direction in the world.
+local function wish(humanoid: Humanoid): Vector3
+	if not controls then
+		local scripts = player:FindFirstChild("PlayerScripts")
+		local module = scripts and scripts:FindFirstChild("PlayerModule")
+		if module then
+			local ok, found = pcall(function()
+				return (require :: any)(module):GetControls()
+			end)
+			controls = if ok then found else nil
+		end
+	end
+	if not controls then
+		return humanoid.MoveDirection
+	end
+	local move = controls:GetMoveVector() :: Vector3
+	local _, turn = workspace.CurrentCamera.CFrame:ToOrientation()
+	local way = CFrame.Angles(0, turn, 0):VectorToWorldSpace(move) * FLAT
+	return if way.Magnitude > 1 then way.Unit else way
+end
+
+local function blow(folder: Instance, now: Problems.Now): Vector3
+	local turn = Problems.gust(folder:GetAttribute("Seed") :: number, now.index)
+	return Vector3.new(math.sin(turn), 0, math.cos(turn))
+end
+
+local function sheltered(root: BasePart, way: Vector3): boolean
+	local rules = RaycastParams.new()
+	rules.FilterDescendantsInstances, rules.FilterType, rules.RespectCanCollide = { player.Character :: Instance }, Enum.RaycastFilterType.Exclude, true
+	return workspace:Raycast(root.Position, -way * Problems.Shelter, rules) ~= nil
+end
+
+-- Runs right after the controls, in the same way as SlipController.
+local function legs()
+	local folder = map()
+	local root, humanoid = body()
+	if not folder or not root or not humanoid or humanoid.Sit or aboard(root.Position) then
+		return
+	end
+	local flip, wind = wave(folder, "Backwards"), wave(folder, "Wind")
+	if flip and flip.step == "On" then
+		humanoid:Move(-wish(humanoid), false)
+	elseif wind and wind.step == "On" then
+		local way = blow(folder, wind)
+		if not sheltered(root, way) then
+			humanoid:Move(wish(humanoid) + way * Problems.Gust, false)
+		end
+	end
+end
+
+-- A sheet of water over the whole floor. It starts at the doors and rises when they open.
+local function flood(folder: Instance?, dt: number)
+	if not folder or not folder:GetAttribute("Flood") then
+		if water then
+			water:Destroy()
+			water = nil
+		end
+		return
+	end
+	local door = folder:GetAttribute("Turn") :: CFrame?
+	if not door then
+		return
+	end
+	local sheet = water
+	if not sheet then
+		local new = Instance.new("Part")
+		new.Name, new.Size, new.Color, new.Material, new.Transparency = "Flood", Vector3.new(420, 0.1, 420), Color3.fromHex("3E9FB0"), Enum.Material.SmoothPlastic, 0.45
+		new.Anchored, new.CanCollide, new.CanTouch, new.CanQuery, new.CastShadow = true, false, false, false, false
+		new.CFrame, new.Parent = door * CFrame.new(0, -0.4, 212), workspace
+		water, sheet = new, new
+	end
+	local high = if folder:GetAttribute("OpenAt") then DEEP else 0.3
+	local now = (sheet :: BasePart).Position.Y - door.Y
+	local t = os.clock();
+	(sheet :: BasePart).CFrame = door * CFrame.new(0, now + (high + math.sin(t * 0.9) * 0.07 - now) * (1 - math.exp(-0.8 * dt)), 212)
+	for _, other in Players:GetPlayers() do -- everybody splashes, but only close ones are worth a sound
+		local character = other.Character
+		local root = character and character.PrimaryPart
+		if root and other == player and not aboard(root.Position) and (root.Position - splash).Magnitude > (if player:GetAttribute("Gait") == "Sneak" then 9 else 5.5) then
+			splash = root.Position
+			local quiet = player:GetAttribute("Gait") == "Sneak"
+			Sfx.at(root.Position - Vector3.yAxis * 2, "ProblemSplash", if quiet then 0.12 else 0.55, 60, 0.9 + math.random() * 0.25)
+			if not quiet then
+				Fx.Splash(Vector3.new(root.Position.X, door.Y + now, root.Position.Z))
+			end
+		end
+	end
+end
+
+-- Lines of dust that show which way it blows.
+local function gust(folder: Instance?)
+	local now = if folder then wave(folder, "Wind") else nil
+	local on = now ~= nil and now.step ~= "Calm"
+	if not on then
+		if streaks then
+			(streaks.Parent :: Instance):Destroy()
+			streaks = nil
+		end
+		return
+	end
+	local way = blow(folder :: Instance, now :: Problems.Now)
+	local lines = streaks
+	if not lines then
+		local box = Instance.new("Part")
+		box.Name, box.Size, box.Transparency = "Gust", Vector3.new(46, 14, 6), 1
+		box.Anchored, box.CanCollide, box.CanTouch, box.CanQuery, box.CastShadow = true, false, false, false, false
+		lines = Fx.Wind(box)
+		box.Parent = workspace
+		streaks = lines
+	end
+	local eye = workspace.CurrentCamera.CFrame.Position;
+	((lines :: ParticleEmitter).Parent :: BasePart).CFrame = CFrame.lookAlong(eye - way * 22, way)
+	local strong = if (now :: Problems.Now).step == "On" then 1 else 0.3;
+	(lines :: ParticleEmitter).Rate = 90 * strong * (if GuiService.ReducedMotionEnabled then 0.4 else 1)
+end
+
+local function tune(folder: Instance?)
+	local now = if folder then wave(folder, "Freeze") else nil
+	local plays = now ~= nil and now.step ~= "On"
+	if plays and not music then
+		local new = Sfx.make("ProblemMusic", 0.32)
+		new.Looping = true
+		new:Play()
+		music = new
+	elseif not plays and music then
+		music:Destroy()
+		music = nil
+	end
+	if music and now then -- it gets tired just before it stops
+		music.PlaybackSpeed = if now.step == "Warn" then 0.6 + 0.4 * math.clamp(now.left / 1.6, 0, 1) else 1
+	end
+end
+
+local function show(folder: Instance?)
+	local text, color, share = nil, Kit.YELLOW, 1
+	for _, id in WAVES do
+		local now = if folder then wave(folder, id) else nil
+		local step = if now then now.step else "Calm"
+		if steps[id] ~= step then
+			steps[id] = step
+			if CUES[id][1] == step then
+				Sfx.play(CUES[id][2], 0.7)
+			end
+		end
+		if now and step ~= "Calm" then
+			local whole = (Problems.Kinds[id].wave :: any)[if step == "Warn" then "warn" else "lasts"]
+			text, color, share = RunText.Signals[id][step], if step == "Warn" then Kit.YELLOW else Kit.RED, math.clamp(now.left / whole, 0, 1)
+		end
+	end
+	local root = body()
+	sign.Visible = text ~= nil and root ~= nil
+	if text then
+		words.Text, bar.Size, bar.BackgroundColor3 = text, UDim2.new(share, -16, 0, 8), color
+		words.TextColor3 = if color == Kit.RED then Kit.WHITE else Kit.YELLOW
+	end
+end
+
+local function draw(dt: number)
+	local folder = map()
+	show(folder)
+	flood(folder, dt)
+	gust(folder)
+	tune(folder)
+	if folder and folder:GetAttribute("Sleepy") and folder:GetAttribute("OpenAt") and os.clock() > yawnAt then
+		local root = body()
+		if yawnAt > 0 and root then
+			Sfx.at(root.Position, "ProblemYawn", 0.5, 50, 0.9 + math.random() * 0.3)
+		end
+		yawnAt = os.clock() + 18 + math.random() * 25
+	end
+end
+
+function ProblemController.Start()
+	local gui = Kit.gui("RunProblem", 6)
+	sign = Kit.box(gui, 0, 0, 330, 58, Kit.CHARCOAL, 10)
+	sign.Name, sign.AnchorPoint, sign.Position, sign.Visible, sign.BackgroundTransparency = "Sign", Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0.27), false, 0.1
+	words = Kit.text(sign, "", 0, 6, 330, 32, 25, Kit.YELLOW, Enum.TextXAlignment.Center)
+	bar = Kit.box(sign, 8, 42, 314, 8, Kit.YELLOW, 4)
+	Kit.fit(gui, sign)
+	RunService:BindToRenderStep("Problem", Enum.RenderPriority.Input.Value + 4, legs)
+	RunService.PreRender:Connect(draw)
+end
+
+return ProblemController

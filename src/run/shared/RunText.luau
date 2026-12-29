@@ -25,7 +25,27 @@ RunText.Twists = { -- short is for the line under the clock, which holds about 3
 	Echoes = { name = "ECHOES", tip = "Every sound carries much further. Yours too.", short = "Walk softly." },
 	Rage = { name = "RAGE", tip = "Everything that hunts you is faster and angrier.", short = "Do not get seen.", giant = "It hardly ever leaves." },
 	Double = { name = "DOUBLE TROUBLE", tip = "Twice the hunters.", short = "One more than you can see.", giant = "Two are coming." },
+	Fog = { name = "FOG", tip = "You see less. So does everything else.", short = "Stay together. Listen." },
+	Flood = { name = "FLOOD", tip = "Knee deep. Slow, and every step splashes.", short = "Sneaking does not splash." },
+	Lava = { name = "THE FLOOR IS LAVA", tip = "Not all of it. Leave the orange circles.", short = "Leave the orange circles." },
+	Meteors = { name = "METEORS", tip = "They come through the roof. Leave the red circles.", short = "Leave the red circles." },
+	Tiny = { name = "TINY", tip = "You are half as big. Harder to see, slower to flee.", short = "Small is hard to see." },
+	Speed = { name = "TOO MUCH SUGAR", tip = "Everybody is faster. Everybody.", short = "They are faster, too." },
+	Sleepy = { name = "SLEEPY", tip = "Everybody is slower. The clock is not.", short = "The clock is not tired." },
+	Backwards = { name = "BACKWARDS", tip = "Now and then your legs do the opposite.", short = "Watch for the flip." },
+	Wind = { name = "STORM", tip = "Gusts push you away. Get behind something solid.", short = "Hide behind something solid." },
+	Invisible = { name = "INVISIBLE", tip = "You cannot see what hunts you. Watch for dust and listen.", short = "Watch the dust. Listen." },
+	Freeze = { name = "FREEZE", tip = "When the music stops, stand still.", short = "Music stops? Stand still." },
+	Swap = { name = "SWAP", tip = "Every now and then you trade places.", short = "You will trade places." },
 }
+
+-- A sign in the middle of the screen while a problem comes and goes. Two or three words, read in passing.
+RunText.Signals = {
+	Backwards = { Warn = "LEGS FLIP SOON", On = "LEGS ARE BACKWARDS" },
+	Wind = { Warn = "GUST COMING", On = "GET BEHIND SOMETHING" },
+	Freeze = { Warn = "GET READY TO FREEZE", On = "DO NOT MOVE" },
+	Swap = { Warn = "TRADING PLACES", On = "SWAP" },
+} :: { [string]: { [string]: string } }
 
 -- When something had to be made to fit the place. Outside keeps its full size.
 RunText.Fits = {
@@ -99,6 +119,10 @@ RunText.Notices = {
 	Jaws = { "SHARK", "Stand on something, or stand still. It hears your steps.", "danger" },
 	Zapped = { "ZAPPED", "Step off the red line, sideways.", "danger" },
 	Slimed = { "SLIMED", "Leave the red circle. You are slower for a moment.", "danger" },
+	Lava = { "HOT FLOOR", "Leave the orange circles. Jumping helps.", "danger" },
+	Meteor = { "METEOR", "It lands in the red circle. Keep moving.", "danger" },
+	Moved = { "YOU MOVED", "When the music stops, stand still. Everything heard you.", "danger" },
+	Swapped = { "SWAPPED", "You are somewhere else now.", "info" },
 	Peek = { "IT IS LOOKING IN", "Do not move a muscle.", "warn" },
 	Repaired = { "LIGHTS ON", "Nobody has to pay the bill now.", "good" },
 	PaidBill = { "LIGHTS ON", "Head office paid the bill. Reluctantly.", "info" },
