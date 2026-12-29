@@ -29,10 +29,10 @@ local function door(): (string?, any)
 	return RunConfig.Words.Url, if ok then secret else nil
 end
 
--- Call with what one player handed in. Words with an id are ours already.
-function WordService.Count(words: { [string]: { word: string, id: string? } })
+-- Call with what one player handed in. Words with an id are ours already, unless that was only the closest thing.
+function WordService.Count(words: { [string]: { word: string, id: string?, near: boolean? } })
 	for blank, word in words do
-		if not word.id then
+		if not word.id or word.near then
 			Words.add(box, blank, word.word)
 		end
 	end

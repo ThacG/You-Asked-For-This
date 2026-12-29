@@ -4,8 +4,8 @@
 -- What does not fit into the place is made to fit, see Fit.
 local Desk = {}
 
-export type Word = { word: string, id: string?, by: string? } -- as checked by the server. No id: nothing real goes by that name.
-export type Line = { blank: string, word: string?, by: string?, id: string, swap: boolean?, fit: string? } -- blank "Office": a problem head office added. fit: how it was made to fit.
+export type Word = { word: string, id: string?, by: string?, near: boolean? } -- as checked by the server. No id: nothing real goes by that name. near: the id is only the closest thing, see GuessService.
+export type Line = { blank: string, word: string?, by: string?, id: string, swap: boolean?, near: boolean?, fit: string? } -- blank "Office": a problem head office added. fit: how it was made to fit.
 
 function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 	return {
@@ -19,7 +19,7 @@ function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 				real[blank] = if wrote and wrote.id then wrote.id else id
 				table.insert(lines, {
 					blank = blank, id = real[blank], word = string.upper(if wrote then wrote.word else word),
-					by = if wrote then wrote.by else nil, swap = if wrote and not wrote.id then true else nil,
+					by = if wrote then wrote.by else nil, swap = if wrote and not wrote.id then true else nil, near = if wrote then wrote.near else nil,
 				})
 			end
 			local monster, target = Fit.monster(real.Place, real.Monster), Fit.target(real.Place, real.Target)

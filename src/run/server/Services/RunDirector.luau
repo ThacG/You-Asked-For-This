@@ -18,6 +18,7 @@ local CreatureService = require(script.Parent.CreatureService)
 local Desk = require(script.Parent.Parent.Desk)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local GaitService = require(script.Parent.GaitService)
+local GuessService = require(script.Parent.GuessService)
 local Ledger = require(script.Parent.Parent.Ledger)
 local Records = require(ServerScriptService.Common.Records)
 local Run = require(script.Parent.Parent.Run)
@@ -483,6 +484,9 @@ local function write(player: Player, raw: any)
 				StateService.Tell(player, "Censored")
 			end
 		end
+		reading[player] = true
+		GuessService.Near(words, RunConfig.GuessTime)
+		reading[player] = nil
 	end
 	if run == current and player.Parent then
 		for _, word in words do

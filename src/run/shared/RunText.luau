@@ -45,6 +45,8 @@ RunText.Surprises = {
 
 -- Head office is out of whatever the crew asked for. The second word is what they get.
 RunText.Substitutes = { "Out of stock. You get a %s.", "Never heard of it. A %s will do.", "Too expensive. Enjoy the %s.", "Recalled. Replaced by a %s." }
+-- The word is not on our list, but this is the closest thing we have.
+RunText.Near = { "Close enough. You get a %s.", "Filed under: %s.", "Our nearest match is a %s." }
 RunText.NoSuchProblem = "Not a listed problem, so:"
 RunText.NoSuchPlace = "Cannot happen there, so:"
 

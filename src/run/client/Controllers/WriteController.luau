@@ -192,13 +192,15 @@ local function writeRow(row: Row, line: any, index: number, seed: number)
 	else
 		row.lead.Text, row.word.Text = Blanks.lead(line.blank, line.word), line.word
 		if twist then
-			row.note.Text = `{if line.swap then RunText.NoSuchProblem .. " " else ""}{twist.name}. {twist.tip}`
+			row.note.Text = `{if line.swap then RunText.NoSuchProblem .. " " elseif line.near then "Close to: " else ""}{twist.name}. {twist.tip}`
 		elseif line.swap then
 			row.note.Text = string.format(RunText.Substitutes[(seed + index) % #RunText.Substitutes + 1], RunText.name(line.id):lower())
+		elseif line.near then
+			row.note.Text = string.format(RunText.Near[(seed + index) % #RunText.Near + 1], RunText.name(line.id):lower())
 		else
 			row.note.Text = ""
 		end
-		if line.fit and not line.swap then -- it had to be made to fit
+		if line.fit and not line.swap and (not line.near or line.fit == "Swap") then -- it had to be made to fit
 			row.note.Text = if twist then `{RunText.NoSuchPlace} {twist.name}. {twist.tip}` else string.format(RunText.Fits[line.fit], RunText.name(line.id):lower())
 		end
 	end

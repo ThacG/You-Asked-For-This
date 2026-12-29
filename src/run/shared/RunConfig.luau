@@ -13,7 +13,8 @@ local RunConfig = {
 	FirstTravel = 3, -- the film has already landed, so this is only a breath before the doors open
 	LoadWait = 45, -- nobody writes until everybody has loaded and seen the film, but it never waits longer than this
 	WriteTime = 20, -- to fill in the blanks
-	WriteGrace = 1.5, -- words sent at the last moment may arrive this late
+	WriteGrace = 3.2, -- words sent at the last moment may arrive this late, and the AI may still be looking for the closest thing
+	GuessTime = 2.6, -- how long it may look
 	WriteAgain = 60, -- Roblox allows one unknown text per player in this time
 	Words = { Url = "https://doubleg.cc/.netlify/functions/words", Secret = "WordsKey", Every = 45 }, -- where words the game does not know are counted
 	RevealStep = 1.1, -- for every line of the finished contract
