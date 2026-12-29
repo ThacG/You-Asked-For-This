@@ -1,0 +1,499 @@
+--!strict
+-- Draws creatures. The server only moves an invisible body, this file puts the animal on it, moves its legs and plays its voice.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local Run = ReplicatedStorage:WaitForChild("Run")
+local CreatureArt = require(Run:WaitForChild("CreatureArt"))
+
+local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
+local MoodController = require(script.Parent:WaitForChild("MoodController"))
+local State = require(script.Parent.Parent:WaitForChild("State"))
+
+local CreatureController = {}
+
+type Piece = { part: BasePart, joint: string, offset: CFrame }
+type Pose = { [string]: number } -- angles in radians, distances in studs
+type Animal = {
+	model: Model, body: BasePart, kind: string, art: any, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
+}
+local animals: { [Model]: Animal } = {}
+local art: Folder
+local random = Random.new()
+
+local function dress(kind: string): ({ Piece }, any)
+	local look = CreatureArt[kind]
+	local folder = ReplicatedStorage:FindFirstChild("CreaturePieces")
+	local pieces: { Piece } = {}
+	for _, joint in look.order do
+		local parts = {}
+		for _, ready in if folder then folder:GetChildren() else {} do -- a joint can have glowing parts too
+			if ready.Name == kind .. joint then
+				table.insert(parts, { part = ready:Clone() :: BasePart, at = CFrame.new(ready:GetAttribute("Centre")) })
+			end
+		end
+		if #parts == 0 then -- a stand-in when the modelled pieces are not in the place
+			for _, shape in look.plain[joint] do
+				local part = Instance.new("Part")
+				part.Size, part.Color, part.Material = shape.size, Color3.fromHex(shape.color), Enum.Material.SmoothPlastic
+				table.insert(parts, { part = part :: BasePart, at = CFrame.new(shape.at) })
+			end
+		end
+		for _, item in parts do
+			local part = item.part
+			part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
+			part.Name, part.Parent = joint, art
+			table.insert(pieces, { part = part, joint = joint, offset = item.at })
+		end
+	end
+	return pieces, look
+end
+
+-- The torch on its helmet shows where it looks. Warm while it searches, red once it is after somebody.
+local WARM, ANGRY = Color3.fromHex("FFE2A0"), Color3.fromHex("FF3B2A")
+local ATTACKS = { Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true }
+type Torch = { lens: BasePart, eyes: BasePart?, light: SpotLight, cone: Beam }
+local function torch(pieces: { Piece }): Torch?
+	local lens: BasePart?, eyes: BasePart? = nil, nil
+	for _, piece in pieces do
+		local surface = piece.part:GetAttribute("Surface")
+		if surface == "Glow_torch" then
+			lens = piece.part
+		elseif surface == "Glow_warm" then
+			eyes = piece.part
+		end
+	end
+	if not lens then
+		return nil
+	end
+	local light = Instance.new("SpotLight")
+	light.Face, light.Range, light.Angle, light.Brightness = Enum.NormalId.Back, 58, 46, 5
+	light.Shadows, light.Parent = UserInputService.PreferredInput ~= Enum.PreferredInput.Touch, lens
+	local from, to = Instance.new("Attachment"), Instance.new("Attachment")
+	from.Position, to.Position = Vector3.new(0, 0, 0.1), Vector3.new(0, -3, 24)
+	from.Parent, to.Parent = lens, lens
+	local cone = Instance.new("Beam") -- the light you see in the air
+	cone.Attachment0, cone.Attachment1, cone.Width0, cone.Width1, cone.FaceCamera, cone.Segments = from, to, 0.9, 13, true, 1
+	cone.Texture, cone.TextureMode = "rbxasset://textures/doubleg_run/FxCone.png", Enum.TextureMode.Stretch
+	cone.LightEmission, cone.LightInfluence, cone.Brightness, cone.Transparency = 1, 0, 1.6, NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(0.35, 0.72), NumberSequenceKeypoint.new(1, 1) })
+	cone.Parent = lens
+	local spill = Instance.new("PointLight") -- what falls back on its own face, or nobody would see it in the dark
+	spill.Range, spill.Brightness, spill.Color, spill.Shadows, spill.Parent = 15, 1.1, Color3.fromHex("FFB08A"), false, lens
+	return { lens = lens, eyes = eyes, light = light, cone = cone }
+end
+
+local function shine(lamp: Torch, mode: string, clock: number, dt: number)
+	local dizzy = mode == "Stunned" and math.noise(clock * 9, 3) > -0.1
+	local goal = if ATTACKS[mode] then ANGRY else WARM
+	local color = lamp.light.Color:Lerp(goal, 1 - math.exp(-12 * dt))
+	lamp.light.Color, lamp.light.Brightness, lamp.cone.Enabled = color, if dizzy then 0 else 5, not dizzy
+	lamp.cone.Color, lamp.lens.Color = ColorSequence.new(color), if dizzy then Color3.fromHex("3A342A") else color
+	if lamp.eyes then
+		lamp.eyes.Color = color
+	end
+end
+
+-- Feathers: a trail to follow after a chase. They fall, lie there for a while and are used again.
+local feathers: { BasePart } = {}
+local nextFeather = 0
+local function feather(at: Vector3, ground: number)
+	nextFeather = nextFeather % 40 + 1
+	local part = feathers[nextFeather]
+	if not part then
+		local new = Instance.new("Part")
+		new.Name, new.Size, new.Color, new.Material = "Feather", Vector3.new(0.34, 0.06, 1), Color3.fromHex("FFFDF6"), Enum.Material.SmoothPlastic
+		new.Anchored, new.CanCollide, new.CanTouch, new.CanQuery, new.CastShadow = true, false, false, false, false
+		part = new
+		feathers[nextFeather] = new
+	end
+	part.Transparency = 0
+	part.CFrame = CFrame.new(at) * CFrame.Angles(math.random(), math.random() * 6, 1)
+	part.Parent = art
+	local rest = Vector3.new(at.X + math.random(-12, 12) / 10, ground + 0.05 + math.random() * 0.05, at.Z + math.random(-12, 12) / 10)
+	TweenService:Create(part, TweenInfo.new(1.1, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { CFrame = CFrame.new(rest) * CFrame.Angles(0, math.random() * 6, 0) }):Play()
+	TweenService:Create(part, TweenInfo.new(4, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, 0, false, 26), { Transparency = 1 }):Play()
+end
+
+local function speak(animal: Animal, kind: string, soft: number?)
+	local sound = animal.art.sounds[kind]
+	if kind ~= "Step" and kind ~= "Breath" then
+		animal.say = animal.clock
+	end
+	if not sound then
+		return
+	end
+	animal.voice:SetDistanceAttenuation({ [0] = 1, [sound[3] * 0.2] = 0.75, [sound[3]] = 0 })
+	local player = Instance.new("AudioPlayer")
+	player.Asset, player.Volume, player.PlaybackSpeed = sound[1], sound[2] * (soft or 1), 0.94 + math.random() * 0.14
+	local wire = Instance.new("Wire")
+	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, animal.voice, player
+	player.Parent = animal.voice
+	player.Ended:Once(function()
+		player:Destroy()
+	end)
+	player:Play()
+end
+
+local function add(model: Model)
+	local body = model:WaitForChild("Body", 10) :: BasePart?
+	if not body or not model.Parent or animals[model] then
+		return
+	end
+	local kind = model:GetAttribute("Creature") :: string
+	local pieces, look = dress(kind)
+	local voice = Instance.new("AudioEmitter")
+	voice.Parent = body
+	local animal: Animal = {
+		model = model, body = body, kind = kind, art = look, warning = nil, torch = torch(pieces), stars = nil, steps = 0, breath = 0, pieces = pieces, at = body.CFrame, phase = 0, clock = 0, since = 0, mode = "", say = -9, feather = body.Position, voice = voice,
+		pose = {},
+	}
+	animals[model] = animal
+	model:GetAttributeChangedSignal("Say"):Connect(function()
+		local said = (model:GetAttribute("Say") :: string):match("^%a+") :: string
+		speak(animal, said)
+		if said == "Startle" or said == "Caught" then
+			Fx.Feathers(body.Position + Vector3.yAxis, if said == "Caught" then 26 else 14)
+			for _ = 1, 6 do
+				feather(body.Position + Vector3.new(math.random(-10, 10) / 10, 1.5, math.random(-10, 10) / 10), body.Position.Y - 1.5)
+			end
+		end
+	end)
+end
+
+local function remove(model: Model)
+	local animal = animals[model]
+	if animal then
+		animals[model] = nil
+		for _, piece in animal.pieces do
+			piece.part:Destroy()
+		end
+		if animal.warning then
+			animal.warning:Destroy()
+		end
+		if animal.stars then
+			animal.stars.done()
+		end
+		if animal.kind == "Chicken" then
+			for _, part in feathers do
+				part.Parent = nil
+			end
+		end
+	end
+end
+
+-- What each animal looks like in each mood, and how that turns its joints.
+local poses: { [string]: (Animal, number) -> Pose } = {}
+local turns: { [string]: (Animal, Pose) -> { [string]: CFrame } } = {}
+
+function poses.Chicken(animal: Animal, speed: number): Pose
+	local mode, t, s, sin = animal.mode, animal.clock, animal.clock - animal.since, math.sin
+	local step = animal.phase
+	local talk = math.max(0, 1 - (t - animal.say) / 0.45)
+	local pose: Pose = { lift = 0, lean = 0, roll = 0, head = 0, tilt = 0, jaw = talk * (0.45 + 0.25 * sin(t * 30)), wings = 0, flap = 0, stride = 0, lids = if t % 3.4 < 0.14 then 0.9 else 0 }
+	if speed > 1 then
+		pose.stride = math.clamp(0.35 + speed / 28, 0, 1.05)
+		pose.lift = math.abs(sin(step)) * (0.06 + speed * 0.012)
+		pose.roll = sin(step) * 0.11
+		pose.head = -sin(step * 2) * 0.12
+	end
+	if mode == "Startle" then
+		pose.lift, pose.wings, pose.flap, pose.jaw, pose.head = math.max(0, sin(math.min(s / 0.3, 1) * math.pi)) * 1.3, 1.5, 0.3, 0.7, -0.25
+	elseif mode == "Run" then
+		pose.lean, pose.wings, pose.flap, pose.head = 0.3, 1.25, 0.55, -0.25
+		pose.jaw = math.max(pose.jaw, 0.25)
+	elseif mode == "Eat" then
+		local peck = math.max(0, sin(t * 7)) * (if sin(t * 1.3) > -0.4 then 1 else 0)
+		pose.lean, pose.head, pose.jaw = 0.5 + peck * 0.25, 0.5 + peck * 0.55, math.max(pose.jaw, (1 - peck) * 0.2)
+	elseif mode == "Watch" or mode == "Visit" then
+		pose.head, pose.tilt = pose.head - 0.12, if sin(t * 1.1) > 0 then 0.3 else -0.25
+	elseif mode == "Hide" then
+		pose.lift, pose.lean, pose.head, pose.wings, pose.roll = -0.62, 0.12, 0.35, 0.25, sin(t * 38) * 0.012
+	elseif mode == "Tired" then
+		pose.lift, pose.lean, pose.head, pose.wings = -0.7 + sin(t * 9) * 0.05, 0.35 + sin(t * 9) * 0.06, 0.35, 0.55
+		pose.jaw = 0.35 + 0.2 * sin(t * 9)
+	elseif mode == "Carried" then
+		pose.wings, pose.flap, pose.roll, pose.stride = 1.1, if sin(t * 0.9) > -0.3 then 0.5 else 0.1, sin(t * 5) * 0.1, 0.55
+		pose.head = sin(t * 3) * 0.15
+	else
+		pose.tilt = if sin(t * 0.7) > 0.6 then 0.25 else 0
+	end
+	if mode == "Startle" or mode == "Run" or mode == "Carried" then
+		pose.lids = -1.35 -- wide awake
+	elseif mode == "Tired" or mode == "Eat" then
+		pose.lids = 0.4
+	end
+	return pose
+end
+
+function turns.Chicken(animal: Animal, pose: Pose): { [string]: CFrame }
+	local swing = math.sin(animal.phase) * pose.stride
+	local beat = pose.wings + math.sin(animal.clock * 34) * pose.flap
+	local flight = math.max(0, pose.lift - 0.35) -- in a jump the feet leave the ground too
+	return {
+		Body = CFrame.new(0, pose.lift, 0) * CFrame.Angles(pose.lean, 0, pose.roll),
+		Head = CFrame.Angles(pose.head, 0, pose.tilt),
+		Jaw = CFrame.Angles(pose.jaw, 0, 0),
+		Lids = CFrame.Angles(pose.lids, 0, 0),
+		WingL = CFrame.Angles(0, 0, beat),
+		WingR = CFrame.Angles(0, 0, -beat),
+		LegL = CFrame.new(0, flight + math.max(0, math.cos(animal.phase)) * 0.35 * pose.stride, 0) * CFrame.Angles(-swing, 0, 0),
+		LegR = CFrame.new(0, flight + math.max(0, -math.cos(animal.phase)) * 0.35 * pose.stride, 0) * CFrame.Angles(swing, 0, 0),
+	}
+end
+
+function poses.Dinosaur(animal: Animal, speed: number): Pose
+	local mode, t, s, sin = animal.mode, animal.clock, animal.clock - animal.since, math.sin
+	local step = animal.phase
+	local talk = math.max(0, 1 - (t - animal.say) / 0.6)
+	local pose: Pose = { lift = sin(t * 1.7) * 0.05, lean = 0, roll = 0, head = 0, look = 0, tilt = 0, jaw = 0.16 + talk * 0.3, arms = sin(t * 2.1) * 0.06, tail = sin(t * 1.3) * 0.14, stride = 0 }
+	if speed > 1 then
+		pose.stride = 0.42 + speed * 0.008
+		pose.lift = -0.1 + math.abs(math.cos(step)) * (0.1 + speed * 0.008)
+		pose.roll, pose.tail = sin(step) * 0.05, sin(step) * 0.2
+		pose.head, pose.arms = sin(step * 2) * 0.05, sin(step) * 0.2
+	end
+	if mode == "Listen" then
+		pose.head, pose.look, pose.tilt = -0.12, sin(t * 1.2) * 0.45, sin(t * 1.2) * 0.15
+	elseif mode == "Investigate" or mode == "Search" then -- nose to the floor
+		pose.lean, pose.head, pose.look, pose.jaw = 0.22, 0.28 + sin(t * 9) * 0.03, sin(t * 2.2) * 0.35, 0.03
+	elseif mode == "Stalk" then -- low, long and perfectly still from the neck up
+		pose.lift, pose.lean, pose.jaw, pose.arms, pose.tail = -0.55 + pose.lift * 0.3, 0.42, 0, 0.5, pose.tail * 0.3
+		pose.head, pose.roll = -0.05, pose.roll * 0.5
+		if speed < 1 then
+			pose.tilt = 0.32 -- caught in the act, it tilts its head and stares
+		end
+	elseif mode == "Notice" then
+		pose.lift, pose.lean, pose.head, pose.jaw, pose.arms = sin(math.min(s / 0.35, 1) * math.pi) * 0.7, -0.14, -0.1, 0.25, -0.7
+	elseif mode == "Chase" then
+		pose.lean, pose.head, pose.jaw, pose.arms = 0.22, -0.12 + pose.head, 0.22 + 0.12 * sin(step * 2), -0.5 + sin(step) * 0.35
+	elseif mode == "Snap" then
+		if s < 0.2 then -- the jaw opens first, that is the warning. The legs keep running.
+			pose.lean, pose.head, pose.jaw, pose.arms = 0.3, -0.42, 0.85, -0.6
+		else
+			pose.lean, pose.head, pose.jaw = 0.62, 0.22, 0
+		end
+	elseif mode == "Windup" then
+		pose.lean, pose.head, pose.jaw, pose.arms, pose.roll = -0.08, -0.42, 0.7 + sin(t * 40) * 0.05, -0.8, sin(t * 45) * 0.012
+		pose.tail = sin(t * 14) * 0.25
+	elseif mode == "Charge" then
+		pose.lean, pose.head, pose.jaw, pose.arms, pose.stride = 0.5, -0.2, 0.3, 0.7, 0.72
+	elseif mode == "Stunned" then
+		pose.lift, pose.lean, pose.roll, pose.head, pose.look, pose.tilt, pose.jaw = -0.45, 0.16 + sin(t * 3) * 0.06, sin(t * 3.4) * 0.09, 0.2, sin(t * 5) * 0.3, math.cos(t * 5) * 0.3, 0.32
+	elseif mode == "Miss" then -- it slides on and shakes its head
+		pose.lift, pose.lean, pose.look, pose.tilt, pose.arms = -0.3, -0.12, sin(s * 16) * 0.3, sin(s * 16) * 0.12, -0.5
+	elseif mode == "Proud" then
+		pose.lean, pose.head, pose.jaw, pose.arms = -0.1, -0.2, math.max(0, sin(t * 11)) * 0.22, -0.4
+	elseif mode == "Eat" then
+		pose.lift, pose.lean, pose.head, pose.jaw = -0.5, 0.72, 0.45 + sin(t * 8) * 0.06, math.max(0, sin(t * 8)) * 0.4
+	end
+	return pose
+end
+
+function turns.Dinosaur(animal: Animal, pose: Pose): { [string]: CFrame }
+	local swing, lead = math.sin(animal.phase) * pose.stride, math.cos(animal.phase) * math.min(1, pose.stride * 2)
+	return {
+		Body = CFrame.new(0, pose.lift, 0) * CFrame.Angles(pose.lean, 0, pose.roll),
+		Head = CFrame.Angles(pose.head - pose.lean * 0.55, pose.look, pose.tilt), -- leaning forward, it still looks ahead
+		Jaw = CFrame.Angles(pose.jaw, 0, 0),
+		Tail = CFrame.Angles(-pose.lean * 0.5, pose.tail, 0),
+		TailTip = CFrame.Angles(0, pose.tail * 1.5, 0),
+		ArmL = CFrame.Angles(pose.arms, 0, 0),
+		ArmR = CFrame.Angles(pose.arms, 0, 0),
+		LegL = CFrame.Angles(-swing, 0, 0),
+		LegR = CFrame.Angles(swing, 0, 0),
+		ShinL = CFrame.Angles(math.max(0, lead) * 0.75, 0, 0),
+		ShinR = CFrame.Angles(math.max(0, -lead) * 0.75, 0, 0),
+	}
+end
+
+-- A red strip on the floor shows where a charge will go, for as long as the roar lasts.
+local LONG = 66
+local function warn(animal: Animal, feet: CFrame)
+	local charging = animal.mode == "Windup" or (animal.mode == "Charge" and animal.clock - animal.since < 0.25)
+	local strip = animal.warning
+	if not charging then
+		if strip then
+			strip.Parent = nil
+		end
+		return
+	elseif not strip then
+		local new = Instance.new("Part")
+		new.Name, new.Size, new.Color, new.Material = "Warning", Vector3.new(9, 0.08, LONG), Color3.fromHex("E03A30"), Enum.Material.Neon
+		new.Anchored, new.CanCollide, new.CanTouch, new.CanQuery, new.CastShadow = true, false, false, false, false
+		animal.warning, strip = new, new
+	end
+	if animal.mode == "Windup" then
+		local part = strip :: BasePart
+		part.CFrame = feet * CFrame.new(0, 0.12, LONG / 2 + 3)
+		part.Transparency = 0.85 - 0.4 * math.min(1, animal.clock - animal.since)
+		part.Parent = art
+	end
+end
+
+-- Dust, breath, a crash into the wall and the stars after it.
+local function shake(animal: Animal, before: string, head: CFrame, feet: CFrame)
+	local mode, ground = animal.mode, feet.Position.Y
+	if before ~= mode then
+		if mode == "Windup" then
+			Fx.Roar(head * CFrame.new(0, 0.6, 3.4) * CFrame.Angles(0, math.pi, 0), ground)
+			Fx.Step((feet * CFrame.new(1.5, 0, -1.5)).Position, 0.5)
+			Fx.Step((feet * CFrame.new(-1.5, 0, -2.5)).Position, 0.35)
+		elseif mode == "Stunned" and before == "Charge" then
+			Fx.Crash(CFrame.lookAlong((feet * CFrame.new(0, 6, 4.6)).Position, feet.LookVector * -1), ground)
+			MoodController.Thump(math.clamp(1.3 - (workspace.CurrentCamera.CFrame.Position - feet.Position).Magnitude / 60, 0, 1))
+		end
+	end
+	local dizzy = mode == "Stunned" and animal.clock - animal.since > 0.35
+	if dizzy then
+		local stars = animal.stars or Fx.Stars()
+		animal.stars = stars
+		stars.turn(head * CFrame.new(0, 1, 1.4), animal.clock)
+	elseif animal.stars then
+		animal.stars.done()
+		animal.stars = nil
+	end
+end
+
+local function draw(animal: Animal, dt: number)
+	local last = animal.mode
+	local mode = animal.model:GetAttribute("Mode") :: string
+	animal.clock += dt
+	if mode ~= animal.mode then
+		animal.mode, animal.since = mode, animal.clock
+	end
+	-- The body arrives about 20 times a second, so glide after it. In somebody's arms it moves with them.
+	local goal, before = animal.body.CFrame, animal.at
+	if mode == "Carried" or (goal.Position - before.Position).Magnitude > 15 then
+		animal.at = goal
+	else
+		animal.at = before:Lerp(goal, 1 - math.exp(-14 * dt))
+	end
+	local speed = if mode == "Carried" then 0 else (animal.at.Position - before.Position).Magnitude / math.max(dt, 1e-3)
+	animal.phase += if mode == "Carried" then dt * 13 else speed * dt * animal.art.pace
+	local pose = animal.pose
+	local ease = 1 - math.exp(-(if mode == "Startle" or mode == "Snap" then 40 else 16) * dt)
+	for key, value in poses[animal.kind](animal, speed) do
+		local now = pose[key] or 0
+		pose[key] = now + (value - now) * ease
+	end
+
+	local feet = animal.at * CFrame.new(0, -animal.body.Size.Y / 2, 0) * CFrame.Angles(0, math.pi, 0)
+	local bend = turns[animal.kind](animal, pose)
+	local placed: { [string]: CFrame } = {}
+	for _, joint in animal.art.order do
+		local info = animal.art.joints[joint]
+		local under = if info.parent then placed[info.parent] else feet
+		placed[joint] = under * CFrame.new(info.at) * bend[joint] * CFrame.new(-info.at)
+	end
+	for _, piece in animal.pieces do
+		piece.part.CFrame = placed[piece.joint] * piece.offset
+	end
+
+	if animal.kind == "Dinosaur" then
+		warn(animal, feet)
+		if animal.torch then
+			shine(animal.torch, mode, animal.clock, dt)
+		end
+		shake(animal, last, placed.Head * CFrame.new(animal.art.joints.Head.at), feet)
+		if mode == "Stalk" and animal.clock > animal.breath then
+			animal.breath = animal.clock + 9
+			speak(animal, "Breath")
+		end
+		local steps = math.floor((animal.phase - math.pi / 2) / math.pi)
+		if steps ~= animal.steps then
+			animal.steps = steps
+			local sneaks = mode == "Stalk"
+			speak(animal, "Step", if sneaks then 0.22 else 1)
+			if mode == "Charge" or mode == "Chase" then
+				Fx.Step((feet * CFrame.new(if steps % 2 == 0 then 2 else -2, 0, 0.6)).Position, if mode == "Charge" then random:NextNumber(0.6, 1) else 0.25, mode == "Charge" and steps % 2 == 0)
+			end
+			local far = (workspace.CurrentCamera.CFrame.Position - animal.at.Position).Magnitude
+			MoodController.Thump(math.clamp(1 - far / 60, 0, 1) * (if sneaks then 0.15 elseif mode == "Charge" then 1 else 0.6))
+		end
+	elseif mode == "Run" and (animal.at.Position - animal.feather).Magnitude > 8 then
+		animal.feather = animal.at.Position
+		feather(animal.at.Position + Vector3.yAxis, feet.Position.Y)
+	end
+end
+
+-- A charge throws you. The server took the health already, the push is only for the feeling.
+local function thrown(away: Vector3)
+	local character = Players.LocalPlayer.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not root or not humanoid or humanoid.Health <= 0 then
+		return
+	end
+	humanoid.PlatformStand = true
+	root.AssemblyLinearVelocity = away * 34 + Vector3.yAxis * 28
+	root.AssemblyAngularVelocity = Vector3.new(0, 1, 0):Cross(away) * 5
+	task.delay(0.9, function()
+		humanoid.PlatformStand = false
+		humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+	end)
+end
+
+-- A place can bring its own listener, but scripts may not read that setting. So look for one and add it if it is missing.
+local function ears()
+	local character = Players.LocalPlayer.Character
+	if workspace.CurrentCamera:FindFirstChildOfClass("AudioListener") or (character and character:FindFirstChildWhichIsA("AudioListener", true)) then
+		return
+	end
+	local listener, out, wire = Instance.new("AudioListener"), Instance.new("AudioDeviceOutput"), Instance.new("Wire")
+	wire.SourceInstance, wire.TargetInstance, wire.Parent = listener, out, listener
+	out.Name, out.Parent = "RunOutput", SoundService
+	listener.Parent = workspace.CurrentCamera
+end
+
+function CreatureController.Start()
+	task.delay(3, ears)
+	State.Notice.OnClientEvent:Connect(function(reason: string, away: any)
+		if reason == "Charge" and typeof(away) == "Vector3" then
+			thrown(away)
+		end
+	end)
+	art = Instance.new("Folder")
+	art.Name, art.Parent = "CreatureArt", workspace
+	local function look(item: Instance)
+		if item:IsA("Model") and item:GetAttribute("Creature") then
+			task.spawn(add, item)
+		end
+	end
+	local function map(folder: Instance)
+		if folder.Name == "ContractMap" then
+			for _, item in folder:GetChildren() do
+				look(item)
+			end
+			folder.ChildAdded:Connect(look)
+			folder.ChildRemoved:Connect(function(item)
+				remove(item :: Model)
+			end)
+		end
+	end
+	workspace.ChildAdded:Connect(map)
+	for _, item in workspace:GetChildren() do
+		map(item)
+	end
+	workspace.ChildRemoved:Connect(function(folder)
+		for model in animals do
+			if model:IsDescendantOf(folder) then
+				remove(model)
+			end
+		end
+	end)
+	RunService.PreRender:Connect(function(dt)
+		for model, animal in animals do
+			if animal.body.Parent then
+				draw(animal, dt)
+			else
+				remove(model)
+			end
+		end
+	end)
+end
+
+return CreatureController

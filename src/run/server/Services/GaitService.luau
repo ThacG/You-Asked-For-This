@@ -1,0 +1,82 @@
+--!strict
+-- Sprint, walk and sneak. The client asks, the server decides, keeps the energy and sets the speed.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Body = require(script.Parent.Parent.Body)
+local RunConfig = require(ReplicatedStorage.Run.RunConfig)
+
+local GaitService = {}
+
+local TICK = 0.1
+type Legs = { want: string, energy: number, spent: boolean, asks: number }
+local legs: { [Player]: Legs } = {}
+
+local function of(player: Player): Legs
+	local mine = legs[player]
+	if not mine then
+		mine = { want = "Walk", energy = 1, spent = false, asks = 0 }
+		legs[player] = mine
+	end
+	return mine
+end
+
+-- What this player may do right now.
+local function gait(player: Player, mine: Legs): string
+	return if mine.want == "Sprint" and (mine.spent or player:GetAttribute("Carrying")) then "Walk" else mine.want
+end
+
+local function apply(player: Player, mine: Legs)
+	local humanoid = Body.humanoid(player)
+	local now = gait(player, mine)
+	player:SetAttribute("Gait", now)
+	player:SetAttribute("Energy", math.round(mine.energy * 50) / 50)
+	player:SetAttribute("Spent", mine.spent)
+	if humanoid then
+		local speed = (RunConfig.Speed :: any)[now]
+		if player:GetAttribute("Carrying") then
+			speed = math.min(speed, RunConfig.Speed.Carry)
+		end
+		if humanoid.WalkSpeed ~= speed then
+			humanoid.WalkSpeed = speed
+		end
+	end
+end
+
+function GaitService.Ask(player: Player, want: any)
+	if want ~= "Sprint" and want ~= "Sneak" and want ~= "Walk" then
+		return
+	end
+	local mine = of(player)
+	mine.asks += 1
+	if mine.asks > 12 then -- more presses in a second than any thumb can make
+		return
+	end
+	mine.want = want
+	apply(player, mine)
+end
+
+function GaitService.Start()
+	Players.PlayerRemoving:Connect(function(player)
+		legs[player] = nil
+	end)
+	while true do
+		for _, player in Players:GetPlayers() do
+			local mine = of(player)
+			mine.asks = math.max(0, mine.asks - 12 * TICK)
+			local root, humanoid = Body.root(player), Body.humanoid(player)
+			local moving = root ~= nil and humanoid ~= nil and not humanoid.Sit and (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude > 4
+			if gait(player, mine) == "Sprint" and moving then
+				mine.energy = math.max(0, mine.energy - TICK / RunConfig.Energy.Lasts)
+				mine.spent = mine.energy == 0
+			else
+				mine.energy = math.min(1, mine.energy + TICK / RunConfig.Energy.Back)
+				mine.spent = mine.spent and mine.energy < RunConfig.Energy.Again
+			end
+			apply(player, mine)
+		end
+		task.wait(TICK)
+	end
+end
+
+return GaitService

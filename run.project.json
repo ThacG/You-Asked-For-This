@@ -1,0 +1,77 @@
+{
+  "name": "You Asked For This! Capsule run",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedFirst": {
+      "Common": {
+        "$path": "src/common/first"
+      },
+      "Run": {
+        "$path": "src/run/first"
+      }
+    },
+    "ReplicatedStorage": {
+      "Contracts": {
+        "$path": "src/shared"
+      },
+      "Run": {
+        "$path": "src/run/shared",
+        "Loader": {
+          "$path": "src/lobby/shared/Loader.luau"
+        }
+      },
+      "Common": {
+        "$path": "src/common/shared"
+      }
+    },
+    "ServerScriptService": {
+      "Run": {
+        "$path": "src/run/server"
+      },
+      "Common": {
+        "$path": "src/common/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Run": {
+          "$path": "src/run/client",
+          "Ui": {
+            "$path": "src/lobby/client/Ui.luau"
+          },
+          "Kit": {
+            "$path": "src/lobby/client/Kit.luau"
+          }
+        }
+      }
+    },
+    "Workspace": {
+      "$properties": {
+        "StreamingEnabled": true,
+        "FallenPartsDestroyHeight": -120
+      }
+    },
+    "Lighting": {
+      "$properties": {
+        "Ambient": [
+          0.34,
+          0.34,
+          0.38
+        ],
+        "OutdoorAmbient": [
+          0.4,
+          0.42,
+          0.47
+        ],
+        "Brightness": 1.6,
+        "ClockTime": 14,
+        "GlobalShadows": true
+      }
+    },
+    "Players": {
+      "$properties": {
+        "CharacterAutoLoads": false
+      }
+    }
+  }
+}

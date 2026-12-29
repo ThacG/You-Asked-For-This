@@ -1,0 +1,33 @@
+--!strict
+-- The one place clients read a run from: attributes on ReplicatedStorage.RunState, plus notices to a single player.
+local HttpService = game:GetService("HttpService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local StateService = {}
+local folder: Configuration, notice: RemoteEvent
+
+function StateService.Init()
+	folder = Instance.new("Configuration")
+	folder.Name = "RunState"
+	StateService.Request = Instance.new("RemoteEvent")
+	StateService.Request.Name, StateService.Request.Parent = "Request", folder
+	notice = Instance.new("RemoteEvent")
+	notice.Name, notice.Parent = "Notice", folder
+	folder.Parent = ReplicatedStorage
+end
+
+StateService.Request = nil :: any -- set in Init, listened to by RunDirector
+
+function StateService.Set(name: string, value: any)
+	folder:SetAttribute(name, value)
+end
+
+function StateService.SetTable(name: string, value: any)
+	folder:SetAttribute(name, HttpService:JSONEncode(value))
+end
+
+function StateService.Tell(player: Player, reason: string, detail: any?)
+	notice:FireClient(player, reason, detail)
+end
+
+return StateService

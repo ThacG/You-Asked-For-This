@@ -1,0 +1,101 @@
+--!strict
+-- The saved state of every run, under its run ID. The lobby writes a ticket, the run server writes everything after that.
+-- Status: Running, Waiting (everyone left, until waitUntil), then finally Returned, Failed or Closed with the pay per player.
+local Vault = require(script.Parent.Vault)
+
+local Records = {}
+
+export type Pay = { [string]: number } -- user ID as text -> money
+export type Record = {
+	run: any, items: { any }, status: string, at: number, waitUntil: number?, pay: Pay?,
+	ifLost: Pay?, -- owed when nobody comes back in time
+	ifCrashed: Pay?, -- owed when the server dies: everything from the last safe room
+}
+
+Records.Store = Vault.open("Runs") :: Vault.Store
+
+local FINAL = { Returned = true, Failed = true, Closed = true }
+local SILENT = 180 -- a running server saves far more often than this, so a longer silence means it crashed
+
+function Records.isFinal(record: Record): boolean
+	return FINAL[record.status] == true
+end
+
+function Records.read(runId: string): Record?
+	return Records.Store.read(runId)
+end
+
+-- A ticket: which capsule, who sits where, and the number all its contracts are dealt from. The run server makes the run out of it.
+function Records.open(runId: string, capsule: string, crew: { number }, seed: number, now: number)
+	local ticket: Record = { run = { fresh = true, capsule = capsule, crew = crew, seed = seed }, items = {}, status = "Running", at = now }
+	Records.Store.change(runId, function(old)
+		return if old then nil else ticket
+	end, crew)
+end
+
+-- Nobody ever left the lobby.
+function Records.cancel(runId: string)
+	Records.Store.change(runId, function(old)
+		if not old or not old.run.fresh or Records.isFinal(old) then
+			return nil
+		end
+		old.status, old.pay = "Closed", {}
+		return old
+	end)
+end
+
+-- A finished run is never opened again, not even by a server that wakes up late.
+function Records.save(runId: string, record: Record): boolean
+	local written = false
+	Records.Store.change(runId, function(old)
+		if old and Records.isFinal(old) then
+			return nil
+		end
+		written = true
+		return record
+	end, record.run.crew)
+	return written
+end
+
+function Records.beat(runId: string, now: number)
+	Records.Store.change(runId, function(old)
+		if not old or Records.isFinal(old) then
+			return nil
+		end
+		old.at = now
+		return old
+	end)
+end
+
+-- What a run found by the lobby means for its crew: "play" (can be rejoined), "pay" (finished), "expired" or "crashed".
+function Records.judge(record: Record, now: number): string
+	if Records.isFinal(record) then
+		return "pay"
+	elseif record.status == "Waiting" then
+		return if now < (record.waitUntil or 0) then "play" else "expired"
+	end
+	return if now - record.at <= SILENT then "play" else "crashed"
+end
+
+-- Closes a run nobody can finish any more and says what is owed. Returns the verdict and the record as it is now.
+function Records.settle(runId: string, now: number): (string, Record?)
+	local verdict, record = "gone", nil
+	Records.Store.change(runId, function(old)
+		record = old
+		if not old then
+			return nil
+		end
+		verdict = Records.judge(old, now)
+		if verdict == "expired" then
+			old.status, old.pay = "Failed", old.ifLost or {}
+			return old
+		elseif verdict == "crashed" then
+			old.status, old.pay = "Closed", old.ifCrashed or {}
+			return old
+		end
+		return nil
+	end)
+	return verdict, record
+end
+
+return Records

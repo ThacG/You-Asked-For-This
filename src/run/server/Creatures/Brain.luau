@@ -1,0 +1,144 @@
+--!strict
+-- What every creature shares: see and hear, remember, pick the best option and stay with it for a moment, walk.
+-- A creature only ever acts on what is in its memory, never on where players really are. Pure rules in map space.
+local Grid = require(script.Parent.Grid)
+local Stimuli = require(script.Parent.Stimuli)
+
+local Brain = {}
+
+export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, lookX: number?, lookZ: number? } -- speed is measured, not claimed
+export type Known = { id: any, x: number, z: number, at: number, seen: boolean, gait: string } -- the last thing noticed about someone
+export type World = {
+	floor: Grid.Floor, now: number, people: { Person }, noises: Stimuli.List, crew: number,
+	food: { Grid.Point }, hides: { Grid.Point }, spots: { Grid.Point },
+	lures: { { id: any, x: number, z: number } }, -- food that players put down
+	rooms: { Grid.Point }, depth: number?, alarm: boolean?, -- alarm: the chicken is gone from its coop
+}
+export type Senses = { sight: number, crouched: number, view: number, close: number } -- view: cosine of half the field of view
+export type Mind = {
+	x: number, z: number, yaw: number, speed: number, want: number, face: number?, way: { Grid.Point }, step: number,
+	mode: string, since: number, heard: number, known: { [any]: Known }, random: any, events: { { string } },
+	[string]: any,
+}
+
+Brain.Forget = 20 -- seconds
+Brain.Loud = { Sprint = 48, Walk = 26 } -- how far footsteps carry
+
+function Brain.new(x: number, z: number, seed: number): Mind
+	local random = Random.new(seed)
+	return {
+		x = x, z = z, yaw = random:NextNumber(0, 6.28), speed = 0, want = 0, way = {}, step = 1,
+		mode = "Wander", since = 0, heard = 0, known = {}, random = random, events = {},
+	}
+end
+
+function Brain.gait(person: Person): string
+	return if person.speed < 1.5 then "Still" elseif person.speed < 11 then "Sneak" elseif person.speed < 19 then "Walk" else "Sprint"
+end
+
+-- Footsteps of everyone, for the shared list of noises. Call a few times a second.
+function Brain.footsteps(world: World)
+	for _, person in world.people do
+		local loud = Brain.Loud[Brain.gait(person)]
+		if loud then
+			Stimuli.add(world.noises, world.now, "Steps", person.x, person.z, loud, person.id)
+		end
+	end
+end
+
+function Brain.away(a: { x: number, z: number, [any]: any }, b: { x: number, z: number, [any]: any }): number
+	return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2)
+end
+
+-- Looks and listens once. Returns new noises that are not footsteps, such as a roar.
+function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise }
+	for id, known in mind.known do
+		if world.now - known.at > Brain.Forget then
+			mind.known[id] = nil
+		end
+	end
+	local heard, last = Stimuli.heard(world.noises, mind.x, mind.z, mind.heard)
+	mind.heard = last
+	local others = {}
+	for _, noise in heard do
+		if noise.kind == "Steps" then
+			mind.known[noise.by] = { id = noise.by, x = noise.x, z = noise.z, at = world.now, seen = false, gait = if noise.loud >= Brain.Loud.Sprint then "Sprint" else "Walk" }
+		elseif noise.by ~= mind then
+			table.insert(others, noise)
+		end
+	end
+	local lookX, lookZ = math.sin(mind.yaw), math.cos(mind.yaw)
+	for _, person in world.people do
+		local dx, dz = person.x - mind.x, person.z - mind.z
+		local far = math.sqrt(dx * dx + dz * dz)
+		-- Something that is after you and this close does not lose you because you duck or it turns its head.
+		local hot = mind.mode == "Chase" and mind.target == person.id and far < 14
+		local ducked = person.crouched and not hot
+		if far > (if ducked then senses.crouched else senses.sight) then
+			continue
+		end
+		local inView = hot or far < 0.1 or (dx * lookX + dz * lookZ) / far >= senses.view
+		if (inView and Grid.sees(world.floor, mind, person, ducked)) or far <= senses.close then
+			mind.known[person.id] = { id = person.id, x = person.x, z = person.z, at = world.now, seen = true, gait = Brain.gait(person) }
+		end
+	end
+	return others
+end
+
+function Brain.become(mind: Mind, now: number, mode: string)
+	if mind.mode ~= mode then
+		mind.mode, mind.since = mode, now
+	end
+end
+
+function Brain.say(mind: Mind, kind: string, loud: number, world: World)
+	table.insert(mind.events, { kind })
+	Stimuli.add(world.noises, world.now, kind, mind.x, mind.z, loud, mind)
+end
+
+function Brain.stop(mind: Mind)
+	mind.way, mind.step = {}, 1
+end
+
+function Brain.follow(mind: Mind, way: { Grid.Point }?, speed: number)
+	mind.way, mind.step, mind.want, mind.face = way or {}, 1, speed, nil
+end
+
+function Brain.arrived(mind: Mind): boolean
+	return mind.step > #mind.way
+end
+
+local function turn(from: number, to: number, most: number): number
+	local gap = (to - from + math.pi) % (math.pi * 2) - math.pi
+	return from + math.clamp(gap, -most, most)
+end
+
+-- Walks along the way. The corners are only cut where a body fits, so a creature can never get stuck on anything.
+function Brain.move(mind: Mind, dt: number)
+	local goal = mind.way[mind.step]
+	local pace = if goal then mind.want else 0
+	mind.speed += math.clamp(pace - mind.speed, -90 * dt, (mind.push or 110) * dt)
+	local left = mind.speed * dt
+	while goal and left > 0 do
+		local dx, dz = goal.x - mind.x, goal.z - mind.z
+		local far = math.sqrt(dx * dx + dz * dz)
+		if far > 0.05 then
+			mind.yaw = turn(mind.yaw, math.atan2(dx, dz), (mind.twist or 12) * dt)
+		end
+		if far <= left then
+			mind.x, mind.z = goal.x, goal.z
+			left -= far
+			mind.step += 1
+			goal = mind.way[mind.step]
+		else
+			mind.x += dx / far * left
+			mind.z += dz / far * left
+			left = 0
+		end
+	end
+	if not goal and mind.face then
+		mind.yaw = turn(mind.yaw, mind.face, (mind.twist or 7) * dt)
+	end
+end
+
+return Brain

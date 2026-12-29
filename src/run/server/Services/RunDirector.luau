@@ -1,0 +1,578 @@
+--!strict
+-- Conducts one run: brings the crew aboard, moves the run along, checks every request and pays out at the end.
+-- The rules are in Run, Ledger and Contract. This file connects them to players, doors and saved data.
+local Players = game:GetService("Players")
+local PhysicsService = game:GetService("PhysicsService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
+
+local Bank = require(ServerScriptService.Common.Bank)
+local Body = require(script.Parent.Parent.Body)
+local CapsuleService = require(script.Parent.CapsuleService)
+local CarryService = require(script.Parent.CarryService)
+local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
+local ContractService = require(script.Parent.ContractService)
+local CreatureService = require(script.Parent.CreatureService)
+local GaitService = require(script.Parent.GaitService)
+local Ledger = require(script.Parent.Parent.Ledger)
+local Records = require(ServerScriptService.Common.Records)
+local Run = require(script.Parent.Parent.Run)
+local RunConfig = require(ReplicatedStorage.Run.RunConfig)
+local StateService = require(script.Parent.StateService)
+local StorageService = require(script.Parent.StorageService)
+local TravelService = require(script.Parent.TravelService)
+local Vault = require(ServerScriptService.Common.Vault)
+
+local RunDirector = {}
+
+local run: Run.Run?
+local safe: { Ledger.Item } = {} -- items as they were in the last safe room
+local downUntil: { [Player]: number } = {}
+local why: string? -- how a failed run ended
+local savedAt = 0
+local watched: { [Player]: boolean } = {} -- has loaded and seen the film
+local holdUntil: number? -- the first doors wait for those who have not
+local greeted: { [Player]: Run.Run } = {} -- which run each player was last brought into
+
+local function clock(): number
+	return workspace:GetServerTimeNow()
+end
+
+local function deal(seed: number, depth: number, crew: number, count: number)
+	return Contract.deal(RunConfig, seed, depth, crew, count)
+end
+
+local function crew(): { Player }
+	local list = {}
+	for _, id in if run then Run.here(run) else {} do
+		local player = Players:GetPlayerByUserId(id)
+		if player then
+			table.insert(list, player)
+		end
+	end
+	return list
+end
+
+local function save(status: string, waitUntil: number?)
+	local now = clock()
+	local current = run :: Run.Run
+	savedAt = now
+	-- What the lobby pays out if this server never speaks again.
+	local everyone, ifLost, ifCrashed = {}, {}, {}
+	for _, mate in current.crew do
+		table.insert(everyone, mate.id)
+		ifLost[tostring(mate.id)] = RunConfig.consolation(current.depth)
+	end
+	for id, entry in Ledger.bank(Ledger.load(RunConfig, safe), everyone, current.pot) do
+		ifCrashed[tostring(id)] = entry.total
+	end
+	local record: Records.Record = { run = Run.save(current), items = safe, status = status, at = now, waitUntil = waitUntil, ifLost = ifLost, ifCrashed = ifCrashed }
+	task.spawn(function()
+		local ok, problem = pcall(Records.save, current.id, record)
+		if not ok then
+			warn("[RunDirector] the run could not be saved:", problem)
+		end
+	end)
+end
+
+local function saveHere()
+	safe = StorageService.Snapshot()
+	save("Running")
+end
+
+local function sit(player: Player)
+	local seat = CapsuleService.Parts().seats[player:GetAttribute("Seat") :: number]
+	local character, humanoid = player.Character, Body.humanoid(player)
+	if character and humanoid then
+		Body.unseat(character)
+		character:PivotTo(CapsuleService.Beside(player:GetAttribute("Seat") :: number))
+		if not seat.Occupant then
+			seat:Sit(humanoid)
+		end
+	end
+end
+
+local function down(player: Player)
+	local seen = ContractService.LastSeen(player.UserId)
+	CarryService.PutDown(player)
+	if ContractService.IsOpen() then
+		if seen and not seen.inside then
+			StorageService.Lose(player.UserId, seen.at)
+		end
+		if ContractService.Rescues() and seen then
+			CarryService.Down(player, seen.at)
+			CreatureService.Noise("Clatter", seen.at.Position, 60)
+			StateService.Tell(player, "DownCarry")
+			for _, other in crew() do
+				if other ~= player and Body.root(other) then
+					StateService.Tell(other, "MateDown", player.DisplayName)
+				end
+			end
+			return
+		end
+		StateService.Tell(player, "Down")
+	end
+	downUntil[player] = clock() + (if ContractService.IsOpen() then RunConfig.DownTime else 3)
+end
+
+-- A new character, in the player's own seat.
+local function wake(player: Player)
+	downUntil[player] = nil
+	CarryService.Clear(player)
+	player:LoadCharacterAsync()
+	task.wait() -- Roblox places the character once more after loading
+	local character = player.Character
+	local humanoid = Body.humanoid(player)
+	if not character or not humanoid then
+		return
+	end
+	for _, part in character:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.CollisionGroup = "Crew"
+		end
+	end
+	character.DescendantAdded:Connect(function(part)
+		if part:IsA("BasePart") then
+			part.CollisionGroup = "Crew"
+		end
+	end)
+	humanoid.BreakJointsOnDeath = false -- teammates may have to carry the body
+	humanoid.Died:Once(function()
+		down(player)
+	end)
+	ContractService.Prepare(player)
+	sit(player)
+	StorageService.Refresh(player)
+end
+
+-- Brings a player aboard: first arrival, late arrival or coming back after a disconnect.
+function RunDirector.Arrive(player: Player)
+	while player.Parent and player.Presence ~= Enum.PlayerPresence.Connected do
+		player:GetPropertyChangedSignal("Presence"):Wait()
+	end
+	local current = run
+	if not current or not player.Parent or greeted[player] == current then
+		return
+	end
+	greeted[player] = current
+	local mate = Run.mate(current, player.UserId)
+	if not mate and Vault.IsStandIn and #current.crew < RunConfig.MaxCrew then -- practice in Studio: anyone may join
+		mate = { id = player.UserId, seat = #current.crew + 1, here = false }
+		table.insert(current.crew, mate :: Run.Mate)
+	end
+	if not mate then
+		player:Kick("This capsule belongs to another crew.")
+		return
+	end
+	player:SetAttribute("Seat", mate.seat)
+	player.DevEnableMouseLock = false -- Shift is for sprinting
+	CapsuleService.SetName(mate.seat, player.DisplayName)
+	wake(player)
+	if run ~= current or not player.Parent then
+		return
+	end
+	local late = current.phase ~= "Boarding"
+	Run.arrive(current, player.UserId, clock())
+	if late then
+		StateService.Tell(player, "Late")
+	end
+end
+
+-- A player is gone. Outside, they drop what they carry. In the capsule it stays theirs.
+function RunDirector.Depart(player: Player)
+	greeted[player] = nil
+	downUntil[player] = nil
+	CarryService.PutDown(player)
+	CarryService.Clear(player)
+	local current = run
+	if not current or not Run.mate(current, player.UserId) then
+		return
+	end
+	local before = current.phase
+	local seen = ContractService.LastSeen(player.UserId)
+	if ContractService.IsOpen() and seen and not seen.inside then
+		StorageService.Lose(player.UserId, seen.at)
+	end
+	if not Run.leave(current, player.UserId, clock()) then
+		return
+	end
+	-- That was the last one. Back to the last safe room, and wait.
+	if before == "Contract" or before == "Travel" then
+		CapsuleService.SetDoors(false)
+		ContractService.Unload()
+		StorageService.Use(Ledger.load(RunConfig, safe))
+	else
+		safe = StorageService.Snapshot()
+	end
+	save("Waiting", clock() + RunConfig.EmptyWait)
+end
+
+local function publish()
+	local current = run :: Run.Run
+	local mates = {}
+	for _, mate in current.crew do
+		local player = Players:GetPlayerByUserId(mate.id)
+		local root = player and Body.root(player)
+		table.insert(mates, {
+			id = mate.id, seat = mate.seat, here = mate.here, name = if player then player.DisplayName else "Away",
+			vote = current.votes[mate.id], down = mate.here and root == nil, saved = player ~= nil and CarryService.Saved(player), aboard = root ~= nil and CapsuleService.Contains(root.Position),
+		})
+	end
+	StateService.SetTable("Crew", mates)
+	StateService.Set("Depth", current.depth)
+	StateService.Set("Damage", current.damage)
+	StateService.Set("Done", current.done)
+	StateService.Set("Pot", current.pot)
+	StateService.SetTable("Sheet", current.sheet)
+	StateService.SetTable("Offers", current.offers)
+	local ends, soon = current.endsAt, current.settleAt ~= nil
+	if soon and ends then
+		ends = math.min(ends, current.settleAt :: number)
+	end
+	if current.phase == "Contract" and ContractService.IsOpen() then
+		ends, soon = ContractService.EndsAt()
+	end
+	if holdUntil and ends and ends < clock() then
+		ends = nil -- the clock has nothing to count
+	end
+	StateService.Set("EndsAt", ends)
+	StateService.Set("Soon", soon)
+	StateService.Set("Job", ContractService.Phase())
+	StateService.Set("Target", ContractService.Target())
+	StateService.Set("Phase", current.phase)
+
+	local choices = CapsuleService.Parts().choices
+	choices.Return.ActionText = if current.phase == "Contract" then "Leave" else "Return"
+	choices.Return.Enabled = current.phase == "Vote" or (current.phase == "Contract" and ContractService.IsOpen() and ContractService.Target() == "Aboard")
+	choices.Deeper.Enabled = current.phase == "Vote" and Run.canDeepen(current)
+end
+
+local function finish()
+	local current = run :: Run.Run
+	local ledger = StorageService.Ledger()
+	local everyone, present = {}, Run.here(current)
+	for _, mate in current.crew do
+		table.insert(everyone, mate.id)
+	end
+	local kind = if current.outcome == "Failed" then why or "Abandoned" elseif current.missed then "Missed" else current.outcome
+	local pay: { [any]: Ledger.Pay }
+	if current.outcome == "Failed" then
+		Ledger.lose(ledger)
+		pay = {}
+		local sum = RunConfig.consolation(current.depth)
+		for _, id in everyone do
+			pay[id] = { own = 0, share = sum, total = sum }
+		end
+	else
+		pay = Ledger.bank(ledger, if #present > 0 then present else everyone, current.pot)
+	end
+
+	local totals, shown = {}, {}
+	for id, entry in pay do
+		totals[tostring(id)] = entry.total
+		shown[tostring(id)] = entry
+	end
+	-- The amounts are written down first. If a payment fails here, the lobby pays the same receipt later.
+	local record: Records.Record = { run = Run.save(current), items = {}, status = current.outcome :: string, at = clock(), pay = totals }
+	local kept, problem = pcall(Records.save, current.id, record)
+	if not kept then
+		warn("[RunDirector] the result could not be saved:", problem)
+	end
+	for id, entry in pay do
+		task.spawn(function()
+			if not pcall(Bank.pay, id, current.id, entry.total) then
+				local player = Players:GetPlayerByUserId(id)
+				if player then
+					StateService.Tell(player, "SaveFailed")
+				end
+			end
+		end)
+	end
+	-- Pictures last, so nothing on screen can ever stand between a crew and its pay.
+	StateService.SetTable("Ending", { kind = kind, pay = shown, depth = current.depth, done = current.done })
+	StorageService.Use(ledger)
+end
+
+local function close(result: string)
+	local current = run :: Run.Run
+	local forced, reason = ContractService.Ending()
+	why = reason
+	CapsuleService.SetDoors(false)
+	local left = CarryService.Left()
+	if result == "wiped" then
+		for _, player in crew() do
+			if not Body.root(player) then
+				downUntil[player] = math.min(downUntil[player] or math.huge, clock() + 3)
+			end
+		end
+	else
+		for _, player in crew() do
+			CarryService.PutDown(player)
+			ContractService.PutDown(player)
+			local root = Body.root(player)
+			if not root then
+				task.spawn(wake, player)
+			elseif not CapsuleService.Contains(root.Position) then
+				StorageService.Lose(player.UserId, root.CFrame)
+				sit(player)
+				StateService.Tell(player, "LeftOutside")
+			end
+		end
+	end
+	StorageService.Sweep()
+	Run.settleContract(current, result, forced, clock(), CarryService.Share(left))
+	if result == "won" and left > 0 then
+		for _, player in crew() do
+			StateService.Tell(player, "CrewLeft", math.floor(100 * (1 - CarryService.Share(left)) + 0.5))
+		end
+	end
+	if result ~= "wiped" then
+		task.delay(1.1, function() -- once the doors are shut
+			if run == current and (current.phase == "Vote" or current.phase == "Ended") then
+				ContractService.Unload()
+				for _, player in crew() do
+					ContractService.Prepare(player)
+				end
+			end
+		end)
+	end
+	if current.phase == "Vote" then
+		saveHere()
+	else
+		finish()
+	end
+end
+
+local function step()
+	local current, now = run :: Run.Run, clock()
+	local event = Run.tick(current, now)
+	if event == "travel" then
+		saveHere()
+		ContractService.Load(current.sheet)
+		if current.depth == 1 then
+			holdUntil = now + RunConfig.LoadWait
+		else
+			Run.ready(current)
+		end
+	elseif event == "open" then
+		saveHere()
+		ContractService.Open(now)
+		CapsuleService.SetDoors(true)
+	elseif event == "vote" or event == "offer" then
+		saveHere()
+	elseif event == "returned" or event == "failed" then
+		finish()
+	end
+	if holdUntil then
+		local everyone = true
+		for _, player in crew() do
+			everyone = everyone and watched[player] == true
+		end
+		if everyone or now >= holdUntil then
+			holdUntil = nil
+			Run.ready(current, now)
+		end
+	end
+	if current.phase == "Contract" then
+		CarryService.Step()
+		local result = ContractService.Step(crew(), now)
+		if result then
+			close(result)
+		end
+	end
+	for player, at in downUntil do
+		if now >= at or (current.phase ~= "Contract" and current.phase ~= "Ended") then
+			task.spawn(wake, player)
+		end
+	end
+	if current.phase ~= "Ended" and now - savedAt > 60 then
+		savedAt = now
+		task.spawn(pcall, Records.beat, current.id, now)
+	end
+	publish()
+end
+
+-- Requests: at most 8 in any 2 seconds. Anything else, or anything malformed, is ignored.
+local recent: { [Player]: { number } } = {}
+
+local function allowed(player: Player): boolean
+	local list, now = recent[player] or {}, os.clock()
+	recent[player] = list
+	while list[1] and now - list[1] > 2 do
+		table.remove(list, 1)
+	end
+	if #list >= 8 then
+		return false
+	end
+	table.insert(list, now)
+	return true
+end
+
+local function vote(player: Player, choice: any)
+	if run and Body.root(player) then
+		Run.vote(run, player.UserId, choice, clock())
+	end
+end
+
+local function leave(player: Player)
+	if run and run.phase == "Contract" then
+		local was = select(2, ContractService.EndsAt())
+		if ContractService.Leave(player, crew(), clock()) and not was then
+			for _, other in crew() do
+				StateService.Tell(other, "Leaving")
+			end
+		end
+	end
+end
+
+local function onRequest(player: Player, action: any, first: any, second: any)
+	if action == "Gait" then -- many small presses, with its own limit
+		GaitService.Ask(player, first)
+		return
+	end
+	if action == "Slot" then
+		StorageService.Select(player, first)
+		return
+	end
+	if action == "Loaded" then
+		watched[player] = true
+		return
+	end
+	local mate = run and Run.mate(run, player.UserId)
+	if not allowed(player) or not mate or not mate.here or (run :: Run.Run).phase == "Ended" then
+		return
+	elseif action == "Vote" then
+		vote(player, first)
+	elseif action == "Leave" then
+		leave(player)
+	elseif action == "Store" then
+		StorageService.Store(player, first, second)
+	elseif action == "Take" then
+		StorageService.Take(player, first)
+	elseif action == "Drop" then
+		if not CarryService.PutDown(player) and not ContractService.PutDown(player) then
+			StorageService.Drop(player, first)
+		end
+	end
+end
+
+local function board(new: Run.Run, items: { Ledger.Item })
+	why, holdUntil = nil, nil
+	CarryService.Reset()
+	ContractService.Unload()
+	CapsuleService.Build(new.capsule)
+	StorageService.Use(Ledger.load(RunConfig, items))
+	StorageService.Hook()
+	safe = items
+	local choices = CapsuleService.Parts().choices
+	choices.Return.Triggered:Connect(function(player)
+		if new.phase == "Contract" then
+			leave(player)
+		else
+			vote(player, "Return")
+		end
+	end)
+	choices.Deeper.Triggered:Connect(function(player)
+		vote(player, "Deeper")
+	end)
+	StateService.Set("Capsule", new.capsule)
+	StateService.Set("RunId", new.id)
+	StateService.Set("Ending", nil)
+	StateService.Set("Practice", Vault.IsStandIn)
+	run = new
+	for _, player in Players:GetPlayers() do
+		task.spawn(RunDirector.Arrive, player)
+	end
+end
+
+-- Continues the saved run with this ID, or starts it from the lobby's ticket. False when there is nothing left to play.
+local function resume(id: string): boolean
+	local record = Records.read(id)
+	if not record or Records.judge(record, clock()) ~= "play" then
+		return false
+	end
+	local saved = record.run
+	local new = if saved.fresh then Run.new(RunConfig, deal, id, saved.capsule, saved.crew, saved.seed, clock()) else Run.load(RunConfig, deal, saved, clock())
+	board(new, record.items)
+	save("Running")
+	return true
+end
+
+-- Studio has no lobby in front of this place, so whoever is here gets a ticket.
+-- Workspace attributes for testing: DevCrew (players to wait for), DevCapsule, DevSeed.
+local function practice()
+	while #Players:GetPlayers() < (workspace:GetAttribute("DevCrew") or 1) do
+		task.wait(0.2)
+	end
+	local ids = {}
+	for _, player in Players:GetPlayers() do
+		table.insert(ids, player.UserId)
+	end
+	local seed = workspace:GetAttribute("DevSeed") or os.time() % 100000
+	local id = `practice-{seed}-{math.floor(clock())}`
+	Records.open(id, workspace:GetAttribute("DevCapsule") or "Stapler", ids, seed, clock())
+	resume(id)
+end
+
+local function begin()
+	if Vault.IsStandIn then
+		practice()
+		return
+	end
+	local id = game.PrivateServerId
+	if id ~= "" and game.PrivateServerOwnerId == 0 and resume(id) then
+		return
+	end
+	-- Nothing to continue: this server was opened by accident or too late. The lobby settles any pay.
+	Players.PlayerAdded:Connect(function(player)
+		TravelService.ToLobby({ player })
+	end)
+	TravelService.ToLobby(Players:GetPlayers())
+end
+
+-- An empty server is the crew's own choice and already saved as Waiting. Any other shutdown is not their fault, so they are paid.
+function RunDirector.Close(reason: Enum.CloseReason)
+	if run and run.phase ~= "Ended" and reason ~= Enum.CloseReason.ServerEmpty then
+		Run.close(run)
+		StorageService.Sweep()
+		finish()
+	end
+end
+
+function RunDirector.Current(): Run.Run?
+	return run
+end
+
+function RunDirector.Init()
+	Players.CharacterAutoLoads = false
+	if not PhysicsService:IsCollisionGroupRegistered("Crew") then
+		PhysicsService:RegisterCollisionGroup("Crew")
+	end
+	PhysicsService:CollisionGroupSetCollidable("Crew", "Crew", false) -- nobody can block a doorway
+end
+
+function RunDirector.Start()
+	StateService.Request.OnServerEvent:Connect(onRequest)
+	Players.PlayerAdded:Connect(RunDirector.Arrive)
+	Players.PlayerRemoving:Connect(function(player)
+		recent[player], watched[player] = nil, nil
+		RunDirector.Depart(player)
+	end)
+	game:BindToClose(function(reason: Enum.CloseReason)
+		RunDirector.Close(reason)
+		task.wait(2) -- payments run side by side, give them a moment
+	end)
+	begin()
+	while run do
+		step()
+		if (run :: Run.Run).phase == "Ended" then
+			task.wait(RunConfig.ResultTime)
+			if not TravelService.ToLobby(Players:GetPlayers()) then
+				practice()
+			end
+		end
+		task.wait(0.1)
+	end
+end
+
+return RunDirector

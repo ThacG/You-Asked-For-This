@@ -1,0 +1,99 @@
+--!strict
+-- Every number for a run: time, depth, storage and pay. Change balance here and nowhere else.
+export type Loot = { name: string, value: number, odds: number, shape: string, size: Vector3, color: Color3, food: boolean?, meat: boolean?, heavy: boolean? }
+export type Depth = { reward: number, time: number, threats: number, twists: number, harder: { string } }
+
+local RunConfig = {
+	MaxCrew = 4,
+
+	-- Seconds
+	BoardWait = 40, -- how long the run waits for late players
+	EmptyWait = 600, -- how long it waits at the last safe room when everyone is gone
+	TravelTime = 6,
+	FirstTravel = 14, -- long enough for the loading screen and the cinematic, so nobody misses the doors opening
+	LoadWait = 45, -- the first doors stay shut until everybody has loaded and seen the film, but never longer than this
+	VoteTime = 30,
+	OfferTime = 20,
+	SettleTime = 3, -- once everyone has voted, this long to change their mind
+	ResultTime = 10,
+	LeaveTime = 10, -- from pressing LEAVE until the doors shut
+	LeaveTogether = 3, -- the same when the whole crew is already aboard
+	DownTime = 12, -- a downed player wakes up in their seat after this
+	ContractTime = 75,
+	MinTime = 0.8, -- all the time cuts together never leave less than this share
+	FairTime = 1.5, -- a contract needs at least this many times its measured solo time
+	SoloTime = { Supermarket = 15 }, -- one player, objective only. Measured at 11 on foot, plus time to wait for threats.
+
+	-- Moving. Sprinting is loud, walking is quiet and sneaking is silent.
+	Speed = { Walk = 16, Sprint = 21, Sneak = 8, Carry = 12 }, -- Carry: with both arms full, such as a teammate, the chicken or heavy loot
+	Energy = { Lasts = 4, Back = 8, Again = 0.35 }, -- seconds of sprint, seconds to refill, share needed after running dry
+
+	-- Storage
+	HandSlots = 4,
+	LockerSlots = 4,
+	CargoSlots = 12,
+
+	-- Pay
+	ContractPay = 40,
+	LeftBehind = 0.2, -- share of a contract's pay lost for every downed teammate left outside
+	OvertimePay = 1.25,
+	OvertimeTime = 0.85,
+	Consolation = 10, -- plus this much for every depth after the first
+	ConsolationStep = 5,
+
+	-- Loot on the shop floor: this many, plus this many for each crew member and each threat. Odds are relative.
+	LootBase = 5,
+	LootPerPlayer = 4,
+	LootPerThreat = 2, -- danger is worth something
+	Loot = {
+		Beans = { name = "Dented beans", value = 8, odds = 5, shape = "Cylinder", size = Vector3.new(1.4, 1, 1), color = Color3.fromHex("D8653A"), food = true },
+		Mug = { name = "Company mug", value = 10, odds = 5, shape = "Cylinder", size = Vector3.new(1.1, 0.9, 0.9), color = Color3.fromHex("F4EFE2") },
+		Fish = { name = "Suspicious fish", value = 14, odds = 4, shape = "Block", size = Vector3.new(1.8, 0.7, 0.5), color = Color3.fromHex("7FB3C8"), food = true, meat = true },
+		Pizza = { name = "Frozen pizza", value = 16, odds = 4, shape = "Block", size = Vector3.new(1.6, 0.3, 1.6), color = Color3.fromHex("E8B04A"), food = true },
+		Cheese = { name = "Fancy cheese", value = 20, odds = 3, shape = "Wedge", size = Vector3.new(1, 1, 1.5), color = Color3.fromHex("FFD84D"), food = true },
+		Plush = { name = "Squid plush", value = 26, odds = 3, shape = "Ball", size = Vector3.new(1.4, 1.4, 1.4), color = Color3.fromHex("C96BC9") },
+		Pineapple = { name = "Frozen pineapple", value = 40, odds = 2, shape = "Ball", size = Vector3.new(1.3, 1.3, 1.3), color = Color3.fromHex("8FE0D0"), food = true },
+		Briefcase = { name = "Squeaking briefcase", value = 60, odds = 1, shape = "Block", size = Vector3.new(1.6, 1.1, 0.5), color = Color3.fromHex("6B4630") },
+		Meat = { name = "Mystery meat crate", value = 75, odds = 1, shape = "Block", size = Vector3.new(2.4, 1.6, 1.8), color = Color3.fromHex("A8483E"), food = true, meat = true, heavy = true },
+		Register = { name = "Cash register", value = 95, odds = 1, shape = "Block", size = Vector3.new(2.2, 1.8, 1.9), color = Color3.fromHex("8C9AA3"), heavy = true },
+	} :: { [string]: Loot },
+
+	-- Threats
+	HitDamage = 35, -- a hit also knocks the item in your hand loose and sends you back
+	Bite = 35, -- creature attacks cost health and nothing else
+	Charge = 45, -- plus a push, because it ran into you
+	HitRest = 1.5, -- seconds before the same player can be hit again
+	TalkEvery = 7, -- how often the talking objective gives someone away
+	LowGravity = 55,
+	LowGravityJump = 15,
+	FloatHeight = 13, -- how far loot drifts up in low gravity. Too high to reach without a jump.
+
+	-- Depths past DepthLimit are designed but not built. The crew can only return from there.
+	DepthLimit = 3,
+	Depths = {
+		{ reward = 1, time = 1, threats = 0, twists = 0, harder = { "Normal rules" } },
+		{ reward = 1.5, time = 0.9, threats = 1, twists = 0, harder = { "One more threat", "10% less time" } },
+		{ reward = 2, time = 0.9, threats = 1, twists = 1, harder = { "One more threat", "10% less time", "One strange twist" } },
+		{ reward = 3, time = 0.9, threats = 1, twists = 1, harder = { "Smarter creatures", "An extra objective" } },
+		{ reward = 3.25, time = 0.9, threats = 1, twists = 2, harder = { "Two twists", "Something big might show up" } },
+	} :: { Depth },
+	RewardStep = 0.25, -- for each depth after the last row
+	RewardCap = 4.5,
+}
+
+function RunConfig.depth(depth: number): Depth
+	local rows = RunConfig.Depths
+	local row = rows[math.min(depth, #rows)]
+	if depth <= #rows then
+		return row
+	end
+	local deeper = table.clone(row)
+	deeper.reward = math.min(RunConfig.RewardCap, row.reward + RunConfig.RewardStep * (depth - #rows))
+	return deeper
+end
+
+function RunConfig.consolation(depth: number): number
+	return RunConfig.Consolation + RunConfig.ConsolationStep * (depth - 1)
+end
+
+return RunConfig

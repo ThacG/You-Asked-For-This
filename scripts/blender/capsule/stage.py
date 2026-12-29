@@ -1,0 +1,98 @@
+"""Puts the capsule, loot, window, film and shop pieces into Studio's local content folder and writes a module that builds the MeshParts.
+
+Local preview only, nothing is uploaded. Usage: python stage.py  (needs NumPy), then run the printed line in Studio, in Edit.
+Each piece becomes one MeshPart per surface: Body takes its colours from the palette picture, Glow_* parts shine.
+"""
+import json
+import pathlib
+import shutil
+import sys
+import winreg
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+LOCAL = ROOT / "assets/.local/CapsuleRun"
+FOLDER = "doubleg_run"
+SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": "Window/models", "FilmPieces": "Film/models", "ShopPieces": "Shop/models"}
+LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
+sys.path.insert(0, str(ROOT / "maps/BossDeskLobby"))
+from dress import item, mesh_bytes
+
+import numpy as np
+
+BUILD = """local GLOW = { warm = "FFD79A", mint = "3A8C6E", cyan = "2F7FB0", red = "B8281E", state = "B8281E", violet = "6A4FD0", pink = "D0508A", yellow = "E0A030" }
+-- Neon burns brighter than its colour, so these are darker than they look.
+return function()
+	local AssetService, Http = game:GetService("AssetService"), game:GetService("HttpService")
+	local home, count = game:GetService("ReplicatedStorage"), 0
+	for set, pieces in Http:JSONDecode([[__DATA__]]) do
+		local old = home:FindFirstChild(set)
+		if old then
+			old:Destroy()
+		end
+		local folder = Instance.new("Folder")
+		folder.Name = set
+		for _, v in pieces do
+			local part = AssetService:CreateMeshPartAsync(Content.fromUri("rbxasset://textures/doubleg_run/" .. v.file), { CollisionFidelity = Enum.CollisionFidelity.Box })
+			part.Name, part.Size = v.name, Vector3.new(unpack(v.size))
+			local glow = string.match(v.surface, "^Glow_(.+)")
+			if glow then
+				part.Material, part.Color, part.CastShadow = Enum.Material.Neon, Color3.fromHex(GLOW[glow]), false
+			elseif v.surface == "Glass" then
+				part.Material, part.Color, part.Transparency = Enum.Material.Glass, Color3.fromHex("CFEFFF"), 0.7
+			elseif v.surface ~= "Body" then
+				part.Material, part.TextureID, part.Color = Enum.Material.SmoothPlastic, "rbxasset://textures/doubleg_run/Film" .. v.surface .. ".png", Color3.new(1, 1, 1)
+			else
+				part.Material, part.TextureID, part.Color = Enum.Material.SmoothPlastic, "rbxasset://textures/doubleg_run/CreaturePalette.png", Color3.new(1, 1, 1)
+			end
+			part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
+			part:SetAttribute("Centre", Vector3.new(unpack(v.centre)))
+			part:SetAttribute("Surface", v.surface)
+			part.Parent = folder
+			count += 1
+		end
+		folder.Parent = home
+	end
+	return count .. " pieces"
+end"""
+
+
+def main():
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Roblox\RobloxStudio") as k:
+        dst = pathlib.Path(winreg.QueryValueEx(k, "ContentFolder")[0]) / "textures" / FOLDER
+    data = {}
+    for name, where in SETS.items():
+        rows = data[name] = []
+        for f in sorted((LOCAL / where).glob("*.json")) + ([ROOT / f"assets/.local/BossDesk/models/{n}.json" for n in LOBBY] if name == "FilmPieces" else []):
+            npz = f.with_suffix(".npz")
+            tag = int(npz.stat().st_mtime) % 10 ** 7                # Studio remembers files by name
+            blob = np.load(npz)
+            for stale in dst.glob(f"{name}-{f.stem}-*.mesh"):
+                stale.unlink()
+            for surface, p in json.loads(f.read_text())["parts"].items():
+                file = f"{name}-{f.stem}-{surface}-{tag}.mesh"
+                (dst / file).write_bytes(mesh_bytes(blob[surface]))
+                rows.append({"name": f.stem, "surface": surface, "file": file, "centre": p["centre"], "size": p["size"]})
+    for f in (ROOT / "vfx/CapsuleLaunch/baked").glob("*.png"):
+        shutil.copyfile(f, dst / f"FilmFx{f.name}")
+    for name, art in {"City": "CityA", "Wood": "Wood", "WoodDark": "WoodDark", "Desk": "Desk", "Cork": "Cork"}.items():
+        shutil.copyfile(ROOT / f"assets/.local/BossDesk/textures/{art}.png", dst / f"Film{name}.png")
+    for f in (LOCAL / "Film/audio").glob("*.mp3"):
+        shutil.copyfile(f, dst / f.name)
+    for f in (ROOT / "vfx/SpaceSky/baked").glob("*.png"):           # six faces per sky, Ft has a second one for when the crew is parked
+        shutil.copyfile(f, dst / f"{f.stem if f.stem.startswith('Planet') else 'Sky' + f.stem}.png")
+    for f in (ROOT / "vfx/ShopSurfaces/baked").glob("*.png"):
+        shutil.copyfile(f, dst / f"ShopSurface{f.name}")
+    for f in (ROOT / "vfx/CapsuleRun/baked").glob("*.png"):
+        shutil.copyfile(f, dst / f"Fx{f.name}")
+    for f in (LOCAL / "audio").glob("*.mp3"):
+        shutil.copyfile(f, dst / f.name)
+    n = 1 + max([int(f.stem[4:]) for f in dst.glob("Room*.rbxmx")] or [0])
+    for f in dst.glob("Room*.rbxmx"):
+        f.unlink()
+    (dst / f"Room{n}.rbxmx").write_text(f'<roblox version="4">{item("Room", text=BUILD.replace("__DATA__", json.dumps(data)))}</roblox>', encoding="utf-8")
+    print({k: len(v) for k, v in data.items()})
+    print(f'return require(game:GetObjects("rbxasset://textures/{FOLDER}/Room{n}.rbxmx")[1])()')
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,449 @@
+--!strict
+-- One contract at a time: loads its map, runs its threats and twists, and counts who is aboard. The rules are in Contract.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Body = require(script.Parent.Parent.Body)
+local CapsuleService = require(script.Parent.CapsuleService)
+local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
+local CreatureService = require(script.Parent.CreatureService)
+local LootArt = require(ReplicatedStorage.Run.LootArt)
+local RunConfig = require(ReplicatedStorage.Run.RunConfig)
+local RunText = require(ReplicatedStorage.Run.RunText)
+local StateService = require(script.Parent.StateService)
+local StorageService = require(script.Parent.StorageService)
+local Threats = require(ReplicatedStorage.Run.Threats)
+
+local ContractService = {}
+
+type Threat = { path: Threats.Threat, part: BasePart, reach: number }
+local map: any, sheet: any, round: any, bird: Model?
+local threats: { Threat } = {}
+local hitAt: { [Player]: number } = {}
+local last: { [number]: { at: CFrame, inside: boolean } } = {} -- where each crew member was last seen alive
+local carrier: Player? -- has the caught bird in both arms
+local delivered = false
+local talkAt = 0
+local normalGravity = workspace.Gravity
+local HOLD = CFrame.new(0, -0.45, -2) * CFrame.Angles(0, math.rad(65), 0) -- in both arms, half turned so everyone sees its face
+
+local function has(twist: string): boolean
+	return sheet ~= nil and table.find(sheet.twists, twist) ~= nil
+end
+
+local function makeBird(at: CFrame): Model
+	local duck = sheet.spec.target == "Duck"
+	local model = Instance.new("Model")
+	model.Name = sheet.spec.target
+	local function piece(name: string, size: Vector3, offset: Vector3, color: string, ball: boolean?): Part
+		local part = Instance.new("Part")
+		part.Name, part.Size, part.CFrame, part.Color = name, size, at * CFrame.new(offset), Color3.fromHex(color)
+		part.Shape = if ball then Enum.PartType.Ball else Enum.PartType.Block
+		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.Massless = true, false, false, false, true
+		part.TopSurface, part.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
+		part.Parent = model
+		return part
+	end
+	local body = piece("Body", Vector3.new(3, 3, 3), Vector3.zero, if duck then "FFE345" else "FFFFEF", true)
+	piece("Beak", Vector3.new(1, 0.5, 1), Vector3.new(0, 0, -1.4), "FF943B")
+	if not duck then
+		piece("Comb", Vector3.new(0.5, 0.8, 1), Vector3.new(0, 1.5, 0), "EA4558")
+	end
+	for _, x in { -0.6, 0.6 } do
+		piece("Eye", Vector3.new(0.3, 0.3, 0.27), Vector3.new(x, 0.55, -1.25), "192438")
+	end
+	model.PrimaryPart = body
+	local bubble = Instance.new("BillboardGui")
+	bubble.Name, bubble.Size, bubble.StudsOffset, bubble.AlwaysOnTop, bubble.Enabled = "Bubble", UDim2.fromScale(16, 2.4), Vector3.new(0, 4, 0), true, false
+	bubble.MaxDistance = 160
+	local words = Instance.new("TextLabel")
+	words.Name, words.Size, words.TextScaled = "Words", UDim2.fromScale(1, 1), true
+	words.BackgroundColor3, words.TextColor3 = Color3.fromHex("FFF4D3"), Color3.fromHex("202440")
+	words.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
+	words.Parent, bubble.Parent = bubble, body
+	return model
+end
+
+-- The caught bird fills both arms, waits on the floor where it was put down, or stands on the control once it is aboard.
+local function place(player: Player?, at: CFrame?)
+	local body = bird and bird.PrimaryPart
+	if carrier then
+		carrier:SetAttribute("Carrying", nil)
+		StorageService.Refresh(carrier)
+	end
+	carrier = player
+	if not bird or not body then
+		return
+	end
+	local old = body:FindFirstChild("Hold")
+	if old then
+		old:Destroy()
+	end
+	body.Anchored = true
+	local prompt = body:FindFirstChild("Catch") :: ProximityPrompt?
+	if prompt then
+		prompt.Enabled, prompt.ActionText = player == nil and not delivered, "Pick up"
+	end
+	CreatureService.Held(player ~= nil)
+	local root = player and Body.root(player)
+	if player and root then
+		player:SetAttribute("Carrying", bird.Name)
+		StorageService.Refresh(player)
+		for _, part in bird:GetChildren() do
+			if part:IsA("BasePart") and part ~= body then
+				local join = part:FindFirstChildOfClass("WeldConstraint") or Instance.new("WeldConstraint")
+				join.Part0, join.Part1, join.Parent = body, part, part
+				part.Anchored = false
+			end
+		end
+		bird:PivotTo(root.CFrame * HOLD)
+		local weld = Instance.new("WeldConstraint")
+		weld.Name, weld.Part0, weld.Part1, weld.Parent = "Hold", root, body, body
+		body.Anchored = false
+	elseif delivered then
+		bird:PivotTo(CapsuleService.Origin * CFrame.new(0, 4.6, -5.8) * CFrame.Angles(0, math.pi, 0))
+	elseif at then
+		local inside = CapsuleService.Contains(at.Position)
+		local _, turn = at:ToOrientation()
+		bird:PivotTo(CFrame.new(at.X, (if inside then CapsuleService.Origin.Y else CapsuleService.Threshold.Y) + 1.5, at.Z) * CFrame.Angles(0, turn, 0))
+	end
+end
+
+-- Puts the bird down in front of whoever carries it. False when they do not.
+function ContractService.PutDown(player: Player): boolean
+	if carrier ~= player then
+		return false
+	end
+	local root = Body.root(player)
+	place(nil, if root then root.CFrame * CFrame.new(0, 0, -1.5) else last[player.UserId].at)
+	return true
+end
+
+local function say(line: string)
+	local bubble: any = bird and bird.PrimaryPart and bird.PrimaryPart:FindFirstChild("Bubble")
+	if bubble then
+		bubble.Words.Text = line
+		bubble.Enabled = true
+		task.delay(3, function()
+			if bubble.Parent and bubble.Words.Text == line then
+				bubble.Enabled = false
+			end
+		end)
+	end
+end
+
+local function addThreat(kind: string, path: { [string]: any })
+	local look = Threats.Kinds[kind]
+	local full: Threats.Threat = { kind = kind, axis = path.axis, from = path.from, to = path.to, period = path.period, offset = path.offset or 0, home = path.lane, lureFrom = path.lane, lureTo = path.lane, lureAt = 0 }
+	-- The painted lane is the warning: it shows where the threat runs before it arrives.
+	local middle, long = (full.from + full.to) / 2, full.to - full.from
+	local lane = Instance.new("Part")
+	lane.Name, lane.Anchored, lane.CanCollide, lane.CanQuery, lane.CanTouch = "Lane", true, false, false, false
+	lane.Size = if full.axis == "X" then Vector3.new(long, 0.05, look.size.Z) else Vector3.new(look.size.X, 0.05, long)
+	lane.CFrame = map.place(if full.axis == "X" then Vector3.new(middle, -0.07, path.lane) else Vector3.new(path.lane, -0.07, middle))
+	lane.Color, lane.Transparency, lane.Material = look.color, 0.65, Enum.Material.SmoothPlastic
+	lane.Parent = map.folder
+	-- Clients move this part themselves, so the server copy stays where it is.
+	local part = Instance.new("Part")
+	part.Name, part.Size, part.Color, part.Material = "Threat", look.size, look.color, Enum.Material.Neon
+	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
+	part.CFrame = map.place(Threats.at(full, workspace:GetServerTimeNow()) + Vector3.yAxis * look.size.Y / 2)
+	Threats.write(full, part)
+	part.Parent = map.folder
+	table.insert(threats, { path = full, part = part, reach = look.reach })
+end
+
+function ContractService.Unload()
+	if carrier then
+		place(nil)
+	end
+	CreatureService.Unload()
+	if bird then
+		bird:Destroy()
+	end
+	if map then
+		map.folder:Destroy()
+	end
+	table.clear(threats)
+	map, bird, round, sheet, delivered = nil, nil, nil, nil, false
+	workspace.Gravity = normalGravity
+end
+
+function ContractService.Catch(player: Player): boolean
+	local now = workspace:GetServerTimeNow()
+	local body = bird and bird.PrimaryPart
+	if not ContractService.IsOpen() or now >= round.deadline or carrier or delivered or not body or not Body.near(player, body.Position, 11) then
+		return false
+	elseif player:GetAttribute("Carrying") then
+		StateService.Tell(player, "ArmsFull")
+		return false
+	end
+	if round.phase == "search" then
+		Contract.step(round, now, "catch", true)
+		CreatureService.Caught()
+		for _, other in Players:GetPlayers() do
+			StateService.Tell(other, "JobDone")
+		end
+	end
+	place(player)
+	return true
+end
+
+-- "Loose", "Carried", "Floor" or "Aboard".
+function ContractService.Target(): string
+	return if delivered then "Aboard" elseif carrier then "Carried" elseif round and round.phase == "returning" then "Floor" else "Loose"
+end
+
+-- Builds everything while the doors are still shut.
+function ContractService.Load(newSheet: any)
+	ContractService.Unload()
+	sheet = newSheet
+	local random = Random.new(sheet.seed)
+	-- The generated shop is for Studio until its playtest passes: Workspace attribute BigShop.
+	local big = sheet.spec.location == "Supermarket" and RunService:IsStudio() and workspace:GetAttribute("BigShop") == true
+	map = (require :: any)(script.Parent.Parent.Maps[if big then "BigShop" else sheet.spec.location]).Build(CapsuleService.Threshold, sheet.seed)
+	if map.seconds then -- a bigger map needs a longer clock, with the same cuts
+		sheet.share = sheet.share or sheet.seconds / RunConfig.ContractTime
+		sheet.seconds, sheet.big, sheet.threats = math.floor(map.seconds * sheet.share + 0.5), true, 1
+		sheet.spec = table.clone(sheet.spec)
+		sheet.spec.target = "Chicken" -- the only animal that can live in there so far
+	end
+	map.folder:SetAttribute("Turn", CapsuleService.Threshold) -- clients need it to place threats
+	map.folder.Parent = workspace
+
+	local kinds, total = {}, 0
+	for kind, look in RunConfig.Loot do
+		table.insert(kinds, kind)
+		total += look.odds
+	end
+	table.sort(kinds)
+	local spots = table.clone(map.loot)
+	for _ = 1, math.min(math.floor(sheet.loot * (map.lootShare or 1)), #spots) do
+		local at = table.remove(spots, random:NextInteger(1, #spots)) :: Vector3
+		local roll, pick = random:NextNumber(0, total), kinds[1]
+		for _, kind in kinds do
+			roll -= RunConfig.Loot[kind].odds
+			if roll <= 0 then
+				pick = kind
+				break
+			end
+		end
+		local lift = if has("LowGravity") then Vector3.yAxis * RunConfig.FloatHeight else Vector3.zero
+		StorageService.Spawn(pick, math.floor(RunConfig.Loot[pick].value * RunConfig.depth(sheet.depth).reward + 0.5), map.place(Vector3.new(at.X, LootArt.height(pick) / 2 - 0.05, at.Z) + lift) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
+	end
+
+	if map.calm then
+		bird = CreatureService.Load(map, sheet.seed, sheet.depth)
+	else
+		bird = makeBird(map.place(map.objective[random:NextInteger(1, #map.objective)]))
+	end
+	local body = (bird :: Model).PrimaryPart
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "Catch"
+	prompt.ObjectText, prompt.ActionText = sheet.spec.target, sheet.spec.objective
+	prompt.MaxActivationDistance, prompt.HoldDuration, prompt.RequiresLineOfSight = 8, 0.35, false
+	prompt.Parent = body
+	prompt.Triggered:Connect(ContractService.Catch);
+	(bird :: Model).Parent = map.folder
+
+	if map.calm then
+		return
+	end
+	if sheet.spec.hazard == "Microwave" then
+		addThreat("Microwave", { axis = "X", from = -31, to = 31, period = 3.9, lane = 25 })
+	end
+	local trolleys = { { lane = 5, offset = 0 }, { lane = -5, offset = 0.5 }, { lane = 0, offset = 0.25 } }
+	for index = 1, math.min(sheet.threats - #threats, #trolleys) do
+		addThreat("Trolley", { axis = "Z", from = 12, to = 58, period = 6, lane = trolleys[index].lane, offset = trolleys[index].offset })
+	end
+end
+
+-- Low gravity needs stronger legs too, because Roblox keeps the jump height the same.
+function ContractService.Prepare(player: Player)
+	local humanoid = Body.humanoid(player)
+	if humanoid then
+		humanoid.UseJumpPower = false
+		humanoid.JumpHeight = if round and has("LowGravity") then RunConfig.LowGravityJump else 7.2
+	end
+end
+
+function ContractService.Open(now: number)
+	round = Contract.begin(sheet.spec, now, sheet.seconds)
+	CreatureService.Open()
+	talkAt = now + 4
+	table.clear(hitAt)
+	if has("LowGravity") then
+		workspace.Gravity = RunConfig.LowGravity
+	end
+	for _, player in Players:GetPlayers() do
+		ContractService.Prepare(player)
+	end
+end
+
+function ContractService.IsOpen(): boolean
+	return round ~= nil and (round.phase == "search" or round.phase == "returning")
+end
+
+-- In the big shop nobody wakes up during a contract. Teammates carry each other.
+function ContractService.Rescues(): boolean
+	return map ~= nil and map.calm == true
+end
+
+function ContractService.Phase(): string?
+	return if round then round.phase else nil
+end
+
+-- When the doors shut: the clock, or an earlier departure.
+function ContractService.EndsAt(): (number, boolean)
+	return math.min(round.deadline, round.leaveAt or math.huge), round.leaveAt ~= nil
+end
+
+local function count(crew: { Player }): { alive: number, aboard: number, delivered: boolean }
+	local result = { alive = 0, aboard = 0, delivered = delivered }
+	for _, player in crew do
+		local root = Body.root(player)
+		if root then
+			local inside = CapsuleService.Contains(root.Position)
+			last[player.UserId] = { at = root.CFrame, inside = inside }
+			result.alive += 1
+			result.aboard += if inside then 1 else 0
+		end
+	end
+	return result
+end
+
+function ContractService.LastSeen(userId: number): { at: CFrame, inside: boolean }?
+	return last[userId]
+end
+
+local function hit(player: Player, now: number)
+	hitAt[player] = now
+	local root, humanoid = Body.root(player), Body.humanoid(player)
+	if not root or not humanoid then
+		return
+	end
+	local dropped = StorageService.Lose(player.UserId, root.CFrame, player:GetAttribute("Slot"))
+	humanoid:TakeDamage(RunConfig.HitDamage)
+	if humanoid.Health > 0 then
+		local back = if round.phase == "search" then map.setback.near else map.setback.far
+		local character = player.Character :: Model
+		character:PivotTo(map.place(back))
+		StateService.Tell(player, if dropped then "HitDropped" else "Hit")
+	end
+end
+
+-- A creature got somebody. It costs health and nothing else, except that a charge also throws you.
+local function strike(player: Player, how: string, away: Vector3)
+	local now = workspace:GetServerTimeNow()
+	local root, humanoid = Body.root(player), Body.humanoid(player)
+	if not ContractService.IsOpen() or not root or not humanoid or now - (hitAt[player] or 0) < RunConfig.HitRest or CapsuleService.Contains(root.Position) then
+		return
+	end
+	hitAt[player] = now
+	humanoid:TakeDamage(if how == "Charge" then RunConfig.Charge else RunConfig.Bite)
+	if humanoid.Health > 0 then
+		StateService.Tell(player, how, away)
+	end
+end
+
+local function dangers(crew: { Player }, now: number)
+	for _, player in crew do
+		local root = Body.root(player)
+		if root and now - (hitAt[player] or 0) >= RunConfig.HitRest and not CapsuleService.Contains(root.Position) then
+			for _, threat in threats do
+				local at = map.place(Threats.at(threat.path, now) + Vector3.yAxis * 2).Position
+				if (root.Position - at).Magnitude < threat.reach then
+					hit(player, now)
+					break
+				end
+			end
+		end
+	end
+end
+
+-- Gives away whoever is closest to the bird, or carrying it. Threats drift toward that spot for a moment.
+local function chatter(crew: { Player }, now: number)
+	if now < talkAt then
+		return
+	end
+	talkAt = now + RunConfig.TalkEvery
+	local from = (bird :: Model):GetPivot().Position
+	local best: BasePart?, near = nil, math.huge
+	for _, player in crew do
+		local root = Body.root(player)
+		if root and not CapsuleService.Contains(root.Position) and (root.Position - from).Magnitude < near then
+			best, near = root, (root.Position - from).Magnitude
+		end
+	end
+	local lines = if best then RunText.Chatter.Lure else RunText.Chatter.Idle
+	say(lines[math.random(#lines)])
+	if not best then
+		return
+	end
+	local flat = map.place(Vector3.zero):PointToObjectSpace(best.Position)
+	for _, threat in threats do
+		if threat.path.axis == "X" then
+			Threats.lure(threat.path, math.clamp(flat.Z, 10, 78), now)
+		else
+			Threats.lure(threat.path, math.clamp(-flat.X, -35, 35), now)
+		end
+		Threats.write(threat.path, threat.part)
+		local path, part = threat.path, threat.part
+		task.delay(4, function()
+			if part.Parent then
+				Threats.lure(path, path.home, workspace:GetServerTimeNow())
+				Threats.write(path, part)
+			end
+		end)
+	end
+end
+
+-- Returns "won", "missed" or "wiped" once, when the doors shut.
+function ContractService.Step(crew: { Player }, now: number): string?
+	if not ContractService.IsOpen() then
+		return nil
+	end
+	dangers(crew, now)
+	if carrier then
+		local root = Body.root(carrier)
+		if not root then -- down or gone: it stays where they were
+			place(nil, last[carrier.UserId].at)
+			for _, player in crew do
+				StateService.Tell(player, "TargetDown")
+			end
+		elseif CapsuleService.Contains(root.Position) then
+			delivered = true
+			place(nil)
+			for _, player in crew do
+				StateService.Tell(player, "Delivered")
+			end
+		end
+	end
+	if has("Talker") and not map.calm then
+		chatter(crew, now)
+	end
+	local result = Contract.watch(round, now, count(crew))
+	return if result == "search" or result == "returning" then nil else result
+end
+
+function ContractService.Start()
+	CreatureService.Hit = strike
+end
+
+function ContractService.Ending(): (boolean, string?)
+	return round.forced == true, round.why
+end
+
+function ContractService.Leave(player: Player, crew: { Player }, now: number): boolean
+	local root = Body.root(player)
+	if not ContractService.IsOpen() or not root or not CapsuleService.Contains(root.Position) then
+		return false
+	elseif not delivered then
+		StateService.Tell(player, "NotDone")
+		return false
+	end
+	return Contract.leave(RunConfig, round, now, count(crew))
+end
+
+return ContractService

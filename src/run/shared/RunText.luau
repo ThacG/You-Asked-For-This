@@ -1,0 +1,96 @@
+--!strict
+-- Every word players read during a run, except names from RunConfig and Capsules.
+local RunText = {}
+
+function RunText.money(amount: number): string
+	return `${amount}`
+end
+
+function RunText.clock(seconds: number): string
+	local left = math.max(0, math.ceil(seconds))
+	return if left >= 60 then string.format("%d:%02d", left // 60, left % 60) else `{left}s`
+end
+
+RunText.Twists = {
+	LowGravity = { name = "LOW GRAVITY", tip = "Loot floats. Jump for it." },
+	Talker = { name = "TALKING OBJECTIVE", tip = "It tells threats where you are." },
+}
+
+RunText.Phases = {
+	Boarding = "WAITING FOR THE CREW",
+	Travel = "ON THE WAY",
+	Contract = "ON THE JOB",
+	Vote = "RETURN OR GO DEEPER?",
+	Offer = "PICK THE NEXT CONTRACT",
+	Ended = "RUN OVER",
+}
+
+-- One line per notice: title, body, and which signal colour to use.
+RunText.Notices = {
+	HandsFull = { "POCKETS FULL", "You can carry four things. Drop one or go back.", "info" },
+	ArmsFull = { "BOTH ARMS FULL", "Put that down first.", "info" },
+	Full = { "FULL", "No room left. You still carry the rest.", "warn" },
+	Taken = { "TAKEN", "Something is already there.", "warn" },
+	NotYours = { "NOT YOUR LOCKER", "Only its owner can open it.", "warn" },
+	Gone = { "GONE", "Somebody was faster.", "info" },
+	DropInside = { "NO LITTERING", "Put it in your locker or on a cargo shelf.", "info" },
+	Hit = { "OUCH", "Watch the painted lanes.", "danger" },
+	HitDropped = { "OUCH", "You dropped what was in your hand.", "danger" },
+	Down = { "YOU ARE DOWN", "You will wake up in your seat.", "danger" },
+	DownCarry = { "YOU ARE DOWN", "A teammate can carry you to the capsule.", "danger" },
+	MateDown = { "TEAMMATE DOWN", "Carry %s to the capsule.", "danger" },
+	PickedUp = { "GOING FOR A RIDE", "A teammate is carrying you.", "info" },
+	Saved = { "SAVED", "You wake up when the doors shut.", "good" },
+	SavedMate = { "CREW SAVED", "They wake up when the doors shut.", "good" },
+	CrewLeft = { "CREW LEFT BEHIND", "Head office takes %d%% off the contract pay.", "warn" },
+	Bite = { "BITTEN", "Running is not enough. Hide, or use a staff door.", "danger" },
+	Charge = { "RAMMED", "It runs where you are heading. Turn back as it lets go.", "danger" },
+	LeftOutside = { "LEFT OUTSIDE", "You woke up in your seat, empty-handed.", "warn" },
+	JobDone = { "CAUGHT", "Carry it to the capsule. It will not shut up.", "warn" },
+	TargetDown = { "IT IS ON THE FLOOR", "Somebody pick it up. It is worth your pay.", "warn" },
+	Delivered = { "JOB DONE", "It is aboard. Press LEAVE, or go back for more loot.", "good" },
+	Leaving = { "DOORS CLOSING", "Get aboard now.", "danger" },
+	NotDone = { "NOT YET", "Bring it aboard first.", "info" },
+	Late = { "WELCOME BACK", "Your seat and locker are where you left them.", "good" },
+	SaveFailed = { "PAY IS LATE", "It is safe and arrives in the lobby.", "warn" },
+} :: { [string]: { string } }
+
+RunText.Endings = {
+	Returned = { "SHIFT OVER", "Everything aboard is banked." },
+	Missed = { "CONTRACT MISSED", "Head office wants you back. Your loot is banked, but there is no contract pay." },
+	Closed = { "SERVER CLOSING", "Not your fault. Everything aboard is banked." },
+	Down = { "THE WHOLE CREW IS DOWN", "The loot is lost. Head office sends its regards." },
+	LeftBehind = { "THE CAPSULE LEFT EMPTY", "Nobody was aboard. The loot is lost." },
+	Abandoned = { "RUN ABANDONED", "Nobody came back in time. The loot is lost." },
+}
+
+-- What the chicken's bubble says. The sound carries the feeling, the words are for anyone who cannot hear it.
+RunText.Chicken = {
+	Cluck = { "Bok.", "Bok bok.", "Buk-buk-buk." },
+	Startle = { "BOK?!" },
+	Squawk = { "BOK BOK BOK!", "BAWK!" },
+	Peep = { "...bk." },
+	Pant = { "*huff* *huff*", "*wheeze*" },
+	Caught = { "BA-GAWK!" },
+	Carried = { "HELP! POULTRY THEFT!", "BOK! UNION REP! BOK!", "THIS IS NOT IN MY CONTRACT!", "PUT ME DOWN, INTERN!" },
+} :: { [string]: { string } }
+-- What loss prevention has to say. One line for every sound it makes.
+RunText.Dinosaur = {
+	Spot = { "!" },
+	Sniff = { "?" },
+	Roar = { "SHOPLIFTER!!", "STOP RIGHT THERE!", "RECEIPT! NOW!" },
+	Snap = { "CHOMP!" },
+	Snort = { "Next time, scan it." },
+	Crash = { "...ow.", "Wet floor. Noted." },
+	Grumble = { "False alarm. Probably.", "I will be writing this up." },
+	Munch = { "Evidence. Delicious." },
+} :: { [string]: { string } }
+
+RunText.Tips = { "Listen for clucking and follow the feathers.", "Sneak up behind it, slowly.", "It tires after a long run. Do not give up.", "Drop food near it and wait.", "Loss prevention is big. Staff doors are small.", "It hears running, and things that fall.", "It loves fish.", "It charges where you are heading. Turn back as it lets go.", "Heavy things slow you down.", "Drop what you carry with G and run." }
+
+RunText.Chatter = {
+	Lure = { "OVER HERE! THEY'RE OVER HERE!", "HELLO? YES, THEY'RE NEAR THE SHELVES!", "I CAN SEE THEM! LOUDLY!", "WARMER. WARMER. RIGHT THERE!", "THIS ONE IS SNEAKING. BADLY." },
+	Idle = { "NICE STAPLER.", "IS THIS A PROMOTION?", "I KNOW MY RIGHTS.", "WHO CHOSE THIS CARPET?" },
+}
+
+return RunText

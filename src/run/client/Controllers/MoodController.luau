@@ -1,0 +1,297 @@
+--!strict
+-- What the shop feels like: a closed store at night, headlamps, lights that fail near the dinosaur and the power cut once the
+-- chicken is caught. Only looks and sound. Players who asked for reduced motion get steady lights and no shaking.
+local CollectionService = game:GetService("CollectionService")
+local GuiService = game:GetService("GuiService")
+local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local Client = script.Parent.Parent
+local Fx = require(Client:WaitForChild("Fx"))
+local Sfx = require(Client:WaitForChild("Sfx"))
+local SceneryController = require(script.Parent:WaitForChild("SceneryController"))
+local State = require(Client:WaitForChild("State"))
+
+local MoodController = {}
+
+-- The clock stays at midday: at midnight Studio would black out the stars outside the window.
+local NIGHT = { Ambient = Color3.fromRGB(40, 43, 56), OutdoorAmbient = Color3.fromRGB(40, 43, 56), Brightness = 0, ClockTime = 14, FogColor = Color3.fromRGB(8, 9, 14), FogStart = 45, FogEnd = 230 } :: { [string]: any }
+-- On the way only the lamps and the window light the capsule.
+local FLIGHT = { Ambient = Color3.fromRGB(66, 64, 74), OutdoorAmbient = Color3.fromRGB(66, 64, 74), Brightness = 0 } :: { [string]: any }
+local OFF = Color3.fromRGB(46, 48, 54)
+local HUNTS = { Chase = 1, Notice = 1, Windup = 1, Charge = 1, Snap = 1, Proud = 1, Stunned = 0.8, Search = 0.55, Investigate = 0.5, Stalk = 0.3 } :: { [string]: number }
+
+type Lamp = { part: BasePart, light: Light, bright: number, color: Color3, state: string, seed: number, at: Vector3, diesAt: number, popped: boolean? }
+local lamps: { Lamp } = {}
+local alarms: { { part: BasePart, light: Light } } = {}
+local shop: Instance?
+local before: { [string]: any }?
+local worn: { [string]: any }? -- NIGHT, FLIGHT or nothing
+local closedAt: number? -- when the power went
+local glowing = 0 -- the red lamps
+local thump = 0
+local beat: AudioPlayer?
+local lights: { [Player]: { head: BasePart, light: SpotLight } } = {}
+local mine: Part?
+
+local function dress()
+	local docked = SceneryController.Docked()
+	local want: { [string]: any }? = if Players.LocalPlayer:GetAttribute("InCinematic") then nil elseif not docked then FLIGHT elseif shop then NIGHT else nil
+	if want == worn then
+		return
+	end
+	worn = want
+	for key, value in before or {} :: { [string]: any } do
+		(Lighting :: any)[key] = value
+	end
+	before = nil
+	if want then
+		local old = {}
+		for key, value in want do
+			old[key] = (Lighting :: any)[key];
+			(Lighting :: any)[key] = value
+		end
+		before = old
+	end
+end
+
+local function enter(map: Instance)
+	if map.Name ~= "ContractMap" or not map:GetAttribute("Dark") then
+		return
+	end
+	shop, closedAt = map, nil
+	dress()
+end
+
+local function leave(map: Instance)
+	if map == shop then
+		shop, closedAt = nil, nil
+		table.clear(lamps)
+		table.clear(alarms)
+		dress()
+	end
+end
+
+-- A part can arrive a moment before the light inside it.
+local function lightOf(part: Instance): Light?
+	return part:FindFirstChildWhichIsA("Light") or part:WaitForChild(if part.Name == "Lamp" then "SurfaceLight" else "PointLight", 10) :: Light?
+end
+
+local function addLamp(part: Instance)
+	local light = lightOf(part)
+	if part:IsA("BasePart") and light and part:IsDescendantOf(workspace) then
+		table.insert(lamps, { part = part, light = light, bright = light.Brightness, color = part.Color, state = part:GetAttribute("State") or "On", seed = math.random() * 100, at = part.Position, diesAt = math.huge })
+	end
+end
+
+local function addAlarm(part: Instance)
+	local light = lightOf(part)
+	if part:IsA("BasePart") and light and part:IsDescendantOf(workspace) then
+		glowing = 0
+		table.insert(alarms, { part = part, light = light })
+	end
+end
+
+-- The rows die one after another, from the far end towards the way out. The entrance keeps its light.
+local function close()
+	closedAt = os.clock()
+	local far = 1
+	for _, lamp in lamps do
+		far = math.max(far, lamp.at.Z)
+	end
+	for _, lamp in lamps do
+		lamp.diesAt = if lamp.state == "Exit" then math.huge else os.clock() + 0.5 + 2.8 * (1 - lamp.at.Z / far)
+	end
+	Sfx.play("ShopPowerCut", 0.8)
+	task.delay(3.6, function()
+		if closedAt then
+			Sfx.play("ShopClosing", 0.6)
+		end
+	end)
+end
+
+local function hunter(): (Vector3?, string)
+	local model = shop and shop:FindFirstChild("Dinosaur")
+	local body = model and model:FindFirstChild("Body") :: BasePart?
+	return if body then body.Position else nil, if model then model:GetAttribute("Mode") or "" else ""
+end
+
+local function drawLamps(now: number, beast: Vector3?)
+	local calm = GuiService.ReducedMotionEnabled
+	for _, lamp in lamps do
+		local level = if lamp.state == "Dead" or now > lamp.diesAt then 0 else 1
+		if now > lamp.diesAt and not lamp.popped then
+			lamp.popped = true
+			if lamp.state ~= "Dead" then
+				Fx.Lamp(lamp.part)
+			end
+		end
+		if level > 0 and not calm then
+			if lamp.state == "Flicker" and math.noise(now * 5, lamp.seed) > 0.12 then
+				level = 0.25
+			end
+			if beast and (lamp.at - beast).Magnitude < 42 then -- whatever comes with it, lamps do not like it
+				level *= if math.noise(now * 11, lamp.seed) > 0 then 0.15 else 0.9
+			end
+			if lamp.diesAt - now < 0.5 then
+				level *= if math.noise(now * 25, lamp.seed) > 0 then 0 else 1
+			end
+		end
+		local bright = lamp.bright * level
+		if math.abs(lamp.light.Brightness - bright) > 0.01 then
+			lamp.light.Brightness, lamp.light.Enabled = bright, bright > 0.01
+			lamp.part.Color = OFF:Lerp(lamp.color, level)
+			lamp.part.Material = if level > 0.05 then Enum.Material.Neon else Enum.Material.SmoothPlastic
+		end
+	end
+	-- The red lamps smoulder all night. Once the power goes they are all there is.
+	local pulse = if not closedAt or now - closedAt < 3 then 0.35 elseif calm then 0.8 else 0.65 + 0.35 * math.sin(now * 2.6)
+	if math.abs(pulse - glowing) > 0.02 then
+		glowing = pulse
+		for _, alarm in alarms do
+			alarm.light.Range, alarm.light.Brightness = if pulse > 0.36 then 44 else 26, pulse * 1.6
+			alarm.part.Color = OFF:Lerp(Color3.fromHex("D8281C"), 0.3 + 0.7 * pulse)
+		end
+	end
+end
+
+-- Nobody needs a headlamp in the capsule.
+local function aboard(at: Vector3): boolean
+	local capsule = workspace:FindFirstChild("Capsule")
+	local floor = capsule and capsule:FindFirstChild("Room") and capsule.Room:FindFirstChild("Floor") :: BasePart?
+	if not floor then
+		return false
+	end
+	local spot = floor.CFrame:PointToObjectSpace(at)
+	return math.abs(spot.X) < floor.Size.X / 2 and math.abs(spot.Z) < floor.Size.Z / 2 and spot.Y < 12
+end
+
+-- Everyone has a lamp on their head. Your own follows your eyes, the others follow their heads.
+local function drawHeadlamps()
+	local on = worn == NIGHT
+	for _, player in Players:GetPlayers() do
+		local character = player.Character
+		local head = character and character:FindFirstChild("Head") :: BasePart?
+		local known = lights[player]
+		if known and known.head ~= head then
+			known.light:Destroy()
+			lights[player], known = nil, nil :: any
+		end
+		if head and not known then
+			local light = Instance.new("SpotLight")
+			light.Name, light.Face, light.Angle, light.Range, light.Color = "Headlamp", Enum.NormalId.Front, 62, 58, Color3.fromHex("FFF0D2")
+			light.Shadows = player == Players.LocalPlayer -- one shadow is enough, and it is the one you notice
+			if player == Players.LocalPlayer then
+				local holder = mine or Instance.new("Part")
+				holder.Name, holder.Size, holder.Transparency, holder.Anchored = "MyHeadlamp", Vector3.new(0.2, 0.2, 0.2), 1, true
+				holder.CanCollide, holder.CanTouch, holder.CanQuery, holder.Parent = false, false, false, workspace
+				mine, light.Parent = holder, holder
+			else
+				light.Parent = head
+			end
+			known = { head = head, light = light }
+			lights[player] = known
+		end
+		if known then
+			known.light.Enabled, known.light.Brightness = on and not aboard(known.head.Position), if closedAt then 2.6 else 1.9
+			if player == Players.LocalPlayer and mine then
+				local look = workspace.CurrentCamera.CFrame.LookVector
+				mine.CFrame = CFrame.lookAlong(known.head.Position + look * 1.2 + Vector3.yAxis * 0.4, look)
+			end
+		end
+	end
+	for player, known in lights do
+		if not player.Parent then
+			known.light:Destroy()
+			lights[player] = nil
+		end
+	end
+end
+
+-- A heavy step nearby. strength is 0 to 1.
+function MoodController.Thump(strength: number)
+	if not GuiService.ReducedMotionEnabled then
+		thump = math.max(thump, strength)
+	end
+end
+
+local function drawFear(dt: number, beast: Vector3?, mode: string)
+	local character = Players.LocalPlayer.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	thump *= math.exp(-9 * dt)
+	if humanoid then
+		humanoid.CameraOffset = if thump > 0.01 then Vector3.new(0, -0.45 * thump * math.cos(thump * 9), 0) else Vector3.zero
+	end
+	local fear = 0
+	if beast and root and humanoid and humanoid.Health > 0 and State.get("Phase") == "Contract" then
+		fear = (HUNTS[mode] or 0) * math.clamp(1.25 - (root.Position - beast).Magnitude / 100, 0, 1)
+	end
+	local sound = beat
+	if fear > 0.02 and not sound then
+		sound = Sfx.make("ShopHeartbeat", 0)
+		sound.Looping = true
+		sound:Play()
+		beat = sound
+	end
+	if sound then
+		sound.Volume += (fear * 0.9 - sound.Volume) * (1 - math.exp(-3 * dt))
+		sound.PlaybackSpeed = 0.95 + fear * 0.4
+		if fear < 0.02 and sound.Volume < 0.02 then
+			sound:Destroy()
+			beat = nil
+		end
+	end
+end
+
+function MoodController.Start()
+	local player = Players.LocalPlayer
+	player.CameraMaxZoomDistance = 14
+	player:GetAttributeChangedSignal("InCinematic"):Connect(dress)
+	workspace.ChildAdded:Connect(function(map)
+		if map.Name == "ContractMap" then
+			task.defer(enter, map)
+		end
+	end)
+	workspace.ChildRemoved:Connect(leave)
+	local now = workspace:FindFirstChild("ContractMap")
+	if now then
+		enter(now)
+	end
+	for tag, add in { ShopLamp = addLamp, ShopAlarm = addAlarm, ShopMist = Fx.Mist } :: { [string]: (Instance) -> () } do
+		CollectionService:GetInstanceAddedSignal(tag):Connect(add)
+		for _, part in CollectionService:GetTagged(tag) do
+			task.spawn(add, part)
+		end
+		CollectionService:GetInstanceRemovedSignal(tag):Connect(function(part)
+			for _, list in { lamps, alarms } :: { { any } } do
+				for i = #list, 1, -1 do
+					if list[i].part == part then
+						table.remove(list, i)
+					end
+				end
+			end
+		end)
+	end
+	State.on({ "Target" }, function()
+		local target = State.get("Target")
+		if shop and not closedAt and target and target ~= "Loose" then
+			close()
+		end
+	end)
+	local wait = 0
+	RunService.PreRender:Connect(function(dt)
+		local beast, mode = hunter()
+		dress()
+		drawHeadlamps()
+		drawFear(dt, beast, mode)
+		wait += dt
+		if shop and wait > 1 / 20 then
+			wait = 0
+			drawLamps(os.clock(), beast)
+		end
+	end)
+end
+
+return MoodController
