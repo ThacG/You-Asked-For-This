@@ -65,9 +65,9 @@ function Desk.read(Blanks: any, asks: { [string]: any }, id: any, raw: any): ({ 
 	for _, blank in Blanks.Order do
 		if asks[blank] == id then
 			local word = Blanks.clean(raw[blank])
-			local thing, ours = Blanks.match(blank, word)
+			local thing, ours, near = Blanks.match(blank, word)
 			if word ~= "" and thing then
-				known[blank] = { word = ours, id = thing } -- in our spelling, so it is never text a player made up
+				known[blank] = { word = ours, id = thing, near = near } -- in our spelling, so it is never text a player made up
 			elseif word ~= "" then
 				table.insert(new, { blank = blank, word = word })
 			end

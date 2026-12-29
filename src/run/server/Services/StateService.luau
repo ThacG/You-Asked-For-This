@@ -11,11 +11,14 @@ function StateService.Init()
 	folder.Name = "RunState"
 	StateService.Request = Instance.new("RemoteEvent")
 	StateService.Request.Name, StateService.Request.Parent = "Request", folder
+	StateService.Look = Instance.new("UnreliableRemoteEvent") -- only used while something hunts that stops when it is looked at
+	StateService.Look.Name, StateService.Look.Parent = "Look", folder
 	notice = Instance.new("RemoteEvent")
 	notice.Name, notice.Parent = "Notice", folder
 	folder.Parent = ReplicatedStorage
 end
 
+StateService.Look = nil :: any
 StateService.Request = nil :: any -- set in Init, listened to by RunDirector
 
 function StateService.Set(name: string, value: any)

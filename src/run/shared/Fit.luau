@@ -24,6 +24,14 @@ Fit.Rows = {
 	Monsters = {
 		Dinosaur = { high = 12, wide = 6, least = 0.6, needs = "Ground", power = 2 },
 		Kaiju = { high = 54, wide = 30, least = 0.8, needs = "Ground", outside = "Roof", power = 4 }, -- a small one would only be a lizard
+		Zombie = { high = 6.4, wide = 3, least = 0.6, needs = "Ground", power = 1 },
+		Ghost = { high = 7.5, wide = 4, least = 0.6, power = 0 },
+		Statue = { high = 7.2, wide = 3, least = 0.6, needs = "Ground", power = 2 },
+		Clown = { high = 7, wide = 3, least = 0.6, needs = "Ground", power = 1 },
+		Spider = { high = 5, wide = 8, least = 0.5, needs = "Ground", power = 1 },
+		Shark = { high = 8, wide = 5, least = 0.6, needs = "Ground", power = 2 },
+		Robot = { high = 7, wide = 4.5, least = 0.6, needs = "Ground", power = 2 },
+		Slime = { high = 6, wide = 6, least = 0.5, needs = "Ground", power = 1 },
 	},
 	Targets = {
 		Chicken = { high = 4.4, wide = 3, least = 0.6, needs = "Ground" },

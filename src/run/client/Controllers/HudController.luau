@@ -70,7 +70,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 		local news = surpriseText(turn)
 		local giant = sheet.monster ~= nil and sheet.monster.form == "Outside"
 		local about = RunText.TargetTips[sheet.spec.target] or RunText.TargetTips.Chicken
-		local danger = if giant then RunText.GiantTips else RunText.Tips
+		local danger = RunText.MonsterTips[if sheet.monster then sheet.monster.id else "Dinosaur"]
 		local count = math.floor(turn / 2)
 		local tip = if count % 2 == 0 then about[1 + count // 2 % #about] else danger[1 + count // 2 % #danger]
 		local twist = if turn % 2 == 0 or not sheet.big then RunText.Twists[sheet.twists[1 + math.floor(turn / 2) % math.max(1, #sheet.twists)]] else nil

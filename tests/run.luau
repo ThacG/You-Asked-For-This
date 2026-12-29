@@ -191,17 +191,19 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 		eq(Blanks.match("Target", "chiken"), "Chicken"); eq(Blanks.match("Monster", "TRex"), "Dinosaur"); eq(Blanks.match("Target", "gravity"), nil); eq(Blanks.match("Target", "kitties"), "Cat"); eq(Blanks.match("Monster", "titans"), "Kaiju")
 	end)
 	test("every word means one real thing, and is one word", function()
-		local real = { Target = Contract.targets, Place = Contract.places, Monster = { "Dinosaur", "Kaiju" }, Twist = Contract.twists }
+		local real = { Target = Contract.targets, Place = Contract.places, Monster = {}, Twist = Contract.twists }
+		for name in Fit.Rows.Monsters do table.insert(real.Monster, name) end
 		for blank, things in Blanks.Things do
 			local seen = {}
 			for _, thing in things do
 				assert(table.find(real[blank], thing.id), `{thing.id} does not exist`)
 				assert(#thing.is > 3, `the AI is not told what {thing.id} is`)
-				for _, list in { thing.words, thing.also or {}, thing.meant or {} } do
+				for _, list in { thing.words, thing.also or {}, thing.close or {}, thing.meant or {} } do
 					for _, word in list do
 						assert(not seen[word], `{word} is listed twice`); seen[word] = true
 						eq(Blanks.clean(word), word); eq(word:lower(), word); eq(Blanks.match(blank, word), thing.id)
-						local _, printed = Blanks.match(blank, word)
+						local _, printed, near = Blanks.match(blank, word)
+						eq(near == true, list == thing.close)
 						assert(not table.find(thing.meant or {}, printed :: string), `{word} must not be printed`)
 					end
 				end
@@ -665,7 +667,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 				local sheet = desk.compose(seed, 5, 2, { Twist = { word = "x", id = first } })
 				eq(sheet.twists[1], first); eq(#sheet.twists, 3)
 				eq(table.find(sheet.twists, "Rage") ~= nil and table.find(sheet.twists, "Double") ~= nil, false)
-				eq(sheet.monster.form, if sheet.monster.id == "Kaiju" then "Outside" elseif sheet.spec.location == "Backrooms" then "Smaller" else "Whole"); eq(sheet.size <= 1, true)
+				eq(sheet.monster.form, if sheet.monster.id == "Kaiju" then "Outside" elseif sheet.monster.id == "Dinosaur" and sheet.spec.location == "Backrooms" then "Smaller" else "Whole"); eq(sheet.size <= 1, true)
 			end
 		end
 	end)

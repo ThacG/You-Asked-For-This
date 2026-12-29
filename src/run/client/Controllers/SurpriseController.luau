@@ -126,7 +126,7 @@ local function add(zone: Instance)
 	local marks: { BasePart }, ring: UIStroke?, glow: PointLight? = {}, nil, nil
 	if kind == "Sweep" then
 		marks = sweep(zone)
-	elseif kind == "Beam" then
+	elseif kind == "Beam" or kind == "Zap" then
 		marks = lane(zone, radius)
 	elseif kind ~= "Burn" then
 		local disc
@@ -170,6 +170,17 @@ local function crash(fall: Fall)
 		return
 	elseif fall.kind == "Beam" then
 		return
+	elseif fall.kind == "Zap" then -- a flash along the line
+		local from, to = fall.at + Vector3.yAxis * 2.6, (fall.zone:GetAttribute("To") :: Vector3) + Vector3.yAxis * 2.6
+		local bolt = plain("Bolt", Vector3.new(0.5, 0.5, (to - from).Magnitude), RED)
+		bolt.Material, bolt.CastShadow, bolt.CFrame = Enum.Material.Neon, false, CFrame.lookAt((from + to) / 2, to)
+		local light = Instance.new("PointLight")
+		light.Color, light.Range, light.Brightness, light.Parent = RED, 22, 4, bolt
+		bolt.Parent = workspace
+		Debris:AddItem(bolt, 0.13)
+		Sfx.at(from, "RobotZap", 1, 170, 0.95 + math.random() * 0.1)
+		Fx.Step(to - Vector3.yAxis * 2.4, 0.4, true)
+		return
 	elseif fall.kind == "Burn" then
 		fall.marks = embers(fall.at, fall.radius)
 		return
@@ -181,6 +192,11 @@ local function crash(fall: Fall)
 	end
 	for _, mark in fall.marks do
 		mark:Destroy()
+	end
+	if fall.kind == "Pounce" then
+		Fx.Step(fall.at, 0.9)
+		MoodController.Thump(math.clamp(0.8 - near(fall.at) / 45, 0, 1))
+		return
 	end
 	local heavy = HEAVY[fall.kind] == true
 	Fx.Step(fall.at, 1, true)
@@ -208,7 +224,7 @@ local function draw(now: number)
 	for zone, fall in falls do
 		local left = fall.lands - now
 		local done = math.clamp(1 - left / math.max(0.1, fall.lands - fall.from), 0, 1)
-		if fall.kind == "Sweep" or fall.kind == "Beam" then -- fades in, then goes out where it has passed
+		if fall.kind == "Sweep" or fall.kind == "Beam" or fall.kind == "Zap" then -- fades in, then goes out where it has passed
 			local passed = math.clamp(-left / math.max(0.1, fall.over - fall.lands), 0, 1)
 			local blink = if left > 0 then 0.8 - 0.35 * done - (if left < 0.4 then 0.2 else 0) else 0.45
 			for i, mark in fall.marks do

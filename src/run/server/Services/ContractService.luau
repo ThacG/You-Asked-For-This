@@ -10,6 +10,7 @@ local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local CreatureService = require(script.Parent.CreatureService)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local GiantService = require(script.Parent.GiantService)
+local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
@@ -241,6 +242,7 @@ function ContractService.Load(newSheet: any)
 	end
 	for _, player in Players:GetPlayers() do
 		player:SetAttribute("TorchOff", nil)
+		player:SetAttribute("SlowUntil", nil)
 	end
 	map.folder:SetAttribute("Turn", CapsuleService.Threshold) -- clients need it to place threats
 	map.folder.Parent = workspace
@@ -384,7 +386,11 @@ local function strike(player: Player, how: string, away: Vector3)
 		return
 	end
 	hitAt[player] = now
-	humanoid:TakeDamage(if how == "Charge" then RunConfig.Charge else RunConfig.Bite)
+	local hurts = Kinds.Hurts[how]
+	humanoid:TakeDamage(hurts[1])
+	if hurts.slow then
+		player:SetAttribute("SlowUntil", now + hurts.slow)
+	end
 	if humanoid.Health > 0 then
 		StateService.Tell(player, how, away)
 	end
@@ -482,6 +488,10 @@ local function crush(player: Player, damage: number, why: string)
 	if ContractService.IsOpen() and humanoid and now - (hitAt[player] or 0) >= RunConfig.HitRest then
 		hitAt[player] = now
 		humanoid:TakeDamage(damage)
+		local hurts = Kinds.Hurts[why]
+		if hurts and hurts.slow then
+			player:SetAttribute("SlowUntil", now + hurts.slow)
+		end
 		if humanoid.Health > 0 then
 			StateService.Tell(player, why)
 		end
@@ -490,6 +500,13 @@ end
 
 function ContractService.Start()
 	CreatureService.Hit = strike
+	CreatureService.Strike = function(one, power)
+		StrikeService.Add({
+			kind = one.kind, x = one.x, z = one.z, toX = one.toX, toZ = one.toZ, radius = one.radius, lands = workspace:GetServerTimeNow() + one.wait,
+			hurts = Kinds.Hurts[one.why][1], why = one.why, power = power,
+		})
+	end
+	StateService.Look.OnServerEvent:Connect(CreatureService.Looks)
 	StrikeService.Hit = crush
 	SmashService.Hit = crush
 end

@@ -353,6 +353,19 @@ function SmashService.Crush(x: number, z: number, radius: number, mighty: boolea
 	end
 end
 
+-- How high the furniture is right here. For whatever walks over it.
+function SmashService.Top(x: number, z: number): number
+	local best = 0
+	if scene then
+		for i, thing in scene.state.plan.things do
+			if not scene.state.broken[i] and math.abs(x - thing.x) < thing.w / 2 + 1 and math.abs(z - thing.z) < thing.d / 2 + 1 then
+				best = math.max(best, thing.h)
+			end
+		end
+	end
+	return best
+end
+
 -- Called a few times a second. Falling shelves land, and people who run knock small things over.
 function SmashService.Step(clock: number)
 	local now = scene

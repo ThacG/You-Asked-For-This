@@ -1,7 +1,7 @@
 """Shared colours and surfaces for every Boss's Desk model.
 
 Each swatch is a vertical ramp from shadow to light, so models get soft shading without a baked texture.
-Usage: python palette.py <output folder>   (writes the colour, roughness and metalness maps, needs NumPy and Pillow)
+Usage: python palette.py <output folder>   (writes the colour, roughness and metalness maps, needs NumPy)
 """
 COLS = 8
 # name: colour, roughness, metalness
@@ -22,6 +22,7 @@ SWATCHES = {
     "matt": ("262B45", .92, 0), "mattL": ("39406A", .85, 0), "glaze": ("1F4E79", .12, 0), "glazeL": ("3D86B8", .12, 0),
     "snow": ("F4F9FF", .6, 0), "brick": ("B5573E", .8, 0), "tan": ("C9A27A", .8, 0), "mint": ("65F5BE", .4, 0),
     "fur": ("7B7499", .75, 0), "furD": ("373248", .8, 0),
+    "rot": ("93A874", .7, 0), "skin": ("E3A982", .6, 0),
 }
 NAMES = list(SWATCHES)
 MARGIN = .08
@@ -35,8 +36,9 @@ def uv(name, shade):
 
 def paint(out):
     import pathlib
+    import struct
+    import zlib
     import numpy as np
-    from PIL import Image
     px = 64
     n = COLS * px
     col, rough, metal = np.zeros((n, n, 3)), np.zeros((n, n)), np.zeros((n, n))
@@ -54,7 +56,10 @@ def paint(out):
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
     for name, a in (("Palette", col), ("PaletteRough", rough), ("PaletteMetal", metal)):
-        Image.fromarray(np.clip(a, 0, 255).astype("uint8")).save(out / f"{name}.png")
+        a = np.clip(a, 0, 255).astype("uint8")
+        rows = b"".join(b"\0" + row.tobytes() for row in a)
+        chunks = ((b"IHDR", struct.pack(">IIBBBBB", n, n, 8, 2 if a.ndim == 3 else 0, 0, 0, 0)), (b"IDAT", zlib.compress(rows, 9)), (b"IEND", b""))
+        (out / f"{name}.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"".join(struct.pack(">I", len(d)) + k + d + struct.pack(">I", zlib.crc32(k + d)) for k, d in chunks))
 
 
 if __name__ == "__main__":

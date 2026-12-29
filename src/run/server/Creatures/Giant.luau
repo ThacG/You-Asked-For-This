@@ -378,6 +378,12 @@ function Giant.hits(one: Strike, x: number, z: number, high: number, before: num
 			return -half + 2 * half * math.clamp((t - one.lands) / (one.lasts :: number), 0, 1)
 		end
 		return at >= swept(before) - 0.06 and at <= swept(now) + 0.06 and math.abs(at) <= half
+	elseif one.kind == "Zap" then -- the whole line at once
+		local dx, dz = (one.toX :: number) - one.x, (one.toZ :: number) - one.z
+		local t = math.clamp(((x - one.x) * dx + (z - one.z) * dz) / math.max(dx * dx + dz * dz, 0.1), 0, 1)
+		return (x - one.x - dx * t) ^ 2 + (z - one.z - dz * t) ^ 2 <= one.radius ^ 2
+	elseif one.kind == "Burst" and high > 2.4 then -- from up there it cannot reach you
+		return false
 	elseif one.kind == "Beam" then
 		local t = math.clamp((now - one.lands) / (one.lasts :: number), 0, 1)
 		local px, pz = one.x + ((one.toX :: number) - one.x) * t, one.z + ((one.toZ :: number) - one.z) * t

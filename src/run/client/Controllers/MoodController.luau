@@ -29,7 +29,7 @@ local DUSK = { Ambient = Color3.fromRGB(24, 23, 14), OutdoorAmbient = Color3.fro
 -- On the way only the lamps and the window light the capsule.
 local FLIGHT = { Ambient = Color3.fromRGB(66, 64, 74), OutdoorAmbient = Color3.fromRGB(66, 64, 74), Brightness = 0 } :: { [string]: any }
 local OFF = Color3.fromRGB(46, 48, 54)
-local HUNTS = { Chase = 1, Notice = 1, Windup = 1, Charge = 1, Snap = 1, Proud = 1, Stunned = 0.8, Search = 0.55, Investigate = 0.5, Stalk = 0.3 } :: { [string]: number }
+local HUNTS = { Chase = 1, Notice = 1, Windup = 1, Charge = 1, Snap = 1, Proud = 1, Stunned = 0.8, Air = 1, Pop = 1, Rest = 0.8, Won = 0.8, Scan = 0.7, Box = 0.25, Search = 0.55, Investigate = 0.5, Stalk = 0.3 } :: { [string]: number }
 
 type Lamp = { part: BasePart, light: Light, bright: number, color: Color3, state: string, seed: number, at: Vector3, diesAt: number, popped: boolean? }
 local lamps: { Lamp } = {}

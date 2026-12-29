@@ -3,9 +3,10 @@
 -- Pure rules. The client uses them while typing, the server checks everything again.
 local Blanks = {}
 
--- words: what the dice may offer. also: understood, but not offered. meant: understood, but never printed, because the name belongs to
+-- words: what the dice may offer. also: understood, but not offered. close: common words for things we do not have yet, and the nearest
+-- thing that we do have. The contract says so. The AI does the same for words nobody listed. meant: understood, but never printed, because the name belongs to
 -- somebody else. The contract then says the first of words. is: what belongs here, told to the AI that sorts words nobody listed.
-export type Thing = { id: string, is: string, words: { string }, also: { string }?, meant: { string }? }
+export type Thing = { id: string, is: string, words: { string }, also: { string }?, close: { string }?, meant: { string }? }
 export type Answer = { word: string, id: string? } -- no id: nothing in the warehouse goes by that name
 
 Blanks.Order = { "Target", "Place", "Monster", "Twist" }
@@ -14,25 +15,33 @@ Blanks.Longest = 14
 -- Every id has to be real: something in Contract.catalog, Contract.twists or the creatures of the shop.
 Blanks.Things = {
 	Target = {
-		{ id = "Chicken", is = "birds, poultry, eggs", words = { "chicken", "rooster", "hen", "poultry", "nugget", "drumstick", "cockerel", "fowl", "omelette" }, also = { "bird", "chick", "duck", "goose", "turkey", "egg", "wings" } },
-		{ id = "Cat", is = "cats and other furry animals", words = { "cat", "kitten", "tabby", "feline", "kitty", "tomcat", "furball" }, also = { "meow", "paws", "whiskers", "tiger", "lion", "pet", "fluffy", "mouser" } },
+		{ id = "Chicken", is = "birds, poultry, eggs", words = { "chicken", "rooster", "hen", "poultry", "nugget", "drumstick", "cockerel", "fowl", "omelette" }, also = { "bird", "chick", "duck", "goose", "turkey", "egg", "wings" }, close = { "penguin", "parrot", "owl", "eagle", "pigeon", "flamingo", "ostrich", "peacock", "dodo", "seagull", "crow", "swan", "burger", "pizza", "sandwich", "donut", "cake", "taco", "hotdog", "noodle", "cookie", "fries", "dinosaur", "dragon", "alien", "frog", "fish" } },
+		{ id = "Cat", is = "cats and other furry animals", words = { "cat", "kitten", "tabby", "feline", "kitty", "tomcat", "furball" }, also = { "meow", "paws", "whiskers", "tiger", "lion", "pet", "fluffy", "mouser" }, close = { "dog", "puppy", "rabbit", "bunny", "hamster", "mouse", "rat", "fox", "bear", "wolf", "monkey", "squirrel", "panda", "pig", "cow", "sheep", "goat", "horse", "unicorn", "deer", "teddy", "toy", "sock", "shoe", "baby", "capybara", "raccoon", "koala", "hedgehog", "boss", "money", "gold", "diamond", "phone", "keys", "toilet", "homework" } },
 	},
 	Place = {
-		{ id = "Supermarket", is = "shops, food places, anywhere people buy things", words = { "supermarket", "store", "shop", "grocery", "market", "minimart", "warehouse", "hypermarket" }, also = { "mall", "megastore", "bakery", "freezer", "checkout" } },
-		{ id = "Backrooms", is = "offices, schools, homes, anything with corridors and rooms", words = { "backroom", "office", "maze", "labyrinth", "hallway", "basement", "corridor", "cubicle" }, also = { "backrooms", "liminal", "workplace", "headquarters", "wallpaper", "nowhere", "limbo", "endless", "lobby", "storeroom", "attic" } },
+		{ id = "Supermarket", is = "shops, food places, anywhere people buy things", words = { "supermarket", "store", "shop", "grocery", "market", "minimart", "warehouse", "hypermarket" }, also = { "mall", "megastore", "bakery", "freezer", "checkout" }, close = { "restaurant", "cafe", "pizzeria", "farm", "barn", "airport", "station", "garage", "factory", "gasstation", "stadium", "museum", "library", "cinema", "gym", "aquarium", "kitchen", "beach", "island", "jungle", "forest", "city", "street", "park", "zoo", "circus", "playground", "desert", "volcano", "arcade", "casino", "pool" } },
+		{ id = "Backrooms", is = "offices, schools, homes, anything with corridors and rooms", words = { "backroom", "office", "maze", "labyrinth", "hallway", "basement", "corridor", "cubicle" }, also = { "backrooms", "liminal", "workplace", "headquarters", "wallpaper", "nowhere", "limbo", "endless", "lobby", "storeroom", "attic" }, close = { "school", "hospital", "hotel", "mansion", "castle", "prison", "jail", "dungeon", "house", "home", "apartment", "bunker", "asylum", "bank", "church", "temple", "pyramid", "cave", "tomb", "crypt", "cemetery", "graveyard", "spaceship", "submarine", "hell", "heaven", "bathroom", "bedroom", "toilet", "classroom", "tower", "sewer", "laboratory", "lab", "space", "moon", "treehouse", "igloo" } },
 	},
 	Monster = {
-		{ id = "Dinosaur", is = "beasts, reptiles, anything with teeth, people who chase you", words = { "dinosaur", "raptor", "lizard", "reptile", "fossil", "tyrannosaur", "carnivore", "predator" }, also = { "security", "dino", "trex", "rex", "guard", "tyrannosaurus", "dragon", "crocodile", "velociraptor" } },
-		{ id = "Kaiju", is = "gigantic things, mountains, disasters", words = { "kaiju", "giant", "titan", "colossus", "behemoth", "golem", "leviathan" }, also = { "huge", "gigantic", "monster", "mountain", "volcano", "earthquake", "crystal", "rock", "skyscraper", "boss" }, meant = { "godzilla", "gojira", "gorilla", "kong", "kingkong", "mothra", "ghidorah" } },
+		{ id = "Dinosaur", is = "beasts, reptiles, big animals with teeth, guards and police", words = { "dinosaur", "raptor", "lizard", "reptile", "fossil", "tyrannosaur", "carnivore", "predator" }, also = { "security", "dino", "trex", "rex", "guard", "tyrannosaurus", "velociraptor" }, close = { "dragon", "crocodile", "alligator", "bear", "lion", "tiger", "wolf", "werewolf", "dog", "gorilla", "bull", "rhino", "elephant", "hyena", "monkey", "ape", "police", "cop", "beast", "hunter", "killer", "murderer" }, meant = { "jurassic" } },
+		{ id = "Kaiju", is = "gigantic things, mountains, disasters", words = { "kaiju", "giant", "titan", "colossus", "behemoth", "golem", "leviathan" }, also = { "huge", "gigantic", "monster", "mountain", "volcano", "earthquake", "crystal", "rock", "skyscraper", "boss" }, close = { "kraken", "hydra", "cyclops", "tornado", "meteor", "whale", "tank" }, meant = { "godzilla", "gojira", "kong", "kingkong", "mothra", "ghidorah" } },
+		{ id = "Zombie", is = "dead or sick people, crowds, bosses and coworkers, ugly humans", words = { "zombie", "undead", "corpse", "ghoul", "walker", "infected", "coworker" }, also = { "dead", "rotten", "horde", "virus", "colleague", "employee", "manager", "intern", "plague" }, close = { "skeleton", "vampire", "mummy", "frankenstein", "ogre", "troll", "orc", "goblin", "pirate", "cannibal", "dracula", "human", "people", "teacher", "karen", "parent", "mom", "dad", "brother", "sister", "baby", "grandma", "viking", "caveman" } },
+		{ id = "Ghost", is = "spirits, magic, invisible or flying things, death", words = { "ghost", "spirit", "phantom", "poltergeist", "spectre", "apparition" }, also = { "haunted", "spooky", "boo", "soul", "wraith", "shadow", "ghosts", "bedsheet" }, close = { "demon", "devil", "reaper", "witch", "wizard", "angel", "invisible", "banshee", "genie", "fairy", "god", "death", "fog", "bat", "ninja", "unicorn" }, meant = { "casper" } },
+		{ id = "Statue", is = "dolls, stone, things that stand still or stare at you", words = { "statue", "mannequin", "sculpture", "gargoyle", "dummy" }, also = { "doll", "puppet", "marble", "stone", "bust", "monument", "scarecrow", "snowman", "stalker", "gnome" }, close = { "tree", "plant", "mirror", "knight", "chair", "toy" }, meant = { "slenderman", "scp", "weepingangel", "sirenhead" } },
+		{ id = "Clown", is = "circus, parties, jokes, presents, surprises", words = { "clown", "jester", "harlequin", "mime", "prankster" }, also = { "circus", "balloon", "party", "birthday", "present", "surprise", "joker", "comedian" }, close = { "magician", "leprechaun", "elf", "santa", "acrobat" }, meant = { "pennywise" } },
+		{ id = "Spider", is = "insects and everything with many legs", words = { "spider", "tarantula", "arachnid", "insect", "bug" }, also = { "web", "cobweb", "spiders", "beetle" }, close = { "bee", "bees", "wasp", "hornet", "mosquito", "scorpion", "ant", "ants", "cockroach", "centipede", "mantis", "crab", "snake", "cobra", "rat", "fly", "moth", "swarm" }, meant = { "spiderman" } },
+		{ id = "Shark", is = "fish, sea animals, things under the ground", words = { "shark", "megalodon", "hammerhead" }, also = { "fin", "fish", "piranha", "sharks" }, close = { "octopus", "squid", "orca", "dolphin", "worm", "mole", "eel", "jellyfish", "mermaid", "penguin", "frog", "turtle", "seal" }, meant = { "jaws", "babyshark" } },
+		{ id = "Robot", is = "machines, computers, vehicles, weapons, aliens", words = { "robot", "android", "cyborg", "machine", "drone", "automaton" }, also = { "bot", "mech", "vacuum", "laser", "computer", "printer", "robots", "nextbot", "animatronic" }, close = { "alien", "ufo", "martian", "soldier", "car", "truck", "train", "camera", "toaster", "microwave", "phone", "gun" }, meant = { "terminator", "roomba", "transformer" } },
+		{ id = "Slime", is = "sticky, wet or poisonous things, food", words = { "slime", "blob", "goo", "ooze", "jelly" }, also = { "gelatin", "sludge", "mucus", "snot", "goop", "pudding", "gloop" }, close = { "acid", "poison", "toxic", "lava", "gum", "soup", "cheese", "poop", "booger", "mud", "burger", "pizza" }, meant = { "flubber" } },
 	},
 	Twist = {
-		{ id = "LowGravity", is = "light, floating, jumping, flying", words = { "gravity", "moon", "floating", "weightless", "balloons", "bouncing", "helium" }, also = { "float", "bouncy", "bounce", "jumping", "jump", "space", "astronaut", "flying", "levitation", "antigravity" } },
-		{ id = "Slippery", is = "wet, cold, sliding, falling over", words = { "slippery", "ice", "soap", "butter", "banana", "grease", "skating", "wax" }, also = { "slip", "slide", "sliding", "oil", "wet", "water", "floor", "floors", "mop", "frost", "puddle" } },
-		{ id = "Blackout", is = "dark, blind, spooky, broken machines", words = { "darkness", "blackout", "night", "electricity", "lightbulbs", "midnight", "shadows" }, also = { "dark", "power", "light", "lights", "lamp", "outage", "blind", "torch", "flashlight", "nightmare" } },
-		{ id = "Overtime", is = "too little time, work, money, school", words = { "deadline", "overtime", "hurry", "lateness", "stopwatch", "monday", "traffic" }, also = { "time", "clock", "rush", "late", "timer", "speed", "schedule", "boss" } },
-		{ id = "Echoes", is = "noise, music, talking", words = { "echo", "noise", "karaoke", "screaming", "megaphone", "opera", "gossip" }, also = { "loud", "sound", "talking", "singing", "shouting", "music", "alarm", "scream", "secret", "voice", "snitch" } },
-		{ id = "Rage", is = "anger, speed, danger, strong monsters", words = { "rage", "anger", "fury", "tantrum", "caffeine", "grumpy", "hangry" }, also = { "angry", "mad", "furious", "coffee", "berserk", "aggressive", "fast", "faster", "monsters", "stress" } },
-		{ id = "Double", is = "too many of something, copies, crowds", words = { "twins", "double", "clones", "twice", "copies", "duplicate" }, also = { "two", "pair", "clone", "copy", "couple", "friends", "more", "family", "second", "triplets" } },
+		{ id = "LowGravity", is = "light, floating, jumping, flying", words = { "gravity", "moon", "floating", "weightless", "balloons", "bouncing", "helium" }, also = { "float", "bouncy", "bounce", "jumping", "jump", "space", "astronaut", "flying", "levitation", "antigravity" }, close = { "wind", "tornado", "storm", "magnet", "teleport", "trampoline", "feather" } },
+		{ id = "Slippery", is = "wet, cold, sliding, falling over", words = { "slippery", "ice", "soap", "butter", "banana", "grease", "skating", "wax" }, also = { "slip", "slide", "sliding", "oil", "wet", "water", "floor", "floors", "mop", "frost", "puddle" }, close = { "rain", "snow", "snowstorm", "flood", "avalanche", "mud", "honey", "shampoo", "winter" } },
+		{ id = "Blackout", is = "dark, blind, spooky, broken machines", words = { "darkness", "blackout", "night", "electricity", "lightbulbs", "midnight", "shadows" }, also = { "dark", "power", "light", "lights", "lamp", "outage", "blind", "torch", "flashlight", "nightmare" }, close = { "fog", "smoke", "dust", "sandstorm", "eclipse", "invisible", "blindness", "dizzy", "sleep" } },
+		{ id = "Overtime", is = "too little time, work, money, school", words = { "deadline", "overtime", "hurry", "lateness", "stopwatch", "monday", "traffic" }, also = { "time", "clock", "rush", "late", "timer", "speed", "schedule", "boss" }, close = { "slow", "tired", "homework", "exam", "taxes", "money", "inflation", "bills" } },
+		{ id = "Echoes", is = "noise, music, talking", words = { "echo", "noise", "karaoke", "screaming", "megaphone", "opera", "gossip" }, also = { "loud", "sound", "talking", "singing", "shouting", "music", "alarm", "scream", "secret", "voice", "snitch" }, close = { "thunder", "lightning", "dance", "dancing", "party", "farts", "snoring" } },
+		{ id = "Rage", is = "anger, speed, danger, strong monsters", words = { "rage", "anger", "fury", "tantrum", "caffeine", "grumpy", "hangry" }, also = { "angry", "mad", "furious", "coffee", "berserk", "aggressive", "fast", "faster", "monsters", "stress" }, close = { "fire", "lava", "heat", "war", "poison", "giant", "strong", "bomb", "explosion", "meteor", "speedrun", "hunger", "virus" } },
+		{ id = "Double", is = "too many of something, copies, crowds", words = { "twins", "double", "clones", "twice", "copies", "duplicate" }, also = { "two", "pair", "clone", "copy", "couple", "friends", "more", "family", "second", "triplets" }, close = { "crowd", "chaos", "horde", "army", "apocalypse", "zombies", "tourists", "customers" } },
 	},
 } :: { [string]: { Thing } }
 
@@ -102,8 +111,8 @@ local TESTS: { (string, string) -> boolean } = {
 	end,
 }
 
--- The real thing a word stands for in this blank, and how we spell it. Nil when the game has nothing like it.
-function Blanks.match(blank: string, text: string): (string?, string?)
+-- The real thing a word stands for in this blank, how we spell it, and whether that is only the nearest thing. Nil when nobody listed it.
+function Blanks.match(blank: string, text: string): (string?, string?, boolean?)
 	local word = string.lower(text)
 	for _, fits in TESTS do
 		for _, thing in Blanks.Things[blank] do
@@ -112,6 +121,11 @@ function Blanks.match(blank: string, text: string): (string?, string?)
 					if fits(word, known) then
 						return thing.id, known
 					end
+				end
+			end
+			for _, known in thing.close or {} do
+				if fits(word, known) then
+					return thing.id, known, true
 				end
 			end
 			for _, known in thing.meant or {} do

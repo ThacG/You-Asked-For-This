@@ -50,7 +50,7 @@ function StrikeService.Add(strike: any, giant: number?): BasePart?
 	part:SetAttribute("Lasts", strike.lasts)
 	part:SetAttribute("Giant", giant)
 	part:SetAttribute("Foot", strike.foot)
-	if strike.kind == "Beam" then
+	if strike.toX then
 		part:SetAttribute("To", world(strike.toX, strike.toZ))
 	elseif strike.kind == "Sweep" then -- angles in the world, clockwise seen from above when way is 1
 		local mid = CapsuleService.Threshold:VectorToWorldSpace(Vector3.new(-math.sin(strike.mid), 0, math.cos(strike.mid)))
@@ -107,7 +107,17 @@ function land.Bite(strike)
 	SmashService.Crush(strike.x, strike.z, strike.radius, true)
 end
 
-local LOUD = { Step = 45, Bite = 60, Rubble = 45, Parcel = 45 } :: { [string]: number }
+function land.Pounce(strike)
+	if (strike.power or 0) >= 1 then
+		SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, strike.power >= 3)
+	end
+end
+function land.Burst(strike) -- whatever stands there flies
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, true)
+end
+function land.Zap() end
+
+local LOUD = { Step = 45, Bite = 60, Rubble = 45, Parcel = 45, Burst = 70, Pounce = 40, Zap = 40 } :: { [string]: number }
 
 local function step(one: Live, clock: number)
 	local strike = one.strike

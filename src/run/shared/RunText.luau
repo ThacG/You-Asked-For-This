@@ -24,7 +24,7 @@ RunText.Twists = { -- short is for the line under the clock, which holds about 3
 	Overtime = { name = "OVERTIME", tip = "15% less time, 25% more pay.", short = "Hurry up." },
 	Echoes = { name = "ECHOES", tip = "Every sound carries much further. Yours too.", short = "Walk softly." },
 	Rage = { name = "RAGE", tip = "Everything that hunts you is faster and angrier.", short = "Do not get seen.", giant = "It hardly ever leaves." },
-	Double = { name = "DOUBLE TROUBLE", tip = "Two hunters. They never share a target.", short = "There are two.", giant = "Two are coming." },
+	Double = { name = "DOUBLE TROUBLE", tip = "Twice the hunters.", short = "One more than you can see.", giant = "Two are coming." },
 }
 
 -- When something had to be made to fit the place. Outside keeps its full size.
@@ -91,6 +91,14 @@ RunText.Notices = {
 	Bitten = { "EATEN, BRIEFLY", "It spat you out. It only sees what moves.", "danger" },
 	Beam = { "TOASTED", "Step off the red line, sideways.", "danger" },
 	Burn = { "HOT CRYSTALS", "Do not stand in them.", "danger" },
+	Grabbed = { "GRABBED", "They are slow. Keep moving and do not get cornered.", "danger" },
+	Chilled = { "BRRR", "It went right through you. You are slower for a moment.", "danger" },
+	Statue = { "IT MOVED", "Keep looking at it while you back away.", "danger" },
+	Honked = { "HONK", "Stay away from presents.", "danger" },
+	Webbed = { "CAUGHT IN A WEB", "It jumps into the red circle. You are slower for a moment.", "danger" },
+	Jaws = { "SHARK", "Stand on something, or stand still. It hears your steps.", "danger" },
+	Zapped = { "ZAPPED", "Step off the red line, sideways.", "danger" },
+	Slimed = { "SLIMED", "Leave the red circle. You are slower for a moment.", "danger" },
 	Peek = { "IT IS LOOKING IN", "Do not move a muscle.", "warn" },
 	Repaired = { "LIGHTS ON", "Nobody has to pay the bill now.", "good" },
 	PaidBill = { "LIGHTS ON", "Head office paid the bill. Reluctantly.", "info" },
@@ -147,13 +155,33 @@ RunText.Dinosaur = {
 	Munch = { "Evidence. Delicious." },
 } :: { [string]: { string } }
 
+-- The others say less.
+RunText.Zombie = { Spot = { "BRAAAINS?", "OVERTIIIME...", "MEEETING..." }, Attack = { "GRRAB!" }, Idle = { "Uuuh.", "Is it Friday?", "Cofffeee..." }, Sniff = { "Hmm?" } }
+RunText.Ghost = { Spot = { "Boo.", "BOO!" }, Attack = { "WOOOOO!" }, Idle = { "Ooooh...", "I died in a meeting." }, Sniff = { "Who's there?" } }
+RunText.Statue = {}
+RunText.Clown = { Spot = { "SURPRISE!", "HAPPY BIRTHDAY!" }, Attack = { "HONK!" }, Giggle = { "Hihihi!", "Again! Again!" } }
+RunText.Spider = { Spot = { "SKREE!" }, Attack = { "TSSS!" }, Idle = { "Tk tk tk." } }
+RunText.Shark = {}
+RunText.Robot = { Scan = { "SCANNING..." }, Spot = { "NO BADGE FOUND.", "INTRUDER." }, Attack = { "ZAP." }, Idle = { "Beep.", "All clear." }, Sniff = { "NOISE DETECTED." } }
+RunText.Slime = { Spot = { "BLORP!" }, Attack = { "BLLL..." }, Land = { "SPLAT!" }, Split = { "Blip!" }, Idle = { "Blub." } }
+
 -- Tips for whatever has to be caught, and for what is after the crew. The clock takes them in turns.
 RunText.TargetTips = {
 	Chicken = { "Listen for clucks, follow feathers.", "Sneak up behind it, slowly.", "A long chase tires the chicken.", "Drop food near it and wait." },
 	Cat = { "Do not stare at it. Turn your back.", "Ignore the cat and it comes to you.", "Something fell over? Cat.", "It is fast, but soon out of breath.", "A napping cat hears less." },
 } :: { [string]: { string } }
-RunText.Tips = { "Nothing that hunts fits a staff door.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Heavy things slow you down.", "Drop what you carry and run." }
-RunText.GiantTips = { "It hears running. Sneak and it loses you.", "It aims ahead of you. Turn.", "Head through the roof? Freeze.", "Tail coming? Run to its feet.", "Under a hole in the roof it sees you.", "Heavy things slow you down." } -- when the monster is too big to come in
+RunText.MonsterTips = {
+	Dinosaur = { "Nothing that hunts fits a staff door.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Drop what you carry and run." },
+	Kaiju = { "It hears running. Sneak and it loses you.", "It aims ahead of you. Turn.", "Head through the roof? Freeze.", "Tail coming? Run to its feet.", "Under a hole in the roof it sees you." },
+	Zombie = { "They are slow. Do not get cornered.", "Break one's sight and it forgets you.", "They call each other. Move on.", "Lead them away, then double back." },
+	Ghost = { "Walls do not stop it. Distance does.", "Sneak and it hardly sees you.", "It is slower than your sprint.", "It gives up. Just keep moving." },
+	Statue = { "It only moves while nobody looks.", "Back away and keep your eyes on it.", "One watches, one works.", "It needs light to be watched." },
+	Clown = { "Never go near a present.", "It runs out of breath in seconds.", "Hear the jingle? Look around.", "Shelves between you and it help." },
+	Spider = { "Shelves are no obstacle for it.", "It jumps into the red circle.", "It stops to listen. Run then.", "A web slows you down." },
+	Shark = { "Stand on something. It cannot reach.", "It hears steps. Sneak or stand still.", "The fin shows where it is.", "Red circle? Get out of it." },
+	Robot = { "Its lamp shows where it looks.", "Leave its light before it is sure.", "Step off the red line, sideways.", "It turns slowly. Get behind it." },
+	Slime = { "It is slow, but it never stops.", "Each jump can split it.", "Leave the red circle, then pass it.", "Do not get stuck between them." },
+} :: { [string]: { string } }
 
 RunText.Chatter = {
 	Lure = { "OVER HERE! THEY'RE OVER HERE!", "HELLO? YES, THEY'RE NEAR THE SHELVES!", "I CAN SEE THEM! LOUDLY!", "WARMER. WARMER. RIGHT THERE!", "THIS ONE IS SNEAKING. BADLY." },

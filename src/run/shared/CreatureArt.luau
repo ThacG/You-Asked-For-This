@@ -8,9 +8,9 @@ local V = Vector3.new
 export type Joint = { parent: string?, at: Vector3 }
 export type Plain = { size: Vector3, at: Vector3, color: string }
 export type Shape = { part: BasePart, at: CFrame }
-export type Art = { joints: { [string]: Joint }, order: { string }, sounds: { [string]: { any } }, plain: { [string]: { Plain } }, pace: number }
+export type Art = { joints: { [string]: Joint }, order: { string }, sounds: { [string]: { any } }, plain: { [string]: { Plain } }, pace: number, rig: string?, style: any, clear: number?, glow: string?, shy: boolean?, boxed: boolean?, lamp: { range: number, angle: number }? } -- the last ones: see CrowdArt
 
-local Art: { [string]: Art } = {
+local Art: { [string]: any } = {
 	Chicken = {
 		pace = 1.15, -- how far the legs turn for every stud
 		joints = {
@@ -159,6 +159,10 @@ local Art: { [string]: Art } = {
 	},
 }
 
+for name, look in require(script.Parent:WaitForChild("CrowdArt")) do
+	Art[name] = look
+end
+
 -- Clones the pieces of one joint, or its stand-in, at full size. at: where each one goes in the shared space. For CreatureController and
 -- everything else that shows part of an animal.
 local folder: Folder?
@@ -194,4 +198,4 @@ local function solve(kind: string, bend: { [string]: CFrame }): { [string]: CFra
 	return placed
 end
 
-return { Kinds = Art, pieces = pieces, solve = solve }
+return { Kinds = Art :: { [string]: Art }, pieces = pieces, solve = solve }

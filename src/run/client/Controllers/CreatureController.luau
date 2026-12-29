@@ -12,14 +12,16 @@ local CreatureArt = require(Run:WaitForChild("CreatureArt"))
 
 local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
+local Rigs = require(script.Parent.Parent:WaitForChild("Rigs"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
 
 local CreatureController = {}
 
-type Piece = { part: BasePart, joint: string, offset: CFrame }
+type Piece = { part: BasePart, joint: string, offset: CFrame, size: Vector3 }
 type Pose = { [string]: number } -- angles in radians, distances in studs
 type Animal = {
 	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
+	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
 }
 local animals: { [Model]: Animal } = {}
 local art: Folder
@@ -33,7 +35,7 @@ local function dress(kind: string, scale: number): ({ Piece }, any)
 			local part = item.part
 			part.Size *= scale
 			part.Name, part.Parent = joint, art
-			table.insert(pieces, { part = part, joint = joint, offset = item.at })
+			table.insert(pieces, { part = part, joint = joint, offset = item.at, size = part.Size })
 		end
 	end
 	return pieces, look
@@ -41,9 +43,9 @@ end
 
 -- The torch on its helmet shows where it looks. Warm while it searches, red once it is after somebody.
 local WARM, ANGRY = Color3.fromHex("FFE2A0"), Color3.fromHex("FF3B2A")
-local ATTACKS = { Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true }
+local ATTACKS = { Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Rest = true, Won = true } :: { [string]: boolean }
 type Torch = { lens: BasePart, eyes: BasePart?, light: SpotLight, cone: Beam }
-local function torch(pieces: { Piece }): Torch?
+local function torch(pieces: { Piece }, lamp: any): Torch?
 	local lens: BasePart?, eyes: BasePart? = nil, nil
 	for _, piece in pieces do
 		local surface = piece.part:GetAttribute("Surface")
@@ -57,7 +59,7 @@ local function torch(pieces: { Piece }): Torch?
 		return nil
 	end
 	local light = Instance.new("SpotLight")
-	light.Face, light.Range, light.Angle, light.Brightness = Enum.NormalId.Back, 58, 46, 5
+	light.Face, light.Range, light.Angle, light.Brightness = Enum.NormalId.Back, if lamp then lamp.range else 58, if lamp then lamp.angle else 46, 5
 	light.Shadows, light.Parent = UserInputService.PreferredInput ~= Enum.PreferredInput.Touch, lens
 	local from, to = Instance.new("Attachment"), Instance.new("Attachment")
 	from.Position, to.Position = Vector3.new(0, 0, 0.1), Vector3.new(0, -3, 24)
@@ -74,7 +76,7 @@ end
 
 local function shine(lamp: Torch, mode: string, clock: number, dt: number, rage: boolean)
 	local dizzy = mode == "Stunned" and math.noise(clock * 9, 3) > -0.1
-	local goal = if ATTACKS[mode] or rage then ANGRY else WARM
+	local goal = if ATTACKS[mode] or rage then ANGRY elseif mode == "Scan" and clock % 0.24 < 0.12 then ANGRY else WARM -- not sure yet
 	local color = lamp.light.Color:Lerp(goal, 1 - math.exp(-12 * dt))
 	lamp.light.Color, lamp.light.Brightness, lamp.cone.Enabled = color, if dizzy then 0 else 5, not dizzy
 	lamp.cone.Color, lamp.lens.Color = ColorSequence.new(color), if dizzy then Color3.fromHex("3A342A") else color
@@ -142,10 +144,14 @@ local function add(model: Model)
 	local voice = Instance.new("AudioEmitter")
 	voice.Parent = body
 	local animal: Animal = {
-		scale = scale, echo = (model.Parent :: Instance):GetAttribute("Echoes") == true, rage = model:GetAttribute("Rage") == true, model = model, body = body, kind = kind, art = look, warning = nil, torch = torch(pieces), stars = nil, steps = 0, breath = 0, pieces = pieces, at = body.CFrame, phase = 0, clock = 0, since = 0, mode = "", say = -9, feather = body.Position, voice = voice,
-		pose = {},
+		scale = scale, echo = (model.Parent :: Instance):GetAttribute("Echoes") == true, rage = model:GetAttribute("Rage") == true, model = model, body = body, kind = kind, art = look, warning = nil, torch = torch(pieces, look.lamp), stars = nil, steps = 0, breath = 0, pieces = pieces, at = body.CFrame, phase = 0, clock = 0, since = 0, mode = "", say = -9, feather = body.Position, voice = voice,
+		pose = {}, seed = random:NextNumber(0, 60), near = 999, freeze = 0, heldAt = 0, rig = if look.rig then Rigs.All[look.rig] else nil, tall = 1, first = scale, fade = 0,
 	}
 	animals[model] = animal
+	if look.glow then -- or nobody would see it in the dark
+		local light = Instance.new("PointLight")
+		light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex(look.glow), 13, 0.7, false, body
+	end
 	model:GetAttributeChangedSignal("Say"):Connect(function()
 		local said = (model:GetAttribute("Say") :: string):match("^%a+") :: string
 		speak(animal, said)
@@ -411,39 +417,135 @@ local function shake(animal: Animal, before: string, head: CFrame, feet: CFrame)
 	end
 end
 
+-- A statue holds still for whoever looks at it, at once and not only when the server has heard about it.
+local function seen(animal: Animal): boolean
+	local camera = workspace.CurrentCamera
+	local _, on = camera:WorldToViewportPoint(animal.at.Position + Vector3.yAxis * 2)
+	return on
+end
+
+-- What belongs to a kind and not to its joints: steps, dust, a jingle from a present.
+local function live(animal: Animal, before: string, feet: CFrame, speed: number)
+	local mode, kind = animal.mode, animal.kind
+	local steps = math.floor(animal.phase / math.pi)
+	if steps ~= animal.steps then
+		animal.steps = steps
+		if speed > 1 and mode ~= "Air" then
+			speak(animal, "Step", if mode == "Chase" then 1 else 0.6)
+			if kind == "Shark" then -- it pushes the floor up in front of itself
+				Fx.Step((feet * CFrame.new(random:NextNumber(-1, 1), 0, 3)).Position, 0.3)
+			end
+		end
+	end
+	if before == mode then
+		if mode == "Box" and animal.clock > animal.breath then
+			animal.breath = animal.clock + random:NextNumber(3.2, 5)
+			speak(animal, "Jingle")
+		elseif mode == "Windup" and kind == "Shark" and animal.clock > animal.breath then
+			animal.breath = animal.clock + 0.12
+			Fx.Step((feet * CFrame.new(random:NextNumber(-4, 4), 0, random:NextNumber(-4, 4))).Position, 0.35)
+		end
+		return
+	end
+	if mode == "Box" then
+		animal.breath = animal.clock + 0.4
+	elseif mode == "Vanish" or mode == "Pop" or (before == "Pop" and mode == "Chase") then
+		for i = 1, 3 do
+			Fx.Step(feet.Position + Vector3.new(math.sin(i * 2.1), 0.6 * i, math.cos(i * 2.1)), 0.7, i == 1 and mode == "Pop")
+		end
+	elseif before == "Air" and kind == "Spider" then
+		Fx.Step(feet.Position, 0.8)
+	end
+end
+
 local function draw(animal: Animal, dt: number)
 	local last = animal.mode
 	local mode = animal.model:GetAttribute("Mode") :: string
+	local rig = animal.rig
 	animal.clock += dt
+	local goal, before = animal.body.CFrame, animal.at
+	local still = false
+	if animal.art.shy then
+		if mode ~= "Won" and seen(animal) then
+			if animal.heldAt == 0 then
+				animal.heldAt = animal.clock
+			end
+			still = animal.model:GetAttribute("Still") == true or animal.clock - animal.heldAt < 0.5
+		else
+			animal.heldAt = 0
+			if animal.near < 999 then
+				animal.freeze += 1 -- and a new pose for next time
+			end
+		end
+		animal.near = (workspace.CurrentCamera.CFrame.Position - animal.at.Position).Magnitude
+		if still and last ~= "" then
+			mode, goal = last, before
+		end
+	end
 	if mode ~= animal.mode then
 		animal.mode, animal.since = mode, animal.clock
 	end
 	-- The body arrives about 20 times a second, so glide after it. In somebody's arms it moves with them.
-	local goal, before = animal.body.CFrame, animal.at
 	if mode == "Carried" or (goal.Position - before.Position).Magnitude > 15 then
 		animal.at = goal
 	else
 		animal.at = before:Lerp(goal, 1 - math.exp(-14 * dt))
 	end
-	local speed = if mode == "Carried" then 0 else (animal.at.Position - before.Position).Magnitude / math.max(dt, 1e-3)
+	local gone = animal.at.Position - before.Position
+	local speed = if mode == "Carried" then 0 else (if rig then Vector3.new(gone.X, 0, gone.Z) else gone).Magnitude / math.max(dt, 1e-3)
 	animal.phase += if mode == "Carried" then dt * 13 else speed * dt * animal.art.pace
 	local pose = animal.pose
-	local ease = 1 - math.exp(-(if mode == "Startle" or mode == "Snap" then 40 else 16) * dt)
-	for key, value in poses[animal.kind](animal, speed) do
-		local now = pose[key] or 0
-		pose[key] = now + (value - now) * ease
+	local ease = 1 - math.exp(-(if mode == "Startle" or mode == "Snap" then 40 elseif rig and (mode == "Windup" or mode == "Air" or mode == "Pop") then 26 else 16) * dt)
+	if not still or next(pose) == nil then -- a statue that arrives while somebody looks still needs its first pose
+		for key, value in (if rig then rig.pose(animal, speed) else poses[animal.kind](animal, speed)) do
+			local now = pose[key] or value
+			pose[key] = if animal.art.shy then value else now + (value - now) * ease
+		end
 	end
 
 	local feet = animal.at * CFrame.new(0, -animal.body.Size.Y / 2, 0) * CFrame.Angles(0, math.pi, 0)
-	local placed = CreatureArt.solve(animal.kind, turns[animal.kind](animal, pose))
-	local scale = animal.scale -- it is posed at its full size and shrinks afterwards
-	local function world(at: CFrame): CFrame
-		return feet * (at.Rotation + at.Position * scale)
+	local bend, hidden
+	if rig then
+		bend, hidden = rig.turns(animal, pose)
+	else
+		bend = turns[animal.kind](animal, pose)
 	end
+	local placed = CreatureArt.solve(animal.kind, bend)
+	local scale = (animal.model:GetAttribute("Scale") or 1) :: number -- it is posed at its full size and shrinks afterwards
+	local tall = pose.tall or 1
+	local wide = 1 / math.sqrt(tall)
+	local function world(at: CFrame): CFrame
+		return feet * (at.Rotation + at.Position * Vector3.new(wide, tall, wide) * scale)
+	end
+	local resize = math.abs(tall - animal.tall) > 0.004 or scale ~= animal.scale
+	if resize then
+		for _, piece in animal.pieces do
+			piece.part.Size = piece.size * Vector3.new(wide, tall, wide) * scale / animal.first
+		end
+		animal.tall, animal.scale = tall, scale
+	end
+	local fade = pose.fade or 0
 	for _, piece in animal.pieces do
 		piece.part.CFrame = world(placed[piece.joint] * piece.offset)
+		if rig then
+			local clear = if hidden and hidden[piece.joint] then 1 else fade
+			if piece.part.LocalTransparencyModifier ~= clear then
+				piece.part.LocalTransparencyModifier = clear
+				local lamp = piece.part:FindFirstChildWhichIsA("Light")
+				if lamp then
+					lamp.Enabled = clear < 1
+				end
+			end
+		end
 	end
 
+	if rig then
+		if animal.torch then
+			shine(animal.torch, mode, animal.clock, dt, animal.rage)
+		end
+		live(animal, last, feet, speed)
+		return
+	end
 	if animal.kind == "Dinosaur" then
 		warn(animal, feet)
 		if animal.torch then

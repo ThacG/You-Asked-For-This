@@ -1,0 +1,677 @@
+--!strict
+-- Plays every monster in Kinds. They all wander, notice, chase, attack and then leave people alone for a while. What makes each one
+-- different is its row: some walk through walls, some only move while nobody looks, some wait in a present.
+-- Fair play, for all of them: an attack is announced before it lands, nothing waits at the capsule, and they only act on what they noticed.
+-- Pure rules in map space. Marked attacks go into mind.strikes, for the caller to take out, see StrikeService.
+local Brain = require(script.Parent.Brain)
+local Grid = require(script.Parent.Grid)
+local Kinds = require(script.Parent.Kinds)
+
+local Hunter = {}
+
+type Mind = Brain.Mind
+type World = Brain.World
+export type Strike = { kind: string, x: number, z: number, radius: number, wait: number, why: string, toX: number?, toZ: number? } -- wait: seconds until it lands
+
+Hunter.Door = 34 -- it does not linger this close to the capsule
+Hunter.Stop = 15 -- and never comes closer than this
+Hunter.Lose = 1.5 -- seconds without a sign of somebody until it only searches
+Hunter.High = 2.4 -- standing on something this high is out of reach from below
+Hunter.Gone = 0.7 -- a clown needs this long to disappear
+Hunter.Glance = math.cos(math.rad(58)) -- how far to the side somebody still sees a statue
+local CAPSULE = { x = 0, z = 0 }
+
+local function kind(mind: Mind): Kinds.Kind
+	return mind.kind
+end
+local function free(mind: Mind): boolean -- needs no path
+	return mind.kind.walls or mind.kind.under or false
+end
+
+local function deep(world: World): number
+	return math.clamp((world.depth or 1) - 1, 0, 4)
+end
+
+-- How fast it runs after somebody. Deeper down and when it is angry a little faster.
+function Hunter.pace(mind: Mind, world: World): number
+	local more = 1 + 0.035 * deep(world) + (if world.rage then 0.14 else 0) + (if world.alarm then 0.03 else 0)
+	return mind.kind.run * more
+end
+
+function Hunter.new(name: string, x: number, z: number, seed: number): Mind
+	local mind = Brain.new(x, z, seed)
+	local row = Kinds.List[name]
+	mind.kind, mind.nature, mind.name = row, "", name
+	mind.mode, mind.until_, mind.planAt, mind.attackAt = "Roam", 0, 0, 0
+	mind.visited, mind.bored, mind.strikes, mind.looked = {}, {}, {}, {}
+	mind.near, mind.chasing, mind.vx, mind.vz, mind.seenAt, mind.shots = 0, 0, 0, 0, -99, 0
+	mind.hunger = 0.3
+	mind.push, mind.twist, mind.size = row.push or 60, row.twist or 6, 1
+	mind.high = 0 -- how far above the floor it is, for whatever climbs and leaps
+	if row.pops then
+		mind.mode, mind.until_ = "Gone", 4
+	end
+	return mind
+end
+
+-- Its own floor: only what it can reach from where hunters start.
+function Hunter.floor(Layout: any, plan: any, body: number): Grid.Floor
+	local floor = Grid.new(Layout, plan, body)
+	local found = Grid.search(floor, plan.hunter, math.huge)
+	for id = 1, #floor.blocked do
+		if not found.cost[id] then
+			floor.blocked[id] = true
+		end
+	end
+	return floor
+end
+
+local function face(mind: Mind, to: Grid.Point)
+	mind.face = math.atan2(to.x - mind.x, to.z - mind.z)
+end
+
+-- Never into the ground right in front of the capsule.
+local function outside(to: Grid.Point): Grid.Point
+	local far = Brain.away(to, CAPSULE)
+	if far >= Hunter.Stop then
+		return to
+	end
+	local grow = Hunter.Stop / math.max(far, 0.1)
+	return { x = to.x * grow, z = math.max(to.z * grow, Hunter.Stop * 0.8) }
+end
+
+local function go(mind: Mind, world: World, to: Grid.Point, pace: number)
+	Brain.follow(mind, if free(mind) then { outside(to) } else Grid.path(world.floor, mind, to), pace)
+end
+
+local function roam(mind: Mind, world: World, far: boolean?)
+	local prey: any, close = nil, math.huge
+	for _, person in world.people do
+		local gap = Brain.away(person, mind)
+		if gap < close and Brain.away(person, CAPSULE) > Hunter.Door then
+			prey, close = person, gap
+		end
+	end
+	local best, bestScore = nil, -math.huge
+	for _, spot in world.rooms do
+		local score = math.min(world.now - (mind.visited[spot] or -120), 120) + mind.random:NextNumber(0, 60) - Brain.away(mind, spot) * 0.15
+		if Brain.away(spot, CAPSULE) < Hunter.Door + 20 then
+			score -= 200
+		end
+		if far then
+			score += Brain.away(spot, CAPSULE) * 0.5 + Brain.away(spot, prey or mind)
+		elseif prey then
+			score -= Brain.away(spot, prey) * mind.hunger * 1.4
+		end
+		if score > bestScore then
+			best, bestScore = spot, score
+		end
+	end
+	if best then
+		mind.visited[best] = world.now
+		go(mind, world, best, mind.kind.roam * (if far then 1.5 else 1 + 0.3 * mind.hunger))
+	end
+end
+
+local function leave(mind: Mind, world: World, short: number?)
+	Brain.become(mind, world.now, "Leave")
+	local peace = mind.kind.peace * (short or 1) * (1 - 0.12 * deep(world)) * (if world.rage then 0.6 else 1) * (world.ease or 1)
+	mind.until_, mind.quiet, mind.near, mind.hunger, mind.target = world.now + peace, world.now + peace, 0, 0, nil
+	roam(mind, world, true)
+end
+
+-- A clown is gone, and soon there is a present somewhere.
+local function vanish(mind: Mind, world: World)
+	Brain.become(mind, world.now, "Vanish")
+	Brain.say(mind, "Giggle", 60, world)
+	Brain.stop(mind)
+	mind.until_, mind.target = world.now + Hunter.Gone, nil
+end
+
+local function wrapped(mind: Mind, world: World): boolean -- puts a present on the way of somebody who does not see it appear
+	local person: any = nil
+	for _, one in world.people do
+		if Brain.away(one, CAPSULE) > 26 and (not person or mind.random:NextNumber() < 0.5) then
+			person = one
+		end
+	end
+	if not person then
+		return false
+	end
+	local best, bestScore = nil, math.huge
+	for _, list in { world.spots, world.rooms } do
+		for _, spot in list do
+			local far = Brain.away(spot, person)
+			local id = if far > 18 and far < 75 and Brain.away(spot, CAPSULE) > Hunter.Door then Grid.nearest(world.floor, spot.x, spot.z) else nil
+			if id then
+				local at = Grid.at(world.floor, id)
+				local seen = false
+				for _, one in world.people do
+					seen = seen or Brain.away(one, at) < 95 and Grid.sees(world.floor, one, at)
+				end
+				local score = math.abs(far - 26) + mind.random:NextNumber(0, 25) + (if seen then 60 else 0)
+				if score < bestScore then
+					best, bestScore = at, score
+				end
+			end
+		end
+	end
+	if not best then
+		return false
+	end
+	mind.x, mind.z, mind.speed = best.x, best.z, 0
+	face(mind, person)
+	mind.yaw = mind.face
+	return true
+end
+
+-- Who is it aware of right now?
+local function notice(mind: Mind, world: World): (any, number)
+	local row, now = kind(mind), world.now
+	local target: any, near = nil, math.huge
+	for _, person in world.people do
+		local known = mind.known[person.id]
+		local gap = Brain.away(mind, person)
+		if row.walls and gap < (if person.crouched then row.crouched else row.sight) then -- walls do not stop its eyes either
+			known = { id = person.id, x = person.x, z = person.z, at = now, seen = true, gait = Brain.gait(person) }
+			mind.known[person.id] = known
+		end
+		if not known or now - known.at > 0.45 or now < (mind.bored[person.id] or 0) or (world.taken and world.taken[person.id] and not row.horde) then
+			continue
+		end
+		if Brain.away(person, CAPSULE) < Hunter.Stop + 4 then -- nearly home, let them go
+			continue
+		end
+		if row.under and (known.seen or ((person :: any).high or 0) > Hunter.High) then
+			continue -- it has no eyes for the world above
+		elseif not row.under and not known.seen and not (mind.mode == "Chase" and mind.target == person.id and known.gait == "Sprint") then
+			continue
+		end
+		local score = gap * (if person.id == mind.target then 0.7 else 1)
+		if score < near then
+			target, near = known, score
+		end
+	end
+	return target, if target then Brain.away(mind, target) else math.huge
+end
+
+local function busy(mind: Mind, now: number): boolean
+	local mode = mind.mode
+	return mode == "Windup" or mode == "Air" or mode == "Pop" or mode == "Vanish" or ((mode == "Rest" or mode == "Won") and now < mind.until_)
+end
+
+-- Called about 5 times a second.
+function Hunter.think(mind: Mind, world: World)
+	local now, row = world.now, kind(mind)
+	local noises = Brain.sense(mind, world, { sight = row.sight, crouched = row.crouched, view = math.cos(math.rad(math.min(row.view, 179.9))), close = row.close })
+	if busy(mind, now) then
+		return
+	end
+	local mode = mind.mode
+
+	if row.pops then -- its whole life: gone, a present, and a few seconds of running
+		if mode == "Gone" then
+			if now >= mind.until_ and wrapped(mind, world) then
+				Brain.become(mind, now, "Box")
+				mind.until_ = now + mind.random:NextNumber(7, 12)
+			end
+			return
+		elseif mode == "Box" then
+			local alone = true
+			for _, person in world.people do
+				local gap = Brain.away(mind, person)
+				alone = alone and gap > 50
+				if gap < 13 + 1.5 * deep(world) and Grid.sees(world.floor, mind, person) then
+					mind.target = person.id
+					face(mind, person)
+					Brain.become(mind, now, "Pop")
+					Brain.say(mind, "Spot", 90, world)
+					return
+				end
+			end
+			if now >= mind.until_ or (alone and now - mind.since > 3) then -- nobody wants its present, so it tries another place
+				Brain.become(mind, now, "Gone")
+				mind.until_ = now + 1.5
+			end
+			return
+		end
+	end
+	if mode == "Rest" or mode == "Won" then
+		if row.pops then
+			vanish(mind, world)
+			return
+		elseif mode == "Won" and not row.horde and not row.splits then
+			leave(mind, world)
+			return
+		end
+		mode = "Chase"
+		Brain.become(mind, now, "Chase")
+	end
+
+	local target, gap = notice(mind, world)
+	if now < (mind.quiet or 0) then
+		target = nil
+	end
+	if not target then
+		mind.hunger = math.min(1, mind.hunger + 0.2 / (if world.alarm then 18 else 40) * (1 + 0.4 * deep(world)) / (world.ease or 1))
+		mind.looked = {}
+	end
+
+	if not target and Brain.away(mind, CAPSULE) < Hunter.Door then
+		mind.near += 0.2
+		if mind.near > 4 and mode ~= "Leave" then
+			leave(mind, world, 0.6)
+			return
+		end
+	else
+		mind.near = 0
+	end
+
+	if target then
+		local id = target.id
+		if mode ~= "Chase" and mode ~= "Notice" then
+			mind.target, mind.lost = id, { x = target.x, z = target.z, at = now, dx = 0, dz = 0 }
+			if row.scans then -- it has to be sure first
+				Brain.stop(mind)
+				face(mind, target)
+				if mode ~= "Scan" then
+					Brain.become(mind, now, "Scan")
+					Brain.say(mind, "Scan", 50, world)
+				elseif now - mind.since >= row.scans * (1 - 0.12 * deep(world)) then
+					Brain.become(mind, now, "Notice")
+					Brain.say(mind, "Spot", 120, world)
+				end
+				return
+			end
+			Brain.stop(mind)
+			face(mind, target)
+			Brain.become(mind, now, "Notice")
+			Brain.say(mind, "Spot", if row.horde then 55 else 60, world) -- others of its kind come to see what is going on
+			return
+		elseif mode == "Notice" then
+			face(mind, target)
+			if now - mind.since < row.notice then
+				return
+			end
+			Brain.become(mind, now, "Chase")
+			mind.chasing, mind.shots = now, 0
+		end
+		do -- where they are, and which way they are going
+			local old = mind.lost
+			local gone = if old then now - old.at else 0
+			local dx, dz = 0, 0
+			if old and gone > 0.05 and gone < 1 then
+				dx, dz = old.dx * 0.5 + (target.x - old.x) / gone * 0.5, old.dz * 0.5 + (target.z - old.z) / gone * 0.5
+			end
+			mind.target, mind.lost = id, { x = target.x, z = target.z, at = now, dx = dx, dz = dz }
+		end
+		local attack = row.attack
+		local clear = free(mind) or Grid.sees(world.floor, mind, target)
+		if gap <= attack.reach and gap >= (attack.near or 0) and now >= mind.attackAt and clear then
+			mind.hit = nil
+			Brain.become(mind, now, "Windup")
+			mind.locked = nil
+			Brain.say(mind, "Attack", 50, world)
+			if attack.way ~= "Swipe" then
+				Brain.stop(mind)
+			end
+			return
+		end
+		if now - mind.chasing > row.patience * (if world.rage then 1.3 else 1) / (world.ease or 1) then
+			mind.bored[id] = now + 8
+			if row.pops then
+				vanish(mind, world)
+			else
+				leave(mind, world)
+			end
+			return
+		end
+		if now >= mind.planAt or Brain.arrived(mind) then
+			mind.planAt = now + 0.35
+			local close = attack.way == "Leap" or attack.way == "Line"
+			if close and gap < (attack.near or 14) and clear then
+				Brain.stop(mind) -- near enough, it waits for its next turn
+			else
+				go(mind, world, target, Hunter.pace(mind, world))
+			end
+		end
+		if Brain.arrived(mind) then
+			face(mind, target)
+		end
+		mind.want = Hunter.pace(mind, world)
+		return
+	end
+
+	if mode == "Chase" or mode == "Notice" or mode == "Scan" then
+		local lost = mind.lost or { x = mind.x, z = mind.z, at = 0, dx = 0, dz = 0 }
+		if now - lost.at > Hunter.Lose then
+			if Brain.away(lost, CAPSULE) < 24 then
+				leave(mind, world, 0.7)
+			else
+				local id = Grid.nearest(world.floor, lost.x + lost.dx * 1.5, lost.z + lost.dz * 1.5)
+				local guess = if id and not free(mind) then Grid.at(world.floor, id) else { x = lost.x + lost.dx * 1.5, z = lost.z + lost.dz * 1.5 }
+				Brain.become(mind, now, "Search")
+				mind.until_, mind.checks = now + 9 + 2 * deep(world), 2
+				go(mind, world, guess, mind.kind.roam * 1.6)
+			end
+		end
+		return
+	end
+
+	-- Something made a noise. It goes to the noise, not to whoever made it.
+	if now >= (mind.quiet or 0) and mode ~= "Leave" and not row.deaf then
+		local sound: any, loudest = nil, 0
+		for id, known in mind.known do
+			if not known.seen and now - known.at < 0.3 and now >= (mind.bored[id] or 0) then
+				local loud = if known.gait == "Sprint" then 48 else 26
+				if loud > loudest then
+					sound, loudest = known, loud
+				end
+			end
+		end
+		for _, noise in noises do
+			if (noise.loud >= 50 or noise.kind == "Clatter") and noise.loud > loudest then
+				sound, loudest = noise, noise.loud
+			end
+		end
+		if sound and Brain.away(sound, CAPSULE) >= 26 then
+			if mode ~= "Investigate" or now >= mind.planAt then
+				mind.planAt = now + 0.8
+				go(mind, world, { x = sound.x, z = sound.z }, mind.kind.roam * 1.6)
+				if mode ~= "Investigate" then
+					Brain.become(mind, now, "Investigate")
+					Brain.say(mind, "Sniff", 30, world)
+				end
+			end
+			return
+		end
+	end
+
+	if mode == "Investigate" then
+		if Brain.arrived(mind) then
+			Brain.become(mind, now, "Search")
+			mind.until_, mind.checks = now + 7, 1
+		end
+	elseif mode == "Search" then
+		if now >= mind.until_ then
+			Brain.become(mind, now, "Roam")
+			Brain.stop(mind)
+			mind.until_ = now
+		elseif Brain.arrived(mind) then
+			mind.face = mind.yaw + math.sin(now * 2) * 0.4
+			if mind.checks > 0 and now - mind.since > 2 then -- and a look round the next corner
+				mind.checks -= 1
+				local turn, off = mind.random:NextNumber(0, 6.28), mind.random:NextNumber(10, 26)
+				local id = Grid.nearest(world.floor, mind.x + math.sin(turn) * off, mind.z + math.cos(turn) * off)
+				if id then
+					go(mind, world, Grid.at(world.floor, id), mind.kind.roam * 1.4)
+				end
+			end
+		end
+	elseif mode == "Leave" then
+		if now >= mind.until_ then
+			Brain.become(mind, now, "Roam")
+			mind.until_ = now
+		end
+	else
+		Brain.become(mind, now, "Roam")
+		if Brain.arrived(mind) then
+			if not mind.pause then
+				mind.pause = now + mind.random:NextNumber(0.6, 2.4)
+				if mind.random:NextNumber() < 0.5 then
+					Brain.say(mind, "Idle", 26, world)
+				end
+			elseif now >= mind.pause then
+				mind.pause = nil
+				roam(mind, world)
+			end
+		end
+	end
+end
+
+local function steer(mind: Mind, to: Grid.Point, most: number)
+	local gap = (math.atan2(to.x - mind.x, to.z - mind.z) - mind.yaw + math.pi) % (math.pi * 2) - math.pi
+	mind.yaw += math.clamp(gap, -most, most)
+end
+
+local function creep(mind: Mind, world: World, pace: number, dt: number)
+	local x, z = mind.x + math.sin(mind.yaw) * pace * dt, mind.z + math.cos(mind.yaw) * pace * dt
+	if free(mind) or Grid.open(world.floor, x, z) then
+		mind.x, mind.z = x, z
+	elseif Grid.open(world.floor, x, mind.z) then
+		mind.x = x
+	elseif Grid.open(world.floor, mind.x, z) then
+		mind.z = z
+	end
+	mind.speed = pace
+end
+
+local function safe(at: Grid.Point, radius: number): boolean -- see Giant.safe
+	return Brain.away(at, CAPSULE) >= 14 + radius
+end
+
+-- The end of a shot: the first wall behind them.
+local function muzzle(mind: Mind, world: World, to: Grid.Point, reach: number): Grid.Point
+	local far = math.max(Brain.away(mind, to), 0.1)
+	local dx, dz = (to.x - mind.x) / far, (to.z - mind.z) / far
+	local stop = { x = mind.x + dx * 4, z = mind.z + dz * 4 }
+	for t = 6, reach, 2 do
+		local at = { x = mind.x + dx * t, z = mind.z + dz * t }
+		if not Grid.sees(world.floor, mind, at) or not safe(at, 2) then
+			break
+		end
+		stop = at
+	end
+	return stop
+end
+
+local function rest(mind: Mind, world: World, seconds: number)
+	mind.until_ = world.now + seconds * (1 - 0.08 * deep(world)) * (if world.rage then 0.8 else 1)
+	Brain.become(mind, world.now, if mind.hit then "Won" else "Rest")
+	mind.speed = 0
+	Brain.stop(mind)
+end
+
+local attacks: { [string]: (Mind, World, any, number) -> () } = {}
+
+function attacks.Swipe(mind, world, prey, dt)
+	local attack, since = mind.kind.attack, world.now - mind.since
+	if prey then
+		steer(mind, prey, 7 * dt)
+		if Brain.away(mind, prey) > 3 then
+			creep(mind, world, attack.step or 0, dt)
+		end
+	end
+	if since >= attack.warn then
+		for _, person in world.people do
+			local gap = Brain.away(mind, person)
+			local front = gap < 1.5 or ((person.x - mind.x) * math.sin(mind.yaw) + (person.z - mind.z) * math.cos(mind.yaw)) / gap > 0.25
+			if gap <= attack.jaw and front and (free(mind) or Grid.sees(world.floor, mind, person)) then
+				table.insert(mind.events, { "Hit", person.id, attack.why } :: any)
+				mind.hit = true
+			end
+		end
+		rest(mind, world, attack.rest)
+	end
+end
+
+-- Leap and Burst: the spot is marked the moment it is chosen, and everything after that is only falling.
+local function pounce(mind: Mind, world: World, prey: any)
+	local attack = mind.kind.attack
+	local under = attack.way == "Burst"
+	local spot
+	if prey then
+		local wait = attack.warn + (if under then 0 else attack.air :: number)
+		spot = { x = prey.x + mind.vx * wait * 0.85, z = prey.z + mind.vz * wait * 0.85 }
+	else
+		spot = { x = mind.x + math.sin(mind.yaw) * 8, z = mind.z + math.cos(mind.yaw) * 8 }
+	end
+	local far = Brain.away(mind, spot)
+	local most = attack.reach + 5
+	if far > most then
+		spot = { x = mind.x + (spot.x - mind.x) / far * most, z = mind.z + (spot.z - mind.z) / far * most }
+	end
+	if not free(mind) then
+		local id = Grid.nearest(world.floor, spot.x, spot.z)
+		local at = if id then Grid.at(world.floor, id) else nil
+		spot = if at and Brain.away(at, spot) > 3 then at else spot
+		if not Grid.open(world.floor, spot.x, spot.z) and at then
+			spot = at
+		end
+	end
+	mind.from, mind.locked = { x = mind.x, z = mind.z }, spot
+	if safe(spot, attack.jaw) then
+		table.insert(mind.strikes, { kind = if under then "Burst" else "Pounce", x = spot.x, z = spot.z, radius = attack.jaw, wait = attack.warn + (if under then 0 else attack.air), why = attack.why })
+	end
+end
+
+function attacks.Leap(mind, world, prey, _)
+	local attack, since = mind.kind.attack, world.now - mind.since
+	if mind.mode == "Windup" then
+		if not mind.locked then
+			pounce(mind, world, prey)
+			face(mind, mind.locked)
+		end
+		steer(mind, mind.locked, 0.4)
+		if since >= attack.warn then
+			Brain.become(mind, world.now, "Air")
+		end
+		return
+	end
+	local part = math.clamp(since / attack.air, 0, 1)
+	mind.x, mind.z = mind.from.x + (mind.locked.x - mind.from.x) * part, mind.from.z + (mind.locked.z - mind.from.z) * part
+	mind.high = math.sin(part * math.pi) * (4 + Brain.away(mind.from, mind.locked) * 0.15)
+	if part >= 1 then
+		mind.high = 0
+		mind.attackAt = world.now + attack.rest + 1.2
+		Brain.say(mind, "Land", 55, world)
+		if mind.kind.splits then
+			table.insert(mind.events, { "Split" })
+		end
+		rest(mind, world, attack.rest)
+	end
+end
+
+function attacks.Burst(mind, world, prey, dt)
+	local attack, since = mind.kind.attack, world.now - mind.since
+	if mind.mode == "Windup" then
+		if not mind.locked then
+			pounce(mind, world, prey)
+		end
+		local left = attack.warn - since
+		if left > dt then -- it is right there when the floor breaks
+			mind.x += (mind.locked.x - mind.x) * math.min(1, dt / left * 1.5)
+			mind.z += (mind.locked.z - mind.z) * math.min(1, dt / left * 1.5)
+		else
+			mind.x, mind.z = mind.locked.x, mind.locked.z
+			Brain.become(mind, world.now, "Air")
+			Brain.say(mind, "Land", 90, world)
+		end
+		return
+	end
+	mind.high = math.sin(math.clamp(since / attack.air, 0, 1) * math.pi) * 7
+	if since >= attack.air then
+		mind.high, mind.attackAt = 0, world.now + attack.rest
+		rest(mind, world, attack.rest * 0.4)
+		if mind.random:NextNumber() < 0.5 then -- under again, and away
+			leave(mind, world, 0.6)
+		end
+	end
+end
+
+function attacks.Line(mind, world, prey, dt)
+	local attack, since = mind.kind.attack, world.now - mind.since
+	if not mind.locked then
+		local aim = if prey then { x = prey.x + mind.vx * attack.warn * 0.75, z = prey.z + mind.vz * attack.warn * 0.75 } else { x = mind.x + math.sin(mind.yaw) * 20, z = mind.z + math.cos(mind.yaw) * 20 }
+		mind.locked = muzzle(mind, world, aim, attack.reach)
+		table.insert(mind.strikes, { kind = "Zap", x = mind.x, z = mind.z, toX = mind.locked.x, toZ = mind.locked.z, radius = attack.jaw, wait = attack.warn, why = attack.why })
+	end
+	steer(mind, mind.locked, 9 * dt)
+	if since >= attack.warn then
+		mind.shots += 1
+		if mind.shots >= (attack.shots or 1) then
+			mind.shots, mind.attackAt = 0, world.now + attack.rest * 2.6
+		else
+			mind.attackAt = world.now + attack.rest * 0.5
+		end
+		rest(mind, world, attack.rest * 0.4)
+	end
+end
+
+-- Is anybody looking at it? Then a statue is only a statue.
+function Hunter.watched(mind: Mind, world: World): boolean
+	for _, person in world.people do
+		local gap = Brain.away(mind, person)
+		if person.lookX and gap < 110 then
+			local facing = gap < 1 or ((mind.x - person.x) * person.lookX + (mind.z - person.z) * (person.lookZ :: number)) / gap > Hunter.Glance
+			if facing and not (person.unlit and gap > 22) and Grid.sees(world.floor, person, mind) then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+-- Called in every step.
+function Hunter.move(mind: Mind, world: World, dt: number)
+	local row = kind(mind)
+	local prey: any = nil
+	for _, person in world.people do
+		if person.id == mind.target then
+			prey = person
+		end
+	end
+	local old = mind.track
+	if prey and old and old.id == prey.id then -- which way they are really going
+		mind.vx += (math.clamp((prey.x - old.x) / dt, -30, 30) - mind.vx) * 0.3
+		mind.vz += (math.clamp((prey.z - old.z) / dt, -30, 30) - mind.vz) * 0.3
+	else
+		mind.vx, mind.vz = 0, 0
+	end
+	mind.track = if prey then { id = prey.id, x = prey.x, z = prey.z } else nil
+
+	if row.shy then
+		mind.still = Hunter.watched(mind, world)
+		if mind.still then
+			mind.speed = 0
+			mind.since += dt -- even an attack waits
+			mind.until_ += dt
+			mind.chasing += dt
+			return
+		end
+	end
+	local mode, since = mind.mode, world.now - mind.since
+	if mode == "Windup" or mode == "Air" then
+		attacks[row.attack.way](mind, world, prey, dt)
+		return
+	elseif mode == "Pop" then
+		mind.high = math.sin(math.clamp(since / row.notice, 0, 1) * math.pi) * 5
+		if prey then
+			steer(mind, prey, 9 * dt)
+		end
+		if since >= row.notice then
+			mind.high, mind.chasing, mind.planAt = 0, world.now, 0
+			mind.lost = { x = mind.x, z = mind.z, at = world.now, dx = 0, dz = 0 }
+			if prey then
+				mind.known[prey.id] = { id = prey.id, x = prey.x, z = prey.z, at = world.now, seen = true, gait = "Walk" }
+			end
+			Brain.become(mind, world.now, "Chase")
+		end
+		return
+	elseif mode == "Vanish" then
+		if world.now >= mind.until_ then
+			Brain.become(mind, world.now, "Gone")
+			mind.until_ = world.now + row.peace * (1 - 0.1 * deep(world)) * (if world.rage then 0.5 else 1) * (world.ease or 1)
+		end
+		return
+	elseif mode == "Gone" or mode == "Box" then
+		return
+	end
+	if row.bursts and mode == "Chase" and (world.now - mind.chasing) % (row.bursts[1] + row.bursts[2]) > row.bursts[1] then
+		mind.speed = 0 -- it listens for a moment
+		return
+	end
+	Brain.move(mind, dt)
+end
+
+return Hunter

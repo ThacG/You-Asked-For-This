@@ -1,0 +1,247 @@
+--!strict
+-- Plays every monster of Kinds against careless and against clever people, without parts or players.
+-- maps: a generator with plan(), the supermarket and the back office. only: just this monster, so they can be tested side by side.
+return function(Layout: any, creatures: any, Smash: any, only: string?): string
+	local Brain, Grid, Stimuli = require(creatures.Brain) :: any, require(creatures.Grid) :: any, require(creatures.Stimuli) :: any
+	local Hunter, Kinds = require(creatures.Hunter) :: any, require(creatures.Kinds) :: any
+	local failed: { string }, checks, notes = {}, 0, {}
+	local function check(rule: string, pass: boolean)
+		checks += 1
+		if not pass then
+			table.insert(failed, rule)
+		end
+	end
+	local DT = 1 / 20
+	local BREAKS = { Light = true, Firm = true, Tall = true }
+	local walls: { [any]: any } = {}
+
+	local plans: { [number]: any } = {}
+	local function shop(seed: number, name: string): any
+		local plan = plans[seed] or Layout.plan(seed)
+		plans[seed] = plan
+		local row = Kinds.List[name]
+		local floor = Hunter.floor(Layout, if row.climbs then Smash.without(plan, BREAKS) else plan, row.body)
+		local legs = walls[plan] or Grid.new(Layout, plan, 2)
+		walls[plan] = legs
+		local rooms, spots = {}, {}
+		for _, room in plan.rooms do
+			local id = room.wide and Grid.nearest(floor, room.box.x, room.box.z)
+			if id then
+				table.insert(rooms, Grid.at(floor, id))
+			end
+		end
+		for _, list in { plan.loot, plan.food, plan.hides } do
+			for _, spot in list do
+				table.insert(spots, spot)
+			end
+		end
+		return { plan = plan, floor = floor, legs = legs, rooms = rooms, spots = spots }
+	end
+
+	-- One bot for two minutes. How it reacts is in clever.
+	local function play(name: string, seed: number, clever: boolean, depth: number, crew: number?): any
+		local row, place = Kinds.List[name], shop(seed, name)
+		local plan, legs = place.plan, place.legs
+		local random = Random.new(seed * 7 + (if clever then 1 else 0))
+		local noises = Stimuli.new()
+		local me = { id = 1, x = place.rooms[2].x, z = place.rooms[2].z, speed = 0, crouched = false, lookX = 0, lookZ = 1, high = 0 }
+		local world = { floor = place.floor, now = 0, people = { me }, noises = noises, crew = crew or 1, depth = depth, food = plan.food, hides = plan.hides, spots = place.spots, rooms = place.rooms, lures = {} }
+		local minds = {}
+		local count = if row.count then row.count(crew or 1, depth) else 1
+		for i = 1, count do
+			local at = place.rooms[(seed + i * 3) % #place.rooms + 1]
+			for try = 1, 20 do
+				if Brain.away(at, { x = 0, z = 0 }) > 60 and Brain.away(at, me) > 50 then
+					break
+				end
+				at = place.rooms[(seed + i * 3 + try) % #place.rooms + 1]
+			end
+			table.insert(minds, Hunter.new(name, at.x, at.z, seed + i * 31))
+		end
+		local result = { hits = 0, attacks = 0, early = math.huge, close = 0, stuck = 0, first = nil :: number?, moved = 0, capsule = math.huge, slowest = 0, freed = 0 }
+		local strikes, safeAt, energy, thinkAt = {}, 0, 1, 0
+		local way, step = {}, 1
+		local warned: { [any]: number } = {}
+		local function hit(why: string)
+			if world.now >= safeAt then -- after a hit there is a second and a half of mercy
+				safeAt = world.now + 1.5
+				result.hits += 1
+			end
+		end
+		while world.now < 120 do
+			world.now += DT
+			local now = world.now
+			-- The bot
+			local pace, goal: any = 16, nil
+			local near, gap = nil :: any, math.huge
+			for _, mind in minds do
+				local far = Brain.away(mind, me)
+				if far < gap and mind.mode ~= "Gone" then
+					near, gap = mind, far
+				end
+			end
+			me.crouched = false
+			if clever and near then
+				local danger: any = nil
+				for _, one in strikes do
+					local x, z, far = one.x, one.z, 0
+					if one.toX then
+						local dx, dz = one.toX - one.x, one.toZ - one.z
+						local t = math.clamp(((me.x - one.x) * dx + (me.z - one.z) * dz) / math.max(dx * dx + dz * dz, 0.1), 0, 1)
+						x, z = one.x + dx * t, one.z + dz * t
+					end
+					far = math.sqrt((me.x - x) ^ 2 + (me.z - z) ^ 2)
+					if far < one.radius + 1.5 and now > one.made + 0.25 then -- a quarter of a second to react
+						danger = { x = x, z = z }
+					end
+				end
+				if danger then
+					pace, goal = if energy > 0.1 then 21 else 16, danger
+				elseif row.shy and gap < 100 then
+					me.lookX, me.lookZ = (near.x - me.x) / gap, (near.z - me.z) / gap
+				elseif row.under and gap < 45 then
+					pace = 0
+				elseif gap < (if row.attack.way == "Swipe" then 24 else 13) and near.mode ~= "Box" then
+					pace, goal = if energy > 0.1 and gap < 17 then 21 else 16, near
+				end
+				if goal then -- away from it, wherever there is room
+					local best, bestScore = nil, -math.huge
+					for i = 0, 11 do
+						local turn = i * math.pi / 6
+						local x, z = me.x + math.sin(turn) * 5, me.z + math.cos(turn) * 5
+						if Grid.clear(legs, me, { x = x, z = z }) then
+							local score = Brain.away({ x = x, z = z }, goal) + (if way[step] then -0.15 * Brain.away({ x = x, z = z }, way[step]) else 0)
+							for t = 8, 20, 4 do
+								score += if Grid.open(legs, me.x + math.sin(turn) * t, me.z + math.cos(turn) * t) then 0.7 else 0
+							end
+							if score > bestScore then
+								best, bestScore = { x = x, z = z }, score
+							end
+						end
+					end
+					goal = best
+				end
+			end
+			if not goal then
+				if not way[step] then
+					way, step = Grid.path(legs, me, place.rooms[random:NextInteger(1, #place.rooms)]) or {}, 1
+				end
+				goal = way[step]
+				if goal and Brain.away(me, goal) < 1 then
+					step += 1
+				end
+			else
+				way = {}
+			end
+			energy = math.clamp(energy + (if pace == 21 then -DT / 4 else DT / 8), 0, 1)
+			if goal and pace > 0 then
+				local far = math.max(Brain.away(me, goal), 0.01)
+				local go = math.min(pace * DT, far)
+				local dx, dz = (goal.x - me.x) / far, (goal.z - me.z) / far
+				if Grid.open(legs, me.x + dx * go, me.z + dz * go) then
+					me.x += dx * go
+					me.z += dz * go
+				end
+				if not (clever and row.shy and gap < 100) then
+					me.lookX, me.lookZ = dx, dz
+				end
+			end
+			me.speed = pace
+			-- The monsters
+			if now >= thinkAt then
+				thinkAt = now + 0.2
+				Brain.footsteps(world)
+				for i, mind in minds do
+					local clock = os.clock()
+					Hunter.think(mind, world)
+					result.slowest = math.max(result.slowest, os.clock() - clock)
+				end
+			end
+			for i, mind in minds do
+				local x, z, mode = mind.x, mind.z, mind.mode
+				local still = row.shy and Hunter.watched(mind, world)
+				Hunter.move(mind, world, DT)
+				if mode == "Windup" and not mind.counted then
+					mind.counted, warned[mind] = true, now
+					result.attacks += 1
+				elseif mind.mode ~= "Windup" and mind.mode ~= "Air" then
+					mind.counted = nil
+				end
+				if still and (mind.x ~= x or mind.z ~= z) then
+					result.moved += 1
+				end
+				if not (row.walls or row.under) and mind.mode ~= "Air" and not Grid.open(place.floor, mind.x, mind.z) then
+					result.stuck += 1
+				end
+				if mind.mode ~= "Gone" then
+					result.capsule = math.min(result.capsule, Brain.away(mind, { x = 0, z = 0 }))
+				end
+				for _, event in mind.events do
+					if event[1] == "Hit" then
+						result.early = math.min(result.early, now - (warned[mind] or now))
+						hit(event[3])
+					elseif event[1] == "Split" and #minds < row.splits then
+						local other = Hunter.new(name, mind.x, mind.z, seed + #minds * 77)
+						table.insert(minds, other)
+					elseif event[1] == "Spot" then
+						result.first = result.first or now
+					end
+				end
+				table.clear(mind.events)
+				for _, one in mind.strikes do
+					one.made, one.lands = now, now + one.wait
+					result.early = math.min(result.early, one.wait)
+					check(`{name}: nothing lands at the capsule`, Brain.away(one, { x = 0, z = 0 }) >= 14)
+					table.insert(strikes, one)
+				end
+				table.clear(mind.strikes)
+			end
+			for i = #strikes, 1, -1 do
+				local one = strikes[i]
+				if now >= one.lands then
+					table.remove(strikes, i)
+					local x, z = one.x, one.z
+					if one.toX then
+						local dx, dz = one.toX - one.x, one.toZ - one.z
+						local t = math.clamp(((me.x - one.x) * dx + (me.z - one.z) * dz) / math.max(dx * dx + dz * dz, 0.1), 0, 1)
+						x, z = one.x + dx * t, one.z + dz * t
+					end
+					if (me.x - x) ^ 2 + (me.z - z) ^ 2 < one.radius ^ 2 and Brain.away(me, { x = 0, z = 0 }) > 14 then
+						hit(one.why)
+					end
+				end
+			end
+		end
+		return result
+	end
+
+	for name in Kinds.List do
+		if only and only ~= name then
+			continue
+		end
+		local sum = {}
+		for _, how in { "careless", "clever", "deep" } do
+			local hits, attacks, first, met, capsule, stuck, moved, early, slowest = 0, 0, 0, 0, math.huge, 0, 0, math.huge, 0
+			local rounds = 10
+			for seed = 1, rounds do
+				local one = play(name, seed, how == "clever", if how == "deep" then 3 else 1)
+				hits, attacks, stuck, moved = hits + one.hits, attacks + one.attacks, stuck + one.stuck, moved + one.moved
+				capsule, early, slowest = math.min(capsule, one.capsule), math.min(early, one.early), math.max(slowest, one.slowest)
+				if one.first then
+					first, met = first + one.first, met + 1
+				end
+			end
+			sum[how] = hits / rounds
+			table.insert(notes, `{name} {how}: {math.round(hits / rounds * 10) / 10} hits, {math.round(attacks / rounds * 10) / 10} attacks, met after {if met > 0 then math.round(first / met) else "-"} s in {met} of {rounds}, slowest {math.round(slowest * 1000)} ms`)
+			check(`{name} {how}: never stuck in a wall, {stuck}`, stuck < rounds * 12) -- a corner it cuts for a moment is fine
+			check(`{name} {how}: stays away from the capsule, {math.round(capsule)}`, capsule >= 11)
+			check(`{name} {how}: is always announced, {early}`, early >= 0.35)
+			check(`{name}: still while somebody looks, {moved}`, moved == 0)
+		end
+		local health = sum.careless * Kinds.Hurts[Kinds.List[name].attack.why][1]
+		check(`{name} is a danger, {health} health in two minutes`, health >= 25 and health <= 300)
+		check(`{name} can be beaten, {sum.clever} hits instead of {sum.careless}`, sum.clever <= sum.careless * 0.6)
+		check(`{name} is worse further down, {sum.deep} against {sum.careless}`, sum.deep >= sum.careless * 0.6)
+	end
+	return table.concat(notes, "\n") .. "\n" .. (if #failed > 0 then "FAILED " .. table.concat(failed, "\nFAILED ") .. "\n" else "") .. `{checks - #failed} passed, {#failed} failed`
+end
