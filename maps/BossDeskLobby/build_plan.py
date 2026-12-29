@@ -74,7 +74,7 @@ def capsules():
         yaw, tag, base = -deg, f"Room{k}", 0.6
         x, z = polar(RING, deg)
         px, pz = polar(pad_radius((w, d, h)), deg)
-        block(f"{tag}_Pad", (px, pz), *PAD, 0, 0.4, "#65F5BE", yaw, tags=[tag, "BoardingDeck"], quiet=True)
+        block(f"{tag}_Pad", (px, pz), *PAD, 0.05, 0.4, "#65F5BE", yaw, tags=[tag, "BoardingDeck"], quiet=True)
         block(f"{tag}_Base", (x, z), w, d, 0, base, "#20262D", yaw, tags=[tag], quiet=True)
 
         def bit(n, lx, lz, bw, bd, y, bh, color, shape="Block", rot=(0, 0, 0), **kw):
@@ -113,8 +113,9 @@ def plaza():
         block(f"Face{i}", (x, MUG[1] - MUG_R - (0.1 if x == 0 else -0.5)), w, 0.5, y, h, "#20262D", solid=False)
     n = 20                               # balcony stair: open at the front so the face stays visible
     for k in range(n):
-        x, z = polar(16.6, 48 + k * 264 / (n - 1))
-        block(f"Balcony{k + 1:02}", (MUG[0] + x, MUG[1] + z), 5.4, 5, PLAZA_Y + k, 1, "#A8703F", -(48 + k * 264 / (n - 1)), quiet=True)
+        a = -(48 + k * 264 / (n - 1))    # starts on the west side and passes under the handle
+        x, z = polar(16.6, a)
+        block(f"Balcony{k + 1:02}", (MUG[0] + x, MUG[1] + z), 5.4, 5, PLAZA_Y + k, 1, "#A8703F", -a, quiet=True)
 
 
 def places():
@@ -130,14 +131,26 @@ def places():
     block("MonitorScreen", (x, z + 1.8), 38, 0.4, y + 9, 27, "#398AFF", solid=False)
     (x, z), (w, d), y = PLACES["PencilCup"]
     block("ShopDeck", (x, z), w, d, 0, y, "#6F6A8C", quiet=True)
-    part("ShopCup", (20, 24, 24), (x, y + 12, z + 6), "#9AA3B5", (0, 90, 0), "Cylinder", quiet=True)
-    block("ShopDoor", (x, z - 4.2), 13, 0.4, y, 13, "#FFD98A", solid=False)
+    cx = x + 2                           # walk-in cup: raised floor, three steps, side and back walls, counter
+    block("ShopFloor", (cx, z + 3.1), 18.4, 21, y, 3.1, "#C98F55", quiet=True)
+    for i in range(3):
+        block(f"ShopStep{i}", (cx, z - 10 + i * 0.95), 9, 1.2, y, 0.95 * (i + 1), "#F5F0E4", quiet=True)
+    for s in (-1, 1):
+        block(f"ShopWall{s + 1}", (cx + s * 10.6, z + 5), 2.4, 20, y, 20, "#9AA3B5", quiet=True)
+    block("ShopBack", (cx, z + 14.6), 23, 1.4, y, 22, "#9AA3B5", quiet=True)
+    block("ShopCounter", (cx, z + 7.6), 9.6, 3, y + 3.1, 3.3, "#F5F0E4", quiet=True)
+    for i, (px, pz) in enumerate(((35, 72), (37, 88))):
+        block(f"ShopStock{i}", (px, pz), 7, 7, y, 5, "#A8703F", quiet=True)
     (x, z), (w, d), y = PLACES["Drawer"]
     block("DrawerFloor", (x, z), w, d, 0, y, "#A8703F", quiet=True)
     block("DrawerBack", (x + w / 2 - 1, z), 2, d, y, 14, "#8A5A3B", quiet=True)
     for s in (-1, 1):
         block(f"DrawerSide{s + 1}", (x, z + s * (d / 2 - 1)), w, 2, y, 9, "#8A5A3B", quiet=True)
-    block("DrawerBench", (x + 11, z + 6), 6, 24, y, 3.4, "#C98F55", quiet=True)
+    block("DrawerBench", (x + 14.2, z + 4), 7, 35, y, 3.45, "#C98F55", quiet=True)
+    disc("DrawerTable", (x - 3, z - 1), 4.7, y, 3.6, "#F5F0E4", quiet=True)
+    block("DrawerPress", (x - 8, z - 20), 10, 6, y, 7.8, "#3E7C86", quiet=True)
+    block("DrawerCrates", (x - 10, z + 19.5), 8, 5, y, 3.6, "#A8703F", quiet=True)
+    block("DrawerBarrels", (x + 3.3, z + 18.3), 5.4, 5.4, y, 3.8, "#3E7C86", quiet=True)
     for a in BRIDGES:
         ramp(*a)
 
@@ -148,15 +161,16 @@ def dressing():
             block(f"Key{i}{j}", (-120 + i * 11 + j * 2, -20 + j * 10), 9, 8, 0, 2 + i + 2 * j, "#6F7C8C", quiet=True)
     for i, (x, z, h) in enumerate(((88, -22, 1), (99, -18, 2), (110, -22, 3), (120, -17, 4.5))):
         block(f"StickyPad{i}", (x, z), 10, 10, 0, h, ("#FFE27A", "#F29AC0", "#65C8F5", "#FF9F6B")[i], i * 8, quiet=True)
-    block("MousePad", (2, 88), 26, 26, 0, 0.4, "#4B4F8C", quiet=True)
-    part("Mouse", (10, 5, 14), (4, 2.9, 90), "#D6CDBB", quiet=True)
+    block("MousePad", (0, 88), 26, 26, 0, 0.4, "#4B4F8C", quiet=True)
+    part("Mouse", (10, 5, 14), (-2, 2.9, 86), "#D6CDBB", quiet=True)
     for s in (-1, 1):                   # north corners and the low edge behind the capsules
         block(f"CornerBook{s + 1}a", (s * 106, -96), 34, 26, 0, 5, "#5B4A8C", s * 12, quiet=True)
         block(f"CornerBook{s + 1}b", (s * 108, -98), 28, 20, 5, 4, "#D9703B", s * -6, quiet=True)
         block(f"CornerBlock{s + 1}", (s * 78, -100), 12, 8, 0, 5, "#F2C6C0", s * 30, quiet=True)
         block(f"NorthPen{s + 1}", (s * 42, -114), 62, 4, 0, 4, ("#398AFF", "#D9483B")[s > 0], s * -4, quiet=True)
         for i, (z, d, h, c) in enumerate(((-62, 34, 9, "#5B4A8C"), (-28, 28, 15, "#3E7C86"), (20, 58, 7, "#B5573E"), (72, 38, 17, "#7A5BA8"))):
-            block(f"EdgeBook{s + 1}{i}", (s * 135, z), 12, d, 0, h, c, s * (i % 2) * 4, quiet=True)
+            deep = (26, 22, 28, 26)[i]
+            block(f"EdgeBook{s + 1}{i}", (s * (129 + deep / 2), z), deep, d, 0, h, c, quiet=True)
         block(f"SouthBook{s + 1}", (s * 60, 112), 92, 12, 0, 8 + 3 * s, "#3E7C86", quiet=True)
         block(f"SouthNotes{s + 1}", (s * 100, 84), 18, 18, 0, 3 + s, "#FFE27A", 15 * s, quiet=True)
         block(f"Paper{s + 1}", (s * 62, 36), 20, 26, 0, 0.1, "#F5F0E4", s * 14, solid=False)
@@ -172,7 +186,7 @@ def dressing():
 
 def room():
     w, e, n, s = DESK
-    block("Desk", (0, -6), 460, 246, -8, 8, "#8A5A3B", material="Wood", quiet=True)
+    block("Desk", (0, 0), 560, 380, -8, 8, "#8A5A3B", material="Wood", quiet=True)
     block("OfficeFloor", (0, -160), 1100, 760, -232, 4, "#2B2438", solid=False)
     block("OfficeWall", (0, -470), 1100, 8, -230, 620, "#2B2438", solid=False)
     for i in range(4):
@@ -212,7 +226,7 @@ def report():
 
 def main():
     room(), plaza(), capsules(), places(), dressing()
-    targets = [f"Room{k}_Pad" for k in range(1, 6)] + [[-92, 17, 14], [-46, 15, 72], [52, 13, 70], [98, 5, 14], [2, 1, 72], "Balcony20"]
+    targets = [f"Room{k}_Pad" for k in range(1, 6)] + [[-92, 17, 14], [-46, 15, 72], [44, 13, 66], [98, 5, 14], [2, 1, 72], "Balcony20"]
     sx, sz = SPAWN
     cams = {"spawn": dict(pos=[sx, PLAZA_Y + 8, sz + 11], target=[0, 9, -90], fov=70),
             "behind": dict(pos=[0, PLAZA_Y + 9, -36], target=[0, 24, 40], fov=70),

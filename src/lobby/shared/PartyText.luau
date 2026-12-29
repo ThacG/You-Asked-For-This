@@ -1,0 +1,54 @@
+--!strict
+-- Every word of the capsule party UI and the capsule signs.
+local PartyText = {
+	Title = "CREW UP!",
+	CrewSize = "CREW SIZE",
+	WhoCanJoin = "WHO CAN JOIN?",
+	Create = "CREATE PARTY  »",
+	Back = "Back",
+	Leave = "LEAVE",
+	Start = "START NOW",
+	Host = "HOST",
+	You = "YOU",
+	EmptySeat = "Empty seat",
+	Invite = { seat = "Invite", title = "INVITE", send = "INVITE", sent = "INVITED", none = "Nobody else is free right now." },
+	GuestHint = "The host can start early.",
+	Access = {
+		Public = { title = "PUBLIC", line = "Anyone on the desk" },
+		Friends = { title = "FRIENDS ONLY", line = "Friends of the host" },
+		Private = { title = "PRIVATE", line = "Invite only" },
+	},
+	-- shown above the clock, and instead of it once the doors move
+	Phase = {
+		Filling = { title = "LEAVES IN", line = "" },
+		Sealing = { title = "DOORS", line = "SHUT" },
+		Launching = { title = "OFF", line = "WE GO" },
+	},
+	HoldOn = "Please hold on. Then hold on more.",
+	-- after a disconnect, while the old run is still going
+	Return = { title = "YOUR CREW IS STILL OUT THERE", line = "%s kept your seat warm. Mostly.", rejoin = "REJOIN", stay = "STAY" },
+}
+
+export type Tone = "Refused" | "Info"
+type Notice = { title: string, line: string, tone: Tone }
+
+-- %s is the host's name, or the amount of money. %r is the capsule's name.
+PartyText.Notices = {
+	Full = { title = "FULL UP", line = "Every seat is taken. Breathing in will not help.", tone = "Refused" },
+	Friends = { title = "FRIENDS ONLY", line = "%s has a list. You are not on it yet.", tone = "Refused" },
+	Private = { title = "INVITE ONLY", line = "Ask %s nicely. Snacks help.", tone = "Refused" },
+	Invited = { title = "YOU ARE INVITED", line = "%s saved you a seat on %r. Step on its pad.", tone = "Info" },
+	Leaving = { title = "ALREADY LEAVING", line = "The door is shut. Please wave politely.", tone = "Refused" },
+	CheckFailed = { title = "LIST NOT FOUND", line = "The friend list is out to lunch. Trying again.", tone = "Refused" },
+	Setup = { title = "HOLD ON", line = "%s is still filling in the form.", tone = "Info" },
+	Expired = { title = "FORM EXPIRED", line = "Paperwork waits for no one. Step off, then try again.", tone = "Info" },
+	TripMissing = { title = "TEST LAUNCH DONE", line = "The trip to the job is not built yet.", tone = "Info" },
+	TripFailed = { title = "ENGINE TROUBLE", line = "The capsule would not leave. Nothing was lost. Try again.", tone = "Refused" },
+	PaidLate = { title = "BACK PAY", line = "$%s from your last run is in the bank.", tone = "Info" },
+} :: { [string]: Notice }
+
+function PartyText.clock(seconds: number): string
+	return string.format("%d:%02d", seconds // 60, seconds % 60)
+end
+
+return PartyText

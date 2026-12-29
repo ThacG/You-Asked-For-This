@@ -1,0 +1,62 @@
+"""Shared colours and surfaces for every Boss's Desk model.
+
+Each swatch is a vertical ramp from shadow to light, so models get soft shading without a baked texture.
+Usage: python palette.py <output folder>   (writes the colour, roughness and metalness maps, needs NumPy and Pillow)
+"""
+COLS = 8
+# name: colour, roughness, metalness
+SWATCHES = {
+    "charcoal": ("2A313B", .5, 0), "ink": ("12161D", .35, 0), "gunmetal": ("55616F", .4, .3), "steel": ("A9B1B8", .34, .25),
+    "chrome": ("D3D8DC", .16, .45), "white": ("E6E3DB", .34, 0), "ceramic": ("F1ECE0", .32, 0), "cream": ("F0E4CB", .55, 0),
+    "red": ("E03A30", .22, 0), "darkred": ("9E211F", .3, 0), "blue": ("2F7FF2", .24, 0), "navy": ("22346B", .45, 0),
+    "teal": ("17A398", .3, 0), "green": ("22A05A", .22, 0), "darkgreen": ("14663D", .32, 0), "yellow": ("FFC933", .3, 0),
+    "orange": ("F5772A", .3, 0), "pink": ("FF8DB9", .45, 0), "violet": ("6D4FD6", .35, 0), "lilac": ("AE98F0", .45, 0),
+    "brass": ("E0A640", .22, .95), "copper": ("CF7A4A", .28, .95), "gold": ("F6BC3C", .3, .6), "rubber": ("1C1F25", .9, 0),
+    "paper": ("E9E2CF", .9, 0), "noteY": ("FFE169", .85, 0), "noteP": ("FF93BC", .85, 0), "noteB": ("74D2F7", .85, 0),
+    "noteG": ("A2E88F", .85, 0), "woodL": ("D09A60", .6, 0), "woodM": ("A66B3D", .55, 0), "woodD": ("6E442A", .5, 0),
+    "bark": ("6A4732", .9, 0), "leafA": ("35884D", .75, 0), "leafB": ("58A852", .75, 0), "leafC": ("23714F", .8, 0),
+    "moss": ("5C8A41", .95, 0), "stone": ("8B93A3", .85, 0), "stoneD": ("5C6474", .85, 0), "soil": ("45301F", .95, 0),
+    "crust": ("DBA05A", .7, 0), "lettuce": ("93DB54", .6, 0), "tomato": ("F0523D", .35, 0), "cheese": ("FFCB4A", .45, 0),
+    "screen": ("0E1C3D", .4, 0), "warmwall": ("FFD79A", .6, 0), "coffee": ("3B1E10", .06, 0), "crema": ("A8693A", .2, 0),
+    "leather": ("2B2440", .4, 0), "leatherL": ("43376A", .4, 0), "wall": ("2A2342", .9, 0), "wallL": ("3A3160", .85, 0),
+    "matt": ("262B45", .92, 0), "mattL": ("39406A", .85, 0), "glaze": ("1F4E79", .12, 0), "glazeL": ("3D86B8", .12, 0),
+    "snow": ("F4F9FF", .6, 0), "brick": ("B5573E", .8, 0), "tan": ("C9A27A", .8, 0), "mint": ("65F5BE", .4, 0),
+}
+NAMES = list(SWATCHES)
+MARGIN = .08
+
+
+def uv(name, shade):
+    """Texture coordinate (v runs down) for a swatch at shade 0 to 1."""
+    i = NAMES.index(name)
+    return (i % COLS + .5) / COLS, (i // COLS + 1 - MARGIN - max(0, min(1, shade)) * (1 - 2 * MARGIN)) / COLS
+
+
+def paint(out):
+    import pathlib
+    import numpy as np
+    from PIL import Image
+    px = 64
+    n = COLS * px
+    col, rough, metal = np.zeros((n, n, 3)), np.zeros((n, n)), np.zeros((n, n))
+    s = np.clip((1 - (np.arange(px) + .5) / px - MARGIN) / (1 - 2 * MARGIN), 0, 1)
+    for i, (hexa, r, m) in enumerate(SWATCHES.values()):
+        base = np.array([int(hexa[k:k + 2], 16) for k in (0, 2, 4)], float)
+        dark = base * .34 + np.array([34, 18, 62]) * .28          # shadows lean violet, lights lean warm
+        light = np.minimum(255, base * 1.05 + np.array([8, 5, 0]))
+        t = np.interp(s, [0, .72, 1], [0, 1, 1])[:, None]
+        u = np.interp(s, [0, .72, 1], [0, 0, 1])[:, None]
+        ramp = (dark * (1 - t) + base * t) * (1 - u) + light * u
+        y, x = i // COLS * px, i % COLS * px
+        col[y:y + px, x:x + px] = ramp[:, None]
+        rough[y:y + px, x:x + px], metal[y:y + px, x:x + px] = r * 255, m * 255
+    out = pathlib.Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, a in (("Palette", col), ("PaletteRough", rough), ("PaletteMetal", metal)):
+        Image.fromarray(np.clip(a, 0, 255).astype("uint8")).save(out / f"{name}.png")
+
+
+if __name__ == "__main__":
+    import sys
+    paint(sys.argv[1])
+    print(len(NAMES), "swatches")

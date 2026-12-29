@@ -1,0 +1,85 @@
+--!strict
+-- Looks after players whose last run is unfinished business: pays what a finished or crashed run still owes them,
+-- or offers the way back into one that is still going.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
+
+local Bank = require(ServerScriptService.Common.Bank)
+local Capsules = require(ReplicatedStorage.Common.Capsules)
+local Records = require(ServerScriptService.Common.Records)
+local TravelService = require(script.Parent.TravelService)
+
+local ReturnService = {}
+local waiting: { [Player]: string } = {} -- the run each player may return to
+local busy: { [Player]: boolean } = {}
+
+local function tell(player: Player, reason: string, words: string?)
+	local state = ReplicatedStorage:WaitForChild("RoomState")
+	;(state:WaitForChild("Notice") :: RemoteEvent):FireClient(player, reason, 0, words)
+end
+
+local function offer(player: Player, runId: string?, capsule: string?)
+	waiting[player] = runId
+	player:SetAttribute("RunWaiting", capsule) -- the client shows the question while this is set
+end
+
+-- What happened to this player's last run? Safe to call at any time and as often as you like.
+function ReturnService.Check(player: Player)
+	local ok, problem = pcall(function()
+		local runId = Bank.read(player.UserId).run
+		if not runId then
+			offer(player)
+			return
+		end
+		local verdict, record = Records.settle(runId, workspace:GetServerTimeNow())
+		if verdict == "play" and record then
+			local capsule = Capsules.get(record.run.capsule)
+			offer(player, runId, if capsule then capsule.name else "")
+			return
+		end
+		offer(player)
+		local owed = if record and record.pay then record.pay[tostring(player.UserId)] or 0 else 0
+		if Bank.pay(player.UserId, runId, owed) and owed > 0 then
+			tell(player, "PaidLate", tostring(owed))
+		end
+	end)
+	if not ok then
+		warn("[ReturnService] could not look up the last run:", problem)
+	end
+end
+
+local function onRequest(player: Player, action: any)
+	local runId = waiting[player]
+	if busy[player] or not runId then
+		return
+	elseif action == "Stay" then
+		offer(player) -- the run still pays them when it ends
+	elseif action == "Rejoin" then
+		busy[player] = true
+		offer(player)
+		if not TravelService.Rejoin(player, runId) and player.Parent then
+			tell(player, "TripFailed")
+			ReturnService.Check(player) -- ask again, or pay if the run ended meanwhile
+		end
+		busy[player] = nil
+	end
+end
+
+function ReturnService.Init()
+	local request = Instance.new("RemoteEvent")
+	request.Name, request.Parent = "ReturnRequest", ReplicatedStorage
+	request.OnServerEvent:Connect(onRequest)
+end
+
+function ReturnService.Start()
+	Players.PlayerRemoving:Connect(function(player)
+		waiting[player], busy[player] = nil, nil
+	end)
+	Players.PlayerAdded:Connect(ReturnService.Check)
+	for _, player in Players:GetPlayers() do
+		task.spawn(ReturnService.Check, player)
+	end
+end
+
+return ReturnService

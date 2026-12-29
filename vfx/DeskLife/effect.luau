@@ -1,0 +1,334 @@
+--!strict
+-- Everything on the desk that moves while nobody is launching. One module, several small lives, chosen by the target's tag.
+-- Presentation only. Pads read the room state that the server owns.
+local CollectionService = game:GetService("CollectionService")
+local ContentProvider = game:GetService("ContentProvider")
+local GuiService = game:GetService("GuiService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local POUR, RIPPLE, STEAM, HEART, CURTAIN = "flare://pour", "flare://ripple", "flare://steam", "flare://heart", "flare://curtain"
+local PLUS, UP, ALERT = "flare://plus", "flare://up", "flare://alert"
+local SPECK, DROP, SPARK, LEAVES = "flare://speck", "flare://drop", "flare://spark", "flare://leaves"
+
+task.spawn(function()
+	local holders = {}
+	for _, id in { POUR, RIPPLE, STEAM, HEART, CURTAIN, PLUS, UP, ALERT, SPECK, DROP, SPARK, LEAVES } do
+		local image = Instance.new("ImageLabel")
+		image.Image = id
+		table.insert(holders, image)
+	end
+	pcall(ContentProvider.PreloadAsync, ContentProvider, holders)
+	for _, image in holders do
+		image:Destroy()
+	end
+end)
+
+local function curve(...: { number }): NumberSequence
+	local keys = {}
+	for _, k in { ... } do
+		table.insert(keys, NumberSequenceKeypoint.new(k[1], k[2], k[3] or 0))
+	end
+	return NumberSequence.new(keys)
+end
+
+local function holder(folder: Instance, cf: CFrame, size: Vector3?): (Part, Attachment)
+	local p = Instance.new("Part")
+	p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow = true, false, false, false, false
+	p.Transparency, p.Size, p.CFrame = 1, size or Vector3.one * 0.2, cf
+	p.Parent = folder
+	local a = Instance.new("Attachment")
+	a.Parent = p
+	return p, a
+end
+
+local function emitter(parent: Instance, image: string, props: { [string]: any }): ParticleEmitter
+	local e = Instance.new("ParticleEmitter")
+	e.Rate, e.Texture, e.LightInfluence = 0, image, 0
+	if image == STEAM or image == HEART then
+		e.FlipbookLayout, e.FlipbookMode = Enum.ParticleFlipbookLayout.Grid4x4, Enum.ParticleFlipbookMode.OneShot
+	elseif image == LEAVES then
+		e.FlipbookLayout, e.FlipbookMode, e.FlipbookStartRandom, e.FlipbookFramerate = Enum.ParticleFlipbookLayout.Grid2x2, Enum.ParticleFlipbookMode.Loop, true, NumberRange.new(0)
+	end
+	for key, value in props do
+		(e :: any)[key] = value
+	end
+	e.Parent = parent
+	return e
+end
+
+type Life = (attach: any, home: CFrame, reduced: boolean) -> ((t: number, dt: number) -> ())?
+local lives: { [string]: Life } = {}
+
+-- Coffee from the mug's tap. The pool answers each glug only after it has fallen.
+lives.Brew = function(attach, home, reduced)
+	local folder = attach.folder
+	local tap, pool = home * CFrame.new(-8.75, 11.6, 15.16), home * CFrame.new(-9.3, 0.66, 16.1)
+	local down = CFrame.fromMatrix(Vector3.zero, -Vector3.yAxis, Vector3.xAxis)
+	local top, a0 = holder(folder, tap * down)
+	local _, a1 = holder(folder, pool * down)
+	local streams = {}
+	for k, v in { { 1, 1.7, 2.5, 3.4 }, { 1.35, 1.1, 1.6, 4.6 } } do
+		local b = Instance.new("Beam")
+		b.Texture, b.TextureMode, b.TextureLength, b.TextureSpeed = POUR, Enum.TextureMode.Wrap, 9 * v[1], v[4]
+		b.Attachment0, b.Attachment1, b.FaceCamera, b.Segments = a0, a1, true, 6
+		b.CurveSize0, b.CurveSize1 = 2, 3
+		b.LightEmission, b.LightInfluence, b.Brightness = if k == 1 then 0 else 0.25, 0.25, 1.05
+		b.Transparency, b.ZOffset, b.Parent = NumberSequence.new(if k == 1 then 0 else 0.35), k * 0.2, top
+		streams[k] = { beam = b, w0 = v[2], w1 = v[3] }
+	end
+	local _, splash = holder(folder, pool)
+	local rings = emitter(splash, RIPPLE, {
+		Orientation = Enum.ParticleOrientation.VelocityPerpendicular, EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(0.02), SpreadAngle = Vector2.zero, Lifetime = NumberRange.new(1.5, 2.1),
+		Size = curve({ 0, 1.6 }, { 0.4, 5.6, 0.6 }, { 1, 9 }), Rotation = NumberRange.new(0, 360), Color = ColorSequence.new(Color3.fromRGB(255, 214, 150), Color3.fromRGB(140, 240, 226)), LightEmission = 0.4, Transparency = curve({ 0, 0.15 }, { 0.5, 0.55 }, { 1, 1 }),
+	})
+	local drops = emitter(splash, DROP, {
+		Lifetime = NumberRange.new(0.45, 0.75), Speed = NumberRange.new(8, 14), SpreadAngle = Vector2.new(34, 34), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, -44, 0),
+		Orientation = Enum.ParticleOrientation.VelocityParallel, Size = curve({ 0, 0.55, 0.2 }, { 1, 0.3 }), Brightness = 1.4,
+	})
+	emitter(splash, STEAM, { Rate = if reduced then 0.6 else 1.4, Lifetime = NumberRange.new(2.2, 3.4), Speed = NumberRange.new(1.2, 2.4), SpreadAngle = Vector2.new(20, 20), Size = curve({ 0, 2 }, { 1, 5 }), Rotation = NumberRange.new(-20, 20), Transparency = NumberSequence.new(0.62) })
+	local glow = Instance.new("PointLight")
+	glow.Color, glow.Range, glow.Brightness, glow.Parent = Color3.fromRGB(255, 176, 92), 13, 1.1, top
+	-- crema islands turning slowly on the pool
+	local _, middle = holder(folder, home * CFrame.new(-2, 0.62, 18.6))
+	emitter(middle, RIPPLE, { Rate = 0.35, Orientation = Enum.ParticleOrientation.VelocityPerpendicular, Speed = NumberRange.new(0.02), SpreadAngle = Vector2.zero, Lifetime = NumberRange.new(5, 7), Size = curve({ 0, 2 }, { 1, 5 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-10, 10), Color = ColorSequence.new(Color3.fromRGB(150, 246, 232)), Transparency = curve({ 0, 1 }, { 0.3, 0.6 }, { 1, 1 }) })
+
+	local rhythm, falls = { 0.46, 0.31, 0.62, 0.38, 0.9 }, {}
+	local step, nextGlug, swell = 0, 0, -9
+	return function(t)
+		if t >= nextGlug then
+			step = step % #rhythm + 1
+			nextGlug, swell = t + rhythm[step], t
+			if not reduced or step == 1 then
+				table.insert(falls, { at = t + 0.36, power = rhythm[step] })
+			end
+		end
+		while falls[1] and t >= falls[1].at do
+			local fall = table.remove(falls, 1) :: any
+			rings:Emit(1)
+			drops:Emit(math.floor(2 + fall.power * 5))
+			glow.Brightness = 1.7
+		end
+		glow.Brightness += (1.0 - glow.Brightness) * 0.08
+		local bulge = if reduced then 0 else math.clamp(1 - (t - swell) / 0.24, 0, 1)
+		local foot = if reduced then 0 else math.clamp(1 - math.abs(t - swell - 0.34) / 0.16, 0, 1)
+		for _, s in streams do
+			s.beam.Width0, s.beam.Width1 = s.w0 * (0.86 + 0.3 * bulge), s.w1 * (0.84 + 0.4 * foot)
+		end
+	end
+end
+
+-- Steam from the rim, and a heart when the mug feels loved.
+lives.Steam = function(attach, home, reduced)
+	local rim = holder(attach.folder, home * CFrame.new(0, 33.4, 0), Vector3.new(15, 0.4, 15))
+	emitter(rim, STEAM, {
+		Rate = if reduced then 0.7 else 1.7, Lifetime = NumberRange.new(4.5, 7), Speed = NumberRange.new(2.4, 4.2), SpreadAngle = Vector2.new(8, 8), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0.35, 0.1, -0.15),
+		Size = curve({ 0, 5, 1 }, { 0.5, 10, 2 }, { 1, 13, 2 }), Rotation = NumberRange.new(-14, 14), RotSpeed = NumberRange.new(-5, 5), Color = ColorSequence.new(Color3.fromRGB(255, 226, 196), Color3.fromRGB(202, 188, 240)), Transparency = curve({ 0, 0.5 }, { 0.5, 0.45 }, { 1, 0.9 }),
+	})
+	local _, chest = holder(attach.folder, home * CFrame.new(0, 38, 2))
+	local heart = emitter(chest, HEART, { Lifetime = NumberRange.new(4.4), Speed = NumberRange.new(2.6), SpreadAngle = Vector2.zero, Size = curve({ 0, 4 }, { 0.25, 9 }, { 1, 12 }), Rotation = NumberRange.new(-8, 8), LightEmission = 0.15, Transparency = NumberSequence.new(0.12) })
+	local rng, due = Random.new(attach.seed), 6
+	return function(t)
+		if t > due then
+			due = t + rng:NextNumber(13, 20)
+			if not reduced then
+				heart:Emit(1)
+			end
+		end
+	end
+end
+
+-- Boarding pad: invites, counts, warns, shuts.
+local LOOKS: { [string]: { color: Color3, high: number, rate: number, sign: string? } } = {
+	Open = { color = Color3.fromRGB(74, 245, 178), high = 1.3, rate = 0.9, sign = PLUS },
+	Setup = { color = Color3.fromRGB(122, 172, 255), high = 2.2, rate = 2, sign = UP },
+	Filling = { color = Color3.fromRGB(255, 196, 72), high = 2.9, rate = 3, sign = UP },
+	Sealing = { color = Color3.fromRGB(255, 84, 70), high = 7.5, rate = 7, sign = ALERT },
+	Launching = { color = Color3.fromRGB(96, 206, 255), high = 0, rate = 0 },
+}
+lives.Pad = function(attach, home, reduced)
+	local folder, id = attach.folder, nil
+	for k = 1, 5 do
+		if CollectionService:HasTag(attach.target, "Room" .. k) then
+			id = k
+		end
+	end
+	local states = ReplicatedStorage:WaitForChild("RoomState", 20)
+	local value = states and id and states:WaitForChild("Room" .. id, 5)
+	if not value then
+		return nil
+	end
+	local x, z = 6.35, 5.35
+	local sides = {}
+	for i, c in { { -x, z, x, z, 1 }, { x, z, x, -z, 1 }, { -x, -z, -x, z, 1 }, { x, -z, -x, -z, 0.4 } } do -- the door side stays low
+		local from, to = home:PointToWorldSpace(Vector3.new(c[1], 0.4, c[2])), home:PointToWorldSpace(Vector3.new(c[3], 0.4, c[4]))
+		local frame = CFrame.fromMatrix(Vector3.zero, (to - from).Unit, Vector3.yAxis)
+		local part, a0 = holder(folder, frame + from)
+		local _, a1 = holder(folder, frame + to)
+		local b = Instance.new("Beam")
+		b.Texture, b.TextureMode, b.TextureLength, b.TextureSpeed = CURTAIN, Enum.TextureMode.Wrap, 14, if reduced then 0 else 0.03 + i * 0.012
+		b.Attachment0, b.Attachment1, b.FaceCamera, b.Segments = a0, a1, false, 1
+		b.LightEmission, b.LightInfluence, b.Brightness, b.Parent = 0.7, 0, 1.2, part
+		sides[i] = { beam = b, a0 = a0, a1 = a1, low = c[5] }
+	end
+	local area = holder(folder, home * CFrame.new(0, 0.7, 0), Vector3.new(11, 0.2, 9))
+	local signs = {}
+	for state, look in LOOKS do
+		if look.sign then
+			signs[state] = emitter(area, look.sign, {
+				Lifetime = NumberRange.new(1.3, 2.1), Speed = NumberRange.new(1.6, if state == "Sealing" then 6 else 3), SpreadAngle = Vector2.zero, EmissionDirection = Enum.NormalId.Top, LockedToPart = true,
+				Size = curve({ 0, 0.2 }, { 0.2, 0.9, 0.3 }, { 0.8, 0.8, 0.2 }, { 1, 0 }), Color = ColorSequence.new(look.color), LightEmission = 0.5, Brightness = 1.3, Transparency = curve({ 0, 0.1 }, { 0.6, 0.25 }, { 1, 1 }),
+			})
+		end
+	end
+	local _, floor = holder(folder, home * CFrame.new(0, 0.5, 0))
+	local pulse = emitter(floor, RIPPLE, { Orientation = Enum.ParticleOrientation.VelocityPerpendicular, EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(0.02), SpreadAngle = Vector2.zero, Lifetime = NumberRange.new(0.7), Size = curve({ 0, 3 }, { 0.5, 15 }, { 1, 19 }), Rotation = NumberRange.new(0, 360), LightEmission = 0.6, Transparency = curve({ 0, 0 }, { 0.6, 0.4 }, { 1, 1 }) })
+	local color, high, kick, last = LOOKS.Open.color, 0, 0, value:GetAttribute("Count") or 0
+	local joined = value:GetAttributeChangedSignal("Count"):Connect(function()
+		local n = value:GetAttribute("Count") or 0
+		if n > last then -- someone joined
+			kick = 1
+			pulse.Color = ColorSequence.new(LOOKS.Filling.color)
+			pulse:Emit(1)
+		end
+		last = n
+	end)
+	local changed = value:GetAttributeChangedSignal("State"):Connect(function()
+		if value:GetAttribute("State") == "Launching" then
+			pulse.Color = ColorSequence.new(LOOKS.Launching.color)
+			pulse:Emit(2)
+		end
+	end)
+	attach.onCleanup(function()
+		joined:Disconnect()
+		changed:Disconnect()
+	end)
+	return function(t, dt)
+		local state = value:GetAttribute("State") or "Open"
+		local look = LOOKS[state]
+		local ease = 1 - math.exp(-dt * (if state == "Sealing" then 11 else 5))
+		color, high = color:Lerp(look.color, ease), high + (look.high - high) * ease
+		kick *= math.exp(-dt * 4)
+		local breathe = if reduced then 0 elseif state == "Sealing" then 0.10 * math.sin(t * 19) else 0.09 * math.sin(t * 1.7)
+		for i, s in sides do
+			local h = high * (1 + breathe + 0.5 * kick) * s.low
+			s.beam.Enabled = h > 0.05
+			s.beam.Width0, s.beam.Width1 = h, h
+			s.a0.Position, s.a1.Position = Vector3.new(0, h / 2, 0), Vector3.new(0, h / 2, 0)
+			s.beam.Color = ColorSequence.new(color)
+			s.beam.Transparency = NumberSequence.new(if state == "Open" then 0.28 + 0.03 * i else 0.05)
+		end
+		for name, e in signs do
+			e.Rate = if name == state then look.rate * (if reduced then 0.5 else 1) else 0
+		end
+	end
+end
+
+lives.Globe = function(attach, home)
+	local air = holder(attach.folder, home * CFrame.new(0, 14.5, -1), Vector3.new(11, 6, 9))
+	local snow = emitter(air, SPECK, {
+		Rate = 16, Lifetime = NumberRange.new(2.2, 3.4), Speed = NumberRange.new(0.6, 1.5), SpreadAngle = Vector2.new(50, 50), EmissionDirection = Enum.NormalId.Bottom, Size = curve({ 0, 0 }, { 0.15, 0.34, 0.12 }, { 0.8, 0.3, 0.1 }, { 1, 0 }), LightEmission = 0.5, Brightness = 1.4,
+	})
+	local states = ReplicatedStorage:WaitForChild("RoomState", 20)
+	local value = states and states:WaitForChild("Room5", 5)
+	return function(t)
+		snow.Acceleration = Vector3.new(0.9 * math.sin(t * 0.7), 0, 0.9 * math.cos(t * 0.53))
+		snow.Enabled = not (value and value:GetAttribute("State") == "Launching")
+	end
+end
+
+lives.Park = function(attach, home, reduced)
+	local folder = attach.folder
+	local lawn = holder(folder, home * CFrame.new(2, 20, 0), Vector3.new(38, 6, 38))
+	emitter(lawn, SPECK, { Rate = if reduced then 2 else 5, Lifetime = NumberRange.new(3, 5), Speed = NumberRange.new(0.5, 1.6), SpreadAngle = Vector2.new(180, 180), Size = curve({ 0, 0 }, { 0.2, 0.55, 0.15 }, { 0.45, 0.1 }, { 0.65, 0.6, 0.1 }, { 1, 0 }), Color = ColorSequence.new(Color3.fromRGB(226, 255, 128), Color3.fromRGB(255, 214, 110)), LightEmission = 1, Brightness = 2.2 })
+	local crown = holder(folder, home * CFrame.new(-7, 36, 0), Vector3.new(30, 2, 26))
+	emitter(crown, LEAVES, { Rate = if reduced then 0.3 else 0.9, Lifetime = NumberRange.new(6, 8), Speed = NumberRange.new(2.2, 3), SpreadAngle = Vector2.new(22, 22), EmissionDirection = Enum.NormalId.Bottom, Acceleration = Vector3.new(0.6, 0, 0.25), Size = curve({ 0, 0 }, { 0.08, 1.05, 0.25 }, { 0.9, 1, 0.2 }, { 1, 0 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-70, 70), LightInfluence = 0.5 })
+	local _, pond = holder(folder, home * CFrame.new(15, 16.34, 11))
+	local rings = emitter(pond, RIPPLE, { Orientation = Enum.ParticleOrientation.VelocityPerpendicular, EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(0.02), SpreadAngle = Vector2.zero, Lifetime = NumberRange.new(1.8, 2.4), Size = curve({ 0, 0.5 }, { 1, 5 }), Rotation = NumberRange.new(0, 360), LightEmission = 0.4, Transparency = curve({ 0, 0.3 }, { 1, 1 }) })
+	local rng, due = Random.new(attach.seed), 1
+	return function(t)
+		if t > due then
+			due = t + rng:NextNumber(1.6, 6)
+			rings:Emit(1)
+		end
+	end
+end
+
+-- Workshop: uneven welding bursts, and a hologram of the perfect sandwich over the table.
+lives.Weld = function(attach, home, reduced)
+	local folder = attach.folder
+	local tipPart, tip = holder(folder, home * CFrame.new(8.9, 10.2, -7))
+	local sparks = emitter(tip, SPARK, { Lifetime = NumberRange.new(0.3, 0.7), Speed = NumberRange.new(8, 20), SpreadAngle = Vector2.new(65, 65), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, -46, 0), Orientation = Enum.ParticleOrientation.VelocityParallel, Size = curve({ 0, 0.75, 0.25 }, { 1, 0.15 }), LightEmission = 1, Brightness = 3 })
+	local flash = Instance.new("PointLight")
+	flash.Color, flash.Range, flash.Brightness, flash.Parent = Color3.fromRGB(190, 224, 255), 14, 0, tipPart
+	local table_ = home * CFrame.new(-3, 7.7, -1)
+	local conePart, c0 = holder(folder, table_ * CFrame.fromMatrix(Vector3.zero, Vector3.yAxis, -Vector3.xAxis))
+	local _, c1 = holder(folder, table_ * CFrame.new(0, 6.4, 0) * CFrame.fromMatrix(Vector3.zero, Vector3.yAxis, -Vector3.xAxis))
+	local cone = Instance.new("Beam")
+	cone.Attachment0, cone.Attachment1, cone.FaceCamera, cone.Width0, cone.Width1 = c0, c1, true, 3.6, 7
+	cone.Color, cone.LightEmission, cone.LightInfluence, cone.Transparency, cone.Parent = ColorSequence.new(Color3.fromRGB(90, 214, 255)), 1, 0, NumberSequence.new(0.72, 1), conePart
+	local pieces = ReplicatedStorage:FindFirstChild("BossDeskPieces")
+	local prefab = pieces and pieces:FindFirstChild("FxGears")
+	local holo: Model? = if prefab and prefab:IsA("Model") then prefab:Clone() else nil
+	if holo then
+		for _, p in holo:GetDescendants() do
+			if p:IsA("SurfaceAppearance") then
+				p:Destroy()
+			elseif p:IsA("MeshPart") then
+				p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow = true, false, false, false, false
+				p.Material, p.Color, p.Transparency, p.TextureID = Enum.Material.Neon, Color3.fromRGB(62, 122, 154), 0.35, ""
+			end
+		end
+		holo:ScaleTo(0.95)
+		holo.Parent = folder
+	end
+	local rng = Random.new(attach.seed)
+	local queue: { { at: number, n: number } } = {}
+	local due = 2
+	return function(t, dt)
+		if holo then
+			holo:PivotTo(table_ * CFrame.new(0, 3.8 + 0.25 * math.sin(t * 1.3), 0) * CFrame.Angles(0, if reduced then 0.4 else t * 0.8, 0))
+		end
+		if t > due and not reduced then
+			due = t + rng:NextNumber(4, 9)
+			local at = t
+			for _, n in { 9, 4, 14 } do
+				table.insert(queue, { at = at, n = n })
+				at += rng:NextNumber(0.09, 0.3)
+			end
+		end
+		while queue[1] and t >= queue[1].at do
+			sparks:Emit((table.remove(queue, 1) :: any).n)
+			flash.Brightness = 3
+		end
+		flash.Brightness *= math.exp(-dt * 14)
+	end
+end
+
+lives.Dust = function(attach, _, reduced)
+	local air = holder(attach.folder, CFrame.new(4, 27, 0), Vector3.new(76, 46, 76))
+	emitter(air, SPECK, { Rate = if reduced then 3 else 9, Lifetime = NumberRange.new(7, 10), Speed = NumberRange.new(0.2, 0.9), SpreadAngle = Vector2.new(180, 180), Acceleration = Vector3.new(0.05, 0.03, 0.04), Size = curve({ 0, 0 }, { 0.3, 0.24, 0.1 }, { 0.7, 0.24, 0.1 }, { 1, 0 }), Color = ColorSequence.new(Color3.fromRGB(255, 220, 160)), LightEmission = 1, Brightness = 1.3, Transparency = NumberSequence.new(0.35) })
+	return nil
+end
+
+return function(attach)
+	local target = attach.target
+	local home = if target:IsA("PVInstance") then target:GetPivot() else attach.part.CFrame
+	local reduced = GuiService.ReducedMotionEnabled
+	for tag, life in lives do
+		if CollectionService:HasTag(target, "Life" .. tag) then
+			local step = life(attach, home, reduced)
+			if step and attach.folder.Parent then
+				local start, last = attach.now(), attach.now()
+				local link = RunService.PreRender:Connect(function()
+					local now = attach.now()
+					step(now - start, math.min(now - last, 0.1))
+					last = now
+				end)
+				attach.onCleanup(function()
+					link:Disconnect()
+				end)
+			end
+		end
+	end
+end

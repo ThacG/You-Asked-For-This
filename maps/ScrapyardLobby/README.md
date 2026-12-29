@@ -2,6 +2,8 @@
 
 Rebuilds the lobby in a private local place. The [brief](../../docs/maps/ScrapyardLobby/BRIEF.md) holds the design and the measured results. Nothing here uploads or touches the cloud place.
 
+This lobby was dropped. The shared room code in `src/lobby` now belongs to the [Boss's Desk](../BossDeskLobby/README.md), so check out commit 0c59dfd before rebuilding this one.
+
 Use the Python inside the Draft Pro folder, which has NumPy and Pillow. Run Blender scripts one at a time.
 
 | Step | Command or file | Result |

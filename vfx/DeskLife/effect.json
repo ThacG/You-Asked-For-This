@@ -1,0 +1,8 @@
+{
+  "name": "DeskLife",
+  "config": {
+    "Mode": "attach",
+    "AttachTag": "FlareAttach_DeskLife",
+    "MaxAttached": 32
+  }
+}

@@ -1,0 +1,162 @@
+--!strict
+-- Reads the room attributes, keeps the form choices and sends requests. PartyView decides how it looks.
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+
+local Lobby = ReplicatedStorage:WaitForChild("Lobby")
+local PartyText = require(Lobby:WaitForChild("PartyText"))
+local RoomConfig = require(Lobby:WaitForChild("RoomConfig"))
+local Client = script.Parent.Parent
+local Ui = require(Client:WaitForChild("Ui"))
+
+local PartyController = {}
+local me = Players.LocalPlayer
+
+local states: Instance
+local view: Ui.View?
+local screen: ScreenGui?
+local invited: { [number]: boolean } = {} -- sent for the current party
+local form = { room = 0, max = RoomConfig.MaxPlayers, access = "Public" }
+local shown, wait = "", 0
+
+local function myRoom(): (number?, Instance?)
+	for id in RoomConfig.Names do
+		local value = states:FindFirstChild(RoomConfig.tag(id))
+		if value and table.find(string.split(value:GetAttribute("Members") or "", ","), tostring(me.UserId)) then
+			return id, value
+		end
+	end
+	return nil, nil
+end
+
+local function read(): Ui.Model
+	local id, value = myRoom()
+	if not id or not value then
+		return { kind = "none", roomName = "", phase = "Open", isHost = false, max = 0, access = "Public", members = {}, guests = {}, seconds = 0 }
+	end
+	local phase, hostId = value:GetAttribute("State"), value:GetAttribute("HostId")
+	local members: { Ui.Member } = {}
+	for _, text in string.split(value:GetAttribute("Members"), ",") do
+		local userId = tonumber(text) or 0
+		local player = Players:GetPlayerByUserId(userId)
+		table.insert(members, { id = userId, name = if player then player.DisplayName else "…", host = userId == hostId, you = userId == me.UserId })
+	end
+	if form.room ~= id then
+		form = { room = id, max = RoomConfig.MaxPlayers, access = "Public" }
+		invited = {}
+	end
+	local guests: { Ui.Guest } = {}
+	local busy = {} -- in this party or any other
+	for other in RoomConfig.Names do
+		local room = states:FindFirstChild(RoomConfig.tag(other))
+		for _, text in string.split(room and room:GetAttribute("Members") or "", ",") do
+			busy[text] = true
+		end
+	end
+	for _, player in Players:GetPlayers() do
+		if not busy[tostring(player.UserId)] then
+			table.insert(guests, { id = player.UserId, name = player.DisplayName, invited = invited[player.UserId] == true })
+		end
+	end
+	table.sort(guests, function(a, b)
+		return a.name < b.name
+	end)
+	local isForm = phase == "Setup"
+	return {
+		kind = if isForm then "form" else "party",
+		roomName = RoomConfig.Names[id],
+		phase = phase,
+		isHost = hostId == me.UserId,
+		max = if isForm then form.max else value:GetAttribute("Max"),
+		access = if isForm then form.access else value:GetAttribute("Access"),
+		members = members,
+		guests = guests,
+		seconds = math.max(0, math.ceil((value:GetAttribute("EndsAt") or 0) - workspace:GetServerTimeNow())),
+	}
+end
+
+local function refresh()
+	if not view then
+		return
+	end
+	local model = read()
+	if model.kind == "none" then
+		form.room = 0
+	end
+	view.render(model)
+	if model.kind ~= shown then
+		shown = model.kind
+		local selected = GuiService.SelectedObject
+		if model.kind ~= "none" and UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
+			GuiService.SelectedObject = view.focus()
+		elseif selected and screen and selected:IsDescendantOf(screen) then
+			GuiService.SelectedObject = nil
+		end
+	end
+end
+
+local function send(...: any)
+	if os.clock() < wait then -- one press, one request
+		return
+	end
+	wait = os.clock() + 0.35;
+	(states:WaitForChild("Request") :: RemoteEvent):FireServer(...)
+end
+
+local actions: Ui.Actions = {
+	pickMax = function(n)
+		form.max = n
+		refresh()
+	end,
+	pickAccess = function(access)
+		form.access = access
+		refresh()
+	end,
+	create = function()
+		send("Create", form.max, form.access)
+	end,
+	start = function()
+		send("Start")
+	end,
+	leave = function()
+		send("Leave")
+	end,
+	invite = function(id)
+		if os.clock() >= wait then
+			invited[id] = true
+			send("Invite", id)
+			refresh()
+		end
+	end,
+}
+
+function PartyController.Start()
+	states = ReplicatedStorage:WaitForChild("RoomState")
+	local gui: ScreenGui = Ui.make("ScreenGui", { Name = "PartyUI", ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets, DisplayOrder = 5 }, me:WaitForChild("PlayerGui"))
+	screen, view = gui, require(Client:WaitForChild("PartyView")).new(gui, actions)
+	for id in RoomConfig.Names do
+		task.spawn(function()
+			states:WaitForChild(RoomConfig.tag(id)).AttributeChanged:Connect(refresh)
+			refresh()
+		end)
+	end
+	(states:WaitForChild("Notice") :: RemoteEvent).OnClientEvent:Connect(function(reason: string, room: number, host: string?)
+		local text = PartyText.Notices[reason]
+		if text and view then
+			local line = text.line:gsub("%%s", function()
+				return host or "The host"
+			end):gsub("%%r", RoomConfig.Names[room] or "a capsule")
+			view.notice(text.title, line, text.tone)
+		end
+	end)
+	while true do -- the clocks
+		task.wait(0.25)
+		if shown ~= "none" then
+			refresh()
+		end
+	end
+end
+
+return PartyController

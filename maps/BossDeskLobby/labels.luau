@@ -24,7 +24,7 @@ end
 local names = { "STAPLE EXPRESS", "LATE AGAIN", "PACKED LUNCH", "STICKY SITUATION", "SNOW DAY" }
 for id, name in names do
 	local sign = map:FindFirstChild("Room" .. id .. "_Sign", true) :: BasePart
-	label(name .. "\n0/6", sign.Position + Vector3.new(0, 4.5, 0), Color3.fromRGB(101, 245, 190))
+	label(name .. "\n0/4", sign.Position + Vector3.new(0, 4.5, 0), Color3.fromRGB(101, 245, 190))
 end
 for text, at in
 	{

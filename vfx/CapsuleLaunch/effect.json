@@ -1,0 +1,14 @@
+{
+  "name": "CapsuleLaunch",
+  "config": {
+    "Key": "",
+    "ClientCast": false,
+    "Targeting": "self",
+    "Audience": 400,
+    "Lead": 0.2,
+    "Duration": 15,
+    "LateSkip": 11,
+    "Cooldown": 0,
+    "MaxConcurrent": 10
+  }
+}

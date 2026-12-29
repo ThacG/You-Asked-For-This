@@ -1,25 +1,30 @@
 --!strict
 -- Settings both sides agree on. Room n owns every instance tagged "Room<n>".
 local RoomConfig = {
-	Names = { "TROLLEY", "S.S. PROBABLY", "SNACKS-ISH", "TOASTIES", "EGGSPRESS" },
-	MaxPlayers = 6,
+	Names = { "STAPLE EXPRESS", "LATE AGAIN", "PACKED LUNCH", "STICKY SITUATION", "SNOW DAY" },
+	MaxPlayers = 4, -- the largest party in the whole game
 	DeckReach = 9, -- studs above the deck that still count as standing on it
+	SetupTime = 30, -- the host's time to fill in the form
+	BoardTime = 30, -- countdown after the form is done
+	FullTime = 8, -- a full capsule waits no longer than this
 	SealTime = 1.2,
 	LaunchTime = 11.6, -- the replacement capsule has settled by now
 }
 
--- Neon draws lighter and bluer than its colour, so rims use deeper tones than the text.
-RoomConfig.RimColors = {
-	Open = Color3.fromRGB(38, 190, 96),
-	Filling = Color3.fromRGB(240, 160, 20),
-	Sealing = Color3.fromRGB(230, 40, 40),
-	Launching = Color3.fromRGB(40, 130, 240),
+-- Neon draws lighter and stronger than its colour, so glowing trim uses calmer tones than the text.
+RoomConfig.GlowColors = {
+	Open = Color3.fromRGB(58, 146, 106),
+	Setup = Color3.fromRGB(60, 96, 176),
+	Filling = Color3.fromRGB(180, 124, 60),
+	Sealing = Color3.fromRGB(176, 56, 50),
+	Launching = Color3.fromRGB(62, 122, 164),
 }
 
-export type RoomState = "Open" | "Filling" | "Sealing" | "Launching"
+export type RoomState = "Open" | "Setup" | "Filling" | "Sealing" | "Launching"
 
 RoomConfig.StateColors = {
 	Open = Color3.fromRGB(101, 245, 190),
+	Setup = Color3.fromRGB(122, 172, 255),
 	Filling = Color3.fromRGB(255, 202, 56),
 	Sealing = Color3.fromRGB(255, 73, 73),
 	Launching = Color3.fromRGB(95, 200, 255),
