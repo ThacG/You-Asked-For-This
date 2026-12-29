@@ -4,6 +4,11 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-30 | Hunters never belong to a place. The written word picks the hunter and any hunter works anywhere. | Direction from Thac |
+| 2026-12-30 | The kaiju is an original monster (picture J, crystal back). The name Godzilla is not used anywhere in the game. | Thac wants players to recognise the idea. The character and name belong to Toho. |
+| 2026-12-30 | The back office follows picture E and the cat follows picture A, on all fours and behaving like a cat | Chosen by Thac |
+| 2026-12-30 | Furniture can be knocked over, thrown and broken. A broken thing no longer blocks anybody. | Thac wants more chaos |
+| 2026-12-30 | Claude Code may hand jobs to Codex with codex exec and use up the ChatGPT plan. ElevenLabs draws when Codex is out. | Direction from Thac |
 | 2026-12-30 | Agents may commit and push whenever they want. Merging to main, force pushing, publishing and uploading assets still need a yes. | Direction from Thac. Replaces the two older entries about committing and pushing below. |
 | 2026-12-30 | Problems and surprises are universal: they work on any map, with any monster and any target | Direction from Thac, because many more of each are coming |
 | 2026-12-30 | What does not fit a place is shrunk, then kept outside at full size, then swapped, in that order. The rows are in Fit.luau. | Thac asked how a kaiju would fit into a supermarket. The word a player wrote should survive whenever it can. |

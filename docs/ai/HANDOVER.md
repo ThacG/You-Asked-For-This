@@ -15,15 +15,19 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 30 December 2026 · Claude Code
 
-Thac asked for universal problems, surprises, a skip that still shows every word, a way to track unknown words, and rules for things that do not fit. **All of it is built. The website and bot parts are not live yet.**
+Thac asked for step 3 of the plan: breaking furniture, the backrooms, a kaiju and a cat, together with Codex. **All of it is built, tested and pushed.** The word count from the session before still waits for a yes.
 
 | Work | State |
 | --- | --- |
-| Echoes, Rage and Double, five surprises, fit rules, skip | Runtime tested. [Results](../plans/SUPERMARKET_SLICE.md) |
-| Regression, final code | 86 run, 46 dinosaur, 38 chicken checks, 60 shops, both shops alone, 67 and 51 checks with two players |
-| Unknown words | Branch `game-words` in ThacG/AI-Game-Studio and ThacG/DoubleG-Website, 148 and 34 tests pass. Their FUTURE.md files have the operator steps. |
+| Breaking furniture, back office with moving walls, kaiju, cat | Runtime tested with one and two players. [Results and words to type](../plans/SUPERMARKET_SLICE.md) |
+| Regression, final code | Every rule suite, storage, winning and three depths with one player, 16 cat and kaiju checks with two |
+| Unknown words | Branch `game-words` in ThacG/AI-Game-Studio and ThacG/DoubleG-Website, not live. Their FUTURE.md files have the operator steps. |
 
-**Next step:** Thac plays it. Then step 3 of the plan: more monsters, places and things to catch. A kaiju first would show the outside rule and replace the stand-in foot.
+**Next step:** Thac plays it. Then the next monster, place and thing to catch. Draw choices for Thac first. Unused pictures from the first round are Concept_Backrooms_B, C and Concept_Hunter_A to C in assets/previews.
+
+**Rule tests without Studio:** `sh scripts/luau/test.sh`, or with suite names after it. About 40 seconds for all.
+
+**Codex:** `codex exec` runs on gpt-6.3-astra. It reached its limit on 30 December and said it resets at 8:09 that morning. Its sandbox cannot commit. The two worktrees next to this folder, You-Asked-For-This-codex and -codex2, are merged and can be reused.
 
 **To switch the word count on:** merge game-words in the bots, then the website. Set `GAME_WORDS_KEY` in Netlify, save the same value as the secret `WordsKey` for doubleg.cc in Creator Hub, and allow HTTP requests in the experience. Without the key the words wait in a data store. Studio sends nothing.
 
@@ -31,18 +35,18 @@ Thac asked for universal problems, surprises, a skip that still shows every word
 
 **Needed from Thac or Mint**
 
-- A playtest of the contract writing and the surprises
+- A playtest of the contract writing, the surprises, the back office, the kaiju and the cat
 - A yes to merge `game-words` into main in the bots and the website, which puts it live
-- Approval to upload: about 326 mesh pieces, their pictures and 27 sounds
+- Approval to upload the mesh pieces, their pictures and 34 sounds
 - A HUD choice and approval of [UI style](../art/UI_STYLE.md). The run uses plain placeholder panels until then.
 - A verdict on the lobby
 - Permission to create a private run place, for real teleports, saves and the text filter
 - The game server size set to 4 in Creator Hub
 - A quick check with a real controller and a real phone, including typing in the form
 
-**Git:** the lobby and the run up to the second playtest are committed in 50fa78c, a556500, 342455e and 859a2da. The contract writing is f4821d6, the surprises 6dece71, and the word count the commit after those. Thac allows committing and pushing at any time.
+**Git:** the lobby and the run up to the second playtest are committed in 50fa78c, a556500, 342455e and 859a2da. The contract writing is f4821d6, the surprises 6dece71, the word count 5848a67, breaking furniture 806bfce, the back office 58f1cff, and the kaiju and cat a37cc85. Thac allows committing and pushing at any time.
 
-**Capsule run code:** a run goes Boarding, Write, Reveal, Travel, Contract, Vote, and back to Write. The words and their matching are in src/run/shared/Blanks.luau, turning them into a contract in src/run/server/Desk.luau, the text filter in RunDirector, and the form in WriteController on the client. SlipController does the slippery floors. What fits where is in src/run/shared/Fit.luau, when surprises come in src/run/server/Surprises.luau, what they do in SurpriseService, and how they look in SurpriseController. WordService sends the unknown words, packed by Words.luau. DevSurprise and DevGiant on Workspace force them for testing. The shop rules are in src/run/server/Shop/Layout.luau, the solid parts in src/run/server/Maps/BigShop.luau, and the models placed over them in ShopDress.luau beside it. Creature brains are in src/run/server/Creatures without any Roblox parts, CreatureService puts them in the map, CarryService handles rescues. StorageService owns the slots. On the client, CreatureController draws the animals, SceneryController the space view and cabin light, MoodController the shop's lamps, blackouts and torches, MirrorController the reflections in the wet floor (off on touch devices), and Fx.luau every Flare effect. The Workspace attribute BigShop turns the new shop on, in Studio only. Run rules and services are in src/run, shared saves, teleports and the loading screen in src/common, the film in src/run/first (Cinematic.luau for the shots, Sets.luau for the scenery), launch and rejoin in src/lobby. RunPlace and LobbyPlace are 0, which keeps every teleport a labelled stand-in. The lab holds a test-only script called RunDrive that is not in the repository.
+**Capsule run code:** a run goes Boarding, Write, Reveal, Travel, Contract, Vote, and back to Write. The words and their matching are in src/run/shared/Blanks.luau, turning them into a contract in src/run/server/Desk.luau, the text filter in RunDirector, and the form in WriteController on the client. SlipController does the slippery floors. What fits where is in src/run/shared/Fit.luau, when surprises come in src/run/server/Surprises.luau, what they do in SurpriseService, and how they look in SurpriseController. WordService sends the unknown words, packed by Words.luau. DevSurprise and DevGiant on Workspace force them for testing. DevPlace, DevTarget and DevMonster are only read by the test driver. The shop rules are in src/run/server/Shop/Layout.luau, the solid parts in src/run/server/Maps/BigShop.luau, and the models placed over them in ShopDress.luau beside it. Breaking is decided in src/run/server/Smash.luau. The offices come from src/run/server/Backrooms (Maze and Shifts) and Maps/Backrooms.luau. Creature brains are in src/run/server/Creatures without any Roblox parts, and Prey.luau holds what the chicken and the cat share. KaijuController draws the kaiju outside, SurpriseController its foot and tail. CreatureService puts them in the map, CarryService handles rescues. StorageService owns the slots. On the client, CreatureController draws the animals, SceneryController the space view and cabin light, MoodController the shop's lamps, blackouts and torches, MirrorController the reflections in the wet floor (off on touch devices), and Fx.luau every Flare effect. The Workspace attribute BigShop turns the new shop on, in Studio only. Run rules and services are in src/run, shared saves, teleports and the loading screen in src/common, the film in src/run/first (Cinematic.luau for the shots, Sets.luau for the scenery), launch and rejoin in src/lobby. RunPlace and LobbyPlace are 0, which keeps every teleport a labelled stand-in. The lab holds a test-only script called RunDrive that is not in the repository.
 
 **Lab places, outside Git**
 
@@ -58,11 +62,11 @@ Thac asked for universal problems, surprises, a skip that still shows every word
 
 | Pieces | Build file | BOSSDESK | Stage |
 | --- | --- | --- | --- |
-| Dinosaur, chicken | ../creatures/dinosaur.py, chicken.py | assets/.local/Creatures | scripts/blender/creatures/stage.py |
+| Dinosaur, chicken, kaiju, cat | ../creatures/dinosaur.py, chicken.py, kaiju.py, cat.py | assets/.local/Creatures | scripts/blender/creatures/stage.py |
 | Capsule inside and outside | ../capsule/interior.py, outside.py | assets/.local/CapsuleRun | scripts/blender/capsule/stage.py |
 | Loot, window rocks and moon | ../capsule/loot.py, scenery.py | its Loot or Window folder | The same |
 | Film | ../capsule/film.py | its Film folder | The same |
-| Shop | ../shop/shell.py, goods.py, fixtures.py, rooms.py, extras.py | its Shop folder | The same |
+| Shop and offices | ../shop/shell.py, goods.py, fixtures.py, rooms.py, extras.py, office.py | its Shop folder | The same |
 
 Bake the effects, skies and shop surfaces with `flare bake` on vfx/CapsuleRun, vfx/SpaceSky and vfx/ShopSurfaces. The capsule stage script copies them too. The first dinosaur and chicken are in assets/.local/Creatures/first. LightingStyle is Realistic, a place setting that must be set in Edit. Sounds are in assets/.local/Creatures/audio.
 

@@ -1,6 +1,40 @@
 # Procedural supermarket plan
 
-**Status: phases 1 to 3 passed Thac's playtest on 30 December 2026. Writing the contract and the surprises are built and tested in Studio with one and two players. They wait for Thac to play them.** Written from Thac's playtest and the gameplay vision that Codex wrote for Thac.
+**Status: phases 1 to 3 passed Thac's playtest on 30 December 2026. Writing the contract, the surprises, the back office, the kaiju, the cat and breaking furniture are built and tested in Studio with one and two players. They wait for Thac to play them.** Written from Thac's playtest and the gameplay vision that Codex wrote for Thac.
+
+## Sixth round, a second place, a kaiju, a cat and furniture that breaks
+
+**To play it:** open `assets/.local/CapsuleRun/CapsuleRun_Work.rbxlx` and press Play. Write `backrooms` as the place, `kaiju` as the monster and `cat` as the thing to catch. Every mix with the supermarket, the dinosaur and the chicken works too.
+
+![The kaiju walks past the window](../../assets/previews/Run_Kaiju_Window.jpg)
+
+![The cat after the job](../../assets/previews/Run_Cat_Aboard.jpg)
+
+| New | What it does | What the crew can do |
+| --- | --- | --- |
+| Kaiju | Too big for any building, so it stays outside. It walks past the window, stops to look in and roars. Inside, its foot (45 health) or its tail (35) comes through the roof every 12 to 20 seconds. | The lamps turn blue and a red circle fills up first. Nothing lands within 23 studs of the capsule door. |
+| Cat | Hates being stared at and runs from it, fast but only for five seconds. Turn your back and it walks up to you. It naps, and it pushes things over. Five characters: grumpy, lazy, clingy, menace and posh. | Ignore it, let it come, then turn around and grab it |
+| Back office | A new maze of empty yellow offices every time. Some walls move while nobody looks. | Follow the way-out signs. The way home always stays open, and the walls stop moving once somebody has the target. |
+| Furniture that breaks | Whatever the dinosaur runs into flies, tips over or bursts. Shelves fall onto the next one. A falling shelf hurts. | Lure it into a big shelf. The crash dazes it for a moment. |
+
+The kaiju is our own monster, picture J with Thac's crystal back. Godzilla belongs to Toho, so that name is not in the word list. Written, it counts as a word the game does not know.
+
+A hunter never belongs to a place. The written word decides, and every monster works in every place through the fit rules.
+
+### Results, 30 December 2026
+
+| Check | Result |
+| --- | --- |
+| Rule tests | Every suite passes, in about 40 seconds. 58 cat rules and 34 chicken rules, in the shop and in the offices. |
+| Simulated hunts, 30 for each crew | The cat was caught every time in both places. A sneaking player alone needs about 34 seconds in the shop. |
+| Cat and kaiju in Play | Running from a stare, coming to a turned back, pushing things over, foot, tail, being carried and lying on the desk all work |
+| Back office in Play | Blackout, slippery floors, low gravity, earthquake, parcel and stomps through the low ceiling work. The other three surprises were only tried in the shop. |
+| Two simulated players | 16 checks with cat, kaiju and back office pass, 60 fps on both |
+| One player, old monsters | Storage, winning, three depths, rage, double trouble and the limit pass |
+
+**Not proven:** phones, a real controller, and more than two players. The seven new sounds need Thac's ear.
+
+**More test switches on Workspace:** DevPlace, DevTarget and DevMonster choose for the test driver only, for example `Backrooms`, `Cat` and `Kaiju`. DevGiant with 6 brings the kaiju in a normal contract.
 
 ## Fifth round, surprises that work on any map
 
@@ -43,7 +77,7 @@ Two problems that spoil each other never come together. A test tries every monst
 
 ![A monster that is too big stomps through the roof](../../assets/previews/Fit_Stomp.jpg)
 
-The foot is a plain stand-in until the first giant is modelled. A kaiju is the best next monster, because it proves the third rule.
+The kaiju from the sixth round now uses the third rule. The picture shows the older plain foot.
 
 ### Skipping
 
@@ -130,7 +164,7 @@ Fixed on the way: two floodlights outside the capsule shone through its hull, SP
 
 1. Done: writing the contract, with the five problems.
 2. Done: surprises during a contract, on any map.
-3. **Next:** more things to catch, more monsters and more places, so every blank changes the game.
+3. **Started:** more things to catch, more monsters and more places. Two of each exist, see the sixth round.
 
 ## Third round, after the concept pick
 

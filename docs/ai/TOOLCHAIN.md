@@ -10,7 +10,7 @@ Last checked 29 December 2026 on the Windows 11 workstation with an RTX 5070 Ti.
 | Asset Studio | 0.8.3 | `asset.bat doctor` | No failures. Companion on 3077, plugin paired, upload configured. |
 | Anim Studio | 0.8.3 | `anim.cmd doctor` | All good. Companion on 3078. FFmpeg missing from PATH, so previews use mp4v. |
 | Flare | 1.8.1 | `flare.bat doctor` | Activated. Its own cloud upload is not configured. |
-| ElevenLabs | claude.ai connector | `claude mcp list` | Connected for Claude Code on 29 December 2026. Drew three lobby concept images and made the ten lobby sounds, for about 983 credits. Codex access is not set up or checked. |
+| ElevenLabs | claude.ai connector | `claude mcp list` | Connected for Claude Code on 29 December 2026. Drew three lobby concept images and made the ten lobby sounds, for about 983 credits. On 30 December it drew the last cat and kaiju pictures (623 credits) and made seven sounds (about 58). Codex access is not set up or checked. |
 | penui | 1.4.0 | `ping` and `usage` tools | Works in Claude Code. Codex: installed, not yet verified. See [penui notes](#penui-notes). |
 | Draft Pro | 1.0.5 | `draft.bat tier` | Works. Installed under Downloads, so do not move or clean that folder. |
 | Codex CLI and Claude Code | 0.170.0 and 2.1.358 | `--version` | Codex signed in |
@@ -24,7 +24,7 @@ Last checked 29 December 2026 on the Windows 11 workstation with an RTX 5070 Ti.
 | Instructions | AGENTS.md | CLAUDE.md, which imports AGENTS.md |
 | Studio and Blender MCP | Global Codex configuration | Roblox_Studio at local scope for this folder, blender at user scope |
 | Draft, Asset Studio, Anim Studio, Flare | Skills in the user's .agents/skills | Skills in the user's .claude/skills |
-| Concept images | Built-in image generation | Draft can call Codex for images, using the same subscription. Blender renders are the fallback. |
+| Concept images | Built-in image generation | `codex exec` draws them on the same subscription. When Codex is out, use ElevenLabs. Thac allowed that on 30 December 2026. |
 | Asset Studio generation | Uses the Codex subscription | Runs the same CLI and still uses the Codex subscription. It stops when that limit runs out. |
 
 The `claude` command is not on PATH. The VS Code extension bundles it. After a paid tool updates, check that both skill copies changed.
