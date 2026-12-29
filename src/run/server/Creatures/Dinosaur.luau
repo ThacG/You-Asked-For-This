@@ -28,6 +28,8 @@ Dinosaur.Windup = 0.7 -- the roar before a charge
 Dinosaur.Aim = 0.55 -- until then it aims at where you are going. After that, turning back works.
 Dinosaur.Steer = 0.35 -- how much it can still turn while charging, in radians a second
 Dinosaur.Past = 16 -- a charge runs this far past its target, or into the wall
+Dinosaur.Spent = 9 -- how far a charge still gets after breaking something big
+Dinosaur.Sore = 1.5 -- breaking something big leaves it dazed, this many times as long as a wall does, and the next charge takes as much longer
 Dinosaur.Trail = 6 -- seconds it can follow footsteps without seeing anyone
 Dinosaur.Stun = 2.2 -- head first into a wall
 Dinosaur.Skid = 0.5 -- after a miss
@@ -50,6 +52,13 @@ end
 -- 0 at the first depth. Every step down it rests less, forgets less and charges more often.
 local function deep(world: World): number
 	return math.clamp((world.depth or 1) - 1, 0, 4)
+end
+
+-- It walks and runs around the furniture, it works here after all. In a lunge small things are not in its way (rough), and a charge
+-- only respects walls (hard). Maps without breakable things have neither.
+local HOSTILE = { Snap = true, Windup = true, Charge = true } :: { [string]: boolean }
+local function ground(mind: Mind, world: World): Grid.Floor
+	return if world.rough and HOSTILE[mind.mode] then world.rough else world.floor
 end
 
 -- Its own floor: only what it can really reach from where it starts, so a staff room it cannot enter does not exist for it.
@@ -82,7 +91,7 @@ end
 local CAPSULE = { x = 0, z = 0 }
 
 local function go(mind: Mind, world: World, to: Grid.Point, pace: number)
-	Brain.follow(mind, Grid.path(world.floor, mind, to), pace)
+	Brain.follow(mind, Grid.path(ground(mind, world), mind, to), pace)
 end
 
 local function face(mind: Mind, to: Grid.Point)
@@ -194,7 +203,7 @@ end
 function Dinosaur.lane(world: World, from: Grid.Point, to: Grid.Point): boolean
 	local far = Brain.away(from, to)
 	local part = math.max(0, far - Dinosaur.Wide) / math.max(far, 0.1)
-	return Grid.sees(world.floor, from, to) and Grid.clear(world.floor, from, { x = from.x + (to.x - from.x) * part, z = from.z + (to.z - from.z) * part })
+	return Grid.sees(world.floor, from, to) and Grid.clear(world.hard or world.floor, from, { x = from.x + (to.x - from.x) * part, z = from.z + (to.z - from.z) * part })
 end
 
 -- Called about 5 times a second.
@@ -472,11 +481,11 @@ local function steer(mind: Mind, to: Grid.Point, most: number)
 	mind.yaw += math.clamp(gap, -most, most)
 end
 
--- Straight ahead, not through walls. False when something is in the way.
+-- Straight ahead, through furniture but not through walls. False when something stops it.
 local function advance(mind: Mind, world: World, pace: number, dt: number): boolean
 	local x, z = mind.x + math.sin(mind.yaw) * pace * dt, mind.z + math.cos(mind.yaw) * pace * dt
 	mind.speed = pace
-	if not Grid.open(world.floor, x, z) then
+	if not Grid.open(world.floor, x, z) and not (world.smash and world.smash(mind, x, z)) then
 		return false
 	end
 	mind.x, mind.z = x, z
@@ -489,9 +498,9 @@ local function lunge(mind: Mind, world: World, pace: number, dt: number): boolea
 		return true
 	end
 	local x, z = mind.x + math.sin(mind.yaw) * pace * dt, mind.z + math.cos(mind.yaw) * pace * dt
-	if Grid.open(world.floor, x, mind.z) then
+	if Grid.open(ground(mind, world), x, mind.z) then
 		mind.x = x
-	elseif Grid.open(world.floor, mind.x, z) then
+	elseif Grid.open(ground(mind, world), mind.x, z) then
 		mind.z = z
 	end
 	return false
@@ -535,7 +544,8 @@ local function attack(mind: Mind, world: World, prey: any, dt: number)
 		if since >= Dinosaur.Windup then
 			mind.hit, mind.speed = nil, 0
 			local first = { x = mind.x + math.sin(mind.yaw) * 14, z = mind.z + math.cos(mind.yaw) * 14 }
-			if Grid.clear(world.floor, mind, first) then
+			if Grid.clear(world.hard or world.floor, mind, first) then
+				mind.force = nil
 				Brain.become(mind, now, "Charge")
 			else -- no room to run: it goes after them on foot
 				mind.chargeAt = now + 1.5
@@ -550,6 +560,9 @@ local function attack(mind: Mind, world: World, prey: any, dt: number)
 		end
 		local free = advance(mind, world, pace, dt)
 		mind.run = (mind.run or 60) - pace * dt
+		if mind.force then -- whatever it broke took most of its speed, so cover is still worth something
+			mind.run = math.min(mind.run, Dinosaur.Spent)
+		end
 		for _, person in world.people do
 			if Brain.away(mind, person) <= Dinosaur.Wide * mind.size then
 				mind.hit = true
@@ -557,10 +570,11 @@ local function attack(mind: Mind, world: World, prey: any, dt: number)
 			end
 		end
 		if mind.hit or not free or mind.run <= 0 or since > 2 then
-			local crashed = not free and not mind.hit
+			local crashed = (not free or mind.force ~= nil) and not mind.hit
+			local wrecks = if mind.force then Dinosaur.Sore else 1 -- running through furniture hurts
 			mind.speed = 0
-			mind.chargeAt = now + 5.5 * nature.charge * (1 - 0.12 * deep(world)) * (if world.rage then 0.65 else 1) * (world.ease or 1)
-			mind.until_ = now + (if mind.hit then Dinosaur.Rest elseif crashed then Dinosaur.Stun else Dinosaur.Skid * (if mind.slick then 2.4 else 1))
+			mind.chargeAt = now + 5.5 * wrecks * nature.charge * (1 - 0.12 * deep(world)) * (if world.rage then 0.65 else 1) * (world.ease or 1)
+			mind.until_ = now + (if mind.hit then Dinosaur.Rest elseif crashed then Dinosaur.Stun * wrecks else Dinosaur.Skid * (if mind.slick then 2.4 else 1))
 			Brain.become(mind, now, if mind.hit then "Proud" elseif crashed then "Stunned" else "Miss")
 			Brain.say(mind, if crashed then "Crash" else "Snort", 70, world)
 			mind.hit = nil

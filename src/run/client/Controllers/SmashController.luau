@@ -1,0 +1,322 @@
+--!strict
+-- Acts out what SmashService says broke: shelves tip over, small things fly, goods roll across the floor and a flat wreck stays.
+-- Only looks, and only on this screen: nothing in here can be bumped into, so it never holds anybody up.
+local GuiService = game:GetService("GuiService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local Client = script.Parent.Parent
+local Fx = require(Client:WaitForChild("Fx"))
+local MoodController = require(script.Parent:WaitForChild("MoodController"))
+local Sfx = require(Client:WaitForChild("Sfx"))
+
+local SmashController = {}
+
+-- wreck: what stays. size: how big that model is. bits: what jumps out of it, on top of the goods that stood there.
+type Look = { wreck: string?, size: Vector3?, bits: { string }, sound: string }
+local METAL, WOOD = { "ChunkPanel", "ChunkPost", "ChunkBoard" }, { "ChunkPlank", "ChunkPlank", "ChunkCrate" }
+local LOOKS = {
+	Shelf = { wreck = "WreckShelf", size = Vector3.new(18, 1, 8), bits = { "ChunkBoard", "ChunkPost", "ChunkBoard" }, sound = "SmashShelf" },
+	Rack = { wreck = "WreckRack", size = Vector3.new(20, 1, 9), bits = { "ChunkPost", "ChunkBox", "ChunkBox", "ChunkPlank" }, sound = "SmashShelf" },
+	Freezer = { wreck = "WreckFreezer", size = Vector3.new(18, 1, 6), bits = { "ChunkGlass", "ChunkGlass", "ChunkGlass", "ChunkPanel", "OneFish" }, sound = "SmashGlass" },
+	Fridge = { wreck = "WreckFridge", size = Vector3.new(8, 1, 7), bits = { "ChunkGlass", "ChunkGlass", "ChunkPanel", "OneMilk", "OneBottle", "OneMilk" }, sound = "SmashGlass" },
+	Oven = { wreck = "WreckFridge", size = Vector3.new(8, 1, 7), bits = { "ChunkPanel", "ChunkPanel", "ChunkGlass", "OneBread", "OneBread" }, sound = "SmashShelf" },
+	Till = { wreck = "WreckTill", size = Vector3.new(10, 1, 5), bits = { "ChunkScreen", "ChunkPanel", "ChunkPost", "OneCan", "OneCereal" }, sound = "SmashShelf" },
+	Counter = { wreck = "WreckCounter", size = Vector3.new(16, 1, 5), bits = { "ChunkGlass", "ChunkPlank", "ChunkPanel", "OneBread", "OneFish" }, sound = "SmashGlass" },
+	Crate = { wreck = "WreckCrate", size = Vector3.new(6, 1, 6), bits = { "ChunkPlank", "ChunkCrate", "OneApple", "OneApple", "OneApple", "OneCabbage", "OneCabbage" }, sound = "SmashWood" },
+	Pallet = { wreck = "WreckPallet", size = Vector3.new(6, 1, 6), bits = { "ChunkPlank", "ChunkBox", "ChunkBox", "ChunkBox" }, sound = "SmashWood" },
+	Desk = { wreck = "WreckDesk", size = Vector3.new(9, 1, 6), bits = { "ChunkPlank", "ChunkScreen", "ChunkPlank" }, sound = "SmashWood" },
+	Table = { wreck = "WreckDesk", size = Vector3.new(9, 1, 6), bits = WOOD, sound = "SmashWood" },
+	Locker = { wreck = "WreckLocker", size = Vector3.new(5, 1, 6), bits = METAL, sound = "SmashShelf" },
+	Cabinet = { wreck = "WreckLocker", size = Vector3.new(5, 1, 6), bits = METAL, sound = "SmashShelf" },
+	CabinetRow = { wreck = "WreckLocker", size = Vector3.new(5, 1, 6), bits = METAL, sound = "SmashShelf" },
+	ServerRack = { wreck = "WreckLocker", size = Vector3.new(5, 1, 6), bits = { "ChunkScreen", "ChunkPanel", "ChunkPost" }, sound = "SmashShelf" },
+	Copier = { bits = { "ChunkPanel", "ChunkScreen", "ChunkBox" }, sound = "SmashGlass" },
+	Cubicle = { bits = { "ChunkPanel", "ChunkPlank" }, sound = "SmashWood" },
+	Display = { wreck = "WreckDisplay", size = Vector3.new(4, 1, 4), bits = { "OneCan", "OneCan2", "OneCan", "OneCan2", "OneCan", "ChunkBox" }, sound = "SmashCans" },
+	Boxes = { bits = { "ChunkBox", "ChunkBox", "ChunkBox" }, sound = "SmashWood" },
+	Trolleys = { bits = { "ChunkPost", "ChunkPost", "ChunkPost" }, sound = "SmashShelf" },
+	Basket = { bits = { "ChunkPost" }, sound = "SmashCans" },
+} :: { [string]: Look }
+local PLAIN: Look = { bits = METAL, sound = "SmashShelf" }
+
+-- A single one of what stands on a shelf.
+local ONE = { GoodsCereal = { "OneCereal", "OneCereal2" }, GoodsCans = { "OneCan", "OneCan2" }, GoodsBottles = { "OneBottle" }, GoodsJars = { "OneJar" }, GoodsBags = { "OneBag" }, GoodsMilk = { "OneMilk" }, GoodsRolls = { "OneRoll" }, GoodsSoap = { "OneSoap" }, GoodsDucks = { "OneDuck" }, GoodsBread = { "OneBread" }, Load = { "ChunkBox" } } :: { [string]: { string } }
+
+local TOUCH = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+local MOST = if TOUCH then 70 else 180 -- single pieces lying about. The oldest ones go first.
+local FAR = 190 -- nobody sees goods fly further away than this
+local DROP = 95
+local random = Random.new()
+local art: Folder
+
+local pieces: { [string]: { BasePart } }?
+local function find(name: string): { BasePart }
+	local ready = pieces
+	if not ready then
+		local list: { [string]: { BasePart } } = {}
+		local folder = ReplicatedStorage:FindFirstChild("SmashPieces")
+		for _, part in if folder then folder:GetChildren() else {} do
+			if part:IsA("BasePart") then
+				list[part.Name] = list[part.Name] or {}
+				table.insert(list[part.Name], part)
+			end
+		end
+		pieces, ready = list, list
+	end
+	return (ready :: any)[name] or {}
+end
+
+type Piece = { part: BasePart, at: CFrame }
+local function make(name: string, scale: Vector3): { Piece }
+	local list: { Piece } = {}
+	for _, ready in find(name) do
+		local part = ready:Clone()
+		part.Size *= scale
+		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
+		table.insert(list, { part = part, at = CFrame.new((ready:GetAttribute("Centre") :: Vector3) * scale) })
+	end
+	if #list == 0 then -- a stand-in when the modelled pieces are not in the place
+		local part = Instance.new("Part")
+		part.Size = if string.find(name, "^Wreck") then Vector3.new(6, 0.5, 5) * scale else Vector3.new(0.9, 0.9, 0.9)
+		part.Color, part.Material = if string.find(name, "^One") then Color3.fromHSV(random:NextNumber(), 0.6, 0.9) else Color3.fromHex("6E7784"), Enum.Material.SmoothPlastic
+		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
+		table.insert(list, { part = part :: BasePart, at = CFrame.identity })
+	end
+	for _, piece in list do
+		piece.part.Parent = art
+	end
+	return list
+end
+
+-- Loose pieces ------------------------------------------------------------------------------------------------
+
+type Bit = { pieces: { Piece }, at: Vector3, move: Vector3, turn: CFrame, spin: Vector3, half: number, floor: number, wall: Vector3?, normal: Vector3, age: number, rest: boolean }
+local bits: { Bit } = {}
+local parts: { BasePart }, frames: { CFrame } = {}, {}
+
+local walls = RaycastParams.new()
+walls.RespectCanCollide = true
+
+local function toss(name: string, at: Vector3, move: Vector3, floor: number)
+	if #bits >= MOST then
+		for _, piece in (table.remove(bits, 1) :: Bit).pieces do
+			piece.part:Destroy()
+		end
+	end
+	local list = make(name, Vector3.one)
+	local low = math.huge
+	for _, piece in list do
+		low = math.min(low, piece.part.Size.X, piece.part.Size.Y, piece.part.Size.Z)
+	end
+	local flat = move * Vector3.new(1, 0, 1)
+	local hit = if flat.Magnitude > 1 then workspace:Raycast(at, flat.Unit * 40, walls) else nil
+	table.insert(bits, {
+		pieces = list, at = at, move = move, turn = CFrame.Angles(random:NextNumber(0, 6), random:NextNumber(0, 6), 0), spin = random:NextUnitVector() * random:NextNumber(5, 14),
+		half = math.max(0.12, low / 2), floor = floor, wall = hit and hit.Position, normal = if hit then hit.Normal else Vector3.zero, age = 0, rest = false,
+	})
+end
+
+local function roll(dt: number)
+	for _, bit in bits do
+		if bit.rest then
+			continue
+		end
+		bit.age += dt
+		bit.move -= Vector3.yAxis * DROP * dt
+		bit.at += bit.move * dt
+		if bit.wall and (bit.at - bit.wall):Dot(bit.normal) < 0.5 and bit.move:Dot(bit.normal) < 0 then
+			bit.move -= bit.normal * bit.move:Dot(bit.normal) * 1.5
+		end
+		local ground = bit.floor + bit.half
+		if bit.at.Y < ground then
+			bit.at = Vector3.new(bit.at.X, ground, bit.at.Z)
+			local up = if bit.move.Y < -9 then -bit.move.Y * 0.34 else 0
+			bit.move = Vector3.new(bit.move.X * 0.68, up, bit.move.Z * 0.68)
+			bit.spin *= 0.62
+			bit.rest = up == 0 and bit.move.Magnitude < 1.5 or bit.age > 5
+		end
+		if bit.spin.Magnitude > 0.01 then
+			bit.turn = CFrame.fromAxisAngle(bit.spin.Unit, bit.spin.Magnitude * dt) * bit.turn
+		end
+		local at = CFrame.new(bit.at) * bit.turn.Rotation
+		for _, piece in bit.pieces do
+			table.insert(parts, piece.part)
+			table.insert(frames, at * piece.at)
+		end
+	end
+end
+
+-- What a thing does -------------------------------------------------------------------------------------------
+
+type Job = { home: Instance, look: Look, how: string, starts: number, lasts: number, at: Vector3, land: Vector3, way: Vector3, size: Vector3, pieces: { Piece }, goods: { string }, axis: Vector3, alongX: boolean, done: boolean }
+local jobs: { Job } = {}
+
+local function near(at: Vector3): number
+	return (workspace.CurrentCamera.CFrame.Position - at).Magnitude
+end
+
+-- The goods jump out along the way it fell, the wreck stays.
+local function land(job: Job, late: boolean)
+	job.done = true
+	for _, piece in job.pieces do
+		piece.part:Destroy()
+	end
+	local look, floor = job.look, job.land.Y
+	local side = job.way:Cross(Vector3.yAxis)
+	if look.wreck and look.size then
+		local long, deep = job.size.X, if job.how == "Topple" then job.size.Y else job.size.Z
+		local turn = if job.how == "Throw" then CFrame.Angles(0, random:NextNumber(0, 6), 0) elseif job.how == "Topple" then CFrame.lookAlong(Vector3.zero, -job.way) else CFrame.lookAlong(Vector3.zero, if job.alongX then Vector3.zAxis else Vector3.xAxis)
+		local at = CFrame.new(job.land + Vector3.yAxis * 0.02) * turn
+		for _, piece in make(look.wreck, Vector3.new(long / look.size.X, 1, math.min(deep / look.size.Z, 1.4))) do
+			piece.part.CFrame = at * piece.at
+		end
+	end
+	local far = near(job.land)
+	if late or far > FAR then
+		return
+	end
+	local calm = GuiService.ReducedMotionEnabled
+	local list = table.clone(look.bits)
+	for _, name in job.goods do
+		table.insert(list, name)
+	end
+	local count = math.min(#list, if calm or TOUCH or far > 110 then 8 else 20)
+	local speed = if job.how == "Topple" then 15 elseif job.how == "Throw" then 13 else 18
+	for i = 1, count do
+		local along = if job.how == "Topple" then random:NextNumber(-0.45, 0.45) * job.size.X else random:NextNumber(-0.3, 0.3) * job.size.X
+		local up = random:NextNumber(0.5, if job.how == "Topple" then 2.5 else math.max(1, job.size.Y * 0.7))
+		local push = job.way * random:NextNumber(0.2, 1.3) + side * random:NextNumber(-0.7, 0.7)
+		toss(list[i], job.land + side * along + Vector3.yAxis * up, push * speed + Vector3.yAxis * random:NextNumber(9, 25), floor)
+	end
+	Fx.Step(job.land, if job.how == "Throw" then 0.4 else 1)
+	if job.how ~= "Throw" then
+		Fx.Chips(job.land + Vector3.yAxis, Vector3.yAxis)
+		if not calm then
+			MoodController.Thump(math.clamp(0.9 - far / 60, 0, 1))
+		end
+	end
+	Sfx.at(job.land, look.sound, if job.how == "Throw" then 0.75 else 1, if job.how == "Throw" then 90 else 150, random:NextNumber(0.88, 1.12))
+end
+
+local function draw(now: number, dt: number)
+	table.clear(parts)
+	table.clear(frames)
+	for i = #jobs, 1, -1 do
+		local job = jobs[i]
+		local t = (now - job.starts) / math.max(job.lasts, 0.01)
+		if t >= 1 then
+			table.remove(jobs, i)
+			land(job, now - job.starts > job.lasts + 1.5)
+		elseif t > 0 then
+			local move: CFrame
+			if job.how == "Topple" then
+				local deep, high = job.size.Z, job.size.Y
+				local slide = (job.land - job.at).Magnitude - deep / 2 - high / 2
+				local edge = CFrame.lookAlong(job.at + job.way * deep / 2, job.way)
+				move = edge * CFrame.new(0, 0, -slide * t) * CFrame.Angles(-math.pi / 2 * t ^ 2.2, 0, 0) * edge:Inverse()
+			else
+				local high = 6 * 4 * t * (1 - t)
+				local middle = CFrame.new(job.at + Vector3.yAxis * job.size.Y / 2)
+				move = CFrame.new(job.at:Lerp(job.land, t) + Vector3.yAxis * (job.size.Y / 2 + high)) * CFrame.fromAxisAngle(job.axis, t * 5) * middle:Inverse()
+			end
+			for _, piece in job.pieces do
+				table.insert(parts, piece.part)
+				table.insert(frames, move * piece.at)
+			end
+		end
+	end
+	roll(dt)
+	if #parts > 0 then
+		workspace:BulkMoveTo(parts, frames, Enum.BulkMoveMode.FireCFrameChanged)
+	end
+end
+
+local function broken(home: Instance)
+	local starts = home:GetAttribute("Broken") :: number?
+	if not starts then
+		return
+	end
+	local kind, how = home:GetAttribute("Kind") :: string, home:GetAttribute("How") :: string
+	local at, spot, way, size = home:GetAttribute("At") :: Vector3, home:GetAttribute("Land") :: Vector3, home:GetAttribute("Way") :: Vector3, home:GetAttribute("Size") :: Vector3
+	-- Our own copies, because the server clears its own away before everything has come to rest here.
+	local list: { Piece }, goods: { string } = {}, {}
+	local core = home:FindFirstChild(kind) :: BasePart?
+	for _, item in home:GetChildren() do
+		if not item:IsA("BasePart") then
+			continue
+		elseif item.Transparency < 1 then
+			for name, ones in ONE do
+				if string.find(item.Name, `^{name}`) and random:NextNumber() < 0.5 then
+					table.insert(goods, ones[random:NextInteger(1, #ones)])
+				end
+			end
+			local copy = item:Clone()
+			copy.CanCollide, copy.CanTouch, copy.CanQuery = false, false, false
+			for _, tag in copy:GetTags() do
+				copy:RemoveTag(tag)
+			end
+			copy.Parent = art
+			table.insert(list, { part = copy, at = item.CFrame })
+		end
+		item:Destroy()
+	end
+	home.ChildAdded:Connect(function(late) -- streamed in after it broke
+		task.defer(late.Destroy, late)
+	end)
+	table.insert(jobs, {
+		home = home, look = LOOKS[kind] or PLAIN, how = how, starts = starts, lasts = if how == "Topple" then 0.55 elseif how == "Throw" then 0.6 else 0, at = at, land = spot, way = if way.Magnitude > 0.1 then way.Unit else Vector3.zAxis,
+		size = size, pieces = list, goods = goods, axis = random:NextUnitVector(), alongX = core == nil or core.Size.X >= core.Size.Z, done = false,
+	})
+end
+
+local function clear()
+	for _, job in jobs do
+		for _, piece in job.pieces do
+			piece.part:Destroy()
+		end
+	end
+	table.clear(jobs)
+	table.clear(bits)
+	art:ClearAllChildren()
+end
+
+function SmashController.Start()
+	art = Instance.new("Folder")
+	art.Name, art.Parent = "Wreckage", workspace
+	local function look(item: Instance)
+		if item.Name == "Thing" and item:IsA("Folder") then
+			if item:GetAttribute("Broken") then
+				broken(item)
+			else
+				item:GetAttributeChangedSignal("Broken"):Once(function()
+					broken(item)
+				end)
+			end
+		end
+	end
+	local function map(folder: Instance)
+		if folder.Name == "ContractMap" then
+			clear()
+			for _, item in folder:GetDescendants() do
+				look(item)
+			end
+			folder.DescendantAdded:Connect(look)
+		end
+	end
+	workspace.ChildAdded:Connect(map)
+	for _, item in workspace:GetChildren() do
+		map(item)
+	end
+	workspace.ChildRemoved:Connect(function(folder)
+		if folder.Name == "ContractMap" then
+			clear()
+		end
+	end)
+	RunService.PreRender:Connect(function(dt)
+		draw(workspace:GetServerTimeNow(), math.min(dt, 1 / 20))
+	end)
+end
+
+return SmashController

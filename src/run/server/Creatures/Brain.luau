@@ -14,6 +14,8 @@ export type World = {
 	lures: { { id: any, x: number, z: number } }, -- food that players put down
 	rooms: { Grid.Point }, depth: number?, alarm: boolean?, -- alarm: the target is gone from its place
 	rage: boolean?, taken: { [any]: boolean }?, -- taken: people another hunter is already after
+	rough: Grid.Floor?, hard: Grid.Floor?, -- the floor without small things, and with nothing but walls
+	smash: ((Mind, number, number) -> boolean)?, -- it runs into something here: can it go on?
 	ease: number?, -- two hunters give a small crew longer breaks, see Brain.ease
 }
 export type Senses = { sight: number, crouched: number, view: number, close: number } -- view: cosine of half the field of view

@@ -252,11 +252,14 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		end
 	end
 
-	for _, thing in plan.things do
-		block(places[thing.room], thing.kind, Vector3.new(thing.w, thing.h, thing.d), Vector3.new(thing.x, thing.h / 2 - 0.1, thing.z), CORES[thing.kind], { Transparency = if dressed then 1 else 0, CastShadow = not dressed })
+	local homes: { Folder } = {} -- everything that belongs to one piece of furniture, so it can be smashed, see SmashService
+	for i, thing in plan.things do
+		local home = Instance.new("Folder")
+		home.Name, home.Parent, homes[i] = "Thing", places[thing.room], home
+		block(home, thing.kind, Vector3.new(thing.w, thing.h, thing.d), Vector3.new(thing.x, thing.h / 2 - 0.1, thing.z), CORES[thing.kind], { Transparency = if dressed then 1 else 0, CastShadow = not dressed })
 	end
 	if dressed then
-		ShopDress.Build({ plan = plan, places = places, shell = shell, threshold = threshold, random = Random.new(seed + 23), roof = ROOF, floor = -0.1 }, exits)
+		ShopDress.Build({ plan = plan, places = places, homes = homes, shell = shell, threshold = threshold, random = Random.new(seed + 23), roof = ROOF, floor = -0.1 }, exits)
 	end
 	for _, spot in plan.food do -- for the chicken in phase 2, and a hint where it likes to be
 		block(places[spot.room], "Food", Vector3.new(0.4, 3, 3), Vector3.new(spot.x, 0.1, spot.z), Color3.fromHex("F7D038"), { Shape = Enum.PartType.Cylinder, CanCollide = false, CastShadow = false, Transparency = if dressed then 1 else 0 }).CFrame *= CFrame.Angles(0, 0, math.pi / 2)
@@ -269,7 +272,7 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		table.insert(loot, Vector3.new(spot.x, 1.1, spot.z))
 	end
 	return {
-		folder = folder, place = place, loot = loot, plan = plan,
+		folder = folder, place = place, loot = loot, plan = plan, layout = Layout, homes = homes,
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, -- no threats on rails in here

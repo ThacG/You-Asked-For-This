@@ -13,7 +13,9 @@ local Grid = require(script.Parent.Parent.Creatures.Grid)
 local Layout = require(script.Parent.Parent.Shop.Layout)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
 local RunText = require(game:GetService("ReplicatedStorage").Run.RunText)
+local Smash = require(script.Parent.Parent.Smash)
 local Stimuli = require(script.Parent.Parent.Creatures.Stimuli)
+local SmashService = require(script.Parent.SmashService)
 local StorageService = require(script.Parent.StorageService)
 
 local CreatureService = {}
@@ -29,6 +31,7 @@ local scene: Scene?
 -- Every monster that can hunt: its brain, how high its bubble floats. Sizes are in Fit.
 local HUNTERS = { Dinosaur = { brain = Dinosaur, tall = 13 } } :: { [string]: { brain: any, tall: number } }
 local BUSY = { Stalk = true, Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Proud = true } :: { [string]: boolean }
+local BREAKS = { Light = true, Firm = true, Tall = true }
 local last: { [Player]: { x: number, z: number, at: number, speed: number } } = {}
 
 CreatureService.Hit = nil :: ((Player, string, Vector3) -> ())? -- set by ContractService: who, "Bite" or "Charge", and which way it pushes
@@ -114,6 +117,7 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 		end
 	end
 	local wide = Dinosaur.floor(Layout, plan)
+	SmashService.Watch(wide, Dinosaur.Body, nil, true)
 	for _, room in plan.rooms do
 		local id = room.wide and Grid.nearest(wide, room.box.x, room.box.z)
 		if id then
@@ -123,6 +127,12 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	local function world(floor: Grid.Floor): Brain.World
 		return { floor = floor, now = 0, people = {}, noises = noises, crew = crew, depth = depth, food = plan.food, hides = plan.hides, spots = spots, rooms = rooms, lures = {} }
 	end
+	local small = { Light = true }
+	local rough, hard = Dinosaur.floor(Layout, Smash.without(plan, small)), Dinosaur.floor(Layout, Smash.without(plan, BREAKS))
+	SmashService.Watch(rough, Dinosaur.Body, small, true)
+	SmashService.Watch(hard, Dinosaur.Body, BREAKS, true)
+	local coop = Grid.new(Layout, plan, Chicken.Body)
+	SmashService.Watch(coop, Chicken.Body)
 	local chicken = Chicken.new(plan.chicken.x, plan.chicken.z, seed, workspace:GetAttribute("DevNature") :: any)
 	local wanted = workspace:GetAttribute("DevDinosaur") :: any
 	local odd: Twists = twists or {}
@@ -132,7 +142,7 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	end
 	local new: Scene = {
 		map = map, now = 0, noises = noises, open = false, caught = false, held = false, cryAt = 8, twists = table.clone(odd),
-		chicken = hatch("Chicken", Chicken, chicken, world(Grid.new(Layout, plan, Chicken.Body)), 4.4, map, size or 1), hunters = {},
+		chicken = hatch("Chicken", Chicken, chicken, world(coop), 4.4, map, size or 1), hunters = {},
 	}
 	local want: Size = monster or { id = "Dinosaur", form = "Whole", scale = 1 }
 	local kind = HUNTERS[want.id]
@@ -155,7 +165,10 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 			mind.push, mind.twist, mind.slick = 24, 2.8, true
 		end
 		local animal = hatch(want.id, kind.brain, mind, world(wide), kind.tall, map, scale)
-		animal.world.rage = odd.rage == true
+		animal.world.rage, animal.world.rough, animal.world.hard = odd.rage == true, rough, hard
+		animal.world.smash = function(who: Brain.Mind, x: number, z: number): boolean
+			return SmashService.Ram(who, wide, x, z, Dinosaur.Body)
+		end
 		animal.model:SetAttribute("Hunter", true)
 		animal.model:SetAttribute("Rage", odd.rage == true)
 		animal.thinkAt = THINK * i / (count + 1) -- they take turns thinking
@@ -194,10 +207,10 @@ function CreatureService.Held(held: boolean)
 end
 
 -- A noise somewhere in the shop. Every creature in earshot hears it.
-function CreatureService.Noise(kind: string, position: Vector3, loud: number)
+function CreatureService.Noise(kind: string, position: Vector3, loud: number, by: any?)
 	if scene then
 		local x, z = toMap(position)
-		Stimuli.add(scene.noises, scene.now, kind, x, z, loud)
+		Stimuli.add(scene.noises, scene.now, kind, x, z, loud, by)
 	end
 end
 
@@ -345,6 +358,9 @@ local function step(now: Scene)
 end
 
 function CreatureService.Start()
+	SmashService.Noise = function(position, loud, by)
+		CreatureService.Noise("Clatter", position, loud, by)
+	end
 	StorageService.Dropped = function(position)
 		CreatureService.Noise("Clatter", position, CLATTER)
 	end

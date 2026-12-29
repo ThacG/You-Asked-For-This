@@ -10,7 +10,7 @@ local Layout = require(script.Parent.Parent.Shop.Layout)
 local ShopDress = {}
 
 export type Site = {
-	plan: Layout.Plan, places: { Instance }, shell: Instance, threshold: CFrame,
+	plan: Layout.Plan, places: { Instance }, homes: { Instance }, shell: Instance, threshold: CFrame,
 	random: Random, roof: number, floor: number, -- floor: where things stand, a hair below zero
 }
 
@@ -134,7 +134,7 @@ end
 
 local function furniture(site: Site)
 	local seen: { [string]: boolean } = {}
-	for _, thing in site.plan.things do
+	for i, thing in site.plan.things do
 		local room = site.plan.rooms[thing.room]
 		local across, key = thing.d > thing.w, `{thing.room}{thing.kind}`
 		-- Which of its two long sides looks at the middle of the room. Counters look away from their ovens instead.
@@ -147,7 +147,7 @@ local function furniture(site: Site)
 		end
 		local maker = dress[thing.kind]
 		if maker then
-			maker(site, site.places[thing.room], {
+			maker(site, site.homes[i], {
 				kind = thing.kind, room = thing.room, long = math.max(thing.w, thing.d), deep = math.min(thing.w, thing.d), h = thing.h,
 				at = site.threshold * CFrame.new(-thing.x, site.floor, thing.z) * CFrame.Angles(0, if across then math.pi / 2 else 0, 0),
 				out = if toMiddle < 0 then HALF_TURN else 0, first = not seen[key],

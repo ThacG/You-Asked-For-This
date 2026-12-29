@@ -27,7 +27,7 @@ Good jobs for the helper: concept pictures, pure rules with tests, new modules t
 
    Pictures are quick at low effort and can run five at a time. Code runs at high effort, two jobs at most.
 3. **Check.** The lead reads the whole diff, runs every suite itself and tries it in Studio. A helper's "it passes" is not evidence.
-4. **Merge** the job's branch into the feature branch and name both agents in the commit.
+4. **Merge.** The helper cannot commit, because its sandbox may not write to the shared Git folder. The lead copies the checked files over, commits them and names both agents. Then it brings the worktree's branch up to date for the next job.
 
 ## Tests without Studio
 

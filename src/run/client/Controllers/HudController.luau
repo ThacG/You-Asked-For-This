@@ -341,7 +341,7 @@ local function buildHurt()
 end
 
 local function notify(reason: string, value: any)
-	if reason == "Bite" or reason == "Charge" or reason == "Rubble" or reason == "Stomp" then
+	if reason == "Bite" or reason == "Charge" or reason == "Rubble" or reason == "Shelf" or reason == "Stomp" then
 		hurt.BackgroundTransparency = 0.55
 		TweenService:Create(hurt, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play()
 	end

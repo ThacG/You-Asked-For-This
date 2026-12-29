@@ -77,6 +77,7 @@ RunText.Notices = {
 	TargetDown = { "IT IS ON THE FLOOR", "Somebody pick it up. It is worth your pay.", "warn" },
 	Delivered = { "JOB DONE", "It is aboard. Press LEAVE, or go back for more loot.", "good" },
 	Rubble = { "MIND YOUR HEAD", "A shadow on the floor means something is falling.", "danger" },
+	Shelf = { "TIMBER", "Shelves fall over when something runs into them.", "danger" },
 	Stomp = { "STEPPED ON", "Still out there. Move when a shadow comes.", "danger" },
 	Repaired = { "LIGHTS ON", "Nobody has to pay the bill now.", "good" },
 	PaidBill = { "LIGHTS ON", "Head office paid the bill. Reluctantly.", "info" },

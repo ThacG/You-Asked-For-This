@@ -1,0 +1,687 @@
+--!strict
+-- Empty offices in map space. The permanent routes still work on the worst day, when every moving wall shuts.
+local Layout = require(script.Parent.Parent.Shop.Layout)
+
+export type Rect = Layout.Rect
+export type Kind = Layout.Kind
+export type Room = Layout.Room
+export type Link = Layout.Link
+export type Thing = Layout.Thing
+export type Spot = Layout.Spot
+export type Shift = { wall: Rect, link: number }
+export type Plan = Layout.Plan & { shifts: { Shift } }
+
+local Maze = {}
+local CELL, GRID, HALF = Layout.Cell, Layout.Grid, Layout.Half
+local STEP, SIDE = Layout.Step, Layout.Side
+Maze.Cell, Maze.Grid, Maze.Half, Maze.Wall = CELL, GRID, HALF, Layout.Wall
+Maze.Step, Maze.Side = STEP, SIDE
+Maze.Width, Maze.Niche, Maze.Body, Maze.Safe = Layout.Width, Layout.Niche, Layout.Body, Layout.Safe
+Maze.Speed, Maze.Slack, Maze.Seconds = Layout.Speed, Layout.Slack, Layout.Seconds
+Maze.blocked, Maze.walk = Layout.blocked, Layout.walk
+Maze.MaxTries, Maze.SpareSeed = 32, 7
+
+Maze.Kinds = {
+	Entrance = { name = "RECEPTION", w = 3, h = 1, wide = true, color = "B6C6BA" },
+	Corridor = { name = "PASSAGE", w = 1, h = 1, wide = true, color = "C7C3B8" },
+	Hall = { name = "MAIN HALL", w = 2, h = 2, wide = true, color = "BFBCAC" },
+	Waiting = { name = "WAITING AREA", w = 2, h = 2, wide = true, color = "C6BDAE" },
+	Office = { name = "ADMIN", w = 2, h = 2, wide = true, color = "B1B7B3" },
+	Cubicles = { name = "ACCOUNTS", w = 2, h = 1, wide = true, color = "A6B3B9" },
+	Archive = { name = "RECORDS", w = 2, h = 1, wide = true, color = "ADA9A3" },
+	Meeting = { name = "MEETING", w = 2, h = 1, wide = true, color = "C6B7AA" },
+	Kitchen = { name = "KITCHEN", w = 1, h = 1, wide = true, color = "BDC6BD" },
+	Copy = { name = "COPY ROOM", w = 1, h = 1, wide = true, color = "C0C3C4" },
+	Payroll = { name = "PAYROLL", w = 1, h = 1, wide = true, color = "BCB8B1" },
+	Annex = { name = "ANNEX", w = 1, h = 1, wide = true, color = "B8B3AA" },
+	Partition = { name = "PERSONNEL", w = 2, h = 1, wide = true, color = "BBB9B2" },
+	Storage = { name = "SUPPLIES", w = 1, h = 1, wide = false, color = "B8ADA0" },
+	Server = { name = "IT", w = 1, h = 1, wide = false, color = "9AA7AC" },
+	Access = { name = "ACCESS", w = 1, h = 1, wide = false, color = "B6B4A9" },
+} :: { [string]: Kind }
+
+type Random = any
+type Board = { rooms: { Room }, at: { [number]: Room } }
+
+local function shuffle<T>(random: Random, list: { T }): { T }
+	for i = #list, 2, -1 do
+		local j = random:NextInteger(1, i)
+		list[i], list[j] = list[j], list[i]
+	end
+	return list
+end
+
+-- Leave a blank column between rows so a neighbour never wraps around.
+local function key(c: number, r: number): number
+	return r * (GRID + 1) + c
+end
+
+local function put(board: Board, kind: string, c: number, r: number, turned: boolean?)
+	local spec = Maze.Kinds[kind]
+	local w, h = if turned then spec.h else spec.w, if turned then spec.w else spec.h
+	local box = { x = (c - 1 + w / 2) * CELL - HALF, z = (r - 1 + h / 2) * CELL, w = w * CELL, d = h * CELL }
+	local room: Room = { id = #board.rooms + 1, kind = kind, wide = spec.wide, c = c, r = r, w = w, h = h, box = box }
+	table.insert(board.rooms, room)
+	for x = c, c + w - 1 do
+		for z = r, r + h - 1 do
+			board.at[key(x, z)] = room
+		end
+	end
+end
+
+-- Stagger the wings. Two straight runs of doorways are the only reliable landmarks on the way back.
+local function placeRooms(random: Random): Board?
+	local board: Board = { rooms = {}, at = {} }
+	put(board, "Entrance", 4, 1)
+	local halls = shuffle(random, { "Hall", "Office", "Waiting" })
+	local pairs = { "Partition", "Cubicles" }
+	for _, kind in shuffle(random, { "Archive", "Cubicles", "Meeting" }) do
+		table.insert(pairs, kind)
+	end
+	local singles = shuffle(random, { "Kitchen", "Copy", "Annex" })
+	local left, right, r, area = GRID, 1, 2, 3
+	local function small(c: number, row: number)
+		put(board, table.remove(singles) or (if random:NextInteger(1, 4) == 1 then "Payroll" else "Annex"), c, row)
+	end
+	local function pair(c: number, row: number, turned: boolean)
+		put(board, table.remove(pairs) or "Partition", c, row, turned)
+	end
+	local runs = shuffle(random, { "Corridor", "Corridor", halls[3] })
+	table.insert(runs, 2, halls[1])
+	table.insert(runs, 4, halls[2])
+	local starts, widths = {}, {}
+	for i, kind in runs do
+		if kind == "Corridor" then
+			continue
+		end
+		widths[i] = random:NextInteger(5, 6)
+		starts[i] = random:NextInteger(1, GRID - widths[i] + 1)
+	end
+	for i, kind in runs do
+		local corridor = kind == "Corridor"
+		local c, w = starts[i], widths[i]
+		if corridor then
+			w = random:NextInteger(4, 5)
+			local a, b = math.max(2, i - 1), math.min(4, i + 1)
+			local first = math.min(starts[a], starts[b])
+			local last = math.max(starts[a] + widths[a], starts[b] + widths[b])
+			c = random:NextInteger(first, last - w)
+		end
+		left, right = math.min(left, c), math.max(right, c + w - 1)
+		if corridor then
+			for x = c, c + w - 1 do
+				put(board, kind, x, r)
+			end
+			r, area = r + 1, area + w
+		else
+			local hall = random:NextInteger(c, c + w - 2)
+			put(board, kind, hall, r)
+			local x = c
+			while x < c + w do
+				if x == hall then
+					x += 2
+				elseif x + 1 < c + w and x + 1 ~= hall and random:NextInteger(0, 1) == 1 then
+					pair(x, r, false)
+					small(x, r + 1)
+					small(x + 1, r + 1)
+					x += 2
+				elseif x == c or x == c + w - 1 or (#singles > 0 and random:NextInteger(1, 3) == 1) then
+					small(x, r)
+					small(x, r + 1)
+					x += 1
+				else
+					pair(x, r, true)
+					x += 1
+				end
+			end
+			r, area = r + 2, area + w * 2
+		end
+	end
+	if right - left < 6 or #singles > 0 or #pairs > 2 then
+		return nil
+	end
+
+	-- Tuck the safe rooms into corners first. Two doors make a shortcut for the crew alone.
+	local corners, edges = {}, {}
+	for c = 1, GRID do
+		for row = 3, GRID do
+			local id = key(c, row)
+			if not board.at[id] then
+				local count = 0
+				for _, delta in { 1, -1, GRID + 1, -GRID - 1 } do
+					if board.at[id + delta] then
+						count += 1
+					end
+				end
+				if count > 0 then
+					table.insert(if count > 1 then corners else edges, { c, row })
+				end
+			end
+		end
+	end
+	shuffle(random, corners)
+	shuffle(random, edges)
+	for i, kind in { "Access", "Server", "Storage", "Storage", "Server" } do
+		if i > 3 and (area >= 52 or #corners == 0 or random:NextInteger(1, 3) == 1) then
+			break
+		end
+		local spot = table.remove(if i == 1 then edges else corners) or table.remove(edges)
+		if not spot then
+			return nil
+		end
+		put(board, kind, spot[1], spot[2])
+		area += 1
+	end
+	return if area <= 52 then board else nil
+end
+
+-- Count neighbours, not openings. A pair of doors in one wall is still only one way out.
+local function routes(rooms: { Room }, links: { Link }): boolean
+	local ways: { { number } } = {}
+	local loops, wide = 1, 0
+	for i, room in rooms do
+		ways[i] = {}
+		if room.wide then
+			wide += 1
+		end
+	end
+	for _, link in links do
+		if link.kind ~= "Door" then
+			table.insert(ways[link.a], link.b)
+			table.insert(ways[link.b], link.a)
+			loops += 1
+		else
+			table.insert(ways[link.b], link.a) -- safe rooms go down last
+		end
+	end
+	if loops - wide < 5 then
+		return false
+	end
+	for i, room in rooms do
+		if room.wide and #ways[i] < (if i == 1 then 1 else 2) then
+			return false
+		end
+	end
+
+	-- Lose one room at a time. A narrow shortcut cannot rescue a stranded hunter.
+	local function reached(skip: number): (number, number)
+		local queue, seen = { 1 }, { [1] = true, [skip] = true }
+		local head = 1
+		while head <= #queue do
+			for _, to in ways[queue[head]] do
+				if not seen[to] then
+					seen[to] = true
+					table.insert(queue, to)
+				end
+			end
+			head += 1
+		end
+		local safe = 0
+		for _, room in rooms do
+			if not room.wide then
+				for _, near in ways[room.id] do
+					if near ~= skip and seen[near] then
+						safe += 1
+						break
+					end
+				end
+			end
+		end
+		return #queue, #queue + safe
+	end
+	local connected, total = reached(0)
+	if connected ~= wide or total ~= #rooms then
+		return false
+	end
+	for i, room in rooms do
+		if i > 1 and room.wide and not (#ways[1] == 1 and ways[1][1] == i) then
+			local hunters, people = reached(i)
+			if wide - 1 - hunters > wide / 4 or #rooms - 1 - people > #rooms / 4 then
+				return false
+			end
+		end
+	end
+	return true
+end
+
+local function along(x: number, z: number, axis: "X" | "Z", length: number): Rect
+	return if axis == "X" then { x = x, z = z, w = length, d = 1 } else { x = x, z = z, w = 1, d = length }
+end
+
+-- Try closing shared walls in random order. Only redundant openings may move.
+local function connect(board: Board, random: Random): ({ Link }?, { Shift }?)
+	local all: { Link } = {}
+	local function touch(a: Room?, b: Room?, x: number, z: number, axis: "X" | "Z")
+		if a and b and a ~= b and (a.wide or b.wide) then
+			local wide = a.wide and b.wide
+			table.insert(all, {
+				a = math.min(a.id, b.id), b = math.max(a.id, b.id), kind = if wide then "Wide" else "Door",
+				x = x, z = z, along = axis, width = if wide then Maze.Width.Wide else Maze.Width.Door,
+			})
+		end
+	end
+	for c = 1, GRID do
+		for r = 1, GRID do
+			local a = board.at[key(c, r)]
+			touch(a, board.at[key(c + 1, r)], c * CELL - HALF, r * CELL - 20, "Z")
+			touch(a, board.at[key(c, r + 1)], c * CELL - HALF - 20, r * CELL, "X")
+		end
+	end
+	local links: { Link }, spare: { Link }, seen: { [number]: boolean } = {}, {}, {}
+	for _, link in shuffle(random, all) do
+		local id = link.a * 100 + link.b
+		table.insert(if seen[id] then spare else links, link)
+		seen[id] = true
+	end
+	local rooms = board.rooms
+	if not routes(rooms, links) then
+		return nil, nil
+	end
+	for i = #links, 1, -1 do
+		local link = links[i]
+		if link.a == 1 or link.kind == "Door" or (rooms[link.a].kind == "Corridor" and rooms[link.b].kind == "Corridor") then
+			continue
+		end
+		table.remove(links, i)
+		if routes(rooms, links) then
+			table.insert(spare, link)
+		else
+			table.insert(links, i, link)
+		end
+	end
+
+	local shifts: { Shift } = {}
+	local want = random:NextInteger(5, 9)
+	for _, link in shuffle(random, spare) do
+		if link.z < 80 then
+			continue
+		end
+		local apart = true
+		for _, shift in shifts do
+			apart = apart and (link.x - shift.wall.x) ^ 2 + (link.z - shift.wall.z) ^ 2 >= 72 ^ 2
+		end
+		if apart then
+			table.insert(links, link)
+			table.insert(shifts, { wall = along(link.x, link.z, link.along, link.width), link = #links })
+			if #shifts == want then
+				break
+			end
+		end
+	end
+	return links, shifts
+end
+
+-- Each edge belongs to just one square, including edges facing unused space.
+local function shell(board: Board, links: { Link }): { Rect }
+	local walls: { Rect }, gaps: { [number]: number } = {}, {}
+	local function id(x: number, z: number): number
+		return z * 400 + x
+	end
+	for _, link in links do
+		gaps[id(link.x, link.z)] = link.width
+	end
+	local function edge(a: Room?, b: Room?, x: number, z: number, axis: "X" | "Z")
+		if a == b or (x == 0 and z == 0) then
+			return
+		end
+		local gap = gaps[id(x, z)]
+		if gap then
+			local offset = (CELL + gap) / 4
+			for _, side in { -offset, offset } do
+				table.insert(walls, along(if axis == "X" then x + side else x, if axis == "Z" then z + side else z, axis, (CELL - gap) / 2))
+			end
+		else
+			table.insert(walls, along(x, z, axis, CELL))
+		end
+	end
+	for c = 0, GRID do
+		for r = 0, GRID do
+			local a = board.at[key(c, r)]
+			if r > 0 then
+				edge(a, board.at[key(c + 1, r)], c * CELL - HALF, r * CELL - 20, "Z")
+			end
+			if c > 0 then
+				edge(a, board.at[key(c, r + 1)], c * CELL - HALF - 20, r * CELL, "X")
+			end
+		end
+	end
+	local niche = Maze.Niche
+	for _, side in { -1, 1 } do
+		table.insert(walls, along(side * niche.w / 2, -niche.d / 2, "Z", niche.d + 1))
+	end
+	table.insert(walls, along(0, -niche.d, "X", niche.w + 1))
+	return walls
+end
+
+-- Grow a crooked wall on the 20 stud lattice. Joining only new points leaves a way around every branch.
+local function partitions(random: Random, walls: { Rect }, box: Rect)
+	local points = { { 0, 0 } }
+	local used = { [0] = true }
+	local want = random:NextInteger(6, 8)
+	while #points <= want do
+		local choices = {}
+		for _, point in points do
+			for _, step in { { -20, 0 }, { 20, 0 }, { 0, 20 }, { 0, -20 } } do
+				local x, z = point[1] + step[1], point[2] + step[2]
+				if math.abs(x) <= 20 and math.abs(z) <= 20 and not used[x * 100 + z] then
+					table.insert(choices, { x, z, step[1], step[2] })
+				end
+			end
+		end
+		local pick = choices[random:NextInteger(1, #choices)]
+		local x, z = pick[1], pick[2]
+		table.insert(walls, along(box.x + x - pick[3] / 2, box.z + z - pick[4] / 2, if pick[3] == 0 then "Z" else "X", 20))
+		table.insert(points, { x, z })
+		used[x * 100 + z] = true
+	end
+end
+
+local function furnish(random: Random, rooms: { Room }, links: { Link }, walls: { Rect }): { Thing }
+	local things: { Thing } = {}
+	for _, room in rooms do
+		local kind, box = room.kind, room.box
+		local turned = box.d > box.w or (box.d == box.w and kind ~= "Corridor" and kind ~= "Hall" and random:NextInteger(0, 1) == 1)
+		local function add(name: string, u: number, v: number, w: number, d: number, h: number)
+			table.insert(things, if turned
+				then { kind = name, room = room.id, x = box.x + v, z = box.z + u, w = d, d = w, h = h }
+				else { kind = name, room = room.id, x = box.x + u, z = box.z + v, w = w, d = d, h = h })
+		end
+		local side = if random:NextInteger(0, 1) == 1 then 1 else -1
+		if kind == "Entrance" then
+			add("Desk", side * 39, -15, 9, 5, 3.4)
+			add("Chair", side * 39, -10, 3, 3, 3.5)
+			add("Plant", -side * 54, -16, 3, 3, 5)
+		elseif kind == "Corridor" then
+			-- The jambs line up for the length of the passage. Files fill the blind bays.
+			for _, sign in { -1, 1 } do
+				local open = false
+				for _, link in links do
+					if link.x == box.x and link.z == box.z + sign * 20 then
+						open = true
+						break
+					end
+				end
+				if not open then
+					for _, x in { -9, 9 } do
+						add("CabinetRow", x, sign * 17.5, 18, 4, 7)
+					end
+					for _, x in { -12, 12 } do
+						add("Cabinet", x, sign * 14, 5, 3, 7)
+					end
+				end
+			end
+		elseif kind == "Waiting" then
+			add("Chair", side * 13, -7, 3, 3, 3.5)
+		elseif kind == "Hall" then
+			-- One corner of the old office still stands among the columns.
+			local corner = if random:NextInteger(0, 1) == 1 then 20 else -20
+			table.insert(walls, along(box.x + side * 10, box.z + corner, "X", 20))
+			table.insert(walls, along(box.x + side * 20, box.z + corner / 2, "Z", 20))
+			for _, x in { -20, 0, 20 } do
+				for _, z in { -20, 0, 20 } do
+					if (x == side * 20 and z ~= -corner) or (x == 0 and z == corner) then
+						continue
+					end
+					if x == -side * 20 or random:NextInteger(1, 3) ~= 1 then
+						add("Pillar", x + random:NextInteger(-1, 1), z + random:NextInteger(-1, 1), 4, 4, 12)
+					end
+				end
+			end
+		elseif kind == "Office" then
+			partitions(random, walls, box)
+		elseif kind == "Partition" then
+			table.insert(walls, along(box.x, box.z, if turned then "Z" else "X", random:NextInteger(1, 4) * 8))
+		elseif kind == "Annex" then
+			table.insert(walls, along(box.x, box.z, if turned then "Z" else "X", 8))
+		elseif kind == "Access" then
+			-- The one door opens onto a blank wall. Only the crew fits round the ends.
+			for _, link in links do
+				if link.b == room.id then
+					table.insert(walls, along(box.x, box.z, link.along, 24))
+				end
+			end
+		elseif kind == "Cubicles" then
+			for _, x in { -16, 0, 16 } do
+				add("Cubicle", x, side * 3.5, 10, 1, 5)
+				add("Desk", x, side * 0.5, 9, 5, 3.4)
+				add("Chair", x, -side * 3.5, 3, 3, 3.5)
+				side = -side
+			end
+		elseif kind == "Archive" then
+			for _, x in { -9, 9 } do
+				for _, z in { -2, 2 } do
+					add("CabinetRow", x, z, 18, 4, 7)
+				end
+			end
+		elseif kind == "Meeting" then
+			add("Table", 0, 0, 14, 6, 3.2)
+			for _, x in { -9, 9 } do
+				for _, z in { -2, 2 } do
+					add("Chair", x, z, 3, 3, 3.5)
+				end
+			end
+		elseif kind == "Kitchen" then
+			add("Counter", 0, 0, 14, 4, 4)
+			add("Cooler", side * 16, -17, 2.5, 2.5, 5)
+		elseif kind == "Payroll" then
+			add("Desk", 0, side, 9, 5, 3.4)
+			add("Chair", 0, -side * 3.5, 3, 3, 3.5)
+			add("Plant", side * 17, 17, 3, 3, 5)
+		elseif kind == "Copy" then
+			add("Copier", side * 16, 16, 5, 4, 4)
+			add("Cabinet", side * 16, -17, 5, 3, 7)
+			add("Boxes", -side * 16, 16, 5, 5, 4)
+		elseif kind == "Storage" or kind == "Server" then
+			for _, x in { -15, 15 } do
+				for _, z in { -15, 15 } do
+					if kind == "Server" then
+						add("ServerRack", x, z, 5, 4, 8)
+					else
+						add("Boxes", x, z, 5, 5, 4)
+					end
+				end
+			end
+		end
+	end
+	return things
+end
+
+local function point(x: number, z: number): number
+	return z / STEP * SIDE + (x + HALF) / STEP + 1
+end
+
+local function distance(a: Spot, b: Spot): number
+	return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2)
+end
+
+-- A standing view lasts 60 studs if 30 grid steps in a row are clear. Count both ends of each such run.
+-- Count good viewpoints on the closed floor against ALL possible viewpoints on the open one.
+local function sheltered(plan: Plan, closed: { [number]: number }): boolean
+	local eye, blocked = Maze.blocked(plan, 0, 6), Maze.blocked(plan, Maze.Body.Player)
+	local views = table.create(SIDE * SIDE, 0) :: { number }
+	local span = 60 / STEP
+	for _, stride in { 1, SIDE } do
+		for line = 0, SIDE - 1 do
+			local start = if stride == 1 then line * SIDE + 1 else line + 1
+			local run = 0
+			for id = start, start + (SIDE - 1) * stride, stride do
+				run = if eye[id] then 0 else run + 1
+				if run > span then
+					views[id] += 1
+					views[id - span * stride] += 1
+				end
+			end
+		end
+	end
+	local here, short = 0, 0
+	for id, solid in blocked do
+		if not solid then
+			here += 1
+			if closed[id] and views[id] < 2 then
+				short += 1
+			end
+		end
+	end
+	return short * 2 > here
+end
+
+-- Choose on the closed floor. Opening a wall can only shorten these walks.
+local function populate(plan: Plan, random: Random, foot: { [number]: number }): string?
+	local hunter = Maze.walk(plan, 7) -- allow a stud each side of the hunter
+	for i = 1, #plan.links - #plan.shifts do
+		local link = plan.links[i]
+		if link.kind == "Wide" and not hunter[point(link.x, link.z)] then
+			return "an opening is too tight"
+		end
+	end
+	for id, blocked in Maze.blocked(plan, Maze.Body.Player) do
+		if not blocked and not foot[id] then
+			return "a pocket has no way out"
+		end
+	end
+	local spots: { Spot } = {}
+	local farthest = 0
+	for _, room in plan.rooms do
+		local entered = false
+		for c = room.c, room.c + room.w - 1 do
+			for r = room.r, room.r + room.h - 1 do
+				local left, top = (c - 1) * CELL - HALF, (r - 1) * CELL
+				for x = left + 6, left + 34, STEP do
+					for z = top + 6, top + 34, STEP do
+						if hunter[point(x, z)] then
+							entered = true
+							break
+						end
+					end
+					if entered then
+						break
+					end
+				end
+				local here: { Spot } = {}
+				for _ = 1, 24 do
+					local x, z = left + random:NextInteger(2, 18) * STEP, top + random:NextInteger(2, 18) * STEP
+					local walk = foot[point(x, z)]
+					if not walk then
+						continue
+					end
+					local spot = { x = x, z = z, room = room.id, walk = walk }
+					local clear = true
+					for _, other in here do
+						clear = clear and distance(spot, other) >= 13
+					end
+					if clear then
+						table.insert(here, spot)
+						table.insert(spots, spot)
+						farthest = math.max(farthest, walk)
+						if #here == 3 then
+							break
+						end
+					end
+				end
+				if #here == 0 then
+					return `nothing to find in {room.kind}`
+				end
+			end
+		end
+		if entered ~= room.wide then
+			return `wrong hunter access to {room.kind}`
+		end
+	end
+
+	local dens: { Spot }, homes: { Spot } = {}, {}
+	for _, spot in shuffle(random, spots) do
+		local away = math.sqrt(spot.x ^ 2 + spot.z ^ 2)
+		if plan.rooms[spot.room].wide and away >= 160 then
+			table.insert(homes, spot)
+		end
+		if hunter[point(spot.x, spot.z)] and away >= Maze.Safe then
+			table.insert(dens, spot)
+		end
+	end
+	for _, home in homes do
+		for _, den in dens do
+			if distance(home, den) >= Maze.Safe then
+				plan.chicken, plan.hunter = home, den
+				break
+			end
+		end
+		if plan.chicken then
+			break
+		end
+	end
+	if not plan.chicken then
+		return "no safe start"
+	end
+
+	-- Lunch gets left all over the office. Keep something to find in every cul-de-sac.
+	local fed: { [number]: boolean }, hidden: { [number]: boolean } = {}, {}
+	local want = random:NextInteger(6, 10)
+	for _, spot in shuffle(random, spots) do
+		local room = plan.rooms[spot.room]
+		if spot == plan.chicken or spot == plan.hunter then
+			continue
+		elseif room.wide and not fed[room.id] and (room.kind == "Kitchen" or room.kind == "Meeting" or (room.r > 2 and #plan.food < 7)) then
+			fed[room.id] = true
+			table.insert(plan.food, spot)
+		elseif room.id > 1 and not hidden[room.id] and #plan.hides < want then
+			hidden[room.id] = true
+			table.insert(plan.hides, spot)
+		else
+			table.insert(plan.loot, spot)
+		end
+	end
+	if #plan.hides < 6 or #plan.food < 4 then
+		return "too few hiding places or meals"
+	end
+	plan.farthest = farthest
+	local need = Maze.Slack * 2 * farthest / Maze.Speed
+	plan.seconds = math.ceil(math.max(need, Maze.Seconds[1]) / 10) * 10
+	return if plan.seconds > Maze.Seconds[2] then "too far for the clock" else nil
+end
+
+function Maze.attempt(seed: number, try: number): (Plan?, string?)
+	local random = Random.new(seed * 64 + try)
+	local board = placeRooms(random)
+	if not board then
+		return nil, "the wings did not fit"
+	end
+	local links, shifts = connect(board, random)
+	if not links or not shifts or #shifts < 4 then
+		return nil, "too few ways through"
+	end
+	local walls = shell(board, links)
+	local things = furnish(random, board.rooms, links, walls)
+	local plan: Plan = {
+		seed = seed, tries = try, rooms = board.rooms, links = links, walls = walls, things = things,
+		shifts = shifts, loot = {}, food = {}, hides = {},
+	} :: any
+	for _, shift in shifts do
+		table.insert(walls, shift.wall)
+	end
+	local foot = Maze.walk(plan, Maze.Body.Player)
+	local why = populate(plan, random, foot)
+	if why then
+		return nil, why
+	end
+	for _ = 1, #shifts do
+		table.remove(walls)
+	end
+	if not sheltered(plan, foot) then
+		return nil, "too many long views"
+	end
+	return plan, nil
+end
+
+function Maze.plan(seed: number): Plan
+	for _, start in { seed, Maze.SpareSeed } do
+		for try = 1, Maze.MaxTries do
+			local plan = Maze.attempt(start, try)
+			if plan then
+				return plan
+			end
+		end
+	end
+	error("the spare offices are broken")
+end
+
+return Maze

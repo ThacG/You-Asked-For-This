@@ -75,6 +75,7 @@ local RunConfig = {
 	Rage = 1.35, -- old shop: how much faster threats run when they are angry
 	Twin = 0.85, -- two monsters are a little smaller than one
 	Rubble = 25, -- a piece of ceiling. Always announced by a shadow on the floor.
+	Shelf = 20, -- a shelf that tips over. It leans for half a second first.
 	Stomp = 45, -- a foot through the roof, from a monster that is too big to come in
 	BonusPay = 0.3, -- on top of a contract's pay for bringing the extra loot
 	BonusLoot = { Base = 40, Mate = 20 }, -- how much extra, times the depth's reward

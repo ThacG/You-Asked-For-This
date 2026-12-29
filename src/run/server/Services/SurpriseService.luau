@@ -11,6 +11,7 @@ local Fit = require(ReplicatedStorage.Run.Fit)
 local Ledger = require(script.Parent.Parent.Ledger)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
+local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local Surprises = require(script.Parent.Parent.Surprises)
@@ -101,6 +102,7 @@ local function land(now: Job, clock: number)
 			end
 			one.hurts = 0
 			CreatureService.Noise("Clatter", one.at, 45)
+			SmashService.Crush(one.at, one.radius)
 		end
 		if clock >= one.lands + 3 then
 			one.part:Destroy()

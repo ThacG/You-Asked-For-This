@@ -12,6 +12,7 @@ local Fit = require(ReplicatedStorage.Run.Fit)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
+local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local SurpriseService = require(script.Parent.SurpriseService)
@@ -162,6 +163,7 @@ function ContractService.Unload()
 	end
 	SurpriseService.Unload()
 	CreatureService.Unload()
+	SmashService.Unload()
 	if bird then
 		bird:Destroy()
 	end
@@ -254,6 +256,7 @@ function ContractService.Load(newSheet: any)
 	SurpriseService.Load(map, sheet, if #spots > 0 then spots else map.loot)
 
 	if map.calm then
+		SmashService.Load(map, sheet.seed)
 		bird = CreatureService.Load(map, sheet.seed, sheet.depth, { slick = has("Slippery"), dark = has("Blackout"), echo = has("Echoes"), rage = has("Rage"), double = has("Double") }, sheet.monster, sheet.size)
 		map.folder:SetAttribute("Echoes", has("Echoes"))
 	else
@@ -445,6 +448,7 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	if has("Echoes") and not map.calm then
 		chatter(crew, now)
 	end
+	SmashService.Step(now)
 	SurpriseService.Step(now, ContractService.Target() ~= "Loose", round.leaveAt ~= nil)
 	local result = Contract.watch(round, now, count(crew))
 	return if result == "search" or result == "returning" then nil else result
@@ -466,6 +470,7 @@ end
 function ContractService.Start()
 	CreatureService.Hit = strike
 	SurpriseService.Hit = crush
+	SmashService.Hit = crush
 end
 
 -- What the crew earned on top of the pay, as a share of it. Ask before the map is gone.

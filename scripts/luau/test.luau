@@ -113,6 +113,7 @@ end
 
 local SERVER, RUN = "src/run/server", "src/run/shared"
 local layout, creatures = `{SERVER}/Shop/Layout.luau`, node(`{SERVER}/Creatures`)
+local maze = `{SERVER}/Backrooms/Maze.luau`
 local SUITES: { [string]: () -> string } = {
 	run = function()
 		return load("tests/run.luau")({
@@ -123,6 +124,15 @@ local SUITES: { [string]: () -> string } = {
 	shop = function()
 		return load("tests/shop.luau")(load(layout), 60)
 	end,
+	maze = function()
+		return load("tests/maze.luau")(load(maze))
+	end,
+	["maze-dinosaur"] = function()
+		return load("tests/dinosaur.luau")(load(maze), creatures, nil, nil, "solo, careful")
+	end,
+	["maze-chicken"] = function()
+		return load("tests/chicken.luau")(load(maze), creatures)
+	end,
 	chicken = function()
 		return load("tests/chicken.luau")(load(layout), creatures)
 	end,
@@ -130,7 +140,7 @@ local SUITES: { [string]: () -> string } = {
 
 for _, part in { "solo, careful", "two, careful", "four, careful", "brave", "rage", "solo, double", "two, double", "four, double" } do -- the longest suite, in parts
 	SUITES[`dinosaur-{string.gsub(part, ", ", "-")}`] = function()
-		return load("tests/dinosaur.luau")(load(layout), creatures, nil, nil, part)
+		return load("tests/dinosaur.luau")(load(layout), creatures, nil, nil, part, load(`{SERVER}/Smash.luau`))
 	end
 end
 

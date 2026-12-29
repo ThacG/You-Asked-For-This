@@ -1,7 +1,8 @@
 --!strict
 -- Plays the dinosaur, alone and in whole contracts with bots and the chicken, without parts or players. Run it in Studio.
 -- Pass the server's Shop Layout module and its Creatures folder. only: play the contracts with this word in their name, so parts can run side by side.
-return function(Layout: any, creatures: any, count: number?, trace: { string }?, only: string?): string
+-- Smash: the server's module of that name. With it the bots' shops can be wrecked.
+return function(Layout: any, creatures: any, count: number?, trace: { string }?, only: string?, Smash: any?): string
 	local Grid, Stimuli = require(creatures.Grid) :: any, require(creatures.Stimuli) :: any
 	local Brain, Chicken, Dinosaur = require(creatures.Brain) :: any, require(creatures.Chicken) :: any, require(creatures.Dinosaur) :: any
 	local failed: { string } = {}
@@ -386,10 +387,35 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?,
 	-- 5. Whole contracts. Bots look for the chicken, carry it home and run from the dinosaur the way a careful player would.
 	local BUSY = { Stalk = true, Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Proud = true }
 	-- odd: "Rage" or "Double", the problems that change how it hunts.
+	local wrecked, contracts = 0, 0
 	local function contract(seed: number, crew: number, brave: boolean, odd: string?): any
 		local w = world(seed, crew)
 		local here = shop(seed)
 		local plan = here.plan
+		if Smash then -- its own copy of every floor, because this shop will not survive
+			local function copy(floor: any): any
+				return { blocked = table.clone(floor.blocked), tall = table.clone(floor.tall), low = table.clone(floor.low), step = floor.step, side = floor.side, half = floor.half }
+			end
+			here = table.clone(here)
+			here.big, here.small = copy(here.big), copy(here.small)
+			w.floor = here.big
+			w.rough = Dinosaur.floor(Layout, Smash.without(plan, { Light = true }))
+			w.hard = Dinosaur.floor(Layout, Smash.without(plan, { Light = true, Firm = true, Tall = true }))
+			local state = Smash.new(plan, Layout, seed)
+			Smash.watch(state, here.big, Dinosaur.Body, nil, true)
+			Smash.watch(state, w.rough, Dinosaur.Body, { Light = true }, true)
+			Smash.watch(state, w.hard, Dinosaur.Body, { Light = true, Firm = true, Tall = true }, true)
+			Smash.watch(state, here.small, 2)
+			contracts += 1
+			w.smash = function(mind: any, x: number, z: number): boolean
+				local free, fates = Smash.ram(state, mind, w.floor, x, z, Dinosaur.Body)
+				for _, fate in fates do
+					wrecked += 1
+					Stimuli.add(w.noises, w.now, "Clatter", fate.landX, fate.landZ, 60, mind)
+				end
+				return free
+			end
+		end
 		local coop = table.clone(w)
 		coop.floor = here.small
 		local dino, bird = Dinosaur.new(plan.hunter.x, plan.hunter.z, seed), Chicken.new(plan.chicken.x, plan.chicken.z, seed)
@@ -641,6 +667,9 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?,
 		end
 		table.sort(times)
 		table.insert(lines, string.format("%s: home %d, all down %d, too late %d · per contract: bites %.1f, charges %.1f, downs %.1f, chased %.0f s · median %.0f s", case[1], tally.home, tally.down, tally.late, bites / total, charges / total, downs / total, chased / total, times[math.ceil(#times / 2)]))
+	end
+	if Smash then
+		table.insert(lines, string.format("%.1f things broken per contract", wrecked / contracts))
 	end
 	check(`two hunters never chase one person, {together} times`, together == 0)
 	check("thinking stays cheap", typeof(game) ~= "Instance" or slowest < 0.06) -- only Studio is a fair clock, elsewhere the suites share the processor
