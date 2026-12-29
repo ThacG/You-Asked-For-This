@@ -340,11 +340,11 @@ end
 -- One red pulse when something hurts. It fades within half a second and never repeats on its own.
 local hurt: Frame
 local function buildHurt()
-	hurt = make("Frame", { Name = "Hurt", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Kit.RED, BackgroundTransparency = 1, ZIndex = 0 }, gui)
+	hurt = make("Frame", { Name = "Hurt", Position = UDim2.fromOffset(0, -120), Size = UDim2.new(1, 0, 1, 240), BackgroundColor3 = Kit.RED, BackgroundTransparency = 1, ZIndex = 0 }, gui)
 end
 
 local function notify(reason: string, value: any)
-	if reason == "Bite" or reason == "Charge" or reason == "Rubble" or reason == "Shelf" or reason == "Stomp" or reason == "Club" then
+	if reason == "Bite" or reason == "Charge" or reason == "Rubble" or reason == "Shelf" or reason == "Stomp" or reason == "Club" or reason == "Bitten" or reason == "Beam" or reason == "Burn" then
 		hurt.BackgroundTransparency = 0.55
 		TweenService:Create(hurt, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play()
 	end

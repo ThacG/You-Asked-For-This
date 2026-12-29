@@ -1,0 +1,183 @@
+--!strict
+-- Things that come down on the crew: rubble, parcels, feet, a tail, a beam. Each one is a zone that clients draw from the moment it is
+-- announced, and that hurts when its time comes. Shapes and fairness are decided in Creatures/Giant and Surprises, in map space.
+local Players = game:GetService("Players")
+
+local Body = require(script.Parent.Parent.Body)
+local CapsuleService = require(script.Parent.CapsuleService)
+local CreatureService = require(script.Parent.CreatureService)
+local Giant = require(script.Parent.Parent.Creatures.Giant)
+local SmashService = require(script.Parent.SmashService)
+
+local StrikeService = {}
+
+StrikeService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractService: who, how much health, and the notice
+
+type Live = { strike: any, part: BasePart, landed: boolean, before: number, burnAt: number, over: number, opened: boolean }
+local live: { Live } = {}
+local map: any
+
+local function toMap(position: Vector3): (number, number)
+	local at = CapsuleService.Threshold:PointToObjectSpace(position)
+	return -at.X, at.Z
+end
+
+local function world(x: number, z: number, y: number?): Vector3
+	return map.place(Vector3.new(x, y or 0, z)).Position
+end
+
+function StrikeService.Unload()
+	table.clear(live)
+	map = nil
+end
+
+function StrikeService.Load(new: any)
+	StrikeService.Unload()
+	map = new
+end
+
+-- giant: which of them does it, for the clients that draw it.
+function StrikeService.Add(strike: any, giant: number?): BasePart?
+	if not map or (strike.kind ~= "Peek" and not Giant.safe(strike.x, strike.z, if strike.kind == "Sweep" then 0 else strike.radius)) then
+		return nil
+	end
+	local part = Instance.new("Part")
+	part.Name, part.Size, part.Transparency = "Zone", Vector3.new(math.max(1, strike.radius * 2), 0.1, math.max(1, strike.radius * 2)), 1
+	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
+	part.CFrame = CFrame.new(world(strike.x, strike.z))
+	part:SetAttribute("Radius", strike.radius)
+	part:SetAttribute("Lands", strike.lands)
+	part:SetAttribute("Lasts", strike.lasts)
+	part:SetAttribute("Giant", giant)
+	part:SetAttribute("Foot", strike.foot)
+	if strike.kind == "Beam" then
+		part:SetAttribute("To", world(strike.toX, strike.toZ))
+	elseif strike.kind == "Sweep" then -- angles in the world, clockwise seen from above when way is 1
+		local mid = CapsuleService.Threshold:VectorToWorldSpace(Vector3.new(-math.sin(strike.mid), 0, math.cos(strike.mid)))
+		part:SetAttribute("Mid", mid)
+		part:SetAttribute("Half", strike.half)
+		part:SetAttribute("Inner", strike.inner)
+		part:SetAttribute("Outer", Giant.Tail.outer)
+		part:SetAttribute("Way", -strike.way) -- the map runs mirrored
+	end
+	part:SetAttribute("Kind", strike.kind) -- last, because clients wait for this one
+	part.Parent = map.folder
+	table.insert(live, { strike = strike, part = part, landed = false, before = strike.lands, burnAt = 0, over = strike.lands + (strike.lasts or 0), opened = false })
+	return part
+end
+
+-- The same for somebody who only knows a place in the world.
+function StrikeService.Drop(kind: string, at: Vector3, radius: number, wait: number, hurts: number, why: string)
+	local x, z = toMap(at)
+	StrikeService.Add({ kind = kind, x = x, z = z, radius = radius, lands = workspace:GetServerTimeNow() + wait, hurts = hurts, why = why })
+end
+
+local function hurt(one: Live, clock: number)
+	for _, player in Players:GetPlayers() do
+		local root = Body.root(player)
+		if root and not CapsuleService.Contains(root.Position) and StrikeService.Hit then
+			local x, z = toMap(root.Position)
+			local humanoid = Body.humanoid(player)
+			local high = root.Position.Y - CapsuleService.Threshold.Y - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)
+			if Giant.hits(one.strike, x, z, high, one.before, clock) then
+				StrikeService.Hit(player, one.strike.hurts, one.strike.why)
+			end
+		end
+	end
+end
+
+-- What it does to the building.
+local land: { [string]: (any, Live) -> () } = {}
+function land.Rubble(strike)
+	SmashService.Crush(strike.x, strike.z, strike.radius)
+end
+land.Parcel = land.Rubble
+function land.Step(strike)
+	SmashService.Roof(strike.x, strike.z, 20)
+	SmashService.Breach(strike.x, strike.z, strike.radius * 2)
+	SmashService.Clear(strike.x, strike.z, strike.radius)
+	SmashService.Crush(strike.x, strike.z, strike.radius, true)
+	if strike.bodyX then -- its body is up there, too
+		SmashService.Roof(strike.bodyX, strike.bodyZ, 20)
+	end
+end
+function land.Bite(strike)
+	SmashService.Breach(strike.x, strike.z, strike.radius * 1.6)
+	SmashService.Clear(strike.x, strike.z, strike.radius * 0.8)
+	SmashService.Crush(strike.x, strike.z, strike.radius, true)
+end
+
+local LOUD = { Step = 45, Bite = 60, Rubble = 45, Parcel = 45 } :: { [string]: number }
+
+local function step(one: Live, clock: number)
+	local strike = one.strike
+	if strike.kind == "Peek" then
+		if clock >= strike.lands - 0.5 and not one.opened then
+			one.opened = true
+			SmashService.Roof(strike.x, strike.z, 30)
+		end
+		return
+	elseif clock < strike.lands then
+		return
+	elseif strike.kind == "Sweep" then
+		local half, last = strike.half, one.landed
+		one.landed = true
+		if clock > one.over + 0.1 and last then
+			return
+		end
+		hurt(one, clock)
+		for t = one.before, math.min(clock, one.over), 0.05 do
+			local turn = strike.mid + strike.way * half * (2 * math.clamp((t - strike.lands) / strike.lasts, 0, 1) - 1)
+			for _, off in { 18, 28, 38 } do
+				local x, z = strike.x + math.sin(turn) * off, strike.z + math.cos(turn) * off
+				if Giant.safe(x, z, 8) then
+					SmashService.Breach(x, z, 9)
+					SmashService.Clear(x, z, 5)
+					SmashService.Crush(x, z, 6, true)
+				end
+			end
+		end
+	elseif strike.kind == "Beam" then
+		if clock > one.over + 0.1 and one.landed then
+			return
+		end
+		one.landed = true
+		hurt(one, clock)
+		local t = math.clamp((clock - strike.lands) / strike.lasts, 0, 1)
+		local x, z = strike.x + (strike.toX - strike.x) * t, strike.z + (strike.toZ - strike.z) * t
+		SmashService.Roof(x, z, 10)
+		SmashService.Breach(x, z, 7)
+		SmashService.Clear(x, z, 4)
+		SmashService.Crush(x, z, 5, true)
+		if clock >= one.burnAt then -- it leaves hot crystals
+			one.burnAt = clock + 0.3
+			StrikeService.Add({ kind = "Burn", x = x, z = z, radius = 3, lands = clock + 0.5, lasts = Giant.Beam.burn, hurts = Giant.Hurts.Burn, why = "Burn" })
+		end
+	elseif strike.kind == "Burn" then
+		if clock <= one.over and clock >= one.burnAt then
+			one.burnAt = clock + 0.25
+			hurt(one, clock)
+		end
+	elseif not one.landed then
+		one.landed = true
+		if strike.hurts > 0 then
+			hurt(one, clock)
+		end
+		CreatureService.Noise("Clatter", world(strike.x, strike.z, 1), LOUD[strike.kind] or 45)
+		land[strike.kind](strike, one)
+	end
+	one.before = clock
+end
+
+function StrikeService.Step(clock: number)
+	for i = #live, 1, -1 do
+		local one = live[i]
+		step(one, clock)
+		if clock >= one.over + 3 then
+			one.part:Destroy()
+			table.remove(live, i)
+		end
+	end
+end
+
+return StrikeService

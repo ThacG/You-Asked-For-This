@@ -1,6 +1,6 @@
 --!strict
 -- What head office's surprises look and sound like on this screen: shadows on the floor and what falls into them, a shaking building,
--- a beeping parcel. The server only says what lands where and when, so everybody sees the same thing at the same moment.
+-- a beeping parcel, and everything the monster outside does to the floor. KaijuController draws the animal. The server only says what lands where and when, so everybody sees the same thing at the same moment.
 local Debris = game:GetService("Debris")
 local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -8,7 +8,6 @@ local RunService = game:GetService("RunService")
 
 local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
-local CreatureArt = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("CreatureArt"))
 local LootArt = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("LootArt"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -16,13 +15,13 @@ local State = require(Client:WaitForChild("State"))
 
 local SurpriseController = {}
 
-type Fall = { zone: BasePart, kind: string, at: Vector3, radius: number, from: number, lands: number, disc: BasePart, ring: UIStroke, glow: PointLight?, thing: { { part: BasePart, at: CFrame } }, down: boolean }
+type Fall = { zone: BasePart, kind: string, at: Vector3, radius: number, from: number, lands: number, over: number, marks: { BasePart }, ring: UIStroke?, glow: PointLight?, thing: { { part: BasePart, at: CFrame } }, down: boolean, sound: any? }
 local falls: { [Instance]: Fall } = {}
 local RED = Color3.fromHex("E03A30")
-local HIGH = { Rubble = 21, Parcel = 60, Foot = 46, Club = 46 } :: { [string]: number }
-local FALL = { Rubble = 0.45, Parcel = 1.6, Foot = 0.5, Club = 0.32 } :: { [string]: number } -- the last part of the wait, in which it can be seen coming down
+local HIGH = { Rubble = 21, Parcel = 60 } :: { [string]: number }
+local FALL = { Rubble = 0.45, Parcel = 1.6 } :: { [string]: number } -- the last part of the wait, in which it can be seen coming down
+local HEAVY = { Step = true, Bite = true } :: { [string]: boolean }
 
-local BIG = 4.5 -- the whole kaiju, see Fit
 local BLUE = Color3.fromHex("38B0FF")
 
 local function plain(name: string, size: Vector3, color: Color3): BasePart
@@ -33,22 +32,22 @@ local function plain(name: string, size: Vector3, color: Color3): BasePart
 end
 
 -- A disc that fills up and a ring that shows how far it reaches.
-local function circle(at: Vector3, radius: number): (BasePart, UIStroke)
-	local part = plain("Shadow", Vector3.new(radius * 2, 0.05, radius * 2), RED)
+local function circle(at: Vector3, radius: number, color: Color3): (BasePart, UIStroke)
+	local part = plain("Shadow", Vector3.new(radius * 2, 0.05, radius * 2), color)
 	part.Transparency, part.CastShadow, part.CFrame = 1, false, CFrame.new(at + Vector3.yAxis * 0.12)
 	local gui, ring, corner, line, fill = Instance.new("SurfaceGui"), Instance.new("Frame"), Instance.new("UICorner"), Instance.new("UIStroke"), Instance.new("Frame")
 	gui.Face, gui.SizingMode, gui.CanvasSize, gui.LightInfluence = Enum.NormalId.Top, Enum.SurfaceGuiSizingMode.FixedSize, Vector2.new(256, 256), 0
 	ring.Size, ring.Position, ring.BackgroundColor3, ring.BackgroundTransparency = UDim2.fromScale(0.94, 0.94), UDim2.fromScale(0.03, 0.03), Color3.new(), 0.45
-	corner.CornerRadius, line.Color, line.Thickness = UDim.new(1, 0), RED, 9
+	corner.CornerRadius, line.Color, line.Thickness = UDim.new(1, 0), color, 9
 	fill.Name, fill.AnchorPoint, fill.Position, fill.Size = "Fill", Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.1, 0.1)
-	fill.BackgroundColor3, fill.BackgroundTransparency, fill.BorderSizePixel = RED, 0.5, 0
+	fill.BackgroundColor3, fill.BackgroundTransparency, fill.BorderSizePixel = color, 0.5, 0
 	corner:Clone().Parent = fill
 	corner.Parent, line.Parent, fill.Parent, ring.Parent, gui.Parent = ring, ring, ring, gui, part
 	return part, line
 end
 
 -- What comes down, built around the spot where it ends up.
-local function build(kind: string, radius: number, spot: Vector3): { { part: BasePart, at: CFrame } }
+local function build(kind: string, radius: number): { { part: BasePart, at: CFrame } }
 	local list = {}
 	if kind == "Parcel" then
 		table.insert(list, { part = LootArt.make("Parcel"), at = CFrame.new(0, LootArt.height("Parcel") / 2, 0) })
@@ -58,23 +57,61 @@ local function build(kind: string, radius: number, spot: Vector3): { { part: Bas
 		local rock = if ready then ready:Clone() else plain("Rubble", Vector3.new(4, 2.4, 3), Color3.fromHex("7C8286"))
 		rock.Size *= radius / 4
 		table.insert(list, { part = rock, at = CFrame.new(0, rock.Size.Y * 0.4, 0) * CFrame.Angles(0, math.random() * 6, 0.2) })
-	else -- a leg, or the end of the tail hanging down, of something that is 54 studs tall
-		local club = kind == "Club"
-		local eye = workspace.CurrentCamera.CFrame.Position - spot -- the toes, or the crystals, point more or less at whoever is looking
-		local turn = CFrame.Angles(0, math.atan2(eye.X, eye.Z) + math.random() * 1.2 - 0.6 + (if club then math.pi else 0), 0)
-		local middle = if club then CFrame.Angles(-math.pi / 2, 0, 0) * CFrame.new(0, -2.2, 12.3) else CFrame.new(-2.4, 0, -0.1)
-		for _, joint in if club then { "TailTip" } else { "ShinL", "LegL" } do
-			for _, item in CreatureArt.pieces("Kaiju", joint) do
-				local at = middle * item.at
-				item.part.Size *= BIG
-				if #list == 0 then -- its own glow, so it is not a black shape in the dark
-					local light = Instance.new("PointLight")
-					light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = BLUE, 30, 1.6, false, item.part
-				end
-				table.insert(list, { part = item.part, at = turn * CFrame.new(at.Position * BIG) * at.Rotation })
-			end
-		end
 	end
+	return list
+end
+
+-- A flat piece of the floor that is about to be hit, brighter towards its edges.
+local function strip(frame: CFrame, wide: number, long: number, glow: boolean?): BasePart
+	local part = plain("Shadow", Vector3.new(wide, 0.05, long), RED)
+	part.CastShadow, part.CFrame, part.Transparency = false, frame, if glow then 0.1 else 0.75
+	part.Material = if glow then Enum.Material.Neon else Enum.Material.SmoothPlastic
+	part.Parent = workspace
+	return part
+end
+
+local WEDGES = 14
+-- The part of the floor that the tail passes over: a piece of a ring around its feet.
+local function sweep(zone: BasePart): { BasePart }
+	local mid, half, inner, outer, way = zone:GetAttribute("Mid") :: Vector3, zone:GetAttribute("Half") :: number, zone:GetAttribute("Inner") :: number, zone:GetAttribute("Outer") :: number, zone:GetAttribute("Way") :: number
+	local list, middle = {}, CFrame.lookAlong(zone.Position + Vector3.yAxis * 0.12, mid)
+	local slice = half * 2 / WEDGES
+	for i = 1, WEDGES do -- in the order in which it is hit
+		local turn = middle * CFrame.Angles(0, way * (-half + (i - 0.5) * slice), 0)
+		for ring = 0, 2 do
+			local deep = (outer - inner) / 3
+			local at = inner + (ring + 0.5) * deep
+			table.insert(list, strip(turn * CFrame.new(0, 0, -at), 2 * math.tan(slice / 2) * at, deep))
+		end
+		table.insert(list, strip(turn * CFrame.new(0, 0.01, -outer), 2 * math.tan(slice / 2) * outer, 0.5, true))
+	end
+	return list
+end
+
+local function lane(zone: BasePart, radius: number): { BasePart }
+	local to = zone:GetAttribute("To") :: Vector3
+	local way = to - zone.Position
+	local frame = CFrame.lookAlong(zone.Position + way / 2 + Vector3.yAxis * 0.12, way.Unit)
+	return {
+		strip(frame, radius * 2, way.Magnitude + radius * 2), strip(frame * CFrame.new(radius, 0.01, 0), 0.4, way.Magnitude + radius * 2, true),
+		strip(frame * CFrame.new(-radius, 0.01, 0), 0.4, way.Magnitude + radius * 2, true),
+	}
+end
+
+-- Crystals that the beam leaves behind. They are hot for as long as they glow.
+local function embers(at: Vector3, radius: number): { BasePart }
+	local list = {}
+	for i = 1, 5 do
+		local high = 1.2 + math.random() * 2.2
+		local shard = Instance.new("WedgePart")
+		shard.Name, shard.Size, shard.Color, shard.Material = "Ember", Vector3.new(0.5, high, 0.9), BLUE:Lerp(Color3.new(1, 1, 1), math.random() * 0.4), Enum.Material.Neon
+		shard.Anchored, shard.CanCollide, shard.CanTouch, shard.CanQuery, shard.CastShadow = true, false, false, false, false
+		shard.CFrame = CFrame.new(at) * CFrame.Angles(0, i * 1.26 + math.random(), 0) * CFrame.new(0, high / 2 - 0.2, radius * math.random() * 0.7) * CFrame.Angles(math.random() * 0.5, math.random() * 6, 0)
+		shard.Parent = workspace
+		table.insert(list, shard)
+	end
+	local light = Instance.new("PointLight")
+	light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = BLUE, 16, 1.6, false, list[1]
 	return list
 end
 
@@ -86,42 +123,80 @@ local function add(zone: Instance)
 	if not kind or not radius or not lands then
 		return
 	end
-	local disc, ring = circle(zone.Position, radius)
-	disc.Parent = workspace
-	local glow: PointLight?
-	if kind == "Foot" or kind == "Club" then -- its crystals light up first, and that comes through every crack
-		local light = Instance.new("PointLight")
-		light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = BLUE, radius * 4, 0, false, disc
-		glow = light
-		Sfx.at(zone.Position + Vector3.yAxis * 30, "KaijuStep", 0.45, 260, 0.8)
+	local marks: { BasePart }, ring: UIStroke?, glow: PointLight? = {}, nil, nil
+	if kind == "Sweep" then
+		marks = sweep(zone)
+	elseif kind == "Beam" then
+		marks = lane(zone, radius)
+	elseif kind ~= "Burn" then
+		local disc
+		disc, ring = circle(zone.Position, radius, if kind == "Peek" then BLUE else RED)
+		disc.Parent = workspace
+		marks = { disc }
+		if HEAVY[kind] or kind == "Peek" then -- its crystals shine through every crack before it comes
+			local light = Instance.new("PointLight")
+			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = BLUE, radius * 4, 0, false, disc
+			glow = light
+		end
 	end
-	falls[zone] = { zone = zone, kind = kind, at = zone.Position, radius = radius, from = workspace:GetServerTimeNow(), lands = lands, disc = disc, ring = ring, glow = glow, thing = build(kind, radius, zone.Position), down = false }
+	falls[zone] = {
+		zone = zone, kind = kind, at = zone.Position, radius = radius, from = workspace:GetServerTimeNow(), lands = lands, over = lands + (zone:GetAttribute("Lasts") or 0) :: number,
+		marks = marks, ring = ring, glow = glow, thing = if HIGH[kind] then build(kind, radius) else {}, down = false,
+	}
 end
 
 local function remove(zone: Instance)
 	local fall = falls[zone]
 	if fall then
 		falls[zone] = nil
-		fall.disc:Destroy()
+		for _, mark in fall.marks do
+			mark:Destroy()
+		end
 		for _, piece in fall.thing do
 			piece.part:Destroy()
 		end
 	end
 end
 
+local function near(at: Vector3): number
+	return (workspace.CurrentCamera.CFrame.Position - at).Magnitude
+end
+
 local function crash(fall: Fall)
 	fall.down = true
-	fall.disc:Destroy()
-	local foot = fall.kind == "Foot" or fall.kind == "Club"
+	if fall.kind == "Sweep" then
+		Sfx.at(fall.at, "KaijuTail", 1, 260)
+		MoodController.Thump(math.clamp(1.1 - near(fall.at) / 120, 0, 1))
+		return
+	elseif fall.kind == "Beam" then
+		return
+	elseif fall.kind == "Burn" then
+		fall.marks = embers(fall.at, fall.radius)
+		return
+	elseif fall.kind == "Peek" then
+		for _, mark in fall.marks do
+			mark:Destroy()
+		end
+		return
+	end
+	for _, mark in fall.marks do
+		mark:Destroy()
+	end
+	local heavy = HEAVY[fall.kind] == true
 	Fx.Step(fall.at, 1, true)
 	if fall.kind ~= "Parcel" then
 		Fx.Chips(fall.at + Vector3.yAxis, Vector3.yAxis)
 	end
-	Sfx.at(fall.at, "SurpriseCrash", if foot then 1 else 0.8, if foot then 260 else 120, if foot then 0.6 else 0.9 + math.random() * 0.25)
-	if foot then
-		Sfx.at(fall.at, "KaijuStep", 1, 420)
+	if heavy then -- dust all around
+		for i = 1, 6 do
+			Fx.Step(fall.at + CFrame.Angles(0, i * 1.05, 0).LookVector * fall.radius, 1.3)
+		end
 	end
-	MoodController.Thump(math.clamp(1.2 - (workspace.CurrentCamera.CFrame.Position - fall.at).Magnitude / (if foot then 150 else 60), 0, 1))
+	Sfx.at(fall.at, "SurpriseCrash", if heavy then 1 else 0.7, if heavy then 260 else 110, if heavy then 0.6 else 0.9 + math.random() * 0.25)
+	if heavy then
+		Sfx.at(fall.at, if fall.kind == "Bite" then "KaijuBite" else "KaijuStep", 1, 420)
+	end
+	MoodController.Thump(math.clamp(1.2 - near(fall.at) / (if heavy then 170 else 45), 0, 1))
 	if fall.kind == "Parcel" then -- from here on it is loot like any other
 		for _, piece in fall.thing do
 			piece.part:Destroy()
@@ -132,8 +207,22 @@ end
 local function draw(now: number)
 	for zone, fall in falls do
 		local left = fall.lands - now
-		if not fall.down then
-			local done = math.clamp(1 - left / math.max(0.1, fall.lands - fall.from), 0, 1)
+		local done = math.clamp(1 - left / math.max(0.1, fall.lands - fall.from), 0, 1)
+		if fall.kind == "Sweep" or fall.kind == "Beam" then -- fades in, then goes out where it has passed
+			local passed = math.clamp(-left / math.max(0.1, fall.over - fall.lands), 0, 1)
+			local blink = if left > 0 then 0.8 - 0.35 * done - (if left < 0.4 then 0.2 else 0) else 0.45
+			for i, mark in fall.marks do
+				local glows = mark.Material == Enum.Material.Neon
+				local gone = if fall.kind == "Sweep" then math.ceil(i / 4) / WEDGES < passed else passed >= 1
+				mark.Transparency = if gone then 1 elseif glows then 1 - done else blink
+			end
+		elseif fall.kind == "Burn" then
+			if fall.down and now > fall.over - 0.6 then
+				for _, mark in fall.marks do
+					mark.Transparency = math.clamp((now - fall.over + 0.6) / 0.6, 0, 1)
+				end
+			end
+		elseif not fall.down and fall.ring then
 			local fill = (fall.ring.Parent :: Instance):FindFirstChild("Fill") :: Frame
 			fill.Size = UDim2.fromScale(done, done)
 			if fall.glow then
@@ -143,17 +232,18 @@ local function draw(now: number)
 		if left <= 0 and not fall.down then
 			crash(fall)
 		end
-		-- A foot stays a moment and leaves again. Rubble sinks into the floor. Reduced motion keeps all of it, because it is a warning.
-		local high = HIGH[fall.kind] * math.clamp(left / FALL[fall.kind], 0, 1) ^ 0.8
-		if left < -1 then
-			local gone = math.clamp((-left - 1) / 1.4, 0, 1)
-			high = if fall.kind == "Foot" or fall.kind == "Club" then HIGH.Foot * gone ^ 2 else -4 * gone
-		end
-		for _, piece in fall.thing do
-			if left < FALL[fall.kind] and not (fall.down and fall.kind == "Parcel") then
-				piece.part.CFrame = CFrame.new(fall.at + Vector3.yAxis * high) * piece.at
-				if not piece.part.Parent then
-					piece.part.Parent = workspace
+		-- Rubble sinks into the floor. Reduced motion keeps all of it, because it is a warning.
+		if #fall.thing > 0 then
+			local high = HIGH[fall.kind] * math.clamp(left / FALL[fall.kind], 0, 1) ^ 0.8
+			if left < -1 then
+				high = -4 * math.clamp((-left - 1) / 1.4, 0, 1)
+			end
+			for _, piece in fall.thing do
+				if left < FALL[fall.kind] and not (fall.down and fall.kind == "Parcel") then
+					piece.part.CFrame = CFrame.new(fall.at + Vector3.yAxis * high) * piece.at
+					if not piece.part.Parent then
+						piece.part.Parent = workspace
+					end
 				end
 			end
 		end

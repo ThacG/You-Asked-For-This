@@ -77,8 +77,6 @@ local RunConfig = {
 	Twin = 0.85, -- two monsters are a little smaller than one
 	Rubble = 25, -- a piece of ceiling. Always announced by a shadow on the floor.
 	Shelf = 20, -- a shelf that tips over. It leans for half a second first.
-	Stomp = 45, -- a foot through the roof, from a monster that is too big to come in
-	Club = 35, -- the ball at the end of its tail
 	BonusPay = 0.3, -- on top of a contract's pay for bringing the extra loot
 	BonusLoot = { Base = 40, Mate = 20 }, -- how much extra, times the depth's reward
 	Slip = { Grip = 1.5, Glide = 1.1 }, -- slippery floors: how quickly you get going, and how quickly you stop. Lower is worse.

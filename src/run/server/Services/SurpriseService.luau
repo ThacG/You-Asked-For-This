@@ -11,21 +11,17 @@ local Fit = require(ReplicatedStorage.Run.Fit)
 local Ledger = require(script.Parent.Parent.Ledger)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
-local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local StrikeService = require(script.Parent.StrikeService)
 local Surprises = require(script.Parent.Parent.Surprises)
 
 local SurpriseService = {}
 
-type Zone = { part: BasePart, at: Vector3, radius: number, lands: number, hurts: number, why: string }
-type Job = { map: any, sheet: any, spots: { Vector3 }, plan: { Surprises.Planned }, random: Random, base: number, need: number?, enough: boolean, zones: { Zone }, state: Surprises.State?, waves: { number }, item: any?, beepAt: number, beeps: number, fixture: Instance?, stompAt: number }
+type Job = { map: any, sheet: any, spots: { Vector3 }, plan: { Surprises.Planned }, random: Random, base: number, need: number?, enough: boolean, state: Surprises.State?, waves: { number }, item: any?, beepAt: number, beeps: number, fixture: Instance? }
 local job: Job?
 
-SurpriseService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractService: who, how much health, and the notice
-
-local SHADOW = { Rubble = 1.7, Parcel = 4, Foot = 2.1, Club = 1.8 } -- how long the floor warns before something lands
-local ROOM = 14 -- nothing falls this close to the capsule
+local SHADOW = { Rubble = 1.7, Parcel = 4 } -- how long the floor warns before something lands
 local GENERATOR = 0.62 -- the big one from the shop, in a size that stands anywhere
 
 local function tell(reason: string, detail: any?)
@@ -71,44 +67,6 @@ local function spot(now: Job, near: number, far: number): Vector3
 		end
 	end
 	return floorOf(best or (CapsuleService.Threshold * CFrame.new(0, 0, 40)).Position)
-end
-
--- Something is about to land here. The part only carries the facts, clients draw the shadow and whatever falls.
-local function zone(now: Job, kind: string, at: Vector3, radius: number, hurts: number, why: string)
-	if flat(at, CapsuleService.Threshold.Position) < ROOM + radius or CapsuleService.Contains(at + Vector3.yAxis * 2) then
-		return
-	end
-	local part = Instance.new("Part")
-	part.Name, part.Size, part.Transparency = "Zone", Vector3.new(radius * 2, 0.1, radius * 2), 1
-	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
-	part.CFrame = CFrame.new(at)
-	local lands = workspace:GetServerTimeNow() + (SHADOW :: any)[kind]
-	part:SetAttribute("Kind", kind)
-	part:SetAttribute("Radius", radius)
-	part:SetAttribute("Lands", lands)
-	part.Parent = now.map.folder
-	table.insert(now.zones, { part = part, at = at, radius = radius, lands = lands, hurts = hurts, why = why })
-end
-
-local function land(now: Job, clock: number)
-	for i = #now.zones, 1, -1 do
-		local one = now.zones[i]
-		if clock >= one.lands and one.hurts > 0 then
-			for _, player in Players:GetPlayers() do
-				local root = Body.root(player)
-				if root and flat(root.Position, one.at) <= one.radius and math.abs(root.Position.Y - one.at.Y) < 14 and SurpriseService.Hit then
-					SurpriseService.Hit(player, one.hurts, one.why)
-				end
-			end
-			one.hurts = 0
-			CreatureService.Noise("Clatter", one.at, 45)
-			SmashService.Crush(one.at, one.radius)
-		end
-		if clock >= one.lands + 3 then
-			one.part:Destroy()
-			table.remove(now.zones, i)
-		end
-	end
 end
 
 local function sign(part: BasePart, words: string)
@@ -307,10 +265,9 @@ function SurpriseService.Load(map: any, sheet: any, spots: { Vector3 })
 			end
 		end
 	end
-	local giant = sheet.monster ~= nil and sheet.monster.form == "Outside"
 	job = {
 		map = map, sheet = sheet, spots = spots, plan = plan, random = Random.new(sheet.seed + 41), base = Ledger.risk(StorageService.Ledger()), need = nil, enough = false,
-		zones = {}, state = nil, waves = {}, item = nil, beepAt = 0, beeps = 0, fixture = nil, stompAt = if giant then 0 else math.huge,
+		state = nil, waves = {}, item = nil, beepAt = 0, beeps = 0, fixture = nil,
 	}
 end
 
@@ -318,7 +275,6 @@ function SurpriseService.Open(clock: number, seconds: number)
 	local now = job
 	if now then
 		now.state = Surprises.new(now.plan, clock, seconds)
-		now.stompAt += clock + 18 -- a moment to look around first
 	end
 end
 
@@ -350,7 +306,7 @@ function SurpriseService.Step(clock: number, caught: boolean, leaving: boolean)
 		if id == "Parcel" then
 			local at = spot(now, 45, 110)
 			now.item = { at = at }
-			zone(now, "Parcel", at, 5, RunConfig.Rubble, "Rubble")
+			StrikeService.Drop("Parcel", at, 5, SHADOW.Parcel, RunConfig.Rubble, "Rubble")
 		end
 		publish(now)
 	elseif event == "start" then
@@ -364,27 +320,10 @@ function SurpriseService.Step(clock: number, caught: boolean, leaving: boolean)
 		table.remove(now.waves, 1)
 		for _, root in outside() do
 			local side = now.random:NextNumber(0, 6.28)
-			zone(now, "Rubble", floorOf(root.Position), 5, RunConfig.Rubble, "Rubble")
-			zone(now, "Rubble", floorOf(root.Position + Vector3.new(math.cos(side), 0, math.sin(side)) * now.random:NextNumber(11, 18)), 5, RunConfig.Rubble, "Rubble")
+			StrikeService.Drop("Rubble", root.Position, 5, SHADOW.Rubble, RunConfig.Rubble, "Rubble")
+			StrikeService.Drop("Rubble", root.Position + Vector3.new(math.cos(side), 0, math.sin(side)) * now.random:NextNumber(11, 18), 5, SHADOW.Rubble, RunConfig.Rubble, "Rubble")
 		end
 	end
-	if clock >= now.stompAt then
-		-- Rage stomps more often, and two of them have two feet: one on somebody, one beside.
-		now.stompAt = clock + now.random:NextNumber(12, 20) / ((1 + 0.15 * (now.sheet.depth - 1)) * (if table.find(now.sheet.twists, "Rage") then RunConfig.Rage else 1))
-		local list = outside()
-		if #list > 0 then
-			local at, side = list[now.random:NextInteger(1, #list)].Position, now.random:NextNumber(0, 6.28)
-			if now.random:NextNumber() < 0.3 then -- now and then it is only the tail
-				zone(now, "Club", floorOf(at), 7, RunConfig.Club, "Club")
-			else
-				zone(now, "Foot", floorOf(at), 9, RunConfig.Stomp, "Stomp")
-			end
-			if table.find(now.sheet.twists, "Double") then
-				zone(now, "Foot", floorOf(at + Vector3.new(math.cos(side), 0, math.sin(side)) * 26), 9, RunConfig.Stomp, "Stomp")
-			end
-		end
-	end
-	land(now, clock)
 	beep(now, clock)
 	if now.need then
 		local have = Ledger.risk(StorageService.Ledger()) - now.base

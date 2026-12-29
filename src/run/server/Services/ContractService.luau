@@ -9,6 +9,7 @@ local CapsuleService = require(script.Parent.CapsuleService)
 local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local CreatureService = require(script.Parent.CreatureService)
 local Fit = require(ReplicatedStorage.Run.Fit)
+local GiantService = require(script.Parent.GiantService)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
@@ -16,6 +17,7 @@ local ShiftService = require(script.Parent.ShiftService)
 local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local StrikeService = require(script.Parent.StrikeService)
 local SurpriseService = require(script.Parent.SurpriseService)
 local Threats = require(ReplicatedStorage.Run.Threats)
 
@@ -163,6 +165,8 @@ function ContractService.Unload()
 		place(nil)
 	end
 	SurpriseService.Unload()
+	GiantService.Unload()
+	StrikeService.Unload()
 	CreatureService.Unload()
 	SmashService.Unload()
 	ShiftService.Unload()
@@ -262,12 +266,14 @@ function ContractService.Load(newSheet: any)
 		StorageService.Spawn(pick, math.floor(RunConfig.Loot[pick].value * RunConfig.depth(sheet.depth).reward + 0.5), map.place(Vector3.new(at.X, LootArt.height(pick) / 2 - 0.05, at.Z) + lift) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
 	end
 
+	StrikeService.Load(map)
 	SurpriseService.Load(map, sheet, if #spots > 0 then spots else map.loot)
 
 	if map.calm then
 		SmashService.Load(map, sheet.seed)
 		bird = CreatureService.Load(map, sheet.seed, sheet.depth, { slick = has("Slippery"), dark = has("Blackout"), echo = has("Echoes"), rage = has("Rage"), double = has("Double") }, sheet.monster, sheet.spec.target, sheet.size)
 		ShiftService.Load(map, sheet.seed)
+		GiantService.Load(map, sheet)
 		map.folder:SetAttribute("Echoes", has("Echoes"))
 	else
 		bird = makeBird(map.place(map.objective[random:NextInteger(1, #map.objective)]))
@@ -307,6 +313,7 @@ function ContractService.Open(now: number)
 	CreatureService.Open()
 	ShiftService.Open(now)
 	SurpriseService.Open(now, sheet.seconds)
+	GiantService.Open(now)
 	talkAt = now + 4
 	table.clear(hitAt)
 	if has("LowGravity") then
@@ -462,6 +469,8 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	SmashService.Step(now)
 	ShiftService.Step(now, ContractService.Target() ~= "Loose")
 	SurpriseService.Step(now, ContractService.Target() ~= "Loose", round.leaveAt ~= nil)
+	GiantService.Step(now)
+	StrikeService.Step(now)
 	local result = Contract.watch(round, now, count(crew))
 	return if result == "search" or result == "returning" then nil else result
 end
@@ -481,7 +490,7 @@ end
 
 function ContractService.Start()
 	CreatureService.Hit = strike
-	SurpriseService.Hit = crush
+	StrikeService.Hit = crush
 	SmashService.Hit = crush
 end
 

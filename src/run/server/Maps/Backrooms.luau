@@ -136,13 +136,15 @@ function Backrooms.Build(threshold: CFrame, seed: number, options: Options?): an
 	end
 
 	local shell = group("Shell")
-	local places: { Folder } = {}
+	local places: { Folder }, roofs: { Part } = {}, {}
 	for _, room in plan.rooms do
 		local box = room.box
 		local home = group(room.kind)
 		places[room.id] = home
 		cover(block(home, "Floor", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, -0.6, box.z), TRIM, { Material = Enum.Material.Fabric }), "Carpet", CARPET, { Enum.NormalId.Top })
-		cover(block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, HIGH + 0.4, box.z), CEILING, { CastShadow = false }), "Tiles", CEILING, { Enum.NormalId.Bottom })
+		local ceiling = block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, HIGH + 0.4, box.z), CEILING, { CastShadow = false })
+		cover(ceiling, "Tiles", CEILING, { Enum.NormalId.Bottom })
+		table.insert(roofs, ceiling)
 		-- Every 40 studs have four lamps in the ceiling, and at most one of them still works. A chair always gets it.
 		for column = 0, room.w - 1 do
 			for row = 0, room.h - 1 do
@@ -302,7 +304,7 @@ function Backrooms.Build(threshold: CFrame, seed: number, options: Options?): an
 		table.insert(loot, Vector3.new(spot.x, 1.1, spot.z))
 	end
 	return {
-		folder = folder, place = place, loot = loot, plan = plan, layout = Maze, homes = homes, wall = wall,
+		folder = folder, place = place, loot = loot, plan = plan, layout = Maze, homes = homes, wall = wall, roofs = roofs, top = HIGH,
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = HIGH - 3,

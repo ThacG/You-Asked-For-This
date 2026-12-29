@@ -9,7 +9,7 @@
 local Fit = {}
 
 export type Place = { high: number, wide: number, has: { [string]: boolean } } -- high, wide: the smallest opening a monster has to pass
-export type Body = { high: number, wide: number, least: number, needs: string?, outside: string? } -- least: smallest scale. outside: how it reaches in.
+export type Body = { high: number, wide: number, least: number, needs: string?, outside: string?, power: number? } -- least: smallest scale. outside: how it reaches in. power: what it can break, 1 to 4, see Smash.Force
 export type Problem = { needs: string?, clash: { string }? } -- clash: together they would be no fun
 export type Result = { id: string, form: string, scale: number }
 export type Rows = { Places: { [string]: Place }, Monsters: { [string]: Body }, Targets: { [string]: Body }, Problems: { [string]: Problem } }
@@ -22,8 +22,8 @@ Fit.Rows = {
 		Backrooms = { high = 10.5, wide = 12, has = { Ground = true, Lamps = true, Roof = true } }, -- low ceilings: even the dinosaur has to duck
 	},
 	Monsters = {
-		Dinosaur = { high = 12, wide = 6, least = 0.6, needs = "Ground" },
-		Kaiju = { high = 54, wide = 30, least = 0.8, needs = "Ground", outside = "Roof" }, -- a small one would only be a lizard
+		Dinosaur = { high = 12, wide = 6, least = 0.6, needs = "Ground", power = 2 },
+		Kaiju = { high = 54, wide = 30, least = 0.8, needs = "Ground", outside = "Roof", power = 4 }, -- a small one would only be a lizard
 	},
 	Targets = {
 		Chicken = { high = 4.4, wide = 3, least = 0.6, needs = "Ground" },

@@ -1,7 +1,8 @@
 --!strict
--- What happens to the furniture when something runs into it: small things fly, tall things tip over onto the next one, the rest
--- bursts. Pure rules in map space, for every generated map. A broken thing no longer blocks anybody, so it is also taken off the
--- creatures' floors here. SmashService does it to the real parts, clients draw it from the fate of each thing.
+-- What happens to a building when something runs into it: small things fly, tall things tip over onto the next one, the rest
+-- bursts. The strong ones also go through inner walls, and the strongest through the roof. Pure rules in map space, for every generated
+-- map. Whatever is broken no longer blocks anybody, so it is also taken off the creatures' floors here. SmashService does it to the
+-- real parts, clients draw it from the fate of each thing.
 local Smash = {}
 
 export type Class = "Light" | "Firm" | "Tall" | "Fixed"
@@ -10,11 +11,13 @@ export type Fate = {
 	x: number, z: number, -- the way it goes
 	landX: number, landZ: number, w: number, d: number, -- the middle and the size of what ends up on the floor
 }
-type Rect = { x: number, z: number, w: number, d: number }
+export type Rect = { x: number, z: number, w: number, d: number }
+export type Breach = { wall: Rect, gone: Rect, left: { Rect } } -- a wall, the piece that is missing now, and what still stands
 type Watched = { floor: any, base: { boolean }, body: number, ignore: { [string]: boolean }, wide: boolean }
 export type State = {
 	plan: any, layout: any, broken: { [number]: boolean }, watched: { Watched }, random: Random,
-	walls: { Rect }, sight: { boolean }?,
+	walls: { Rect }, fixed: number, -- the first of them, this many, never move. The others are doors of the back office, see Shifts.
+	sight: { boolean }?, breached: boolean,
 }
 
 -- Light things fly at a touch. Firm ones only give way to something heavy. Tall ones tip over. Fixed ones hold the roof up.
@@ -25,14 +28,17 @@ Smash.Class = {
 	Pillar = "Fixed",
 } :: { [string]: Class }
 Smash.Weight = { Light = 0, Firm = 1, Tall = 1, Fixed = math.huge } :: { [string]: number }
-Smash.Force = 1 -- a charge goes through this much and is stopped by the next thing
+-- What a monster can do to a building, see power in Fit: 1 pushes small things aside, 2 breaks furniture in a charge,
+-- 3 runs through inner walls, 4 comes through the roof and nothing stops it. A charge goes through this much and is stopped by the next thing.
+Smash.Force = { 0, 1, 2, math.huge }
+Smash.Keep = 26 -- the building stays whole this close to the capsule door
 Smash.Slide = 6 -- a tipping shelf is pushed this far, which is how it reaches the next row
 Smash.Fall = 0.55 -- seconds from standing to lying
 Smash.Chain = 3 -- shelves that take each other down
 Smash.Fly = 22 -- how far light things are thrown by a charge
 
 function Smash.new(plan: any, layout: any, seed: number): State
-	return { plan = plan, layout = layout, broken = {}, watched = {}, random = Random.new(seed), walls = table.clone(plan.walls) }
+	return { plan = plan, layout = layout, broken = {}, watched = {}, random = Random.new(seed), walls = table.clone(plan.walls), fixed = #plan.walls, breached = false }
 end
 
 function Smash.class(state: State, index: number): Class
@@ -66,7 +72,7 @@ local function refresh(state: State, gone: Rect, only: Watched?, removed: Class?
 			continue
 		end
 		-- A door or counter can strand a pocket beyond its own footprint. Every hunter can reach reception.
-		local wide = watched.wide and state.plan.shifts
+		local wide = watched.wide and (state.plan.shifts or state.breached)
 		local standing = {}
 		local near = {}
 		for i, thing in things do
@@ -93,7 +99,7 @@ local function refresh(state: State, gone: Rect, only: Watched?, removed: Class?
 				end
 				local id, x, z = row * side + column + 1, column * step - half, row * step
 				local blocked, cover = watched.base[id], (state.sight :: { boolean })[id]
-				for i = #state.plan.walls + 1, #state.walls do
+				for i = state.fixed + 1, #state.walls do
 					local wall = state.walls[i]
 					blocked = blocked or covers(wall, body, x, z)
 					cover = cover or covers(wall, -0.01, x, z)
@@ -115,7 +121,7 @@ end
 
 -- Keep the permanent walls separate so opening a door never clears its jambs.
 function Smash.wall(state: State, rect: Rect, closed: boolean)
-	local index = table.find(state.walls, rect, #state.plan.walls + 1)
+	local index = table.find(state.walls, rect, state.fixed + 1)
 	if closed and not index then
 		table.insert(state.walls, rect)
 	elseif not closed and index then
@@ -133,9 +139,109 @@ function Smash.watch(state: State, floor: any, body: number, ignore: { [string]:
 	state.sight = state.sight or state.layout.blocked(bare, 0)
 	local watched = { floor = floor, base = state.layout.blocked(bare, body), body = body, ignore = ignore or {}, wide = wide == true }
 	table.insert(state.watched, watched)
-	for i = #state.plan.walls + 1, #state.walls do
+	for i = state.fixed + 1, #state.walls do
 		refresh(state, state.walls[i], watched)
 	end
+end
+
+-- What is left of a rectangle after another one is taken out of it.
+function Smash.carve(rect: Rect, hole: Rect): { Rect }
+	local left: { Rect } = {}
+	local x1, x2, z1, z2 = rect.x - rect.w / 2, rect.x + rect.w / 2, rect.z - rect.d / 2, rect.z + rect.d / 2
+	local a1, a2, b1, b2 = math.max(x1, hole.x - hole.w / 2), math.min(x2, hole.x + hole.w / 2), math.max(z1, hole.z - hole.d / 2), math.min(z2, hole.z + hole.d / 2)
+	if a1 >= a2 or b1 >= b2 then
+		return { rect }
+	end
+	local function keep(fromX: number, toX: number, fromZ: number, toZ: number)
+		if toX - fromX > 0.05 and toZ - fromZ > 0.05 then
+			table.insert(left, { x = (fromX + toX) / 2, z = (fromZ + toZ) / 2, w = toX - fromX, d = toZ - fromZ })
+		end
+	end
+	keep(x1, x2, z1, b1)
+	keep(x1, x2, b2, z2)
+	keep(x1, a1, b1, b2)
+	keep(a2, x2, b1, b2)
+	return left
+end
+
+local function indoors(state: State, x: number, z: number): boolean
+	for _, room in state.plan.rooms do
+		if math.abs(x - room.box.x) <= room.box.w / 2 and math.abs(z - room.box.z) <= room.box.d / 2 then
+			return true
+		end
+	end
+	return false
+end
+
+local STUB = 3 -- a piece of wall shorter than this falls over with the rest
+
+-- Knocks a hole into every inner wall that is in the way. Outer walls, moving walls and the walls around the capsule hold.
+function Smash.breach(state: State, hole: Rect): { Breach }
+	local done: { Breach } = {}
+	for _, wall in table.move(state.walls, 1, state.fixed, 1, {}) do
+		local alongX = wall.w >= wall.d
+		if math.abs(wall.x - hole.x) >= (wall.w + hole.w) / 2 or math.abs(wall.z - hole.z) >= (wall.d + hole.d) / 2 then
+			continue
+		end
+		local middle, half = if alongX then wall.x else wall.z, math.max(wall.w, wall.d) / 2
+		local at, reach = if alongX then hole.x else hole.z, (if alongX then hole.w else hole.d) / 2
+		local from, to = math.max(middle - half, math.floor((at - reach) / 2) * 2), math.min(middle + half, math.ceil((at + reach) / 2) * 2)
+		if from - (middle - half) < STUB then
+			from = middle - half
+		end
+		if middle + half - to < STUB then
+			to = middle + half
+		end
+		local centre = (from + to) / 2
+		local x, z = if alongX then centre else wall.x, if alongX then wall.z else centre
+		local offX, offZ = if alongX then 0 else 2, if alongX then 2 else 0
+		if to <= from or z < 2 or math.sqrt(x * x + z * z) - (to - from) / 2 < Smash.Keep or not indoors(state, x - offX, z - offZ) or not indoors(state, x + offX, z + offZ) then
+			continue
+		end
+		local gone: Rect = { x = x, z = z, w = if alongX then to - from else wall.w, d = if alongX then wall.d else to - from }
+		local left = Smash.carve(wall, gone)
+		table.remove(state.walls, table.find(state.walls, wall) :: number)
+		state.fixed -= 1
+		for _, piece in left do
+			table.insert(state.walls, 1, piece)
+			state.fixed += 1
+		end
+		table.insert(done, { wall = wall, gone = gone, left = left })
+	end
+	if #done > 0 then
+		state.breached = true
+		for _, one in done do
+			state.sight = state.sight and Smash.ground(state, state.sight, one.gone, -0.01)
+			for _, watched in state.watched do
+				Smash.ground(state, watched.base, one.gone, watched.body - 0.01)
+			end
+		end
+		for _, one in done do
+			refresh(state, one.gone)
+		end
+	end
+	return done
+end
+
+-- Works out again where nothing but walls is in the way, around a wall that is gone.
+function Smash.ground(state: State, blocked: { boolean }, gone: Rect, body: number): { boolean }
+	local layout = state.layout
+	local step, side, half = layout.Step, layout.Side, layout.Half
+	local reach = math.max(body, 0.01) -- the ends of the hole count too
+	for row = math.max(0, math.ceil((gone.z - gone.d / 2 - reach) / step)), math.min(side - 1, math.floor((gone.z + gone.d / 2 + reach) / step)) do
+		for column = math.max(0, math.ceil((gone.x - gone.w / 2 - reach + half) / step)), math.min(side - 1, math.floor((gone.x + gone.w / 2 + reach + half) / step)) do
+			local x, z = column * step - half, row * step
+			local hit = not indoors(state, x, z)
+			for i = 1, if hit then 0 else state.fixed do
+				if covers(state.walls[i], body, x, z) then
+					hit = true
+					break
+				end
+			end
+			blocked[row * side + column + 1] = hit
+		end
+	end
+	return blocked
 end
 
 -- Everything still standing that a body at this spot touches.
@@ -176,7 +282,8 @@ local function room(state: State, x: number, z: number, dx: number, dz: number, 
 end
 
 -- Breaks one thing, pushed along dx, dz. charge: hard enough to take others with it. Returns what happens to everything involved.
-function Smash.hit(state: State, index: number, dx: number, dz: number, charge: boolean?): { Fate }
+-- mighty: not even what holds the roof up is safe.
+function Smash.hit(state: State, index: number, dx: number, dz: number, charge: boolean?, mighty: boolean?): { Fate }
 	local fates: { Fate } = {}
 	local long = math.sqrt(dx * dx + dz * dz)
 	if long < 1e-3 then
@@ -187,7 +294,7 @@ function Smash.hit(state: State, index: number, dx: number, dz: number, charge: 
 
 	local function hurt(i: number, wayX: number, wayZ: number, wait: number, link: number)
 		local thing, class = state.plan.things[i], Smash.class(state, i)
-		if state.broken[i] or class == "Fixed" then
+		if state.broken[i] or (class == "Fixed" and not mighty) then
 			return
 		end
 		state.broken[i] = true
@@ -239,21 +346,24 @@ function Smash.hit(state: State, index: number, dx: number, dz: number, charge: 
 	return fates
 end
 
--- A hunter runs into whatever stands at x, z. Small things fly aside. In a charge it goes through bigger ones too, until its force is
--- spent. Returns if it can go on, and what broke.
-function Smash.ram(state: State, mind: any, floor: any, x: number, z: number, body: number): (boolean, { Fate })
-	local fates: { Fate } = {}
-	local step = state.layout.Step
+-- A hunter runs into whatever stands at x, z. Small things fly aside. In a charge it goes through bigger ones too, and with enough power
+-- through walls, until its force is spent. Returns if it can go on, what broke, and which walls did.
+function Smash.ram(state: State, mind: any, floor: any, x: number, z: number, body: number): (boolean, { Fate }, { Breach })
+	local fates: { Fate }, breaches: { Breach } = {}, {}
+	local step, power = state.layout.Step, mind.power or 2
 	local cellX, cellZ = math.round(x / step) * step, math.round(z / step) * step -- floors think in points, so ask for the same point
 	local charge, stopped = mind.mode == "Charge", false
+	local function spend(weight: number)
+		mind.force = (mind.force or Smash.Force[power]) - weight
+		stopped = stopped or mind.force < 0
+	end
 	for _, index in Smash.touching(state, cellX, cellZ, body) do
 		local class = Smash.class(state, index)
 		local weight = Smash.Weight[class]
-		if state.broken[index] or (weight > 0 and not charge) or class == "Fixed" then
+		if state.broken[index] or (weight > 0 and (not charge or power < 2)) or class == "Fixed" then
 			continue
 		elseif weight > 0 then
-			mind.force = (mind.force or Smash.Force) - weight
-			stopped = stopped or mind.force < 0
+			spend(weight)
 		end
 		local thing = state.plan.things[index]
 		local wayX, wayZ = math.sin(mind.yaw), math.cos(mind.yaw)
@@ -264,16 +374,22 @@ function Smash.ram(state: State, mind: any, floor: any, x: number, z: number, bo
 			table.insert(fates, fate)
 		end
 	end
+	if charge and power >= 3 and not stopped then
+		breaches = Smash.breach(state, { x = cellX, z = cellZ, w = body * 2 + 1, d = body * 2 + 1 })
+		if #breaches > 0 then
+			spend(1)
+		end
+	end
 	local id = math.round(z / step) * state.layout.Side + math.round((x + state.layout.Half) / step) + 1
-	return not stopped and floor.blocked[id] == false, fates
+	return not stopped and floor.blocked[id] == false, fates, breaches
 end
 
 -- Everything within reach of something that comes down from above.
-function Smash.crush(state: State, x: number, z: number, radius: number): { Fate }
+function Smash.crush(state: State, x: number, z: number, radius: number, mighty: boolean?): { Fate }
 	local fates = {}
 	for _, index in Smash.touching(state, x, z, radius * 0.8) do
 		local thing = state.plan.things[index]
-		for _, fate in Smash.hit(state, index, thing.x - x, thing.z - z) do
+		for _, fate in Smash.hit(state, index, thing.x - x, thing.z - z, false, mighty) do
 			table.insert(fates, fate)
 		end
 	end

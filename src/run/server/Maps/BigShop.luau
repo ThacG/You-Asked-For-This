@@ -159,7 +159,8 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 	local niche = Layout.Niche
 	cover(block(shell, "Floor", Vector3.new(niche.w, 1, niche.d), Vector3.new(0, -0.6, -niche.d / 2), WET), "Tile", floor(Layout.Kinds.Entrance.color), { Enum.NormalId.Top })
 	folder:SetAttribute("Dark", true) -- clients turn the day into night, see MoodController
-	cover(block(shell, "Roof", Vector3.new(Layout.Half * 2 + 2, 1, Layout.Half * 2 + 2), Vector3.new(0, ROOF + 0.5, Layout.Half), Color3.fromHex("23272F")), "Roof", Color3.fromHex("4A5260"), { Enum.NormalId.Bottom })
+	local roof = block(shell, "Roof", Vector3.new(Layout.Half * 2 + 2, 1, Layout.Half * 2 + 2), Vector3.new(0, ROOF + 0.5, Layout.Half), Color3.fromHex("23272F"))
+	cover(roof, "Roof", Color3.fromHex("4A5260"), { Enum.NormalId.Bottom })
 	block(shell, "Lid", Vector3.new(Layout.Half * 2 + 2, 1, niche.d + 2), Vector3.new(0, 40, -niche.d / 2), WALLS, { Transparency = 1, CanQuery = false, CastShadow = false })
 	-- Lamps on wires, one for every 40 studs. Some still work.
 	local lit = Random.new(seed + 11)
@@ -272,7 +273,7 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		table.insert(loot, Vector3.new(spot.x, 1.1, spot.z))
 	end
 	return {
-		folder = folder, place = place, loot = loot, plan = plan, layout = Layout, homes = homes,
+		folder = folder, place = place, loot = loot, plan = plan, layout = Layout, homes = homes, roofs = { roof }, top = ROOF,
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, -- no threats on rails in here

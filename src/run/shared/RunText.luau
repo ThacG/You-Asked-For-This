@@ -23,14 +23,14 @@ RunText.Twists = { -- short is for the line under the clock, which holds about 3
 	Blackout = { name = "BLACKOUT", tip = "Your torch gives you away. Switch it off to hide.", short = "Torch off to hide." },
 	Overtime = { name = "OVERTIME", tip = "15% less time, 25% more pay.", short = "Hurry up." },
 	Echoes = { name = "ECHOES", tip = "Every sound carries much further. Yours too.", short = "Walk softly." },
-	Rage = { name = "RAGE", tip = "Everything that hunts you is faster and angrier.", short = "Do not get seen.", giant = "It stomps more often." },
-	Double = { name = "DOUBLE TROUBLE", tip = "Two hunters. They never share a target.", short = "There are two.", giant = "Two feet at a time." },
+	Rage = { name = "RAGE", tip = "Everything that hunts you is faster and angrier.", short = "Do not get seen.", giant = "It hardly ever leaves." },
+	Double = { name = "DOUBLE TROUBLE", tip = "Two hunters. They never share a target.", short = "There are two.", giant = "Two are coming." },
 }
 
 -- When something had to be made to fit the place. Outside keeps its full size.
 RunText.Fits = {
 	Smaller = "Travel size, or it would not get through the door.",
-	Outside = "Too big for the building. It waits outside. Watch the roof.",
+	Outside = "Too big for the building. It is coming in anyway.",
 	Swap = "Does not fit in there. You get a %s.",
 }
 
@@ -86,8 +86,12 @@ RunText.Notices = {
 	Delivered = { "JOB DONE", "It is aboard. Press LEAVE, or go back for more loot.", "good" },
 	Rubble = { "MIND YOUR HEAD", "A shadow on the floor means something is falling.", "danger" },
 	Shelf = { "TIMBER", "Shelves fall over when something runs into them.", "danger" },
-	Stomp = { "STEPPED ON", "Still out there. Move when a shadow comes.", "danger" },
-	Club = { "FLATTENED", "That was only the tail.", "danger" },
+	Stomp = { "STEPPED ON", "It aims where you are heading. Change direction.", "danger" },
+	Club = { "FLATTENED", "The tail passes over your head close to its feet.", "danger" },
+	Bitten = { "EATEN, BRIEFLY", "It spat you out. It only sees what moves.", "danger" },
+	Beam = { "TOASTED", "Step off the red line, sideways.", "danger" },
+	Burn = { "HOT CRYSTALS", "Do not stand in them.", "danger" },
+	Peek = { "IT IS LOOKING IN", "Do not move a muscle.", "warn" },
 	Repaired = { "LIGHTS ON", "Nobody has to pay the bill now.", "good" },
 	PaidBill = { "LIGHTS ON", "Head office paid the bill. Reluctantly.", "info" },
 	Forced = { "DOOR OPEN", "That will leave a mark.", "good" },
@@ -149,7 +153,7 @@ RunText.TargetTips = {
 	Cat = { "Do not stare at it. Turn your back.", "Ignore the cat and it comes to you.", "Something fell over? Cat.", "It is fast, but soon out of breath.", "A napping cat hears less." },
 } :: { [string]: { string } }
 RunText.Tips = { "Nothing that hunts fits a staff door.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Heavy things slow you down.", "Drop what you carry and run." }
-RunText.GiantTips = { "It is on the roof. Watch the floor.", "A big shadow means a big foot.", "Keep moving, it aims at you.", "The lights turn blue before it steps.", "Heavy things slow you down." } -- when the monster is too big to come in
+RunText.GiantTips = { "It hears running. Sneak and it loses you.", "It aims ahead of you. Turn.", "Head through the roof? Freeze.", "Tail coming? Run to its feet.", "Under a hole in the roof it sees you.", "Heavy things slow you down." } -- when the monster is too big to come in
 
 RunText.Chatter = {
 	Lure = { "OVER HERE! THEY'RE OVER HERE!", "HELLO? YES, THEY'RE NEAR THE SHELVES!", "I CAN SEE THEM! LOUDLY!", "WARMER. WARMER. RIGHT THERE!", "THIS ONE IS SNEAKING. BADLY." },

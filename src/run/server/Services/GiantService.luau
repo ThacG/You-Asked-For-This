@@ -1,0 +1,151 @@
+--!strict
+-- The monster that is too big for the place walks through it. What it does is decided in Creatures/Giant, StrikeService makes it hurt,
+-- and clients draw the whole animal from its body part and its steps, see KaijuController.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Body = require(script.Parent.Parent.Body)
+local CapsuleService = require(script.Parent.CapsuleService)
+local Giant = require(script.Parent.Parent.Creatures.Giant)
+local RunConfig = require(ReplicatedStorage.Run.RunConfig)
+local SmashService = require(script.Parent.SmashService)
+local StateService = require(script.Parent.StateService)
+local StrikeService = require(script.Parent.StrikeService)
+
+local GiantService = {}
+
+local THINK = 0.1
+local LOUD = { Sprint = 150, Walk = 85 } -- how far its ears reach
+local CRYING = 120 -- whoever carries the target is easy to find
+local FIRST, APART = 14, 11 -- seconds until the first visit, and until the second one of two
+
+type Beast = { mind: Giant.Mind, part: BasePart?, mode: string }
+type Scene = { map: any, sheet: any, beasts: { Beast }, at: number, before: { [Player]: { x: number, z: number, vx: number, vz: number, at: number } } }
+local scene: Scene?
+
+function GiantService.Unload()
+	scene = nil
+end
+
+function GiantService.Load(map: any, sheet: any)
+	GiantService.Unload()
+	if not (sheet.monster and sheet.monster.form == "Outside") or not map.plan then
+		return
+	end
+	local beasts: { Beast } = {}
+	for i = 1, if table.find(sheet.twists, "Double") then 2 else 1 do
+		table.insert(beasts, { mind = Giant.new(map.plan, sheet.seed + i * 53, FIRST + (i - 1) * APART), part = nil, mode = "Away" })
+	end
+	scene = { map = map, sheet = sheet, beasts = beasts, at = math.huge, before = {} }
+end
+
+function GiantService.Open(clock: number)
+	local now = scene
+	if now then
+		now.at = clock
+		for _, beast in now.beasts do
+			beast.mind.until_ += clock
+		end
+	end
+end
+
+local function people(now: Scene, clock: number): { Giant.Person }
+	local list = {}
+	local echo = if table.find(now.sheet.twists, "Echoes") then RunConfig.Echo else 1
+	for _, player in Players:GetPlayers() do
+		local root = Body.root(player)
+		if not root or CapsuleService.Contains(root.Position) then
+			now.before[player] = nil
+			continue
+		end
+		local at = CapsuleService.Threshold:PointToObjectSpace(root.Position)
+		local x, z, old = -at.X, at.Z, now.before[player]
+		local vx, vz = 0, 0
+		if old and clock > old.at then
+			local gone = clock - old.at
+			vx, vz = old.vx * 0.4 + math.clamp((x - old.x) / gone, -30, 30) * 0.6, old.vz * 0.4 + math.clamp((z - old.z) / gone, -30, 30) * 0.6
+		end
+		now.before[player] = { x = x, z = z, vx = vx, vz = vz, at = clock }
+		local pace = math.sqrt(vx * vx + vz * vz)
+		local loud = if pace > 18 then LOUD.Sprint elseif pace > 10 then LOUD.Walk else 0
+		if player:GetAttribute("Carrying") == now.sheet.spec.target then
+			loud = math.max(loud, CRYING)
+		end
+		table.insert(list, { id = player.UserId, x = x, z = z, vx = vx, vz = vz, loud = loud * echo, open = SmashService.Open(x, z) })
+	end
+	return list
+end
+
+local function show(now: Scene, beast: Beast, index: number)
+	local mind = beast.mind
+	local part = beast.part
+	if mind.mode == "Away" then
+		if part then
+			part:Destroy()
+			beast.part = nil
+		end
+		beast.mode = "Away"
+		return
+	end
+	local function foot(which: number): Vector3?
+		local at = mind.feet[which]
+		return if at then now.map.place(Vector3.new(at.x, 0, at.z)).Position else nil
+	end
+	local new = part == nil
+	if not part then
+		part = Instance.new("Part")
+		part.Name, part.Size, part.Transparency = "Giant", Vector3.one, 1
+		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, false
+		part:SetAttribute("Index", index)
+		part:SetAttribute("FootR", foot(1))
+		part:SetAttribute("FootL", foot(-1))
+		beast.part = part
+	end
+	local body = part :: BasePart
+	local way = CapsuleService.Threshold:VectorToWorldSpace(Vector3.new(-math.sin(mind.yaw), 0, math.cos(mind.yaw)))
+	body.CFrame = CFrame.lookAlong(now.map.place(Vector3.new(mind.x, 0, mind.z)).Position, way)
+	local mode = if mind.mode == "Trick" then mind.trick else mind.mode
+	if mode ~= beast.mode or new then
+		beast.mode = mode
+		body:SetAttribute("Since", mind.since)
+		body:SetAttribute("Mode", mode)
+	end
+	if new then
+		body.Parent = now.map.folder
+	end
+end
+
+function GiantService.Step(clock: number)
+	local now = scene
+	if not now or clock < now.at then
+		return
+	end
+	now.at = clock + THINK
+	local crowd = people(now, clock)
+	local rage = table.find(now.sheet.twists, "Rage") ~= nil
+	for i, beast in now.beasts do
+		local mind = beast.mind
+		Giant.step(mind, { now = clock, people = crowd, depth = now.sheet.depth, rage = rage })
+		show(now, beast, i)
+		for _, strike in mind.strikes :: { any } do
+			if strike.kind == "Step" then
+				strike.bodyX, strike.bodyZ = mind.x, mind.z
+			elseif strike.kind == "Peek" then
+				for _, player in Players:GetPlayers() do
+					local old = now.before[player]
+					if old and (old.x - strike.x) ^ 2 + (old.z - strike.z) ^ 2 < (Giant.Peek.near + 12) ^ 2 then
+						StateService.Tell(player, "Peek")
+					end
+				end
+			end
+			StrikeService.Add(strike, i)
+		end
+		table.clear(mind.strikes)
+	end
+end
+
+function GiantService.Look(): any -- for tests
+	return scene and scene.beasts[1].mind
+end
+
+return GiantService

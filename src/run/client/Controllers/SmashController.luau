@@ -111,6 +111,7 @@ end
 
 type Bit = { pieces: { Piece }, at: Vector3, move: Vector3, turn: CFrame, spin: Vector3, half: number, floor: number, wall: Vector3?, normal: Vector3, age: number, rest: boolean }
 local bits: { Bit } = {}
+local heaps: { { Piece } } = {} -- rubble of walls and roofs
 local parts: { BasePart }, frames: { CFrame } = {}, {}
 
 local walls = RaycastParams.new()
@@ -296,13 +297,71 @@ local function clear()
 	end
 	table.clear(jobs)
 	table.clear(bits)
+	table.clear(heaps)
 	art:ClearAllChildren()
+end
+
+-- Walls and roofs ---------------------------------------------------------------------------------------------
+
+local HEAPS = if TOUCH then 14 else 34 -- the oldest pile of rubble goes first
+local WALL_BITS, ROOF_BITS = { "ChunkWallA", "ChunkWallB", "ChunkWallC", "ChunkWallB" }, { "ChunkSheet", "ChunkWallB", "ChunkBeam", "ChunkSheet", "ChunkWallA" }
+
+local function heap(at: CFrame, long: number)
+	if #heaps >= HEAPS then
+		for _, piece in table.remove(heaps, 1) :: { Piece } do
+			piece.part:Destroy()
+		end
+	end
+	local list = make("WreckRubble", Vector3.new(long / 12, 1, 1))
+	for _, piece in list do
+		piece.part.CFrame = at * piece.at
+	end
+	table.insert(heaps, list)
+end
+
+local function burst(mark: Instance)
+	local kind, at, size, way = mark:GetAttribute("Kind") :: string, mark:GetAttribute("At") :: Vector3, mark:GetAttribute("Size") :: Vector3, mark:GetAttribute("Way") :: Vector3
+	local far = near(at)
+	local calm = GuiService.ReducedMotionEnabled
+	local count = if far > FAR then 0 elseif calm or TOUCH or far > 110 then 4 else 10
+	if kind == "Wall" then
+		local side = way:Cross(Vector3.yAxis)
+		heap(CFrame.lookAlong(at + way * 1.5 + Vector3.yAxis * 0.02, way), math.max(6, size.X))
+		for i = 1, count do
+			local from = at + side * random:NextNumber(-0.5, 0.5) * size.X + Vector3.yAxis * random:NextNumber(1, size.Y)
+			toss(WALL_BITS[i % #WALL_BITS + 1], from + way, way * random:NextNumber(10, 34) + side * random:NextNumber(-8, 8) + Vector3.yAxis * random:NextNumber(2, 20), at.Y)
+			if i % 3 == 0 then
+				Fx.Step(from, 1.4)
+			end
+		end
+		Sfx.at(at, "SmashWall", 1, 200, random:NextNumber(0.85, 1.1))
+	else
+		local floor = at.Y - size.Y
+		for i = 1, count do
+			local from = at + Vector3.new(random:NextNumber(-0.5, 0.5) * size.X, -0.5, random:NextNumber(-0.5, 0.5) * size.Z)
+			toss(ROOF_BITS[i % #ROOF_BITS + 1], from, Vector3.new(random:NextNumber(-9, 9), random:NextNumber(-20, 4), random:NextNumber(-9, 9)), floor)
+			if i % 3 == 0 then
+				Fx.Step(from - Vector3.yAxis * 4, 1.6)
+			end
+		end
+		if far < FAR then
+			heap(CFrame.new(at.X + random:NextNumber(-4, 4), floor + 0.02, at.Z + random:NextNumber(-4, 4)) * CFrame.Angles(0, random:NextNumber(0, 6), 0), 10)
+		end
+		Sfx.at(at, "SmashWall", 1, 220, random:NextNumber(0.6, 0.8))
+	end
+	if not calm then
+		MoodController.Thump(math.clamp(1 - far / 90, 0, 1))
+	end
 end
 
 function SmashController.Start()
 	art = Instance.new("Folder")
 	art.Name, art.Parent = "Wreckage", workspace
 	local function look(item: Instance)
+		if item.Name == "Burst" and item:IsA("Configuration") then
+			burst(item)
+			return
+		end
 		if item.Name == "Thing" and item:IsA("Folder") then
 			if item:GetAttribute("Broken") then
 				broken(item)

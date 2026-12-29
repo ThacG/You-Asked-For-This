@@ -10,6 +10,7 @@ local CapsuleService = require(script.Parent.CapsuleService)
 local Cat = require(script.Parent.Parent.Creatures.Cat)
 local Chicken = require(script.Parent.Parent.Creatures.Chicken)
 local Dinosaur = require(script.Parent.Parent.Creatures.Dinosaur)
+local Fit = require(game:GetService("ReplicatedStorage").Run.Fit)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local Shifts = require(script.Parent.Parent.Backrooms.Shifts)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
@@ -119,7 +120,6 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 		end
 	end
 	local wide = Dinosaur.floor(Layout, plan)
-	SmashService.Watch(wide, Dinosaur.Body, nil, true)
 	for _, room in plan.rooms do
 		local id = room.wide and Grid.nearest(wide, room.box.x, room.box.z)
 		if id then
@@ -131,8 +131,6 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	end
 	local small = { Light = true }
 	local rough, hard = Dinosaur.floor(Layout, Smash.without(plan, small)), Dinosaur.floor(Layout, Smash.without(plan, BREAKS))
-	SmashService.Watch(rough, Dinosaur.Body, small, true)
-	SmashService.Watch(hard, Dinosaur.Body, BREAKS, true)
 	local quarry = TARGETS[target]
 	local coop = Grid.new(Layout, plan, quarry.brain.Body)
 	SmashService.Watch(coop, quarry.brain.Body)
@@ -151,6 +149,11 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	local want: Size = monster or { id = "Dinosaur", form = "Whole", scale = 1 }
 	local kind = HUNTERS[want.id]
 	local count = if wanted == "Off" or want.form == "Outside" then 0 elseif odd.double then 2 else 1
+	if count > 0 then -- nobody else needs to know where a big body can go
+		SmashService.Watch(wide, Dinosaur.Body, nil, true)
+		SmashService.Watch(rough, Dinosaur.Body, small, true)
+		SmashService.Watch(hard, Dinosaur.Body, BREAKS, true)
+	end
 	for i = 1, count do
 		local at = plan.hunter
 		if i > 1 then -- the second one starts as far from the first as it can, and just as far from the capsule
@@ -164,7 +167,7 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 		end
 		local mind = kind.brain.new(at.x, at.z, seed + (i - 1) * 101, if i == 1 and kind.brain.Natures[wanted] then wanted else nil)
 		local scale = want.scale * (if count > 1 then RunConfig.Twin else 1)
-		mind.size = scale
+		mind.size, mind.power = scale, (Fit.Rows.Monsters[want.id].power or 2) + (if odd.rage then 1 else 0) -- an angry one goes through walls
 		if odd.slick then
 			mind.push, mind.twist, mind.slick = 24, 2.8, true
 		end

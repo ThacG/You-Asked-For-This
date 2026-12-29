@@ -130,6 +130,12 @@ local SUITES: { [string]: () -> string } = {
 	shifts = function()
 		return load("tests/shifts.luau")(load(maze), load(`{SERVER}/Backrooms/Shifts.luau`), load(`{SERVER}/Smash.luau`), creatures)
 	end,
+	smash = function()
+		return load("tests/smash.luau")(load(layout), load(maze), load(`{SERVER}/Smash.luau`), creatures)
+	end,
+	giant = function()
+		return load("tests/giant.luau")(load(layout), load(maze), load(creatures.Giant))
+	end,
 	["shifts-floors"] = function()
 		return load("tests/shifts.luau")(load(maze), load(`{SERVER}/Backrooms/Shifts.luau`), load(`{SERVER}/Smash.luau`), creatures, true)
 	end,

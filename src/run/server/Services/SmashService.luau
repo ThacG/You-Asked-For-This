@@ -1,17 +1,25 @@
 --!strict
--- Wrecks the furniture of a generated map. What breaks and where it lands is decided in Smash. This file takes the solid parts away,
--- hurts whoever stands under a falling shelf and tells clients the fate of each thing, which they act out, see SmashController.
+-- Wrecks a generated map: furniture, inner walls and the roof. What breaks and where it lands is decided in Smash. This file takes the
+-- solid parts away, hurts whoever stands under a falling shelf and tells clients the fate of each thing, which they act out, see
+-- SmashController. Holes in walls and roofs stay for the rest of the contract.
+local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
+local ShopDress = require(script.Parent.Parent.Maps.ShopDress)
 local Smash = require(script.Parent.Parent.Smash)
 
 local SmashService = {}
 
 type Falling = { fate: Smash.Fate, lands: number }
-type Scene = { map: any, state: Smash.State, falling: { Falling }, before: { [Player]: Vector3 }, clock: number }
+type Fixture = { part: BasePart, x: number, y: number, z: number, w: number, h: number, d: number, wall: boolean } -- in map space
+type Roof = { part: BasePart, rect: Smash.Rect }
+type Scene = {
+	map: any, state: Smash.State, falling: { Falling }, before: { [Player]: Vector3 }, clock: number,
+	fixtures: { Fixture }?, roofs: { Roof }, open: { [string]: boolean }, edges: { [string]: Instance }, skies: { Vector3 },
+}
 local scene: Scene?
 
 SmashService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractService: who, how much health, and the notice
@@ -19,6 +27,9 @@ SmashService.Noise = nil :: ((Vector3, number, any?) -> ())? -- set by CreatureS
 
 local LOUD = { Light = 45, Firm = 80, Tall = 95 } :: { [string]: number }
 local BUMP = 18 -- running into small things at this speed knocks them over
+local TILE = 10 -- the roof breaks in squares of this size
+local SKIES = 12 -- this many holes let light in
+local WALLISH = { Wall = true, WallTrim = true, Skirting = true, Lintel = true, FrameWide = true, FrameDoor = true, Frame = true } :: { [string]: boolean }
 local TIDY = 4 -- seconds until the server's copy of a broken thing is gone. By then every client has drawn its own.
 
 local function toMap(position: Vector3): (number, number)
@@ -62,7 +73,239 @@ function SmashService.Unload()
 end
 
 function SmashService.Load(map: any, seed: number)
-	scene = { map = map, state = Smash.new(map.plan, map.layout, seed + 77), falling = {}, before = {}, clock = 0 }
+	local roofs = {}
+	for _, part in map.roofs or {} do
+		local x, z = toMap(part.Position)
+		table.insert(roofs, { part = part, rect = { x = x, z = z, w = part.Size.X, d = part.Size.Z } })
+	end
+	scene = { map = map, state = Smash.new(map.plan, map.layout, seed + 77), falling = {}, before = {}, clock = 0, roofs = roofs, open = {}, edges = {}, skies = {} }
+end
+
+-- Everything that is part of the building and not of a piece of furniture: walls, skirting, posters, lamps, ducts. Listed the first
+-- time something breaks a wall, because most contracts never need it.
+local function fixtures(now: Scene): { Fixture }
+	local ready = now.fixtures
+	if ready then
+		return ready
+	end
+	local list: { Fixture } = {}
+	local function add(part: BasePart)
+		local at = CapsuleService.Threshold:ToObjectSpace(part.CFrame)
+		local size = part.Size
+		local r, u, l = at.RightVector * size.X, at.UpVector * size.Y, at.LookVector * size.Z
+		table.insert(list, {
+			part = part, x = -at.X, y = at.Y, z = at.Z, w = math.abs(r.X) + math.abs(u.X) + math.abs(l.X), h = math.abs(r.Y) + math.abs(u.Y) + math.abs(l.Y), d = math.abs(r.Z) + math.abs(u.Z) + math.abs(l.Z),
+			wall = WALLISH[part.Name] == true,
+		})
+	end
+	local function look(folder: Instance)
+		for _, item in folder:GetChildren() do
+			if item:IsA("Folder") and item.Name ~= "Thing" then
+				look(item)
+			elseif item:IsA("BasePart") and item.Name ~= "Floor" and item.Name ~= "Roof" and item.Name ~= "Ceiling" and item.Name ~= "Lid" and item.Name ~= "MapBoard" and item.Name ~= "Food" then
+				for _, inner in item:GetChildren() do -- a skirting board stays when only the next piece of its wall goes
+					if inner:IsA("BasePart") then
+						inner.Parent = folder
+						add(inner)
+					end
+				end
+				add(item)
+			end
+		end
+	end
+	for _, item in now.map.folder:GetChildren() do
+		if item:IsA("Folder") then
+			look(item)
+		end
+	end
+	now.fixtures = list
+	return list
+end
+
+-- Tells every client that a piece of the building goes to pieces here. They make the noise and the dust.
+local function burst(now: Scene, kind: string, at: Vector3, size: Vector3, way: Vector3?)
+	local mark = Instance.new("Configuration")
+	mark.Name = "Burst"
+	mark:SetAttribute("Kind", kind)
+	mark:SetAttribute("At", at)
+	mark:SetAttribute("Size", size)
+	mark:SetAttribute("Way", way or Vector3.zero)
+	mark.Parent = now.map.folder
+	Debris:AddItem(mark, 3)
+end
+
+-- Takes one piece of a long part out and leaves what is on both sides of it.
+local function cut(list: { Fixture }, one: Fixture, alongX: boolean, from: number, to: number)
+	local middle, long = if alongX then one.x else one.z, if alongX then one.w else one.d
+	local part = one.part
+	local dir = CapsuleService.Threshold:VectorToWorldSpace(if alongX then Vector3.new(-1, 0, 0) else Vector3.zAxis)
+	local axis = if math.abs(part.CFrame.RightVector:Dot(dir)) > 0.9 then Vector3.xAxis elseif math.abs(part.CFrame.LookVector:Dot(dir)) > 0.9 then Vector3.zAxis else Vector3.yAxis
+	for _, piece in { { middle - long / 2, from }, { to, middle + long / 2 } } do
+		local left = piece[2] - piece[1]
+		if left > 0.3 then
+			local new = part:Clone()
+			local centre = (piece[1] + piece[2]) / 2
+			new.Size = part.Size * (Vector3.one - axis) + axis * left
+			new.CFrame = part.CFrame + dir * (centre - middle)
+			new.Parent = part.Parent
+			table.insert(list, { part = new, x = if alongX then centre else one.x, y = one.y, z = if alongX then one.z else centre, w = if alongX then left else one.w, h = one.h, d = if alongX then one.d else left, wall = one.wall })
+		end
+	end
+	part:Destroy()
+end
+
+local function breach(now: Scene, breaches: { Smash.Breach }, x: number, z: number)
+	local list = if #breaches > 0 then fixtures(now) else {}
+	for _, one in breaches do
+		local gone = one.gone
+		local alongX = one.wall.w >= one.wall.d
+		local from, to = if alongX then gone.x - gone.w / 2 else gone.z - gone.d / 2, if alongX then gone.x + gone.w / 2 else gone.z + gone.d / 2
+		local tall = 12
+		for i = #list, 1, -1 do
+			local item = list[i]
+			local across, middle, long = if alongX then item.z - gone.z else item.x - gone.x, if alongX then item.x else item.z, if alongX then item.w else item.d
+			if math.abs(across) > 2.2 or middle + long / 2 <= from + 0.05 or middle - long / 2 >= to - 0.05 then
+				continue
+			elseif long > 9 and (item.part.Name ~= "Truss") then
+				table.remove(list, i)
+				if item.part.Name == "Wall" then
+					tall = item.h
+				end
+				cut(list, item, alongX, from, to)
+			elseif middle > from - 0.5 and middle < to + 0.5 then
+				table.remove(list, i)
+				item.part:Destroy()
+			end
+		end
+		for _, piece in one.left do -- a torn edge where the wall goes on
+			local side = if alongX then math.sign(piece.x - gone.x) else math.sign(piece.z - gone.z)
+			local at = if side > 0 then to else from
+			local spot = now.map.place(if alongX then Vector3.new(at, -0.1, gone.z) else Vector3.new(gone.x, -0.1, at)).Position
+			local away = CapsuleService.Threshold:VectorToWorldSpace(if alongX then Vector3.new(side, 0, 0) else Vector3.new(0, 0, -side)) -- into the hole
+			ShopDress.Put(now.map.folder, "EdgeWall", CFrame.lookAlong(spot, away) * CFrame.Angles(0, math.pi, 0), Vector3.new(1, tall / 16, 1), true)
+		end
+		local way = now.map.place(Vector3.zero):VectorToWorldSpace(if alongX then Vector3.new(0, 0, math.sign(gone.z - z)) else Vector3.new(-math.sign(gone.x - x), 0, 0))
+		burst(now, "Wall", now.map.place(Vector3.new(gone.x, 0, gone.z)).Position, Vector3.new(math.max(gone.w, gone.d), tall, 1), way)
+		if SmashService.Noise then
+			SmashService.Noise(now.map.place(Vector3.new(gone.x, 1, gone.z)).Position, 100)
+		end
+	end
+end
+
+-- Breaks the inner walls in this square of the map.
+function SmashService.Breach(x: number, z: number, size: number)
+	local now = scene
+	if now then
+		breach(now, Smash.breach(now.state, { x = x, z = z, w = size, d = size }), x, z)
+	end
+end
+
+-- Sweeps away what hangs and stands around that is nobody's furniture: door frames, pillars, litter.
+function SmashService.Clear(x: number, z: number, radius: number)
+	local now = scene
+	local list = if now then fixtures(now) else {}
+	for i = #list, 1, -1 do
+		local item = list[i]
+		if (item.x - x) ^ 2 + (item.z - z) ^ 2 < radius ^ 2 and math.max(item.w, item.d) < 13 and item.part.Name ~= "Wall" and item.part.Name ~= "WallTrim" and Smash.Keep < math.sqrt(item.x ^ 2 + item.z ^ 2) then
+			table.remove(list, i)
+			item.part:Destroy()
+		end
+	end
+end
+
+function SmashService.Open(x: number, z: number): boolean -- is there a hole in the roof up here?
+	return scene ~= nil and scene.open[`{x // TILE},{z // TILE}`] == true
+end
+
+-- Opens the roof around this spot, in whole tiles. The sky shines in from now on.
+function SmashService.Roof(x: number, z: number, size: number)
+	local now = scene
+	if not now or #now.roofs == 0 then
+		return
+	end
+	local new, middle = {}, Vector3.zero
+	for column = math.floor((x - size / 2) / TILE + 0.5), math.floor((x + size / 2) / TILE - 0.5) do
+		for row = math.floor((z - size / 2) / TILE + 0.5), math.floor((z + size / 2) / TILE - 0.5) do
+			local key, cx, cz = `{column},{row}`, (column + 0.5) * TILE, (row + 0.5) * TILE
+			if not now.open[key] and cz > 0 and math.sqrt(cx * cx + cz * cz) > Smash.Keep + 5 then
+				local hole, hit = { x = cx, z = cz, w = TILE, d = TILE }, false
+				for i = #now.roofs, 1, -1 do
+					local roof = now.roofs[i]
+					local left = Smash.carve(roof.rect, hole)
+					if #left ~= 1 or left[1] ~= roof.rect then
+						hit = true
+						table.remove(now.roofs, i)
+						for _, rect in left do
+							local part = roof.part:Clone()
+							local y = CapsuleService.Threshold:PointToObjectSpace(roof.part.Position).Y
+							part.Size, part.CFrame = Vector3.new(rect.w, roof.part.Size.Y, rect.d), now.map.place(Vector3.new(rect.x, y, rect.z))
+							for _, art in part:GetChildren() do
+								if art:IsA("Texture") then -- the pattern stays where it was
+									art.OffsetStudsU += (rect.x - rect.w / 2) - (roof.rect.x - roof.rect.w / 2)
+									art.OffsetStudsV += (rect.z - rect.d / 2) - (roof.rect.z - roof.rect.d / 2)
+								end
+							end
+							part.Parent = roof.part.Parent
+							table.insert(now.roofs, { part = part, rect = rect })
+						end
+						roof.part:Destroy()
+					end
+				end
+				if hit then
+					now.open[key] = true
+					middle += Vector3.new(cx, 0, cz)
+					table.insert(new, { column = column, row = row, x = cx, z = cz })
+				end
+			end
+		end
+	end
+	if #new == 0 then
+		return
+	end
+	local list = fixtures(now)
+	local top = now.map.top
+	for _, tile in new do
+		for i = #list, 1, -1 do
+			local item = list[i]
+			if not item.wall and item.y - item.h / 2 > 8 and math.abs(item.x - tile.x) < TILE / 2 + math.min(item.w / 2, 6) and math.abs(item.z - tile.z) < TILE / 2 + math.min(item.d / 2, 6) then
+				table.remove(list, i)
+				item.part:Destroy()
+			end
+		end
+		for side, way in { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } } do
+			local other = `{tile.column + way[1]},{tile.row + way[2]}`
+			local mine, theirs = `{tile.column},{tile.row},{side}`, `{other},{if side % 2 == 1 then side + 1 else side - 1}`
+			if now.edges[theirs] then
+				now.edges[theirs]:Destroy()
+				now.edges[theirs] = nil
+			end
+			if not now.open[other] then
+				local home = Instance.new("Folder")
+				home.Name, home.Parent = "Edge", now.map.folder
+				local spot = now.map.place(Vector3.new(tile.x + way[1] * TILE / 2, top, tile.z + way[2] * TILE / 2)).Position
+				local away = CapsuleService.Threshold:VectorToWorldSpace(Vector3.new(way[1], 0, -way[2])) -- into the hole
+				ShopDress.Put(home, "EdgeRoof", CFrame.lookAlong(spot, away) * CFrame.Angles(0, math.pi, 0), nil, true)
+				now.edges[mine] = home
+			end
+		end
+	end
+	middle /= #new
+	local world = now.map.place(Vector3.new(middle.X, top, middle.Z)).Position
+	burst(now, "Roof", world, Vector3.new(math.sqrt(#new) * TILE, top, math.sqrt(#new) * TILE))
+	for _, sky in now.skies do
+		if (sky - middle).Magnitude < 26 then
+			return
+		end
+	end
+	if #now.skies < SKIES then
+		table.insert(now.skies, middle)
+		local sky = Instance.new("Part")
+		sky.Name, sky.Size, sky.CFrame, sky.Transparency = "Sky", Vector3.new(16, 0.2, 16), now.map.place(Vector3.new(middle.X, top + 1, middle.Z)), 1
+		sky.Anchored, sky.CanCollide, sky.CanTouch, sky.CanQuery, sky.CastShadow = true, false, false, false, false
+		local light = Instance.new("SurfaceLight")
+		light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, top + 12, 60, 0.95, Color3.fromHex("A9C2FF"), false, sky
+		sky.Parent = now.map.folder
+	end
 end
 
 -- Keeps a creature's floor up to date, see Smash.watch.
@@ -89,8 +332,9 @@ function SmashService.Ram(mind: any, floor: any, x: number, z: number, body: num
 	if not now then
 		return false
 	end
-	local free, fates = Smash.ram(now.state, mind, floor, x, z, body)
+	local free, fates, breaches = Smash.ram(now.state, mind, floor, x, z, body)
 	act(now, fates, mind)
+	breach(now, breaches, mind.x, mind.z)
 	return free
 end
 
@@ -101,12 +345,11 @@ function SmashService.Knock(index: number, x: number, z: number, by: any?)
 	end
 end
 
--- Something heavy came down here.
-function SmashService.Crush(at: Vector3, radius: number)
+-- Something heavy came down here. mighty: heavy enough for anything.
+function SmashService.Crush(x: number, z: number, radius: number, mighty: boolean?)
 	local now = scene
 	if now then
-		local x, z = toMap(at)
-		act(now, Smash.crush(now.state, x, z, radius))
+		act(now, Smash.crush(now.state, x, z, radius, mighty))
 	end
 end
 
