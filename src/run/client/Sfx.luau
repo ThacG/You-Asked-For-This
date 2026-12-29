@@ -14,14 +14,15 @@ function Sfx.make(file: string, volume: number): AudioPlayer
 		out = output
 	end
 	local player, wire = Instance.new("AudioPlayer"), Instance.new("Wire")
-	player.Name, player.Asset, player.Volume = file, `{BASE}{file}.mp3`, volume
+	player.Name, player.Asset, player.Volume = file, if string.find(file, "://", 1, true) then file else `{BASE}{file}.mp3`, volume
 	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, output, player
 	player.Parent = SoundService
 	return player
 end
 
-function Sfx.play(file: string, volume: number)
+function Sfx.play(file: string, volume: number, speed: number?)
 	local player = Sfx.make(file, volume)
+	player.PlaybackSpeed = speed or 1
 	player.Ended:Once(function()
 		player:Destroy()
 	end)

@@ -6,7 +6,7 @@ local Stimuli = require(script.Parent.Stimuli)
 
 local Brain = {}
 
-export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, lookX: number?, lookZ: number? } -- speed is measured, not claimed
+export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, lookX: number?, lookZ: number? } -- speed is measured, not claimed. unlit: no torch, in the dark
 export type Known = { id: any, x: number, z: number, at: number, seen: boolean, gait: string } -- the last thing noticed about someone
 export type World = {
 	floor: Grid.Floor, now: number, people: { Person }, noises: Stimuli.List, crew: number,
@@ -22,6 +22,7 @@ export type Mind = {
 }
 
 Brain.Forget = 20 -- seconds
+Brain.Unlit = 0.42 -- in a blackout they see this much less far when your torch is off
 Brain.Loud = { Sprint = 48, Walk = 26 } -- how far footsteps carry
 
 function Brain.new(x: number, z: number, seed: number): Mind
@@ -74,7 +75,8 @@ function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise 
 		-- Something that is after you and this close does not lose you because you duck or it turns its head.
 		local hot = mind.mode == "Chase" and mind.target == person.id and far < 14
 		local ducked = person.crouched and not hot
-		if far > (if ducked then senses.crouched else senses.sight) then
+		local reach = if ducked then senses.crouched else senses.sight
+		if far > (if person.unlit and not hot then reach * Brain.Unlit else reach) then
 			continue
 		end
 		local inView = hot or far < 0.1 or (dx * lookX + dz * lookZ) / far >= senses.view

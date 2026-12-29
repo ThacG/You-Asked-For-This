@@ -33,7 +33,7 @@ These came up while building. Say which ones to change.
 | Pressing LEAVE | Works once the job is done. The doors shut after 10 seconds, or 3 when everyone is aboard. |
 | Capsule damage | Changes only the status screen |
 | Someone left the game before the run ended | They still get their locker. Cargo and contract pay are split between the players present. |
-| Contract offers | A tie, or no votes, takes the first one listed |
+| Contract offers | Gone since 30 December 2026. The crew [writes the contract](../plans/SUPERMARKET_SLICE.md). |
 | More threats | More loot to grab |
 | Crew members | Walk through each other, so nobody can block the door |
 

@@ -12,6 +12,12 @@ local State = require(Client:WaitForChild("State"))
 
 local GaitController = {}
 
+-- How far from the right edge the touch buttons end: just left of Roblox's jump button, which is bigger on a tablet.
+function GaitController.Column(): number
+	local view = workspace.CurrentCamera.ViewportSize
+	return if math.min(view.X, view.Y) > 500 then 193 else 118
+end
+
 local player = Players.LocalPlayer
 local want = "Walk"
 local held = true -- false when a single press started it, so standing still ends it
@@ -78,7 +84,7 @@ local function build(): ScreenGui
 	Kit.fit(gui, under)
 	-- Beside the jump button, where the right thumb already is.
 	local pad = Kit.box(gui, 0, 0, 76, 160, Kit.CHARCOAL)
-	pad.Name, pad.BackgroundTransparency, pad.AnchorPoint, pad.Position, pad.Visible = "Touch", 1, Vector2.new(1, 1), UDim2.new(1, -118, 1, -14), false
+	pad.Name, pad.BackgroundTransparency, pad.AnchorPoint, pad.Position, pad.Visible = "Touch", 1, Vector2.new(1, 1), UDim2.new(1, -GaitController.Column(), 1, -14), false
 	for i, name in { "Sprint", "Sneak" } do
 		local button = Kit.button(pad, name:upper(), 0, (i - 1) * 82, 76, 76, Kit.IVORY, Kit.CHARCOAL, 16, function()
 			toggle(name)
@@ -90,6 +96,7 @@ local function build(): ScreenGui
 	end
 	Kit.fit(gui, pad)
 	local function show()
+		pad.Position = UDim2.new(1, -GaitController.Column(), 1, -14)
 		pad.Visible = UserInputService.PreferredInput == Enum.PreferredInput.Touch and State.get("Phase") == "Contract"
 	end
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(show)

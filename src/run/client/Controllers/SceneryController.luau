@@ -159,7 +159,8 @@ local function wanted(): string
 	local phase = State.get("Phase")
 	local left = State.left()
 	local name = BY_DEPTH[math.clamp(State.get("Depth") or 1, 1, #BY_DEPTH)]
-	return if phase == "Contract" or (phase == "Travel" and (left == nil or left < LAND)) then name .. "Parked" else name
+	local landed = State.get("Depth") == 1 and (phase == "Write" or phase == "Reveal" or phase == "Travel") -- the film ends on the ground
+	return if phase == "Contract" or landed or (phase == "Travel" and (left == nil or left < LAND)) then name .. "Parked" else name
 end
 
 local function parked(): boolean

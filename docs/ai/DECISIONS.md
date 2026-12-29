@@ -4,6 +4,13 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-30 | Agents may commit and push whenever they want. Merging to main, force pushing, publishing and uploading assets still need a yes. | Direction from Thac. Replaces the two older entries about committing and pushing below. |
+| 2026-12-30 | Problems and surprises are universal: they work on any map, with any monster and any target | Direction from Thac, because many more of each are coming |
+| 2026-12-30 | Players write the contract: one word per blank, with a dice for a random fitting word. Replaces the three ready-made offers. | Thac's idea of the game. Whole sentences are cut to one word. |
+| 2026-12-30 | Known words are printed in our own spelling. Unknown words go through Roblox's text filter on the server, are shown once and never saved. | Roblox requires filtering for text that other players see |
+| 2026-12-30 | A word the game does not know is printed, crossed out and replaced | Any word can be typed without making a contract that does not exist |
+| 2026-12-30 | What gets harder: a fiercer dinosaur, fewer lamps and less time at depth 2, a problem added by head office at depth 3. Depths 4 and 5 are designed only. | Chosen by Claude Code, because Thac asked it to decide |
+| 2026-12-30 | Phases 1 to 3 of the supermarket are good enough to build on | Thac's second playtest |
 | 2026-12-29 | The looks are shop B, the dark megastore, dinosaur B, the armoured guard, and chicken C, the decorated rooster | Chosen by Thac |
 | 2026-12-29 | The shop is as detailed as possible and still generated, with as many models as Roblox can hold | Requested by Thac |
 | 2026-12-29 | The dinosaur bites while running and aims its charge at where you are heading. Turning back as it lets go is the way out. | Thac found the attacks too slow to hit anyone who kept moving |

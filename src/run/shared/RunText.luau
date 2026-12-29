@@ -11,17 +11,25 @@ function RunText.clock(seconds: number): string
 	return if left >= 60 then string.format("%d:%02d", left // 60, left % 60) else `{left}s`
 end
 
-RunText.Twists = {
-	LowGravity = { name = "LOW GRAVITY", tip = "Loot floats. Jump for it." },
-	Talker = { name = "TALKING OBJECTIVE", tip = "It tells threats where you are." },
+RunText.Twists = { -- short is for the line under the clock, which holds about 36 characters
+	LowGravity = { name = "LOW GRAVITY", tip = "Loot floats. Jump for it.", short = "Jump for the loot." },
+	Slippery = { name = "SLIPPERY FLOORS", tip = "Brake early. The dinosaur slides too.", short = "Brake early." },
+	Blackout = { name = "BLACKOUT", tip = "Your torch gives you away. Switch it off to hide.", short = "Torch off to hide." },
+	Overtime = { name = "OVERTIME", tip = "15% less time, 25% more pay.", short = "Hurry up." },
+	Talker = { name = "LOUD CHICKEN", tip = "It tells the dinosaur where it is. And you, too.", short = "It tells on you." },
 }
+
+-- Head office is out of whatever the crew asked for. The second word is what they get.
+RunText.Substitutes = { "Out of stock. You get a %s.", "Never heard of it. A %s will do.", "Too expensive. Enjoy the %s.", "Recalled. Replaced by a %s." }
+RunText.NoSuchProblem = "Not a listed problem, so:"
 
 RunText.Phases = {
 	Boarding = "WAITING FOR THE CREW",
+	Write = "WRITE YOUR CONTRACT",
+	Reveal = "THE CONTRACT",
 	Travel = "ON THE WAY",
 	Contract = "ON THE JOB",
 	Vote = "RETURN OR GO DEEPER?",
-	Offer = "PICK THE NEXT CONTRACT",
 	Ended = "RUN OVER",
 }
 
@@ -52,6 +60,7 @@ RunText.Notices = {
 	Leaving = { "DOORS CLOSING", "Get aboard now.", "danger" },
 	NotDone = { "NOT YET", "Bring it aboard first.", "info" },
 	Late = { "WELCOME BACK", "Your seat and locker are where you left them.", "good" },
+	Censored = { "HEAD OFFICE SAID NO", "Your word was not printed. The dice picked one.", "info" },
 	SaveFailed = { "PAY IS LATE", "It is safe and arrives in the lobby.", "warn" },
 } :: { [string]: { string } }
 
@@ -72,6 +81,7 @@ RunText.Chicken = {
 	Peep = { "...bk." },
 	Pant = { "*huff* *huff*", "*wheeze*" },
 	Caught = { "BA-GAWK!" },
+	Tattle = { "OVER HERE! CHICKEN! RIGHT HERE!", "I HEARD FOOTSTEPS! DID YOU HEAR FOOTSTEPS?", "GOOD EVENING, SHOPPERS!", "SOMEBODY IS SNEAKING! BADLY!" },
 	Carried = { "HELP! POULTRY THEFT!", "BOK! UNION REP! BOK!", "THIS IS NOT IN MY CONTRACT!", "PUT ME DOWN, INTERN!" },
 } :: { [string]: { string } }
 -- What loss prevention has to say. One line for every sound it makes.
@@ -86,7 +96,7 @@ RunText.Dinosaur = {
 	Munch = { "Evidence. Delicious." },
 } :: { [string]: { string } }
 
-RunText.Tips = { "Listen for clucking and follow the feathers.", "Sneak up behind it, slowly.", "It tires after a long run. Do not give up.", "Drop food near it and wait.", "Loss prevention is big. Staff doors are small.", "It hears running, and things that fall.", "It loves fish.", "It charges where you are heading. Turn back as it lets go.", "Heavy things slow you down.", "Drop what you carry with G and run." }
+RunText.Tips = { "Listen for clucks, follow feathers.", "Sneak up behind it, slowly.", "A long chase tires the chicken.", "Drop food near it and wait.", "It is too big for staff doors.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Heavy things slow you down.", "Drop what you carry and run." }
 
 RunText.Chatter = {
 	Lure = { "OVER HERE! THEY'RE OVER HERE!", "HELLO? YES, THEY'RE NEAR THE SHELVES!", "I CAN SEE THEM! LOUDLY!", "WARMER. WARMER. RIGHT THERE!", "THIS ONE IS SNEAKING. BADLY." },

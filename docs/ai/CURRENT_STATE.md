@@ -1,8 +1,8 @@
-# Current state · 29 December 2026
+# Current state · 30 December 2026
 
 ## Current playable
 
-One server-built supermarket, one capture mechanic and 16 deterministic combinations of objective label, bird, hazard and timer. Extraction by one player can complete the contract for the group. The design backlog and blank-entry proposal are future work. The Boss's Desk lobby is built in a private local place and is not part of the game yet. The Scrapyard Launchpad lobby was dropped by Thac.
+One server-built supermarket, one capture mechanic and 16 deterministic combinations of objective label, bird, hazard and timer. Extraction by one player can complete the contract for the group. The design backlog is future work. The Boss's Desk lobby is built in a private local place and is not part of the game yet. The Scrapyard Launchpad lobby was dropped by Thac.
 
 The **capsule run** is the new direction and lives in its own local place: launch, contract, storage, vote and three depths. The default Rojo project and the cloud place do not contain it.
 
@@ -13,7 +13,8 @@ The **capsule run** is the new direction and lives in its own local place: launc
 | HUD | Implemented as one status label. Touch layout untested. |
 | Capsule run, steps 1 to 5 | Runtime tested on 29 December 2026 with one player and two simulated players, in plain parts. Real teleports, saves, phones and controllers are unproven. See the [test page](../testing/CAPSULE_RUN_TEST.md). |
 | Loading screen and cinematic | Runtime tested with one player, on desktop and phone sizes. The screen follows Thac's reference. The rebuilt 11.4 second film has sound and effects and ran at 60 fps. It is in the run lab only. Skip, respawning and reduced shaking work with it too. See the [plan](../plans/LOADING_SEQUENCE.md). |
-| Generated supermarket | Phases 1 to 3 runtime tested, Studio only: the shop, the chicken, a scarier dinosaur, four item slots, heavy items, and carrying downed teammates with two simulated players. The shop is now dressed with 190 modelled parts and both animals are restyled, tested with one player and with two simulated players. Waiting for Thac's second playtest. See the [plan](../plans/SUPERMARKET_SLICE.md). |
+| Generated supermarket | Phases 1 to 3 runtime tested, Studio only: the shop, the chicken, a scarier dinosaur, four item slots, heavy items, and carrying downed teammates with two simulated players. The shop is now dressed with 190 modelled parts and both animals are restyled, tested with one player and with two simulated players. Thac's second playtest passed. See the [plan](../plans/SUPERMARKET_SLICE.md). |
+| Writing the contract | Runtime tested on 30 December 2026 with one player and two simulated players, Studio only. One word per blank, a dice, five problems and three depths that get harder. The on-screen keyboard, a real controller and Roblox's text filter are unproven. See the [plan](../plans/SUPERMARKET_SLICE.md). |
 | Capsule interior, space view, loot, shop and animal models, Flare effects | Runtime tested in Studio with local preview files. Nothing is uploaded, so nobody else can see them yet. |
 | Elevator interaction with animation and effects | Retired. One-client test passed in the private lab. Files stay for reference. |
 | [Scrapyard lobby](../maps/ScrapyardLobby/BRIEF.md) space, models and launch effect | Runtime tested with one desktop client in the private lab. All five capsules launched and reset, two overlapped, and a launch pressed from off the deck was refused. Not uploaded and not in the cloud place. |
@@ -44,4 +45,4 @@ A single client triggered the real prompt. A distant request failed, one of two 
 
 ## Next milestone
 
-Thac plays it a second time. That playtest of the [supermarket](../plans/SUPERMARKET_SLICE.md) decides whether it is fun. Phase 4, events and twists, waits for that. A published private test for real teleports, saves and phones follows later. Open Cloud is configured for Asset Studio exports, and the only recorded uploads are the toolbox, the DoubleG icon and five interface pictures. The game has not been published. Private mesh URLs are version-specific and need restaging after Studio updates. Draft is still installed under Downloads, so preserve its folder until a planned relocation. See [handoff](HANDOVER.md) for the current step.
+Thac plays the new contract writing. After that come surprises during a contract, then more things to catch, monsters and places. See the [plan](../plans/SUPERMARKET_SLICE.md). A published private test for real teleports, saves and phones follows later. Open Cloud is configured for Asset Studio exports, and the only recorded uploads are the toolbox, the DoubleG icon and five interface pictures. The game has not been published. Private mesh URLs are version-specific and need restaging after Studio updates. Draft is still installed under Downloads, so preserve its folder until a planned relocation. See [handoff](HANDOVER.md) for the current step.

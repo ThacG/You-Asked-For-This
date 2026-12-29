@@ -202,12 +202,21 @@ function ContractService.Load(newSheet: any)
 	local random = Random.new(sheet.seed)
 	-- The generated shop is for Studio until its playtest passes: Workspace attribute BigShop.
 	local big = sheet.spec.location == "Supermarket" and RunService:IsStudio() and workspace:GetAttribute("BigShop") == true
-	map = (require :: any)(script.Parent.Parent.Maps[if big then "BigShop" else sheet.spec.location]).Build(CapsuleService.Threshold, sheet.seed)
+	map = (require :: any)(script.Parent.Parent.Maps[if big then "BigShop" else sheet.spec.location]).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery") })
 	if map.seconds then -- a bigger map needs a longer clock, with the same cuts
 		sheet.share = sheet.share or sheet.seconds / RunConfig.ContractTime
 		sheet.seconds, sheet.big, sheet.threats = math.floor(map.seconds * sheet.share + 0.5), true, 1
 		sheet.spec = table.clone(sheet.spec)
 		sheet.spec.target = "Chicken" -- the only animal that can live in there so far
+	end
+	for _, twist in { "Slippery", "Blackout" } do -- clients do the sliding and the darkness, see SlipController and MoodController
+		map.folder:SetAttribute(twist, has(twist))
+	end
+	if has("Blackout") then
+		map.folder:SetAttribute("Dark", true)
+	end
+	for _, player in Players:GetPlayers() do
+		player:SetAttribute("TorchOff", nil)
 	end
 	map.folder:SetAttribute("Turn", CapsuleService.Threshold) -- clients need it to place threats
 	map.folder.Parent = workspace
@@ -234,7 +243,7 @@ function ContractService.Load(newSheet: any)
 	end
 
 	if map.calm then
-		bird = CreatureService.Load(map, sheet.seed, sheet.depth)
+		bird = CreatureService.Load(map, sheet.seed, sheet.depth, { slick = has("Slippery"), dark = has("Blackout"), loud = has("Talker") })
 	else
 		bird = makeBird(map.place(map.objective[random:NextInteger(1, #map.objective)]))
 	end

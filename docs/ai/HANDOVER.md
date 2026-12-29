@@ -13,34 +13,33 @@ Codex and Claude Code alternate on this repository. When one reaches its usage l
 
 Update the section below before stopping and after each milestone, since a limit can arrive without warning. Record what is verified, what is only assumed, the next step, anything waiting on Thac or Mint, and local files outside Git. Leave uncommitted work described here. Name the agent in the commit trailer. Never record keys, tokens or session IDs.
 
-## Latest session · 29 December 2026 · Claude Code
+## Latest session · 30 December 2026 · Claude Code
 
-Thac picked shop B, dinosaur B and chicken C, and asked for a very detailed shop that is still generated, faster dinosaur attacks, a full outer-space view, and a finished film that stays clear of the capsule doors. **All of it is built and tested**, and the capsule now has a modelled outside too. The PC hung at 22:42 during a test run. Nothing was lost.
+Thac's second playtest passed: the shop, the dinosaur and the darkness are good. Thac then asked for a commit of everything, a dice button, one word per blank, my choice of what gets harder with depth, and step 1. **Step 1, writing the contract, is built and tested. Depths 4 and 5 are only designed.**
 
 | Work | State |
 | --- | --- |
-| Shop, animals, attacks, space view, film, capsule outside | Runtime tested with one and two players. [Results](../plans/SUPERMARKET_SLICE.md) |
-| Rule tests on the final code | 61 run, 60 shops, 38 chicken and 41 dinosaur checks pass |
-| Two simulated players on the final code | 60 rescue checks, left behind three times, and the old shop all pass |
+| Form, dice, reading out, five problems, harder depths 2 and 3 | Runtime tested with one and two players. [Results](../plans/SUPERMARKET_SLICE.md) |
+| Rule tests on the final code | 75 run, 60 shops, 38 chicken and 45 dinosaur checks pass |
+| Two simulated players on the final code | 67 writing and rescue checks, left behind three times, and 51 old-shop checks pass |
 
-**Next step:** Thac's second playtest. Phase 4, events and twists, waits for a good verdict.
+**Next step:** Thac plays it. Then step 2 of the plan, surprises during a contract.
 
-**Before any two-player test, check that about 8 GB of memory is free.** The test opens three more Studio windows and used about 5 GB. With a Roblox game, Medal and Discord open it ran out, which is the likely cause of the hang. Close other programs first and run one check at a time.
+**Before any two-player test, check that about 8 GB of memory is free.** The test opens three more Studio windows and used about 5 GB. Running out likely caused the hang on 29 December. Run one check at a time.
 
 **Needed from Thac or Mint**
 
-- A second playtest
+- A playtest of the contract writing
 - Approval to upload: about 325 mesh pieces, their pictures and 22 sounds
 - A HUD choice and approval of [UI style](../art/UI_STYLE.md). The run uses plain placeholder panels until then.
 - A verdict on the lobby
-- Permission to create a private run place, for real teleports and saves
+- Permission to create a private run place, for real teleports, saves and the text filter
 - The game server size set to 4 in Creator Hub
-- A quick check with a real controller and a real phone
-- Permission to commit
+- A quick check with a real controller and a real phone, including typing in the form
 
-**Git:** nothing from this session or the Boss's Desk build is committed. Thac asked for no commit or push, so wait for a clear yes.
+**Git:** the lobby and the run up to the second playtest are committed in 50fa78c, a556500, 342455e and 859a2da. The contract writing is the commit after those. Thac allows committing and pushing at any time.
 
-**Capsule run code:** the shop rules are in src/run/server/Shop/Layout.luau, the solid parts in src/run/server/Maps/BigShop.luau, and the models placed over them in ShopDress.luau beside it. Creature brains are in src/run/server/Creatures without any Roblox parts, CreatureService puts them in the map, CarryService handles rescues. StorageService owns the slots. On the client, CreatureController draws the animals, SceneryController the space view and cabin light, MoodController the shop's lamps, MirrorController the reflections in the wet floor (off on touch devices), and Fx.luau every Flare effect. The Workspace attribute BigShop turns the new shop on, in Studio only. Run rules and services are in src/run, shared saves, teleports and the loading screen in src/common, the film in src/run/first (Cinematic.luau for the shots, Sets.luau for the scenery), launch and rejoin in src/lobby. RunPlace and LobbyPlace are 0, which keeps every teleport a labelled stand-in. The lab holds a test-only script called RunDrive that is not in the repository.
+**Capsule run code:** a run goes Boarding, Write, Reveal, Travel, Contract, Vote, and back to Write. The words and their matching are in src/run/shared/Blanks.luau, turning them into a contract in src/run/server/Desk.luau, the text filter in RunDirector, and the form in WriteController on the client. SlipController does the slippery floors. The shop rules are in src/run/server/Shop/Layout.luau, the solid parts in src/run/server/Maps/BigShop.luau, and the models placed over them in ShopDress.luau beside it. Creature brains are in src/run/server/Creatures without any Roblox parts, CreatureService puts them in the map, CarryService handles rescues. StorageService owns the slots. On the client, CreatureController draws the animals, SceneryController the space view and cabin light, MoodController the shop's lamps, blackouts and torches, MirrorController the reflections in the wet floor (off on touch devices), and Fx.luau every Flare effect. The Workspace attribute BigShop turns the new shop on, in Studio only. Run rules and services are in src/run, shared saves, teleports and the loading screen in src/common, the film in src/run/first (Cinematic.luau for the shots, Sets.luau for the scenery), launch and rejoin in src/lobby. RunPlace and LobbyPlace are 0, which keeps every teleport a labelled stand-in. The lab holds a test-only script called RunDrive that is not in the repository.
 
 **Lab places, outside Git**
 
@@ -64,7 +63,7 @@ Thac picked shop B, dinosaur B and chicken C, and asked for a very detailed shop
 
 Bake the effects, skies and shop surfaces with `flare bake` on vfx/CapsuleRun, vfx/SpaceSky and vfx/ShopSurfaces. The capsule stage script copies them too. The first dinosaur and chicken are in assets/.local/Creatures/first. LightingStyle is Realistic, a place setting that must be set in Edit. Sounds are in assets/.local/Creatures/audio.
 
-**Traps:** a night ClockTime turns the space sky black, so it stays at 14. Studio does not load local pictures into MaterialVariants, so surfaces are plain Textures. Anything behind Glass material hides pictures and particles, so the window pane is plain plastic. Call Body.unseat before moving a player by script, because a seated player drags the seat along.
+**Traps:** a night ClockTime turns the space sky black, so it stays at 14. Studio does not load local pictures into MaterialVariants, so surfaces are plain Textures. Anything behind Glass material hides pictures and particles, so the window pane is plain plastic. Call Body.unseat before moving a player by script, because a seated player drags the seat along. Lights without shadows shine through walls, so aim them away from rooms. Phones on the lowest graphics level clip bright walls to white. The Studio test tool sends controller buttons as keyboard keys, so it cannot test them.
 
 **Boss's Desk lobby:** finished and waiting for review. The [brief](../maps/BossDeskLobby/BRIEF.md) has the numbers and the [map README](../../maps/BossDeskLobby/README.md) rebuilds it. The widest view draws about 665,000 triangles, so measure on a phone before any upload. The default Rojo project does not map src/lobby or src/run, so the cloud place is unaffected.
 

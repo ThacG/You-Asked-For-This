@@ -112,7 +112,12 @@ local function mapBoard(board: BasePart, plan: Layout.Plan)
 	gui.Parent = board
 end
 
-function BigShop.Build(threshold: CFrame, seed: number): any
+-- lamps: share of the usual lamps that still work. sealed: nobody may jump over the walls. slick: freshly mopped.
+export type Options = { lamps: number?, sealed: boolean?, slick: boolean? }
+
+function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
+	local want: Options = options or {}
+	local working = want.lamps or 1
 	local plan = Layout.plan(seed)
 	local dressed = ShopDress.Load()
 	local folder = Instance.new("Folder")
@@ -164,7 +169,7 @@ function BigShop.Build(threshold: CFrame, seed: number): any
 			for row = 0, room.h - 1 do
 				local x, z = room.box.x - room.box.w / 2 + (column + 0.5) * Layout.Cell, room.box.z - room.box.d / 2 + (row + 0.5) * Layout.Cell
 				local roll = lit:NextNumber()
-				local state = if room.kind == "Entrance" then "Exit" elseif roll < 0.5 or (room.kind == "Checkouts" and column == 1) then "On" elseif roll < 0.68 then "Flicker" else "Dead"
+				local state = if room.kind == "Entrance" then "Exit" elseif roll < 0.5 * working or (room.kind == "Checkouts" and column == 1) then "On" elseif roll < 0.68 * working then "Flicker" else "Dead"
 				local lamp = block(places[room.id], "Lamp", Vector3.new(9, 0.5, 2.2), Vector3.new(x, 18.6, z), color, { Material = Enum.Material.Neon, CanCollide = false, CastShadow = false })
 				local light = Instance.new("SurfaceLight")
 				light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows = Enum.NormalId.Bottom, 34, 125, if state == "Exit" then 1 else 1.5, lamp.Color, false
@@ -218,6 +223,33 @@ function BigShop.Build(threshold: CFrame, seed: number): any
 		-- The map runs mirrored along X, so the side with the smaller X looks towards +X in the world.
 		sign(plate, if alongX then Enum.NormalId.Front else Enum.NormalId.Right, Layout.Kinds[ahead.kind].name, PAPER, 110)
 		sign(plate, if alongX then Enum.NormalId.Back else Enum.NormalId.Left, Layout.Kinds[near.kind].name, PAPER, 110)
+	end
+
+	if want.sealed then -- in low gravity people jump as high as the walls, so what is above them is closed too
+		local function lid(w: number, d: number, x: number, z: number)
+			local top = if z < 0 then 40 else ROOF
+			block(shell, "Lid", Vector3.new(w, top - HIGH, d), Vector3.new(x, (top + HIGH) / 2, z), WALLS, { Transparency = 1, CanQuery = false, CastShadow = false })
+		end
+		for _, wall in plan.walls do
+			lid(wall.w, wall.d, wall.x, wall.z)
+		end
+		for _, link in plan.links do
+			if link.kind ~= "Open" then
+				lid(if link.along == "X" then link.width else 1.2, if link.along == "X" then 1.2 else link.width, link.x, link.z)
+			end
+		end
+	end
+	if want.slick then -- the lamps shine in it, phones included
+		for _, part in folder:GetDescendants() do
+			if part:IsA("BasePart") and part.Name == "Floor" then
+				part.Reflectance = 0.12
+				for _, art in part:GetChildren() do
+					if art:IsA("Texture") then
+						art.Transparency = 0.45
+					end
+				end
+			end
+		end
 	end
 
 	for _, thing in plan.things do

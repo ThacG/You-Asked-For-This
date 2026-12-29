@@ -4,7 +4,7 @@ The joke should be visible before the capsule doors open. An easy job acquires o
 
 ## Where this is going
 
-Thac's vision: players choose what happens, the game decides how, and the players deal with the consequences. The same contract should play differently every time, through generated maps, creatures that sense and decide, and events that react to each other. The first proof is one generated supermarket with a chicken and a dinosaur. See the [supermarket plan](plans/SUPERMARKET_SLICE.md), which waits for approval.
+Thac's vision: players choose what happens, the game decides how, and the players deal with the consequences. The same contract should play differently every time, through generated maps, creatures that sense and decide, and events that react to each other. The first proof is one generated supermarket with a chicken and a dinosaur. See the [supermarket plan](plans/SUPERMARKET_SLICE.md).
 
 ## Capsule run
 
@@ -16,7 +16,7 @@ The mixed-radix catalogue in src/shared/Contract.lua chooses objective, target, 
 
 ## Next iteration
 
-Let each crew member submit one blank at the contract board, then let a solo player fill the remaining slots. Offer approved catalogue entries first. Unknown suggestions should enter a moderated queue. Never run player text as instructions or scripts. Check reachability, party size, required tools, reset behaviour and time budget before admitting a combination.
+The crew already writes its own contract in the capsule run, one word per blank. Next come surprises during a contract, then more things to catch, monsters and places. Never run player text as instructions or scripts. Check reachability, party size, required tools, reset behaviour and time budget before adding a word that changes the game.
 
 ## Backlog
 

@@ -8,7 +8,7 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 
 1. Visual identity and lobby concept art. Done. The Scrapyard lobby was built and dropped. Thac chose concept v4A, the Boss's Desk.
 2. Lobby greybox and player flow. Done. Thac approved the plain layout.
-3. Room capsules and matchmaking, with a teleport to the real game. **Current.** The capsule run works in a private place. The generated shop, the chicken and the dinosaur are playable. Thac's first verdict was not fun yet. The answer to it, with the modelled shop, waits for a second playtest.
+3. Room capsules and matchmaking, with a teleport to the real game. **Current.** The capsule run works in a private place. The generated shop, the chicken and the dinosaur are playable. Thac's second playtest passed. Players now write the contract themselves, which waits for Thac to play it.
 4. Modular Blender environment assets
 5. Production-quality lobby. Built in a private place and waiting for Thac's review.
 6. Production supermarket map
@@ -27,15 +27,19 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | 1 | Party panel, CREW UP! | Tested | Replaces A and B. 36 checks with two simulated players. [Details](../testing/CAPSULE_UI_COMPARISON.md). Waiting for Thac's look. |
 | 1 | Upload five pictures | Tested | Done with Thac's approval. All five load in Studio. |
 | 1 | Pick a look for the shop, dinosaur and chicken | Implemented | Thac chose shop B, dinosaur B and chicken C |
-| 1 | Modelled shop, restyled animals, faster attacks, space view, finished film | Tested | One and two players. [Results](../plans/SUPERMARKET_SLICE.md). Waiting for Thac's second playtest. |
+| 1 | Modelled shop, restyled animals, faster attacks, space view, finished film | Tested | One and two players. [Results](../plans/SUPERMARKET_SLICE.md). Passed Thac's second playtest. |
+| 1 | Writing the contract, five problems, harder depths | Tested | One and two players. [Results](../plans/SUPERMARKET_SLICE.md). **Waiting for Thac to play it.** |
+| 1 | Surprises during a contract | Planned | Next step. Repairable power cuts, shutters, falling shelves and changes from head office. |
+| 1 | More things to catch, monsters and places | Planned | Until then three of the four blanks only change the words |
+| 2 | Depths 4 and 5 | Planned | Designed in the [plan](../plans/SUPERMARKET_SLICE.md) |
 | 1 | Rerun the two-player and old-shop checks | Tested | All pass. Keep about 8 GB of memory free for them. |
-| 1 | Capsule interior, window views, four slots, heavy items, Flare effects | Tested | [Results](../plans/SUPERMARKET_SLICE.md). Waiting for Thac's second playtest. |
+| 1 | Capsule interior, window views, four slots, heavy items, Flare effects | Tested | [Results](../plans/SUPERMARKET_SLICE.md). Passed Thac's second playtest. |
 | 2 | Capsule outside in the run | Tested | One airlock for all, with tanks and a top for each of the five capsules |
 | 1 | Upload models, pictures and sounds | Blocked | About 325 mesh pieces, their pictures and 22 sounds. The restyle is done. Needs Thac's approval. |
 | 1 | Capsule run, steps 1 to 5 | Tested | Thac's verdict: the map is too small and the threats too predictable. The rest stays. |
 | 1 | Supermarket phase 1, the generated shop | Tested | 200 shops pass every rule. [Results](../plans/SUPERMARKET_SLICE.md). Size approved by Thac. Not tried on a real phone. |
 | 1 | Supermarket phase 2, the chicken | Tested | 38 rule checks and played in Studio. [Results](../plans/SUPERMARKET_SLICE.md) |
-| 1 | Supermarket phase 3, the dinosaur and rescues | Tested | Made scarier after Thac's playtest. 41 rule checks now, and 60 rescue checks with two simulated players. **Waiting for the second playtest.** |
+| 1 | Supermarket phase 3, the dinosaur and rescues | Tested | Made scarier after Thac's playtest. 45 rule checks now, and rescue checks with two simulated players. Passed the second playtest. |
 | 1 | Published private test of the capsule run | Blocked | Needs Thac's approval to create a run place. Then fill in RunPlace and LobbyPlace in the two TravelService files. |
 | 2 | Clean up old run records | Planned | Finished runs stay saved forever for now |
 | 1 | Loading screen and film | Tested | Follows Thac's reference. Film rebuilt with six sounds and effects, 11.4 seconds. [Plan and checks](../plans/LOADING_SEQUENCE.md) |
@@ -49,7 +53,6 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | 2 | Align Rojo versions | Planned | CLI 7.7.0, Studio plugin 7.8.1 |
 | 3 | Pin Selene and StyLua for the repository | Planned | Rokit shims exist, but no project manifest lists the tools |
 | 3 | Correct the toolbox status light | Planned | Emission shifts mint towards cyan |
-| 3 | Contract blank entry at the contract board | Planned | See [design](../DESIGN.md) |
 | 3 | Replacement maps | Planned | Follow the [map workflow](../MAP_WORKFLOW.md) |
 | Done | Contract rules and catalogue | Tested | 16 configurations pass in Lua 5.4 |
 | Done | Supermarket greybox round | Implemented | No multiplayer evidence yet |

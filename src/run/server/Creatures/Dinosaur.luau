@@ -47,6 +47,11 @@ function Dinosaur.legs(crew: number, depth: number, alarm: boolean?): number
 	return math.min(19.4 + (math.clamp(crew, 1, 4) - 1) * 0.3 + (math.clamp(depth, 1, 5) - 1) * 0.3 + (if alarm then 0.6 else 0), 20.8)
 end
 
+-- 0 at the first depth. Every step down it rests less, forgets less and charges more often.
+local function deep(world: World): number
+	return math.clamp((world.depth or 1) - 1, 0, 4)
+end
+
 -- Its own floor: only what it can really reach from where it starts, so a staff room it cannot enter does not exist for it.
 function Dinosaur.floor(Layout: any, plan: any): Grid.Floor
 	local floor = Grid.new(Layout, plan, Dinosaur.Body)
@@ -139,7 +144,8 @@ end
 
 local function leave(mind: Mind, world: World)
 	Brain.become(mind, world.now, "Leave")
-	mind.deaf, mind.near, mind.until_ = world.now + 9, 0, world.now + 9
+	local peace = 9 - 2 * deep(world)
+	mind.deaf, mind.near, mind.until_ = world.now + peace, 0, world.now + peace
 	mind.hunger = 0
 	roam(mind, world, true)
 	Brain.say(mind, "Grumble", 30, world)
@@ -235,7 +241,7 @@ function Dinosaur.think(mind: Mind, world: World)
 	end
 
 	if not target then
-		mind.hunger = math.min(1, mind.hunger + 0.2 / (if world.alarm then 20 else 45))
+		mind.hunger = math.min(1, mind.hunger + 0.2 / (if world.alarm then 20 else 45) * (1 + 0.4 * deep(world)))
 	end
 
 	-- Never wait around at the capsule.
@@ -343,7 +349,7 @@ function Dinosaur.think(mind: Mind, world: World)
 		mind.stuck = math.max(0, mind.stuck)
 		local far0 = nature.home and Brain.away(mind, mind.den) > 150
 		if mind.stuck > 3.5 or now - mind.chasing > 32 * nature.chase or far0 then
-			mind.bored[id] = now + 10
+			mind.bored[id] = now + 10 - 2 * deep(world)
 			leave(mind, world)
 			return
 		end
@@ -523,7 +529,7 @@ local function attack(mind: Mind, world: World, prey: any, dt: number)
 				aim = prey -- they are about to turn a corner, so there is no point in running at the wall
 			end
 			steer(mind, aim, 9 * dt)
-			mind.run = Brain.away(mind, aim) + Dinosaur.Past
+			mind.run = Brain.away(mind, aim) + Dinosaur.Past * (if mind.slick then 2 else 1)
 		end
 		if since >= Dinosaur.Windup then
 			mind.hit, mind.speed = nil, 0
@@ -552,8 +558,8 @@ local function attack(mind: Mind, world: World, prey: any, dt: number)
 		if mind.hit or not free or mind.run <= 0 or since > 2 then
 			local crashed = not free and not mind.hit
 			mind.speed = 0
-			mind.chargeAt = now + 5.5 * nature.charge
-			mind.until_ = now + (if mind.hit then Dinosaur.Rest elseif crashed then Dinosaur.Stun else Dinosaur.Skid)
+			mind.chargeAt = now + 5.5 * nature.charge * (1 - 0.12 * deep(world))
+			mind.until_ = now + (if mind.hit then Dinosaur.Rest elseif crashed then Dinosaur.Stun else Dinosaur.Skid * (if mind.slick then 2.4 else 1))
 			Brain.become(mind, now, if mind.hit then "Proud" elseif crashed then "Stunned" else "Miss")
 			Brain.say(mind, if crashed then "Crash" else "Snort", 70, world)
 			mind.hit = nil

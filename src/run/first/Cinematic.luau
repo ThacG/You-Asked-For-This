@@ -44,7 +44,8 @@ end
 function Cinematic.wanted(): boolean
 	local state = ReplicatedStorage:FindFirstChild("RunState")
 	local phase = state and state:GetAttribute("Phase")
-	return (phase == nil or phase == "Boarding" or phase == "Travel") and (state :: any):GetAttribute("Depth") == 1
+	local writing = phase == "Write" and (state :: any):GetAttribute("EndsAt") ~= nil -- the others have started without you
+	return (phase == nil or phase == "Boarding" or phase == "Write") and not writing and (state :: any):GetAttribute("Depth") == 1
 end
 
 local function part(parent: Instance, size: Vector3, at: CFrame, color: Color3, props: { [string]: any }?): Part

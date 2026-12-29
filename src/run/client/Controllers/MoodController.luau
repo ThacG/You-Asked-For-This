@@ -6,9 +6,12 @@ local GuiService = game:GetService("GuiService")
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
+local GaitController = require(script.Parent:WaitForChild("GaitController"))
+local Kit = require(Client:WaitForChild("Kit"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local SceneryController = require(script.Parent:WaitForChild("SceneryController"))
 local State = require(Client:WaitForChild("State"))
@@ -17,6 +20,9 @@ local MoodController = {}
 
 -- The clock stays at midday: at midnight Studio would black out the stars outside the window.
 local NIGHT = { Ambient = Color3.fromRGB(40, 43, 56), OutdoorAmbient = Color3.fromRGB(40, 43, 56), Brightness = 0, ClockTime = 14, FogColor = Color3.fromRGB(8, 9, 14), FogStart = 45, FogEnd = 230 } :: { [string]: any }
+-- A blackout for the whole contract. Your torch is all you have, and it can be seen from far away.
+local PITCH = table.clone(NIGHT)
+PITCH.Ambient, PITCH.OutdoorAmbient, PITCH.FogEnd = Color3.fromRGB(17, 18, 26), Color3.fromRGB(17, 18, 26), 150
 -- On the way only the lamps and the window light the capsule.
 local FLIGHT = { Ambient = Color3.fromRGB(66, 64, 74), OutdoorAmbient = Color3.fromRGB(66, 64, 74), Brightness = 0 } :: { [string]: any }
 local OFF = Color3.fromRGB(46, 48, 54)
@@ -26,6 +32,7 @@ type Lamp = { part: BasePart, light: Light, bright: number, color: Color3, state
 local lamps: { Lamp } = {}
 local alarms: { { part: BasePart, light: Light } } = {}
 local shop: Instance?
+local dark = false -- a blackout
 local before: { [string]: any }?
 local worn: { [string]: any }? -- NIGHT, FLIGHT or nothing
 local closedAt: number? -- when the power went
@@ -37,7 +44,7 @@ local mine: Part?
 
 local function dress()
 	local docked = SceneryController.Docked()
-	local want: { [string]: any }? = if Players.LocalPlayer:GetAttribute("InCinematic") then nil elseif not docked then FLIGHT elseif shop then NIGHT else nil
+	local want: { [string]: any }? = if Players.LocalPlayer:GetAttribute("InCinematic") then nil elseif not docked or not workspace:FindFirstChild("ContractMap") then FLIGHT elseif shop then (if dark then PITCH else NIGHT) else nil
 	if want == worn then
 		return
 	end
@@ -60,13 +67,13 @@ local function enter(map: Instance)
 	if map.Name ~= "ContractMap" or not map:GetAttribute("Dark") then
 		return
 	end
-	shop, closedAt = map, nil
+	shop, closedAt, dark = map, nil, map:GetAttribute("Blackout") == true
 	dress()
 end
 
 local function leave(map: Instance)
 	if map == shop then
-		shop, closedAt = nil, nil
+		shop, closedAt, dark = nil, nil, false
 		table.clear(lamps)
 		table.clear(alarms)
 		dress()
@@ -103,7 +110,9 @@ local function close()
 	for _, lamp in lamps do
 		lamp.diesAt = if lamp.state == "Exit" then math.huge else os.clock() + 0.5 + 2.8 * (1 - lamp.at.Z / far)
 	end
-	Sfx.play("ShopPowerCut", 0.8)
+	if not dark then -- it has been off all along
+		Sfx.play("ShopPowerCut", 0.8)
+	end
 	task.delay(3.6, function()
 		if closedAt then
 			Sfx.play("ShopClosing", 0.6)
@@ -120,10 +129,11 @@ end
 local function drawLamps(now: number, beast: Vector3?)
 	local calm = GuiService.ReducedMotionEnabled
 	for _, lamp in lamps do
-		local level = if lamp.state == "Dead" or now > lamp.diesAt then 0 else 1
+		local dead = lamp.state == "Dead" or (dark and lamp.state ~= "Exit") -- the way home keeps its light
+		local level = if dead or now > lamp.diesAt then 0 else 1
 		if now > lamp.diesAt and not lamp.popped then
 			lamp.popped = true
-			if lamp.state ~= "Dead" then
+			if not dead then
 				Fx.Lamp(lamp.part)
 			end
 		end
@@ -146,7 +156,7 @@ local function drawLamps(now: number, beast: Vector3?)
 		end
 	end
 	-- The red lamps smoulder all night. Once the power goes they are all there is.
-	local pulse = if not closedAt or now - closedAt < 3 then 0.35 elseif calm then 0.8 else 0.65 + 0.35 * math.sin(now * 2.6)
+	local pulse = if not closedAt or now - closedAt < 3 then (if dark then 0.18 else 0.35) elseif calm then 0.8 else 0.65 + 0.35 * math.sin(now * 2.6)
 	if math.abs(pulse - glowing) > 0.02 then
 		glowing = pulse
 		for _, alarm in alarms do
@@ -169,7 +179,7 @@ end
 
 -- Everyone has a lamp on their head. Your own follows your eyes, the others follow their heads.
 local function drawHeadlamps()
-	local on = worn == NIGHT
+	local on = worn == NIGHT or worn == PITCH
 	for _, player in Players:GetPlayers() do
 		local character = player.Character
 		local head = character and character:FindFirstChild("Head") :: BasePart?
@@ -194,7 +204,7 @@ local function drawHeadlamps()
 			lights[player] = known
 		end
 		if known then
-			known.light.Enabled, known.light.Brightness = on and not aboard(known.head.Position), if closedAt then 2.6 else 1.9
+			known.light.Enabled, known.light.Brightness = on and not player:GetAttribute("TorchOff") and not aboard(known.head.Position), if closedAt or dark then 2.6 else 1.9
 			if player == Players.LocalPlayer and mine then
 				local look = workspace.CurrentCamera.CFrame.LookVector
 				mine.CFrame = CFrame.lookAlong(known.head.Position + look * 1.2 + Vector3.yAxis * 0.4, look)
@@ -207,6 +217,42 @@ local function drawHeadlamps()
 			lights[player] = nil
 		end
 	end
+end
+
+-- In a blackout you may switch your torch off. They see you much later, and so do you.
+function MoodController.Torch()
+	if dark and State.get("Phase") == "Contract" then
+		local me = Players.LocalPlayer
+		local off = not me:GetAttribute("TorchOff")
+		me:SetAttribute("TorchOff", off) -- at once, the server follows
+		State.ask("Torch", off)
+		Sfx.play("rbxasset://sounds/volume_slider.ogg", 1, if off then 0.8 else 1.1)
+	end
+end
+
+-- Only in a blackout: a round button above SPRINT and SNEAK on a phone, the key as a label for everyone else.
+local function buildTorch()
+	local gui = Kit.gui("RunTorch", 4)
+	local pad = Kit.box(gui, 0, 0, 76, 240, Kit.CHARCOAL) -- as tall as SPRINT, SNEAK and this one together
+	pad.Name, pad.BackgroundTransparency, pad.AnchorPoint = "Torch", 1, Vector2.new(1, 1)
+	local face = Kit.button(pad, "TORCH", 0, 0, 76, 76, Kit.IVORY, Kit.CHARCOAL, 16, MoodController.Torch)
+	for _, item in { face :: GuiObject, face.Parent :: GuiObject } do
+		(item:FindFirstChildOfClass("UICorner") :: UICorner).CornerRadius = UDim.new(0.5, 0)
+	end
+	Kit.fit(gui, pad)
+	local base = face.Parent :: Frame
+	local function draw()
+		local input = UserInputService.PreferredInput
+		local touch = input == Enum.PreferredInput.Touch
+		pad.Visible = dark and State.get("Phase") == "Contract"
+		pad.Position = if touch then UDim2.new(1, -GaitController.Column(), 1, -14) else UDim2.new(1, -14, 1, -14)
+		base.Position = UDim2.fromOffset(0, if touch then 0 else 164)
+		face.Text = if touch then "TORCH" elseif input == Enum.PreferredInput.Gamepad then "TORCH ▲" else "TORCH T"
+		face.BackgroundColor3 = if Players.LocalPlayer:GetAttribute("TorchOff") then Kit.SLATE else Kit.YELLOW
+	end
+	State.on({ "Phase", "EndsAt" }, draw)
+	Players.LocalPlayer:GetAttributeChangedSignal("TorchOff"):Connect(draw)
+	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
 end
 
 -- A heavy step nearby. strength is 0 to 1.
@@ -248,6 +294,7 @@ end
 function MoodController.Start()
 	local player = Players.LocalPlayer
 	player.CameraMaxZoomDistance = 14
+	buildTorch()
 	player:GetAttributeChangedSignal("InCinematic"):Connect(dress)
 	workspace.ChildAdded:Connect(function(map)
 		if map.Name == "ContractMap" then

@@ -1,6 +1,66 @@
 # Procedural supermarket plan
 
-**Status: phases 1 to 3 are built. Thac's first playtest said not fun yet. The answer to it, with the modelled shop, is built and tested in Studio with one and two players.** Phase 4 does not start before a good verdict. Written from Thac's playtest and the gameplay vision that Codex wrote for Thac.
+**Status: phases 1 to 3 passed Thac's playtest on 30 December 2026. Writing the contract, with five problems to pick from, is built and tested in Studio with one and two players. It waits for Thac to play it.** Written from Thac's playtest and the gameplay vision that Codex wrote for Thac.
+
+## Fourth round, players write the contract
+
+**To play it:** open `assets/.local/CapsuleRun/CapsuleRun_Work.rbxlx` and press Play. The form opens after the film.
+
+![The form on a phone](../../assets/previews/Write_Form_Phone.jpg)
+
+![The contract is read out at depth 3](../../assets/previews/Write_Reveal.jpg)
+
+1. Each player secretly fills blanks: something to catch, a place, something scary and a problem. Alone you fill all four, two players take two each, and so on.
+2. **One word per blank.** "Gravity is low" becomes GRAVITY. Typing GRAVITY gives low gravity.
+3. The **dice** beside each blank fills in a random word that fits, a different one on every click.
+4. You have 20 seconds. The dice fills whatever is still empty.
+5. The contract is read out line by line with everyone's name. More than half the crew can skip.
+6. A word the game does not know is still printed, crossed out and replaced: "SPOON. Never heard of it. A chicken will do."
+
+| Problem | Words that give it, for example | What changes |
+| --- | --- | --- |
+| Low gravity | gravity, moon, helium | Jumps reach about 15 studs and loot floats |
+| Slippery floors | ice, soap, wax | You need about three seconds to stop. The animals slide too. |
+| Blackout | dark, night, midnight | Only the way out stays lit. Your torch helps you see and gives you away. T, D-pad up or the TORCH button turns it off. |
+| Overtime | late, hurry | 15% less time, 25% more pay |
+| Loud chicken | noise, scream | It calls out every 7 to 11 seconds and the dinosaur hears it |
+
+Only one thing to catch, one place and one monster exist so far, so those three blanks change the words and not yet the game. More of them come in step 3 below.
+
+### What gets harder with depth
+
+Chosen by Claude Code because Thac asked it to decide. The numbers are in RunConfig.
+
+| Depth | Pay | Harder | State |
+| --- | --- | --- | --- |
+| 1 | x1 | Only what the crew wrote | Built |
+| 2 | x1.5 | The dinosaur hunts harder, about a fifth more lamps are broken, 10% less time | Built |
+| 3 | x2 | Head office adds a second problem, the dinosaur never rests, hardly any light | Built |
+| 4 | x3 | A second hunter, and two chickens of which one is fake | Designed |
+| 5 | x3.25 | Two problems from head office, and sometimes something big | Designed |
+
+Depth 3 stays the last one until 4 and 5 are built.
+
+### Results, 30 December 2026
+
+| Check | Result |
+| --- | --- |
+| Rule tests | 75 run, 45 dinosaur and 38 chicken checks pass. 60 shops, none broken. |
+| One player, big shop | Storage, slots, winning, going down to depth 3, running out of time, going down and being left outside all pass |
+| One player, old shop | Storage, winning and depths 1 to 3 pass |
+| Two simulated players | 67 writing and rescue checks, 51 old-shop checks and three left-behind rounds pass |
+| Speed on the workstation | 59 to 60 fps in overtime, blackout and slippery contracts |
+| Phone and tablet sizes | Form, contract, torch and other buttons fit without overlapping |
+
+Fixed on the way: two floodlights outside the capsule shone through its hull, SPRINT covered part of the jump button on tablets, and several hints were cut off.
+
+**Not proven:** the on-screen keyboard, a real controller, and Roblox's text filter with a word it refuses. Studio does not filter text, so that needs a published private test. The form moves up when a keyboard covers it.
+
+### Next steps
+
+1. Done: writing the contract, with the five problems.
+2. Surprises during a contract: a power cut the crew can repair, shutters, falling shelves, and head office changing the job for more pay.
+3. More things to catch, more monsters and more places, so every blank changes the game.
 
 ## Third round, after the concept pick
 
@@ -245,6 +305,8 @@ A director watches how tense things are and picks its moment. It waits at least 
 - **Amendments,** the idea from Thac's screenshot: sometimes, halfway through, head office changes the contract and raises the pay. "There are now two chickens. Only one is genuine. Compensation increased by 35%." The capsule moving elsewhere is left out for now, because it is also the safe room.
 
 ## Build order
+
+> The order changed on 30 December 2026: writing the contract and its twists came first. See [next steps](#next-steps).
 
 Each phase ends in something Thac can play or see. **Phases 1 to 3 decide whether this is fun, so nothing else starts before them.**
 

@@ -21,7 +21,8 @@ local STEP, THINK = 1 / 20, 0.2
 local HEIGHT = 1.5 -- from the floor to the middle of the body
 local CLATTER = 70 -- how far a dropped item is heard
 type Animal = { name: string, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number }
-type Scene = { map: any, now: number, noises: Stimuli.List, chicken: Animal, dinosaur: Animal, open: boolean, caught: boolean, held: boolean, cryAt: number }
+type Twists = { slick: boolean?, dark: boolean?, loud: boolean? }
+type Scene = { map: any, now: number, noises: Stimuli.List, chicken: Animal, dinosaur: Animal, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists }
 local scene: Scene?
 local last: { [Player]: { x: number, z: number, at: number, speed: number } } = {}
 
@@ -96,7 +97,7 @@ end
 
 -- Builds both animals and returns the model of the one that has to be caught.
 -- Workspace attributes for testing: DevNature for the chicken, DevDinosaur for the dinosaur's nature or "Off".
-function CreatureService.Load(map: any, seed: number, depth: number): Model
+function CreatureService.Load(map: any, seed: number, depth: number, twists: Twists?): Model
 	CreatureService.Unload()
 	local plan, noises, crew = map.plan, Stimuli.new(), #Players:GetPlayers()
 	local spots, rooms = {}, {}
@@ -118,8 +119,12 @@ function CreatureService.Load(map: any, seed: number, depth: number): Model
 	local chicken = Chicken.new(plan.chicken.x, plan.chicken.z, seed, workspace:GetAttribute("DevNature") :: any)
 	local wanted = workspace:GetAttribute("DevDinosaur") :: any
 	local dinosaur = Dinosaur.new(plan.hunter.x, plan.hunter.z, seed, if Dinosaur.Natures[wanted] then wanted else nil)
+	if twists and twists.slick then -- nobody has grip, so they start, stop and turn badly too
+		chicken.push, chicken.twist = 45, 6
+		dinosaur.push, dinosaur.twist, dinosaur.slick = 24, 2.8, true
+	end
 	local new: Scene = {
-		map = map, now = 0, noises = noises, open = false, caught = false, held = false, cryAt = 0,
+		map = map, now = 0, noises = noises, open = false, caught = false, held = false, cryAt = 8, twists = twists or {},
 		chicken = hatch("Chicken", Chicken, chicken, world(Grid.new(Layout, plan, Chicken.Body)), 4.4, map),
 		dinosaur = hatch("Dinosaur", Dinosaur, dinosaur, world(wide), 13, map),
 	}
@@ -173,7 +178,7 @@ function CreatureService.Look(name: string?): any -- for tests
 end
 
 -- Where everyone is and how fast they really move. Nobody inside the capsule exists for a creature.
-local function people(clock: number): { Brain.Person }
+local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
@@ -187,7 +192,7 @@ local function people(clock: number): { Brain.Person }
 				speed = (before.speed + math.min(pace, 30)) / 2 -- one lag spike is not a sprint
 			end
 			last[player] = { x = x, z = z, at = clock, speed = speed }
-			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", lookX = -look.X, lookZ = look.Z })
+			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", unlit = dark and player:GetAttribute("TorchOff") == true, lookX = -look.X, lookZ = look.Z })
 		else
 			last[player] = nil
 		end
@@ -243,7 +248,7 @@ local function step(now: Scene)
 
 	if now.now >= chicken.thinkAt then
 		chicken.thinkAt = now.now + THINK
-		local crowd = people(now.now)
+		local crowd = people(now.now, now.twists.dark)
 		dinosaur.world.people, dinosaur.world.alarm = crowd, now.caught
 		Brain.footsteps(dinosaur.world)
 		chicken.world.people = table.clone(crowd)
@@ -254,7 +259,7 @@ local function step(now: Scene)
 			local mind = chicken.mind
 			mind.x, mind.z = toMap((chicken.model.PrimaryPart :: BasePart).Position)
 			if now.held and now.now >= now.cryAt then
-				now.cryAt = now.now + mind.random:NextNumber(4, 7)
+				now.cryAt = now.now + mind.random:NextNumber(4, 7) * (if now.twists.loud then 0.6 else 1)
 				if mind.z > 0 then -- quiet once it is aboard
 					Stimuli.add(now.noises, now.now, "Squawk", mind.x, mind.z, 100, mind)
 				end
@@ -262,6 +267,11 @@ local function step(now: Scene)
 			end
 		else
 			think(now, chicken)
+			if now.twists.loud and now.now >= now.cryAt then -- this one cannot shut up
+				now.cryAt = now.now + chicken.mind.random:NextNumber(7, 11)
+				Stimuli.add(now.noises, now.now, "Squawk", chicken.mind.x, chicken.mind.z, 120, chicken.mind)
+				voice(chicken, "Tattle")
+			end
 		end
 	end
 	if not now.caught then

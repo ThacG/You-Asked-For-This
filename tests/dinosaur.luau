@@ -235,8 +235,12 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?)
 	end
 
 	-- Thac's playtest: whoever just kept moving was never hit. Each of these runs for half a minute in an empty hall.
-	local function mover(how: string): (number, number?)
+	local function mover(how: string, slick: boolean?, depth: number?): (number, number?)
 		local w, mind = hall()
+		w.depth = depth or 1
+		if slick then -- as CreatureService sets it on slippery floors
+			mind.push, mind.twist, mind.slick = 24, 2.8, true
+		end
 		mind.chargeAt = 0
 		local person = { id = 1, x = 0, z = 215, speed = 0, crouched = false }
 		w.people = { person }
@@ -285,6 +289,22 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?)
 		if how ~= "dodge" then
 			check(`{how}: moving alone does not save anyone, {hits} hits`, hits >= 3)
 		end
+	end
+	do -- on slippery floors it slides, but it is no joke
+		local dry, wet, deep = 0, 0, 0
+		for _, how in { "circles", "zigzag", "sprint" } do
+			dry += mover(how)
+			wet += mover(how, true)
+			deep += mover(how, false, 3)
+		end
+		check(`slippery floors slow it down without saving anyone, {wet} hits against {dry}`, wet >= 3 and wet <= dry + 2)
+		check(`at depth 3 it hits at least as often, {deep} against {dry}`, deep >= dry)
+	end
+	for _, lit in { true, false } do -- a blackout: a torch can be seen from far away
+		local w, mind = hall()
+		w.people = { { id = 1, x = 0, z = 240, speed = 0, crouched = false, unlit = not lit } }
+		local at = play(w, mind, 4, function() return mind.mode == "Notice" or mind.mode == "Stalk" or mind.mode == "Chase" end)
+		check(if lit then "your torch gives you away" else "without a torch you are hard to see", (at ~= nil) == lit)
 	end
 	if count == -1 then
 		return table.concat(moving, " · ") .. "\n" .. table.concat(failed, " | ")

@@ -252,10 +252,10 @@ local function outside(model: Model, capsule: Capsules.Capsule)
 		end
 		dress(shell, `Hull{capsule.id}`, CFrame.identity)
 		dress(shell, `Top{capsule.id}`, CFrame.identity)
-		for _, x in { -13, 13 } do -- floodlights for the top, so the way back can be seen from far away
-			local flood = part(shell, "Flood", Vector3.one, CFrame.lookAt(Vector3.new(x, 13.5, front + 7), Vector3.new(x * 0.4, 17, front - 5)), COLORS.dark, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
+		for _, x in { -13, 13 } do -- floodlights for the top, so the way back can be seen from far away. No shadows, so the beam stays above the ceiling of the room.
+			local flood = part(shell, "Flood", Vector3.one, CFrame.lookAt(Vector3.new(x, 13.5, front + 7), Vector3.new(x * 0.4, 25, front - 2)), COLORS.dark, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
 			local light = Instance.new("SpotLight")
-			light.Face, light.Angle, light.Range, light.Brightness, light.Color, light.Shadows = Enum.NormalId.Front, 100, 34, 1.7, Color3.fromHex("DDEBFF"), false
+			light.Face, light.Angle, light.Range, light.Brightness, light.Color, light.Shadows = Enum.NormalId.Front, 84, 34, 2.2, Color3.fromHex("DDEBFF"), false
 			light.Parent = flood
 		end
 	end

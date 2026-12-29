@@ -15,7 +15,7 @@ This section wins over anything below that disagrees.
 - **Cinematic:** only after a teleport into a run, once the loading screen is done. Not when joining the lobby or going deeper.
 - **The film is 11.4 seconds:** the doors slam, the screen wakes, the capsule blasts off the boss's desk, tears a hole into space, drifts, lands beside the shop on its moon, and the doors open into light.
 - **The doors stay shut until the last shot.** Loose items and the camera never reach them.
-- The first trip lasts 14 seconds, so the real doors open after the film has ended.
+- After the film the crew writes its first contract inside the landed capsule. The clock starts once everyone has seen the film, and the real doors open after the contract is read out.
 
 ![The landing](../../assets/previews/Film_Landing.jpg)
 

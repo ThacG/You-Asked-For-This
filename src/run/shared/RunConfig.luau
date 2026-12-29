@@ -1,7 +1,7 @@
 --!strict
 -- Every number for a run: time, depth, storage and pay. Change balance here and nowhere else.
 export type Loot = { name: string, value: number, odds: number, shape: string, size: Vector3, color: Color3, food: boolean?, meat: boolean?, heavy: boolean? }
-export type Depth = { reward: number, time: number, threats: number, twists: number, harder: { string } }
+export type Depth = { reward: number, time: number, threats: number, twists: number, lamps: number, harder: { string } }
 
 local RunConfig = {
 	MaxCrew = 4,
@@ -10,10 +10,14 @@ local RunConfig = {
 	BoardWait = 40, -- how long the run waits for late players
 	EmptyWait = 600, -- how long it waits at the last safe room when everyone is gone
 	TravelTime = 6,
-	FirstTravel = 14, -- long enough for the loading screen and the cinematic, so nobody misses the doors opening
-	LoadWait = 45, -- the first doors stay shut until everybody has loaded and seen the film, but never longer than this
+	FirstTravel = 3, -- the film has already landed, so this is only a breath before the doors open
+	LoadWait = 45, -- nobody writes until everybody has loaded and seen the film, but it never waits longer than this
+	WriteTime = 20, -- to fill in the blanks
+	WriteGrace = 1.5, -- words sent at the last moment may arrive this late
+	WriteAgain = 60, -- Roblox allows one unknown text per player in this time
+	RevealStep = 1.1, -- for every line of the finished contract
+	RevealRest = 2.2, -- to read all of it
 	VoteTime = 30,
-	OfferTime = 20,
 	SettleTime = 3, -- once everyone has voted, this long to change their mind
 	ResultTime = 10,
 	LeaveTime = 10, -- from pressing LEAVE until the doors shut
@@ -64,18 +68,21 @@ local RunConfig = {
 	Charge = 45, -- plus a push, because it ran into you
 	HitRest = 1.5, -- seconds before the same player can be hit again
 	TalkEvery = 7, -- how often the talking objective gives someone away
+	Slip = { Grip = 1.5, Glide = 1.1 }, -- slippery floors: how quickly you get going, and how quickly you stop. Lower is worse.
 	LowGravity = 55,
 	LowGravityJump = 15,
 	FloatHeight = 13, -- how far loot drifts up in low gravity. Too high to reach without a jump.
 
+	-- What gets harder the deeper you go. twists: problems head office adds to the one the crew wrote. lamps: share that still works.
+	-- The dinosaur gets faster and busier with every depth too, see Creatures/Dinosaur. threats only count in the old shop.
 	-- Depths past DepthLimit are designed but not built. The crew can only return from there.
 	DepthLimit = 3,
 	Depths = {
-		{ reward = 1, time = 1, threats = 0, twists = 0, harder = { "Normal rules" } },
-		{ reward = 1.5, time = 0.9, threats = 1, twists = 0, harder = { "One more threat", "10% less time" } },
-		{ reward = 2, time = 0.9, threats = 1, twists = 1, harder = { "One more threat", "10% less time", "One strange twist" } },
-		{ reward = 3, time = 0.9, threats = 1, twists = 1, harder = { "Smarter creatures", "An extra objective" } },
-		{ reward = 3.25, time = 0.9, threats = 1, twists = 2, harder = { "Two twists", "Something big might show up" } },
+		{ reward = 1, time = 1, threats = 0, twists = 0, lamps = 1, harder = { "Only what you wrote" } },
+		{ reward = 1.5, time = 0.9, threats = 1, twists = 0, lamps = 0.8, harder = { "The dinosaur hunts harder", "More broken lamps", "10% less time" } },
+		{ reward = 2, time = 0.9, threats = 1, twists = 1, lamps = 0.6, harder = { "Head office adds a problem", "The dinosaur never rests", "Hardly any light" } },
+		{ reward = 3, time = 0.9, threats = 1, twists = 1, lamps = 0.6, harder = { "A second hunter", "Two chickens, one is fake" } },
+		{ reward = 3.25, time = 0.9, threats = 1, twists = 2, lamps = 0.4, harder = { "Two problems from head office", "Something big might show up" } },
 	} :: { Depth },
 	RewardStep = 0.25, -- for each depth after the last row
 	RewardCap = 4.5,

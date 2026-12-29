@@ -1,5 +1,5 @@
 --!strict
--- The run HUD: clock and goal, crew list, what you carry, the vote, the next contracts and the result.
+-- The run HUD: clock and goal, crew list, what you carry, the vote and the result. The contract itself is in WriteController.
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -9,6 +9,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
 local Kit = require(Client:WaitForChild("Kit"))
+local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local LootArt = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("LootArt"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
 local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
@@ -53,14 +54,27 @@ local function goalText(phase: string, sheet: any): (string, string)
 			end
 			return "BACK TO THE CAPSULE", if me and me.aboard then "Press LEAVE when everyone is ready" else "Grab more loot, or go inside"
 		end
-		local twist = sheet.twists[1] and RunText.Twists[sheet.twists[1]]
-		return `{sheet.spec.objective:upper()} THE {sheet.spec.target:upper()}`, if twist then twist.tip elseif sheet.big then RunText.Tips[1 + math.floor(workspace:GetServerTimeNow() / 9) % #RunText.Tips] else "At the far end. Grab loot too."
+		local turn = math.floor(workspace:GetServerTimeNow() / 8) -- today's problems and ordinary tips take turns
+		local twist = if turn % 2 == 0 or not sheet.big then RunText.Twists[sheet.twists[1 + math.floor(turn / 2) % math.max(1, #sheet.twists)]] else nil
+		return `{sheet.spec.objective:upper()} THE {sheet.spec.target:upper()}`, if twist then `{twist.name}: {twist.short}` elseif sheet.big then RunText.Tips[1 + math.floor(turn / 2) % #RunText.Tips] else "At the far end. Grab loot too."
 	elseif phase == "Travel" and sheet then
 		return RunText.Phases.Travel, if State.get("EndsAt") then `Depth {State.get("Depth")} · {sheet.spec.location}` else "Waiting for the rest of the crew"
 	elseif phase == "Vote" then
 		return RunText.Phases.Vote, "Put your loot away and vote"
-	elseif phase == "Offer" then
-		return `DEPTH {State.get("Depth")}`, "Pick the next contract"
+	elseif phase == "Write" then
+		local me, writing = Players.LocalPlayer.UserId, State.list("Writing")
+		if not writing or not writing.open then
+			return RunText.Phases.Write, "Waiting for the rest of the crew"
+		end
+		local waiting = {}
+		for _, mate in State.list("Crew") or {} do
+			if mate.here and mate.id ~= me and not mate.wrote then
+				table.insert(waiting, mate.name)
+			end
+		end
+		return RunText.Phases.Write, if table.find(writing.sent, me) and #waiting > 0 then `Waiting for {table.concat(waiting, ", ")}` else `Depth {State.get("Depth")} · You get what you ask for`
+	elseif phase == "Reveal" then
+		return RunText.Phases.Reveal, "No returns, no refunds"
 	end
 	return RunText.Phases[phase] or "", ""
 end
@@ -89,8 +103,8 @@ local function crewState(mate: any, phase: string): (string, Color3)
 			return "THINKING", Kit.YELLOW
 		end
 		return if mate.vote == "Deeper" then "DEEPER" else "RETURN", if mate.vote == "Deeper" then Kit.RED:Lerp(Kit.WHITE, 0.35) else Kit.MINT
-	elseif phase == "Offer" then
-		return if mate.vote then `PICKED {mate.vote}` else "THINKING", if mate.vote then Kit.MINT else Kit.YELLOW
+	elseif phase == "Write" then
+		return if mate.wrote then "DONE" else "WRITING", if mate.wrote then Kit.MINT else Kit.YELLOW
 	end
 	return if mate.aboard then "ABOARD" else "OUTSIDE", if mate.aboard then Kit.MINT else Kit.YELLOW
 end
@@ -185,7 +199,7 @@ local function drawCarry(phase: string)
 		items[item.slot] = item
 		any = true
 	end
-	hands.Visible = not HudController.ShelfOpen and (phase == "Contract" or (any and (phase == "Vote" or phase == "Offer")))
+	hands.Visible = not HudController.ShelfOpen and (phase == "Contract" or (any and phase == "Vote"))
 	hands.Position = UDim2.new(0.5, 0, 1, if phase == "Contract" then -8 else -8 - 198 * (hands:FindFirstChildOfClass("UIScale") or { Scale = 1 } :: any).Scale)
 	local keys = UserInputService.PreferredInput
 	both.Visible = burden ~= nil and phase == "Contract"
@@ -265,52 +279,6 @@ local function drawVote(phase: string)
 	voteButtons.Deeper.BackgroundTransparency = if open then 0 else 0.6
 end
 
--- Bottom: three contracts to pick from
-type Card = { item: TextButton, title: TextLabel, pay: TextLabel, lines: { TextLabel }, mark: TextLabel }
-local offerDock: Frame
-local cards: { Card } = {}
-local function buildOffers()
-	offerDock = group("Offers", 570, 192, Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -8))
-	for i = 1, 3 do
-		local item = button(offerDock, "", (i - 1) * 192, 0, 186, 192, Kit.IVORY, Kit.CHARCOAL, 20, function()
-			State.ask("Vote", i)
-		end)
-		;(item.Parent :: Frame).Name = `Offer{i}`
-		local card = { item = item, title = text(item, "", 12, 8, 164, 26, 17, Kit.CHARCOAL), pay = text(item, "", 12, 34, 164, 34, 30, Kit.CHARCOAL), lines = {}, mark = text(item, "", 12, 156, 164, 24, 17, Color3.fromHex("17694A")) }
-		for k = 1, 4 do
-			card.lines[k] = text(item, "", 12, 52 + k * 20, 168, 20, 15, if k == 4 then Kit.RED else Kit.SLATE, nil, Kit.BOLD)
-		end
-		cards[i] = card
-	end
-end
-
-local function threatWords(count: number): string
-	return if count == 0 then "No threats" elseif count == 1 then "1 threat" else `{count} threats`
-end
-
-local function drawOffers(phase: string)
-	offerDock.Visible = phase == "Offer" and not HudController.ShelfOpen
-	if phase ~= "Offer" then
-		return
-	end
-	local offers = State.list("Offers") or {}
-	local mine = (State.me() or {}).vote
-	for i, card in cards do
-		local sheet = offers[i];
-		(card.item.Parent :: Frame).Visible = sheet ~= nil
-		if sheet then
-			local count = votes(i)
-			card.title.Text = `{sheet.spec.objective:upper()} THE {sheet.spec.target:upper()}`
-			card.pay.Text = RunText.money(sheet.pay)
-			card.lines[1].Text = `{sheet.spec.location} · {RunText.clock(sheet.seconds)}`
-			card.lines[2].Text = threatWords(sheet.threats)
-			card.lines[3].Text = `{sheet.loot} things to grab`
-			card.lines[4].Text = if sheet.twists[1] then RunText.Twists[sheet.twists[1]].name elseif sheet.spec.modifier == "Overtime" then "OVERTIME" else ""
-			card.mark.Text = `{if mine == i then "✓ YOUR PICK" else ""}{if count > 0 then `  {count}` else ""}`
-		end
-	end
-end
-
 -- Middle: how it ended and what you got
 local ending: Frame, endTitle: TextLabel, endLine: TextLabel, endPay: { TextLabel }, endNext: TextLabel
 local function buildEnding()
@@ -382,7 +350,7 @@ local focused: GuiObject?
 local function focus(phase: string)
 	local want: GuiObject? = nil
 	if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and not HudController.ShelfOpen then
-		want = if phase == "Vote" then voteButtons.Return elseif phase == "Offer" then cards[1].item else nil
+		want = if phase == "Vote" then voteButtons.Return else nil
 	end
 	if want ~= focused then
 		if want or GuiService.SelectedObject == focused then
@@ -402,7 +370,6 @@ local function draw()
 	drawCrew(phase)
 	drawCarry(phase)
 	drawVote(phase)
-	drawOffers(phase)
 	drawEnding(phase)
 	focus(phase)
 end
@@ -435,6 +402,9 @@ local function bindHands()
 			pick(i)
 		end)
 	end
+	bind("Torch", { Enum.KeyCode.T, Enum.KeyCode.DPadUp }, function()
+		MoodController.Torch()
+	end)
 	bind("Before", { Enum.KeyCode.ButtonL1 }, function()
 		turn(-1)
 	end)
@@ -451,12 +421,11 @@ function HudController.Start()
 	buildCrew()
 	buildCarry()
 	buildVote()
-	buildOffers()
 	buildEnding()
 	buildToast()
 	bindHands()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) -- it listens to the same keys
-	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Offers", "Ending" }, draw)
+	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending" }, draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
 	for _, name in { "Carrying", "Slot", "Holding" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)

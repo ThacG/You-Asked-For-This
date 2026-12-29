@@ -5,14 +5,17 @@ local Players = game:GetService("Players")
 local PhysicsService = game:GetService("PhysicsService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
+local TextService = game:GetService("TextService")
 
 local Bank = require(ServerScriptService.Common.Bank)
+local Blanks = require(ReplicatedStorage.Run.Blanks)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CarryService = require(script.Parent.CarryService)
 local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local ContractService = require(script.Parent.ContractService)
 local CreatureService = require(script.Parent.CreatureService)
+local Desk = require(script.Parent.Parent.Desk)
 local GaitService = require(script.Parent.GaitService)
 local Ledger = require(script.Parent.Parent.Ledger)
 local Records = require(ServerScriptService.Common.Records)
@@ -31,16 +34,16 @@ local downUntil: { [Player]: number } = {}
 local why: string? -- how a failed run ended
 local savedAt = 0
 local watched: { [Player]: boolean } = {} -- has loaded and seen the film
-local holdUntil: number? -- the first doors wait for those who have not
+local holdUntil: number? -- the first contract waits for those who have not
 local greeted: { [Player]: Run.Run } = {} -- which run each player was last brought into
 
 local function clock(): number
 	return workspace:GetServerTimeNow()
 end
 
-local function deal(seed: number, depth: number, crew: number, count: number)
-	return Contract.deal(RunConfig, seed, depth, crew, count)
-end
+local desk = Desk.new(Contract, RunConfig, Blanks)
+local reading: { [Player]: boolean } = {} -- their form is at the filter
+local filteredAt: { [number]: number } = {} -- when each player last sent a word of their own
 
 local function crew(): { Player }
 	local list = {}
@@ -207,6 +210,19 @@ function RunDirector.Depart(player: Player)
 	save("Waiting", clock() + RunConfig.EmptyWait)
 end
 
+-- Handed in, or nothing to write.
+local function wrote(current: Run.Run, id: any): boolean
+	if current.sent[id] or not current.endsAt then
+		return current.sent[id] == true
+	end
+	for _, owner in current.asks do
+		if owner == id then
+			return false
+		end
+	end
+	return true
+end
+
 local function publish()
 	local current = run :: Run.Run
 	local mates = {}
@@ -215,7 +231,7 @@ local function publish()
 		local root = player and Body.root(player)
 		table.insert(mates, {
 			id = mate.id, seat = mate.seat, here = mate.here, name = if player then player.DisplayName else "Away",
-			vote = current.votes[mate.id], down = mate.here and root == nil, saved = player ~= nil and CarryService.Saved(player), aboard = root ~= nil and CapsuleService.Contains(root.Position),
+			vote = current.votes[mate.id], wrote = current.phase == "Write" and wrote(current, mate.id), down = mate.here and root == nil, saved = player ~= nil and CarryService.Saved(player), aboard = root ~= nil and CapsuleService.Contains(root.Position),
 		})
 	end
 	StateService.SetTable("Crew", mates)
@@ -224,7 +240,15 @@ local function publish()
 	StateService.Set("Done", current.done)
 	StateService.Set("Pot", current.pot)
 	StateService.SetTable("Sheet", current.sheet)
-	StateService.SetTable("Offers", current.offers)
+	if current.phase == "Write" then -- who fills what, never the words themselves
+		local sent = {}
+		for id in current.sent do
+			table.insert(sent, id)
+		end
+		StateService.SetTable("Writing", { asks = current.asks, sent = sent, open = current.endsAt ~= nil })
+	else
+		StateService.Set("Writing", nil)
+	end
 	local ends, soon = current.endsAt, current.settleAt ~= nil
 	if soon and ends then
 		ends = math.min(ends, current.settleAt :: number)
@@ -354,11 +378,14 @@ local function step()
 		else
 			Run.ready(current)
 		end
+	elseif event == "write" then
+		saveHere()
+		holdUntil = now + (if current.depth == 1 then RunConfig.LoadWait else 10) -- deeper down only somebody who just came back is still loading
 	elseif event == "open" then
 		saveHere()
 		ContractService.Open(now)
 		CapsuleService.SetDoors(true)
-	elseif event == "vote" or event == "offer" then
+	elseif event == "vote" or event == "reveal" then
 		saveHere()
 	elseif event == "returned" or event == "failed" then
 		finish()
@@ -370,7 +397,10 @@ local function step()
 		end
 		if everyone or now >= holdUntil then
 			holdUntil = nil
-			Run.ready(current, now)
+			Run.begin(current, now)
+			if current.phase == "Travel" then
+				Run.ready(current, now)
+			end
 		end
 	end
 	if current.phase == "Contract" then
@@ -414,6 +444,45 @@ local function vote(player: Player, choice: any)
 	end
 end
 
+-- One form with all of a player's blanks. Roblox asks for one text per player a minute, so it is one text and one request.
+local function write(player: Player, raw: any)
+	local current = run :: Run.Run
+	local id = player.UserId
+	if current.phase ~= "Write" or reading[player] or current.sent[id] then
+		return
+	end
+	local words, new = Desk.read(Blanks, current.asks, id, raw)
+	if #new > 0 then
+		local passed: { string } = {}
+		if clock() - (filteredAt[id] or -math.huge) >= RunConfig.WriteAgain then
+			filteredAt[id], reading[player] = clock(), true
+			local list = {}
+			for _, item in new do
+				table.insert(list, item.word)
+			end
+			local ok, text = pcall(function()
+				return TextService:FilterStringAsync(table.concat(list, " "), id):GetNonChatStringForBroadcastAsync()
+			end)
+			reading[player] = nil
+			passed = if ok then string.split(text, " ") else {}
+		end
+		for i, item in new do
+			local word = passed[i]
+			if #passed == #new and not string.find(word, "#", 1, true) and Blanks.clean(word) == word and word ~= "" then
+				words[item.blank] = { word = word }
+			else
+				StateService.Tell(player, "Censored")
+			end
+		end
+	end
+	if run == current and player.Parent then
+		for _, word in words do
+			word.by = player.DisplayName
+		end
+		Run.write(current, id, words, clock())
+	end
+end
+
 local function leave(player: Player)
 	if run and run.phase == "Contract" then
 		local was = select(2, ContractService.EndsAt())
@@ -443,6 +512,12 @@ local function onRequest(player: Player, action: any, first: any, second: any)
 		return
 	elseif action == "Vote" then
 		vote(player, first)
+	elseif action == "Write" then
+		write(player, first)
+	elseif action == "Torch" then
+		if type(first) == "boolean" then
+			player:SetAttribute("TorchOff", first)
+		end
 	elseif action == "Leave" then
 		leave(player)
 	elseif action == "Store" then
@@ -492,7 +567,7 @@ local function resume(id: string): boolean
 		return false
 	end
 	local saved = record.run
-	local new = if saved.fresh then Run.new(RunConfig, deal, id, saved.capsule, saved.crew, saved.seed, clock()) else Run.load(RunConfig, deal, saved, clock())
+	local new = if saved.fresh then Run.new(RunConfig, desk, id, saved.capsule, saved.crew, saved.seed, clock()) else Run.load(RunConfig, desk, saved, clock())
 	board(new, record.items)
 	save("Running")
 	return true
@@ -555,7 +630,7 @@ function RunDirector.Start()
 	StateService.Request.OnServerEvent:Connect(onRequest)
 	Players.PlayerAdded:Connect(RunDirector.Arrive)
 	Players.PlayerRemoving:Connect(function(player)
-		recent[player], watched[player] = nil, nil
+		recent[player], watched[player], reading[player] = nil, nil, nil
 		RunDirector.Depart(player)
 	end)
 	game:BindToClose(function(reason: Enum.CloseReason)

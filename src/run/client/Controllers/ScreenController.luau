@@ -27,16 +27,20 @@ local function board(part: BasePart): () -> ()
 	end
 	return function()
 		local sheet = State.list("Sheet")
-		if not sheet then
+		if not sheet or State.get("Phase") == "Reveal" then -- the paper comes first
+			for i, line in lines do
+				line.Text = if i == 1 then "NOT WRITTEN YET" elseif i == 2 then "That is your job." else ""
+			end
 			return
 		end
 		lines[1].Text = `{sheet.spec.objective:upper()} THE {sheet.spec.target:upper()}`
 		lines[2].Text = `{sheet.spec.location}`
 		lines[3].Text = `Pay {RunText.money(sheet.pay)}`
 		lines[4].Text = `Time {RunText.clock(sheet.seconds)}`
-		lines[5].Text = `Threats {sheet.threats}`
-		lines[6].Text = if sheet.twists[1] then RunText.Twists[sheet.twists[1]].name else ""
-		lines[6].TextColor3 = Kit.YELLOW
+		for i = 1, 2 do
+			local twist = sheet.twists[i]
+			lines[4 + i].Text, lines[4 + i].TextColor3 = if twist then RunText.Twists[twist].name else "", Kit.YELLOW
+		end
 	end
 end
 
@@ -82,7 +86,7 @@ function ScreenController.Start()
 	if now then
 		attach(now)
 	end
-	State.on({ "Depth", "Sheet", "Risk", "Pot", "Damage" }, function()
+	State.on({ "Phase", "Depth", "Sheet", "Risk", "Pot", "Damage" }, function()
 		for _, draw in draws do
 			draw()
 		end
