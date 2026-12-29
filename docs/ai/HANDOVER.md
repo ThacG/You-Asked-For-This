@@ -15,34 +15,59 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 29 December 2026 · Claude Code
 
-**Completed:** Thac chose take B. Built the Scrapyard Launchpad lobby in a private local place: five detailed capsules, about 30 supporting models, the Draft layout, a sunset sky, live signs and consoles, and the PodLaunch effect made with the Story Method.
+Thac picked shop B, dinosaur B and chicken C, and asked for a very detailed shop that is still generated, faster dinosaur attacks, a full outer-space view, and a finished film that stays clear of the capsule doors. **All of it is built and tested**, and the capsule now has a modelled outside too. The PC hung at 22:42 during a test run. Nothing was lost.
 
-**Outcome:** Thac does not like this lobby and will try a new one once image generation is available. Do not continue, upload or refine it. Thac found the walls bland and disliked the overall look. The files stay as reference, and the room code, launch effect and build tools may be reusable.
+| Work | State |
+| --- | --- |
+| Shop, animals, attacks, space view, film, capsule outside | Runtime tested with one and two players. [Results](../plans/SUPERMARKET_SLICE.md) |
+| Rule tests on the final code | 61 run, 60 shops, 38 chicken and 41 dinosaur checks pass |
+| Two simulated players on the final code | 60 rescue checks, left behind three times, and the old shop all pass |
 
-**New concepts:** three images drawn with ElevenLabs are in assets/previews. The prompts are in the ElevenLabs flow "Lobby concepts v4".
+**Next step:** Thac's second playtest. Phase 4, events and twists, waits for a good verdict.
 
-- Lobby_Concept_v4A: the Boss's Desk, a tiny village on a giant office desk at night.
-- Lobby_Concept_v4B: the Wandering Head Office, a town on a giant tortoise above the clouds.
-- Lobby_Concept_v4C: Grocery Falls, a valley village among giant spilled groceries.
+**Before any two-player test, check that about 8 GB of memory is free.** The test opens three more Studio windows and used about 5 GB. With a Roblox game, Medal and Discord open it ran out, which is the likely cause of the hang. Close other programs first and run one check at a time.
 
-**Chosen:** Thac picked v4A. The [Boss's Desk brief](../maps/BossDeskLobby/BRIEF.md) is approved, with players spawning in the middle and the capsules in a half ring facing them.
+**Needed from Thac or Mint**
 
-**Plain layout:** built in Draft Pro from maps/BossDeskLobby and imported into a private place, assets/.local/BossDesk/BossDesk_Lab.rbxlx. Draft reported no errors or warnings. One desktop client reached every pad and place and climbed the mug balcony without jumping. It is blocks only, with daylight and review labels. Room code, lighting, models, effects and sound are not in it. The [map README](../../maps/BossDeskLobby/README.md) rebuilds it.
+- A second playtest
+- Approval to upload: about 325 mesh pieces, their pictures and 22 sounds
+- A HUD choice and approval of [UI style](../art/UI_STYLE.md). The run uses plain placeholder panels until then.
+- A verdict on the lobby
+- Permission to create a private run place, for real teleports and saves
+- The game server size set to 4 in Creator Hub
+- A quick check with a real controller and a real phone
+- Permission to commit
 
-**Scrapyard files:** docs/maps/ScrapyardLobby, maps/ScrapyardLobby, scripts/blender/scrapyard_lobby, vfx/PodLaunch, src/lobby, lobby.project.json and two captures in assets/previews. The default Rojo project does not map src/lobby, so the cloud place is unaffected.
+**Git:** nothing from this session or the Boss's Desk build is committed. Thac asked for no commit or push, so wait for a clear yes.
 
-**Outside Git:** models, textures and the lab place are in assets/.local/Scrapyard. Studio's content folder holds preview copies. The [map README](../../maps/ScrapyardLobby/README.md) rebuilds all of it.
+**Capsule run code:** the shop rules are in src/run/server/Shop/Layout.luau, the solid parts in src/run/server/Maps/BigShop.luau, and the models placed over them in ShopDress.luau beside it. Creature brains are in src/run/server/Creatures without any Roblox parts, CreatureService puts them in the map, CarryService handles rescues. StorageService owns the slots. On the client, CreatureController draws the animals, SceneryController the space view and cabin light, MoodController the shop's lamps, MirrorController the reflections in the wet floor (off on touch devices), and Fx.luau every Flare effect. The Workspace attribute BigShop turns the new shop on, in Studio only. Run rules and services are in src/run, shared saves, teleports and the loading screen in src/common, the film in src/run/first (Cinematic.luau for the shots, Sets.luau for the scenery), launch and rejoin in src/lobby. RunPlace and LobbyPlace are 0, which keeps every teleport a labelled stand-in. The lab holds a test-only script called RunDrive that is not in the repository.
 
-**Scrapyard tests:** Draft reported no errors or warnings. One desktop client walked to every deck, launched all five capsules, overlapped two launches and was refused when pressing from off the deck. Every capsule returned and the effect cleaned up. Output had no errors. The measured numbers are in the [brief](../maps/ScrapyardLobby/BRIEF.md).
+**Lab places, outside Git**
 
-**Not tested:** phones, several players, reduced motion, late joining, streaming on slow devices.
+| File | For |
+| --- | --- |
+| assets/.local/CapsuleRun/CapsuleRun_Work.rbxlx | **The newest capsule run.** K shows the loading screen, L the film. |
+| assets/.local/CapsuleRun/CapsuleRun_Lab.rbxlx | The first version Thac played, kept for comparison |
+| assets/.local/CapsuleRun/Recovery_2026-12-29 | Two safety copies from the crash. Both are older than the newest run. |
+| assets/.local/BossDesk/CapsuleUI_Slim.rbxlx | Party panel. Press Play and step on a pad. |
+| assets/.local/BossDesk/BossDesk_Lab.rbxlx | The full lobby. It still has the older lobby scripts. |
 
-**Not built:** host choice, player limit, friends-only rooms, leaving, the teleport and sound. The "Test launch" button exists only in Studio.
+**Models:** build with `scripts/blender/boss_desk/make.sh build <file>` and BOSSDESK set to the output folder. Then stage them and run the line that prints in Studio, in Edit.
 
-**Git:** committed locally on feature/doubleg-development-pipeline and not pushed.
+| Pieces | Build file | BOSSDESK | Stage |
+| --- | --- | --- | --- |
+| Dinosaur, chicken | ../creatures/dinosaur.py, chicken.py | assets/.local/Creatures | scripts/blender/creatures/stage.py |
+| Capsule inside and outside | ../capsule/interior.py, outside.py | assets/.local/CapsuleRun | scripts/blender/capsule/stage.py |
+| Loot, window rocks and moon | ../capsule/loot.py, scenery.py | its Loot or Window folder | The same |
+| Film | ../capsule/film.py | its Film folder | The same |
+| Shop | ../shop/shell.py, goods.py, fixtures.py, rooms.py, extras.py | its Shop folder | The same |
 
-**Audio:** use ElevenLabs for music, voice lines and sound effects. Thac gave standing permission for anything sound related. The connector works in Claude Code. No audio has been generated.
+Bake the effects, skies and shop surfaces with `flare bake` on vfx/CapsuleRun, vfx/SpaceSky and vfx/ShopSurfaces. The capsule stage script copies them too. The first dinosaur and chicken are in assets/.local/Creatures/first. LightingStyle is Realistic, a place setting that must be set in Edit. Sounds are in assets/.local/Creatures/audio.
 
-**Needed from Thac or Mint:** approval of the Boss's Desk plain layout.
+**Traps:** a night ClockTime turns the space sky black, so it stays at 14. Studio does not load local pictures into MaterialVariants, so surfaces are plain Textures. Anything behind Glass material hides pictures and particles, so the window pane is plain plastic. Call Body.unseat before moving a player by script, because a seated player drags the seat along.
 
-**Next:** After the layout is approved, finish only the mug, the lunchbox capsule and the lighting, then show Thac before making the rest.
+**Boss's Desk lobby:** finished and waiting for review. The [brief](../maps/BossDeskLobby/BRIEF.md) has the numbers and the [map README](../../maps/BossDeskLobby/README.md) rebuilds it. The widest view draws about 665,000 triangles, so measure on a phone before any upload. The default Rojo project does not map src/lobby or src/run, so the cloud place is unaffected.
+
+**Scrapyard lobby:** dropped, kept as reference. Rebuild its lab only from commit 0c59dfd.
+
+**Other local files:** models, textures and sounds are in assets/.local/BossDesk, the old party looks in its PartyUI_old folder, and the loading and party pictures in assets/.local/LoadingArt. Studio's content folder holds preview copies. A full `dress.py` run deletes the older pad meshes that BossDesk_Lab still uses. Copies of them are in the Windows temp folder under padkeep.

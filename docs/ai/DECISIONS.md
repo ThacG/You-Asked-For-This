@@ -4,6 +4,39 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | The looks are shop B, the dark megastore, dinosaur B, the armoured guard, and chicken C, the decorated rooster | Chosen by Thac |
+| 2026-12-29 | The shop is as detailed as possible and still generated, with as many models as Roblox can hold | Requested by Thac |
+| 2026-12-29 | The dinosaur bites while running and aims its charge at where you are heading. Turning back as it lets go is the way out. | Thac found the attacks too slow to hit anyone who kept moving |
+| 2026-12-29 | The capsule window shows outer space: a teal nebula, then a violet galaxy, then a black hole. Shops stand on moons. | Requested by Thac. Replaces gold, night and storm. |
+| 2026-12-29 | The film is 11.4 seconds, and the doors stay shut until the very end | Thac saw things pass through the doors. Replaces the 8.4 second cut. |
+| 2026-12-29 | The dinosaur's head torch is warm while it looks around and red while it attacks | Chosen by Claude Code. Red already means danger. |
+| 2026-12-29 | A downed teammate nobody carries back still recovers in the capsule, but the crew loses part of the contract pay. Set to 20% each. | Rule from Thac, amount chosen by Claude Code and open to change |
+| 2026-12-29 | Playtest of the first dinosaur version: not really fun, the dinosaur is not scary and easy to avoid, the chicken is alright, and the reason for a hit is always clear | Thac's verdict |
+| 2026-12-29 | Players carry up to 4 items in slots at the bottom of the screen, similar to Lethal Company. Heavy things, such as the chicken or a downed teammate, slow them down and fill both hands. | Requested by Thac |
+| 2026-12-29 | Everything gets a real model, and shops stay generated. Views outside the capsule look realistic, and effects use Flare. | Requested by Thac |
+| 2026-12-29 | ChatGPT draws the concept art for the shop, dinosaur and chicken, through Codex on Thac's subscription | Requested by Thac |
+| 2026-12-29 | The view and the light in the capsule show the depth: gold, then night, then storm | Chosen by Claude Code while building. Stands until a playtest changes it. |
+| 2026-12-29 | Creatures walk on our own grid of the shop, moved by the server without a Humanoid or Roblox pathfinding. Clients draw and animate them. | The rules can be tested in hundreds of shops without parts, creatures can never get stuck, and only one invisible part per creature is sent to players |
+| 2026-12-29 | Thac approved the size and wayfinding of the generated shop, the upload of five pictures, and as many new models as the work needs | Uploading new models and sounds still needs a separate yes |
+| 2026-12-29 | The [supermarket plan](../plans/SUPERMARKET_SLICE.md) is approved. Chicken, supermarket and dinosaur first, random contracts with player-filled blanks later. | Approved by Thac |
+| 2026-12-29 | A hit costs health only. No dropped item and no knockback, unless the attack deserves it. | Requested by Thac |
+| 2026-12-29 | No revives during a round. A downed teammate can be carried to the capsule and recovers when the round ends. | Requested by Thac. Replaces the 12 second wake-up once phase 3 is built. |
+| 2026-12-29 | The loading screen follows Thac's reference picture, without penui. The studio name is never written as text and hints have no "Tip:" in front. | Requested by Thac. Replaces the turning ring. |
+| 2026-12-29 | The party panel is CREW UP!, from Thac's reference picture. It replaces versions A and B, which are kept outside Git. | Chosen by Thac |
+| 2026-12-29 | Parties can be Private, and hosts can invite players from the empty seats | The reference shows Private, which needs a way to let people in |
+| 2026-12-29 | Fixed-path threats and the small fixed supermarket will be replaced. The capsule, storage, voting and saving stay. | Thac played the capsule run and did not enjoy it, because the map is too small and threats follow a fixed path |
+| 2026-12-29 | Codex's gameplay document is the vision. Where it is older than Thac's decisions, those win: 4 players instead of 6, the capsule instead of an elevator. | Shared by Thac |
+| 2026-12-29 | Every place starts with a basic loading screen: icon, turning ring, random tip at the edge. The cinematic plays only after teleporting into a run. | Requested by Thac, with a reference screenshot. Changes the loading plan below. |
+| 2026-12-29 | Working rules for the capsule run, listed under "Rules that were not in the plan" on the [test page](../testing/CAPSULE_RUN_TEST.md) | Claude Code chose them while building. They stand until Thac's playtest confirms or changes them. |
+| 2026-12-29 | Studio always uses memory instead of data stores for runs and money | A playtest can then never touch real saves |
+| 2026-12-29 | The capsule replaces the elevator. The capsule a party picks is their vehicle, base and safe room for the whole run. | Requested by Thac, who approved the [plan](../plans/CAPSULE_RUN.md) with every suggested answer. Elevator items are retired but never deleted. |
+| 2026-12-29 | The [loading plan](../plans/LOADING_SEQUENCE.md) is approved with every suggested answer: an 8.4 second cut, Skip after the first viewing, a text logo and six new sounds after the rough version works | Approved by Thac |
+| 2026-12-29 | The maximum party is 4 players for now, down from 6. This covers capsules, contracts, maps and the game server size. | Requested by Thac. Older briefs and concept art for the dropped lobbies still show 6 and are kept as history. |
+| 2026-12-29 | penui makes UI pieces, under the UI workflow rules in AGENTS.md. Draft Pro stays for maps only. | Requested by Thac |
+| 2026-12-29 | Capsule party UI is built twice, without and with penui, on the same logic. Thac picks one. Neither is deleted before that. | Requested by Thac |
+| 2026-12-29 | Thac approved the Boss's Desk plain layout and asked for the full build at once, without a separate first look | Requested by Thac |
+| 2026-12-29 | The Boss's Desk lobby may use as many Blender models as it needs, so its 120,000 triangle target no longer blocks work. Phone performance must still be measured before upload. | Thac wants a clean, futuristic, detailed lobby that matches or beats the concept art |
+| 2026-12-29 | The Boss's Desk build and the penui work stay uncommitted until Thac allows a commit | Thac asked for no commit or push yet. This is a temporary exception to the standing permission to commit. |
 | 2026-12-29 | In the Boss's Desk lobby players spawn in the middle of the plaza and the capsules form a half ring facing them. The rest of the brief is approved. | Requested by Thac |
 | 2026-12-29 | The new lobby is concept v4A, the Boss's Desk | Chosen by Thac |
 | 2026-12-29 | Lobbies avoid bland boxed-in walls. Aim for open layered spaces with a strong centrepiece, clear glowing pads and rich light. | Thac disliked the Scrapyard walls and overall look, and shared screenshots of two Roblox lobbies as the quality bar. Use them for quality only and keep our design original. |

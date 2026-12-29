@@ -3,8 +3,8 @@
 Stable background. For what exists today, read [current state](CURRENT_STATE.md).
 
 - **Studio:** DoubleG Studio, founded by Thac and Mint. Website: https://doubleg.cc. Development is AI-assisted, with human creative direction and approval.
-- **Game:** You Asked For This!, an original Roblox co-op game for 1 to 6 players on desktop and mobile.
-- **Loop:** accept an absurd contract, ride the lift, complete an objective, survive the hazards and extract before time runs out.
+- **Game:** You Asked For This!, an original Roblox co-op game for 1 to 4 players on desktop and mobile.
+- **Loop:** board a capsule, fly to an absurd contract, grab loot, finish the job and get back before time runs out. Then vote to return and bank everything, or go deeper for more.
 - **Influences:** elevator games, extraction games, chaotic co-op and Survive Your Ideas. The identity must stay our own.
 - **Tone:** tension and workplace comedy together. Contracts grow more unexpected and ambitious instead of repeating the same objective.
 - **Goal:** a polished, commercially viable and replayable game with frequent updates and community-submitted ideas.
@@ -16,7 +16,7 @@ Stable background. For what exists today, read [current state](CURRENT_STATE.md)
 - The server decides every outcome. Mobile performance limits art and effects.
 - The approved art style changes only with approval from Thac or Mint.
 
-Long-term targets, not current features: lobby, contract selection, map loading, inventory, loot, NPCs, progression, rewards, cosmetics, community contracts, admin tools and analytics.
+Built and waiting for Thac's review, not in the live game: lobby, parties, the capsule run with loot, storage, voting and three depths. Long-term targets: more maps, NPCs, progression, rewards, cosmetics, community contracts, admin tools and analytics.
 
 | Area | Document |
 | --- | --- |

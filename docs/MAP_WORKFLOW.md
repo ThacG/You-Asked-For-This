@@ -5,7 +5,7 @@ Use Draft Pro for environments. Read the installed skill, intake instructions, p
 ## Validate before detailing
 
 1. Define the experience in the first five seconds and the return trip. Draw a top-down plan showing landmarks, routes, objectives, hazard tells and extraction. Record avatar scale, camera clearance, spawn safety, minimum door widths and walking budget.
-2. Greybox for 1–6 people. Measure approach distance and timing at the intended walk speed. Test group congestion, camera obstructions, sightlines, touch controls and accessible alternatives to colour cues. Check traversal in the actual Studio greybox before spending on detail.
+2. Greybox for 1–4 people. Measure approach distance and timing at the intended walk speed. Test group congestion, camera obstructions, sightlines, touch controls and accessible alternatives to colour cues. Check traversal in the actual Studio greybox before spending on detail.
 3. Build reusable modular walls, trim and lights. Use standalone Asset Studio for individual props. Use Blender for precise assemblies, moving parts and collision work. Import approved geometry into Draft for composition. Inspect scale and axis conversion separately from Roblox asset publication.
 4. Dress the validated space with props, jokes and visual cues. Add lighting, VFX and ambience. Profile, playtest and capture normal player views for review. Keep floor geometry, test results and approved versions identifiable.
 

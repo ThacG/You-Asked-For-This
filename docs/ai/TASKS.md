@@ -6,11 +6,11 @@ Statuses: Planned, In progress, Implemented, Tested, Blocked. Use Tested only wi
 
 Order set by Thac on 29 December 2026. Tool setup is complete.
 
-1. Visual identity and lobby concept art. **Current.** The Scrapyard lobby was built and dropped. Thac chose concept v4A, the Boss's Desk.
-2. Lobby greybox and player flow. The plain layout is built and waits for Thac's approval.
-3. Room capsules and matchmaking, with a teleport to the real game
+1. Visual identity and lobby concept art. Done. The Scrapyard lobby was built and dropped. Thac chose concept v4A, the Boss's Desk.
+2. Lobby greybox and player flow. Done. Thac approved the plain layout.
+3. Room capsules and matchmaking, with a teleport to the real game. **Current.** The capsule run works in a private place. The generated shop, the chicken and the dinosaur are playable. Thac's first verdict was not fun yet. The answer to it, with the modelled shop, waits for a second playtest.
 4. Modular Blender environment assets
-5. Production-quality lobby
+5. Production-quality lobby. Built in a private place and waiting for Thac's review.
 6. Production supermarket map
 7. Chicken and dinosaur models
 8. Animations, cinematics and VFX
@@ -22,20 +22,34 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
 | 1 | New lobby concept images | Implemented | Thac chose v4A, the Boss's Desk |
-| 1 | New lobby brief, then plain layout | In progress | [Brief](../maps/BossDeskLobby/BRIEF.md) approved. Plain layout walked by one client and waiting for approval. Each needs Thac's approval before the next step |
-| 1 | Room rules and teleport | Planned | Host, player limit, friends-only, leave, then teleport to the game. Extend RoomService. |
-| 2 | Lobby on phones, with several players and with reduced motion | Planned | One desktop client only so far |
-| 2 | Lobby sound | Planned | No audio exists yet. Use ElevenLabs. |
-| 3 | Split Shift.server.lua into services | Planned | Matches the lobby code layout. Do it as its own change with the contract tests. |
+| 1 | Boss's Desk lobby | Tested | [Built](../maps/BossDeskLobby/BRIEF.md) with one desktop client in a private place. Waiting for Thac's review. Uploading needs a separate yes. |
+| 1 | penui setup and UI workflow | Implemented | Ping and usage work. 1 of 3 weekly builds used. [UI style](../art/UI_STYLE.md) and two HUD ideas wait for Thac's choice. |
+| 1 | Party panel, CREW UP! | Tested | Replaces A and B. 36 checks with two simulated players. [Details](../testing/CAPSULE_UI_COMPARISON.md). Waiting for Thac's look. |
+| 1 | Upload five pictures | Tested | Done with Thac's approval. All five load in Studio. |
+| 1 | Pick a look for the shop, dinosaur and chicken | Implemented | Thac chose shop B, dinosaur B and chicken C |
+| 1 | Modelled shop, restyled animals, faster attacks, space view, finished film | Tested | One and two players. [Results](../plans/SUPERMARKET_SLICE.md). Waiting for Thac's second playtest. |
+| 1 | Rerun the two-player and old-shop checks | Tested | All pass. Keep about 8 GB of memory free for them. |
+| 1 | Capsule interior, window views, four slots, heavy items, Flare effects | Tested | [Results](../plans/SUPERMARKET_SLICE.md). Waiting for Thac's second playtest. |
+| 2 | Capsule outside in the run | Tested | One airlock for all, with tanks and a top for each of the five capsules |
+| 1 | Upload models, pictures and sounds | Blocked | About 325 mesh pieces, their pictures and 22 sounds. The restyle is done. Needs Thac's approval. |
+| 1 | Capsule run, steps 1 to 5 | Tested | Thac's verdict: the map is too small and the threats too predictable. The rest stays. |
+| 1 | Supermarket phase 1, the generated shop | Tested | 200 shops pass every rule. [Results](../plans/SUPERMARKET_SLICE.md). Size approved by Thac. Not tried on a real phone. |
+| 1 | Supermarket phase 2, the chicken | Tested | 38 rule checks and played in Studio. [Results](../plans/SUPERMARKET_SLICE.md) |
+| 1 | Supermarket phase 3, the dinosaur and rescues | Tested | Made scarier after Thac's playtest. 41 rule checks now, and 60 rescue checks with two simulated players. **Waiting for the second playtest.** |
+| 1 | Published private test of the capsule run | Blocked | Needs Thac's approval to create a run place. Then fill in RunPlace and LobbyPlace in the two TravelService files. |
+| 2 | Clean up old run records | Planned | Finished runs stay saved forever for now |
+| 1 | Loading screen and film | Tested | Follows Thac's reference. Film rebuilt with six sounds and effects, 11.4 seconds. [Plan and checks](../plans/LOADING_SEQUENCE.md) |
+| 1 | Room rules | Tested | Host, player limit, friends only, private, invites, leave, start now. 20 rule tests pass in Studio. Tested with two simulated players. |
+| 1 | Lobby on phones, with several players and with reduced motion | Planned | One desktop client only so far. The widest view draws about 665,000 triangles, so phones are the main risk. |
+| 2 | Lobby sound | Implemented | Ten ElevenLabs sounds play in Studio. Thac still needs to judge them by ear. |
 | 3 | Playtest the supermarket with two clients | Planned | Deferred by Thac. Follow [QA](../QA.md). Include simultaneous catches, disconnects and resets. |
-| 2 | Touch, small-screen and low-end checks | Planned | Supermarket and elevator lab |
-| 3 | Set the server size to 6 | Planned | Deferred by Thac. Players.MaxPlayers read 60 in the cloud place, but the design is 1 to 6. Change it in the experience settings. |
+| 2 | Touch, small-screen and low-end checks | Planned | Supermarket |
+| 2 | Set the game server size to 4 | Planned | Needs Thac. The maximum party is now 4, but the cloud place still read 60 on 29 December 2026. Change it in Creator Hub under the place's Access settings. Scripts cannot change it. The lobby place can stay larger, because it holds several parties. |
 | 2 | Place the toolbox in the game | Planned | Use Box collision. See its [card](../assets/DG_MaintenanceToolbox_01.md). |
-| 2 | Two-client elevator rehearsal | Planned | One-client pass recorded in [current state](CURRENT_STATE.md) |
 | 2 | Align Rojo versions | Planned | CLI 7.7.0, Studio plugin 7.8.1 |
 | 3 | Pin Selene and StyLua for the repository | Planned | Rokit shims exist, but no project manifest lists the tools |
 | 3 | Correct the toolbox status light | Planned | Emission shifts mint towards cyan |
-| 3 | Contract blank entry in the lift | Planned | See [design](../DESIGN.md) |
+| 3 | Contract blank entry at the contract board | Planned | See [design](../DESIGN.md) |
 | 3 | Replacement maps | Planned | Follow the [map workflow](../MAP_WORKFLOW.md) |
 | Done | Contract rules and catalogue | Tested | 16 configurations pass in Lua 5.4 |
 | Done | Supermarket greybox round | Implemented | No multiplayer evidence yet |

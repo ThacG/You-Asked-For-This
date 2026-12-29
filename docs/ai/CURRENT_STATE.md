@@ -2,18 +2,26 @@
 
 ## Current playable
 
-One server-built supermarket, one capture mechanic and 16 deterministic combinations of objective label, bird, hazard and timer. Extraction by one player can complete the contract for the group. The design backlog and blank-entry proposal are future work. The Scrapyard Launchpad lobby exists only in a private local place and was dropped by Thac.
+One server-built supermarket, one capture mechanic and 16 deterministic combinations of objective label, bird, hazard and timer. Extraction by one player can complete the contract for the group. The design backlog and blank-entry proposal are future work. The Boss's Desk lobby is built in a private local place and is not part of the game yet. The Scrapyard Launchpad lobby was dropped by Thac.
+
+The **capsule run** is the new direction and lives in its own local place: launch, contract, storage, vote and three depths. The default Rojo project and the cloud place do not contain it.
 
 | Area | Status |
 | --- | --- |
 | Contract catalogue and round rules | Tested outside Roblox, 16 configurations |
 | Server round loop, prompts, hazard and extraction | Implemented and synced to the cloud place. One client tested catching, extraction, reset, respawning and falling. No multiplayer test. |
 | HUD | Implemented as one status label. Touch layout untested. |
-| Elevator interaction with animation and effects | One-client test passed in the private lab. Not part of the game. |
+| Capsule run, steps 1 to 5 | Runtime tested on 29 December 2026 with one player and two simulated players, in plain parts. Real teleports, saves, phones and controllers are unproven. See the [test page](../testing/CAPSULE_RUN_TEST.md). |
+| Loading screen and cinematic | Runtime tested with one player, on desktop and phone sizes. The screen follows Thac's reference. The rebuilt 11.4 second film has sound and effects and ran at 60 fps. It is in the run lab only. Skip, respawning and reduced shaking work with it too. See the [plan](../plans/LOADING_SEQUENCE.md). |
+| Generated supermarket | Phases 1 to 3 runtime tested, Studio only: the shop, the chicken, a scarier dinosaur, four item slots, heavy items, and carrying downed teammates with two simulated players. The shop is now dressed with 190 modelled parts and both animals are restyled, tested with one player and with two simulated players. Waiting for Thac's second playtest. See the [plan](../plans/SUPERMARKET_SLICE.md). |
+| Capsule interior, space view, loot, shop and animal models, Flare effects | Runtime tested in Studio with local preview files. Nothing is uploaded, so nobody else can see them yet. |
+| Elevator interaction with animation and effects | Retired. One-client test passed in the private lab. Files stay for reference. |
 | [Scrapyard lobby](../maps/ScrapyardLobby/BRIEF.md) space, models and launch effect | Runtime tested with one desktop client in the private lab. All five capsules launched and reset, two overlapped, and a launch pressed from off the deck was refused. Not uploaded and not in the cloud place. |
-| [Boss's Desk lobby](../maps/BossDeskLobby/BRIEF.md) plain layout | Runtime tested with one desktop client in a private place on 29 December 2026. Blocks only, waiting for Thac's approval. |
-| Lobby room rules and teleport | Not built. The console only has a Studio test button. |
-| Contract selection, inventory, NPCs, progression, rewards, moderation, analytics | Planned only |
+| [Boss's Desk lobby](../maps/BossDeskLobby/BRIEF.md) models, lighting, effects, signs and sound | Runtime tested with one desktop client in a private place on 29 December 2026. All routes walked, all five capsules launched together twice, 60 fps on the workstation. Waiting for Thac's review. Not uploaded and not in the cloud place. |
+| Lobby room rules | Implemented in src/lobby. 20 rule tests passed in Studio on 29 December 2026, and one client standing on a pad became host. The code checker reports nothing. Two script errors found in that test were fixed, and later tests ran cleanly. |
+| Party panel | CREW UP! is runtime tested, including 36 checks with two simulated players and a phone size. See the [test page](../testing/CAPSULE_UI_COMPARISON.md). |
+| Teleport between lobby and run | Implemented with retries, rejoin and late pay. Tested only with pretend teleports, because no run place is published. |
+| NPCs, progression beyond saved money, moderation, analytics | Planned only |
 
 The cloud place contains the synced scripts, a Baseplate, a SpawnLocation and lighting. The market is built at runtime. Open problems are in [tasks](TASKS.md).
 
@@ -36,4 +44,4 @@ A single client triggered the real prompt. A distant request failed, one of two 
 
 ## Next milestone
 
-Rehearse with two actual clients, then touch emulation and low-end hardware. Verify simultaneous requests, camera clearance, cancellation, scaled avatars, streaming, plugin previews and performance before considering transfer. Keep the test isolated. Open Cloud is configured for Asset Studio exports. The toolbox is the only recorded upload. The game has not been published. See [handoff](HANDOVER.md) for the current step. The private mesh URLs are version-specific and need restaging after Studio updates. Draft is still installed under Downloads. Preserve its folder until a planned relocation.
+Thac plays it a second time. That playtest of the [supermarket](../plans/SUPERMARKET_SLICE.md) decides whether it is fun. Phase 4, events and twists, waits for that. A published private test for real teleports, saves and phones follows later. Open Cloud is configured for Asset Studio exports, and the only recorded uploads are the toolbox, the DoubleG icon and five interface pictures. The game has not been published. Private mesh URLs are version-specific and need restaging after Studio updates. Draft is still installed under Downloads, so preserve its folder until a planned relocation. See [handoff](HANDOVER.md) for the current step.

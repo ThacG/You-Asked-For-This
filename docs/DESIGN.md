@@ -1,14 +1,22 @@
 # Contract design • first playable
 
-The joke should be visible before the lift doors open. An easy job acquires one ridiculous complication. Each threat needs a visible tell, counterplay and a solo solution. Plan for one to six players.
+The joke should be visible before the capsule doors open. An easy job acquires one ridiculous complication. Each threat needs a visible tell, counterplay and a solo solution. Plan for one to four players. Four is the maximum party size for now.
 
-## Current loop
+## Where this is going
+
+Thac's vision: players choose what happens, the game decides how, and the players deal with the consequences. The same contract should play differently every time, through generated maps, creatures that sense and decide, and events that react to each other. The first proof is one generated supermarket with a chicken and a dinosaur. See the [supermarket plan](plans/SUPERMARKET_SLICE.md), which waits for approval.
+
+## Capsule run
+
+The party's capsule is its vehicle, base and safe room. Each contract pays out only if the crew gets back aboard. After every contract the crew votes to return and bank, or to go deeper for better rewards and stranger rules. See the [plan](plans/CAPSULE_RUN.md) and the [test page](testing/CAPSULE_RUN_TEST.md). All numbers live in src/run/shared/RunConfig.luau.
+
+## Older prototype loop
 
 The mixed-radix catalogue in src/shared/Contract.lua chooses objective, target, location, modifier and hazard. Catch and Rescue are flavour variants. Overtime shortens 45 seconds to 25. The server script owns the floor, hazard and trigger validation. The client displays the replicated status.
 
 ## Next iteration
 
-Let each passenger submit one blank in the lift, then let a solo player fill the remaining slots. Offer approved catalogue entries first. Unknown suggestions should enter a moderated queue. Never run player text as instructions or scripts. Check reachability, party size, required tools, reset behaviour and time budget before admitting a combination.
+Let each crew member submit one blank at the contract board, then let a solo player fill the remaining slots. Offer approved catalogue entries first. Unknown suggestions should enter a moderated queue. Never run player text as instructions or scripts. Check reachability, party size, required tools, reset behaviour and time budget before admitting a combination.
 
 ## Backlog
 

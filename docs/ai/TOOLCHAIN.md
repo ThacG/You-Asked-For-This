@@ -10,7 +10,8 @@ Last checked 29 December 2026 on the Windows 11 workstation with an RTX 5070 Ti.
 | Asset Studio | 0.8.3 | `asset.bat doctor` | No failures. Companion on 3077, plugin paired, upload configured. |
 | Anim Studio | 0.8.3 | `anim.cmd doctor` | All good. Companion on 3078. FFmpeg missing from PATH, so previews use mp4v. |
 | Flare | 1.8.1 | `flare.bat doctor` | Activated. Its own cloud upload is not configured. |
-| ElevenLabs | claude.ai connector | `claude mcp list` | Connected for Claude Code on 29 December 2026. Drew three lobby concept images. No audio generated yet. Codex access is not set up or checked. |
+| ElevenLabs | claude.ai connector | `claude mcp list` | Connected for Claude Code on 29 December 2026. Drew three lobby concept images and made the ten lobby sounds, for about 983 credits. Codex access is not set up or checked. |
+| penui | 1.4.0 | `ping` and `usage` tools | Works in Claude Code. Codex: installed, not yet verified. See [penui notes](#penui-notes). |
 | Draft Pro | 1.0.5 | `draft.bat tier` | Works. Installed under Downloads, so do not move or clean that folder. |
 | Codex CLI and Claude Code | 0.170.0 and 2.1.358 | `--version` | Codex signed in |
 | Node, Git, Git LFS | 26.13.0, 2.55.0, 3.7.1 | `--version` | LFS patterns are in .gitattributes |
@@ -31,10 +32,27 @@ The `claude` command is not on PATH. The VS Code extension bundles it. After a p
 ## Studio MCP notes
 
 - Studio blocks HTTP requests to localhost. To run a large installer, pack it into a local place with Rojo and load its source in Edit mode, as in the [lobby build](../../maps/ScrapyardLobby/README.md).
+- A large local build can also be one `.rbxmx` file in Studio's content folder, loaded in Edit mode with `game:GetObjects`. The [Boss's Desk build](../../maps/BossDeskLobby/README.md) works this way.
+- Studio remembers `rbxasset://` files by name. Give a changed file a new name or the old version stays.
+- Flare's `review record` films the screen, so it fails when Studio is covered. Use the Studio MCP video capture instead.
 - Local `rbxasset://` meshes and images live in a version-specific Studio folder and show only on this computer.
 - Closing a place gives that Studio a new ID. Save first to avoid a prompt.
 - Several Studios, Blender and a video recording can exhaust memory. If a tool reports an allocation failure, close what you started before retrying.
-- The cloud game and the elevator lab can be open together. List instances and pass the studio ID on every call.
+- **Multiplayer tests:** each simulated player needs about 2 GB of RAM and so does the server. Thac's page file now grows by itself. Judge by free RAM, because free virtual memory looks nearly empty while the page file grows. A test with 2 players left 6 GB of RAM free. Start tests with `StudioTestService:ExecuteMultiplayerTestAsync(1)` and add players one at a time.
+- Several places can be open together. List instances and pass the studio ID on every call. The ID changes a few seconds after a place closes.
+- With the device simulator on, click buttons by instance path. Clicks by position miss.
+- To test the camera in a small room, ask the Popper module inside PlayerModule where it would put the camera. Setting the camera from a script fights the player camera and gives false results.
 - Plugin management APIs are denied to agents. To open Text to 3D, enable its widget in PluginGuiService, then use the plugin GUI tools.
 - Selecting an asset in the Library starts Showcase. Press Export only with explicit approval, and never read Settings fields. Textures can take several seconds to load.
 - Saving the cloud place creates a Roblox version. Saving the lab writes a local file.
+
+## penui notes
+
+- Registered at user scope for Claude Code by `npx -y penui-mcp@latest setup --client claude-code`. The key lives only in each agent's own settings. Never open, print or commit it. Setup does not write to this repository.
+- Ping succeeds even with a rejected key. Only `usage` proves that the key works. A new key needs a window reload.
+- **Free plan on 29 December 2026:** 3 builds a week and 8 a month, 30 icons a week and 90 a month, no AI images. Packs: Starter Frames, Game Buttons, Game Icon Pack and Penui Icons.
+- **Cost:** `compose_units` uses 1 build for every 10 different pieces that are not icons. `get_luau` uses 1. Searching, previewing and `usage` are free.
+- **Verified in Claude Code:** ping, usage, start_build, get_studio_workflow, list_packs, search_units, get_unit, suggest_icons and preview_units.
+- Check the art before composing. Some local files hold the wrong picture, such as the green button's main layer, and `resize` tears art wider than 1,024 px.
+- Artwork must be uploaded to Roblox before players can see it. Shapes and text made with `overlay` and `glyph` need no upload.
+- Reading penui documents through the resource reader failed. Use `get_studio_workflow` instead.

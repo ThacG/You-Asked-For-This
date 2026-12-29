@@ -1,0 +1,64 @@
+# UI style
+
+**Status: awaiting approval by Thac or Mint.** Drafted on 29 December 2026 from the [art direction](../ART_DIRECTION.md), the control panel model and the Boss's Desk signs. Use it for new UI until it is approved or changed.
+
+**Newer than this page:** Thac's reference pictures for the loading screen and the CREW UP! party panel. They use Luckiest Guy for titles, Montserrat for text, thick dark outlines, a mint machine body, magenta banners and an orange main button. When Thac chooses a HUD, bring this page in line with them.
+
+## The idea
+
+Every screen is something the company would own: a capsule control panel, a ticket, a form, a badge, a sticky note or a warning plate. If a piece of UI could belong to any other Roblox game, redesign it.
+
+## Colour
+
+| Colour | Hex | Use |
+| --- | --- | --- |
+| Warm ivory | #EFE6D2 | Main surface. May fade to #D9CFBA at the bottom. |
+| Charcoal | #20262D | Main text, edges, dark wells behind numbers |
+| Slate | #4B565F | Secondary text on ivory |
+| Mint | #65F5BE | Safe, joined, go. Charcoal text on top. As text on ivory use #17694A. |
+| Hazard yellow | #FFCA38 | Current objective, current choice, countdown. Charcoal text on top. |
+| Red | #C92F2F | Danger, leave, refused. White text on top. #FF4949 is for lights and models, because white text on it is hard to read. |
+| Corporate blue | #398AFF | Information and waiting. Charcoal text on top. |
+
+Colour never works alone. Pair every state with a word and an icon or shape.
+
+## Type
+
+- **Fredoka One** for titles, numbers, names and buttons. **Gotham Bold** for small detail lines.
+- At 1280 × 720: titles 24 to 34, labels 16 to 22, detail 14 or more. On a phone nothing may shrink below 12 real pixels.
+- Three sizes per panel at most. Capitals for titles and buttons only.
+
+## Shape
+
+- **Thick bottom edge.** Plates and buttons sit on a darker lip, 4 to 6 px deep, so they look like real objects.
+- **Corners depend on the object.** Paper 2 px, plates 10 px, buttons 8 px, lamps round. Do not give every box the same corner.
+- **One joke or prop per panel**, such as a perforated edge, screws, tape or a stamp. Decoration never touches the text.
+- Plain fills or gentle fades. Keep a dark backing plate behind text that floats over the world.
+
+## Layout and input
+
+- Keep the centre of the screen clear during play. Forms may use the centre while the player stands still.
+- Stay inside the safe area and clear of the Roblox menu, the thumbstick and the jump button.
+- Touch targets are at least 44 real pixels, with 8 px between them.
+- Everything works with touch, mouse and gamepad. A panel that opens with a gamepad in use selects its main button.
+- Check a phone, a tablet and a desktop size, and the longest allowed player name.
+
+## Motion
+
+Panels arrive in 0.2 seconds. Buttons sink onto their lip when pressed. Move only when something changes, and show the final state at once when reduced motion is on. No constant pulsing or flashing.
+
+## Words
+
+- Useful fact first, joke second: "FRIENDS ONLY. Pickle has a list. You are not on it yet."
+- Polite company voice that is far too calm about danger. Tease the company, never the player.
+- Titles up to 3 words, lines up to 60 characters. Use the same word for the same thing everywhere.
+
+## Using penui pieces
+
+- One base pack per screen. The free packs are Starter Frames, Game Buttons, Game Icon Pack and Penui Icons.
+- Remove outer glow, keep to the colours above, and write our own text.
+- Icons come from one pack in one style. Tint solid icons charcoal or ivory.
+
+## Avoid
+
+Purple and blue gradients, glass effects, neon glow, rainbow buttons, identical rounded cards, black text outlines on everything, and jokes that hide what the player must do.

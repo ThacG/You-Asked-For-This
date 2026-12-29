@@ -15,6 +15,8 @@ Start in the existing GitHub Desktop clone of ThacG/You-Asked-For-This. AI-Game-
 | Authority | Scope |
 | --- | --- |
 | Git and Rojo | `src/shared` → ReplicatedStorage/Contracts, `src/server` → ServerScriptService/StudioGame, `src/client` → StarterPlayer/StarterPlayerScripts/StudioGame |
+| Capsule run | run.project.json builds its own place from `src/run`, `src/common` and `src/shared`. It borrows Loader, Ui and Kit from `src/lobby`. In Studio, saves and teleports are stand-ins that forget everything on stop. |
+| Lobby | `src/lobby` and `src/common`, installed into the local lobby places by maps/BossDeskLobby/dress.py |
 | Shared contract | Contract.lua rolls a fixed catalogue and advances deterministic round rules. Validate the catalogue before use. |
 | Server | Shift.server.lua constructs Workspace/ShiftPrototype at runtime, validates proximity and deadlines, runs hazards and resets rounds. Keep persistent art outside this runtime tree. |
 | Client | Hud.client.lua displays replicated status. Client input, visuals and markers have no authority over outcomes. |

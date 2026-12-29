@@ -1,6 +1,6 @@
 # DoubleG Studio · You Asked For This!
 
-Thac and Mint's original Roblox co-op game serves 1–6 players. The lift issues absurd contracts. Players explore, finish an objective, evade hazards and extract before closing. Preserve the tension, workplace comedy, cooperative rules and existing mechanics unless asked to change them.
+Thac and Mint's original Roblox co-op game serves 1–4 players. A capsule carries the crew from one absurd contract to the next. Players explore, finish an objective, evade hazards and get back to the capsule before closing. Preserve the tension, workplace comedy, cooperative rules and existing mechanics unless asked to change them.
 
 ## Start here
 
@@ -18,7 +18,7 @@ Thac and Mint's original Roblox co-op game serves 1–6 players. The lift issues
 | Standalone Roblox Asset Studio | First choice for individual stylised meshes, collectibles, furniture, interactive props, weapons, industrial equipment, decorations, trees, rocks, creatures, monsters and static character forms where supported. Preserve Draft's bundled fallback and dependencies. |
 | Blender MCP | Precision and hero work, vehicles, mechanical details, separating moving components, correcting generated assets, custom characters, retopology, UVs, textures, skinning, rigging, optimisation, VFX meshes and renders |
 | Roblox Anim Studio | Compatible rig animation for characters and NPCs, idles, locomotion, carrying, combat, paired interactions, supported creatures, cinematics, markers, previews and lint |
-| Flare | Procedural textures, animated meshes, particles, environmental, ability, teleport, spawn, objective and hazard effects, cinematic transitions, lift and marker-synced VFX |
+| Flare | Procedural textures, animated meshes, particles, environmental, ability, teleport, spawn, objective and hazard effects, cinematic transitions, capsule and marker-synced VFX |
 | ElevenLabs | All music, voice lines and sound effects. Generation spends account credits. Check for an existing result first and avoid batches without a request. |
 | Roblox Studio MCP | Identify the exact place, inspect and configure instances, verify imports, integrate gameplay, playtest, inspect Output and capture evidence |
 | Rojo | Reproducible Git-managed source sync. Verify the running project before serving. Avoid duplicate servers. Keep manual Workspace content outside the default mapping. |
@@ -31,6 +31,17 @@ Thac and Mint's original Roblox co-op game serves 1–6 players. The lift issues
 - Preserve editable sources and meaningful names. Apply appropriate transforms, inspect topology, shading, normals, UVs and texture use. Simplify, share materials, separate collision and interactive parts. Check materials and SurfaceAppearance in Studio beside an avatar. Blender shaders need explicit verification. Treat generated creatures as static until rigging, weights and deformation are verified.
 - Follow [animation](docs/ANIMATION_WORKFLOW.md). Verify purpose, rig, anticipation, weight, momentum, easing, foot contact, clipping, recovery, transitions, loops and markers. Use TweenService for doors and buttons. Synchronise sound and Flare on a shared timeline or markers. Server gameplay must never depend on client markers.
 - Follow the [Story Method](https://flare.klerbuilds.com/guides/story-method/) and [VFX workflow](docs/VFX_WORKFLOW.md). Plan purpose, timing, space, audience, cost, cancellation and cleanup. Read the silhouette at normal speed. Avoid particle spam, excessive bloom, constant shake and unnecessary camera control. Support reduced effects.
+
+## UI workflow
+
+- Use penui for UI pieces and Roblox Studio MCP to place and test them. Draft Pro is for maps only.
+- Follow [UI style](docs/art/UI_STYLE.md). Adapt penui pieces to our style and do not mix unrelated packs.
+- Search and preview for free first. Before any metered call, check usage, tell Thac the expected cost and wait for approval.
+- Keep UI visuals separate from game logic. The server decides contracts, rewards and currency.
+- Save finished UI in the repository through the existing Rojo structure. Never leave the only copy in Studio.
+- Support phone, tablet and desktop, with touch, mouse and gamepad input.
+- Do not upload assets, buy a plan or use paid image generation without approval. Never expose API keys.
+- Only one agent works on a screen at a time.
 
 ## Code and evidence
 
