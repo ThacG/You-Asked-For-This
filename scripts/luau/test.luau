@@ -1,0 +1,158 @@
+-- Runs the pure rule tests outside Studio, so two agents can test at the same time. Needs Lune: https://github.com/lune-org/lune
+--   lune run scripts/luau/test                    every suite below, one after the other
+--   lune run scripts/luau/test run shop           only these. Suites share nothing, so run them side by side.
+-- Only for modules without parts or players. It gives them script, require, Random and task the way Studio does.
+local fs = require("@lune/fs")
+local luau = require("@lune/luau")
+local process = require("@lune/process")
+local roblox = require("@lune/roblox")
+
+-- Roblox's Random is PCG32. The same seed gives the same numbers here and in Studio.
+local function multiply(high: number, low: number): (number, number) -- times 6364136223846793005, in 64 bits
+	local bHigh, bLow = 0x5851F42D, 0x4C957F2D
+	local a0, a1, b0, b1 = low % 65536, low // 65536, bLow % 65536, bLow // 65536
+	local p0, p1, p2 = a0 * b0, a0 * b1 + a1 * b0, a1 * b1
+	local sum = p0 + (p1 % 65536) * 65536
+	local carry = sum // 2 ^ 32 + p1 // 65536 + p2
+	local function low32(a: number, b: number): number
+		return ((a % 65536) * b + ((a // 65536 * b) % 65536) * 65536) % 2 ^ 32
+	end
+	return (carry + low32(high, bLow) + low32(low, bHigh)) % 2 ^ 32, sum % 2 ^ 32
+end
+local Random = {}
+Random.__index = Random
+function Random.new(seed: number?)
+	local self = setmetatable({ high = 0, low = 0 }, Random)
+	local start = math.floor(seed or os.clock() * 1e6)
+	self:Next()
+	local low = self.low + start % 2 ^ 32
+	self.high, self.low = (self.high + start // 2 ^ 32 + low // 2 ^ 32) % 2 ^ 32, low % 2 ^ 32
+	self:Next()
+	return self
+end
+function Random:Next(): number
+	local high, low = self.high, self.low
+	local h, l = multiply(high, low)
+	l += 105
+	self.high, self.low = (h + l // 2 ^ 32) % 2 ^ 32, l % 2 ^ 32
+	local xHigh, xLow = bit32.bxor(bit32.rshift(high, 18), high), bit32.bxor(bit32.bor(bit32.rshift(low, 18), bit32.lshift(high, 14)), low)
+	return bit32.rrotate(bit32.bor(bit32.rshift(xLow, 27), bit32.lshift(xHigh, 5)), bit32.rshift(high, 27))
+end
+function Random:NextInteger(from: number, to: number): number
+	return from + self:Next() * (to - from + 1) // 2 ^ 32
+end
+function Random:NextNumber(from: number?, to: number?): number
+	local low, high = self:Next(), self:Next()
+	local roll = (high + low / 2 ^ 32) / 2 ^ 32
+	return if from and to then from + (to - from) * roll else roll
+end
+function Random:Shuffle(list: { any })
+	for i = #list, 2, -1 do
+		local j = self:NextInteger(1, i)
+		list[i], list[j] = list[j], list[i]
+	end
+end
+
+-- A folder or a script, found on disk the way script.Parent finds it in Studio.
+local known: { [string]: boolean } = {} -- read before anything runs, because an index may not wait for the disk
+local function walk(path: string)
+	known[path] = true
+	if fs.isDir(path) then
+		for _, name in fs.readDir(path) do
+			walk(`{path}/{name}`)
+		end
+	end
+end
+walk("src")
+walk("tests")
+local nodes: { [string]: any } = {}
+local function node(path: string): any
+	if not nodes[path] then
+		nodes[path] = setmetatable({ path = path }, {
+			__index = function(_, name: string)
+				if name == "Parent" then
+					return node((string.gsub(path, "/[^/]+$", "")))
+				end
+				for _, tail in { "", ".luau", ".lua" } do
+					local full = `{path}/{name}{tail}`
+					if known[full] then
+						return node(full)
+					end
+				end
+				error(`{path} has no {name}`)
+			end,
+		})
+	end
+	return nodes[path]
+end
+local SHARED = { Run = "src/run/shared", Contracts = "src/shared", Common = "src/common/shared" }
+local game = {
+	GetService = function(_, name: string)
+		return if name == "ReplicatedStorage" then setmetatable({}, {
+			__index = function(_, key: string)
+				return node(SHARED[key])
+			end,
+		}) else {}
+	end,
+}
+local task = { wait = function() end } -- nothing to be polite to out here
+local loaded: { [string]: any } = {}
+local function load(which: any): any
+	local path = if type(which) == "string" then which else which.path
+	if loaded[path] == nil then
+		loaded[path] = luau.load(luau.compile(fs.readFile(path), { optimizationLevel = 2, debugLevel = 1 }), {
+			debugName = path, codegenEnabled = true,
+			environment = {
+				script = node(path), require = load, Random = Random, task = task, game = game, workspace = {}, warn = print,
+				Vector3 = roblox.Vector3, Vector2 = roblox.Vector2, Color3 = roblox.Color3, CFrame = roblox.CFrame, UDim2 = roblox.UDim2, UDim = roblox.UDim, Font = roblox.Font, Enum = roblox.Enum,
+			},
+		})()
+	end
+	return loaded[path]
+end
+
+local SERVER, RUN = "src/run/server", "src/run/shared"
+local layout, creatures = `{SERVER}/Shop/Layout.luau`, node(`{SERVER}/Creatures`)
+local SUITES: { [string]: () -> string } = {
+	run = function()
+		return load("tests/run.luau")({
+			Run = load(`{SERVER}/Run.luau`), Ledger = load(`{SERVER}/Ledger.luau`), Desk = load(`{SERVER}/Desk.luau`), Surprises = load(`{SERVER}/Surprises.luau`), Words = load(`{SERVER}/Words.luau`),
+			Contract = load("src/shared/Contract.lua"), RunConfig = load(`{RUN}/RunConfig.luau`), Blanks = load(`{RUN}/Blanks.luau`), Fit = load(`{RUN}/Fit.luau`), Capsules = load("src/common/shared/Capsules.luau"),
+		})
+	end,
+	shop = function()
+		return load("tests/shop.luau")(load(layout), 60)
+	end,
+	chicken = function()
+		return load("tests/chicken.luau")(load(layout), creatures)
+	end,
+}
+
+for _, part in { "solo, careful", "two, careful", "four, careful", "brave", "rage", "solo, double", "two, double", "four, double" } do -- the longest suite, in parts
+	SUITES[`dinosaur-{string.gsub(part, ", ", "-")}`] = function()
+		return load("tests/dinosaur.luau")(load(layout), creatures, nil, nil, part)
+	end
+end
+
+local wanted = process.args
+if #wanted == 0 then
+	wanted = {}
+	for name in SUITES do
+		table.insert(wanted, name)
+	end
+	table.sort(wanted)
+end
+if wanted[1] == "list" then
+	for name in SUITES do
+		print(name)
+	end
+	process.exit(0)
+end
+local broken = false
+for _, name in wanted do
+	local start = os.clock()
+	local ok, result = pcall(SUITES[name])
+	print(`== {name}, {math.round((os.clock() - start) * 10) / 10} s\n{result}`)
+	broken = broken or not ok or string.find(result, "FAILED") ~= nil or string.find(result, "[1-9]%d* failed") ~= nil or (string.find(result, " broken rules") ~= nil and not string.find(result, " 0 broken rules"))
+end
+process.exit(if broken then 1 else 0)

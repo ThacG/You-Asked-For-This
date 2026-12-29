@@ -1,7 +1,7 @@
 --!strict
 -- Plays the dinosaur, alone and in whole contracts with bots and the chicken, without parts or players. Run it in Studio.
--- Pass the server's Shop Layout module and its Creatures folder.
-return function(Layout: any, creatures: any, count: number?, trace: { string }?): string
+-- Pass the server's Shop Layout module and its Creatures folder. only: play the contracts with this word in their name, so parts can run side by side.
+return function(Layout: any, creatures: any, count: number?, trace: { string }?, only: string?): string
 	local Grid, Stimuli = require(creatures.Grid) :: any, require(creatures.Stimuli) :: any
 	local Brain, Chicken, Dinosaur = require(creatures.Brain) :: any, require(creatures.Chicken) :: any, require(creatures.Dinosaur) :: any
 	local failed: { string } = {}
@@ -623,6 +623,9 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?)
 	end
 	local lines, together = {}, 0
 	for _, case in { { "solo, careful", 1, false }, { "solo, brave", 1, true }, { "two, careful", 2, false }, { "four, careful", 4, false }, { "solo, rage", 1, false, "Rage" }, { "two, rage", 2, false, "Rage" }, { "solo, double", 1, false, "Double" }, { "two, double", 2, false, "Double" }, { "four, double", 4, false, "Double" } } :: { { any } } do
+		if only and not string.find(case[1], only) then
+			continue
+		end
 		local total = count or 20
 		local tally: { [string]: number } = { home = 0, down = 0, late = 0 }
 		local bites, charges, downs, chased, times = 0, 0, 0, 0, {}
@@ -640,6 +643,6 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?)
 		table.insert(lines, string.format("%s: home %d, all down %d, too late %d · per contract: bites %.1f, charges %.1f, downs %.1f, chased %.0f s · median %.0f s", case[1], tally.home, tally.down, tally.late, bites / total, charges / total, downs / total, chased / total, times[math.ceil(#times / 2)]))
 	end
 	check(`two hunters never chase one person, {together} times`, together == 0)
-	check("thinking stays cheap", slowest < 0.06)
+	check("thinking stays cheap", typeof(game) ~= "Instance" or slowest < 0.06) -- only Studio is a fair clock, elsewhere the suites share the processor
 	return `{checks - #failed}/{checks} passed. Thinking {string.format("%.2f", thinking / thoughts * 1000)} ms on average, {string.format("%.1f", slowest * 1000)} at worst.\nAlways moving, 30 s: {table.concat(moving, " · ")}\n{table.concat(lines, "\n")}{if #failed > 0 then "\nFAILED: " .. table.concat(failed, " | ") else ""}`
 end
