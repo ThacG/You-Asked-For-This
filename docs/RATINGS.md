@@ -18,14 +18,14 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 15 | 6.8 | 3 | 2 | 0 |
-| [Characters](#characters) | 52 | 7.4 | 22 | 2 | 0 |
+| [Characters](#characters) | 52 | 8.1 | 42 | 0 | 0 |
 | [Models](#models) | 605 | 7.0 | 161 | 89 | 37 |
-| [Screens](#screens) | 12 | 8.9 | 12 | 0 | 0 |
+| [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 214 | 8.7 | 207 | 7 | 0 |
 | [Music](#music) | 25 | 8.0 | 22 | 0 | 3 |
-| [Concept art](#concept-art) | 39 | 8.9 | 39 | 0 | 0 |
+| [Concept art](#concept-art) | 41 | 8.9 | 41 | 0 | 0 |
 
 ## Make these again first
 
@@ -42,8 +42,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **4** | Shop Power Cut (sounds) | sounds like a cannon 97%, not like the power of a building failing |
 | **5.5** | City (places) | good skyline and shop fronts, but it is made of square rooms and not of streets, and the towers are boxes |
 | **5.5** | Castle (places) | good stone and torch light, but a castle in name only: square yards, no gate, no keep, no height |
-| **5.5** | Bees (characters) | the queen's crown is far too big and hides her face |
-| **5.5** | Rabbit (characters) | plain and stiff, little fur, nothing of its own |
 
 ## Places
 
@@ -71,33 +69,13 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **5.5** | Bees | the queen's crown is far too big and hides her face | first look |
-| **5.5** | Rabbit | plain and stiff, little fur, nothing of its own | first look |
-| **6** | Diamond | clear at a glance, plain | first look |
-| **6** | Shark | two thin fins stand on its head like ears | first look |
-| **6** | Slime | good idea with things inside, plain outline | first look |
 | **6** | Yeti | the fur is made of loose flat triangles | first look |
 | **6.5** | Bear | good teeth, the fur is only spikes at the sides | first look |
-| **6.5** | Capybara | the orange makes it, the head is one big lump | first look |
-| **6.5** | Donut | good shape, simple | first look |
-| **6.5** | Monkey | good face, stands like a dog | first look |
-| **6.5** | Pig | friendly, the body is one ball | first look |
-| **6.5** | Taco | good salad, the shell is flat | first look |
-| **7** | Burger | clear layers, good shape | first look |
-| **7** | Cow | the glasses make it, the body is one ball | first look |
 | **7** | Devil | good suit and horns, the face is busy | first look |
-| **7** | Dog | good face, legs are straight posts | first look |
-| **7** | Duck | the swimming ring makes it | first look |
-| **7** | Ice Cream | good cone and scoops | first look |
 | **7** | Mummy | the bandages read well, the head is stiff | first look |
 | **7** | Ninja | clear, a little plain | first look |
-| **7** | Penguin | clear outline, plain back | first look |
-| **7** | Toilet | clear and funny | first look |
 | **7** | Wizard | good hat and beard, small for a monster | first look |
-| **7.5** | Alien | three eyes and the visitor badge | first look |
-| **7.5** | Ghost | the coffee mug and the badge | first look |
 | **7.5** | Gorilla | strong outline and work clothes | first look |
-| **7.5** | Snake | good hood and tie | first look |
 | **7.5** | Werewolf | strong outline, the fur is spiky | first look |
 | **7.5** | Witch | strong hat and nose | first look |
 | **7.5** | Zombie | the office shirt makes it ours | first look |
@@ -112,14 +90,34 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8** | Spider | scary and funny in its shoes | first look |
 | **8** | Statue | looks like stone, the bird on the hat | first look |
 | **8** | Vampire | cape and face are strong | first look |
+| **8.2** | Alien | The suit is slimmer and shows less quilting than in the picture | gate |
+| **8.2** | Rabbit | The body has no single hairs and the ears have straight edges | gate |
+| **8.3** | Burger | The bun is plainer than the picture and the onion ring hardly shows | gate |
+| **8.3** | Diamond | The facets are plain colours without the glassy depth of the picture | gate |
+| **8.3** | Duck | The chest feathers end in points and the wings are smaller than in the picture | gate |
+| **8.3** | Ghost | The folds are shallow and the arms hang straighter than in the picture | gate |
+| **8.3** | Penguin | The tailcoat only shows from the side and the back | gate |
+| **8.3** | Pig | The coat shows no single hairs and the ears are more open than in the picture | gate |
+| **8.3** | Slime | The curl on top is smaller, and the drips and bubbles hardly show | gate |
+| **8.3** | Taco | The meat is hidden by the lettuce and the cheese shreds are few | gate |
+| **8.3** | Toilet | The bath mat is knobbly instead of shaggy and the bubbles are not clear | gate |
 | **8.4** | Banana | The bend is hidden from the front, the peel tips are blunter than drawn | gate |
+| **8.4** | Bees | The wings are plain white and not clear like glass | gate |
 | **8.4** | Cake | The jam is thinner and the sponge smoother than drawn, and the eyes sit lower because their joint is fixed | gate |
+| **8.4** | Capybara | The fur lies in coarse locks and the muzzle is rounder than in the picture | gate |
 | **8.4** | Coffee | Steam is solid, the splash is stubbier than drawn and the cup has no dents | gate |
+| **8.4** | Cow | The hair is spiky and the legs have no knees | gate |
+| **8.4** | Donut | The sprinkles sit in a more even pattern than in the picture and the left rim shows little dough | gate |
 | **8.4** | Fish | The bowl is solid because the game has no clear glass for it, and the fins are stiffer than the veils in the picture | gate |
+| **8.4** | Ice Cream | The strawberry scoop drips less and the smile is small | gate |
 | **8.4** | Pizza | The drips are thicker and the browning of the cheese is weaker than drawn | gate |
+| **8.4** | Snake | The coils are wider and less even than the neat ring in the picture | gate |
 | **8.5** | Cheese | The bite at the thin end is seen from the side more than from the front, and the rind is straighter than in the picture | gate |
 | **8.5** | Kaiju | Thac's pick, strong outline and crystals | first look |
+| **8.5** | Shark | The snout is wider than in the picture and the collar is thin | gate |
+| **8.6** | Dog | The tail is slimmer than in the picture and the locks are coarse | gate |
 | **8.6** | Money | Sack weave is softer than drawn, one bow end comes close to the left eye | gate |
+| **8.6** | Monkey | The ears show no hollow and the arms are straighter than in the picture | gate |
 | **8.7** | Phone | The bumper corners are rounder than drawn and the back is plain | gate |
 | **8.7** | Sock | The smile sits half behind the eyes and the knit is finer than drawn | gate |
 | **8.9** | Homework | Worn edges are only at two corners | gate |
@@ -353,7 +351,13 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **8** | Crew Up | clear and funny, in the old green frame. Drawn before the new screens. | first look |
+| **8.6** | Invite | touches the top edge on a flat window, controller only checked in code | gate |
+| **8.6** | Party | tabs without the small line below the word, controller only checked in code | gate |
+| **8.7** | Boards | a cut row under the list shows it scrolls, controller only checked in code | gate |
+| **8.7** | Passes | every pass says SOON until Thac makes them, controller only checked in code | gate |
+| **8.7** | Settings | monster hides half its eyes behind the board, controller only checked in code | gate |
 | **8.7** | Storage | the contract sign peeks out behind the panel on a phone; no worn paint and no handles as in the picture; not tried with a finger on a real phone | gate |
+| **8.8** | Shop | controller only checked in code, no real device | gate |
 | **8.9** | Contract | the steel frame below the slip is missing, because it would cover the room | gate |
 | **8.9** | Pay Slip | the lower half of the slip is a little empty | gate |
 | **8.9** | Return | covers the upper middle until it is answered | gate |
@@ -673,6 +677,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.9** | [Characters B](../assets/previews/Concept_Characters_B.png) | Coffee steam and splash touch the top edge; the diamond's glitter stars and the coffee drops hang in the air and have to be left out of the model | gate |
 | **8.9** | [Characters C](../assets/previews/Concept_Characters_C.png) | The far arm of the toilet is hidden, so the build has to follow the other arm; lids are thinner than on sheets A and B | gate |
 | **9** | [Beach A](../assets/previews/Concept_Beach_A.png) | the lifeguard door sits above stairs, houses in the game need a door at ground level | gate |
+| **9** | [Cavern A](../assets/previews/Concept_Cavern_A.png) | tunnels have cut stone arches, natural mouths would look more like a cave | gate |
 | **9** | [Desert Models 1](../assets/previews/Concept_Desert_Models1.png) | The plane shows its nose and its opening at once, which a straight plane cannot | gate |
 | **9** | [Desert Models 2](../assets/previews/Concept_Desert_Models2.png) | The ruin wall is only seen beside the stairs | gate |
 | **9** | [Desert Models 3](../assets/previews/Concept_Desert_Models3.png) | Only one cliff, although two are needed | gate |
@@ -680,6 +685,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Forest Models 1](../assets/previews/Concept_Forest_Models1.png) | the leaf crowns have far more leaves than our triangle limit allows, build them as clumps | gate |
 | **9** | [Forest Models 2](../assets/previews/Concept_Forest_Models2.png) | the oak looks nearly like the giant hollow tree, build it slimmer and without the hollow | gate |
 | **9** | [Game Icon A](../assets/previews/Concept_Game_Icon_A.png) | at 64 pixels the dinosaur's helmet melts into the dark background | gate |
+| **9** | [Graveyard A](../assets/previews/Concept_Graveyard_A.png) | the workers hold burning torches, the crew has electric ones | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
 | **9.2** | [Loading Lobby](../assets/previews/Concept_Loading_Lobby.jpg) | the lunchbox looks smaller than the crew needs | gate |
 | **9.2** | [Panels A](../assets/previews/Concept_Panels_A.jpg) | domes and curled paper need many frames in the game, so they are built flatter; the tall sheet has to be split into three separate screens | gate |

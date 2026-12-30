@@ -703,5 +703,39 @@
    "clean": 9.0
   },
   "stamp": "56218b33b959"
+ },
+ "Concept_Cavern_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "tunnels have cut stone arches, natural mouths would look more like a cave"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 10.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "c34cf8cb0e6a"
+ },
+ "Concept_Graveyard_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "the workers hold burning torches, the crew has electric ones"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "3997474ef925"
  }
 }

@@ -9,7 +9,7 @@ Every item keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate, a
 | | Item | State |
 | --- | --- | --- |
 | 1 | **Pyramid.** Holding E at the door brings the player into a much larger room that is not the pyramid itself. Turning a mirror visibly turns it. Gates really open and cannot be walked through while shut. | **Done.** Played through in Studio with one player |
-| 2 | **Waiting at the start.** The mouse stays locked until everybody is ready and a screen appears that can be used. Remove the leave button at the bottom, the prompt stays. | Built, a last look at the vote and at a failed contract is missing |
+| 2 | **Waiting at the start.** The mouse stays locked until everybody is ready and a screen appears that can be used. Remove the leave button at the bottom, the prompt stays. | **Done.** Locked while waiting, free at the form, the vote and settings, clicked in Studio. One way to leave is left |
 | 3 | **Ratings.** Check every mark, rework what fails, until everything passes. | In work: 10 of 38 characters and 24 sounds pass. Older places and their models come next |
 | 4 | **Lobby system.** Shop with in-game money, leaderboards and more to spend on. Gamepasses for Robux in a tab of their own, useful in the game, with icons. | **Done.** Shop, supplies, looks and leaderboards work and act in a run. The passes say SOON until they exist on Roblox, see below. Screens rated 8.6 to 8.8 |
 | 5 | **Objectives.** "What to catch" becomes "Objective". The task is random and not only catching. Invent more kinds and make them work. | **Done.** Ten kinds besides catching, all played in Studio with one player |
