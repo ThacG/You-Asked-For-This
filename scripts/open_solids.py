@@ -29,13 +29,23 @@ SOLIDS = {"desert": {
     "MesaEdgeA": [[0, -1, 12, 44, 13, 24]], "MesaEdgeB": [[0, -1, 12, 44, 13, 24]],
     "MarketStallDesert": [[-.5, -1.6, 1.8, 11.5, 4.6, 3.6]], "MarketStallBlue": [[0, -.3, 1.8, 11.4, 5.4, 3.6]], "RuinColumn": [[-.27, -.62, 6.4, 4.2, 4, 12.8]],
     "DigMound": [[0, 0, .55, 4, 4, 1.1]], "DryGrass": [], "Pebbles": [],
+}, "beach": {
+    "Lighthouse": [[-1, -1, 3.3, 36, 26, 6.6], [10, 2, 25, 13, 13, 37], [-11, 0, 12, 15, 13, 11]],
+    "ShipWreck": [[-10.4, -1, 7, 20, 14, 14], [17, 0, 6.5, 13, 14, 13], [5, 0, 12.6, 11, 12, 6]],
+    "TikiBar": [[0, .2, 2.1, 18, 10.4, 4.2], [0, 4.9, 5, 17.4, 1, 10], [-8.6, -5.6, 3.4, 7, 2, 6.8], [0, .4, 12.6, 18, 10, 5]],
+    "GiantSandcastle": [[-6.8, -1, 8, 14.4, 15, 16], [10.4, 0, 7, 8.6, 12, 14], [3.2, -1, 12, 6, 8, 7]],
+    "SurfShack": HOUSE(12, []), "LifeguardStation": HOUSE(12, []),
+    **{hut: [[0, -.6, 1.95, 13, 13.6, 3.9], [0, 1.4, 8.6, 10.6, 8.8, 9.4], [3.2, -9.2, 1.7, 3.5, 5.6, .4, 42]] for hut in ("StiltHut", "StiltHutB", "StiltHutC", "StiltHutD")},
+    "PierWheel": [[0, 0, 6.6, 45, 18, 1.6]], "SeaCliffA": [[0, -1, 12, 46, 16, 24]], "SeaCliffB": [[0, -1, 12, 46, 16, 24]],
+    "TidePool": [[0, 5.2, 1.3, 13, 4, 2.6], [0, -5.4, .9, 13, 3.8, 1.8], [-6.2, 0, 1, 4.4, 9, 2], [6.2, 0, 1, 4.4, 9, 2], [0, 0, .35, 9, 7.4, .7]],
+    "DuneGrass": [], "ShellHeap": [],
 }}
-STEM = ("Saguaro", "SaguaroSmall", "DeadTree", "TelegraphPole", "CowSkullPost", "DesertSign")      # only the trunk stops people
+STEM = ("Saguaro", "SaguaroSmall", "DeadTree", "TelegraphPole", "CowSkullPost", "DesertSign", "PalmTall", "PalmTwin", "LifeRing", "TikiFlame")      # only the trunk stops people
 KIND = {"desert": {                                                                                             # weight, material, colour, does it hide somebody
     "DinoSkull": ("Fixed", "Stone", "F0E4CB", 1), "PlaneFront": ("Fixed", "Metal", "A9B1B8", 1), "PlaneTail": ("Fixed", "Metal", "A9B1B8", 1), "PlaneWing": ("Fixed", "Metal", "A9B1B8", 0),
     "GiantRibs": ("Fixed", "Stone", "F0E4CB", 0), "WindPump": ("Fixed", "Wood", "8A5C42", 0), "RuinStairs": ("Fixed", "Stone", "DBA05A", 1), "LuggagePile": ("Light", "Cloth", "8A5C42", 0),
     "DesertSign": ("Light", "Wood", "6E5238", 0), "MarketStallBlue": ("Firm", "Wood", "3C7FC0", 0),
-}}
+}, "beach": {"StiltHutB": ("Fixed", "Wood", "E0B23A", 1), "StiltHutC": ("Fixed", "Wood", "D982A0", 1), "StiltHutD": ("Fixed", "Wood", "2F9C8A", 1)}}
 GONE = {"desert": ("CargoPlane", "RugStack", "JerryCans", "SandStones")}
 
 

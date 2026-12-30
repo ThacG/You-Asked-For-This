@@ -1,0 +1,398 @@
+{
+ "map": {
+  "picture": "Concept_Forest_A.png",
+  "rounds": []
+ },
+ "models": {
+  "RangerTower": {
+   "class": "hero",
+   "picture": "Concept_Forest_Models1.png",
+   "box": [
+    0.0286,
+    0.046,
+    0.1953,
+    0.4917
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": []
+  },
+  "HollowTree": {
+   "class": "hero",
+   "picture": "Concept_Forest_Models1.png",
+   "box": [
+    0.2031,
+    0.0276,
+    0.526,
+    0.4963
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "LogCabin": {
+   "class": "hero",
+   "picture": "Concept_Forest_Models1.png",
+   "box": [
+    0.5182,
+    0.1011,
+    0.763,
+    0.4596
+   ],
+   "turn": -28,
+   "height": 12,
+   "rounds": []
+  },
+  "RangerHut": {
+   "class": "hero",
+   "picture": "Concept_Forest_Models1.png",
+   "box": [
+    0.7865,
+    0.1333,
+    0.9896,
+    0.4596
+   ],
+   "turn": -14,
+   "height": 12,
+   "rounds": []
+  },
+  "OldBus": {
+   "class": "hero",
+   "picture": "Concept_Forest_Models1.png",
+   "box": [
+    0.0078,
+    0.5377,
+    0.2448,
+    0.9237
+   ],
+   "turn": 50,
+   "height": 12,
+   "rounds": []
+  },
+  "CaveMouth": {
+   "class": "hero",
+   "picture": "Concept_Forest_Models1.png",
+   "box": [
+    0.2474,
+    0.579,
+    0.5104,
+    0.9145
+   ],
+   "turn": -14,
+   "height": 12,
+   "rounds": []
+  },
+  "FootBridge": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models1.png",
+   "box": [
+    0.5182,
+    0.6434,
+    0.763,
+    0.9145
+   ],
+   "turn": 60,
+   "height": 12,
+   "rounds": []
+  },
+  "Waterfall": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models1.png",
+   "box": [
+    0.7682,
+    0.5882,
+    0.9922,
+    0.9237
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "MossOffice": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.0026,
+    0.0873,
+    0.2005,
+    0.2941
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "RidgeTent": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.2031,
+    0.0919,
+    0.3646,
+    0.3033
+   ],
+   "turn": 40,
+   "height": 12,
+   "rounds": []
+  },
+  "LeanTo": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.3698,
+    0.0827,
+    0.5375,
+    0.2849
+   ],
+   "turn": 14,
+   "height": 12,
+   "rounds": []
+  },
+  "DomeTent": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.5365,
+    0.1195,
+    0.6797,
+    0.2831
+   ],
+   "turn": 30,
+   "height": 12,
+   "rounds": []
+  },
+  "CampfireRing": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.6833,
+    0.1057,
+    0.8411,
+    0.2711
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "PicnicTable": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.8438,
+    0.1011,
+    0.9958,
+    0.2849
+   ],
+   "turn": 28,
+   "height": 12,
+   "rounds": []
+  },
+  "TallPine": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.0182,
+    0.3217,
+    0.138,
+    0.648
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "GnarledOak": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.1432,
+    0.3217,
+    0.3802,
+    0.648
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "SilverBirch": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.3865,
+    0.3263,
+    0.4922,
+    0.6434
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "SmileStone": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.4922,
+    0.3842,
+    0.6042,
+    0.6342
+   ],
+   "turn": 14,
+   "height": 12,
+   "rounds": []
+  },
+  "MossBoulder": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.6198,
+    0.4246,
+    0.7875,
+    0.6176
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "FallenTrunk": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.7917,
+    0.3971,
+    0.9896,
+    0.6112
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "AxeStump": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.0094,
+    0.7004,
+    0.1656,
+    0.9329
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "FernPatch": {
+   "class": "small",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.1797,
+    0.7261,
+    0.3385,
+    0.9237
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "RedToadstools": {
+   "class": "small",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.3672,
+    0.7371,
+    0.4781,
+    0.9237
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "LanternPost": {
+   "class": "small",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.5182,
+    0.6847,
+    0.6068,
+    0.9375
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "WoodShed": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.6484,
+    0.7077,
+    0.8099,
+    0.9393
+   ],
+   "turn": 28,
+   "height": 12,
+   "rounds": []
+  },
+  "BerryBush": {
+   "class": "small",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.8396,
+    0.6967,
+    0.9896,
+    0.9265
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "ForestCliffA": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models1.png",
+   "box": [
+    0.2474,
+    0.579,
+    0.5104,
+    0.9145
+   ],
+   "turn": -14,
+   "height": 12,
+   "rounds": []
+  },
+  "ForestCliffB": {
+   "class": "normal",
+   "picture": "Concept_Forest_Models1.png",
+   "box": [
+    0.2474,
+    0.579,
+    0.5104,
+    0.9145
+   ],
+   "turn": -14,
+   "height": 12,
+   "rounds": []
+  },
+  "PineFar": {
+   "class": "small",
+   "picture": "Concept_Forest_Models2.png",
+   "box": [
+    0.0182,
+    0.3217,
+    0.138,
+    0.648
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": []
+  },
+  "ForestLitter": {
+   "class": "small",
+   "picture": "Concept_Forest_A.png",
+   "box": [
+    0.02,
+    0.9,
+    0.2,
+    1
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": []
+  }
+ }
+}
