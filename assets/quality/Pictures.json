@@ -389,5 +389,39 @@
    "clean": 9.0
   },
   "stamp": "7539f69d9437"
+ },
+ "Concept_Game_Icon_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "at 64 pixels the dinosaur's helmet melts into the dark background"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "3b147fa0e1b2"
+ },
+ "Concept_Game_Thumbnail_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "the oranges have holes like bowling balls and the blond worker does not look back"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 8.0
+  },
+  "stamp": "ebdb41b469c7"
  }
 }

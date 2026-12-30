@@ -17,15 +17,15 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 15 | 6.4 | 2 | 3 | 0 |
+| [Places](#places) | 14 | 6.6 | 2 | 2 | 0 |
 | [Characters](#characters) | 52 | 6.8 | 12 | 9 | 0 |
-| [Models](#models) | 653 | 6.8 | 119 | 99 | 39 |
+| [Models](#models) | 628 | 6.9 | 119 | 90 | 39 |
 | [Screens](#screens) | 11 | 8.7 | 10 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 197 | 8.6 | 183 | 14 | 0 |
 | [Music](#music) | 25 | 8.0 | 22 | 0 | 3 |
-| [Concept art](#concept-art) | 23 | 9.0 | 23 | 0 | 0 |
+| [Concept art](#concept-art) | 25 | 9.0 | 25 | 0 | 0 |
 
 ## Make these again first
 
@@ -49,7 +49,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **4** | Scorpion Nest (sounds) | sounds like a snake hissing 100%, not like many insects skittering |
 | **4** | Shop Power Cut (sounds) | sounds like a cannon 97%, not like the power of a building failing |
 | **4** | Skeleton Spot (sounds) | sounds like a trombone 93%, not like a skeleton shrieking and rattling; sounds small |
-| **4.5** | Forest (places) | rooms with a tree pattern on the walls, very dark, trees and bushes are green lumps. Should be open ground. |
 | **4.5** | Phone (characters) | a flat slab with a mouth |
 | **5** | Money (characters) | a plain sack with a small dollar sign |
 | **5** | Banana (characters) | short and thick, the peel looks stuck on |
@@ -64,7 +63,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **4.5** | [Forest](../assets/previews/Place_Forest.jpg) | rooms with a tree pattern on the walls, very dark, trees and bushes are green lumps. Should be open ground. | first look |
 | **5.5** | [Castle](../assets/previews/Place_Castle.jpg) | good stone and torch light, but a castle in name only: square yards, no gate, no keep, no height | first look |
 | **5.5** | [City](../assets/previews/Place_City.jpg) | good skyline and shop fronts, but it is made of square rooms and not of streets, and the towers are boxes | first look |
 | **6** | [Circus](../assets/previews/Place_Circus.jpg) | you know at once where you are, but there is no big tent with a ring to stand in | first look |
@@ -142,17 +140,6 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 ## Models
 
 One table for each place. Models with the same mark share a row.
-
-### Forest
-
-Average 5.2 · [picture](../assets/previews/sheets/Forest.jpg). Plants are green lumps without leaves or bark
-
-| Mark | Models |
-| ---: | --- |
-| **3** | Berry Bush, Hanging Vines, Shelf Fungus, Tree Top, Wild Hedge |
-| **3.5** | Birch Tree, Moss Boulder, Old Tree, Pine Top |
-| **6** | Camp Chair, Camp Fire, Camp Tent, Camp Tent B, Cool Box, Lantern Post, Log Pile, Mushroom Ring, Trail Canoe, Trail Post, Tree Carving, Tree Stump |
-| **7** | Bee Hives, Out House, Picnic Table, Wood Shed |
 
 ### Smash
 
@@ -645,6 +632,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Desert Broken A](../assets/previews/Concept_DesertBroken_A.png) | the wrecks stand too upright for something people walk over | gate |
 | **8.8** | [Desert Storm A](../assets/previews/Concept_DesertStorm_A.png) | the curl of the gust is one big shape that particles can only hint at | gate |
 | **8.8** | [Desert A](../assets/previews/Concept_Desert_A.png) | The parts of the plane lie so close together that the way between them is hard to see | gate |
+| **8.8** | [Game Thumbnail A](../assets/previews/Concept_Game_Thumbnail_A.png) | the oranges have holes like bowling balls and the blond worker does not look back | gate |
 | **8.8** | [Party B Seats](../assets/previews/Concept_Party_B_Seats.jpg) | the door has to be drawn three times, and the cabin once for every kind of capsule | gate |
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
@@ -655,6 +643,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Forest A](../assets/previews/Concept_Forest_A.png) | tiny garbled sign on the front of the bus, leave it blank in the model | gate |
 | **9** | [Forest Models 1](../assets/previews/Concept_Forest_Models1.png) | the leaf crowns have far more leaves than our triangle limit allows, build them as clumps | gate |
 | **9** | [Forest Models 2](../assets/previews/Concept_Forest_Models2.png) | the oak looks nearly like the giant hollow tree, build it slimmer and without the hollow | gate |
+| **9** | [Game Icon A](../assets/previews/Concept_Game_Icon_A.png) | at 64 pixels the dinosaur's helmet melts into the dark background | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
 | **9.2** | [Loading Lobby](../assets/previews/Concept_Loading_Lobby.jpg) | the lunchbox looks smaller than the crew needs | gate |
 | **9.2** | [Panels A](../assets/previews/Concept_Panels_A.jpg) | domes and curled paper need many frames in the game, so they are built flatter; the tall sheet has to be split into three separate screens | gate |
