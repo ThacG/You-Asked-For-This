@@ -42,7 +42,7 @@ add(
 add("School", { "Perfect attendance egg", "Recess horn", "Teacher desk", "Detention globe", "Glow chalk", "Answer key" }, "Exam", "Stand still for the exam")
 add(
 	"Hospital",
-	{ "Glass thermometer", "Call pager", "Portable X-ray", "Spare kneecap", "Night syringe", "Head surgeon badge" },
+	{ "Glass thermometer", "Call pager", "Portable X-ray", "Spare kneecap", "Night stethoscope", "Head surgeon badge" },
 	"Pulse",
 	"A pager rings every five seconds"
 )

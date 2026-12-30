@@ -17,6 +17,8 @@ Step 3 decides what people get when they press Play. An agent never does it with
 - Both places are published, and the experience belongs to the group DoubleG Studio. HTTP requests are allowed. Server size is 16 for both, as Thac asked. A crew stays at four.
 - The icon is assets/previews/Concept_Game_Icon_A.png and the thumbnail Concept_Game_Thumbnail_A.png, in upload size in assets/.local/Upload.
 - **The agent cannot upload to the group.** Roblox answers 403 for the group although asset:write is granted. Everything uploaded before belongs to Thac's own account. The six sound packs still loaded in Studio after the transfer. Whether they do in the published game is open.
+- **Publish Capsule Run again.** The file was changed for all ages after the upload. Open it, then File → Publish to Roblox As → the place `Capsule Run`. The lobby did not change.
+- The content questionnaire is answered as in [all ages](ALL_AGES.md).
 - Still open: one full round in the published game, with the trip to the run and back, saved money and sound.
 
 ## The word count

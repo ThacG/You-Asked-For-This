@@ -36,8 +36,9 @@ The rating is the average, but never more than one point above the weakest mark.
 
 ## What no rating can make up for
 
-The script measures these itself:
+The script measures these itself, apart from the first:
 
+- Not for all ages: anything against [all ages](ALL_AGES.md) fails, however good it looks. This one is judged by whoever rates, and the suite `ages` checks the words.
 - Concept art: not rated, or drawn over since its rating
 - Model: no picture, a picture that has not passed, too many triangles (landmark 20,000, normal 8,000, small and repeated 3,000), faces that look the wrong way, loose pieces in the air, no baked surface, or changed since its rating
 - Place: no picture, a picture that has not passed, fewer than three captures from the game, or one of its models has not passed

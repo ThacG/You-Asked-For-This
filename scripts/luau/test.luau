@@ -212,6 +212,16 @@ for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot
 	end
 end
 
+SUITES.ages = function()
+	local texts = {}
+	for path in known do
+		if string.find(path, "^src/.*%.luau?$") and not string.find(path, "/Ages.luau", 1, true) then
+			texts[path] = fs.readFile(path)
+		end
+	end
+	return load("tests/ages.luau")(load(`{RUN}/Ages.luau`), load(`{RUN}/Blanks.luau`), load(`{SERVER}/Desk.luau`), texts)
+end
+
 for _, name in { "jobs", "lock", "nerve", "tools", "treasures", "trouble" } do
 	SUITES[name] = function()
 		return load(`tests/{name}.luau`)(node(RUN), node(SERVER), load(layout), load(maze))

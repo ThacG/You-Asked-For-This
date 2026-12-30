@@ -315,7 +315,7 @@ def tiki_torch():
     sand(1.05)
 
 
-def rum_barrels():
+def pirate_barrels():
     def barrel(m="woodM"):
         lathe(soft([(0, 0), (.95, 0), (1.25, 1.3), (.95, 2.6), (0, 2.6)], .25), m, n=13)
         for z, r in ((.45, 1.1), (1.0, 1.24), (1.65, 1.24), (2.2, 1.1)):
@@ -445,7 +445,7 @@ MODELS = {
     "DeckChair": piece(deck_chair, (4, 6, 3.6)), "Parasol": piece(parasol, (5, 5, 8.2)), "SandCastle": piece(sand_castle, (6, 6, 4.8)), "BeachHut": piece(beach_hut, (10, 6, 9.5)),
     "IceCreamCart": piece(ice_cart, (6, 4, 7)), "RowBoat": piece(row_boat, (14, 5, 4)), "TikiBar": piece(tiki_bar, (14, 5, 9)), "BarStool": piece(bar_stool, (2.6, 2.6, 3)),
     "BeachBall": piece(beach_ball, (3, 3, 3)), "VolleyNet": piece(volley_net, (14, 1.6, 7.5)), "CrabPots": piece(crab_pots, (5, 4, 4.4)), "TikiTorch": piece(tiki_torch, (2.2, 2.2, 7)),
-    "RumBarrels": piece(rum_barrels, (6, 4, 5.4)), "BeachShower": piece(shower, (3.4, 3.4, 9)), "ShellPile": piece(shells, (4, 4, 2.6)),
+    "PirateBarrels": piece(pirate_barrels, (6, 4, 5.4)), "BeachShower": piece(shower, (3.4, 3.4, 9)), "ShellPile": piece(shells, (4, 4, 2.6)),
     "LifeRing": piece(life_ring, None, "wall"), "FishNet": piece(fish_net, None, "wall"), "Snorkels": piece(snorkels, None, "wall"), "WoodenFish": piece(wooden_fish, None, "wall"),
     "AnchorSign": piece(anchor, None, "wall"), "StringLights": piece(string_lights, None, "wall"),
     "PalmTop": piece(palm_top), "DuneTop": piece(dune_top),

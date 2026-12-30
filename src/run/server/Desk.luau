@@ -57,23 +57,26 @@ function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 end
 
 -- Checks one form. known: words the game has. new: the others, which have to go through Roblox's text filter before anyone sees them.
-function Desk.read(Blanks: any, asks: { [string]: any }, id: any, raw: any): ({ [string]: Word }, { { blank: string, word: string } })
-	local known, new = {}, {}
+-- refused: how many are not for all ages, see Ages.
+function Desk.read(Blanks: any, asks: { [string]: any }, id: any, raw: any): ({ [string]: Word }, { { blank: string, word: string } }, number)
+	local known, new, refused = {}, {}, 0
 	if type(raw) ~= "table" then
-		return known, new
+		return known, new, refused
 	end
 	for _, blank in Blanks.Order do
 		if asks[blank] == id then
 			local word = Blanks.clean(raw[blank])
 			local thing, ours, near = Blanks.match(blank, word)
-			if word ~= "" and thing then
+			if not Blanks.allowed(word) then
+				refused += 1
+			elseif word ~= "" and thing then
 				known[blank] = { word = ours, id = thing, near = near } -- in our spelling, so it is never text a player made up
 			elseif word ~= "" then
 				table.insert(new, { blank = blank, word = word })
 			end
 		end
 	end
-	return known, new
+	return known, new, refused
 end
 
 return Desk

@@ -31,6 +31,8 @@ Thac wants the words people are most likely to type to exist, each with somethin
 
 **Later on 30 December:** all screens, the music, the dinosaur and the desert are done and passed the gate. Then came the tester version. Two files in assets/.local/Release are ready to publish and use uploaded models and pictures only. **[Tester release](../TESTER_RELEASE.md) has the steps for Thac and how the files are made.** The loading screen counts real files. [Ratings](../RATINGS.md) shows every mark in the game, worst first.
 
+**Evening of 30 December:** sounds are uploaded, both places are published and belong to the group. Then Thac asked for a game for [all ages](../ALL_AGES.md). Wine, rum, a brewery and a blood bank are out, and the suite `ages` watches the words. The local release file has it (runtime tested with one player), Thac still has to publish Capsule Run again. That file is built from code before the side jobs, so patch it or make a new release from the working place, which does not have this change yet.
+
 **Next step after that:** upload the sounds as soon as the folder is allowed, live tests once the places are published, merge feature/side-jobs switched off, then beach and forest as open ground. Likely words that are still missing: farm, graveyard, volcano, zoo, house, hotel, scarecrow, teacher, boss and giant.
 
 **Images:** the weekly allowance of Antigravity is used up until about 6 January 2027. Until then pictures come from ElevenLabs, then Codex.

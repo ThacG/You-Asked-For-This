@@ -400,35 +400,6 @@ def coffer():
     label(0,-2.081,1.563,.181,.38,"ink")
 
 
-def wine():
-    case(5, 2.73, 7.5, 1)
-    # Bottles lie neck out in a diagonal lattice.
-    for i in range(4):
-        for j in range(3):
-            if (i,j) in ((3,2),(1,0),(0,1)):
-                continue
-            x, z = (j-1)*1.145, 1.098+i*1.391
-            with at((x,-.078,z), UPRIGHT):
-                lathe([(.451,0), (.426,.68), (.196,.93), (.168,1.26), (.201,1.33), (0,1.33)],
-                      ["leafC" if (i+j)%3 else "darkred", "leafC", "leafC", "brass",
-                       "darkred" if i%2 else "tan"], n=6)
-    for i in range(5):
-        z = .581+i*1.391
-        block(0, -.55, z, 3.84, 1.084, .129, "woodM")
-        if i < 4:
-            for s in BOTH:
-                box((s*1.172,-.186,z+.739), (.138,.48,1.823), "woodM", 0, (0,s*38,0))
-    for i in range(2):
-        block((i-.5)*1.143,-.636,.593,.099,.86,5.553,"woodD")
-    with at((1.86,-1.08,6.64)):
-        for i in range(5):
-            a = i*pi/8
-            sweep([(0,.15,0), (-2.18*cos(a),0,-2.18*sin(a))], .024, "paper", 3)
-        for r in (.73,1.324,1.99):
-            sweep([(-cos(i*pi/16)*r*(1-.076*(i%2)),.15*(1-r/2.18),-sin(i*pi/16)*r*(1-.076*(i%2)))
-                   for i in range(9)], .021, "paper", 3)
-
-
 def fern():
     block(0,0,0,1.931,1.931,.351,"woodD",.08)
     block(0,0,.313,1.57,1.57,2.454,"woodM",.103)
@@ -677,7 +648,6 @@ MODELS = {
     "PianoGrand": piece(piano, (9, 8, 5)),
     "FourPoster": piece(bed, (8, 10, 8.5)),
     "Coffer": piece(coffer, (5, 4, 4)),
-    "WineRack": piece(wine, (5, 4, 7.5)),
     "FernStand": piece(fern, (3, 3, 5.5)),
     "CandleStand": piece(candelabra, (2.5, 2.5, 6.5)),
     "SideTable": piece(table, (6, 3, 3.6)),

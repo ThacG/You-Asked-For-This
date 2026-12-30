@@ -37,7 +37,7 @@ Furniture.List = {
 	VelvetSofa = row(9, 4, 4.2, "Firm", "Cloth", "7A2436"), Armchair = row(4, 4, 4.8, "Light", "Cloth", "2F5D50"), LongTable = row(14, 6, 3.4, "Firm", "Wood", "5A3420"),
 	GreatBookcase = row(18, 4, 9, "Tall", "Paper", "4A2B1B"), Bookcase = row(5, 3, 8.5, "Tall", "Paper", "4A2B1B"), Fireplace = row(10, 3.5, 8, "Tall", "Wood", "6E6A64"),
 	Grandfather = row(3, 3, 9.5, "Tall", "Wood", "5B3419"), Armour = row(3, 3, 7.5, "Tall", "Metal", "9AA2A8"), PianoGrand = row(9, 8, 5, "Firm", "Wood", "1F1B1D"),
-	FourPoster = row(8, 10, 8.5, "Tall", "Cloth", "5C1F33"), Coffer = row(5, 4, 4, "Light", "Wood", "8A5A2B"), WineRack = row(5, 4, 7.5, "Tall", "Glass", "5E3A22"),
+	FourPoster = row(8, 10, 8.5, "Tall", "Cloth", "5C1F33"), Coffer = row(5, 4, 4, "Light", "Wood", "8A5A2B"),
 	FernStand = row(3, 3, 5.5, "Light", "Wood", "4D7A44"), CandleStand = row(2.5, 2.5, 6.5, "Light", "Metal", "C99B3A"), SideTable = row(6, 3, 3.6, "Light", "Wood", "6B4226"),
 	FoldingScreen = row(10, 1.5, 7.5, "Tall", "Cloth", "A8763E"),
 	-- Space station
@@ -63,7 +63,7 @@ Furniture.List = {
 	DeckChair = row(4, 6, 3.6, "Light", "Cloth", "2F7FF2"), Parasol = row(5, 5, 8.2, "Tall", "Cloth", "E03A30"), SandCastle = row(6, 6, 4.8, "Light", "Paper", "E2C184"), BeachHut = row(10, 6, 9.5, "Tall", "Wood", "17A398"),
 	IceCreamCart = row(6, 4, 7, "Firm", "Metal", "FF8FB8"), RowBoat = row(14, 5, 4, "Firm", "Wood", "2F7FF2"), TikiBar = row(14, 5, 9, "Tall", "Wood", "D09A60"), BarStool = row(2.6, 2.6, 3, "Light", "Wood", "A66B3D"),
 	BeachBall = row(3, 3, 3, "Light", "Cloth", "FFC933"), VolleyNet = row(14, 1.6, 7.5, "Tall", "Cloth", "F4EFE2"), CrabPots = row(5, 4, 4.4, "Light", "Wood", "A66B3D"), TikiTorch = row(2.2, 2.2, 7, "Light", "Wood", "6E442A"),
-	RumBarrels = row(6, 4, 5.4, "Light", "Wood", "8A5C42"), BeachShower = row(3.4, 3.4, 9, "Tall", "Metal", "17A398"), ShellPile = row(4, 4, 2.6, "Light", "Glass", "FFD9C7"),
+	PirateBarrels = row(6, 4, 5.4, "Light", "Wood", "8A5C42"), BeachShower = row(3.4, 3.4, 9, "Tall", "Metal", "17A398"), ShellPile = row(4, 4, 2.6, "Light", "Glass", "FFD9C7"),
 	-- Museum
 	GlassCase = row(5, 5, 6.8, "Tall", "Glass", "BFE3EE"), LongCase = row(10, 4, 5, "Firm", "Glass", "BFE3EE"), DinoBones = row(14, 7, 10.5, "Tall", "Wood", "EADFC4"), BustPlinth = row(3.2, 3.2, 7, "Light", "Metal", "DDD6C8"),
 	VelvetRope = row(8, 1.6, 3.4, "Light", "Metal", "C99B3A"), MuseumBench = row(8, 3, 2.6, "Firm", "Cloth", "7A2436"), Sarcophagus = row(5, 9, 4.6, "Firm", "Wood", "E0A63A"), TotemPole = row(4, 4, 11.5, "Tall", "Wood", "E03A30"),

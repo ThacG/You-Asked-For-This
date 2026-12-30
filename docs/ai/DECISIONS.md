@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-30 | The game is made for all ages from now on: rating Mild as the goal, never above Moderate. Wine, rum, the brewery, the blood bank and a smoke break are out, and typed words from src/run/shared/Ages.luau are replaced by the dice. | Direction from Thac. Rules in docs/ALL_AGES.md. |
 | 2026-12-30 | Codex (Astra) rates sounds, effects and music, Antigravity is the fallback. 20% of Codex's five hours stay free for it. | Requested by Thac. It says what is good and what to improve, which the free listener cannot. |
 | 2026-12-30 | Agents finish the given tasks and stop, instead of running around the clock | Requested by Thac. Replaces "keep going until the usage runs out". |
 | 2026-12-30 | Screens are designed with the roblox-art-director skill and PhotoCraft, before the quality gate judges them | Requested by Thac |

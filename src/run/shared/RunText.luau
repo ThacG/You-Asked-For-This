@@ -326,13 +326,13 @@ RunText.Werewolf = { Spot = { "AWOOOOO!" }, Attack = { "GRRRAH!" }, Sniff = { "S
 RunText.Mummy = { Spot = { "MMMMF!" }, Attack = { "MMF! MMF!" }, Idle = { "Mmmf.", "Unwrap me later." }, Sniff = { "Mmf?" } }
 RunText.Witch = { Spot = { "HIHIHI!", "My pretty interns!" }, Attack = { "Ribbit!" }, Idle = { "Eye of newt...", "Stir, stir." }, Sniff = { "Who tickles my nose?" } }
 RunText.Pirate = { Spot = { "ARRR!", "INTRUDERS AHOY!" }, Attack = { "FIRE!" }, Loot = { "Mine!", "Finders keepers!" }, Idle = { "Yo ho hum.", "Where be the printer?" }, Sniff = { "Who goes there?" } }
-RunText.Dragon = { Spot = { "FRESH TOAST!", "WHO TOUCHED MY HOARD?" }, Attack = { "FWOOOSH!" }, Idle = { "Is it cold in here?", "Hff. Smoke break." }, Sniff = { "I smell interns." } }
+RunText.Dragon = { Spot = { "FRESH TOAST!", "WHO TOUCHED MY HOARD?" }, Attack = { "FWOOOSH!" }, Idle = { "Is it cold in here?", "Hff. Coffee break." }, Sniff = { "I smell interns." } }
 RunText.Bear = { Spot = { "RAAAWR!", "THAT IS MY AISLE!" }, Attack = { "BOOM!" }, Munch = { "Nom nom.", "Mine. Yum." }, Sniff = { "Snacks?", "I smell snacks." }, Idle = { "Hungry.", "Is it winter yet?" } }
 RunText.Gorilla = { Spot = { "OOH! OOH!", "ME BIG BOSS!" }, Attack = { "HEADS UP!", "CATCH!" }, Idle = { "Hoo.", "Where banana?" }, Sniff = { "Hoo?" } }
 RunText.Snake = { Spot = { "HISSS!", "SSSNACK!" }, Attack = { "SSSAY AAAH!" }, Idle = { "Sss.", "So sssleepy." }, Sniff = { "Isss sssomebody there?" } }
 RunText.Bees = { Spot = { "BZZZZ!" }, Attack = { "BZZT!" }, Idle = { "Bzz.", "Busy, busy." } }
 RunText.Wizard = { Spot = { "YOU SHALL NOT SHOP!", "Behold!" }, Attack = { "ABRACA... BOOM!" }, Own = { "NOT ME!", "Who cast that?" }, Idle = { "Where is my hat?", "Hocus... what was it?" }, Sniff = { "Who disturbs me?" } }
-RunText.Devil = { Spot = { "SIGN HERE, PLEASE.", "HOT DAY, ISN'T IT?" }, Attack = { "NO EXIT!" }, Idle = { "I only want your soul.", "Too cold in here." }, Sniff = { "A visitor?" } }
+RunText.Devil = { Spot = { "SIGN HERE, PLEASE.", "HOT DAY, ISN'T IT?" }, Attack = { "NO EXIT!" }, Idle = { "I only want your lunch break.", "Too cold in here." }, Sniff = { "A visitor?" } }
 RunText.Yeti = { Spot = { "BRRRAAAH!", "SNOW DAY!" }, Attack = { "STRIKE!" }, Idle = { "Brr. Nice.", "Who turned up the heat?" }, Sniff = { "Hrm?" } }
 RunText.Ninja = { Attack = { "..." }, Land = { "Behind you.", "HYA!" }, Idle = { "You did not see me." } }
 

@@ -101,7 +101,7 @@ The six shapes use glass seams, speaker holes, twin handles, rounded edges, a li
 | HospitalLoud | 1.4 × 1 × 1 | Call pager |
 | HospitalHeavy | 2.5 × 1.9 × 2 | Portable X-ray |
 | HospitalRoll | 1.3 × 1.3 × 1.3 | Spare kneecap |
-| HospitalGlow | 0.8 × 1.6 × 0.8 | Night syringe |
+| HospitalGlow | 0.8 × 1.6 × 0.8 | Night stethoscope |
 | HospitalTreasure | 1.7 × 1.4 × 1.3 | Head surgeon badge |
 | PrisonFragile | 1 × 1.5 × 1 | Ceramic file |
 | PrisonLoud | 1.4 × 1 × 1 | Chain of command |

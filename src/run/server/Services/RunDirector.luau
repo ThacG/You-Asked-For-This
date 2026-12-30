@@ -470,7 +470,10 @@ local function write(player: Player, raw: any)
 	if current.phase ~= "Write" or reading[player] or current.sent[id] then
 		return
 	end
-	local words, new = Desk.read(Blanks, current.asks, id, raw)
+	local words, new, refused = Desk.read(Blanks, current.asks, id, raw)
+	if refused > 0 then
+		StateService.Tell(player, "Censored")
+	end
 	if #new > 0 then
 		local passed: { string } = {}
 		if clock() - (filteredAt[id] or -math.huge) >= RunConfig.WriteAgain then
