@@ -8,8 +8,9 @@ sys.path[:0] = [here, os.path.join(here, "../boss_desk")]
 from nature import *
 import sculpt as S
 
-BONE, STONE, RED = "cream:stone", "crust:stone", "copper:stone"
+BONE, STONE, RED = "bone:bone", "sandstone:carved", "redrock:cliff"
 tyre = "rubber:rubber"
+wood, dark, pale = "woodM:beam", "woodD:beam", "woodL:beam"
 
 
 def ribs():
@@ -19,11 +20,11 @@ def ribs():
         y = (i-3)*3.9
         t = 1-abs(i-2.4)*.075
         w, h = 8.3*t, 12.2*t
-        S.sculpt(S.rough(S.join(S.boulder((0, y, h+.2), (2.6, 2.7, 2.2), 8, .5, .6), S.block((0, y, h+1.7), (1, 1.8, 1.6), .4), k=.5), .06, 1.2, i),
-                 (-1.8, y-1.9, h-1.4), (1.8, y+1.9, h+2.9), BONE, 130, 26)
+        S.sculpt(S.rough(S.join(S.boulder((0, y, h+.2), (3.4, 3, 2.9), 6, .2, .8), S.boulder((0, y+.2, h+2), (1.7, 2, 2.2), 5, .15, .8), k=.35), .03, 1.2, i),
+                 (-2, y-1.9, h-1.6), (2, y+1.9, h+3.4), BONE, 260, 40)
         for s in sides2:
             pts = [(s*.7, y, h), (s*w*.5, y-.2, h*.985), (s*w*.86, y-.4, h*.77), (s*w, y-.3, h*.48), (s*w*.97, y+.1, h*.22), (s*w*.84, y+.4, -.3)]
-            S.sculpt(S.rough(S.path(pts, [1, 1.12, 1.17, 1.08, .95, .88], .8), .07, 1.8, i*2+s), (-9.8 if s < 0 else .2, y-2, -.4), (-.2 if s < 0 else 9.8, y+2, h+1.4), BONE, 220, 40)
+            S.sculpt(S.rough(S.limb(curve(pts, 4), np.interp(np.linspace(0, 1, len(curve(pts, 4))), np.linspace(0, 1, 6), [1.2, 1.3, 1.32, 1.24, 1.12, 1.05])), .025, 3, i*2+s), (-9.8 if s < 0 else .2, y-2, -.4), (-.2 if s < 0 else 9.8, y+2, h+1.4), BONE, 640, 76)
             for a, b, r in ((.3, -.9, 1.5), (-1.1, .7, 1.15)):
                 S.sculpt(S.boulder((s*(w*.86+a), y+b+.3, .1), (r*1.5, r*1.3, r*1.25), 8, .25), (s*(w*.86+a)-1.6, y+b-1.3, -.4), (s*(w*.86+a)+1.6, y+b+1.9, 1.6), STONE, 36, 16)
 
@@ -112,7 +113,7 @@ def head():
         a = -1.1+i*.44
         r, x, y = u(1.2, 2.9), 8.4*cos(a+pi), 7.4*sin(a+pi)
         if abs(x) > 3 or y > 0 or i % 2:
-            S.sculpt(S.boulder((x, y, r*.12), (r*1.2, r, r), 8, .28), (x-r, y-r, -.4), (x+r, y+r, r), STONE if i % 3 else "tan:stone", 44, 16)
+            S.sculpt(S.boulder((x, y, r*.12), (r*1.2, r, r), 8, .28), (x-r, y-r, -.4), (x+r, y+r, r), STONE if i % 3 else "tan:carved", 44, 16)
 
 
 SKIN, BARE, STRIPE, INSIDE, FRAME = "cream:paint", "steel:metal", "brick:paint", "woodM:rust", "tan:metal"

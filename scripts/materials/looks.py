@@ -18,6 +18,7 @@ class Finish(NamedTuple):
 FINISH = {
     "wood": Finish("oak_veneer_01", 4.6, .60, (.34,.69), 0, .28, "E9BE86", .64, True),
     "timber": Finish("rough_wood", 5.1, .70, (.51,.86), 0, .39, "DDA86A", .62, True),
+    "beam": Finish("rough_wood", 5.1, .9, (.5,.86), 0, .55, "E0A062", .66, True),
     "planks": Finish("brown_planks_03", 7, .6, (.44,.82), 0, .4, "DCAC79", .58, True),
     "paintwood": Finish("wood_peeling_paint_weathered", 5.6, .91, (.35,.72), 0, .85, "D6AB7F", .41),
     "walnut": Finish("dark_wood", 5, .72, (.23,.49), 0, .29, "C48C60", .45),
@@ -36,12 +37,16 @@ FINISH = {
     "scales": Finish("mud_cracked_dry_03", 1.9, .97, (.32,.61), 0, 0, "", .38),
     "paper": Finish("white_plaster_02", 1.5, .96, (.66,.88), 0, 0, "", .12),
     "stone": Finish("rock_face_03", 6, .73, (.57,.95), 0, .26, "BCB8AB", .74),
+    "carved": Finish("sandstone_cracks", 7, .92, (.62,.92), 0, .85, "FBDCB0", .42),
+    "cliff": Finish("rock_face_03", 7, .92, (.6,.93), 0, .85, "F0A27A", .5),
+    "bone": Finish("sandstone_cracks", 5, .94, (.5,.82), 0, .5, "FFF0D6", .3),
     "blocks": Finish("large_sandstone_blocks", 9, .64, (.62,.91), 0, .18, "BCB8AB", .75),
     "brick": Finish("red_brick", 6, .53, (.64,.94), 0, .19, "C7997E", .78),
     "plaster": Finish("white_plaster_02", 5, .90, (.69,.93), 0, 0, "", .44),
     "concrete": Finish("concrete_floor_worn_001", 5, .74, (.59,.89), 0, .29, "B9B7B1", .56),
     "ceramic": Finish("white_plaster_02", 2, .98, (.16,.34), 0, 0, "", .09),
     "bark": Finish("bark_brown_02", 4.8, .47, (.65,.94), 0, 0, "", .85, True),
+    "oldbark": Finish("bark_brown_02", 3.4, .84, (.6,.92), 0, .35, "A9794E", .95, True),
     "palm": Finish("palm_tree_bark", 3.8, .69, (.58,.91), 0, 0, "", .86, True),
     "leaf": Finish("moss_wood", 3.6, .86, (.49,.84), 0, 0, "", .52, True),
     "foliage": Finish("leaves_forest_ground", 4.5, .91, (.58,.89), 0, 0, "", .57),
@@ -53,14 +58,16 @@ FINISH = {
     "food": Finish("polar_fleece", 2, .96, (.38,.67), 0, 0, "", .36),
     "eye": Finish("leather_white", 1, 1, (.1,.18), 0, 0, "", 0),
 }
+# Stone somebody painted by hand: how dark the pits and cracks are, how many cells have a pit, studs between cracks, how many stay, and stains.
+WEAR = {"carved": (.5, .34, 3.4, .42, None), "cliff": (.5, .26, 4.2, .4, None), "bone": (.42, .22, 3, .3, "B07A48")}
 DEFAULT = {key: family for family, keys in {
     "paint": "charcoal white red darkred blue navy teal green darkgreen yellow orange pink violet lilac mint snow",
     "plastic": "ink", "metal": "gunmetal steel", "alloy": "chrome brass gold copper",
     "ceramic": "ceramic screen glaze glazeL", "paper": "paper noteY noteP noteB noteG",
     "wood": "woodL woodM woodD", "leather": "leather leatherL", "rubber": "rubber",
-    "stone": "stone stoneD", "brick": "brick", "plaster": "wall wallL warmwall",
-    "cloth": "matt mattL cream", "canvas": "tan", "bark": "bark", "leaf": "leafA leafB leafC moss lettuce",
-    "soil": "soil", "food": "crust tomato cheese coffee crema", "fur": "fur furD", "skin": "rot skin",
+    "stone": "stone stoneD redrock sandstone", "brick": "brick", "plaster": "wall wallL warmwall",
+    "cloth": "matt mattL cream", "canvas": "tan", "bark": "bark", "leaf": "leafA leafB leafC moss lettuce cactus",
+    "soil": "soil", "food": "crust tomato cheese coffee crema berry", "fur": "fur furD", "skin": "rot skin",
 }.items() for key in keys.split()}
 
 OUTSIDE = {"Beach", "Castle", "Forest", "City", "Circus", "Desert", "Farm", "Graveyard"}

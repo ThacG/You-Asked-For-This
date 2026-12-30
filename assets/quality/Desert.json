@@ -279,6 +279,102 @@
    ],
    "turn": 10,
    "rounds": []
+  },
+  "PlaneFront": {
+   "class": "hero",
+   "picture": "Concept_Desert_Models1.png",
+   "box": [
+    0.0031,
+    0.1222,
+    0.2547,
+    0.4611
+   ],
+   "turn": -32,
+   "rounds": []
+  },
+  "PlaneTail": {
+   "class": "hero",
+   "picture": "Concept_Desert_Models1.png",
+   "box": [
+    0.25,
+    0.0111,
+    0.4953,
+    0.4639
+   ],
+   "turn": -30,
+   "rounds": []
+  },
+  "PlaneWing": {
+   "class": "hero",
+   "picture": "Concept_Desert_Models1.png",
+   "box": [
+    0.5031,
+    0.2083,
+    0.7766,
+    0.4639
+   ],
+   "turn": 25,
+   "rounds": []
+  },
+  "DinoSkull": {
+   "class": "hero",
+   "picture": "Concept_Desert_Models1.png",
+   "box": [
+    0.7641,
+    0.1361,
+    0.9922,
+    0.4917
+   ],
+   "turn": 32,
+   "rounds": []
+  },
+  "GiantRibs": {
+   "class": "hero",
+   "picture": "Concept_Desert_Models1.png",
+   "box": [
+    0.0031,
+    0.5611,
+    0.2781,
+    0.9361
+   ],
+   "turn": -30,
+   "rounds": []
+  },
+  "StoneHead": {
+   "class": "hero",
+   "picture": "Concept_Desert_Models1.png",
+   "box": [
+    0.2625,
+    0.5639,
+    0.4844,
+    0.9222
+   ],
+   "turn": 14,
+   "rounds": []
+  },
+  "TradingPost": {
+   "class": "hero",
+   "picture": "Concept_Desert_Models1.png",
+   "box": [
+    0.4969,
+    0.6056,
+    0.7984,
+    0.8917
+   ],
+   "turn": 0,
+   "rounds": []
+  },
+  "WindPump": {
+   "class": "hero",
+   "picture": "Concept_Desert_Models1.png",
+   "box": [
+    0.8094,
+    0.4944,
+    0.9891,
+    0.9611
+   ],
+   "turn": 12,
+   "rounds": []
   }
  }
 }

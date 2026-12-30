@@ -67,8 +67,8 @@ def floating(p):
     _, piece = np.unique(root[v[:, 0]], return_inverse=True)
     step, cells = .3, []
     long = np.linalg.norm(tri-np.roll(tri, 1, 1), axis=2).max(1)
-    for n in range(1, 25):                                          # points all over the surface, close enough to meet
-        some = (np.minimum(24, np.ceil(long/(step*.7))) == n)
+    for n in range(1, 121):                                          # points all over the surface, close enough to meet
+        some = (np.minimum(120, np.ceil(long/(step*.7))) == n)
         if some.any():
             i, j = np.meshgrid(np.arange(n+1), np.arange(n+1))
             i, j = i[i+j <= n]/n, j[i+j <= n]/n

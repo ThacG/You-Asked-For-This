@@ -80,6 +80,39 @@ def path(pts, radii, k=.3):
     return join(*(rod(pts[i], pts[i+1], radii[i], radii[i+1]) for i in range(len(pts)-1)), k=k)
 
 
+def limb(pts, radii, furrows=0, depth=.16, wind=1.2):
+    """A branch along a line, with bark in long furrows that wind around it. Without furrows a smooth bone."""
+    pts, radii = np.array(pts, np.float32), np.array(radii, np.float32)
+    a, ab = pts[:-1], pts[1:]-pts[:-1]
+    long = np.linalg.norm(ab, axis=1)
+    before = np.concatenate([[0], np.cumsum(long)[:-1]])
+    low, top = pts.min(0)-radii.max()-.5, pts.max(0)+radii.max()+.5
+    def f(p):                                    # far away the distance to its box is enough, and much quicker
+        away = np.linalg.norm(np.maximum(np.maximum(low-p, p-top), 0), axis=1)
+        here = away == 0
+        out = away+.5
+        if here.any():
+            out[here] = near(p[here])
+        return out.astype(np.float32)
+    def near(p):
+        best = None
+        for i in range(len(a)):
+            t = np.clip((p-a[i]) @ ab[i]/(ab[i] @ ab[i]), 0, 1)
+            out = p-a[i]-t[:, None]*ab[i]
+            far, r = np.linalg.norm(out, axis=1), radii[i]+(radii[i+1]-radii[i])*t
+            if furrows:
+                way = ab[i]/long[i]
+                side = np.cross(way, (0, 1, 0) if abs(way[1]) < .8 else (1, 0, 0))
+                side = (side/np.linalg.norm(side)).astype(np.float32)
+                turn = np.arctan2(out @ np.cross(way, side).astype(np.float32), out @ side)
+                along = before[i]+t*long[i]
+                r = r*(1+depth*.4-depth*np.abs(np.sin(turn*furrows/2+along*wind))-depth*.35*np.abs(np.sin(turn*(furrows/2+2)-along*.7+1)))
+            d = far-r
+            best = d if best is None else np.minimum(best, d)
+        return best
+    return f
+
+
 def pipe(c, r, h, axis=2, r2=None):
     """A drum along an axis."""
     c, o, r2 = np.array(c, np.float32), [i for i in range(3) if i != axis], r if r2 is None else r2
@@ -97,7 +130,8 @@ def boulder(c, size, faces=12, k=.35, square=.5, rot=(0, 0, 0)):
     ns = [np.array(n, float) for n in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
     planes = []
     for n in ns:
-        m = n+np.array([rnd.uniform(-.13, .13) for _ in range(3)])
+        axis = int(np.argmax(np.abs(n)))        # the big sides of a flat stone lean less, or it would grow thicker
+        m = n+np.array([rnd.uniform(-.13, .13) for _ in range(3)])*np.minimum(1, h[axis]/h)
         planes.append((m/np.linalg.norm(m), rnd.uniform(.9, 1)))
     for i in range(faces):
         z = 1-2*(i+.5)/faces
@@ -106,7 +140,7 @@ def boulder(c, size, faces=12, k=.35, square=.5, rot=(0, 0, 0)):
         planes.append((m, rnd.uniform(.86, .97)))
     out = []
     for i, (n, w) in enumerate(planes):
-        hard = np.abs(n) @ h if i < 6 else (np.linalg.norm(n*h)*(1-square)+(np.abs(n) @ h)*square)
+        hard = h[i//2]+.35*(np.abs(n) @ h-np.abs(n[i//2])*h[i//2]) if i < 6 else (np.linalg.norm(n*h)*(1-square)+(np.abs(n) @ h)*square)
         out.append((n.astype(np.float32), np.float32(hard*w)))
     def f(p):
         q = go(p)
@@ -169,6 +203,8 @@ def sculpt(shape, lo, hi, m, tris=2000, fine=96, bands=(), flat=0, keep=None):
     bpy.data.meshes.remove(me)
     for at, normal, _ in bands:
         bmesh.ops.bisect_plane(bm, geom=bm.verts[:]+bm.edges[:]+bm.faces[:], plane_co=at, plane_no=normal, dist=step*.2)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=step*.16)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=step*.12)       # slivers cannot hold a surface
     bmesh.ops.triangulate(bm, faces=bm.faces)
     bm.verts.index_update()
     co = np.array([v.co for v in bm.verts], np.float32)
@@ -185,7 +221,7 @@ def sculpt(shape, lo, hi, m, tris=2000, fine=96, bands=(), flat=0, keep=None):
     mirrored = M.determinant() < 0
     for o, c in zip(order, cross):
         size = np.linalg.norm(c)
-        if size < 1e-6:
+        if size < max(np.linalg.norm(co[o]-co[o[1:]+o[:1]], axis=1))*step*.03:
             continue
         mid, face, paint = co[o].mean(0), c/size, m
         if keep and not keep(mid):

@@ -81,6 +81,69 @@ def sample(finish, pos, frame, flat, offset, density):
     return mean, values[:,:3], relief, values[:,5], values[:,6]
 
 
+def cells(p, step, seed):
+    """Distance to the nearest and second nearest of scattered points, and a number that belongs to the nearest one."""
+    q = p/step
+    at = np.floor(q).astype(np.int64)
+    one, two, who = np.full(len(p), 9, "f"), np.full(len(p), 9, "f"), np.zeros(len(p), "f")
+    def number(c, k):
+        h = (c[:,0]*73856093) ^ (c[:,1]*19349663) ^ (c[:,2]*83492791) ^ (seed*2654435+k*961748927)
+        h = (h ^ (h >> 13))*1274126177 & 0x7fffffff
+        return ((h ^ (h >> 16)) & 0xffff).astype("f")/65535
+    for dx in (-1,0,1):
+        for dy in (-1,0,1):
+            for dz in (-1,0,1):
+                c = at+np.array([dx,dy,dz])
+                d = np.sqrt(sum((c[:,i]+.12+.76*number(c,i)-q[:,i])**2 for i in range(3))).astype("f")
+                near = d < one
+                two = np.where(near, one, np.minimum(two,d))
+                who = np.where(near, number(c,7), who)
+                one = np.where(near, d, one)
+    return one*step, two*step, who
+
+
+def edges(model):
+    """How much each side of each triangle sticks out, 0 to 1, and how far the opposite corner is from it."""
+    p = model.points
+    _, v = np.unique(np.round(p.reshape(-1,3),3), axis=0, return_inverse=True)
+    v = v.reshape(-1,3)
+    n, mid = model.flat, p.mean(1)
+    sides = np.concatenate([np.column_stack([np.sort(v[:,[(k+1)%3,(k+2)%3]],axis=1), np.arange(len(v)), np.full(len(v),k)]) for k in range(3)])
+    sides = sides[np.lexsort((sides[:,1],sides[:,0]))]
+    same = np.flatnonzero((sides[1:,:2]==sides[:-1,:2]).all(1))
+    a, b = sides[same], sides[same+1]
+    out = (n[a[:,2]]*(mid[b[:,2]]-mid[a[:,2]])).sum(1) < 0
+    turn = np.degrees(np.arccos((n[a[:,2]]*n[b[:,2]]).sum(1).clip(-1,1)))
+    sharp = np.clip((turn-14)/34,0,1)*out
+    keen = np.zeros((len(v),3),"f")
+    keen[a[:,2],a[:,3]] = keen[b[:,2],b[:,3]] = sharp
+    high = np.stack([np.linalg.norm(np.cross(p[:,(k+1)%3]-p[:,k],p[:,(k+2)%3]-p[:,k]),axis=1)/np.maximum(np.linalg.norm(p[:,(k+1)%3]-p[:,(k+2)%3],axis=1),1e-6) for k in range(3)],1)
+    return keen, high.astype("f")
+
+
+def weather(colour, pos, family):
+    """Pits, cracks with a light rim, and stains, all of them in the space of the model so that they run across every edge."""
+    deep, many, wide, stay, stain = looks.WEAR[family]
+    bend = np.column_stack([np.sin(pos[:,1]*1.9+pos[:,2]*1.1), np.sin(pos[:,2]*2.1+pos[:,0]*.9), np.sin(pos[:,0]*1.7+pos[:,1]*1.3)])*.22
+    fine = np.column_stack([np.sin(pos[:,1]*7.3+pos[:,0]*3), np.sin(pos[:,2]*8.1-pos[:,1]*4), np.sin(pos[:,0]*6.7+pos[:,2]*5)])*.045
+    if stain:
+        one, _, who = cells(pos+bend*1.6+fine*2, 1.5, 5)
+        spot = np.clip((.62*who-one+.1)*7, 0, 1)*(who > .45)
+        colour += (rgb(stain)-colour)*spot[:,None]*.62
+    one, two, who = cells(pos+bend+fine, wide, 1)
+    gap = two-one
+    keep = np.clip((np.sin(pos[:,0]*.9+1.3)+np.sin(pos[:,1]*.8+who*9)+np.sin(pos[:,2]*.95+4))/3+stay*1.1, 0, 1)
+    line = np.clip(1-gap/.075, 0, 1)*np.clip(keep*3-.6, 0, 1)
+    rim = np.clip(1-np.abs(gap-.13)/.07, 0, 1)*np.clip(keep*3-.6, 0, 1)
+    one, _, who = cells(pos*[1,1.35,1]+fine*2.4, .95, 2)
+    size = .12+.62*who
+    pit = np.clip((size-one)/.05, 0, 1)*(who < many)
+    glint = np.clip(1-np.abs(one-size-.05)/.05, 0, 1)*(who < many)
+    dark = 1-np.maximum(line, pit)*deep
+    colour *= dark[:,None]*np.array([1,.96,.92])**(1-dark[:,None])
+    colour += (245-colour)*(np.maximum(rim,glint)*.16)[:,None]
+
+
 def paint(model, bake, out):
     x,y,ids,w = pixels(model)
     seed = crc32(model.name.encode())
@@ -88,6 +151,7 @@ def paint(model, bake, out):
     frame = model.frames.astype("f")
     light = bake[y,x]
     light[~light[:,:3].any(1)] = (.5,.5,1,1)
+    keen, high = edges(model)
     colours = sorted(set(model.labels))
     order = np.array([colours.index(label) for label in model.labels])[ids]
     for j, (key,family) in enumerate(colours):
@@ -128,6 +192,11 @@ def paint(model, bake, out):
             wear = wear.clip(0,1)
             if finish.under:
                 colour += (rgb(finish.under)-colour)*wear[:,None]
+            if family in looks.WEAR:
+                side = keen[tri]*np.clip(1-w[k]*high[tri]/(.13+.1*height[:,None]),0,1)
+                worn = np.clip(side.max(1)*1.5-.25-.45*(height<-.2),0,1)
+                colour += (rgb(finish.under)-colour)*worn[:,None]*finish.wear
+                weather(colour, pos + np.array(model.meta["parts"]["Body"]["centre"]), family)
             colour += (244-colour)*fade[:,None]
             colour *= 1 - (1-ao[:,None])*.16 - dirt[:,None]*[.53,.72,.84]
             r0,r1 = finish.rough

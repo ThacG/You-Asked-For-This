@@ -54,6 +54,7 @@ cam = bpy.data.objects.new("c", bpy.data.cameras.new("c"))
 sc.collection.objects.link(cam)
 sc.camera, cam.data.type = cam, "ORTHO"
 cam.location = Vector((0, -1, .36)).normalized()*200
+cam.data.clip_end = 9000
 cam.rotation_euler = (-cam.location).to_track_quat("-Z", "Y").to_euler()
 R = cam.rotation_euler.to_matrix()
 rows = math.ceil(len(names)/cols)
@@ -73,7 +74,7 @@ for i, full in enumerate(names):
     lo, hi = seen.min(0), seen.max(0)
     scale = min((W-.7)/(hi[0]-lo[0]), (H-.9)/(hi[1]-lo[1]))
     x, y = (i % cols-(cols-1)/2)*W, ((rows-1)/2-i//cols)*H
-    shift = R @ Vector((x-(lo[0]+hi[0])/2*scale, y-H/2+.45-lo[1]*scale, -(lo[2]+hi[2])/2*scale))
+    shift = R @ Vector((x-(lo[0]+hi[0])/2*scale, y-H/2+.45-lo[1]*scale, -(lo[2]+hi[2])/2*scale-i*90))      # one behind the other, so that none stands in the shadow of its neighbour
     for s, (p, k) in parts.items():
         me = bpy.data.meshes.new(n+s)
         me.from_pydata((p*scale).tolist(), [], np.arange(len(p)).reshape(-1, 3).tolist())
@@ -93,7 +94,7 @@ for i, full in enumerate(names):
     g.use_nodes = True
     g.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.44, .45, .47, 1)
     floor.data.materials.append(g)
-    floor.is_shadow_catcher = True
+    floor.is_shadow_catcher, floor.visible_shadow = True, False
 w = bpy.data.worlds.new("w")
 sc.world, w.use_nodes = w, True
 w.node_tree.nodes["Background"].inputs[0].default_value = (.66, .7, .8, 1)

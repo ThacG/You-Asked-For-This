@@ -24,13 +24,17 @@ SWATCHES = {
     "fur": ("7B7499", .75, 0), "furD": ("373248", .8, 0),
     "rot": ("93A874", .7, 0), "skin": ("E3A982", .6, 0),
 }
-NAMES = list(SWATCHES)
+NAMES = list(SWATCHES)         # the picture is full, and wider fields would shift the colours of every model that uses it
 MARGIN = .08
+# Colours only for models with baked surfaces. Until they are baked they borrow the field of the second one.
+MORE = {"cactus": ("587334", "moss"), "berry": ("BF2A66", "pink"), "redrock": ("BF4B26", "brick"), "sandstone": ("DB9C61", "tan"), "bone": ("E6C196", "cream")}
+SWATCHES.update({n: (c, *SWATCHES[like][1:]) for n, (c, like) in MORE.items()})
 
 
 def uv(name, shade):
     """Texture coordinate (v runs down) for a swatch at shade 0 to 1. A name may carry what it is made of, "red:cloth"."""
-    i = NAMES.index(name.split(":")[0])
+    name = name.split(":")[0]
+    i = NAMES.index(MORE[name][1] if name in MORE else name)
     return (i % COLS + .5) / COLS, (i // COLS + 1 - MARGIN - max(0, min(1, shade)) * (1 - 2 * MARGIN)) / COLS
 
 
@@ -43,7 +47,7 @@ def paint(out):
     n = COLS * px
     col, rough, metal = np.zeros((n, n, 3)), np.zeros((n, n)), np.zeros((n, n))
     s = np.clip((1 - (np.arange(px) + .5) / px - MARGIN) / (1 - 2 * MARGIN), 0, 1)
-    for i, (hexa, r, m) in enumerate(SWATCHES.values()):
+    for i, (hexa, r, m) in enumerate(SWATCHES[n] for n in NAMES):
         base = np.array([int(hexa[k:k + 2], 16) for k in (0, 2, 4)], float)
         dark = base * .34 + np.array([34, 18, 62]) * .28          # shadows lean violet, lights lean warm
         light = np.minimum(255, base * 1.05 + np.array([8, 5, 0]))
