@@ -16,7 +16,7 @@ local TombPlan = require(ReplicatedStorage.Run.Tomb)
 local Outdoors = {}
 
 local INK, MINT, FRAME = Color3.fromHex("2A2A22"), Color3.fromHex("4FD6A0"), Color3.fromHex("2F8F68") -- neon burns brighter than its colour
-local POLE, BOARD = Color3.fromHex("6E5238"), Color3.fromHex("3E2C1E")
+local POLE, BOARD, STREAM = Color3.fromHex("6E5238"), Color3.fromHex("3E2C1E"), Color3.fromHex("235D70")
 local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 local FEET = -0.1 -- where things stand, a hair below zero, as in every building
 local MARGIN = 72 -- how far the ground goes on behind the border
@@ -245,9 +245,29 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 			local a, b = stream[i - 1], stream[i]
 			local dx, dz = b.x - a.x, b.z - a.z
 			local at = threshold * CFrame.new(-(a.x + b.x) / 2, FEET - 0.14, (a.z + b.z) / 2) * CFrame.Angles(0, math.atan2(dz, dx), 0)
-			local water = block(shell, "Water", Vector3.new(math.sqrt(dx * dx + dz * dz) + 0.5, 0.2, Field.Bank * 2), at, Color3.fromHex("3E8E9E"),
-				{ CanCollide = false, CanQuery = false, CanTouch = false, Transparency = 0.35, CastShadow = false })
-			water:SetAttribute("Stream", true)
+			-- Wider than the bed, so the banks draw the edge of the water. Not clear, or every overlap would show.
+			local wet = { CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Reflectance = 0.06 }
+			local long, broad = math.sqrt(dx * dx + dz * dz), Field.Bank * 2 + 3
+			local water = block(shell, "Water", Vector3.new(long, 0.2, broad), at, STREAM, wet)
+			water:SetAttribute("Stream", true) -- clients let it flow, see OutdoorController
+			if i > 2 then
+				local bend = block(shell, "Water", Vector3.new(0.2, broad, broad), threshold * CFrame.new(-a.x, FEET - 0.15, a.z) * CFrame.Angles(0, 0, math.pi / 2), STREAM, wet)
+				bend.Shape = Enum.PartType.Cylinder
+			end
+			for step = 0, long, 5 do -- stones and ferns along both banks, only to look at
+				for _, side in { -1, 1 } do
+					local out, along = side * random:NextNumber(Field.Bank - 0.4, Field.Bank + 3.4), (step + random:NextNumber(-2, 2)) / long
+					local x, z = a.x + dx * along - dz / long * out, a.z + dz * along + dx / long * out
+					local near = false
+					for _, one in plan.crossings or {} do
+						near = near or (math.abs(x - one.x) < 9 and math.abs(z - one.z) < 15)
+					end
+					if not near and random:NextNumber() < 0.72 and beyond(plan, x, z) < 1 then
+						local stone = random:NextNumber() < 0.66
+						ShopDress.Put(shell, if stone then "MossBoulder" else "FernPatch", threshold * CFrame.new(-x, FEET + height(x, z) - 0.25, z) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0), Vector3.one * (if stone then random:NextNumber(0.13, 0.34) else random:NextNumber(0.5, 0.85)), true)
+					end
+				end
+			end
 		end
 		for _, one in plan.crossings or {} do
 			local at = threshold * CFrame.new(-one.x, FEET, one.z)
@@ -430,6 +450,14 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 		on:SetAttribute("Gadget", one.kind) -- clients light it, see PlaceController
 		CollectionService:AddTag(on, "PlaceGadget")
 		gadgets[i] = { part = on, at = one, stand = place(Vector3.new(one.x, 0, one.z) + out * 3) * face, name = land.zones[plan.rooms[one.room].kind].name }
+	end
+
+	if land.lamp then -- at night a window is orange, by day the same glass is pale
+		for _, item in folder:GetDescendants() do
+			if item:GetAttribute("Surface") == "Glow_warm" then
+				(item :: BasePart).Color = Color3.fromHex(land.lamp)
+			end
+		end
 	end
 
 	local loot = {}

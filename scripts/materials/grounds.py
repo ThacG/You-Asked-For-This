@@ -22,6 +22,16 @@ GROUNDS = {
     "Track": ("gravel_floor", "Mud", "C99F6C", 0.6, 12),
     "Paving": ("cobblestone_floor_08", "Sandstone", "CFAF7E", 0.8, 13),
     "Clay": ("mud_cracked_dry_03", "Salt", "DDB283", 1.0, 16),
+    "BeachSand": ("coast_sand_01", "Sand", "E8CB9A", 0.9, 16),
+    "WetSand": ("damp_beach_sand", "Ground", "B08C62", 0.9, 14),
+    "DuneSand": ("aerial_beach_01", "Sand", "DDB47C", 1.0, 20),
+    "Boardwalk": ("wood_floor_deck", "Mud", "B08A5E", 0.9, 10),
+    "Rock": ("rock_face_03", "Rock", "7C746C", 0.9, 20),
+    "ForestFloor": ("forrest_ground_01", "Ground", "5E5238", 1.0, 14),
+    "Moss": ("moss_wood", "Grass", "5C7A3C", 0.9, 12),
+    "Trail": ("rocky_trail", "Mud", "8E7050", 0.8, 14),
+    "Leaves": ("leaves_forest_ground", "LeafyGrass", "85613C", 1.0, 10),
+    "Stream": ("gravel_floor", "Cobblestone", "4A5C58", 0.8, 10),
 }
 
 

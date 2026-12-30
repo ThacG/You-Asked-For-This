@@ -18,27 +18,8 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 
 local SightsController = {}
 
--- Open maps ask for a sky as soon as they load. Use plain skies until the art presets arrive.
-local Weather = require(Client:WaitForChild("Weather"))
-local function sky(clock: number, brightness: number, ambient: string, outside: string, air: string)
-	return {
-		light = { ClockTime = clock, Brightness = brightness, Ambient = Color3.fromHex(ambient), OutdoorAmbient = Color3.fromHex(outside), FogEnd = 100000, FogStart = 0 },
-		air = { Density = 0.26, Offset = 0.1, Color = Color3.fromHex(air), Decay = Color3.fromHex(outside), Glare = 0, Haze = 1 },
-		clouds = { Cover = 0.24, Density = 0.35, Color = Color3.fromHex(air) },
-	}
-end
-local dark = sky(0.2, 0.14, "121623", "1A2233", "333D52")
-Weather.Places.Beach = Weather.Places.Beach or {
-	day = sky(9, 2.8, "826E68", "A3ABBA", "D4F0FF"), dusk = sky(17.8, 1.6, "70596B", "967C80", "FEDCBE"),
-	dark = dark, drone = "RoomBeach", loud = 0.35,
-}
-Weather.Places.Forest = Weather.Places.Forest or {
-	day = sky(1.5, 0.95, "33454C", "516884", "86AACE"), dusk = sky(2, 0.6, "23313C", "33445F", "607AA2"),
-	dark = dark, drone = "RoomForest", loud = 0.35,
-}
-
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
-local RED, MINT, AMBER, SEA = Color3.fromHex("FF3B2E"), Color3.fromHex("4FD6A0"), Color3.fromHex("FFC24A"), Color3.fromHex("2FB4B8")
+local RED, MINT, AMBER, SEA = Color3.fromHex("FF3B2E"), Color3.fromHex("4FD6A0"), Color3.fromHex("FFC24A"), Color3.fromHex("1FA0AE")
 local player = Players.LocalPlayer
 local map: Instance?
 
@@ -58,8 +39,9 @@ end
 
 -- The sea ---------------------------------------------------------------------------------------------------------
 
-type Sea = { sheet: Part, far: Part, foam: { Part }, coast: CFrame, shore: Vector3, length: number, profile: string, level: number?, waves: { Texture }, loop: AudioPlayer?, horn: number?, came: boolean, left: boolean }
+type Sea = { sheet: Part, far: Part, foam: { Part }, ends: { Part }, rollers: { Part }, coast: CFrame, shore: Vector3, length: number, profile: string, level: number?, waves: { Texture }, loop: AudioPlayer?, horn: number?, came: boolean, left: boolean }
 local sea: Sea?
+local ROWS, PARTS = 3, 9 -- breakers: how many behind each other, and into how many pieces each is cut
 local boards: { [Player]: { board: Props.Prop, spray: BasePart, lean: number, yaw: number, lift: number } } = {}
 
 local function pour(site: Instance): Sea
@@ -70,9 +52,21 @@ local function pour(site: Instance): Sea
 	local shore = site:GetAttribute("Shore") :: Vector3
 	local length = site:GetAttribute("Length") :: number
 	local sheet = Props.plain(Vector3.new(length + 72, 0.2, length), SEA)
-	sheet.Name, sheet.Transparency = "Sea", 0.38
-	local far = Props.plain(Vector3.new(1600, 0.2, 2000), Color3.fromHex("1C7F96"))
-	far.Name, far.Transparency, far.Parent = "Deep", 0.1, sheet
+	sheet.Name, sheet.Transparency = "Sea", 0.3
+	local far = Props.plain(Vector3.new(1600, 0.2, 2000), Color3.fromHex("198DA2"))
+	far.Name, far.Transparency, far.Parent = "Deep", 0.04, sheet
+	local ends = {}
+	for _ = 1, 2 do -- the shallow water goes on past both ends of the beach
+		local part = Props.plain(Vector3.new(96, 0.2, 420), SEA)
+		part.Name, part.Transparency, part.Parent = "Sea", 0.3, sheet
+		table.insert(ends, part)
+	end
+	local rollers = {}
+	for i = 1, ROWS * PARTS do
+		local part = Props.plain(Vector3.new(1.4, 0.14, length / PARTS + 3), Color3.fromHex("F5FFFF"))
+		part.Name, part.Transparency, part.Parent = "Roller", 1, sheet
+		rollers[i] = part
+	end
 	local foam = {}
 	for i = 1, length / 10 do
 		local line = Props.plain(Vector3.new(1.6, 0.06, 10.2), Color3.fromHex("F5FFFF"))
@@ -80,13 +74,15 @@ local function pour(site: Instance): Sea
 		table.insert(foam, line)
 	end
 	local waves = {}
-	for i, wide in { 26, 41 } do -- two layers that drift apart
-		local art = Instance.new("Texture")
-		art.Texture, art.Face, art.StudsPerTileU, art.StudsPerTileV, art.Transparency = Art.of("PlaceSurfaceTideWater.png"), Enum.NormalId.Top, wide, wide, if i == 1 then 0.42 else 0.62
-		art.ZIndex, art.Parent = i, sheet
-		table.insert(waves, art)
+	for _, part in { sheet, far, ends[1], ends[2] } do
+		for i, wide in { 34, 55 } do -- two layers that drift apart
+			local art = Instance.new("Texture")
+			art.Texture, art.Face, art.StudsPerTileU, art.StudsPerTileV, art.Transparency = Art.of("PlaceSurfaceTideWater.png"), Enum.NormalId.Top, wide, wide, if i == 1 then 0.66 else 0.78
+			art.ZIndex, art.Parent = i, part
+			table.insert(waves, art)
+		end
 	end
-	local new: Sea = { sheet = sheet, far = far, foam = foam, coast = site:GetAttribute("Coast") :: CFrame, shore = shore, length = length,
+	local new: Sea = { sheet = sheet, far = far, foam = foam, ends = ends, rollers = rollers, coast = site:GetAttribute("Coast") :: CFrame, shore = shore, length = length,
 		profile = site:GetAttribute("Profile") :: string, waves = waves, came = false, left = false }
 	sea = new
 	return new
@@ -103,6 +99,24 @@ local function drain()
 	end
 end
 
+-- White lines that come in one behind the other, get broader and run out on the sand.
+local function roll(water: Sea, t: number)
+	local side, still = math.sign(water.shore.X), calm()
+	local level = (water.level or 0) + 0.12
+	for row = 1, ROWS do
+		local share = (t / (if still then 22 else 11) + row / ROWS) % 1
+		for i = 1, PARTS do
+			local part = water.rollers[(row - 1) * PARTS + i]
+			local z = (i - 0.5) / PARTS * water.length - water.length / 2
+			local bend = math.sin(i * 1.3 + row * 2.1) * 3 + math.sin(z / 47 + t * 0.2) * 2
+			local out = 74 * (1 - share) + bend + 3
+			part.CFrame = water.coast * CFrame.new(-side * (math.abs(water.shore.X) + out), level, z) * CFrame.Angles(0, math.cos(i * 1.3 + row * 2.1) * 0.11 * side, 0)
+			part.Transparency = 1 - 0.62 * math.sin(share * math.pi) ^ 0.7
+			part.Size = Vector3.new(0.8 + 2.6 * share, 0.14, part.Size.Z)
+		end
+	end
+end
+
 local function tide(t: number)
 	local site = map
 	if not site or (not sea and not site:GetAttribute("Shore")) then
@@ -111,8 +125,8 @@ local function tide(t: number)
 	local water = pour(site)
 	local side = math.sign(water.shore.X)
 	for i, wave in water.waves do
-		wave.OffsetStudsU = side * (t * (if i == 1 then 1.6 else 1.1)) % wave.StudsPerTileU
-		wave.OffsetStudsV = t * (if i == 1 then 0.24 else -0.17) % wave.StudsPerTileV
+		wave.OffsetStudsU = side * (t * (if i % 2 == 1 then 1.6 else 1.1)) % wave.StudsPerTileU
+		wave.OffsetStudsV = t * (if i % 2 == 1 then 0.24 else -0.17) % wave.StudsPerTileV
 	end
 	local at = site:GetAttribute("TideAt") :: number?
 	if not at and water.horn then
@@ -121,6 +135,7 @@ local function tide(t: number)
 		end
 		water.loop, water.horn, water.came, water.left = nil, nil, false, false
 	elseif not at and water.level ~= nil then
+		roll(water, t)
 		return
 	end
 	local row, since = Places.List.Beach, if at then t - at else -1
@@ -145,6 +160,7 @@ local function tide(t: number)
 	end
 	local bob = if calm() then 0 else math.sin(t * 1.3) * 0.12 * level
 	local y = Places.level(since) + bob
+	roll(water, t)
 	if water.level == y then
 		return
 	end
@@ -152,6 +168,9 @@ local function tide(t: number)
 	local atSea = water.coast * CFrame.new(-side * edge, y - 0.1, 0)
 	water.sheet.CFrame = atSea * CFrame.new(side * (water.length - 72) / 2, 0, 0)
 	water.far.CFrame = atSea * CFrame.new(-side * (72 + water.far.Size.X / 2), 0, 0)
+	for i, part in water.ends do
+		part.CFrame = atSea * CFrame.new(-side * 24, 0, (if i == 1 then -1 else 1) * (water.length / 2 + part.Size.Z / 2))
+	end
 	-- The first dry sample inland from the sea is the moving water line.
 	for i, line in water.foam do
 		local inland = water.length

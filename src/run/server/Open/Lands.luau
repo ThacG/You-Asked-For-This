@@ -22,6 +22,7 @@ export type Land = {
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
 	rows: number?, stream: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
+	lamp: string?, -- the colour of windows and lanterns, where it is night
 }
 -- swell: how high the hills are. long: how far from one to the next. ripple: small unevenness, seen but not felt
 export type Ground = { swell: number, long: number, ripple: number, wave: number }
@@ -45,21 +46,21 @@ Lands.List = {
 			Wreck = zone("SHIPWRECK", 2, 1, { { "ShipWreck", 0, 0, 0 }, { "FishingGear", -29, 5, 0 }, { "OldRowboat", 29, -5, 90 }, { "Driftwood", -12, -11, 0 } }, 1, true),
 			Castle = zone("SANDCASTLE", 1, 1, { { "GiantSandcastle", 0, 0, 0 }, { "SandBucket", 10, 12, 0 } }),
 			Tiki = zone("TIKI BAR", 1, 1, { { "TikiBar", 0, -4, 0 }, { "TikiFlame", 14, -5, 0 }, { "BoardStand", 9, 9, 180 } }),
-			Huts = zone("BEACH HUTS", 2, 1, { { "StiltHut", 0, 2, 0 }, { "StiltHut", -23, -2, 0 }, { "StiltHut", 23, 0, 0 }, { "LifeRing", 12, 9, 0 } }),
+			Huts = zone("BEACH HUTS", 2, 1, { { "StiltHut", 0, 2, 0 }, { "StiltHutB", -23, -2, 0 }, { "StiltHutC", 23, 0, 0 }, { "LifeRing", 12, 9, 0 } }),
 			Volley = zone("VOLLEYBALL", 1, 1, { { "VolleyballNet", 0, 0, 0 }, { "LoungeSet", -5, 12, 180 }, { "CoolBox", 10, 10, 0 } }),
 			Pools = zone("TIDE POOLS", 2, 1, { { "TidePool", -11, 0, 0 }, { "SeaweedRock", 13, 0, 0 } }, 2, true),
 			Office = zone("OUT OF OFFICE", 1, 1, { { "BeachOffice", 0, 0, 0 } }, 2),
 			Palms = zone("PALM GROVE", 2, 1, { { "PalmTall", -13, 0, 0 }, { "PalmTwin", 13, 0, 0 } }, 3),
 			Sand = zone("SAND", 1, 1),
 		},
-		cover = { SeaweedRock = 5, PalmTall = 6, PalmTwin = 4, OldRowboat = 1, Driftwood = 1, StiltHut = 0.5 },
+		cover = { SeaweedRock = 5, PalmTall = 6, PalmTwin = 4, OldRowboat = 1, Driftwood = 1, StiltHut = 0.2, StiltHutB = 0.2, StiltHutC = 0.2, StiltHutD = 0.4 },
 		clutter = { LoungeSet = 1, CoolBox = 2, SandBucket = 2, FishingGear = 1, LifeRing = 1, TikiFlame = 2 },
 		litter = { DuneGrass = 1, ShellHeap = 1 }, thick = 5, dense = { 1.6, 1 },
 		edge = { "SeaCliffA", "SeaCliffB" }, foot = { "DuneGrass", "PalmTall", "SeaweedRock" }, rocks = 0.38, reach = 20,
 		ground = { swell = 2, long = 110, ripple = 0.08, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
 	Forest = {
-		id = "Forest", wide = 8, deep = 8, bites = { 3, 6 }, landmark = "Hollow", rest = "Woods",
+		id = "Forest", lamp = "D8681E", wide = 8, deep = 8, bites = { 3, 6 }, landmark = "Hollow", rest = "Woods",
 		houses = { "LogCabin", "RangerHut" }, homes = { 3, 4 }, stream = true,
 		spread = { { kind = "CampfireRing", count = 10, least = 8, apart = 46, square = true } },
 		zones = {

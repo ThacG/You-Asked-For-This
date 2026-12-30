@@ -1,0 +1,227 @@
+--!strict
+-- What moves in the open places although nobody touches it: the stream, the searchlight of the tower, the lighthouse, smoke from the
+-- chimneys, spray under the waterfall, fireflies and mist. Only looks, and nothing of it matters for the game.
+local GuiService = game:GetService("GuiService")
+local Lighting = game:GetService("Lighting")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
+
+local OutdoorController = {}
+
+local N, S, K, V = NumberRange.new, NumberSequence.new, NumberSequenceKeypoint.new, Vector3.new
+local hex = Color3.fromHex
+
+local function few(): boolean -- phones and people who asked for less movement
+	return GuiService.ReducedMotionEnabled or UserInputService.PreferredInput == Enum.PreferredInput.Touch
+end
+
+local function emitter(parent: Instance, art: string, rate: number, props: { [string]: any }): ParticleEmitter
+	local item = Instance.new("ParticleEmitter") :: any
+	item.Texture, item.Rate, item.LightInfluence, item.EmissionDirection = Art.of(`{art}.png`), if few() then rate * 0.4 else rate, 0.6, Enum.NormalId.Top
+	for key, value in props do
+		item[key] = value
+	end
+	item.Parent = parent
+	return item
+end
+
+local STEAM = { FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8, FlipbookMode = Enum.ParticleFlipbookMode.OneShot }
+local function steam(parent: Instance, rate: number, props: { [string]: any }): ParticleEmitter
+	for key, value in STEAM :: { [string]: any } do
+		props[key] = value
+	end
+	return emitter(parent, "FxSteam", rate, props)
+end
+
+-- Where on a model it happens, in the axes of the model: x to its right side, y up, z out of its front.
+type Ray = { part: BasePart, from: Attachment, to: Attachment, beam: Beam, at: Vector3, heading: number, sweep: number?, long: number, dip: number }
+local rays: { Ray } = {}
+local waters: { { layer: Texture, speed: number } } = {}
+local map: Instance?
+local air: { box: Part, flies: ParticleEmitter, mist: ParticleEmitter }?
+
+local function spot(part: BasePart, at: Vector3): Attachment
+	local item = Instance.new("Attachment")
+	item.Position, item.Parent = at - (part:GetAttribute("Centre") :: Vector3), part
+	return item
+end
+
+-- sweep: how far it swings to each side, in radians. Nothing: it goes all the way round.
+local function ray(part: BasePart, at: Vector3, heading: number, sweep: number?, long: number, wide: number, dip: number)
+	local from, to = spot(part, at), spot(part, at)
+	local beam = Instance.new("Beam")
+	beam.Attachment0, beam.Attachment1 = from, to
+	beam.Width0, beam.Width1, beam.FaceCamera, beam.Segments = 1.6, wide, true, 8
+	beam.Color, beam.LightEmission, beam.LightInfluence = ColorSequence.new(hex("FFE2A8")), 0.8, 0
+	beam.Transparency, beam.Parent = S({ K(0, 0.45), K(0.3, 0.78), K(1, 1) }), part
+	table.insert(rays, { part = part, from = from, to = to, beam = beam, at = from.Position, heading = heading, sweep = sweep, long = long, dip = dip })
+end
+
+local function chimney(part: BasePart, at: Vector3)
+	steam(spot(part, at), 2.2, { Size = S({ K(0, 2.4), K(1, 9) }), Lifetime = N(4, 6), Speed = N(3, 4.5), SpreadAngle = Vector2.new(8, 8), Color = ColorSequence.new(hex("A7B0C4")), Transparency = S({ K(0, 0.55), K(1, 1) }), Acceleration = V(0.7, 0.2, 0) })
+end
+
+local LIFE: { [string]: (BasePart) -> () } = {
+	RangerTower = function(part)
+		ray(part, V(10.6, 33.3, 6.8), math.rad(72), math.rad(34), 110, 26, 0.16)
+	end,
+	Lighthouse = function(part)
+		local high = part.Size.Y * 0.86
+		ray(part, V(0, high, 0), 0, nil, 190, 34, 0.1)
+		ray(part, V(0, high, 0), math.pi, nil, 190, 34, 0.1)
+	end,
+	LogCabin = function(part)
+		chimney(part, V(-14.9, 27.2, 15.6))
+	end,
+	RangerHut = function(part)
+		chimney(part, V(-3.4, 24, 4))
+	end,
+	Waterfall = function(part)
+		for i, x in { -3, 0, 3 } do
+			steam(spot(part, V(x, 1.6, 4)), 1.6, { Size = S({ K(0, 2.5), K(1, 6.5) }), Lifetime = N(1.4, 2.2), Speed = N(1.5, 3), SpreadAngle = Vector2.new(35, 35), Color = ColorSequence.new(hex("DDF1FA")), Transparency = S({ K(0, 0.62), K(1, 1) }) })
+			emitter(spot(part, V(x, if i == 2 then 9.4 else 1.6, if i == 2 then 0 else 3.8)), "FxSpark", 9, { Size = S(0.34, 0.08), Lifetime = N(0.4, 0.8), Speed = N(4, 8), SpreadAngle = Vector2.new(50, 50), Acceleration = V(0, -24, 0), Color = ColorSequence.new(hex("E8F8FF")) })
+		end
+	end,
+}
+
+local function flow(part: BasePart) -- two layers that drift apart, down the stream
+	for i, wide in { 19, 31 } do
+		local layer = Instance.new("Texture")
+		layer.Texture, layer.Face, layer.StudsPerTileU, layer.StudsPerTileV = Art.of("PlaceSurfaceTideWater.png"), Enum.NormalId.Top, wide, wide
+		layer.Transparency, layer.ZIndex, layer.Parent = if i == 1 then 0.76 else 0.84, i, part
+		table.insert(waters, { layer = layer, speed = if i == 1 then 3.4 else 2.3 })
+	end
+end
+
+local function meet(item: Instance)
+	if not item:IsA("BasePart") then
+		return
+	end
+	if item:GetAttribute("Stream") then
+		flow(item)
+	elseif LIFE[item.Name] and item:GetAttribute("Surface") == "Body" then
+		LIFE[item.Name](item)
+	end
+end
+
+local function breathe(): typeof(air)
+	local box = Instance.new("Part")
+	box.Name, box.Size, box.Transparency = "NightAir", V(110, 9, 110), 1
+	box.Anchored, box.CanCollide, box.CanTouch, box.CanQuery, box.CastShadow, box.Parent = true, false, false, false, false, workspace
+	return {
+		box = box,
+		flies = emitter(box, "FxSpark", 8, { Texture = "rbxasset://textures/particles/explosion01_core_main.dds", Size = S({ K(0, 0), K(0.12, 0.42), K(0.3, 0.12), K(0.48, 0.46), K(0.68, 0.12), K(0.86, 0.42), K(1, 0) }), Lifetime = N(5, 8), Speed = N(0.4, 1.6), SpreadAngle = Vector2.new(180, 180), Color = ColorSequence.new(hex("E4F57A")), LightEmission = 1, LightInfluence = 0, Brightness = 2 }),
+		mist = steam(box, 2.4, { Size = S({ K(0, 16), K(1, 30) }), Lifetime = N(7, 10), Speed = N(0.3, 1), SpreadAngle = Vector2.new(180, 10), Color = ColorSequence.new(hex("7F9CC8")), Transparency = S({ K(0, 1), K(0.3, 0.9), K(0.7, 0.92), K(1, 1) }) }),
+	}
+end
+
+-- Gulls: a body and two wings that beat for a while and then glide.
+type Gull = { body: Part, wings: { Part }, wide: number, high: number, speed: number, phase: number }
+local gulls: { Gull } = {}
+
+local function feather(size: Vector3, color: string): Part
+	local part = Instance.new("Part")
+	part.Name, part.Size, part.Color, part.Material = "Gull", size, hex(color), Enum.Material.SmoothPlastic
+	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow, part.Parent = true, false, false, false, false, workspace
+	return part
+end
+
+local function flock()
+	for i = 1, if few() then 3 else 6 do
+		gulls[i] = { body = feather(V(0.5, 0.45, 1.9), "FBFBF8"), wings = { feather(V(2.2, 0.12, 0.8), "E8ECEF"), feather(V(2.2, 0.12, 0.8), "E8ECEF") }, wide = 46 + i * 17, high = 44 + i % 3 * 9, speed = 0.16 + i % 4 * 0.025, phase = i * 2.4 }
+	end
+end
+
+local function glide(t: number)
+	local middle = map and map:GetAttribute("Middle") :: CFrame?
+	if not middle then
+		return
+	end
+	for _, one in gulls do
+		local turn = t * one.speed + one.phase
+		local at = middle * CFrame.new(math.cos(turn) * one.wide, one.high + math.sin(t * 0.5 + one.phase) * 3, math.sin(turn) * one.wide * 1.3)
+		local ahead = middle * CFrame.new(math.cos(turn + 0.05) * one.wide, one.high + math.sin(t * 0.5 + one.phase) * 3, math.sin(turn + 0.05) * one.wide * 1.3)
+		local body = CFrame.lookAt(at.Position, ahead.Position) * CFrame.Angles(0, 0, 0.25)
+		local beat = 0.18 + math.max(0, math.sin(t * 0.7 + one.phase)) * math.sin(t * 9 + one.phase) * 0.55
+		one.body.CFrame = body
+		for i, wing in one.wings do
+			local side = if i == 1 then 1 else -1
+			wing.CFrame = body * CFrame.new(side * 0.2, 0.1, 0) * CFrame.Angles(0, 0, side * beat) * CFrame.new(side * 1.1, 0, 0)
+		end
+	end
+end
+
+local function leave()
+	for _, one in gulls do
+		one.body:Destroy()
+		one.wings[1]:Destroy()
+		one.wings[2]:Destroy()
+	end
+	table.clear(gulls)
+	table.clear(rays)
+	table.clear(waters)
+	map = nil
+	if air then
+		air.box:Destroy()
+		air = nil
+	end
+end
+
+local function enter(new: Instance)
+	if new.Name ~= "ContractMap" or new == map or not new:GetAttribute("Open") then
+		return
+	end
+	leave()
+	map = new
+	if new:GetAttribute("Place") == "Forest" then
+		air = breathe()
+	elseif new:GetAttribute("Place") == "Beach" then
+		flock()
+	end
+	new.DescendantAdded:Connect(meet)
+	for _, item in new:GetDescendants() do
+		meet(item)
+	end
+end
+
+function OutdoorController.Start()
+	workspace.ChildAdded:Connect(enter)
+	workspace.ChildRemoved:Connect(function(old)
+		if old == map then
+			leave()
+		end
+	end)
+	local now = workspace:FindFirstChild("ContractMap")
+	if now then
+		enter(now)
+	end
+	RunService.PreRender:Connect(function()
+		if not map then
+			return
+		end
+		local t = workspace:GetServerTimeNow()
+		local slow = if GuiService.ReducedMotionEnabled then 0.35 else 1
+		for _, one in waters do
+			one.layer.OffsetStudsU = -t * one.speed * slow % one.layer.StudsPerTileU
+		end
+		local night = Lighting.ClockTime > 17.4 or Lighting.ClockTime < 6.6
+		for _, one in rays do
+			one.beam.Enabled = night
+			if night then
+				local turn = if one.sweep then one.heading + math.sin(t * 0.22 * slow) * one.sweep else one.heading + t * 0.5 * slow
+				one.to.Position = one.at + V(math.sin(turn), -one.dip, math.cos(turn)) * one.long
+			end
+		end
+		glide(t)
+		if air then
+			local eye = workspace.CurrentCamera.CFrame
+			local ahead = eye.LookVector * V(1, 0, 1)
+			local low = ((map :: Instance):GetAttribute("FloorY") or 0) :: number
+			air.box.CFrame = CFrame.new(V(eye.X, low + 5, eye.Z) + (if ahead.Magnitude > 0.1 then ahead.Unit * 34 else Vector3.zero))
+		end
+	end)
+end
+
+return OutdoorController

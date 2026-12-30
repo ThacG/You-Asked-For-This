@@ -10,12 +10,12 @@ local Weather = {}
 -- light: Lighting. air: Atmosphere. clouds: Clouds in the terrain.
 type Look = { light: { [string]: any }, air: { [string]: any }, clouds: { [string]: any } }
 -- sky: painted faces from vfx, which carry their own sun and clouds. lean: how far north the place lies, so the light comes from the painted sun.
-type Place = { day: Look, dusk: Look, dark: Look, storm: Look?, drone: string?, loud: number?, sky: string?, lean: number? }
+type Place = { day: Look, dusk: Look, dark: Look, storm: Look?, drone: string?, loud: number?, sky: string?, lean: number?, moon: number? }
 local hex = Color3.fromHex
 
-local function look(ambient: string, outdoor: string, bright: number, clock: number, density: number, haze: number, color: string, decay: string, glare: number, cover: number, cloud: string): Look
+local function look(ambient: string, outdoor: string, bright: number, clock: number, density: number, haze: number, color: string, decay: string, glare: number, cover: number, cloud: string, exposure: number?): Look
 	return {
-		light = { Ambient = hex(ambient), OutdoorAmbient = hex(outdoor), Brightness = bright, ClockTime = clock, EnvironmentDiffuseScale = 0.7, EnvironmentSpecularScale = 0.8, FogEnd = 100000, FogStart = 0 },
+		light = { Ambient = hex(ambient), OutdoorAmbient = hex(outdoor), Brightness = bright, ClockTime = clock, EnvironmentDiffuseScale = 0.7, EnvironmentSpecularScale = 0.8, FogEnd = 100000, FogStart = 0, ExposureCompensation = exposure or 0 },
 		air = { Density = density, Offset = 0.1, Color = hex(color), Decay = hex(decay), Glare = glare, Haze = haze },
 		clouds = { Cover = cover, Density = 0.35, Color = hex(cloud) },
 	}
@@ -30,6 +30,21 @@ Weather.Places = {
 		storm = look("6E5236", "8A6844", 1.1, 7.4, 0.78, 10, "C48A4E", "9A6230", 0, 0, "B88850"),
 		sky = "Desert", lean = 78,
 		drone = "RoomDesert", loud = 0.4,
+	},
+	-- A big moon over the hollow tree, blue air between the trunks. Lamps and fires are the only warm thing. Set in play, beside the concept.
+	-- Late afternoon by the sea: golden sand, long shadows, white clouds.
+	Beach = {
+		day = look("7A6A6C", "A4949C", 2.7, 15.6, 0.24, 0.9, "D6E6F2", "E8C79A", 0.1, 0.56, "FFF6EA", -0.06),
+		dusk = look("70586A", "967880", 1.7, 17.9, 0.3, 1.8, "FFC79A", "B8687A", 0.4, 0.5, "FFC6A4"),
+		dark = look("141724", "1C2434", 0.14, 0.2, 0.4, 1.2, "2A3448", "10141E", 0, 0.3, "2A3040"),
+		drone = "RoomBeach", loud = 0.35,
+	},
+	Forest = {
+		day = look("56607A", "7E90B8", 4, 2.5, 0.36, 2, "4A6A92", "26344E", 0.2, 0, "4A5C7C", 0.25),
+		dusk = look("404A64", "5C6C94", 2.6, 2.9, 0.42, 2.4, "3C547C", "1E2A42", 0.2, 0, "3A4A68", 0.1),
+		dark = look("10141F", "161C2A", 0.12, 0.2, 0.46, 1.6, "1C2538", "0A0E18", 0, 0, "1C2436"),
+		lean = 81, moon = 20,
+		drone = "RoomForest", loud = 0.35,
 	},
 } :: { [string]: Place }
 
@@ -121,7 +136,7 @@ function Weather.draw(id: string, evening: number, dark: boolean, fog: number, s
 		before = { [Lighting] = old }
 		Lighting.GeographicLatitude = place.lean or old.GeographicLatitude
 		local newSky, newAir, newClouds = Instance.new("Sky"), Instance.new("Atmosphere"), Instance.new("Clouds")
-		newSky.Name, newSky.SunAngularSize, newSky.StarCount, newSky.Parent = "OpenSky", 14, 3000, Lighting
+		newSky.Name, newSky.SunAngularSize, newSky.MoonAngularSize, newSky.StarCount, newSky.Parent = "OpenSky", 14, place.moon or 11, 3000, Lighting
 		if place.sky then
 			for _, face in { "Ft", "Bk", "Lf", "Rt", "Up", "Dn" } do
 				(newSky :: any)[`Skybox{face}`] = Art.of(`Sky{place.sky}{face}.png`)
