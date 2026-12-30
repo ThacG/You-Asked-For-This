@@ -125,6 +125,62 @@ SURFACES = dict(
     let fine = tile_noise2(p, vec2f(170.0), 6.0); let big = tile_fbm2(p, vec2f(3.0), 5, 5.0); let x = abs(p.x - 0.5); let chip = smoothstep(0.35, 0.5, tile_fbm2(p, vec2f(40.0), 4, 9.0));
     let edge = step(0.45, x) * step(x, 0.475); let dash = step(x, 0.022) * step(fract(p.y * 2.0), 0.55); let tyre = (1.0 - smoothstep(0.02, 0.07, abs(x - 0.2))) * 0.35; let kerb = step(0.485, x);
     s.color = mix({rgb('343A4A')}, {rgb('4A5162')}, fine * 0.7 + big * 0.5) * (1.0 - tyre); s.color = mix(s.color, {rgb('E9E2CF')}, edge * chip); s.color = mix(s.color, {rgb('FFC933')}, dash * chip); s.color = mix(s.color, {rgb('9AA2B2')}, kerb); s.high = 0.25 * fine + 0.8 * kerb;""",
+    # Bleached boards in holiday colours, with sand blown up against them.
+    BeachWall=f"""
+    let g = p.x * 10.0; let id = floor(g); let f = abs(fract(g) - 0.5); let own = hash21(vec2f(id, 5.0)); let grain = tile_fbm2(p, vec2f(110.0, 5.0), 5, 3.0); let old = tile_fbm2(p, vec2f(7.0, 5.0), 5, 9.0);
+    let pick = floor(own * 4.0); var paint = {rgb('E9DDC4')}; paint = select(paint, {rgb('3FA9A2')}, pick == 1.0); paint = select(paint, {rgb('E98A66')}, pick == 2.0); paint = select(paint, {rgb('5FA7C9')}, pick == 3.0);
+    let bare = smoothstep(0.5, 0.6, old + 0.25 * (grain - 0.5)); let gap = smoothstep(0.455, 0.475, f); let rail = max(step(abs(p.y - 0.2), 0.035), step(abs(p.y - 0.72), 0.035));
+    let nail = 1.0 - smoothstep(0.012, 0.017, length(vec2f((fract(g) - 0.5) / 10.0, min(abs(p.y - 0.2), abs(p.y - 0.72)))));
+    s.color = mix(paint, {rgb('A98A6B')}, bare) * (0.82 + 0.34 * grain) * (1.0 - 0.75 * gap); s.color = mix(s.color, s.color * 0.86, rail); s.color *= 1.0 - 0.5 * nail; s.high = -0.7 * gap + 0.12 * grain - 0.12 * bare + 0.2 * rail;
+    let dune = smoothstep(0.0, 0.015, p.y - 0.965 + 0.14 * tile_fbm2(vec2f(p.x, 0.5), vec2f(5.0, 1.0), 4, 6.0)); let fine = tile_noise2(p, vec2f(160.0), 4.0);
+    s.color = mix(s.color, {rgb('DDBB7E')} * (0.86 + 0.2 * fine), dune); s.high = mix(s.high, 0.5 + 0.06 * fine, dune);""",
+    # Wind ripples in the sand, shells and somebody's footprints.
+    BeachFloor=f"""
+    let warp = tile_fbm2(p, vec2f(4.0), 5, 3.0); let fine = tile_noise2(p, vec2f(200.0), 6.0); let wave = 0.5 + 0.5 * sin((p.y * 26.0 + 0.0 * p.x) * 6.2832 + warp * 15.0 + 2.0 * sin(p.x * 6.2832 * 2.0)); let calm = smoothstep(0.42, 0.56, tile_fbm2(p, vec2f(5.0), 4, 14.0));
+    s.high = 0.5 * wave * calm + 0.1 * fine; s.color = mix({rgb('C99F62')}, {rgb('EBCB8E')}, 0.35 + 0.45 * wave * calm + 0.3 * (warp - 0.4)) * (0.88 + 0.2 * fine);
+    let g = p * 11.0; let id = floor(g); let h = hash21(id + 4.0); let q = fract(g) - 0.5 - (vec2f(hash21(id + 9.0), hash21(id + 13.0)) - 0.5) * 0.4; let a = h * 6.28; let r = vec2f(q.x * cos(a) - q.y * sin(a), q.x * sin(a) + q.y * cos(a));
+    let shell = (1.0 - smoothstep(0.9, 1.0, length(vec2f(r.x / (0.16 + 0.3 * (r.y + 0.12)), r.y / 0.13)))) * step(0.84, h); s.color = mix(s.color, mix({rgb('F4E7D3')}, {rgb('E8957F')}, step(0.5, fract(r.x * 22.0))), shell); s.high += 0.5 * shell;
+    let k = p.y * 9.0; let step_ = floor(k); let side = (step_ - 2.0 * floor(step_ * 0.5)) * 2.0 - 1.0; let foot = vec2f(p.x - 0.52 - 0.05 * side - 0.05 * sin(p.y * 6.2832), (fract(k) - 0.5) / 9.0);
+    let print_ = max(1.0 - smoothstep(0.75, 1.0, length((foot - vec2f(0.0, -0.008)) / vec2f(0.012, 0.014))), 1.0 - smoothstep(0.75, 1.0, length((foot - vec2f(0.0, 0.016)) / vec2f(0.009, 0.01)))); s.color *= 1.0 - 0.3 * print_; s.high -= 0.9 * print_;""",
+    # What the tide looks like from above: deep water with a net of light and foam.
+    TideWater=f"""
+    let bend = vec2f(tile_fbm2(p, vec2f(5.0), 4, 3.0), tile_fbm2(p, vec2f(5.0), 4, 9.0)) * 0.09; let a = cells(p + bend, 7.0, 2.0); let b = cells(p + bend.yx, 13.0, 8.0); let net = 1.0 - smoothstep(0.0, 0.13, a.y); let thin = 1.0 - smoothstep(0.0, 0.1, b.y);
+    let foam = net * smoothstep(0.38, 0.6, tile_fbm2(p, vec2f(4.0), 5, 21.0)); s.color = mix({rgb('0F6C82')}, {rgb('2FB4B8')}, tile_fbm2(p, vec2f(3.0), 5, 5.0) + 0.25 * thin); s.color = mix(s.color, {rgb('8FE6DF')}, 0.55 * net); s.color = mix(s.color, {rgb('F2FFFD')}, clamp(foam + 0.35 * net * thin, 0.0, 1.0));
+    s.high = 0.25 * foam;""",
+    # Dark green damask above a gilded rail, marble below.
+    MuseumWall=f"""
+    let g = p * vec2f(5.0, 5.0); let row = floor(g.y); let odd = row - 2.0 * floor(row * 0.5); let c = vec2f(fract(g.x + 0.5 * odd) - 0.5, fract(g.y) - 0.5); let r = length(c); let t = atan2(c.y, c.x);
+    let petal = 1.0 - smoothstep(0.0, 0.02, r - 0.16 - 0.13 * abs(cos(t * 2.0)) * cos(t * 2.0)); let core = 1.0 - smoothstep(0.045, 0.06, r); let ring = 1.0 - smoothstep(0.006, 0.016, abs(r - 0.4 + 0.03 * cos(t * 8.0)));
+    let ink = clamp(petal - core + 0.6 * ring, 0.0, 1.0); let old = tile_fbm2(p, vec2f(3.0), 5, 9.0); let low = step(0.7, p.y); let rail = step(0.675, p.y) * (1.0 - low) + step(0.975, p.y);
+    let vein = 1.0 - smoothstep(0.0, 0.045, abs(tile_fbm2(p, vec2f(5.0, 7.0), 6, 4.0) - 0.48)); let slab = abs(fract(p.x * 4.0) - 0.5); let joint = smoothstep(0.488, 0.494, slab);
+    s.color = mix({rgb('24504A')}, {rgb('3B6F62')}, ink) * (1.1 - 0.4 * (old - 0.3)); s.color = mix(s.color, mix({rgb('D9D0C0')}, {rgb('9A9188')}, 0.6 * vein) * (1.0 - 0.45 * joint), low); s.color = mix(s.color, {rgb('C79A45')}, rail);
+    s.high = 0.06 * ink; s.high = mix(s.high, -0.5 * joint, low); s.high = mix(s.high, 0.55, rail);""",
+    # Polished stone in two tones with brass diamonds where four tiles meet.
+    MuseumFloor=f"""
+    let g = p * 4.0; let id = floor(g); let odd = fract((id.x + id.y) * 0.5) * 2.0; let f = abs(fract(g) - 0.5); let vein = 1.0 - smoothstep(0.0, 0.03, abs(tile_fbm2(p + hash21(id) * 0.0, vec2f(6.0), 6, 3.0 + odd * 9.0) - 0.5)); let cloud = tile_fbm2(p, vec2f(8.0), 5, 17.0);
+    s.color = mix(mix({rgb('CFC5B4')}, {rgb('8F8577')}, 0.45 * vein + 0.25 * (cloud - 0.4)), mix({rgb('4E5A5C')}, {rgb('8FA09C')}, 0.4 * vein + 0.3 * (cloud - 0.4)), odd); let joint = smoothstep(0.487, 0.493, max(f.x, f.y));
+    let gem = 1.0 - smoothstep(0.1, 0.108, (0.5 - f.x) + (0.5 - f.y)); s.color *= 1.0 - 0.35 * joint; s.color = mix(s.color, {rgb('B98F45')}, gem); s.high = -0.25 * joint * (1.0 - gem) + 0.12 * gem;""",
+    # Canvas in stripes that hang in folds, a scalloped edge above and mud below.
+    CircusWall=f"""
+    let g = p.x * 6.0; let id = floor(g); let odd = id - 2.0 * floor(id * 0.5); let f = fract(g) - 0.5; let fold = 0.5 + 0.5 * cos(f * 6.2832) + 0.22 * sin(f * 18.85 + 3.0 * p.y); let weave = tile_noise2(p, vec2f(210.0), 6.0); let dirt = tile_fbm2(p, vec2f(4.0, 5.0), 5, 4.0);
+    s.color = mix({rgb('C03A34')}, {rgb('EFDDBB')}, odd) * (0.7 + 0.34 * fold) * (0.94 + 0.1 * weave) * (1.1 - 0.35 * (dirt - 0.3)); s.high = 1.6 * fold / 2.0; let mud = smoothstep(0.0, 0.05, p.y - 0.95 + 0.12 * tile_fbm2(p, vec2f(9.0, 3.0), 4, 8.0)); s.color = mix(s.color, {rgb('6B4C38')}, 0.75 * mud);
+    let h = p.x * 12.0; let hid = floor(h); let hodd = hid - 2.0 * floor(hid * 0.5); let c = fract(h) - 0.5; let edge = 0.12 + 0.05 * sqrt(max(0.0, 1.0 - 4.0 * c * c)); let flap = 1.0 - step(edge, p.y); let trim = flap * step(edge - 0.014, p.y);
+    s.color = mix(s.color * (1.0 - 0.45 * (1.0 - smoothstep(edge, edge + 0.05, p.y))), mix({rgb('2C3F86')}, {rgb('F1C24A')}, hodd) * (0.86 + 0.14 * cos(c * 6.2832)), flap); s.color = mix(s.color, {rgb('F7E7C2')}, trim); s.high = mix(s.high, 1.2 + 0.4 * cos(c * 6.2832), flap);
+    let patch_ = box(vec2f(p.x - 0.29, p.y - 0.62), vec2f(0.05, 0.055), 0.006); let on = 1.0 - step(0.0, patch_); let stitch = step(abs(patch_ + 0.008), 0.003) * step(0.5, fract((p.x + p.y) * 60.0)); s.color = mix(s.color, {rgb('6E58B8')} * (0.8 + 0.3 * fold), on); s.color = mix(s.color, {rgb('F7E7C2')}, stitch);""",
+    # Sawdust, trodden paths and confetti nobody will sweep up.
+    CircusFloor=f"""
+    let big = tile_fbm2(p, vec2f(4.0), 6, 3.0); let fine = tile_noise2(p, vec2f(170.0), 6.0); let chips = tile_noise2(p, vec2f(90.0, 40.0), 11.0); let path = smoothstep(0.5, 0.6, big + 0.1 * (fine - 0.5)); s.color = mix(mix({rgb('B98C55')}, {rgb('DDB67A')}, chips), {rgb('7C5B42')}, 0.75 * path) * (0.86 + 0.24 * fine); s.high = 0.2 * chips * (1.0 - path) + 0.1 * fine - 0.35 * path;
+    let g = p * 22.0; let id = floor(g); let h = hash21(id + 5.0); let q = fract(g) - 0.5 - (vec2f(hash21(id + 9.0), hash21(id + 13.0)) - 0.5) * 0.6; let a = h * 40.0; let r = vec2f(q.x * cos(a) - q.y * sin(a), q.x * sin(a) + q.y * cos(a)); let bit = (1.0 - step(0.0, box(r, vec2f(0.13, 0.07), 0.01))) * step(0.72, h);
+    let tone = floor(fract(h * 31.0) * 4.0); var c = {rgb('E0463C')}; c = select(c, {rgb('F5C83C')}, tone == 1.0); c = select(c, {rgb('35A79B')}, tone == 2.0); c = select(c, {rgb('7C63D0')}, tone == 3.0); s.color = mix(s.color, c * (0.75 + 0.3 * fine), bit); s.high += 0.2 * bit;""",
+    # Big blocks of blue stone, moss in the joints, darker towards the ground.
+    CastleWall=f"""
+    let bend = vec2f(tile_fbm2(p, vec2f(8.0), 4, 5.0), tile_fbm2(p, vec2f(8.0), 4, 15.0)) * 0.012; let b = brick((p + bend) * vec2f(4.0, 8.0), 0.05); let own = hash21(vec2f(b.y, b.z) + 3.0); let rough = tile_fbm2(p, vec2f(22.0), 6, 7.0); let damp = tile_fbm2(p, vec2f(4.0), 5, 12.0);
+    let crack = (1.0 - smoothstep(0.0, 0.02, abs(tile_fbm2(p, vec2f(11.0), 5, 31.0) - 0.5))) * step(0.74, own); s.color = mix({rgb('626C80')}, {rgb('8F97A6')}, own) * (0.72 + 0.6 * rough); s.color *= (1.0 - 0.6 * b.x) * (1.0 - 0.4 * crack) * (1.08 - 0.28 * p.y);
+    let moss = smoothstep(0.5, 0.62, damp + 0.35 * b.x + 0.28 * (p.y - 0.55)); s.color = mix(s.color, mix({rgb('3E5E3C')}, {rgb('6C8C4A')}, rough), 0.85 * moss * smoothstep(0.35, 0.6, rough + 0.4 * b.x)); s.high = 0.9 * (1.0 - b.x) + 0.6 * rough - 0.5 * crack;""",
+    # Cobbles, worn round, with grass and puddles of mud between them.
+    CastleFloor=f"""
+    let c = cells(p, 13.0, 3.0); let d = smoothstep(0.03, 0.2, c.y); let own = fract(c.z * 7.31); let rough = tile_fbm2(p, vec2f(40.0), 5, 9.0); let mud = smoothstep(0.52, 0.62, tile_fbm2(p, vec2f(4.0), 5, 23.0)); let grass = tile_fbm2(p, vec2f(6.0), 5, 41.0);
+    s.color = mix({rgb('6A7283')}, {rgb('9A9FA8')}, own) * (0.74 + 0.5 * rough); s.color = mix(mix({rgb('4A3D36')}, {rgb('54713E')}, smoothstep(0.42, 0.55, grass)) * (0.8 + 0.4 * rough), s.color, d); s.color = mix(s.color, {rgb('5A4A3E')} * (0.8 + 0.4 * rough), 0.8 * mud); s.high = 1.3 * d * (1.0 - 0.75 * mud) + 0.25 * rough;""",
 )
 SIZE = 1024
 
@@ -135,6 +191,8 @@ fn pill(q: vec2f, at: vec2f, half: f32, r: f32) -> f32 {{ let d = q - at; return
 fn box(q: vec2f, half: vec2f, r: f32) -> f32 {{ let d = abs(q) - half + r; return length(max(d, vec2f(0.0))) + min(max(d.x, d.y), 0.0) - r; }}
 fn brick(g: vec2f, w: f32) -> vec3f {{ let row = floor(g.y); let x = g.x + 0.5 * (row - 2.0 * floor(row * 0.5)); let cols = floor(x); let f = vec2f(0.5 - abs(fract(x) - 0.5), 0.5 - abs(fract(g.y) - 0.5)); return vec3f(1.0 - smoothstep(w * 0.6, w, min(f.x, f.y)), cols - 5.0 * floor(cols / 5.0) * step(4.5, 0.0), row); }}
 fn brick2(g: vec2f, w: f32) -> f32 {{ let f = 0.5 - abs(fract(g) - 0.5); return 1.0 - smoothstep(w * 0.6, w, min(f.x, f.y)); }}
+fn cells(p: vec2f, n: f32, seed: f32) -> vec3f {{ let g = p * n; let i = floor(g); let f = fract(g); var a = 9.0; var b = 9.0; var id = 0.0;
+    for (var y = -1; y <= 1; y++) {{ for (var x = -1; x <= 1; x++) {{ let o = vec2f(f32(x), f32(y)); let c = i + o; let k = c - n * floor(c / n); let at = o + 0.12 + 0.76 * vec2f(hash21(k + seed), hash21(k + seed + 17.0)) - f; let d = length(at); if (d < a) {{ b = a; a = d; id = hash21(k + seed + 31.0); }} else if (d < b) {{ b = d; }} }} }} return vec3f(a, b - a, id); }}
 fn surf(at: vec2f) -> Surf {{ let p = fract(at); var s: Surf; {body} return s; }}
 fn shade(uv: vec2f, u: U) -> vec4f {{
     let s = surf(uv); let e = 1.5 / {SIZE}.0;

@@ -11,6 +11,9 @@ export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: n
 
 local STAND = 3 -- how far in front of it people stand
 
+-- Places whose special thing is a piece of furniture, and what it becomes.
+local FURNITURE = { Fires = { "CampFire", "Fire" }, Tide = { "SurfRack", "Surf" }, Cannons = { "CircusCannon", "Cannon" }, Catapults = { "Catapult", "Catapult" } } :: { [string]: { string } }
+
 local function reach(layout: any, foot: { [number]: number }, x: number, z: number): boolean
 	local column, row = math.round((x + layout.Half) / layout.Step), math.round(z / layout.Step)
 	return foot[row * layout.Side + column + 1] ~= nil
@@ -61,8 +64,8 @@ local function walls(plan: any, layout: any, foot: { [number]: number }, kind: s
 	return list
 end
 
--- As many as wanted, spread out, and each with a partner far away.
-local function pairs_(list: { Gadget }, random: Random, count: number, apart: number): { Gadget }
+-- As many as wanted, spread out.
+local function spread(list: { Gadget }, random: Random, count: number, apart: number): { Gadget }
 	local picked: { Gadget } = {}
 	random:Shuffle(list)
 	while #picked < count and apart > 12 do
@@ -77,6 +80,12 @@ local function pairs_(list: { Gadget }, random: Random, count: number, apart: nu
 		end
 		apart *= 0.75
 	end
+	return picked
+end
+
+-- The same, and each with a partner far away.
+local function pairs_(list: { Gadget }, random: Random, count: number, apart: number): { Gadget }
+	local picked = spread(list, random, count, apart)
 	if #picked % 2 == 1 then
 		table.remove(picked)
 	end
@@ -120,20 +129,40 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 			end
 		end
 		return list
-	elseif only == "Fires" then
+	elseif FURNITURE[only] then
 		local list, foot = {}, layout.walk(plan, layout.Body.Player)
 		for i, thing in plan.things do
-			if thing.kind == "CampFire" then
-				for _, way in { { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } } do
-					local x, z = thing.x + way[1] * thing.w / 2, thing.z + way[2] * thing.d / 2
-					if reach(layout, foot, x + way[1] * STAND, z + way[2] * STAND) then
-						table.insert(list, { kind = "Fire", x = x, z = z, outX = way[1], outZ = way[2], room = thing.room, thing = i })
+			if thing.kind == FURNITURE[only][1] then
+				local turn = math.round(thing.turn / (math.pi / 2)) -- its front, then its back, then the sides
+				for _, way in { turn, turn + 2, turn + 1, turn + 3 } do
+					local outX, outZ = -math.round(math.sin(way * math.pi / 2)), math.round(math.cos(way * math.pi / 2))
+					local x, z = thing.x + outX * thing.w / 2, thing.z + outZ * thing.d / 2
+					if reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
+						table.insert(list, { kind = FURNITURE[only][2], x = x, z = z, outX = outX, outZ = outZ, room = thing.room, thing = i })
 						break
 					end
 				end
 			end
 		end
-		return list
+		if only ~= "Cannons" then
+			return list
+		end
+		local all = table.clone(list)
+		local picked = pairs_(list, random, #list, row.apart)
+		local paired = #picked
+		for _, one in all do -- no cannon stays without somewhere to go
+			if not table.find(picked, one) then
+				for i = 1, paired do
+					if not one.pair or away(one, picked[i]) > away(one, picked[one.pair]) then
+						one.pair = i
+					end
+				end
+				table.insert(picked, one)
+			end
+		end
+		return picked
+	elseif only == "Lasers" then
+		return spread(walls(plan, layout, layout.walk(plan, layout.Body.Player), "Fuse"), random, row.count, row.apart)
 	elseif only == "Traffic" then -- one button beside every tunnel
 		local list, foot = {}, layout.walk(plan, layout.Body.Player)
 		for i, lane in Lanes.find(plan, layout) do
@@ -178,6 +207,19 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 		return list
 	end
 	return {}
+end
+
+-- Doorways with a beam in them. Low ones are for jumping, the others blink.
+export type Beam = { link: number, low: boolean, x: number, z: number, along: string, width: number, phase: number }
+function Gadgets.beams(plan: any, seed: number, share: number): { Beam }
+	local random, list = Random.new(seed + 733), {}
+	for i, link in plan.links do
+		if link.a ~= 1 and link.b ~= 1 and link.kind ~= "Open" then -- the way out of the first room is free
+			table.insert(list, { link = i, low = random:NextInteger(0, 1) == 1, x = link.x, z = link.z, along = link.along, width = link.width, phase = random:NextNumber(0, 8) })
+		end
+	end
+	random:Shuffle(list)
+	return table.move(list, 1, math.ceil(#list * share), 1, {})
 end
 
 -- Rooms that lose their gravity in this round. Never the one in front of the capsule, and not the same ones twice in a row.

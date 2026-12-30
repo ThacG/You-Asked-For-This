@@ -332,7 +332,7 @@ function ContractService.Load(newSheet: any)
 		CurseService.Load(map, sheet.monster, Random.new(sheet.seed + 77))
 		TrickService.Load(map, sheet.spec.target, bird :: Model, sheet.seed, sheet.depth)
 		ShiftService.Load(map, sheet.seed)
-		PlaceService.Load(map, sheet.spec.location, sheet.seed)
+		PlaceService.Load(map, sheet.spec.location, sheet.seed, RunConfig.depth(sheet.depth).reward)
 		GiantService.Load(map, sheet)
 		map.folder:SetAttribute("Echoes", has("Echoes"))
 	else

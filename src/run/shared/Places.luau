@@ -15,6 +15,27 @@ Places.List = {
 	Station = { only = "Weightless", first = 12, warn = 3, lasts = 15, every = 24, share = 0.34, pull = 40, drag = 0.45 }, -- rooms lose their gravity
 	Forest = { only = "Fires", least = 8, lasts = 20, rest = 18, wide = 14 }, -- campfires to light. Nothing that hunts comes closer than wide
 	City = { only = "Traffic", least = 6, first = 14, every = 8, warn = 2.4, quick = 1.1, rest = 12, speed = 80, hurts = 35, stun = 4, near = 45, loud = 60 }, -- cars, and a button for a taxi
+	-- The sea comes in: everybody wades, a board makes you quick, and it leaves something behind. deep: studs. gifts: things in the sand.
+	Beach = { only = "Tide", least = 8, first = 24, warn = 4, rise = 3, lasts = 12, every = 46, deep = 2.4, wade = 0.6, ride = 1.7, drag = 0.55, gifts = 2 },
+	-- Beams in doorways. Low ones to jump over, tall ones that blink. reach: how close to a beam counts. off: how long a fuse box helps.
+	Museum = { only = "Lasers", count = 6, apart = 44, share = 0.6, low = 1.7, blink = 3.2, on = 1.7, reach = 0.7, hurts = 8, loud = 130, again = 4, off = 16, rest = 34 },
+	-- Get in, and it fires you over the walls to another one. high: the top of the way. squash: whoever stands this close to where you land is stunned.
+	Circus = { only = "Cannons", least = 6, apart = 40, fuse = 1.2, flight = 2.3, high = 40, rest = 9, squash = 7, stun = 5, loud = 70 },
+	-- Throws what you hold to the capsule doors. It lands loudly.
+	Castle = { only = "Catapults", least = 6, flight = 2.8, high = 46, rest = 3, loud = 60, near = 9, far = 15, wide = 9 },
 } :: { [string]: Place }
+
+-- How high the sea stands, 0 to 1. since: seconds after it began to rise.
+function Places.tide(row: Place, since: number): number
+	local up, down = since / row.rise, (row.rise * 2 + row.lasts - since) / row.rise
+	local share = math.clamp(math.min(up, down), 0, 1)
+	return share * share * (3 - 2 * share)
+end
+
+-- For how many seconds a tall beam has been on. 0 while it is off. time: the server's clock, which every client knows.
+function Places.beam(row: Place, time: number, phase: number): number
+	local into = (time + phase) % row.blink
+	return if into < row.on then math.max(into, 0.001) else 0
+end
 
 return Places

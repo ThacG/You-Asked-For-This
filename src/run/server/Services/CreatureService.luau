@@ -509,7 +509,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") then
+		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") then
 			local x, z = toMap(root.Position)
 			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
 			local lookX, lookZ, seen = -look.X, look.Z, looks[player]

@@ -23,7 +23,7 @@ return function(Maze: any, Gadgets: any, Places: any, Contract: any, RunText: an
 	for kind, row in Furniture.List do
 		check(`{kind} breaks like itself`, Smash.Class[kind] == row.class)
 	end
-	for _, id in { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City" } do
+	for _, id in { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City", "Beach", "Museum", "Circus", "Castle" } do
 		local maze, row = Maze.of(id), Places.List[id]
 		local fewest, most, near = math.huge, 0, math.huge
 		for seed = 1, 25 do
@@ -41,7 +41,7 @@ return function(Maze: any, Gadgets: any, Places: any, Contract: any, RunText: an
 				if one.pair then
 					local other = list[one.pair]
 					local far = math.sqrt((one.x - other.x) ^ 2 + (one.z - other.z) ^ 2)
-					check(`{id} pairs`, other.pair == i and one.pair ~= i)
+					check(`{id} pairs`, (other.pair == i or row.only == "Cannons") and one.pair ~= i)
 					near = math.min(near, far)
 				end
 			end
@@ -54,8 +54,19 @@ return function(Maze: any, Gadgets: any, Places: any, Contract: any, RunText: an
 				for i in plan.shifts do
 					check(`a lever on both sides of gate`, levers[i] == 2)
 				end
-			elseif row.only == "Hides" or row.only == "Fires" or row.only == "Traffic" then
+			elseif row.only == "Hides" or row.only == "Fires" or row.only == "Traffic" or row.only == "Tide" or row.only == "Cannons" or row.only == "Catapults" then
 				check(`{#list} of {row.least} in {id}`, #list >= row.least)
+			elseif row.only == "Lasers" then
+				check(`{#list} of {row.count} in {id}`, #list >= row.count - 1)
+				local beams, low = Gadgets.beams(plan, seed, row.share), 0
+				check("enough beams", #beams >= 12)
+				for i, beam in beams do
+					local link = plan.links[beam.link]
+					low += if beam.low then 1 else 0
+					check("the first room is free", link.a ~= 1 and link.b ~= 1)
+					check("same beams again", Gadgets.beams(plan, seed, row.share)[i].link == beam.link)
+				end
+				check("both kinds", low >= 3 and #beams - low >= 3)
 			elseif row.only == "Weightless" then
 				local before = {}
 				for round = 0, 1 do

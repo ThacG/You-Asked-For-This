@@ -27,6 +27,10 @@ Fit.Rows = {
 		Station = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		City = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Forest = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } }, -- a roof of leaves
+		Beach = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		Museum = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		Circus = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		Castle = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 	},
 	Monsters = {
 		Dinosaur = { high = 12, wide = 6, least = 0.6, needs = "Ground", power = 2 },

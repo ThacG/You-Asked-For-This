@@ -144,7 +144,7 @@ local SUITES: { [string]: () -> string } = {
 	end,
 }
 
-local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City" }
+local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City", "Beach", "Museum", "Circus", "Castle" }
 for _, id in PLACES do
 	SUITES[`maze-{string.lower(id)}`] = function()
 		return load("tests/maze.luau")(load(maze).of(id), 40, load(`{RUN}/Furniture.luau`).List)

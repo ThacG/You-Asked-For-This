@@ -46,6 +46,11 @@ local function apply(player: Player, mine: Legs)
 		if (player:GetAttribute("SlowUntil") or 0) > workspace:GetServerTimeNow() then
 			speed *= Kinds.Slow
 		end
+		if player:GetAttribute("Surf") then -- the board does the work
+			speed = math.max(speed, RunConfig.Speed.Walk * player:GetAttribute("Surf"))
+		elseif player:GetAttribute("Wade") then
+			speed *= player:GetAttribute("Wade")
+		end
 		if player:GetAttribute("Frozen") then
 			speed = 0
 		end

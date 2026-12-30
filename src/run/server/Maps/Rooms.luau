@@ -125,6 +125,8 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	local function place(at: Vector3): CFrame
 		return threshold * CFrame.new(-at.X, at.Y, at.Z)
 	end
+	folder:SetAttribute("FloorY", place(Vector3.new(0, -0.1, 0)).Y) -- for whatever clients put on the ground
+	folder:SetAttribute("Middle", place(Vector3.new(0, 0, Maze.Half)))
 	local function group(name: string): Folder
 		local item = Instance.new("Folder")
 		item.Name, item.Parent = name, folder
@@ -375,6 +377,8 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				size, model, y = Vector3.new(5, 8, 0.5), "SecretPainting", 4.6
 			elseif one.kind == "Taxi" then
 				size, model, y = Vector3.new(2.2, 3.5, 1), "CabButton", 4.2
+			elseif one.kind == "Fuse" then
+				size, model, y = Vector3.new(2.4, 3.4, 0.9), "FuseBox", 4.6
 			end
 			local ready = ShopDress.Has(model)
 			on = block(places[one.room], one.kind, size, Vector3.new(one.x, y, one.z) + out * size.Z / 2, if one.kind == "Painting" then TRIM else MINT, { Transparency = if ready then 1 else 0, CanCollide = false, CanQuery = false })

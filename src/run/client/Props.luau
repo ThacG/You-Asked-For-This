@@ -12,6 +12,7 @@ local Props = {}
 export type Piece = { part: BasePart, at: CFrame }
 export type Prop = { pieces: { Piece }, scale: number }
 
+local SETS = { "CreaturePieces", "BeachPieces", "MuseumPieces", "CastlePieces" } -- where loose models may be
 local folder: Folder?
 local function home(): Folder
 	local art = folder or Instance.new("Folder")
@@ -33,8 +34,14 @@ end
 -- One of the loose models, or a ball that stands in for it.
 function Props.make(name: string, scale: number, color: Color3): Prop
 	local pieces: { Piece } = {}
-	local folder = ReplicatedStorage:FindFirstChild("CreaturePieces")
-	for _, ready in if folder then folder:GetChildren() else {} do
+	local all: { Instance } = {}
+	for _, set in SETS do
+		local folder = ReplicatedStorage:FindFirstChild(set)
+		if folder then
+			table.move(folder:GetChildren(), 1, #folder:GetChildren(), #all + 1, all)
+		end
+	end
+	for _, ready in all do
 		if ready.Name == name then
 			local part = ready:Clone() :: BasePart
 			part.Size *= scale
@@ -84,7 +91,7 @@ function Props.burst(at: Vector3, color: Color3, count: number, wide: number)
 end
 
 -- Painted flames, a loop of 16 frames. The part they rise from may be as wide as a shelf.
-function Props.flames(from: BasePart, size: number, rate: number, lasts: NumberRange?): ParticleEmitter
+function Props.flames(from: BasePart | Attachment, size: number, rate: number, lasts: NumberRange?): ParticleEmitter
 	local item = Instance.new("ParticleEmitter")
 	item.Texture, item.Rate, item.EmissionDirection = "rbxasset://textures/doubleg_run/FxFlame.png", rate, Enum.NormalId.Top
 	item.FlipbookLayout, item.FlipbookMode, item.FlipbookFramerate, item.FlipbookStartRandom = Enum.ParticleFlipbookLayout.Grid4x4, Enum.ParticleFlipbookMode.Loop, NumberRange.new(13, 17), true

@@ -9,6 +9,7 @@ local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
 local Lanes = require(script.Parent.Parent.Backrooms.Lanes)
+local PlaceActs = require(script.Parent.Parent.PlaceActs)
 local Places = require(ReplicatedStorage.Run.Places)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local SmashService = require(script.Parent.SmashService)
@@ -22,7 +23,7 @@ PlaceService.Hit = nil :: ((Player, number, string, Vector3?) -> boolean)? -- se
 type Spot = { part: BasePart, at: Gadgets.Gadget, stand: CFrame, name: string, prompt: ProximityPrompt?, readyAt: number }
 type Car = { lane: number, back: boolean, starts: number, nose: number, by: Player?, hit: { [any]: boolean }, crushed: number }
 type Job = {
-	row: Places.Place, map: any, seed: number, spots: { Spot }, now: number, opened: number?, nextAt: number, round: number, on: any?,
+	row: Places.Place, reward: number, map: any, seed: number, spots: { Spot }, now: number, opened: number?, nextAt: number, round: number, on: any?,
 	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, lanes: { Lanes.Lane }, cars: { Car }, random: Random,
 }
 type Act = { load: ((Job) -> ())?, step: ((Job, number) -> ())?, use: ((Job, number, Player) -> ())?, unload: ((Job) -> ())?, action: string?, hold: number? }
@@ -518,6 +519,15 @@ acts.Offers = {
 
 -- -----------------------------------------------------------------------------------------------------------------
 
+for only, act in PlaceActs({
+	toMap = toMap, everybody = everybody, rest = rest,
+	hit = function(player: Player, hurts: number, why: string): boolean
+		return PlaceService.Hit ~= nil and PlaceService.Hit(player, hurts, why, nil)
+	end,
+}) do
+	acts[only] = act
+end
+
 function PlaceService.Unload()
 	local now = job
 	job = nil
@@ -529,15 +539,15 @@ function PlaceService.Unload()
 	end
 end
 
--- After SmashService and CreatureService. id: a row in Places.
-function PlaceService.Load(map: any, id: string, seed: number)
+-- After SmashService and CreatureService. id: a row in Places. reward: what loot is worth at this depth.
+function PlaceService.Load(map: any, id: string, seed: number, reward: number)
 	PlaceService.Unload()
 	local row = Places.List[id]
 	local act = row and acts[row.only]
 	if not act then
 		return
 	end
-	local new: Job = { row = row, map = map, seed = seed, spots = {}, now = 0, nextAt = 0, round = -1, hidden = {}, gates = {}, rings = {}, fires = {}, lanes = {}, cars = {}, random = Random.new(seed + 57) }
+	local new: Job = { row = row, reward = reward, map = map, seed = seed, spots = {}, now = 0, nextAt = 0, round = -1, hidden = {}, gates = {}, rings = {}, fires = {}, lanes = {}, cars = {}, random = Random.new(seed + 57) }
 	for i, one in map.gadgets or {} do
 		local spot: Spot = { part = one.part, at = one.at, stand = one.stand, name = one.name, readyAt = 0 }
 		if act.use then
@@ -551,7 +561,7 @@ function PlaceService.Load(map: any, id: string, seed: number)
 			prompt.Triggered:Connect(function(player)
 				local now = job
 				local mine = now and now.hidden[player]
-				if player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") then
+				if player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") or player:GetAttribute("Flight") then
 					return -- no hands free
 				end
 				if now == new and new.opened and (mine or (new.now >= spot.readyAt and Body.near(player, one.part.Position, 12))) then

@@ -56,12 +56,38 @@ Furniture.List = {
 	ParkBench = row(7, 2.4, 3.6, "Firm", "Wood", "D09A60"), TrashCans = row(5, 2.8, 4, "Light", "Metal", "A9B1B8"), TrafficCone = row(1.8, 1.8, 2.7, "Light", "Paper", "F5772A"), PhoneBooth = row(4, 4, 8.9, "Tall", "Glass", "E03A30"),
 	StreetTree = row(3.6, 3.6, 9, "Tall", "Wood", "35884D"), CafeTable = row(4.4, 6, 5, "Light", "Wood", "17A398"), RoadBarrier = row(7.6, 2.4, 4.7, "Light", "Wood", "E03A30"), Dumpster = row(8, 4.2, 5, "Firm", "Metal", "14663D"),
 	FounderStatue = row(7, 7, 14, "Fixed", "Metal", "CF7A4A"), Scaffold = row(10.4, 4, 9.2, "Tall", "Wood", "FFC933"),
+	-- Beach
+	SurfRack = row(10, 3, 8, "Fixed", "Wood", "D09A60"), LifeguardTower = row(8, 8, 11.5, "Fixed", "Wood", "E03A30"), PalmTree = row(4, 4, 13, "Fixed", "Wood", "A66B3D"), BeachRock = row(7, 6, 5, "Fixed", "Metal", "8B93A3"),
+	DeckChair = row(4, 6, 3.6, "Light", "Cloth", "2F7FF2"), Parasol = row(5, 5, 8.2, "Tall", "Cloth", "E03A30"), SandCastle = row(6, 6, 4.8, "Light", "Paper", "E2C184"), BeachHut = row(10, 6, 9.5, "Tall", "Wood", "17A398"),
+	IceCreamCart = row(6, 4, 7, "Firm", "Metal", "FF8FB8"), RowBoat = row(14, 5, 4, "Firm", "Wood", "2F7FF2"), TikiBar = row(14, 5, 9, "Tall", "Wood", "D09A60"), BarStool = row(2.6, 2.6, 3, "Light", "Wood", "A66B3D"),
+	BeachBall = row(3, 3, 3, "Light", "Cloth", "FFC933"), VolleyNet = row(14, 1.6, 7.5, "Tall", "Cloth", "F4EFE2"), CrabPots = row(5, 4, 4.4, "Light", "Wood", "A66B3D"), TikiTorch = row(2.2, 2.2, 7, "Light", "Wood", "6E442A"),
+	RumBarrels = row(6, 4, 5.4, "Light", "Wood", "8A5C42"), BeachShower = row(3.4, 3.4, 9, "Tall", "Metal", "17A398"), ShellPile = row(4, 4, 2.6, "Light", "Glass", "FFD9C7"),
+	-- Museum
+	GlassCase = row(5, 5, 6.8, "Tall", "Glass", "BFE3EE"), LongCase = row(10, 4, 5, "Firm", "Glass", "BFE3EE"), DinoBones = row(14, 7, 10.5, "Tall", "Wood", "EADFC4"), BustPlinth = row(3.2, 3.2, 7, "Light", "Metal", "DDD6C8"),
+	VelvetRope = row(8, 1.6, 3.4, "Light", "Metal", "C99B3A"), MuseumBench = row(8, 3, 2.6, "Firm", "Cloth", "7A2436"), Sarcophagus = row(5, 9, 4.6, "Firm", "Wood", "E0A63A"), TotemPole = row(4, 4, 11.5, "Tall", "Wood", "E03A30"),
+	VaseStand = row(3, 3, 6, "Light", "Glass", "2F6FE0"), PictureWall = row(14, 3, 8.8, "Tall", "Cloth", "7A2436"), MammothModel = row(12, 7, 9, "Firm", "Cloth", "8A5A3A"), MeteorStand = row(5, 5, 5.6, "Firm", "Metal", "59606E"),
+	TicketDesk = row(9, 5, 4.8, "Firm", "Wood", "5A3420"), GiftShelf = row(14, 4, 7.9, "Tall", "Paper", "17A398"), GreatGlobe = row(6, 6, 8, "Tall", "Wood", "3C7FC0"), InfoStand = row(3, 3, 5, "Light", "Metal", "2F3A4F"),
+	ArtCrates = row(6, 5, 6, "Light", "Wood", "B98A55"), RocketModel = row(5, 5, 11, "Tall", "Metal", "E8EEF0"), StoneIdol = row(6, 6, 9.5, "Fixed", "Metal", "8B93A3"),
+	-- Circus
+	CircusCannon = row(6, 9, 6.4, "Fixed", "Metal", "E03A30"), TightropePole = row(4, 4, 14, "Fixed", "Wood", "E03A30"), RingBlock = row(8, 2.6, 2.4, "Firm", "Wood", "E03A30"), HighStriker = row(4, 4, 12.5, "Tall", "Wood", "FFC933"),
+	PopcornCart = row(6, 4, 7.4, "Firm", "Glass", "E03A30"), BalloonStand = row(4, 4, 9.5, "Light", "Cloth", "2F7FF2"), LionCage = row(9, 6, 8, "Tall", "Metal", "FFC933"), ElephantStool = row(4, 4, 3, "Light", "Wood", "2F7FF2"),
+	FireHoop = row(7, 2.4, 8, "Tall", "Metal", "FFC933"), TicketBooth = row(6, 5, 9.5, "Tall", "Wood", "E03A30"), Bleachers = row(14, 6, 7.2, "Firm", "Wood", "D09A60"), CarouselHorse = row(3.4, 6, 7, "Light", "Wood", "FF8FB8"),
+	PropTrunk = row(5, 4, 4.4, "Light", "Wood", "7A4BC0"), ClownCar = row(6, 9, 5.6, "Firm", "Metal", "17A398"), BallPyramid = row(5, 5, 4.4, "Light", "Cloth", "E03A30"), CandyCart = row(6, 4, 6.8, "Firm", "Cloth", "FF8FB8"),
+	RingLight = row(4, 4, 7.6, "Tall", "Metal", "55616F"), FunMirror = row(5, 2.2, 8.2, "Tall", "Glass", "C9B8FF"), GameStall = row(12, 5, 9.4, "Tall", "Cloth", "E03A30"),
+	-- Castle
+	Catapult = row(7, 10, 8, "Fixed", "Wood", "A66B3D"), StoneWell = row(6, 6, 8.6, "Fixed", "Metal", "8B93A3"), KingStatue = row(6, 6, 12.5, "Fixed", "Metal", "8B93A3"), HayCart = row(9, 6, 7.6, "Firm", "Wood", "E2C184"),
+	TrainingDummy = row(3.4, 3, 6.6, "Light", "Cloth", "D09A60"), WeaponRack = row(9, 3, 7, "Tall", "Wood", "6E442A"), ArcheryTarget = row(5, 3.4, 6.2, "Light", "Wood", "E03A30"), BarrelStack = row(6, 4, 5.4, "Light", "Wood", "8A5C42"),
+	MarketStall = row(10, 5, 9, "Tall", "Cloth", "7A4BC0"), SmithForge = row(9, 5, 8.4, "Tall", "Metal", "59606E"), FeastTable = row(14, 6, 5, "Firm", "Wood", "8A5C42"), ThroneSeat = row(5, 5, 9.6, "Tall", "Wood", "FFC933"),
+	BannerStand = row(3, 3, 9.6, "Light", "Cloth", "E03A30"), IronBrazier = row(3, 3, 5.6, "Light", "Metal", "2A313B"), Mantlet = row(8, 3, 6.8, "Tall", "Wood", "A66B3D"), HayBale = row(5, 4, 3.8, "Light", "Paper", "E2C184"),
+	Stocks = row(7, 3, 6, "Firm", "Wood", "8A5C42"), SupplySacks = row(6, 4, 4, "Light", "Cloth", "D9B98A"), CannonBalls = row(4, 4, 3.2, "Light", "Metal", "2A313B"),
 } :: { [string]: Row }
 
 -- Pieces that give light: colour, how far, how bright. It goes out when they break.
 Furniture.Glows = {
 	Fireplace = { "FF9A4A", 30, 1.6 }, CandleStand = { "FFC26B", 18, 1 }, LongTable = { "FFC26B", 16, 0.8 }, SearchLight = { "FFF0C8", 22, 1.2 }, SurgeryLamp = { "E8FFF8", 20, 1.2 },
 	StreetLamp = { "FFD08A", 30, 1.3 }, PhoneBooth = { "FFE7C2", 14, 0.7 }, NewsStand = { "FFD58A", 14, 0.6 }, BusStop = { "FFF0D0", 18, 0.8 },
+	TikiTorch = { "FFA85C", 22, 1.2 }, TikiBar = { "FFC56B", 16, 0.7 }, LongCase = { "DDF4FF", 14, 0.8 }, GlassCase = { "DDF4FF", 12, 0.8 }, RingLight = { "FFF0C8", 26, 1.4 }, PopcornCart = { "FFD58A", 14, 0.8 }, TicketBooth = { "FFD58A", 14, 0.7 },
+	GameStall = { "FFE0A0", 16, 0.8 }, IronBrazier = { "FF9A4A", 24, 1.3 }, SmithForge = { "FF7A3A", 20, 1.2 },
 	LanternPost = { "FFC56B", 22, 1.2 }, MushroomRing = { "7CF5C4", 10, 0.6 },
 	StationConsole = { "5FD0FF", 14, 0.8 }, HoloTable = { "5FD0FF", 18, 1 }, Reactor = { "6FFFC8", 28, 1.6 }, PlantRack = { "B07CFF", 18, 1 }, CryoPod = { "A8ECFF", 12, 0.7 },
 } :: { [string]: { any } }

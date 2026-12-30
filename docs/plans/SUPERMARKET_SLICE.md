@@ -9,9 +9,9 @@ Thac wants whatever people are most likely to type to exist, and nothing may fee
 | Blank | Known |
 | --- | --- |
 | Something to catch, 26 | Chicken, cat, 8 more animals, 8 kinds of food and 8 office things. Each has a trick, listed in Creatures/Tricks. |
-| Monster, 26 | Dinosaur, kaiju, zombies, ghost, statue, clown, spider, shark, robot, slime, and the eight below, dragon, bear, gorilla, snake, bees, wizard, devil, yeti |
+| Monster, 26 | Dinosaur, kaiju, zombies, ghost, statue, clown, spider, shark, robot, slime, and the sixteen below |
 | Problem, 19 | The first seven, and fog, flood, lava, meteors, tiny, speed, sleepy, backwards, wind, invisible, freeze and swap |
-| Place, 9 | Supermarket, back office, school, hospital, prison, mansion, space station, forest, city |
+| Place, 13 | Supermarket, back office, school, hospital, prison, mansion, space station, forest, city, beach, museum, circus, castle |
 
 A word nobody listed goes to Roblox's text AI, which picks the closest thing in the list. If it takes too long, the dice decides.
 
@@ -45,8 +45,14 @@ A word nobody listed goes to Roblox's text AI, which picks the closest thing in 
 | Station | Rooms without gravity that blink first |
 | City | Traffic. Cars honk, then race from tunnel to tunnel and hit players and monsters. A button calls a taxi. |
 | Forest | Campfires to light. Hunters stay out of the circle for 20 seconds, but what they throw still hits. |
+| Beach | A horn blows and the sea comes in. Everybody wades slowly, unless they take a surfboard. When the water goes, it leaves new loot behind. |
+| Museum | Laser beams in the doorways. Jump over the low ones, wait until the tall ones blink. Touching one rings the alarm, and every hunter hears it. A fuse box turns all of them off for 16 seconds. |
+| Circus | Cannons for people. You fly over the tents to the partner cannon and land on whatever stands there. |
+| Castle | Catapults that throw the loot in your hand back to the capsule |
 
-**Results.** All rule suites pass, among them a fair-fight check for every monster in the shop and in the narrow corridors. In Studio with one player: 25 checks on skeleton to ninja, 26 on dragon to yeti, 31 on storage, winning three times and going deeper. With two simulated players: cat and kaiju in the back office, and 15 checks on what the new places do. Not tested yet: dragon to yeti with two players, phones and controllers.
+![Beach, museum, circus and castle](../../assets/previews/Run_Places_Four.jpg)
+
+**Results.** All rule suites pass, among them a fair-fight check for every monster in the shop and in the narrow corridors. In Studio with one player: 25 checks on skeleton to ninja, 26 on dragon to yeti, 31 on storage, winning three times and going deeper. With two simulated players: cat and kaiju in the back office, and 15 checks on what the places up to the station do. Beach, museum, circus and castle: 24 checks with one player, 60 fps in the castle. Not tested yet: dragon to yeti and the four newest places with two players, phones and controllers.
 
 ## Sixth round, a second place, a kaiju, a cat and furniture that breaks
 

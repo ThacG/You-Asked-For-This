@@ -64,6 +64,30 @@ Styles.List = {
 		edge = "4B3040", trim = "2F3A4F", glow = "FFD58A", lamp = Vector3.new(1.1, 1.1, 1.1), exit = "CAR PARK", map = "YOU ARE LATE",
 		hang = { "FireEscape", "AirconBox", "SignOpen", "SignNoodle", "ShopAwning", "PosterWall" }, at = { FireEscape = 10.4, AirconBox = 9.6, SignOpen = 7.6, SignNoodle = 9.4, ShopAwning = 7.6, PosterWall = 4 },
 	},
+	Beach = {
+		mood = "Beach", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.3, tops = { "PalmTop", "PalmTop", "DuneTop" },
+		wall = { art = "PlaceSurfaceBeachWall", wide = 15, color = "D9A066" }, floor = { art = "PlaceSurfaceBeachFloor", wide = 28, high = 28, color = "E2C184" }, ceiling = { art = "", wide = 16, color = "1B2440" },
+		edge = "8A5C42", trim = "17A398", glow = "FFD08A", lamp = Vector3.new(1.1, 1.1, 1.1), exit = "BOARDWALK", map = "WISH YOU WERE HERE",
+		hang = { "LifeRing", "FishNet", "Snorkels", "WoodenFish", "AnchorSign", "StringLights" }, at = { LifeRing = 6, FishNet = 8, Snorkels = 5.4, WoodenFish = 7, AnchorSign = 6.4, StringLights = 9.6 },
+	},
+	Museum = {
+		mood = "Museum", high = 17, open = { Wide = 13, Door = 9 }, names = true,
+		wall = { art = "PlaceSurfaceMuseumWall", wide = 17, color = "3E5F5A" }, floor = { art = "PlaceSurfaceMuseumFloor", wide = 16, high = 16, color = "C9BFAE" }, ceiling = { art = "PlaceSurfaceMansionCeiling", wide = 20, high = 20, color = "8C8474" },
+		edge = "C8BCA4", trim = "B08D45", glow = "FFF0D2", lamp = Vector3.new(6, 0.4, 6), exit = "GIFT SHOP", map = "PLEASE DO NOT TOUCH",
+		hang = { "GoldFrameA", "GoldFrameB", "GoldFrameA", "TribalMask", "MuseumBanner", "FossilSlab", "AlarmHorn" }, at = { GoldFrameA = 7, GoldFrameB = 7, TribalMask = 7.6, MuseumBanner = 9, FossilSlab = 6.4, AlarmHorn = 11 },
+	},
+	Circus = {
+		mood = "Circus", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.2, tops = { "BigTop", "FlagTop", "WheelTop" },
+		wall = { art = "PlaceSurfaceCircusWall", wide = 15, color = "B8403A" }, floor = { art = "PlaceSurfaceCircusFloor", wide = 24, high = 24, color = "B08A5C" }, ceiling = { art = "", wide = 16, color = "1A1430" },
+		edge = "F2E2C0", trim = "FFC933", glow = "FFDE9A", lamp = Vector3.new(1.1, 1.1, 1.1), exit = "THE END", map = "NO REFUNDS",
+		hang = { "ShowPoster", "ShowPosterB", "BulbStar", "BulbArrow", "MaskPair", "Pennants" }, at = { ShowPoster = 5.6, ShowPosterB = 5.6, BulbStar = 9, BulbArrow = 8.4, MaskPair = 7, Pennants = 11 },
+	},
+	Castle = {
+		mood = "Castle", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.5, tops = { "Battlement", "Battlement", "TurretTop" },
+		wall = { art = "PlaceSurfaceCastleWall", wide = 15, color = "7D8494" }, floor = { art = "PlaceSurfaceCastleFloor", wide = 20, high = 20, color = "787566" }, ceiling = { art = "", wide = 16, color = "141A2C" },
+		edge = "5E6574", trim = "6E442A", glow = "FFB765", lamp = Vector3.new(1.1, 1.1, 1.1), exit = "DRAWBRIDGE", map = "HERE BE HEAD OFFICE",
+		hang = { "WallTorch", "WallTorch", "KnightShield", "RoyalBanner", "ArrowSlit", "ChainHook" }, at = { WallTorch = 7, KnightShield = 7.4, RoyalBanner = 8, ArrowSlit = 8.4, ChainHook = 6 },
+	},
 } :: { [string]: Style }
 
 return Styles

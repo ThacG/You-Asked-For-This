@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-30 | Museum beams are jumped over or waited out, never crawled under | Characters in this game cannot crouch |
 | 2026-12-30 | How strong a monster is decides what it breaks: small ones break glass and boxes, big ones walls and roofs. See power in Fit.luau. | Thac wants destruction that fits the monster |
 | 2026-12-30 | Content is added in the order people are most likely to type it, from public word lists of similar games. Brand names are only understood, never printed. | Direction from Thac: enough combinations before a prototype is released |
 | 2026-12-30 | Every target, monster, problem and place has something that no other one has. Tests refuse a copy. See [adding content](../ADDING_CONTENT.md). | Direction from Thac: it must not get boring |

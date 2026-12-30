@@ -239,6 +239,19 @@ function StorageService.Lose(userId: number, at: CFrame, slot: number?): boolean
 	return any
 end
 
+-- What they hold right now goes somewhere else. Nobody hears it from here. Returns its number.
+function StorageService.Fling(player: Player, at: CFrame): number?
+	local item = Ledger.drop(ledger, player.UserId, slotOf(player))
+	if not item then
+		return nil
+	end
+	floor[item.id] = CFrame.new(at.X, at.Y + LootArt.height(item.kind) / 2 - 2.9, at.Z) * at.Rotation
+	dropped[item.id] = true
+	show(item)
+	publish()
+	return item.id
+end
+
 -- Food that players put down. Creatures only trust food that was not on the shelf a minute ago.
 -- all: for whoever eats briefcases, too.
 function StorageService.Lures(all: boolean?): { { id: number, meat: boolean, position: Vector3 } }
