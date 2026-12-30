@@ -54,3 +54,45 @@ Picked on 31 December from the word lists of Survive Your Ideas (about 540 words
 ## Later
 
 Candyland, volcano, airport, zoo, aquarium, stadium, western town, underwater and the moon as places. Gingerbread man, gnome, toilet monster and tornado as monsters. Piano, pumpkin, umbrella, lucky block, train and toy as objectives. Confetti, birthday and bubbles as problems.
+
+## Farm in detail
+
+**The feeling:** a warm evening on a farm where something walks through the corn next to you, and you can hear it as badly as it can see you.
+
+**The ground.** Open land of 8 by 8 squares, soft hills, muddy tracks between the zones. The barn with the silo stands on the highest hill and is the landmark. The other zones: farmhouse, orchard, pig pen, chicken yard, pumpkin patch, wind pump and water tank, hay field, branch office among the bales. Half of the land is corn.
+
+**The corn** is what the place is about. It stands in blocks of 10 by 10 studs, 9 high, with lanes in between, and forms two or three mazes of 2 by 2 squares. People and hunters can walk through the blocks. Whoever stands inside one cannot be seen from more than 12 studs away, whether person or monster. The tops of the blocks shake where something moves, so both sides can guess. Running shakes them twice as far as walking.
+
+**The tractor** seats the whole crew: one drives, three stand on the trailer. It mows down every block of corn it touches, throws hunters aside like a car does, and is so loud that everything on the map hears it. It breaks fences and bales, and stops at trees, houses and the barn. It has fuel for 40 seconds, and cans of fuel lie around the farm (three per contract). Somebody who leaves the driver's seat stops it. The server moves it, the driver only steers.
+
+**Safe houses:** the farmhouse and the feed store, both of one square with one narrow door.
+
+**The edge** is low hills with fences, corn and apple trees on them.
+
+**Finds:** a golden egg in one of the coops (15%), a crop circle in the corn that hums and lifts people a little (8%).
+
+### Models
+
+From the [sheet](../../assets/previews/Concept_Farm_Models1.png), rated 9.2. Width, depth and height in studs.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| RedBarn | 58 x 44 x 46 | 20,000 | The landmark. Hollow, gate 14 x 14 in front, a second one of 9 behind. Monsters fit through |
+| GrainSilo | 18 x 18 x 48 | 8,000 | |
+| FarmHouse | 44 x 42 x 30 | 8,000 | Safe house, inside like the other open houses: 36 square, 17 high, door of 6 x 8.5 |
+| FeedStore | 42 x 41 x 26 | 8,000 | Safe house, in the style of the coop and the barn |
+| ChickenCoop | 11 x 9 x 9 | 3,000 | |
+| FarmTractor | 9 x 15 x 11 | 8,000 | The wheels are parts of their own named WheelFront and WheelBack, front is -Y |
+| FarmTrailer | 9 x 14 x 6 | 3,000 | The bed 3.2 above the ground |
+| WindMill | 13 x 13 x 36 | 8,000 | The fan wheel is a part of its own named Fan |
+| WaterTank | 12 x 12 x 24 | 3,000 | |
+| CornBlock | 10 x 10 x 9 | 1,500 | Real leaves in clumps. Up to 200 of them stand in the farm, so every triangle counts |
+| CornStubble | 10 x 10 x 1 | 400 | What is left after the tractor |
+| BigHayBale | 9 x 8 x 8.5 | 1,500 | Rolls when it is knocked |
+| StoneWell | 9 x 9 x 11 | 3,000 | |
+| AppleTree | 16 x 16 x 19 | 3,000 | |
+| StrawScarecrow | 8 x 3 x 11 | 3,000 | Only decoration. The monster of that name gets its own model |
+| PumpkinPatch | 7 x 6 x 3.4 | 1,500 | |
+| RailFence, RailFenceLantern | 13.8 x 1.6 x 5 | 800 | They fit together end to end |
+| PigTrough | 11 x 7 x 4 | 3,000 | Two friendly pigs |
+| FarmHillA, FarmHillB | 44 x 20 x 18 | 3,000 | For the edge |

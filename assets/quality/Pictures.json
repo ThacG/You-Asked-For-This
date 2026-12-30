@@ -1332,5 +1332,22 @@
    "clean": 9.0
   },
   "stamp": "fff9f0860518"
+ },
+ "Concept_Farm_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The silo is cut close to the top edge"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "8e4621728cb5"
  }
 }

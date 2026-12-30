@@ -120,3 +120,32 @@ From the [sheet](../../assets/previews/Concept_Circus_Models1.png), rated 9.1.
 | CircusRing, StandSection, TrapezeTower | 34 x 34 x 3, 18 x 14 x 12, 14 x 8 x 26 | 3,000 | For the inside of the big top |
 | PopcornWagon, CandyFlossCart, SpottedCar, StarCannon | 6 to 13 long | 3,000 | The car has a plain friendly smile |
 | BalloonCrate, LightPost, StripedFence, StrengthTower, CircusLantern, JugglingPile, StarDrum | 3 to 12 | 1,500 | |
+
+## Museum in detail
+
+**The feeling:** you are alone with a whale, a dinosaur and a very expensive silence.
+
+**The rooms.** The museum stays a building made by the maze, since that is what a museum is. What changes is the hall of 80 by 80 studs, which exists in every museum: it becomes the great hall, 44 high, with the glass roof over it. The dinosaur stands in the middle, the whale hangs above it, and the double stairs at the far wall lead to a gallery 12 up that runs along three sides. From the gallery people look down on hunters, and a second small staircase leads down again, so nobody is trapped up there. Hunters use both stairs. The ordinary rooms are 17 high as before and keep their themes: Egypt, knights, space, paintings, gems, the vault.
+
+**The lasers** keep their rules. The frame of the laser gate shows where the beams will be before they are on.
+
+**Breaking:** the whale falls when its ropes are cut by something big, and whatever stands under it is out of business for a while.
+
+### Models
+
+From the [sheet](../../assets/previews/Concept_Museum_Models1.png), rated 9.1. Width, depth and height in studs.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| RexSkeleton | 34 x 14 x 26 | 20,000 | The landmark, with the rock and the base |
+| HangingWhale | 22 x 38 x 13 | 8,000 | Its ropes are 8 long and a part of their own named Ropes |
+| GrandStairs | 44 x 26 x 12, rail 16 | 8,000 | Two flights with real steps for walking, a way through of 9 x 10 under it |
+| HallRoof | 80 x 20 x 16 | 8,000 | One bay, four of them cover the hall. Glass as its own surface, moon and stars behind it |
+| MarbleColumn | 5 x 5 x 17 and 44 | 1,500 | Two heights, PillarTall for the hall |
+| GalleryRail | 10 x 1 x 4 | 500 | Not on the sheet, made like the rail of the stairs |
+| ReceptionDesk | 16 x 9 x 6 | 3,000 | |
+| GoldCoffin, JackalStatue, PlateKnight, RocketExhibit, GemCluster, RingedGlobe, GiantAmmonite, TuskStand | 4 to 7 wide, 6 to 13 high | 3,000 | The knight holds a blunt sword, point down |
+| GemCaseBlue, GemCaseRed | 5 x 4 x 7 | 1,500 | |
+| PaintingLarge, PaintingSmall | 9 x 0.8 x 7, 5 x 0.7 x 6 | 800 | Our own pictures, never a known painting |
+| LeatherBench, RopeBarrier, PalmPot, BrassWallLamp, CoatRack, PostcardRack, ToyShelf, MarbleBust | 3 to 9 | 1,500 | |
+| LaserFrame | 14 x 3 x 13 | 3,000 | The beams belong to the game, not to the model |
