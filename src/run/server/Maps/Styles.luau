@@ -11,6 +11,7 @@ export type Style = {
 	exit: string, names: boolean?, -- what the mint signs say. names: signs with the names of the rooms
 	map: string, -- over the floor plan opposite the capsule
 	puddles: number?, soft: boolean?, wobble: boolean?, -- soft: carpet. wobble: shift the pictures, so nobody sees the same stain in every room
+	tops: { string }?, -- outdoors: no ceiling, the lamps hang on wires, and these models stand on the walls
 	hang: { string }, at: { [string]: number }, -- what hangs on long walls, and how high
 }
 
@@ -50,6 +51,12 @@ Styles.List = {
 		wall = { art = "PlaceSurfaceStationWall", wide = 13, color = "BFC9D6" }, floor = { art = "PlaceSurfaceStationFloor", wide = 10, high = 10, color = "7F8DA0" }, ceiling = { art = "PlaceSurfaceStationFloor", wide = 10, high = 10, color = "59657A" },
 		edge = "8E9AAA", trim = "E08A34", glow = "D6ECFF", lamp = Vector3.new(10, 0.2, 1.4), exit = "AIRLOCK", map = "DECK PLAN",
 		hang = { "StationScreen", "StationVent", "StationSign", "StationPort", "StationPort", "StationKit" }, at = { StationScreen = 6.2, StationVent = 9.6, StationSign = 6, StationPort = 6.6, StationKit = 5 },
+	},
+	Forest = {
+		mood = "Forest", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.3, tops = { "TreeTop", "TreeTop", "PineTop" },
+		wall = { art = "PlaceSurfaceForestWall", wide = 15, color = "3E6B3B" }, floor = { art = "PlaceSurfaceForestFloor", wide = 32, high = 32, color = "5C8A41" }, ceiling = { art = "", wide = 16, color = "10202A" },
+		edge = "2B4A38", trim = "5A3F2C", glow = "FFD58A", lamp = Vector3.new(1.1, 1.1, 1.1), exit = "CAR PARK", map = "YOU ARE LOST",
+		hang = { "NestBox", "ShelfFungus", "TreeCarving", "TrailSign", "NightEyes", "NightEyes", "HangingVines" }, at = { NestBox = 7, ShelfFungus = 4.4, TreeCarving = 5.4, TrailSign = 5.6, NightEyes = 7.4, HangingVines = 9 },
 	},
 } :: { [string]: Style }
 

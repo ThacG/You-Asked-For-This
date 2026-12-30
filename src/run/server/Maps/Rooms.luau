@@ -158,8 +158,12 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		places[room.id] = home
 		ground(block(home, "Floor", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, -0.6, box.z), if style.soft then TRIM else FLOOR, { Material = if style.soft then Enum.Material.Fabric else Enum.Material.SmoothPlastic }))
 		local ceiling = block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, HIGH + 0.4, box.z), CEILING, { CastShadow = false })
-		cover(ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
-		table.insert(roofs, ceiling)
+		if style.tops then -- nobody sees it, but nobody jumps over the trees
+			ceiling.Transparency, ceiling.CanQuery = 1, false
+		else
+			cover(ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
+			table.insert(roofs, ceiling)
+		end
 		-- Every 40 studs have four lamps in the ceiling, and at most one of them still works. A chair always gets it.
 		for column = 0, room.w - 1 do
 			for row = 0, room.h - 1 do
@@ -178,7 +182,10 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				end
 				local lamp: Part
 				for i, spot in SPOTS do
-					local at = Vector3.new(left + spot[1], HIGH - 0.02 - style.lamp.Y / 2, top + spot[2])
+					local at = Vector3.new(left + spot[1], (if style.tops then HIGH - 1.8 else HIGH - 0.02) - style.lamp.Y / 2, top + spot[2])
+					if style.tops and i % 2 == 1 then
+						block(home, "Wire", Vector3.new(Maze.Cell, 0.12, 0.12), Vector3.new(left + Maze.Cell / 2, HIGH - 1.75, top + spot[2]), GONE, LOOSE)
+					end
 					local panel = block(home, if i == pick then "Lamp" else "DeadLamp", style.lamp, at, if i == pick then GLOW else GONE, { Material = if i == pick then Enum.Material.Neon else Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false })
 					if i == pick then
 						lamp = panel
@@ -203,6 +210,16 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	end
 	for _, rect in plan.walls do
 		wall(shell, rect, if rect.z < 0 then DOCK else HIGH)
+	end
+	for _, rect in if style.tops then plan.walls else {} do
+		local long, alongX = math.max(rect.w, rect.d), rect.w >= rect.d
+		local count = math.max(1, math.round(long / 14))
+		for i = 1, count do
+			local off = (i - 0.5) * long / count - long / 2
+			local at = Vector3.new(rect.x + (if alongX then off else 0), (if rect.z < 0 then DOCK else HIGH) - 1.4, rect.z + (if alongX then 0 else off))
+			local tops = style.tops :: { string }
+			ShopDress.Put(shell, tops[random:NextInteger(1, #tops)], place(at) * CFrame.Angles(0, (if alongX then 0 else math.pi / 2) + random:NextInteger(0, 1) * math.pi, 0), Vector3.new(long / count / 14, random:NextNumber(0.8, 1.15), 1), true)
+		end
 	end
 	local niche = Maze.Niche
 	ground(block(shell, "Floor", Vector3.new(niche.w, 1, niche.d), Vector3.new(0, -0.6, -niche.d / 2), if style.soft then TRIM else FLOOR, { Material = if style.soft then Enum.Material.Fabric else Enum.Material.SmoothPlastic }))

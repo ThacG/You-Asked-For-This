@@ -43,11 +43,19 @@ Furniture.List = {
 	PlantRack = row(14, 4, 7.5, "Tall", "Glass", "6FA860"), PipeBank = row(18, 4, 7.5, "Tall", "Metal", "8793A0"), LabTank = row(4, 4, 8, "Tall", "Glass", "6FC7B8"),
 	HoloTable = row(8, 8, 3.5, "Firm", "Glass", "3E5A8C"), Reactor = row(8, 8, 10, "Fixed", "Metal", "C8D2DC"), StationStool = row(2.5, 2.5, 2.6, "Light", "Metal", "C9D3DB"),
 	SuitLocker = row(5, 3, 7.5, "Tall", "Metal", "E6E9EC"), GalleyUnit = row(14, 4, 4, "Firm", "Metal", "C2CCD4"), SleepPod = row(5, 9, 6.5, "Tall", "Metal", "DDE3E8"),
+	-- Forest
+	CampFire = row(5, 5, 2, "Fixed", "Wood", "6A4732"), OldTree = row(5, 5, 12, "Fixed", "Wood", "6A4732"), BirchTree = row(3, 3, 12, "Fixed", "Wood", "E6E3DB"), MossBoulder = row(7, 6, 5, "Fixed", "Metal", "8B93A3"),
+	TreeStump = row(3.5, 3.5, 3, "Firm", "Wood", "8A5C42"), FallenLog = row(14, 4, 3.8, "Firm", "Wood", "6A4732"), CampTent = row(10, 8, 7, "Firm", "Cloth", "F5772A"), CampTentB = row(10, 8, 7, "Firm", "Cloth", "17A398"),
+	PicnicTable = row(9, 6, 3.6, "Firm", "Wood", "D09A60"), CampChair = row(3, 3, 3.6, "Light", "Cloth", "22A05A"), CoolBox = row(4, 3, 2.6, "Light", "Metal", "2F7FF2"), MushroomRing = row(4, 4, 3.2, "Light", "Paper", "E03A30"),
+	BerryBush = row(4, 4, 4, "Light", "Paper", "35884D"), WildHedge = row(9, 4, 5, "Firm", "Paper", "23714F"), LogPile = row(9, 4, 4, "Firm", "Wood", "6E442A"), WoodShed = row(14, 4, 7.5, "Tall", "Wood", "A66B3D"),
+	BeeHives = row(5, 4, 4, "Light", "Wood", "FFC933"), OutHouse = row(5, 5, 8.5, "Tall", "Wood", "A66B3D"), TrailCanoe = row(14, 4, 4, "Firm", "Wood", "E03A30"), TrailPost = row(3, 3, 7, "Light", "Wood", "D09A60"),
+	LanternPost = row(2.5, 2.5, 7, "Light", "Wood", "6E442A"),
 } :: { [string]: Row }
 
 -- Pieces that give light: colour, how far, how bright. It goes out when they break.
 Furniture.Glows = {
 	Fireplace = { "FF9A4A", 30, 1.6 }, CandleStand = { "FFC26B", 18, 1 }, LongTable = { "FFC26B", 16, 0.8 }, SearchLight = { "FFF0C8", 22, 1.2 }, SurgeryLamp = { "E8FFF8", 20, 1.2 },
+	LanternPost = { "FFC56B", 22, 1.2 }, MushroomRing = { "7CF5C4", 10, 0.6 },
 	StationConsole = { "5FD0FF", 14, 0.8 }, HoloTable = { "5FD0FF", 18, 1 }, Reactor = { "6FFFC8", 28, 1.6 }, PlantRack = { "B07CFF", 18, 1 }, CryoPod = { "A8ECFF", 12, 0.7 },
 } :: { [string]: { any } }
 

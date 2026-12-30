@@ -13,6 +13,7 @@ Places.List = {
 	Prison = { only = "Gates", rest = 3, loud = 55, reach = 9, stun = 8 }, -- levers drop cell doors, also onto monsters
 	Mansion = { only = "Passages", count = 8, apart = 34, rest = 6, warns = 48 }, -- paintings lead to other paintings
 	Station = { only = "Weightless", first = 12, warn = 3, lasts = 15, every = 24, share = 0.34, pull = 40, drag = 0.45 }, -- rooms lose their gravity
+	Forest = { only = "Fires", least = 8, lasts = 20, rest = 18, wide = 14 }, -- campfires to light. Nothing that hunts comes closer than wide
 } :: { [string]: Place }
 
 return Places

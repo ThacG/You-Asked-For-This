@@ -29,7 +29,7 @@ local RunConfig = {
 	ContractTime = 75,
 	MinTime = 0.8, -- all the time cuts together never leave less than this share
 	FairTime = 1.5, -- a contract needs at least this many times its measured solo time
-	SoloTime = { Supermarket = 15, Backrooms = 15, School = 15, Hospital = 15, Prison = 15, Mansion = 15, Station = 15 }, -- one player, objective only. Measured at 11 on foot, plus time to wait for threats.
+	SoloTime = { Supermarket = 15, Backrooms = 15, School = 15, Hospital = 15, Prison = 15, Mansion = 15, Station = 15, Forest = 15 }, -- one player, objective only. Measured at 11 on foot, plus time to wait for threats.
 
 	-- Moving. Sprinting is loud, walking is quiet and sneaking is silent.
 	Speed = { Walk = 16, Sprint = 21, Sneak = 8, Carry = 12 }, -- Carry: with both arms full, such as a teammate, the chicken or heavy loot

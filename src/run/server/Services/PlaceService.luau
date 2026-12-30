@@ -21,7 +21,7 @@ PlaceService.Hit = nil :: ((Player, number, string, Vector3?) -> boolean)? -- se
 type Spot = { part: BasePart, at: Gadgets.Gadget, stand: CFrame, name: string, prompt: ProximityPrompt?, readyAt: number }
 type Job = {
 	row: Places.Place, map: any, seed: number, spots: { Spot }, now: number, opened: number?, nextAt: number, round: number, on: any?,
-	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, random: Random,
+	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, random: Random,
 }
 type Act = { load: ((Job) -> ())?, step: ((Job, number) -> ())?, use: ((Job, number, Player) -> ())?, unload: ((Job) -> ())?, action: string?, hold: number? }
 local job: Job?
@@ -246,6 +246,39 @@ acts.Gates = {
 	end,
 }
 
+-- Forest ----------------------------------------------------------------------------------------------------------
+
+local function warm(now: Job) -- where nothing that hunts may go
+	local list = {}
+	for index in now.fires do
+		local thing = now.map.plan.things[now.spots[index].at.thing]
+		table.insert(list, { x = thing.x, z = thing.z, wide = now.row.wide })
+	end
+	CreatureService.Wards = list
+end
+
+acts.Fires = {
+	action = "Light fire", hold = 0.6,
+	use = function(now, index, player)
+		now.fires[index] = now.now + now.row.lasts
+		rest(now, index, now.row.lasts + now.row.rest)
+		now.spots[index].part:SetAttribute("Burns", workspace:GetServerTimeNow() + now.row.lasts)
+		warm(now)
+		StateService.Tell(player, "Lit")
+	end,
+	step = function(now, clock)
+		for index, over in now.fires do
+			if clock >= over then
+				now.fires[index] = nil
+				warm(now)
+			end
+		end
+	end,
+	unload = function()
+		CreatureService.Wards = {}
+	end,
+}
+
 -- Mansion ---------------------------------------------------------------------------------------------------------
 
 acts.Passages = {
@@ -370,7 +403,7 @@ function PlaceService.Load(map: any, id: string, seed: number)
 	if not act then
 		return
 	end
-	local new: Job = { row = row, map = map, seed = seed, spots = {}, now = 0, nextAt = 0, round = -1, hidden = {}, gates = {}, rings = {}, random = Random.new(seed + 57) }
+	local new: Job = { row = row, map = map, seed = seed, spots = {}, now = 0, nextAt = 0, round = -1, hidden = {}, gates = {}, rings = {}, fires = {}, random = Random.new(seed + 57) }
 	for i, one in map.gadgets or {} do
 		local spot: Spot = { part = one.part, at = one.at, stand = one.stand, name = one.name, readyAt = 0 }
 		if act.use then

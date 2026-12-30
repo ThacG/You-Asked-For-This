@@ -119,6 +119,20 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 			end
 		end
 		return list
+	elseif only == "Fires" then
+		local list, foot = {}, layout.walk(plan, layout.Body.Player)
+		for i, thing in plan.things do
+			if thing.kind == "CampFire" then
+				for _, way in { { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } } do
+					local x, z = thing.x + way[1] * thing.w / 2, thing.z + way[2] * thing.d / 2
+					if reach(layout, foot, x + way[1] * STAND, z + way[2] * STAND) then
+						table.insert(list, { kind = "Fire", x = x, z = z, outX = way[1], outZ = way[2], room = thing.room, thing = i })
+						break
+					end
+				end
+			end
+		end
+		return list
 	elseif only == "Calls" or only == "Passages" then
 		local foot = layout.walk(plan, layout.Body.Player)
 		return pairs_(walls(plan, layout, foot, if only == "Calls" then "Call" else "Painting"), random, row.count, row.apart)

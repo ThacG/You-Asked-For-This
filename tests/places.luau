@@ -23,7 +23,7 @@ return function(Maze: any, Gadgets: any, Places: any, Contract: any, RunText: an
 	for kind, row in Furniture.List do
 		check(`{kind} breaks like itself`, Smash.Class[kind] == row.class)
 	end
-	for _, id in { "School", "Hospital", "Prison", "Mansion", "Station" } do
+	for _, id in { "School", "Hospital", "Prison", "Mansion", "Station", "Forest" } do
 		local maze, row = Maze.of(id), Places.List[id]
 		local fewest, most, near = math.huge, 0, math.huge
 		for seed = 1, 25 do
@@ -54,8 +54,8 @@ return function(Maze: any, Gadgets: any, Places: any, Contract: any, RunText: an
 				for i in plan.shifts do
 					check(`a lever on both sides of gate`, levers[i] == 2)
 				end
-			elseif row.only == "Hides" then
-				check(`{#list} lockers to hide in`, #list >= row.least)
+			elseif row.only == "Hides" or row.only == "Fires" then
+				check(`{#list} of {row.least} in {id}`, #list >= row.least)
 			elseif row.only == "Weightless" then
 				local before = {}
 				for round = 0, 1 do

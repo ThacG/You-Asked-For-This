@@ -285,6 +285,7 @@ end
 
 -- How well feet grip at this spot: 1 is normal. Set while some rooms have no gravity, see PlaceService.
 CreatureService.Drag = nil :: ((number, number) -> number)?
+CreatureService.Wards = {} :: { { x: number, z: number, wide: number } } -- fires that keep hunters away
 
 -- Is something close after this player right now?
 function CreatureService.Chased(id: number, x: number, z: number, near: number): boolean
@@ -443,6 +444,35 @@ function CreatureService.Look(name: string?, number: number?): any -- for tests
 	local animal: any = scene and (if name then scene.hunters[number or 1] else scene.prey)
 	local mind = animal and animal.mind
 	return mind and { mode = mind.mode, nature = mind.nature, x = mind.x, z = mind.z, stamina = mind.stamina, speed = mind.speed, mind = mind, now = scene.now }
+end
+
+-- Is this next to a fire?
+function CreatureService.Warm(x: number, z: number): boolean
+	for _, ward in CreatureService.Wards do
+		if (ward.x - x) ^ 2 + (ward.z - z) ^ 2 < (ward.wide - 1) ^ 2 then
+			return true
+		end
+	end
+	return false
+end
+
+-- Back to where it is dark. Whoever is already inside when it is lit walks out.
+local function shy(mind: any, floor: Grid.Floor)
+	for _, ward in CreatureService.Wards do
+		local dx, dz = mind.x - ward.x, mind.z - ward.z
+		local gap = math.max(0.1, math.sqrt(dx * dx + dz * dz))
+		if gap < ward.wide then
+			local out = if gap > ward.wide - 2.5 then ward.wide else gap + 34 * STEP
+			for _, turn in { 0, 0.4, -0.4, 0.9, -0.9 } do -- around whatever stands in the way
+				local way = math.atan2(dx, dz) + turn
+				local x, z = ward.x + math.sin(way) * out, ward.z + math.cos(way) * out
+				if Grid.open(floor, x, z) then
+					mind.x, mind.z = x, z
+					break
+				end
+			end
+		end
+	end
 end
 
 local function high(player: Player, root: BasePart): number -- how far their feet are above the floor
@@ -639,6 +669,9 @@ local function step(now: Scene)
 		end
 		local mind = hunter.mind
 		hunter.brain.move(mind, hunter.world, STEP * (now.twists.pace or 1) * (if CreatureService.Drag then CreatureService.Drag(mind.x, mind.z) else 1))
+		if #CreatureService.Wards > 0 then
+			shy(mind, hunter.world.floor)
+		end
 		if mind.kind then
 			if mind.kind.climbs then
 				local over = if mind.mode == "Air" then 0 else SmashService.Top(mind.x, mind.z)

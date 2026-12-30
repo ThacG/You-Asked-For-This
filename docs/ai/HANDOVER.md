@@ -15,15 +15,16 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 30 December 2026 · Claude Code
 
-Thac wants the words people are most likely to type to exist, each with something of its own, for as long as usage lasts. **26 things to catch, 18 monsters, 19 problems and 7 places are built, tested with one player and pushed.** The [plan](../plans/SUPERMARKET_SLICE.md) lists them and what makes each unique. Read [adding content](../ADDING_CONTENT.md) before adding more.
+Thac wants the words people are most likely to type to exist, each with something of its own, for as long as usage lasts. **26 things to catch, 18 monsters, 19 problems and 8 places are built, tested with one player and pushed.** The [plan](../plans/SUPERMARKET_SLICE.md) lists them and what makes each unique. Read [adding content](../ADDING_CONTENT.md) before adding more.
 
 | Work | State |
 | --- | --- |
+| Forest, the first place outdoors | 8 checks in Studio with one player, rule suites. Its campfires keep hunters away. |
 | Eight newest monsters (skeleton to ninja) | 25 checks in Studio with one player, rule suites for the shop and the corridors |
 | Storage, winning and going deeper | Pass on the final code, one player |
 | Unknown words | Branch `game-words` in ThacG/AI-Game-Studio and ThacG/DoubleG-Website, not live. Their FUTURE.md files have the operator steps. |
 
-**Next step:** a two-player test with the new content, a look at the station with its furniture, then more places. Likely words that are still missing: museum, castle, circus, graveyard, farm, city, school bus, dragon, bees, wizard, devil and giant. Thac's playtest is still open.
+**Next step:** a two-player test with the new content, then more places. Likely words that are still missing: museum, castle, circus, graveyard, farm, city, school bus, dragon, bees, wizard, devil and giant. Thac's playtest is still open.
 
 **Rule tests without Studio:** `sh scripts/luau/test.sh`, or with suite names after it. About 40 seconds for all.
 

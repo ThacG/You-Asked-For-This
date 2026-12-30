@@ -125,6 +125,24 @@ Themes.List = {
 		Server = { name = "CORE", sides = { { { "PipeBank", 0 } } }, corners = { "LabTank" }, chance = 1 },
 		Access = { name = "DUCT", inner = "Blank", corners = { "CargoCrate" }, chance = 0.4 },
 	} },
+	Forest = { id = "Forest", rooms = {
+		Entrance = { name = "TRAIL HEAD", sets = { { { "OldTree", -20, 2, 0, true }, { "OldTree", 20, 2, 0, true }, { "TrailPost", 32, -16, 0 }, { "PicnicTable", 42, -13, 0 }, { "LanternPost", -30, -17, 0 }, { "BeeHives", -40, -16, 0 } } }, sides = { { { "WildHedge", -5 }, { "BirchTree", 5 } } }, corners = { "BerryBush", "MushroomRing" }, chance = 0.9 },
+		Corridor = { name = "TRAIL", sides = { { { "BirchTree", -15 }, { "WildHedge", -7 }, { "TreeStump", 2 }, { "BerryBush", 7 }, { "BirchTree", 14 } }, { { "LogPile", -11 }, { "MushroomRing", -2 }, { "OldTree", 4 }, { "BerryBush", 11 } }, { { "FallenLog", -7 }, { "TrailPost", 4 }, { "BirchTree", 9 }, { "MushroomRing", 14 } } } },
+		Hall = { name = "CAMPSITE", inner = "Corner", sets = { { { "CampFire", 0, 0, 0 }, { "CampChair", -6, 1, 1 }, { "CampChair", 6, -1, 3 }, { "CampTent", 0, -31, 0 }, { "CampTentB", 0, 31, 2 }, { "CoolBox", 9, 28, 0 } }, { { "CampFire", 0, 0, 0 }, { "FallenLog", 0, 8, 0 }, { "CampTent", -31, 0, 1 }, { "CampTentB", 31, 0, 3 }, { "CoolBox", -28, 9, 0 } } }, sides = { { { "CampTent", -5 }, { "LanternPost", 4 }, { "BerryBush", 10 } }, { { "WildHedge", -6 }, { "OldTree", 4 } } }, corners = { "MossBoulder", "BirchTree", "CoolBox" }, chance = 0.7 },
+		Waiting = { name = "CLEARING", sets = { { { "OldTree", -20, -20, 0, true }, { "OldTree", 20, -20, 0, true }, { "OldTree", -20, 20, 0, true }, { "OldTree", 20, 20, 0, true }, { "MossBoulder", 0, 0, 0 }, { "CampFire", 0, -14, 0 }, { "MushroomRing", 6, 3, 0 }, { "FallenLog", 0, 31, 0 } } }, sides = { { { "BerryBush", -10 }, { "WildHedge", 0 }, { "BirchTree", 9 } }, { { "MossBoulder", -5 }, { "TreeStump", 6 } } }, corners = { "BirchTree", "MossBoulder" }, chance = 0.8 },
+		Office = { name = "OLD GROWTH", inner = "Grid" },
+		Cubicles = { name = "TENT ROW", sets = { { { "CampTent", -16, 0, 0, true }, { "CampFire", -5, 0, 0, true }, { "CampTentB", 5, 0, 2, true }, { "CampTent", 17, 0, 0, true } } }, sides = { { { "WildHedge", 0 }, { "CoolBox", 9 } }, { { "LogPile", -5 }, { "LanternPost", 4 } } }, corners = { "CampChair", "BirchTree" }, chance = 0.6 },
+		Archive = { name = "LUMBER YARD", sets = { double("WoodShed", 4, -9.1, 9.1) }, corners = { "TreeStump", "CampFire" }, chance = 0.7 },
+		Meeting = { name = "PICNIC AREA", sets = { { { "PicnicTable", -11, 0, 0, true }, { "CampFire", 0, 0, 0, true }, { "PicnicTable", 11, 0, 0, true } } }, sides = { { { "CoolBox", -5 }, { "BerryBush", 2 } }, { { "TrailCanoe", 0 } } }, corners = { "BirchTree", "BeeHives" }, chance = 0.7 },
+		Kitchen = { name = "BARBECUE", sets = { { { "CampFire", 0, 0, 0, true } } }, sides = { { { "CampChair", -6 }, { "CoolBox", 0 }, { "CampChair", 6 } }, { { "LogPile", 0 } } }, corners = { "CoolBox", "BerryBush" }, chance = 0.8 },
+		Copy = { name = "RANGER POST", sets = { { { "PicnicTable", 0, 0, 0, true } } }, sides = { { { "OutHouse", -4 }, { "TrailPost", 3 } }, { { "TrailCanoe", 0 } } }, corners = { "LanternPost", "BirchTree" }, chance = 0.8 },
+		Payroll = { name = "HERMIT", sets = { { { "CampFire", 0, 2, 0, true }, { "CampChair", 0, -4.4, 0, true } } }, sides = { { { "OutHouse", -6 }, { "WoodShed", 5 } } }, corners = { "MushroomRing", "TreeStump" }, chance = 0.9 },
+		Annex = { name = "THICKET", inner = "Stub", corners = { "WildHedge", "BirchTree", "CampFire", "MossBoulder" }, chance = 0.9 },
+		Partition = { name = "UNDERGROWTH", inner = "Split", sides = { { { "WildHedge", -5 }, { "BerryBush", 4 } }, { { "FallenLog", 0 } } }, corners = { "OldTree", "MushroomRing", "CampFire" }, chance = 0.8 },
+		Storage = { name = "WOOD STORE", sides = { { { "WoodShed", 0 } } }, corners = { "LogPile", "CampFire" }, chance = 1 },
+		Server = { name = "BEEHIVES", sides = { { { "BeeHives", -7 }, { "BeeHives", 0 }, { "BeeHives", 7 } } }, corners = { "BeeHives" }, chance = 1 },
+		Access = { name = "ANIMAL TRAIL", inner = "Blank", corners = { "BerryBush" }, chance = 0.4 },
+	} },
 } :: { [string]: Theme }
 
 return Themes

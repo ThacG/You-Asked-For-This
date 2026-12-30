@@ -11,7 +11,7 @@ Thac wants whatever people are most likely to type to exist, and nothing may fee
 | Something to catch, 26 | Chicken, cat, 8 more animals, 8 kinds of food and 8 office things. Each has a trick, listed in Creatures/Tricks. |
 | Monster, 18 | Dinosaur, kaiju, zombies, ghost, statue, clown, spider, shark, robot, slime, and the eight below |
 | Problem, 19 | The first seven, and fog, flood, lava, meteors, tiny, speed, sleepy, backwards, wind, invisible, freeze and swap |
-| Place, 7 | Supermarket, back office, school, hospital, prison, mansion, space station |
+| Place, 8 | Supermarket, back office, school, hospital, prison, mansion, space station, forest |
 
 A word nobody listed goes to Roblox's text AI, which picks the closest thing in the list. If it takes too long, the dice decides.
 
@@ -35,8 +35,9 @@ A word nobody listed goes to Roblox's text AI, which picks the closest thing in 
 | Prison | Levers that drop gates, also on a monster's head |
 | Mansion | Paintings that are secret doors |
 | Station | Rooms without gravity that blink first |
+| Forest | Campfires to light. Hunters stay out of the circle for 20 seconds, but what they throw still hits. |
 
-**Results.** All rule suites pass, among them a fair-fight check for every monster in the shop and in the narrow corridors. In Studio with one player: 25 checks on the eight new monsters, 31 on storage, winning three times and going deeper. Not tested yet: two players with the new content, phones and controllers.
+**Results.** All rule suites pass, among them a fair-fight check for every monster in the shop and in the narrow corridors. In Studio with one player: 25 checks on the eight new monsters, 31 on storage, winning three times and going deeper. The two-player run with cat and kaiju in the back office passes on the final code. Not tested yet: two players in the new places, phones and controllers.
 
 ## Sixth round, a second place, a kaiju, a cat and furniture that breaks
 

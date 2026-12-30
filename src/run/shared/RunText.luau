@@ -162,6 +162,7 @@ RunText.Notices = {
 	Offer = { "SPECIAL OFFER", "%s pays double. Grab it while it glows!", "good" },
 	Dragged = { "FOUND YOU", "It saw you climb in. Hide before it looks.", "danger" },
 	Stuffy = { "GYM SOCKS", "Nobody can stay in there for longer.", "info" },
+	Lit = { "YOU MADE FIRE", "Nothing comes near it. For 20 seconds.", "good" },
 	Rang = { "IT RINGS FAR AWAY", "In %s. Whatever listens goes there now.", "good" },
 	Blocked = { "SOMEBODY IS IN THE WAY", "Head office cares about fingers.", "info" },
 	Jammed = { "RIGHT ON THE HEAD", "It is stunned, and the gate is jammed.", "good" },
@@ -328,6 +329,7 @@ RunText.PlaceTips = {
 	Prison = { "Levers drop the gates. Cut it off!", "Drop a gate on its head and it is stunned.", "Locked out? The lever opens it, too." },
 	Mansion = { "Some paintings are doors. Hunters cannot follow.", "Red eyes? Something waits on the other side.", "Every painting leads to one other." },
 	Station = { "Violet floor: no gravity. Jump and float.", "Hunters lose their grip in violet rooms.", "It blinks first. Get in, or get out." },
+	Forest = { "Light a campfire. Hunters stay away from it.", "A fire burns for 20 seconds. Stay close to it.", "Fire does not stop what they throw." },
 } :: { [string]: { string } }
 
 RunText.Chatter = {

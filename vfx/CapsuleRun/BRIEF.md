@@ -18,6 +18,7 @@ These effects belong to moments the game already has. The server decides the mom
 | Cold rooms | Low mist | Ankle high | Always |
 | Film, the rift | A torn, glowing hole into space | Taller than the capsule | 1.7 s |
 | Capsule doors and launch | Steam from both sides of the door frame | Door high | 1.4 s |
+| Campfire in the forest | Three or four painted tongues, sparks, a circle on the floor that shows where hunters cannot go | 6 studs, circle 28 across | 20 s |
 
 Colour roles: dust is neutral, sparks and stars warm yellow, success mint. Red stays with the warning lane on the floor.
 

@@ -133,3 +133,30 @@ fn shade(uv: vec2f, u: U) -> vec4f {
     return vec4f(vec3f(1.0), clamp(core * dust, 0.0, 1.0));
 }
 """, out / "Cone.png", size=256)
+
+# A whole campfire flame, 4 by 4 frames that loop: fat tongues in three flat colours, white hot at the bottom.
+shader.bake_shader("""
+fn rise(p: vec2f, t: f32) -> f32 { // the noise climbs, and frame 16 runs into frame 1
+    let a = fbm2(vec2f(p.x * 2.3 + 4.0, p.y * 1.7 - t * 2.4), 4);
+    let b = fbm2(vec2f(p.x * 2.3 + 4.0, p.y * 1.7 - (t - 1.0) * 2.4), 4);
+    return mix(a, b, t);
+}
+fn shade(uv: vec2f, u: U) -> vec4f {
+    let cell = floor(uv * 4.0);
+    let f = fract(uv * 4.0);
+    let t = (cell.y * 4.0 + cell.x) / 16.0;
+    let p = vec2f(f.x * 2.0 - 1.0, 1.0 - f.y); // y 0 at the wood, 1 at the top
+    let n = rise(p, t) - 0.5;
+    let m = rise(p + vec2f(7.0, 2.0), t) - 0.5;
+    let x = p.x + m * 1.5 * p.y;
+    let y = (p.y - 0.06) / 0.86;
+    let body = 0.62 * pow(max(0.0, y + 0.04), 0.35) * pow(max(0.0, 1.0 - y), 0.85) + n * (0.25 + 0.75 * y) * step(0.0, y);
+    let d = body - abs(x);
+    let a = smoothstep(0.0, 0.05, d) * smoothstep(0.0, 0.05, p.y - 0.03) * smoothstep(1.0, 0.92, p.y) * smoothstep(1.0, 0.9, abs(p.x));
+    let heat = d * 1.9 + (0.5 - y) * 0.42;
+    var c = mix(vec3f(0.86, 0.20, 0.08), vec3f(1.0, 0.50, 0.10), smoothstep(0.10, 0.17, heat));
+    c = mix(c, vec3f(1.0, 0.80, 0.26), smoothstep(0.38, 0.46, heat));
+    c = mix(c, vec3f(1.0, 0.97, 0.78), smoothstep(0.72, 0.82, heat));
+    return vec4f(c, a);
+}
+""", out / "Flame.png", size=1024)

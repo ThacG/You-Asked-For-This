@@ -75,6 +75,7 @@ function StrikeService.Drop(kind: string, at: Vector3, radius: number, wait: num
 	StrikeService.Add({ kind = kind, x = x, z = z, radius = radius, lands = workspace:GetServerTimeNow() + wait, hurts = hurts, why = why })
 end
 
+local CLOSE = { Pounce = true, Burst = true, Ambush = true } :: { [string]: boolean }
 local function hurt(one: Live, clock: number)
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
@@ -82,6 +83,9 @@ local function hurt(one: Live, clock: number)
 			local x, z = toMap(root.Position)
 			local humanoid = Body.humanoid(player)
 			local high = root.Position.Y - CapsuleService.Threshold.Y - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)
+			if CLOSE[one.strike.kind] and CreatureService.Warm(x, z) then -- it does not jump into a fire
+				continue
+			end
 			if Giant.hits(one.strike, x, z, high, one.before, clock) then
 				StrikeService.Hit(player, one.strike.hurts, one.strike.why, if one.strike.kind == "Wrap" then world(one.strike.x, one.strike.z, 1) - root.Position else nil)
 			end

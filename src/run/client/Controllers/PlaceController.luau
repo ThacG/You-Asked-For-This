@@ -217,6 +217,74 @@ function gadgets.Painting(part)
 	end)
 end
 
+-- A campfire: flames, sparks, a light that breathes, and a warm circle that shows how far it helps.
+function gadgets.Fire(part)
+	local turnNo = 0
+	local function burn()
+		local left = ((part:GetAttribute("Burns") or 0) :: number) - workspace:GetServerTimeNow()
+		if left <= 0 then
+			return
+		end
+		turnNo += 1
+		local mine, calm = turnNo, GuiService.ReducedMotionEnabled
+		local home = Instance.new("Folder")
+		home.Name, home.Parent = "Flames", workspace
+		local ground = part.Position - Vector3.yAxis * part.Size.Y / 2
+		local function flat(size: Vector3, at: CFrame, shape: Enum.PartType, clear: number): Part
+			local item = Instance.new("Part")
+			item.Size, item.CFrame, item.Shape, item.Transparency, item.Color, item.Material = size, at, shape, clear, Color3.fromHex("FF9A3C"), Enum.Material.Neon
+			item.Anchored, item.CanCollide, item.CanTouch, item.CanQuery, item.CastShadow = true, false, false, false, false
+			item.Parent = home
+			return item
+		end
+		local wide = Places.List.Forest.wide
+		local circle = flat(Vector3.new(0.06, wide * 2, wide * 2), CFrame.new(ground + Vector3.yAxis * 0.16) * CFrame.Angles(0, 0, math.pi / 2), Enum.PartType.Cylinder, 1)
+		TweenService:Create(circle, TweenInfo.new(0.6), { Transparency = 0.88 }):Play()
+		local bed = flat(Vector3.new(1.5, 0.3, 1.5), CFrame.new(ground + Vector3.yAxis * 3.5), Enum.PartType.Block, 1)
+		local function stream(art: string, rate: number, props: { [string]: any })
+			local item = Instance.new("ParticleEmitter")
+			item.Texture, item.Rate, item.EmissionDirection = `{ART}{art}.png`, rate * (if calm then 0.5 else 1), Enum.NormalId.Top
+			for key, value in props do
+				(item :: any)[key] = value
+			end
+			item.Parent = bed
+		end
+		-- Three or four tongues at a time, each a painted loop of 16 frames.
+		stream("FxFlame", 3.2, { FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4, FlipbookMode = Enum.ParticleFlipbookMode.Loop, FlipbookFramerate = NumberRange.new(13, 16), FlipbookStartRandom = true, Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 6.6, 0.8), NumberSequenceKeypoint.new(1, 6.6, 0.8) }), Lifetime = NumberRange.new(1, 1.5), Speed = NumberRange.new(0.2), LightEmission = 0.35, LightInfluence = 0, Brightness = 1.5, LockedToPart = true, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, 0), NumberSequenceKeypoint.new(0.75, 0), NumberSequenceKeypoint.new(1, 1) }) })
+		stream("FxSpark", 7, { Size = NumberSequence.new(0.35, 0.05), Lifetime = NumberRange.new(1, 2), Speed = NumberRange.new(5, 9), SpreadAngle = Vector2.new(25, 25), Color = ColorSequence.new(Color3.fromHex("FFC24A")), LightEmission = 1, LightInfluence = 0, Acceleration = Vector3.new(0, 1, 0) })
+		stream("FxSteam", 1.2, { FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8, FlipbookMode = Enum.ParticleFlipbookMode.OneShot, Size = NumberSequence.new(4, 9), Lifetime = NumberRange.new(2.4, 3.4), Speed = NumberRange.new(4, 6), Color = ColorSequence.new(Color3.fromHex("77727C")), Transparency = NumberSequence.new(0.6, 1) })
+		local glow = lamp(bed, Color3.fromHex("FFA85C"), 38, 1.4)
+		Sfx.at(ground + Vector3.yAxis, "FireLight", 0.9, 90)
+		task.spawn(function()
+			local t, sound = 0, 0
+			while mine == turnNo and part.Parent and left > 0 do
+				local dt = task.wait()
+				t += dt
+				left -= dt
+				if t >= sound then
+					sound = t + 7.8
+					Sfx.at(ground + Vector3.yAxis, "FireLoop", 0.8, 60)
+				end
+				glow.Brightness = (1.4 + (if calm then 0 else math.sin(t * 5.1) * 0.25 + math.sin(t * 8.7) * 0.15)) * math.clamp(left / 3, 0.25, 1) -- it gets weaker before it goes out
+			end
+			for _, item in bed:GetChildren() do
+				if item:IsA("ParticleEmitter") then
+					item.Enabled = false
+				end
+			end
+			glow:Destroy()
+			circle:Destroy()
+			if part.Parent then
+				Fx.Step(ground, 0.5)
+			end
+			task.wait(2)
+			home:Destroy()
+		end)
+	end
+	changed(part, "Burns", burn)
+	burn()
+end
+
 local function gadget(part: Instance)
 	local kind = part:GetAttribute("Gadget")
 	if part:IsA("BasePart") and part:IsDescendantOf(workspace) and type(kind) == "string" and gadgets[kind] then

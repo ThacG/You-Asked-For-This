@@ -84,6 +84,24 @@ SURFACES = dict(
     let g = p * 2.0; let f = abs(fract(g) - 0.5); let joint = smoothstep(0.478, 0.488, max(f.x, f.y)); let h = fract(p * 20.0) - 0.5; let studs = 1.0 - smoothstep(0.17, 0.24, length(h)); let inner = 1.0 - step(0.42, max(f.x, f.y));
     let worn = tile_fbm2(p, vec2f(4.0), 5, 13.0); let own = hash21(floor(g));
     s.color = {rgb('7B889B')} * (0.93 + 0.12 * own); s.color = mix(s.color, {rgb('98A5B8')}, studs * inner); s.color *= 1.0 - 0.6 * joint - 0.3 * (worn - 0.42); s.high = 0.35 * studs * inner - 0.7 * joint;""",
+    # A wall of trees: trunks before the dark, leaves above and ferns below.
+    ForestWall=f"""
+    let bend = 0.05 * sin(p.y * 6.2832 + 2.0) ; let g = p.x * 7.0; let id = floor(g); let own = hash21(vec2f(id, 3.0)); let c = (fract(g) - 0.5 - (own - 0.5) * 0.24 + bend * (own - 0.5)) / (0.3 + 0.12 * own);
+    let trunk = 1.0 - smoothstep(0.94, 1.0, abs(c)); let round = sqrt(max(0.0, 1.0 - c * c)); let bark = tile_fbm2(p, vec2f(84.0, 8.0), 5, 3.0);
+    let deep = tile_fbm2(p, vec2f(9.0, 7.0), 5, 17.0); let far = smoothstep(0.42, 0.62, tile_fbm2(p, vec2f(21.0, 2.0), 3, 31.0));
+    let la = tile_noise2(p, vec2f(44.0), 5.0); let lb = tile_noise2(p, vec2f(26.0), 8.0); let edge = tile_fbm2(p, vec2f(7.0, 4.0), 5, 12.0);
+    let top = smoothstep(0.0, 0.03, 0.12 + 0.34 * edge - p.y + 0.06 * (la - 0.5)); let low = smoothstep(0.0, 0.03, p.y - 0.94 + 0.36 * edge * 0.9 + 0.08 * (lb - 0.5));
+    let leaf = max(top, low); let tone = floor((la * 0.6 + lb * 0.6) * 4.0) / 4.0;
+    s.color = mix({rgb('0F2430')}, {rgb('1D3A40')}, far + 0.4 * (deep - 0.4)); s.color = mix(s.color, mix({rgb('4A3040')}, {rgb('8A5C42')}, round) * (0.72 + 0.6 * bark), trunk);
+    s.color = mix(s.color, mix({rgb('1B4A3C')}, {rgb('5E9A4C')}, tone) * (0.7 + 0.5 * la), leaf);
+    s.high = 0.9 * trunk * round + 0.35 * trunk * bark + leaf * (0.7 + 0.8 * la);""",
+    # Moss and old leaves with bare earth where everybody walks.
+    ForestFloor=f"""
+    let big = tile_fbm2(p, vec2f(4.0), 6, 3.0); let fine = tile_noise2(p, vec2f(90.0), 6.0); let mid = tile_fbm2(p, vec2f(18.0), 4, 9.0); let earth = smoothstep(0.5, 0.58, big + 0.12 * (fine - 0.5));
+    let g = p * 26.0; let id = floor(g); let h = hash21(id + 5.0); let q = fract(g) - 0.5 - (vec2f(hash21(id + 9.0), hash21(id + 13.0)) - 0.5) * 0.5; let a = h * 6.28; let r = vec2f(q.x * cos(a) - q.y * sin(a), q.x * sin(a) + q.y * cos(a));
+    let fallen = (1.0 - smoothstep(0.8, 1.0, length(r / vec2f(0.26, 0.12)))) * step(0.72, h); let tone = floor(mid * 7.0) / 7.0;
+    s.color = mix({rgb('3E6B3B')}, {rgb('6E9C4B')}, tone) * (0.8 + 0.35 * fine); s.color = mix(s.color, mix({rgb('5A4234')}, {rgb('7E6047')}, mid) * (0.85 + 0.25 * fine), earth);
+    s.color = mix(s.color, mix({rgb('C8772E')}, {rgb('8E3F2A')}, fract(h * 7.0)), fallen); s.high = 0.3 * mid + 0.12 * fine * (1.0 - earth) - 0.3 * earth + 0.25 * fallen;""",
 )
 SIZE = 1024
 
