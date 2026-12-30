@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 216 | 8.8 | 210 | 6 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
-| [Concept art](#concept-art) | 75 | 8.9 | 75 | 0 | 0 |
+| [Concept art](#concept-art) | 77 | 8.9 | 77 | 0 | 0 |
 
 ## Make these again first
 
@@ -84,7 +84,6 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8** | Witch | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is shorter, the hat brim is not torn and the shawl is small. | gate |
 | **8** | Wizard | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fewer stars, plain cape at the back, staff held level. | gate |
 | **8.2** | Alien | The suit is slimmer and shows less quilting than in the picture | gate |
-| **8.2** | Brainrot | Level bands instead of the slanting roll of the picture, less deep glaze; Smooth head instead of fine flakes, mouth less wide open | gate |
 | **8.2** | Rabbit | The body has no single hairs and the ears have straight edges | gate |
 | **8.2** | Yeti | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fur locks are coarse and the scarf has no knitted stitches. | gate |
 | **8.2** | Zombie | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is spiky and the shirt is cleaner than in the picture. | gate |
@@ -115,6 +114,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.5** | Cheese | The bite at the thin end is seen from the side more than from the front, and the rind is straighter than in the picture | gate |
 | **8.5** | Kaiju | Thac's pick, strong outline and crystals | first look |
 | **8.5** | Shark | The snout is wider than in the picture and the collar is thin | gate |
+| **8.6** | Brainrot | The flakes on the crust are few and a little regular | gate |
 | **8.6** | Dog | The tail is slimmer than in the picture and the locks are coarse | gate |
 | **8.6** | Goose | Tail feathers look like stacked plates from behind; Body sides bare under spread wings | gate |
 | **8.6** | Money | Sack weave is softer than drawn, one bow end comes close to the left eye | gate |
@@ -745,9 +745,11 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.1** | [Museum Models 1](../assets/previews/Concept_Museum_Models1.png) | the brass plates would be too small to read, so they stay blank | gate |
 | **9.2** | [Castle A](../assets/previews/Concept_Castle_A.png) | The keep and the ring wall need reusable stone modules, or the triangles run away | gate |
 | **9.2** | [Cavern Models 1](../assets/previews/Concept_Cavern_Models1.png) | crates stand beside the booth, build them as loose props | gate |
+| **9.2** | [Cavern Models 2](../assets/previews/Concept_Cavern_Models2.png) | The front rail of the lift is missing on one side only | gate |
 | **9.2** | [City A](../assets/previews/Concept_City_A.png) | Many different fronts: build six house fronts and mix them. The reflections are the wet floor we have already | gate |
 | **9.2** | [City Models 1](../assets/previews/Concept_City_Models1.png) | House windows are many small panes, so they must be drawn on a texture and not modelled one by one | gate |
 | **9.2** | [Farm A](../assets/previews/Concept_Farm_A.png) | the corn stands too thick to build stalk by stalk, so it becomes clumps of 6 studs | gate |
+| **9.2** | [Farm Models 1](../assets/previews/Concept_Farm_Models1.png) | The silo is cut close to the top edge | gate |
 | **9.2** | [Loading Lobby](../assets/previews/Concept_Loading_Lobby.jpg) | the lunchbox looks smaller than the crew needs | gate |
 | **9.2** | [Monster Brainrot](../assets/previews/Concept_Monster_Brainrot.png) | The flakes of the moustache are finer than 8,000 triangles allow, so make them five or six chunky ones | gate |
 | **9.2** | [Monster Goose](../assets/previews/Concept_Monster_Goose.png) | many small feathers, so they become three thick rows on the body | gate |

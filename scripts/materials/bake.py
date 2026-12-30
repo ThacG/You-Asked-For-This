@@ -20,7 +20,10 @@ import numpy as np
 import atlas
 import looks
 import palette
+import pastry
 import surface
+
+pastry.add()
 
 cv2.setNumThreads(2)
 MAPS = ("color","normal","rough","metal")

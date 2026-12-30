@@ -9,6 +9,10 @@ from functools import partial
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from clay import *  # noqa: F403
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../materials"))
+import pastry
+
+S.kit.FAMILIES += ("pastry", "horn", "crumb")
 
 SIDES = (-1, 1)
 B, P, R = S.ball, S.path, S.rod
@@ -164,12 +168,42 @@ def flake(form, at_, way, flow, long, wide, m):
     ROUND = keep
 
 
+def wound(place, seams, cols, high, m):
+    """One skin of dough wound around a body. place(s, c) gives a point and the way out of it, s counts the bands and c runs along them. Every band
+    swells slowly and drops steeply onto the next one. seams: the first and the last s."""
+    us = [(k + f, h) for k in range(*seams) for f, h in ((.03, 0), (.3, .62), (.62, 1), (.9, .86))] + [(seams[1] + .03, 0)]
+    bm, rows, outs = bmesh.new(), [], {}
+    for u, h in us:
+        row = []
+        for c in cols:
+            p, out = place(u, c)
+            row.append(bm.verts.new(p + out * h * high(u, c)))
+            outs[row[-1]] = out
+        rows.append(row)
+    for a, b in zip(rows, rows[1:]):
+        for i in range(len(cols) - 1):
+            bm.faces.new((a[i], a[i + 1], b[i + 1], b[i]))
+    bm.normal_update()
+    if sum(fa.normal.dot(outs[fa.verts[0]]) * fa.calc_area() for fa in bm.faces) < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.001)
+    emit(bm, m, 50)
+
+
+def on_belly(s, c):
+    """The opposite of pastry.belly: band s, c degrees towards the arms."""
+    q = 2 * pi * (s - c / pastry.SLANT) / pastry.TURNS
+    d = Vector((sin(rad(c)), -cos(rad(c)) * cos(q), cos(rad(c)) * sin(q)))
+    hit = S.touch(LOAF, tuple(CENTRE + d * 3.2), tuple(-d), 3.2)
+    return Vector(hit), normal(LOAF, hit)
+
+
 def rot_body():
-    for way in (1, -1):
-        layers(on_loaf(way), BANDS, [-82 + 164 * i / 12 for i in range(13)], thick_, None, True)
-        for k, t, c0, c1 in ((1, .62, -48, -8), (2, .58, 8, 52), (3, .55, -50, -14), (3, .7, 14, 40), (4, .6, -34, 16), (2, .72, -58, -30), (1, .74, 12, 44), (3, .74, -8, 12), (4, .72, 26, 52), (5, .3, -28, 6)):
-            a, b = BANDS[k], BANDS[k + 1]
-            flaky(on_loaf(way), thick_, (a + (b - a) * t, float(np.interp(t, (0, .45, .89), (0, .74, 1)))), way * c0, way * c1)
+    wound(on_belly, (0, pastry.TURNS), [-84 + 168 * i / 18 for i in range(19)], lambda u, c: .15 * max(.1, cos(rad(c))) ** .5, "dune:pastry")
+    for s, c, l in ((.62, -30, .5), (1.7, 22, .42), (2.6, -12, .5), (3.66, 34, .45), (4.6, -36, .5), (5.6, 8, .42), (.7, 40, .36), (5.5, -44, .4)):      # what is about to fall off
+        p, out = on_belly(s, c)
+        q, _ = on_belly(s + .2, c + 14)
+        flake(LOAF, tuple(p + out * 2), tuple(-out), tuple(q - p), l, .15, "dune:crumb")
     path_ = [(180, 4.98), (150, 4.97), (120, 4.94), (90, 4.9), (66, 4.82), (45, 4.7), (27, 4.52), (2, 4.2)]
     for s in SIDES:
         strap(ROLL, [(s * a, z) for a, z in path_], .17, "royal:cloth", .06)
@@ -184,7 +218,7 @@ def rot_body():
 
 
 def rot_arm(s):
-    pts = [Vector(q) for q in curve([(s * .75, .1, 3.62), (s * 1.15, .05, 3.6), (s * 1.6, -.06, 3.66), (s * 1.98, -.26, 3.86), (s * 2.24, -.48, 4.16), (s * 2.24, -.66, 4.5)], 3)]
+    pts = [Vector((s * x, -z, y)) for x, y, z in map(tuple, pastry.CURVE.tolist())]
     P_, T, X = frames(pts)
     radii = np.interp(np.linspace(0, 1, len(pts)), (0, .2, .4, .6, .8, .93, 1), (.55, .73, .68, .5, .34, .17, .015))
 
@@ -195,9 +229,15 @@ def rot_arm(s):
         x = (x - w * x.dot(w)).normalized()
         out = x * cos(a) + w.cross(x) * sin(a)
         return p + out * float(np.interp(v, range(len(pts)), radii)), out
-    top = len(pts) - 1.001
-    ring = lambda u, a: place(a, min(max(u + .5 * sin(a + .6) * (1 - u / top) * min(1, u), 0), top))
-    layers(ring, [top * q for q in (0, .28, .48, .66, .82, 1)], [2 * pi * i / 12 for i in range(13)], lambda u, a: .13 * min(1, (top - u) / top * 1.5), top * .66)
+    n = len(pts) - 1
+
+    def ring(u, a):
+        long = u / pastry.HORN
+        for _ in range(3):                                          # the opposite of pastry.horn
+            p, out = place(a, min(max(long, 0), .9999) * n)
+            long = (u - .28 * sin(math.atan2(out.z, -out.y) + .6) * min(max(1 - long, 0), 1)) / pastry.HORN
+        return p, out
+    wound(ring, (0, 5), [2 * pi * i / 12 for i in range(13)], lambda u, a: .13 * min(1, (pastry.HORN - u) / pastry.HORN * 1.6), "dune:horn")
 
 
 FACE = S.join(B((0, .06, 5.78), (.74, .74, .8)), P([(0, .06, 4.6), (0, .06, 5.2)], [.6, .7]), k=.4)
@@ -206,11 +246,10 @@ MOUTH_ = B((0, -.72, 5.52), (.4, .5, .3))
 
 def rot_head():
     form = S.cut(FACE, MOUTH_, k=.06)
-    crown = lambda p: 6.06 + .12 * np.sin(p[:, 0] * 5) - p[:, 1] * .35 - p[:, 2]
-    solid(form, CRUST_, 500, (lambda p: MOUTH_(p) - .02, "darkred:skin"), (crown, GLAZE), fine=84)
+    solid(form, "dune:crumb", 560, (lambda p: MOUTH_(p) - .02, "darkred:skin"), fine=84)
     for a, z, l in [(i * 40 + 20, 5.32 + .05 * (i % 2), .42) for i in range(9)] + [(i * 45 + 45, 5.78 + .06 * (i % 2), .42) for i in range(7)]:
         d = Vector((sin(rad(a)), -cos(rad(a)), 0))
-        flake(form, tuple(Vector((0, 0, z)) + d * 3), tuple(-d), (0, 0, -1), l, .2, rnd.choice((CRUST_, DOUGH)))
+        flake(form, tuple(Vector((0, 0, z)) + d * 3), tuple(-d), (0, 0, -1), l, .22, "dune:crumb")
     bill = S.join(B((0, -.72, 5.92), (.42, .3, .17)), P([(0, -.72, 5.97), (0, -1.08, 6.0), (0, -1.34, 5.93)], [.22, .16, .07], .15), k=.14)
     bill = inter(bill, plane((0, -1, 5.79), (0, .08, -1)), k=.05)
     solid(bill, BEAK, 200, (plane((0, -1, 5.808), (0, .08, 1)), "darkred:skin"), fine=66)
@@ -226,7 +265,7 @@ def rot_head():
             with at((0, 0, 0), (0, 0, s * 20)):                                                                              # the bag under the eye
                 sweep([(q * .3, -.2 + abs(q) * .12, -.2 + .1 * q * q) for q in (-1, 0, 1)], [.03, .07, .03], "brick:skin", 5)
         up, x = Vector((0, -.75, .66)), Vector((1, 0, 0))
-        for (a, b, c, e), w, m in ((((.12, -.98, 5.86), (.5, -1.0, 5.68), (.9, -.8, 5.64), (1.2, -.62, 5.98)), .12, "castle:food"), (((.16, -.94, 5.8), (.44, -.98, 5.52), (.78, -.82, 5.38), (1.06, -.66, 5.46)), .11, DOUGH), (((.3, -.86, 5.9), (.66, -.84, 5.8), (.98, -.62, 5.84), (1.16, -.46, 6.18)), .11, "autumn:food")):
+        for (a, b, c, e), w, m in ((((.12, -.98, 5.86), (.5, -1.0, 5.68), (.9, -.8, 5.64), (1.2, -.62, 5.98)), .12, "straw:hay"), (((.16, -.94, 5.8), (.44, -.98, 5.52), (.78, -.82, 5.38), (1.06, -.66, 5.46)), .11, "cream:hay"), (((.3, -.86, 5.9), (.66, -.84, 5.8), (.98, -.62, 5.84), (1.16, -.46, 6.18)), .11, "dune:hay")):
             mid = [Vector(q) for q in curve([(s * q[0], q[1], q[2]) for q in (a, b, c, e)], 2)]
             n = len(mid)
             way = [(mid[min(i + 1, n - 1)] - mid[max(i - 1, 0)]).normalized() for i in range(n)]
