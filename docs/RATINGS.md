@@ -23,8 +23,8 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
-| [Sounds](#sounds) | 214 | 8.7 | 207 | 7 | 0 |
-| [Music](#music) | 25 | 8.0 | 22 | 0 | 3 |
+| [Sounds](#sounds) | 216 | 8.8 | 210 | 6 | 0 |
+| [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
 | [Concept art](#concept-art) | 52 | 8.9 | 52 | 0 | 0 |
 
 ## Make these again first
@@ -34,7 +34,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | Mark | What | What is weak |
 | ---: | --- | --- |
 | **4** | Alien Chatter (sounds) | sounds like a witch cackling 91%, not like an alien talking |
-| **4** | Office Shift (sounds) | sounds like a flamethrower 100%, not like a heavy wall grinding over the floor; too quiet, 0.04 of 1 at its loudest |
 | **4** | Penguin Honk (sounds) | sounds like a witch cackling 99%, not like a penguin calling |
 | **4** | Room (sounds) | sounds like a piano 75%, not like a quiet office at night; too quiet, 0.02 of 1 at its loudest |
 | **4** | Sand Pour Loop (sounds) | sounds like plastic bag crinkling 67%, not like sand pouring |
@@ -408,14 +407,13 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **4** | Alien Chatter | sounds like a witch cackling 91%, not like an alien talking | computer |
-| **4** | Office Shift | sounds like a flamethrower 100%, not like a heavy wall grinding over the floor; too quiet, 0.04 of 1 at its loudest | computer |
 | **4** | Penguin Honk | sounds like a witch cackling 99%, not like a penguin calling | computer |
 | **4** | Room | sounds like a piano 75%, not like a quiet office at night; too quiet, 0.02 of 1 at its loudest | computer |
 | **4** | Sand Pour Loop | sounds like plastic bag crinkling 67%, not like sand pouring | computer |
 | **4** | Scorpion Nest | sounds like a snake hissing 100%, not like many insects skittering | computer |
 | **4** | Shop Power Cut | sounds like a cannon 97%, not like the power of a building failing | computer |
 
-<details><summary>207 sounds that are good enough</summary>
+<details><summary>210 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -451,6 +449,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Dinosaur Snap 2 |  | computer |
 | **8.5** | Dog Bark |  | computer |
 | **8.5** | Dog Whine |  | computer |
+| **8.5** | Double Giggle |  | computer |
+| **8.5** | Double Tag |  | computer |
 | **8.5** | Dragon Roar |  | computer |
 | **8.5** | Duck Quack |  | computer |
 | **8.5** | Film Arrive |  | computer |
@@ -537,6 +537,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9** | Dinosaur Roar | Thac on 30 December: good, and better than DinosaurRoar2. No number was given | Thac |
 | **9** | Find Mythic |  | computer |
 | **9** | Ghost Moan |  | computer |
+| **9** | Office Shift |  | computer |
 | **9** | Robot Zap |  | computer |
 | **9** | Room Beach |  | computer |
 | **9** | Room Forest |  | computer |
@@ -655,6 +656,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Station | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Supermarket | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Win | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
+| **–** | Brainrot Song | nobody has judged it yet | computer |
 | **–** | Film 1 | nobody has judged it yet | computer |
 | **–** | Music | nobody has judged it yet | computer |
 | **–** | Problem Music | nobody has judged it yet | computer |

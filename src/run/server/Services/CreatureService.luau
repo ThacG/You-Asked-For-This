@@ -36,7 +36,7 @@ local CLATTER = 70 -- how far a dropped item is heard
 type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number }
 type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean?, pace: number?, sight: number?, loud: number? } -- the last three are factors, see Problems
 type Size = Sizes.Size -- from Fit and Sizes
-type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists, hunt: { sight: number, pace: number } } -- hunt: from Lands, for open ground
+type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists, hunt: { sight: number, pace: number }, haze: number? } -- hunt: from Lands, for open ground. haze: see Haze
 local scene: Scene?
 -- Every monster that can hunt, and everything that can be caught: its brain, how high its bubble floats. Sizes are in Fit.
 local TARGETS = { Chicken = { brain = Chicken, tall = 4.4 }, Cat = { brain = Cat, tall = 5.2 } } :: { [string]: { brain: any, tall: number } }
@@ -482,10 +482,10 @@ function CreatureService.Noise(kind: string, position: Vector3, loud: number, by
 	end
 end
 
--- Something hangs in the air, and hunters see only this share as far. 1 when it is gone. Said again and again, because new ones may come.
+-- Something hangs in the air, and hunters see only this share as far. 1 when it is gone.
 function CreatureService.Haze(share: number)
-	for _, hunter in if scene then scene.hunters else {} do
-		hunter.world.sight = ((scene :: Scene).twists.sight or 1) * (scene :: Scene).hunt.sight * share
+	if scene then
+		scene.haze = share
 	end
 end
 
@@ -844,7 +844,7 @@ local function step(now: Scene)
 		local before = hunter.mind.mode
 		if now.now >= hunter.thinkAt then
 			hunter.thinkAt = now.now + THINK
-			hunter.world.sight = (now.twists.sight or 1) * now.hunt.sight * (if CreatureService.Trouble >= 1 then RunConfig.Trouble.Sight else 1)
+			hunter.world.sight = (now.twists.sight or 1) * now.hunt.sight * (now.haze or 1) * (if CreatureService.Trouble >= 1 then RunConfig.Trouble.Sight else 1)
 			hunter.world.taken = Brain.taken(now.hunters, i, BUSY)
 			hunter.world.ease = Brain.ease(#Players:GetPlayers(), #now.hunters)
 			think(now, hunter)

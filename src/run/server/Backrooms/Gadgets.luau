@@ -14,6 +14,16 @@ local STAND = 3 -- how far in front of it people stand
 -- Places whose special thing is a piece of furniture, and what it becomes.
 local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "CircusCannon", "Cannon" }, Catapults = { "Catapult", "Catapult" }, Dig = { "DigMound", "Dig" } } :: { [string]: { string } }
 
+-- Is a place about this piece? Then nothing else may take its spot.
+function Gadgets.special(kind: string): boolean
+	for _, one in FURNITURE do
+		if one[1] == kind then
+			return true
+		end
+	end
+	return kind == "SchoolLocker"
+end
+
 local function reach(layout: any, foot: { [number]: number }, x: number, z: number): boolean
 	local column, row = math.round((x + layout.Half) / layout.Step), math.round(z / layout.Step)
 	return foot[row * layout.Side + column + 1] ~= nil

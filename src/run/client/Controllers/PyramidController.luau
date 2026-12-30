@@ -541,6 +541,7 @@ local function watch()
 		local mine, feet = count, me:GetAttribute("Passage") :: CFrame?
 		if feet then
 			turnTo = feet
+			Sfx.play("PassageWhoosh", 0.7)
 			draw(true)
 			task.delay(5, function() -- whatever happens, nobody stays in the dark
 				if mine == count then

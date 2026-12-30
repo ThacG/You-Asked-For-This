@@ -173,9 +173,10 @@ local function stroll(mind: Mind, world: World): boolean
 	if not whom then
 		mind.behind = nil
 		return false
-	elseif mind.behind ~= whom.id then
+	elseif mind.behind ~= whom.id or world.now - (mind.strolledAt or 0) > 3 then -- somebody else, or it has just been after somebody
 		mind.behind, mind.behindAt = whom.id, world.now
 	end
+	mind.strolledAt = world.now
 	local keep = math.max(Kinds.Fake.near, Kinds.Fake.far - (world.now - mind.behindAt) * Kinds.Fake.creeps * (1 + 0.15 * deep(world)))
 	if gap < keep + 3 and Grid.sees(world.floor, mind, whom) then -- close enough. It stands there and looks friendly
 		Brain.stop(mind)
@@ -190,7 +191,7 @@ local function stroll(mind: Mind, world: World): boolean
 	if not to or Brain.away(to, CAPSULE) < Hunter.Door then
 		return false
 	end
-	go(mind, world, to, mind.kind.roam * (if gap > 45 then 1.3 else 1))
+	go(mind, world, to, mind.kind.roam * (if gap > 40 then 1.6 else 1.1))
 	return true
 end
 
@@ -595,9 +596,12 @@ function Hunter.think(mind: Mind, world: World)
 		end
 	else
 		Brain.become(mind, now, "Roam")
-		if row.fakes and now >= mind.planAt then
-			mind.planAt = now + 1
-			if stroll(mind, world) then
+		if row.fakes then
+			if now >= mind.planAt then
+				mind.planAt = now + 1
+				mind.strolls = stroll(mind, world)
+			end
+			if mind.strolls then -- until the next look around. Wandering off in between would give it away
 				return
 			end
 		end

@@ -21,7 +21,7 @@ SOURCES = {"Creatures/audio": "", "CapsuleRun/Film/audio": "", "Music": "", "Bos
 RATE, LONGEST, GAP, SEAM = 44100, 395, 0.35, 0.12                    # Roblox takes 7 minutes and 20 MB
 # These go round and round. The last moment is repeated before the start and the first one after the end, so the seam stays clean
 # even when the player is a few milliseconds off.
-LOOPS = re.compile(r"^(Room.*|.*Loop|.*Hum|ShopHeartbeat|Waterfall|ProblemMusic)$")
+LOOPS = re.compile(r"^(Room.*|.*Loop|.*Hum|ShopHeartbeat|Waterfall|ProblemMusic|BrainrotSong)$")
 ONCE = re.compile(r"^(Win|Lose|Film.*)$")
 
 

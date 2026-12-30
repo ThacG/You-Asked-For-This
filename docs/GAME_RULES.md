@@ -32,8 +32,9 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 - Every attack is announced. Attacks cost health, nothing takes all of it at once.
 - Nothing dangerous comes near the capsule, and nobody is moved away from it.
 - Everything on a map can break: props, walls, roofs, pillars, rocks, houses. Only the ground, the edge of the map, 26 studs around the capsule, the pyramid and the puzzles in the tomb stay. The strength needed grows from light things over furniture, inner walls and trees to roofs, houses and outer walls.
+- Some places have a special find, each with its own chance: a treasure chest under the sand (1%), a picnic that heals, a secret way back to the capsule, a crystal ball that shows everything, a quiet room that makes hunters see less. The pyramid is always in the desert. The full list is in docs/plans/FINDS.md.
 - The brainrot (also typed as meme) is half croissant and half trainer. While it hunts it sings, and whoever hears it within 34 studs can only walk on the beat. On every beat it stomps on the spot where you are standing, so keep moving. It stops singing to catch its breath after each chorus.
-- The doppelganger (also typed as skinwalker or impostor) wears the avatar of somebody in the crew. It strolls along behind you, comes a little closer all the time and only attacks when you are within about 10 studs. It has no name above its head and copies a jump half a second late. Whoever it hits has no face for 8 seconds.
+- The doppelganger (also typed as skinwalker or impostor) wears the avatar of somebody in the crew. It strolls along behind you, comes a little closer all the time and only attacks when you are within about 10 studs. That takes it about twenty seconds, so notice it in time and walk away. It has no name above its head and copies a jump half a second late. Whoever it hits has no face for 8 seconds.
 - Monsters come in five sizes: Small, Usual, Big, Huge and Giant, up to 96 studs high. Huge and Giant need open sky. Deeper contracts bring bigger ones, and words such as "giant bear" ask for one. The bigger, the more they break.
 
 ## Items

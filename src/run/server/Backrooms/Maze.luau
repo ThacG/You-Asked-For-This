@@ -787,6 +787,7 @@ local function sheltered(plan: Plan, closed: { [number]: number }): boolean
 	end
 	return short * 2 > here
 end
+Maze.sheltered = sheltered
 
 -- Choose on the closed floor. Opening a wall can only shorten these walks.
 local function populate(plan: Plan, random: Random, foot: { [number]: number }): string?

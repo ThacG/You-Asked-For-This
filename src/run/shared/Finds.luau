@@ -1,0 +1,146 @@
+--!strict
+-- Rare things that a map sometimes has, and what they do. One row each, nothing else to add for a new one: Secrets puts it into the plan,
+-- FindService makes it work, FindController shows it. Rows for places that do not exist yet do no harm. Pure data and dice.
+--   chance   on the first depth, 0 to 1. grow: more for every depth after it, up to most
+--   act      what it does, see Acts. name: on the sign beside the door. tip: what head office says about it
+--   main     the piece that is used. set: what stands around it. Both have to be in Furniture, or in Finds.Sizes for shop and offices
+--   rank     for a chest: the rarity of the things in it, as in Items. gifts: how many
+--   built    the generator of the place puts it there itself
+-- In Studio the Workspace attribute DevFind forces one by its id. docs/plans/FINDS.md has the list and the models still to make.
+local Items = require(game:GetService("ReplicatedStorage").Common.Items)
+
+local Finds = {}
+
+export type Find = {
+	id: string, place: string, name: string, tip: string, chance: number, grow: number, most: number, act: string,
+	main: string?, set: { string }?, rank: number?, gifts: number?, built: boolean?,
+}
+
+-- hold: seconds. uses: for the whole crew. each: once for everybody. rest: seconds in between. near: how close somebody comes before the
+-- crew hears about it. Nothing here pays money, and nothing takes anything away.
+Finds.Acts = {
+	Chest = { action = "Open", hold = 1.2, uses = 1, near = 20 },
+	Dig = { action = "Dig", hold = 2.4, uses = 1, near = 9 }, -- until then it is a glint on the ground
+	Feast = { action = "Help yourself", hold = 0.6, each = true, near = 20, heal = 60, reach = 16 },
+	Way = { action = "Go through", hold = 1, each = true, near = 20 }, -- one way, to the capsule, and never with the objective
+	Fortune = { action = "Take a look", hold = 1, uses = 2, rest = 45, lasts = 20, near = 20 }, -- where the objective and the hunters are
+	Hush = { action = "Ask for silence", hold = 1, uses = 2, rest = 45, lasts = 20, sight = 0.4, near = 20 }, -- hunters notice only this much
+	Landmark = { near = 0 }, -- somebody else runs it
+} :: { [string]: { [string]: any } }
+
+local function find(id: string, place: string, percent: number, act: string, name: string, tip: string, more: { [string]: any }?): Find
+	local chance = percent / 100
+	local row: any = { id = id, place = place, name = name, tip = tip, chance = chance, grow = chance * 0.06, most = math.min(1, chance * 1.6), act = act }
+	for key, value in more or {} :: { [string]: any } do
+		row[key] = value
+	end
+	return row
+end
+
+-- City and School have none on purpose: cars and lockers are enough to look for.
+Finds.List = {
+	find("Pyramid", "Desert", 100, "Landmark", "THE PYRAMID", "Too heavy to be left out of any desert.", { built = true }),
+	find("Caravan", "Desert", 12, "Chest", "LOST CARAVAN", "The delivery is only 3,000 years late.", { main = "TreasureChest", set = { "WoodCart", "ClayPots", "LuggagePile" }, rank = 3, gifts = 3 }),
+	find("ReturnsDesk", "Supermarket", 15, "Chest", "LOST RETURNS", "Nobody kept the receipt. Lucky you.", { main = "Pallet", set = { "Locker", "Display" }, rank = 3, gifts = 2 }),
+	find("FreeSamples", "Supermarket", 10, "Feast", "FREE SAMPLES", "One each. We are counting.", { main = "Display", set = { "Display", "Display", "Display" } }),
+	find("ActualExit", "Backrooms", 6, "Way", "ACTUAL EXIT", "Please do not tell the others.", { main = "Cabinet", set = { "Plant", "Plant" } }),
+	find("OfficeParty", "Backrooms", 18, "Feast", "OFFICE PARTY", "The cake is on time. Nobody else was.", { main = "Desk", set = { "Chair", "Cooler", "Plant", "Boxes" } }),
+	find("VitaminBar", "Hospital", 20, "Feast", "VITAMIN BAR", "Tastes like getting better.", { main = "ClinicCounter", set = { "PlantCast", "PlantCast", "InstrumentCart" } }),
+	find("LaundryChute", "Hospital", 6, "Way", "LAUNDRY CHUTE", "Mind the pillows at the bottom.", { main = "MedCabinet", set = { "WardCurtain", "Wheelchair" } }),
+	find("SpoonTunnel", "Prison", 8, "Way", "NOT A TUNNEL", "Dug with a spoon. Took nine years.", { main = "PrisonLocker", set = { "BunkBed", "StoolBolted" } }),
+	find("Confiscated", "Prison", 14, "Chest", "CONFISCATED", "Property of whoever opens it first.", { main = "WarehouseCrates", set = { "PrisonLocker", "WarehouseCrates", "StoolBolted" }, rank = 3, gifts = 2 }),
+	find("SecretVault", "Mansion", 4, "Chest", "SECRET VAULT", "It is not on the floor plan. Neither are you.", { main = "Coffer", set = { "Armour", "Armour", "CandleStand", "Coffer" }, rank = 4, gifts = 3 }),
+	find("TeaLeaves", "Mansion", 15, "Fortune", "TEA PARLOUR", "The tea leaves know where everybody is.", { main = "SideTable", set = { "Armchair", "Armchair", "CandleStand" } }),
+	find("StarRadar", "Station", 20, "Fortune", "STAR RADAR", "It sees everything except the coffee.", { main = "StationConsole", set = { "StationStool", "LabTank" } }),
+	find("MoonParcel", "Station", 5, "Chest", "MOON PARCELS", "Return to sender. The sender is a moon.", { main = "CargoCrate", set = { "CargoCrate", "SuitLocker" }, rank = 4, gifts = 2 }),
+	find("ForestPicnic", "Forest", 25, "Feast", "TEDDY PICNIC", "The bears are running a little late.", { main = "PicnicTable", set = { "CoolBox", "RedToadstools" } }),
+	find("AcornBank", "Forest", 8, "Dig", "ACORN BANK", "A squirrel forgot this account.", { rank = 3, gifts = 2 }),
+	find("PirateChest", "Beach", 1, "Dig", "PIRATE CHEST", "X marks the spot. Somebody lost the X.", { rank = 5, gifts = 4 }),
+	find("BeachPicnic", "Beach", 20, "Feast", "BEACH LUNCH", "Contains sand. All of it does.", { main = "CoolBox", set = { "LoungeSet", "SandBucket", "LifeRing" } }),
+	find("NewArrivals", "Museum", 10, "Chest", "NEW ARRIVALS", "Not insured yet. Please open carefully.", { main = "ArtCrates", set = { "VelvetRope", "InfoStand", "ArtCrates" }, rank = 4, gifts = 2 }),
+	find("QuietRoom", "Museum", 15, "Hush", "QUIET ROOM", "Shh. Even the monsters respect the sign.", { main = "MuseumBench", set = { "BustPlinth", "BustPlinth", "InfoStand" } }),
+	find("CrystalBall", "Circus", 20, "Fortune", "MADAME MAYBE", "She sees you. And everybody else.", { main = "TicketBooth", set = { "BalloonStand", "PropTrunk" } }),
+	find("LionLullaby", "Circus", 8, "Hush", "NAP TIME", "Even lions have a break in their contract.", { main = "CarouselHorse", set = { "ElephantStool", "BallPyramid" } }),
+	find("RoyalSavings", "Castle", 5, "Chest", "ROYAL SAVINGS", "The king said for a rainy day.", { main = "SupplySacks", set = { "BannerStand", "BannerStand", "CannonBalls" }, rank = 4, gifts = 3 }),
+	find("SecretStair", "Castle", 8, "Way", "SECRET STAIR", "For guests who hate long goodbyes.", { main = "WeaponRack", set = { "IronBrazier", "BannerStand" } }),
+	-- Places that come later. Their pieces are stand-ins, see the plan.
+	find("CavernHoard", "Cavern", 20, "Chest", "TREASURE ROOM", "Somebody has been saving up.", { main = "TreasureChest", set = { "TreasureChest", "WarehouseCrates", "LanternPost" }, rank = 4, gifts = 3 }),
+	find("UnderTheOak", "Graveyard", 5, "Dig", "BURIED BOX", "Labelled: do not open until Monday.", { rank = 3, gifts = 2 }),
+	find("FirstPayslip", "Graveyard", 1, "Dig", "FIRST WAGES", "Buried by our very first employee.", { rank = 5, gifts = 3 }),
+} :: { Find }
+
+-- What is not in Furniture: the pieces of the shop and of the offices, as wide, deep and high as there.
+Finds.Sizes = {
+	Pallet = { w = 5, d = 5, h = 3 }, Display = { w = 4, d = 4, h = 3.5 }, Locker = { w = 5, d = 5, h = 8 },
+	Cabinet = { w = 5, d = 3, h = 7 }, Desk = { w = 9, d = 5, h = 3.4 }, Chair = { w = 3, d = 3, h = 3.5 }, Plant = { w = 3, d = 3, h = 5 }, Cooler = { w = 2.5, d = 2.5, h = 5 }, Boxes = { w = 5, d = 5, h = 4 },
+} :: { [string]: { w: number, d: number, h: number } }
+
+-- What the crew reads, on the usual slip of paper. Each find brings its own first one, called Find and its id.
+Finds.Notices = {
+	FindOpened = { "FINDERS KEEPERS", "Whatever was in there is yours now.", "good" },
+	FindFed = { "BREAK TIME", "You feel much better.", "good" },
+	FindFull = { "NOTHING FOR YOU", "One each, and only for whoever is hurt.", "info" },
+	FindWay = { "SHORT CUT", "Back at the capsule. That worked only once.", "good" },
+	FindWayUsed = { "ONE WAY, ONE TIME", "You have been through here already.", "info" },
+	FindSeen = { "ALL IS REVEALED", "Yellow: the objective. Red: whatever hunts.", "info" },
+	FindHush = { "SHHH", "Hunters notice much less for 20 seconds.", "good" },
+} :: { [string]: { string } }
+
+Finds.Rows = {} :: { [string]: Find }
+for _, row in Finds.List do
+	Finds.Rows[row.id] = row
+	Finds.Notices["Find" .. row.id] = { row.name, row.tip, "info" }
+end
+
+function Finds.chance(row: Find, depth: number): number
+	return math.min(row.most, row.chance + row.grow * math.max(0, depth - 1))
+end
+
+-- Dice that belong to this find alone, so a new row changes nothing for the others, and nothing else in the game shares them.
+function Finds.dice(id: string, seed: number): Random
+	local sum = 0
+	for i = 1, #id do
+		sum = (sum * 31 + string.byte(id, i)) % 1000003
+	end
+	return Random.new(seed * 977 + sum)
+end
+
+-- Which finds this map has. forced: this one for sure, if it belongs to the place.
+function Finds.roll(place: string, depth: number, seed: number, forced: string?): { string }
+	local list = {}
+	for _, row in Finds.List do
+		if row.place == place and (Finds.dice(row.id, seed):NextNumber() < Finds.chance(row, depth) or row.id == forced) then
+			table.insert(list, row.id)
+		end
+	end
+	return list
+end
+
+-- What lies in a chest: things of this rarity and one below, the first one from the place itself. Nothing that takes two arms.
+-- ready: which kinds have a model.
+function Finds.gifts(row: Find, random: Random, ready: ((string) -> boolean)?): { string }
+	local list: { string } = {}
+	for i = 1, row.gifts or 1 do
+		local top = math.max(1, (row.rank or 3) - (if i > 1 and i % 2 == 0 then 1 else 0))
+		local own = if i == 1 and Items.Own[row.place] then Items.Own[row.place][top] else nil
+		if own and not Items.Rows[own].heavy and (not ready or ready(own)) then
+			table.insert(list, own)
+			continue
+		end
+		for rank = top, 1, -1 do -- a rarity without a model gives way to the next one
+			local kinds = {}
+			for _, kind in Items.ByRarity[Items.Rarities[rank].id] do
+				if not Items.Rows[kind].heavy and not table.find(list, kind) and (not ready or ready(kind)) then
+					table.insert(kinds, kind)
+				end
+			end
+			if #kinds > 0 then
+				table.insert(list, kinds[random:NextInteger(1, #kinds)])
+				break
+			end
+		end
+	end
+	return list
+end
+
+return Finds

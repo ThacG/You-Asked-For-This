@@ -4,6 +4,7 @@
 local CollectionService = game:GetService("CollectionService")
 
 local Layout = require(script.Parent.Parent.Shop.Layout)
+local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
 
 local BigShop = {}
@@ -54,6 +55,10 @@ local function cover(on: BasePart, surface: string, color: Color3, faces: { Enum
 		art.Name, art.Texture, art.Face, art.Color3 = surface, Art.of(`ShopSurface{surface}.png`), face, color
 		art.StudsPerTileU, art.StudsPerTileV, art.Parent = WIDE[surface], WIDE[surface], on
 	end
+end
+
+local function title(room: Layout.Room): string -- a find brings its own name. The map on the wall does not know about it.
+	return (room :: any).name or Layout.Kinds[room.kind].name
 end
 
 -- For every room the doorway that leads back towards the capsule.
@@ -113,12 +118,12 @@ local function mapBoard(board: BasePart, plan: Layout.Plan)
 end
 
 -- lamps: share of the usual lamps that still work. sealed: nobody may jump over the walls. slick: freshly mopped.
-export type Options = { lamps: number?, sealed: boolean?, slick: boolean? }
+export type Options = { lamps: number?, sealed: boolean?, slick: boolean?, finds: { string }? }
 
 function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 	local want: Options = options or {}
 	local working = want.lamps or 1
-	local plan = Layout.plan(seed)
+	local plan: Layout.Plan = Secrets.add(Layout.plan(seed), Layout, want.finds, seed)
 	local dressed = ShopDress.Load()
 	local folder = Instance.new("Folder")
 	folder.Name = "ContractMap"
@@ -152,8 +157,8 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		cover(block(home, "Floor", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, -0.6, box.z), WET), FLOORS[room.kind] or "Tile", floor(kind.color), { Enum.NormalId.Top })
 		if room.wide and room.kind ~= "Entrance" then -- a hanging sign, readable from both sides
 			local board = block(home, "Sign", Vector3.new(16, 3, 0.5), Vector3.new(box.x, 13, box.z), INK, { CanCollide = false, CastShadow = false })
-			sign(board, Enum.NormalId.Front, kind.name, PAPER, 170)
-			sign(board, Enum.NormalId.Back, kind.name, PAPER, 170)
+			sign(board, Enum.NormalId.Front, title(room), PAPER, 170)
+			sign(board, Enum.NormalId.Back, title(room), PAPER, 170)
 		end
 	end
 	local niche = Layout.Niche
@@ -222,8 +227,8 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		local aFirst = if alongX then a.box.z < b.box.z and link.z > a.box.z else a.box.x < b.box.x and link.x > a.box.x
 		local near, ahead = if aFirst then a else b, if aFirst then b else a
 		-- The map runs mirrored along X, so the side with the smaller X looks towards +X in the world.
-		sign(plate, if alongX then Enum.NormalId.Front else Enum.NormalId.Right, Layout.Kinds[ahead.kind].name, PAPER, 110)
-		sign(plate, if alongX then Enum.NormalId.Back else Enum.NormalId.Left, Layout.Kinds[near.kind].name, PAPER, 110)
+		sign(plate, if alongX then Enum.NormalId.Front else Enum.NormalId.Right, title(ahead), PAPER, 110)
+		sign(plate, if alongX then Enum.NormalId.Back else Enum.NormalId.Left, title(near), PAPER, 110)
 	end
 
 	if want.sealed then -- in low gravity people jump as high as the walls, so what is above them is closed too

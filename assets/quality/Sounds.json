@@ -225,6 +225,24 @@
    "faults": []
   }
  },
+ "BrainrotSong": {
+  "kind": "music",
+  "brief": "a silly nonsense song, 100 beats a minute, 16 beats, goofy nasal male voice, accordion, a hand clap exactly on every beat. Players freeze between the beats. A loop",
+  "words": "a silly nonsense song with accordion and hand claps",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "0afdfc61293d",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "9 of our other tracks fit 'a silly nonsense song with accordion and hand claps' better"
+   ]
+  }
+ },
  "CallBell": {
   "kind": "sound",
   "brief": "a small desk bell pressed once",
@@ -1329,6 +1347,45 @@
   "heard": {
    "on": "2026-12-30",
    "stamp": "6e5154116de1",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DoubleGiggle": {
+  "kind": "sound",
+  "brief": "the doppelganger gives itself away: a friendly human chuckle that turns slightly wrong at the end, funny and not scary. Tells: this is not your friend",
+  "words": "a friendly chuckle",
+  "kin": [
+   "a woman laughing"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "b974c7c68dd5",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DoubleTag": {
+  "kind": "sound",
+  "brief": "the doppelganger touches you, a quick whispered 'tag!' and a pop. Tells: you have been tagged",
+  "words": "a whispered word and a pop",
+  "kin": [
+   "a balloon popping",
+   "a person talking"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "cb78b68d53cc",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -2677,18 +2734,15 @@
   "kin": [],
   "older": "5b18df164180",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "5b18df164180",
+   "on": "2026-12-31",
+   "stamp": "c3f8b013bad7",
    "marks": {
-    "recognise": 3,
-    "loud": 6,
+    "recognise": 8,
+    "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a flamethrower 100%, not like a heavy wall grinding over the floor",
-    "too quiet, 0.04 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "OrbHum": {

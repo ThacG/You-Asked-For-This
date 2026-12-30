@@ -8,6 +8,7 @@ local Field = require(script.Parent.Parent.Open.Field)
 local Floor = require(script.Parent.Parent.Floor)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
+local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
 local Soils = require(script.Parent.Parent.Open.Soils)
 local Tomb = require(script.Parent.Tomb)
@@ -141,11 +142,11 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 	workspace.Terrain:WriteVoxelChannels(region, VOXEL, { SolidOccupancy = solid, SolidMaterialIndex = kind })
 end
 
-export type Options = { lamps: number?, sealed: boolean?, slick: boolean? }
+export type Options = { lamps: number?, sealed: boolean?, slick: boolean?, finds: { string }? }
 
-function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string): any
+function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: string): any
 	local layout = Field.of(id)
-	local plan: Field.Plan = layout.plan(seed)
+	local plan: Field.Plan = Secrets.add(layout.plan(seed), layout, if options then options.finds else nil, seed)
 	local land, height = plan.land, plan.height
 	local random = Random.new(seed + 23)
 	ShopDress.Load()

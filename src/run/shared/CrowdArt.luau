@@ -141,7 +141,7 @@ return {
 	Doppelganger = { -- wears somebody's avatar, see the client's Doubles. The figure is only there while no avatar has loaded.
 		rig = "Person", pace = 1, joints = PERSON, order = LIMBS, plain = figure("B9BDC6", "8B93A3", "5C6474"), double = true,
 		style = { warn = 0.8, arms = -0.3, bend = -0.3, hunch = 0, loll = 0, limp = 0, lunge = 1, stride = 0.6 },
-		sounds = { Spot = { "DevilLaugh", 0.6, 90 }, Attack = { "GhostBoo", 0.8, 90 }, Step = { "ClownStep", 0.1, 26 } },
+		sounds = { Spot = { "DoubleGiggle", 0.7, 90 }, Attack = { "DoubleTag", 0.9, 90 }, Step = { "ClownStep", 0.1, 26 } },
 	},
 	Yeti = {
 		rig = "Person", pace = 0.95, joints = PERSON, order = LIMBS, plain = figure("2F6FE0", "F4F9FF", "F4F9FF"), heavy = 0.25,

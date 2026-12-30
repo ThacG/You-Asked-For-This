@@ -41,3 +41,10 @@ make FindLegendary "$t/FindLegendary_1.mp3" loud=-18
 make FindMythic "$t/FindMythic_1.mp3" "$t/FindEpic_1.mp3 at=0.5 gain=-5 pitch=-5" "$t/FindEpic_1.mp3 at=1.0 gain=-5" "$t/FindLegendary_1.mp3 at=0.35 gain=-5" long=3.6 loud=-17 hall=0.2
 make MutationSparkle "$t/MutationSparkle_3.mp3" loud=-22
 make DeeperLift "$t/DeeperLift_1.mp3 gain=-3" "$a/RobotRoll.mp3 pitch=-8 to=2.6 fade=0.4" "$a/CallBell.mp3 at=2.6 gain=-3" loud=-20
+# second round
+[ -f "$out/OfficeShift.mp3" ] || cp "$t/OfficeShift_6.mp3" "$out/OfficeShift.mp3"                # the take as it is, louder it rated worse
+# new: the doppelganger and the brainrot
+v="$t/DoubleTag_voice.mp3"
+make DoubleTag "$v from=0.08 to=0.62" "$a/OrbPop.mp3 at=0.42 gain=-2 to=0.45 fade=0.15" loud=-20
+make DoubleGiggle "$t/DoubleGiggle_3.mp3 pitch=-2 to=1.0" "$v from=3.8 to=4.4" "$v from=3.8 to=4.1 pitch=-5 at=0.95 gain=-3" loud=-20
+# BrainrotSong: assets/.local/Tools/ears/venv/Scripts/python.exe scripts/audio/song.py BrainrotSong.mp3 takes/BrainrotSong_voice1.mp3

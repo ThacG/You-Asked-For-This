@@ -12,6 +12,7 @@ local Lands = require(script.Parent.Parent.Open.Lands)
 local Lanes = require(script.Parent.Parent.Backrooms.Lanes)
 local Maze = require(script.Parent.Parent.Backrooms.Maze)
 local Outdoors = require(script.Parent.Outdoors)
+local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
 local Styles = require(script.Parent.Styles)
 local Themes = require(script.Parent.Parent.Backrooms.Themes)
@@ -106,7 +107,7 @@ local function wayOut(plan: Maze.Plan): { [number]: any }
 	return exits
 end
 
-export type Options = { lamps: number?, sealed: boolean?, slick: boolean? }
+export type Options = { lamps: number?, sealed: boolean?, slick: boolean?, finds: { string }? }
 
 function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: string): any
 	if Lands.List[id] then -- no rooms at all
@@ -124,7 +125,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	local FLOOR, CEILING = Color3.fromHex(style.floor.color), Color3.fromHex(style.ceiling.color)
 	local UP = style.wall.high or LAMPS
 	local layout: any = if theme then Maze.of(id) else Maze
-	local plan: Maze.Plan = layout.plan(seed)
+	local plan: Maze.Plan = Secrets.add(layout.plan(seed), layout, want.finds, seed)
 	local random, lit = Random.new(seed + 23), Random.new(seed + 11)
 	ShopDress.Load()
 	local folder = Instance.new("Folder")
@@ -296,9 +297,22 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 					local side = (link.width / 2 + 3.4) * (if (link.x + link.z) % 80 == 0 then 1 else -1)
 					local plate = block(places[from], "Exit", flat(alongX, 5.4, 1.2, 0.2), Vector3.new(link.x, 8.6, link.z) + (if alongX then Vector3.xAxis else Vector3.zAxis) * side + out * 0.62, TRIM, LOOSE)
 					local face = if alongX then (if out.Z > 0 then Enum.NormalId.Back else Enum.NormalId.Front) else (if out.X > 0 then Enum.NormalId.Left else Enum.NormalId.Right)
-					sign(plate, face, theme.rooms[there.kind].name, PAPER)
+					sign(plate, face, (there :: any).name or theme.rooms[there.kind].name, PAPER)
 				end
 			end
+		end
+	end
+
+	-- A find has its name beside every way in, also where the other rooms have none.
+	for _, one in (plan :: any).finds or {} do
+		for _, link in if one.thing and not (style.names and theme) then plan.links else {} do
+			if link.a ~= one.room and link.b ~= one.room then
+				continue
+			end
+			local alongX, box = link.along == "X", plan.rooms[one.room].box
+			local out = if alongX then Vector3.new(0, 0, if link.z > box.z then 1 else -1) else Vector3.new(if link.x > box.x then 1 else -1, 0, 0)
+			local plate = block(places[if link.a == one.room then link.b else link.a], "Exit", flat(alongX, 5.4, 1.2, 0.2), Vector3.new(link.x, 8.6, link.z) + (if alongX then Vector3.xAxis else Vector3.zAxis) * (link.width / 2 + 3.4) + out * 0.62, TRIM, LOOSE)
+			sign(plate, if alongX then (if out.Z > 0 then Enum.NormalId.Back else Enum.NormalId.Front) else (if out.X > 0 then Enum.NormalId.Left else Enum.NormalId.Right), (plan.rooms[one.room] :: any).name, PAPER)
 		end
 	end
 

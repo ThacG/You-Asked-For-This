@@ -1,0 +1,409 @@
+--!strict
+-- Puts the finds of a map into its finished plan: one room gets another name and other furniture, one piece of open land becomes a zone of
+-- its own, or something lies under free ground. Nothing else moves, so every rule the generator checked still holds, and it is checked
+-- again. A plan without finds is not touched. Pure rules in map space. What exists is in shared/Finds.
+local Run = game:GetService("ReplicatedStorage").Run
+local Finds = require(Run.Finds)
+local Furniture = require(Run.Furniture)
+local Field = require(script.Parent.Parent.Open.Field)
+local Gadgets = require(script.Parent.Gadgets)
+
+local Secrets = {}
+
+-- x, z: the front of the piece, or the spot to dig. out: away from it, where people stand. thing: its number in the plan.
+export type Secret = { id: string, x: number, z: number, outX: number, outZ: number, room: number, thing: number? }
+type Box = { x: number, z: number, w: number, d: number }
+
+Secrets.Away = 100 -- from the capsule
+local GAP, STAND = 0.65, 3 -- as in Maze and Gadgets
+local HUNTER = 7 -- the biggest one that has to pass, with a stud to spare
+local WAYS = { { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } }
+
+local function meets(a: any, b: any, gap: number): boolean
+	return math.abs(a.x - b.x) < (a.w + b.w) / 2 + gap and math.abs(a.z - b.z) < (a.d + b.d) / 2 + gap
+end
+
+local function point(layout: any, x: number, z: number): number
+	return math.round(z / layout.Step) * layout.Side + math.round((x + layout.Half) / layout.Step) + 1
+end
+
+local function within(box: Box, at: any): boolean
+	return math.abs(at.x - box.x) <= box.w / 2 and math.abs(at.z - box.z) <= box.d / 2
+end
+
+-- How well people and hunters get around on the worst day, with every moving wall shut.
+type Health = { foot: { [number]: number }, lost: number, passes: { [number]: boolean }, share: number, hunter: { [number]: number } }
+local function examine(plan: any, layout: any): Health
+	local shut, moving = table.clone(plan), {}
+	shut.walls = table.clone(plan.walls)
+	for _, shift in plan.shifts or {} do
+		table.insert(shut.walls, shift.wall)
+		moving[shift.link] = true
+	end
+	local foot, hunter = layout.walk(shut, layout.Body.Player), layout.walk(shut, HUNTER)
+	local lost, open, reached = 0, 0, 0
+	for id, solid in layout.blocked(shut, layout.Body.Player) do
+		lost += if not solid and not foot[id] then 1 else 0
+	end
+	for id, solid in layout.blocked(shut, HUNTER) do
+		open += if solid then 0 else 1
+		reached += if hunter[id] then 1 else 0
+	end
+	local passes = {}
+	for i, link in plan.links do
+		passes[i] = not moving[i] and hunter[point(layout, link.x, link.z)] ~= nil
+	end
+	return { foot = foot, lost = lost, passes = passes, share = reached / math.max(1, open), hunter = hunter }
+end
+
+local function fine(plan: any, layout: any, before: Health, secret: Secret): boolean
+	local now = examine(plan, layout)
+	if now.lost > before.lost or now.share < before.share - 0.01 or not now.foot[point(layout, secret.x + secret.outX * STAND, secret.z + secret.outZ * STAND)] then
+		return false
+	end
+	for i, passed in if plan.pieces then {} else before.passes do -- open land has no openings, only the share counts there
+		if passed and not now.passes[i] then
+			return false
+		end
+	end
+	for _, list in { plan.food, plan.hides, plan.loot, { plan.chicken, plan.hunter } } do
+		for _, spot in list do
+			if not now.foot[point(layout, spot.x, spot.z)] then
+				return false
+			end
+		end
+	end
+	local den = point(layout, plan.hunter.x, plan.hunter.z)
+	if before.hunter[den] and not now.hunter[den] then
+		return false
+	end
+	if plan.pieces then
+		return Field.covered(plan) >= 0.8
+	end
+	return layout.sheltered == nil or layout.sheltered(plan, now.foot)
+end
+
+-- Ordinary loot makes room for it. Everything else that lies around is kept clear of new pieces.
+local function loot(plan: any, secret: Secret, boxes: { Box }): { any }
+	local list = {}
+	local x, z = secret.x + secret.outX * STAND, secret.z + secret.outZ * STAND
+	for _, spot in plan.loot do
+		local clear = (spot.x - x) ^ 2 + (spot.z - z) ^ 2 >= 36
+		for _, box in boxes do
+			clear = clear and not meets(box, { x = spot.x, z = spot.z, w = 4.2, d = 4.2 }, 0)
+		end
+		if clear then
+			table.insert(list, spot)
+		end
+	end
+	return list
+end
+
+local function keep(plan: any): { Box } -- where nothing new may stand
+	local list = {}
+	for _, spots in { plan.food, plan.hides, { plan.chicken, plan.hunter } } do
+		for _, spot in spots do
+			table.insert(list, { x = spot.x, z = spot.z, w = 4.4, d = 4.4 })
+		end
+	end
+	return list
+end
+
+local function free(boxes: { { any } }, box: Box, gap: number): boolean
+	for _, list in boxes do
+		for _, other in list do
+			if meets(box, other, gap) then
+				return false
+			end
+		end
+	end
+	return true
+end
+
+-- Buildings ---------------------------------------------------------------------------------------------------
+
+type Slot = { x: number, z: number, outX: number, outZ: number, far: number }
+
+local function chamber(random: Random, plan: any, layout: any, row: Finds.Find, before: Health, taken: { [number]: boolean }): Secret?
+	local ways: { [number]: { any } }, moves = {}, {}
+	for _, shift in plan.shifts or {} do
+		moves[shift.link] = true
+	end
+	local levers = {}
+	for i, link in plan.links do
+		for _, id in { link.a, link.b } do
+			ways[id] = ways[id] or {}
+			table.insert(ways[id], link)
+			levers[id] = levers[id] or moves[i]
+		end
+	end
+	-- A dead end first: small, with few doors, and off everybody's way. A hall only when nothing else is left.
+	local rooms = {}
+	for _, room in plan.rooms do
+		local good = room.id ~= 1 and room.kind ~= "Entrance" and room.kind ~= "Corridor" and room.kind ~= "Checkouts" and not levers[room.id] and not taken[room.id]
+			and room.box.x ^ 2 + room.box.z ^ 2 >= Secrets.Away ^ 2 and not within(room.box, plan.chicken) and not within(room.box, plan.hunter)
+		for _, thing in if good then plan.things else {} do
+			good = good and not (thing.room == room.id and Gadgets.special(thing.kind))
+		end
+		if good then
+			table.insert(rooms, { room = room, score = #(ways[room.id] or {}) + (room.w * room.h - 1) * 4 + random:NextNumber(0, 1.5) })
+		end
+	end
+	table.sort(rooms, function(a, b)
+		return a.score < b.score
+	end)
+	local spots = keep(plan)
+	for _, candidate in rooms do
+		local room = candidate.room
+		local box, open, lanes = room.box, {}, {}
+		for _, link in ways[room.id] or {} do -- the same way in that Maze keeps clear
+			open[link.z * 400 + link.x] = true
+			local x, z = math.clamp(link.x, box.x - box.w / 2 + 20, box.x + box.w / 2 - 20), math.clamp(link.z, box.z - box.d / 2 + 20, box.z + box.d / 2 - 20)
+			local wide = if link.kind == "Door" then 8 else 15.2
+			table.insert(lanes, if link.along == "X" then { x = link.x, z = (link.z + z) / 2, w = wide, d = 20 } else { x = (link.x + x) / 2, z = link.z, w = 20, d = wide })
+		end
+		local slots: { Slot } = {}
+		for c = room.c, room.c + room.w - 1 do
+			for r = room.r, room.r + room.h - 1 do
+				local x, z = (c - 0.5) * layout.Cell - layout.Half, (r - 0.5) * layout.Cell
+				for _, way in WAYS do
+					local ex, ez = x - way[1] * 20, z - way[2] * 20
+					local outer = (way[1] ~= 0 and math.abs(math.abs(ex - box.x) - box.w / 2) < 1) or (way[2] ~= 0 and math.abs(math.abs(ez - box.z) - box.d / 2) < 1)
+					if outer then
+						for _, along in if open[ez * 400 + ex] then { -14, 14 } else { 0, -8, 8, -14, 14 } do
+							local sx, sz = ex + math.abs(way[2]) * along, ez + math.abs(way[1]) * along
+							local far = math.huge
+							for _, link in ways[room.id] or {} do
+								far = math.min(far, math.sqrt((link.x - sx) ^ 2 + (link.z - sz) ^ 2))
+							end
+							table.insert(slots, { x = sx, z = sz, outX = way[1], outZ = way[2], far = far - math.abs(along) * 0.2 })
+						end
+					end
+				end
+			end
+		end
+		table.sort(slots, function(a, b)
+			return if a.far ~= b.far then a.far > b.far elseif a.x ~= b.x then a.x < b.x else a.z < b.z
+		end)
+		local others = {}
+		for _, thing in plan.things do
+			if thing.room ~= room.id or thing.kind == "Pillar" or room.w * room.h > 2 then -- a hall keeps what it has
+				table.insert(others, thing)
+			end
+		end
+		local function put(kind: string, slot: Slot): any
+			local size = Finds.Sizes[kind] or Furniture.List[kind]
+			local w, d = if slot.outX == 0 then size.w else size.d, if slot.outX == 0 then size.d else size.w
+			local deep = GAP + size.d / 2
+			return { kind = kind, room = room.id, x = slot.x + slot.outX * deep, z = slot.z + slot.outZ * deep, w = w, d = d, h = size.h, turn = math.atan2(-slot.outX, slot.outZ) }
+		end
+		local function inside(thing: any): boolean
+			return math.abs(thing.x - box.x) + thing.w / 2 <= box.w / 2 - 0.6 and math.abs(thing.z - box.z) + thing.d / 2 <= box.d / 2 - 0.6
+		end
+		for s = 1, math.min(#slots, 6) do
+			local slot = slots[s]
+			local main = put(row.main :: string, slot)
+			local secret: Secret = { id = row.id, x = main.x + slot.outX * (if slot.outX == 0 then 0 else main.w / 2), z = main.z + slot.outZ * (if slot.outZ == 0 then 0 else main.d / 2), outX = slot.outX, outZ = slot.outZ, room = room.id }
+			local front = { x = secret.x + slot.outX * STAND, z = secret.z + slot.outZ * STAND, w = 6.5, d = 6.5 }
+			if not inside(main) or not free({ plan.walls, others, lanes, spots }, main, 0.1) or not free({ plan.walls, others }, { x = front.x, z = front.z, w = 4, d = 4 }, 0) then
+				continue
+			end
+			local mine = { main }
+			for _, kind in row.set or {} do
+				for _, where in slots do
+					local thing = put(kind, where)
+					if inside(thing) and free({ plan.walls, others, lanes, spots, mine, { front } }, thing, 0.3) then
+						table.insert(mine, thing)
+						break
+					end
+				end
+			end
+			while #mine > 0 do -- if somebody would be stuck, with less around it
+				local try = table.clone(plan)
+				try.things = table.move(mine, 1, #mine, #others + 1, table.clone(others))
+				try.loot = loot(plan, secret, mine)
+				if fine(try, layout, before, secret) then
+					secret.thing = #others + 1
+					plan.things, plan.loot, room.name = try.things, try.loot, row.name
+					return secret
+				end
+				table.remove(mine)
+			end
+		end
+	end
+	return nil
+end
+
+-- Open land ---------------------------------------------------------------------------------------------------
+
+-- What nothing new may close: the ways to the doors, water, and where the land ends.
+local function shut(plan: any): { Box }
+	local list = { { x = 0, z = Field.Clear.d / 2, w = Field.Clear.w, d = Field.Clear.d } }
+	for _, home in plan.homes do
+		table.insert(list, { x = home.x + home.outX * 28, z = home.z + home.outZ * 28, w = if home.outX ~= 0 then 20 else 9, d = if home.outZ ~= 0 then 20 else 9 })
+	end
+	for _, piece in plan.pieces do
+		if Furniture.List[piece.kind].square then
+			local outX, outZ = math.round(math.sin(-piece.turn)), math.round(math.cos(-piece.turn))
+			table.insert(list, { x = piece.x + outX * 50, z = piece.z + outZ * 50, w = if outX ~= 0 then 24 else 12, d = if outZ ~= 0 then 24 else 12 })
+		end
+	end
+	for _, crossing in plan.crossings or {} do
+		table.insert(list, { x = crossing.x, z = crossing.z, w = crossing.w + 8, d = crossing.d + 8 })
+	end
+	return list
+end
+
+local function dry(plan: any, x: number, z: number, wide: number): boolean
+	if plan.stream then
+		return Field.distance(plan.stream, x, z) >= Field.Bank + 3 + wide
+	elseif plan.shore then
+		return plan.shore.line - x * plan.shore.side > plan.shore.sand + 6 + wide
+	end
+	return true
+end
+
+local function zone(random: Random, plan: any, layout: any, row: Finds.Find, before: Health, taken: { [number]: boolean }): Secret?
+	local rooms, about = {}, {}
+	for _, wish in plan.land.spread do
+		about[wish.kind] = true
+	end
+	for _, room in plan.rooms do
+		if room.kind == plan.land.rest and not taken[room.id] and room.box.x ^ 2 + room.box.z ^ 2 >= Secrets.Away ^ 2 and not within(room.box, plan.chicken) and not within(room.box, plan.hunter) then
+			table.insert(rooms, room)
+		end
+	end
+	random:Shuffle(rooms)
+	local spots, closed = keep(plan), shut(plan)
+	for _, gap in { Field.Gap, 8, Field.Pass } do -- room for the biggest hunter all around it, if there is any
+		for _, room in rooms do
+			-- The dunes that stood here give way, but never what the whole place is about.
+			local pieces, things = {}, {}
+			for _, piece in plan.pieces do
+				if piece.room ~= room.id or about[piece.kind] then
+					local copy = table.clone(piece)
+					copy.things = {}
+					for _, index in piece.things do
+						local thing = table.clone(plan.things[index])
+						thing.piece = #pieces + 1
+						table.insert(things, thing)
+						table.insert(copy.things, #things)
+					end
+					table.insert(pieces, copy)
+				end
+			end
+			local others, count = table.clone(things), #pieces
+			local inner = { x = room.box.x, z = room.box.z, w = room.box.w - Field.Pass * 2, d = room.box.d - Field.Pass * 2 }
+			local mine: { any } = {}
+			local front: Box? = nil
+			local function put(kind: string, x: number, z: number, angle: number): boolean
+				local boxes = Field.boxes(kind, x, z, angle)
+				for _, box in boxes do
+					local clear = math.abs(box.x - inner.x) + box.w / 2 <= inner.w / 2 and math.abs(box.z - inner.z) + box.d / 2 <= inner.d / 2
+					if not clear or not free({ others }, box, gap) or not free({ mine }, box, 0.4) or not free({ spots, closed, { front } }, box, 0) or not dry(plan, box.x, box.z, math.sqrt(box.w ^ 2 + box.d ^ 2) / 2) then
+						return false
+					end
+				end
+				local piece = { kind = kind, room = room.id, x = x, z = z, turn = -angle, things = {} }
+				table.insert(pieces, piece)
+				for _, box in boxes do
+					local thing = { kind = kind, room = room.id, x = box.x, z = box.z, w = box.w, d = box.d, h = box.h, turn = -angle, piece = #pieces }
+					table.insert(things, thing)
+					table.insert(mine, thing)
+					table.insert(piece.things, #things)
+				end
+				return true
+			end
+			local secret: Secret? = nil
+			for _ = 1, 24 do
+				local way = WAYS[random:NextInteger(1, 4)]
+				local x, z = room.box.x + random:NextNumber(-8, 8), room.box.z + random:NextNumber(-8, 8)
+				if put(row.main :: string, x, z, math.atan2(way[1], way[2])) then
+					local first = mine[1]
+					local new: Secret = { id = row.id, x = first.x + way[1] * first.w / 2, z = first.z + way[2] * first.d / 2, outX = way[1], outZ = way[2], room = room.id, thing = pieces[count + 1].things[1] }
+					front = { x = new.x + way[1] * STAND, z = new.z + way[2] * STAND, w = 6.5, d = 6.5 }
+					secret = new
+					break
+				end
+			end
+			if not secret then
+				continue
+			end
+			for _, kind in row.set or {} do
+				for _ = 1, 30 do
+					local turn, far = random:NextNumber(0, math.pi * 2), random:NextNumber(6, 14)
+					if put(kind, mine[1].x + math.sin(turn) * far, mine[1].z + math.cos(turn) * far, random:NextInteger(0, 3) * math.pi / 2) then
+						break
+					end
+				end
+			end
+			local try = table.clone(plan)
+			try.things, try.pieces, try.loot = things, pieces, loot(plan, secret, mine)
+			if fine(try, layout, before, secret) then
+				local litter = {}
+				for _, one in plan.litter do
+					if free({ mine }, { x = one.x, z = one.z, w = 1, d = 1 }, 1) then
+						table.insert(litter, one)
+					end
+				end
+				plan.things, plan.pieces, plan.loot, plan.litter, room.name = things, pieces, try.loot, litter, row.name
+				return secret
+			end
+		end
+	end
+	return nil
+end
+
+-- Under free ground, a few steps from anything that stands there.
+local function bury(random: Random, plan: any, layout: any, row: Finds.Find, before: Health, taken: { [number]: boolean }): Secret?
+	local lists = { keep(plan), plan.things, plan.walls, if plan.pieces then shut(plan) else {} }
+	for _ = 1, 600 do
+		local room = plan.rooms[random:NextInteger(1, #plan.rooms)]
+		local box = room.box
+		local x, z = box.x + random:NextInteger(-box.w / 4 + 2, box.w / 4 - 2) * layout.Step, box.z + random:NextInteger(-box.d / 4 + 2, box.d / 4 - 2) * layout.Step
+		if room.id ~= 1 and room.wide and not taken[room.id] and x * x + z * z >= Secrets.Away ^ 2 and before.foot[point(layout, x, z)] and free(lists, { x = x, z = z, w = 5, d = 5 }, 0) and dry(plan, x, z, 3) then
+			local secret: Secret = { id = row.id, x = x, z = z, outX = 0, outZ = 1, room = room.id }
+			if before.foot[point(layout, x, z + STAND)] then
+				plan.loot = loot(plan, secret, {})
+				return secret
+			end
+		end
+	end
+	return nil
+end
+
+-- finds: what Finds.roll said. The plan gets a list called finds, and stays exactly as it was when there are none.
+function Secrets.add(plan: any, layout: any, finds: { string }?, seed: number): any
+	local taken: { [number]: boolean } = {}
+	local list: { Secret } = {}
+	for _, id in finds or {} do
+		local row = Finds.Rows[id]
+		if not row or row.built then
+			continue
+		end
+		local random, before = Finds.dice(id .. "Place", seed), examine(plan, layout)
+		local secret = if row.act == "Dig" then bury(random, plan, layout, row, before, taken)
+			elseif plan.pieces then zone(random, plan, layout, row, before, taken)
+			else chamber(random, plan, layout, row, before, taken)
+		if secret then
+			for _, other in list do -- the things have been counted again, and its own piece is the first one there
+				if other.thing then
+					for i, thing in plan.things do
+						if thing.kind == Finds.Rows[other.id].main and thing.room == other.room then
+							other.thing = i
+							break
+						end
+					end
+				end
+			end
+			taken[secret.room] = true
+			table.insert(list, secret)
+		end
+	end
+	if #list > 0 then
+		plan.finds = list
+	end
+	return plan
+end
+
+return Secrets

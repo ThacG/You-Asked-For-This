@@ -28,7 +28,7 @@ Every item keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate, a
 | B | Low gravity in the space station: the ceiling was too low | **Done.** Rooms are 28 studs high, a jump goes 21 and lasts 1.6 seconds. Tested in Studio. Every indoor place is taller too when the written problem is low gravity |
 | C | Everything on a map can break: outer walls, rocks, huts and the tomb too | **Done.** Everything but the ground, the edge, the pyramid itself and 26 studs around the capsule. Played in Studio: city houses, desert, school |
 | D | Monsters of every size, up to bigger than the kaiju. Big ones break more | **Done.** Small to giant (up to 96 studs), by dice and by word: "giant bear" typed into the form gives a giant bear. Played in Studio with one player |
-| E | Special finds: things that belong to one place and have their own chance, from always (the pyramid) over 20% (a treasure room in the cavern) to 1% (a buried treasure). Some places keep a fixed one | Planned, comes with the cavern and the graveyard, then the older places |
+| E | Special finds: things that belong to one place and have their own chance, from always (the pyramid) over 20% (a treasure room in the cavern) to 1% (a buried treasure). Some places keep a fixed one | In the game for twelve places, see [FINDS.md](FINDS.md). Four kinds tried in Studio with one player: secret way, buried chest, crystal ball, quiet room. Eleven still need their own model. The cavern and the graveyard have theirs prepared |
 
 ## Waiting for Thac
 

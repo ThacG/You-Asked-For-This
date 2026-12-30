@@ -1,0 +1,285 @@
+--!strict
+-- What the rare finds of a map do. Finds has the rows, Secrets put them into the plan, FindController shows them. Everything is decided
+-- here: who is close enough, how often it works, what comes out. In Studio the Workspace attribute DevFind forces one.
+local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
+local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Access = require(script.Parent.Parent.DepthAccess)
+local Body = require(script.Parent.Parent.Body)
+local CapsuleService = require(script.Parent.CapsuleService)
+local CreatureService = require(script.Parent.CreatureService)
+local Finds = require(ReplicatedStorage.Run.Finds)
+local LootArt = require(ReplicatedStorage.Run.LootArt)
+local RunConfig = require(ReplicatedStorage.Run.RunConfig)
+local ShopDress = require(script.Parent.Parent.Maps.ShopDress)
+local StateService = require(script.Parent.StateService)
+local StorageService = require(script.Parent.StorageService)
+local World = require(script.Parent.DepthWorld)
+
+local FindService = {}
+
+FindService.Target = nil :: (() -> Vector3?)? -- set by ContractService: where the objective is
+
+type Item = {
+	row: Finds.Find, act: { [string]: any }, at: any, part: BasePart, prompt: ProximityPrompt, home: Instance?, stand: CFrame,
+	used: number, readyAt: number, met: boolean, gone: boolean, had: { [number]: boolean },
+}
+type Scene = { map: any, ctx: any, reward: number, random: Random, items: { Item }, lookAt: number, seeUntil: number, hushUntil: number, hush: number }
+local scene: Scene?
+
+local BEAT = 0.5 -- seconds between two looks around
+
+local function everybody(reason: string)
+	for _, player in Players:GetPlayers() do
+		StateService.Tell(player, reason)
+	end
+end
+
+local function close(item: Item)
+	item.gone, item.prompt.Enabled = true, false
+	item.part:SetAttribute("Gone", true)
+end
+
+local function did(item: Item) -- clients show it once for every count
+	item.part:SetAttribute("Did", (item.part:GetAttribute("Did") or 0) + 1)
+end
+
+local acts: { [string]: (Scene, Item, Player?) -> () } = {}
+
+function acts.Chest(now, item, player)
+	if item.used > 0 then
+		return
+	end
+	item.used = 1
+	did(item)
+	close(item)
+	local kinds = Finds.gifts(item.row, now.random, if RunService:IsStudio() then nil else LootArt.ready)
+	for i, kind in kinds do
+		local x = item.at.x + item.at.outX * 3 + item.at.outZ * (i - (#kinds + 1) / 2) * 1.9
+		local z = item.at.z + item.at.outZ * 3 + item.at.outX * (i - (#kinds + 1) / 2) * 1.9
+		local at = now.map.place(Vector3.new(x, LootArt.height(kind) / 2 - 0.05, z)) * CFrame.Angles(0, now.random:NextNumber(0, 6.28), 0)
+		StorageService.Spawn(kind, math.floor(RunConfig.Loot[kind].value * now.reward + 0.5), at)
+	end
+	if player then
+		StateService.Tell(player, "FindOpened")
+	end
+end
+
+function acts.Dig(now, item, player)
+	if item.used == 0 then
+		ShopDress.Put(now.map.folder, "TreasureChestOpen", now.map.place(Vector3.new(item.at.x, -0.6, item.at.z)), nil, true) -- half out of the ground
+		CreatureService.Noise("Clatter", item.part.Position, 50)
+		acts.Chest(now, item, player)
+	end
+end
+
+function acts.Feast(_, item, player)
+	local ate = false
+	for _, mate in Players:GetPlayers() do
+		local humanoid = Body.humanoid(mate)
+		if humanoid and not item.had[mate.UserId] and humanoid.Health < humanoid.MaxHealth and Body.near(mate, item.part.Position, item.act.reach) then
+			item.had[mate.UserId], ate = true, true
+			humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + item.act.heal)
+			mate:SetAttribute("Fed", (mate:GetAttribute("Fed") or 0) + 1)
+			StateService.Tell(mate, "FindFed")
+		end
+	end
+	if ate then
+		did(item)
+	elseif player then
+		StateService.Tell(player, "FindFull")
+	end
+end
+
+-- With the objective, a teammate or a bag of the task nobody fits through, so it never replaces the way home.
+local function laden(player: Player): boolean
+	return player:GetAttribute("Carrying") ~= nil or (player:GetAttribute("TaskBag") or 0) > 0
+end
+
+function acts.Way(now, item, player)
+	if not player then
+		return
+	elseif item.had[player.UserId] then
+		StateService.Tell(player, "FindWayUsed")
+		return
+	elseif laden(player) then
+		StateService.Tell(player, "ArmsFull")
+		return
+	end
+	item.had[player.UserId] = true
+	local side = ({ 0, 3.5, -3.5, 7 })[item.used % 4 + 1]
+	item.used += 1
+	did(item)
+	player:SetAttribute("Dip", workspace:GetServerTimeNow()) -- their screen goes dark for a moment, see PlaceController
+	task.delay(0.28, function()
+		local character = player.Character
+		if scene ~= now or not character or not World.ready(now.ctx, player) or laden(player) then
+			item.had[player.UserId] = nil -- it did not happen
+			return
+		end
+		Body.unseat(character)
+		character:PivotTo(now.map.place(Vector3.new(side, 3, 8)))
+		StateService.Tell(player, "FindWay")
+	end)
+end
+
+local function pause(item: Item, clock: number)
+	item.used += 1
+	did(item)
+	if item.used >= item.act.uses then
+		close(item)
+	else
+		item.readyAt, item.prompt.Enabled = clock + item.act.rest, false
+		item.part:SetAttribute("Rest", item.readyAt)
+	end
+end
+
+function acts.Fortune(now, item)
+	local clock = workspace:GetServerTimeNow()
+	now.seeUntil = clock + item.act.lasts
+	pause(item, clock)
+	everybody("FindSeen")
+end
+
+function acts.Hush(now, item)
+	local clock = workspace:GetServerTimeNow()
+	now.hushUntil, now.hush = clock + item.act.lasts, item.act.sight
+	pause(item, clock)
+	everybody("FindHush")
+end
+
+-- Where everything is, for as long as it lasts. Sent, because far away models do not exist on every client.
+local function reveal(now: Scene)
+	local list = {}
+	local function add(at: Vector3, kind: string)
+		table.insert(list, { x = math.round(at.X), y = math.round(at.Y), z = math.round(at.Z), k = kind })
+	end
+	local target = if FindService.Target then FindService.Target() else nil
+	if target then
+		add(target, "Goal")
+	end
+	for _, beast in CreatureService.Hunters() do
+		add(now.map.place(Vector3.new(beast.x, 5, beast.z)).Position, "Hunter")
+	end
+	now.map.folder:SetAttribute("Revealed", HttpService:JSONEncode(list))
+end
+
+function FindService.Unload()
+	local now = scene
+	scene = nil
+	if now then
+		now.ctx.live = false
+		if now.hushUntil > 0 then
+			CreatureService.Haze(1)
+		end
+		for _, item in now.items do
+			item.part:Destroy()
+		end
+	end
+end
+
+-- What this contract has. ContractService hands it to the builder of the map.
+function FindService.Roll(sheet: any): { string }
+	return Finds.roll(sheet.spec.location, sheet.depth, sheet.seed, World.dev("Find"))
+end
+
+-- After CreatureService. The map was built from a plan with the finds in it.
+function FindService.Load(map: any, sheet: any)
+	FindService.Unload()
+	local plan = map.plan
+	if not plan or not plan.finds then
+		return
+	end
+	local now: Scene = {
+		map = map, reward = RunConfig.depth(sheet.depth).reward, random = Random.new(sheet.seed + 1301), items = {}, lookAt = 0, seeUntil = 0, hushUntil = 0, hush = 1,
+		ctx = { map = map, sheet = sheet, live = true, open = false, deadline = math.huge, access = Access.new() },
+	}
+	for _, at in plan.finds do
+		local row = Finds.Rows[at.id]
+		local act = Finds.Acts[row.act]
+		local part = Instance.new("Part")
+		part.Name, part.Size, part.Transparency = "Find", Vector3.new(1, 1, 1), 1
+		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, false
+		part.CFrame = map.place(Vector3.new(at.x + at.outX * 0.6, if at.thing then 3 else 0.4, at.z + at.outZ * 0.6))
+		part:SetAttribute("Find", at.id)
+		local item: Item
+		local prompt = World.prompt(now.ctx, part, row.name, act.action, act.hold, function(player)
+			if scene == now and not item.gone and workspace:GetServerTimeNow() >= item.readyAt then
+				acts[row.act](now, item, player)
+			end
+		end)
+		if row.act == "Dig" then
+			prompt.ObjectText, prompt.MaxActivationDistance = "Something shiny", 6
+		end
+		item = {
+			row = row, act = act, at = at, part = part, prompt = prompt, home = if at.thing then map.homes[at.thing] else nil,
+			stand = map.place(Vector3.new(at.x + at.outX * 3, 0, at.z + at.outZ * 3)), used = 0, readyAt = 0, met = false, gone = false, had = {},
+		}
+		CollectionService:AddTag(part, "Find")
+		part.Parent = map.folder
+		table.insert(now.items, item)
+	end
+	scene = now
+end
+
+function FindService.Open(deadline: number)
+	if scene then
+		scene.ctx.open, scene.ctx.deadline = true, deadline
+	end
+end
+
+function FindService.Step(clock: number)
+	local now = scene
+	if not now or not now.ctx.open or clock < now.lookAt then
+		return
+	end
+	now.lookAt = clock + BEAT
+	for _, item in now.items do
+		if not item.gone and item.home and item.home:GetAttribute("Broken") then -- something ran through it
+			if item.row.act == "Chest" then
+				acts.Chest(now, item) -- and everything rolls out
+			else
+				close(item)
+			end
+		end
+		if not item.gone and not item.prompt.Enabled and clock >= item.readyAt then
+			item.prompt.Enabled = true
+			item.part:SetAttribute("Rest", nil)
+		end
+		if not item.met and not item.gone then
+			for _, player in Players:GetPlayers() do
+				local root = Body.root(player)
+				if root and not CapsuleService.Contains(root.Position) and (root.Position - item.part.Position).Magnitude <= item.act.near then
+					item.met = true
+					item.part:SetAttribute("Met", true)
+					everybody("Find" .. item.row.id)
+					break
+				end
+			end
+		end
+	end
+	if now.seeUntil > 0 then
+		if clock < now.seeUntil then
+			reveal(now)
+		else
+			now.seeUntil = 0
+			now.map.folder:SetAttribute("Revealed", nil)
+		end
+	end
+	if now.hushUntil > 0 then
+		local on = clock < now.hushUntil
+		CreatureService.Haze(if on then now.hush else 1)
+		if not on then
+			now.hushUntil = 0
+		end
+	end
+end
+
+function FindService.Look(): any -- for tests
+	return scene
+end
+
+return FindService

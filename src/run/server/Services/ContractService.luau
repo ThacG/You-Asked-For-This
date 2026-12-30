@@ -11,6 +11,7 @@ local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local CreatureArt = require(ReplicatedStorage.Run.CreatureArt)
 local CreatureService = require(script.Parent.CreatureService)
 local CurseService = require(script.Parent.CurseService)
+local FindService = require(script.Parent.FindService)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local Floor = require(script.Parent.Parent.Floor)
 local GiantService = require(script.Parent.GiantService)
@@ -221,6 +222,7 @@ function ContractService.Unload()
 	end
 	PlaceService.Unload()
 	PyramidService.Unload()
+	FindService.Unload()
 	TrickService.Unload()
 	ProblemService.Unload()
 	SurpriseService.Unload()
@@ -283,7 +285,7 @@ function ContractService.Load(newSheet: any)
 	end
 	local maps = script.Parent.Parent.Maps
 	local builder = if sheet.spec.location ~= "Supermarket" then maps.Rooms elseif big then maps.BigShop else maps.Supermarket
-	map = (require :: any)(builder).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery") }, sheet.spec.location)
+	map = (require :: any)(builder).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery"), finds = FindService.Roll(sheet) }, sheet.spec.location)
 	if not map.seconds and sheet.spec.target ~= "Duck" then -- the first shop only has birds
 		sheet.spec = table.clone(sheet.spec)
 		sheet.spec.target = "Chicken"
@@ -357,6 +359,7 @@ function ContractService.Load(newSheet: any)
 		ShiftService.Load(map, sheet.seed)
 		PlaceService.Load(map, sheet.spec.location, sheet.seed, RunConfig.depth(sheet.depth).reward)
 		PyramidService.Load(map, sheet.seed, RunConfig.depth(sheet.depth).reward)
+		FindService.Load(map, sheet)
 		GiantService.Load(map, sheet)
 		map.folder:SetAttribute("Echoes", has("Echoes"))
 	else
@@ -410,6 +413,7 @@ function ContractService.Open(now: number)
 	ShiftService.Open(now)
 	PlaceService.Open(now)
 	PyramidService.Open(now)
+	FindService.Open(round.deadline)
 	SurpriseService.Open(now, sheet.seconds)
 	GiantService.Open(now)
 	ProblemService.Open(now)
@@ -589,6 +593,7 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	ShiftService.Step(now, ContractService.Target() ~= "Loose")
 	PlaceService.Step(now)
 	PyramidService.Step(now)
+	FindService.Step(now)
 	SurpriseService.Step(now, ContractService.Target() ~= "Loose", round.leaveAt ~= nil)
 	GiantService.Step(now)
 	ProblemService.Step(now)
@@ -659,6 +664,10 @@ function ContractService.Start()
 	TrickService.Hit = trick
 	PlaceService.Hit = trick
 	PyramidService.Hit = trick
+	FindService.Target = function(): Vector3?
+		local body = bird and bird.Parent and bird.PrimaryPart
+		return if body and not delivered then body.Position else nil
+	end
 	TrickService.Throw = throw
 	TrickService.Drop = function(player)
 		ContractService.PutDown(player)

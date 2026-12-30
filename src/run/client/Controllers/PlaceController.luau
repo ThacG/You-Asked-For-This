@@ -318,7 +318,7 @@ end
 
 -- The way through the wall: black for a moment, on this screen only.
 local function passage()
-	if not player:GetAttribute("Passage") then
+	if not player:GetAttribute("Dip") then
 		return
 	end
 	local gui, sheet = Kit.gui("Passage", 45), Instance.new("Frame")
@@ -572,7 +572,7 @@ end
 
 function PlaceController.Start()
 	player:GetAttributeChangedSignal("Hidden"):Connect(hide)
-	player:GetAttributeChangedSignal("Passage"):Connect(passage)
+	player:GetAttributeChangedSignal("Dip"):Connect(passage)
 	UserInputService.JumpRequest:Connect(function()
 		if player:GetAttribute("Hidden") then
 			getOut()

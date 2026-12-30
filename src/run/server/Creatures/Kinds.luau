@@ -170,7 +170,7 @@ Kinds.Hurts = {
 	Bite = { 35 }, Charge = { 45 },
 	Grabbed = { 16, slow = 1 }, Chilled = { 25, slow = 3 }, Statue = { 45 }, Honked = { 35 }, Webbed = { 25, slow = 2.5 }, Jaws = { 45 }, Zapped = { 22 }, Slimed = { 20, slow = 2.5 },
 	Boned = { 20 }, Drained = { 24 }, Abducted = { 18 }, Howled = { 0, slow = 1.6 }, Clawed = { 30 }, Lassoed = { 16, slow = 1.2 }, Frogged = { 12 }, Cannon = { 32 }, Shadowed = { 28 }, Starred = { 14 },
-	Torched = { 28 }, Scorched = { 8 }, Quaked = { 28, slow = 1 }, Hurled = { 30 }, Swallowed = { 12 }, Stung = { 9 }, Orbed = { 26 }, Caged = { 30 }, Frozen = { 14 }, Copied = { 34 }, Stomped = { 16 },
+	Torched = { 28 }, Scorched = { 8 }, Quaked = { 28, slow = 1 }, Hurled = { 30 }, Swallowed = { 12 }, Stung = { 9 }, Orbed = { 26 }, Caged = { 30 }, Frozen = { 14 }, Copied = { 42 }, Stomped = { 16 },
 } :: { [string]: { [any]: number } }
 Kinds.Slow = 0.6 -- of your usual speed
 Kinds.Frog = { lasts = 7, size = 0.5, legs = 0.9 } -- what a flask turns you into
@@ -182,7 +182,7 @@ Kinds.Orb = { pace = 14.6, deeper = 0.5, turn = 1.5, lasts = 5.5, daze = 5 } -- 
 Kinds.Cage = { half = 0.6, closes = 2.3, room = 5 } -- half: of the gap in the ring, as an angle. room: how much free ground has to be behind the gap
 Kinds.Belly = { lasts = 6, squeeze = 2.5, wriggles = 7 } -- squeeze: health a second. wriggles: jumps until a snake gives up
 Kinds.Ice = { lasts = 3, touch = 5, after = 1.5 } -- touch: a colleague this close breaks it. after: seconds in which nobody freezes again
-Kinds.Fake = { far = 20, near = 11.5, creeps = 0.3, blank = 8 } -- how far behind somebody a doppelganger strolls, and how much closer it gets every second. blank: seconds without a face for whoever it copied
+Kinds.Fake = { far = 20, near = 7, creeps = 0.45, blank = 8 } -- how far behind somebody a doppelganger strolls, and how much closer it gets every second, so it dares to attack after about twenty seconds behind the same person. blank: seconds without a face for whoever it copied
 Kinds.Chorus = { beat = 0.6, falls = 0.95, most = 6 } -- a stomp on every beat of RunConfig.Song, and how long each one is announced
 Kinds.Fire = { lasts = 10, hurts = 8, spreads = 2.6, far = 7, most = 12, wet = 0.3, floor = 4.5 } -- burning furniture. far: the gap it jumps to the next thing. most: things per fire. wet: how much of the time is left in a flood
 

@@ -447,7 +447,7 @@ acts.Passages = {
 		local other = now.spots[index].at.pair :: number
 		rest(now, index, now.row.rest)
 		rest(now, other, now.row.rest)
-		player:SetAttribute("Passage", workspace:GetServerTimeNow()) -- their screen goes dark for a moment
+		player:SetAttribute("Dip", workspace:GetServerTimeNow()) -- their screen goes dark for a moment
 		task.delay(0.28, function()
 			if job == now and Body.root(player) then
 				stand(player, now.spots[other].stand)

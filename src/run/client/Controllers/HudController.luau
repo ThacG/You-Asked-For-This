@@ -594,6 +594,8 @@ local function buildToast()
 	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, tape)
 	toastTitle = text(memo, "", 62, 5, 350, 26, 20, Hardware.INK)
 	toastLine = text(memo, "", 62, 30, 350, 20, 15, Kit.SLATE, nil, Kit.BOLD)
+	toastLine.TextScaled = true -- long ones get smaller and are never cut off
+	make("UITextSizeConstraint", { MaxTextSize = toastLine.TextSize, MinTextSize = 10 }, toastLine)
 	toastTitle.ZIndex, toastLine.ZIndex = 4, 4
 end
 
