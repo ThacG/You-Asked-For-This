@@ -17,15 +17,15 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 13 | 6.5 | 1 | 2 | 0 |
-| [Characters](#characters) | 52 | 6.8 | 12 | 9 | 0 |
+| [Places](#places) | 15 | 6.8 | 3 | 2 | 0 |
+| [Characters](#characters) | 52 | 7.4 | 22 | 2 | 0 |
 | [Models](#models) | 605 | 7.0 | 161 | 89 | 37 |
 | [Screens](#screens) | 12 | 8.9 | 12 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
-| [Sounds](#sounds) | 197 | 8.6 | 183 | 14 | 0 |
+| [Sounds](#sounds) | 214 | 8.7 | 207 | 7 | 0 |
 | [Music](#music) | 25 | 8.0 | 22 | 0 | 3 |
-| [Concept art](#concept-art) | 27 | 9.0 | 27 | 0 | 0 |
+| [Concept art](#concept-art) | 39 | 8.9 | 39 | 0 | 0 |
 
 ## Make these again first
 
@@ -33,29 +33,15 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak |
 | ---: | --- | --- |
-| **3.5** | Cheese (characters) | a yellow box with rings on it. Needs a wedge with real holes. |
-| **4** | Fish (characters) | a round orange blob with a mouth. Needs a body, a tail and fins you see from every side. |
 | **4** | Alien Chatter (sounds) | sounds like a witch cackling 91%, not like an alien talking |
-| **4** | Car Bump (sounds) | sounds like a whoosh 84%, not like a car bumping into something |
-| **4** | Gravity On (sounds) | sounds like an electric zap 100%, not like a machine powering up; too quiet, 0.18 of 1 at its loudest; cut off at the end |
-| **4** | Monkey Chatter (sounds) | sounds like a crocodile hissing 100%, not like a monkey chattering |
 | **4** | Office Shift (sounds) | sounds like a flamethrower 100%, not like a heavy wall grinding over the floor; too quiet, 0.04 of 1 at its loudest |
-| **4** | Orb Hum (sounds) | sounds like an electric zap 76%, not like a magic orb humming; too quiet, 0.14 of 1 at its loudest |
 | **4** | Penguin Honk (sounds) | sounds like a witch cackling 99%, not like a penguin calling |
-| **4** | Problem Whistle (sounds) | sounds like steam hissing 89%, not like a referee whistle |
-| **4** | Rabbit Squeak (sounds) | sounds like a crocodile hissing 99%, not like a small animal squeaking; too quiet, 0.02 of 1 at its loudest |
 | **4** | Room (sounds) | sounds like a piano 75%, not like a quiet office at night; too quiet, 0.02 of 1 at its loudest |
-| **4** | Saucer Beam (sounds) | sounds like a sword 75%, not like a flying saucer beam |
+| **4** | Sand Pour Loop (sounds) | sounds like plastic bag crinkling 67%, not like sand pouring |
 | **4** | Scorpion Nest (sounds) | sounds like a snake hissing 100%, not like many insects skittering |
 | **4** | Shop Power Cut (sounds) | sounds like a cannon 97%, not like the power of a building failing |
-| **4** | Skeleton Spot (sounds) | sounds like a trombone 93%, not like a skeleton shrieking and rattling; sounds small |
-| **4.5** | Phone (characters) | a flat slab with a mouth |
-| **5** | Money (characters) | a plain sack with a small dollar sign |
-| **5** | Banana (characters) | short and thick, the peel looks stuck on |
 | **5.5** | City (places) | good skyline and shop fronts, but it is made of square rooms and not of streets, and the towers are boxes |
 | **5.5** | Castle (places) | good stone and torch light, but a castle in name only: square yards, no gate, no keep, no height |
-| **5.5** | Homework (characters) | you can read it, but it is only a box |
-| **5.5** | Sock (characters) | reads as a Christmas stocking |
 | **5.5** | Bees (characters) | the queen's crown is far too big and hides her face |
 | **5.5** | Rabbit (characters) | plain and stiff, little fur, nothing of its own |
 
@@ -75,7 +61,9 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **6.5** | [Station](../assets/previews/Place_Station.jpg) | clean and readable, but no view of space, which is the whole point of a space station | first look |
 | **7** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | the best of the older places: wet floor, red emergency light, full shelves. The outer walls are plain. | first look |
 | **7.5** | [Capsule](../assets/previews/Capsule_Docked.jpg) | full of detail and jokes, and you know it is yours. Metal and paint have no wear yet. | first look |
+| **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
 | **8.7** | [Desert](../assets/previews/Desert_Play1.jpg) | far dunes have a white sheen against the sun; the back of the trading post is a plain wall; played by one player only | gate |
+| **8.7** | [Forest](../assets/previews/Place_Forest.jpg) | leaves of the big pines are large flat faces when you stand right under them | gate |
 
 ## Characters
 
@@ -83,17 +71,8 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **3.5** | Cheese | a yellow box with rings on it. Needs a wedge with real holes. | first look |
-| **4** | Fish | a round orange blob with a mouth. Needs a body, a tail and fins you see from every side. | first look |
-| **4.5** | Phone | a flat slab with a mouth | first look |
-| **5** | Banana | short and thick, the peel looks stuck on | first look |
-| **5** | Money | a plain sack with a small dollar sign | first look |
 | **5.5** | Bees | the queen's crown is far too big and hides her face | first look |
-| **5.5** | Homework | you can read it, but it is only a box | first look |
 | **5.5** | Rabbit | plain and stiff, little fur, nothing of its own | first look |
-| **5.5** | Sock | reads as a Christmas stocking | first look |
-| **6** | Cake | the icing hangs down like fingers | first look |
-| **6** | Coffee | clean and simple, nothing special | first look |
 | **6** | Diamond | clear at a glance, plain | first look |
 | **6** | Shark | two thin fins stand on its head like ears | first look |
 | **6** | Slime | good idea with things inside, plain outline | first look |
@@ -103,7 +82,6 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **6.5** | Donut | good shape, simple | first look |
 | **6.5** | Monkey | good face, stands like a dog | first look |
 | **6.5** | Pig | friendly, the body is one ball | first look |
-| **6.5** | Pizza | clear, toppings are few | first look |
 | **6.5** | Taco | good salad, the shell is flat | first look |
 | **7** | Burger | clear layers, good shape | first look |
 | **7** | Cow | the glasses make it, the body is one ball | first look |
@@ -134,7 +112,17 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8** | Spider | scary and funny in its shoes | first look |
 | **8** | Statue | looks like stone, the bird on the hat | first look |
 | **8** | Vampire | cape and face are strong | first look |
+| **8.4** | Banana | The bend is hidden from the front, the peel tips are blunter than drawn | gate |
+| **8.4** | Cake | The jam is thinner and the sponge smoother than drawn, and the eyes sit lower because their joint is fixed | gate |
+| **8.4** | Coffee | Steam is solid, the splash is stubbier than drawn and the cup has no dents | gate |
+| **8.4** | Fish | The bowl is solid because the game has no clear glass for it, and the fins are stiffer than the veils in the picture | gate |
+| **8.4** | Pizza | The drips are thicker and the browning of the cheese is weaker than drawn | gate |
+| **8.5** | Cheese | The bite at the thin end is seen from the side more than from the front, and the rind is straighter than in the picture | gate |
 | **8.5** | Kaiju | Thac's pick, strong outline and crystals | first look |
+| **8.6** | Money | Sack weave is softer than drawn, one bow end comes close to the left eye | gate |
+| **8.7** | Phone | The bumper corners are rounder than drawn and the back is plain | gate |
+| **8.7** | Sock | The smile sits half behind the eyes and the knit is finer than drawn | gate |
+| **8.9** | Homework | Worn edges are only at two corners | gate |
 
 ## Models
 
@@ -403,26 +391,20 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **4** | Alien Chatter | sounds like a witch cackling 91%, not like an alien talking | computer |
-| **4** | Car Bump | sounds like a whoosh 84%, not like a car bumping into something | computer |
-| **4** | Gravity On | sounds like an electric zap 100%, not like a machine powering up; too quiet, 0.18 of 1 at its loudest; cut off at the end | computer |
-| **4** | Monkey Chatter | sounds like a crocodile hissing 100%, not like a monkey chattering | computer |
 | **4** | Office Shift | sounds like a flamethrower 100%, not like a heavy wall grinding over the floor; too quiet, 0.04 of 1 at its loudest | computer |
-| **4** | Orb Hum | sounds like an electric zap 76%, not like a magic orb humming; too quiet, 0.14 of 1 at its loudest | computer |
 | **4** | Penguin Honk | sounds like a witch cackling 99%, not like a penguin calling | computer |
-| **4** | Problem Whistle | sounds like steam hissing 89%, not like a referee whistle | computer |
-| **4** | Rabbit Squeak | sounds like a crocodile hissing 99%, not like a small animal squeaking; too quiet, 0.02 of 1 at its loudest | computer |
 | **4** | Room | sounds like a piano 75%, not like a quiet office at night; too quiet, 0.02 of 1 at its loudest | computer |
-| **4** | Saucer Beam | sounds like a sword 75%, not like a flying saucer beam | computer |
+| **4** | Sand Pour Loop | sounds like plastic bag crinkling 67%, not like sand pouring | computer |
 | **4** | Scorpion Nest | sounds like a snake hissing 100%, not like many insects skittering | computer |
 | **4** | Shop Power Cut | sounds like a cannon 97%, not like the power of a building failing | computer |
-| **4** | Skeleton Spot | sounds like a trombone 93%, not like a skeleton shrieking and rattling; sounds small | computer |
 
-<details><summary>183 sounds that are good enough</summary>
+<details><summary>207 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **8** | Dinosaur Roar 2 | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Monkey Scream | sounds like a crocodile hissing 86%, not like a monkey screaming | computer |
+| **8** | Problem Whistle | sounds like a monkey screaming 71%, not like a referee whistle | computer |
 | **8** | Surprise Rumble | sounds like metal crashing 88%, not like a building rumbling and shaking | computer |
 | **8** | Zombie Step | sounds like a drum hit 84%, not like a dragging footstep | computer |
 | **8.4** | Clown Jingle | too quiet, 0.18 of 1 at its loudest | computer |
@@ -430,6 +412,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Bear Roar |  | computer |
 | **8.5** | Bees Angry |  | computer |
 | **8.5** | Call Bell |  | computer |
+| **8.5** | Camera Shutter |  | computer |
+| **8.5** | Car Bump |  | computer |
 | **8.5** | Cat Caught |  | computer |
 | **8.5** | Cat Meow | too quiet, 0.14 of 1 at its loudest | computer |
 | **8.5** | Cat Purr |  | computer |
@@ -446,6 +430,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Clown Pop |  | computer |
 | **8.5** | Clown Step |  | computer |
 | **8.5** | Coin Jingle |  | computer |
+| **8.5** | Contract Stamp |  | computer |
 | **8.5** | Dinosaur Snap 2 |  | computer |
 | **8.5** | Dog Bark |  | computer |
 | **8.5** | Dog Whine |  | computer |
@@ -453,24 +438,33 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Duck Quack |  | computer |
 | **8.5** | Film Arrive |  | computer |
 | **8.5** | Film Drift |  | computer |
+| **8.5** | Find Epic |  | computer |
+| **8.5** | Find Legendary |  | computer |
 | **8.5** | Fire Light |  | computer |
 | **8.5** | Flask Smash |  | computer |
 | **8.5** | Frog Ribbit |  | computer |
 | **8.5** | Gate Bonk |  | computer |
 | **8.5** | Gate Slam |  | computer |
 | **8.5** | Globe |  | computer |
+| **8.5** | Gravity On |  | computer |
 | **8.5** | Ice Break |  | computer |
+| **8.5** | Invite Knock |  | computer |
 | **8.5** | Laser Alarm |  | computer |
 | **8.5** | Lever Pull |  | computer |
+| **8.5** | Light Lock |  | computer |
 | **8.5** | Locker Door |  | computer |
 | **8.5** | Loot Thud |  | computer |
 | **8.5** | Lunchbox |  | computer |
+| **8.5** | Machine Wake |  | computer |
+| **8.5** | Monkey Chatter |  | computer |
 | **8.5** | Mummy Groan |  | computer |
 | **8.5** | Mummy Wrap |  | computer |
+| **8.5** | Mutation Sparkle |  | computer |
 | **8.5** | Ninja Hiya |  | computer |
 | **8.5** | Ninja Star |  | computer |
 | **8.5** | Offer Chime |  | computer |
 | **8.5** | Office Hum |  | computer |
+| **8.5** | Orb Hum | too quiet, 0.17 of 1 at its loudest | computer |
 | **8.5** | Orb Pop |  | computer |
 | **8.5** | Pad Step |  | computer |
 | **8.5** | Phone Ring |  | computer |
@@ -480,14 +474,19 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Problem Splash |  | computer |
 | **8.5** | Problem Swap |  | computer |
 | **8.5** | Problem Yawn |  | computer |
+| **8.5** | Purchase Denied |  | computer |
+| **8.5** | Purchase Done |  | computer |
+| **8.5** | Rabbit Squeak |  | computer |
 | **8.5** | Robot Alarm |  | computer |
 | **8.5** | Robot Beep |  | computer |
 | **8.5** | Robot Roll |  | computer |
 | **8.5** | Room Hospital |  | computer |
 | **8.5** | Room Museum |  | computer |
 | **8.5** | Room Station |  | computer |
+| **8.5** | Saucer Beam |  | computer |
 | **8.5** | Saucer Hum |  | computer |
 | **8.5** | Shop Closing |  | computer |
+| **8.5** | Skeleton Spot |  | computer |
 | **8.5** | Slime Blorp | too quiet, 0.16 of 1 at its loudest | computer |
 | **8.5** | Slime Splat |  | computer |
 | **8.5** | Slime Squish |  | computer |
@@ -519,6 +518,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.8** | Room Castle |  | computer |
 | **9** | Dinosaur Grunt |  | computer |
 | **9** | Dinosaur Roar | Thac on 30 December: good, and better than DinosaurRoar2. No number was given | Thac |
+| **9** | Find Mythic |  | computer |
 | **9** | Ghost Moan |  | computer |
 | **9** | Robot Zap |  | computer |
 | **9** | Room Beach |  | computer |
@@ -536,6 +536,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.4** | Bats Swarm |  | computer |
 | **9.4** | Bees Buzz |  | computer |
 | **9.4** | Catapult Throw |  | computer |
+| **9.4** | Deeper Lift |  | computer |
 | **9.4** | Dinosaur Scream 2 |  | computer |
 | **9.4** | Dinosaur Step |  | computer |
 | **9.4** | Film Land |  | computer |
@@ -546,6 +547,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.4** | Kaiju Beam |  | computer |
 | **9.4** | Kaiju Bite |  | computer |
 | **9.4** | Laser On |  | computer |
+| **9.4** | Mirror Turn Loop |  | computer |
 | **9.4** | Ninja Smoke |  | computer |
 | **9.4** | Problem Gust |  | computer |
 | **9.4** | Robot Charge |  | computer |
@@ -557,8 +559,10 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.4** | Snow Roll |  | computer |
 | **9.4** | Spider Land |  | computer |
 | **9.4** | Statue Scrape |  | computer |
+| **9.4** | Stone Gate Open |  | computer |
 | **9.4** | Storm Loop |  | computer |
 | **9.4** | Tide Rush |  | computer |
+| **9.4** | Tomb Door Boom |  | computer |
 | **9.4** | Wade Step |  | computer |
 | **9.4** | Wizard Cast |  | computer |
 | **9.5** | Bear Slam |  | computer |
@@ -597,6 +601,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.5** | Smash Cactus |  | computer |
 | **9.5** | Smash Pots |  | computer |
 | **9.5** | Smash Wall |  | computer |
+| **9.5** | Snack Crunch |  | computer |
 | **9.5** | Surprise Crash |  | computer |
 | **9.5** | Surprise Jam |  | computer |
 | **9.5** | Tide Loop |  | computer |
@@ -645,8 +650,17 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | ---: | --- | --- | --- |
 | **8.5** | [Party A Phone](../assets/previews/Concept_Party_A_Phone.jpg) | the small line under each key is too small for a phone, and the chosen key is hard to tell apart in grey | gate |
 | **8.7** | [Party C Blanks](../assets/previews/Concept_Party_C_Blanks.jpg) | flat paper sits further away from the 3D lobby than the other two, and the small lines on the tabs are too small for a phone | gate |
+| **8.7** | [ui/Boards B](../assets/previews/ui/Concept_Boards_B.png) | tabs on the right are smaller than the photos deserve | gate |
+| **8.7** | [ui/Invite B](../assets/previews/ui/Concept_Invite_B.png) | card touches the money tag, claw is cut by the upper edge | gate |
+| **8.7** | [ui/Settings A](../assets/previews/ui/Concept_Settings_A.png) | graphics stands on the sound page, no room for the explaining lines | gate |
+| **8.7** | [ui/Shop A](../assets/previews/ui/Concept_Shop_A.png) | claw covers the edge of the fifth card, first card says 120 while the coupon says 300 | gate |
 | **8.8** | [Beach Models 1](../assets/previews/Concept_Beach_Models1.png) | the lifeguard station stands on stilts, a safe house needs its door at ground level | gate |
 | **8.8** | [Buyer A](../assets/previews/Concept_Buyer_A.png) | only one side is shown, the back has to be invented | gate |
+| **8.8** | [Characters A](../assets/previews/Concept_Characters_A.png) | the camera lenses of the phone sit on its screen side; the fish bowl is see-through, which the game can only show as solid pale blue; cheese pupils and lids are the same for all six | gate |
+| **8.8** | [Characters D](../assets/previews/Concept_Characters_D.png) | single hairs and whiskers cannot be built, the fur has to come from clumps and the baked surface; the cow's glasses sit low on the muzzle | gate |
+| **8.8** | [Characters E](../assets/previews/Concept_Characters_E.png) | Bee has no legs at the back and wings need clear material the game does not have; the slime's bits are small for the triangle budget | gate |
+| **8.8** | [Characters F](../assets/previews/Concept_Characters_F.png) | Fur in long tufts is more than 8,000 triangles can show, so the build has to use fewer and larger tufts; bear and werewolf are at the scary end | gate |
+| **8.8** | [Characters G](../assets/previews/Concept_Characters_G.png) | Pinstripes and small stars belong in the surface, not in the mesh; the ninja's paper clip stars are thin | gate |
 | **8.8** | [Desert Broken A](../assets/previews/Concept_DesertBroken_A.png) | the wrecks stand too upright for something people walk over | gate |
 | **8.8** | [Desert Storm A](../assets/previews/Concept_DesertStorm_A.png) | the curl of the gust is one big shape that particles can only hint at | gate |
 | **8.8** | [Desert A](../assets/previews/Concept_Desert_A.png) | The parts of the plane lie so close together that the way between them is hard to see | gate |
@@ -655,6 +669,9 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
 | **8.8** | [Storage A](../assets/previews/Concept_Storage_A.png) | empty locker slots show a hand, a shelf outline would fit better | gate |
+| **8.8** | [ui/Party C2 Avatars](../assets/previews/ui/Concept_Party_C2_Avatars.png) | person 3 stands closer than the others | gate |
+| **8.9** | [Characters B](../assets/previews/Concept_Characters_B.png) | Coffee steam and splash touch the top edge; the diamond's glitter stars and the coffee drops hang in the air and have to be left out of the model | gate |
+| **8.9** | [Characters C](../assets/previews/Concept_Characters_C.png) | The far arm of the toilet is hidden, so the build has to follow the other arm; lids are thinner than on sheets A and B | gate |
 | **9** | [Beach A](../assets/previews/Concept_Beach_A.png) | the lifeguard door sits above stairs, houses in the game need a door at ground level | gate |
 | **9** | [Desert Models 1](../assets/previews/Concept_Desert_Models1.png) | The plane shows its nose and its opening at once, which a straight plane cannot | gate |
 | **9** | [Desert Models 2](../assets/previews/Concept_Desert_Models2.png) | The ruin wall is only seen beside the stairs | gate |

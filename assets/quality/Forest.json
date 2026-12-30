@@ -1,7 +1,29 @@
 {
  "map": {
   "picture": "Concept_Forest_A.png",
-  "rounds": []
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 9.0,
+     "landmarks": 9.0,
+     "life": 8.0,
+     "light": 9.0,
+     "ground": 9.0,
+     "play": 8.0
+    },
+    "faults": [
+     "leaves of the big pines are large flat faces when you stand right under them"
+    ],
+    "shots": [
+     "assets/previews/Forest_Play1.jpg",
+     "assets/previews/Forest_Play2.jpg",
+     "assets/previews/Forest_Play3.jpg"
+    ]
+   }
+  ]
  },
  "models": {
   "RangerTower": {

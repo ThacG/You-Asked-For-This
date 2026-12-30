@@ -1,0 +1,105 @@
+"""Whole characters, put together from their pieces, for the quality gate and for looking at them.
+
+The gate rates a character as one model, but the game needs it in pieces that move. This puts the pieces where the joints in
+src/run/shared hold them and saves the result beside the pieces, as models/<Name> and, once every piece is baked, baked/models/<Name>.
+Usage: python whole.py [names]      after building or baking, without names everything that is in assets/quality/Creatures.json
+"""
+import json
+import math
+import pathlib
+import sys
+
+import numpy as np
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+LOCAL = ROOT / "assets/.local/Creatures"
+BOOK = ROOT / "assets/quality/Creatures.json"
+FOUR = ("Body", "Head", "Lids", "Tail", "TailTip", "PawFL", "PawFR", "PawBL", "PawBR")
+BIRD = ("Body", "Head", "Jaw", "Lids", "WingL", "WingR", "LegL", "LegR")
+PERSON = ("Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR", "ShinL", "ShinR")
+# Where the shared eyes and arms go on each thing: eye height and front, arm side, height and front. The numbers of PetArt.luau.
+THINGS = {"Pizza": (2.85, .2, .9), "Burger": (2.85, 1.38, 1.4), "Donut": (3.47, .55, 1.4, 2.5), "Banana": (2.75, .86, .62), "Taco": (2.3, .6, 1.3, 1.9),
+          "Cake": (2.2, .98, 1.1), "IceCream": (3.1, 1.05, 1), "Cheese": (2.22, .78, 1.25), "Coffee": (2.75, .95, 1), "Phone": (2.75, .3, 1.05),
+          "Toilet": (3.3, -.3, 1, 2.6, -.7), "Money": (2.65, 1, 1.3), "Diamond": (2.7, 1.4, 1.4, 2.6), "Sock": (2.75, .72, .75), "Homework": (2.7, .52, 1.15), "Fish": (2.85, 1.1, 1.05)}
+PEOPLE = ("Alien", "Bear", "Devil", "Gorilla", "Mummy", "Ninja", "Werewolf", "Witch", "Wizard", "Yeti", "Zombie")
+OTHER = {"Ghost": ("Body", "Hem", "ArmL", "ArmR"), "Shark": ("Body", "Jaw", "Hat", "Tail", "TailTip", "FinL", "FinR"), "Slime": ("Body", "Face", "Bits")}
+
+
+def parts(name):
+    """[(piece, matrix, offset)] in studs, Z up, front -Y."""
+    I = np.eye(3)
+    if name in THINGS:
+        eye, front, side, high, ahead = (*THINGS[name], 2.3, 0)[:5] if len(THINGS[name]) == 3 else (*THINGS[name], 0)[:5]
+        look = (0, 1-front, eye-2.6)
+        out = [(name+"Body", I, (0, 0, 0)), ("WalkerEyes", I, look), ("WalkerLids", I, look), ("WalkerLegL", I, (0, 0, 0)), ("WalkerLegR", I, (0, 0, 0))]
+        return out + [(f"WalkerWing{k}", I, (s*(side-1.1), -ahead, high-2.3)) for k, s in (("L", 1), ("R", -1))]
+    if name == "Bees":
+        return [("BeesQueen", I, (0, 0, 0))] + [("BeesOne", I, at) for at in ((1.7, .5, 1.2), (-1.8, .7, .3), (1.5, -.6, -1.3))]
+    if name == "Snake":                                              # as it sits when it waits: coils in a ring under the neck
+        out = [(f"Snake{p}", I, (0, 0, 0)) for p in ("Neck", "Head", "Jaw")]
+        return out + coils()
+    kinds = OTHER.get(name) or (PERSON if name in PEOPLE else BIRD if name in ("Duck", "Penguin") else FOUR)
+    return [(name+k, I, (0, 0, 0)) for k in kinds if (LOCAL / f"models/{name}{k}.json").exists()]
+
+
+def coils():
+    out, turn, low = [], 0.0, 0.0
+    for k in range(1, 11):
+        a = math.radians(turn)
+        r = 1.5-.055*k
+        c, s = math.cos(a), math.sin(a)
+        out.append((f"SnakeCoil{k}", np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]]), (r*math.cos(a), r*math.sin(a)+.5, low)))
+        turn, low = turn+48, low+.085
+    return out
+
+
+def load(piece, baked=True):
+    root = LOCAL / ("baked/models" if baked and (LOCAL / f"baked/models/{piece}.json").exists() else "models")
+    return json.loads((root / f"{piece}.json").read_text()), dict(np.load(root / f"{piece}.npz"))
+
+
+def save(name, baked):
+    rows, tris = {}, 0
+    for piece, m, move in parts(name):
+        head, blob = load(piece, baked)
+        M = np.array([[m[0][0], m[0][2], -m[0][1]], [m[2][0], m[2][2], -m[2][1]], [-m[1][0], -m[1][2], m[1][1]]], "f")     # the pieces are saved with Y up
+        for slot, a in blob.items():
+            a = a.copy()
+            a[:, :3] = (a[:, :3]+np.array(head["parts"][slot]["centre"], "f")) @ M.T + np.array([move[0], move[2], -move[1]], "f")
+            a[:, 3:6] = a[:, 3:6] @ M.T
+            rows.setdefault(slot, []).append(a)
+    ent, blob = {"parts": {}, "whole": True}, {}
+    for slot, r in rows.items():
+        a = np.concatenate(r)
+        lo, hi = a[:, :3].min(0), a[:, :3].max(0)
+        a[:, :3] -= (lo+hi)/2
+        blob[slot] = a
+        ent["parts"][slot] = {"tris": len(a)//3, "centre": [round(float(v), 4) for v in (lo+hi)/2], "size": [round(float(v), 4) for v in hi-lo]}
+        tris += len(a)//3
+    c = np.array([p["centre"] for p in ent["parts"].values()])
+    z = np.array([p["size"] for p in ent["parts"].values()])
+    lo, hi = (c-z/2).min(0), (c+z/2).max(0)
+    ent.update(centre=((lo+hi)/2).round(4).tolist(), size=(hi-lo).round(4).tolist(), tris=tris)
+    out = LOCAL / ("baked/models" if baked else "models")
+    np.savez_compressed(out / f"{name}.npz", **blob)
+    (out / f"{name}.json").write_text(json.dumps(ent))
+    return tris, ent["size"]
+
+
+def write(names):
+    for n in names:
+        tris, size = save(n, False)
+        need = [p for p, *_ in parts(n)]
+        ready = [p for p in need if (LOCAL / f"baked/models/{p}.json").exists()]
+        done = len(ready) == len(need)
+        if done:
+            save(n, True)
+        print(f"{n:<10} {tris:>5} triangles, {' x '.join(f'{v:.2f}' for v in size)}, {'baked' if done else 'not baked: '+' '.join(p for p in need if p not in ready)}")
+
+
+def wholes():
+    return set(json.loads(BOOK.read_text(encoding="utf-8"))["models"]) if BOOK.exists() else set()
+
+
+if __name__ == "__main__":
+    write(sys.argv[1:] or sorted(wholes()))

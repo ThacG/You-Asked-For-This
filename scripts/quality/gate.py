@@ -13,6 +13,7 @@
 QUALITY_MODELS=<folder> looks at models that are still being built somewhere else."""
 import datetime
 import hashlib
+import inspect
 import json
 import os
 import pathlib
@@ -23,6 +24,7 @@ import sys
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+KNOWN = ROOT/"assets/.local/tools/gate"
 BOOK, LOCAL, HELD = ROOT/"assets/quality", ROOT/"assets/.local", ROOT/"src/run/shared/Unfinished.luau"
 # What gets judged, from 0 to 10.
 MODEL = ("recognise", "match", "detail", "surface", "clean")
@@ -164,7 +166,23 @@ def stamp(place, name):
 
 
 def floating(p):
-    """Where pieces hang in the air: touch neither the ground nor anything that stands on it."""
+    """Where pieces hang in the air. The answer is kept for this exact shape, because working it out takes seconds."""
+    key = hashlib.sha1(np.ascontiguousarray(p).tobytes()+inspect.getsource(hanging).encode()).hexdigest()
+    known = KNOWN/f"{key}.json"
+    try:
+        return [tuple(at) for at in json.loads(known.read_text())]
+    except (OSError, ValueError):
+        pass
+    out = hanging(p)
+    KNOWN.mkdir(parents=True, exist_ok=True)
+    fresh = known.with_suffix(f".{os.getpid()}")
+    fresh.write_text(json.dumps(out))
+    os.replace(fresh, known)
+    return out
+
+
+def hanging(p):
+    """Pieces that touch neither the ground nor anything that stands on it."""
     tri = p.reshape(-1, 3, 3)
     _, v = np.unique(np.round(p, 2), axis=0, return_inverse=True)
     v = v.reshape(-1, 3)

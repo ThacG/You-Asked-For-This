@@ -8,53 +8,52 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from people import *  # noqa: F403
+from clay import *  # noqa: F403
 
-UPRIGHT = (90, 0, 0)
-EYE = (.42, -1.0, 2.6)                       # where the shared eyes are modelled
+EYE = (.33, -1.0, 2.6)                       # where the shared eyes are modelled
 
 
 # ---------------------------------------------------------------- what they share
 
 def eyes():
     for s in (-1, 1):
-        with at((s * EYE[0], EYE[1], EYE[2]), (0, 0, s * 8)):
-            ball((0, 0, 0), (.37, .3, .4), "snow", n=12)
-            ball((s * -.05, -.25, -.03), (.17, .09, .2), "ink", n=9), ball((s * -.05 - .06, -.325, .06), (.055, .03, .06), "snow", n=5)
+        gaze((s * EYE[0], EYE[1], EYE[2]), .335, (.2 - s * .06, .0), s * 7, .8, .54, n=16)
 
 
 def lids():
     for s in (-1, 1):
-        with at((s * EYE[0], EYE[1], EYE[2]), (0, 0, s * 8)):
-            bm = bmesh.new()
-            bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=8, radius=1)
-            bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -.02], context="VERTS")
-            with at((0, 0, 0), (12, 0, 0), (.41, .35, .44)):
-                emit(bm, "charcoal", 40)
+        hood((s * EYE[0], EYE[1], EYE[2]), .335, LID, -27, s * 7, .8, s * -3, 16)
 
 
 def arm(s):
+    """A noodle with a felt glove, hanging down with the fingers curled."""
     def build():
-        sweep(curve([(s * 1.1, 0, 2.3), (s * 1.42, -.02, 2.0), (s * 1.5, -.08, 1.55)], 4), .095, "ink", 7)
-        with at((s * 1.52, -.1, 1.32), (0, s * -8, 0)):                          # one cartoon glove
-            lathe([(.13, .14), (.2, .18), (.2, .28), (.13, .32)], "white", n=9)
-            ball((0, 0, 0), (.2, .26, .24), "white", n=9)
-            for k in (-1, 0, 1):
-                ball((s * .02, k * .15, -.24), (.1, .1, .15), "white", n=7)
-            ball((s * -.16, -.2, -.02), (.09, .13, .1), "white", (0, 0, s * 30), 7)
+        sweep(curve([(s * 1.02, 0, 2.3), (s * 1.3, -.01, 2.22), (s * 1.5, -.03, 1.95), (s * 1.55, -.08, 1.52)], 3), .1, "ink:rubber", 8)
+        x, z = s * 1.56, 1.5
+        torus((x, -.09, z - .02), .15, .085, "white:cloth", (6, 0, 0), 12, 6)
+        hand = S.join(S.ball((x, -.1, z - .3), (.17, .24, .24)), S.rod((x, -.1, z - .1), (x, -.1, z - .3), .14, .2), k=.12)
+        fingers = [S.path([(x + s * .03, -.1 + k, z - .4), (x + s * .05, -.13 + k * 1.15, z - .6 + abs(k) * .16), (x - s * .1, -.14 + k * 1.1, z - .7 + abs(k) * .2)], [.1, .105, .085], .04) for k in (-.17, 0, .17)]
+        thumb = S.path([(x - s * .06, -.26, z - .24), (x - s * .12, -.4, z - .4), (x - s * .1, -.36, z - .55)], [.1, .095, .08], .04)
+        clay(S.join(hand, *fingers, thumb, k=.035), (x - .4, -.62, z - .9), (x + .4, .3, z + .02), "white:cloth", 560, fine=64)
     return build
 
 
 def leg(s):
     def build():
         x = s * .42
-        sweep([(x, 0, 1.4), (x, .02, .9), (x, .04, .4)], .105, "ink", 7)
-        lathe([(.12, .44), (.2, .46), (.2, .66), (.13, .7)], "white", (x, .06, 0), n=9)   # a sock that gave up
-        with at((x, 0, 0), (0, 0, s * 9)):
-            skin([(0, -.16, 0, .3, .58), (0, -.16, .13, .32, .6)], "white", None, 12)
-            skin([(0, -.16, .11, .29, .56), (0, -.14, .27, .29, .52), (0, .04, .42, .24, .32), (0, .08, .52, .21, .22)], "red", None, 12)
-            for q in (.0, .14):
-                box((0, -.3 + q, .37 + q * .45), (.34, .06, .05), "white", 0, (28, 0, 0))
+        sweep([(x, 0, 1.42), (x, .02, .9), (x, .05, .5)], .11, "ink:rubber", 8)
+        spin([(.13, .4), (.2, .45), (.215, .53), (.175, .585), (.21, .64), (.225, .71), (.18, .77), (.225, .84), (.21, .91), (.12, .93)], "white:cloth", 12, c=(x, .06, 0))      # a sock that gave up
+        with at((x, 0, 0), (0, 0, s * 10)):
+            foot = [(.3 * (1 - .12 * cos(a) * (1 if cos(a) < 0 else .2)) * sin(a), -.16 - .6 * cos(a)) for a in (2 * pi * i / 18 for i in range(18))]
+            plate(foot, .17, "white:rubber", b=.045, seg=2)
+            shoe = inter(S.join(S.ball((0, -.42, .16), (.285, .34, .27)), S.ball((0, .1, .2), (.265, .32, .36)), S.rod((0, -.3, .3), (0, .08, .5), .13, .16), k=.22), plane((0, 0, .13), (0, 0, -1)), plane((0, .06, .53), (0, -.12, 1)), k=.03)
+            toe = lambda p: np.linalg.norm(p - np.array((0, -.72, .1), np.float32), axis=1) - .37
+            clay(shoe, (-.36, -.85, .08), (.36, .5, .7), "red:canvas", 420, lambda q: "white:rubber" if toe(np.array([q], np.float32))[0] < 0 else None, [toe], 64)
+            top = lambda y: S.touch(shoe, (0, y, 2), (0, 0, -1))[2]
+            for y in (-.3, -.19, -.08):                                                                  # laces
+                sweep([(-.17, y + .05, top(y) - .055), (-.09, y + .02, top(y) + .012), (.09, y - .02, top(y) + .012), (.17, y - .05, top(y) - .055)], .026, "snow:cloth", 5)
+            for q in (-1, 1):
+                sweep(curve([(0, -.03, top(-.03) + .02), (q * .13, -.12, top(-.08) + .05), (q * .2, -.02, .42), (q * .06, 0, top(-.03) + .02)], 2), .02, "snow:cloth", 4)
     return build
 
 
@@ -73,18 +72,37 @@ def mouth(y, z, w=.34, mood="smile", rot=(0, 0, 0)):
 
 def pizza():
     """A slice that stands on its crust."""
-    pts = [(-1.3, 1.5), (1.3, 1.5), (.16, 4.3), (0, 4.42), (-.16, 4.3)]
-    plate(pts, .3, "crust", (0, .3, 0), UPRIGHT, .05, 1)
-    plate([(-1.16, 1.62), (1.16, 1.62), (.95, 2.2), (.62, 2.95), (.12, 4.12), (0, 4.2), (-.12, 4.12), (-.62, 2.95), (-.95, 2.2)], .16, "cheese", (0, .06, 0), UPRIGHT, .06, 1)
-    for x, z, r in ((-.72, 1.98, .27), (.75, 2.05, .25), (.02, 3.6, .22)):
-        cyl((x, -.13, z), r, .1, "red", UPRIGHT, .03, 11)
-        ball((x - .06, -.19, z + .06), (.05, .02, .05), "tomato", n=5)
-    for x, z, a in ((-.2, 1.86, 20), (.3, 2.02, -40), (-.5, 2.9, 60)):
-        plate([(-.16, 0), (0, .09), (.16, 0), (0, -.09)], .06, "leafA", (x, -.1, z), (90, a, 0), .01, 1)
-    for x, l in ((-.95, .5), (-.42, .34), (.98, .42)):                                          # it drips
-        sweep([(x, -.14, 1.7), (x + .02, -.36, 1.45), (x, -.38, 1.7 - l)], [.12, .13, .1], "cheese", 7)
-    sweep(curve([(-1.42, 0, 1.42), (-.8, -.04, 1.34), (0, -.05, 1.36), (.8, -.04, 1.33), (1.42, 0, 1.42)], 3), [.2, .3, .34, .33, .35, .34, .36, .33, .35, .33, .32, .3, .2], "crust", 9)
-    mouth(-.12, 2.34, .3, "open")
+    rr = random.Random(5)
+    base = inter(plane((1.36, 0, 1.5), (2.86, 0, 1.3)), plane((-1.36, 0, 1.5), (-2.86, 0, 1.3)), plane((0, 0, 1.3), (0, 0, -1)), plane((0, .3, 0), (0, 1, 0)), plane((0, -.1, 0), (0, -1, 0)), k=.1)
+    drips = [S.path([(x, -.08, 1.8), (x, -.26, 1.62), (x + .01, -.33, 1.46 - l * .5), (x + .01, -.3, 1.4 - l)], [.14, .1, .055, .07], .1) for x, l in ((-1.12, .02), (-.72, .4), (-.2, .0), (.5, .06), (1.0, .34))]
+    lumps = [S.ball((x, -.1, z), (a, .06, b)) for x, z, a, b in ((-.6, 2.4, .3, .2), (.5, 2.55, .22, .24), (.05, 3.3, .2, .3), (-.1, 1.9, .4, .16), (.8, 1.85, .26, .2), (-.3, 3.05, .16, .2))]
+    clay(S.join(base, *lumps, *drips, k=.12), (-1.5, -.6, .95), (1.5, .4, 4.45), "cheese:ceramic", 1150, lambda q: "crust:food" if q[1] > .08 else None, [lambda p: p[:, 1] - .08], 110)
+    crust = S.rough(S.join(S.path([(-1.3, .06, 1.4), (-.5, .03, 1.33), (.4, .04, 1.36), (1.3, .06, 1.42)], [.27, .33, .34, .27], .2), S.ball((-.7, .0, 1.4), .34), S.ball((.75, .02, 1.4), .35), k=.15), .03, .5, 4)
+    clay(crust, (-1.7, -.5, .9), (1.7, .55, 1.9), "crust:food", 640, None, (), 110)
+    burnt = lambda x, z: front(crust, x, z)
+    dots(burnt, [(-1.2, 1.36, .12, .7), (-.86, 1.24, .09), (-.16, 1.26, .14, .7), (.34, 1.4, .08), (.62, 1.24, .13, .7), (1.18, 1.4, .11, .8), (.98, 1.52, .06)], "woodM:food", .012, 8)
+    dots(burnt, [(-1.2, 1.36, .07, .7), (-.16, 1.26, .08, .7), (.62, 1.24, .07, .7)], "woodD:food", .024, 7)
+    face = lambda x, z: front(S.join(base, *lumps, k=.12), x, z)
+    dots(face, [(-.98, 1.86, .07), (.32, 2.02, .06), (-.24, 2.2, .055), (.5, 3.05, .06), (-.4, 3.42, .05), (.16, 3.98, .05), (-.86, 2.3, .04), (.98, 1.98, .05), (-.1, 3.12, .04)], "coral:food", .012, 7)
+    for x, z, r in ((-.8, 2.0, .28), (.86, 1.96, .27), (-.14, 3.48, .25), (.04, 4.02, .11)):                     # pepperoni with crisp rims
+        y = face(x, z) or -.1
+        with at((x, y - .02, z), (90 + rr.uniform(-5, 5), rr.uniform(-5, 5), 0)):
+            lathe([(r * .9, -.03), (r, .0), (r * 1.02, .06), (r * .93, .09), (r * .84, .055), (0, .045)], ["darkred:ceramic", "darkred:ceramic", "red:ceramic", "patch:ceramic", "patch:ceramic"], n=13, angle=50)
+            for u, v in ((.35, .1), (-.3, .35), (.0, -.42), (-.42, -.2)):
+                ball((u * r, v * r, .055), (.035, .03, .018), "coral2:ceramic", n=6)
+    for x, z, a in ((.4, 1.9, -18), (.24, 3.36, 20)):                                                                  # mushrooms, sliced
+        with at((x, (face(x, z) or -.1) - .03, z), (0, a, 0)):
+            plate([(-.055, -.2), (.055, -.2), (.05, 0), (.2, .0), (.21, .08), (.13, .19), (0, .23), (-.13, .19), (-.21, .08), (-.2, .0), (-.05, 0)], .07, "enamel:food", (0, .03, 0), UPRIGHT, .02, 1)
+            plate([(-.13, .02), (.13, .02), (.09, .07), (-.09, .07)], .02, "driftw:food", (0, -.035, 0), UPRIGHT, 0)
+    for x, z in ((-.7, 2.42), (.1, 1.72)):
+        with at((x, (face(x, z) or -.1) - .02, z), (82, 6, 0)):
+            tube((0, 0, 0), .045, .115, .075, "ink:ceramic", b=.02, n=10)
+    for x, z, a, l in ((.6, 2.4, -52, .32), (-.34, 1.9, -30, .38)):                        # basil
+        y = (face(x, z) or -.1) - .05
+        with at((x, y, z), (0, a, 0)):
+            sheet([[(q * w * l, -.05 * (1 - abs(q)) * 0 + .06 * abs(q) - .03 * sin(v * 3), (v - .5) * l * 1.3) for q in (-1, -.5, 0, .5, 1)] for v, w in ((0, .04), (.2, .3), (.45, .4), (.7, .3), (1, .02))], .025, "leafB:leaf")
+            sweep([(0, -.03, -.6 * l), (0, -.05, .5 * l)], .014, "leafA:leaf", 4)
+    yell((0, 2.38), .27, .32, lambda x, z: (face(x, z) or -.1) - .01)
 
 
 def burger():
@@ -118,46 +136,71 @@ def burger():
 
 def donut():
     """The hole is the mouth, and it is a surprised one."""
-    with at((0, 0, 2.55), UPRIGHT):
-        lathe([(.92 + .62 * cos(2 * pi * i / 12), .56 * sin(2 * pi * i / 12)) for i in range(13)], "crust", n=22, angle=80)
-        n, k, bm = 30, 6, bmesh.new()                                                                         # icing with a wavy edge
-        rows = []
-        for j in range(k + 1):
-            a = pi * (.04 + .92 * j / k)
-            ring = []
-            for i in range(n):
-                t = 2 * pi * i / n
-                w = .05 * sin(t * 5) if j == 0 else (.04 * sin(t * 4 + 1) if j == k else 0)
-                ring.append(bm.verts.new(((.92 + (.67 + w) * cos(a)) * cos(t), (.92 + (.67 + w) * cos(a)) * sin(t), .6 * sin(a) + .02)))
-            rows.append(ring)
-        for a, b in zip(rows, rows[1:]):
-            for i in range(n):
-                bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        emit(bm, "pink", 60)
-        r = random.Random(3)
-        for i in range(30):
-            t, q = r.uniform(0, 2 * pi), r.uniform(.6, 2.5)
-            x, y = (.92 + .68 * cos(q)) * cos(t), (.92 + .68 * cos(q)) * sin(t)
-            if y > .55 and abs(x) < 1:
-                continue
-            with at((x, y, .61 * sin(q) + .03), (0, 0, r.uniform(0, 180))):
-                box((0, 0, 0), (.22, .07, .07), ("yellow", "white", "teal", "blue", "red")[i % 5], .03, seg=1)
-    skin([(-.42, 0, 1.0, .16, .2), (-.42, 0, 1.4, .2, .24)], "crust", None, 7), skin([(.42, 0, 1.0, .16, .2), (.42, 0, 1.4, .2, .24)], "crust", None, 7)
+    c, R, r0 = np.array((0, 0, 2.55), np.float32), .92, .6
+
+    def ring(r, flat=1.0):
+        def f(p):
+            q = p - c
+            return np.sqrt((np.hypot(q[:, 0], q[:, 2]) - R) ** 2 + (q[:, 1] / flat) ** 2) - r
+        return f
+
+    def edge(p):                                                                      # how far the icing runs, on the outside and in the hole
+        q = p - c
+        t, out = np.arctan2(q[:, 2], q[:, 0]), np.hypot(q[:, 0], q[:, 2]) > R
+        return q[:, 1] - np.where(out, -.3 + .15 * np.sin(t * 7 + .6) + .07 * np.sin(t * 4) - .06 * np.sin(t), -.1 + .06 * np.sin(t * 5))
+    bites = [S.ball((1.12, -.1, 3.74), .5), S.ball((.7, -.1, 4.0), .3), S.ball((1.46, -.1, 3.4), .3), S.ball((.86, -.5, 3.6), .2), S.ball((1.12, -.5, 3.36), .2)]
+    dough, icing = ring(r0, .98), ring(r0 + .065, 1.0)
+    far = lambda p: dough(p) + .03
+    clay(S.cut(dough, *bites, k=.02), (-1.6, -.7, .95), (1.6, .7, 4.15), "crust:food", 1250, lambda q: "shell:food" if far(np.array([q], np.float32))[0] < 0 else None, [far], 96)
+    clay(S.cut(inter(icing, edge, lambda p: -dough(p) - .05, k=.07), *bites, k=.02), (-1.65, -.75, .9), (1.65, .4, 4.2), "pink:ceramic", 1550, None, (), 110)
+    rr = random.Random(3)
+    for i in range(66):
+        t, q = i * 2.399963, rr.uniform(.7, 2.2)
+        x, z = (R + .67 * cos(q)) * cos(t), (R + .67 * cos(q)) * sin(t)
+        y = -.665 * sin(q)
+        at_ = np.array([(x, y, 2.55 + z)], np.float32)
+        if min(b(at_)[0] for b in bites) < .1 or (abs(x) < .75 and .55 < z < 1.35):
+            continue
+        up = Vector((cos(q) * cos(t), -sin(q), cos(q) * sin(t)))
+        way = up.cross(Vector((rr.uniform(-1, 1), rr.uniform(-1, 1), rr.uniform(-1, 1)))).normalized() * .085
+        m = Vector((x, y, 2.55 + z)) + up * .02
+        bar(m - way, m + way, .036, ("yellow", "snow", "teal", "marine", "red", "lilac")[i % 6] + ":plastic", 5)
+    tongue((0, -.44, 2.24), .28, rot=(28, 0, 0), long=.55)
 
 
 def banana():
-    path = curve([(-.1, .1, 1.15), (.0, -.12, 1.8), (.05, -.2, 2.6), (.0, -.02, 3.3), (-.06, .3, 3.75)], 3)
-    sweep(path, [.4, .56, .64, .68, .7, .71, .7, .69, .67, .64, .6, .54, .46], "yellow", section=[(cos(2 * pi * i / 6), sin(2 * pi * i / 6)) for i in range(6)], angle=24)
-    sweep(curve([(-.05, .2, 3.6), (-.08, .46, 4.0), (-.1, .8, 4.3)], 3), [.46, .4, .34, .3, .24, .19, .1], "cream", 8)      # already peeled a little
-    for a, out in ((20, 1.0), (140, .95), (262, .8)):
-        c, s_ = cos(rad(a)), sin(rad(a))
-        sweep(curve([(-.05 + c * .42, .2 + s_ * .42, 3.5), (-.06 + c * .86 * out, .3 + s_ * .86 * out, 3.72), (-.06 + c * 1.24 * out, .3 + s_ * 1.24 * out, 3.3), (-.06 + c * 1.3 * out, .3 + s_ * 1.3 * out, 2.86)], 3),
-              [.34, .36, .37, .36, .34, .31, .27, .22, .1], "yellow", section=[(1, 0), (.5, .2), (-.5, .2), (-1, 0), (-.5, -.16), (.5, -.16)], angle=30)
-    skin([(-.42, .02, 1.0, .15, .18), (-.3, .02, 1.4, .24, .26)], "yellow", None, 7), skin([(.42, .02, 1.0, .15, .18), (.3, .02, 1.4, .24, .26)], "yellow", None, 7)
-    mouth(-.84, 2.18, .24, "smile")
-    with at((.36, -.72, 1.78), (0, 0, 26)):                                                                     # a price sticker
-        cyl((0, 0, 0), .17, .05, "blue", UPRIGHT, .01, 10)
+    """Dressed for the heat."""
+    path = curve([(-.04, .14, 3.42), (-.08, .02, 3.05), (-.08, -.1, 2.55), (-.02, -.16, 2.05), (.16, -.14, 1.64), (.6, -.12, 1.32), (.98, -.12, 1.16)], 4)
+    radii = [.5, .57, .63, .68, .71, .73, .74, .745, .75, .75, .745, .735, .72, .7, .67, .63, .58, .52, .46, .39, .32, .26, .21, .17, .15]
+    P, T, X = frames(path)
+    ring = lambda a: 1 + .07 * cos(5 * a) + .02 * cos(10 * a)
+    bm, n, rows = bmesh.new(), 20, []
+    for p, t, x, r in zip(P, T, X, radii):
+        y = t.cross(x)
+        rows.append([bm.verts.new(p + (x * cos(2 * pi * i / n) + y * sin(2 * pi * i / n)) * r * ring(2 * pi * i / n)) for i in range(n)])
+    for j, (a, b) in enumerate(zip(rows, rows[1:])):
+        for i in range(n):
+            bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i])).material_index = 1 if j > len(rows) - 5 else 0
+    bm.faces.new(rows[0][::-1]), bm.faces.new(rows[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    emit(bm, ["yellow:plastic", "mustard:plastic"], 80)
+    sweep([(.94, -.12, 1.15), (1.08, -.12, 1.09), (1.13, -.12, 1.07)], [.17, .19, .15], "trunkD:bark", 8)
+    hull = S.path(path[::3], radii[::3], .1)
+    skin_ = lambda x, z: front(hull, x, z)
+    dots(skin_, [(-.5, 2.9, .04, 1.5), (-.6, 2.45, .03, 1.8), (-.44, 2.2, .055, 1.3), (-.56, 1.98, .025), (-.28, 1.98, .028, 1.4), (-.34, 1.56, .045, 1.2), (.06, 1.36, .055, .7), (.34, 1.3, .03), (.48, 1.62, .06, .9), (.68, 1.36, .035), (.44, 2.3, .035, 1.6), (.56, 2.02, .05, 1.3), (.36, 1.95, .025), (.24, 1.6, .025), (.5, 2.72, .03, 1.7), (.58, 1.18, .035, .6), (-.1, 1.16, .03, .6), (-.4, 2.6, .025, 1.6), (-.2, 1.3, .03), (.62, 1.75, .028)], "trunkD:plastic")
+    dots(skin_, [(-.44, 2.2, .085, 1.3), (.06, 1.36, .09, .7), (.48, 1.62, .09, .9), (.56, 2.02, .08, 1.3), (-.34, 1.56, .07, 1.2)], "mustard:plastic", .004, 8)
+    spin([(.5, 3.1), (.47, 3.4), (.44, 3.7), (.39, 3.98), (.29, 4.23), (.14, 4.37), (0, 4.4)], "shell:food", 18, lambda a, j, z: (.03 if round(a / (2 * pi) * 18) % 3 else -.05) * min(1, (4.4 - z)), c=(-.06, .2, 0))       # the fruit
+    for a, far, drop, w0 in ((-80, 1.3, .95, .4), (-30, 1.0, .72, .36), (58, 1.25, .9, .4), (168, 1.2, .8, .42)):                                                          # peel, with its pale side up
+        with at((-.05, .13, 0), (0, 0, a)):
+            grid = []
+            for y, z, w in ((-.4, 3.0, .92), (-.5, 3.3, 1), (-.62, 3.52, 1), (-.62 - far * .24, 3.62, .95), (-.62 - far * .46, 3.52, .85), (-.62 - far * .62, 3.52 - drop * .42, .66), (-.62 - far * .68, 3.52 - drop * .82, .4), (-.62 - far * .66, 3.52 - drop, .12)):
+                grid.append([(w * w0 * q, y - .1 * w * (1 - q * q), z + .03 - .13 * w * q * q) for q in (-1, -.5, 0, .5, 1)])
+            sheet(grid[::-1], [.06, .08, .09, .1, .1, .1, .1, .1], "shell:food", "yellow:plastic", "cheese:food", None, 80)
+    with at((-.12, front(hull, -.12, 1.78) - .005, 1.78), (-8, 0, -18)):                                                                        # where it was bought
+        with at((0, 0, 0), UPRIGHT):
+            lathe([(.2, 0), (.2, .025), (.17, .035), (.17, .03), (0, .03)], ["glazeL:plastic", "glazeL:plastic", "royal:plastic", "royal:plastic"], n=16)
+        sheet([[(-.1 + .2 * t, -.045, -.05 + .16 * t * t + w) for t in (0, .35, .7, 1)] for w in (-.025, .03)], .015, "yellow")
+    smile((-.02, 2.2), .23, skin_)
 
 
 def taco():
@@ -181,20 +224,41 @@ def taco():
 
 def cake():
     """The last slice, with a candle on it."""
-    pts = [(-1.15, -.95), (1.15, -.95), (.12, 1.35), (-.12, 1.35)]
-    for z, h, m, k in ((1.1, .62, "crema", 1), (1.72, .18, "white", 1.02), (1.9, .62, "crema", 1), (2.52, .3, "pink", 1.06)):
-        plate([(x * k, y * k) for x, y in pts], h, m, (0, 0, z), b=.05, seg=1)
-    for x, l in ((-1.0, .5), (-.62, .28), (.6, .3), (.98, .62)):
-        sweep([(x, -.96, 2.7), (x, -1.06, 2.5), (x, -1.06, 2.55 - l)], [.12, .15, .11], "pink", 7)
-    for x, y in ((-.75, -.6), (.75, -.6), (0, .7)):
-        lathe([(.24, 0), (.27, .1), (.2, .24), (.1, .36), (0, .44)], "snow", (x, y, 2.8), n=9)
-    ball((0, .7, 3.28), .16, "red", n=9)
-    with at((.0, -.1, 2.8)):
-        cyl((0, 0, .5), .09, 1.0, "blue", b=.02, n=8)
-        for z in (.2, .5, .8):
-            lathe([(.095, -.05), (.105, 0), (.095, .05)], "white", (0, 0, z), n=8)
-        lathe([(0, 0), (.13, .12), (.11, .26), (0, .5)], "g_warm", (0, 0, 1.04), n=7)
-    mouth(-.99, 1.62, .32, "open")
+    r_ = random.Random(8)
+
+    def slab(z, h, grow, m, b, wob=.02):
+        out, pts = [], [(-1.15 - grow, -.95 - grow * .8), (1.15 + grow, -.95 - grow * .8), (.16 + grow * .6, 1.32 + grow), (-.16 - grow * .6, 1.32 + grow)]
+        for i, (x, y) in enumerate(pts):
+            u, v = pts[(i + 1) % 4]
+            n = 7 if i != 2 else 1
+            out += [(x + (u - x) * k / n + r_.uniform(-wob, wob), y + (v - y) * k / n + r_.uniform(-wob, wob)) for k in range(n)]
+        plate(out, h, m, (0, 0, z), b=b, seg=2 if b > .04 else 1)
+    for z in (1.06, 1.68, 2.3):
+        slab(z, .42, 0, "trunkD:food", .03)
+        for _ in range(9):                                                                     # crumbs and air
+            x, w = r_.uniform(-1.05, 1.05), r_.uniform(.03, .055)
+            dots(lambda a, b: -.955, [(x, z + r_.uniform(.09, .34), w, r_.uniform(.6, 1.0))], r_.choice(("soil:food", "ink:food", "trunk:food")), .012, 6)
+    for z in (1.46, 2.08):
+        slab(z - .03, .27, .06, "shell:food", .1, .035)
+        slab(z + .19, .07, .05, "red:ceramic", .03, .035)
+    tri = inter(plane((0, -1.02, 0), (0, -1, 0)), plane((1.22, -1.0, 0), (2.42, 1.0, 0)), plane((-1.22, -1.0, 0), (-2.42, 1.0, 0)), plane((0, 1.42, 0), (0, 1, 0)), k=.16)
+    top = inter(tri, plane((0, 0, 3.0), (0, 0, 1)), plane((0, 0, 2.7), (0, 0, -1)), k=.14)
+    drips = [S.path([(x, -1.0, 2.8), (x + d, -1.05, 2.7 - l * .5), (x + d, -1.04, 2.7 - l)], [.13, .11, .13], .05) for x, l, d in ((-1.06, 1.02, 0), (-.78, .42, 0), (-.54, .3, .0), (.62, .2, 0), (.9, .46, 0), (1.08, .22, 0))]
+    side = [S.path([(sx * 1.0, .0 - .5, 2.8), (sx * (1.02), -.5, 2.7 - l)], [.13, .12], .05) for sx, l in ((-1, .55), (1, .7))] + [S.path([(sx * .58, .55, 2.8), (sx * .58, .56, 2.75 - l)], [.13, .12], .05) for sx, l in ((-1, .85), (1, .4))]
+    clay(S.join(top, *drips, *side, k=.1), (-1.4, -1.3, 1.5), (1.4, 1.6, 3.1), "pink:ceramic", 1300, None, (), 96)
+    face = lambda x, z: -.985
+    for r, z, k in ((.43, 3.03, 0), (.34, 3.18, 40), (.22, 3.32, 80)):                    # cream from a bag
+        spin([(r - .14, z - .1), (r, z - .06), (r + .04, z + .02), (r - .06, z + .12), (r - .16, z + .13)], "shell:food", 16, lambda a, j, q, k=k: (.035 * cos(8 * a + j * 1.2 + k), .02 * sin(8 * a + k)), (-.42, .18, 0), angle=80)
+    ball((-.42, .18, 3.58), (.23, .23, .22), "red:ceramic", n=14), ball((-.5, .0, 3.68), (.05, .025, .05), "snow:ceramic", (-50, 0, 0), 6)
+    sweep(curve([(-.42, .18, 3.74), (-.5, .16, 3.98), (-.72, .1, 4.14)], 3), .026, "darkgreen", 5)
+    with at((.48, -.32, 2.95)):
+        cyl((0, 0, .38), .095, .82, "snow:plastic", b=.02, n=10)
+        for k in range(2):
+            rope_ = [(.098 * cos(a), .098 * sin(a), .02 + a / (2 * pi) * .3) for a in (k * pi + 2 * pi * i / 9 for i in range(23)) if .02 + a / (2 * pi) * .3 < .8]
+            sweep([(x, y, z - k * .15 + .03) for x, y, z in rope_], .034, "marine:plastic", 4)
+        cyl((0, 0, .84), .015, .1, "ink", b=0, n=5)
+        lathe([(0, 0), (.1, .1), (.105, .2), (.05, .36), (0, .48)], "g_warm", (0, 0, .85), n=9)
+    yell((0, 1.66), .32, .4, lambda x, z: -1.03)
 
 
 def icecream():
@@ -216,51 +280,67 @@ def icecream():
 
 def cheese():
     """A wedge. Something small has been here first."""
-    front, top = [(-1.35, -.8), (1.35, -.8), (1.05, .95), (-1.05, .95)], 3.3
-    loft([[(x, y, 1.1) for x, y in front], [(x, y, 1.2) for x, y in front], [(-1.35, -.8, 2.6), (1.35, -.8, 2.6), (1.05, .95, top), (-1.05, .95, top)], [(-1.28, -.7, 2.68), (1.28, -.7, 2.68), (1.0, .85, top + .02), (-1.0, .85, top + .02)]], "cheese", 30)
-    for x, y, z, r, k in ((-.85, -.8, 1.55, .24, 0), (.98, -.8, 2.0, .18, 0), (.75, -.8, 1.4, .13, 0), (-1.28, -.1, 1.9, .26, 1), (1.27, -.05, 2.2, .24, 1), (1.24, .3, 1.5, .18, 1)):
-        with at((x, y, z), (90, 0, 0) if not k else (0, 90, 9 if x > 0 else -9)):
-            lathe([(r * 1.02, .015), (r * .94, .03), (r * .8, .012), (0, .012)] if not k else [(r, .03), (0, .03)], ["yellow", "orange", "orange"] if not k else "orange", (0, 0, 0 if x > 0 or not k else -.06), n=11)
-    for x, y, z, r in ((-.6, .3, 3.05, .26), (.5, .55, 3.16, .2), (.8, -.1, 2.9, .16)):
-        with at((x, y, z), (21, 0, 0)):
-            lathe([(r, .0), (r * .9, .03), (0, .03)], ["yellow", "orange"], (0, 0, 0), n=11)
-    mouth(-.84, 1.72, .32, "smile")
+    rim = lambda p: 2.35 - np.linalg.norm(p[:, :2] - np.array((.92, -.35), np.float32), axis=1)                # how far inside the rind
+    wedge = inter(plane((0, -.8, 0), (0, -1, 0)), plane((-1.38, 1.1, 0), (1.12, 2.75, 0)), plane((-1.4, 0, 3.4), (.24, 0, 1)), plane((0, 0, 1.06), (.03, 0, -1)), lambda p: -rim(p), plane((1.5, 0, 0), (1, 0, 0)), k=.13)
+    holes = [((-1.02, -.88, 2.62), .27), ((-.72, -.9, 1.98), .29), ((-.98, -.86, 1.36), .15), ((-.28, -.88, 1.42), .19), ((.92, -.92, 1.72), .29), ((-.52, -.86, 2.98), .12),
+             ((-.62, -.18, 3.32), .3), ((.08, -.42, 3.26), .25), ((-.95, .42, 3.4), .2), ((.55, -.1, 3.14), .2), ((.02, .2, 3.2), .15), ((-.35, .85, 2.3), .27), ((.45, .5, 1.7), .24), ((-1.0, 1.0, 1.7), .2)]
+    bites = [((1.42, -.55, 2.92), .46), ((1.6, -.55, 2.4), .3), ((1.0, -.5, 3.14), .22), ((1.62, -.72, 2.06), .16), ((1.12, -.84, 2.7), .14)]
+    gone = [S.ball(c, r) for c, r in holes]
+    form = S.cut(wedge, *gone, *[S.ball(c, r) for c, r in bites], k=.04)
+    clay(form, (-1.6, -1.05, .95), (1.7, 1.25, 3.5), "cheese:food", 3000, lambda q: "straw:food" if wedge(np.array([q], np.float32))[0] < -.035 and any(h(np.array([q], np.float32))[0] < .05 for h in gone) else "orange:plastic" if rim(np.array([q], np.float32))[0] < .17 else None,
+         [lambda p: wedge(p) + .035, lambda p: rim(p) - .17], 110)
+    smile((0, 1.72), .26, lambda x, z: front(wedge, x, z))
 
 
 def coffee():
     """Paper cup, far too much of it."""
-    lathe([(0, 1.05), (.8, 1.05), (.84, 1.12), (1.12, 3.4), (0, 3.4)], "white", n=18)
-    lathe([(.9, 1.55), (.955, 1.56), (1.09, 2.62), (1.02, 2.64)], "tan", n=18)
-    lathe([(1.08, 3.36), (1.22, 3.38), (1.22, 3.52), (1.12, 3.56), (1.06, 3.76), (.94, 3.8), (.9, 3.68), (0, 3.68)], "charcoal", n=18)
-    cyl((0, -.7, 3.7), .13, .08, "ink", b=.01, n=8)
-    for x, y, h, k in ((-.2, .1, 0, 1), (.25, .2, .1, -1)):                                                      # steam, solid enough to see
-        sweep(curve([(x, y, 3.75 + h), (x + .16 * k, y, 4.05 + h), (x - .14 * k, y, 4.4 + h), (x + .08 * k, y, 4.75 + h)], 3), [.02, .09, .11, .12, .12, .11, .1, .08, .06, .02], "snow", 6)
-    mouth(-1.0, 1.98, .36, "open")
-    with at((.62, -.78, 1.4), (0, 0, 38)):
-        text("BOSS", (0, -.02, 0), .2, "ink", (90, 0, 0), .02)
+    spin([(0, 1.05), (.8, 1.05), (.86, 1.1), (.92, 1.6), (.99, 2.2), (1.08, 2.9), (1.13, 3.38), (1.0, 3.42)], "ceramic:paper", 24, lambda a, j, z: -.05 * np.exp(-((a - 5.3) / .3) ** 2 - ((z - 2.95) / .3) ** 2) if j > 1 else 0, angle=60)
+    spin([(.86, 1.42), (.95, 1.42), (.965, 1.5), (1.045, 2.3), (1.05, 2.4), (.95, 2.4)], "tan:canvas", 40, lambda a, j, z: (.008 * (1 if round(a / (2 * pi) * 40) % 2 else -1) if 0 < j < 5 else 0, -.16 * np.exp(-((min(a, 2 * pi - a)) / .36) ** 2) if j in (4, 5) else 0), angle=30)
+    lathe([(1.1, 3.32), (1.24, 3.34), (1.27, 3.42), (1.24, 3.5), (1.17, 3.53), (1.15, 3.6), (1.09, 3.63), (1.06, 3.84), (1.0, 3.92), (.93, 3.9), (.9, 3.8), (0, 3.8)], "ink:plastic", n=26, angle=40)
+    hull = lambda x, z: -float(np.interp(z, (1.05, 1.1, 1.6, 2.2, 2.9, 3.4), (.8, .86, .92, .99, 1.08, 1.13)) ** 2 - x * x) ** .5 if abs(x) < .8 else None
+    wrap = lambda x, z: -float(np.interp(z, (1.42, 2.4), (.965, 1.07)) ** 2 - x * x) ** .5 if abs(x) < .9 else None
+    spill = S.join(S.path([(.3, -.35, 3.78), (.42, -.4, 4.02), (.62, -.42, 4.2), (.84, -.46, 4.34)], [.17, .1, .08, .1], .1), S.ball((.92, -.47, 4.42), .13), S.path([(.44, -.38, 4.0), (.7, -.34, 4.05), (.9, -.32, 3.98)], [.07, .05, .07], .05), S.path([(.4, -.6, 3.8), (.56, -.9, 3.78), (.62, -1.12, 3.6), (.64, -1.14, 3.36)], [.12, .1, .08, .1], .06), k=.12)
+    clay(spill, (0, -1.4, 3.1), (1.2, 0, 4.7), "trunk:ceramic", 620, None, (), 72)
+    sweep(curve([(-.12, -.42, 3.78), (-.24, -.42, 4.02), (.0, -.4, 4.28), (-.2, -.38, 4.52), (-.06, -.36, 4.72), (-.12, -.36, 4.86)], 4), [.05, .1, .13, .15, .155, .15, .145, .15, .155, .15, .14, .12, .11, .1, .09, .08, .07, .06, .05, .035, .015], "snow:cloth", 8)        # steam, solid enough to see
+    write("BOSS", (.26, 1.72), .42, "ink:paper", wrap, HAND, 7, 1, .02), line([(.0, 1.48), (.26, 1.5), (.54, 1.55)], .018, "ink", wrap, 4, 2)
+    ring = [(-.52 + .2 * cos(a), 1.78 + .22 * sin(a)) for a in (2 * pi * i / 14 for i in range(13))]                       # somebody put a cup on the cup
+    line(ring, .022, "bark:paper", wrap, 4, 1), line([(-.44, 1.58), (-.43, 1.46)], .02, "bark:paper", wrap, 4, 1)
+    dots(wrap, [(-.24, 1.64, .03), (-.74, 1.6, .025)], "bark:paper")
+    yell((0, 2.22), .3, .32, lambda x, z: min(hull(x, z) or 0, wrap(x, z) or 0) - .01, 5)
 
 
 # ---------------------------------------------------------------- things people miss
 
 def phone():
-    """One per cent."""
-    with at((0, .24, 1.1), UPRIGHT):
-        plate(soft([(-1.05, 0), (1.05, 0), (1.05, 3.3), (-1.05, 3.3)], .28, 4, True), .48, "navy", b=.08, seg=2)
-        plate(soft([(-.93, .12), (.93, .12), (.93, 3.18), (-.93, 3.18)], .18, 3, True), .04, "screen", (0, 0, .46), b=0)
-    for k in range(4):
-        box((-.72 + k * .13, -.26, 4.06 + k * .02), (.08, .03, .1 + k * .05), "white", 0)
-    box((.62, -.26, 4.09), (.42, .03, .2), "white", .02, seg=1), box((.62, -.275, 4.09), (.36, .03, .14), "screen", 0), box((.48, -.29, 4.09), (.06, .03, .12), "red", 0), box((.86, -.26, 4.09), (.05, .03, .1), "white", 0)
-    with at((0, -.27, 2.02)):
-        rbox((0, 0, -.62), (1.5, .06, .52), "g_warm", .03, .02, seg=2, bseg=1)
-        text("37 MISSED", (0, -.04, -.27), .19, "ink", (90, 0, 0), .01), text("CALLS", (0, -.04, -.47), .17, "ink", (90, 0, 0), .01)
-    for path in ([(.92, 3.6), (.4, 3.35), (.55, 3.0), (.1, 2.92)], [(.4, 3.35), (.1, 3.62), (-.1, 3.95)], [(.55, 3.0), (.92, 2.8)]):           # dropped only once
-        sweep([(x, -.265, z) for x, z in path], .018, "white", 3)
-    box((1.07, 0, 3.4), (.06, .2, .5), "steel", .02, seg=1)
-    with at((-.62, .28, 3.9)):
-        rbox((.22, .02, -.36), (.8, .1, .72), "ink", .05, .03, seg=2, bseg=1)
-        for x, z in ((0, .1), (.42, .1), (0, -.22)):
-            cyl((x, .09, z), .14, .06, "glazeL", UPRIGHT, .01, 9)
-    mouth(-.28, 2.2, .3, "worry")
+    """One per cent, 37 missed calls, dropped only once."""
+    case = S.block((0, .02, 2.72), (2.3, .62, 3.36), .26)
+    corners = [S.block((sx * .915, .02, 2.72 + sz * 1.445), (.62, .69, .62), .2) for sx in (-1, 1) for sz in (-1, 1)]
+    form = S.cut(S.join(case, *corners, k=.1), S.block((0, -.5, 2.72), (2.0, .74, 3.06), .2), k=.05)
+    clay(form, (-1.4, -.5, .95), (1.4, .5, 4.55), "yellow:rubber", 1500, None, (), 92)
+    for z, h in ((3.32, .42), (2.78, .42)):                                                                               # buttons
+        rbox((-1.17, 0, z), (.12, .26, h), "mustard:rubber", .05, .04, seg=2, bseg=1)
+    face = lambda x, z: -.22
+    with at((0, -.1, 1.28), UPRIGHT):
+        plate(soft([(-1.02, -.07), (1.02, -.07), (1.02, 2.95), (-1.02, 2.95)], .2, 4, True), .1, "ink:ceramic", b=.02, seg=1)
+        plate(soft([(-.95, .0), (.95, .0), (.95, 2.88), (-.95, 2.88)], .16, 4, True), .02, "royal:ceramic", (0, 0, .1), b=0)
+        plate([(-.86, 1.1), (-.86, .24), (-.7, .07), (.55, .07)], .012, "navy:ceramic", (0, 0, .115), b=0)                       # the light falls across the glass
+        plate([(.86, 2.2), (.86, 2.68), (.72, 2.81), (-.1, 2.81)], .012, "marine:ceramic", (0, 0, .115), b=0)
+    with at((-.5, -.2, 3.78), (0, 0, 0)):                                                                                  # two lenses
+        with at((0, 0, 0), UPRIGHT):
+            plate(soft([(-.24, -.42), (.24, -.42), (.24, .3), (-.24, .3)], .12, 3, True), .08, "navy:metal", b=.03, seg=1)
+        for z in (.13, -.21):
+            with at((0, -.07, z), UPRIGHT):
+                lathe([(.17, 0), (.17, .07), (.14, .09), (.11, .05), (0, .05)], ["gunmetal", "steel", "ink:ceramic", "ink:ceramic"], n=14)
+                ball((-.03, .04, .06), (.03, .03, .012), "glazeL:ceramic", n=6)
+    for a, b, c, d, m in ((.3, .74, 3.44, 3.48, "snow"), (.3, .74, 3.62, 3.66, "snow"), (.3, .34, 3.46, 3.64, "snow"), (.7, .74, 3.46, 3.64, "snow"), (.36, .44, 3.50, 3.60, "red"), (.75, .79, 3.51, 3.59, "snow")):       # the battery
+        box(((a + b) / 2, -.225, (c + d) / 2), (b - a, .02, d - c), m, 0)
+    for pts in ([(.6, 4.14), (.62, 3.98), (.55, 3.8)], [(.93, 3.96), (.62, 3.98), (.36, 4.04), (.12, 3.98)], [(.62, 3.98), (.82, 3.8), (.8, 3.62), (.93, 3.4)], [(.62, 3.98), (.42, 4.14)], [(.62, 3.98), (.84, 4.14)], [(.46, 4.02), (.47, 3.9), (.58, 3.87), (.72, 3.89), (.77, 3.97), (.7, 4.06), (.6, 4.08), (.46, 4.02)]):
+        sweep([(x, -.228, z) for x, z in pts], .013, "snow:ceramic", 3)
+    with at((0, -.24, 1.78), (0, -4, 0)):
+        with at((0, 0, 0), UPRIGHT):
+            plate(soft([(-.78, -.36), (.78, -.36), (.78, .36), (-.78, .36)], .07, 2, True), .05, "enamel:paper", b=.015, seg=1)
+        write("37 MISSED", (0, .15), .27, "ink:paper", lambda x, z: -.05, HAND), write("CALLS", (0, -.15), .27, "ink:paper", lambda x, z: -.05, HAND)
+    smile((0, 2.33), .19, face, -1)
 
 
 def toilet():
@@ -280,95 +360,174 @@ def toilet():
 
 
 def money():
-    """A sack of it."""
-    lathe([(0, 1.02), (.9, 1.02), (1.28, 1.3), (1.42, 1.85), (1.3, 2.5), (.95, 3.0), (.52, 3.3), (.46, 3.42), (.62, 3.62), (.86, 3.86), (.72, 3.9), (.4, 3.7), (0, 3.6)], "tan", n=16, angle=50, scale=(1, .92, 1))
-    lathe([(.5, 3.26), (.58, 3.3), (.58, 3.42), (.5, 3.46)], "red", n=14)
-    sweep(curve([(.4, -.4, 3.36), (.72, -.62, 3.2), (.78, -.7, 2.9)], 3), .06, "red", 6), sweep(curve([(.4, -.4, 3.36), (.5, -.74, 3.14), (.42, -.84, 2.92)], 3), .06, "red", 6)
-    for x, y, t, r in ((-.5, .1, -24, 8), (-.16, -.12, -8, -14), (.26, .12, 12, 18), (.56, 0, 28, -6)):                 # and more on top
-        with at((x * .7, y, 3.7), (4, t, r)):
-            box((0, 0, .5), (.72, .05, 1.2), "leafB", .01, seg=1), box((0, -.03, .5), (.56, .03, 1.02), "noteG", 0), cyl((0, -.05, .62), .18, .03, "leafA", UPRIGHT, 0, 10)
-    with at((0, -1.32, 1.62), (-10, 0, 0)):
-        text("$", (0, 0, 0), 1.0, "darkgreen", (90, 0, 0), .05)
-    with at((-1.06, .3, 1.3), (12, -22, 20)):
-        plate([(-.34, -.34), (.34, -.34), (.34, .34), (-.34, .34)], .08, "woodL", (0, -.62, 0), UPRIGHT, .01, 1)
+    """A sack of it, and more on top."""
+    prof = [(0, 1.02), (.72, 1.0), (1.08, 1.1), (1.32, 1.34), (1.44, 1.72), (1.43, 2.1), (1.3, 2.5), (1.06, 2.86), (.78, 3.12), (.6, 3.28), (.55, 3.38), (.62, 3.5), (.82, 3.66), (1.0, 3.8), (1.03, 3.87), (.94, 3.87), (.72, 3.72), (.5, 3.55), (0, 3.5)]
+    fold = lambda z: 0 if z < 2.3 else min(1, (z - 2.3) / .8) * .07 if z < 3.45 else .06
+    spin(prof, "tan:canvas", 28, lambda a, j, z: (fold(z) * cos(14 * a) * (1 if j < 15 else .5) + (.03 * sin(3 * a + z * 2) if 1 < j < 9 else 0), .05 * sin(4 * a + 1) if 11 < j < 16 else 0), deep=.93, angle=75)
+    rs, zs = [p[0] for p in prof[1:11]], [p[1] for p in prof[1:11]]
+
+    def skin_(x, z):
+        r = np.interp(z, zs, rs)
+        return -.93 * (r * r - x * x) ** .5 - .02 if abs(x) < r else None
+    rope([(.66 * sin(a), -.63 * cos(a), 3.38 + .02 * sin(a)) for a in (2 * pi * i / 26 for i in range(27))], .1, "red:cloth")
+    ball((-.42, -.57, 3.36), (.16, .13, .16), "red:cloth", n=9)
+    for pts in ([(-.42, -.6, 3.36), (-.8, -.76, 3.5), (-1.22, -.74, 3.32), (-1.14, -.8, 3.02), (-.76, -.8, 3.12), (-.44, -.62, 3.32)], [(-.42, -.62, 3.34), (-.76, -.86, 3.02), (-.98, -.98, 2.66), (-1.04, -1.02, 2.46)], [(-.4, -.64, 3.34), (-.6, -.94, 3.04), (-.76, -1.1, 2.7)]):
+        rope(curve(pts, 4), .068, "red:cloth", k=5)
+    for x, y, t, r, h in ((-.52, .02, -20, 14, .0), (-.16, -.1, -5, -10, .12), (.14, .22, 6, 12, .1), (.42, -.02, 20, 8, .04), (-.3, .36, -12, -8, .06)):       # a bill has a frame, a number and somebody important
+        with at((x, y, 3.42 + h), (6, t, r)):
+            sheet([[(q * .36, -.06 * q * q - .05 * v, v * .98) for q in (-1, -.33, .33, 1)] for v in (0, .5, 1)], .035, "noteG:paper")
+            box((0, -.075, .55), (.56, .02, .76), "leafB:paper", 0), box((0, -.09, .55), (.47, .02, .67), "noteG:paper", 0), cyl((0, -.1, .56), .18, .03, "leafB:paper", UPRIGHT, 0, 10)
+            cyl((0, -.105, .58), .08, .04, "leafA:paper", UPRIGHT, 0, 8)
+    for x, y, a in ((.2, -.5, 10), (.44, -.46, 24)):
+        with at((x, y, 3.76), (78, 0, a)):
+            lathe([(0, -.04), (.2, -.04), (.22, -.02), (.22, .02), (.2, .04), (.16, .04), (.15, .025), (0, .025)], "gold", n=16)
+    write("$", (.1, 1.62), 1.75, "darkgreen:paper", skin_, PLAIN, 0, 1, .02, 3)
+    patch((-.86, 1.62), .44, .42, "patch:canvas", skin_, "cream:cloth", 8)
+    line([(-1.08, 2.62), (-1.24, 2.2), (-1.26, 1.7), (-1.12, 1.25)], .025, "crema:cloth", skin_, 4, 3)
+    smile((0, 2.3), .2, skin_)
 
 
 def diamond():
-    n = 8
-    rows = [(.62, 1.05), (1.0, 1.75), (1.55, 2.75), (1.45, 2.95), (1.0, 3.5), (0, 3.5)]
-    bm = bmesh.new()
-    rings = [[bm.verts.new((r * sin(2 * pi * (i + .5 * (k % 2)) / n), -r * cos(2 * pi * (i + .5 * (k % 2)) / n), z)) for i in range(n)] if r else None for k, (r, z) in enumerate(rows)]
-    faces = []
-    for k in range(4):
-        a, b = rings[k], rings[k + 1]
-        for i in range(n):
-            j = (i + 1) % n
-            if k % 2 == 0:
-                faces += [(a[i], a[j], b[i]), (a[j], b[j], b[i])]
-            else:
-                faces += [(a[i], b[j], b[i]), (a[i], a[j], b[j])]
-    r = random.Random(5)
-    for f in faces:
-        bm.faces.new(f).material_index = r.choice((0, 0, 1, 2, 0, 3))
-    bm.faces.new(rings[4]).material_index = 1
-    bm.faces.new(rings[0][::-1])
+    """It knows what it is worth."""
+    n, bm = 8, bmesh.new()
+    ring = lambda r, z, o, m=n: [bm.verts.new((r * sin(2 * pi * (i + o) / m), -r * cos(2 * pi * (i + o) / m), z)) for i in range(m)]
+    table, star, girdle, low = ring(.92, 3.52, .5), ring(1.26, 3.24, 0), ring(1.62, 2.74, .5), ring(1.62, 2.62, .5)
+    mids, lows = ring(1.6, 2.74, 0), ring(1.6, 2.62, 0)
+    pav, tip = ring(.92, 1.78, 0), ring(.42, 1.2, .5)
+    faces = [table]
+    for i in range(n):
+        j, h = (i + 1) % n, (i - 1) % n
+        faces += [(table[h], star[i], table[i]), (star[i], girdle[h], mids[i]), (star[i], mids[i], girdle[i]), (star[i], girdle[i], table[i]), (table[i], girdle[i], star[j])]
+        faces += [(girdle[h], low[h], lows[i], mids[i]), (mids[i], lows[i], low[i], girdle[i])]
+        faces += [(low[h], pav[i], lows[i]), (lows[i], pav[i], low[i]), (low[i], pav[i], tip[i]), (low[i], tip[i], pav[j])]
+        faces += [(pav[i], tip[h], tip[i])]
+    faces.append(tip[::-1])
+    r = random.Random(12)
+    for k, f in enumerate(faces):
+        q = bm.faces.new(f)
+        lightness = sum(v.co.z for v in f) / len(f)
+        q.material_index = 4 if k == 0 else r.choice((4, 5, 0, 0) if lightness > 3 else (0, 1, 1, 3, 5) if lightness > 2.2 else (1, 2, 2, 3, 0))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    emit(bm, ["noteB", "snow", "glazeL", "g_cyan"], 1)
-    for x, z, s in ((-1.25, 3.5, .34), (1.45, 3.75, .24), (1.5, 1.5, .2)):                                              # it knows what it is worth
-        plate([(s * (1 if i % 2 == 0 else .24) * sin(rad(45 * i)), s * 1.3 * (1 if i % 2 == 0 else .24) * cos(rad(45 * i))) for i in range(8)], .05, "g_warm", (x, -.4, z), UPRIGHT, 0)
-    mouth(-1.1, 1.95, .24, "smile", (24, 0, 0))
+    emit(bm, ["water:ceramic", "marine:ceramic", "royal:ceramic", "waterD:ceramic", "snow:ceramic", "noteB:ceramic"], 1)
+    lathe([(.3, 1.02), (.62, 1.06), (.78, 1.22), (.95, 1.52), (.98, 1.62), (.9, 1.66), (.8, 1.56), (.4, 1.2)], "brass", n=18, angle=50)                 # its setting
+    for i in range(6):
+        with at((0, 0, 0), (0, 0, i * 60 + 30)):
+            sweep(curve([(0, -.86, 1.42), (0, -1.02, 1.64), (0, -1.15, 1.9), (0, -1.16, 2.08)], 2), [.12, .13, .13, .12, .12, .13, .1], "brass", 7), ball((0, -1.14, 2.06), (.13, .11, .13), "gold", n=8)
+    with at((-.86, -.12, 3.38), (8, -24, 0)):                                                                                                                      # a crown, a little too small
+        spin([(.4, 0), (.44, .02), (.44, .14), (.41, .16), (.45, .3), (.5, .42), (.45, .42), (.37, .16), (.36, .02)], ["gold", "gold", "brass", "gold", "gold", "gold", "brass", "brass"], 20, lambda a, j, z: (.03 * max(0, cos(5 * a)) if j in (5, 6) else 0, .26 * abs(cos(2.5 * a)) ** 1.5 if j in (5, 6) else .03 * abs(cos(2.5 * a)) if j == 4 else 0), angle=50)
+        for i in range(5):
+            a = 2 * pi * i / 5
+            ball((.53 * sin(a), -.53 * cos(a), .74), .075, "gold", n=8), ball((.44 * sin(a + .6), -.44 * cos(a + .6), .08), (.05, .05, .05), "red:ceramic", n=6)
+    for x, y, z, k in ((1.36, -.62, 2.96, .3), (-1.12, -.98, 2.36, .24)):                                                                        # the light catches it
+        plate([(k * (1 if i % 2 == 0 else .2) * sin(rad(45 * i)) * (1 if i % 4 == 0 else .75), k * 1.2 * (1 if i % 2 == 0 else .2) * cos(rad(45 * i))) for i in range(8)], .05, "snow:ceramic", (x, y, z), (90, 0, math.degrees(math.atan2(x, -y))), 0)
+    cone = lambda x, z: -float(np.interp(z, (1.78, 2.62), (.9, 1.58))) * (1 - .1 * abs(x))
+    smile((0, 2.24), .22, cone, .8)
 
 
 def sock():
     """The other one is still in the machine."""
-    skin([(0, .1, 1.05, .72, .82), (0, .1, 1.3, .82, .92), (0, .1, 2.0, .78, .84), (0, .1, 2.9, .76, .8), (0, .1, 3.5, .8, .84), (0, .1, 3.62, .82, .86)], ["red", "white"], lambda j, f, s: 1 if j in (1, 3) else 0, 14, angle=60)
-    lathe([(.84, 3.3), (.92, 3.36), (.93, 4.05), (.84, 4.14), (.72, 4.1), (.72, 3.8), (0, 3.8)], ["white", "white", "white", "white", "ink", "ink"], (0, .1, 0), n=18, angle=30)
-    for i in range(18):
-        a = 2 * pi * i / 18
-        box((.93 * cos(a), .1 + .93 * sin(a), 3.7), (.05, .07, .66), "steel", .01, (0, 0, math.degrees(a)), 1)
-    skin([(0, -.5, 1.05, .62, .8), (0, -.62, 1.2, .7, .95), (0, -.55, 1.7, .64, .82), (0, -.3, 2.1, .5, .5)], ["red", "white"], lambda j, f, s: 1 if f > .5 else 0, 14, angle=60)     # the toe, curled up in front
-    with at((.3, -1.42, 1.55), (-14, 0, 14)):
-        box((0, 0, 0), (.4, .06, .4), "noteB", .01, seg=1)                                                                  # a patch
-        for x, z in ((-.16, .22), (.16, .22), (.24, 0), (-.24, 0), (.0, -.24)):
-            box((x, -.03, z), (.05, .04, .14), "white", 0, (0, 30, 0))
+    legs = S.join(S.rod((0, .3, 1.8), (0, .14, 3.5), .74, .8), S.path([(0, .3, 1.72), (.24, -.3, 1.62), (.74, -.92, 1.56)], [.66, .58, .49], .2), S.ball((0, .42, 1.66), (.7, .66, .62)), k=.3)
+    folds = lambda p: legs(p) + .045 * np.sin(p[:, 2] * 7.5 + 2.2 * np.sin(p[:, 0] * 1.7 + 1)) * np.exp(-((p[:, 2] - 2.12) / .34) ** 2)                    # it has slipped down
+    form = inter(folds, plane((0, 0, 3.52), (0, 0, 1)), plane((0, 0, 1.06), (0, 0, -1)), k=.1)
+    toe = lambda p: (p - np.array((.66, -.8, 1.6), np.float32)) @ np.array((.63, -.78, .0), np.float32)
+    heel = lambda p: np.linalg.norm((p - np.array((0, .98, 1.34), np.float32)) / np.array((1.0, .8, .78), np.float32), axis=1) - 1
+    one = lambda f, q: f(np.array([q], np.float32))[0]
+    clay(form, (-1.1, -1.8, .95), (1.5, 1.4, 3.7), "bus:cloth", 2000, lambda q: "greyrock:cloth" if one(toe, q) > 0 or one(heel, q) < 0 else None, [toe, heel], 100)
+    rib = lambda a, j, z: .028 * cos(20 * a)
+    spin([(.8, 3.3), (.9, 3.36), (.93, 3.5), (.935, 3.58), (.945, 3.68), (.95, 3.76), (.96, 3.86), (.98, 4.02), (.95, 4.12), (.84, 4.1), (.78, 3.9), (.74, 3.6), (0, 3.55)],
+         ["enamel:cloth", "enamel:cloth", "royal:cloth", "enamel:cloth", "royal:cloth", "enamel:cloth", "enamel:cloth", "enamel:cloth", "enamel:cloth", "tarpD:cloth", "tarpD:cloth", "tarpD:cloth"], 40, rib, (0, .14, 0), .98, 50)
+    skin_ = lambda x, z: front(form, x, z)
+    patch((-.28, 1.78), .42, .42, "darkred:canvas", skin_, "snow:cloth", 14)
+    sweep(curve([(-.1, (skin_(-.1, 1.56) or 0) - .05, 1.56), (.03, (skin_(.0, 1.4) or 0) - .1, 1.36), (-.05, (skin_(.0, 1.4) or 0) - .1, 1.2), (.04, (skin_(.0, 1.4) or 0) - .12, 1.08)], 2), .02, "darkred:cloth", 4)       # a thread that has come loose
+    with at((-.62, -.68, 3.72), (4, -9, -42)):                                                       # a clothes peg
+        for q, a in ((-1, 5), (1, -5)):
+            with at((0, q * .085, .05), (a, 0, 0)):
+                rbox((0, 0, -.52), (.2, .11, 1.08), "woodL", .04, .03, seg=1, bseg=1)
+        torus((0, 0, .1), .1, .03, "steel", (0, 90, 0), 10, 5), cyl((0, 0, .1), .05, .26, "steel", (0, 90, 0), 0, 7)
+    smile((0, 2.3), .2, skin_, .7)
 
 
 def book():
     """Homework. It is running because it is due today."""
-    with at((0, 0, 1.08)):
-        for s in (-1, 1):
-            box((0, s * .42, 1.5), (2.3, .12, 3.0), "blue", .04, seg=1)
-        box((-1.12, 0, 1.5), (.14, .9, 3.0), "navy", .05, seg=1)
-        box((.02, 0, 1.5), (2.1, .74, 2.84), "paper", .02, seg=1)
-        for k in range(5):
-            box((1.075, -.24 + k * .12, 1.5), (.02, .02, 2.8), "tan", 0)
-        box((0, -.5, 2.55), (1.7, .05, .6), "white", .02, seg=1)
-        text("MATHS", (0, -.53, 2.62), .34, "ink", (90, 0, 0), .02), text("DUE TODAY", (0, -.53, 2.36), .17, "red", (90, 0, 0), .02)
-        with at((.55, .0, 3.0), (0, 8, 0)):
-            box((0, -.1, .14), (.3, .05, .7), "red", 0), box((-.5, .1, .1), (.26, .05, .5), "yellow", 0)
-        with at((-1.32, .1, 1.9), (0, 0, 0)):                                                                                   # a pencil, just in case
-            cyl((0, 0, 0), .11, 1.9, "yellow", n=6, b=0), lathe([(.11, 0), (.04, .3)], "woodL", (0, 0, .95), n=6), lathe([(.04, 0), (0, .1)], "ink", (0, 0, 1.25), n=6), cyl((0, 0, -1.03), .12, .2, "pink", b=.03, n=8)
-    mouth(-.5, 1.98, .34, "worry")
+    def slab(c, size, m, r=.05, tris=300):
+        lo, hi = [c[i] - size[i] / 2 - .05 for i in range(3)], [c[i] + size[i] / 2 + .05 for i in range(3)]
+        clay(S.block(c, size, r), lo, hi, m, tris, None, (), 72)
+    H, z0 = 3.12, 1.06
+    mid = z0 + H / 2
+    for s in (-1, 1):                                                                                              # two boards and a round spine
+        rbox((.02, s * .43, z0), (2.3, .15, H), "glaze:canvas", .07, .05, seg=2, bseg=2)
+    with at((-1.1, 0, z0)):
+        lathe([(0, 0), (.47, 0), (.51, .05), (.51, H - .05), (.47, H), (0, H)], "glaze:canvas", n=14, arc=180, start=90, angle=50, scale=(.42, 1, 1))
+        for z in (.55, 1.0, 2.1, 2.56):
+            lathe([(.5, -.1), (.55, -.06), (.55, .06), (.5, .1)], "enamel:canvas" if z in (.55, 2.56) else "navy:canvas", (0, 0, z), n=14, arc=180, start=90, scale=(.46, 1.02, 1))
+    for y in (-.505, .505):
+        box((-.93, y, mid), (.05, .02, H - .12), "navy:canvas", 0)                                             # where the cover bends
+    box((.0, 0, mid), (2.12, .72, H - .2), "paper", .03, seg=1)
+    for k in range(6):                                                                                            # pages, not quite straight
+        box((1.05 + .012 * (k % 2), -.3 + k * .12, mid), (.03, .05, H - .24 - .05 * (k % 3)), "enamel:paper", 0)
+        box((0, -.3 + k * .12, z0 + H - .1), (2.08, .05, .03 + .012 * (k % 2)), "enamel:paper", 0)
+    for y, z, h, t, l in ((-.16, 3.3, 1.15, 9, .62), (.05, 2.5, .95, -7, .56), (.14, 1.82, .8, 12, .5), (-.2, 1.5, .6, -14, .4)):              # torn sheets
+        with at((1.0, y, z), (0, t, 8)):
+            sheet([[(0, 0, -h / 2), (l * .6, .03, -h / 2 + .06), (l * 1.0, .0, -h / 2 + .16)], [(0, 0, 0), (l * .7, .02, 0), (l * 1.18, -.03, .02)], [(0, 0, h / 2), (l * .5, .02, h / 2 - .03), (l * .82, .05, h / 2 - .12)]], .025, "paper", None, None, None, 30)
+            for v in (-.25, 0, .25):
+                box((l * .42, -.02, v * h), (l * .8, .02, .02), "glazeL:paper", 0)
+    for sx, sz in ((1, 0), (1, 1)):                                                                             # corners rubbed down to the board
+        plate([(1.18, 0), (.94, 0), (1.18, .28)] if not sz else [(1.18, H), (1.18, H - .2), (.98, H)], .02, "tan:paper", (0, -.505, z0), UPRIGHT, 0)
+    skin_ = lambda x, z: -.505
+    for (x, z), (w, h), a, m, e in (((.06, 3.62), (1.3, .62), 1, "enamel:paper", "patch:paper"), ((.2, 1.52), (1.02, .74), 7, "enamel:paper", "red:paper")):
+        with at((x, -.5, z), (0, -a, 0)):
+            with at((0, 0, 0), UPRIGHT):
+                plate(soft([(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)], .08, 2, True), .035, m, b=.01, seg=1)
+            for u, v, a_, b_ in ((0, h / 2 - .06, w - .16, .028), (0, -h / 2 + .06, w - .16, .028), (w / 2 - .07, 0, .028, h - .14), (-w / 2 + .07, 0, .028, h - .14)):
+                box((u, -.036, v), (a_, .012, b_), e, 0)
+    write("MATHS", (.06, 3.62), .37, "ink:paper", lambda x, z: -.535, HAND, 1), write("DUE", (.18, 1.67), .27, "red:paper", lambda x, z: -.535, PLAIN, 7), write("TODAY", (.21, 1.37), .27, "red:paper", lambda x, z: -.535, PLAIN, 7)
+    for x, m, y, h in ((-.36, "red:cloth", -.12, .42), (.22, "yellow:cloth", .1, .36)):                              # what it wanted to remember
+        plate([(-.16, -.3), (.16, -.3), (.16, h), (0, h - .15), (-.16, h)], .04, m, (x, y, z0 + H - .06), UPRIGHT, 0)
+    with at((-1.1, .62, 1.9), (0, -9, 0)):                                                                          # a pencil, just in case
+        cyl((0, 0, .7), .14, 2.2, "yellow:plastic", n=6, b=0), cyl((0, 0, 1.9), .15, .24, "steel", b=.03, n=10), cyl((0, 0, 2.12), .14, .24, "pink:rubber", b=.06, n=10)
+        lathe([(.14, 0), (.045, -.3)], "woodL", (0, 0, -.4), n=6), lathe([(.045, 0), (0, -.13)], "ink", (0, 0, -.7), n=6)
+    with at((.78, -.53, 2.52)):                                                                                   # nerves
+        lathe([(0, -.2), (.08, -.16), (.11, -.07), (.085, .04), (.03, .17), (0, .24)], "water:ceramic", n=10, scale=(1, .6, 1))
+    line([(-.24, 2.1), (-.14, 2.2), (-.04, 2.12), (.06, 2.2), (.16, 2.12), (.24, 2.02)], .045, "ink", skin_)
 
 
 def goldfish():
     """Out of the water, and it has noticed."""
-    rows = [(-1.25, 2.5, .5, .55), (-1.05, 2.5, .88, .95), (-.6, 2.5, 1.12, 1.25), (0, 2.5, 1.16, 1.3), (.6, 2.55, .95, 1.05), (1.1, 2.65, .6, .7), (1.5, 2.72, .32, .42)]
-    bm, n = bmesh.new(), 16
-    rings = [[bm.verts.new((w * sin(2 * pi * (i + .5) / n), y, z + h * cos(2 * pi * (i + .5) / n))) for i in range(n)] for y, z, w, h in rows]
-    for k, (a, b) in enumerate(zip(rings, rings[1:])):
-        for i in range(n):
-            c = cos(2 * pi * (i + 1) / n)
-            bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i])).material_index = 1 if c < -.55 else (2 if k in (2, 4) and c > -.2 else 0)
-    bm.faces.new(rings[0][::-1]), bm.faces.new(rings[-1])
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    emit(bm, ["orange", "cream", "yellow"], 60)
-    plate([(1.35, 2.72), (2.0, 3.7), (2.5, 3.95), (2.35, 2.85), (2.5, 1.75), (1.95, 1.9)], .12, "yellow", (-.06, 0, 0), (90, 0, 90), .03, 1)               # tail
-    plate([(-.5, 3.6), (-.2, 4.35), (.5, 4.2), (.95, 3.3), (.2, 3.5)], .12, "yellow", (-.06, 0, 0), (90, 0, 90), .03, 1)
-    lathe([(0, 0), (.3, .0), (.34, .1), (.2, .16), (0, .1)], ["darkred", "pink", "pink", "darkred"], (0, -1.3, 2.05), (100, 0, 0), 12)                          # a round mouth
-    with at((0, .0, 3.62), (-6, 0, 0)):                                                                                                                            # its bowl, worn as a hat
-        lathe([(0, .0), (.7, .0), (.78, .1), (.66, .14), (.6, .5), (.3, .62), (0, .64)], "noteB", n=14)
-    skin([(-.42, .05, 1.0, .15, .18), (-.42, .05, 1.6, .26, .3)], "cream", None, 7), skin([(.42, .05, 1.0, .15, .18), (.42, .05, 1.6, .26, .3)], "cream", None, 7)
+    body = S.join(S.ball((0, -.05, 2.42), (1.12, 1.16, 1.2)), S.ball((0, .75, 2.55), (.55, .85, .66)), k=.5)
+    low = lambda p: p[:, 2] - (1.98 - .12 * np.cos(p[:, 0] * 2) + .28 * np.maximum(p[:, 1], 0))                       # a pale belly
+    mid = lambda p: low(p) - .3
+    clay(body, (-1.3, -1.35, 1.1), (1.3, 1.75, 3.8), "orange:plastic", 900, lambda q: "shell:plastic" if low(np.array([q], np.float32))[0] < 0 else None, [low], 84)
+    paint = lambda h: "coral2:plastic" if low(np.array([h], np.float32))[0] < .16 else "orange:plastic" if h[2] < 2.8 else "coral:plastic"
+    spots = around((0, -.05, 2.42), (2, 2, 2), [(26, 13, 44, 330), (12, 14, 40, 332), (-2, 15, 34, 336), (-15, 15, 28, 340)])
+    scales(body, spots, .27, (0, .75, -.45), paint, .034, 6)
+    lip = (0, front(body, 0, 2.0) + .0, 2.0)
+    torus((lip[0], lip[1] - .05, lip[2]), .18, .1, "red:skin", (84, 0, 0), 14, 7)
+    ball((lip[0], lip[1] + .02, lip[2]), (.15, .07, .15), "darkred", n=9)
+
+    def fin(rays, root, length, up, side=0, wave=.032, cols=6):
+        """rays: angles in degrees in the plane of y and z, 0 straight back."""
+        grid = []
+        for i, a in enumerate(rays):
+            far = length * (.9 + .1 * cos(i * 1.7)) 
+            row = []
+            for j in range(cols + 1):
+                t = j / cols
+                b = rad(a - up * t * t)
+                row.append((side * t * t + wave * (1 if i % 2 else -1) * min(1, t * 2), root[1] + far * t * cos(b), root[2] + (i / (len(rays) - 1) - .5) * .34 + far * t * sin(b)))
+            grid.append(row)
+        sheet(grid, [.075] * len(rays), ["orange:plastic", "coral:plastic", "coral2:plastic", "shell:plastic"], None, "shell:plastic", lambda i, j: (0, 0, 0, 1, 1, 2)[min(j, 5)], 80)
+    for s in (-1, 1):                                                                                                     # a tail like a veil, in two halves
+        fin([98, 86, 74, 62, 50, 38, 26, 14, 2], (0, 1.35, 2.75), 2.15, 26, s * 1.0)
+        fin([4, -8, -20, -32, -44, -56, -68, -80], (0, 1.35, 2.5), 1.9, 8, s * 1.0)
+    fin([132, 120, 108, 96, 84, 72, 60, 48], (0, .45, 3.42), 1.35, 34, 0, .06)                                                 # the sail on its back
+    for s in (-1, 1):                                                                                                     # small fins at the sides
+        grid = [[(s * (.86 + .62 * t * cos(rad(a))), -.42 + .1 * t + .035 * (1 if k % 2 else -1) * t, 1.98 + .85 * t * sin(rad(a)) - .07 * k) for t in (0, .35, .7, 1)] for k, a in enumerate((-14, -30, -46, -62, -78))]
+        sheet(grid if s > 0 else [r[::-1] for r in grid], .09, ["orange:plastic", "coral:plastic", "coral2:plastic"], None, "shell:plastic", lambda i, j: j if s > 0 else 2 - j, 80)
+    with at((0, .02, 3.24), (-13, 0, 0)):                                                                                # its bowl, worn as a hat
+        spin([(1.02, -.03), (1.1, .02), (1.1, .1), (1.02, .16), (.98, .34), (.82, .64), (.6, .82), (.52, .88), (.6, .96), (.58, 1.02), (.46, .98), (.4, .8), (0, .74)],
+             ["waterD:ceramic", "waterD:ceramic", "waterD:ceramic", "water:ceramic", "water:ceramic", "water:ceramic", "water:ceramic", "waterD:ceramic", "waterD:ceramic", "waterD:ceramic", "waterD:ceramic"], 22)
+        for a, z, r in ((-38, .4, .08), (-27, .3, .045)):                                             # a glint
+            ball((sin(rad(a)) * (1.06 - z * .3), -cos(rad(a)) * (1.06 - z * .3), z), (r, .03, r * 2.4), "snow:ceramic", (0, 14, a), 8)
 
 
 THINGS = {"Pizza": pizza, "Burger": burger, "Donut": donut, "Banana": banana, "Taco": taco, "Cake": cake, "IceCream": icecream, "Cheese": cheese, "Coffee": coffee,

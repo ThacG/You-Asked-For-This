@@ -5,8 +5,8 @@
     python scripts/audio/mix.py music assets/.local/Music [names] loud=-20     every track of a folder in stereo: silence cut off both ends, all equally loud
 
 For one layer: pitch in semitones, slower when lower. gain in dB, at in seconds, low and high cut in Hz, from and to in seconds, fade in seconds.
-For everything: sub adds a bass one octave below, hall an echo, drive roughness, loud the loudness in dB, floor the lowest tone in Hz, long the length in seconds. A file that
-exists is only replaced with replace=1, and the old one goes into a folder called before."""
+For everything: sub adds a bass one octave below, hall an echo, drive roughness, loud the loudness in dB, floor the lowest tone in Hz, long the length in seconds. For a loop, seam
+blends the last seconds into the first ones, with fade=0 on the layers. A file that exists is only replaced with replace=1, and the old one goes into a folder called before."""
 import pathlib
 import shutil
 import subprocess
@@ -46,7 +46,8 @@ def main(out, layers, all_):
         x = np.interp(np.arange(0, len(x) - 1, speed), np.arange(len(x)), x)
         x = cut(x, k.get("low"), k.get("high"))
         n = min(int(k.get("fade", .02) * RATE), len(x) // 2)
-        x[-n:] *= np.linspace(1, 0, n) ** 2
+        if n:
+            x[-n:] *= np.linspace(1, 0, n) ** 2
         x *= 10 ** ((k.get("gain", 0) - 18 - level(x)) / 20)       # every layer starts equally loud
         parts.append((int(k.get("at", 0) * RATE), x))
     long = int(all_["long"] * RATE) if "long" in all_ else max(a + len(x) for a, x in parts)
@@ -72,7 +73,12 @@ def main(out, layers, all_):
         y += wet * all_["hall"] * np.sqrt(np.mean(y ** 2) / np.mean(wet ** 2))
         m = min(int(.25 * RATE), len(y))
         y[-m:] *= np.linspace(1, 0, m)
-    if not all_.get("loop"):
+    if all_.get("seam"):                                          # a loop: the last moment is blended into the first one
+        m = min(int(all_["seam"] * RATE), len(y) // 3)
+        x = np.linspace(0, np.pi / 2, m)
+        y[:m] = y[:m] * np.sin(x) + y[-m:] * np.cos(x)
+        y = y[:-m]
+    elif not all_.get("loop"):
         k = int(.004 * RATE)
         y[:k] *= np.linspace(0, 1, k)
         y[-k:] *= np.linspace(1, 0, k)

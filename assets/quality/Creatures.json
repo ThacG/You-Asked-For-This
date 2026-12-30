@@ -1,0 +1,657 @@
+{
+ "models": {
+  "Cheese": {
+   "class": "normal",
+   "picture": "Concept_Characters_A.png",
+   "box": [
+    0.0,
+    0.0,
+    0.3333,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "The bite at the thin end is seen from the side more than from the front, and the rind is straighter than in the picture"
+     ],
+     "stamp": "b58b78d7969e"
+    }
+   ]
+  },
+  "Fish": {
+   "class": "normal",
+   "picture": "Concept_Characters_A.png",
+   "box": [
+    0.3333,
+    0.0,
+    0.6667,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The bowl is solid because the game has no clear glass for it, and the fins are stiffer than the veils in the picture"
+     ],
+     "stamp": "45fe6c0d2f0b"
+    }
+   ]
+  },
+  "Phone": {
+   "class": "normal",
+   "picture": "Concept_Characters_A.png",
+   "box": [
+    0.6667,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "The bumper corners are rounder than drawn and the back is plain"
+     ],
+     "stamp": "e03f6cca8b27"
+    }
+   ]
+  },
+  "Banana": {
+   "class": "normal",
+   "picture": "Concept_Characters_A.png",
+   "box": [
+    0.0,
+    0.5,
+    0.3333,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The bend is hidden from the front, the peel tips are blunter than drawn"
+     ],
+     "stamp": "48eba81eb8a7"
+    }
+   ]
+  },
+  "Money": {
+   "class": "normal",
+   "picture": "Concept_Characters_A.png",
+   "box": [
+    0.3333,
+    0.5,
+    0.6667,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Sack weave is softer than drawn, one bow end comes close to the left eye"
+     ],
+     "stamp": "85dc372c8fac"
+    }
+   ]
+  },
+  "Homework": {
+   "class": "normal",
+   "picture": "Concept_Characters_A.png",
+   "box": [
+    0.6667,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Worn edges are only at two corners"
+     ],
+     "stamp": "48a7276c3bcd"
+    }
+   ]
+  },
+  "Sock": {
+   "class": "normal",
+   "picture": "Concept_Characters_B.png",
+   "box": [
+    0.0,
+    0.0,
+    0.3333,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "The smile sits half behind the eyes and the knit is finer than drawn"
+     ],
+     "stamp": "a55e0ecab040"
+    }
+   ]
+  },
+  "Cake": {
+   "class": "normal",
+   "picture": "Concept_Characters_B.png",
+   "box": [
+    0.3333,
+    0.0,
+    0.6667,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "The jam is thinner and the sponge smoother than drawn, and the eyes sit lower because their joint is fixed"
+     ],
+     "stamp": "3a45d250aa1e"
+    }
+   ]
+  },
+  "Coffee": {
+   "class": "normal",
+   "picture": "Concept_Characters_B.png",
+   "box": [
+    0.6667,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Steam is solid, the splash is stubbier than drawn and the cup has no dents"
+     ],
+     "stamp": "daf633fb9154"
+    }
+   ]
+  },
+  "Diamond": {
+   "class": "normal",
+   "picture": "Concept_Characters_B.png",
+   "box": [
+    0.0,
+    0.5,
+    0.3333,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Donut": {
+   "class": "normal",
+   "picture": "Concept_Characters_B.png",
+   "box": [
+    0.3333,
+    0.5,
+    0.6667,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Pizza": {
+   "class": "normal",
+   "picture": "Concept_Characters_B.png",
+   "box": [
+    0.6667,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The drips are thicker and the browning of the cheese is weaker than drawn"
+     ],
+     "stamp": "05f8eb6ff3fb"
+    }
+   ]
+  },
+  "Taco": {
+   "class": "normal",
+   "picture": "Concept_Characters_C.png",
+   "box": [
+    0.0,
+    0.0,
+    0.3333,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Burger": {
+   "class": "normal",
+   "picture": "Concept_Characters_C.png",
+   "box": [
+    0.3333,
+    0.0,
+    0.6667,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "IceCream": {
+   "class": "normal",
+   "picture": "Concept_Characters_C.png",
+   "box": [
+    0.6667,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Toilet": {
+   "class": "normal",
+   "picture": "Concept_Characters_C.png",
+   "box": [
+    0.0,
+    0.5,
+    0.3333,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Duck": {
+   "class": "normal",
+   "picture": "Concept_Characters_C.png",
+   "box": [
+    0.3333,
+    0.5,
+    0.6667,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Penguin": {
+   "class": "normal",
+   "picture": "Concept_Characters_C.png",
+   "box": [
+    0.6667,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Rabbit": {
+   "class": "normal",
+   "picture": "Concept_Characters_D.png",
+   "box": [
+    0.0,
+    0.0,
+    0.3333,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Capybara": {
+   "class": "normal",
+   "picture": "Concept_Characters_D.png",
+   "box": [
+    0.3333,
+    0.0,
+    0.6667,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Monkey": {
+   "class": "normal",
+   "picture": "Concept_Characters_D.png",
+   "box": [
+    0.6667,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Pig": {
+   "class": "normal",
+   "picture": "Concept_Characters_D.png",
+   "box": [
+    0.0,
+    0.5,
+    0.3333,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Dog": {
+   "class": "normal",
+   "picture": "Concept_Characters_D.png",
+   "box": [
+    0.3333,
+    0.5,
+    0.6667,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Cow": {
+   "class": "normal",
+   "picture": "Concept_Characters_D.png",
+   "box": [
+    0.6667,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Bees": {
+   "class": "normal",
+   "picture": "Concept_Characters_E.png",
+   "box": [
+    0.0,
+    0.0,
+    0.3333,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12,
+   "hangs": true
+  },
+  "Shark": {
+   "class": "normal",
+   "picture": "Concept_Characters_E.png",
+   "box": [
+    0.3333,
+    0.0,
+    0.6667,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12,
+   "hangs": true
+  },
+  "Slime": {
+   "class": "normal",
+   "picture": "Concept_Characters_E.png",
+   "box": [
+    0.6667,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Snake": {
+   "class": "normal",
+   "picture": "Concept_Characters_E.png",
+   "box": [
+    0.0,
+    0.5,
+    0.3333,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Ghost": {
+   "class": "normal",
+   "picture": "Concept_Characters_E.png",
+   "box": [
+    0.3333,
+    0.5,
+    0.6667,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12,
+   "hangs": true
+  },
+  "Alien": {
+   "class": "normal",
+   "picture": "Concept_Characters_E.png",
+   "box": [
+    0.6667,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Bear": {
+   "class": "normal",
+   "picture": "Concept_Characters_F.png",
+   "box": [
+    0.0,
+    0.0,
+    0.3333,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Yeti": {
+   "class": "normal",
+   "picture": "Concept_Characters_F.png",
+   "box": [
+    0.3333,
+    0.0,
+    0.6667,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Gorilla": {
+   "class": "normal",
+   "picture": "Concept_Characters_F.png",
+   "box": [
+    0.6667,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Werewolf": {
+   "class": "normal",
+   "picture": "Concept_Characters_F.png",
+   "box": [
+    0.1,
+    0.5,
+    0.45,
+    1
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Zombie": {
+   "class": "normal",
+   "picture": "Concept_Characters_F.png",
+   "box": [
+    0.5,
+    0.5,
+    0.8,
+    1
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Devil": {
+   "class": "normal",
+   "picture": "Concept_Characters_G.png",
+   "box": [
+    0.0,
+    0.0,
+    0.3333,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Wizard": {
+   "class": "normal",
+   "picture": "Concept_Characters_G.png",
+   "box": [
+    0.3333,
+    0.0,
+    0.6667,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Witch": {
+   "class": "normal",
+   "picture": "Concept_Characters_G.png",
+   "box": [
+    0.6667,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Mummy": {
+   "class": "normal",
+   "picture": "Concept_Characters_G.png",
+   "box": [
+    0.15,
+    0.5,
+    0.47,
+    1
+   ],
+   "turn": 22,
+   "height": 12
+  },
+  "Ninja": {
+   "class": "normal",
+   "picture": "Concept_Characters_G.png",
+   "box": [
+    0.53,
+    0.5,
+    0.82,
+    1
+   ],
+   "turn": 22,
+   "height": 12
+  }
+ }
+}

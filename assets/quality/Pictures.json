@@ -457,5 +457,251 @@
    "clean": 9.0
   },
   "stamp": "83d8e8067f22"
+ },
+ "Concept_Characters_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "the camera lenses of the phone sit on its screen side; the fish bowl is see-through, which the game can only show as solid pale blue; cheese pupils and lids are the same for all six"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 8.5,
+   "design": 8.5,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "b322bec9d668"
+ },
+ "Concept_Characters_D.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "single hairs and whiskers cannot be built, the fur has to come from clumps and the baked surface; the cow's glasses sit low on the muzzle"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 8.5,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "8c1d015529ef"
+ },
+ "Concept_Characters_B.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "Coffee steam and splash touch the top edge; the diamond's glitter stars and the coffee drops hang in the air and have to be left out of the model"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 8.5
+  },
+  "stamp": "3ffb15727a04"
+ },
+ "Concept_Characters_C.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "The far arm of the toilet is hidden, so the build has to follow the other arm; lids are thinner than on sheets A and B"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 8.5
+  },
+  "stamp": "66f6c695722f"
+ },
+ "Concept_Characters_E.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "Bee has no legs at the back and wings need clear material the game does not have; the slime's bits are small for the triangle budget"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.5
+  },
+  "stamp": "283f52fc40ca"
+ },
+ "Concept_Characters_F.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "Fur in long tufts is more than 8,000 triangles can show, so the build has to use fewer and larger tufts; bear and werewolf are at the scary end"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.5
+  },
+  "stamp": "04044205ed56"
+ },
+ "Concept_Characters_G.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "Pinstripes and small stars belong in the surface, not in the mesh; the ninja's paper clip stars are thin"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.5
+  },
+  "stamp": "0446fc892b23"
+ },
+ "ui/Concept_Shop_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "claw covers the edge of the fifth card, first card says 120 while the coupon says 300"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "700c96d70b77"
+ },
+ "ui/Concept_Settings_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "graphics stands on the sound page, no room for the explaining lines"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "cb3acfa2eb71"
+ },
+ "ui/Concept_Boards_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "the first place has fewer points than the second"
+  ],
+  "change": [
+   "give the first place 14 and the second 12"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 7.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 6.0
+  },
+  "stamp": "62d9ae32430c"
+ },
+ "ui/Concept_Boards_B.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "tabs on the right are smaller than the photos deserve"
+  ],
+  "after": "ui/Concept_Boards_A.png",
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "38c02478c489"
+ },
+ "ui/Concept_Invite_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "the card takes 47 percent of the height and reaches the middle"
+  ],
+  "change": [
+   "card at most 26 percent high, hanging from the upper edge"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 6.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "0d1038277e29"
+ },
+ "ui/Concept_Invite_B.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "card touches the money tag, claw is cut by the upper edge"
+  ],
+  "after": "ui/Concept_Invite_A.png",
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 9.0,
+   "clean": 8.0
+  },
+  "stamp": "31d0b48da146"
+ },
+ "ui/Concept_Party_C2_Avatars.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "person 3 stands closer than the others"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "56218b33b959"
  }
 }

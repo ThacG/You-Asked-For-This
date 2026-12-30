@@ -245,6 +245,25 @@
    "faults": []
   }
  },
+ "CameraShutter": {
+  "kind": "sound",
+  "brief": "a photo is taken, one crisp click. Tells: the picture counts",
+  "words": "a camera shutter click",
+  "kin": [
+   "a small metal click"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "7c4d21e85118",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "CannonFire": {
   "kind": "sound",
   "brief": "a circus cannon firing, big boom with a funny touch",
@@ -316,17 +335,15 @@
   "kin": [],
   "older": "d188d03e505b",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "d188d03e505b",
+   "on": "2026-12-31",
+   "stamp": "3d0e49caf0ee",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a whoosh 84%, not like a car bumping into something"
-   ]
+   "faults": []
   }
  },
  "CarPass": {
@@ -834,6 +851,23 @@
    "faults": []
   }
  },
+ "ContractStamp": {
+  "kind": "sound",
+  "brief": "a rubber stamp lands on the contract. Tells: signed",
+  "words": "a rubber stamp hitting a desk",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "74ed4509b29c",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "CowMoo": {
   "kind": "sound",
   "brief": "a cow mooing",
@@ -847,6 +881,27 @@
    "stamp": "2c1701362762",
    "marks": {
     "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DeeperLift": {
+  "kind": "sound",
+  "brief": "the capsule goes one level deeper, a lift rumbles down and a bell rings on arrival",
+  "words": "a heavy elevator moving and a bell",
+  "kin": [
+   "a machine humming",
+   "a train",
+   "a bell ringing"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "7862dbe19142",
+   "marks": {
+    "recognise": 9,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
@@ -1535,6 +1590,65 @@
    "stamp": "ab4f5a818673"
   }
  },
+ "FindEpic": {
+  "kind": "sound",
+  "brief": "a rare find, first level, epic: three rising bell notes",
+  "words": "a magical chime",
+  "kin": [
+   "a bell ringing",
+   "a synthesizer chord"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "68c1caae7a99",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FindLegendary": {
+  "kind": "sound",
+  "brief": "a rare find, second level, legendary: a short proud fanfare with bells",
+  "words": "a triumphant fanfare",
+  "kin": [
+   "a trombone"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "78cd3f0625c4",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FindMythic": {
+  "kind": "sound",
+  "brief": "a rare find, highest level, mythic: a gong, a choir chord and bells rising",
+  "words": "a gong and a magical choir",
+  "kin": [
+   "a gong",
+   "a synthesizer chord"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "dfcce7bc520a",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "FireLight": {
   "kind": "sound",
   "brief": "a campfire being lit, a match and flames catching",
@@ -1856,19 +1970,15 @@
   "kin": [],
   "older": "ff5af280946c",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "ff5af280946c",
+   "on": "2026-12-31",
+   "stamp": "a6f964f99faf",
    "marks": {
-    "recognise": 3,
-    "loud": 7.5,
+    "recognise": 9,
+    "loud": 9.5,
     "real": 7.5,
-    "clean": 5
+    "clean": 9.5
    },
-   "faults": [
-    "sounds like an electric zap 100%, not like a machine powering up",
-    "too quiet, 0.18 of 1 at its loudest",
-    "cut off at the end"
-   ]
+   "faults": []
   }
  },
  "Hospital": {
@@ -1931,6 +2041,25 @@
     "recognise": 9.5,
     "loud": 9.5,
     "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "InviteKnock": {
+  "kind": "sound",
+  "brief": "an invitation arrives, two friendly knocks and a small bell",
+  "words": "knocking on a door and a bell ringing",
+  "kin": [
+   "a bell ringing"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "7c3034c25fb1",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
    "faults": []
@@ -2114,6 +2243,26 @@
    "faults": []
   }
  },
+ "LightLock": {
+  "kind": "sound",
+  "brief": "a beam of light hits the right mirror and locks in, a short rise and a clear ping. Tells: this one is right",
+  "words": "a magical chime",
+  "kin": [
+   "a bell ringing",
+   "a synthesizer chord"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "30f065ab4f31",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "LockerDoor": {
   "kind": "sound",
   "brief": "a metal school locker door closing",
@@ -2199,6 +2348,27 @@
    "faults": []
   }
  },
+ "MachineWake": {
+  "kind": "sound",
+  "brief": "an old machine starts up again, clunk, motor and a friendly beep. Tells: repaired",
+  "words": "an old machine starting up",
+  "kin": [
+   "a machine humming",
+   "a robot beeping",
+   "a car engine revving"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "b9a4b27eeac4",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "Mansion": {
   "kind": "music",
   "brief": "spooky theatrical waltz in a haunted mansion, a loop",
@@ -2222,6 +2392,23 @@
    "stamp": "476f3fed4ac5"
   }
  },
+ "MirrorTurnLoop": {
+  "kind": "loop",
+  "brief": "a stone mirror turning on its base while a player pushes it, a loop",
+  "words": "heavy stone grinding on stone",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "5601f3f83d80",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "MonkeyChatter": {
   "kind": "sound",
   "brief": "a cheeky monkey chattering",
@@ -2231,17 +2418,15 @@
   ],
   "older": "cd6b306f3d6b",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "cd6b306f3d6b",
+   "on": "2026-12-31",
+   "stamp": "531d7aff7fe6",
    "marks": {
-    "recognise": 3,
-    "loud": 8.5,
+    "recognise": 9.5,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a crocodile hissing 100%, not like a monkey chattering"
-   ]
+   "faults": []
   },
   "judge": {
    "by": "Codex",
@@ -2358,6 +2543,25 @@
    "marks": {
     "recognise": 9,
     "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "MutationSparkle": {
+  "kind": "sound",
+  "brief": "an item turns out to be mutated, glittering glass chimes",
+  "words": "magical sparkling chimes",
+  "kin": [
+   "a bell ringing"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "1866a93b2cfc",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
    "faults": []
@@ -2497,17 +2701,16 @@
   ],
   "older": "9a30c1ad9281",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "9a30c1ad9281",
+   "on": "2026-12-31",
+   "stamp": "95a596a8d9b3",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 7.5,
-    "real": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like an electric zap 76%, not like a magic orb humming",
-    "too quiet, 0.14 of 1 at its loudest"
+    "too quiet, 0.17 of 1 at its loudest"
    ]
   }
  },
@@ -2845,16 +3048,16 @@
   ],
   "older": "ff9a29f7f621",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "ff9a29f7f621",
+   "on": "2026-12-31",
+   "stamp": "f3ef56f26c28",
    "marks": {
-    "recognise": 3,
+    "recognise": 7,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like steam hissing 89%, not like a referee whistle"
+    "sounds like a monkey screaming 71%, not like a referee whistle"
    ]
   }
  },
@@ -2876,6 +3079,46 @@
    "faults": []
   }
  },
+ "PurchaseDenied": {
+  "kind": "sound",
+  "brief": "not enough money, a short low double buzz. Tells: no, but nothing bad happened",
+  "words": "a wrong answer buzzer",
+  "kin": [
+   "an alarm beeping",
+   "a car horn"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "ade56e3431f6",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "PurchaseDone": {
+  "kind": "sound",
+  "brief": "something was bought, a cash register ka-ching and a stamp. Tells: yours now",
+  "words": "a cash register",
+  "kin": [
+   "keys jingling",
+   "a bell ringing"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "0ae8183c0ea6",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "RabbitSqueak": {
   "kind": "sound",
   "brief": "a rabbit squeaking",
@@ -2883,18 +3126,15 @@
   "kin": [],
   "older": "be1043150f58",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "be1043150f58",
+   "on": "2026-12-31",
+   "stamp": "d6599f442cad",
    "marks": {
-    "recognise": 3,
-    "loud": 3,
+    "recognise": 8,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a crocodile hissing 99%, not like a small animal squeaking",
-    "too quiet, 0.02 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "Return": {
@@ -3337,6 +3577,27 @@
    "faults": []
   }
  },
+ "SandPourLoop": {
+  "kind": "loop",
+  "brief": "sand pouring from the ceiling of the tomb, a loop. Tells: time is running",
+  "words": "sand pouring",
+  "kin": [
+   "digging in sand"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "a5ae222e6ec5",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like plastic bag crinkling 67%, not like sand pouring"
+   ]
+  }
+ },
  "SaucerBeam": {
   "kind": "sound",
   "brief": "a flying saucer tractor beam pulling somebody up",
@@ -3348,17 +3609,15 @@
   ],
   "older": "1a07ba9cafe6",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "1a07ba9cafe6",
+   "on": "2026-12-31",
+   "stamp": "55277e3de21c",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a sword 75%, not like a flying saucer beam"
-   ]
+   "faults": []
   }
  },
  "SaucerHum": {
@@ -3597,19 +3856,16 @@
   "scary": true,
   "older": "526fac142b70",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "526fac142b70",
+   "on": "2026-12-31",
+   "stamp": "19cf38108995",
    "marks": {
-    "recognise": 3,
-    "loud": 8.5,
+    "recognise": 9,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5,
-    "scary": 4
+    "scary": 8.5
    },
-   "faults": [
-    "sounds like a trombone 93%, not like a skeleton shrieking and rattling",
-    "sounds small"
-   ]
+   "faults": []
   }
  },
  "SlimeBlorp": {
@@ -3819,6 +4075,25 @@
    "faults": []
   }
  },
+ "SnackCrunch": {
+  "kind": "sound",
+  "brief": "somebody eats a crunchy snack",
+  "words": "crunching a potato chip",
+  "kin": [
+   "biting and chewing"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "fc5e20d847b5",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "SnakeGulp": {
   "kind": "sound",
   "brief": "a giant snake swallowing somebody whole",
@@ -4007,6 +4282,25 @@
     "real": 9.5,
     "clean": 9.5,
     "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "StoneGateOpen": {
+  "kind": "sound",
+  "brief": "a heavy stone gate of the tomb grinds open and stops with a thud. Tells: the way is free",
+  "words": "a heavy stone gate grinding open",
+  "kin": [
+   "rocks falling"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "926197092519",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
    },
    "faults": []
   }
@@ -4395,6 +4689,26 @@
    "stamp": "11c5fcb03a32",
    "marks": {
     "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "TombDoorBoom": {
+  "kind": "sound",
+  "brief": "the big door of the tomb falls shut, deep boom and echo. Tells: no way back",
+  "words": "a huge stone door booming shut",
+  "kin": [
+   "a door slamming",
+   "an explosion"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "cba5b673968e",
+   "marks": {
+    "recognise": 9,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
