@@ -1060,5 +1060,39 @@
    "clean": 9.0
   },
   "stamp": "31ef4c2b0918"
+ },
+ "Concept_Circus_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the grin of the clown car is a little creepy, so it gets a plain friendly smile"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "2e96d9ec6da6"
+ },
+ "Concept_Museum_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the brass plates would be too small to read, so they stay blank"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "66595b9c42c3"
  }
 }
