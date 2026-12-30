@@ -1,0 +1,101 @@
+--!strict
+local Nerve = {}
+Nerve.Window, Nerve.Peace, Nerve.Down, Nerve.Help = 2.5, 12, 14, 3
+Nerve.Warn, Nerve.Pace = 0.8, 1.08
+Nerve.Loss = {
+	Trip = 18,
+	Furniture = 24,
+	Taxi = 38,
+	Gate = 22,
+	Cannon = 36,
+	Catapult = 32,
+	Fire = 14,
+	Slip = 14,
+	Laser = 19,
+	Hunter = 20,
+	Flash = 16,
+	Net = 24,
+	Glove = 21,
+	Trap = 27,
+	Crackers = 25,
+} :: { [string]: number }
+
+local function row(nerve: number, weak: string, laughs: string, name: string, value: number, line: string, joke: string)
+	return { nerve = nerve, weak = weak, laughs = laughs, trophy = { name = name, value = value, line = line }, joke = joke }
+end
+
+Nerve.List = {
+	Dinosaur = row(110, "Trap", "Glove", "Tiny armrest", 111, "Both elbows fit with room to spare.", "Reach for the stars, short arms."),
+	Zombie = row(50, "Glove", "Flash", "Spare thinking cap", 112, "Still sealed for freshness.", "Already dead in the eyes."),
+	Ghost = row(76, "Flash", "Trap", "Unclaimed bedsheet", 113, "Laundry refuses to sign for it.", "My feet are on permanent leave."),
+	Statue = row(95, "Glove", "Net", "Employee of the millennia", 114, "The plaque came with its own pigeon.", "I already stand still."),
+	Clown = row(62, "Net", "Crackers", "Emergency second nose", 115, "Press only in the event of a joke.", "That was my opening act."),
+	Spider = row(75, "Crackers", "Net", "Eight matching socks", 116, "Accounts paid for four pairs of shoes too.", "You call that a web?"),
+	Shark = row(84, "Crackers", "Trap", "Pool noodle licence", 117, "Valid in every aisle except seafood.", "The floor is my lunch break."),
+	Robot = row(90, "Net", "Flash", "Certified off switch", 118, "Management kept this under glass.", "Exposure set to automatic."),
+	Slime = row(65, "Flash", "Glove", "Jar of yesterday", 119, "Nobody remembers putting the lid on.", "Thanks for the massage."),
+	Skeleton = row(63, "Trap", "Net", "Spare funny bone", 120, "It rattles whenever payroll opens.", "It went straight through my ribs."),
+	Vampire = row(82, "Flash", "Net", "Day shift waiver", 121, "Signed in suspicious red ink.", "Count the holes in that thing."),
+	Alien = row(88, "Net", "Trap", "Earth visitor sticker", 122, "Reception spelled the planet wrong.", "We hover in this department."),
+	Werewolf = row(92, "Trap", "Flash", "Full moon timecard", 123, "Every night is marked overtime.", "Excellent profile picture."),
+	Mummy = row(72, "Crackers", "Flash", "Last roll of gauze", 124, "It took three dynasties to find the end.", "My eyes are double wrapped."),
+	Witch = row(80, "Flash", "Crackers", "Union broom permit", 125, "The parking fine was stapled to it.", "I make bigger bangs before tea."),
+	Pirate = row(86, "Net", "Cannon", "Receipt for buried cash", 126, "The map was printed on the back.", "Finally, a proper salute!"),
+	Ninja = row(70, "Trap", "Crackers", "Audible slipper", 127, "The squeak voided its warranty.", "I left before the bang."),
+	Dragon = row(108, "Net", "Fire", "Flameproof sick note", 128, "Only the signature survived.", "That is room temperature."),
+	Bear = row(100, "Crackers", "Glove", "Honey expense claim", 129, "The entire pot was a business lunch.", "Is that a back scratcher?"),
+	Gorilla = row(98, "Flash", "Furniture", "Executive banana peel", 130, "Management slipped it into the budget.", "I ordered flat pack."),
+	Snake = row(74, "Glove", "Trap", "Single trouser leg", 131, "The tailor charged for two.", "Which ankle were you aiming at?"),
+	Bees = row(52, "Net", "Glove", "Queen-sized payslip", 132, "One salary is split six thousand ways.", "We voted to dodge."),
+	Wizard = row(84, "Glove", "Crackers", "Spellcheck diploma", 133, "The name is still wrong.", "That spell is in the first chapter."),
+	Devil = row(96, "Trap", "Fire", "Carbon copy of a soul", 134, "The original is with legal.", "Feels like home."),
+	Yeti = row(103, "Fire", "Slip", "Defrosted lunchbox", 135, "Tuesday finally thawed out.", "I commute on ice."),
+} :: { [string]: typeof(row(0, "", "", "", 0, "", "")) }
+
+function Nerve.new(name: string)
+	local kind = Nerve.List[name]
+	return { kind = kind, left = kind.nerve, max = kind.nerve, falls = 0, wake = 0, missed = -1, hurt = -100, helper = 0, helped = -100, tick = 0 }
+end
+export type State = typeof(Nerve.new("Ghost"))
+
+function Nerve.step(s: State, now: number): boolean
+	local elapsed = now - math.max(s.tick, s.hurt + Nerve.Peace)
+	s.tick = now
+	if s.wake > 0 then
+		if now < s.wake then
+			return false
+		end
+		s.wake, s.max = 0, s.kind.nerve * 0.5
+		s.left, s.hurt = s.max, now
+		return true
+	end
+	s.left = math.min(s.max, s.left + math.max(0, elapsed) * 1.5)
+	return false
+end
+
+function Nerve.miss(s: State, now: number)
+	if s.wake == 0 then
+		s.missed = now + Nerve.Window
+	end
+end
+
+function Nerve.hit(s: State, now: number, source: string, by: number?): (number, number)
+	if s.wake > 0 or source == s.kind.laughs then
+		return 0, 0
+	end
+	local loss = Nerve.Loss[source] * (if source == s.kind.weak then 2 else 1) * (if now < s.missed then 2 else 1)
+	if by then
+		if by ~= s.helper and now - s.helped <= Nerve.Help then
+			loss *= 1.2
+		end
+		s.helper, s.helped = by, now
+	end
+	s.left, s.hurt = math.max(0, s.left - loss), now
+	if s.left > 0 then
+		return loss, 0
+	end
+	s.falls += 1
+	s.wake = now + Nerve.Down
+	return loss, math.round(s.kind.trophy.value * (if s.falls == 1 then 1 elseif s.falls == 2 then 0.4 else 0))
+end
+return Nerve

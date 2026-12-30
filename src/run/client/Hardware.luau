@@ -5,6 +5,9 @@ local Client = script.Parent
 local Kit = require(Client:WaitForChild("Kit")) :: any
 local Run = game:GetService("ReplicatedStorage"):WaitForChild("Run")
 local LootArt = require(Run:WaitForChild("LootArt")) :: any
+local Pieces = require(Run:WaitForChild("DepthPieces")) :: any
+local RunConfig = require(Run:WaitForChild("RunConfig")) :: any
+local Treasures = require(Run:WaitForChild("Treasures")) :: any
 local RunText = require(Run:WaitForChild("RunText")) :: any
 local Ui = require(Client:WaitForChild("Ui")) :: any
 
@@ -322,7 +325,7 @@ function Hardware.sign(parent: Instance, at: UDim2, size: number, kind: string):
 	return all
 end
 
-export type Bay = { base: Frame, face: TextButton, set: (string?, number?) -> () }
+export type Bay = { base: Frame, face: TextButton, set: (string?, number?, string?) -> () }
 
 -- A deep dark compartment: the item itself, turned a little, its price tag, or an open hand when it is empty.
 function Hardware.bay(parent: Instance, name: string, size: number, act: () -> ()): Bay
@@ -344,16 +347,17 @@ function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (
 	local shown: string? = nil
 	return {
 		base = base, face = face,
-		set = function(kind: string?, value: number?)
+		set = function(kind: string?, value: number?, caption: string?)
 			hand.Visible, tag.Visible = kind == nil, kind ~= nil
-			price.Text = if value then RunText.money(value) else ""
+			price.Text = caption or (if value then RunText.money(value) else "")
 			if kind == shown then
 				return
 			end
 			shown = kind
 			view:ClearAllChildren()
 			if kind then
-				local item = LootArt.make(kind)
+				local look = RunConfig.Loot[kind]
+				local item = if Treasures.special(kind) then Pieces.make(kind, look.size, look.color) else LootArt.make(kind)
 				item.CFrame, item.Parent = CFrame.Angles(0, math.rad(35), 0), view
 				local camera = Instance.new("Camera")
 				camera.FieldOfView = 30

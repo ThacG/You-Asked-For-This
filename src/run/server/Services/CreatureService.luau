@@ -24,7 +24,10 @@ local Stimuli = require(script.Parent.Parent.Creatures.Stimuli)
 local SmashService = require(script.Parent.SmashService)
 local StorageService = require(script.Parent.StorageService)
 
+local NerveService = require(script.Parent.NerveService)
 local CreatureService = {}
+CreatureService.Trouble = 0
+CreatureService.Alert = nil :: ((number) -> ())?
 
 local STEP, THINK = 1 / 20, 0.2
 local HEIGHT = 1.5 -- from the floor to the middle of the body
@@ -163,14 +166,19 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 end
 
 -- Lets whatever hunts into the loaded map, instead of what was there.
-function CreatureService.Bring(want: Size, seed: number)
+function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 	local new = scene :: Scene
-	for _, old in new.hunters do
-		old.model:Destroy()
+	if not extra then
+		for _, old in new.hunters do
+			old.model:Destroy()
+		end
+		table.clear(new.hunters)
 	end
-	table.clear(new.hunters)
 	local map, odd, crew, depth = new.map, new.twists, new.prey.world.crew :: number, new.prey.world.depth :: number
 	local plan, Layout, rooms = map.plan, map.layout, new.prey.world.rooms :: { Grid.Point }
+	if extra then
+		rooms = {}
+	end
 	local row, kind = Kinds.List[want.id], HUNTERS[want.id]
 	local wide = if row then Hunter.floor(Layout, if row.climbs then Smash.without(plan, BREAKS) else plan, row.body) else Dinosaur.floor(Layout, plan)
 	table.clear(rooms)
@@ -182,6 +190,7 @@ function CreatureService.Bring(want: Size, seed: number)
 	end
 	local function world(): Brain.World
 		local same = table.clone(new.prey.world)
+		same.rooms = rooms
 		same.floor, same.people, same.lures, same.hop = wide, {}, {}, nil
 		same.sight = (odd.sight or 1) * new.hunt.sight
 		return same
@@ -190,6 +199,9 @@ function CreatureService.Bring(want: Size, seed: number)
 	local count = if wanted == "Off" or want.form == "Outside" then 0 elseif row and row.count then row.count(crew, depth) else 1
 	if odd.double and count > 0 then
 		count = if row and row.horde then math.ceil(count * 1.6) else count * 2
+	end
+	if extra then
+		count = 1
 	end
 	local rough, hard
 	if count > 0 and row then
@@ -203,7 +215,7 @@ function CreatureService.Bring(want: Size, seed: number)
 	end
 	for i = 1, count do
 		local at = plan.hunter
-		if i > 1 then -- the second one starts as far from the first as it can, and just as far from the capsule
+		if i > 1 or extra then -- the second one starts as far from the first as it can, and just as far from the capsule
 			local best = -math.huge
 			for _, room in rooms do
 				local score = -4 * math.max(0, Layout.Safe - Brain.away(room, { x = 0, z = 0 }))
@@ -212,7 +224,7 @@ function CreatureService.Bring(want: Size, seed: number)
 					near = math.min(near, Brain.away(room, { x = other.mind.x, z = other.mind.z }))
 				end
 				score += near
-				if score > best then
+				if score > best and (not extra or Brain.away(room, { x = 0, z = 0 }) > Layout.Safe) then
 					at, best = room, score
 				end
 			end
@@ -296,7 +308,7 @@ CreatureService.Wards = {} :: { { x: number, z: number, wide: number } } -- fire
 function CreatureService.Chased(id: number, x: number, z: number, near: number): boolean
 	for _, hunter in if scene then scene.hunters else {} do
 		local mind = hunter.mind
-		if mind.target == id and BUSY[mind.mode] and Brain.away(mind, { x = x, z = z }) < near then
+		if not NerveService.Down(hunter) and mind.target == id and BUSY[mind.mode] and Brain.away(mind, { x = x, z = z }) < near then
 			return true
 		end
 	end
@@ -360,13 +372,16 @@ function CreatureService.Move(x: number, z: number): boolean
 end
 
 -- Whatever hunts and steps here lies flat for a moment. Not everything has feet.
-function CreatureService.Trip(x: number, z: number, radius: number, seconds: number?): boolean
+function CreatureService.Trip(x: number, z: number, radius: number, seconds: number?, source: string?, player: Player?): boolean
 	local any = false
 	for _, hunter in if scene then scene.hunters else {} do
 		local mind = hunter.mind
 		local kind = mind.kind
 		local busy = mind.mode == "Rest" or mind.mode == "Stunned" or mind.mode == "Air" or mind.mode == "Gone" or mind.mode == "Vanish" or mind.mode == "Smoke" or mind.mode == "Pile"
 		if (scene :: Scene).open and not busy and not (kind and (kind.walls or kind.under)) and Brain.away(mind, { x = x, z = z }) < radius then
+			if not NerveService.Hit(hunter, (scene :: Scene).now, source, player) then
+				continue
+			end
 			Brain.stop(mind)
 			mind.tripped = true -- whoever is in its belly gets out
 			mind.until_, any = (scene :: Scene).now + (seconds or 2.4), true
@@ -374,6 +389,33 @@ function CreatureService.Trip(x: number, z: number, radius: number, seconds: num
 		end
 	end
 	return any
+end
+
+function CreatureService.First(): any
+	return scene and scene.hunters[1]
+end
+
+function CreatureService.Confine()
+	if scene then
+		scene.prey.mind.lockedAway = true
+	end
+end
+
+function CreatureService.Release(site: any)
+	if scene then
+		scene.prey.mind.lockedAway = nil
+		CreatureService.Move(site.x, site.z)
+		CreatureService.Escape()
+		show(scene, scene.prey)
+	end
+end
+
+function CreatureService.Subjects(): { any }
+	return NerveService.Subjects(scene)
+end
+
+function CreatureService.Apply(a: any, p: Player, cause: string, seconds: number, aim: Vector3)
+	NerveService.Apply(scene, show, a, p, cause, seconds, aim)
 end
 
 CreatureService.Map = toMap
@@ -409,8 +451,14 @@ end
 
 -- A noise somewhere in the shop. Every creature in earshot hears it.
 function CreatureService.Noise(kind: string, position: Vector3, loud: number, by: any?)
+	if CreatureService.Alert then
+		CreatureService.Alert(loud)
+	end
 	if scene then
 		local x, z = toMap(position)
+		if NerveService.Place() == "Museum" and loud == 130 then
+			CreatureService.Trip(x, z, 5, 1, "Laser")
+		end
 		Stimuli.add(scene.noises, scene.now, kind, x, z, loud, by)
 	end
 end
@@ -466,7 +514,7 @@ end
 -- Is anybody running for their life right now?
 function CreatureService.Hunting(): boolean
 	for _, hunter in if scene then scene.hunters else {} do
-		if BUSY[hunter.mind.mode] then
+		if not NerveService.Down(hunter) and BUSY[hunter.mind.mode] then
 			return true
 		end
 	end
@@ -632,6 +680,7 @@ end
 
 local function step(now: Scene)
 	now.now += STEP
+	NerveService.Check(now.now, now.hunters)
 	local prey = now.prey
 	prey.world.now = now.now
 
@@ -664,7 +713,7 @@ local function step(now: Scene)
 				end
 				voice(prey, if quiet then "Peep" else "Carried")
 			end
-		else
+		elseif not prey.mind.lockedAway and now.now >= (prey.mind.pinned or 0) then
 			think(now, prey)
 		end
 	end
@@ -678,7 +727,7 @@ local function step(now: Scene)
 		show(now, fake)
 		events(fake)
 	end
-	if not now.caught then
+	if not now.caught and not prey.mind.lockedAway and now.now >= (prey.mind.pinned or 0) then
 		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1) * (if CreatureService.Drag then CreatureService.Drag(prey.mind.x, prey.mind.z) else 1))
 		if prey.world.hop then
 			local over = if prey.mind.mode == "Run" then SmashService.Top(prey.mind.x, prey.mind.z) else 0
@@ -698,16 +747,24 @@ local function step(now: Scene)
 	end
 	for i, hunter in now.hunters do
 		hunter.world.now = now.now
+		if NerveService.Step(hunter, now.now) or now.now < (hunter.mind.pinned or 0) then
+			continue
+		end
+		local before = hunter.mind.mode
 		if now.now >= hunter.thinkAt then
 			hunter.thinkAt = now.now + THINK
+			hunter.world.sight = (now.twists.sight or 1) * now.hunt.sight * (if CreatureService.Trouble >= 1 then RunConfig.Trouble.Sight else 1)
 			hunter.world.taken = Brain.taken(now.hunters, i, BUSY)
 			hunter.world.ease = Brain.ease(#Players:GetPlayers(), #now.hunters)
 			think(now, hunter)
 		end
 		local mind = hunter.mind
-		hunter.brain.move(mind, hunter.world, STEP * (now.twists.pace or 1) * now.hunt.pace * (if CreatureService.Drag then CreatureService.Drag(mind.x, mind.z) else 1))
+		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
 		if #CreatureService.Wards > 0 then
 			shy(mind, hunter.world.floor)
+		end
+		if NerveService.Down(hunter) then
+			continue
 		end
 		if mind.kind then
 			if mind.kind.climbs then
@@ -725,6 +782,8 @@ local function step(now: Scene)
 				hunter.model:SetAttribute("Still", mind.still)
 			end
 			for _, one in mind.strikes do
+				mind.marked = true
+				NerveService.Mark(hunter, one, now.now)
 				if CreatureService.Strike then
 					CreatureService.Strike(one, mind.power)
 				end
@@ -739,6 +798,14 @@ end
 function CreatureService.Start()
 	SmashService.Noise = function(position, loud, by)
 		CreatureService.Noise("Clatter", position, loud, by)
+		local x, z = toMap(position)
+		NerveService.Furniture(scene, by, x, z)
+	end
+	StorageService.Landed = function(position, player)
+		if scene and NerveService.Place() == "Castle" then
+			local x, z = toMap(position)
+			CreatureService.Trip(x, z, 9, 2, "Catapult", player)
+		end
 	end
 	StorageService.Dropped = function(position)
 		CreatureService.Noise("Clatter", position, CLATTER)

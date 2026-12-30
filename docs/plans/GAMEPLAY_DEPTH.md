@@ -4,7 +4,7 @@ Thac on 30 December 2026: the game is far too easy. Beyond loot and the main job
 
 **Goal:** in a contract of 4 to 6 minutes a crew always has more worth doing than time to do it. Four players split up because it pays, and meet again because it gets dangerous.
 
-**Status:** designed. Each part says what is built.
+**Status:** parts 1 to 6 are built and merged, but switched off for players with `DepthOn` in RunConfig until their [150 models](DEPTH_MODELS.md) have passed the gate. In Studio the Workspace attribute `DevDepth = "On"` shows them with plain boxes. `DevLock`, `DevJobs` and `DevTool` pick one of each. A code lock was opened, the target caught and the pay settled in Studio with one player. Taking a tool from a cabinet did not work in that test and has to be looked at. The screens still need a rated picture. Parts 7 and 8 are ideas.
 
 ## A contract from start to end
 

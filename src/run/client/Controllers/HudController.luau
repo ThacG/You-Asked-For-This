@@ -18,6 +18,10 @@ local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
 
+local DepthReport = require(script.Parent:WaitForChild("DepthReport"))
+local JobController = require(script.Parent:WaitForChild("JobController"))
+local ToolController = require(script.Parent:WaitForChild("ToolController"))
+local Nerve = require(ReplicatedStorage.Run:WaitForChild("Nerve"))
 local HudController = {}
 HudController.ShelfOpen = false -- the shelf panel needs the same space as the dock
 
@@ -121,6 +125,10 @@ end
 
 local function goalText(phase: string, sheet: any): (string, string)
 	if phase == "Contract" and sheet then
+		local lock = State.list("Lock")
+		if lock then
+			return `{lock.kind:upper()}  {lock.have}/{lock.need}`, RunText.Locks[lock.kind]
+		end
 		if State.get("Job") == "returning" then
 			local me = State.me()
 			local target, where = RunText.name(sheet.spec.target):upper(), State.get("Target")
@@ -142,8 +150,13 @@ local function goalText(phase: string, sheet: any): (string, string)
 		local count = math.floor(turn / 2)
 		local where = RunText.PlaceTips[sheet.spec.location] or about
 		local tip = if count % 3 == 0 then where[1 + count // 3 % #where] elseif count % 3 == 1 then about[1 + count // 3 % #about] else danger[1 + count // 3 % #danger]
+		local nerves = sheet.monster and Nerve.List[sheet.monster.id]
+		if sheet.depthOn and nerves and count % 4 == 3 then
+			tip = `Try {nerves.weak}. It laughs at {nerves.laughs}.`
+		end
 		local twist = if turn % 2 == 0 or not sheet.big then RunText.Twists[sheet.twists[1 + math.floor(turn / 2) % math.max(1, #sheet.twists)]] else nil
-		return `{sheet.spec.objective:upper()} THE {RunText.name(sheet.spec.target):upper()}`, if news then news elseif twist then `{twist.name}: {if giant and twist.giant then twist.giant else twist.short}` elseif sheet.big then tip else "At the far end. Grab loot too."
+		return `{sheet.spec.objective:upper()} THE {RunText.name(sheet.spec.target):upper()}`,
+			if news then news elseif twist then `{twist.name}: {if giant and twist.giant then twist.giant else twist.short}` elseif sheet.big then tip else "At the far end. Grab loot too."
 	elseif phase == "Travel" and sheet then
 		return RunText.Phases.Travel, if State.get("EndsAt") then `Depth {State.get("Depth")} · {RunText.name(sheet.spec.location)}` else "Waiting for the rest of the crew"
 	elseif phase == "Vote" then
@@ -327,7 +340,7 @@ local function drawCarry(phase: string)
 		slot.bay.base.Position = UDim2.fromOffset(LEFT + (i - 1) * STEP + (STEP - BAY) / 2, TOP + 6 - (if on then 8 else 0))
 		slot.bay.base.ZIndex = if on then 3 else 2
 		slot.frame.Visible, slot.arrow.Visible = on, on and phase == "Contract"
-		slot.bay.set(if item then item.kind else nil, if item then item.value else nil)
+		slot.bay.set(if item then item.kind else nil, if item then item.value else nil, if item then ToolController.Caption(item) else nil)
 	end
 	local now = items[slotNow]
 	local loose = now ~= nil and phase == "Contract" and not (me and me.aboard)
@@ -519,7 +532,21 @@ local function buildHurt()
 end
 
 local function notify(reason: string, value: any)
-	if reason == "Bite" or reason == "Charge" or reason == "Rubble" or reason == "Shelf" or reason == "Stomp" or reason == "Club" or reason == "Bitten" or reason == "Beam" or reason == "Burn" or reason == "Lava" or reason == "Meteor" or reason == "Moved" or reason == "Dragged" then
+	if
+		reason == "Bite"
+		or reason == "Charge"
+		or reason == "Rubble"
+		or reason == "Shelf"
+		or reason == "Stomp"
+		or reason == "Club"
+		or reason == "Bitten"
+		or reason == "Beam"
+		or reason == "Burn"
+		or reason == "Lava"
+		or reason == "Meteor"
+		or reason == "Moved"
+		or reason == "Dragged"
+	then
 		hurt.BackgroundTransparency = 0.55
 		TweenService:Create(hurt, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play()
 	end
@@ -618,6 +645,9 @@ end
 
 function HudController.Start()
 	gui = Kit.gui("RunHud", 5)
+	ToolController.Attach(gui)
+	DepthReport.Attach(gui)
+	JobController.Attach(gui)
 	buildHurt()
 	buildStrip()
 	buildCrew()
@@ -627,7 +657,7 @@ function HudController.Start()
 	buildToast()
 	bindHands()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) -- it listens to the same keys
-	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus" }, draw)
+	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus", "Lock" }, draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
 	for _, name in { "Carrying", "Slot", "Holding" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)

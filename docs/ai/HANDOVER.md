@@ -27,7 +27,7 @@ Thac wants the words people are most likely to type to exist, each with somethin
 | Storage, winning and going deeper | Pass on the final code, one player |
 | Unknown words | Merged and online in the website and the bots, seen on 30 December: doubleg.cc/.netlify/functions/words answers with an empty list, which needs both. Whether the key is set is unknown. No real Roblox server has sent a word yet. |
 | Desert, the first open place | Passed the gate with 8.7, played by one player |
-| Codex | Side jobs, tools and trouble are finished on feature/side-jobs in You-Asked-For-This-codex2 and reviewed. Not merged. The surfaces job in -codex3 gave us its scripts, which are in scripts/materials. The open places job in -codex stopped early and its beach needs a rated picture first. |
+| Codex | Side jobs, tools and trouble are merged and switched off, see the [plan](../plans/GAMEPLAY_DEPTH.md). The surfaces job in -codex3 gave us its scripts, which are in scripts/materials. The open places job in -codex stopped early and its beach needs a rated picture first. |
 
 **Later on 30 December:** all screens, the music, the dinosaur and the desert are done and passed the gate. Then came the tester version. Two files in assets/.local/Release are ready to publish and use uploaded models and pictures only. **[Tester release](../TESTER_RELEASE.md) has the steps for Thac and how the files are made.** The loading screen counts real files. [Ratings](../RATINGS.md) shows every mark in the game, worst first.
 

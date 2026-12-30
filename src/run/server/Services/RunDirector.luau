@@ -30,6 +30,7 @@ local TravelService = require(script.Parent.TravelService)
 local Vault = require(ServerScriptService.Common.Vault)
 local WordService = require(script.Parent.WordService)
 
+local Depth = require(script.Parent.DepthService)
 local RunDirector = {}
 
 local run: Run.Run?
@@ -100,6 +101,7 @@ local function sit(player: Player)
 end
 
 local function down(player: Player)
+	Depth.Remove(player, true)
 	local seen = ContractService.LastSeen(player.UserId)
 	CarryService.PutDown(player)
 	if ContractService.IsOpen() then
@@ -187,6 +189,7 @@ end
 
 -- A player is gone. Outside, they drop what they carry. In the capsule it stays theirs.
 function RunDirector.Depart(player: Player)
+	Depth.Remove(player, false)
 	greeted[player] = nil
 	downUntil[player] = nil
 	CarryService.PutDown(player)
@@ -328,6 +331,7 @@ local function close(result: string)
 	why = reason
 	CapsuleService.SetDoors(false)
 	local left = CarryService.Left()
+	Depth.Finish(result == "won", crew(), clock())
 	if result == "wiped" then
 		for _, player in crew() do
 			if not Body.root(player) then
@@ -350,7 +354,11 @@ local function close(result: string)
 	end
 	StorageService.Sweep()
 	local bonus = ContractService.Bonus()
-	Run.settleContract(current, result, forced, clock(), CarryService.Share(left) + bonus)
+	local before = current.pot
+	Run.settleContract(current, result, forced, clock(), (CarryService.Share(left) + bonus) * Depth.Factor())
+	if result ~= "wiped" then
+		current.pot += Depth.Settle(current.pot - before)
+	end
 	if result == "won" and bonus > 0 then
 		for _, player in crew() do
 			StateService.Tell(player, "BonusPaid")
@@ -526,6 +534,8 @@ local function onRequest(player: Player, action: any, first: any, second: any)
 	local mate = run and Run.mate(run, player.UserId)
 	if not allowed(player) or not mate or not mate.here or (run :: Run.Run).phase == "Ended" then
 		return
+	elseif action == "UseTool" and (run :: Run.Run).phase == "Contract" and ContractService.IsOpen() then
+		Depth.Use(player, first, second)
 	elseif action == "Wriggle" then
 		CurseService.Wriggle(player)
 	elseif action == "Vote" then
@@ -571,6 +581,7 @@ local function board(new: Run.Run, items: { Ledger.Item })
 	StateService.Set("Capsule", new.capsule)
 	StateService.Set("RunId", new.id)
 	StateService.Set("Ending", nil)
+	StateService.Set("DepthReport", nil)
 	StateService.Set("Practice", Vault.IsStandIn)
 	run = new
 	for _, player in Players:GetPlayers() do
@@ -645,6 +656,12 @@ function RunDirector.Init()
 end
 
 function RunDirector.Start()
+	Depth.Bind(function(player)
+		local mate = run and Run.mate(run, player.UserId)
+		return mate ~= nil and mate.here
+	end, function()
+		return run
+	end, allowed)
 	StateService.Request.OnServerEvent:Connect(onRequest)
 	Players.PlayerAdded:Connect(RunDirector.Arrive)
 	Players.PlayerRemoving:Connect(function(player)

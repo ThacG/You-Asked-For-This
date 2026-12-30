@@ -36,7 +36,7 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | 1 | Rework every screen after a rated picture | Tested | All pass the gate, the loading screen too. CREW UP and the return card keep their older look. |
 | 1 | Music for mood, situation, place and the film | Tested | Thac likes it. Three tracks are not judged yet. |
 | 1 | Tester version | Blocked | Two files are ready. Waits for Thac: allow the upload folder for the sounds, publish both files, word key. [Steps](../TESTER_RELEASE.md). Then test teleports, saves, text filter and word count live, and set the server size to 4. |
-| 1 | Merge the deeper gameplay | In progress | Finished and reviewed on feature/side-jobs. Stays switched off until its 150 models have pictures and pass. |
+| 1 | Finish the deeper gameplay | Merged, switched off | Rules and 6 suites pass. Open: taking a tool from a cabinet, a rated picture for its screens, 150 models, sounds. See [the plan](../plans/GAMEPLAY_DEPTH.md). |
 | 1 | Beach and forest as open ground | Planned | Weakest places on the [ratings page](../RATINGS.md). Same way as the desert: rated picture, models, map. Then city, castle, circus and museum. |
 | 1 | The 14 weak sounds and the weakest characters | Planned | Cheese, fish, phone, money, banana first. See the [ratings page](../RATINGS.md). |
 | 1 | The words people are most likely to type | In progress | 26 targets, 26 monsters, 19 problems and 13 places work with one player. Next: a two-player test of the newest monsters and places after the Studio update, then more places. |

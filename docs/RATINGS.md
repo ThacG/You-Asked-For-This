@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 197 | 8.6 | 183 | 14 | 0 |
 | [Music](#music) | 25 | 8.0 | 22 | 0 | 3 |
-| [Concept art](#concept-art) | 14 | 9.0 | 14 | 0 | 0 |
+| [Concept art](#concept-art) | 20 | 9.0 | 20 | 0 | 0 |
 
 ## Make these again first
 
@@ -637,17 +637,23 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
+| **8.8** | [Beach Models 1](../assets/previews/Concept_Beach_Models1.png) | the lifeguard station stands on stilts, a safe house needs its door at ground level | gate |
 | **8.8** | [Desert Broken A](../assets/previews/Concept_DesertBroken_A.png) | the wrecks stand too upright for something people walk over | gate |
 | **8.8** | [Desert Storm A](../assets/previews/Concept_DesertStorm_A.png) | the curl of the gust is one big shape that particles can only hint at | gate |
 | **8.8** | [Desert A](../assets/previews/Concept_Desert_A.png) | The parts of the plane lie so close together that the way between them is hard to see | gate |
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
+| **9** | [Beach A](../assets/previews/Concept_Beach_A.png) | the lifeguard door sits above stairs, houses in the game need a door at ground level | gate |
 | **9** | [Desert Models 1](../assets/previews/Concept_Desert_Models1.png) | The plane shows its nose and its opening at once, which a straight plane cannot | gate |
 | **9** | [Desert Models 2](../assets/previews/Concept_Desert_Models2.png) | The ruin wall is only seen beside the stairs | gate |
 | **9** | [Desert Models 3](../assets/previews/Concept_Desert_Models3.png) | Only one cliff, although two are needed | gate |
+| **9** | [Forest A](../assets/previews/Concept_Forest_A.png) | tiny garbled sign on the front of the bus, leave it blank in the model | gate |
+| **9** | [Forest Models 1](../assets/previews/Concept_Forest_Models1.png) | the leaf crowns have far more leaves than our triangle limit allows, build them as clumps | gate |
+| **9** | [Forest Models 2](../assets/previews/Concept_Forest_Models2.png) | the oak looks nearly like the giant hollow tree, build it slimmer and without the hollow | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
 | **9.2** | [Loading Lobby](../assets/previews/Concept_Loading_Lobby.jpg) | the lunchbox looks smaller than the crew needs | gate |
 | **9.2** | [Panels A](../assets/previews/Concept_Panels_A.jpg) | domes and curled paper need many frames in the game, so they are built flatter; the tall sheet has to be split into three separate screens | gate |
 | **9.2** | [Paper A](../assets/previews/Concept_Paper_A.jpg) | tall sheet, so on a phone it has to become wide; TODAYS without an apostrophe, the game writes TODAY'S | gate |
+| **9.3** | [Beach Models 2](../assets/previews/Concept_Beach_Models2.png) |  | gate |
 | **9.3** | [Loading Shop](../assets/previews/Concept_Loading_Shop.jpg) |  | gate |
 | **9.4** | [Loading Desert](../assets/previews/Concept_Loading_Desert.jpg) |  | gate |

@@ -93,7 +93,31 @@ RunText.Phases = {
 }
 
 -- One line per notice: title, body, and which signal colour to use.
+RunText.Locks = {
+	Code = "Read the signs. Enter Star first.",
+	Keycards = "Find cards or sneak behind the hunter.",
+	Generators = "Hold for four seconds. Loud.",
+	Weight = "Loan loot to the scale. Get it back.",
+	Bait = "Find the food and lay it on the tray.",
+} :: { [string]: string }
+
 RunText.Notices = {
+	Reinforcements = { "EXTRA STAFF", "%s has clocked in. Mind the new shift.", "danger" },
+	LiftTogether = { "TWO TO LIFT", "Stay here. Ask a colleague to lift too.", "info" },
+	Treasure = { "VALUABLE PROBLEM", "%s", "warn" },
+	NeedBait = { "EMPTY TRAY", "Find all the bait first.", "info" },
+	SneakCard = { "CAUGHT LOOKING", "Sneak behind it or knock it down.", "info" },
+	ScaleEmpty = { "NO WEIGHT", "Hold loot to put it on the scale.", "info" },
+	Unlocked = { "OFF THE LEASH", "Catch the target before it gets away.", "good" },
+	WrongCode = { "WRONG NUMBER", "The alarm works. Start with Star again.", "warn" },
+	Clue = { "FILE COPY", "%s", "info" },
+	Glass = { "FRAGILE", "Walk to the parcel desk. No jumping or hits.", "info" },
+	FeedNow = { "SNACK DUTY", "Get within seven studs of the hunter.", "info" },
+	InternPanic = { "INTERN SCREAMED", "Your position has been shared with management.", "warn" },
+	ToolShort = { "NO CREDIT", "Earn more contract pay first.", "warn" },
+	ToolCaught = { "PAPERWORK", "Please remain on file for one second.", "info" },
+	ToolPush = { "PROMOTED", "You have been moved to another department.", "info" },
+	Trophy = { "OFF DUTY", "%s dropped. Grab it before break ends!", "good" },
 	HandsFull = { "POCKETS FULL", "You can carry four things. Drop one or go back.", "info" },
 	ArmsFull = { "BOTH ARMS FULL", "Put that down first.", "info" },
 	Full = { "FULL", "No room left. You still carry the rest.", "warn" },

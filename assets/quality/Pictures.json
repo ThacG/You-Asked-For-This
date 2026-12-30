@@ -236,5 +236,104 @@
    "clean": 9.0
   },
   "stamp": "5e889184f29a"
+ },
+ "Concept_Beach_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "the lifeguard door sits above stairs, houses in the game need a door at ground level"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "c5772aad90a7"
+ },
+ "Concept_Forest_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "tiny garbled sign on the front of the bus, leave it blank in the model"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "b3ac83fd0fb2"
+ },
+ "Concept_Beach_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the lifeguard station stands on stilts, a safe house needs its door at ground level"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 8.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "dd30ba10a36e"
+ },
+ "Concept_Beach_Models2.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 10.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "1a2a46d14157"
+ },
+ "Concept_Forest_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the leaf crowns have far more leaves than our triangle limit allows, build them as clumps"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "db767a7e9437"
+ },
+ "Concept_Forest_Models2.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the oak looks nearly like the giant hollow tree, build it slimmer and without the hollow"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "ef5aee05beea"
  }
 }

@@ -212,6 +212,12 @@ for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot
 	end
 end
 
+for _, name in { "jobs", "lock", "nerve", "tools", "treasures", "trouble" } do
+	SUITES[name] = function()
+		return load(`tests/{name}.luau`)(node(RUN), node(SERVER), load(layout), load(maze))
+	end
+end
+
 local wanted = process.args
 if #wanted == 0 then
 	wanted = {}
