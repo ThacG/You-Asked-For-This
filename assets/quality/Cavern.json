@@ -1,0 +1,910 @@
+{
+ "models": {
+  "DripColumn": {
+   "class": "normal",
+   "turn": 0,
+   "height": 12,
+   "picture": "Concept_Cavern_Models1.png",
+   "box": [
+    0.0578,
+    0.6667,
+    0.2234,
+    0.9861
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "slimmer than the picture, foot a little plain"
+     ],
+     "stamp": "ddc39989e7ee"
+    }
+   ]
+  },
+  "CaveTicketHut": {
+   "class": "normal",
+   "turn": 0,
+   "height": 12,
+   "picture": "Concept_Cavern_Models1.png",
+   "box": [
+    0.0359,
+    0.0028,
+    0.2484,
+    0.3472
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "narrower than the picture because of its 9 x 11 size, drips in the emblem look like teeth"
+     ],
+     "stamp": "13071d699fa1"
+    }
+   ]
+  },
+  "CaveHelmetRack": {
+   "class": "normal",
+   "turn": 0,
+   "height": 12,
+   "picture": "Concept_Cavern_Models1.png",
+   "box": [
+    0.0578,
+    0.3667,
+    0.2328,
+    0.65
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "helmets less glossy and a little smaller than in the picture"
+     ],
+     "stamp": "f514c73e50b5"
+    }
+   ]
+  },
+  "StalagmiteGroup": {
+   "class": "small",
+   "turn": 0,
+   "height": 14,
+   "picture": "Concept_Cavern_Models1.png",
+   "box": [
+    0.2984,
+    0.6861,
+    0.4578,
+    0.9778
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "fewer round lobes, tips more pointed"
+     ],
+     "stamp": "fb02b027bff7"
+    }
+   ]
+  },
+  "CaveRopeFence": {
+   "class": "small",
+   "turn": 0,
+   "height": 10,
+   "picture": "Concept_Cavern_Models1.png",
+   "box": [
+    0.7609,
+    0.1222,
+    0.9641,
+    0.3056
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "posts thinner than the picture"
+     ],
+     "stamp": "73e26827aeae"
+    }
+   ]
+  },
+  "CaveWorkLamp": {
+   "class": "small",
+   "turn": 0,
+   "height": 14,
+   "picture": "Concept_Cavern_Models1.png",
+   "box": [
+    0.3203,
+    0.3472,
+    0.4406,
+    0.6667
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "legs thinner, brass paler than the picture"
+     ],
+     "stamp": "c53fe1798479"
+    }
+   ]
+  },
+  "CaveSignpost": {
+   "class": "small",
+   "turn": 0,
+   "height": 12,
+   "picture": "Concept_Cavern_Models1.png",
+   "box": [
+    0.5578,
+    0.3194,
+    0.6766,
+    0.6694
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "narrow boards because of the 3 stud size"
+     ],
+     "stamp": "d909c664d912"
+    }
+   ]
+  },
+  "LakeJetty": {
+   "class": "normal",
+   "turn": 0,
+   "height": 30,
+   "picture": "Concept_Cavern_Models1.png",
+   "box": [
+    0.5188,
+    0.0694,
+    0.7219,
+    0.3306
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "much wider than the picture because of its size, posts thin"
+     ],
+     "stamp": "41c918d337e3"
+    }
+   ]
+  },
+  "LakeBoat": {
+   "class": "normal",
+   "turn": 0,
+   "height": 32,
+   "picture": "Concept_Cavern_Models1.png",
+   "box": [
+    0.2766,
+    0.0778,
+    0.4906,
+    0.3194
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "less rust on the rim, benches short"
+     ],
+     "stamp": "63c8b4331d5d"
+    }
+   ]
+  },
+  "CaveLantern": {
+   "class": "small",
+   "turn": 25,
+   "height": 10,
+   "picture": "Concept_Cavern_Models1.png",
+   "hangs": true,
+   "most": 1500,
+   "box": [
+    0.575,
+    0.3333,
+    0.6297,
+    0.4389
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "roof simple, metal reads close to wood"
+     ],
+     "stamp": "50aaf876159c"
+    }
+   ]
+  },
+  "MineCart": {
+   "class": "normal",
+   "turn": -58,
+   "height": 18,
+   "picture": "Concept_Cavern_Models2.png",
+   "box": [
+    0.0359,
+    0.0139,
+    0.2313,
+    0.3167
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "tub longer and lower than the picture, big stones a bit round"
+     ],
+     "stamp": "f8abf9ab0d80"
+    }
+   ]
+  },
+  "MineRails": {
+   "class": "small",
+   "turn": -40,
+   "height": 34,
+   "picture": "Concept_Cavern_Models2.png",
+   "box": [
+    0.2594,
+    0.0583,
+    0.4906,
+    0.3
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "gravel mostly painted, few loose stones"
+     ],
+     "stamp": "7db0b598d3df"
+    }
+   ]
+  },
+  "MineFrame": {
+   "class": "normal",
+   "turn": 0,
+   "height": 12,
+   "picture": "Concept_Cavern_Models2.png",
+   "box": [
+    0.5078,
+    0.0056,
+    0.7312,
+    0.3167
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "stones at the feet lower than the picture"
+     ],
+     "stamp": "a35cf84f84ad"
+    }
+   ]
+  },
+  "PickRack": {
+   "class": "normal",
+   "turn": 14,
+   "height": 14,
+   "picture": "Concept_Cavern_Models2.png",
+   "box": [
+    0.7562,
+    0.0167,
+    0.9859,
+    0.3083
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "pick heads short, shovels small"
+     ],
+     "stamp": "384c497e189c"
+    }
+   ]
+  },
+  "MineLift": {
+   "class": "normal",
+   "turn": 14,
+   "height": 14,
+   "picture": "Concept_Cavern_Models2.png",
+   "box": [
+    0.0484,
+    0.2944,
+    0.2016,
+    0.6583
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "paint a little greener than the picture"
+     ],
+     "stamp": "309d42b87886"
+    }
+   ]
+  },
+  "PowderCrates": {
+   "class": "small",
+   "turn": 24,
+   "height": 20,
+   "picture": "Concept_Cavern_Models2.png",
+   "box": [
+    0.2656,
+    0.35,
+    0.4688,
+    0.6528
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "iron corners instead of wooden ones with nails"
+     ],
+     "stamp": "876bfa82cfe4"
+    }
+   ]
+  },
+  "CaveSouvenirs": {
+   "class": "normal",
+   "turn": 8,
+   "height": 12,
+   "picture": "Concept_Cavern_Models2.png",
+   "box": [
+    0.5,
+    0.3333,
+    0.7391,
+    0.6528
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "postcards simple, bats small with open eyes, cloth very even"
+     ],
+     "stamp": "6c303447e485"
+    }
+   ]
+  },
+  "BatRow": {
+   "class": "small",
+   "turn": 0,
+   "height": 8,
+   "picture": "Concept_Cavern_Models2.png",
+   "hangs": true,
+   "box": [
+    0.7219,
+    0.6972,
+    0.9922,
+    0.9389
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "bats a little small, folds simple"
+     ],
+     "stamp": "0f9fe3c30046"
+    }
+   ]
+  },
+  "MintMushrooms": {
+   "class": "small",
+   "turn": 0,
+   "height": 18,
+   "picture": "Concept_Cavern_Models1.png",
+   "box": [
+    0.7484,
+    0.3583,
+    0.9688,
+    0.6583
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "main cap higher than the picture, edge slightly angular"
+     ],
+     "stamp": "1d39e231ae52"
+    }
+   ]
+  },
+  "LakeWater": {
+   "class": "small",
+   "turn": 0,
+   "height": 34,
+   "picture": "Concept_Cavern_A.png",
+   "box": [
+    0.3125,
+    0.3472,
+    0.5938,
+    0.6667
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "light lines on the water look like a net, water does not move"
+     ],
+     "stamp": "cb20fb6c92a5"
+    }
+   ]
+  },
+  "RockLedge": {
+   "class": "small",
+   "turn": 0,
+   "height": 14,
+   "picture": "Concept_Cavern_A.png",
+   "hangs": true,
+   "box": [
+    0.0156,
+    0.0833,
+    0.168,
+    0.2639
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "only one layer of flowstone, drips thin"
+     ],
+     "stamp": "35cddea59e96"
+    }
+   ]
+  },
+  "HangingRoots": {
+   "class": "small",
+   "turn": 0,
+   "height": 10,
+   "picture": "Concept_Cavern_A.png",
+   "hangs": true,
+   "box": [
+    0.1953,
+    0.0208,
+    0.2969,
+    0.1528
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.0,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "no picture of its own, roots end bluntly"
+     ],
+     "stamp": "10d2f58a4984"
+    }
+   ]
+  },
+  "CaveMapBoard": {
+   "class": "small",
+   "turn": 0,
+   "height": 8,
+   "picture": "Concept_Cavern_A.png",
+   "hangs": true,
+   "box": [
+    0.6922,
+    0.6944,
+    0.7578,
+    0.8611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "no picture of its own, colours of the map flat, back only plain boards"
+     ],
+     "stamp": "5e7b7171a89d"
+    }
+   ]
+  },
+  "GiantMushroom": {
+   "class": "normal",
+   "turn": 0,
+   "height": 12,
+   "picture": "Concept_Cavern_Models1.png",
+   "box": [
+    0.7937,
+    0.3583,
+    0.9266,
+    0.5722
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "stem plain, edge of the cap slightly angular"
+     ],
+     "stamp": "39a290186e52"
+    }
+   ]
+  },
+  "StalagmiteTall": {
+   "class": "small",
+   "turn": 0,
+   "height": 12,
+   "picture": "Concept_Cavern_Models1.png",
+   "box": [
+    0.3406,
+    0.6861,
+    0.4062,
+    0.9167
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 7.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "folds shallow, close to a plain cone"
+     ],
+     "stamp": "ce23bc5e7c7c"
+    }
+   ]
+  },
+  "CaveDripstone": {
+   "class": "small",
+   "turn": 0,
+   "height": 1,
+   "picture": "Concept_Cavern_Models1.png",
+   "hangs": true,
+   "box": [
+    0.5406,
+    0.6806,
+    0.6578,
+    0.9861
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "few drips at the sides, crack is painted only"
+     ],
+     "stamp": "692169d23930"
+    }
+   ]
+  },
+  "StoneRubble": {
+   "class": "small",
+   "turn": 0,
+   "height": 24,
+   "picture": "Concept_Cavern_Models1.png",
+   "box": [
+    0.7156,
+    0.7333,
+    0.9656,
+    0.9639
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "few small stones, big slab steeper than the picture"
+     ],
+     "stamp": "4ee90893f2e6"
+    }
+   ]
+  },
+  "CrystalCluster": {
+   "class": "normal",
+   "turn": 0,
+   "height": 16,
+   "picture": "Concept_Cavern_Models2.png",
+   "box": [
+    0.7812,
+    0.3861,
+    0.9625,
+    0.6361
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "less glassy than the picture, weak glow at the foot"
+     ],
+     "stamp": "a2b6683942cf"
+    }
+   ]
+  },
+  "CrystalGiant": {
+   "class": "normal",
+   "turn": 0,
+   "height": 14,
+   "picture": "Concept_Cavern_Models2.png",
+   "box": [
+    0.0187,
+    0.6556,
+    0.2125,
+    0.9806
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "slimmer than the picture, less glassy, stones at the foot low"
+     ],
+     "stamp": "f0654dae4126"
+    }
+   ]
+  },
+  "FlowstoneShelf": {
+   "class": "normal",
+   "turn": 0,
+   "height": 20,
+   "picture": "Concept_Cavern_Models2.png",
+   "box": [
+    0.225,
+    0.7028,
+    0.5016,
+    0.9694
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "steeper than the picture because it is only 4 deep"
+     ],
+     "stamp": "b7d06f23afd6"
+    }
+   ]
+  },
+  "CaveBoulder": {
+   "class": "normal",
+   "turn": 0,
+   "height": 14,
+   "picture": "Concept_Cavern_Models2.png",
+   "box": [
+    0.5156,
+    0.6778,
+    0.7047,
+    0.975
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "fewer chipped sides than the picture, moss patches flat"
+     ],
+     "stamp": "652087c32351"
+    }
+   ]
+  }
+ }
+}

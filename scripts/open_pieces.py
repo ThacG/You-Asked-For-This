@@ -1,20 +1,39 @@
-"""Writes src/run/shared/OpenPieces.luau from the sizes the model scripts of the open places give (scripts/blender/shop/<place>.json).
+"""Writes src/run/shared/OpenPieces.luau from the sizes the model scripts of the open places give (scripts/blender/shop/<place>.json or scripts/blender/<place>/<place>.json).
 
     python scripts/open_pieces.py [more.json ...]        files named here only fill gaps, for pieces that are not modelled yet
 
 A model says: size, solid boxes as [x, y, z, w, d, h, tilt around X, tilt around Y] in Blender axes (front -Y, up +Z, degrees, tilts are optional), weight, material, colour, hides.
+moving: parts of their own, as name, at and turn around Z.
 A model people can walk into has a block as well: the one box the planner sees. square: it only ever stands in quarter turns.
 """
 import glob, json, os, sys
 
 here = os.path.dirname(os.path.abspath(__file__))
 PLACES = ("desert", "beach", "farm", "graveyard", "forest")
+TOWN = os.path.join(here, "blender", "city", "town.json")
+HOMES = ("Diner", "LaunderetteHouse")                       # people walk in, so the planner has to see their walls
+
+
+def town(name, row):
+    """Pieces of the city stand in quarter turns and nobody walks through them, so one box each is enough to plan with."""
+    row = dict(row)
+    if row["size"][2] > 25:                                 # only giants bring a house down
+        row["weight"] = "Fixed"
+    low = [s for s in row.get("solid", []) if s[2] - s[5] / 2 < 8]
+    if low and name not in HOMES:
+        x1, x2 = min(s[0] - s[3] / 2 for s in low), max(s[0] + s[3] / 2 for s in low)
+        y1, y2 = min(s[1] - s[4] / 2 for s in low), max(s[1] + s[4] / 2 for s in low)
+        high = max(s[2] + s[5] / 2 for s in row["solid"])
+        row["block"] = [(x1 + x2) / 2, (y1 + y2) / 2, high / 2, x2 - x1, y2 - y1, high]
+    return row
+
+
 rows = {}
-for path in [os.path.join(here, "blender", "shop", p + ".json") for p in PLACES] + sys.argv[1:]:
+for path in [f for p in PLACES for f in (os.path.join(here, "blender", "shop", p + ".json"), os.path.join(here, "blender", p, p + ".json"))] + [TOWN] + sys.argv[1:]:
     if os.path.exists(path):
         for name, row in json.load(open(path, encoding="utf-8")).items():
             if not name.startswith("_"):
-                rows.setdefault(name, row)
+                rows.setdefault(name, town(name, row) if path == TOWN else row)
 
 number = lambda v: ("%.2f" % v).rstrip("0").rstrip(".").replace("-0", "-0") or "0"
 lines = []
@@ -30,6 +49,8 @@ for name in sorted(rows):
         more = ", block = { %s }" % ", ".join(number(v) for v in (x, z, -y, sw, sh, sd))
     if row.get("square"):
         more += ", square = true"
+    if "moving" in row:                                     # parts that clients turn: where they sit, and which way they look
+        more += ", moving = { %s }" % ", ".join('{ "%s", %s }' % (m["name"], ", ".join(number(v) for v in (m["at"][0], m["at"][2], -m["at"][1], m["turn"]))) for m in row["moving"])
     lines.append('\t%s = { w = %s, d = %s, h = %s, class = "%s", made = "%s", color = "%s", solids = { %s }%s },' % (
         name, number(w), number(d), number(h), row.get("weight", "Fixed"), row.get("material", "Wood"), row.get("colour", "8C8C8C").lstrip("#").upper(), solids, more))
 out = os.path.join(here, "..", "src", "run", "shared", "OpenPieces.luau")

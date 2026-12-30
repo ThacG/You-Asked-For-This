@@ -1,0 +1,671 @@
+{
+ "models": {
+  "GraveRound": {
+   "class": "normal",
+   "turn": 16,
+   "height": 12,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.0516,
+    0.3722,
+    0.2188,
+    0.625
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "moss is flatter and lichen sparser than in the picture"
+     ],
+     "stamp": "59a0aadfef3a"
+    }
+   ]
+  },
+  "GraveLeaning": {
+   "class": "normal",
+   "turn": 16,
+   "height": 12,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.2938,
+    0.3722,
+    0.4453,
+    0.625
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the crack is painted, the picture has two shifted halves"
+     ],
+     "stamp": "8d37de3c6e23"
+    }
+   ]
+  },
+  "GraveBroken": {
+   "class": "normal",
+   "turn": 16,
+   "height": 12,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.2938,
+    0.3722,
+    0.4453,
+    0.625
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "not on the sheet, built in its style; the fallen half reads as a flat slab"
+     ],
+     "stamp": "cf8ddf1e721a"
+    }
+   ]
+  },
+  "GraveDouble": {
+   "class": "normal",
+   "turn": 16,
+   "height": 12,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.4938,
+    0.3944,
+    0.7359,
+    0.6222
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "less lichen on the front than in the picture"
+     ],
+     "stamp": "b315ce0a448b"
+    }
+   ]
+  },
+  "GraveObelisk": {
+   "class": "normal",
+   "turn": 24,
+   "height": 12,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.8016,
+    0.0194,
+    0.9812,
+    0.3583
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "not on the sheet; plain sides, the tablet looks added"
+     ],
+     "stamp": "72a20dbba665"
+    }
+   ]
+  },
+  "OfferingStone": {
+   "class": "normal",
+   "turn": 0,
+   "height": 16,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.775,
+    0.3972,
+    0.9734,
+    0.6278
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the candle stands at the side to leave room for the item, the picture has it in the middle"
+     ],
+     "stamp": "8d93415abead"
+    }
+   ]
+  },
+  "GraveFence": {
+   "class": "small",
+   "turn": -10,
+   "height": 12,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.0203,
+    0.7194,
+    0.25,
+    0.9694
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "thinner bars and fewer plants than in the picture"
+     ],
+     "stamp": "f77007deac36"
+    }
+   ]
+  },
+  "GraveLantern": {
+   "class": "small",
+   "turn": -20,
+   "height": 12,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.3,
+    0.6528,
+    0.4391,
+    0.9778
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "glass is one flat glow without a brighter flame"
+     ],
+     "stamp": "aa0b250fb5f6"
+    }
+   ]
+  },
+  "StoneAngelStatue": {
+   "class": "normal",
+   "turn": 30,
+   "height": 12,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.8016,
+    0.0194,
+    0.9812,
+    0.3583
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "wing is narrower and the hair heavier than in the picture; no moss on the figure"
+     ],
+     "stamp": "7df77af286b4"
+    }
+   ]
+  },
+  "Chapel": {
+   "class": "hero",
+   "turn": 36,
+   "height": 14,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.0187,
+    0.0028,
+    0.2578,
+    0.3528
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "tower wider and gate larger than in the picture because of its solids; no flight of steps; the bell is half hidden at an angle"
+     ],
+     "stamp": "2a85d401a2fa"
+    }
+   ]
+  },
+  "Mausoleum": {
+   "class": "normal",
+   "turn": 0,
+   "height": 12,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.2734,
+    0.0111,
+    0.5094,
+    0.35
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "lower and wider than in the picture; bronze doors are small beside the narrow entrance; no steps"
+     ],
+     "stamp": "99a95b06c645"
+    }
+   ]
+  },
+  "KeepersShed": {
+   "class": "normal",
+   "turn": -24,
+   "height": 12,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.5281,
+    0.0556,
+    0.7656,
+    0.3444
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "much larger than in the picture, so tools look small and the front emptier; shelves hardly visible"
+     ],
+     "stamp": "d91554be6d72"
+    }
+   ]
+  },
+  "BareTree": {
+   "class": "normal",
+   "turn": 0,
+   "height": 10,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.4984,
+    0.6333,
+    0.7484,
+    0.9861
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "crown is narrower and more upright than in the picture, moss thinner"
+     ],
+     "stamp": "31af4c3391a0"
+    }
+   ]
+  },
+  "CypressTree": {
+   "class": "normal",
+   "turn": 0,
+   "height": 10,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.8016,
+    0.6361,
+    0.9469,
+    0.9889
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "slimmer than in the picture, no golden tips"
+     ],
+     "stamp": "6e1298c59d56"
+    }
+   ]
+  },
+  "DugHole": {
+   "class": "normal",
+   "turn": 0,
+   "height": 22,
+   "picture": "Concept_Graveyard_A.png",
+   "box": [
+    0.6562,
+    0.6111,
+    0.9766,
+    0.8333
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "a ring of earth on the ground, not a hole in it; the bottom is visible and shallow"
+     ],
+     "stamp": "fb8156f2d040"
+    }
+   ]
+  },
+  "KeepersBarrow": {
+   "class": "small",
+   "turn": 60,
+   "height": 14,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.5297,
+    0.25,
+    0.6016,
+    0.3417
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "simple tray without rivets, legs are thin"
+     ],
+     "stamp": "85836af99f30"
+    }
+   ]
+  },
+  "GraveFlowers": {
+   "class": "small",
+   "turn": 0,
+   "height": 16,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.1344,
+    0.5417,
+    0.1875,
+    0.6222
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "not on the sheet as a pot; petals are flat"
+     ],
+     "stamp": "48edce26df80"
+    }
+   ]
+  },
+  "LeafHeap": {
+   "class": "small",
+   "turn": 0,
+   "height": 18,
+   "picture": "Concept_Graveyard_A.png",
+   "box": [
+    0.1953,
+    0.75,
+    0.3672,
+    0.9792
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "leaves have no veins, heap is regular"
+     ],
+     "stamp": "35e4897da8ff"
+    }
+   ]
+  },
+  "StoneUrn": {
+   "class": "small",
+   "turn": -14,
+   "height": 12,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.3,
+    0.6528,
+    0.4391,
+    0.9778
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "not on the sheet, ribs are coarse"
+     ],
+     "stamp": "46ee9756963f"
+    }
+   ]
+  },
+  "HeatherPatch": {
+   "class": "small",
+   "turn": 0,
+   "height": 18,
+   "picture": "Concept_Graveyard_Models1.png",
+   "box": [
+    0.5687,
+    0.5306,
+    0.6219,
+    0.6139
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "spikes are coarse from close up"
+     ],
+     "stamp": "a547d9df79d3"
+    }
+   ]
+  },
+  "FallenLeaves": {
+   "class": "small",
+   "turn": 0,
+   "height": 40,
+   "picture": "Concept_Graveyard_A.png",
+   "box": [
+    0.2656,
+    0.7778,
+    0.3672,
+    0.9792
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "flat leaves without veins"
+     ],
+     "stamp": "abcf8323533d"
+    }
+   ]
+  },
+  "GraveHillA": {
+   "class": "normal",
+   "turn": 0,
+   "height": 12,
+   "picture": "Concept_Graveyard_A.png",
+   "box": [
+    0.3672,
+    0.2639,
+    0.5469,
+    0.4167
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "ground is one even olive, the back is bare"
+     ],
+     "stamp": "18db8b0db3aa"
+    }
+   ]
+  },
+  "GraveHillB": {
+   "class": "normal",
+   "turn": 0,
+   "height": 12,
+   "picture": "Concept_Graveyard_A.png",
+   "box": [
+    0.6641,
+    0.2083,
+    1.0,
+    0.4167
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "ground is one even olive, the back is bare"
+     ],
+     "stamp": "324476d15320"
+    }
+   ]
+  }
+ }
+}
