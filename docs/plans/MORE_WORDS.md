@@ -18,7 +18,7 @@ Checked on 31 December with 420 common words. "Nothing" means the contract does 
 | Doppelganger, also typed as skinwalker, mimic, impostor (**in the game**) | Monster | … looks like one of you. It wears the avatar of a living crew member, strolls along at a distance and does nothing until you come within about 10 studs. It has no name above its head and copies a jump half a second late |
 | Cavern | Place | … has a ceiling that listens. Sprinting and breaking things makes stones come loose. Dust falls first, then the stone |
 | Graveyard | Place, open | … trades. Lay an item on a grave and the grave gives something else back, a rarity better or worse |
-| Brainrot | Monster | … talks you into it. An original nonsense animal of our own, half croissant and half trainer. Who hears its song walks in rhythm until they get out of earshot. No name or figure of anybody else |
+| Brainrot, also typed as meme (**in the game**, model and song follow) | Monster | … talks you into it. An original nonsense animal of our own, half croissant and half trainer. Who hears its song walks in rhythm until they get out of earshot. No name or figure of anybody else |
 
 ## Wave 2
 

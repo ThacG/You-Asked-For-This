@@ -421,6 +421,24 @@ return function(tools: any): { [string]: Play }
 		end
 	end
 
+	-- Brainrot: on every beat its huge shoes come down where you are at that moment. Whoever keeps moving is always one beat ahead.
+	function moves.Chorus(mind, world, prey, dt)
+		local attack, since, song = mind.kind.attack, world.now - mind.since, Kinds.Chorus
+		local beats = math.min(song.most, 3 + math.floor(math.max(0, world.depth - 1) / 2))
+		mind.stomps = if mind.locked then mind.stomps else 0
+		if prey then
+			steer(mind, prey, 5 * dt)
+		end
+		mind.locked = mind.locked or { x = mind.x, z = mind.z }
+		if mind.stomps < beats and since >= mind.stomps * song.beat then
+			mind.stomps += 1
+			zone(mind, "Pounce", ahead(mind, prey, 0), song.falls)
+			Brain.say(mind, "Beat", 30, world)
+		elseif mind.stomps >= beats and since >= math.max(attack.warn, (beats - 1) * song.beat + song.falls) then
+			done(mind, world)
+		end
+	end
+
 	-- Yeti: a snowball that gets bigger the further it rolls. Whoever it catches is a snowman for a while.
 	function moves.Snowball(mind, world, prey, dt)
 		local attack, since = mind.kind.attack, world.now - mind.since

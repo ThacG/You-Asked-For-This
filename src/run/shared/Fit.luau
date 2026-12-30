@@ -61,6 +61,7 @@ Fit.Rows = {
 		Wizard = { high = 8, wide = 3.4, least = 0.6, needs = "Ground", power = 0 },
 		Devil = { high = 7.4, wide = 3.4, least = 0.6, needs = "Ground", power = 1 },
 		Yeti = { high = 7.8, wide = 5, least = 0.6, needs = "Ground", power = 2 },
+		Brainrot = { high = 6.8, wide = 4.4, least = 0.6, needs = "Ground", power = 1 },
 		Doppelganger = { high = 6, wide = 3, least = 0.6, needs = "Ground", power = 1 },
 	},
 	Targets = {

@@ -771,5 +771,158 @@
    "clean": 8.5
   },
   "stamp": "22d66cad69e8"
+ },
+ "Concept_Items_General1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "poster and lamp need clear glass and painted detail that has to be simplified"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "4bf0ddc1fc39"
+ },
+ "Concept_Items_General2.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "swirl in the coffee and the small island in the jar are finer than the triangle limit allows"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "d52cafa8958a"
+ },
+ "Concept_Items_Supermarket.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "nine cans with printed labels and torn film are too much for one small model"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "d243f0c66a56"
+ },
+ "Concept_Items_Backrooms.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "ballast and ceiling tile are hard to name without knowing the place"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 8.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "ce84818e2237"
+ },
+ "Concept_Items_School.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "globe shows very fine coastlines"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "2ff96c1eada2"
+ },
+ "Concept_Items_Hospital.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "glowing hose with clear inside cannot be built exactly"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "23aa8b566694"
+ },
+ "Concept_Items_Castle.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "vine pattern on the cup and dragon are very fine"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "d95df7cfe674"
+ },
+ "Concept_Items_Museum.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "painted duck and running figures are finer than a small sheet can hold"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "61888442b979"
+ },
+ "../../assets/previews/Concept_Monster_Brainrot.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The flakes of the moustache are finer than 8,000 triangles allow, so make them five or six chunky ones"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.4,
+   "brief": 9.3,
+   "style": 9.0,
+   "design": 9.4,
+   "build": 8.8,
+   "clean": 9.0
+  },
+  "stamp": "72abe3b9d132"
  }
 }

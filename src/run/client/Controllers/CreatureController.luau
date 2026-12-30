@@ -12,6 +12,7 @@ local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):
 local CreatureArt = require(Run:WaitForChild("CreatureArt"))
 
 local Doubles = require(script.Parent.Parent:WaitForChild("Doubles"))
+local Songs = require(script.Parent.Parent:WaitForChild("Songs"))
 local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
 local HandsController = require(script.Parent:WaitForChild("HandsController"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
@@ -195,6 +196,9 @@ local function add(model: Model)
 		pose = {}, seed = random:NextNumber(0, 60), near = 999, freeze = 0, heldAt = 0, rig = if look.rig then Rigs.All[look.rig] else nil, tall = if model:GetAttribute("Build") then 0 else 1, first = scale, fade = 0,
 	}
 	animals[model] = animal
+	if kind == "Brainrot" then
+		Songs.Watch(model, body)
+	end
 	if look.glow then -- or nobody would see it in the dark
 		local light = Instance.new("PointLight")
 		light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex(look.glow), 13, 0.7, false, body
@@ -215,6 +219,7 @@ end
 
 local function remove(model: Model)
 	Doubles.Remove(model)
+	Songs.Remove(model)
 	local animal = animals[model]
 	if animal then
 		animals[model] = nil
@@ -813,6 +818,7 @@ end
 
 function CreatureController.Start()
 	Doubles.Start()
+	Songs.Start()
 	task.delay(3, ears)
 	State.Notice.OnClientEvent:Connect(function(reason: string, away: any)
 		if THROWS[reason] and typeof(away) == "Vector3" then

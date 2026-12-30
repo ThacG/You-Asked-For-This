@@ -83,6 +83,7 @@ local RunConfig = {
 	Shelf = 20, -- a shelf that tips over. It leans for half a second first.
 	BonusPay = 0.3, -- on top of a contract's pay for bringing the extra loot
 	BonusLoot = { Base = 40, Mate = 20 }, -- how much extra, times the depth's reward
+	Song = { beat = 0.6, go = 0.42, far = 34, grace = 1.2, loop = 9.6 }, -- a brainrot sings. go: the part of each beat in which you can walk. grace: seconds before it starts to matter. loop: how long the music is
 	Slip = { Grip = 1.5, Glide = 1.1 }, -- slippery floors: how quickly you get going, and how quickly you stop. Lower is worse.
 	LowGravity = 55,
 	LowGravityJump = 15,

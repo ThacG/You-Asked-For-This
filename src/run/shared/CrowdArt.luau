@@ -29,6 +29,25 @@ local function figure(skin: string, shirt: string, trousers: string): any
 	}
 end
 
+local function one(x: number, y: number, z: number, w: number, h: number, d: number, color: string)
+	return { size = V(w, h, d), at = V(x, y, z), color = color }
+end
+local croissant: any = { -- short arms and shins without a second joint. The same numbers as in scripts/blender/creatures/crowd.py
+	order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "LegL", "LegR", "ShinL", "ShinR" },
+	joints = {
+		Body = { at = V(0, 1.9, 0) }, Head = { parent = "Body", at = V(0, 4.6, 0.1) }, Jaw = { parent = "Head", at = V(0, 5.2, 0.5) },
+		ArmL = { parent = "Body", at = V(1.2, 3.6, 0) }, ArmR = { parent = "Body", at = V(-1.2, 3.6, 0) },
+		LegL = { at = V(0.65, 1.7, 0) }, LegR = { at = V(-0.65, 1.7, 0) }, ShinL = { parent = "LegL", at = V(0.65, 0.95, 0) }, ShinR = { parent = "LegR", at = V(-0.65, 0.95, 0) },
+	},
+	plain = {
+		Body = { one(0, 2.2, 0, 2.2, 0.9, 1.5, "D98A3A"), one(0, 3.1, 0, 2.7, 0.9, 1.8, "E9A94F"), one(0, 4, 0, 2.3, 0.9, 1.6, "D98A3A") },
+		Head = { one(0, 5.4, 0, 1.7, 1.5, 1.5, "E9A94F"), one(0, 6.35, 0, 1.3, 0.4, 1.3, "F4EFE4") }, Jaw = { one(0, 5.05, 0.95, 0.9, 0.3, 0.7, "F5772A") },
+		ArmL = { one(1.7, 3.4, 0, 1.2, 0.7, 0.7, "C9772C") }, ArmR = { one(-1.7, 3.4, 0, 1.2, 0.7, 0.7, "C9772C") },
+		LegL = { one(0.65, 1.4, 0, 0.35, 0.9, 0.35, "F5772A") }, LegR = { one(-0.65, 1.4, 0, 0.35, 0.9, 0.35, "F5772A") },
+		ShinL = { one(0.65, 0.45, 0.35, 1.1, 0.9, 2.2, "5FE0B7") }, ShinR = { one(-0.65, 0.45, 0.35, 1.1, 0.9, 2.2, "5FE0B7") },
+	},
+}
+
 local boxes = table.clone(PERSON) :: { [string]: any }
 boxes.Box, boxes.Lid = { at = V(0, 0, 0) }, { at = V(0, 2.5, -1.5) }
 local wrapped = figure("E6E3DB", "FFC933", "6D4FD6")
@@ -113,6 +132,11 @@ return {
 		rig = "Person", pace = 1.1, joints = PERSON, order = LIMBS, plain = figure("E03A30", "12161D", "12161D"),
 		style = { warn = 0.75, arms = -0.4, bend = -0.9, hunch = 0.04, loll = 0.08, limp = 0, lunge = 1, stride = 0.65, cast = "Summon", grin = 0.2 },
 		sounds = { Spot = { "DevilLaugh", 1, 160 }, Attack = { "DevilLaugh", 0.7, 120 }, Idle = { "DevilLaugh", 0.35, 60 }, Step = { "ClownStep", 0.12, 30 } },
+	},
+	Brainrot = { -- half croissant, half trainer, all nonsense. What its song does is in the client's Songs.
+		rig = "Person", pace = 1.1, joints = croissant.joints, order = croissant.order, plain = croissant.plain, heavy = 0.12,
+		style = { warn = 1.8, arms = -1.2, bend = 0, hunch = 0.02, loll = 0.2, limp = 0, lunge = 1, stride = 0.75, bounce = 0.5, cast = "Chorus", grin = 0.25 },
+		sounds = { Spot = { "MonkeyChatter", 0.8, 120 }, Idle = { "MonkeyChatter", 0.35, 60 }, Beat = { "DinosaurStep", 0.6, 90 }, Step = { "SlimeSquish", 0.14, 34 } },
 	},
 	Doppelganger = { -- wears somebody's avatar, see the client's Doubles. The figure is only there while no avatar has loaded.
 		rig = "Person", pace = 1, joints = PERSON, order = LIMBS, plain = figure("B9BDC6", "8B93A3", "5C6474"), double = true,

@@ -46,6 +46,13 @@ function casts.Claws(pose, style, s) -- left, right, left
 	pose.wideL, pose.wideR, pose.foreL, pose.foreR = 0.4, 0.4, -0.5, -0.5
 	pose.twist = (if turnNo % 2 == 0 then -1 else 1) * (0.5 * part - 0.2)
 end
+function casts.Chorus(pose, _, s) -- one shoe up, one shoe down, on every beat
+	local beat, part = math.floor(s / 0.6), s % 0.6 / 0.6
+	local side, up = if beat % 2 == 0 then 1 else -1, sin(math.min(1, part * 1.25) * math.pi)
+	pose.stride, pose.lift, pose.low, pose.roll = 0.9 * up, 0.5 * up, 0.04 + 0.25 * (1 - up), side * 0.2 * up
+	pose.lean, pose.head, pose.tilt, pose.jaw = -0.12, -0.2 + 0.25 * up, -side * 0.3 * up, 0.25 + 0.45 * up
+	pose.armL, pose.armR, pose.wideL, pose.wideR = -0.4 - side * 0.9 * up, -0.4 + side * 0.9 * up, 0.8, 0.8
+end
 function casts.Pull(pose, style, s)
 	local out, pull = clamp((s - style.warn + 0.15) / 0.15, 0, 1), clamp((s - style.warn - 0.1) / 0.25, 0, 1)
 	pose.lean, pose.head, pose.jaw = 0.1 + 0.25 * out - 0.6 * pull, -0.1, 0.4

@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 15 | 6.8 | 3 | 2 | 0 |
 | [Characters](#characters) | 52 | 8.3 | 52 | 0 | 0 |
-| [Models](#models) | 605 | 7.0 | 161 | 89 | 37 |
+| [Models](#models) | 655 | 7.1 | 190 | 89 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 214 | 8.7 | 207 | 7 | 0 |
 | [Music](#music) | 25 | 8.0 | 22 | 0 | 3 |
-| [Concept art](#concept-art) | 43 | 8.9 | 43 | 0 | 0 |
+| [Concept art](#concept-art) | 52 | 8.9 | 52 | 0 | 0 |
 
 ## Make these again first
 
@@ -279,6 +279,19 @@ Average 7.4 · [picture](../assets/previews/sheets/Mansion.jpg). Rich shapes and
 | **6** | Long Table, Side Table |
 | **7.5** | Bookcase, Candle Stand, Fern Stand, Folding Screen, Four Poster, Grandfather, Great Bookcase, Oval Mirror, Portrait, Secret Painting, Tapestry, Wall Candle, Wine Rack |
 | **8** | Armchair, Armour, Coffer, Fireplace, Piano Grand, Velvet Sofa |
+
+### Items
+
+Average 7.9
+
+| Mark | Models |
+| ---: | --- |
+| **7.2** | Museum Roll |
+| **7.4** | Lava Lamp, Hospital Roll, Castle Glow |
+| **7.6** | Plant, Poster, Parachute, Supermarket Heavy, Backrooms Fragile, Backrooms Loud, School Roll, Hospital Heavy, Museum Glow |
+| **7.8** | Coffee, Supermarket Roll, Backrooms Roll, Hospital Fragile, Hospital Glow, Castle Fragile, Museum Fragile, Museum Treasure |
+| **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud |
+| **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy |
 
 ### Forest
 
@@ -653,6 +666,9 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **8.5** | [Party A Phone](../assets/previews/Concept_Party_A_Phone.jpg) | the small line under each key is too small for a phone, and the chosen key is hard to tell apart in grey | gate |
+| **8.7** | [Items Backrooms](../assets/previews/Concept_Items_Backrooms.png) | ballast and ceiling tile are hard to name without knowing the place | gate |
+| **8.7** | [Items General 1](../assets/previews/Concept_Items_General1.png) | poster and lamp need clear glass and painted detail that has to be simplified | gate |
+| **8.7** | [Items Supermarket](../assets/previews/Concept_Items_Supermarket.png) | nine cans with printed labels and torn film are too much for one small model | gate |
 | **8.7** | [Party C Blanks](../assets/previews/Concept_Party_C_Blanks.jpg) | flat paper sits further away from the 3D lobby than the other two, and the small lines on the tabs are too small for a phone | gate |
 | **8.7** | [ui/Boards B](../assets/previews/ui/Concept_Boards_B.png) | tabs on the right are smaller than the photos deserve | gate |
 | **8.7** | [ui/Invite B](../assets/previews/ui/Concept_Invite_B.png) | card touches the money tag, claw is cut by the upper edge | gate |
@@ -669,6 +685,11 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Desert Storm A](../assets/previews/Concept_DesertStorm_A.png) | the curl of the gust is one big shape that particles can only hint at | gate |
 | **8.8** | [Desert A](../assets/previews/Concept_Desert_A.png) | The parts of the plane lie so close together that the way between them is hard to see | gate |
 | **8.8** | [Game Thumbnail A](../assets/previews/Concept_Game_Thumbnail_A.png) | the oranges have holes like bowling balls and the blond worker does not look back | gate |
+| **8.8** | [Items Castle](../assets/previews/Concept_Items_Castle.png) | vine pattern on the cup and dragon are very fine | gate |
+| **8.8** | [Items General 2](../assets/previews/Concept_Items_General2.png) | swirl in the coffee and the small island in the jar are finer than the triangle limit allows | gate |
+| **8.8** | [Items Hospital](../assets/previews/Concept_Items_Hospital.png) | glowing hose with clear inside cannot be built exactly | gate |
+| **8.8** | [Items Museum](../assets/previews/Concept_Items_Museum.png) | painted duck and running figures are finer than a small sheet can hold | gate |
+| **8.8** | [Items School](../assets/previews/Concept_Items_School.png) | globe shows very fine coastlines | gate |
 | **8.8** | [Party B Seats](../assets/previews/Concept_Party_B_Seats.jpg) | the door has to be drawn three times, and the cabin once for every kind of capsule | gate |
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
@@ -688,6 +709,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Graveyard A](../assets/previews/Concept_Graveyard_A.png) | the workers hold burning torches, the crew has electric ones | gate |
 | **9** | [Graveyard Models 1](../assets/previews/Concept_Graveyard_Models1.png) | grass and leaves grow round every model, keep those as separate small pieces | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
+| **9.2** | [../../assets/previews/Monster Brainrot](../assets/previews/../../assets/previews/Concept_Monster_Brainrot.png) | The flakes of the moustache are finer than 8,000 triangles allow, so make them five or six chunky ones | gate |
 | **9.2** | [Cavern Models 1](../assets/previews/Concept_Cavern_Models1.png) | crates stand beside the booth, build them as loose props | gate |
 | **9.2** | [Loading Lobby](../assets/previews/Concept_Loading_Lobby.jpg) | the lunchbox looks smaller than the crew needs | gate |
 | **9.2** | [Panels A](../assets/previews/Concept_Panels_A.jpg) | domes and curled paper need many frames in the game, so they are built flatter; the tall sheet has to be split into three separate screens | gate |

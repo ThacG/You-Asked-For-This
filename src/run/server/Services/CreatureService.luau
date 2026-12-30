@@ -854,6 +854,10 @@ local function step(now: Scene)
 		if #CreatureService.Wards > 0 then
 			shy(mind, hunter.world.floor)
 		end
+		if mind.kind and mind.kind.sings then -- it only sings while it is after somebody, and stops to catch its breath
+			local sings = (mind.mode == "Chase" or mind.mode == "Windup") and not NerveService.Down(hunter)
+			hunter.model:SetAttribute("Song", if sings then hunter.model:GetAttribute("Song") or workspace:GetServerTimeNow() else nil)
+		end
 		if NerveService.Down(hunter) then
 			continue
 		end
