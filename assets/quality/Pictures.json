@@ -1315,5 +1315,22 @@
    "clean": 9.0
   },
   "stamp": "dda775bcb42e"
+ },
+ "Concept_Cavern_Models2.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The front rail of the lift is missing on one side only"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "fff9f0860518"
  }
 }
