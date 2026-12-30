@@ -61,5 +61,110 @@
    "clean": 9.0
   },
   "before": []
+ },
+ "screen/Vote": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Panels_A.jpg",
+  "faults": [
+   "flatter than the picture, so that it fits a phone"
+  ],
+  "shots": [
+   "assets/previews/Screen_Vote_Desktop.jpg",
+   "assets/previews/Screen_Vote_Phone.jpg"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 9.0,
+   "clean": 8.5
+  },
+  "before": []
+ },
+ "screen/PaySlip": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Panels_A.jpg",
+  "faults": [
+   "the lower half of the slip is a little empty"
+  ],
+  "shots": [
+   "assets/previews/Screen_PaySlip_Desktop.jpg",
+   "assets/previews/Screen_PaySlip_Phone.jpg"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 9.0,
+   "clean": 8.5
+  },
+  "before": []
+ },
+ "screen/Storage": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Panels_A.jpg",
+  "faults": [
+   "no handle on the drawer, and the cargo panel was not looked at on a phone"
+  ],
+  "shots": [
+   "assets/previews/Screen_Locker_Phone.jpg",
+   "assets/previews/Screen_Cargo_Tablet.jpg"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "match": 8.5,
+   "readable": 9.0,
+   "devices": 8.5,
+   "touch": 9.0,
+   "clean": 8.5
+  },
+  "before": []
+ },
+ "screen/Signals": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_HUD_A.jpg",
+  "faults": [
+   "a prompt can slide under the clock on a phone"
+  ],
+  "shots": [
+   "assets/previews/Screen_Sign_Phone.jpg",
+   "assets/previews/Screen_Torch_Phone.jpg"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "match": 8.5,
+   "readable": 9.5,
+   "devices": 8.5,
+   "touch": 9.0,
+   "clean": 9.0
+  },
+  "before": []
+ },
+ "screen/Wall": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Paper_A.jpg",
+  "faults": [
+   "the paper has no texture"
+  ],
+  "shots": [
+   "assets/previews/Screen_Wall_Console.jpg",
+   "assets/previews/Screen_Wall_Both.jpg"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "match": 8.5,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 9.0,
+   "clean": 9.0
+  },
+  "before": []
  }
 }

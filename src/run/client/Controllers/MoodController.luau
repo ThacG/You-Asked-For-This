@@ -378,6 +378,7 @@ local function drawFear(dt: number, beasts: { Beast })
 			fear = math.max(fear, (HUNTS[beast.mode] or 0) * math.clamp(1.25 - (root.Position - beast.at).Magnitude / 100, 0, 1))
 		end
 	end
+	MoodController.Fear = fear
 	local sound = beat
 	if fear > 0.02 and not sound then
 		sound = Sfx.make("ShopHeartbeat", 0)

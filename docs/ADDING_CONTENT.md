@@ -14,6 +14,7 @@ For whoever adds a target, a monster, a problem or a place, person or agent. One
 - What is special about a place runs in PlaceService or PlaceActs on the server, and in PlaceController or SightsController on the client. Its numbers are in Places, its buttons and boxes in Backrooms/Gadgets.
 - A place outdoors has `tops` in its Styles row: no ceiling, lamps on wires, and those models along every wall. The forest shows how.
 - A new place stays out of the live game until it has passed the [quality gate](QUALITY_GATE.md). Leave src/run/shared/Unfinished.luau to the script.
+- Every new sound gets a row with `scripts/quality/sounds.py add` and has to pass. A new place needs its own track in assets/.local/Music with the name of its id, or it stays without music.
 - The first tip in RunText explains what is special. A tip has at most 48 letters.
 - Only the server decides damage, ownership and who holds what. Clients draw.
 - Nothing dangerous within the safe zone in front of the doors. Giant.safe checks it.

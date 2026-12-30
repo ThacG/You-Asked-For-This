@@ -471,6 +471,9 @@ function Cinematic.prepare(): () -> ()
 	-- What fires once, in the order of time.
 	local own = ({ Stapler = "staples", Clock = "numbers", Lunchbox = "food", Tape = "curls", Globe = "flakes" } :: { [string]: string })[id] or "staples"
 	local cues: { { any } } = {
+		{ 0.1, function() -- its hits fall on the launch, the rift, the drift and the landing
+			say("FilmMusic", 0.75)
+		end },
 		{ 0.22, function()
 			say("FilmSeal", 0.9)
 		end },

@@ -30,8 +30,19 @@ Last checked 29 December 2026 on the Windows 11 workstation with an RTX 5070 Ti.
 
 The `claude` command is not on PATH. The VS Code extension bundles it. After a paid tool updates, check that both skill copies changed.
 
+## Sound tools of our own
+
+| Script | For |
+| --- | --- |
+| scripts/quality/ears.py | CLAP, a free listener on this computer. It says how well a sound fits words. It lives in assets/.local/Tools/ears. |
+| scripts/quality/sounds.py | The rating of sounds and music, see the [quality gate](../QUALITY_GATE.md) |
+| scripts/audio/mix.py | Layers takes, changes pitch, adds bass and echo, and brings files to one loudness. `music` does a whole folder in stereo. |
+
+`lune run scripts/luau/compile` compiles every script. It finds broken syntax that selene overlooks.
+
 ## Studio MCP notes
 
+- Which hint shows follows PreferredInput. A key or a click from the test tool switches a simulated console to keyboard. Stop the device simulation and choose the console again to get the controller back.
 - Studio blocks HTTP requests to localhost. To run a large installer, pack it into a local place with Rojo and load its source in Edit mode, as in the [lobby build](../../maps/ScrapyardLobby/README.md).
 - A large local build can also be one `.rbxmx` file in Studio's content folder, loaded in Edit mode with `game:GetObjects`. The [Boss's Desk build](../../maps/BossDeskLobby/README.md) works this way.
 - Studio remembers `rbxasset://` files by name. Give a changed file a new name or the old version stays.
@@ -41,7 +52,7 @@ The `claude` command is not on PATH. The VS Code extension bundles it. After a p
 - Several Studios, Blender and a video recording can exhaust memory. If a tool reports an allocation failure, close what you started before retrying.
 - **Multiplayer tests:** each simulated player needs about 2 GB of RAM and so does the server. Thac's page file now grows by itself. Judge by free RAM, because free virtual memory looks nearly empty while the page file grows. A test with 2 players left 6 GB of RAM free. Start tests with `StudioTestService:ExecuteMultiplayerTestAsync(1)` and add players one at a time.
 - Several places can be open together. List instances and pass the studio ID on every call. The ID changes a few seconds after a place closes.
-- With the device simulator on, click buttons by instance path. Clicks by position miss.
+- With a phone simulated, a click by instance path misses. Click the middle of the button plus the safe area on the left and top, and check with InputBegan where it landed.
 - To test the camera in a small room, ask the Popper module inside PlayerModule where it would put the camera. Setting the camera from a script fights the player camera and gives false results.
 - Plugin management APIs are denied to agents. To open Text to 3D, enable its widget in PluginGuiService, then use the plugin GUI tools.
 - Selecting an asset in the Library starts Showcase. Press Export only with explicit approval, and never read Settings fields. Textures can take several seconds to load.

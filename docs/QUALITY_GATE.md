@@ -1,12 +1,17 @@
 # Quality gate
 
-Set up on 30 December 2026 after a question from Thac. Every model and every place gets a rating before it goes into the game. Below the target it is done again. The concept art is rated first, because a weak picture makes a weak model.
+Set up on 30 December 2026 after a question from Thac. Everything gets a rating before it goes into the game: pictures, models, places, screens, effects, animations, sounds and music. Below the target it is done again. The concept art is rated first, because a weak picture makes a weak model.
 
 | | Judged on, 0 to 10 each | Target |
 | --- | --- | ---: |
 | Concept art, for places, models, creatures, effects and screens | recognise, brief, style, design, build, clean | 8 |
 | Model | recognise, match, detail, surface, clean | 8. Landmarks 9, small things in the background 7. |
 | Place | recognise, match, landmarks, life, light, ground, play | 8 |
+| Finished screen | match, readable, devices, touch, clean | 8 |
+| Finished effect | match, story, timing, readable, clean | 8 |
+| Animation | weight, poses, timing, contact, clean | 8 |
+| Sound | recognise, loud, real, clean, and scary for what has to frighten | 8 |
+| Music | A person listens. No script and no AI can say whether a tune is good. | 8 |
 
 The rating is the average, but never more than one point above the weakest mark. One bad side cannot hide behind four good ones.
 
@@ -55,15 +60,41 @@ An effect gets a picture of its big moment, or a strip of its beats. Its BRIEF.m
 4. After three tries, build it another way, such as sculpted instead of put together, or in Asset Studio.
 5. `python scripts/quality/gate.py check` shows what passes and what is left.
 
+## Screens, effects and animations
+
+Rated once they run in the game, from captures of the game: two for a screen, on different devices, and three for an effect or an animation, at different moments.
+
+`python scripts/quality/gate.py made screen HUD picture=Concept_HUD_A.jpg match=9 readable=9 devices=9 touch=9 clean=9 shot=assets/previews/Screen_HUD_Desktop.jpg shot=assets/previews/Screen_HUD_Phone.jpg fault="..."`
+
+| Mark | The question |
+| --- | --- |
+| devices | Does it fit a small phone, a tablet, a desktop and a console, with the right button shown for each? |
+| touch | Can a thumb and a controller reach and press everything? |
+| story, timing | Does the effect tell its brief, with a build-up, a hit and an end one can read at normal speed? |
+| weight, poses | Does the body move as if it weighed something, through poses that are clear as an outline? |
+| contact | Do feet stand and hands touch without sliding or cutting through? |
+
+## Sounds and music
+
+A program on this computer, CLAP, listens to every file and says how well it fits the words of its brief compared with other sounds. It is free and has no limit. Setup is in its script, scripts/quality/ears.py.
+
+1. Write down what it should sound like: `python scripts/quality/sounds.py add BearRoar kind=sound words="a grizzly bear roaring" kin="a cow mooing; a lion roaring" scary=1`. The kin are what it must not be mistaken for.
+2. `python scripts/quality/sounds.py hear BearRoar` measures and rates it. It names what is wrong, such as too quiet, or closer to a cow than to a bear.
+3. Below the target: draw new takes in ElevenLabs, or layer and level them with scripts/audio/mix.py, and hear it again.
+4. Somebody who listened gives the last word: `python scripts/quality/sounds.py ear BearRoar 9 "deep and close" by=Thac`. Music has no mark at all until then. It may be tried in Studio meanwhile.
+
+`python scripts/quality/sounds.py` lists everything. Sounds made before this rule are marked OLD and stay until they are replaced. Never use Thac's Google plan to listen to files in bulk. That used up a whole week of drawings on 30 December 2026.
+
 ## Where it locks
 
 | | Lock |
 | --- | --- |
 | Concept art | A model or place whose picture has not passed counts as failed itself, whatever its own marks are. |
 | Models | Both stage scripts leave out every model that has not passed. `--trial` takes them along, only to look at them in the private test place. |
+| Sounds | Both stage scripts leave out every new or changed sound that has not passed. |
 | Places | src/run/shared/Unfinished.luau, written by the script. Outside Studio nobody can type or roll a place on that list. |
 
-The marks are in assets/quality, one file per place and Pictures.json for concept art, with every try. A place gets its file when its model sheet is drawn.
+The marks are in assets/quality, one file per place, Pictures.json for concept art, Made.json for screens, effects and animations and Sounds.json for sound, with every try. A place gets its file when its model sheet is drawn.
 
 The 13 places and all creatures that were finished before the gate are not rated. They stay until they are built again from a picture, and need to pass then.
 

@@ -4,6 +4,10 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-30 | Everything is rated from now on, also sounds, music, finished screens, effects and animations. Sounds are measured by a free listener on this computer. Music needs a person. | Requested by Thac, who found the dinosaur boring to listen to |
+| 2026-12-30 | Music follows the situation: one theme per place, and others for flying, a chase, a giant, the way back, winning and losing. It is quiet while searching, and silent when music itself is the problem. The launch film has a score. | Requested by Thac. Hearing the animals has to stay possible. |
+| 2026-12-30 | Every screen of the run looks like company hardware: steel, paper, tags and lamps, after three rated pictures. Hints show a key, a pointing finger or a controller button. | Requested by Thac |
+| 2026-12-30 | Our own camera check keeps the view in front of furniture | Furniture is an invisible block with a model over it, and Roblox's camera looks through invisible blocks |
 | 2026-12-30 | Nano Banana 3 runs through Google's Antigravity program on Thac's plan. No API key and no paying per picture. | Thac does not want to pay per use. Its error messages name the model gemini-nano-banana-3. |
 | 2026-12-30 | A player may use no slot at all. The number, tap or click of the slot in use puts the thing away, and the shoulder buttons pass through empty hands. On touch, dropping has its own button. | Set by Thac. The second tap used to drop, which would have clashed. |
 | 2026-12-30 | Prompts and slots are drawn from plain Frames after their picture, and prompts sit on the screen instead of in the world. | Nothing has to be uploaded, they stay sharp and never overlap. The symbol follows the device: key, pointing finger or the controller's own button. |

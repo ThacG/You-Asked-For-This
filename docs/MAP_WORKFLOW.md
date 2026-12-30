@@ -21,11 +21,12 @@ Set by Thac on 30 December 2026, for every AI and every kind of concept art.
 | Order | Drawing AI | How | Cost |
 | ---: | --- | --- | --- |
 | 1 | Nano Banana 3, on Thac's Google plan through Antigravity | `python scripts/art/draw.py <new file.jpg> "<words>" --ref <picture to follow>`. `--check` says whether it is ready. | Part of the plan |
-| 2 | Sunburst 2.6 on ElevenLabs | Its image tool with gpt-image-2.6-sunburst | Not measured yet. Version 2.5 took 216 to 338 credits. |
+| 2 | Sunburst 2.6 on ElevenLabs | Its image tool with gpt-image-2.6-sunburst | About 132 credits a picture |
 | 3 | Codex, on the ChatGPT plan | Its built-in image tool, one picture at a time. Look at `python scripts/codex_usage.py` first. | Part of the plan |
 
 - Google is never paid for single pictures: no API key, no AI credits, no overages. That is Thac's rule. The tool asks Google's Antigravity program (agy) on Thac's computer, which is signed in with their account.
 - Google's servers are often full for a while. Then nothing was drawn, and the tool waits and asks again by itself. Pictures come as JPG, 1344 pixels wide.
+- Google's plan has a weekly limit. It is used up until about 6 January 2027. Use it for drawings only, never for looking at or listening to many files.
 - Go to the next one when Antigravity is not signed in, the plan's limit is reached or it still fails after all tries. Never repeat a paid drawing just to retry it.
 - When a picture failed its rating three times, the next AI on the list may try.
 - Codex does not let anybody choose or see its image model. Its program asks for gpt-image-2, and the pictures only carry the stamp "ChatGPT, gpt-image". That is why Sunburst runs through ElevenLabs.

@@ -111,6 +111,15 @@ local function bind(gui: ScreenGui)
 	context.Parent = gui
 end
 
+local redraw: () -> ()
+-- An open drawer covers the thumb buttons, so they go away for that long.
+function GaitController.Cover(on: boolean)
+	if on ~= GaitController.Covered then
+		GaitController.Covered = on
+		redraw()
+	end
+end
+
 local function build(): ScreenGui
 	local gui = Kit.gui("RunLegs", 4)
 	for name, icon in { Sprint = "Shoe", Sneak = "Sneak" } do
@@ -123,9 +132,10 @@ local function build(): ScreenGui
 	end
 	local function show()
 		for _, button in buttons do
-			button.base.Visible = UserInputService.PreferredInput == Enum.PreferredInput.Touch and State.get("Phase") == "Contract"
+			button.base.Visible = UserInputService.PreferredInput == Enum.PreferredInput.Touch and State.get("Phase") == "Contract" and not GaitController.Covered
 		end
 	end
+	redraw = show
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(show)
 	State.on({ "Phase" }, function()
 		show()

@@ -57,6 +57,61 @@ local function stayInside()
 	end
 end
 
+-- Furniture is a plain see-through block with a model drawn over it, and Roblox's camera looks through whatever is see-through.
+-- So this looks for such a block between the head and the camera and stays in front of it. In at once, out again slowly.
+local THIN = 0.35 -- how thick the look is, so that the edge of a locker counts too
+local pulled = 0 -- how far the camera is moved in right now
+local faded = false
+local ray = RaycastParams.new()
+ray.FilterType, ray.IgnoreWater = Enum.RaycastFilterType.Include, true
+
+local function fade(character: Model, clear: number)
+	if clear == 0 and not faded then
+		return
+	end
+	faded = clear > 0
+	for _, part in character:QueryDescendants("BasePart") do
+		(part :: BasePart).LocalTransparencyModifier = clear
+	end
+end
+
+local function clearView(dt: number)
+	local character, camera = Players.LocalPlayer.Character, workspace.CurrentCamera
+	local head = character and character:FindFirstChild("Head") :: BasePart?
+	local map = workspace:FindFirstChild("ContractMap")
+	if not character or not head or not map or Players.LocalPlayer:GetAttribute("InCinematic") then
+		pulled = 0
+		return
+	end
+	local from, to = head.Position, camera.CFrame.Position
+	local way = to - from
+	local far = way.Magnitude
+	if far < 1 or far > 30 then
+		return
+	end
+	local want, skip = 0, from
+	ray.FilterDescendantsInstances = { map }
+	for _ = 1, 4 do -- opaque walls are the job of Roblox's own camera, so look on behind them
+		local hit = workspace:Spherecast(skip, THIN, to - skip, ray)
+		if not hit then
+			break
+		elseif hit.Instance.CanCollide and hit.Instance.Transparency >= 0.25 then
+			want = far - math.max((skip - from).Magnitude + hit.Distance - 0.2, 0.6)
+			break
+		end
+		skip += way.Unit * (hit.Distance + 1)
+		if (skip - from).Magnitude >= far then
+			break
+		end
+	end
+	pulled = if want > pulled then want else want + (pulled - want) * math.exp(-6 * dt)
+	if pulled > 0.02 then
+		camera.CFrame -= way.Unit * math.min(pulled, far - 0.6)
+	end
+	local left = far - pulled
+	fade(character, if pulled > 0.02 and left < 4 then math.clamp((4 - left) / 2, 0, 1) else 0)
+end
+
 local function watch(character: Model)
 	local humanoid = character:WaitForChild("Humanoid") :: Humanoid
 	humanoid.Seated:Connect(function(active, seat)
@@ -71,7 +126,10 @@ end
 
 function CameraController.Start()
 	local player = Players.LocalPlayer
-	RunService:BindToRenderStep("CapsuleCamera", Enum.RenderPriority.Camera.Value + 1, stayInside)
+	RunService:BindToRenderStep("CapsuleCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
+		stayInside()
+		clearView(dt)
+	end)
 	player.CharacterAdded:Connect(watch)
 	if player.Character then
 		watch(player.Character)

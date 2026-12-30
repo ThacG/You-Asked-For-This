@@ -433,7 +433,8 @@ local function draw(dt: number)
 			drawInside(now, time, dt)
 		end
 	end
-	drawOutside(dt, next(visitors) ~= nil)
+	KaijuController.Near = next(visitors) ~= nil
+	drawOutside(dt, KaijuController.Near)
 end
 
 function KaijuController.Start()

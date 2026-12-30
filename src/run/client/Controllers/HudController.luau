@@ -293,9 +293,9 @@ local function buildCarry()
 	-- Both arms full: one plate over all four bays.
 	both = plate(hands, LEFT, TOP + 6, STEP * 4, BAY + 4, Kit.YELLOW)
 	both.Name = "BothArms"
-	bothName = text(both, "", 16, 6, 196, 28, 20, Kit.CHARCOAL)
-	text(both, "Both arms full. No sprinting.", 16, 34, 200, 20, 12, Kit.CHARCOAL, nil, Kit.BOLD)
-	dropButton = button(both, "DROP", STEP * 4 - 88, 6, 78, 52, Kit.CHARCOAL, Kit.IVORY, 16, drop)
+	bothName = text(both, "", 26, 6, 184, 28, 20, Kit.CHARCOAL)
+	text(both, "Arms full. No sprinting.", 26, 33, 190, 20, 15, Kit.CHARCOAL, nil, Kit.BOLD)
+	dropButton = button(both, "DROP", STEP * 4 - 102, 6, 78, 52, Kit.CHARCOAL, Kit.IVORY, 16, drop)
 	-- A phone has no key for it, so it gets a thumb button beside SPRINT.
 	dropTouch = Hardware.round(gui, "Drop", "Drop", 76, drop)
 	GaitController.Place(gui, dropTouch.base, "Drop")
@@ -315,6 +315,7 @@ local function drawCarry(phase: string)
 		items[item.slot] = item
 		any = true
 	end
+	GaitController.Cover(HudController.ShelfOpen)
 	hands.Visible = not HudController.ShelfOpen and (phase == "Contract" or (any and phase == "Vote"))
 	hands.Position = UDim2.new(0.5, 0, 1, if phase == "Contract" then -4 else -4 - 163 * (hands:FindFirstChildOfClass("UIScale") or { Scale = 1 } :: any).Scale)
 	local keys = UserInputService.PreferredInput
@@ -335,7 +336,7 @@ local function drawCarry(phase: string)
 	held.Text = if now then RunConfig.Loot[now.kind].name .. (if loose then key else "") else ""
 	bothName.Text = burden or ""
 	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then "DROP G" elseif keys == Enum.PreferredInput.Gamepad then "DROP ▼" else "DROP"
-	dropTouch.base.Visible = loose and not both.Visible and keys == Enum.PreferredInput.Touch
+	dropTouch.base.Visible = loose and not HudController.ShelfOpen and not both.Visible and keys == Enum.PreferredInput.Touch
 	leaveBox.Position = UDim2.fromOffset((WIDE - 240) / 2, if held.Visible or both.Visible then 0 else 22)
 	leaveBox.Visible = phase == "Contract" and State.get("Target") == "Aboard" and me ~= nil and me.aboard and not State.get("Soon")
 end

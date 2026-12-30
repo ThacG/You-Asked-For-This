@@ -26,7 +26,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "236c01d5c2b0",
+   "stamp": "a4e61f73359b",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -63,9 +63,9 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "6ff633fc2401",
+   "stamp": "ae9297d84959",
    "marks": {
-    "recognise": 8,
+    "recognise": 9,
     "loud": 9.5,
     "clean": 9.5
    },
@@ -274,7 +274,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "5c72e7ef9706",
+   "stamp": "23205b1916cc",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -331,7 +331,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "eab28e9f61ed",
+   "stamp": "798cc5edd781",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -473,7 +473,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "6b4c162d7eb4",
+   "stamp": "008063ed240e",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -612,14 +612,14 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "b6b0de2be7a2",
+   "stamp": "1930609623c1",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
     "clean": 9.5
    },
    "faults": [
-    "6 of our other tracks fit 'creepy circus organ music' better"
+    "8 of our other tracks fit 'creepy circus organ music' better"
    ]
   }
  },
@@ -630,7 +630,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "1d7f96fad66a",
+   "stamp": "bf7c8d6d468e",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -827,7 +827,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "f5f358a5f1f0",
+   "stamp": "0315281a11b1",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -1367,6 +1367,22 @@
    "faults": []
   }
  },
+ "FilmMusic": {
+  "kind": "music",
+  "words": "heroic orchestral film music for a rocket launch",
+  "brief": "the score of the launch film, a copy of Film_2",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "ab4f5a818673",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "FilmSeal": {
   "kind": "sound",
   "brief": "the heavy steel doors of a capsule slamming shut and locking",
@@ -1416,7 +1432,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "c29192701a4d",
+   "stamp": "d9eb4056c81d",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -1432,7 +1448,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "727f8c5d2e2b",
+   "stamp": "ab4f5a818673",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -1508,7 +1524,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "0b3d27f71bb0",
+   "stamp": "d3cd7b97d492",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -1689,13 +1705,15 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "17e5d5de26c8",
+   "stamp": "d8dfb3b61f0c",
    "marks": {
-    "recognise": 8,
+    "recognise": 9,
     "loud": 9.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "5 of our other tracks fit 'heavy brass monster movie music' better"
+   ]
   }
  },
  "Globe": {
@@ -1788,9 +1806,9 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "e3b94fccd1db",
+   "stamp": "4ae462d1ce35",
    "marks": {
-    "recognise": 8,
+    "recognise": 9,
     "loud": 9.5,
     "clean": 9.5
    },
@@ -2076,7 +2094,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "a0e7de0ff93f",
+   "stamp": "492d845c3e52",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -2112,9 +2130,9 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "6a976072cdca",
+   "stamp": "476f3fed4ac5",
    "marks": {
-    "recognise": 8,
+    "recognise": 9,
     "loud": 9.5,
     "clean": 9.5
    },
@@ -2219,7 +2237,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "69e26da46637",
+   "stamp": "1636f9527f7d",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -2569,14 +2587,14 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "189f1674e2e0",
+   "stamp": "3c6fa1015455",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
     "clean": 9.5
    },
    "faults": [
-    "7 of our other tracks fit 'gritty blues guitar music' better"
+    "8 of our other tracks fit 'gritty blues guitar music' better"
    ]
   }
  },
@@ -2797,7 +2815,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "74a9869f64e9",
+   "stamp": "baaa39c4ad39",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -3301,7 +3319,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "56a5d3f97360",
+   "stamp": "70e7d9d61eae",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -3866,7 +3884,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "abe04f6e5a08",
+   "stamp": "30dc2f4ba8da",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -3947,7 +3965,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "4c110b1a4fbb",
+   "stamp": "1269720fda14",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -4362,7 +4380,7 @@
   "kin": [],
   "heard": {
    "on": "2026-12-30",
-   "stamp": "695c1cda9110",
+   "stamp": "77f4c12e5d53",
    "marks": {
     "recognise": 9,
     "loud": 9.5,

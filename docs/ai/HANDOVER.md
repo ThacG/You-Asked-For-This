@@ -29,7 +29,9 @@ Thac wants the words people are most likely to type to exist, each with somethin
 | Open places | The layout rules for open ground (src/run/server/Open) pass for the desert. Nothing builds them in Studio yet. |
 | Codex, three jobs, stopped by the usage limit at 13:12 on 30 December, reset at 17:29 | You-Asked-For-This-codex: desert and beach models. -codex2: side jobs, tools, nerve, lock, treasures and trouble from the [plan](../plans/GAMEPLAY_DEPTH.md). -codex3: realistic surfaces for all models. Not merged. |
 
-**Next step:** more places, and the two-player test of the newest monsters (test driver argument `beasts`). Likely words that are still missing: farm, graveyard, volcano, zoo, house, hotel, scarecrow, teacher, boss and giant. Thac's playtest is still open.
+**Later on 30 December:** Thac asked for a rework of all UI, music for every mood, a scary dinosaur and a rating for everything. UI, music and dinosaur are built and tested with one player. Next are the weak old sounds (`python scripts/quality/sounds.py` lists them with reasons), then the desert.
+
+**Next step after that:** more places, and the two-player test of the newest monsters (test driver argument `beasts`). Likely words that are still missing: farm, graveyard, volcano, zoo, house, hotel, scarecrow, teacher, boss and giant. Thac's playtest is still open.
 
 **Studio has been updated** on 30 December. Pictures and sounds live in the folder of the installed version, so stage them again after every update. The stage scripts find the folder through scripts/studio_folder.py.
 
@@ -48,7 +50,7 @@ Thac wants the words people are most likely to type to exist, each with somethin
 - A playtest of the contract writing, the surprises, the back office, the kaiju and the cat
 - The key for the word count, if it is not set yet. See above.
 - Approval to upload the mesh pieces, their pictures and the sounds. Count them again before asking.
-- A HUD choice and approval of [UI style](../art/UI_STYLE.md). The run uses plain placeholder panels until then.
+- A look at the new screens, and a verdict on the music, the film score and the dinosaur. Enter it with `sounds.py ear <Name> <mark> "why" by=Thac`.
 - A verdict on the lobby
 - Permission to create a private run place, for real teleports, saves and the text filter
 - The game server size set to 4 in Creator Hub
