@@ -7,6 +7,8 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
+local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 
 local OutdoorController = {}
 
@@ -14,12 +16,12 @@ local N, S, K, V = NumberRange.new, NumberSequence.new, NumberSequenceKeypoint.n
 local hex = Color3.fromHex
 
 local function few(): boolean -- phones and people who asked for less movement
-	return GuiService.ReducedMotionEnabled or UserInputService.PreferredInput == Enum.PreferredInput.Touch
+	return Ui.calm() or UserInputService.PreferredInput == Enum.PreferredInput.Touch
 end
 
 local function emitter(parent: Instance, art: string, rate: number, props: { [string]: any }): ParticleEmitter
 	local item = Instance.new("ParticleEmitter") :: any
-	item.Texture, item.Rate, item.LightInfluence, item.EmissionDirection = Art.of(`{art}.png`), if few() then rate * 0.4 else rate, 0.6, Enum.NormalId.Top
+	item.Texture, item.Rate, item.LightInfluence, item.EmissionDirection = Art.of(`{art}.png`), (if few() then rate * 0.4 else rate) * Obey.look().particles, 0.6, Enum.NormalId.Top
 	for key, value in props do
 		item[key] = value
 	end
@@ -129,7 +131,7 @@ local function feather(size: Vector3, color: string): Part
 end
 
 local function flock()
-	for i = 1, if few() then 3 else 6 do
+	for i = 1, if not Obey.look().extras then 0 elseif few() then 3 else 6 do
 		gulls[i] = { body = feather(V(0.5, 0.45, 1.9), "FBFBF8"), wings = { feather(V(2.2, 0.12, 0.8), "E8ECEF"), feather(V(2.2, 0.12, 0.8), "E8ECEF") }, wide = 46 + i * 17, high = 44 + i % 3 * 9, speed = 0.16 + i % 4 * 0.025, phase = i * 2.4 }
 	end
 end
@@ -202,7 +204,7 @@ function OutdoorController.Start()
 			return
 		end
 		local t = workspace:GetServerTimeNow()
-		local slow = if GuiService.ReducedMotionEnabled then 0.35 else 1
+		local slow = if Ui.calm() then 0.35 else 1
 		for _, one in waters do
 			one.layer.OffsetStudsU = -t * one.speed * slow % one.layer.StudsPerTileU
 		end

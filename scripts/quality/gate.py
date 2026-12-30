@@ -45,7 +45,7 @@ OLDER = {"Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mansion", 
 
 
 def folder(place):
-    return pathlib.Path(os.environ.get("QUALITY_MODELS") or (LOCAL/"Creatures" if place == "Creatures" else LOCAL/"CapsuleRun"/place))
+    return pathlib.Path(os.environ.get("QUALITY_MODELS") or (LOCAL/place if place in ("Creatures", "Items") else LOCAL/"CapsuleRun"/place))
 
 
 def book(place):

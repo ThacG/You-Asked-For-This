@@ -16,6 +16,7 @@ local Kit = require(Client:WaitForChild("Kit"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
+local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
 
 local CameraController = {}
 local VIEW = RunConfig.View
@@ -65,10 +66,10 @@ local function choose()
 			end)
 		end
 	end
-	pointing = HudController.ShelfOpen or film or answers() or (humanoid ~= nil and humanoid.Health <= 0) -- the film has a button to skip it
+	pointing = HudController.ShelfOpen or player:GetAttribute("SettingsOpen") == true or film or answers() or (humanoid ~= nil and humanoid.Health <= 0) -- the film has a button to skip it
 	local mouse = UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse
 	UserInputService.MouseIconEnabled = not (own and mouse and not pointing) or GuiService.MenuIsOpen
-	dot.Visible = own and not pointing and State.get("Phase") == "Contract"
+	dot.Visible = own and not pointing and State.get("Phase") == "Contract" and Settings.of(player, "Dot")
 end
 
 local function buildDot()
@@ -90,11 +91,22 @@ local function eyes(dt: number)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	local root = character.PrimaryPart
 	local speed = if humanoid and root and humanoid.FloorMaterial ~= Enum.Material.Air and not humanoid.Sit then (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude else 0
-	local calm = GuiService.ReducedMotionEnabled
-	local aim = VIEW.Field + (if speed > RunConfig.Speed.Walk + 1 and not calm then VIEW.Rush else 0)
+	local calm = Ui.calm()
+	-- The right stick a little faster or slower than Roblox turns it by itself.
+	local extra = Settings.of(player, "Pad") / 100 - 1
+	if extra ~= 0 and not pointing then
+		for _, key in UserInputService:GetGamepadState(Enum.UserInputType.Gamepad1) do
+			if key.KeyCode == Enum.KeyCode.Thumbstick2 and key.Position.Magnitude > 0.2 then
+				local by = key.Position * extra * 2.4 * dt
+				local pitch, yaw = camera.CFrame:ToOrientation()
+				camera.CFrame = CFrame.new(camera.CFrame.Position) * CFrame.fromOrientation(math.clamp(pitch + by.Y, -1.4, 1.4), yaw - by.X, 0)
+			end
+		end
+	end
+	local aim = Settings.of(player, "Field") + (if speed > RunConfig.Speed.Walk + 1 and not calm then VIEW.Rush else 0)
 	wide += (aim - wide) * (1 - math.exp(-7 * dt))
 	camera.FieldOfView = wide
-	if speed > 1 and not calm then
+	if speed > 1 and not calm and Settings.of(player, "Bob") then
 		step += dt * (4 + speed * 0.42)
 		local size = VIEW.Bob * math.min(speed / RunConfig.Speed.Walk, 1.3)
 		camera.CFrame *= CFrame.new(math.sin(step) * size * 0.6, -math.abs(math.cos(step)) * size, 0)

@@ -67,7 +67,7 @@ function Invites.close(book: Book, invite: Invite, now: number, how: string): bo
 		return false
 	end
 	table.remove(book.open, at)
-	if how == "Declined" then
+	if how == "Declined" or how == "Expired" or how == "Gone" then
 		local list = book.rest[invite.host] or {}
 		book.rest[invite.host] = list
 		list[invite.guest] = now + book.rules.Rest

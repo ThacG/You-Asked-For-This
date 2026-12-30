@@ -92,8 +92,8 @@ function InviteView.new(gui: ScreenGui, answer: (boolean) -> ()): View
 			end,
 		}
 	end
-	Kit.keys(gui, free, yesNo(Enum.KeyCode.DPadRight, Enum.KeyCode.DPadLeft))
-	Kit.keys(gui, busy, yesNo(Enum.KeyCode.ButtonX, Enum.KeyCode.ButtonY))
+	Kit.keys(gui, free, yesNo(Enum.KeyCode.DPadRight, Enum.KeyCode.DPadLeft), 2200)
+	Kit.keys(gui, busy, yesNo(Enum.KeyCode.ButtonX, Enum.KeyCode.ButtonY), 2200)
 	card:GetPropertyChangedSignal("Visible"):Connect(listen)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(listen)
 	local function buttons(on: boolean)

@@ -221,7 +221,7 @@ end
 
 -- Builds the set behind the loading screen. Returns the function that plays it and comes back when it is over.
 function Cinematic.prepare(): () -> ()
-	local calm = me:GetAttribute("ReduceShake") or GuiService.ReducedMotionEnabled
+	local calm = me:GetAttribute("ReduceShake") or me:GetAttribute("SetCalm") == true or GuiService.ReducedMotionEnabled
 	local soft = me:GetAttribute("ReduceFlash") == true
 	local set = Instance.new("Folder")
 	set.Name = "CinematicSet"
@@ -462,7 +462,8 @@ function Cinematic.prepare(): () -> ()
 	local voices: { AudioPlayer } = {}
 	local function say(file: string, volume: number)
 		local voice, wire = Instance.new("AudioPlayer"), Instance.new("Wire")
-		voice.Name, voice.Volume = file, volume
+		local share = me:GetAttribute(if file == "FilmMusic" then "SetMusic" else "SetEffects")
+		voice.Name, voice.Volume = file, volume * (if type(share) == "number" then share / 100 else 1)
 		Sets.Art.hear(voice, file)
 		wire.SourceInstance, wire.TargetInstance, wire.Parent = voice, speakers, voice
 		voice.Parent = set

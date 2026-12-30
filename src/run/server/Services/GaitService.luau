@@ -37,7 +37,7 @@ local function apply(player: Player, mine: Legs)
 	if humanoid then
 		local speed = (RunConfig.Speed :: any)[now]
 		if player:GetAttribute("Carrying") then
-			speed = math.min(speed, RunConfig.Speed.Carry)
+			speed = math.min(speed, RunConfig.Speed.Carry * (player:GetAttribute("PerkCarry") or 1)) -- Perk…: from the office shop, see Perks
 		end
 		speed *= ProblemService.Legs() * (player:GetAttribute("Pace") or 1) -- Pace: from the target nearby, see TrickService
 		if player:GetAttribute("Frog") then
@@ -86,10 +86,10 @@ function GaitService.Start()
 			local root, humanoid = Body.root(player), Body.humanoid(player)
 			local moving = root ~= nil and humanoid ~= nil and not humanoid.Sit and (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude > 4
 			if gait(player, mine) == "Sprint" and moving then
-				mine.energy = math.max(0, mine.energy - TICK / RunConfig.Energy.Lasts)
+				mine.energy = math.max(0, mine.energy - TICK / (RunConfig.Energy.Lasts * (player:GetAttribute("PerkSprint") or 1)))
 				mine.spent = mine.energy == 0
 			else
-				mine.energy = math.min(1, mine.energy + TICK / RunConfig.Energy.Back)
+				mine.energy = math.min(1, mine.energy + TICK * (player:GetAttribute("PerkRefill") or 1) / RunConfig.Energy.Back)
 				mine.spent = mine.spent and mine.energy < RunConfig.Energy.Again
 			end
 			apply(player, mine)

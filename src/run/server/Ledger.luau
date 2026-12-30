@@ -6,7 +6,7 @@ local Ledger = {}
 export type Place = "World" | "Hand" | "Locker" | "Cargo" | "Banked" | "Lost"
 export type Item = { id: number, kind: string, value: number, place: Place, owner: any?, slot: number?, m: { string }? } -- m: its mutations. The value contains them already.
 export type Rules = { HandSlots: number, LockerSlots: number, CargoSlots: number, Loot: { [string]: any } }
-export type Ledger = { rules: Rules, items: { Item } }
+export type Ledger = { rules: Rules, items: { Item }, hands: { [any]: number }? } -- hands: extra pockets somebody has, from the shop
 export type Goods = { { k: string, v: number, m: { string }? } } -- kind, value and mutations, the way they are saved
 export type Pay = { own: number, share: number, total: number, goods: Goods } -- own: what the goods they bring home are worth. total: money only
 
@@ -24,6 +24,11 @@ end
 
 function Ledger.load(rules: Rules, saved: { Item }): Ledger
 	return { rules = rules, items = Ledger.save({ rules = rules, items = saved }) }
+end
+
+-- How many pockets somebody has.
+function Ledger.hands(ledger: Ledger, who: any): number
+	return ledger.rules.HandSlots + (if ledger.hands then ledger.hands[who] or 0 else 0)
 end
 
 local function move(item: Item, place: Place, owner: any?, slot: number?)
@@ -79,7 +84,7 @@ local function pocket(ledger: Ledger, item: Item, who: any, want: number?): (boo
 		return false, "ArmsFull"
 	end
 	local slot = if want and want >= 1 and not Ledger.at(ledger, "Hand", who, want) then want else nil
-	for free = 1, ledger.rules.HandSlots do
+	for free = 1, Ledger.hands(ledger, who) do
 		slot = slot or (if Ledger.at(ledger, "Hand", who, free) then nil else free)
 	end
 	if not slot then
@@ -110,7 +115,7 @@ end
 -- in that slot already, the two change places. Whoever holds something heavy has no hand free for anything else.
 function Ledger.move(ledger: Ledger, who: any, id: any, place: any, slot: any?): (boolean, string?)
 	local item = Ledger.get(ledger, id)
-	local sizes = { Hand = ledger.rules.HandSlots, Locker = ledger.rules.LockerSlots, Cargo = ledger.rules.CargoSlots } :: { [any]: number }
+	local sizes = { Hand = Ledger.hands(ledger, who), Locker = ledger.rules.LockerSlots, Cargo = ledger.rules.CargoSlots } :: { [any]: number }
 	local size = sizes[place]
 	if not item or not sizes[item.place] then
 		return false, "Gone"

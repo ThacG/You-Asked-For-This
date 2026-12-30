@@ -8,6 +8,10 @@ local TweenService = game:GetService("TweenService")
 local Fx = {}
 
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
+local Obey = require(script.Parent:WaitForChild("Obey"))
+local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
+local Players = game:GetService("Players")
+local Ui = require(script.Parent:WaitForChild("Ui"))
 local FAR, MOST = 130, 14
 local MINT, WARM = Color3.fromHex("4FD6A0"), Color3.fromHex("FFC24A")
 local V, S, N = Vector3.new, NumberSequence.new, NumberRange.new
@@ -39,7 +43,7 @@ local function emit(on: Instance, art: string, count: number, props: { [string]:
 		item[key] = value
 	end
 	item.Parent = on
-	item:Emit(if GuiService.ReducedMotionEnabled then math.ceil(count / 2) else count)
+	item:Emit(math.ceil((if Ui.calm() then count / 2 else count) * Obey.look().particles))
 end
 
 -- One film of rolling gas. Its picture fills about half of each frame, so the size is twice what you see.
@@ -107,7 +111,7 @@ function Fx.Chips(at: Vector3, back: Vector3)
 	local folder = Instance.new("Folder")
 	folder.Name, folder.Parent = "FxChips", workspace
 	Debris:AddItem(folder, 3.5)
-	for _ = 1, if GuiService.ReducedMotionEnabled then 7 else 16 do
+	for _ = 1, if Ui.calm() then 7 else 16 do
 		local chip = Instance.new("Part")
 		local size = random:NextNumber(0.3, 1.1)
 		chip.Size, chip.Color, chip.Material = V(size, size * random:NextNumber(0.3, 0.8), size * random:NextNumber(0.5, 1)), Color3.fromHex("C9D0D2"):Lerp(Color3.fromHex("7C8286"), random:NextNumber()), Enum.Material.Concrete
@@ -128,7 +132,7 @@ function Fx.Crash(nose: CFrame, ground: number)
 		return
 	end
 	local part = stand(nose, 2.4)
-	if not GuiService.ReducedMotionEnabled then
+	if not Ui.calm() and not Settings.of(Players.LocalPlayer, "NoFlash") then
 		emit(part, "Flash", 1, { Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 9), NumberSequenceKeypoint.new(1, 13) }), Lifetime = N(0.09), Speed = N(0), Rotation = N(0, 360), LightEmission = 1, LightInfluence = 0, Brightness = 2, Color = ColorSequence.new(Color3.fromHex("FFE9B8")) })
 	end
 	gas(part, "DustBurst", 1, 13, 1.2, { Transparency = S(0.05) })
@@ -172,7 +176,7 @@ function Fx.Mist(room: BasePart)
 		return
 	end
 	local mist = Instance.new("ParticleEmitter")
-	mist.Texture, mist.Rate = Art.of("FxDustPuff.png"), math.clamp(room.Size.X * room.Size.Z / 420, 2, 14) * (if GuiService.ReducedMotionEnabled then 0.5 else 1)
+	mist.Texture, mist.Rate = Art.of("FxDustPuff.png"), math.clamp(room.Size.X * room.Size.Z / 420, 2, 14) * Obey.look().particles * (if Ui.calm() then 0.5 else 1)
 	mist.FlipbookLayout, mist.FlipbookMode, mist.FlipbookFramerate = Enum.ParticleFlipbookLayout.Grid8x8, Enum.ParticleFlipbookMode.Loop, N(6)
 	mist.FlipbookStartRandom = true
 	mist.Size, mist.Lifetime, mist.Speed, mist.SpreadAngle = S(15, 24), N(5, 8), N(0.4, 1.2), Vector2.new(85, 85)
@@ -237,7 +241,7 @@ function Fx.Lamp(lamp: BasePart)
 	end
 	local part = stand(at, 1.8)
 	sparks(part, random:NextInteger(10, 18), 20, { EmissionDirection = Enum.NormalId.Bottom, Lifetime = N(0.4, 1.1), SpreadAngle = Vector2.new(88, 88) })
-	if not GuiService.ReducedMotionEnabled then
+	if not Ui.calm() then
 		emit(part, "Flash", 1, { Size = S(4), Lifetime = N(0.08), Speed = N(0), Rotation = N(0, 360), LightEmission = 1, LightInfluence = 0, Color = ColorSequence.new(Color3.fromHex("CFE6FF")) })
 	end
 end

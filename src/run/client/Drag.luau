@@ -96,7 +96,7 @@ end
 
 -- A little hop when something new lies in a compartment.
 function Drag.hop(item: GuiObject)
-	if game:GetService("GuiService").ReducedMotionEnabled then
+	if Ui.calm() then
 		return
 	end
 	local scale = item:FindFirstChildOfClass("UIScale") or Ui.make("UIScale", {}, item)

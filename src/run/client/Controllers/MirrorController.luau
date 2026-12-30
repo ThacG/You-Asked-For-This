@@ -6,6 +6,7 @@ local CollectionService = game:GetService("CollectionService")
 local UserInputService = game:GetService("UserInputService")
 
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
+local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
 
 local MirrorController = {}
 
@@ -93,7 +94,7 @@ local function leave()
 end
 
 local function enter(map: Instance)
-	if map.Name ~= "ContractMap" or not map:GetAttribute("Dark") or UserInputService.PreferredInput == Enum.PreferredInput.Touch then
+	if map.Name ~= "ContractMap" or not map:GetAttribute("Dark") or UserInputService.PreferredInput == Enum.PreferredInput.Touch or not Obey.look().mirror then
 		return
 	end
 	leave()
@@ -149,10 +150,15 @@ function MirrorController.Start()
 			leave()
 		end
 	end)
-	local now = workspace:FindFirstChild("ContractMap")
-	if now then
-		task.spawn(enter, now)
-	end
+	-- Runs now as well, and again when the graphics level changes.
+	Obey.follow({ "Graphics" }, function()
+		local now = workspace:FindFirstChild("ContractMap")
+		if not Obey.look().mirror then
+			leave()
+		elseif now and now ~= shop then
+			task.spawn(enter, now)
+		end
+	end)
 end
 
 return MirrorController

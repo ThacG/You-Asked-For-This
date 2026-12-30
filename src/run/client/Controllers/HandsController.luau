@@ -12,6 +12,8 @@ local RunService = game:GetService("RunService")
 local Common = ReplicatedStorage:WaitForChild("Common")
 local MutationLook = require(Common:WaitForChild("Client"):WaitForChild("MutationLook")) :: any
 local Mutations = require(Common:WaitForChild("Mutations")) :: any
+local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 
 local HandsController = {}
 local V = Vector3.new
@@ -308,7 +310,7 @@ local function draw(dt: number)
 	end
 	model.Parent = if what == "" then nil else camera
 	-- Coming up from below, lagging a little behind a turn, and swinging with every step.
-	local calm = GuiService.ReducedMotionEnabled
+	local calm = Ui.calm()
 	rise = if calm then 1 else rise + (1 - rise) * (1 - math.exp(-14 * dt))
 	local turned = last:ToObjectSpace(camera.CFrame).LookVector
 	last = camera.CFrame
@@ -319,7 +321,7 @@ local function draw(dt: number)
 	else
 		local aim = Vector2.new(math.clamp(-turned.X * 1.6, -0.16, 0.16), math.clamp(-turned.Y * 1.6, -0.12, 0.12))
 		sway = sway:Lerp(aim, 1 - math.exp(-11 * dt))
-		stride += (math.min(speed / 16, 1.3) - stride) * (1 - math.exp(-9 * dt))
+		stride += ((if Settings.of(Players.LocalPlayer, "Bob") then math.min(speed / 16, 1.3) else 0) - stride) * (1 - math.exp(-9 * dt))
 		step += dt * (4 + speed * 0.42)
 	end
 	local breath = if calm then 0 else math.sin(os.clock() * 1.7) * 0.012

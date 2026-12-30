@@ -5,6 +5,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 
 local Atlas = require(ServerScriptService.Common.Atlas)
 local Flight = require(ServerScriptService.Common.Flight)
+local Perks = require(ServerScriptService.Common.Perks)
 
 local TravelService = {}
 
@@ -36,6 +37,7 @@ function TravelService.ToLobby(players: { Player }): boolean
 		print(`[TravelService] STAND-IN: {#players} player(s) would fly back to the lobby now`)
 		return false
 	end
+	Perks.flush(players) -- a setting changed just now must be there in the lobby
 	Flight.send(TravelService.LobbyPlace, players)
 	return true
 end

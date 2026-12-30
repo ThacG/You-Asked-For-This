@@ -19,6 +19,8 @@ local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Weather = require(Client:WaitForChild("Weather"))
 local Tomb = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Tomb"))
+local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 
 local PyramidController = {}
 
@@ -215,7 +217,7 @@ end
 
 local function fall(now: Site, since: number)
 	Sfx.at(world(now, V(0, 12, -165)), "SurpriseRumble", 1, 220, 0.8)
-	local few = GuiService.ReducedMotionEnabled
+	local few = Ui.calm()
 	for i, spot in FALLS do
 		task.delay(math.max(0, i * 0.6 - since), function()
 			if site ~= now then
@@ -233,7 +235,7 @@ local function fall(now: Site, since: number)
 				for key, value in look do
 					item[key] = value
 				end
-				item.Rate *= if few then 0.4 else 1
+				item.Rate *= (if few then 0.4 else 1) * Obey.look().particles
 				item.Enabled = now.near
 				item.Parent = hole
 			end

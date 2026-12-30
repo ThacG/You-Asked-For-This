@@ -24,6 +24,7 @@ local DepthReport = require(script.Parent:WaitForChild("DepthReport"))
 local JobController = require(script.Parent:WaitForChild("JobController"))
 local ToolController = require(script.Parent:WaitForChild("ToolController"))
 local Nerve = require(ReplicatedStorage.Run:WaitForChild("Nerve"))
+local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
 local HudController = {}
 HudController.ShelfOpen = false -- the shelf panel needs the same space as the dock
 
@@ -40,6 +41,23 @@ local function group(name: string, w: number, h: number, anchor: Vector2, at: UD
 	local item = make("Frame", { Name = name, AnchorPoint = anchor, Position = at, Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, Visible = false }, gui)
 	Kit.fit(gui, item)
 	return item
+end
+
+-- The largest size of a line that shrinks to fit. The limit is in screen pixels, so it has to grow with the group it is in.
+local function limit(line: TextLabel, size: number)
+	local most = make("UITextSizeConstraint", { MaxTextSize = size }, line)
+	local home = line.Parent
+	while home and home.Parent ~= gui do
+		home = home.Parent
+	end
+	local scale = home and home:FindFirstChildOfClass("UIScale")
+	if scale then
+		local function grow()
+			most.MaxTextSize = math.max(1, size * scale.Scale)
+		end
+		scale:GetPropertyChangedSignal("Scale"):Connect(grow)
+		grow()
+	end
 end
 
 -- Top: a time clock on two chains, with the goal clipped to it and your breath along its lower edge.
@@ -103,7 +121,7 @@ local function buildStrip()
 	detail = text(card, "", 10, 26, 294, 18, 15, Kit.SLATE, nil, Kit.BOLD)
 	goal.ZIndex, detail.ZIndex = 4, 4
 	goal.TextScaled = true -- some tasks and things have long names
-	make("UITextSizeConstraint", { MaxTextSize = 21 }, goal)
+	limit(goal, 21)
 	local well = box(back, 24, 64, 432, 9, Hardware.INK, 5)
 	breath = box(well, 1, 1, 430, 7, Kit.MINT, 4)
 end
@@ -189,6 +207,9 @@ local function goalText(phase: string, sheet: any): (string, string)
 			twist = if turn % 4 == 1 then RunText.Twists[sheet.twists[1 + turn // 4 % math.max(1, #sheet.twists)]] else nil
 			tip = if count % 2 == 0 then where[1 + count // 2 % #where] else danger[1 + count // 2 % #danger] -- how to catch it does not help here
 		end
+		if not Settings.of(Players.LocalPlayer, "Hints") then
+			tip = "" -- warnings and problems stay
+		end
 		return title,
 			if news then news elseif twist then `{twist.name}: {if giant and twist.giant then twist.giant else twist.short}` elseif sheet.big then tip else "At the far end. Grab loot too."
 	elseif phase == "Travel" and sheet then
@@ -268,6 +289,10 @@ end
 type Slot = { bay: Hardware.Bay, frame: Frame, arrow: TextLabel }
 local WIDE, BAY, STEP, TOP = 480, 66, 78, 122 -- of the whole group, one bay, bay to bay, and where the belt starts
 local LEFT = (WIDE - STEP * RunConfig.HandSlots) / 2
+local MOST = RunConfig.HandSlots + 1 -- with the extra pocket from the shop
+local function pockets(): number
+	return RunConfig.HandSlots + (Players.LocalPlayer:GetAttribute("PerkHands") or 0)
+end
 local hands: Frame, belt: Frame, slots: { Slot }, held: TextLabel, both: Frame, bothName: TextLabel, dropButton: TextButton, dropTouch: Hardware.Push
 
 local function using(): number
@@ -292,8 +317,8 @@ local function drop()
 end
 
 -- The metal belt the bays sit in: ivory rails, a worn plate, corner brackets and rivets.
-local function buildBelt()
-	local w, h = STEP * RunConfig.HandSlots + 14, 78
+local function buildBelt(count: number)
+	local w, h = STEP * count + 14, 78
 	belt = make("Frame", { Name = "Belt", Position = UDim2.fromOffset((WIDE - w) / 2, TOP), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1 }, hands)
 	box(belt, -2, 2, w + 4, h + 3, Hardware.INK, 9)
 	local rail = box(belt, 0, 0, w, h, Kit.IVORY:Lerp(Color3.fromHex("8C7A55"), 0.22), 7)
@@ -333,9 +358,9 @@ local function buildCarry()
 	held = text(hands, "", 0, 68, WIDE, 22, 17, Kit.IVORY, CENTER)
 	held.RichText = true
 	make("UIStroke", { Color = Kit.CHARCOAL, Thickness = 2 }, held)
-	buildBelt()
+	buildBelt(RunConfig.HandSlots)
 	slots = {}
-	for i = 1, RunConfig.HandSlots do
+	for i = 1, MOST do
 		slots[i] = buildBay(i)
 	end
 	-- Both arms full: one plate over all four bays.
@@ -363,11 +388,16 @@ local function drawCarry(phase: string)
 	hands.Position = UDim2.new(0.5, 0, 1, if phase == "Contract" then -4 else -4 - 163 * (hands:FindFirstChildOfClass("UIScale") or { Scale = 1 } :: any).Scale)
 	local keys = UserInputService.PreferredInput
 	both.Visible = burden ~= nil and phase == "Contract"
+	local count = pockets()
+	if belt.Size.X.Offset ~= STEP * count + 14 then
+		belt:Destroy()
+		buildBelt(count)
+	end
 	for i, slot in slots do
 		local item = items[i]
 		local on = i == slotNow and not both.Visible
-		slot.bay.base.Visible = not both.Visible
-		slot.bay.base.Position = UDim2.fromOffset(LEFT + (i - 1) * STEP + (STEP - BAY) / 2, TOP + 6 - (if on then 8 else 0))
+		slot.bay.base.Visible = not both.Visible and i <= count
+		slot.bay.base.Position = UDim2.fromOffset((WIDE - STEP * count) / 2 + (i - 1) * STEP + (STEP - BAY) / 2, TOP + 6 - (if on then 8 else 0))
 		slot.bay.base.ZIndex = if on then 3 else 2
 		slot.frame.Visible, slot.arrow.Visible = on, on and phase == "Contract"
 		slot.bay.set(if item then item.kind else nil, if item then item.value else nil, if item then ToolController.Caption(item) else nil, if item then item.m else nil)
@@ -421,7 +451,7 @@ local function buildVote()
 		text(well, words, 0, 0, w - 6, 18, 15, Kit.IVORY, CENTER)
 		local money = text(well, "", 2, 17, w - 10, 28, 27, Kit.YELLOW, CENTER)
 		money.TextScaled = true
-		make("UITextSizeConstraint", { MaxTextSize = 27 }, money)
+		limit(money, 27)
 		return money
 	end
 	-- What is yours whatever happens, what a failed contract costs, and what the next one pays.
@@ -505,7 +535,7 @@ local function buildEnding()
 	stampLine = make("UIStroke", { Thickness = 5 }, stamp)
 	endTitle = text(stamp, "", 8, 6, 126, 66, 30, Kit.CHARCOAL, CENTER)
 	endTitle.TextWrapped, endTitle.TextScaled = true, true
-	make("UITextSizeConstraint", { MaxTextSize = 36 }, endTitle)
+	limit(endTitle, 36)
 	endPay = {}
 	for i, words in { "Goods to sell in the lobby", "Share of cargo and pay", "BANKED" } do
 		local y = if i == 3 then 82 else i * 30 - 14
@@ -669,20 +699,26 @@ local function bindHands()
 			local binding = Instance.new("InputBinding")
 			binding.KeyCode, binding.Parent = key, action
 		end
-		action.Pressed:Connect(act)
+		action.Pressed:Connect(function()
+			if not Players.LocalPlayer:GetAttribute("SettingsOpen") then -- the D-pad moves through the settings then
+				act()
+			end
+		end)
 		action.Parent = context
 	end
 	local function turn(by: number)
-		pick((using() + by) % (RunConfig.HandSlots + 1))
+		pick((using() + by) % (pockets() + 1))
 	end
 	bind("Drop", { Enum.KeyCode.G, Enum.KeyCode.DPadDown }, function()
-		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and (Players.LocalPlayer:GetAttribute("Holding") or Players.LocalPlayer:GetAttribute("Carrying")) then
+		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and (Players.LocalPlayer:GetAttribute("Holding") or Players.LocalPlayer:GetAttribute("Carrying") or Players.LocalPlayer:GetAttribute("TaskBag")) then
 			drop()
 		end
 	end)
-	for i, key in { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four } do
+	for i, key in { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four, Enum.KeyCode.Five } do
 		bind(`Slot{i}`, { key }, function()
-			toggle(i)
+			if i <= pockets() then
+				toggle(i)
+			end
 		end)
 	end
 	bind("Torch", { Enum.KeyCode.T, Enum.KeyCode.DPadUp }, function()
@@ -713,7 +749,7 @@ function HudController.Start()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) -- it listens to the same keys
 	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
-	for _, name in { "Carrying", "Slot", "Holding", "TaskBag" } do
+	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
 	end
 	State.Notice.OnClientEvent:Connect(notify)

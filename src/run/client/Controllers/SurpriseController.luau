@@ -12,6 +12,9 @@ local LootArt = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Loot
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local State = require(Client:WaitForChild("State"))
+local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
+local Players = game:GetService("Players")
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 
 local SurpriseController = {}
 
@@ -212,7 +215,7 @@ local function crash(fall: Fall)
 		local bolt = plain("Bolt", Vector3.new(0.5, 0.5, (to - from).Magnitude), RED)
 		bolt.Material, bolt.CastShadow, bolt.CFrame = Enum.Material.Neon, false, CFrame.lookAt((from + to) / 2, to)
 		local light = Instance.new("PointLight")
-		light.Color, light.Range, light.Brightness, light.Parent = RED, 22, 4, bolt
+		light.Color, light.Range, light.Brightness, light.Parent = RED, 22, if Settings.of(Players.LocalPlayer, "NoFlash") then 0.8 else 4, bolt
 		bolt.Parent = workspace
 		Debris:AddItem(bolt, 0.13)
 		Sfx.at(from, "RobotZap", 1, 170, 0.95 + math.random() * 0.1)
@@ -334,7 +337,7 @@ local function beep()
 		local flash = plain("Beep", Vector3.new(0.2, 0.2, 0.2), RED)
 		flash.Transparency, flash.CFrame = 1, CFrame.new(at + Vector3.yAxis * 1.5)
 		local light = Instance.new("PointLight")
-		light.Color, light.Range, light.Brightness, light.Parent = Color3.fromHex("FF5A3C"), 18, 3, flash
+		light.Color, light.Range, light.Brightness, light.Parent = Color3.fromHex("FF5A3C"), 18, if Settings.of(Players.LocalPlayer, "NoFlash") then 0 else 3, flash
 		flash.Parent = workspace
 		Debris:AddItem(flash, 0.35)
 	end
@@ -386,7 +389,7 @@ function SurpriseController.Start()
 	end)
 	RunService.PreRender:Connect(function()
 		draw(workspace:GetServerTimeNow())
-		if rumble and not GuiService.ReducedMotionEnabled then
+		if rumble and not Ui.calm() then
 			MoodController.Thump(0.16 + 0.12 * math.noise(os.clock() * 4, 7))
 		end
 	end)

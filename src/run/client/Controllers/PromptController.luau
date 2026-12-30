@@ -234,7 +234,7 @@ local function place()
 			card.scale.Scale = big
 			local half = card.wide * big / 2
 			table.insert(list, { card = card, half = half, x = math.clamp(point.X, math.min(half + 28, room.X / 2), math.max(room.X - half - 10, room.X / 2)), y = math.clamp(point.Y, room.Y * 0.32, room.Y * 0.74) })
-			if fresh and not GuiService.ReducedMotionEnabled then
+			if fresh and not Ui.calm() then
 				card.key.base.Position = UDim2.fromOffset(29, 1) -- the key drops into its place
 				TweenService:Create(card.key.base, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.fromOffset(29, 9) }):Play()
 			end

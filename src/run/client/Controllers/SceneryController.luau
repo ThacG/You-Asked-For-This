@@ -16,6 +16,8 @@ local State = require(script.Parent.Parent:WaitForChild("State"))
 local SceneryController = {}
 
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
+local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local EDGE = -(Capsules.Room.Size.Z / 2 + Capsules.Room.Wall) -- the outside begins here, in room space
 local LAND = 2.1 -- seconds before the doors open the car park appears
 local FAR = 500 -- how far away the planet hangs
@@ -154,7 +156,7 @@ local function glaze(pane: BasePart)
 	glass = pane
 	local gui = make("SurfaceGui", { Name = "Pane", Face = Enum.NormalId.Back, SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud, PixelsPerStud = 40, LightInfluence = 0, MaxDistance = 120 }, pane)
 	mist = make("Frame", { Name = "Mist", Size = UDim2.fromScale(1, 1), BorderSizePixel = 0 }, gui)
-	daylight = make("SurfaceLight", { Face = Enum.NormalId.Back, Range = 20, Angle = 100, Shadows = true }, pane)
+	daylight = make("SurfaceLight", { Face = Enum.NormalId.Back, Range = 20, Angle = 100, Shadows = Obey.look().lamps == "All" }, pane)
 end
 
 -- A parked sky has its planet painted in. The film shows its own, so it gets the sky without one.
@@ -236,7 +238,7 @@ local function draw(dt: number)
 	end
 	mist.BackgroundTransparency = 1 - math.min(1, white * 1.1)
 
-	local calm = GuiService.ReducedMotionEnabled
+	local calm = Ui.calm()
 	local view = VIEWS[(string.gsub(shown :: string, "Parked", ""))]
 	local travelling = State.get("Phase") == "Travel"
 	rush += ((if travelling and not calm then 1 else 0) - rush) * (1 - math.exp(-1.6 * dt))
@@ -249,6 +251,11 @@ local function draw(dt: number)
 	glow += (view.room - glow) * (1 - math.exp(-2 * dt))
 	for _, bulb in bulbs do
 		bulb.Brightness = glow * (1 - 0.7 * dip)
+	end
+
+	local extras = Obey.look().extras
+	for _, rock in drifting do
+		rock.part.LocalTransparencyModifier = if extras then 0 else 1
 	end
 
 	local eye = workspace.CurrentCamera.CFrame.Position

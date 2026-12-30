@@ -58,7 +58,7 @@ end
 
 local function start(name: string, fade: number)
 	local song = SONGS[name] or PLACE
-	local player = Sfx.make(name, 0)
+	local player = Sfx.make(name, 0, "Music")
 	player:Play()
 	local voice = { player = player, level = 0, goal = song.volume, fade = fade }
 	table.insert(voices, voice)
@@ -101,7 +101,7 @@ local function step(dt: number)
 		local full = math.max(voice.goal, voice.level, 0.01)
 		local by = math.max(full, 0.2) * dt / voice.fade
 		voice.level += math.clamp(voice.goal - voice.level, -by, by)
-		voice.player.Volume = voice.level
+		voice.player.Volume = voice.level * Sfx.share("Music")
 		if voice.goal == 0 and voice.level <= 0.001 then
 			voice.player:Destroy()
 			table.remove(voices, i)

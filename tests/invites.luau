@@ -41,10 +41,13 @@ return function(Invites: any, Party: any, theatre: any): string
 		local _, reason, rest = ask(book, 69.9, "ann", "bob")
 		eq(reason, "Cooling"); eq(rest, 70); assert(ask(book, 20, "cleo", "bob")); assert(ask(book, 70, "ann", "bob"))
 	end)
-	test("an invitation that ran out needs no pause", function()
-		local book = Invites.new()
-		Invites.close(book, ask(book, 0, "ann", "bob"), 30, "Expired")
-		assert(ask(book, 30, "ann", "bob"))
+	test("after no answer, or a party that ended, there is the same pause", function()
+		for _, how in { "Expired", "Gone" } do
+			local book = Invites.new()
+			Invites.close(book, ask(book, 0, "ann", "bob"), 30, how)
+			local _, reason, rest = ask(book, 89.9, "ann", "bob")
+			eq(reason, "Cooling"); eq(rest, 90); assert(ask(book, 90, "ann", "bob"))
+		end
 	end)
 	test("an invitation ends once", function()
 		local book = Invites.new()

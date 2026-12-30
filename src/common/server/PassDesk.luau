@@ -9,7 +9,7 @@ local Vault = require(script.Parent.Vault)
 
 local PassDesk = {}
 
-type Desk = { owns: { [string]: boolean }, bought: { [string]: number }, checked: boolean }
+type Desk = { owns: { [string]: boolean }, bought: { [string]: number }, asking: { [string]: boolean }, checked: boolean }
 local desks: { [Player]: Desk } = {}
 local GRACE = 180 -- after a purchase Roblox may go on answering "no" for a while
 
@@ -28,7 +28,7 @@ end
 local function of(player: Player): Desk
 	local desk = desks[player]
 	if not desk then
-		desk = { owns = {}, bought = {}, checked = false }
+		desk = { owns = {}, bought = {}, asking = {}, checked = false }
 		desks[player] = desk
 	end
 	return desk
@@ -80,15 +80,39 @@ function PassDesk.prompt(player: Player, id: any): string?
 	return if ok then nil else "Failed"
 end
 
--- The window closed. Counts at once, also when a trial began.
+-- How long to wait before each try after a purchase. Roblox may need a moment until it says yes.
+PassDesk.Tries = { 0, 2, 5, 10, 20 }
+PassDesk.pause = task.wait -- tests put a pretend version here
+
+-- The window closed. The signal alone is not believed, because a player's device can send it: Roblox's server is asked. Yields.
+-- Counts at once, also when a trial began. When Roblox never says yes, the check every minute is the second chance.
 function PassDesk.finished(player: Player, number: number, bought: boolean): string?
 	local pass = Passes.byNumber(number)
 	if not pass or not bought or not player.Parent then
 		return nil
 	end
 	local desk = of(player)
-	desk.owns[pass.id], desk.bought[pass.id] = true, os.clock()
-	return pass.id
+	if desk.asking[pass.id] then
+		return nil
+	end
+	desk.asking[pass.id] = true
+	local granted: string? = nil
+	for _, seconds in PassDesk.Tries do
+		if seconds > 0 then
+			PassDesk.pause(seconds)
+		end
+		if not player.Parent or desks[player] ~= desk then
+			break
+		end
+		local ok, has = pcall(PassDesk.ask, player.UserId, pass.number)
+		if ok and has == true then
+			desk.owns[pass.id], desk.bought[pass.id] = true, os.clock()
+			granted = pass.id
+			break
+		end
+	end
+	desk.asking[pass.id] = nil
+	return granted
 end
 
 function PassDesk.forget(player: Player)

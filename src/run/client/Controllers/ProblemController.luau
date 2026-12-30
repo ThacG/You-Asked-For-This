@@ -15,6 +15,7 @@ local RunText = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunT
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
 local State = require(Client:WaitForChild("State"))
+local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
 
 local ProblemController = {}
 
@@ -175,14 +176,14 @@ local function gust(folder: Instance?)
 	local eye = workspace.CurrentCamera.CFrame.Position;
 	((lines :: ParticleEmitter).Parent :: BasePart).CFrame = CFrame.lookAlong(eye - way * 22, way)
 	local strong = if (now :: Problems.Now).step == "On" then 1 else 0.3;
-	(lines :: ParticleEmitter).Rate = 90 * strong * (if GuiService.ReducedMotionEnabled then 0.4 else 1)
+	(lines :: ParticleEmitter).Rate = 90 * strong * Obey.look().particles * (if Ui.calm() then 0.4 else 1)
 end
 
 local function tune(folder: Instance?)
 	local now = if folder then wave(folder, "Freeze") else nil
 	local plays = now ~= nil and now.step ~= "On"
 	if plays and not music then
-		local new = Sfx.make("ProblemMusic", 0.32)
+		local new = Sfx.make("ProblemMusic", 0.32 * math.max(Sfx.share("Music"), 0.4), "Music") -- it must be heard to freeze in time
 		new.Looping = true
 		new:Play()
 		music = new

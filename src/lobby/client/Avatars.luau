@@ -26,8 +26,30 @@ local LIMBS = {
 	{ part = "LeftLowerArm", joint = "LeftElbowRigAttachment", moves = { "LeftLowerArm", "LeftHand" } },
 }
 
+-- From the middle outwards: what hangs on what, and at which point.
+local JOINTS = {
+	{ "HumanoidRootPart", "LowerTorso", "Root" }, { "LowerTorso", "UpperTorso", "Waist" }, { "UpperTorso", "Head", "Neck" },
+	{ "UpperTorso", "RightUpperArm", "RightShoulder" }, { "RightUpperArm", "RightLowerArm", "RightElbow" }, { "RightLowerArm", "RightHand", "RightWrist" },
+	{ "UpperTorso", "LeftUpperArm", "LeftShoulder" }, { "LeftUpperArm", "LeftLowerArm", "LeftElbow" }, { "LeftLowerArm", "LeftHand", "LeftWrist" },
+	{ "LowerTorso", "RightUpperLeg", "RightHip" }, { "RightUpperLeg", "RightLowerLeg", "RightKnee" }, { "RightLowerLeg", "RightFoot", "RightAnkle" },
+	{ "LowerTorso", "LeftUpperLeg", "LeftHip" }, { "LeftUpperLeg", "LeftLowerLeg", "LeftKnee" }, { "LeftLowerLeg", "LeftFoot", "LeftAnkle" },
+}
+
 local bodies: { [number]: Model | false } = {} -- false: Roblox did not answer, do not ask again soon
 local waiting: { [number]: { () -> () } } = {}
+
+-- Roblox hands a body over with its parts lying apart. Only the running world would pull them together, so it is done here.
+local function assemble(body: Model)
+	for _, joint in JOINTS do
+		local on, part = body:FindFirstChild(joint[1]) :: BasePart?, body:FindFirstChild(joint[2]) :: BasePart?
+		local name = `{joint[3]}RigAttachment`
+		local a = on and on:FindFirstChild(name) :: Attachment?
+		local b = part and part:FindFirstChild(name) :: Attachment?
+		if on and part and a and b then
+			part.CFrame = on.CFrame * a.CFrame * b.CFrame:Inverse()
+		end
+	end
+end
 
 -- A body without joints and scripts, standing in the middle of nothing.
 local function build(id: number): Model?
@@ -38,6 +60,12 @@ local function build(id: number): Model?
 	local root = body:FindFirstChild("HumanoidRootPart") :: BasePart
 	body.PrimaryPart = root
 	body:PivotTo(CFrame.new())
+	for _, item in body:GetDescendants() do
+		if item:IsA("BasePart") then
+			item.Anchored = true
+		end
+	end
+	assemble(body)
 	for _, item in body:GetDescendants() do
 		if item:IsA("Accessory") then -- outside the world nothing holds them, so they are put in place by hand
 			local handle = item:FindFirstChild("Handle") :: BasePart?
@@ -52,8 +80,6 @@ local function build(id: number): Model?
 	for _, item in body:GetDescendants() do
 		if item:IsA("JointInstance") or item:IsA("Constraint") or item:IsA("LuaSourceContainer") then
 			item:Destroy()
-		elseif item:IsA("BasePart") then
-			item.Anchored = true
 		end
 	end
 	root.Transparency = 1
@@ -139,6 +165,7 @@ local function sticker(frame: ViewportFrame, source: Model, which: number)
 	for i = 0, 5 do
 		local copy = if i == 5 then paper else paper:Clone()
 		local angle = i / 6 * math.pi * 2
+		copy.Name = "Edge"
 		copy:PivotTo(CFrame.new(math.cos(angle) * EDGE, math.sin(angle) * EDGE, 4) * copy:GetPivot())
 		copy.Parent = frame
 	end
@@ -160,9 +187,19 @@ function Avatars.show(parent: Instance, id: number, which: number): Frame
 	want(id, function()
 		local body = bodies[id]
 		if body and all.Parent then
-			local view = Ui.make("ViewportFrame", { Name = "Body", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.5, 1), BackgroundTransparency = 1, Ambient = Color3.fromRGB(190, 186, 180), LightColor = Color3.fromRGB(255, 248, 236), LightDirection = Vector3.new(0.6, -0.8, 1) }, all)
+			local view = Ui.make("ViewportFrame", { Name = "Body", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(1.7, 1.14), ZIndex = 2, BackgroundTransparency = 1, Ambient = Color3.fromRGB(190, 186, 180), LightColor = Color3.fromRGB(255, 248, 236), LightDirection = Vector3.new(0.6, -0.8, 1) }, all)
 			if pcall(sticker, view, body, which) then
 				stand:Destroy()
+				local shade = view:Clone() -- the same cut-out in the dark, a little lower: without it a white avatar is lost on the paper
+				shade.Name, shade.ZIndex, shade.ImageColor3, shade.ImageTransparency = "Shade", 1, Color3.fromHex("1D2B33"), 0.55
+				shade.Position += UDim2.fromOffset(2, 3)
+				shade.CurrentCamera = shade:FindFirstChildOfClass("Camera")
+				for _, copy in shade:GetChildren() do
+					if copy.Name ~= "Edge" and copy:IsA("Model") then
+						copy:Destroy()
+					end
+				end
+				shade.Parent = all
 			else
 				view:Destroy()
 			end

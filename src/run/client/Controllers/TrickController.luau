@@ -14,6 +14,8 @@ local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Ru
 local RunText = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunText"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Tricks = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Tricks"))
+local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 
 local TrickController = {}
 
@@ -119,7 +121,7 @@ local function flash(body: BasePart)
 	local way = body.Position - camera.CFrame.Position
 	local character = Players.LocalPlayer.Character
 	local root = character and character.PrimaryPart
-	if not root or (root.Position - body.Position).Magnitude > Tricks.List.Diamond.near * 1.4 or way.Unit:Dot(camera.CFrame.LookVector) < 0.72 then
+	if Settings.of(Players.LocalPlayer, "NoFlash") or not root or (root.Position - body.Position).Magnitude > Tricks.List.Diamond.near * 1.4 or way.Unit:Dot(camera.CFrame.LookVector) < 0.72 then
 		return
 	end
 	local rules = RaycastParams.new()
@@ -137,7 +139,7 @@ local function flash(body: BasePart)
 	end
 	local cover = sheet :: Frame
 	cover.BackgroundTransparency = 1
-	TweenService:Create(cover, TweenInfo.new(0.18), { BackgroundTransparency = if GuiService.ReducedMotionEnabled then 0.55 else 0.08 }):Play()
+	TweenService:Create(cover, TweenInfo.new(0.18), { BackgroundTransparency = if Ui.calm() then 0.55 else 0.08 }):Play()
 	task.delay(0.7, function()
 		TweenService:Create(cover, TweenInfo.new(1.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { BackgroundTransparency = 1 }):Play()
 	end)

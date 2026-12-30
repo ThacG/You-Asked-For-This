@@ -310,7 +310,7 @@ local function drawPaper()
 		local _, _, short, below = spot(sheet.lines, printed)
 		foot.Position = UDim2.fromOffset(14, below)
 		local size = UDim2.fromOffset(588, below + 56)
-		if GuiService.ReducedMotionEnabled then
+		if Ui.calm() then
 			slip.Size = size
 		else
 			game:GetService("TweenService"):Create(slip, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = size }):Play()

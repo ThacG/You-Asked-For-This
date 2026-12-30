@@ -15,6 +15,8 @@ local Weather = require(Client:WaitForChild("Weather"))
 local SandController = {}
 
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
+local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local OCHRE, PALE, DAMP, GOLD, SCORPION = Color3.fromHex("DDA868"), Color3.fromHex("FBEBCD"), Color3.fromHex("8A5C36"), Color3.fromHex("FFC24A"), Color3.fromHex("4A1E16")
 local WARN = 6 -- seconds of warning, see Places
 local GUST = 4 -- seconds from one gust to the next
@@ -33,7 +35,7 @@ local function floorAt(x: number, y: number, z: number): (Vector3?, Vector3?)
 end
 
 local function few(): boolean -- phones and people who asked for less movement
-	return GuiService.ReducedMotionEnabled or UserInputService.PreferredInput == Enum.PreferredInput.Touch
+	return Ui.calm() or UserInputService.PreferredInput == Enum.PreferredInput.Touch
 end
 
 local function emitter(parent: Instance, art: string, props: { [string]: any }): ParticleEmitter
@@ -153,7 +155,7 @@ local function blow(dt: number)
 	-- Buildup before it hits, the storm itself, and the way out of it.
 	local build, full = math.clamp((since + WARN) / WARN, 0, 1), if since >= 0 then math.clamp((lasts - since) / 2.5, 0, 1) else 0
 	now.share += ((if now.under then 0 else 1) - now.share) * math.min(1, dt * 6)
-	local open, much = now.share, if few() then 0.5 else 1
+	local open, much = now.share, (if few() then 0.5 else 1) * Obey.look().particles
 	local at = eye - wind * UPWIND
 	now.box.CFrame = CFrame.lookAlong(at + V(0, 6, 0), wind)
 	local low = floorAt(at.X, eye.Y, at.Z)
@@ -164,7 +166,7 @@ local function blow(dt: number)
 	creep(now, t, eye, wind, (if since < 0 then build * 0.8 else full) * open, dt)
 	now.loop.Volume = (0.25 * build * (if since < 0 then 1 else 0) + 0.85 * full) * (0.3 + 0.7 * open)
 	-- One pale front, once when it hits and then every few seconds.
-	if since >= 0 and since < lasts - 3 and t >= now.gust and not GuiService.ReducedMotionEnabled then
+	if since >= 0 and since < lasts - 3 and t >= now.gust and not Ui.calm() then
 		local first = now.gust == 0
 		now.gust = t + GUST * random:NextNumber(0.8, 1.3)
 		if open > 0.5 then
@@ -183,7 +185,7 @@ local function toss(at: Vector3, way: Vector3, big: number)
 	if (camera.CFrame.Position - at).Magnitude > 130 then
 		return
 	end
-	local half = if GuiService.ReducedMotionEnabled then 0.5 else 1
+	local half = if Ui.calm() then 0.5 else 1
 	local hold = Instance.new("Attachment")
 	hold.Name, hold.Parent = "SandToss", workspace.Terrain
 	hold.WorldCFrame = CFrame.lookAlong(at + V(0, 0.6, 0), (way + V(0, 1.15, 0)).Unit)

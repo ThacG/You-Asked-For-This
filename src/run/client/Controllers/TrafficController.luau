@@ -14,6 +14,7 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local TrafficController = {}
 
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local RED = Color3.fromHex("FF3B2E")
 local PITCH = { CarTaxi = 1, CarPolice = 1.12, CarVan = 1.3, CarBus = 0.72 } :: { [string]: number }
 
@@ -127,7 +128,7 @@ end
 local function draw(car: Car, nose: number, t: number)
 	local head, tail = math.clamp(nose, 0, car.far), math.clamp(nose - car.long, 0, car.far)
 	local share = math.max(0.02, (head - tail) / car.long)
-	local bounce = if GuiService.ReducedMotionEnabled then 0 else math.abs(math.sin(t * 19)) * 0.16
+	local bounce = if Ui.calm() then 0 else math.abs(math.sin(t * 19)) * 0.16
 	local bulge = 1 + (1 - share) * 0.14
 	local at = car.way + car.from + car.way.LookVector * -((head + tail) / 2) + Vector3.yAxis * bounce
 	for _, piece in car.pieces do
@@ -148,7 +149,7 @@ local function frame()
 			Sfx.at(car.from + Vector3.yAxis * 5, "TaxiHorn", 1, 170, PITCH[car.mark:GetAttribute("Kind") :: string] or 1)
 		end
 		local over = nose - car.long > car.far
-		alarm(car, if over then 0 elseif GuiService.ReducedMotionEnabled then 0.7 else 0.55 + 0.45 * math.sin(t * 11))
+		alarm(car, if over then 0 elseif Ui.calm() then 0.7 else 0.55 + 0.45 * math.sin(t * 11))
 		draw(car, nose, t)
 		car.light.Brightness = if t < 0 then 1.6 + math.sin(t * 11) else 0
 		if t < 0 then

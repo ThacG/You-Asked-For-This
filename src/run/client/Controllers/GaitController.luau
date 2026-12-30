@@ -11,6 +11,7 @@ local Kit = require(Client:WaitForChild("Kit"))
 local Problems = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Problems"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
 local State = require(Client:WaitForChild("State"))
+local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
 
 local GaitController = {}
 
@@ -72,7 +73,7 @@ local function set(new: string, hold: boolean?)
 	if humanoid and not (new == "Sprint" and (player:GetAttribute("Spent") or player:GetAttribute("Frog"))) then
 		local speed = (RunConfig.Speed :: any)[new] -- at once, without waiting for the server
 		local sheet = State.list("Sheet")
-		humanoid.WalkSpeed = (if player:GetAttribute("Carrying") then math.min(speed, RunConfig.Speed.Carry) else speed) * (if sheet and State.get("Phase") == "Contract" then Problems.factor(sheet.twists, "legs") else 1) * (player:GetAttribute("Pace") or 1)
+		humanoid.WalkSpeed = (if player:GetAttribute("Carrying") then math.min(speed, RunConfig.Speed.Carry * (player:GetAttribute("PerkCarry") or 1)) else speed) * (if sheet and State.get("Phase") == "Contract" then Problems.factor(sheet.twists, "legs") else 1) * (player:GetAttribute("Pace") or 1)
 	end
 	for name, button in buttons do
 		button.set(name == want)
@@ -96,10 +97,14 @@ local function bind(gui: ScreenGui)
 			binding.Parent = if key == Enum.KeyCode.ButtonL3 or key == Enum.KeyCode.ButtonB then press else hold
 		end
 		hold.Pressed:Connect(function()
-			set(name, true)
+			if Settings.of(player, name) == "Toggle" then -- the settings can make a key work by single presses
+				toggle(name)
+			else
+				set(name, true)
+			end
 		end)
 		hold.Released:Connect(function()
-			if want == name then
+			if want == name and Settings.of(player, name) ~= "Toggle" then
 				set("Walk")
 			end
 		end)

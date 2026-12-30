@@ -8,6 +8,8 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local TextService = game:GetService("TextService")
 
 local Bank = require(ServerScriptService.Common.Bank)
+local Ending = require(ServerScriptService.Common.Ending)
+local Perks = require(ServerScriptService.Common.Perks)
 local Blanks = require(ReplicatedStorage.Run.Blanks)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
@@ -152,6 +154,13 @@ local function wake(player: Player)
 	humanoid.BreakJointsOnDeath = false -- teammates may have to carry the body
 	humanoid.Died:Once(function()
 		down(player)
+		if downUntil[player] and ContractService.IsOpen() then -- the alarm clock and the wake-up call from the shop
+			local others = false -- with nobody left standing the contract is over at once, so the call would be wasted
+			for _, other in crew() do
+				others = others or (other ~= player and Body.root(other) ~= nil)
+			end
+			downUntil[player] = clock() + (if others and Perks.use(player, "WakeCall") then 4 else RunConfig.DownTime * (player:GetAttribute("PerkWake") or 1))
+		end
 	end)
 	ContractService.Prepare(player)
 	sit(player)
@@ -178,6 +187,7 @@ function RunDirector.Arrive(player: Player)
 		return
 	end
 	player:SetAttribute("Seat", mate.seat)
+	task.spawn(Perks.pack, player, current.id)
 	player.DevEnableMouseLock = false -- Shift is for sprinting
 	CapsuleService.SetName(mate.seat, player.DisplayName)
 	wake(player)
@@ -317,7 +327,8 @@ local function finish()
 	for id, entry in pay do
 		writes += 1
 		task.spawn(function()
-			local paid = pcall(Bank.pay, id, current.id, entry.total, entry.goods)
+			-- Statistics, pay and leaderboards, once per run. When this fails the lobby does it later.
+			local paid = pcall(Ending.settle, id, current.id, entry.total, entry.goods, Ending.summary(record, entry.total, entry.goods))
 			writes -= 1
 			if not paid then
 				local player = Players:GetPlayerByUserId(id)
@@ -675,6 +686,7 @@ function RunDirector.Start()
 	end, function()
 		return run
 	end, allowed)
+	Perks.start("Run")
 	StateService.Request.OnServerEvent:Connect(onRequest)
 	Players.PlayerAdded:Connect(RunDirector.Arrive)
 	Players.PlayerRemoving:Connect(function(player)

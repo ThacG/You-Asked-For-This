@@ -278,5 +278,143 @@
    "clean": 9.0
   },
   "before": []
+ },
+ "screen/Shop": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Shop_A.png",
+  "faults": [
+   "controller only checked in code, no real device"
+  ],
+  "shots": [
+   "assets/previews/Screen_Shop_Desktop.jpg",
+   "assets/previews/Screen_Shop_Phone.jpg"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 8.0,
+   "clean": 9.0
+  },
+  "before": [
+   8.8
+  ]
+ },
+ "screen/Passes": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Shop_A.png",
+  "faults": [
+   "every pass says SOON until Thac makes them, controller only checked in code"
+  ],
+  "shots": [
+   "assets/previews/Screen_Passes_Desktop.jpg",
+   "assets/previews/Screen_Passes_Phone.jpg"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 8.0,
+   "clean": 8.5
+  },
+  "before": [
+   8.7
+  ]
+ },
+ "screen/Boards": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Boards_B.png",
+  "faults": [
+   "a cut row under the list shows it scrolls, controller only checked in code"
+  ],
+  "shots": [
+   "assets/previews/Screen_Boards_Desktop.jpg",
+   "assets/previews/Screen_Boards_Phone.jpg"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 8.0,
+   "clean": 8.5
+  },
+  "before": [
+   8.7
+  ]
+ },
+ "screen/Settings": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Settings_A.png",
+  "faults": [
+   "monster hides half its eyes behind the board, controller only checked in code"
+  ],
+  "shots": [
+   "assets/previews/Screen_Settings_Desktop.jpg",
+   "assets/previews/Screen_Settings_Phone.jpg"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "match": 8.5,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 8.0,
+   "clean": 9.0
+  },
+  "before": [
+   8.7
+  ]
+ },
+ "screen/Invite": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Invite_B.png",
+  "faults": [
+   "touches the top edge on a flat window, controller only checked in code"
+  ],
+  "shots": [
+   "assets/previews/Screen_Invite_Desktop.jpg",
+   "assets/previews/Screen_Invite_Phone.jpg"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "match": 8.5,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 8.0,
+   "clean": 8.5
+  },
+  "before": [
+   8.6
+  ]
+ },
+ "screen/Party": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Party_C2_Avatars.png",
+  "faults": [
+   "tabs without the small line below the word, controller only checked in code"
+  ],
+  "shots": [
+   "assets/previews/Screen_Party_Desktop.jpg",
+   "assets/previews/Screen_Party_Phone.jpg"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "match": 8.5,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 8.0,
+   "clean": 8.5
+  },
+  "before": [
+   8.6
+  ]
  }
 }

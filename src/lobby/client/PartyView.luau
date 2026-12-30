@@ -23,7 +23,7 @@ local ACCESS = {
 }
 -- What the button beside a guest says, and whether it can be pressed.
 local STATES = {
-	Ask = { "INVITE", true, CUT.Leaf }, Open = { "THINKING", false }, Joined = { "ON THE WAY", false }, Declined = { "SAID NO", false }, Expired = { "ASK AGAIN", true, CUT.Sun }, Off = { "NO INVITES", false },
+	Ask = { "INVITE", true, CUT.Leaf }, Open = { "THINKING", false }, Joined = { "ON THE WAY", false }, Declined = { "SAID NO", false }, Expired = { "ASK AGAIN", true, CUT.Sun }, Gone = { "ASK AGAIN", true, CUT.Sun }, Off = { "NO INVITES", false },
 } :: { [string]: { any } }
 
 -- One place in the crew: a sticker of a person, a paper doll for a free seat, or the outline of a seat that is not needed.
@@ -168,7 +168,7 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 				end
 				row.frame.Position = UDim2.fromOffset(2, (order - 1) * 60)
 				local state = STATES[guest.state or "Ask"] or STATES.Ask
-				row.press.set(state[2], if guest.again and guest.again > 0 then `{state[1]} {guest.again}` else state[1], state[3])
+				row.press.set(state[2] and not (guest.again and guest.again > 0), if guest.again and guest.again > 0 then `{state[1]} {guest.again}` else state[1], state[3])
 			end
 			for id, row in rows do
 				if not here[id] then

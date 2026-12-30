@@ -14,6 +14,7 @@ local Fx = require(Client:WaitForChild("Fx"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 
 local CurseController = {}
 
@@ -129,7 +130,7 @@ looks.Abduct = {
 	land = function(one)
 		Sfx.at(one.to + Vector3.yAxis * 3, "SaucerBeam", 1, 150)
 		local beam = plain(Vector3.new(HOVER, one.radius * 1.9, one.radius * 1.9), MINT, Enum.PartType.Cylinder)
-		beam.CFrame, beam.Material, beam.Transparency = CFrame.new(one.to + Vector3.yAxis * HOVER / 2) * CFrame.Angles(0, 0, math.pi / 2), Enum.Material.Neon, if GuiService.ReducedMotionEnabled then 0.75 else 0.45
+		beam.CFrame, beam.Material, beam.Transparency = CFrame.new(one.to + Vector3.yAxis * HOVER / 2) * CFrame.Angles(0, 0, math.pi / 2), Enum.Material.Neon, if Ui.calm() then 0.75 else 0.45
 		TweenService:Create(beam, TweenInfo.new(0.7), { Transparency = 1, Size = Vector3.new(HOVER, 0.4, 0.4) }):Play()
 		Debris:AddItem(beam, 0.75)
 		burst(one.to, MINT, 10, one.radius * 0.8)
@@ -178,7 +179,7 @@ looks.Blaze = {
 		bed.Transparency = 1
 		bed.CFrame = CFrame.new(one.to + Vector3.yAxis * (if size then math.min(size.Y * 0.55, 5) + 1 else 1.2))
 		local wide = if size then math.max(size.X, size.Z) else one.radius * 2
-		Props.flames(bed, if size then math.clamp(size.Y * 0.9, 4.5, 8) else 3.4, math.clamp(wide * 0.55, 2.4, 7) * (if GuiService.ReducedMotionEnabled then 0.6 else 1))
+		Props.flames(bed, if size then math.clamp(size.Y * 0.9, 4.5, 8) else 3.4, math.clamp(wide * 0.55, 2.4, 7) * (if Ui.calm() then 0.6 else 1))
 		if size then
 			Props.lamp(bed, FIRE, 15, 0.5)
 			Sfx.at(one.to + Vector3.yAxis * 2, "FireLight", 0.8, 80, 0.95 + one.seed % 1 * 0.1)
@@ -212,7 +213,7 @@ looks.Ring = { -- a wave runs through the floor, and it is as high as it looks
 			local bump = high * (0.75 + 0.25 * math.sin(i * 2.7 + one.seed))
 			stone.Size = Vector3.new(far * math.pi * 2 / WAVES * 1.15 + 0.2, bump, 1.3)
 			stone.CFrame = CFrame.new(one.to) * CFrame.Angles(0, turn, 0) * CFrame.new(0, bump / 2 - 0.1, -far) * CFrame.Angles(-0.5, 0, math.sin(i * 5) * 0.1)
-			if i % 5 == math.floor(now * 30) % 5 and t < 0.9 and not GuiService.ReducedMotionEnabled then
+			if i % 5 == math.floor(now * 30) % 5 and t < 0.9 and not Ui.calm() then
 				Fx.Step(stone.Position, 0.3)
 			end
 		end

@@ -41,7 +41,7 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 	local pick: (string) -> ()
 
 	-- From the back to the front: monster and tabs, the board, the form, the clip and the pencil.
-	Kit.art(panel, "Listener", 566, 2, 150, 102)
+	Kit.art(panel, "Listener", 566, -12, 150, 102)
 	local list = {}
 	for _, section in Settings.Sections do
 		table.insert(list, { id = section, name = section:upper(), color = TABS[section] or CUT.Grey })

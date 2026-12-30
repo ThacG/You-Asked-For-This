@@ -18,6 +18,10 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local SceneryController = require(script.Parent:WaitForChild("SceneryController"))
 local State = require(Client:WaitForChild("State"))
 local Weather = require(Client:WaitForChild("Weather"))
+local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
+local Shop = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Shop"))
+local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 
 local MoodController = {}
 
@@ -229,7 +233,7 @@ local function hunters(): { Beast }
 end
 
 local function drawLamps(now: number, beasts: { Beast })
-	local calm = GuiService.ReducedMotionEnabled
+	local calm = Ui.calm()
 	for _, lamp in lamps do
 		local dead = lamp.state == "Dead" or (dark and lamp.state ~= "Exit") -- the way home keeps its light
 		local level = if dead or now > lamp.diesAt then 0 else 1
@@ -239,7 +243,7 @@ local function drawLamps(now: number, beasts: { Beast })
 				Fx.Lamp(lamp.part)
 			end
 		end
-		if level > 0 and not calm then
+		if level > 0 and not calm and not Settings.of(Players.LocalPlayer, "NoFlash") then
 			if lamp.state == "Flicker" and math.noise(now * 5, lamp.seed) > 0.12 then
 				level = 0.25
 			end
@@ -261,7 +265,7 @@ local function drawLamps(now: number, beasts: { Beast })
 		end
 	end
 	-- The red lamps smoulder all night. Once the power goes they are all there is.
-	local pulse = if not closedAt or now - closedAt < 3 then (if dark then 0.18 else 0.35) elseif calm then 0.8 else 0.65 + 0.35 * math.sin(now * 2.6)
+	local pulse = if not closedAt or now - closedAt < 3 then (if dark then 0.18 else 0.35) elseif calm or Settings.of(Players.LocalPlayer, "NoFlash") then 0.8 else 0.65 + 0.35 * math.sin(now * 2.6)
 	if math.abs(pulse - glowing) > 0.02 then
 		glowing = pulse
 		for _, alarm in alarms do
@@ -296,7 +300,7 @@ local function drawHeadlamps()
 		if head and not known then
 			local light = Instance.new("SpotLight")
 			light.Name, light.Face, light.Angle, light.Range, light.Color = "Headlamp", Enum.NormalId.Front, 62, 58, Color3.fromHex("FFF0D2")
-			light.Shadows = player == Players.LocalPlayer -- one shadow is enough, and it is the one you notice
+			light.Shadows = false
 			if player == Players.LocalPlayer then
 				local holder = mine or Instance.new("Part")
 				holder.Name, holder.Size, holder.Transparency, holder.Anchored = "MyHeadlamp", Vector3.new(0.2, 0.2, 0.2), 1, true
@@ -309,6 +313,9 @@ local function drawHeadlamps()
 			lights[player] = known
 		end
 		if known then
+			local torch = Shop.get(player:GetAttribute("EquipTorch"))
+			known.light.Range, known.light.Color = 58 * (player:GetAttribute("PerkTorch") or 1), Color3.fromHex(if torch and torch.color and torch.color ~= "Rainbow" then torch.color else "FFF0D2")
+			known.light.Shadows = player == Players.LocalPlayer and Obey.look().lamps ~= "None" -- one shadow is enough, and it is the one you notice
 			known.light.Enabled, known.light.Brightness = on and not player:GetAttribute("TorchOff") and not aboard(known.head.Position), if closedAt or dark then 2.6 else 1.9
 			if player == Players.LocalPlayer and mine then
 				local look = workspace.CurrentCamera.CFrame.LookVector
@@ -360,8 +367,8 @@ end
 
 -- A heavy step nearby. strength is 0 to 1.
 function MoodController.Thump(strength: number)
-	if not GuiService.ReducedMotionEnabled then
-		thump = math.max(thump, strength)
+	if not Ui.calm() then
+		thump = math.max(thump, strength * Settings.of(Players.LocalPlayer, "Shake") / 100)
 	end
 end
 

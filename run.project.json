@@ -48,6 +48,9 @@
           },
           "SettingsView": {
             "$path": "src/lobby/client/SettingsView.luau"
+          },
+          "Obey": {
+            "$path": "src/lobby/client/Obey.luau"
           }
         }
       }

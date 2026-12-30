@@ -2,7 +2,6 @@
 -- How the one thing that only this place does looks and sounds: the view from inside a locker, bells, gates that drop, paintings with
 -- red eyes, floors that turn violet and let go of you, special offers. PlaceService decides, the numbers are in Places.
 local CollectionService = game:GetService("CollectionService")
-local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -13,8 +12,10 @@ local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Furniture = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Furniture"))
+local Obey = require(Client:WaitForChild("Obey"))
 local Places = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Places"))
 local Sfx = require(Client:WaitForChild("Sfx"))
+local Ui = require(Client:WaitForChild("Ui"))
 
 local PlaceController = {}
 
@@ -159,7 +160,7 @@ function gadgets.Call(part)
 	end)
 	changed(part, "Ring", function() -- this is the bell they run to
 		Sfx.at(part.Position, "CallBell", 1, 190)
-		local flash = lamp(part, Color3.fromHex("FFB03A"), 34, 5)
+		local flash = lamp(part, Color3.fromHex("FFB03A"), 34, if Players.LocalPlayer:GetAttribute("SetNoFlash") == true then 1.2 else 5)
 		TweenService:Create(flash, TweenInfo.new(0.9, Enum.EasingStyle.Quad), { Brightness = 0 }):Play()
 		task.delay(1, flash.Destroy, flash)
 	end)
@@ -248,7 +249,7 @@ function gadgets.Fire(part)
 			return
 		end
 		turnNo += 1
-		local mine, calm = turnNo, GuiService.ReducedMotionEnabled
+		local mine, calm = turnNo, Ui.calm()
 		local home = Instance.new("Folder")
 		home.Name, home.Parent = "Flames", workspace
 		local ground = part.Position - Vector3.yAxis * part.Size.Y / 2
@@ -403,7 +404,7 @@ local function float(home: Instance, room: Room)
 	air.Name, air.Size, air.CFrame, air.Transparency = "Air", Vector3.new(floor.Size.X - 2, 0.2, floor.Size.Z - 2), floor.CFrame * CFrame.new(0, floor.Size.Y / 2 + 0.3, 0), 1
 	air.Anchored, air.CanCollide, air.CanTouch, air.CanQuery, air.CastShadow = true, false, false, false, false
 	local motes = Instance.new("ParticleEmitter")
-	motes.Texture, motes.Rate = Art.of("FxStar.png"), math.clamp(floor.Size.X * floor.Size.Z / 90, 8, 40) * (if GuiService.ReducedMotionEnabled then 0.4 else 1)
+	motes.Texture, motes.Rate = Art.of("FxStar.png"), math.clamp(floor.Size.X * floor.Size.Z / 90, 8, 40) * (if Ui.calm() then 0.4 else 1) * Obey.look().particles
 	motes.Size, motes.Lifetime, motes.Speed, motes.SpreadAngle = NumberSequence.new(0.35, 0.15), NumberRange.new(3, 5), NumberRange.new(1.5, 3.2), Vector2.new(12, 12)
 	motes.Color, motes.LightEmission, motes.LightInfluence, motes.EmissionDirection = ColorSequence.new(Color3.fromHex("C9B8FF")), 0.6, 0, Enum.NormalId.Top
 	motes.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, 0.3), NumberSequenceKeypoint.new(1, 1) })
@@ -476,7 +477,7 @@ local function drift(dt: number)
 	local t, floating = os.clock(), false
 	for home, room in rooms do
 		if room.state == "Warn" then
-			tint(room, if GuiService.ReducedMotionEnabled then 0.4 else 0.25 + 0.25 * math.sin(t * 7)) -- a slow blink
+			tint(room, if Ui.calm() then 0.4 else 0.25 + 0.25 * math.sin(t * 7)) -- a slow blink
 		elseif room.state == "Off" then
 			floating = floating or within(room)
 			room.high = math.min(1, room.high + dt / 2)

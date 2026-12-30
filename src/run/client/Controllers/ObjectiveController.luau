@@ -103,7 +103,7 @@ local function draw(dt: number)
 		return far(a) < far(b)
 	end)
 	local room = gui.AbsoluteSize
-	local beat = if GuiService.ReducedMotionEnabled then 0 else math.sin(os.clock() * 4) * 1.5
+	local beat = if Ui.calm() then 0 else math.sin(os.clock() * 4) * 1.5
 	for i, mark in marks do
 		local goal = list[i]
 		local gap = if goal then far(goal) else 0
@@ -143,7 +143,7 @@ end
 -- The flash of your own camera. Short, small and never white over the whole screen.
 local function snap()
 	Sfx.play(CLICK, 1, 1.6)
-	if GuiService.ReducedMotionEnabled then
+	if Ui.calm() then
 		return
 	end
 	flash.BackgroundTransparency = 0.65

@@ -39,7 +39,7 @@ local function orbs(now: number, dt: number)
 			trail.Color, trail.Parent = ColorSequence.new(Color3.fromHex("C9A8FF"), Color3.fromHex("7FE6FF")), ball
 			local new: Orb = { ball = ball, shell = shell, at = aim, hum = 0 }
 			wizards[model], one = new, new
-			Sfx.at(aim + Vector3.yAxis * 3, "WizardCast", 0.9, 120)
+			Sfx.at(aim + Vector3.yAxis * 3, "WizardCast", 0.9, 120, nil, "Creatures")
 		end
 		if type(one) == "table" then
 			if aim and model.Parent then
@@ -50,12 +50,12 @@ local function orbs(now: number, dt: number)
 				one.shell.CFrame = CFrame.new(at) * CFrame.Angles(now * 3, now * 4, 0)
 				if now > one.hum then
 					one.hum = now + 0.9
-					Sfx.at(at, "OrbHum", 0.55, 60, 1.05)
+					Sfx.at(at, "OrbHum", 0.55, 60, 1.05, "Creatures")
 				end
 			else
 				local at = one.ball.Position
 				Props.burst(at - Vector3.yAxis, MAGIC, 14, 4)
-				Sfx.at(at, "OrbPop", 0.9, 110)
+				Sfx.at(at, "OrbPop", 0.9, 110, nil, "Creatures")
 				one.ball:Destroy()
 				one.shell:Destroy()
 				wizards[model] = true
@@ -80,7 +80,7 @@ local function freeze(player: Player)
 			end
 			Props.lamp(mine[1], ICE, 12, 1)
 			iced[player] = mine
-			Sfx.at(root.Position, "IceFreeze", 1, 90)
+			Sfx.at(root.Position, "IceFreeze", 1, 90, nil, "Creatures")
 			Props.burst(root.Position - Vector3.yAxis * 2, ICE, 10, 3)
 		end
 		local left = (player:GetAttribute("Frozen") :: number) - workspace:GetServerTimeNow()
@@ -95,7 +95,7 @@ local function freeze(player: Player)
 		for _, part in mine do
 			part:Destroy()
 		end
-		Sfx.at(at, "IceBreak", 1, 90)
+		Sfx.at(at, "IceBreak", 1, 90, nil, "Creatures")
 		Props.burst(at - Vector3.yAxis * 1.5, ICE, 16, 5)
 	end
 end
@@ -142,7 +142,7 @@ local function swallow(player: Player)
 		end
 		local body = snake:FindFirstChild("Body") :: BasePart?
 		if body then
-			Sfx.at(body.Position, "SnakeGulp", 1, 110)
+			Sfx.at(body.Position, "SnakeGulp", 1, 110, nil, "Creatures")
 			if me then
 				follow(body)
 			end
@@ -174,7 +174,7 @@ local function swallow(player: Player)
 		local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 		if root then
 			Props.burst(root.Position - Vector3.yAxis * 2, Color3.fromHex("8BE07A"), 12, 4)
-			Sfx.at(root.Position, "SlimeSplat", 0.9, 100)
+			Sfx.at(root.Position, "SlimeSplat", 0.9, 100, nil, "Creatures")
 		end
 		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 		if me and humanoid then

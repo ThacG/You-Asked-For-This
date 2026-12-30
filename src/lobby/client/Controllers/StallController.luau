@@ -279,7 +279,7 @@ local function keeper()
 		if not head or not camera or (head.home.Position - camera.CFrame.Position).Magnitude > 150 then
 			return
 		end
-		local still = GuiService.ReducedMotionEnabled
+		local still = Ui.calm()
 		local now = os.clock()
 		local goalTurn, goalTilt = 0, 0
 		local body = root()

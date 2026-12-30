@@ -20,6 +20,17 @@ local Treasures = require(ReplicatedStorage.Run.Treasures)
 local DepthMap = require(script.Parent.Parent.DepthMap)
 local StorageService = {}
 local ledger: Ledger.Ledger = Ledger.new(RunConfig)
+-- Extra pockets from the shop, by user ID. The last answer is remembered for somebody who is just leaving.
+local seen: { [any]: number } = {}
+local hands: { [any]: number } = setmetatable({}, {
+	__index = function(_, id: any): number
+		local player = game:GetService("Players"):GetPlayerByUserId(id)
+		if player then
+			seen[id] = player:GetAttribute("PerkHands") or 0
+		end
+		return seen[id] or 0
+	end,
+}) :: any
 local World = require(script.Parent.DepthWorld)
 local context: any
 local beat: { [number]: number } = {}
@@ -238,7 +249,7 @@ function StorageService.Use(new: Ledger.Ledger)
 		body:Destroy()
 		bodies[id] = nil
 	end
-	ledger = new
+	ledger, new.hands = new, hands
 	table.clear(floor)
 	table.clear(dropped)
 	table.clear(born)
@@ -481,7 +492,7 @@ end
 
 -- The player uses another slot, or none with 0. Full arms cannot.
 function StorageService.Select(player: Player, slot: any)
-	if type(slot) == "number" and slot % 1 == 0 and slot >= 0 and slot <= RunConfig.HandSlots and not player:GetAttribute("Carrying") then
+	if type(slot) == "number" and slot % 1 == 0 and slot >= 0 and slot <= Ledger.hands(ledger, player.UserId) and not player:GetAttribute("Carrying") then
 		player:SetAttribute("Slot", slot)
 		hold(player)
 	end
@@ -529,7 +540,7 @@ end
 -- Knocks things loose, wherever their owner is or was: one slot, or everything.
 function StorageService.Lose(userId: number, at: CFrame, slot: number?): boolean
 	local any = false
-	for number = slot or 1, slot or RunConfig.HandSlots do
+	for number = slot or 1, slot or Ledger.hands(ledger, userId) do
 		local item = Ledger.drop(ledger, userId, number)
 		if item then
 			any = true

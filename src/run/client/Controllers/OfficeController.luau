@@ -1,0 +1,82 @@
+--!strict
+-- What a run takes from the lobby's office: the settings with their gear button, key P and D-pad right, everything that obeys them,
+-- and the colour of the cabin lamps bought in the shop.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+
+local Client = script.Parent.Parent
+local Icons = require(Client:WaitForChild("Icons"))
+local Kit = require(Client:WaitForChild("Kit"))
+local Obey = require(Client:WaitForChild("Obey"))
+local SettingsView = require(Client:WaitForChild("SettingsView"))
+local Ui = require(Client:WaitForChild("Ui"))
+local Shop = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Shop"))
+
+local OfficeController = {}
+
+-- The lamps in the capsule wear the colour somebody of the crew bought.
+local function glow()
+	local office = ReplicatedStorage:FindFirstChild("Office")
+	local item = office and Shop.get(office:GetAttribute("CabinGlow"))
+	local room = workspace:FindFirstChild("Capsule") and (workspace :: any).Capsule:FindFirstChild("Room")
+	if not item or not item.color or not room then
+		return
+	end
+	local color = if item.color == "Rainbow" then Color3.fromHSV(os.clock() / 12 % 1, 0.45, 1) else Color3.fromHex(item.color)
+	for _, lamp in room:GetChildren() do
+		local light = lamp.Name == "Lamp" and lamp:FindFirstChildOfClass("SurfaceLight")
+		if light then
+			light.Color, (lamp :: BasePart).Color = color, color
+		end
+	end
+end
+
+function OfficeController.Start()
+	local me = Players.LocalPlayer
+	Obey.start("Run")
+	local handle = SettingsView.attach("Run", function(on)
+		me:SetAttribute("SettingsOpen", on or nil) -- the camera leaves the mouse alone meanwhile
+	end)
+
+	local gui = Kit.gui("RunOffice", 6)
+	local holder = Ui.make("Frame", { Name = "Gear", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 10), Size = UDim2.fromOffset(44, 44), BackgroundTransparency = 1 }, gui)
+	Ui.fit(gui, holder, 830, 345, 0, 0)
+	local press = Kit.press(holder, "", 0, 0, 44, 44, Kit.CUT.Lilac, Kit.CUT.Ink, 15, handle.toggle)
+	press.key.Name = "Settings"
+	press.key.Selectable = false
+	Icons.sign(press.face, "Gear", UDim2.fromScale(0.5, 0.5), 25, Kit.CUT.Ink)
+
+	-- The mouse belongs to the eyes in here, so the button says which key opens it. O would zoom Roblox's own camera.
+	local tag = Ui.make("TextLabel", { Name = "Key", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1, 3), Size = UDim2.fromOffset(22, 18), BackgroundColor3 = Kit.CUT.Ink, TextColor3 = Kit.CUT.White, Text = "P", TextSize = 13, FontFace = Kit.PLAIN }, holder)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0, 5) }, tag)
+	local function input()
+		local kind = UserInputService.PreferredInput
+		tag.Visible, tag.Text = kind ~= Enum.PreferredInput.Touch, if kind == Enum.PreferredInput.Gamepad then ">" else "P"
+	end
+	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(input)
+	input()
+
+	local context = Instance.new("InputContext")
+	context.Name = "RunOffice"
+	for key, act in {
+		[Enum.KeyCode.P] = handle.toggle,
+		[Enum.KeyCode.DPadRight] = function() -- only opens: inside, the same button pushes a slider. B closes.
+			handle.set(true)
+		end,
+	} do
+		local action, binding = Instance.new("InputAction"), Instance.new("InputBinding")
+		action.Name, action.Type = "Settings" .. key.Name, Enum.InputActionType.Bool
+		binding.KeyCode, binding.Parent = key, action
+		action.Pressed:Connect(act)
+		action.Parent = context
+	end
+	context.Parent = gui
+
+	while true do
+		glow()
+		task.wait(0.2)
+	end
+end
+
+return OfficeController

@@ -19,12 +19,15 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local SightsController = {}
 
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
+local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
+local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local RED, MINT, AMBER, SEA = Color3.fromHex("FF3B2E"), Color3.fromHex("4FD6A0"), Color3.fromHex("FFC24A"), Color3.fromHex("1FA0AE")
 local player = Players.LocalPlayer
 local map: Instance?
 
 local function calm(): boolean
-	return GuiService.ReducedMotionEnabled
+	return Ui.calm()
 end
 
 local function rootOf(who: Player): BasePart?
@@ -271,7 +274,7 @@ local function surf(t: number, dt: number)
 		mine.spray.CFrame = at * CFrame.new(0, 0.2, 3.6)
 		local drops = mine.spray:FindFirstChildOfClass("ParticleEmitter")
 		if drops then
-			drops.Rate = if pace > 5 then pace * (if calm() then 1 else 2.6) else 0
+			drops.Rate = if pace > 5 then pace * (if calm() then 1 else 2.6) * Obey.look().particles else 0
 		end
 	end
 end
@@ -309,7 +312,7 @@ local function stretch(mark: Instance)
 		local flash = Props.plain(Vector3.one, RED)
 		flash.Transparency, flash.CFrame = 1, at * CFrame.new(0, 7, 0)
 		local light = Props.lamp(flash, RED, 46, 5)
-		TweenService:Create(light, TweenInfo.new(0.35, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, if calm() then 0 else 4, true), { Brightness = 0.4 }):Play()
+		TweenService:Create(light, TweenInfo.new(0.35, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, if calm() or Settings.of(Players.LocalPlayer, "NoFlash") then 0 else 4, true), { Brightness = 0.4 }):Play()
 		Debris:AddItem(flash, 3.4)
 	end)
 end

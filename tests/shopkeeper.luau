@@ -617,7 +617,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 		here.run(2)
 		eq(here.shop(ann, "Pass", "CrewCoffee").reason, "Soon"); eq(here.prompted, nil); eq(ann:GetAttribute("PassCrewCoffee"), nil)
 	end)
-	test("a pass counts at once, stays through an outage and ends with a refund", function()
+	test("a pass counts when Roblox confirms it, stays through an outage and ends with a refund", function()
 		local here = lobby()
 		local coffee = here.load("src/common/shared/Passes.luau").get("CrewCoffee")
 		coffee.number = 77
@@ -628,11 +628,15 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 		eq(ann:GetAttribute("PassCrewCoffee"), nil)
 		here.market.PromptGamePassPurchaseFinished:Fire(ann, 78, true)
 		eq(ann:GetAttribute("PassCrewCoffee"), nil)
-		here.market.PromptGamePassPurchaseFinished:Fire(ann, 77, true)
-		eq(ann:GetAttribute("PassCrewCoffee"), true); eq(here.shop(ann, "Pass", "CrewCoffee").reason, "Has")
-		here.run(100) -- Roblox still answers no for a while
-		eq(ann:GetAttribute("PassCrewCoffee"), true)
+		here.market.PromptGamePassPurchaseFinished:Fire(ann, 77, true) -- a made-up signal: Roblox knows of no purchase
+		here.run(60)
+		eq(ann:GetAttribute("PassCrewCoffee"), nil)
+		here.market.PromptGamePassPurchaseFinished:Fire(ann, 77, true) -- a real one, and Roblox is a little late with its yes
+		here.run(3)
+		eq(ann:GetAttribute("PassCrewCoffee"), nil)
 		here.passes["1/77"] = true
+		here.run(5)
+		eq(ann:GetAttribute("PassCrewCoffee"), true); eq(here.shop(ann, "Pass", "CrewCoffee").reason, "Has")
 		here.run(200)
 		here.down.Passes = true
 		here.run(600)

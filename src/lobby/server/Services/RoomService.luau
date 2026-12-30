@@ -183,7 +183,7 @@ local function close(invite: Invites.Invite, now: number, how: string)
 	if invite.guest.Parent then
 		cards:FireClient(invite.guest, "Close", invite.id, how)
 	end
-	say(invite.host, invite.guest, if how == "Full" or how == "Aboard" then "Gone" else how, if how == "Declined" then now + book.rules.Rest else nil)
+	say(invite.host, invite.guest, if how == "Full" or how == "Aboard" then "Gone" else how, if how == "Declined" or how == "Expired" or how == "Gone" then now + book.rules.Rest else nil)
 end
 
 local function lookAtInvites(now: number)

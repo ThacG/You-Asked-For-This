@@ -258,12 +258,16 @@ function Kit.tabs(parent: Instance, x: number, y: number, list: { { id: string, 
 	local keys: { [string]: TextButton }, pieces: { [string]: Piece } = {}, {}
 	local chosen = ""
 	local at = y
+	local function fit(word: string, room: number, most: number): number -- one line, however long the word is. Counted here, since a limit on scaled text would not grow with the screen
+		return math.min(most, room / (#word * 0.7))
+	end
 	for _, tab in list do
 		at += tab.gap or 0
 		local key = make("TextButton", { Name = tab.id, Position = UDim2.fromOffset(x, at), Size = UDim2.fromOffset(142, 58), BackgroundTransparency = 1, AutoButtonColor = false, Text = "", SelectionImageObject = Kit.halo() }, parent)
 		local piece = Kit.piece(key, "Tab", 0, 3, 122, 50, tab.color, 0, 3, 4)
 		local label = Kit.text(piece.face, tab.name, 0, 0, 0, 0, 19, CUT.Ink, Enum.TextXAlignment.Center, Kit.COMIC)
-		label.Position, label.Size, label.TextWrapped, label.TextTruncate = UDim2.fromOffset(20, 1), UDim2.new(1, -28, 1, 0), true, Enum.TextTruncate.None
+		label.Position, label.Size, label.TextWrapped, label.TextTruncate = UDim2.fromOffset(18, 1), UDim2.new(1, -22, 1, 0), false, Enum.TextTruncate.None
+		label.Name, label.TextSize = "Word", fit(tab.name, 100, 19)
 		key.Activated:Connect(function()
 			pick(tab.id)
 		end)
@@ -275,8 +279,9 @@ function Kit.tabs(parent: Instance, x: number, y: number, list: { { id: string, 
 		for name, piece in pieces do
 			local on = name == id
 			piece.base.Size = UDim2.fromOffset(if on then 142 else 122, 50)
-			piece.base.Rotation = if on then -2 else 0;
-			(piece.face:FindFirstChildOfClass("TextLabel") :: TextLabel).TextSize = if on then 22 else 19
+			piece.base.Rotation = if on then -2 else 0
+			local label = piece.face:FindFirstChild("Word") :: TextLabel
+			label.TextSize = if on then fit(label.Text, 120, 22) else fit(label.Text, 100, 19)
 		end
 	end
 	return {
@@ -335,9 +340,10 @@ function Kit.close(parent: Instance, x: number, y: number, act: () -> ()): TextB
 end
 
 -- Keys that only work while a panel is up. They swallow the press, so nothing else happens with it.
-function Kit.keys(gui: ScreenGui, panel: GuiObject, list: { [Enum.KeyCode]: () -> () })
+-- priority: give a higher one to what has to win while it is open.
+function Kit.keys(gui: ScreenGui, panel: GuiObject, list: { [Enum.KeyCode]: () -> () }, priority: number?)
 	local context = Instance.new("InputContext")
-	context.Name, context.Priority, context.Sink, context.Enabled = panel.Name .. "Keys", 2100, true, panel.Visible
+	context.Name, context.Priority, context.Sink, context.Enabled = panel.Name .. "Keys", priority or 2100, true, panel.Visible
 	for code, act in list do
 		local action, binding = Instance.new("InputAction"), Instance.new("InputBinding")
 		action.Name, action.Type, binding.KeyCode = code.Name, Enum.InputActionType.Bool, code

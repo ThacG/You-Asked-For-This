@@ -18,12 +18,19 @@ local me = Players.LocalPlayer
 local REACH = 45 -- how far away a title can be read, in studs
 
 -- What the graphics level switches on this device, and its name. See Settings.Graphics.
+local looked: { any } = { -math.huge } -- asked for often, so the answer is kept for a second
 function Obey.look(): (Settings.Look, string)
+	local chosen = if me then Settings.of(me, "Graphics") else "Auto"
+	if os.clock() - looked[1] < 1 and looked[2] == chosen then
+		return looked[3], looked[4]
+	end
 	local saved = 0
 	pcall(function()
 		saved = (UserSettings() :: any):GetService("UserGameSettings").SavedQualityLevel.Value
 	end)
-	return Settings.look(if me then Settings.of(me, "Graphics") else "Auto", UserInputService.TouchEnabled, saved)
+	local look, name = Settings.look(chosen, UserInputService.TouchEnabled, saved)
+	looked = { os.clock(), chosen, look, name }
+	return look, name
 end
 
 -- Runs update now and whenever one of these settings changes.

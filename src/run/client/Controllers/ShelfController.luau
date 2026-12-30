@@ -38,6 +38,20 @@ local function root(): BasePart?
 	return if character then character:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
 end
 
+-- Four pockets in a square, or five smaller ones when the extra pocket was bought.
+local function pockets()
+	local extra = (Players.LocalPlayer:GetAttribute("PerkHands") or 0) > 0
+	for _, cell in cells do
+		if cell.place == "Hand" then
+			local i, base = cell.slot - 1, cell.bay.base
+			local scale = base:FindFirstChildOfClass("UIScale") or Ui.make("UIScale", {}, base)
+			scale.Scale = if extra then 0.69 else 1
+			base.Position = if extra then UDim2.fromOffset(12 + i % 3 * 78, 27 + i // 3 * 66) else UDim2.fromOffset(17 + i % 2 * 112, 27 + i // 2 * 92)
+			base.Visible = extra or cell.slot <= RunConfig.HandSlots
+		end
+	end
+end
+
 local function draw()
 	panel.Visible = open ~= nil
 	if not open then
@@ -64,7 +78,8 @@ local function draw()
 		crate.all.Visible = place == "Hand" or place == open
 	end
 	local shelf, count, carried = SHELVES[open], #State.items(open), #State.items("Hand")
-	crates.Hand.title.Text = `POCKETS  {carried}/{RunConfig.HandSlots}`
+	crates.Hand.title.Text = `POCKETS  {carried}/{RunConfig.HandSlots + (Players.LocalPlayer:GetAttribute("PerkHands") or 0)}`
+	pockets()
 	crates[open].title.Text = `{shelf.title}  {count}/{shelf.size}`
 	local over = pointed and held[pointed]
 	hint.Text = if over then Hardware.about(over.kind, over.m) elseif carried + count == 0 then "Nothing to put away yet. Bring something back!" elseif open == "Cargo" then "The crew shares what the cargo is worth." else "Tap to move. Drag to choose a slot."
@@ -125,7 +140,7 @@ function ShelfController.Start()
 	panel = Ui.make("Frame", { Name = "Shelf", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(WIDE, HIGH), BackgroundTransparency = 1, Visible = false }, gui)
 	Kit.fit(gui, panel)
 	Hardware.steel(panel, 3, 8, WIDE - 6, HIGH - 20, 14)
-	crate("Hand", "Pockets", 22, 250, Kit.IVORY, 2, 2, RunConfig.HandSlots, 104, 84, 112, 92)
+	crate("Hand", "Pockets", 22, 250, Kit.IVORY, 2, 2, RunConfig.HandSlots + 1, 104, 84, 112, 92)
 	crate("Locker", "Locker", 344, 434, SHELVES.Locker.color, 4, 4, SHELVES.Locker.size, 94, 57, 101, 61.5)
 	crate("Cargo", "Cargo", 344, 434, SHELVES.Cargo.color, 4, 3, SHELVES.Cargo.size, 94, 76, 101, 82)
 	storeAll = Kit.button(crates.Hand.all, "STORE ALL", 20, 214, 210, 52, Kit.YELLOW, Hardware.INK, 24, function()
