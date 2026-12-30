@@ -11,7 +11,7 @@ models, tex, out, sp, turn, *names = sys.argv[sys.argv.index("--") + 1:]
 sp, turn = float(sp), float(turn)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-GLOW = {"state": (.15, 1, .6), "warm": (1, .62, .22), "cyan": (.2, .75, 1), "red": (1, .12, .1), "pink": (1, .25, .6), "violet": (.45, .25, 1), "yellow": (1, .7, .1), "mint": (.15, 1, .6), "torch": (1, .9, .6), "iceA": (.6, .9, 1), "iceB": (.2, .58, 1), "iceC": (.06, .26, .8), "core": (.12, .5, 1)}
+GLOW = {"state": (.15, 1, .6), "warm": (1, .62, .22), "cyan": (.2, .75, 1), "red": (1, .12, .1), "pink": (1, .25, .6), "violet": (.45, .25, 1), "yellow": (1, .7, .1), "mint": (.15, 1, .6), "torch": (1, .9, .6), "fire": (1, .3, .04), "iceA": (.6, .9, 1), "iceB": (.2, .58, 1), "iceC": (.06, .26, .8), "core": (.12, .5, 1)}
 
 
 def mat(slot):

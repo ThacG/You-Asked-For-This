@@ -1,0 +1,893 @@
+{
+ "models": {
+  "Lighthouse": {
+   "class": "hero",
+   "picture": "Concept_Beach_Models1.png",
+   "box": [
+    0.0052,
+    0.0276,
+    0.2214,
+    0.4779
+   ],
+   "turn": -20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "fewer plants around the cottage than in the picture"
+     ],
+     "stamp": "0b936c7d97a7"
+    }
+   ]
+  },
+  "ShipWreck": {
+   "class": "hero",
+   "picture": "Concept_Beach_Models1.png",
+   "box": [
+    0.224,
+    0.0827,
+    0.5182,
+    0.4596
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the net is coarser than in the picture"
+     ],
+     "stamp": "1d6b7affdd81"
+    }
+   ]
+  },
+  "TikiBar": {
+   "class": "hero",
+   "picture": "Concept_Beach_Models1.png",
+   "box": [
+    0.5234,
+    0.0919,
+    0.7578,
+    0.455
+   ],
+   "turn": -15,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the bottles stay darker than in the picture until the lamps shine in the game"
+     ],
+     "stamp": "9f0176cbc4a4"
+    },
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the bottles stay darker than in the picture until the lamps shine in the game"
+     ],
+     "stamp": "cd1e87eae489"
+    }
+   ]
+  },
+  "GiantSandcastle": {
+   "class": "hero",
+   "picture": "Concept_Beach_Models1.png",
+   "box": [
+    0.7578,
+    0.0827,
+    0.9974,
+    0.4596
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the towers stand closer to each other than in the picture"
+     ],
+     "stamp": "a691ef1dc9e2"
+    }
+   ]
+  },
+  "SurfShack": {
+   "class": "hero",
+   "picture": "Concept_Beach_Models1.png",
+   "box": [
+    0.0078,
+    0.5469,
+    0.2604,
+    0.9191
+   ],
+   "turn": 28,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the painted roof is a little too clean"
+     ],
+     "stamp": "53eea4bfc0fd"
+    }
+   ]
+  },
+  "LifeguardStation": {
+   "class": "hero",
+   "picture": "Concept_Beach_Models1.png",
+   "box": [
+    0.2812,
+    0.5331,
+    0.4844,
+    0.9329
+   ],
+   "turn": 25,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "stands on a whole house, because players have to go inside"
+     ],
+     "stamp": "48f297359837"
+    }
+   ]
+  },
+  "StiltHut": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models1.png",
+   "box": [
+    0.5182,
+    0.5882,
+    0.6823,
+    0.9283
+   ],
+   "turn": 22,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "only light wear on the paint"
+     ],
+     "stamp": "17468e35b631"
+    }
+   ]
+  },
+  "PierWheel": {
+   "class": "hero",
+   "picture": "Concept_Beach_Models1.png",
+   "box": [
+    0.7031,
+    0.5377,
+    0.9896,
+    0.9283
+   ],
+   "turn": 15,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the stall is smaller than in the picture"
+     ],
+     "stamp": "ba4164bd073e"
+    }
+   ]
+  },
+  "BeachOffice": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.0052,
+    0.046,
+    0.1979,
+    0.3585
+   ],
+   "turn": -20,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the parasol hides half of the desk from above"
+     ],
+     "stamp": "8ddab1ab56b8"
+    }
+   ]
+  },
+  "PalmTall": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.2057,
+    0.0184,
+    0.3281,
+    0.3539
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the coconuts are hidden by the leaves"
+     ],
+     "stamp": "376721de6321"
+    }
+   ]
+  },
+  "PalmTwin": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.3333,
+    0.0551,
+    0.5026,
+    0.3493
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the coconuts are hidden by the leaves"
+     ],
+     "stamp": "cb24367b4787"
+    }
+   ]
+  },
+  "LoungeSet": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.5104,
+    0.0781,
+    0.6641,
+    0.3493
+   ],
+   "turn": 0,
+   "height": 15,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "no drink on the table"
+     ],
+     "stamp": "f832b85fc8bd"
+    }
+   ]
+  },
+  "VolleyballNet": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.6771,
+    0.1425,
+    0.8307,
+    0.3355
+   ],
+   "turn": 10,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "lower than in the picture"
+     ],
+     "stamp": "571cd169955f"
+    }
+   ]
+  },
+  "BoardStand": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.8438,
+    0.0689,
+    0.9922,
+    0.3539
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the pictures on the boards are simpler"
+     ],
+     "stamp": "4446dc400eff"
+    }
+   ]
+  },
+  "SeaweedRock": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.0052,
+    0.4412,
+    0.1719,
+    0.6158
+   ],
+   "turn": 15,
+   "height": 22,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the seaweed has flat leaves instead of round drops"
+     ],
+     "stamp": "be6b15157702"
+    }
+   ]
+  },
+  "TidePool": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.1771,
+    0.4458,
+    0.349,
+    0.6158
+   ],
+   "turn": 0,
+   "height": 28,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "less water to see than in the picture"
+     ],
+     "stamp": "de8ee910f0e4"
+    }
+   ]
+  },
+  "Driftwood": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.3464,
+    0.4366,
+    0.5104,
+    0.6158
+   ],
+   "turn": 15,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "smoother than in the picture"
+     ],
+     "stamp": "1feac7145509"
+    }
+   ]
+  },
+  "OldRowboat": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.513,
+    0.4274,
+    0.6823,
+    0.625
+   ],
+   "turn": 35,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "red rim instead of bare wood"
+     ],
+     "stamp": "4ca04509f585"
+    }
+   ]
+  },
+  "FishingGear": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.6927,
+    0.4182,
+    0.8438,
+    0.6158
+   ],
+   "turn": 15,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the lobster pot has less rope"
+     ],
+     "stamp": "7974f9928515"
+    }
+   ]
+  },
+  "SandBucket": {
+   "class": "small",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.8542,
+    0.409,
+    0.9896,
+    0.6204
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "clean plastic without scratches"
+     ],
+     "stamp": "35dbdc8fe8c3"
+    }
+   ]
+  },
+  "TikiFlame": {
+   "class": "small",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.0365,
+    0.648,
+    0.0833,
+    0.9559
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the flame is one simple shape, the effect goes over it"
+     ],
+     "stamp": "0542827c0380"
+    }
+   ]
+  },
+  "CoolBox": {
+   "class": "small",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.112,
+    0.7353,
+    0.2682,
+    0.9421
+   ],
+   "turn": 25,
+   "height": 24,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the towel is folded flat instead of rolled"
+     ],
+     "stamp": "afb7f690706c"
+    }
+   ]
+  },
+  "DuneGrass": {
+   "class": "small",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.2969,
+    0.7031,
+    0.4505,
+    0.9421
+   ],
+   "turn": 0,
+   "height": 15,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "stiffer blades"
+     ],
+     "stamp": "f004f7853059"
+    }
+   ]
+  },
+  "LifeRing": {
+   "class": "small",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.474,
+    0.6847,
+    0.5807,
+    0.9513
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "no scratches"
+     ],
+     "stamp": "10fe4eabbcb5"
+    }
+   ]
+  },
+  "ShellHeap": {
+   "class": "small",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.6016,
+    0.7721,
+    0.7266,
+    0.9191
+   ],
+   "turn": 0,
+   "height": 30,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "smooth fan"
+     ],
+     "stamp": "966bcc9fa4c5"
+    }
+   ]
+  },
+  "SeaCliffA": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.7344,
+    0.7123,
+    0.9948,
+    0.9375
+   ],
+   "turn": 20,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the lawn ends in a clean rim"
+     ],
+     "stamp": "22e57a7eeb67"
+    }
+   ]
+  },
+  "SeaCliffB": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models2.png",
+   "box": [
+    0.7344,
+    0.7123,
+    0.9948,
+    0.9375
+   ],
+   "turn": -15,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the lawn ends in a clean rim"
+     ],
+     "stamp": "57e228761c82"
+    }
+   ]
+  },
+  "StiltHutB": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models1.png",
+   "box": [
+    0.5182,
+    0.5882,
+    0.6823,
+    0.9283
+   ],
+   "turn": -25,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "only light wear on the paint"
+     ],
+     "stamp": "eb6fe195a269"
+    }
+   ]
+  },
+  "StiltHutC": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models1.png",
+   "box": [
+    0.5182,
+    0.5882,
+    0.6823,
+    0.9283
+   ],
+   "turn": -25,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "only light wear on the paint"
+     ],
+     "stamp": "5dd8e6098664"
+    }
+   ]
+  },
+  "StiltHutD": {
+   "class": "normal",
+   "picture": "Concept_Beach_Models1.png",
+   "box": [
+    0.5182,
+    0.5882,
+    0.6823,
+    0.9283
+   ],
+   "turn": -25,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "only light wear on the paint"
+     ],
+     "stamp": "95f35bd1105f"
+    }
+   ]
+  }
+ },
+ "map": {
+  "picture": "Concept_Beach_A.png",
+  "rounds": []
+ }
+}

@@ -45,6 +45,7 @@ FINISH = {
     "hay": Finish("thatch_roof_angled", 4, .95, (.6,.92), 0, 0, "", .5, True),
     "adobe": Finish("sandstone_cracks", 9, .94, (.7,.95), 0, .7, "F6D7AC", .42),
     "blocks": Finish("large_sandstone_blocks", 9, .64, (.62,.91), 0, .18, "BCB8AB", .75),
+    "sandblocks": Finish("large_sandstone_blocks", 8, .93, (.7,.95), 0, .55, "FFE9C4", .7),
     "brick": Finish("red_brick", 6, .53, (.64,.94), 0, .19, "C7997E", .78),
     "plaster": Finish("white_plaster_02", 5, .90, (.69,.93), 0, 0, "", .44),
     "concrete": Finish("concrete_floor_worn_001", 5, .74, (.59,.89), 0, .29, "B9B7B1", .56),
@@ -64,7 +65,7 @@ FINISH = {
 }
 # Stone somebody painted by hand: how dark the pits and cracks are, how many cells have a pit, studs between cracks, how many stay, and stains.
 WEAR = {"carved": (.42, .12, 3.4, .36, None), "cliff": (.45, .08, 4.2, .4, None), "bone": (.42, .06, 3, .3, "DDB888"),
-        "oldhull": (.45, .3, 5, -1, "8C5A3A"), "rustpaint": (.4, .4, 5, -1, "9C7455"), "adobe": (.3, .04, 6, .3, None), "leather": (.4, .2, 5, .1, "6A4426")}
+        "oldhull": (.45, .3, 5, -1, "8C5A3A"), "rustpaint": (.4, .4, 5, -1, "9C7455"), "adobe": (.3, .04, 6, .3, None), "sandblocks": (.25, .05, 7, -1, None), "leather": (.4, .2, 5, .1, "6A4426")}
 DEFAULT = {key: family for family, keys in {
     "paint": "charcoal white red darkred blue navy teal green darkgreen yellow orange pink violet lilac mint snow",
     "plastic": "ink", "metal": "gunmetal steel", "alloy": "chrome brass gold copper",

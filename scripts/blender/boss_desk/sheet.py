@@ -15,7 +15,7 @@ base, out, cols, *names = sys.argv[sys.argv.index("--")+1:]
 cols, W, H = int(cols), 7.2, 5.6
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-GLOW = {"warm": (1, .62, .22), "red": (1, .12, .1), "yellow": (1, .7, .1), "mint": (.15, 1, .6), "state": (.15, 1, .6), "torch": (1, .9, .6), "cyan": (.2, .75, 1)}
+GLOW = {"warm": (1, .62, .22), "red": (1, .12, .1), "yellow": (1, .7, .1), "mint": (.15, 1, .6), "state": (.15, 1, .6), "torch": (1, .9, .6), "fire": (1, .3, .04), "cyan": (.2, .75, 1)}
 
 
 def mat(slot, sheet):

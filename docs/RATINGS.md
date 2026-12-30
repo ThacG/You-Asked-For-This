@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 15 | 6.4 | 2 | 3 | 0 |
 | [Characters](#characters) | 52 | 6.8 | 12 | 9 | 0 |
-| [Models](#models) | 623 | 6.8 | 89 | 99 | 39 |
+| [Models](#models) | 653 | 6.8 | 119 | 99 | 39 |
 | [Screens](#screens) | 11 | 8.7 | 10 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -339,6 +339,23 @@ Average 8.5
 | **9** | Sand Office, Desert Well, Desert Sign, Luggage Pile, Rock Arch, Plane Front, Plane Wing, Dino Skull, Giant Ribs, Stone Head, Trading Post, Wind Pump |
 | **9.1** | Desert Temple |
 | **9.2** | Plane Tail |
+
+### Beach
+
+Average 8.7 · [picture](../assets/previews/sheets/Beach.jpg)
+
+| Mark | Models |
+| ---: | --- |
+| **8.2** | Driftwood, Dune Grass |
+| **8.3** | Seaweed Rock, Cool Box, Shell Heap, Sea Cliff A, Sea Cliff B |
+| **8.4** | Palm Tall, Tide Pool, Fishing Gear, Tiki Flame |
+| **8.5** | Palm Twin, Sand Bucket, Life Ring |
+| **8.6** | Beach Office, Board Stand |
+| **8.7** | Volleyball Net, Old Rowboat |
+| **8.9** | Stilt Hut, Lounge Set, Stilt Hut B, Stilt Hut C, Stilt Hut D |
+| **9** | Surf Shack, Lifeguard Station |
+| **9.1** | Lighthouse, Tiki Bar, Giant Sandcastle, Pier Wheel |
+| **9.2** | Ship Wreck |
 
 ## Screens
 

@@ -25,7 +25,7 @@ from studio_folder import textures
 
 import numpy as np
 
-BUILD = """local GLOW = { warm = "FFD79A", mint = "3A8C6E", cyan = "2F7FB0", red = "B8281E", state = "B8281E", violet = "6A4FD0", pink = "D0508A", yellow = "E0A030" }
+BUILD = """local GLOW = { warm = "FFD79A", mint = "3A8C6E", cyan = "2F7FB0", red = "B8281E", state = "B8281E", violet = "6A4FD0", pink = "D0508A", yellow = "E0A030", fire = "F0701C" }
 -- Neon burns brighter than its colour, so these are darker than they look.
 return function()
 	local AssetService, Http = game:GetService("AssetService"), game:GetService("HttpService")

@@ -30,7 +30,11 @@ MARGIN = .08
 MORE = {"cactus": ("587334", "moss"), "berry": ("BF2A66", "pink"), "redrock": ("BF4B26", "brick"), "sandstone": ("DB9C61", "tan"), "bone": ("E9C09A", "cream"),
         "hull": ("D2C0AB", "cream"), "hullD": ("B3A08C", "tan"), "hullred": ("BE3224", "red"), "adobe": ("DB9A5C", "tan"), "royal": ("2A56C8", "blue"),
         "water": ("86B8EA", "glazeL"), "waterD": ("5C93D4", "glazeL"), "felt": ("8E8C92", "stone"),
-        "trunk": ("8A5531", "woodM"), "trunkD": ("4E3322", "woodD"), "army": ("56632F", "moss"), "dune": ("DE9450", "crust"), "sandstoneD": ("B27745", "tan"), "straw": ("EDB05C", "crust")}
+        "trunk": ("8A5531", "woodM"), "trunkD": ("4E3322", "woodD"), "army": ("56632F", "moss"), "dune": ("DE9450", "crust"), "sandstoneD": ("B27745", "tan"), "straw": ("EDB05C", "crust"),
+        "greyrock": ("978A80", "stone"), "greyrockD": ("6B6058", "stoneD"), "searock": ("C09A82", "tan"), "castle": ("E8BC7C", "crust"), "beach": ("EBC58C", "tan"), "frond": ("7BA32C", "moss"), "frondD": ("47782A", "leafC"),
+        "kelp": ("8E8C24", "moss"), "kelpL": ("ADA935", "moss"), "driftw": ("C4AA8E", "tan"), "thatch": ("D9A45C", "crust"), "meadow": ("9BA13A", "moss"), "sedge": ("C9B347", "moss"), "coral": ("EE6A2E", "orange"), "coral2": ("E3A48C", "tan"), "marine": ("2E6FD0", "blue"),
+        "lagoon": ("3E9C96", "teal"), "shell": ("F1D9C4", "cream"), "pine": ("3F6B3A", "leafC"), "pineL": ("6A9440", "moss"), "mossy": ("7F9A32", "moss"), "autumn": ("C07A2E", "crust"), "mossrock": ("85867C", "stone"),
+        "mossrockD": ("5E615A", "stoneD"), "oldwood": ("8A6A4C", "woodD"), "birch": ("EAE3D3", "ceramic"), "bus": ("E3A42C", "yellow"), "tarp": ("CDB38C", "tan"), "fern": ("6F9C35", "moss"), "streamw": ("5E9FA8", "glazeL")}
 SWATCHES.update({n: (c, *SWATCHES[like][1:]) for n, (c, like) in MORE.items()})
 
 
