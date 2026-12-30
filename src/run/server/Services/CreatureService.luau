@@ -497,10 +497,12 @@ function CreatureService.Dark(dark: boolean)
 end
 
 -- Where everything that hunts is, in map space.
-function CreatureService.Hunters(): { Grid.Point }
+-- body: how much room it needs to every side.
+function CreatureService.Hunters(): { any }
 	local list = {}
 	for _, hunter in if scene then scene.hunters else {} do
-		table.insert(list, { x = hunter.mind.x, z = hunter.mind.z })
+		local row = hunter.mind.kind
+		table.insert(list, { x = hunter.mind.x, z = hunter.mind.z, body = if type(row) == "table" then row.body else nil })
 	end
 	return list
 end

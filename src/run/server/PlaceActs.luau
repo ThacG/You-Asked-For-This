@@ -363,6 +363,12 @@ return function(tools: any): { [string]: any }
 				return
 			end
 		end
+		for _, beast in CreatureService.Hunters() do -- the stone has just stunned it, and nobody gets walled into a rock
+			local edge = (beast.body or 3) + 0.5
+			if math.abs(beast.x - x) < block.w / 2 + edge and math.abs(beast.z - z) < block.d / 2 + edge then
+				return
+			end
+		end
 		local solid, plan = {}, standing(now)
 		for _, list in { plan.walls, plan.things } do
 			for _, one in list do
@@ -393,6 +399,7 @@ return function(tools: any): { [string]: any }
 		now.map.homes[#things] = home
 		SmashService.Wall(rect, true) -- makes the floors of the hunters look at this spot again
 		SmashService.Wall(rect, false)
+		CreatureService.Reroute()
 	end
 
 	local function fall(now: any, clock: number)

@@ -359,18 +359,25 @@ function StorageService.Spawn(kind: string, value: number, at: CFrame, scale: bo
 	return item, bodies[item.id]
 end
 
--- What was traded for something from an earlier contract is no find of this one either.
+-- Something else for this one. What was odd about it stays odd, and it is never worth less. What was traded for something from an earlier
+-- contract is no find of this one either.
 function StorageService.Trade(id: number, kind: string, value: number, at: CFrame)
-	local old = not fresh(id)
+	local before, old = ledger.items[id], not fresh(id)
+	local odd = before.m
 	StorageService.Eat(id)
-	local item = StorageService.Spawn(kind, value, at, nil, true)
-	if old then
-		born[item.id] = nil
-		if context then
-			context.old[item.id] = true
-		end
-		show(item) -- its label says what it is worth to whom
+	local item = Ledger.add(ledger, kind, math.max(Mutations.value(value, odd), before.value), odd)
+	floor[item.id] = at + Vector3.yAxis * (LootArt.height(kind, odd) - LootArt.height(kind)) / 2
+	if not old then
+		born[item.id] = true
+	elseif context then
+		context.old[item.id] = true
 	end
+	show(item)
+end
+
+-- The weights of a lock belong to its scale and are nothing to trade.
+function StorageService.Weight(id: number): boolean
+	return context ~= nil and context.scaleItems ~= nil and context.scaleItems[id] == true
 end
 
 -- Where this item is right now: on the floor or in somebody's hands. Nil once it is on a shelf or gone.

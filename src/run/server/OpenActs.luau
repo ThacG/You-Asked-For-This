@@ -290,7 +290,7 @@ return function(tools: any): { [string]: any }
 				StateService.Tell(player, if held then "ArmsFull" else "TradeEmpty")
 				return
 			end
-			local no = Trades.refuses(held.kind)
+			local no = if StorageService.Weight(held.id) then "TradeNo" else Trades.refuses(held.kind)
 			if no then
 				StateService.Tell(player, no)
 				return

@@ -177,13 +177,32 @@ return function(run: any, theatre: any, items: any): string
 	wait(now, 0.3)
 	local lying = loose()
 	check("one thing for one thing", #lying == 1 and lying[1].id ~= id and alive() == 2)
-	check("one rarity up or down", math.abs(Items.rank(lying[1].kind) - 2) == 1)
+	check("as good or one rarity better", Items.rank(lying[1].kind) == 2 or Items.rank(lying[1].kind) == 3)
 	check("the bell rings once", #noises == 1 and noises[1].loud == row.loud)
 	check("she is told", last(ann) == "TradeUp" or last(ann) == "TradeSame")
 	wait(now, 10)
 	give(ann, light[1])
 	act.use(now, 1, ann)
 	check("once for each grave", Storage.Held(ann) ~= nil and #noises == 1 and #loose() == 1)
+
+	-- What was odd about it stays odd, and nobody ever loses by it
+	for _ = 1, 60 do
+		local round = begin()
+		local other = here.join(3, "Cleo")
+		local rare = give(other, light[3])
+		local laid = Storage.Ledger().items[rare]
+		laid.m, laid.value = { "Diamond", "Tiny" }, 400
+		act.use(round, 1, other)
+		wait(round, 3.1)
+		local got = Storage.Ledger().items[#Storage.Ledger().items]
+		check("another thing", got.id ~= rare and got.kind ~= light[3] and got.place == "World")
+		check(`worth {got.value}, never less`, got.value >= 400)
+		check("still a tiny diamond", got.m and table.concat(got.m, " ") == "Diamond Tiny")
+		Storage.Eat(got.id)
+		here.quit(other)
+	end
+	table.clear(noises)
+	table.insert(noises, { loud = row.loud })
 
 	-- Both press in the same moment
 	act.use(now, 2, ann)

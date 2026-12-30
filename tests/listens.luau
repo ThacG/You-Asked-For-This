@@ -18,7 +18,12 @@ return function(maze: any, theatre: any): string
 	here.stand(base .. "Services/CapsuleService.luau", { Threshold = CF.new(0, 0, 0), Contains = function()
 		return capsule
 	end })
-	here.stand(base .. "Services/CreatureService.luau", { Wards = wards, Trip = function(x, z, _, seconds)
+	local beasts, turned = {} :: { any }, 0
+	here.stand(base .. "Services/CreatureService.luau", { Wards = wards, Hunters = function()
+		return beasts
+	end, Reroute = function()
+		turned += 1
+	end, Trip = function(x, z, _, seconds)
 		table.insert(trips, { x = x, z = z, seconds = seconds })
 		return true
 	end })
@@ -164,10 +169,35 @@ return function(maze: any, theatre: any): string
 	check("and stay away", #wards == 2)
 	local piles = #now.map.plan.things - things
 	check(`{piles} piles stay`, piles >= 1 and piles == now.piles and now.map.homes[#now.map.plan.things]:FindFirstChild("StoneRubble") ~= nil)
+	check("everybody looks for a new way", turned == piles)
 	check("it did not hear itself", level(now) <= C.Left)
 	go(now, 6)
 	check("the fear passes", #wards == 0)
 	check("quiet again", level(now) == 0 and #strikes == 2)
+
+	-- With a monster under every stone nothing stays, or it would stand inside a rock
+	local before = now.piles
+	put(ann, x, z, 0, "Sprint", 24)
+	for _ = 1, 600 do
+		go(now, 0.05)
+		if #strikes > 2 then
+			break
+		end
+	end
+	put(ann, 0, 10, 0, "Walk")
+	for i = 3, #strikes do
+		table.insert(beasts, { x = strikes[i].x + 1, z = strikes[i].z, body = 3 })
+	end
+	go(now, 12)
+	check("no rubble around a monster", #beasts >= 2 and now.piles == before)
+	table.clear(beasts)
+	while #strikes > 2 do
+		table.remove(strikes)
+	end
+	while #trips > 2 do
+		table.remove(trips)
+	end
+	table.clear(told)
 
 	-- The pile breaks like everything else, and that is heard
 	local index = #now.map.plan.things
