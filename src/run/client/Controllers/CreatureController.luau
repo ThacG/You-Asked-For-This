@@ -181,7 +181,7 @@ local function remove(model: Model)
 		if animal.stars then
 			animal.stars.done()
 		end
-		if not animal.model:GetAttribute("Hunter") then
+		if not animal.model:GetAttribute("Hunter") and not animal.model:GetAttribute("Fake") then
 			for _, part in feathers do
 				part.Parent = nil
 			end
@@ -197,7 +197,7 @@ function poses.Chicken(animal: Animal, speed: number): Pose
 	local mode, t, s, sin = animal.mode, animal.clock, animal.clock - animal.since, math.sin
 	local step = animal.phase
 	local talk = math.max(0, 1 - (t - animal.say) / 0.45)
-	local pose: Pose = { lift = 0, lean = 0, roll = 0, head = 0, tilt = 0, jaw = talk * (0.45 + 0.25 * sin(t * 30)), wings = 0, flap = 0, stride = 0, lids = if t % 3.4 < 0.14 then 0.9 else 0 }
+	local pose: Pose = { lift = 0, lean = 0, roll = 0, head = 0, tilt = 0, jaw = talk * (0.45 + 0.25 * sin(t * 30)), wings = 0, flap = 0, stride = 0, slide = 0, lids = if t % 3.4 < 0.14 then 0.9 else 0 }
 	if speed > 1 then
 		pose.stride = math.clamp(0.35 + speed / 28, 0, 1.05)
 		pose.lift = math.abs(sin(step)) * (0.06 + speed * 0.012)
@@ -209,6 +209,9 @@ function poses.Chicken(animal: Animal, speed: number): Pose
 	elseif mode == "Run" then
 		pose.lean, pose.wings, pose.flap, pose.head = 0.3, 1.25, 0.55, -0.25
 		pose.jaw = math.max(pose.jaw, 0.25)
+		if animal.art.slides then
+			pose.slide, pose.stride = 1, 0
+		end
 	elseif mode == "Eat" then
 		local peck = math.max(0, sin(t * 7)) * (if sin(t * 1.3) > -0.4 then 1 else 0)
 		pose.lean, pose.head, pose.jaw = 0.5 + peck * 0.25, 0.5 + peck * 0.55, math.max(pose.jaw, (1 - peck) * 0.2)
@@ -237,6 +240,14 @@ function turns.Chicken(animal: Animal, pose: Pose): { [string]: CFrame }
 	local swing = math.sin(animal.phase) * pose.stride
 	local beat = pose.wings + math.sin(animal.clock * 34) * pose.flap
 	local flight = math.max(0, pose.lift - 0.35) -- in a jump the feet leave the ground too
+	if animal.art.slides and pose.slide and pose.slide > 0.02 then -- on its belly, wings back, feet in the air
+		local on, wag = pose.slide, math.sin(animal.clock * 11) * 0.06
+		local foot = CFrame.new(0, 0.35 * on, -1.5 * on) * CFrame.Angles(1.5 * on, 0, 0)
+		return {
+			Body = CFrame.new(0, pose.lift - 0.62 * on, 0.2 * on) * CFrame.Angles(pose.lean + 1.12 * on, 0, wag), Head = CFrame.Angles(pose.head - 0.95 * on, 0, 0), Jaw = CFrame.Angles(pose.jaw, 0, 0),
+			Lids = CFrame.Angles(pose.lids - (animal.art.awake or 0), 0, 0), WingL = CFrame.Angles(0.5 * on, 0, 0.5 + wag * 3), WingR = CFrame.Angles(0.5 * on, 0, -0.5 + wag * 3), LegL = foot, LegR = foot,
+		}
+	end
 	return {
 		Body = CFrame.new(0, pose.lift, 0) * CFrame.Angles(pose.lean, 0, pose.roll),
 		Head = CFrame.Angles(pose.head, 0, pose.tilt),
@@ -317,6 +328,7 @@ end
 -- Lunch, phones and money. They have no head, so the whole body nods, and long arms to panic with.
 function poses.Thing(animal: Animal, speed: number): Pose
 	local pose, mode, t = poses.Chicken(animal, speed), animal.mode, animal.clock
+	pose.wheel = if animal.art.rolls and mode == "Run" then 1 else 0
 	pose.tall = 1 + math.sin(t * 2.4) * 0.02 + math.abs(math.sin(animal.phase)) * 0.05 * pose.stride
 	if mode == "Startle" then
 		pose.tall = 1.16
@@ -336,6 +348,13 @@ function turns.Thing(animal: Animal, pose: Pose): { [string]: CFrame }
 	bend.Lids = CFrame.Angles(math.min(pose.lids, 0.9) * 0.8 - 1.05, 0, 0) -- modelled half shut
 	bend.WingL = CFrame.Angles(swing * 0.8, 0, panic + wave)
 	bend.WingR = CFrame.Angles(-swing * 0.8, 0, -panic + wave)
+	local hub = animal.art.rolls -- how high its middle is above the body's joint
+	if hub and pose.wheel and pose.wheel > 0.02 then -- on its edge, like a wheel
+		local on = pose.wheel
+		bend.Body = CFrame.new(0, hub - 0.7 * on, 0) * CFrame.Angles(0, math.pi / 2 * on, 0) * CFrame.Angles(0, 0, animal.phase * 0.5 * on) * CFrame.new(0, -hub, 0)
+		local up = CFrame.new(0, 1.4 * on, 0)
+		bend.LegL, bend.LegR = up, up
+	end
 	return bend
 end
 
@@ -623,7 +642,8 @@ local function draw(animal: Animal, dt: number)
 end
 
 -- A charge throws you. The server took the health already, the push is only for the feeling.
-local function thrown(away: Vector3)
+local THROWS = { Charge = 1, Kicked = 1, Flushed = 0.95, Slipped = 0.6 } :: { [string]: number }
+local function thrown(away: Vector3, force: number)
 	local character = Players.LocalPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -631,8 +651,8 @@ local function thrown(away: Vector3)
 		return
 	end
 	humanoid.PlatformStand = true
-	root.AssemblyLinearVelocity = away * 34 + Vector3.yAxis * 28
-	root.AssemblyAngularVelocity = Vector3.new(0, 1, 0):Cross(away) * 5
+	root.AssemblyLinearVelocity = (away * 34 + Vector3.yAxis * 28) * force
+	root.AssemblyAngularVelocity = Vector3.new(0, 1, 0):Cross(away) * 5 * (if force < 0.8 then -1.6 else 1) -- feet first on a banana
 	task.delay(0.9, function()
 		humanoid.PlatformStand = false
 		humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
@@ -654,8 +674,8 @@ end
 function CreatureController.Start()
 	task.delay(3, ears)
 	State.Notice.OnClientEvent:Connect(function(reason: string, away: any)
-		if reason == "Charge" and typeof(away) == "Vector3" then
-			thrown(away)
+		if THROWS[reason] and typeof(away) == "Vector3" then
+			thrown(away, THROWS[reason])
 		end
 	end)
 	art = Instance.new("Folder")

@@ -216,6 +216,10 @@ return function(Layout: any, creatures: any, count: number?, name: string?, part
 		end)
 		check("it tires", tired ~= nil)
 		local legs = Prey.legs(1)
+		if Prey.rolls then -- it hits something long before that
+			check("it is dizzy after a bump", ran < legs.stamina and mind.stamina > 0)
+			legs = { run = legs.run, stamina = ran, rest = 2.2 }
+		end
 		check(`after about {legs.stamina} seconds`, math.abs(ran - legs.stamina) < 1.6 + legs.stamina * 0.1)
 		check("and got somewhere", path > legs.run * legs.stamina * 0.45)
 		local since = w.now
@@ -223,6 +227,28 @@ return function(Layout: any, creatures: any, count: number?, name: string?, part
 			return mind.mode ~= "Tired"
 		end)
 		check(`then rests about {legs.rest} seconds the first time`, math.abs(w.now - since - legs.rest) < 0.6)
+	end
+
+	-- Hoppers run over the furniture, and never sit down on top of it.
+	if rules and Prey.hops and class then
+		local w = world(4, 1)
+		local plan = shop(4).plan
+		local bare = table.clone(plan)
+		bare.things = {}
+		w.hop = Grid.new(Layout, bare, Prey.Body)
+		local mind = Prey.new(plan.chicken.x, plan.chicken.z, 4, like)
+		local over, stuck = 0, false
+		local blockedBefore, jumpedBefore = blocked, jumped
+		play(w, mind, 90, function()
+			w.people = { { id = 1, x = mind.x - math.sin(mind.yaw) * 12, z = mind.z - math.cos(mind.yaw) * 12, speed = 21, crouched = false } }
+			local top = not Grid.open(w.floor, mind.x, mind.z)
+			over += if top and mind.mode == "Run" then 1 else 0
+			stuck = stuck or (top and mind.mode == "Tired" and mind.speed < 0.1)
+			return nil
+		end)
+		blocked, jumped = blockedBefore, jumpedBefore
+		check("it hops over furniture", over > 3)
+		check("it never rests on top of it", not stuck)
 	end
 
 	-- 4. Bots catch it. They only use what a player has: eyes, ears and legs.

@@ -24,6 +24,7 @@ local StorageService = require(script.Parent.StorageService)
 local StrikeService = require(script.Parent.StrikeService)
 local SurpriseService = require(script.Parent.SurpriseService)
 local Threats = require(ReplicatedStorage.Run.Threats)
+local TrickService = require(script.Parent.TrickService)
 
 local ContractService = {}
 
@@ -136,6 +137,35 @@ function ContractService.PutDown(player: Player): boolean
 	return true
 end
 
+local function deliver()
+	delivered = true
+	place(nil)
+	for _, player in Players:GetPlayers() do
+		StateService.Tell(player, "Delivered")
+	end
+end
+
+-- It jumps out of somebody's arms and lands over there, even aboard. Anybody may pick it up on the way.
+local function throw(player: Player, to: Vector3)
+	local from = player == carrier and bird and bird:GetPivot()
+	if not from then
+		return
+	end
+	local mine, goal = bird :: Model, CFrame.new(to) * from.Rotation
+	place(nil, goal)
+	goal = mine:GetPivot()
+	task.spawn(function()
+		local t = 0
+		while t < 1 and carrier == nil and bird == mine and not delivered do
+			t = math.min(1, t + task.wait() / 0.55)
+			mine:PivotTo(goal.Rotation + from.Position:Lerp(goal.Position, t) + Vector3.yAxis * 4.5 * 4 * t * (1 - t))
+		end
+		if carrier == nil and bird == mine and not delivered and CapsuleService.Contains(goal.Position) then
+			deliver()
+		end
+	end)
+end
+
 local function say(line: string)
 	local bubble: any = bird and bird.PrimaryPart and bird.PrimaryPart:FindFirstChild("Bubble")
 	if bubble then
@@ -174,6 +204,7 @@ function ContractService.Unload()
 	if carrier then
 		place(nil)
 	end
+	TrickService.Unload()
 	ProblemService.Unload()
 	SurpriseService.Unload()
 	GiantService.Unload()
@@ -202,11 +233,17 @@ function ContractService.Catch(player: Player): boolean
 		return false
 	end
 	if round.phase == "search" then
+		if not TrickService.Grab(player) then -- not that easily
+			return false
+		end
 		Contract.step(round, now, "catch", true)
 		CreatureService.Caught()
 		for _, other in Players:GetPlayers() do
 			StateService.Tell(other, "JobDone")
 		end
+	elseif not TrickService.Lift(player) then
+		StateService.Tell(player, "StillHot")
+		return false
 	end
 	place(player)
 	return true
@@ -285,6 +322,7 @@ function ContractService.Load(newSheet: any)
 	if map.calm then
 		SmashService.Load(map, sheet.seed)
 		bird = CreatureService.Load(map, sheet.seed, sheet.depth, { slick = has("Slippery"), dark = has("Blackout"), echo = has("Echoes"), rage = has("Rage"), double = has("Double"), pace = Problems.factor(sheet.twists, "beasts"), sight = Problems.factor(sheet.twists, "sight"), loud = Problems.factor(sheet.twists, "loud") }, sheet.monster, sheet.spec.target, sheet.size)
+		TrickService.Load(map, sheet.spec.target, bird :: Model, sheet.seed, sheet.depth)
 		ShiftService.Load(map, sheet.seed)
 		GiantService.Load(map, sheet)
 		map.folder:SetAttribute("Echoes", has("Echoes"))
@@ -475,11 +513,7 @@ function ContractService.Step(crew: { Player }, now: number): string?
 				StateService.Tell(player, "TargetDown")
 			end
 		elseif CapsuleService.Contains(root.Position) then
-			delivered = true
-			place(nil)
-			for _, player in crew do
-				StateService.Tell(player, "Delivered")
-			end
+			deliver()
 		end
 	end
 	if has("Echoes") and not map.calm then
@@ -490,6 +524,7 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	SurpriseService.Step(now, ContractService.Target() ~= "Loose", round.leaveAt ~= nil)
 	GiantService.Step(now)
 	ProblemService.Step(now)
+	TrickService.Step(now, ContractService.Target(), carrier)
 	StrikeService.Step(now)
 	local result = Contract.watch(round, now, count(crew))
 	return if result == "search" or result == "returning" then nil else result
@@ -512,6 +547,20 @@ local function crush(player: Player, damage: number, why: string)
 	end
 end
 
+-- The target itself did something to somebody.
+local function trick(player: Player, damage: number, why: string, away: Vector3?): boolean
+	local now, humanoid = workspace:GetServerTimeNow(), Body.humanoid(player)
+	if not ContractService.IsOpen() or not humanoid or humanoid.Health <= 0 then
+		return false
+	end
+	if now - (hitAt[player] or 0) >= RunConfig.HitRest then
+		hitAt[player] = now
+		humanoid:TakeDamage(math.min(damage, humanoid.Health - 1)) -- catching something never kills
+	end
+	StateService.Tell(player, why, away)
+	return true
+end
+
 function ContractService.Start()
 	CreatureService.Hit = strike
 	CreatureService.Strike = function(one, power)
@@ -524,6 +573,11 @@ function ContractService.Start()
 	StrikeService.Hit = crush
 	SmashService.Hit = crush
 	ProblemService.Hit = crush
+	TrickService.Hit = trick
+	TrickService.Throw = throw
+	TrickService.Drop = function(player)
+		ContractService.PutDown(player)
+	end
 end
 
 -- What the crew earned on top of the pay, as a share of it. Ask before the map is gone.

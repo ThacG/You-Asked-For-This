@@ -1,15 +1,18 @@
 --!strict
--- Slippery floors: you keep going where you were going. Only your own character, and never faster than you could walk.
+-- Slippery floors and the ice of a penguin: you keep going where you were going. Only your own character, and never faster than you could walk.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local Capsules = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Capsules"))
 local RunConfig = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("RunConfig"))
 
+local TrickController = require(script.Parent:WaitForChild("TrickController"))
+
 local SlipController = {}
 
 local FLAT = Vector3.new(1, 0, 1)
 local drift = Vector3.zero -- direction and share of the walking speed
+local sliding = false
 
 local function inCapsule(at: Vector3): boolean
 	local capsule = workspace:FindFirstChild("Capsule")
@@ -27,9 +30,13 @@ local function slide(dt: number)
 	local character = Players.LocalPlayer.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
-	if not map or not map:GetAttribute("Slippery") or not humanoid or not root or humanoid.Health <= 0 or humanoid.Sit or inCapsule(root.Position) then
-		drift = Vector3.zero
+	if not map or not humanoid or not root or humanoid.Health <= 0 or humanoid.Sit or not (map:GetAttribute("Slippery") or TrickController.On("Ice", root.Position)) or inCapsule(root.Position) then
+		drift, sliding = Vector3.zero, false
 		return
+	elseif not sliding then -- you arrive with the speed you had
+		sliding = true
+		drift = root.AssemblyLinearVelocity * FLAT / math.max(1, humanoid.WalkSpeed)
+		drift = if drift.Magnitude > 1 then drift.Unit else drift
 	end
 	local want = humanoid.MoveDirection * FLAT -- what the controls asked for a moment ago
 	local rate = if want.Magnitude > 0.1 then RunConfig.Slip.Grip else RunConfig.Slip.Glide

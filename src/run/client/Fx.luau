@@ -192,6 +192,31 @@ function Fx.Splash(at: Vector3)
 	end
 end
 
+-- A gem that catches the light.
+function Fx.Sparkle(at: Vector3)
+	if seen(at) then
+		local part = stand(CFrame.new(at), 1.5)
+		emit(part, "Star", 9, { Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.6, 0.2), NumberSequenceKeypoint.new(0.4, 1.6, 0.6), NumberSequenceKeypoint.new(1, 0) }), Lifetime = N(0.4, 0.9), Speed = N(10, 22), SpreadAngle = Vector2.new(180, 180), Drag = 4, Rotation = N(-30, 30), RotSpeed = N(-90, 90), LightInfluence = 0, LightEmission = 0.8, Color = ColorSequence.new(Color3.fromHex("BFF6FF")) })
+		local light = Instance.new("PointLight")
+		light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("BFF6FF"), 34, 5, false, part
+		TweenService:Create(light, TweenInfo.new(0.9), { Brightness = 0 }):Play()
+	end
+end
+
+-- Somebody feels better.
+function Fx.Heal(at: Vector3)
+	if seen(at) then
+		emit(stand(CFrame.new(at), 2), "Star", 4, { Size = S(0.7, 0.2), Lifetime = N(0.8, 1.4), Speed = N(3, 6), SpreadAngle = Vector2.new(60, 60), EmissionDirection = Enum.NormalId.Top, Rotation = N(-30, 30), LightInfluence = 0, LightEmission = 0.3, Color = ColorSequence.new(MINT) })
+	end
+end
+
+-- Steam from something that is too hot to hold. heat is 0 to 1.
+function Fx.Hot(at: Vector3, heat: number)
+	if seen(at) then
+		gas(stand(CFrame.new(at), 1.6), "Steam", 1, 1.6 + 2.2 * heat, 0.8, { EmissionDirection = Enum.NormalId.Top, Speed = N(4, 7), Transparency = S(0.75 - 0.35 * heat) })
+	end
+end
+
 -- Dust that flies through a box, the way the box looks. The caller sets how much.
 function Fx.Wind(box: BasePart): ParticleEmitter
 	local lines = Instance.new("ParticleEmitter")

@@ -39,7 +39,7 @@ local function apply(player: Player, mine: Legs)
 		if player:GetAttribute("Carrying") then
 			speed = math.min(speed, RunConfig.Speed.Carry)
 		end
-		speed *= ProblemService.Legs()
+		speed *= ProblemService.Legs() * (player:GetAttribute("Pace") or 1) -- Pace: from the target nearby, see TrickService
 		if (player:GetAttribute("SlowUntil") or 0) > workspace:GetServerTimeNow() then
 			speed *= Kinds.Slow
 		end

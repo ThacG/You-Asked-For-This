@@ -1,9 +1,9 @@
 --!strict
 -- Rules for a capsule run, without players, places or waiting.
 -- Run it in Studio: call the returned function with the modules named below.
-return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsules: any, Blanks: any, Desk: any, Fit: any, Surprises: any, Words: any, Problems: any, RunText: any }): string
+return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsules: any, Blanks: any, Desk: any, Fit: any, Surprises: any, Words: any, Problems: any, RunText: any, Tricks: any, Kinds: any }): string
 	local Run, Ledger, Contract, Config, Capsules, Blanks, Desk, Fit, Surprises, Words = M.Run, M.Ledger, M.Contract, M.RunConfig, M.Capsules, M.Blanks, M.Desk, M.Fit, M.Surprises, M.Words
-	local Problems = M.Problems
+	local Problems, RunText = M.Problems, M.RunText
 	local passed, failed = 0, {}
 	local function test(name: string, fn: () -> ())
 		local ok, problem = pcall(fn)
@@ -699,6 +699,35 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 			end
 		end
 		eq(Problems.wave("Fog", 3, 50).step, "Calm"); eq(Problems.wave("LowGravity", 3, 50).step, "Calm")
+	end)
+	-- Nothing in this game is another thing with a different hat. A new target, monster or problem fails here until it has something of its own.
+	test("every target has a trick that no other one has, and a tip about it", function()
+		local seen, first = {}, {}
+		for _, id in Contract.targets do
+			local row, tips = M.Tricks.List[id], RunText.TargetTips[id]
+			assert(row and row.trick, `{id} has no trick`)
+			assert(not seen[row.trick], `{id} does the same as {seen[row.trick]}`)
+			assert(tips and #tips >= 4, `{id} needs four tips`)
+			assert(not first[tips[1]], `{id} has the tip of {first[tips[1]]}`)
+			for _, tip in tips do
+				assert(#tip <= 48, `too long: {tip}`)
+			end
+			seen[row.trick], first[tips[1]] = id, id
+		end
+	end)
+	test("every monster hurts in its own way", function()
+		local seen = {}
+		for id, kind in M.Kinds.List do
+			local why = kind.attack.why
+			assert(not seen[why], `{id} hurts like {seen[why]}`)
+			assert(M.Kinds.Hurts[why] and RunText.Notices[why], `{id} has no {why}`)
+			seen[why] = id
+		end
+	end)
+	test("a cow knows what is behind it, and ice cream gets smaller", function()
+		assert(M.Tricks.behind(0, 0, -5) and not M.Tricks.behind(0, 0, 5) and not M.Tricks.behind(math.pi / 2, 5, 0) and M.Tricks.behind(math.pi / 2, -5, 0))
+		local row = M.Tricks.List.IceCream
+		assert(M.Tricks.melted(row, 0) == 1 and M.Tricks.melted(row, 999) == row.least and M.Tricks.melted(row, 5) < 1)
 	end)
 	test("factors multiply, and a swap moves everybody exactly once", function()
 		eq(Problems.factor({}, "legs"), 1); eq(Problems.factor({ "Slippery", "Fog" }, "legs"), 1)

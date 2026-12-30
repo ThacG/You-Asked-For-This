@@ -1,4 +1,4 @@
-"""The eleven things a crew can carry. One mesh each, centred when exported, front -Y. Uses the Boss's Desk kit, 1 unit is 1 stud."""
+"""The things a crew can carry. One mesh each, centred when exported, front -Y. Uses the Boss's Desk kit, 1 unit is 1 stud."""
 import os
 import sys
 
@@ -155,6 +155,25 @@ def parcel():
     sweep([(-.32, .32, 1.8), (-.36, .34, 2.35)], .03, "chrome", 6), ball((-.36, .34, 2.4), .08, "red", n=8)
 
 
+def egg():
+    lathe([(0, 0), (.2, .02), (.36, .16), (.43, .4), (.4, .66), (.27, .9), (.12, 1.02), (0, 1.05)], "cream", n=18)
+    for a, z, r in ((20, .3, .05), (95, .62, .06), (150, .42, .04), (230, .7, .05), (300, .35, .06), (335, .8, .04)):   # freckles
+        w = .42 if z < .5 else .36
+        ball((w * cos(rad(a)), w * sin(rad(a)), z), (r, r, r), "crust", n=6)
+    sweep([(-.2, -.39, .62), (-.1, -.42, .55), (-.02, -.41, .64), (.08, -.42, .55), (.17, -.4, .63)], .018, "ink", 5)      # a worried crack
+    for x in (-.13, .13):
+        ball((x, -.4, .42), (.05, .03, .07), "ink", n=8)
+
+
+def cash():
+    for k, turn in enumerate((-5, 4, -2)):
+        rbox((0, 0, .02 + k * .15), (1.3, .72, .13), "leafB" if k % 2 else "green", .04, .02, (0, 0, turn), seg=1, bseg=1)
+        rbox((0, 0, .06 + k * .15), (1.34, .76, .03), "cream", .04, .01, (0, 0, turn), seg=1, bseg=1)
+    box((0, 0, .24), (.3, .8, .5), "paper", .02, seg=1), cyl((0, 0, .48), .2, .05, "yellow", b=.01, n=14), text("$", (0, -.02, .54), .28, "ink", (0, 0, 0), depth=.02)
+    for s in (-1, 1):                                                                     # tiny wings
+        plate([(0, 0), (.34, .22), (.3, .06), (.4, .04), (.26, -.08)], .05, "snow", (s * .62, .1, .34), (90, 0, 0 if s > 0 else 180), b=.01, seg=1)
+
+
 def of(make):
     def build():
         make()
@@ -164,4 +183,4 @@ def of(make):
 
 if __name__ == "__main__":
     run({k: of(f) for k, f in {"Beans": beans, "Mug": mug, "Fish": fish, "Pizza": pizza, "Cheese": cheese, "Plush": plush, "Pineapple": pineapple,
-                               "Briefcase": briefcase, "Meat": meat, "Register": register, "Parcel": parcel}.items()})
+                               "Briefcase": briefcase, "Meat": meat, "Register": register, "Parcel": parcel, "Egg": egg, "Cash": cash}.items()})

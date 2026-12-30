@@ -4,6 +4,9 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-30 | Every target, monster, problem and place has something that no other one has. Tests refuse a copy. See [adding content](../ADDING_CONTENT.md). | Direction from Thac: it must not get boring |
+| 2026-12-30 | The word Godzilla is understood and brings our kaiju, but the game never prints it. This replaces "not used anywhere" below. | Asked for by Thac. The name belongs to Toho. |
+| 2026-12-30 | Words nobody listed are matched to the closest thing by Roblox's own text AI, with a short time limit and the dice as a fallback | Thac asked for it. It is free and runs on the server. |
 | 2026-12-30 | Hunters never belong to a place. The written word picks the hunter and any hunter works anywhere. | Direction from Thac |
 | 2026-12-30 | The kaiju is an original monster (picture J, crystal back). The name Godzilla is not used anywhere in the game. | Thac wants players to recognise the idea. The character and name belong to Toho. |
 | 2026-12-30 | The back office follows picture E and the cat follows picture A, on all fours and behaving like a cat | Chosen by Thac |

@@ -235,15 +235,40 @@ function StorageService.Lose(userId: number, at: CFrame, slot: number?): boolean
 end
 
 -- Food that players put down. Creatures only trust food that was not on the shelf a minute ago.
-function StorageService.Lures(): { { id: number, meat: boolean, position: Vector3 } }
+-- all: for whoever eats briefcases, too.
+function StorageService.Lures(all: boolean?): { { id: number, meat: boolean, position: Vector3 } }
 	local list = {}
 	for id in dropped do
 		local item = Ledger.get(ledger, id)
-		if item and item.place == "World" and RunConfig.Loot[item.kind].food then
+		if item and item.place == "World" and (all or RunConfig.Loot[item.kind].food) and floor[id].Y > -400 then
 			table.insert(list, { id = id, meat = RunConfig.Loot[item.kind].meat == true, position = floor[id].Position })
 		end
 	end
 	return list
+end
+
+function StorageService.High(kind: string): number
+	return LootArt.height(kind)
+end
+
+-- Takes the thing out of somebody's hand. It is nowhere until Return puts it down.
+function StorageService.Steal(player: Player): (number?, string?)
+	local item = Ledger.drop(ledger, player.UserId, slotOf(player))
+	if not item then
+		return nil
+	end
+	floor[item.id] = CFrame.new(0, -500, 0)
+	show(item)
+	publish()
+	return item.id, item.kind
+end
+
+function StorageService.Return(id: number, at: Vector3)
+	local item = Ledger.get(ledger, id)
+	if item and item.place == "World" then
+		floor[id] = CFrame.new(at + Vector3.yAxis * (LootArt.height(item.kind) / 2))
+		show(item)
+	end
 end
 
 function StorageService.Eat(id: number)

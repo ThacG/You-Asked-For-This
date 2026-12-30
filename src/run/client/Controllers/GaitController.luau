@@ -38,7 +38,7 @@ local function set(new: string, hold: boolean?)
 	if humanoid and not (new == "Sprint" and player:GetAttribute("Spent")) then
 		local speed = (RunConfig.Speed :: any)[new] -- at once, without waiting for the server
 		local sheet = State.list("Sheet")
-		humanoid.WalkSpeed = (if player:GetAttribute("Carrying") then math.min(speed, RunConfig.Speed.Carry) else speed) * (if sheet and State.get("Phase") == "Contract" then Problems.factor(sheet.twists, "legs") else 1)
+		humanoid.WalkSpeed = (if player:GetAttribute("Carrying") then math.min(speed, RunConfig.Speed.Carry) else speed) * (if sheet and State.get("Phase") == "Contract" then Problems.factor(sheet.twists, "legs") else 1) * (player:GetAttribute("Pace") or 1)
 	end
 	for name, button in buttons do
 		button.BackgroundColor3 = if name == want then Kit.YELLOW else Kit.IVORY

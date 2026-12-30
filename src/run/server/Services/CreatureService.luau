@@ -31,7 +31,7 @@ local CLATTER = 70 -- how far a dropped item is heard
 type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number }
 type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean?, pace: number?, sight: number?, loud: number? } -- the last three are factors, see Problems
 type Size = { id: string, form: string, scale: number } -- from Fit
-type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists }
+type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists }
 local scene: Scene?
 -- Every monster that can hunt, and everything that can be caught: its brain, how high its bubble floats. Sizes are in Fit.
 local TARGETS = { Chicken = { brain = Chicken, tall = 4.4 }, Cat = { brain = Cat, tall = 5.2 } } :: { [string]: { brain: any, tall: number } }
@@ -137,6 +137,10 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	local quarry = TARGETS[target]
 	local coop = Grid.new(Layout, plan, quarry.brain.Body)
 	SmashService.Watch(coop, quarry.brain.Body)
+	local hop = if quarry.brain.hops then Grid.new(Layout, Smash.without(plan, BREAKS), quarry.brain.Body) else nil
+	if hop then
+		SmashService.Watch(hop, quarry.brain.Body, BREAKS)
+	end
 	local nature = workspace:GetAttribute("DevNature") :: any
 	local prey = quarry.brain.new(plan.chicken.x, plan.chicken.z, seed, if quarry.brain.Natures[nature] then nature else nil)
 	local odd: Twists = twists or {}
@@ -144,9 +148,11 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	if odd.slick then -- nobody has grip, so they start, stop and turn badly too
 		prey.push, prey.twist = 45, 6
 	end
+	local home = world(coop)
+	home.hop = hop
 	local new: Scene = {
 		map = map, now = 0, noises = noises, open = false, caught = false, held = false, cryAt = 8, twists = table.clone(odd),
-		prey = hatch(target, quarry.brain, prey, world(coop), quarry.tall, map, size or 1), hunters = {},
+		prey = hatch(target, quarry.brain, prey, home, quarry.tall, map, size or 1), hunters = {}, fakes = {},
 	}
 	scene = new
 	CreatureService.Bring(monster or { id = "Dinosaur", form = "Whole", scale = 1 }, seed)
@@ -173,7 +179,7 @@ function CreatureService.Bring(want: Size, seed: number)
 	end
 	local function world(): Brain.World
 		local same = table.clone(new.prey.world)
-		same.floor, same.people, same.lures = wide, {}, {}
+		same.floor, same.people, same.lures, same.hop = wide, {}, {}, nil
 		return same
 	end
 	local wanted = workspace:GetAttribute("DevDinosaur") :: any
@@ -251,6 +257,100 @@ function CreatureService.Held(held: boolean)
 		scene.held = held
 		scene.prey.model:SetAttribute("Mode", if held then "Carried" else "Tired")
 	end
+end
+
+-- For the tricks of a target, see TrickService. Peace: how far around it nobody hunts. Greedy: it eats all loot, not only food.
+CreatureService.Peace, CreatureService.Greedy = 0, false
+CreatureService.Hush = nil :: (() -> boolean)? -- is somebody keeping it quiet?
+
+-- Copies of the target that run off on their own.
+function CreatureService.Fake(count: number): { Model }
+	local list = {}
+	if scene then
+		local old = scene.prey
+		for _ = 1, count do
+			local mind = old.brain.new(old.mind.x, old.mind.z, math.random(1, 1e6), old.mind.nature)
+			mind.yaw, mind.known, mind.mode, mind.since, mind.fledAt = old.mind.yaw, table.clone(old.mind.known), "Startle", scene.now, scene.now
+			local fake = hatch(old.name, old.brain, mind, table.clone(old.world), old.tall, scene.map, old.scale)
+			fake.model:SetAttribute("Fake", true)
+			fake.model.Parent = scene.map.folder
+			table.insert(scene.fakes, fake)
+			table.insert(list, fake.model)
+		end
+	end
+	return list
+end
+
+-- Takes away every copy that this says yes to.
+function CreatureService.Crumble(gone: (Model) -> boolean): number
+	local count = 0
+	if scene then
+		for i = #scene.fakes, 1, -1 do
+			local fake = scene.fakes[i]
+			if gone(fake.model) then
+				fake.model:Destroy()
+				table.remove(scene.fakes, i)
+				count += 1
+			end
+		end
+	end
+	return count
+end
+
+-- Makes the target say something, or change its size.
+function CreatureService.Say(kind: string)
+	if scene then
+		voice(scene.prey, kind)
+	end
+end
+function CreatureService.Resize(share: number)
+	if scene then
+		scene.prey.model:SetAttribute("Scale", scene.prey.scale * share)
+	end
+end
+
+-- Whether anybody can grab it, or it gets away once more and is out of reach for a moment.
+function CreatureService.Escape(kind: string?)
+	if scene then
+		local mind, now = scene.prey.mind, scene.now
+		mind.stamina, mind.mode, mind.since, mind.planAt, mind.fledAt = math.max(mind.stamina, 0.45), "Run", now, 0, now - 1
+		voice(scene.prey, kind or "Gasp")
+	end
+end
+
+-- Can the target and somebody at this place see each other?
+function CreatureService.Sees(at: Grid.Point): boolean
+	return scene ~= nil and Grid.sees(scene.prey.world.floor, scene.prey.mind, at)
+end
+
+-- The target is suddenly somewhere else, as calm as if nothing had happened.
+function CreatureService.Move(x: number, z: number): boolean
+	local id = scene and Grid.nearest(scene.prey.world.floor, x, z)
+	if not scene or not id then
+		return false
+	end
+	local mind, at = scene.prey.mind, Grid.at(scene.prey.world.floor, id)
+	Brain.stop(mind)
+	mind.x, mind.z, mind.until_, mind.spot = at.x, at.z, 0, nil
+	table.clear(mind.known)
+	Brain.become(mind, scene.now, "Wander")
+	return true
+end
+
+-- Whatever hunts and steps here lies flat for a moment. Not everything has feet.
+function CreatureService.Trip(x: number, z: number, radius: number): boolean
+	local any = false
+	for _, hunter in if scene then scene.hunters else {} do
+		local mind = hunter.mind
+		local kind = mind.kind
+		local busy = mind.mode == "Rest" or mind.mode == "Stunned" or mind.mode == "Air" or mind.mode == "Gone" or mind.mode == "Vanish"
+		if (scene :: Scene).open and not busy and not (kind and (kind.walls or kind.under)) and Brain.away(mind, { x = x, z = z }) < radius then
+			Brain.stop(mind)
+			mind.until_, any = (scene :: Scene).now + 2.4, true
+			Brain.become(mind, (scene :: Scene).now, if kind then "Rest" else "Stunned")
+		end
+	end
+	return any
 end
 
 -- A noise somewhere in the shop. Every creature in earshot hears it.
@@ -399,9 +499,9 @@ local function events(animal: Animal)
 	table.clear(mind.events)
 end
 
-local function lures(meat: boolean): { any }
+local function lures(meat: boolean, all: boolean?): { any }
 	local list = {}
-	for _, lure in StorageService.Lures() do
+	for _, lure in StorageService.Lures(all) do
 		if not meat or lure.meat then
 			local x, z = toMap(lure.position)
 			table.insert(list, { id = lure.id, x = x, z = z })
@@ -413,7 +513,7 @@ end
 local function think(now: Scene, animal: Animal)
 	local world, mind = animal.world, animal.mind
 	world.crew = math.max(1, #Players:GetPlayers())
-	world.lures = lures(animal ~= now.prey)
+	world.lures = lures(animal ~= now.prey, animal == now.prey and CreatureService.Greedy)
 	if animal.brain.toys then
 		world.toys = animal.brain.toys(now.map.plan, Smash.Class, SmashService.Broken())
 	end
@@ -432,8 +532,15 @@ local function step(now: Scene)
 		prey.world.people = crowd
 		Brain.footsteps(prey.world)
 		prey.world.people = table.clone(crowd)
+		local peace = CreatureService.Peace
+		local seen = if peace > 0 then {} else crowd
+		for _, person in if peace > 0 then crowd else {} do -- nobody hunts anybody next to a capybara
+			if Brain.away(person, prey.mind) > peace then
+				table.insert(seen, person)
+			end
+		end
 		for i, hunter in now.hunters do -- the target wants nothing to do with them either
-			hunter.world.people, hunter.world.alarm = crowd, now.caught
+			hunter.world.people, hunter.world.alarm = seen, now.caught
 			table.insert(prey.world.people, { id = `Hunter{i}`, x = hunter.mind.x, z = hunter.mind.z, speed = hunter.mind.speed, crouched = false })
 		end
 		if now.caught then
@@ -441,17 +548,33 @@ local function step(now: Scene)
 			mind.x, mind.z = toMap((prey.model.PrimaryPart :: BasePart).Position)
 			if now.held and now.now >= now.cryAt then
 				now.cryAt = now.now + mind.random:NextNumber(4, 7)
-				if mind.z > 0 then -- quiet once it is aboard
-					Stimuli.add(now.noises, now.now, "Squawk", mind.x, mind.z, 100, mind)
+				local quiet = CreatureService.Hush ~= nil and CreatureService.Hush()
+				local cry = if quiet then 0 else prey.brain.cry or 100
+				if mind.z > 0 and cry > 0 then -- quiet once it is aboard
+					Stimuli.add(now.noises, now.now, "Squawk", mind.x, mind.z, cry, mind)
 				end
-				voice(prey, "Carried")
+				voice(prey, if quiet then "Peep" else "Carried")
 			end
 		else
 			think(now, prey)
 		end
 	end
+	for _, fake in now.fakes do -- they do as they would, and nobody can hold them
+		fake.world.now, fake.world.people = now.now, prey.world.people
+		if now.now >= fake.thinkAt then
+			fake.thinkAt = now.now + THINK
+			think(now, fake)
+		end
+		fake.brain.move(fake.mind, fake.world, STEP * (now.twists.pace or 1))
+		show(now, fake)
+		events(fake)
+	end
 	if not now.caught then
 		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1))
+		if prey.world.hop then
+			local over = if prey.mind.mode == "Run" then SmashService.Top(prey.mind.x, prey.mind.z) else 0
+			prey.mind.over = (prey.mind.over or 0) + (over - (prey.mind.over or 0)) * 0.4
+		end
 		show(now, prey)
 		events(prey)
 	end

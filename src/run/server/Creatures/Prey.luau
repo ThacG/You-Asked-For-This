@@ -67,11 +67,18 @@ end
 -- Somewhere far from everyone it knows about and out of their sight, without running into their arms.
 local function flee(kind: Kind, mind: Mind, world: World, pace: number)
 	local near = dangers(mind, world)
-	local found = Grid.search(world.floor, mind, 130, nil, near)
+	local floor = world.hop or world.floor -- a rabbit runs right over the furniture, but it comes down again before it stops
+	if kind.rolls then
+		return kind.rolls(mind, world, near, pace)
+	end
+	local found = Grid.search(floor, mind, 130, nil, near)
 	local best, bestScore = nil, -math.huge
 	for i = 1, #found.reached, 11 do
 		local id = found.reached[i]
-		local at = Grid.at(world.floor, id)
+		if world.floor.blocked[id] then
+			continue
+		end
+		local at = Grid.at(floor, id)
 		local closest, hidden = 90, true
 		for _, danger in near do
 			closest = math.min(closest, Brain.away(at, danger))
@@ -83,7 +90,7 @@ local function flee(kind: Kind, mind: Mind, world: World, pace: number)
 		end
 	end
 	mind.planAt, mind.fledAt = world.now + (if kind.Natures[mind.nature].dash then 1 else 1.6), world.now
-	Brain.follow(mind, if best then Grid.way(world.floor, found, best, mind, near) else nil, pace)
+	Brain.follow(mind, if best then Grid.way(floor, found, best, mind, near) else nil, pace)
 end
 
 function Prey.go(mind: Mind, world: World, to: Grid.Point, pace: number)
@@ -130,6 +137,7 @@ function Prey.think(kind: Kind, mind: Mind, world: World)
 		end
 	end
 
+	local up = world.hop ~= nil and mind.mode == "Run" and not Grid.open(world.floor, mind.x, mind.z) -- on top of something
 	if mind.mode == "Tired" then
 		if now >= mind.until_ then
 			mind.stamina = 0.6
@@ -137,7 +145,7 @@ function Prey.think(kind: Kind, mind: Mind, world: World)
 		else
 			return
 		end
-	elseif mind.stamina <= 0 then
+	elseif mind.stamina <= 0 and not up then
 		mind.until_ = now + legs.rest + mind.rests -- every rest is longer than the last, so not giving up pays
 		mind.rests += 1
 		Brain.stop(mind)
@@ -157,7 +165,7 @@ function Prey.think(kind: Kind, mind: Mind, world: World)
 				sensed = math.max(sensed, known.at)
 			end
 		end
-		if now - sensed > 1.2 then
+		if now - sensed > 1.2 and not up then
 			mind.until_ = now + mind.random:NextNumber(8, 12)
 			Brain.become(mind, now, if mind.random:NextNumber() < nature.hide then "Hide" else "Wander")
 			mind.spot = nil

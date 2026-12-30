@@ -2,6 +2,7 @@
 -- Joints, voices and stand-in shapes of everything else that can be caught. Animals have their own pieces. Lunch, money and other things
 -- are one body each and borrow their eyes, arms and legs from the Walker pieces, moved to where they belong. Used through CreatureArt.
 -- awake: how far its eyes are open, more than they were modelled.
+-- rolls: how high the middle of a wheel is above the body's joint. slides: runs on its belly.
 -- moves: whose poses it uses in CreatureController. pitch: how high its voice is. trail: what it leaves behind when it runs.
 local BASE = "rbxasset://textures/doubleg_run/"
 local V = Vector3.new
@@ -13,6 +14,7 @@ local function voices(talk: string, yell: string, gasp: string, caught: string, 
 	return {
 		Talk = file(talk, 0.75, 90), Yell = file(yell, 0.9, 150), Gasp = file(gasp, 0.9, 110), Peep = file(talk, 0.3, 45),
 		Pant = file(pant or "ThingPant", 0.8, 70), Caught = file(caught, 1, 150), Carried = file(yell, 0.7, 150),
+		Warn = file(yell, 1, 130), Mine = file(yell, 1, 130), Hot = file(gasp, 1, 90), Flop = file(gasp, 1, 90), Layer = file(yell, 0.9, 120), Flush = file(yell, 1, 150), Bonk = file("SmashCans", 0.6, 90), -- see Tricks
 	}
 end
 
@@ -56,7 +58,7 @@ beast("Capybara", "8A5A33", { eye = { 3.32, 2.05 }, head = { 2.5, 1.1 }, tail = 
 local function bird(name: string, color: string, look: any)
 	local wing, leg = look.wing, look.leg
 	Art[name] = {
-		moves = "Chicken", awake = 0.7, pace = look.pace, pitch = look.pitch, trail = look.trail, sounds = look.sounds,
+		moves = "Chicken", awake = 0.7, slides = look.slides, pace = look.pace, pitch = look.pitch, trail = look.trail, sounds = look.sounds,
 		order = { "Body", "Head", "Jaw", "Lids", "WingL", "WingR", "LegL", "LegR" },
 		joints = {
 			Body = { at = V(0, 1.55, 0) }, Head = { parent = "Body", at = V(0, look.head, 0) }, Jaw = { parent = "Head", at = V(0, look.jaw, 0.86) }, Lids = { parent = "Head", at = V(0, look.eye[1], look.eye[2]) },
@@ -70,7 +72,7 @@ local function bird(name: string, color: string, look: any)
 	}
 end
 bird("Duck", "FFC933", { eye = { 3.62, 0.86 }, head = 3, jaw = 3.26, wing = { 1.02, 2.62 }, leg = { 0.55, 1.25 }, pace = 1.3, trail = "FFC933", sounds = voices("DuckQuack", "DuckQuack", "DuckQuack", "DuckQuack") })
-bird("Penguin", "22346B", { eye = { 3.9, 0.86 }, head = 3.15, jaw = 3.46, wing = { 0.98, 2.85 }, leg = { 0.5, 0.88 }, pace = 1.7, trail = "F4F9FF", sounds = voices("PenguinHonk", "PenguinHonk", "PenguinHonk", "PenguinHonk") })
+bird("Penguin", "22346B", { eye = { 3.9, 0.86 }, head = 3.15, jaw = 3.46, wing = { 0.98, 2.85 }, leg = { 0.5, 0.88 }, pace = 1.7, trail = "F4F9FF", slides = true, sounds = voices("PenguinHonk", "PenguinHonk", "PenguinHonk", "PenguinHonk") })
 
 -- Things. eye: height and how far to the front. arm: how far to the side, height, and how far to the front.
 local WALKER = { Eyes = V(0, 2.6, 1), Lids = V(0, 2.6, 1), WingL = V(1.1, 2.3, 0), WingR = V(-1.1, 2.3, 0), LegL = V(0.42, 1.3, 0), LegR = V(-0.42, 1.3, 0) } -- where they are modelled
@@ -78,7 +80,7 @@ local function thing(name: string, color: string, eye: { number }, arm: { number
 	local more = look or {}
 	local side, high, front = arm[1], arm[2] or 2.3, arm[3] or 0
 	Art[name] = {
-		moves = "Thing", pace = 1.25, pitch = more.pitch, trail = more.trail or color, glow = more.glow, borrow = { from = "Walker", at = WALKER }, sounds = more.sounds or voices("ThingMumble", "ThingScream", "ThingGasp", "ThingCaught"),
+		moves = "Thing", pace = 1.25, rolls = more.rolls, pitch = more.pitch, trail = more.trail or color, glow = more.glow, borrow = { from = "Walker", at = WALKER }, sounds = more.sounds or voices("ThingMumble", "ThingScream", "ThingGasp", "ThingCaught"),
 		order = { "Body", "Eyes", "Lids", "WingL", "WingR", "LegL", "LegR" },
 		joints = {
 			Body = { at = V(0, 1.3, 0) }, Eyes = { parent = "Body", at = V(0, eye[1], eye[2]) }, Lids = { parent = "Body", at = V(0, eye[1], eye[2]) },
@@ -97,7 +99,7 @@ local function own(talk: string, yell: string?): { [string]: { any } }
 end
 thing("Pizza", "FFC933", { 2.85, 0.2 }, { 0.9 })
 thing("Burger", "C68A4E", { 2.85, 1.38 }, { 1.4 }, { pitch = 0.85, trail = "5FDB4E" })
-thing("Donut", "F29BB2", { 3.47, 0.55 }, { 1.4, 2.5 }, { pitch = 1.1 })
+thing("Donut", "F29BB2", { 3.47, 0.55 }, { 1.4, 2.5 }, { pitch = 1.1, rolls = 1.35 })
 thing("Banana", "FFE14A", { 2.75, 0.86 }, { 0.62 }, { pitch = 1.05 })
 thing("Taco", "F0B040", { 2.3, 0.6 }, { 1.3, 1.9 }, { pitch = 1.1, trail = "5FDB4E" })
 thing("Cake", "F1ECE0", { 2.2, 0.98 }, { 1.1 }, { pitch = 0.95 })

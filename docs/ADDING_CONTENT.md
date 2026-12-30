@@ -1,0 +1,19 @@
+# Adding a word that the game understands
+
+For whoever adds a target, a monster, a problem or a place, person or agent. One rule comes before all others.
+
+**Everything is unique.** A new entry changes what the crew does. Other numbers, another model and another voice are not enough. Before building, finish the sentence "Only this one ...". The rule suite `run` fails when two targets share a trick or two monsters share an attack.
+
+| New | Needs | Its own thing goes in |
+| --- | --- | --- |
+| Something to catch | A row in Creatures/Pets, PetArt, Fit.Targets, Contract.targets, Blanks and RunText (Pets, TargetTips), models, sounds only if none fits | A row in Tricks. How it runs belongs in Pets, what it does to the crew in TrickService, the looks in TrickController |
+| Monster | A row in Creatures/Kinds, Fit, Blanks, CrowdArt and RunText (its lines, MonsterTips, Notices), models, sounds | A new attack or a new way to hunt in Hunter, and its own row in Kinds.Hurts |
+| Problem | A row in Problems, Blanks and RunText (Twists, Signals) | ProblemService for what must be fair, ProblemController for the screen |
+| Place | A plan, a map in server/Maps, a row in Fit, Blanks and Contract.places, models | One mechanic that no other place has, such as the moving walls of the back office |
+
+- The first tip in RunText explains what is special. A tip has at most 48 letters.
+- Only the server decides damage, ownership and who holds what. Clients draw.
+- Nothing dangerous within the safe zone in front of the doors. Giant.safe checks it.
+- Pair every danger with a warning people can see and hear. Flashes fade softly and are weaker with reduced motion.
+- Names of characters and brands that belong to somebody else may be understood as a word (`meant` in Blanks), but they are never printed and never copied.
+- Test with `sh scripts/luau/test.sh`, then look at it in Studio beside a player.

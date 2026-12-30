@@ -64,6 +64,8 @@ local RunConfig = {
 		Meat = { name = "Mystery meat crate", value = 75, odds = 1, shape = "Block", size = Vector3.new(2.4, 1.6, 1.8), color = Color3.fromHex("A8483E"), food = true, meat = true, heavy = true },
 		Register = { name = "Cash register", value = 95, odds = 1, shape = "Block", size = Vector3.new(2.2, 1.8, 1.9), color = Color3.fromHex("8C9AA3"), heavy = true },
 		Parcel = { name = "Special delivery", value = 110, odds = 0, shape = "Block", size = Vector3.new(2.2, 1.8, 2.2), color = Color3.fromHex("C08A4E"), heavy = true }, -- never on a shelf, see Surprises
+		Egg = { name = "Stress egg", value = 14, odds = 0, shape = "Ball", size = Vector3.new(0.9, 1.1, 0.9), color = Color3.fromHex("FFF1D6"), food = true }, -- only from a frightened chicken
+		Cash = { name = "Runaway cash", value = 7, odds = 0, shape = "Block", size = Vector3.new(1.3, 0.5, 0.8), color = Color3.fromHex("4E9A57") }, -- only from money on the run
 	} :: { [string]: Loot },
 
 	-- Threats
