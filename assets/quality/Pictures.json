@@ -1094,5 +1094,39 @@
    "clean": 9.0
   },
   "stamp": "66595b9c42c3"
+ },
+ "Concept_Farm_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "the corn stands too thick to build stalk by stalk, so it becomes clumps of 6 studs"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.5,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "0a3761987d20"
+ },
+ "Concept_Monster_Goose.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "many small feathers, so they become three thick rows on the body"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.5,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "e78de600f421"
  }
 }

@@ -61,3 +61,62 @@ From the [sheet](../../assets/previews/Concept_City_Models1.png), rated 9.2. Wid
 | StoneFountain | 18 x 18 x 13 | 8,000 | The water as a part of its own named Water |
 | PaperKiosk | 12 x 9 x 13 | 3,000 | |
 | TownEdgeA, TownEdgeB | 60 x 16 x 46 | 8,000 | Closed rows of simple houses for the edge, B with a tunnel of 14 x 16 in the middle |
+
+## Castle in detail
+
+**The feeling:** you got in easily, which should have made you think. The gate falls shut behind you now and then, and somebody up there has a catapult.
+
+**The ground.** Open land of 8 by 8 squares inside a closed ring wall with a tower at every corner. The capsule stands in front of the gatehouse, on the near side of the moat. The drawbridge is the short way in, a broken piece of wall further along is the long one. The keep stands on a hill in the middle and can be seen from everywhere. Around it lie the market, the stables, the blacksmith, the chapel, the kitchen and a training ground, each on a square of its own that the seed picks. Between them is trodden earth with grass at the sides.
+
+**The catapult** keeps its rules. The gatehouse has a portcullis that a lever opens, from either side.
+
+**Safe houses:** the chapel and the kitchen, each with one narrow door.
+
+**The edge** is the ring wall, with fir trees behind it. Only a giant breaks it, and behind it the land ends.
+
+### Models
+
+From the [sheet](../../assets/previews/Concept_Castle_Models1.png), rated 9.1. Width, depth and height in studs.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| Keep | 50 x 44 x 64 | 20,000 | The landmark. The hall on the ground floor is hollow, 16 high, the door 9 wide |
+| GateHouse | 62 x 20 x 40 | 8,000 | Way through of 14 x 16. The grille is a part of its own named Grille |
+| CornerTower | 20 x 20 x 48 | 8,000 | |
+| RingWall, RingWallBroken | 40 x 8 x 24 | 3,000 | They fit together end to end. The walkway of the first is modelled, the second has a gap of 14 |
+| DrawBridge | 16 x 30 x 18 | 8,000 | Lies flat over the moat, chains as thick links |
+| ChapelSmall | 22 x 34 x 34 | 8,000 | Safe house. Hollow, benches inside |
+| CastleKitchen | 32 x 22 x 22 | 8,000 | Safe house. Hollow, the pot stands inside |
+| StableRow, BlacksmithHouse | 36 x 18 x 19, 30 x 20 x 24 | 8,000 | Open at the front. Two friendly horses in the stable |
+| CastleStall, CourtWell, HayWagon | about 12 x 8 x 11 | 3,000 | |
+| BigCatapult | 10 x 16 x 13 | 3,000 | The arm is a part of its own named Arm |
+| FireBasket, ShieldRack, StackedBarrels, StrawDummy, CastleBanner, WaterTrough | 3 to 10 wide | 1,500 | The rack holds blunt training weapons |
+
+## Circus in detail
+
+**The feeling:** the show is over and nobody switched it off.
+
+**The ground.** Open land of 8 by 8 squares at night, grass with paths of planks. The capsule stands in front of the gate. The big top is the landmark in the middle: people walk in, the ring and the stands are inside, and the cannon is there. Carousel, ferris wheel and hall of mirrors stand far from each other, so that every direction has one. Caravans form a small camp. Stalls line the paths.
+
+**What moves:** the carousel and the wheel turn slowly all the time. Whoever stands on the carousel turns with it, and monsters that step on it do too.
+
+**The cannon** keeps its rules, and a second one stands outside. **Safe houses:** two of the caravans.
+
+**The edge** is a striped fence with string lights and fir trees behind it.
+
+### Models
+
+From the [sheet](../../assets/previews/Concept_Circus_Models1.png), rated 9.1.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| BigTop | 90 x 76 x 62 | 20,000 | The landmark. Hollow, two entrances of 14 x 14, canvas thick enough to look right from inside |
+| FerrisWheel | 44 x 16 x 52 | 8,000 | The wheel and the gondolas are parts of their own, so that the gondolas stay upright |
+| Carousel | 36 x 36 x 30 | 8,000 | The turning part is separate from the base |
+| MirrorHall | 34 x 24 x 28 | 8,000 | Hollow, way through |
+| CircusGate | 26 x 5 x 20 | 3,000 | Way through of 14 x 12 |
+| CaravanRed, CaravanGreen, CaravanBlue | 20 x 11 x 15 | 8,000 | The red and the green one are hollow safe houses |
+| CanStall, BearStall | 12 x 8 x 13 | 3,000 | |
+| CircusRing, StandSection, TrapezeTower | 34 x 34 x 3, 18 x 14 x 12, 14 x 8 x 26 | 3,000 | For the inside of the big top |
+| PopcornWagon, CandyFlossCart, SpottedCar, StarCannon | 6 to 13 long | 3,000 | The car has a plain friendly smile |
+| BalloonCrate, LightPost, StripedFence, StrengthTower, CircusLantern, JugglingPile, StarDrum | 3 to 12 | 1,500 | |
