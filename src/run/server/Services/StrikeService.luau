@@ -11,7 +11,7 @@ local SmashService = require(script.Parent.SmashService)
 
 local StrikeService = {}
 
-StrikeService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractService: who, how much health, and the notice
+StrikeService.Hit = nil :: ((Player, number, string, Vector3?) -> ())? -- set by ContractService: who, how much health, the notice, and where it pulls them
 
 type Live = { strike: any, part: BasePart, landed: boolean, before: number, burnAt: number, over: number, opened: boolean }
 local live: { Live } = {}
@@ -50,6 +50,9 @@ function StrikeService.Add(strike: any, giant: number?): BasePart?
 	part:SetAttribute("Lasts", strike.lasts)
 	part:SetAttribute("Giant", giant)
 	part:SetAttribute("Foot", strike.foot)
+	if strike.fromX then -- where it was thrown
+		part:SetAttribute("From", world(strike.fromX, strike.fromZ))
+	end
 	if strike.toX then
 		part:SetAttribute("To", world(strike.toX, strike.toZ))
 	elseif strike.kind == "Sweep" then -- angles in the world, clockwise seen from above when way is 1
@@ -80,7 +83,7 @@ local function hurt(one: Live, clock: number)
 			local humanoid = Body.humanoid(player)
 			local high = root.Position.Y - CapsuleService.Threshold.Y - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)
 			if Giant.hits(one.strike, x, z, high, one.before, clock) then
-				StrikeService.Hit(player, one.strike.hurts, one.strike.why)
+				StrikeService.Hit(player, one.strike.hurts, one.strike.why, if one.strike.kind == "Wrap" then world(one.strike.x, one.strike.z, 1) - root.Position else nil)
 			end
 		end
 	end
@@ -116,6 +119,16 @@ function land.Burst(strike) -- whatever stands there flies
 	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, true)
 end
 function land.Zap() end
+function land.Wrap() end
+function land.Abduct() end
+function land.Ambush() end
+function land.Brew(strike) -- light things get knocked over
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.5)
+end
+function land.Ball(strike)
+	SmashService.Clear(strike.x, strike.z, strike.radius * 0.6)
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, true)
+end
 function land.Meteor(strike) -- through the roof and into the floor
 	SmashService.Roof(strike.x, strike.z, 13)
 	SmashService.Breach(strike.x, strike.z, strike.radius * 1.5)
@@ -123,7 +136,7 @@ function land.Meteor(strike) -- through the roof and into the floor
 	SmashService.Crush(strike.x, strike.z, strike.radius, true)
 end
 
-local LOUD = { Step = 45, Bite = 60, Rubble = 45, Parcel = 45, Burst = 70, Pounce = 40, Zap = 40, Meteor = 55 } :: { [string]: number }
+local LOUD = { Step = 45, Bite = 60, Rubble = 45, Parcel = 45, Burst = 70, Pounce = 40, Zap = 40, Meteor = 55, Ball = 60, Brew = 35, Wrap = 20, Abduct = 25, Ambush = 20 } :: { [string]: number }
 
 local function step(one: Live, clock: number)
 	local strike = one.strike
@@ -168,6 +181,11 @@ local function step(one: Live, clock: number)
 		if clock >= one.burnAt then -- it leaves hot crystals
 			one.burnAt = clock + 0.3
 			StrikeService.Add({ kind = "Burn", x = x, z = z, radius = 3, lands = clock + 0.5, lasts = Giant.Beam.burn, hurts = Giant.Hurts.Burn, why = "Burn" })
+		end
+	elseif strike.kind == "Bone" or strike.kind == "Bats" or strike.kind == "Star" then -- on its way
+		if clock <= one.over + 0.1 then
+			one.landed = true
+			hurt(one, clock)
 		end
 	elseif strike.kind == "Burn" or strike.kind == "Lava" then
 		if clock <= one.over and clock >= one.burnAt then

@@ -91,7 +91,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 						x, z = one.x + dx * t, one.z + dz * t
 					end
 					far = math.sqrt((me.x - x) ^ 2 + (me.z - z) ^ 2)
-					if far < one.radius + 1.5 and now > one.made + 0.25 then -- a quarter of a second to react
+					if far < one.radius + 1.5 and now > one.made + 0.25 and now < one.lands + (one.lasts or 0) then -- a quarter of a second to react
 						danger = { x = x, z = z }
 					end
 				end
@@ -101,7 +101,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 					me.lookX, me.lookZ = (near.x - me.x) / gap, (near.z - me.z) / gap
 				elseif row.under and gap < 45 then
 					pace = 0
-				elseif gap < (if row.attack.way == "Swipe" then 24 else 13) and near.mode ~= "Box" then
+				elseif gap < (if row.attack.step then 24 else 13) and near.mode ~= "Box" then
 					pace, goal = if energy > 0.1 and gap < 17 then 21 else 16, near
 				end
 				if goal then -- away from it, wherever there is room
@@ -164,7 +164,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 				if mode == "Windup" and not mind.counted then
 					mind.counted, warned[mind] = true, now
 					result.attacks += 1
-				elseif mind.mode ~= "Windup" and mind.mode ~= "Air" then
+				elseif mind.mode ~= "Windup" and mind.mode ~= "Air" and mind.mode ~= "Smoke" then
 					mind.counted = nil
 				end
 				if still and (mind.x ~= x or mind.z ~= z) then
@@ -177,7 +177,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 					result.capsule = math.min(result.capsule, Brain.away(mind, { x = 0, z = 0 }))
 				end
 				for _, event in mind.events do
-					if event[1] == "Hit" then
+					if event[1] == "Hit" and event[3] ~= "Howled" then
 						result.early = math.min(result.early, now - (warned[mind] or now))
 						hit(event[3])
 					elseif event[1] == "Split" and #minds < row.splits then
@@ -199,9 +199,14 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 			for i = #strikes, 1, -1 do
 				local one = strikes[i]
 				if now >= one.lands then
-					table.remove(strikes, i)
+					if now >= one.lands + (one.lasts or 0) then
+						table.remove(strikes, i)
+					end
 					local x, z = one.x, one.z
-					if one.toX then
+					if one.lasts then -- it is on its way
+						local t = math.clamp((now - one.lands) / one.lasts, 0, 1)
+						x, z = one.x + (one.toX - one.x) * t, one.z + (one.toZ - one.z) * t
+					elseif one.toX then
 						local dx, dz = one.toX - one.x, one.toZ - one.z
 						local t = math.clamp(((me.x - one.x) * dx + (me.z - one.z) * dz) / math.max(dx * dx + dz * dz, 0.1), 0, 1)
 						x, z = one.x + dx * t, one.z + dz * t

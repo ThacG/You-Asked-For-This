@@ -2,6 +2,42 @@
 
 **Status: phases 1 to 3 passed Thac's playtest on 30 December 2026. Writing the contract, the surprises, the back office, the kaiju, the cat and breaking furniture are built and tested in Studio with one and two players. They wait for Thac to play them.** Written from Thac's playtest and the gameplay vision that Codex wrote for Thac.
 
+## Seventh round, many words, 30 December 2026
+
+Thac wants whatever people are most likely to type to exist, and nothing may feel like a copy. What the game knows now:
+
+| Blank | Known |
+| --- | --- |
+| Something to catch, 26 | Chicken, cat, 8 more animals, 8 kinds of food and 8 office things. Each has a trick, listed in Creatures/Tricks. |
+| Monster, 18 | Dinosaur, kaiju, zombies, ghost, statue, clown, spider, shark, robot, slime, and the eight below |
+| Problem, 19 | The first seven, and fog, flood, lava, meteors, tiny, speed, sleepy, backwards, wind, invisible, freeze and swap |
+| Place, 7 | Supermarket, back office, school, hospital, prison, mansion, space station |
+
+A word nobody listed goes to Roblox's text AI, which picks the closest thing in the list. If it takes too long, the dice decides.
+
+| Monster | Only this one |
+| --- | --- |
+| Skeleton | Throws its own arm, which comes back. Falls into a heap of bones to rest. |
+| Vampire | Turns into bats and crosses the room along a lane. Every bite makes it faster. |
+| Alien | A saucer's light follows you. Whoever is in it when it stops wakes up somewhere else. |
+| Werewolf | Three claws in a row, follows your scent and howls, which slows everybody near. |
+| Mummy | A bandage pulls you over the floor to it |
+| Witch | Her flasks turn you into a small frog without hands for seven seconds |
+| Pirate | Three cannonballs in a row. He collects loose loot in a chest that the crew can empty. |
+| Ninja | A fan of throwing stars, and every second time smoke. Then it stands behind you. |
+
+| Place | Only this one |
+| --- | --- |
+| Supermarket | A new layout every time, with shutters and shelves to climb |
+| Back office | Walls that move |
+| School | Lockers to hide in, for a short while |
+| Hospital | Buttons that ring a bell somewhere else and send the monster there |
+| Prison | Levers that drop gates, also on a monster's head |
+| Mansion | Paintings that are secret doors |
+| Station | Rooms without gravity that blink first |
+
+**Results.** All rule suites pass, among them a fair-fight check for every monster in the shop and in the narrow corridors. In Studio with one player: 25 checks on the eight new monsters, 31 on storage, winning three times and going deeper. Not tested yet: two players with the new content, phones and controllers.
+
 ## Sixth round, a second place, a kaiju, a cat and furniture that breaks
 
 **To play it:** open `assets/.local/CapsuleRun/CapsuleRun_Work.rbxlx` and press Play. Write `backrooms` as the place, `kaiju` as the monster and `cat` as the thing to catch. Every mix with the supermarket, the dinosaur and the chicken works too.

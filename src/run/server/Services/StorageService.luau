@@ -13,6 +13,7 @@ local StateService = require(script.Parent.StateService)
 
 local StorageService = {}
 
+StorageService.Barred = nil :: ((Player) -> string?)? -- why somebody cannot pick anything up right now, as a notice
 StorageService.Dropped = nil :: ((Vector3) -> ())? -- something hit the floor, so somebody may have heard it
 
 local REACH = 11 -- a little more than the prompts, to forgive lag
@@ -181,6 +182,10 @@ function StorageService.Pocket(player: Player, item: Ledger.Item, how: (Ledger.L
 	if player:GetAttribute("Carrying") then
 		return after(player, nil, false, "ArmsFull")
 	end
+	local barred = if StorageService.Barred then StorageService.Barred(player) else nil
+	if barred then
+		return after(player, nil, false, barred)
+	end
 	local ok, why = how(ledger, item.id, player.UserId, slotOf(player))
 	if ok then
 		player:SetAttribute("Slot", item.slot)
@@ -242,6 +247,17 @@ function StorageService.Lures(all: boolean?): { { id: number, meat: boolean, pos
 		local item = Ledger.get(ledger, id)
 		if item and item.place == "World" and (all or RunConfig.Loot[item.kind].food) and floor[id].Y > -400 then
 			table.insert(list, { id = id, meat = RunConfig.Loot[item.kind].meat == true, position = floor[id].Position })
+		end
+	end
+	return list
+end
+
+-- Everything that lies about, for whoever collects it.
+function StorageService.Lying(): { { id: number, position: Vector3 } }
+	local list = {}
+	for _, item in ledger.items do
+		if item.place == "World" and floor[item.id] and floor[item.id].Y > -400 then
+			table.insert(list, { id = item.id, position = floor[item.id].Position })
 		end
 	end
 	return list

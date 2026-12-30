@@ -82,6 +82,11 @@ function ProblemService.Prepare(player: Player)
 	end
 end
 
+-- share: of the size of today. 1 makes them normal again.
+function ProblemService.Resize(player: Player, share: number)
+	resize(player, (if job and job.openAt then Problems.factor(job.twists, "size") else 1) * share)
+end
+
 -- How fast everybody walks today.
 function ProblemService.Legs(): number
 	return if job and job.openAt then Problems.factor(job.twists, "legs") else 1
@@ -147,6 +152,10 @@ local function elsewhere(now: Job, from: Vector3): Vector3?
 		end
 	end
 	return best
+end
+
+function ProblemService.Elsewhere(from: Vector3): Vector3?
+	return if job then elsewhere(job, from) else nil
 end
 
 function acts.Swap(now, _, _, first)

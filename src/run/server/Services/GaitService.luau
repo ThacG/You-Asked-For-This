@@ -25,7 +25,7 @@ end
 
 -- What this player may do right now.
 local function gait(player: Player, mine: Legs): string
-	return if mine.want == "Sprint" and (mine.spent or player:GetAttribute("Carrying")) then "Walk" else mine.want
+	return if mine.want == "Sprint" and (mine.spent or player:GetAttribute("Carrying") or player:GetAttribute("Frog")) then "Walk" else mine.want
 end
 
 local function apply(player: Player, mine: Legs)
@@ -40,6 +40,9 @@ local function apply(player: Player, mine: Legs)
 			speed = math.min(speed, RunConfig.Speed.Carry)
 		end
 		speed *= ProblemService.Legs() * (player:GetAttribute("Pace") or 1) -- Pace: from the target nearby, see TrickService
+		if player:GetAttribute("Frog") then
+			speed *= Kinds.Frog.legs
+		end
 		if (player:GetAttribute("SlowUntil") or 0) > workspace:GetServerTimeNow() then
 			speed *= Kinds.Slow
 		end

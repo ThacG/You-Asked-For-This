@@ -507,6 +507,13 @@ local function live(animal: Animal, before: string, feet: CFrame, speed: number)
 		for i = 1, 3 do
 			Fx.Step(feet.Position + Vector3.new(math.sin(i * 2.1), 0.6 * i, math.cos(i * 2.1)), 0.7, i == 1 and mode == "Pop")
 		end
+	elseif mode == "Smoke" or before == "Smoke" or before == "Air" and kind == "Vampire" then
+		if mode == "Smoke" then
+			speak(animal, "Smoke")
+		end
+		for i = 1, 4 do
+			Fx.Step(feet.Position + Vector3.new(math.sin(i * 1.9), 0.7 * i, math.cos(i * 1.9)), 0.9)
+		end
 	elseif before == "Air" and kind == "Spider" then
 		Fx.Step(feet.Position, 0.8)
 	end
@@ -659,6 +666,24 @@ local function thrown(away: Vector3, force: number)
 	end)
 end
 
+-- A bandage pulls you over the floor to whoever threw it.
+local function pulled(way: Vector3)
+	local character = Players.LocalPlayer.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local far = (way * Vector3.new(1, 0, 1)).Magnitude - 5
+	if not root or not humanoid or humanoid.Health <= 0 or far < 1 then
+		return
+	end
+	humanoid.PlatformStand = true
+	root.AssemblyLinearVelocity = (way * Vector3.new(1, 0, 1)).Unit * math.min(far / 0.36, 80) + Vector3.yAxis * 14
+	task.delay(0.5, function()
+		root.AssemblyLinearVelocity *= Vector3.new(0.1, 1, 0.1)
+		humanoid.PlatformStand = false
+		humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+	end)
+end
+
 -- A place can bring its own listener, but scripts may not read that setting. So look for one and add it if it is missing.
 local function ears()
 	local character = Players.LocalPlayer.Character
@@ -676,6 +701,8 @@ function CreatureController.Start()
 	State.Notice.OnClientEvent:Connect(function(reason: string, away: any)
 		if THROWS[reason] and typeof(away) == "Vector3" then
 			thrown(away, THROWS[reason])
+		elseif reason == "Lassoed" and typeof(away) == "Vector3" then
+			pulled(away)
 		end
 	end)
 	art = Instance.new("Folder")

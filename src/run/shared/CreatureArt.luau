@@ -8,7 +8,7 @@ local V = Vector3.new
 export type Joint = { parent: string?, at: Vector3 }
 export type Plain = { size: Vector3, at: Vector3, color: string }
 export type Shape = { part: BasePart, at: CFrame }
-export type Art = { joints: { [string]: Joint }, order: { string }, sounds: { [string]: { any } }, plain: { [string]: { Plain } }, pace: number, rig: string?, style: any, clear: number?, glow: string?, shy: boolean?, boxed: boolean?, lamp: { range: number, angle: number }?,
+export type Art = { joints: { [string]: Joint }, order: { string }, sounds: { [string]: { any } }, plain: { [string]: { Plain } }, pace: number, rig: string?, style: any, clear: number?, glow: string?, shy: boolean?, boxed: boolean?, heap: boolean?, lamp: { range: number, angle: number }?,
 	moves: string?, pitch: number?, trail: string?, hop: boolean?, wag: boolean?, awake: number?, borrow: { from: string, at: { [string]: Vector3 } }? } -- the last ones: see CrowdArt and PetArt
 
 local Art: { [string]: any } = {

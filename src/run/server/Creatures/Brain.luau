@@ -12,6 +12,7 @@ export type World = {
 	floor: Grid.Floor, now: number, people: { Person }, noises: Stimuli.List, crew: number,
 	food: { Grid.Point }, hides: { Grid.Point }, spots: { Grid.Point },
 	lures: { { id: any, x: number, z: number } }, -- food that players put down
+	prizes: { { id: any, x: number, z: number } }?, -- loot that lies about, for whoever collects it
 	toys: { { index: number, x: number, z: number } }?, -- small things that a paw can push over
 	rooms: { Grid.Point }, depth: number?, alarm: boolean?, -- alarm: the target is gone from its place
 	rage: boolean?, taken: { [any]: boolean }?, -- taken: people another hunter is already after

@@ -39,12 +39,14 @@ for name, brain in Pets do
 	TARGETS[name] = { brain = brain, tall = 5 }
 end
 local HUNTERS = { Dinosaur = { brain = Dinosaur, tall = 13 } } :: { [string]: { brain: any, tall: number } } -- all others are rows in Kinds, played by Hunter
-local BUSY = { Stalk = true, Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Proud = true, Air = true, Pop = true, Rest = true, Won = true } :: { [string]: boolean }
+local BUSY = { Stalk = true, Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Proud = true, Air = true, Pop = true, Rest = true, Won = true, Smoke = true, Track = true } :: { [string]: boolean }
 local BREAKS = { Light = true, Firm = true, Tall = true }
 local last: { [Player]: { x: number, z: number, at: number, speed: number } } = {}
 
 CreatureService.Hit = nil :: ((Player, string, Vector3) -> ())? -- set by ContractService: who, the row in Kinds.Hurts, and which way it pushes
 CreatureService.Strike = nil :: ((Hunter.Strike, number) -> ())? -- set by ContractService: an attack that is marked on the floor, and how strong it is
+CreatureService.Loot = nil :: ((number) -> ())? -- set by CurseService: a pirate found this
+CreatureService.Chest = nil :: Grid.Point? -- where he takes it, for as long as there is room
 local looks: { [Player]: { x: number, z: number, at: number } } = {} -- where their cameras point, for whatever stops when it is looked at
 
 local function toMap(position: Vector3): (number, number)
@@ -357,7 +359,7 @@ function CreatureService.Trip(x: number, z: number, radius: number): boolean
 	for _, hunter in if scene then scene.hunters else {} do
 		local mind = hunter.mind
 		local kind = mind.kind
-		local busy = mind.mode == "Rest" or mind.mode == "Stunned" or mind.mode == "Air" or mind.mode == "Gone" or mind.mode == "Vanish"
+		local busy = mind.mode == "Rest" or mind.mode == "Stunned" or mind.mode == "Air" or mind.mode == "Gone" or mind.mode == "Vanish" or mind.mode == "Smoke" or mind.mode == "Pile"
 		if (scene :: Scene).open and not busy and not (kind and (kind.walls or kind.under)) and Brain.away(mind, { x = x, z = z }) < radius then
 			Brain.stop(mind)
 			mind.until_, any = (scene :: Scene).now + 2.4, true
@@ -365,6 +367,17 @@ function CreatureService.Trip(x: number, z: number, radius: number): boolean
 		end
 	end
 	return any
+end
+
+-- A vampire that bit somebody is stronger for a while.
+function CreatureService.Feed()
+	for _, hunter in if scene then scene.hunters else {} do
+		if hunter.name == "Vampire" then
+			hunter.mind.fed = (scene :: Scene).now + Kinds.Fed.lasts
+			hunter.model:SetAttribute("Fed", workspace:GetServerTimeNow() + Kinds.Fed.lasts)
+			voice(hunter, "Fed")
+		end
+	end
 end
 
 -- A noise somewhere in the shop. Every creature in earshot hears it.
@@ -497,6 +510,10 @@ local function events(animal: Animal)
 			if scene and #scene.hunters < (Kinds.List[animal.name].splits or 0) then
 				split(scene, animal)
 			end
+		elseif type(event[2]) == "number" and event[1] == "Loot" then
+			if CreatureService.Loot then
+				CreatureService.Loot(event[2])
+			end
 		elseif event[1] == "Hit" then
 			local player = Players:GetPlayerByUserId(event[2])
 			local root = player and Body.root(player)
@@ -528,6 +545,17 @@ local function think(now: Scene, animal: Animal)
 	local world, mind = animal.world, animal.mind
 	world.crew = math.max(1, #Players:GetPlayers())
 	world.lures = lures(animal ~= now.prey, animal == now.prey and CreatureService.Greedy)
+	local chest = CreatureService.Chest
+	if mind.kind and mind.kind.loots then
+		local prizes = {}
+		for _, one in if chest then StorageService.Lying() else {} do
+			local x, z = toMap(one.position)
+			if Brain.away(chest :: Grid.Point, { x = x, z = z }) > Kinds.Chest.near then
+				table.insert(prizes, { id = one.id, x = x, z = z })
+			end
+		end
+		world.prizes = prizes
+	end
 	if animal.brain.toys then
 		world.toys = animal.brain.toys(now.map.plan, Smash.Class, SmashService.Broken())
 	end
@@ -615,6 +643,9 @@ local function step(now: Scene)
 			if mind.kind.climbs then
 				local over = if mind.mode == "Air" then 0 else SmashService.Top(mind.x, mind.z)
 				mind.over = (mind.over or 0) + (over - (mind.over or 0)) * 0.35
+			end
+			if mind.kind.attack.way == "Abduct" then -- where the light of the saucer is
+				hunter.model:SetAttribute("Aim", if mind.aim then now.map.place(Vector3.new(mind.aim.x, 0, mind.aim.z)).Position else nil)
 			end
 			if mind.kind.shy then
 				hunter.model:SetAttribute("Still", mind.still)

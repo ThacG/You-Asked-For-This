@@ -131,6 +131,18 @@ RunText.Notices = {
 	Jaws = { "SHARK", "Stand on something, or stand still. It hears your steps.", "danger" },
 	Zapped = { "ZAPPED", "Step off the red line, sideways.", "danger" },
 	Slimed = { "SLIMED", "Leave the red circle. You are slower for a moment.", "danger" },
+	Boned = { "BONED", "The arm comes back. Step aside twice.", "danger" },
+	Drained = { "BITTEN BY BATS", "Leave the red lane. After a bite it is faster.", "danger" },
+	Abducted = { "ABDUCTED", "Run from the light, then leave the circle.", "danger" },
+	Howled = { "WEAK KNEES", "Its howl slows everybody who is near.", "warn" },
+	Clawed = { "CLAWED", "It swings three times. Keep running.", "danger" },
+	Lassoed = { "COME HERE", "Step off the red line, sideways.", "danger" },
+	Frogged = { "YOU ARE A FROG", "Frogs are small, hard to see and have no pockets.", "danger" },
+	Unfrogged = { "RIBBIT NO MORE", "You are yourself again.", "good" },
+	FrogHands = { "RIBBIT?", "Frogs cannot pick anything up. It passes.", "warn" },
+	Cannon = { "BOOM", "They walk towards you. Go sideways.", "danger" },
+	Shadowed = { "BEHIND YOU", "Smoke? Leave the red circle at once.", "danger" },
+	Starred = { "OUCH, STATIONERY", "The stars fly in a fan. Stand between two.", "danger" },
 	Lava = { "HOT FLOOR", "Leave the orange circles. Jumping helps.", "danger" },
 	Meteor = { "METEOR", "It lands in the red circle. Keep moving.", "danger" },
 	Moved = { "YOU MOVED", "When the music stops, stand still. Everything heard you.", "danger" },
@@ -249,6 +261,14 @@ RunText.Spider = { Spot = { "SKREE!" }, Attack = { "TSSS!" }, Idle = { "Tk tk tk
 RunText.Shark = {}
 RunText.Robot = { Scan = { "SCANNING..." }, Spot = { "NO BADGE FOUND.", "INTRUDER." }, Attack = { "ZAP." }, Idle = { "Beep.", "All clear." }, Sniff = { "NOISE DETECTED." } }
 RunText.Slime = { Spot = { "BLORP!" }, Attack = { "BLLL..." }, Land = { "SPLAT!" }, Split = { "Blip!" }, Idle = { "Blub." } }
+RunText.Skeleton = { Spot = { "BONE APPETIT!", "CLACK!" }, Attack = { "FETCH!" }, Fall = { "Clatter." }, Idle = { "I'm all bones today.", "Clack." }, Sniff = { "Hm?" } }
+RunText.Vampire = { Spot = { "Good evening.", "Ah. Fresh interns." }, Attack = { "Bleh!" }, Fed = { "Delicious!" }, Idle = { "I only work nights." }, Sniff = { "Who is there?" } }
+RunText.Alien = { Spot = { "SPECIMEN!", "TAKE ME TO YOUR MANAGER." }, Attack = { "Beam up!" }, Idle = { "Blip blorp.", "I am a visitor." }, Sniff = { "Bzzp?" } }
+RunText.Werewolf = { Spot = { "AWOOOOO!" }, Attack = { "GRRRAH!" }, Sniff = { "Sniff. Sniff." }, Idle = { "Grrr.", "Is it a full moon?" } }
+RunText.Mummy = { Spot = { "MMMMF!" }, Attack = { "MMF! MMF!" }, Idle = { "Mmmf.", "Unwrap me later." }, Sniff = { "Mmf?" } }
+RunText.Witch = { Spot = { "HIHIHI!", "My pretty interns!" }, Attack = { "Ribbit!" }, Idle = { "Eye of newt...", "Stir, stir." }, Sniff = { "Who tickles my nose?" } }
+RunText.Pirate = { Spot = { "ARRR!", "INTRUDERS AHOY!" }, Attack = { "FIRE!" }, Loot = { "Mine!", "Finders keepers!" }, Idle = { "Yo ho hum.", "Where be the printer?" }, Sniff = { "Who goes there?" } }
+RunText.Ninja = { Attack = { "..." }, Land = { "Behind you.", "HYA!" }, Idle = { "You did not see me." } }
 
 -- Tips for whatever has to be caught, and for what is after the crew. The clock takes them in turns.
 RunText.TargetTips = {
@@ -289,6 +309,14 @@ RunText.MonsterTips = {
 	Spider = { "Shelves are no obstacle for it.", "It jumps into the red circle.", "It stops to listen. Run then.", "A web slows you down." },
 	Shark = { "Stand on something. It cannot reach.", "It hears steps. Sneak or stand still.", "The fin shows where it is.", "Red circle? Get out of it." },
 	Robot = { "Its lamp shows where it looks.", "Leave its light before it is sure.", "Step off the red line, sideways.", "It turns slowly. Get behind it." },
+	Skeleton = { "The arm it throws comes back.", "A heap of bones? Sneak past it.", "There are always at least two.", "Doors and corners stop the arm." },
+	Vampire = { "Leave the red lane. It ends behind you.", "One bite makes it faster for a while.", "Put a shelf between you and the bats.", "It rests after every flight. Go then." },
+	Alien = { "Sprint from the light until it stops.", "When the light stops, leave the circle.", "It beams you away, never the loot home.", "Stay out of its sight. It walks slowly." },
+	Werewolf = { "It smells where you walked. Sneak.", "Three claws, then it needs a break.", "Its howl calls the others.", "Break its sight, then stop running." },
+	Mummy = { "It never gives up. Never. Walk on.", "Step off the red line, sideways.", "It pulls you in. Run right after.", "One leads it round, the others work." },
+	Witch = { "Her flasks turn you into a frog.", "Frogs are hard to see. Use it.", "Two circles? Go between them.", "Frogs cannot pick anything up." },
+	Pirate = { "His chest is full of loot. Rob him.", "Cannonballs come in a row. Go sideways.", "Near him he cannot fire.", "He collects while nobody bothers him." },
+	Ninja = { "Smoke? Leave the circle at once.", "Three stars. Stand between two.", "First the stars, then the smoke.", "It hits hard, then it needs a break." },
 	Slime = { "It is slow, but it never stops.", "Each jump can split it.", "Leave the red circle, then pass it.", "Do not get stuck between them." },
 } :: { [string]: { string } }
 

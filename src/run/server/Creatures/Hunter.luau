@@ -6,12 +6,13 @@
 local Brain = require(script.Parent.Brain)
 local Grid = require(script.Parent.Grid)
 local Kinds = require(script.Parent.Kinds)
+local Moves = require(script.Parent.Moves)
 
 local Hunter = {}
 
 type Mind = Brain.Mind
 type World = Brain.World
-export type Strike = { kind: string, x: number, z: number, radius: number, wait: number, why: string, toX: number?, toZ: number? } -- wait: seconds until it lands
+export type Strike = { kind: string, x: number, z: number, radius: number, wait: number, why: string, toX: number?, toZ: number?, lasts: number?, fromX: number?, fromZ: number? } -- wait: seconds until it lands. lasts: how long it travels to its end. from: where it was thrown
 
 Hunter.Door = 34 -- it does not linger this close to the capsule
 Hunter.Stop = 15 -- and never comes closer than this
@@ -19,7 +20,9 @@ Hunter.Lose = 1.5 -- seconds without a sign of somebody until it only searches
 Hunter.High = 2.4 -- standing on something this high is out of reach from below
 Hunter.Gone = 0.7 -- a clown needs this long to disappear
 Hunter.Glance = math.cos(math.rad(58)) -- how far to the side somebody still sees a statue
+Hunter.Wake = 9 -- how close you can walk past a heap of bones
 local CAPSULE = { x = 0, z = 0 }
+local KEEPS = { Leap = true, Line = true } :: { [string]: boolean } -- attacks that do not need to be closer than this
 
 local function kind(mind: Mind): Kinds.Kind
 	return mind.kind
@@ -35,7 +38,7 @@ end
 -- How fast it runs after somebody. Deeper down and when it is angry a little faster.
 function Hunter.pace(mind: Mind, world: World): number
 	local more = 1 + 0.035 * deep(world) + (if world.rage then 0.14 else 0) + (if world.alarm then 0.03 else 0)
-	return mind.kind.run * more
+	return mind.kind.run * more * (if world.now < (mind.fed or 0) then Kinds.Fed.legs else 1)
 end
 
 function Hunter.new(name: string, x: number, z: number, seed: number): Mind
@@ -85,6 +88,21 @@ local function go(mind: Mind, world: World, to: Grid.Point, pace: number)
 end
 
 local function roam(mind: Mind, world: World, far: boolean?)
+	if mind.kind.loots and not far and world.prizes and mind.random:NextNumber() < 0.6 then -- finders keepers
+		local prize: any, close = nil, 90
+		for _, one in world.prizes do
+			local gap = Brain.away(one, mind)
+			if gap < close and Brain.away(one, CAPSULE) > Hunter.Door then
+				prize, close = one, gap
+			end
+		end
+		local id = prize and Grid.nearest(world.floor, prize.x, prize.z)
+		if id then
+			mind.prize = prize
+			go(mind, world, Grid.at(world.floor, id), mind.kind.roam * 1.2)
+			return
+		end
+	end
 	local prey: any, close = nil, math.huge
 	for _, person in world.people do
 		local gap = Brain.away(person, mind)
@@ -172,7 +190,8 @@ local function notice(mind: Mind, world: World): (any, number)
 	for _, person in world.people do
 		local known = mind.known[person.id]
 		local gap = Brain.away(mind, person)
-		if row.walls and gap < (if person.crouched then row.crouched else row.sight) * (world.sight or 1) then -- walls do not stop its eyes either
+		local through = row.walls and gap < (if person.crouched then row.crouched else row.sight) * (world.sight or 1) -- walls do not stop its eyes either
+		if through or (row.knows and mind.mode == "Chase" and mind.target == person.id) then
 			known = { id = person.id, x = person.x, z = person.z, at = now, seen = true, gait = Brain.gait(person) }
 			mind.known[person.id] = known
 		end
@@ -197,7 +216,7 @@ end
 
 local function busy(mind: Mind, now: number): boolean
 	local mode = mind.mode
-	return mode == "Windup" or mode == "Air" or mode == "Pop" or mode == "Vanish" or ((mode == "Rest" or mode == "Won") and now < mind.until_)
+	return mode == "Windup" or mode == "Air" or mode == "Smoke" or mode == "Pop" or mode == "Vanish" or ((mode == "Rest" or mode == "Won") and now < mind.until_)
 end
 
 -- Called about 5 times a second.
@@ -236,6 +255,23 @@ function Hunter.think(mind: Mind, world: World)
 			return
 		end
 	end
+	if mode == "Pile" then
+		for _, person in world.people do
+			local gap = Brain.away(mind, person)
+			if gap < (if person.crouched then Hunter.Wake * 0.4 else Hunter.Wake) and Grid.sees(world.floor, mind, person) and Brain.away(person, CAPSULE) > Hunter.Stop + 4 then
+				mind.known[person.id] = { id = person.id, x = person.x, z = person.z, at = now, seen = true, gait = "Walk" }
+				mind.target, mind.lost = person.id, { x = person.x, z = person.z, at = now, dx = 0, dz = 0 }
+				face(mind, person)
+				Brain.become(mind, now, "Notice")
+				Brain.say(mind, "Spot", 60, world)
+				return
+			end
+		end
+		if now >= mind.until_ then
+			Brain.become(mind, now, "Roam")
+		end
+		return
+	end
 	if mode == "Rest" or mode == "Won" then
 		if row.pops then
 			vanish(mind, world)
@@ -269,7 +305,9 @@ function Hunter.think(mind: Mind, world: World)
 
 	if target then
 		local id = target.id
-		if mode ~= "Chase" and mode ~= "Notice" then
+		if mode == "Track" then -- there you are
+			Brain.become(mind, now, "Chase")
+		elseif mode ~= "Chase" and mode ~= "Notice" then
 			mind.target, mind.lost = id, { x = target.x, z = target.z, at = now, dx = 0, dz = 0 }
 			if row.scans then -- it has to be sure first
 				Brain.stop(mind)
@@ -286,7 +324,12 @@ function Hunter.think(mind: Mind, world: World)
 			Brain.stop(mind)
 			face(mind, target)
 			Brain.become(mind, now, "Notice")
-			Brain.say(mind, "Spot", if row.horde then 55 else 60, world) -- others of its kind come to see what is going on
+			Brain.say(mind, "Spot", if row.howls then 220 elseif row.horde then 55 else 60, world) -- others of its kind come to see what is going on
+			for _, person in if row.howls then world.people else {} do
+				if Brain.away(mind, person) < 34 then
+					table.insert(mind.events, { "Hit", person.id, "Howled" } :: any)
+				end
+			end
 			return
 		elseif mode == "Notice" then
 			face(mind, target)
@@ -310,9 +353,9 @@ function Hunter.think(mind: Mind, world: World)
 		if gap <= attack.reach and gap >= (attack.near or 0) and now >= mind.attackAt and clear then
 			mind.hit = nil
 			Brain.become(mind, now, "Windup")
-			mind.locked = nil
+			mind.locked, mind.aim, mind.sly, mind.thrown, mind.claws = nil, nil, nil, nil, nil
 			Brain.say(mind, "Attack", 50, world)
-			if attack.way ~= "Swipe" then
+			if not attack.step then
 				Brain.stop(mind)
 			end
 			return
@@ -328,8 +371,8 @@ function Hunter.think(mind: Mind, world: World)
 		end
 		if now >= mind.planAt or Brain.arrived(mind) then
 			mind.planAt = now + 0.35
-			local close = attack.way == "Leap" or attack.way == "Line"
-			if close and gap < (attack.near or 14) and clear then
+			local close = KEEPS[attack.way] or row.keeps ~= nil
+			if close and gap < (row.keeps or attack.near or 14) and clear then
 				Brain.stop(mind) -- near enough, it waits for its next turn
 			else
 				go(mind, world, target, Hunter.pace(mind, world))
@@ -344,15 +387,42 @@ function Hunter.think(mind: Mind, world: World)
 
 	if mode == "Chase" or mode == "Notice" or mode == "Scan" then
 		local lost = mind.lost or { x = mind.x, z = mind.z, at = 0, dx = 0, dz = 0 }
-		if now - lost.at > Hunter.Lose then
+		if now - lost.at > Hunter.Lose and row.smells and mind.scent and #mind.scent > 0 and mode == "Chase" then
+			Brain.become(mind, now, "Track")
+			Brain.say(mind, "Sniff", 30, world)
+		elseif now - lost.at > Hunter.Lose then
 			if Brain.away(lost, CAPSULE) < 24 then
 				leave(mind, world, 0.7)
 			else
+				if Brain.away({ x = lost.x + lost.dx * 1.5, z = lost.z + lost.dz * 1.5 }, CAPSULE) < 24 then -- home, probably
+					lost.dx, lost.dz = 0, 0
+				end
 				local id = Grid.nearest(world.floor, lost.x + lost.dx * 1.5, lost.z + lost.dz * 1.5)
 				local guess = if id and not free(mind) then Grid.at(world.floor, id) else { x = lost.x + lost.dx * 1.5, z = lost.z + lost.dz * 1.5 }
 				Brain.become(mind, now, "Search")
 				mind.until_, mind.checks = now + 9 + 2 * deep(world), 2
 				go(mind, world, guess, mind.kind.roam * 1.6)
+			end
+		end
+		return
+	end
+
+	if mode == "Track" then -- nose on the floor, one step after another
+		local scent = mind.scent
+		if now - mind.since > 14 or #scent == 0 then
+			mind.until_, mind.checks = now + 7, 1
+			Brain.become(mind, now, "Search")
+		elseif Brain.arrived(mind) or now >= mind.planAt then
+			mind.planAt = now + 1
+			while #scent > 1 and Brain.away(scent[1], mind) < 7 do
+				table.remove(scent, 1)
+			end
+			local to = table.remove(scent, 1)
+			local id = Grid.nearest(world.floor, to.x, to.z)
+			if Brain.away(to, CAPSULE) < Hunter.Door then
+				table.clear(scent)
+			elseif id then
+				go(mind, world, Grid.at(world.floor, id), Hunter.pace(mind, world) * 0.86)
 			end
 		end
 		return
@@ -416,6 +486,19 @@ function Hunter.think(mind: Mind, world: World)
 	else
 		Brain.become(mind, now, "Roam")
 		if Brain.arrived(mind) then
+			if mind.prize then
+				if Brain.away(mind.prize, mind) < 6 then
+					table.insert(mind.events, { "Loot", mind.prize.id } :: any)
+					Brain.say(mind, "Loot", 30, world)
+				end
+				mind.prize = nil
+			end
+			if row.naps and now - (mind.napAt or 0) > 14 and mind.random:NextNumber() < 0.45 and Brain.away(mind, CAPSULE) > Hunter.Door then
+				mind.napAt, mind.until_ = now, now + mind.random:NextNumber(8, 14)
+				Brain.become(mind, now, "Pile")
+				Brain.say(mind, "Fall", 30, world)
+				return
+			end
 			if not mind.pause then
 				mind.pause = now + mind.random:NextNumber(0.6, 2.4)
 				if mind.random:NextNumber() < 0.5 then
@@ -598,6 +681,10 @@ function attacks.Line(mind, world, prey, dt)
 	end
 end
 
+for way, play in Moves({ steer = steer, creep = creep, safe = safe, muzzle = muzzle, rest = rest }) do
+	attacks[way] = play
+end
+
 -- Is anybody looking at it? Then a statue is only a statue.
 function Hunter.watched(mind: Mind, world: World): boolean
 	for _, person in world.people do
@@ -629,6 +716,20 @@ function Hunter.move(mind: Mind, world: World, dt: number)
 		mind.vx, mind.vz = 0, 0
 	end
 	mind.track = if prey then { id = prey.id, x = prey.x, z = prey.z } else nil
+	if row.smells and prey then -- sneaking leaves no trail
+		local scent = mind.scent or {}
+		mind.scent = scent
+		local near = scent[#scent]
+		if not prey.crouched and (not near or Brain.away(near, prey) > 5) then
+			table.insert(scent, { x = prey.x, z = prey.z })
+			if #scent > 40 then
+				table.remove(scent, 1)
+			end
+		end
+		if mind.mode == "Chase" and Brain.away(mind, prey) < 20 then -- it does not need its nose for this
+			mind.scent = {}
+		end
+	end
 
 	if row.shy then
 		mind.still = Hunter.watched(mind, world)
@@ -641,7 +742,7 @@ function Hunter.move(mind: Mind, world: World, dt: number)
 		end
 	end
 	local mode, since = mind.mode, world.now - mind.since
-	if mode == "Windup" or mode == "Air" then
+	if mode == "Windup" or mode == "Air" or mode == "Smoke" then
 		attacks[row.attack.way](mind, world, prey, dt)
 		return
 	elseif mode == "Pop" then
@@ -664,7 +765,7 @@ function Hunter.move(mind: Mind, world: World, dt: number)
 			mind.until_ = world.now + row.peace * (1 - 0.1 * deep(world)) * (if world.rage then 0.5 else 1) * (world.ease or 1)
 		end
 		return
-	elseif mode == "Gone" or mode == "Box" then
+	elseif mode == "Gone" or mode == "Box" or mode == "Pile" then
 		return
 	end
 	if row.bursts and mode == "Chase" and (world.now - mind.chasing) % (row.bursts[1] + row.bursts[2]) > row.bursts[1] then

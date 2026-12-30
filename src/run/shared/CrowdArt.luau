@@ -1,6 +1,6 @@
 --!strict
 -- Joints, voices and stand-in shapes of every monster that Hunter plays. Figures on two legs share one skeleton. rig: which set of
--- movements in the client's Rigs brings it to life, style: what makes it move like itself. Used through CreatureArt.
+-- movements in the client's Rigs brings it to life, style: what makes it move like itself. cast: what its arms do before an attack. Used through CreatureArt.
 local BASE = "rbxasset://textures/doubleg_run/"
 local V = Vector3.new
 
@@ -104,5 +104,45 @@ return {
 		order = { "Body", "Face", "Bits" },
 		plain = { Body = { { size = V(5, 4, 5), at = V(0, 2, 0), color = "5FDB4E" } }, Face = { { size = V(2.2, 1, 0.4), at = V(0, 2.6, 2.6), color = "12161D" } }, Bits = {} },
 		sounds = voices({ Step = { "SlimeSquish", 0.5, 65 }, Spot = { "SlimeBlorp", 0.9, 110 }, Attack = { "SlimeBlorp", 0.8, 90 }, Land = { "SlimeSplat", 1, 130 }, Split = { "SlimeBlorp", 0.8, 100 }, Idle = { "SlimeSquish", 0.4, 50 } }),
+	},
+	Skeleton = {
+		rig = "Person", pace = 1.3, joints = PERSON, order = LIMBS, plain = figure("F0E4CB", "F0E4CB", "F0E4CB"), heap = true,
+		style = { warn = 0.7, arms = -0.9, bend = -0.6, hunch = 0.08, loll = 0.22, limp = 0.12, lunge = 1, stride = 0.75, cast = "Throw" },
+		sounds = voices({ Idle = { "SkeletonRattle", 0.5, 60 }, Step = { "SkeletonRattle", 0.16, 36 }, Spot = { "SkeletonSpot", 0.9, 110 }, Attack = { "BoneThrow", 0.9, 110 }, Fall = { "SkeletonRattle", 0.9, 80 }, Sniff = { "SkeletonRattle", 0.5, 60 } }),
+	},
+	Vampire = {
+		rig = "Person", pace = 1.1, joints = PERSON, order = LIMBS, plain = figure("AE98F0", "262B45", "12161D"),
+		style = { warn = 0.8, arms = -0.25, bend = -0.9, hunch = 0.02, loll = 0.04, limp = 0, lunge = 1, stride = 0.6, cast = "Cape", grin = 0.15 },
+		sounds = voices({ Spot = { "VampireHiss", 0.9, 120 }, Attack = { "VampireHiss", 0.8, 100 }, Land = { "BatsSwarm", 1, 150 }, Fed = { "VampireHiss", 0.9, 110 }, Idle = { "VampireHiss", 0.35, 55 } }),
+	},
+	Alien = {
+		rig = "Person", pace = 1.35, joints = PERSON, order = LIMBS, plain = figure("17A398", "D3D8DC", "A9B1B8"),
+		style = { warn = 2.1, arms = -0.7, bend = -0.7, hunch = 0, loll = 0.12, limp = 0, lunge = 1, stride = 0.7, cast = "Point", bounce = 0.35 },
+		sounds = voices({ Spot = { "AlienChatter", 0.9, 120 }, Attack = { "SaucerHum", 1, 150 }, Idle = { "AlienChatter", 0.5, 70 }, Sniff = { "AlienChatter", 0.6, 80 } }),
+	},
+	Werewolf = {
+		rig = "Person", pace = 0.8, joints = PERSON, order = LIMBS, plain = figure("6A4732", "E9E2CF", "22346B"),
+		style = { warn = 0.5, arms = -0.6, bend = -0.5, hunch = 0.24, loll = 0.06, limp = 0, lunge = 1, stride = 0.8, cast = "Claws", howl = 1, quad = 1 },
+		sounds = voices({ Spot = { "WolfHowl", 1, 260 }, Attack = { "WolfClaws", 1, 110 }, Sniff = { "WolfSniff", 0.8, 75 }, Idle = { "WolfSniff", 0.5, 60 } }),
+	},
+	Mummy = {
+		rig = "Person", pace = 1.35, joints = PERSON, order = LIMBS, plain = figure("F0E4CB", "E9E2CF", "F0E4CB"),
+		style = { warn = 0.85, arms = -1.35, bend = -0.1, hunch = 0.06, loll = 0.2, limp = 0.3, lunge = 1, stride = 0.45, cast = "Pull" },
+		sounds = voices({ Idle = { "MummyGroan", 0.6, 75 }, Spot = { "MummyGroan", 1, 110 }, Attack = { "MummyWrap", 1, 110 }, Sniff = { "MummyGroan", 0.5, 60 }, Step = { "ZombieStep", 0.24, 36 } }),
+	},
+	Witch = {
+		rig = "Person", pace = 1.35, joints = PERSON, order = LIMBS, plain = figure("58A852", "2B2440", "F5772A"),
+		style = { warn = 1.05, arms = -0.7, bend = -1.1, hunch = 0.2, loll = 0.12, limp = 0, lunge = 1, stride = 0.6, cast = "Throw", grin = 0.1 },
+		sounds = voices({ Spot = { "WitchCackle", 1, 140 }, Attack = { "WitchCackle", 0.6, 100 }, Idle = { "WitchCackle", 0.35, 60 } }),
+	},
+	Pirate = {
+		rig = "Person", pace = 1.2, joints = PERSON, order = LIMBS, plain = figure("E3A982", "22346B", "6E442A"),
+		style = { warn = 1.05, arms = -0.3, bend = -0.4, hunch = 0.02, loll = 0.16, limp = 0.55, lunge = 1, stride = 0.6, cast = "Command" },
+		sounds = voices({ Spot = { "PirateArr", 1, 140 }, Attack = { "CannonFire", 1, 190 }, Loot = { "ChestLoot", 0.9, 90 }, Idle = { "PirateArr", 0.4, 65 }, Sniff = { "PirateArr", 0.4, 60 } }),
+	},
+	Ninja = {
+		rig = "Person", pace = 0.95, joints = PERSON, order = LIMBS, plain = figure("22346B", "22346B", "262B45"),
+		style = { warn = 0.65, arms = 0.75, bend = -0.15, hunch = 0.3, loll = 0, limp = 0, lunge = 1, stride = 0.95, cast = "Throw", low = 0.35 },
+		sounds = voices({ Smoke = { "NinjaSmoke", 1, 110 }, Land = { "NinjaHiya", 1, 120 } }),
 	},
 } :: { [string]: any }

@@ -11,10 +11,73 @@ local sin, cos, clamp, abs = math.sin, math.cos, math.clamp, math.abs
 local turn = CFrame.Angles
 local FIGURE = { Body = true, Head = true, Jaw = true, ArmL = true, ArmR = true, ForeL = true, ForeR = true, LegL = true, LegR = true, ShinL = true, ShinR = true }
 local BOX = { Box = true, Lid = true }
+local SPARE = { ForeR = true }
 
 -- 0 to 1 while a swing comes down, and 0 again a moment later.
 local function hit(s: number, warn: number): number
 	return clamp((s - warn + 0.16) / 0.16, 0, 1) * (1 - clamp((s - warn - 0.2) / 0.4, 0, 1))
+end
+
+-- What the arms do before an attack that is thrown, cast or commanded. s: seconds since it began.
+local casts: { [string]: (Pose, any, number, number) -> () } = {}
+function casts.Throw(pose, style, s)
+	local back, down = clamp(s / (style.warn * 0.7), 0, 1), clamp((s - style.warn + 0.12) / 0.12, 0, 1)
+	pose.lean, pose.twist, pose.head = style.hunch - 0.2 * back + 0.5 * down, -0.55 * back + 1.0 * down, -0.1
+	pose.armR, pose.foreR, pose.wideR = -2.7 * back + 1.9 * down, -1.1 * back + 0.9 * down, 0.35 * back
+	pose.armL, pose.foreL, pose.jaw = -1.2 * back + 0.9 * down, -0.2, 0.35
+end
+function casts.Cape(pose, _, s) -- one last bow, and the cape opens
+	local open = clamp(s / 0.45, 0, 1)
+	pose.lean, pose.head, pose.jaw, pose.lift = 0.3 * sin(open * math.pi), -0.1, 0.7 * open, 0.5 * clamp(s - 0.4, 0, 1)
+	pose.armL, pose.armR, pose.wideL, pose.wideR, pose.foreL, pose.foreR = -0.6 * open, -0.6 * open, 1.5 * open, 1.5 * open, -0.3, -0.3
+end
+function casts.Point(pose, _, s, t) -- up there!
+	pose.lean, pose.head, pose.look, pose.jaw, pose.lift = -0.12, -0.42, 0, 0.2 + 0.2 * abs(sin(t * 9)), abs(sin(t * 7)) * 0.14
+	pose.armR, pose.foreR, pose.wideR, pose.armL, pose.foreL, pose.wideL = -2.85 + sin(t * 12) * 0.08, 0, 0.12, -0.5, -1.5, 0.3
+end
+function casts.Claws(pose, style, s) -- left, right, left
+	local turnNo = clamp(math.floor((s - style.warn + 0.24) / 0.42), 0, 2)
+	local part = clamp((s - style.warn + 0.24 - turnNo * 0.42) / 0.3, 0, 1)
+	local up, slash = -2.5, -2.5 + 3 * part * part
+	pose.lean, pose.head, pose.jaw = style.hunch + 0.12 + 0.25 * part, -0.25, 0.75
+	pose.armL, pose.armR = if turnNo % 2 == 0 then slash else up, if turnNo % 2 == 1 then slash else up
+	pose.wideL, pose.wideR, pose.foreL, pose.foreR = 0.4, 0.4, -0.5, -0.5
+	pose.twist = (if turnNo % 2 == 0 then -1 else 1) * (0.5 * part - 0.2)
+end
+function casts.Pull(pose, style, s)
+	local out, pull = clamp((s - style.warn + 0.15) / 0.15, 0, 1), clamp((s - style.warn - 0.1) / 0.25, 0, 1)
+	pose.lean, pose.head, pose.jaw = 0.1 + 0.25 * out - 0.6 * pull, -0.1, 0.4
+	pose.armR, pose.foreR = -1.1 - 0.5 * out + 0.9 * pull, -1.2 + 1.2 * out - 1.7 * pull
+	pose.armL, pose.foreL, pose.twist = -0.9 - 0.4 * pull, -1 - 0.5 * pull, -0.3 + 0.6 * out - 0.8 * pull
+end
+function casts.Command(pose, style, s) -- fire!
+	local up, down = clamp(s / (style.warn * 0.5), 0, 1), clamp((s - style.warn + 0.1) / 0.12, 0, 1)
+	pose.lean, pose.head, pose.jaw = -0.14 * up + 0.3 * down, -0.12, 0.2 + 0.5 * down
+	pose.armR, pose.foreR, pose.wideR = -2.9 * up + 1.4 * down, -0.1, 0.12
+	pose.armL, pose.foreL, pose.wideL = -0.2, -1.3, 0.5 -- the other hand on his hip
+end
+
+-- A heap of bones: where each joint lies on the floor, and which way it points.
+local flat = turn(math.pi / 2, 0, 0)
+local HEAP = {
+	Body = CFrame.new(0, 0.8, -0.4) * turn(0, 0.25, 0) * flat, Head = CFrame.new(0.3, 0.05, 1.7) * turn(0, 0.45, 0) * turn(0, 0, 0.16),
+	ArmL = CFrame.new(1.5, 0.3, 0.5) * turn(0, 0.6, 0) * flat, ArmR = CFrame.new(-1.4, 0.3, -0.4) * turn(0, -0.9, 0) * flat, ForeL = CFrame.new(1.2, 0.35, 1.9) * turn(0, 2, 0) * flat, ForeR = CFrame.new(-1.5, 0.35, 1.2) * turn(0, -2.2, 0) * flat,
+	LegL = CFrame.new(0.9, 0.35, -1) * turn(0, 0.5, 0) * flat, LegR = CFrame.new(-0.8, 0.35, -1.1) * turn(0, -0.3, 0) * flat, ShinL = CFrame.new(2, 0.4, -0.5) * turn(0, 1.3, 0) * flat, ShinR = CFrame.new(-2, 0.4, -0.7) * turn(0, -1.6, 0) * flat,
+} :: { [string]: CFrame }
+local heaps: { [any]: { [string]: CFrame } } = {}
+local function heap(art: any): { [string]: CFrame } -- the same, as turns of the joints
+	local bends, placed = heaps[art], {}
+	if not bends then
+		bends = {}
+		heaps[art] = bends
+		for _, name in art.order do
+			local info = art.joints[name]
+			local under = (if info.parent then placed[info.parent] else CFrame.identity) * CFrame.new(info.at)
+			bends[name] = if HEAP[name] then under:Inverse() * HEAP[name] else CFrame.identity
+			placed[name] = under * bends[name] * CFrame.new(-info.at)
+		end
+	end
+	return bends
 end
 
 local Person = {}
@@ -24,8 +87,9 @@ function Person.pose(animal: any, speed: number): Pose
 	local talk = math.max(0, 1 - (animal.clock - animal.say) / 0.7)
 	local pose: Pose = {
 		lift = sin(t * 1.8) * 0.02, low = 0.04, lean = style.hunch, roll = sin(t * 0.9) * 0.03, twist = 0, head = -style.hunch * 0.6, look = sin(t * 0.6) * 0.25, tilt = sin(t * 0.8) * style.loll,
-		jaw = 0.05 + talk * (0.35 + 0.15 * sin(t * 24)), armL = sin(t * 1.3) * 0.05, armR = -sin(t * 1.3) * 0.05, wideL = 0.12, wideR = 0.12, foreL = -0.15, foreR = -0.15, stride = 0, limp = 0,
+		jaw = 0.05 + talk * (0.35 + 0.15 * sin(t * 24)), armL = sin(t * 1.3) * 0.05, armR = -sin(t * 1.3) * 0.05, wideL = 0.12, wideR = 0.12, foreL = -0.15, foreR = -0.15, stride = 0, limp = 0, pile = 0,
 	}
+	pose.low += style.low or 0
 	if speed > 0.8 then
 		pose.stride = clamp(style.stride * (0.55 + speed / 22), 0, 1)
 		pose.lift = abs(cos(step)) * (0.05 + speed * 0.006) * (1 + (style.bounce or 0) * 2)
@@ -40,11 +104,21 @@ function Person.pose(animal: any, speed: number): Pose
 		local up = sin(math.min(s / 0.3, 1) * math.pi * 0.5)
 		pose.lean, pose.head, pose.look, pose.tilt, pose.jaw = -0.18 * up, -0.12, 0, 0, 0.55
 		pose.armL, pose.armR, pose.wideL, pose.wideR = -1.9 * up, -1.9 * up, 0.55, 0.55
+		if style.howl then -- to the moon, wherever that is in here
+			pose.lean, pose.head, pose.jaw = -0.3 * up, -0.85 * up + sin(t * 26) * 0.02, 0.75
+			pose.armL, pose.armR, pose.wideL, pose.wideR, pose.foreL, pose.foreR = 0.35 * up, 0.35 * up, 0.6, 0.6, -0.9, -0.9
+		elseif animal.art.heap then
+			pose.pile = clamp(1 - s / 0.55, 0, 1)
+		end
 	elseif mode == "Chase" then
 		pose.lean, pose.head, pose.look = style.hunch + clamp(speed / 60, 0, 0.35), -0.2, 0
 		pose.jaw = math.max(pose.jaw, 0.18 + (style.grin or 0) + 0.1 * sin(step * 2))
 		pose.armL, pose.armR = reach + sin(step) * 0.16 * (1 + (style.bounce or 0) * 3), reach * 0.92 - sin(step) * 0.16 * (1 + (style.bounce or 0) * 3)
 		pose.foreL, pose.foreR = style.bend, style.bend * 1.4
+	elseif mode == "Pile" then
+		pose.pile = clamp(s / 0.25, 0, 1)
+	elseif mode == "Windup" and style.cast then
+		casts[style.cast](pose, style, s, t)
 	elseif mode == "Windup" then
 		local back, down = clamp(s / (style.warn * 0.7), 0, 1), hit(s, style.warn)
 		pose.lean, pose.head, pose.jaw = style.hunch - 0.25 * back + 0.75 * down, -0.15, 0.5
@@ -56,6 +130,11 @@ function Person.pose(animal: any, speed: number): Pose
 	elseif mode == "Won" then
 		pose.lean, pose.head, pose.jaw, pose.lift = -0.15, -0.3, 0.2 + math.max(0, sin(t * 13)) * 0.35, abs(sin(t * 6.5)) * 0.18
 		pose.armL, pose.armR, pose.wideL, pose.wideR, pose.foreL, pose.foreR = -0.5, -0.5, 0.35, 0.35, -1.5, -1.5
+	end
+	if style.quad and speed > 6 and (mode == "Chase" or mode == "Track") then -- on all fours it is faster
+		pose.lean, pose.low, pose.head, pose.look = 1.12, 0.35, if mode == "Track" then -0.35 + sin(t * 11) * 0.05 else -0.75, if mode == "Track" then sin(t * 3) * 0.4 else 0
+		pose.lift, pose.twist, pose.wideL, pose.wideR = abs(sin(step)) * 0.4, 0, 0.05, 0.05
+		pose.armL, pose.armR, pose.foreL, pose.foreR = -0.3 - sin(step) * 0.75, -0.3 + sin(step) * 0.75, -0.2, -0.2
 	end
 	if animal.art.shy then -- it only ever changes while nobody sees it, see CreatureController
 		local pick, near = animal.freeze % 4, animal.near < 22
@@ -100,7 +179,18 @@ function Person.turns(animal: any, pose: Pose): ({ [string]: CFrame }, { [string
 		ForeR = turn(pose.foreR, 0, 0),
 		LegL = legL, LegR = legR, ShinL = shinL, ShinR = shinR,
 	}
+	if pose.pile > 0.005 then
+		for name, down in heap(animal.art) do
+			bend[name] = (bend[name] or CFrame.identity):Lerp(down, pose.pile)
+		end
+	end
 	if not animal.art.boxed then
+		local cast, since = animal.art.style.cast, animal.clock - animal.since
+		if animal.mode == "Smoke" or (animal.mode == "Air" and cast == "Cape") then -- see CurseController
+			return bend, FIGURE
+		elseif animal.art.heap and animal.mode == "Windup" and since > animal.art.style.warn then -- its arm is on its way
+			return bend, SPARE
+		end
 		return bend, nil
 	end
 	local mode, s, t = animal.mode, animal.clock - animal.since, animal.clock

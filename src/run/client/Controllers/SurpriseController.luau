@@ -22,6 +22,9 @@ local HIGH = { Rubble = 21, Parcel = 60, Meteor = 75 } :: { [string]: number }
 local FALL = { Rubble = 0.45, Parcel = 1.6, Meteor = 0.8 } :: { [string]: number } -- the last part of the wait, in which it can be seen coming down
 local HEAVY = { Step = true, Bite = true } :: { [string]: boolean }
 
+local LANES = { Beam = true, Zap = true, Bone = true, Bats = true, Star = true, Wrap = true } :: { [string]: boolean } -- marked as a strip
+local QUIET = { Abduct = true, Brew = true, Ball = true, Ambush = true } :: { [string]: boolean } -- what happens there is drawn by CurseController
+
 local BLUE = Color3.fromHex("38B0FF")
 local HOT = Color3.fromHex("FF7A1F")
 
@@ -154,7 +157,7 @@ local function add(zone: Instance)
 	local marks: { BasePart }, ring: UIStroke?, glow: PointLight? = {}, nil, nil
 	if kind == "Sweep" then
 		marks = sweep(zone)
-	elseif kind == "Beam" or kind == "Zap" then
+	elseif LANES[kind] then
 		marks = lane(zone, radius)
 	elseif kind ~= "Burn" then
 		local disc
@@ -196,7 +199,12 @@ local function crash(fall: Fall)
 		Sfx.at(fall.at, "KaijuTail", 1, 260)
 		MoodController.Thump(math.clamp(1.1 - near(fall.at) / 120, 0, 1))
 		return
-	elseif fall.kind == "Beam" then
+	elseif fall.kind == "Beam" or (LANES[fall.kind] and fall.kind ~= "Zap") then
+		return
+	elseif QUIET[fall.kind] then
+		for _, mark in fall.marks do
+			mark:Destroy()
+		end
 		return
 	elseif fall.kind == "Zap" then -- a flash along the line
 		local from, to = fall.at + Vector3.yAxis * 2.6, (fall.zone:GetAttribute("To") :: Vector3) + Vector3.yAxis * 2.6
@@ -257,7 +265,7 @@ local function draw(now: number)
 	for zone, fall in falls do
 		local left = fall.lands - now
 		local done = math.clamp(1 - left / math.max(0.1, fall.lands - fall.from), 0, 1)
-		if fall.kind == "Sweep" or fall.kind == "Beam" or fall.kind == "Zap" then -- fades in, then goes out where it has passed
+		if fall.kind == "Sweep" or LANES[fall.kind] then -- fades in, then goes out where it has passed
 			local passed = math.clamp(-left / math.max(0.1, fall.over - fall.lands), 0, 1)
 			local blink = if left > 0 then 0.8 - 0.35 * done - (if left < 0.4 then 0.2 else 0) else 0.45
 			for i, mark in fall.marks do

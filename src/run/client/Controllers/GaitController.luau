@@ -35,7 +35,7 @@ local function set(new: string, hold: boolean?)
 		State.ask("Gait", new)
 	end
 	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
-	if humanoid and not (new == "Sprint" and player:GetAttribute("Spent")) then
+	if humanoid and not (new == "Sprint" and (player:GetAttribute("Spent") or player:GetAttribute("Frog"))) then
 		local speed = (RunConfig.Speed :: any)[new] -- at once, without waiting for the server
 		local sheet = State.list("Sheet")
 		humanoid.WalkSpeed = (if player:GetAttribute("Carrying") then math.min(speed, RunConfig.Speed.Carry) else speed) * (if sheet and State.get("Phase") == "Contract" then Problems.factor(sheet.twists, "legs") else 1) * (player:GetAttribute("Pace") or 1)
@@ -180,7 +180,7 @@ function GaitController.Start()
 		end
 		-- A lost message would leave the server with the wrong gait, so say it again.
 		local known = player:GetAttribute("Gait")
-		wrong = if known and known ~= want and not (want == "Sprint" and (player:GetAttribute("Spent") or player:GetAttribute("Carrying"))) then wrong + 1 else 0
+		wrong = if known and known ~= want and not (want == "Sprint" and (player:GetAttribute("Spent") or player:GetAttribute("Carrying") or player:GetAttribute("Frog"))) then wrong + 1 else 0
 		if wrong > 7 then
 			wrong = 0
 			State.ask("Gait", want)

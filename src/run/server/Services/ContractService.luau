@@ -9,6 +9,7 @@ local CapsuleService = require(script.Parent.CapsuleService)
 local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local CreatureArt = require(ReplicatedStorage.Run.CreatureArt)
 local CreatureService = require(script.Parent.CreatureService)
+local CurseService = require(script.Parent.CurseService)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local GiantService = require(script.Parent.GiantService)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
@@ -211,6 +212,7 @@ function ContractService.Unload()
 	SurpriseService.Unload()
 	GiantService.Unload()
 	StrikeService.Unload()
+	CurseService.Unload()
 	CreatureService.Unload()
 	SmashService.Unload()
 	ShiftService.Unload()
@@ -326,6 +328,7 @@ function ContractService.Load(newSheet: any)
 	if map.calm then
 		SmashService.Load(map, sheet.seed)
 		bird = CreatureService.Load(map, sheet.seed, sheet.depth, { slick = has("Slippery"), dark = has("Blackout"), echo = has("Echoes"), rage = has("Rage"), double = has("Double"), pace = Problems.factor(sheet.twists, "beasts"), sight = Problems.factor(sheet.twists, "sight"), loud = Problems.factor(sheet.twists, "loud") }, sheet.monster, sheet.spec.target, sheet.size)
+		CurseService.Load(map, sheet.monster, Random.new(sheet.seed + 77))
 		TrickService.Load(map, sheet.spec.target, bird :: Model, sheet.seed, sheet.depth)
 		ShiftService.Load(map, sheet.seed)
 		PlaceService.Load(map, sheet.spec.location, sheet.seed)
@@ -442,14 +445,17 @@ local function strike(player: Player, how: string, away: Vector3)
 	if not ContractService.IsOpen() or not root or not humanoid or now - (hitAt[player] or 0) < RunConfig.HitRest or CapsuleService.Contains(root.Position) then
 		return
 	end
-	hitAt[player] = now
 	local hurts = Kinds.Hurts[how]
-	humanoid:TakeDamage(hurts[1])
+	if hurts[1] > 0 then -- a howl is only a howl
+		hitAt[player] = now
+		humanoid:TakeDamage(hurts[1])
+	end
 	if hurts.slow then
 		player:SetAttribute("SlowUntil", now + hurts.slow)
 	end
 	if humanoid.Health > 0 then
 		StateService.Tell(player, how, away)
+		CurseService.Struck(player, how)
 	end
 end
 
@@ -533,12 +539,13 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	ProblemService.Step(now)
 	TrickService.Step(now, ContractService.Target(), carrier)
 	StrikeService.Step(now)
+	CurseService.Step(now)
 	local result = Contract.watch(round, now, count(crew))
 	return if result == "search" or result == "returning" then nil else result
 end
 
 -- Something fell on somebody. The same short mercy as after a bite.
-local function crush(player: Player, damage: number, why: string)
+local function crush(player: Player, damage: number, why: string, away: Vector3?)
 	local now = workspace:GetServerTimeNow()
 	local humanoid = Body.humanoid(player)
 	if ContractService.IsOpen() and humanoid and now - (hitAt[player] or 0) >= RunConfig.HitRest then
@@ -549,7 +556,8 @@ local function crush(player: Player, damage: number, why: string)
 			player:SetAttribute("SlowUntil", now + hurts.slow)
 		end
 		if humanoid.Health > 0 then
-			StateService.Tell(player, why)
+			StateService.Tell(player, why, away)
+			CurseService.Struck(player, why)
 		end
 	end
 end
@@ -573,7 +581,7 @@ function ContractService.Start()
 	CreatureService.Strike = function(one, power)
 		StrikeService.Add({
 			kind = one.kind, x = one.x, z = one.z, toX = one.toX, toZ = one.toZ, radius = one.radius, lands = workspace:GetServerTimeNow() + one.wait,
-			hurts = Kinds.Hurts[one.why][1], why = one.why, power = power,
+			hurts = Kinds.Hurts[one.why][1], why = one.why, power = power, lasts = one.lasts, fromX = one.fromX, fromZ = one.fromZ,
 		})
 	end
 	StateService.Look.OnServerEvent:Connect(CreatureService.Looks)
