@@ -87,11 +87,11 @@ Trouble 4 comes when the target is caught, or shortly before the time runs out. 
 
 ## 7. A small door with a lot behind it (proposal, 30 December 2026)
 
-Thac's idea: a pyramid in the desert that players enter by holding a key, much larger inside than outside. Not decided yet. It can become a habit of places where it suits.
+Thac's idea: a pyramid in the desert that players enter by holding a key, much larger inside than outside. See the [picture](../../assets/previews/Concept_Pyramid_A.png). Not decided yet. It can become a habit of places where it suits.
 
 - The inside is built from the seed, apart from the map but in the same server, so nobody waits for a loading screen.
 - The contract clock keeps running. Going in is optional and never needed to finish.
-- It has no monster of its own. The hunter of the contract can follow whoever it saw going in. If it is a mummy, it starts inside.
+- The hunter of the contract can follow whoever it saw going in. What lives inside anyway is a local, see part 8.
 - At the end lies the treasure of the place. Taking it makes the way out harder.
 - Two players make it faster, one player can do all of it.
 - Whoever is still inside when the capsule leaves counts as left behind, and is told so in time.
@@ -106,6 +106,39 @@ Thac's idea: a pyramid in the desert that players enter by holding a key, much l
 | Circus | A tiny clown car with a huge inside |
 | Museum | A painting to step into |
 | Supermarket, back office, school, hospital, prison, mansion, station | Already full of rooms. They get something else. |
+
+## 8. Locals: what lives in a place anyway
+
+Thac on 30 December 2026: a place may have monsters of its own, next to the one from the contract, as long as they fit the theme. Everything has to stay unique, also when somebody types the monster that would live there.
+
+| | Hunter from the contract | Local |
+| --- | --- | --- |
+| Where | Everywhere | Stays in its own corner, such as the dunes or the pyramid |
+| What it can do | Its whole set of attacks | One trick, easy to learn |
+| Beating it | Nerve, trophy | It can be avoided, chased off or used against the hunter |
+
+**Never the same thing twice.** Three rules, checked by a test over all mixes of place and monster:
+
+1. A local is never one of the monsters somebody can type. The pyramid gets scarabs and stone guards, not a mummy.
+2. Whoever types the monster that belongs there gets the **home version** of it. A mummy in the desert is the Pharaoh: gold mask, sleeps in the sarcophagus, wakes when the treasure is touched, has one extra attack and drops a better trophy. It is still the only mummy.
+3. If a new word ever matches a local, that place uses its second local in that contract.
+
+| Place | Local, a proposal until there is a picture | Home version of |
+| --- | --- | --- |
+| Desert | Sand worm that only feels footsteps. Scarabs in the pyramid. | Mummy: the Pharaoh |
+| Beach | Giant crab that walks sideways and pinches loot | Pirate: the captain of the wreck. Shark: swims when the tide is in. |
+| Forest | A tree stump that moves when nobody looks at it | Bear: with a den. Werewolf: at full moon. |
+| Castle | An empty suit of armour that guards one door | Dragon: lies on the treasure |
+| Museum | A painting that follows you with its eyes and pulls you in | Dinosaur: steps down from its stand |
+| Circus | A mime whose invisible walls are real | Clown: the ringmaster |
+| City | Pigeons that steal loot out of your hands | Kaiju: walks between the towers |
+| Supermarket | A trolley with a mind of its own | |
+| School | The bell. Whoever runs in the corridor afterwards gets detention. | |
+| Hospital | A runaway bed | Zombies: the night shift |
+| Prison | A searchlight | |
+| Mansion | A chandelier that waits above you | Ghost, vampire: the owner of the house |
+| Station | A jellyfish that drifts through the rooms without gravity | Alien, robot: the crew that stayed |
+| Back office | A photocopier that copies you. The copy walks around and confuses the crew. | |
 
 ## Fair for everybody
 

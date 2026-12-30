@@ -363,8 +363,8 @@ def vase(x, y, z, r, h, m):
 def trading():
     """An adobe house. The walls and the door stay where the safe rooms have them."""
     shell = S.block((0, 2.6, 5.4), (38, 32.6, 14.6), 1.25)
-    parapet = S.block((0, 2.6, 13.4), (35.2, 29.6, 3.4), .4)
-    room = S.block((0, 2.5, 5.4), (35.9, 30.6, 13), .3)
+    parapet = S.block((0, 2.6, 14.2), (35.2, 29.6, 3), .4)       # leaves a roof between itself and the room
+    room = S.block((0, 2.5, 5.2), (35.9, 30.6, 13), .3)
     holes = [S.block((0, -14, 4.1), (5.7, 6, 9), .15)]
     holes += [S.block((s*11.4, -14, 6.6), (3, 6, 3.2), .15) for s in sides2]+[S.block((x, 18.6, 7.4), (3.6, 6, 2.6), .15) for x in (-9, 9)]
     bumps = [S.block((x, y, 13.4), (w, 2.4, 2.6), .7) for x, y, w in ((-18+1.6, -12.4, 3.6), (18-1.6, -12.4, 3.6), (-7.6, -12.4, 5), (7.4, -12.5, 4.4))]
@@ -374,10 +374,10 @@ def trading():
     # Beams go right through and look out over the door
     for x in (-15.6, -11.8, -8, -4.2, 4.2, 8, 11.8, 15.6):
         cyl((x, -14.4, 10.5), .56, 3.2, dark, (90, 0, 0), .08, 10)
-        cyl((x, 2.5, 11.35), .42, 31, wood, (90, 0, 0), 0, 8)
+        cyl((x, 2.5, 11.15), .42, 31, wood, (90, 0, 0), 0, 8)
     for s in sides2:
         for y in (-9, -4.4, .2, 4.8, 9.4, 14):
-            cyl((s*18.9, y, 10.5), .52, 1.9, dark, (0, 90, 0), .08, 10)
+            cyl((s*18.7, y, 10.5), .52, 1.4, dark, (0, 90, 0), .08, 10)
         for t in ("l", "r"):
             x = s*11.4+(1.62 if t == "r" else -1.62)
             plank(x, -13.6, 6.6, .3, .7, 3.6, dark, .04)
@@ -468,7 +468,6 @@ def pump():
         for z in (.8, 3.2, 5.6):
             lathe([(3.36, z-.2), (3.47, z-.16), (3.47, z+.16), (3.36, z+.2)], iron, n=16)
         lathe([(3.75, 6.6), (3.75, 6.85), (.6, 8.4), (.5, 8.9), (0, 9)], ["woodD:wood", "brick:rust", iron, iron], n=16, angle=20)
-        lathe([(0, 6.6), (3.75, 6.6)], dark, n=16)
     pts = [(8.6, 0, 13), (9.8, 0, 13), (10.1, 0, 12.7), (10.1, 0, 1.2), (10.1, -.4, .7), (10.1, -1.4, .7)]
     sweep(pts, .42, iron, 8)
     for z in (4, 8.6, 12.3):
