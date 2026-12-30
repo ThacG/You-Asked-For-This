@@ -158,7 +158,7 @@ local SUITES: { [string]: () -> string } = {
 	end,
 }
 
-local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City", "Beach", "Museum", "Circus", "Castle", "Cavern" }
+local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "Beach", "Museum", "Circus", "Castle", "Cavern" }
 for _, id in PLACES do
 	SUITES[`maze-{string.lower(id)}`] = function()
 		return load("tests/maze.luau")(load(maze).of(id), 40, load(`{RUN}/Furniture.luau`).List)
@@ -199,7 +199,7 @@ end
 for id in load(`{SERVER}/Open/Lands.luau`).List do
 	local land = load(field).of(id)
 	local prefix = if id == "Desert" then "open-" else "open-" .. string.lower(id) .. "-"
-	for _, name in { "Zombie", "Dragon", "Snake", "Bees", "Ninja", "Yeti" } do
+	for _, name in { "Zombie", "Dragon", "Snake", "Bees", "Ninja", "Yeti", "Goose" } do
 		for tail, part in { [""] = "usual", ["-endless"] = "endless" } do
 			SUITES[`{prefix}hunter-{string.lower(name)}{tail}`] = function()
 				return load("tests/hunters.luau")(land, creatures, load(`{SERVER}/Smash.luau`), name, part)
@@ -237,7 +237,7 @@ for _, part in { "solo, careful", "two, careful", "four, careful", "brave", "rag
 	end
 end
 
-for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot", "Slime", "Skeleton", "Vampire", "Alien", "Werewolf", "Mummy", "Witch", "Pirate", "Ninja", "Dragon", "Bear", "Gorilla", "Snake", "Bees", "Wizard", "Devil", "Yeti", "Doppelganger", "Brainrot" } do
+for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot", "Slime", "Skeleton", "Vampire", "Alien", "Werewolf", "Mummy", "Witch", "Pirate", "Ninja", "Dragon", "Bear", "Gorilla", "Snake", "Bees", "Wizard", "Devil", "Yeti", "Doppelganger", "Brainrot", "Goose" } do
 	for where, map in { [""] = layout, ["maze-"] = maze } do
 		SUITES[`{where}hunter-{string.lower(name)}`] = function()
 			return load("tests/hunters.luau")(load(map), creatures, load(`{SERVER}/Smash.luau`), name)
@@ -254,6 +254,10 @@ for _, part in { "", "small a", "small b", "small c", "small d", "big a", "big b
 end
 SUITES["giant-sizes"] = function()
 	return load("tests/giant.luau")(load(layout), load(maze), load(creatures.Giant), "sizes")
+end
+
+SUITES.goose = function()
+	return load("tests/goose.luau")(load(layout), creatures)
 end
 
 SUITES.ages = function()
@@ -743,6 +747,9 @@ SUITES.travel = function() -- with pretend time, so the waiting between two tele
 		return test(modules)
 	end, 600)
 end
+later("city", function(test)
+	return test(node(RUN), node(SERVER), load(field))
+end)
 later("trades", function(test)
 	return test(node(RUN), theatre, node("src/common/shared").Items)
 end)

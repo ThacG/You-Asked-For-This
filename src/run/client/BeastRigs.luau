@@ -1,5 +1,5 @@
 --!strict
--- How the dragon, the snake and the bees move. The same kind of thing as in Rigs, for bodies that share nothing with anybody.
+-- How the dragon, the snake, the bees and the goose move. The same kind of thing as in Rigs, for bodies that share nothing with anybody.
 local BeastRigs = {}
 
 type Pose = { [string]: number }
@@ -215,6 +215,58 @@ function Bees.turns(animal: any, _: Pose): { [string]: CFrame }
 	return bend
 end
 
-BeastRigs.All = { Dragon = Dragon, Snake = Snake, Bees = Bees } :: { [string]: any }
+-- Goose -------------------------------------------------------------------------------------------------------
+-- The neck does the talking: tall when it is offended, long and flat when it comes for you.
+
+local Goose = {}
+function Goose.pose(animal: any, speed: number): Pose
+	local mode, t, s = animal.mode, animal.clock + animal.seed, animal.clock - animal.since
+	local step, talk = animal.phase, math.max(0, 1 - (animal.clock - animal.say) / 0.5)
+	local pose: Pose = { lift = sin(t * 1.7) * 0.03, lean = 0, roll = 0, low = 0.05 * sin(t * 1.1), high = 0, head = 0, look = sin(t * 0.7) * 0.45, tilt = 0, beak = talk * 0.55, wings = 0, flap = 0, stride = 0 }
+	if speed > 0.8 then -- it waddles
+		pose.stride, pose.lift, pose.roll = clamp(0.3 + speed / 32, 0, 0.85), abs(sin(step)) * 0.12, sin(step) * 0.1
+		pose.high, pose.look = -0.12 + sin(step * 2) * 0.14, pose.look * 0.4
+	end
+	if mode == "Search" or mode == "Investigate" then
+		pose.low, pose.high, pose.head, pose.look = 0.55, 0.3, -0.5, sin(t * 1.9) * 0.7
+	elseif mode == "Notice" then -- as tall and as wide as it gets
+		local up = sin(math.min(s / 0.35, 1) * math.pi / 2)
+		pose.lean, pose.low, pose.high, pose.head, pose.wings, pose.flap, pose.beak, pose.look = -0.14 * up, -0.12, -0.05, 0.1, up, 0.12, 0.6, 0
+	elseif mode == "Chase" then
+		pose.lean, pose.low, pose.high, pose.head, pose.wings, pose.flap, pose.beak, pose.look = 0.16, 0.85, 0.35, -1.15, 0.45, 0.2, math.max(pose.beak, 0.3), 0
+	elseif mode == "Windup" then
+		local warn = animal.art.style.warn
+		local back, out = clamp(s / (warn * 0.7), 0, 1), clamp((s - warn + 0.12) / 0.12, 0, 1)
+		pose.lean, pose.low, pose.high, pose.head = 0.05 - 0.15 * back + 0.35 * out, -0.35 * back + 1.5 * out, 0.75 * back - 0.45 * out, -0.35 * back - 0.6 * out
+		pose.wings, pose.beak, pose.look = 0.5 + 0.4 * back, 0.7 * back * (1 - out), 0
+	elseif mode == "Flee" then -- proud of itself
+		pose.lean, pose.low, pose.high, pose.head, pose.wings, pose.flap, pose.beak = -0.06, -0.18, 0.1 + sin(step * 2) * 0.1, -0.1, 0.75, 0.4, 0.18 + talk * 0.4
+		pose.look = 0
+	elseif mode == "Won" or mode == "Rest" then
+		pose.low, pose.high, pose.head, pose.wings, pose.beak, pose.tilt = -0.1, 0.05, -0.15 + sin(t * 9) * 0.1, 0.3, 0.25 + abs(sin(t * 9)) * 0.25, sin(t * 4) * 0.12
+	elseif mode == "Stunned" then
+		pose.low, pose.high, pose.head, pose.roll, pose.beak = 0.7 + sin(t * 3) * 0.1, 0.5, 0.3, sin(t * 3) * 0.08, 0.3
+	end
+	return pose
+end
+
+function Goose.turns(animal: any, pose: Pose): { [string]: CFrame }
+	local step, beat = animal.phase, sin(animal.clock * 26) * pose.flap
+	local function leg(side: number): (CFrame, CFrame)
+		local at = step + (if side > 0 then 0 else math.pi)
+		local swing, up = -sin(at) * pose.stride, math.max(0, cos(at)) * pose.stride
+		return CFrame.new(0, up * 0.55, 0) * turn(swing, 0, 0), turn(-swing + up * 0.6, 0, 0) -- the foot stays flat, and hangs while it is in the air
+	end
+	local legL, footL = leg(1)
+	local legR, footR = leg(-1)
+	local open = pose.wings * 1.15 + beat
+	return {
+		Body = CFrame.new(0, pose.lift, 0) * turn(pose.lean, 0, pose.roll),
+		NeckA = turn(pose.low - pose.lean, pose.look * 0.3, -pose.roll), NeckB = turn(pose.high, pose.look * 0.3, 0), Head = turn(pose.head, pose.look * 0.5, pose.tilt), Beak = turn(pose.beak, 0, 0),
+		WingL = turn(0, -pose.wings * 0.5, open), WingR = turn(0, pose.wings * 0.5, -open), LegL = legL, LegR = legR, FootL = footL, FootR = footR,
+	}
+end
+
+BeastRigs.All = { Dragon = Dragon, Snake = Snake, Bees = Bees, Goose = Goose } :: { [string]: any }
 
 return BeastRigs

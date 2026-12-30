@@ -1,9 +1,8 @@
 --!strict
--- The city's traffic: tunnels that blink and honk, headlights, and cars that squeeze out of one wall and into another. PlaceService
--- decides when and whom they hit, see Lanes. Every client draws its own cars from the server's clock.
+-- The city's traffic: a honk, red lights along the kerb, headlights, and cars that come out of one tunnel and leave through another.
+-- PlaceService decides when and whom they hit, see Roads. Every client draws its own cars from the server's clock.
 local CollectionService = game:GetService("CollectionService")
 local Debris = game:GetService("Debris")
-local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
@@ -14,70 +13,59 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local TrafficController = {}
 
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
+local Roads = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Roads"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local RED = Color3.fromHex("FF3B2E")
-local PITCH = { CarTaxi = 1, CarPolice = 1.12, CarVan = 1.3, CarBus = 0.72 } :: { [string]: number }
+local PITCH = { CityTaxi = 1, CityVan = 1.3, CityBus = 0.72 } :: { [string]: number }
 
-type Piece = { part: BasePart, size: Vector3, centre: Vector3 }
+local OLD = { CityTaxi = "CarTaxi", CityVan = "CarVan", CityBus = "CarBus" } :: { [string]: string } -- the first models, until the new ones are there
+
+type Piece = { part: BasePart, centre: Vector3 }
 type Car = {
-	mark: Instance, folder: Folder, pieces: { Piece }, long: number, from: Vector3, way: CFrame, far: number, starts: number, speed: number,
-	lamps: BasePart, road: BasePart?, tunnels: { BasePart }, light: PointLight, honked: boolean, passed: boolean, puffAt: number,
+	mark: Instance, folder: Folder, pieces: { Piece }, kind: string, long: number, from: Vector3, ahead: Vector3, right: Vector3, far: number,
+	round: number?, starts: number, speed: number, lamps: BasePart, marks: { BasePart }, light: PointLight, honked: boolean, passed: boolean, puffAt: number,
 }
 local cars: { [Instance]: Car } = {}
 
-local function build(kind: string, home: Folder): ({ Piece }, number)
-	local list: { Piece }, long = {}, 0
-	local pieces = ReplicatedStorage:FindFirstChild("CityPieces")
-	for _, ready in if pieces then pieces:GetChildren() else {} do
-		if ready.Name == kind and ready:IsA("BasePart") then
-			local part = ready:Clone()
-			local centre = ready:GetAttribute("Centre") :: Vector3
-			part.Parent = home
-			table.insert(list, { part = part, size = part.Size, centre = centre })
-			long = math.max(long, (math.abs(centre.Z) + part.Size.Z / 2) * 2)
+local function build(kind: string, home: Folder): { Piece }
+	local list: { Piece } = {}
+	local new, old = ReplicatedStorage:FindFirstChild("TownPieces"), ReplicatedStorage:FindFirstChild("CityPieces")
+	for _, set in { { from = new, name = kind }, { from = old, name = OLD[kind] } } do
+		for _, ready in if set.from and #list == 0 then set.from:GetChildren() else {} do
+			if ready.Name == set.name and ready:IsA("BasePart") then
+				local part = ready:Clone()
+				part.Parent = home
+				table.insert(list, { part = part, centre = ready:GetAttribute("Centre") :: Vector3 })
+			end
 		end
 	end
 	if #list == 0 then
-		local part = Instance.new("Part")
-		part.Size, part.Color, part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = Vector3.new(7, 5, 13), Color3.fromHex("FFC933"), true, false, false, false
+		local part, long = Instance.new("Part"), Roads.Long[kind] or 15
+		part.Size, part.Color, part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = Vector3.new(7, 6, long), Color3.fromHex("FFC933"), true, false, false, false
 		part.Parent = home
-		table.insert(list, { part = part, size = part.Size, centre = Vector3.new(0, 2.5, 0) })
-		long = 13
+		table.insert(list, { part = part, centre = Vector3.new(0, 3.6, 0) })
 	end
-	return list, long
+	return list
 end
 
-local function lane(index: any): (BasePart?, { BasePart })
-	local tunnels = {}
-	for _, part in CollectionService:GetTagged("PlaceGadget") do
-		if part:GetAttribute("Gadget") == "Tunnel" and part:GetAttribute("Lane") == index and part:IsA("BasePart") then
-			table.insert(tunnels, part)
+-- The kerb lines, tunnel lamps and traffic lights that warn of this car, see Streets.
+local function warners(lane: any, back: any): { BasePart }
+	local list = {}
+	for _, part in CollectionService:GetTagged("TrafficMark") do
+		local side = part:GetAttribute("Back")
+		if part:IsA("BasePart") and (part:GetAttribute("Lane") == lane or part:GetAttribute("Other") == lane) and (side == nil or side == back) then
+			table.insert(list, part)
 		end
 	end
-	local map = workspace:FindFirstChild("ContractMap")
-	for _, item in if map then map:GetDescendants() else {} do
-		if item.Name == "Road" and item:GetAttribute("Lane") == index then
-			return item :: BasePart, tunnels
-		end
-	end
-	return nil, tunnels
+	return list
 end
 
 -- Red while something is on its way.
 local function alarm(car: Car, share: number)
-	local road = car.road
-	if road and road.Parent then
-		for _, art in road:GetChildren() do
-			if art:IsA("Texture") then
-				art.Color3 = Color3.new(1, 1, 1):Lerp(Color3.fromHex("FF6A5A"), share)
-			end
-		end
-	end
-	for _, tunnel in car.tunnels do
-		for _, item in tunnel:GetChildren() do
-			if item:IsA("BasePart") and item:GetAttribute("Surface") == "Glow_red" then
-				item.Color = Color3.fromHex("5A1512"):Lerp(RED, share)
-			end
+	for _, part in car.marks do
+		part.Color = (part:GetAttribute("Calm") :: Color3):Lerp(RED, share)
+		if part.Name == "RoadLine" then
+			part.Material = if share > 0 then Enum.Material.Neon else Enum.Material.SmoothPlastic
 		end
 	end
 end
@@ -89,8 +77,8 @@ local function begin(mark: Instance)
 	end
 	local folder = Instance.new("Folder")
 	folder.Name = "Traffic"
-	local pieces, long = build(mark:GetAttribute("Kind") :: string, folder)
-	local road, tunnels = lane(mark:GetAttribute("Lane"))
+	local kind = mark:GetAttribute("Kind") :: string
+	local ahead = (to - from).Unit
 	local lamps = Instance.new("Part")
 	lamps.Name, lamps.Size, lamps.Transparency = "Headlights", Vector3.new(5, 0.4, 0.4), 1
 	lamps.Anchored, lamps.CanCollide, lamps.CanTouch, lamps.CanQuery, lamps.CastShadow = true, false, false, false, false
@@ -108,9 +96,10 @@ local function begin(mark: Instance)
 	light.Color, light.Range, light.Brightness, light.Parent = RED, 26, 0, lamps
 	lamps.Parent, folder.Parent = folder, workspace
 	local car: Car = {
-		mark = mark, folder = folder, pieces = pieces, long = long, from = from, way = CFrame.lookAlong(Vector3.zero, from - to), far = (to - from).Magnitude, -- models look along +Z
-		starts = mark:GetAttribute("Starts") :: number, speed = mark:GetAttribute("Speed") :: number, lamps = lamps, road = road, tunnels = tunnels,
-		light = light, honked = false, passed = false, puffAt = 0,
+		mark = mark, folder = folder, pieces = build(kind, folder), kind = kind, long = Roads.Long[kind] or 15, from = from, ahead = ahead,
+		right = ahead:Cross(Vector3.yAxis), far = (to - from).Magnitude, round = mark:GetAttribute("Round") :: number?,
+		starts = mark:GetAttribute("Starts") :: number, speed = mark:GetAttribute("Speed") :: number, lamps = lamps,
+		marks = warners(mark:GetAttribute("Lane"), mark:GetAttribute("Back")), light = light, honked = false, passed = false, puffAt = 0,
 	}
 	cars[mark] = car
 end
@@ -124,19 +113,21 @@ local function finish(mark: Instance)
 	end
 end
 
--- nose: how far along the road. Between a wall and its nose a car is as long as there is room for it.
+local function at(car: Car, along: number): Vector3
+	return car.from + car.ahead * along + car.right * Roads.side(car.far, car.round, along)
+end
+
+-- nose: how far along the road. A car lies between its nose and its tail, also in a bend, and the dark of the tunnels hides the rest.
 local function draw(car: Car, nose: number, t: number)
-	local head, tail = math.clamp(nose, 0, car.far), math.clamp(nose - car.long, 0, car.far)
-	local share = math.max(0.02, (head - tail) / car.long)
+	local front, rear = at(car, nose), at(car, nose - car.long)
 	local bounce = if Ui.calm() then 0 else math.abs(math.sin(t * 19)) * 0.16
-	local bulge = 1 + (1 - share) * 0.14
-	local at = car.way + car.from + car.way.LookVector * -((head + tail) / 2) + Vector3.yAxis * bounce
+	local middle = CFrame.lookAt((front + rear) / 2, rear) + Vector3.yAxis * bounce -- models look along +Z
+	local hidden = nose <= 0 or nose - car.long >= car.far
 	for _, piece in car.pieces do
-		piece.part.Size = piece.size * Vector3.new(bulge, bulge, share)
-		piece.part.CFrame = at * CFrame.new(piece.centre * Vector3.new(bulge, bulge, share))
-		piece.part.LocalTransparencyModifier = if nose <= 0 or tail >= car.far then 1 else 0
+		piece.part.CFrame = middle * CFrame.new(piece.centre)
+		piece.part.LocalTransparencyModifier = if hidden then 1 else 0
 	end
-	car.lamps.CFrame = at * CFrame.new(0, 2 - bounce, (head - tail) / 2)
+	car.lamps.CFrame = middle * CFrame.new(0, 2 - bounce, car.long / 2)
 end
 
 local function frame()
@@ -146,14 +137,14 @@ local function frame()
 		local nose = t * car.speed
 		if not car.honked and t > -2.3 then
 			car.honked = true
-			Sfx.at(car.from + Vector3.yAxis * 5, "TaxiHorn", 1, 170, PITCH[car.mark:GetAttribute("Kind") :: string] or 1)
+			Sfx.at(car.from + Vector3.yAxis * 5, "TaxiHorn", 1, 170, PITCH[car.kind] or 1)
 		end
 		local over = nose - car.long > car.far
 		alarm(car, if over then 0 elseif Ui.calm() then 0.7 else 0.55 + 0.45 * math.sin(t * 11))
 		draw(car, nose, t)
 		car.light.Brightness = if t < 0 then 1.6 + math.sin(t * 11) else 0
 		if t < 0 then
-			car.lamps.CFrame = car.way + car.from + Vector3.yAxis * 3 -- the light in the tunnel
+			car.lamps.CFrame = CFrame.lookAlong(at(car, 2) + Vector3.yAxis * 3, -car.ahead) -- the light in the tunnel
 		end
 		if not car.passed and nose > 0 then
 			car.passed = true
@@ -163,10 +154,10 @@ local function frame()
 		end
 		if nose > 0 and not over and t > car.puffAt then
 			car.puffAt = t + 0.12
-			Fx.Step(car.from + car.way.LookVector * -math.max(0, nose - car.long), 0.25)
+			Fx.Step(at(car, math.max(0, nose - car.long)), 0.25)
 		end
 		if over and car.lamps.Parent then
-			Fx.Step(car.from + car.way.LookVector * -car.far, 0.9)
+			Fx.Step(at(car, car.far), 0.9)
 			for _, piece in car.pieces do
 				piece.part.LocalTransparencyModifier = 1
 			end

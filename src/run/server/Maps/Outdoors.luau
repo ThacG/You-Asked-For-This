@@ -11,7 +11,9 @@ local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
 local Soils = require(script.Parent.Parent.Open.Soils)
+local Streets = require(script.Parent.Streets)
 local Tomb = require(script.Parent.Tomb)
+local Town = require(script.Parent.Parent.Open.Town)
 local TombPlan = require(ReplicatedStorage.Run.Tomb)
 local Trades = require(ReplicatedStorage.Run.Trades)
 
@@ -28,6 +30,7 @@ local PORCH = 13.5 -- the door of a safe building, from its middle
 local DOOR = 8.6
 local TIDY = 0.34 -- solid cores stay this far inside the walls of a model, deeper than its cracks and joints
 local ROUND = 0.8 -- and this far from its corners, which are never sharp
+local FILMS = { "MONDAY, PART 2", "THE LONG MEETING", "INBOX OF DOOM", "LUNCH: THE MOVIE", "STAPLER: ORIGINS" } -- what the cinema shows
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
 
 local function ease(share: number): number
@@ -85,7 +88,9 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 		local before = if i % 2 == 1 or i == 1 then nil else plan.homes[i - 1]
 		table.insert(paths, { if before then before.x + before.outX * 22 else 0, if before then before.z + before.outZ * 22 else 4, home.x + home.outX * 22, home.z + home.outZ * 22 })
 	end
-	if plan.shore or plan.stream then
+	if plan.town then
+		paths = {}
+	elseif plan.shore or plan.stream then
 		paths = Field.paths(plan)
 	end
 	local solid, kind = table.create(wide), table.create(wide)
@@ -98,7 +103,7 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 			local at = threshold:PointToObjectSpace(Vector3.new(from.X + (i - 0.5) * VOXEL, threshold.Y, from.Z + (k - 0.5) * VOXEL))
 			local x, z = -at.X, at.Z
 			local out = beyond(plan, x, z)
-			local top = threshold.Y + FEET + rise(plan, x, z, out)
+			local top = threshold.Y + FEET + (if plan.town then Streets.bed(plan.town, x, z) else rise(plan, x, z, out))
 			if tomb then
 				local under = tomb:PointToObjectSpace(Vector3.new(from.X + (i - 0.5) * VOXEL, tomb.Y, from.Z + (k - 0.5) * VOXEL))
 				if math.abs(under.X) < 6 and under.Z > 0 and under.Z < 41 then
@@ -233,13 +238,18 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			local size = Vector3.new(solid[4], solid[5], solid[6])
 			-- Walls of a building stay visible inside the walls of the model, because the camera only stops at what it can see.
 			local wall = whole and solid[3] <= PORCH + 1
-			if wall and ready then
+			if wall and ready and plan.town then -- thin walls and a floor somebody stands on
+				size -= Vector3.new(math.min(TIDY, size.X * 0.15), math.min(TIDY, size.Y * 0.15), math.min(TIDY, size.Z * 0.15)) * 2
+			elseif wall and ready then
 				size -= Vector3.new(if size.X > 4 then ROUND else TIDY, if size.Y > 4 then ROUND else TIDY, if size.Z > 4 then ROUND else TIDY) * 2
 			end
 			local part = block(home, if i == 1 then kind else "Solid", size, at * CFrame.new(solid[1], solid[2], solid[3]) * CFrame.Angles(math.rad(solid[7] or 0), 0, math.rad(solid[8] or 0)), color, { Transparency = if ready and not wall then 1 else 0, CastShadow = not ready })
 			first = first or part
 		end
 		ShopDress.Put(home, kind, at)
+		for _, one in row.moving or {} do -- the hands of a clock and the water of a fountain, see OutdoorController
+			ShopDress.Put(home, one[1], at * CFrame.new(one[2], one[3], one[4]) * CFrame.Angles(0, math.rad(one[5]), 0), nil, true)
+		end
 		return first :: Part
 	end
 
@@ -287,6 +297,10 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		end
 	end
 
+	if plan.town then
+		Streets.Build(shell, threshold, FEET, plan.town, random, block)
+	end
+
 	-- The border. Rocks on some stretches of it, small things along the others, and the dunes behind them. Nobody gets past it.
 	local corners: { [string]: { any } } = {}
 	local seen: { { any } } = {}
@@ -304,6 +318,13 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		rocky[seen[i][1]] = true
 	end
 	for i, edge in plan.border do
+		if plan.town then
+			local across, line = if edge.outX == 0 then edge.x else edge.z, if edge.outX == 0 then plan.town.xs else plan.town.zs
+			if not table.find(line, across) then -- a tunnel has its own, see Streets
+				block(shell, "Border", Vector3.new(if edge.outX == 0 then 41 else 1, 60, if edge.outX == 0 then 1 else 41), threshold * CFrame.new(-edge.x, 26, edge.z), INK, { Transparency = 1, CanQuery = false, CastShadow = false })
+			end
+			continue
+		end
 		local angle = math.atan2(edge.outX, edge.outZ) + math.pi -- its front looks at the land
 		local lowest = math.huge
 		for off = -18, 18, 6 do
@@ -368,10 +389,10 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	local words, stones = table.clone(Trades.Epitaphs), 0
 	Random.new(plan.seed + 91):Shuffle(words)
 	-- Words on the front of a stone. They break with it, because they are in its folder.
-	local function carve(home: Instance, at: CFrame, w: number, h: number, lines: { string }, color: Color3, back: Color3?)
+	local function carve(home: Instance, at: CFrame, w: number, h: number, lines: { string }, color: Color3, back: Color3?, seen: number?)
 		local board = block(home, "Words", Vector3.new(w, h, 0.08), at, back or INK, { Transparency = if back then 0 else 1, CanCollide = false, CanQuery = false, CastShadow = false })
 		local gui = Instance.new("SurfaceGui")
-		gui.Name, gui.Face, gui.PixelsPerStud, gui.SizingMode, gui.LightInfluence, gui.MaxDistance, gui.Parent = "Sign", Enum.NormalId.Back, 50, Enum.SurfaceGuiSizingMode.PixelsPerStud, if back then 0.2 else 0.6, 48, board
+		gui.Name, gui.Face, gui.PixelsPerStud, gui.SizingMode, gui.LightInfluence, gui.MaxDistance, gui.Parent = "Sign", Enum.NormalId.Back, 50, Enum.SurfaceGuiSizingMode.PixelsPerStud, if back then 0.2 else 0.6, seen or 48, board
 		for i, line in lines do
 			local label = Instance.new("TextLabel")
 			label.Size, label.Position, label.BackgroundTransparency = UDim2.fromScale(0.92, 0.94 / #lines), UDim2.fromScale(0.04, 0.03 + (i - 1) * 0.94 / #lines), 1
@@ -392,6 +413,10 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			carve(home, front * CFrame.new(0, row.h * 0.52, row.d / 2 + 0.06), row.w * 0.74, row.h * 0.4, { words[(stones - 1) % #words + 1] }, INK)
 		elseif one.kind == "OfferingStone" then
 			carve(home, front * CFrame.new(0, 1.75, 2.02), 6.2, 2.5, Trades.Sign, MINT, INK)
+		elseif one.kind == "Cinema" then
+			carve(home, front * CFrame.new(0, 18.5, 14.7), 25, 6.6, { "NOW SHOWING", FILMS[plan.seed % #FILMS + 1] }, Color3.fromHex("8E1F1A"), Color3.fromHex("FFF1D0"), 220)
+		elseif one.kind == "TrafficLight" and plan.town then
+			Streets.light(home, plan.town, one.x, one.z)
 		end
 		if tomb and one.kind == "Pyramid" then
 			room = Tomb.Build(home, tomb, below, plan.seed)
@@ -405,6 +430,11 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 				hook.Parent = core
 				local y = if one.kind == "Lighthouse" then Furniture.List[one.kind].h * 0.9 else 6
 				hook.WorldPosition = place(Vector3.new(one.x, y, one.z)).Position
+				lamp = hook
+			elseif glow[4] then
+				local hook = Instance.new("Attachment")
+				hook.Parent = core
+				hook.WorldPosition = (front * CFrame.new(0, glow[4], glow[5] or 0)).Position
 				lamp = hook
 			end
 			shine.Color, shine.Range, shine.Brightness, shine.Shadows, shine.Parent = Color3.fromHex(glow[1]), glow[2], glow[3], false, lamp
@@ -430,13 +460,15 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC98A"), 34, 1.4, false, sun
 			continue
 		end
+		local door = Town.Doors[one.kind]
+		local slide, porch = if door then door.side else 0, if door then door.out else PORCH
 		for _, side in { -1, 1 } do
-			block(home, "Frame", Vector3.new(0.3, DOOR, 1.3), at * CFrame.new(side * 2.86, DOOR / 2, PORCH), FRAME, glow)
+			block(home, "Frame", Vector3.new(0.3, DOOR, 1.3), at * CFrame.new(slide + side * 2.86, DOOR / 2, porch), FRAME, glow)
 			local bulb = block(home, "Bulb", Vector3.new(0.8, 0.8, 0.8), at * CFrame.new(side * 9, 9.4, -2), Color3.fromHex("FFD08A"), { Material = Enum.Material.Neon, Shape = Enum.PartType.Ball, CanCollide = false, CanQuery = false, CastShadow = false })
 			local light = Instance.new("PointLight")
 			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC98A"), 26, 1.3, false, bulb
 		end
-		block(home, "Frame", Vector3.new(6, 0.3, 1.3), at * CFrame.new(0, DOOR - 0.15, PORCH), FRAME, glow)
+		block(home, "Frame", Vector3.new(6, 0.3, 1.3), at * CFrame.new(slide, DOOR - 0.15, porch), FRAME, glow)
 	end
 
 	-- Mint arrows, always the straight way home. And a light over the capsule that can be seen from everywhere.
@@ -444,7 +476,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	for _, room in plan.rooms do
 		for _ = 1, if room.wide and room.id > 1 then room.w * room.h else 0 do
 			local x, z = room.box.x + random:NextNumber(-0.42, 0.42) * room.box.w, room.box.z + random:NextNumber(-0.42, 0.42) * room.box.d
-			if (not plan.stream or Field.distance(plan.stream, x, z) > Field.Bank + 5) and random:NextNumber() < 0.42 and foot[math.round(z / layout.Step) * layout.Side + math.round((x + layout.Half) / layout.Step) + 1] then
+			if (not plan.stream or Field.distance(plan.stream, x, z) > Field.Bank + 5) and not (plan.town and Town.road(plan.town, x, z)) and random:NextNumber() < 0.42 and foot[math.round(z / layout.Step) * layout.Side + math.round((x + layout.Half) / layout.Step) + 1] then
 				local at = place(Vector3.new(x, FEET, z)) * CFrame.Angles(0, -math.atan2(-x, -z) + math.pi / 2, random:NextNumber(-0.05, 0.05)) -- its right hand points home
 				block(places[room.id], "SignPost", Vector3.new(0.45, 5.2, 0.45), at * CFrame.new(0, 2.35, 0), POLE, { CanCollide = false, CanQuery = false, Material = Enum.Material.Wood })
 				local board = block(places[room.id], "Exit", Vector3.new(4.6, 1.4, 0.3), at * CFrame.new(1.2, 5.6, 0), BOARD, { CanCollide = false, CanQuery = false, Material = Enum.Material.WoodPlanks })

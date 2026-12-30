@@ -51,6 +51,7 @@ Nerve.List = {
 	Devil = row(96, "Trap", "Fire", "Carbon copy of a soul", 134, "The original is with legal.", "Feels like home."),
 	Yeti = row(103, "Fire", "Slip", "Defrosted lunchbox", 135, "Tuesday finally thawed out.", "I commute on ice."),
 	Brainrot = row(78, "Net", "Slip", "Left shoe of a croissant", 137, "It still hums at night.", "Butter makes me faster."),
+	Goose = row(66, "Glove", "Slip", "Stolen name tag", 138, "It reads: GOOSE, HEAD OF EVERYTHING.", "I was born on a wet floor."),
 	Doppelganger = row(68, "Flash", "Slip", "Badge with your photo", 136, "Nobody at the front desk noticed.", "I was about to do that myself."),
 } :: { [string]: typeof(row(0, "", "", "", 0, "", "")) }
 

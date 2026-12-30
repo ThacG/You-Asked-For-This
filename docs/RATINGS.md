@@ -19,11 +19,11 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 15 | 6.8 | 3 | 2 | 0 |
 | [Characters](#characters) | 54 | 8.3 | 54 | 0 | 0 |
-| [Models](#models) | 747 | 7.2 | 244 | 89 | 37 |
+| [Models](#models) | 801 | 7.3 | 294 | 89 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
-| [Sounds](#sounds) | 216 | 8.8 | 210 | 6 | 0 |
+| [Sounds](#sounds) | 218 | 8.7 | 211 | 7 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
 | [Concept art](#concept-art) | 77 | 8.9 | 77 | 0 | 0 |
 
@@ -34,6 +34,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | Mark | What | What is weak |
 | ---: | --- | --- |
 | **4** | Alien Chatter (sounds) | sounds like a witch cackling 91%, not like an alien talking |
+| **4** | Goose Hiss (sounds) | sounds like steam hissing 100%, not like a goose hissing |
 | **4** | Penguin Honk (sounds) | sounds like a witch cackling 99%, not like a penguin calling |
 | **4** | Room (sounds) | sounds like a piano 75%, not like a quiet office at night; too quiet, 0.02 of 1 at its loudest |
 | **4** | Sand Pour Loop (sounds) | sounds like plastic bag crinkling 67%, not like sand pouring |
@@ -295,6 +296,36 @@ Average 7.8
 | **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud |
 | **8.4** | Circus Treasure |
 
+### Cavern
+
+Average 8.2
+
+| Mark | Models |
+| ---: | --- |
+| **7.8** | Hanging Roots, Stalagmite Tall |
+| **7.9** | Lake Water, Stone Rubble |
+| **8** | Cave Lantern, Cave Souvenirs, Rock Ledge, Cave Map Board |
+| **8.1** | Mine Rails, Cave Dripstone, Crystal Giant |
+| **8.2** | Stalagmite Group, Cave Work Lamp, Cave Signpost, Mine Cart, Mint Mushrooms, Giant Mushroom, Crystal Cluster, Cave Boulder |
+| **8.3** | Cave Ticket Hut, Lake Jetty, Mine Frame, Pick Rack |
+| **8.4** | Lake Boat, Powder Crates, Bat Row |
+| **8.5** | Drip Column, Cave Helmet Rack, Cave Rope Fence, Mine Lift, Flowstone Shelf |
+
+### Graveyard
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **8.1** | Leaf Heap, Fallen Leaves |
+| **8.2** | Dug Hole, Heather Patch, Grave Hill A, Grave Hill B |
+| **8.3** | Stone Angel Statue, Keepers Barrow |
+| **8.4** | Grave Broken, Grave Obelisk, Keepers Shed, Grave Flowers |
+| **8.5** | Offering Stone, Mausoleum, Bare Tree, Stone Urn |
+| **8.6** | Grave Leaning, Grave Double, Cypress Tree |
+| **8.7** | Grave Round, Grave Fence, Grave Lantern |
+| **9** | Chapel |
+
 ### Forest
 
 Average 8.5 · [picture](../assets/previews/sheets/Forest.jpg)
@@ -424,13 +455,14 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **4** | Alien Chatter | sounds like a witch cackling 91%, not like an alien talking | computer |
+| **4** | Goose Hiss | sounds like steam hissing 100%, not like a goose hissing | computer |
 | **4** | Penguin Honk | sounds like a witch cackling 99%, not like a penguin calling | computer |
 | **4** | Room | sounds like a piano 75%, not like a quiet office at night; too quiet, 0.02 of 1 at its loudest | computer |
 | **4** | Sand Pour Loop | sounds like plastic bag crinkling 67%, not like sand pouring | computer |
 | **4** | Scorpion Nest | sounds like a snake hissing 100%, not like many insects skittering | computer |
 | **4** | Shop Power Cut | sounds like a cannon 97%, not like the power of a building failing | computer |
 
-<details><summary>210 sounds that are good enough</summary>
+<details><summary>211 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -480,6 +512,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Gate Bonk |  | computer |
 | **8.5** | Gate Slam |  | computer |
 | **8.5** | Globe |  | computer |
+| **8.5** | Goose Honk |  | computer |
 | **8.5** | Gravity On |  | computer |
 | **8.5** | Ice Break |  | computer |
 | **8.5** | Invite Knock |  | computer |

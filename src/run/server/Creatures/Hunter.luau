@@ -284,6 +284,53 @@ local function notice(mind: Mind, world: World): (any, number)
 	return target, if target then Brain.away(mind, target) else math.huge
 end
 
+-- A goose with something in its beak has one plan: to be where nobody else is, and to tell everybody about it.
+local function getaway(mind: Mind, world: World)
+	local now, beak = world.now, Kinds.Beak
+	local since, near = now - mind.haul.at, math.huge
+	for _, person in world.people do
+		near = math.min(near, Brain.away(mind, person))
+	end
+	if since > beak.keeps or (since > beak.grace and near < beak.corner) then
+		mind.haul = nil
+		table.insert(mind.events, { "Drop" })
+		leave(mind, world)
+		return
+	end
+	if mind.mode ~= "Flee" then
+		Brain.become(mind, now, "Flee")
+		mind.target, mind.planAt, mind.honkAt = nil, 0, now + 0.4
+	end
+	if now >= mind.honkAt then
+		mind.honkAt = now + beak.honks
+		Brain.say(mind, "Honk", beak.loud, world)
+	end
+	if now < mind.planAt and not Brain.arrived(mind) then
+		return
+	end
+	mind.planAt = now + 1.2
+	local best, most = nil, -math.huge
+	for _, spot in world.rooms do
+		local far = Brain.away(mind, spot)
+		if far > 10 and Brain.away(spot, CAPSULE) > Hunter.Door then
+			local score = -far * 0.12
+			for _, person in world.people do
+				local gap = math.max(Brain.away(mind, person), 0.1)
+				score += math.min(Brain.away(spot, person), 90)
+				if gap < 45 then -- not past them
+					score -= math.max(0, ((spot.x - mind.x) * (person.x - mind.x) + (spot.z - mind.z) * (person.z - mind.z)) / (far * gap)) * 80
+				end
+			end
+			if score > most then
+				best, most = spot, score
+			end
+		end
+	end
+	if best then
+		go(mind, world, best, beak.pace)
+	end
+end
+
 local function busy(mind: Mind, now: number): boolean
 	local mode = mind.mode
 	return mode == "Windup" or mode == "Air" or mode == "Smoke" or mode == "Pop" or mode == "Vanish" or ((mode == "Rest" or mode == "Won") and now < mind.until_)
@@ -297,6 +344,10 @@ function Hunter.think(mind: Mind, world: World)
 		return
 	end
 	local mode = mind.mode
+	if mind.haul then
+		getaway(mind, world)
+		return
+	end
 	if mind.full then -- somebody is in there. It wants to be alone now
 		if mode ~= "Leave" or Brain.arrived(mind) then
 			leave(mind, world)

@@ -9,12 +9,13 @@ local Places = require(game:GetService("ReplicatedStorage").Run.Places)
 local Ground = require(script.Parent.Ground)
 local Lands = require(script.Parent.Lands)
 local Maze = require(script.Parent.Parent.Backrooms.Maze)
+local Town = require(script.Parent.Town)
 
 export type Rect = Maze.Rect
 export type Piece = { kind: string, room: number, x: number, z: number, turn: number, things: { number }, scale: number? }
-export type Plan = Maze.Plan & { wading: ((number, number) -> boolean)?, shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }?, scenery: { any }?, pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
+export type Plan = Maze.Plan & { wading: ((number, number) -> boolean)?, shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }?, town: Town.Town?, scenery: { any }?, pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
 
-local Field = { distance = Ground.distance, Bank = Ground.Bank }
+local Field = { distance = Ground.distance, Bank = Ground.Bank } :: any
 local CELL, GRID, HALF, STEP, SIDE = Maze.Cell, Maze.Grid, Maze.Half, Maze.Step, Maze.Side
 Field.Gap = 15.4 -- between big things, so that the biggest hunter fits
 Field.Pass = 4.6 -- and a person along the border and past buildings
@@ -89,11 +90,14 @@ end
 
 -- The rooms and the outline -----------------------------------------------------------------------------------
 
-type Board = { shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }, rooms: { Maze.Room }, at: { [number]: Maze.Room | false }, turned: { [number]: boolean } } -- at: false for land nobody uses yet
+type Board = { shore: Ground.Shore?, stream: { Ground.Point }?, town: Town.Town?, crossings: { any }, rooms: { Maze.Room }, at: { [number]: Maze.Room | false }, turned: { [number]: boolean } } -- at: false for land nobody uses yet
 
 local function outline(random: Random, land: Lands.Land): Board
 	local board: Board = { rooms = {}, at = {}, turned = {}, crossings = {} }
 	local first = if land.wide >= GRID then 1 else random:NextInteger(math.max(1, 6 - land.wide + 1), math.min(4, GRID - land.wide + 1))
+	if land.town then
+		board.town = Town.new(random, first, land.wide, land.deep)
+	end
 	if land.shore then
 		local side = random:NextInteger(0, 1) * 2 - 1
 		board.shore = { side = side, line = if side == 1 then (first + land.wide - 1) * CELL - HALF else HALF - (first - 1) * CELL, sand = land.shore.sand, fall = land.shore.fall }
@@ -340,12 +344,17 @@ local function span(x: number, w: number): (number, number)
 	return math.floor((x - w / 2) / CELL), math.floor((x + w / 2) / CELL)
 end
 
-local function furnish(random: Random, land: Lands.Land, board: Board, homes: { any }): Yard?
+local function furnish(random: Random, land: Lands.Land, board: Board, homes: { any }, walls: { Rect }): Yard?
 	local yard: Yard = { nearby = {}, things = {}, pieces = {}, host = {} }
 	local start: Rect = { x = 0, z = Field.Clear.d / 2, w = Field.Clear.w, d = Field.Clear.d }
 	local doors: { Rect } = {}
 	for _, home in homes do
 		table.insert(doors, { x = home.x + home.outX * 28, z = home.z + home.outZ * 28, w = if home.outX ~= 0 then 20 else 9, d = if home.outZ ~= 0 then 20 else 9 })
+	end
+	if board.town then -- a wider square, because not every door is in the middle
+		for i, home in homes do
+			doors[i] = { x = home.x + home.outX * 21, z = home.z + home.outZ * 21, w = 26, d = 26 }
+		end
 	end
 	local function inside(box: Rect): boolean -- on open land, a step away from its border and from buildings
 		for sx = -1, 1 do
@@ -360,9 +369,13 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 		return true
 	end
 	-- first: the number of the first thing that belongs together with this one, those may stand closer. host: what it leans against.
-	local function try(kind: string, x: number, z: number, angle: number, room: number, first: number?, host: number?): boolean
+	-- gap: to everything else, if it may be narrower.
+	local function try(kind: string, x: number, z: number, angle: number, room: number, first: number?, host: number?, gap: number?): boolean
 		local boxes = Field.boxes(kind, x, z, angle)
 		for _, box in boxes do
+			if board.town and not Town.clear(board.town, box) then
+				return false
+			end
 			if board.stream then
 				if math.abs(box.z - 160) < 25 + box.d / 2 and Ground.distance(board.stream, box.x, box.z) < Ground.Bank + 3 + math.sqrt(box.w ^ 2 + box.d ^ 2) / 2 then
 					return false
@@ -389,7 +402,7 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 					if near then
 						for _, i in near do
 							local mate = (first ~= nil and i >= first) or (host ~= nil and yard.host[i] == host)
-							if not apart(box, yard.things[i] :: any, if mate then 0.2 else Field.Gap) then
+							if not apart(box, yard.things[i] :: any, if mate then 0.2 else gap or Field.Gap) then
 								return false
 							end
 						end
@@ -417,6 +430,9 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 	end
 	local function angleOf(kind: string): number
 		local row = Furniture.List[kind]
+		if board.town then
+			return random:NextInteger(0, 3) * math.pi / 2
+		end
 		if row.class == "Fixed" or math.abs(row.w - row.d) < 0.6 then
 			return random:NextNumber(0, math.pi * 2)
 		end
@@ -424,7 +440,12 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 	end
 
 	-- First what makes a zone what it is.
-	local order = table.clone(board.rooms)
+	local order = if board.town then {} else table.clone(board.rooms)
+	if board.town and not Town.furnish(random, board, homes, key, try, function(things: { any }): { [number]: number }
+		return (Field.walk(Maze.blocked({ rooms = board.rooms, walls = walls, things = things } :: any, 7)))
+	end) then
+		return nil
+	end
 	table.sort(order, function(a, b)
 		return if (a.full == true) ~= (b.full == true) then a.full == true else a.id < b.id
 	end)
@@ -673,6 +694,7 @@ local function walk(blocked: { boolean }): ({ [number]: number }, number)
 	end
 	return steps, tail
 end
+Field.walk = walk
 
 function Field.onDeck(crossings: { any }, x: number, z: number): boolean
 	for _, deck in crossings do
@@ -686,18 +708,18 @@ end
 function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, string?)
 	local random = Random.new(seed * 64 + try)
 	local board = outline(random, land)
-	local homes = zones(random, land, board)
+	local homes = if board.town then Town.lay(random, land, board, put, key) else zones(random, land, board)
 	if not homes then
 		return nil, "the zones did not fit"
 	end
 	local links, walls, border = borders(board, homes)
-	local yard = furnish(random, land, board, homes)
+	local yard = furnish(random, land, board, homes, walls)
 	if not yard then
 		return nil, "something important did not fit"
 	end
 	local plan: Plan = {
 		seed = seed, tries = try, rooms = board.rooms, links = links, walls = walls, things = yard.things, shifts = {}, loot = {}, food = {}, hides = {},
-		shore = board.shore, stream = board.stream, crossings = if board.stream then board.crossings else nil,
+		shore = board.shore, stream = board.stream, town = board.town, crossings = if board.stream then board.crossings else nil,
 		pieces = yard.pieces, border = border, homes = homes, land = land,
 	} :: any
 	local foot = walk(Maze.blocked(plan, Maze.Body.Player))
@@ -726,12 +748,15 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 	end
 	-- Whatever hunts has to get nearly everywhere.
 	local blocked, open = Maze.blocked(plan, 7), 0
-	local _, reached = walk(blocked)
+	local steps, reached = walk(blocked)
 	for _, solid in blocked do
 		open += if solid then 0 else 1
 	end
 	for _, home in homes do -- nobody that big stands inside a building
-		open -= math.floor((CELL - 3 - 14) / STEP + 1) ^ 2
+		open -= if board.town then 0 else math.floor((CELL - 3 - 14) / STEP + 1) ^ 2
+	end
+	if board.town and Town.narrow(board.town, board.rooms, steps) then
+		return nil, "a courtyard with one way in"
 	end
 	if reached < open * 0.95 then
 		return nil, "a corner the hunter cannot reach"
@@ -770,6 +795,13 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 		end
 		local start = stream[1]
 		plan.scenery = { { kind = "Waterfall", x = start.x - Furniture.List.Waterfall.d / 2, z = start.z, turn = -math.pi / 2, y = -Ground.Bed } }
+	end
+	local town = board.town
+	if town then
+		plan.height = function(x: number, z: number): number
+			return Town.height(town, x, z)
+		end
+		return plan, nil
 	end
 	plan.height = Ground.new(seed + try * 13, land.ground, flats, board.shore, board.stream)
 	return plan, nil

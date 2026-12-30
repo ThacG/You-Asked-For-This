@@ -1,6 +1,6 @@
 --!strict
 -- What moves in the open places although nobody touches it: the stream, the searchlight of the tower, the lighthouse, smoke from the
--- chimneys, spray under the waterfall, fireflies and mist. Only looks, and nothing of it matters for the game.
+-- chimneys, spray under the waterfall, fireflies, mist, steam and the clock of the city. Only looks, and nothing of it matters for the game.
 local GuiService = game:GetService("GuiService")
 local Lighting = game:GetService("Lighting")
 local RunService = game:GetService("RunService")
@@ -8,6 +8,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
+local State = require(script.Parent.Parent:WaitForChild("State"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 
 local OutdoorController = {}
@@ -41,6 +42,8 @@ end
 type Ray = { part: BasePart, from: Attachment, to: Attachment, beam: Beam, at: Vector3, heading: number, sweep: number?, long: number, dip: number }
 local rays: { Ray } = {}
 local waters: { { layer: Texture, speed: number } } = {}
+local hands: { { part: BasePart, at: CFrame, turn: number } } = {} -- of the clock tower. turn: how much of a circle one contract is
+local total, tickAt = 0, 0 -- how long the contract is, and when the hands move next
 local map: Instance?
 local air: { box: Part, flies: ParticleEmitter, mist: ParticleEmitter }?
 
@@ -80,6 +83,10 @@ local LIFE: { [string]: (BasePart) -> () } = {
 	RangerHut = function(part)
 		chimney(part, V(-3.4, 24, 4))
 	end,
+	StoneFountain = function(part)
+		emitter(spot(part, V(0, 9.8, 0)), "FxSpark", 22, { Size = S(0.36, 0.1), Lifetime = N(0.6, 1), Speed = N(6, 10), SpreadAngle = Vector2.new(24, 24), Acceleration = V(0, -26, 0), Color = ColorSequence.new(hex("E8F8FF")) })
+		steam(spot(part, V(0, 3.2, 0)), 1.2, { Size = S({ K(0, 3), K(1, 7) }), Lifetime = N(1.4, 2.2), Speed = N(0.5, 1.5), SpreadAngle = Vector2.new(60, 60), Color = ColorSequence.new(hex("DDF1FA")), Transparency = S({ K(0, 0.8), K(1, 1) }) })
+	end,
 	Waterfall = function(part)
 		for i, x in { -3, 0, 3 } do
 			steam(spot(part, V(x, 1.6, 4)), 1.6, { Size = S({ K(0, 2.5), K(1, 6.5) }), Lifetime = N(1.4, 2.2), Speed = N(1.5, 3), SpreadAngle = Vector2.new(35, 35), Color = ColorSequence.new(hex("DDF1FA")), Transparency = S({ K(0, 0.62), K(1, 1) }) })
@@ -103,6 +110,10 @@ local function meet(item: Instance)
 	end
 	if item:GetAttribute("Stream") then
 		flow(item)
+	elseif item:GetAttribute("Steam") then
+		steam(item, 1.6, { Size = S({ K(0, 1.6), K(1, 6) }), Lifetime = N(2.4, 3.6), Speed = N(2, 3.4), SpreadAngle = Vector2.new(10, 10), EmissionDirection = Enum.NormalId.Right, Color = ColorSequence.new(hex("D8CCDC")), Transparency = S({ K(0, 0.7), K(1, 1) }) }) -- a lid is a cylinder that lies down
+	elseif (item.Name == "Hour" or item.Name == "Minute") and item:GetAttribute("Centre") then
+		table.insert(hands, { part = item, at = item.CFrame * CFrame.new(-(item:GetAttribute("Centre") :: Vector3)), turn = if item.Name == "Hour" then 1 / 12 else 1 })
 	elseif LIFE[item.Name] and item:GetAttribute("Surface") == "Body" then
 		LIFE[item.Name](item)
 	end
@@ -163,6 +174,23 @@ local function glide(t: number)
 	end
 end
 
+-- The clock shows how much of the contract is left: once around, and both hands stand at twelve when the gate closes.
+local function strike()
+	local left = State.left()
+	if left then
+		total = math.max(total, left)
+	end
+	local share = if left and total > 0 then left / total else 1
+	for i = #hands, 1, -1 do
+		local one = hands[i]
+		if one.part.Parent then
+			one.part.CFrame = one.at * CFrame.Angles(0, 0, share * one.turn * 2 * math.pi) * CFrame.new(one.part:GetAttribute("Centre") :: Vector3)
+		else
+			table.remove(hands, i)
+		end
+	end
+end
+
 local function leave()
 	for _, one in gulls do
 		one.body:Destroy()
@@ -172,6 +200,8 @@ local function leave()
 	table.clear(gulls)
 	table.clear(rays)
 	table.clear(waters)
+	table.clear(hands)
+	total, tickAt = 0, 0
 	map = nil
 	if air then
 		air.box:Destroy()
@@ -215,6 +245,10 @@ function OutdoorController.Start()
 		end
 		local t = workspace:GetServerTimeNow()
 		local slow = if Ui.calm() then 0.35 else 1
+		if #hands > 0 and t > tickAt then
+			tickAt = t + 0.5
+			strike()
+		end
 		for _, one in waters do
 			one.layer.OffsetStudsU = -t * one.speed * slow % one.layer.StudsPerTileU
 		end

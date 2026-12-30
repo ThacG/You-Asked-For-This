@@ -1982,6 +1982,80 @@
    "faults": []
   }
  },
+ "GooseHiss": {
+  "kind": "sound",
+  "words": "a goose hissing",
+  "brief": "The same goose hisses as it snaps at somebody or lets go of its loot",
+  "kin": [
+   "a snake hissing"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "c240fe62d035",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 100%, not like a goose hissing"
+   ]
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "c240fe62d035",
+   "listened": false,
+   "mark": 5.0,
+   "marks": {
+    "recognise": 4.0,
+    "mood": 5.0,
+    "body": 4.0,
+    "shape": 6.0,
+    "clean": 8.0
+   },
+   "good": "The broad high-frequency energy and smooth fading tail support a convincing air release. There is ample peak headroom.",
+   "improve": "Give the hiss an immediate 20–30 ms beak snap followed by a forceful breath. Add a coarse, vibrating throat layer around 250–500 Hz, 8 dB below the hiss. Reduce the steady 6–10 kHz noise by 4 dB and shorten the release to 200 ms so it feels aggressive.",
+   "redo": "A large angry adult goose snaps its beak and releases one short, hostile open-mouth hiss. Sharp organic beak clack, explosive raspy breath, low rattling throat underneath, irregular tongue movement and a quick natural decay. Clearly an aggressive bird, no steam valve, synthetic white noise or snake sounds. Isolated realistic wildlife recording, 0.6 seconds."
+  }
+ },
+ "GooseHonk": {
+  "kind": "sound",
+  "words": "a goose honking",
+  "brief": "A goose far too big for its own good honks twice, loud and offended. It is heard from far away, so that everybody knows where the thief is",
+  "kin": [
+   "a duck quacking"
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "30897f1b57c0",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "30897f1b57c0",
+   "listened": false,
+   "mark": 5.8,
+   "marks": {
+    "recognise": 5.0,
+    "mood": 6.0,
+    "body": 5.0,
+    "shape": 5.0,
+    "clean": 8.0
+   },
+   "good": "Two distinct groups of calls, with a stronger second group, give the impression of escalating indignation. The prominent midrange should carry well across the map.",
+   "improve": "Replace the three rhythmic pulses in each group with one sustained, brassy goose honk lasting 400–500 ms. Add a rough throat layer around 150–250 Hz, 6 dB below the nasal call. Leave 150 ms between honks and make the second 2 dB louder with a falling pitch.",
+   "redo": "An enormous, comically offended adult goose gives exactly two loud, sustained, brassy HONK HONK calls. Deep vibrating throat, nasal trumpet-like resonance, natural uneven pitch, second honk louder and more indignant. Recorded outdoors from a distance, clear and directional, faint natural reflections. No duck quacking, repeated chatter or music. 1.4 seconds."
+  }
+ },
  "GorillaRoar": {
   "kind": "sound",
   "brief": "a huge gorilla roaring and drumming on its chest",

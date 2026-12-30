@@ -8,7 +8,7 @@ local Furniture = {}
 
 export type Class = "Light" | "Firm" | "Tall" | "Fixed"
 export type Made = "Metal" | "Wood" | "Glass" | "Cloth" | "Paper" | "Food" | "Stone" | "Plant"
-export type Row = { w: number, d: number, h: number, class: Class, made: Made, color: string, solids: { { number } }?, block: { number }?, square: boolean? } -- the last three only in the open places: what stops people, one box for the planner if they can walk in, and only quarter turns
+export type Row = { w: number, d: number, h: number, class: Class, made: Made, color: string, solids: { { number } }?, block: { number }?, square: boolean?, moving: { { any } }? } -- the last four only in the open places: what stops people, one box for the planner if they can walk in, only quarter turns, and parts that clients turn
 
 local function row(w: number, d: number, h: number, class: Class, made: Made, color: string): Row
 	return { w = w, d = d, h = h, class = class, made = made, color = color }
@@ -53,12 +53,6 @@ Furniture.List = {
 	BerryBush = row(4, 4, 4, "Light", "Paper", "35884D"), WildHedge = row(9, 4, 5, "Firm", "Paper", "23714F"), LogPile = row(9, 4, 4, "Firm", "Wood", "6E442A"), WoodShed = row(14, 4, 7.5, "Tall", "Wood", "A66B3D"),
 	BeeHives = row(5, 4, 4, "Light", "Wood", "FFC933"), OutHouse = row(5, 5, 8.5, "Tall", "Wood", "A66B3D"), TrailCanoe = row(14, 4, 4, "Firm", "Wood", "E03A30"), TrailPost = row(3, 3, 7, "Light", "Wood", "D09A60"),
 	LanternPost = row(2.5, 2.5, 7, "Light", "Wood", "6E442A"),
-	-- City
-	ParkedCar = row(10, 6, 4.5, "Firm", "Metal", "17A398"), ParkedCarB = row(10, 6, 4.5, "Firm", "Metal", "F5772A"), StreetLamp = row(2.5, 3, 10, "Tall", "Metal", "55616F"), FireHydrant = row(2.5, 2.5, 3.2, "Light", "Metal", "E03A30"),
-	NewsStand = row(8, 4, 8, "Tall", "Paper", "14663D"), HotDogCart = row(6, 4, 4.5, "Firm", "Food", "A9B1B8"), BusStop = row(11, 5, 7.2, "Tall", "Glass", "2F7FF2"), MailBox = row(2.6, 2.6, 4.3, "Light", "Paper", "2F7FF2"),
-	ParkBench = row(7, 2.4, 3.6, "Firm", "Wood", "D09A60"), TrashCans = row(5, 2.8, 4, "Light", "Metal", "A9B1B8"), TrafficCone = row(1.8, 1.8, 2.7, "Light", "Paper", "F5772A"), PhoneBooth = row(4, 4, 8.9, "Tall", "Glass", "E03A30"),
-	StreetTree = row(3.6, 3.6, 9, "Tall", "Wood", "35884D"), CafeTable = row(4.4, 6, 5, "Light", "Wood", "17A398"), RoadBarrier = row(7.6, 2.4, 4.7, "Light", "Wood", "E03A30"), Dumpster = row(8, 4.2, 5, "Firm", "Metal", "14663D"),
-	FounderStatue = row(7, 7, 14, "Fixed", "Metal", "CF7A4A"), Scaffold = row(10.4, 4, 9.2, "Tall", "Wood", "FFC933"),
 	-- Beach
 	SurfRack = row(10, 3, 8, "Fixed", "Wood", "D09A60"), LifeguardTower = row(8, 8, 11.5, "Fixed", "Wood", "E03A30"), PalmTree = row(4, 4, 13, "Fixed", "Wood", "A66B3D"), BeachRock = row(7, 6, 5, "Fixed", "Metal", "8B93A3"),
 	DeckChair = row(4, 6, 3.6, "Light", "Cloth", "2F7FF2"), Parasol = row(5, 5, 8.2, "Tall", "Cloth", "E03A30"), SandCastle = row(6, 6, 4.8, "Light", "Paper", "E2C184"), BeachHut = row(10, 6, 9.5, "Tall", "Wood", "17A398"),
@@ -91,12 +85,13 @@ for _, list in { DeepPieces, OpenPieces } do -- a piece that has its model wins
 	end
 end
 
--- Pieces that give light: colour, how far, how bright. It goes out when they break.
+-- Pieces that give light: colour, how far, how bright, and in open places how high and how far in front. It goes out when they break.
 Furniture.Glows = {
 	TikiFlame = { "FF993B", 10, 0.8 }, Lighthouse = { "FFE9BC", 22, 1.1 }, CampfireRing = { "FFA85C", 18, 1.4 },
 	LeanTo = { "FFC56B", 12, 0.7 }, OldBus = { "FFD89B", 14, 0.6 }, HollowTree = { "FFA85C", 16, 1 },
 	Fireplace = { "FF9A4A", 30, 1.6 }, CandleStand = { "FFC26B", 18, 1 }, LongTable = { "FFC26B", 16, 0.8 }, SearchLight = { "FFF0C8", 22, 1.2 }, SurgeryLamp = { "E8FFF8", 20, 1.2 },
-	StreetLamp = { "FFD08A", 30, 1.3 }, PhoneBooth = { "FFE7C2", 14, 0.7 }, NewsStand = { "FFD58A", 14, 0.6 }, BusStop = { "FFF0D0", 18, 0.8 },
+	OldStreetLamp = { "FFC26E", 26, 1.3, 10.7 }, CallBox = { "FFE0B0", 12, 0.7 }, BusShelter = { "FFE0B0", 16, 0.8 }, PaperKiosk = { "FFD08A", 14, 0.7, 8, 5 }, SubwayStairs = { "FFD08A", 18, 1 }, ClockTower = { "FFDFA0", 40, 1.2, 44, 12 },
+	BakeryHouse = { "FFC98A", 20, 0.9, 7, 9 }, BarberHouse = { "FFC98A", 18, 0.8, 7, 9 }, Cinema = { "FFC98A", 36, 1.4, 12, 17 },
 	TikiTorch = { "FFA85C", 22, 1.2 }, TikiBar = { "FFC56B", 16, 0.7 }, LongCase = { "DDF4FF", 14, 0.8 }, GlassCase = { "DDF4FF", 12, 0.8 }, RingLight = { "FFF0C8", 26, 1.4 }, PopcornCart = { "FFD58A", 14, 0.8 }, TicketBooth = { "FFD58A", 14, 0.7 },
 	GameStall = { "FFE0A0", 16, 0.8 }, IronBrazier = { "FF9A4A", 24, 1.3 }, SmithForge = { "FF7A3A", 20, 1.2 },
 	CaveTicketHut = { "FFC98A", 20, 1 }, CaveWorkLamp = { "FFD9A0", 26, 1.4 }, CaveSignpost = { "FFC98A", 14, 0.8 }, MintMushrooms = { "5FFFC4", 16, 1 }, GiantMushroom = { "5FFFC4", 24, 1.3 },

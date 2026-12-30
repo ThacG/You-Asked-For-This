@@ -42,6 +42,7 @@ Jobs.Snacks = {
 	Devil = "Chilli",
 	Yeti = "Snow cone",
 	Brainrot = "Butter",
+	Goose = "Bread crusts",
 	Doppelganger = "Your own lunch",
 } :: { [string]: string }
 function Jobs.count(id: string, crew: number): number

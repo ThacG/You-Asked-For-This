@@ -59,12 +59,6 @@ Styles.List = {
 		edge = "2B4A38", trim = "5A3F2C", glow = "FFD58A", lamp = Vector3.new(1.1, 1.1, 1.1), exit = "CAR PARK", map = "YOU ARE LOST",
 		hang = { "NestBox", "ShelfFungus", "TreeCarving", "TrailSign", "NightEyes", "NightEyes", "HangingVines" }, at = { NestBox = 7, ShelfFungus = 4.4, TreeCarving = 5.4, TrailSign = 5.6, NightEyes = 7.4, HangingVines = 9 },
 	},
-	City = {
-		mood = "City", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.6, tops = { "TowerA", "TowerB", "TowerC" },
-		wall = { art = "PlaceSurfaceCityWall", wide = 15, color = "8A4B45" }, floor = { art = "PlaceSurfaceCityFloor", wide = 20, high = 20, color = "7C8496" }, ceiling = { art = "", wide = 16, color = "10131F" },
-		edge = "4B3040", trim = "2F3A4F", glow = "FFD58A", lamp = Vector3.new(1.1, 1.1, 1.1), exit = "CAR PARK", map = "YOU ARE LATE",
-		hang = { "FireEscape", "AirconBox", "SignOpen", "SignNoodle", "ShopAwning", "PosterWall" }, at = { FireEscape = 10.4, AirconBox = 9.6, SignOpen = 7.6, SignNoodle = 9.4, ShopAwning = 7.6, PosterWall = 4 },
-	},
 	Beach = {
 		mood = "Beach", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.3, tops = { "PalmTop", "PalmTop", "DuneTop" },
 		wall = { art = "PlaceSurfaceBeachWall", wide = 15, color = "D9A066" }, floor = { art = "PlaceSurfaceBeachFloor", wide = 28, high = 28, color = "E2C184" }, ceiling = { art = "", wide = 16, color = "1B2440" },

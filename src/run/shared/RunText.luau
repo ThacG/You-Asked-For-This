@@ -191,6 +191,8 @@ RunText.Notices = {
 	Caged = { "BURNED", "The ring has one gap. Run through it.", "danger" },
 	Frozen = { "FROZEN", "A colleague can break the ice. It melts soon.", "danger" },
 	Stomped = { "STOMPED", "Every beat lands where you just stood.", "danger" },
+	Nipped = { "NIPPED", "Geese do not need a reason.", "danger" },
+	Snatched = { "MINE NOW", "It took your %s. Follow the honking and corner it.", "danger" },
 	Copied = { "COPIED", "It wears your face now. Yours comes back soon.", "danger" },
 	Thawed = { "ICE BROKEN", "Thank your colleague.", "good" },
 	NoHands = { "NO HANDS FREE", "Not right now.", "warn" },
@@ -368,6 +370,7 @@ RunText.Devil = { Spot = { "SIGN HERE, PLEASE.", "HOT DAY, ISN'T IT?" }, Attack 
 RunText.Yeti = { Spot = { "BRRRAAAH!", "SNOW DAY!" }, Attack = { "STRIKE!" }, Idle = { "Brr. Nice.", "Who turned up the heat?" }, Sniff = { "Hrm?" } }
 RunText.OnTheBeat = "WALK ON THE BEAT"
 RunText.Brainrot = { Spot = { "CROISSANTINO!", "THIS IS MY SONG!" }, Attack = { "BAGUETTI! SPAGHETTI!", "AND ONE, AND TWO!" }, Idle = { "Croi, croi, croissantino.", "Butter side up, bestie.", "Nobody asked. I sing anyway.", "Left shoe. Other left shoe." } }
+RunText.Goose = { Spot = { "HONK.", "MINE. ALL OF IT." }, Attack = { "GIVE.", "HONK!" }, Idle = { "Honk.", "This is my office now.", "Peace was never offered.", "Bread. Now." }, Honk = { "HONK! HONK!", "MINE NOW!", "FINDERS KEEPERS!" }, Hiss = { "Hssss. Fine.", "It was heavy anyway." } }
 RunText.Doppelganger = { Spot = { "I AM YOU NOW.", "NICE FACE. MINE." }, Attack = { "TAG!", "SAME HERE!" }, Idle = { "Hello, fellow colleague.", "I also enjoy work.", "I have the usual number of legs.", "What a normal day.", "We are all people here." } }
 RunText.Ninja = { Attack = { "..." }, Land = { "Behind you.", "HYA!" }, Idle = { "You did not see me." } }
 
@@ -427,6 +430,7 @@ RunText.MonsterTips = {
 	Devil = { "Ring of fire? There is one gap. Run there.", "Look for the gap first, then run.", "He keeps away from you. Corners help.", "He needs a break after every ring." },
 	Yeti = { "A snowball grows. Dodge it early.", "Frozen? A colleague can break the ice.", "Step aside. It only rolls straight.", "Close to him the snowball is small." },
 	Brainrot = { "Its song makes you walk on the beat.", "Red circles? Never stop walking.", "Get out of earshot and your legs are free.", "It rests after every chorus. Run!" },
+	Goose = { "It takes what you hold in your hand.", "Pockets are safe. Put things away.", "Corner it, and it lets go.", "Follow the honking. Monsters do, too." },
 	Doppelganger = { "No name above its head? Not a colleague.", "It only attacks when you come close.", "It copies a jump, half a second late.", "Two circles? Step sideways." },
 	Slime = { "It is slow, but it never stops.", "Each jump can split it.", "Leave the red circle, then pass it.", "Do not get stuck between them." },
 } :: { [string]: { string } }
@@ -439,7 +443,7 @@ RunText.PlaceTips = {
 	Prison = { "Levers drop the gates. Cut it off!", "Drop a gate on its head and it is stunned.", "Locked out? The lever opens it, too." },
 	Mansion = { "Some paintings are doors, for you only.", "Red eyes? Something waits behind it.", "Every painting leads to one other." },
 	Station = { "Violet floor: no gravity. Jump and float.", "Hunters lose their grip in violet rooms.", "It blinks first. Get in, or get out." },
-	City = { "It honks? Get off the road.", "Push TAXI. It hits whatever is on the road.", "Monsters do not look left and right either." },
+	City = { "It honks? Get off the road.", "Use a red call box. The taxi hits anybody.", "Monsters do not look left and right either." },
 	Beach = { "When the horn blows, the sea comes in.", "Take a board when the water reaches the stand.", "The sea leaves presents. Look in the sand.", "Climb on something and your feet stay dry." },
 	Museum = { "Jump over low beams. Wait for tall ones.", "A beam rings the alarm. Everything hears it.", "Yellow fuse boxes switch the beams off." },
 	Circus = { "Climb into a cannon. It fires over the walls.", "Land on a monster and it sees stars.", "Rings on the ground show where you land." },

@@ -46,6 +46,14 @@ Weather.Places = {
 		lean = 81, moon = 20,
 		drone = "RoomForest", loud = 0.35,
 	},
+	-- An amber evening under a violet sky. The windows are lit, and it only gets darker from here.
+	City = {
+		day = look("6E5A72", "92789A", 2.4, 17.7, 0.3, 1.7, "EBA97C", "7A4E80", 0.35, 0.45, "E0A09A", 0.04),
+		dusk = look("4E4668", "6C5E8C", 1.8, 18.3, 0.36, 2.1, "9A7098", "40345E", 0.25, 0.35, "80699A", 0.08),
+		dark = look("13131F", "1B1A2B", 0.12, 0.2, 0.42, 1.4, "26223A", "0D0B19", 0, 0, "231F36"),
+		moon = 14,
+		drone = "RoomCity", loud = 0.35,
+	},
 	-- Dusk that never ends: orange behind the hills, violet above, a big moon, and fog around your knees, see OutdoorController.
 	Graveyard = {
 		day = look("6A5A70", "8E7A98", 2.5, 17.75, 0.36, 2.2, "E0A080", "6E4E78", 0.3, 0.35, "D89AA0", 0.04),

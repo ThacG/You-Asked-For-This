@@ -23,7 +23,9 @@ local Sizes = require(script.Parent.Parent.Creatures.Sizes)
 local Smash = require(script.Parent.Parent.Smash)
 local Stimuli = require(script.Parent.Parent.Creatures.Stimuli)
 local SmashService = require(script.Parent.SmashService)
+local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local Trades = require(game:GetService("ReplicatedStorage").Run.Trades)
 
 local NerveService = require(script.Parent.NerveService)
 local CreatureService = {}
@@ -33,7 +35,7 @@ CreatureService.Alert = nil :: ((number) -> ())?
 local STEP, THINK = 1 / 20, 0.2
 local HEIGHT = 1.5 -- from the floor to the middle of the body
 local CLATTER = 70 -- how far a dropped item is heard
-type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number }
+type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, stolen: number? } -- stolen: what a goose has in its beak
 type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean?, pace: number?, sight: number?, loud: number? } -- the last three are factors, see Problems
 type Size = Sizes.Size -- from Fit and Sizes
 type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists, hunt: { sight: number, pace: number }, haze: number? } -- hunt: from Lands, for open ground. haze: see Haze
@@ -109,6 +111,35 @@ local function voice(animal: Animal, kind: string)
 				bubble.Enabled = false
 			end
 		end)
+	end
+end
+
+-- A goose takes what somebody holds, unless it was paid for or belongs to a lock. It is out of reach until the goose lets go of it.
+local function snatch(now: Scene, animal: Animal, player: Player)
+	local held = StorageService.Held(player)
+	if not held or Trades.refuses(held.kind) == "TradeNo" or StorageService.Weight(held.id) then
+		return
+	end
+	local id, kind = StorageService.Steal(player)
+	if id and kind then
+		animal.mind.haul, animal.mind.until_ = { id = id, at = now.now }, now.now
+		animal.stolen = id
+		animal.model:SetAttribute("HaulLook", if held.m then table.concat(held.m, ",") else nil)
+		animal.model:SetAttribute("Haul", kind)
+		StateService.Tell(player, "Snatched", RunConfig.Loot[kind].name)
+	end
+end
+
+-- It lies where the goose is now.
+local function letGo(now: Scene, animal: Animal)
+	local id, mind = animal.stolen, animal.mind
+	if id then
+		animal.stolen, mind.haul = nil, nil
+		animal.model:SetAttribute("Haul", nil)
+		animal.model:SetAttribute("HaulLook", nil)
+		local at = now.map.place(Vector3.new(mind.x, 0, mind.z)).Position
+		StorageService.Return(id, Vector3.new(at.X, Floor.at(at + Vector3.yAxis * 3), at.Z))
+		voice(animal, "Hiss")
 	end
 end
 
@@ -403,6 +434,7 @@ function CreatureService.Trip(x: number, z: number, radius: number, seconds: num
 			end
 			Brain.stop(mind)
 			mind.tripped = true -- whoever is in its belly gets out
+			letGo(scene :: Scene, hunter)
 			mind.until_, any = (scene :: Scene).now + (seconds or 2.4), true
 			Brain.become(mind, (scene :: Scene).now, if kind then "Rest" else "Stunned")
 		end
@@ -641,6 +673,10 @@ local function events(animal: Animal)
 		elseif event[1] == "Knock" then -- a paw, and something falls
 			SmashService.Knock(event[2], math.sin(mind.yaw), math.cos(mind.yaw), mind)
 			voice(animal, "Knock")
+		elseif event[1] == "Drop" then
+			if scene then
+				letGo(scene, animal)
+			end
 		elseif event[1] == "Split" then
 			if scene and #scene.hunters < (Kinds.List[animal.name].splits or 0) then
 				split(scene, animal)
@@ -660,6 +696,9 @@ local function events(animal: Animal)
 				local away = Vector3.new(x - mind.x, 0, z - mind.z)
 				local side = if away.Magnitude > 0.5 then away.Unit else Vector3.new(math.sin(mind.yaw), 0, math.cos(mind.yaw))
 				CreatureService.Hit(player, event[3], toWorld(side.X, side.Z), mind.share)
+				if scene and mind.kind and mind.kind.snatches and not animal.stolen then
+					snatch(scene, animal, player)
+				end
 			end
 		else
 			voice(animal, event[1])
@@ -862,6 +901,7 @@ local function step(now: Scene)
 			shy(mind, hunter.world.floor)
 		end
 		if NerveService.Down(hunter) then
+			letGo(now, hunter)
 			continue
 		end
 		if mind.kind then

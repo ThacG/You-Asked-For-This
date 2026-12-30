@@ -9,10 +9,10 @@ local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
 local Floor = require(script.Parent.Parent.Floor)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
-local Lanes = require(script.Parent.Parent.Backrooms.Lanes)
 local OpenActs = require(script.Parent.Parent.OpenActs)
 local PlaceActs = require(script.Parent.Parent.PlaceActs)
 local Places = require(ReplicatedStorage.Run.Places)
+local Roads = require(ReplicatedStorage.Run.Roads)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
@@ -23,10 +23,10 @@ local PlaceService = {}
 PlaceService.Hit = nil :: ((Player, number, string, Vector3?) -> boolean)? -- set by ContractService, never deadly
 
 type Spot = { part: BasePart, at: Gadgets.Gadget, stand: CFrame, name: string, prompt: ProximityPrompt?, readyAt: number }
-type Car = { lane: number, back: boolean, starts: number, nose: number, by: Player?, hit: { [any]: boolean }, crushed: number }
+type Car = { lane: number, long: number, back: boolean, starts: number, nose: number, by: Player?, hit: { [any]: boolean }, crushed: number }
 type Job = {
 	row: Places.Place, reward: number, map: any, seed: number, spots: { Spot }, now: number, opened: number?, nextAt: number, round: number, on: any?,
-	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, lanes: { Lanes.Lane }, cars: { Car }, random: Random,
+	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, lanes: { Roads.Road }, cars: { Car }, random: Random,
 }
 type Act = { load: ((Job) -> ())?, step: ((Job, number) -> ())?, use: ((Job, number, Player) -> ())?, unload: ((Job) -> ())?, began: ((Job, number, Player) -> ())?, ended: ((Job, number, Player) -> ())?, action: string?, hold: number? }
 local job: Job?
@@ -309,25 +309,32 @@ acts.Fires = {
 
 -- City ------------------------------------------------------------------------------------------------------------
 
-local LONG = 13 -- of a car. The bus is longer, which only its passengers notice
-local RIDES = { "CarVan", "CarPolice", "CarBus", "CarTaxi" }
+local RIDES = { "CityVan", "CityTaxi", "CityBus", "CityTaxi" }
+
+-- A point on the road, which lies lower than the pavement and goes on in the tunnels.
+local function onRoad(now: Job, x: number, z: number): Vector3
+	local flat = now.map.place(Vector3.new(x, -0.1, z)).Position
+	return Vector3.new(flat.X, now.map.place(Vector3.new(now.lanes[1].x0, -0.1, 20)).Position.Y, flat.Z)
+end
 
 -- It cannot brake and it does not want to. back: from the second tunnel to the first one.
 local function drive(now: Job, index: number, back: boolean, wait: number, kind: string, by: Player?)
 	local lane = now.lanes[index]
-	local a, b = now.map.place(Vector3.new(lane.x0, 0, lane.z0)).Position, now.map.place(Vector3.new(lane.x1, 0, lane.z1)).Position
+	local a, b = onRoad(now, lane.x0, lane.z0), onRoad(now, lane.x1, lane.z1)
 	local starts = workspace:GetServerTimeNow() + wait
 	local mark = Instance.new("Configuration")
 	mark.Name = "Car"
 	mark:SetAttribute("Kind", kind)
 	mark:SetAttribute("Lane", index)
+	mark:SetAttribute("Back", back)
+	mark:SetAttribute("Round", Roads.round(lane, back))
 	mark:SetAttribute("From", if back then b else a)
 	mark:SetAttribute("To", if back then a else b)
 	mark:SetAttribute("Starts", starts)
 	mark:SetAttribute("Speed", now.row.speed)
 	mark.Parent = now.map.folder
-	task.delay(wait + lane.long / now.row.speed + 2, mark.Destroy, mark)
-	table.insert(now.cars, { lane = index, back = back, starts = starts, nose = 0, by = by, hit = {}, crushed = 0 })
+	task.delay(wait + (lane.long + Roads.Long[kind]) / now.row.speed + 2, mark.Destroy, mark)
+	table.insert(now.cars, { lane = index, long = Roads.Long[kind], back = back, starts = starts, nose = 0, by = by, hit = {}, crushed = 0 })
 	CreatureService.Noise("Clatter", if back then b else a, now.row.loud) -- it honks, and everything hears that
 end
 
@@ -335,6 +342,23 @@ local function busy(now: Job, index: number): boolean
 	for _, car in now.cars do
 		if car.lane == index then
 			return true
+		end
+	end
+	return false
+end
+
+-- Would it meet another car where two streets cross?
+local function clash(now: Job, index: number, back: boolean, wait: number): boolean
+	local mine, starts = now.lanes[index], workspace:GetServerTimeNow() + wait
+	for _, car in now.cars do
+		local other = now.lanes[car.lane]
+		if other.dx ~= mine.dx then
+			local x, z = if mine.dx == 0 then mine.x0 else other.x0, if mine.dx == 0 then other.z0 else mine.z0
+			local far = if mine.dx == 0 then math.abs(z - (if back then mine.z1 else mine.z0)) else math.abs(x - (if back then mine.x1 else mine.x0))
+			local theirs = if other.dx == 0 then math.abs(z - (if car.back then other.z1 else other.z0)) else math.abs(x - (if car.back then other.x1 else other.x0))
+			if math.abs(starts + far / now.row.speed - car.starts - theirs / now.row.speed) * now.row.speed < Roads.Apart then
+				return true
+			end
 		end
 	end
 	return false
@@ -366,7 +390,7 @@ end
 acts.Traffic = {
 	action = "Call a taxi", hold = 0.15,
 	load = function(now)
-		now.lanes = Lanes.find(now.map.plan, now.map.layout)
+		now.lanes = now.map.plan.town.roads
 	end,
 	use = function(now, index, player)
 		local spot = now.spots[index].at
@@ -378,7 +402,11 @@ acts.Traffic = {
 				rest(now, i, now.row.rest)
 			end
 		end
-		drive(now, spot.lane :: number, spot.last == true, now.row.quick, "CarTaxi", player)
+		local wait = now.row.quick -- it lets the others pass first
+		while clash(now, spot.lane :: number, spot.last == true, wait) and wait < now.row.quick + 3 do
+			wait += 0.3
+		end
+		drive(now, spot.lane :: number, spot.last == true, wait, "CityTaxi", player)
 		StateService.Tell(player, "Cab")
 	end,
 	step = function(now, clock)
@@ -386,10 +414,14 @@ acts.Traffic = {
 			now.nextAt = (now.opened :: number) + now.row.first
 		end
 		if clock >= now.nextAt and #now.lanes > 0 then
-			now.nextAt = clock + now.row.every * now.random:NextNumber(0.75, 1.25)
-			local index = road(now)
-			if index then
-				drive(now, index, now.random:NextInteger(0, 1) == 1, now.row.warn, RIDES[now.random:NextInteger(1, #RIDES)])
+			local index, back = road(now), now.random:NextInteger(0, 1) == 1
+			if index and clash(now, index, back, now.row.warn) then
+				now.nextAt = clock + 1
+			else
+				now.nextAt = clock + now.row.every * now.random:NextNumber(0.75, 1.25)
+				if index then
+					drive(now, index, back, now.row.warn, RIDES[now.random:NextInteger(1, #RIDES)])
+				end
 			end
 		end
 		local time = workspace:GetServerTimeNow()
@@ -399,14 +431,14 @@ acts.Traffic = {
 			if nose <= 0 then
 				continue
 			end
-			local tail = math.max(0, car.nose - LONG)
-			nose = math.min(nose, lane.long + LONG)
+			local tail = math.max(0, car.nose - car.long)
+			nose = math.min(nose, lane.long + car.long)
 			local way = (now.map.place(Vector3.new(lane.dx, 0, lane.dz)).Position - now.map.place(Vector3.zero).Position) * (if car.back then -1 else 1)
 			for _, player in Players:GetPlayers() do
 				local root = Body.root(player)
 				if root and not car.hit[player] and root.Position.Y - Floor.at(root.Position) < 8 then
 					local x, z = toMap(root.Position)
-					if Lanes.meets(lane, car.back, x, z, tail, math.min(nose, lane.long), 0.8) then
+					if Roads.meets(lane, car.back, x, z, tail, math.min(nose, lane.long), 0.8) then
 						car.hit[player] = true
 						if PlaceService.Hit then
 							PlaceService.Hit(player, now.row.hurts, "RunOver", way)
@@ -415,7 +447,7 @@ acts.Traffic = {
 				end
 			end
 			for n, beast in CreatureService.Hunters() do
-				if not car.hit[n] and Lanes.meets(lane, car.back, beast.x, beast.z, tail, math.min(nose, lane.long), 2.5) then
+				if not car.hit[n] and Roads.meets(lane, car.back, beast.x, beast.z, tail, math.min(nose, lane.long), 2.5) then
 					car.hit[n] = true
 					if CreatureService.Trip(beast.x, beast.z, 2, now.row.stun) then
 						now.map.folder:SetAttribute("Bump", now.map.place(Vector3.new(beast.x, 3, beast.z)).Position)
@@ -427,12 +459,12 @@ acts.Traffic = {
 				end
 			end
 			while car.crushed < math.min(nose, lane.long) do -- whatever was parked there
-				local along = if car.back then lane.long - car.crushed else car.crushed
-				SmashService.Crush(lane.x0 + lane.dx * along, lane.z0 + lane.dz * along, Lanes.Half)
+				local x, z = Roads.at(lane, car.back, car.crushed)
+				SmashService.Crush(x, z, Roads.Half)
 				car.crushed += 3
 			end
 			car.nose = nose
-			if nose >= lane.long + LONG then
+			if nose >= lane.long + car.long then
 				table.remove(now.cars, i)
 			end
 		end

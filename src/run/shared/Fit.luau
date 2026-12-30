@@ -25,7 +25,7 @@ Fit.Rows = {
 		Prison = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Mansion = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Station = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
-		City = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
+		City = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Forest = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Beach = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Museum = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
@@ -64,6 +64,7 @@ Fit.Rows = {
 		Devil = { high = 7.4, wide = 3.4, least = 0.6, needs = "Ground", power = 1 },
 		Yeti = { high = 7.8, wide = 5, least = 0.6, needs = "Ground", power = 2 },
 		Brainrot = { high = 6.8, wide = 4.4, least = 0.6, needs = "Ground", power = 1 },
+		Goose = { high = 9.6, wide = 5, least = 0.6, needs = "Ground", power = 1 },
 		Doppelganger = { high = 6, wide = 3, least = 0.6, needs = "Ground", power = 1 },
 	},
 	Targets = {

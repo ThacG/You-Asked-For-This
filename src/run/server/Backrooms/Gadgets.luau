@@ -1,18 +1,17 @@
 --!strict
 -- Where the special things of a place go: lockers to hide in, call buttons, levers and secret paintings. Everybody can reach them, nothing
 -- stands in front of them. Pure rules in map space.
-local Lanes = require(script.Parent.Lanes)
 local Places = require(game:GetService("ReplicatedStorage").Run.Places)
 
 local Gadgets = {}
 
 -- x, z: on the wall, or the front of a thing. outX, outZ: away from it, where people stand. pair: another one in this list.
-export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: number, room: number, thing: number?, shift: number?, pair: number?, lane: number?, last: boolean? }
+export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: number, room: number, thing: number?, shift: number?, pair: number?, lane: number?, last: boolean? } -- last: from the second tunnel of its street
 
 local STAND = 3 -- how far in front of it people stand
 
 -- Places whose special thing is a piece of furniture, and what it becomes.
-local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "CircusCannon", "Cannon" }, Catapults = { "Catapult", "Catapult" }, Dig = { "DigMound", "Dig" }, Trades = { "OfferingStone", "Trade" } } :: { [string]: { string } }
+local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "CircusCannon", "Cannon" }, Catapults = { "Catapult", "Catapult" }, Dig = { "DigMound", "Dig" }, Trades = { "OfferingStone", "Trade" }, Traffic = { "CallBox", "Taxi" } } :: { [string]: { string } }
 
 -- Is a place about this piece? Then nothing else may take its spot.
 function Gadgets.special(kind: string): boolean
@@ -156,6 +155,15 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 				end
 			end
 		end
+		for _, one in if only == "Traffic" then list else {} do -- a taxi comes down its street, on this side of it
+			local best = math.huge
+			for i, road in plan.town.roads do
+				local right = (one.x - road.x0) * road.dz - (one.z - road.z0) * road.dx
+				if math.abs(right) < best then
+					best, one.lane, one.last = math.abs(right), i, right < 0
+				end
+			end
+		end
 		if only ~= "Cannons" then
 			return list
 		end
@@ -175,27 +183,6 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 		return picked
 	elseif only == "Lasers" then
 		return spread(walls(plan, layout, layout.walk(plan, layout.Body.Player), "Fuse"), random, row.count, row.apart)
-	elseif only == "Traffic" then -- one button beside every tunnel
-		local list, foot = {}, layout.walk(plan, layout.Body.Player)
-		for i, lane in Lanes.find(plan, layout) do
-			for _, last in { false, true } do
-				local x, z, way = if last then lane.x1 else lane.x0, if last then lane.z1 else lane.z0, if last then -1 else 1
-				local outX, outZ = lane.dx * way, lane.dz * way
-				for _, side in { 7.6, -7.6 } do
-					local px, pz = x + lane.dz * side, z + lane.dx * side
-					if reach(layout, foot, px + outX * STAND, pz + outZ * STAND) then
-						for _, room in plan.rooms do
-							if math.abs(px + outX - room.box.x) < room.box.w / 2 and math.abs(pz + outZ - room.box.z) < room.box.d / 2 then
-								table.insert(list, { kind = "Taxi", x = px, z = pz, outX = outX, outZ = outZ, room = room.id, lane = i, last = last })
-								break
-							end
-						end
-						break
-					end
-				end
-			end
-		end
-		return list
 	elseif only == "Calls" or only == "Passages" then
 		local foot = layout.walk(plan, layout.Body.Player)
 		return pairs_(walls(plan, layout, foot, if only == "Calls" then "Call" else "Painting"), random, row.count, row.apart)

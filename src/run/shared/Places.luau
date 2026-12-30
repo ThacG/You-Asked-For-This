@@ -14,7 +14,7 @@ Places.List = {
 	Mansion = { only = "Passages", count = 8, apart = 34, rest = 6, warns = 48 }, -- paintings lead to other paintings
 	Station = { only = "Weightless", first = 12, warn = 3, lasts = 15, every = 24, share = 0.34, pull = 66, drag = 0.45 }, -- rooms lose their gravity
 	Forest = { only = "Fires", wade = 0.8, least = 8, lasts = 20, rest = 18, wide = 14 }, -- campfires to light. Nothing that hunts comes closer than wide
-	City = { only = "Traffic", least = 6, first = 14, every = 8, warn = 2.4, quick = 1.1, rest = 12, speed = 80, hurts = 35, stun = 4, near = 45, loud = 60 }, -- cars, and a button for a taxi
+	City = { only = "Traffic", least = 6, first = 14, every = 8, warn = 2.4, quick = 1.1, rest = 12, speed = 80, hurts = 35, stun = 4, near = 45, loud = 60 }, -- cars, and boxes that call a taxi
 	-- The sea comes in: everybody wades, a board makes you quick, and it leaves something behind. deep: studs. gifts: things in the sand.
 	Beach = { only = "Tide", sea = -2, least = 8, first = 24, warn = 4, rise = 3, lasts = 12, every = 46, deep = 2.4, wade = 0.6, ride = 1.7, drag = 0.55, gifts = 2 },
 	-- Beams in doorways. Low ones to jump over, tall ones that blink. reach: how close to a beam counts. off: how long a fuse box helps.

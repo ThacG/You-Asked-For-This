@@ -410,6 +410,6 @@ function Slime.turns(animal: any, pose: Pose): { [string]: CFrame }
 	}
 end
 
-Rigs.All = { Person = Person, Ghost = Ghost, Spider = Spider, Shark = Shark, Robot = Robot, Slime = Slime, Dragon = BeastRigs.All.Dragon, Snake = BeastRigs.All.Snake, Bees = BeastRigs.All.Bees } :: { [string]: Rig }
+Rigs.All = { Person = Person, Ghost = Ghost, Spider = Spider, Shark = Shark, Robot = Robot, Slime = Slime, Dragon = BeastRigs.All.Dragon, Snake = BeastRigs.All.Snake, Bees = BeastRigs.All.Bees, Goose = BeastRigs.All.Goose } :: { [string]: Rig }
 
 return Rigs

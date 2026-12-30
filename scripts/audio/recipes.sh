@@ -48,3 +48,6 @@ v="$t/DoubleTag_voice.mp3"
 make DoubleTag "$v from=0.08 to=0.62" "$a/OrbPop.mp3 at=0.42 gain=-2 to=0.45 fade=0.15" loud=-20
 make DoubleGiggle "$t/DoubleGiggle_3.mp3 pitch=-2 to=1.0" "$v from=3.8 to=4.4" "$v from=3.8 to=4.1 pitch=-5 at=0.95 gain=-3" loud=-20
 # BrainrotSong: assets/.local/Tools/ears/venv/Scripts/python.exe scripts/audio/song.py BrainrotSong.mp3 takes/BrainrotSong_voice1.mp3
+# new: the goose, after what Codex said about the first one: two honks with air between them, the second lower and louder, and a short hiss that starts at once
+make GooseHonk "$t/GooseHonk_10.mp3 from=1.03 to=1.6 pitch=-3" "$t/GooseHonk_10.mp3 from=0.1 to=0.65 pitch=-4 at=0.62 gain=2" "$t/GooseHonk_8.mp3 from=1.87 to=2.4 pitch=-4 gain=-9" "$t/GooseHonk_8.mp3 from=0.03 to=0.5 pitch=-5 gain=-7 at=0.62" loud=-17
+make GooseHiss "$t/GooseHiss_3.mp3 from=1.02 to=1.8 high=350 fade=0.25" "$a/OrbPop.mp3 to=0.08 gain=-12" loud=-22

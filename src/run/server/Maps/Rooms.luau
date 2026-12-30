@@ -5,11 +5,9 @@
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local PlaceList = require(game:GetService("ReplicatedStorage").Run.Places)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
 local Lands = require(script.Parent.Parent.Open.Lands)
-local Lanes = require(script.Parent.Parent.Backrooms.Lanes)
 local Maze = require(script.Parent.Parent.Backrooms.Maze)
 local Outdoors = require(script.Parent.Outdoors)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
@@ -414,8 +412,6 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				size, model = Vector3.new(1.6, 2.2, 0.6), "CallButton"
 			elseif one.kind == "Painting" then
 				size, model, y = Vector3.new(5, 8, 0.5), "SecretPainting", 4.6
-			elseif one.kind == "Taxi" then
-				size, model, y = Vector3.new(2.2, 3.5, 1), "CabButton", 4.2
 			elseif one.kind == "Fuse" then
 				size, model, y = Vector3.new(2.4, 3.4, 0.9), "FuseBox", 4.6
 			end
@@ -429,27 +425,6 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		on:SetAttribute("Gadget", one.kind) -- clients light it, see PlaceController
 		CollectionService:AddTag(on, "PlaceGadget")
 		gadgets[i] = { part = on, at = one, stand = place(Vector3.new(one.x, 0, one.z) + out * 3) * face, name = if theme then theme.rooms[plan.rooms[one.room].kind].name else "" }
-	end
-
-	-- Roads, and the tunnels at both ends. TrafficController lights them.
-	local tunnels = {}
-	for i, lane in if theme and PlaceList.List[id].only == "Traffic" then Lanes.find(plan, layout) else {} do
-		local alongX = lane.dx ~= 0
-		local strip = block(shell, "Road", Vector3.new(10, 0.1, lane.long), Vector3.new((lane.x0 + lane.x1) / 2, if alongX then 0.02 else 0.05, (lane.z0 + lane.z1) / 2), INK, LOOSE)
-		strip.CFrame *= CFrame.Angles(0, if alongX then math.pi / 2 else 0, 0)
-		cover(strip, { art = "PlaceSurfaceCityRoad", wide = 10, color = "FFFFFF" }, 20, { Enum.NormalId.Top })
-		strip:SetAttribute("Lane", i)
-		for _, way in { 1, -1 } do
-			local x, z = if way == 1 then lane.x0 else lane.x1, if way == 1 then lane.z0 else lane.z1
-			local face = CFrame.Angles(0, math.atan2(-lane.dx * way, lane.dz * way), 0)
-			local on = block(shell, "Tunnel", Vector3.new(11.8, 10, 1), Vector3.new(x, 5, z), INK, { Transparency = 1, CanCollide = false, CanQuery = false })
-			on.CFrame = place(Vector3.new(x + lane.dx * way * 0.5, 5, z + lane.dz * way * 0.5)) * face
-			ShopDress.Put(on, "TunnelGate", place(Vector3.new(x, 5, z)) * face, nil, true)
-			on:SetAttribute("Gadget", "Tunnel")
-			on:SetAttribute("Lane", i)
-			CollectionService:AddTag(on, "PlaceGadget")
-			table.insert(tunnels, { x = x, z = z })
-		end
 	end
 
 	-- A few things on long walls.

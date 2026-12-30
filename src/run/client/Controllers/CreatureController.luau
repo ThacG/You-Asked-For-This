@@ -11,6 +11,8 @@ local Run = ReplicatedStorage:WaitForChild("Run")
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local CreatureArt = require(Run:WaitForChild("CreatureArt"))
 
+local LootArt = require(Run:WaitForChild("LootArt"))
+
 local Doubles = require(script.Parent.Parent:WaitForChild("Doubles"))
 local Songs = require(script.Parent.Parent:WaitForChild("Songs"))
 local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
@@ -31,6 +33,7 @@ type Reach = { low: Vector3, size: Vector3, trunk: number, turn: CFrame }
 type Animal = {
 	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
+	haul: BasePart?, hauls: string?, -- what it stole
 	reach: Reach?, -- how much room it takes in your own arms
 }
 local animals: { [Model]: Animal } = {}
@@ -223,6 +226,9 @@ local function remove(model: Model)
 	local animal = animals[model]
 	if animal then
 		animals[model] = nil
+		if animal.haul then
+			animal.haul:Destroy()
+		end
 		for _, piece in animal.pieces do
 			piece.part:Destroy()
 		end
@@ -626,6 +632,27 @@ local function inMyArms(animal: Animal, scale: number): (CFrame?, number)
 	return ground * CFrame.new(-Vector3.new(middle.X, reach.low.Y, middle.Z) * scale * small) * reach.turn, small
 end
 
+-- What a goose has taken hangs from its beak, for everybody to see.
+local function haul(animal: Animal, world: (CFrame) -> CFrame, placed: { [string]: CFrame })
+	local kind = animal.model:GetAttribute("Haul") :: string?
+	if kind ~= animal.hauls then
+		if animal.haul then
+			animal.haul:Destroy()
+		end
+		animal.hauls, animal.haul = kind, nil
+		if kind then
+			local look = animal.model:GetAttribute("HaulLook") :: string?
+			local part = LootArt.make(kind, if look then string.split(look, ",") else nil)
+			part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch = true, false, false, false
+			part.Parent = art
+			animal.haul = part
+		end
+	end
+	if animal.haul then
+		animal.haul.CFrame = world(placed.Beak * CFrame.new(animal.art.beak)) * CFrame.new(0, -animal.haul.Size.Y * 0.35, 0)
+	end
+end
+
 local function draw(animal: Animal, dt: number)
 	local last = animal.mode
 	local mode = animal.model:GetAttribute("Mode") :: string
@@ -721,6 +748,9 @@ local function draw(animal: Animal, dt: number)
 				end
 			end
 		end
+	end
+	if animal.art.beak then
+		haul(animal, world, placed)
 	end
 	if animal.art.double then
 		local worn = Doubles.Draw(animal.model, feet * CFrame.Angles(0, math.pi, 0), scale, speed, mode, if unseen then fade else 0, dt)

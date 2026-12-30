@@ -138,6 +138,29 @@ return {
 		style = { warn = 1.8, arms = -1.2, bend = 0, hunch = 0.02, loll = 0.2, limp = 0, lunge = 1, stride = 0.75, bounce = 0.5, cast = "Chorus", grin = 0.25 },
 		sounds = { Spot = { "MonkeyChatter", 0.8, 120 }, Idle = { "MonkeyChatter", 0.35, 60 }, Beat = { "DinosaurStep", 0.6, 90 }, Step = { "SlimeSquish", 0.14, 34 } },
 	},
+	Goose = { -- far too big, and it knows. The same numbers as in scripts/blender/creatures/crowd2.py
+		rig = "Goose", pace = 0.85, heavy = 0.12, beak = V(0, 8.15, 2.35),
+		order = { "Body", "NeckA", "NeckB", "Head", "Beak", "WingL", "WingR", "LegL", "LegR", "FootL", "FootR" },
+		joints = {
+			Body = { at = V(0, 2.9, -0.2) }, NeckA = { parent = "Body", at = V(0, 5.5, 0.8) }, NeckB = { parent = "NeckA", at = V(0, 6.95, 0.72) },
+			Head = { parent = "NeckB", at = V(0, 8.1, 0.66) }, Beak = { parent = "Head", at = V(0, 8.42, 1) },
+			WingL = { parent = "Body", at = V(1.55, 4.8, 1) }, WingR = { parent = "Body", at = V(-1.55, 4.8, 1) },
+			LegL = { at = V(1.25, 2.15, -0.1) }, LegR = { at = V(-1.25, 2.15, -0.1) },
+			FootL = { parent = "LegL", at = V(1.32, 0.62, -0.1) }, FootR = { parent = "LegR", at = V(-1.32, 0.62, -0.1) },
+		},
+		plain = {
+			Body = { one(0, 4, -0.4, 3.4, 3, 5, "F1ECE0") }, NeckA = { one(0, 6.2, 0.8, 1.5, 1.6, 1.5, "F1ECE0") }, NeckB = { one(0, 7.5, 0.7, 1.3, 1.4, 1.3, "F1ECE0") },
+			Head = { one(0, 8.6, 0.9, 1.6, 1.4, 1.8, "F1ECE0") }, Beak = { one(0, 8.3, 2, 0.9, 0.5, 1.2, "F5772A") },
+			WingL = { one(1.9, 4, -0.6, 0.4, 2.2, 3.6, "E6E3DB") }, WingR = { one(-1.9, 4, -0.6, 0.4, 2.2, 3.6, "E6E3DB") },
+			LegL = { one(1.28, 1.4, -0.1, 0.5, 1.5, 0.5, "F5772A") }, LegR = { one(-1.28, 1.4, -0.1, 0.5, 1.5, 0.5, "F5772A") },
+			FootL = { one(1.32, 0.2, 0.4, 1.3, 0.4, 1.8, "F5772A") }, FootR = { one(-1.32, 0.2, 0.4, 1.3, 0.4, 1.8, "F5772A") },
+		},
+		style = { warn = 0.55 },
+		sounds = {
+			Honk = { "GooseHonk", 0.9, 130, 2 }, Spot = { "GooseHonk", 1, 150, 2 }, Attack = { "GooseHiss", 0.9, 90 }, Hiss = { "GooseHiss", 0.6, 80 }, Idle = { "GooseHonk", 0.3, 60, 2 },
+			Sniff = { "GooseHiss", 0.35, 50 }, Step = { "SlimeSquish", 0.12, 34 },
+		},
+	},
 	Doppelganger = { -- wears somebody's avatar, see the client's Doubles. The figure is only there while no avatar has loaded.
 		rig = "Person", pace = 1, joints = PERSON, order = LIMBS, plain = figure("B9BDC6", "8B93A3", "5C6474"), double = true,
 		style = { warn = 0.8, arms = -0.3, bend = -0.3, hunch = 0, loll = 0, limp = 0, lunge = 1, stride = 0.6 },

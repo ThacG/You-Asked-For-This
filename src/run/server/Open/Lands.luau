@@ -7,6 +7,7 @@
 --   clutter   smaller things that break or can be climbed on, with odds
 --   litter    only looks, nobody can touch it, with odds. thick: how many in a square
 --   houses    safe rooms, each a real building of one square with one narrow door
+--   town      streets and blocks instead of zones, see Town
 --   edge      what the land ends in: dunes that rise all around, rocks on some stretches of them, and foot, what lies along the rest.
 --             rocks: how much of the edge they take. reach: how far they go out
 local Lands = {}
@@ -20,7 +21,7 @@ export type Land = {
 	rest: string, -- the zone that takes whatever is left over
 	spread: { { kind: string, count: number, least: number, apart: number, square: boolean? } }, -- what the place is about, evenly over all of it
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
-	rows: number?, stream: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
+	rows: number?, stream: boolean?, town: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
 	lamp: string?, -- the colour of windows and lanterns, where it is night
 }
@@ -138,6 +139,26 @@ Lands.List = {
 		litter = { HeatherPatch = 3, FallenLeaves = 4, DryGrass = 3 }, thick = 6, dense = { 1.7, 1.2 },
 		edge = { "GraveHillA", "GraveHillB" }, foot = { "CypressTree", "BareTree", "GraveFence", "CypressTree", "GraveObelisk" }, rocks = 0.34, reach = 20,
 		ground = { swell = 2.4, long = 115, ripple = 0.1, wave = 8 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
+	-- Dusk in a friendly old town without brakes. Its streets and houses are planned in Town, only the courtyards are filled from here.
+	City = {
+		id = "City", town = true, lamp = "FFB45E", wide = 8, deep = 8, bites = { 0, 0 }, landmark = "Round", rest = "Yard",
+		houses = { "Diner", "LaunderetteHouse" }, homes = { 2, 3 },
+		spread = {},
+		zones = {
+			Entrance = { name = "TOWN GATE", w = 3, h = 1, count = { 1, 1 }, fill = 0.5, cover = { PavementTree = 1 }, clutter = { RedHydrant = 1 } },
+			Round = { name = "CLOCK SQUARE", w = 1, h = 1, count = { 1, 1 }, fill = 0 },
+			Street = { name = "HIGH STREET", w = 1, h = 1, count = { 1, 1 }, fill = 0 },
+			Crossing = { name = "CROSSROADS", w = 1, h = 1, count = { 1, 1 }, fill = 0 },
+			Cinema = { name = "THE CINEMA", w = 2, h = 1, count = { 1, 1 }, fill = 0 },
+			Fountain = { name = "FOUNTAIN SQUARE", w = 1, h = 1, count = { 1, 1 }, fill = 0 },
+			Yard = { name = "COURTYARD", w = 1, h = 1, count = { 0, 0 } },
+		},
+		cover = { WasteContainer = 4, PavementTree = 3, CityVan = 1.5, CityTaxi = 1 },
+		clutter = { WasteContainer = 3, RedHydrant = 1, ClayPots = 5, LuggagePile = 2 },
+		litter = {}, thick = 0, dense = { 1.4, 0.6 },
+		edge = { "TownEdgeA", "TownEdgeB" }, foot = {}, rocks = 1, reach = 17,
+		ground = { swell = 0, long = 110, ripple = 0, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
 } :: { [string]: Land }
 
