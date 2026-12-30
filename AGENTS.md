@@ -31,7 +31,7 @@ Thac and Mint's original Roblox co-op game serves 1–4 players. A capsule carri
 
 ## Visual and production gates
 
-- **Picture first, always.** Every map, model, creature and effect starts from concept art and is then built to match it. Codex draws. When Codex is at its limit, ElevenLabs draws. A place gets one picture of the whole place and one sheet of its models, both in the style of the [lobby concept](assets/previews/Lobby_Concept_v4A.png). **The picture is rated too** with the [quality gate](docs/QUALITY_GATE.md). If it fails, say what is weak and what has to change, draw it again and rate it again. Nothing is built after a picture that has not passed, or from a written list alone. Compare captures from the same view with the picture and keep improving until they hold up beside it.
+- **Picture first, always.** Every map, model, creature and effect starts from concept art and is then built to match it. **Who draws:** Nano Banana 3 on Thac's Google account first (`python scripts/art/draw.py`), then Codex, and ElevenLabs only when neither works. A place gets one picture of the whole place and one sheet of its models, both in the style of the [lobby concept](assets/previews/Lobby_Concept_v4A.png). **The picture is rated too** with the [quality gate](docs/QUALITY_GATE.md). If it fails, say what is weak and what has to change, draw it again and rate it again. Nothing is built after a picture that has not passed, or from a written list alone. Compare captures from the same view with the picture and keep improving until they hold up beside it.
 - Follow [art direction](docs/ART_DIRECTION.md). Use chunky industrial silhouettes, intentional bevels, retro technology, readable warnings, corporate jokes and environmental clues. Mint signals safety, success and extraction, yellow objectives, red immediate danger and blue information. Pair colour with shape, text, sound or movement.
 - **Nothing below its target goes into the game.** Rate every concept picture, model and place with the [quality gate](docs/QUALITY_GATE.md), and do it again until it passes. The stage scripts and the word list are locked by it. Never raise a mark to get something through.
 - Maps and models have to be recognised at first glance and look realistic: true proportions, real materials with wear, landmarks that say where you are. Every place, monster, target and problem has something of its own. Places that are open in real life, such as a beach or a desert, are open ground without walls and are still generated from a seed.
@@ -50,7 +50,7 @@ Thac and Mint's original Roblox co-op game serves 1–4 players. A capsule carri
 - Keep UI visuals separate from game logic. The server decides contracts, rewards and currency.
 - Save finished UI in the repository through the existing Rojo structure. Never leave the only copy in Studio.
 - Support phone, tablet and desktop, with touch, mouse and gamepad input.
-- Do not upload assets, buy a plan or use paid image generation without approval. Never expose API keys.
+- Do not upload assets, buy a plan or use paid image generation for screens without approval. Never expose API keys.
 - Only one agent works on a screen at a time.
 
 ## Code and evidence

@@ -5,7 +5,7 @@
 Set by Thac on 30 December 2026. The lobby was made this way and it shows.
 
 1. **Brief.** The idea, the first five seconds, landmarks, what players do there and what only this place has.
-2. **Concept picture.** One picture of the whole place, drawn by Codex, or by ElevenLabs when Codex is at its limit. Give it the [lobby concept](../assets/previews/Lobby_Concept_v4A.png) as the style. Save it as assets/previews/Concept_Place_A.png, with the name of the place. Rate it with the [quality gate](QUALITY_GATE.md), draw it again with the named changes until it passes, and send it to Thac.
+2. **Concept picture.** One picture of the whole place, see [who draws](#who-draws). Give it the [lobby concept](../assets/previews/Lobby_Concept_v4A.png) as the style. Save it as assets/previews/Concept_Place_A.png, with the name of the place. Rate it with the [quality gate](QUALITY_GATE.md), draw it again with the named changes until it passes, and send it to Thac.
 3. **Model sheet.** One picture of all models of the place, drawn with the concept as its reference, each one alone and from the front side. It is rated and drawn again the same way.
 4. **Models** in Blender, one after the other beside the sheet. See the [asset pipeline](ASSET_PIPELINE.md).
 5. **Draft Pro.** Compose the place with the finished models until its stills match the concept from the same camera. For generated maps, compose each part, such as a market or a crash site, as its own Draft plan. The generator then shuffles these parts, so every seed looks composed.
@@ -13,6 +13,21 @@ Set by Thac on 30 December 2026. The lobby was made this way and it shows.
 7. **Play** it, fix it, and keep the best capture beside the concept in assets/previews.
 
 A map is only finished when somebody who sees both pictures says it is the same place, and when it has passed the [quality gate](QUALITY_GATE.md). Until then only Studio offers it.
+
+## Who draws
+
+Set by Thac on 30 December 2026, for every AI and every kind of concept art.
+
+| Order | Drawing AI | How | Cost |
+| ---: | --- | --- | --- |
+| 1 | Nano Banana 3, on Thac's Google account | `python scripts/art/draw.py <new file> "<words>" --ref <picture to follow>`. `--check` says whether it is set up. | About 5 US cents for a 2K picture, 11 for 4K |
+| 2 | Codex, on the ChatGPT plan | Its built-in image tool, one picture at a time. Look at `python scripts/codex_usage.py` first. | Part of the plan |
+| 3 | ElevenLabs, only when the first two do not work | Its image tool with gpt-image-2.5-sunburst | 216 to 338 credits so far |
+
+- Go to the next one when there is no key, a limit is reached or it fails. Never repeat a paid drawing just to retry it.
+- When a picture failed its rating three times, the next AI on the list may try.
+- Codex does not let anybody choose or see its image model. Its program asks for gpt-image-2, and the pictures only carry the stamp "ChatGPT, gpt-image". The newer Sunburst models need an OpenAI key that is paid for each picture.
+- Capsule_Docked.jpg shows a player's name, so it is never sent to anybody.
 
 ## Draft Pro
 
