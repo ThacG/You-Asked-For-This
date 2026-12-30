@@ -21,6 +21,8 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
+| 1 | The 12 changes after the first playtest | Tested | One player. See the [handover](HANDOVER.md). Waits for Thac to publish and play. |
+| 1 | Pick a party panel | Blocked | [A, B or C](../ui/PARTY_CONCEPTS.md), Thac chooses |
 | 1 | New lobby concept images | Implemented | Thac chose v4A, the Boss's Desk |
 | 1 | Boss's Desk lobby | Tested | [Built](../maps/BossDeskLobby/BRIEF.md) with one desktop client in a private place. Waiting for Thac's review. Uploading needs a separate yes. |
 | 1 | penui setup and UI workflow | Implemented | Ping and usage work. 1 of 3 weekly builds used. [UI style](../art/UI_STYLE.md) and two HUD ideas wait for Thac's choice. |
@@ -33,11 +35,11 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | 1 | Count words the game does not know | Blocked | Merged and online in the website and the bots. Needs a key in Netlify and Creator Hub, and a real server to send the first word. |
 | 1 | Back office, kaiju, cat, breaking furniture | Tested | One and two players. [Results](../plans/SUPERMARKET_SLICE.md). **Waiting for Thac to play it.** |
 | 1 | Custom prompts and slots, empty hands | Tested | One player in Studio as desktop, phone and PS5. [Picture](../../assets/previews/Concept_Prompt_Slots_A.jpg). |
-| 1 | Rework every screen after a rated picture | Tested | All pass the gate, the loading screen too. CREW UP and the return card keep their older look. |
+| 1 | Rework every screen after a rated picture | Tested | All pass the gate, the loading screen too. Storage, selling and the return card are new since 31 December. CREW UP keeps its older look until Thac picks one. |
 | 1 | Music for mood, situation, place and the film | Tested | Thac likes it. Three tracks are not judged yet. |
 | 1 | Tester version | Blocked | Two files are ready. Waits for Thac: allow the upload folder for the sounds, publish both files, word key. [Steps](../TESTER_RELEASE.md). Then test teleports, saves, text filter and word count live, and set the server size to 4. |
 | 1 | Finish the deeper gameplay | Merged, switched off | Rules and 6 suites pass. Open: taking a tool from a cabinet, a rated picture for its screens, 150 models, sounds. See [the plan](../plans/GAMEPLAY_DEPTH.md). |
-| 1 | Beach and forest as open ground | Planned | Weakest places on the [ratings page](../RATINGS.md). Same way as the desert: rated picture, models, map. Then city, castle, circus and museum. |
+| 1 | Beach and forest as open ground | Paused | Thac says when to continue. Weakest places on the [ratings page](../RATINGS.md). Same way as the desert: rated picture, models, map. Then city, castle, circus and museum. |
 | 1 | The 14 weak sounds and the weakest characters | Planned | Cheese, fish, phone, money, banana first. See the [ratings page](../RATINGS.md). |
 | 1 | The words people are most likely to type | In progress | 26 targets, 26 monsters, 19 problems and 13 places work with one player. Next: a two-player test of the newest monsters and places after the Studio update, then more places. |
 | 2 | Depths 4 and 5 | Planned | Designed in the [plan](../plans/SUPERMARKET_SLICE.md) |

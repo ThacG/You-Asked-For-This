@@ -1,5 +1,6 @@
 --!strict
 -- Shows the Ledger in the world: loot on the floor, in hands and on cargo shelves. Every change goes through the Ledger first.
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -157,6 +158,7 @@ local function show(item: Ledger.Item)
 		end
 		local glow = Instance.new("Highlight")
 		glow.FillTransparency, glow.OutlineColor, glow.DepthMode = 1, Color3.fromHex("FFC93A"), Enum.HighlightDepthMode.Occluded
+		CollectionService:AddTag(glow, "LootGlow") -- every client shows only the near ones, see PromptController
 		glow.Parent = body
 		body.Parent = workspace:FindFirstChild("ContractMap") or workspace
 		bodies[item.id] = body

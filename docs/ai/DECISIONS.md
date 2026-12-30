@@ -4,6 +4,11 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-31 | A capsule run is played in first person. The camera only leaves the eyes for the film, inside a monster and when somebody is carried. | Requested by Thac |
+| 2026-12-31 | What somebody holds or keeps in their locker comes home as goods and is sold to a buyer in the lobby. A stash holds 60 things, more than that sells the oldest. | Requested by Thac |
+| 2026-12-31 | The company buys the crew cargo at once when the capsule returns, and the money is split equally with the pot | Thac left this to the agent. The cargo belongs to nobody in particular, so money is the only fair split. |
+| 2026-12-31 | Labels and outlines only show nearby and never through walls | Requested by Thac, finding things was too easy |
+| 2026-12-31 | Capsule Run takes 4 players a server, the lobby 16. Only the crew that started a run can come back to it. | Requested by Thac |
 | 2026-12-30 | The game is made for all ages from now on: rating Mild as the goal, never above Moderate. Wine, rum, the brewery, the blood bank and a smoke break are out, and typed words from src/run/shared/Ages.luau are replaced by the dice. | Direction from Thac. Rules in docs/ALL_AGES.md. |
 | 2026-12-30 | Codex (Astra) rates sounds, effects and music, Antigravity is the fallback. 20% of Codex's five hours stay free for it. | Requested by Thac. It says what is good and what to improve, which the free listener cannot. |
 | 2026-12-30 | Agents finish the given tasks and stop, instead of running around the clock | Requested by Thac. Replaces "keep going until the usage runs out". |

@@ -1,4 +1,4 @@
-# Current state · 30 December 2026
+# Current state · 31 December 2026
 
 ## Current playable
 
@@ -17,9 +17,11 @@ The **capsule run** is the new direction and lives in its own local place: launc
 | Writing the contract | Runtime tested on 30 December 2026 with one player and two simulated players, Studio only. One word per blank, a dice, seven universal problems and three depths that get harder. The on-screen keyboard, a real controller and Roblox's text filter are unproven. See the [plan](../plans/SUPERMARKET_SLICE.md). |
 | Surprises and fit rules | Runtime tested on 30 December 2026 with one player in both shops, Studio only. Five surprises, and monsters that shrink, stay outside or are swapped. |
 | Back office, kaiju, cat and breaking furniture | Runtime tested on 30 December 2026 with one player and two simulated players, Studio only. Every blank now has at least two real choices. Phones, controllers and more than two players are unproven. See the [plan](../plans/SUPERMARKET_SLICE.md). |
-| Tester version | Two files are ready to publish, a lobby and a capsule run, made of uploaded models and pictures only. Both runtime tested with one player on 30 December 2026. The sounds are packed but not uploaded, and nothing is published. Real teleports, saves, the text filter and real phones are unproven. See the [tester release](../TESTER_RELEASE.md). |
+| Tester version | Two files are ready to publish, a lobby and a capsule run, made of uploaded models and pictures only. Both runtime tested with one player on 30 December 2026. Made again on 31 December from uploaded files only, with sounds. An older version is published. Real teleports, saves, the text filter and real phones are unproven. See the [tester release](../TESTER_RELEASE.md). |
 | Loading screen with real progress | Runtime tested on 30 December 2026: 277 files in the lobby, 1,460 in the run, counted on the bar. Three painted 4K backgrounds in twelve tiles, on desktop and phone size. |
-| Desert, the first open place | Passed the quality gate with 8.7. One player only. |
+| Desert, the first open place | Passed the quality gate with 8.7. Every desert has a pyramid with a room inside: a bridge, floor plates, mirrors, darts, sand and a golden cat. One player only. |
+| First person in a run, seats you sit on by walking over them, 16 locker and 12 cargo slots on one screen, labels and outlines only within sight | Runtime tested on 31 December 2026 with one player. Touch in first person, a controller and two players are unproven. |
+| Goods that come home and the buyer in the lobby | Runtime tested with one player in each place. The trip from one place to the other needs the published game. |
 | Ratings of everything | [One page](../RATINGS.md), worst first, written again after each new rating |
 | Many more words: 26 things to catch, 26 monsters, 19 problems and 14 places, each with something of its own | Runtime tested on 30 December 2026 with one player, Studio only. The places up to the station are also tested with two simulated players. The eight newest monsters and the beach, museum, circus and castle are not, and phones and controllers are untested. See the [plan](../plans/SUPERMARKET_SLICE.md) and [adding content](../ADDING_CONTENT.md). |
 | The look of every screen in the run: clock, crew, belt, order form, contract, vote, pay slip, drawers, signs and wall screens | Runtime tested on 30 December 2026 with one player, on simulated phones, a tablet, a desktop and a console. Built after rated pictures, and each screen is rated itself in assets/quality/Made.json. Taps work. A real phone and a real controller are unproven. |

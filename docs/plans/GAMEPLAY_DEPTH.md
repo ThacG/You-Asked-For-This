@@ -85,7 +85,9 @@ Trouble goes from 0 to 4. Time, noise, treasure and an open crate raise it, and 
 
 Trouble 4 comes when the target is caught, or shortly before the time runs out. The way home always stays possible, which the rule tests check.
 
-## 7. A small door with a lot behind it (proposal, 30 December 2026)
+## 7. A small door with a lot behind it
+
+**The pyramid is built** (31 December 2026) and stands in every desert: spikes, a bridge of loose stones, floor plates with pots, mirrors that lead the light, darts, sand and a golden cat worth the trip. The rules are in src/run/shared/Maps/Tomb.luau and src/run/server/Services/PyramidService.luau. Hunters lose whoever goes in. Animals and stone guards inside are left out for now. The other places in the table are ideas.
 
 Thac's idea: a pyramid in the desert that players enter by holding a key, much larger inside than outside. See the [picture](../../assets/previews/Concept_Pyramid_A.png). Not decided yet. It can become a habit of places where it suits.
 

@@ -13,9 +13,24 @@ Codex and Claude Code alternate on this repository. When one reaches its usage l
 
 Update the section below before stopping and after each milestone, since a limit can arrive without warning. Record what is verified, what is only assumed, the next step, anything waiting on Thac or Mint, and local files outside Git. Leave uncommitted work described here. Name the agent in the commit trailer. Never record keys, tokens or session IDs.
 
-## Latest session · 30 December 2026 · Claude Code
+## Latest session · 31 December 2026 · Claude Code
 
-Thac wants the words people are most likely to type to exist, each with something of its own, for as long as usage lasts. **26 things to catch, 26 monsters, 19 problems and 13 places are built, tested with one player and pushed.** The [plan](../plans/SUPERMARKET_SLICE.md) lists them and what makes each unique. Read [adding content](../ADDING_CONTENT.md) before adding more.
+**Thac's list of 12 changes after the first playtest is done.** Everything is committed. Both files in assets/.local/Release are new and wait for Thac to publish them, see the [tester release](../TESTER_RELEASE.md).
+
+| Point | State |
+| --- | --- |
+| Party panel size, one planet in the film, seats without prompts, 16 locker slots with one screen for pockets and storage, vote lamps per player, cork floor, labels only within sight, warning only where a giant does not fit, first person, breaking things in every place | Runtime tested with one player |
+| Coming back to a run, goods that travel home and are sold to the buyer in the lobby | Rules tested, 21 of 21 in tests/travel.luau. The real trip between the places only works when published. |
+| Server size | Capsule Run 4, lobby 16. Set and read back on 31 December. |
+| The pyramid of the desert | Stands in every desert. 20 checks in Studio, also from the uploaded files. Rated 8.1 to 9.1. |
+
+Not tested: two players for any of this, a real phone, a real controller, touch in first person. The computer had only 5 GB free, a two-player test needs 8.
+
+**Thac chooses a party panel** from concepts A, B and C in [party concepts](../ui/PARTY_CONCEPTS.md). The panel in the game stays as it is until then.
+
+**Beach and forest are paused until Thac says "continue".** Nobody can choose them in the published game. Their unfinished models are not uploaded, HOLD in scripts/publish/upload.py leaves them out, and BeachPieces is emptied in the release file. The half-finished work is in scripts/blender/shop/beach_*.py and forest_*.py and in the worktree -codex2.
+
+**The session before, 30 December.** Thac wants the words people are most likely to type to exist, each with something of its own. 26 things to catch, 26 monsters, 19 problems and 13 places are built and tested with one player. The [plan](../plans/SUPERMARKET_SLICE.md) lists them. Read [adding content](../ADDING_CONTENT.md) before adding more.
 
 | Work | State |
 | --- | --- |
@@ -29,11 +44,7 @@ Thac wants the words people are most likely to type to exist, each with somethin
 | Desert, the first open place | Passed the gate with 8.7, played by one player |
 | Codex | Side jobs, tools and trouble are merged and switched off, see the [plan](../plans/GAMEPLAY_DEPTH.md). The surfaces job in -codex3 gave us its scripts, which are in scripts/materials. The open places job in -codex stopped early and its beach needs a rated picture first. |
 
-**Later on 30 December:** all screens, the music, the dinosaur and the desert are done and passed the gate. Then came the tester version. Two files in assets/.local/Release are ready to publish and use uploaded models and pictures only. **[Tester release](../TESTER_RELEASE.md) has the steps for Thac and how the files are made.** The loading screen counts real files. [Ratings](../RATINGS.md) shows every mark in the game, worst first.
-
-**Evening of 30 December:** sounds are uploaded, both places are published and belong to the group. Then Thac asked for a game for [all ages](../ALL_AGES.md). Wine, rum, a brewery and a blood bank are out, and the suite `ages` watches the words. The local release file has it (runtime tested with one player), Thac still has to publish Capsule Run again. That file is built from code before the side jobs, so patch it or make a new release from the working place, which does not have this change yet.
-
-**Next step after that:** upload the sounds as soon as the folder is allowed, live tests once the places are published, merge feature/side-jobs switched off, then beach and forest as open ground. Likely words that are still missing: farm, graveyard, volcano, zoo, house, hotel, scarecrow, teacher, boss and giant.
+[Ratings](../RATINGS.md) shows every mark in the game, worst first. The game is for [all ages](../ALL_AGES.md), and the suite `ages` watches the words. Softening it further to reach Mild was postponed by Thac.
 
 **Images:** the weekly allowance of Antigravity is used up until about 6 January 2027. Until then pictures come from ElevenLabs, then Codex.
 
@@ -53,10 +64,10 @@ Thac wants the words people are most likely to type to exist, each with somethin
 
 - A playtest of the contract writing, the surprises, the back office, the kaiju and the cat
 - The key for the word count, if it is not set yet. See above.
-- The clicks in the [tester release](../TESTER_RELEASE.md): allow the upload folder, publish the two files, allow HTTP requests
+- The clicks in the [tester release](../TESTER_RELEASE.md): allow the upload folder, publish the two files
 - Marks for anything on the [ratings page](../RATINGS.md). Enter them with `ratings.py mark`.
 - A verdict on the lobby
-- The game server size set to 4 in Creator Hub
+- A choice of party panel, A, B or C
 - A quick check with a real controller and a real phone, including typing in the form
 
 **Git:** the lobby and the run up to the second playtest are committed in 50fa78c, a556500, 342455e and 859a2da. The contract writing is f4821d6, the surprises 6dece71, the word count 5848a67, breaking furniture 806bfce, the back office 58f1cff, and the kaiju and cat a37cc85. The many words came after that, one commit per group. Thac allows committing and pushing at any time.

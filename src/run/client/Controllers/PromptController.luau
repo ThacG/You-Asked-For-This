@@ -2,6 +2,7 @@
 -- Every prompt in a run as a company tag with a keycap, after assets/previews/Concept_Prompt_Slots_A.jpg.
 -- It only draws. The engine still decides which prompt shows and when it counts, and the server checks what it does.
 -- The tags are on the screen and not in the world, so they stay sharp, never leave the screen and never lie on top of each other.
+local CollectionService = game:GetService("CollectionService")
 local GuiService = game:GetService("GuiService")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local RunService = game:GetService("RunService")
@@ -13,6 +14,8 @@ local Client = script.Parent.Parent
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit")) :: any
 local Ui = require(Client:WaitForChild("Ui")) :: any
+
+local RunConfig = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("RunConfig"))
 
 local PromptController = {}
 
@@ -223,7 +226,23 @@ local function place()
 	end
 end
 
+-- Loot has an outline, but only close by, so that people have to look for it.
+local function outlines()
+	while true do
+		local eye = workspace.CurrentCamera.CFrame.Position
+		for _, glow in CollectionService:GetTagged("LootGlow") do
+			local body = glow.Parent
+			if glow:IsA("Highlight") and body and body:IsA("BasePart") then
+				local reach = if body:GetAttribute("Offer") then RunConfig.LabelReach.Offer else RunConfig.LabelReach.Loot
+				glow.Enabled = (body.Position - eye).Magnitude < reach
+			end
+		end
+		task.wait(0.25)
+	end
+end
+
 function PromptController.Start()
+	task.spawn(outlines)
 	gui = Kit.gui("RunPrompts", 4) -- over the slits of a locker, under the rest of the HUD
 	gui.IgnoreGuiInset = true
 	local function ours(item: Instance)

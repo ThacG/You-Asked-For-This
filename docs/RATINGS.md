@@ -20,7 +20,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Places](#places) | 13 | 6.5 | 1 | 2 | 0 |
 | [Characters](#characters) | 52 | 6.8 | 12 | 9 | 0 |
 | [Models](#models) | 575 | 6.9 | 132 | 89 | 37 |
-| [Screens](#screens) | 13 | 8.7 | 12 | 0 | 0 |
+| [Screens](#screens) | 12 | 8.9 | 12 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 197 | 8.6 | 183 | 14 | 0 |
@@ -347,9 +347,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **7** | Return Card | works, still in the old style | first look |
 | **8** | Crew Up | clear and funny, in the old green frame. Drawn before the new screens. | first look |
-| **8.7** | Storage | no handle on the drawer, and the cargo panel was not looked at on a phone | gate |
+| **8.7** | Storage | the contract sign peeks out behind the panel on a phone; no worn paint and no handles as in the picture; not tried with a finger on a real phone | gate |
 | **8.9** | Contract | the steel frame below the slip is missing, because it would cover the room | gate |
 | **8.9** | Pay Slip | the lower half of the slip is a little empty | gate |
 | **8.9** | Return | covers the upper middle until it is answered | gate |

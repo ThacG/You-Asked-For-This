@@ -107,23 +107,28 @@
  "screen/Storage": {
   "kind": "screen",
   "by": "Claude Code",
-  "picture": "Concept_Panels_A.jpg",
+  "picture": "Concept_Storage_A.png",
   "faults": [
-   "no handle on the drawer, and the cargo panel was not looked at on a phone"
+   "the contract sign peeks out behind the panel on a phone",
+   "no worn paint and no handles as in the picture",
+   "not tried with a finger on a real phone"
   ],
   "shots": [
-   "assets/previews/Screen_Locker_Phone.jpg",
-   "assets/previews/Screen_Cargo_Tablet.jpg"
+   "assets/previews/Screen_Storage_Desktop.jpg",
+   "assets/previews/Screen_Storage_Phone.jpg",
+   "assets/previews/Screen_Storage_Cargo.jpg"
   ],
-  "on": "2026-12-30",
+  "on": "2026-12-31",
   "marks": {
-   "match": 8.5,
+   "match": 8.8,
    "readable": 9.0,
-   "devices": 8.5,
-   "touch": 9.0,
-   "clean": 8.5
+   "devices": 8.7,
+   "touch": 8.8,
+   "clean": 8.4
   },
-  "before": []
+  "before": [
+   8.7
+  ]
  },
  "screen/Signals": {
   "kind": "screen",

@@ -372,8 +372,9 @@ local function drawFear(dt: number, beasts: { Beast })
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 	thump *= math.exp(-9 * dt)
 	if humanoid then
-		local low = if player.CameraMode == Enum.CameraMode.LockFirstPerson then GaitController.Low() * RunConfig.View.Crouch else 0
-		humanoid.CameraOffset = Vector3.new(0, (if thump > 0.01 then -0.45 * thump * math.cos(thump * 9) else 0) - low, 0)
+		local own = player.CameraMode == Enum.CameraMode.LockFirstPerson
+		local low = if own then GaitController.Low() * RunConfig.View.Crouch else 0
+		humanoid.CameraOffset = Vector3.new(0, (if thump > 0.01 then -0.45 * thump * math.cos(thump * 9) else 0) - low, if own and humanoid.SeatPart then -RunConfig.View.Lean else 0)
 	end
 	local fear = 0
 	if root and humanoid and humanoid.Health > 0 and State.get("Phase") == "Contract" then

@@ -63,6 +63,11 @@ local function buildSlats(): ScreenGui
 	pad.BackgroundTransparency, pad.AnchorPoint, pad.Position = 1, Vector2.new(0.5, 1), UDim2.fromScale(0.5, 0.79)
 	Kit.button(pad, "GET OUT", 0, 0, 260, 64, Kit.YELLOW, Kit.CHARCOAL, 26, getOut)
 	Kit.fit(gui, pad)
+	local function fingers() -- keys and controllers have the tag on the door
+		pad.Visible = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+	end
+	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(fingers)
+	fingers()
 	return gui
 end
 

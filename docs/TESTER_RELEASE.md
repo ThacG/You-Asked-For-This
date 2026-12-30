@@ -12,12 +12,22 @@ How the game gets from this repository to testers. The lobby and the capsule run
 
 Step 3 decides what people get when they press Play. An agent never does it without a yes from Thac.
 
+## New files, 31 December 2026
+
+Both files hold the 12 changes from Thac's first playtest. Publish both, because the goods, the buyer and coming back need the new lobby and the new run together.
+
+1. Open `assets/.local/Release/Capsule Run.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the place `Capsule Run` → overwrite.
+2. Open `assets/.local/Release/Lobby.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the start place → overwrite.
+
+Server sizes are set: 4 for Capsule Run, 16 for the lobby. The files before this are in `assets/.local/Release/old/1230`. New pictures can report “No asset content representation found” for a while after the upload. Roblox is still preparing them then, so wait and look again.
+
+What to try with two people: leave in the middle of a run and come back from the lobby, bring something home in your hands and sell it to the raccoon, and vote with two lamps.
+
 ## State on the evening of 30 December 2026
 
-- Both places are published, and the experience belongs to the group DoubleG Studio. HTTP requests are allowed. Server size is 16 for both, as Thac asked. A crew stays at four.
+- Both places are published, and the experience belongs to the group DoubleG Studio. HTTP requests are allowed. Server size was 16 for both.
 - The icon is assets/previews/Concept_Game_Icon_A.png and the thumbnail Concept_Game_Thumbnail_A.png, in upload size in assets/.local/Upload.
 - **The agent cannot upload to the group.** Roblox answers 403 for the group although asset:write is granted. Everything uploaded before belongs to Thac's own account. The six sound packs still loaded in Studio after the transfer. Whether they do in the published game is open.
-- **Publish Capsule Run again.** The file was changed for all ages after the upload. Open it, then File → Publish to Roblox As → the place `Capsule Run`. The lobby did not change.
 - The content questionnaire is answered as in [all ages](ALL_AGES.md).
 - Still open: one full round in the published game, with the trip to the run and back, saved money and sound.
 

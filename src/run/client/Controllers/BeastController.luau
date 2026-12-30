@@ -7,6 +7,8 @@ local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
+local Hardware = require(Client:WaitForChild("Hardware"))
+local Kit = require(Client:WaitForChild("Kit")) :: any
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local State = require(Client:WaitForChild("State"))
@@ -98,13 +100,17 @@ local function freeze(player: Player)
 	end
 end
 
-local function hint(): BillboardGui -- a plain placeholder, like everything on the HUD of the run
-	local gui, label, corner = Instance.new("BillboardGui"), Instance.new("TextLabel"), Instance.new("UICorner")
-	gui.Name, gui.Size, gui.StudsOffsetWorldSpace, gui.AlwaysOnTop, gui.ResetOnSpawn = "Wriggle", UDim2.fromOffset(190, 44), Vector3.new(0, 5, 0), true, false
-	label.Size, label.BackgroundColor3, label.TextColor3 = UDim2.fromScale(1, 1), Color3.fromHex("FFF8E6"), Color3.fromHex("12161D")
-	label.FontFace, label.TextSize = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.Bold), 22
-	corner.CornerRadius = UDim.new(0, 8)
-	corner.Parent, label.Parent, gui.Parent = label, gui, Players.LocalPlayer:WaitForChild("PlayerGui")
+local function hint(): ScreenGui -- a company tag, like the ones for things to press
+	local gui, label = Kit.gui("Wriggle", 3), Instance.new("TextLabel")
+	local pad = Kit.box(gui, 0, 0, 230, 60, Kit.CHARCOAL)
+	pad.BackgroundTransparency, pad.AnchorPoint, pad.Position = 1, Vector2.new(0.5, 1), UDim2.fromScale(0.5, 0.79)
+	local tag = Hardware.tag(pad, 4, 2, 222, 52, 18, 5, 2)
+	Hardware.string(tag, 18)
+	Hardware.screw(tag, UDim2.new(1, -11, 0, 11), 9, 35)
+	Hardware.screw(tag, UDim2.new(1, -11, 1, -11), 9, -20)
+	label.Name, label.Position, label.Size, label.BackgroundTransparency, label.TextColor3, label.ZIndex = "Words", UDim2.fromOffset(24, 0), UDim2.new(1, -40, 1, 0), 1, Hardware.INK, 5
+	label.FontFace, label.TextSize, label.Parent = Kit.BOLD, 24, tag
+	Kit.fit(gui, pad)
 	return gui
 end
 
@@ -139,9 +145,6 @@ local function swallow(player: Player)
 			Sfx.at(body.Position, "SnakeGulp", 1, 110)
 			if me then
 				follow(body)
-				if mine.sign then
-					mine.sign.Adornee = body
-				end
 			end
 		end
 	end
@@ -153,9 +156,9 @@ local function swallow(player: Player)
 			part.LocalTransparencyModifier = 1
 		end
 		if mine.sign then
-			local label = mine.sign:FindFirstChildOfClass("TextLabel") :: TextLabel
+			local label = mine.sign:FindFirstChild("Words", true) :: TextLabel
 			label.Text = `JUMP!  {player:GetAttribute("Wriggles") or 0} / {NEED}`
-			label.TextSize = if os.clock() - kicked < 0.12 then 26 else 22
+			label.TextSize = if os.clock() - kicked < 0.12 then 28 else 24
 		end
 	else
 		eaten[player] = nil

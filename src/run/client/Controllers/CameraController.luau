@@ -106,7 +106,7 @@ function turn(character: Model, seat: BasePart)
 	end
 	local side = math.sign(floor.CFrame:PointToObjectSpace(seat.Position).X)
 	local look = floor.CFrame:VectorToWorldSpace(Vector3.new(side * 0.85, -0.35, -1)) -- from outside, past yourself
-	local along = floor.CFrame:VectorToWorldSpace(Vector3.new(-side * 0.95, -0.06, -1)) -- from the seat itself, across the room
+	local along = floor.CFrame * Vector3.new(-side * 2, floor.Size.Y / 2 + 4.2, 0.5) - head.Position -- from the seat itself, across the middle of the room
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	local start = os.clock()
 	repeat -- Roblox turns the camera behind a new character a few frames later, so hold it briefly

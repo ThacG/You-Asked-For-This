@@ -21,6 +21,7 @@ from studio_folder import textures
 
 FOLDERS = ("doubleg_run", "doubleg_bossdesk", "flare/CapsuleLaunch", "flare/DeskLife", "doubleg_loading")
 SKIP = re.compile(r"^(Pbr_|Test|TintTest)")                          # tests that nothing in the game uses
+HOLD = re.compile(r"(Beach|Forest)Pieces-|Sheet[-_](Beach|Forest)_")  # not finished yet. See Unfinished.luau.
 LUAU = """local A, Http = game:GetService("AssetService"), game:GetService("HttpService")
 local TODO = Http:JSONDecode([==[__DATA__]==])
 return function()
@@ -87,7 +88,7 @@ def staged():
     for folder in FOLDERS:
         for f in sorted(textures(folder).glob("*")):
             kind = {".mesh": "Mesh", ".png": "Image", ".jpg": "Image"}.get(f.suffix)
-            if kind and not SKIP.match(f.name):
+            if kind and not SKIP.match(f.name) and not HOLD.search(f.name):
                 yield f, kind, f"rbxasset://textures/{folder}/{f.name}"
 
 

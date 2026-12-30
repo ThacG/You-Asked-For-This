@@ -43,10 +43,10 @@ local RunConfig = {
 	Energy = { Lasts = 4, Back = 8, Again = 0.35 }, -- seconds of sprint, seconds to refill, share needed after running dry
 
 	-- Through your own eyes. Field: how wide you see, in degrees, Rush: how much wider while sprinting, Bob: how many studs a step moves the view.
-	View = { Field = 78, Rush = 6, Bob = 0.07, Crouch = 1.1 },
+	View = { Field = 78, Rush = 6, Bob = 0.07, Crouch = 1.1, Lean = 1.9 }, -- Lean: how far forward the eyes are in a seat, past the lockers beside it
 
 	-- Words that float in the world: how far away they can be read, in studs. Walls hide them.
-	LabelReach = { Speech = 60, Marker = 70, Work = 45 },
+	LabelReach = { Speech = 60, Marker = 70, Work = 45, Loot = 42, Offer = 70 }, -- Loot: the outline around things to take, Offer: when somebody pays extra for them
 
 	-- Storage
 	HandSlots = 4,

@@ -12,7 +12,7 @@ local CapsuleService = {}
 local ROOM = Capsules.Room
 local HALF = ROOM.Size / 2
 local WALL = ROOM.Wall
-local SEAT_REST = 2.5 -- seconds a seat leaves whoever just got up alone
+local SEAT_AWAY = 3.2 -- studs from a seat's middle, so that getting up does not sit you down again
 local ORIGIN = CFrame.new(0, 20, 0) -- middle of the floor. The door faces +Z.
 local COLORS = {
 	wall = Color3.fromHex("EADFC8"), floor = Color3.fromHex("5B6472"), dark = Color3.fromHex("262B33"), metal = Color3.fromHex("8A93A0"),
@@ -150,20 +150,27 @@ local function seats(model: Model)
 		seat.Transparency = if dressed then 1 else 0
 		seat.CanTouch = false -- its own touch also counts for whoever just got up
 		seat.Parent = model
-		-- Walking onto it sits you down, jumping gets you up. It reaches a little over the front, and a moment after getting up it rests.
+		-- Walking onto it sits you down, jumping gets you up. It reaches a little over the front, and whoever got up has to step away before it takes them again.
 		local cushion = part(model, "SeatTouch", Vector3.new(2, 1.6, 2.4), face * CFrame.new(0, 2.6, -0.4), COLORS.seat, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
-		local last: Humanoid?, up = nil, 0
+		local last: Humanoid? = nil
 		seat:GetPropertyChangedSignal("Occupant"):Connect(function()
 			if seat.Occupant then
 				last = seat.Occupant
-			else
-				up = os.clock()
+				return
+			end
+			local gone = last
+			while gone and gone == last and not seat.Occupant do
+				local root = gone.RootPart
+				if not root or ((root.Position - seat.Position) * Vector3.new(1, 0, 1)).Magnitude > SEAT_AWAY then
+					last = nil
+				end
+				task.wait(0.15)
 			end
 		end)
 		cushion.Touched:Connect(function(limb)
 			local humanoid = limb.Parent and limb.Parent:FindFirstChildOfClass("Humanoid")
 			if humanoid and humanoid.Health > 0 and not humanoid.Sit and not humanoid.PlatformStand and not seat.Occupant
-				and Players:GetPlayerFromCharacter(limb.Parent) and (humanoid ~= last or os.clock() - up > SEAT_REST) then
+				and Players:GetPlayerFromCharacter(limb.Parent) and humanoid ~= last then
 				seat:Sit(humanoid)
 			end
 		end)
