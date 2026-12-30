@@ -160,6 +160,25 @@ def rough(shape, amount, scale, seed=0):
     return f
 
 
+def tilted(shape, pivot, rot):
+    """The whole form turned around a point."""
+    pivot, m = np.array(pivot, np.float32), np.array(Euler([rad(r) for r in rot]).to_matrix(), np.float32)
+    return lambda p: shape((p-pivot) @ m+pivot)
+
+
+def strata(shape, step, depth, seed=0):
+    """Rock in layers: each one stands out by a different amount, with a joint between them."""
+    g = np.random.default_rng(seed+7)
+    out = (g.uniform(-1, 1, 64)*depth).astype(np.float32)
+    def f(p):
+        z = p[:, 2]/step+.3*np.sin(p[:, 0]*.21+seed)+.24*np.sin(p[:, 1]*.27+1)+8
+        i = np.floor(z).astype(int).clip(0, 62)
+        t = z-i
+        mix = np.clip((t-.9)/.1, 0, 1)
+        return shape(p)+out[i]*(1-mix)+out[i+1]*mix+depth*.55*np.exp(-((t-.95)/.07)**2)
+    return f
+
+
 def touch(shape, at, way, far=16):
     """Where a line that starts at a point outside first meets the shape. None if it misses."""
     way = np.array(way, np.float32)/np.linalg.norm(way)
@@ -168,8 +187,8 @@ def touch(shape, at, way, far=16):
     return tuple(map(float, line[inside[0]])) if len(inside) else None
 
 
-def sculpt(shape, lo, hi, m, tris=2000, fine=96, bands=(), flat=0, keep=None):
-    """Mesh a shape inside the box lo..hi. bands: [(point, normal, material)] colours what lies beyond a plane, with a clean line."""
+def sculpt(shape, lo, hi, m, tris=2000, fine=96, bands=(), flat=0, keep=None, tone=None):
+    """Mesh a shape inside the box lo..hi. tone: gives the material for a point, for example a dark one inside a hole. bands: [(point, normal, material)] colours what lies beyond a plane, with a clean line."""
     lo, hi = np.array(lo, np.float32), np.array(hi, np.float32)
     step = float((hi-lo).max())/fine
     n = np.ceil((hi-lo)/step).astype(int)+3
@@ -229,6 +248,7 @@ def sculpt(shape, lo, hi, m, tris=2000, fine=96, bands=(), flat=0, keep=None):
         for at, normal, other in bands:
             if (mid-np.array(at)) @ np.array(normal) > 0:
                 paint = other
+        paint = tone(mid) or paint if tone else paint
         ns = []
         for i in o:
             g = grad[i]

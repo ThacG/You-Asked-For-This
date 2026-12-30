@@ -27,7 +27,10 @@ SWATCHES = {
 NAMES = list(SWATCHES)         # the picture is full, and wider fields would shift the colours of every model that uses it
 MARGIN = .08
 # Colours only for models with baked surfaces. Until they are baked they borrow the field of the second one.
-MORE = {"cactus": ("587334", "moss"), "berry": ("BF2A66", "pink"), "redrock": ("BF4B26", "brick"), "sandstone": ("DB9C61", "tan"), "bone": ("E6C196", "cream")}
+MORE = {"cactus": ("587334", "moss"), "berry": ("BF2A66", "pink"), "redrock": ("BF4B26", "brick"), "sandstone": ("DB9C61", "tan"), "bone": ("E9C09A", "cream"),
+        "hull": ("D2C0AB", "cream"), "hullD": ("B3A08C", "tan"), "hullred": ("BE3224", "red"), "adobe": ("DB9A5C", "tan"), "royal": ("2A56C8", "blue"),
+        "water": ("86B8EA", "glazeL"), "waterD": ("5C93D4", "glazeL"), "felt": ("8E8C92", "stone"),
+        "trunk": ("8A5531", "woodM"), "trunkD": ("4E3322", "woodD"), "army": ("56632F", "moss"), "dune": ("DE9450", "crust")}
 SWATCHES.update({n: (c, *SWATCHES[like][1:]) for n, (c, like) in MORE.items()})
 
 

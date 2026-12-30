@@ -194,7 +194,7 @@ def compare(place, names):
     rows, wide, high = book(place)["models"], 5, 480
     names = names or list(rows)
     env = dict(os.environ, BOSSDESK=str(folder(place)).replace("\\", "/"))
-    subprocess.run(["bash", "scripts/blender/boss_desk/make.sh", "sheet", "gate", str(wide), *[f"{n}:{rows[n].get('turn', 20)}" for n in names]], cwd=ROOT, env=env, check=True)
+    subprocess.run(["bash", "scripts/blender/boss_desk/make.sh", "sheet", "gate", str(wide), *[f"{n}:{rows[n].get('turn', 20)}:{rows[n].get('height', '')}" for n in names]], cwd=ROOT, env=env, check=True)
     sheet = cv2.imread(str(folder(place)/"shots/gate.png"), cv2.IMREAD_UNCHANGED).astype("f")
     alpha = sheet[..., 3:]/255
     sheet = (sheet[..., :3]*alpha+np.array([200, 198, 196])*(1-alpha)).astype("uint8")

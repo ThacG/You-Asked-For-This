@@ -1,6 +1,6 @@
 """Models on grey, each filling its own field and seen like on a concept sheet, to compare them with the picture they are built after.
 
-    make.sh sheet <out name> <columns> <Name[:turn]>...        turn in degrees, 0 looks at the front
+    make.sh sheet <out name> <columns> <Name[:turn[:height]]>...        turn in degrees, 0 looks at the front, height is how far from above, 20 if left out
 Shows the baked surfaces when the folder has them, otherwise the plain palette."""
 import json
 import math
@@ -27,8 +27,8 @@ def mat(slot, sheet):
     t, b = m.node_tree, m.node_tree.nodes["Principled BSDF"]
     if slot.startswith("Glow_"):
         c = GLOW.get(slot[5:], (.4, .8, 1))
-        b.inputs["Base Color"].default_value = b.inputs["Emission Color"].default_value = (*c, 1)
-        b.inputs["Emission Strength"].default_value = 2.6
+        b.inputs["Base Color"].default_value, b.inputs["Emission Color"].default_value = (0, 0, 0, 1), (*c, 1)
+        b.inputs["Emission Strength"].default_value = 1.25      # brighter turns mint into pale blue
     elif slot == "Glass":
         b.inputs["Base Color"].default_value, b.inputs["Alpha"].default_value, b.inputs["Roughness"].default_value = (.8, .95, 1, 1), .2, .05
         m.surface_render_method = "BLENDED"
@@ -59,12 +59,16 @@ cam.rotation_euler = (-cam.location).to_track_quat("-Z", "Y").to_euler()
 R = cam.rotation_euler.to_matrix()
 rows = math.ceil(len(names)/cols)
 for i, full in enumerate(names):
-    n, _, turn = full.partition(":")
+    n, turn, height, *_ = full.split(":")+["", ""]
     ready = os.path.exists(f"{base}/baked/models/{n}.json")
     root = f"{base}/{'baked/' if ready else ''}models"
     e, z = json.load(open(f"{root}/{n}.json")), np.load(f"{root}/{n}.npz")
     a = math.radians(float(turn or 32))
     spin = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
+    low = math.radians(float(height or 19.8)-19.8)      # the model tips instead of the camera
+    tip = np.array([[1, 0, 0], [0, math.cos(low), -math.sin(low)], [0, math.sin(low), math.cos(low)]])
+    ground = min(float((z[s][:, 1]+e["parts"][s]["centre"][1]).min()) for s in z.files)
+    spin = tip @ spin
     parts = {}
     for s in z.files:
         p = z[s][:, :3]+e["parts"][s]["centre"]
@@ -85,8 +89,7 @@ for i, full in enumerate(names):
         o = bpy.data.objects.new(n+s, me)
         o.location = shift
         sc.collection.objects.link(o)
-    low = min(float(p[:, 2].min()) for p, _ in parts.values())
-    bpy.ops.mesh.primitive_plane_add(size=1, location=shift+Vector((0, 0, max(low, 0)*scale)))
+    bpy.ops.mesh.primitive_plane_add(size=1, location=shift+Vector((tip @ [0, 0, max(ground, 0)*scale]).tolist()), rotation=(low, 0, 0))
     floor = bpy.context.object
     span = (hi-lo)[0]*scale
     floor.scale = (span*1.4, span*1.4, 1)

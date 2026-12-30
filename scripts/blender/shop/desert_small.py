@@ -7,6 +7,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [here, os.path.join(here, "../boss_desk")]
 from desert_big import *
 
+SAND = "dune:sand"
 GREEN, SPINE, FRUIT = "cactus:leaf", "warmwall:plastic", "berry:food"
 CLOTHS = ("brick:canvas", "cream:canvas", "glaze:canvas")
 
@@ -184,10 +185,13 @@ def balanced():
 
 
 def arch_rock():
-    span = S.join(S.boulder((-9, 0, 5.4), (6.6, 7, 13), 13, .6, .7), S.boulder((9, 0, 5), (7, 7.2, 12.4), 13, .6, .7, (0, 0, 20)),
-                  S.path([(-9, 0, 10), (-6, 0, 13.6), (0, 0, 15), (6, 0, 13.4), (9, 0, 9.6)], [3.1, 2.7, 2.35, 2.6, 3.1], 1.5), k=1.4)
-    S.sculpt(S.rough(span, .16, 3, 8), (-13.4, -4.6, -.4), (13.6, 4.6, 18.4), RED, 1700, 116,
-             [((0, 0, 4), (.05, 0, 1), "tan:carved"), ((0, 0, 5), (.05, 0, 1), RED), ((0, 0, 13.2), (.03, 0, 1), "tan:carved"), ((0, 0, 14.1), (.03, 0, 1), RED)])
+    # One wall of rock with a round opening through it, higher on the left where a tower stood
+    wall = S.join(S.boulder((-9.8, 0, 7.4), (9.6, 8.4, 16.4), 13, .3, .55), S.boulder((9.8, 0, 6.6), (9.4, 8.6, 14.6), 13, .3, .55, (0, 0, 20)), S.boulder((0, 0, 13), (22, 6.4, 6.6), 13, .25, .5), S.boulder((-10.4, .2, 14.4), (5.6, 5.8, 7), 9, .25, .6), k=1.1)
+    wall = S.join(wall, S.block((0, 0, 8), (19, 6, 13), 1.2), k=.6)
+    span = S.cut(wall, S.join(S.ball((.2, 0, 4.2), (6.3, 30, 8)), S.block((.2, 0, .5), (12.4, 30, 7), 1.5), k=1), k=.7)
+    ledges = S.join(span, S.boulder((-13.4, .6, 1.8), (6.4, 9, 5), 8, .12, .7), S.boulder((13.6, -.4, 2.8), (6, 9, 7), 8, .12, .7), k=.6)
+    S.sculpt(S.rough(S.strata(ledges, 1.9, .4, 8), .09, 2.4, 8), (-17, -5.8, -.4), (17, 5.8, 19.2), RED, 9500, 220,
+             tone=lambda mid: "brick:cliff" if int(mid[2]/1.9+.3*np.sin(mid[0]*.21+8)+.24*np.sin(mid[1]*.27+1)+8) % 3 == 1 else None)
     for x, y, r in ((-12, -3, 1.6), (-5.6, -3.4, 1.3), (5.6, 3.3, 1.5), (12, -2.9, 1.9), (1.4, -1, .8)):
         layered((x, y, r*.3), (r*1.3, r*1.2, r), 8, 40, 18, bands=0)
 
@@ -223,16 +227,22 @@ def dead_tree():
 def telegraph():
     """Leans, but the line still hums."""
     with at(rot=(0, 9, 0)):
-        post(0, 0, 21.4, .52, (.1, 0))
-        for z, w in ((19.6, 6.4), (17.2, 6.8)):
-            plank(0, -.55, z, w, .5, .62, wood, .07, (0, u(-2, 2), 0))
-            cyl((0, -.86, z), .2, .16, iron, (90, 0, 0), .03, 8)
+        S.sculpt(S.limb([(0, 0, -.8), (.05, 0, 7), (0, .05, 14), (.06, 0, 20)], [.95, .86, .8, .74], 7, .1, .1), (-1.2, -1.2, -.6), (1.2, 1.2, 19.9), "woodD:oldbark", 760, 170)
+        for z, w in ((18.4, 7.6), (15.2, 8)):
+            with at((0, -.86, z), (0, u(-3, 3), 0)):
+                plank(0, 0, 0, w, .74, 1.05, "woodD:beam", .1)
+                for s in sides2:
+                    plank(s*(w/2-.1), 0, .02, .26, .8, 1.12, iron, .03)
+                for x in (-1.9, 0, 1.9):
+                    cyl((x, -.42, 0), .22, .2, iron, (90, 0, 0), .04, 7)
+                for s in sides2:
+                    for x in (w/2-.7, w/2-2.1) if z > 17 else (w/2-.8,):
+                        lathe([(.2, 0), (.2, .25), (.56, .32), (.62, .5), (.36, .62), (.36, .74), (.52, .82), (.56, .98), (.32, 1.1), (.32, 1.22), (.42, 1.32), (.3, 1.6), (0, 1.66)], "stoneD:ceramic", (s*x, 0, .5), n=10)
             for s in sides2:
-                sweep([(s*.3, -.5, z-1.7), (s*1.9, -.6, z-.2)], .13, iron, 5)
-                lathe([(.16, 0), (.16, .3), (.42, .34), (.42, .5), (.24, .6), (.4, .74), (.4, .9), (.22, 1), (.3, 1.12), (.2, 1.4), (0, 1.45)], "ink:ceramic", (s*(w/2-.55), -.55, z+.3), n=10)
-        for i in range(3):
-            plank((-.5, .5, -.5)[i], -.1, 4+i*2.6, .9, .18, .18, iron, 0)
-    drift([(0, .4, 1)])
+                sweep([(s*.5, -.8, z-2.2), (s*2.3, -.9, z-.4)], .17, iron, 6)
+        for i in range(5):
+            plank((-.95, .95)[i % 2], -.1, 3+i*2.1, .9, .22, .22, iron, 0)
+    drift([(0, .4, 1.3)])
 
 
 def old_column(low=False):
@@ -355,23 +365,37 @@ def stall_blue():
         cyl((0, y, z), .3, 13, wood, (0, 90, 0), .06, 8)
         for s in sides2:
             lashing(s*5.8, y, z)
-    n = 11
-    for i in range(n):
-        def edge(x):
-            sag = .75*(1-(x/5.5)**2)
-            return [(x, 3.1, 10.1), (x, .2, 9-sag), (x, -2.9, 8.5-sag*.4), (x, -3.2, 7.9-sag*.4), (x, -3.1, 7.9-sag*.4), (x, -2.8, 8.4-sag*.4), (x, .2, 8.9-sag), (x, 3.1, 10)]
-        loft([edge(11*(j/n-.5)) for j in (i, i+1)], ("navy:canvas", "navy:canvas", "glaze:canvas", "cream:canvas")[(i*3) % 4])
-        for x in (.25, .75):
-            q = 11*((i+x)/n-.5)
-            plank(q, -3.16, 7.6-.3*(1-(q/5.5)**2), .1, .1, .6, "cream:canvas")
+    n = 14
+    def cloth(x, t):         # t from the back beam to the hanging edge
+        sag, wave = 1-(x/5.9)**2, .1*sin(x*2.3+1)+.06*sin(x*5.1)
+        if t <= 1:
+            return (x, 3.3-6.5*t, 10.35-2*t-sag*1.05*sin(pi*t)-wave*t)
+        return (x+.05*wave, -3.2-.35*(t-1)-wave*.9, 8.35-(t-1)*(1.5+.5*sin(x*1.1))-wave*.5)
+    line = [i/9 for i in range(10)]+[1.15, 1.7, 2]
+    for a in range(len(line)-1):
+        m = "cream:canvas" if a in (1, 4, 7, 11) else "royal:canvas"
+        for side in (.05, -.05):
+            bm = bmesh.new()
+            for i in range(n):
+                q = [cloth(11.6*(k/n-.5), line[t]) for k, t in ((i, a), (i, a+1), (i+1, a+1), (i+1, a))]
+                f = bm.faces.new([bm.verts.new((x, y-(side if a > 8 else 0), z+(side if a <= 8 else 0))) for x, y, z in q])
+                f.normal_update()
+                way = -f.normal.y if a > 8 else f.normal.z
+                if (way > 0) != (side > 0):
+                    f.normal_flip()
+            bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.001)
+            emit(bm, m, 60)
     # Rugs on a line, one of them red with a pattern
-    for x, w, m, b in ((-.6, 4.4, "darkred:cloth", "yellow:cloth"), (3.5, 3, "brick:cloth", "navy:cloth")):
+    for x, w, m, b in ((-.8, 4.8, "hullred:cloth", "yellow:cloth"), (3.7, 3.2, "darkred:cloth", "cream:cloth")):
         plank(x, 2.5, 5.7, w, .22, 6.2, m, .05)
         for z in (3, 8.4):
             plank(x, 2.36, z, w-.4, .1, .36, b)
         for s in sides2:
             plank(x+s*(w/2-.36), 2.36, 5.7, .3, .1, 5.1, b)
-        for z, q in ((5.7, 1.5), (4.1, .8), (7.3, .8)):
+        for i in range(9):       # small teeth along the edge
+            for s in sides2:
+                plank(x+s*(w/2-.72), 2.35, 3.55+i*.54, .3, .1, .3, b, 0, (0, 45, 0))
+        for z, q in ((5.7, 2.1), (3.9, 1.1), (7.5, 1.1)):
             plank(x, 2.34, z, q*.8, .1, q*.8, b, 0, (0, 45, 0))
             plank(x, 2.3, z, q*.4, .1, q*.4, m, 0, (0, 45, 0))
         for i in range(int(w*2)):
@@ -380,10 +404,16 @@ def stall_blue():
     plank(-.4, -.6, .1, 5.6, 3.2, .14, "yellow:cloth", 0, (0, 0, 3))
     plank(-.4, -.6, .14, 5, 2.6, .14, "brick:cloth", 0, (0, 0, 3))
     trunk_box(3.9, -1.2, 0, 3, 2, 1.8, STRIPE, -5)
-    trunk_box(3.7, -1.1, 1.85, 2.4, 1.7, 1.5, "copper:leather", 6)
+    trunk_box(3.7, -1.1, 1.85, 2.4, 1.7, 1.5, "trunk:leather", 6)
     trunk_box(-4.3, -.2, 0, 2.4, 1.9, 2.2, "stoneD:paint", 4)
+    trunk_box(1.2, -2.6, 0, 2.2, 1.6, 1.4, "trunk:leather", -8)
+    plank(-1.4, 1.5, 1.5, 4.6, 1.8, .3, wood, .06)
+    for x in (-3.3, .5):
+        plank(x, 1.5, .7, .34, 1.4, 1.5, dark, .04)
+    for x, r, h, m in ((-3, .5, 1.3, "gold:metal"), (-.2, .62, 1.6, "gold:metal"), (.5, .36, .9, "teal:ceramic")):
+        vase(x, 1.4, 1.65, r, h, m)
     crate(-4.1, 1.7, 0, 2.3, -6)
-    for x, y, z, r, h, m in ((-4.4, -.3, 2.3, .55, 1.6, "gold:metal"), (-2.2, 1.3, 0, .8, 1.9, "gold:metal"), (.6, 1.4, 0, .7, 1.5, "brass:metal"), (5.2, 1.4, 0, .8, 2.2, "brick:ceramic")):
+    for x, y, z, r, h, m in ((-4.4, -.3, 2.3, .55, 1.6, "gold:metal"), (-1.7, .1, 0, .8, 2.1, "gold:metal"), (-2.9, -1.4, 0, .6, 1.4, "brass:metal"), (5.2, 1.4, 0, .8, 2.2, "brick:ceramic")):
         vase(x, y, z, r, h, m)
     lantern(-4.6, -3.4, 7.8, (-4.6, -2.8, 8.2))
     lantern(4.4, -3.4, 7.6, (4.4, -2.8, 8.1))
@@ -411,7 +441,7 @@ def hand_cart():
         plank(x, 0, 1, .5, .5, 2.8, dark, .06)
     for x, y, r, h, m in ((-1.9, -.7, 1.1, 2.9, "brick:ceramic"), (.7, .5, 1.15, 3.5, "gold:ceramic"), (-1.7, 1.1, .8, 2.1, "copper:ceramic")):
         vase(x, y, 2.76, r, h, m)
-    trunk_box(3.1, .2, 2.76, 2.2, 2.6, 2.4, "copper:leather", 0)
+    trunk_box(3.1, .2, 2.76, 2.2, 2.6, 2.4, "trunk:leather", 0)
     crate(3, .1, 5.1, 1.5, 12)
     for i in range(4):
         plank(1.2+i*.5, -2.3, 4.5, .5, .5, 1.3, ("darkred:cloth", "yellow:cloth")[i % 2], .04)
@@ -420,7 +450,7 @@ def hand_cart():
 def cubicle():
     """Somebody is still expected here at nine."""
     for x, y, w, d in ((0, 3.9, 12, .5), (-5.75, .4, .5, 7.4)):
-        box((x, y, 3.2), (w, d, 7.2), "stoneD:cloth", .1, seg=1)
+        box((x, y, 3.2), (w, d, 7.2), "felt:cloth", .1, seg=1)
         for z in (.3, 6.75):
             box((x, y, z), (w+.12, d+.14, .34), "charcoal:paint", .04, seg=1)
     for x, y in ((-5.75, -3.4), (-5.75, 3.9), (6, 3.9)):
@@ -482,48 +512,60 @@ def cubicle():
 
 
 def water_cooler():
-    box((0, .1, 1.9), (2.1, 1.9, 4), "snow:plastic", .18, seg=2)
+    box((0, .1, 1.9), (2.1, 1.9, 4), "hull:paint", .18, seg=2)
     box((0, -.92, 2.6), (1.5, .2, 1.1), "stoneD:plastic", .06, seg=1)
     box((0, -1, 1.98), (1.6, .5, .16), iron, .03, seg=1)
     for s in sides2:
         cyl((s*.34, -1.12, 2.86), .13, .3, "blue:plastic" if s < 0 else "red:plastic", b=.03, n=8)
         cyl((s*.34, -1.12, 2.62), .08, .24, "stoneD:plastic", b=0, n=7)
-    box((0, -.9, .9), (1.6, .14, 1.3), "snow:plastic", .05, seg=1)
-    lathe([(.42, 3.85), (.5, 4.05), (.98, 4.3), (1.02, 4.45), (.93, 4.55), (.93, 4.95), (1.02, 5.05), (.93, 5.15), (.93, 5.5), (1.02, 5.62), (.93, 5.75), (.86, 6), (.5, 6.12), (0, 6.1)], "blue:ceramic", n=16)
+    box((0, -.9, .9), (1.6, .14, 1.3), "hull:paint", .05, seg=1)
+    for i in range(4):
+        box((0, -1, 1.3-i*.18), (1.1, .06, .07), "stoneD:plastic", 0)
+    lathe([(.42, 3.85), (.5, 4.05), (.98, 4.3), (1.02, 4.45), (.93, 4.55), (.93, 4.95), (1.02, 5.05), (.93, 5.15), (.93, 5.5), (1.02, 5.62), (.93, 5.75), (.86, 6), (.5, 6.12), (0, 6.1)], ["water:ceramic", "water:ceramic"]+["glazeL:ceramic", "water:ceramic", "waterD:ceramic", "water:ceramic"]+["glazeL:ceramic", "waterD:ceramic", "waterD:ceramic", "glazeL:ceramic", "water:ceramic", "water:ceramic", "water:ceramic"], n=18)
     drift([(-.9, -.6, .7)])
 
 
 def dig_mound():
-    heap = S.join(S.ball((0, 0, -.6), (3.1, 2.8, 2.7)), S.ball((1.1, .5, -.4), (1.9, 1.7, 1.5)), S.ball((-1.2, -.4, -.4), (1.7, 1.9, 1.35)), k=1)
-    S.sculpt(S.rough(heap, .12, .9, 5), (-3.3, -3, -.4), (3.4, 3, 2.4), "crust:sand", 620, 60)
-    with at((.6, -.35, 1.5), (14, 24, 0)):
-        with at((0, 0, .2), (90, 0, 0)):
-            plate([(0, -1.3), (.6, -.8), (.78, .5), (.5, .7), (-.5, .7), (-.78, .5), (-.6, -.8)], .16, iron, b=.05, seg=1)
-        lathe([(.18, .8), (.2, 1.5), (.13, 1.7)], iron, n=8)
-        cyl((0, 0, 2.3), .14, 2.6, wood, b=0, n=8)
-        sweep(curve([(0, 0, 3.5), (-.46, 0, 4), (-.46, 0, 4.4), (.46, 0, 4.4), (.46, 0, 4), (0, 0, 3.5)], 2), .12, iron, 6)
-    for i in range(12):
-        a = i*2.4
-        r = 2.9+u(-.3, .5)
-        ico((cos(a)*r, sin(a)*r*.86, .05), u(.12, .3), "crust:sand" if i % 3 else STONE, 1, .1)
+    """A heap with a spade in it. Something is down there."""
+    cone = lambda p: (np.linalg.norm((p-np.array([.1, .2, 0], np.float32))*np.array([1, 1.12, 0], np.float32), axis=1)*.6+p[:, 2]*.8-1.95+.16*np.sin(np.arctan2(p[:, 1], p[:, 0])*7+p[:, 2]))*.9
+    heap = S.join(cone, S.ball((1.6, .5, -.5), (2, 1.8, 1.3)), S.ball((-1.7, -.5, -.5), (1.9, 1.8, 1.2)), k=.5)
+    S.sculpt(S.rough(S.rough(heap, .1, .9, 5), .05, .34, 6), (-3.7, -3.4, -.4), (3.9, 3.4, 2.9), SAND, 1500, 90)
+    with at((.75, -.95, 1.5), (13, 22, 0)):
+        with at((0, 0, .1), (90, 0, 0)):
+            plate([(0, -1.2), (.7, -.95), (.88, .6), (.6, .8), (-.6, .8), (-.88, .6), (-.7, -.95)], .2, iron, b=.06, seg=1)
+            plank(0, -.1, .16, .3, 1.5, .12, "gunmetal:metal", .04)
+        lathe([(.24, .7), (.26, 1.5), (.18, 1.8)], iron, n=9)
+        cyl((0, 0, 2.5), .19, 2, wood, b=0, n=9)
+        lathe([(.24, 3.3), (.25, 3.6), (.2, 3.7)], iron, n=9)
+        for s in sides2:
+            sweep(curve([(0, 0, 3.6), (s*.5, 0, 4), (s*.56, 0, 4.7)], 3), .15, iron, 7)
+        cyl((0, 0, 4.7), .2, 1.2, wood, (0, 90, 0), .04, 9)
+    for i in range(16):
+        a, r = i*2.4, 3.3+u(-.3, .8)
+        q = u(.16, .42)
+        ico((cos(a)*r, sin(a)*r*.9, .05), (q, q*.9, q*.7), "sandstone:carved" if i % 3 else SAND, 1, .16)
 
 
 def signpost():
     """Points in two directions, both of them wrong."""
-    post(0, 0, 7.4, .4)
-    for z, s, a in ((5.7, -1, 2), (3.5, 1, -3)):
-        with at((s*.3, -.5, z), (0, a, 0), (s, 1, 1)):
-            plate([(-1.9, -.72), (1.7, -.78), (2.7, 0), (1.7, .74), (-1.9, .8), (-1.7, .1)], .34, wood, rot=(90, 0, 0), b=.07, seg=1)
-            for x in (-.9, .3):
-                cyl((x, -.2, .1), .13, .16, iron, (90, 0, 0), .02, 7)
+    S.sculpt(S.rough(S.block((0, 0, 3.6), (1.02, 1, 8.2), .12, (0, 0, 4)), .05, .7, 2), (-.8, -.8, -.4), (.8, .8, 7.9), "woodD:beam", 200, 60)
+    for z, s, a, seed in ((5.9, -1, 3, 1), (3.5, 1, -4, 5)):
+        body = S.both(S.block((0, 0, 0), (5.2, .42, 1.86), .07), lambda p: np.abs(p[:, 2])*.78+(p[:, 0]-2.6)*.62, .05)       # the pointed end
+        body = S.cut(body, S.block((.2, -.3, .06), (6, .26, .07), .02, (0, 1.5, 0)), S.block((-2.6, 0, .5), (.9, 1, .16), .05, (0, 18, 0)), S.block((-2.7, 0, -.34), (.6, 1, .2), .05, (0, -14, 0)),
+                     S.block((1.2, -.3, -.6), (1.6, .26, .06), .02, (0, -9, 0)), k=.04)
+        with at((s*.35, -.66, z), (0, a, 0), (s, 1, 1)):
+            S.sculpt(S.rough(body, .035, .8, seed), (-2.8, -.4, -1.1), (2.9, .4, 1.1), "woodD:beam", 900, 130)
+            for x, q in ((-.35, .5), (-.35, -.5)):
+                ico((x, -.24, q), (.17, .12, .17), "gunmetal:metal", 1)
+    pebbles([(-.9, -.3, .5), (.8, .5, .6), (.3, -.9, .35)], STONE)
 
 
 def luggage():
     """Everything that fell out of the plane."""
-    trunk_box(-1.8, -.6, 0, 3.4, 2.7, 2.4, "moss:leather", 7)
+    trunk_box(-1.8, -.6, 0, 3.4, 2.7, 2.4, "army:leather", 7)
     trunk_box(2.4, .5, 0, 3.1, 2.8, 3.5, STRIPE, -8)
-    trunk_box(-.6, .5, 2.45, 3.1, 2.4, 2.2, "copper:leather", -12)
-    trunk_box(.9, -1.9, 0, 2.5, 1.7, 1.9, "copper:leather", 16)
+    trunk_box(-.6, .5, 2.45, 3.1, 2.4, 2.2, "trunk:leather", -12)
+    trunk_box(.9, -1.9, 0, 2.5, 1.7, 1.9, "trunk:leather", 16)
     for x, y, z, w in ((-1.8, -2.1, 1.7, .9), (.9, -2.8, 1.95, .8)):
         sweep([(x-w/2, y+.5, z), (x-w/2, y+.45, z+.35), (x+w/2, y+.45, z+.35), (x+w/2, y+.5, z)], .1, dark, 5)
 

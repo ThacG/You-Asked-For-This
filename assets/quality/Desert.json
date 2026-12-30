@@ -14,7 +14,24 @@
     0.3417
    ],
    "turn": -20,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The walls are cleaner than after years in the sand"
+     ],
+     "stamp": "a40b2f2e6382"
+    }
+   ],
+   "height": 14
   },
   "SandCooler": {
    "class": "small",
@@ -26,7 +43,24 @@
     0.3472
    ],
    "turn": 20,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The bottle is not see-through"
+     ],
+     "stamp": "36b2f45e40f6"
+    }
+   ],
+   "height": 14
   },
   "MarketStallDesert": {
    "class": "normal",
@@ -38,7 +72,24 @@
     0.3556
    ],
    "turn": 20,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The cloth hardly sags"
+     ],
+     "stamp": "96fddca08abb"
+    }
+   ],
+   "height": 14
   },
   "MarketStallBlue": {
    "class": "normal",
@@ -49,8 +100,25 @@
     0.6859,
     0.3556
    ],
-   "turn": 20,
-   "rounds": []
+   "turn": -20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The stripes are wider than in the picture"
+     ],
+     "stamp": "a94a8fba86c2"
+    }
+   ],
+   "height": 14
   },
   "DesertWell": {
    "class": "normal",
@@ -62,7 +130,24 @@
     0.3556
    ],
    "turn": 20,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The stones are more yellow than in the picture"
+     ],
+     "stamp": "d74375b177e4"
+    }
+   ],
+   "height": 14
   },
   "WoodCart": {
    "class": "normal",
@@ -74,7 +159,24 @@
     0.3444
    ],
    "turn": 30,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Less cargo than in the picture"
+     ],
+     "stamp": "79c0028e0540"
+    }
+   ],
+   "height": 14
   },
   "Saguaro": {
    "class": "normal",
@@ -86,7 +188,24 @@
     0.6417
    ],
    "turn": 15,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Darker green than in the picture"
+     ],
+     "stamp": "aace44727d50"
+    }
+   ],
+   "height": 14
   },
   "SaguaroSmall": {
    "class": "small",
@@ -98,7 +217,24 @@
     0.6417
    ],
    "turn": 15,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Darker green than in the picture"
+     ],
+     "stamp": "3dbb9820000e"
+    }
+   ],
+   "height": 14
   },
   "PricklyPear": {
    "class": "normal",
@@ -110,7 +246,24 @@
     0.6417
    ],
    "turn": 10,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The pads have no ribs"
+     ],
+     "stamp": "ca9eed443401"
+    }
+   ],
+   "height": 14
   },
   "BarrelCactus": {
    "class": "small",
@@ -122,7 +275,24 @@
     0.6417
    ],
    "turn": 10,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Fewer thorns than in the picture"
+     ],
+     "stamp": "6dbb4800b3b2"
+    }
+   ],
+   "height": 14
   },
   "Hoodoo": {
    "class": "normal",
@@ -134,7 +304,24 @@
     0.6417
    ],
    "turn": 20,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The ball in the middle is half hidden"
+     ],
+     "stamp": "6b5f622587a3"
+    }
+   ],
+   "height": 14
   },
   "DesertSlab": {
    "class": "normal",
@@ -146,7 +333,24 @@
     0.6389
    ],
    "turn": 25,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Only one light layer"
+     ],
+     "stamp": "f83ac0874f8c"
+    }
+   ],
+   "height": 14
   },
   "DesertRock": {
    "class": "small",
@@ -158,7 +362,24 @@
     0.6389
    ],
    "turn": 25,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Higher than the picture"
+     ],
+     "stamp": "5588956a52f6"
+    }
+   ],
+   "height": 14
   },
   "DeadTree": {
    "class": "normal",
@@ -170,7 +391,24 @@
     0.6417
    ],
    "turn": 10,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The bark has little contrast"
+     ],
+     "stamp": "cd48ae37f2c2"
+    }
+   ],
+   "height": 14
   },
   "TelegraphPole": {
    "class": "small",
@@ -182,7 +420,24 @@
     0.9278
    ],
    "turn": 20,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Slimmer than the picture, because it is a real length"
+     ],
+     "stamp": "2965615dea02"
+    }
+   ],
+   "height": 8
   },
   "RuinColumn": {
    "class": "normal",
@@ -194,7 +449,24 @@
     0.9333
    ],
    "turn": 30,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The top is less broken than in the picture"
+     ],
+     "stamp": "4dbd59c266e7"
+    }
+   ],
+   "height": 14
   },
   "RuinColumnLow": {
    "class": "small",
@@ -206,7 +478,24 @@
     0.9333
    ],
    "turn": 30,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Lies on its side, the picture shows it standing"
+     ],
+     "stamp": "5bff96b3e887"
+    }
+   ],
+   "height": 14
   },
   "RuinStairs": {
    "class": "normal",
@@ -218,7 +507,24 @@
     0.9222
    ],
    "turn": -28,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The wall beside the steps is lower"
+     ],
+     "stamp": "744e29ab89cb"
+    }
+   ],
+   "height": 14
   },
   "RuinWall": {
    "class": "small",
@@ -230,7 +536,24 @@
     0.8889
    ],
    "turn": -20,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Every stone is nearly the same size"
+     ],
+     "stamp": "c6a7446d1eac"
+    }
+   ],
+   "height": 14
   },
   "DigMound": {
    "class": "normal",
@@ -242,7 +565,24 @@
     0.9278
    ],
    "turn": 20,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The sand is paler than in the picture"
+     ],
+     "stamp": "268dfe3ec490"
+    }
+   ],
+   "height": 14
   },
   "DesertSign": {
    "class": "small",
@@ -254,7 +594,24 @@
     0.9306
    ],
    "turn": 15,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The wood is a little flat"
+     ],
+     "stamp": "0346c1c9c64d"
+    }
+   ],
+   "height": 8
   },
   "LuggagePile": {
    "class": "normal",
@@ -266,7 +623,24 @@
     0.9278
    ],
    "turn": 25,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Nothing is broken open"
+     ],
+     "stamp": "ed7faf48583b"
+    }
+   ],
+   "height": 14
   },
   "RockArch": {
    "class": "hero",
@@ -277,8 +651,25 @@
     0.2344,
     0.2083
    ],
-   "turn": 10,
-   "rounds": []
+   "turn": -14,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Thin edges between some layers"
+     ],
+     "stamp": "412687c81af2"
+    }
+   ],
+   "height": 8
   },
   "PlaneFront": {
    "class": "hero",
@@ -289,8 +680,25 @@
     0.2547,
     0.4611
    ],
-   "turn": -32,
-   "rounds": []
+   "turn": 110,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Longer and slimmer than the picture, the propeller is smaller"
+     ],
+     "stamp": "97f54cb83adb"
+    }
+   ],
+   "height": 17
   },
   "PlaneTail": {
    "class": "hero",
@@ -301,8 +709,25 @@
     0.4953,
     0.4639
    ],
-   "turn": -30,
-   "rounds": []
+   "turn": 40,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Only two windows on a side, the picture has four"
+     ],
+     "stamp": "066ef7686882"
+    }
+   ],
+   "height": 12
   },
   "PlaneWing": {
    "class": "hero",
@@ -313,8 +738,25 @@
     0.7766,
     0.4639
    ],
-   "turn": 25,
-   "rounds": []
+   "turn": -20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The dune under the high end is a plain lump"
+     ],
+     "stamp": "77034b5ccf9f"
+    }
+   ],
+   "height": 14
   },
   "DinoSkull": {
    "class": "hero",
@@ -326,7 +768,24 @@
     0.4917
    ],
    "turn": 32,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The dark dots on the teeth look like dirt"
+     ],
+     "stamp": "084d6b0c7ffa"
+    }
+   ],
+   "height": 12
   },
   "GiantRibs": {
    "class": "hero",
@@ -338,7 +797,24 @@
     0.9361
    ],
    "turn": -30,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "All pairs are nearly the same height"
+     ],
+     "stamp": "2031889ebeb3"
+    }
+   ],
+   "height": 14
   },
   "StoneHead": {
    "class": "hero",
@@ -350,7 +826,24 @@
     0.9222
    ],
    "turn": 14,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Rounder than the picture, without the hood of stone behind it"
+     ],
+     "stamp": "be80d28f7d59"
+    }
+   ],
+   "height": 14
   },
   "TradingPost": {
    "class": "hero",
@@ -361,8 +854,25 @@
     0.7984,
     0.8917
    ],
-   "turn": 0,
-   "rounds": []
+   "turn": 12,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 10.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Wider and flatter than the picture, because it has to hold a safe room"
+     ],
+     "stamp": "27d65e7a32dc"
+    }
+   ],
+   "height": 9
   },
   "WindPump": {
    "class": "hero",
@@ -374,7 +884,24 @@
     0.9611
    ],
    "turn": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The planks are a little pale"
+     ],
+     "stamp": "b78312988247"
+    }
+   ],
+   "height": 10
   }
  }
 }
