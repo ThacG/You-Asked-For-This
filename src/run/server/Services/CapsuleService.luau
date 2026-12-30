@@ -327,6 +327,13 @@ function CapsuleService.Contains(position: Vector3): boolean
 	return math.abs(at.X) <= HALF.X and math.abs(at.Z) <= HALF.Z and at.Y >= -1 and at.Y <= ROOM.Size.Y
 end
 
+-- Inside, in the doorway or right in front of it. Nothing may whisk anybody away from here: the server sees a runner a little late,
+-- so somebody who is already in on their own screen can still be a few steps outside on this side.
+function CapsuleService.Home(position: Vector3): boolean
+	local at = ORIGIN:PointToObjectSpace(position)
+	return CapsuleService.Contains(position) or (math.abs(at.X) <= HALF.X + 4 and at.Z > -HALF.Z and at.Z <= HALF.Z + WALL + 16 and at.Y >= -4 and at.Y <= ROOM.Size.Y + 4)
+end
+
 -- The free floor in front of a seat, facing the middle of the room.
 function CapsuleService.Beside(seat: number): CFrame
 	local spot = ROOM.Seats[seat]

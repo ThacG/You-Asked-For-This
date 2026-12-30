@@ -20,6 +20,15 @@ Every item keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate, a
 | 10 | **Items.** Every map has its own unique items, one of each rarity. General items have several of each rarity. The colour of the name shows the rarity. Many mutations with their own rarities, looks and independent chances (5% and 10% together are 0.5%), after research into other games. | Rules, colours and mutations work. 110 models are missing, those items are plain blocks |
 | 11 | **More words**, without an end: cavern, graveyard, brainrot, skinwalkers (copy somebody's avatar and only attack when you come close) and whatever people of all ages type. Survive Your Ideas is a source of ideas. | Open |
 
+**Added by Thac on 31 December, while the run was going**
+
+| | Item | State |
+| --- | --- | --- |
+| A | The "teleport" problem also moved people who were already in the capsule | **Done.** Tested in Studio: nobody is moved from the doorway or in front of it |
+| B | Low gravity in the space station: the ceiling was too low | **Done.** Rooms are 28 studs high, a jump goes 21 and lasts 1.6 seconds. Tested in Studio. Every indoor place is taller too when the written problem is low gravity |
+| C | Everything on a map can break: outer walls, rocks, huts and the tomb too | In work |
+| D | Monsters of every size, up to bigger than the kaiju. Big ones break more | In work |
+
 ## Waiting for Thac
 
 | What | Why it needs you |

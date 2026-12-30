@@ -1,0 +1,74 @@
+# Game rules
+
+What is true in the game today, on one page. The numbers come from the code, and the last table names the file behind each one. Something marked **in work** is decided but not in the game yet.
+
+## A run
+
+1. One to four players board a capsule. The mouse stays locked until everybody is ready.
+2. The crew fills in a contract in 20 seconds: a thing, a place, a monster and a problem. Words the game does not know become the closest thing it has.
+3. Head office picks a random task for the thing: catch, photograph, rescue, feed, round up, assemble, deliver, guard, wake up, replace or find the real one.
+4. Finish the task and be back in the capsule before the doors shut.
+5. Vote: go home with everything, or go deeper.
+
+## Going deeper
+
+There is no last level.
+
+| Level | Pay | Time | Lamps that work | Problems added by head office | Extra monsters |
+| --- | --- | --- | --- | --- | --- |
+| 1 | × 1 | 100% | 100% | 0 | 0 |
+| 2 | × 1.5 | 95% | 80% | 0 | 0 |
+| 3 | × 2 | 90% | 60% | 1 | 0 |
+| 4 | × 2.6 | 90% | 50% | 1 | 1 |
+| 5 | × 3.2 | 88% | 40% | 2 | 1 |
+| Every one after | + 0.6 | down to 80% | down to 10% | up to 4 | up to 3 |
+
+Monsters also get faster, and hits get harder, up to twice as hard.
+
+**Failing** costs every item. What the crew had earned with its contracts is shared out, and everybody gets at least 10, or more from deeper levels.
+
+## Monsters and breaking things
+
+- Every attack is announced. Attacks cost health, nothing takes all of it at once.
+- Nothing dangerous comes near the capsule, and nobody is moved away from it.
+- Everything on a map can break: props, walls, roofs, pillars, rocks, houses. Only the ground, the invisible edge of the map and a small area around the capsule stay. Props, inner walls and roofs break today, **the rest is in work**.
+- Monsters come in every size, from small to bigger than the kaiju. The bigger, the more they break. **In work**, today only the kaiju is huge.
+
+## Items
+
+| Rarity | Colour of the name | Out of 100 general finds | Worth on level 1 |
+| --- | --- | --- | --- |
+| Common | Grey | 50 | 5 to 14 |
+| Uncommon | Green | 29 | 15 to 30 |
+| Rare | Blue | 14 | 31 to 55 |
+| Epic | Violet | 5 | 56 to 110 |
+| Legendary | Orange | 1.6 | 111 to 199 |
+| Mythic | Pink | 0.4 | 200 to 400 |
+
+- General items appear everywhere and have several of each rarity. Every place has six of its own, one of each rarity. About one find in five belongs to the place.
+- Each level after the first adds 3% to the chance that a find is one rarity better, up to 30%.
+- **Mutations** roll on their own, so 5% and 10% together are 0.5%. They change the size, the surface or both and multiply the value, from Wet (2.5%, × 1.2) to Boss's Own (0.015%, × 22). Some are five times as likely where they fit, such as Frozen with a yeti.
+
+## Money
+
+- Money from runs buys things in the office shop.
+- Robux only buys gamepasses, which help or look good and never win a run. Nothing that is bought is random.
+- The shop is built, but its goods do not work during a run yet. **In work**.
+
+## For everybody
+
+The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares without a warning. The full list is in [all ages](ALL_AGES.md).
+
+## Where each rule comes from
+
+| Rule | File |
+| --- | --- |
+| Time, pay, levels, speed | [RunConfig.luau](../src/run/shared/RunConfig.luau) |
+| Tasks | [Objectives](plans/OBJECTIVES.md) |
+| Items and all mutations | [Items.luau](../src/common/shared/Items.luau), [Mutations.luau](../src/common/shared/Mutations.luau) |
+| Shop, passes, leaderboards, settings | [Lobby system](plans/LOBBY_SYSTEM.md) |
+| What fits into which place | [Fit.luau](../src/run/shared/Fit.luau) |
+| What breaks | [Smash.luau](../src/run/server/Smash.luau) |
+| Why something was decided | [Decisions](ai/DECISIONS.md) |
+| Rules for the agents who build the game | [AGENTS.md](../AGENTS.md) |
+| How good something has to be | [Quality gate](QUALITY_GATE.md), marks in [ratings](RATINGS.md) |

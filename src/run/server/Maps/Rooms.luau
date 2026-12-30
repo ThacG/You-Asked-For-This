@@ -19,6 +19,7 @@ local Themes = require(script.Parent.Parent.Backrooms.Themes)
 local Rooms = {}
 
 local DOCK = 26 -- walls around the capsule
+local FLOAT = 24 -- the lowest ceiling when a whole contract has low gravity: people jump 15 studs, see RunConfig.LowGravityJump
 local SIGNS = 0.75 -- share of the ways out that have a sign
 local INK, PAPER, MINT = Color3.fromHex("2A2A22"), Color3.fromHex("F3EBC8"), Color3.fromHex("4FD6A0")
 local FRAME = Color3.fromHex("2F8F68") -- neon burns brighter than its colour
@@ -114,10 +115,14 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	local want: Options = options or {}
 	local working = want.lamps or 1
 	local style, theme = Styles.List[id], Themes.List[id]
-	local HIGH, OPEN, GLOW = style.high, style.open, Color3.fromHex(style.glow)
+	-- Where people float, the rooms go on above the lamps. A second row of the wall's picture starts behind a beam.
+	local LAMPS, OPEN, GLOW = style.high, style.open, Color3.fromHex(style.glow)
+	local ROOF = math.max(LAMPS, style.space or 0, if want.sealed then FLOAT else 0)
+	local HIGH = if style.tops then LAMPS else ROOF
+	local DOCK = math.max(DOCK, ROOF + 6)
 	local WALL, EDGE, TRIM = Color3.fromHex(style.wall.color), Color3.fromHex(style.edge), Color3.fromHex(style.trim)
 	local FLOOR, CEILING = Color3.fromHex(style.floor.color), Color3.fromHex(style.ceiling.color)
-	local UP = style.wall.high or HIGH
+	local UP = style.wall.high or LAMPS
 	local layout: any = if theme then Maze.of(id) else Maze
 	local plan: Maze.Plan = layout.plan(seed)
 	local random, lit = Random.new(seed + 23), Random.new(seed + 11)
@@ -166,7 +171,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		local home = group(room.kind)
 		places[room.id] = home
 		ground(block(home, "Floor", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, -0.6, box.z), if style.soft then TRIM else FLOOR, { Material = if style.soft then Enum.Material.Fabric else Enum.Material.SmoothPlastic }))
-		local ceiling = block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, HIGH + 0.4, box.z), CEILING, { CastShadow = false })
+		local ceiling = block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, ROOF + 0.4, box.z), CEILING, { CastShadow = false })
 		if style.tops then -- nobody sees it, but nobody jumps over the trees
 			ceiling.Transparency, ceiling.CanQuery = 1, false
 		else
@@ -191,17 +196,20 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				end
 				local lamp: Part
 				for i, spot in SPOTS do
-					local at = Vector3.new(left + spot[1], (if style.tops then HIGH - 1.8 else HIGH - 0.02) - style.lamp.Y / 2, top + spot[2])
+					local at = Vector3.new(left + spot[1], (if style.tops then LAMPS - 1.8 else LAMPS - 0.02) - style.lamp.Y / 2, top + spot[2])
 					if style.tops and i % 2 == 1 then
 						block(home, "Wire", Vector3.new(Maze.Cell, 0.12, 0.12), Vector3.new(left + Maze.Cell / 2, HIGH - 1.75, top + spot[2]), GONE, LOOSE)
 					end
 					local panel = block(home, if i == pick then "Lamp" else "DeadLamp", style.lamp, at, if i == pick then GLOW else GONE, { Material = if i == pick then Enum.Material.Neon else Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false })
+					if HIGH > LAMPS and i == pick then
+						block(home, "Rod", Vector3.new(0.18, HIGH - LAMPS, 0.18), Vector3.new(at.X, (HIGH + LAMPS) / 2, at.Z), GONE, LOOSE)
+					end
 					if i == pick then
 						lamp = panel
 					end
 				end
 				local light = Instance.new("SurfaceLight")
-				light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, HIGH * 3, 140, 1.5, GLOW, false, lamp
+				light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, LAMPS * 3, 140, 1.5, GLOW, false, lamp
 				lamp:SetAttribute("State", state)
 				CollectionService:AddTag(lamp, "ShopLamp")
 			end
@@ -215,6 +223,11 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		local part = block(parent, "Wall", Vector3.new(rect.w, high, rect.d), Vector3.new(rect.x, high / 2 - 0.1, rect.z), EDGE)
 		paper(part, alongX, high)
 		block(part, "Skirting", Vector3.new(rect.w + 0.24, 0.9, rect.d + 0.24), Vector3.new(rect.x, 0.35, rect.z), TRIM, LOOSE)
+		if HIGH > LAMPS then
+			block(part, "Beam", Vector3.new(rect.w + 0.4, 0.8, rect.d + 0.4), Vector3.new(rect.x, LAMPS, rect.z), TRIM, LOOSE)
+		elseif ROOF > high then -- under the open sky nobody lands on top of a wall
+			block(part, "Air", Vector3.new(rect.w, ROOF - high, rect.d), Vector3.new(rect.x, (ROOF + high) / 2, rect.z), EDGE, { Transparency = 1, CanQuery = false, CastShadow = false })
+		end
 		return part
 	end
 	for _, rect in plan.walls do
@@ -242,6 +255,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	for _, link in plan.links do
 		local from, alongX = (OPEN :: any)[link.kind], link.along == "X"
 		paper(block(shell, "Lintel", flat(alongX, link.width, HIGH - from, 1), Vector3.new(link.x, (from + HIGH) / 2 - 0.1, link.z), EDGE), alongX)
+		if HIGH > LAMPS then
+			block(shell, "Beam", flat(alongX, link.width, 0.8, 1.4), Vector3.new(link.x, LAMPS, link.z), TRIM, LOOSE)
+		end
 		if link.kind == "Door" then -- too narrow for anything that hunts
 			local glow = { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false }
 			for _, side in { -1, 1 } do

@@ -10,6 +10,7 @@ export type Style = {
 	glow: string, lamp: Vector3, -- colour and size of the lamps
 	exit: string, names: boolean?, -- what the mint signs say. names: signs with the names of the rooms
 	map: string, -- over the floor plan opposite the capsule
+	space: number?, -- how high the rooms are where gravity fails: a jump goes 21 studs up there, see pull in Places
 	puddles: number?, soft: boolean?, wobble: boolean?, -- soft: carpet. wobble: shift the pictures, so nobody sees the same stain in every room
 	tops: { string }?, -- outdoors: no ceiling, the lamps hang on wires, and these models stand on the walls
 	hang: { string }, at: { [string]: number }, -- what hangs on long walls, and how high
@@ -47,7 +48,7 @@ Styles.List = {
 		hang = { "Portrait", "Portrait", "OvalMirror", "WallCandle", "WallCandle", "Antlers", "Tapestry" }, at = { Portrait = 7, OvalMirror = 6.6, WallCandle = 6.4, Antlers = 9.6, Tapestry = 7 },
 	},
 	Station = {
-		mood = "Station", high = 13, open = { Wide = 12, Door = 8.5 }, names = true,
+		mood = "Station", high = 13, space = 28, open = { Wide = 12, Door = 8.5 }, names = true,
 		wall = { art = "PlaceSurfaceStationWall", wide = 13, color = "BFC9D6" }, floor = { art = "PlaceSurfaceStationFloor", wide = 10, high = 10, color = "7F8DA0" }, ceiling = { art = "PlaceSurfaceStationFloor", wide = 10, high = 10, color = "59657A" },
 		edge = "8E9AAA", trim = "E08A34", glow = "D6ECFF", lamp = Vector3.new(10, 0.2, 1.4), exit = "AIRLOCK", map = "DECK PLAN",
 		hang = { "StationScreen", "StationVent", "StationSign", "StationPort", "StationPort", "StationKit" }, at = { StationScreen = 6.2, StationVent = 9.6, StationSign = 6, StationPort = 6.6, StationKit = 5 },

@@ -4,6 +4,7 @@
 local Players = game:GetService("Players")
 
 local Body = require(script.Parent.Parent.Body)
+local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
 local Floor = require(script.Parent.Parent.Floor)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
@@ -200,7 +201,7 @@ function CurseService.Struck(player: Player, why: string)
 		CreatureService.Feed()
 	elseif why == "Abducted" then
 		local spot = ProblemService.Elsewhere(root.Position)
-		if spot then
+		if spot and not CapsuleService.Home(root.Position) then
 			(player.Character :: Model):PivotTo(CFrame.new(spot.X, root.Position.Y + 0.2 + Floor.at(spot) - Floor.at(root.Position), spot.Z) * root.CFrame.Rotation)
 			root.AssemblyLinearVelocity = Vector3.zero
 		end

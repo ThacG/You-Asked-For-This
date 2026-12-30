@@ -164,7 +164,12 @@ function acts.Swap(now, _, _, first)
 	if not first then
 		return
 	end
-	local list, places = outside(), {}
+	local list, places = {}, {}
+	for _, one in outside() do
+		if not CapsuleService.Home(one.root.Position) and not one.player:GetAttribute("Passage") then -- nobody is taken from the capsule or its door
+			table.insert(list, one)
+		end
+	end
 	for i, one in list do
 		places[i] = (one.player.Character :: Model):GetPivot()
 	end

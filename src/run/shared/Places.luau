@@ -12,7 +12,7 @@ Places.List = {
 	Hospital = { only = "Calls", count = 12, apart = 36, rings = 4, every = 1.3, loud = 150, rest = 14 }, -- a button here rings a bell far away
 	Prison = { only = "Gates", rest = 3, loud = 55, reach = 9, stun = 8 }, -- levers drop cell doors, also onto monsters
 	Mansion = { only = "Passages", count = 8, apart = 34, rest = 6, warns = 48 }, -- paintings lead to other paintings
-	Station = { only = "Weightless", first = 12, warn = 3, lasts = 15, every = 24, share = 0.34, pull = 40, drag = 0.45 }, -- rooms lose their gravity
+	Station = { only = "Weightless", first = 12, warn = 3, lasts = 15, every = 24, share = 0.34, pull = 66, drag = 0.45 }, -- rooms lose their gravity
 	Forest = { only = "Fires", wade = 0.8, least = 8, lasts = 20, rest = 18, wide = 14 }, -- campfires to light. Nothing that hunts comes closer than wide
 	City = { only = "Traffic", least = 6, first = 14, every = 8, warn = 2.4, quick = 1.1, rest = 12, speed = 80, hurts = 35, stun = 4, near = 45, loud = 60 }, -- cars, and a button for a taxi
 	-- The sea comes in: everybody wades, a board makes you quick, and it leaves something behind. deep: studs. gifts: things in the sand.
