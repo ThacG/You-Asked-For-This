@@ -178,7 +178,7 @@ local function pieces(kind: string, joint: string): { Shape }
 		from, shift = borrow.from, Art[kind].joints[joint].at - borrow.at[joint]
 	end
 	for _, ready in if folder then folder:GetChildren() else {} do -- a joint can have glowing parts too
-		if ready.Name == from .. joint then
+		if ready.Name == from .. (Art[kind].joints[joint].like or joint) then -- like: fourteen bees, one model
 			table.insert(parts, { part = ready:Clone() :: BasePart, at = CFrame.new(ready:GetAttribute("Centre") :: Vector3 + shift) })
 		end
 	end

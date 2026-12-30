@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
+local CarryService = require(script.Parent.CarryService)
 local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local CreatureArt = require(ReplicatedStorage.Run.CreatureArt)
 local CreatureService = require(script.Parent.CreatureService)
@@ -442,7 +443,7 @@ end
 local function strike(player: Player, how: string, away: Vector3)
 	local now = workspace:GetServerTimeNow()
 	local root, humanoid = Body.root(player), Body.humanoid(player)
-	if not ContractService.IsOpen() or not root or not humanoid or now - (hitAt[player] or 0) < RunConfig.HitRest or CapsuleService.Contains(root.Position) then
+	if not ContractService.IsOpen() or not root or not humanoid or now - (hitAt[player] or 0) < RunConfig.HitRest or CapsuleService.Contains(root.Position) or CurseService.Safe(player) then
 		return
 	end
 	local hurts = Kinds.Hurts[how]
@@ -548,7 +549,7 @@ end
 local function crush(player: Player, damage: number, why: string, away: Vector3?)
 	local now = workspace:GetServerTimeNow()
 	local humanoid = Body.humanoid(player)
-	if ContractService.IsOpen() and humanoid and now - (hitAt[player] or 0) >= RunConfig.HitRest then
+	if ContractService.IsOpen() and humanoid and not CurseService.Safe(player) and now - (hitAt[player] or 0) >= RunConfig.HitRest then
 		hitAt[player] = now
 		humanoid:TakeDamage(damage)
 		local hurts = Kinds.Hurts[why]
@@ -581,10 +582,15 @@ function ContractService.Start()
 	CreatureService.Strike = function(one, power)
 		StrikeService.Add({
 			kind = one.kind, x = one.x, z = one.z, toX = one.toX, toZ = one.toZ, radius = one.radius, lands = workspace:GetServerTimeNow() + one.wait,
-			hurts = Kinds.Hurts[one.why][1], why = one.why, power = power, lasts = one.lasts, fromX = one.fromX, fromZ = one.fromZ,
+			hurts = Kinds.Hurts[one.why][1], why = one.why, power = power, lasts = one.lasts, fromX = one.fromX, fromZ = one.fromZ, thing = one.thing, gap = one.gap, half = one.half,
 		})
 	end
 	StateService.Look.OnServerEvent:Connect(CreatureService.Looks)
+	CurseService.Drop = function(player)
+		if not CarryService.PutDown(player) then
+			ContractService.PutDown(player)
+		end
+	end
 	StrikeService.Hit = crush
 	SmashService.Hit = crush
 	ProblemService.Hit = crush

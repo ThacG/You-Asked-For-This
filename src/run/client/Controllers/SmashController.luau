@@ -71,6 +71,7 @@ local TOUCH = UserInputService.PreferredInput == Enum.PreferredInput.Touch
 local MOST = if TOUCH then 70 else 180 -- single pieces lying about. The oldest ones go first.
 local FAR = 190 -- nobody sees goods fly further away than this
 local DROP = 95
+local HELD = 4.5 -- how high a gorilla lifts it
 local random = Random.new()
 local art: Folder
 local office = false
@@ -177,7 +178,7 @@ end
 
 -- What a thing does -------------------------------------------------------------------------------------------
 
-type Job = { home: Instance, look: Look, how: string, starts: number, lasts: number, at: Vector3, land: Vector3, way: Vector3, size: Vector3, pieces: { Piece }, goods: { string }, axis: Vector3, alongX: boolean, done: boolean }
+type Job = { home: Instance, look: Look, how: string, starts: number, lasts: number, at: Vector3, land: Vector3, way: Vector3, size: Vector3, pieces: { Piece }, goods: { string }, axis: Vector3, alongX: boolean, held: number, done: boolean }
 local jobs: { Job } = {}
 
 local function near(at: Vector3): number
@@ -236,15 +237,18 @@ local function draw(now: number, dt: number)
 		if t >= 1 then
 			table.remove(jobs, i)
 			land(job, now - job.starts > job.lasts + 1.5)
-		elseif t > 0 then
+		elseif t > 0 or job.held > 0 then
 			local move: CFrame
-			if job.how == "Topple" then
+			if t <= 0 then -- somebody strong is lifting it
+				local up = math.clamp(1 + (now - job.starts) / math.min(job.held, 0.8), 0, 1)
+				move = CFrame.new(job.at + Vector3.new(math.sin(now * 41) * 0.12 * up, HELD * up * up, math.cos(now * 37) * 0.12 * up)) * CFrame.Angles(0, 0, math.sin(now * 23) * 0.05 * up) * CFrame.new(-job.at)
+			elseif job.how == "Topple" then
 				local deep, high = job.size.Z, job.size.Y
 				local slide = (job.land - job.at).Magnitude - deep / 2 - high / 2
 				local edge = CFrame.lookAlong(job.at + job.way * deep / 2, job.way)
 				move = edge * CFrame.new(0, 0, -slide * t) * CFrame.Angles(-math.pi / 2 * t ^ 2.2, 0, 0) * edge:Inverse()
 			else
-				local high = 6 * 4 * t * (1 - t)
+				local high = 6 * 4 * t * (1 - t) + (if job.held > 0 then HELD * (1 - t) else 0)
 				local middle = CFrame.new(job.at + Vector3.yAxis * job.size.Y / 2)
 				move = CFrame.new(job.at:Lerp(job.land, t) + Vector3.yAxis * (job.size.Y / 2 + high)) * CFrame.fromAxisAngle(job.axis, t * 5) * middle:Inverse()
 			end
@@ -294,7 +298,7 @@ local function broken(home: Instance)
 	end)
 	table.insert(jobs, {
 		home = home, look = (office and OFFICE[kind]) or (Furniture.List[kind] and kind ~= "Pillar" and MADE[Furniture.List[kind].made]) or LOOKS[kind] or PLAIN, how = how, starts = starts, lasts = if how == "Topple" then 0.55 elseif how == "Throw" then 0.6 else 0, at = at, land = spot, way = if way.Magnitude > 0.1 then way.Unit else Vector3.zAxis,
-		size = size, pieces = list, goods = goods, axis = random:NextUnitVector(), alongX = core == nil or core.Size.X >= core.Size.Z, done = false,
+		size = size, pieces = list, goods = goods, axis = random:NextUnitVector(), alongX = core == nil or core.Size.X >= core.Size.Z, held = (home:GetAttribute("Held") or 0) :: number, done = false,
 	})
 end
 

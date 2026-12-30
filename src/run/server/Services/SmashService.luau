@@ -345,6 +345,32 @@ function SmashService.Knock(index: number, x: number, z: number, by: any?)
 	end
 end
 
+-- A gorilla takes the nearest thing. Where it stood, or nil when there is nothing.
+function SmashService.Grab(mind: any, toX: number, toZ: number, wait: number): { x: number, z: number }?
+	local now = scene
+	local fate = now and Smash.grab(now.state, mind, toX, toZ, 11, wait)
+	if not now or not fate then
+		return nil
+	end
+	local home = now.map.homes[fate.index] :: Instance
+	home:SetAttribute("Held", wait)
+	act(now, { fate }, mind)
+	local thing = now.state.plan.things[fate.index]
+	return { x = thing.x, z = thing.z }
+end
+
+-- Whole things within this distance of a spot, and what they are. Nothing right at the capsule.
+function SmashService.Near(x: number, z: number, reach: number): { { index: number, x: number, z: number, w: number, d: number, h: number } }
+	local list = {}
+	for _, index in if scene then Smash.touching(scene.state, x, z, reach) else {} do
+		local thing = (scene :: Scene).state.plan.things[index]
+		if Smash.class((scene :: Scene).state, index) ~= "Fixed" and math.sqrt(thing.x ^ 2 + thing.z ^ 2) > Smash.Keep then
+			table.insert(list, { index = index, x = thing.x, z = thing.z, w = thing.w, d = thing.d, h = thing.h })
+		end
+	end
+	return list
+end
+
 -- Could the wind move this?
 function SmashService.Light(kind: string): boolean
 	return Smash.Class[kind] == "Light"

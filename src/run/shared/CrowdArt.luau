@@ -54,7 +54,79 @@ for i, z in { 1.15, 0.6, 0, -0.55 } do
 	end
 end
 
+local function block(x: number, y: number, z: number, w: number, h: number, d: number, color: string): any
+	return { { size = V(w, h, d), at = V(x, y, z), color = color } }
+end
+local dragon: any = {
+	joints = {
+		Body = { at = V(0, 3.6, 0) }, Neck = { parent = "Body", at = V(0, 4.4, 1.9) }, Head = { parent = "Neck", at = V(0, 7.0, 3.1) }, Jaw = { parent = "Head", at = V(0, 6.9, 3.4) },
+		Tail = { parent = "Body", at = V(0, 3.55, -2.1) }, TailTip = { parent = "Tail", at = V(0, 2.2, -4.9) },
+		WingL = { parent = "Body", at = V(0.8, 4.9, 0.4) }, WingR = { parent = "Body", at = V(-0.8, 4.9, 0.4) }, TipL = { parent = "WingL", at = V(2.9, 6.6, 0.2) }, TipR = { parent = "WingR", at = V(-2.9, 6.6, 0.2) },
+		LegFL = { parent = "Body", at = V(1.15, 3.3, 1.35) }, LegFR = { parent = "Body", at = V(-1.15, 3.3, 1.35) }, LegBL = { parent = "Body", at = V(1.2, 3.4, -1.45) }, LegBR = { parent = "Body", at = V(-1.2, 3.4, -1.45) },
+	},
+	order = { "Body", "Neck", "Head", "Jaw", "Tail", "TailTip", "WingL", "WingR", "TipL", "TipR", "LegFL", "LegFR", "LegBL", "LegBR" },
+	plain = {
+		Body = block(0, 3.6, 0, 2.8, 2.8, 5, "1F6B3F"), Neck = block(0, 5.6, 2.4, 1.3, 3, 1.4, "1F6B3F"), Head = block(0, 7.6, 4, 1.8, 1.4, 2.6, "1F6B3F"), Jaw = block(0, 6.7, 4.3, 1.3, 0.4, 2, "1F6B3F"), Tail = block(0, 2.9, -3.5, 1.4, 1.4, 3, "1F6B3F"), TailTip = block(0, 1.9, -6.2, 0.7, 0.7, 2.8, "FFC933"),
+		WingL = block(2, 5.4, 0.2, 2.4, 1.8, 0.2, "F5772A"), WingR = block(-2, 5.4, 0.2, 2.4, 1.8, 0.2, "F5772A"), TipL = block(4, 5.9, 0.1, 2, 1.6, 0.2, "F5772A"), TipR = block(-4, 5.9, 0.1, 2, 1.6, 0.2, "F5772A"),
+		LegFL = block(1.4, 1.7, 1.4, 1.1, 3.4, 1.2, "1F6B3F"), LegFR = block(-1.4, 1.7, 1.4, 1.1, 3.4, 1.2, "1F6B3F"), LegBL = block(1.4, 1.7, -1.5, 1.1, 3.4, 1.2, "1F6B3F"), LegBR = block(-1.4, 1.7, -1.5, 1.1, 3.4, 1.2, "1F6B3F"),
+	},
+}
+local snake: any = {
+	joints = { Neck = { at = V(0, 0.9, 0) }, Head = { parent = "Neck", at = V(0, 4.5, 0.5) }, Jaw = { parent = "Head", at = V(0, 4.5, 0.2) }, Bulge = { at = V(0, 0, 0) } }, order = { "Neck", "Head", "Jaw", "Bulge" },
+	plain = { Neck = block(0, 2.6, 0.3, 1.8, 3.8, 1, "17A398"), Head = block(0, 5, 0.9, 1.7, 1, 2.2, "17A398"), Jaw = block(0, 4.3, 0.9, 1.4, 0.3, 1.8, "17A398"), Bulge = block(0, 1.2, 0, 2.6, 2.4, 2.6, "17A398") },
+}
+for i = 1, 10 do
+	local name = `Coil{i}`
+	snake.joints[name] = { at = V(0, 0, 0) }
+	snake.plain[name] = block(0, 0.7, 0, 1.6 - i * 0.12, 1.4 - i * 0.1, 1.8, "17A398")
+	table.insert(snake.order, name)
+end
+local bees: any = { joints = { Queen = { at = V(0, 0, 0) } }, order = { "Queen" }, plain = { Queen = block(0, 0, 0, 1, 1, 1.5, "FFC933") } }
+for i = 2, 14 do
+	local name = `Bee{i}`
+	bees.joints[name] = { at = V(0, 0, 0), like = "One" }
+	bees.plain[name] = block(0, 0, 0, 0.9, 0.9, 1.3, "FFC933")
+	table.insert(bees.order, name)
+end
+
 return {
+	Dragon = {
+		rig = "Dragon", pace = 0.5, joints = dragon.joints, order = dragon.order, plain = dragon.plain, style = { warn = 1.15 }, heavy = 0.5,
+		sounds = voices({ Step = { "DinosaurStep", 0.45, 75 }, Spot = { "DragonRoar", 1, 220 }, Attack = { "DinosaurBreath", 1, 120 }, Idle = { "DinosaurGrunt", 0.5, 80 }, Sniff = { "DinosaurGrunt", 0.6, 90 } }),
+	},
+	Bear = {
+		rig = "Person", pace = 0.85, joints = PERSON, order = LIMBS, plain = figure("7A4B2A", "7A4B2A", "6A4732"), heavy = 0.3,
+		style = { warn = 0.85, arms = -0.7, bend = -0.4, hunch = 0.18, loll = 0.1, limp = 0, lunge = 1, stride = 0.7, cast = "Slam", quad = 1 },
+		sounds = voices({ Step = { "DinosaurStep", 0.25, 50 }, Spot = { "BearRoar", 1, 190 }, Attack = { "BearRoar", 0.7, 130 }, Munch = { "DinosaurMunch", 1, 110 }, Sniff = { "WolfSniff", 0.9, 80 }, Idle = { "DinosaurGrunt", 0.5, 70 } }),
+	},
+	Gorilla = {
+		rig = "Person", pace = 0.9, joints = PERSON, order = LIMBS, plain = figure("2A313B", "F5772A", "2A313B"), heavy = 0.25,
+		style = { warn = 1.1, arms = -0.5, bend = -0.3, hunch = 0.3, loll = 0.08, limp = 0, lunge = 1, stride = 0.7, cast = "Heave", quad = 1, drum = 1 },
+		sounds = voices({ Step = { "DinosaurStep", 0.22, 45 }, Spot = { "GorillaRoar", 1, 190 }, Attack = { "BoneThrow", 0.9, 120 }, Idle = { "MonkeyChatter", 0.5, 70 }, Sniff = { "MonkeyChatter", 0.5, 70 } }),
+	},
+	Snake = {
+		rig = "Snake", pace = 0.5, joints = snake.joints, order = snake.order, plain = snake.plain, style = { warn = 0.7 },
+		sounds = voices({ Spot = { "SnakeHiss", 1, 150 }, Attack = { "SnakeHiss", 0.8, 110 }, Idle = { "SnakeHiss", 0.35, 60 }, Sniff = { "SnakeHiss", 0.5, 70 } }),
+	},
+	Bees = {
+		rig = "Bees", pace = 0.5, joints = bees.joints, order = bees.order, plain = bees.plain, style = { warn = 0.6 }, glow = "FFD23F",
+		sounds = voices({ Hum = { "BeesBuzz", 0.6, 75 }, Spot = { "BeesAngry", 1, 140 }, Attack = { "BeesAngry", 0.9, 110 } }),
+	},
+	Wizard = {
+		rig = "Person", pace = 1.3, joints = PERSON, order = LIMBS, plain = figure("E3A982", "22346B", "22346B"),
+		style = { warn = 0.9, arms = -0.7, bend = -0.8, hunch = 0.16, loll = 0.14, limp = 0.15, lunge = 1, stride = 0.5, cast = "Conjure" },
+		sounds = voices({ Spot = { "WizardMumble", 1, 130 }, Attack = { "WizardMumble", 0.7, 100 }, Idle = { "WizardMumble", 0.4, 60 }, Own = { "ThingScream", 1, 130 }, Sniff = { "WizardMumble", 0.5, 65 } }),
+	},
+	Devil = {
+		rig = "Person", pace = 1.1, joints = PERSON, order = LIMBS, plain = figure("E03A30", "12161D", "12161D"),
+		style = { warn = 0.75, arms = -0.4, bend = -0.9, hunch = 0.04, loll = 0.08, limp = 0, lunge = 1, stride = 0.65, cast = "Summon", grin = 0.2 },
+		sounds = voices({ Spot = { "DevilLaugh", 1, 160 }, Attack = { "DevilLaugh", 0.7, 120 }, Idle = { "DevilLaugh", 0.35, 60 }, Step = { "ClownStep", 0.12, 30 } }),
+	},
+	Yeti = {
+		rig = "Person", pace = 0.95, joints = PERSON, order = LIMBS, plain = figure("2F6FE0", "F4F9FF", "F4F9FF"), heavy = 0.25,
+		style = { warn = 1, arms = -0.9, bend = -0.5, hunch = 0.2, loll = 0.12, limp = 0, lunge = 1, stride = 0.7, cast = "Roll" },
+		sounds = voices({ Step = { "DinosaurStep", 0.22, 45 }, Spot = { "YetiRoar", 1, 180 }, Attack = { "YetiRoar", 0.7, 120 }, Idle = { "YetiRoar", 0.35, 60 }, Sniff = { "YetiRoar", 0.4, 60 } }),
+	},
 	Zombie = {
 		rig = "Person", pace = 1.35, joints = PERSON, order = LIMBS, plain = figure("93A874", "E6E3DB", "22346B"),
 		style = { warn = 0.65, arms = -1.42, bend = -0.12, hunch = 0.2, loll = 0.3, limp = 0.4, lunge = 1, stride = 0.5 },

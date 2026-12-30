@@ -1,23 +1,145 @@
 --!strict
 -- What is left of an attack after it landed: a frog that was a colleague, somebody who wakes up in another room, a vampire that feels
--- better, loot in a pirate's chest. Who attacks whom is decided in Creatures/Hunter and Moves, the numbers are in Kinds.
+-- better, loot in a pirate's chest, a snake with somebody inside, a snowman, and furniture on fire. Who attacks whom is decided in Creatures/Hunter and Moves, the numbers are in Kinds.
 local Players = game:GetService("Players")
 
 local Body = require(script.Parent.Parent.Body)
 local CreatureService = require(script.Parent.CreatureService)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local ProblemService = require(script.Parent.ProblemService)
+local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local StrikeService = require(script.Parent.StrikeService)
 
 local CurseService = {}
 
 type Chest = { part: BasePart, x: number, z: number, count: number }
+type Meal = { mind: any, model: Model, over: number, wriggles: number, at: number }
+type Fire = { index: number, x: number, z: number, w: number, d: number, over: number, next: number, blaze: number }
 local map: any
 local chest: Chest?
+local bellies: { [Player]: Meal } = {}
+local iced: { [Player]: { over: number, jump: number } } = {}
+local thawed: { [Player]: number } = {}
+local fires: { [number]: Fire } = {} -- by the furniture that burns
+local lit: { [number]: number } = {} -- how many things each blaze has reached
+local blaze, floorAt = 0, 0
+
+CurseService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of the target or a colleague
+
+-- Out it goes, wherever the snake is right now.
+local function spit(player: Player, why: string)
+	local meal = bellies[player]
+	bellies[player] = nil
+	player:SetAttribute("Swallowed", nil)
+	player:SetAttribute("Wriggles", nil)
+	if meal then
+		meal.mind.full = nil
+		meal.model:SetAttribute("Full", nil)
+		meal.mind.bored[player.UserId] = CreatureService.Clock() + 9
+	end
+	local root = Body.root(player)
+	if root then
+		root.Anchored = false
+		root.AssemblyLinearVelocity = Vector3.zero
+		StateService.Tell(player, why)
+	end
+end
+
+local function thaw(player: Player, why: string?)
+	local ice = iced[player]
+	iced[player] = nil
+	player:SetAttribute("Frozen", nil)
+	thawed[player] = workspace:GetServerTimeNow()
+	local humanoid = Body.humanoid(player)
+	if ice and humanoid then
+		humanoid.JumpHeight = ice.jump
+	end
+	if why then
+		StateService.Tell(player, why)
+	end
+end
+
+-- Nothing else hurts somebody who is inside a snake or a block of ice.
+function CurseService.Safe(player: Player): boolean
+	return bellies[player] ~= nil or iced[player] ~= nil
+end
+
+-- One kick against the inside of a snake.
+function CurseService.Wriggle(player: Player)
+	local meal, now = bellies[player], os.clock()
+	if meal and now - meal.at > 0.2 then
+		meal.at = now
+		meal.wriggles += 1
+		player:SetAttribute("Wriggles", meal.wriggles)
+		meal.model:SetAttribute("Kick", meal.wriggles)
+		if meal.wriggles >= Kinds.Belly.wriggles then
+			spit(player, "SpatOut")
+		end
+	end
+end
+
+-- Furniture that burns, for a while. first: the blaze it belongs to.
+local function ignite(thing: any, first: number)
+	local fire, clock = Kinds.Fire, workspace:GetServerTimeNow()
+	if fires[thing.index] or (lit[first] or 0) >= fire.most then
+		return
+	end
+	lit[first] = (lit[first] or 0) + 1
+	local wet = map.folder:GetAttribute("Flood") == true
+	local lasts = fire.lasts * (if wet then fire.wet else 1)
+	fires[thing.index] = { index = thing.index, x = thing.x, z = thing.z, w = thing.w, d = thing.d, over = clock + 0.5 + lasts, next = if wet then math.huge else clock + fire.spreads * (0.8 + 0.4 * math.random()), blaze = first }
+	StrikeService.Add({ kind = "Blaze", x = thing.x, z = thing.z, w = thing.w, d = thing.d, size = Vector3.new(thing.w, thing.h, thing.d), radius = 1.4, lands = clock + 0.5, lasts = lasts, hurts = fire.hurts, why = "Scorched" })
+end
+
+local function burn(now: number)
+	for index, fire in fires do
+		if now >= fire.next and now < fire.over then -- on to the next thing
+			fire.next = now + Kinds.Fire.spreads
+			for _, thing in SmashService.Near(fire.x, fire.z, Kinds.Fire.far + math.max(fire.w, fire.d) / 2) do
+				local gap = math.max(math.abs(thing.x - fire.x) - (thing.w + fire.w) / 2, math.abs(thing.z - fire.z) - (thing.d + fire.d) / 2)
+				if not fires[thing.index] and gap < Kinds.Fire.far then
+					ignite(thing, fire.blaze)
+					break
+				end
+			end
+		elseif now >= fire.over then
+			fires[index] = nil
+			SmashService.Knock(index, math.random() - 0.5, math.random() - 0.5)
+		end
+	end
+end
+
+-- Dragon's breath passes over this spot.
+local function passed(_: string, x: number, z: number, radius: number)
+	if not map then
+		return
+	end
+	local now = workspace:GetServerTimeNow()
+	if now - floorAt > 1.5 then -- a new breath
+		blaze += 1
+		floorAt = 0
+	end
+	for _, thing in SmashService.Near(x, z, radius) do
+		ignite(thing, blaze)
+	end
+	if now - floorAt > 0.17 then -- and the floor burns for a moment
+		floorAt = now
+		StrikeService.Add({ kind = "Blaze", x = x, z = z, radius = 2.6, lands = now + 0.35, lasts = Kinds.Fire.floor * (if map.folder:GetAttribute("Flood") then Kinds.Fire.wet else 1), hurts = Kinds.Fire.hurts, why = "Scorched" })
+	end
+end
 
 function CurseService.Unload()
 	map, chest = nil, nil
+	for player in table.clone(bellies) do
+		spit(player, "SpatOut")
+	end
+	for player in table.clone(iced) do
+		thaw(player)
+	end
+	table.clear(fires)
+	table.clear(lit)
 	CreatureService.Chest = nil
 	for _, player in Players:GetPlayers() do
 		player:SetAttribute("Frog", nil)
@@ -81,10 +203,58 @@ function CurseService.Struck(player: Player, why: string)
 			(player.Character :: Model):PivotTo(CFrame.new(spot.X, root.Position.Y + 0.2, spot.Z) * root.CFrame.Rotation)
 			root.AssemblyLinearVelocity = Vector3.zero
 		end
+	elseif why == "Swallowed" then
+		local x, z = CreatureService.Map(root.Position)
+		local mind, model = CreatureService.Closest("Snake", x, z)
+		if mind and model and not mind.full and not bellies[player] then
+			if CurseService.Drop then
+				CurseService.Drop(player)
+			end
+			mind.full = true
+			bellies[player] = { mind = mind, model = model, over = now + Kinds.Belly.lasts, wriggles = 0, at = 0 }
+			root.Anchored = true
+			player:SetAttribute("Wriggles", 0)
+			player:SetAttribute("Swallowed", model.Name)
+			model:SetAttribute("Full", true)
+		end
+	elseif why == "Frozen" then
+		local humanoid = Body.humanoid(player)
+		if humanoid and not iced[player] and now - (thawed[player] or 0) > Kinds.Ice.after then
+			iced[player] = { over = now + Kinds.Ice.lasts, jump = humanoid.JumpHeight }
+			humanoid.JumpHeight = 0
+			player:SetAttribute("Frozen", now + Kinds.Ice.lasts)
+		end
 	end
 end
 
+local lastStep = 0
 function CurseService.Step(now: number)
+	local dt = math.clamp(now - lastStep, 0, 0.5)
+	lastStep = now
+	for player, meal in bellies do
+		local root, humanoid = Body.root(player), Body.humanoid(player)
+		if not root or not humanoid or not meal.model.Parent then
+			spit(player, "SpatOut")
+			continue
+		end
+		(player.Character :: Model):PivotTo((meal.model.PrimaryPart :: BasePart).CFrame + Vector3.yAxis * 1.5)
+		humanoid.Health = math.max(1, humanoid.Health - Kinds.Belly.squeeze * dt)
+		if now >= meal.over or meal.mind.mode == "Rest" and meal.mind.tripped then
+			spit(player, "SpatOut")
+		end
+	end
+	for player, ice in iced do
+		local root = Body.root(player)
+		local help = false
+		for _, other in Players:GetPlayers() do
+			local near = other ~= player and not iced[other] and Body.root(other)
+			help = help or (root ~= nil and near and (near.Position - root.Position).Magnitude < Kinds.Ice.touch) == true
+		end
+		if not root or now >= ice.over or (help and ice.over - now < Kinds.Ice.lasts - 0.6) then
+			thaw(player, if help then "Thawed" else nil)
+		end
+	end
+	burn(now)
 	for _, player in Players:GetPlayers() do
 		local over = player:GetAttribute("Frog")
 		if over and now >= over then
@@ -97,8 +267,16 @@ end
 
 function CurseService.Start()
 	CreatureService.Loot = loot
+	StrikeService.Passed = passed
+	Players.PlayerRemoving:Connect(function(player)
+		if bellies[player] then
+			bellies[player].mind.full = nil
+			bellies[player].model:SetAttribute("Full", nil)
+		end
+		bellies[player], iced[player], thawed[player] = nil, nil, nil
+	end)
 	StorageService.Barred = function(player)
-		return if player:GetAttribute("Frog") then "FrogHands" else nil
+		return if player:GetAttribute("Frog") then "FrogHands" elseif CurseService.Safe(player) then "NoHands" else nil
 	end
 end
 

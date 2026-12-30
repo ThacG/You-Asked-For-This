@@ -178,7 +178,7 @@ for _, part in { "solo, careful", "two, careful", "four, careful", "brave", "rag
 	end
 end
 
-for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot", "Slime", "Skeleton", "Vampire", "Alien", "Werewolf", "Mummy", "Witch", "Pirate", "Ninja" } do
+for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot", "Slime", "Skeleton", "Vampire", "Alien", "Werewolf", "Mummy", "Witch", "Pirate", "Ninja", "Dragon", "Bear", "Gorilla", "Snake", "Bees", "Wizard", "Devil", "Yeti" } do
 	for where, map in { [""] = layout, ["maze-"] = maze } do
 		SUITES[`{where}hunter-{string.lower(name)}`] = function()
 			return load("tests/hunters.luau")(load(map), creatures, load(`{SERVER}/Smash.luau`), name)

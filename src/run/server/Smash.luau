@@ -351,6 +351,26 @@ function Smash.hit(state: State, index: number, dx: number, dz: number, charge: 
 	return fates
 end
 
+-- Somebody very strong picks up the nearest thing and throws it to a spot. wait: seconds until it leaves the floor.
+function Smash.grab(state: State, mind: any, toX: number, toZ: number, reach: number, wait: number): Fate?
+	local best, close = nil :: number?, reach
+	for i, thing in state.plan.things do
+		local gap = math.sqrt(math.max(0, math.abs(mind.x - thing.x) - thing.w / 2) ^ 2 + math.max(0, math.abs(mind.z - thing.z) - thing.d / 2) ^ 2)
+		if gap < close and not state.broken[i] and Smash.class(state, i) ~= "Fixed" and math.max(thing.w, thing.d) <= 12 and math.sqrt(thing.x ^ 2 + thing.z ^ 2) > Smash.Keep then
+			best, close = i, gap
+		end
+	end
+	if not best then
+		return nil
+	end
+	local thing = state.plan.things[best]
+	state.broken[best] = true
+	refresh(state, thing, nil, Smash.class(state, best))
+	local dx, dz = toX - thing.x, toZ - thing.z
+	local far = math.max(math.sqrt(dx * dx + dz * dz), 0.1)
+	return { index = best, how = "Throw", wait = wait, x = dx / far, z = dz / far, landX = toX, landZ = toZ, w = thing.w, d = thing.d }
+end
+
 -- A hunter runs into whatever stands at x, z. Small things fly aside. In a charge it goes through bigger ones too, and with enough power
 -- through walls, until its force is spent. Returns if it can go on, what broke, and which walls did.
 function Smash.ram(state: State, mind: any, floor: any, x: number, z: number, body: number): (boolean, { Fate }, { Breach })

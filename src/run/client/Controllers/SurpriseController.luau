@@ -22,8 +22,9 @@ local HIGH = { Rubble = 21, Parcel = 60, Meteor = 75 } :: { [string]: number }
 local FALL = { Rubble = 0.45, Parcel = 1.6, Meteor = 0.8 } :: { [string]: number } -- the last part of the wait, in which it can be seen coming down
 local HEAVY = { Step = true, Bite = true } :: { [string]: boolean }
 
-local LANES = { Beam = true, Zap = true, Bone = true, Bats = true, Star = true, Wrap = true } :: { [string]: boolean } -- marked as a strip
-local QUIET = { Abduct = true, Brew = true, Ball = true, Ambush = true } :: { [string]: boolean } -- what happens there is drawn by CurseController
+local LANES = { Beam = true, Zap = true, Bone = true, Bats = true, Star = true, Wrap = true, Breath = true, Snowball = true, Gulp = true } :: { [string]: boolean } -- marked as a strip
+local QUIET = { Abduct = true, Brew = true, Ball = true, Ambush = true, Hurl = true, Ring = true } :: { [string]: boolean } -- what happens there is drawn by CurseController
+local OWN = { Burn = true, Cage = true, Blaze = true } :: { [string]: boolean } -- no circle, they look dangerous enough
 
 local BLUE = Color3.fromHex("38B0FF")
 local HOT = Color3.fromHex("FF7A1F")
@@ -159,7 +160,7 @@ local function add(zone: Instance)
 		marks = sweep(zone)
 	elseif LANES[kind] then
 		marks = lane(zone, radius)
-	elseif kind ~= "Burn" then
+	elseif not OWN[kind] then
 		local disc
 		disc, ring = circle(zone.Position, radius, if kind == "Peek" then BLUE elseif kind == "Lava" then HOT else RED)
 		disc.Parent = workspace
@@ -219,6 +220,8 @@ local function crash(fall: Fall)
 		return
 	elseif fall.kind == "Burn" then
 		fall.marks = embers(fall.at, fall.radius)
+		return
+	elseif OWN[fall.kind] then
 		return
 	elseif fall.kind == "Peek" or fall.kind == "Lava" then
 		for _, mark in fall.marks do

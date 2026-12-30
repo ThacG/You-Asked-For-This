@@ -486,10 +486,17 @@ local function live(animal: Animal, before: string, feet: CFrame, speed: number)
 		animal.steps = steps
 		if speed > 1 and mode ~= "Air" then
 			speak(animal, "Step", if mode == "Chase" then 1 else 0.6)
+			if animal.art.heavy then -- you feel it before you see it
+				MoodController.Thump(math.clamp(1 - (workspace.CurrentCamera.CFrame.Position - feet.Position).Magnitude / 45, 0, 1) * animal.art.heavy)
+			end
 			if kind == "Shark" then -- it pushes the floor up in front of itself
 				Fx.Step((feet * CFrame.new(random:NextNumber(-1, 1), 0, 3)).Position, 0.3)
 			end
 		end
+	end
+	if kind == "Bees" and animal.clock > animal.breath then
+		animal.breath = animal.clock + 2.8
+		speak(animal, "Hum")
 	end
 	if before == mode then
 		if mode == "Box" and animal.clock > animal.breath then
@@ -649,7 +656,7 @@ local function draw(animal: Animal, dt: number)
 end
 
 -- A charge throws you. The server took the health already, the push is only for the feeling.
-local THROWS = { Charge = 1, Kicked = 1, Flushed = 0.95, Slipped = 0.6, RunOver = 1.35 } :: { [string]: number }
+local THROWS = { Charge = 1, Kicked = 1, Flushed = 0.95, Slipped = 0.6, RunOver = 1.35, Quaked = 0.7, Hurled = 0.8 } :: { [string]: number }
 local function thrown(away: Vector3, force: number)
 	local character = Players.LocalPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?

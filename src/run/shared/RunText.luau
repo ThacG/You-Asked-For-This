@@ -141,6 +141,18 @@ RunText.Notices = {
 	Unfrogged = { "RIBBIT NO MORE", "You are yourself again.", "good" },
 	FrogHands = { "RIBBIT?", "Frogs cannot pick anything up. It passes.", "warn" },
 	Cannon = { "BOOM", "They walk towards you. Go sideways.", "danger" },
+	Torched = { "WELL DONE", "Leave the red lane, sideways.", "danger" },
+	Scorched = { "HOT HOT HOT", "Burning things hurt. They burn out soon.", "danger" },
+	Quaked = { "SHAKEN", "Jump over the wave.", "danger" },
+	Hurled = { "SPECIAL DELIVERY", "It throws furniture. Leave the red circle.", "danger" },
+	Swallowed = { "SWALLOWED", "Jump again and again to get out!", "danger" },
+	SpatOut = { "PTOOEY", "You are out. A bit sticky.", "good" },
+	Stung = { "STUNG", "Stand still and they lose interest.", "danger" },
+	Orbed = { "ZAPPED BY MAGIC", "Lead the ball into a wall, or into him.", "danger" },
+	Caged = { "BURNED", "The ring has one gap. Run through it.", "danger" },
+	Frozen = { "FROZEN", "A colleague can break the ice. It melts soon.", "danger" },
+	Thawed = { "ICE BROKEN", "Thank your colleague.", "good" },
+	NoHands = { "NO HANDS FREE", "Not right now.", "warn" },
 	Shadowed = { "BEHIND YOU", "Smoke? Leave the red circle at once.", "danger" },
 	Starred = { "OUCH, STATIONERY", "The stars fly in a fan. Stand between two.", "danger" },
 	Lava = { "HOT FLOOR", "Leave the orange circles. Jumping helps.", "danger" },
@@ -272,6 +284,14 @@ RunText.Werewolf = { Spot = { "AWOOOOO!" }, Attack = { "GRRRAH!" }, Sniff = { "S
 RunText.Mummy = { Spot = { "MMMMF!" }, Attack = { "MMF! MMF!" }, Idle = { "Mmmf.", "Unwrap me later." }, Sniff = { "Mmf?" } }
 RunText.Witch = { Spot = { "HIHIHI!", "My pretty interns!" }, Attack = { "Ribbit!" }, Idle = { "Eye of newt...", "Stir, stir." }, Sniff = { "Who tickles my nose?" } }
 RunText.Pirate = { Spot = { "ARRR!", "INTRUDERS AHOY!" }, Attack = { "FIRE!" }, Loot = { "Mine!", "Finders keepers!" }, Idle = { "Yo ho hum.", "Where be the printer?" }, Sniff = { "Who goes there?" } }
+RunText.Dragon = { Spot = { "FRESH TOAST!", "WHO TOUCHED MY HOARD?" }, Attack = { "FWOOOSH!" }, Idle = { "Is it cold in here?", "Hff. Smoke break." }, Sniff = { "I smell interns." } }
+RunText.Bear = { Spot = { "RAAAWR!", "THAT IS MY AISLE!" }, Attack = { "BOOM!" }, Munch = { "Nom nom.", "Mine. Yum." }, Sniff = { "Snacks?", "I smell snacks." }, Idle = { "Hungry.", "Is it winter yet?" } }
+RunText.Gorilla = { Spot = { "OOH! OOH!", "ME BIG BOSS!" }, Attack = { "HEADS UP!", "CATCH!" }, Idle = { "Hoo.", "Where banana?" }, Sniff = { "Hoo?" } }
+RunText.Snake = { Spot = { "HISSS!", "SSSNACK!" }, Attack = { "SSSAY AAAH!" }, Idle = { "Sss.", "So sssleepy." }, Sniff = { "Isss sssomebody there?" } }
+RunText.Bees = { Spot = { "BZZZZ!" }, Attack = { "BZZT!" }, Idle = { "Bzz.", "Busy, busy." } }
+RunText.Wizard = { Spot = { "YOU SHALL NOT SHOP!", "Behold!" }, Attack = { "ABRACA... BOOM!" }, Own = { "NOT ME!", "Who cast that?" }, Idle = { "Where is my hat?", "Hocus... what was it?" }, Sniff = { "Who disturbs me?" } }
+RunText.Devil = { Spot = { "SIGN HERE, PLEASE.", "HOT DAY, ISN'T IT?" }, Attack = { "NO EXIT!" }, Idle = { "I only want your soul.", "Too cold in here." }, Sniff = { "A visitor?" } }
+RunText.Yeti = { Spot = { "BRRRAAAH!", "SNOW DAY!" }, Attack = { "STRIKE!" }, Idle = { "Brr. Nice.", "Who turned up the heat?" }, Sniff = { "Hrm?" } }
 RunText.Ninja = { Attack = { "..." }, Land = { "Behind you.", "HYA!" }, Idle = { "You did not see me." } }
 
 -- Tips for whatever has to be caught, and for what is after the crew. The clock takes them in turns.
@@ -321,6 +341,14 @@ RunText.MonsterTips = {
 	Witch = { "Her flasks turn you into a frog.", "Frogs are hard to see. Use it.", "Two circles? Go between them.", "Frogs cannot pick anything up." },
 	Pirate = { "His chest is full of loot. Rob him.", "Cannonballs come in a row. Go sideways.", "Near him he cannot fire.", "He collects while nobody bothers him." },
 	Ninja = { "Smoke? Leave the circle at once.", "Three stars. Stand between two.", "First the stars, then the smoke.", "It hits hard, then it needs a break." },
+	Dragon = { "Its fire jumps from shelf to shelf.", "Step out of the red lane, sideways.", "Fire burns out. Wait, or go round.", "In a flood nothing burns for long." },
+	Bear = { "Drop loot. It stops to eat it.", "Paws up? Jump over the wave.", "Loot in its belly is gone. Use cheap loot.", "It cannot hit you while it eats." },
+	Gorilla = { "It throws what stands next to it.", "Where nothing stands, it throws little.", "Leave the red circle. Then run in.", "It climbs over every shelf." },
+	Snake = { "Swallowed? Jump, jump, jump!", "Step off the red line, sideways.", "It cannot hunt with a full belly.", "It needs a clear line. Use shelves." },
+	Bees = { "Stand still. They think you are a flower.", "They only sting whoever moves.", "One runs, the others work in peace.", "Shelves do not stop them." },
+	Wizard = { "His ball follows you. Lead it into a wall.", "Lead his ball back to him. Go on.", "It cannot turn sharply. You can.", "He casts one ball at a time." },
+	Devil = { "Ring of fire? There is one gap. Run there.", "Look for the gap first, then run.", "He keeps away from you. Corners help.", "He needs a break after every ring." },
+	Yeti = { "A snowball grows. Dodge it early.", "Frozen? A colleague can break the ice.", "Step aside. It only rolls straight.", "Close to him the snowball is small." },
 	Slime = { "It is slow, but it never stops.", "Each jump can split it.", "Leave the red circle, then pass it.", "Do not get stuck between them." },
 } :: { [string]: { string } }
 

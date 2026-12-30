@@ -18,6 +18,7 @@ export type World = {
 	rage: boolean?, taken: { [any]: boolean }?, -- taken: people another hunter is already after
 	rough: Grid.Floor?, hard: Grid.Floor?, -- the floor without small things, and with nothing but walls
 	smash: ((Mind, number, number) -> boolean)?, -- it runs into something here: can it go on?
+	grab: ((Mind, Grid.Point, number) -> Grid.Point?)?, -- picks up furniture nearby and throws it there after so many seconds. Where it stood
 	sight: number?, -- how far everybody sees today, as a share: fog, or very small people
 	ease: number?, -- two hunters give a small crew longer breaks, see Brain.ease
 }

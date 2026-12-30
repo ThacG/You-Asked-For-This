@@ -226,6 +226,9 @@ function CreatureService.Bring(want: Size, seed: number)
 		animal.world.smash = function(who: Brain.Mind, x: number, z: number): boolean
 			return SmashService.Ram(who, wide, x, z, Dinosaur.Body)
 		end
+		animal.world.grab = function(who: Brain.Mind, to: Grid.Point, wait: number): Grid.Point?
+			return SmashService.Grab(who, to.x, to.z, wait)
+		end
 		animal.model:SetAttribute("Hunter", true)
 		animal.model:SetAttribute("Rage", odd.rage == true)
 		animal.thinkAt = THINK * i / (count + 1) -- they take turns thinking
@@ -363,11 +366,32 @@ function CreatureService.Trip(x: number, z: number, radius: number, seconds: num
 		local busy = mind.mode == "Rest" or mind.mode == "Stunned" or mind.mode == "Air" or mind.mode == "Gone" or mind.mode == "Vanish" or mind.mode == "Smoke" or mind.mode == "Pile"
 		if (scene :: Scene).open and not busy and not (kind and (kind.walls or kind.under)) and Brain.away(mind, { x = x, z = z }) < radius then
 			Brain.stop(mind)
+			mind.tripped = true -- whoever is in its belly gets out
 			mind.until_, any = (scene :: Scene).now + (seconds or 2.4), true
 			Brain.become(mind, (scene :: Scene).now, if kind then "Rest" else "Stunned")
 		end
 	end
 	return any
+end
+
+CreatureService.Map = toMap
+function CreatureService.Clock(): number -- the clock that brains go by
+	return if scene then scene.now else 0
+end
+
+-- The nearest hunter of this kind: its mind, and the model that clients draw it on.
+function CreatureService.Closest(name: string, x: number, z: number): (Brain.Mind?, Model?)
+	local best: Animal?, close = nil, math.huge
+	for _, hunter in if scene then scene.hunters else {} do
+		local gap = Brain.away(hunter.mind, { x = x, z = z })
+		if hunter.name == name and gap < close then
+			best, close = hunter, gap
+		end
+	end
+	if best then
+		return best.mind, best.model
+	end
+	return nil, nil
 end
 
 -- A vampire that bit somebody is stronger for a while.
@@ -485,7 +509,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") then
+		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") then
 			local x, z = toMap(root.Position)
 			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
 			local lookX, lookZ, seen = -look.X, look.Z, looks[player]
@@ -549,6 +573,9 @@ local function events(animal: Animal)
 			local root = player and Body.root(player)
 			if player and root and CreatureService.Hit then
 				local x, z = toMap(root.Position)
+				if CreatureService.Warm(x, z) then
+					continue
+				end
 				local away = Vector3.new(x - mind.x, 0, z - mind.z)
 				local side = if away.Magnitude > 0.5 then away.Unit else Vector3.new(math.sin(mind.yaw), 0, math.cos(mind.yaw))
 				CreatureService.Hit(player, event[3], toWorld(side.X, side.Z))
@@ -574,7 +601,8 @@ end
 local function think(now: Scene, animal: Animal)
 	local world, mind = animal.world, animal.mind
 	world.crew = math.max(1, #Players:GetPlayers())
-	world.lures = lures(animal ~= now.prey, animal == now.prey and CreatureService.Greedy)
+	local eats = mind.kind ~= nil and mind.kind.eats == true
+	world.lures = lures(animal ~= now.prey and not eats, eats or (animal == now.prey and CreatureService.Greedy))
 	local chest = CreatureService.Chest
 	if mind.kind and mind.kind.loots then
 		local prizes = {}
@@ -679,6 +707,10 @@ local function step(now: Scene)
 			end
 			if mind.kind.attack.way == "Abduct" then -- where the light of the saucer is
 				hunter.model:SetAttribute("Aim", if mind.aim then now.map.place(Vector3.new(mind.aim.x, 0, mind.aim.z)).Position else nil)
+			end
+			if mind.kind.attack.way == "Orb" then
+				local ball = if mind.mode == "Windup" then mind.orb else nil
+				hunter.model:SetAttribute("Orb", if ball then now.map.place(Vector3.new(ball.x, 0, ball.z)).Position else nil)
 			end
 			if mind.kind.shy then
 				hunter.model:SetAttribute("Still", mind.still)

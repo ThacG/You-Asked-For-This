@@ -11,6 +11,8 @@ export type Strike = {
 	kind: string, x: number, z: number, radius: number, lands: number, hurts: number, why: string,
 	foot: number?, -- Step: 1 is its right foot, -1 the left
 	mid: number?, half: number?, inner: number?, way: number?, -- Sweep: the tail passes from one side of mid to the other
+	gap: number?, -- Cage: which way is out, and half says how wide
+	w: number?, d: number?, -- Blaze: the furniture that burns
 	toX: number?, toZ: number?, -- Beam: where it ends
 	lasts: number?,
 }
@@ -362,6 +364,14 @@ function Giant.step(mind: Mind, world: World)
 	end
 end
 
+-- How wide a closing ring still is, and how big a snowball has become. t: 0 to 1.
+function Giant.ring(radius: number, t: number): number
+	return radius + (1 - radius) * math.clamp(t, 0, 1)
+end
+function Giant.snow(radius: number, t: number): number
+	return 1.5 + (radius - 1.5) * math.clamp(t, 0, 1)
+end
+
 -- Is this spot hit by a strike right now? before: the last time somebody asked. high: how far their feet are off the ground.
 function Giant.hits(one: Strike, x: number, z: number, high: number, before: number, now: number): boolean
 	if not Giant.safe(x, z, 0) then
@@ -378,17 +388,36 @@ function Giant.hits(one: Strike, x: number, z: number, high: number, before: num
 			return -half + 2 * half * math.clamp((t - one.lands) / (one.lasts :: number), 0, 1)
 		end
 		return at >= swept(before) - 0.06 and at <= swept(now) + 0.06 and math.abs(at) <= half
-	elseif one.kind == "Zap" or one.kind == "Wrap" then -- the whole line at once
+	elseif one.kind == "Ring" then -- a wave that runs outwards, and passes under everybody in the air
+		local gap = math.sqrt((x - one.x) ^ 2 + (z - one.z) ^ 2)
+		local function front(t: number): number
+			return one.radius * math.clamp((t - one.lands) / (one.lasts :: number), 0, 1)
+		end
+		return high < 1.6 and gap <= front(now) + 0.8 and gap >= front(before) - 0.8
+	elseif one.kind == "Cage" then -- and one that closes
+		local gap = math.sqrt((x - one.x) ^ 2 + (z - one.z) ^ 2)
+		local function front(t: number): number
+			return Giant.ring(one.radius, (t - one.lands) / (one.lasts :: number))
+		end
+		return gap <= front(before) + 1 and gap >= front(now) - 1 and math.abs(wrap(math.atan2(x - one.x, z - one.z) - (one.gap :: number))) > (one.half :: number)
+	elseif one.kind == "Snowball" then
+		local t = math.clamp((now - one.lands) / (one.lasts :: number), 0, 1)
+		local px, pz = one.x + ((one.toX :: number) - one.x) * t, one.z + ((one.toZ :: number) - one.z) * t
+		local size = Giant.snow(one.radius, t)
+		return (x - px) ^ 2 + (z - pz) ^ 2 <= size ^ 2 and high < size * 2
+	elseif one.kind == "Zap" or one.kind == "Wrap" or one.kind == "Gulp" then -- the whole line at once
 		local dx, dz = (one.toX :: number) - one.x, (one.toZ :: number) - one.z
 		local t = math.clamp(((x - one.x) * dx + (z - one.z) * dz) / math.max(dx * dx + dz * dz, 0.1), 0, 1)
 		return (x - one.x - dx * t) ^ 2 + (z - one.z - dz * t) ^ 2 <= one.radius ^ 2
+	elseif one.kind == "Blaze" and one.w and one.d then -- burning furniture, a little wider than it is
+		return math.abs(x - one.x) <= one.w / 2 + one.radius and math.abs(z - one.z) <= one.d / 2 + one.radius and high < 9
 	elseif one.kind == "Lava" and high > 1.1 then -- jumped, or standing on something
 		return false
 	elseif one.kind == "Burst" and high > 2.4 then -- from up there it cannot reach you
 		return false
 	elseif one.kind == "Star" and high > 5 then
 		return false
-	elseif one.kind == "Beam" or one.kind == "Bone" or one.kind == "Bats" or one.kind == "Star" then
+	elseif one.kind == "Beam" or one.kind == "Bone" or one.kind == "Bats" or one.kind == "Star" or one.kind == "Breath" then
 		local t = math.clamp((now - one.lands) / (one.lasts :: number), 0, 1)
 		local px, pz = one.x + ((one.toX :: number) - one.x) * t, one.z + ((one.toZ :: number) - one.z) * t
 		return (x - px) ^ 2 + (z - pz) ^ 2 <= one.radius ^ 2

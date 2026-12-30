@@ -1,101 +1,40 @@
 --!strict
 -- What flies, floats and grows on people when one of the odd monsters attacks: bones that come back, a cloud of bats, a saucer, a bandage,
--- flasks, cannonballs, smoke, throwing stars, frog hats and the pirate's chest. SurpriseController marks the floor below them.
+-- flasks, cannonballs, smoke, throwing stars, frog hats, the pirate's chest, flames, shock waves, rings of fire and snowballs.
+-- SurpriseController marks the floor below them. What the beasts do to people is in BeastController.
 local CollectionService = game:GetService("CollectionService")
 local Debris = game:GetService("Debris")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
+local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 
 local CurseController = {}
 
-type Piece = { part: BasePart, at: CFrame }
-type Prop = { pieces: { Piece }, scale: number }
-type Flight = { zone: BasePart, kind: string, lands: number, over: number, from: Vector3, to: Vector3, radius: number, props: { Prop }, strip: BasePart?, down: boolean, seed: number }
+type Prop = Props.Prop
+type Flight = { zone: BasePart, kind: string, lands: number, over: number, from: Vector3, to: Vector3, radius: number, props: { Prop }, strip: BasePart?, down: boolean, seed: number, real: number, lasts: number, parts: { BasePart } } -- real, lasts: the strike itself, without the moment before it
 type Saucer = { ship: Prop, cone: BasePart, light: SpotLight, at: Vector3, high: number }
 local flights: { [Instance]: Flight } = {}
 local saucers: { [Instance]: Saucer } = {}
 local hats: { [Player]: { hat: Prop, croakAt: number } } = {}
 local chests: { [Instance]: Prop } = {}
-local art: Folder
 
+local plain, prop, put, drop, near, puffs, burst = Props.plain, Props.make, Props.put, Props.drop, Props.near, Props.puffs, Props.burst
 local MINT, VIOLET, CLOTH = Color3.fromHex("65F5BE"), Color3.fromHex("9A5CFF"), Color3.fromHex("F0E4CB")
 local HOVER = 7.2 -- how high the saucer floats
-
-local function plain(size: Vector3, color: Color3, shape: Enum.PartType?): Part
-	local part = Instance.new("Part")
-	part.Size, part.Color, part.Material, part.Shape = size, color, Enum.Material.SmoothPlastic, shape or Enum.PartType.Block
-	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, false
-	part.Parent = art
-	return part
-end
-
--- One of the loose models, or a ball that stands in for it.
-local function prop(name: string, scale: number, color: Color3): Prop
-	local pieces: { Piece } = {}
-	local folder = ReplicatedStorage:FindFirstChild("CreaturePieces")
-	for _, ready in if folder then folder:GetChildren() else {} do
-		if ready.Name == name then
-			local part = ready:Clone() :: BasePart
-			part.Size *= scale
-			part.CastShadow, part.Parent = false, art
-			table.insert(pieces, { part = part, at = CFrame.new((ready:GetAttribute("Centre") :: Vector3) * scale) })
-		end
-	end
-	if #pieces == 0 then
-		table.insert(pieces, { part = plain(Vector3.one * 1.4 * scale, color, Enum.PartType.Ball), at = CFrame.identity })
-	end
-	return { pieces = pieces, scale = scale }
-end
-
-local function put(item: Prop, at: CFrame?)
-	for _, piece in item.pieces do
-		piece.part.CFrame = if at then at * piece.at else CFrame.new(0, -500, 0)
-	end
-end
-
-local function drop(item: Prop)
-	for _, piece in item.pieces do
-		piece.part:Destroy()
-	end
-end
-
-local function near(at: Vector3, far: number): number
-	return math.clamp(1 - (workspace.CurrentCamera.CFrame.Position - at).Magnitude / far, 0, 1)
-end
-
-local function puffs(at: Vector3, count: number, size: number)
-	for i = 1, count do
-		Fx.Step(at + Vector3.new(math.sin(i * 2.4), 0.5 * i, math.cos(i * 2.4)), size)
-	end
-end
-
--- Coloured drops that jump out of a spot and shrink.
-local function burst(at: Vector3, color: Color3, count: number, wide: number)
-	for i = 1, count do
-		local ball = plain(Vector3.one * (0.5 + i % 3 * 0.3), color, Enum.PartType.Ball)
-		ball.Material, ball.Transparency = Enum.Material.Neon, 0.2
-		ball.CFrame = CFrame.new(at + Vector3.yAxis * 0.4)
-		local turn = i * 2.4
-		local goal = at + Vector3.new(math.sin(turn) * wide * (0.4 + i % 4 * 0.2), 1.4 + i % 3, math.cos(turn) * wide * (0.4 + i % 4 * 0.2))
-		TweenService:Create(ball, TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { CFrame = CFrame.new(goal), Size = Vector3.one * 0.05, Transparency = 1 }):Play()
-		Debris:AddItem(ball, 0.6)
-	end
-end
 
 local function along(from: Vector3, to: Vector3, part: number, high: number): Vector3 -- a throw
 	return from:Lerp(to, part) + Vector3.yAxis * math.sin(part * math.pi) * high
 end
 
 -- How each of them flies. t: 0 when it leaves, 1 when it arrives. now: the clock, for everything that spins.
-type Look = { count: number, name: string, scale: number, color: Color3, fly: (Flight, number, number) -> (), start: ((Flight) -> ())?, land: ((Flight) -> ())?, early: number? } -- early: seconds in the air before it lands
+type Look = { count: number, name: string, scale: number, color: Color3, fly: (Flight, number, number) -> (), start: ((Flight) -> ())?, land: ((Flight) -> ())?, early: number?, long: boolean? } -- early: seconds in the air before it lands. long: it goes on for as long as the strike lasts
 local looks: { [string]: Look } = {}
 looks.Bone = {
 	count = 1, name = "SkeletonHand", scale = 1, color = CLOTH,
@@ -197,6 +136,216 @@ looks.Abduct = {
 	end,
 }
 
+local FIRE, SNOW, MUD = Color3.fromHex("FF9A3C"), Color3.fromHex("EAF6FF"), Color3.fromHex("8A6A4C")
+
+looks.Breath = {
+	count = 0, name = "", scale = 1, color = FIRE,
+	start = function(one)
+		Sfx.at(one.from + Vector3.yAxis * 4, "DragonFire", 1, 190)
+		local jet = plain(Vector3.new(one.radius * 1.2, 0.5, 1), FIRE)
+		jet.Transparency = 1
+		local fire = Props.flames(jet, one.radius * 2, 34, NumberRange.new(0.45, 0.7))
+		fire.Rotation = NumberRange.new(-25, 25)
+		Props.lamp(jet, FIRE, 30, 1.8)
+		one.parts = { jet }
+	end,
+	fly = function(one, t) -- the jet grows from its mouth to wherever the fire has come
+		local jet = one.parts[1]
+		if jet then
+			local tip = one.from:Lerp(one.to, t)
+			local ahead, whole = (one.to - one.from).Unit, (one.to - one.from).Magnitude
+			local far = math.max(4.5, whole * (t - 0.5))
+			local from = one.from + ahead * far + Vector3.yAxis * math.max(1.4, 7 - far * 0.45)
+			local to = one.from + ahead * math.max(far + 1, whole * t) + Vector3.yAxis * math.max(1.2, 6 - whole * t * 0.35)
+			jet.Size, jet.CFrame = Vector3.new(one.radius * 1.2, 0.5, math.max(1, (to - from).Magnitude)), CFrame.lookAt((from + to) / 2, to + ahead * 0.01)
+			MoodController.Thump(near(tip, 50) * 0.5)
+		end
+	end,
+	land = function(one)
+		local jet = one.parts[1]
+		if jet then
+			(jet:FindFirstChildOfClass("ParticleEmitter") :: ParticleEmitter).Enabled = false;
+			(jet:FindFirstChildOfClass("PointLight") :: PointLight).Enabled = false
+		end
+	end,
+}
+-- Furniture, or a patch of floor. The flames need no picture of the thing they burn: that is still there, only darker below them.
+looks.Blaze = {
+	count = 0, name = "", scale = 1, color = FIRE, early = 0.45, long = true,
+	start = function(one)
+		local size = one.zone:GetAttribute("Size") :: Vector3?
+		local bed = plain(if size then Vector3.new(size.X * 0.8, 0.3, size.Z * 0.8) else Vector3.new(one.radius * 1.3, 0.2, one.radius * 1.3), FIRE)
+		bed.Transparency = 1
+		bed.CFrame = CFrame.new(one.to + Vector3.yAxis * (if size then math.min(size.Y * 0.55, 5) + 1 else 1.2))
+		local wide = if size then math.max(size.X, size.Z) else one.radius * 2
+		Props.flames(bed, if size then math.clamp(size.Y * 0.9, 4.5, 8) else 3.4, math.clamp(wide * 0.55, 2.4, 7) * (if GuiService.ReducedMotionEnabled then 0.6 else 1))
+		if size then
+			Props.lamp(bed, FIRE, 15, 0.5)
+			Sfx.at(one.to + Vector3.yAxis * 2, "FireLight", 0.8, 80, 0.95 + one.seed % 1 * 0.1)
+			Sfx.at(one.to + Vector3.yAxis * 2, "FireLoop", 0.7, 55)
+		end
+		one.parts = { bed }
+	end,
+	fly = function(one, t)
+		if t > 0.86 and one.parts[1] then -- it goes out before it is gone
+			(one.parts[1]:FindFirstChildOfClass("ParticleEmitter") :: ParticleEmitter).Enabled = false
+		end
+	end,
+}
+local WAVES = 26
+looks.Ring = { -- a wave runs through the floor, and it is as high as it looks
+	count = 0, name = "", scale = 1, color = MUD, early = 0.01, long = true,
+	start = function(one)
+		Sfx.at(one.to, "BearSlam", 1, 200)
+		MoodController.Thump(near(one.to, 80))
+		Fx.Step(one.to, 1.4, true)
+		for i = 1, WAVES do
+			local stone = plain(Vector3.one, if i % 3 == 0 then Color3.fromHex("6A5440") else MUD)
+			table.insert(one.parts, stone)
+		end
+	end,
+	fly = function(one, t, now)
+		local far = one.radius * t
+		local high = 1.9 * math.min(1, (1 - t) * 5) + 0.05
+		for i, stone in one.parts do
+			local turn = i / WAVES * math.pi * 2
+			local bump = high * (0.75 + 0.25 * math.sin(i * 2.7 + one.seed))
+			stone.Size = Vector3.new(far * math.pi * 2 / WAVES * 1.15 + 0.2, bump, 1.3)
+			stone.CFrame = CFrame.new(one.to) * CFrame.Angles(0, turn, 0) * CFrame.new(0, bump / 2 - 0.1, -far) * CFrame.Angles(-0.5, 0, math.sin(i * 5) * 0.1)
+			if i % 5 == math.floor(now * 30) % 5 and t < 0.9 and not GuiService.ReducedMotionEnabled then
+				Fx.Step(stone.Position, 0.3)
+			end
+		end
+	end,
+	land = function(one)
+		for _, stone in one.parts do
+			stone:Destroy()
+		end
+		table.clear(one.parts)
+	end,
+}
+local POSTS = 26
+looks.Cage = { -- flames all around, one gap, and a mint arrow on the floor that points out of it
+	count = 0, name = "", scale = 1, color = FIRE, early = 0.7, long = true,
+	start = function(one)
+		Sfx.at(one.to, "DevilRing", 1, 130)
+		for i = 1, POSTS do
+			local turn = -math.pi + (i - 0.5) / POSTS * math.pi * 2
+			local post = plain(Vector3.new(1, 0.5, 0.7), Color3.fromHex("FF5A12"))
+			post.Material = Enum.Material.Neon
+			post:SetAttribute("Turn", turn)
+			if math.abs(turn) < (one.zone:GetAttribute("Half") :: number) then
+				post:Destroy()
+				continue
+			end
+			if i % 2 == 0 then
+				Props.flames(post, 4.6, 5)
+			end
+			table.insert(one.parts, post)
+		end
+		for i = 1, 2 do -- the way out
+			for side = -1, 1, 2 do
+				local bar = plain(Vector3.new(0.6, 0.08, 2.4), MINT)
+				bar.Material = Enum.Material.Neon
+				bar:SetAttribute("Arrow", side * i)
+				table.insert(one.parts, bar)
+			end
+		end
+		Props.lamp(one.parts[1], FIRE, 24, 1)
+	end,
+	fly = function(one, _, now)
+		local close = math.clamp((now - one.real) / one.lasts, 0, 1)
+		local up = math.clamp((now - one.lands) / 0.4, 0, 1)
+		local far = one.radius + (1 - one.radius) * close -- the same as Giant.ring
+		local middle = CFrame.lookAlong(one.to, one.zone:GetAttribute("Mid") :: Vector3)
+		for _, part in one.parts do
+			local arrow = part:GetAttribute("Arrow") :: number?
+			if arrow then
+				local side, row = math.sign(arrow), math.abs(arrow)
+				part.CFrame = middle * CFrame.new(side * 0.75, 0.14, -(one.radius * 0.55 + row * 2.6 + (now * 3) % 1.3)) * CFrame.Angles(0, side * 0.75, 0)
+				part.Transparency = if close > 0.85 then 1 else 0.1
+			else
+				part.Size = Vector3.new(far * math.pi * 2 / POSTS * 1.05 + 0.2, 0.5 * up, 0.7)
+				part.CFrame = middle * CFrame.Angles(0, part:GetAttribute("Turn") :: number, 0) * CFrame.new(0, 0.25, -far)
+			end
+		end
+	end,
+	land = function(one)
+		for _, part in one.parts do
+			part.Transparency = 1
+			local fire = part:FindFirstChildOfClass("ParticleEmitter")
+			if fire then
+				fire.Enabled = false
+			end
+		end
+		burst(one.to, FIRE, 12, 3)
+	end,
+}
+looks.Snowball = {
+	count = 0, name = "", scale = 1, color = SNOW,
+	start = function(one)
+		Sfx.at(one.from:Lerp(one.to, 0.4), "SnowRoll", 1, 150, math.clamp(2 / math.max(one.lasts, 0.8), 0.8, 1.6))
+		local ball = plain(Vector3.one * 3, SNOW, Enum.PartType.Ball)
+		ball.Material, ball.CastShadow = Enum.Material.Snow, true
+		one.parts = { ball }
+		for i = 1, 5 do -- lumps, or nobody would see that it rolls
+			table.insert(one.parts, plain(Vector3.one, if i % 2 == 0 then Color3.fromHex("C9DFF2") else SNOW, Enum.PartType.Ball))
+		end
+	end,
+	fly = function(one, t, now)
+		local size = 1.5 + (one.radius - 1.5) * t -- the same as Giant.snow
+		local way = one.to - one.from
+		local at = CFrame.lookAt(one.from:Lerp(one.to, t) + Vector3.yAxis * size, one.to + Vector3.yAxis * size + way.Unit) * CFrame.Angles(-way.Magnitude * t / (size * 0.8), 0, 0)
+		for i, part in one.parts do
+			if i == 1 then
+				part.Size, part.CFrame = Vector3.one * size * 2, at
+			else
+				local turn = i * 1.26
+				part.Size = Vector3.one * size * 0.9
+				part.CFrame = at * CFrame.new(math.sin(i * 2.1) * size * 0.45, math.sin(turn) * size * 0.66, math.cos(turn) * size * 0.66)
+			end
+		end
+		if now > one.seed then
+			one.seed = now + 0.09
+			Fx.Step(at.Position - Vector3.yAxis * size, 0.35 * size / 2)
+		end
+	end,
+	land = function(one)
+		for _, part in one.parts do
+			part:Destroy()
+		end
+		table.clear(one.parts)
+		puffs(one.to, 4, 1.3)
+		burst(one.to + Vector3.yAxis * 2, SNOW, 12, one.radius)
+		Fx.Step(one.to, 1.1)
+	end,
+}
+looks.Hurl = {
+	count = 0, name = "", scale = 1, color = Color3.fromHex("A66B3D"), early = 0.6,
+	start = function(one)
+		if not one.zone:GetAttribute("Thing") then -- nothing stood there, so it had something in its pocket
+			local crate = plain(Vector3.one * 2.3, Color3.fromHex("A66B3D"))
+			crate.Material = Enum.Material.WoodPlanks
+			one.parts = { crate }
+		end
+	end,
+	fly = function(one, t, now)
+		if one.parts[1] then
+			one.parts[1].CFrame = CFrame.new(along(one.from + Vector3.yAxis * 5, one.to + Vector3.yAxis * 1.2, t, 4)) * CFrame.Angles(now * 9, now * 3, 0)
+		end
+	end,
+	land = function(one)
+		if one.parts[1] then
+			one.parts[1]:Destroy()
+			table.clear(one.parts)
+			Sfx.at(one.to, "SmashWood", 1, 130)
+		end
+		Fx.Step(one.to, 1.2, true)
+		Fx.Chips(one.to + Vector3.yAxis, Vector3.yAxis)
+		MoodController.Thump(near(one.to, 60) * 0.8)
+	end,
+}
+
 local function add(zone: Instance)
 	local look = if zone:IsA("BasePart") then looks[zone:GetAttribute("Kind") :: string] else nil
 	if not look or flights[zone] then
@@ -206,7 +355,7 @@ local function add(zone: Instance)
 	local lands = part:GetAttribute("Lands") :: number
 	local lasts, to = part:GetAttribute("Lasts") :: number?, part:GetAttribute("To") :: Vector3?
 	local one: Flight = {
-		zone = part, kind = part:GetAttribute("Kind") :: string, lands = lands - (if to then 0 else look.early or 0), over = if to then lands + (lasts or 0.45) else lands,
+		zone = part, kind = part:GetAttribute("Kind") :: string, lands = lands - (if to then 0 else look.early or 0), over = if to then lands + (lasts or 0.45) elseif look.long then lands + (lasts or 0) else lands, real = lands, lasts = lasts or 0, parts = {},
 		from = if to then part.Position else (part:GetAttribute("From") or part.Position) :: Vector3, to = to or part.Position, radius = part:GetAttribute("Radius") :: number, props = {}, strip = nil, down = false, seed = math.random() * 100,
 	}
 	for _ = 1, look.count do
@@ -226,6 +375,9 @@ local function remove(zone: Instance)
 		end
 		if one.strip then
 			one.strip:Destroy()
+		end
+		for _, part in one.parts do
+			part:Destroy()
 		end
 	end
 end
@@ -344,8 +496,6 @@ local function chest(part: Instance)
 end
 
 function CurseController.Start()
-	art = Instance.new("Folder")
-	art.Name, art.Parent = "CurseArt", workspace
 	CollectionService:GetInstanceAddedSignal("PirateChest"):Connect(chest)
 	CollectionService:GetInstanceRemovedSignal("PirateChest"):Connect(function(part)
 		if chests[part] then

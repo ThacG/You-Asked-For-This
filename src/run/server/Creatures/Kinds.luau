@@ -30,6 +30,8 @@ export type Kind = {
 	knows: boolean?, -- once it has seen you it always knows where you are
 	loots: boolean?, -- carries loot to its chest while it finds nobody
 	keeps: number?, -- likes to stay this far away
+	eats: boolean?, -- drops everything for loot that somebody put down
+	calm: boolean?, -- has no interest in anybody who stands still
 }
 
 Kinds.List = {
@@ -113,6 +115,41 @@ Kinds.List = {
 		body = 3, sight = 74, crouched = 36, view = 120, close = 10, roam = 11, run = 16.5, notice = 0.35, patience = 20, peace = 9, push = 160, twist = 12,
 		keeps = 18, attack = { way = "Sly", reach = 36, near = 0, warn = 1, jaw = 5, rest = 2.2, why = "Shadowed" },
 	},
+	Dragon = {
+		body = 5, sight = 84, crouched = 48, view = 70, close = 9, roam = 8, run = 14.4, notice = 1, patience = 24, peace = 8, push = 50, twist = 3,
+		keeps = 20, attack = { way = "Breath", reach = 40, near = 0, warn = 1.15, jaw = 3.6, rest = 4.4, why = "Torched" },
+	},
+	Bear = {
+		body = 4, sight = 62, crouched = 28, view = 90, close = 8, roam = 8, run = 17.4, notice = 0.9, patience = 24, peace = 8, push = 60, twist = 4,
+		eats = true, attack = { way = "Quake", reach = 11, near = 0, warn = 0.85, jaw = 17, rest = 2.8, why = "Quaked" },
+	},
+	Gorilla = {
+		body = 4, sight = 72, crouched = 38, view = 105, close = 8, roam = 9, run = 16.2, notice = 0.7, patience = 26, peace = 7, push = 90, twist = 6,
+		climbs = true, keeps = 20, attack = { way = "Hurl", reach = 50, near = 0, warn = 1.1, air = 0.6, jaw = 5, rest = 2.4, why = "Hurled" },
+	},
+	Snake = {
+		body = 3, sight = 58, crouched = 24, view = 100, close = 8, roam = 9, run = 17, notice = 0.7, patience = 26, peace = 9, push = 110, twist = 6,
+		attack = { way = "Gulp", reach = 13, near = 0, warn = 0.7, jaw = 2.6, rest = 3, why = "Swallowed" },
+	},
+	Bees = {
+		body = 2, sight = 66, crouched = 40, view = 180, close = 6, roam = 10, run = 18.6, notice = 0.6, patience = 22, peace = 6, push = 120, twist = 14,
+		climbs = true, calm = true, count = function(crew, _)
+			return math.clamp(crew, 1, 3)
+		end,
+		attack = { way = "Swarm", reach = 5, warn = 0.6, jaw = 5, rest = 0.9, why = "Stung", step = 14 },
+	},
+	Wizard = {
+		body = 3, sight = 76, crouched = 42, view = 95, close = 7, roam = 7, run = 12.6, notice = 0.7, patience = 26, peace = 8, twist = 6,
+		keeps = 24, attack = { way = "Orb", reach = 46, near = 0, warn = 0.9, jaw = 2.6, rest = 3.4, why = "Orbed" },
+	},
+	Devil = {
+		body = 3, sight = 72, crouched = 36, view = 100, close = 8, roam = 8, run = 14.8, notice = 0.7, patience = 24, peace = 8, twist = 6,
+		keeps = 15, attack = { way = "Cage", reach = 38, near = 0, warn = 0.75, jaw = 11, rest = 4, why = "Caged" },
+	},
+	Yeti = {
+		body = 4, sight = 70, crouched = 34, view = 95, close = 8, roam = 7, run = 14, notice = 0.8, patience = 24, peace = 8, push = 70, twist = 4.5,
+		keeps = 18, attack = { way = "Snowball", reach = 46, near = 0, warn = 1, jaw = 4.6, rest = 3.4, why = "Frozen" },
+	},
 } :: { [string]: Kind }
 
 -- What a hit costs. slow: seconds in which you are slower.
@@ -120,10 +157,18 @@ Kinds.Hurts = {
 	Bite = { 35 }, Charge = { 45 },
 	Grabbed = { 16, slow = 1 }, Chilled = { 25, slow = 3 }, Statue = { 45 }, Honked = { 35 }, Webbed = { 25, slow = 2.5 }, Jaws = { 45 }, Zapped = { 22 }, Slimed = { 20, slow = 2.5 },
 	Boned = { 20 }, Drained = { 24 }, Abducted = { 18 }, Howled = { 0, slow = 1.6 }, Clawed = { 30 }, Lassoed = { 16, slow = 1.2 }, Frogged = { 12 }, Cannon = { 32 }, Shadowed = { 28 }, Starred = { 14 },
+	Torched = { 28 }, Scorched = { 8 }, Quaked = { 28, slow = 1 }, Hurled = { 30 }, Swallowed = { 12 }, Stung = { 9 }, Orbed = { 26 }, Caged = { 30 }, Frozen = { 14 },
 } :: { [string]: { [any]: number } }
 Kinds.Slow = 0.6 -- of your usual speed
 Kinds.Frog = { lasts = 7, size = 0.5, legs = 0.9 } -- what a flask turns you into
 Kinds.Fed = { lasts = 12, legs = 1.14 } -- how a vampire feels after a bite
 Kinds.Chest = { most = 8, near = 12 } -- how much fits into a pirate's chest, and how close to it he leaves things alone
+Kinds.Meal = { near = 48, takes = 4.5 } -- how far a bear smells loot on the floor, and how long it is busy with it
+Kinds.Still = 4 -- slower than this, and bees think you are a flower
+Kinds.Orb = { pace = 14.6, deeper = 0.5, turn = 1.5, lasts = 5.5, daze = 5 } -- the wizard's ball of magic. daze: how long he is out when it comes back to him
+Kinds.Cage = { half = 0.6, closes = 2.3, room = 5 } -- half: of the gap in the ring, as an angle. room: how much free ground has to be behind the gap
+Kinds.Belly = { lasts = 6, squeeze = 2.5, wriggles = 7 } -- squeeze: health a second. wriggles: jumps until a snake gives up
+Kinds.Ice = { lasts = 3, touch = 5, after = 1.5 } -- touch: a colleague this close breaks it. after: seconds in which nobody freezes again
+Kinds.Fire = { lasts = 10, hurts = 8, spreads = 2.6, far = 7, most = 12, wet = 0.3, floor = 4.5 } -- burning furniture. far: the gap it jumps to the next thing. most: things per fire. wet: how much of the time is left in a flood
 
 return Kinds

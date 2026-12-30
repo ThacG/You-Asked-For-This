@@ -213,7 +213,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 		eq(#Blanks.Things.Twist, #Contract.twists)
 	end)
 	test("a name that belongs to somebody else is understood, but never printed", function()
-		for _, typed in { "godzilla", "Godzila", "GODZILLA", "KingKong" } do
+		for _, typed in { "godzilla", "Godzila", "GODZILLA", "Gojira" } do
 			local id, printed = Blanks.match("Monster", typed); eq(id, "Kaiju"); eq(printed, "kaiju")
 		end
 		local known = Desk.read(Blanks, { Monster = "ann" }, "ann", { Monster = "Godzilla please" })

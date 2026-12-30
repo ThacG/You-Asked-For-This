@@ -9,7 +9,7 @@ Thac wants whatever people are most likely to type to exist, and nothing may fee
 | Blank | Known |
 | --- | --- |
 | Something to catch, 26 | Chicken, cat, 8 more animals, 8 kinds of food and 8 office things. Each has a trick, listed in Creatures/Tricks. |
-| Monster, 18 | Dinosaur, kaiju, zombies, ghost, statue, clown, spider, shark, robot, slime, and the eight below |
+| Monster, 26 | Dinosaur, kaiju, zombies, ghost, statue, clown, spider, shark, robot, slime, and the eight below, dragon, bear, gorilla, snake, bees, wizard, devil, yeti |
 | Problem, 19 | The first seven, and fog, flood, lava, meteors, tiny, speed, sleepy, backwards, wind, invisible, freeze and swap |
 | Place, 9 | Supermarket, back office, school, hospital, prison, mansion, space station, forest, city |
 
@@ -25,6 +25,14 @@ A word nobody listed goes to Roblox's text AI, which picks the closest thing in 
 | Witch | Her flasks turn you into a small frog without hands for seven seconds |
 | Pirate | Three cannonballs in a row. He collects loose loot in a chest that the crew can empty. |
 | Ninja | A fan of throwing stars, and every second time smoke. Then it stands behind you. |
+| Dragon | Breathes fire along a lane. The furniture in it keeps burning, and the fire jumps to the next piece. |
+| Bear | Slams the floor. A wave runs outwards that you have to jump over. It drops everything to eat loot somebody put down. |
+| Gorilla | Picks up a real piece of furniture and throws it at you |
+| Snake | Swallows you whole. Your crew sees the bulge. Seven jumps and you are out. |
+| Bees | A swarm that draws signs in the air. It leaves people alone who stand still. |
+| Wizard | A magic ball that follows you around corners until it runs out |
+| Devil | A closing ring of fire with one gap, marked with arrows |
+| Yeti | A snowball that freezes you in a block of ice. A colleague can break it. |
 
 | Place | Only this one |
 | --- | --- |
@@ -38,7 +46,7 @@ A word nobody listed goes to Roblox's text AI, which picks the closest thing in 
 | City | Traffic. Cars honk, then race from tunnel to tunnel and hit players and monsters. A button calls a taxi. |
 | Forest | Campfires to light. Hunters stay out of the circle for 20 seconds, but what they throw still hits. |
 
-**Results.** All rule suites pass, among them a fair-fight check for every monster in the shop and in the narrow corridors. In Studio with one player: 25 checks on the eight new monsters, 31 on storage, winning three times and going deeper. The two-player run with cat and kaiju in the back office passes on the final code. Not tested yet: two players in the new places, phones and controllers.
+**Results.** All rule suites pass, among them a fair-fight check for every monster in the shop and in the narrow corridors. In Studio with one player: 25 checks on skeleton to ninja, 26 on dragon to yeti, 31 on storage, winning three times and going deeper. With two simulated players: cat and kaiju in the back office, and 15 checks on what the new places do. Not tested yet: dragon to yeti with two players, phones and controllers.
 
 ## Sixth round, a second place, a kaiju, a cat and furniture that breaks
 

@@ -3,6 +3,7 @@
 -- maps: a generator with plan(), the supermarket and the back office. only: just this monster, so they can be tested side by side.
 return function(Layout: any, creatures: any, Smash: any, only: string?): string
 	local Brain, Grid, Stimuli = require(creatures.Brain) :: any, require(creatures.Grid) :: any, require(creatures.Stimuli) :: any
+	local Giant = require(creatures.Giant) :: any
 	local Hunter, Kinds = require(creatures.Hunter) :: any, require(creatures.Kinds) :: any
 	local failed: { string }, checks, notes = {}, 0, {}
 	local function check(rule: string, pass: boolean)
@@ -35,7 +36,12 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 				table.insert(spots, spot)
 			end
 		end
-		return { plan = plan, floor = floor, legs = legs, rooms = rooms, spots = spots }
+		local steps = {} -- the same, for somebody who has to walk round the furniture
+		for i, room in rooms do
+			local id = Grid.nearest(legs, room.x, room.z)
+			steps[i] = if id then Grid.at(legs, id) else room
+		end
+		return { plan = plan, floor = floor, legs = legs, rooms = rooms, steps = steps, spots = spots }
 	end
 
 	-- One bot for two minutes. How it reacts is in clever.
@@ -44,7 +50,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 		local plan, legs = place.plan, place.legs
 		local random = Random.new(seed * 7 + (if clever then 1 else 0))
 		local noises = Stimuli.new()
-		local me = { id = 1, x = place.rooms[2].x, z = place.rooms[2].z, speed = 0, crouched = false, lookX = 0, lookZ = 1, high = 0 }
+		local me = { id = 1, x = place.steps[2].x, z = place.steps[2].z, speed = 0, crouched = false, lookX = 0, lookZ = 1, high = 0 }
 		local world = { floor = place.floor, now = 0, people = { me }, noises = noises, crew = crew or 1, depth = depth, food = plan.food, hides = plan.hides, spots = place.spots, rooms = place.rooms, lures = {} }
 		local minds = {}
 		local count = if row.count then row.count(crew or 1, depth) else 1
@@ -81,10 +87,27 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 				end
 			end
 			me.crouched = false
+			me.high = 0
 			if clever and near then
-				local danger: any = nil
+				local danger: any, exit: any = nil, nil
+				for _, mind in minds do -- a ball that follows
+					if mind.orb and Brain.away(mind.orb, me) < 9 then
+						danger = mind.orb
+					end
+				end
 				for _, one in strikes do
 					local x, z, far = one.x, one.z, 0
+					if one.kind == "Ring" then -- jump, but not always at the right moment
+						local gap = Brain.away(one, me) - one.radius * (now - one.lands) / one.lasts
+						one.luck = one.luck or random:NextNumber()
+						me.high = if now >= one.lands and gap < 4 and one.luck < 0.75 then 3 else me.high
+						continue
+					elseif one.kind == "Cage" then
+						if now > one.made + 0.25 and Brain.away(one, me) < one.radius + 2 then
+							exit = { x = one.x + math.sin(one.gap) * (one.radius + 3), z = one.z + math.cos(one.gap) * (one.radius + 3) }
+						end
+						continue
+					end
 					if one.toX then
 						local dx, dz = one.toX - one.x, one.toZ - one.z
 						local t = math.clamp(((me.x - one.x) * dx + (me.z - one.z) * dz) / math.max(dx * dx + dz * dz, 0.1), 0, 1)
@@ -95,11 +118,13 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 						danger = { x = x, z = z }
 					end
 				end
-				if danger then
+				if exit then
+					pace, goal = if energy > 0.1 then 21 else 16, nil
+				elseif danger then
 					pace, goal = if energy > 0.1 then 21 else 16, danger
 				elseif row.shy and gap < 100 then
 					me.lookX, me.lookZ = (near.x - me.x) / gap, (near.z - me.z) / gap
-				elseif row.under and gap < 45 then
+				elseif row.under and gap < 45 or row.calm and gap < 24 then
 					pace = 0
 				elseif gap < (if row.attack.step then 24 else 13) and near.mode ~= "Box" then
 					pace, goal = if energy > 0.1 and gap < 17 then 21 else 16, near
@@ -121,10 +146,11 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 					end
 					goal = best
 				end
+				goal = exit or goal
 			end
 			if not goal then
 				if not way[step] then
-					way, step = Grid.path(legs, me, place.rooms[random:NextInteger(1, #place.rooms)]) or {}, 1
+					way, step = Grid.path(legs, me, place.steps[random:NextInteger(1, #place.steps)]) or {}, 1
 				end
 				goal = way[step]
 				if goal and Brain.away(me, goal) < 1 then
@@ -202,16 +228,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 					if now >= one.lands + (one.lasts or 0) then
 						table.remove(strikes, i)
 					end
-					local x, z = one.x, one.z
-					if one.lasts then -- it is on its way
-						local t = math.clamp((now - one.lands) / one.lasts, 0, 1)
-						x, z = one.x + (one.toX - one.x) * t, one.z + (one.toZ - one.z) * t
-					elseif one.toX then
-						local dx, dz = one.toX - one.x, one.toZ - one.z
-						local t = math.clamp(((me.x - one.x) * dx + (me.z - one.z) * dz) / math.max(dx * dx + dz * dz, 0.1), 0, 1)
-						x, z = one.x + dx * t, one.z + dz * t
-					end
-					if (me.x - x) ^ 2 + (me.z - z) ^ 2 < one.radius ^ 2 and Brain.away(me, { x = 0, z = 0 }) > 14 then
+					if Giant.hits(one, me.x, me.z, me.high, math.max(one.lands, now - DT), now) then
 						hit(one.why)
 					end
 				end

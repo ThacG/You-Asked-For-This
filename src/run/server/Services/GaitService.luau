@@ -46,6 +46,9 @@ local function apply(player: Player, mine: Legs)
 		if (player:GetAttribute("SlowUntil") or 0) > workspace:GetServerTimeNow() then
 			speed *= Kinds.Slow
 		end
+		if player:GetAttribute("Frozen") then
+			speed = 0
+		end
 		if humanoid.WalkSpeed ~= speed then
 			humanoid.WalkSpeed = speed
 		end

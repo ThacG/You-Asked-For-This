@@ -4,6 +4,7 @@
 -- A strike with lasts travels from its start to its end, see Giant.hits.
 local Brain = require(script.Parent.Brain)
 local Grid = require(script.Parent.Grid)
+local Kinds = require(script.Parent.Kinds)
 
 type Mind = Brain.Mind
 type World = Brain.World
@@ -224,6 +225,172 @@ return function(tools: any): { [string]: Play }
 			end
 		elseif since >= 0.9 then
 			mind.thrown, mind.sly = nil, nil
+			done(mind, world)
+		end
+	end
+
+	-- Dragon: a lane of fire that sets furniture alight, and that spreads. See CurseService.
+	function moves.Breath(mind, world, prey, dt)
+		local attack, since = mind.kind.attack, world.now - mind.since
+		if not mind.locked then
+			mind.locked = muzzle(mind, world, ahead(mind, prey, attack.warn * 0.6), attack.reach + 4)
+			mind.time = Brain.away(mind, mind.locked) / 44
+			strike(mind, { kind = "Breath", x = mind.x, z = mind.z, toX = mind.locked.x, toZ = mind.locked.z, radius = attack.jaw, wait = attack.warn, lasts = mind.time, why = attack.why })
+		end
+		steer(mind, mind.locked, 5 * dt)
+		if since >= attack.warn + mind.time + 0.25 then
+			done(mind, world)
+		end
+	end
+
+	-- Bear: both paws on the floor, and a wave runs outwards. Jump over it, or be far away.
+	function moves.Quake(mind, world, prey, dt)
+		local attack, since = mind.kind.attack, world.now - mind.since
+		if not mind.thrown then
+			mind.thrown = true
+			if safe(mind, attack.jaw) then
+				strike(mind, { kind = "Ring", x = mind.x, z = mind.z, radius = attack.jaw, wait = attack.warn, lasts = attack.jaw / 24, why = attack.why })
+			end
+		end
+		if prey and since < attack.warn * 0.6 then
+			steer(mind, prey, 4 * dt)
+		end
+		if since >= attack.warn + 0.3 then
+			done(mind, world)
+		end
+	end
+
+	-- Gorilla: the nearest piece of furniture, whatever it is. It is gone from where it stood, and it breaks where it lands.
+	function moves.Hurl(mind, world, prey, dt)
+		local attack, since = mind.kind.attack, world.now - mind.since
+		if not mind.locked then
+			local at = ahead(mind, prey, attack.warn * 0.7)
+			mind.locked = at
+			if safe(at, attack.jaw) then
+				local from = if world.grab then world.grab(mind, at, attack.warn) else nil
+				local start = from or mind
+				strike(mind, { kind = "Hurl", x = at.x, z = at.z, radius = attack.jaw, wait = attack.warn + attack.air, why = attack.why, fromX = start.x, fromZ = start.z, thing = from ~= nil })
+			end
+		end
+		steer(mind, mind.locked, 8 * dt)
+		if since >= attack.warn + 0.3 then
+			done(mind, world)
+		end
+	end
+
+	-- Snake: its head shoots forward, mouth first. See CurseService for the inside.
+	function moves.Gulp(mind, world, prey, dt)
+		local attack, since = mind.kind.attack, world.now - mind.since
+		if not mind.locked then
+			mind.locked = muzzle(mind, world, ahead(mind, prey, attack.warn * 0.75), attack.reach + 2)
+			strike(mind, { kind = "Gulp", x = mind.x, z = mind.z, toX = mind.locked.x, toZ = mind.locked.z, radius = attack.jaw, wait = attack.warn, why = attack.why })
+		end
+		steer(mind, mind.locked, 10 * dt)
+		if since >= attack.warn + 0.35 then
+			done(mind, world)
+		end
+	end
+
+	-- Bees: all of them at once, and only at what moves.
+	function moves.Swarm(mind, world, prey, dt)
+		local attack, since = mind.kind.attack, world.now - mind.since
+		if prey then
+			steer(mind, prey, 12 * dt)
+			if prey.speed >= Kinds.Still and Brain.away(mind, prey) > 1.5 then
+				creep(mind, world, attack.step or 0, dt)
+			end
+		end
+		if since >= attack.warn then
+			for _, person in world.people do
+				if person.speed >= Kinds.Still and Brain.away(mind, person) <= attack.jaw and Grid.sees(world.floor, mind, person) then
+					table.insert(mind.events, { "Hit", person.id, attack.why } :: any)
+				end
+			end
+			done(mind, world)
+		end
+	end
+
+	-- Wizard: one slow ball that turns after you. Furniture stops it, and so does he.
+	function moves.Orb(mind, world, prey, dt)
+		local attack, since, orb = mind.kind.attack, world.now - mind.since, Kinds.Orb
+		if not mind.orb then
+			if prey then
+				steer(mind, prey, 7 * dt)
+			end
+			if since >= attack.warn then
+				mind.orb = { x = mind.x + math.sin(mind.yaw) * 3, z = mind.z + math.cos(mind.yaw) * 3, yaw = mind.yaw, at = world.now }
+			end
+			return
+		end
+		local ball = mind.orb
+		steer(mind, ball, 6 * dt)
+		if prey then
+			local gap = (math.atan2(prey.x - ball.x, prey.z - ball.z) - ball.yaw + math.pi) % (math.pi * 2) - math.pi
+			ball.yaw += math.clamp(gap, -orb.turn * dt, orb.turn * dt)
+		end
+		local pace = orb.pace + orb.deeper * ((world.depth or 1) - 1)
+		ball.x += math.sin(ball.yaw) * pace * dt
+		ball.z += math.cos(ball.yaw) * pace * dt
+		local age, over = world.now - ball.at, false
+		if age > 1.4 and Brain.away(ball, mind) < 3.2 then -- careful with that
+			Brain.say(mind, "Own", 50, world)
+			mind.orb, mind.hit = nil, nil
+			mind.attackAt = world.now + orb.daze + 1
+			rest(mind, world, orb.daze)
+			return
+		end
+		for _, person in world.people do
+			if Brain.away(ball, person) <= attack.jaw then
+				table.insert(mind.events, { "Hit", person.id, attack.why } :: any)
+				over = true
+			end
+		end
+		if over or not prey or age > orb.lasts or not safe(ball, 1) or not Grid.open(world.floor, ball.x, ball.z) then
+			mind.orb = nil
+			done(mind, world)
+		end
+	end
+
+	-- Devil: a ring of fire around you that closes, with one way out.
+	function moves.Cage(mind, world, prey, dt)
+		local attack, since, cage = mind.kind.attack, world.now - mind.since, Kinds.Cage
+		if not mind.locked then
+			local at = ahead(mind, prey, 0.25)
+			if not Grid.open(world.floor, at.x, at.z) then
+				at = ahead(mind, prey, 0)
+			end
+			local ways = {}
+			for i = 0, 15 do -- the way out has to lead somewhere
+				local turn = i * math.pi / 8
+				local out = { x = at.x + math.sin(turn) * (attack.jaw + cage.room), z = at.z + math.cos(turn) * (attack.jaw + cage.room) }
+				if Grid.clear(world.floor, at, out) and Brain.away(out, mind) > 8 then
+					table.insert(ways, turn)
+				end
+			end
+			mind.locked = at
+			if #ways > 0 and safe(at, attack.jaw) then
+				strike(mind, { kind = "Cage", x = at.x, z = at.z, radius = attack.jaw, wait = attack.warn, lasts = cage.closes, gap = ways[mind.random:NextInteger(1, #ways)], half = cage.half, why = attack.why })
+			else -- no way out would be no fun
+				mind.attackAt = world.now + 1.5
+				rest(mind, world, 0.1)
+				return
+			end
+		end
+		steer(mind, mind.locked, 8 * dt)
+		if since >= attack.warn + cage.closes then
+			done(mind, world)
+		end
+	end
+
+	-- Yeti: a snowball that gets bigger the further it rolls. Whoever it catches is a snowman for a while.
+	function moves.Snowball(mind, world, prey, dt)
+		local attack, since = mind.kind.attack, world.now - mind.since
+		if not mind.locked then
+			mind.locked = muzzle(mind, world, ahead(mind, prey, attack.warn + 0.3), attack.reach + 6)
+			strike(mind, { kind = "Snowball", x = mind.x, z = mind.z, toX = mind.locked.x, toZ = mind.locked.z, radius = attack.jaw, wait = attack.warn, lasts = Brain.away(mind, mind.locked) / 24, why = attack.why })
+		end
+		steer(mind, mind.locked, 7 * dt)
+		if since >= attack.warn + 0.4 then
 			done(mind, world)
 		end
 	end

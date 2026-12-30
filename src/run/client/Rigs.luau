@@ -2,6 +2,8 @@
 -- How monsters that Hunter plays move. pose: what a mood looks like, in numbers that CreatureController eases. turns: what those numbers
 -- do to the joints. Everything on two legs shares Person, and style in CrowdArt makes a zombie shuffle and a clown bounce.
 -- An animal here has mode, since, clock, phase, say, art, still and seed.
+local BeastRigs = require(script.Parent:WaitForChild("BeastRigs"))
+
 local Rigs = {}
 
 export type Pose = { [string]: number } -- radians and studs. tall: squash and stretch, 1 is normal
@@ -57,6 +59,40 @@ function casts.Command(pose, style, s) -- fire!
 	pose.armL, pose.foreL, pose.wideL = -0.2, -1.3, 0.5 -- the other hand on his hip
 end
 
+function casts.Slam(pose, style, s) -- up on its hind legs, and down
+	local up, down = clamp(s / (style.warn * 0.65), 0, 1), clamp((s - style.warn + 0.1) / 0.1, 0, 1)
+	pose.lean, pose.head, pose.jaw = -0.28 * up + 1.35 * down, -0.2 - 0.3 * down, 0.8
+	pose.armL, pose.armR, pose.foreL, pose.foreR = -2.7 * up + 1.6 * down, -2.7 * up + 1.6 * down, -0.4 * up + 0.3 * down, -0.4 * up + 0.3 * down
+	pose.wideL, pose.wideR, pose.lift, pose.low = 0.35, 0.35, 0.35 * up * (1 - down), 0.04 + 0.75 * down
+end
+function casts.Heave(pose, style, s, t) -- bend down, lift it over the head, throw
+	local down, up, out = clamp(s / 0.25, 0, 1), clamp((s - 0.3) / 0.45, 0, 1), clamp((s - style.warn + 0.05) / 0.16, 0, 1)
+	pose.lean, pose.head, pose.jaw = 0.8 * down - 1.05 * up + 1.0 * out, -0.2, 0.3 + 0.4 * up
+	pose.armL, pose.armR = -1.1 * down - 1.8 * up + 2.0 * out, -1.1 * down - 1.8 * up + 2.0 * out
+	pose.foreL, pose.foreR, pose.wideL, pose.wideR, pose.low = -0.3, -0.3, 0.25, 0.25, 0.04 + 0.5 * down * (1 - up)
+	pose.roll = (up - out) * sin(t * 24) * 0.04 -- it is heavy
+end
+function casts.Conjure(pose, style, s, t) -- the staff draws a circle, then it steers the ball
+	local up, out = clamp(s / 0.3, 0, 1), clamp((s - style.warn + 0.1) / 0.12, 0, 1)
+	local round = t * 11 * (1 - out)
+	pose.lean, pose.head, pose.jaw, pose.look = -0.1 + 0.2 * out, -0.1, 0.25 + 0.25 * abs(sin(t * 9)) * (1 - out), 0
+	pose.armR, pose.foreR, pose.wideR = (-1.9 + sin(round) * 0.35) * up + 0.45 * out, -0.25, (0.2 + cos(round) * 0.35) * (1 - out) + out * sin(t * 3) * 0.2
+	pose.armL, pose.foreL, pose.wideL = -1.5 * up + sin(t * 7) * 0.12, -0.5, 0.5
+end
+function casts.Summon(pose, style, s, t) -- both hands up, and slowly together
+	local up, close = clamp(s / (style.warn * 0.8), 0, 1), clamp((s - style.warn) / 2.2, 0, 1)
+	pose.lean, pose.head, pose.jaw, pose.look, pose.lift = -0.16 * up, -0.2, 0.3 + 0.3 * abs(sin(t * 8)), 0, 0.1 * up
+	pose.armL, pose.armR = -1.5 * up + sin(t * 13) * 0.04, -1.5 * up - sin(t * 13) * 0.04
+	pose.wideL, pose.wideR, pose.foreL, pose.foreR = 1.1 * up * (1 - close * 0.9), 1.1 * up * (1 - close * 0.9), -0.3 - 0.9 * close, -0.3 - 0.9 * close
+end
+function casts.Roll(pose, style, s, t) -- scrape some snow together, then push
+	local out = clamp((s - style.warn + 0.12) / 0.14, 0, 1)
+	local scoop = sin(t * 14) * (1 - out)
+	pose.lean, pose.head, pose.jaw, pose.low = 0.95 - 0.35 * out, -0.55, 0.35 + 0.3 * out, 0.04 + 0.55 * (1 - out)
+	pose.armL, pose.armR, pose.foreL, pose.foreR = -0.9 + scoop * 0.35 - 0.75 * out, -0.9 - scoop * 0.35 - 0.75 * out, -0.4 + 0.3 * out, -0.4 + 0.3 * out
+	pose.wideL, pose.wideR = 0.25, 0.25
+end
+
 -- A heap of bones: where each joint lies on the floor, and which way it points.
 local flat = turn(math.pi / 2, 0, 0)
 local HEAP = {
@@ -107,6 +143,10 @@ function Person.pose(animal: any, speed: number): Pose
 		if style.howl then -- to the moon, wherever that is in here
 			pose.lean, pose.head, pose.jaw = -0.3 * up, -0.85 * up + sin(t * 26) * 0.02, 0.75
 			pose.armL, pose.armR, pose.wideL, pose.wideR, pose.foreL, pose.foreR = 0.35 * up, 0.35 * up, 0.6, 0.6, -0.9, -0.9
+		elseif style.drum then -- on its own chest
+			local beat = sin(t * 22)
+			pose.lean, pose.head, pose.armL, pose.armR, pose.wideL, pose.wideR = -0.15 * up, -0.3, -0.9 - beat * 0.3, -0.9 + beat * 0.3, 0.1, 0.1
+			pose.foreL, pose.foreR = -1.9 + beat * 0.25, -1.9 - beat * 0.25
 		elseif animal.art.heap then
 			pose.pile = clamp(1 - s / 0.55, 0, 1)
 		end
@@ -115,6 +155,10 @@ function Person.pose(animal: any, speed: number): Pose
 		pose.jaw = math.max(pose.jaw, 0.18 + (style.grin or 0) + 0.1 * sin(step * 2))
 		pose.armL, pose.armR = reach + sin(step) * 0.16 * (1 + (style.bounce or 0) * 3), reach * 0.92 - sin(step) * 0.16 * (1 + (style.bounce or 0) * 3)
 		pose.foreL, pose.foreR = style.bend, style.bend * 1.4
+	elseif mode == "Eat" then -- sitting down for it, both hands at the mouth
+		local bite = abs(sin(t * 5.5))
+		pose.lean, pose.low, pose.head, pose.look, pose.jaw = 0.25, 0.85, 0.25 + bite * 0.12, 0, bite * 0.5
+		pose.armL, pose.armR, pose.foreL, pose.foreR, pose.wideL, pose.wideR = -0.75 - bite * 0.12, -0.75 - bite * 0.12, -1.75, -1.75, -0.15, -0.15
 	elseif mode == "Pile" then
 		pose.pile = clamp(s / 0.25, 0, 1)
 	elseif mode == "Windup" and style.cast then
@@ -359,6 +403,6 @@ function Slime.turns(animal: any, pose: Pose): { [string]: CFrame }
 	}
 end
 
-Rigs.All = { Person = Person, Ghost = Ghost, Spider = Spider, Shark = Shark, Robot = Robot, Slime = Slime } :: { [string]: Rig }
+Rigs.All = { Person = Person, Ghost = Ghost, Spider = Spider, Shark = Shark, Robot = Robot, Slime = Slime, Dragon = BeastRigs.All.Dragon, Snake = BeastRigs.All.Snake, Bees = BeastRigs.All.Bees } :: { [string]: Rig }
 
 return Rigs

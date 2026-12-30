@@ -551,6 +551,9 @@ function PlaceService.Load(map: any, id: string, seed: number)
 			prompt.Triggered:Connect(function(player)
 				local now = job
 				local mine = now and now.hidden[player]
+				if player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") then
+					return -- no hands free
+				end
 				if now == new and new.opened and (mine or (new.now >= spot.readyAt and Body.near(player, one.part.Position, 12))) then
 					use(new, i, player)
 				end

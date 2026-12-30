@@ -15,6 +15,7 @@ local CarryService = require(script.Parent.CarryService)
 local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local ContractService = require(script.Parent.ContractService)
 local CreatureService = require(script.Parent.CreatureService)
+local CurseService = require(script.Parent.CurseService)
 local Desk = require(script.Parent.Parent.Desk)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local GaitService = require(script.Parent.GaitService)
@@ -525,6 +526,8 @@ local function onRequest(player: Player, action: any, first: any, second: any)
 	local mate = run and Run.mate(run, player.UserId)
 	if not allowed(player) or not mate or not mate.here or (run :: Run.Run).phase == "Ended" then
 		return
+	elseif action == "Wriggle" then
+		CurseService.Wriggle(player)
 	elseif action == "Vote" then
 		vote(player, first)
 	elseif action == "Write" then
