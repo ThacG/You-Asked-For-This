@@ -958,5 +958,73 @@
    "clean": 9.0
   },
   "stamp": "567348edb937"
+ },
+ "Concept_Castle_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "The keep and the ring wall need reusable stone modules, or the triangles run away"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.7,
+   "brief": 9.5,
+   "style": 9.2,
+   "design": 9.4,
+   "build": 8.4,
+   "clean": 9.2
+  },
+  "stamp": "a621b937674c"
+ },
+ "Concept_City_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Many different fronts: build six house fronts and mix them. The reflections are the wet floor we have already"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.6,
+   "style": 9.3,
+   "design": 9.4,
+   "build": 8.2,
+   "clean": 9.3
+  },
+  "stamp": "aebe108069a2"
+ },
+ "Concept_Circus_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "The tent is one big landmark, its cloth needs a baked picture and not single folds"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.8,
+   "brief": 9.6,
+   "style": 9.4,
+   "design": 9.5,
+   "build": 8.6,
+   "clean": 9.3
+  },
+  "stamp": "0cb2e1f43f63"
+ },
+ "Concept_Museum_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Upper floors cannot be walked on in the room system, so the gallery is only for looking at"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.7,
+   "brief": 9.5,
+   "style": 9.3,
+   "design": 9.5,
+   "build": 8.2,
+   "clean": 9.3
+  },
+  "stamp": "bc9c5c2af914"
  }
 }

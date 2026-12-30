@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 216 | 8.8 | 210 | 6 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
-| [Concept art](#concept-art) | 54 | 8.9 | 54 | 0 | 0 |
+| [Concept art](#concept-art) | 58 | 8.9 | 58 | 0 | 0 |
 
 ## Make these again first
 
@@ -712,12 +712,16 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Graveyard A](../assets/previews/Concept_Graveyard_A.png) | the workers hold burning torches, the crew has electric ones | gate |
 | **9** | [Graveyard Models 1](../assets/previews/Concept_Graveyard_Models1.png) | grass and leaves grow round every model, keep those as separate small pieces | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
+| **9.2** | [Castle A](../assets/previews/Concept_Castle_A.png) | The keep and the ring wall need reusable stone modules, or the triangles run away | gate |
 | **9.2** | [Cavern Models 1](../assets/previews/Concept_Cavern_Models1.png) | crates stand beside the booth, build them as loose props | gate |
+| **9.2** | [City A](../assets/previews/Concept_City_A.png) | Many different fronts: build six house fronts and mix them. The reflections are the wet floor we have already | gate |
 | **9.2** | [Loading Lobby](../assets/previews/Concept_Loading_Lobby.jpg) | the lunchbox looks smaller than the crew needs | gate |
 | **9.2** | [Monster Brainrot](../assets/previews/Concept_Monster_Brainrot.png) | The flakes of the moustache are finer than 8,000 triangles allow, so make them five or six chunky ones | gate |
+| **9.2** | [Museum A](../assets/previews/Concept_Museum_A.png) | Upper floors cannot be walked on in the room system, so the gallery is only for looking at | gate |
 | **9.2** | [Panels A](../assets/previews/Concept_Panels_A.jpg) | domes and curled paper need many frames in the game, so they are built flatter; the tall sheet has to be split into three separate screens | gate |
 | **9.2** | [Paper A](../assets/previews/Concept_Paper_A.jpg) | tall sheet, so on a phone it has to become wide; TODAYS without an apostrophe, the game writes TODAY'S | gate |
 | **9.2** | [Task Models](../assets/previews/Concept_Task_Models.png) | The jackal lies instead of sitting, which suits the guard posts better. The tools on the board stay flat shapes. | gate |
 | **9.3** | [Beach Models 2](../assets/previews/Concept_Beach_Models2.png) |  | gate |
 | **9.3** | [Loading Shop](../assets/previews/Concept_Loading_Shop.jpg) |  | gate |
+| **9.4** | [Circus A](../assets/previews/Concept_Circus_A.png) | The tent is one big landmark, its cloth needs a baked picture and not single folds | gate |
 | **9.4** | [Loading Desert](../assets/previews/Concept_Loading_Desert.jpg) |  | gate |
