@@ -4,6 +4,8 @@ Read [art direction](ART_DIRECTION.md), [handoff](ASSETS.md) and the locally ins
 
 ## From brief to mesh
 
+**Picture first.** No model is built without a picture of it. Use the model sheet of its place, see [map workflow](MAP_WORKFLOW.md), or draw one for it with Codex, or with ElevenLabs when Codex is at its limit. Put the render beside the picture and correct shape, proportion, colour and wear until they match. Soft bevels, smooth shading with weighted normals and painted or photographed surfaces are what separates our lobby from plain low poly.
+
 1. Write a card with the asset name, gameplay purpose, category, dimensions in studs, visual style, palette, supplied references, moving pieces, interactions, collision and target triangles. Reuse approved art and existing generations. Check rights.
 2. Inspect `asset.bat doctor`, `asset.bat models` and command help first. Use signed-in Codex for the reference, sculpt and review where available. No bot keys, Railway credentials or extra paid routes. Run one Blender build at a time. Keep variants and batches opt-in.
 3. Use the reference workflow for significant assets. Pass user images via supported `--user-ref` arguments. Compare the sheet to approved art before sculpting. Fix a bad reference first. A good sheet and a poor mesh call for a targeted sculpt note or Blender correction.

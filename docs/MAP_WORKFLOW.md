@@ -1,5 +1,21 @@
 # Map workflow
 
+## The order, for every map
+
+Set by Thac on 30 December 2026. The lobby was made this way and it shows.
+
+1. **Brief.** The idea, the first five seconds, landmarks, what players do there and what only this place has.
+2. **Concept picture.** One picture of the whole place, drawn by Codex, or by ElevenLabs when Codex is at its limit. Give it the [lobby concept](../assets/previews/Lobby_Concept_v4A.png) as the style. Save it as assets/previews/Concept_Place_A.png, with the name of the place, and send it to Thac.
+3. **Model sheet.** One picture of all models of the place, drawn with the concept as its reference, each one alone and from the front side.
+4. **Models** in Blender, one after the other beside the sheet. See the [asset pipeline](ASSET_PIPELINE.md).
+5. **Draft Pro.** Compose the place with the finished models until its stills match the concept from the same camera. For generated maps, compose each part, such as a market or a crash site, as its own Draft plan. The generator then shuffles these parts, so every seed looks composed.
+6. **Studio.** Light, sky, ground, effects and sound, again beside the concept from the same camera.
+7. **Play** it, fix it, and keep the best capture beside the concept in assets/previews.
+
+A map is only finished when somebody who sees both pictures says it is the same place.
+
+## Draft Pro
+
 Use Draft Pro for environments. Read the installed skill, intake instructions, plan syntax, contract and relevant style notes. Check current asset IDs with `draft.bat assets`. Capture the approved brief and measurable acceptance criteria before editing. Use approved references. Resolve design questions with the owner before production.
 
 ## Validate before detailing
