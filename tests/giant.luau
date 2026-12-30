@@ -14,10 +14,10 @@ return function(Layout: any, Maze: any, Giant: any, only: string?): string
 	local DT = 0.1
 	type Bot = { id: number, x: number, z: number, vx: number, vz: number, loud: number, open: boolean, mode: string, turn: number, goal: any, health: number, hits: number, by: any, mercy: number, seen: any, high: number }
 	-- Without walls: they only make hiding easier.
-	local function play(layout: any, seed: number, depth: number, modes: { string }, rage: boolean?, seconds: number?): any
+	local function play(layout: any, seed: number, depth: number, modes: { string }, rage: boolean?, seconds: number?, shape: any?): any
 		local plan = layout.plan(seed % 8 + 1)
 		local random = Random.new(seed)
-		local mind = Giant.new(plan, seed, 12)
+		local mind = Giant.new(plan, seed, 12, shape)
 		local bots: { Bot } = {}
 		for i, mode in modes do
 			table.insert(bots, { id = i, x = i * 6 - 12, z = 60, vx = 0, vz = 0, loud = 0, open = false, mode = mode, turn = 0, goal = nil, health = 100, hits = 0, by = {}, mercy = 0, seen = {}, high = 0 })
@@ -122,6 +122,57 @@ return function(Layout: any, Maze: any, Giant: any, only: string?): string
 			end
 		end
 		return { bots = bots, kinds = kinds, visits = visits, inside = inside * DT, worst = worst, mind = mind }
+	end
+
+	if only == "sizes" then -- other monsters than the kaiju, from three times a person up to twice a kaiju
+		for _, case in { { "Zombie", 3 * 6.4 }, { "Bear", 5 * 7.6 }, { "Dinosaur", 54 }, { "Witch", 9 * 7.8 }, { "Kaiju", 94 }, { "Yeti", 78, true } } :: { { any } } do
+			local shape = Giant.shape(case[2], case[1], case[3])
+			local line = {}
+			for _, mode in { "careless", "dodge", "sneak" } do
+				local hits, n = 0, 10
+				for seed = 1, n do
+					hits += play(if seed % 2 == 0 then Layout else Maze, seed, 1, { mode }, false, 160, shape).bots[1].hits
+				end
+				local each = hits / n
+				table.insert(line, `{mode} {each}`)
+				test(`{case[1]} of {case[2]} studs, {mode}: hard but fair`, function()
+					if mode == "careless" then
+						assert(each >= 0.8 and each <= 12, `{each} hits`)
+					else
+						assert(each <= 2, `{each} hits`)
+					end
+				end)
+			end
+			table.insert(log, `{case[1]} {case[2]}: {table.concat(line, ", ")}`)
+			test(`{case[1]} of {case[2]} studs: warns, and keeps away from the capsule`, function()
+				for seed = 1, 8 do
+					local plan = (if seed % 2 == 0 then Layout else Maze).plan(seed)
+					local mind, random = Giant.new(plan, seed, 1, shape), Random.new(seed)
+					local person = { id = 1, x = 0, z = 30, vx = 0, vz = 0, loud = 150, open = true }
+					local x, z = mind.x, mind.z
+					for tick = 1, 1200 do
+						local now = tick * 0.1
+						person.vx, person.vz = random:NextNumber(-20, 20), random:NextNumber(-20, 20)
+						person.x, person.z = math.clamp(person.x + person.vx * 0.1, -60, 60), math.clamp(person.z + person.vz * 0.1, 2, 120)
+						Giant.step(mind, { now = now, people = { person }, depth = 5, rage = seed % 3 == 0 })
+						if shape.open then -- it never jumps, because everybody sees it
+							assert(mind.trick == nil or mind.mode ~= "Away" or mind.x == x and mind.z == z, "it moved while it stood")
+							assert(math.sqrt((mind.x - x) ^ 2 + (mind.z - z) ^ 2) <= shape.stride * 1.6, "it vanished and came back somewhere else")
+							x, z = mind.x, mind.z
+						end
+						assert(mind.mode == "Away" or mind.x ^ 2 + mind.z ^ 2 >= (shape.berth - 1) ^ 2, "it stands on the capsule")
+						for _, one in mind.strikes do
+							assert(one.hurts == 0 or one.lands - now >= (if one.kind == "Bite" then 0.79 else 1), `{one.kind} comes after only {one.lands - now}`)
+							assert(one.kind == "Sweep" or Giant.safe(one.x, one.z, if one.kind == "Peek" then 12 else one.radius), `{one.kind} at the door`)
+							assert(case[1] == "Kaiju" or one.kind ~= "Beam", "it breathes fire")
+						end
+						table.clear(mind.strikes)
+					end
+				end
+			end)
+		end
+		table.insert(log, `{passed} passed, {failed} failed`)
+		return table.concat(log, "\n")
 	end
 
 	test("every attack is announced long enough, stays clear of the capsule and ends", function()

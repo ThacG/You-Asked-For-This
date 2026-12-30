@@ -1,7 +1,8 @@
 --!strict
 -- Wrecks a generated map: furniture, inner walls and the roof. What breaks and where it lands is decided in Smash. This file takes the
 -- solid parts away, hurts whoever stands under a falling shelf and tells clients the fate of each thing, which they act out, see
--- SmashController. Holes in walls and roofs stay for the rest of the contract.
+-- SmashController. Holes in walls and roofs stay for the rest of the contract. Behind a hole in an outer wall lies a strip of ground, and
+-- where that ends stands an edge nobody sees.
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 
@@ -21,6 +22,7 @@ type Roof = { part: BasePart, rect: Smash.Rect }
 type Scene = {
 	map: any, state: Smash.State, falling: { Falling }, before: { [Player]: Vector3 }, clock: number,
 	fixtures: { Fixture }?, tops: { any }, roofs: { Roof }, open: { [string]: boolean }, edges: { [string]: Instance }, skies: { Vector3 },
+	fallen: { [number]: boolean }, chipped: number,
 }
 local scene: Scene?
 
@@ -32,6 +34,8 @@ local BUMP = 18 -- running into small things at this speed knocks them over
 local TILE = 10 -- the roof breaks in squares of this size
 local SKIES = 12 -- this many holes let light in
 local WALLISH = { Wall = true, WallTrim = true, Skirting = true, Lintel = true, FrameWide = true, FrameDoor = true, Frame = true } :: { [string]: boolean }
+local STRIP = 8 -- this much ground lies behind an outer wall
+local CHIPS = 1.5 -- seconds between two bursts of chips from something that never breaks
 local TIDY = 4 -- seconds until the server's copy of a broken thing is gone. By then every client has drawn its own.
 
 local function toMap(position: Vector3): (number, number)
@@ -83,7 +87,7 @@ function SmashService.Load(map: any, seed: number)
 		local x, z = toMap(part.Position)
 		table.insert(roofs, { part = part, rect = { x = x, z = z, w = part.Size.X, d = part.Size.Z } })
 	end
-	scene = { map = map, state = Smash.new(map.plan, map.layout, seed + 77), falling = {}, before = {}, clock = 0, tops = table.clone(map.tops or {}), roofs = roofs, open = {}, edges = {}, skies = {} }
+	scene = { map = map, state = Smash.new(map.plan, map.layout, seed + 77), falling = {}, before = {}, clock = 0, tops = table.clone(map.tops or {}), roofs = roofs, open = {}, edges = {}, skies = {}, fallen = {}, chipped = 0 }
 end
 
 -- Everything that is part of the building and not of a piece of furniture: walls, skirting, posters, lamps, ducts. Listed the first
@@ -184,9 +188,66 @@ local function cut(list: { Fixture }, one: Fixture, alongX: boolean, from: numbe
 	part:Destroy()
 end
 
+-- What lies behind an outer wall: enough ground to look around, and no way to fall off the map.
+local function strip(now: Scene, one: Smash.Breach)
+	local gone, outX, outZ = one.gone, one.outX or 0, one.outZ or 0
+	local deep = Smash.outside(now.state, one, STRIP)
+	local long = math.max(gone.w, gone.d) + 4
+	local function put(name: string, out: number, side: number, y: number, size: Vector3): Part
+		local part = Instance.new("Part")
+		part.Name, part.Anchored, part.Size = name, true, if outX ~= 0 then Vector3.new(size.Z, size.Y, size.X) else size
+		part.CFrame = now.map.place(Vector3.new(gone.x + outX * out + math.abs(outZ) * side, y, gone.z + outZ * out + math.abs(outX) * side))
+		part.TopSurface, part.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
+		part.Parent = now.map.folder
+		return part
+	end
+	if deep > 0 then
+		local ground = put("Ground", deep / 2, 0, -0.6, Vector3.new(long, 1, deep + 1))
+		ground.Material, ground.Color = Enum.Material.Concrete, Color3.fromHex("4A4F57")
+	end
+	for _, edge in if deep > 0 then { { deep + 0.5, 0, long, 1 }, { deep / 2, -long / 2, 1, deep + 1 }, { deep / 2, long / 2, 1, deep + 1 } } else { { 0.5, 0, long, 1 } } do
+		local wall = put("Border", edge[1], edge[2], 28, Vector3.new(edge[3], 60, edge[4]))
+		wall.Transparency, wall.CanQuery, wall.CastShadow = 1, false, false
+	end
+end
+
+-- A whole house comes down. Nobody is safe in it any more, and nothing is left in the way.
+local function collapse(now: Scene, index: number, x: number, z: number)
+	local house, home = now.state.plan.homes[index], (now.map.shelters or {})[index] :: Instance?
+	if now.fallen[index] or not home then
+		return
+	end
+	now.fallen[index] = true
+	for _, core in home:GetChildren() do
+		if core:IsA("BasePart") then
+			core.CanCollide, core.CanQuery, core.CanTouch = false, false, false
+		end
+	end
+	local row, at = Furniture.List[house.kind], now.map.place(Vector3.new(house.x, 0, house.z)).Position
+	local dx, dz = house.x - x, house.z - z
+	local far = math.sqrt(dx * dx + dz * dz)
+	home:SetAttribute("Kind", house.kind)
+	home:SetAttribute("At", at)
+	home:SetAttribute("Size", Vector3.new(math.max(row.w, row.d), row.h, math.min(row.w, row.d)))
+	home:SetAttribute("Land", at)
+	home:SetAttribute("Way", now.map.place(Vector3.zero):VectorToWorldSpace(if far > 1 then Vector3.new(-dx / far, 0, dz / far) else Vector3.zAxis))
+	home:SetAttribute("How", "Burst")
+	home:SetAttribute("Broken", workspace:GetServerTimeNow())
+	task.delay(TIDY, home.ClearAllChildren, home)
+	if SmashService.Noise then
+		SmashService.Noise(at, 130)
+	end
+end
+
 local function breach(now: Scene, breaches: { Smash.Breach }, x: number, z: number)
 	local list = if #breaches > 0 then fixtures(now) else {}
 	for _, one in breaches do
+		if one.home then
+			collapse(now, one.home, x, z)
+			continue
+		elseif one.outX then
+			strip(now, one)
+		end
 		local gone = one.gone
 		local alongX = one.wall.w >= one.wall.d
 		local from, to = if alongX then gone.x - gone.w / 2 else gone.z - gone.d / 2, if alongX then gone.x + gone.w / 2 else gone.z + gone.d / 2
@@ -223,11 +284,11 @@ local function breach(now: Scene, breaches: { Smash.Breach }, x: number, z: numb
 	end
 end
 
--- Breaks the inner walls in this square of the map.
-function SmashService.Breach(x: number, z: number, size: number)
+-- Breaks the walls in this square of the map. power: 4 when nothing is said, which also opens outer walls and brings houses down.
+function SmashService.Breach(x: number, z: number, size: number, power: number?)
 	local now = scene
 	if now then
-		breach(now, Smash.breach(now.state, { x = x, z = z, w = size, d = size }), x, z)
+		breach(now, Smash.breach(now.state, { x = x, z = z, w = size, d = size }, power), x, z)
 	end
 end
 
@@ -403,6 +464,38 @@ function SmashService.Grab(mind: any, toX: number, toZ: number, wait: number): {
 	return { x = thing.x, z = thing.z }
 end
 
+-- Is there an inner wall this way that something strong could go through? Where, or nil.
+function SmashService.Ahead(x: number, z: number, dx: number, dz: number, far: number): { x: number, z: number }?
+	local state = scene and scene.state
+	for t = 1, if state then far else 0 do
+		local atX, atZ = x + dx * t, z + dz * t
+		for i = 1, (state :: Smash.State).fixed do
+			local wall = (state :: Smash.State).walls[i]
+			if math.abs(atX - wall.x) <= wall.w / 2 + 0.5 and math.abs(atZ - wall.z) <= wall.d / 2 + 0.5 then
+				return if (wall :: any).firm then nil else { x = atX, z = atZ }
+			end
+		end
+	end
+	return nil
+end
+
+-- Something passes through here in a hurry, or lands here: small things fly aside.
+function SmashService.Bump(x: number, z: number, radius: number, dx: number, dz: number, by: any?)
+	local now = scene
+	if now then
+		for _, index in Smash.touching(now.state, x, z, radius) do
+			if Smash.class(now.state, index) == "Light" and not now.state.broken[index] then
+				act(now, Smash.hit(now.state, index, dx, dz), by)
+			end
+		end
+	end
+end
+
+-- Is this house still standing?
+function SmashService.Stands(home: number): boolean
+	return scene == nil or not scene.fallen[home]
+end
+
 -- Whole things within this distance of a spot, and what they are. Nothing right at the capsule.
 function SmashService.Near(x: number, z: number, reach: number): { { index: number, x: number, z: number, w: number, d: number, h: number } }
 	local list = {}
@@ -421,10 +514,19 @@ function SmashService.Light(kind: string): boolean
 end
 
 -- Something heavy came down here. mighty: heavy enough for anything.
-function SmashService.Crush(x: number, z: number, radius: number, mighty: boolean?)
+function SmashService.Crush(x: number, z: number, radius: number, mighty: (boolean | number)?)
 	local now = scene
-	if now then
-		act(now, Smash.crush(now.state, x, z, radius, mighty))
+	if not now then
+		return
+	end
+	local fates, chips = Smash.crush(now.state, x, z, radius, mighty)
+	act(now, fates)
+	if #chips > 0 and os.clock() > now.chipped then -- the pyramid stands, but it loses blocks
+		now.chipped = os.clock() + CHIPS
+		local thing = now.state.plan.things[chips[1]]
+		local dx, dz = x - thing.x, z - thing.z
+		local far = math.max(math.sqrt(dx * dx + dz * dz), 0.1)
+		burst(now, "Wall", now.map.place(Vector3.new(x, 0, z)).Position, Vector3.new(math.clamp(radius, 5, 12), 12, 1), now.map.place(Vector3.zero):VectorToWorldSpace(Vector3.new(-dx / far, 0, dz / far)))
 	end
 end
 

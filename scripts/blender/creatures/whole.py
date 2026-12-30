@@ -25,6 +25,9 @@ PEOPLE = ("Alien", "Bear", "Devil", "Gorilla", "Mummy", "Ninja", "Werewolf", "Wi
 OTHER = {"Ghost": ("Body", "Hem", "ArmL", "ArmR"), "Shark": ("Body", "Jaw", "Hat", "Tail", "TailTip", "FinL", "FinR"), "Slime": ("Body", "Face", "Bits")}
 
 
+OPEN = {"Dog": (.8, 3.45, 2.3), "Pig": (.5, 3, 2.34), "Rabbit": (.9, 2.94, 2.12), "Monkey": (.7, 3.34, 2.24), "Duck": (.7, 3.62, .86), "Penguin": (.7, 3.9, .86)}      # awake in PetArt
+
+
 def parts(name):
     """[(piece, matrix, offset)] in studs, Z up, front -Y."""
     I = np.eye(3)
@@ -39,7 +42,12 @@ def parts(name):
         out = [(f"Snake{p}", I, (0, 0, 0)) for p in ("Neck", "Head", "Jaw")]
         return out + coils()
     kinds = OTHER.get(name) or (PERSON if name in PEOPLE else BIRD if name in ("Duck", "Penguin") else FOUR)
-    return [(name+k, I, (0, 0, 0)) for k in kinds if (LOCAL / f"models/{name}{k}.json").exists()]
+    out = [(name+k, I, (0, 0, 0)) for k in kinds if (LOCAL / f"models/{name}{k}.json").exists()]
+    if name in OPEN:                                                # the game opens the lids this far, around the middle of the eyes
+        a, z, front = OPEN[name]
+        c, s = math.cos(a), math.sin(a)
+        out = [(k, np.array([[1, 0, 0], [0, c, s], [0, -s, c]]), (0, -front+c*front-s*z, z-s*front-c*z)) if k.endswith("Lids") else (k, m, at) for k, m, at in out]
+    return out
 
 
 def coils():

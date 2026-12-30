@@ -737,5 +737,39 @@
    "clean": 9.0
   },
   "stamp": "3997474ef925"
+ },
+ "Concept_Cavern_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "crates stand beside the booth, build them as loose props"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 10.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "567e9f63bd98"
+ },
+ "Concept_Graveyard_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "grass and leaves grow round every model, keep those as separate small pieces"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 10.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.5
+  },
+  "stamp": "22d66cad69e8"
  }
 }

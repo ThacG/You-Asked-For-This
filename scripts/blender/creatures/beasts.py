@@ -580,17 +580,10 @@ def bee(queen):
     return build
 
 
-MODELS = {
-    **figure("Bear", bear_body, bear_head, bear_jaw, bear_arm, bear_fore, bear_leg, bear_shin),
-    **figure("Gorilla", gorilla_body, gorilla_head, gorilla_jaw, gorilla_arm, gorilla_fore, gorilla_leg, gorilla_shin),
-    **figure("Yeti", yeti_body, yeti_head, yeti_jaw, yeti_arm, yeti_fore, yeti_leg, yeti_shin),
-    **figure("Wizard", wizard_body, wizard_head, wizard_jaw, wizard_arm, wizard_fore, wizard_leg, wizard_shin),
-    **figure("Devil", devil_body, devil_head, devil_jaw, devil_arm, devil_fore, devil_leg, devil_shin),
+MODELS = {  # Bear, gorilla, yeti, wizard, devil, snake and bees are in crowd.py
     "DragonBody": dragon_body, "DragonNeck": dragon_neck, "DragonHead": dragon_head, "DragonJaw": dragon_jaw, "DragonTail": dragon_tail, "DragonTailTip": dragon_tailtip,
     **{f"DragonWing{n}": partial(dragon_wing, s) for s, n in ((1, "L"), (-1, "R"))}, **{f"DragonTip{n}": partial(dragon_tip, s) for s, n in ((1, "L"), (-1, "R"))},
     **{f"DragonLeg{e}{n}": partial(dragon_leg(e == "F"), s) for e in "FB" for s, n in ((1, "L"), (-1, "R"))},
-    "SnakeNeck": snake_neck, "SnakeHead": snake_head, "SnakeJaw": snake_jaw, "SnakeBulge": snake_bulge, **{f"SnakeCoil{i + 1}": coil(i) for i in range(10)},
-    "BeesQueen": bee(True), "BeesOne": bee(False),
 }
 
 if __name__ == "__main__":

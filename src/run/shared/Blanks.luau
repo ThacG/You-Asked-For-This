@@ -145,8 +145,34 @@ for point = 0x2000, 0x200F do
 	table.insert(GAPS, utf8.char(point))
 end
 
--- One word: the first one, whatever else was typed or pasted. "gravity is low" becomes "gravity".
-function Blanks.clean(text: any): string
+-- How big a monster is asked for. The only words that may stand in front of another one.
+Blanks.Sizes = {
+	tiny = "Small", small = "Small", little = "Small", mini = "Small", baby = "Small", miniature = "Small",
+	big = "Big", large = "Big",
+	huge = "Huge", enormous = "Huge", massive = "Huge",
+	giant = "Giant", gigantic = "Giant", colossal = "Giant", titanic = "Giant",
+} :: { [string]: string }
+
+-- "giant bear" is a bear, and a giant one. Alone, "giant" stays a word of its own.
+function Blanks.sized(word: string): (string, string?)
+	local first, rest = string.match(word, "^(%a+)%s+(%S+)")
+	local size = first and Blanks.Sizes[string.lower(first)]
+	if first and rest and size then
+		return rest, size
+	end
+	local alone = string.match(word, "^%S*") or ""
+	return alone, Blanks.Sizes[string.lower(alone)]
+end
+
+-- One word: the first one, whatever else was typed or pasted. "gravity is low" becomes "gravity". Only a monster may have its size in
+-- front of it. The space after the size stays, or nobody could type the second word.
+function Blanks.clean(text: any, blank: string?): string
+	if blank == "Monster" and type(text) == "string" and #text <= 400 then
+		local first, rest = string.match(text, "^%s*(%a+) (.*)$")
+		if first and rest and Blanks.Sizes[string.lower(first)] then
+			return first .. " " .. Blanks.clean(rest)
+		end
+	end
 	if type(text) ~= "string" or #text > 400 or not utf8.len(text) then
 		return ""
 	end

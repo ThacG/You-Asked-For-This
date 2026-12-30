@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
+local Fit = require(ReplicatedStorage.Run.Fit)
 local Giant = require(script.Parent.Parent.Creatures.Giant)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local SmashService = require(script.Parent.SmashService)
@@ -32,9 +33,20 @@ function GiantService.Load(map: any, sheet: any)
 	if not (sheet.monster and sheet.monster.form == "Outside") or not map.plan then
 		return
 	end
+	local monster = sheet.monster
+	local row = Fit.Rows.Monsters[monster.id]
+	local shape = Giant.shape((if row then row.high else Giant.High) * (monster.scale or 1), monster.id, map.open == true)
 	local beasts: { Beast } = {}
 	for i = 1, if table.find(sheet.twists, "Double") then 2 else 1 do
-		table.insert(beasts, { mind = Giant.new(map.plan, sheet.seed + i * 53, FIRST + (i - 1) * APART), part = nil, mode = "Away" })
+		local mind = Giant.new(map.plan, sheet.seed + i * 53, FIRST + (i - 1) * APART, shape)
+		if i > 1 then -- in the open both stand there from the start, and not in each other
+			local aside = shape.side * 4 + 20
+			mind.x += aside
+			for _, foot in mind.feet do
+				foot.x += aside
+			end
+		end
+		table.insert(beasts, { mind = mind, part = nil, mode = "Away" })
 	end
 	scene = { map = map, sheet = sheet, beasts = beasts, at = math.huge, before = {} }
 end
@@ -79,7 +91,7 @@ end
 local function show(now: Scene, beast: Beast, index: number)
 	local mind = beast.mind
 	local part = beast.part
-	if mind.mode == "Away" then
+	if mind.mode == "Away" and not mind.shape.open then
 		if part then
 			part:Destroy()
 			beast.part = nil
@@ -97,6 +109,10 @@ local function show(now: Scene, beast: Beast, index: number)
 		part.Name, part.Size, part.Transparency = "Giant", Vector3.one, 1
 		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, false
 		part:SetAttribute("Index", index)
+		part:SetAttribute("Creature", now.sheet.monster.id)
+		part:SetAttribute("Scale", now.sheet.monster.scale or 1)
+		part:SetAttribute("High", mind.shape.high)
+		part:SetAttribute("Build", now.sheet.monster.build)
 		part:SetAttribute("FootR", foot(1))
 		part:SetAttribute("FootL", foot(-1))
 		beast.part = part

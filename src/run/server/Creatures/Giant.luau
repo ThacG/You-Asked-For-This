@@ -2,7 +2,8 @@
 -- Something far too big for the building, so it walks through it. It waits outside, wades in over the walls, goes after what it hears
 -- and leaves again. Its head is above the roof: it hears running and walking, and only sees people under a hole it made itself.
 -- Fair play: every attack is announced with the spot where it lands, sneaking and standing still really hide you, nothing lands near the
--- capsule, and between two visits there is peace. Pure rules in map space. GiantService makes the attacks real.
+-- capsule, and between two visits there is peace. The kaiju is the measure of it, and every other monster that is too big moves like it, in
+-- its own size. Under the open sky it does not vanish between two visits, it stands at the edge and looks. Pure rules in map space. GiantService makes the attacks real.
 local Giant = {}
 
 export type Person = { id: any, x: number, z: number, vx: number, vz: number, loud: number, open: boolean } -- loud: how far they are heard. open: no roof over them
@@ -19,8 +20,11 @@ export type Strike = {
 type Point = { x: number, z: number }
 export type Mind = {
 	x: number, z: number, yaw: number, foot: number, feet: { [number]: Point }, mode: string, since: number, until_: number, nextAt: number,
-	paces: number, tricks: number, last: string?, visits: number, strikes: { Strike }, random: any, known: any, goal: Point?, look: any, bounds: any, [string]: any,
+	paces: number, tricks: number, last: string?, visits: number, strikes: { Strike }, random: any, known: any, goal: Point?, look: any, bounds: any, shape: Shape, [string]: any,
 }
+
+-- What depends on how tall it is. The numbers below are for the kaiju.
+export type Shape = { high: number, size: number, stride: number, side: number, foot: number, cadence: number, notice: number, berth: number, away: number, jaw: number, hurt: number, tricks: { string }, open: boolean }
 
 Giant.Stride, Giant.Side, Giant.Foot = 22, 9, 9 -- how far one step goes, how far each foot is from its middle, and how wide it lands
 Giant.Turn = math.rad(65) -- most it turns in one step
@@ -38,6 +42,20 @@ local function far(a: { x: number, z: number, [any]: any }, b: { x: number, z: n
 	return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2)
 end
 local CAPSULE = { x = 0, z = 0 }
+Giant.High = 54
+
+-- Tall ones take longer and slower steps, short ones quicker and smaller ones, so nobody can simply walk away from either.
+function Giant.shape(high: number, kind: string?, open: boolean?): Shape
+	local size = high / Giant.High
+	local slow = size ^ 0.6
+	return {
+		high = high, size = size, stride = Giant.Stride * slow, side = Giant.Side * size, foot = math.clamp(Giant.Foot * size ^ 0.6, 6.5, 13), cadence = Giant.Cadence * slow,
+		notice = math.clamp(Giant.Notice * size ^ 0.25, 1.3, 1.7), berth = Giant.Berth + math.max(0, size - 1) * 18, away = Giant.Peek.away * size, jaw = Giant.Peek.jaw * math.clamp(size, 0.7, 1.3),
+		hurt = math.clamp(size ^ 0.35, 0.7, 1.1), open = open == true,
+		-- Only the kaiju breathes fire, and only a dinosaur of its size has a tail like it.
+		tricks = if (kind or "Kaiju") == "Kaiju" then Giant.Tricks elseif kind == "Dinosaur" and size >= 0.75 and size <= 1.4 then { "Sweep", "Peek", "Roar" } else { "Pound", "Peek", "Roar" },
+	}
+end
 
 function Giant.safe(x: number, z: number, radius: number): boolean -- far enough from the door
 	return math.sqrt(x * x + z * z) >= Giant.Clear + radius
@@ -48,16 +66,23 @@ local function pace(world: World): number
 	return (1 + 0.07 * math.clamp(world.depth - 1, 0, 4)) * (if world.rage then 1.18 else 1)
 end
 
-function Giant.new(plan: any, seed: number, wait: number): Mind
+function Giant.new(plan: any, seed: number, wait: number, shape: Shape?): Mind
 	local bounds = { left = math.huge, right = -math.huge, far = 0 }
 	for _, room in plan.rooms do
 		bounds.left, bounds.right = math.min(bounds.left, room.box.x - room.box.w / 2), math.max(bounds.right, room.box.x + room.box.w / 2)
 		bounds.far = math.max(bounds.far, room.box.z + room.box.d / 2)
 	end
-	return {
+	local mind: Mind = {
 		x = 0, z = bounds.far + 60, yaw = math.pi, foot = 1, feet = {}, mode = "Away", since = 0, until_ = wait, nextAt = 0,
-		paces = 0, tricks = 0, last = nil, visits = 0, strikes = {}, random = Random.new(seed), known = nil, goal = nil, look = nil, bounds = bounds,
+		paces = 0, tricks = 0, last = nil, visits = 0, strikes = {}, random = Random.new(seed), known = nil, goal = nil, look = nil, bounds = bounds, shape = shape or Giant.shape(Giant.High),
 	}
+	if mind.shape.open then -- it stands there from the start
+		mind.stands = true
+		for _, foot in { -1, 1 } do
+			mind.feet[foot] = { x = -mind.shape.side * foot, z = mind.z }
+		end
+	end
+	return mind
 end
 
 local function become(mind: Mind, now: number, mode: string)
@@ -120,36 +145,37 @@ end
 
 -- One step towards something. exact: the foot should come down right on it, if it gets that far.
 local function stride(mind: Mind, world: World, to: Point, exact: boolean)
-	local now, warn = world.now, Giant.Notice / pace(world) ^ 0.6
+	local now, shape = world.now, mind.shape
+	local warn = shape.notice / pace(world) ^ 0.6
 	mind.foot = -mind.foot
 	local want = math.atan2(to.x - mind.x, to.z - mind.z)
 	local base = mind.yaw + math.clamp(wrap(want - mind.yaw), -Giant.Turn, Giant.Turn)
 	for try = 0, 14 do -- straight on, or around the capsule
 		local yaw = base + math.ceil(try / 2) * math.rad(24) * (if try % 2 == 0 then 1 else -1)
-		local rightX, rightZ = math.cos(yaw) * Giant.Side * mind.foot, -math.sin(yaw) * Giant.Side * mind.foot
-		local x, z = mind.x + math.sin(yaw) * Giant.Stride, mind.z + math.cos(yaw) * Giant.Stride
+		local rightX, rightZ = math.cos(yaw) * shape.side * mind.foot, -math.sin(yaw) * shape.side * mind.foot
+		local x, z = mind.x + math.sin(yaw) * shape.stride, mind.z + math.cos(yaw) * shape.stride
 		if exact and try == 0 then
 			local goX, goZ = to.x - rightX - mind.x, to.z - rightZ - mind.z
 			local long = math.sqrt(goX * goX + goZ * goZ)
-			if long <= Giant.Stride * 1.2 then
+			if long <= shape.stride * 1.2 then
 				x, z = mind.x + goX, mind.z + goZ
 			end
 		end
-		if far({ x = x, z = z }, CAPSULE) >= Giant.Berth and Giant.safe(x + rightX, z + rightZ, Giant.Foot + 1) then
+		if far({ x = x, z = z }, CAPSULE) >= shape.berth and Giant.safe(x + rightX, z + rightZ, shape.foot + 1) then
 			mind.x, mind.z, mind.yaw = x, z, yaw
 			mind.feet[mind.foot] = { x = x + rightX, z = z + rightZ }
 			-- The roof comes down with it, mostly on the side people run to.
 			local known = mind.known
 			for _ = 1, if known then 2 else 1 do
 				local turn = mind.random:NextNumber(-1.3, 1.3) + (if known and known.vx ^ 2 + known.vz ^ 2 > 9 then math.atan2(known.vx, known.vz) else mind.random:NextNumber(0, 6.28))
-				local off = mind.random:NextNumber(13, 19)
+				local off = mind.random:NextNumber(4, 10) + shape.foot
 				strike(mind, { kind = "Rubble", x = x + rightX + math.sin(turn) * off, z = z + rightZ + math.cos(turn) * off, radius = 4.5, lands = now + warn + mind.random:NextNumber(0.1, 0.5), hurts = Giant.Hurts.Rubble, why = "Rubble" })
 			end
-			strike(mind, { kind = "Step", x = x + rightX, z = z + rightZ, radius = Giant.Foot, lands = now + warn, hurts = Giant.Hurts.Step, why = "Stomp", foot = mind.foot })
+			strike(mind, { kind = "Step", x = x + rightX, z = z + rightZ, radius = shape.foot, lands = now + warn, hurts = math.round(Giant.Hurts.Step * shape.hurt), why = "Stomp", foot = mind.foot })
 			break
 		end
 	end
-	mind.nextAt = now + Giant.Cadence / pace(world)
+	mind.nextAt = now + shape.cadence / pace(world)
 	mind.landed = now + warn
 end
 
@@ -201,7 +227,7 @@ end
 function tricks.Peek(mind, world, known)
 	local peek = Giant.Peek
 	local turn = if known then math.atan2(known.x - mind.x, known.z - mind.z) else mind.yaw
-	local x, z = mind.x + math.sin(turn) * peek.away, mind.z + math.cos(turn) * peek.away
+	local x, z = mind.x + math.sin(turn) * mind.shape.away, mind.z + math.cos(turn) * mind.shape.away
 	if not Giant.safe(x, z, 16) or x < mind.bounds.left or x > mind.bounds.right or z < 8 or z > mind.bounds.far or (known and far(known, { x = x, z = z }) > peek.near) then
 		return nil
 	end
@@ -210,6 +236,22 @@ function tricks.Peek(mind, world, known)
 	strike(mind, { kind = "Peek", x = x, z = z, radius = 12, lands = arrives, hurts = 0, why = "", lasts = peek.lasts })
 	mind.look = { x = x, z = z, from = arrives + peek.grace, stop = arrives + peek.lasts, bites = if world.depth >= 3 or world.rage then 2 else 1, moved = {} }
 	return peek.warn + peek.lasts + 0.6
+end
+
+-- For those with hands: one fist after the other, on the way somebody is going. Turning round helps, and so does standing still.
+function tricks.Pound(mind, world, known)
+	local size = mind.shape.size
+	local gap = far(mind, known)
+	if gap > 26 + 26 * size then
+		return nil
+	end
+	local warn = 1.3 / pace(world) ^ 0.5
+	mind.yaw = math.atan2(known.x - mind.x, known.z - mind.z)
+	for i = 0, 2 do
+		local to = ahead(known, (warn + i * 0.7) * mind.random:NextNumber(0.75, 1.05))
+		strike(mind, { kind = "Bite", x = to.x, z = to.z, radius = mind.shape.jaw, lands = world.now + warn + i * 0.7, hurts = math.round(Giant.Hurts.Step * mind.shape.hurt), why = "Stomp" })
+	end
+	return warn + 2.2
 end
 
 function tricks.Roar(mind, world, _)
@@ -240,7 +282,7 @@ local function watch(mind: Mind, world: World)
 		look.moved[person.id] = if moving and far(person, look) < Giant.Peek.near then (look.moved[person.id] or 0) + 1 else 0
 		if look.moved[person.id] >= 3 then -- not for a single twitch
 			local to = ahead(person, 0.45)
-			strike(mind, { kind = "Bite", x = to.x, z = to.z, radius = Giant.Peek.jaw, lands = world.now + Giant.Peek.bite, hurts = Giant.Hurts.Bite, why = "Bitten" })
+			strike(mind, { kind = "Bite", x = to.x, z = to.z, radius = mind.shape.jaw, lands = world.now + Giant.Peek.bite, hurts = math.round(Giant.Hurts.Bite * mind.shape.hurt), why = "Bitten" })
 			look.bites -= 1
 			look.from, look.moved = world.now + Giant.Peek.bite + 0.7, {}
 			return
@@ -261,14 +303,17 @@ local function enter(mind: Mind, world: World)
 		end
 	end
 	local at = best :: Point
+	if mind.shape.open then -- everybody saw it standing there
+		at = { x = mind.x, z = mind.z }
+	end
 	mind.x, mind.z, mind.yaw = at.x, at.z, math.atan2(person.x - at.x, person.z - at.z)
 	mind.visits += 1
 	mind.tricks, mind.paces, mind.last = math.min(1 + mind.visits, 1 + math.min(world.depth, 3)) + (if world.rage then 1 else 0), 3, nil
 	mind.known, mind.goal, mind.look, mind.feet, mind.again = nil, nil, nil, {}, nil
 	for _, foot in { -1, 1 } do
-		mind.feet[foot] = { x = at.x + math.cos(mind.yaw) * Giant.Side * foot, z = at.z - math.sin(mind.yaw) * Giant.Side * foot }
+		mind.feet[foot] = { x = at.x + math.cos(mind.yaw) * mind.shape.side * foot, z = at.z - math.sin(mind.yaw) * mind.shape.side * foot }
 	end
-	mind.gone = world.now + Giant.Long
+	mind.gone = world.now + Giant.Long + (if mind.shape.open then math.max(0, far(at, person) - 95) / 20 else 0)
 	mind.nextAt = world.now
 	become(mind, world.now, "March")
 end
@@ -322,6 +367,7 @@ function Giant.step(mind: Mind, world: World)
 	elseif mind.mode == "Leave" then
 		if outside(mind) then
 			become(mind, now, "Away")
+			mind.yaw = if mind.shape.open then math.atan2(-mind.x, mind.bounds.far / 2 - mind.z) else mind.yaw
 			mind.until_ = now + (Giant.Rest - 2 * math.clamp(world.depth - 1, 0, 3)) * (if world.rage then 0.65 else 1) * mind.random:NextNumber(0.8, 1.2)
 			return
 		end
@@ -334,7 +380,7 @@ function Giant.step(mind: Mind, world: World)
 		if now < (mind.landed or 0) + 0.15 then -- both feet on the ground first
 			return
 		end
-		local order = table.clone(Giant.Tricks)
+		local order = table.clone(mind.shape.tricks)
 		mind.random:Shuffle(order)
 		for _, id in order do
 			local takes = if id ~= mind.last and (known or id == "Peek") then tricks[id](mind, world, known) else nil
@@ -346,7 +392,7 @@ function Giant.step(mind: Mind, world: World)
 				return
 			end
 		end
-		if known and far(mind, known) < Giant.Stride and mind.gone >= now then -- they are right under it: on past them, to where it can turn round
+		if known and far(mind, known) < mind.shape.stride and mind.gone >= now then -- they are right under it: on past them, to where it can turn round
 			local goal = { x = mind.x + math.sin(mind.yaw) * 60, z = mind.z + math.cos(mind.yaw) * 60 }
 			stride(mind, world, goal, false)
 			return
@@ -358,7 +404,7 @@ function Giant.step(mind: Mind, world: World)
 	end
 	mind.paces -= 1
 	if known then
-		stride(mind, world, ahead(known, Giant.Notice * mind.random:NextNumber(0.6, 1)), true)
+		stride(mind, world, ahead(known, mind.shape.notice * mind.random:NextNumber(0.6, 1)), true)
 	else
 		stride(mind, world, guess(mind, world), false)
 	end

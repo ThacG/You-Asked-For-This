@@ -18,14 +18,14 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 15 | 6.8 | 3 | 2 | 0 |
-| [Characters](#characters) | 52 | 8.1 | 42 | 0 | 0 |
+| [Characters](#characters) | 52 | 8.3 | 52 | 0 | 0 |
 | [Models](#models) | 605 | 7.0 | 161 | 89 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 214 | 8.7 | 207 | 7 | 0 |
 | [Music](#music) | 25 | 8.0 | 22 | 0 | 3 |
-| [Concept art](#concept-art) | 41 | 8.9 | 41 | 0 | 0 |
+| [Concept art](#concept-art) | 43 | 8.9 | 43 | 0 | 0 |
 
 ## Make these again first
 
@@ -69,38 +69,38 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **6** | Yeti | the fur is made of loose flat triangles | first look |
-| **6.5** | Bear | good teeth, the fur is only spikes at the sides | first look |
-| **7** | Devil | good suit and horns, the face is busy | first look |
-| **7** | Mummy | the bandages read well, the head is stiff | first look |
-| **7** | Ninja | clear, a little plain | first look |
-| **7** | Wizard | good hat and beard, small for a monster | first look |
-| **7.5** | Gorilla | strong outline and work clothes | first look |
-| **7.5** | Werewolf | strong outline, the fur is spiky | first look |
-| **7.5** | Witch | strong hat and nose | first look |
-| **7.5** | Zombie | the office shirt makes it ours | first look |
 | **8** | Cat | Thac's pick, moves like a cat | first look |
 | **8** | Chicken | the first character, a face you remember | first look |
 | **8** | Clown | colourful and creepy | first look |
 | **8** | Dinosaur | scary now, helmet and armour. Thac liked it. | first look |
 | **8** | Dragon | wings, tie and glasses | first look |
+| **8** | Gorilla | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. The tools on the belt can hardly be seen and the chest is flatter. | gate |
+| **8** | Mummy | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Mouth is nearly covered, head is upright and there are fewer loose ends. | gate |
 | **8** | Pirate | full of detail | first look |
 | **8** | Robot | good parts, the sad screen | first look |
 | **8** | Skeleton | good bones and face | first look |
 | **8** | Spider | scary and funny in its shoes | first look |
 | **8** | Statue | looks like stone, the bird on the hat | first look |
 | **8** | Vampire | cape and face are strong | first look |
+| **8** | Witch | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is shorter, the hat brim is not torn and the shawl is small. | gate |
+| **8** | Wizard | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fewer stars, plain cape at the back, staff held level. | gate |
 | **8.2** | Alien | The suit is slimmer and shows less quilting than in the picture | gate |
 | **8.2** | Rabbit | The body has no single hairs and the ears have straight edges | gate |
+| **8.2** | Yeti | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fur locks are coarse and the scarf has no knitted stitches. | gate |
+| **8.2** | Zombie | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is spiky and the shirt is cleaner than in the picture. | gate |
+| **8.3** | Bear | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. The bib has no folds. | gate |
 | **8.3** | Burger | The bun is plainer than the picture and the onion ring hardly shows | gate |
+| **8.3** | Devil | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Suit looks bluish, pinstripes are broken and the trident is held level. | gate |
 | **8.3** | Diamond | The facets are plain colours without the glassy depth of the picture | gate |
 | **8.3** | Duck | The chest feathers end in points and the wings are smaller than in the picture | gate |
 | **8.3** | Ghost | The folds are shallow and the arms hang straighter than in the picture | gate |
+| **8.3** | Ninja | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. No quilting on the jacket. | gate |
 | **8.3** | Penguin | The tailcoat only shows from the side and the back | gate |
 | **8.3** | Pig | The coat shows no single hairs and the ears are more open than in the picture | gate |
 | **8.3** | Slime | The curl on top is smaller, and the drips and bubbles hardly show | gate |
 | **8.3** | Taco | The meat is hidden by the lettuce and the cheese shreds are few | gate |
 | **8.3** | Toilet | The bath mat is knobbly instead of shaggy and the bubbles are not clear | gate |
+| **8.3** | Werewolf | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Stands upright instead of hunched. | gate |
 | **8.4** | Banana | The bend is hidden from the front, the peel tips are blunter than drawn | gate |
 | **8.4** | Bees | The wings are plain white and not clear like glass | gate |
 | **8.4** | Cake | The jam is thinner and the sponge smoother than drawn, and the eyes sit lower because their joint is fixed | gate |
@@ -686,7 +686,9 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Forest Models 2](../assets/previews/Concept_Forest_Models2.png) | the oak looks nearly like the giant hollow tree, build it slimmer and without the hollow | gate |
 | **9** | [Game Icon A](../assets/previews/Concept_Game_Icon_A.png) | at 64 pixels the dinosaur's helmet melts into the dark background | gate |
 | **9** | [Graveyard A](../assets/previews/Concept_Graveyard_A.png) | the workers hold burning torches, the crew has electric ones | gate |
+| **9** | [Graveyard Models 1](../assets/previews/Concept_Graveyard_Models1.png) | grass and leaves grow round every model, keep those as separate small pieces | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
+| **9.2** | [Cavern Models 1](../assets/previews/Concept_Cavern_Models1.png) | crates stand beside the booth, build them as loose props | gate |
 | **9.2** | [Loading Lobby](../assets/previews/Concept_Loading_Lobby.jpg) | the lunchbox looks smaller than the crew needs | gate |
 | **9.2** | [Panels A](../assets/previews/Concept_Panels_A.jpg) | domes and curled paper need many frames in the game, so they are built flatter; the tall sheet has to be split into three separate screens | gate |
 | **9.2** | [Paper A](../assets/previews/Concept_Paper_A.jpg) | tall sheet, so on a phone it has to become wide; TODAYS without an apostrophe, the game writes TODAY'S | gate |

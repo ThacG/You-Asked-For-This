@@ -31,8 +31,8 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 
 - Every attack is announced. Attacks cost health, nothing takes all of it at once.
 - Nothing dangerous comes near the capsule, and nobody is moved away from it.
-- Everything on a map can break: props, walls, roofs, pillars, rocks, houses. Only the ground, the invisible edge of the map and a small area around the capsule stay. Props, inner walls and roofs break today, **the rest is in work**.
-- Monsters come in every size, from small to bigger than the kaiju. The bigger, the more they break. **In work**, today only the kaiju is huge.
+- Everything on a map can break: props, walls, roofs, pillars, rocks, houses. Only the ground, the edge of the map, 26 studs around the capsule, the pyramid and the puzzles in the tomb stay. The strength needed grows from light things over furniture, inner walls and trees to roofs, houses and outer walls.
+- Monsters come in five sizes: Small, Usual, Big, Huge and Giant, up to 96 studs high. Huge and Giant need open sky. Deeper contracts bring bigger ones, and words such as "giant bear" ask for one. The bigger, the more they break.
 
 ## Items
 

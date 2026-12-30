@@ -12,7 +12,7 @@ local Hunter = {}
 
 type Mind = Brain.Mind
 type World = Brain.World
-export type Strike = { kind: string, x: number, z: number, radius: number, wait: number, why: string, toX: number?, toZ: number?, lasts: number?, fromX: number?, fromZ: number?, thing: boolean?, gap: number?, half: number? } -- wait: seconds until it lands. lasts: how long it travels to its end. from: where it was thrown. thing: real furniture flies. gap, half: the way out of a ring
+export type Strike = { kind: string, x: number, z: number, radius: number, wait: number, why: string, toX: number?, toZ: number?, lasts: number?, fromX: number?, fromZ: number?, thing: boolean?, gap: number?, half: number?, share: number? } -- share: of the usual damage, see Sizes. wait: seconds until it lands. lasts: how long it travels to its end. from: where it was thrown. thing: real furniture flies. gap, half: the way out of a ring
 
 Hunter.Door = 34 -- it does not linger this close to the capsule
 Hunter.Stop = 15 -- and never comes closer than this

@@ -110,10 +110,10 @@ local function buildForm()
 		cell = { base = base, ask = text(base, "", 2, 0, 290, 20, 16, Kit.SLATE), field = field, dice = dice, pips = pips, blank = nil }
 		face(cell, 5)
 		cells[i] = cell
-		-- One word: a space ends it. The rest of a sentence never even shows up.
+		-- One word: a space ends it, except after the size of a monster. The rest of a sentence never even shows up.
 		field:GetPropertyChangedSignal("Text"):Connect(function()
 			local typed = field.Text
-			local word = Blanks.clean(typed)
+			local word = Blanks.clean(typed, cell.blank)
 			if word ~= typed then
 				field.Text = word
 			end
@@ -254,6 +254,9 @@ local function writeRow(row: Row, line: any, index: number, seed: number, short:
 		row.note.Text = "It heard there was work."
 	else
 		row.lead.Text, row.word.Text = if task then Blanks.lead(line.blank, line.word, task.lead, task.some) else Blanks.lead(line.blank, line.word), line.word
+		if line.size and line.size ~= "Usual" and line.fit ~= "Swap" then
+			row.lead.Text, row.word.Text = Blanks.lead(line.blank, line.size), string.upper(`{line.size} {line.word}`)
+		end
 		if twist then
 			row.note.Text = `{if line.swap then RunText.NoSuchProblem .. " " elseif line.near then "Close to: " else ""}{twist.name}. {twist.tip}`
 		elseif line.swap then

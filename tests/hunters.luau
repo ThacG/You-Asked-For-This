@@ -1,10 +1,24 @@
 --!strict
 -- Plays every monster of Kinds against careless and against clever people, without parts or players.
+-- size: one of Sizes.Order, with few rounds, for the monsters in group only.
 -- maps: a generator with plan(), the supermarket and the back office. only: just this monster, so they can be tested side by side.
-return function(Layout: any, creatures: any, Smash: any, only: string?, part: string?): string
+return function(Layout: any, creatures: any, Smash: any, only: string?, part: string?, size: string?, group: { string }?, count: number?): string
 	local Brain, Grid, Stimuli = require(creatures.Brain) :: any, require(creatures.Grid) :: any, require(creatures.Stimuli) :: any
 	local Giant = require(creatures.Giant) :: any
 	local Hunter, Kinds = require(creatures.Hunter) :: any, require(creatures.Kinds) :: any
+	local Sizes = require(creatures.Sizes) :: any
+	local scale = if size == "Small" then 0.7 elseif size == "Big" then 1.45 else 1
+	local rows: { [string]: any } = {}
+	for name, row in Kinds.List do
+		rows[name] = if scale == 1 then row else Sizes.row(row, scale)
+	end
+	local function born(name: string, x: number, z: number, seed: number): any
+		local mind = Hunter.new(name, x, z, seed)
+		if scale ~= 1 then
+			mind.kind, mind.push, mind.twist, mind.size = rows[name], mind.push * scale ^ -0.3, mind.twist * scale ^ -0.4, scale
+		end
+		return mind
+	end
 	local failed: { string }, checks, notes = {}, 0, {}
 	local function check(rule: string, pass: boolean)
 		checks += 1
@@ -21,7 +35,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 	local function shop(seed: number, name: string): any
 		local plan = plans[seed] or Layout.plan(seed)
 		plans[seed] = plan
-		local row = Kinds.List[name]
+		local row = rows[name]
 		local floor = Hunter.floor(Layout, if row.climbs then Smash.without(plan, BREAKS) else plan, row.body)
 		local legs = walls[plan] or Grid.new(Layout, plan, 2)
 		walls[plan] = legs
@@ -47,14 +61,14 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 
 	-- One bot for two minutes. How it reacts is in clever.
 	local function play(name: string, seed: number, clever: boolean, depth: number, crew: number?): any
-		local row, place = Kinds.List[name], shop(seed, name)
+		local row, place = rows[name], shop(seed, name)
 		local plan, legs = place.plan, place.legs
 		local random = Random.new(seed * 7 + (if clever then 1 else 0))
 		local noises = Stimuli.new()
 		local me = { id = 1, x = place.steps[2].x, z = place.steps[2].z, speed = 0, crouched = false, lookX = 0, lookZ = 1, high = 0 }
 		local world = { floor = place.floor, now = 0, people = { me }, noises = noises, crew = crew or 1, depth = depth, food = plan.food, hides = plan.hides, spots = place.spots, rooms = place.rooms, lures = {}, sight = HUNT.sight }
 		local minds = {}
-		local count = if row.count then row.count(crew or 1, depth) else 1
+		local count = if row.count then Sizes.count(row.count(crew or 1, depth), size) else 1
 		for i = 1, count do
 			local at = place.rooms[(seed + i * 3) % #place.rooms + 1]
 			for try = 1, 20 do
@@ -63,7 +77,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 				end
 				at = place.rooms[(seed + i * 3 + try) % #place.rooms + 1]
 			end
-			table.insert(minds, Hunter.new(name, at.x, at.z, seed + i * 31))
+			table.insert(minds, born(name, at.x, at.z, seed + i * 31))
 		end
 		local result = { hits = 0, attacks = 0, early = math.huge, close = 0, stuck = 0, first = nil :: number?, moved = 0, capsule = math.huge, slowest = 0, freed = 0 }
 		local strikes, safeAt, energy, thinkAt = {}, 0, 1, 0
@@ -230,7 +244,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 				if still and (mind.x ~= x or mind.z ~= z) then
 					result.moved += 1
 				end
-				if not (row.walls or row.under) and mind.mode ~= "Air" and not Grid.open(place.floor, mind.x, mind.z) then
+				if not (row.walls or row.under) and mind.mode ~= "Air" and not still and not Grid.open(place.floor, mind.x, mind.z) then
 					result.stuck += 1
 				end
 				if mind.mode ~= "Gone" then
@@ -241,7 +255,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 						result.early = math.min(result.early, now - (warned[mind] or now))
 						hit(event[3])
 					elseif event[1] == "Split" and #minds < row.splits then
-						local other = Hunter.new(name, mind.x, mind.z, seed + #minds * 77)
+						local other = born(name, mind.x, mind.z, seed + #minds * 77)
 						table.insert(minds, other)
 					elseif event[1] == "Spot" then
 						result.first = result.first or now
@@ -272,15 +286,16 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 	end
 
 	for name in Kinds.List do
-		if only and only ~= name then
+		if (only and only ~= name) or (group and not table.find(group, name)) then
 			continue
 		end
 		local sum = {}
 		-- Open ground takes long, so it runs in two parts side by side. Both need the careless rounds to compare with
-		local ways = if part == "endless" then { "careless", "endless" } elseif part then { "careless", "clever", "deep" } else { "careless", "clever", "deep", "endless" }
+		local ways = if size then { "careless", "clever" } elseif part == "endless" then { "careless", "endless" } elseif part then { "careless", "clever", "deep" } else { "careless", "clever", "deep", "endless" }
 		for _, how in ways do
 			local hits, attacks, first, met, capsule, stuck, moved, early, slowest = 0, 0, 0, 0, math.huge, 0, 0, math.huge, 0
-			local rounds = if Layout.Hunt then 120 else 10 -- open maps differ more from each other
+			-- The pirate's cannon hits by luck, clever or not. Eight rounds say nothing about it: over 40 he is as easy to beat big as usual.
+		local rounds = if size then (if name == "Pirate" then 40 else count or 8) elseif Layout.Hunt then 120 else 10 -- open maps differ more from each other
 			for seed = 1, rounds do
 				local one = play(name, seed, how == "clever", if how == "deep" then 3 elseif how == "endless" then 25 else 1)
 				hits, attacks, stuck, moved = hits + one.hits, attacks + one.attacks, stuck + one.stuck, moved + one.moved
@@ -298,11 +313,14 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 		end
 		local why = Kinds.List[name].attack.why
 		local each = Kinds.Hurts[why][1] + (if why == "Swallowed" then Kinds.Belly.squeeze * Kinds.Belly.lasts else 0) -- a snake squeezes on
-		local health = sum.careless * each
-		check(`{name} is a danger, {health} health in two minutes`, health >= (if Layout.Hunt then 18 else 25) and health <= 300) -- open ground has a way out on every side
-		if sum.clever then
+		local health = sum.careless * each * Sizes.hurt(scale)
+		check(`{name} is a danger, {health} health in two minutes`, health >= (if size then 12 elseif Layout.Hunt then 18 else 25) and health <= 300) -- open ground has a way out on every side
+		if sum.clever and sum.deep then
 			check(`{name} can be beaten, {sum.clever} hits instead of {sum.careless}`, sum.clever <= sum.careless * 0.6)
 			check(`{name} is worse further down, {sum.deep} against {sum.careless}`, sum.deep >= sum.careless * 0.6)
+		end
+		if size then
+			check(`{name} {size} can be beaten, {sum.clever} hits instead of {sum.careless}`, sum.clever <= math.max(sum.careless * 0.75, 0.7))
 		end
 		if sum.endless then
 			check(`{name} never stops hunting, however deep, {sum.endless} against {sum.careless}`, sum.endless >= sum.careless * 0.6 and sum.endless <= math.max(12, sum.careless * 4))

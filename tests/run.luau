@@ -184,6 +184,9 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 		end
 		for _, junk in { 5, {}, true, string.rep("a", 401), "\xff\xfe" } :: { any } do eq(Blanks.clean(junk), "") end
 		eq(Blanks.clean(nil), "")
+		eq(Blanks.clean("giant bear"), "giant") -- only a monster has a size
+		for typed, want in { ["giant bear"] = "giant bear", ["Giant "] = "Giant ", ["tiny  zombie horde"] = "tiny zombie", ["angry bear"] = "angry", bear = "bear" } do eq(Blanks.clean(typed, "Monster"), want) end
+		for typed, want in { ["giant bear"] = { "bear", "Giant" }, ["Giant "] = { "Giant", "Giant" }, bear = { "bear" } } do local word, size = Blanks.sized(typed) eq(word, want[1]); eq(size, want[2]) end
 	end)
 	test("words find their meaning, typos included", function()
 		for word, want in { gravity = "LowGravity", GRAVITY = "LowGravity", gravty = "LowGravity", graivty = "LowGravity", gravitational = "LowGravity", moon = "LowGravity", bananas = "Slippery", slippy = "Slippery", slipperiness = "Slippery", dark = "Blackout", lamps = "Blackout", deadlines = "Overtime", noisy = "Echoes", angry = "Rage", clones = "Double", spoon = false, a = false } :: { [string]: any } do
@@ -731,7 +734,11 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 				local sheet = desk.compose(seed, 5, 2, { Twist = { word = "x", id = first } })
 				eq(sheet.twists[1], first); eq(#sheet.twists, 3)
 				eq(table.find(sheet.twists, "Rage") ~= nil and table.find(sheet.twists, "Double") ~= nil, false)
-				eq(sheet.monster.form, if sheet.monster.id == "Kaiju" then "Outside" elseif sheet.monster.id == "Dinosaur" and sheet.spec.location == "Backrooms" then "Smaller" else "Whole"); eq(sheet.size <= 1, true)
+				local size, base = sheet.monster.size, Fit.monster(sheet.spec.location, sheet.monster.id)
+				eq(base.form, if sheet.monster.id == "Kaiju" then "Outside" elseif sheet.monster.id == "Dinosaur" and sheet.spec.location == "Backrooms" then "Smaller" else "Whole")
+				eq(sheet.monster.form, if size == "Huge" or size == "Giant" then "Outside" else base.form) -- a huge one never walks in, see Sizes
+				eq(size ~= "Usual" or sheet.monster.scale == base.scale, true); eq(sheet.size <= 1, true)
+				if size == "Small" or size == "Usual" then eq(sheet.monster.scale <= 1, true) elseif size == "Big" then eq(sheet.monster.scale > 1, true) end
 			end
 		end
 	end)

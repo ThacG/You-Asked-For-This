@@ -10,13 +10,19 @@ local Plan = require(game:GetService("ReplicatedStorage").Run.Tomb)
 local Tomb = {}
 
 -- at: the middle of the great hall. front: the middle of the pyramid outside. hooks: where people press, push and turn.
-export type Site = { at: CFrame, front: CFrame, folder: Folder, data: Plan.Data, gate: Part, vault: Part, pots: { Part }, hooks: { [string]: Part } }
+export type Site = { at: CFrame, front: CFrame, folder: Folder, data: Plan.Data, gate: Part, vault: Part, pots: { Part }, hooks: { [string]: Part }, loose: { Loose } }
+-- What can fall over in there: a folder with everything that belongs to it, as SmashController expects one. light: a push is enough.
+export type Loose = { home: Folder, kind: string, spot: Vector3, size: Vector3, light: boolean }
 
 local V = Vector3.new
 local STONE, DEEP, NIGHT = Color3.fromHex("A8774A"), Color3.fromHex("7C5632"), Color3.fromHex("0B0908")
 local LIGHT, SUN = Color3.fromHex("FFB45E"), Color3.fromHex("FFE3A0")
 local PANELS = { "TombWallA", "TombWallB", "TombWallC" }
 local WIDE, HIGH, TILE = 11, 17, 9 -- a panel of the wall and a piece of the floor, as they were modelled
+-- What may fall, and how big it is in the model: width, height, depth.
+local LOOSE = {
+	StoneHead = V(12, 14, 9), Sarcophagus = V(5, 5, 11), DesertTent = V(17, 9, 13), LuggagePile = V(6, 4, 4), OilDrums = V(7, 5, 6),
+} :: { [string]: Vector3 }
 local THICK = 2 -- of the stone behind the pictures
 
 function Tomb.Build(home: Instance, front: CFrame, at: CFrame, seed: number): Site
@@ -224,11 +230,32 @@ function Tomb.Build(home: Instance, front: CFrame, at: CFrame, seed: number): Si
 
 	-- What stands around ----------------------------------------------------------------------------------------------
 
+	-- Nothing the puzzle needs is in here: not the cat's stand, the mirrors, the pots for the plates, the gates or the pillars under the roof.
+	local loose: { Loose } = {}
+	local function stands(kind: string, spot: Vector3, size: Vector3, light: boolean): Folder
+		local item = Instance.new("Folder")
+		item.Name, item.Parent = "Thing", room
+		table.insert(loose, { home = item, kind = kind, spot = spot, size = size, light = light })
+		return item
+	end
 	for _, one in Plan.Things do -- these and what moves are all that throws a shadow
-		ShopDress.Put(room, one.kind, at * CFrame.new(one.x, one.y, one.z) * CFrame.Angles(0, math.rad(one.turn), 0), one.scale)
+		local size = LOOSE[one.kind]
+		local home = if size then stands(one.kind, V(one.x, one.y, one.z), size * one.scale, one.kind == "LuggagePile" or one.kind == "OilDrums") else room
+		ShopDress.Put(home, one.kind, at * CFrame.new(one.x, one.y, one.z) * CFrame.Angles(0, math.rad(one.turn), 0), one.scale)
+	end
+	for _, one in Plan.Fires do
+		if not one.turn then
+			stands("IronBrazier", V(one.x, one.y, one.z), V(3.6, 8, 3.6), true)
+		end
 	end
 	for _, one in Plan.Boxes do
-		solid(room, "Block", V(one.x - one.w / 2, one.low, one.z - one.d / 2), V(one.x + one.w / 2, one.top, one.z + one.d / 2))
+		local home: Instance = room
+		for _, item in loose do -- the solid part goes with what it belongs to
+			if math.abs(item.spot.X - one.x) < 4 and math.abs(item.spot.Z - one.z) < 4 and math.abs(item.spot.Y - one.low) < 3 then
+				home = item.home
+			end
+		end
+		solid(home, "Block", V(one.x - one.w / 2, one.low, one.z - one.d / 2), V(one.x + one.w / 2, one.top, one.z + one.d / 2))
 	end
 	local function burn(part: Part, range: number, bright: number)
 		local glow = Instance.new("PointLight")
@@ -243,8 +270,12 @@ function Tomb.Build(home: Instance, front: CFrame, at: CFrame, seed: number): Si
 			model(room, "TombSconce", one.x, one.y, one.z, one.turn, Vector3.one * 1.5)
 			part = ghost(room, "Fire", V(one.x + math.sin(turn) * 2.25, one.y + 5, one.z + math.cos(turn) * 2.25))
 		else
-			model(room, if basket then "IronBrazier" else "TombBase", one.x, one.y, one.z, 0, if basket then Vector3.one * 1.5 else V(0.7, 1.5, 0.7))
-			part = ghost(room, "Fire", V(one.x, one.y + (if basket then 7.9 else 6.7), one.z))
+			local home: Instance = room
+			for _, item in loose do
+				home = if item.kind == "IronBrazier" and (item.spot - V(one.x, one.y, one.z)).Magnitude < 1 then item.home else home
+			end
+			model(home, if basket then "IronBrazier" else "TombBase", one.x, one.y, one.z, 0, if basket then Vector3.one * 1.5 else V(0.7, 1.5, 0.7))
+			part = ghost(home, "Fire", V(one.x, one.y + (if basket then 7.9 else 6.7), one.z))
 			part:SetAttribute("Big", true)
 		end
 		burn(part, one.range, one.bright)
@@ -303,7 +334,7 @@ function Tomb.Build(home: Instance, front: CFrame, at: CFrame, seed: number): Si
 	end
 	folder.Parent = home
 	CollectionService:AddTag(folder, "Tomb")
-	return { at = at, front = front, folder = folder, data = data, gate = gate, vault = seal, pots = pots, hooks = hooks }
+	return { at = at, front = front, folder = folder, data = data, gate = gate, vault = seal, pots = pots, hooks = hooks, loose = loose }
 end
 
 return Tomb

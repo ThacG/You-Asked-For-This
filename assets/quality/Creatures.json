@@ -271,7 +271,24 @@
     1.0
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The facets are plain colours without the glassy depth of the picture"
+     ],
+     "stamp": "7a74979be3ad"
+    }
+   ]
   },
   "Donut": {
    "class": "normal",
@@ -283,7 +300,24 @@
     1.0
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The sprinkles sit in a more even pattern than in the picture and the left rim shows little dough"
+     ],
+     "stamp": "a672ba31f639"
+    }
+   ]
   },
   "Pizza": {
    "class": "normal",
@@ -324,7 +358,24 @@
     0.5
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The meat is hidden by the lettuce and the cheese shreds are few"
+     ],
+     "stamp": "6ca23c177937"
+    }
+   ]
   },
   "Burger": {
    "class": "normal",
@@ -336,7 +387,24 @@
     0.5
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The bun is plainer than the picture and the onion ring hardly shows"
+     ],
+     "stamp": "65d9e07aa7e8"
+    }
+   ]
   },
   "IceCream": {
    "class": "normal",
@@ -348,7 +416,24 @@
     0.5
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The strawberry scoop drips less and the smile is small"
+     ],
+     "stamp": "a6d85ce48a3e"
+    }
+   ]
   },
   "Toilet": {
    "class": "normal",
@@ -360,7 +445,24 @@
     1.0
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The bath mat is knobbly instead of shaggy and the bubbles are not clear"
+     ],
+     "stamp": "f9b37391205c"
+    }
+   ]
   },
   "Duck": {
    "class": "normal",
@@ -372,7 +474,24 @@
     1.0
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The chest feathers end in points and the wings are smaller than in the picture"
+     ],
+     "stamp": "96c98de6d15c"
+    }
+   ]
   },
   "Penguin": {
    "class": "normal",
@@ -384,7 +503,24 @@
     1.0
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The tailcoat only shows from the side and the back"
+     ],
+     "stamp": "1100a66179ed"
+    }
+   ]
   },
   "Rabbit": {
    "class": "normal",
@@ -396,7 +532,24 @@
     0.5
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The body has no single hairs and the ears have straight edges"
+     ],
+     "stamp": "8d8c80b38fb3"
+    }
+   ]
   },
   "Capybara": {
    "class": "normal",
@@ -408,7 +561,24 @@
     0.5
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The fur lies in coarse locks and the muzzle is rounder than in the picture"
+     ],
+     "stamp": "e584b84739e2"
+    }
+   ]
   },
   "Monkey": {
    "class": "normal",
@@ -420,7 +590,24 @@
     0.5
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "The ears show no hollow and the arms are straighter than in the picture"
+     ],
+     "stamp": "e3b8b8f51aa4"
+    }
+   ]
   },
   "Pig": {
    "class": "normal",
@@ -432,7 +619,24 @@
     1.0
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The coat shows no single hairs and the ears are more open than in the picture"
+     ],
+     "stamp": "582c3c25a116"
+    }
+   ]
   },
   "Dog": {
    "class": "normal",
@@ -444,7 +648,24 @@
     1.0
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "The tail is slimmer than in the picture and the locks are coarse"
+     ],
+     "stamp": "af5b0ee5ea12"
+    }
+   ]
   },
   "Cow": {
    "class": "normal",
@@ -456,7 +677,24 @@
     1.0
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The hair is spiky and the legs have no knees"
+     ],
+     "stamp": "4e7e12fced7e"
+    }
+   ]
   },
   "Bees": {
    "class": "normal",
@@ -469,7 +707,24 @@
    ],
    "turn": 22,
    "height": 12,
-   "hangs": true
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The wings are plain white and not clear like glass"
+     ],
+     "stamp": "301b38eb97dd"
+    }
+   ]
   },
   "Shark": {
    "class": "normal",
@@ -482,7 +737,24 @@
    ],
    "turn": 22,
    "height": 12,
-   "hangs": true
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The snout is wider than in the picture and the collar is thin"
+     ],
+     "stamp": "9644e37b857c"
+    }
+   ]
   },
   "Slime": {
    "class": "normal",
@@ -494,7 +766,24 @@
     0.5
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The curl on top is smaller, and the drips and bubbles hardly show"
+     ],
+     "stamp": "35255fa2d56c"
+    }
+   ]
   },
   "Snake": {
    "class": "normal",
@@ -506,7 +795,24 @@
     1.0
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The coils are wider and less even than the neat ring in the picture"
+     ],
+     "stamp": "24f531632c57"
+    }
+   ]
   },
   "Ghost": {
    "class": "normal",
@@ -519,7 +825,24 @@
    ],
    "turn": 22,
    "height": 12,
-   "hangs": true
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The folds are shallow and the arms hang straighter than in the picture"
+     ],
+     "stamp": "51c84aed909a"
+    }
+   ]
   },
   "Alien": {
    "class": "normal",
@@ -531,7 +854,24 @@
     1.0
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The suit is slimmer and shows less quilting than in the picture"
+     ],
+     "stamp": "5c784e3cd05b"
+    }
+   ]
   },
   "Bear": {
    "class": "normal",
@@ -543,7 +883,24 @@
     0.5
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. The bib has no folds."
+     ],
+     "stamp": "234da0a95485"
+    }
+   ]
   },
   "Yeti": {
    "class": "normal",
@@ -555,7 +912,24 @@
     0.5
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fur locks are coarse and the scarf has no knitted stitches."
+     ],
+     "stamp": "21ec532d88f1"
+    }
+   ]
   },
   "Gorilla": {
    "class": "normal",
@@ -567,7 +941,24 @@
     0.5
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. The tools on the belt can hardly be seen and the chest is flatter."
+     ],
+     "stamp": "50aec7b94252"
+    }
+   ]
   },
   "Werewolf": {
    "class": "normal",
@@ -579,7 +970,24 @@
     1
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Stands upright instead of hunched."
+     ],
+     "stamp": "09b42d286a5d"
+    }
+   ]
   },
   "Zombie": {
    "class": "normal",
@@ -591,7 +999,24 @@
     1
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is spiky and the shirt is cleaner than in the picture."
+     ],
+     "stamp": "a6c94e33c26f"
+    }
+   ]
   },
   "Devil": {
    "class": "normal",
@@ -603,7 +1028,24 @@
     0.5
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Suit looks bluish, pinstripes are broken and the trident is held level."
+     ],
+     "stamp": "efc9343a13d2"
+    }
+   ]
   },
   "Wizard": {
    "class": "normal",
@@ -615,7 +1057,24 @@
     0.5
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fewer stars, plain cape at the back, staff held level."
+     ],
+     "stamp": "5e4a537e50d5"
+    }
+   ]
   },
   "Witch": {
    "class": "normal",
@@ -627,7 +1086,24 @@
     0.5
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is shorter, the hat brim is not torn and the shawl is small."
+     ],
+     "stamp": "ef016da458d5"
+    }
+   ]
   },
   "Mummy": {
    "class": "normal",
@@ -639,7 +1115,24 @@
     1
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Mouth is nearly covered, head is upright and there are fewer loose ends."
+     ],
+     "stamp": "af40f084fb60"
+    }
+   ]
   },
   "Ninja": {
    "class": "normal",
@@ -651,7 +1144,24 @@
     1
    ],
    "turn": 22,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. No quilting on the jacket."
+     ],
+     "stamp": "2e2d608ecd97"
+    }
+   ]
   }
  }
 }

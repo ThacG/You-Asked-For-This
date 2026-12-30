@@ -109,8 +109,8 @@ return function(tools: any): { [string]: any }
 	end
 
 	local function sheltered(now: any, x: number, z: number): boolean
-		for _, home in now.map.plan.homes do
-			if math.abs(home.x - x) < 19 and math.abs(home.z - z) < 19 then
+		for index, home in now.map.plan.homes do
+			if math.abs(home.x - x) < 19 and math.abs(home.z - z) < 19 and SmashService.Stands(index) then
 				return true
 			end
 		end

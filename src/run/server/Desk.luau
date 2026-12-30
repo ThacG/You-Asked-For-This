@@ -3,11 +3,12 @@
 -- A word the game knows is printed and delivered. One it does not know is printed too, and replaced. A missing one is picked by the dice.
 -- What does not fit into the place is made to fit, see Fit. What has to be done with the thing is head office's idea, see Objectives.
 local Objectives = require(game:GetService("ReplicatedStorage").Run.Objectives)
+local Sizes = require(script.Parent.Creatures.Sizes)
 
 local Desk = {}
 
-export type Word = { word: string, id: string?, by: string?, near: boolean? } -- as checked by the server. No id: nothing real goes by that name. near: the id is only the closest thing, see GuessService.
-export type Line = { blank: string, word: string?, by: string?, id: string, swap: boolean?, near: boolean?, fit: string?, task: string? } -- blank "Office": a problem head office added, "Company": another monster. task: on the first line, what to do with it. fit: how it was made to fit.
+export type Word = { word: string, id: string?, by: string?, near: boolean?, size: string? } -- as checked by the server. No id: nothing real goes by that name. near: the id is only the closest thing, see GuessService. size: how big they asked for it, see Sizes
+export type Line = { blank: string, word: string?, by: string?, id: string, swap: boolean?, near: boolean?, fit: string?, task: string?, size: string? } -- blank "Office": a problem head office added, "Company": another monster. task: on the first line, what to do with it. fit: how it was made to fit.
 
 function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 	return {
@@ -49,7 +50,13 @@ function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 			end
 			local task = Objectives.pick(seed, depth)
 			local sheet = Contract.sheet(Config, seed, depth, crew, { target = target.id, location = real.Place, twist = twist, fits = fits, task = task, pay = Objectives.row(task).pay })
-			sheet.monster, sheet.size = monster, target.scale
+			local sized = Sizes.roll(monster, real.Place, depth, seed, if words.Monster then words.Monster.size else nil)
+			sheet.monster, sheet.size = sized, target.scale
+			local about = lines[table.find(Blanks.Order, "Monster") :: number]
+			about.size = sized.size
+			if sized.form == "Outside" and not Fit.Rows.Places[real.Place].has.Sky then
+				about.fit = "Outside"
+			end
 			lines[table.find(Blanks.Order, "Target") :: number].task = task
 			for i = 2, #sheet.twists do
 				table.insert(lines, { blank = "Office", id = sheet.twists[i] })
@@ -73,12 +80,15 @@ function Desk.read(Blanks: any, asks: { [string]: any }, id: any, raw: any): ({ 
 	end
 	for _, blank in Blanks.Order do
 		if asks[blank] == id then
-			local word = Blanks.clean(raw[blank])
+			local word, size = Blanks.clean(raw[blank], blank), nil
+			if blank == "Monster" then
+				word, size = Blanks.sized(word)
+			end
 			local thing, ours, near = Blanks.match(blank, word)
 			if not Blanks.allowed(word) then
 				refused += 1
 			elseif word ~= "" and thing then
-				known[blank] = { word = ours, id = thing, near = near } -- in our spelling, so it is never text a player made up
+				known[blank] = { word = ours, id = thing, near = near, size = size } -- in our spelling, so it is never text a player made up
 			elseif word ~= "" then
 				table.insert(new, { blank = blank, word = word })
 			end

@@ -9,7 +9,7 @@ from people import *  # noqa: F403
 import numpy as np
 import sculpt as S
 
-S.kit.FAMILIES += ("scales", "feathers", "sack", "velvet", "alloy", "eye")      # finishes in scripts/materials/looks.py that only creatures ask for
+S.kit.FAMILIES += ("scales", "feathers", "sack", "velvet", "alloy", "eye", "hay")      # finishes in scripts/materials/looks.py that only creatures ask for
 UPRIGHT = (90, 0, 0)
 HAND, PLAIN = "C:/Windows/Fonts/comicbd.ttf", "C:/Windows/Fonts/ariblk.ttf"
 LID = "greyrockD:skin"                          # heavy grey eyelids, the mark of everything that has to work here
@@ -367,3 +367,75 @@ def bar(a, b, r, m, k=6):
     a, b = Vector(a), Vector(b)
     d = (b-a).normalized()*r*.6
     sweep([a, a+d, b-d, b], [r*.55, r, r, r*.55], m, k, angle=80)
+
+
+def one(f, q):
+    """The value of a form at a single point."""
+    return float(f(np.array([q], np.float32))[0])
+
+
+def tones(*pairs):
+    """Colours for clay: [(form, material)], the first form a point lies in wins. Use with lines=[the same forms]."""
+    return lambda q: next((m for f, m in pairs if one(f, q) < 0), None)
+
+
+def ring_of(n, r, z, deep=1.0, a0=0, a1=360, c=(0, 0)):
+    return [(c[0]+r*sin(rad(a0+(a1-a0)*i/n)), c[1]-r*deep*cos(rad(a0+(a1-a0)*i/n)), z) for i in range(n+1)]
+
+
+def pelt(form, c, r, n, long, wide, m, skip=None, lie=50, bend=.42, k=4, seed=1, **more):
+    """Locks of fur spread evenly over a form. c and r are an ellipsoid around it. skip(x, y, z) leaves places bare, m may be a function of the place."""
+    rr, byc = random.Random(seed), {}
+    for i in range(n):
+        h = 1-2*(i+.5)/n
+        a, w = i*2.399963+rr.uniform(-.25, .25), (1-h*h)**.5
+        d = Vector((w*sin(a), -w*cos(a), h))
+        p = tuple(c[j]+d[j]*r[j]*1.5 for j in range(3))
+        hit = S.touch(form, p, tuple((Vector(c)-Vector(p)).normalized()), 9)
+        if hit and not (skip and skip(*hit)):
+            byc.setdefault(m(*hit) if callable(m) else m, []).append((p, tuple((Vector(c)-Vector(p)).normalized()), rr.uniform(.8, 1.25)))
+    for mat, spots in byc.items():
+        coat(form, spots, long, wide, mat, lie, bend, .05, n=k, **more)
+
+
+def hoop(form, c, up, n=20, far=3, a0=0, a1=360):
+    """Points where a plane through c with the direction up cuts a form, all around, starting in front."""
+    up = Vector(up).normalized()
+    fore = Vector((0, -1, 0))
+    fore = (fore-up*fore.dot(up)).normalized()
+    side = up.cross(fore)
+    out = []
+    for i in range(n+1):
+        a = rad(a0+(a1-a0)*i/n)
+        d = fore*cos(a)+side*sin(a)
+        hit = S.touch(form, tuple(Vector(c)+d*far), tuple(-d), far)
+        out.append((Vector(hit) if hit else Vector(c), d))
+    return out
+
+
+def belt(form, c, up, wide, m, lift=.03, thick=.06, n=20, a0=0, a1=360, paint=None):
+    """A strap around a form."""
+    up = Vector(up).normalized()
+    rows = [[tuple(p+d*lift) for p, d in hoop(form, Vector(c)+up*w, up, n, 3, a0, a1)] for w in (wide/2, 0, -wide/2)]
+    sheet(rows, thick, m, None, None, paint, 60)
+
+
+def peep(eye, r, look=(.0, 0), turn=12, flat=.86, size=.5, n=11, brow=None, tilt=0, high=1.42, thick=.055):
+    """A pair of eyes, with brows if wanted. tilt turns the inner ends of the brows down (angry) or up."""
+    x, y, z = eye
+    for s in (-1, 1):
+        gaze((s*x, y, z), r, (look[0]-s*.08, look[1]), s*turn, flat, size, n=n)
+        if brow:
+            with at((s*x, y, z), (0, 0, s*turn)):
+                t = s*tilt
+                sweep([(q*r*.9, -r*.5+abs(q)*r*.25, r*(high-.34*q*q)+q*r*t) for q in (-1, -.4, .3, 1)], [thick*.6, thick, thick, thick*.5], brow, 5)
+
+
+def blinks(eye, r, m, turn=12, drop=-10):
+    """The lids as a piece of their own, half shut as modelled."""
+    def build():
+        for s in (-1, 1):
+            with at((s*eye[0], eye[1], eye[2]), (0, 0, s*turn)):
+                with at((0, 0, 0), (drop, 0, 0), (r*1.07, r*1.04, r*1.1)):
+                    lathe([(.95, .0), (1.02, -.03), (1.06, .05), (.9, .5), (.55, .86), (0, 1.0)], m, n=12, angle=80)
+    return build

@@ -127,8 +127,8 @@ function land.Pounce(strike)
 		SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, strike.power >= 3)
 	end
 end
-function land.Burst(strike) -- whatever stands there flies
-	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, true)
+function land.Burst(strike) -- whatever stands there flies, as far as whoever does it is strong enough
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, strike.power or 3)
 end
 function land.Zap() end
 function land.Wrap() end
@@ -136,14 +136,14 @@ function land.Gulp() end
 function land.Abduct() end
 function land.Ambush() end
 function land.Hurl(strike)
-	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, true)
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, strike.power or 3)
 end
 function land.Brew(strike) -- light things get knocked over
 	SmashService.Crush(strike.x, strike.z, strike.radius * 0.5)
 end
 function land.Ball(strike)
 	SmashService.Clear(strike.x, strike.z, strike.radius * 0.6)
-	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, true)
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, strike.power or 3)
 end
 function land.Meteor(strike) -- through the roof and into the floor
 	SmashService.Roof(strike.x, strike.z, 13)

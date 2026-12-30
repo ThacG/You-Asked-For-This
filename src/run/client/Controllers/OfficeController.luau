@@ -1,6 +1,7 @@
 --!strict
 -- What a run takes from the lobby's office: the settings with their gear button, key P and D-pad right, everything that obeys them,
 -- and the colour of the cabin lamps bought in the shop.
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
@@ -62,7 +63,9 @@ function OfficeController.Start()
 	for key, act in {
 		[Enum.KeyCode.P] = handle.toggle,
 		[Enum.KeyCode.DPadRight] = function() -- only opens: inside, the same button pushes a slider. B closes.
-			handle.set(true)
+			if not GuiService.SelectedObject then -- on another screen it moves between the buttons
+				handle.set(true)
+			end
 		end,
 	} do
 		local action, binding = Instance.new("InputAction"), Instance.new("InputBinding")

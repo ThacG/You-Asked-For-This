@@ -106,32 +106,46 @@ def pizza():
 
 
 def burger():
-    lathe([(0, 1.05), (1.2, 1.05), (1.38, 1.18), (1.4, 1.42), (1.3, 1.56), (0, 1.56)], "crust", n=18)
-    r = random.Random(4)
-    bm = bmesh.new()                                                                                 # lettuce with waves
-    n, rows = 36, []
-    for k, z, w in ((1.0, 1.62, 0), (1.5, 1.6, 1), (1.52, 1.68, 1), (1.0, 1.76, 0)):
-        rows.append([bm.verts.new((k * cos(2 * pi * i / n), k * sin(2 * pi * i / n), z + w * .09 * sin(i * 2 * pi / 4 + .6))) for i in range(n)])
-    for a, b in zip(rows, rows[1:]):
-        for i in range(n):
-            bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    emit(bm, "lettuce", 40)
-    lathe([(0, 1.7), (1.36, 1.7), (1.46, 1.8), (1.46, 2.0), (1.36, 2.1), (0, 2.1)], "woodD", n=18)
-    with at((0, 0, 2.12), (0, 0, 12)):                                                                 # cheese, folded over the edge
-        loft([[(-1.2, -1.2, .06), (1.2, -1.2, .06), (1.2, 1.2, .06), (-1.2, 1.2, .06)], [(-1.2, -1.2, 0), (1.2, -1.2, 0), (1.2, 1.2, 0), (-1.2, 1.2, 0)]], "cheese")
-        for a in range(4):
-            with at((0, 0, 0), (0, 0, a * 90 + 45)):
-                plate([(-.4, 0), (.4, 0), (0, -.44)], .05, "cheese", (0, -1.42, .03), (100, 0, 0), 0)
-    lathe([(0, 2.14), (1.3, 2.14), (1.38, 2.22), (1.3, 2.34), (0, 2.34)], "tomato", n=18)
-    lathe([(0, 2.34), (1.36, 2.34), (1.5, 2.5), (1.5, 2.8), (1.32, 3.3), (.9, 3.68), (.4, 3.86), (0, 3.9)], "crust", n=20)
-    for i in range(22):                                                                                     # sesame
-        a, q = r.uniform(0, 360), r.uniform(12, 62)
-        d = Vector((sin(rad(q)) * cos(rad(a)), sin(rad(q)) * sin(rad(a)), cos(rad(q))))
-        if d.y < -.42 and abs(d.x) < .6:
+    """It has seen what happens to burgers."""
+    rr = random.Random(4)
+    lathe([(0, 1.04), (1.1, 1.04), (1.32, 1.12), (1.38, 1.28), (1.33, 1.42), (0, 1.44)], ["autumn:ceramic", "autumn:ceramic", "crust:ceramic", "enamel:food", "enamel:food"], n=24, angle=60)
+    lathe([(1.2, 1.42), (1.4, 1.43), (1.42, 1.49), (1.2, 1.52)], ["berry:ceramic", "coonP:ceramic", "berry:ceramic"], n=24)
+    patty = S.rough(S.pipe((0, 0, 1.7), 1.34, .22), .035, .28, 3)
+    clay(lambda p: patty(p) - .1, (-1.6, -1.6, 1.4), (1.6, 1.6, 2.0), "trunkD:food", 640, None, (), 110, keep=lambda q: abs(q[2] - 1.7) < .19 or np.hypot(q[0], q[1]) > 1.25)
+    grid = []                                                                                    # cheese that has given up at the corners
+    for i in range(8):
+        row = []
+        for j in range(8):
+            x, y = -1.3 + 2.6 * i / 7, -1.3 + 2.6 * j / 7
+            c, q = rad(18), np.hypot(x, y)
+            x, y = x * cos(c) - y * sin(c), x * sin(c) + y * cos(c)
+            k = max(0, q - 1.36)
+            f = (1.36 + .14 * min(1, k * 3)) / q if q > 1.36 else 1
+            row.append((x * f, y * f, 1.94 - k * 1.45))
+        grid.append(row)
+    sheet(grid, .07, "bus:ceramic", None, None, None, 60)
+    lathe([(0, 1.96), (1.3, 1.96), (1.42, 2.02), (1.42, 2.1), (1.3, 2.14), (0, 2.14)], ["tomato:ceramic"] * 2 + ["red:ceramic"] + ["tomato:ceramic"] * 2, n=24, angle=60)
+    n, rows = 56, []
+    for k, (q, z, w) in enumerate(((.95, 2.18, 0), (1.32, 2.2, .3), (1.52, 2.17, .8), (1.62, 2.1, 1.1))):
+        rows.append([((q + .05 * w * sin(i * 2.1)) * sin(2 * pi * i / n), -(q + .05 * w * sin(i * 2.1)) * cos(2 * pi * i / n), z + .1 * w * sin(i * 1.35 + .4 * sin(i))) for i in range(n + 1)])
+    sheet(rows, .04, ["leafB:leaf", "leafB:leaf", "lettuce:leaf"], None, "lettuce:leaf", lambda i, j: i, 60)
+    dome = [(0, 2.2), (1.32, 2.2), (1.47, 2.3), (1.5, 2.56), (1.42, 2.86), (1.22, 3.2), (.9, 3.48), (.5, 3.65), (0, 3.7)]
+    lathe(dome, ["enamel:food", "enamel:food", "crust:ceramic", "autumn:ceramic", "autumn:ceramic", "autumn:ceramic", "autumn:ceramic", "autumn:ceramic"], n=25, angle=70)
+    rs, zs = [q for q, _ in dome[1:]], [z for _, z in dome[1:]]
+    skin_ = lambda x, z: -float(max(np.interp(z, zs, rs) ** 2 - x * x, 0)) ** .5
+    for i in range(48):                                                                                       # sesame
+        a, z = i * 137.5, 3.62 - .92 * (i / 52) ** .8
+        q = float(np.interp(z, zs, rs))
+        x, y = q * sin(rad(a)), -q * cos(rad(a))
+        if y < 0 and abs(x) < .78 and z < 3.32:
             continue
-        ball((d.x * 1.47, d.y * 1.47, 2.62 + d.z * 1.27), (.07, .1, .05), "cream", (0, q, a), 5)
-    mouth(-1.42, 2.02, .42, "worry")
+        ball((x, y, z), (.045, .03, .07), "shell:food", (-70 + (z - 2.6) * 60, rr.uniform(-30, 30), a), 5)
+    top = [(x, 2.3 + .2 * (1 - (x / .4) ** 2)) for x in (-.38, -.28, -.14, 0, .14, .28, .38)]                # worried
+    hole_ = drawing(top + [(.26, 2.25), (.13, 2.31), (0, 2.33), (-.13, 2.31), (-.26, 2.25)])
+    onto(hole_, skin_, "darkred:skin", .02), line([(x, z + .02) for x, z in top], .035, "ink", skin_, 5, 2), line([(-.38, 2.3), (-.26, 2.24), (0, 2.32), (.26, 2.24), (.38, 2.3)], .025, "ink", skin_, 4, 2)
+    with at((-.34, .1, 3.64), (4, -8, 0)):                                                                       # an olive on a stick
+        sweep([(0, 0, -.1), (0, 0, .78)], .028, "woodL", 5), ball((0, 0, .2), (.24, .24, .21), "moss:ceramic", n=11), ball((-.04, -.21, .2), (.08, .05, .08), "red:ceramic", n=8)
+        sheet([[(.03 + .42 * u - (.08 if u == 1 and v == .5 else 0), .05 * sin(u * 5), .5 + .28 * v) for u in (0, .33, .66, 1)] for v in (0, .5, 1)], .025, ["red:cloth", "snow:cloth"], None, None, lambda i, j: (i + j) % 2, 30)
 
 
 def donut():
@@ -147,14 +161,14 @@ def donut():
     def edge(p):                                                                      # how far the icing runs, on the outside and in the hole
         q = p - c
         t, out = np.arctan2(q[:, 2], q[:, 0]), np.hypot(q[:, 0], q[:, 2]) > R
-        return q[:, 1] - np.where(out, -.3 + .15 * np.sin(t * 7 + .6) + .07 * np.sin(t * 4) - .06 * np.sin(t), -.1 + .06 * np.sin(t * 5))
+        return q[:, 1] - np.where(out, -.14 + .15 * np.sin(t * 7 + .6) + .06 * np.sin(t * 4) + .2 * np.sin(t), -.1 + .06 * np.sin(t * 5))
     bites = [S.ball((1.12, -.1, 3.74), .5), S.ball((.7, -.1, 4.0), .3), S.ball((1.46, -.1, 3.4), .3), S.ball((.86, -.5, 3.6), .2), S.ball((1.12, -.5, 3.36), .2)]
     dough, icing = ring(r0, .98), ring(r0 + .065, 1.0)
     far = lambda p: dough(p) + .03
-    clay(S.cut(dough, *bites, k=.02), (-1.6, -.7, .95), (1.6, .7, 4.15), "crust:food", 1250, lambda q: "shell:food" if far(np.array([q], np.float32))[0] < 0 else None, [far], 96)
+    clay(S.cut(dough, *bites, k=.02), (-1.6, -.7, .95), (1.6, .7, 4.15), "crust:food", 1000, lambda q: "shell:food" if far(np.array([q], np.float32))[0] < 0 else None, [far], 96)
     clay(S.cut(inter(icing, edge, lambda p: -dough(p) - .05, k=.07), *bites, k=.02), (-1.65, -.75, .9), (1.65, .4, 4.2), "pink:ceramic", 1550, None, (), 110)
     rr = random.Random(3)
-    for i in range(66):
+    for i in range(70):
         t, q = i * 2.399963, rr.uniform(.7, 2.2)
         x, z = (R + .67 * cos(q)) * cos(t), (R + .67 * cos(q)) * sin(t)
         y = -.665 * sin(q)
@@ -204,22 +218,48 @@ def banana():
 
 
 def taco():
-    for y, m in ((-.3, "crust"), (.3, "crust")):
-        with at((0, y, 0), (5 if y < 0 else -5, 0, 0)):
-            plate(arcpts(1.62, 0, 180, 14, (0, 1.2)), .14, m, (0, .07, 0), UPRIGHT, .05, 1)
-    plate(arcpts(1.46, 0, 180, 12, (0, 1.24)), .44, "woodD", (0, .22, 0), UPRIGHT, .1, 1)
-    r = random.Random(9)
-    for i in range(15):
-        a = 14 + i * 152 / 14
-        x, z = 1.6 * cos(rad(a)), 1.25 + 1.6 * sin(rad(a))
-        m = ("lettuce", "tomato", "lettuce", "cheese", "lettuce")[i % 5]
-        if m == "lettuce":
-            ico((x, r.uniform(-.1, .1), z), (.3, .34, .22), m, 1, .3, 1.2, (0, 90 - a, 0), flat=True, seed=i)
-        else:
-            box((x, r.uniform(-.14, .14), z + .04), (.26, .3, .26), m, .04, (r.uniform(-30, 30), 90 - a, r.uniform(0, 90)), 1)
-    for x, z in ((-.9, 1.7), (.95, 1.9), (.7, 1.45), (-1.1, 2.1), (-.62, 1.42)):
-        ball((x, -.4 - z * .09, z), (.07, .04, .07), "woodL", n=5)
-    mouth(-.56, 1.68, .3, "open")
+    """Folded, and proud of it."""
+    width = lambda z: .2 + .4 * np.sqrt(np.clip((z - 1.08) / 1.6, 0, 1))
+    disc = lambda p: np.hypot(p[:, 0] / 1.06, p[:, 2] - 1.16) - 1.62
+    form = S.cut(inter(disc, plane((0, 0, 1.1), (0, 0, -1)), lambda p: np.abs(p[:, 1]) - width(p[:, 2]), k=.12), lambda p: np.maximum(np.abs(p[:, 1]) - width(p[:, 2]) + .13, 1.32 - p[:, 2]), k=.04)
+    clay(S.rough(form, .012, .35, 2), (-1.85, -.75, 1.0), (1.85, .75, 2.9), "bus:food", 950, None, (), 110)
+    skin_ = lambda x, z: front(form, x, z)
+    spots = [(-1.2, 1.5, .09), (-.86, 1.86, .06), (1.15, 1.6, .1), (.86, 2.12, .07), (-1.3, 1.95, .05), (.62, 1.36, .06), (-.55, 1.35, .05), (1.4, 1.32, .06), (-1.02, 2.2, .07), (-.1, 1.26, .05), (.98, 1.34, .04)]
+    dots(skin_, spots, "autumn:food", .01, 8), dots(skin_, [(x, z, q * .5) for x, z, q in spots[::2]], "woodM:food", .02, 6)
+    rr = random.Random(9)
+    for i in range(11):                                                                                            # what is in it: meat, lettuce, tomato
+        a = rad(12 + i * 15.6)
+        x, z = 1.55 * cos(a), 1.14 + 1.46 * sin(a)
+        ico((x, rr.uniform(-.06, .06), z), (.23, .3, .2), "trunkD:food", 1, .3, 1.3, (0, 90 - math.degrees(a), 0), seed=i) if i in (0, 1, 9, 10) else None
+    for k, y in enumerate((-.26, .22)):
+        grid = []
+        for i in range(45):
+            a = rad(17 + i * 146 / 44)
+            row = []
+            for j, q in enumerate((1.3, 1.66, 1.86)):
+                w = .1 * j * sin(i * .98 + k) * (1.5 if j == 2 else 1)
+                q += .035 * j * sin(i * 1.4 + k) + .06 * j * sin(i * .45 + 2 * k)
+                row.append((q * cos(a) * 1.03, y * (1 + .1 * j) + w * .7, 1.16 + q * sin(a)))
+            grid.append(row)
+        sheet(grid, .03, ["leafB:leaf", "lettuce:leaf"], None, "lettuce:leaf", lambda i, j: j, 70)
+    for x, y, t, q in ((-1.15, -.12, 50, .15), (-.72, .1, 12, .17), (-.3, -.2, 30, .15), (.5, .16, 20, .15), (.98, -.1, -40, .16), (1.32, .08, -50, .13), (-1.42, .1, 62, .13)):
+        z = 1.16 + 1.8 * (max(0, 1 - (x / 1.86) ** 2)) ** .5
+        box((x, y, z), (q * 2,) * 3, "tomato:ceramic", .035, (rr.uniform(-20, 20), t, rr.uniform(0, 60)), 1)
+    for i in range(20):                                                                                               # cheese, from a bag
+        a = rad(rr.uniform(25, 155))
+        x, y, z = 1.8 * cos(a), rr.uniform(-.5, .1), 1.2 + 1.8 * sin(a)
+        d = Vector((rr.uniform(-1, 1), rr.uniform(-.6, .2), rr.uniform(-.8, .2))).normalized() * .2
+        m = Vector((x, y, z))
+        bar(m - d, m + d, .045, "yellow:ceramic", 4)
+    cream = S.join(S.ball((-.5, -.3, 2.84), (.32, .24, .13)), S.path([(-.52, -.52, 2.78), (-.54, -.64, 2.56), (-.54, -.63, 2.34)], [.14, .1, .1], .08), S.ball((-.3, -.44, 2.78), (.16, .14, .12)), k=.14)
+    clay(cream, (-1, -.9, 2.1), (.1, .1, 3.1), "snow:ceramic", 260, None, (), 60)
+    with at((.72, .02, 2.72), (0, 24, 8)):                                                                               # lime
+        plate(arcpts(.46, 0, 180, 12), .2, "leafB:ceramic", (0, .1, 0), UPRIGHT, .03, 1)
+        plate(arcpts(.4, 0, 180, 12), .02, "enamel:ceramic", (0, -.1, .02), UPRIGHT, 0)
+        for k in range(5):
+            a = 18 + k * 36
+            plate([(0.05 * cos(rad(a)), .04 + .05 * sin(rad(a))), (.35 * cos(rad(a - 14)), .03 + .34 * sin(rad(a - 14))), (.35 * cos(rad(a + 14)), .03 + .34 * sin(rad(a + 14)))], .02, "lettuce:ceramic", (0, -.12, .02), UPRIGHT, 0)
+    yell((0, 1.72), .3, .4, skin_)
 
 
 def cake():
@@ -262,20 +302,38 @@ def cake():
 
 
 def icecream():
-    lathe([(0, 1.0), (.5, 1.0), (.62, 1.3), (.95, 2.3), (1.06, 2.42), (1.06, 2.62), (.9, 2.66), (0, 2.66)], ["crust", "crust", "crust", "woodL", "woodL", "woodL", "woodL"], n=14)
-    for i in range(9):                                                                                               # the waffle
-        a = 2 * pi * i / 9
+    """Three scoops, no regrets."""
+    rows = [(0, .98), (.24, 1.0), (.36, 1.12), (.56, 1.42), (.92, 2.3), (1.1, 3.08), (1.15, 3.32), (1.08, 3.4), (.9, 3.36), (0, 3.3)]
+    lathe(rows, "straw:food", n=22, angle=60)
+    rs, zs = [q for q, _ in rows[1:7]], [z for _, z in rows[1:7]]
+    rad_ = lambda z: float(np.interp(z, zs, rs))
+    for i in range(11):                                                                                                 # the waffle
         for d in (-1, 1):
-            sweep([((.5 + .115 * j) * cos(a + d * j * .13) * 1.02, (.5 + .115 * j) * sin(a + d * j * .13) * 1.02, 1.06 + j * .31) for j in range(5)], .035, "woodL", 4)
-    ball((0, 0, 3.05), (1.12, 1.08, .85), "noteP", n=16)
-    for i in range(9):
-        a = 2 * pi * i / 9
-        ball((cos(a) * .96, sin(a) * .93, 2.66 - .08 * (i % 3)), (.3, .3, .22 + .08 * (i % 3)), "noteP", n=8)
-    ball((.12, .1, 3.98), (.86, .84, .7), "cream", n=14)
-    sweep(curve([(-.3, .1, 4.62), (.1, -.32, 4.58), (.62, -.5, 4.2), (.78, -.5, 3.8)], 3), [.16, .2, .22, .2, .17, .15, .13, .14, .1], "coffee", 7)
-    ball((.1, .1, 4.7), .2, "red", n=10), sweep([(.1, .1, 4.86), (.2, .1, 5.1)], .03, "darkgreen", 4)
-    with at((-.55, .4, 4.4), (14, -30, 0)):
-        tube((0, 0, 0), .07, .16, .9, "woodM", b=.02, n=8)
+            sweep([((rad_(z) + .012) * sin(2 * pi * i / 11 + d * (z - 1.9) * .62), -(rad_(z) + .012) * cos(2 * pi * i / 11 + d * (z - 1.9) * .62), z) for z in (1.9, 2.25, 2.6, 2.95, 3.3)], .03, "autumn:food", 4)
+    lathe([(.24, .96), (.4, 1.1), (.61, 1.42), (.83, 1.96), (.85, 2.02), (.78, 2.02)], "enamel:paper", n=22, angle=60)          # paper
+    for z in (1.58, 1.74):
+        n = 22
+        sheet([[((np.interp(z + w + .12 * sin(2 * pi * j / n), (1.1, 1.42, 1.96), (.4, .61, .83)) + .014) * sin(2 * pi * j / n), -(np.interp(z + w + .12 * sin(2 * pi * j / n), (1.1, 1.42, 1.96), (.4, .61, .83)) + .014) * cos(2 * pi * j / n), z + w + .12 * sin(2 * pi * j / n)) for j in range(n + 1)] for w in (0, .07)], .012, "red:paper")
+    scoops = (("pink:food", (-.5, .02, 3.72), .74, 5, "patch:food"), ("mint:food", (.58, .06, 3.7), .64, 9, "trunkD:food"), ("shell:food", (.02, .12, 4.3), .7, 2, None))
+    for m, c, q, seed, bits in scoops:
+        skirt = [S.ball((c[0] + q * .92 * sin(a), c[1] - q * .92 * cos(a), c[2] - q * .42 - .06 * sin(a * 3 + seed)), .17) for a in (2 * pi * i / 9 for i in range(9))]
+        drips = [S.rod((c[0] + q * sin(a), c[1] - q * cos(a), c[2] - q * .4), (c[0] + q * 1.0 * sin(a), c[1] - q * 1.0 * cos(a), c[2] - q * .4 - l), .12, .1) for a, l in (((-1.3, .5), (-.75, .3)) if seed == 5 else ((1.2, .42),) if seed == 9 else ())]
+        form = S.rough(S.join(S.ball(c, (q, q, q * .92)), *skirt, *drips, k=.13), .018, .22, seed)
+        clay(form, [v - q - .3 for v in c[:2]] + [c[2] - q - .4], [v + q + .3 for v in c[:2]] + [c[2] + q + .2], "noteG:food" if m[0] == "m" else m, 440, None, (), 76)
+        if bits:
+            for p_, way in around(c, (2, 2, 2), [(50, 4, -60, 200), (20, 5, -90, 130), (-6, 4, -90, 100)]):
+                hit = S.touch(form, p_, way, 9)
+                if hit and hit[2] > 3.3:
+                    ball(hit, (.055, .055, .045), bits, (rnd.uniform(0, 90), 0, rnd.uniform(0, 90)), 4)
+    c = (.02, .12, 4.3)
+    sauce = S.join(inter(S.ball(c, (.75, .75, .7)), plane((0, 0, 4.62), (0, 0, -1)), k=.08), *[S.path([(c[0] + .62 * sin(a), c[1] - .62 * cos(a), 4.64), (c[0] + .74 * sin(a), c[1] - .74 * cos(a), 4.42), (c[0] + .74 * sin(a), c[1] - .74 * cos(a), 4.42 - l)], [.11, .1, .085], .06) for a, l in ((-1.1, .2), (-.35, .34), (.5, .12), (1.2, .3), (2.2, .2), (3.1, .3), (4.1, .16))], k=.08)
+    clay(sauce, (-.95, -.9, 3.8), (1, 1.1, 5.1), "trunkD:ceramic", 600, None, (), 80)
+    ball((.02, .08, 5.1), (.2, .2, .19), "red:ceramic", n=12), sweep(curve([(.02, .08, 5.24), (.08, .06, 5.42), (.24, .04, 5.48)], 2), .024, "darkred", 5), ball((-.05, -.08, 5.16), (.04, .02, .05), "snow:ceramic", n=4)
+    with at((.78, .3, 3.9), (-6, 24, 0)):                                                                                       # a wafer
+        cyl((0, 0, .5), .13, 1.2, "straw:food", b=.02, n=8)
+        for k in range(4):
+            sweep([(.135 * cos(a), .135 * sin(a), .0 + k * .28 + a * .05) for a in (2 * pi * i / 9 for i in range(10))], .035, "trunk:food", 4)
+    smile((0, 2.62), .24, lambda x, z: -float(max(rad_(z) ** 2 - x * x, 0)) ** .5 - .05)
 
 
 def cheese():
@@ -344,19 +402,38 @@ def phone():
 
 
 def toilet():
-    lathe([(0, 1.0), (.62, 1.0), (.66, 1.1), (.6, 1.4), (.78, 1.75), (1.12, 2.1), (1.18, 2.3), (0, 2.3)], "ceramic", (0, -.3, 0), n=18, scale=(1, 1.12, 1))
-    with at((0, -.3, 2.3), (0, 0, 0), (1, 1.12, 1)):
-        tube((0, 0, 0), .74, 1.22, .16, "white", b=.06, n=20)
-        lathe([(.76, .04), (0, .04)], "noteB", n=18)
-    ball((.2, -.7, 2.36), (.2, .14, .05), "snow", n=7)
-    with at((0, .72, 0)):
-        rbox((0, .2, 2.0), (2.1, .8, 1.8), "ceramic", .18, .1, seg=3, bseg=2), rbox((0, .2, 3.76), (2.3, .98, .24), "white", .2, .08, seg=3, bseg=1)
-        cyl((0, .2, 4.03), .2, .1, "chrome", b=.03, n=10)
-    with at((0, .5, 2.46), (4, 0, 0)):                                                                 # the lid is its forehead
-        plate([(1.12 * cos(rad(a)), .78 + 1.0 * sin(rad(a))) for a in range(0, 360, 20)], .14, "white", (0, .1, 0), UPRIGHT, .05, 1)
-    sweep(curve([(.7, -.9, 2.42), (.82, -1.42, 2.36), (.8, -1.6, 1.9), (.86, -1.56, 1.4)], 3), [.2] * 10, "snow", section=[(1, .1), (-1, .1), (-1, -.1), (1, -.1)], angle=30)     # paper, stuck to it
+    """Nobody asks how its day was."""
+    c = "ceramic:ceramic"
+    lathe([(.6, 1.0), (.68, 1.0), (.72, 1.08), (.62, 1.3), (.66, 1.55), (.9, 1.86), (1.14, 2.12), (1.2, 2.32), (1.12, 2.38), (.8, 2.36), (.7, 2.2), (0, 2.12)], [c] * 10 + ["water:ceramic"], (0, -.3, 0), n=26, scale=(1, 1.14, 1), angle=50)
+    with at((0, -.3, 2.36), (0, 0, 0), (1, 1.14, 1)):
+        lathe([(.76, .04), (.8, .0), (1.2, .0), (1.25, .05), (1.25, .12), (1.18, .17), (.84, .17), (.76, .12), (.76, .04)], "ceramic:plastic", n=26, angle=45), lathe([(.78, .03), (0, .03)], "water:ceramic", n=20)
+    for x, y, q in ((.2, -.72, .15), (-.18, -.6, .1), (.42, -.5, .08), (-.36, -.86, .075), (.02, -.98, .065)):                      # bubbles
+        ball((x, y, 2.42 + q * .5), q, "shell:ceramic" if q > .1 else "snow:ceramic", n=9)
+    tank = S.block((0, .98, 2.78), (2.16, .84, 1.72), .16)
+    clay(S.join(tank, S.block((0, .5, 1.9), (1.2, .8, 1.3), .2), k=.15), (-1.2, .1, 1.1), (1.2, 1.5, 3.8), c, 330, None, (), 72)
+    rbox((0, .98, 3.62), (2.34, .98, .24), c, .22, .09, seg=3, bseg=2)
+    with at((-.72, .5, 3.3)):                                                                                                       # the handle
+        cyl((0, 0, 0), .12, .12, "chrome", UPRIGHT, .03, 10), sweep([(0, -.08, 0), (-.16, -.12, -.01), (-.36, -.12, -.04)], [.05, .05, .07], "chrome", 7)
+    with at((0, .44, 2.44), (-4, 0, 0)):                                                                                              # the lid is its forehead
+        lid_ = [(1.13 * sin(a) * (1 - .06 * cos(a)), .84 - .98 * cos(a)) for a in (2 * pi * i / 28 for i in range(28))]
+        plate(lid_, .17, "ceramic:plastic", (0, .1, 0), UPRIGHT, .06, 2)
+        plate([(x * .84, .84 + (z - .84) * .84) for x, z in lid_], .02, c, (0, -.07, 0), UPRIGHT, .015, 1)
     for s in (-1, 1):
-        cyl((s * .4, .3, 2.5), .1, .3, "chrome", (0, 90, 0), .03, 8)
+        rbox((s * .42, .3, 2.44), (.26, .24, .2), "ceramic:plastic", .08, .05, seg=2)
+    rr = random.Random(2)
+    lathe([(.6, 1.02), (1.1, 1.0), (1.2, 1.08), (1.14, 1.2), (1.0, 1.24), (.6, 1.2)], "pink:fur", (0, -.3, 0), n=20, scale=(1, 1.12, 1), angle=80)
+    for k, (q, z, n) in enumerate(((1.18, 1.1, 17), (1.04, 1.22, 4))):                                                                       # its bath mat
+        for i in range(n):
+            a = 2 * pi * (i + .5 * k) / n
+            ico(((q + rr.uniform(-.03, .03)) * sin(a), -.3 - (q + rr.uniform(-.03, .03)) * 1.12 * cos(a), z + rr.uniform(-.03, .03)), (.15, .15, .1), "pink:fur" if (i + k) % 3 else "noteP:fur", 0, rot=(0, 0, i * 40), seed=i)
+    with at((1.12, -.78, 1.98), (0, 0, 48)):                                                                                             # paper
+        sweep(curve([(-.36, .14, .1), (-.4, -.16, .12), (-.34, -.2, 0), (0, -.2, 0), (.36, -.2, 0)], 2), .04, "chrome", 6)
+        tube((-.28, -.2, 0), .07, .21, .54, "snow:paper", (0, 90, 0), .02, 14)
+        sheet([[(-.27 + .52 * u, -.2 - .215 + .02 * sin(v * 6), .02 - v * .72 - (.05 * (round(u * 4) % 2) if v == 1 else 0)) for u in (0, .25, .5, .75, 1)] for v in (0, .3, .6, 1)][::-1], .02, "snow:paper")
+    with at((-1.16, .72, 2.0), (0, 0, 0)):                                                                                                  # for emergencies
+        cyl((0, 0, .72), .075, 1.62, "woodL", b=.04, n=9), lathe([(.09, .1), (.14, .02), (.16, -.1), (.36, -.24), (.42, -.42), (.36, -.5), (.3, -.46), (0, -.34)], "red:rubber", n=16, angle=50)
+        torus((.04, 0, .86), .13, .05, "leatherL", n=10, k=5), box((.0, -.14, .86), (.16, .06, .16), "brass", .02, seg=1)
+    yell((0, 2.84), .25, .27, lambda x, z: .34 + (z - 2.44) * .07)
 
 
 def money():
@@ -418,7 +495,7 @@ def diamond():
         for i in range(5):
             a = 2 * pi * i / 5
             ball((.53 * sin(a), -.53 * cos(a), .74), .075, "gold", n=8), ball((.44 * sin(a + .6), -.44 * cos(a + .6), .08), (.05, .05, .05), "red:ceramic", n=6)
-    for x, y, z, k in ((1.36, -.62, 2.96, .3), (-1.12, -.98, 2.36, .24)):                                                                        # the light catches it
+    for x, y, z, k in ((-1.12, -.98, 2.36, .26),):                                                                        # the light catches it
         plate([(k * (1 if i % 2 == 0 else .2) * sin(rad(45 * i)) * (1 if i % 4 == 0 else .75), k * 1.2 * (1 if i % 2 == 0 else .2) * cos(rad(45 * i))) for i in range(8)], .05, "snow:ceramic", (x, y, z), (90, 0, math.degrees(math.atan2(x, -y))), 0)
     cone = lambda x, z: -float(np.interp(z, (1.78, 2.62), (.9, 1.58))) * (1 - .1 * abs(x))
     smile((0, 2.24), .22, cone, .8)

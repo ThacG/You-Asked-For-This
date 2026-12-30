@@ -14,7 +14,7 @@ export type Fate = {
 	landX: number, landZ: number, w: number, d: number, -- the middle and the size of what ends up on the floor
 }
 export type Rect = { x: number, z: number, w: number, d: number }
-export type Breach = { wall: Rect, gone: Rect, left: { Rect } } -- a wall, the piece that is missing now, and what still stands
+export type Breach = { wall: Rect, gone: Rect, left: { Rect }, outX: number?, outZ: number?, home: number? } -- a wall, the piece that is missing now, and what still stands. out: nothing but the end of the map is behind it. home: this whole house came down
 type Watched = { floor: any, base: { boolean }, body: number, ignore: { [string]: boolean }, wide: boolean }
 export type State = {
 	plan: any, layout: any, broken: { [number]: boolean }, watched: { Watched }, random: Random,
@@ -22,7 +22,7 @@ export type State = {
 	sight: { boolean }?, breached: boolean,
 }
 
--- Light things fly at a touch. Firm ones only give way to something heavy. Tall ones tip over. Fixed ones hold the roof up.
+-- Light things fly at a touch. Firm ones only give way to something heavy. Tall ones tip over. Fixed ones only give way to the strongest.
 Smash.Class = {
 	Basket = "Light", Display = "Light", Crate = "Light", Chair = "Light", Boxes = "Light", Plant = "Light", Cooler = "Light",
 	Trolleys = "Firm", Pallet = "Firm", Till = "Firm", Counter = "Firm", Freezer = "Firm", Desk = "Firm", Table = "Firm", Copier = "Firm", Cubicle = "Firm", HalfWall = "Firm",
@@ -32,12 +32,14 @@ Smash.Class = {
 for kind, row in Furniture.List do
 	Smash.Class[kind] = row.class
 end
--- Even a kaiju leaves these standing: natural rock, houses with a floor of their own, and what a place needs for its own act.
+-- Everything on a map can break. This is how strong something has to be for the heavy things, 3 for whatever is not listed. The pyramid
+-- and a dig only lose chips, because a contract can need them.
 Smash.Rock = {
-	DesertRock = true, DesertSlab = true, Hoodoo = true, MesaEdgeA = true, MesaEdgeB = true, RockArch = true, StoneHead = true,
-	Pyramid = true, DesertTemple = true, TradingPost = true, DesertWell = true, DigMound = true, MossBoulder = true, BeachRock = true,
-} :: { [string]: boolean }
-Smash.Weight = { Light = 0, Firm = 1, Tall = 1, Fixed = math.huge } :: { [string]: number }
+	DesertRock = 2, DesertSlab = 2, MossBoulder = 2, BeachRock = 2, SeaweedRock = 2, TidePool = 2,
+	Hoodoo = 3, RockArch = 3, StoneHead = 3, DesertWell = 3, SmileStone = 3,
+	Lighthouse = 4, ShipWreck = 4, OldBus = 4, Pyramid = math.huge, DigMound = math.huge,
+} :: { [string]: number }
+Smash.Weight = { Light = 0, Firm = 1, Tall = 1, Fixed = 2 } :: { [string]: number }
 -- What a monster can do to a building, see power in Fit: 1 pushes small things aside, 2 breaks furniture in a charge,
 -- 3 runs through inner walls, 4 comes through the roof and nothing stops it. A charge goes through this much and is stopped by the next thing.
 Smash.Force = { 0, 1, 2, math.huge }
@@ -53,6 +55,15 @@ end
 
 function Smash.class(state: State, index: number): Class
 	return Smash.Class[state.plan.things[index].kind] or "Firm"
+end
+
+-- How strong something has to be to break this kind of heavy thing.
+function Smash.need(kind: string): number
+	return Smash.Rock[kind] or 3
+end
+
+local function strength(mighty: (boolean | number)?): number
+	return if mighty == true then 4 elseif type(mighty) == "number" then mighty else 0
 end
 
 -- The same map without the things of some classes: what the ground looks like to something that runs straight through them.
@@ -185,12 +196,35 @@ end
 
 local STUB = 3 -- a piece of wall shorter than this falls over with the rest
 
--- Knocks a hole into every inner wall that is in the way. Outer walls, moving walls and the walls around the capsule hold.
-function Smash.breach(state: State, hole: Rect): { Breach }
+local HOUSE = 24 -- the walls of a house are no further than this from its middle
+
+local function house(state: State, wall: Rect): number?
+	local best, close = nil :: number?, HOUSE
+	for i, home in state.plan.homes or {} do
+		local far = math.sqrt((home.x - wall.x) ^ 2 + (home.z - wall.z) ^ 2)
+		if far < close then
+			best, close = i, far
+		end
+	end
+	return best
+end
+
+-- Knocks a hole into every wall that is in the way. Moving walls and the walls around the capsule hold. Power 4 also opens the outer
+-- walls of a building, where SmashService puts an edge nobody sees, and brings a whole house down.
+function Smash.breach(state: State, hole: Rect, power: number?): { Breach }
 	local done: { Breach } = {}
+	local all = (power or 4) >= 4
+	local fallen: { [number]: boolean } = {}
 	for _, wall in table.move(state.walls, 1, state.fixed, 1, {}) do
 		local alongX = wall.w >= wall.d
 		if math.abs(wall.x - hole.x) >= (wall.w + hole.w) / 2 or math.abs(wall.z - hole.z) >= (wall.d + hole.d) / 2 then
+			continue
+		elseif (wall :: any).firm then
+			local home = if all then house(state, wall) else nil
+			local at = home and state.plan.homes[home]
+			if home and at and not fallen[home] and math.sqrt(at.x ^ 2 + at.z ^ 2) - 14 > Smash.Keep then
+				fallen[home] = true
+			end
 			continue
 		end
 		local middle, half = if alongX then wall.x else wall.z, math.max(wall.w, wall.d) / 2
@@ -205,7 +239,8 @@ function Smash.breach(state: State, hole: Rect): { Breach }
 		local centre = (from + to) / 2
 		local x, z = if alongX then centre else wall.x, if alongX then wall.z else centre
 		local offX, offZ = if alongX then 0 else 2, if alongX then 2 else 0
-		if to <= from or (wall :: any).firm or z < 2 or math.sqrt(x * x + z * z) - (to - from) / 2 < Smash.Keep or not indoors(state, x - offX, z - offZ) or not indoors(state, x + offX, z + offZ) then
+		local before, behind = indoors(state, x - offX, z - offZ), indoors(state, x + offX, z + offZ)
+		if to <= from or z < 2 or math.sqrt(x * x + z * z) - (to - from) / 2 < Smash.Keep or not (before or behind) or (before ~= behind and (not all or state.plan.land)) then
 			continue
 		end
 		local gone: Rect = { x = x, z = z, w = if alongX then to - from else wall.w, d = if alongX then wall.d else to - from }
@@ -216,7 +251,17 @@ function Smash.breach(state: State, hole: Rect): { Breach }
 			table.insert(state.walls, 1, piece)
 			state.fixed += 1
 		end
-		table.insert(done, { wall = wall, gone = gone, left = left })
+		local out = if before == behind then 0 elseif before then 1 else -1
+		table.insert(done, { wall = wall, gone = gone, left = left, outX = if out == 0 then nil else math.sign(offX) * out, outZ = if out == 0 then nil else math.sign(offZ) * out })
+	end
+	for i = state.fixed, 1, -1 do
+		local wall = state.walls[i]
+		local home = if (wall :: any).firm then house(state, wall) else nil
+		if home and fallen[home] then
+			table.remove(state.walls, i)
+			state.fixed -= 1
+			table.insert(done, { wall = wall, gone = wall, left = {}, home = home })
+		end
 	end
 	if #done > 0 then
 		state.breached = true
@@ -252,6 +297,20 @@ function Smash.ground(state: State, blocked: { boolean }, gone: Rect, body: numb
 		end
 	end
 	return blocked
+end
+
+-- How deep a strip of ground fits outside this hole before the next room begins.
+function Smash.outside(state: State, breach: Breach, most: number): number
+	local gone, outX, outZ = breach.gone, breach.outX or 0, breach.outZ or 0
+	local half = math.max(gone.w, gone.d) / 2 + 2
+	for deep = 2, most, 2 do
+		for _, side in { -half, -half / 2, 0, half / 2, half } do
+			if indoors(state, gone.x + outX * deep + math.abs(outZ) * side, gone.z + outZ * deep + math.abs(outX) * side) then
+				return deep - 2
+			end
+		end
+	end
+	return most
 end
 
 -- Everything still standing that a body at this spot touches.
@@ -304,9 +363,10 @@ local function gone(state: State, index: number, class: Class)
 end
 
 -- Breaks one thing, pushed along dx, dz. charge: hard enough to take others with it. Returns what happens to everything involved.
--- mighty: nothing that people built is safe, nor are trees. Rock is, see Smash.Rock.
-function Smash.hit(state: State, index: number, dx: number, dz: number, charge: boolean?, mighty: boolean?): { Fate }
+-- mighty: how strong it was, for heavy things, see Smash.Rock. True means as strong as it gets.
+function Smash.hit(state: State, index: number, dx: number, dz: number, charge: boolean?, mighty: (boolean | number)?): { Fate }
 	local fates: { Fate } = {}
+	local strong = strength(mighty)
 	local long = math.sqrt(dx * dx + dz * dz)
 	if long < 1e-3 then
 		local turn = state.random:NextNumber(0, math.pi * 2)
@@ -316,7 +376,7 @@ function Smash.hit(state: State, index: number, dx: number, dz: number, charge: 
 
 	local function hurt(i: number, wayX: number, wayZ: number, wait: number, link: number)
 		local thing, class = state.plan.things[i], Smash.class(state, i)
-		if state.broken[i] or (class == "Fixed" and (not mighty or Smash.Rock[thing.kind])) then
+		if state.broken[i] or (class == "Fixed" and strong < Smash.need(thing.kind)) then
 			return
 		end
 		gone(state, i, class)
@@ -400,8 +460,10 @@ function Smash.ram(state: State, mind: any, floor: any, x: number, z: number, bo
 	for _, index in Smash.touching(state, cellX, cellZ, body) do
 		local class = Smash.class(state, index)
 		local weight = Smash.Weight[class]
-		if state.broken[index] or (weight > 0 and (not charge or power < 2)) or class == "Fixed" then
+		if state.broken[index] or (weight > 0 and (not charge or power < 2)) or (class == "Fixed" and power < Smash.need(state.plan.things[index].kind)) then
 			continue
+		elseif class == "Fixed" and power == 2 then -- a small rock takes all it has
+			spend(1)
 		elseif weight > 0 then
 			spend(weight)
 		end
@@ -410,12 +472,12 @@ function Smash.ram(state: State, mind: any, floor: any, x: number, z: number, bo
 		if class == "Light" then -- to the side it was hit from
 			wayX, wayZ = wayX * 8 + thing.x - mind.x, wayZ * 8 + thing.z - mind.z
 		end
-		for _, fate in Smash.hit(state, index, wayX, wayZ, true) do
+		for _, fate in Smash.hit(state, index, wayX, wayZ, true, power) do
 			table.insert(fates, fate)
 		end
 	end
 	if charge and power >= 3 and not stopped then
-		breaches = Smash.breach(state, { x = cellX, z = cellZ, w = body * 2 + 1, d = body * 2 + 1 })
+		breaches = Smash.breach(state, { x = cellX, z = cellZ, w = body * 2 + 1, d = body * 2 + 1 }, power)
 		if #breaches > 0 then
 			spend(1)
 		end
@@ -425,15 +487,19 @@ function Smash.ram(state: State, mind: any, floor: any, x: number, z: number, bo
 end
 
 -- Everything within reach of something that comes down from above.
-function Smash.crush(state: State, x: number, z: number, radius: number, mighty: boolean?): { Fate }
-	local fates = {}
+-- Also returns what only lost a few chips.
+function Smash.crush(state: State, x: number, z: number, radius: number, mighty: (boolean | number)?): ({ Fate }, { number })
+	local fates, chips = {}, {}
 	for _, index in Smash.touching(state, x, z, radius * 0.8) do
 		local thing = state.plan.things[index]
+		if Smash.Rock[thing.kind] == math.huge and strength(mighty) >= 3 then
+			table.insert(chips, index)
+		end
 		for _, fate in Smash.hit(state, index, thing.x - x, thing.z - z, false, mighty) do
 			table.insert(fates, fate)
 		end
 	end
-	return fates
+	return fates, chips
 end
 
 -- Is this spot under what a fate leaves on the floor?

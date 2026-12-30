@@ -394,22 +394,26 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 
 	-- Safe buildings: too narrow a door for anything that hunts, and a mint frame that says so.
 	local glow = { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false }
+	local shelters: { Folder } = {} -- in the order of the plan. The strongest can bring one down, see SmashService.
 	for _, one in plan.homes do
+		local home = Instance.new("Folder")
+		home.Name, home.Parent = "Thing", places[one.room]
+		table.insert(shelters, home)
 		local at = place(Vector3.new(one.x, FEET, one.z)) * CFrame.Angles(0, -math.atan2(one.outX, one.outZ), 0)
-		piece(places[one.room], one.kind, at, true)
+		piece(home, one.kind, at, true)
 		if ShopDress.Has(one.kind, "Glow_mint") then -- the model brings its own frame and lamps
-			local sun = block(places[one.room], "Bulb", Vector3.one, at * CFrame.new(0, 10, 0), INK, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
+			local sun = block(home, "Bulb", Vector3.one, at * CFrame.new(0, 10, 0), INK, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
 			local light = Instance.new("PointLight")
 			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC98A"), 34, 1.4, false, sun
 			continue
 		end
 		for _, side in { -1, 1 } do
-			block(places[one.room], "Frame", Vector3.new(0.3, DOOR, 1.3), at * CFrame.new(side * 2.86, DOOR / 2, PORCH), FRAME, glow)
-			local bulb = block(places[one.room], "Bulb", Vector3.new(0.8, 0.8, 0.8), at * CFrame.new(side * 9, 9.4, -2), Color3.fromHex("FFD08A"), { Material = Enum.Material.Neon, Shape = Enum.PartType.Ball, CanCollide = false, CanQuery = false, CastShadow = false })
+			block(home, "Frame", Vector3.new(0.3, DOOR, 1.3), at * CFrame.new(side * 2.86, DOOR / 2, PORCH), FRAME, glow)
+			local bulb = block(home, "Bulb", Vector3.new(0.8, 0.8, 0.8), at * CFrame.new(side * 9, 9.4, -2), Color3.fromHex("FFD08A"), { Material = Enum.Material.Neon, Shape = Enum.PartType.Ball, CanCollide = false, CanQuery = false, CastShadow = false })
 			local light = Instance.new("PointLight")
 			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC98A"), 26, 1.3, false, bulb
 		end
-		block(places[one.room], "Frame", Vector3.new(6, 0.3, 1.3), at * CFrame.new(0, DOOR - 0.15, PORCH), FRAME, glow)
+		block(home, "Frame", Vector3.new(6, 0.3, 1.3), at * CFrame.new(0, DOOR - 0.15, PORCH), FRAME, glow)
 	end
 
 	-- Mint arrows, always the straight way home. And a light over the capsule that can be seen from everywhere.
@@ -474,7 +478,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = 12,
-		id = id, gadgets = gadgets, rooms = places, tomb = room,
+		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters,
 	}
 end
 

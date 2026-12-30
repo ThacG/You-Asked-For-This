@@ -16,6 +16,10 @@ local HandsController = require(script.Parent:WaitForChild("HandsController"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Rigs = require(script.Parent.Parent:WaitForChild("Rigs"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
+local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
+local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
+local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
 
 local CreatureController = {}
 
@@ -64,7 +68,7 @@ local function torch(pieces: { Piece }, lamp: any): Torch?
 	end
 	local light = Instance.new("SpotLight")
 	light.Face, light.Range, light.Angle, light.Brightness = Enum.NormalId.Back, if lamp then lamp.range else 58, if lamp then lamp.angle else 46, 5
-	light.Shadows, light.Parent = UserInputService.PreferredInput ~= Enum.PreferredInput.Touch, lens
+	light.Shadows, light.Parent = Obey.look().lamps == "All" and UserInputService.PreferredInput ~= Enum.PreferredInput.Touch, lens
 	local from, to = Instance.new("Attachment"), Instance.new("Attachment")
 	from.Position, to.Position = Vector3.new(0, 0, 0.1), Vector3.new(0, -3, 24)
 	from.Parent, to.Parent = lens, lens
@@ -112,6 +116,39 @@ local function feather(at: Vector3, ground: number, color: Color3?)
 	TweenService:Create(part, TweenInfo.new(4, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, 0, false, 26), { Transparency = 1 }):Play()
 end
 
+-- The sound in words, for whoever cannot hear it well: who, what and from which side.
+local heard: { [string]: string } = { Step = "footsteps", Breath = "breathing", Roar = "roar" }
+local words: TextLabel?
+local saidAt = 0
+local function caption(animal: Animal, kind: string, far: number, echo: boolean?)
+	local me, now = Players.LocalPlayer, os.clock()
+	if echo or not Settings.of(me, "Captions") or now - saidAt < (if kind == "Step" or kind == "Breath" then 2.5 else 0.6) then
+		return
+	end
+	local camera = workspace.CurrentCamera
+	local way = camera.CFrame:PointToObjectSpace(animal.body.Position)
+	if way.Magnitude > far then
+		return
+	end
+	saidAt = now
+	local label = words
+	if not label then
+		local gui = Kit.gui("RunCaptions", 3)
+		label = Ui.make("TextLabel", { Name = "Caption", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0.74, 0), Size = UDim2.fromOffset(340, 30), BackgroundColor3 = Kit.CHARCOAL, BackgroundTransparency = 0.25, TextColor3 = Kit.IVORY, FontFace = Kit.PLAIN, TextSize = 17 * Ui.text() }, gui) :: TextLabel
+		words = label
+	end
+	local side = if math.abs(way.X) < -way.Z then "ahead" elseif math.abs(way.X) < way.Z then "behind you" elseif way.X > 0 then "to the right" else "to the left"
+	local who = tostring(animal.body.Parent and animal.body.Parent.Name or "Something")
+	local shown = label :: TextLabel
+	shown.Text, shown.Visible = `[{who}: {heard[kind] or string.lower(kind)}, {side}]`, true
+	shown.TextSize = 17 * Ui.text()
+	task.delay(2.2, function()
+		if saidAt == now then
+			shown.Visible = false
+		end
+	end)
+end
+
 local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?)
 	local sound = animal.art.sounds[kind]
 	if kind ~= "Step" and kind ~= "Breath" then
@@ -123,7 +160,8 @@ local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?
 	animal.voice:SetDistanceAttenuation({ [0] = 1, [sound[3] * 0.2] = 0.75, [sound[3]] = 0 })
 	local player = Instance.new("AudioPlayer")
 	local take = sound[4] and math.random(sound[4]) or 1 -- some have several files: Name, Name2
-	player.Volume, player.PlaybackSpeed = sound[2] * (soft or 1), (0.94 + math.random() * 0.14) * (animal.art.pitch or 1) / math.sqrt(animal.scale) -- small ones have small voices
+	caption(animal, kind, sound[3], echo)
+	player.Volume, player.PlaybackSpeed = sound[2] * (soft or 1) * Settings.of(Players.LocalPlayer, "Creatures") / 100, (0.94 + math.random() * 0.14) * (animal.art.pitch or 1) / math.sqrt(animal.scale) -- small ones have small voices
 	Art.hear(player, if take > 1 then `{sound[1]}{take}` else sound[1])
 	local wire = Instance.new("Wire")
 	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, animal.voice, player
@@ -153,7 +191,7 @@ local function add(model: Model)
 	voice.Parent = body
 	local animal: Animal = {
 		scale = scale, echo = (model.Parent :: Instance):GetAttribute("Echoes") == true, rage = model:GetAttribute("Rage") == true, model = model, body = body, kind = kind, art = look, shimmer = nil, warning = nil, torch = torch(pieces, look.lamp), stars = nil, steps = 0, breath = 0, pieces = pieces, at = body.CFrame, phase = 0, clock = 0, since = 0, mode = "", say = -9, feather = body.Position, voice = voice,
-		pose = {}, seed = random:NextNumber(0, 60), near = 999, freeze = 0, heldAt = 0, rig = if look.rig then Rigs.All[look.rig] else nil, tall = 1, first = scale, fade = 0,
+		pose = {}, seed = random:NextNumber(0, 60), near = 999, freeze = 0, heldAt = 0, rig = if look.rig then Rigs.All[look.rig] else nil, tall = if model:GetAttribute("Build") then 0 else 1, first = scale, fade = 0,
 	}
 	animals[model] = animal
 	if look.glow then -- or nobody would see it in the dark
@@ -491,9 +529,11 @@ local function live(animal: Animal, before: string, feet: CFrame, speed: number)
 	if steps ~= animal.steps then
 		animal.steps = steps
 		if speed > 1 and mode ~= "Air" then
-			speak(animal, "Step", if mode == "Chase" then 1 else 0.6)
-			if animal.art.heavy then -- you feel it before you see it
-				MoodController.Thump(math.clamp(1 - (workspace.CurrentCamera.CFrame.Position - feet.Position).Magnitude / 45, 0, 1) * animal.art.heavy)
+			local size = if animal.model:GetAttribute("Size") then animal.scale else 1 -- how big it is can be heard from afar
+			speak(animal, "Step", (if mode == "Chase" then 1 else 0.6) * math.clamp(size, 0.7, 1.6))
+			local heavy = (animal.art.heavy or (if size > 1.2 then 0.35 else 0)) * math.clamp(size, 0.5, 1.6)
+			if heavy > 0 then -- you feel it before you see it
+				MoodController.Thump(math.clamp(1 - (workspace.CurrentCamera.CFrame.Position - feet.Position).Magnitude / (45 * math.max(1, size)), 0, 1) * heavy)
 			end
 			if kind == "Shark" then -- it pushes the floor up in front of itself
 				Fx.Step((feet * CFrame.new(random:NextNumber(-1, 1), 0, 3)).Position, 0.3)
@@ -614,7 +654,7 @@ local function draw(animal: Animal, dt: number)
 	end
 	local gone = animal.at.Position - before.Position
 	local speed = if mode == "Carried" then 0 else (if rig then Vector3.new(gone.X, 0, gone.Z) else gone).Magnitude / math.max(dt, 1e-3)
-	animal.phase += if mode == "Carried" then dt * 13 else speed * dt * animal.art.pace
+	animal.phase += if mode == "Carried" then dt * 13 else speed * dt * animal.art.pace / (if animal.model:GetAttribute("Size") then animal.scale else 1) -- long legs take slow steps
 	local pose = animal.pose
 	local ease = 1 - math.exp(-(if mode == "Startle" or mode == "Snap" then 40 elseif rig and (mode == "Windup" or mode == "Air" or mode == "Pop") then 26 else 16) * dt)
 	if not still or next(pose) == nil then -- a statue that arrives while somebody looks still needs its first pose
@@ -641,7 +681,7 @@ local function draw(animal: Animal, dt: number)
 		whisper(animal, false)
 	end
 	local tall = pose.tall or 1
-	local wide = 1 / math.sqrt(tall)
+	local wide = (animal.model:GetAttribute("Build") or 1) :: number / math.sqrt(tall)
 	local function world(at: CFrame): CFrame
 		return feet * (at.Rotation + at.Position * Vector3.new(wide, tall, wide) * scale)
 	end

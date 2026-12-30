@@ -30,6 +30,7 @@ type Job = {
 	site: any, folder: Folder, now: number, opened: number?, random: Random,
 	bars: number?, vault: number?, pressed: { boolean }, moved: { number }, turns: { number }, turned: { number }, armed: { [number]: number },
 	volleys: { Volley }, item: any?, fallAt: number?, nextAt: number, shut: boolean, prompts: { [string]: ProximityPrompt },
+	loose: { any }, shakeAt: number, before: { [Player]: Vector3 },
 	map: any, shots: number, passing: { [Player]: boolean }, asked: { [Player]: number },
 }
 local job: Job?
@@ -174,8 +175,49 @@ local function lift(now: Job, name: string, block: Part, takes: number)
 	end)
 end
 
+-- Something in here falls over and goes to pieces. Clients act it out like everything else that breaks, see SmashController.
+local FALLS = 3 -- seconds between two things that the shaking takes down
+local TIDY = 4
+local BUMP = 18 -- running into light things at this speed is enough
+local function topple(now: Job, index: number, way: Vector3)
+	local one = table.remove(now.loose, index)
+	local flat = way * Vector3.new(1, 0, 1)
+	flat = if flat.Magnitude > 0.1 then flat.Unit else Vector3.zAxis
+	local home, at = one.home :: Instance, now.site.at * one.spot
+	for _, core in home:GetDescendants() do
+		if core:IsA("BasePart") then
+			core.CanCollide, core.CanQuery, core.CanTouch = false, false, false
+			for _, tag in core:GetTags() do -- its fire goes out
+				core:RemoveTag(tag)
+			end
+		elseif core:IsA("Light") then
+			core.Enabled = false
+		end
+	end
+	home:SetAttribute("Kind", one.kind)
+	home:SetAttribute("At", at)
+	home:SetAttribute("Size", Vector3.new(math.max(one.size.X, one.size.Z), one.size.Y, math.min(one.size.X, one.size.Z)))
+	home:SetAttribute("Land", at)
+	home:SetAttribute("Way", now.site.at:VectorToWorldSpace(flat))
+	home:SetAttribute("How", "Burst")
+	home:SetAttribute("Broken", clock())
+	task.delay(TIDY, home.ClearAllChildren, home)
+end
+
+-- Whatever stands within reach of this spot. light: only what a push can move.
+local function push(now: Job, spot: Vector3, reach: number, way: Vector3, light: boolean)
+	for i = #now.loose, 1, -1 do
+		local one = now.loose[i]
+		local off = spot - one.spot
+		if (one.light or not light) and math.abs(off.X) < one.size.X / 2 + reach and math.abs(off.Z) < one.size.Z / 2 + reach and off.Y > -2 and off.Y < one.size.Y + 2 then
+			topple(now, i, way)
+		end
+	end
+end
+
 local function wake(now: Job)
 	now.fallAt = now.now
+	now.shakeAt = now.now + FALLS
 	now.nextAt = now.now + 1.6
 	now.folder:SetAttribute("FallAt", clock())
 	tell(now, "TombWakes")
@@ -185,6 +227,7 @@ end
 
 function PyramidService.Unload()
 	job = nil
+	CreatureService.Landed = nil
 	for _, player in Players:GetPlayers() do
 		player:SetAttribute("Sheltered", nil)
 		player:SetAttribute("Sand", nil)
@@ -206,7 +249,7 @@ function PyramidService.Load(map: any, seed: number, reward: number)
 	local new: Job = {
 		site = site, folder = site.folder, now = 0, random = Random.new(seed + 5), pressed = table.create(#Tomb.Plates, false),
 		moved = table.create(#Tomb.Pots, 0), turns = table.clone(site.data.turns), turned = table.create(count, 0), armed = {}, volleys = {}, nextAt = 0, shut = false,
-		prompts = {}, map = map, shots = 0, passing = {}, asked = {},
+		prompts = {}, map = map, shots = 0, loose = table.clone(site.loose or {}), shakeAt = 0, before = {}, passing = {}, asked = {},
 	}
 	local words: { [string]: { any } } = { Door = { "Enter", EASY, 10, "Pyramid" }, Out = { "Leave", EASY, 10, "Daylight" } }
 	for i = 1, #Tomb.Pots do
@@ -240,6 +283,15 @@ function PyramidService.Load(map: any, seed: number, reward: number)
 	new.item = spawn(new, IDOL, Tomb.Idol + Vector3.new(0, 4.25, 0), reward, 0)
 	for i, one in Tomb.Loot do
 		spawn(new, one.kind, Vector3.new(one.x, one.y, one.z), reward, i)
+	end
+	CreatureService.Landed = function(position, player) -- a good throw brings down a brazier
+		if job == new and new.opened then
+			local at = site.at:PointToObjectSpace(position)
+			local root = player and Body.root(player)
+			if Tomb.inside(at.X, at.Y, at.Z) then
+				push(new, at, 1.6, if root then at - site.at:PointToObjectSpace(root.Position) else Vector3.zAxis, true)
+			end
+		end
 	end
 	job = new
 end
@@ -304,6 +356,22 @@ function PyramidService.Step(time: number)
 			fallen(now, one.player)
 			hurt(one.player, Tomb.Hurts.Pit, "Spikes")
 		end
+	end
+
+	-- Somebody runs into something light. And while the tomb shakes, one thing after the other gives way: with a warning, because the stones
+	-- that fall there are only for the eye.
+	for _, one in people do
+		local before = now.before[one.player]
+		local way = if before then (one.at - before) * Vector3.new(1, 0, 1) else Vector3.zero
+		now.before[one.player] = one.at
+		local root = Body.root(one.player)
+		if root and way.Magnitude < 8 and (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude >= BUMP and one.player:GetAttribute("Gait") == "Sprint" then
+			push(now, one.at, 1.8, way, true)
+		end
+	end
+	if now.fallAt and time >= now.shakeAt and #now.loose > 0 then
+		now.shakeAt = time + FALLS
+		topple(now, now.random:NextInteger(1, #now.loose), Vector3.new(now.random:NextNumber(-1, 1), 0, now.random:NextNumber(-1, 1)))
 	end
 
 	-- Both plates lift the gate. A pot is heavy enough, and so is a person.

@@ -11,6 +11,7 @@ local Furniture = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Fu
 local Fx = require(Client:WaitForChild("Fx"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Sfx = require(Client:WaitForChild("Sfx"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 
 local SmashController = {}
 
@@ -266,7 +267,7 @@ local function land(job: Job, late: boolean)
 	if late or far > FAR then
 		return
 	end
-	local calm = GuiService.ReducedMotionEnabled
+	local calm = Ui.calm()
 	local list = table.clone(look.bits)
 	for _, name in job.goods do
 		table.insert(list, name)
@@ -403,7 +404,7 @@ end
 local function burst(mark: Instance)
 	local kind, at, size, way = mark:GetAttribute("Kind") :: string, mark:GetAttribute("At") :: Vector3, mark:GetAttribute("Size") :: Vector3, mark:GetAttribute("Way") :: Vector3
 	local far = near(at)
-	local calm = GuiService.ReducedMotionEnabled
+	local calm = Ui.calm()
 	local count = if far > FAR then 0 elseif calm or TOUCH or far > 110 then 4 else 10
 	if kind == "Wall" then
 		local side = way:Cross(Vector3.yAxis)

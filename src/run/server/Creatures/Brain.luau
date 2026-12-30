@@ -6,7 +6,7 @@ local Stimuli = require(script.Parent.Stimuli)
 
 local Brain = {}
 
-export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, lookX: number?, lookZ: number? } -- speed is measured, not claimed. unlit: no torch, in the dark
+export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, quiet: number?, lookX: number?, lookZ: number? } -- speed is measured, not claimed. unlit: no torch, in the dark. quiet: how far their steps carry, 1 or less
 export type Known = { id: any, x: number, z: number, at: number, seen: boolean, gait: string, look: number? } -- the last thing noticed about someone. look: 1 when they look straight at it, -1 with their back to it
 export type World = {
 	floor: Grid.Floor, now: number, people: { Person }, noises: Stimuli.List, crew: number,
@@ -57,7 +57,7 @@ function Brain.footsteps(world: World)
 	for _, person in world.people do
 		local loud = Brain.Loud[Brain.gait(person)]
 		if loud then
-			Stimuli.add(world.noises, world.now, "Steps", person.x, person.z, loud, person.id, loud == Brain.Loud.Sprint)
+			Stimuli.add(world.noises, world.now, "Steps", person.x, person.z, loud * (person.quiet or 1), person.id, loud == Brain.Loud.Sprint)
 		end
 	end
 end

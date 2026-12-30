@@ -19,6 +19,7 @@ local Pets = require(script.Parent.Parent.Creatures.Pets)
 local Shifts = require(script.Parent.Parent.Backrooms.Shifts)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
 local RunText = require(game:GetService("ReplicatedStorage").Run.RunText)
+local Sizes = require(script.Parent.Parent.Creatures.Sizes)
 local Smash = require(script.Parent.Parent.Smash)
 local Stimuli = require(script.Parent.Parent.Creatures.Stimuli)
 local SmashService = require(script.Parent.SmashService)
@@ -34,7 +35,7 @@ local HEIGHT = 1.5 -- from the floor to the middle of the body
 local CLATTER = 70 -- how far a dropped item is heard
 type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number }
 type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean?, pace: number?, sight: number?, loud: number? } -- the last three are factors, see Problems
-type Size = { id: string, form: string, scale: number } -- from Fit
+type Size = Sizes.Size -- from Fit and Sizes
 type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists, hunt: { sight: number, pace: number } } -- hunt: from Lands, for open ground
 local scene: Scene?
 -- Every monster that can hunt, and everything that can be caught: its brain, how high its bubble floats. Sizes are in Fit.
@@ -47,8 +48,9 @@ local BUSY = { Stalk = true, Notice = true, Chase = true, Snap = true, Windup = 
 local BREAKS = { Light = true, Firm = true, Tall = true }
 local last: { [Player]: { x: number, z: number, at: number, speed: number } } = {}
 
-CreatureService.Hit = nil :: ((Player, string, Vector3) -> ())? -- set by ContractService: who, the row in Kinds.Hurts, and which way it pushes
+CreatureService.Hit = nil :: ((Player, string, Vector3, number?) -> ())? -- set by ContractService: who, the row in Kinds.Hurts, which way it pushes, and how much of the usual damage, see Sizes.hurt
 CreatureService.Strike = nil :: ((Hunter.Strike, number) -> ())? -- set by ContractService: an attack that is marked on the floor, and how strong it is
+CreatureService.Landed = nil :: ((Vector3, Player?) -> ())? -- set by PyramidService: something thrown came down here
 CreatureService.Loot = nil :: ((number) -> ())? -- set by CurseService: a pirate found this
 CreatureService.Chest = nil :: Grid.Point? -- where he takes it, for as long as there is room
 local looks: { [Player]: { x: number, z: number, at: number } } = {} -- where their cameras point, for whatever stops when it is looked at
@@ -127,9 +129,18 @@ end
 
 -- Builds the target and whatever hunts, and returns the model of the one that has to be caught. No hunter walks in here when the
 -- monster is too big for the place, see Fit and SurpriseService.
--- Workspace attributes for testing: DevNature for the target, DevDinosaur for the dinosaur's nature or "Off".
+-- Workspace attributes for testing: DevSize for the monster, one of Sizes.Order. DevNature for the target, DevDinosaur for the dinosaur's nature or "Off".
 function CreatureService.Load(map: any, seed: number, depth: number, twists: Twists?, monster: Size?, target: string, size: number?): Model
 	CreatureService.Unload()
+	local forced = workspace:GetAttribute("DevSize") :: any
+	if monster and RunService:IsStudio() and table.find(Sizes.Order, forced) then -- the sheet itself, because GiantService and the clients read it too
+		local place = if map.id and Fit.Rows.Places[map.id] then map.id else "Supermarket"
+		local new = Sizes.make(Fit.monster(place, monster.id), place, forced, Random.new(seed))
+		monster.form, monster.scale, monster.size, monster.build = new.form, new.scale, new.size, new.build
+	end
+	if map.folder then
+		map.folder:SetAttribute("MonsterSize", monster and monster.size)
+	end
 	local plan, Layout, noises, crew = map.plan, map.layout, Stimuli.new(), #Players:GetPlayers()
 	local spots, rooms = {}, {}
 	for _, list in { plan.loot, plan.food, plan.hides } do
@@ -179,7 +190,8 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 	if extra then
 		rooms = {}
 	end
-	local row, kind = Kinds.List[want.id], HUNTERS[want.id]
+	local usual, kind = Kinds.List[want.id], HUNTERS[want.id]
+	local row = if usual then Sizes.row(usual, want.scale) else nil
 	local wide = if row then Hunter.floor(Layout, if row.climbs then Smash.without(plan, BREAKS) else plan, row.body) else Dinosaur.floor(Layout, plan)
 	table.clear(rooms)
 	for _, room in plan.rooms do
@@ -196,7 +208,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 		return same
 	end
 	local wanted = workspace:GetAttribute("DevDinosaur") :: any
-	local count = if wanted == "Off" or want.form == "Outside" then 0 elseif row and row.count then row.count(crew, depth) else 1
+	local count = if wanted == "Off" or want.form == "Outside" then 0 elseif row and row.count then Sizes.count(row.count(crew, depth), want.size) else 1
 	if odd.double and count > 0 then
 		count = if row and row.horde then math.ceil(count * 1.6) else count * 2
 	end
@@ -231,7 +243,12 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 		end
 		local mind = if row then Hunter.new(want.id, at.x, at.z, seed + (i - 1) * 101) else kind.brain.new(at.x, at.z, seed + (i - 1) * 101, if i == 1 and kind.brain.Natures[wanted] then wanted else nil)
 		local scale = want.scale * (if count > 1 and not row then RunConfig.Twin elseif row and row.horde then 0.94 + 0.12 * mind.random:NextNumber() else 1)
-		mind.size, mind.power = scale, (Fit.Rows.Monsters[want.id].power or 2) + (if odd.rage then 1 else 0) -- an angry one goes through walls
+		if row and row ~= usual then
+			mind.kind, mind.push, mind.twist = row, (row.push or 60) * want.scale ^ -0.3, (row.twist or 6) * want.scale ^ -0.4
+		end
+		mind.size, mind.power = scale, Sizes.power(Fit.Rows.Monsters[want.id].power or 2, want.size) + (if odd.rage then 1 else 0) -- an angry one goes through walls
+		mind.share = Sizes.hurt(want.scale)
+		mind.big = want.size == "Big" and row ~= nil and not row.walls and not row.under
 		if odd.slick then
 			mind.push, mind.twist, mind.slick = math.min(24, mind.push), math.min(2.8, mind.twist), true
 		end
@@ -244,6 +261,8 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 			return SmashService.Grab(who, to.x, to.z, wait)
 		end
 		animal.model:SetAttribute("Hunter", true)
+		animal.model:SetAttribute("Size", want.size)
+		animal.model:SetAttribute("Build", want.build)
 		animal.model:SetAttribute("Rage", odd.rage == true)
 		animal.thinkAt = THINK * i / (count + 1) -- they take turns thinking
 		animal.model.Parent = map.folder
@@ -580,7 +599,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 				speed = (before.speed + math.min(pace, 30)) / 2 -- one lag spike is not a sprint
 			end
 			last[player] = { x = x, z = z, at = clock, speed = speed }
-			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", unlit = dark and player:GetAttribute("TorchOff") == true, lookX = lookX, lookZ = lookZ, high = high(player, root) })
+			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = player:GetAttribute("PerkQuiet"), lookX = lookX, lookZ = lookZ, high = high(player, root) })
 		else
 			last[player] = nil
 		end
@@ -592,7 +611,7 @@ end
 local function split(now: Scene, animal: Animal)
 	local old, scale = animal.mind, animal.scale * 0.84
 	local mind = Hunter.new(animal.name, old.x, old.z, math.random(1, 1e6))
-	for _, key in { "push", "twist", "slick", "power", "yaw", "target", "hunger" } do
+	for _, key in { "push", "twist", "slick", "power", "yaw", "target", "hunger", "kind", "share", "size" } do
 		mind[key] = old[key]
 	end
 	mind.until_, mind.mode, mind.since = now.now + 1.2, "Rest", now.now
@@ -602,6 +621,9 @@ local function split(now: Scene, animal: Animal)
 	world.lures = {}
 	local other = hatch(animal.name, animal.brain, mind, world, animal.tall, now.map, scale)
 	other.model:SetAttribute("Hunter", true)
+	for _, name in { "Size", "Build" } do
+		other.model:SetAttribute(name, animal.model:GetAttribute(name))
+	end
 	other.model:SetAttribute("Rage", animal.model:GetAttribute("Rage"))
 	other.thinkAt = now.now + THINK * 0.5
 	other.model.Parent = now.map.folder
@@ -635,7 +657,7 @@ local function events(animal: Animal)
 				end
 				local away = Vector3.new(x - mind.x, 0, z - mind.z)
 				local side = if away.Magnitude > 0.5 then away.Unit else Vector3.new(math.sin(mind.yaw), 0, math.cos(mind.yaw))
-				CreatureService.Hit(player, event[3], toWorld(side.X, side.Z))
+				CreatureService.Hit(player, event[3], toWorld(side.X, side.Z), mind.share)
 			end
 		else
 			voice(animal, event[1])
@@ -676,6 +698,41 @@ local function think(now: Scene, animal: Animal)
 	end
 	animal.brain.think(mind, world)
 	animal.model:SetAttribute("Mode", if mind.mode == "Eat" and not Brain.arrived(mind) then "Wander" else mind.mode)
+end
+
+-- A big one does not walk round everything. Small things fly out of its way, and when somebody it knows about is behind an inner wall it
+-- stops, roars and goes through. The pause is the warning.
+local BARGE = { wait = 0.9, rest = 6, most = 8, far = 8, near = 45 }
+local function barge(now: Scene, hunter: Animal)
+	local mind = hunter.mind
+	local plan = mind.barge
+	if plan then
+		if now.now >= plan.at then
+			mind.barge = nil
+			SmashService.Breach(plan.x, plan.z, mind.kind.body * 2 + 2, 3)
+			hunter.thinkAt = now.now
+		end
+		return
+	elseif mind.mode ~= "Chase" or now.now < (mind.bargeAt or 0) then
+		return
+	end
+	mind.bargeAt = now.now + 0.3
+	SmashService.Bump(mind.x, mind.z, mind.kind.body + 1, math.sin(mind.yaw), math.cos(mind.yaw), mind)
+	local known = mind.target and mind.known[mind.target]
+	local gap = known and Brain.away(mind, known) or math.huge
+	if gap > BARGE.near or gap < 3 or (mind.barged or 0) >= BARGE.most or Grid.sees(hunter.world.floor, mind, known) then
+		return
+	end
+	local dx, dz = (known.x - mind.x) / gap, (known.z - mind.z) / gap
+	local wall = SmashService.Ahead(mind.x, mind.z, dx, dz, math.min(BARGE.far, gap))
+	if wall then
+		mind.barge, mind.barged, mind.bargeAt = { x = wall.x, z = wall.z, at = now.now + BARGE.wait }, (mind.barged or 0) + 1, now.now + BARGE.rest
+		mind.pinned = now.now + BARGE.wait
+		mind.yaw = math.atan2(dx, dz)
+		Brain.stop(mind)
+		show(now, hunter)
+		voice(hunter, "Spot")
+	end
 end
 
 local function step(now: Scene)
@@ -747,6 +804,9 @@ local function step(now: Scene)
 	end
 	for i, hunter in now.hunters do
 		hunter.world.now = now.now
+		if hunter.mind.big then
+			barge(now, hunter)
+		end
 		if NerveService.Step(hunter, now.now) or now.now < (hunter.mind.pinned or 0) then
 			continue
 		end
@@ -783,6 +843,7 @@ local function step(now: Scene)
 			end
 			for _, one in mind.strikes do
 				mind.marked = true
+				(one :: any).share = mind.share
 				NerveService.Mark(hunter, one, now.now)
 				if CreatureService.Strike then
 					CreatureService.Strike(one, mind.power)
@@ -802,6 +863,18 @@ function CreatureService.Start()
 		NerveService.Furniture(scene, by, x, z)
 	end
 	StorageService.Landed = function(position, player)
+		local root = player and Body.root(player)
+		if scene then -- small things fall over when something is thrown at them
+			local x, z = toMap(position)
+			local fromX, fromZ = x, z - 1
+			if root then
+				fromX, fromZ = toMap(root.Position)
+			end
+			SmashService.Bump(x, z, 1.5, x - fromX, z - fromZ)
+		end
+		if CreatureService.Landed then
+			CreatureService.Landed(position, player)
+		end
 		if scene and NerveService.Place() == "Castle" then
 			local x, z = toMap(position)
 			CreatureService.Trip(x, z, 9, 2, "Catapult", player)

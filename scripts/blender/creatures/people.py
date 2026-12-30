@@ -201,7 +201,7 @@ def ragged(s, z, r, m, n=9, x=0):
             plate([(-.13, .06), (.13, .06), (.02 + .05 * (i % 3 - 1), -.16 - .07 * (i % 2))], .04, m, (0, .02, 0), UPRIGHT, 0)
 
 
-def zombie():
+def zombie():  # the one in the game is in crowd.py
     Z = "Zombie"
 
     def arm(s):
@@ -376,4 +376,4 @@ def clown():
 
 
 if __name__ == "__main__":
-    run({name: piece(build) for who in (zombie, statue, clown) for name, build in who().items()})
+    run({name: piece(build) for who in (statue, clown) for name, build in who().items()})

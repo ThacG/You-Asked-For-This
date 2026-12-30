@@ -477,7 +477,7 @@ local function hit(player: Player, now: number)
 end
 
 -- A creature got somebody. It costs health and nothing else, except that a charge also throws you.
-local function strike(player: Player, how: string, away: Vector3)
+local function strike(player: Player, how: string, away: Vector3, share: number?) -- share: how much of the damage, from the monster's size
 	local now = workspace:GetServerTimeNow()
 	local root, humanoid = Body.root(player), Body.humanoid(player)
 	if not ContractService.IsOpen() or not root or not humanoid or now - (hitAt[player] or 0) < RunConfig.HitRest or CapsuleService.Contains(root.Position) or CurseService.Safe(player) then
@@ -487,7 +487,7 @@ local function strike(player: Player, how: string, away: Vector3)
 	if hurts[1] > 0 then -- a howl is only a howl
 		hitAt[player] = now
 		Depth.Hurt(player)
-		humanoid:TakeDamage(pain(hurts[1]))
+		humanoid:TakeDamage(pain(hurts[1] * (share or 1)))
 	end
 	if hurts.slow then
 		player:SetAttribute("SlowUntil", now + hurts.slow)
@@ -640,7 +640,7 @@ function ContractService.Start()
 	CreatureService.Strike = function(one, power)
 		StrikeService.Add({
 			kind = one.kind, x = one.x, z = one.z, toX = one.toX, toZ = one.toZ, radius = one.radius, lands = workspace:GetServerTimeNow() + one.wait,
-			hurts = Kinds.Hurts[one.why][1], why = one.why, power = power, lasts = one.lasts, fromX = one.fromX, fromZ = one.fromZ, thing = one.thing, gap = one.gap, half = one.half,
+			hurts = Kinds.Hurts[one.why][1] * (one.share or 1), why = one.why, power = power, lasts = one.lasts, fromX = one.fromX, fromZ = one.fromZ, thing = one.thing, gap = one.gap, half = one.half,
 		})
 	end
 	StateService.Look.OnServerEvent:Connect(CreatureService.Looks)

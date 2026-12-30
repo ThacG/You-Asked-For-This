@@ -327,7 +327,7 @@ def models():
            B + "Body": slime_body, B + "Face": slime_face, B + "Bits": slime_bits}
     for i in range(4):
         out[f"{S}LegL{i + 1}"], out[f"{S}LegR{i + 1}"] = spider_leg(1, i), spider_leg(-1, i)
-    return {name: piece(build) for name, build in out.items()}
+    return {name: piece(build) for name, build in out.items() if not name.startswith((G, F, B))}      # those three are in crowd.py
 
 
 if __name__ == "__main__":

@@ -853,15 +853,10 @@ def ninja_star():
     lathe([(0, 0), (.13, 0), (.13, .16), (0, .16)], "ink", n=8)
 
 
-MODELS = {
+MODELS = {  # Alien, werewolf, mummy, witch and ninja are in crowd.py, only their extras are here
     **figure("Skeleton", skeleton_body, skeleton_head, skeleton_jaw, skeleton_arm, skeleton_fore, skeleton_leg, skeleton_shin),
     **figure("Vampire", vampire_body, vampire_head, vampire_jaw, partial(upper, sleeve="matt", r=.32), vampire_fore, partial(thigh, m="ink", r=.37), partial(shin, m="ink", shoe="leatherL")),
-    **figure("Alien", alien_body, alien_head, alien_jaw, partial(upper, sleeve="chrome", r=.22), alien_fore, partial(thigh, m="steel", r=.27), alien_shin),
-    **figure("Werewolf", wolf_body, wolf_head, wolf_jaw, wolf_arm, wolf_fore, wolf_leg, wolf_shin),
-    **figure("Mummy", mummy_body, mummy_head, mummy_jaw, mummy_arm, mummy_fore, mummy_leg, mummy_shin),
-    **figure("Witch", witch_body, witch_head, witch_jaw, witch_arm, witch_fore, witch_leg, witch_shin),
     **figure("Pirate", pirate_body, pirate_head, pirate_jaw, pirate_arm, pirate_fore, pirate_leg, pirate_shin),
-    **figure("Ninja", ninja_body, ninja_head, ninja_jaw, ninja_arm, ninja_fore, ninja_leg, ninja_shin),
     "SkeletonHand": skeleton_hand, "VampireBat": bat, "AlienSaucer": saucer, "MummyRoll": mummy_roll, "WitchFlask": lambda: flask((0, 0, -.08)), "FrogHat": frog_hat,
     "PirateBall": pirate_ball, "PirateChest": pirate_chest, "NinjaStar": ninja_star,
 }

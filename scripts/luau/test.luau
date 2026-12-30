@@ -145,7 +145,7 @@ local SUITES: { [string]: () -> string } = {
 		return load("tests/shifts.luau")(load(maze), load(`{SERVER}/Backrooms/Shifts.luau`), load(`{SERVER}/Smash.luau`), creatures)
 	end,
 	smash = function()
-		return load("tests/smash.luau")(load(layout), load(maze), load(`{SERVER}/Smash.luau`), creatures)
+		return load("tests/smash.luau")(load(layout), load(maze), load(`{SERVER}/Smash.luau`), creatures, load(`{SERVER}/Open/Field.luau`))
 	end,
 	giant = function()
 		return load("tests/giant.luau")(load(layout), load(maze), load(creatures.Giant))
@@ -243,6 +243,17 @@ for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot
 			return load("tests/hunters.luau")(load(map), creatures, load(`{SERVER}/Smash.luau`), name)
 		end
 	end
+end
+
+-- Every size of every monster: the rules alone, then a few rounds each, in parts side by side.
+for _, part in { "", "small a", "small b", "small c", "small d", "big a", "big b", "big c", "big d" } do
+	SUITES[if part == "" then "sizes" else `sizes-{string.gsub(part, " ", "-")}`] = function()
+		local maps = { shop = load(layout), maze = load(maze), Desert = load(field).of("Desert") }
+		return load("tests/sizes.luau")(maps, creatures, load(`{SERVER}/Smash.luau`), load(`{RUN}/Fit.luau`), load("tests/hunters.luau"), if part == "" then nil else part)
+	end
+end
+SUITES["giant-sizes"] = function()
+	return load("tests/giant.luau")(load(layout), load(maze), load(creatures.Giant), "sizes")
 end
 
 SUITES.ages = function()
