@@ -179,6 +179,14 @@ Items.Places = {
 		{ trait = "Glow", name = "Midnight turnip", value = 165, size = Vector3.new(1.2, 1.5, 1.2), color = hex("8E6BD0"), food = true },
 		{ trait = "Treasure", name = "Blue ribbon butter", value = 350, size = Vector3.new(1.5, 1.2, 1.1), color = hex("FFE08A"), food = true },
 	},
+	Cavern = {
+		{ trait = "Roll", name = "Round pebble", value = 12, size = Vector3.new(1.2, 1.1, 1.2), color = hex("9A8F86") },
+		{ trait = "Loud", name = "Canary whistle", value = 25, size = Vector3.new(0.8, 1.2, 1.4), color = hex("F2C230") },
+		{ trait = "Glow", name = "Glowcap mushroom", value = 48, size = Vector3.new(1.3, 1.6, 1.3), color = hex("6FF0C0") },
+		{ trait = "Heavy", name = "Lucky lunch boulder", value = 96, size = Vector3.new(2.4, 2, 2), color = hex("8A7A6A") },
+		{ trait = "Fragile", name = "Singing crystal", value = 175, size = Vector3.new(1, 1.9, 1), color = hex("B79CFF") },
+		{ trait = "Treasure", name = "Unopened geode", value = 380, size = Vector3.new(1.6, 1.4, 1.5), color = hex("7A5BC4") },
+	},
 	Graveyard = {
 		{ trait = "Roll", name = "Marble eyeball", value = 13, size = Vector3.new(1.1, 1.1, 1.1), color = hex("E9EEF0") },
 		{ trait = "Loud", name = "Ghost chimes", value = 26, size = Vector3.new(1.1, 1.7, 1.1), color = hex("9FB0BC") },

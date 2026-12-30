@@ -53,6 +53,7 @@ local MOODS = {
 	Circus = { day = light("4A3850", "1A0E20", 55, 280), dusk = light("2A2032", "0D0712", 38, 200), drone = "RoomCircus", loud = 0.3 }, -- coloured bulbs and an organ far away
 	Castle = { day = light("364056", "0E1424", 55, 280), dusk = light("20273A", "080C16", 38, 200), drone = "RoomCastle", loud = 0.35 }, -- blue stone and orange fire
 	Forest = { day = light("33454C", "0C171B", 50, 260), dusk = light("1C272D", "060C0F", 34, 190), drone = "RoomForest", loud = 0.35 }, -- moonlight and paper lanterns
+	Cavern = { day = light("3A3230", "0E0B0C", 40, 230), dusk = light("211C22", "070608", 28, 165), drone = "RoomCavern", loud = 0.35 }, -- lamps on brown stone, and mint where the mushrooms grow
 } :: { [string]: Mood }
 -- On the way only the lamps and the window light the capsule.
 local FLIGHT = { Ambient = Color3.fromRGB(66, 64, 74), OutdoorAmbient = Color3.fromRGB(66, 64, 74), Brightness = 0 } :: { [string]: any }

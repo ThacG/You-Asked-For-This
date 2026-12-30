@@ -13,6 +13,7 @@ local ShopDress = require(script.Parent.ShopDress)
 local Soils = require(script.Parent.Parent.Open.Soils)
 local Tomb = require(script.Parent.Tomb)
 local TombPlan = require(ReplicatedStorage.Run.Tomb)
+local Trades = require(ReplicatedStorage.Run.Trades)
 
 local Outdoors = {}
 
@@ -364,12 +365,33 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	-- Everything that belongs to one model sits in one folder, so it can be smashed, see SmashService.
 	local homes: { Folder } = {}
 	local room: Tomb.Site?
+	local words, stones = table.clone(Trades.Epitaphs), 0
+	Random.new(plan.seed + 91):Shuffle(words)
+	-- Words on the front of a stone. They break with it, because they are in its folder.
+	local function carve(home: Instance, at: CFrame, w: number, h: number, lines: { string }, color: Color3, back: Color3?)
+		local board = block(home, "Words", Vector3.new(w, h, 0.08), at, back or INK, { Transparency = if back then 0 else 1, CanCollide = false, CanQuery = false, CastShadow = false })
+		local gui = Instance.new("SurfaceGui")
+		gui.Name, gui.Face, gui.PixelsPerStud, gui.SizingMode, gui.LightInfluence, gui.MaxDistance, gui.Parent = "Sign", Enum.NormalId.Back, 50, Enum.SurfaceGuiSizingMode.PixelsPerStud, if back then 0.2 else 0.6, 48, board
+		for i, line in lines do
+			local label = Instance.new("TextLabel")
+			label.Size, label.Position, label.BackgroundTransparency = UDim2.fromScale(0.92, 0.94 / #lines), UDim2.fromScale(0.04, 0.03 + (i - 1) * 0.94 / #lines), 1
+			label.Text, label.TextColor3, label.TextScaled, label.TextWrapped, label.FontFace, label.Parent = line, color, true, true, FONT, gui
+		end
+	end
 	for _, one in plan.pieces do
 		local home = Instance.new("Folder")
 		home.Name, home.Parent = "Thing", places[one.room]
 		local core = piece(home, one.kind, place(Vector3.new(one.x, FEET, one.z)) * CFrame.Angles(0, one.turn, 0))
 		for _, index in one.things do
 			homes[index] = home
+		end
+		local front = place(Vector3.new(one.x, FEET, one.z)) * CFrame.Angles(0, one.turn, 0)
+		if Trades.Stones[one.kind] then
+			local row = Furniture.List[one.kind]
+			stones += 1
+			carve(home, front * CFrame.new(0, row.h * 0.52, row.d / 2 + 0.06), row.w * 0.74, row.h * 0.4, { words[(stones - 1) % #words + 1] }, INK)
+		elseif one.kind == "OfferingStone" then
+			carve(home, front * CFrame.new(0, 1.75, 2.02), 6.2, 2.5, Trades.Sign, MINT, INK)
 		end
 		if tomb and one.kind == "Pyramid" then
 			room = Tomb.Build(home, tomb, below, plan.seed)

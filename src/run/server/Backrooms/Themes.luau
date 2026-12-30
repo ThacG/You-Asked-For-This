@@ -238,6 +238,25 @@ Themes.List = {
 		Server = { name = "DUNGEON", sides = { { { "Stocks", 0 } } }, corners = { "BarrelStack" }, chance = 1 },
 		Access = { name = "POSTERN", inner = "Blank", corners = { "SupplySacks" }, chance = 0.4 },
 	} },
+	-- The ceiling listens here, see PlaceActs. Nothing in the rooms does anything, it all just breaks loudly.
+	Cavern = { id = "Cavern", rooms = {
+		Entrance = { name = "VISITOR ENTRANCE", sets = { { { "DripColumn", -21, 3, 0, true }, { "DripColumn", 21, 3, 0, true }, { "CaveTicketHut", 34, -15, 0 }, { "CaveSignpost", 26, -16, 0 }, { "CaveHelmetRack", -32, -17.4, 0 }, { "CaveSouvenirs", -46, -17, 0 }, { "CaveWorkLamp", 45, -16, 0 } } }, sides = { { { "CaveRopeFence", -5 }, { "CaveWorkLamp", 4 } } }, corners = { "StalagmiteGroup", "MintMushrooms" }, chance = 0.8 },
+		Corridor = { name = "MINE TUNNEL", sides = { { { "MineFrame", -8 }, { "PowderCrates", 4 }, { "CaveWorkLamp", 12 } }, { { "PickRack", -10 }, { "CaveWorkLamp", 0 }, { "MineCart", 10, 1 } }, { { "StalagmiteGroup", -12 }, { "MineFrame", 0 }, { "MintMushrooms", 12 } } } },
+		Hall = { name = "THE LAKE", inner = "Corner", sets = { { { "LakeWater", 0, 0, 1 }, { "LakeJetty", 0, -30, 0 }, { "RowBoat", 0, 31, 0 }, { "CaveSignpost", 9, -30, 0 }, { "MintMushrooms", -10, 0, 0 } }, { { "LakeWater", 0, 0, 0 }, { "LakeJetty", -31, 0, 1 }, { "RowBoat", 31, 0, 1 }, { "CaveWorkLamp", -31, 10, 0 }, { "StalagmiteGroup", 0, 10.5, 0 } } }, sides = { { { "FlowstoneShelf", -5 }, { "MintMushrooms", 6 } }, { { "CaveBoulder", -6 }, { "StalagmiteGroup", 3 }, { "CaveRopeFence", 12 } } }, corners = { "StalagmiteTall", "MintMushrooms", "CaveBoulder" }, chance = 0.7 },
+		Waiting = { name = "DRIPSTONE HALL", sets = { { { "DripColumn", -20, -20, 0, true }, { "DripColumn", 20, -20, 0, true }, { "DripColumn", -20, 20, 0, true }, { "DripColumn", 20, 20, 0, true }, { "StalagmiteGroup", -4.5, 0, 0 }, { "StalagmiteGroup", 4.5, 1, 1 }, { "StalagmiteTall", 0, -32, 0 }, { "StalagmiteTall", 0, 32, 0 } } }, sides = { { { "FlowstoneShelf", 0 } }, { { "StalagmiteGroup", -8 }, { "CaveWorkLamp", 0 }, { "StalagmiteTall", 8 } } }, corners = { "StalagmiteGroup", "StalagmiteTall", "CaveBoulder" }, chance = 0.8 },
+		Office = { name = "THE NARROWS", inner = "Grid" },
+		Cubicles = { name = "CART YARD", sets = { { { "MineCart", -13, 0, 1, true }, { "MineRails", 0, 0, 1, true }, { "MineCart", 13, 0, 1, true } } }, sides = { { { "PowderCrates", -5 }, { "PickRack", 5 } }, { { "MineFrame", 0 } } }, corners = { "CaveWorkLamp", "PowderCrates" }, chance = 0.7 },
+		Archive = { name = "CRYSTAL CHAMBER", sets = { { { "CrystalGiant", 0, 0, 0, true }, { "CrystalCluster", -13, 0, 1, true }, { "CrystalCluster", 13, 0, 3, true } } }, sides = { { { "CrystalCluster", -7 }, { "CrystalCluster", 5 } }, { { "FlowstoneShelf", 0 } } }, corners = { "CrystalCluster", "StalagmiteTall" }, chance = 0.8 },
+		Meeting = { name = "MUSHROOM GROTTO", sets = { { { "GiantMushroom", -9, 0, 0, true }, { "MintMushrooms", 0, 1, 0, true }, { "GiantMushroom", 9, 0, 1, true } } }, sides = { { { "MintMushrooms", -8 }, { "GiantMushroom", 0 }, { "MintMushrooms", 8 } }, { { "MintMushrooms", -5 }, { "CaveBoulder", 5 } } }, corners = { "MintMushrooms", "GiantMushroom" }, chance = 0.8 },
+		Kitchen = { name = "PICNIC CAVE", sets = { { { "CaveBoulder", 0, 0, 0, true } } }, sides = { { { "CaveSouvenirs", 0 } }, { { "LogPile", -5 }, { "PowderCrates", 5 } } }, corners = { "MintMushrooms", "CaveWorkLamp" }, chance = 0.8 },
+		Copy = { name = "ECHO CHAMBER", sets = { { { "StalagmiteTall", -4, 0, 0, true }, { "StalagmiteTall", 4, 0, 0, true } } }, sides = { { { "FlowstoneShelf", 0 } } }, corners = { "StalagmiteGroup", "MintMushrooms" }, chance = 0.8 },
+		Payroll = { name = "GOLD VEIN", sets = { { { "MineCart", 0, 0, 0, true } } }, sides = { { { "PickRack", -5 }, { "CrystalCluster", 5 } }, { { "FlowstoneShelf", 0 } } }, corners = { "CaveWorkLamp", "CaveBoulder" }, chance = 0.9 },
+		Annex = { name = "DEAD END", inner = "Stub", sides = { { { "StalagmiteGroup", -6 }, { "CaveBoulder", 4 } } }, corners = { "MintMushrooms", "StalagmiteTall", "PowderCrates" }, chance = 0.9 },
+		Partition = { name = "LIFT SHAFT", inner = "Split", sides = { { { "MineLift", -6 }, { "CaveWorkLamp", 3 } }, { { "MineFrame", 0 } } }, corners = { "PowderCrates", "StalagmiteGroup" }, chance = 0.8 },
+		Storage = { name = "TOOL STORE", sides = { { { "PowderCrates", -8 }, { "PickRack", 0 }, { "PowderCrates", 8 } } }, corners = { "PowderCrates" }, chance = 1 },
+		Server = { name = "PUMP ROOM", sides = { { { "CaveHelmetRack", -6 }, { "PowderCrates", 4 } } }, corners = { "CaveWorkLamp" }, chance = 1 },
+		Access = { name = "CRAWLWAY", inner = "Blank", corners = { "MintMushrooms" }, chance = 0.5 },
+	} },
 } :: { [string]: Theme }
 
 return Themes

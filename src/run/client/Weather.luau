@@ -46,6 +46,14 @@ Weather.Places = {
 		lean = 81, moon = 20,
 		drone = "RoomForest", loud = 0.35,
 	},
+	-- Dusk that never ends: orange behind the hills, violet above, a big moon, and fog around your knees, see OutdoorController.
+	Graveyard = {
+		day = look("6A5A70", "8E7A98", 2.5, 17.75, 0.36, 2.2, "E0A080", "6E4E78", 0.3, 0.35, "D89AA0", 0.04),
+		dusk = look("4C4664", "6A5E88", 2, 18.4, 0.42, 2.6, "8A6C98", "3E3458", 0.25, 0.3, "7E6A98", 0.08),
+		dark = look("12131F", "1A1A2A", 0.12, 0.2, 0.46, 1.6, "221F36", "0C0A18", 0, 0, "221E34"),
+		moon = 18,
+		drone = "RoomGraveyard", loud = 0.35,
+	},
 } :: { [string]: Place }
 
 Weather.Inside = 0 -- 1 inside a building of stone, where neither sun nor sand gets in, see PyramidController

@@ -1,12 +1,13 @@
 --!strict
 -- Every piece of furniture in the themed places: how big it is in studs, how it breaks and what it is made of. The server plans with the
 -- sizes, Smash with the class, and clients with the material. The older places have their own lists in Layout, Maze and Smash.
+local DeepPieces = require(script.Parent.DeepPieces)
 local OpenPieces = require(script.Parent.OpenPieces)
 
 local Furniture = {}
 
 export type Class = "Light" | "Firm" | "Tall" | "Fixed"
-export type Made = "Metal" | "Wood" | "Glass" | "Cloth" | "Paper"
+export type Made = "Metal" | "Wood" | "Glass" | "Cloth" | "Paper" | "Food" | "Stone" | "Plant"
 export type Row = { w: number, d: number, h: number, class: Class, made: Made, color: string, solids: { { number } }?, block: { number }?, square: boolean? } -- the last three only in the open places: what stops people, one box for the planner if they can walk in, and only quarter turns
 
 local function row(w: number, d: number, h: number, class: Class, made: Made, color: string): Row
@@ -84,8 +85,10 @@ Furniture.List = {
 	Stocks = row(7, 3, 6, "Firm", "Wood", "8A5C42"), SupplySacks = row(6, 4, 4, "Light", "Cloth", "D9B98A"), CannonBalls = row(4, 4, 3.2, "Light", "Metal", "2A313B"),
 } :: { [string]: Row }
 
-for kind, one in OpenPieces do
-	Furniture.List[kind] = one
+for _, list in { DeepPieces, OpenPieces } do -- a piece that has its model wins
+	for kind, one in list do
+		Furniture.List[kind] = one
+	end
 end
 
 -- Pieces that give light: colour, how far, how bright. It goes out when they break.
@@ -96,6 +99,9 @@ Furniture.Glows = {
 	StreetLamp = { "FFD08A", 30, 1.3 }, PhoneBooth = { "FFE7C2", 14, 0.7 }, NewsStand = { "FFD58A", 14, 0.6 }, BusStop = { "FFF0D0", 18, 0.8 },
 	TikiTorch = { "FFA85C", 22, 1.2 }, TikiBar = { "FFC56B", 16, 0.7 }, LongCase = { "DDF4FF", 14, 0.8 }, GlassCase = { "DDF4FF", 12, 0.8 }, RingLight = { "FFF0C8", 26, 1.4 }, PopcornCart = { "FFD58A", 14, 0.8 }, TicketBooth = { "FFD58A", 14, 0.7 },
 	GameStall = { "FFE0A0", 16, 0.8 }, IronBrazier = { "FF9A4A", 24, 1.3 }, SmithForge = { "FF7A3A", 20, 1.2 },
+	CaveTicketHut = { "FFC98A", 20, 1 }, CaveWorkLamp = { "FFD9A0", 26, 1.4 }, CaveSignpost = { "FFC98A", 14, 0.8 }, MintMushrooms = { "5FFFC4", 16, 1 }, GiantMushroom = { "5FFFC4", 24, 1.3 },
+	CrystalCluster = { "B79CFF", 14, 0.9 }, CrystalGiant = { "B79CFF", 24, 1.2 }, LakeWater = { "3FD0D0", 16, 0.6 },
+	GraveLantern = { "FFB765", 24, 1.3 }, OfferingStone = { "6FF0C0", 12, 0.9 }, Chapel = { "FFC27A", 30, 1 },
 	LanternPost = { "FFC56B", 12, 0.8 }, MushroomRing = { "7CF5C4", 10, 0.6 },
 	DesertTent = { "FFC98A", 20, 1.1 }, MarketStallDesert = { "FFC98A", 18, 0.9 }, MarketStallBlue = { "FFC98A", 18, 0.9 }, PlaneFront = { "FFB870", 26, 1.2 }, PlaneTail = { "FFB870", 20, 0.9 },
 	StationConsole = { "5FD0FF", 14, 0.8 }, HoloTable = { "5FD0FF", 18, 1 }, Reactor = { "6FFFC8", 28, 1.6 }, PlantRack = { "B07CFF", 18, 1 }, CryoPod = { "A8ECFF", 12, 0.7 },

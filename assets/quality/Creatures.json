@@ -1162,6 +1162,98 @@
      "stamp": "2e2d608ecd97"
     }
    ]
+  },
+  "Brainrot": {
+   "class": "normal",
+   "picture": "Concept_Monster_Brainrot.png",
+   "box": [
+    0,
+    0,
+    0.36,
+    0.94
+   ],
+   "turn": 22,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Paler and more evenly striped than the deep glaze in the picture",
+      "Smooth head instead of fine flakes, mouth less wide open"
+     ],
+     "stamp": "9ccc1dd70111"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Level bands instead of the slanting roll of the picture, less deep glaze",
+      "Smooth head instead of fine flakes, mouth less wide open"
+     ],
+     "stamp": "d6b6a791fca2"
+    }
+   ]
+  },
+  "Goose": {
+   "class": "normal",
+   "picture": "Concept_Monster_Goose.png",
+   "box": [
+    0.77,
+    0,
+    0.98,
+    0.49
+   ],
+   "turn": -25,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Tail feathers lie flat, so from behind they look like stacked plates",
+      "Sides of the body are bare when the wings are spread"
+     ],
+     "stamp": "14e78d852dad"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Tail feathers look like stacked plates from behind",
+      "Body sides bare under spread wings"
+     ],
+     "stamp": "fcb549dde46d"
+    }
+   ]
   }
  }
 }

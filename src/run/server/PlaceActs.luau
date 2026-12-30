@@ -1,19 +1,29 @@
 --!strict
--- What the beach, the museum, the circus and the castle do: a tide, beams in doorways, cannons for people and catapults for loot.
+-- What the beach, the museum, the circus, the castle and the cavern do: a tide, beams in doorways, cannons for people, catapults for loot
+-- and a ceiling that listens.
 -- The other places are in PlaceService, which runs all of them and hands over its tools. Numbers are in Places.
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Body = require(script.Parent.Body)
 local CapsuleService = require(script.Parent.Services.CapsuleService)
+local Ceiling = require(ReplicatedStorage.Run.Ceiling)
 local CreatureService = require(script.Parent.Services.CreatureService)
+local Fit = require(ReplicatedStorage.Run.Fit)
 local Floor = require(script.Parent.Floor)
+local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Gadgets = require(script.Parent.Backrooms.Gadgets)
+local Ledger = require(script.Parent.Ledger)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local Places = require(ReplicatedStorage.Run.Places)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
+local ShopDress = require(script.Parent.Maps.ShopDress)
+local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
+local StrikeService = require(script.Parent.Services.StrikeService)
+local Treasures = require(ReplicatedStorage.Run.Treasures)
 
 -- tools: toMap, everybody, rest and hit from PlaceService
 return function(tools: any): { [string]: any }
@@ -297,6 +307,243 @@ return function(tools: any): { [string]: any }
 					table.remove(now.shots, i)
 				end
 			end
+		end,
+	}
+
+	-- Cavern ------------------------------------------------------------------------------------------------------
+
+	local function depth(): number
+		local state = ReplicatedStorage:FindFirstChild("RunState")
+		local text = state and state:GetAttribute("Sheet")
+		local sheet: any = if type(text) == "string" then HttpService:JSONDecode(text) else nil
+		return sheet and sheet.depth or 1
+	end
+
+	local function whole(): { [number]: boolean } -- what is broken already
+		return SmashService.Broken() or {}
+	end
+
+	-- What stands here right now, for as long as this second lasts.
+	local function standing(now: any): any
+		local plan, broken = table.clone(now.map.plan), whole()
+		plan.things = {}
+		for i, thing in now.map.plan.things do
+			if not broken[i] then
+				table.insert(plan.things, thing)
+			end
+		end
+		local scene = SmashService.Look() -- gates that have dropped are walls, too
+		plan.walls = if scene then scene.state.walls else plan.walls
+		return plan
+	end
+
+	-- A stone that fell stays, unless somebody is in the way or it would close the way.
+	local function pile(now: any, x: number, z: number)
+		local block, room = Ceiling.Block, nil :: number?
+		if now.piles >= Ceiling.Most or not Ceiling.safe(x, z) then
+			return
+		end
+		for _, one in now.map.plan.rooms do
+			if math.abs(one.box.x - x) < one.box.w / 2 - 1 and math.abs(one.box.z - z) < one.box.d / 2 - 1 then
+				room = one.id
+			end
+		end
+		local function under(at: Vector3, edge: number): boolean
+			local px, pz = tools.toMap(at)
+			return math.abs(px - x) < block.w / 2 + edge and math.abs(pz - z) < block.d / 2 + edge
+		end
+		for _, player in Players:GetPlayers() do
+			local root = Body.root(player)
+			if root and under(root.Position, 2.5) then
+				return
+			end
+		end
+		for _, item in StorageService.Lying() do
+			if under(item.position, 1.5) then
+				return
+			end
+		end
+		local solid, plan = {}, standing(now)
+		for _, list in { plan.walls, plan.things } do
+			for _, one in list do
+				if math.abs(one.x - x) < one.w / 2 + 20 and math.abs(one.z - z) < one.d / 2 + 20 then
+					if math.abs(one.x - x) < (one.w + block.w) / 2 - 0.5 and math.abs(one.z - z) < (one.d + block.d) / 2 - 0.5 then
+						return -- something stronger stands there
+					end
+					table.insert(solid, one)
+				end
+			end
+		end
+		if not room or not Ceiling.stays(x, z, solid, now.map.layout.Body.Player) then
+			return
+		end
+		now.piles += 1
+		local home, core = Instance.new("Folder"), Instance.new("Part")
+		local ready, at = ShopDress.Has("StoneRubble"), now.map.place(Vector3.new(x, block.h / 2 - 0.1, z))
+		home.Name, core.Name, core.Size, core.CFrame = "Thing", "StoneRubble", Vector3.new(block.w, block.h, block.d), at
+		core.Anchored, core.Material, core.Color = true, Enum.Material.Slate, Color3.fromHex(Furniture.List.StoneRubble.color)
+		core.Transparency, core.CastShadow, core.Parent = if ready then 1 else 0, not ready, home
+		if ready then
+			ShopDress.Put(home, "StoneRubble", now.map.place(Vector3.new(x, -0.1, z)))
+		end
+		home.Parent = now.map.rooms[room]
+		-- From here on it is a thing like any other: it is in the way, and it can be broken.
+		local things, rect = now.map.plan.things, { x = x, z = z, w = block.w, d = block.d }
+		table.insert(things, { kind = "StoneRubble", room = room, x = x, z = z, w = block.w, d = block.d, h = block.h, turn = 0 })
+		now.map.homes[#things] = home
+		SmashService.Wall(rect, true) -- makes the floors of the hunters look at this spot again
+		SmashService.Wall(rect, false)
+	end
+
+	local function fall(now: any, clock: number)
+		local stand = standing(now)
+		local layout = now.map.layout
+		local foot = layout.walk(stand, layout.Body.Player)
+		local spots = Ceiling.spots(Ceiling.loudest(now.ears), Ceiling.stones(depth()), now.random, function(x: number, z: number): boolean
+			return foot[math.round(z / layout.Step) * layout.Side + math.round((x + layout.Half) / layout.Step) + 1] ~= nil
+		end)
+		Ceiling.fell(now.ears)
+		now.deaf = clock + Ceiling.Warn + #spots * Ceiling.Gap + 1.5 -- it does not listen to itself
+		for i, spot in spots do
+			local lands = workspace:GetServerTimeNow() + Ceiling.Warn + (i - 1) * Ceiling.Gap
+			if StrikeService.Add({ kind = "Rubble", x = spot.x, z = spot.z, radius = Ceiling.Radius, lands = lands, hurts = Ceiling.Hurts, why = "Rubble" }) then
+				table.insert(now.stones, { x = spot.x, z = spot.z, at = lands + 0.15 })
+			end
+		end
+		if #spots > 0 then
+			now.map.folder:SetAttribute("Falls", now.ears.falls) -- clients let it rumble
+			tools.everybody("Echo3")
+		end
+	end
+
+	-- Everything somebody does that can be heard up there.
+	local function listen(now: any, clock: number, dt: number, share: number)
+		local ears, close = now.ears, {}
+		for _, player in Players:GetPlayers() do
+			local root = Body.root(player)
+			if not root or CapsuleService.Contains(root.Position) or player:GetAttribute("Hidden") or player:GetAttribute("Swallowed") then
+				now.air[player] = nil
+				continue
+			end
+			local x, z = tools.toMap(root.Position)
+			local gait, speed = player:GetAttribute("Gait"), root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)
+			local who = `Player{player.UserId}`
+			table.insert(close, { who = who, x = x, z = z })
+			if speed.Magnitude > 5 and gait ~= "Sneak" then
+				if gait == "Sprint" then
+					Ceiling.hear(ears, who, x, z, Ceiling.Gain.Sprint * dt * share)
+				else
+					for _, item in Ledger.carried(StorageService.Ledger(), player.UserId) do
+						local row = Treasures.Rows[item.kind]
+						if row and row.catch == "Rumble" then
+							Ceiling.hear(ears, who, x, z, Ceiling.Gain.Rumble * dt * share)
+							break
+						end
+					end
+				end
+			end
+			local above, before = feet(player, root), now.air[player]
+			if above > 1.5 then
+				now.air[player] = math.max(before or -math.huge, root.Position.Y)
+			elseif before then
+				now.air[player] = nil
+				if gait ~= "Sneak" then
+					Ceiling.hear(ears, who, x, z, Ceiling.landing(before - root.Position.Y + above) * share)
+				end
+			end
+		end
+		for index in whole() do
+			if not now.gone[index] then
+				now.gone[index] = true
+				local thing = now.map.plan.things[index]
+				local who, x, z, near = `Thing{index}`, thing.x, thing.z, 22
+				for _, one in close do -- whoever is next to it did it
+					local far = math.sqrt((one.x - thing.x) ^ 2 + (one.z - thing.z) ^ 2)
+					if far < near then
+						who, x, z, near = one.who, one.x, one.z, far
+					end
+				end
+				Ceiling.hear(ears, who, x, z, (if SmashService.Light(thing.kind) then Ceiling.Gain.Light else Ceiling.Gain.Heavy) * share)
+			end
+		end
+		for _, model in now.map.folder:GetChildren() do
+			if model:IsA("Model") and model:GetAttribute("Hunter") then
+				local x, z = tools.toMap(model:GetPivot().Position)
+				local known, body = now.beasts[model], Fit.Rows.Monsters[model:GetAttribute("Creature")]
+				if not known then
+					now.herd += 1
+					known = { who = `Beast{now.herd}`, x = x, z = z }
+					now.beasts[model] = known
+				end
+				local far = math.sqrt((known.x - x) ^ 2 + (known.z - z) ^ 2)
+				known.x, known.z = x, z
+				if body and body.high * (model:GetAttribute("Scale") or 1) >= Ceiling.Big and far > 2 * dt and far < 8 then
+					Ceiling.hear(ears, known.who, x, z, Ceiling.Gain.Stomp * dt * share)
+				end
+			end
+		end
+	end
+
+	acts.Ceiling = {
+		load = function(now: any)
+			now.ears, now.air, now.gone, now.beasts, now.herd = Ceiling.new(), {}, {}, {}, 0
+			now.stones, now.wards, now.piles, now.deaf, now.stage, now.told = {}, {}, 0, 0, 1, {}
+			now.map.folder:SetAttribute("Loud", 0)
+		end,
+		step = function(now: any, clock: number)
+			local dt = math.clamp(clock - (now.before or clock), 0, 0.5)
+			now.before = clock
+			if clock < now.deaf then
+				table.clear(now.air)
+				for index in whole() do
+					now.gone[index] = true
+				end
+			else
+				listen(now, clock, dt, Ceiling.share(#Players:GetPlayers()))
+				if Ceiling.step(now.ears, dt) then
+					fall(now, clock)
+				end
+			end
+			local loud = math.floor(now.ears.level + 0.5)
+			local stage = Ceiling.stage(loud)
+			now.map.folder:SetAttribute("Loud", loud) -- the only thing clients need
+			if stage > now.stage and clock > (now.told[stage] or 0) and clock >= now.deaf then
+				now.told[stage] = clock + 20
+				tools.everybody(if stage == 2 then "Echo1" else "Echo2")
+			end
+			now.stage = stage
+			local time = workspace:GetServerTimeNow()
+			for i = #now.stones, 1, -1 do
+				local stone = now.stones[i]
+				if time >= stone.at then
+					table.remove(now.stones, i)
+					CreatureService.Trip(stone.x, stone.z, Ceiling.Radius + 1.5, now.row.stun)
+					local ward = { x = stone.x, z = stone.z, wide = now.row.ward, over = clock + now.row.scared }
+					table.insert(now.wards, ward)
+					table.insert(CreatureService.Wards, ward) -- hunters keep away from the dust for a moment
+					pile(now, stone.x, stone.z)
+				end
+			end
+			for i = #now.wards, 1, -1 do
+				if clock >= now.wards[i].over then
+					local at = table.find(CreatureService.Wards, now.wards[i])
+					if at then
+						table.remove(CreatureService.Wards, at)
+					end
+					table.remove(now.wards, i)
+				end
+			end
+		end,
+		unload = function(now: any)
+			for _, ward in now.wards do
+				local at = table.find(CreatureService.Wards, ward)
+				if at then
+					table.remove(CreatureService.Wards, at)
+				end
+			end
+			table.clear(now.stones)
+			table.clear(now.air)
+			table.clear(now.beasts)
 		end,
 	}
 

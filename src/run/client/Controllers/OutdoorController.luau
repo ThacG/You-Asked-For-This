@@ -108,10 +108,18 @@ local function meet(item: Instance)
 	end
 end
 
-local function breathe(): typeof(air)
+local function breathe(low: boolean?): typeof(air)
 	local box = Instance.new("Part")
 	box.Name, box.Size, box.Transparency = "NightAir", V(110, 9, 110), 1
 	box.Anchored, box.CanCollide, box.CanTouch, box.CanQuery, box.CastShadow, box.Parent = true, false, false, false, false, workspace
+	if low then -- a white layer around your knees
+		box.Size = V(130, 2, 130)
+		return {
+			box = box,
+			flies = emitter(box, "FxSpark", 3, { Texture = "rbxasset://textures/particles/explosion01_core_main.dds", Size = S({ K(0, 0), K(0.2, 0.34), K(0.5, 0.12), K(0.8, 0.34), K(1, 0) }), Lifetime = N(5, 8), Speed = N(0.5, 1.4), SpreadAngle = Vector2.new(60, 60), Color = ColorSequence.new(hex("8FF0CC")), LightEmission = 1, LightInfluence = 0, Brightness = 2 }),
+			mist = steam(box, 7, { Size = S({ K(0, 10), K(1, 20) }), Lifetime = N(7, 10), Speed = N(0.2, 0.6), SpreadAngle = Vector2.new(180, 4), Squash = S(-0.6), Color = ColorSequence.new(hex("B9A9CC")), Transparency = S({ K(0, 1), K(0.3, 0.8), K(0.7, 0.84), K(1, 1) }) }),
+		}
+	end
 	return {
 		box = box,
 		flies = emitter(box, "FxSpark", 8, { Texture = "rbxasset://textures/particles/explosion01_core_main.dds", Size = S({ K(0, 0), K(0.12, 0.42), K(0.3, 0.12), K(0.48, 0.46), K(0.68, 0.12), K(0.86, 0.42), K(1, 0) }), Lifetime = N(5, 8), Speed = N(0.4, 1.6), SpreadAngle = Vector2.new(180, 180), Color = ColorSequence.new(hex("E4F57A")), LightEmission = 1, LightInfluence = 0, Brightness = 2 }),
@@ -179,6 +187,8 @@ local function enter(new: Instance)
 	map = new
 	if new:GetAttribute("Place") == "Forest" then
 		air = breathe()
+	elseif new:GetAttribute("Place") == "Graveyard" then
+		air = breathe(true)
 	elseif new:GetAttribute("Place") == "Beach" then
 		flock()
 	end
@@ -221,7 +231,7 @@ function OutdoorController.Start()
 			local eye = workspace.CurrentCamera.CFrame
 			local ahead = eye.LookVector * V(1, 0, 1)
 			local low = ((map :: Instance):GetAttribute("FloorY") or 0) :: number
-			air.box.CFrame = CFrame.new(V(eye.X, low + 5, eye.Z) + (if ahead.Magnitude > 0.1 then ahead.Unit * 34 else Vector3.zero))
+			air.box.CFrame = CFrame.new(V(eye.X, low + air.box.Size.Y / 2 + 0.5, eye.Z) + (if ahead.Magnitude > 0.1 then ahead.Unit * 34 else Vector3.zero))
 		end
 	end)
 end

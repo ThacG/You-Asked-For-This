@@ -244,7 +244,8 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 				if still and (mind.x ~= x or mind.z ~= z) then
 					result.moved += 1
 				end
-				if not (row.walls or row.under) and mind.mode ~= "Air" and not still and not Grid.open(place.floor, mind.x, mind.z) then
+				-- Somebody can stand closer to a stone than a monster may walk, and it leans in to grab them. That is no wall it is stuck in
+				if not (row.walls or row.under) and mind.mode ~= "Air" and mind.mode ~= "Windup" and not still and not Grid.open(place.floor, mind.x, mind.z) then
 					result.stuck += 1
 				end
 				if mind.mode ~= "Gone" then

@@ -18,7 +18,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 15 | 6.8 | 3 | 2 | 0 |
-| [Characters](#characters) | 52 | 8.3 | 52 | 0 | 0 |
+| [Characters](#characters) | 54 | 8.3 | 54 | 0 | 0 |
 | [Models](#models) | 721 | 7.1 | 218 | 89 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
@@ -84,6 +84,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8** | Witch | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is shorter, the hat brim is not torn and the shawl is small. | gate |
 | **8** | Wizard | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fewer stars, plain cape at the back, staff held level. | gate |
 | **8.2** | Alien | The suit is slimmer and shows less quilting than in the picture | gate |
+| **8.2** | Brainrot | Level bands instead of the slanting roll of the picture, less deep glaze; Smooth head instead of fine flakes, mouth less wide open | gate |
 | **8.2** | Rabbit | The body has no single hairs and the ears have straight edges | gate |
 | **8.2** | Yeti | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fur locks are coarse and the scarf has no knitted stitches. | gate |
 | **8.2** | Zombie | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is spiky and the shirt is cleaner than in the picture. | gate |
@@ -115,6 +116,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.5** | Kaiju | Thac's pick, strong outline and crystals | first look |
 | **8.5** | Shark | The snout is wider than in the picture and the collar is thin | gate |
 | **8.6** | Dog | The tail is slimmer than in the picture and the locks are coarse | gate |
+| **8.6** | Goose | Tail feathers look like stacked plates from behind; Body sides bare under spread wings | gate |
 | **8.6** | Money | Sack weave is softer than drawn, one bow end comes close to the left eye | gate |
 | **8.6** | Monkey | The ears show no hollow and the arms are straighter than in the picture | gate |
 | **8.7** | Phone | The bumper corners are rounder than drawn and the back is plain | gate |

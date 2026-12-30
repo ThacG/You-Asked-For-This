@@ -1,19 +1,23 @@
 --!strict
--- What the open places do. The desert: mounds to dig up and storms that bury new things. PlaceService runs this and hands over its tools.
+-- What the open places do. The desert: mounds to dig up and storms that bury new things. The graveyard: graves that trade. PlaceService runs this and hands over its tools.
 -- Numbers are in Places, what lies where comes from Gadgets.hoards.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Body = require(script.Parent.Body)
 local CapsuleService = require(script.Parent.Services.CapsuleService)
 local CreatureService = require(script.Parent.Services.CreatureService)
 local Gadgets = require(script.Parent.Backrooms.Gadgets)
+local Ledger = require(script.Parent.Ledger)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
+local Places = require(ReplicatedStorage.Run.Places)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local ShopDress = require(script.Parent.Maps.ShopDress)
 local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
+local Trades = require(ReplicatedStorage.Run.Trades)
 
 local VOXEL = 4
 local CHANNELS = { "SolidOccupancy", "SolidMaterialIndex" }
@@ -247,6 +251,72 @@ return function(tools: any): { [string]: any }
 			calm(now)
 			for _, player in Players:GetPlayers() do
 				digging(player, nil)
+			end
+		end,
+	}
+
+	-- Graveyard ---------------------------------------------------------------------------------------------------
+
+	-- What was laid down is gone, and something else lies in front of the stone. The bell tells everybody where, hunters too.
+	local function swap(now: any, index: number)
+		local grave, spot = now.graves[index], now.spots[index]
+		local item = Ledger.get(StorageService.Ledger(), grave.item)
+		if not item or item.place ~= "World" then
+			return -- it is not ours any more
+		end
+		local rank, outcome = Trades.roll(now.dice, grave.rank)
+		local kind = Trades.pick(now.dice, rank, "Graveyard", grave.kind, if RunService:IsStudio() then nil else LootArt.ready)
+		local at = now.map.place(Vector3.new(spot.at.x + spot.at.outX * 1.6, LootArt.height(kind) / 2 - 0.05, spot.at.z + spot.at.outZ * 1.6)) * CFrame.Angles(0, now.dice:NextNumber(0, 6.28), 0)
+		StorageService.Trade(item.id, kind, math.floor(RunConfig.Loot[kind].value * now.reward + 0.5), at)
+		spot.part:SetAttribute("Trade", nil)
+		spot.part:SetAttribute("Traded", outcome)
+		CreatureService.Noise("Clatter", at.Position, now.row.loud)
+		local owner = Players:GetPlayerByUserId(grave.owner)
+		if owner then
+			StateService.Tell(owner, "Trade" .. outcome, RunConfig.Loot[kind].name)
+		end
+	end
+
+	acts.Trades = {
+		action = "Trade", hold = Places.List.Graveyard.hold,
+		load = function(now: any)
+			now.graves, now.dice = Trades.new(#now.spots), Random.new() -- not the seed of the map, clients know that one
+		end,
+		use = function(now: any, index: number, player: Player)
+			local grave, held = now.graves[index], StorageService.Held(player)
+			if grave.state ~= "Open" then
+				return
+			elseif player:GetAttribute("Carrying") or not held then
+				StateService.Tell(player, if held then "ArmsFull" else "TradeEmpty")
+				return
+			end
+			local no = Trades.refuses(held.kind)
+			if no then
+				StateService.Tell(player, no)
+				return
+			end
+			local id, kind = StorageService.Steal(player)
+			if not id or not kind then
+				return
+			end
+			Trades.lay(grave, id, kind, player.UserId, now.now + now.row.takes)
+			tools.rest(now, index, 1e5) -- once per contract
+			now.spots[index].part:SetAttribute("Trade", workspace:GetServerTimeNow() + now.row.takes)
+			StateService.Tell(player, "TradeTook")
+		end,
+		step = function(now: any, clock: number)
+			for index, grave in now.graves do
+				if Trades.finish(grave, clock) then -- also when whoever laid it down has left
+					swap(now, index)
+				end
+			end
+		end,
+		unload = function(now: any)
+			for index, grave in now.graves do
+				if grave.state == "Busy" then -- nothing is ever lost in between
+					grave.state = "Done"
+					StorageService.Return(grave.item, now.map.place(Vector3.new(now.spots[index].at.x, 0, now.spots[index].at.z)).Position)
+				end
 			end
 		end,
 	}

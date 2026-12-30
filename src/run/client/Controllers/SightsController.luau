@@ -1,6 +1,7 @@
 --!strict
 -- What the beach, the museum, the circus and the castle look and sound like while their special thing happens: the sea that comes in and
--- people on boards, beams in doorways, flights out of cannons, loot that sails over the walls. PlaceActs on the server decides.
+-- people on boards, beams in doorways, flights out of cannons, loot that sails over the walls. Also the ceiling of the cavern that listens
+-- and the graves that trade. PlaceActs and OpenActs on the server decide.
 local CollectionService = game:GetService("CollectionService")
 local Debris = game:GetService("Debris")
 local GuiService = game:GetService("GuiService")
@@ -10,6 +11,8 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Client = script.Parent.Parent
+local Kit = require(Client:WaitForChild("Kit"))
+local Ceiling = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Ceiling"))
 local Fx = require(Client:WaitForChild("Fx"))
 local Places = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Places"))
 local Poses = require(Client:WaitForChild("Poses"))
@@ -491,6 +494,101 @@ local function sail(t: number)
 	end
 end
 
+-- The ceiling that listens ---------------------------------------------------------------------------------------
+
+-- How loud it is, in words, in teeth that light up one after the other, in colour, and in how far the bar is.
+type Meter = { gui: ScreenGui, word: TextLabel, fill: Frame, teeth: { TextLabel }, edge: UIStroke, base: Frame, stage: number, falls: number, shown: number }
+local meter: Meter?
+local TONES = { Kit.MINT, Kit.YELLOW, Color3.fromHex("FF6A5A") }
+
+local function hang(): Meter
+	local gui = Kit.gui("RunCeiling", 4)
+	local base = Ui.make("Frame", { Name = "Ceiling", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.57, 0), Size = UDim2.fromOffset(168, 62), BackgroundTransparency = 1 }, gui)
+	Kit.fit(gui, base)
+	local plate = Kit.box(base, 0, 0, 168, 62, Kit.WELL, 8)
+	local edge = Ui.make("UIStroke", { Color = Kit.MINT, Thickness = 2.5 }, plate)
+	local word = Kit.text(plate, "", 10, 4, 98, 22, 18, Kit.MINT)
+	Kit.text(plate, "CEILING", 10, 23, 98, 16, 13, Kit.IVORY, nil, Kit.BOLD)
+	local teeth = {}
+	for i = 1, #Ceiling.Stages do -- stones that hang down, one more for every stage
+		teeth[i] = Kit.text(plate, "▼", 100 + (i - 1) * 21, 3, 21, 30, 16 + i * 3, Kit.SLATE, Enum.TextXAlignment.Center)
+	end
+	local well = Kit.box(plate, 10, 43, 148, 11, Kit.CHARCOAL, 5)
+	local fill = Ui.make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Kit.MINT }, well)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0, 5) }, fill)
+	for i = 2, #Ceiling.Stages do
+		Ui.make("Frame", { Position = UDim2.fromScale(Ceiling.Stages[i].from / Ceiling.Full, 0), Size = UDim2.new(0, 2, 1, 0), BackgroundColor3 = Kit.IVORY, ZIndex = 3 }, well)
+	end
+	return { gui = gui, word = word, fill = fill, teeth = teeth, edge = edge, base = base, stage = 0, falls = 0, shown = 0 }
+end
+
+local function unhang()
+	local old = meter
+	meter = nil
+	if old then
+		old.gui:Destroy()
+	end
+end
+
+local function hearken(t: number, dt: number)
+	local loud = map and map:GetAttribute("Loud") :: number?
+	if not loud then
+		unhang()
+		return
+	end
+	local now = meter or hang()
+	meter = now
+	now.shown += (loud - now.shown) * math.min(1, dt * 8)
+	now.fill.Size = UDim2.fromScale(math.clamp(now.shown / Ceiling.Full, 0, 1), 1)
+	local stage = Ceiling.stage(loud)
+	if stage ~= now.stage then
+		if stage > now.stage and now.stage > 0 then
+			Sfx.play("CeilingCreak", if stage == 2 then 0.45 else 0.75, if stage == 2 then 1.15 else 0.9)
+		end
+		now.stage = stage
+		now.word.Text = Ceiling.Stages[stage].name
+		now.word.TextColor3, now.edge.Color, now.fill.BackgroundColor3 = TONES[stage], TONES[stage], TONES[stage]
+		for i, tooth in now.teeth do
+			tooth.TextColor3 = if i <= stage then TONES[stage] else Kit.SLATE
+		end
+	end
+	now.base.Rotation = if stage == 3 and not calm() then math.sin(t * 28) * 1.2 else 0
+	local falls = ((map :: Instance):GetAttribute("Falls") or 0) :: number
+	if falls > now.falls then
+		Sfx.play("CeilingRumble", 0.8)
+	end
+	now.falls = falls
+end
+
+-- Fine dust trickles down where a stone is about to fall. The ring on the ground and the stone itself are in SurpriseController.
+local TOP = 15
+local function dust(zone: Instance)
+	if zone.Name ~= "Zone" or not zone:IsA("BasePart") or not map or map:GetAttribute("Place") ~= "Cavern" or zone:GetAttribute("Kind") ~= "Rubble" then
+		return
+	end
+	local left = ((zone:GetAttribute("Lands") or 0) :: number) - workspace:GetServerTimeNow()
+	if left <= 0.1 then
+		return
+	end
+	local from = Props.plain(Vector3.new(4, 0.2, 4), Color3.fromHex("C9B59A"))
+	from.Transparency, from.CFrame = 1, CFrame.new(zone.Position + Vector3.yAxis * TOP)
+	local grains = Instance.new("ParticleEmitter")
+	grains.Texture, grains.Rate, grains.EmissionDirection = "rbxasset://textures/particles/smoke_main.dds", (if calm() then 14 else 34) * Obey.look().particles, Enum.NormalId.Bottom
+	grains.Size, grains.Lifetime = NumberSequence.new(0.5, 1.5), NumberRange.new(0.9, 1.2)
+	grains.Speed, grains.Acceleration, grains.SpreadAngle = NumberRange.new(5, 8), Vector3.new(0, -9, 0), Vector2.new(6, 6)
+	grains.Color, grains.Transparency = ColorSequence.new(Color3.fromHex("D8C6AA")), NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(1, 1) })
+	grains.Parent = from
+	Sfx.at(zone.Position + Vector3.yAxis * 8, "DustTrickle", 0.7, 60)
+	task.delay(left, function()
+		grains.Enabled = false
+		if zone.Parent then
+			Sfx.at(zone.Position, "StoneFall", 1, 120)
+			Props.puffs(zone.Position, if calm() then 2 else 4, 1.6)
+		end
+	end)
+	Debris:AddItem(from, left + 1.4)
+end
+
 -- The things people use -------------------------------------------------------------------------------------------
 
 -- Lit while it can be used, dark while it rests.
@@ -596,6 +694,42 @@ function gadgets.Surf(part)
 	end)
 end
 
+-- A grave that trades: its candle burns mint until somebody has traded here.
+local GOOD, BAD = Color3.fromHex("FFD45C"), Color3.fromHex("8C8AA0")
+function gadgets.Trade(part)
+	local candle, modelled = Props.plain(Vector3.new(0.7, 1.1, 0.7), Color3.fromHex("E8F5E4"), Enum.PartType.Block), false
+	for _, item in if part.Parent then part.Parent:GetDescendants() else {} do
+		modelled = modelled or item:GetAttribute("Surface") == "Glow_mint"
+	end
+	candle.CFrame, candle.Transparency = part.CFrame * CFrame.new(2.6, part.Size.Y / 2 + 0.55, 0), if modelled then 1 else 0
+	local tip = Instance.new("Attachment")
+	tip.Position, tip.Parent = Vector3.new(0, 0.8, 0), candle
+	local flame = Props.flames(tip, 1.1, if calm() then 2 else 4)
+	flame.Color = ColorSequence.new(MINT)
+	ready(part, MINT, 14, function(on)
+		flame.Enabled = on
+	end)
+	part:GetAttributeChangedSignal("Trade"):Connect(function()
+		local due = part:GetAttribute("Trade") :: number?
+		if due then
+			Sfx.at(part.Position, "GraveThinks", 0.9, 70)
+			flame.Enabled = true -- it flares up while it thinks
+			flame.Rate *= 2
+			local shine = Props.lamp(candle, MINT, 20, 2.4)
+			Debris:AddItem(shine, math.max(0.1, due - workspace:GetServerTimeNow()))
+		end
+	end)
+	part:GetAttributeChangedSignal("Traded"):Connect(function()
+		local outcome = part:GetAttribute("Traded")
+		flame.Enabled = false
+		Props.burst(part.Position + Vector3.yAxis * 2.4, if outcome == "Up" or outcome == "Same" then GOOD else BAD, if calm() then 5 else 12, 4)
+		Sfx.at(part.Position, "GraveBell", 1, 260, if outcome == "Up" or outcome == "Same" then 1.1 else 0.85)
+	end)
+	part.Destroying:Once(function()
+		candle:Destroy()
+	end)
+end
+
 local function gadget(part: Instance)
 	local kind = part:GetAttribute("Gadget")
 	if part:IsA("BasePart") and part:IsDescendantOf(workspace) and type(kind) == "string" and gadgets[kind] then
@@ -624,10 +758,12 @@ local function enter(new: Instance)
 		for _, item in new:GetChildren() do
 			stretch(item)
 			throw(item)
+			dust(item)
 		end
 		new.ChildAdded:Connect(function(item)
 			stretch(item)
 			throw(item)
+			dust(item)
 		end)
 		new.ChildRemoved:Connect(cut)
 	end
@@ -656,6 +792,7 @@ function SightsController.Start()
 			end
 			table.clear(shots)
 			drain()
+			unhang()
 		end
 	end)
 	CollectionService:GetInstanceAddedSignal("PlaceGadget"):Connect(gadget)
@@ -681,6 +818,7 @@ function SightsController.Start()
 		guard(t)
 		fly(t)
 		sail(t)
+		hearken(t, dt)
 	end)
 end
 

@@ -22,18 +22,24 @@ Soils.List = {
 	Track = { slot = 25, base = Enum.Material.Mud, variant = "Track", plain = Enum.Material.Sand, color = "B9804E", tint = "FFE8C2" },
 	Paving = { slot = 26, base = Enum.Material.Sandstone, variant = "Paving", plain = Enum.Material.Cobblestone, color = "D2AC7C", tint = "FFEED2" },
 	Clay = { slot = 27, base = Enum.Material.Salt, variant = "Clay", plain = Enum.Material.Sand, color = "CF9A6C", tint = "FFEACA" },
+	ChurchLawn = { slot = 38, base = Enum.Material.Grass, variant = "ChurchLawn", plain = Enum.Material.Grass, color = "6E7A4C", tint = "FFFFFF" },
+	DryLawn = { slot = 39, base = Enum.Material.LeafyGrass, variant = "DryLawn", plain = Enum.Material.Ground, color = "9A8250", tint = "FFFFFF" },
+	GravePath = { slot = 40, base = Enum.Material.Pavement, variant = "GravePath", plain = Enum.Material.Cobblestone, color = "A09A92", tint = "FFFFFF" },
+	GraveEarth = { slot = 41, base = Enum.Material.Mud, variant = "GraveEarth", plain = Enum.Material.Ground, color = "6A5240", tint = "FFFFFF" },
 } :: { [string]: Soil }
 
 -- Which soil lies where. rest: everywhere else. zones: by the kind of room. path: the worn way from the capsule to the safe buildings.
--- edge: along the border.
+-- edge: along the border. grass: how long it grows, 0.1 to 1. A lawn is short, so that nothing gets lost in it.
 Soils.Land = {
 	Beach = { rest = "BeachSand", zones = { Headland = "Rock" }, path = "Boardwalk", edge = "DuneSand", water = "WetSand" },
 	Forest = { rest = "ForestFloor", zones = { Grove = "Moss", Hollow = "Moss", Stones = "Moss", Birches = "Leaves", Camp = "Leaves" }, path = "Trail", edge = "Rock", water = "Stream" },
 	Desert = { rest = "Dune", zones = { Canyon = "RedSand", Ruins = "Paving", Market = "Paving", Oasis = "Clay", Bones = "Clay", Cacti = "Clay" }, path = "Track", edge = "RedSand" },
-} :: { [string]: { rest: string, zones: { [string]: string }, path: string, edge: string, water: string? } }
+	Graveyard = { rest = "ChurchLawn", zones = { Rows = "DryLawn", Family = "DryLawn", Chapel = "GravePath", Plot = "GraveEarth", Angels = "GravePath" }, path = "GravePath", edge = "DryLawn", grass = 0.1 },
+} :: { [string]: { rest: string, zones: { [string]: string }, path: string, edge: string, water: string?, grass: number? } }
 
 function Soils.Load(land: string)
 	local want = Soils.Land[land]
+	workspace.Terrain.GrassLength = want.grass or 0.7
 	local names = { want.rest, want.path, want.edge }
 	if want.water then
 		table.insert(names, want.water)

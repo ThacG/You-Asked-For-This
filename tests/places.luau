@@ -54,7 +54,7 @@ return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any,
 				for i in plan.shifts do
 					check(`a lever on both sides of gate`, levers[i] == 2)
 				end
-			elseif row.only == "Hides" or row.only == "Fires" or row.only == "Traffic" or row.only == "Tide" or row.only == "Cannons" or row.only == "Catapults" or row.only == "Dig" then
+			elseif row.only == "Hides" or row.only == "Fires" or row.only == "Traffic" or row.only == "Tide" or row.only == "Cannons" or row.only == "Catapults" or row.only == "Dig" or row.only == "Trades" then
 				check(`{#list} of {row.least} in {id}`, #list >= row.least)
 				if row.only == "Dig" then
 					local hoards, count = Gadgets.hoards(#list, seed, row), {}
@@ -75,6 +75,8 @@ return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any,
 					check("same beams again", Gadgets.beams(plan, seed, row.share)[i].link == beam.link)
 				end
 				check("both kinds", low >= 3 and #beams - low >= 3)
+			elseif row.only == "Ceiling" then
+				check("the ceiling needs no gadgets", #list == 0)
 			elseif row.only == "Weightless" then
 				local before = {}
 				for round = 0, 1 do

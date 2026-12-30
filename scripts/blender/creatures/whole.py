@@ -21,8 +21,8 @@ PERSON = ("Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR
 THINGS = {"Pizza": (2.85, .2, .9), "Burger": (2.85, 1.38, 1.4), "Donut": (3.47, .55, 1.4, 2.5), "Banana": (2.75, .86, .62), "Taco": (2.3, .6, 1.3, 1.9),
           "Cake": (2.2, .98, 1.1), "IceCream": (3.1, 1.05, 1), "Cheese": (2.22, .78, 1.25), "Coffee": (2.75, .95, 1), "Phone": (2.75, .3, 1.05),
           "Toilet": (3.3, -.3, 1, 2.6, -.7), "Money": (2.65, 1, 1.3), "Diamond": (2.7, 1.4, 1.4, 2.6), "Sock": (2.75, .72, .75), "Homework": (2.7, .52, 1.15), "Fish": (2.85, 1.1, 1.05)}
-PEOPLE = ("Alien", "Bear", "Devil", "Gorilla", "Mummy", "Ninja", "Werewolf", "Witch", "Wizard", "Yeti", "Zombie")
-OTHER = {"Ghost": ("Body", "Hem", "ArmL", "ArmR"), "Shark": ("Body", "Jaw", "Hat", "Tail", "TailTip", "FinL", "FinR"), "Slime": ("Body", "Face", "Bits")}
+PEOPLE = ("Alien", "Bear", "Brainrot", "Devil", "Gorilla", "Mummy", "Ninja", "Werewolf", "Witch", "Wizard", "Yeti", "Zombie")
+OTHER = {"Goose": ("Body", "NeckA", "NeckB", "Head", "Beak", "WingL", "WingR", "LegL", "LegR", "FootL", "FootR"), "Ghost": ("Body", "Hem", "ArmL", "ArmR"), "Shark": ("Body", "Jaw", "Hat", "Tail", "TailTip", "FinL", "FinR"), "Slime": ("Body", "Face", "Bits")}
 
 
 OPEN = {"Dog": (.8, 3.45, 2.3), "Pig": (.5, 3, 2.34), "Rabbit": (.9, 2.94, 2.12), "Monkey": (.7, 3.34, 2.24), "Duck": (.7, 3.62, .86), "Penguin": (.7, 3.9, .86)}      # awake in PetArt
@@ -47,6 +47,9 @@ def parts(name):
         a, z, front = OPEN[name]
         c, s = math.cos(a), math.sin(a)
         out = [(k, np.array([[1, 0, 0], [0, c, s], [0, -s, c]]), (0, -front+c*front-s*z, z-s*front-c*z)) if k.endswith("Lids") else (k, m, at) for k, m, at in out]
+    if name == "Brainrot":                                          # it never stops talking: the jaw as the game holds it while it hunts
+        c, s = math.cos(.4), math.sin(.4)
+        out = [(k, np.array([[1, 0, 0], [0, c, -s], [0, s, c]]), (0, -.5+c*.5+s*5.2, 5.2+s*.5-c*5.2)) if k.endswith("Jaw") else (k, m, at) for k, m, at in out]
     return out
 
 

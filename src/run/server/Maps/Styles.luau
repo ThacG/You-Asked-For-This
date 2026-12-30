@@ -89,6 +89,13 @@ Styles.List = {
 		edge = "5E6574", trim = "6E442A", glow = "FFB765", lamp = Vector3.new(1.1, 1.1, 1.1), exit = "DRAWBRIDGE", map = "HERE BE HEAD OFFICE",
 		hang = { "WallTorch", "WallTorch", "KnightShield", "RoyalBanner", "ArrowSlit", "ChainHook" }, at = { WallTorch = 7, KnightShield = 7.4, RoyalBanner = 8, ArrowSlit = 8.4, ChainHook = 6 },
 	},
+	-- High enough for the biggest hunter that comes inside and for a jump without gravity. The lamps hang down from the rock.
+	Cavern = {
+		mood = "Cavern", high = 16, space = 29, open = { Wide = 14, Door = 8.5 }, names = true, puddles = 0.6, wobble = true,
+		wall = { art = "ShopSurfaceConcrete", wide = 22, high = 22, color = "8A7565" }, floor = { art = "ShopSurfaceConcrete", wide = 26, high = 26, color = "75685C" }, ceiling = { art = "ShopSurfaceConcrete", wide = 30, high = 30, color = "5B4F49" },
+		edge = "6E5C50", trim = "5A4334", glow = "FFC98A", lamp = Vector3.new(1.3, 1.6, 1.3), exit = "DAYLIGHT", map = "MIND YOUR HEAD",
+		hang = { "CaveLantern", "CaveLantern", "RockLedge", "HangingRoots", "CaveMapBoard", "BatRow" }, at = { CaveLantern = 7.4, RockLedge = 8, HangingRoots = 11, CaveMapBoard = 6, BatRow = 12 },
+	},
 } :: { [string]: Style }
 
 return Styles

@@ -301,13 +301,14 @@ end
 
 -- The caller asked for a general item. Now and then something better lies there, or something that only this place has, and anything can be
 -- odd in its own way. value: for the kind that was asked for.
-local function find(kind: string, value: number, at: CFrame): (string, number, CFrame, { string }?)
+-- exact: this very kind, only what is odd about it is still left to chance.
+local function find(kind: string, value: number, at: CFrame, exact: boolean?): (string, number, CFrame, { string }?)
 	local row, stand = Items.Rows[kind], LootArt.height(kind)
 	if not row or row.alone then
 		return kind, value, at, nil
 	end
 	finds.count += 1
-	if Items.General[kind] then
+	if Items.General[kind] and not exact then
 		local state = ReplicatedStorage:FindFirstChild("RunState")
 		local arms = row.heavy == true or not (state and state:GetAttribute("Phase") == "Contract") -- what appears during a contract fits into one hand
 		local ready = if RunService:IsStudio() then nil else LootArt.ready
@@ -333,7 +334,7 @@ local function find(kind: string, value: number, at: CFrame): (string, number, C
 	return kind, Mutations.value(value, odd), put(), if #odd > 0 then odd else nil
 end
 
-function StorageService.Spawn(kind: string, value: number, at: CFrame, scale: boolean?): (Ledger.Item, BasePart?)
+function StorageService.Spawn(kind: string, value: number, at: CFrame, scale: boolean?, exact: boolean?): (Ledger.Item, BasePart?)
 	-- Keep later cabinets and job objects off occupied loot spots.
 	if context and not context.open and #context.sites.free > 24 then
 		local atMap = CapsuleService.Threshold:PointToObjectSpace(at.Position)
@@ -346,7 +347,7 @@ function StorageService.Spawn(kind: string, value: number, at: CFrame, scale: bo
 	end
 	local odd: { string }? = nil
 	if not scale then -- the weights of a lock stay what they are
-		kind, value, at, odd = find(kind, value, at)
+		kind, value, at, odd = find(kind, value, at, exact)
 	end
 	local item = Ledger.add(ledger, kind, value, odd)
 	floor[item.id], born[item.id] = at, true
@@ -356,6 +357,20 @@ function StorageService.Spawn(kind: string, value: number, at: CFrame, scale: bo
 	end
 	show(item)
 	return item, bodies[item.id]
+end
+
+-- What was traded for something from an earlier contract is no find of this one either.
+function StorageService.Trade(id: number, kind: string, value: number, at: CFrame)
+	local old = not fresh(id)
+	StorageService.Eat(id)
+	local item = StorageService.Spawn(kind, value, at, nil, true)
+	if old then
+		born[item.id] = nil
+		if context then
+			context.old[item.id] = true
+		end
+		show(item) -- its label says what it is worth to whom
+	end
 end
 
 -- Where this item is right now: on the floor or in somebody's hands. Nil once it is on a shelf or gone.

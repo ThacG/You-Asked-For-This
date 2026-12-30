@@ -139,7 +139,7 @@ return function(Layout: any, Maze: any, Smash: any, creatures: any, Field: any):
 			end
 		end
 	end)
-	for _, id in { "Desert", "Forest", "Beach" } do
+	for _, id in { "Desert", "Forest", "Beach", "Graveyard" } do
 		test(`{id}: a house comes down whole, and only for the strongest`, function()
 			local layout = Field.of(id)
 			local fell = 0

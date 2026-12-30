@@ -112,6 +112,33 @@ Lands.List = {
 		edge = { "MesaEdgeA", "MesaEdgeB" }, foot = { "DesertRock", "DesertSlab", "Hoodoo", "Saguaro", "DesertRock", "DeadTree", "PricklyPear" }, rocks = 0.4, reach = 20,
 		ground = { swell = 4, long = 120, ripple = 0.16, wave = 7 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
+	-- Dusk. The stones stand in rows, because somebody was paid by the row. The names on them are in shared/Trades, and none is a real one.
+	Graveyard = {
+		id = "Graveyard", lamp = "F0A24A", wide = 8, deep = 8, bites = { 3, 6 }, landmark = "Chapel", rest = "Lawn",
+		houses = { "Mausoleum", "KeepersShed" }, homes = { 3, 4 },
+		spread = { { kind = "OfferingStone", count = 6, least = 6, apart = 52, square = true } },
+		zones = {
+			Entrance = { name = "MAIN GATE", w = 3, h = 1, count = { 1, 1 }, fill = 0.4, clutter = { StoneUrn = 1, LeafHeap = 1 } },
+			Chapel = { name = "THE CHAPEL", w = 2, h = 2, count = { 1, 1 }, fill = 0, sets = { { { "Chapel", 0, 0, 0 } } } },
+			Rows = { name = "THE QUIET ROWS", w = 2, h = 2, count = { 1, 2 }, fill = 0.4, sets = {
+				{ { "StoneAngelStatue", 0, 0, 0 }, { "GraveRound", -24, -22, 0 }, { "GraveDouble", -14, -22, 0 }, { "GraveLeaning", 16, -22, 0 }, { "GraveRound", 25, -22, 0 }, { "GraveBroken", -25, 22, 0 }, { "GraveRound", -16, 22, 0 }, { "GraveDouble", 15, 22, 0 }, { "GraveLeaning", 26, 22, 0 } },
+				{ { "GraveObelisk", 0, 0, 0 }, { "GraveDouble", -24, -22, 0 }, { "GraveRound", -14, -22, 0 }, { "GraveBroken", 15, -22, 0 }, { "GraveDouble", 25, -22, 0 }, { "GraveLeaning", -26, 22, 0 }, { "GraveDouble", -16, 22, 0 }, { "GraveRound", 16, 22, 0 }, { "GraveRound", 25, 22, 0 } },
+			} },
+			Family = { name = "FAMILY PLOT", w = 2, h = 1, count = { 1, 2 }, fill = 0.5, sets = {
+				{ { "GraveDouble", 0, -3, 0 }, { "GraveRound", -11, -3, 0 }, { "GraveRound", 11, -3, 0 }, { "GraveFence", -29, 9, 90 }, { "GraveFence", 29, 9, 90 }, { "GraveFlowers", 0, 1.6, 0 } },
+			} },
+			Plot = { name = "OPEN POSITION", w = 1, h = 1, count = { 1, 2 }, fill = 0.4, sets = { { { "DugHole", 0, 0, 0 }, { "GraveBroken", 0, -11, 0 }, { "KeepersBarrow", 12, 5, 0 } } } },
+			Angels = { name = "ANGEL WALK", w = 2, h = 1, count = { 1, 1 }, fill = 0.5, sets = { { { "StoneAngelStatue", -20, 0, 90 }, { "StoneAngelStatue", 20, 0, -90 }, { "GraveLantern", 0, 12, 0 } } } },
+			Yews = { name = "THE YEWS", w = 2, h = 1, count = { 1, 2 }, fill = 1.2, cover = { CypressTree = 4, BareTree = 1 } },
+			Oak = { name = "THE OLD OAK", w = 1, h = 1, count = { 1, 1 }, fill = 0.3, sets = { { { "GnarledOak", 0, 0, 0 } } } },
+			Lawn = { name = "THE LAWN", w = 1, h = 1, count = { 0, 0 } },
+		},
+		cover = { GraveDouble = 4, GraveRound = 3, GraveLeaning = 2, BareTree = 3, CypressTree = 2, GraveLantern = 3, GraveFence = 3, StoneAngelStatue = 1, GraveObelisk = 1 },
+		clutter = { GraveBroken = 2, GraveFlowers = 3, LeafHeap = 2, StoneUrn = 2, KeepersBarrow = 1 },
+		litter = { HeatherPatch = 3, FallenLeaves = 4, DryGrass = 3 }, thick = 6, dense = { 1.7, 1.2 },
+		edge = { "GraveHillA", "GraveHillB" }, foot = { "CypressTree", "BareTree", "GraveFence", "CypressTree", "GraveObelisk" }, rocks = 0.34, reach = 20,
+		ground = { swell = 2.4, long = 115, ripple = 0.1, wave = 8 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
 } :: { [string]: Land }
 
 return Lands

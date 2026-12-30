@@ -158,7 +158,7 @@ local SUITES: { [string]: () -> string } = {
 	end,
 }
 
-local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City", "Beach", "Museum", "Circus", "Castle" }
+local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City", "Beach", "Museum", "Circus", "Castle", "Cavern" }
 for _, id in PLACES do
 	SUITES[`maze-{string.lower(id)}`] = function()
 		return load("tests/maze.luau")(load(maze).of(id), 40, load(`{RUN}/Furniture.luau`).List)
@@ -182,7 +182,7 @@ for id in load(`{SERVER}/Open/Lands.luau`).List do
 	end
 end
 
-for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" } } :: { [string]: { string } } do
+for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" }, ["-e"] = { "Cavern", "Graveyard" } } :: { [string]: { string } } do
 	SUITES[`places{part}`] = function() -- in parts, so that they can run side by side
 		local function of(id: string): any
 			return if load(`{SERVER}/Open/Lands.luau`).List[id] then load(field).of(id) else load(maze).of(id)
@@ -269,13 +269,13 @@ end
 SUITES.finds = function()
 	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze))
 end
-for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert" } do -- the plans with everything rare in them
+for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard" } do -- the plans with everything rare in them
 	SUITES[`finds-{string.lower(place)}`] = function()
 		return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { place })
 	end
 end
 
-for _, name in { "jobs", "lock", "nerve", "tools", "treasures", "trouble" } do
+for _, name in { "ceiling", "jobs", "lock", "nerve", "tools", "treasures", "trouble" } do
 	SUITES[name] = function()
 		return load(`tests/{name}.luau`)(node(RUN), node(SERVER), load(layout), load(maze))
 	end
@@ -369,7 +369,7 @@ local function theatre(studio: boolean): any
 		return item
 	end
 	local KINDS = { Part = { "BasePart", "PVInstance" }, Model = { "PVInstance" } } :: { [string]: { string } }
-	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$" }
+	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$" }
 	local methods, meta = {}, {}
 	local function raw(item: any): any
 		return rawget(item, "_")
@@ -470,7 +470,7 @@ local function theatre(studio: boolean): any
 		return self.CFrame
 	end
 	function methods:PivotTo(at: any)
-		local root = self:FindFirstChild("HumanoidRootPart")
+		local root = self:FindFirstChild("HumanoidRootPart") or self
 		root.CFrame, root.Position = at, at.Position
 	end
 
@@ -555,6 +555,9 @@ local function theatre(studio: boolean): any
 	function methods:Raycast(): any
 		return nil
 	end
+	function methods:GetPartBoundsInBox(): { any }
+		return {}
+	end
 	function methods:IsFriendsWithAsync(id: number): boolean -- here.friends: a list by ID, here.down.Friends: Roblox does not answer
 		clock.wait(0.3)
 		here.asked += 1
@@ -593,6 +596,9 @@ local function theatre(studio: boolean): any
 			JSONEncode = function(_, value)
 				return serde.encode("json", value)
 			end,
+			JSONDecode = function(_, text)
+				return serde.decode("json", text)
+			end,
 		},
 		DataStoreService = {
 			GetDataStore = function(_, name)
@@ -617,6 +623,9 @@ local function theatre(studio: boolean): any
 			end,
 			HasTag = function(_, item, tag)
 				return item:HasTag(tag)
+			end,
+			AddTag = function(_, item, tag)
+				item:AddTag(tag)
 			end,
 		},
 		UserService = {
@@ -689,6 +698,9 @@ local function theatre(studio: boolean): any
 		},
 	}
 	local own: { [string]: any } = {}
+	function here.stand(path: string, value: any) -- a stand-in for a module, for everything that is loaded after this
+		own[path] = value
+	end
 	function here.load(path: string): any -- a module that lives in this theatre only. Not inside play, because reading a file waits in its own way.
 		local before, beforeStage = loaded, stage
 		loaded, stage = own, env
@@ -731,6 +743,12 @@ SUITES.travel = function() -- with pretend time, so the waiting between two tele
 		return test(modules)
 	end, 600)
 end
+later("trades", function(test)
+	return test(node(RUN), theatre, node("src/common/shared").Items)
+end)
+later("listens", function(test)
+	return test(load(maze), theatre)
+end)
 later("objectives", function(test)
 	return test(node(RUN), node(SERVER), load(layout), load(maze))
 end)

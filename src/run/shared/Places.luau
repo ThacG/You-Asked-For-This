@@ -25,6 +25,10 @@ Places.List = {
 	-- Mounds to dig up: one chest, some loot, and nests nobody should have opened. A storm blinds everybody and covers some of them again.
 	-- blind: how far hunters see in it. slow: how you walk against it. fills: how many mounds it covers. blows: seconds between things that fly.
 	Desert = { only = "Dig", least = 9, hold = 2.2, loud = 60, loot = 5, nests = 2, sting = 10, first = 75, warn = 6, lasts = 20, every = 95, blind = 0.45, slow = 0.82, fills = 4, blows = 1.6 },
+	-- The ceiling listens. How loud, how it falls and what each number means is in shared/Ceiling.
+	Cavern = { only = "Ceiling", stun = 3, ward = 11, scared = 3.5 }, -- stun: hunters under a stone. scared, ward: for how long they stay away from it, and how far
+	-- Lay something on the stone and get something else. The odds are in shared/Trades. loud: how far the bell carries that rings afterwards.
+	Graveyard = { only = "Trades", least = 6, hold = 0.6, takes = 3, loud = 200 },
 	Castle = { only = "Catapults", least = 6, flight = 2.8, high = 46, rest = 3, loud = 60, near = 9, far = 15, wide = 9 },
 } :: { [string]: Place }
 

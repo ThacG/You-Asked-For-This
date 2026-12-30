@@ -37,7 +37,7 @@ return function(run: any, server: any, shop: any, maze: any)
 	end
 	assert(gates > 10)
 	local themed = 0
-	for _, place in { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City", "Beach", "Museum", "Circus", "Castle" } do
+	for _, place in { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City", "Beach", "Museum", "Circus", "Castle", "Cavern" } do
 		local layout = maze.of(place)
 		local plan = layout.plan(91 + themed)
 		local pool = D.new(layout, plan, {}, 91 + themed)

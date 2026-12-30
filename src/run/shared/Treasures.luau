@@ -33,6 +33,7 @@ Treasures.Catches = {
 	Desert = { "Heat", "Stop to cool it every ten seconds" },
 	Farm = { "Melt", "Loses value in warm hands" },
 	Graveyard = { "Haunt", "A ghost call follows each drop" },
+	Cavern = { "Rumble", "The ceiling hears every step" },
 } :: { [string]: { string } }
 
 for place, list in Items.Own do
