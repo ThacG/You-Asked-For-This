@@ -64,7 +64,8 @@ local function legs()
 	if root and humanoid and next(singers) then
 		local _, far, time = nearest(root.Position)
 		caught, since = far < RULES.far and not humanoid.Sit and not aboard(root.Position), time
-		if caught and not Songs.Goes(since) then
+		local map = workspace:FindFirstChild("ContractMap")
+		if caught and not Songs.Goes(since) and not (map and map:GetAttribute("Slippery")) then -- on ice nobody can stop on the beat
 			humanoid:Move(Vector3.zero, false)
 		end
 	end

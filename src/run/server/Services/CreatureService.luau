@@ -838,7 +838,12 @@ local function step(now: Scene)
 		if hunter.mind.big then
 			barge(now, hunter)
 		end
-		if NerveService.Step(hunter, now.now) or now.now < (hunter.mind.pinned or 0) then
+		local helpless = NerveService.Step(hunter, now.now) or now.now < (hunter.mind.pinned or 0)
+		if hunter.mind.kind and hunter.mind.kind.sings then -- it only sings while it is after somebody, and stops to catch its breath
+			local sings = not helpless and (hunter.mind.mode == "Chase" or hunter.mind.mode == "Windup")
+			hunter.model:SetAttribute("Song", if sings then hunter.model:GetAttribute("Song") or workspace:GetServerTimeNow() else nil)
+		end
+		if helpless then
 			continue
 		end
 		local before = hunter.mind.mode
@@ -853,10 +858,6 @@ local function step(now: Scene)
 		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
 		if #CreatureService.Wards > 0 then
 			shy(mind, hunter.world.floor)
-		end
-		if mind.kind and mind.kind.sings then -- it only sings while it is after somebody, and stops to catch its breath
-			local sings = (mind.mode == "Chase" or mind.mode == "Windup") and not NerveService.Down(hunter)
-			hunter.model:SetAttribute("Song", if sings then hunter.model:GetAttribute("Song") or workspace:GetServerTimeNow() else nil)
 		end
 		if NerveService.Down(hunter) then
 			continue
