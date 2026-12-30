@@ -1,0 +1,3443 @@
+{
+ "models": {
+  "Coupons": {
+   "class": "small",
+   "picture": "Concept_Items_General1.png",
+   "box": [
+    0.01,
+    0.09,
+    0.25,
+    0.41
+   ],
+   "turn": 20,
+   "height": 58,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "paper edges are plain and hardly worn"
+     ],
+     "stamp": "b8a45cd1b349"
+    }
+   ]
+  },
+  "Stapler": {
+   "class": "small",
+   "picture": "Concept_Items_General1.png",
+   "box": [
+    0.26,
+    0.11,
+    0.5,
+    0.42
+   ],
+   "turn": -62,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "top cover has broad flat facets"
+     ],
+     "stamp": "ee770505299a"
+    }
+   ]
+  },
+  "Plant": {
+   "class": "small",
+   "picture": "Concept_Items_General1.png",
+   "box": [
+    0.51,
+    0.02,
+    0.77,
+    0.41
+   ],
+   "turn": 0,
+   "height": 22,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "leaves hang stiffer and look flatter than in the picture"
+     ],
+     "stamp": "bd70d6880f95"
+    }
+   ]
+  },
+  "WetSign": {
+   "class": "small",
+   "picture": "Concept_Items_General1.png",
+   "box": [
+    0.77,
+    0.02,
+    1,
+    0.42
+   ],
+   "turn": -28,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "less chipped paint than in the picture"
+     ],
+     "stamp": "b330fb91d540"
+    }
+   ]
+  },
+  "Poster": {
+   "class": "small",
+   "picture": "Concept_Items_General1.png",
+   "box": [
+    0.05,
+    0.48,
+    0.4,
+    0.94
+   ],
+   "turn": 18,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "sunset is made of flat bands instead of soft light"
+     ],
+     "stamp": "4188d1968a91"
+    }
+   ]
+  },
+  "LavaLamp": {
+   "class": "small",
+   "picture": "Concept_Items_General1.png",
+   "box": [
+    0.43,
+    0.42,
+    0.59,
+    0.94
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "glass is clear instead of filled with violet liquid"
+     ],
+     "stamp": "d6f0244223ae"
+    }
+   ]
+  },
+  "ReplyAll": {
+   "class": "small",
+   "picture": "Concept_Items_General1.png",
+   "box": [
+    0.66,
+    0.43,
+    0.93,
+    0.96
+   ],
+   "turn": -32,
+   "height": 30,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "base is lower than in the picture"
+     ],
+     "stamp": "b1fea10c7ec2"
+    }
+   ]
+  },
+  "Cake": {
+   "class": "small",
+   "picture": "Concept_Items_General2.png",
+   "box": [
+    0.01,
+    0.02,
+    0.27,
+    0.45
+   ],
+   "turn": -24,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "glass is only hinted at by two strips"
+     ],
+     "stamp": "05a65da498fc"
+    }
+   ]
+  },
+  "Suggestions": {
+   "class": "small",
+   "picture": "Concept_Items_General2.png",
+   "box": [
+    0.26,
+    0.02,
+    0.5,
+    0.46
+   ],
+   "turn": -24,
+   "height": 22,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "blue paint is cleaner than in the picture, box is wider"
+     ],
+     "stamp": "89676bdc1cde"
+    }
+   ]
+  },
+  "Coffee": {
+   "class": "small",
+   "picture": "Concept_Items_General2.png",
+   "box": [
+    0.5,
+    0.05,
+    0.75,
+    0.45
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "whirl shows as a band on the glass, no deep hole"
+     ],
+     "stamp": "1c939b79d2b3"
+    }
+   ]
+  },
+  "Parachute": {
+   "class": "small",
+   "picture": "Concept_Items_General2.png",
+   "box": [
+    0.75,
+    0.01,
+    1,
+    0.45
+   ],
+   "turn": -18,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "gathered cloth at the top is blocky"
+     ],
+     "stamp": "3c708a28c19f"
+    }
+   ]
+  },
+  "Parking": {
+   "class": "small",
+   "picture": "Concept_Items_General2.png",
+   "box": [
+    0.01,
+    0.47,
+    0.3,
+    0.98
+   ],
+   "turn": -20,
+   "height": 32,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "fewer loose crumbs at the edge"
+     ],
+     "stamp": "18bb8504feb4"
+    }
+   ]
+  },
+  "Printer": {
+   "class": "small",
+   "picture": "Concept_Items_General2.png",
+   "box": [
+    0.32,
+    0.48,
+    0.69,
+    0.98
+   ],
+   "turn": -14,
+   "height": 24,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "cushion is flatter than in the picture"
+     ],
+     "stamp": "7faf9f1b6a07"
+    }
+   ]
+  },
+  "Weekend": {
+   "class": "small",
+   "picture": "Concept_Items_General2.png",
+   "box": [
+    0.72,
+    0.47,
+    0.98,
+    0.96
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "water is plain, without light in it"
+     ],
+     "stamp": "6cf2c1205b6f"
+    }
+   ]
+  },
+  "SupermarketRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Supermarket.png",
+   "box": [
+    0.02,
+    0.05,
+    0.36,
+    0.45
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "stripes are even zigzags"
+     ],
+     "stamp": "a58a6349f705"
+    }
+   ]
+  },
+  "SupermarketLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Supermarket.png",
+   "box": [
+    0.36,
+    0.02,
+    0.68,
+    0.46
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "gold has little reflection"
+     ],
+     "stamp": "381306d6bbd3"
+    }
+   ]
+  },
+  "SupermarketGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Supermarket.png",
+   "box": [
+    0.71,
+    0,
+    0.95,
+    0.47
+   ],
+   "turn": 0,
+   "height": 24,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "letters in the soup sit deep and are partly hidden by the rim"
+     ],
+     "stamp": "4ce0c176cf44"
+    }
+   ]
+  },
+  "SupermarketHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Supermarket.png",
+   "box": [
+    0.01,
+    0.48,
+    0.35,
+    0.98
+   ],
+   "turn": -16,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "two layers instead of three, film is a smooth haze without folds"
+     ],
+     "stamp": "90dbf1cc86dc"
+    }
+   ]
+  },
+  "SupermarketFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Supermarket.png",
+   "box": [
+    0.35,
+    0.48,
+    0.68,
+    0.98
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "knob is metal, not glass"
+     ],
+     "stamp": "38ba632ceeff"
+    }
+   ]
+  },
+  "SupermarketTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Supermarket.png",
+   "box": [
+    0.68,
+    0.48,
+    0.99,
+    0.98
+   ],
+   "turn": 20,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "rim is a little rough"
+     ],
+     "stamp": "2f87a300ad71"
+    }
+   ]
+  },
+  "BackroomsFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Backrooms.png",
+   "box": [
+    0,
+    0.05,
+    0.34,
+    0.4
+   ],
+   "turn": 18,
+   "height": 32,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "stain ring has a hard edge"
+     ],
+     "stamp": "5fa2a4975a63"
+    }
+   ]
+  },
+  "BackroomsLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Backrooms.png",
+   "box": [
+    0.3,
+    0.03,
+    0.7,
+    0.43
+   ],
+   "turn": 36,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "tube holder is much larger than in the picture"
+     ],
+     "stamp": "1c54e16b9a32"
+    }
+   ]
+  },
+  "BackroomsGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Backrooms.png",
+   "box": [
+    0.69,
+    0.01,
+    0.99,
+    0.43
+   ],
+   "turn": -18,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "sign is longer and brighter than in the picture"
+     ],
+     "stamp": "c4d146bc4f64"
+    }
+   ]
+  },
+  "BackroomsHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Backrooms.png",
+   "box": [
+    0.02,
+    0.42,
+    0.33,
+    0.98
+   ],
+   "turn": 22,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "drawers are shallower, dirt is light"
+     ],
+     "stamp": "ff035e88ad28"
+    }
+   ]
+  },
+  "BackroomsRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Backrooms.png",
+   "box": [
+    0.35,
+    0.48,
+    0.67,
+    0.94
+   ],
+   "turn": 24,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "tape has no shine or wrinkles"
+     ],
+     "stamp": "5b30c7d26628"
+    }
+   ]
+  },
+  "BackroomsTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Backrooms.png",
+   "box": [
+    0.74,
+    0.43,
+    0.94,
+    0.98
+   ],
+   "turn": 14,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "plate is wider than in the picture"
+     ],
+     "stamp": "7358f1ead418"
+    }
+   ]
+  },
+  "SchoolGlow": {
+   "class": "small",
+   "picture": "Concept_Items_School.png",
+   "box": [
+    0.03,
+    0.02,
+    0.35,
+    0.48
+   ],
+   "turn": 18,
+   "height": 24,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "chalk dust hardly shows"
+     ],
+     "stamp": "a47710d2b9c0"
+    }
+   ]
+  },
+  "SchoolLoud": {
+   "class": "small",
+   "picture": "Concept_Items_School.png",
+   "box": [
+    0.36,
+    0,
+    0.63,
+    0.46
+   ],
+   "turn": -26,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "tape is narrower and whistle rounder than in the picture"
+     ],
+     "stamp": "abb9ae2341e4"
+    }
+   ]
+  },
+  "SchoolRoll": {
+   "class": "small",
+   "picture": "Concept_Items_School.png",
+   "box": [
+    0.67,
+    0,
+    0.99,
+    0.48
+   ],
+   "turn": 0,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "continents are simple blocks"
+     ],
+     "stamp": "5fa41cfc503e"
+    }
+   ]
+  },
+  "SchoolHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_School.png",
+   "box": [
+    0,
+    0.5,
+    0.39,
+    0.98
+   ],
+   "turn": 28,
+   "height": 24,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "wood is paler and has less worn edges"
+     ],
+     "stamp": "a655005c7ea3"
+    }
+   ]
+  },
+  "SchoolFragile": {
+   "class": "small",
+   "picture": "Concept_Items_School.png",
+   "box": [
+    0.4,
+    0.47,
+    0.63,
+    0.97
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "blue fields have straight edges instead of curves"
+     ],
+     "stamp": "f0eca0a579a3"
+    }
+   ]
+  },
+  "SchoolTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_School.png",
+   "box": [
+    0.69,
+    0.49,
+    0.98,
+    0.96
+   ],
+   "turn": 14,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "shaft is thinner than in the picture"
+     ],
+     "stamp": "e3cbc6ce3e68"
+    }
+   ]
+  },
+  "HospitalFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Hospital.png",
+   "box": [
+    0.09,
+    0,
+    0.25,
+    0.46
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "glass around it is hardly visible"
+     ],
+     "stamp": "de1fd40fe8e7"
+    }
+   ]
+  },
+  "HospitalLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Hospital.png",
+   "box": [
+    0.34,
+    0.03,
+    0.64,
+    0.42
+   ],
+   "turn": -18,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "clip is steel instead of black"
+     ],
+     "stamp": "27344b041f82"
+    }
+   ]
+  },
+  "HospitalGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Hospital.png",
+   "box": [
+    0.68,
+    0,
+    0.99,
+    0.46
+   ],
+   "turn": 0,
+   "height": 26,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "hose glows evenly and looks flat"
+     ],
+     "stamp": "aaec231a1cce"
+    }
+   ]
+  },
+  "HospitalHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Hospital.png",
+   "box": [
+    0.02,
+    0.45,
+    0.33,
+    0.98
+   ],
+   "turn": 24,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "screen is pale and the lamp does not glow"
+     ],
+     "stamp": "94e6071284fe"
+    }
+   ]
+  },
+  "HospitalRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Hospital.png",
+   "box": [
+    0.34,
+    0.45,
+    0.65,
+    0.99
+   ],
+   "turn": 22,
+   "height": 22,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "bone is simpler and the box lacks its soft inside"
+     ],
+     "stamp": "aec5ee05e692"
+    }
+   ]
+  },
+  "HospitalTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Hospital.png",
+   "box": [
+    0.69,
+    0.46,
+    0.94,
+    0.97
+   ],
+   "turn": -14,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "face is small and busy"
+     ],
+     "stamp": "ef5184566c08"
+    }
+   ]
+  },
+  "CastleRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Castle.png",
+   "box": [
+    0.03,
+    0.04,
+    0.3,
+    0.45
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "iron is too clean, rust is missing"
+     ],
+     "stamp": "7c48200666f4"
+    }
+   ]
+  },
+  "CastleLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Castle.png",
+   "box": [
+    0.32,
+    0.02,
+    0.66,
+    0.45
+   ],
+   "turn": -56,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "gold is even, with little wear"
+     ],
+     "stamp": "5017c50989c3"
+    }
+   ]
+  },
+  "CastleFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Castle.png",
+   "box": [
+    0.67,
+    0,
+    1,
+    0.45
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "dragon is thinner and less shaped than in the picture"
+     ],
+     "stamp": "34a68e330dc2"
+    }
+   ]
+  },
+  "CastleHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Castle.png",
+   "box": [
+    0,
+    0.48,
+    0.36,
+    0.98
+   ],
+   "turn": -24,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "rope is not twisted, wheel is iron instead of wood"
+     ],
+     "stamp": "27a2ef3525af"
+    }
+   ]
+  },
+  "CastleGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Castle.png",
+   "box": [
+    0.36,
+    0.46,
+    0.62,
+    0.96
+   ],
+   "turn": -38,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "visor is less pointed and the feather has flat blocks"
+     ],
+     "stamp": "6dbb001eb51b"
+    }
+   ]
+  },
+  "CastleTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Castle.png",
+   "box": [
+    0.64,
+    0.47,
+    0.99,
+    0.96
+   ],
+   "turn": 0,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "rim is straight instead of waved"
+     ],
+     "stamp": "cc811dac514e"
+    }
+   ]
+  },
+  "MuseumFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Museum.png",
+   "box": [
+    0.03,
+    0,
+    0.33,
+    0.49
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "figures are simpler and the body slimmer"
+     ],
+     "stamp": "2868f627e77f"
+    }
+   ]
+  },
+  "MuseumLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Museum.png",
+   "box": [
+    0.36,
+    0,
+    0.64,
+    0.48
+   ],
+   "turn": -14,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "ear pads are smaller, blue paint is clean"
+     ],
+     "stamp": "4dda480cfd7c"
+    }
+   ]
+  },
+  "MuseumRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Museum.png",
+   "box": [
+    0.68,
+    0.04,
+    0.97,
+    0.49
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "glass is milky and the shell has coarse ribs"
+     ],
+     "stamp": "7a99b74b242a"
+    }
+   ]
+  },
+  "MuseumHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Museum.png",
+   "box": [
+    0.01,
+    0.5,
+    0.33,
+    0.98
+   ],
+   "turn": 14,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "less broken at the left side"
+     ],
+     "stamp": "2c40c0134896"
+    }
+   ]
+  },
+  "MuseumGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Museum.png",
+   "box": [
+    0.33,
+    0.48,
+    0.62,
+    0.98
+   ],
+   "turn": -10,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "face does not shine and the headdress is rounder than in the picture"
+     ],
+     "stamp": "c91a22a5b576"
+    }
+   ]
+  },
+  "MuseumTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Museum.png",
+   "box": [
+    0.61,
+    0.49,
+    1,
+    0.98
+   ],
+   "turn": 14,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "painting is flat shapes instead of brush strokes"
+     ],
+     "stamp": "ec053a48dad4"
+    }
+   ]
+  },
+  "PrisonRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Prison.png",
+   "box": [
+    0.04,
+    0.01,
+    0.31,
+    0.48
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "iron is very smooth and hardly worn"
+     ],
+     "stamp": "c7e88e3fa29d"
+    }
+   ]
+  },
+  "PrisonGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Prison.png",
+   "box": [
+    0.41,
+    0,
+    0.59,
+    0.49
+   ],
+   "turn": -8,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the lens is hardly seen from the front"
+     ],
+     "stamp": "1c814093f35b"
+    }
+   ]
+  },
+  "PrisonFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Prison.png",
+   "box": [
+    0.69,
+    0,
+    0.9,
+    0.48
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the roll is smooth and has too little crust"
+     ],
+     "stamp": "60ab3054dd86"
+    }
+   ]
+  },
+  "PrisonHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Prison.png",
+   "box": [
+    0,
+    0.49,
+    0.29,
+    1
+   ],
+   "turn": 30,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "the shirts are plain rolls of stripes and hide the feet that stick out"
+     ],
+     "stamp": "42f45a5487ac"
+    }
+   ]
+  },
+  "PrisonLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Prison.png",
+   "box": [
+    0.28,
+    0.59,
+    0.66,
+    0.86
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the rust is one even brown"
+     ],
+     "stamp": "1a065d510c33"
+    }
+   ]
+  },
+  "PrisonTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Prison.png",
+   "box": [
+    0.62,
+    0.49,
+    1,
+    0.97
+   ],
+   "turn": 0,
+   "height": 6,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "key heads are too small to tell apart from a distance"
+     ],
+     "stamp": "13dcfc906234"
+    }
+   ]
+  },
+  "StationGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Station.png",
+   "box": [
+    0,
+    0.1,
+    0.34,
+    0.45
+   ],
+   "turn": 0,
+   "height": 28,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "the edge has sharp teeth instead of soft ribs"
+     ],
+     "stamp": "6b9bc3bb334b"
+    }
+   ]
+  },
+  "StationLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Station.png",
+   "box": [
+    0.36,
+    0.04,
+    0.67,
+    0.44
+   ],
+   "turn": 0,
+   "height": 22,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "warning stripes stand off the yellow a little"
+     ],
+     "stamp": "fdf73b10a2f8"
+    }
+   ]
+  },
+  "StationRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Station.png",
+   "box": [
+    0.69,
+    0,
+    0.96,
+    0.46
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "rings are flat and darker than in the picture"
+     ],
+     "stamp": "40284924be14"
+    }
+   ]
+  },
+  "StationHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Station.png",
+   "box": [
+    0.02,
+    0.47,
+    0.31,
+    0.98
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "hinges are small"
+     ],
+     "stamp": "2deaf0832bfa"
+    }
+   ]
+  },
+  "StationFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Station.png",
+   "box": [
+    0.37,
+    0.46,
+    0.62,
+    0.96
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the pebble is pale behind the glass"
+     ],
+     "stamp": "30acfb20d443"
+    }
+   ]
+  },
+  "StationTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Station.png",
+   "box": [
+    0.64,
+    0.52,
+    0.98,
+    0.96
+   ],
+   "turn": -30,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "the burnt corner is a black block with a hard edge"
+     ],
+     "stamp": "aaa8c50efd72"
+    }
+   ]
+  },
+  "MansionRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Mansion.png",
+   "box": [
+    0.04,
+    0.08,
+    0.27,
+    0.42
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "paint has no scratches and the grass stain is drawn very plainly"
+     ],
+     "stamp": "fa48b4df4226"
+    }
+   ]
+  },
+  "MansionLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Mansion.png",
+   "box": [
+    0.32,
+    0,
+    0.63,
+    0.46
+   ],
+   "turn": -26,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the carving on top is a simple leaf"
+     ],
+     "stamp": "90b94db51265"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the carving on top is a simple leaf"
+     ],
+     "stamp": "590c971a2ce4"
+    }
+   ]
+  },
+  "MansionGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Mansion.png",
+   "box": [
+    0.68,
+    0,
+    0.96,
+    0.44
+   ],
+   "turn": 0,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the flame is one flat colour"
+     ],
+     "stamp": "67c8d2a62603"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the flame is one flat colour"
+     ],
+     "stamp": "139fef3fde62"
+    }
+   ]
+  },
+  "MansionHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Mansion.png",
+   "box": [
+    0.03,
+    0.42,
+    0.27,
+    0.99
+   ],
+   "turn": 30,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "the face is hard to read behind the monocle and turns less upwards than in the picture"
+     ],
+     "stamp": "2d8063a93be7"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "marble has no veins and the head is a little large on its shoulders"
+     ],
+     "stamp": "73861c66d9b4"
+    }
+   ]
+  },
+  "MansionFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Mansion.png",
+   "box": [
+    0.29,
+    0.59,
+    0.65,
+    0.96
+   ],
+   "turn": 8,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the painted leaves are single dashes"
+     ],
+     "stamp": "ea817e13da4e"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the painted leaves are single dashes"
+     ],
+     "stamp": "9b32f8654dfb"
+    }
+   ]
+  },
+  "MansionTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Mansion.png",
+   "box": [
+    0.66,
+    0.42,
+    0.99,
+    1
+   ],
+   "turn": 12,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the family is flat paper figures instead of a painting"
+     ],
+     "stamp": "c7945f088c26"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the family is flat paper figures instead of a painting"
+     ],
+     "stamp": "fbf357a7b723"
+    }
+   ]
+  },
+  "ForestRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Forest.png",
+   "box": [
+    0.05,
+    0.05,
+    0.31,
+    0.46
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "scales are more even than on a real cone"
+     ],
+     "stamp": "39abefdbffd6"
+    }
+   ]
+  },
+  "ForestLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Forest.png",
+   "box": [
+    0.36,
+    0,
+    0.61,
+    0.48
+   ],
+   "turn": 52,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "moss lies on it as flat patches"
+     ],
+     "stamp": "9f0e7431a991"
+    }
+   ]
+  },
+  "ForestGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Forest.png",
+   "box": [
+    0.7,
+    0.01,
+    0.95,
+    0.47
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the bottom is a plain green bowl"
+     ],
+     "stamp": "cb9cc52a1b87"
+    }
+   ]
+  },
+  "ForestHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Forest.png",
+   "box": [
+    0.02,
+    0.5,
+    0.35,
+    0.98
+   ],
+   "turn": 0,
+   "height": 24,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "moss is a few flat lumps"
+     ],
+     "stamp": "53517dddc6cc"
+    }
+   ]
+  },
+  "ForestFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Forest.png",
+   "box": [
+    0.39,
+    0.48,
+    0.61,
+    0.98
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "holes of the morel are a flat orange and the glass stem looks like china"
+     ],
+     "stamp": "96fb5c4a8677"
+    }
+   ]
+  },
+  "ForestTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Forest.png",
+   "box": [
+    0.7,
+    0.5,
+    0.95,
+    0.97
+   ],
+   "turn": 0,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "lichen is coarse with stiff ends"
+     ],
+     "stamp": "c1795deb3b21"
+    }
+   ]
+  },
+  "CityRoll": {
+   "class": "small",
+   "picture": "Concept_Items_City.png",
+   "box": [
+    0.03,
+    0,
+    0.29,
+    0.42
+   ],
+   "turn": -14,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "spokes are simple and the damaged edge is missing"
+     ],
+     "stamp": "6e0c187ff783"
+    }
+   ]
+  },
+  "CityFragile": {
+   "class": "small",
+   "picture": "Concept_Items_City.png",
+   "box": [
+    0.32,
+    0,
+    0.64,
+    0.43
+   ],
+   "turn": -14,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the skyline in the glass is plain blocks"
+     ],
+     "stamp": "f5e0f8ae91f4"
+    }
+   ]
+  },
+  "CityLoud": {
+   "class": "small",
+   "picture": "Concept_Items_City.png",
+   "box": [
+    0.64,
+    0.05,
+    1,
+    0.39
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the rubber ball is angular"
+     ],
+     "stamp": "e9e24a43d24f"
+    }
+   ]
+  },
+  "CityHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_City.png",
+   "box": [
+    0.05,
+    0.42,
+    0.28,
+    1
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "the ground piece is a smooth slab with lumps"
+     ],
+     "stamp": "3bfc13267168"
+    }
+   ]
+  },
+  "CityGlow": {
+   "class": "small",
+   "picture": "Concept_Items_City.png",
+   "box": [
+    0.36,
+    0.44,
+    0.62,
+    0.98
+   ],
+   "turn": 22,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the case has hardly any rust"
+     ],
+     "stamp": "b9887d779fd5"
+    }
+   ]
+  },
+  "CityTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_City.png",
+   "box": [
+    0.7,
+    0.41,
+    0.92,
+    0.98
+   ],
+   "turn": 0,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the bow is a simple knot"
+     ],
+     "stamp": "6c7436567b90"
+    }
+   ]
+  },
+  "BeachRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Beach.png",
+   "box": [
+    0.04,
+    0,
+    0.31,
+    0.44
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "round glasses instead of square ones and stiff hairs"
+     ],
+     "stamp": "fd47b7cb290f"
+    }
+   ]
+  },
+  "BeachLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Beach.png",
+   "box": [
+    0.34,
+    0.05,
+    0.67,
+    0.44
+   ],
+   "turn": 30,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "plastic is hardly worn at its edges"
+     ],
+     "stamp": "335add37e2bd"
+    }
+   ]
+  },
+  "BeachGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Beach.png",
+   "box": [
+    0.68,
+    0.06,
+    0.99,
+    0.43
+   ],
+   "turn": 25,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "the opening is one flat blue disc without depth"
+     ],
+     "stamp": "6d66dfa9ee06"
+    }
+   ]
+  },
+  "BeachHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Beach.png",
+   "box": [
+    0.01,
+    0.47,
+    0.32,
+    0.98
+   ],
+   "turn": -32,
+   "height": 34,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "metal strap has jagged edges and the concrete is very smooth"
+     ],
+     "stamp": "e4c9518f9251"
+    }
+   ]
+  },
+  "BeachFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Beach.png",
+   "box": [
+    0.31,
+    0.46,
+    0.63,
+    0.97
+   ],
+   "turn": 0,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the glass is solid blue so that the sand inside is a painted band"
+     ],
+     "stamp": "48c8cfa6af8c"
+    }
+   ]
+  },
+  "BeachTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Beach.png",
+   "box": [
+    0.65,
+    0.45,
+    1,
+    0.98
+   ],
+   "turn": 20,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "folder tabs are plain"
+     ],
+     "stamp": "5c7241491cbf"
+    }
+   ]
+  },
+  "CircusRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Circus.png",
+   "box": [
+    0.05,
+    0,
+    0.35,
+    0.48
+   ],
+   "turn": 0,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the shoe has thin laces"
+     ],
+     "stamp": "1f0260dfbf43"
+    }
+   ]
+  },
+  "CircusGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Circus.png",
+   "box": [
+    0.44,
+    0,
+    0.56,
+    0.48
+   ],
+   "turn": 0,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the handle wrap is plain"
+     ],
+     "stamp": "87d842b349ea"
+    }
+   ]
+  },
+  "CircusHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Circus.png",
+   "box": [
+    0.65,
+    0.02,
+    0.98,
+    0.46
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "sacks are smooth and all alike"
+     ],
+     "stamp": "a0714d85f462"
+    }
+   ]
+  },
+  "CircusLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Circus.png",
+   "box": [
+    0.04,
+    0.49,
+    0.35,
+    0.97
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the sign is plainer than in the picture"
+     ],
+     "stamp": "35bdfae38a0a"
+    }
+   ]
+  },
+  "CircusFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Circus.png",
+   "box": [
+    0.36,
+    0.64,
+    0.63,
+    0.97
+   ],
+   "turn": 0,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "two half rings instead of one and the cushion lost its cord"
+     ],
+     "stamp": "ffe0858ceb38"
+    }
+   ]
+  },
+  "CircusTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Circus.png",
+   "box": [
+    0.69,
+    0.47,
+    0.94,
+    0.98
+   ],
+   "turn": 20,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the spring is mostly hidden"
+     ],
+     "stamp": "bedb2a97fab9"
+    }
+   ]
+  },
+  "DesertRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Desert.png",
+   "box": [
+    0.03,
+    0,
+    0.34,
+    0.47
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "twigs are flat strips and leave larger holes than in the picture"
+     ],
+     "stamp": "c34244c9e5c1"
+    }
+   ]
+  },
+  "DesertLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Desert.png",
+   "box": [
+    0.35,
+    0,
+    0.67,
+    0.48
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "straps stand off stiffly and the dent is hardly seen"
+     ],
+     "stamp": "0d912a9389ca"
+    }
+   ]
+  },
+  "DesertFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Desert.png",
+   "box": [
+    0.72,
+    0,
+    0.94,
+    0.47
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the glass is very faint"
+     ],
+     "stamp": "084947993173"
+    }
+   ]
+  },
+  "DesertHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Desert.png",
+   "box": [
+    0.02,
+    0.5,
+    0.35,
+    0.96
+   ],
+   "turn": 18,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the eye is small and less grumpy"
+     ],
+     "stamp": "65826aecd37a"
+    }
+   ]
+  },
+  "DesertGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Desert.png",
+   "box": [
+    0.37,
+    0.48,
+    0.64,
+    0.96
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "amber is solid and shines less from inside"
+     ],
+     "stamp": "832010b657b3"
+    }
+   ]
+  },
+  "DesertTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Desert.png",
+   "box": [
+    0.66,
+    0.5,
+    0.97,
+    0.98
+   ],
+   "turn": 38,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "it curls the other way and is seen from its side"
+     ],
+     "stamp": "0ff5b058fc33"
+    }
+   ]
+  },
+  "FarmFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Farm.png",
+   "box": [
+    0.01,
+    0.04,
+    0.35,
+    0.49
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "stains bunch up on one side of the egg"
+     ],
+     "stamp": "a4f1936ab181"
+    }
+   ]
+  },
+  "FarmLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Farm.png",
+   "box": [
+    0.37,
+    0,
+    0.65,
+    0.49
+   ],
+   "turn": 0,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the bite is small"
+     ],
+     "stamp": "fe976c564afb"
+    }
+   ]
+  },
+  "FarmRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Farm.png",
+   "box": [
+    0.67,
+    0.01,
+    0.98,
+    0.48
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "the scratch looks like two crumbs"
+     ],
+     "stamp": "124ced524e0a"
+    }
+   ]
+  },
+  "FarmHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Farm.png",
+   "box": [
+    0.01,
+    0.54,
+    0.33,
+    0.96
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "few straws stick out so the bale looks like cloth"
+     ],
+     "stamp": "c92e34117022"
+    }
+   ]
+  },
+  "FarmGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Farm.png",
+   "box": [
+    0.35,
+    0.47,
+    0.62,
+    0.98
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "leaves are flat with ragged tips"
+     ],
+     "stamp": "bcadc3cdeea9"
+    }
+   ]
+  },
+  "FarmTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Farm.png",
+   "box": [
+    0.61,
+    0.51,
+    1,
+    0.99
+   ],
+   "turn": 0,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "the butter slice hangs over the rim and the dish is dark"
+     ],
+     "stamp": "524215d3c359"
+    }
+   ]
+  },
+  "GraveyardRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Graveyard.png",
+   "box": [
+    0.06,
+    0.05,
+    0.3,
+    0.42
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "solid cream instead of clear glass"
+     ],
+     "stamp": "b062f845ef06"
+    }
+   ]
+  },
+  "GraveyardLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Graveyard.png",
+   "box": [
+    0.35,
+    0,
+    0.63,
+    0.45
+   ],
+   "turn": 0,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the pole is pale and ghosts hang behind each other"
+     ],
+     "stamp": "2b5af65dac76"
+    }
+   ]
+  },
+  "GraveyardGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Graveyard.png",
+   "box": [
+    0.73,
+    0.03,
+    0.94,
+    0.43
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "moss is a chain of small lumps"
+     ],
+     "stamp": "fb95f801a37b"
+    }
+   ]
+  },
+  "GraveyardHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Graveyard.png",
+   "box": [
+    0.02,
+    0.43,
+    0.31,
+    0.97
+   ],
+   "turn": 22,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "flowers of the wreath are only pale buds"
+     ],
+     "stamp": "5f40513e26e1"
+    }
+   ]
+  },
+  "GraveyardFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Graveyard.png",
+   "box": [
+    0.36,
+    0.46,
+    0.63,
+    0.96
+   ],
+   "turn": 8,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "flowers on the side stand off the china"
+     ],
+     "stamp": "5b85d870e90a"
+    }
+   ]
+  },
+  "GraveyardTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Graveyard.png",
+   "box": [
+    0.66,
+    0.44,
+    0.98,
+    0.97
+   ],
+   "turn": 12,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "the scratched line looks like a stamp and the ivy floats beside the stone"
+     ],
+     "stamp": "a4cc90fd3482"
+    }
+   ]
+  },
+  "CavernRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Cavern.png",
+   "box": [
+    0.03,
+    0.07,
+    0.31,
+    0.45
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "grey is very even without specks"
+     ],
+     "stamp": "e2fb5d910827"
+    }
+   ]
+  },
+  "CavernLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Cavern.png",
+   "box": [
+    0.35,
+    0.04,
+    0.65,
+    0.47
+   ],
+   "turn": -65,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "wing feathers are square at the front"
+     ],
+     "stamp": "d32a905f4319"
+    }
+   ]
+  },
+  "CavernGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Cavern.png",
+   "box": [
+    0.7,
+    0.01,
+    0.97,
+    0.47
+   ],
+   "turn": 0,
+   "height": 3,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the rock under it is pale and plain"
+     ],
+     "stamp": "d4f2f9e99b15"
+    }
+   ]
+  },
+  "CavernHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Cavern.png",
+   "box": [
+    0,
+    0.48,
+    0.34,
+    0.97
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the boulder is boxy and duller than in the picture"
+     ],
+     "stamp": "e46b95a502d4"
+    }
+   ]
+  },
+  "CavernFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Cavern.png",
+   "box": [
+    0.37,
+    0.48,
+    0.64,
+    0.97
+   ],
+   "turn": 8,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "crystals are solid and shine less from inside"
+     ],
+     "stamp": "ba836c908b7b"
+    }
+   ]
+  },
+  "CavernTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Cavern.png",
+   "box": [
+    0.68,
+    0.5,
+    0.98,
+    0.97
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "rock is more grey than in the picture and the crystals are small"
+     ],
+     "stamp": "409b4584cbe5"
+    }
+   ]
+  }
+ }
+}

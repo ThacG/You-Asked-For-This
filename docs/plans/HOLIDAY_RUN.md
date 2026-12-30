@@ -10,14 +10,14 @@ Every item keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate, a
 | --- | --- | --- |
 | 1 | **Pyramid.** Holding E at the door brings the player into a much larger room that is not the pyramid itself. Turning a mirror visibly turns it. Gates really open and cannot be walked through while shut. | **Done.** Played through in Studio with one player |
 | 2 | **Waiting at the start.** The mouse stays locked until everybody is ready and a screen appears that can be used. Remove the leave button at the bottom, the prompt stays. | **Done.** Locked while waiting, free at the form, the vote and settings, clicked in Studio. One way to leave is left |
-| 3 | **Ratings.** Check every mark, rework what fails, until everything passes. | In work: all 40 characters and 24 sounds pass. Older places and their models come next |
+| 3 | **Ratings.** Check every mark, rework what fails, until everything passes. | In work: all 40 characters, 24 sounds and 116 items pass. The older places are being made again, see [PLACES_AGAIN.md](PLACES_AGAIN.md). Pictures for city, castle, circus and museum have passed, the models of the city are being built |
 | 4 | **Lobby system.** Shop with in-game money, leaderboards and more to spend on. Gamepasses for Robux in a tab of their own, useful in the game, with icons. | **Done.** Shop, supplies, looks and leaderboards work and act in a run. The passes say SOON until they exist on Roblox, see below. Screens rated 8.6 to 8.8 |
 | 5 | **Objectives.** "What to catch" becomes "Objective". The task is random and not only catching. Invent more kinds and make them work. | **Done.** Ten kinds besides catching, all played in Studio with one player |
 | 6 | **Invites.** An invited player gets an invite to accept or decline. | **Done.** The card with JOIN and NOT NOW was seen on a desktop and a small phone, the rules pass 25 checks. A real invite between two players is not tested |
 | 7 | **Settings.** Button with a settings icon. Everything useful, such as invites off and graphics for weaker devices. Every setting works. | **Done.** Five pages, the same in lobby and run. Every setting is read by the game. Tried in Studio: captions, music, field of view, bloom |
 | 8 | **Beach and forest** as open ground, continued from the paused work. | **Done.** Beach 8.6, forest 8.7. Not in the published game until their models may be uploaded |
 | 9 | **Endless depths**, harder and harder. Who fails comes back without items, only with the money earned. | **Done.** A failed contract was played: the mug was gone, the money paid. Every level after 5 comes from a formula |
-| 10 | **Items.** Every map has its own unique items, one of each rarity. General items have several of each rarity. The colour of the name shows the rarity. Many mutations with their own rarities, looks and independent chances (5% and 10% together are 0.5%), after research into other games. | Rules, colours and mutations work. 50 of 110 models are made and pass, the other 60 are being made. Items without a model are plain blocks |
+| 10 | **Items.** Every map has its own unique items, one of each rarity. General items have several of each rarity. The colour of the name shows the rarity. Many mutations with their own rarities, looks and independent chances (5% and 10% together are 0.5%), after research into other games. | **Done.** Rules, colours and mutations work. All 116 models are made and pass, cavern, farm and graveyard included, and all of them were looked at in Studio. Effects for diamond, rainbow and galaxy get prettier later |
 | 11 | **More words**, without an end: cavern, graveyard, brainrot, skinwalkers (copy somebody's avatar and only attack when you come close) and whatever people of all ages type. Survive Your Ideas is a source of ideas. | In work, see [more words](MORE_WORDS.md). Doppelganger and brainrot are in the game (the brainrot still as plain shapes). Cavern and graveyard are being built |
 
 **Added by Thac on 31 December, while the run was going**
@@ -34,7 +34,7 @@ Every item keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate, a
 
 | What | Why it needs you |
 | --- | --- |
-| Upload to Roblox: 27 lobby pictures and the pass icons (assets/ui), beach and forest models, the new characters and sounds, two foam pictures | Uploads need your yes. Until then beach and forest must stay out of the release files |
+| Upload to Roblox: 27 lobby pictures and the pass icons (assets/ui), beach, forest and item models, the new characters and sounds, two foam pictures | Uploads need your yes. Until then beach and forest must stay out of the release files |
 | Create five gamepasses on Roblox and send their five numbers | Names, texts and prices (99 to 249 Robux) are in src/common/shared/Passes.luau, icons in assets/ui/passes |
 | Publish lobby and run together | They share new saved data, so one without the other does not fit |
 | Answer the content questionnaire again | Purchases change from no to yes. There are no paid random items |

@@ -1,0 +1,41 @@
+"""Colours and finishes only the items use, added to the shared tables when a batch is built or baked. Nothing in the shared files changes.
+
+The baked surface mixes a fifth of grey into every colour. Something as small as an item has to be read from its colour, so these are
+stronger by just as much and come out as written here."""
+import looks
+import palette
+
+WANTED = {  # name: what it should look like, and the field of the plain palette it borrows
+    "vred": ("DC2A1E", "red"), "vcrimson": ("8C1524", "darkred"), "vorange": ("F47A1E", "orange"), "vyellow": ("FBC21C", "yellow"), "vgold": ("F4A81C", "gold"), "vgoldD": ("BC7418", "brass"),
+    "vgreen": ("2C9E46", "green"), "vlime": ("8CC63E", "lettuce"), "volive": ("8C8130", "moss"), "vmoss": ("6B7430", "leafA"), "vteal": ("14A79C", "teal"), "vaqua": ("2CC4C0", "teal"), "vsea": ("0E7F8E", "teal"),
+    "vblue": ("2558C0", "blue"), "vsky": ("62AEEA", "noteB"), "vnavy": ("1E2F66", "navy"), "vpurple": ("6A3FB0", "violet"), "vlilac": ("B49AEC", "lilac"), "vpink": ("FA82B6", "pink"), "vmagenta": ("D83A86", "pink"),
+    "vterra": ("C85530", "brick"), "vbrown": ("85502E", "woodM"), "vdark": ("4A2C1C", "woodD"), "vtan": ("D9A86C", "tan"), "vcream": ("F6EAD2", "cream"), "vivory": ("EFE3CB", "ceramic"), "vwhite": ("FAF7F0", "snow"),
+    "vink": ("202329", "ink"), "viron": ("4A4C54", "gunmetal"), "vsteel": ("B4BCC4", "steel"), "vsteelD": ("7C858F", "gunmetal"), "vcoffee": ("4A2210", "coffee"), "vcrema": ("C58A4C", "crema"),
+    "vmelonD": ("1F6B2E", "darkgreen"), "vwine": ("6E2420", "darkred"), "vham": ("B8413C", "tomato"), "vcheese": ("E09A14", "cheese"), "vmanila": ("E2C987", "cream"), "vtape": ("B8702A", "crust"), "vtapeD": ("8F5522", "crust"), "vbrownL": ("A5663A", "woodL"), "vbear": ("8A5A34", "woodM"), "vsapphire": ("1C4FE0", "blue"), "vice": ("D8F2FF", "snow"), "vberry": ("A81C34", "darkred"), "vmint": ("5ED49A", "mint"), "vmintL": ("A8F0C4", "mint"),
+    "vjade": ("4E9A72", "green"), "vdragon": ("5DA63A", "leafB"), "vtea": ("A85A22", "crema"), "vclay": ("DE6A22", "orange"), "vrock": ("A3937E", "stone"), "vrockD": ("6A5D50", "stoneD"), "vamber": ("D08A3E", "crust"), "vamberD": ("9A5A28", "woodM"), "vbulb": ("FFCB80", "cream"), "vskin": ("F2D3A8", "cream"),
+    "vwax": ("DDA2EA", "lilac"), "vflight": ("E4531A", "orange"), "vcone": ("84452A", "woodM"), "vmarble": ("DDD5CC", "ceramic"), "vsandstone": ("CF9A5E", "tan"), "vpump": ("EE7418", "orange"), "vpink4": ("D88AC0", "pink"), "vviolet2": ("A848B4", "violet"), "vghost": ("D8D6D0", "steel"), "vdark2": ("4E4B49", "stoneD"), "vblue2": ("4A8FD0", "noteB"), "vwinedark": ("3A2430", "ink"), "vcoco": ("7C4A2A", "woodM"), "vorangeD": ("A83A12", "orange"), "vpink3": ("F0B8CC", "pink"), "vconcD": ("8C897F", "stone"), "vruby": ("A8101C", "darkred"), "vrubyL": ("FF5A50", "red"),
+    "vchoc": ("6B3A24", "woodD"), "vhoney": ("F6A81E", "crust"), "vamber2": ("B8560E", "crust"), "vsage": ("C9D3A0", "leafA"), "vpink2": ("EE8C80", "pink"), "vpearl": ("F4D6DC", "ceramic"), "vconc": ("A9A69C", "stone"), "vsandy": ("DDBB82", "tan"), "vstone": ("8F8E88", "stone"), "vbutter": ("FAE08A", "cheese"), "vviolet": ("7E35B8", "violet"), "vpebble": ("8A837C", "stone"), "vamethyst": ("9A48E0", "violet"), "vamethystL": ("BE78FA", "lilac"), "vember": ("D86A12", "orange"), "vhay": ("F4C24A", "tan"), "vfelt": ("4C6B2C", "leafA"), "vglassb": ("9FD8E0", "teal"),
+    "vbrassD": ("B08030", "brass")}
+FINISHES = {
+    "chipped": (looks.Finish("blue_metal_plate", 6, .97, (.27, .55), .02, .55, "E6D3B4", .3), (0, 0, 5, -1, None)),       # paint that came off along the edges
+    "oldpaint": (looks.Finish("blue_metal_plate", 6, .97, (.35, .6), 0, .5, "9A6A3C", .3), (0, 0, 5, -1, None)),            # dark paint over wood
+    "bare": (looks.Finish("metal_plate_02", 4, .95, (.24, .5), .7, .9, "F2EEE2", .3), (.25, .05, 6, -1, None)),            # worn metal with bright edges
+    "gilt": (looks.Finish("metal_plate_02", 5, .97, (.18, .4), .4, .6, "FFE9A6", .22), (.3, .04, 6, -1, None)),            # gold with bright edges
+    "satin": (looks.Finish("leather_white", 2, .99, (.2, .4), 0, 0, "", .1), None),
+    "gloss": (looks.Finish("white_plaster_02", 2, .99, (.08, .22), 0, 0, "", .05), None)}
+
+
+def add(kit=None):
+    for name, (hexa, like) in WANTED.items():
+        c = [int(hexa[i:i+2], 16) for i in (0, 2, 4)]
+        mean = sum(c)/3
+        strong = "".join(f"{round(max(0, min(255, (v-.2*mean)/.8))):02X}" for v in c)
+        palette.MORE[name] = (strong, like)
+        palette.SWATCHES[name] = (strong, *palette.SWATCHES[like][1:])
+        looks.DEFAULT[name] = "plastic"
+    for name, (finish, wear) in FINISHES.items():
+        looks.FINISH[name] = finish
+        if wear:
+            looks.WEAR[name] = wear
+    if kit:
+        kit.FAMILIES += ("velvet", "alloy", *FINISHES)

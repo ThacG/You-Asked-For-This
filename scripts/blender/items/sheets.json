@@ -1,0 +1,1025 @@
+{
+ "general1": {
+  "picture": "Concept_Items_General1.png",
+  "items": {
+   "Coupons": [
+    0.01,
+    0.09,
+    0.25,
+    0.41,
+    20,
+    58
+   ],
+   "Stapler": [
+    0.26,
+    0.11,
+    0.5,
+    0.42,
+    -62,
+    18
+   ],
+   "Plant": [
+    0.51,
+    0.02,
+    0.77,
+    0.41,
+    0,
+    22
+   ],
+   "WetSign": [
+    0.77,
+    0.02,
+    1,
+    0.42,
+    -28,
+    16
+   ],
+   "Poster": [
+    0.05,
+    0.48,
+    0.4,
+    0.94,
+    18,
+    10
+   ],
+   "LavaLamp": [
+    0.43,
+    0.42,
+    0.59,
+    0.94,
+    0,
+    14
+   ],
+   "ReplyAll": [
+    0.66,
+    0.43,
+    0.93,
+    0.96,
+    -32,
+    30
+   ]
+  }
+ },
+ "general2": {
+  "picture": "Concept_Items_General2.png",
+  "items": {
+   "Cake": [
+    0.01,
+    0.02,
+    0.27,
+    0.45,
+    -24,
+    14
+   ],
+   "Suggestions": [
+    0.26,
+    0.02,
+    0.5,
+    0.46,
+    -24,
+    22
+   ],
+   "Coffee": [
+    0.5,
+    0.05,
+    0.75,
+    0.45,
+    0,
+    20
+   ],
+   "Parachute": [
+    0.75,
+    0.01,
+    1,
+    0.45,
+    -18,
+    14
+   ],
+   "Parking": [
+    0.01,
+    0.47,
+    0.3,
+    0.98,
+    -20,
+    32
+   ],
+   "Printer": [
+    0.32,
+    0.48,
+    0.69,
+    0.98,
+    -14,
+    24
+   ],
+   "Weekend": [
+    0.72,
+    0.47,
+    0.98,
+    0.96,
+    0,
+    12
+   ]
+  }
+ },
+ "supermarket": {
+  "picture": "Concept_Items_Supermarket.png",
+  "items": {
+   "SupermarketRoll": [
+    0.02,
+    0.05,
+    0.36,
+    0.45,
+    0,
+    14
+   ],
+   "SupermarketLoud": [
+    0.36,
+    0.02,
+    0.68,
+    0.46,
+    0,
+    14
+   ],
+   "SupermarketGlow": [
+    0.71,
+    0,
+    0.95,
+    0.47,
+    0,
+    24
+   ],
+   "SupermarketHeavy": [
+    0.01,
+    0.48,
+    0.35,
+    0.98,
+    -16,
+    18
+   ],
+   "SupermarketFragile": [
+    0.35,
+    0.48,
+    0.68,
+    0.98,
+    0,
+    14
+   ],
+   "SupermarketTreasure": [
+    0.68,
+    0.48,
+    0.99,
+    0.98,
+    20,
+    8
+   ]
+  }
+ },
+ "backrooms": {
+  "picture": "Concept_Items_Backrooms.png",
+  "items": {
+   "BackroomsFragile": [
+    0,
+    0.05,
+    0.34,
+    0.4,
+    18,
+    32
+   ],
+   "BackroomsLoud": [
+    0.3,
+    0.03,
+    0.7,
+    0.43,
+    36,
+    20
+   ],
+   "BackroomsGlow": [
+    0.69,
+    0.01,
+    0.99,
+    0.43,
+    -18,
+    12
+   ],
+   "BackroomsHeavy": [
+    0.02,
+    0.42,
+    0.33,
+    0.98,
+    22,
+    20
+   ],
+   "BackroomsRoll": [
+    0.35,
+    0.48,
+    0.67,
+    0.94,
+    24,
+    18
+   ],
+   "BackroomsTreasure": [
+    0.74,
+    0.43,
+    0.94,
+    0.98,
+    14,
+    8
+   ]
+  }
+ },
+ "school": {
+  "picture": "Concept_Items_School.png",
+  "items": {
+   "SchoolGlow": [
+    0.03,
+    0.02,
+    0.35,
+    0.48,
+    18,
+    24
+   ],
+   "SchoolLoud": [
+    0.36,
+    0,
+    0.63,
+    0.46,
+    -26,
+    14
+   ],
+   "SchoolRoll": [
+    0.67,
+    0,
+    0.99,
+    0.48,
+    0,
+    16
+   ],
+   "SchoolHeavy": [
+    0,
+    0.5,
+    0.39,
+    0.98,
+    28,
+    24
+   ],
+   "SchoolFragile": [
+    0.4,
+    0.47,
+    0.63,
+    0.97,
+    0,
+    10
+   ],
+   "SchoolTreasure": [
+    0.69,
+    0.49,
+    0.98,
+    0.96,
+    14,
+    10
+   ]
+  }
+ },
+ "hospital": {
+  "picture": "Concept_Items_Hospital.png",
+  "items": {
+   "HospitalFragile": [
+    0.09,
+    0,
+    0.25,
+    0.46,
+    0,
+    12
+   ],
+   "HospitalLoud": [
+    0.34,
+    0.03,
+    0.64,
+    0.42,
+    -18,
+    12
+   ],
+   "HospitalGlow": [
+    0.68,
+    0,
+    0.99,
+    0.46,
+    0,
+    26
+   ],
+   "HospitalHeavy": [
+    0.02,
+    0.45,
+    0.33,
+    0.98,
+    24,
+    16
+   ],
+   "HospitalRoll": [
+    0.34,
+    0.45,
+    0.65,
+    0.99,
+    22,
+    22
+   ],
+   "HospitalTreasure": [
+    0.69,
+    0.46,
+    0.94,
+    0.97,
+    -14,
+    8
+   ]
+  }
+ },
+ "castle": {
+  "picture": "Concept_Items_Castle.png",
+  "items": {
+   "CastleRoll": [
+    0.03,
+    0.04,
+    0.3,
+    0.45,
+    0,
+    10
+   ],
+   "CastleLoud": [
+    0.32,
+    0.02,
+    0.66,
+    0.45,
+    -56,
+    14
+   ],
+   "CastleFragile": [
+    0.67,
+    0,
+    1,
+    0.45,
+    0,
+    20
+   ],
+   "CastleHeavy": [
+    0,
+    0.48,
+    0.36,
+    0.98,
+    -24,
+    20
+   ],
+   "CastleGlow": [
+    0.36,
+    0.46,
+    0.62,
+    0.96,
+    -38,
+    14
+   ],
+   "CastleTreasure": [
+    0.64,
+    0.47,
+    0.99,
+    0.96,
+    0,
+    18
+   ]
+  }
+ },
+ "museum": {
+  "picture": "Concept_Items_Museum.png",
+  "items": {
+   "MuseumFragile": [
+    0.03,
+    0,
+    0.33,
+    0.49,
+    0,
+    12
+   ],
+   "MuseumLoud": [
+    0.36,
+    0,
+    0.64,
+    0.48,
+    -14,
+    10
+   ],
+   "MuseumRoll": [
+    0.68,
+    0.04,
+    0.97,
+    0.49,
+    0,
+    12
+   ],
+   "MuseumHeavy": [
+    0.01,
+    0.5,
+    0.33,
+    0.98,
+    14,
+    10
+   ],
+   "MuseumGlow": [
+    0.33,
+    0.48,
+    0.62,
+    0.98,
+    -10,
+    8
+   ],
+   "MuseumTreasure": [
+    0.61,
+    0.49,
+    1,
+    0.98,
+    14,
+    8
+   ]
+  }
+ },
+ "prison": {
+  "picture": "Concept_Items_Prison.png",
+  "items": {
+   "PrisonRoll": [
+    0.04,
+    0.01,
+    0.31,
+    0.48,
+    0,
+    12
+   ],
+   "PrisonGlow": [
+    0.41,
+    0,
+    0.59,
+    0.49,
+    -8,
+    14
+   ],
+   "PrisonFragile": [
+    0.69,
+    0,
+    0.9,
+    0.48,
+    0,
+    14
+   ],
+   "PrisonHeavy": [
+    0,
+    0.49,
+    0.29,
+    1,
+    30,
+    20
+   ],
+   "PrisonLoud": [
+    0.28,
+    0.59,
+    0.66,
+    0.86,
+    0,
+    14
+   ],
+   "PrisonTreasure": [
+    0.62,
+    0.49,
+    1,
+    0.97,
+    0,
+    6
+   ]
+  }
+ },
+ "mansion": {
+  "picture": "Concept_Items_Mansion.png",
+  "items": {
+   "MansionRoll": [
+    0.04,
+    0.08,
+    0.27,
+    0.42,
+    0,
+    12
+   ],
+   "MansionLoud": [
+    0.32,
+    0,
+    0.63,
+    0.46,
+    -26,
+    12
+   ],
+   "MansionGlow": [
+    0.68,
+    0,
+    0.96,
+    0.44,
+    0,
+    18
+   ],
+   "MansionHeavy": [
+    0.03,
+    0.42,
+    0.27,
+    0.99,
+    30,
+    8
+   ],
+   "MansionFragile": [
+    0.29,
+    0.59,
+    0.65,
+    0.96,
+    8,
+    10
+   ],
+   "MansionTreasure": [
+    0.66,
+    0.42,
+    0.99,
+    1,
+    12,
+    8
+   ]
+  }
+ },
+ "station": {
+  "picture": "Concept_Items_Station.png",
+  "items": {
+   "StationGlow": [
+    0,
+    0.1,
+    0.34,
+    0.45,
+    0,
+    28
+   ],
+   "StationLoud": [
+    0.36,
+    0.04,
+    0.67,
+    0.44,
+    0,
+    22
+   ],
+   "StationRoll": [
+    0.69,
+    0,
+    0.96,
+    0.46,
+    0,
+    10
+   ],
+   "StationHeavy": [
+    0.02,
+    0.47,
+    0.31,
+    0.98,
+    20,
+    12
+   ],
+   "StationFragile": [
+    0.37,
+    0.46,
+    0.62,
+    0.96,
+    0,
+    12
+   ],
+   "StationTreasure": [
+    0.64,
+    0.52,
+    0.98,
+    0.96,
+    -30,
+    16
+   ]
+  }
+ },
+ "forest": {
+  "picture": "Concept_Items_Forest.png",
+  "items": {
+   "ForestRoll": [
+    0.05,
+    0.05,
+    0.31,
+    0.46,
+    0,
+    10
+   ],
+   "ForestLoud": [
+    0.36,
+    0,
+    0.61,
+    0.48,
+    52,
+    10
+   ],
+   "ForestGlow": [
+    0.7,
+    0.01,
+    0.95,
+    0.47,
+    0,
+    10
+   ],
+   "ForestHeavy": [
+    0.02,
+    0.5,
+    0.35,
+    0.98,
+    0,
+    24
+   ],
+   "ForestFragile": [
+    0.39,
+    0.48,
+    0.61,
+    0.98,
+    0,
+    10
+   ],
+   "ForestTreasure": [
+    0.7,
+    0.5,
+    0.95,
+    0.97,
+    0,
+    8
+   ]
+  }
+ },
+ "city": {
+  "picture": "Concept_Items_City.png",
+  "items": {
+   "CityRoll": [
+    0.03,
+    0,
+    0.29,
+    0.42,
+    -14,
+    8
+   ],
+   "CityFragile": [
+    0.32,
+    0,
+    0.64,
+    0.43,
+    -14,
+    8
+   ],
+   "CityLoud": [
+    0.64,
+    0.05,
+    1,
+    0.39,
+    0,
+    10
+   ],
+   "CityHeavy": [
+    0.05,
+    0.42,
+    0.28,
+    1,
+    0,
+    10
+   ],
+   "CityGlow": [
+    0.36,
+    0.44,
+    0.62,
+    0.98,
+    22,
+    8
+   ],
+   "CityTreasure": [
+    0.7,
+    0.41,
+    0.92,
+    0.98,
+    0,
+    8
+   ]
+  }
+ },
+ "beach": {
+  "picture": "Concept_Items_Beach.png",
+  "items": {
+   "BeachRoll": [
+    0.04,
+    0,
+    0.31,
+    0.44,
+    0,
+    12
+   ],
+   "BeachLoud": [
+    0.34,
+    0.05,
+    0.67,
+    0.44,
+    30,
+    18
+   ],
+   "BeachGlow": [
+    0.68,
+    0.06,
+    0.99,
+    0.43,
+    25,
+    16
+   ],
+   "BeachHeavy": [
+    0.01,
+    0.47,
+    0.32,
+    0.98,
+    -32,
+    34
+   ],
+   "BeachFragile": [
+    0.31,
+    0.46,
+    0.63,
+    0.97,
+    0,
+    18
+   ],
+   "BeachTreasure": [
+    0.65,
+    0.45,
+    1,
+    0.98,
+    20,
+    18
+   ]
+  }
+ },
+ "circus": {
+  "picture": "Concept_Items_Circus.png",
+  "items": {
+   "CircusRoll": [
+    0.05,
+    0,
+    0.35,
+    0.48,
+    0,
+    8
+   ],
+   "CircusGlow": [
+    0.44,
+    0,
+    0.56,
+    0.48,
+    0,
+    8
+   ],
+   "CircusHeavy": [
+    0.65,
+    0.02,
+    0.98,
+    0.46,
+    0,
+    14
+   ],
+   "CircusLoud": [
+    0.04,
+    0.49,
+    0.35,
+    0.97,
+    20,
+    12
+   ],
+   "CircusFragile": [
+    0.36,
+    0.64,
+    0.63,
+    0.97,
+    0,
+    16
+   ],
+   "CircusTreasure": [
+    0.69,
+    0.47,
+    0.94,
+    0.98,
+    20,
+    10
+   ]
+  }
+ },
+ "desert": {
+  "picture": "Concept_Items_Desert.png",
+  "items": {
+   "DesertRoll": [
+    0.03,
+    0,
+    0.34,
+    0.47,
+    0,
+    10
+   ],
+   "DesertLoud": [
+    0.35,
+    0,
+    0.67,
+    0.48,
+    0,
+    10
+   ],
+   "DesertFragile": [
+    0.72,
+    0,
+    0.94,
+    0.47,
+    0,
+    12
+   ],
+   "DesertHeavy": [
+    0.02,
+    0.5,
+    0.35,
+    0.96,
+    18,
+    10
+   ],
+   "DesertGlow": [
+    0.37,
+    0.48,
+    0.64,
+    0.96,
+    0,
+    10
+   ],
+   "DesertTreasure": [
+    0.66,
+    0.5,
+    0.97,
+    0.98,
+    38,
+    10
+   ]
+  }
+ },
+ "farm": {
+  "picture": "Concept_Items_Farm.png",
+  "items": {
+   "FarmFragile": [
+    0.01,
+    0.04,
+    0.35,
+    0.49,
+    0,
+    12
+   ],
+   "FarmLoud": [
+    0.37,
+    0,
+    0.65,
+    0.49,
+    0,
+    8
+   ],
+   "FarmRoll": [
+    0.67,
+    0.01,
+    0.98,
+    0.48,
+    0,
+    10
+   ],
+   "FarmHeavy": [
+    0.01,
+    0.54,
+    0.33,
+    0.96,
+    0,
+    12
+   ],
+   "FarmGlow": [
+    0.35,
+    0.47,
+    0.62,
+    0.98,
+    0,
+    10
+   ],
+   "FarmTreasure": [
+    0.61,
+    0.51,
+    1,
+    0.99,
+    0,
+    18
+   ]
+  }
+ },
+ "graveyard": {
+  "picture": "Concept_Items_Graveyard.png",
+  "items": {
+   "GraveyardRoll": [
+    0.06,
+    0.05,
+    0.3,
+    0.42,
+    0,
+    10
+   ],
+   "GraveyardLoud": [
+    0.35,
+    0,
+    0.63,
+    0.45,
+    0,
+    8
+   ],
+   "GraveyardGlow": [
+    0.73,
+    0.03,
+    0.94,
+    0.43,
+    0,
+    14
+   ],
+   "GraveyardHeavy": [
+    0.02,
+    0.43,
+    0.31,
+    0.97,
+    22,
+    10
+   ],
+   "GraveyardFragile": [
+    0.36,
+    0.46,
+    0.63,
+    0.96,
+    8,
+    10
+   ],
+   "GraveyardTreasure": [
+    0.66,
+    0.44,
+    0.98,
+    0.97,
+    12,
+    8
+   ]
+  }
+ },
+ "cavern": {
+  "picture": "Concept_Items_Cavern.png",
+  "items": {
+   "CavernRoll": [
+    0.03,
+    0.07,
+    0.31,
+    0.45,
+    0,
+    10
+   ],
+   "CavernLoud": [
+    0.35,
+    0.04,
+    0.65,
+    0.47,
+    -65,
+    10
+   ],
+   "CavernGlow": [
+    0.7,
+    0.01,
+    0.97,
+    0.47,
+    0,
+    3
+   ],
+   "CavernHeavy": [
+    0,
+    0.48,
+    0.34,
+    0.97,
+    0,
+    14
+   ],
+   "CavernFragile": [
+    0.37,
+    0.48,
+    0.64,
+    0.97,
+    8,
+    10
+   ],
+   "CavernTreasure": [
+    0.68,
+    0.5,
+    0.98,
+    0.97,
+    0,
+    10
+   ]
+  }
+ }
+}

@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 15 | 6.8 | 3 | 2 | 0 |
 | [Characters](#characters) | 52 | 8.3 | 52 | 0 | 0 |
-| [Models](#models) | 655 | 7.1 | 190 | 89 | 37 |
+| [Models](#models) | 721 | 7.1 | 218 | 89 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 216 | 8.8 | 210 | 6 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
-| [Concept art](#concept-art) | 58 | 8.9 | 58 | 0 | 0 |
+| [Concept art](#concept-art) | 75 | 8.9 | 75 | 0 | 0 |
 
 ## Make these again first
 
@@ -281,16 +281,17 @@ Average 7.4 · [picture](../assets/previews/sheets/Mansion.jpg). Rich shapes and
 
 ### Items
 
-Average 7.9
+Average 7.8
 
 | Mark | Models |
 | ---: | --- |
-| **7.2** | Museum Roll |
-| **7.4** | Lava Lamp, Hospital Roll, Castle Glow |
-| **7.6** | Plant, Poster, Parachute, Supermarket Heavy, Backrooms Fragile, Backrooms Loud, School Roll, Hospital Heavy, Museum Glow |
-| **7.8** | Coffee, Supermarket Roll, Backrooms Roll, Hospital Fragile, Hospital Glow, Castle Fragile, Museum Fragile, Museum Treasure |
-| **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud |
-| **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy |
+| **7.2** | Museum Roll, Prison Fragile, Beach Roll, Beach Heavy, Circus Fragile, Desert Roll, Desert Loud, Desert Treasure, Farm Treasure |
+| **7.4** | Lava Lamp, Hospital Roll, Castle Glow, Prison Heavy, Station Treasure, Forest Fragile, City Roll, Beach Glow |
+| **7.6** | Plant, Poster, Parachute, Supermarket Heavy, Backrooms Fragile, Backrooms Loud, School Roll, Hospital Heavy, Museum Glow, Prison Roll, Mansion Fragile, Mansion Treasure, Beach Fragile, Circus Heavy, Desert Glow, Farm Heavy, Farm Glow, Graveyard Loud, Graveyard Treasure |
+| **7.8** | Coffee, Supermarket Roll, Backrooms Roll, Hospital Fragile, Hospital Glow, Castle Fragile, Museum Fragile, Museum Treasure, Prison Loud, Station Glow, Station Roll, Station Fragile, Mansion Heavy, Forest Glow, City Fragile, City Heavy, Circus Glow, Desert Fragile, Farm Roll, Graveyard Roll, Graveyard Glow, Graveyard Heavy, Cavern Roll |
+| **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure |
+| **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud |
+| **8.4** | Circus Treasure |
 
 ### Forest
 
@@ -687,11 +688,22 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Desert Storm A](../assets/previews/Concept_DesertStorm_A.png) | the curl of the gust is one big shape that particles can only hint at | gate |
 | **8.8** | [Desert A](../assets/previews/Concept_Desert_A.png) | The parts of the plane lie so close together that the way between them is hard to see | gate |
 | **8.8** | [Game Thumbnail A](../assets/previews/Concept_Game_Thumbnail_A.png) | the oranges have holes like bowling balls and the blond worker does not look back | gate |
+| **8.8** | [Items Beach](../assets/previews/Concept_Items_Beach.png) | clear glass castle will have to be solid in the game | gate |
 | **8.8** | [Items Castle](../assets/previews/Concept_Items_Castle.png) | vine pattern on the cup and dragon are very fine | gate |
+| **8.8** | [Items Cavern](../assets/previews/Concept_Items_Cavern.png) | pebble is an egg shape and not quite round | gate |
+| **8.8** | [Items Circus](../assets/previews/Concept_Items_Circus.png) | three bags look much alike | gate |
+| **8.8** | [Items City](../assets/previews/Concept_Items_City.png) | cracks in the mirror are very fine | gate |
+| **8.8** | [Items Desert](../assets/previews/Concept_Items_Desert.png) | the mirage bottle is small beside the others | gate |
+| **8.8** | [Items Farm](../assets/previews/Concept_Items_Farm.png) | straw of the bale is finer than the budget allows | gate |
+| **8.8** | [Items Forest](../assets/previews/Concept_Items_Forest.png) | lichen is finer than the budget allows | gate |
 | **8.8** | [Items General 2](../assets/previews/Concept_Items_General2.png) | swirl in the coffee and the small island in the jar are finer than the triangle limit allows | gate |
+| **8.8** | [Items Graveyard](../assets/previews/Concept_Items_Graveyard.png) | marble eyeball is made of clear glass and looks less like marble | gate |
 | **8.8** | [Items Hospital](../assets/previews/Concept_Items_Hospital.png) | glowing hose with clear inside cannot be built exactly | gate |
+| **8.8** | [Items Mansion](../assets/previews/Concept_Items_Mansion.png) | ornament on the frame is finer than the budget allows | gate |
 | **8.8** | [Items Museum](../assets/previews/Concept_Items_Museum.png) | painted duck and running figures are finer than a small sheet can hold | gate |
+| **8.8** | [Items Prison](../assets/previews/Concept_Items_Prison.png) | tiny key heads are hard to model at this size | gate |
 | **8.8** | [Items School](../assets/previews/Concept_Items_School.png) | globe shows very fine coastlines | gate |
+| **8.8** | [Items Station](../assets/previews/Concept_Items_Station.png) | station badge is small | gate |
 | **8.8** | [Party B Seats](../assets/previews/Concept_Party_B_Seats.jpg) | the door has to be drawn three times, and the cabin once for every kind of capsule | gate |
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
@@ -712,11 +724,17 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Graveyard A](../assets/previews/Concept_Graveyard_A.png) | the workers hold burning torches, the crew has electric ones | gate |
 | **9** | [Graveyard Models 1](../assets/previews/Concept_Graveyard_Models1.png) | grass and leaves grow round every model, keep those as separate small pieces | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
+| **9.1** | [Castle Models 1](../assets/previews/Concept_Castle_Models1.png) | Stones and ivy are very fine, so the stones belong on a texture and the ivy in a few clumps | gate |
+| **9.1** | [Circus Models 1](../assets/previews/Concept_Circus_Models1.png) | the grin of the clown car is a little creepy, so it gets a plain friendly smile | gate |
+| **9.1** | [Museum Models 1](../assets/previews/Concept_Museum_Models1.png) | the brass plates would be too small to read, so they stay blank | gate |
 | **9.2** | [Castle A](../assets/previews/Concept_Castle_A.png) | The keep and the ring wall need reusable stone modules, or the triangles run away | gate |
 | **9.2** | [Cavern Models 1](../assets/previews/Concept_Cavern_Models1.png) | crates stand beside the booth, build them as loose props | gate |
 | **9.2** | [City A](../assets/previews/Concept_City_A.png) | Many different fronts: build six house fronts and mix them. The reflections are the wet floor we have already | gate |
+| **9.2** | [City Models 1](../assets/previews/Concept_City_Models1.png) | House windows are many small panes, so they must be drawn on a texture and not modelled one by one | gate |
+| **9.2** | [Farm A](../assets/previews/Concept_Farm_A.png) | the corn stands too thick to build stalk by stalk, so it becomes clumps of 6 studs | gate |
 | **9.2** | [Loading Lobby](../assets/previews/Concept_Loading_Lobby.jpg) | the lunchbox looks smaller than the crew needs | gate |
 | **9.2** | [Monster Brainrot](../assets/previews/Concept_Monster_Brainrot.png) | The flakes of the moustache are finer than 8,000 triangles allow, so make them five or six chunky ones | gate |
+| **9.2** | [Monster Goose](../assets/previews/Concept_Monster_Goose.png) | many small feathers, so they become three thick rows on the body | gate |
 | **9.2** | [Museum A](../assets/previews/Concept_Museum_A.png) | Upper floors cannot be walked on in the room system, so the gallery is only for looking at | gate |
 | **9.2** | [Panels A](../assets/previews/Concept_Panels_A.jpg) | domes and curled paper need many frames in the game, so they are built flatter; the tall sheet has to be split into three separate screens | gate |
 | **9.2** | [Paper A](../assets/previews/Concept_Paper_A.jpg) | tall sheet, so on a phone it has to become wide; TODAYS without an apostrophe, the game writes TODAY'S | gate |

@@ -1128,5 +1128,192 @@
    "clean": 9.0
   },
   "stamp": "e78de600f421"
+ },
+ "Concept_Items_Prison.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "tiny key heads are hard to model at this size"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "01142159468a"
+ },
+ "Concept_Items_Mansion.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "ornament on the frame is finer than the budget allows"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "f486cdc36241"
+ },
+ "Concept_Items_Station.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "station badge is small"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "7602ff0ee054"
+ },
+ "Concept_Items_Forest.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "lichen is finer than the budget allows"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "6ba7d4a896a7"
+ },
+ "Concept_Items_City.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "cracks in the mirror are very fine"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "cfba85b0371d"
+ },
+ "Concept_Items_Beach.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "clear glass castle will have to be solid in the game"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "181c640efdcb"
+ },
+ "Concept_Items_Circus.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "three bags look much alike"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "a98e2ef8e2f0"
+ },
+ "Concept_Items_Desert.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the mirage bottle is small beside the others"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "527fccbd0c9b"
+ },
+ "Concept_Items_Farm.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "straw of the bale is finer than the budget allows"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "1a8e0c7783de"
+ },
+ "Concept_Items_Graveyard.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "marble eyeball is made of clear glass and looks less like marble"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "70e72ea9cc56"
+ },
+ "Concept_Items_Cavern.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "pebble is an egg shape and not quite round"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "dda775bcb42e"
  }
 }
