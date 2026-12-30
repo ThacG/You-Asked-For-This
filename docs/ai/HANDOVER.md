@@ -25,24 +25,28 @@ Thac wants the words people are most likely to type to exist, each with somethin
 | Skeleton to ninja | 25 checks in Studio with one player, rule suites |
 | What the new places do, with two simulated players | 15 checks, 60 fps on both clients |
 | Storage, winning and going deeper | Pass on the final code, one player |
-| Unknown words | Branch `game-words` in ThacG/AI-Game-Studio and ThacG/DoubleG-Website, not live. Their FUTURE.md files have the operator steps. |
+| Unknown words | Merged and online in the website and the bots, seen on 30 December: doubleg.cc/.netlify/functions/words answers with an empty list, which needs both. Whether the key is set is unknown. No real Roblox server has sent a word yet. |
+| Open places | The layout rules for open ground (src/run/server/Open) pass for the desert. Nothing builds them in Studio yet. |
+| Codex, three jobs, stopped by the usage limit at 13:12 on 30 December, reset at 17:29 | You-Asked-For-This-codex: desert and beach models. -codex2: side jobs, tools, nerve, lock, treasures and trouble from the [plan](../plans/GAMEPLAY_DEPTH.md). -codex3: realistic surfaces for all models. Not merged. |
 
 **Next step:** more places, and the two-player test of the newest monsters (test driver argument `beasts`). Likely words that are still missing: farm, graveyard, volcano, zoo, house, hotel, scarecrow, teacher, boss and giant. Thac's playtest is still open.
 
-**Studio must be updated.** Since 30 December every new Studio window says it is out of date, so multiplayer tests cannot start. The open window still works. After closing and updating it, the pictures and sounds have to be staged again, because they live in the folder of the old version.
+**Studio has been updated** on 30 December. Pictures and sounds live in the folder of the installed version, so stage them again after every update. The stage scripts find the folder through scripts/studio_folder.py.
+
+**Knowledge vault:** Thac's computer has an Obsidian vault with a Graphify map in C:/Users/thacg/Documents/Graphify. It holds what spans the game, the website and the bots: purpose, decisions, what Thac likes, what comes next. Claude Code and Codex are told about it by their global rules. This repository stays the source for everything that changes with the code.
 
 **Rule tests without Studio:** `sh scripts/luau/test.sh`, or with suite names after it. All of them take over two minutes, so run them in the background.
 
-**Codex:** `codex exec` runs on gpt-6.3-astra. Its last limit on 30 December was said to reset at 13:10. Its sandbox cannot commit. The two worktrees next to this folder, You-Asked-For-This-codex and -codex2, are merged and can be reused.
+**Codex:** new rules from Thac on 30 December, see [working together](TEAMWORK.md). One run at a time, medium reasoning, standard speed, large tasks only. Start it with scripts/codex_job.sh. Its limit resets at 17:29 on 30 December. The three stopped jobs in the table go on one after another: side jobs first, then models, then surfaces.
 
-**To switch the word count on:** merge game-words in the bots, then the website. Set `GAME_WORDS_KEY` in Netlify, save the same value as the secret `WordsKey` for doubleg.cc in Creator Hub, and allow HTTP requests in the experience. Without the key the words wait in a data store. Studio sends nothing.
+**To switch the word count on:** set `GAME_WORDS_KEY` in Netlify, save the same value as the secret `WordsKey` for doubleg.cc in Creator Hub, and allow HTTP requests in the experience. Without the key the words wait in a data store. Studio sends nothing.
 
 **Before any two-player test, check that about 8 GB of memory is free.** Run one check at a time. The lowest today was 6.4 GB free.
 
 **Needed from Thac or Mint**
 
 - A playtest of the contract writing, the surprises, the back office, the kaiju and the cat
-- A yes to merge `game-words` into main in the bots and the website, which puts it live
+- The key for the word count, if it is not set yet. See above.
 - Approval to upload the mesh pieces, their pictures and the sounds. Count them again before asking.
 - A HUD choice and approval of [UI style](../art/UI_STYLE.md). The run uses plain placeholder panels until then.
 - A verdict on the lobby

@@ -1,0 +1,22 @@
+#!/bin/sh
+# Runs one Codex job by the rules in docs/ai/TEAMWORK.md: never two at once, medium reasoning, standard speed, no connected accounts.
+#   sh scripts/codex_job.sh <worktree> <brief.txt> <folder for log and reply>              a new job
+#   sh scripts/codex_job.sh <worktree> <brief.txt> <folder> <session number>               goes on with a stopped one
+#   EFFORT=high in front, only for a genuinely complex problem
+set -e
+tree="$1" brief="$2" out="$3" session="$4"
+[ -d "$tree" ] && [ -f "$brief" ] && [ -d "$out" ] || { sed -n 3,5p "$0"; exit 2; }
+running=$(powershell.exe -NoProfile -Command "@(Get-CimInstance Win32_Process -Filter \"Name='codex.exe'\" | Where-Object { \$_.CommandLine -match ' exec ' }).Count" | tr -d '\r')
+[ "$running" = 0 ] || { echo "A Codex job is already running. Only one at a time."; exit 3; }
+left=$(python "$(dirname "$0")/codex_usage.py")
+echo "$left"
+case "$left" in *" 0% left"*|0%*) echo "Nothing left, try again after the reset."; exit 4;; esac
+brief=$(cd "$(dirname "$brief")" && pwd)/$(basename "$brief")
+out=$(cd "$out" && pwd)
+cd "$tree"
+codex exec -s workspace-write --disable apps --disable plugins --disable browser_use --disable browser_use_external --disable computer_use \
+	-c 'mcp_servers.Roblox_Studio.enabled=false' -c 'mcp_servers.blender.enabled=false' -c 'mcp_servers.penui.enabled=false' -c 'mcp_servers.forge-mcp.enabled=false' -c 'mcp_servers.node_repl.enabled=false' \
+	-c "model_reasoning_effort=\"${EFFORT:-medium}\"" -c 'service_tier="default"' \
+	-o "$(cygpath -w "$out")\\reply.txt" ${session:+resume "$session"} - < "$brief" > "$out/job.log" 2>&1 || echo "stopped: $?"
+grep -m1 -i "session id" "$out/job.log" || true
+tail -c 1500 "$out/job.log"

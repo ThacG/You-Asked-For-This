@@ -30,7 +30,7 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | 1 | Modelled shop, restyled animals, faster attacks, space view, finished film | Tested | One and two players. [Results](../plans/SUPERMARKET_SLICE.md). Passed Thac's second playtest. |
 | 1 | Writing the contract, problems, harder depths | Tested | One and two players. [Results](../plans/SUPERMARKET_SLICE.md). **Waiting for Thac to play it.** |
 | 1 | Surprises during a contract, universal problems, fit rules | Tested | One player in both shops, regression with two. [Results](../plans/SUPERMARKET_SLICE.md). **Waiting for Thac to play it.** |
-| 1 | Count words the game does not know | Blocked | Built and tested on one computer. Needs Thac's yes to merge game-words in both repositories, then a key in Netlify and Creator Hub. |
+| 1 | Count words the game does not know | Blocked | Merged and online in the website and the bots. Needs a key in Netlify and Creator Hub, and a real server to send the first word. |
 | 1 | Back office, kaiju, cat, breaking furniture | Tested | One and two players. [Results](../plans/SUPERMARKET_SLICE.md). **Waiting for Thac to play it.** |
 | 1 | The words people are most likely to type | In progress | 26 targets, 26 monsters, 19 problems and 13 places work with one player. Next: a two-player test of the newest monsters and places after the Studio update, then more places. |
 | 2 | Depths 4 and 5 | Planned | Designed in the [plan](../plans/SUPERMARKET_SLICE.md) |

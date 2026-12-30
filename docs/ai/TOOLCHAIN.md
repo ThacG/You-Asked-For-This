@@ -15,6 +15,7 @@ Last checked 29 December 2026 on the Windows 11 workstation with an RTX 5070 Ti.
 | Draft Pro | 1.0.5 | `draft.bat tier` | Works. Installed under Downloads, so do not move or clean that folder. |
 | Codex CLI and Claude Code | 0.170.0 and 2.1.358 | `--version` | Codex signed in |
 | Node, Git, Git LFS | 26.13.0, 2.55.0, 3.7.1 | `--version` | LFS patterns are in .gitattributes |
+| Graphify | 0.9.138 | `graphify query` | Map of Thac's knowledge vault, only on Thac's computer. Installed on 30 December 2026 as the package graphifyy. |
 | Selene and StyLua | Unpinned | None | Rokit shims fail because no manifest lists them |
 
 ## Differences between agents
