@@ -13,6 +13,8 @@ echo "$left"
 case "$left" in *" 0% left"*|0%*) echo "Nothing left, try again after the reset."; exit 4;; esac
 brief=$(cd "$(dirname "$brief")" && pwd)/$(basename "$brief")
 out=$(cd "$out" && pwd)
+# The helper works on an older copy of the project. The rules in it are always the newest ones.
+git -C "$tree" checkout "$(git rev-parse HEAD)" -- AGENTS.md docs/QUALITY_GATE.md docs/ASSET_PIPELINE.md docs/MAP_WORKFLOW.md docs/ART_DIRECTION.md docs/ADDING_CONTENT.md docs/ai/TEAMWORK.md docs/ai/DECISIONS.md scripts/quality
 cd "$tree"
 codex exec -s workspace-write --disable apps --disable plugins --disable browser_use --disable browser_use_external --disable computer_use \
 	-c 'mcp_servers.Roblox_Studio.enabled=false' -c 'mcp_servers.blender.enabled=false' -c 'mcp_servers.penui.enabled=false' -c 'mcp_servers.forge-mcp.enabled=false' -c 'mcp_servers.node_repl.enabled=false' \

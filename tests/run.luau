@@ -1,7 +1,7 @@
 --!strict
 -- Rules for a capsule run, without players, places or waiting.
 -- Run it in Studio: call the returned function with the modules named below.
-return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsules: any, Blanks: any, Desk: any, Fit: any, Surprises: any, Words: any, Problems: any, RunText: any, Tricks: any, Kinds: any }): string
+return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsules: any, Blanks: any, Desk: any, Fit: any, Surprises: any, Words: any, Problems: any, RunText: any, Tricks: any, Kinds: any, Unfinished: any }): string
 	local Run, Ledger, Contract, Config, Capsules, Blanks, Desk, Fit, Surprises, Words = M.Run, M.Ledger, M.Contract, M.RunConfig, M.Capsules, M.Blanks, M.Desk, M.Fit, M.Surprises, M.Words
 	local Problems, RunText = M.Problems, M.RunText
 	local passed, failed = 0, {}
@@ -190,6 +190,19 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 			eq(Blanks.match("Twist", word) or false, want)
 		end
 		eq(Blanks.match("Target", "chiken"), "Chicken"); eq(Blanks.match("Monster", "TRex"), "Dinosaur"); eq(Blanks.match("Target", "gravity"), nil); eq(Blanks.match("Target", "kitties"), "Cat"); eq(Blanks.match("Monster", "titans"), "Kaiju")
+	end)
+	test("nobody is sent to a place that has not passed the quality gate", function()
+		local all = Blanks.Things.Place
+		Blanks.hold(M.Unfinished)
+		Blanks.hold({ Place = { "Castle" } })
+		eq(Blanks.match("Place", "castle"), nil); eq(Blanks.sorted("Place", "Castle"), nil); eq(Blanks.match("Place", "school"), "School")
+		for _, id in M.Unfinished.Place do eq(#all > #Blanks.Things.Place, true); assert(not string.find(Blanks.brief("Place"), id .. ":", 1, true), id) end
+		for i = 1, 400 do
+			local _, id = Blanks.dice("Place", Random.new(i))
+			assert(id ~= "Castle" and not table.find(M.Unfinished.Place, id), id)
+		end
+		Blanks.Things.Place = all
+		eq(Blanks.match("Place", "castle"), "Castle")
 	end)
 	test("every word means one real thing, and is one word", function()
 		local real = { Target = Contract.targets, Place = Contract.places, Monster = {}, Twist = Contract.twists }

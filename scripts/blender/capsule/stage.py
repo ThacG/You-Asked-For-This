@@ -1,6 +1,7 @@
 """Puts the capsule, loot, window, film and shop pieces into Studio's local content folder and writes a module that builds the MeshParts.
 
 Local preview only, nothing is uploaded. Usage: python stage.py  (needs NumPy), then run the printed line in Studio, in Edit.
+Models that have not passed the quality gate stay out. --trial takes them along, to look at them in the private test place.
 Each piece becomes one MeshPart per surface: Body takes its colours from the palette picture, Glow_* parts shine.
 """
 import json
@@ -15,7 +16,8 @@ SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": 
         "SchoolPieces": "School/models", "HospitalPieces": "Hospital/models", "PrisonPieces": "Prison/models", "MansionPieces": "Mansion/models", "StationPieces": "Station/models", "ForestPieces": "Forest/models", "CityPieces": "City/models", "BeachPieces": "Beach/models", "MuseumPieces": "Museum/models",
         "CircusPieces": "Circus/models", "CastlePieces": "Castle/models", "DesertPieces": "Desert/models"}
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
-sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts")]
+sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality")]
+import gate
 from dress import item, mesh_bytes
 from studio_folder import textures
 
@@ -60,10 +62,15 @@ end"""
 
 def main():
     dst = textures(FOLDER)
-    data = {}
+    data, trial = {}, "--trial" in sys.argv
     for name, where in SETS.items():
         rows = data[name] = []
+        refused = gate.refused(name.removesuffix("Pieces"))
+        for n, why in refused.items():
+            print("ON TRIAL" if trial else "LEFT OUT", n, "- " + ". ".join(why))
         for f in sorted((LOCAL / where).glob("*.json")) + ([ROOT / f"assets/.local/BossDesk/models/{n}.json" for n in LOBBY] if name == "FilmPieces" else []):
+            if f.stem in refused and not trial:
+                continue
             npz = f.with_suffix(".npz")
             tag = int(npz.stat().st_mtime) % 10 ** 7                # Studio remembers files by name
             blob = np.load(npz)

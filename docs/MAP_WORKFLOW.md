@@ -12,7 +12,7 @@ Set by Thac on 30 December 2026. The lobby was made this way and it shows.
 6. **Studio.** Light, sky, ground, effects and sound, again beside the concept from the same camera.
 7. **Play** it, fix it, and keep the best capture beside the concept in assets/previews.
 
-A map is only finished when somebody who sees both pictures says it is the same place.
+A map is only finished when somebody who sees both pictures says it is the same place, and when it has passed the [quality gate](QUALITY_GATE.md). Until then only Studio offers it.
 
 ## Draft Pro
 

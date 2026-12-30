@@ -28,6 +28,6 @@ Thac on 30 December 2026: not every map needs walls. Beach, desert and similar p
 
 - True proportions next to a person of 5.2 studs. Uneven, used and weathered, never a row of identical copies.
 - The silhouette alone says what it is, from 60 studs away.
-- Limits: 2,000 triangles for a prop, 5,000 for a building or landmark, 3,500 for a creature.
+- Limits: 20,000 triangles for a landmark, 8,000 for a normal model or creature, 3,000 for small things that repeat.
 - Colours carry their material, such as `red:paintwood`. `scripts/materials/bake.py` turns that into real wood, metal, cloth and stone with shadows, worn edges and dirt.
 - A safe building is one model of 38 x 38 studs with a real, empty inside and one door in the middle of its front.

@@ -4,6 +4,8 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-30 | Triangle limits: 20,000 for a landmark, 8,000 for a normal model or creature, 3,000 for small things that repeat. They hold for every agent. | Thac raised them. The old 2,000, 3,500 and 5,000 come from Asset Studio, while Roblox takes 20,000 per mesh. Phones draw everything in view, so repeated things stay light. |
+| 2026-12-30 | Every model and place is rated before it goes into the game, and done again below its target. See the [quality gate](../QUALITY_GATE.md). The 13 older places are exempt until they are rebuilt. | Thac asked for it. Targets existed, but nothing enforced them. |
 | 2026-12-30 | A place may have a local monster beside the hunter of the contract. A local is never a monster that can be typed, and a typed monster that belongs there gets a home version. See [more to do](../plans/GAMEPLAY_DEPTH.md). | Thac changed the earlier rule that a place has none. Nothing may appear twice. |
 | 2026-12-30 | The blender-skills pack is available to Claude Code through one router skill on Thac's computer. This repository's rules and triangle budgets come before it. | Useful for comparing a model with its picture. Its own budgets are far too high for Roblox. |
 | 2026-12-30 | Every model is looked at and measured through the Rust Blender MCP. Its Python file stays the source. | Thac set the MCP up for this. Side views showed floating teeth and a loose headset that the render script had hidden. |

@@ -17,7 +17,7 @@ Thac set these rules on 30 December 2026. Claude Code is the primary developer, 
 | Usage first | Run `python scripts/codex_usage.py` before every job. When little is left, wait or do it yourself. |
 | After a reset | Stopped work may be picked up again automatically, one job at a time, after checking the usage. |
 
-Quality and checks stay the same for everything Codex makes.
+Quality and checks stay the same for everything Codex makes. Its models go through the same [quality gate](../QUALITY_GATE.md) with the same triangle limits, and the lead gives the marks.
 
 ## Who does what
 
@@ -43,7 +43,7 @@ Good jobs for the helper: a whole set of models for a place, a large rule system
    sh scripts/codex_job.sh <worktree> <brief.txt> <folder for log and reply>
    ```
 
-   The script refuses a second run, checks the usage, sets medium reasoning and standard speed, and keeps Codex away from Thac's connected accounts, such as mail. Name files and folders in the brief, never "your connected tools". An Asset Studio build uses the same subscription and counts as a run.
+   The script refuses a second run, checks the usage, sets medium reasoning and standard speed, copies the newest committed rules into the worktree, and keeps Codex away from Thac's connected accounts, such as mail. Commit new rules before starting a job. Name files and folders in the brief, never "your connected tools". An Asset Studio build uses the same subscription and counts as a run.
 4. **At the usage limit,** its files stay in the worktree. Note the reset time and the session number from the top of the log. After the reset, run the script again with a short brief and the session number at the end.
 5. **Review.** The lead reads the whole diff, runs every suite itself and tries it in Studio. A helper's "it passes" is not evidence.
 6. **Merge.** The helper cannot commit, because its sandbox may not write to the shared Git folder. The lead copies the checked files over, commits them and names both agents. Then it brings the worktree's branch up to date for the next job.

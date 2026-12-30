@@ -26,9 +26,9 @@ def post(x, y, h, r=.42, lean=(0, 0), m=dark):
 def lashing(x, y, z, r=.62):
     """Rope that holds two beams together."""
     for t in (-.28, 0, .28):
-        torus((x, y, z+t), r, .13, rope, (0, 0, 0), n=10, k=5)
+        torus((x, y, z+t), r, .13, rope, (0, 0, 0), n=8, k=4)
     for a in (40, -40):
-        torus((x, y, z), r*1.12, .11, rope, (a, 90, 0), n=10, k=5)
+        torus((x, y, z), r*1.12, .12, rope, (a, 90, 0), n=8, k=4)
 
 
 def spines(shape, spots, size=.34):
@@ -55,27 +55,28 @@ def ribbed(shape, centre, folds, deep=.13):
 
 def saguaro(small=False):
     k = .56 if small else 1
-    arms = [((0, 0), [(0, 0, -.6), (0, 0, 8), (.12, 0, 15.3)], [1.32, 1.36, 1.12], 15)]
-    trunk_ = ribbed(S.path([tuple(v*k for v in p) for p in arms[0][1]], [r*k for r in arms[0][2]], 1.2), (0, 0), 13, .16*k)
-    S.sculpt(trunk_, (-1.7*k, -1.7*k, -.4), (1.8*k, 1.7*k, 16.8*k), GREEN, 720 if not small else 420, 150)
+    stem = lambda p: np.hypot(p[:, 0], p[:, 1])-k*(1.62-.35*np.clip(p[:, 2]/(15*k), 0, 1)**2)
+    top_ = S.ball((0, 0, 14.9*k), (1.27*k, 1.27*k, 1.5*k))
+    trunk_ = ribbed(lambda p: np.where(p[:, 2] > 14.9*k, top_(p), stem(p)), (0, 0), 12, .24*k)
+    S.sculpt(trunk_, (-2*k, -2*k, -.4), (2*k, 2*k, 16.8*k), GREEN, 860 if not small else 420, 150)
     spots = []
     def ringed(shape, x, y, z0, z1, n, r):
         for i in range(n):
             z = z0+(z1-z0)*i/max(1, n-1)
             a = i*2.4
             spots.append((shape, ((x+cos(a)*4*k, y+sin(a)*4*k, z), (-cos(a), -sin(a), 0))))
-    ringed(trunk_, 0, 0, 1.4*k, 14.6*k, 34 if not small else 18, 1.3)
-    for s, z, out, top in ((-1, 5.6, 3.15, 11.6), (1, 4.6, 3.05, 12.9)):
+    ringed(trunk_, 0, 0, 1.4*k, 14.6*k, 40 if not small else 18, 1.3)
+    for s, z, out, top in ((-1, 5.6, 3.6, 11.2), (1, 4.2, 3.55, 12.6)):
         if small and s > 0:
             z, top = 3.8, 9.4
-        pts = [(s*.5, 0, z), (s*(out-.9), -.1, z+.15), (s*(out-.15), -.15, z+1), (s*out, -.15, z+2.4), (s*out, -.1, top)]
-        arm = S.path([tuple(v*k for v in p) for p in pts], [r*k for r in (.8, .86, .92, .95, .8)], .9)
-        arm_ = ribbed(arm, (s*out*k, -.12*k), 11, .12*k)
+        pts = [(s*.5, 0, z), (s*(out-1.1), -.1, z+.1), (s*(out-.35), -.15, z+.65), (s*out, -.15, z+1.6), (s*out, -.1, top)]
+        arm = S.path([tuple(v*k for v in p) for p in pts], [r*k for r in (1, 1.06, 1.08, 1.08, .98)], .25*k)
+        arm_ = ribbed(arm, (s*out*k, -.12*k), 10, .17*k)
         shape = lambda p, a=arm, b=arm_, e=(z+1.3)*k: np.where(p[:, 2] > e, b(p), a(p)+.06*k)
-        S.sculpt(shape, (min(s*.4, s*4.2)*k, -1.3*k, (z-1.2)*k), (max(s*.4, s*4.2)*k, 1.1*k, (top+1.1)*k), GREEN, 420 if not small else 240, 84)
+        S.sculpt(shape, (min(s*.4, s*4.9)*k, -1.5*k, (z-1.4)*k), (max(s*.4, s*4.9)*k, 1.3*k, (top+1.2)*k), GREEN, 440 if not small else 240, 84)
         ringed(shape, s*out*k, -.12*k, (z+1.4)*k, (top-.1)*k, 13 if not small else 8, .9)
     for shape, (a, b) in spots:
-        spines(shape, [(a, b)], .52*k if not small else .4)
+        spines(shape, [(a, b)], .74 if not small else .5)
     if not small:
         for a, d in ((0, 0), (2, .55), (4.2, .5)):
             flower(.12+cos(a)*d, sin(a)*d, 16.45-d*.5)
@@ -83,13 +84,13 @@ def saguaro(small=False):
 
 def pads():
     """A prickly pear with ripe fruit."""
-    spec = [((0, .1, 3.9), (2, .72, 2.35), (0, 0, 6)), ((-2.05, 0, 1.7), (1.72, .64, 1.95), (0, -34, -12)), ((2, -.25, 1.75), (1.85, .7, 2.1), (0, 30, 12)), ((0, .2, 1.2), (1.15, .8, 1.8), (0, 0, 0))]
+    spec = [((-.1, .35, 4.5), (1.75, .95, 2.35), (0, -4, 10)), ((-2.3, .1, 2.1), (1.5, .9, 2.15), (0, -36, -20)), ((1.55, -.75, 2.15), (1.75, .95, 2.25), (0, 24, 16)), ((-.2, .15, 1.2), (1.05, .9, 1.9), (0, 0, 0))]
     for i, (c, r, rot) in enumerate(spec):
         shape = S.ball(c, r, rot)
-        S.sculpt(shape, (c[0]-2.9, c[1]-1.5, max(-.4, c[2]-2.9)), (c[0]+2.9, c[1]+1.5, c[2]+2.9), GREEN, 260 if i < 3 else 80, 60)
+        S.sculpt(shape, (c[0]-2.9, c[1]-1.9, max(-.4, c[2]-2.9)), (c[0]+2.9, c[1]+1.9, c[2]+2.9), GREEN, 260 if i < 3 else 80, 60)
         if i < 3:
-            spines(shape, [((c[0]+x*r[0]*.75+(z*.5 if rot[1] > 0 else -z*.5 if rot[1] < 0 else 0), side*6, c[2]+z*r[2]*.75), (0, -side, 0)) for side in (-1, 1) for x in (-.7, -.1, .5) for z in (-.6, 0, .6)], .4)
-    for x, y, z, s, lean in ((-.3, .1, 6.55, 1, 0), (1.35, .15, 5.75, 1.05, 35), (-3.35, -.1, 3.45, .95, -44), (3.45, -.45, 3.75, 1.1, 40), (.9, .1, 6.2, .8, 20)):
+            spines(shape, [((c[0]+x*r[0]*.75+(z*.5 if rot[1] > 0 else -z*.5 if rot[1] < 0 else 0), side*6, c[2]+z*r[2]*.75), (0, -side, 0)) for side in (-1, 1) for x in (-.7, -.05, .6) for z in (-.65, 0, .65)], .62)
+    for x, y, z, s, lean in ((-.5, .35, 7.05, 1.05, -8), (1.05, .4, 6.5, 1.15, 30), (-3.75, .1, 4.05, 1.1, -42), (2.95, -.8, 4.2, 1.2, 34), (-1.55, .3, 6.1, .8, -34)):
         with at((x, y, z), (0, lean, 0), s):
             ico((0, 0, 0), (.46, .46, .62), FRUIT, 2)
             cyl((0, 0, .58), .26, .1, "darkred:leaf", b=0, n=8)
@@ -153,17 +154,17 @@ def arch_rock():
 
 
 def dead_tree():
-    limbs = [([(0, 0, -.5), (.3, .1, 1.6), (-.3, .1, 3.6), (.2, 0, 5.4)], [1.25, .92, .8, .74]),
-             ([(.35, .2, -.4), (-.3, .3, 2), (.35, -.1, 4), (-.3, .1, 5.6)], [.9, .62, .55, .5])]
+    limbs = [([(0, 0, -.5), (.55, .1, 1.7), (-.35, .2, 3.5), (.3, 0, 5.3)], [1.35, .95, .82, .7]),
+             ([(.5, .3, -.4), (-.45, .3, 2), (.65, -.1, 3.9), (-.4, .1, 5.5)], [.95, .66, .6, .52])]
     for a, r in ((15, 2.7), (80, 2.3), (140, 2.6), (205, 2.4), (270, 2.7), (325, 2.2)):
         limbs.append(([(0, 0, .9), (cos(rad(a))*r*.5, sin(rad(a))*r*.5, .25), (cos(rad(a))*r, sin(rad(a))*r, -.45)], [.6, .42, .2]))
     main = [((.2, 0, 5.2), (2.2, .3, 7.4), (3.6, -.2, 8.6), (4.4, .2, 11), .5), ((-.2, 0, 5.2), (-1.8, -.3, 7.2), (-3.6, .3, 8), (-4.4, 0, 10.4), .5), ((0, 0, 5), (.3, .7, 8), (-.4, 1.1, 10.4), (.4, 1, 13), .42), ((.3, 0, 3.2), (2.4, -.8, 3.7), (3.6, -1.1, 4.7), (4.4, -1, 5.8), .34)]
     for a, b, c, d, r in main:
         limbs.append(([a, b, c, d], [r, r*.78, r*.52, r*.2]))
     shape = S.join(*[S.path(p, r, .4) for p, r in limbs], k=.45)
-    S.sculpt(S.rough(shape, .05, .9, 3), (-3, -3, -.4), (3, 3, 6.6), "bark:bark", 900, 110)
+    S.sculpt(S.rough(shape, .05, .9, 3), (-4, -3.2, -.4), (4, 3.2, 9.4), "bark:bark", 1150, 130)
     for a, b, c, d, r in main:
-        sweep(curve([a, b, c, d], 3), [r*1.0-(r*.8)*i/9 for i in range(10)], "bark:bark", 7)
+        sweep(curve([a, b, c, d], 3), [(r-(r*.8)*i/9)*.94 for i in range(10)], "bark:bark", 7)
         for p, q, s in ((b, c, .55), (c, d, .45)):
             for side in sides2:
                 v = (Vector(q)-Vector(p)).normalized()
@@ -201,13 +202,13 @@ def old_column(low=False):
         with at((.9, 3.2, .9), (12, 24, 40)):
             S.sculpt(drum(-1, 2.2, 1.75, 7), (-2.1, -2.1, -1.2), (2.1, 2.1, 1.4), STONE, 260, 44)
     else:
-        S.sculpt(S.rough(S.cut(S.block((0, 0, .6), (5, 5, 2), .22), S.boulder((2.4, -2.4, 1.4), (1.6, 1.6, 1.4), 8, .2), k=.12), .04, 1.4, 1), (-2.7, -2.7, -.4), (2.7, 2.7, 1.8), STONE, 220, 48)
-        lathe([(2.1, 1.5), (2.3, 1.72), (2.3, 2), (2.02, 2.3), (1.78, 2.4)], STONE, n=18)
-        for i in range(4):
-            S.sculpt(drum(2.3+i*2.8, 2.8, 1.78-i*.03, i+3), (-2.1, -2.1, 2.2+i*2.8), (2.1, 2.1, 5.2+i*2.8), STONE, 330, 50)
-        lathe([(1.7, 13.4), (2.02, 13.5), (2.02, 13.75), (1.8, 13.9)], STONE, n=18)
-        S.sculpt(S.rough(S.cut(S.block((0, 0, 14.9), (4.5, 4.5, 2.1), .25), S.boulder((1.9, -1.6, 15.9), (2.6, 2.4, 1.7), 9, .2, .5, (0, 20, 0)), k=.1), .05, 1.2, 9), (-2.5, -2.5, 13.7), (2.5, 2.5, 16.1), STONE, 280, 48)
-    for x, y, r in ((-2.9, -1.6, 1.2), (-2, -2.9, .7), (2.8, -1.9, 1.05), (3, .6, .6)) if not low else ((-2.4, .8, .9), (2.6, -.9, .7)):
+        S.sculpt(S.rough(S.cut(S.block((0, 0, .6), (6, 6, 2), .22), S.boulder((2.9, -2.9, 1.4), (1.6, 1.6, 1.4), 8, .2), k=.12), .04, 1.4, 1), (-3.2, -3.2, -.4), (3.2, 3.2, 1.8), STONE, 220, 48)
+        lathe([(2.65, 1.5), (2.86, 1.74), (2.86, 2.04), (2.55, 2.36), (2.3, 2.46)], STONE, n=18)
+        for i in range(3):
+            S.sculpt(drum(2.3+i*3.6, 3.6, 2.3-i*.05, i+3), (-2.7, -2.7, 2.2+i*3.6), (2.7, 2.7, 6+i*3.6), STONE, 440, 56)
+        lathe([(2.15, 12.9), (2.55, 13.05), (2.55, 13.4), (2.2, 13.6)], STONE, n=18)
+        S.sculpt(S.rough(S.cut(S.block((0, 0, 14.6), (5.5, 5.5, 2.3), .25), S.boulder((2.3, -2, 15.7), (3.1, 2.9, 1.9), 9, .2, .5, (0, 20, 0)), k=.1), .05, 1.2, 9), (-3, -3, 13.3), (3, 3, 16), STONE, 280, 48)
+    for x, y, r in ((-3.6, -1.6, 1.5), (-2.3, -3.6, .9), (3.4, -2.3, 1.3), (3.7, .6, .7)) if not low else ((-2.4, .8, .9), (2.6, -.9, .7)):
         S.sculpt(S.boulder((x, y, r*.25), (r*1.35, r*1.2, r), 8, .2), (x-r, y-r, -.4), (x+r, y+r, r), STONE, 44, 16)
 
 
@@ -218,9 +219,12 @@ def ashlar(x, y, z, w, d, h, tris=64):
 
 def ruin_stairs():
     """Stairs that lead nowhere any more, up to a piece of wall."""
-    for i in range(4):
-        w = 5.4 if i < 3 else 5
-        ashlar(-3.4+i*2.1, -.9+u(-.1, .1), -.4, 2.25, w, 1.75*(i+1)+.4-.15, 90)
+    for j in range(4):                              # each course reaches back to the wall, its first stone is the step
+        x, n = -4.6+j*2.05, (3, 2, 2, 1)[j]
+        rest = (3.4-x-2.6)/max(1, n-1) if n > 1 else 0
+        ashlar(x+1.3, -1.3+u(-.06, .06), -.4 if j == 0 else j*1.5, 2.6, 5.6-j*.12, 1.9 if j == 0 else 1.5, 110)
+        for i in range(n-1):
+            ashlar(x+2.6+(i+.5)*rest, -1.45, -.4 if j == 0 else j*1.5, rest, 5.2, 1.9 if j == 0 else 1.5, 60)
     for j in range(5):
         n = (3, 3, 3, 2, 1)[j]
         for i in range(n):

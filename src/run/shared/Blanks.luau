@@ -212,6 +212,19 @@ function Blanks.match(blank: string, text: string): (string?, string?, boolean?)
 	return nil, nil
 end
 
+-- Takes things that are not ready off the list. Nobody can roll them, and typing them counts like any other word we do not have.
+function Blanks.hold(unfinished: { [string]: { string } })
+	for blank, ids in unfinished do
+		local ready = {}
+		for _, thing in Blanks.Things[blank] do
+			if not table.find(ids, thing.id) then
+				table.insert(ready, thing)
+			end
+		end
+		Blanks.Things[blank] = ready
+	end
+end
+
 -- What the AI is told, once for every blank. Its answer is only ever the name of something we have, see Blanks.sorted.
 function Blanks.brief(blank: string): string
 	local list = {}

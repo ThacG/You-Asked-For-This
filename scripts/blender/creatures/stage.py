@@ -1,6 +1,7 @@
 """Puts creature models and sounds into Studio's local content folder and writes a module that builds the MeshParts.
 
 Local preview only, nothing is uploaded. Usage: python stage.py  (needs NumPy), then run the printed line in Studio, in Edit.
+Models that have not passed the quality gate stay out. --trial takes them along, to look at them in the private test place.
 """
 import json
 import pathlib
@@ -10,7 +11,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 LOCAL = ROOT / "assets/.local/Creatures"
 FOLDER = "doubleg_run"
-sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts")]
+sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality")]
+import gate
 from dress import item, mesh_bytes
 from studio_folder import textures
 
@@ -47,8 +49,13 @@ end"""
 
 def main():
     dst = textures(FOLDER)
-    data = []
+    data, trial = [], "--trial" in sys.argv
+    refused = gate.refused("Creatures")
+    for n, why in refused.items():
+        print("ON TRIAL" if trial else "LEFT OUT", n, "- " + ". ".join(why))
     for f in sorted((LOCAL / "models").glob("*.json")):
+        if f.stem in refused and not trial:
+            continue
         npz = f.with_suffix(".npz")
         tag = int(npz.stat().st_mtime) % 10 ** 7                # Studio remembers files by name
         for stale in dst.glob(f"{f.stem}_*_*.mesh"):

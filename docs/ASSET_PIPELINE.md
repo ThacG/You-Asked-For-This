@@ -11,7 +11,8 @@ The Python file in scripts/blender is the source and stays in Git. Shaping, look
 3. `look` from the front, the side, at an angle and from behind, beside the concept sheet. Floating parts show from the side first.
 4. `measure` with action check and profile game: triangles, open edges, flipped normals. The warning about faces without area in UV space belongs to the palette and goes away with the baked surfaces.
 5. Fix it in the script, build and look again. Try a value out with `exec` when that is quicker, then write it into the script.
-6. Close your own instance at the end.
+6. Rate it with the [quality gate](QUALITY_GATE.md). Below the target, back to step 5.
+7. Close your own instance at the end.
 
 Soft forms such as bones, stones and faces come from scripts/blender/boss_desk/sculpt.py. `touch` finds the surface, so that teeth and eyes sit on it.
 
@@ -26,7 +27,11 @@ Soft forms such as bones, stones and faces come from scripts/blender/boss_desk/s
 5. Inspect status, gate, score, dimensions and triangles in asset.json, then read critic.json and validation findings. View ref.png, comparison sheets, multiple angles and texture maps. Check scale, proportion, silhouette, stretching, separations and material consistency. Run the folder check. An automated pass is only a minimum.
 6. Check UVs, normals, transforms and pivot locations in Blender. Reuse materials, check albedo, normal, roughness, metalness and optional emission. Budget texture memory. Separate moving parts and give them meaningful pivots. Keep simple collision proxies independent. Preserve editable sources and document intentional UV reuse.
 
-| Purpose | 0.8.3 category | Triangle ceiling |
+**Our limits:** 20,000 triangles for a landmark that stands there once, 8,000 for a normal model, creatures included, and 3,000 for small things that repeat. Roblox takes at most 20,000 per mesh. A whole view should stay below about 1,000,000, so measure it in Studio. The [quality gate](QUALITY_GATE.md) checks the limits per model.
+
+Asset Studio has lower ceilings of its own. A model that needs more is built in Blender:
+
+| Purpose | 0.8.3 category | Its ceiling |
 | --- | --- | ---: |
 | Prop, tool, collectible or weapon | weapon | 2,000 |
 | Creature or monster | creature | 3,500 |
