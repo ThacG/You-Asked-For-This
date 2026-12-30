@@ -22,14 +22,35 @@ Checked on 31 December with 420 common words. "Nothing" means the contract does 
 
 ## Wave 2
 
+Picked on 31 December from the word lists of Survive Your Ideas (about 540 words) and a check of 260 common words against ours. Left out: weapons and gore, names of people, brands and figures of others.
+
 | New | Blank | Only this one … |
 | --- | --- | --- |
-| Farm | Place, open | … has a tractor for the whole crew. Tall corn hides you and the monster alike, and the tractor mows it down |
+| Farm, also barn, tractor, field | Place, open | … has a tractor for the whole crew. Tall corn hides you and the monster alike, and the tractor mows it down |
+| Goose, also duck monster | Monster | … steals. It takes the thing out of your hand, honks so that everything hears it, and runs away with it. Corner it and it drops the thing |
+| Teacher, also principal, mom, grandma | Monster | … only chases who runs. Walk past politely and nothing happens. Whoever is caught sits in detention until somebody signs them out |
 | Scarecrow | Monster | … only moves while its crows are in the air. Loud noises send them up |
-| Giant heads | Problem | … makes every head grow with each minute, until doors get narrow |
-| Sticky | Problem | … makes everything you touch stay on you, until you shake it off with a jump |
+| Balloon | Objective | … lifts you. Whoever holds it jumps high and falls slowly, but it pops when something hits it, and the next one floats somewhere else |
+| Football, also ball | Objective | … cannot be carried. It is kicked and rolls to the capsule, down every slope |
 | Magnet | Objective | … pulls every metal thing in the shop towards whoever holds it |
+| Giant heads | Problem | … makes every head grow with each minute, until doors get narrow |
+| Hiccups | Problem | … makes everybody hop and squeak at their own rhythm, and monsters hear it. Standing still for three seconds stops them for a while |
+| Sticky | Problem | … makes everything you touch stay on you, until you shake it off with a jump |
 
-## Wave 3 and later
+## Wave 3
 
-Candyland, arctic, volcano, airport, zoo, hotel, underwater and the moon as places. Snowman, gingerbread man, toilet monster, tornado and cat as monsters. Football, pumpkin, umbrella, balloon and toy as objectives. Confetti, infection, tag and birthday as problems.
+| New | Blank | Only this one … |
+| --- | --- | --- |
+| Arctic, also igloo, christmas, north pole | Place, open | … freezes you slowly. Fires and the crew standing close together keep warm. The ice on the lake cracks under running feet |
+| Hotel | Place | … has a lift that stops at a floor nobody pressed. Room keys open rooms, and one of them is occupied |
+| Snowman | Monster | … grows while it rolls after you, melts at a fire, and stands there as a harmless snowman while you look |
+| Capybara | Monster | … does nothing at all. It lies down exactly where you have to go, and other monsters calm down beside it. Food makes it move |
+| Cat as a monster | Monster | … plays with you. It carries you off, puts you down and catches you again, until something shiny distracts it |
+| Pinata | Objective | … has to be hit until it breaks. Its sweets roll everywhere, and all of them count |
+| Rainbow | Objective | … has two ends, and somebody has to stand at each |
+| Love | Problem | … ties two and two together with a ribbon. Alone it ties you to the thing you carry |
+| Tag | Problem | … makes one of you "it". Monsters prefer that one, and a touch passes it on |
+
+## Later
+
+Candyland, volcano, airport, zoo, aquarium, stadium, western town, underwater and the moon as places. Gingerbread man, gnome, toilet monster and tornado as monsters. Piano, pumpkin, umbrella, lucky block, train and toy as objectives. Confetti, birthday and bubbles as problems.
