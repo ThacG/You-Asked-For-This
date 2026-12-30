@@ -53,7 +53,8 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 
 - Money from runs buys things in the office shop.
 - Robux only buys gamepasses, which help or look good and never win a run. Nothing that is bought is random.
-- The shop is built, but its goods do not work during a run yet. **In work**.
+- Gear has levels and always helps. Supplies are used up, one bag goes along on each run. Looks for the capsule and the torch only look good.
+- The five passes say SOON until they exist on Roblox.
 
 ## For everybody
 

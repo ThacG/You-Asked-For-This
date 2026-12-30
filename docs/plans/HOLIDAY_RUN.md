@@ -11,14 +11,14 @@ Every item keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate, a
 | 1 | **Pyramid.** Holding E at the door brings the player into a much larger room that is not the pyramid itself. Turning a mirror visibly turns it. Gates really open and cannot be walked through while shut. | **Done.** Played through in Studio with one player |
 | 2 | **Waiting at the start.** The mouse stays locked until everybody is ready and a screen appears that can be used. Remove the leave button at the bottom, the prompt stays. | Built, a last look at the vote and at a failed contract is missing |
 | 3 | **Ratings.** Check every mark, rework what fails, until everything passes. | In work: 10 of 38 characters and 24 sounds pass. Older places and their models come next |
-| 4 | **Lobby system.** Shop with in-game money, leaderboards and more to spend on. Gamepasses for Robux in a tab of their own, useful in the game, with icons. | Screens, rules and pass icons are built. Being connected to the run |
+| 4 | **Lobby system.** Shop with in-game money, leaderboards and more to spend on. Gamepasses for Robux in a tab of their own, useful in the game, with icons. | **Done.** Shop, supplies, looks and leaderboards work and act in a run. The passes say SOON until they exist on Roblox, see below. Screens rated 8.6 to 8.8 |
 | 5 | **Objectives.** "What to catch" becomes "Objective". The task is random and not only catching. Invent more kinds and make them work. | **Done.** Ten kinds besides catching, all played in Studio with one player |
-| 6 | **Invites.** An invited player gets an invite to accept or decline. | Built. Three findings of the review are open |
-| 7 | **Settings.** Button with a settings icon. Everything useful, such as invites off and graphics for weaker devices. Every setting works. | The screen is built. Most settings still have to be connected to the run |
+| 6 | **Invites.** An invited player gets an invite to accept or decline. | **Done.** The card with JOIN and NOT NOW was seen on a desktop and a small phone, the rules pass 25 checks. A real invite between two players is not tested |
+| 7 | **Settings.** Button with a settings icon. Everything useful, such as invites off and graphics for weaker devices. Every setting works. | **Done.** Five pages, the same in lobby and run. Every setting is read by the game. Tried in Studio: captions, music, field of view, bloom |
 | 8 | **Beach and forest** as open ground, continued from the paused work. | **Done.** Beach 8.6, forest 8.7. Not in the published game until their models may be uploaded |
-| 9 | **Endless depths**, harder and harder. Who fails comes back without items, only with the money earned. | Built, a last look at a failed contract is missing |
+| 9 | **Endless depths**, harder and harder. Who fails comes back without items, only with the money earned. | **Done.** A failed contract was played: the mug was gone, the money paid. Every level after 5 comes from a formula |
 | 10 | **Items.** Every map has its own unique items, one of each rarity. General items have several of each rarity. The colour of the name shows the rarity. Many mutations with their own rarities, looks and independent chances (5% and 10% together are 0.5%), after research into other games. | Rules, colours and mutations work. 110 models are missing, those items are plain blocks |
-| 11 | **More words**, without an end: cavern, graveyard, brainrot, skinwalkers (copy somebody's avatar and only attack when you come close) and whatever people of all ages type. Survive Your Ideas is a source of ideas. | Open |
+| 11 | **More words**, without an end: cavern, graveyard, brainrot, skinwalkers (copy somebody's avatar and only attack when you come close) and whatever people of all ages type. Survive Your Ideas is a source of ideas. | Planned in [more words](MORE_WORDS.md), four new things in the first wave |
 
 **Added by Thac on 31 December, while the run was going**
 
@@ -54,3 +54,4 @@ Every item keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate, a
 | When | What |
 | --- | --- |
 | 31 December | Pyramid, objectives, items with mutations, endless depths, beach and forest, lobby screens and rules, new sounds and characters. All rule suites pass. Tested in Studio with one player, nothing with two |
+| 31 December, later | Lobby shop, boards, settings, invitation and party panel with the real avatar looked at on a desktop and an iPhone 7 size. The body on the panel was in pieces and is joined up now. Shop goods and settings work in a run |
