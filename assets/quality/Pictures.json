@@ -191,5 +191,50 @@
    "clean": 9.0
   },
   "stamp": "27f4a0a6d8ab"
+ },
+ "Concept_Loading_Desert.jpg": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.5,
+   "style": 9.5,
+   "design": 9.5,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "b06a92e4c62d"
+ },
+ "Concept_Loading_Lobby.jpg": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "the lunchbox looks smaller than the crew needs"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "171e441f115e"
+ },
+ "Concept_Loading_Shop.jpg": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.5,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "5e889184f29a"
  }
 }

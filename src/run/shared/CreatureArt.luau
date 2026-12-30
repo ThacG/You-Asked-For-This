@@ -2,7 +2,6 @@
 -- Joints, sounds and stand-in shapes of every creature. The pieces are MeshParts in ReplicatedStorage.CreaturePieces, all modelled
 -- in one shared space: feet at 0, front towards +Z. Without them CreatureController builds the stand-in from plain parts.
 -- The sound paths are local copies that only work in Studio on the computer that staged them, until uploads are approved.
-local BASE = "rbxasset://textures/doubleg_run/"
 local V = Vector3.new
 
 export type Joint = { parent: string?, at: Vector3 }
@@ -26,13 +25,13 @@ local Art: { [string]: any } = {
 		},
 		order = { "Body", "Head", "Jaw", "Lids", "WingL", "WingR", "LegL", "LegR" },
 		sounds = { -- file, volume, how far it carries
-			Cluck = { BASE .. "ChickenCluck.mp3", 0.7, 90 },
-			Startle = { BASE .. "ChickenStartle.mp3", 0.9, 110 },
-			Squawk = { BASE .. "ChickenSquawk.mp3", 0.9, 150 },
-			Peep = { BASE .. "ChickenCluck.mp3", 0.3, 45 },
-			Pant = { BASE .. "ChickenPant.mp3", 0.8, 70 },
-			Caught = { BASE .. "ChickenCaught.mp3", 1, 150 },
-			Carried = { BASE .. "ChickenSquawk.mp3", 0.7, 150 },
+			Cluck = { "ChickenCluck", 0.7, 90 },
+			Startle = { "ChickenStartle", 0.9, 110 },
+			Squawk = { "ChickenSquawk", 0.9, 150 },
+			Peep = { "ChickenCluck", 0.3, 45 },
+			Pant = { "ChickenPant", 0.8, 70 },
+			Caught = { "ChickenCaught", 1, 150 },
+			Carried = { "ChickenSquawk", 0.7, 150 },
 		},
 		plain = {
 			Body = { { size = V(2, 2, 2), at = V(0, 2.1, 0), color = "F1ECE0" } },
@@ -60,14 +59,14 @@ local Art: { [string]: any } = {
 		},
 		order = { "Body", "Head", "Lids", "Tail", "TailTip", "PawFL", "PawFR", "PawBL", "PawBR" },
 		sounds = {
-			Meow = { BASE .. "CatMeow.mp3", 0.8, 90 },
-			Purr = { BASE .. "CatPurr.mp3", 0.9, 60 },
-			Hiss = { BASE .. "CatHiss.mp3", 0.9, 110 },
-			Yowl = { BASE .. "CatYowl.mp3", 0.9, 150 },
-			Peep = { BASE .. "CatMeow.mp3", 0.3, 45 },
-			Pant = { BASE .. "CatPurr.mp3", 0.4, 60 },
-			Caught = { BASE .. "CatCaught.mp3", 1, 150 },
-			Carried = { BASE .. "CatCaught.mp3", 0.75, 150 },
+			Meow = { "CatMeow", 0.8, 90 },
+			Purr = { "CatPurr", 0.9, 60 },
+			Hiss = { "CatHiss", 0.9, 110 },
+			Yowl = { "CatYowl", 0.9, 150 },
+			Peep = { "CatMeow", 0.3, 45 },
+			Pant = { "CatPurr", 0.4, 60 },
+			Caught = { "CatCaught", 1, 150 },
+			Carried = { "CatCaught", 0.75, 150 },
 		},
 		plain = {
 			Body = { { size = V(3, 2.6, 4.4), at = V(0, 2, -0.3), color = "7B7499" } },
@@ -99,8 +98,8 @@ local Art: { [string]: any } = {
 		},
 		order = { "Body", "Head", "Jaw", "Tail", "TailTip", "ArmL", "ArmR", "LegL", "LegR", "ShinL", "ShinR" },
 		sounds = {
-			Step = { BASE .. "KaijuStep.mp3", 1, 420 },
-			Roar = { BASE .. "KaijuRoar.mp3", 0.9, 600 },
+			Step = { "KaijuStep", 1, 420 },
+			Roar = { "KaijuRoar", 0.9, 600 },
 		},
 		plain = {
 			Body = { { size = V(5, 6.5, 5), at = V(0, 7, 0), color = "2A313B" }, { size = V(1.6, 4.5, 0.6), at = V(0, 11, -2.4), color = "2F86E0" } },
@@ -133,16 +132,16 @@ local Art: { [string]: any } = {
 		},
 		order = { "Body", "Head", "Jaw", "Tail", "TailTip", "ArmL", "ArmR", "LegL", "LegR", "ShinL", "ShinR" },
 		sounds = {
-			Step = { BASE .. "DinosaurStep.mp3", 0.8, 85, 2 },
-			Spot = { BASE .. "DinosaurScream.mp3", 1, 190, 2 },
-			Breath = { BASE .. "DinosaurBreath.mp3", 0.8, 46 }, -- only when it creeps up on somebody
-			Sniff = { BASE .. "DinosaurGrunt.mp3", 0.6, 90, 2 },
-			Roar = { BASE .. "DinosaurRoar.mp3", 1, 230, 2 },
-			Snap = { BASE .. "DinosaurSnap.mp3", 1, 110, 2 },
-			Snort = { BASE .. "DinosaurGrunt.mp3", 0.9, 110, 2 },
-			Crash = { BASE .. "DinosaurCrash.mp3", 1, 170 },
-			Grumble = { BASE .. "DinosaurGrunt.mp3", 0.6, 90, 2 },
-			Munch = { BASE .. "DinosaurMunch.mp3", 0.9, 90, 2 },
+			Step = { "DinosaurStep", 0.8, 85, 2 },
+			Spot = { "DinosaurScream", 1, 190, 2 },
+			Breath = { "DinosaurBreath", 0.8, 46 }, -- only when it creeps up on somebody
+			Sniff = { "DinosaurGrunt", 0.6, 90, 2 },
+			Roar = { "DinosaurRoar", 1, 230, 2 },
+			Snap = { "DinosaurSnap", 1, 110, 2 },
+			Snort = { "DinosaurGrunt", 0.9, 110, 2 },
+			Crash = { "DinosaurCrash", 1, 170 },
+			Grumble = { "DinosaurGrunt", 0.6, 90, 2 },
+			Munch = { "DinosaurMunch", 0.9, 90, 2 },
 		},
 		plain = {
 			Body = { { size = V(3.6, 5, 4), at = V(0, 6, 0), color = "22346B" } },

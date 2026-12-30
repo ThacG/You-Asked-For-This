@@ -13,7 +13,7 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 
 local SandController = {}
 
-local ART = "rbxasset://textures/doubleg_run/"
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local OCHRE, PALE, DAMP, GOLD, SCORPION = Color3.fromHex("DDA868"), Color3.fromHex("FBEBCD"), Color3.fromHex("8A5C36"), Color3.fromHex("FFC24A"), Color3.fromHex("4A1E16")
 local WARN = 6 -- seconds of warning, see Places
 local GUST = 4 -- seconds from one gust to the next
@@ -37,7 +37,7 @@ end
 
 local function emitter(parent: Instance, art: string, props: { [string]: any }): ParticleEmitter
 	local item = Instance.new("ParticleEmitter") :: any
-	item.Texture, item.Rate, item.LightInfluence, item.EmissionDirection, item.Color = `{ART}{art}.png`, 0, 0.35, Enum.NormalId.Front, ColorSequence.new(OCHRE)
+	item.Texture, item.Rate, item.LightInfluence, item.EmissionDirection, item.Color = Art.of(`{art}.png`), 0, 0.35, Enum.NormalId.Front, ColorSequence.new(OCHRE)
 	for key, value in props do
 		item[key] = value
 	end
@@ -74,7 +74,7 @@ local function rise(): Storm
 	for i = 1, if few() then 5 else 11 do
 		local part = invisible("SandSnake", V(15, 0.05, 3.4))
 		local decal = Instance.new("Decal")
-		decal.Texture, decal.Face, decal.Transparency, decal.Color3, decal.Parent = `{ART}SandSnake.png`, Enum.NormalId.Top, 1, Color3.fromRGB(510, 380, 268), part -- brighter than white, or it is darker than the sand
+		decal.Texture, decal.Face, decal.Transparency, decal.Color3, decal.Parent = Art.of("SandSnake.png"), Enum.NormalId.Top, 1, Color3.fromRGB(510, 380, 268), part -- brighter than white, or it is darker than the sand
 		new.snakes[i] = { part = part, decal = decal, at = -1, lasts = 0, x = 0, z = 0, speed = 0 }
 	end
 	new.loop.Looping = true

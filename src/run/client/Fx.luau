@@ -7,7 +7,7 @@ local TweenService = game:GetService("TweenService")
 
 local Fx = {}
 
-local BASE = "rbxasset://textures/doubleg_run/" -- local copies until uploads are approved
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local FAR, MOST = 130, 14
 local MINT, WARM = Color3.fromHex("4FD6A0"), Color3.fromHex("FFC24A")
 local V, S, N = Vector3.new, NumberSequence.new, NumberRange.new
@@ -34,7 +34,7 @@ end
 
 local function emit(on: Instance, art: string, count: number, props: { [string]: any })
 	local item = Instance.new("ParticleEmitter") :: any
-	item.Texture, item.Enabled, item.Rate = `{BASE}Fx{art}.png`, false, 0
+	item.Texture, item.Enabled, item.Rate = Art.of(`Fx{art}.png`), false, 0
 	for key, value in props do
 		item[key] = value
 	end
@@ -149,7 +149,7 @@ function Fx.Crash(nose: CFrame, ground: number)
 	crack.CFrame = CFrame.new(at.X, ground + 0.06, at.Z) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0)
 	crack.Anchored, crack.CanCollide, crack.CanTouch, crack.CanQuery, crack.CastShadow = true, false, false, false, false
 	local picture = Instance.new("Decal")
-	picture.Texture, picture.Face, picture.Transparency, picture.Parent = `{BASE}FxCracks.png`, Enum.NormalId.Top, 0.1, crack
+	picture.Texture, picture.Face, picture.Transparency, picture.Parent = Art.of("FxCracks.png"), Enum.NormalId.Top, 0.1, crack
 	crack.Parent = workspace
 	Debris:AddItem(crack, 7.6)
 	TweenService:Create(picture, TweenInfo.new(1.5, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, 0, false, 6), { Transparency = 1 }):Play()
@@ -172,7 +172,7 @@ function Fx.Mist(room: BasePart)
 		return
 	end
 	local mist = Instance.new("ParticleEmitter")
-	mist.Texture, mist.Rate = `{BASE}FxDustPuff.png`, math.clamp(room.Size.X * room.Size.Z / 420, 2, 14) * (if GuiService.ReducedMotionEnabled then 0.5 else 1)
+	mist.Texture, mist.Rate = Art.of("FxDustPuff.png"), math.clamp(room.Size.X * room.Size.Z / 420, 2, 14) * (if GuiService.ReducedMotionEnabled then 0.5 else 1)
 	mist.FlipbookLayout, mist.FlipbookMode, mist.FlipbookFramerate = Enum.ParticleFlipbookLayout.Grid8x8, Enum.ParticleFlipbookMode.Loop, N(6)
 	mist.FlipbookStartRandom = true
 	mist.Size, mist.Lifetime, mist.Speed, mist.SpreadAngle = S(15, 24), N(5, 8), N(0.4, 1.2), Vector2.new(85, 85)
@@ -220,7 +220,7 @@ end
 -- Dust that flies through a box, the way the box looks. The caller sets how much.
 function Fx.Wind(box: BasePart): ParticleEmitter
 	local lines = Instance.new("ParticleEmitter")
-	lines.Texture, lines.Rate, lines.EmissionDirection = `{BASE}FxStreak.png`, 0, Enum.NormalId.Front
+	lines.Texture, lines.Rate, lines.EmissionDirection = Art.of("FxStreak.png"), 0, Enum.NormalId.Front
 	lines.Size, lines.Squash, lines.Orientation = S(0.5, 0.25), S(-2.6), Enum.ParticleOrientation.VelocityParallel
 	lines.Speed, lines.Lifetime, lines.SpreadAngle = N(58, 90), N(0.5, 0.8), Vector2.new(4, 4)
 	lines.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.3, 0.55), NumberSequenceKeypoint.new(1, 1) })
@@ -288,7 +288,7 @@ function Fx.Stars(): Stars
 		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, false
 		local gui, picture = Instance.new("BillboardGui"), Instance.new("ImageLabel")
 		gui.Size, gui.LightInfluence, gui.MaxDistance = UDim2.fromScale(size, size), 0, FAR
-		picture.Size, picture.BackgroundTransparency, picture.Image, picture.ImageColor3 = UDim2.fromScale(1, 1), 1, `{BASE}FxStar.png`, if i == 4 then WARM else Color3.new(1, 1, 1)
+		picture.Size, picture.BackgroundTransparency, picture.Image, picture.ImageColor3 = UDim2.fromScale(1, 1), 1, Art.of("FxStar.png"), if i == 4 then WARM else Color3.new(1, 1, 1)
 		picture.Parent, gui.Parent, part.Parent = gui, part, workspace
 		list[i] = { part = part, size = size, pace = i * 1.31, lift = (i % 3 - 1) * 0.35 }
 	end

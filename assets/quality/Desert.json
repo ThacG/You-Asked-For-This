@@ -1,7 +1,29 @@
 {
  "map": {
   "picture": "Concept_Desert_A.png",
-  "rounds": []
+  "rounds": [
+   {
+    "on": "2026-12-30",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.5,
+     "match": 8.5,
+     "landmarks": 9.0,
+     "life": 8.0,
+     "light": 9.0,
+     "ground": 9.0,
+     "play": 8.0
+    },
+    "faults": [
+     "far dunes have a white sheen against the sun; the back of the trading post is a plain wall; played by one player only"
+    ],
+    "shots": [
+     "assets/previews/Desert_Play1.jpg",
+     "assets/previews/Desert_Play2.jpg",
+     "assets/previews/Desert_Play_Market.jpg"
+    ]
+   }
+  ]
  },
  "models": {
   "SandOffice": {

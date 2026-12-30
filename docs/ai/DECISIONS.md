@@ -4,6 +4,13 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-30 | Agents may upload our own models, pictures and sounds and create places inside the experience. Publishing over the start place and merging to main still need a yes. | Direction from Thac |
+| 2026-12-30 | Questions of taste go to ChatGPT or Antigravity while Thac is away. Thac's own verdict replaces theirs. | Direction from Thac, who wants the work to run by itself |
+| 2026-12-30 | All ratings are on one page, docs/RATINGS.md, written by a script. Older things have one mark from a first look, which locks nothing. | Asked by Thac, to pick what to make again |
+| 2026-12-30 | The game and the lobby are two places of one experience that find each other by name | No place number has to be copied, see [tester release](../TESTER_RELEASE.md) |
+| 2026-12-30 | Sounds are uploaded in six packs, each played from its own stretch | Roblox takes only 100 sounds in 30 days and we have 222 |
+| 2026-12-30 | The loading bar counts real files, and 100% means the game starts | Asked by Thac |
+| 2026-12-30 | Large pictures come in tiles of at most 1024 pixels a side | Roblox shrinks everything larger. Measured. |
 | 2026-12-30 | Everything is rated from now on, also sounds, music, finished screens, effects and animations. Sounds are measured by a free listener on this computer. Music needs a person. | Requested by Thac, who found the dinosaur boring to listen to |
 | 2026-12-30 | Music follows the situation: one theme per place, and others for flying, a chase, a giant, the way back, winning and losing. It is quiet while searching, and silent when music itself is the problem. The launch film has a score. | Requested by Thac. Hearing the animals has to stay possible. |
 | 2026-12-30 | Every screen of the run looks like company hardware: steel, paper, tags and lamps, after three rated pictures. Hints show a key, a pointing finger or a controller button. | Requested by Thac |

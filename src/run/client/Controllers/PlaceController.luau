@@ -18,7 +18,7 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 
 local PlaceController = {}
 
-local ART = "rbxasset://textures/doubleg_run/"
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local VIOLET, RED, MINT = Color3.fromHex("8C6BFF"), Color3.fromHex("FF3B2E"), Color3.fromHex("4FD6A0")
 local player = Players.LocalPlayer
 local random = Random.new()
@@ -266,7 +266,7 @@ function gadgets.Fire(part)
 		local bed = flat(Vector3.new(1.5, 0.3, 1.5), CFrame.new(ground + Vector3.yAxis * 3.5), Enum.PartType.Block, 1)
 		local function stream(art: string, rate: number, props: { [string]: any })
 			local item = Instance.new("ParticleEmitter")
-			item.Texture, item.Rate, item.EmissionDirection = `{ART}{art}.png`, rate * (if calm then 0.5 else 1), Enum.NormalId.Top
+			item.Texture, item.Rate, item.EmissionDirection = Art.of(`{art}.png`), rate * (if calm then 0.5 else 1), Enum.NormalId.Top
 			for key, value in props do
 				(item :: any)[key] = value
 			end
@@ -403,7 +403,7 @@ local function float(home: Instance, room: Room)
 	air.Name, air.Size, air.CFrame, air.Transparency = "Air", Vector3.new(floor.Size.X - 2, 0.2, floor.Size.Z - 2), floor.CFrame * CFrame.new(0, floor.Size.Y / 2 + 0.3, 0), 1
 	air.Anchored, air.CanCollide, air.CanTouch, air.CanQuery, air.CastShadow = true, false, false, false, false
 	local motes = Instance.new("ParticleEmitter")
-	motes.Texture, motes.Rate = `{ART}FxStar.png`, math.clamp(floor.Size.X * floor.Size.Z / 90, 8, 40) * (if GuiService.ReducedMotionEnabled then 0.4 else 1)
+	motes.Texture, motes.Rate = Art.of("FxStar.png"), math.clamp(floor.Size.X * floor.Size.Z / 90, 8, 40) * (if GuiService.ReducedMotionEnabled then 0.4 else 1)
 	motes.Size, motes.Lifetime, motes.Speed, motes.SpreadAngle = NumberSequence.new(0.35, 0.15), NumberRange.new(3, 5), NumberRange.new(1.5, 3.2), Vector2.new(12, 12)
 	motes.Color, motes.LightEmission, motes.LightInfluence, motes.EmissionDirection = ColorSequence.new(Color3.fromHex("C9B8FF")), 0.6, 0, Enum.NormalId.Top
 	motes.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, 0.3), NumberSequenceKeypoint.new(1, 1) })

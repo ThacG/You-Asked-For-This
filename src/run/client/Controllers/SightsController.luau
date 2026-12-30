@@ -18,7 +18,7 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 
 local SightsController = {}
 
-local ART = "rbxasset://textures/doubleg_run/"
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local RED, MINT, AMBER, SEA = Color3.fromHex("FF3B2E"), Color3.fromHex("4FD6A0"), Color3.fromHex("FFC24A"), Color3.fromHex("2FB4B8")
 local player = Players.LocalPlayer
 local map: Instance?
@@ -53,7 +53,7 @@ local function pour(): Sea
 	local waves = {}
 	for i, wide in { 26, 41 } do -- two layers that drift apart
 		local art = Instance.new("Texture")
-		art.Texture, art.Face, art.StudsPerTileU, art.StudsPerTileV, art.Transparency = `{ART}PlaceSurfaceTideWater.png`, Enum.NormalId.Top, wide, wide, 1
+		art.Texture, art.Face, art.StudsPerTileU, art.StudsPerTileV, art.Transparency = Art.of("PlaceSurfaceTideWater.png"), Enum.NormalId.Top, wide, wide, 1
 		art.ZIndex, art.Parent = i, sheet
 		table.insert(waves, art)
 	end
@@ -132,7 +132,7 @@ local function surf(t: number, dt: number)
 			local spray = Props.plain(Vector3.new(1.2, 0.2, 0.6), SEA)
 			spray.Transparency = 1
 			local drops = Instance.new("ParticleEmitter")
-			drops.Texture, drops.Rate, drops.EmissionDirection = `{ART}FxSpark.png`, 0, Enum.NormalId.Back
+			drops.Texture, drops.Rate, drops.EmissionDirection = Art.of("FxSpark.png"), 0, Enum.NormalId.Back
 			drops.Size, drops.Lifetime, drops.Speed, drops.SpreadAngle = NumberSequence.new(0.5, 0.1), NumberRange.new(0.3, 0.6), NumberRange.new(9, 15), Vector2.new(28, 28)
 			drops.Color, drops.Acceleration, drops.LightInfluence, drops.Parent = ColorSequence.new(Color3.fromHex("E6FBFF")), Vector3.new(0, -26, 0), 0.4, spray
 			mine = { board = Props.make("SurfBoard", 1, Color3.fromHex("FFC933")), spray = spray, lean = 0, yaw = 0, lift = 0 }
@@ -415,7 +415,7 @@ function gadgets.Cannon(part)
 		local fuse = Props.plain(Vector3.one * 0.3, AMBER, Enum.PartType.Ball)
 		fuse.Material, fuse.CFrame = Enum.Material.Neon, part.CFrame * CFrame.new(0, 1.2, -part.Size.Z * 0.42)
 		local sparks = Instance.new("ParticleEmitter")
-		sparks.Texture, sparks.Rate, sparks.Size, sparks.Lifetime, sparks.Speed, sparks.SpreadAngle = `{ART}FxSpark.png`, 60, NumberSequence.new(0.45, 0.05), NumberRange.new(0.2, 0.45), NumberRange.new(5, 11), Vector2.new(180, 180)
+		sparks.Texture, sparks.Rate, sparks.Size, sparks.Lifetime, sparks.Speed, sparks.SpreadAngle = Art.of("FxSpark.png"), 60, NumberSequence.new(0.45, 0.05), NumberRange.new(0.2, 0.45), NumberRange.new(5, 11), Vector2.new(180, 180)
 		sparks.Color, sparks.LightEmission, sparks.Parent = ColorSequence.new(AMBER), 1, fuse
 		Sfx.at(fuse.Position, "FuseHiss", 0.8, 80)
 		task.wait(math.max(0, fires - workspace:GetServerTimeNow()))

@@ -6,6 +6,7 @@ local SoundService = game:GetService("SoundService")
 
 local Lobby = ReplicatedStorage:WaitForChild("Lobby")
 local RoomConfig = require(Lobby:WaitForChild("RoomConfig"))
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local SoundIds = require(Lobby:WaitForChild("SoundIds"))
 
 local SoundController = {}
@@ -19,7 +20,8 @@ end
 
 local function player(id: string, volume: number, parent: Instance, looping: boolean): AudioPlayer
 	local item = Instance.new("AudioPlayer")
-	item.Asset, item.Volume, item.Looping = id, volume, looping
+	item.Volume, item.Looping = volume, looping
+	Art.hear(item, id, SoundIds.Folder)
 	item.Parent = parent
 	return item
 end

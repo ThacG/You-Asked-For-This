@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local State = require(Client:WaitForChild("State"))
@@ -31,7 +32,7 @@ local function orbs(now: number, dt: number)
 			ball.Material, shell.Material, shell.Transparency = Enum.Material.Neon, Enum.Material.ForceField, 0.2
 			Props.lamp(ball, MAGIC, 24, 4)
 			local trail = Instance.new("ParticleEmitter")
-			trail.Texture, trail.Rate, trail.Lifetime, trail.Speed = "rbxasset://textures/doubleg_run/FxSpark.png", 26, NumberRange.new(0.4, 0.9), NumberRange.new(0.5, 2)
+			trail.Texture, trail.Rate, trail.Lifetime, trail.Speed = Art.of("FxSpark.png"), 26, NumberRange.new(0.4, 0.9), NumberRange.new(0.5, 2)
 			trail.SpreadAngle, trail.Size, trail.LightEmission, trail.LightInfluence = Vector2.new(180, 180), NumberSequence.new(0.9, 0), 1, 0
 			trail.Color, trail.Parent = ColorSequence.new(Color3.fromHex("C9A8FF"), Color3.fromHex("7FE6FF")), ball
 			local new: Orb = { ball = ball, shell = shell, at = aim, hum = 0 }

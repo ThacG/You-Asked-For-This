@@ -13,7 +13,7 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 
 local TrafficController = {}
 
-local ART = "rbxasset://textures/doubleg_run/"
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local RED = Color3.fromHex("FF3B2E")
 local PITCH = { CarTaxi = 1, CarPolice = 1.12, CarVan = 1.3, CarBus = 0.72 } :: { [string]: number }
 
@@ -97,7 +97,7 @@ local function begin(mark: Instance)
 		local a, b, beam = Instance.new("Attachment"), Instance.new("Attachment"), Instance.new("Beam")
 		a.Position, b.Position = Vector3.new(side * 2.2, 0, 0), Vector3.new(side * 3.4, -0.6, 26)
 		beam.Attachment0, beam.Attachment1, beam.Width0, beam.Width1, beam.FaceCamera = a, b, 1, 9, true
-		beam.Texture, beam.TextureMode, beam.TextureSpeed, beam.LightEmission, beam.LightInfluence = `{ART}FxCone.png`, Enum.TextureMode.Stretch, 0, 1, 0
+		beam.Texture, beam.TextureMode, beam.TextureSpeed, beam.LightEmission, beam.LightInfluence = Art.of("FxCone.png"), Enum.TextureMode.Stretch, 0, 1, 0
 		beam.Color, beam.Transparency = ColorSequence.new(Color3.fromHex("FFE7B0")), NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.55), NumberSequenceKeypoint.new(1, 1) })
 		a.Parent, b.Parent, beam.Parent = lamps, lamps, lamps
 	end

@@ -69,7 +69,7 @@ def art_state(picture):
     if row["stamp"] != print_of(picture):
         return "FAIL", None, "the picture changed since its rating"
     got = score(row["marks"])
-    return ("PASS", got, "; ".join(row["faults"])) if got >= TARGET["art"] else ("FAIL", got, "the picture failed: "+"; ".join(row["faults"]))
+    return ("PASS", got, "; ".join(row.get("faults", []))) if got >= TARGET["art"] else ("FAIL", got, "the picture failed: "+"; ".join(row.get("faults", [])))
 
 
 def art(picture, *marks):
@@ -105,7 +105,7 @@ def art(picture, *marks):
         while back:
             tries, back = tries+1, all_[back].get("after")
         print("Give this to the next drawing, together with the failed picture:")
-        print("  Keep everything that is not named here.\n  Weak: "+"; ".join(row["faults"])+"\n  Change: "+"; ".join(row["change"]))
+        print("  Keep everything that is not named here.\n  Weak: "+"; ".join(row.get("faults", []))+"\n  Change: "+"; ".join(row["change"]))
         print(f"  Save it under a new name and rate it with after={picture}" if tries < TRIES else f"  {tries} tries, so start from a new idea or with another drawing model")
 
 
@@ -147,7 +147,7 @@ def made_state(row):
     if len([s for s in row.get("shots", []) if (ROOT/s).exists()]) < MADE[row["kind"]][1]:
         why.append(f"fewer than {MADE[row['kind']][1]} captures")
     if got < 8:
-        why.append("; ".join(row["faults"]))
+        why.append("; ".join(row.get("faults", [])))
     return "FAIL" if why else "PASS", got, "; ".join(why)
 
 
@@ -396,3 +396,6 @@ if __name__ == "__main__":
         rate(*rest)
     else:
         sys.exit(__doc__)
+    if todo in ("art", "made", "rate"):
+        import ratings
+        ratings.write()                                             # docs/RATINGS.md, everything on one page

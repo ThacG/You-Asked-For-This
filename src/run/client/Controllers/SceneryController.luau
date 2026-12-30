@@ -14,7 +14,7 @@ local State = require(script.Parent.Parent:WaitForChild("State"))
 
 local SceneryController = {}
 
-local BASE = "rbxasset://textures/doubleg_run/" -- local copies until uploads are approved
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local EDGE = -(Capsules.Room.Size.Z / 2 + Capsules.Room.Wall) -- the outside begins here, in room space
 local LAND = 2.1 -- seconds before the doors open the car park appears
 local FAR = 500 -- how far away the planet hangs
@@ -114,7 +114,7 @@ local function build()
 		for _, parked in { false, true } do
 			local sky = make("Sky", { Name = if parked then name .. "Parked" else name, CelestialBodiesShown = false })
 			for _, face in { "Ft", "Bk", "Lf", "Rt", "Up", "Dn" } do
-				sky[`Skybox{face}`] = `{BASE}Sky{name}{face}{if parked and face == "Ft" then "Parked" else ""}.png`
+				sky[`Skybox{face}`] = Art.of(`Sky{name}{face}{if parked and face == "Ft" then "Parked" else ""}.png`)
 			end
 			skies[sky.Name] = sky
 		end
@@ -177,7 +177,7 @@ local function show(name: string)
 		sky.Parent = if key == name and not open then Lighting else nil
 	end
 	near = if before == plain then 1 else 0.05 -- it leaves the planet behind, or comes out somewhere new
-	picture.Image = `{BASE}Planet{view.planet}.png`
+	picture.Image = Art.of(`Planet{view.planet}.png`)
 	ball.Enabled = not parked()
 	mist.BackgroundColor3, daylight.Color = view.white, view.light
 	lot:PivotTo(if parked() and home and not open then home else CFrame.new(0, -900, 0))

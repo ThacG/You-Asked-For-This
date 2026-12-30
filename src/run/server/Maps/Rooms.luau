@@ -36,12 +36,12 @@ local LOOKS = {
 	Cubicle = { color = "A39A6C", models = { "CubicleWall" } }, Table = { color = "7D6748", models = { "MeetingTable" } }, Counter = { color = "A8A08A", models = { "OfficeCounter" } },
 	Cooler = { color = "C9D2C4", models = { "WaterCooler" } }, Copier = { color = "B5AF98", models = { "Copier" } }, Boxes = { color = "A98C5C", models = { "FileBoxes" } }, ServerRack = { color = "4A4C48", models = { "OfficeRack" } },
 } :: { [string]: Look }
-local ART = "rbxasset://textures/doubleg_run/"
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 -- tall: how high the part is when it is a wall. The picture is lined up with the floor.
 local function cover(on: BasePart, surface: Styles.Surface, high: number, faces: { Enum.NormalId }, tall: number?, wobble: boolean?)
 	for _, face in faces do
 		local art = Instance.new("Texture")
-		art.Name, art.Texture, art.Face, art.Color3 = "Surface", `{ART}{surface.art}.png`, face, if string.find(surface.art, "^PlaceSurface") then Color3.new(1, 1, 1) else Color3.fromHex(surface.color) -- those are painted in full colour
+		art.Name, art.Texture, art.Face, art.Color3 = "Surface", Art.of(`{surface.art}.png`), face, if string.find(surface.art, "^PlaceSurface") then Color3.new(1, 1, 1) else Color3.fromHex(surface.color) -- those are painted in full colour
 		art.StudsPerTileU, art.StudsPerTileV, art.Parent = surface.wide, high, on
 		if wobble then
 			art.OffsetStudsU, art.OffsetStudsV = on.Position.X * 0.7 + on.Position.Z * 0.3, if tall then 0 else on.Position.Z * 0.6
@@ -334,7 +334,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				local wide = random:NextInteger(12, 18)
 				local pool = block(places[room.id], "Puddle", Vector3.new(wide, 0.05, wide * 0.8), Vector3.new(x, -0.08, z), INK, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
 				local art = Instance.new("Decal")
-				art.Texture, art.Face, art.Color3, art.Parent = `{ART}OfficeSurfacePuddle.png`, Enum.NormalId.Top, WALL, pool
+				art.Texture, art.Face, art.Color3, art.Parent = Art.of("OfficeSurfacePuddle.png"), Enum.NormalId.Top, WALL, pool
 				if random:NextNumber() < 0.5 then
 					ShopDress.Put(places[room.id], "WetSpotSign", place(Vector3.new(x + 5, -0.1, z + 5)) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0), nil, true)
 				end

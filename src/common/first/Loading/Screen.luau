@@ -13,6 +13,7 @@ local Art = require(script.Parent:WaitForChild("Art"))
 local Hints = require(script.Parent:WaitForChild("Hints")) :: { string }
 
 local WIDE, TALL = 1672, 941
+local ACROSS, DOWN = 4, 3 -- tiles of a background, see scripts/art/loading.py
 local HINT_TIME, FADE = 5, 0.5
 local NAVY, WHITE, YELLOW, LIME, RED = Color3.fromHex("0B0F2A"), Color3.new(1, 1, 1), Color3.fromHex("FFC21A"), Color3.fromHex("A8F000"), Color3.fromHex("E3182A")
 local COMIC = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
@@ -20,7 +21,7 @@ local PLAIN = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWei
 
 local Screen = {}
 
-export type Handle = { progress: (number) -> (), allowSkip: (() -> ()) -> (), close: ((() -> ())?) -> () }
+export type Handle = { progress: (number) -> (), files: (number, number) -> (), full: () -> (), painted: () -> boolean, allowSkip: (() -> ()) -> (), close: ((() -> ())?) -> () }
 
 local function make(class: string, props: { [string]: any }, parent: Instance): any
 	local item = Instance.new(class) :: any
@@ -36,6 +37,10 @@ end
 
 local function round(item: Instance, px: number)
 	make("UICorner", { CornerRadius = UDim.new(0, px) }, item)
+end
+
+local function commas(n: number): string
+	return (string.gsub(string.reverse((string.gsub(string.reverse(tostring(n)), "(%d%d%d)", "%1,"))), "^,", ""))
 end
 
 -- One word of the title: a white edge, a thick navy body that drops down to the left, and the letters on top.
@@ -66,7 +71,13 @@ function Screen.show(): Handle
 
 	local back = make("Frame", { Name = "Backdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = WHITE, Active = true, ClipsDescendants = true }, gui)
 	make("UIGradient", { Rotation = 12, Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, RED), ColorSequenceKeypoint.new(0.37, RED), ColorSequenceKeypoint.new(0.375, NAVY), ColorSequenceKeypoint.new(1, Color3.fromHex("2A3F77")) }) }, back)
-	local picture = make("ImageLabel", { Name = "Picture", BackgroundTransparency = 1, Image = Art.Backgrounds[random:NextInteger(1, #Art.Backgrounds)], ImageTransparency = 1 }, back)
+	-- Roblox keeps at most 1024 pixels a side. So a 4K picture comes as twelve tiles, over a small copy that shows first and hides the seams.
+	local art = Art.Backgrounds[random:NextInteger(1, #Art.Backgrounds)]
+	local picture = make("ImageLabel", { Name = "Picture", BackgroundTransparency = 1, Image = art.small, ImageTransparency = 1 }, back)
+	local tiles: { any } = {}
+	for i, id in art.tiles do
+		tiles[i] = make("ImageLabel", { Name = `Tile{i}`, BackgroundTransparency = 1, Image = id, ImageTransparency = 1, Position = UDim2.fromScale((i - 1) % ACROSS / ACROSS, (i - 1) // ACROSS / DOWN), Size = UDim2.fromScale(1 / ACROSS, 1 / DOWN) }, picture)
+	end
 	local shade = make("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.fromScale(1, 0.24), BackgroundColor3 = NAVY }, back)
 	make("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.6, 0.25), NumberSequenceKeypoint.new(1, 0.05) }) }, shade)
 
@@ -90,6 +101,8 @@ function Screen.show(): Handle
 	local status = group("Status", Vector2.new(0, 1), UDim2.new(0, 28, 1, -122), 486, 92)
 	local percent = make("TextLabel", { Name = "Percent", Position = UDim2.fromOffset(6, 0), Size = UDim2.fromOffset(470, 44), BackgroundTransparency = 1, Text = "Loading 0%", TextSize = 34, TextColor3 = WHITE, FontFace = PLAIN, TextXAlignment = Enum.TextXAlignment.Left }, status)
 	make("UIStroke", { Color = NAVY, Thickness = 3 }, percent)
+	local counter = make("TextLabel", { Name = "Files", Position = UDim2.fromOffset(6, 4), Size = UDim2.fromOffset(470, 40), BackgroundTransparency = 1, Text = "", TextSize = 25, TextColor3 = WHITE, FontFace = PLAIN, TextXAlignment = Enum.TextXAlignment.Right }, status)
+	make("UIStroke", { Color = NAVY, Thickness = 3 }, counter)
 	local bar = make("Frame", { Name = "Bar", Position = UDim2.fromOffset(4, 50), Size = UDim2.fromOffset(478, 34), BackgroundColor3 = Color3.fromHex("0A0D18") }, status)
 	round(bar, 17)
 	make("UIStroke", { Color = WHITE, Thickness = 4 }, bar)
@@ -163,14 +176,22 @@ function Screen.show(): Handle
 	layout()
 	nextHint()
 
-	task.spawn(function()
+	local function bring(labels: { any }) -- shows them together once all have arrived. Otherwise what is behind them stays.
 		local ok = true
-		ContentProvider:PreloadAsync({ picture, badge }, function(id: any, state: Enum.AssetFetchStatus)
-			ok = ok and (id ~= picture.Image or state == Enum.AssetFetchStatus.Success)
+		ContentProvider:PreloadAsync(labels, function(_, state: Enum.AssetFetchStatus)
+			ok = ok and state == Enum.AssetFetchStatus.Success
 		end)
-		if ok then -- otherwise the plain backdrop stays
-			TweenService:Create(picture, TweenInfo.new(0.3), { ImageTransparency = 0 }):Play()
+		if ok then
+			for _, label in labels do
+				TweenService:Create(label, TweenInfo.new(0.3), { ImageTransparency = 0 }):Play()
+			end
 		end
+	end
+	local painted = false
+	task.spawn(function()
+		bring({ picture })
+		bring(tiles)
+		painted = true
 	end)
 
 	local goal, shown, hintAt, closed = 0, 0, os.clock() + HINT_TIME, false
@@ -179,7 +200,7 @@ function Screen.show(): Handle
 		if goal - shown < 0.004 then
 			shown = goal
 		end
-		percent.Text = `Loading {math.floor(shown * 100 + 0.5)}%`
+		percent.Text = `Loading {math.floor(shown * 100)}%` -- rounded down, so it never says 100% too early
 		for i, fill in cells do
 			fill.Size = UDim2.fromScale(math.clamp(shown * 10 - i + 1, 0, 1), 1)
 		end
@@ -193,6 +214,24 @@ function Screen.show(): Handle
 		-- Real progress only, from 0 to 1. The bar eases towards it and never runs backwards.
 		progress = function(value)
 			goal = math.max(goal, math.clamp(value, 0, 1))
+		end,
+		-- How many pictures, models and sounds have arrived.
+		files = function(got, all)
+			counter.Text = if all > 0 then `{commas(got)} / {commas(all)}` else ""
+		end,
+		-- True once the picture is there, or cannot be had.
+		painted = function()
+			return painted
+		end,
+		-- Everything is there. Comes back once the bar has reached its end, which takes a moment only.
+		full = function()
+			goal = 1
+			local from = os.clock()
+			while shown < 1 and os.clock() - from < 0.35 do
+				RunService.PreRender:Wait()
+			end
+			shown = 1
+			RunService.PreRender:Wait()
 		end,
 		allowSkip = function(act)
 			button.Active, button.Selectable, button.AutoButtonColor = true, true, true

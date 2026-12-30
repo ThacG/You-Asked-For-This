@@ -4,12 +4,11 @@
 -- awake: how far its eyes are open, more than they were modelled.
 -- rolls: how high the middle of a wheel is above the body's joint. slides: runs on its belly.
 -- moves: whose poses it uses in CreatureController. pitch: how high its voice is. trail: what it leaves behind when it runs.
-local BASE = "rbxasset://textures/doubleg_run/"
 local V = Vector3.new
 
 local function voices(talk: string, yell: string, gasp: string, caught: string, pant: string?): { [string]: { any } } -- file, volume, how far it carries
 	local function file(name: string, volume: number, far: number): { any }
-		return { `{BASE}{name}.mp3`, volume, far }
+		return { name, volume, far }
 	end
 	return {
 		Talk = file(talk, 0.75, 90), Yell = file(yell, 0.9, 150), Gasp = file(gasp, 0.9, 110), Peep = file(talk, 0.3, 45),

@@ -1,0 +1,59 @@
+# Tester release
+
+How the game gets from this repository to testers. The lobby and the capsule run are two places of the one experience “You Asked For This!”. Testers join the start place, which is the lobby, and it sends crews on.
+
+## What Thac clicks
+
+1. **Sounds.** On Studio's start page: Background agents → Permissions → Local file access, then allow the folder `assets/.local/Upload` of this repository. It holds six files with all 222 sounds. The agent uploads them, writes their numbers into the game and saves both files again. Without this step the game works but is silent.
+2. **Capsule run.** Open `assets/.local/Release/Capsule Run.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → Add as a new place. The name has to be exactly `Capsule Run`, because the lobby finds it by that name.
+3. **Lobby.** Open `assets/.local/Release/Lobby.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → choose the start place → overwrite. This replaces the old baseplate prototype. Its earlier versions stay in the version history.
+4. **Settings.** Creator Hub → the experience → Security: allow HTTP requests, which the word count needs. Server size: 4 for Capsule Run. The agent can set that once the place exists.
+5. **Testers.** In Studio: File → Invite early testers.
+
+Step 3 decides what people get when they press Play. An agent never does it without a yes from Thac.
+
+## The word count
+
+Words the game does not know go to the website, which shows them publicly and hands them to the Discord bots.
+
+1. Make up one long random text.
+2. Netlify → site doubleg.cc → environment variables: `GAME_WORDS_KEY` with this text. Deploy again.
+3. Creator Hub → the experience → Secrets: name `WordsKey`, the same text, domain `doubleg.cc`.
+
+Never put the text into this repository or a chat. Without it the words wait in a data store and are not lost.
+
+## How the files are made
+
+Nothing in them may point to this computer. Pictures and models are uploaded one by one, sounds in six packs, because Roblox takes only 100 sounds in 30 days.
+
+| Step | Command |
+| --- | --- |
+| What still has to be uploaded | `python scripts/publish/upload.py plan`, then the printed line in Studio with the place of the experience open. A file that is only on this computer has no right to upload. |
+| Take the numbers over | `python scripts/publish/upload.py take <answer.json>` |
+| Sounds into packs | `python scripts/publish/sounds.py pack`, afterwards `sounds.py done Pack1 <number>` for each |
+| Numbers into the code | `python scripts/publish/book.py` writes src/common/shared/Published.luau |
+| Clean a place | `python scripts/publish/release.py Run` or `Lobby` prints two lines for Studio, in Edit. The first swaps every model and picture for the uploaded one, the second removes test parts. Save afterwards. |
+
+- Start the capsule run from a fresh copy of `CapsuleRun_Work.rbxlx` and install the newest code before the swap. The lobby only needs `dress.py code` when no model changed.
+- Never save a release file with the test driver in it. Search the file for `RunDrive` and `rbxasset://textures/doubleg`, both have to be missing.
+- Roblox keeps at most 1024 pixels a side. A sharper picture has to be cut into tiles, like the loading screen in scripts/art/loading.py.
+- Scripts cannot read the pictures of a MaterialVariant. release.luau marks uploaded ones with the attribute `Uploaded`.
+
+## Checks
+
+| Check | State on 30 December 2026 |
+| --- | --- |
+| Lobby file from uploaded files only | 277 of 277 files in 3.2 seconds, 60 fps, party panel opens, no errors |
+| Capsule Run file from uploaded files only | 1,460 of 1,460 files in 10.8 seconds, film, contract and 12 places load, no errors. The desert was checked in the version before, with the same files. |
+| Loading screen on a phone screen | Looked at in Studio's phone view |
+| Sounds from uploaded packs | Open, needs step 1 |
+| Teleport from lobby to run and back, saved money, text filter, word count | Open. They only work in the published game. |
+| Two to four real players, a real phone, a controller | Open |
+
+## What makes a better prototype after that
+
+1. Sounds in, and one full round with two people.
+2. The deeper gameplay: side jobs, tools, locked doors, treasures and trouble. The code is finished on the branch feature/side-jobs. Its models are missing, so it stays off.
+3. Beach and forest as open ground like the desert. They are the weakest places on the [ratings page](RATINGS.md).
+4. The 14 weak sounds and the five weakest characters from the same page.
+5. Fewer triangles in the lobby for weak phones, after measuring on one.

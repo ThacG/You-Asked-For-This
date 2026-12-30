@@ -29,6 +29,8 @@ def book():
 
 def save(rows):
     BOOK.write_text(json.dumps(dict(sorted(rows.items())), indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
+    import ratings
+    ratings.write()                                                 # docs/RATINGS.md, everything on one page
 
 
 def find(name):

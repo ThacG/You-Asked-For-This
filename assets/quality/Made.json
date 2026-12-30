@@ -188,5 +188,48 @@
    "clean": 8.0
   },
   "before": []
+ },
+ "effect/DesertSky": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Desert_A.png",
+  "faults": [
+   "the cloud wall stands still until the storm itself comes; far mesas have flat outlines"
+  ],
+  "shots": [
+   "assets/previews/Desert_Play1.jpg",
+   "assets/previews/Desert_Play2.jpg",
+   "assets/previews/Desert_Play_Market.jpg"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "match": 9.0,
+   "story": 8.0,
+   "timing": 8.0,
+   "readable": 9.0,
+   "clean": 8.0
+  },
+  "before": []
+ },
+ "screen/Loading": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Loading_Lobby.jpg",
+  "faults": [
+   "on a phone a long hint breaks into two lines; not tried on a real slow phone"
+  ],
+  "shots": [
+   "assets/previews/Screen_Loading_Desktop.jpg",
+   "assets/previews/Screen_Loading_Phone.jpg"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "match": 9.5,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 9.0,
+   "clean": 9.0
+  },
+  "before": []
  }
 }

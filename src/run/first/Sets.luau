@@ -3,9 +3,10 @@
 -- lobby, the window view and scripts/blender/capsule/film.py. Each set stands on its own, far from the others.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
 local Sets = {}
 
-Sets.Art = "rbxasset://textures/doubleg_run/" -- local copies until uploads are approved
+Sets.Art = Art
 local hex = Color3.fromHex
 
 function Sets.part(parent: Instance, size: Vector3, at: CFrame, color: Color3, props: { [string]: any }?): Part
@@ -43,7 +44,7 @@ function Sets.picture(parent: Instance, art: string, at: Vector3, size: Vector2)
 	local gui = Instance.new("BillboardGui")
 	gui.Size, gui.LightInfluence, gui.MaxDistance = UDim2.fromScale(size.X, size.Y), 0, math.huge
 	local image = Instance.new("ImageLabel")
-	image.Size, image.BackgroundTransparency, image.Image, image.Parent = UDim2.fromScale(1, 1), 1, `{Sets.Art}{art}.png`, gui
+	image.Size, image.BackgroundTransparency, image.Image, image.Parent = UDim2.fromScale(1, 1), 1, Art.of(`{art}.png`), gui
 	gui.Parent = part
 	return part, gui
 end
@@ -75,7 +76,7 @@ function Sets.ship(parent: Instance, id: string): Ship
 		top.Position, tip.Position = Vector3.new(jet[1], 0, 0), Vector3.new(jet[1] * 1.15, -jet[3], 0)
 		top.Parent, tip.Parent = engine, engine
 		local fire = Instance.new("ParticleEmitter")
-		fire.Texture, fire.FlipbookLayout, fire.FlipbookMode = `{Sets.Art}FilmFxjet.png`, Enum.ParticleFlipbookLayout.Grid8x8, Enum.ParticleFlipbookMode.OneShot
+		fire.Texture, fire.FlipbookLayout, fire.FlipbookMode = Art.of("FilmFxjet.png"), Enum.ParticleFlipbookLayout.Grid8x8, Enum.ParticleFlipbookMode.OneShot
 		fire.Enabled, fire.Rate, fire.Lifetime, fire.Speed, fire.SpreadAngle = false, 34, NumberRange.new(0.35, 0.6), NumberRange.new(jet[3] * 0.9, jet[3] * 1.5), Vector2.new(9, 9)
 		fire.EmissionDirection, fire.Rotation, fire.LightEmission, fire.LightInfluence, fire.Brightness = Enum.NormalId.Bottom, NumberRange.new(150, 210), 0.3, 0, 1.5
 		fire.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, jet[2] * 0.9), NumberSequenceKeypoint.new(0.5, jet[2] * 1.5), NumberSequenceKeypoint.new(1, jet[2] * 0.5) })
@@ -83,7 +84,7 @@ function Sets.ship(parent: Instance, id: string): Ship
 		fire.Parent = top
 		table.insert(ship.jets, fire)
 		local flame = Instance.new("Beam")
-		flame.Texture, flame.TextureMode, flame.TextureLength, flame.TextureSpeed = `{Sets.Art}FilmFxtorn.png`, Enum.TextureMode.Static, jet[3], 3 + i * 0.6
+		flame.Texture, flame.TextureMode, flame.TextureLength, flame.TextureSpeed = Art.of("FilmFxtorn.png"), Enum.TextureMode.Static, jet[3], 3 + i * 0.6
 		flame.Attachment0, flame.Attachment1, flame.FaceCamera, flame.Segments = top, tip, true, 6
 		flame.Width0, flame.Width1, flame.LightEmission, flame.LightInfluence, flame.Brightness = jet[2] * 0.8, jet[2] * 0.4, 0.4, 0, 1.6
 		flame.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.05), NumberSequenceKeypoint.new(0.55, 0.2), NumberSequenceKeypoint.new(1, 1) })
@@ -119,7 +120,7 @@ function Sets.desk(at: CFrame): Folder
 	end
 	local wall = Sets.part(set, Vector3.new(760, 380, 2), at * CFrame.new(0, 150, -190), hex("3B2B5E"))
 	local city = Instance.new("Decal")
-	city.Texture, city.Face, city.Parent = `{Sets.Art}FilmCity.png`, Enum.NormalId.Back, wall
+	city.Texture, city.Face, city.Parent = Art.of("FilmCity.png"), Enum.NormalId.Back, wall
 	for _, x in { -372, 372 } do
 		local side = Sets.part(set, Vector3.new(2, 380, 640), at * CFrame.new(x, 150, 120), hex("2C2148"))
 		local view = city:Clone()

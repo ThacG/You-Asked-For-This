@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Run = ReplicatedStorage:WaitForChild("Run")
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local CreatureArt = require(Run:WaitForChild("CreatureArt"))
 
 local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
@@ -66,7 +67,7 @@ local function torch(pieces: { Piece }, lamp: any): Torch?
 	from.Parent, to.Parent = lens, lens
 	local cone = Instance.new("Beam") -- the light you see in the air
 	cone.Attachment0, cone.Attachment1, cone.Width0, cone.Width1, cone.FaceCamera, cone.Segments = from, to, 0.9, 13, true, 1
-	cone.Texture, cone.TextureMode = "rbxasset://textures/doubleg_run/FxCone.png", Enum.TextureMode.Stretch
+	cone.Texture, cone.TextureMode = Art.of("FxCone.png"), Enum.TextureMode.Stretch
 	cone.LightEmission, cone.LightInfluence, cone.Brightness, cone.Transparency = 1, 0, 1.6, NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(0.35, 0.72), NumberSequenceKeypoint.new(1, 1) })
 	cone.Parent = lens
 	local spill = Instance.new("PointLight") -- what falls back on its own face, or nobody would see it in the dark
@@ -118,8 +119,9 @@ local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?
 	end
 	animal.voice:SetDistanceAttenuation({ [0] = 1, [sound[3] * 0.2] = 0.75, [sound[3]] = 0 })
 	local player = Instance.new("AudioPlayer")
-	local take = sound[4] and math.random(sound[4]) or 1 -- some have several files: Name.mp3, Name2.mp3
-	player.Asset, player.Volume, player.PlaybackSpeed = if take > 1 then string.gsub(sound[1], "%.mp3$", `{take}.mp3`) else sound[1], sound[2] * (soft or 1), (0.94 + math.random() * 0.14) * (animal.art.pitch or 1) / math.sqrt(animal.scale) -- small ones have small voices
+	local take = sound[4] and math.random(sound[4]) or 1 -- some have several files: Name, Name2
+	player.Volume, player.PlaybackSpeed = sound[2] * (soft or 1), (0.94 + math.random() * 0.14) * (animal.art.pitch or 1) / math.sqrt(animal.scale) -- small ones have small voices
+	Art.hear(player, if take > 1 then `{sound[1]}{take}` else sound[1])
 	local wire = Instance.new("Wire")
 	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, animal.voice, player
 	player.Parent = animal.voice

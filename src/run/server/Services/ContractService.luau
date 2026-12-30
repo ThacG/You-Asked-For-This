@@ -265,8 +265,7 @@ function ContractService.Load(newSheet: any)
 	ContractService.Unload()
 	sheet = newSheet
 	local random = Random.new(sheet.seed)
-	-- The generated shop is for Studio until its playtest passes: Workspace attribute BigShop.
-	local big = RunService:IsStudio() and workspace:GetAttribute("BigShop") == true
+	local big = workspace:GetAttribute("BigShop") ~= false -- false brings back the first shop, which stays playable
 	if not big then -- the first shop is the only place without a generator
 		sheet.spec.location = "Supermarket"
 	end

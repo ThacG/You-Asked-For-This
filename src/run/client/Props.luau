@@ -5,6 +5,7 @@ local Debris = game:GetService("Debris")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local Fx = require(script.Parent:WaitForChild("Fx"))
 
 local Props = {}
@@ -93,7 +94,7 @@ end
 -- Painted flames, a loop of 16 frames. The part they rise from may be as wide as a shelf.
 function Props.flames(from: BasePart | Attachment, size: number, rate: number, lasts: NumberRange?): ParticleEmitter
 	local item = Instance.new("ParticleEmitter")
-	item.Texture, item.Rate, item.EmissionDirection = "rbxasset://textures/doubleg_run/FxFlame.png", rate, Enum.NormalId.Top
+	item.Texture, item.Rate, item.EmissionDirection = Art.of("FxFlame.png"), rate, Enum.NormalId.Top
 	item.FlipbookLayout, item.FlipbookMode, item.FlipbookFramerate, item.FlipbookStartRandom = Enum.ParticleFlipbookLayout.Grid4x4, Enum.ParticleFlipbookMode.Loop, NumberRange.new(13, 17), true
 	item.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, size * 0.7, size * 0.1), NumberSequenceKeypoint.new(0.3, size, size * 0.15), NumberSequenceKeypoint.new(1, size * 0.6, size * 0.1) })
 	item.Lifetime, item.Speed, item.LightEmission, item.LightInfluence, item.Brightness = lasts or NumberRange.new(0.7, 1.1), NumberRange.new(0.5, 1.5), 0.4, 0, 1.5

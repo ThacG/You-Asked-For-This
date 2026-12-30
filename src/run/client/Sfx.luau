@@ -4,7 +4,7 @@
 local SoundService = game:GetService("SoundService")
 
 local Sfx = {}
-local BASE = "rbxasset://textures/doubleg_run/"
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local out: AudioDeviceOutput?
 
 function Sfx.make(file: string, volume: number): AudioPlayer
@@ -14,7 +14,8 @@ function Sfx.make(file: string, volume: number): AudioPlayer
 		out = output
 	end
 	local player, wire = Instance.new("AudioPlayer"), Instance.new("Wire")
-	player.Name, player.Asset, player.Volume = file, if string.find(file, "://", 1, true) then file else `{BASE}{file}.mp3`, volume
+	player.Name, player.Volume = file, volume
+	Art.hear(player, file)
 	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, output, player
 	player.Parent = SoundService
 	return player
@@ -37,7 +38,8 @@ function Sfx.at(at: Vector3, file: string, volume: number, far: number, speed: n
 	voice:SetDistanceAttenuation({ [0] = 1, [far * 0.2] = 0.75, [far] = 0 })
 	voice.Parent = stand
 	local player, wire = Instance.new("AudioPlayer"), Instance.new("Wire")
-	player.Asset, player.Volume, player.PlaybackSpeed = `{BASE}{file}.mp3`, volume, speed or 1
+	player.Volume, player.PlaybackSpeed = volume, speed or 1
+	Art.hear(player, file)
 	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, voice, player
 	player.Parent = stand
 	player.Ended:Once(function()

@@ -1,0 +1,36 @@
+--!strict
+-- Where pictures and sounds come from. Everything that is uploaded has its Roblox number in Published, which scripts/publish writes.
+-- What has no number yet is a local copy that only shows in Studio on the computer that staged it.
+-- Sounds share a few long files, because Roblox limits how many can be uploaded in a month. So a sound is a stretch of one of them.
+local Published = require(script.Parent.Published)
+
+local Art = {}
+local RUN = "doubleg_run"
+
+local function key(file: string, folder: string?): string
+	return if folder and folder ~= RUN then `{folder}/{file}` else file
+end
+
+-- file: the name with its ending, such as FxStar.png. folder: only for the lobby.
+function Art.of(file: string, folder: string?): string
+	local id = Published.Pictures[key(file, folder)]
+	return if id then `rbxassetid://{id}` else `rbxasset://textures/{folder or RUN}/{file}`
+end
+
+-- Gives a player its sound, by name without an ending. Sounds that come with Roblox are named by their whole address.
+function Art.hear(player: AudioPlayer, name: string, folder: string?)
+	if string.find(name, "://", 1, true) then
+		player.Asset = name
+		return
+	end
+	local at = Published.Sounds[key(name, folder)]
+	if at then
+		player.Asset = `rbxassetid://{at[1]}`
+		player.PlaybackRegion = NumberRange.new(at[2], at[3])
+		player.LoopRegion = player.PlaybackRegion
+	else
+		player.Asset = `rbxasset://textures/{folder or RUN}/{name}.mp3`
+	end
+end
+
+return Art

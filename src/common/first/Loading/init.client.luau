@@ -1,5 +1,6 @@
 --!strict
--- The loading screen at the start of every place. The bar shows real work: first what the game needs, then pictures, meshes and sounds.
+-- The loading screen at the start of every place. The bar shows real work: first what the game needs, then every picture, model and sound,
+-- which are counted beside it, then the opening film. At 100% the game starts at once.
 -- Skip appears once the needed part is done and drops only the rest. A place with a cinematic keeps it at ReplicatedFirst.Run.Cinematic.
 local ContentProvider = game:GetService("ContentProvider")
 local Players = game:GetService("Players")
@@ -10,10 +11,11 @@ local SoundService = game:GetService("SoundService")
 
 local Screen = require(script:WaitForChild("Screen")) :: any
 
-local MIN = 2.5 -- long enough to read, unless the player skips
-local NEEDED_LIMIT, LIMIT = 12, 25 -- nobody waits longer than this, whatever is missing
-local NEEDED_SHARE = 0.4 -- how much of the bar the needed part fills
-local LANES = 6 -- files requested side by side
+local MIN = 1 -- a screen that only flashes by looks like a fault
+local NEEDED_LIMIT, LIMIT = 12, 30 -- nobody waits longer than this. What is missing then goes on loading during the game, and the bar does not claim 100%.
+local NEEDED_SHARE, FILES_SHARE = 0.2, 0.98 -- where on the bar the needed part ends and the files end. The film is the rest.
+local PICTURE_FIRST = 3 -- seconds in which the picture of this screen has the line almost for itself, so nobody looks at an empty screen
+local LANES, BATCH = 8, 12 -- how many batches are requested side by side, and how many things are in one
 local me = Players.LocalPlayer
 local start = os.clock()
 local screen = Screen.show()
@@ -60,44 +62,113 @@ screen.allowSkip(function()
 	skipped = true
 end)
 
--- Every file the place already refers to, once each.
-local KINDS = { "ImageLabel", "ImageButton", "Decal", "Texture", "MeshPart", "SpecialMesh", "SurfaceAppearance", "Sound", "AudioPlayer", "Animation", "ParticleEmitter", "Beam", "Trail" }
-local files: { Instance } = {}
-for _, root in { ReplicatedStorage, workspace, SoundService } :: { Instance } do
+-- Every file of the place, each counted once however often it is used: first the pictures that scripts name, then what is in the world, then the rest.
+local KINDS = {
+	ImageLabel = { "Image" }, ImageButton = { "Image" }, Decal = { "Texture" }, Texture = { "Texture" }, MeshPart = { "MeshId", "TextureID" }, SpecialMesh = { "MeshId", "TextureId" },
+	SurfaceAppearance = { "ColorMap", "NormalMap", "RoughnessMap", "MetalnessMap" }, Sound = { "SoundId" }, AudioPlayer = { "Asset" }, Animation = { "AnimationId" },
+	ParticleEmitter = { "Texture" }, Beam = { "Texture" }, Trail = { "Texture" },
+} :: { [string]: { string } }
+type Want = { item: any, ids: { string } }
+local wants: { Want }, known: { [string]: boolean }, total = {}, {}, 0
+local function want(item: any, ids: { string })
+	local new = {}
+	for _, id in ids do
+		if id ~= "" and not known[id] then
+			known[id] = true
+			table.insert(new, id)
+		end
+	end
+	if #new > 0 then
+		total += #new
+		table.insert(wants, { item = item, ids = new })
+	end
+end
+local common = ReplicatedStorage:FindFirstChild("Common")
+local published = common and common:FindFirstChild("Published")
+local numbers: any = if published then (require :: any)(published) else { Pictures = {}, Sounds = {} }
+local lobby = ReplicatedFirst:FindFirstChild("Run") == nil
+local function mine(name: string): boolean -- the numbers of both places are in one list, those of the lobby with their folder
+	return (string.find(name, "/", 1, true) ~= nil) == lobby
+end
+for name, id in numbers.Pictures do
+	if mine(name) then
+		want(`rbxassetid://{id}`, { `rbxassetid://{id}` })
+	end
+end
+for name, at in numbers.Sounds do
+	if mine(name) and not known[`rbxassetid://{at[1]}`] then
+		local player = Instance.new("AudioPlayer")
+		player.Asset = `rbxassetid://{at[1]}`
+		want(player, { player.Asset })
+	end
+end
+for _, root in { workspace, SoundService, ReplicatedStorage } :: { Instance } do
 	for _, item in root:GetDescendants() do
-		if table.find(KINDS, item.ClassName) then
-			table.insert(files, item)
+		local names = KINDS[item.ClassName]
+		if names then
+			local ids = {}
+			for _, name in names do
+				local ok, id = pcall(function()
+					return (item :: any)[name]
+				end)
+				if ok and type(id) == "string" then
+					table.insert(ids, id)
+				end
+			end
+			want(item, ids)
 		end
 	end
 end
+
 local loaded, lanes, taken = 0, 0, 0
-for _ = 1, math.min(LANES, #files) do
+local function count(id: string)
+	if known[id] then
+		known[id] = false
+		loaded += 1
+		screen.files(loaded, total)
+		screen.progress(NEEDED_SHARE + (FILES_SHARE - NEEDED_SHARE) * loaded / total)
+	end
+end
+screen.files(0, total)
+for lane = 1, LANES do
 	lanes += 1
 	task.spawn(function()
-		while taken < #files and not skipped do
-			taken += 1
-			pcall(ContentProvider.PreloadAsync, ContentProvider, { files[taken] })
-			loaded += 1
-			screen.progress(NEEDED_SHARE + (1 - NEEDED_SHARE) * loaded / #files)
+		while lane > 1 and not screen.painted() and os.clock() - start < PICTURE_FIRST do
+			task.wait()
+		end
+		while taken < #wants and not skipped do
+			local batch, ids = {}, {}
+			for _ = 1, math.min(BATCH, #wants - taken) do
+				taken += 1
+				table.insert(batch, wants[taken].item)
+				table.move(wants[taken].ids, 1, #wants[taken].ids, #ids + 1, ids)
+			end
+			pcall(ContentProvider.PreloadAsync, ContentProvider, batch, count)
+			for _, id in ids do -- a file that failed will not get better by waiting, and some kinds never report back
+				count(id)
+			end
 		end
 		lanes -= 1
 	end)
 end
-while not skipped and os.clock() - start < LIMIT and (lanes > 0 or os.clock() - start < MIN) do
-	if lanes == 0 then
-		screen.progress(1)
-	end
-	task.wait(0.05)
+while lanes > 0 and not skipped and os.clock() - start < LIMIT do
+	task.wait()
 end
 me:SetAttribute("LoadingTook", math.floor((os.clock() - start) * 10) / 10) -- for tests
-me:SetAttribute("LoadingFiles", `{loaded}/{#files}`)
+me:SetAttribute("LoadingFiles", `{loaded}/{total}`)
 
--- The film is built behind this screen, so its set never pops into view.
+-- The film is built behind this screen, so its set never pops into view. It belongs to the bar too: 100% means that it starts now.
 local ok, play = pcall(function()
 	return film and film.ready() and film.wanted() and film.prepare() or nil
 end)
 if not ok then
 	warn("[Loading] the cinematic could not be built:", play)
+end
+while not skipped and os.clock() - start < MIN do
+	task.wait()
+end
+if lanes == 0 and not skipped then
+	screen.full()
 end
 screen.close(if ok then play else nil)
 while me:GetAttribute("InCinematic") do
@@ -122,6 +193,7 @@ if RunService:IsStudio() then
 			local from = os.clock()
 			while not over and os.clock() - from < 10 do
 				again.progress((os.clock() - from) / 10)
+				again.files(math.floor((os.clock() - from) * 156), 1560)
 				task.wait()
 			end
 			again.close()

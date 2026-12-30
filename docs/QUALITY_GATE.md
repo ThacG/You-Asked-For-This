@@ -2,6 +2,8 @@
 
 Set up on 30 December 2026 after a question from Thac. Everything gets a rating before it goes into the game: pictures, models, places, screens, effects, animations, sounds and music. Below the target it is done again. The concept art is rated first, because a weak picture makes a weak model.
 
+**All ratings on one page, worst first: [ratings](RATINGS.md).** The scripts write it again after each new mark. What is older than the gate has one mark from a first look there. When Thac or Mint gives a mark, enter it with `python scripts/quality/ratings.py mark Places/Beach 3 "no sea" by=Thac`. It counts more than any other mark. For something new to do again, start at the top of that page.
+
 | | Judged on, 0 to 10 each | Target |
 | --- | --- | ---: |
 | Concept art, for places, models, creatures, effects and screens | recognise, brief, style, design, build, clean | 8 |

@@ -44,14 +44,14 @@ local CORES = {
 } :: { [string]: Color3 }
 
 -- Painted surfaces from vfx/ShopSurfaces, one picture for so many studs. Where a floor is wet the picture is see-through.
-local ART = "rbxasset://textures/doubleg_run/ShopSurface"
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local WIDE = { Tile = 16, Concrete = 24, Check = 16, Panel = 16, Roof = 24 } :: { [string]: number }
 local FLOORS = { Warehouse = "Concrete", Dock = "Concrete", Corridor = "Concrete", Electrical = "Concrete", Security = "Concrete", Manager = "Concrete", Bakery = "Check", Butcher = "Check", Toilets = "Check", Break = "Check", WalkIn = "Check" } :: { [string]: string }
 
 local function cover(on: BasePart, surface: string, color: Color3, faces: { Enum.NormalId })
 	for _, face in faces do
 		local art = Instance.new("Texture")
-		art.Name, art.Texture, art.Face, art.Color3 = surface, `{ART}{surface}.png`, face, color
+		art.Name, art.Texture, art.Face, art.Color3 = surface, Art.of(`ShopSurface{surface}.png`), face, color
 		art.StudsPerTileU, art.StudsPerTileV, art.Parent = WIDE[surface], WIDE[surface], on
 	end
 end

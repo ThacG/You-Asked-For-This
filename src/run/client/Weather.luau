@@ -4,7 +4,7 @@
 -- MoodController calls this, only looks.
 local Lighting = game:GetService("Lighting")
 
-local BASE = "rbxasset://textures/doubleg_run/" -- local copies until uploads are approved
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local Weather = {}
 
 -- light: Lighting. air: Atmosphere. clouds: Clouds in the terrain.
@@ -116,7 +116,7 @@ function Weather.draw(id: string, evening: number, dark: boolean, fog: number, s
 		newSky.Name, newSky.SunAngularSize, newSky.StarCount, newSky.Parent = "OpenSky", 14, 3000, Lighting
 		if place.sky then
 			for _, face in { "Ft", "Bk", "Lf", "Rt", "Up", "Dn" } do
-				(newSky :: any)[`Skybox{face}`] = `{BASE}Sky{place.sky}{face}.png`
+				(newSky :: any)[`Skybox{face}`] = Art.of(`Sky{place.sky}{face}.png`)
 			end
 			newSky.CelestialBodiesShown = false
 		end

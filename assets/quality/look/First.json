@@ -1,0 +1,710 @@
+{
+ "about": "First marks from one look, for everything that is older than the quality gate. They lock nothing. scripts/quality/ratings.py turns them into docs/RATINGS.md.",
+ "on": "2026-12-30",
+ "by": "Claude Code",
+ "map": {
+  "Beach": {
+   "mark": 4.0,
+   "why": "a dark yard between plank walls, no sea in view, angular palms. Should be open ground like the desert."
+  },
+  "Forest": {
+   "mark": 4.5,
+   "why": "rooms with a tree pattern on the walls, very dark, trees and bushes are green lumps. Should be open ground."
+  },
+  "City": {
+   "mark": 5.5,
+   "why": "good skyline and shop fronts, but it is made of square rooms and not of streets, and the towers are boxes"
+  },
+  "Castle": {
+   "mark": 5.5,
+   "why": "good stone and torch light, but a castle in name only: square yards, no gate, no keep, no height"
+  },
+  "Circus": {
+   "mark": 6.0,
+   "why": "you know at once where you are, but there is no big tent with a ring to stand in"
+  },
+  "School": {
+   "mark": 6.0,
+   "why": "clear and tidy, but bare. Few things in each room, and all lockers look new."
+  },
+  "Hospital": {
+   "mark": 6.0,
+   "why": "the models are good, the rooms are bare and the walls are plain"
+  },
+  "Prison": {
+   "mark": 6.0,
+   "why": "good walls and doors, no cell block over several floors that would make it a prison at first glance"
+  },
+  "Museum": {
+   "mark": 6.5,
+   "why": "beautiful floor, rooms with a theme. Too few exhibits, no great hall with one big thing in it."
+  },
+  "Mansion": {
+   "mark": 6.5,
+   "why": "good wood and wallpaper, too dark to enjoy, no staircase as a landmark"
+  },
+  "Station": {
+   "mark": 6.5,
+   "why": "clean and readable, but no view of space, which is the whole point of a space station"
+  },
+  "Backrooms": {
+   "mark": 6.5,
+   "why": "the yellow light and the emptiness work. The surfaces are flat from close by."
+  },
+  "Supermarket": {
+   "mark": 7.0,
+   "why": "the best of the older places: wet floor, red emergency light, full shelves. The outer walls are plain."
+  },
+  "Capsule": {
+   "mark": 7.5,
+   "why": "full of detail and jokes, and you know it is yours. Metal and paint have no wear yet."
+  },
+  "Lobby": {
+   "mark": 8.0,
+   "why": "matches its picture and is fun to look at. Still waits for Thac's verdict, and heavy for phones."
+  }
+ },
+ "character": {
+  "Cheese": {
+   "mark": 3.5,
+   "why": "a yellow box with rings on it. Needs a wedge with real holes."
+  },
+  "Fish": {
+   "mark": 4.0,
+   "why": "a round orange blob with a mouth. Needs a body, a tail and fins you see from every side."
+  },
+  "Phone": {
+   "mark": 4.5,
+   "why": "a flat slab with a mouth"
+  },
+  "Money": {
+   "mark": 5.0,
+   "why": "a plain sack with a small dollar sign"
+  },
+  "Banana": {
+   "mark": 5.0,
+   "why": "short and thick, the peel looks stuck on"
+  },
+  "Homework": {
+   "mark": 5.5,
+   "why": "you can read it, but it is only a box"
+  },
+  "Sock": {
+   "mark": 5.5,
+   "why": "reads as a Christmas stocking"
+  },
+  "Bees": {
+   "mark": 5.5,
+   "why": "the queen's crown is far too big and hides her face"
+  },
+  "Rabbit": {
+   "mark": 5.5,
+   "why": "plain and stiff, little fur, nothing of its own"
+  },
+  "Yeti": {
+   "mark": 6.0,
+   "why": "the fur is made of loose flat triangles"
+  },
+  "Shark": {
+   "mark": 6.0,
+   "why": "two thin fins stand on its head like ears"
+  },
+  "Slime": {
+   "mark": 6.0,
+   "why": "good idea with things inside, plain outline"
+  },
+  "Coffee": {
+   "mark": 6.0,
+   "why": "clean and simple, nothing special"
+  },
+  "Cake": {
+   "mark": 6.0,
+   "why": "the icing hangs down like fingers"
+  },
+  "Diamond": {
+   "mark": 6.0,
+   "why": "clear at a glance, plain"
+  },
+  "Donut": {
+   "mark": 6.5,
+   "why": "good shape, simple"
+  },
+  "Taco": {
+   "mark": 6.5,
+   "why": "good salad, the shell is flat"
+  },
+  "Pizza": {
+   "mark": 6.5,
+   "why": "clear, toppings are few"
+  },
+  "IceCream": {
+   "mark": 7.0,
+   "why": "good cone and scoops"
+  },
+  "Burger": {
+   "mark": 7.0,
+   "why": "clear layers, good shape"
+  },
+  "Toilet": {
+   "mark": 7.0,
+   "why": "clear and funny"
+  },
+  "Capybara": {
+   "mark": 6.5,
+   "why": "the orange makes it, the head is one big lump"
+  },
+  "Pig": {
+   "mark": 6.5,
+   "why": "friendly, the body is one ball"
+  },
+  "Dog": {
+   "mark": 7.0,
+   "why": "good face, legs are straight posts"
+  },
+  "Monkey": {
+   "mark": 6.5,
+   "why": "good face, stands like a dog"
+  },
+  "Penguin": {
+   "mark": 7.0,
+   "why": "clear outline, plain back"
+  },
+  "Duck": {
+   "mark": 7.0,
+   "why": "the swimming ring makes it"
+  },
+  "Cow": {
+   "mark": 7.0,
+   "why": "the glasses make it, the body is one ball"
+  },
+  "Bear": {
+   "mark": 6.5,
+   "why": "good teeth, the fur is only spikes at the sides"
+  },
+  "Devil": {
+   "mark": 7.0,
+   "why": "good suit and horns, the face is busy"
+  },
+  "Wizard": {
+   "mark": 7.0,
+   "why": "good hat and beard, small for a monster"
+  },
+  "Mummy": {
+   "mark": 7.0,
+   "why": "the bandages read well, the head is stiff"
+  },
+  "Ninja": {
+   "mark": 7.0,
+   "why": "clear, a little plain"
+  },
+  "Alien": {
+   "mark": 7.5,
+   "why": "three eyes and the visitor badge"
+  },
+  "Witch": {
+   "mark": 7.5,
+   "why": "strong hat and nose"
+  },
+  "Zombie": {
+   "mark": 7.5,
+   "why": "the office shirt makes it ours"
+  },
+  "Werewolf": {
+   "mark": 7.5,
+   "why": "strong outline, the fur is spiky"
+  },
+  "Snake": {
+   "mark": 7.5,
+   "why": "good hood and tie"
+  },
+  "Gorilla": {
+   "mark": 7.5,
+   "why": "strong outline and work clothes"
+  },
+  "Ghost": {
+   "mark": 7.5,
+   "why": "the coffee mug and the badge"
+  },
+  "Chicken": {
+   "mark": 8.0,
+   "why": "the first character, a face you remember"
+  },
+  "Cat": {
+   "mark": 8.0,
+   "why": "Thac's pick, moves like a cat"
+  },
+  "Statue": {
+   "mark": 8.0,
+   "why": "looks like stone, the bird on the hat"
+  },
+  "Pirate": {
+   "mark": 8.0,
+   "why": "full of detail"
+  },
+  "Vampire": {
+   "mark": 8.0,
+   "why": "cape and face are strong"
+  },
+  "Spider": {
+   "mark": 8.0,
+   "why": "scary and funny in its shoes"
+  },
+  "Clown": {
+   "mark": 8.0,
+   "why": "colourful and creepy"
+  },
+  "Skeleton": {
+   "mark": 8.0,
+   "why": "good bones and face"
+  },
+  "Robot": {
+   "mark": 8.0,
+   "why": "good parts, the sad screen"
+  },
+  "Dragon": {
+   "mark": 8.0,
+   "why": "wings, tie and glasses"
+  },
+  "Dinosaur": {
+   "mark": 8.0,
+   "why": "scary now, helmet and armour. Thac liked it."
+  },
+  "Kaiju": {
+   "mark": 8.5,
+   "why": "Thac's pick, strong outline and crystals"
+  }
+ },
+ "models": {
+  "Beach": {
+   "mark": 5,
+   "why": "angular and evenly coloured, no wear, no grain",
+   "but": {
+    "SurfBoard": 3.0,
+    "DuneTop": 3.0,
+    "PalmTree": 4.0,
+    "PalmTop": 4.0,
+    "BeachRock": 4.0,
+    "FishNet": 4.0,
+    "WoodenFish": 4.0,
+    "DeckChair": 6.0,
+    "RowBoat": 6.0,
+    "Parasol": 6.0,
+    "VolleyNet": 6.0,
+    "ShellPile": 6.0,
+    "RumBarrels": 6.0,
+    "SurfRack": 6.0,
+    "BeachHut": 6.0,
+    "CrabPots": 6.0,
+    "AnchorSign": 6.0,
+    "LifeRing": 6.0,
+    "SandCastle": 7.0,
+    "TikiBar": 7.0,
+    "LifeguardTower": 7.0,
+    "IceCreamCart": 7.0
+   }
+  },
+  "Forest": {
+   "mark": 5,
+   "why": "plants are green lumps without leaves or bark",
+   "but": {
+    "BerryBush": 3.0,
+    "WildHedge": 3.0,
+    "TreeTop": 3.0,
+    "HangingVines": 3.0,
+    "ShelfFungus": 3.0,
+    "MossBoulder": 3.5,
+    "BirchTree": 3.5,
+    "OldTree": 3.5,
+    "PineTop": 3.5,
+    "CampTent": 6.0,
+    "CampTentB": 6.0,
+    "CampFire": 6.0,
+    "LogPile": 6.0,
+    "MushroomRing": 6.0,
+    "TrailCanoe": 6.0,
+    "TreeStump": 6.0,
+    "TrailPost": 6.0,
+    "LanternPost": 6.0,
+    "CoolBox": 6.0,
+    "CampChair": 6.0,
+    "TreeCarving": 6.0,
+    "PicnicTable": 7.0,
+    "BeeHives": 7.0,
+    "OutHouse": 7.0,
+    "WoodShed": 7.0
+   }
+  },
+  "Castle": {
+   "mark": 6,
+   "why": "good shapes, flat colours without stone or wood grain",
+   "but": {
+    "HayCart": 3.5,
+    "Battlement": 4.0,
+    "ArrowSlit": 4.0,
+    "WallTorch": 4.0,
+    "IronBrazier": 4.0,
+    "HayBale": 5.0,
+    "SupplySacks": 5.0,
+    "TurretTop": 5.0,
+    "TrainingDummy": 5.0,
+    "SmithForge": 7.0,
+    "FeastTable": 7.0,
+    "WeaponRack": 7.0,
+    "MarketStall": 7.0,
+    "StoneWell": 7.0,
+    "KingStatue": 7.0,
+    "BarrelStack": 7.0,
+    "Stocks": 7.0,
+    "ThroneSeat": 7.5,
+    "Catapult": 7.5,
+    "CannonBalls": 7.5
+   }
+  },
+  "Circus": {
+   "mark": 6.5,
+   "why": "colourful and clear, flat colours",
+   "but": {
+    "MaskPair": 3.0,
+    "BigTop": 5.0,
+    "Pennants": 5.0,
+    "RingBlock": 5.0,
+    "BulbArrow": 5.0,
+    "BulbStar": 5.0,
+    "ClownCar": 7.5,
+    "CircusCannon": 7.5,
+    "LionCage": 7.5,
+    "PopcornCart": 7.5,
+    "CarouselHorse": 7.5,
+    "TicketBooth": 7.5,
+    "GameStall": 7.5,
+    "CandyCart": 7.5,
+    "WheelTop": 7.5
+   }
+  },
+  "City": {
+   "mark": 6,
+   "why": "clear shapes, flat colours without dirt",
+   "but": {
+    "StreetTree": 3.5,
+    "TowerA": 4.0,
+    "TowerB": 4.0,
+    "TowerC": 4.0,
+    "ParkedCar": 5.0,
+    "ParkedCarB": 5.0,
+    "PosterWall": 5.0,
+    "ShopAwning": 5.0,
+    "CarBus": 7.0,
+    "PhoneBooth": 7.0,
+    "Scaffold": 7.0,
+    "NewsStand": 7.0,
+    "HotDogCart": 7.0,
+    "Dumpster": 7.0,
+    "MailBox": 7.0,
+    "RoadBarrier": 7.0,
+    "FounderStatue": 7.0,
+    "CarTaxi": 7.5,
+    "CarPolice": 7.5,
+    "CarVan": 7.5,
+    "FireHydrant": 7.5,
+    "TrafficCone": 7.5,
+    "TrashCans": 7.5
+   }
+  },
+  "Museum": {
+   "mark": 6,
+   "why": "clear shapes, exhibits are too simple to be looked at",
+   "but": {
+    "TribalMask": 3.5,
+    "MeteorStand": 4.5,
+    "FossilSlab": 4.5,
+    "AlarmHorn": 4.5,
+    "MammothModel": 5.0,
+    "BustPlinth": 5.0,
+    "GoldFrameA": 5.0,
+    "GoldFrameB": 5.0,
+    "StoneIdol": 5.0,
+    "GreatGlobe": 7.0,
+    "RocketModel": 7.0,
+    "LongCase": 7.0,
+    "GlassCase": 7.0,
+    "VaseStand": 7.0,
+    "PictureWall": 7.0,
+    "ArtCrates": 7.0,
+    "GiftShelf": 7.0,
+    "VelvetRope": 7.0,
+    "TicketDesk": 7.0,
+    "DinoBones": 7.5
+   }
+  },
+  "Mansion": {
+   "mark": 7.5,
+   "why": "rich shapes and good colours, no wood grain",
+   "but": {
+    "Antlers": 5.5,
+    "LongTable": 6.0,
+    "SideTable": 6.0,
+    "PianoGrand": 8.0,
+    "VelvetSofa": 8.0,
+    "Fireplace": 8.0,
+    "Armchair": 8.0,
+    "Coffer": 8.0,
+    "Armour": 8.0
+   }
+  },
+  "Hospital": {
+   "mark": 7.5,
+   "why": "clean and friendly, everything belongs together",
+   "but": {
+    "ClinicPoster": 6.0,
+    "EyeChart": 6.0,
+    "SoapBox": 6.0,
+    "GloveBoxes": 6.0,
+    "WallMonitor": 6.0,
+    "Scanner": 8.0,
+    "WardBed": 8.0,
+    "Wheelchair": 8.0,
+    "InstrumentCart": 8.0
+   }
+  },
+  "Prison": {
+   "mark": 7.5,
+   "why": "clear, good small jokes",
+   "but": {
+    "HeightChart": 6.0,
+    "TallyMarks": 6.0,
+    "RulesBoard": 6.0,
+    "LaundryMachine": 8.0,
+    "CellToilet": 8.0,
+    "WeightBench": 8.0
+   }
+  },
+  "School": {
+   "mark": 7.5,
+   "why": "clear and friendly",
+   "but": {
+    "CoatHooks": 6.0,
+    "HallPoster": 6.0,
+    "SchoolClock": 6.0,
+    "SchoolLockers": 8.0,
+    "Skeleton": 8.0,
+    "TrophyCase": 8.0
+   }
+  },
+  "Station": {
+   "mark": 7.5,
+   "why": "the best set of the older places, one style",
+   "but": {
+    "StationSign": 6.0,
+    "StationScreen": 6.0,
+    "StationVent": 6.0,
+    "Reactor": 8.0,
+    "StationConsole": 8.0,
+    "SuitLocker": 8.0,
+    "HoloTable": 8.0,
+    "LabTank": 8.0
+   }
+  },
+  "Office": {
+   "mark": 6,
+   "why": "right proportions, one plain colour each. The colours come from the place.",
+   "but": {
+    "OnePaper": 5.0,
+    "OneFolder": 5.0,
+    "OneBinder": 5.0,
+    "WreckTable": 5.0,
+    "WreckOfficeDesk": 5.0,
+    "WreckOfficeCounter": 5.0,
+    "OfficeChair": 7.0,
+    "WaterCooler": 7.0,
+    "Copier": 7.0,
+    "OfficeDesk": 7.0
+   }
+  },
+  "Shop": {
+   "mark": 6.5,
+   "why": "full shelves look good from a distance, simple from close by",
+   "but": {
+    "Footprint": 4.0,
+    "Bones": 5.0,
+    "Feed": 5.0,
+    "Litter": 5.0,
+    "GoodsGap": 5.0,
+    "GoodsMess": 5.0,
+    "Mop": 5.0,
+    "Shelf": 7.5,
+    "GoodsCansA": 7.5,
+    "GoodsCansB": 7.5,
+    "GoodsCerealA": 7.5,
+    "GoodsCerealB": 7.5,
+    "GoodsMilkA": 7.5,
+    "DisplayBin": 7.5,
+    "DisplayCans": 7.5,
+    "DeskSecurity": 7.5,
+    "LostTrolley": 7.5,
+    "Generator": 7.5,
+    "Safe": 7.5
+   }
+  },
+  "Loot": {
+   "mark": 7,
+   "why": "clear at a glance",
+   "but": {
+    "Fish": 5.0,
+    "Pizza": 6.0,
+    "Meat": 6.0,
+    "Register": 8.0,
+    "Briefcase": 8.0,
+    "Cash": 8.0,
+    "Plush": 8.0,
+    "Parcel": 8.0,
+    "Pineapple": 8.0
+   }
+  },
+  "Smash": {
+   "mark": 5.5,
+   "why": "loose goods and wrecks, angular on purpose because hundreds of them can lie around",
+   "but": {
+    "OneApple": 4.0,
+    "OneCabbage": 4.0,
+    "OneFish": 4.0,
+    "OneBag": 4.0,
+    "OneTrolley": 7.0,
+    "OneChair": 7.0
+   }
+  },
+  "Capsule": {
+   "mark": 7,
+   "why": "many details, the outside pieces are plain",
+   "but": {
+    "CapCeiling": 6.0,
+    "CapFloor": 6.0,
+    "HullClock": 6.0,
+    "HullGlobe": 6.0,
+    "HullLunchbox": 6.0,
+    "HullStapler": 6.0,
+    "HullTape": 6.0,
+    "CapFront": 8.0,
+    "CapSeat": 8.0,
+    "TopStapler": 8.0,
+    "TopClock": 8.0
+   }
+  },
+  "Lobby": {
+   "mark": 7.5,
+   "why": "big friendly office things in one style",
+   "but": {
+    "Succulent": 5.5,
+    "PhotoFrame": 6.0,
+    "Pen": 6.0,
+    "Contract": 6.0,
+    "Mat": 6.0,
+    "Ceiling": 6.0,
+    "CapsuleClock": 8.5,
+    "CapsuleStapler": 8.5,
+    "CapsuleLunchbox": 8.5,
+    "CapsuleGlobe": 8.5,
+    "CapsuleTape": 8.5,
+    "Mug": 8.5,
+    "PencilShop": 8.5,
+    "Bonsai": 8.5,
+    "Greeter": 8.5,
+    "Desk": 8.5
+   }
+  }
+ },
+ "unseen": {
+  "Shop": [
+   "Spill",
+   "StaffFridge",
+   "StandApples",
+   "StandBananas",
+   "StandCabbages",
+   "StandCarrots",
+   "StandOranges",
+   "StandPumpkins",
+   "Switchgear",
+   "TableBreak",
+   "Till",
+   "TrashBags",
+   "Tray",
+   "Trolleys",
+   "Truss",
+   "Vending",
+   "WallBoard",
+   "WallBread",
+   "WallCamera",
+   "WallClock",
+   "WallCrates",
+   "WallDays",
+   "WallExtinguisher",
+   "WallFuses",
+   "WallGrille",
+   "WallHose",
+   "WallKnives",
+   "WallPhone",
+   "WallPipes",
+   "WallPosterQuiet",
+   "WallPosterSale",
+   "WallPosterStaff",
+   "WallSweets",
+   "WallThermo",
+   "WallTools",
+   "WallTrim",
+   "WetSign"
+  ],
+  "Lobby": [
+   "StringLights",
+   "Speaker"
+  ]
+ },
+ "effect": {
+  "PlaceSurfaces": {
+   "mark": 6.0,
+   "why": "walls and floors of the older places. Good patterns, flat, no depth when light falls along them."
+  },
+  "OfficeSurfaces": {
+   "mark": 6.5,
+   "why": "carpet and wallpaper of the back office, flat from close by"
+  },
+  "ShopSurfaces": {
+   "mark": 7.0,
+   "why": "wet floor and metal walls carry the shop, the outer walls repeat"
+  },
+  "CapsuleRun": {
+   "mark": 7.0,
+   "why": "dust, stars, the crash and the landing. Clear and short, but made before the Story Method."
+  },
+  "DeskLife": {
+   "mark": 7.5,
+   "why": "the small life on the desk"
+  },
+  "CapsuleLaunch": {
+   "mark": 7.5,
+   "why": "flames and smoke, each capsule throws its own things"
+  },
+  "PodLaunch": {
+   "mark": 7.5,
+   "why": "the five launches from the desk"
+  },
+  "SpaceSky": {
+   "mark": 8.0,
+   "why": "planets and nebulae, strong in the window and in the film"
+  }
+ },
+ "screen": {
+  "ReturnCard": {
+   "mark": 7.0,
+   "why": "works, still in the old style"
+  },
+  "CrewUp": {
+   "mark": 8.0,
+   "why": "clear and funny, in the old green frame. Drawn before the new screens."
+  }
+ },
+ "film": {
+  "Opening film": {
+   "mark": 7.0,
+   "why": "good shots and now with music. The paper stacks in front are plain boxes, and Thac has not judged it with the music yet."
+  }
+ }
+}

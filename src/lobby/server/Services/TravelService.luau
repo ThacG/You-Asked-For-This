@@ -1,10 +1,11 @@
 --!strict
--- Flies a crew from its pad into a private run server. RunPlace is filled in once that place exists.
+-- Flies a crew from its pad into a private run server. The run place is found by its name, see Atlas.
 -- Before anyone leaves, the run is written down under a new ID. The run server gets the same ID from Roblox and looks it up.
 local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 
+local Atlas = require(ServerScriptService.Common.Atlas)
 local Bank = require(ServerScriptService.Common.Bank)
 local Capsules = require(ReplicatedStorage.Common.Capsules)
 local Flight = require(ServerScriptService.Common.Flight)
@@ -13,7 +14,7 @@ local Records = require(ServerScriptService.Common.Records)
 local TravelService = {}
 
 TravelService.RunPlace = 0
-TravelService.IsStub = TravelService.RunPlace == 0
+TravelService.IsStub = true -- until the run place is found
 
 -- Returns the players who are still here afterwards.
 function TravelService.Send(players: { Player }, roomId: number): { Player }
@@ -46,6 +47,22 @@ end
 -- Back into a run that is still going.
 function TravelService.Rejoin(player: Player, runId: string): boolean
 	return not TravelService.IsStub and #Flight.send(TravelService.RunPlace, { player }, runId) == 0
+end
+
+function TravelService.Start()
+	task.spawn(function()
+		for try = 1, 6 do
+			local id = Atlas.find(Atlas.Run)
+			if id then
+				TravelService.RunPlace, TravelService.IsStub = id, false
+				return
+			elseif game.GameId == 0 then
+				return
+			end
+			task.wait(try * 5)
+		end
+		warn(`[TravelService] there is no place called "{Atlas.Run}" in this experience`)
+	end)
 end
 
 return TravelService

@@ -5,6 +5,8 @@
 local CollectionService = game:GetService("CollectionService")
 local UserInputService = game:GetService("UserInputService")
 
+local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
+
 local MirrorController = {}
 
 local CLEAR = 0.5 -- how much of the mirror world the floor lets through, before its tiles are painted on
@@ -31,7 +33,7 @@ local function smear(twin: BasePart, part: BasePart)
 	local streak = Instance.new("Beam")
 	streak.Attachment0, streak.Attachment1, streak.FaceCamera, streak.Segments = ends[1], ends[2], true, 1
 	streak.Width0, streak.Width1, streak.LightEmission, streak.LightInfluence, streak.Brightness = wide, wide, 1, 0, 5
-	streak.Texture, streak.TextureMode = "rbxasset://textures/doubleg_run/FxStreak.png", Enum.TextureMode.Stretch
+	streak.Texture, streak.TextureMode = Art.of("FxStreak.png"), Enum.TextureMode.Stretch
 	streak.Transparency = NumberSequence.new(0)
 	local function dye()
 		streak.Color, streak.Enabled = ColorSequence.new(part.Color), part.Material == Enum.Material.Neon

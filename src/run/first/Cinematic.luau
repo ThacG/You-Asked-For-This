@@ -56,7 +56,7 @@ end
 local function burst(parent: Instance, at: CFrame, art: string, count: number, props: { [string]: any })
 	local stand = Sets.part(parent, Vector3.one * 0.2, at, Color3.new(), { Transparency = 1 })
 	local item = Instance.new("ParticleEmitter") :: any
-	item.Texture, item.Enabled, item.Rate, item.LightInfluence = `{Sets.Art}{art}.png`, false, 0, 0
+	item.Texture, item.Enabled, item.Rate, item.LightInfluence = Sets.Art.of(`{art}.png`), false, 0, 0
 	for key, value in props do
 		item[key] = value
 	end
@@ -234,7 +234,7 @@ function Cinematic.prepare(): () -> ()
 	-- What the open doors show for the first half second, and the light at the end.
 	local hall = part(set, Vector3.new(150, 75, 1), CFrame.new(0, 14, 62), Color3.fromHex("3B2B5E"))
 	local city = Instance.new("Decal")
-	city.Texture, city.Face, city.Parent = `{Sets.Art}FilmCity.png`, Enum.NormalId.Front, hall
+	city.Texture, city.Face, city.Parent = Sets.Art.of("FilmCity.png"), Enum.NormalId.Front, hall
 	local dawn = part(set, Vector3.new(60, 40, 1), CFrame.new(0, 5, 24), Color3.fromHex("8FF0CB"), { Material = Enum.Material.Neon })
 	local sunbeam = Instance.new("SurfaceLight")
 	sunbeam.Face, sunbeam.Range, sunbeam.Angle, sunbeam.Brightness, sunbeam.Color, sunbeam.Parent = Enum.NormalId.Front, 44, 60, 0, Color3.fromHex("C8FFE9"), dawn
@@ -462,7 +462,8 @@ function Cinematic.prepare(): () -> ()
 	local voices: { AudioPlayer } = {}
 	local function say(file: string, volume: number)
 		local voice, wire = Instance.new("AudioPlayer"), Instance.new("Wire")
-		voice.Asset, voice.Volume = `{Sets.Art}{file}.mp3`, volume
+		voice.Name, voice.Volume = file, volume
+		Sets.Art.hear(voice, file)
 		wire.SourceInstance, wire.TargetInstance, wire.Parent = voice, speakers, voice
 		voice.Parent = set
 		voice:Play()
@@ -510,7 +511,7 @@ function Cinematic.prepare(): () -> ()
 		{ LANDING, function()
 			say("FilmLand", 1)
 			for _, voice in voices do
-				if string.find(voice.Asset, "FilmDrift", 1, true) then
+				if voice.Name == "FilmDrift" then
 					voice:Stop()
 				end
 			end

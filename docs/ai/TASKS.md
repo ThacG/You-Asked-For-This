@@ -33,8 +33,12 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | 1 | Count words the game does not know | Blocked | Merged and online in the website and the bots. Needs a key in Netlify and Creator Hub, and a real server to send the first word. |
 | 1 | Back office, kaiju, cat, breaking furniture | Tested | One and two players. [Results](../plans/SUPERMARKET_SLICE.md). **Waiting for Thac to play it.** |
 | 1 | Custom prompts and slots, empty hands | Tested | One player in Studio as desktop, phone and PS5. [Picture](../../assets/previews/Concept_Prompt_Slots_A.jpg). |
-| 1 | Rework every screen after a rated picture | In progress | Asked by Thac on 30 December, before the maps go on. Families: play HUD, papers, panels, wall screens, then loading and CREW UP. Must work on phone, tablet, desktop and console. |
-| 1 | Music for mood, situation, place and the film | Planned | Asked by Thac on 30 December, after the screens. ElevenLabs. |
+| 1 | Rework every screen after a rated picture | Tested | All pass the gate, the loading screen too. CREW UP and the return card keep their older look. |
+| 1 | Music for mood, situation, place and the film | Tested | Thac likes it. Three tracks are not judged yet. |
+| 1 | Tester version | Blocked | Two files are ready. Waits for Thac: allow the upload folder for the sounds, publish both files, word key. [Steps](../TESTER_RELEASE.md). Then test teleports, saves, text filter and word count live, and set the server size to 4. |
+| 1 | Merge the deeper gameplay | In progress | Finished and reviewed on feature/side-jobs. Stays switched off until its 150 models have pictures and pass. |
+| 1 | Beach and forest as open ground | Planned | Weakest places on the [ratings page](../RATINGS.md). Same way as the desert: rated picture, models, map. Then city, castle, circus and museum. |
+| 1 | The 14 weak sounds and the weakest characters | Planned | Cheese, fish, phone, money, banana first. See the [ratings page](../RATINGS.md). |
 | 1 | The words people are most likely to type | In progress | 26 targets, 26 monsters, 19 problems and 13 places work with one player. Next: a two-player test of the newest monsters and places after the Studio update, then more places. |
 | 2 | Depths 4 and 5 | Planned | Designed in the [plan](../plans/SUPERMARKET_SLICE.md) |
 | 1 | Rerun the two-player and old-shop checks | Tested | All pass. Keep about 8 GB of memory free for them. |
