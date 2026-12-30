@@ -271,7 +271,7 @@ def score(marks):
 
 def state(place, name):
     b = book(place)
-    row = b["map"] if name == "map" else b["models"].get(name)
+    row = b.get("map") if name == "map" else b["models"].get(name)   # models may be rated before their place is
     if not row:
         return "FAIL", None, ["not in the book"], None
     need = TARGET["map" if name == "map" else row["class"]]

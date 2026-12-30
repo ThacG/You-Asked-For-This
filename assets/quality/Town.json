@@ -1,0 +1,764 @@
+{
+ "models": {
+  "ClockTower": {
+   "class": "hero",
+   "turn": -46,
+   "height": 12,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.025,
+    0.0194,
+    0.1391,
+    0.4667
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Seams were measured by script only and not seen in Studio"
+     ],
+     "stamp": "7e1f11900296"
+    }
+   ]
+  },
+  "Hour": {
+   "class": "small",
+   "hangs": true,
+   "turn": 0,
+   "height": 5,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.0469,
+    0.1278,
+    0.0813,
+    0.2028
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Plain flat hand"
+     ],
+     "stamp": "236794ebed04"
+    }
+   ]
+  },
+  "Minute": {
+   "class": "small",
+   "hangs": true,
+   "turn": 0,
+   "height": 5,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.0469,
+    0.1278,
+    0.0813,
+    0.2028
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Plain flat hand"
+     ],
+     "stamp": "e692ddab213e"
+    }
+   ]
+  },
+  "BakeryHouse": {
+   "class": "normal",
+   "turn": 30,
+   "height": 12,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.1578,
+    0.0333,
+    0.3187,
+    0.4722
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Bread in the window is simpler than in the picture"
+     ],
+     "stamp": "7ad28d650d56"
+    }
+   ]
+  },
+  "BarberHouse": {
+   "class": "normal",
+   "turn": 30,
+   "height": 12,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.3234,
+    0.0639,
+    0.4688,
+    0.4722
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Shop window shows little of the inside"
+     ],
+     "stamp": "da024b938085"
+    }
+   ]
+  },
+  "FireEscapeHouse": {
+   "class": "normal",
+   "turn": 30,
+   "height": 12,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.475,
+    0.0028,
+    0.6297,
+    0.475
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Paler and wider than the picture, the ladders are thin"
+     ],
+     "stamp": "6039fe93ed67"
+    }
+   ]
+  },
+  "BrownstoneHouse": {
+   "class": "normal",
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.2469,
+    0.4778,
+    0.3891,
+    0.7833
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Stairs are smaller and there are fewer flowers"
+     ],
+     "stamp": "ed3f4ca0defb"
+    }
+   ]
+  },
+  "Diner": {
+   "class": "normal",
+   "turn": 18,
+   "height": 7,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.7875,
+    0.2222,
+    1.0,
+    0.4806
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Inside is dark without lamps, the hanging lamps hardly show, thicker roof rolls"
+     ],
+     "stamp": "6cd9bd536185"
+    }
+   ]
+  },
+  "LaunderetteHouse": {
+   "class": "normal",
+   "turn": 30,
+   "height": 12,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.6406,
+    0.05,
+    0.7844,
+    0.4722
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Washers are hard to see behind the glass without lamps"
+     ],
+     "stamp": "fe16b622a58a"
+    }
+   ]
+  },
+  "Cinema": {
+   "class": "normal",
+   "turn": 20,
+   "height": 12,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.0063,
+    0.4694,
+    0.2328,
+    0.7833
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The two doors became one long row"
+     ],
+     "stamp": "a4351011c3ed"
+    }
+   ]
+  },
+  "CityBus": {
+   "class": "normal",
+   "turn": -48,
+   "height": 12,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.7438,
+    0.5028,
+    0.9891,
+    0.7806
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Windows glow flat, body is more angular than in the picture"
+     ],
+     "stamp": "681af370c15d"
+    }
+   ]
+  },
+  "CityTaxi": {
+   "class": "small",
+   "turn": -50,
+   "height": 14,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.0031,
+    0.8389,
+    0.1484,
+    0.9972
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Rounder and simpler at the front, roof sign without light box detail"
+     ],
+     "stamp": "5e2aa5a48cc0"
+    }
+   ]
+  },
+  "CityVan": {
+   "class": "small",
+   "turn": -42,
+   "height": 14,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.15,
+    0.8389,
+    0.275,
+    0.9917
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Front is flatter than in the picture"
+     ],
+     "stamp": "69357184efc5"
+    }
+   ]
+  },
+  "SubwayStairs": {
+   "class": "small",
+   "turn": 20,
+   "height": 24,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.3953,
+    0.5389,
+    0.5484,
+    0.7778
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The way down is only a hint, because nothing can go below the ground"
+     ],
+     "stamp": "07064bf919db"
+    }
+   ]
+  },
+  "BusShelter": {
+   "class": "small",
+   "turn": 18,
+   "height": 14,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.5703,
+    0.5528,
+    0.7312,
+    0.7778
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Roof is dull instead of clear, the lamp hardly shows"
+     ],
+     "stamp": "f26ccae871b0"
+    }
+   ]
+  },
+  "CallBox": {
+   "class": "small",
+   "turn": -32,
+   "height": 12,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.2859,
+    0.8,
+    0.3531,
+    0.9944
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Panes glow flat, nobody sees a telephone inside"
+     ],
+     "stamp": "b6025ba0529a"
+    }
+   ]
+  },
+  "OldStreetLamp": {
+   "class": "small",
+   "most": 1500,
+   "turn": 20,
+   "height": 12,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.3719,
+    0.7833,
+    0.4047,
+    0.9944
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Slimmer post than in the picture"
+     ],
+     "stamp": "9ab74ebf1a89"
+    }
+   ]
+  },
+  "TrafficLight": {
+   "class": "small",
+   "most": 1500,
+   "turn": 20,
+   "height": 12,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.4172,
+    0.7944,
+    0.4531,
+    0.9944
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Hoods over the lamps are thin"
+     ],
+     "stamp": "a2ee9757a4f1"
+    }
+   ]
+  },
+  "PavementTree": {
+   "class": "small",
+   "turn": 0,
+   "height": 14,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.4547,
+    0.7722,
+    0.575,
+    0.9944
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Crown is smaller and the fence lower, leaves have only one side"
+     ],
+     "stamp": "7eb88bd005af"
+    }
+   ]
+  },
+  "RedHydrant": {
+   "class": "small",
+   "most": 1500,
+   "turn": 15,
+   "height": 14,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.575,
+    0.8611,
+    0.6234,
+    0.9944
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Chains are straight wires instead of links"
+     ],
+     "stamp": "19deef9ff668"
+    }
+   ]
+  },
+  "WasteContainer": {
+   "class": "small",
+   "turn": 25,
+   "height": 18,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.6375,
+    0.85,
+    0.7359,
+    0.9944
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Lids are arched more than in the picture, the rust patches are large"
+     ],
+     "stamp": "fd4438d8ea01"
+    }
+   ]
+  },
+  "StoneFountain": {
+   "class": "normal",
+   "turn": 0,
+   "height": 18,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.7391,
+    0.7972,
+    0.8672,
+    0.9944
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Moss is missing"
+     ],
+     "stamp": "2c3d09081292"
+    }
+   ]
+  },
+  "Water": {
+   "class": "small",
+   "hangs": true,
+   "turn": 0,
+   "height": 18,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.7594,
+    0.8056,
+    0.8516,
+    0.9333
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Streams are thin ribbons, seen only in place in the fountain"
+     ],
+     "stamp": "133da9cc5d98"
+    }
+   ]
+  },
+  "PaperKiosk": {
+   "class": "small",
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.8719,
+    0.7806,
+    0.9969,
+    0.9917
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Magazines are plain and in the shade"
+     ],
+     "stamp": "70749968e613"
+    }
+   ]
+  },
+  "TownEdgeA": {
+   "class": "normal",
+   "turn": 20,
+   "height": 12,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.1578,
+    0.0333,
+    0.6297,
+    0.475
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Has no picture of its own, compared with the houses of the sheet"
+     ],
+     "stamp": "36c3efc67424"
+    }
+   ]
+  },
+  "TownEdgeB": {
+   "class": "normal",
+   "turn": 20,
+   "height": 12,
+   "picture": "Concept_City_Models1.png",
+   "box": [
+    0.1578,
+    0.0333,
+    0.6297,
+    0.475
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Has no picture of its own, compared with the houses of the sheet"
+     ],
+     "stamp": "057db643916b"
+    }
+   ]
+  }
+ }
+}

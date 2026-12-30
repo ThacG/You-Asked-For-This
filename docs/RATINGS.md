@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 15 | 6.8 | 3 | 2 | 0 |
 | [Characters](#characters) | 54 | 8.3 | 54 | 0 | 0 |
-| [Models](#models) | 721 | 7.1 | 218 | 89 | 37 |
+| [Models](#models) | 747 | 7.2 | 244 | 89 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -334,6 +334,20 @@ Average 8.6
 | **9** | Sand Office, Desert Well, Desert Sign, Luggage Pile, Rock Arch, Plane Front, Plane Wing, Dino Skull, Giant Ribs, Stone Head, Trading Post, Wind Pump, Tomb Door |
 | **9.1** | Desert Temple, Pyramid |
 | **9.2** | Plane Tail |
+
+### Town
+
+Average 8.6
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Subway Stairs, Water |
+| **8.2** | Pavement Tree |
+| **8.4** | City Taxi, City Van, Waste Container, Paper Kiosk |
+| **8.6** | Hour, Minute, Fire Escape House, Brownstone House, Diner, Launderette House, City Bus, Bus Shelter, Call Box, Old Street Lamp, Town Edge A, Town Edge B |
+| **8.8** | Bakery House, Barber House, Traffic Light, Red Hydrant |
+| **9** | Cinema, Stone Fountain |
+| **9.2** | Clock Tower |
 
 ### Beach
 

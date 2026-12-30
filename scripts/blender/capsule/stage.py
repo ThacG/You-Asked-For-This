@@ -14,7 +14,8 @@ LOCAL = ROOT / "assets/.local/CapsuleRun"
 FOLDER = "doubleg_run"
 SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": "Window/models", "FilmPieces": "Film/models", "ShopPieces": "Shop/models", "SmashPieces": "Smash/models", "OfficePieces": "Office/models",
         "SchoolPieces": "School/models", "HospitalPieces": "Hospital/models", "PrisonPieces": "Prison/models", "MansionPieces": "Mansion/models", "StationPieces": "Station/models", "ForestPieces": "Forest/models", "CityPieces": "City/models", "BeachPieces": "Beach/models", "MuseumPieces": "Museum/models",
-        "CircusPieces": "Circus/models", "CastlePieces": "Castle/models", "DesertPieces": "Desert/models"}
+        "CircusPieces": "Circus/models", "CastlePieces": "Castle/models", "DesertPieces": "Desert/models",
+        "TownPieces": "Town/models"}
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
 SHINY = ("Metal", "Glass")                                         # everything else is matt, or the sun makes plastic of it
 sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality")]
@@ -69,7 +70,8 @@ def main():
     data, sheets, trial = {}, {}, "--trial" in sys.argv
     for name, where in SETS.items():
         rows = data[name] = []
-        sizes = ROOT / f"scripts/blender/shop/{name.removesuffix('Pieces').lower()}.json"
+        low = name.removesuffix("Pieces").lower()
+        sizes = next((p for p in (ROOT / f"scripts/blender/shop/{low}.json", ROOT / f"scripts/blender/city/{low}.json", ROOT / f"scripts/blender/{low}/{low}.json") if p.exists()), ROOT / f"scripts/blender/shop/{low}.json")
         made = json.loads(sizes.read_text()) if sizes.exists() else {}
         refused = gate.refused(name.removesuffix("Pieces"))
         for n, why in refused.items():
