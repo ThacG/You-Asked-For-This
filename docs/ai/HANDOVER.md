@@ -15,6 +15,8 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 31 December 2026 · Claude Code
 
+**Studio Mode is installed for Claude Code and switched off.** Thac starts it with `/studio`. See [working together](TEAMWORK.md#studio-mode).
+
 **First person fixed after Thac's report.** Both files in assets/.local/Release are new and wait for Thac to publish them. They hold the published code plus this fix only. The files before are in old/1231.
 
 | Point | State |

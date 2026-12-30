@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-31 | Claude Code can lead a team of Claude agents, called Studio Mode. It is off until Thac switches it on, and Codex stays out of it unless Thac asks. | Requested by Thac |
 | 2026-12-31 | In first person you see copies of your own arms that belong to the view, with the thing you hold placed in them. Other players still see the real arms. | Reported by Thac: things floated or were not aligned. Real arms hang from the shoulders and cannot follow the view. |
 | 2026-12-31 | A capsule run is played in first person. The camera only leaves the eyes for the film, inside a monster and when somebody is carried. | Requested by Thac |
 | 2026-12-31 | What somebody holds or keeps in their locker comes home as goods and is sold to a buyer in the lobby. A stash holds 60 things, more than that sells the oldest. | Requested by Thac |

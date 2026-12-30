@@ -49,6 +49,15 @@ Good jobs for the helper: a whole set of models for a place, a large rule system
 5. **Review.** The lead reads the whole diff, runs every suite itself and tries it in Studio. A helper's "it passes" is not evidence.
 6. **Merge.** The helper cannot commit, because its sandbox may not write to the shared Git folder. The lead copies the checked files over, commits them and names both agents. Then it brings the worktree's branch up to date for the next job.
 
+## Studio Mode
+
+A team of Claude agents in one Claude Code session, switched on by Thac with `/studio`. Everything on this page about folders, one user at a time, briefs and merging applies to it too. Differences:
+
+- The session Thac talks to is the lead. Its workers are Claude agents and work in the same folder on files that a task gives them, or in their own worktree.
+- Codex is not used unless Thac asks for it in that run.
+- "Ready" lines in [tasks](TASKS.md) are the approved backlog of `/studio start` and `/studio sprint`. Blocked and paused ones need Thac to name them. So keep the Status column right.
+- Codex, when it takes over: a Studio run only lives in a Claude session. Its results are in the files and in the [handover](HANDOVER.md), as always.
+
 ## Tests without Studio
 
 ```sh

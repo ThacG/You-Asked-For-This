@@ -24,3 +24,6 @@ vfx/*/baked/
 vfx/*/build/
 vfx/*/attempts/
 maps/*/out/
+
+# Worktrees of Claude agents
+.claude/worktrees/
