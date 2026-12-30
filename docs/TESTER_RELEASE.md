@@ -4,7 +4,7 @@ How the game gets from this repository to testers. The lobby and the capsule run
 
 ## What Thac clicks
 
-1. **Sounds.** On Studio's start page: Background agents → Permissions → Local file access, then allow the folder `assets/.local/Upload` of this repository. It holds six files with all 222 sounds. The agent uploads them, writes their numbers into the game and saves both files again. Without this step the game works but is silent.
+1. **Sounds.** Done on 30 December 2026: all six packs are uploaded and both files have their numbers. For new sounds, the folder `assets/.local/Upload` has to stay allowed in Studio under MCP → Permissions → Local file access.
 2. **Capsule run.** Open `assets/.local/Release/Capsule Run.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → Add as a new place. The name has to be exactly `Capsule Run`, because the lobby finds it by that name.
 3. **Lobby.** Open `assets/.local/Release/Lobby.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → choose the start place → overwrite. This replaces the old baseplate prototype. Its earlier versions stay in the version history.
 4. **Settings.** Creator Hub → the experience → Security: allow HTTP requests, which the word count needs. Server size: 4 for Capsule Run. The agent can set that once the place exists.
@@ -46,7 +46,7 @@ Nothing in them may point to this computer. Pictures and models are uploaded one
 | Lobby file from uploaded files only | 277 of 277 files in 3.2 seconds, 60 fps, party panel opens, no errors |
 | Capsule Run file from uploaded files only | 1,460 of 1,460 files in 10.8 seconds, film, contract and 12 places load, no errors. The desert was checked in the version before, with the same files. |
 | Loading screen on a phone screen | Looked at in Studio's phone view |
-| Sounds from uploaded packs | Open, needs step 1 |
+| Sounds from uploaded packs | Three sounds from each of the six packs play in Studio, all 222 lie inside their pack, music plays in both files. Roblox was still reviewing the packs. |
 | Teleport from lobby to run and back, saved money, text filter, word count | Open. They only work in the published game. |
 | Two to four real players, a real phone, a controller | Open |
 
