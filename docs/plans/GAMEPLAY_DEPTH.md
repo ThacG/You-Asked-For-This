@@ -85,6 +85,28 @@ Trouble goes from 0 to 4. Time, noise, treasure and an open crate raise it, and 
 
 Trouble 4 comes when the target is caught, or shortly before the time runs out. The way home always stays possible, which the rule tests check.
 
+## 7. A small door with a lot behind it (proposal, 30 December 2026)
+
+Thac's idea: a pyramid in the desert that players enter by holding a key, much larger inside than outside. Not decided yet. It can become a habit of places where it suits.
+
+- The inside is built from the seed, apart from the map but in the same server, so nobody waits for a loading screen.
+- The contract clock keeps running. Going in is optional and never needed to finish.
+- It has no monster of its own. The hunter of the contract can follow whoever it saw going in. If it is a mummy, it starts inside.
+- At the end lies the treasure of the place. Taking it makes the way out harder.
+- Two players make it faster, one player can do all of it.
+- Whoever is still inside when the capsule leaves counts as left behind, and is told so in time.
+
+| Place | What it could be |
+| --- | --- |
+| Desert | Pyramid: pressure plates, traps, a burial chamber that fills with sand |
+| Beach | A wrecked ship, with the tide rising inside |
+| Forest | An old mine with a cart |
+| Castle | The dungeon |
+| City | The subway |
+| Circus | A tiny clown car with a huge inside |
+| Museum | A painting to step into |
+| Supermarket, back office, school, hospital, prison, mansion, station | Already full of rooms. They get something else. |
+
 ## Fair for everybody
 
 - The server decides everything. Every request is checked for distance, time and state.
