@@ -291,6 +291,45 @@ return function(tools: any): { [string]: Play }
 		end
 	end
 
+	-- Doppelganger: it jumps to where you are going, and its reflection to where you came from. Only a step to the side helps.
+	function moves.Mirror(mind, world, prey, _)
+		local attack, since = mind.kind.attack, world.now - mind.since
+		local air = attack.air :: number
+		if mind.mode == "Windup" then
+			if not mind.locked then
+				local on, dx, dz = ahead(mind, prey, 0), mind.vx, mind.vz
+				local pace = math.sqrt(dx * dx + dz * dz)
+				if not prey or pace < 4 then -- whoever stands still is between the two of them
+					dx, dz = on.x - mind.x, on.z - mind.z
+					pace = math.max(0.1, math.sqrt(dx * dx + dz * dz))
+				end
+				local wide = attack.jaw * 0.8 + math.min(pace, 22) * (attack.warn + air) * 0.25
+				local function spot(way: number): Grid.Point
+					local to = { x = on.x + dx / pace * wide * way, z = on.z + dz / pace * wide * way }
+					local id = if Grid.open(world.floor, to.x, to.z) then nil else Grid.nearest(world.floor, to.x, to.z)
+					return if id then Grid.at(world.floor, id) else to
+				end
+				mind.from, mind.locked = { x = mind.x, z = mind.z }, spot(1)
+				zone(mind, "Pounce", mind.locked, attack.warn + air)
+				zone(mind, "Pounce", spot(-1), attack.warn + air)
+				face(mind, mind.locked)
+			end
+			steer(mind, mind.locked, 0.4)
+			if since >= attack.warn then
+				Brain.become(mind, world.now, "Air")
+			end
+			return
+		end
+		local part = math.clamp(since / air, 0, 1)
+		mind.x, mind.z = mind.from.x + (mind.locked.x - mind.from.x) * part, mind.from.z + (mind.locked.z - mind.from.z) * part
+		mind.high = math.sin(part * math.pi) * 5
+		if part >= 1 then
+			mind.high = 0
+			Brain.say(mind, "Land", 45, world)
+			done(mind, world)
+		end
+	end
+
 	-- Bees: all of them at once, and only at what moves.
 	function moves.Swarm(mind, world, prey, dt)
 		local attack, since = mind.kind.attack, world.now - mind.since

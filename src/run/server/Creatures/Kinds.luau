@@ -31,6 +31,7 @@ export type Kind = {
 	loots: boolean?, -- carries loot to its chest while it finds nobody
 	keeps: number?, -- likes to stay this far away
 	eats: boolean?, -- drops everything for loot that somebody put down
+	fakes: number?, -- pretends to be one of the crew, and only goes for whoever comes this close
 	calm: boolean?, -- has no interest in anybody who stands still
 }
 
@@ -150,6 +151,13 @@ Kinds.List = {
 		body = 4, sight = 70, crouched = 34, view = 95, close = 8, roam = 7, run = 14, notice = 0.8, patience = 24, peace = 8, push = 70, twist = 4.5,
 		keeps = 18, attack = { way = "Snowball", reach = 46, near = 0, warn = 1, jaw = 4.6, rest = 3.4, why = "Frozen" },
 	},
+	Doppelganger = {
+		body = 3, sight = 60, crouched = 40, view = 180, close = 6, roam = 13, run = 18.6, notice = 0.8, patience = 11, peace = 16, push = 120, twist = 10,
+		fakes = 10, deaf = true, count = function(crew, depth)
+			return if crew >= 3 or depth >= 4 then 2 else 1
+		end,
+		attack = { way = "Mirror", reach = 13, near = 0, warn = 0.8, air = 0.45, jaw = 4.6, rest = 2.6, why = "Copied" },
+	},
 } :: { [string]: Kind }
 
 -- What a hit costs. slow: seconds in which you are slower.
@@ -157,7 +165,7 @@ Kinds.Hurts = {
 	Bite = { 35 }, Charge = { 45 },
 	Grabbed = { 16, slow = 1 }, Chilled = { 25, slow = 3 }, Statue = { 45 }, Honked = { 35 }, Webbed = { 25, slow = 2.5 }, Jaws = { 45 }, Zapped = { 22 }, Slimed = { 20, slow = 2.5 },
 	Boned = { 20 }, Drained = { 24 }, Abducted = { 18 }, Howled = { 0, slow = 1.6 }, Clawed = { 30 }, Lassoed = { 16, slow = 1.2 }, Frogged = { 12 }, Cannon = { 32 }, Shadowed = { 28 }, Starred = { 14 },
-	Torched = { 28 }, Scorched = { 8 }, Quaked = { 28, slow = 1 }, Hurled = { 30 }, Swallowed = { 12 }, Stung = { 9 }, Orbed = { 26 }, Caged = { 30 }, Frozen = { 14 },
+	Torched = { 28 }, Scorched = { 8 }, Quaked = { 28, slow = 1 }, Hurled = { 30 }, Swallowed = { 12 }, Stung = { 9 }, Orbed = { 26 }, Caged = { 30 }, Frozen = { 14 }, Copied = { 34 },
 } :: { [string]: { [any]: number } }
 Kinds.Slow = 0.6 -- of your usual speed
 Kinds.Frog = { lasts = 7, size = 0.5, legs = 0.9 } -- what a flask turns you into
@@ -169,6 +177,7 @@ Kinds.Orb = { pace = 14.6, deeper = 0.5, turn = 1.5, lasts = 5.5, daze = 5 } -- 
 Kinds.Cage = { half = 0.6, closes = 2.3, room = 5 } -- half: of the gap in the ring, as an angle. room: how much free ground has to be behind the gap
 Kinds.Belly = { lasts = 6, squeeze = 2.5, wriggles = 7 } -- squeeze: health a second. wriggles: jumps until a snake gives up
 Kinds.Ice = { lasts = 3, touch = 5, after = 1.5 } -- touch: a colleague this close breaks it. after: seconds in which nobody freezes again
+Kinds.Fake = { far = 20, near = 11.5, creeps = 0.3, blank = 8 } -- how far behind somebody a doppelganger strolls, and how much closer it gets every second. blank: seconds without a face for whoever it copied
 Kinds.Fire = { lasts = 10, hurts = 8, spreads = 2.6, far = 7, most = 12, wet = 0.3, floor = 4.5 } -- burning furniture. far: the gap it jumps to the next thing. most: things per fire. wet: how much of the time is left in a flood
 
 return Kinds

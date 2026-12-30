@@ -237,7 +237,7 @@ for _, part in { "solo, careful", "two, careful", "four, careful", "brave", "rag
 	end
 end
 
-for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot", "Slime", "Skeleton", "Vampire", "Alien", "Werewolf", "Mummy", "Witch", "Pirate", "Ninja", "Dragon", "Bear", "Gorilla", "Snake", "Bees", "Wizard", "Devil", "Yeti" } do
+for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot", "Slime", "Skeleton", "Vampire", "Alien", "Werewolf", "Mummy", "Witch", "Pirate", "Ninja", "Dragon", "Bear", "Gorilla", "Snake", "Bees", "Wizard", "Devil", "Yeti", "Doppelganger" } do
 	for where, map in { [""] = layout, ["maze-"] = maze } do
 		SUITES[`{where}hunter-{string.lower(name)}`] = function()
 			return load("tests/hunters.luau")(load(map), creatures, load(`{SERVER}/Smash.luau`), name)
@@ -264,6 +264,15 @@ SUITES.ages = function()
 		end
 	end
 	return load("tests/ages.luau")(load(`{RUN}/Ages.luau`), load(`{RUN}/Blanks.luau`), load(`{SERVER}/Desk.luau`), texts)
+end
+
+SUITES.finds = function()
+	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze))
+end
+for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert" } do -- the plans with everything rare in them
+	SUITES[`finds-{string.lower(place)}`] = function()
+		return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { place })
+	end
 end
 
 for _, name in { "jobs", "lock", "nerve", "tools", "treasures", "trouble" } do

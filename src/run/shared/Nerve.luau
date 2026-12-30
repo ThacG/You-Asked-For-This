@@ -50,6 +50,7 @@ Nerve.List = {
 	Wizard = row(84, "Glove", "Crackers", "Spellcheck diploma", 133, "The name is still wrong.", "That spell is in the first chapter."),
 	Devil = row(96, "Trap", "Fire", "Carbon copy of a soul", 134, "The original is with legal.", "Feels like home."),
 	Yeti = row(103, "Fire", "Slip", "Defrosted lunchbox", 135, "Tuesday finally thawed out.", "I commute on ice."),
+	Doppelganger = row(68, "Flash", "Glove", "Badge with your photo", 136, "Nobody at the front desk noticed.", "I was about to do that myself."),
 } :: { [string]: typeof(row(0, "", "", "", 0, "", "")) }
 
 function Nerve.new(name: string)

@@ -246,7 +246,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 		if row and row ~= usual then
 			mind.kind, mind.push, mind.twist = row, (row.push or 60) * want.scale ^ -0.3, (row.twist or 6) * want.scale ^ -0.4
 		end
-		mind.size, mind.power = scale, Sizes.power(Fit.Rows.Monsters[want.id].power or 2, want.size) + (if odd.rage then 1 else 0) -- an angry one goes through walls
+		mind.size, mind.power = scale, math.min(4, Sizes.power(Fit.Rows.Monsters[want.id].power or 2, want.size) + (if odd.rage then 1 else 0)) -- an angry one goes through walls
 		mind.share = Sizes.hurt(want.scale)
 		mind.big = want.size == "Big" and row ~= nil and not row.walls and not row.under
 		if odd.slick then
@@ -700,6 +700,37 @@ local function think(now: Scene, animal: Animal)
 	animal.model:SetAttribute("Mode", if mind.mode == "Eat" and not Brain.arrived(mind) then "Wander" else mind.mode)
 end
 
+-- Whose face a doppelganger wears: somebody of the crew, if possible not the one it is after. The avatar itself is put on by every screen.
+local function disguise(now: Scene, animal: Animal, whom: Player?)
+	local list = Players:GetPlayers()
+	if not whom and #list > 1 then
+		for i = #list, 1, -1 do
+			if list[i].UserId == animal.mind.target or list[i].UserId == animal.model:GetAttribute("Wears") then
+				table.remove(list, i)
+			end
+		end
+	end
+	local face = whom or (if #list > 0 then list[math.random(#list)] else nil)
+	if face then
+		animal.mind.wornAt = now.now
+		animal.model:SetAttribute("Wears", face.UserId)
+	end
+end
+
+-- It touched somebody, and now it looks like them.
+function CreatureService.Wear(player: Player)
+	local root = Body.root(player)
+	if scene and root then
+		local x, z = toMap(root.Position)
+		local mind = CreatureService.Closest("Doppelganger", x, z)
+		for _, hunter in scene.hunters do
+			if mind and hunter.mind == mind then
+				disguise(scene, hunter, player)
+			end
+		end
+	end
+end
+
 -- A big one does not walk round everything. Small things fly out of its way, and when somebody it knows about is behind an inner wall it
 -- stops, roars and goes through. The pause is the warning.
 local BARGE = { wait = 0.9, rest = 6, most = 8, far = 8, near = 45 }
@@ -838,6 +869,9 @@ local function step(now: Scene)
 				local ball = if mind.mode == "Windup" then mind.orb else nil
 				hunter.model:SetAttribute("Orb", if ball then now.map.place(Vector3.new(ball.x, 0, ball.z)).Position else nil)
 			end
+			if mind.kind.fakes and (not mind.wornAt or (mind.mode == "Leave" and now.now - mind.wornAt > 20)) then
+				disguise(now, hunter)
+			end
 			if mind.kind.shy then
 				hunter.model:SetAttribute("Still", mind.still)
 			end
@@ -889,7 +923,7 @@ function CreatureService.Start()
 		while waiting >= STEP do
 			waiting -= STEP
 			local now = scene
-			if now and now.open and now.prey.model.Parent then
+			if now and now.open and now.map.folder.Parent then
 				step(now)
 			end
 		end

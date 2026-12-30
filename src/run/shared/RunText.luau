@@ -190,6 +190,7 @@ RunText.Notices = {
 	Orbed = { "ZAPPED BY MAGIC", "Lead the ball into a wall, or into him.", "danger" },
 	Caged = { "BURNED", "The ring has one gap. Run through it.", "danger" },
 	Frozen = { "FROZEN", "A colleague can break the ice. It melts soon.", "danger" },
+	Copied = { "COPIED", "It wears your face now. Yours comes back soon.", "danger" },
 	Thawed = { "ICE BROKEN", "Thank your colleague.", "good" },
 	NoHands = { "NO HANDS FREE", "Not right now.", "warn" },
 	Shadowed = { "BEHIND YOU", "Smoke? Leave the red circle at once.", "danger" },
@@ -355,6 +356,7 @@ RunText.Bees = { Spot = { "BZZZZ!" }, Attack = { "BZZT!" }, Idle = { "Bzz.", "Bu
 RunText.Wizard = { Spot = { "YOU SHALL NOT SHOP!", "Behold!" }, Attack = { "ABRACA... BOOM!" }, Own = { "NOT ME!", "Who cast that?" }, Idle = { "Where is my hat?", "Hocus... what was it?" }, Sniff = { "Who disturbs me?" } }
 RunText.Devil = { Spot = { "SIGN HERE, PLEASE.", "HOT DAY, ISN'T IT?" }, Attack = { "NO EXIT!" }, Idle = { "I only want your lunch break.", "Too cold in here." }, Sniff = { "A visitor?" } }
 RunText.Yeti = { Spot = { "BRRRAAAH!", "SNOW DAY!" }, Attack = { "STRIKE!" }, Idle = { "Brr. Nice.", "Who turned up the heat?" }, Sniff = { "Hrm?" } }
+RunText.Doppelganger = { Spot = { "I AM YOU NOW.", "NICE FACE. MINE." }, Attack = { "TAG!", "SAME HERE!" }, Idle = { "Hello, fellow colleague.", "I also enjoy work.", "I have the usual number of legs.", "What a normal day.", "We are all people here." } }
 RunText.Ninja = { Attack = { "..." }, Land = { "Behind you.", "HYA!" }, Idle = { "You did not see me." } }
 
 -- Tips for whatever has to be caught, and for what is after the crew. The clock takes them in turns.
@@ -412,6 +414,7 @@ RunText.MonsterTips = {
 	Wizard = { "His ball follows you. Lead it into a wall.", "Lead his ball back to him. Go on.", "It cannot turn sharply. You can.", "He casts one ball at a time." },
 	Devil = { "Ring of fire? There is one gap. Run there.", "Look for the gap first, then run.", "He keeps away from you. Corners help.", "He needs a break after every ring." },
 	Yeti = { "A snowball grows. Dodge it early.", "Frozen? A colleague can break the ice.", "Step aside. It only rolls straight.", "Close to him the snowball is small." },
+	Doppelganger = { "No name above its head? Not a colleague.", "It only attacks when you come close.", "It copies a jump, half a second late.", "Two circles? Step sideways." },
 	Slime = { "It is slow, but it never stops.", "Each jump can split it.", "Leave the red circle, then pass it.", "Do not get stuck between them." },
 } :: { [string]: { string } }
 

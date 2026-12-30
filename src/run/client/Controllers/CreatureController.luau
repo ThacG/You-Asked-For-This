@@ -11,6 +11,7 @@ local Run = ReplicatedStorage:WaitForChild("Run")
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local CreatureArt = require(Run:WaitForChild("CreatureArt"))
 
+local Doubles = require(script.Parent.Parent:WaitForChild("Doubles"))
 local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
 local HandsController = require(script.Parent:WaitForChild("HandsController"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
@@ -213,6 +214,7 @@ local function add(model: Model)
 end
 
 local function remove(model: Model)
+	Doubles.Remove(model)
 	local animal = animals[model]
 	if animal then
 		animals[model] = nil
@@ -715,6 +717,12 @@ local function draw(animal: Animal, dt: number)
 			end
 		end
 	end
+	if animal.art.double then
+		local worn = Doubles.Draw(animal.model, feet * CFrame.Angles(0, math.pi, 0), scale, speed, mode, if unseen then fade else 0, dt)
+		for _, piece in if worn then animal.pieces else {} do
+			piece.part.LocalTransparencyModifier = 1
+		end
+	end
 
 	if rig then
 		if animal.torch then
@@ -804,6 +812,7 @@ local function ears()
 end
 
 function CreatureController.Start()
+	Doubles.Start()
 	task.delay(3, ears)
 	State.Notice.OnClientEvent:Connect(function(reason: string, away: any)
 		if THROWS[reason] and typeof(away) == "Vector3" then

@@ -161,6 +161,39 @@ local function roam(mind: Mind, world: World, far: boolean?)
 	end
 end
 
+-- A doppelganger walks along behind somebody, like a colleague would, and gets a little closer all the time.
+local function stroll(mind: Mind, world: World): boolean
+	local whom: any, gap = nil, 95
+	for _, person in world.people do
+		local far = Brain.away(person, mind)
+		if far < gap and Brain.away(person, CAPSULE) > Hunter.Door then
+			whom, gap = person, far
+		end
+	end
+	if not whom then
+		mind.behind = nil
+		return false
+	elseif mind.behind ~= whom.id then
+		mind.behind, mind.behindAt = whom.id, world.now
+	end
+	local keep = math.max(Kinds.Fake.near, Kinds.Fake.far - (world.now - mind.behindAt) * Kinds.Fake.creeps * (1 + 0.15 * deep(world)))
+	if gap < keep + 3 and Grid.sees(world.floor, mind, whom) then -- close enough. It stands there and looks friendly
+		Brain.stop(mind)
+		face(mind, whom)
+		if mind.random:NextNumber() < 0.12 then
+			Brain.say(mind, "Idle", 26, world)
+		end
+		return true
+	end
+	local id = Grid.nearest(world.floor, whom.x + (mind.x - whom.x) / gap * keep, whom.z + (mind.z - whom.z) / gap * keep)
+	local to = if id then Grid.at(world.floor, id) else nil
+	if not to or Brain.away(to, CAPSULE) < Hunter.Door then
+		return false
+	end
+	go(mind, world, to, mind.kind.roam * (if gap > 45 then 1.3 else 1))
+	return true
+end
+
 local function leave(mind: Mind, world: World, short: number?)
 	Brain.become(mind, world.now, "Leave")
 	local peace = mind.kind.peace * (short or 1) * (1 - 0.12 * deep(world)) * (if world.rage then 0.6 else 1) * (world.ease or 1)
@@ -229,6 +262,9 @@ local function notice(mind: Mind, world: World): (any, number)
 			continue
 		end
 		if Brain.away(person, CAPSULE) < Hunter.Stop + 4 then -- nearly home, let them go
+			continue
+		end
+		if row.fakes and mind.mode ~= "Chase" and mind.mode ~= "Notice" and gap > (row.fakes + 0.5 * deep(world)) * (if person.crouched then 0.6 else 1) then -- just another colleague
 			continue
 		end
 		if row.calm and person.speed < Kinds.Still then -- a flower, probably
@@ -559,6 +595,12 @@ function Hunter.think(mind: Mind, world: World)
 		end
 	else
 		Brain.become(mind, now, "Roam")
+		if row.fakes and now >= mind.planAt then
+			mind.planAt = now + 1
+			if stroll(mind, world) then
+				return
+			end
+		end
 		if Brain.arrived(mind) then
 			if mind.prize then
 				if Brain.away(mind.prize, mind) < 6 then

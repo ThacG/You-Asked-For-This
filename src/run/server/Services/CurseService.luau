@@ -145,6 +145,7 @@ function CurseService.Unload()
 	CreatureService.Chest = nil
 	for _, player in Players:GetPlayers() do
 		player:SetAttribute("Frog", nil)
+		player:SetAttribute("Copied", nil)
 	end
 end
 
@@ -219,6 +220,9 @@ function CurseService.Struck(player: Player, why: string)
 			player:SetAttribute("Swallowed", model.Name)
 			model:SetAttribute("Full", true)
 		end
+	elseif why == "Copied" then
+		player:SetAttribute("Copied", now + Kinds.Fake.blank)
+		CreatureService.Wear(player)
 	elseif why == "Frozen" then
 		local humanoid = Body.humanoid(player)
 		if humanoid and not iced[player] and now - (thawed[player] or 0) > Kinds.Ice.after then
@@ -263,6 +267,10 @@ function CurseService.Step(now: number)
 			player:SetAttribute("Frog", nil)
 			ProblemService.Resize(player, 1)
 			StateService.Tell(player, "Unfrogged")
+		end
+		local blank = player:GetAttribute("Copied")
+		if blank and now >= blank then
+			player:SetAttribute("Copied", nil)
 		end
 	end
 end
