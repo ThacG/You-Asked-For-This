@@ -16,6 +16,7 @@ SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": 
         "SchoolPieces": "School/models", "HospitalPieces": "Hospital/models", "PrisonPieces": "Prison/models", "MansionPieces": "Mansion/models", "StationPieces": "Station/models", "ForestPieces": "Forest/models", "CityPieces": "City/models", "BeachPieces": "Beach/models", "MuseumPieces": "Museum/models",
         "CircusPieces": "Circus/models", "CastlePieces": "Castle/models", "DesertPieces": "Desert/models"}
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
+SHINY = ("Metal", "Glass")                                         # everything else is matt, or the sun makes plastic of it
 sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality")]
 import gate
 import sounds
@@ -45,7 +46,7 @@ return function()
 			elseif v.surface == "Glass" then
 				part.Material, part.Color, part.Transparency = Enum.Material.Glass, Color3.fromHex("CFEFFF"), 0.7
 			elseif v.sheet then
-				part.Material, part.TextureID, part.Color = Enum.Material.SmoothPlastic, "rbxasset://textures/doubleg_run/" .. v.sheet, Color3.new(1, 1, 1)
+				part.Material, part.TextureID, part.Color = if v.dull then Enum.Material.Concrete else Enum.Material.SmoothPlastic, "rbxasset://textures/doubleg_run/" .. v.sheet, Color3.new(1, 1, 1) -- concrete is matt and keeps the colours
 			elseif v.surface ~= "Body" then
 				part.Material, part.TextureID, part.Color = Enum.Material.SmoothPlastic, "rbxasset://textures/doubleg_run/Film" .. v.surface .. ".png", Color3.new(1, 1, 1)
 			else
@@ -68,6 +69,8 @@ def main():
     data, sheets, trial = {}, {}, "--trial" in sys.argv
     for name, where in SETS.items():
         rows = data[name] = []
+        sizes = ROOT / f"scripts/blender/shop/{name.removesuffix('Pieces').lower()}.json"
+        made = json.loads(sizes.read_text()) if sizes.exists() else {}
         refused = gate.refused(name.removesuffix("Pieces"))
         for n, why in refused.items():
             print("ON TRIAL" if trial else "LEFT OUT", n, "- " + ". ".join(why))
@@ -93,7 +96,7 @@ def main():
             for surface, p in row["parts"].items():
                 file = f"{name}-{f.stem}-{surface}-{tag}.mesh"
                 (dst / file).write_bytes(mesh_bytes(blob[surface]))
-                rows.append({"name": f.stem, "surface": surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet]} if sheet and surface == "Body" else {})})
+                rows.append({"name": f.stem, "surface": surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet], "dull": made.get(f.stem, {}).get("material") not in SHINY} if sheet and surface == "Body" else {})})
     for f in (ROOT / "vfx/CapsuleLaunch/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"FilmFx{f.name}")
     for name, art in {"City": "CityA", "Wood": "Wood", "WoodDark": "WoodDark", "Desk": "Desk", "Cork": "Cork"}.items():
@@ -102,6 +105,8 @@ def main():
         sounds.stage(where, dst)
     for f in (ROOT / "vfx/SpaceSky/baked").glob("*.png"):           # six faces per sky, Ft has a second one for when the crew is parked
         shutil.copyfile(f, dst / f"{f.stem if f.stem.startswith('Planet') else 'Sky' + f.stem}.png")
+    for f in (ROOT / "vfx/DesertSky/baked").glob("*.png"):
+        shutil.copyfile(f, dst / f"Sky{f.name}")
     for f in (ROOT / "vfx/ShopSurfaces/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"ShopSurface{f.name}")
     for f in (ROOT / "vfx/OfficeSurfaces/baked").glob("*.png"):

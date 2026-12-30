@@ -14,7 +14,7 @@ local Soils = require(script.Parent.Parent.Open.Soils)
 local Outdoors = {}
 
 local INK, MINT, FRAME = Color3.fromHex("2A2A22"), Color3.fromHex("4FD6A0"), Color3.fromHex("2F8F68") -- neon burns brighter than its colour
-local POLE = Color3.fromHex("6E5238")
+local POLE, BOARD = Color3.fromHex("6E5238"), Color3.fromHex("3E2C1E")
 local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 local FEET = -0.1 -- where things stand, a hair below zero, as in every building
 local MARGIN = 72 -- how far the ground goes on behind the border
@@ -22,7 +22,8 @@ local DEEP = 12 -- and how thick it is
 local VOXEL = 4
 local PORCH = 13.5 -- the door of a safe building, from its middle
 local DOOR = 8.6
-local TIDY = 0.12 -- solid cores stay this far inside the walls of a model
+local TIDY = 0.34 -- solid cores stay this far inside the walls of a model, deeper than its cracks and joints
+local ROUND = 0.8 -- and this far from its corners, which are never sharp
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
 
 local function ease(share: number): number
@@ -47,8 +48,13 @@ local function toLine(x: number, z: number, line: { number }): number
 	return math.sqrt((x - line[1] - dx * t) ^ 2 + (z - line[2] - dz * t) ^ 2)
 end
 
+-- The land rises behind its border, so dunes hide where the world ends.
+local function rise(plan: Field.Plan, x: number, z: number, out: number): number
+	return plan.height(x, z) * (1 - ease(out / 30)) + ease((out - 1) / 46) * (17 + math.noise(x / 52, z / 52, plan.seed % 97) * 20)
+end
+
 -- The ground itself. Everybody walks on it, so it is made here and not on the clients.
-local function earth(threshold: CFrame, plan: Field.Plan, height: (number, number) -> number, id: string)
+local function earth(threshold: CFrame, plan: Field.Plan, id: string)
 	Soils.Load(id)
 	local soil = Soils.Land[id]
 	local slots: { [string]: number } = {}
@@ -82,8 +88,7 @@ local function earth(threshold: CFrame, plan: Field.Plan, height: (number, numbe
 			local at = threshold:PointToObjectSpace(Vector3.new(from.X + (i - 0.5) * VOXEL, threshold.Y, from.Z + (k - 0.5) * VOXEL))
 			local x, z = -at.X, at.Z
 			local out = beyond(plan, x, z)
-			-- Dunes behind the border hide where the world ends.
-			local top = threshold.Y + FEET + height(x, z) * (1 - ease(out / 30)) + (if out > 9 then ease((out - 9) / 50) * (17 + math.noise(x / 60, z / 60, plan.seed % 97) * 16) else 0)
+			local top = threshold.Y + FEET + rise(plan, x, z, out)
 			local name = soil.rest
 			local wobble = math.noise(x / 17, z / 17, 3.5) * 5
 			if out + wobble > 3 or (out == 0 and beyond(plan, x + 7, z) + beyond(plan, x - 7, z) + beyond(plan, x, z + 7) + beyond(plan, x, z - 7) > 5 + wobble) then
@@ -101,7 +106,7 @@ local function earth(threshold: CFrame, plan: Field.Plan, height: (number, numbe
 					end
 				end
 			end
-			if out > 26 then
+			if out > 14 then
 				name = soil.rest
 			end
 			local slot = slots[name]
@@ -139,7 +144,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 		Floor.set(nil)
 		workspace.Terrain:Clear()
 	end)
-	earth(threshold, plan, height, id)
+	earth(threshold, plan, id)
 
 	local function group(name: string): Folder
 		local item = Instance.new("Folder")
@@ -168,34 +173,60 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 		for i, solid in row.solids or {} do
 			local size = Vector3.new(solid[4], solid[5], solid[6])
 			-- Walls of a building stay visible inside the walls of the model, because the camera only stops at what it can see.
-			local part = block(home, if i == 1 then kind else "Solid", if whole and ready then size - Vector3.one * TIDY * 2 else size, at * CFrame.new(solid[1], solid[2], solid[3]), color, { Transparency = if ready and not whole then 1 else 0, CastShadow = not ready })
+			local wall = whole and solid[3] <= PORCH + 1
+			if wall and ready then
+				size -= Vector3.new(if size.X > 4 then ROUND else TIDY, if size.Y > 4 then ROUND else TIDY, if size.Z > 4 then ROUND else TIDY) * 2
+			end
+			local part = block(home, if i == 1 then kind else "Solid", size, at * CFrame.new(solid[1], solid[2], solid[3]) * CFrame.Angles(math.rad(solid[7] or 0), 0, math.rad(solid[8] or 0)), color, { Transparency = if ready and not wall then 1 else 0, CastShadow = not ready })
 			first = first or part
 		end
 		ShopDress.Put(home, kind, at)
 		return first :: Part
 	end
 
-	-- The border. Rocks all around, and something solid inside them.
+	-- The border. Rocks on some stretches of it, small things along the others, and the dunes behind them. Nobody gets past it.
 	local corners: { [string]: { any } } = {}
-	for _, edge in plan.border do
+	local seen: { { any } } = {}
+	for i, edge in plan.border do
+		seen[i] = { i, math.noise(edge.x / 75, edge.z / 75, plan.seed % 89 + 0.5) }
+	end
+	table.sort(seen, function(a, b)
+		return a[2] > b[2]
+	end)
+	local rocky: { [number]: boolean } = {}
+	for i = 1, math.round(#seen * land.rocks) do
+		rocky[seen[i][1]] = true
+	end
+	for i, edge in plan.border do
 		local angle = math.atan2(edge.outX, edge.outZ) + math.pi -- its front looks at the land
 		local lowest = math.huge
 		for off = -18, 18, 6 do
 			lowest = math.min(lowest, height(edge.x + math.abs(edge.outZ) * off, edge.z + math.abs(edge.outX) * off))
 		end
-		local at = threshold * CFrame.new(-(edge.x + edge.outX * land.reach / 2), FEET + lowest - 0.3, edge.z + edge.outZ * land.reach / 2) * CFrame.Angles(0, -angle, 0)
-		ShopDress.Put(shell, land.edge[random:NextInteger(1, #land.edge)], at)
+		if rocky[i] then
+			local at = threshold * CFrame.new(-(edge.x + edge.outX * land.reach / 2), FEET + lowest - 0.3, edge.z + edge.outZ * land.reach / 2) * CFrame.Angles(0, -angle, 0)
+			ShopDress.Put(shell, land.edge[random:NextInteger(1, #land.edge)], at, Vector3.new(1, random:NextNumber(0.65, 1.3), 1))
+		else
+			for _ = 1, random:NextInteger(1, 3) do
+				local off, out = random:NextNumber(-19, 19), random:NextNumber(3, 16)
+				local x, z = edge.x + edge.outX * out + math.abs(edge.outZ) * off, edge.z + edge.outZ * out + math.abs(edge.outX) * off
+				if beyond(plan, x, z) > 2.5 then
+					ShopDress.Put(shell, land.foot[random:NextInteger(1, #land.foot)], threshold * CFrame.new(-x, FEET + rise(plan, x, z, beyond(plan, x, z)) - 0.5, z) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0), Vector3.one * random:NextNumber(0.8, 1.25))
+				end
+			end
+		end
 		block(shell, "Border", Vector3.new(if edge.outX == 0 then 41 else 1, 60, if edge.outX == 0 then 1 else 41), threshold * CFrame.new(-edge.x, 26, edge.z), INK, { Transparency = 1, CanQuery = false, CastShadow = false })
 		for _, side in { -1, 1 } do
 			local x, z = edge.x + math.abs(edge.outZ) * side * 20, edge.z + math.abs(edge.outX) * side * 20
 			local key = `{x},{z}`
-			corners[key] = corners[key] or { x = x, z = z, c = {} }
+			corners[key] = corners[key] or { x = x, z = z, c = {}, rocky = false }
+			corners[key].rocky = corners[key].rocky or rocky[i]
 			corners[key].c[`{edge.c},{edge.r}`] = (corners[key].c[`{edge.c},{edge.r}`] or Vector3.zero) + Vector3.new(edge.outX, 0, edge.outZ)
 		end
 	end
 	for _, corner in corners do
 		for _, out in corner.c do
-			if out.X ~= 0 and out.Z ~= 0 then -- the two edges of one square leave a gap here
+			if corner.rocky and out.X ~= 0 and out.Z ~= 0 then -- the two edges of one square leave a gap here
 				local angle = math.atan2(out.X, out.Z) + math.pi
 				local at = threshold * CFrame.new(-(corner.x + out.X * land.reach * 0.42), FEET + height(corner.x, corner.z) - 0.8, corner.z + out.Z * land.reach * 0.42) * CFrame.Angles(0, -angle, 0)
 				ShopDress.Put(shell, land.edge[random:NextInteger(1, #land.edge)], at, Vector3.new(0.72, random:NextNumber(0.9, 1.12), 1))
@@ -233,6 +264,12 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 	for _, one in plan.homes do
 		local at = place(Vector3.new(one.x, FEET, one.z)) * CFrame.Angles(0, -math.atan2(one.outX, one.outZ), 0)
 		piece(places[one.room], one.kind, at, true)
+		if ShopDress.Has(one.kind, "Glow_mint") then -- the model brings its own frame and lamps
+			local sun = block(places[one.room], "Bulb", Vector3.one, at * CFrame.new(0, 10, 0), INK, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
+			local light = Instance.new("PointLight")
+			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC98A"), 34, 1.4, false, sun
+			continue
+		end
 		for _, side in { -1, 1 } do
 			block(places[one.room], "Frame", Vector3.new(0.3, DOOR, 1.3), at * CFrame.new(side * 2.86, DOOR / 2, PORCH), FRAME, glow)
 			local bulb = block(places[one.room], "Bulb", Vector3.new(0.8, 0.8, 0.8), at * CFrame.new(side * 9, 9.4, -2), Color3.fromHex("FFD08A"), { Material = Enum.Material.Neon, Shape = Enum.PartType.Ball, CanCollide = false, CanQuery = false, CastShadow = false })
@@ -249,8 +286,8 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 			local x, z = room.box.x + random:NextNumber(-0.42, 0.42) * room.box.w, room.box.z + random:NextNumber(-0.42, 0.42) * room.box.d
 			if random:NextNumber() < 0.42 and foot[math.round(z / layout.Step) * layout.Side + math.round((x + layout.Half) / layout.Step) + 1] then
 				local at = place(Vector3.new(x, FEET, z)) * CFrame.Angles(0, -math.atan2(-x, -z) + math.pi / 2, random:NextNumber(-0.05, 0.05)) -- its right hand points home
-				block(places[room.id], "SignPost", Vector3.new(0.45, 6.6, 0.45), at * CFrame.new(0, 3, 0), POLE, { CanCollide = false, CanQuery = false, Material = Enum.Material.Wood })
-				local board = block(places[room.id], "Exit", Vector3.new(4.6, 1.3, 0.3), at * CFrame.new(1.2, 5.6, 0), INK, LOOSE)
+				block(places[room.id], "SignPost", Vector3.new(0.45, 5.2, 0.45), at * CFrame.new(0, 2.35, 0), POLE, { CanCollide = false, CanQuery = false, Material = Enum.Material.Wood })
+				local board = block(places[room.id], "Exit", Vector3.new(4.6, 1.4, 0.3), at * CFrame.new(1.2, 5.6, 0), BOARD, { CanCollide = false, CanQuery = false, Material = Enum.Material.WoodPlanks })
 				local tip = block(places[room.id], "Exit", Vector3.new(0.92, 0.92, 0.28), at * CFrame.new(3.5, 5.6, 0) * CFrame.Angles(0, 0, math.pi / 4), MINT, glow)
 				tip.Color = FRAME
 				for face, words in { [Enum.NormalId.Front] = "HOME", [Enum.NormalId.Back] = "HOME" } do

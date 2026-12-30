@@ -4,11 +4,13 @@
 -- MoodController calls this, only looks.
 local Lighting = game:GetService("Lighting")
 
+local BASE = "rbxasset://textures/doubleg_run/" -- local copies until uploads are approved
 local Weather = {}
 
 -- light: Lighting. air: Atmosphere. clouds: Clouds in the terrain.
 type Look = { light: { [string]: any }, air: { [string]: any }, clouds: { [string]: any } }
-type Place = { day: Look, dusk: Look, dark: Look, storm: Look?, drone: string?, loud: number? }
+-- sky: painted faces from vfx, which carry their own sun and clouds. lean: how far north the place lies, so the light comes from the painted sun.
+type Place = { day: Look, dusk: Look, dark: Look, storm: Look?, drone: string?, loud: number?, sky: string?, lean: number? }
 local hex = Color3.fromHex
 
 local function look(ambient: string, outdoor: string, bright: number, clock: number, density: number, haze: number, color: string, decay: string, glare: number, cover: number, cloud: string): Look
@@ -20,12 +22,13 @@ local function look(ambient: string, outdoor: string, bright: number, clock: num
 end
 
 Weather.Places = {
-	-- A long afternoon with long shadows, then a red evening. The dark is an eclipse.
+	-- A low sun over far mesas and the wall of a storm. SUN in vfx/DesertSky/assets.py is where a clock of 7.4 puts it. The dark is an eclipse.
 	Desert = {
-		day = look("6A5A50", "8C7A6C", 3.1, 16.1, 0.28, 1.7, "F0CFA0", "C98A5A", 0.35, 0.42, "FFF3E2"),
-		dusk = look("40303A", "5C4048", 1.5, 17.75, 0.36, 2.4, "E08A5C", "7A3A48", 0.6, 0.55, "F0A080"),
-		dark = look("14131E", "1A1926", 0.12, 0.2, 0.42, 1.2, "2A2A3C", "0E0E18", 0, 0.5, "2A2838"),
-		storm = look("6E5236", "8A6844", 1.1, 16.1, 0.78, 10, "C48A4E", "9A6230", 0, 0.9, "B88850"),
+		day = look("5A4654", "8E6E74", 3.2, 7.4, 0.24, 1.1, "E8A070", "A8604E", 0.2, 0, "FFF3E2"),
+		dusk = look("40303F", "5E434F", 1.9, 6.9, 0.32, 1.9, "D8765A", "6E3448", 0.4, 0, "F0A080"),
+		dark = look("14131E", "1A1926", 0.12, 0.2, 0.42, 1.2, "2A2A3C", "0E0E18", 0, 0, "2A2838"),
+		storm = look("6E5236", "8A6844", 1.1, 7.4, 0.78, 10, "C48A4E", "9A6230", 0, 0, "B88850"),
+		sky = "Desert", lean = 78,
 		drone = "RoomDesert", loud = 0.4,
 	},
 } :: { [string]: Place }
@@ -106,9 +109,17 @@ function Weather.draw(id: string, evening: number, dark: boolean, fog: number, s
 		for key in want.light do
 			old[key] = (Lighting :: any)[key]
 		end
+		old.GeographicLatitude = Lighting.GeographicLatitude
 		before = { [Lighting] = old }
+		Lighting.GeographicLatitude = place.lean or old.GeographicLatitude
 		local newSky, newAir, newClouds = Instance.new("Sky"), Instance.new("Atmosphere"), Instance.new("Clouds")
 		newSky.Name, newSky.SunAngularSize, newSky.StarCount, newSky.Parent = "OpenSky", 14, 3000, Lighting
+		if place.sky then
+			for _, face in { "Ft", "Bk", "Lf", "Rt", "Up", "Dn" } do
+				(newSky :: any)[`Skybox{face}`] = `{BASE}Sky{place.sky}{face}.png`
+			end
+			newSky.CelestialBodiesShown = false
+		end
 		newAir.Parent = Lighting
 		newClouds.Parent = workspace.Terrain
 		sky, air, clouds, now = newSky, newAir, newClouds, want

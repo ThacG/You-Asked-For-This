@@ -63,8 +63,8 @@ FINISH = {
     "eye": Finish("leather_white", 1, 1, (.1,.18), 0, 0, "", 0),
 }
 # Stone somebody painted by hand: how dark the pits and cracks are, how many cells have a pit, studs between cracks, how many stay, and stains.
-WEAR = {"carved": (.5, .34, 3.4, .42, None), "cliff": (.5, .26, 4.2, .4, None), "bone": (.5, .3, 3, .3, "A9682F"),
-        "oldhull": (.45, .3, 5, -1, "8C5A3A"), "rustpaint": (.4, .4, 5, -1, "9C7455"), "adobe": (.34, .1, 6, .34, None), "leather": (.4, .2, 5, .1, "6A4426")}
+WEAR = {"carved": (.42, .12, 3.4, .36, None), "cliff": (.45, .08, 4.2, .4, None), "bone": (.42, .06, 3, .3, "DDB888"),
+        "oldhull": (.45, .3, 5, -1, "8C5A3A"), "rustpaint": (.4, .4, 5, -1, "9C7455"), "adobe": (.3, .04, 6, .3, None), "leather": (.4, .2, 5, .1, "6A4426")}
 DEFAULT = {key: family for family, keys in {
     "paint": "charcoal white red darkred blue navy teal green darkgreen yellow orange pink violet lilac mint snow",
     "plastic": "ink", "metal": "gunmetal steel", "alloy": "chrome brass gold copper",

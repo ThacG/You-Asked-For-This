@@ -32,8 +32,13 @@ function ShopDress.Load(): boolean
 	return ReplicatedStorage:FindFirstChild("ShopPieces") ~= nil
 end
 
-function ShopDress.Has(name: string): boolean
-	return pieces[name] ~= nil
+function ShopDress.Has(name: string, surface: string?): boolean -- surface: and whether it has one like that
+	for _, part in pieces[name] or {} :: { BasePart } do
+		if not surface or part:GetAttribute("Surface") == surface then
+			return true
+		end
+	end
+	return false
 end
 
 -- Places one model. Returns its glowing parts, which shine in the wet floor too.

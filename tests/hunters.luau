@@ -245,7 +245,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 		local sum = {}
 		for _, how in { "careless", "clever", "deep" } do
 			local hits, attacks, first, met, capsule, stuck, moved, early, slowest = 0, 0, 0, 0, math.huge, 0, 0, math.huge, 0
-			local rounds = 10
+			local rounds = if Layout.Hunt then 24 else 10 -- open maps differ more from each other
 			for seed = 1, rounds do
 				local one = play(name, seed, how == "clever", if how == "deep" then 3 else 1)
 				hits, attacks, stuck, moved = hits + one.hits, attacks + one.attacks, stuck + one.stuck, moved + one.moved

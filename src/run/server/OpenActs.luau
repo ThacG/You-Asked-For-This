@@ -18,6 +18,7 @@ local StorageService = require(script.Parent.Services.StorageService)
 local VOXEL = 4
 local CHANNELS = { "SolidOccupancy", "SolidMaterialIndex" }
 local FINE = { "Plush", "Pineapple", "Briefcase" } -- what head office would have liked to keep
+local BOWL = { wide = 6.5, deep = 3.4 } -- a hole somebody dug
 local FORGOTTEN = 1.5 -- things from a chest are worth this much more
 
 -- tools: toMap, everybody, rest and hit from PlaceService
@@ -50,14 +51,34 @@ return function(tools: any): { [string]: any }
 		return kinds[1]
 	end
 
+	-- Takes a bowl out of the ground. A ball of air is too coarse for this: the terrain only knows how full each block of four studs is.
+	local function scoop(region: Region3, at: Vector3)
+		local ground = workspace.Terrain:ReadVoxelChannels(region, VOXEL, CHANNELS)
+		local from = region.CFrame.Position - region.Size / 2
+		for i, plane in ground.SolidOccupancy do
+			for j, row in plane do
+				for k, full in row do
+					local x, z = from.X + (i - 0.5) * VOXEL, from.Z + (k - 0.5) * VOXEL
+					local far = math.sqrt((x - at.X) ^ 2 + (z - at.Z) ^ 2)
+					if far < BOWL.wide then
+						local top = at.Y - BOWL.deep * math.clamp((BOWL.wide - far) / (BOWL.wide - 1), 0, 1)
+						row[k] = math.min(full, math.clamp((top - 2 - (from.Y + (j - 1) * VOXEL)) / VOXEL, 0, 1)) -- the surface is two studs above this, see Outdoors
+					end
+				end
+			end
+		end
+		workspace.Terrain:WriteVoxelChannels(region, VOXEL, { SolidOccupancy = ground.SolidOccupancy, SolidMaterialIndex = ground.SolidMaterialIndex })
+	end
+
 	-- A real hole in the ground. What was there is kept, so that a storm can fill it again.
 	local function open(now: any, index: number, what: string)
 		local spot = now.spots[index]
 		local thing, home = now.map.plan.things[spot.at.thing], now.map.homes[spot.at.thing]
 		local at = now.map.place(Vector3.new(thing.x, 0, thing.z)).Position
 		local region = Region3.new(at - Vector3.one * 8, at + Vector3.one * 8):ExpandToGrid(VOXEL)
-		local hole = { parts = {}, region = region, earth = workspace.Terrain:ReadVoxelChannels(region, VOXEL, CHANNELS), holder = Instance.new("Folder") }
-		workspace.Terrain:FillBall(at + Vector3.yAxis * 0.9, 3.6, Enum.Material.Air)
+		local earth = workspace.Terrain:ReadVoxelChannels(region, VOXEL, CHANNELS)
+		local hole = { parts = {}, region = region, earth = { SolidOccupancy = earth.SolidOccupancy, SolidMaterialIndex = earth.SolidMaterialIndex }, holder = Instance.new("Folder") }
+		scoop(region, at)
 		for _, part in home:GetChildren() do
 			if part ~= spot.part and part:IsA("BasePart") then
 				part.Parent = nil
@@ -67,7 +88,7 @@ return function(tools: any): { [string]: any }
 		spot.part.CanCollide = false
 		hole.holder.Name, hole.holder.Parent = "Hole", now.map.folder
 		if what == "Chest" then
-			ShopDress.Put(hole.holder, "TreasureChestOpen", now.map.place(Vector3.new(thing.x, -1.7, thing.z)) * CFrame.Angles(0, math.atan2(-spot.at.outX, spot.at.outZ), 0.09))
+			ShopDress.Put(hole.holder, "TreasureChestOpen", now.map.place(Vector3.new(thing.x, -2.3, thing.z)) * CFrame.Angles(0, math.atan2(-spot.at.outX, spot.at.outZ), 0.09))
 		end
 		now.holes[index] = hole
 	end

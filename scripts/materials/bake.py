@@ -103,7 +103,7 @@ def outputs(out, sheet, names):
 
 
 def settings(labels):
-    return {n:sorted((c,f,str(looks.FINISH[f])) for c,f in pairs) for n,pairs in labels.items()}
+    return {n:sorted((c,f,str(looks.FINISH[f])+str(looks.WEAR.get(f,''))) for c,f in pairs) for n,pairs in labels.items()}
 
 
 def run(place, requested, look=False):
