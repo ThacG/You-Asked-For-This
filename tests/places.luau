@@ -1,0 +1,79 @@
+--!strict
+-- Are the special things of every place where people can use them? Maze: with of(). furniture: Furniture.List.
+return function(Maze: any, Gadgets: any, Places: any, Contract: any, RunText: any, Fit: any, Smash: any, Furniture: any): string
+	local failed: { string }, checks, notes = {}, 0, {}
+	local function check(rule: string, pass: boolean)
+		checks += 1
+		if not pass then
+			table.insert(failed, rule)
+		end
+	end
+	local seen, first = {}, {}
+	for _, id in Contract.places do
+		local row, tips = Places.List[id], RunText.PlaceTips[id]
+		check(`{id} has something of its own`, row ~= nil and not seen[row.only])
+		seen[row.only] = true
+		check(`{id} explains it`, tips ~= nil and #tips >= 3 and not first[tips[1]])
+		first[tips[1]] = true
+		for _, tip in tips do
+			check(`{id} short tips`, #tip <= 48)
+		end
+		check(`{id} has a size`, Fit.Rows.Places[id] ~= nil)
+	end
+	for kind, row in Furniture.List do
+		check(`{kind} breaks like itself`, Smash.Class[kind] == row.class)
+	end
+	for _, id in { "School", "Hospital", "Prison", "Mansion", "Station" } do
+		local maze, row = Maze.of(id), Places.List[id]
+		local fewest, most, near = math.huge, 0, math.huge
+		for seed = 1, 25 do
+			local plan = maze.plan(seed)
+			local list = Gadgets.place(id, plan, maze, seed)
+			fewest, most = math.min(fewest, #list), math.max(most, #list)
+			local again = Gadgets.place(id, plan, maze, seed)
+			local foot = maze.walk(plan, 2)
+			for i, one in list do
+				check(`{id} same again`, again[i].x == one.x and again[i].z == one.z)
+				local x, z = one.x + one.outX * 3, one.z + one.outZ * 3
+				check(`{id} can be reached`, foot[math.round(z / 2) * 181 + math.round((x + 180) / 2) + 1] ~= nil)
+				local box = plan.rooms[one.room].box
+				check(`{id} is in its room`, math.abs(x - box.x) < box.w / 2 and math.abs(z - box.z) < box.d / 2)
+				if one.pair then
+					local other = list[one.pair]
+					local far = math.sqrt((one.x - other.x) ^ 2 + (one.z - other.z) ^ 2)
+					check(`{id} pairs`, other.pair == i and one.pair ~= i)
+					near = math.min(near, far)
+				end
+			end
+			check(`{id} partners are far apart`, near >= 60)
+			if row.only == "Gates" then
+				local levers = {}
+				for _, one in list do
+					levers[one.shift] = (levers[one.shift] or 0) + 1
+				end
+				for i in plan.shifts do
+					check(`a lever on both sides of gate`, levers[i] == 2)
+				end
+			elseif row.only == "Hides" then
+				check(`{#list} lockers to hide in`, #list >= row.least)
+			elseif row.only == "Weightless" then
+				local before = {}
+				for round = 0, 1 do
+					local rooms = Gadgets.weightless(plan, seed, round, row.share)
+					check("some rooms", #rooms >= 8 and #rooms < #plan.rooms / 2)
+					for _, room in rooms do
+						check("not in front of the capsule", room ~= 1 and plan.rooms[room].wide)
+						before[room] = true
+					end
+				end
+				for round = 2, 4 do
+					Gadgets.weightless(plan, seed, round, row.share)
+				end
+			else
+				check(`{#list} of {row.count} in {id}`, #list >= row.count - 2)
+			end
+		end
+		table.insert(notes, `{id}: {fewest} to {most} gadgets{if near < math.huge then `, partners at least {math.floor(near)} studs apart` else ""}`)
+	end
+	return `{checks - #failed}/{checks} passed\n{table.concat(notes, "\n")}{if #failed > 0 then "\nFAILED: " .. table.concat(failed, " | ", 1, math.min(20, #failed)) else ""}`
+end

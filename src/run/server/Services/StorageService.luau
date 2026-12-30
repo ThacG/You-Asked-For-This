@@ -247,6 +247,39 @@ function StorageService.Lures(all: boolean?): { { id: number, meat: boolean, pos
 	return list
 end
 
+-- What lies on the floor and was never picked up, the most common kind first. Heavy things are too good for an offer.
+function StorageService.Kinds(): { string }
+	local count: { [string]: number }, list = {}, {}
+	for _, item in ledger.items do
+		if item.place == "World" and not dropped[item.id] and not RunConfig.Loot[item.kind].heavy then
+			if not count[item.kind] then
+				table.insert(list, item.kind)
+			end
+			count[item.kind] = (count[item.kind] or 0) + 1
+		end
+	end
+	table.sort(list, function(a, b)
+		return if count[a] ~= count[b] then count[a] > count[b] else a < b
+	end)
+	return list
+end
+
+-- One kind of loot gets another price while it lies on the floor. Whoever picked it up keeps that price. glow: seen through the shelves.
+function StorageService.Offer(kind: string, factor: number, glow: boolean)
+	for _, item in ledger.items do
+		if item.place == "World" and item.kind == kind and bodies[item.id] and (glow and not dropped[item.id] or bodies[item.id]:GetAttribute("Offer")) then
+			item.value = math.floor(item.value * factor + 0.5)
+			show(item)
+			local body = bodies[item.id]
+			body:SetAttribute("Offer", if glow then true else nil)
+			local light = body:FindFirstChildOfClass("Highlight")
+			if glow and light then
+				light.OutlineColor, light.FillColor, light.FillTransparency, light.DepthMode = Color3.fromHex("4FD6A0"), Color3.fromHex("4FD6A0"), 0.55, Enum.HighlightDepthMode.AlwaysOnTop
+			end
+		end
+	end
+end
+
 function StorageService.High(kind: string): number
 	return LootArt.height(kind)
 end

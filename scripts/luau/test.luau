@@ -144,6 +144,17 @@ local SUITES: { [string]: () -> string } = {
 	end,
 }
 
+local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station" }
+for _, id in PLACES do
+	SUITES[`maze-{string.lower(id)}`] = function()
+		return load("tests/maze.luau")(load(maze).of(id), 40, load(`{RUN}/Furniture.luau`).List)
+	end
+end
+
+SUITES.places = function()
+	return load("tests/places.luau")(load(maze), load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
+end
+
 for _, part in { "rules", "solo, rushing", "solo, sneaking", "two, rushing", "four, rushing" } do
 	local tail = string.gsub(part, ", ", "-")
 	for _, name in { "Chicken", "Cat" } do

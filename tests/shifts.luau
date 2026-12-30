@@ -1,5 +1,21 @@
 --!strict
 -- Walk the changing offices, then check the creatures' floors and the routes they already chose.
+-- How much slower than usual this computer is right now, because something else is running on it. Time limits are judged against that.
+local laps: { number } = {}
+local function lap()
+	local start, list = os.clock(), table.create(6400, 0)
+	for round = 1, 60 do
+		for i = 1, 6400 do
+			list[i] = (list[i] * 31 + i) % 1009
+		end
+	end
+	table.insert(laps, os.clock() - start)
+end
+local function busy(): number
+	table.sort(laps)
+	return math.max(1, laps[math.ceil(#laps / 2)] / 0.0016)
+end
+
 local function standing(plan: any, closed: { boolean }, broken: { [number]: boolean }?): any
 	local copy = table.clone(plan)
 	copy.walls, copy.things = table.clone(plan.walls), {}
@@ -142,6 +158,9 @@ local function contracts(Maze: any, Shifts: any, Grid: any): string
 		local previous = -math.huge
 		for tick = 0, 959 do
 			local now = tick / 4
+			if tick % 120 == 0 then
+				lap()
+			end
 			for _, walker in people do
 				move(random, floor, plan, walker, tick)
 			end
@@ -191,7 +210,7 @@ local function contracts(Maze: any, Shifts: any, Grid: any): string
 			assert(state.closed[i] == value, "wall moved after stop")
 		end
 	end
-	local average = seconds * 1000 / closures
+	local average = seconds * 1000 / closures / busy()
 	assert(average < 15, `closing steps averaged {average} ms`)
 	assert(changes >= 8 * 60 and changes <= 16 * 60, `{changes / 60} changes per contract`)
 	return string.format("60 contracts, %.2f changes each, %d/%d walks home changed length (%.1f%%), %d closing steps averaged %.2f ms, worst %.2f ms",

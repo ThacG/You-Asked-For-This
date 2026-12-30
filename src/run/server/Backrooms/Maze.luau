@@ -1,6 +1,9 @@
 --!strict
--- Empty offices in map space. The permanent routes still work on the worst day, when every moving wall shuts.
+-- Buildings full of rooms, in map space: the empty offices, and every place in Themes. The permanent routes still work on the worst
+-- day, when every moving wall shuts.
+local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
 local Layout = require(script.Parent.Parent.Shop.Layout)
+local Themes = require(script.Parent.Themes)
 
 export type Rect = Layout.Rect
 export type Kind = Layout.Kind
@@ -497,6 +500,255 @@ local function furnish(random: Random, rooms: { Room }, links: { Link }, walls: 
 	return things
 end
 
+-- Walls inside a room of a themed place, the same shapes as in the offices.
+local function inner(random: Random, room: Room, turned: boolean, shape: string, links: { Link }, walls: { Rect })
+	local box = room.box
+	if shape == "Grid" then
+		partitions(random, walls, box)
+	elseif shape == "Corner" then
+		local side = if random:NextInteger(0, 1) == 1 then 30 else -30 -- a spur between two openings
+		table.insert(walls, if random:NextInteger(0, 1) == 1 then along(box.x + side, box.z, "X", 20) else along(box.x, box.z + side, "Z", 20))
+	elseif shape == "Split" then
+		table.insert(walls, along(box.x, box.z, if turned then "Z" else "X", random:NextInteger(1, 4) * 8))
+	elseif shape == "Stub" then
+		table.insert(walls, along(box.x, box.z, if turned then "Z" else "X", 8))
+	elseif shape == "Blank" then
+		for _, link in links do
+			if link.b == room.id then
+				table.insert(walls, along(box.x, box.z, link.along, 24))
+			end
+		end
+	end
+end
+
+type Wish = { thing: Thing, force: boolean }
+local GAP = 0.65 -- from the middle of a wall to the back of what stands against it
+local LANE = 7.6 -- half of what the biggest hunter needs to pass
+
+-- Watches one room while it is furnished, for a body of this size: can it still get from every opening to every other one? And for
+-- people: is there any spot they could not walk out of?
+type Guard = { paint: (Rect) -> (), fine: () -> boolean, keep: () -> { boolean }, back: ({ boolean }) -> () }
+local function guard(room: Room, links: { Link }, walls: { Rect }, body: number, all: boolean): Guard
+	local box = room.box
+	local left, top = box.x - box.w / 2, box.z - box.d / 2
+	local wide, deep = box.w / STEP + 1, box.d / STEP + 1
+	local size = wide * deep
+	local solid, edge = table.create(size, false) :: { boolean }, body - 0.01
+	local function paint(item: Rect)
+		local x1, x2 = math.max(0, math.ceil((item.x - item.w / 2 - edge - left) / STEP)), math.min(wide - 1, math.floor((item.x + item.w / 2 + edge - left) / STEP))
+		local z1, z2 = math.max(0, math.ceil((item.z - item.d / 2 - edge - top) / STEP)), math.min(deep - 1, math.floor((item.z + item.d / 2 + edge - top) / STEP))
+		for z = z1, z2 do
+			for id = z * wide + x1 + 1, z * wide + x2 + 1 do
+				solid[id] = true
+			end
+		end
+	end
+	for _, wall in walls do
+		if math.abs(wall.x - box.x) < (wall.w + box.w) / 2 + edge and math.abs(wall.z - box.z) < (wall.d + box.d) / 2 + edge then
+			paint(wall)
+		end
+	end
+	local doors = {}
+	for _, link in links do
+		if (all or link.kind == "Wide") and (link.a == room.id or link.b == room.id) then
+			table.insert(doors, (link.z - top) / STEP * wide + (link.x - left) / STEP + 1)
+		end
+	end
+	local queue = table.create(size, 0) :: { number }
+	local function flood(): (number, number) -- openings connected to the first one, and spots that are not
+		local seen = table.clone(solid)
+		local tail = 0
+		if doors[1] then
+			queue[1], seen[doors[1]], tail = doors[1], true, 1
+			local head = 1
+			while head <= tail do
+				local id = queue[head]
+				head += 1
+				local column = (id - 1) % wide
+				if column > 0 and not seen[id - 1] then
+					seen[id - 1] = true
+					tail += 1
+					queue[tail] = id - 1
+				end
+				if column < wide - 1 and not seen[id + 1] then
+					seen[id + 1] = true
+					tail += 1
+					queue[tail] = id + 1
+				end
+				if id > wide and not seen[id - wide] then
+					seen[id - wide] = true
+					tail += 1
+					queue[tail] = id - wide
+				end
+				if id + wide <= size and not seen[id + wide] then
+					seen[id + wide] = true
+					tail += 1
+					queue[tail] = id + wide
+				end
+			end
+		end
+		local count = 0
+		for _, id in doors do
+			count += if seen[id] and not solid[id] then 1 else 0
+		end
+		return count, if all and table.find(seen, false) then 1 else 0
+	end
+	local most = flood()
+	return {
+		paint = paint,
+		fine = function(): boolean
+			local ways, lost = flood()
+			return ways == most and lost == 0
+		end,
+		keep = function(): { boolean }
+			return table.clone(solid)
+		end,
+		back = function(old)
+			solid = old
+		end,
+	}
+end
+
+-- Puts the furniture of a theme into the rooms. A piece that would block a way, a lever or another piece is left out.
+local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { Rect }, moving: number, theme: Themes.Theme): { Thing }
+	local things: { Thing } = {}
+	for _, room in rooms do
+		local role, box = theme.rooms[room.kind], room.box
+		local corridor = room.kind == "Corridor"
+		local turned = not corridor and (box.d > box.w or (box.d == box.w and random:NextInteger(0, 1) == 1))
+		if role.inner then
+			inner(random, room, turned, role.inner, links, walls)
+		end
+		local ways: { Rect }, solid: { Rect } = {}, {}
+		local open: { [number]: boolean } = {} -- the cell edges with an opening
+		for i, link in links do
+			if link.a == room.id or link.b == room.id then
+				open[link.z * 400 + link.x] = true
+				local x, z = math.clamp(link.x, box.x - box.w / 2 + 20, box.x + box.w / 2 - 20), math.clamp(link.z, box.z - box.d / 2 + 20, box.z + box.d / 2 - 20)
+				local half = if link.kind == "Door" then 4 else LANE
+				table.insert(ways, if link.along == "X" then { x = link.x, z = (link.z + z) / 2, w = half * 2, d = 20 } else { x = (link.x + x) / 2, z = link.z, w = 20, d = half * 2 })
+				table.insert(ways, { x = x, z = z, w = half * 2, d = half * 2 })
+				if theme.levers and i > #links - moving then -- a lever on both sides of a gate
+					for _, side in { -16.5, 16.5 } do
+						table.insert(solid, if link.along == "X" then { x = link.x + side, z = link.z, w = 4, d = 10 } else { x = link.x, z = link.z + side, w = 10, d = 4 })
+					end
+				end
+			end
+		end
+		if room.id == 1 then -- straight ahead when the doors open
+			table.insert(solid, { x = 0, z = 14, w = 34, d = 28 })
+		end
+		for _, wall in walls do
+			if math.abs(wall.x - box.x) < (wall.w + box.w) / 2 - 1 and math.abs(wall.z - box.z) < (wall.d + box.d) / 2 - 1 then
+				table.insert(solid, wall)
+			end
+		end
+		local guards = { guard(room, links, walls, Maze.Body.Player, true) }
+		if room.wide then
+			table.insert(guards, guard(room, links, walls, Maze.Body.Hunter + 1, false))
+		end
+		local wishes: { Wish } = {}
+		local function add(kind: string, x: number, z: number, faceX: number, faceZ: number, force: boolean?)
+			local size = Furniture.List[kind]
+			local w, d = if faceX == 0 then size.w else size.d, if faceX == 0 then size.d else size.w
+			if math.abs(x - box.x) + w / 2 <= box.w / 2 - 0.6 and math.abs(z - box.z) + d / 2 <= box.d / 2 - 0.6 then
+				table.insert(wishes, { force = force == true, thing = { kind = kind, room = room.id, x = x, z = z, w = w, d = d, h = size.h, turn = math.atan2(-faceX, faceZ) } })
+			end
+		end
+		local DIRS = { [0] = { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } }
+		if role.sets then
+			for _, piece in role.sets[random:NextInteger(1, #role.sets)] do
+				local way = DIRS[piece[4] % 4]
+				if turned then
+					add(piece[1], box.x + piece[3], box.z + piece[2], way[2], way[1], piece[5])
+				else
+					add(piece[1], box.x + piece[2], box.z + piece[3], way[1], way[2], piece[5])
+				end
+			end
+		end
+		if role.sides then
+			for c = room.c, room.c + room.w - 1 do
+				for r = room.r, room.r + room.h - 1 do
+					local x, z = (c - 0.5) * CELL - HALF, (r - 0.5) * CELL
+					for quarter = 0, 3 do
+						local way = DIRS[quarter]
+						local ex, ez = x - way[1] * 20, z - way[2] * 20
+						local outer = math.abs(math.abs(ex - box.x) - box.w / 2) < 1 and way[1] ~= 0 or math.abs(math.abs(ez - box.z) - box.d / 2) < 1 and way[2] ~= 0
+						if not outer or open[ez * 400 + ex] or (corridor and way[1] ~= 0) or (ex == 0 and ez == 0) then
+							continue
+						end
+						for _, piece in role.sides[random:NextInteger(1, #role.sides)] do
+							local face = DIRS[(quarter + (piece[3] or 0)) % 4]
+							local size = Furniture.List[piece[1]]
+							local deep = GAP + (piece[4] or 0) + (if (piece[3] or 0) % 2 == 0 then size.d else size.w) / 2
+							add(piece[1], ex + way[1] * deep + way[2] * piece[2], ez + way[2] * deep + way[1] * piece[2], face[1], face[2])
+						end
+					end
+				end
+			end
+		end
+		if role.corners then
+			for _, sx in { -1, 1 } do
+				for _, sz in { -1, 1 } do
+					if random:NextNumber() < (role.chance or 0.5) then
+						local kind = role.corners[random:NextInteger(1, #role.corners)]
+						local size, flat = Furniture.List[kind], random:NextInteger(0, 1) == 1 -- its back to one of the two walls
+						local w, d = if flat then size.w else size.d, if flat then size.d else size.w
+						add(kind, box.x + sx * (box.w / 2 - GAP - w / 2), box.z + sz * (box.d / 2 - GAP - d / 2), if flat then 0 else -sx, if flat then -sz else 0)
+					end
+				end
+			end
+		end
+
+		-- Nearly always everything fits. Only if somebody would be stuck, start again and ask after every piece.
+		local empty = {}
+		for i, watch in guards do
+			empty[i] = watch.keep()
+		end
+		for _, careful in { false, true } do
+			local mine: { Thing } = {}
+			for _, wish in wishes do
+				local thing, clear = wish.thing, true
+				for _, list in { mine, solid, if wish.force then {} else ways } :: { { any } } do
+					for _, item in list do
+						if math.abs(item.x - thing.x) < (item.w + thing.w) / 2 + 0.1 and math.abs(item.z - thing.z) < (item.d + thing.d) / 2 + 0.1 and not (thing.kind == "Pillar" and room.id == 1) then
+							clear = false
+							break
+						end
+					end
+				end
+				if clear then
+					local before = {}
+					for i, watch in guards do
+						before[i] = if careful then watch.keep() else {}
+						watch.paint(thing)
+						clear = clear and (not careful or watch.fine())
+					end
+					if clear then
+						table.insert(mine, thing)
+					else
+						for i, watch in guards do
+							watch.back(before[i])
+						end
+					end
+				end
+			end
+			local fine = true
+			for i, watch in guards do
+				fine = fine and (careful or watch.fine())
+			end
+			if fine then
+				table.move(mine, 1, #mine, #things + 1, things)
+				break
+			end
+			for i, watch in guards do
+				watch.back(empty[i])
+			end
+		end
+	end
+	return things
+end
+
 local function point(x: number, z: number): number
 	return z / STEP * SIDE + (x + HALF) / STEP + 1
 end
@@ -650,7 +902,7 @@ local function populate(plan: Plan, random: Random, foot: { [number]: number }):
 	return if plan.seconds > Maze.Seconds[2] then "too far for the clock" else nil
 end
 
-function Maze.attempt(seed: number, try: number): (Plan?, string?)
+function Maze.attempt(seed: number, try: number, theme: Themes.Theme?): (Plan?, string?)
 	local random = Random.new(seed * 64 + try)
 	local board = placeRooms(random)
 	if not board then
@@ -661,7 +913,7 @@ function Maze.attempt(seed: number, try: number): (Plan?, string?)
 		return nil, "too few ways through"
 	end
 	local walls = shell(board, links)
-	local things = furnish(random, board.rooms, links, walls)
+	local things = if theme then dress(random, board.rooms, links, walls, #shifts, theme) else furnish(random, board.rooms, links, walls)
 	local plan: Plan = {
 		seed = seed, tries = try, rooms = board.rooms, links = links, walls = walls, things = things,
 		shifts = shifts, loot = {}, food = {}, hides = {},
@@ -683,16 +935,24 @@ function Maze.attempt(seed: number, try: number): (Plan?, string?)
 	return plan, nil
 end
 
-function Maze.plan(seed: number): Plan
+function Maze.plan(seed: number, theme: Themes.Theme?): Plan
 	for _, start in { seed, Maze.SpareSeed } do
 		for try = 1, Maze.MaxTries do
-			local plan = Maze.attempt(start, try)
+			local plan = Maze.attempt(start, try, theme)
 			if plan then
 				return plan
 			end
 		end
 	end
 	error("the spare offices are broken")
+end
+
+-- The same generator for one place, wherever only a seed is passed on.
+function Maze.of(id: string): any
+	local theme = Themes.List[id]
+	return setmetatable({ Theme = theme, plan = function(seed: number): Plan
+		return Maze.plan(seed, theme)
+	end }, { __index = Maze })
 end
 
 return Maze

@@ -1,0 +1,441 @@
+--!strict
+-- What only one place does: lockers to hide in, bells that ring somewhere else, gates, paintings that are doors, rooms without gravity,
+-- special offers. Numbers are in Places, spots come from Gadgets, the looks are in PlaceController. Moving walls are in ShiftService.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Body = require(script.Parent.Parent.Body)
+local CapsuleService = require(script.Parent.CapsuleService)
+local CreatureService = require(script.Parent.CreatureService)
+local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
+local Places = require(ReplicatedStorage.Run.Places)
+local RunConfig = require(ReplicatedStorage.Run.RunConfig)
+local SmashService = require(script.Parent.SmashService)
+local StateService = require(script.Parent.StateService)
+local StorageService = require(script.Parent.StorageService)
+
+local PlaceService = {}
+
+PlaceService.Hit = nil :: ((Player, number, string, Vector3?) -> boolean)? -- set by ContractService, never deadly
+
+type Spot = { part: BasePart, at: Gadgets.Gadget, stand: CFrame, name: string, prompt: ProximityPrompt?, readyAt: number }
+type Job = {
+	row: Places.Place, map: any, seed: number, spots: { Spot }, now: number, opened: number?, nextAt: number, round: number, on: any?,
+	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, random: Random,
+}
+type Act = { load: ((Job) -> ())?, step: ((Job, number) -> ())?, use: ((Job, number, Player) -> ())?, unload: ((Job) -> ())?, action: string?, hold: number? }
+local job: Job?
+
+local function toMap(position: Vector3): (number, number)
+	local at = CapsuleService.Threshold:PointToObjectSpace(position)
+	return -at.X, at.Z
+end
+
+local function everybody(why: string, detail: any?)
+	for _, player in Players:GetPlayers() do
+		StateService.Tell(player, why, detail)
+	end
+end
+
+local function away(at: { x: number, z: number }, x: number, z: number): number
+	return math.sqrt((at.x - x) ^ 2 + (at.z - z) ^ 2)
+end
+
+-- Can be used again in a moment. Clients dim it until then.
+local function rest(now: Job, index: number, seconds: number)
+	local spot = now.spots[index]
+	spot.readyAt = now.now + seconds
+	spot.part:SetAttribute("Rest", workspace:GetServerTimeNow() + seconds)
+	if spot.prompt then
+		spot.prompt.Enabled = false
+	end
+end
+
+local function stand(player: Player, at: CFrame)
+	local character, root = player.Character, Body.root(player)
+	if character and root then
+		local humanoid = Body.humanoid(player)
+		character:PivotTo(at * CFrame.new(0, (if humanoid then humanoid.HipHeight else 2) + root.Size.Y / 2, 0) * CFrame.Angles(0, math.pi, 0)) -- they look into the room
+	end
+end
+
+local acts: { [string]: Act } = {}
+
+-- School ----------------------------------------------------------------------------------------------------------
+
+local function come(now: Job, player: Player, why: string?)
+	local where = now.hidden[player]
+	now.hidden[player] = nil
+	player:SetAttribute("Hidden", nil)
+	local root = Body.root(player)
+	if where then
+		local spot = now.spots[where.spot]
+		rest(now, where.spot, now.row.rest)
+		if spot.prompt then
+			spot.prompt.ActionText = "Hide"
+		end
+		spot.part:SetAttribute("Taken", nil)
+		if root then
+			root.Anchored = false
+			stand(player, spot.stand)
+		end
+	end
+	if why then
+		StateService.Tell(player, why)
+	end
+end
+
+acts.Hides = {
+	action = "Hide", hold = 0.15,
+	use = function(now, index, player)
+		local spot, root = now.spots[index], Body.root(player)
+		if now.hidden[player] then
+			if now.hidden[player].spot == index then
+				come(now, player)
+			end
+			return
+		end
+		for _, other in now.hidden do
+			if other.spot == index then
+				return
+			end
+		end
+		if not root or not spot.part.CanCollide then -- a wreck hides nobody
+			return
+		end
+		local x, z = toMap(root.Position)
+		now.hidden[player] = { spot = index, since = now.now, seen = CreatureService.Chased(player.UserId, x, z, now.row.near) }
+		root.Anchored = true
+		local inside = spot.stand * CFrame.new(0, 0, -4.4)
+		stand(player, inside)
+		spot.part:SetAttribute("Taken", player.UserId)
+		player:SetAttribute("Hidden", index)
+		if spot.prompt then
+			spot.prompt.ActionText = "Get out"
+		end
+	end,
+	step = function(now, clock)
+		for player, where in now.hidden do
+			local spot = now.spots[where.spot]
+			if not Body.root(player) then
+				come(now, player)
+			elseif not spot.part.Parent or not spot.part.CanCollide then
+				come(now, player, "Dragged")
+			elseif where.seen and clock - where.since > now.row.drag then -- it watched you do it
+				come(now, player)
+				SmashService.Knock(spot.at.thing :: number, spot.at.outX, spot.at.outZ)
+				if PlaceService.Hit then
+					PlaceService.Hit(player, now.row.hurts, "Dragged", nil)
+				end
+			elseif clock - where.since > now.row.lasts then
+				come(now, player, "Stuffy")
+			end
+		end
+	end,
+	unload = function(now)
+		for player in table.clone(now.hidden) do
+			come(now, player)
+		end
+	end,
+}
+
+-- Hospital --------------------------------------------------------------------------------------------------------
+
+acts.Calls = {
+	action = "Ring", hold = 0.1,
+	use = function(now, index, player)
+		local other = now.spots[index].at.pair :: number
+		rest(now, index, now.row.rest)
+		rest(now, other, now.row.rest)
+		for i = 0, now.row.rings - 1 do
+			table.insert(now.rings, { spot = other, at = now.now + i * now.row.every })
+		end
+		StateService.Tell(player, "Rang", now.spots[other].name)
+	end,
+	step = function(now, clock)
+		for i = #now.rings, 1, -1 do
+			local ring = now.rings[i]
+			if clock >= ring.at then
+				table.remove(now.rings, i)
+				local spot = now.spots[ring.spot]
+				spot.part:SetAttribute("Ring", (spot.part:GetAttribute("Ring") or 0) + 1)
+				CreatureService.Noise("Clatter", spot.stand.Position, now.row.loud)
+			end
+		end
+	end,
+}
+
+-- Prison ----------------------------------------------------------------------------------------------------------
+
+local function gate(now: Job, shift: number, closed: boolean)
+	local rect = now.map.plan.shifts[shift].wall
+	if closed then
+		now.gates[shift] = now.map.gate(now.map.folder, rect)
+	elseif now.gates[shift] then
+		now.gates[shift]:Destroy()
+		now.gates[shift] = nil
+	end
+	SmashService.Wall(rect, closed)
+	for _, spot in now.spots do
+		if spot.at.shift == shift then
+			spot.part:SetAttribute("Closed", closed)
+			if spot.prompt then
+				spot.prompt.ActionText = if closed then "Open gate" else "Drop gate"
+			end
+		end
+	end
+	if closed then
+		CreatureService.Reroute()
+	end
+end
+
+acts.Gates = {
+	action = "Drop gate", hold = 0.1,
+	load = function(now)
+		local order = {}
+		for i in now.map.plan.shifts do
+			order[i] = i
+		end
+		now.random:Shuffle(order)
+		for i, shift in order do -- some are down already
+			if i <= math.floor(#order * 0.4 + 0.5) then
+				gate(now, shift, true)
+			end
+		end
+	end,
+	use = function(now, index, player)
+		local shift = now.spots[index].at.shift :: number
+		local rect = now.map.plan.shifts[shift].wall
+		if not now.gates[shift] then
+			for _, other in Players:GetPlayers() do
+				local root = Body.root(other)
+				if root then
+					local x, z = toMap(root.Position)
+					if math.abs(x - rect.x) < rect.w / 2 + 1.6 and math.abs(z - rect.z) < rect.d / 2 + 1.6 then
+						StateService.Tell(player, "Blocked")
+						return
+					end
+				end
+			end
+		end
+		for i, spot in now.spots do
+			if spot.at.shift == shift then
+				rest(now, i, now.row.rest)
+			end
+		end
+		local at = now.map.place(Vector3.new(rect.x, 3, rect.z)).Position
+		CreatureService.Noise("Clatter", at, now.row.loud)
+		if now.gates[shift] then
+			gate(now, shift, false)
+			return
+		end
+		local long = math.max(rect.w, rect.d) / 2
+		local under = false
+		for _, beast in CreatureService.Hunters() do
+			local along, across = if rect.w > rect.d then beast.x - rect.x else beast.z - rect.z, if rect.w > rect.d then beast.z - rect.z else beast.x - rect.x
+			under = under or (math.abs(along) < long + 2 and math.abs(across) < now.row.stun)
+		end
+		if under then -- it lands on something and stays up
+			CreatureService.Trip(rect.x, rect.z, long + 4)
+			now.map.folder:SetAttribute("Jam", at)
+			now.map.folder:SetAttribute("Jams", (now.map.folder:GetAttribute("Jams") or 0) + 1)
+			StateService.Tell(player, "Jammed")
+		else
+			gate(now, shift, true)
+		end
+	end,
+}
+
+-- Mansion ---------------------------------------------------------------------------------------------------------
+
+acts.Passages = {
+	action = "Climb in", hold = 0.35,
+	use = function(now, index, player)
+		local other = now.spots[index].at.pair :: number
+		rest(now, index, now.row.rest)
+		rest(now, other, now.row.rest)
+		player:SetAttribute("Passage", workspace:GetServerTimeNow()) -- their screen goes dark for a moment
+		task.delay(0.28, function()
+			if job == now and Body.root(player) then
+				stand(player, now.spots[other].stand)
+				now.spots[other].part:SetAttribute("Ring", (now.spots[other].part:GetAttribute("Ring") or 0) + 1)
+			end
+		end)
+	end,
+	step = function(now, clock)
+		if clock < now.nextAt then
+			return
+		end
+		now.nextAt = clock + 0.5
+		local beasts = CreatureService.Hunters()
+		for _, spot in now.spots do -- the eyes know what waits on the other side
+			local other, danger = now.spots[spot.at.pair :: number].at, false
+			for _, beast in beasts do
+				danger = danger or away(beast, other.x, other.z) < now.row.warns
+			end
+			if (spot.part:GetAttribute("Danger") == true) ~= danger then
+				spot.part:SetAttribute("Danger", danger)
+			end
+		end
+	end,
+}
+
+-- Space station ---------------------------------------------------------------------------------------------------
+
+local function weightless(now: Job, state: string?)
+	local set = {}
+	for _, id in now.on or {} do
+		now.map.rooms[id]:SetAttribute("Gravity", state)
+		set[id] = state == "Off"
+	end
+	CreatureService.Drag = if state == "Off" then function(x: number, z: number): number
+		for id in set do
+			local box = now.map.plan.rooms[id].box
+			if math.abs(x - box.x) < box.w / 2 and math.abs(z - box.z) < box.d / 2 then
+				return now.row.drag
+			end
+		end
+		return 1
+	end else nil
+end
+
+acts.Weightless = {
+	step = function(now, clock)
+		local row, since = now.row, clock - (now.opened :: number) - now.row.first
+		if since < 0 then
+			return
+		end
+		local round, into = math.floor(since / row.every), since % row.every
+		local want = if into < row.warn then "Warn" elseif into < row.warn + row.lasts then "Off" else nil
+		if round ~= now.round then
+			weightless(now, nil)
+			now.round, now.on = round, Gadgets.weightless(now.map.plan, now.seed, round, row.share)
+			now.map.folder:SetAttribute("GravityState", nil)
+		end
+		if now.map.folder:GetAttribute("GravityState") ~= want then
+			now.map.folder:SetAttribute("GravityState", want)
+			weightless(now, want)
+		end
+	end,
+	unload = function()
+		CreatureService.Drag = nil
+	end,
+}
+
+-- Supermarket -----------------------------------------------------------------------------------------------------
+
+acts.Offers = {
+	step = function(now, clock)
+		local row = now.row
+		if now.on and clock > now.nextAt - row.every + row.lasts then
+			StorageService.Offer(now.on, 1 / row.times, false)
+			now.on = nil
+			now.map.folder:SetAttribute("Offer", nil)
+		end
+		if now.nextAt == 0 then
+			now.nextAt = (now.opened :: number) + row.first
+		end
+		if clock >= now.nextAt then
+			now.nextAt = clock + row.every
+			local kinds = StorageService.Kinds() -- what still lies about, most of it first
+			local kind = kinds[now.random:NextInteger(1, math.max(1, math.min(4, #kinds)))]
+			if kind then
+				now.on = kind
+				StorageService.Offer(kind, row.times, true)
+				now.map.folder:SetAttribute("Offer", kind)
+				everybody("Offer", RunConfig.Loot[kind].name)
+			end
+		end
+	end,
+}
+
+-- -----------------------------------------------------------------------------------------------------------------
+
+function PlaceService.Unload()
+	local now = job
+	job = nil
+	if now then
+		local act = acts[now.row.only]
+		if act and act.unload then
+			act.unload(now)
+		end
+	end
+end
+
+-- After SmashService and CreatureService. id: a row in Places.
+function PlaceService.Load(map: any, id: string, seed: number)
+	PlaceService.Unload()
+	local row = Places.List[id]
+	local act = row and acts[row.only]
+	if not act then
+		return
+	end
+	local new: Job = { row = row, map = map, seed = seed, spots = {}, now = 0, nextAt = 0, round = -1, hidden = {}, gates = {}, rings = {}, random = Random.new(seed + 57) }
+	for i, one in map.gadgets or {} do
+		local spot: Spot = { part = one.part, at = one.at, stand = one.stand, name = one.name, readyAt = 0 }
+		if act.use then
+			local use = act.use
+			local prompt = Instance.new("ProximityPrompt")
+			prompt.Name, prompt.ActionText, prompt.HoldDuration, prompt.MaxActivationDistance, prompt.RequiresLineOfSight = "Gadget", act.action or "Use", act.hold or 0, 7, false
+			local hook = Instance.new("Attachment") -- in front of it, so it can be seen from inside a locker, too
+			hook.Name, hook.Parent = "Hook", one.part
+			hook.WorldPosition = (one.stand * CFrame.new(0, 4, -0.8)).Position
+			prompt.Parent = hook
+			prompt.Triggered:Connect(function(player)
+				local now = job
+				local mine = now and now.hidden[player]
+				if now == new and new.opened and (mine or (new.now >= spot.readyAt and Body.near(player, one.part.Position, 12))) then
+					use(new, i, player)
+				end
+			end)
+			spot.prompt = prompt
+		end
+		new.spots[i] = spot
+	end
+	job = new
+	if act.load then
+		act.load(new)
+	end
+end
+
+function PlaceService.Open(now: number)
+	if job then
+		job.now, job.opened = now, now
+	end
+end
+
+function PlaceService.Step(clock: number)
+	local now = job
+	if not now or not now.opened then
+		return
+	end
+	now.now = clock
+	for _, spot in now.spots do
+		if spot.prompt and not spot.prompt.Enabled and clock >= spot.readyAt then
+			spot.prompt.Enabled = true
+		end
+	end
+	local act = acts[now.row.only]
+	if act.step then
+		act.step(now, clock)
+	end
+end
+
+function PlaceService.Look(): any -- for tests
+	return job and { job = job, use = function(index: number, player: Player)
+		local act = acts[(job :: Job).row.only]
+		if act.use then
+			act.use(job :: Job, index, player)
+		end
+	end }
+end
+
+function PlaceService.Start()
+	Players.PlayerRemoving:Connect(function(player)
+		if job and job.hidden[player] then
+			come(job, player)
+		end
+	end)
+end
+
+return PlaceService

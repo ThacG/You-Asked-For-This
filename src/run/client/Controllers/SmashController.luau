@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
+local Furniture = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Furniture"))
 local Fx = require(Client:WaitForChild("Fx"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -54,6 +55,14 @@ local OFFICE = {
 	Counter = { wreck = "WreckOfficeCounter", size = Vector3.new(14, 1, 5), bits = { "ChunkPlank", "OneMug", "OneMug", "ChunkPanel" }, sound = "SmashWood" },
 } :: { [string]: Look }
 local PLAIN: Look = { bits = METAL, sound = "SmashShelf" }
+-- Everything else breaks like what it is made of, see Furniture.
+local MADE = {
+	Metal = { wreck = "WreckLocker", size = Vector3.new(5, 1, 6), bits = { "ChunkPanel", "ChunkPost", "ChunkPanel", "ChunkPost" }, sound = "SmashShelf" },
+	Wood = { wreck = "WreckDesk", size = Vector3.new(9, 1, 6), bits = { "ChunkPlank", "ChunkPlank", "ChunkCrate", "ChunkPlank" }, sound = "SmashWood" },
+	Glass = { wreck = "WreckFridge", size = Vector3.new(8, 1, 7), bits = { "ChunkGlass", "ChunkGlass", "ChunkPanel", "ChunkGlass", "ChunkGlass" }, sound = "SmashGlass" },
+	Cloth = { bits = { "ChunkPlank", "ChunkBox", "ChunkPost" }, sound = "SmashWood" },
+	Paper = { wreck = "WreckBoxes", size = Vector3.new(5, 1, 5), bits = PAPERS, sound = "SmashWood" },
+} :: { [string]: Look }
 
 -- A single one of what stands on a shelf.
 local ONE = { GoodsCereal = { "OneCereal", "OneCereal2" }, GoodsCans = { "OneCan", "OneCan2" }, GoodsBottles = { "OneBottle" }, GoodsJars = { "OneJar" }, GoodsBags = { "OneBag" }, GoodsMilk = { "OneMilk" }, GoodsRolls = { "OneRoll" }, GoodsSoap = { "OneSoap" }, GoodsDucks = { "OneDuck" }, GoodsBread = { "OneBread" }, Load = { "ChunkBox" } } :: { [string]: { string } }
@@ -71,7 +80,7 @@ local function find(name: string): { BasePart }
 	local ready = pieces
 	if not ready then
 		local list: { [string]: { BasePart } } = {}
-		for _, set in { "SmashPieces", "OfficePieces" } do
+		for _, set in { "SmashPieces", "OfficePieces" } do -- wrecks, chunks and single goods
 			local folder = ReplicatedStorage:FindFirstChild(set)
 			for _, part in if folder then folder:GetChildren() else {} do
 				if part:IsA("BasePart") then
@@ -284,7 +293,7 @@ local function broken(home: Instance)
 		task.defer(late.Destroy, late)
 	end)
 	table.insert(jobs, {
-		home = home, look = (office and OFFICE[kind]) or LOOKS[kind] or PLAIN, how = how, starts = starts, lasts = if how == "Topple" then 0.55 elseif how == "Throw" then 0.6 else 0, at = at, land = spot, way = if way.Magnitude > 0.1 then way.Unit else Vector3.zAxis,
+		home = home, look = (office and OFFICE[kind]) or (Furniture.List[kind] and kind ~= "Pillar" and MADE[Furniture.List[kind].made]) or LOOKS[kind] or PLAIN, how = how, starts = starts, lasts = if how == "Topple" then 0.55 elseif how == "Throw" then 0.6 else 0, at = at, land = spot, way = if way.Magnitude > 0.1 then way.Unit else Vector3.zAxis,
 		size = size, pieces = list, goods = goods, axis = random:NextUnitVector(), alongX = core == nil or core.Size.X >= core.Size.Z, done = false,
 	})
 end

@@ -20,6 +20,11 @@ Fit.Rows = {
 	Places = {
 		Supermarket = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Backrooms = { high = 10.5, wide = 12, has = { Ground = true, Lamps = true, Roof = true } }, -- low ceilings: even the dinosaur has to duck
+		School = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		Hospital = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		Prison = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		Mansion = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		Station = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 	},
 	Monsters = {
 		Dinosaur = { high = 12, wide = 6, least = 0.6, needs = "Ground", power = 2 },

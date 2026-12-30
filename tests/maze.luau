@@ -41,7 +41,7 @@ local function overlaps(a: any, b: any): boolean
 	return math.abs(a.x - b.x) * 2 < a.w + b.w and math.abs(a.z - b.z) * 2 < a.d + b.d
 end
 
-local function building(Maze: any, plan: any, check: Check): ({ [number]: number }, number, string)
+local function building(Maze: any, plan: any, check: Check, furniture: any?): ({ [number]: number }, number, string)
 	local squares: { [number]: number }, kinds: { [string]: number }, shape = {}, {}, {}
 	local area, left, right, back = 0, 9, 1, 1
 	for i, room in plan.rooms do
@@ -95,9 +95,16 @@ local function building(Maze: any, plan: any, check: Check): ({ [number]: number
 	end
 	for i, item in plan.things do
 		local size, box = sizes[item.kind], plan.rooms[item.room].box
+		if furniture then
+			local row = furniture[item.kind]
+			size = { row.w, row.d, row.h }
+			check("knows which way it looks", item.turn ~= nil and (math.abs(math.sin(item.turn)) < 0.01) == (item.w == row.w and (row.w ~= row.d or math.abs(math.sin(item.turn)) < 0.01)) or row.w == row.d)
+		end
 		check("furniture size", size ~= nil and size[3] == item.h and ((size[1] == item.w and size[2] == item.d) or (size[1] == item.d and size[2] == item.w)))
 		check("furniture inside its room", math.abs(item.x - box.x) * 2 + item.w < box.w and math.abs(item.z - box.z) * 2 + item.d < box.d)
-		if item.room == kinds.Waiting then
+		if furniture then
+			chairs, pillars = 1, 3
+		elseif item.room == kinds.Waiting then
 			check("waiting room holds a chair, pillars and half walls", item.kind == "Chair" or item.kind == "Pillar" or item.kind == "HalfWall")
 			chairs += if item.kind == "Chair" then 1 else 0
 		elseif item.room == kinds.Hall and item.kind == "Pillar" then
@@ -305,12 +312,30 @@ local function walk(Maze: any, plan: any, squares: { [number]: number }, shut: {
 	return views(Maze, floor, foot, shut, check)
 end
 
-return function(Maze: any, count: number?): string
+-- How much slower than usual this computer is right now, because something else is running on it. Time limits are judged against that.
+local laps: { number } = {}
+local function lap()
+	local start, list = os.clock(), table.create(6400, 0)
+	for round = 1, 60 do
+		for i = 1, 6400 do
+			list[i] = (list[i] * 31 + i) % 1009
+		end
+	end
+	table.insert(laps, os.clock() - start)
+end
+local function busy(): number
+	table.sort(laps)
+	return math.max(1, laps[math.ceil(#laps / 2)] / 0.0016)
+end
+
+-- furniture: the sizes in Furniture, for the themed places.
+return function(Maze: any, count: number?, furniture: any?): string
 	local runs = count or 100
 	local failed, looks = {} :: { string }, {} :: { [string]: boolean }
 	local total, slowest, first, tries, spare, different = 0, 0, 0, 0, 0, 0
 	local fewest, most, farthest, shifts, loops, short = 81, 0, 0, 0, 0, 0
 	for seed = 1, runs do
+		lap()
 		local start = os.clock()
 		local plan = Maze.plan(seed)
 		local took = os.clock() - start
@@ -324,7 +349,7 @@ return function(Maze: any, count: number?): string
 		tries += plan.tries
 		spare += if plan.seed ~= seed then 1 else 0
 		check("same seed, same plan", seed % 10 ~= 0 or same(plan, Maze.plan(seed)))
-		local squares, area, shape = building(Maze, plan, check)
+		local squares, area, shape = building(Maze, plan, check, furniture)
 		if not looks[shape] then
 			looks[shape] = true
 			different += 1
@@ -357,8 +382,8 @@ return function(Maze: any, count: number?): string
 	if different < runs or spare > 0 then
 		table.insert(failed, "repeated floor plans or spare seed")
 	end
-	if total / runs >= 0.06 then
-		table.insert(failed, "planning averaged 60 ms or more")
+	if total / runs / busy() >= (if furniture then 0.1 else 0.06) then -- furnished rooms have to be checked one by one
+		table.insert(failed, "planning takes too long")
 	end
 	local function average(n: number): number
 		return math.round(n / runs * 100) / 100

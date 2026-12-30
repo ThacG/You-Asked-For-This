@@ -13,6 +13,7 @@ local Fit = require(ReplicatedStorage.Run.Fit)
 local GiantService = require(script.Parent.GiantService)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
+local PlaceService = require(script.Parent.PlaceService)
 local ProblemService = require(script.Parent.ProblemService)
 local Problems = require(ReplicatedStorage.Run.Problems)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
@@ -204,6 +205,7 @@ function ContractService.Unload()
 	if carrier then
 		place(nil)
 	end
+	PlaceService.Unload()
 	TrickService.Unload()
 	ProblemService.Unload()
 	SurpriseService.Unload()
@@ -264,7 +266,9 @@ function ContractService.Load(newSheet: any)
 	if not big then -- the first shop is the only place without a generator
 		sheet.spec.location = "Supermarket"
 	end
-	map = (require :: any)(script.Parent.Parent.Maps[if big and sheet.spec.location == "Supermarket" then "BigShop" else sheet.spec.location]).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery") })
+	local maps = script.Parent.Parent.Maps
+	local builder = if sheet.spec.location ~= "Supermarket" then maps.Rooms elseif big then maps.BigShop else maps.Supermarket
+	map = (require :: any)(builder).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery") }, sheet.spec.location)
 	if not map.seconds and sheet.spec.target ~= "Duck" then -- the first shop only has birds
 		sheet.spec = table.clone(sheet.spec)
 		sheet.spec.target = "Chicken"
@@ -324,6 +328,7 @@ function ContractService.Load(newSheet: any)
 		bird = CreatureService.Load(map, sheet.seed, sheet.depth, { slick = has("Slippery"), dark = has("Blackout"), echo = has("Echoes"), rage = has("Rage"), double = has("Double"), pace = Problems.factor(sheet.twists, "beasts"), sight = Problems.factor(sheet.twists, "sight"), loud = Problems.factor(sheet.twists, "loud") }, sheet.monster, sheet.spec.target, sheet.size)
 		TrickService.Load(map, sheet.spec.target, bird :: Model, sheet.seed, sheet.depth)
 		ShiftService.Load(map, sheet.seed)
+		PlaceService.Load(map, sheet.spec.location, sheet.seed)
 		GiantService.Load(map, sheet)
 		map.folder:SetAttribute("Echoes", has("Echoes"))
 	else
@@ -364,6 +369,7 @@ function ContractService.Open(now: number)
 	round = Contract.begin(sheet.spec, now, sheet.seconds)
 	CreatureService.Open()
 	ShiftService.Open(now)
+	PlaceService.Open(now)
 	SurpriseService.Open(now, sheet.seconds)
 	GiantService.Open(now)
 	ProblemService.Open(now)
@@ -521,6 +527,7 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	end
 	SmashService.Step(now)
 	ShiftService.Step(now, ContractService.Target() ~= "Loose")
+	PlaceService.Step(now)
 	SurpriseService.Step(now, ContractService.Target() ~= "Loose", round.leaveAt ~= nil)
 	GiantService.Step(now)
 	ProblemService.Step(now)
@@ -574,6 +581,7 @@ function ContractService.Start()
 	SmashService.Hit = crush
 	ProblemService.Hit = crush
 	TrickService.Hit = trick
+	PlaceService.Hit = trick
 	TrickService.Throw = throw
 	TrickService.Drop = function(player)
 		ContractService.PutDown(player)

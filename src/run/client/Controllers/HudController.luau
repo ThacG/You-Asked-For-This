@@ -72,7 +72,8 @@ local function goalText(phase: string, sheet: any): (string, string)
 		local about = RunText.TargetTips[sheet.spec.target] or RunText.TargetTips.Chicken
 		local danger = RunText.MonsterTips[if sheet.monster then sheet.monster.id else "Dinosaur"]
 		local count = math.floor(turn / 2)
-		local tip = if count % 2 == 0 then about[1 + count // 2 % #about] else danger[1 + count // 2 % #danger]
+		local where = RunText.PlaceTips[sheet.spec.location] or about
+		local tip = if count % 3 == 0 then where[1 + count // 3 % #where] elseif count % 3 == 1 then about[1 + count // 3 % #about] else danger[1 + count // 3 % #danger]
 		local twist = if turn % 2 == 0 or not sheet.big then RunText.Twists[sheet.twists[1 + math.floor(turn / 2) % math.max(1, #sheet.twists)]] else nil
 		return `{sheet.spec.objective:upper()} THE {RunText.name(sheet.spec.target):upper()}`, if news then news elseif twist then `{twist.name}: {if giant and twist.giant then twist.giant else twist.short}` elseif sheet.big then tip else "At the far end. Grab loot too."
 	elseif phase == "Travel" and sheet then
@@ -344,7 +345,7 @@ local function buildHurt()
 end
 
 local function notify(reason: string, value: any)
-	if reason == "Bite" or reason == "Charge" or reason == "Rubble" or reason == "Shelf" or reason == "Stomp" or reason == "Club" or reason == "Bitten" or reason == "Beam" or reason == "Burn" or reason == "Lava" or reason == "Meteor" or reason == "Moved" then
+	if reason == "Bite" or reason == "Charge" or reason == "Rubble" or reason == "Shelf" or reason == "Stomp" or reason == "Club" or reason == "Bitten" or reason == "Beam" or reason == "Burn" or reason == "Lava" or reason == "Meteor" or reason == "Moved" or reason == "Dragged" then
 		hurt.BackgroundTransparency = 0.55
 		TweenService:Create(hurt, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play()
 	end

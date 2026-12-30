@@ -3,6 +3,8 @@
 -- bursts. The strong ones also go through inner walls, and the strongest through the roof. Pure rules in map space, for every generated
 -- map. Whatever is broken no longer blocks anybody, so it is also taken off the creatures' floors here. SmashService does it to the
 -- real parts, clients draw it from the fate of each thing.
+local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
+
 local Smash = {}
 
 export type Class = "Light" | "Firm" | "Tall" | "Fixed"
@@ -27,6 +29,9 @@ Smash.Class = {
 	Shelf = "Tall", Rack = "Tall", Locker = "Tall", Fridge = "Tall", Oven = "Tall", Cabinet = "Tall", CabinetRow = "Tall", ServerRack = "Tall",
 	Pillar = "Fixed",
 } :: { [string]: Class }
+for kind, row in Furniture.List do
+	Smash.Class[kind] = row.class
+end
 Smash.Weight = { Light = 0, Firm = 1, Tall = 1, Fixed = math.huge } :: { [string]: number }
 -- What a monster can do to a building, see power in Fit: 1 pushes small things aside, 2 breaks furniture in a charge,
 -- 3 runs through inner walls, 4 comes through the roof and nothing stops it. A charge goes through this much and is stopped by the next thing.

@@ -26,6 +26,21 @@ PITCH.Ambient, PITCH.OutdoorAmbient, PITCH.FogEnd = Color3.fromRGB(17, 18, 26), 
 -- The back office: a sick yellow haze between the few lamps that still work. Then its power goes, too.
 local OFFICE = { Ambient = Color3.fromRGB(44, 43, 28), OutdoorAmbient = Color3.fromRGB(44, 43, 28), Brightness = 0, ClockTime = 14, FogColor = Color3.fromRGB(9, 9, 4), FogStart = 35, FogEnd = 220 } :: { [string]: any }
 local DUSK = { Ambient = Color3.fromRGB(24, 23, 14), OutdoorAmbient = Color3.fromRGB(24, 23, 14), Brightness = 0, ClockTime = 14, FogColor = Color3.fromRGB(6, 6, 3), FogStart = 30, FogEnd = 170 } :: { [string]: any }
+-- Every other place has a light of its own. air: how bright it is where no lamp shines, haze: what the distance fades into, seen: how far you
+-- see. drone: what you hear all the time. dying: the same light once the power is gone.
+type Mood = { day: { [string]: any }, dusk: { [string]: any }, drone: string?, loud: number? }
+local function light(air: string, haze: string, start: number, seen: number): { [string]: any }
+	local color = Color3.fromHex(air)
+	return { Ambient = color, OutdoorAmbient = color, Brightness = 0, ClockTime = 14, FogColor = Color3.fromHex(haze), FogStart = start, FogEnd = seen }
+end
+local MOODS = {
+	Office = { day = OFFICE, dusk = DUSK, drone = "OfficeHum", loud = 0.22 },
+	School = { day = light("3A332C", "0E0B08", 45, 240), dusk = light("211C1A", "080605", 30, 180), drone = "RoomSchool", loud = 0.3 }, -- warm, like an evening class nobody left
+	Hospital = { day = light("384B4A", "071110", 40, 230), dusk = light("182524", "040A0A", 30, 170), drone = "RoomHospital", loud = 0.3 }, -- cold and green
+	Prison = { day = light("40464E", "0A0C10", 35, 210), dusk = light("22252A", "060708", 28, 160), drone = "RoomPrison", loud = 0.35 }, -- grey, with hard pools of light
+	Mansion = { day = light("33262C", "0D070A", 32, 190), dusk = light("1D1519", "070405", 26, 150), drone = "RoomMansion", loud = 0.35 }, -- candles in the dark
+	Station = { day = light("2C3448", "060812", 45, 250), dusk = light("191D2A", "04050B", 32, 180), drone = "RoomStation", loud = 0.3 }, -- blue and clean
+} :: { [string]: Mood }
 -- On the way only the lamps and the window light the capsule.
 local FLIGHT = { Ambient = Color3.fromRGB(66, 64, 74), OutdoorAmbient = Color3.fromRGB(66, 64, 74), Brightness = 0 } :: { [string]: any }
 local OFF = Color3.fromRGB(46, 48, 54)
@@ -43,28 +58,29 @@ local closedAt: number? -- when the power went
 local glowing = 0 -- the red lamps
 local thump = 0
 local beat: AudioPlayer?
-local hum: AudioPlayer? -- the lamps of the back office
+local hum: AudioPlayer? -- what a place sounds like all the time
 local lights: { [Player]: { head: BasePart, light: SpotLight } } = {}
 local mine: Part?
 local drawTorch: () -> () = function() end
 
 -- You only notice how loud the lamps were when they stop.
 local function drone()
-	local on = worn == OFFICE
-	if on and not hum then
-		local sound = Sfx.make("OfficeHum", 0.22)
+	local mood = shop and MOODS[shop:GetAttribute("Mood") or ""]
+	local file = if mood and worn == mood.day then mood.drone else nil
+	if file and not hum then
+		local sound = Sfx.make(file, (mood :: Mood).loud or 0.25)
 		sound.Looping = true
 		sound:Play()
 		hum = sound
-	elseif not on and hum then
+	elseif not file and hum then
 		hum:Destroy()
 		hum = nil
 	end
 end
 
 local function dress()
-	local docked = SceneryController.Docked()
-	local want: { [string]: any }? = if Players.LocalPlayer:GetAttribute("InCinematic") then nil elseif not docked or not workspace:FindFirstChild("ContractMap") then FLIGHT elseif shop then (if dark then PITCH elseif shop:GetAttribute("Mood") ~= "Office" then NIGHT elseif closedAt and os.clock() - closedAt > 2 then DUSK else OFFICE) else nil
+	local docked, mood = SceneryController.Docked(), shop and MOODS[shop:GetAttribute("Mood") or ""]
+	local want: { [string]: any }? = if Players.LocalPlayer:GetAttribute("InCinematic") then nil elseif not docked or not workspace:FindFirstChild("ContractMap") then FLIGHT elseif shop then (if dark then PITCH elseif not mood then NIGHT elseif closedAt and os.clock() - closedAt > 2 then mood.dusk else mood.day) else nil
 	local fog = shop ~= nil and want ~= nil and want ~= FLIGHT and shop:GetAttribute("Fog") == true
 	if want == worn and fog == misty then
 		return
@@ -240,7 +256,7 @@ end
 
 -- Everyone has a lamp on their head. Your own follows your eyes, the others follow their heads.
 local function drawHeadlamps()
-	local on = worn == NIGHT or worn == PITCH or worn == OFFICE or worn == DUSK
+	local on = worn ~= nil and worn ~= FLIGHT
 	for _, player in Players:GetPlayers() do
 		local character = player.Character
 		local head = character and character:FindFirstChild("Head") :: BasePart?

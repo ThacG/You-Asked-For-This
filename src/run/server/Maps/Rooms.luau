@@ -1,28 +1,30 @@
 --!strict
--- Builds the back office from a Maze plan: one endless colour, low ceilings, humming lamps and hardly any furniture. Getting lost is
--- the point, so rooms have no names. Two things can be trusted: mint signs lead home, and a mint door frame keeps the hunter out.
+-- Builds every place that is made of rooms, from a Maze plan and a row in Styles: the back office, the school, the hospital, the prison,
+-- the mansion and the space station. Two things can be trusted everywhere: mint signs lead home, and a mint door frame keeps hunters out.
 -- For Studio only until the playtest passes.
 local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Furniture = require(ReplicatedStorage.Run.Furniture)
+local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
 local Maze = require(script.Parent.Parent.Backrooms.Maze)
 local ShopDress = require(script.Parent.ShopDress)
+local Styles = require(script.Parent.Styles)
+local Themes = require(script.Parent.Parent.Backrooms.Themes)
 
-local Backrooms = {}
+local Rooms = {}
 
-local HIGH = 12 -- the ceiling
-local OPEN = { Wide = 10.5, Door = 8.5 }
 local DOCK = 26 -- walls around the capsule
 local SIGNS = 0.75 -- share of the ways out that have a sign
--- The pictures darken what they cover, so bare edges get their own colour.
-local WALL, EDGE, TRIM, CARPET, CEILING = Color3.fromHex("CBC688"), Color3.fromHex("9D9865"), Color3.fromHex("6B6742"), Color3.fromHex("958B5E"), Color3.fromHex("A8A47C")
-local INK, PAPER, MINT, GLOW = Color3.fromHex("2A2A22"), Color3.fromHex("F3EBC8"), Color3.fromHex("4FD6A0"), Color3.fromHex("F3F0B4")
+local INK, PAPER, MINT = Color3.fromHex("2A2A22"), Color3.fromHex("F3EBC8"), Color3.fromHex("4FD6A0")
 local FRAME = Color3.fromHex("2F8F68") -- neon burns brighter than its colour
 local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 local GONE = Color3.fromHex("17170F") -- a lamp nobody replaced
 local HALF_TURN = math.pi
 local SPOTS = { { 12, 10 }, { 28, 10 }, { 12, 30 }, { 28, 30 } } -- on the lines of the ceiling tiles
 
--- What stands on every thing's place, and the plain colour while the models are missing.
+-- What stands on every thing's place in the offices, and the plain colour while the models are missing. Elsewhere the model is called
+-- like the thing.
 type Look = { color: string, models: { string } }
 local LOOKS = {
 	Pillar = { color = "AFA768", models = {} }, HalfWall = { color = "AFA768", models = {} }, Desk = { color = "8C7A58", models = { "OfficeDesk", "OfficeDeskBare", "OfficeDesk" } }, Chair = { color = "5C5A50", models = { "OfficeChair" } },
@@ -30,18 +32,17 @@ local LOOKS = {
 	Cubicle = { color = "A39A6C", models = { "CubicleWall" } }, Table = { color = "7D6748", models = { "MeetingTable" } }, Counter = { color = "A8A08A", models = { "OfficeCounter" } },
 	Cooler = { color = "C9D2C4", models = { "WaterCooler" } }, Copier = { color = "B5AF98", models = { "Copier" } }, Boxes = { color = "A98C5C", models = { "FileBoxes" } }, ServerRack = { color = "4A4C48", models = { "OfficeRack" } },
 } :: { [string]: Look }
-local HANGING = { "WallClock", "WallPhone", "WallNotice", "WallSocket", "WallSocket", "WallVent", "WallNotice" }
-local AT = { WallClock = 8.4, WallPhone = 5, WallNotice = 5.6, WallSocket = 1.5, WallVent = 10 } :: { [string]: number }
-
-local ART = "rbxasset://textures/doubleg_run/OfficeSurface"
-local WIDE = { Paper = 12, Carpet = 40, Tiles = 16 } :: { [string]: number }
-local function cover(on: BasePart, surface: string, color: Color3, faces: { Enum.NormalId })
+local ART = "rbxasset://textures/doubleg_run/"
+-- tall: how high the part is when it is a wall. The picture is lined up with the floor.
+local function cover(on: BasePart, surface: Styles.Surface, high: number, faces: { Enum.NormalId }, tall: number?, wobble: boolean?)
 	for _, face in faces do
 		local art = Instance.new("Texture")
-		art.Name, art.Texture, art.Face, art.Color3 = surface, `{ART}{surface}.png`, face, color
-		art.StudsPerTileU, art.StudsPerTileV, art.Parent = WIDE[surface], WIDE[surface], on
-		if surface ~= "Tiles" then -- nobody should see the same stain in every room
-			art.OffsetStudsU, art.OffsetStudsV = on.Position.X * 0.7 + on.Position.Z * 0.3, if surface == "Carpet" then on.Position.Z * 0.6 else 0
+		art.Name, art.Texture, art.Face, art.Color3 = "Surface", `{ART}{surface.art}.png`, face, if string.find(surface.art, "^PlaceSurface") then Color3.new(1, 1, 1) else Color3.fromHex(surface.color) -- those are painted in full colour
+		art.StudsPerTileU, art.StudsPerTileV, art.Parent = surface.wide, high, on
+		if wobble then
+			art.OffsetStudsU, art.OffsetStudsV = on.Position.X * 0.7 + on.Position.Z * 0.3, if tall then 0 else on.Position.Z * 0.6
+		elseif tall and tall > high then
+			art.OffsetStudsV = high - tall % high
 		end
 	end
 end
@@ -56,7 +57,7 @@ local function sign(on: BasePart, face: Enum.NormalId, words: string, color: Col
 end
 
 -- The plan of the building on the wall opposite the capsule. Head office considers it complete.
-local function mapBoard(board: BasePart, random: Random)
+local function mapBoard(board: BasePart, random: Random, title: string, back: Color3)
 	local gui = Instance.new("SurfaceGui")
 	gui.Name, gui.Face, gui.PixelsPerStud, gui.SizingMode, gui.LightInfluence, gui.MaxDistance = "Map", Enum.NormalId.Front, 40, Enum.SurfaceGuiSizingMode.PixelsPerStud, 0.2, 90
 	local function text(words: string, x: number, y: number, w: number, h: number, color: Color3, back: Color3?)
@@ -65,10 +66,10 @@ local function mapBoard(board: BasePart, random: Random)
 		label.BackgroundColor3, label.BackgroundTransparency = back or PAPER, if back then 0 else 1
 		label.Text, label.TextColor3, label.TextScaled, label.FontFace, label.Parent = words, color, true, FONT, gui
 	end
-	text("FLOOR PLAN", 0.05, 0.03, 0.9, 0.12, PAPER)
+	text(title, 0.05, 0.03, 0.9, 0.12, PAPER)
 	for c = 0, 5 do
 		for r = 0, 4 do
-			text("", 0.05 + c * 0.152, 0.18 + r * 0.152, 0.14, 0.14, INK, WALL:Lerp(INK, random:NextNumber(0, 0.12)))
+			text("", 0.05 + c * 0.152, 0.18 + r * 0.152, 0.14, 0.14, INK, back:Lerp(INK, random:NextNumber(0, 0.12)))
 		end
 	end
 	for _, at in { { 0, 3 }, { 2, 1 }, { 4, 4 }, { 4, 0 } } do
@@ -102,16 +103,23 @@ end
 
 export type Options = { lamps: number?, sealed: boolean?, slick: boolean? }
 
-function Backrooms.Build(threshold: CFrame, seed: number, options: Options?): any
+function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: string): any
 	local want: Options = options or {}
 	local working = want.lamps or 1
-	local plan = Maze.plan(seed)
+	local style, theme = Styles.List[id], Themes.List[id]
+	local HIGH, OPEN, GLOW = style.high, style.open, Color3.fromHex(style.glow)
+	local WALL, EDGE, TRIM = Color3.fromHex(style.wall.color), Color3.fromHex(style.edge), Color3.fromHex(style.trim)
+	local FLOOR, CEILING = Color3.fromHex(style.floor.color), Color3.fromHex(style.ceiling.color)
+	local UP = style.wall.high or HIGH
+	local layout: any = if theme then Maze.of(id) else Maze
+	local plan: Maze.Plan = layout.plan(seed)
 	local random, lit = Random.new(seed + 23), Random.new(seed + 11)
 	ShopDress.Load()
 	local folder = Instance.new("Folder")
 	folder.Name = "ContractMap"
 	folder:SetAttribute("Seed", plan.seed)
-	folder:SetAttribute("Mood", "Office") -- clients set the light, see MoodController
+	folder:SetAttribute("Place", id)
+	folder:SetAttribute("Mood", style.mood) -- clients set the light, see MoodController
 	local function place(at: Vector3): CFrame
 		return threshold * CFrame.new(-at.X, at.Y, at.Z)
 	end
@@ -135,15 +143,22 @@ function Backrooms.Build(threshold: CFrame, seed: number, options: Options?): an
 		return if alongX then Vector3.new(long, high, deep) else Vector3.new(deep, high, long)
 	end
 
+	local function paper(part: BasePart, alongX: boolean, tall: number?)
+		cover(part, style.wall, UP, if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right }, tall or HIGH, style.wobble)
+	end
+	local function ground(part: BasePart)
+		cover(part, style.floor, style.floor.high or style.floor.wide, { Enum.NormalId.Top }, nil, style.wobble)
+	end
+
 	local shell = group("Shell")
 	local places: { Folder }, roofs: { Part } = {}, {}
 	for _, room in plan.rooms do
 		local box = room.box
 		local home = group(room.kind)
 		places[room.id] = home
-		cover(block(home, "Floor", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, -0.6, box.z), TRIM, { Material = Enum.Material.Fabric }), "Carpet", CARPET, { Enum.NormalId.Top })
+		ground(block(home, "Floor", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, -0.6, box.z), if style.soft then TRIM else FLOOR, { Material = if style.soft then Enum.Material.Fabric else Enum.Material.SmoothPlastic }))
 		local ceiling = block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, HIGH + 0.4, box.z), CEILING, { CastShadow = false })
-		cover(ceiling, "Tiles", CEILING, { Enum.NormalId.Bottom })
+		cover(ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
 		table.insert(roofs, ceiling)
 		-- Every 40 studs have four lamps in the ceiling, and at most one of them still works. A chair always gets it.
 		for column = 0, room.w - 1 do
@@ -163,14 +178,14 @@ function Backrooms.Build(threshold: CFrame, seed: number, options: Options?): an
 				end
 				local lamp: Part
 				for i, spot in SPOTS do
-					local at = Vector3.new(left + spot[1], HIGH - 0.12, top + spot[2])
-					local panel = block(home, if i == pick then "Lamp" else "DeadLamp", Vector3.new(8, 0.2, 4), at, if i == pick then GLOW else GONE, { Material = if i == pick then Enum.Material.Neon else Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false })
+					local at = Vector3.new(left + spot[1], HIGH - 0.02 - style.lamp.Y / 2, top + spot[2])
+					local panel = block(home, if i == pick then "Lamp" else "DeadLamp", style.lamp, at, if i == pick then GLOW else GONE, { Material = if i == pick then Enum.Material.Neon else Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false })
 					if i == pick then
 						lamp = panel
 					end
 				end
 				local light = Instance.new("SurfaceLight")
-				light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, 36, 140, 1.5, GLOW, false, lamp
+				light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, HIGH * 3, 140, 1.5, GLOW, false, lamp
 				lamp:SetAttribute("State", state)
 				CollectionService:AddTag(lamp, "ShopLamp")
 			end
@@ -182,7 +197,7 @@ function Backrooms.Build(threshold: CFrame, seed: number, options: Options?): an
 		local high = tall or HIGH
 		local alongX = rect.w >= rect.d
 		local part = block(parent, "Wall", Vector3.new(rect.w, high, rect.d), Vector3.new(rect.x, high / 2 - 0.1, rect.z), EDGE)
-		cover(part, "Paper", WALL, if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right })
+		paper(part, alongX, high)
 		block(part, "Skirting", Vector3.new(rect.w + 0.24, 0.9, rect.d + 0.24), Vector3.new(rect.x, 0.35, rect.z), TRIM, LOOSE)
 		return part
 	end
@@ -190,13 +205,13 @@ function Backrooms.Build(threshold: CFrame, seed: number, options: Options?): an
 		wall(shell, rect, if rect.z < 0 then DOCK else HIGH)
 	end
 	local niche = Maze.Niche
-	cover(block(shell, "Floor", Vector3.new(niche.w, 1, niche.d), Vector3.new(0, -0.6, -niche.d / 2), TRIM, { Material = Enum.Material.Fabric }), "Carpet", CARPET, { Enum.NormalId.Top })
-	cover(block(shell, "Lintel", Vector3.new(niche.w, DOCK - HIGH, 1), Vector3.new(0, (DOCK + HIGH) / 2 - 0.1, 0), WALL), "Paper", WALL, { Enum.NormalId.Front, Enum.NormalId.Back })
+	ground(block(shell, "Floor", Vector3.new(niche.w, 1, niche.d), Vector3.new(0, -0.6, -niche.d / 2), if style.soft then TRIM else FLOOR, { Material = if style.soft then Enum.Material.Fabric else Enum.Material.SmoothPlastic }))
+	paper(block(shell, "Lintel", Vector3.new(niche.w, DOCK - HIGH, 1), Vector3.new(0, (DOCK + HIGH) / 2 - 0.1, 0), WALL), true)
 	block(shell, "Lid", Vector3.new(Maze.Half * 2 + 2, 1, niche.d + 2), Vector3.new(0, 40, -niche.d / 2), WALL, { Transparency = 1, CanQuery = false, CastShadow = false })
 
 	for _, link in plan.links do
 		local from, alongX = (OPEN :: any)[link.kind], link.along == "X"
-		cover(block(shell, "Lintel", flat(alongX, link.width, HIGH - from, 1), Vector3.new(link.x, (from + HIGH) / 2 - 0.1, link.z), EDGE), "Paper", WALL, if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right })
+		paper(block(shell, "Lintel", flat(alongX, link.width, HIGH - from, 1), Vector3.new(link.x, (from + HIGH) / 2 - 0.1, link.z), EDGE), alongX)
 		if link.kind == "Door" then -- too narrow for anything that hunts
 			local glow = { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false }
 			for _, side in { -1, 1 } do
@@ -215,28 +230,56 @@ function Backrooms.Build(threshold: CFrame, seed: number, options: Options?): an
 		end
 		local alongX, from = link.along == "X", (OPEN :: any)[link.kind]
 		local toRoom = if alongX then Vector3.new(0, 0, math.sign(room.box.z - link.z)) else Vector3.new(math.sign(room.box.x - link.x), 0, 0)
-		local plate = block(places[id], "Exit", flat(alongX, 5, 1.3, 0.3), Vector3.new(link.x, from + (HIGH - from) / 2 - 0.1, link.z) + toRoom * 0.75, INK, LOOSE)
+		local plate = block(places[id], "Exit", flat(alongX, 5, 1.3, 0.3), Vector3.new(link.x, from + math.min(HIGH - from, 2) / 2 - 0.1, link.z) + toRoom * 0.75, INK, LOOSE)
 		for _, face in if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right } do
-			sign(plate, face, "WAY OUT", MINT)
+			sign(plate, face, style.exit, MINT)
+		end
+	end
+
+	-- Beside an opening stands what is behind it. Passages have no name.
+	if style.names and theme then
+		for _, link in plan.links do
+			local alongX = link.along == "X"
+			for from, to in { [link.a] = link.b, [link.b] = link.a } do
+				local here, there = plan.rooms[from], plan.rooms[to]
+				if there.kind ~= "Corridor" and to ~= 1 then
+					local out = if alongX then Vector3.new(0, 0, math.sign(here.box.z - link.z)) else Vector3.new(math.sign(here.box.x - link.x), 0, 0)
+					if out.Magnitude < 0.5 then -- a long room: ask on which side of the wall it lies
+						continue
+					end
+					local side = (link.width / 2 + 3.4) * (if (link.x + link.z) % 80 == 0 then 1 else -1)
+					local plate = block(places[from], "Exit", flat(alongX, 5.4, 1.2, 0.2), Vector3.new(link.x, 8.6, link.z) + (if alongX then Vector3.xAxis else Vector3.zAxis) * side + out * 0.62, TRIM, LOOSE)
+					local face = if alongX then (if out.Z > 0 then Enum.NormalId.Back else Enum.NormalId.Front) else (if out.X > 0 then Enum.NormalId.Left else Enum.NormalId.Right)
+					sign(plate, face, theme.rooms[there.kind].name, PAPER)
+				end
+			end
 		end
 	end
 
 	-- Furniture. Everything that belongs to one piece sits in one folder, so it can be smashed, see SmashService.
 	local homes: { Folder } = {}
 	for i, thing in plan.things do
-		local home, look = Instance.new("Folder"), LOOKS[thing.kind]
+		local home, look = Instance.new("Folder"), if theme and thing.kind ~= "Pillar" then { color = Furniture.List[thing.kind].color, models = { thing.kind } } else LOOKS[thing.kind]
 		home.Name, home.Parent, homes[i] = "Thing", places[thing.room], home
 		local model = if #look.models > 0 then look.models[random:NextInteger(1, #look.models)] else nil
 		local ready = model ~= nil and ShopDress.Has(model)
-		local core = block(home, thing.kind, Vector3.new(thing.w, if thing.kind == "Pillar" then HIGH else thing.h, thing.d), Vector3.new(thing.x, (if thing.kind == "Pillar" then HIGH else thing.h) / 2 - 0.1, thing.z), Color3.fromHex(look.color), { Transparency = if ready then 1 else 0, CastShadow = not ready })
+		local core = block(home, thing.kind, Vector3.new(thing.w, if thing.kind == "Pillar" then HIGH else thing.h, thing.d), Vector3.new(thing.x, (if thing.kind == "Pillar" then HIGH else thing.h) / 2 - 0.1, thing.z), if thing.kind == "Pillar" then EDGE else Color3.fromHex(look.color), { Transparency = if ready then 1 else 0, CastShadow = not ready })
+		local glow = if theme then Furniture.Glows[thing.kind] else nil
+		if glow then
+			local shine = Instance.new("PointLight")
+			shine.Color, shine.Range, shine.Brightness, shine.Shadows, shine.Parent = Color3.fromHex(glow[1]), glow[2], glow[3], false, core
+		end
 		if thing.kind == "Pillar" or thing.kind == "HalfWall" then
-			cover(core, "Paper", WALL, { Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right })
+			paper(core, true, core.Size.Y)
+			paper(core, false, core.Size.Y)
 			block(core, "Skirting", Vector3.new(thing.w + 0.24, 0.9, thing.d + 0.24), Vector3.new(thing.x, 0.35, thing.z), TRIM, LOOSE)
 		elseif ready then
 			local room, across = plan.rooms[thing.room], thing.d > thing.w
 			local toMiddle = if across then thing.x - room.box.x else room.box.z - thing.z -- the map runs mirrored along X
 			local turn = (if across then math.pi / 2 else 0) + (if toMiddle < 0 then HALF_TURN else 0)
-			if thing.w == thing.d then
+			if thing.turn then
+				turn = thing.turn
+			elseif thing.w == thing.d then
 				turn = random:NextInteger(0, 3) * math.pi / 2 + (if thing.kind == "Chair" then random:NextNumber(-0.4, 0.4) else 0)
 			end
 			ShopDress.Put(home, if thing.kind == "Chair" and room.kind == "Waiting" then "WaitingChair" else model :: string, place(Vector3.new(thing.x, -0.1, thing.z)) * CFrame.Angles(0, turn, 0))
@@ -253,7 +296,7 @@ function Backrooms.Build(threshold: CFrame, seed: number, options: Options?): an
 
 	-- Water that nobody mopped up. Only a stain, nobody slips on it.
 	for _, room in plan.rooms do
-		if room.wide and room.id > 1 and random:NextNumber() < 0.4 then
+		if room.wide and room.id > 1 and random:NextNumber() < (style.puddles or 0) then
 			local x, z = room.box.x + random:NextInteger(-9, 9), room.box.z + random:NextInteger(-9, 9)
 			local clear = true
 			for _, list in { plan.things, plan.walls } :: { { any } } do
@@ -265,7 +308,7 @@ function Backrooms.Build(threshold: CFrame, seed: number, options: Options?): an
 				local wide = random:NextInteger(12, 18)
 				local pool = block(places[room.id], "Puddle", Vector3.new(wide, 0.05, wide * 0.8), Vector3.new(x, -0.08, z), INK, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
 				local art = Instance.new("Decal")
-				art.Texture, art.Face, art.Color3, art.Parent = `{ART}Puddle.png`, Enum.NormalId.Top, WALL, pool
+				art.Texture, art.Face, art.Color3, art.Parent = `{ART}OfficeSurfacePuddle.png`, Enum.NormalId.Top, WALL, pool
 				if random:NextNumber() < 0.5 then
 					ShopDress.Put(places[room.id], "WetSpotSign", place(Vector3.new(x + 5, -0.1, z + 5)) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0), nil, true)
 				end
@@ -273,18 +316,79 @@ function Backrooms.Build(threshold: CFrame, seed: number, options: Options?): an
 		end
 	end
 
+	local gate = nil :: ((Instance, Maze.Rect) -> Instance)?
+	if theme and theme.levers then
+		-- Bars that come down in an opening. What stops everybody is one block, the bars are for the eyes. Clients let them drop.
+		gate = function(parent: Instance, rect: Maze.Rect): Instance
+			local alongX, long, from = rect.w >= rect.d, math.max(rect.w, rect.d), if math.max(rect.w, rect.d) > 10 then OPEN.Wide else OPEN.Door
+			local home = Instance.new("Folder")
+			home.Name = "Gate"
+			block(home, "Stop", flat(alongX, long, from, 1), Vector3.new(rect.x, from / 2 - 0.1, rect.z), TRIM, { Transparency = 1 })
+			local function bar(at: number, wide: number, high: number, y: number, color: Color3)
+				block(home, "Bar", flat(alongX, wide, high, if high > 2 then 0.45 else 0.6), Vector3.new(rect.x + (if alongX then at else 0), y, rect.z + (if alongX then 0 else at)), color, { CanCollide = false, CanQuery = false, Material = Enum.Material.Metal })
+			end
+			local count = math.max(2, math.floor(long / 1.9))
+			for i = 1, count do
+				bar(-long / 2 + (i - 0.5) * long / count, 0.45, from, from / 2 - 0.1, EDGE:Lerp(INK, 0.45))
+			end
+			for _, y in { 0.5, from * 0.5, from - 0.6 } do
+				bar(0, long, 0.8, y, TRIM)
+			end
+			CollectionService:AddTag(home, "PlaceGate")
+			home.Parent = parent
+			return home
+		end
+	end
+
+	-- What only this place has. PlaceService makes it work.
+	local gadgets: { any } = {}
+	for i, one in Gadgets.place(id, plan, layout, plan.seed) do
+		local out = Vector3.new(one.outX, 0, one.outZ)
+		local face = CFrame.Angles(0, math.atan2(-one.outX, one.outZ), 0)
+		local on: BasePart
+		if one.thing then
+			on = homes[one.thing]:FindFirstChild(plan.things[one.thing].kind) :: BasePart
+		else
+			local size, model, y = Vector3.new(1.8, 3.4, 1.4), "CellLever", 4.4
+			if one.kind == "Call" then
+				size, model = Vector3.new(1.6, 2.2, 0.6), "CallButton"
+			elseif one.kind == "Painting" then
+				size, model, y = Vector3.new(5, 8, 0.5), "SecretPainting", 4.6
+			end
+			local ready = ShopDress.Has(model)
+			on = block(places[one.room], one.kind, size, Vector3.new(one.x, y, one.z) + out * size.Z / 2, if one.kind == "Painting" then TRIM else MINT, { Transparency = if ready then 1 else 0, CanCollide = false, CanQuery = false })
+			on.CFrame = CFrame.new(on.Position) * threshold.Rotation * face
+			if ready then
+				ShopDress.Put(on, model, place(Vector3.new(one.x, y, one.z) + out * 0.02) * face, nil, true)
+			end
+		end
+		on:SetAttribute("Gadget", one.kind) -- clients light it, see PlaceController
+		CollectionService:AddTag(on, "PlaceGadget")
+		gadgets[i] = { part = on, at = one, stand = place(Vector3.new(one.x, 0, one.z) + out * 3) * face, name = if theme then theme.rooms[plan.rooms[one.room].kind].name else "" }
+	end
+
 	-- A few things on long walls.
 	for _, rect in plan.walls do
-		if rect.z > 1 and math.max(rect.w, rect.d) >= 20 and random:NextNumber() < 0.22 then
+		if rect.z > 1 and math.max(rect.w, rect.d) >= 20 and random:NextNumber() < (if theme then 0.4 else 0.22) then
 			local alongX, side = rect.w > rect.d, if random:NextInteger(0, 1) == 1 then 1 else -1
-			local name = HANGING[random:NextInteger(1, #HANGING)]
+			local name = style.hang[random:NextInteger(1, #style.hang)]
 			local off = random:NextNumber(-0.3, 0.3) * math.max(rect.w, rect.d)
 			local into = if alongX then Vector3.new(0, 0, side) else Vector3.new(side, 0, 0)
-			local at = Vector3.new(rect.x + (if alongX then off else 0), AT[name], rect.z + (if alongX then 0 else off)) + into * 0.51
+			local at = Vector3.new(rect.x + (if alongX then off else 0), style.at[name], rect.z + (if alongX then 0 else off)) + into * 0.51
+			local free = ShopDress.Has(name)
+			for _, one in gadgets do
+				free = free and (one.at.thing ~= nil or math.abs(one.at.x - at.X) + math.abs(one.at.z - at.Z) > 6)
+			end
+			for _, thing in if theme then plan.things else {} do -- not behind a cupboard
+				free = free and not (thing.h > style.at[name] - 1.5 and math.abs(thing.x - at.X) < thing.w / 2 + 1.5 and math.abs(thing.z - at.Z) < thing.d / 2 + 1.5)
+			end
+			if not free then
+				continue
+			end
 			ShopDress.Put(shell, name, place(at) * CFrame.Angles(0, math.atan2(-into.X, into.Z), 0), nil, true)
 		end
 	end
-	mapBoard(block(shell, "MapBoard", Vector3.new(10.4, 9, 0.3), Vector3.new(20, 6.2, Maze.Cell - 0.75), INK), random)
+	mapBoard(block(shell, "MapBoard", Vector3.new(10.4, 9, 0.3), Vector3.new(20, 6.2, Maze.Cell - 0.75), INK), random, style.map, WALL)
 
 	if want.slick then
 		for _, part in folder:GetDescendants() do
@@ -304,11 +408,13 @@ function Backrooms.Build(threshold: CFrame, seed: number, options: Options?): an
 		table.insert(loot, Vector3.new(spot.x, 1.1, spot.z))
 	end
 	return {
-		folder = folder, place = place, loot = loot, plan = plan, layout = Maze, homes = homes, wall = wall, roofs = roofs, top = HIGH,
+		folder = folder, place = place, loot = loot, plan = plan, layout = layout, homes = homes, roofs = roofs, top = HIGH,
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = HIGH - 3,
+		wall = if theme then nil else wall, -- only the offices move their walls
+		id = id, gadgets = gadgets, gate = gate, rooms = places,
 	}
 end
 
-return Backrooms
+return Rooms

@@ -12,7 +12,7 @@ function RunText.clock(seconds: number): string
 end
 
 -- What things are called on screens and paper, when that is not their id.
-RunText.Names = { Backrooms = "Back office", IceCream = "Ice cream" } :: { [string]: string }
+RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream" } :: { [string]: string }
 function RunText.name(id: string): string
 	return RunText.Names[id] or id
 end
@@ -146,6 +146,13 @@ RunText.Notices = {
 	Fake = { "JUST CRUMBS", "That slice was a fake. Get the others.", "warn" },
 	Stolen = { "HEY! THIEF!", "It took what was in your hand. Catch it or tire it out.", "warn" },
 	Flopped = { "FLOP", "It jumps where you look. Aim at the capsule.", "info" },
+	-- What only one place does, see Places
+	Offer = { "SPECIAL OFFER", "%s pays double. Grab it while it glows!", "good" },
+	Dragged = { "FOUND YOU", "It saw you climb in. Hide before it looks.", "danger" },
+	Stuffy = { "GYM SOCKS", "Nobody can stay in there for longer.", "info" },
+	Rang = { "IT RINGS FAR AWAY", "In %s. Whatever listens goes there now.", "good" },
+	Blocked = { "SOMEBODY IS IN THE WAY", "Head office cares about fingers.", "info" },
+	Jammed = { "RIGHT ON THE HEAD", "It is stunned, and the gate is jammed.", "good" },
 	Peek = { "IT IS LOOKING IN", "Do not move a muscle.", "warn" },
 	Repaired = { "LIGHTS ON", "Nobody has to pay the bill now.", "good" },
 	PaidBill = { "LIGHTS ON", "Head office paid the bill. Reluctantly.", "info" },
@@ -283,6 +290,16 @@ RunText.MonsterTips = {
 	Shark = { "Stand on something. It cannot reach.", "It hears steps. Sneak or stand still.", "The fin shows where it is.", "Red circle? Get out of it." },
 	Robot = { "Its lamp shows where it looks.", "Leave its light before it is sure.", "Step off the red line, sideways.", "It turns slowly. Get behind it." },
 	Slime = { "It is slow, but it never stops.", "Each jump can split it.", "Leave the red circle, then pass it.", "Do not get stuck between them." },
+} :: { [string]: { string } }
+
+RunText.PlaceTips = {
+	Supermarket = { "Special offers pay double. Look for the glow.", "Listen to the loudspeaker.", "Offers end quickly. Grab it first." },
+	Backrooms = { "Walls move when nobody is near them.", "Trust the mint signs. They lead home.", "Mint door frame? Hunters do not fit." },
+	School = { "Step into a yellow locker. Nothing sees you.", "Do not hide while it is watching you.", "A locker is stuffy. You cannot stay long." },
+	Hospital = { "Orange buttons ring a bell far away.", "Ring the bell, then walk the other way.", "Every button has one partner." },
+	Prison = { "Levers drop the gates. Cut it off!", "Drop a gate on its head and it is stunned.", "Locked out? The lever opens it, too." },
+	Mansion = { "Some paintings are doors. Hunters cannot follow.", "Red eyes? Something waits on the other side.", "Every painting leads to one other." },
+	Station = { "Violet floor: no gravity. Jump and float.", "Hunters lose their grip in violet rooms.", "It blinks first. Get in, or get out." },
 } :: { [string]: { string } }
 
 RunText.Chatter = {

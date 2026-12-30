@@ -281,6 +281,20 @@ function CreatureService.Fake(count: number): { Model }
 	return list
 end
 
+-- How well feet grip at this spot: 1 is normal. Set while some rooms have no gravity, see PlaceService.
+CreatureService.Drag = nil :: ((number, number) -> number)?
+
+-- Is something close after this player right now?
+function CreatureService.Chased(id: number, x: number, z: number, near: number): boolean
+	for _, hunter in if scene then scene.hunters else {} do
+		local mind = hunter.mind
+		if mind.target == id and BUSY[mind.mode] and Brain.away(mind, { x = x, z = z }) < near then
+			return true
+		end
+	end
+	return false
+end
+
 -- Takes away every copy that this says yes to.
 function CreatureService.Crumble(gone: (Model) -> boolean): number
 	local count = 0
@@ -428,7 +442,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) then
+		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") then
 			local x, z = toMap(root.Position)
 			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
 			local lookX, lookZ, seen = -look.X, look.Z, looks[player]
@@ -570,7 +584,7 @@ local function step(now: Scene)
 		events(fake)
 	end
 	if not now.caught then
-		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1))
+		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1) * (if CreatureService.Drag then CreatureService.Drag(prey.mind.x, prey.mind.z) else 1))
 		if prey.world.hop then
 			local over = if prey.mind.mode == "Run" then SmashService.Top(prey.mind.x, prey.mind.z) else 0
 			prey.mind.over = (prey.mind.over or 0) + (over - (prey.mind.over or 0)) * 0.4
@@ -596,7 +610,7 @@ local function step(now: Scene)
 			think(now, hunter)
 		end
 		local mind = hunter.mind
-		hunter.brain.move(mind, hunter.world, STEP * (now.twists.pace or 1))
+		hunter.brain.move(mind, hunter.world, STEP * (now.twists.pace or 1) * (if CreatureService.Drag then CreatureService.Drag(mind.x, mind.z) else 1))
 		if mind.kind then
 			if mind.kind.climbs then
 				local over = if mind.mode == "Air" then 0 else SmashService.Top(mind.x, mind.z)

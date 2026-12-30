@@ -1,0 +1,56 @@
+--!strict
+-- How each building made of rooms looks. Rooms builds them all from these rows.
+-- Surfaces: the picture under textures/doubleg_run, how many studs it covers sideways, and up when that is not the height of the wall.
+local Styles = {}
+
+export type Surface = { art: string, wide: number, high: number?, color: string }
+export type Style = {
+	mood: string, high: number, open: { Wide: number, Door: number }, -- high: the ceiling. open: how high the openings are
+	wall: Surface, floor: Surface, ceiling: Surface, edge: string, trim: string, -- edge: bare ends of a wall
+	glow: string, lamp: Vector3, -- colour and size of the lamps
+	exit: string, names: boolean?, -- what the mint signs say. names: signs with the names of the rooms
+	map: string, -- over the floor plan opposite the capsule
+	puddles: number?, soft: boolean?, wobble: boolean?, -- soft: carpet. wobble: shift the pictures, so nobody sees the same stain in every room
+	hang: { string }, at: { [string]: number }, -- what hangs on long walls, and how high
+}
+
+Styles.List = {
+	Backrooms = {
+		mood = "Office", high = 12, open = { Wide = 10.5, Door = 8.5 }, puddles = 0.4, soft = true, wobble = true,
+		wall = { art = "OfficeSurfacePaper", wide = 12, color = "CBC688" }, floor = { art = "OfficeSurfaceCarpet", wide = 40, color = "958B5E" }, ceiling = { art = "OfficeSurfaceTiles", wide = 16, color = "A8A47C" },
+		edge = "9D9865", trim = "6B6742", glow = "F3F0B4", lamp = Vector3.new(8, 0.2, 4), exit = "WAY OUT", map = "FLOOR PLAN",
+		hang = { "WallClock", "WallPhone", "WallNotice", "WallSocket", "WallSocket", "WallVent", "WallNotice" }, at = { WallClock = 8.4, WallPhone = 5, WallNotice = 5.6, WallSocket = 1.5, WallVent = 10 },
+	},
+	School = {
+		mood = "School", high = 14, open = { Wide = 12, Door = 8.5 }, names = true,
+		wall = { art = "PlaceSurfaceSchoolWall", wide = 14, color = "F3E3BC" }, floor = { art = "PlaceSurfaceSchoolFloor", wide = 16, high = 16, color = "D8B98C" }, ceiling = { art = "OfficeSurfaceTiles", wide = 16, color = "CFC8B4" },
+		edge = "C9B98F", trim = "7A3B2E", glow = "FFE7B0", lamp = Vector3.new(9, 0.2, 2.4), exit = "HOME TIME", map = "FIND YOUR CLASS",
+		hang = { "SchoolClock", "PaperStars", "PaperStars", "FireAlarm", "CoatHooks", "HallPoster", "SchoolBell" }, at = { SchoolClock = 9, PaperStars = 6.4, FireAlarm = 5, CoatHooks = 5, HallPoster = 5.4, SchoolBell = 9.6 },
+	},
+	Hospital = {
+		mood = "Hospital", high = 13, open = { Wide = 12, Door = 8.5 }, names = true,
+		wall = { art = "PlaceSurfaceHospitalWall", wide = 13, color = "DDEDEA" }, floor = { art = "PlaceSurfaceHospitalFloor", wide = 20, high = 20, color = "B9CFCC" }, ceiling = { art = "OfficeSurfaceTiles", wide = 16, color = "C5D0CF" },
+		edge = "B4C8C5", trim = "3E8F8B", glow = "E2FFF8", lamp = Vector3.new(8, 0.2, 4), exit = "DISCHARGE", map = "YOU ARE A PATIENT",
+		hang = { "EyeChart", "GloveBoxes", "WallMonitor", "SoapBox", "ClinicPoster", "WallMonitor" }, at = { EyeChart = 5.6, GloveBoxes = 5, WallMonitor = 6.4, SoapBox = 4.4, ClinicPoster = 5.6 },
+	},
+	Prison = {
+		mood = "Prison", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.2,
+		wall = { art = "PlaceSurfacePrisonWall", wide = 15, color = "A9AFAE" }, floor = { art = "ShopSurfaceConcrete", wide = 24, high = 24, color = "7E8482" }, ceiling = { art = "ShopSurfaceConcrete", wide = 24, high = 24, color = "6E7473" },
+		edge = "8A9190", trim = "D07A2C", glow = "FFF1CF", lamp = Vector3.new(6, 0.3, 2), exit = "PAROLE", map = "NO WAY OUT",
+		hang = { "SirenLight", "WallCamera", "TallyMarks", "TallyMarks", "RulesBoard", "HeightChart" }, at = { SirenLight = 10.4, WallCamera = 10.6, TallyMarks = 5, RulesBoard = 6, HeightChart = 4.2 },
+	},
+	Mansion = {
+		mood = "Mansion", high = 17, open = { Wide = 13, Door = 9 }, names = true,
+		wall = { art = "PlaceSurfaceMansionWall", wide = 17, color = "8E4A58" }, floor = { art = "PlaceSurfaceMansionFloor", wide = 18, high = 18, color = "9C6A42" }, ceiling = { art = "PlaceSurfaceMansionCeiling", wide = 20, high = 20, color = "6F5546" },
+		edge = "5A3420", trim = "4A2B1B", glow = "FFC67A", lamp = Vector3.new(4, 0.5, 4), exit = "FRONT DOOR", map = "FAMILY SEAT",
+		hang = { "Portrait", "Portrait", "OvalMirror", "WallCandle", "WallCandle", "Antlers", "Tapestry" }, at = { Portrait = 7, OvalMirror = 6.6, WallCandle = 6.4, Antlers = 9.6, Tapestry = 7 },
+	},
+	Station = {
+		mood = "Station", high = 13, open = { Wide = 12, Door = 8.5 }, names = true,
+		wall = { art = "PlaceSurfaceStationWall", wide = 13, color = "BFC9D6" }, floor = { art = "PlaceSurfaceStationFloor", wide = 10, high = 10, color = "7F8DA0" }, ceiling = { art = "PlaceSurfaceStationFloor", wide = 10, high = 10, color = "59657A" },
+		edge = "8E9AAA", trim = "E08A34", glow = "D6ECFF", lamp = Vector3.new(10, 0.2, 1.4), exit = "AIRLOCK", map = "DECK PLAN",
+		hang = { "StationScreen", "StationVent", "StationSign", "StationPort", "StationPort", "StationKit" }, at = { StationScreen = 6.2, StationVent = 9.6, StationSign = 6, StationPort = 6.6, StationKit = 5 },
+	},
+} :: { [string]: Style }
+
+return Styles
