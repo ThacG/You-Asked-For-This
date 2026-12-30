@@ -18,6 +18,7 @@ SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": 
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
 sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality")]
 import gate
+import sounds
 from dress import item, mesh_bytes
 from studio_folder import textures
 
@@ -97,8 +98,8 @@ def main():
         shutil.copyfile(f, dst / f"FilmFx{f.name}")
     for name, art in {"City": "CityA", "Wood": "Wood", "WoodDark": "WoodDark", "Desk": "Desk", "Cork": "Cork"}.items():
         shutil.copyfile(ROOT / f"assets/.local/BossDesk/textures/{art}.png", dst / f"Film{name}.png")
-    for f in (LOCAL / "Film/audio").glob("*.mp3"):
-        shutil.copyfile(f, dst / f.name)
+    for where in (LOCAL / "Film/audio", LOCAL / "audio", ROOT / "assets/.local/Music"):
+        sounds.stage(where, dst)
     for f in (ROOT / "vfx/SpaceSky/baked").glob("*.png"):           # six faces per sky, Ft has a second one for when the crew is parked
         shutil.copyfile(f, dst / f"{f.stem if f.stem.startswith('Planet') else 'Sky' + f.stem}.png")
     for f in (ROOT / "vfx/ShopSurfaces/baked").glob("*.png"):
@@ -109,8 +110,6 @@ def main():
         shutil.copyfile(f, dst / f"PlaceSurface{f.name}")
     for f in (ROOT / "vfx/CapsuleRun/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"Fx{f.name}")
-    for f in (LOCAL / "audio").glob("*.mp3"):
-        shutil.copyfile(f, dst / f.name)
     n = 1 + max([int(f.stem[4:]) for f in dst.glob("Room*.rbxmx")] or [0])
     for f in dst.glob("Room*.rbxmx"):
         f.unlink()

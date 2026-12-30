@@ -100,5 +100,59 @@
    "clean": 9.0
   },
   "stamp": "db82bbe3919c"
+ },
+ "Concept_HUD_A.jpg": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "the three round buttons stand higher than a thumb rests, so the game puts them around the jump button",
+   "empty fourth bay still has a price tag"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "cc9705a50b3d"
+ },
+ "Concept_Paper_A.jpg": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "tall sheet, so on a phone it has to become wide",
+   "TODAYS without an apostrophe, the game writes TODAY'S"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "b9735f359247"
+ },
+ "Concept_Panels_A.jpg": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "domes and curled paper need many frames in the game, so they are built flatter",
+   "the tall sheet has to be split into three separate screens"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.5,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.5
+  },
+  "stamp": "5b49d4490795"
  }
 }

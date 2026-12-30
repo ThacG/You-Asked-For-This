@@ -3,6 +3,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Client = script.Parent.Parent
+local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
 local State = require(Client:WaitForChild("State"))
@@ -10,24 +11,35 @@ local Ui = require(Client:WaitForChild("Ui"))
 
 local ScreenController = {}
 local text, box = Kit.text, Kit.box
-local DAMAGE = { "GOOD AS NEW", "SCRATCHED", "DENTED", "HELD BY TAPE" }
+local CENTER = Enum.TextXAlignment.Center
+local DAMAGE = { { "GOOD AS NEW", "good" }, { "SCRATCHED", "good" }, { "DENTED", "warn" }, { "HELD BY TAPE", "danger" } }
+local W, H = 216, 300 -- 3.6 x 5 studs with 60 pixels each
+local RED = Color3.fromHex("A8232B")
 
 local function surface(part: BasePart): SurfaceGui
-	return Ui.make("SurfaceGui", { Name = "Screen", Face = Enum.NormalId.Front, SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud, PixelsPerStud = 60, LightInfluence = 0, MaxDistance = 70 }, part)
+	return Ui.make("SurfaceGui", { Name = "Screen", Face = Enum.NormalId.Front, SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud, PixelsPerStud = 60, LightInfluence = 0, Brightness = 0.9, MaxDistance = 70, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, part)
 end
 
+-- Left: the contract as a paper on a steel board
 local function board(part: BasePart): () -> ()
 	local gui = surface(part)
-	text(gui, "CONTRACT", 14, 10, 190, 26, 24, Kit.YELLOW)
+	Hardware.steel(gui, 3, 3, W - 6, H - 12)
+	local paper = Hardware.paper(gui, 20, 34, W - 40, H - 62, 11)
+	Hardware.clip(gui, W / 2, 38, 76)
 	local lines = {}
-	for i = 1, 6 do
-		lines[i] = text(gui, "", 14, 10 + i * 38, 190, 36, 22, if i == 1 then Kit.IVORY else Kit.WHITE)
-		lines[i].TextWrapped, lines[i].TextScaled = true, true
-		Ui.make("UITextSizeConstraint", { MaxTextSize = if i == 1 then 28 else 22 }, lines[i])
+	for i, at in { { 14, 58, 25 }, { 78, 24, 19 }, { 110, 24, 18 }, { 134, 24, 18 }, { 168, 26, 17 }, { 196, 26, 17 } } do
+		local line = text(paper, "", 12, at[1] + 6, W - 64, at[2], at[3], if i > 4 then RED else Hardware.INK)
+		line.TextWrapped, line.TextScaled, line.ZIndex = true, true, 5
+		Ui.make("UITextSizeConstraint", { MaxTextSize = at[3] }, line)
+		lines[i] = line
 	end
+	local rule = box(paper, 12, 109, W - 64, 2, Hardware.INK)
+	rule.ZIndex = 5
 	return function()
 		local sheet = State.list("Sheet")
+		rule.Visible = sheet ~= nil
 		if not sheet or State.get("Phase") == "Reveal" then -- the paper comes first
+			rule.Visible = false
 			for i, line in lines do
 				line.Text = if i == 1 then "NOT WRITTEN YET" elseif i == 2 then "That is your job." else ""
 			end
@@ -39,33 +51,42 @@ local function board(part: BasePart): () -> ()
 		lines[4].Text = `Time {RunText.clock(sheet.seconds)}`
 		for i = 1, 2 do
 			local twist = sheet.twists[i]
-			lines[4 + i].Text, lines[4 + i].TextColor3 = if twist then RunText.Twists[twist].name else "", Kit.YELLOW
+			lines[4 + i].Text = if twist then `! {RunText.Twists[twist].name}` else ""
 		end
 	end
 end
 
+-- Right: the instruments of the capsule
 local function status(part: BasePart): () -> ()
 	local gui = surface(part)
-	text(gui, "DEPTH", 14, 10, 100, 26, 24, Kit.YELLOW)
-	local depth = text(gui, "", 120, 4, 84, 40, 40, Kit.IVORY, Enum.TextXAlignment.Right)
-	text(gui, "DANGER", 14, 54, 190, 22, 18, Kit.MINT)
-	local bars = {}
-	for i = 1, 5 do
-		bars[i] = box(gui, 14 + (i - 1) * 39, 80, 33, 22, Kit.RED, 4)
+	local desk = Hardware.steel(gui, 3, 3, W - 6, H - 12)
+	local function window(y: number, h: number, words: string): Frame
+		text(desk, words, 18, y, W - 42, 20, 16, Kit.IVORY, CENTER)
+		return Hardware.window(desk, 18, y + 20, W - 42, h)
 	end
-	text(gui, "LOOT AT RISK", 14, 118, 190, 22, 18, Kit.MINT)
-	local risk = text(gui, "", 14, 140, 190, 46, 42, Kit.YELLOW)
-	text(gui, "CAPSULE", 14, 202, 190, 22, 18, Kit.MINT)
-	local shape = text(gui, "", 14, 224, 190, 26, 21, Kit.IVORY)
+	local depth = text(window(6, 46, "DEPTH"), "", 0, 0, W - 48, 40, 38, Kit.YELLOW, CENTER)
+	local rail, lamps = window(76, 32, "DANGER"), {}
+	for i = 1, 5 do
+		lamps[i] = Hardware.lamp(rail, UDim2.new(i / 5 - 0.1, 0, 0.5, 0), 20)
+	end
+	local risk = text(window(132, 48, "LOOT AT RISK"), "", 0, 0, W - 48, 42, 36, Kit.YELLOW, CENTER)
+	text(desk, "CAPSULE", 18, 204, W - 42, 20, 16, Kit.IVORY, CENTER)
+	local tag = Hardware.tag(desk, 14, 228, W - 34, 38, 10, 3, 2)
+	local lamp = Hardware.lamp(tag, UDim2.fromOffset(28, 18), 22)
+	local shape = text(tag, "", 44, 0, W - 84, 34, 17, Hardware.INK)
+	shape.TextScaled, shape.ZIndex = true, 5
+	Ui.make("UITextSizeConstraint", { MaxTextSize = 17 }, shape)
 	return function()
 		local now, sheet = State.get("Depth") or 1, State.list("Sheet")
 		depth.Text = tostring(now)
 		local danger = math.clamp((sheet and sheet.threats or 0) + (sheet and #sheet.twists or 0), 0, 5)
-		for i, bar in bars do
-			bar.BackgroundTransparency = if i <= danger then 0 else 0.8
+		for i, item in lamps do
+			item.set(if i <= danger then Kit.RED else Hardware.STEEL_DARK, if i <= danger then "Bang" else nil)
 		end
 		risk.Text = RunText.money((State.get("Risk") or 0) + (State.get("Pot") or 0))
-		shape.Text = DAMAGE[math.min(State.get("Damage") or 0, 3) + 1]
+		local state = DAMAGE[math.min(State.get("Damage") or 0, 3) + 1]
+		shape.Text = state[1]
+		lamp.set(Kit.Signal[state[2]], if state[2] == "good" then "Tick" else "Bang")
 	end
 end
 

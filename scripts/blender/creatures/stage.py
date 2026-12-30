@@ -13,6 +13,7 @@ LOCAL = ROOT / "assets/.local/Creatures"
 FOLDER = "doubleg_run"
 sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality")]
 import gate
+import sounds
 from dress import item, mesh_bytes
 from studio_folder import textures
 
@@ -70,8 +71,7 @@ def main():
         stale.unlink()
     shutil.copyfile(colours, dst / palette)
     shutil.copyfile(colours, dst / "CreaturePalette.png")                          # for the capsule and the loot
-    for f in (LOCAL / "audio").glob("*.mp3"):
-        shutil.copyfile(f, dst / f.name)
+    sounds.stage(LOCAL / "audio", dst)
     n = 1 + max([int(f.stem[6:]) for f in dst.glob("Pieces*.rbxmx")] or [0])
     for f in dst.glob("Pieces*.rbxmx"):
         f.unlink()

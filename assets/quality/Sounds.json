@@ -1,0 +1,4611 @@
+{
+ "AlienChatter": {
+  "kind": "sound",
+  "brief": "a small alien talking excitedly, strange and creepy",
+  "words": "an alien talking",
+  "kin": [],
+  "older": "22226e157416",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "22226e157416",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a witch cackling 91%, not like an alien talking"
+   ]
+  }
+ },
+ "Backrooms": {
+  "kind": "music",
+  "brief": "lonely and unsettling endless empty yellow office, a worn-out piano tape through a wall, a loop",
+  "words": "lonely detuned worn-out piano music",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "236c01d5c2b0",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "BatsSwarm": {
+  "kind": "sound",
+  "brief": "a swarm of bats flapping and squeaking around the head",
+  "words": "a swarm of bats squeaking and flapping",
+  "kin": [],
+  "older": "3bcf5b5d2a68",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "3bcf5b5d2a68",
+   "marks": {
+    "recognise": 3,
+    "loud": 7.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a snake hissing 100%, not like a swarm of bats squeaking and flapping",
+    "too quiet, 0.16 of 1 at its loudest"
+   ]
+  }
+ },
+ "Beach": {
+  "kind": "music",
+  "brief": "relaxed on top and threatening below, a beach at night, a loop",
+  "words": "threatening surf guitar music",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "6ff633fc2401",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "BearRoar": {
+  "kind": "sound",
+  "brief": "a huge angry grizzly bear roaring at the player",
+  "words": "a big bear roaring",
+  "kin": [
+   "a bear growling"
+  ],
+  "scary": true,
+  "older": "f27e9a48c334",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "f27e9a48c334",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 8.5
+   },
+   "faults": []
+  }
+ },
+ "BearSlam": {
+  "kind": "sound",
+  "brief": "a grizzly bear slamming its paws on the ground, a heavy shock",
+  "words": "a heavy body slamming on the ground",
+  "kin": [
+   "a cannon",
+   "an explosion"
+  ],
+  "scary": true,
+  "older": "92d2c956cd3d",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "92d2c956cd3d",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "BeesAngry": {
+  "kind": "sound",
+  "brief": "a swarm of angry bees attacking",
+  "words": "a swarm of angry bees",
+  "kin": [
+   "an insect buzzing"
+  ],
+  "older": "d0c9123a8fe6",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "d0c9123a8fe6",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "BeesBuzz": {
+  "kind": "loop",
+  "brief": "a swarm of bees humming nearby, a loop",
+  "words": "a swarm of bees",
+  "kin": [
+   "an insect buzzing"
+  ],
+  "older": "84143c66bd75",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "84143c66bd75",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 3,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.03 of 1 at its loudest"
+   ]
+  }
+ },
+ "Blast": {
+  "kind": "sound",
+  "brief": "a small capsule launching from a pad in the lobby",
+  "words": "a rocket launch",
+  "kin": [
+   "a rocket launch"
+  ],
+  "older": "cb378dab1568",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "cb378dab1568",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "BoneThrow": {
+  "kind": "sound",
+  "brief": "a heavy bone or rock thrown hard, a spinning whoosh",
+  "words": "a whoosh of something thrown",
+  "kin": [
+   "a whoosh"
+  ],
+  "older": "f75091944f1f",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "f75091944f1f",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "CallBell": {
+  "kind": "sound",
+  "brief": "a small desk bell pressed once",
+  "words": "a small desk bell",
+  "kin": [
+   "a bell ringing"
+  ],
+  "older": "38e48fc1c80d",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "38e48fc1c80d",
+   "marks": {
+    "recognise": 3,
+    "loud": 5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a sword 100%, not like a small desk bell",
+    "too quiet, 0.09 of 1 at its loudest"
+   ]
+  }
+ },
+ "CannonFire": {
+  "kind": "sound",
+  "brief": "a circus cannon firing, big boom with a funny touch",
+  "words": "a cannon firing",
+  "kin": [
+   "a cannon",
+   "an explosion"
+  ],
+  "older": "0cadf15ccf97",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "0cadf15ccf97",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 100%, not like a cannon firing"
+   ]
+  }
+ },
+ "CannonFly": {
+  "kind": "sound",
+  "brief": "a person flying through the air after a cannon shot, whoosh and wind",
+  "words": "a whoosh of a person flying past",
+  "kin": [
+   "a whoosh"
+  ],
+  "older": "061aa6c49e40",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "061aa6c49e40",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a flute 83%, not like a whoosh of a person flying past"
+   ]
+  }
+ },
+ "Capsule": {
+  "kind": "music",
+  "brief": "slightly awkward, cheerful elevator bossa nova in the capsule between two jobs, a loop",
+  "words": "cheerful bossa nova elevator music",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "5c72e7ef9706",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "CarBump": {
+  "kind": "sound",
+  "brief": "a car hits a person lightly, thump and a bit of brakes",
+  "words": "a car bumping into something",
+  "kin": [],
+  "older": "d188d03e505b",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "d188d03e505b",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 84%, not like a car bumping into something"
+   ]
+  }
+ },
+ "CarPass": {
+  "kind": "sound",
+  "brief": "a car driving past quickly on a city street",
+  "words": "a car driving past",
+  "kin": [
+   "a car engine revving",
+   "a truck driving"
+  ],
+  "older": "141e1fceab88",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "141e1fceab88",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Castle": {
+  "kind": "music",
+  "brief": "dark, old and slightly pompous medieval stealth music in a castle, a loop",
+  "words": "dark medieval music with flute",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "eab28e9f61ed",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "CatCaught": {
+  "kind": "sound",
+  "brief": "a cat complaining because it was picked up",
+  "words": "a cat complaining",
+  "kin": [
+   "a cat meowing"
+  ],
+  "older": "7fcb7cc89c71",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "7fcb7cc89c71",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "CatHiss": {
+  "kind": "sound",
+  "brief": "a cat hissing angrily",
+  "words": "a cat hissing",
+  "kin": [],
+  "older": "1d7e97df4a84",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "1d7e97df4a84",
+   "marks": {
+    "recognise": 3,
+    "loud": 5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a pig grunting 72%, not like a cat hissing",
+    "too quiet, 0.06 of 1 at its loudest"
+   ]
+  }
+ },
+ "CatMeow": {
+  "kind": "sound",
+  "brief": "a normal cute meow of a cat",
+  "words": "a cat meowing",
+  "kin": [
+   "a cat meowing"
+  ],
+  "older": "820758c0cb7a",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "820758c0cb7a",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 7.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.14 of 1 at its loudest"
+   ]
+  }
+ },
+ "CatPurr": {
+  "kind": "loop",
+  "brief": "a cat purring, a loop",
+  "words": "a cat purring",
+  "kin": [],
+  "older": "07dffa46f76f",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "07dffa46f76f",
+   "marks": {
+    "recognise": 9,
+    "loud": 5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.08 of 1 at its loudest"
+   ]
+  }
+ },
+ "CatYowl": {
+  "kind": "sound",
+  "brief": "a scared cat yowling as it runs away",
+  "words": "a scared cat yowling",
+  "kin": [
+   "a cat meowing"
+  ],
+  "older": "1f540676d192",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "1f540676d192",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "CatapultThrow": {
+  "kind": "sound",
+  "brief": "a wooden medieval catapult releasing, creak, thud and whoosh",
+  "words": "a wooden catapult being released",
+  "kin": [
+   "wood breaking",
+   "a whoosh"
+  ],
+  "older": "f4c5be22218f",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "f4c5be22218f",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 97%, not like a wooden catapult being released"
+   ]
+  }
+ },
+ "Chase": {
+  "kind": "music",
+  "brief": "a monster is chasing the player: frantic, dangerous and funny at once, full energy all the time, a loop",
+  "words": "frantic fast chase music",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "6b4c162d7eb4",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ChestLoot": {
+  "kind": "sound",
+  "brief": "a wooden treasure chest opening with coins inside",
+  "words": "a wooden treasure chest opening with coins",
+  "kin": [
+   "a door creaking",
+   "keys jingling"
+  ],
+  "older": "6fddfc08897d",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "6fddfc08897d",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ChickenCaught": {
+  "kind": "sound",
+  "brief": "a chicken squawking because it was caught",
+  "words": "a chicken squawking",
+  "kin": [
+   "a rooster crowing"
+  ],
+  "older": "55a2186c2066",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "55a2186c2066",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a monkey screaming 49%, not like a chicken squawking"
+   ]
+  }
+ },
+ "ChickenCluck": {
+  "kind": "sound",
+  "brief": "a chicken clucking calmly",
+  "words": "a chicken clucking",
+  "kin": [
+   "a rooster crowing"
+  ],
+  "older": "2970749035de",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "2970749035de",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ChickenPant": {
+  "kind": "sound",
+  "brief": "an exhausted chicken panting, comical",
+  "words": "a chicken panting",
+  "kin": [],
+  "older": "a9afe4c1b6d9",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "a9afe4c1b6d9",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a witch cackling 96%, not like a chicken panting"
+   ]
+  }
+ },
+ "ChickenSquawk": {
+  "kind": "sound",
+  "brief": "a frightened chicken squawking and flapping",
+  "words": "a frightened chicken squawking",
+  "kin": [
+   "a rooster crowing"
+  ],
+  "older": "871e5631f0a1",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "871e5631f0a1",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ChickenStartle": {
+  "kind": "sound",
+  "brief": "a chicken startled for a moment, one short cluck",
+  "words": "a chicken clucking once",
+  "kin": [
+   "a rooster crowing"
+  ],
+  "older": "7fd12076050c",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "7fd12076050c",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Circus": {
+  "kind": "music",
+  "brief": "creepy and comical music of an abandoned circus at night, slow and broken, a loop",
+  "words": "creepy circus organ music",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "b6b0de2be7a2",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "6 of our other tracks fit 'creepy circus organ music' better"
+   ]
+  }
+ },
+ "City": {
+  "kind": "music",
+  "brief": "cool, sneaky, slightly nervous jazz in a city at night, a loop",
+  "words": "cool sneaky jazz with drums",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "1d7f96fad66a",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Clock": {
+  "kind": "sound",
+  "brief": "an old alarm clock ticking and ringing shortly",
+  "words": "an old alarm clock ticking and ringing",
+  "kin": [
+   "a clock ticking",
+   "a bell ringing"
+  ],
+  "older": "1c974b8f66cb",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "1c974b8f66cb",
+   "marks": {
+    "recognise": 3,
+    "loud": 5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like glass breaking 86%, not like an old alarm clock ticking and ringing",
+    "too quiet, 0.09 of 1 at its loudest"
+   ]
+  }
+ },
+ "ClownGiggle": {
+  "kind": "sound",
+  "brief": "an evil clown giggling, creepy",
+  "words": "an evil clown giggling",
+  "kin": [
+   "an evil laugh",
+   "a witch cackling",
+   "a woman laughing"
+  ],
+  "scary": true,
+  "older": "f7155f8264a9",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "f7155f8264a9",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 4
+   },
+   "faults": [
+    "sounds small"
+   ]
+  }
+ },
+ "ClownHonk": {
+  "kind": "sound",
+  "brief": "a clown nose horn honking once",
+  "words": "a clown horn honking",
+  "kin": [
+   "a car horn"
+  ],
+  "older": "54a0218e42fb",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "54a0218e42fb",
+   "marks": {
+    "recognise": 3,
+    "loud": 7.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a violin 99%, not like a clown horn honking",
+    "too quiet, 0.16 of 1 at its loudest"
+   ]
+  }
+ },
+ "ClownJingle": {
+  "kind": "sound",
+  "brief": "small bells and a music box of a creepy clown",
+  "words": "a music box",
+  "kin": [
+   "a bell ringing",
+   "keys jingling"
+  ],
+  "older": "9a20621213a9",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "9a20621213a9",
+   "marks": {
+    "recognise": 9,
+    "loud": 7.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.18 of 1 at its loudest"
+   ]
+  }
+ },
+ "ClownPop": {
+  "kind": "sound",
+  "brief": "a balloon popping loudly with confetti",
+  "words": "a balloon popping",
+  "kin": [
+   "a balloon popping",
+   "a gunshot"
+  ],
+  "older": "c49f012178b5",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "c49f012178b5",
+   "marks": {
+    "recognise": 3,
+    "loud": 7.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a crocodile hissing 92%, not like a balloon popping",
+    "too quiet, 0.17 of 1 at its loudest"
+   ]
+  }
+ },
+ "ClownStep": {
+  "kind": "sound",
+  "brief": "one squeaky step of an oversized clown shoe",
+  "words": "a squeaky toy shoe",
+  "kin": [],
+  "older": "bf6b64761d89",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "bf6b64761d89",
+   "marks": {
+    "recognise": 3,
+    "loud": 7.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like heavy footsteps 89%, not like a squeaky toy shoe",
+    "too quiet, 0.14 of 1 at its loudest"
+   ]
+  }
+ },
+ "CoinJingle": {
+  "kind": "sound",
+  "brief": "a handful of coins jingling",
+  "words": "coins jingling",
+  "kin": [
+   "keys jingling"
+  ],
+  "older": "2c4a58bda653",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "2c4a58bda653",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "CowMoo": {
+  "kind": "sound",
+  "brief": "a cow mooing",
+  "words": "a cow mooing",
+  "kin": [
+   "a cow mooing"
+  ],
+  "older": "2c1701362762",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "2c1701362762",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Desert": {
+  "kind": "music",
+  "brief": "wide desert at dusk, treasure hunt with quiet menace, a loop",
+  "words": "mysterious desert music with oud",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "f5f358a5f1f0",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DevilLaugh": {
+  "kind": "sound",
+  "brief": "a deep evil laugh of a devil, demonic and frightening",
+  "words": "a demon laughing",
+  "kin": [
+   "an evil laugh"
+  ],
+  "scary": true,
+  "older": "d5d1e30a83d9",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "d5d1e30a83d9",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 4
+   },
+   "faults": [
+    "sounds small"
+   ]
+  }
+ },
+ "DevilRing": {
+  "kind": "sound",
+  "brief": "a ring of hellfire flaring up on the ground around the player",
+  "words": "fire flaring up",
+  "kin": [
+   "a flamethrower",
+   "fire crackling"
+  ],
+  "older": "25a929fd770e",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "25a929fd770e",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurBreath": {
+  "kind": "sound",
+  "brief": "the T. rex breathing slowly right behind the player, huge wet lungs and a throat rumble, menacing, a loop",
+  "words": "a huge monster growling and breathing",
+  "kin": [
+   "a bear growling"
+  ],
+  "scary": true,
+  "older": "fed2dd885f96",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "e1df044b9559",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurCrash": {
+  "kind": "sound",
+  "brief": "the charging T. rex crashes into shelves and a wall and is dazed",
+  "words": "metal shelves crashing down",
+  "kin": [
+   "metal crashing",
+   "wood breaking",
+   "a building collapsing"
+  ],
+  "older": "b48e596e006a",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "555848ada9cf",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurGrunt": {
+  "kind": "sound",
+  "brief": "the T. rex sniffing around and grumbling, a short very deep growl and snort",
+  "words": "a huge monster growling",
+  "kin": [
+   "a huge dinosaur roaring",
+   "a bear growling"
+  ],
+  "scary": true,
+  "older": "922810dd3e70",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "0624d5143d13",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurGrunt2": {
+  "kind": "sound",
+  "words": "a huge monster growling",
+  "scary": true,
+  "kin": [
+   "a huge dinosaur roaring",
+   "a bear growling"
+  ],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "da991832166b",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurMunch": {
+  "kind": "sound",
+  "brief": "the T. rex tearing and eating meat, wet and heavy",
+  "words": "a predator eating meat",
+  "kin": [
+   "biting and chewing"
+  ],
+  "older": "d9b11373ec4e",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "f9e1cc4f1937",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurMunch2": {
+  "kind": "sound",
+  "words": "a predator eating meat",
+  "kin": [
+   "biting and chewing"
+  ],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "e47a414c100b",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurRoar": {
+  "kind": "sound",
+  "brief": "a gigantic Tyrannosaurus rex roaring close to the player just before it charges, like in a big monster film: deep, raw, ear-splitting, truly terrifying",
+  "words": "a huge dinosaur roaring",
+  "kin": [
+   "a huge dinosaur roaring"
+  ],
+  "scary": true,
+  "older": "741aa7fe707c",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "65bc9979673d",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurRoar2": {
+  "kind": "sound",
+  "words": "a huge dinosaur roaring",
+  "scary": true,
+  "kin": [
+   "a huge dinosaur roaring"
+  ],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "37124a20b111",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurScream": {
+  "kind": "sound",
+  "brief": "the T. rex has just spotted the player: a sudden furious predator scream that makes one jump",
+  "words": "a huge dinosaur roaring",
+  "kin": [
+   "a huge dinosaur roaring"
+  ],
+  "scary": true,
+  "older": "a4ffa37936d9",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "739fe3b4066f",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurScream2": {
+  "kind": "sound",
+  "words": "a huge dinosaur roaring",
+  "scary": true,
+  "kin": [
+   "a huge dinosaur roaring"
+  ],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "72f2ddc256ff",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurSnap": {
+  "kind": "sound",
+  "brief": "the huge jaws of the T. rex snapping shut right beside the player, bone and air",
+  "words": "a huge animal biting",
+  "kin": [
+   "biting and chewing"
+  ],
+  "older": "dbf021e112a3",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "a4ae6a90b96a",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurSnap2": {
+  "kind": "sound",
+  "words": "a huge animal biting",
+  "kin": [
+   "biting and chewing"
+  ],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "1db07b400e52",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurStep": {
+  "kind": "sound",
+  "brief": "one single footstep of a T. rex weighing many tons, an earth-shaking boom",
+  "words": "a heavy giant footstep",
+  "kin": [
+   "an explosion",
+   "a cannon",
+   "a bass drum"
+  ],
+  "scary": true,
+  "older": "b8c813bd6a82",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "d4ba169a11a6",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DinosaurStep2": {
+  "kind": "sound",
+  "words": "a heavy giant footstep",
+  "scary": true,
+  "kin": [
+   "an explosion",
+   "a cannon",
+   "a bass drum"
+  ],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "3d18c9e6ecfe",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DogBark": {
+  "kind": "sound",
+  "brief": "a dog barking twice",
+  "words": "a dog barking",
+  "kin": [
+   "a dog barking"
+  ],
+  "older": "4aa980c9a5a7",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "4aa980c9a5a7",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DogWhine": {
+  "kind": "sound",
+  "brief": "a dog whining sadly",
+  "words": "a dog whining sadly",
+  "kin": [],
+  "older": "6115a50b12dd",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "6115a50b12dd",
+   "marks": {
+    "recognise": 9,
+    "loud": 3,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.03 of 1 at its loudest"
+   ]
+  }
+ },
+ "DragonFire": {
+  "kind": "sound",
+  "brief": "a dragon breathing a long blast of fire",
+  "words": "a dragon breathing fire",
+  "kin": [
+   "a flamethrower"
+  ],
+  "scary": true,
+  "older": "ec9b27f0177c",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "ec9b27f0177c",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DragonRoar": {
+  "kind": "sound",
+  "brief": "a giant ancient dragon roaring, huge and frightening",
+  "words": "a dragon roaring",
+  "kin": [
+   "a dragon roaring"
+  ],
+  "scary": true,
+  "older": "ef5ed03fce73",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "ef5ed03fce73",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DuckQuack": {
+  "kind": "sound",
+  "brief": "a duck quacking",
+  "words": "a duck quacking",
+  "kin": [
+   "a duck quacking"
+  ],
+  "older": "45a11a3b81ef",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "45a11a3b81ef",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FilmArrive": {
+  "kind": "sound",
+  "brief": "capsule doors opening with steam and a friendly bell",
+  "words": "doors opening with steam and a bell",
+  "kin": [
+   "steam hissing",
+   "a bell ringing"
+  ],
+  "older": "63934008992e",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "63934008992e",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 100%, not like doors opening with steam and a bell"
+   ]
+  }
+ },
+ "FilmDrift": {
+  "kind": "loop",
+  "brief": "floating weightless inside a capsule in space, quiet and dreamy",
+  "words": "a calm dreamy space drone",
+  "kin": [
+   "a synthesizer chord",
+   "a machine humming"
+  ],
+  "older": "3219b0f9f919",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "3219b0f9f919",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a car engine revving 84%, not like a calm dreamy space drone"
+   ]
+  }
+ },
+ "FilmLand": {
+  "kind": "sound",
+  "brief": "a rocket capsule braking and landing hard on a moon",
+  "words": "a rocket landing hard",
+  "kin": [
+   "an explosion",
+   "a rocket launch"
+  ],
+  "older": "11ac1e24adee",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "11ac1e24adee",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FilmLaunch": {
+  "kind": "sound",
+  "brief": "a rocket capsule igniting and blasting off",
+  "words": "a rocket launch",
+  "kin": [
+   "a rocket launch",
+   "a flamethrower"
+  ],
+  "older": "4d97e120cc38",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "4d97e120cc38",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FilmSeal": {
+  "kind": "sound",
+  "brief": "the heavy steel doors of a capsule slamming shut and locking",
+  "words": "heavy steel doors slamming shut",
+  "kin": [
+   "metal crashing",
+   "a door slamming"
+  ],
+  "older": "32a9e7860d71",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "32a9e7860d71",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FilmTear": {
+  "kind": "sound",
+  "brief": "a hole in space tearing open",
+  "words": "space tearing open",
+  "kin": [
+   "an electric zap",
+   "thunder"
+  ],
+  "older": "09054f7d5c4f",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "09054f7d5c4f",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Film_1": {
+  "kind": "music",
+  "brief": "a 12 second film cue for a space launch: tense countdown, big heroic blast-off at 2 seconds, weightless calm at 6, wild landing at 8, final hit and a polite bell",
+  "words": "heroic orchestral film music for a rocket launch",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "c29192701a4d",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Film_2": {
+  "kind": "music",
+  "brief": "a 12 second film cue for a space launch: tense countdown, big heroic blast-off at 2 seconds, weightless calm at 6, wild landing at 8, final hit and a polite bell",
+  "words": "heroic orchestral film music for a rocket launch",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "727f8c5d2e2b",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FireLight": {
+  "kind": "sound",
+  "brief": "a campfire being lit, a match and flames catching",
+  "words": "a match lighting a fire",
+  "kin": [
+   "fire crackling"
+  ],
+  "older": "9a12b40fdd9a",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "9a12b40fdd9a",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FireLoop": {
+  "kind": "loop",
+  "brief": "a crackling campfire, a loop",
+  "words": "a crackling campfire",
+  "kin": [
+   "fire crackling"
+  ],
+  "older": "efe4217607e0",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "efe4217607e0",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FlaskSmash": {
+  "kind": "sound",
+  "brief": "a glass flask of potion thrown and smashed, with bubbling",
+  "words": "a glass bottle smashing",
+  "kin": [
+   "glass breaking"
+  ],
+  "older": "531a8f489497",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "531a8f489497",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Forest": {
+  "kind": "music",
+  "brief": "mysterious folk music in a moonlit forest, a loop",
+  "words": "mysterious folk music with flute",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "0b3d27f71bb0",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FrogRibbit": {
+  "kind": "sound",
+  "brief": "a frog croaking once",
+  "words": "a frog croaking",
+  "kin": [
+   "a frog croaking"
+  ],
+  "older": "05d818db79b1",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "05d818db79b1",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 5
+   },
+   "faults": [
+    "sounds like a duck quacking 100%, not like a frog croaking",
+    "cut off at the end"
+   ]
+  }
+ },
+ "FuseHiss": {
+  "kind": "sound",
+  "brief": "a burning fuse hissing",
+  "words": "a burning fuse hissing",
+  "kin": [
+   "steam hissing",
+   "fire crackling"
+  ],
+  "older": "717edfcf558d",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "717edfcf558d",
+   "marks": {
+    "recognise": 3,
+    "loud": 5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 65%, not like a burning fuse hissing",
+    "too quiet, 0.1 of 1 at its loudest"
+   ]
+  }
+ },
+ "GateBonk": {
+  "kind": "sound",
+  "brief": "somebody bumping into a closed iron gate",
+  "words": "a hit on an iron gate",
+  "kin": [
+   "metal crashing",
+   "a gong"
+  ],
+  "older": "487ae1307971",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "487ae1307971",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.08 of 1 at its loudest"
+   ]
+  }
+ },
+ "GateSlam": {
+  "kind": "sound",
+  "brief": "a heavy iron castle gate slamming down",
+  "words": "a heavy iron gate slamming down",
+  "kin": [
+   "metal crashing",
+   "a door slamming"
+  ],
+  "older": "3dc2331b9fc6",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "3dc2331b9fc6",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "GhostBoo": {
+  "kind": "sound",
+  "brief": "a ghost suddenly appearing with a frightening shriek",
+  "words": "a ghost shrieking",
+  "kin": [
+   "a ghost wailing"
+  ],
+  "scary": true,
+  "older": "0cbbb1bdfb5c",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "0cbbb1bdfb5c",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 8.5
+   },
+   "faults": [
+    "sounds like a trombone 99%, not like a ghost shrieking"
+   ]
+  }
+ },
+ "GhostMoan": {
+  "kind": "sound",
+  "brief": "a ghost moaning far away in an old house, eerie",
+  "words": "a ghost moaning",
+  "kin": [
+   "a ghost wailing",
+   "a wolf howling"
+  ],
+  "scary": true,
+  "older": "36949b29c720",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "36949b29c720",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 7.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 4
+   },
+   "faults": [
+    "sounds small",
+    "too quiet, 0.15 of 1 at its loudest"
+   ]
+  }
+ },
+ "GhostWail": {
+  "kind": "sound",
+  "brief": "a ghost wailing as it reaches through the player",
+  "words": "a ghost wailing",
+  "kin": [
+   "a ghost wailing"
+  ],
+  "scary": true,
+  "older": "0c493b1a9ad6",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "0c493b1a9ad6",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 8.5
+   },
+   "faults": [
+    "sounds like a whoosh 100%, not like a ghost wailing"
+   ]
+  }
+ },
+ "Giant": {
+  "kind": "music",
+  "brief": "a building-sized monster stands outside: vintage giant monster film music, heavy and overwhelming, a loop",
+  "words": "heavy brass monster movie music",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "17e5d5de26c8",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Globe": {
+  "kind": "sound",
+  "brief": "an old globe spinning",
+  "words": "an old globe spinning",
+  "kin": [],
+  "older": "fe031b6b9673",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "fe031b6b9673",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like glass breaking 100%, not like an old globe spinning"
+   ]
+  }
+ },
+ "GorillaRoar": {
+  "kind": "sound",
+  "brief": "a huge gorilla roaring and drumming on its chest",
+  "words": "a gorilla roaring and drumming on its chest",
+  "kin": [],
+  "scary": true,
+  "older": "4fa3084ffc85",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "4fa3084ffc85",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 4
+   },
+   "faults": [
+    "sounds like a cow mooing 98%, not like a gorilla roaring and drumming on its chest",
+    "sounds small"
+   ]
+  }
+ },
+ "GravityOff": {
+  "kind": "sound",
+  "brief": "gravity being switched off on a space station, power going down and a floating feeling",
+  "words": "a machine powering down",
+  "kin": [],
+  "older": "120a1bf857ee",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "120a1bf857ee",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "GravityOn": {
+  "kind": "sound",
+  "brief": "gravity being switched on again, power going up and things dropping",
+  "words": "a machine powering up",
+  "kin": [],
+  "older": "ff5af280946c",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "ff5af280946c",
+   "marks": {
+    "recognise": 3,
+    "loud": 7.5,
+    "real": 7.5,
+    "clean": 5
+   },
+   "faults": [
+    "sounds like an electric zap 100%, not like a machine powering up",
+    "too quiet, 0.18 of 1 at its loudest",
+    "cut off at the end"
+   ]
+  }
+ },
+ "Hospital": {
+  "kind": "music",
+  "brief": "cold, sterile, uneasy music in an abandoned hospital, a loop",
+  "words": "cold uneasy drone music",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "e3b94fccd1db",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "IceBreak": {
+  "kind": "sound",
+  "brief": "a person breaking out of a block of ice",
+  "words": "ice breaking",
+  "kin": [
+   "glass breaking"
+  ],
+  "older": "77605deaa4c2",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "77605deaa4c2",
+   "marks": {
+    "recognise": 3,
+    "loud": 7.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like rustling paper 100%, not like ice breaking",
+    "too quiet, 0.18 of 1 at its loudest"
+   ]
+  }
+ },
+ "IceFreeze": {
+  "kind": "sound",
+  "brief": "something freezing instantly, crackling ice",
+  "words": "something freezing, ice crackling",
+  "kin": [],
+  "older": "48e37f54b5bf",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "48e37f54b5bf",
+   "marks": {
+    "recognise": 3,
+    "loud": 7.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like wood breaking 99%, not like something freezing, ice crackling",
+    "too quiet, 0.14 of 1 at its loudest"
+   ]
+  }
+ },
+ "KaijuBeam": {
+  "kind": "sound",
+  "brief": "a giant monster firing an atomic beam at a building",
+  "words": "a giant laser beam",
+  "kin": [
+   "a laser",
+   "an explosion"
+  ],
+  "scary": true,
+  "older": "f69569c38322",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "f69569c38322",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "KaijuBite": {
+  "kind": "sound",
+  "brief": "a giant monster biting a piece out of a building",
+  "words": "a giant monster biting into a building",
+  "kin": [
+   "a building collapsing",
+   "a dragon roaring"
+  ],
+  "scary": true,
+  "older": "c9b045c89cd3",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "c9b045c89cd3",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "KaijuRoar": {
+  "kind": "sound",
+  "brief": "a building-sized monster roaring outside, colossal, heard all over the city",
+  "words": "a colossal monster roaring",
+  "kin": [
+   "a huge dinosaur roaring",
+   "a dragon roaring"
+  ],
+  "scary": true,
+  "older": "bf5f0bb9b72b",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "bf5f0bb9b72b",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": [
+    "sounds like a bear growling 100%, not like a colossal monster roaring"
+   ]
+  }
+ },
+ "KaijuStep": {
+  "kind": "sound",
+  "brief": "one step of a building-sized monster shaking everything",
+  "words": "a giant footstep shaking the ground",
+  "kin": [
+   "an explosion",
+   "a building collapsing"
+  ],
+  "scary": true,
+  "older": "a8e88c1826dd",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "a8e88c1826dd",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "KaijuTail": {
+  "kind": "sound",
+  "brief": "the tail of a giant monster sweeping through a building",
+  "words": "a huge tail sweeping through a building",
+  "kin": [
+   "a whoosh",
+   "a building collapsing"
+  ],
+  "scary": true,
+  "older": "93a7cc7be048",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "93a7cc7be048",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LaserAlarm": {
+  "kind": "sound",
+  "brief": "an alarm in a museum after touching a laser",
+  "words": "a museum alarm",
+  "kin": [
+   "an alarm beeping",
+   "a siren"
+  ],
+  "older": "350fd853f806",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "350fd853f806",
+   "marks": {
+    "recognise": 3,
+    "loud": 7.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like metal crashing 97%, not like a museum alarm",
+    "too quiet, 0.18 of 1 at its loudest"
+   ]
+  }
+ },
+ "LaserOn": {
+  "kind": "sound",
+  "brief": "laser beams switching on",
+  "words": "a laser beam switching on",
+  "kin": [
+   "a laser",
+   "an electric zap"
+  ],
+  "older": "c7188ea1e069",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "c7188ea1e069",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 5
+   },
+   "faults": [
+    "cut off at the end"
+   ]
+  }
+ },
+ "LeverPull": {
+  "kind": "sound",
+  "brief": "a big metal lever being pulled",
+  "words": "a metal lever being pulled",
+  "kin": [
+   "a small metal click",
+   "metal crashing"
+  ],
+  "older": "bfc1aa27e772",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "bfc1aa27e772",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 100%, not like a metal lever being pulled"
+   ]
+  }
+ },
+ "LockerDoor": {
+  "kind": "sound",
+  "brief": "a metal school locker door closing",
+  "words": "a metal locker door closing",
+  "kin": [
+   "a door slamming",
+   "metal crashing"
+  ],
+  "older": "3760ac4c99c9",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "3760ac4c99c9",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LootThud": {
+  "kind": "sound",
+  "brief": "a small object put down on a shelf",
+  "words": "a small object put down on a shelf",
+  "kin": [],
+  "older": "df708c232c96",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "df708c232c96",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a balloon popping 53%, not like a small object put down on a shelf"
+   ]
+  }
+ },
+ "Lose": {
+  "kind": "music",
+  "brief": "short comic sad sting after a lost job, with a clean ending",
+  "words": "a short comic sad ending",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "a0e7de0ff93f",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Lunchbox": {
+  "kind": "sound",
+  "brief": "a metal lunch box snapping shut",
+  "words": "a metal box snapping shut",
+  "kin": [
+   "a small metal click"
+  ],
+  "older": "25b353b230c3",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "25b353b230c3",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Mansion": {
+  "kind": "music",
+  "brief": "spooky theatrical waltz in a haunted mansion, a loop",
+  "words": "spooky haunted waltz",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "6a976072cdca",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "MonkeyChatter": {
+  "kind": "sound",
+  "brief": "a cheeky monkey chattering",
+  "words": "a monkey chattering",
+  "kin": [
+   "a monkey screaming"
+  ],
+  "older": "cd6b306f3d6b",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "cd6b306f3d6b",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a crocodile hissing 100%, not like a monkey chattering"
+   ]
+  }
+ },
+ "MonkeyScream": {
+  "kind": "sound",
+  "brief": "an angry monkey screaming",
+  "words": "a monkey screaming",
+  "kin": [
+   "a monkey screaming"
+  ],
+  "older": "466d02a80cd9",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "466d02a80cd9",
+   "marks": {
+    "recognise": 7,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a crocodile hissing 86%, not like a monkey screaming"
+   ]
+  }
+ },
+ "MummyGroan": {
+  "kind": "sound",
+  "brief": "an ancient dry mummy groaning, frightening",
+  "words": "a mummy groaning",
+  "kin": [
+   "a zombie groaning"
+  ],
+  "scary": true,
+  "older": "60f9980f7c8d",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "60f9980f7c8d",
+   "marks": {
+    "recognise": 3,
+    "loud": 3,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 5
+   },
+   "faults": [
+    "sounds like a tiger growling 99%, not like a mummy groaning",
+    "sounds small",
+    "too quiet, 0.05 of 1 at its loudest"
+   ]
+  }
+ },
+ "MummyWrap": {
+  "kind": "sound",
+  "brief": "bandages whipping out and wrapping around somebody",
+  "words": "cloth ripping and wrapping",
+  "kin": [],
+  "older": "739852d92f99",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "739852d92f99",
+   "marks": {
+    "recognise": 3,
+    "loud": 5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like digging in sand 100%, not like cloth ripping and wrapping",
+    "too quiet, 0.06 of 1 at its loudest"
+   ]
+  }
+ },
+ "Museum": {
+  "kind": "music",
+  "brief": "elegant, witty heist jazz in a closed museum, a loop",
+  "words": "elegant heist jazz",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "69e26da46637",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Music": {
+  "kind": "music",
+  "brief": "friendly relaxed waiting-room music for the lobby on the desk of a giant boss, a loop",
+  "words": "friendly relaxed waiting room music",
+  "kin": [],
+  "older": "8c1d38027cd0",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "8c1d38027cd0",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "NinjaHiya": {
+  "kind": "sound",
+  "brief": "a ninja shouting while striking",
+  "words": "a man shouting hiya",
+  "kin": [
+   "a man shouting"
+  ],
+  "older": "d956bced63c1",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "d956bced63c1",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a monkey screaming 57%, not like a man shouting hiya"
+   ]
+  }
+ },
+ "NinjaSmoke": {
+  "kind": "sound",
+  "brief": "a ninja smoke bomb, puff",
+  "words": "a puff of smoke",
+  "kin": [],
+  "older": "ed13748d893b",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "ed13748d893b",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a flamethrower 73%, not like a puff of smoke"
+   ]
+  }
+ },
+ "NinjaStar": {
+  "kind": "sound",
+  "brief": "a throwing star flying past and sticking in wood",
+  "words": "a throwing star flying past",
+  "kin": [
+   "a whoosh",
+   "a sword"
+  ],
+  "older": "575b943c4909",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "575b943c4909",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "OfferChime": {
+  "kind": "sound",
+  "brief": "two short friendly notes of an office announcement",
+  "words": "a friendly announcement chime",
+  "kin": [
+   "a bell ringing",
+   "a synthesizer chord"
+  ],
+  "older": "fb618a2b23df",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "fb618a2b23df",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 99%, not like a friendly announcement chime"
+   ]
+  }
+ },
+ "OfficeHum": {
+  "kind": "room",
+  "brief": "fluorescent lamps humming in an empty yellow office maze, uneasy, a loop",
+  "words": "fluorescent lamps humming",
+  "kin": [
+   "a machine humming"
+  ],
+  "older": "349e1f26f2d6",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "349e1f26f2d6",
+   "marks": {
+    "recognise": 8,
+    "loud": 6,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.03 of 1 at its loudest"
+   ]
+  }
+ },
+ "OfficeShift": {
+  "kind": "room",
+  "brief": "walls of an office maze grinding and moving somewhere far away",
+  "words": "a heavy wall grinding over the floor",
+  "kin": [],
+  "older": "5b18df164180",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "5b18df164180",
+   "marks": {
+    "recognise": 3,
+    "loud": 6,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a flamethrower 100%, not like a heavy wall grinding over the floor",
+    "too quiet, 0.04 of 1 at its loudest"
+   ]
+  }
+ },
+ "OrbHum": {
+  "kind": "loop",
+  "brief": "a magic glowing ball humming in the air, a loop",
+  "words": "a magic orb humming",
+  "kin": [
+   "a synthesizer chord",
+   "a machine humming"
+  ],
+  "older": "9a30c1ad9281",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "9a30c1ad9281",
+   "marks": {
+    "recognise": 3,
+    "loud": 7.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 76%, not like a magic orb humming",
+    "too quiet, 0.14 of 1 at its loudest"
+   ]
+  }
+ },
+ "OrbPop": {
+  "kind": "sound",
+  "brief": "a magic ball bursting",
+  "words": "a magic bubble bursting",
+  "kin": [
+   "a balloon popping"
+  ],
+  "older": "cd2e7979d328",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "cd2e7979d328",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 88%, not like a magic bubble bursting"
+   ]
+  }
+ },
+ "PadStep": {
+  "kind": "sound",
+  "brief": "stepping on a soft metal pad that lights up",
+  "words": "a soft electronic beep",
+  "kin": [
+   "a robot beeping"
+  ],
+  "older": "76562cce463a",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "76562cce463a",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.11 of 1 at its loudest"
+   ]
+  }
+ },
+ "PassageWhoosh": {
+  "kind": "sound",
+  "brief": "a secret stone passage opening with old air rushing",
+  "words": "a stone door opening with a gust of air",
+  "kin": [
+   "a whoosh"
+  ],
+  "older": "d50ba33ccf04",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "d50ba33ccf04",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "PenguinHonk": {
+  "kind": "sound",
+  "brief": "a penguin calling",
+  "words": "a penguin calling",
+  "kin": [],
+  "older": "b2580a41beb3",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "b2580a41beb3",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a witch cackling 99%, not like a penguin calling"
+   ]
+  }
+ },
+ "PhoneRing": {
+  "kind": "sound",
+  "brief": "an old office telephone ringing",
+  "words": "an old telephone ringing",
+  "kin": [
+   "a telephone ringing"
+  ],
+  "older": "81eef0624643",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "81eef0624643",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "PigOink": {
+  "kind": "sound",
+  "brief": "a pig grunting calmly",
+  "words": "a pig grunting",
+  "kin": [
+   "a pig grunting"
+  ],
+  "older": "c83546805df5",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "c83546805df5",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "PigSqueal": {
+  "kind": "sound",
+  "brief": "a frightened pig squealing",
+  "words": "a pig squealing",
+  "kin": [
+   "a pig grunting"
+  ],
+  "older": "b3e0ab00035e",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "b3e0ab00035e",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "PirateArr": {
+  "kind": "sound",
+  "brief": "a rough pirate growling Arr",
+  "words": "a rough pirate growling arr",
+  "kin": [
+   "a man shouting"
+  ],
+  "older": "cf3553d819e1",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "cf3553d819e1",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Prison": {
+  "kind": "music",
+  "brief": "gritty, tense prison break blues, a loop",
+  "words": "gritty blues guitar music",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "189f1674e2e0",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "7 of our other tracks fit 'gritty blues guitar music' better"
+   ]
+  }
+ },
+ "ProblemFlip": {
+  "kind": "sound",
+  "brief": "gravity flips and everything falls to the ceiling, a whoosh",
+  "words": "a whoosh of things falling",
+  "kin": [
+   "a whoosh"
+  ],
+  "older": "f77b855d1cff",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "f77b855d1cff",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a drum hit 100%, not like a whoosh of things falling"
+   ]
+  }
+ },
+ "ProblemGust": {
+  "kind": "sound",
+  "brief": "a strong gust of storm wind through a hall",
+  "words": "a strong gust of wind",
+  "kin": [
+   "wind blowing"
+  ],
+  "older": "9edb70e7d830",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "9edb70e7d830",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ProblemLava": {
+  "kind": "sound",
+  "brief": "lava bubbling and hissing close by",
+  "words": "lava bubbling",
+  "kin": [
+   "bubbles",
+   "fire crackling"
+  ],
+  "older": "8bd352ccad06",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "8bd352ccad06",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a bear growling 100%, not like lava bubbling"
+   ]
+  }
+ },
+ "ProblemMeteor": {
+  "kind": "sound",
+  "brief": "a meteor falling and hitting the ground",
+  "words": "a meteor hitting the ground",
+  "kin": [
+   "a cannon",
+   "an explosion"
+  ],
+  "older": "0cf7651ace6a",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "0cf7651ace6a",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ProblemMusic": {
+  "kind": "music",
+  "brief": "cheerful party music for a freeze dance, a loop",
+  "words": "cheerful party music",
+  "kin": [],
+  "older": "fde80a5a82d6",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "fde80a5a82d6",
+   "marks": {
+    "recognise": 3,
+    "loud": 5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a snake hissing 83%, not like cheerful party music",
+    "too quiet, 0.08 of 1 at its loudest"
+   ]
+  }
+ },
+ "ProblemSplash": {
+  "kind": "sound",
+  "brief": "one splashing step in shallow water",
+  "words": "a step in shallow water",
+  "kin": [
+   "water splashing"
+  ],
+  "older": "7455b7ab10a5",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "7455b7ab10a5",
+   "marks": {
+    "recognise": 9,
+    "loud": 5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.11 of 1 at its loudest"
+   ]
+  }
+ },
+ "ProblemSwap": {
+  "kind": "sound",
+  "brief": "two people being swapped by teleport, a funny zap",
+  "words": "a funny teleport zap",
+  "kin": [
+   "a laser",
+   "an electric zap"
+  ],
+  "older": "c19f280c8a18",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "c19f280c8a18",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ProblemWhistle": {
+  "kind": "sound",
+  "brief": "a loud referee whistle",
+  "words": "a referee whistle",
+  "kin": [
+   "a whistle"
+  ],
+  "older": "ff9a29f7f621",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "ff9a29f7f621",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 89%, not like a referee whistle"
+   ]
+  }
+ },
+ "ProblemYawn": {
+  "kind": "sound",
+  "brief": "a very tired person yawning",
+  "words": "a tired person yawning",
+  "kin": [],
+  "older": "125129b05ea1",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "125129b05ea1",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "RabbitSqueak": {
+  "kind": "sound",
+  "brief": "a rabbit squeaking",
+  "words": "a small animal squeaking",
+  "kin": [],
+  "older": "be1043150f58",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "be1043150f58",
+   "marks": {
+    "recognise": 3,
+    "loud": 3,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a crocodile hissing 99%, not like a small animal squeaking",
+    "too quiet, 0.02 of 1 at its loudest"
+   ]
+  }
+ },
+ "Return": {
+  "kind": "music",
+  "brief": "the power is out and the crew has to run back to the exit: ticking, urgent, still sneaky, a loop",
+  "words": "urgent ticking countdown music",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "74a9869f64e9",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "RobotAlarm": {
+  "kind": "sound",
+  "brief": "a security robot sounding its alarm after finding an intruder, frightening",
+  "words": "a robot alarm",
+  "kin": [
+   "an alarm beeping",
+   "a robot beeping",
+   "a siren"
+  ],
+  "older": "3cdffac37d9e",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "3cdffac37d9e",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 5
+   },
+   "faults": [
+    "cut off at the end"
+   ]
+  }
+ },
+ "RobotBeep": {
+  "kind": "sound",
+  "brief": "a security robot beeping while it searches",
+  "words": "a robot beeping",
+  "kin": [
+   "a robot beeping"
+  ],
+  "older": "04e9eceb8a8e",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "04e9eceb8a8e",
+   "marks": {
+    "recognise": 3,
+    "loud": 5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a zombie groaning 98%, not like a robot beeping",
+    "too quiet, 0.11 of 1 at its loudest"
+   ]
+  }
+ },
+ "RobotCharge": {
+  "kind": "sound",
+  "brief": "a robot weapon charging up",
+  "words": "an energy weapon charging up",
+  "kin": [
+   "an electric zap"
+  ],
+  "older": "4f02f6579517",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "4f02f6579517",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 5
+   },
+   "faults": [
+    "cut off at the end"
+   ]
+  }
+ },
+ "RobotRoll": {
+  "kind": "sound",
+  "brief": "a robot rolling on rubber wheels with an electric motor",
+  "words": "a small electric motor driving",
+  "kin": [
+   "a machine humming"
+  ],
+  "older": "d4e8700b99c1",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "d4e8700b99c1",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 100%, not like a small electric motor driving"
+   ]
+  }
+ },
+ "RobotScan": {
+  "kind": "sound",
+  "brief": "a robot scanning with a sweeping beam",
+  "words": "a robot scanning",
+  "kin": [
+   "a robot beeping",
+   "a laser"
+  ],
+  "older": "c100e5223fc8",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "c100e5223fc8",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a frog croaking 87%, not like a robot scanning"
+   ]
+  }
+ },
+ "RobotZap": {
+  "kind": "sound",
+  "brief": "an electric shock from a robot",
+  "words": "an electric shock",
+  "kin": [
+   "an electric zap"
+  ],
+  "older": "a906245fb2eb",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "a906245fb2eb",
+   "marks": {
+    "recognise": 3,
+    "loud": 5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 50%, not like an electric shock",
+    "too quiet, 0.08 of 1 at its loudest"
+   ]
+  }
+ },
+ "Room": {
+  "kind": "room",
+  "brief": "a cosy office at night, quiet, a loop",
+  "words": "a quiet office at night",
+  "kin": [
+   "a machine humming",
+   "a fan"
+  ],
+  "older": "a4ef1f351eb3",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "a4ef1f351eb3",
+   "marks": {
+    "recognise": 3,
+    "loud": 6,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a piano 75%, not like a quiet office at night",
+    "too quiet, 0.02 of 1 at its loudest"
+   ]
+  }
+ },
+ "RoomBeach": {
+  "kind": "room",
+  "brief": "a beach at night, soft waves and wind, a loop",
+  "words": "waves on a beach at night",
+  "kin": [
+   "ocean waves"
+  ],
+  "older": "16cb59acfddd",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "16cb59acfddd",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "RoomCastle": {
+  "kind": "room",
+  "brief": "an old stone castle at night, wind, torches and distant creaks, a loop",
+  "words": "torches and wind in a castle",
+  "kin": [
+   "fire crackling",
+   "wind blowing"
+  ],
+  "older": "6c99981b4618",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "6c99981b4618",
+   "marks": {
+    "recognise": 9,
+    "loud": 8,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "RoomCircus": {
+  "kind": "room",
+  "brief": "an empty circus tent at night, canvas flapping and a faint broken organ, a loop",
+  "words": "canvas flapping in the wind",
+  "kin": [
+   "wind blowing"
+  ],
+  "older": "b1dd2686ca9f",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "b1dd2686ca9f",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 91%, not like canvas flapping in the wind"
+   ]
+  }
+ },
+ "RoomCity": {
+  "kind": "room",
+  "brief": "a city at night, distant traffic and sirens, a loop",
+  "words": "distant traffic in a city",
+  "kin": [
+   "a truck driving",
+   "a car engine revving",
+   "a motorcycle"
+  ],
+  "older": "489a1618ebb4",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "489a1618ebb4",
+   "marks": {
+    "recognise": 3,
+    "loud": 8,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an explosion 84%, not like distant traffic in a city"
+   ]
+  }
+ },
+ "RoomDesert": {
+  "kind": "room",
+  "brief": "a wide desert, dry wind and blowing sand, a loop",
+  "words": "dry desert wind",
+  "kin": [
+   "wind blowing"
+  ],
+  "older": "c6825a64d85b",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "c6825a64d85b",
+   "marks": {
+    "recognise": 9,
+    "loud": 6,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.03 of 1 at its loudest"
+   ]
+  }
+ },
+ "RoomForest": {
+  "kind": "room",
+  "brief": "a forest at night, crickets, an owl and wind in leaves, a loop",
+  "words": "crickets in a forest at night",
+  "kin": [
+   "crickets"
+  ],
+  "older": "2d28ae31a153",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "2d28ae31a153",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 6,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.03 of 1 at its loudest"
+   ]
+  }
+ },
+ "RoomHospital": {
+  "kind": "room",
+  "brief": "an abandoned hospital, ventilation and distant beeps, uneasy, a loop",
+  "words": "ventilation in an empty building",
+  "kin": [
+   "a fan",
+   "a machine humming"
+  ],
+  "older": "08f060499890",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "08f060499890",
+   "marks": {
+    "recognise": 8,
+    "loud": 6,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.03 of 1 at its loudest"
+   ]
+  }
+ },
+ "RoomMansion": {
+  "kind": "room",
+  "brief": "a haunted mansion, creaking wood, wind and a ticking clock, a loop",
+  "words": "an old house creaking",
+  "kin": [
+   "a door creaking"
+  ],
+  "older": "de6b1e73e629",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "de6b1e73e629",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 6,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.04 of 1 at its loudest"
+   ]
+  }
+ },
+ "RoomMuseum": {
+  "kind": "room",
+  "brief": "a large empty museum hall at night, quiet air and distant echoes, a loop",
+  "words": "a quiet hall with a ticking clock",
+  "kin": [
+   "a clock ticking"
+  ],
+  "older": "9dc3f4194e24",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "9dc3f4194e24",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 6,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.03 of 1 at its loudest"
+   ]
+  }
+ },
+ "RoomPrison": {
+  "kind": "room",
+  "brief": "an old prison, dripping water and distant metal doors, a loop",
+  "words": "water dripping in a prison",
+  "kin": [
+   "water dripping"
+  ],
+  "older": "fb5e0d0d5930",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "fb5e0d0d5930",
+   "marks": {
+    "recognise": 9,
+    "loud": 8,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "RoomSchool": {
+  "kind": "room",
+  "brief": "an empty school at night, lamps humming and distant creaks, a loop",
+  "words": "a quiet hall with a ticking clock",
+  "kin": [
+   "a clock ticking"
+  ],
+  "older": "5c733415eb16",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "5c733415eb16",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 6,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.03 of 1 at its loudest"
+   ]
+  }
+ },
+ "RoomStation": {
+  "kind": "room",
+  "brief": "inside a space station, machines and air humming, a loop",
+  "words": "machines humming in a space station",
+  "kin": [
+   "a machine humming",
+   "a fan"
+  ],
+  "older": "3c5b405bee57",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "3c5b405bee57",
+   "marks": {
+    "recognise": 3,
+    "loud": 8,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a car engine revving 63%, not like machines humming in a space station"
+   ]
+  }
+ },
+ "SandDig": {
+  "kind": "sound",
+  "brief": "digging in dry sand with the hands",
+  "words": "digging in sand",
+  "kin": [
+   "digging in sand"
+  ],
+  "older": "88e6a4efd762",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "88e6a4efd762",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SaucerBeam": {
+  "kind": "sound",
+  "brief": "a flying saucer tractor beam pulling somebody up",
+  "words": "a flying saucer beam",
+  "kin": [
+   "a laser",
+   "a synthesizer chord"
+  ],
+  "older": "1a07ba9cafe6",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "1a07ba9cafe6",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a sword 75%, not like a flying saucer beam"
+   ]
+  }
+ },
+ "SaucerHum": {
+  "kind": "loop",
+  "brief": "a flying saucer hovering, a loop",
+  "words": "a flying saucer hovering",
+  "kin": [],
+  "older": "3e0dedfe6853",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "3e0dedfe6853",
+   "marks": {
+    "recognise": 3,
+    "loud": 7.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 89%, not like a flying saucer hovering",
+    "too quiet, 0.15 of 1 at its loudest"
+   ]
+  }
+ },
+ "School": {
+  "kind": "music",
+  "brief": "sneaky, mischievous and creepy music in an empty school at night, a loop",
+  "words": "sneaky mischievous pizzicato music",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "56a5d3f97360",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ScorpionNest": {
+  "kind": "sound",
+  "brief": "many scorpions skittering out of their nest, disgusting",
+  "words": "many insects skittering",
+  "kin": [],
+  "older": "39f4b7753057",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "39f4b7753057",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a snake hissing 100%, not like many insects skittering"
+   ]
+  }
+ },
+ "SharkBurst": {
+  "kind": "sound",
+  "brief": "a shark bursting up through the floor or water",
+  "words": "a shark breaking through a floor",
+  "kin": [
+   "wood breaking",
+   "water splashing"
+  ],
+  "scary": true,
+  "older": "f6d3e23f5336",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "f6d3e23f5336",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 4
+   },
+   "faults": [
+    "sounds small"
+   ]
+  }
+ },
+ "SharkRumble": {
+  "kind": "sound",
+  "brief": "the ground rumbling as something big swims below it",
+  "words": "deep rumbling under the ground",
+  "kin": [
+   "a building collapsing",
+   "thunder"
+  ],
+  "scary": true,
+  "older": "ae705318f056",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "ae705318f056",
+   "marks": {
+    "recognise": 3,
+    "loud": 3,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 5
+   },
+   "faults": [
+    "sounds like a duck quacking 85%, not like deep rumbling under the ground",
+    "sounds small",
+    "too quiet, 0.02 of 1 at its loudest"
+   ]
+  }
+ },
+ "SharkSpot": {
+  "kind": "sound",
+  "brief": "a sudden low threatening sting because the shark has noticed the player",
+  "words": "a deep threatening film sting",
+  "kin": [
+   "a bass drum",
+   "a drum hit"
+  ],
+  "scary": true,
+  "older": "53394015b76d",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "53394015b76d",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SharkSwim": {
+  "kind": "sound",
+  "brief": "a shark fin cutting through water or ground",
+  "words": "something swimming fast through water",
+  "kin": [
+   "water splashing"
+  ],
+  "older": "733727e7efb6",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "733727e7efb6",
+   "marks": {
+    "recognise": 3,
+    "loud": 5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like wood breaking 51%, not like something swimming fast through water",
+    "too quiet, 0.09 of 1 at its loudest"
+   ]
+  }
+ },
+ "ShopClosing": {
+  "kind": "sound",
+  "brief": "a tired supermarket loudspeaker voice saying that the shop is closing",
+  "words": "a loudspeaker announcement in a shop",
+  "kin": [
+   "a person talking"
+  ],
+  "older": "995e366d58ae",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "995e366d58ae",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a witch cackling 100%, not like a loudspeaker announcement in a shop"
+   ]
+  }
+ },
+ "ShopHeartbeat": {
+  "kind": "loop",
+  "brief": "a human heartbeat, tense, a loop",
+  "words": "a heartbeat",
+  "kin": [
+   "a heartbeat"
+  ],
+  "older": "e75cde2a36b2",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "e75cde2a36b2",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ShopPowerCut": {
+  "kind": "sound",
+  "brief": "the power of a whole building failing, lamps going out one after another",
+  "words": "the power of a building failing",
+  "kin": [],
+  "older": "77338f945ab4",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "77338f945ab4",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 97%, not like the power of a building failing"
+   ]
+  }
+ },
+ "SkeletonRattle": {
+  "kind": "sound",
+  "brief": "bones of a skeleton rattling as it moves",
+  "words": "bones rattling",
+  "kin": [],
+  "older": "67a69f2abbb9",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "67a69f2abbb9",
+   "marks": {
+    "recognise": 8,
+    "loud": 8.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SkeletonSpot": {
+  "kind": "sound",
+  "brief": "a skeleton has seen the player, dry bones and a hollow shriek",
+  "words": "a skeleton shrieking and rattling",
+  "kin": [],
+  "scary": true,
+  "older": "526fac142b70",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "526fac142b70",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 4
+   },
+   "faults": [
+    "sounds like a trombone 93%, not like a skeleton shrieking and rattling",
+    "sounds small"
+   ]
+  }
+ },
+ "SlimeBlorp": {
+  "kind": "sound",
+  "brief": "a big slime wobbling along",
+  "words": "slime wobbling",
+  "kin": [
+   "slime squishing",
+   "bubbles"
+  ],
+  "older": "9248579406c1",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "9248579406c1",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 7.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.16 of 1 at its loudest"
+   ]
+  }
+ },
+ "SlimeSplat": {
+  "kind": "sound",
+  "brief": "slime splashing against somebody",
+  "words": "slime splashing",
+  "kin": [
+   "slime squishing"
+  ],
+  "older": "102d9aadb807",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "102d9aadb807",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a sword 88%, not like slime splashing"
+   ]
+  }
+ },
+ "SlimeSquish": {
+  "kind": "sound",
+  "brief": "one squishing slimy hop",
+  "words": "slime squishing",
+  "kin": [
+   "slime squishing"
+  ],
+  "older": "c3ae62b0d2f6",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "c3ae62b0d2f6",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 5
+   },
+   "faults": [
+    "cut off at the end"
+   ]
+  }
+ },
+ "SmashCans": {
+  "kind": "sound",
+  "brief": "a stack of cans collapsing",
+  "words": "a stack of cans collapsing",
+  "kin": [
+   "metal crashing",
+   "glass breaking"
+  ],
+  "older": "fc141b8559fd",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "fc141b8559fd",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SmashGlass": {
+  "kind": "sound",
+  "brief": "a big glass pane breaking",
+  "words": "a big window breaking",
+  "kin": [
+   "glass breaking"
+  ],
+  "older": "65bb0192cb4c",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "65bb0192cb4c",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SmashShelf": {
+  "kind": "sound",
+  "brief": "a full metal shelf falling over",
+  "words": "a metal shelf falling over",
+  "kin": [
+   "metal crashing"
+  ],
+  "older": "84c6942e6ca4",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "84c6942e6ca4",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SmashWall": {
+  "kind": "sound",
+  "brief": "a wall being smashed by something huge",
+  "words": "a wall smashed to rubble",
+  "kin": [
+   "wood breaking",
+   "a building collapsing",
+   "rocks falling"
+  ],
+  "older": "aa6ec4d1821b",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "aa6ec4d1821b",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SmashWood": {
+  "kind": "sound",
+  "brief": "wooden furniture breaking apart",
+  "words": "wooden furniture breaking",
+  "kin": [
+   "wood breaking"
+  ],
+  "older": "df2aa0666271",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "df2aa0666271",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SnakeGulp": {
+  "kind": "sound",
+  "brief": "a giant snake swallowing somebody whole",
+  "words": "a giant snake swallowing",
+  "kin": [
+   "biting and chewing"
+  ],
+  "older": "2955c8be603c",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "2955c8be603c",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SnakeHiss": {
+  "kind": "sound",
+  "brief": "a giant snake hissing, frightening",
+  "words": "a giant snake hissing",
+  "kin": [
+   "a snake hissing"
+  ],
+  "scary": true,
+  "older": "9c5c443800b0",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "9c5c443800b0",
+   "marks": {
+    "recognise": 9,
+    "loud": 7.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 8.5
+   },
+   "faults": [
+    "too quiet, 0.19 of 1 at its loudest"
+   ]
+  }
+ },
+ "SnowRoll": {
+  "kind": "sound",
+  "brief": "a huge snowball rolling and growing",
+  "words": "a big snowball rolling",
+  "kin": [],
+  "older": "45720b3ffdb0",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "45720b3ffdb0",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like rustling paper 76%, not like a big snowball rolling"
+   ]
+  }
+ },
+ "SpiderHiss": {
+  "kind": "sound",
+  "brief": "a giant spider hissing, frightening",
+  "words": "a giant spider hissing",
+  "kin": [
+   "a snake hissing"
+  ],
+  "scary": true,
+  "older": "63c7f0e19c8d",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "63c7f0e19c8d",
+   "marks": {
+    "recognise": 9,
+    "loud": 3,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 5
+   },
+   "faults": [
+    "sounds small",
+    "too quiet, 0.03 of 1 at its loudest"
+   ]
+  }
+ },
+ "SpiderLand": {
+  "kind": "sound",
+  "brief": "a giant spider dropping from the ceiling and landing",
+  "words": "a heavy animal landing on the floor",
+  "kin": [
+   "heavy footsteps",
+   "a bass drum"
+  ],
+  "scary": true,
+  "older": "3da6dfe32657",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "3da6dfe32657",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": [
+    "sounds like a slap 100%, not like a heavy animal landing on the floor"
+   ]
+  }
+ },
+ "SpiderStep": {
+  "kind": "sound",
+  "brief": "quick tapping legs of a giant spider",
+  "words": "quick tapping legs",
+  "kin": [
+   "a small metal click",
+   "light footsteps"
+  ],
+  "older": "8c25ea37eaff",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "8c25ea37eaff",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.06 of 1 at its loudest"
+   ]
+  }
+ },
+ "Stapler": {
+  "kind": "sound",
+  "brief": "a giant stapler working once",
+  "words": "a big stapler",
+  "kin": [
+   "a small metal click",
+   "metal crashing"
+  ],
+  "older": "1181fa72ba87",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "1181fa72ba87",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Station": {
+  "kind": "music",
+  "brief": "weightless, lonely retro science fiction on a space station with a hint of danger, a loop",
+  "words": "lonely retro synthesizer space music",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "abe04f6e5a08",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "StatueScrape": {
+  "kind": "sound",
+  "brief": "a heavy stone statue scraping over the floor by itself, frightening",
+  "words": "a heavy stone scraping over the floor",
+  "kin": [],
+  "scary": true,
+  "older": "699acaacaffa",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "699acaacaffa",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 98%, not like a heavy stone scraping over the floor"
+   ]
+  }
+ },
+ "StormLoop": {
+  "kind": "loop",
+  "brief": "a violent sandstorm, a loop",
+  "words": "a violent sandstorm",
+  "kin": [
+   "wind blowing"
+  ],
+  "older": "1a3f0c44e714",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "1a3f0c44e714",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "StormSiren": {
+  "kind": "sound",
+  "brief": "an old hand-cranked warning siren before a storm",
+  "words": "an old warning siren",
+  "kin": [
+   "a siren"
+  ],
+  "older": "e4a8f7d65048",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "e4a8f7d65048",
+   "marks": {
+    "recognise": 3,
+    "loud": 3,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 46%, not like an old warning siren",
+    "too quiet, 0.05 of 1 at its loudest"
+   ]
+  }
+ },
+ "Supermarket": {
+  "kind": "music",
+  "brief": "quiet creeping suspense in a closed supermarket at night, like muzak gone wrong, a loop",
+  "words": "quiet creeping suspense music",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "4c110b1a4fbb",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "7 of our other tracks fit 'quiet creeping suspense music' better"
+   ]
+  }
+ },
+ "SurpriseBeep": {
+  "kind": "sound",
+  "brief": "a short beep of an office machine announcing a surprise",
+  "words": "a short beep of an office machine",
+  "kin": [
+   "an alarm beeping",
+   "a robot beeping"
+  ],
+  "older": "65a4c7fc2518",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "65a4c7fc2518",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SurpriseChime": {
+  "kind": "sound",
+  "brief": "a cheerful office announcement chime",
+  "words": "a cheerful announcement chime",
+  "kin": [
+   "a bell ringing",
+   "a flute"
+  ],
+  "older": "f692ec7046b1",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "f692ec7046b1",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SurpriseCrash": {
+  "kind": "sound",
+  "brief": "a huge crash with rubble as something breaks into the building",
+  "words": "a huge crash with rubble",
+  "kin": [
+   "a building collapsing",
+   "wood breaking",
+   "metal crashing",
+   "an explosion"
+  ],
+  "older": "17a3b2ca4cee",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "17a3b2ca4cee",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a drum hit 98%, not like a huge crash with rubble"
+   ]
+  }
+ },
+ "SurpriseJam": {
+  "kind": "music",
+  "brief": "cheap cheerful elevator music through a small loudspeaker",
+  "words": "cheerful elevator music",
+  "kin": [],
+  "older": "494a1600f34e",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "494a1600f34e",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 100%, not like cheerful elevator music"
+   ]
+  }
+ },
+ "SurpriseRumble": {
+  "kind": "sound",
+  "brief": "the whole building rumbling and shaking",
+  "words": "a building rumbling and shaking",
+  "kin": [
+   "a building collapsing"
+  ],
+  "older": "cad136ca2aa4",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "cad136ca2aa4",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.11 of 1 at its loudest"
+   ]
+  }
+ },
+ "Tape": {
+  "kind": "sound",
+  "brief": "a strip of sticky tape pulled from a dispenser",
+  "words": "sticky tape being pulled off",
+  "kin": [],
+  "older": "599035b53416",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "599035b53416",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "TaxiHorn": {
+  "kind": "sound",
+  "brief": "a city taxi horn",
+  "words": "a car horn",
+  "kin": [
+   "a car horn"
+  ],
+  "older": "b824fd8d89ba",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "b824fd8d89ba",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ThingCaught": {
+  "kind": "sound",
+  "brief": "a strange living toy-like creature caught, protesting",
+  "words": "a small creature protesting",
+  "kin": [],
+  "older": "0934c6fbdaac",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "0934c6fbdaac",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a crocodile hissing 48%, not like a small creature protesting"
+   ]
+  }
+ },
+ "ThingGasp": {
+  "kind": "sound",
+  "brief": "a small creature gasping in surprise",
+  "words": "a small creature gasping",
+  "kin": [],
+  "older": "45a7a76ce000",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "45a7a76ce000",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ThingMumble": {
+  "kind": "sound",
+  "brief": "a small creature mumbling to itself",
+  "words": "a small creature mumbling",
+  "kin": [],
+  "older": "30c7da7db47b",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "30c7da7db47b",
+   "marks": {
+    "recognise": 3,
+    "loud": 7.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a witch cackling 67%, not like a small creature mumbling",
+    "too quiet, 0.15 of 1 at its loudest"
+   ]
+  }
+ },
+ "ThingPant": {
+  "kind": "sound",
+  "brief": "an exhausted small creature panting",
+  "words": "a small creature panting",
+  "kin": [],
+  "older": "f501c4b84523",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "f501c4b84523",
+   "marks": {
+    "recognise": 9,
+    "loud": 5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.09 of 1 at its loudest"
+   ]
+  }
+ },
+ "ThingScream": {
+  "kind": "sound",
+  "brief": "a small creature screaming in panic, funny",
+  "words": "a small creature screaming",
+  "kin": [
+   "a monkey screaming"
+  ],
+  "older": "271ce15a4923",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "271ce15a4923",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "TideHorn": {
+  "kind": "sound",
+  "brief": "a deep fog horn warning of a big wave",
+  "words": "a deep fog horn",
+  "kin": [],
+  "older": "b31b4c2f5920",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "b31b4c2f5920",
+   "marks": {
+    "recognise": 9,
+    "loud": 7.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.12 of 1 at its loudest"
+   ]
+  }
+ },
+ "TideLoop": {
+  "kind": "loop",
+  "brief": "a big wave rolling in, a loop",
+  "words": "a big wave rolling in",
+  "kin": [
+   "ocean waves",
+   "water splashing"
+  ],
+  "older": "838763b39160",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "838763b39160",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.1 of 1 at its loudest"
+   ]
+  }
+ },
+ "TideRush": {
+  "kind": "sound",
+  "brief": "a huge wave rushing over a beach",
+  "words": "a huge wave rushing over a beach",
+  "kin": [
+   "ocean waves",
+   "water splashing"
+  ],
+  "older": "405e23549510",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "405e23549510",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 100%, not like a huge wave rushing over a beach"
+   ]
+  }
+ },
+ "ToiletFlush": {
+  "kind": "sound",
+  "brief": "a toilet flushing",
+  "words": "a toilet flushing",
+  "kin": [
+   "a toilet flushing"
+  ],
+  "older": "11c5fcb03a32",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "11c5fcb03a32",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "VampireHiss": {
+  "kind": "sound",
+  "brief": "a vampire hissing with bared teeth, frightening",
+  "words": "a vampire hissing",
+  "kin": [
+   "a snake hissing"
+  ],
+  "scary": true,
+  "older": "6c37a1886a96",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "6c37a1886a96",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 8.5
+   },
+   "faults": [
+    "sounds like a zombie groaning 82%, not like a vampire hissing"
+   ]
+  }
+ },
+ "WadeStep": {
+  "kind": "sound",
+  "brief": "one step wading through knee-deep water",
+  "words": "a step through deep water",
+  "kin": [
+   "water splashing"
+  ],
+  "older": "b418d55354ce",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "b418d55354ce",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "Waterfall": {
+  "kind": "loop",
+  "brief": "coffee pouring like a small waterfall, a loop",
+  "words": "water pouring",
+  "kin": [
+   "water pouring"
+  ],
+  "older": "ed21cc4eba18",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "ed21cc4eba18",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 3,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.05 of 1 at its loudest"
+   ]
+  }
+ },
+ "Win": {
+  "kind": "music",
+  "brief": "short triumphant sting after a finished job, with a clean ending",
+  "words": "a short triumphant fanfare",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "695c1cda9110",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "WitchCackle": {
+  "kind": "sound",
+  "brief": "a witch cackling wickedly",
+  "words": "a witch cackling",
+  "kin": [
+   "a witch cackling"
+  ],
+  "older": "97cdcc0f0290",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "97cdcc0f0290",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "WizardCast": {
+  "kind": "sound",
+  "brief": "a wizard casting a powerful spell",
+  "words": "a magic spell being cast",
+  "kin": [
+   "an electric zap",
+   "a whoosh"
+  ],
+  "older": "eb5f100579de",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "eb5f100579de",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "WizardMumble": {
+  "kind": "sound",
+  "brief": "an old wizard muttering an incantation",
+  "words": "an old man muttering",
+  "kin": [
+   "a person talking"
+  ],
+  "older": "fbd502626b12",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "fbd502626b12",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "WolfClaws": {
+  "kind": "sound",
+  "brief": "claws of a werewolf slashing",
+  "words": "claws slashing",
+  "kin": [
+   "a sword",
+   "a whoosh"
+  ],
+  "older": "41f033f1c9b3",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "41f033f1c9b3",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "WolfHowl": {
+  "kind": "sound",
+  "brief": "a werewolf howling in the night, frightening",
+  "words": "a wolf howling",
+  "kin": [
+   "a wolf howling"
+  ],
+  "scary": true,
+  "older": "ca5d3b3d2e21",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "ca5d3b3d2e21",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5,
+    "scary": 8.5
+   },
+   "faults": []
+  }
+ },
+ "WolfSniff": {
+  "kind": "sound",
+  "brief": "a big wolf sniffing for a scent",
+  "words": "a big dog sniffing",
+  "kin": [],
+  "older": "2d35f252fd9d",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "2d35f252fd9d",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "YetiRoar": {
+  "kind": "sound",
+  "brief": "a huge yeti roaring in the cold, frightening",
+  "words": "a huge yeti roaring",
+  "kin": [
+   "a bear growling",
+   "a lion roaring"
+  ],
+  "scary": true,
+  "older": "6de467aef97b",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "6de467aef97b",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": [
+    "sounds like a crocodile hissing 62%, not like a huge yeti roaring"
+   ]
+  }
+ },
+ "ZombieGrab": {
+  "kind": "sound",
+  "brief": "a zombie grabbing somebody with a snarl",
+  "words": "a zombie snarling",
+  "kin": [
+   "a zombie groaning"
+  ],
+  "scary": true,
+  "older": "9a693085cf91",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "9a693085cf91",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 8.5
+   },
+   "faults": []
+  }
+ },
+ "ZombieGroan": {
+  "kind": "sound",
+  "brief": "a zombie groaning as it wanders, frightening",
+  "words": "a zombie groaning",
+  "kin": [
+   "a zombie groaning"
+  ],
+  "scary": true,
+  "older": "e1ce600e0b04",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "e1ce600e0b04",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ZombieSpot": {
+  "kind": "sound",
+  "brief": "a zombie has seen the player and screams",
+  "words": "a zombie screaming",
+  "kin": [
+   "a zombie groaning"
+  ],
+  "scary": true,
+  "older": "4910188ecd7f",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "4910188ecd7f",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5,
+    "scary": 8.5
+   },
+   "faults": []
+  }
+ },
+ "ZombieStep": {
+  "kind": "sound",
+  "brief": "one dragging step of a zombie",
+  "words": "a dragging footstep",
+  "kin": [
+   "heavy footsteps",
+   "light footsteps"
+  ],
+  "older": "28655d3def66",
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "28655d3def66",
+   "marks": {
+    "recognise": 3,
+    "loud": 3,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a snake hissing 100%, not like a dragging footstep",
+    "too quiet, 0.04 of 1 at its loudest"
+   ]
+  }
+ }
+}

@@ -8,10 +8,12 @@ local RunService = game:GetService("RunService")
 
 local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
+local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Problems = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Problems"))
 local RunText = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunText"))
 local Sfx = require(Client:WaitForChild("Sfx"))
+local Ui = require(Client:WaitForChild("Ui"))
 local State = require(Client:WaitForChild("State"))
 
 local ProblemController = {}
@@ -212,7 +214,7 @@ local function show(folder: Instance?)
 	local root = body()
 	sign.Visible = text ~= nil and root ~= nil
 	if text then
-		words.Text, bar.Size, bar.BackgroundColor3 = text, UDim2.new(share, -16, 0, 8), color
+		words.Text, bar.Size, bar.BackgroundColor3 = text, UDim2.new(share, -16, 0, 7), color
 		words.TextColor3 = if color == Kit.RED then Kit.WHITE else Kit.YELLOW
 	end
 end
@@ -234,11 +236,20 @@ end
 
 function ProblemController.Start()
 	local gui = Kit.gui("RunProblem", 6)
-	sign = Kit.box(gui, 0, 0, 330, 58, Kit.CHARCOAL, 10)
-	sign.Name, sign.AnchorPoint, sign.Position, sign.Visible, sign.BackgroundTransparency = "Sign", Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0.27), false, 0.1
-	words = Kit.text(sign, "", 0, 6, 330, 32, 25, Kit.YELLOW, Enum.TextXAlignment.Center)
-	bar = Kit.box(sign, 8, 42, 314, 8, Kit.YELLOW, 4)
+	sign = Ui.make("Frame", { Name = "Sign", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(360, 64), BackgroundTransparency = 1, Visible = false }, gui)
+	local edge = Kit.box(sign, 0, 0, 360, 62, Kit.YELLOW, 10)
+	Hardware.hazard(edge, 15)
+	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 2.5 }, edge)
+	local plate = Kit.box(sign, 8, 8, 344, 46, Kit.WELL, 6)
+	words = Kit.text(plate, "", 0, 2, 344, 30, 25, Kit.YELLOW, Enum.TextXAlignment.Center)
+	bar = Kit.box(plate, 8, 34, 328, 7, Kit.YELLOW, 4)
 	Kit.fit(gui, sign)
+	local scale = sign:FindFirstChildOfClass("UIScale") :: UIScale
+	local function below() -- the clock and a message
+		sign.Position = UDim2.new(0.5, 0, 0, 8 + 164 * scale.Scale)
+	end
+	scale:GetPropertyChangedSignal("Scale"):Connect(below)
+	below()
 	RunService:BindToRenderStep("Problem", Enum.RenderPriority.Input.Value + 4, legs)
 	RunService.PreRender:Connect(draw)
 end

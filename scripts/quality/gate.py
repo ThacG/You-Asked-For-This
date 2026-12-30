@@ -5,6 +5,9 @@
     python scripts/quality/gate.py compare Desert Saguaro Hoodoo     the picture beside the model, to judge from
     python scripts/quality/gate.py rate Desert Saguaro recognise=9 match=8 detail=8 surface=8 clean=9 fault="thorns too small"
     python scripts/quality/gate.py rate Desert map recognise=8 ... shot=assets/previews/Desert_Play1.jpg
+    python scripts/quality/gate.py made screen HUD picture=Concept_HUD_A.jpg match=9 readable=9 devices=8 touch=9 clean=9
+        shot=assets/previews/Screen_HUD_Phone.jpg shot=... fault="..."     finished work: screen, effect or animation
+    python scripts/quality/sounds.py                                 sounds and music have their own gate, sounds.py
     python scripts/quality/gate.py check [Desert]                     what passes and what has to be done again
 
 QUALITY_MODELS=<folder> looks at models that are still being built somewhere else."""
@@ -26,10 +29,13 @@ MODEL = ("recognise", "match", "detail", "surface", "clean")
 MAP = ("recognise", "match", "landmarks", "life", "light", "ground", "play")
 ART = ("recognise", "brief", "style", "design", "build", "clean")
 KINDS = ("map", "models", "creature", "effect", "screen")
+# Finished work that is no model and no map, and how many captures from the game it takes to judge it.
+MADE = {"screen": (("match", "readable", "devices", "touch", "clean"), 2), "effect": (("match", "story", "timing", "readable", "clean"), 3),
+        "animation": (("weight", "poses", "timing", "contact", "clean"), 3)}
 TARGET = {"hero": 9, "normal": 8, "small": 7, "map": 8, "art": 8}
 MOST = {"hero": 20000, "normal": 8000, "small": 3000}               # triangles, set by Thac. Roblox takes 20,000 per mesh.
 TRIES = 3
-PICTURES, PREVIEWS = BOOK/"Pictures.json", ROOT/"assets/previews"
+PICTURES, WORKS, PREVIEWS = BOOK/"Pictures.json", BOOK/"Made.json", ROOT/"assets/previews"
 # Effects that were finished before concept art had to pass.
 OLD_EFFECTS = {"CapsuleLaunch", "CapsuleRun", "DeskLife", "OfficeSurfaces", "PlaceSurfaces", "PodLaunch", "ShopSurfaces", "SpaceSky"}
 # In the game before the gate existed. They stay until they are built again, and have to pass then.
@@ -101,6 +107,48 @@ def art(picture, *marks):
         print("Give this to the next drawing, together with the failed picture:")
         print("  Keep everything that is not named here.\n  Weak: "+"; ".join(row["faults"])+"\n  Change: "+"; ".join(row["change"]))
         print(f"  Save it under a new name and rate it with after={picture}" if tries < TRIES else f"  {tries} tries, so start from a new idea or with another drawing model")
+
+
+def made(kind, name, *marks):
+    """Rates finished screens, effects and animations from captures of the running game."""
+    if kind not in MADE:
+        sys.exit(f"{kind}? Known: {', '.join(MADE)}")
+    ask, few = MADE[kind]
+    row, got = {"kind": kind, "by": "Claude Code", "picture": None, "faults": [], "shots": []}, {}
+    for m in marks:
+        k, _, v = m.partition("=")
+        if k in ("fault", "shot"):
+            row[k+"s"].append(v)
+        elif k in ("by", "picture"):
+            row[k] = v
+        elif k in ask and 0 <= float(v) <= 10:
+            got[k] = float(v)
+        else:
+            sys.exit(f"{m}? Known: {', '.join(ask)} from 0 to 10, picture, shot, fault, by")
+    if set(got) != set(ask):
+        sys.exit(f"Missing: {', '.join(k for k in ask if k not in got)}")
+    if min(got.values()) < 9 and not row["faults"]:
+        sys.exit("Below 9 there is always something to name, with fault=")
+    all_ = works()
+    old = all_.get(f"{kind}/{name}", {})
+    all_[f"{kind}/{name}"] = {**{k: v for k, v in row.items() if v}, "on": str(datetime.date.today()), "marks": got, "before": old.get("before", [])+([score(old["marks"])] if old else [])}
+    WORKS.write_text(json.dumps(all_, indent=1), encoding="utf-8", newline="\n")
+    print(f"{kind}/{name}", *made_state(all_[f"{kind}/{name}"]))
+
+
+def works():
+    return json.loads(WORKS.read_text(encoding="utf-8")) if WORKS.exists() else {}
+
+
+def made_state(row):
+    why, got = [], score(row["marks"])
+    if row["kind"] != "animation" and art_state(row.get("picture", ""))[0] != "PASS":
+        why.append(f"{row.get('picture', 'no picture')} has not passed")
+    if len([s for s in row.get("shots", []) if (ROOT/s).exists()]) < MADE[row["kind"]][1]:
+        why.append(f"fewer than {MADE[row['kind']][1]} captures")
+    if got < 8:
+        why.append("; ".join(row["faults"]))
+    return "FAIL" if why else "PASS", got, "; ".join(why)
 
 
 def points(place, name):
@@ -243,7 +291,7 @@ def hold():
 
 def check(place=None):
     bad = 0
-    for b in [place] if place else sorted(f.stem for f in BOOK.glob("*.json") if f != PICTURES):
+    for b in [place] if place else sorted(f.stem for f in BOOK.glob("*.json") if f.name not in ("Pictures.json", "Sounds.json", "Made.json")):
         print(b)
         for n in [*book(b)["models"], *(["map"] if book(b).get("map") else [])]:
             s, got, why, need = state(b, n)
@@ -260,6 +308,13 @@ def check(place=None):
             if f.parent.name not in OLD_EFFECTS and not any(art_state(p)[0] == "PASS" for p in re.findall(r"[\w.-]+\.(?:png|jpg)", f.read_text(encoding="utf-8"))):
                 bad += 1
                 print(f"  FAIL  effect {f.parent.name}: its BRIEF.md names no picture that passed")
+        print("Finished work")
+        for n, row in works().items():
+            s, got, why = made_state(row)
+            bad += s != "PASS"
+            print(f"  {s}  {n:<34} {got:4.1f} of 8  {why}")
+        import sounds
+        bad += sounds.check()
     held = hold()
     print("Kept out of the game:", ", ".join(held) or "nothing")
     print("Never rated, older than the gate:", ", ".join(sorted(p for p in OLDER if not book(p))))
@@ -335,6 +390,8 @@ if __name__ == "__main__":
         compare(rest[0], rest[1:])
     elif todo == "art":
         art(*rest)
+    elif todo == "made":
+        made(*rest)
     elif todo == "rate":
         rate(*rest)
     else:

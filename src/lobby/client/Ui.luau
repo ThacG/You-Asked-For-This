@@ -1,7 +1,9 @@
 --!strict
 -- Small helpers shared by all lobby UI. Nothing here decides how anything looks.
 local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 
 local Ui = {}
 
@@ -56,6 +58,30 @@ function Ui.show(panel: GuiObject, home: UDim2, on: boolean, from: Vector2)
 		panel.Position = home + UDim2.fromOffset(from.X, from.Y)
 		TweenService:Create(panel, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = home }):Play()
 	end
+end
+
+-- Keeps something selected on a panel that needs an answer, for as long as a controller is in use and the panel is up. Also when the
+-- controller is picked up later, or when a film or a loading screen had the selection before.
+function Ui.focus(panel: GuiObject, first: () -> GuiObject?)
+	local me, was = Players.LocalPlayer, false
+	local function check()
+		local now = GuiService.SelectedObject
+		local on = panel.Visible and UserInputService.PreferredInput == Enum.PreferredInput.Gamepad
+			and not me:GetAttribute("InCinematic") and not me.PlayerGui:FindFirstChild("Loading")
+		if on and (not was or not now) then
+			GuiService.SelectedObject = first()
+		elseif was and not on and now and now:IsDescendantOf(panel) then
+			GuiService.SelectedObject = nil
+		end
+		was = on
+	end
+	for _, signal in {
+		panel:GetPropertyChangedSignal("Visible"), GuiService:GetPropertyChangedSignal("SelectedObject"),
+		UserInputService:GetPropertyChangedSignal("PreferredInput"), me:GetAttributeChangedSignal("InCinematic"), me:GetAttributeChangedSignal("Loaded"),
+	} do
+		signal:Connect(check)
+	end
+	check()
 end
 
 function Ui.face(id: number): string

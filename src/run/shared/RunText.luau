@@ -36,10 +36,10 @@ RunText.Twists = { -- short is for the line under the clock, which holds about 3
 	Overtime = { name = "OVERTIME", tip = "15% less time, 25% more pay.", short = "Hurry up." },
 	Echoes = { name = "ECHOES", tip = "Every sound carries much further. Yours too.", short = "Walk softly." },
 	Rage = { name = "RAGE", tip = "Everything that hunts you is faster and angrier.", short = "Do not get seen.", giant = "It hardly ever leaves." },
-	Double = { name = "DOUBLE TROUBLE", tip = "Twice the hunters.", short = "One more than you can see.", giant = "Two are coming." },
+	Double = { name = "DOUBLE TROUBLE", tip = "Twice the hunters.", short = "Count them, then add one.", giant = "Two are coming." },
 	Fog = { name = "FOG", tip = "You see less. So does everything else.", short = "Stay together. Listen." },
 	Flood = { name = "FLOOD", tip = "Knee deep. Slow, and every step splashes.", short = "Sneaking does not splash." },
-	Lava = { name = "THE FLOOR IS LAVA", tip = "Not all of it. Leave the orange circles.", short = "Leave the orange circles." },
+	Lava = { name = "THE FLOOR IS LAVA", tip = "Not all of it. Leave the orange circles.", short = "Leave the circles." },
 	Meteors = { name = "METEORS", tip = "They come through the roof. Leave the red circles.", short = "Leave the red circles." },
 	Tiny = { name = "TINY", tip = "You are half as big. Harder to see, slower to flee.", short = "Small is hard to see." },
 	Speed = { name = "TOO MUCH SUGAR", tip = "Everybody is faster. Everybody.", short = "They are faster, too." },
@@ -339,7 +339,7 @@ RunText.TargetTips = {
 	Diamond = { "Look away when it sees you. It flashes.", "One flash, then nine quiet seconds.", "It glows. Look for blue light.", "It is very shy. Sneak early." },
 	Sock = { "Look away and it is somewhere else.", "One of you keeps eyes on it.", "It hides and says nothing.", "Soon out of breath." },
 	Homework = { "It finds you. Then it slows you down.", "Near it everybody gets tired and slow.", "One carries, the others keep away.", "Stand still and it comes closer." },
-	Fish = { "Every eight seconds it jumps where you look.", "Look at the capsule and it jumps in.", "Chase it once, then grab it.", "It rests for long. Take your time." },
+	Fish = { "Every 8 seconds it jumps where you look.", "Look at the capsule and it jumps in.", "Chase it once, then grab it.", "It rests for long. Take your time." },
 } :: { [string]: { string } }
 RunText.MonsterTips = {
 	Dinosaur = { "Nothing that hunts fits a staff door.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Drop what you carry and run." },
@@ -371,19 +371,19 @@ RunText.MonsterTips = {
 } :: { [string]: { string } }
 
 RunText.PlaceTips = {
-	Supermarket = { "Special offers pay double. Look for the glow.", "Listen to the loudspeaker.", "Offers end quickly. Grab it first." },
+	Supermarket = { "Offers pay double. Look for the glow.", "Listen to the loudspeaker.", "Offers end quickly. Grab it first." },
 	Backrooms = { "Walls move when nobody is near them.", "Trust the mint signs. They lead home.", "Mint door frame? Hunters do not fit." },
 	School = { "Step into a yellow locker. Nothing sees you.", "Do not hide while it is watching you.", "A locker is stuffy. You cannot stay long." },
 	Hospital = { "Orange buttons ring a bell far away.", "Ring the bell, then walk the other way.", "Every button has one partner." },
 	Prison = { "Levers drop the gates. Cut it off!", "Drop a gate on its head and it is stunned.", "Locked out? The lever opens it, too." },
-	Mansion = { "Some paintings are doors. Hunters cannot follow.", "Red eyes? Something waits on the other side.", "Every painting leads to one other." },
+	Mansion = { "Some paintings are doors, for you only.", "Red eyes? Something waits behind it.", "Every painting leads to one other." },
 	Station = { "Violet floor: no gravity. Jump and float.", "Hunters lose their grip in violet rooms.", "It blinks first. Get in, or get out." },
 	City = { "It honks? Get off the road.", "Push TAXI. It hits whatever is on the road.", "Monsters do not look left and right either." },
 	Beach = { "When the horn blows, the sea comes in.", "Surfboards are fast on the water. Take one.", "The sea leaves presents. Look in the sand.", "Climb on something and your feet stay dry." },
 	Museum = { "Jump over low beams. Wait for tall ones.", "A beam rings the alarm. Everything hears it.", "Yellow fuse boxes switch the beams off." },
-	Circus = { "Climb into a cannon. It fires over the walls.", "Land on a monster and it sees stars.", "The rings on the ground show who lands where." },
-	Castle = { "Catapults throw what you hold to the capsule.", "It lands loudly. Somebody will come and look.", "Fire away, then run home with empty hands." },
-	Desert = { "Dig where a spade stands. Treasure, or trouble.", "Digging is loud. Listen while you dig.", "Storm coming? Hide in a safe building.", "After a storm there is something new to dig up." },
+	Circus = { "Climb into a cannon. It fires over the walls.", "Land on a monster and it sees stars.", "Rings on the ground show where you land." },
+	Castle = { "Catapults throw your loot to the capsule.", "It lands loudly. Somebody will come.", "Fire away, then run home without it." },
+	Desert = { "Dig where a spade stands. Or do not.", "Digging is loud. Listen while you dig.", "Storm coming? Hide in a safe building.", "A storm uncovers new things to dig up." },
 	Forest = { "Light a campfire. Hunters stay away from it.", "A fire burns for 20 seconds. Stay close to it.", "Fire does not stop what they throw." },
 } :: { [string]: { string } }
 

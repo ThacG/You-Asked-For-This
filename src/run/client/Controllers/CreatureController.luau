@@ -118,7 +118,8 @@ local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?
 	end
 	animal.voice:SetDistanceAttenuation({ [0] = 1, [sound[3] * 0.2] = 0.75, [sound[3]] = 0 })
 	local player = Instance.new("AudioPlayer")
-	player.Asset, player.Volume, player.PlaybackSpeed = sound[1], sound[2] * (soft or 1), (0.94 + math.random() * 0.14) * (animal.art.pitch or 1) / math.sqrt(animal.scale) -- small ones have small voices
+	local take = sound[4] and math.random(sound[4]) or 1 -- some have several files: Name.mp3, Name2.mp3
+	player.Asset, player.Volume, player.PlaybackSpeed = if take > 1 then string.gsub(sound[1], "%.mp3$", `{take}.mp3`) else sound[1], sound[2] * (soft or 1), (0.94 + math.random() * 0.14) * (animal.art.pitch or 1) / math.sqrt(animal.scale) -- small ones have small voices
 	local wire = Instance.new("Wire")
 	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, animal.voice, player
 	player.Parent = animal.voice

@@ -1,6 +1,6 @@
 --!strict
 -- Writing the contract: your secret blanks with a dice for each, then the finished contract printed line by line.
--- Plain placeholder panels, like the rest of the HUD. The server checks every word again, see Desk.
+-- A clipboard and a printer, after assets/previews/Concept_Paper_A.jpg. The server checks every word again, see Desk.
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -8,6 +8,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
 local Blanks = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Blanks"))
+local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local RunConfig = require(ReplicatedStorage.Run:WaitForChild("RunConfig"))
 local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
@@ -17,18 +18,21 @@ local Ui = require(Client:WaitForChild("Ui"))
 
 local WriteController = {}
 
-local make, box, text, plate, button = Ui.make, Kit.box, Kit.text, Kit.plate, Kit.button
+local make, box, text, button = Ui.make, Kit.box, Kit.text, Kit.button
 local RIGHT = Enum.TextXAlignment.Right
 local CLICK = "rbxasset://sounds/volume_slider.ogg" -- comes with Roblox
 local INK_RED = Color3.fromHex("A62222")
-local HOME = UDim2.new(0.5, 0, 0, 86)
-local random = Random.new()
 local gui: ScreenGui
+-- Below the clock, whose size follows the screen.
+local function home(): UDim2
+	return UDim2.new(0.5, 0, 0, 8 + 91 * (gui:FindFirstChildWhichIsA("UIScale", true) :: UIScale).Scale)
+end
+local random = Random.new()
 local handedIn = false -- for the form that is open now
 
 -- The form ----------------------------------------------------------------------------------------------------
 type Cell = { base: Frame, ask: TextLabel, field: TextBox, dice: TextButton, pips: { Frame }, blank: string? }
-local form: Frame, back: Frame, hint: TextLabel, send: TextButton
+local form: Frame, board: Frame, back: Frame, hint: TextLabel, send: TextButton
 local cells: { Cell } = {}
 local PIPS = { { 5 }, { 1, 9 }, { 1, 5, 9 }, { 1, 3, 7, 9 }, { 1, 3, 5, 7, 9 }, { 1, 3, 4, 6, 7, 9 } } -- places on a 3 x 3 grid
 local focusNext: (Cell) -> ()
@@ -65,30 +69,44 @@ local function hand()
 end
 
 local function buildForm()
-	form = make("Frame", { Name = "Form", AnchorPoint = Vector2.new(0.5, 0), Position = HOME, Size = UDim2.fromOffset(640, 250), BackgroundTransparency = 1, Visible = false }, gui)
+	form = make("Frame", { Name = "Form", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(660, 268), BackgroundTransparency = 1, Visible = false }, gui)
 	Kit.fit(gui, form)
-	back = plate(form, 0, 0, 640, 250, Kit.PAPER)
-	text(back, "FILL IN YOUR BLANKS", 18, 8, 330, 28, 24, Kit.CHARCOAL)
-	hint = text(back, "", 340, 12, 282, 22, 15, Kit.SLATE, RIGHT, Kit.BOLD)
+	board = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Hardware.STEEL_DARK:Lerp(Hardware.STEEL, 0.4) }, form)
+	make("UICorner", { CornerRadius = UDim.new(0, 12) }, board)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 3 }, board)
+	for i, at in { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 } } do
+		local corner = make("Frame", { AnchorPoint = Vector2.new(at[1], at[2]), Position = UDim2.new(at[1], at[1] * 6 - 3, at[2], at[2] * 6 - 3), Size = UDim2.fromOffset(26, 26), BackgroundColor3 = Hardware.STEEL }, board)
+		make("UICorner", { CornerRadius = UDim.new(0, 7) }, corner)
+		make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, corner)
+		Hardware.screw(corner, UDim2.fromScale(0.5, 0.5), 11, i * 40, 1)
+	end
+	local under = make("Frame", { Position = UDim2.fromOffset(15, 11), Size = UDim2.new(1, -28, 1, -20), Rotation = 0.6, BackgroundColor3 = Kit.IVORY:Lerp(Hardware.INK, 0.14) }, form) -- the sheets below
+	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, under)
+	back = Hardware.paper(form, 14, 9, 632, 250)
+	back.Size = UDim2.new(1, -28, 1, -18)
+	Hardware.clip(back, 316, 4, 92, Kit.YELLOW)
+	text(back, "FILL IN YOUR BLANKS", 16, 6, 250, 28, 23, Hardware.INK).ZIndex = 4
+	hint = text(back, "", 370, 9, 246, 22, 15, Kit.SLATE, RIGHT, Kit.BOLD)
+	hint.ZIndex = 4
 	for i = 1, #Blanks.Order do
-		local base = box(back, 0, 0, 296, 78, Kit.PAPER)
-		base.BackgroundTransparency = 1
+		local base = box(back, 0, 0, 296, 74, Kit.PAPER)
+		base.BackgroundTransparency, base.ZIndex = 1, 4
 		local field = make("TextBox", {
-			Name = "Word", Position = UDim2.fromOffset(0, 24), Size = UDim2.fromOffset(228, 52), BackgroundColor3 = Kit.WHITE, TextColor3 = Kit.CHARCOAL, PlaceholderText = "one word", PlaceholderColor3 = Kit.SLATE:Lerp(Kit.WHITE, 0.35),
+			Name = "Word", Position = UDim2.fromOffset(0, 20), Size = UDim2.fromOffset(228, 44), BackgroundColor3 = Kit.WHITE, TextColor3 = Kit.CHARCOAL, PlaceholderText = "one word", PlaceholderColor3 = Kit.SLATE:Lerp(Kit.WHITE, 0.35),
 			Text = "", TextSize = 24, FontFace = Kit.HEAVY, ClearTextOnFocus = false, TextTruncate = Enum.TextTruncate.AtEnd,
 		}, base)
 		make("UICorner", { CornerRadius = UDim.new(0, 4) }, field)
-		make("UIStroke", { Color = Kit.CHARCOAL, Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, field)
+		make("UIStroke", { Color = Hardware.INK, Thickness = 2.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, field)
 		local cell: Cell
-		local dice = button(base, "", 236, 24, 58, 58, Kit.YELLOW, Kit.CHARCOAL, 20, function()
+		local dice = button(base, "", 240, 18, 50, 50, Kit.YELLOW, Kit.CHARCOAL, 20, function()
 			roll(cell)
 		end);
 		(dice.Parent :: Frame).Name = "Dice"
 		local pips = {}
 		for p = 1, 9 do
-			pips[p] = box(dice, 13 + (p - 1) % 3 * 12, 10 + math.floor((p - 1) / 3) * 12, 8, 8, Kit.CHARCOAL, 4)
+			pips[p] = box(dice, 9 + (p - 1) % 3 * 12, 6 + math.floor((p - 1) / 3) * 12, 8, 8, Hardware.INK, 4)
 		end
-		cell = { base = base, ask = text(base, "", 2, 0, 290, 22, 16, Kit.SLATE), field = field, dice = dice, pips = pips, blank = nil }
+		cell = { base = base, ask = text(base, "", 2, 0, 290, 20, 16, Kit.SLATE), field = field, dice = dice, pips = pips, blank = nil }
 		face(cell, 5)
 		cells[i] = cell
 		-- One word: a space ends it. The rest of a sentence never even shows up.
@@ -105,7 +123,8 @@ local function buildForm()
 			end
 		end)
 	end
-	send = button(back, "HAND IT IN", 170, 0, 300, 58, Kit.MINT, Kit.CHARCOAL, 24, hand)
+	send = button(back, "HAND IT IN", 176, 0, 280, 50, Kit.MINT, Hardware.INK, 24, hand);
+	(send.Parent :: Frame).ZIndex = 4
 end
 
 -- Enter goes to the next empty blank, or hands the form in.
@@ -142,45 +161,60 @@ local function drawForm()
 			cell.blank, cell.base.Visible, cell.field.Text = blank, blank ~= nil, ""
 			if blank then
 				cell.ask.Text = Blanks.Say[blank].ask
-				cell.base.Position = UDim2.fromOffset(if #list == 1 then 172 else 18 + (i - 1) % 2 * 308, 44 + math.floor((i - 1) / 2) * 86)
+				cell.base.Position = UDim2.fromOffset(if #list == 1 then 168 else 16 + (i - 1) % 2 * 306, 34 + math.floor((i - 1) / 2) * 70)
 			end
 		end
-		local height = 44 + math.ceil(#list / 2) * 86 + 74
-		form.Size, back.Size = UDim2.fromOffset(640, height), UDim2.fromOffset(640, height);
-		(back:FindFirstChild("Face") :: Frame).Size = UDim2.fromOffset(640, height - 6);
-		(send.Parent :: Frame).Position = UDim2.fromOffset(170, height - 74)
-		if key and #list > 0 and UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
-			GuiService.SelectedObject = cells[1].dice
-		elseif not key and GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(form) then
-			GuiService.SelectedObject = nil
-		end
+		local height = 34 + math.ceil(#list / 2) * 70 + 58
+		form.Size = UDim2.fromOffset(660, height + 16);
+		(send.Parent :: Frame).Position = UDim2.fromOffset(176, height - 57)
 	end
 	local done = handedIn or sent
 	hint.Text = if #Players:GetPlayers() > 1 then "One word each. Keep it secret." else "One word each. The dice helps."
-	Ui.show(form, HOME, #list > 0 and not done, Vector2.new(0, -14))
+	Ui.show(form, home(), #list > 0 and not done, Vector2.new(0, -14))
+	game:GetService("ProximityPromptService").Enabled = not form.Visible -- nothing to press behind the form
 end
 
 -- The finished contract ---------------------------------------------------------------------------------------
-type Row = { base: Frame, lead: TextLabel, word: TextLabel, note: TextLabel, by: TextLabel, strike: Frame }
-local paper: Frame, sheetBack: Frame, pay: TextLabel, skip: TextButton
+type Row = { base: Frame, lead: TextLabel, word: TextLabel, note: TextLabel, by: TextLabel, strike: Frame, stamp: Frame }
+local paper: Frame, slip: Frame, foot: Frame, pay: TextLabel, depthText: TextLabel, skip: TextButton
+local LINE = 39 -- the height of one printed line
 local rows: { Row } = {}
 local printed = 0
 
 local function buildPaper()
-	paper = make("Frame", { Name = "Paper", AnchorPoint = Vector2.new(0.5, 0), Position = HOME, Size = UDim2.fromOffset(640, 330), BackgroundTransparency = 1, Visible = false }, gui)
+	paper = make("Frame", { Name = "Paper", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(680, 340), BackgroundTransparency = 1, Visible = false }, gui)
 	Kit.fit(gui, paper)
-	sheetBack = plate(paper, 0, 0, 640, 330, Kit.PAPER)
+	local machine = Hardware.steel(paper, 0, 0, 680, 50, 12)
+	local rail = box(machine, 34, 22, 612, 20, Kit.IVORY:Lerp(Hardware.INK, 0.15), 10)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, rail)
+	box(rail, 8, 8, 596, 12, Hardware.INK, 5)
+	slip = Hardware.paper(paper, 46, 38, 588, 10, 34, false)
+	slip.ZIndex, slip.ClipsDescendants = 3, false
 	for i = 1, #Blanks.Order + 2 do
-		local base = box(sheetBack, 18, 10 + (i - 1) * 46, 604, 44, Kit.PAPER)
-		base.BackgroundTransparency = 1
+		local base = box(slip, 14, 8 + (i - 1) * LINE, 560, LINE - 2, Kit.PAPER)
+		base.BackgroundTransparency, base.ZIndex = 1, 4
 		local row = {
-			base = base, lead = text(base, "", 0, 1, 172, 28, 18, Kit.SLATE, RIGHT), word = text(base, "", 184, 0, 250, 28, 27, Kit.CHARCOAL),
-			note = text(base, "", 184, 26, 420, 17, 14, INK_RED, nil, Kit.BOLD), by = text(base, "", 424, 5, 176, 20, 14, Kit.SLATE, RIGHT, Kit.BOLD), strike = box(base, 184, 14, 10, 3, INK_RED),
+			base = base, lead = text(base, "", 0, 1, 146, 24, 16, Kit.SLATE, RIGHT), word = text(base, "", 156, 0, 220, 26, 25, Hardware.INK),
+			note = text(base, "", 156, 22, 404, 17, 14, INK_RED, nil, Kit.BOLD), by = text(base, "", 438, 4, 122, 18, 14, Kit.SLATE, RIGHT, Kit.BOLD), strike = box(base, 156, 12, 10, 3, INK_RED),
+			stamp = make("Frame", { Name = "Danger", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(300, 13), Size = UDim2.fromOffset(21, 21), Rotation = 12, BackgroundTransparency = 1, Visible = false }, base),
 		}
 		rows[i] = row
 	end
-	pay = text(sheetBack, "", 24, 0, 400, 40, 22, Kit.CHARCOAL)
-	skip = button(sheetBack, "SKIP", 470, 0, 152, 50, Kit.YELLOW, Kit.CHARCOAL, 20, function()
+	for _, row in rows do
+		make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, row.stamp)
+		make("UIStroke", { Color = INK_RED, Thickness = 2.5 }, row.stamp)
+		Hardware.icon(row.stamp, "Bang", UDim2.fromScale(0.5, 0.5), 13, INK_RED)
+	end
+	foot = box(slip, 14, 0, 560, 56, Kit.IVORY)
+	foot.BackgroundTransparency, foot.ZIndex = 1, 4
+	for dash = 0, 46 do -- cut here
+		box(foot, dash * 12, 2, 7, 2, Kit.SLATE)
+	end
+	pay = text(foot, "", 6, 11, 170, 36, 25, Hardware.INK)
+	local depthBox = box(foot, 180, 12, 112, 34, Kit.YELLOW, 6)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, depthBox)
+	depthText = text(depthBox, "", 0, 0, 112, 34, 21, Hardware.INK, Enum.TextXAlignment.Center)
+	skip = button(foot, "SKIP", 422, 7, 138, 45, Kit.YELLOW, Hardware.INK, 20, function()
 		State.ask("Vote", "Skip")
 	end)
 end
@@ -207,7 +241,10 @@ local function writeRow(row: Row, line: any, index: number, seed: number)
 	row.note.TextColor3 = if line.swap or line.fit or line.blank == "Office" then INK_RED else Color3.fromHex("17694A")
 	row.by.Text = if line.by then `by {line.by}` elseif line.blank == "Office" then "" else "by the dice"
 	row.strike.Visible = line.swap == true or line.fit == "Swap"
-	row.strike.Size = UDim2.fromOffset(row.word.TextBounds.X / math.max(0.1, (paper:FindFirstChildOfClass("UIScale") :: UIScale).Scale) + 4, 3)
+	local wide = row.word.TextBounds.X / math.max(0.1, (paper:FindFirstChildOfClass("UIScale") :: UIScale).Scale)
+	row.strike.Size = UDim2.fromOffset(wide + 4, 3)
+	row.stamp.Visible = line.blank == "Monster"
+	row.stamp.Position = UDim2.fromOffset(156 + math.min(wide, 200) + 10, 11)
 end
 
 local function drawPaper()
@@ -216,24 +253,18 @@ local function drawPaper()
 	if on ~= paper.Visible then
 		printed = 0
 		if on then
-			local top = 14 + #sheet.lines * 46
-			paper.Size, sheetBack.Size = UDim2.fromOffset(640, top + 64), UDim2.fromOffset(640, top + 64);
-			(sheetBack:FindFirstChild("Face") :: Frame).Size = UDim2.fromOffset(640, top + 58)
-			pay.Position, (skip.Parent :: Frame).Position = UDim2.fromOffset(24, top + 8), UDim2.fromOffset(470, top + 2)
-			pay.Text = `Pays {RunText.money(sheet.pay)}  ·  Depth {sheet.depth}`
+			slip.Size = UDim2.fromOffset(588, 10)
+			foot.Position = UDim2.fromOffset(14, 10 + #sheet.lines * LINE)
+			pay.Text, depthText.Text = `PAYS {RunText.money(sheet.pay)}`, `DEPTH {sheet.depth}`
+			foot.Visible = false
 			for i, row in rows do
 				row.base.Visible = false
 				if sheet.lines[i] then
 					writeRow(row, sheet.lines[i], i, sheet.seed)
 				end
 			end
-			if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
-				GuiService.SelectedObject = skip
-			end
-		elseif GuiService.SelectedObject == skip then
-			GuiService.SelectedObject = nil
 		end
-		Ui.show(paper, HOME, on, Vector2.new(0, -14))
+		Ui.show(paper, UDim2.new(0.5, 0, 0, 8), on, Vector2.new(0, -14))
 	end
 	if not on then
 		return
@@ -243,14 +274,19 @@ local function drawPaper()
 	while printed < upTo do
 		printed += 1
 		rows[printed].base.Visible = true
+		foot.Visible = true -- the slip comes out line by line, with its lower edge ahead of the words
+		foot.Position = UDim2.fromOffset(14, 10 + printed * LINE)
+		local size = UDim2.fromOffset(588, 10 + printed * LINE + 56)
+		if GuiService.ReducedMotionEnabled then
+			slip.Size = size
+		else
+			game:GetService("TweenService"):Create(slip, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = size }):Play()
+		end
 		writeRow(rows[printed], sheet.lines[printed], printed, sheet.seed) -- again, now that its width is known
 		Sfx.play(CLICK, if printed == upTo then 1 else 0.4, if sheet.lines[printed].blank == "Office" then 0.5 else 0.9)
 	end
 	-- Nothing left to skip once it is all there.
 	local base = skip.Parent :: Frame
-	if base.Visible and printed == #sheet.lines and GuiService.SelectedObject == skip then
-		GuiService.SelectedObject = nil
-	end
 	base.Visible = printed < #sheet.lines
 	local skips, here = 0, 0
 	for _, mate in State.list("Crew") or {} do
@@ -265,16 +301,22 @@ local function dodgeKeyboard()
 	local up = 0
 	local field = UserInputService:GetFocusedTextBox()
 	if UserInputService.OnScreenKeyboardVisible and field and field:IsDescendantOf(form) then
-		local bottom = field.AbsolutePosition.Y + field.AbsoluteSize.Y + (HOME.Y.Offset - form.Position.Y.Offset)
+		local bottom = field.AbsolutePosition.Y + field.AbsoluteSize.Y + (home().Y.Offset - form.Position.Y.Offset)
 		up = math.max(0, bottom + 10 - UserInputService.OnScreenKeyboardPosition.Y)
 	end
-	form.Position = HOME - UDim2.fromOffset(0, up)
+	form.Position = home() - UDim2.fromOffset(0, up)
 end
 
 function WriteController.Start()
 	gui = Kit.gui("RunPaper", 6)
 	buildForm()
 	buildPaper()
+	Ui.focus(form, function()
+		return cells[1].dice
+	end)
+	Ui.focus(skip.Parent :: Frame, function()
+		return if paper.Visible then skip else nil
+	end)
 	State.on({ "Phase", "Writing", "Depth", "Sheet", "Crew" }, function()
 		drawForm()
 		drawPaper()

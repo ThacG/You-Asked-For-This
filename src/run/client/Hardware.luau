@@ -1,8 +1,11 @@
 --!strict
--- Company hardware for the screen: paper tags, screws, rivets and keycaps, after assets/previews/Concept_Prompt_Slots_A.jpg.
--- Plain Frames, so nothing has to be uploaded. The slots and the prompts share these pieces.
+-- Company hardware for the screen, after assets/previews/Concept_Prompt_Slots_A.jpg, Concept_HUD_A.jpg, Concept_Paper_A.jpg and
+-- Concept_Panels_A.jpg. Plain Frames, so nothing has to be uploaded. All run screens share these pieces.
 local Client = script.Parent
 local Kit = require(Client:WaitForChild("Kit")) :: any
+local Run = game:GetService("ReplicatedStorage"):WaitForChild("Run")
+local LootArt = require(Run:WaitForChild("LootArt")) :: any
+local RunText = require(Run:WaitForChild("RunText")) :: any
 local Ui = require(Client:WaitForChild("Ui")) :: any
 
 local Hardware = {}
@@ -107,6 +110,256 @@ function Hardware.keycap(parent: Instance, x: number, y: number, size: number, o
 		base = base, face = face, fill = fill,
 		press = function(down: boolean)
 			face.Position = UDim2.fromOffset(4, if down then 5 else 2)
+		end,
+	}
+end
+
+-- Small pictures from round bars: x and y of the middle, width and height as shares of the size, turn, and how round the ends are.
+local ICONS = {
+	Tick = { { 0.3, 0.64, 0.38, 0.17, 45, 0.5 }, { 0.62, 0.5, 0.68, 0.17, -50, 0.5 } },
+	Go = { { 0.4, 0.5, 0.62, 0.17, 0, 0.5 }, { 0.68, 0.36, 0.44, 0.17, 45, 0.5 }, { 0.68, 0.64, 0.44, 0.17, -45, 0.5 } },
+	Down = { { 0.5, 0.36, 0.22, 0.62, 0, 0.2 }, { 0.33, 0.62, 0.52, 0.2, 45, 0.3 }, { 0.67, 0.62, 0.52, 0.2, -45, 0.3 } },
+	Drop = { { 0.5, 0.26, 0.2, 0.44, 0, 0.2 }, { 0.37, 0.44, 0.38, 0.18, 45, 0.3 }, { 0.63, 0.44, 0.38, 0.18, -45, 0.3 }, { 0.5, 0.88, 0.96, 0.16, 0, 0.3 }, { 0.09, 0.76, 0.14, 0.32, 0, 0.3 }, { 0.91, 0.76, 0.14, 0.32, 0, 0.3 } },
+	Bang = { { 0.5, 0.36, 0.22, 0.6, 0, 0.4 }, { 0.5, 0.85, 0.24, 0.24, 0, 0.5 } },
+	Info = { { 0.5, 0.64, 0.22, 0.6, 0, 0.4 }, { 0.5, 0.16, 0.24, 0.24, 0, 0.5 } },
+	Cross = { { 0.5, 0.5, 0.95, 0.2, 45, 0.5 }, { 0.5, 0.5, 0.95, 0.2, -45, 0.5 } },
+	House = { { 0.5, 0.45, 0.62, 0.62, 45, 0.08 }, { 0.5, 0.72, 0.6, 0.46, 0, 0.06 }, { 0.78, 0.24, 0.13, 0.32, 0, 0 } },
+	Person = { { 0.5, 0.3, 0.42, 0.42, 0, 0.5 }, { 0.5, 0.78, 0.78, 0.4, 0, 0.45 } },
+	Shoe = { { 0.62, 0.8, 0.76, 0.13, 0, 0.5 }, { 0.8, 0.65, 0.38, 0.27, 0, 0.5 }, { 0.58, 0.56, 0.48, 0.28, 24, 0.3 }, { 0.38, 0.52, 0.28, 0.5, 0, 0.2 }, { 0.1, 0.36, 0.2, 0.08, 0, 0.5 }, { 0.04, 0.54, 0.24, 0.08, 0, 0.5 }, { 0.09, 0.72, 0.18, 0.08, 0, 0.5 } },
+	Sneak = { { 0.72, 0.15, 0.27, 0.27, 0, 0.5 }, { 0.46, 0.4, 0.54, 0.25, -36, 0.5 }, { 0.46, 0.63, 0.44, 0.18, 22, 0.5 }, { 0.58, 0.81, 0.32, 0.16, 105, 0.5 }, { 0.62, 0.95, 0.26, 0.1, 0, 0.5 }, { 0.2, 0.73, 0.42, 0.16, -58, 0.5 }, { 0.08, 0.92, 0.22, 0.1, 0, 0.5 }, { 0.76, 0.5, 0.36, 0.13, 48, 0.5 } },
+	Torch = { { 0.28, 0.66, 0.54, 0.22, -24, 0.25 }, { 0.58, 0.52, 0.26, 0.42, -24, 0.15 }, { 0.82, 0.18, 0.22, 0.08, -50, 0.5 }, { 0.93, 0.4, 0.22, 0.08, -20, 0.5 }, { 0.92, 0.64, 0.2, 0.08, 10, 0.5 } },
+} :: { [string]: { { number } } }
+
+function Hardware.icon(parent: Instance, name: string, at: UDim2, size: number, color: Color3): Frame
+	local all = make("Frame", { Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Position = at, Size = UDim2.fromOffset(size, size), BackgroundTransparency = 1, ZIndex = 5 }, parent)
+	for _, bar in ICONS[name] do
+		local bit = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(bar[1], bar[2]), Size = UDim2.fromScale(bar[3], bar[4]), Rotation = bar[5], BackgroundColor3 = color }, all)
+		if bar[6] > 0 then
+			make("UICorner", { CornerRadius = UDim.new(bar[6], 0) }, bit)
+		end
+	end
+	return all
+end
+
+local function shade(item: GuiObject, top: number, low: number)
+	make("UIGradient", { Color = ColorSequence.new(Color3.new(top, top, top), Color3.new(low, low, low)), Rotation = 90 }, item)
+end
+
+-- A steel plate with a dark outline, a light upper edge and a screw in every corner.
+function Hardware.steel(parent: Instance, x: number, y: number, w: number, h: number, px: number?, bare: boolean?): Frame
+	Kit.box(parent, x - 2.5, y - 2.5, w + 5, h + 9, Hardware.INK, (px or 10) + 2)
+	local body = Kit.box(parent, x, y, w, h, Hardware.STEEL_DARK:Lerp(Hardware.STEEL, 0.55), px or 10)
+	shade(body, 1, 0.78)
+	Kit.box(body, (px or 10), 1, w - (px or 10) * 2, 2, Hardware.STEEL_LIGHT, 1)
+	if not bare then
+		for i, at in { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 } } do
+			Hardware.screw(body, UDim2.new(at[1], 10 - at[1] * 20, at[2], 10 - at[2] * 20), 9, i * 40, 1)
+		end
+	end
+	return body
+end
+
+-- A dark window sunk into the steel, for numbers.
+function Hardware.window(parent: Instance, x: number, y: number, w: number, h: number): Frame
+	local rim = Kit.box(parent, x, y, w, h, Hardware.STEEL_LIGHT, 7)
+	shade(rim, 0.42, 1)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, rim)
+	return Kit.box(rim, 3, 3, w - 6, h - 6, Kit.WELL, 5)
+end
+
+-- A sheet of company paper. torn is how many teeth the lower edge has. holes punches both sides.
+function Hardware.paper(parent: Instance, x: number, y: number, w: number, h: number, torn: number?, holes: boolean?): Frame
+	local all = make("Frame", { Name = "Paper", Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1 }, parent)
+	make("UICorner", { CornerRadius = UDim.new(0, 4) }, make("Frame", { Position = UDim2.fromOffset(-2, -2), Size = UDim2.new(1, 4, 1, if torn then 2 else 5), BackgroundColor3 = Hardware.INK }, all))
+	if torn then
+		for layer, color in { Hardware.INK, Kit.IVORY } do
+			for i = 1, torn do
+				make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new((i - 0.5) / torn, 0, 1, if layer == 1 then 1 else -2), Size = UDim2.fromOffset(w / torn * 0.7, w / torn * 0.7), Rotation = 45, BackgroundColor3 = color, ZIndex = layer }, all)
+			end
+		end
+	end
+	local face = make("Frame", { Name = "Face", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Kit.IVORY, ZIndex = 3 }, all)
+	round(face, 3)
+	if not torn then
+		shade(face, 1, 0.95)
+	end
+	if holes then
+		for i = 1, math.floor(h / 24) do
+			for side = 0, 1 do
+				local hole = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(side, 9 - side * 18, 0, i * 24 - 10), Size = UDim2.fromOffset(7, 7), BackgroundColor3 = Hardware.INK, ZIndex = 4 }, all)
+				round(hole, 4)
+			end
+		end
+	end
+	return all
+end
+
+-- The metal clip that holds a paper. x is its middle, y the upper edge of the paper.
+function Hardware.clip(parent: Instance, x: number, y: number, w: number, color: Color3?): Frame
+	local all = make("Frame", { Name = "Clip", Position = UDim2.fromOffset(x - w / 2, y - w * 0.36), Size = UDim2.fromOffset(w, w * 0.52), BackgroundTransparency = 1, ZIndex = 6 }, parent)
+	for i, piece in { { 0.28, 0, 0.44, 0.7 }, { 0, 0.5, 1, 0.5 } } do
+		local part = make("Frame", { Position = UDim2.fromScale(piece[1], piece[2]), Size = UDim2.fromScale(piece[3], piece[4]), BackgroundColor3 = color or Hardware.STEEL_LIGHT:Lerp(Kit.IVORY, 0.25), ZIndex = i }, all)
+		round(part, 4)
+		shade(part, 1, 0.76)
+		make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, part)
+	end
+	round(make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.26), Size = UDim2.fromOffset(w * 0.15, w * 0.15), BackgroundColor3 = Hardware.INK, ZIndex = 3 }, all), 20)
+	return all
+end
+
+-- Two chains that hold a sign from above the screen.
+function Hardware.chains(parent: Instance, w: number, inset: number)
+	for _, x in { inset, w - inset } do
+		for i = 1, 5 do
+			local flat = i % 2 == 0
+			local link = make("Frame", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(x, 8 - (i - 1) * 9), Size = UDim2.fromOffset(if flat then 4 else 9, 13), BackgroundTransparency = if flat then 0 else 1, BackgroundColor3 = Hardware.STEEL_LIGHT, ZIndex = if flat then 2 else 1 }, parent)
+			round(link, 5)
+			make("UIStroke", { Color = if flat then Hardware.INK else Hardware.STEEL_LIGHT, Thickness = if flat then 1 else 2.5 }, link)
+		end
+	end
+end
+
+export type Lamp = { base: Frame, set: (Color3, string?) -> () }
+
+-- A signal lamp. Its icon says the same as its colour.
+function Hardware.lamp(parent: Instance, at: UDim2, size: number, order: number?): Lamp
+	local base = make("Frame", { Name = "Lamp", AnchorPoint = Vector2.new(0.5, 0.5), Position = at, Size = UDim2.fromOffset(size, size), BackgroundColor3 = Hardware.STEEL_LIGHT, ZIndex = order or 4 }, parent)
+	round(base, size)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, base)
+	shade(base, 1, 0.8)
+	local color: Color3, name: string?, icon: Frame? = Hardware.STEEL_LIGHT, nil, nil
+	return {
+		base = base,
+		set = function(newColor: Color3, newName: string?)
+			if newColor == color and newName == name then
+				return
+			end
+			color, name = newColor, newName
+			base.BackgroundColor3 = newColor
+			if icon then
+				icon:Destroy()
+				icon = nil
+			end
+			if newName then
+				icon = Hardware.icon(base, newName, UDim2.fromScale(0.5, 0.5), size * 0.56, if newColor == Kit.RED then Kit.WHITE else Hardware.INK)
+			end
+		end,
+	}
+end
+
+export type Push = { base: Frame, face: TextButton, label: TextLabel, set: (boolean) -> (), tint: (Color3) -> () }
+
+-- A round push button in a steel collar, for thumbs. set shows it pressed in and yellow.
+function Hardware.round(parent: Instance, name: string, icon: string, size: number, act: () -> ()): Push
+	local base = make("Frame", { Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(size, size), BackgroundColor3 = Hardware.STEEL }, parent)
+	round(base, size)
+	shade(base, 1, 0.7)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 2.5 }, base)
+	for i = 0, 3 do
+		local turn = math.rad(45 + i * 90)
+		Hardware.screw(base, UDim2.fromScale(0.5 + math.cos(turn) * 0.445, 0.5 + math.sin(turn) * 0.445), 6, i * 50, 1)
+	end
+	local lip = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.82, 0.82), BackgroundColor3 = Kit.IVORY:Lerp(Hardware.INK, 0.5), ZIndex = 2 }, base)
+	round(lip, size)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, lip)
+	local face = make("TextButton", { Name = "Face", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, -2), Size = UDim2.fromScale(0.79, 0.79), BackgroundColor3 = Kit.IVORY, Text = "", AutoButtonColor = true, Selectable = false, ZIndex = 3 }, base)
+	round(face, size)
+	Hardware.icon(face, icon, UDim2.fromScale(0.5, 0.38), size * 0.36, Hardware.INK)
+	local label = Kit.text(face, name:upper(), 0, 0, size, 18, 15, Hardware.INK, Enum.TextXAlignment.Center)
+	label.AnchorPoint, label.Position, label.Size, label.ZIndex = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.74), UDim2.new(1, 0, 0, 18), 5
+	local on, plain = false, Kit.IVORY
+	local function draw()
+		face.BackgroundColor3 = if on then Kit.YELLOW else plain
+		lip.BackgroundColor3 = face.BackgroundColor3:Lerp(Hardware.INK, 0.5)
+		face.Position = UDim2.new(0.5, 0, 0.5, if on then 1 else -2)
+	end
+	face.MouseButton1Down:Connect(function()
+		face.Position = UDim2.new(0.5, 0, 0.5, 2)
+	end)
+	for _, signal in { face.MouseButton1Up, face.MouseLeave } do
+		(signal :: RBXScriptSignal):Connect(draw)
+	end
+	face.Activated:Connect(act)
+	return {
+		base = base, face = face, label = label,
+		set = function(new: boolean)
+			on = new
+			draw()
+		end,
+		tint = function(color: Color3)
+			plain = color
+			draw()
+		end,
+	}
+end
+
+-- Yellow and black stripes for the edge of something dangerous.
+function Hardware.hazard(item: GuiObject, turn: number?)
+	local keys = {}
+	for i = 0, 8 do
+		local color = if i % 2 == 0 then Kit.YELLOW else Hardware.INK
+		table.insert(keys, ColorSequenceKeypoint.new(i / 9, color))
+		table.insert(keys, ColorSequenceKeypoint.new(if i == 8 then 1 else (i + 1) / 9 - 0.002, color))
+	end
+	item.BackgroundColor3 = Kit.WHITE
+	make("UIGradient", { Color = ColorSequence.new(keys), Rotation = turn or 20 }, item)
+end
+
+-- A warning triangle with rounded corners, or a round sign, depending on what the message is.
+function Hardware.sign(parent: Instance, at: UDim2, size: number, kind: string): Frame
+	local all = make("Frame", { Name = "Sign", AnchorPoint = Vector2.new(0.5, 0.5), Position = at, Size = UDim2.fromOffset(size, size), BackgroundTransparency = 1, ZIndex = 5 }, parent)
+	if kind == "good" or kind == "info" then
+		Hardware.lamp(all, UDim2.fromScale(0.5, 0.5), size * 0.86).set(Kit.Signal[kind], if kind == "good" then "Tick" else "Info")
+		return all
+	end
+	for layer, spec in { { Hardware.INK, 1 }, { Kit.Signal[kind], 0.72 } } :: { { any } } do
+		for i = 0, 19 do -- a stack of bars that gets wider towards the bottom
+			local share = (i + 1.6) / 21
+			round(make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.58 + (i / 19 - 0.58) * 0.84 * spec[2]), Size = UDim2.new(share * spec[2], 0, 0.05 * spec[2], 1), BackgroundColor3 = spec[1], ZIndex = layer }, all), 2)
+		end
+	end
+	Hardware.icon(all, "Bang", UDim2.fromScale(0.5, 0.6), size * 0.42, if kind == "danger" then Kit.WHITE else Hardware.INK)
+	return all
+end
+
+export type Bay = { base: Frame, face: TextButton, set: (string?, number?) -> () }
+
+-- A deep dark compartment: the item itself, turned a little, its price tag, or an open hand when it is empty.
+function Hardware.bay(parent: Instance, name: string, size: number, act: () -> ()): Bay
+	local base = make("Frame", { Name = name, Size = UDim2.fromOffset(size, size), BackgroundTransparency = 1 }, parent)
+	local rim = Kit.box(base, 0, 0, size, size, Hardware.STEEL, 8)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, rim)
+	shade(rim, 0.62, 1) -- light on the lower edge, so it looks sunk in
+	local face = make("TextButton", { Name = "Face", Position = UDim2.fromOffset(4, 4), Size = UDim2.fromOffset(size - 8, size - 8), BackgroundColor3 = Kit.WHITE, Text = "", AutoButtonColor = false }, base)
+	round(face, 5)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, face)
+	make("UIGradient", { Color = ColorSequence.new(Color3.fromHex("12161A"), Color3.fromHex("2C343B")), Rotation = 90 }, face)
+	local hand = Hardware.hand(face, UDim2.fromScale(0.5, 0.52), size * 0.52, Color3.fromHex("3E4851"))
+	local view = make("ViewportFrame", { Position = UDim2.fromOffset(2, 6), Size = UDim2.new(1, -4, 1, -12), BackgroundTransparency = 1, Ambient = Color3.fromHex("C8C8C8"), LightColor = Kit.WHITE, LightDirection = Vector3.new(-1, -1.4, -0.8) }, face)
+	local tag = Hardware.tag(base, size / 2 - 22, size - 9, 46, 18, 6, 0, 1.5)
+	local price = Kit.text(tag, "", 9, 0, 35, 18, 14, Color3.fromHex("17694A"), Enum.TextXAlignment.Center)
+	price.ZIndex, price.TextTruncate = 5, Enum.TextTruncate.None
+	tag.Visible = false
+	face.Activated:Connect(act)
+	local shown: string? = nil
+	return {
+		base = base, face = face,
+		set = function(kind: string?, value: number?)
+			hand.Visible, tag.Visible = kind == nil, kind ~= nil
+			price.Text = if value then RunText.money(value) else ""
+			if kind == shown then
+				return
+			end
+			shown = kind
+			view:ClearAllChildren()
+			if kind then
+				local item = LootArt.make(kind)
+				item.CFrame, item.Parent = CFrame.Angles(0, math.rad(35), 0), view
+				local camera = Instance.new("Camera")
+				camera.FieldOfView = 30
+				camera.CFrame = CFrame.lookAt(Vector3.new(0, 0.45, 1) * item.Size.Magnitude * 1.75, Vector3.zero)
+				camera.Parent, view.CurrentCamera = view, camera
+			end
 		end,
 	}
 end

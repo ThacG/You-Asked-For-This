@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
+local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Problems = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Problems"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
@@ -13,17 +14,50 @@ local State = require(Client:WaitForChild("State"))
 
 local GaitController = {}
 
--- How far from the right edge the touch buttons end: just left of Roblox's jump button, which is bigger on a tablet.
-function GaitController.Column(): number
-	local view = workspace.CurrentCamera.ViewportSize
-	return if math.min(view.X, view.Y) > 500 then 193 else 118
+-- Where the thumb buttons go: around Roblox's own jump button, so nothing hides behind anything. SPRINT above it, TORCH above that,
+-- SNEAK to its left and DROP over SNEAK.
+function GaitController.Place(gui: ScreenGui, item: GuiObject, spot: string)
+	Kit.fit(gui, item)
+	local scale = item:FindFirstChildOfClass("UIScale") :: UIScale
+	item.AnchorPoint = Vector2.new(0.5, 0.5)
+	local followed: GuiObject? = nil
+	local function update()
+		local view = gui.AbsoluteSize
+		local wide = math.min(view.X, view.Y) > 500
+		local x, y, half = if wide then 110 else 60, if wide then 150 else 55, if wide then 60 else 35 -- the same sums as in Roblox's TouchJump
+		local touch = (gui.Parent :: Instance):FindFirstChild("TouchGui")
+		local jump = touch and touch:FindFirstChild("JumpButton", true) :: GuiObject?
+		if jump and jump ~= followed then -- it moves after the screen has turned or changed its size
+			followed = jump
+			jump:GetPropertyChangedSignal("AbsolutePosition"):Connect(update)
+		end
+		if jump and jump.AbsoluteSize.X > 0 and jump.AbsolutePosition.X < view.X then
+			local corner, middle = gui.AbsolutePosition + view, jump.AbsolutePosition + jump.AbsoluteSize / 2
+			x, y, half = corner.X - middle.X, corner.Y - middle.Y, jump.AbsoluteSize.X / 2
+		end
+		local size = item.Size.X.Offset * scale.Scale
+		local side, up = half + 9 + size / 2, half + 9 + size / 2
+		item.Position = if spot == "Sprint" then UDim2.new(1, -x, 1, -y - up)
+			elseif spot == "Torch" then UDim2.new(1, -x, 1, -y - up - size - 8)
+			elseif spot == "Sneak" then UDim2.new(1, -x - side, 1, -y)
+			else UDim2.new(1, -x - side, 1, -y - up)
+	end
+	scale:GetPropertyChangedSignal("Scale"):Connect(update)
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(update)
+	item:GetPropertyChangedSignal("Visible"):Connect(update)
+	local screens = gui.Parent :: Instance
+	screens.ChildAdded:Connect(function(child) -- the jump button comes with every new character
+		if child.Name == "TouchGui" then
+			task.delay(0.5, update)
+		end
+	end)
+	update()
 end
 
 local player = Players.LocalPlayer
 local want = "Walk"
 local held = true -- false when a single press started it, so standing still ends it
-local bar: Frame, fill: Frame
-local buttons: { [string]: TextButton } = {}
+local buttons: { [string]: Hardware.Push } = {}
 
 local function set(new: string, hold: boolean?)
 	if new ~= "Walk" and State.get("Phase") ~= "Contract" then
@@ -41,7 +75,7 @@ local function set(new: string, hold: boolean?)
 		humanoid.WalkSpeed = (if player:GetAttribute("Carrying") then math.min(speed, RunConfig.Speed.Carry) else speed) * (if sheet and State.get("Phase") == "Contract" then Problems.factor(sheet.twists, "legs") else 1) * (player:GetAttribute("Pace") or 1)
 	end
 	for name, button in buttons do
-		button.BackgroundColor3 = if name == want then Kit.YELLOW else Kit.IVORY
+		button.set(name == want)
 	end
 end
 
@@ -79,27 +113,18 @@ end
 
 local function build(): ScreenGui
 	local gui = Kit.gui("RunLegs", 4)
-	local under = Kit.box(gui, 0, 0, 180, 92, Kit.CHARCOAL) -- hangs below the clock
-	under.Name, under.BackgroundTransparency, under.AnchorPoint, under.Position = "Energy", 1, Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 4)
-	bar = Kit.box(under, 0, 74, 180, 12, Kit.CHARCOAL, 6)
-	fill = Kit.box(bar, 2, 2, 176, 8, Kit.MINT, 4)
-	Kit.fit(gui, under)
-	-- Beside the jump button, where the right thumb already is.
-	local pad = Kit.box(gui, 0, 0, 76, 160, Kit.CHARCOAL)
-	pad.Name, pad.BackgroundTransparency, pad.AnchorPoint, pad.Position, pad.Visible = "Touch", 1, Vector2.new(1, 1), UDim2.new(1, -GaitController.Column(), 1, -14), false
-	for i, name in { "Sprint", "Sneak" } do
-		local button = Kit.button(pad, name:upper(), 0, (i - 1) * 82, 76, 76, Kit.IVORY, Kit.CHARCOAL, 16, function()
+	for name, icon in { Sprint = "Shoe", Sneak = "Sneak" } do
+		local button = Hardware.round(gui, name, icon, 76, function()
 			toggle(name)
 		end)
-		for _, item in { button :: GuiObject, button.Parent :: GuiObject } do
-			(item:FindFirstChildOfClass("UICorner") :: UICorner).CornerRadius = UDim.new(0.5, 0)
-		end
+		button.base.Visible = false
+		GaitController.Place(gui, button.base, name)
 		buttons[name] = button
 	end
-	Kit.fit(gui, pad)
 	local function show()
-		pad.Position = UDim2.new(1, -GaitController.Column(), 1, -14)
-		pad.Visible = UserInputService.PreferredInput == Enum.PreferredInput.Touch and State.get("Phase") == "Contract"
+		for _, button in buttons do
+			button.base.Visible = UserInputService.PreferredInput == Enum.PreferredInput.Touch and State.get("Phase") == "Contract"
+		end
 	end
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(show)
 	State.on({ "Phase" }, function()
@@ -185,10 +210,6 @@ function GaitController.Start()
 			wrong = 0
 			State.ask("Gait", want)
 		end
-		local energy = player:GetAttribute("Energy") or 1
-		bar.Visible = energy < 0.99 and State.get("Phase") == "Contract"
-		fill.Size = UDim2.fromOffset(math.floor(176 * energy), 8)
-		fill.BackgroundColor3 = if player:GetAttribute("Spent") then Kit.RED elseif energy < 0.35 then Kit.YELLOW else Kit.MINT
 		task.wait(0.1)
 	end
 end

@@ -1,0 +1,65 @@
+{
+ "screen/HUD": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_HUD_A.jpg",
+  "faults": [
+   "no worn paper edges and no price tag on empty bays, on purpose"
+  ],
+  "shots": [
+   "assets/previews/Screen_HUD_Desktop.jpg",
+   "assets/previews/Screen_HUD_Phone.jpg"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.5,
+   "devices": 9.0,
+   "touch": 9.0,
+   "clean": 9.0
+  },
+  "before": []
+ },
+ "screen/Form": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Paper_A.jpg",
+  "faults": [
+   "flat and wide instead of tall, so that it fits a phone, and without the mug doodle"
+  ],
+  "shots": [
+   "assets/previews/Screen_Form_Desktop.jpg",
+   "assets/previews/Screen_Form_Phone.jpg"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "match": 8.5,
+   "readable": 9.5,
+   "devices": 9.0,
+   "touch": 9.0,
+   "clean": 9.0
+  },
+  "before": []
+ },
+ "screen/Contract": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Paper_A.jpg",
+  "faults": [
+   "the steel frame below the slip is missing, because it would cover the room"
+  ],
+  "shots": [
+   "assets/previews/Screen_Contract_Desktop.jpg",
+   "assets/previews/Screen_Contract_Phone.jpg"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "match": 8.5,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 9.0,
+   "clean": 9.0
+  },
+  "before": []
+ }
+}

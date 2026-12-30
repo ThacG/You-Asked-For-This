@@ -11,6 +11,7 @@ local UserInputService = game:GetService("UserInputService")
 local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
 local GaitController = require(script.Parent:WaitForChild("GaitController"))
+local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local SceneryController = require(script.Parent:WaitForChild("SceneryController"))
@@ -333,25 +334,22 @@ function MoodController.Torch()
 	end
 end
 
--- Only in a blackout: a round button above SPRINT and SNEAK on a phone, the key as a label for everyone else.
+-- Only in a blackout: a round button above SPRINT on a phone, the same one with its key for everyone else.
 local function buildTorch()
 	local gui = Kit.gui("RunTorch", 4)
-	local pad = Kit.box(gui, 0, 0, 76, 240, Kit.CHARCOAL) -- as tall as SPRINT, SNEAK and this one together
-	pad.Name, pad.BackgroundTransparency, pad.AnchorPoint = "Torch", 1, Vector2.new(1, 1)
-	local face = Kit.button(pad, "TORCH", 0, 0, 76, 76, Kit.IVORY, Kit.CHARCOAL, 16, MoodController.Torch)
-	for _, item in { face :: GuiObject, face.Parent :: GuiObject } do
-		(item:FindFirstChildOfClass("UICorner") :: UICorner).CornerRadius = UDim.new(0.5, 0)
-	end
-	Kit.fit(gui, pad)
-	local base = face.Parent :: Frame
+	local touch, key = Hardware.round(gui, "Torch", "Torch", 76, MoodController.Torch), Hardware.round(gui, "Torch", "Torch", 76, MoodController.Torch)
+	GaitController.Place(gui, touch.base, "Torch")
+	key.base.Name, key.base.AnchorPoint, key.base.Position = "TorchKey", Vector2.new(1, 1), UDim2.new(1, -16, 1, -16)
+	Kit.fit(gui, key.base)
 	local function draw()
 		local input = UserInputService.PreferredInput
-		local touch = input == Enum.PreferredInput.Touch
-		pad.Visible = dark and State.get("Phase") == "Contract"
-		pad.Position = if touch then UDim2.new(1, -GaitController.Column(), 1, -14) else UDim2.new(1, -14, 1, -14)
-		base.Position = UDim2.fromOffset(0, if touch then 0 else 164)
-		face.Text = if touch then "TORCH" elseif input == Enum.PreferredInput.Gamepad then "TORCH ▲" else "TORCH T"
-		face.BackgroundColor3 = if Players.LocalPlayer:GetAttribute("TorchOff") then Kit.SLATE else Kit.YELLOW
+		local on = dark and State.get("Phase") == "Contract"
+		touch.base.Visible, key.base.Visible = on and input == Enum.PreferredInput.Touch, on and input ~= Enum.PreferredInput.Touch
+		key.label.Text = if input == Enum.PreferredInput.Gamepad then "TORCH ▲" else "TORCH T"
+		key.label.TextSize = 12
+		for _, button in { touch, key } do
+			button.set(not Players.LocalPlayer:GetAttribute("TorchOff"))
+		end
 	end
 	drawTorch = draw
 	State.on({ "Phase", "EndsAt" }, draw)
