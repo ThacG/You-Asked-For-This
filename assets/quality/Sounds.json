@@ -33,6 +33,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "a4e61f73359b"
   }
  },
  "BatsSwarm": {
@@ -43,17 +50,14 @@
   "older": "3bcf5b5d2a68",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "3bcf5b5d2a68",
+   "stamp": "780ac5e6b940",
    "marks": {
-    "recognise": 3,
-    "loud": 7.5,
-    "real": 7.5,
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a snake hissing 100%, not like a swarm of bats squeaking and flapping",
-    "too quiet, 0.16 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "Beach": {
@@ -70,6 +74,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "ae9297d84959"
   }
  },
  "BearRoar": {
@@ -147,16 +158,14 @@
   "older": "84143c66bd75",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "84143c66bd75",
+   "stamp": "7625879023a7",
    "marks": {
-    "recognise": 9.5,
-    "loud": 3,
+    "recognise": 9,
+    "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.03 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "Blast": {
@@ -209,17 +218,14 @@
   "older": "38e48fc1c80d",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "38e48fc1c80d",
+   "stamp": "2408dc7c0ebc",
    "marks": {
-    "recognise": 3,
-    "loud": 5,
+    "recognise": 9,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a sword 100%, not like a small desk bell",
-    "too quiet, 0.09 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "CannonFire": {
@@ -233,16 +239,14 @@
   "older": "0cadf15ccf97",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "0cadf15ccf97",
+   "stamp": "8f93a77870d6",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a rocket launch 100%, not like a cannon firing"
-   ]
+   "faults": []
   }
  },
  "CannonFly": {
@@ -255,16 +259,14 @@
   "older": "061aa6c49e40",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "061aa6c49e40",
+   "stamp": "a08a5b24dd0f",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a flute 83%, not like a whoosh of a person flying past"
-   ]
+   "faults": []
   }
  },
  "Capsule": {
@@ -281,6 +283,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "23205b1916cc"
   }
  },
  "CarBump": {
@@ -338,6 +347,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "798cc5edd781"
   }
  },
  "CatCaught": {
@@ -364,21 +380,21 @@
   "kind": "sound",
   "brief": "a cat hissing angrily",
   "words": "a cat hissing",
-  "kin": [],
+  "kin": [
+   "a cat meowing",
+   "a snake hissing"
+  ],
   "older": "1d7e97df4a84",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "1d7e97df4a84",
+   "stamp": "1fa48ae8eb2e",
    "marks": {
-    "recognise": 3,
-    "loud": 5,
-    "real": 7.5,
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 8.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a pig grunting 72%, not like a cat hissing",
-    "too quiet, 0.06 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "CatMeow": {
@@ -411,16 +427,14 @@
   "older": "07dffa46f76f",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "07dffa46f76f",
+   "stamp": "7ad651e34714",
    "marks": {
     "recognise": 9,
-    "loud": 5,
-    "real": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.08 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "CatYowl": {
@@ -454,16 +468,14 @@
   "older": "f4c5be22218f",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "f4c5be22218f",
+   "stamp": "b42dc236bd95",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
-    "real": 8.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a cannon 97%, not like a wooden catapult being released"
-   ]
+   "faults": []
   }
  },
  "Chase": {
@@ -480,6 +492,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "008063ed240e"
   }
  },
  "ChestLoot": {
@@ -513,16 +532,14 @@
   "older": "55a2186c2066",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "55a2186c2066",
+   "stamp": "c21547c3b1ad",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a monkey screaming 49%, not like a chicken squawking"
-   ]
+   "faults": []
   }
  },
  "ChickenCluck": {
@@ -548,21 +565,21 @@
  "ChickenPant": {
   "kind": "sound",
   "brief": "an exhausted chicken panting, comical",
-  "words": "a chicken panting",
-  "kin": [],
+  "words": "a tired hen clucking",
+  "kin": [
+   "a rooster crowing"
+  ],
   "older": "a9afe4c1b6d9",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "a9afe4c1b6d9",
+   "stamp": "04438668a059",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a witch cackling 96%, not like a chicken panting"
-   ]
+   "faults": []
   }
  },
  "ChickenSquawk": {
@@ -621,6 +638,13 @@
    "faults": [
     "8 of our other tracks fit 'creepy circus organ music' better"
    ]
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "1930609623c1"
   }
  },
  "City": {
@@ -637,6 +661,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "bf7c8d6d468e"
   }
  },
  "Clock": {
@@ -650,17 +681,14 @@
   "older": "1c974b8f66cb",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "1c974b8f66cb",
+   "stamp": "73d452c825d6",
    "marks": {
-    "recognise": 3,
-    "loud": 5,
+    "recognise": 9,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like glass breaking 86%, not like an old alarm clock ticking and ringing",
-    "too quiet, 0.09 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "ClownGiggle": {
@@ -676,17 +704,15 @@
   "older": "f7155f8264a9",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "f7155f8264a9",
+   "stamp": "08ebf12343e2",
    "marks": {
     "recognise": 9.5,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5,
-    "scary": 4
+    "scary": 8.5
    },
-   "faults": [
-    "sounds small"
-   ]
+   "faults": []
   }
  },
  "ClownHonk": {
@@ -699,17 +725,14 @@
   "older": "54a0218e42fb",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "54a0218e42fb",
+   "stamp": "d450c7fae531",
    "marks": {
-    "recognise": 3,
-    "loud": 7.5,
+    "recognise": 8,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a violin 99%, not like a clown horn honking",
-    "too quiet, 0.16 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "ClownJingle": {
@@ -746,17 +769,14 @@
   "older": "c49f012178b5",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "c49f012178b5",
+   "stamp": "c8a2ce2c3ef1",
    "marks": {
-    "recognise": 3,
-    "loud": 7.5,
-    "real": 8.5,
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a crocodile hissing 92%, not like a balloon popping",
-    "too quiet, 0.17 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "ClownStep": {
@@ -767,17 +787,14 @@
   "older": "bf6b64761d89",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "bf6b64761d89",
+   "stamp": "c56740296300",
    "marks": {
-    "recognise": 3,
-    "loud": 7.5,
+    "recognise": 9,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like heavy footsteps 89%, not like a squeaky toy shoe",
-    "too quiet, 0.14 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "CoinJingle": {
@@ -834,6 +851,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "0315281a11b1"
   }
  },
  "DevilLaugh": {
@@ -847,17 +871,15 @@
   "older": "d5d1e30a83d9",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "d5d1e30a83d9",
+   "stamp": "dd9e332e5769",
    "marks": {
     "recognise": 9.5,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 8.5,
     "clean": 9.5,
-    "scary": 4
+    "scary": 9.5
    },
-   "faults": [
-    "sounds small"
-   ]
+   "faults": []
   }
  },
  "DevilRing": {
@@ -1027,6 +1049,13 @@
     "scary": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 9.0,
+   "why": "Thac on 30 December: good, and better than DinosaurRoar2. No number was given",
+   "stamp": "65bc9979673d"
   }
  },
  "DinosaurRoar2": {
@@ -1047,6 +1076,13 @@
     "scary": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "37124a20b111"
   }
  },
  "DinosaurScream": {
@@ -1203,16 +1239,14 @@
   "older": "6115a50b12dd",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "6115a50b12dd",
+   "stamp": "6e5154116de1",
    "marks": {
     "recognise": 9,
-    "loud": 3,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.03 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "DragonFire": {
@@ -1290,16 +1324,14 @@
   "older": "63934008992e",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "63934008992e",
+   "stamp": "23598b30299a",
    "marks": {
-    "recognise": 3,
+    "recognise": 8,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a cannon 100%, not like doors opening with steam and a bell"
-   ]
+   "faults": []
   }
  },
  "FilmDrift": {
@@ -1313,16 +1345,14 @@
   "older": "3219b0f9f919",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "3219b0f9f919",
+   "stamp": "74cef27e9c54",
    "marks": {
-    "recognise": 3,
-    "loud": 8.5,
+    "recognise": 9.5,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a car engine revving 84%, not like a calm dreamy space drone"
-   ]
+   "faults": []
   }
  },
  "FilmLand": {
@@ -1381,6 +1411,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "ab4f5a818673"
   }
  },
  "FilmSeal": {
@@ -1455,6 +1492,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "ab4f5a818673"
   }
  },
  "FireLight": {
@@ -1531,6 +1575,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "d3cd7b97d492"
   }
  },
  "FrogRibbit": {
@@ -1543,17 +1594,14 @@
   "older": "05d818db79b1",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "05d818db79b1",
+   "stamp": "03da980f5dce",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 7.5,
-    "clean": 5
+    "clean": 9.5
    },
-   "faults": [
-    "sounds like a duck quacking 100%, not like a frog croaking",
-    "cut off at the end"
-   ]
+   "faults": []
   }
  },
  "FuseHiss": {
@@ -1567,17 +1615,14 @@
   "older": "717edfcf558d",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "717edfcf558d",
+   "stamp": "4f32a92b9ff5",
    "marks": {
-    "recognise": 3,
-    "loud": 5,
-    "real": 8.5,
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like an electric zap 65%, not like a burning fuse hissing",
-    "too quiet, 0.1 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "GateBonk": {
@@ -1591,16 +1636,14 @@
   "older": "487ae1307971",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "487ae1307971",
+   "stamp": "2a140b9784ab",
    "marks": {
     "recognise": 9.5,
-    "loud": 5,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.08 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "GateSlam": {
@@ -1635,17 +1678,15 @@
   "older": "0cbbb1bdfb5c",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "0cbbb1bdfb5c",
+   "stamp": "e4aed2ad1dc9",
    "marks": {
-    "recognise": 3,
+    "recognise": 8,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 8.5,
     "clean": 9.5,
     "scary": 8.5
    },
-   "faults": [
-    "sounds like a trombone 99%, not like a ghost shrieking"
-   ]
+   "faults": []
   }
  },
  "GhostMoan": {
@@ -1660,18 +1701,15 @@
   "older": "36949b29c720",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "36949b29c720",
+   "stamp": "8915cecb87e8",
    "marks": {
-    "recognise": 9.5,
-    "loud": 7.5,
-    "real": 7.5,
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5,
-    "scary": 4
+    "scary": 9.5
    },
-   "faults": [
-    "sounds small",
-    "too quiet, 0.15 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "GhostWail": {
@@ -1685,17 +1723,15 @@
   "older": "0c493b1a9ad6",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "0c493b1a9ad6",
+   "stamp": "d807c8fa4fc8",
    "marks": {
-    "recognise": 3,
-    "loud": 8.5,
+    "recognise": 9.5,
+    "loud": 9.5,
     "real": 9.5,
     "clean": 9.5,
     "scary": 8.5
    },
-   "faults": [
-    "sounds like a whoosh 100%, not like a ghost wailing"
-   ]
+   "faults": []
   }
  },
  "Giant": {
@@ -1714,6 +1750,13 @@
    "faults": [
     "5 of our other tracks fit 'heavy brass monster movie music' better"
    ]
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "d8dfb3b61f0c"
   }
  },
  "Globe": {
@@ -1724,16 +1767,14 @@
   "older": "fe031b6b9673",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "fe031b6b9673",
+   "stamp": "a66161237cfa",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like glass breaking 100%, not like an old globe spinning"
-   ]
+   "faults": []
   }
  },
  "GorillaRoar": {
@@ -1745,18 +1786,15 @@
   "older": "4fa3084ffc85",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "4fa3084ffc85",
+   "stamp": "002e8a8b7a46",
    "marks": {
-    "recognise": 3,
-    "loud": 8.5,
-    "real": 7.5,
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5,
-    "scary": 4
+    "scary": 9.5
    },
-   "faults": [
-    "sounds like a cow mooing 98%, not like a gorilla roaring and drumming on its chest",
-    "sounds small"
-   ]
+   "faults": []
   }
  },
  "GravityOff": {
@@ -1813,6 +1851,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "4ae462d1ce35"
   }
  },
  "IceBreak": {
@@ -1825,38 +1870,36 @@
   "older": "77605deaa4c2",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "77605deaa4c2",
+   "stamp": "437ab739e17b",
    "marks": {
-    "recognise": 3,
-    "loud": 7.5,
+    "recognise": 9,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like rustling paper 100%, not like ice breaking",
-    "too quiet, 0.18 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "IceFreeze": {
   "kind": "sound",
   "brief": "something freezing instantly, crackling ice",
   "words": "something freezing, ice crackling",
-  "kin": [],
+  "kin": [
+   "fire crackling",
+   "glass breaking",
+   "wood breaking"
+  ],
   "older": "48e37f54b5bf",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "48e37f54b5bf",
+   "stamp": "29535e5611dd",
    "marks": {
-    "recognise": 3,
-    "loud": 7.5,
+    "recognise": 9.5,
+    "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like wood breaking 99%, not like something freezing, ice crackling",
-    "too quiet, 0.14 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "KaijuBeam": {
@@ -1917,17 +1960,15 @@
   "older": "bf5f0bb9b72b",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "bf5f0bb9b72b",
+   "stamp": "dc59cce603b4",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5,
     "scary": 9.5
    },
-   "faults": [
-    "sounds like a bear growling 100%, not like a colossal monster roaring"
-   ]
+   "faults": []
   }
  },
  "KaijuStep": {
@@ -1987,17 +2028,14 @@
   "older": "350fd853f806",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "350fd853f806",
+   "stamp": "92ac8f4f2436",
    "marks": {
-    "recognise": 3,
-    "loud": 7.5,
-    "real": 8.5,
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like metal crashing 97%, not like a museum alarm",
-    "too quiet, 0.18 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "LaserOn": {
@@ -2011,16 +2049,14 @@
   "older": "c7188ea1e069",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "c7188ea1e069",
+   "stamp": "48197a319bdc",
    "marks": {
-    "recognise": 9.5,
-    "loud": 8.5,
-    "real": 7.5,
-    "clean": 5
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
    },
-   "faults": [
-    "cut off at the end"
-   ]
+   "faults": []
   }
  },
  "LeverPull": {
@@ -2034,16 +2070,14 @@
   "older": "bfc1aa27e772",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "bfc1aa27e772",
+   "stamp": "82492b2600be",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a cannon 100%, not like a metal lever being pulled"
-   ]
+   "faults": []
   }
  },
  "LockerDoor": {
@@ -2071,20 +2105,21 @@
   "kind": "sound",
   "brief": "a small object put down on a shelf",
   "words": "a small object put down on a shelf",
-  "kin": [],
+  "kin": [
+   "a bass drum",
+   "a drum hit"
+  ],
   "older": "df708c232c96",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "df708c232c96",
+   "stamp": "d5a82206f924",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a balloon popping 53%, not like a small object put down on a shelf"
-   ]
+   "faults": []
   }
  },
  "Lose": {
@@ -2101,6 +2136,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "492d845c3e52"
   }
  },
  "Lunchbox": {
@@ -2137,6 +2179,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "476f3fed4ac5"
   }
  },
  "MonkeyChatter": {
@@ -2194,19 +2243,15 @@
   "older": "60f9980f7c8d",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "60f9980f7c8d",
+   "stamp": "6f4276a714c1",
    "marks": {
-    "recognise": 3,
-    "loud": 3,
+    "recognise": 9.5,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5,
-    "scary": 5
+    "scary": 8.5
    },
-   "faults": [
-    "sounds like a tiger growling 99%, not like a mummy groaning",
-    "sounds small",
-    "too quiet, 0.05 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "MummyWrap": {
@@ -2217,17 +2262,14 @@
   "older": "739852d92f99",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "739852d92f99",
+   "stamp": "e223cf11e8ba",
    "marks": {
-    "recognise": 3,
-    "loud": 5,
-    "real": 8.5,
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like digging in sand 100%, not like cloth ripping and wrapping",
-    "too quiet, 0.06 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "Museum": {
@@ -2244,6 +2286,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "1636f9527f7d"
   }
  },
  "Music": {
@@ -2273,16 +2322,14 @@
   "older": "d956bced63c1",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "d956bced63c1",
+   "stamp": "ce09e8a040ba",
    "marks": {
-    "recognise": 6,
+    "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a monkey screaming 57%, not like a man shouting hiya"
-   ]
+   "faults": []
   }
  },
  "NinjaSmoke": {
@@ -2293,16 +2340,14 @@
   "older": "ed13748d893b",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "ed13748d893b",
+   "stamp": "39b7b7894c09",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a flamethrower 73%, not like a puff of smoke"
-   ]
+   "faults": []
   }
  },
  "NinjaStar": {
@@ -2332,21 +2377,20 @@
   "words": "a friendly announcement chime",
   "kin": [
    "a bell ringing",
+   "a gong",
    "a synthesizer chord"
   ],
   "older": "fb618a2b23df",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "fb618a2b23df",
+   "stamp": "229455bd41c4",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a cannon 99%, not like a friendly announcement chime"
-   ]
+   "faults": []
   }
  },
  "OfficeHum": {
@@ -2354,21 +2398,21 @@
   "brief": "fluorescent lamps humming in an empty yellow office maze, uneasy, a loop",
   "words": "fluorescent lamps humming",
   "kin": [
-   "a machine humming"
+   "a fan",
+   "a machine humming",
+   "an electric zap"
   ],
   "older": "349e1f26f2d6",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "349e1f26f2d6",
+   "stamp": "11c37e183016",
    "marks": {
     "recognise": 8,
-    "loud": 6,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.03 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "OfficeShift": {
@@ -2426,16 +2470,14 @@
   "older": "cd2e7979d328",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "cd2e7979d328",
+   "stamp": "adf03cc14cae",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like an electric zap 88%, not like a magic bubble bursting"
-   ]
+   "faults": []
   }
  },
  "PadStep": {
@@ -2448,16 +2490,14 @@
   "older": "76562cce463a",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "76562cce463a",
+   "stamp": "2afcff5911d1",
    "marks": {
-    "recognise": 9.5,
-    "loud": 5,
+    "recognise": 9,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.11 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "PassageWhoosh": {
@@ -2596,6 +2636,13 @@
    "faults": [
     "8 of our other tracks fit 'gritty blues guitar music' better"
    ]
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "3c6fa1015455"
   }
  },
  "ProblemFlip": {
@@ -2608,16 +2655,14 @@
   "older": "f77b855d1cff",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "f77b855d1cff",
+   "stamp": "e1f4fe3e3a52",
    "marks": {
-    "recognise": 3,
-    "loud": 8.5,
-    "real": 7.5,
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a drum hit 100%, not like a whoosh of things falling"
-   ]
+   "faults": []
   }
  },
  "ProblemGust": {
@@ -2651,16 +2696,14 @@
   "older": "8bd352ccad06",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "8bd352ccad06",
+   "stamp": "1de9f823d474",
    "marks": {
-    "recognise": 3,
-    "loud": 8.5,
+    "recognise": 9.5,
+    "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a bear growling 100%, not like lava bubbling"
-   ]
+   "faults": []
   }
  },
  "ProblemMeteor": {
@@ -2692,16 +2735,13 @@
   "older": "fde80a5a82d6",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "fde80a5a82d6",
+   "stamp": "a2ac720de936",
    "marks": {
-    "recognise": 3,
-    "loud": 5,
+    "recognise": 9,
+    "loud": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a snake hissing 83%, not like cheerful party music",
-    "too quiet, 0.08 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "ProblemSplash": {
@@ -2714,16 +2754,14 @@
   "older": "7455b7ab10a5",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "7455b7ab10a5",
+   "stamp": "479ca40b6223",
    "marks": {
     "recognise": 9,
-    "loud": 5,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.11 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "ProblemSwap": {
@@ -2822,6 +2860,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "baaa39c4ad39"
   }
  },
  "RobotAlarm": {
@@ -2836,16 +2881,14 @@
   "older": "3cdffac37d9e",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "3cdffac37d9e",
+   "stamp": "844961fa1043",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
-    "clean": 5
+    "clean": 9.5
    },
-   "faults": [
-    "cut off at the end"
-   ]
+   "faults": []
   }
  },
  "RobotBeep": {
@@ -2858,17 +2901,14 @@
   "older": "04e9eceb8a8e",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "04e9eceb8a8e",
+   "stamp": "161faf68c038",
    "marks": {
-    "recognise": 3,
-    "loud": 5,
+    "recognise": 8,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a zombie groaning 98%, not like a robot beeping",
-    "too quiet, 0.11 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "RobotCharge": {
@@ -2881,16 +2921,14 @@
   "older": "4f02f6579517",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "4f02f6579517",
+   "stamp": "28ec3d3feb43",
    "marks": {
-    "recognise": 9.5,
-    "loud": 8.5,
-    "real": 7.5,
-    "clean": 5
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
    },
-   "faults": [
-    "cut off at the end"
-   ]
+   "faults": []
   }
  },
  "RobotRoll": {
@@ -2903,16 +2941,14 @@
   "older": "d4e8700b99c1",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "d4e8700b99c1",
+   "stamp": "e1d9c6d19fb8",
    "marks": {
-    "recognise": 3,
-    "loud": 8.5,
+    "recognise": 9,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like an electric zap 100%, not like a small electric motor driving"
-   ]
+   "faults": []
   }
  },
  "RobotScan": {
@@ -2920,22 +2956,20 @@
   "brief": "a robot scanning with a sweeping beam",
   "words": "a robot scanning",
   "kin": [
-   "a robot beeping",
-   "a laser"
+   "a laser",
+   "a robot beeping"
   ],
   "older": "c100e5223fc8",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "c100e5223fc8",
+   "stamp": "3f3bbc155e81",
    "marks": {
-    "recognise": 3,
-    "loud": 8.5,
-    "real": 7.5,
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 8.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a frog croaking 87%, not like a robot scanning"
-   ]
+   "faults": []
   }
  },
  "RobotZap": {
@@ -2948,17 +2982,14 @@
   "older": "a906245fb2eb",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "a906245fb2eb",
+   "stamp": "770910cd02eb",
    "marks": {
-    "recognise": 3,
-    "loud": 5,
-    "real": 7.5,
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like steam hissing 50%, not like an electric shock",
-    "too quiet, 0.08 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "Room": {
@@ -3036,16 +3067,14 @@
   "older": "b1dd2686ca9f",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "b1dd2686ca9f",
+   "stamp": "bf6933353382",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a rocket launch 91%, not like canvas flapping in the wind"
-   ]
+   "faults": []
   }
  },
  "RoomCity": {
@@ -3053,23 +3082,23 @@
   "brief": "a city at night, distant traffic and sirens, a loop",
   "words": "distant traffic in a city",
   "kin": [
-   "a truck driving",
    "a car engine revving",
-   "a motorcycle"
+   "a car horn",
+   "a motorcycle",
+   "a siren",
+   "a truck driving"
   ],
   "older": "489a1618ebb4",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "489a1618ebb4",
+   "stamp": "af9ed45eb0fd",
    "marks": {
-    "recognise": 3,
-    "loud": 8,
-    "real": 7.5,
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like an explosion 84%, not like distant traffic in a city"
-   ]
+   "faults": []
   }
  },
  "RoomDesert": {
@@ -3082,16 +3111,14 @@
   "older": "c6825a64d85b",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "c6825a64d85b",
+   "stamp": "07b31eaa87a6",
    "marks": {
     "recognise": 9,
-    "loud": 6,
+    "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.03 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "RoomForest": {
@@ -3104,39 +3131,37 @@
   "older": "2d28ae31a153",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "2d28ae31a153",
+   "stamp": "c77155505468",
    "marks": {
-    "recognise": 9.5,
-    "loud": 6,
+    "recognise": 8,
+    "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.03 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "RoomHospital": {
   "kind": "room",
   "brief": "an abandoned hospital, ventilation and distant beeps, uneasy, a loop",
-  "words": "ventilation in an empty building",
+  "words": "a hospital corridor with a heart monitor beeping",
   "kin": [
    "a fan",
-   "a machine humming"
+   "a machine humming",
+   "a robot beeping",
+   "an alarm beeping"
   ],
   "older": "08f060499890",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "08f060499890",
+   "stamp": "518a2c80c2d1",
    "marks": {
-    "recognise": 8,
-    "loud": 6,
-    "real": 9.5,
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.03 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "RoomMansion": {
@@ -3149,16 +3174,14 @@
   "older": "de6b1e73e629",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "de6b1e73e629",
+   "stamp": "5576fdfbec8e",
    "marks": {
-    "recognise": 9.5,
-    "loud": 6,
-    "real": 7.5,
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.04 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "RoomMuseum": {
@@ -3171,16 +3194,14 @@
   "older": "9dc3f4194e24",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "9dc3f4194e24",
+   "stamp": "3f3d90a40a9f",
    "marks": {
     "recognise": 9.5,
-    "loud": 6,
-    "real": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.03 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "RoomPrison": {
@@ -3213,16 +3234,14 @@
   "older": "5c733415eb16",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "5c733415eb16",
+   "stamp": "2f0451de9595",
    "marks": {
-    "recognise": 9.5,
-    "loud": 6,
-    "real": 7.5,
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.03 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "RoomStation": {
@@ -3230,22 +3249,21 @@
   "brief": "inside a space station, machines and air humming, a loop",
   "words": "machines humming in a space station",
   "kin": [
+   "a fan",
    "a machine humming",
-   "a fan"
+   "a robot beeping"
   ],
   "older": "3c5b405bee57",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "3c5b405bee57",
+   "stamp": "4cfc15471c06",
    "marks": {
-    "recognise": 3,
-    "loud": 8,
-    "real": 8.5,
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a car engine revving 63%, not like machines humming in a space station"
-   ]
+   "faults": []
   }
  },
  "SandDig": {
@@ -3274,7 +3292,8 @@
   "words": "a flying saucer beam",
   "kin": [
    "a laser",
-   "a synthesizer chord"
+   "a synthesizer chord",
+   "an electric zap"
   ],
   "older": "1a07ba9cafe6",
   "heard": {
@@ -3299,17 +3318,14 @@
   "older": "3e0dedfe6853",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "3e0dedfe6853",
+   "stamp": "4689ce02630c",
    "marks": {
-    "recognise": 3,
-    "loud": 7.5,
+    "recognise": 8,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like bubbles 89%, not like a flying saucer hovering",
-    "too quiet, 0.15 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "School": {
@@ -3326,6 +3342,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "70e7d9d61eae"
   }
  },
  "ScorpionNest": {
@@ -3360,17 +3383,15 @@
   "older": "f6d3e23f5336",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "f6d3e23f5336",
+   "stamp": "b11a815da95d",
    "marks": {
     "recognise": 9.5,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5,
-    "scary": 4
+    "scary": 9.5
    },
-   "faults": [
-    "sounds small"
-   ]
+   "faults": []
   }
  },
  "SharkRumble": {
@@ -3385,19 +3406,15 @@
   "older": "ae705318f056",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "ae705318f056",
+   "stamp": "834513ace24b",
    "marks": {
-    "recognise": 3,
-    "loud": 3,
-    "real": 7.5,
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5,
-    "scary": 5
+    "scary": 9.5
    },
-   "faults": [
-    "sounds like a duck quacking 85%, not like deep rumbling under the ground",
-    "sounds small",
-    "too quiet, 0.02 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "SharkSpot": {
@@ -3433,17 +3450,14 @@
   "older": "733727e7efb6",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "733727e7efb6",
+   "stamp": "d6f47522db63",
    "marks": {
-    "recognise": 3,
-    "loud": 5,
-    "real": 7.5,
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like wood breaking 51%, not like something swimming fast through water",
-    "too quiet, 0.09 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "ShopClosing": {
@@ -3456,16 +3470,14 @@
   "older": "995e366d58ae",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "995e366d58ae",
+   "stamp": "e9468207b851",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a witch cackling 100%, not like a loudspeaker announcement in a shop"
-   ]
+   "faults": []
   }
  },
  "ShopHeartbeat": {
@@ -3582,16 +3594,14 @@
   "older": "102d9aadb807",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "102d9aadb807",
+   "stamp": "4f7928727d77",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a sword 88%, not like slime splashing"
-   ]
+   "faults": []
   }
  },
  "SlimeSquish": {
@@ -3604,16 +3614,14 @@
   "older": "c3ae62b0d2f6",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "c3ae62b0d2f6",
+   "stamp": "681b4d9d6c30",
    "marks": {
     "recognise": 9.5,
     "loud": 9.5,
     "real": 7.5,
-    "clean": 5
+    "clean": 9.5
    },
-   "faults": [
-    "cut off at the end"
-   ]
+   "faults": []
   }
  },
  "SmashCans": {
@@ -3771,16 +3779,14 @@
   "older": "45720b3ffdb0",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "45720b3ffdb0",
+   "stamp": "9be41ce9171b",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like rustling paper 76%, not like a big snowball rolling"
-   ]
+   "faults": []
   }
  },
  "SpiderHiss": {
@@ -3794,18 +3800,15 @@
   "older": "63c7f0e19c8d",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "63c7f0e19c8d",
+   "stamp": "685d0022eeec",
    "marks": {
-    "recognise": 9,
-    "loud": 3,
-    "real": 7.5,
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5,
-    "scary": 5
+    "scary": 8.5
    },
-   "faults": [
-    "sounds small",
-    "too quiet, 0.03 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "SpiderLand": {
@@ -3820,17 +3823,15 @@
   "older": "3da6dfe32657",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "3da6dfe32657",
+   "stamp": "2badda228d1a",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5,
     "scary": 9.5
    },
-   "faults": [
-    "sounds like a slap 100%, not like a heavy animal landing on the floor"
-   ]
+   "faults": []
   }
  },
  "SpiderStep": {
@@ -3844,16 +3845,14 @@
   "older": "8c25ea37eaff",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "8c25ea37eaff",
+   "stamp": "2dd8f45ecf04",
    "marks": {
-    "recognise": 9.5,
-    "loud": 5,
+    "recognise": 9,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.06 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "Stapler": {
@@ -3891,6 +3890,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "30dc2f4ba8da"
   }
  },
  "StatueScrape": {
@@ -3902,17 +3908,15 @@
   "older": "699acaacaffa",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "699acaacaffa",
+   "stamp": "bae7f0170788",
    "marks": {
-    "recognise": 3,
-    "loud": 8.5,
-    "real": 7.5,
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5,
     "scary": 9.5
    },
-   "faults": [
-    "sounds like a whoosh 98%, not like a heavy stone scraping over the floor"
-   ]
+   "faults": []
   }
  },
  "StormLoop": {
@@ -3945,17 +3949,14 @@
   "older": "e4a8f7d65048",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "e4a8f7d65048",
+   "stamp": "47646aac297b",
    "marks": {
-    "recognise": 3,
-    "loud": 3,
-    "real": 9.5,
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 8.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a rocket launch 46%, not like an old warning siren",
-    "too quiet, 0.05 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "Supermarket": {
@@ -3974,6 +3975,13 @@
    "faults": [
     "7 of our other tracks fit 'quiet creeping suspense music' better"
    ]
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "1269720fda14"
   }
  },
  "SurpriseBeep": {
@@ -4031,35 +4039,36 @@
   "older": "17a3b2ca4cee",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "17a3b2ca4cee",
+   "stamp": "be505053ce24",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a drum hit 98%, not like a huge crash with rubble"
-   ]
+   "faults": []
   }
  },
  "SurpriseJam": {
-  "kind": "music",
-  "brief": "cheap cheerful elevator music through a small loudspeaker",
-  "words": "cheerful elevator music",
-  "kin": [],
+  "kind": "sound",
+  "brief": "the capsule doors get stuck, one heavy metal jam",
+  "words": "a heavy metal door jamming",
+  "kin": [
+   "a door slamming",
+   "metal crashing",
+   "a cannon"
+  ],
   "older": "494a1600f34e",
   "heard": {
    "on": "2026-12-30",
    "stamp": "494a1600f34e",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a cannon 100%, not like cheerful elevator music"
-   ]
+   "faults": []
   }
  },
  "SurpriseRumble": {
@@ -4072,15 +4081,15 @@
   "older": "cad136ca2aa4",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "cad136ca2aa4",
+   "stamp": "22b986d06cb3",
    "marks": {
-    "recognise": 9.5,
-    "loud": 5,
+    "recognise": 7,
+    "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
    "faults": [
-    "too quiet, 0.11 of 1 at its loudest"
+    "sounds like metal crashing 88%, not like a building rumbling and shaking"
    ]
   }
  },
@@ -4126,20 +4135,20 @@
   "kind": "sound",
   "brief": "a strange living toy-like creature caught, protesting",
   "words": "a small creature protesting",
-  "kin": [],
+  "kin": [
+   "a monkey screaming"
+  ],
   "older": "0934c6fbdaac",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "0934c6fbdaac",
+   "stamp": "12ed1da9859a",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a crocodile hissing 48%, not like a small creature protesting"
-   ]
+   "faults": []
   }
  },
  "ThingGasp": {
@@ -4164,21 +4173,21 @@
   "kind": "sound",
   "brief": "a small creature mumbling to itself",
   "words": "a small creature mumbling",
-  "kin": [],
+  "kin": [
+   "a duck quacking",
+   "a person talking"
+  ],
   "older": "30c7da7db47b",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "30c7da7db47b",
+   "stamp": "443b7a520897",
    "marks": {
-    "recognise": 3,
-    "loud": 7.5,
+    "recognise": 9.5,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a witch cackling 67%, not like a small creature mumbling",
-    "too quiet, 0.15 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "ThingPant": {
@@ -4189,16 +4198,14 @@
   "older": "f501c4b84523",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "f501c4b84523",
+   "stamp": "6095a52d3833",
    "marks": {
     "recognise": 9,
-    "loud": 5,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.09 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "ThingScream": {
@@ -4252,16 +4259,14 @@
   "older": "838763b39160",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "838763b39160",
+   "stamp": "03f6229f8da3",
    "marks": {
     "recognise": 9.5,
-    "loud": 5,
+    "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.1 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "TideRush": {
@@ -4275,16 +4280,14 @@
   "older": "405e23549510",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "405e23549510",
+   "stamp": "52de1ed9a8a1",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a rocket launch 100%, not like a huge wave rushing over a beach"
-   ]
+   "faults": []
   }
  },
  "ToiletFlush": {
@@ -4318,17 +4321,15 @@
   "older": "6c37a1886a96",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "6c37a1886a96",
+   "stamp": "8f9f67b7d7ff",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5,
     "scary": 8.5
    },
-   "faults": [
-    "sounds like a zombie groaning 82%, not like a vampire hissing"
-   ]
+   "faults": []
   }
  },
  "WadeStep": {
@@ -4361,16 +4362,14 @@
   "older": "ed21cc4eba18",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "ed21cc4eba18",
+   "stamp": "9255ea236a81",
    "marks": {
     "recognise": 9.5,
-    "loud": 3,
+    "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.05 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "Win": {
@@ -4387,6 +4386,13 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "ear": {
+   "by": "Thac",
+   "on": "2026-12-30",
+   "mark": 8.0,
+   "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
+   "stamp": "77f4c12e5d53"
   }
  },
  "WitchCackle": {
@@ -4523,17 +4529,15 @@
   "older": "6de467aef97b",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "6de467aef97b",
+   "stamp": "f8c8fce5d97f",
    "marks": {
-    "recognise": 3,
+    "recognise": 9.5,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5,
     "scary": 9.5
    },
-   "faults": [
-    "sounds like a crocodile hissing 62%, not like a huge yeti roaring"
-   ]
+   "faults": []
   }
  },
  "ZombieGrab": {
@@ -4613,16 +4617,15 @@
   "older": "28655d3def66",
   "heard": {
    "on": "2026-12-30",
-   "stamp": "28655d3def66",
+   "stamp": "04695ce02716",
    "marks": {
-    "recognise": 3,
-    "loud": 3,
-    "real": 7.5,
+    "recognise": 7,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like a snake hissing 100%, not like a dragging footstep",
-    "too quiet, 0.04 of 1 at its loudest"
+    "sounds like a drum hit 84%, not like a dragging footstep"
    ]
   }
  }
