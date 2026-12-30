@@ -15,16 +15,20 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 31 December 2026 · Claude Code
 
-**Studio Mode is installed for Claude Code and switched off.** Thac starts it with `/studio`. See [working together](TEAMWORK.md#studio-mode).
+**A run around the clock is going on.** Thac started it with `/studio auto` and works through eleven points until Thac says stop. The [holiday run](../plans/HOLIDAY_RUN.md) has the list, the state of each point, what waits for Thac and the log. Everything is on the branch feature/doubleg-development-pipeline, one commit per finished piece.
 
-**First person fixed after Thac's report.** Both files in assets/.local/Release are new and wait for Thac to publish them. They hold the published code plus this fix only. The files before are in old/1231.
-
-| Point | State |
+| New since the last published files | Where |
 | --- | --- |
-| Mouse is free while a screen is open: contract form, storage, vote, report, party panel, buyer, letter to come back | Real clicks in Studio on the form, storage, vote and party panel. Buyer and letter use the same function and were not clicked. |
-| Own arms and what they hold, in HandsController | Looked at in Studio: mug, pizza, briefcase, pineapple, fish, register, golden cat, chicken, phone, cow. A carried teammate only with a stand-in. |
+| Shop, passes, leaderboards, invitations, settings and saved profiles | [lobby system](../plans/LOBBY_SYSTEM.md), src/lobby, src/common |
+| Ten objectives besides catching | src/run/shared/Objectives.luau, ContractService |
+| Endless depths, rarities, unique items, mutations | RunConfig, Treasures and the mutations in src/run/shared |
+| The tomb of the pyramid as its own room | PyramidService, PyramidController, Maps/Tomb.luau |
+| Beach and forest as open land | Backrooms and Open in src/run/server, Maps/Outdoors.luau |
+| Everything breaks, monsters from small to 96 studs | Smash.luau, Creatures/Sizes.luau, Giant.luau |
+| Doppelganger and brainrot | Creatures/Moves.luau, on the client Doubles.luau and Songs.luau |
+| Special finds with their own chance | [finds](../plans/FINDS.md), Finds.luau, Secrets.luau, FindService |
 
-**Beach and forest continue only when Thac says so.** Thac asked for them and for party panel C on 31 December, then paused them for this fix. The open changes are uncommitted: Beach light and sand, breakers, gulls, coloured huts, OutdoorController, ten ground photos, scripts/art/party_parts.py. The next step is to look at the beach in Studio, then rate both maps.
+All of it was tried with one player only. In Studio, force things with the Workspace attributes DevPlace, DevTarget, DevMonster, DevSize, DevDepth, DevSeed, DevObjective, DevItem, DevMutations, DevFind and DevSurprise. The release files in assets/.local/Release are older than all this. New models, pictures and sounds are not uploaded and must stay out of them until Thac says yes.
 
 **Thac's list of 12 changes after the first playtest is done.** Everything is committed. Both files in assets/.local/Release are new and wait for Thac to publish them, see the [tester release](../TESTER_RELEASE.md).
 
@@ -36,10 +40,6 @@ Update the section below before stopping and after each milestone, since a limit
 | The pyramid of the desert | Stands in every desert. 20 checks in Studio, also from the uploaded files. Rated 8.1 to 9.1. |
 
 Not tested: two players for any of this, a real phone, a real controller, touch in first person. The computer had only 5 GB free, a two-player test needs 8.
-
-**Thac chooses a party panel** from concepts A, B and C in [party concepts](../ui/PARTY_CONCEPTS.md). The panel in the game stays as it is until then.
-
-**Beach and forest wait for Thac, see the top.** Nobody can choose them in the published game. Their unfinished models are not uploaded, HOLD in scripts/publish/upload.py leaves them out, and BeachPieces is emptied in the release file. The half-finished work is in scripts/blender/shop/beach_*.py and forest_*.py and in the worktree -codex2.
 
 **The session before, 30 December.** Thac wants the words people are most likely to type to exist, each with something of its own. 26 things to catch, 26 monsters, 19 problems and 13 places are built and tested with one player. The [plan](../plans/SUPERMARKET_SLICE.md) lists them. Read [adding content](../ADDING_CONTENT.md) before adding more.
 
@@ -78,7 +78,6 @@ Not tested: two players for any of this, a real phone, a real controller, touch 
 - The clicks in the [tester release](../TESTER_RELEASE.md): allow the upload folder, publish the two files
 - Marks for anything on the [ratings page](../RATINGS.md). Enter them with `ratings.py mark`.
 - A verdict on the lobby
-- A choice of party panel, A, B or C
 - A quick check with a real controller and a real phone, including typing in the form
 
 **Git:** the lobby and the run up to the second playtest are committed in 50fa78c, a556500, 342455e and 859a2da. The contract writing is f4821d6, the surprises 6dece71, the word count 5848a67, breaking furniture 806bfce, the back office 58f1cff, and the kaiju and cat a37cc85. The many words came after that, one commit per group. Thac allows committing and pushing at any time.
