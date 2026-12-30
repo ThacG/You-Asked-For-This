@@ -19,7 +19,25 @@ local Ui = require(Client:WaitForChild("Ui"))
 
 local CameraController = {}
 local VIEW = RunConfig.View
-local ANSWER = { Write = true, Reveal = true, Vote = true, Ended = true } :: { [string]: boolean } -- phases with something to press on the screen
+
+-- Is there something to press on the screen? The form only counts once everybody is here and until your own words are handed in, so
+-- waiting for the others leaves the mouse alone (Thac, 31 December 2026).
+local function answers(): boolean
+	local phase = State.get("Phase")
+	if phase == "Write" then
+		local writing, id = State.list("Writing") :: any, Players.LocalPlayer.UserId
+		if not writing or not writing.open or table.find(writing.sent or {}, id) then
+			return false
+		end
+		for _, owner in writing.asks or {} do
+			if owner == id then
+				return true
+			end
+		end
+		return false
+	end
+	return phase == "Reveal" or phase == "Vote"
+end
 
 -- Whose eyes. Changes a few times per run, so it is only looked at a few times per second.
 local own = false
@@ -47,8 +65,7 @@ local function choose()
 			end)
 		end
 	end
-	local asked = HudController.ShelfOpen or ANSWER[State.get("Phase") or ""] == true
-	pointing = asked or film or humanoid == nil or humanoid.Health <= 0
+	pointing = HudController.ShelfOpen or film or answers() or (humanoid ~= nil and humanoid.Health <= 0) -- the film has a button to skip it
 	local mouse = UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse
 	UserInputService.MouseIconEnabled = not (own and mouse and not pointing) or GuiService.MenuIsOpen
 	dot.Visible = own and not pointing and State.get("Phase") == "Contract"

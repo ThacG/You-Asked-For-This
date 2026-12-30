@@ -6,19 +6,31 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local Invites = require(script.Parent.Parent.Invites)
 local Party = require(script.Parent.Parent.Party)
 local ReturnService = require(script.Parent.ReturnService)
 local RoomConfig = require(ReplicatedStorage.Lobby.RoomConfig)
+local Settings = require(ReplicatedStorage.Common.Settings)
 local TravelService = require(script.Parent.TravelService)
 
-type Visit = { since: number, mustLeave: boolean, told: string? }
+type Visit = { since: number, mustLeave: boolean, told: string?, settling: number? } -- settling: brought here just now, so their own computer may still be catching up
 type Room = { id: number, deck: BasePart, capsule: PVInstance, value: Configuration, party: Party.Party, visits: { [Player]: Visit }, freeAt: number?, flying: boolean }
 
 local RoomService = {}
 local rooms: { Room } = {}
 local folder: Folder
-local request: RemoteEvent, notice: RemoteEvent
+local request: RemoteEvent, notice: RemoteEvent, cards: RemoteEvent
+local book = Invites.new()
 local EDGE = 1 -- studs a member may lean over the edge before counting as gone
+
+local function roomOfId(id: number): Room
+	for _, room in rooms do
+		if room.id == id then
+			return room
+		end
+	end
+	error(`there is no room {id}`)
+end
 
 local function find(id: number, tag: string): Instance?
 	for _, item in CollectionService:GetTagged(RoomConfig.tag(id)) do
@@ -149,6 +161,146 @@ local function roomOf(player: Player): Room?
 	return nil
 end
 
+-- Invitations. The rules are in Invites, this part knows the rooms and moves people. To the guest go "Ask" with a card and "Close", to
+-- the host goes "State" with what became of it.
+local function say(host: Player, guest: Player, state: string, more: any?)
+	if host.Parent then
+		cards:FireClient(host, "State", guest.UserId, state, more)
+	end
+end
+
+local function close(invite: Invites.Invite, now: number, how: string)
+	if not Invites.close(book, invite, now, how) then
+		return
+	end
+	local party, other = roomOfId(invite.room).party, false
+	for _, card in book.open do -- the host has changed, and the new one asked as well
+		other = other or (card.guest == invite.guest and card.party == invite.party and card.room == invite.room)
+	end
+	if how ~= "Joined" and not other and party.serial == invite.party then
+		Party.uninvite(party, invite.guest)
+	end
+	if invite.guest.Parent then
+		cards:FireClient(invite.guest, "Close", invite.id, how)
+	end
+	say(invite.host, invite.guest, if how == "Full" or how == "Aboard" then "Gone" else how, if how == "Declined" then now + book.rules.Rest else nil)
+end
+
+local function lookAtInvites(now: number)
+	for _, due in Invites.due(book, now, function(invite)
+		local party = roomOfId(invite.room).party
+		if Party.has(party, invite.guest) then
+			return "Joined" -- they simply walked in
+		elseif party.serial ~= invite.party or party.phase ~= "Filling" then
+			return "Gone"
+		elseif roomOf(invite.guest) then
+			return "Aboard"
+		end
+		return if #party.members >= party.max then "Full" else nil
+	end) do
+		close(due.invite, now, due.how)
+	end
+end
+
+-- Yields while Roblox looks up a friendship, so everything is checked again afterwards.
+local function invite(room: Room, host: Player, guest: Player)
+	local party, serial = room.party, room.party.serial
+	local wish = Settings.of(guest, "Invites")
+	local friend: boolean? = nil
+	if wish == "Friends" then
+		local limit, known = os.clock() + 6, false
+		repeat
+			known, friend = askFriend(host, guest)
+			if not known then
+				task.wait(0.2)
+			end
+		until known or os.clock() > limit
+	end
+	local now = workspace:GetServerTimeNow()
+	if not host.Parent or not guest.Parent then
+		return
+	elseif party.serial ~= serial or party.phase ~= "Filling" or party.host ~= host then
+		say(host, guest, "Refused", "NotNow")
+		return
+	elseif #party.members >= party.max then
+		say(host, guest, "Refused", "Full")
+		return
+	end
+	local card, reason, rest = Invites.ask(book, now, host, guest, room.id, serial, Settings.of(guest, "Invites"), friend, roomOf(guest) ~= nil)
+	if not card then
+		cards:FireClient(host, "State", guest.UserId, "Refused", reason, rest)
+		return
+	end
+	Party.invite(party, host, guest)
+	say(host, guest, "Open", card.endsAt)
+	cards:FireClient(guest, "Ask", {
+		id = card.id, from = host.DisplayName, fromId = host.UserId, room = room.id, capsule = RoomConfig.Names[room.id], access = party.access, members = #party.members, max = party.max, endsAt = card.endsAt,
+	})
+end
+
+-- Onto the free half of the deck, where the normal rule of standing on it holds.
+local function bring(room: Room, player: Player): boolean
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not character or not root or not humanoid or humanoid.Health <= 0 then
+		return false
+	end
+	if humanoid.SeatPart then -- a seated player would drag the seat along
+		humanoid.Sit = false
+		for _, weld in humanoid.SeatPart:GetChildren() do
+			if weld.Name == "SeatWeld" then
+				weld:Destroy()
+			end
+		end
+	end
+	local deck, place = room.deck, #room.party.members -- everybody a little further round the middle
+	local reach = math.min(deck.Size.X, deck.Size.Z) * 0.28
+	local at = deck.CFrame * Vector3.new(math.cos(place * 1.9) * reach, deck.Size.Y / 2 + 3.2, math.sin(place * 1.9) * reach)
+	local face = (room.capsule:GetPivot().Position - deck.Position) * Vector3.new(1, 0, 1)
+	character:PivotTo(CFrame.lookAlong(at, if face.Magnitude > 0.1 then face.Unit else Vector3.zAxis))
+	return onDeck(room, player)
+end
+
+local function answer(player: Player, id: any, yes: any)
+	local now = workspace:GetServerTimeNow()
+	local card = Invites.find(book, now, id, player)
+	if not card or type(yes) ~= "boolean" then
+		if type(id) == "number" then
+			cards:FireClient(player, "Close", id, "Gone") -- a card that nobody took away
+		end
+		return
+	elseif not yes then
+		close(card, now, "Declined")
+		return
+	end
+	lookAtInvites(now) -- full, left or started meanwhile?
+	if not table.find(book.open, card) then
+		return
+	end
+	local room = roomOfId(card.room)
+	local root = player.Character and player.Character.PrimaryPart
+	local before = root and root.CFrame
+	if not bring(room, player) then
+		cards:FireClient(player, "Sorry", id, "NoCharacter")
+		return
+	end
+	local joined, reason = Party.enter(room.party, player, now, nil)
+	if joined then
+		for _, other in rooms do
+			other.visits[player] = nil
+		end
+		room.visits[player] = { since = now, mustLeave = false, told = nil, settling = now + 1 }
+		close(card, now, "Joined")
+		publish(room)
+	else -- cannot happen after the look above, but nobody may end up on a deck without a reason
+		if before and player.Character then
+			player.Character:PivotTo(before)
+		end
+		close(card, now, if reason == "Full" then "Full" else "Gone")
+	end
+end
+
 local function welcome(room: Room, player: Player, visit: Visit, now: number)
 	if visit.mustLeave or roomOf(player) then
 		return
@@ -174,7 +326,7 @@ end
 local function step(room: Room, now: number)
 	local party = room.party
 	for player in room.visits do
-		if not onDeck(room, player) then
+		if not onDeck(room, player) and now >= (room.visits[player].settling or 0) then
 			room.visits[player] = nil
 			if party.phase ~= "Launching" then
 				Party.leave(party, player)
@@ -239,8 +391,12 @@ local function onRequest(player: Player, action: any, max: any, access: any)
 		Party.create(party, player, max, access, now)
 	elseif action == "Invite" and type(max) == "number" then
 		local guest = Players:GetPlayerByUserId(max)
-		if guest and not roomOf(guest) and Party.invite(party, player, guest) then
-			tell(guest, "Invited", room)
+		if not guest or guest == player then
+			cards:FireClient(player, "State", max, "Gone")
+		elseif party.phase ~= "Filling" or party.host ~= player then
+			say(player, guest, "Refused", "NotNow")
+		else
+			invite(room, player, guest)
 		end
 	elseif action == "Start" then
 		Party.startNow(party, player, now)
@@ -254,9 +410,9 @@ end
 function RoomService.Init()
 	folder = Instance.new("Folder")
 	folder.Name = "RoomState"
-	request, notice = Instance.new("RemoteEvent"), Instance.new("RemoteEvent")
-	request.Name, notice.Name = "Request", "Notice"
-	request.Parent, notice.Parent = folder, folder
+	request, notice, cards = Instance.new("RemoteEvent"), Instance.new("RemoteEvent"), Instance.new("RemoteEvent")
+	request.Name, notice.Name, cards.Name = "Request", "Notice", "Invite"
+	request.Parent, notice.Parent, cards.Parent = folder, folder, folder
 	for id in RoomConfig.Names do
 		local deck, capsule = find(id, "BoardingDeck"), find(id, "Capsule")
 		if deck and deck:IsA("BasePart") and capsule and capsule:IsA("PVInstance") then
@@ -275,8 +431,24 @@ end
 
 function RoomService.Start()
 	request.OnServerEvent:Connect(onRequest)
+	cards.OnServerEvent:Connect(function(player: Player, action: any, id: any, yes: any)
+		if action == "Answer" and allowed(player) then
+			answer(player, id, yes)
+		end
+	end)
 	Players.PlayerRemoving:Connect(function(player)
 		recent[player] = nil
+		for _, card in Invites.forget(book, player) do
+			if card.guest == player then
+				say(card.host, player, "Gone")
+			else
+				local room = roomOfId(card.room)
+				if room.party.serial == card.party then
+					Party.uninvite(room.party, card.guest)
+				end
+				cards:FireClient(card.guest, "Close", card.id, "Gone")
+			end
+		end
 		for _, room in rooms do
 			room.visits[player] = nil
 			room.party.invited[player] = nil
@@ -295,6 +467,7 @@ function RoomService.Start()
 		for _, room in rooms do
 			step(room, now)
 		end
+		lookAtInvites(now)
 		task.wait(0.15)
 	end
 end

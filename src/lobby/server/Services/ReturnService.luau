@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 
 local Bank = require(ServerScriptService.Common.Bank)
+local Ending = require(ServerScriptService.Common.Ending)
 local Capsules = require(ReplicatedStorage.Common.Capsules)
 local Records = require(ServerScriptService.Common.Records)
 local TravelService = require(script.Parent.TravelService)
@@ -43,7 +44,7 @@ function ReturnService.Check(player: Player)
 		end
 		offer(player)
 		local owed, goods = Records.owed(record, player.UserId)
-		if Bank.pay(player.UserId, runId, owed, goods) then
+		if Ending.settle(player.UserId, runId, owed, goods, Ending.summary(record, owed, goods), true) then
 			if owed > 0 then
 				tell(player, "PaidLate", tostring(owed))
 			end

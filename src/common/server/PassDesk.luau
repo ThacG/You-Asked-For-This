@@ -1,0 +1,118 @@
+--!strict
+-- Who has which gamepass right now. Nothing is saved: a free trial or a refund ends by itself, because Roblox is asked again every
+-- minute (it remembers the answers, so that costs little). When Roblox does not answer, the last answer of this visit counts.
+local MarketplaceService = game:GetService("MarketplaceService")
+local Players = game:GetService("Players")
+
+local Passes = require(game:GetService("ReplicatedStorage").Common.Passes)
+local Vault = require(script.Parent.Vault)
+
+local PassDesk = {}
+
+type Desk = { owns: { [string]: boolean }, bought: { [string]: number }, checked: boolean }
+local desks: { [Player]: Desk } = {}
+local GRACE = 180 -- after a purchase Roblox may go on answering "no" for a while
+
+PassDesk.Every = 60
+
+-- The only line that asks Roblox. Tests put a pretend version here.
+function PassDesk.ask(userId: number, number: number): boolean
+	return MarketplaceService:UserOwnsGamePassAsync(userId, number)
+end
+
+local function pretend(id: string): boolean -- Studio only: the Workspace attribute DevPasses, "All" or a list of our names
+	local list = if Vault.IsStandIn then workspace:GetAttribute("DevPasses") else nil
+	return type(list) == "string" and (list == "All" or table.find(string.split(list, ","), id) ~= nil)
+end
+
+local function of(player: Player): Desk
+	local desk = desks[player]
+	if not desk then
+		desk = { owns = {}, bought = {}, checked = false }
+		desks[player] = desk
+	end
+	return desk
+end
+
+-- Asks again for everything. Yields. Returns whether something is different now.
+function PassDesk.check(player: Player): boolean
+	local desk = of(player)
+	local changed = false
+	for _, pass in Passes.List do
+		local has = desk.owns[pass.id] == true
+		if pretend(pass.id) then
+			has = true
+		elseif pass.number ~= 0 then
+			local ok, answer = pcall(PassDesk.ask, player.UserId, pass.number)
+			if ok then
+				has = answer or os.clock() - (desk.bought[pass.id] or -math.huge) < GRACE
+			end
+		else
+			has = false
+		end
+		if has ~= (desk.owns[pass.id] == true) then
+			desk.owns[pass.id], changed = has, true
+		end
+	end
+	desk.checked = true
+	return changed
+end
+
+function PassDesk.owned(player: Player): { [string]: boolean }
+	return table.clone(of(player).owns)
+end
+
+function PassDesk.known(player: Player): boolean
+	return of(player).checked
+end
+
+-- Opens Roblox's own window. Returns why not, or nil.
+function PassDesk.prompt(player: Player, id: any): string?
+	local pass = Passes.get(id)
+	if not pass then
+		return "NoSuchItem"
+	elseif pass.number == 0 then
+		return "Soon"
+	elseif of(player).owns[pass.id] then
+		return "Has"
+	end
+	local ok = pcall(MarketplaceService.PromptGamePassPurchase, MarketplaceService, player, pass.number)
+	return if ok then nil else "Failed"
+end
+
+-- The window closed. Counts at once, also when a trial began.
+function PassDesk.finished(player: Player, number: number, bought: boolean): string?
+	local pass = Passes.byNumber(number)
+	if not pass or not bought or not player.Parent then
+		return nil
+	end
+	local desk = of(player)
+	desk.owns[pass.id], desk.bought[pass.id] = true, os.clock()
+	return pass.id
+end
+
+function PassDesk.forget(player: Player)
+	desks[player] = nil
+end
+
+-- changed: called with the player, and the pass they have just bought if that is why.
+function PassDesk.start(changed: (Player, string?) -> ())
+	MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, number, bought)
+		local id = PassDesk.finished(player, number, bought)
+		if id then
+			changed(player, id)
+		end
+	end)
+	task.spawn(function()
+		while true do
+			task.wait(PassDesk.Every)
+			for _, player in Players:GetPlayers() do
+				if desks[player] and desks[player].checked and PassDesk.check(player) then
+					changed(player)
+				end
+			end
+		end
+	end)
+end
+
+return PassDesk

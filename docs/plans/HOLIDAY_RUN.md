@@ -8,25 +8,40 @@ Every item keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate, a
 
 | | Item | State |
 | --- | --- | --- |
-| 1 | **Pyramid.** Holding E at the door brings the player into a much larger room that is not the pyramid itself. Turning a mirror visibly turns it. Gates really open and cannot be walked through while shut. | Open |
-| 2 | **Waiting at the start.** The mouse stays locked until everybody is ready and a screen appears that can be used. Remove the leave button at the bottom, the prompt stays. | Open |
-| 3 | **Ratings.** Check every mark, rework what fails, until everything passes. | Open |
-| 4 | **Lobby system.** Shop with in-game money, leaderboards and more to spend on. Gamepasses for Robux in a tab of their own, useful in the game, with icons. | Open |
-| 5 | **Objectives.** "What to catch" becomes "Objective". The task is random and not only catching. Invent more kinds and make them work. | Open |
-| 6 | **Invites.** An invited player gets an invite to accept or decline. | Open |
-| 7 | **Settings.** Button with a settings icon. Everything useful, such as invites off and graphics for weaker devices. Every setting works. | Open |
-| 8 | **Beach and forest** as open ground, continued from the paused work. | Open |
-| 9 | **Endless depths**, harder and harder. Who fails comes back without items, only with the money earned. | Open |
-| 10 | **Items.** Every map has its own unique items, one of each rarity. General items have several of each rarity. The colour of the name shows the rarity. Many mutations with their own rarities, looks and independent chances (5% and 10% together are 0.5%), after research into other games. | Open |
+| 1 | **Pyramid.** Holding E at the door brings the player into a much larger room that is not the pyramid itself. Turning a mirror visibly turns it. Gates really open and cannot be walked through while shut. | **Done.** Played through in Studio with one player |
+| 2 | **Waiting at the start.** The mouse stays locked until everybody is ready and a screen appears that can be used. Remove the leave button at the bottom, the prompt stays. | Built, a last look at the vote and at a failed contract is missing |
+| 3 | **Ratings.** Check every mark, rework what fails, until everything passes. | In work: 10 of 38 characters and 24 sounds pass. Older places and their models come next |
+| 4 | **Lobby system.** Shop with in-game money, leaderboards and more to spend on. Gamepasses for Robux in a tab of their own, useful in the game, with icons. | Screens, rules and pass icons are built. Being connected to the run |
+| 5 | **Objectives.** "What to catch" becomes "Objective". The task is random and not only catching. Invent more kinds and make them work. | **Done.** Ten kinds besides catching, all played in Studio with one player |
+| 6 | **Invites.** An invited player gets an invite to accept or decline. | Built. Three findings of the review are open |
+| 7 | **Settings.** Button with a settings icon. Everything useful, such as invites off and graphics for weaker devices. Every setting works. | The screen is built. Most settings still have to be connected to the run |
+| 8 | **Beach and forest** as open ground, continued from the paused work. | **Done.** Beach 8.6, forest 8.7. Not in the published game until their models may be uploaded |
+| 9 | **Endless depths**, harder and harder. Who fails comes back without items, only with the money earned. | Built, a last look at a failed contract is missing |
+| 10 | **Items.** Every map has its own unique items, one of each rarity. General items have several of each rarity. The colour of the name shows the rarity. Many mutations with their own rarities, looks and independent chances (5% and 10% together are 0.5%), after research into other games. | Rules, colours and mutations work. 110 models are missing, those items are plain blocks |
 | 11 | **More words**, without an end: cavern, graveyard, brainrot, skinwalkers (copy somebody's avatar and only attack when you come close) and whatever people of all ages type. Survive Your Ideas is a source of ideas. | Open |
 
 ## Waiting for Thac
 
-Nothing yet.
+| What | Why it needs you |
+| --- | --- |
+| Upload to Roblox: 27 lobby pictures and the pass icons (assets/ui), beach and forest models, the new characters and sounds, two foam pictures | Uploads need your yes. Until then beach and forest must stay out of the release files |
+| Create five gamepasses on Roblox and send their five numbers | Names, texts and prices (99 to 249 Robux) are in src/common/shared/Passes.luau, icons in assets/ui/passes |
+| Publish lobby and run together | They share new saved data, so one without the other does not fit |
+| Answer the content questionnaire again | Purchases change from no to yes. There are no paid random items |
+| Set up data deletion with the template `User_{UserId}` | New saved profiles use this key |
+| Optional: a Roblox leaderboard `TopDepth` with the key `User_{UserId}` | Shows friends beside the board in the lobby |
+| May a teammate be carried into the tomb? | Today they are put down at the door |
 
 ## Decisions made on the way
 
 | Item | Decision | Reason |
 | --- | --- | --- |
+| All | 4 agents at once at most, lead included, instead of 8 | Thac, 31 December: the five hours were used up twice as fast as before, so halve the consumption. Later the same day about 30% faster again, so three helpers instead of two |
+| 8 | Breakers are a moving picture on the water, the foam at the edge lies on the wet sand | See-through things are drawn by how near they are, so everything else vanished under the water |
+| 9 | After depth 5 every level is made by a formula, without an end. A failed contract costs every item and pays the money earned so far, shared by the crew | Thac wants it endless and more risky to fail |
 
 ## Log
+
+| When | What |
+| --- | --- |
+| 31 December | Pyramid, objectives, items with mutations, endless depths, beach and forest, lobby screens and rules, new sounds and characters. All rule suites pass. Tested in Studio with one player, nothing with two |

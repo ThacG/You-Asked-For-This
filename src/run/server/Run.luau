@@ -203,16 +203,12 @@ function Run.write(run: Run, id: any, words: { [string]: any }, now: number): bo
 	return mine
 end
 
-function Run.canDeepen(run: Run): boolean
-	return run.depth < run.rules.DepthLimit
-end
-
 function Run.vote(run: Run, id: any, choice: any, now: number): boolean
 	local mate = Run.mate(run, id)
 	if not mate or not mate.here then
 		return false
 	elseif run.phase == "Vote" then
-		if choice ~= "Return" and not (choice == "Deeper" and Run.canDeepen(run)) then
+		if choice ~= "Return" and choice ~= "Deeper" then
 			return false
 		end
 	elseif run.phase == "Reveal" then
@@ -255,7 +251,8 @@ local function finish(run: Run, outcome: Outcome)
 	run.phase, run.outcome, run.endsAt, run.settleAt = "Ended", outcome, nil, nil
 end
 
--- result: "won", "missed" (doors shut before the job was done) or "wiped". forced: the clock ran out.
+-- result: "won", "missed" (doors shut before the job was done) or "wiped". forced: the clock ran out. After the last two the run is over.
+-- Every item aboard is lost then, and the pot stays the crew's, see RunConfig.failed.
 -- share: how much of the pay is left, after teammates were left behind.
 function Run.settleContract(run: Run, result: string, forced: boolean, now: number, share: number?): boolean
 	if run.phase ~= "Contract" then

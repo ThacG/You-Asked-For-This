@@ -46,12 +46,12 @@ Dinosaur.Order = { "Hungry", "Aggressive", "Curious", "Territorial", "Cautious" 
 
 function Dinosaur.legs(crew: number, depth: number, alarm: boolean?, rage: boolean?): number
 	-- Sprinting and catching your breath averages 17.7, so running alone never shakes it off. Breaking its view does.
-	return math.min(19.4 + (math.clamp(crew, 1, 4) - 1) * 0.3 + (math.clamp(depth, 1, 5) - 1) * 0.3 + (if alarm then 0.6 else 0) + (if rage then 1.1 else 0), if rage then 21 else 20.8)
+	return math.min(19.4 + (math.clamp(crew, 1, 4) - 1) * 0.3 + Brain.deep(depth) * 0.3 + (if alarm then 0.6 else 0) + (if rage then 1.1 else 0), if rage then 21 else 20.8)
 end
 
 -- 0 at the first depth. Every step down it rests less, forgets less and charges more often.
 local function deep(world: World): number
-	return math.clamp((world.depth or 1) - 1, 0, 4)
+	return Brain.deep(world.depth)
 end
 
 -- It walks and runs around the furniture, it works here after all. In a lunge small things are not in its way (rough), and a charge
@@ -154,7 +154,7 @@ end
 
 local function leave(mind: Mind, world: World)
 	Brain.become(mind, world.now, "Leave")
-	local peace = (9 - 2 * deep(world)) * (if world.rage then 0.5 else 1) * (world.ease or 1)
+	local peace = math.max(1, 9 - 2 * deep(world)) * (if world.rage then 0.5 else 1) * (world.ease or 1)
 	mind.deaf, mind.near, mind.until_ = world.now + peace, 0, world.now + peace
 	mind.hunger = 0
 	roam(mind, world, true)
@@ -359,7 +359,7 @@ function Dinosaur.think(mind: Mind, world: World)
 		mind.stuck = math.max(0, mind.stuck)
 		local far0 = nature.home and Brain.away(mind, mind.den) > 150
 		if mind.stuck > 3.5 or now - mind.chasing > 32 * nature.chase * (if world.rage then 1.3 else 1) / (world.ease or 1) or far0 then
-			mind.bored[id] = now + (10 - 2 * deep(world)) * (world.ease or 1)
+			mind.bored[id] = now + math.max(2, 10 - 2 * deep(world)) * (world.ease or 1)
 			leave(mind, world)
 			return
 		end

@@ -6,9 +6,11 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local Lobby = ReplicatedStorage:WaitForChild("Lobby")
+local OfficeText = require(Lobby:WaitForChild("OfficeText"))
 local PartyText = require(Lobby:WaitForChild("PartyText"))
 local RoomConfig = require(Lobby:WaitForChild("RoomConfig"))
 local Client = script.Parent.Parent
+local Kit = require(Client:WaitForChild("Kit"))
 local Ui = require(Client:WaitForChild("Ui"))
 
 local PartyController = {}
@@ -17,7 +19,7 @@ local me = Players.LocalPlayer
 local states: Instance
 local view: Ui.View?
 local screen: ScreenGui?
-local invited: { [number]: boolean } = {} -- sent for the current party
+local invited: { [number]: { state: string, again: number? } } = {} -- what the server said about those we asked, again: server time
 local form = { room = 0, max = RoomConfig.MaxPlayers, access = "Public" }
 local shown, wait = "", 0
 
@@ -57,7 +59,12 @@ local function read(): Ui.Model
 	end
 	for _, player in Players:GetPlayers() do
 		if not busy[tostring(player.UserId)] then
-			table.insert(guests, { id = player.UserId, name = player.DisplayName, invited = invited[player.UserId] == true })
+			local asked = invited[player.UserId]
+			local again = if asked and asked.again then math.ceil(asked.again - workspace:GetServerTimeNow()) else nil
+			if again and again <= 0 then
+				asked, again, invited[player.UserId] = nil, nil, nil
+			end
+			table.insert(guests, { id = player.UserId, name = player.DisplayName, state = if player:GetAttribute("SetInvites") == "Nobody" then "Off" elseif asked then asked.state else nil, again = again })
 		end
 	end
 	table.sort(guests, function(a, b)
@@ -88,6 +95,10 @@ local function refresh()
 	view.render(model)
 	if model.kind ~= shown then
 		shown = model.kind
+		me:SetAttribute("PartyForm", if shown == "form" then true else nil) -- the tags at the top step aside
+		if shown == "form" then
+			Kit.open(nil)
+		end
 		local selected = GuiService.SelectedObject
 		if model.kind ~= "none" and UserInputService.PreferredInput == Enum.PreferredInput.Gamepad then
 			GuiService.SelectedObject = view.focus()
@@ -125,7 +136,7 @@ local actions: Ui.Actions = {
 	end,
 	invite = function(id)
 		if os.clock() >= wait then
-			invited[id] = true
+			invited[id] = { state = "Open" }
 			send("Invite", id)
 			refresh()
 		end
@@ -150,6 +161,24 @@ function PartyController.Start()
 			end):gsub("%%r", RoomConfig.Names[room] or "a capsule")
 			view.notice(text.title, line, text.tone)
 		end
+	end);
+	(states:WaitForChild("Invite") :: RemoteEvent).OnClientEvent:Connect(function(what: string, id: number, state: string, extra: any)
+		if what ~= "State" or not view then
+			return -- the rest is for InviteController
+		end
+		local reason = if state == "Refused" then extra else state
+		if state == "Refused" then -- nothing was sent
+			invited[id] = if extra == "Open" then { state = "Open" } elseif extra == "Off" then { state = "Off" } else nil
+		else
+			invited[id] = { state = state, again = if type(extra) == "number" then extra else nil }
+		end
+		local guest, words = Players:GetPlayerByUserId(id), OfficeText.Asked[reason]
+		if words and reason ~= "Open" then
+			view.notice(if reason == "Joined" then "GOOD NEWS" else "NO ANSWER YOU WANTED", (words:gsub("%%s", function()
+				return if guest then guest.DisplayName else "They"
+			end)), if reason == "Joined" then "Info" else "Refused")
+		end
+		refresh()
 	end)
 	Ui.freeMouse("PartyPointer", function()
 		return shown ~= "none"

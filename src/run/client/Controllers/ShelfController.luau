@@ -28,6 +28,7 @@ local crates: { [string]: { all: Frame, title: TextLabel } } = {}
 local cells: { Drag.Cell } = {}
 local held: { [Drag.Cell]: any } = {} -- the item in each compartment
 local open: string?
+local pointed: Drag.Cell? -- the compartment under the mouse, or the one a controller stands on
 local openedAt = Vector3.zero
 local dragging: () -> boolean, letGo: () -> ()
 local context = Instance.new("InputContext")
@@ -53,7 +54,7 @@ local function draw()
 			local item = found[`{cell.place}{cell.slot}`]
 			local before = held[cell]
 			held[cell] = item
-			cell.bay.set(if item then item.kind else nil, if item then item.value else nil, if item then ToolController.Caption(item) else nil)
+			cell.bay.set(if item then item.kind else nil, if item then item.value else nil, if item then ToolController.Caption(item) else nil, if item then item.m else nil)
 			if item and (not before or before.id ~= item.id) then
 				Drag.hop(cell.bay.view)
 			end
@@ -65,7 +66,8 @@ local function draw()
 	local shelf, count, carried = SHELVES[open], #State.items(open), #State.items("Hand")
 	crates.Hand.title.Text = `POCKETS  {carried}/{RunConfig.HandSlots}`
 	crates[open].title.Text = `{shelf.title}  {count}/{shelf.size}`
-	hint.Text = if carried + count == 0 then "Nothing to put away yet. Bring something back!" elseif open == "Cargo" then "The crew shares what the cargo is worth." else "Tap to move. Drag to choose a slot."
+	local over = pointed and held[pointed]
+	hint.Text = if over then Hardware.about(over.kind, over.m) elseif carried + count == 0 then "Nothing to put away yet. Bring something back!" elseif open == "Cargo" then "The crew shares what the cargo is worth." else "Tap to move. Drag to choose a slot."
 	storeAll.TextTransparency = if carried > 0 then 0 else 0.55
 end
 
@@ -73,6 +75,7 @@ local function set(place: string?)
 	if open ~= place then
 		letGo()
 		table.clear(held)
+		pointed = nil
 	end
 	open = place
 	HudController.ShelfOpen, context.Enabled = place ~= nil, place ~= nil
@@ -98,6 +101,21 @@ local function crate(place: string, name: string, x: number, w: number, color: C
 		cell = { bay = bay, place = place, slot = slot }
 		bay.base.Position = UDim2.fromOffset(left + (slot - 1) % columns * pitchX, 27 + (slot - 1) // columns * pitchY)
 		bay.base.ZIndex = 3
+		local function point(on: boolean)
+			if on then
+				pointed = cell
+			elseif pointed == cell then
+				pointed = nil
+			end
+			if open then
+				draw()
+			end
+		end
+		for event, on in { MouseEnter = true, MouseLeave = false, SelectionGained = true, SelectionLost = false } do
+			(bay.face :: any)[event]:Connect(function()
+				point(on)
+			end)
+		end
 		table.insert(cells, cell)
 	end
 end
@@ -126,13 +144,13 @@ function ShelfController.Start()
 	Hardware.icon(badge, "Go", UDim2.fromScale(0.5, 0.33), 30, Kit.YELLOW)
 	Hardware.icon(badge, "Go", UDim2.fromScale(0.5, 0.67), 30, Kit.YELLOW).Rotation = 180
 
-	local note = Hardware.paper(panel, WIDE / 2 - 200, HIGH - 30, 400, 27)
+	local note = Hardware.paper(panel, WIDE / 2 - 270, HIGH - 30, 540, 27)
 	note.ZIndex = 5
-	for i, x in { 12, 388 } do
+	for i, x in { 12, 528 } do
 		Hardware.screw(note, UDim2.fromOffset(x, 13), 8, i * 40, 5)
 	end
-	hint = Kit.text(note, "", 20, 0, 360, 27, 16, Hardware.INK, Enum.TextXAlignment.Center, Kit.BOLD)
-	hint.ZIndex = 5
+	hint = Kit.text(note, "", 22, 0, 496, 27, 16, Hardware.INK, Enum.TextXAlignment.Center, Kit.BOLD)
+	hint.ZIndex, hint.RichText = 5, true
 	local close = Hardware.round(panel, "Close", "Cross", 58, function()
 		set(nil)
 	end)

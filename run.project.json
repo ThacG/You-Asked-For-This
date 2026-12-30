@@ -21,7 +21,8 @@
         }
       },
       "Common": {
-        "$path": "src/common/shared"
+        "$path": "src/common/shared",
+        "Client": { "$path": "src/common/client" }
       }
     },
     "ServerScriptService": {
@@ -41,6 +42,12 @@
           },
           "Kit": {
             "$path": "src/lobby/client/Kit.luau"
+          },
+          "Icons": {
+            "$path": "src/lobby/client/Icons.luau"
+          },
+          "SettingsView": {
+            "$path": "src/lobby/client/SettingsView.luau"
           }
         }
       }

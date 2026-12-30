@@ -1,7 +1,6 @@
 --!strict
--- Draws room signs, consoles, the monitor and the two notices. Colour is always paired with a word or a shape.
+-- Draws room signs, consoles and the two notices. The monitor belongs to BoardController. Colour is always paired with a word or a shape.
 local CollectionService = game:GetService("CollectionService")
-local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
@@ -47,7 +46,7 @@ end
 local function scan(gui: SurfaceGui, seconds: number)
 	local band = box(gui, 0, -0.3, 1, 0.3, Color3.new(1, 1, 1))
 	band.BackgroundTransparency = 0.94
-	if not GuiService.ReducedMotionEnabled then
+	if not Ui.calm() then
 		TweenService:Create(band, TweenInfo.new(seconds, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1), { Position = UDim2.fromScale(0, 1) }):Play()
 	end
 end
@@ -150,74 +149,12 @@ local function bindConsole(part: BasePart)
 	draw()
 end
 
--- The monitor shows company pages until real scores exist. Nothing here pretends to be player data.
-local function monitor(part: BasePart)
-	local gui = surface(part, 16, Color3.fromRGB(16, 58, 168))
-	local top = box(gui, 0, 0, 1, 0.13, Color3.fromRGB(10, 36, 112))
-	local title = label(top, "", 0.04, 0.16, 0.7, 0.68, CREAM, { TextXAlignment = Enum.TextXAlignment.Left })
-	local clock = label(top, "", 0.72, 0.2, 0.24, 0.6, YELLOW, { TextXAlignment = Enum.TextXAlignment.Right })
-	local page = box(gui, 0.05, 0.17, 0.9, 0.7)
-	local tick = box(gui, 0, 0.97, 0, 0.03, YELLOW)
-	local foot = label(gui, "DOUBLEG DISPATCH DIVISION", 0.05, 0.89, 0.9, 0.055, Color3.fromRGB(150, 190, 255), { FontFace = PLAIN })
-	scan(gui, 7)
-	local function text(t: string, y: number, h: number, color: Color3?, props: Props?): TextLabel
-		return label(page, t, 0, y, 1, h, color or CREAM, props)
-	end
-	local pages = {
-		{ "TOP CREWS", function()
-			for i = 1, 5 do
-				local y = (i - 1) * 0.2
-				label(page, tostring(i), 0, y + 0.02, 0.08, 0.14, YELLOW)
-				box(page, 0.12, y + 0.05, 0.5, 0.08, Color3.fromRGB(44, 96, 214), 0.5)
-				label(page, "nobody yet", 0.66, y + 0.03, 0.34, 0.12, Color3.fromRGB(170, 200, 255), { FontFace = PLAIN })
-			end
-		end },
-		{ "SAFETY REPORT", function()
-			text("0", 0, 0.62, YELLOW)
-			text("DAYS SINCE THE LAST INCIDENT", 0.64, 0.14)
-			text("(the counter is also broken)", 0.84, 0.1, Color3.fromRGB(170, 200, 255), { FontFace = PLAIN })
-		end },
-		{ "HOW TO WORK HERE", function()
-			for i, line in { "1  Step on a green pad", "2  Get in the lunchbox", "3  Do the job", "4  Leave before the lunchbox does" } do
-				text(line, (i - 1) * 0.24, 0.17, if i == 4 then YELLOW else CREAM, { TextXAlignment = Enum.TextXAlignment.Left })
-			end
-		end },
-		{ "STAFF NOTICE", function()
-			text("YOU HAVE NOT\nBEEN SHRUNK.", 0.02, 0.5)
-			text("THE FURNITURE HAS\nBEEN PROMOTED.", 0.54, 0.4, YELLOW)
-		end },
-		{ "MOOD FORECAST", function()
-			for i, v in { { "MON", 0.35 }, { "TUE", 0.5 }, { "WED", 0.42 }, { "THU", 0.66 }, { "FRI", 1 } } do
-				local x = (i - 1) * 0.2 + 0.03
-				box(page, x, 0.8 - (v[2] :: number) * 0.76, 0.14, (v[2] :: number) * 0.76, if i == 5 then YELLOW else Color3.fromRGB(92, 158, 255), 0.12)
-				label(page, v[1] :: string, x, 0.84, 0.14, 0.13, CREAM)
-			end
-		end },
-	}
-	task.spawn(function()
-		local i = 0
-		while part.Parent do
-			i = i % #pages + 1
-			page:ClearAllChildren()
-			title.Text = pages[i][1] :: string;
-			(pages[i][2] :: () -> ())()
-			tick.Size = UDim2.fromScale(0, 0.03)
-			TweenService:Create(tick, TweenInfo.new(9, Enum.EasingStyle.Linear), { Size = UDim2.fromScale(1, 0.03) }):Play()
-			for _ = 1, 9 do
-				clock.Text = os.date("%H:%M") :: string
-				task.wait(1)
-			end
-		end
-	end)
-	foot.Name = "Footer"
-end
-
-local function notice(title: string, line: string, color: Color3): (BasePart) -> ()
+local function notice(title: string, news: string, line: string, color: Color3): (BasePart) -> ()
 	return function(part)
 		local gui = surface(part, 36, INK)
 		local bar = box(gui, 0, 0, 1, 0.32, color)
 		label(bar, title, 0.05, 0.12, 0.9, 0.76, INK)
-		label(gui, "OPENING SOON", 0.06, 0.38, 0.88, 0.3, CREAM)
+		label(gui, news, 0.06, 0.38, 0.88, 0.3, CREAM)
 		label(gui, line, 0.06, 0.74, 0.88, 0.16, DIM, { FontFace = PLAIN })
 		scan(gui, 6)
 	end
@@ -238,9 +175,8 @@ end
 function SignController.Start()
 	each("RoomScreen", bindRoom)
 	each("RoomConsole", bindConsole)
-	each("CrewScreen", monitor)
-	each("ShopScreen", notice("COMPANY SHOP", "please stop licking the window", Color3.fromRGB(255, 141, 185)))
-	each("WorkScreen", notice("WORKSHOP", "the spanner is on its lunch break", YELLOW))
+	each("ShopScreen", notice("COMPANY SHOP", "OPEN", "please stop licking the window", Color3.fromRGB(255, 141, 185)))
+	each("WorkScreen", notice("WORKSHOP", "OPENING SOON", "the spanner is on its lunch break", YELLOW))
 end
 
 return SignController

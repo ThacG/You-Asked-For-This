@@ -3,9 +3,15 @@
 -- The real arms hang from the shoulders and swing with the body, so from inside they were as thick as tree trunks and never met what they
 -- held. These are copies that belong to the view. They always sit in the same place on the screen, and everything lies in them.
 -- Only you see them. Everybody else sees your real arms, which GaitController poses.
+local CollectionService = game:GetService("CollectionService")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+
+local Common = ReplicatedStorage:WaitForChild("Common")
+local MutationLook = require(Common:WaitForChild("Client"):WaitForChild("MutationLook")) :: any
+local Mutations = require(Common:WaitForChild("Mutations")) :: any
 
 local HandsController = {}
 local V = Vector3.new
@@ -20,7 +26,11 @@ local TURN = { Mug = -8, Beans = 12, Briefcase = 10, Fish = 24, Pizza = 20, Chee
 
 type Bone = { part: BasePart, size: Vector3, top: CFrame, bottom: CFrame }
 type Arm = { side: number, bones: { Bone }, size: number } -- from the hand up to the shoulder
-type Item = { kind: string, from: BasePart, body: BasePart, size: Vector3, big: boolean }
+type Item = {
+	kind: string, from: BasePart, body: BasePart, size: Vector3, big: boolean,
+	odd: { string }, room: number, pose: CFrame, -- its mutations, how much more or less space they get, and how it stands
+	extras: { { part: BasePart, at: CFrame, size: Vector3 } }, count: number, dressed: boolean,
+}
 
 local player = Players.LocalPlayer
 local own = false
@@ -119,6 +129,27 @@ local function place(part: BasePart, at: CFrame, size: Vector3, scale: number)
 	part.LocalTransparencyModifier = 0
 end
 
+-- The same for an item and everything that sits on it. Its effects start once it has its size.
+local function show(thing: Item, at: CFrame, scale: number)
+	at *= thing.pose
+	place(thing.body, at, thing.size, scale)
+	for _, extra in thing.extras do
+		place(extra.part, at * (extra.at.Rotation + extra.at.Position * scale), extra.size, scale)
+	end
+	if not thing.dressed and #thing.odd > 0 then
+		thing.dressed = true
+		MutationLook.dress(thing.body, thing.odd, { k = scale * NEAR, locked = true })
+	end
+end
+
+-- After a change in the settings: take the thing in the hand again, with other effects.
+function HandsController.Redress()
+	if item then
+		item.body:Destroy()
+		item = nil
+	end
+end
+
 -- palm: the point the hand touches. way: where the arm points. thumb: where the thumb points. The elbow follows from that.
 local function reach(arm: Arm, palm: Vector3, way: Vector3, thumb: Vector3)
 	local up = -way.Unit
@@ -181,17 +212,62 @@ local function held(character: Model): BasePart?
 	return if body and body:IsA("BasePart") then body else nil
 end
 
+-- Everything of an item that can be seen, without what makes it work in the world.
+local function whole(body: BasePart): BasePart
+	local copy = body:Clone()
+	for _, child in copy:GetDescendants() do
+		if child:IsA("BasePart") then
+			child.Anchored, child.CanCollide, child.CanTouch, child.CanQuery, child.CastShadow = true, false, false, false, false
+		elseif not (child:IsA("SurfaceAppearance") or child:IsA("SpecialMesh") or child:IsA("Decal") or child:IsA("Texture")) then
+			child:Destroy()
+		end
+	end
+	for _, tag in CollectionService:GetTags(copy) do
+		CollectionService:RemoveTag(copy, tag)
+	end
+	copy.Anchored, copy.CanCollide, copy.CanTouch, copy.CanQuery, copy.CastShadow, copy.Massless = true, false, false, false, false, true
+	copy.LocalTransparencyModifier = 0
+	return copy
+end
+
+-- Hides the real thing in the real hand. Says how many parts it has, because some may arrive later.
+local function conceal(body: BasePart): number
+	local count = 0
+	body.LocalTransparencyModifier = 1
+	for _, part in body:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.LocalTransparencyModifier = 1
+			count += if part:GetAttribute("Extra") then 0 else 1
+		end
+	end
+	return count
+end
+
 local function take(body: BasePart?, model: Model)
-	if item and item.from == body then
+	local count = if body then conceal(body) else 0
+	if item and item.from == body and item.count == count then
 		return
 	elseif item then
 		item.body:Destroy()
 		item = nil
 	end
 	if body then
-		local copy = bare(body)
+		local copy, odd = whole(body), Mutations.clean(body:GetAttribute("Mutations"))
+		MutationLook.paint(copy, odd)
+		local extras = {}
+		for _, part in copy:GetDescendants() do
+			if part:IsA("Weld") then
+				part:Destroy() -- place moves them
+			elseif part:IsA("BasePart") then
+				part.Anchored = true
+				table.insert(extras, { part = part, at = copy.CFrame:ToObjectSpace(part.CFrame), size = part.Size })
+			end
+		end
 		copy.Parent = model
-		item = { kind = body.Name, from = body, body = copy, size = body.Size, big = player:GetAttribute("Carrying") ~= nil }
+		item = {
+			kind = body.Name, from = body, body = copy, size = body.Size, big = player:GetAttribute("Carrying") ~= nil,
+			odd = odd, room = math.clamp(Mutations.scale(odd), 0.7, 1.25), pose = MutationLook.pose(odd), extras = extras, count = count, dressed = false,
+		}
 	end
 end
 
@@ -218,7 +294,7 @@ local function draw(dt: number)
 	local body = held(character)
 	take(body, model)
 	for _, part in character:GetChildren() do
-		if part:IsA("BasePart") and (worn[part] or part == body) then
+		if part:IsA("BasePart") and worn[part] then
 			part.LocalTransparencyModifier = 1
 		end
 	end
@@ -255,21 +331,21 @@ local function draw(dt: number)
 		local scale = fit(item.size)
 		local size = item.size * scale
 		local at = middle(size)
-		place(item.body, CFrame.new(at) * CFrame.Angles(0.12, 0, 0), item.size, scale)
+		show(item, CFrame.new(at) * CFrame.Angles(0.12, 0, 0), scale)
 		hug(at, size.X, size.Y)
 	elseif item then
 		local grip = GRIPS[item.kind] or "Palm"
-		local scale = math.min(1, 1.3 / math.max(item.size.X, item.size.Z), 1.1 / item.size.Y)
+		local scale = math.min(1, 1.3 * item.room / math.max(item.size.X, item.size.Z), 1.1 * item.room / item.size.Y)
 		local size = item.size * scale
 		local turn = CFrame.Angles(0, math.rad(TURN[item.kind] or 0), 0)
 		local right = arms[1]
 		if grip == "Side" then
 			local at = V(1.34, -0.84, -2.6)
-			place(item.body, CFrame.new(at) * CFrame.Angles(0.1, 0, 0.04) * turn, item.size, scale)
+			show(item, CFrame.new(at) * CFrame.Angles(0.1, 0, 0.04) * turn, scale)
 			reach(right, at + V(size.X / 2 - 0.04, -0.06, 0.06), V(-0.3, 0.4, -0.86), Vector3.yAxis)
 		else
 			local at = V(1.3, -1.3, -2.7)
-			place(item.body, CFrame.new(at + V(0, size.Y / 2, 0)) * CFrame.Angles(0.1, 0, 0) * turn, item.size, scale)
+			show(item, CFrame.new(at + V(0, size.Y / 2, 0)) * CFrame.Angles(0.1, 0, 0) * turn, scale)
 			reach(right, at + V(size.X * 0.06, 0, size.Z * 0.16), V(-0.42, 0.34, -0.84), V(1, 0, 0.4))
 		end
 		hide(arms[2])

@@ -155,6 +155,22 @@ function Fit.monster(place: string, id: string, rows: Rows?): Result
 	error(`no monster fits into {place}`)
 end
 
+-- Who else comes along, deeper down. Only what fits as it is, nobody twice, and no packs: one of those is enough for anybody.
+Fit.Packs = { Zombie = true, Skeleton = true, Bees = true } :: { [string]: boolean }
+function Fit.company(place: string, monster: string, count: number, seed: number, rows: Rows?): { string }
+	local all = rows or Fit.Rows
+	local pool, list, random = {}, {}, Random.new(seed * 13 + 5)
+	for _, id in if count > 0 then sorted(all.Monsters) else {} do
+		if id ~= monster and not Fit.Packs[id] and Fit.size(all.Places[place], all.Monsters[id]) == "Whole" then
+			table.insert(pool, id)
+		end
+	end
+	for _ = 1, math.min(count, #pool) do
+		table.insert(list, table.remove(pool, random:NextInteger(1, #pool)) :: string)
+	end
+	return list
+end
+
 -- A target has to be able to live there, and somebody has to be able to carry it home.
 function Fit.target(place: string, id: string, rows: Rows?): Result
 	local all = rows or Fit.Rows

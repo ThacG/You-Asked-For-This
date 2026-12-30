@@ -39,10 +39,52 @@ end
 
 -- The sea ---------------------------------------------------------------------------------------------------------
 
-type Sea = { sheet: Part, far: Part, foam: { Part }, ends: { Part }, rollers: { Part }, coast: CFrame, shore: Vector3, length: number, profile: string, level: number?, waves: { Texture }, loop: AudioPlayer?, horn: number?, came: boolean, left: boolean }
+type Band = { knots: { Attachment }, beams: { Beam } } -- a line of foam
+type Sea = { sheet: Part, far: Part, foam: Band, ends: { Part }, surf: { Texture }, coast: CFrame, shore: Vector3, length: number, profile: string, level: number?, edge: { number }, waves: { Texture }, loop: AudioPlayer?, horn: number?, came: boolean, left: boolean }
 local sea: Sea?
-local ROWS, PARTS = 3, 9 -- breakers: how many behind each other, and into how many pieces each is cut
+local STEP = 20 -- studs between two knots of the foam line
+local SLOPE = 0.075 -- how steep the sand is at the water
 local boards: { [Player]: { board: Props.Prop, spray: BasePart, lean: number, yaw: number, lift: number } } = {}
+
+-- The foam at the edge lies on the wet sand. On the water it would vanish, because see-through things are drawn by how near they are, and the water is always near. So the breakers are a picture on the water itself.
+local function band(home: BasePart, length: number, wide: number): Band
+	local new: Band = { knots = {}, beams = {} }
+	for i = 0, length / STEP do
+		local knot = Instance.new("Attachment")
+		knot.Parent = home
+		new.knots[i + 1] = knot
+		if i > 0 then
+			local beam = Instance.new("Beam")
+			beam.Attachment0, beam.Attachment1, beam.Width0, beam.Width1 = new.knots[i], knot, wide, wide
+			beam.Texture, beam.TextureMode, beam.TextureLength, beam.TextureSpeed = Art.of("FxFoam.png"), Enum.TextureMode.Stretch, 1, 0
+			beam.FaceCamera, beam.Segments, beam.ZOffset, beam.LightInfluence = false, 6, 0.3, 0.7
+			beam.CurveSize0, beam.CurveSize1, beam.Transparency = STEP / 3, STEP / 3, NumberSequence.new(1)
+			beam.Parent = home
+			new.beams[i] = beam
+		end
+	end
+	return new
+end
+
+-- out: how far inland each knot is, nil where there is no water line. high: how far above the coast it lies there. seen: how clear the band is.
+local function lay(water: Sea, line: Band, out: (number) -> number?, high: number, seen: number, wide: number)
+	local side, before = math.sign(water.shore.X), nil :: number?
+	for i, knot in line.knots do
+		local z, here, after = (i - 1) * STEP - water.length / 2, out(i), out(math.min(i + 1, #line.knots))
+		if here then
+			local lean = ((after or here) - (before or here)) / STEP / (if before and after and i > 1 and i < #line.knots then 2 else 1)
+			local along = Vector3.new(side * lean, 0, 1).Unit
+			local inland = Vector3.new(side, SLOPE, -lean).Unit
+			knot.WorldCFrame = water.coast * CFrame.fromMatrix(Vector3.new(side * (here - math.abs(water.shore.X)), high + SLOPE * (here - water.edge[i]), z), along, inland)
+		end
+		local beam = line.beams[i - 1]
+		if beam then
+			local whole = here ~= nil and before ~= nil and math.abs(here - before) < STEP * 0.8
+			beam.Transparency, beam.Width0, beam.Width1 = NumberSequence.new(if whole then 1 - seen else 1), wide, wide
+		end
+		before = here
+	end
+end
 
 local function pour(site: Instance): Sea
 	local old = sea
@@ -61,19 +103,10 @@ local function pour(site: Instance): Sea
 		part.Name, part.Transparency, part.Parent = "Sea", 0.3, sheet
 		table.insert(ends, part)
 	end
-	local rollers = {}
-	for i = 1, ROWS * PARTS do
-		local part = Props.plain(Vector3.new(1.4, 0.14, length / PARTS + 3), Color3.fromHex("F5FFFF"))
-		part.Name, part.Transparency, part.Parent = "Roller", 1, sheet
-		rollers[i] = part
-	end
-	local foam = {}
-	for i = 1, length / 10 do
-		local line = Props.plain(Vector3.new(1.6, 0.06, 10.2), Color3.fromHex("F5FFFF"))
-		line.Name, line.Transparency, line.Parent = "Foam", 0.55, sheet
-		table.insert(foam, line)
-	end
-	local waves = {}
+	local home = Props.plain(Vector3.one, SEA)
+	home.Name, home.Transparency, home.CFrame, home.Parent = "Foam", 1, site:GetAttribute("Coast") :: CFrame, sheet
+	local foam = band(home, length, 10)
+	local waves, surf = {}, {}
 	for _, part in { sheet, far, ends[1], ends[2] } do
 		for i, wide in { 34, 55 } do -- two layers that drift apart
 			local art = Instance.new("Texture")
@@ -82,8 +115,16 @@ local function pour(site: Instance): Sea
 			table.insert(waves, art)
 		end
 	end
-	local new: Sea = { sheet = sheet, far = far, foam = foam, ends = ends, rollers = rollers, coast = site:GetAttribute("Coast") :: CFrame, shore = shore, length = length,
-		profile = site:GetAttribute("Profile") :: string, waves = waves, came = false, left = false }
+	for _, part in { sheet, ends[1], ends[2] } do
+		for i = 1, if calm() then 1 else 2 do
+			local art = Instance.new("Texture")
+			art.Texture, art.Face, art.StudsPerTileU, art.StudsPerTileV, art.Transparency = Art.of("FxSurf.png"), Enum.NormalId.Top, if i == 1 then 62 else 97, if i == 1 then 120 else 171, if i == 1 then 0.1 else 0.45
+			art.ZIndex, art.Parent = 2 + i, part
+			table.insert(surf, art)
+		end
+	end
+	local new: Sea = { sheet = sheet, far = far, foam = foam, ends = ends, surf = surf, coast = site:GetAttribute("Coast") :: CFrame, shore = shore, length = length,
+		profile = site:GetAttribute("Profile") :: string, waves = waves, edge = {}, came = false, left = false }
 	sea = new
 	return new
 end
@@ -99,22 +140,16 @@ local function drain()
 	end
 end
 
--- White lines that come in one behind the other, get broader and run out on the sand.
+-- White lines come in on the water, and every wave runs up the sand a little and back.
 local function roll(water: Sea, t: number)
-	local side, still = math.sign(water.shore.X), calm()
-	local level = (water.level or 0) + 0.12
-	for row = 1, ROWS do
-		local share = (t / (if still then 22 else 11) + row / ROWS) % 1
-		for i = 1, PARTS do
-			local part = water.rollers[(row - 1) * PARTS + i]
-			local z = (i - 0.5) / PARTS * water.length - water.length / 2
-			local bend = math.sin(i * 1.3 + row * 2.1) * 3 + math.sin(z / 47 + t * 0.2) * 2
-			local out = 74 * (1 - share) + bend + 3
-			part.CFrame = water.coast * CFrame.new(-side * (math.abs(water.shore.X) + out), level, z) * CFrame.Angles(0, math.cos(i * 1.3 + row * 2.1) * 0.11 * side, 0)
-			part.Transparency = 1 - 0.62 * math.sin(share * math.pi) ^ 0.7
-			part.Size = Vector3.new(0.8 + 2.6 * share, 0.14, part.Size.Z)
-		end
+	local slow = calm()
+	for i, art in water.surf do
+		art.OffsetStudsU = -t * (if slow then 2 else 4.5 - i % 2) % art.StudsPerTileU
 	end
+	lay(water, water.foam, function(i)
+		local edge = water.edge[i]
+		return if edge then edge + 1.2 + math.sin(t * (if slow then 0.4 else 0.9) + i * 0.55) * 1.8 else nil
+	end, (water.level or 0) + 0.16, 0.95, 9)
 end
 
 local function tide(t: number)
@@ -125,7 +160,7 @@ local function tide(t: number)
 	local water = pour(site)
 	local side = math.sign(water.shore.X)
 	for i, wave in water.waves do
-		wave.OffsetStudsU = side * (t * (if i % 2 == 1 then 1.6 else 1.1)) % wave.StudsPerTileU
+		wave.OffsetStudsU = -t * (if i % 2 == 1 then 1.6 else 1.1) % wave.StudsPerTileU
 		wave.OffsetStudsV = t * (if i % 2 == 1 then 0.24 else -0.17) % wave.StudsPerTileV
 	end
 	local at = site:GetAttribute("TideAt") :: number?
@@ -160,22 +195,22 @@ local function tide(t: number)
 	end
 	local bob = if calm() then 0 else math.sin(t * 1.3) * 0.12 * level
 	local y = Places.level(since) + bob
-	roll(water, t)
 	if water.level == y then
+		roll(water, t)
 		return
 	end
 	local edge = math.abs(water.shore.X)
 	local atSea = water.coast * CFrame.new(-side * edge, y - 0.1, 0)
-	water.sheet.CFrame = atSea * CFrame.new(side * (water.length - 72) / 2, 0, 0)
-	water.far.CFrame = atSea * CFrame.new(-side * (72 + water.far.Size.X / 2), 0, 0)
+	local turn = CFrame.Angles(0, if side == -1 then 0 else math.pi, 0) -- the pictures on the water run towards the land
+	water.sheet.CFrame = atSea * CFrame.new(side * (water.length - 72) / 2, 0, 0) * turn
+	water.far.CFrame = atSea * CFrame.new(-side * (72 + water.far.Size.X / 2), 0, 0) * turn
 	for i, part in water.ends do
-		part.CFrame = atSea * CFrame.new(-side * 24, 0, (if i == 1 then -1 else 1) * (water.length / 2 + part.Size.Z / 2))
+		part.CFrame = atSea * CFrame.new(-side * 24, 0, (if i == 1 then -1 else 1) * (water.length / 2 + part.Size.Z / 2)) * turn
 	end
 	-- The first dry sample inland from the sea is the moving water line.
-	for i, line in water.foam do
-		local inland = water.length
-		local base = (i - 1) * (water.length / 4)
-		local previous = -water.shore.Z
+	for i in water.foam.knots do
+		local base = math.clamp(math.round((i - 1) * STEP / 10), 0, water.length / 10 - 1) * (water.length / 4)
+		local previous, inland = -water.shore.Z, nil :: number?
 		for j = 1, water.length / 4 do
 			local ground = (string.byte(water.profile, base + j) - 78) / 15
 			if ground > y then
@@ -184,10 +219,10 @@ local function tide(t: number)
 			end
 			previous = ground
 		end
-		line.Transparency = if inland >= water.length then 1 else 0.55
-		line.CFrame = atSea * CFrame.new(side * (inland - 1), 0.13, i * 10 - 5 - water.length / 2)
+		water.edge[i] = inland :: any
 	end
 	water.level = y
+	roll(water, t)
 end
 
 local splashAt: { [Player]: number } = {}

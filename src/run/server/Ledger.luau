@@ -4,10 +4,10 @@
 local Ledger = {}
 
 export type Place = "World" | "Hand" | "Locker" | "Cargo" | "Banked" | "Lost"
-export type Item = { id: number, kind: string, value: number, place: Place, owner: any?, slot: number? }
+export type Item = { id: number, kind: string, value: number, place: Place, owner: any?, slot: number?, m: { string }? } -- m: its mutations. The value contains them already.
 export type Rules = { HandSlots: number, LockerSlots: number, CargoSlots: number, Loot: { [string]: any } }
 export type Ledger = { rules: Rules, items: { Item } }
-export type Goods = { { k: string, v: number } } -- kind and value, the way they are saved
+export type Goods = { { k: string, v: number, m: { string }? } } -- kind, value and mutations, the way they are saved
 export type Pay = { own: number, share: number, total: number, goods: Goods } -- own: what the goods they bring home are worth. total: money only
 
 function Ledger.new(rules: Rules): Ledger
@@ -30,8 +30,8 @@ local function move(item: Item, place: Place, owner: any?, slot: number?)
 	item.place, item.owner, item.slot = place, owner, slot
 end
 
-function Ledger.add(ledger: Ledger, kind: string, value: number): Item
-	local item: Item = { id = #ledger.items + 1, kind = kind, value = value, place = "World", owner = nil, slot = nil }
+function Ledger.add(ledger: Ledger, kind: string, value: number, mutations: { string }?): Item
+	local item: Item = { id = #ledger.items + 1, kind = kind, value = value, place = "World", owner = nil, slot = nil, m = if mutations and #mutations > 0 then mutations else nil }
 	table.insert(ledger.items, item)
 	return item
 end
@@ -194,7 +194,7 @@ function Ledger.bank(ledger: Ledger, payees: { any }, pot: number): { [any]: Pay
 			else
 				pay[item.owner] = pay[item.owner] or { own = 0, share = 0, total = 0, goods = {} }
 				pay[item.owner].own += item.value
-				table.insert(pay[item.owner].goods, { k = item.kind, v = item.value })
+				table.insert(pay[item.owner].goods, { k = item.kind, v = item.value, m = item.m })
 			end
 			move(item, "Banked")
 		end

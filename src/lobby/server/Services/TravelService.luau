@@ -9,6 +9,7 @@ local Atlas = require(ServerScriptService.Common.Atlas)
 local Bank = require(ServerScriptService.Common.Bank)
 local Capsules = require(ReplicatedStorage.Common.Capsules)
 local Flight = require(ServerScriptService.Common.Flight)
+local Perks = require(ServerScriptService.Common.Perks)
 local Records = require(ServerScriptService.Common.Records)
 
 local TravelService = {}
@@ -37,6 +38,7 @@ function TravelService.Send(players: { Player }, roomId: number): { Player }
 	for _, id in crew do
 		task.spawn(pcall, Bank.enlist, id, runId)
 	end
+	Perks.flush(players) -- the run reads their settings when they arrive
 	local left = Flight.send(TravelService.RunPlace, players, runId)
 	if #left == #players then
 		pcall(Records.cancel, runId)

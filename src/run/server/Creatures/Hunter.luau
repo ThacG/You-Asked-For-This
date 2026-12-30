@@ -32,7 +32,7 @@ local function free(mind: Mind): boolean -- needs no path
 end
 
 local function deep(world: World): number
-	return math.clamp((world.depth or 1) - 1, 0, 4)
+	return Brain.deep(world.depth)
 end
 
 -- How fast it runs after somebody. Deeper down and when it is angry a little faster.
@@ -670,6 +670,12 @@ local function pounce(mind: Mind, world: World, prey: any)
 	end
 	if not free(mind) then
 		local id = Grid.nearest(world.floor, spot.x, spot.z)
+		for back = 0.75, 0, -0.25 do -- somebody runs along the edge of the map, and there is no ground anywhere near that spot: leap less far
+			if not id then
+				spot = { x = mind.x + (spot.x - mind.x) * back, z = mind.z + (spot.z - mind.z) * back }
+				id = Grid.nearest(world.floor, spot.x, spot.z)
+			end
+		end
 		local at = if id then Grid.at(world.floor, id) else nil
 		spot = if at and Brain.away(at, spot) > 3 then at else spot
 		if not Grid.open(world.floor, spot.x, spot.z) and at then

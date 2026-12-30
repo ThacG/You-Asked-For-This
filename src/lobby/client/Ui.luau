@@ -2,14 +2,17 @@
 -- Small helpers shared by all lobby UI. Nothing here decides how anything looks.
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
+local Settings = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Settings"))
+
 local Ui = {}
 
 export type Member = { id: number, name: string, host: boolean, you: boolean }
-export type Guest = { id: number, name: string, invited: boolean }
+export type Guest = { id: number, name: string, state: string?, again: number? } -- state: what became of the invitation, again: seconds until the next one
 export type Model = {
 	kind: "none" | "form" | "party",
 	roomName: string,
@@ -36,21 +39,46 @@ function Ui.make(class: string, props: { [string]: any }, parent: Instance?): an
 	return item
 end
 
+-- True when things should hold still: Roblox's own setting or ours. Ask again every time, players change it while they play.
+function Ui.calm(): boolean
+	local me = Players.LocalPlayer
+	return GuiService.ReducedMotionEnabled or (me ~= nil and Settings.of(me, "Calm") == true)
+end
+
+-- How much larger this player wants panels and words, 1 to 1.3.
+function Ui.text(): number
+	local me = Players.LocalPlayer
+	return if me then Settings.TextScale[Settings.of(me, "Text")] or 1 else 1
+end
+
+-- Calls update now, when the screen changes its size and when the player picks another text size.
+function Ui.sized(gui: ScreenGui, update: () -> ())
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(update)
+	local me = Players.LocalPlayer
+	if me then
+		local link = me:GetAttributeChangedSignal("SetText"):Connect(update)
+		gui.Destroying:Once(function()
+			link:Disconnect()
+		end)
+	end
+	update()
+end
+
 -- Shrinks a w x h design to the space left by the margins, and lets it grow on large screens. Rise lends it pixels from the top bar.
 -- share: how much of the height it may take on a large screen. A phone needs all of it for thumb-sized keys.
 function Ui.fit(gui: ScreenGui, target: GuiObject, w: number, h: number, sides: number, ends: number, rise: number?, share: number?)
 	local scale = Ui.make("UIScale", {}, target)
 	local function update()
 		local room = gui.AbsoluteSize
-		local limit = math.clamp(room.Y / 660, 1, 1.5)
+		local text = Ui.text()
+		local limit = math.clamp(room.Y / 660, 1, 1.5) * text
 		local most = room.Y + (rise or 0) - ends * 2
 		if share then
-			most *= 1 - (1 - share) * math.clamp((room.Y - 480) / 420, 0, 1)
+			most *= math.min(1, (1 - (1 - share) * math.clamp((room.Y - 480) / 420, 0, 1)) * text)
 		end
 		scale.Scale = math.max(0.4, math.min((room.X - sides * 2) / w, most / h, limit))
 	end
-	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(update)
-	update()
+	Ui.sized(gui, update)
 end
 
 -- Slides a panel in from a small offset. With reduced motion it simply appears.
@@ -60,7 +88,7 @@ function Ui.show(panel: GuiObject, home: UDim2, on: boolean, from: Vector2)
 	end
 	panel.Visible = on
 	panel.Position = home
-	if on and not GuiService.ReducedMotionEnabled then
+	if on and not Ui.calm() then
 		panel.Position = home + UDim2.fromOffset(from.X, from.Y)
 		TweenService:Create(panel, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = home }):Play()
 	end

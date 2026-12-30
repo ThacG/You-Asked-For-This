@@ -1,7 +1,7 @@
 --!strict
 -- Plays every monster of Kinds against careless and against clever people, without parts or players.
 -- maps: a generator with plan(), the supermarket and the back office. only: just this monster, so they can be tested side by side.
-return function(Layout: any, creatures: any, Smash: any, only: string?): string
+return function(Layout: any, creatures: any, Smash: any, only: string?, part: string?): string
 	local Brain, Grid, Stimuli = require(creatures.Brain) :: any, require(creatures.Grid) :: any, require(creatures.Stimuli) :: any
 	local Giant = require(creatures.Giant) :: any
 	local Hunter, Kinds = require(creatures.Hunter) :: any, require(creatures.Kinds) :: any
@@ -276,11 +276,13 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 			continue
 		end
 		local sum = {}
-		for _, how in { "careless", "clever", "deep" } do
+		-- Open ground takes long, so it runs in two parts side by side. Both need the careless rounds to compare with
+		local ways = if part == "endless" then { "careless", "endless" } elseif part then { "careless", "clever", "deep" } else { "careless", "clever", "deep", "endless" }
+		for _, how in ways do
 			local hits, attacks, first, met, capsule, stuck, moved, early, slowest = 0, 0, 0, 0, math.huge, 0, 0, math.huge, 0
 			local rounds = if Layout.Hunt then 120 else 10 -- open maps differ more from each other
 			for seed = 1, rounds do
-				local one = play(name, seed, how == "clever", if how == "deep" then 3 else 1)
+				local one = play(name, seed, how == "clever", if how == "deep" then 3 elseif how == "endless" then 25 else 1)
 				hits, attacks, stuck, moved = hits + one.hits, attacks + one.attacks, stuck + one.stuck, moved + one.moved
 				capsule, early, slowest = math.min(capsule, one.capsule), math.min(early, one.early), math.max(slowest, one.slowest)
 				if one.first then
@@ -298,8 +300,13 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 		local each = Kinds.Hurts[why][1] + (if why == "Swallowed" then Kinds.Belly.squeeze * Kinds.Belly.lasts else 0) -- a snake squeezes on
 		local health = sum.careless * each
 		check(`{name} is a danger, {health} health in two minutes`, health >= (if Layout.Hunt then 18 else 25) and health <= 300) -- open ground has a way out on every side
-		check(`{name} can be beaten, {sum.clever} hits instead of {sum.careless}`, sum.clever <= sum.careless * 0.6)
-		check(`{name} is worse further down, {sum.deep} against {sum.careless}`, sum.deep >= sum.careless * 0.6)
+		if sum.clever then
+			check(`{name} can be beaten, {sum.clever} hits instead of {sum.careless}`, sum.clever <= sum.careless * 0.6)
+			check(`{name} is worse further down, {sum.deep} against {sum.careless}`, sum.deep >= sum.careless * 0.6)
+		end
+		if sum.endless then
+			check(`{name} never stops hunting, however deep, {sum.endless} against {sum.careless}`, sum.endless >= sum.careless * 0.6 and sum.endless <= math.max(12, sum.careless * 4))
+		end
 	end
 	return table.concat(notes, "\n") .. "\n" .. (if #failed > 0 then "FAILED " .. table.concat(failed, "\nFAILED ") .. "\n" else "") .. `{checks - #failed} passed, {#failed} failed`
 end

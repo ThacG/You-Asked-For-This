@@ -15,6 +15,9 @@ local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit")) :: any
 local Ui = require(Client:WaitForChild("Ui")) :: any
 
+local Common = game:GetService("ReplicatedStorage"):WaitForChild("Common")
+local Items = require(Common:WaitForChild("Items")) :: any
+local Mutations = require(Common:WaitForChild("Mutations")) :: any
 local RunConfig = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("RunConfig"))
 
 local PromptController = {}
@@ -58,6 +61,23 @@ local function label(face: Frame, prompt: ProximityPrompt)
 	Ui.make("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = letter:upper(), TextSize = if #letter > 1 then 13 else 25, TextColor3 = Kit.IVORY, FontFace = Kit.HEAVY, ZIndex = 9, AutoLocalize = false }, face)
 end
 
+-- Loot has its name in the colour of its rarity. Everything else stays as it is written.
+local function colours(prompt: ProximityPrompt): (string?, any)
+	local on = prompt.Parent
+	local kind = on and on:GetAttribute("Kind")
+	local look = if type(kind) == "string" then RunConfig.Loot[kind] else nil
+	if not on or not look then
+		return nil, nil
+	end
+	local list = Mutations.clean(on:GetAttribute("Mutations"))
+	local plain = Mutations.title(look.name, list)
+	if prompt.ObjectText:sub(1, #plain) ~= plain then
+		return nil, nil
+	end
+	local rest = prompt.ObjectText:sub(#plain + 1):gsub("[&<>]", { ["&"] = "&amp;", ["<"] = "&lt;", [">"] = "&gt;" })
+	return Mutations.rich(look.name, kind, list, true) .. rest, Items.rarity(kind)
+end
+
 local function anchor(prompt: ProximityPrompt): Vector3?
 	local on = prompt.Parent
 	if not on or not on:IsDescendantOf(workspace) then
@@ -85,6 +105,7 @@ local function build(prompt: ProximityPrompt)
 	local action = Kit.text(tag, "", LEFT, 8, 0, 26, ACTION, Kit.CHARCOAL)
 	local object = Kit.text(tag, "", LEFT, 33, 0, 18, OBJECT, Kit.SLATE, nil, Kit.BOLD)
 	action.ZIndex, object.ZIndex = 5, 5
+	local pips = Ui.make("Frame", { Name = "Rarity", BackgroundTransparency = 1, ZIndex = 5 }, tag)
 
 	local card: Card
 	local stopped, turn = false, 0
@@ -93,11 +114,18 @@ local function build(prompt: ProximityPrompt)
 		local first, second = prompt.ActionText:upper(), prompt.ObjectText
 		turn += 1
 		local mine = turn
-		local room = math.max(wide(first, Kit.HEAVY, ACTION), wide(second, Kit.BOLD, OBJECT), 60) -- waits the first time
+		local rich, rarity = colours(prompt)
+		local start = wide(first, Kit.HEAVY, ACTION)
+		local room = math.max(start + (if rarity then 14 + rarity.rank * 11 else 0), wide(second, Kit.BOLD, OBJECT), 60) -- waits the first time
 		if stopped or mine ~= turn then
 			return
 		end
-		action.Text, object.Text = first, second
+		object.RichText = rich ~= nil
+		action.Text, object.Text = first, rich or second
+		pips:ClearAllChildren()
+		if rarity then
+			Hardware.pips(pips, LEFT + start + 11, 21, rarity.rank, Items.ink(rarity.color), 7)
+		end
 		action.Size, object.Size = UDim2.fromOffset(room + 6, 26), UDim2.fromOffset(room + 6, 18)
 		action.Position = UDim2.fromOffset(LEFT, if second == "" then 17 else 8)
 		card.wide = LEFT + room + 26

@@ -1,11 +1,13 @@
 --!strict
 -- Head office's paper desk: turns what the crew wrote into a job that exists. Pure rules, the caller brings the modules.
 -- A word the game knows is printed and delivered. One it does not know is printed too, and replaced. A missing one is picked by the dice.
--- What does not fit into the place is made to fit, see Fit.
+-- What does not fit into the place is made to fit, see Fit. What has to be done with the thing is head office's idea, see Objectives.
+local Objectives = require(game:GetService("ReplicatedStorage").Run.Objectives)
+
 local Desk = {}
 
 export type Word = { word: string, id: string?, by: string?, near: boolean? } -- as checked by the server. No id: nothing real goes by that name. near: the id is only the closest thing, see GuessService.
-export type Line = { blank: string, word: string?, by: string?, id: string, swap: boolean?, near: boolean?, fit: string? } -- blank "Office": a problem head office added. fit: how it was made to fit.
+export type Line = { blank: string, word: string?, by: string?, id: string, swap: boolean?, near: boolean?, fit: string?, task: string? } -- blank "Office": a problem head office added, "Company": another monster. task: on the first line, what to do with it. fit: how it was made to fit.
 
 function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 	return {
@@ -45,10 +47,16 @@ function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 				local line = lines[#Blanks.Order]
 				line.id, line.fit = twist, "Swap"
 			end
-			local sheet = Contract.sheet(Config, seed, depth, crew, { target = target.id, location = real.Place, twist = twist, fits = fits })
+			local task = Objectives.pick(seed, depth)
+			local sheet = Contract.sheet(Config, seed, depth, crew, { target = target.id, location = real.Place, twist = twist, fits = fits, task = task, pay = Objectives.row(task).pay })
 			sheet.monster, sheet.size = monster, target.scale
+			lines[table.find(Blanks.Order, "Target") :: number].task = task
 			for i = 2, #sheet.twists do
 				table.insert(lines, { blank = "Office", id = sheet.twists[i] })
+			end
+			sheet.company = Fit.company(real.Place, monster.id, Config.depth(depth).company or 0, seed)
+			for _, id in sheet.company do
+				table.insert(lines, { blank = "Company", id = id })
 			end
 			sheet.lines = lines
 			return sheet

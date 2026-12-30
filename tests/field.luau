@@ -130,7 +130,7 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 				local dx, dz = room.box.x - piece.x, room.box.z - piece.z
 				local radius = math.sqrt(dx ^ 2 + dz ^ 2)
 				check("stones face centre", radius > 20 and math.abs(-dx * math.sin(piece.turn) + dz * math.cos(piece.turn) - radius) < 0.01)
-			elseif piece.kind == "StiltHut" and room.kind == "Huts" then
+			elseif string.sub(piece.kind, 1, 8) == "StiltHut" and room.kind == "Huts" then
 				huts += 1
 			elseif piece.kind == "RangerTower" then
 				check("on hill", plan.height(piece.x, piece.z) >= 5.99)

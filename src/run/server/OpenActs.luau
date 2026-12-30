@@ -220,7 +220,7 @@ return function(tools: any): { [string]: any }
 				if root then
 					x, z = tools.toMap(root.Position)
 				end
-				local open = root ~= nil and not CapsuleService.Contains(root.Position) and not sheltered(now, x, z)
+				local open = root ~= nil and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Sheltered") and not sheltered(now, x, z)
 				local slow = if open then row.slow else nil
 				if player:GetAttribute("Wade") ~= slow then
 					player:SetAttribute("Wade", slow)

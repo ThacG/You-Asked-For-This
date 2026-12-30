@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 
 local Bank = require(ServerScriptService.Common.Bank)
+local Perks = require(ServerScriptService.Common.Perks)
 local ReturnService = require(script.Parent.ReturnService)
 
 local StallService = {}
@@ -25,15 +26,14 @@ local function near(player: Player): boolean
 	return mat ~= nil and root ~= nil and root:IsA("BasePart") and (root.Position - mat.WorldPosition).Magnitude <= FAR
 end
 
-local function show(player: Player, account: Bank.Account)
+-- Returns what they can spend. The coins of an account are everything they ever earned.
+local function show(player: Player, account: Bank.Account): number
 	if player.Parent then
-		local stats = player:FindFirstChild("leaderstats") or Instance.new("Folder")
-		local cash = stats:FindFirstChild("Cash") or Instance.new("IntValue")
-		stats.Name, cash.Name = "leaderstats", "Cash";
-		(cash :: IntValue).Value = account.coins
-		cash.Parent, stats.Parent = stats, player
 		player:SetAttribute("Stash", #account.stash)
+		Perks.update(player, nil, account.coins)
+		Perks.tell(player)
 	end
+	return Perks.view(player).cash
 end
 
 -- Reading and selling wait for the data store, so there is one at a time for every player.
@@ -58,8 +58,7 @@ end
 local function open(player: Player)
 	once(player, function()
 		local account = Bank.read(player.UserId)
-		show(player, account)
-		remote:FireClient(player, "Open", account.stash, account.coins)
+		remote:FireClient(player, "Open", account.stash, show(player, account))
 	end)
 end
 
@@ -85,18 +84,17 @@ local function onRequest(player: Player, action: any, list: any)
 	local numbers = if action == "Sell" then clean(list) else nil
 	if numbers and near(player) then
 		once(player, function()
-			local earned, count, account = Bank.sell(player.UserId, numbers)
-			show(player, account)
-			remote:FireClient(player, "Sold", account.stash, account.coins, earned, count)
+			local earned, count, account = Bank.sell(player.UserId, numbers, player:GetAttribute("PerkHaggle"))
+			remote:FireClient(player, "Sold", account.stash, show(player, account), earned, count)
 		end)
 	end
 end
 
 -- Money and goods, freshly read. note: tell them what is waiting at the stand.
 function StallService.Refresh(player: Player, note: boolean?)
-	local ok, account = pcall(Bank.read, player.UserId)
-	if ok and player.Parent then
-		show(player, account)
+	local account = Perks.refresh(player)
+	if account and player.Parent then
+		player:SetAttribute("Stash", #account.stash)
 		if note and #account.stash > 0 then
 			(ReplicatedStorage:WaitForChild("RoomState"):WaitForChild("Notice") :: RemoteEvent):FireClient(player, "Goods", 0, tostring(#account.stash))
 		end

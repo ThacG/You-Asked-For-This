@@ -20,11 +20,12 @@ ProblemService.Hit = nil :: ((Player, number, string) -> ())? -- set by Contract
 type Job = { map: any, twists: { string }, seed: number, spots: { Vector3 }, random: Random, openAt: number?, done: { [string]: number }, caught: { [Player]: boolean } }
 local job: Job?
 
+-- Sheltered: in the tomb of the desert, far away from everything that happens on the map.
 local function outside(): { { player: Player, root: BasePart } }
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) then
+		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Sheltered") then
 			table.insert(list, { player = player, root = root })
 		end
 	end

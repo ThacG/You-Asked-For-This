@@ -31,7 +31,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 	local function toDoors(run: any, now: number): number
 		eq(run.phase, "Write")
 		Run.begin(run, now)
-		now += Config.WriteTime + Config.WriteGrace
+		now += Config.WriteTime + Config.WriteGrace + 1e-6
 		eq(Run.tick(run, now), "reveal")
 		now = run.endsAt
 		eq(Run.tick(run, now), "travel")
@@ -340,15 +340,15 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 	end)
 
 	-- Going deeper
-	test("nobody goes past the built depth", function()
+	test("there is no last depth", function()
 		local run = start("ann")
 		local now = 0
-		for _ = 2, Config.DepthLimit do
+		for _ = 2, 40 do
 			now = toVote(run, now)
 			Run.vote(run, "ann", "Deeper", now); eq(Run.tick(run, now + 3), "write"); now += 3
 		end
 		now = toVote(run, now)
-		eq(run.depth, Config.DepthLimit); eq(Run.vote(run, "ann", "Deeper", now), false)
+		eq(run.depth, 40); eq(Run.vote(run, "ann", "Deeper", now), true)
 		eq(Run.vote(run, "ann", "Return", now), true); eq(Run.tick(run, now + 3), "returned")
 	end)
 	test("contract pay adds up and is not banked yet", function()
@@ -359,7 +359,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 		Run.vote(run, "ann", "Deeper", now); Run.tick(run, now + 3); toVote(run, now + 3)
 		eq(run.pot > first * 2, true) -- the second one pays more
 	end)
-	test("missing a contract sends the crew home with their loot", function()
+	test("missing a contract ends the run", function()
 		local run = start("ann")
 		Run.tick(run, 0); toDoors(run, 0)
 		Run.settleContract(run, "missed", true, 96)
@@ -374,6 +374,15 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 		local pick = run.sheet.pay
 		eq(Run.settleContract(run, "won", false, now + 60, 1 - Config.LeftBehind), true)
 		eq(run.pot, before + math.floor(pick * (1 - Config.LeftBehind) + 0.5))
+	end)
+	test("a failed contract keeps the money earned before it", function()
+		local run = start("ann", "bob")
+		local now = toVote(run, 0)
+		local before = run.pot
+		Run.vote(run, "ann", "Deeper", now); Run.vote(run, "bob", "Deeper", now); Run.tick(run, now + 3)
+		toDoors(run, now + 3); Run.settleContract(run, "wiped", false, now + 60)
+		eq(run.pot, before)
+		eq(Config.failed(4, 900, 3), 300); eq(Config.failed(1, 0, 4), Config.consolation(1)); eq(Config.failed(2, 10, 4), Config.consolation(2))
 	end)
 	test("ruined food is gone, and only from the floor", function()
 		local ledger = Ledger.new(Config)
@@ -806,17 +815,17 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 	test("surprises come one at a time, in time, and never the same twice", function()
 		local seen = {}
 		for seed = 1, 300 do
-			for depth = 1, 5 do
+			for _, depth in { 1, 2, 3, 4, 5, 9, 30 } do
 				local seconds = 180 + seed % 180
 				local plan = Surprises.plan(seed, depth, seconds, Fit.Rows.Places.Supermarket.has, if seed % 2 == 0 then { "Blackout" } else {})
-				assert(#plan >= 1 and #plan <= Surprises.Count[depth], `{#plan} surprises at depth {depth}`)
+				assert(#plan >= 1 and #plan <= Surprises.Count[math.min(depth, #Surprises.Count)], `{#plan} surprises at depth {depth}`)
 				local free, names = 0, {}
 				for _, item in plan do
 					local kind = Surprises.Kinds[item.id]
 					assert(item.at >= Surprises.First and item.at <= seconds - Surprises.End, `{item.id} at {item.at} of {seconds}`)
 					assert(item.at >= free, "too close together"); eq(names[item.id], nil); names[item.id] = true
 					assert(depth >= kind.depth, `{item.id} at depth {depth}`); eq(item.id == "PowerCut" and seed % 2 == 0, false)
-					free = item.at + kind.warn + (if kind.lasts == math.huge then 0 else kind.lasts) + Surprises.Gap
+					free = item.at + kind.warn + (if kind.lasts == math.huge then 0 else kind.lasts) + Surprises.peace(depth)
 					seen[item.id] = (seen[item.id] or 0) + 1
 				end
 			end
@@ -864,11 +873,32 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 			assert(now.reward > before.reward and now.time <= before.time and now.lamps <= before.lamps and now.twists >= before.twists and #now.harder > 0, `depth {depth}`)
 		end
 	end)
-	test("rewards grow slowly up to the cap", function()
-		for depth, want in { 1, 1.5, 2, 3, 3.25, 3.5, 3.75, 4, 4.25, 4.5, 4.5 } do
-			eq(Config.depth(depth).reward, want)
+	test("every depth is worse than the last one and pays better, for ever", function()
+		local before = Config.depth(1)
+		for depth = 2, 300 do
+			local row = Config.depth(depth)
+			assert(row.reward > before.reward, `depth {depth} pays no better`)
+			assert(row.time <= before.time and row.lamps <= before.lamps and row.hurt >= before.hurt and row.twists >= before.twists and row.company >= before.company, `depth {depth} is easier`)
+			assert(row.time >= Config.MinTime and row.lamps >= 0.1 and row.hurt <= Config.MostHurt and row.twists <= Config.MostTwists and row.company <= Config.MostCompany, `depth {depth} is out of bounds`)
+			assert(row.twists - before.twists + row.company - before.company <= 1, `too much new at depth {depth}`)
+			assert(#row.harder >= 1 and #row.harder <= 3); for _, line in row.harder do assert(#line <= 32, line) end
+			before = row
 		end
-		eq(Config.depth(500).reward, 4.5)
+		eq(Config.depth(300), Config.depth(300)) -- made once
+	end)
+	test("the company of a monster fits the place and is never the same one", function()
+		for place in Fit.Rows.Places do
+			for seed = 1, 40 do
+				for id in Fit.Rows.Monsters do
+					local list, seen = Fit.company(place, id, 3, seed), { [id] = true }
+					eq(#list, 3)
+					for _, other in list do
+						assert(not seen[other] and not Fit.Packs[other] and Fit.monster(place, other).form == "Whole", `{other} in {place}`); seen[other] = true
+					end
+				end
+			end
+		end
+		eq(#Fit.company("School", "Ghost", 0, 1), 0)
 	end)
 	local function round(): any
 		return Contract.begin(job(1, 1, 1).spec, 0, 90)

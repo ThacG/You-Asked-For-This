@@ -196,9 +196,10 @@ local function tune(folder: Instance?)
 end
 
 local function show(folder: Instance?)
+	local inTomb = Players.LocalPlayer:GetAttribute("Sheltered") == true -- nothing of this happens in there
 	local text, color, share = nil, Kit.YELLOW, 1
 	for _, id in WAVES do
-		local now = if folder then wave(folder, id) else nil
+		local now = if folder and not inTomb then wave(folder, id) else nil
 		local step = if now then now.step else "Calm"
 		if steps[id] ~= step then
 			steps[id] = step
@@ -212,7 +213,7 @@ local function show(folder: Instance?)
 		end
 	end
 	local root = body()
-	sign.Visible = text ~= nil and root ~= nil
+	sign.Visible = text ~= nil and root ~= nil and not inTomb
 	if text then
 		words.Text, bar.Size, bar.BackgroundColor3 = text, UDim2.new(share, -16, 0, 7), color
 		words.TextColor3 = if color == Kit.RED then Kit.WHITE else Kit.YELLOW

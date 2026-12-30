@@ -97,12 +97,10 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 			local x, z = -at.X, at.Z
 			local out = beyond(plan, x, z)
 			local top = threshold.Y + FEET + rise(plan, x, z, out)
-			if tomb then -- hollow under the pyramid, its walls hide the edge of the hole
+			if tomb then
 				local under = tomb:PointToObjectSpace(Vector3.new(from.X + (i - 0.5) * VOXEL, tomb.Y, from.Z + (k - 0.5) * VOXEL))
-				if math.abs(under.X) < TombPlan.Wide + 3 and under.Z < TombPlan.Front + 3 and under.Z > TombPlan.Back - 3 then
-					top = tomb.Y + TombPlan.Pit - 1.4
-				elseif math.abs(under.X) < 6 and under.Z > 0 and under.Z < TombPlan.Out + 6 then
-					top = math.min(top, tomb.Y - 0.6) -- the floor of the way in lies on this
+				if math.abs(under.X) < 6 and under.Z > 0 and under.Z < 41 then
+					top = math.min(top, tomb.Y - 0.6) -- the floor in front of the pyramid's door lies on this
 				end
 			end
 			local name = soil.rest
@@ -180,16 +178,23 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 		end
 		folder:SetAttribute("Profile", table.concat(profile))
 	end
-	-- The pyramid has a floor of its own, see shared/Tomb.
+	-- The pyramid has a floor of its own at its door, and the tomb behind it stands far beside the map, see shared/Tomb.
 	local tomb: CFrame?
+	local below = threshold * CFrame.new(TombPlan.Aside, 0, 260)
 	for _, one in plan.pieces do
 		if one.kind == "Pyramid" then
 			tomb = place(Vector3.new(one.x, FEET, one.z)) * CFrame.Angles(0, one.turn, 0)
 		end
 	end
 	Floor.set(if tomb then function(x: number, z: number): number
-		local under = (tomb :: CFrame):PointToObjectSpace(threshold * Vector3.new(-x, 0, z))
-		local level = TombPlan.floor(under.X, under.Z)
+		local at = threshold * Vector3.new(-x, 0, z)
+		local deep = below:PointToObjectSpace(at)
+		local far = TombPlan.floor(deep.X, deep.Z)
+		if far then
+			return far
+		end
+		local under = (tomb :: CFrame):PointToObjectSpace(at)
+		local level = TombPlan.porch(under.X, under.Z)
 		return if level then (tomb :: CFrame).Y - threshold.Y + level else floor(x, z)
 	end else floor)
 	folder.Destroying:Once(function()
@@ -366,7 +371,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 			homes[index] = home
 		end
 		if tomb and one.kind == "Pyramid" then
-			room = Tomb.Build(home, tomb, plan.seed)
+			room = Tomb.Build(home, tomb, below, plan.seed)
 		end
 		local glow = Furniture.Glows[one.kind]
 		if glow and one.kind ~= "CampfireRing" then

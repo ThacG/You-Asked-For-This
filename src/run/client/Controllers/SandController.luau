@@ -10,6 +10,7 @@ local UserInputService = game:GetService("UserInputService")
 local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
 local Sfx = require(Client:WaitForChild("Sfx"))
+local Weather = require(Client:WaitForChild("Weather"))
 
 local SandController = {}
 
@@ -147,7 +148,7 @@ local function blow(dt: number)
 		local rules = RaycastParams.new()
 		rules.FilterDescendantsInstances = if me then { me } else {}
 		local over = workspace:Raycast(eye + V(0, 0.5, 0), V(0, 34, 0), rules)
-		now.under = over ~= nil
+		now.under = over ~= nil or Weather.Inside > 0.5 -- the roof of the tomb is higher than this looks
 	end
 	-- Buildup before it hits, the storm itself, and the way out of it.
 	local build, full = math.clamp((since + WARN) / WARN, 0, 1), if since >= 0 then math.clamp((lasts - since) / 2.5, 0, 1) else 0

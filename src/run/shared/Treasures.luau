@@ -1,104 +1,54 @@
 --!strict
+-- What is awkward about the things that belong to one place. Names, sizes, values and rarities are in src/common/shared/Items.luau.
+-- Traits: Fragile loses value when it is dropped, Loud makes noise, Heavy takes both arms, Roll does not stay where it was put,
+-- Glow shines, Treasure is the mythic one and brings a catch of its own.
+local Items = require(game:GetService("ReplicatedStorage").Common.Items)
+
 local Treasures = {}
 Treasures.Rows = {} :: { [string]: any }
-Treasures.List = {} :: { [string]: { string } }
+Treasures.List = Items.Own -- by place, common to mythic
 Treasures.Traits = { "Fragile", "Loud", "Heavy", "Roll", "Glow", "Treasure" }
-Treasures.Prices = { 22, 28, 46, 19, 16, 40 }
-Treasures.Colors = { "A7DFF1", "F27049", "998971", "7CB875", "65F5BE", "FFCA38" }
-Treasures.Sizes = { { 1, 1.5, 1 }, { 1.4, 1, 1 }, { 2.5, 1.9, 2 }, { 1.3, 1.3, 1.3 }, { 0.8, 1.6, 0.8 }, { 1.7, 1.4, 1.3 } }
+Treasures.Hints = { Fragile = "Pick up gently", Loud = "Pick up, loudly", Heavy = "Lift", Roll = "Stop and pick up", Glow = "Pick up" } :: { [string]: string }
 Treasures.Noise = 115
+Treasures.Alarm = 300 -- how far the alarm of the museum carries
 Treasures.Hold = { Checkout = 3, Exam = 5, Roots = 4, Dig = 6, Alarm = 1 } :: { [string]: number }
 Treasures.Beats = { Echo = 2, Pulse = 5, Signal = 8, Encore = 3, Heat = 10, Melt = 7, Watch = 4, Crown = 1 } :: { [string]: number }
+Treasures.Broken = 0.4 -- what is left of the value of something fragile
 
-local function add(place: string, names: { string }, catch: string, hint: string)
-	local list = {}
-	for i, name in names do
-		local kind = place .. Treasures.Traits[i]
+-- What happens to whoever takes the treasure of a place, and what the label says.
+Treasures.Catches = {
+	Supermarket = { "Checkout", "Scan it at the till first" },
+	Backrooms = { "Echo", "Every footstep echoes" },
+	School = { "Exam", "Stand still for the exam" },
+	Hospital = { "Pulse", "A pager rings every five seconds" },
+	Prison = { "Shackle", "A short ankle lock on pickup" },
+	Mansion = { "Watch", "The portrait points you out" },
+	Station = { "Signal", "Broadcasts a distress call" },
+	Forest = { "Roots", "Pull the roots loose" },
+	City = { "Fare", "Drop a fare at pickup" },
+	Beach = { "Dig", "Dig it out of the sand" },
+	Museum = { "Alarm", "Sets off the gallery alarm" },
+	Circus = { "Encore", "Laughs whenever you run" },
+	Castle = { "Crown", "Hunters always see the wearer" },
+	Desert = { "Heat", "Stop to cool it every ten seconds" },
+	Farm = { "Melt", "Loses value in warm hands" },
+	Graveyard = { "Haunt", "A ghost call follows each drop" },
+} :: { [string]: { string } }
+
+for place, list in Items.Own do
+	local catch = Treasures.Catches[place] or { "Echo", "Every footstep echoes" }
+	for _, kind in list do
+		local row = Items.Rows[kind]
+		local best = row.trait == "Treasure"
 		Treasures.Rows[kind] = {
-			name = name,
-			place = place,
-			trait = Treasures.Traits[i],
-			index = i,
-			value = Treasures.Prices[i],
-			catch = if i == 6 then catch else nil,
-			hint = if i == 6 then hint else Treasures.Traits[i],
+			name = row.name, place = place, trait = row.trait, value = row.value,
+			catch = if best then catch[1] else nil,
+			hint = if best then catch[2] else Treasures.Hints[row.trait :: string],
 		}
-		table.insert(list, kind)
 	end
-	Treasures.List[place] = list
 end
-add(
-	"Supermarket",
-	{ "Last free sample", "Manager bell", "Tinned ham pallet", "Runaway melon", "Exit alphabet soup", "Golden cart token" },
-	"Checkout",
-	"Scan it at the till first"
-)
-add(
-	"Backrooms",
-	{ "Wet ceiling tile", "Buzzing ballast", "Archive copier", "Infinite tape roll", "Exit arrow", "The missing floor" },
-	"Echo",
-	"Every footstep echoes"
-)
-add("School", { "Perfect attendance egg", "Recess horn", "Teacher desk", "Detention globe", "Glow chalk", "Answer key" }, "Exam", "Stand still for the exam")
-add(
-	"Hospital",
-	{ "Glass thermometer", "Call pager", "Portable X-ray", "Spare kneecap", "Night stethoscope", "Head surgeon badge" },
-	"Pulse",
-	"A pager rings every five seconds"
-)
-add(
-	"Prison",
-	{ "Ceramic file", "Chain of command", "Laundry trolley", "Exercise ball", "Night watch torch", "Master key ring" },
-	"Shackle",
-	"A short ankle lock on pickup"
-)
-add(
-	"Mansion",
-	{ "Porcelain moustache", "Dinner gong", "Marble bust", "Croquet ball", "Séance candle", "Family portrait" },
-	"Watch",
-	"The portrait points you out"
-)
-add("Station", { "Moon rock vial", "Launch buzzer", "Spare airlock", "Orbit gyroscope", "Plasma biscuit", "Black box" }, "Signal", "Broadcasts a distress call")
-add("Forest", { "Glass morel", "Hollow woodpecker", "Picnic stump", "Roundest pine cone", "Firefly flask", "Oldest acorn" }, "Roots", "Pull the roots loose")
-add("City", { "Taxi mirror", "Rush hour horn", "Parking meter", "Loose hubcap", "Neon noodle", "Key to the city" }, "Fare", "Drop a fare at pickup")
-add(
-	"Beach",
-	{ "Glass sandcastle", "Lifeguard whistle", "Concrete flip-flop", "Stray coconut", "Luminous shell", "Pirate pension" },
-	"Dig",
-	"Dig it out of the sand"
-)
-add(
-	"Museum",
-	{ "Replica vase", "Audio tour brick", "Stone tablet", "Fossil marble", "Pharaoh bulb", "Original forgery" },
-	"Alarm",
-	"Sets off the gallery alarm"
-)
-add("Circus", { "Crystal nose", "Applause machine", "Tent ballast", "Clown wheel", "Glow baton", "Last laugh" }, "Encore", "Laughs whenever you run")
-add(
-	"Castle",
-	{ "Dragon teacup", "Royal trumpet", "Drawbridge winch", "Cannonball", "Holy nightlight", "Crown of overtime" },
-	"Crown",
-	"Hunters always see the wearer"
-)
-add(
-	"Desert",
-	{ "Bottled mirage", "Rattling canteen", "Stone camel", "Polished tumbleweed", "Sun shard", "Rain receipt" },
-	"Heat",
-	"Stop to cool it every ten seconds"
-)
-add(
-	"Farm",
-	{ "Unlaid egg", "Dinner triangle", "Champion hay bale", "Prize pumpkin", "Radioactive turnip", "Blue ribbon butter" },
-	"Melt",
-	"Loses value in warm hands"
-)
-add(
-	"Graveyard",
-	{ "China skull", "Ghost chimes", "Stone angel", "Marble eyeball", "Will-o-wisp jar", "Final payslip" },
-	"Haunt",
-	"A ghost call follows each drop"
-)
 
+-- With the harder contracts (DepthOn in RunConfig) these come on top of what is found anyway.
 function Treasures.roll(place: string, seed: number, count: number): { string }
 	local list = table.clone(Treasures.List[place] or {})
 	table.remove(list, 6)
@@ -109,13 +59,14 @@ function Treasures.roll(place: string, seed: number, count: number): { string }
 	return list
 end
 
--- Tools, trophies and local loot have models of their own in DepthPieces.
+-- Tools, trophies and local things are no ordinary loot, so an offer or a job never asks for one.
 function Treasures.special(kind: string): boolean
 	return Treasures.Rows[kind] ~= nil or kind:sub(1, 6) == "Trophy" or kind:sub(1, 4) == "Tool"
 end
 
 function Treasures.drop(kind: string, value: number): number
 	local row = Treasures.Rows[kind]
-	return if row and row.trait == "Fragile" then math.floor(value * 0.4) else value
+	return if row and row.trait == "Fragile" then math.max(1, math.floor(value * Treasures.Broken)) else value
 end
+
 return Treasures

@@ -98,6 +98,7 @@ local game = {
 local task = { wait = function() end } -- nothing to be polite to out here
 local loaded: { [string]: any } = {}
 local revision: string?
+local stage: { [string]: any }? -- a pretend Roblox for the lobby suites, see theatre below
 local function load(which: any): any
 	local path = if type(which) == "string" then which else which.path
 	if loaded[path] == nil then
@@ -109,13 +110,14 @@ local function load(which: any): any
 		else
 			source = fs.readFile(path)
 		end
-		loaded[path] = luau.load(luau.compile(source, { optimizationLevel = 2, debugLevel = 1 }), {
-			debugName = path, codegenEnabled = true,
-			environment = {
-				script = node(path), require = load, Random = Random, task = task, game = game, workspace = {}, warn = print,
-				Vector3 = roblox.Vector3, Vector2 = roblox.Vector2, Color3 = roblox.Color3, CFrame = roblox.CFrame, UDim2 = roblox.UDim2, UDim = roblox.UDim, Font = roblox.Font, Enum = roblox.Enum,
-			},
-		})()
+		local environment: { [string]: any } = {
+			script = node(path), require = load, Random = Random, task = task, game = game, workspace = {}, warn = print,
+			Vector3 = roblox.Vector3, Vector2 = roblox.Vector2, Color3 = roblox.Color3, CFrame = roblox.CFrame, UDim2 = roblox.UDim2, UDim = roblox.UDim, Font = roblox.Font, Enum = roblox.Enum,
+		}
+		for key, value in stage or {} do
+			environment[key] = value
+		end
+		loaded[path] = luau.load(luau.compile(source, { optimizationLevel = 2, debugLevel = 1 }), { debugName = path, codegenEnabled = true, environment = environment })()
 	end
 	return loaded[path]
 end
@@ -198,8 +200,10 @@ for id in load(`{SERVER}/Open/Lands.luau`).List do
 	local land = load(field).of(id)
 	local prefix = if id == "Desert" then "open-" else "open-" .. string.lower(id) .. "-"
 	for _, name in { "Zombie", "Dragon", "Snake", "Bees", "Ninja", "Yeti" } do
-		SUITES[`{prefix}hunter-{string.lower(name)}`] = function()
-			return load("tests/hunters.luau")(land, creatures, load(`{SERVER}/Smash.luau`), name)
+		for tail, part in { [""] = "usual", ["-endless"] = "endless" } do
+			SUITES[`{prefix}hunter-{string.lower(name)}{tail}`] = function()
+				return load("tests/hunters.luau")(land, creatures, load(`{SERVER}/Smash.luau`), name, part)
+			end
 		end
 	end
 	SUITES[prefix .. "dinosaur"] = function()
@@ -256,6 +260,460 @@ for _, name in { "jobs", "lock", "nerve", "tools", "treasures", "trouble" } do
 		return load(`tests/{name}.luau`)(node(RUN), node(SERVER), load(layout), load(maze))
 	end
 end
+
+-- A pretend Roblox server for scripts with players, remotes and data stores. Its time is pretend too, so a minute of waiting costs nothing.
+-- studio = true gives the stand-ins of Vault. false gives data stores that copy everything, as the real ones do, and can be told to fail.
+local serde = require("@lune/serde")
+local function theatre(studio: boolean): any
+	local here: any = { now = 0, errors = {}, mail = {}, stores = {}, sorted = {}, asked = 0, warned = {}, budget = 100 }
+
+	-- Time
+	local queue: { any } = {}
+	local function go(thread: thread, ...: any)
+		local ok, problem = coroutine.resume(thread, ...)
+		if not ok then
+			table.insert(here.errors, tostring(problem))
+		end
+	end
+	local clock = {}
+	function clock.spawn(what: any, ...: any): thread
+		local thread = if type(what) == "thread" then what else coroutine.create(what)
+		go(thread, ...)
+		return thread
+	end
+	function clock.delay(seconds: number, what: any, ...: any)
+		table.insert(queue, { at = here.now + seconds, thread = if type(what) == "thread" then what else coroutine.create(what), args = table.pack(...) })
+	end
+	function clock.defer(what: any, ...: any)
+		clock.delay(0, what, ...)
+	end
+	function clock.wait(seconds: number?): number
+		local from = here.now
+		clock.delay(math.max(seconds or 0, 1 / 60), coroutine.running())
+		coroutine.yield()
+		return here.now - from
+	end
+	function here.run(seconds: number) -- lets this many seconds go by
+		local stop = here.now + seconds
+		while true do
+			local first
+			for index, entry in queue do
+				if entry.at <= stop and (not first or entry.at < queue[first].at) then
+					first = index
+				end
+			end
+			if not first then
+				break
+			end
+			local entry = table.remove(queue, first)
+			here.now = math.max(here.now, entry.at)
+			go(entry.thread, table.unpack(entry.args, 1, entry.args.n))
+		end
+		here.now = stop
+	end
+	function here.play(what: () -> ...any, most: number?): ...any -- runs something that waits, and gives back what it returns
+		local result
+		clock.spawn(function()
+			result = table.pack(pcall(what))
+		end)
+		local limit = here.now + (most or 120)
+		while not result and here.now < limit do
+			here.run(0.05)
+		end
+		assert(result, `it never came back {table.concat(here.errors, "\n")}`)
+		if not result[1] then
+			error(result[2], 0)
+		end
+		return table.unpack(result, 2, result.n)
+	end
+
+	-- Things
+	local function signal(): any
+		local links: { any } = {}
+		local item = {}
+		function item:Connect(act: any)
+			local link = { on = true }
+			function link:Disconnect()
+				link.on = false
+			end
+			table.insert(links, { act = act, link = link })
+			return link
+		end
+		function item:Fire(...: any)
+			for _, entry in table.clone(links) do
+				if entry.link.on then
+					clock.spawn(entry.act, ...)
+				end
+			end
+		end
+		return item
+	end
+	local KINDS = { Part = { "BasePart", "PVInstance" }, Model = { "PVInstance" } } :: { [string]: { string } }
+	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$" }
+	local methods, meta = {}, {}
+	local function raw(item: any): any
+		return rawget(item, "_")
+	end
+	function meta.__index(item: any, name: string): any
+		local own = raw(item)
+		if methods[name] then
+			return methods[name]
+		elseif own.values[name] ~= nil then
+			return own.values[name]
+		elseif own.signals[name] then
+			return own.signals[name]
+		end
+		for _, child in own.children do
+			if child.Name == name then
+				return child
+			end
+		end
+		for _, ending in EVENTS do
+			if string.find(name, ending) and name ~= "OnServerInvoke" then
+				own.signals[name] = signal()
+				return own.signals[name]
+			end
+		end
+		return nil
+	end
+	function meta.__newindex(item: any, name: string, value: any)
+		local own = raw(item)
+		local before = own.values[name]
+		if name == "Parent" and before then
+			table.remove(raw(before).children, table.find(raw(before).children, item) :: number)
+		end
+		own.values[name] = value
+		if name == "Parent" and value then
+			table.insert(raw(value).children, item)
+		elseif name == "Health" and before and before ~= value then
+			item.HealthChanged:Fire(value)
+		end
+	end
+	local function make(class: string, name: string?, parent: any?): any
+		local item: any = setmetatable({ _ = { values = { ClassName = class, Name = name or class }, children = {}, attributes = {}, signals = {}, watch = {}, tags = {} } }, meta)
+		item.Parent = parent
+		return item
+	end
+	function methods:GetAttribute(name: string): any
+		return raw(self).attributes[name]
+	end
+	function methods:SetAttribute(name: string, value: any)
+		assert(value == nil or type(value) == "string" or type(value) == "number" or type(value) == "boolean", `attribute {name} cannot hold a {type(value)}`)
+		if raw(self).attributes[name] ~= value then
+			raw(self).attributes[name] = value
+			if raw(self).watch[name] then
+				raw(self).watch[name]:Fire()
+			end
+		end
+	end
+	function methods:GetAttributeChangedSignal(name: string): any
+		raw(self).watch[name] = raw(self).watch[name] or signal()
+		return raw(self).watch[name]
+	end
+	local function child(item: any, key: string, value: string): any
+		for _, one in raw(item).children do
+			if one[key] == value then
+				return one
+			end
+		end
+		return nil
+	end
+	function methods:FindFirstChild(name: string): any
+		return child(self, "Name", name)
+	end
+	function methods:WaitForChild(name: string): any
+		return child(self, "Name", name)
+	end
+	function methods:FindFirstChildOfClass(class: string): any
+		return child(self, "ClassName", class)
+	end
+	function methods:GetChildren(): { any }
+		return table.clone(raw(self).children)
+	end
+	function methods:IsA(class: string): boolean
+		return self.ClassName == class or table.find(KINDS[self.ClassName] or {}, class) ~= nil
+	end
+	function methods:Destroy()
+		self.Parent = nil
+	end
+	function methods:AddTag(tag: string)
+		raw(self).tags[tag] = true
+	end
+	function methods:HasTag(tag: string): boolean
+		return raw(self).tags[tag] == true
+	end
+	function methods:FireClient(player: any, ...: any)
+		assert(player.Parent, "a remote was fired at somebody who has left")
+		table.insert(here.mail, { to = player, from = self.Name, ... })
+	end
+	function methods:GetPivot(): any
+		return self.CFrame
+	end
+	function methods:PivotTo(at: any)
+		local root = self:FindFirstChild("HumanoidRootPart")
+		root.CFrame, root.Position = at, at.Position
+	end
+
+	-- Data stores. Every value is copied through text. here.fail(what, store, key) may raise an error before anything happens,
+	-- here.after(store, key) one after the value was written.
+	local function copy(value: any): any
+		return if value == nil then nil else serde.decode("json", serde.encode("json", value))
+	end
+	local function store(name: string, ordered: boolean): any
+		local item = {}
+		local data = setmetatable({}, { -- always the newest table, so that a test may put its own there at any time
+			__index = function(_, key: string)
+				return here.stores[name] and here.stores[name][key]
+			end,
+			__newindex = function(_, key: string, value: any)
+				here.stores[name] = here.stores[name] or {}
+				here.stores[name][key] = value
+			end,
+		})
+		local function before(what: string, key: string?)
+			clock.wait(0.02)
+			if here.fail then
+				here.fail(what, name, key)
+			end
+		end
+		function item:GetAsync(key: string): any
+			before("Get", key)
+			return copy(data[key])
+		end
+		function item:UpdateAsync(key: string, how: any): any
+			before("Update", key)
+			local new = how(copy(data[key]))
+			if new == nil then
+				return nil
+			end
+			assert(not ordered or (type(new) == "number" and new % 1 == 0), "ordered stores hold whole numbers")
+			data[key] = copy(new)
+			if here.after then
+				here.after(name, key)
+			end
+			return copy(new)
+		end
+		function item:GetSortedAsync(_: boolean, count: number): any
+			before("Sorted")
+			here.sorted[name] = (here.sorted[name] or 0) + 1
+			local list = {}
+			for key, value in here.stores[name] or {} do
+				table.insert(list, { key = key, value = value })
+			end
+			table.sort(list, function(a, b)
+				return a.value > b.value
+			end)
+			return {
+				GetCurrentPage = function()
+					return table.move(list, 1, math.min(count, #list), 1, {})
+				end,
+			}
+		end
+		function item:BatchGetAsync(keys: { string }): any
+			assert(#keys <= 100, "too many keys")
+			before("Batch")
+			local found = {}
+			for _, key in keys do
+				found[key] = if data[key] then { value = data[key] } else nil
+			end
+			return found
+		end
+		return item
+	end
+
+	-- Services
+	local players, replicated, world = make("Players"), make("ReplicatedStorage"), make("Workspace")
+	function methods:GetPlayers(): { any }
+		return players:GetChildren()
+	end
+	function methods:GetPlayerByUserId(id: number): any
+		return child(players, "UserId", id :: any)
+	end
+	function methods:GetServerTimeNow(): number
+		return 1000 + here.now
+	end
+	function methods:Raycast(): any
+		return nil
+	end
+	function methods:IsFriendsWithAsync(id: number): boolean -- here.friends: a list by ID, here.down.Friends: Roblox does not answer
+		clock.wait(0.3)
+		here.asked += 1
+		assert(not here.down.Friends, "pretend outage")
+		return here.friends[id] == true
+	end
+	function methods:GetFriendsWhoPlayedAsync(): { number }
+		here.asked += 1
+		assert(not here.down.Friends, "pretend outage")
+		return here.played
+	end
+	function methods:UserOwnsGamePassAsync(user: number, number: number): boolean -- here.passes: "user/number" -> true
+		assert(not here.down.Passes, "pretend outage")
+		return here.passes[`{user}/{number}`] == true
+	end
+	function methods:PromptGamePassPurchase(player: any, number: number)
+		here.prompted = number
+	end
+	here.down, here.friends, here.played, here.passes = {}, {}, {}, {}
+	local tagged: { any }, tickets = {}, 0
+	for name, path in { Common = "src/common/shared", Lobby = "src/lobby/shared", Run = "src/run/shared" } do
+		raw(replicated).values[name] = node(path)
+	end
+	local services: { [string]: any } = {
+		Players = players, ReplicatedStorage = replicated, ServerScriptService = { Common = node("src/common/server") }, MarketplaceService = make("MarketplaceService"), TeleportService = make("TeleportService"), AssetService = make("AssetService"),
+		RunService = {
+			IsStudio = function()
+				return studio
+			end,
+		},
+		HttpService = {
+			GenerateGUID = function()
+				tickets += 1
+				return `ticket-{tickets}`
+			end,
+			JSONEncode = function(_, value)
+				return serde.encode("json", value)
+			end,
+		},
+		DataStoreService = {
+			GetDataStore = function(_, name)
+				return store(name, false)
+			end,
+			GetOrderedDataStore = function(_, name)
+				return store(name, true)
+			end,
+			GetRequestBudgetForRequestType = function()
+				return here.budget
+			end,
+		},
+		CollectionService = {
+			GetTagged = function(_, tag)
+				local list = {}
+				for _, item in tagged do
+					if item:HasTag(tag) then
+						table.insert(list, item)
+					end
+				end
+				return list
+			end,
+			HasTag = function(_, item, tag)
+				return item:HasTag(tag)
+			end,
+		},
+		UserService = {
+			GetUserInfosByUserIdsAsync = function(_, ids)
+				here.asked += 1
+				assert(not here.down.Names, "pretend outage")
+				local list = {}
+				for _, id in ids do
+					table.insert(list, { Id = id, DisplayName = `Player {id}` })
+				end
+				return list
+			end,
+		},
+	}
+	function here.tag(item: any, ...: string)
+		for _, tag in { ... } do
+			item:AddTag(tag)
+		end
+		table.insert(tagged, item)
+	end
+	function here.join(id: number, name: string, at: any?): any -- somebody arrives, with a character at this spot
+		local player, character = make("Player", name), make("Model", name)
+		local root, humanoid = make("Part", "HumanoidRootPart", character), make("Humanoid", "Humanoid", character)
+		player.UserId, player.DisplayName, player.Character = id, name, character
+		character.PrimaryPart = root
+		character:PivotTo(roblox.CFrame.new(at or roblox.Vector3.new(500, 3, 500)))
+		humanoid.MaxHealth, humanoid.Health = 100, 100
+		player.Parent = players
+		players.PlayerAdded:Fire(player)
+		return player
+	end
+	function here.quit(player: any)
+		players.PlayerRemoving:Fire(player)
+		player.Parent = nil
+	end
+	function here.post(player: any, from: string): { any } -- what this remote has sent to somebody since the last look
+		local list, rest = {}, {}
+		for _, letter in here.mail do
+			table.insert(if letter.to == player and letter.from == from then list else rest, letter)
+		end
+		here.mail = rest
+		return list
+	end
+	here.make, here.players, here.replicated, here.workspace, here.market = make, players, replicated, world, services.MarketplaceService
+	here.Vector3, here.CFrame = roblox.Vector3, roblox.CFrame
+
+	local env = {
+		workspace = world, task = clock, Instance = { new = make }, ColorSequence = roblox.ColorSequence, ColorSequenceKeypoint = roblox.ColorSequenceKeypoint, NumberSequence = roblox.NumberSequence,
+		game = {
+			BindToClose = function(_, act)
+				here.close = act
+			end,
+			GetService = function(_, name)
+				return assert(services[name], name)
+			end,
+		},
+		os = {
+			clock = function()
+				return here.now
+			end,
+			time = os.time,
+		},
+		warn = function(...)
+			table.insert(here.warned, tostring((...)))
+		end,
+		RaycastParams = {
+			new = function()
+				return {}
+			end,
+		},
+	}
+	local own: { [string]: any } = {}
+	function here.load(path: string): any -- a module that lives in this theatre only. Not inside play, because reading a file waits in its own way.
+		local before, beforeStage = loaded, stage
+		loaded, stage = own, env
+		local ok, result = pcall(load, path)
+		loaded, stage = before, beforeStage
+		assert(ok, result)
+		return result
+	end
+	return here
+end
+
+-- New suites appear here as soon as their file exists, so nobody has to wait for anybody.
+local function later(name: string, how: (any) -> string)
+	if known[`tests/{name}.luau`] then
+		SUITES[name] = function()
+			return how(load(`tests/{name}.luau`))
+		end
+	end
+end
+later("party", function(test)
+	return test(load("src/lobby/server/Party.luau"))
+end)
+later("invites", function(test)
+	return test(load("src/lobby/server/Invites.luau"), load("src/lobby/server/Party.luau"), theatre)
+end)
+later("shopkeeper", function(test)
+	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Settings.luau"), load("src/common/shared/Passes.luau"), load("src/lobby/shared/OfficeText.luau"))
+end)
+later("items", function(test)
+	return test(node(RUN), node(SERVER), node("src/common"))
+end)
+SUITES.travel = function() -- with pretend time, so the waiting between two teleports costs nothing
+	local here = theatre(true)
+	local modules = {}
+	for _, name in { "Bank", "Records", "Flight" } do
+		modules[name] = here.load(`src/common/server/{name}.luau`)
+	end
+	local test = here.load("tests/travel.luau")
+	return here.play(function()
+		return test(modules)
+	end, 600)
+end
+later("objectives", function(test)
+	return test(node(RUN), node(SERVER), load(layout), load(maze))
+end)
 
 local wanted = process.args
 if #wanted == 0 then

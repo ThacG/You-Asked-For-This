@@ -6,7 +6,7 @@ local Vault = require(script.Parent.Vault)
 local Records = {}
 
 export type Pay = { [string]: number } -- user ID as text -> money
-export type Goods = { [string]: { { k: string, v: number } } } -- user ID as text -> what they take home to sell
+export type Goods = { [string]: { { k: string, v: number, m: { string }? } } } -- user ID as text -> what they take home to sell
 export type Record = {
 	run: any, items: { any }, status: string, at: number, waitUntil: number?, pay: Pay?,
 	ifLost: Pay?, -- owed when nobody comes back in time
@@ -81,7 +81,7 @@ function Records.judge(record: Record, now: number): string
 end
 
 -- What one player gets out of a finished run: money, and goods for their stash.
-function Records.owed(record: Record?, userId: number): (number, { { k: string, v: number } })
+function Records.owed(record: Record?, userId: number): (number, { { k: string, v: number, m: { string }? } })
 	local id = tostring(userId)
 	return if record and record.pay then record.pay[id] or 0 else 0, if record and record.goods then record.goods[id] or {} else {}
 end

@@ -6,16 +6,17 @@ local Party = {}
 export type Phase = "Open" | "Setup" | "Filling" | "Sealing" | "Launching"
 export type Access = "Public" | "Friends" | "Private"
 export type Rules = { MaxPlayers: number, SetupTime: number, BoardTime: number, FullTime: number, SealTime: number }
-export type Party = { rules: Rules, phase: Phase, host: any, members: { any }, max: number, access: Access, endsAt: number?, invited: { [any]: boolean } }
+export type Party = { rules: Rules, phase: Phase, host: any, members: { any }, max: number, access: Access, endsAt: number?, invited: { [any]: boolean }, serial: number } -- serial: goes up when a party ends, so that nothing meant for it reaches the next one
 
 function Party.new(rules: Rules): Party
-	return { rules = rules, phase = "Open", host = nil, members = {}, max = rules.MaxPlayers, access = "Public", endsAt = nil, invited = {} }
+	return { rules = rules, phase = "Open", host = nil, members = {}, max = rules.MaxPlayers, access = "Public", endsAt = nil, invited = {}, serial = 1 }
 end
 
 function Party.reset(party: Party)
 	party.phase, party.host, party.members = "Open", nil, {}
 	party.max, party.access, party.endsAt = party.rules.MaxPlayers, "Public", nil
 	party.invited = {}
+	party.serial += 1
 end
 
 function Party.has(party: Party, player: any): boolean
@@ -76,13 +77,18 @@ function Party.create(party: Party, player: any, max: any, access: any, now: num
 	return true
 end
 
--- Returns true only for a new invitation, so nobody can be pestered with the same one.
+-- Opens the door for one guest. Who may be asked how often is decided in Invites.
 function Party.invite(party: Party, player: any, guest: any): boolean
 	if party.phase ~= "Filling" or party.host ~= player or party.invited[guest] or Party.has(party, guest) or #party.members >= party.max then
 		return false
 	end
 	party.invited[guest] = true
 	return true
+end
+
+-- The invitation ran out or was turned down.
+function Party.uninvite(party: Party, guest: any)
+	party.invited[guest] = nil
 end
 
 function Party.seal(party: Party, now: number)

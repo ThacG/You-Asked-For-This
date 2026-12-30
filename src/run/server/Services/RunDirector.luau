@@ -70,7 +70,7 @@ local function save(status: string, waitUntil: number?)
 	local everyone, ifLost, ifCrashed, crashGoods = {}, {}, {}, {}
 	for _, mate in current.crew do
 		table.insert(everyone, mate.id)
-		ifLost[tostring(mate.id)] = RunConfig.consolation(current.depth)
+		ifLost[tostring(mate.id)] = RunConfig.failed(current.depth, current.pot, #current.crew)
 	end
 	for id, entry in Ledger.bank(Ledger.load(RunConfig, safe), everyone, current.pot) do
 		ifCrashed[tostring(id)], crashGoods[tostring(id)] = entry.total, entry.goods
@@ -280,7 +280,7 @@ local function publish()
 	local choices = CapsuleService.Parts().choices
 	choices.Return.ActionText = if current.phase == "Contract" then "Leave" else "Return"
 	choices.Return.Enabled = current.phase == "Vote" or (current.phase == "Contract" and ContractService.IsOpen() and ContractService.Target() == "Aboard")
-	choices.Deeper.Enabled = current.phase == "Vote" and Run.canDeepen(current)
+	choices.Deeper.Enabled = current.phase == "Vote"
 end
 
 local function finish()
@@ -292,10 +292,10 @@ local function finish()
 	end
 	local kind = if current.outcome == "Failed" then why or "Abandoned" elseif current.missed then "Missed" else current.outcome
 	local pay: { [any]: Ledger.Pay }
-	if current.outcome == "Failed" then
+	if current.outcome == "Failed" or current.missed then -- a failed contract costs every item. What the contracts before it paid is theirs.
 		Ledger.lose(ledger)
 		pay = {}
-		local sum = RunConfig.consolation(current.depth)
+		local sum = RunConfig.failed(current.depth, current.pot, #everyone)
 		for _, id in everyone do
 			pay[id] = { own = 0, share = sum, total = sum, goods = {} }
 		end
@@ -563,8 +563,10 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 	elseif action == "StoreAll" then
 		StorageService.StoreAll(player, first)
 	elseif action == "Drop" then
-		if not CarryService.PutDown(player) and not ContractService.PutDown(player) then
-			StorageService.Drop(player, first)
+		-- What fills both arms first, then what the screen shows in the hand, and small things for the task last.
+		local done = CarryService.PutDown(player) or (player:GetAttribute("Carrying") ~= nil and ContractService.PutDown(player)) or StorageService.Drop(player, first)
+		if not done then
+			ContractService.PutDown(player)
 		end
 	end
 end

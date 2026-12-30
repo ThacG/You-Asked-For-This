@@ -112,8 +112,9 @@ Blanks.Things = {
 } :: { [string]: { Thing } }
 
 -- How a contract reads: CATCH a ___ / in a ___ / hunted by a ___ / Today's problem: ___
+-- What has to be done with the first one is up to head office, so its lead comes from Objectives.
 Blanks.Say = {
-	Target = { lead = "CATCH", ask = "SOMETHING TO CATCH", article = true },
+	Target = { lead = "CATCH", ask = "OBJECTIVE: ANY THING", article = true },
 	Place = { lead = "IN", ask = "A PLACE", article = true },
 	Monster = { lead = "HUNTED BY", ask = "SOMETHING SCARY", article = true },
 	Twist = { lead = "TODAY'S PROBLEM:", ask = "A PROBLEM", article = false },
@@ -125,8 +126,9 @@ for _, word in { "money", "cash", "gold", "cheese", "cheddar", "mozzarella", "go
 	Blanks.Some[word] = true
 end
 
-function Blanks.lead(blank: string, word: string): string
-	local say = Blanks.Say[blank]
+-- lead, article: instead of the usual ones.
+function Blanks.lead(blank: string, word: string, lead: string?, article: boolean?): string
+	local say = if lead then { lead = lead, article = article == true } else Blanks.Say[blank]
 	if not say.article then
 		return say.lead
 	end

@@ -3,11 +3,13 @@
 -- Concept_Panels_A.jpg. Plain Frames, so nothing has to be uploaded. All run screens share these pieces.
 local Client = script.Parent
 local Kit = require(Client:WaitForChild("Kit")) :: any
+local Common = game:GetService("ReplicatedStorage"):WaitForChild("Common")
+local Items = require(Common:WaitForChild("Items")) :: any
+local MutationLook = require(Common:WaitForChild("Client"):WaitForChild("MutationLook")) :: any
+local Mutations = require(Common:WaitForChild("Mutations")) :: any
 local Run = game:GetService("ReplicatedStorage"):WaitForChild("Run")
 local LootArt = require(Run:WaitForChild("LootArt")) :: any
-local Pieces = require(Run:WaitForChild("DepthPieces")) :: any
 local RunConfig = require(Run:WaitForChild("RunConfig")) :: any
-local Treasures = require(Run:WaitForChild("Treasures")) :: any
 local RunText = require(Run:WaitForChild("RunText")) :: any
 local Ui = require(Client:WaitForChild("Ui")) :: any
 
@@ -325,7 +327,33 @@ function Hardware.sign(parent: Instance, at: UDim2, size: number, kind: string):
 	return all
 end
 
-export type Bay = { base: Frame, face: TextButton, view: ViewportFrame, set: (string?, number?, string?) -> (), mark: (boolean) -> (), lift: (boolean) -> () }
+export type Bay = { base: Frame, face: TextButton, view: ViewportFrame, set: (string?, number?, string?, { string }?) -> (), mark: (boolean) -> (), lift: (boolean) -> () }
+
+-- One small diamond for every step of rarity, so nobody has to tell the colours apart. x: the left edge, or the right one with right.
+function Hardware.pips(parent: Instance, x: number, y: number, rank: number, color: Color3, size: number, right: boolean?, order: number?)
+	for i = 1, rank do
+		local pip = make("Frame", {
+			Name = "Pip", AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(size, size), Rotation = 45, BackgroundColor3 = color, ZIndex = order or 6,
+			Position = if right then UDim2.new(1, -x - (rank - i + 0.5) * size * 1.6, 0, y) else UDim2.fromOffset(x + (i - 0.5) * size * 1.6, y),
+		}, parent)
+		make("UIStroke", { Color = Hardware.INK, Thickness = 1 }, pip)
+	end
+end
+
+-- One line about an item for a paper note: its name in colours, its rarity, and a joke where there is room for one.
+function Hardware.about(kind: string, mutations: { string }?): string
+	local look, rarity = RunConfig.Loot[kind], Items.rarity(kind)
+	local words = Mutations.rich(look.name, kind, mutations, true)
+	if rarity then
+		words ..= ` · {rarity.id}`
+	end
+	local odd = mutations and mutations[#mutations]
+	local joke = odd and Mutations.Rows[odd].joke
+	if joke and #Mutations.title(look.name, mutations) + #joke < 58 then
+		words ..= ` · {joke}`
+	end
+	return words
+end
 
 -- A deep dark compartment: the item itself, turned a little, its price tag, or an open hand when it is empty.
 -- high: for a compartment that is wider than it is high. Its price tag hangs in the corner. mark shows it as the place to drop something, lift
@@ -339,9 +367,10 @@ function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (
 	local face = make("TextButton", { Name = "Face", Position = UDim2.fromOffset(4, 4), Size = UDim2.fromOffset(size - 8, tall - 8), BackgroundColor3 = Kit.WHITE, Text = "", AutoButtonColor = false }, base)
 	round(face, 5)
 	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, face)
-	make("UIGradient", { Color = ColorSequence.new(Color3.fromHex("12161A"), Color3.fromHex("2C343B")), Rotation = 90 }, face)
+	local ground = make("UIGradient", { Color = ColorSequence.new(Color3.fromHex("12161A"), Color3.fromHex("2C343B")), Rotation = 90 }, face)
 	local hand = Hardware.hand(face, UDim2.fromScale(0.5, 0.52), math.min(size, tall) * 0.52, Color3.fromHex("3E4851"))
 	local view = make("ViewportFrame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -4, 1, -12), BackgroundTransparency = 1, Ambient = Color3.fromHex("C8C8C8"), LightColor = Kit.WHITE, LightDirection = Vector3.new(-1, -1.4, -0.8) }, face)
+	local marks = make("Frame", { Name = "Marks", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 6 }, face)
 	local tag = Hardware.tag(base, if high then size - 48 else size / 2 - 22, if high then tall - 16 else size - 9, 46, 18, 6, 0, 1.5)
 	local price = Kit.text(tag, "", 9, 0, 35, 18, 14, Color3.fromHex("17694A"), Enum.TextXAlignment.Center)
 	price.ZIndex, price.TextTruncate = 5, Enum.TextTruncate.None
@@ -355,22 +384,41 @@ function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (
 		end,
 		lift = function(on: boolean)
 			view.Visible, tag.Visible, hand.Visible = not on, not on and shown ~= nil, on or shown == nil
+			marks.Visible = not on
 		end,
-		set = function(kind: string?, value: number?, caption: string?)
+		set = function(kind: string?, value: number?, caption: string?, mutations: { string }?)
 			hand.Visible, tag.Visible = kind == nil, kind ~= nil
 			price.Text = caption or (if value then RunText.money(value) else "")
-			if kind == shown then
+			local odd = mutations or {}
+			local key = if kind then `{kind} {table.concat(odd, ",")}` else nil
+			if key == shown then
 				return
 			end
-			shown = kind
+			shown = key
 			view:ClearAllChildren()
+			marks:ClearAllChildren()
+			local rarity = if kind then Items.rarity(kind) else nil
+			ground.Color = ColorSequence.new(Color3.fromHex("12161A"), Color3.fromHex("2C343B"):Lerp(if rarity then rarity.color else Color3.fromHex("2C343B"), 0.28))
+			if rarity then
+				Hardware.pips(marks, 3, 7, rarity.rank, rarity.color, 5, true)
+			end
+			for i, id in odd do -- a dot in the colour of each mutation, under the lamp
+				if i <= 3 then
+					local dot = make("Frame", { Name = "Mutation", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(7, 15 + i * 10), Size = UDim2.fromOffset(7, 7), BackgroundColor3 = Mutations.Rows[id].color, ZIndex = 6 }, marks)
+					round(dot, 4)
+					make("UIStroke", { Color = Hardware.INK, Thickness = 1 }, dot)
+				end
+			end
 			if kind then
-				local look = RunConfig.Loot[kind]
-				local item = if Treasures.special(kind) then Pieces.make(kind, look.size, look.color) else LootArt.make(kind)
-				item.CFrame, item.Parent = CFrame.Angles(0, math.rad(35), 0), view
+				local item = LootArt.make(kind, mutations)
+				local large = math.clamp(LootArt.scale(kind, mutations), 0.65, 1.2) -- you see that it is huge, and still all of it
+				local far = item.Size.Magnitude * (if high then 1.45 else 1.75) / large
+				MutationLook.paint(item, mutations)
+				item:PivotTo(CFrame.Angles(0, math.rad(35), 0) * MutationLook.pose(mutations))
+				item.Parent = view
 				local camera = Instance.new("Camera")
 				camera.FieldOfView = 30
-				camera.CFrame = CFrame.lookAt(Vector3.new(0, 0.45, 1) * item.Size.Magnitude * (if high then 1.45 else 1.75), Vector3.zero)
+				camera.CFrame = CFrame.lookAt(Vector3.new(0, 0.45, 1) * far, Vector3.zero)
 				camera.Parent, view.CurrentCamera = view, camera
 			end
 		end,

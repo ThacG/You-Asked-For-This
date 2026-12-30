@@ -48,7 +48,8 @@ Weather.Places = {
 	},
 } :: { [string]: Place }
 
-Weather.Inside = 0 -- 1 deep inside a building of stone, where only its own lamps give light, see PyramidController
+Weather.Inside = 0 -- 1 inside a building of stone, where neither sun nor sand gets in, see PyramidController
+local indoors = 0 -- what it was a frame ago
 Weather.Dim = 0 -- 0 by day, 1 when nobody sees anything without a lamp
 local before: { [any]: { [string]: any } }?
 local sky: Sky?, air: Atmosphere?, clouds: Clouds?
@@ -96,7 +97,7 @@ function Weather.clear()
 		item:Destroy()
 	end
 	before, now, sky, air, clouds = nil, nil, nil, nil, nil
-	Weather.Dim = 0
+	Weather.Dim, indoors = 0, 0
 end
 
 -- Called every frame while an open place is outside. evening: 0 to 1. storm and fog: how thick they are, 0 to 1.
@@ -124,6 +125,7 @@ function Weather.draw(id: string, evening: number, dark: boolean, fog: number, s
 		want = table.clone(want)
 		want.light, want.air = table.clone(want.light), table.clone(want.air)
 		want.light.Ambient, want.light.OutdoorAmbient = toward(want.light.Ambient, hex("241C1A"), Weather.Inside), toward(want.light.OutdoorAmbient, hex("241C1A"), Weather.Inside)
+		want.light.Brightness = toward(want.light.Brightness, 0, Weather.Inside)
 		want.light.EnvironmentDiffuseScale, want.light.EnvironmentSpecularScale = toward(want.light.EnvironmentDiffuseScale, 0.12, Weather.Inside), toward(want.light.EnvironmentSpecularScale, 0.25, Weather.Inside)
 		want.air.Density, want.air.Haze = toward(want.air.Density, 0.1, Weather.Inside), toward(want.air.Haze, 0.2, Weather.Inside)
 	end
@@ -147,8 +149,10 @@ function Weather.draw(id: string, evening: number, dark: boolean, fog: number, s
 		newClouds.Parent = workspace.Terrain
 		sky, air, clouds, now = newSky, newAir, newClouds, want
 	else
-		now = mix(now :: Look, want, 1 - math.exp(-1.4 * dt))
+		-- Through a door it is a different light at once, everything else glides.
+		now = if math.abs(Weather.Inside - indoors) > 0.5 then want else mix(now :: Look, want, 1 - math.exp(-1.4 * dt))
 	end
+	indoors = Weather.Inside
 	apply(now :: Look)
 	Weather.Dim = math.max(math.clamp((1.2 - (now :: Look).light.Brightness) / 0.8, 0, 1), Weather.Inside * 0.6)
 end

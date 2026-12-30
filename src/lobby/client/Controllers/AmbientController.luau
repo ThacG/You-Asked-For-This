@@ -2,11 +2,14 @@
 -- Small idle motion near the camera: delivery drones on lazy loops, bobbing signs and waving greeter robots.
 -- A room sign also steps aside while its own capsule climbs through the space it floats in.
 local CollectionService = game:GetService("CollectionService")
-local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local RoomConfig = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("RoomConfig"))
+
+local Client = script.Parent.Parent
+local Obey = require(Client:WaitForChild("Obey"))
+local Ui = require(Client:WaitForChild("Ui"))
 
 local AmbientController = {}
 local RANGE = 190
@@ -29,7 +32,7 @@ local MOVES: { [string]: (CFrame, number, number) -> CFrame } = {
 	end,
 }
 
-type Mover = { home: CFrame, move: (CFrame, number, number) -> CFrame, room: string?, side: number, aside: number }
+type Mover = { home: CFrame, extra: boolean, move: (CFrame, number, number) -> CFrame, room: string?, side: number, aside: number }
 
 local function roomTag(item: Instance): string?
 	for id in RoomConfig.Names do
@@ -48,7 +51,7 @@ function AmbientController.Start()
 			if item:IsA("PVInstance") then
 				local home = item:GetPivot()
 				-- outer signs move outwards, so they never cover the next room
-				homes[item] = { home = home, move = move, room = if tag == "Sign" then roomTag(item) else nil, side = if home.RightVector.X * home.Position.X < 0 then -1 else 1, aside = 0 }
+				homes[item] = { home = home, extra = tag == "Hover", move = move, room = if tag == "Sign" then roomTag(item) else nil, side = if home.RightVector.X * home.Position.X < 0 then -1 else 1, aside = 0 }
 			end
 		end
 		for _, item in CollectionService:GetTagged(tag) do
@@ -59,9 +62,13 @@ function AmbientController.Start()
 			homes[item :: any] = nil
 		end)
 	end
+	local extras = true -- low graphics park the drones
+	Obey.follow({ "Graphics" }, function()
+		extras = Obey.look().extras
+	end)
 	RunService.PreRender:Connect(function(dt)
 		local camera = workspace.CurrentCamera
-		local still = GuiService.ReducedMotionEnabled
+		local still = Ui.calm()
 		if not camera then
 			return
 		end
@@ -74,7 +81,7 @@ function AmbientController.Start()
 				entry.aside = if math.abs(goal - before) < 0.002 then goal else before + (goal - before) * (1 - math.exp(-3 * dt))
 			end
 			local moved = entry.aside ~= before
-			if moved or (not still and (entry.home.Position - camera.CFrame.Position).Magnitude < RANGE) then
+			if moved or (not still and (extras or not entry.extra) and (entry.home.Position - camera.CFrame.Position).Magnitude < RANGE) then
 				local pose = if still then entry.home else entry.move(entry.home, t, entry.home.X * 0.7)
 				if entry.aside > 0 then
 					local a = entry.aside * entry.aside * (3 - 2 * entry.aside)

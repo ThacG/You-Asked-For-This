@@ -1,0 +1,59 @@
+--!strict
+-- The words of the shop, the boards and the invitations, for every answer the server can give.
+local OfficeText = {}
+
+OfficeText.Sections = { Gear = "GEAR", Supplies = "SUPPLIES", Capsule = "CAPSULE", Style = "STYLE", Passes = "GAME PASSES" }
+OfficeText.Soon = "COMING SOON"
+OfficeText.Boards = { Depth = "DEEPEST DEPTH", Money = "MOST MONEY EARNED", Contracts = "MOST CONTRACTS" }
+OfficeText.Circles = { Global = "EVERYBODY", Friends = "FRIENDS" }
+OfficeText.Stats = { depth = "Deepest depth", contracts = "Contracts", objectives = "Objectives", bestRun = "Best run", runs = "Runs", wins = "Safe returns" }
+
+-- Why something did not work. In the order of docs/plans/LOBBY_SYSTEM.md.
+OfficeText.Reasons = {
+	Money = "Not enough money yet.",
+	Owned = "You have all of it already.",
+	Full = "Your shelf is full of these.",
+	Locked = "Not yet. A record is missing.",
+	Soon = "Coming soon.",
+	PassOnly = "Comes with a game pass.",
+	Changed = "The shelf has changed. Have another look.",
+	NotYours = "That is not yours yet.",
+	BagFull = "Three kinds fit into the bag.",
+	NoSuchItem = "The shop does not know this.",
+	Busy = "One moment, please.",
+	Failed = "The register is stuck. Nothing was taken. Please try again.",
+	Has = "You have this pass already.",
+	Empty = "Nobody is on this list yet.",
+} :: { [string]: string }
+
+-- To the host, about somebody they asked. %s is the guest.
+OfficeText.Asked = {
+	Open = "%s is thinking about it.",
+	Joined = "%s is on the way!",
+	Declined = "%s has other plans right now.",
+	Expired = "%s did not answer.",
+	Gone = "%s left before answering.",
+	Off = "%s takes no invites at the moment.",
+	FriendsOnly = "%s only takes invites from friends.",
+	Cooling = "%s said no a moment ago. Give them a minute.",
+	Aboard = "%s is in a crew already.",
+	TooMany = "%s has a full mailbox.",
+	Full = "Every seat is taken.",
+	CheckFailed = "The friend list is out to lunch. Please try again.",
+	NotNow = "Invites go out while the capsule is waiting.",
+} :: { [string]: string }
+
+-- To the guest, when a card goes away. %s is the host.
+OfficeText.Closed = {
+	Expired = "The invite from %s ran out.",
+	Gone = "The crew of %s is gone.",
+	Full = "Too late, the capsule of %s is full.",
+	Aboard = "",
+	Joined = "",
+	Declined = "",
+	NoCharacter = "You need both feet on the ground first.",
+} :: { [string]: string }
+
+OfficeText.Ask = { title = "YOU ARE INVITED", line = "%s saved you a seat on %r.", yes = "JOIN", no = "NOT NOW" }
+
+return OfficeText

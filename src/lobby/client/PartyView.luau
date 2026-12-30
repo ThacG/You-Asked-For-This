@@ -1,363 +1,174 @@
 --!strict
--- The party panel as a chunky mint machine: a comic banner on top, a crew dial, three access switches and a big orange button.
--- Follows the "CREW UP!" reference chosen by Thac. Only the chicken and the banner texture are pictures; the rest is Roblox UI.
+-- The party screens, version C that Thac chose (docs/ui/PARTY_CONCEPTS.md), with the real avatars of the crew as cut-out stickers.
+-- The form is a letter to the boss: how many are going, who may join. Then a strip of paper with the crew, the list of people to invite and
+-- small notes. After assets/previews/ui/Concept_Party_C2_Avatars.png.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local GuiService = game:GetService("GuiService")
-local TweenService = game:GetService("TweenService")
 
 local Lobby = ReplicatedStorage:WaitForChild("Lobby")
 local PartyText = require(Lobby:WaitForChild("PartyText"))
 local RoomConfig = require(Lobby:WaitForChild("RoomConfig"))
-local Ui = require(script.Parent:WaitForChild("Ui"))
-
-local ART = { -- without them the banner is plain magenta
-	Chicken = "rbxassetid://123051471375488",
-	Banner = "rbxassetid://82592468425905",
-}
-local make = Ui.make
-local hex = Color3.fromHex
-local INK, WHITE = hex("14201F"), Color3.new(1, 1, 1)
-local MINT, MINT_DARK, CREAM, CREAM_LIP, KEY = hex("86CDA9"), hex("4E8F72"), hex("F1E8D9"), hex("CFC2AC"), hex("FBF6EC")
-local GREEN, LCD, LCD_TEXT = hex("0F4B40"), hex("0B2A25"), hex("B9F5D8")
-local LIME, LIME_LIP, ORANGE, ORANGE_LIP, COAL, COAL_LIP = hex("B8F000"), hex("7FA800"), hex("FF5A1F"), hex("C22B05"), hex("41414B"), hex("26262E")
-local MAGENTA, RED = hex("F5123F"), hex("F22B3A")
-local COMIC = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
-local PLAIN = Font.new("rbxasset://fonts/families/Montserrat.json", Enum.FontWeight.ExtraBold)
-local DIGITS = Font.new("rbxasset://fonts/families/RobotoMono.json", Enum.FontWeight.Bold)
-local CENTER, LEFT = Enum.TextXAlignment.Center, Enum.TextXAlignment.Left
-
-local function round(item: Instance, px: number)
-	make("UICorner", { CornerRadius = UDim.new(0, px) }, item)
-end
-
-local function edge(item: Instance, color: Color3, thick: number)
-	make("UIStroke", { Color = color, Thickness = thick, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, item)
-end
-
-local function box(parent: Instance, x: number, y: number, w: number, h: number, color: Color3, px: number?): Frame
-	local item = make("Frame", { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundColor3 = color }, parent)
-	if px then
-		round(item, px)
-	end
-	return item
-end
-
-local function text(parent: Instance, words: string, x: number, y: number, w: number, h: number, size: number, color: Color3, align: Enum.TextXAlignment?, font: Font?): TextLabel
-	return make("TextLabel", {
-		Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, Text = words, TextSize = size, TextColor3 = color,
-		FontFace = font or PLAIN, TextXAlignment = align or LEFT, TextTruncate = Enum.TextTruncate.AtEnd,
-	}, parent)
-end
-
--- White comic letters on a thick dark edge with a drop below.
-local function comic(parent: Instance, words: string, x: number, y: number, w: number, h: number, size: number, thick: number): { TextLabel }
-	local shadow = text(parent, words, x - thick * 0.4, y + thick, w, h, size, INK, CENTER, COMIC)
-	make("UIStroke", { Color = INK, Thickness = thick }, shadow)
-	local front = text(parent, words, x, y, w, h, size, WHITE, CENTER, COMIC)
-	make("UIStroke", { Color = INK, Thickness = thick }, front)
-	return { shadow, front }
-end
-
--- A key on a thick lip that sinks when pressed.
-local function key(parent: Instance, x: number, y: number, w: number, h: number, face: Color3, lip: Color3, px: number, act: () -> ()): (TextButton, Frame)
-	local base = make("TextButton", { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundColor3 = lip, Text = "", AutoButtonColor = false, Selectable = false }, parent)
-	round(base, px)
-	edge(base, INK, 3)
-	base.Activated:Connect(act) -- the lip counts as part of the key
-	local top = make("TextButton", { Name = "Key", Size = UDim2.new(1, 0, 1, -8), BackgroundColor3 = face, Text = "", AutoButtonColor = true }, base)
-	round(top, px)
-	local function sink(down: boolean)
-		TweenService:Create(top, TweenInfo.new(0.07), { Position = UDim2.fromOffset(0, if down then 5 else 0) }):Play()
-	end
-	top.MouseButton1Down:Connect(function()
-		sink(true)
-	end)
-	top.MouseButton1Up:Connect(function()
-		sink(false)
-	end)
-	top.MouseLeave:Connect(function()
-		sink(false)
-	end)
-	top.Activated:Connect(act)
-	return top, base
-end
-
-local function person(parent: Instance, x: number, y: number, size: number, color: Color3)
-	round(box(parent, x + size * 0.27, y, size * 0.46, size * 0.46, color), 99)
-	make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, box(parent, x + size * 0.08, y + size * 0.52, size * 0.84, size * 0.46, color))
-end
-
-local icons = {
-	Public = function(parent: Instance)
-		local function oval(w: number)
-			local item = box(parent, 22 - w / 2, 0, w, 44, INK, 99)
-			item.BackgroundTransparency = 1
-			edge(item, INK, 3.5)
-		end
-		oval(44)
-		oval(18)
-		for _, y in { 11, 20, 29 } do
-			local inset = if y == 20 then 0 else 4
-			box(parent, inset, y, 44 - inset * 2, 3.5, INK)
-		end
-	end,
-	Friends = function(parent: Instance)
-		person(parent, -6, 2, 34, INK)
-		person(parent, 18, 2, 34, INK)
-	end,
-	Private = function(parent: Instance)
-		local ring = box(parent, 10, 0, 24, 34, INK, 12)
-		ring.BackgroundTransparency = 1
-		edge(ring, INK, 5)
-		box(parent, 3, 18, 38, 28, INK, 6)
-		round(box(parent, 18.5, 26, 7, 11, LIME), 4)
-	end,
-} :: { [string]: (Instance) -> () }
-
-local function tick(parent: Instance, x: number, y: number): Frame
-	local item = box(parent, x, y, 40, 40, INK)
-	item.BackgroundTransparency = 1
-	for _, v in { { 12, 24, 17, 45 }, { 24, 19, 32, -52 } } do
-		local line = box(item, v[1], v[2], v[3], 7, INK, 3)
-		line.AnchorPoint, line.Rotation = Vector2.one / 2, v[4]
-	end
-	return item
-end
-
--- The machine body: dark outline, mint shell with a lighter top edge, and the shadow it stands on.
-local function shell(parent: Instance, x: number, y: number, w: number, h: number, px: number, thick: number): Frame
-	round(box(parent, x + 4, y + 10, w - 8, h, INK), px)
-	local body = box(parent, x, y, w, h, MINT, px)
-	edge(body, INK, thick)
-	make("UIGradient", { Rotation = 90, Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, WHITE), ColorSequenceKeypoint.new(0.85, WHITE:Lerp(MINT, 0.25)), ColorSequenceKeypoint.new(1, MINT_DARK:Lerp(WHITE, 0.5)) }) }, body)
-	return body
-end
-
-local function banner(parent: Instance, x: number, y: number, w: number, h: number, px: number): ImageLabel
-	local item = make("ImageLabel", { Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundColor3 = MAGENTA, Image = ART.Banner, ScaleType = Enum.ScaleType.Crop }, parent)
-	round(item, px)
-	edge(item, INK, 3)
-	return item
-end
-
-local function clockFace(parent: Instance, x: number, y: number, w: number, h: number, size: number): TextLabel
-	local rim = box(parent, x, y, w, h, MINT, 16)
-	edge(rim, INK, 3)
-	local glass = box(rim, 7, 7, w - 14, h - 14, LCD, 10)
-	edge(glass, INK, 2)
-	local d = h * 0.4
-	local dial = box(glass, 14, (h - 14 - d) / 2, d, d, LCD, 99)
-	edge(dial, LCD_TEXT, 3.5)
-	box(dial, d / 2 - 1.5, d * 0.2, 3.5, d * 0.36, LCD_TEXT)
-	box(dial, d / 2 - 1.5, d * 0.5, d * 0.28, 3.5, LCD_TEXT)
-	return text(glass, "", 20 + d, 0, w - 40 - d, h - 14, size, LCD_TEXT, CENTER, DIGITS)
-end
+local Client = script.Parent
+local Avatars = require(Client:WaitForChild("Avatars"))
+local Kit = require(Client:WaitForChild("Kit"))
+local Ui = require(Client:WaitForChild("Ui"))
 
 local PartyView = {}
+local make, CUT = Ui.make, Kit.CUT
+local CENTER = Enum.TextXAlignment.Center
+local MOST = RoomConfig.MaxPlayers
+local ACCESS = {
+	{ id = "Public", name = "PUBLIC", color = CUT.Leaf, says = "ANYBODY" },
+	{ id = "Friends", name = "FRIENDS", color = CUT.Sun, says = "ONLY FRIENDS", gap = 10 },
+	{ id = "Private", name = "PRIVATE", color = CUT.Lilac, says = "INVITED PEOPLE", gap = 10 },
+}
+-- What the button beside a guest says, and whether it can be pressed.
+local STATES = {
+	Ask = { "INVITE", true, CUT.Leaf }, Open = { "THINKING", false }, Joined = { "ON THE WAY", false }, Declined = { "SAID NO", false }, Expired = { "ASK AGAIN", true, CUT.Sun }, Off = { "NO INVITES", false },
+} :: { [string]: { any } }
+
+-- One place in the crew: a sticker of a person, a paper doll for a free seat, or the outline of a seat that is not needed.
+type Seat = { key: TextButton, set: (id: number?, kind: "Person" | "Free" | "None", words: string?, color: Color3?) -> () }
+local function seat(parent: Instance, k: number, x: number, y: number, w: number, h: number, press: () -> ()): Seat
+	local key = make("TextButton", { Name = `Seat{k}`, Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, SelectionImageObject = Kit.halo() }, parent)
+	local size = UDim2.fromOffset(w, h - 20)
+	local free = Kit.art(key, "CrewDoll", 0, 0, 0, 0)
+	local none = Kit.art(key, "CrewDollOpen", 0, 0, 0, 0)
+	free.Size, none.Size, free.ScaleType, none.ScaleType = size, size, Enum.ScaleType.Fit, Enum.ScaleType.Fit
+	none.ImageTransparency, free.ImageColor3 = 0.25, CUT.Mustard
+	local body = make("Frame", { Name = "Person", Size = size, BackgroundTransparency = 1 }, key)
+	local tag = Kit.piece(key, "Scrap", 1, h - 22, w - 2, 22, CUT.White, if k % 2 == 0 then 2 else -2, 0, 2)
+	local name = Kit.text(tag.face, "", 3, 0, w - 8, 22, 15, CUT.Ink, CENTER, Kit.COMIC)
+	key.Activated:Connect(press)
+	local shown: number? = nil
+	return {
+		key = key,
+		set = function(id, kind, words, color)
+			if id ~= shown then
+				shown = id
+				body:ClearAllChildren()
+				if id then
+					Avatars.show(body, id, k)
+				end
+			end
+			free.Visible, none.Visible = kind == "Free", kind == "None"
+			tag.base.Visible = words ~= nil
+			name.Text = (words or ""):upper()
+			tag.face.ImageColor3 = color or CUT.White
+		end,
+	}
+end
 
 function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
-	-- The form ------------------------------------------------------------------------------------------------
-	local W, H = 1080, 700
-	local RISE = 40 -- a phone needs the room beside the top bar for thumb-sized keys
-	local FORM_HOME = UDim2.new(0.5, 0, 0.5, -RISE / 2)
-	local form = make("Frame", { Name = "Form", AnchorPoint = Vector2.one / 2, Position = FORM_HOME, Size = UDim2.fromOffset(W, H), BackgroundTransparency = 1, Visible = false }, gui)
-	Ui.fit(gui, form, W + 40, H, 0, 4, RISE, 0.58)
-	for _, x in { 60, W - 150 } do
-		round(box(form, x, 660, 90, 34, INK), 10)
-		round(box(form, x + 4, 656, 82, 32, MINT_DARK), 8)
-	end
-	shell(form, 0, 42, W, 628, 44, 4)
-	banner(form, 16, 56, W - 32, 150, 30)
-	for i, v in { { 330, 80, 190, 6 }, { 300, 98, 120, 4 }, { 700, 186, 210, 5 }, { 640, 172, 120, 4 } } do -- speed lines
-		local line = box(form, v[1], v[2], v[3], v[4], WHITE, 3)
-		line.Rotation, line.BackgroundTransparency = -9, if i % 2 == 0 then 0.35 else 0.1
-	end
-	local titleBox = make("Frame", { Position = UDim2.fromOffset(300, 74), Size = UDim2.fromOffset(440, 120), BackgroundTransparency = 1, Rotation = -4 }, form)
-	comic(titleBox, PartyText.Title, 0, 8, 440, 112, 104, 9)
-	for i, v in { { 742, 108, 34, -62 }, { 762, 134, 40, -18 }, { 752, 164, 32, 20 } } do -- shout marks
-		local mark = box(form, v[1], v[2], v[3], if i == 2 then 15 else 13, hex("FFD21F"), 3)
-		mark.Rotation = v[4]
-		edge(mark, INK, 3)
-	end
-	local formClock = clockFace(form, 806, 80, 236, 92, 50)
-	make("ImageLabel", { Name = "Chicken", Position = UDim2.fromOffset(-46, -26), Size = UDim2.fromOffset(294, 233), BackgroundTransparency = 1, Image = ART.Chicken, ZIndex = 5 }, form)
+	-- The letter ------------------------------------------------------------------------------------------------
+	local desk = Kit.desk(gui, "Form")
+	local form = desk.panel
+	Kit.piece(form, "Scrap", 84, 84, 634, 350, CUT.Mustard, 1, 0, 6)
+	Kit.piece(form, "Scrap", 74, 92, 622, 350, CUT.Coral, -0.6, 0, 5)
+	Kit.art(form, "CrewMonster", 500, 6, 172, 119)
+	local tabs = Kit.tabs(form, 672, 146, ACCESS :: any, act.pickAccess)
+	local sheet = Kit.art(form, "CrewPaper", 58, 96, 618, 348)
+	sheet.BackgroundTransparency, sheet.BackgroundColor3 = if sheet.Image == "" then 0 else 1, Color3.fromHex("F4E6CB")
+	Kit.scraps(form, PartyText.Title, 128, 40, 64)
+	local bill = Kit.piece(form, "Scrap", 716, 22, 100, 78, CUT.White, 3, 0, 5)
+	local due = Kit.text(bill.face, "Boss bins this in", 6, 6, 88, 32, 15, CUT.Ink, CENTER, Kit.PLAIN)
+	due.TextWrapped, due.TextTruncate, due.LineHeight = true, Enum.TextTruncate.None, 0.9
+	local formClock = Kit.text(bill.face, "", 0, 38, 100, 36, 34, CUT.Red, CENTER, Kit.COMIC)
 
-	local desk = box(form, 40, 222, W - 80, 334, CREAM, 26)
-	edge(desk, INK, 3)
-	local function heading(words: string, x: number, w: number)
-		text(desk, words, x, 10, w, 42, 30, GREEN, CENTER)
-	end
-	heading(PartyText.CrewSize, 60, 380)
-	heading(PartyText.WhoCanJoin, 540, 420)
-	box(desk, 498, 24, 3, 290, INK)
-
-	-- The dial: a number at each stop, and a pointer that turns to the chosen one.
-	local MID, RADIUS = Vector2.new(250, 190), 100
-	local dial = box(desk, MID.X - 134, MID.Y - 134, 268, 268, CREAM_LIP, 134)
-	edge(dial, INK, 3)
-	local plate = box(dial, 8, 4, 252, 252, KEY, 126)
-	edge(plate, CREAM_LIP, 3)
-	local stops: { { angle: number, label: TextButton } } = {}
-	local most = RoomConfig.MaxPlayers
-	for n = 1, most do
-		local angle = -135 + (n - 1) * 270 / math.max(1, most - 1)
-		local way = Vector2.new(math.sin(math.rad(angle)), -math.cos(math.rad(angle)))
-		local label = make("TextButton", { Name = `Size{n}`, AnchorPoint = Vector2.one / 2, Position = UDim2.fromOffset(134 + way.X * RADIUS, 130 + way.Y * RADIUS), Size = UDim2.fromOffset(84, 84), BackgroundTransparency = 1, Text = tostring(n), TextSize = 44, TextColor3 = INK, FontFace = PLAIN }, dial)
-		label.Activated:Connect(function()
-			act.pickMax(n)
+	Kit.text(form, "Dear Boss, I am going out with", 128, 146, 440, 30, 23, CUT.Ink, nil, Kit.HAND)
+	local dolls = {}
+	for k = 1, MOST do
+		dolls[k] = seat(form, k, 132 + (k - 1) * 78, 178, 74, 122, function()
+			act.pickMax(k)
 		end)
-		stops[n] = { angle = angle, label = label }
-		if n < most then -- a scratch between two stops
-			local half = math.rad(angle + 135 / math.max(1, most - 1))
-			local scratch = make("Frame", { AnchorPoint = Vector2.one / 2, Position = UDim2.fromOffset(134 + math.sin(half) * 104, 130 - math.cos(half) * 104), Size = UDim2.fromOffset(4, 28), Rotation = math.deg(half), BackgroundColor3 = CREAM_LIP }, dial)
-			round(scratch, 2)
-		end
+		dolls[k].key.Name = `Size{k}`
 	end
-	local pointer = make("Frame", { AnchorPoint = Vector2.one / 2, Position = UDim2.fromOffset(134, 130), Size = UDim2.fromOffset(130, 130), BackgroundTransparency = 1 }, dial)
-	local tip = make("Frame", { AnchorPoint = Vector2.one / 2, Position = UDim2.fromOffset(65, 2), Size = UDim2.fromOffset(20, 44), BackgroundColor3 = RED }, pointer) -- a needle that looks out from behind the hub
-	round(tip, 10)
-	edge(tip, INK, 3)
-	local hub = box(dial, 134 - 56, 130 - 56, 112, 112, GREEN, 56)
-	edge(hub, INK, 4)
-	local chosen = text(hub, "", 0, 0, 112, 110, 84, WHITE, CENTER)
-	local turned = 0
-	local minus = key(desk, 14, 142, 86, 96, KEY, CREAM_LIP, 16, function()
-		act.pickMax(math.max(1, (tonumber(chosen.Text) or 1) - 1))
-	end)
-	local plus = key(desk, 400, 142, 86, 96, KEY, CREAM_LIP, 16, function()
-		act.pickMax(math.min(most, (tonumber(chosen.Text) or 1) + 1))
-	end)
-	minus.Name, plus.Name = "Fewer", "More"
-	for _, button in { minus, plus } do
-		round(box(button, 24, 40, 38, 8, INK), 3)
-	end
-	round(box(plus, 39, 25, 8, 38, INK), 3)
+	local many = Kit.text(form, "", 448, 184, 66, 100, 92, CUT.Red, CENTER, Kit.COMIC)
+	local who = Kit.text(form, "", 518, 212, 146, 48, 26, CUT.Ink, nil, Kit.HAND)
+	who.Rotation = -2
+	Kit.text(form, "and we let in", 150, 314, 160, 40, 23, CUT.Ink, nil, Kit.HAND)
+	local lets, stroke = Kit.marker(form, "", 312, 308, 262, 46, 27)
+	local rule = Kit.text(form, "", 312, 354, 262, 20, 15, CUT.Teal, CENTER, Kit.PLAIN)
+	local back = Kit.press(form, PartyText.Back:upper(), 190, 384, 120, 52, CUT.Grey, CUT.Ink, 22, act.leave, nil, 1)
+	back.key.Name = "Back"
+	local create = Kit.press(form, "CREATE PARTY", 334, 378, 250, 60, CUT.Coral, CUT.White, 32, act.create, nil, -1.5)
+	create.key.Name = "Create"
+	Kit.art(form, "CrewClaw", -8, 206, 132, 105)
+	Kit.art(form, "CrewPencil", 700, 344, 106, 102)
 
-	local switches = {}
-	for i, name in { "Public", "Friends", "Private" } do
-		local words = (PartyText.Access :: any)[name]
-		local top, base = key(desk, 522, 54 + (i - 1) * 92, 458, 86, KEY, CREAM_LIP, 20, function()
-			act.pickAccess(name)
-		end)
-		base.Name = name
-		icons[name](make("Frame", { Position = UDim2.fromOffset(30, 17), Size = UDim2.fromOffset(44, 44), BackgroundTransparency = 1 }, top))
-		text(top, words.title:sub(1, 1) .. words.title:sub(2):lower(), 100, 7, 290, 40, 33, INK)
-		text(top, words.line, 100, 43, 290, 28, 24, GREEN)
-		local lamp = box(top, 402, 24, 30, 30, CREAM_LIP, 15)
-		edge(lamp, hex("8C8676"), 3)
-		switches[name] = { top = top, base = base, lamp = lamp, mark = tick(top, 396, 18) }
-	end
-
-	local back = key(form, 40, 570, 262, 88, COAL, COAL_LIP, 24, act.leave)
-	back.Name = "Back"
-	text(back, "«  " .. PartyText.Back, 0, 0, 262, 78, 38, WHITE, CENTER)
-	local create = key(form, 322, 570, W - 362, 88, ORANGE, ORANGE_LIP, 24, act.create)
-	create.Name = "Create"
-	comic(create, PartyText.Create, 0, 4, W - 362, 78, 56, 6)
-
-	-- The waiting party --------------------------------------------------------------------------------------
-	local STRIP_HOME = UDim2.new(0.5, 0, 1, -10)
-	local strip = make("Frame", { Name = "Party", AnchorPoint = Vector2.new(0.5, 1), Position = STRIP_HOME, Size = UDim2.fromOffset(620, 164), BackgroundTransparency = 1, Visible = false }, gui)
-	Ui.fit(gui, strip, 620, 164, 108, 8)
-	shell(strip, 0, 0, 620, 156, 22, 3)
-	local stub = banner(strip, 8, 8, 128, 140, 16)
-	local stubTitle = comic(stub, "", 0, 8, 128, 24, 19, 3)
-	local stubGlass = box(stub, 10, 36, 108, 50, LCD, 10)
-	edge(stubGlass, INK, 2.5)
-	local stubClock = text(stubGlass, "", 0, 0, 108, 50, 36, LCD_TEXT, CENTER, DIGITS)
-	local chip = box(stub, 8, 93, 112, 21, WHITE, 6)
-	local chipText = text(chip, "", 0, 0, 112, 21, 14.5, INK, CENTER)
-	local count = text(stub, "", 0, 116, 128, 22, 18, WHITE, CENTER)
-	local bench = box(strip, 144, 8, 338, 140, CREAM, 14)
-	edge(bench, INK, 2.5)
-	local roomName = text(bench, "", 12, 1, 314, 24, 17, GREEN)
+	-- The waiting crew ------------------------------------------------------------------------------------------
+	local W, H = 640, 172
+	local STRIP_HOME = UDim2.new(0.5, 0, 1, -8)
+	local strip = make("Frame", { Name = "Party", AnchorPoint = Vector2.new(0.5, 1), Position = STRIP_HOME, Size = UDim2.fromOffset(W, H), BackgroundTransparency = 1, Visible = false }, gui)
+	Ui.fit(gui, strip, W, H, 100, 8)
+	Kit.piece(strip, "Scrap", 6, 44, W - 14, 122, CUT.Coral, 0.5, 0, 6)
+	Kit.piece(strip, "Paper", 0, 38, W - 4, 126, Kit.WHITE, 0, 0, 3)
+	local stub = Kit.piece(strip, "Scrap", 14, 26, 108, 128, CUT.Sun, -2, 3, 4)
+	local stubTitle = Kit.text(stub.face, "", 4, 6, 100, 22, 17, CUT.Ink, CENTER, Kit.COMIC)
+	local stubClock = Kit.text(stub.face, "", 0, 27, 108, 46, 40, CUT.Red, CENTER, Kit.COMIC)
+	local chip = Kit.text(stub.face, "", 4, 76, 100, 20, 15, CUT.Ink, CENTER, Kit.PLAIN)
+	local count = Kit.text(stub.face, "", 4, 96, 100, 24, 20, CUT.Ink, CENTER, Kit.COMIC)
+	local capsule = Kit.marker(strip, "", 132, 20, 190, 26, 16)
+	capsule.TextWrapped = false
 	local inviting = false
 	local latest: Ui.Model? = nil
 	local drawInvites: (Ui.Model) -> ()
 	local seats = {}
-	for k = 1, most do
-		local seat = make("TextButton", { Name = `Seat{k}`, Position = UDim2.fromOffset(8 + (k - 1) * 81.5, 37), Size = UDim2.fromOffset(77, 98), BackgroundColor3 = KEY, Text = "", AutoButtonColor = false }, bench)
-		round(seat, 10)
-		edge(seat, INK, 2)
-		local plusSign = make("Frame", { Position = UDim2.fromOffset(20, 16), Size = UDim2.fromOffset(38, 38), BackgroundTransparency = 1 }, seat)
-		round(box(plusSign, 15, 3, 8, 32, GREEN), 3)
-		round(box(plusSign, 3, 15, 32, 8, GREEN), 3)
-		local blank = make("Frame", { Position = UDim2.fromOffset(20, 16), Size = UDim2.fromOffset(38, 38), BackgroundTransparency = 1 }, seat)
-		person(blank, 0, 0, 38, CREAM_LIP)
-		local face = make("ImageLabel", { Position = UDim2.fromOffset(12, 10), Size = UDim2.fromOffset(53, 53), BackgroundTransparency = 1 }, seat)
-		local tag = box(seat, 10, -8, 57, 19, LIME, 6)
-		edge(tag, INK, 2)
-		local tagText = text(tag, "", 0, 0, 57, 19, 14, INK, CENTER)
-		local name = text(seat, "", 2, 64, 73, 32, 14.5, INK, CENTER)
-		seat.Activated:Connect(function()
-			if latest and latest.isHost and k > #latest.members and latest.phase == "Filling" then
-				inviting = true
+	for k = 1, MOST do
+		seats[k] = seat(strip, k, 132 + (k - 1) * 88, 46, 84, 114, function()
+			if latest and latest.isHost and k > #latest.members and k <= latest.max and latest.phase == "Filling" then
+				inviting = not inviting
 				drawInvites(latest)
 			end
 		end)
-		seats[k] = { seat = seat, plus = plusSign, blank = blank, face = face, tag = tag, tagText = tagText, name = name }
 	end
-	local start = key(strip, 490, 8, 122, 74, ORANGE, ORANGE_LIP, 14, act.start)
-	start.Name = "Start"
-	comic(start, PartyText.Start, 0, 2, 122, 64, 20, 3)
-	local leave = key(strip, 490, 90, 122, 58, COAL, COAL_LIP, 14, act.leave)
-	leave.Name = "Leave"
-	text(leave, PartyText.Leave, 0, 0, 122, 50, 20, WHITE, CENTER)
-	local side = text(strip, "", 492, 10, 118, 70, 15, GREEN, CENTER)
-	side.TextWrapped = true
+	local start = Kit.press(strip, PartyText.Start, 492, 48, 130, 56, CUT.Coral, CUT.White, 21, act.start, nil, -1)
+	local leave = Kit.press(strip, PartyText.Leave, 492, 110, 130, 46, CUT.Grey, CUT.Ink, 19, act.leave, nil, 1)
+	start.key.Name, leave.key.Name = "Start", "Leave"
+	local side = Kit.text(strip, "", 492, 48, 130, 58, 15, CUT.Ink, CENTER, Kit.PLAIN)
+	side.TextWrapped, side.TextTruncate = true, Enum.TextTruncate.None
 
-	-- The invite list ----------------------------------------------------------------------------------------
-	local LIST_HOME = UDim2.fromScale(0.5, 0.36)
-	local list = make("Frame", { Name = "Invite", AnchorPoint = Vector2.one / 2, Position = LIST_HOME, Size = UDim2.fromOffset(400, 330), BackgroundTransparency = 1, Visible = false }, gui)
-	Ui.fit(gui, list, 440, 345, 0, 0, 0, 0.4)
-	shell(list, 0, 0, 400, 320, 24, 3)
-	banner(list, 8, 8, 324, 48, 14)
-	comic(list, PartyText.Invite.title, 8, 12, 324, 44, 30, 4)
-	local shut = key(list, 340, 8, 52, 50, COAL, COAL_LIP, 12, function()
+	-- People to invite ------------------------------------------------------------------------------------------
+	local LIST_HOME = UDim2.fromScale(0.5, 0.45)
+	local list = make("Frame", { Name = "Invite", AnchorPoint = Vector2.new(0.5, 0.5), Position = LIST_HOME, Size = UDim2.fromOffset(420, 318), BackgroundTransparency = 1, Visible = false }, gui)
+	Ui.fit(gui, list, 440, 366, 0, 0, 0, 0.44)
+	Kit.piece(list, "Scrap", 6, 20, 412, 296, CUT.Lilac, 0.8, 0, 6)
+	Kit.piece(list, "Paper", 0, 14, 412, 296, Kit.WHITE, 0, 0, 3)
+	Kit.scraps(list, PartyText.Invite.title, 22, -2, 42)
+	local listClock = Kit.text(list, "", 246, 18, 100, 40, 30, CUT.Red, CENTER, Kit.COMIC)
+	Kit.close(list, 350, 6, function()
 		inviting = false
-		list.Visible = false
+		if latest then
+			drawInvites(latest)
+		end
 	end)
-	shut.Name = "Close"
-	for _, turn in { 45, -45 } do
-		local bar = box(shut, 26, 21, 26, 6, WHITE, 3)
-		bar.AnchorPoint, bar.Rotation = Vector2.one / 2, turn
-	end
-	local tray = box(list, 10, 66, 380, 244, CREAM, 14)
-	edge(tray, INK, 2.5)
-	local roll = make("ScrollingFrame", { Position = UDim2.fromOffset(8, 8), Size = UDim2.new(1, -12, 1, -16), BackgroundTransparency = 1, ScrollBarThickness = 8, ScrollBarImageColor3 = GREEN, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y }, tray)
-	make("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, roll)
-	make("UIPadding", { PaddingTop = UDim.new(0, 3), PaddingLeft = UDim.new(0, 3), PaddingBottom = UDim.new(0, 4) }, roll)
-	local nobody = text(tray, PartyText.Invite.none, 20, 90, 340, 60, 18, GREEN, CENTER)
+	local roll = make("ScrollingFrame", { Name = "People", Position = UDim2.fromOffset(16, 66), Size = UDim2.fromOffset(384, 232), BackgroundTransparency = 1, ScrollBarThickness = 9, ScrollBarImageColor3 = CUT.Ink, ScrollBarImageTransparency = 0.35, CanvasSize = UDim2.new(), Selectable = false, ScrollingDirection = Enum.ScrollingDirection.Y }, list)
+	local nobody = Kit.text(list, PartyText.Invite.none, 40, 130, 332, 70, 21, CUT.Ink, CENTER, Kit.HAND)
 	nobody.TextWrapped = true
-	local rows: { [number]: { frame: Frame, button: TextButton, label: TextLabel, base: Frame } } = {}
+	local rows: { [number]: { frame: Frame, press: Kit.Press } } = {}
 
 	function drawInvites(model: Ui.Model)
 		local open = inviting and model.kind == "party" and model.isHost and model.phase == "Filling" and #model.members < model.max
-		if not open then
-			inviting = false
-		end
+		inviting = open
 		if open then
 			local here = {}
 			for order, guest in model.guests do
 				here[guest.id] = true
 				local row = rows[guest.id]
 				if not row then
-					local frame = make("Frame", { Name = "Guest", Size = UDim2.new(1, -16, 0, 56), BackgroundColor3 = KEY }, roll)
-					round(frame, 12)
-					edge(frame, INK, 2)
-					make("ImageLabel", { Position = UDim2.fromOffset(6, 5), Size = UDim2.fromOffset(46, 46), BackgroundTransparency = 1, Image = Ui.face(guest.id) }, frame)
-					text(frame, guest.name, 60, 0, 164, 56, 19, INK)
-					local button, base = key(frame, 230, 4, 116, 48, LIME, LIME_LIP, 10, function()
+					local frame = make("Frame", { Name = "Guest", Size = UDim2.fromOffset(368, 58), BackgroundTransparency = 1 }, roll)
+					local photo = make("ImageLabel", { Position = UDim2.fromOffset(6, 5), Size = UDim2.fromOffset(46, 46), BackgroundColor3 = CUT.Teal, Image = Ui.face(guest.id) }, frame)
+					make("UIStroke", { Color = CUT.White, Thickness = 3 }, photo)
+					Kit.text(frame, guest.name:upper(), 64, 0, 156, 56, 18, CUT.Ink, nil, Kit.COMIC)
+					Kit.box(frame, 0, 56, 364, 2, Color3.fromHex("9DB8C0")).BackgroundTransparency = 0.35
+					local press = Kit.press(frame, "", 226, 5, 132, 46, CUT.Leaf, CUT.Ink, 17, function()
 						act.invite(guest.id)
 					end)
-					row = { frame = frame, button = button, label = text(button, "", 0, 0, 116, 40, 17, INK, CENTER), base = base }
+					row = { frame = frame, press = press }
 					rows[guest.id] = row
 				end
-				row.frame.LayoutOrder = order
-				row.label.Text = if guest.invited then PartyText.Invite.sent else PartyText.Invite.send
-				row.button.BackgroundColor3 = if guest.invited then CREAM_LIP else LIME
-				row.base.BackgroundColor3 = if guest.invited then hex("A79C88") else LIME_LIP
-				row.button.Active = not guest.invited
+				row.frame.Position = UDim2.fromOffset(2, (order - 1) * 60)
+				local state = STATES[guest.state or "Ask"] or STATES.Ask
+				row.press.set(state[2], if guest.again and guest.again > 0 then `{state[1]} {guest.again}` else state[1], state[3])
 			end
 			for id, row in rows do
 				if not here[id] then
@@ -365,43 +176,40 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 					rows[id] = nil
 				end
 			end
+			roll.CanvasSize = UDim2.fromOffset(0, #model.guests * 60)
 			nobody.Visible = #model.guests == 0
+			listClock.Text = PartyText.clock(model.seconds)
 		end
 		Ui.show(list, LIST_HOME, open, Vector2.new(0, 30))
+		Ui.show(strip, STRIP_HOME, model.kind == "party" and not (open and gui.AbsoluteSize.Y < 520), Vector2.new(0, 60)) -- a phone has no room for both
 	end
 
-	-- The notice ---------------------------------------------------------------------------------------------
-	local NOTE_HOME = UDim2.new(0.5, 0, 0, 10)
-	local note = make("Frame", { Name = "Notice", AnchorPoint = Vector2.new(0.5, 0), Position = NOTE_HOME, Size = UDim2.fromOffset(460, 92), BackgroundTransparency = 1, Visible = false }, gui)
-	Ui.fit(gui, note, 460, 92, 12, 6)
-	shell(note, 0, 0, 460, 84, 18, 3)
-	local band = box(note, 8, 8, 68, 68, MAGENTA, 12)
-	edge(band, INK, 2.5)
-	local bandText = comic(band, "!", 0, 5, 68, 66, 52, 4)
-	local paper = box(note, 84, 8, 368, 68, CREAM, 12)
-	edge(paper, INK, 2.5)
-	local noteTitle = text(paper, "", 12, 5, 346, 26, 21, INK)
-	local noteLine = text(paper, "", 12, 30, 346, 34, 14.5, GREEN)
+	-- Notes -----------------------------------------------------------------------------------------------------
+	local NOTE_HOME = UDim2.new(0.5, 0, 0, 62)
+	local note = make("Frame", { Name = "Notice", AnchorPoint = Vector2.new(0.5, 0), Position = NOTE_HOME, Size = UDim2.fromOffset(460, 84), BackgroundTransparency = 1, Visible = false, ZIndex = 5 }, gui)
+	Ui.fit(gui, note, 460, 84, 12, 6)
+	Kit.piece(note, "Scrap", 0, 0, 460, 80, CUT.White, -0.5, 0, 5)
+	local mark = Kit.piece(note, "Scrap", 10, 10, 56, 58, CUT.Red, -5, 0, 3)
+	local markText = Kit.text(mark.face, "!", 0, 0, 56, 58, 44, CUT.White, CENTER, Kit.COMIC)
+	local noteTitle = Kit.text(note, "", 80, 7, 366, 26, 21, CUT.Ink, nil, Kit.COMIC)
+	local noteLine = Kit.text(note, "", 80, 33, 366, 40, 15, CUT.Ink, nil, Kit.PLAIN)
 	noteLine.TextWrapped, noteLine.TextYAlignment = true, Enum.TextYAlignment.Top
 	local noteId = 0
 
 	local function drawForm(model: Ui.Model)
 		formClock.Text = PartyText.clock(model.seconds)
-		chosen.Text = tostring(model.max)
-		local goal = stops[model.max].angle
-		if goal ~= turned then
-			turned = goal
-			if GuiService.ReducedMotionEnabled then
-				pointer.Rotation = goal
-			else
-				TweenService:Create(pointer, TweenInfo.new(0.25, Enum.EasingStyle.Back), { Rotation = goal }):Play()
-			end
+		tabs.set(model.access)
+		for k, doll in dolls do
+			local member = model.members[k]
+			doll.set(if member then member.id else nil, if member then "Person" elseif k <= model.max then "Free" else "None", if member then member.name elseif k <= model.max then "SEAT " .. k else nil, if member then CUT.White else CUT.Sun)
 		end
-		for name, switch in switches do
-			local on = name == model.access
-			switch.top.BackgroundColor3 = if on then LIME else KEY
-			switch.base.BackgroundColor3 = if on then LIME_LIP else CREAM_LIP
-			switch.lamp.Visible, switch.mark.Visible = not on, on
+		many.Text, who.Text = tostring(model.max), if model.max == 1 then "WEIRDO (ME)" else "WEIRDOS"
+		who.TextSize = if model.max == 1 then 20 else 26
+		for _, way in ACCESS do
+			if way.id == model.access then
+				lets.Text, stroke.ImageColor3, stroke.BackgroundColor3 = way.says, way.color, way.color
+				rule.Text = (PartyText.Access :: any)[way.id].line
+			end
 		end
 	end
 
@@ -410,36 +218,28 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 		if not words then
 			return
 		end
-		roomName.Text = model.roomName
-		for _, label in stubTitle do
-			label.Text = words.title
-		end
-		stubClock.Text = if moving then words.line else PartyText.clock(model.seconds)
-		stubClock.TextSize = if moving then 24 else 36
-		chipText.Text = (PartyText.Access :: any)[model.access].title
-		count.Text = `{#model.members}/{model.max}`
-		for k, v in seats do
+		capsule.Text = model.roomName
+		stubTitle.Text, stubClock.Text = words.title, if moving then words.line else PartyText.clock(model.seconds)
+		stubClock.TextSize = if moving then 27 else 40
+		chip.Text = (PartyText.Access :: any)[model.access].title
+		count.Text = `{#model.members} OF {model.max}`
+		for k, place in seats do
 			local member = model.members[k]
-			local invite = member == nil and model.isHost and not moving
-			v.seat.Visible = k <= model.max
-			v.seat.BackgroundTransparency = if member or invite then 0 else 0.5
-			v.seat.AutoButtonColor, v.seat.Selectable = invite, invite
-			v.name.Text = if member then member.name elseif invite then PartyText.Invite.seat else PartyText.EmptySeat
-			v.name.TextColor3 = if member then INK else GREEN
-			v.name.TextWrapped = member == nil -- a long name is shortened, never broken in half
-			v.face.Image = if member then Ui.face(member.id) else ""
-			v.plus.Visible, v.blank.Visible = invite, not invite and v.face.Image == ""
-			v.tag.Visible = member ~= nil and (member.host or member.you)
-			v.tagText.Text = if member and member.host then PartyText.Host else PartyText.You
-			v.tag.BackgroundColor3 = if member and member.host then hex("FFD21F") else LIME
-		end;
-		(start.Parent :: Frame).Visible = model.isHost and not moving;
-		(leave.Parent :: Frame).Visible = not moving
+			local invite = member == nil and k <= model.max and model.isHost and not moving
+			local words = if member then member.name elseif invite then PartyText.Invite.seat:upper() elseif k <= model.max then "FREE" else nil
+			place.set(if member then member.id else nil, if member then "Person" elseif invite then "Free" else "None", words, if invite then CUT.Leaf elseif member and member.host then CUT.Sun else CUT.White)
+			place.key.Visible = k <= model.max
+			place.key.Selectable = invite
+		end
+		start.base.Visible, leave.base.Visible = model.isHost and not moving, not moving
 		side.Visible = moving or not model.isHost
 		side.Text = if moving then PartyText.HoldOn else PartyText.GuestHint
 	end
 
 	return {
+		invite = function() -- opens the list, for the example
+			inviting = true
+		end,
 		render = function(model)
 			latest = model
 			if model.kind == "form" then
@@ -447,18 +247,16 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 			elseif model.kind == "party" then
 				drawParty(model)
 			end
-			Ui.show(form, FORM_HOME, model.kind == "form", Vector2.new(0, 40))
-			Ui.show(strip, STRIP_HOME, model.kind == "party", Vector2.new(0, 60))
+			desk.show(model.kind == "form")
 			drawInvites(model)
 		end,
 		notice = function(title, line, tone)
 			noteId += 1
 			local id = noteId
 			noteTitle.Text, noteLine.Text = title, line
-			band.BackgroundColor3 = if tone == "Refused" then MAGENTA else hex("2F8FE8")
-			for _, label in bandText do
-				label.Text = if tone == "Refused" then "!" else "i"
-			end
+			local refused = tone == "Refused"
+			mark.face.ImageColor3, markText.Text = if refused then CUT.Red else CUT.Teal, if refused then "!" else "i"
+			mark.face.BackgroundColor3 = mark.face.ImageColor3
 			note.Visible = false
 			Ui.show(note, NOTE_HOME, true, Vector2.new(0, -40))
 			task.delay(5, function()
@@ -469,11 +267,39 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 		end,
 		focus = function()
 			if form.Visible then
-				return create
+				return create.key
 			end
-			return if (start.Parent :: Frame).Visible then start else leave
+			return if start.base.Visible then start.key else leave.key
 		end,
 	}
+end
+
+-- To look at it without a server: PartyView.example(gui, "form"), "party", "guest", "moving", "invite" or "notice". people are real user IDs.
+function PartyView.example(gui: ScreenGui, which: string?, people: { number }?): Ui.View
+	local none = function() end
+	local view = PartyView.new(gui, { pickMax = none, pickAccess = none, create = none, start = none, leave = none, invite = none } :: any)
+	local ids, names = people or { 1, 2, 3 }, { "Mint", "Pickle", "AVeryLongDisplayName", "Waffle" }
+	local kind = which or "form"
+	local members = {}
+	for i = 1, if kind == "form" then 1 elseif kind == "moving" then 3 else 2 do
+		members[i] = { id = ids[i] or i, name = names[i], host = i == 1, you = i == (if kind == "guest" then 2 else 1) }
+	end
+	local guests = {}
+	for i, state in { "", "Open", "Declined", "Expired", "Off" } do
+		guests[i] = { id = i + 3, name = ({ "Biscuit", "Noodle", "Pebble", "AVeryLongDisplayName", "Muffin" })[i], state = if state == "" then nil else state, again = if state == "Declined" then 42 else nil }
+	end
+	if kind == "invite" then
+		(view :: any).invite()
+	end
+	view.render({
+		kind = if kind == "form" then "form" else "party", roomName = "STICKY SITUATION", phase = if kind == "moving" then "Sealing" else "Filling", isHost = kind ~= "guest",
+		max = if kind == "form" then 3 else 4, access = "Friends", members = members, guests = guests, seconds = 24,
+	})
+	if kind == "notice" then
+		local text = PartyText.Notices.Full
+		view.notice(text.title, text.line, text.tone)
+	end
+	return view
 end
 
 return PartyView

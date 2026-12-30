@@ -16,6 +16,7 @@ local Floor = require(script.Parent.Parent.Floor)
 local GiantService = require(script.Parent.GiantService)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
+local ObjectiveService = require(script.Parent.ObjectiveService)
 local PlaceService = require(script.Parent.PlaceService)
 local PyramidService = require(script.Parent.PyramidService)
 local ProblemService = require(script.Parent.ProblemService)
@@ -53,6 +54,12 @@ end
 local function long(name: string): boolean
 	local art = CreatureArt.Kinds[name]
 	return name == "Cat" or (art ~= nil and art.moves == "Cat")
+end
+
+-- Deeper down every hit is harder, but nothing ever takes all of somebody's health at once.
+local MOST = 90
+local function pain(damage: number): number
+	return if damage > 0 then math.min(MOST, math.floor(damage * RunConfig.depth(sheet.depth).hurt + 0.5)) else 0
 end
 
 local function makeBird(at: CFrame): Model
@@ -133,10 +140,10 @@ local function place(player: Player?, at: CFrame?)
 	end
 end
 
--- Puts the bird down in front of whoever carries it. False when they do not.
+-- Puts the bird, or whatever else the task has them carry, down in front of somebody. False when they carry neither.
 function ContractService.PutDown(player: Player): boolean
 	if carrier ~= player then
-		return false
+		return ObjectiveService.PutDown(player)
 	end
 	local root = Body.root(player)
 	place(nil, if root then root.CFrame * CFrame.new(0, 0, -1.5) else last[player.UserId].at)
@@ -208,6 +215,7 @@ end
 
 function ContractService.Unload()
 	Depth.Reset()
+	ObjectiveService.Unload()
 	if carrier then
 		place(nil)
 	end
@@ -236,7 +244,7 @@ end
 function ContractService.Catch(player: Player): boolean
 	local now = workspace:GetServerTimeNow()
 	local body = bird and bird.PrimaryPart
-	if Depth.Locked() or not ContractService.IsOpen() or now >= round.deadline or carrier or delivered or not body or not Body.near(player, body.Position, 11) then
+	if Depth.Locked() or not ObjectiveService.Catchable() or not ContractService.IsOpen() or now >= round.deadline or carrier or delivered or not body or not Body.near(player, body.Position, 11) then
 		return false
 	elseif player:GetAttribute("Carrying") then
 		StateService.Tell(player, "ArmsFull")
@@ -248,7 +256,7 @@ function ContractService.Catch(player: Player): boolean
 		end
 		Contract.step(round, now, "catch", true)
 		CreatureService.Caught()
-		for _, other in Players:GetPlayers() do
+		for _, other in if ObjectiveService.Id() == "Catch" then Players:GetPlayers() else {} do -- the other tasks said it when they were done
 			StateService.Tell(other, "JobDone")
 		end
 	elseif not TrickService.Lift(player) then
@@ -286,6 +294,7 @@ function ContractService.Load(newSheet: any)
 		sheet.spec = table.clone(sheet.spec)
 		sheet.spec.target = if CreatureService.Knows(sheet.spec.target) then sheet.spec.target else "Chicken"
 	end
+	ObjectiveService.Plan(map, sheet)
 	local giant = workspace:GetAttribute("DevGiant")
 	if giant and RunService:IsStudio() then -- testing: a monster of this size, as a share of the real one. Too big ones stay outside.
 		local real = Fit.Rows.Monsters.Dinosaur
@@ -314,7 +323,12 @@ function ContractService.Load(newSheet: any)
 		total += look.odds
 	end
 	table.sort(kinds)
-	local spots = table.clone(map.loot)
+	local spots = {}
+	for _, spot in map.loot do
+		if not ObjectiveService.Taken(spot.X, spot.Z) then
+			table.insert(spots, spot)
+		end
+	end
 	for _ = 1, Depth.Plan(map, sheet, math.min(math.floor(sheet.loot * (map.lootShare or 1)), #spots)) do
 		local at = table.remove(spots, random:NextInteger(1, #spots)) :: Vector3
 		local roll, pick = random:NextNumber(0, total), kinds[1]
@@ -336,6 +350,9 @@ function ContractService.Load(newSheet: any)
 	if map.calm then
 		SmashService.Load(map, sheet.seed)
 		bird = CreatureService.Load(map, sheet.seed, sheet.depth, { slick = has("Slippery"), dark = has("Blackout"), echo = has("Echoes"), rage = has("Rage"), double = has("Double"), pace = Problems.factor(sheet.twists, "beasts"), sight = Problems.factor(sheet.twists, "sight"), loud = Problems.factor(sheet.twists, "loud") }, sheet.monster, sheet.spec.target, sheet.size)
+		for i, id in if workspace:GetAttribute("DevDinosaur") == "Off" then {} else sheet.company or {} do -- whoever else came along
+			CreatureService.Bring({ id = id, form = "Whole", scale = 1 }, sheet.seed + 97 * i, true)
+		end
 		CurseService.Load(map, sheet.monster, Random.new(sheet.seed + 77))
 		ShiftService.Load(map, sheet.seed)
 		PlaceService.Load(map, sheet.spec.location, sheet.seed, RunConfig.depth(sheet.depth).reward)
@@ -353,8 +370,12 @@ function ContractService.Load(newSheet: any)
 	prompt.Parent = body
 	prompt.Triggered:Connect(ContractService.Catch);
 	(bird :: Model).Parent = map.folder
+	if sheet.task ~= "Catch" then
+		prompt.Enabled, prompt.ActionText = false, "Pick up"
+		ObjectiveService.Load(bird :: Model)
+	end
 	Depth.Build(bird :: Model, prompt, function()
-		if map.calm then
+		if map.calm and sheet.task == "Catch" then -- its tricks are all about being caught
 			TrickService.Load(map, sheet.spec.target, bird :: Model, sheet.seed, sheet.depth)
 		end
 	end, addThreat)
@@ -384,6 +405,7 @@ end
 function ContractService.Open(now: number)
 	round = Contract.begin(sheet.spec, now, sheet.seconds)
 	Depth.Open(now, round.deadline)
+	ObjectiveService.Open(round.deadline)
 	CreatureService.Open()
 	ShiftService.Open(now)
 	PlaceService.Open(now)
@@ -445,7 +467,7 @@ local function hit(player: Player, now: number)
 	end
 	local dropped = StorageService.Lose(player.UserId, root.CFrame, player:GetAttribute("Slot") or 0)
 	Depth.Hurt(player)
-	humanoid:TakeDamage(RunConfig.HitDamage)
+	humanoid:TakeDamage(pain(RunConfig.HitDamage))
 	if humanoid.Health > 0 then
 		local back = if round.phase == "search" then map.setback.near else map.setback.far
 		local character = player.Character :: Model
@@ -465,7 +487,7 @@ local function strike(player: Player, how: string, away: Vector3)
 	if hurts[1] > 0 then -- a howl is only a howl
 		hitAt[player] = now
 		Depth.Hurt(player)
-		humanoid:TakeDamage(hurts[1])
+		humanoid:TakeDamage(pain(hurts[1]))
 	end
 	if hurts.slow then
 		player:SetAttribute("SlowUntil", now + hurts.slow)
@@ -548,6 +570,20 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	if has("Echoes") and not map.calm then
 		chatter(crew, now)
 	end
+	local ended = ObjectiveService.Step(now)
+	if ended == "Home" then -- done out there, and nothing has to be carried
+		Contract.step(round, now, "catch", true)
+		delivered = true
+		if ObjectiveService.Id() == "Escort" then -- it came aboard on its own feet
+			CreatureService.Caught()
+			place(nil)
+		end
+	elseif ended == "Carry" then
+		local prompt = bird and bird.PrimaryPart and bird.PrimaryPart:FindFirstChild("Catch") :: ProximityPrompt?
+		if prompt then
+			prompt.Enabled = true
+		end
+	end
 	Depth.Step(now, ContractService.Target() ~= "Loose", bird :: Model)
 	SmashService.Step(now)
 	ShiftService.Step(now, ContractService.Target() ~= "Loose")
@@ -572,7 +608,7 @@ local function crush(player: Player, damage: number, why: string, away: Vector3?
 	if ContractService.IsOpen() and humanoid and not CurseService.Safe(player) and now - (hitAt[player] or 0) >= RunConfig.HitRest then
 		hitAt[player] = now
 		Depth.Hurt(player)
-		humanoid:TakeDamage(damage)
+		humanoid:TakeDamage(pain(damage))
 		local hurts = Kinds.Hurts[why]
 		if hurts and hurts.slow then
 			player:SetAttribute("SlowUntil", now + hurts.slow)

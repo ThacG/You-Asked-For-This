@@ -29,6 +29,13 @@ export type Mind = {
 	[string]: any,
 }
 
+-- How much worse everything is down there: 0 at the first depth, one more for each of the next four, then ever slower and never past 6.
+-- Everything that hunts is tuned for this range, so no depth can make a rest shorter than nothing.
+function Brain.deep(depth: number?): number
+	local down = math.max((depth or 1) - 1, 0)
+	return if down <= 4 then down else 6 - 2 * math.exp(-(down - 4) / 5)
+end
+
 Brain.Forget = 20 -- seconds
 Brain.Unlit = 0.42 -- in a blackout they see this much less far when your torch is off
 Brain.Loud = { Sprint = 48, Walk = 26 } -- how far footsteps carry

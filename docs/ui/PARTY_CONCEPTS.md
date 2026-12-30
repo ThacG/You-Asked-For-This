@@ -1,5 +1,7 @@
 # Party screen: three concepts
 
+**Thac chose C, with the real avatars of the crew.** It is built in `src/lobby/client/PartyView.luau` after `assets/previews/ui/Concept_Party_C2_Avatars.png`. See [office screens](OFFICE_SCREENS.md).
+
 **Status: Thac chooses one.** Until then the CREW UP! panel in the game stays as it is. Drawn on 30 December 2026 with scripts/art/party_concepts.py. All three keep the real choices: crew size 1 to 4, Public, Friends or Private, Back, Create Party, and the clock.
 
 | | A · The Big Red Phone | B · Room for Four | C · Fill in the Blanks |

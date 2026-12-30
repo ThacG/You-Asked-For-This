@@ -1,0 +1,381 @@
+--!strict
+-- What the office shop sells for money earned in runs, and the pure rules around it. No Robux here, those are in Passes.
+-- Prices: a run brings one player about 150 to 250 at first and much more deeper down. The first thing is bought after a run or two,
+-- the best ones after many hours. Helps stay small: every perk has a limit, whatever is stacked on it.
+-- Which file reads which attribute stands in docs/plans/LOBBY_SYSTEM.md.
+local Passes = require(script.Parent.Passes)
+
+export type Item = {
+	id: string, section: string, name: string, text: string,
+	price: { number }, -- one number per level. Supplies: the price of one. Empty: comes with a pass.
+	levels: { string }?, -- what each level does, in words
+	perk: string?, by: { number }?, -- adds by[level] to this perk
+	crew: boolean?, -- for everybody in the capsule, not only for the owner
+	slot: string?, -- looks: only one per slot is worn, as the attribute "Equip" .. slot
+	color: string?, color2: string?, words: string?, -- looks: hex colours, and what a title says
+	needs: { stat: string, at: number }?, -- a record that has to be reached first
+	pass: string?, -- free for as long as somebody has this pass
+}
+export type Pack = { run: string, items: { [string]: number } }
+export type Stats = { depth: number, contracts: number, objectives: number, bestRun: number, runs: number, wins: number }
+export type Profile = {
+	v: number,
+	rev: number, -- goes up with every change, so that a late answer can be told from a new one
+	spent: number, -- all money ever spent. What is left is Bank's coins minus this.
+	owned: { [string]: number }, -- level, or 1
+	equipped: { [string]: string }, -- slot -> item
+	supplies: { [string]: number }, -- how many are left at home
+	bag: { [string]: boolean }, -- which supplies come along on the next run
+	pack: Pack?, -- what came along on the last run, and what of it is left
+	settings: { [string]: any }, -- only what was changed
+	stats: Stats,
+	posted: { [string]: number }, -- what the leaderboards know already
+	receipts: { string }, -- runs that are in the statistics
+	last: string?, -- ticket of the last purchase
+	[string]: any,
+}
+-- The part of a profile that is enough to look at prices. What a client gets is one of these.
+export type Seen = { owned: { [string]: number }, supplies: { [string]: number }, stats: Stats, [string]: any }
+
+local Shop = {}
+
+Shop.Sections = { "Gear", "Supplies", "Capsule", "Style" }
+Shop.Slots = { "Title", "Trail", "Torch", "Mug", "Glow", "Desk", "Wall" }
+Shop.Cabin = { "Glow", "Desk", "Wall" } -- slots that dress the capsule for the whole crew
+Shop.Stack = 9 -- of one kind of supply
+Shop.Kinds = 3 -- different supplies in one bag
+Shop.Moments = { "Biscuit", "WakeCall", "SpareTool" } -- supplies that wait for their moment, as the attribute "Bag" .. id
+
+-- base: without any help. limit: never better than this. Up or down, whichever way is better.
+Shop.Perks = {
+	PerkSprint = { base = 1, limit = 1.5 }, -- how much longer a sprint lasts
+	PerkRefill = { base = 1, limit = 1.5 }, -- how much faster the breath comes back
+	PerkQuiet = { base = 1, limit = 0.8 }, -- how far footsteps carry
+	PerkTorch = { base = 1, limit = 1.5 }, -- how far the headlamp shines
+	PerkWake = { base = 1, limit = 0.6 }, -- how long a downed player stays down
+	PerkCarry = { base = 1, limit = 1.15 }, -- walking speed with full arms
+	PerkHands = { base = 0, limit = 1 }, -- extra pockets
+	PerkHaggle = { base = 1, limit = 1.1 }, -- what the buyer pays
+	PerkCompass = { base = 0, limit = 1 }, -- shows the way home
+} :: { [string]: { base: number, limit: number } }
+
+-- Shown as COMING SOON and not for sale, because nothing in the game shows or uses them yet. Take an ID out as soon as it works.
+Shop.Waiting = {
+	Compass = true, -- needs an arrow on the screen
+	SpareTool = true, -- the tools are switched off, see DepthOn in RunConfig
+	MugBoss = true, MugDuck = true, BobbleBoss = true, BobbleDuck = true, LavaLamp = true, DeskPlant = true, PosterDuck = true, PosterCalm = true, CuckooClock = true, -- need a model
+} :: { [string]: boolean }
+
+local function gear(id: string, name: string, text: string, perk: string, price: { number }, by: { number }, levels: { string }): Item
+	return { id = id, section = "Gear", name = name, text = text, price = price, perk = perk, by = by, levels = levels }
+end
+local function supply(id: string, name: string, text: string, price: number, perk: string?, by: number?, crew: boolean?): Item
+	return { id = id, section = "Supplies", name = name, text = text, price = { price }, perk = perk, by = if by then { by } else nil, crew = crew }
+end
+local function title(id: string, words: string, text: string, price: number, color: string, stat: string?, at: number?): Item
+	return { id = id, section = "Style", name = words, words = words, text = text, price = { price }, slot = "Title", color = color, needs = if stat then { stat = stat, at = at :: number } else nil }
+end
+local function look(section: string, slot: string, id: string, name: string, text: string, price: number, color: string?, color2: string?): Item
+	return { id = id, section = section, name = name, text = text, price = { price }, slot = slot, color = color, color2 = color2 }
+end
+
+Shop.List = {
+	-- Gear: bought once per level, works on every run
+	gear("Trainers", "Running trainers", "You can sprint for longer.", "PerkSprint", { 120, 300, 700, 1600, 3500 }, { 0.1, 0.2, 0.3, 0.4, 0.5 }, { "+10% sprint", "+20% sprint", "+30% sprint", "+40% sprint", "+50% sprint" }),
+	gear("Soles", "Felt soles", "Your steps cannot be heard from as far away.", "PerkQuiet", { 150, 500, 1500, 4000 }, { -0.05, -0.1, -0.15, -0.2 }, { "5% quieter", "10% quieter", "15% quieter", "20% quieter" }),
+	gear("Headlamp", "Bright headlamp", "Your lamp shines further into the dark.", "PerkTorch", { 100, 350, 1200 }, { 0.1, 0.2, 0.3 }, { "+10% light", "+20% light", "+30% light" }),
+	gear("AlarmClock", "Loud alarm clock", "You wake up sooner after you went down.", "PerkWake", { 140, 450, 1400 }, { -0.1, -0.2, -0.3 }, { "10% sooner", "20% sooner", "30% sooner" }),
+	gear("Gloves", "Moving gloves", "Heavy things slow you down less.", "PerkCarry", { 250, 900, 2500 }, { 0.05, 0.1, 0.15 }, { "5% faster", "10% faster", "15% faster" }),
+	gear("Manners", "Good manners", "The buyer pays a little more for what you bring home.", "PerkHaggle", { 300, 900, 2400, 5000, 9000 }, { 0.02, 0.04, 0.06, 0.08, 0.1 }, { "+2% pay", "+4% pay", "+6% pay", "+8% pay", "+10% pay" }),
+	gear("Pocket", "Extra pocket", "You can carry one more thing.", "PerkHands", { 7500 }, { 1 }, { "+1 pocket" }),
+	gear("Compass", "Way-home compass", "A small arrow points to the capsule.", "PerkCompass", { 600 }, { 1 }, { "Shows the way home" }),
+
+	-- Supplies: used up on the run they come along to
+	supply("EnergyBar", "Energy bar", "You catch your breath 25% faster for a whole run.", 35, "PerkRefill", 0.25),
+	supply("Batteries", "Fresh batteries", "Your headlamp shines 25% further for a whole run.", 30, "PerkTorch", 0.25),
+	supply("Biscuit", "Emergency biscuit", "Eats itself when you are badly bruised, once. You feel better at once.", 45),
+	supply("WakeCall", "Wake-up call", "The first time you go down on a run, you are back after 4 seconds.", 40),
+	supply("Doughnuts", "Box of doughnuts", "The whole crew catches its breath 20% faster for a whole run.", 90, "PerkRefill", 0.2, true),
+	supply("SpareTool", "Spare tool", "You start your first contract with a tool in your hand.", 60),
+
+	-- Capsule: the crew flies with what its members brought. The lowest seat with something for a spot decides.
+	look("Capsule", "Glow", "GlowMint", "Mint lamps", "Calm light for nervous people.", 500, "8FF0C8"),
+	look("Capsule", "Glow", "GlowMovie", "Movie night", "Deep blue lamps. Bring popcorn.", 900, "8FA8FF"),
+	look("Capsule", "Glow", "GlowSunset", "Golden hour", "It is always half past six in here.", 900, "FFB070"),
+	look("Capsule", "Glow", "GlowParty", "Office party", "Pink lamps. Nobody planned anything.", 1800, "FF9AD8"),
+	look("Capsule", "Desk", "BobbleBoss", "Bobblehead of the boss", "Agrees with everything you do.", 700),
+	look("Capsule", "Desk", "BobbleDuck", "Bobblehead duck", "Agrees with nothing.", 1200),
+	look("Capsule", "Desk", "LavaLamp", "Lava lamp", "Safe lava. The only kind in this job.", 1500),
+	look("Capsule", "Desk", "DeskPlant", "Desk plant", "Has survived more runs than anybody.", 600),
+	look("Capsule", "Wall", "PosterDuck", "Duck of the month", "The same duck every month.", 400),
+	look("Capsule", "Wall", "PosterCalm", "Hang in there", "A cat on a stapler. Very moving.", 400),
+	look("Capsule", "Wall", "CuckooClock", "Cuckoo clock", "Always late. Always loud.", 2500),
+
+	-- Style: titles over the head, trails, colours for the headlamp
+	title("Temp", "Temp Worker", "Everybody starts somewhere.", 80, "D9DCE0"),
+	title("Coffee", "Coffee Runner", "The most important job in the building.", 150, "D9A066"),
+	title("Minute", "Employee of the Minute", "It was a good minute.", 300, "FFD84D"),
+	title("Snacks", "Snack Inspector", "Every snack is suspicious.", 500, "8FE0D0"),
+	title("PaperJam", "Paper Jam Survivor", "You do not talk about it.", 500, "F4EFE2"),
+	title("Whisperer", "Chicken Whisperer", "They still run away.", 900, "FFF1D6", "objectives", 25),
+	title("Panic", "Professional Panicker", "Loud, fast, and somehow useful.", 1200, "FF8A5C"),
+	title("DeepEnd", "Deep End Swimmer", "Went down further than the elevator does.", 1500, "5FC8FF", "depth", 5),
+	title("NightShift", "Night Shift Legend", "Knows every flickering lamp by name.", 1800, "9AA8FF", "contracts", 50),
+	title("Manager", "Regional Manager", "Of which region? Yes.", 4000, "65F5BE"),
+	title("TooDeep", "Way Too Deep", "Head office has lost your number.", 5000, "B08CFF", "depth", 10),
+	title("Ducks", "Vice President of Ducks", "The ducks voted. It was close.", 8000, "FFCA38"),
+	title("Stapler", "Owns the Stapler", "Nobody else may touch it.", 15000, "FF6A5C"),
+	look("Style", "Trail", "TrailMint", "Mint trail", "A fresh breeze behind you.", 400, "65F5BE", "2E9C78"),
+	look("Style", "Trail", "TrailSun", "Sunny trail", "Leaves a bit of sunshine.", 400, "FFE27A", "FF9A3C"),
+	look("Style", "Trail", "TrailOcean", "Ocean trail", "Slightly wet.", 700, "7AD8FF", "2E62D8"),
+	look("Style", "Trail", "TrailGum", "Bubblegum trail", "Please do not stick it under the desk.", 700, "FFA8DC", "C95CE0"),
+	look("Style", "Trail", "TrailInk", "Printer ink trail", "Cartridge almost empty.", 1500, "5CF0FF", "FF5CC8"),
+	look("Style", "Trail", "TrailRainbow", "Rainbow trail", "All colours. No meetings.", 3500, "Rainbow"),
+	look("Style", "Torch", "LampMint", "Mint light", "A headlamp with a hint of toothpaste.", 250, "B8FFE2"),
+	look("Style", "Torch", "LampSky", "Sky light", "A headlamp for daydreamers.", 250, "BFE4FF"),
+	look("Style", "Torch", "LampRose", "Rose light", "Makes every monster look friendlier. It is not.", 250, "FFC9DC"),
+	look("Style", "Torch", "LampViolet", "Violet light", "A headlamp for mysterious people.", 450, "D6C2FF"),
+	look("Style", "Mug", "MugBoss", "World's okayest boss mug", "Carried around the lobby with pride.", 350),
+	look("Style", "Mug", "MugDuck", "Duck mug", "It looks back at you.", 900),
+
+	-- With the golden badge
+	{ id = "GoldTitle", section = "Style", name = "Golden Employee", words = "Golden Employee", text = "Comes with the golden badge.", price = {}, slot = "Title", color = "FFD24A", pass = "GoldBadge" },
+	{ id = "GoldTrail", section = "Style", name = "Golden trail", text = "Comes with the golden badge.", price = {}, slot = "Trail", color = "FFE58A", color2 = "E8A81E", pass = "GoldBadge" },
+	{ id = "GlowGold", section = "Capsule", name = "Golden lamps", text = "Comes with the golden badge.", price = {}, slot = "Glow", color = "FFD98A", pass = "GoldBadge" },
+} :: { Item }
+
+local byId: { [string]: Item } = {}
+for _, item in Shop.List do
+	byId[item.id] = item
+end
+
+function Shop.get(id: any): Item?
+	return if type(id) == "string" then byId[id] else nil
+end
+
+-- An empty profile, or a saved one with everything filled in that it was saved without. Unknown fields stay, so that a server with older
+-- code never throws away what a newer one has written. Never changes what it was given.
+function Shop.fill(old: any): Profile
+	local now: any = if type(old) == "table" then table.clone(old) else {}
+	now.v = tonumber(now.v) or 1
+	now.rev = tonumber(now.rev) or 0
+	now.spent = math.max(0, tonumber(now.spent) or 0)
+	for _, key in { "owned", "equipped", "supplies", "bag", "settings", "stats", "posted", "receipts" } do
+		now[key] = if type(now[key]) == "table" then table.clone(now[key]) else {}
+	end
+	if type(now.pack) == "table" and type(now.pack.items) == "table" then
+		now.pack = { run = now.pack.run, items = table.clone(now.pack.items) }
+	else
+		now.pack = nil
+	end
+	for _, key in { "depth", "contracts", "objectives", "bestRun", "runs", "wins" } do
+		now.stats[key] = tonumber(now.stats[key]) or 0
+	end
+	return now
+end
+
+-- How many or which level somebody has.
+function Shop.has(seen: Seen, id: string): number
+	local item = byId[id]
+	return if item and item.section == "Supplies" then seen.supplies[id] or 0 else seen.owned[id] or 0
+end
+
+-- The price of the next level or piece. nil when there is nothing more to buy.
+function Shop.next(seen: Seen, id: string): number?
+	local item = byId[id]
+	if not item then
+		return nil
+	end
+	return if item.section == "Supplies" then item.price[1] else item.price[(seen.owned[id] or 0) + 1]
+end
+
+-- Why this cannot be bought right now, or nil. have: what the buyer saw when they pressed, so that a second press or a repeated message
+-- cannot buy twice.
+function Shop.refuse(seen: Seen, purse: number, id: any, have: any): string?
+	local item = Shop.get(id)
+	if not item then
+		return "NoSuchItem"
+	elseif Shop.Waiting[item.id] then
+		return "Soon"
+	elseif item.pass then
+		return "PassOnly"
+	end
+	local count, price = Shop.has(seen, item.id), Shop.next(seen, item.id)
+	if have ~= count then
+		return "Changed"
+	elseif item.section == "Supplies" and count >= Shop.Stack then
+		return "Full"
+	elseif not price then
+		return "Owned"
+	elseif item.needs and ((seen.stats :: any)[item.needs.stat] or 0) < item.needs.at then
+		return "Locked"
+	elseif purse < price then
+		return "Money"
+	end
+	return nil
+end
+
+function Shop.bagged(profile: Profile): number
+	local count = 0
+	for id, on in profile.bag do
+		if on and (profile.supplies[id] or 0) > 0 then
+			count += 1
+		end
+	end
+	return count
+end
+
+-- Takes the money and gives the thing, both in the same profile, so they are saved together or not at all. Returns why not, or nil.
+function Shop.buy(profile: Profile, purse: number, id: any, have: any): string?
+	local problem = Shop.refuse(profile, purse, id, have)
+	if problem then
+		return problem
+	end
+	local item = byId[id]
+	local room = Shop.bagged(profile) < Shop.Kinds
+	profile.spent += Shop.next(profile, id) :: number
+	if item.section == "Supplies" then
+		profile.supplies[id] = (profile.supplies[id] or 0) + 1
+		if profile.bag[id] == nil and room then -- packed at once, unless they took it out before
+			profile.bag[id] = true
+		elseif profile.supplies[id] == 1 and not room then
+			profile.bag[id] = nil
+		end
+	else
+		profile.owned[id] = (profile.owned[id] or 0) + 1
+		if item.slot and not profile.equipped[item.slot] then
+			profile.equipped[item.slot] = id
+		end
+	end
+	return nil
+end
+
+function Shop.setBag(profile: Profile, id: any, on: any): string?
+	local item = Shop.get(id)
+	if not item or item.section ~= "Supplies" or type(on) ~= "boolean" then
+		return "NoSuchItem"
+	elseif on and (profile.supplies[id] or 0) < 1 then
+		return "NotYours"
+	elseif on and not profile.bag[id] and Shop.bagged(profile) >= Shop.Kinds then
+		return "BagFull"
+	end
+	profile.bag[id] = on
+	return nil
+end
+
+local function mine(profile: Profile, item: Item, passes: { [string]: boolean }): boolean
+	return if item.pass then passes[item.pass] == true else (profile.owned[item.id] or 0) > 0
+end
+
+-- id: an item, or false for nothing in this slot.
+function Shop.equip(profile: Profile, slot: any, id: any, passes: { [string]: boolean }): string?
+	if type(slot) ~= "string" or not table.find(Shop.Slots, slot) then
+		return "NoSuchItem"
+	elseif id == false then
+		profile.equipped[slot] = nil
+		return nil
+	end
+	local item = Shop.get(id)
+	if not item or item.slot ~= slot then
+		return "NoSuchItem"
+	elseif not mine(profile, item, passes) then
+		return "NotYours"
+	end
+	profile.equipped[slot] = item.id
+	return nil
+end
+
+-- What is really worn. Things of a pass that has run out, and things that were taken out of the shop, do not show.
+function Shop.worn(profile: Profile, passes: { [string]: boolean }): { [string]: string }
+	local list = {}
+	for _, slot in Shop.Slots do
+		local item = Shop.get(profile.equipped[slot])
+		if item and item.slot == slot and mine(profile, item, passes) then
+			list[slot] = item.id
+		end
+	end
+	return list
+end
+
+-- Takes one of each bagged supply along on this run. Asking again for the same run gives the same pack, whatever happened in between.
+-- A supply that comes with a pass is not taken from home.
+function Shop.pack(profile: Profile, runId: string, passes: { [string]: boolean }): Pack
+	local now = profile.pack
+	if now and now.run == runId then
+		return now
+	end
+	local pack: Pack = { run = runId, items = {} }
+	for _, pass in Passes.List do
+		if pass.supply and passes[pass.id] then
+			pack.items[pass.supply] = 1
+		end
+	end
+	local kinds = 0
+	for _, item in Shop.List do -- in the order of the list, so it is the same everywhere
+		local left = profile.supplies[item.id] or 0
+		if item.section == "Supplies" and profile.bag[item.id] and left > 0 and kinds < Shop.Kinds and not Shop.Waiting[item.id] and not pack.items[item.id] then
+			kinds += 1
+			pack.items[item.id] = 1
+			profile.supplies[item.id] = if left > 1 then left - 1 else nil
+		end
+	end
+	profile.pack = pack
+	return pack
+end
+
+-- Uses up something from the pack of this run. false when it is gone already.
+function Shop.use(profile: Profile, runId: string, id: string): boolean
+	local pack = profile.pack
+	if not pack or pack.run ~= runId or (pack.items[id] or 0) < 1 then
+		return false
+	end
+	pack.items[id] = 0 -- not nil, so that it can still be seen that it came along
+	return true
+end
+
+-- One player as a source of help. pack: only in a run.
+export type Source = { profile: Profile, pack: Pack?, passes: { [string]: boolean } }
+
+-- All perks of one player. crew: everybody aboard, this player included. Help for the crew counts once, however many bring it.
+function Shop.perks(me: Source, crew: { Source }): { [string]: number }
+	local sums: { [string]: number } = {}
+	local shared: { [string]: { perk: string, by: number } } = {}
+	local function packed(source: Source, id: string): boolean
+		return source.pack ~= nil and source.pack.items[id] ~= nil
+	end
+	for _, item in Shop.List do
+		if item.perk and item.by and not Shop.Waiting[item.id] then
+			local level = if item.section == "Gear" then math.min(me.profile.owned[item.id] or 0, #item.by) else 0
+			if item.section == "Supplies" and not item.crew and packed(me, item.id) then
+				level = 1
+			end
+			if level > 0 then
+				sums[item.perk] = (sums[item.perk] or 0) + item.by[level]
+			end
+			for _, mate in if item.crew then crew else {} do
+				if packed(mate, item.id) then
+					shared[item.id] = { perk = item.perk, by = item.by[1] }
+				end
+			end
+		end
+	end
+	for _, pass in Passes.List do
+		for _, mate in if pass.perk and pass.by then crew else {} do
+			if mate.passes[pass.id] then
+				shared["Pass" .. pass.id] = { perk = pass.perk :: string, by = pass.by :: number }
+			end
+		end
+	end
+	for _, help in shared do
+		sums[help.perk] = (sums[help.perk] or 0) + help.by
+	end
+	local list = {}
+	for perk, row in Shop.Perks do
+		local value = row.base + (sums[perk] or 0)
+		value = if row.limit >= row.base then math.min(value, row.limit) else math.max(value, row.limit)
+		list[perk] = math.round(value * 1000) / 1000
+	end
+	return list
+end
+
+return Shop

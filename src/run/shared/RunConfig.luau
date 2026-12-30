@@ -1,7 +1,7 @@
 --!strict
 -- Every number for a run: time, depth, storage and pay. Change balance here and nowhere else.
-export type Loot = { name: string, value: number, odds: number, shape: string, size: Vector3, color: Color3, food: boolean?, meat: boolean?, heavy: boolean? }
-export type Depth = { reward: number, time: number, threats: number, twists: number, lamps: number, harder: { string } }
+export type Loot = { name: string, value: number, odds: number, shape: string, size: Vector3, color: Color3, food: boolean?, meat: boolean?, heavy: boolean?, rarity: string? }
+export type Depth = { reward: number, time: number, threats: number, twists: number, lamps: number, hurt: number, company: number, harder: { string } }
 
 local RunConfig = {
 	MaxCrew = 4,
@@ -61,29 +61,14 @@ local RunConfig = {
 	LeftBehind = 0.2, -- share of a contract's pay lost for every downed teammate left outside
 	OvertimePay = 1.25,
 	OvertimeTime = 0.85,
-	Consolation = 10, -- plus this much for every depth after the first
+	Consolation = 10, -- the least anybody gets for a failed run, plus this much for every depth after the first
 	ConsolationStep = 5,
 
-	-- Loot on the shop floor: this many, plus this many for each crew member and each threat. Odds are relative.
+	-- Loot on the shop floor: this many, plus this many for each crew member and each threat.
 	LootBase = 5,
 	LootPerPlayer = 4,
 	LootPerThreat = 2, -- danger is worth something
-	Loot = {
-		Beans = { name = "Dented beans", value = 8, odds = 5, shape = "Cylinder", size = Vector3.new(1.4, 1, 1), color = Color3.fromHex("D8653A"), food = true },
-		Mug = { name = "Company mug", value = 10, odds = 5, shape = "Cylinder", size = Vector3.new(1.1, 0.9, 0.9), color = Color3.fromHex("F4EFE2") },
-		Fish = { name = "Suspicious fish", value = 14, odds = 4, shape = "Block", size = Vector3.new(1.8, 0.7, 0.5), color = Color3.fromHex("7FB3C8"), food = true, meat = true },
-		Pizza = { name = "Frozen pizza", value = 16, odds = 4, shape = "Block", size = Vector3.new(1.6, 0.3, 1.6), color = Color3.fromHex("E8B04A"), food = true },
-		Cheese = { name = "Fancy cheese", value = 20, odds = 3, shape = "Wedge", size = Vector3.new(1, 1, 1.5), color = Color3.fromHex("FFD84D"), food = true },
-		Plush = { name = "Squid plush", value = 26, odds = 3, shape = "Ball", size = Vector3.new(1.4, 1.4, 1.4), color = Color3.fromHex("C96BC9") },
-		Pineapple = { name = "Frozen pineapple", value = 40, odds = 2, shape = "Ball", size = Vector3.new(1.3, 1.3, 1.3), color = Color3.fromHex("8FE0D0"), food = true },
-		Briefcase = { name = "Squeaking briefcase", value = 60, odds = 1, shape = "Block", size = Vector3.new(1.6, 1.1, 0.5), color = Color3.fromHex("6B4630") },
-		Meat = { name = "Mystery meat crate", value = 75, odds = 1, shape = "Block", size = Vector3.new(2.4, 1.6, 1.8), color = Color3.fromHex("A8483E"), food = true, meat = true, heavy = true },
-		Register = { name = "Cash register", value = 95, odds = 1, shape = "Block", size = Vector3.new(2.2, 1.8, 1.9), color = Color3.fromHex("8C9AA3"), heavy = true },
-		Parcel = { name = "Special delivery", value = 110, odds = 0, shape = "Block", size = Vector3.new(2.2, 1.8, 2.2), color = Color3.fromHex("C08A4E"), heavy = true }, -- never on a shelf, see Surprises
-		CatIdol = { name = "Golden cat", value = 190, odds = 0, shape = "Block", size = Vector3.new(2, 3.2, 2.3), color = Color3.fromHex("E8A81E"), heavy = true }, -- only in the pyramid, see Tomb
-		Egg = { name = "Stress egg", value = 14, odds = 0, shape = "Ball", size = Vector3.new(0.9, 1.1, 0.9), color = Color3.fromHex("FFF1D6"), food = true }, -- only from a frightened chicken
-		Cash = { name = "Runaway cash", value = 7, odds = 0, shape = "Block", size = Vector3.new(1.3, 0.5, 0.8), color = Color3.fromHex("4E9A57") }, -- only from money on the run
-	} :: { [string]: Loot },
+	Loot = {} :: { [string]: Loot }, -- filled below from Items, where names, rarities, values and odds are
 
 	-- Threats
 	HitDamage = 35, -- a hit also knocks the item in your hand loose and sends you back
@@ -105,25 +90,31 @@ local RunConfig = {
 
 	-- What gets harder the deeper you go. twists: problems head office adds to the one the crew wrote. lamps: share that still works.
 	-- Monsters get faster and busier with every depth too, see Creatures. Surprises come more often, see Surprises. threats only count in the old shop.
-	-- Depths past DepthLimit are designed but not built. The crew can only return from there.
-	DepthLimit = 3,
+	-- hurt: how much harder every hit is. company: how many other monsters come along with the one the crew wrote.
+	-- There is no last depth. After the last row RunConfig.depth goes on by itself, always a little worse and always paid a little better.
 	Depths = {
-		{ reward = 1, time = 1, threats = 0, twists = 0, lamps = 1, harder = { "Only what you wrote" } },
-		{ reward = 1.5, time = 0.9, threats = 1, twists = 0, lamps = 0.8, harder = { "Everything hunts harder", "More surprises", "Less light, 10% less time" } },
-		{ reward = 2, time = 0.9, threats = 1, twists = 1, lamps = 0.6, harder = { "Head office adds a problem", "Nothing out there rests", "Hardly any light" } },
-		{ reward = 3, time = 0.9, threats = 1, twists = 1, lamps = 0.6, harder = { "Three surprises", "One of the targets is fake" } },
-		{ reward = 3.25, time = 0.9, threats = 1, twists = 2, lamps = 0.4, harder = { "Two problems from head office", "Something big might show up" } },
+		{ reward = 1, time = 1, threats = 0, twists = 0, lamps = 1, hurt = 1, company = 0, harder = { "Only what you wrote" } },
+		{ reward = 1.5, time = 0.95, threats = 1, twists = 0, lamps = 0.8, hurt = 1, company = 0, harder = { "Everything hunts harder", "More surprises", "Less light, less time" } },
+		{ reward = 2, time = 0.9, threats = 1, twists = 1, lamps = 0.6, hurt = 1.1, company = 0, harder = { "Head office adds a problem", "Nothing out there rests", "Hardly any light" } },
+		{ reward = 2.6, time = 0.9, threats = 1, twists = 1, lamps = 0.5, hurt = 1.15, company = 1, harder = { "A second monster", "Every hit is harder", "Even less light" } },
+		{ reward = 3.2, time = 0.88, threats = 1, twists = 2, lamps = 0.4, hurt = 1.2, company = 1, harder = { "Two problems from head office", "Still a second monster", "Less time" } },
 	} :: { Depth },
-	RewardStep = 0.25, -- for each depth after the last row
-	RewardCap = 4.5,
+	RewardStep = 0.6, -- for each depth after the last row
+	TwistEvery = 4, -- one more problem after this many depths, up to MostTwists
+	MostTwists = 4,
+	CompanyEvery = 4, -- and one more monster, up to MostCompany
+	MostCompany = 3,
+	HurtStep = 0.06, -- a hit never costs more than MostHurt times as much, so that nothing ever takes all of your health at once
+	MostHurt = 2,
 }
 
-local Treasures = require(script.Parent.Treasures)
-for kind, row in Treasures.Rows do
-	local size = Treasures.Sizes[row.index]
-	RunConfig.Loot[kind] =
-		{ name = row.name, value = row.value, odds = 0, shape = if row.trait == "Roll" then "Ball" else "Block", size = Vector3.new(size[1], size[2], size[3]), color = Color3.fromHex(Treasures.Colors[row.index]), heavy = row.trait
-			== "Heavy" }
+-- Everything that can be carried. odds are for the general things only, all others are 0 and come from somewhere special.
+local Items = require(game:GetService("ReplicatedStorage").Common.Items)
+for kind, row in Items.Rows do
+	RunConfig.Loot[kind] = {
+		name = row.name, value = row.value, odds = Items.odds(kind), shape = row.shape :: string, size = row.size, color = row.color, rarity = row.rarity,
+		food = row.food, meat = row.meat, heavy = row.heavy,
+	}
 end
 
 local Tools = require(script.Parent.Tools)
@@ -140,19 +131,49 @@ function RunConfig.lockTime(base: number, route: number): number
 	return math.max(RunConfig.DepthTime, base + RunConfig.LockBuffer, math.ceil(route * RunConfig.FairTime) + RunConfig.LockBuffer)
 end
 
+local made: { [number]: Depth } = {}
+
+-- The row for any depth. Past the table every number keeps creeping up, and the lines say what is new compared with one depth above.
 function RunConfig.depth(depth: number): Depth
 	local rows = RunConfig.Depths
-	local row = rows[math.min(depth, #rows)]
 	if depth <= #rows then
-		return row
+		return rows[math.max(1, depth)]
+	elseif made[depth] then
+		return made[depth]
 	end
-	local deeper = table.clone(row)
-	deeper.reward = math.min(RunConfig.RewardCap, row.reward + RunConfig.RewardStep * (depth - #rows))
-	return deeper
+	local last, more = rows[#rows], depth - #rows
+	local row = table.clone(last)
+	row.reward = last.reward + RunConfig.RewardStep * more
+	row.time = math.max(RunConfig.MinTime, last.time - 0.01 * more)
+	row.lamps = math.max(0.1, last.lamps - 0.04 * more)
+	row.hurt = math.min(RunConfig.MostHurt, last.hurt + RunConfig.HurtStep * more)
+	row.twists = math.min(RunConfig.MostTwists, last.twists + more // RunConfig.TwistEvery)
+	row.company = math.min(RunConfig.MostCompany, last.company + (more + 2) // RunConfig.CompanyEvery) -- never in the same step as a problem
+	local before, lines = RunConfig.depth(depth - 1), {}
+	if row.company > before.company then
+		table.insert(lines, `{row.company + 1} monsters`)
+	end
+	if row.twists > before.twists then
+		table.insert(lines, `{row.twists} problems from head office`)
+	end
+	for _, line in { "Everything out there is faster", if row.hurt > before.hurt then "Every hit is harder" else "Nobody has ever come back", if row.lamps > before.lamps - 0.001 then "It is dark" else "Even less light" } do
+		if #lines < 3 then
+			table.insert(lines, line)
+		end
+	end
+	row.harder = lines
+	made[depth] = row
+	return row
 end
 
+-- The least anybody gets for a failed run.
 function RunConfig.consolation(depth: number): number
-	return RunConfig.Consolation + RunConfig.ConsolationStep * (depth - 1)
+	return RunConfig.Consolation + RunConfig.ConsolationStep * (math.min(depth, 10) - 1)
+end
+
+-- What each of a crew takes home from a failed run: every item is gone, the money they had earned with their contracts is not.
+function RunConfig.failed(depth: number, pot: number, crew: number): number
+	return math.max(RunConfig.consolation(depth), pot // math.max(1, crew))
 end
 
 return RunConfig

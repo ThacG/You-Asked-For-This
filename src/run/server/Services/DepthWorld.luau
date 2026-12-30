@@ -80,8 +80,11 @@ function World.guard(ctx: any, part: BasePart, prompt: ProximityPrompt, act: (Pl
 			ctx.access.holds[p].selection = prompt.ObjectText
 		end
 	end)
-	prompt.PromptButtonHoldEnded:Connect(function(p)
-		Access.cancel(ctx.access, p, prompt)
+	prompt.PromptButtonHoldEnded:Connect(function(p) -- for a full hold this arrives just before Triggered, which still needs it
+		local hold = ctx.access.holds[p]
+		if hold and os.clock() - hold.at < prompt.HoldDuration - 0.12 then
+			Access.cancel(ctx.access, p, prompt)
+		end
 	end)
 	prompt.Triggered:Connect(function(p)
 		local hold = ctx.access.holds[p]

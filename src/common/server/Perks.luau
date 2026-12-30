@@ -1,0 +1,463 @@
+--!strict
+-- A player's profile while they are here, in the lobby and on a run. Reads it when they arrive and turns it into attributes, so that no
+-- other code has to know what a shop or a pass is: Perk... (helps), Set... (settings), Equip... (looks), Pass... and Bag... (supplies).
+-- It also takes changed settings, and tells the client about its own profile. The list of attributes is in docs/plans/LOBBY_SYSTEM.md.
+local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Bank = require(script.Parent.Bank)
+local PassDesk = require(script.Parent.PassDesk)
+local Profile = require(script.Parent.Profile)
+local Settings = require(ReplicatedStorage.Common.Settings)
+local Shop = require(ReplicatedStorage.Common.Shop)
+local Vault = require(script.Parent.Vault)
+
+local Perks = {}
+
+type Guest = {
+	userId: number, profile: Shop.Profile, coins: number, loaded: boolean,
+	run: string?, packed: boolean, -- which run they are on, and whether the bag has been unpacked for it
+	pending: { [string]: any }, dueAt: number, saving: boolean, -- settings that are not saved yet
+	asked: { number },
+}
+local guests: { [Player]: Guest } = {}
+local where, started = "Lobby", false
+local office: Folder?
+local writes = 0 -- on their way to Roblox
+
+local WAIT = 4 -- seconds a changed setting waits for others before it is saved
+local HURT, SNACK = 35, 45 -- the biscuit is eaten below this health, and gives this much
+
+-- The folder both sides talk through. Made when somebody first asks for it.
+function Perks.office(): Folder
+	if not office then
+		local folder = Instance.new("Folder")
+		folder.Name = "Office"
+		for _, name in { "Settings", "News" } do
+			local remote = Instance.new("RemoteEvent")
+			remote.Name, remote.Parent = name, folder
+		end
+		folder.Parent = ReplicatedStorage
+		office = folder
+	end
+	return office :: Folder
+end
+
+local function news(player: Player, what: string, value: any)
+	if player.Parent then
+		(Perks.office():FindFirstChild("News") :: RemoteEvent):FireClient(player, what, value)
+	end
+end
+
+-- What the owner may see of their own profile.
+function Perks.view(player: Player): { [string]: any }
+	local guest = guests[player]
+	local profile = if guest then guest.profile else Shop.fill(nil)
+	local passes, bag = PassDesk.owned(player), {}
+	for id, on in profile.bag do
+		bag[id] = on and (profile.supplies[id] or 0) > 0
+	end
+	local coins = if guest then guest.coins else 0
+	return { cash = Profile.purse(profile, coins), earned = coins, owned = profile.owned, supplies = profile.supplies, bag = bag, equipped = Shop.worn(profile, passes), passes = passes, stats = profile.stats }
+end
+
+local function money(player: Player, guest: Guest)
+	if where == "Lobby" and player.Parent then
+		local stats = player:FindFirstChild("leaderstats") or Instance.new("Folder")
+		local cash = stats:FindFirstChild("Cash") or Instance.new("IntValue")
+		stats.Name, cash.Name = "leaderstats", "Cash";
+		(cash :: IntValue).Value = Profile.purse(guest.profile, guest.coins)
+		cash.Parent, stats.Parent = stats, player
+	end
+end
+
+local RAINBOW = { "FF6B6B", "FFC14D", "F8F272", "6BE88A", "62B8FF", "B78CFF" }
+local function colours(item: Shop.Item): ColorSequence
+	if item.color == "Rainbow" then
+		local points = {}
+		for index, hex in RAINBOW do
+			points[index] = ColorSequenceKeypoint.new((index - 1) / (#RAINBOW - 1), Color3.fromHex(hex))
+		end
+		return ColorSequence.new(points)
+	end
+	local first = Color3.fromHex(item.color :: string)
+	return ColorSequence.new(first, if item.color2 then Color3.fromHex(item.color2) else first)
+end
+
+-- The ribbon behind somebody. Every client may hide it by its tag.
+local function dress(player: Player)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root or not root:IsA("BasePart") then
+		return
+	end
+	local item = Shop.get(player:GetAttribute("EquipTrail"))
+	local old = root:FindFirstChild("StyleTrail")
+	if old and old:GetAttribute("Item") == (item and item.id) then
+		return
+	end
+	for _, name in { "StyleTrail", "StyleTrailTop", "StyleTrailLow" } do
+		local piece = root:FindFirstChild(name)
+		if piece then
+			piece:Destroy()
+		end
+	end
+	if not item then
+		return
+	end
+	local top, low, trail = Instance.new("Attachment"), Instance.new("Attachment"), Instance.new("Trail")
+	top.Name, top.Position, top.Parent = "StyleTrailTop", Vector3.new(0, 0.7, 0.5), root
+	low.Name, low.Position, low.Parent = "StyleTrailLow", Vector3.new(0, -0.9, 0.5), root
+	trail.Name, trail.Attachment0, trail.Attachment1, trail.Color = "StyleTrail", top, low, colours(item)
+	trail.Lifetime, trail.MinLength, trail.LightEmission, trail.LightInfluence, trail.FaceCamera = 0.7, 0.15, 0.25, 0.6, false
+	trail.Transparency = NumberSequence.new(0.35, 1)
+	trail.WidthScale = NumberSequence.new(1, 0.25)
+	trail:SetAttribute("Item", item.id)
+	trail:SetAttribute("Owner", player.UserId)
+	trail:AddTag("StyleTrail")
+	trail.Parent = root
+end
+
+local function source(player: Player, guest: Guest): Shop.Source
+	local pack = guest.profile.pack
+	return { profile = guest.profile, passes = PassDesk.owned(player), pack = if guest.run and pack and pack.run == guest.run then pack else nil }
+end
+
+local function set(on: Instance, name: string, value: any)
+	if on:GetAttribute(name) ~= value then
+		on:SetAttribute(name, value)
+	end
+end
+
+-- Writes down everything that follows from who is here and what they have. Cheap, so it is done for everybody after every change.
+local function apply()
+	local crew, order = {}, {}
+	for player, guest in guests do
+		if where == "Run" then
+			table.insert(crew, source(player, guest))
+		end
+		table.insert(order, player)
+	end
+	for player, guest in guests do
+		local me = source(player, guest)
+		for name, value in Shop.perks(me, if where == "Run" then crew else { me }) do
+			set(player, name, value)
+		end
+		local worn = Shop.worn(guest.profile, me.passes)
+		for _, slot in Shop.Slots do
+			if not table.find(Shop.Cabin, slot) then
+				set(player, "Equip" .. slot, worn[slot])
+			end
+		end
+		for pass, has in me.passes do
+			set(player, "Pass" .. pass, if has then true else nil)
+		end
+		for _, id in Shop.Moments do
+			set(player, "Bag" .. id, if me.pack and (me.pack.items[id] or 0) > 0 then me.pack.items[id] else nil)
+		end
+		set(player, "ProfileReady", guest.loaded or nil)
+		dress(player)
+	end
+	if where == "Run" then -- the lowest seat with something for a spot decides
+		table.sort(order, function(a, b)
+			local x, y = a:GetAttribute("Seat") or 99, b:GetAttribute("Seat") or 99
+			return if x == y then a.UserId < b.UserId else x < y
+		end)
+		for _, slot in Shop.Cabin do
+			local choice: string?
+			for _, player in order do
+				choice = choice or Shop.worn(guests[player].profile, PassDesk.owned(player))[slot]
+			end
+			set(Perks.office(), "Cabin" .. slot, choice)
+		end
+	end
+end
+
+local function showSettings(player: Player, guest: Guest)
+	for id, value in Settings.all(guest.profile.settings) do
+		local mine = guest.pending[id]
+		set(player, "Set" .. id, if mine == nil then value else mine)
+	end
+end
+
+-- A newer state of somebody's profile, right after it was saved. A slower answer must not bring back the past, nor a supply that was
+-- used a moment ago.
+function Perks.update(player: Player, profile: Shop.Profile?, coins: number?)
+	local guest = guests[player]
+	if not guest then
+		return
+	end
+	if profile and profile.rev >= guest.profile.rev then
+		local old, new = guest.profile.pack, profile.pack
+		if old and new and old.run == new.run then
+			for id, left in old.items do
+				new.items[id] = math.min(new.items[id] or 0, left)
+			end
+		end
+		guest.profile = profile
+	end
+	guest.coins = math.max(guest.coins, coins or 0)
+	money(player, guest)
+	apply()
+end
+
+function Perks.tell(player: Player)
+	news(player, "View", Perks.view(player))
+end
+
+-- Reads money and profile again and tells the client. Yields. Returns what the bank holds, or nil when Roblox did not answer.
+function Perks.refresh(player: Player): Bank.Account?
+	local ok, account = pcall(Bank.read, player.UserId)
+	local good, profile = pcall(Profile.read, player.UserId)
+	if ok and good then
+		Perks.update(player, profile, account.coins)
+		Perks.tell(player)
+		return account
+	end
+	return nil
+end
+
+-- Settings --------------------------------------------------------------------------------------------------------------------------
+
+local function save(guest: Guest): boolean
+	if guest.saving or not next(guest.pending) then
+		return false
+	end
+	local list = guest.pending
+	guest.pending, guest.saving = {}, true
+	writes += 1
+	local ok, result = pcall(Profile.settings, guest.userId, list)
+	writes -= 1
+	guest.saving = false
+	if ok then
+		if result.rev > guest.profile.rev then
+			guest.profile.settings = result.settings
+		end
+	else
+		warn("[Perks] settings could not be saved:", result)
+		for id, value in list do
+			if guest.pending[id] == nil then -- a newer choice wins
+				guest.pending[id] = value
+			end
+		end
+		guest.dueAt = os.clock() + 15
+	end
+	return ok
+end
+
+local function onSetting(player: Player, id: any, value: any)
+	local guest = guests[player]
+	if not guest then
+		return
+	end
+	local now = os.clock()
+	while guest.asked[1] and now - guest.asked[1] > 2 do
+		table.remove(guest.asked, 1)
+	end
+	local good = Settings.clean(id, value)
+	if #guest.asked >= 20 or good == nil then
+		return
+	end
+	table.insert(guest.asked, now)
+	guest.pending[id] = good
+	guest.dueAt = now + WAIT
+	set(player, "Set" .. id, good)
+end
+
+-- Before a teleport, so that the next place reads what was just chosen. Yields, but never long.
+function Perks.flush(players: { Player })
+	local open = 0
+	for _, player in players do
+		local guest = guests[player]
+		if guest and (guest.saving or next(guest.pending)) then
+			open += 1
+			task.spawn(function()
+				while guest.saving do
+					task.wait(0.1)
+				end
+				save(guest)
+				open -= 1
+			end)
+		end
+	end
+	local limit = os.clock() + 5
+	while open > 0 and os.clock() < limit do
+		task.wait(0.05)
+	end
+end
+
+-- Supplies ---------------------------------------------------------------------------------------------------------------------------
+
+-- The player is aboard this run: their bag comes along. Yields. Asking again for the same run changes nothing.
+function Perks.pack(player: Player, runId: string)
+	while started and player.Parent and not (guests[player] and PassDesk.known(player)) do -- a packed lunch comes with a pass
+		task.wait(0.2)
+	end
+	local guest = guests[player]
+	if not guest or (guest.run == runId and guest.packed) then
+		return
+	end
+	guest.run, guest.packed = runId, false
+	for try = 1, 3 do
+		local ok, result = pcall(Profile.pack, player.UserId, runId, PassDesk.owned(player))
+		if guests[player] ~= guest or guest.run ~= runId then
+			return
+		elseif ok then
+			guest.packed = true
+			Perks.update(player, result)
+			news(player, "View", Perks.view(player))
+			return
+		end
+		warn("[Perks] the bag could not be packed:", result)
+		task.wait(try * 10)
+	end
+end
+
+-- Uses up one supply. True only once. Does not yield: the save follows, and if it is lost the player keeps a snack, which hurts nobody.
+function Perks.use(player: Player, id: string): boolean
+	local guest = guests[player]
+	local run = guest and guest.run
+	if not guest or not run or not guest.packed or not Shop.use(guest.profile, run, id) then
+		return false
+	end
+	apply()
+	news(player, "Used", id)
+	writes += 1
+	task.spawn(function()
+		local ok, problem = pcall(Profile.use, player.UserId, run, id)
+		writes -= 1
+		if not ok then
+			warn("[Perks] a used supply could not be written down:", problem)
+		end
+	end)
+	return true
+end
+
+local function snack(player: Player, humanoid: Humanoid)
+	humanoid.HealthChanged:Connect(function(health)
+		if where == "Run" and health > 0 and health < HURT and (player:GetAttribute("BagBiscuit") or 0) > 0 and Perks.use(player, "Biscuit") then
+			humanoid.Health = math.min(humanoid.MaxHealth, health + SNACK)
+		end
+	end)
+end
+
+-- Coming and going -------------------------------------------------------------------------------------------------------------------
+
+Perks.Loaded = nil :: ((Player, Shop.Profile, number) -> ())? -- called once per player, when their profile has been read
+
+local function arrive(player: Player)
+	if guests[player] then
+		return
+	end
+	local guest: Guest = { userId = player.UserId, profile = Shop.fill(nil), coins = 0, loaded = false, run = nil, packed = false, pending = {}, dueAt = 0, saving = false, asked = {} }
+	guests[player] = guest
+	showSettings(player, guest)
+	apply()
+	local function character(model: Model)
+		local humanoid = model:WaitForChild("Humanoid", 20)
+		if humanoid and humanoid:IsA("Humanoid") then
+			snack(player, humanoid)
+		end
+		if model:WaitForChild("HumanoidRootPart", 20) then
+			dress(player)
+		end
+	end
+	player.CharacterAdded:Connect(character)
+	if player.Character then
+		task.spawn(character, player.Character)
+	end
+	task.spawn(function()
+		if PassDesk.check(player) then
+			apply()
+			news(player, "View", Perks.view(player))
+		end
+	end)
+	local gift = if Vault.IsStandIn then workspace:GetAttribute("DevCoins") else nil -- Studio only
+	if type(gift) == "number" then
+		Bank.pay(player.UserId, "DevCoins", gift)
+	end
+	while guests[player] == guest do
+		local ok, account = pcall(Bank.read, player.UserId)
+		local good, profile = pcall(Profile.read, player.UserId)
+		if guests[player] ~= guest then
+			return
+		elseif ok and good then
+			guest.loaded = true
+			Perks.update(player, profile, account.coins)
+			showSettings(player, guest)
+			news(player, "View", Perks.view(player))
+			if Perks.Loaded then
+				task.spawn(Perks.Loaded, player, profile, account.coins)
+			end
+			return
+		end
+		warn("[Perks] the profile of", player.UserId, "could not be read:", if ok then profile else account)
+		task.wait(10)
+	end
+end
+
+local function leave(player: Player)
+	local guest = guests[player]
+	guests[player] = nil
+	PassDesk.forget(player)
+	if guest then
+		apply()
+		while guest.saving do
+			task.wait(0.1)
+		end
+		for _ = 1, 2 do
+			if not save(guest) and next(guest.pending) then
+				task.wait(3)
+			end
+		end
+	end
+end
+
+-- Once per server. place: "Lobby" or "Run".
+function Perks.start(place: string)
+	if started then
+		return
+	end
+	started, where = true, place;
+	(Perks.office():FindFirstChild("Settings") :: RemoteEvent).OnServerEvent:Connect(onSetting)
+	PassDesk.start(function(player, bought)
+		apply()
+		news(player, "View", Perks.view(player))
+		if bought then
+			news(player, "Pass", bought)
+		end
+	end)
+	Players.PlayerAdded:Connect(arrive)
+	Players.PlayerRemoving:Connect(leave)
+	for _, player in Players:GetPlayers() do
+		task.spawn(arrive, player)
+	end
+	task.spawn(function()
+		while true do
+			task.wait(1)
+			for _, guest in guests do
+				if next(guest.pending) and os.clock() >= guest.dueAt then
+					task.spawn(save, guest)
+				end
+			end
+		end
+	end)
+	game:BindToClose(function()
+		for _, guest in guests do
+			task.spawn(save, guest)
+		end
+		task.wait(0.5)
+		local limit = os.clock() + 20
+		while writes > 0 and os.clock() < limit do
+			task.wait(0.1)
+		end
+	end)
+end
+
+-- For purchases and other tickets that must never repeat.
+function Perks.ticket(): string
+	return HttpService:GenerateGUID(false)
+end
+
+return Perks

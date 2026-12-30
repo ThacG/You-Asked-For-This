@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Client = script.Parent.Parent
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Objectives = require(ReplicatedStorage.Run:WaitForChild("Objectives"))
 local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -45,13 +46,19 @@ local function board(part: BasePart): () -> ()
 			end
 			return
 		end
-		lines[1].Text = `{sheet.spec.objective:upper()} THE {RunText.name(sheet.spec.target):upper()}`
+		lines[1].Text = Objectives.title(sheet.task, RunText.name(sheet.spec.target):upper())
 		lines[2].Text = RunText.name(sheet.spec.location)
 		lines[3].Text = `Pay {RunText.money(sheet.pay)}`
 		lines[4].Text = `Time {RunText.clock(sheet.seconds)}`
-		for i = 1, 2 do
-			local twist = sheet.twists[i]
-			lines[4 + i].Text = if twist then `! {RunText.Twists[twist].name}` else ""
+		local worries = {}
+		for _, twist in sheet.twists do
+			table.insert(worries, RunText.Twists[twist].name)
+		end
+		for _, id in sheet.company or {} do
+			table.insert(worries, `{RunText.name(id):upper()} TOO`)
+		end
+		for i = 1, 2 do -- there is room for two
+			lines[4 + i].Text = if i == 2 and #worries > 2 then `! AND {#worries - 1} MORE` elseif worries[i] then `! {worries[i]}` else ""
 		end
 	end
 end
@@ -79,11 +86,11 @@ local function status(part: BasePart): () -> ()
 	return function()
 		local now, sheet = State.get("Depth") or 1, State.list("Sheet")
 		depth.Text = tostring(now)
-		local danger = math.clamp((sheet and sheet.threats or 0) + (sheet and #sheet.twists or 0), 0, 5)
+		local danger = math.clamp((sheet and sheet.threats or 0) + (sheet and #sheet.twists or 0) + (sheet and #(sheet.company or {}) or 0), 0, 5)
 		for i, item in lamps do
 			item.set(if i <= danger then Kit.RED else Hardware.STEEL_DARK, if i <= danger then "Bang" else nil)
 		end
-		risk.Text = RunText.money((State.get("Risk") or 0) + (State.get("Pot") or 0))
+		risk.Text = RunText.money(State.get("Risk") or 0) -- what the contracts paid is safe
 		local state = DAMAGE[math.min(State.get("Damage") or 0, 3) + 1]
 		shape.Text = state[1]
 		lamp.set(Kit.Signal[state[2]], if state[2] == "good" then "Tick" else "Bang")

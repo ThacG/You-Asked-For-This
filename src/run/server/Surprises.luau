@@ -6,13 +6,14 @@ local Surprises = {}
 
 export type Kind = { warn: number, lasts: number, depth: number, needs: string?, clash: { string }? } -- depth: the first one where it may come
 export type Planned = { id: string, at: number }
-export type State = { plan: { Planned }, now: Planned?, step: string?, ends: number, last: number, free: number }
+export type State = { plan: { Planned }, now: Planned?, step: string?, ends: number, last: number, free: number, peace: number }
 
 Surprises.Gap = 45 -- seconds of peace after one is over
 Surprises.First = 35
 Surprises.End = 60 -- none starts this close to the end
 Surprises.Shortest = 70 -- contracts shorter than this have enough going on
-Surprises.Count = { 1, 2, 2, 3, 3 } -- for every depth
+Surprises.Count = { 1, 2, 2, 3, 3, 3, 4, 4, 5 } -- for every depth
+Surprises.Hurry = 4 -- seconds less peace for every depth after the third, down to a third of it
 Surprises.Order = { "PowerCut", "Quake", "Jam", "Parcel", "Bonus" }
 Surprises.Kinds = {
 	PowerCut = { warn = 3, lasts = 45, depth = 1, needs = "Lamps", clash = { "Blackout", "Fog" } }, -- comes back by itself if nobody repairs it
@@ -21,6 +22,11 @@ Surprises.Kinds = {
 	Parcel = { warn = 4, lasts = 50, depth = 1 },
 	Bonus = { warn = 0, lasts = math.huge, depth = 1 }, -- an offer, until the doors shut. It does not keep others away.
 } :: { [string]: Kind }
+
+-- Seconds of peace after one is over, at this depth.
+function Surprises.peace(depth: number): number
+	return math.max(Surprises.Gap / 3, Surprises.Gap - Surprises.Hurry * math.max(0, depth - 3))
+end
 
 function Surprises.fits(id: string, depth: number, has: { [string]: boolean }, twists: { string }): boolean
 	local kind = Surprises.Kinds[id]
@@ -57,17 +63,17 @@ function Surprises.plan(seed: number, depth: number, seconds: number, has: { [st
 		at += random:NextNumber(0, math.min(spare, 40))
 		table.insert(list, { id = id, at = at })
 		local kind = Surprises.Kinds[id]
-		at += kind.warn + (if kind.lasts == math.huge then 0 else kind.lasts) + Surprises.Gap
+		at += kind.warn + (if kind.lasts == math.huge then 0 else kind.lasts) + Surprises.peace(depth)
 	end
 	return list
 end
 
-function Surprises.new(plan: { Planned }, now: number, seconds: number): State
+function Surprises.new(plan: { Planned }, now: number, seconds: number, depth: number?): State
 	local list = {}
 	for _, item in plan do
 		table.insert(list, { id = item.id, at = now + item.at })
 	end
-	return { plan = list, now = nil, step = nil, ends = 0, last = now + seconds - math.min(Surprises.End, seconds * 0.4), free = 0 }
+	return { plan = list, now = nil, step = nil, ends = 0, last = now + seconds - math.min(Surprises.End, seconds * 0.4), free = 0, peace = Surprises.peace(depth or 1) }
 end
 
 -- Call often. Returns "warn", "start" or "stop" and which one, when something just happened.
@@ -104,7 +110,7 @@ end
 
 -- Over, by itself or because the crew dealt with it.
 function Surprises.stop(state: State, now: number)
-	state.now, state.step, state.free = nil, nil, now + Surprises.Gap
+	state.now, state.step, state.free = nil, nil, now + state.peace
 end
 
 return Surprises

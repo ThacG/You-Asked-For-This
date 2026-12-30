@@ -54,7 +54,7 @@ local function people(now: Scene, clock: number): { Giant.Person }
 	local echo = if table.find(now.sheet.twists, "Echoes") then RunConfig.Echo else 1
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if not root or CapsuleService.Contains(root.Position) then
+		if not root or CapsuleService.Contains(root.Position) or player:GetAttribute("Sheltered") then
 			now.before[player] = nil
 			continue
 		end

@@ -4,17 +4,22 @@ return function(run: any)
 	local names, catches, n = {}, {}, 0
 	for place, list in T.List do
 		assert(#list == 6)
+		local seen = {}
 		for i, kind in list do
 			local r = T.Rows[kind]
-			assert(r.place == place and not names[r.name] and r.trait == T.Traits[i])
+			assert(r.place == place and not names[r.name] and not seen[r.trait])
 			assert(C.Loot[kind].odds == 0 and C.Loot[kind].value == r.value)
-			assert((T.drop(kind, 20) < 20) == (i == 1))
+			assert((T.drop(kind, 20) < 20) == (r.trait == "Fragile"), kind)
+			seen[r.trait] = true
 			names[r.name] = true
 			n += 1
-			if i == 6 then
-				assert(r.catch and not catches[r.catch] and r.value == C.ContractPay)
+			if r.trait == "Treasure" then
+				assert(r.catch and not catches[r.catch], kind)
 				catches[r.catch] = true
 			end
+		end
+		for _, trait in T.Traits do
+			assert(seen[trait], `{place} has nothing {trait}`)
 		end
 		for seed = 1, 150 do
 			local rolls = T.roll(place, seed, 12)
@@ -47,5 +52,5 @@ return function(run: any)
 		assert(saved.value == 10 and actual == report.Loot + report.Treasure + report.Trophies + report.Target + report.Jobs)
 		assert(actual / base > 2.35 and actual / base < 2.65, tostring(actual / base))
 	end
-	return "80 exclusive items, 16 unique catches, 2400 rolls"
+	return "96 items of their own, 16 unique catches, 2400 rolls"
 end

@@ -13,11 +13,12 @@ local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
+local Mutations = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Mutations")) :: any
 local PartyText = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("PartyText"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
 local RunText = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunText"))
 
-type Kept = { i: number, k: string, v: number }
+type Kept = { i: number, k: string, v: number, m: { string }? }
 local StallController = {}
 local WORDS = PartyText.Buyer
 local WIDE, HIGH = 800, 345
@@ -34,6 +35,7 @@ local rows: { { name: TextLabel, price: TextLabel } } = {}
 local stash: { Kept } = {}
 local picked: { [number]: boolean } = {}
 local coins, page, waiting = 0, 1, false
+local note, pointed = WORDS.hint, 0 -- what the paper at the bottom says, and the compartment somebody points at
 local openedAt = Vector3.zero
 local nod = -10 -- when the raccoon last bought something
 local context = Instance.new("InputContext")
@@ -48,18 +50,23 @@ local function kindOf(thing: Kept): string
 	return if RunConfig.Loot[thing.k] then thing.k else "Parcel"
 end
 
+local function odd(thing: Kept): { string }
+	return Mutations.clean(thing.m)
+end
+
 local function receipt(): (number, number)
 	local sum, count = 0, 0
 	local order: { string } = {}
-	local groups: { [string]: { n: number, v: number } } = {}
+	local groups: { [string]: { n: number, v: number, rich: string } } = {}
 	for _, thing in stash do
 		if picked[thing.i] then
 			sum += thing.v
 			count += 1
-			local name = RunConfig.Loot[kindOf(thing)].name
+			local kind = kindOf(thing)
+			local name = Mutations.title(RunConfig.Loot[kind].name, odd(thing))
 			local group = groups[name]
 			if not group then
-				group = { n = 0, v = 0 }
+				group = { n = 0, v = 0, rich = Mutations.rich(RunConfig.Loot[kind].name, kind, odd(thing), true) }
 				groups[name] = group
 				table.insert(order, name)
 			end
@@ -78,7 +85,7 @@ local function receipt(): (number, number)
 			row.name.Text, row.price.Text = WORDS.more:format(#order - i + 1), RunText.money(rest)
 		elseif name then
 			local group = groups[name]
-			row.name.Text, row.price.Text = if group.n > 1 then `{name}  ×{group.n}` else name, RunText.money(group.v)
+			row.name.Text, row.price.Text = if group.n > 1 then `{group.n}× {group.rich}` else group.rich, RunText.money(group.v)
 		end
 	end
 	if count == 0 then
@@ -92,11 +99,13 @@ local function draw()
 	page = math.clamp(page, 1, last)
 	for i, cell in cells do
 		local thing = stash[(page - 1) * PAGE + i]
-		cell.bay.set(if thing then kindOf(thing) else nil, if thing then thing.v else nil)
+		cell.bay.set(if thing then kindOf(thing) else nil, if thing then thing.v else nil, nil, if thing then odd(thing) else nil)
 		local on = thing ~= nil and picked[thing.i] == true
 		cell.bay.mark(on)
 		cell.lamp.base.Visible = on
 	end
+	local over = stash[(page - 1) * PAGE + pointed]
+	hint.Text = if pointed > 0 and over then Hardware.about(kindOf(over), odd(over)) else note
 	local sum, count = receipt()
 	title.Text = `{WORDS.crate}  {#stash}`
 	pages.Text = `{page}/{last}`
@@ -118,8 +127,8 @@ local function set(on: boolean)
 		local body = root()
 		openedAt = if body then body.Position else Vector3.zero
 		table.clear(picked)
-		page, waiting = 1, false
-		hint.Text = WORDS.hint
+		page, waiting, pointed = 1, false, 0
+		note = WORDS.hint
 		draw()
 	end
 end
@@ -144,6 +153,18 @@ local function build(gui: ScreenGui)
 		lamp.set(Kit.YELLOW, "Tick")
 		lamp.base.Visible = false
 		cells[i] = { bay = bay, lamp = lamp }
+		for event, on in { MouseEnter = true, MouseLeave = false, SelectionGained = true, SelectionLost = false } do
+			(bay.face :: any)[event]:Connect(function()
+				if on then
+					pointed = i
+				elseif pointed == i then
+					pointed = 0
+				end
+				if panel.Visible then
+					draw()
+				end
+			end)
+		end
 	end
 	local function turn(words: string, x: number, step: number): TextButton
 		local button = Kit.button(crate, words, x, 231, 54, 38, Kit.IVORY, INK, 24, function()
@@ -183,7 +204,7 @@ local function build(gui: ScreenGui)
 		local y = 51 + (i - 1) * 20
 		local name = Kit.text(paper, "", 16, y, 164, 19, 14, INK, nil, Kit.BOLD)
 		local price = Kit.text(paper, "", 180, y, 56, 19, 14, INK, Enum.TextXAlignment.Right, Kit.BOLD)
-		name.ZIndex, price.ZIndex = 5, 5
+		name.ZIndex, price.ZIndex, name.RichText = 5, 5, true
 		rows[i] = { name = name, price = price }
 	end
 	rule(177)
@@ -213,14 +234,14 @@ local function build(gui: ScreenGui)
 	end);
 	(sell.Parent :: Frame).ZIndex = 4
 
-	local note = Hardware.paper(panel, WIDE / 2 - 230, HIGH - 30, 460, 27)
-	note.ZIndex = 5
-	for i, x in { 12, 448 } do
-		Hardware.screw(note, UDim2.fromOffset(x, 13), 8, i * 40, 5)
+	local paperNote = Hardware.paper(panel, WIDE / 2 - 310, HIGH - 30, 620, 27)
+	paperNote.ZIndex = 5
+	for i, x in { 12, 608 } do
+		Hardware.screw(paperNote, UDim2.fromOffset(x, 13), 8, i * 40, 5)
 	end
-	hint = Kit.text(note, "", 22, 0, 290, 27, 15, INK, nil, Kit.BOLD)
-	purse = Kit.text(note, "", 312, 0, 126, 27, 15, Color3.fromHex("17694A"), Enum.TextXAlignment.Right)
-	hint.ZIndex, purse.ZIndex = 5, 5
+	hint = Kit.text(paperNote, "", 22, 0, 450, 27, 15, INK, nil, Kit.BOLD)
+	purse = Kit.text(paperNote, "", 472, 0, 126, 27, 15, Color3.fromHex("17694A"), Enum.TextXAlignment.Right)
+	hint.ZIndex, purse.ZIndex, hint.RichText = 5, 5, true
 	local close = Hardware.round(panel, "Close", "Cross", 58, function()
 		set(false)
 	end)
@@ -291,7 +312,7 @@ function StallController.Start()
 	remote.OnClientEvent:Connect(function(what: string, list: { Kept }?, money: number?, earned: number?, count: number?)
 		if what == "Failed" then
 			waiting = false
-			hint.Text = WORDS.failed
+			note = WORDS.failed
 			draw()
 			return
 		end
@@ -302,7 +323,7 @@ function StallController.Start()
 			waiting = false
 			table.clear(picked)
 			if earned and count and count > 0 then
-				hint.Text = WORDS.sold:format(count, RunText.money(earned))
+				note = WORDS.sold:format(count, RunText.money(earned))
 				nod = os.clock()
 				Sfx.play("CoinJingle", 0.7)
 			end

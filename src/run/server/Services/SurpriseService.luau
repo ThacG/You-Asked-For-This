@@ -31,11 +31,11 @@ local function tell(reason: string, detail: any?)
 	end
 end
 
-local function outside(): { BasePart }
+local function outside(): { BasePart } -- without whoever is in the tomb of the desert, far away from the map
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) then
+		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Sheltered") then
 			table.insert(list, root)
 		end
 	end
@@ -275,7 +275,7 @@ end
 function SurpriseService.Open(clock: number, seconds: number)
 	local now = job
 	if now then
-		now.state = Surprises.new(now.plan, clock, seconds)
+		now.state = Surprises.new(now.plan, clock, seconds, now.sheet.depth)
 	end
 end
 

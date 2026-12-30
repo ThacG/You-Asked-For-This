@@ -1,6 +1,7 @@
 --!strict
 -- Music, room tone, the coffee and the launches. Launch sounds follow the same clock as the launch effect.
 local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 
@@ -8,6 +9,8 @@ local Lobby = ReplicatedStorage:WaitForChild("Lobby")
 local RoomConfig = require(Lobby:WaitForChild("RoomConfig"))
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local SoundIds = require(Lobby:WaitForChild("SoundIds"))
+local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
+local Settings = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Settings"))
 
 local SoundController = {}
 local LEAD, IGNITION, LAND = 0.2, 2.7, 10.5 -- the same times as vfx/CapsuleLaunch
@@ -18,9 +21,19 @@ local function wire(from: Instance, to: Instance)
 	item.Parent = from -- goes away together with a finished player
 end
 
-local function player(id: string, volume: number, parent: Instance, looping: boolean): AudioPlayer
+-- setting: the slider it listens to. Loops follow it while they play, a short sound keeps what it started with.
+local function player(id: string, volume: number, parent: Instance, looping: boolean, setting: string?): AudioPlayer
 	local item = Instance.new("AudioPlayer")
-	item.Volume, item.Looping = volume, looping
+	local slider = setting or "Effects"
+	local function level()
+		item.Volume = volume * Settings.of(Players.LocalPlayer, slider) / 100
+	end
+	item.Looping = looping
+	if looping then
+		Obey.follow({ slider }, level)
+	else
+		level()
+	end
 	Art.hear(item, id, SoundIds.Folder)
 	item.Parent = parent
 	return item
@@ -84,8 +97,8 @@ end
 function SoundController.Start()
 	local out = Instance.new("AudioDeviceOutput")
 	out.Name, out.Parent = "LobbyOutput", SoundService
-	for _, v in { { SoundIds.Music, 0.32 }, { SoundIds.Room, 0.22 } } :: { { any } } do
-		local item = player(v[1], v[2], out, true)
+	for _, v in { { SoundIds.Music, 0.32, "Music" }, { SoundIds.Room, 0.22, "Effects" } } :: { { any } } do
+		local item = player(v[1], v[2], out, true, v[3])
 		wire(item, out)
 		item:Play()
 	end

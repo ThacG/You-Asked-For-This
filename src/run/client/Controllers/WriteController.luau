@@ -10,6 +10,7 @@ local Client = script.Parent.Parent
 local Blanks = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Blanks"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Objectives = require(ReplicatedStorage.Run:WaitForChild("Objectives"))
 local RunConfig = require(ReplicatedStorage.Run:WaitForChild("RunConfig"))
 local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -178,6 +179,9 @@ end
 type Row = { base: Frame, lead: TextLabel, word: TextLabel, note: TextLabel, by: TextLabel, strike: Frame, stamp: Frame }
 local paper: Frame, slip: Frame, foot: Frame, pay: TextLabel, depthText: TextLabel, skip: TextButton
 local LINE = 39 -- the height of one printed line
+local SMALL = 21 -- and of two short ones side by side
+local ROOM = 2 -- this many extra lines from head office are printed in full. More of them share their lines, so that the paper still fits a phone
+local MOST = #Blanks.Order + RunConfig.MostTwists + RunConfig.MostCompany
 local rows: { Row } = {}
 local printed = 0
 
@@ -190,7 +194,7 @@ local function buildPaper()
 	box(rail, 8, 8, 596, 12, Hardware.INK, 5)
 	slip = Hardware.paper(paper, 46, 38, 588, 10, 34, false)
 	slip.ZIndex, slip.ClipsDescendants = 3, false
-	for i = 1, #Blanks.Order + 2 do
+	for i = 1, MOST do
 		local base = box(slip, 14, 8 + (i - 1) * LINE, 560, LINE - 2, Kit.PAPER)
 		base.BackgroundTransparency, base.ZIndex = 1, 4
 		local row = {
@@ -219,12 +223,37 @@ local function buildPaper()
 	end)
 end
 
-local function writeRow(row: Row, line: any, index: number, seed: number)
+-- Where line i stands: x, y, whether it is a short one, and where the paper ends below it.
+local function spot(lines: { any }, i: number): (number, number, boolean, number)
+	local own = #Blanks.Order
+	if i <= own or #lines - own <= ROOM then
+		return 14, 8 + (i - 1) * LINE, false, 10 + i * LINE
+	end
+	local at = i - own - 1
+	local y = 8 + own * LINE + at // 2 * SMALL
+	return 14 + at % 2 * 282, y, true, y + SMALL + 2
+end
+
+-- The same row prints a line in full or a short one, because every contract uses it again.
+local function shape(row: Row, x: number, y: number, short: boolean)
+	row.base.Position, row.base.Size = UDim2.fromOffset(x, y), UDim2.fromOffset(if short then 278 else 560, if short then SMALL else LINE - 2)
+	row.lead.Size, row.lead.TextSize = UDim2.fromOffset(if short then 92 else 146, if short then SMALL else 24), if short then 13 else 16
+	row.word.Position, row.word.Size, row.word.TextSize = UDim2.fromOffset(if short then 100 else 156, 0), UDim2.fromOffset(if short then 178 else 220, if short then SMALL else 26), if short then 17 else 25
+	row.word.TextColor3 = if short then INK_RED else Hardware.INK
+	row.note.Visible, row.by.Visible = not short, not short
+end
+
+local function writeRow(row: Row, line: any, index: number, seed: number, short: boolean)
 	local twist = RunText.Twists[line.id]
+	local task = if line.task then Objectives.row(line.task) else nil
 	if line.blank == "Office" then
-		row.lead.Text, row.word.Text, row.note.Text = "HEAD OFFICE ADDS:", twist.name, twist.tip
+		row.lead.Text, row.word.Text, row.note.Text = if short then "PROBLEM:" else "HEAD OFFICE ADDS:", twist.name, twist.tip
+	elseif line.blank == "Company" then
+		local name = RunText.name(line.id):upper()
+		row.lead.Text, row.word.Text = if short then "MONSTER:" else Blanks.lead("Monster", name, "AND ALSO", true), name
+		row.note.Text = "It heard there was work."
 	else
-		row.lead.Text, row.word.Text = Blanks.lead(line.blank, line.word), line.word
+		row.lead.Text, row.word.Text = if task then Blanks.lead(line.blank, line.word, task.lead, task.some) else Blanks.lead(line.blank, line.word), line.word
 		if twist then
 			row.note.Text = `{if line.swap then RunText.NoSuchProblem .. " " elseif line.near then "Close to: " else ""}{twist.name}. {twist.tip}`
 		elseif line.swap then
@@ -232,18 +261,19 @@ local function writeRow(row: Row, line: any, index: number, seed: number)
 		elseif line.near then
 			row.note.Text = RunText.with(RunText.Near[(seed + index) % #RunText.Near + 1], line.id)
 		else
-			row.note.Text = ""
+			row.note.Text = if task then task.line else ""
 		end
 		if line.fit and not line.swap and (not line.near or line.fit == "Swap") then -- it had to be made to fit
 			row.note.Text = if twist then `{RunText.NoSuchPlace} {twist.name}. {twist.tip}` else RunText.with(RunText.Fits[line.fit], line.id)
 		end
 	end
-	row.note.TextColor3 = if line.swap or line.fit or line.blank == "Office" then INK_RED else Color3.fromHex("17694A")
-	row.by.Text = if line.by then `by {line.by}` elseif line.blank == "Office" then "" else "by the dice"
+	local office = line.blank == "Office" or line.blank == "Company"
+	row.note.TextColor3 = if line.swap or line.fit or office then INK_RED else Color3.fromHex("17694A")
+	row.by.Text = if line.by then `by {line.by}` elseif office then "" else "by the dice"
 	row.strike.Visible = line.swap == true or line.fit == "Swap"
 	local wide = row.word.TextBounds.X / math.max(0.1, (paper:FindFirstChildOfClass("UIScale") :: UIScale).Scale)
 	row.strike.Size = UDim2.fromOffset(wide + 4, 3)
-	row.stamp.Visible = line.blank == "Monster"
+	row.stamp.Visible = line.blank == "Monster" or (line.blank == "Company" and not short)
 	row.stamp.Position = UDim2.fromOffset(156 + math.min(wide, 200) + 10, 11)
 end
 
@@ -254,13 +284,15 @@ local function drawPaper()
 		printed = 0
 		if on then
 			slip.Size = UDim2.fromOffset(588, 10)
-			foot.Position = UDim2.fromOffset(14, 10 + #sheet.lines * LINE)
+			foot.Position = UDim2.fromOffset(14, (select(4, spot(sheet.lines, #sheet.lines))))
 			pay.Text, depthText.Text = `PAYS {RunText.money(sheet.pay)}`, `DEPTH {sheet.depth}`
 			foot.Visible = false
 			for i, row in rows do
 				row.base.Visible = false
 				if sheet.lines[i] then
-					writeRow(row, sheet.lines[i], i, sheet.seed)
+					local x, y, short = spot(sheet.lines, i)
+					shape(row, x, y, short)
+					writeRow(row, sheet.lines[i], i, sheet.seed, short)
 				end
 			end
 		end
@@ -275,14 +307,15 @@ local function drawPaper()
 		printed += 1
 		rows[printed].base.Visible = true
 		foot.Visible = true -- the slip comes out line by line, with its lower edge ahead of the words
-		foot.Position = UDim2.fromOffset(14, 10 + printed * LINE)
-		local size = UDim2.fromOffset(588, 10 + printed * LINE + 56)
+		local _, _, short, below = spot(sheet.lines, printed)
+		foot.Position = UDim2.fromOffset(14, below)
+		local size = UDim2.fromOffset(588, below + 56)
 		if GuiService.ReducedMotionEnabled then
 			slip.Size = size
 		else
 			game:GetService("TweenService"):Create(slip, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = size }):Play()
 		end
-		writeRow(rows[printed], sheet.lines[printed], printed, sheet.seed) -- again, now that its width is known
+		writeRow(rows[printed], sheet.lines[printed], printed, sheet.seed, short) -- again, now that its width is known
 		Sfx.play(CLICK, if printed == upTo then 1 else 0.4, if sheet.lines[printed].blank == "Office" then 0.5 else 0.9)
 	end
 	-- Nothing left to skip once it is all there.

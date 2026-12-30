@@ -1,0 +1,238 @@
+# Lobby system
+
+Shop, gamepasses, leaderboards, invites, settings and the saved profile. This page is the interface between the rules (server, shared data) and whoever draws the screens or reads an effect.
+
+**Status:** rules, data and server side are written and tested outside Studio. No screen exists yet, and nothing in a run reads the perks yet, see [what has to be connected](#what-has-to-be-connected).
+
+| What | Where |
+| --- | --- |
+| Goods, prices, perk limits | `ReplicatedStorage.Common.Shop` |
+| Gamepasses | `ReplicatedStorage.Common.Passes` |
+| Settings and graphics levels | `ReplicatedStorage.Common.Settings` |
+| Words for every refusal and notice | `ReplicatedStorage.Lobby.OfficeText` |
+| Saved profile, live attributes, passes, boards, end of a run | `ServerScriptService.Common`: `Profile`, `Perks`, `PassDesk`, `Boards`, `Ending` |
+| Lobby remotes | `src/lobby/server/Services`: `ShopService`, `BoardService`, `RoomService` (invites) |
+| Rules of invites | `src/lobby/server/Invites.luau` |
+
+## What a screen needs
+
+Everything lives in `ReplicatedStorage.Office` (a Folder the server makes, so use WaitForChild), and the invites in `ReplicatedStorage.RoomState.Invite`.
+
+| Object | Kind | Place | For |
+| --- | --- | --- | --- |
+| `Office.Shop` | RemoteFunction | Lobby | Buying, wearing, packing, gamepasses |
+| `Office.Boards` | RemoteFunction | Lobby | Leaderboards |
+| `Office.Settings` | RemoteEvent, client to server | Both | One changed setting |
+| `Office.News` | RemoteEvent, server to client | Both | Fresh profile, bought pass, used supply |
+| `RoomState.Invite` | RemoteEvent, both ways | Lobby | Invitations |
+
+A RemoteFunction always answers with a table. `ok` says whether it worked, `reason` why not. Wrap the call in pcall anyway. Every reason has its words in `OfficeText.Reasons[reason]`.
+
+### The profile
+
+What `Office.Shop` returns and `Office.News` sends:
+
+```lua
+type View = {
+	cash: number,                       -- money that can be spent
+	earned: number,                     -- all money ever earned
+	owned: { [string]: number },        -- item ID -> level (1 for looks)
+	supplies: { [string]: number },     -- supply ID -> how many at home
+	bag: { [string]: boolean },         -- supplies that come along on the next run, 3 kinds at most
+	equipped: { [string]: string },     -- slot -> item ID, only what is really worn
+	passes: { [string]: boolean },      -- pass ID (our name) -> has it now
+	stats: { depth: number, contracts: number, objectives: number, bestRun: number, runs: number, wins: number },
+}
+```
+
+### Office.Shop
+
+| Call | Answer |
+| --- | --- |
+| `InvokeServer("Open")` | `{ ok = true, view = View }` |
+| `InvokeServer("Buy", itemId, have)` | `{ ok, reason?, view }` |
+| `InvokeServer("Wear", slot, itemId or false)` | `{ ok, reason?, view }`. `false` takes it off. |
+| `InvokeServer("Bag", supplyId, true or false)` | `{ ok, reason?, view }` |
+| `InvokeServer("Pass", passId)` | `{ ok, reason? }`. The server opens Roblox's own purchase window. The result comes as News. |
+
+`have` is what the screen shows before the press: the level or count, `view.owned[id] or 0` for gear and looks, `view.supplies[id] or 0` for supplies. If it no longer fits, the answer is `Changed` with a fresh view, so a double press buys once. After a refusal simply draw the new view.
+
+Reasons: `Money`, `Owned` (highest level), `Full` (9 of a supply), `Locked` (a record is missing, see `item.needs`), `Soon` (not for sale yet), `PassOnly`, `Changed`, `NotYours`, `BagFull`, `NoSuchItem`, `Busy` (the last request still runs, or too many), `Failed` (Roblox did not answer, nothing was taken), `Has` (pass is owned already).
+
+Useful for drawing, all pure: `Shop.List`, `Shop.Sections` (the tabs `Gear`, `Supplies`, `Capsule`, `Style`), `Shop.get(id)`, `Shop.Waiting[id]` (draw as COMING SOON), and with the view `Shop.next(view, id)` for the price of the next level (nil when finished) and `Shop.refuse(view, view.cash, id, have)` for the reason a button is grey.
+
+```lua
+type Item = {
+	id: string, section: string, name: string, text: string,
+	price: { number },            -- one number per level
+	levels: { string }?,          -- "+10% sprint", one per level
+	crew: boolean?,               -- helps the whole crew
+	slot: string?,                -- looks: Title, Trail, Torch, Mug, Glow, Desk or Wall
+	color: string?, color2: string?, -- hex, color can be "Rainbow"
+	words: string?,               -- what a title says
+	needs: { stat: string, at: number }?, -- show as "depth 5"
+	pass: string?,                -- comes with this gamepass, never sold for money
+}
+```
+
+The gamepasses belong in their own tab. Draw `Passes.List` (`name`, `text`, `robux`, `number`). `number == 0` means COMING SOON. Otherwise ask `MarketplaceService:GetProductInfo(number, Enum.InfoType.GamePass)` on the client for the real price, because Roblox may give each player their own. The icon is `IconImageAssetId` from the same answer.
+
+Money can also be read at `player.leaderstats.Cash.Value`. It is what can be spent.
+
+### Office.News
+
+| Event | Payload |
+| --- | --- |
+| `"View"` | `View`. After a sale at the buyer, a finished run, a bought pass. |
+| `"Pass"` | pass ID. Bought or trial started: celebrate. |
+| `"Used"` | supply ID. In a run: the biscuit was eaten, the wake-up call rang. |
+
+### Office.Settings
+
+`FireServer(id, value)`. The client may apply it at once. The server checks it, sets the attribute `"Set" .. id` on the player and saves a few seconds later. Several changes per second are fine: at most 20 in 2 seconds count, so send a slider when it is let go, or at most 5 times per second.
+
+Read a setting anywhere with `Settings.of(player, "Music")`, which gives the default until the server has loaded the profile. Follow changes with `player:GetAttributeChangedSignal("SetMusic")`. Draw the screen from `Settings.Sections` and `Settings.List`:
+
+```lua
+type Setting = {
+	id: string, section: string, name: string, text: string, default: any,
+	kind: "Percent" | "Number" | "Switch" | "Choice",
+	place: "Both" | "Run" | "Lobby",   -- show it in both places, say where it works
+	min: number?, max: number?, step: number?,
+	options: { { id: string, name: string } }?,
+}
+```
+
+### Office.Boards
+
+`InvokeServer(board, circle)` with board `"Depth"`, `"Money"` or `"Contracts"` and circle `"Global"` or `"Friends"`:
+
+```lua
+{ ok = true, at = 1735600000, me = 1234,   -- when it was read, and my own score
+  rows = { { rank = 1, id = 123, name = "Mint", score = 14, you = false }, ... } } -- at most 25
+```
+
+Reasons: `Busy`, `Failed`, `Empty` (nobody yet). Global lists are read every 3 minutes, a friends list at most every 2 minutes per player.
+
+For boards that hang in the world: the attributes `BoardDepth`, `BoardMoney` and `BoardContracts` on `ReplicatedStorage.Office` hold the ten best as JSON, `[{"r":1,"i":123,"n":"Mint","s":14}]`. They are missing until something was read.
+
+### RoomState.Invite
+
+The host still asks with `RoomState.Request:FireServer("Invite", userId)`. Everything else goes through `RoomState.Invite`.
+
+| Direction | Payload |
+| --- | --- |
+| To the guest: `"Ask", card` | `card = { id = 7, from = "Thac", fromId = 123, room = 2, capsule = "LATE AGAIN", access = "Private", members = 2, max = 4, endsAt = server time }`. Open for 30 s. Several can be open, 3 at most. |
+| To the guest: `"Close", id, reason` | Take the card away. `Expired`, `Gone` (party left or ended), `Full`, `Aboard` (they are in a party now), `Joined`, `Declined` |
+| To the host: `"State", guestId, state, untilTime?` | `Open`, `Joined`, `Declined`, `Expired`, `Gone` for the button beside the name. After `Declined`, `untilTime` says when they can be asked again (60 s). |
+| To the host: `"State", guestId, "Refused", reason` | Nothing was sent. `Off` (takes no invites), `FriendsOnly`, `Cooling`, `Open` (still thinking), `Aboard`, `TooMany`, `Full`, `CheckFailed`, `NotNow` |
+| Guest to server: `FireServer("Answer", id, true or false)` | Accept brings the character onto the deck. If that is impossible, `"Close"` or `"Sorry", id, "NoCharacter"` comes back and the card stays. |
+
+A guest who simply walks onto the pad while the card is open has accepted. The old notice `Invited` is no longer sent. Server time is `workspace:GetServerTimeNow()`.
+
+## Attributes
+
+On every player, set by the server in both places. Never trust them from a client.
+
+| Attribute | Meaning |
+| --- | --- |
+| `ProfileReady` | true once the saved profile has been read |
+| `PerkSprint` 1 to 1.5 | how much longer a sprint lasts |
+| `PerkRefill` 1 to 1.5 | how much faster the breath comes back |
+| `PerkQuiet` 1 down to 0.8 | how far footsteps carry |
+| `PerkTorch` 1 to 1.5 | range of the headlamp |
+| `PerkWake` 1 down to 0.6 | how long a downed player stays down |
+| `PerkCarry` 1 to 1.15 | walking speed with full arms |
+| `PerkHands` 0 or 1 | extra pockets |
+| `PerkHaggle` 1 to 1.1 | what the buyer pays (done, in StallService) |
+| `PerkCompass` 0 or 1 | shows the way home (not for sale yet) |
+| `BagBiscuit`, `BagWakeCall`, `BagSpareTool` | in a run: 1 while the supply is still there |
+| `EquipTitle`, `EquipTrail`, `EquipTorch`, `EquipMug` | ID of the item worn, look it up with `Shop.get` |
+| `PassCrewCoffee` and so on | true while the pass is owned |
+| `Set...` | every setting, see `Settings.List` |
+
+On `ReplicatedStorage.Office`: `CabinGlow`, `CabinDesk`, `CabinWall`, the item that dresses the capsule for this crew, and the three boards.
+
+## Server functions
+
+```lua
+Perks.start("Lobby" | "Run")                 -- once per server
+Perks.pack(player, runId)                    -- run: takes the bagged supplies along. Yields. As often as you like for the same run.
+Perks.use(player, "WakeCall"): boolean       -- run: true when it was still there. Does not yield, saves in the background.
+Perks.flush(players)                         -- before a teleport: unsaved settings are written now. Yields, 5 s at most.
+Perks.refresh(player)                        -- reads the profile again and tells the client. Yields.
+Ending.settle(userId, runId, total, goods, summary): boolean -- statistics, pay and leaderboards of one finished run, once per run
+Ending.summary(record, total, goods): Summary?  -- { depth, contracts, objectives, value, won }
+Profile.read / buy / equip / bag / settings / finish / pack / use -- every change is one atomic save
+Boards.post(userId, stats)                   -- used by Ending and on joining the lobby
+```
+
+## How it is saved
+
+Two stores, one key per player (`User_<id>`), so Roblox can delete a player's data by the template `User_{UserId}`.
+
+- **`Players`** belongs to Bank and has not changed: coins, receipts, stash. Coins only ever go up, so this is all the money somebody ever earned.
+- **`Profiles`** is new: `spent`, things, settings, statistics. **Money to spend = coins minus spent.** Buying changes one key only, so the money and the thing are saved together or not at all. An old server that knows nothing of the shop can go on paying and never wipes a purchase. Going back to an older version loses nothing: the profile waits.
+- Every change reads the newest state and writes it in one step (UpdateAsync). Lobby and run can take turns in any order. Nothing is kept in memory and written back later, except settings, which are written after 4 seconds, on leaving and before a teleport.
+- A purchase carries a ticket. If Roblox saved it but the answer got lost, the next try sees the ticket and does not charge again.
+- Statistics carry the run ID as a receipt, like the pay.
+- Studio uses memory only. The Workspace attributes `DevCoins` (number) and `DevPasses` ("All" or a list like "NightShift,GoldBadge") help with testing there.
+
+## What has to be connected
+
+The server sets every value. These places have to read it. Lines are from 31 December 2026 and move while others work on the same files.
+
+### Perks and supplies in a run
+
+| Attribute | Where | What to change |
+| --- | --- | --- |
+| start | new `src/run/server/Services/OfficeService.luau` | `return { Start = function() require(game:GetService("ServerScriptService").Common.Perks).start("Run") end }` |
+| pack | `RunDirector.Arrive`, after `player:SetAttribute("Seat", ...)` | `task.spawn(Perks.pack, player, current.id)` |
+| pay | `RunDirector.finish`, instead of `pcall(Bank.pay, id, current.id, entry.total, entry.goods)` | `pcall(Ending.settle, id, current.id, entry.total, entry.goods, Ending.summary(record, entry.total, entry.goods))` |
+| flush | run `TravelService.ToLobby`, before Flight.send | `Perks.flush(players)`, or a setting changed in the last seconds of a run shows late in the lobby |
+| `PerkSprint`, `PerkRefill` | `GaitService.luau`, the loop in Start: `TICK / RunConfig.Energy.Lasts` and `TICK / RunConfig.Energy.Back` | divide the first by PerkSprint, multiply the second by PerkRefill |
+| `PerkCarry` | `GaitService.luau` apply() and `GaitController.luau` set(): `RunConfig.Speed.Carry` | times PerkCarry in both |
+| `PerkQuiet` | `CreatureService.luau` people(): add `quiet = player:GetAttribute("PerkQuiet")`, and `Creatures/Brain.luau` footsteps() | `loud * (person.quiet or 1)`, keep the comparison for `sprint` on the plain value |
+| `PerkTorch`, `EquipTorch` | `MoodController.luau` drawHeadlamps(): `light.Range`, `light.Color` | `58 * PerkTorch` and the item's colour, set in the loop, not only when it is made |
+| `PerkWake`, `BagWakeCall` | `RunDirector.luau` down(): `RunConfig.DownTime` | `if Perks.use(player, "WakeCall") then 4 else DownTime * PerkWake`, only while a contract is open |
+| `PerkHands` | `Ledger.luau` pocket() and move(), `StorageService.luau` Select() and Lose(), `HudController.luau` (LEFT, the row of bays, the wheel), `ShelfController.luau` (POCKETS, crate) | slots per player, `RunConfig.HandSlots + PerkHands`. Give the ledger a `hands: { [who]: number }` |
+| `BagSpareTool` | `ToolService.Load` | for sale only once DepthOn is on. `if Perks.use(p, "SpareTool") then give(p, ...)` |
+| Biscuit | nothing | done in Perks: heals 45 when health falls below 35 |
+| `CabinGlow` | `CapsuleService.luau` room(): the two `Lamp` parts and their SurfaceLight | colour of the item, also when the attribute changes |
+| `CabinDesk`, `CabinWall`, `EquipMug` | `CapsuleService.luau` dress(), lobby | need models first, see `Shop.Waiting` |
+| `EquipTitle` | a client in both places | label over the head within sight, `Shop.get(id).words` and `.color`, not over your own |
+| `EquipTrail` | nothing | the server makes a Trail with the tag `StyleTrail` in both places |
+
+Take an ID out of `Shop.Waiting` once it can be seen or felt. Nothing in that list can be bought.
+
+### Settings
+
+| Setting | Files that must read it |
+| --- | --- |
+| Music | run `MusicController` step() (`voice.player.Volume`), lobby `SoundController` Start() (Music) |
+| Effects | run `Sfx.luau` make(), play(), at() and the loops that set their own volume: `MoodController` (hum, heartbeat), `SandController` and `SightsController` (loops), `PlaceController`; lobby `SoundController` player() except Music, `StallController`. Easiest: one AudioFader in front of the AudioDeviceOutput in Sfx, and a factor in Sfx.at. **Not** `ProblemMusic` in ProblemController: in FREEZE the players must hear it, so keep it at 40 or more. |
+| Creatures | run `CreatureController` speak(), `KaijuController`, `BeastController` |
+| Captions | run `CreatureController` speak(): name, kind of sound and side, shown by a small label |
+| Graphics | `Settings.look(Settings.of(me, "Graphics"), touch, UserSettings().GameSettings.SavedQualityLevel.Value)` gives the switches. **lamps**: run `MoodController` drawHeadlamps() (`light.Shadows`), `SceneryController` (daylight), `ProblemController`, `Props.lamp`; lobby Lighting.GlobalShadows. In a run leave GlobalShadows alone, or the sun shines into every room. **particles**: `Fx` emit(), `OutdoorController` few(), `SandController` few(), `PlaceController`, `CurseController`, `PyramidController`, `SightsController`. **mirror**: `MirrorController` enter(), besides the touch check. **extras**: `TrafficController`, `SceneryController` (window rocks), `OutdoorController` (gulls), lobby `AmbientController`. **post**: every PostEffect in Lighting except the colour of the player's own brightness. Terrain grass cannot be switched by a script. |
+| Field | run `CameraController` eyes(): instead of `VIEW.Field` |
+| Bright | both: a ColorCorrectionEffect of its own in Lighting, `Brightness = (value - 100) / 100 * 0.12` |
+| Dot | run `CameraController` choose() (`dot.Visible`) |
+| Calm | everywhere `GuiService.ReducedMotionEnabled` is read, as `ReducedMotionEnabled or Settings.of(me, "Calm")`. One helper in lobby `Ui.luau`, which a run uses too, saves 25 changes. |
+| NoFlash | run `MoodController` drawLamps() (flicker), `TrickController` flash(), `SurpriseController` (Zap, Beep), `SightsController` (RED), `Fx` (Flash), `PlaceController` (bell) |
+| Shake | run `MoodController.Thump()`: strength times the share, `SurpriseController` (rumble) goes through it |
+| Bob | run `CameraController` eyes(), `HandsController` (calm) |
+| Text | lobby `Ui.fit` and `Kit.fit` (`scale.Scale` times `Settings.TextScale[...]`, but never wider than the screen) |
+| Hints | run `HudController`: the line with tips. Warnings and problems stay. |
+| Mouse | both: `UserInputService.MouseDeltaSensitivity = value / 100` |
+| Pad | run `CameraController` eyes(): turn the camera by the right stick times `(value - 100) / 100` on top of Roblox's own |
+| Sprint, Sneak | run `GaitController` bind(): with `Toggle`, `hold.Pressed` calls toggle(name) and `hold.Released` does nothing |
+| Invites | done on the server in RoomService. A screen may grey out a guest by `SetInvites == "Nobody"`. |
+| Trails | both: `CollectionService:GetTagged("StyleTrail")`, `trail.Enabled = false` on this client unless it is your own (attribute `Owner`) |
+
+## For Thac on the Creator page
+
+1. **Gamepasses:** Monetization, Passes, Create. Names, texts and prices are in `src/common/shared/Passes.luau`. Icons are 512 x 512 and are cut to a circle. Give Claude the five pass numbers, they go into `number`. Until then the tab says COMING SOON.
+2. **Leaderboard in Roblox's own player list:** Leaderboard, Create, ordered data store `TopDepth`, key `User_{UserId}`, then make it active. Only one can be active.
+3. **Deleting data on request:** Data Stores Manager, RTBF Deletion, template `User_{UserId}`, scope global. It covers `Players`, `Profiles`, `TopDepth`, `TopMoney`, `TopContracts`.
+4. **Questionnaire:** purchases change from no to yes. There are no paid random items.
+5. Publish the lobby and the run together. If only one is new, nothing breaks, but bought gear does not work in the old one.

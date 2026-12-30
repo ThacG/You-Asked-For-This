@@ -54,6 +54,7 @@ Contract.twists = {"LowGravity","Slippery","Blackout","Overtime","Echoes","Rage"
 
 -- One job as shown on the contract board. Everything in it can be saved and sent.
 -- written: what the crew asked for, {target=, location=, twist=}. Deeper down head office adds twists of its own.
+-- written.task, written.pay: optional, what has to be done with the target and how much more that pays, see Objectives.
 -- written.fits(twist, others): optional, false when a twist cannot join the others in this place.
 function Contract.sheet(config, seed, depth, crew, written)
     local spec = Contract.roll(seed)
@@ -80,8 +81,9 @@ function Contract.sheet(config, seed, depth, crew, written)
         seed = seed,
         depth = depth,
         spec = spec,
+        task = written.task or "Catch",
         seconds = math.floor(config.ContractTime * math.max(config.MinTime, row.time * (overtime and config.OvertimeTime or 1)) + 0.5),
-        pay = math.floor(config.ContractPay * row.reward * (overtime and config.OvertimePay or 1) + 0.5),
+        pay = math.floor(config.ContractPay * row.reward * (overtime and config.OvertimePay or 1) * (written.pay or 1) + 0.5),
         threats = threats,
         loot = config.LootBase + config.LootPerPlayer * crew + config.LootPerThreat * threats,
         twists = twists, -- the first one was written by the crew

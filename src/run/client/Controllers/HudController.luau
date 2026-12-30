@@ -12,8 +12,10 @@ local Client = script.Parent.Parent
 local GaitController = require(script.Parent:WaitForChild("GaitController"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Mutations = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Mutations"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
+local Objectives = require(ReplicatedStorage.Run:WaitForChild("Objectives"))
 local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -100,6 +102,8 @@ local function buildStrip()
 	goal = text(card, "", 10, 2, 262, 25, 21, Hardware.INK)
 	detail = text(card, "", 10, 26, 294, 18, 15, Kit.SLATE, nil, Kit.BOLD)
 	goal.ZIndex, detail.ZIndex = 4, 4
+	goal.TextScaled = true -- some tasks and things have long names
+	make("UITextSizeConstraint", { MaxTextSize = 21 }, goal)
 	local well = box(back, 24, 64, 432, 9, Hardware.INK, 5)
 	breath = box(well, 1, 1, 430, 7, Kit.MINT, 4)
 end
@@ -123,6 +127,24 @@ local function surpriseText(turn: number): string?
 	return nil
 end
 
+-- How to leave, for whatever is in their hands. The mint button on the control desk is the only way.
+local function leaving(): string
+	local input = UserInputService.PreferredInput
+	return if input == Enum.PreferredInput.Touch then "Tap the green button when all are ready" elseif input == Enum.PreferredInput.Gamepad then "Press X at the green button when ready" else "Press E at the green button when ready"
+end
+
+-- What to do for the task right now.
+local function taskText(row: Objectives.Row, now: any): string
+	if now.last then
+		return row.last or row.line
+	elseif now.mood == "Scared" then
+		return "Too scared to work. Lure it away."
+	elseif now.mood == "Alone" then
+		return "It only works while you are close."
+	end
+	return if row.hint and Players.LocalPlayer:GetAttribute("TaskBag") then row.hint else row.line
+end
+
 local function goalText(phase: string, sheet: any): (string, string)
 	if phase == "Contract" and sheet then
 		local lock = State.list("Lock")
@@ -140,7 +162,11 @@ local function goalText(phase: string, sheet: any): (string, string)
 			elseif State.get("Soon") then
 				return "DOORS CLOSING", if me and me.aboard then "You are aboard" else "Run to the capsule!"
 			end
-			return "BACK TO THE CAPSULE", if news then news elseif me and me.aboard then "Press LEAVE when everyone is ready" else "Grab more loot, or go inside"
+			return "BACK TO THE CAPSULE", if news then news elseif me and me.aboard then leaving() else "Grab more loot, or go inside"
+		end
+		local row, task = Objectives.row(sheet.task), State.list("Task")
+		if task and task.stage == "Carry" then
+			return `PICK UP THE {RunText.name(sheet.spec.target):upper()}`, "The marker shows where. Use both arms."
 		end
 		local turn = math.floor(workspace:GetServerTimeNow() / 8) -- today's problems and ordinary tips take turns
 		local news = surpriseText(turn)
@@ -155,12 +181,20 @@ local function goalText(phase: string, sheet: any): (string, string)
 			tip = `Try {nerves.weak}. It laughs at {nerves.laughs}.`
 		end
 		local twist = if turn % 2 == 0 or not sheet.big then RunText.Twists[sheet.twists[1 + math.floor(turn / 2) % math.max(1, #sheet.twists)]] else nil
-		return `{sheet.spec.objective:upper()} THE {RunText.name(sheet.spec.target):upper()}`,
+		local title = Objectives.title(sheet.task, RunText.name(sheet.spec.target):upper())
+		if task and (turn % 2 == 0 or task.mood == "Scared" or Players.LocalPlayer:GetAttribute("TaskBag")) then -- the task comes first, everything else in between
+			return `{title}  {task.have}/{task.need}{row.unit or ""}`, taskText(row, task)
+		elseif task then
+			title ..= `  {task.have}/{task.need}{row.unit or ""}`
+			twist = if turn % 4 == 1 then RunText.Twists[sheet.twists[1 + turn // 4 % math.max(1, #sheet.twists)]] else nil
+			tip = if count % 2 == 0 then where[1 + count // 2 % #where] else danger[1 + count // 2 % #danger] -- how to catch it does not help here
+		end
+		return title,
 			if news then news elseif twist then `{twist.name}: {if giant and twist.giant then twist.giant else twist.short}` elseif sheet.big then tip else "At the far end. Grab loot too."
 	elseif phase == "Travel" and sheet then
 		return RunText.Phases.Travel, if State.get("EndsAt") then `Depth {State.get("Depth")} · {RunText.name(sheet.spec.location)}` else "Waiting for the rest of the crew"
 	elseif phase == "Vote" then
-		return RunText.Phases.Vote, "Put your loot away and vote"
+		return RunText.Phases.Vote, if (State.get("Risk") or 0) > 0 then "If the next one fails, every item is gone" else "If the next one fails, your money stays"
 	elseif phase == "Write" then
 		local me, writing = Players.LocalPlayer.UserId, State.list("Writing")
 		if not writing or not writing.open then
@@ -229,12 +263,12 @@ local function drawCrew(phase: string)
 	end
 end
 
--- Bottom: the tool belt with four bays, what is in your hand above it, and LEAVE once the job is done.
+-- Bottom: the tool belt with four bays and what is in your hand above it. The crew leaves with the lever in the capsule.
 -- After assets/previews/Concept_Prompt_Slots_A.jpg. Using the bay in use once more empties your hands.
 type Slot = { bay: Hardware.Bay, frame: Frame, arrow: TextLabel }
 local WIDE, BAY, STEP, TOP = 480, 66, 78, 122 -- of the whole group, one bay, bay to bay, and where the belt starts
 local LEFT = (WIDE - STEP * RunConfig.HandSlots) / 2
-local hands: Frame, belt: Frame, slots: { Slot }, held: TextLabel, both: Frame, bothName: TextLabel, dropButton: TextButton, dropTouch: Hardware.Push, leaveBox: Frame
+local hands: Frame, belt: Frame, slots: { Slot }, held: TextLabel, both: Frame, bothName: TextLabel, dropButton: TextButton, dropTouch: Hardware.Push
 
 local function using(): number
 	return Players.LocalPlayer:GetAttribute("Slot") or 0
@@ -297,6 +331,7 @@ end
 local function buildCarry()
 	hands = group("Hands", WIDE, 208, Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -4))
 	held = text(hands, "", 0, 68, WIDE, 22, 17, Kit.IVORY, CENTER)
+	held.RichText = true
 	make("UIStroke", { Color = Kit.CHARCOAL, Thickness = 2 }, held)
 	buildBelt()
 	slots = {}
@@ -312,11 +347,6 @@ local function buildCarry()
 	-- A phone has no key for it, so it gets a thumb button beside SPRINT.
 	dropTouch = Hardware.round(gui, "Drop", "Drop", 76, drop)
 	GaitController.Place(gui, dropTouch.base, "Drop")
-	leaveBox = box(hands, (WIDE - 240) / 2, 0, 240, 66, Kit.MINT)
-	leaveBox.Name, leaveBox.BackgroundTransparency = "Leave", 1
-	button(leaveBox, "LEAVE", 0, 0, 240, 66, Kit.MINT, Kit.CHARCOAL, 30, function()
-		State.ask("Leave")
-	end)
 end
 
 local function drawCarry(phase: string)
@@ -340,23 +370,21 @@ local function drawCarry(phase: string)
 		slot.bay.base.Position = UDim2.fromOffset(LEFT + (i - 1) * STEP + (STEP - BAY) / 2, TOP + 6 - (if on then 8 else 0))
 		slot.bay.base.ZIndex = if on then 3 else 2
 		slot.frame.Visible, slot.arrow.Visible = on, on and phase == "Contract"
-		slot.bay.set(if item then item.kind else nil, if item then item.value else nil, if item then ToolController.Caption(item) else nil)
+		slot.bay.set(if item then item.kind else nil, if item then item.value else nil, if item then ToolController.Caption(item) else nil, if item then item.m else nil)
 	end
 	local now = items[slotNow]
 	local loose = now ~= nil and phase == "Contract" and not (me and me.aboard)
 	local key = if keys == Enum.PreferredInput.KeyboardAndMouse then `   G drops it, {slotNow} puts it away` elseif keys == Enum.PreferredInput.Gamepad then "   ▼ drops it" else "   Tap it to put it away"
 	held.Visible = now ~= nil and not both.Visible and phase == "Contract"
-	held.Text = if now then RunConfig.Loot[now.kind].name .. (if loose then key else "") else ""
+	held.Text = if now then Mutations.rich(RunConfig.Loot[now.kind].name, now.kind, now.m) .. (if loose then key else "") else ""
 	bothName.Text = burden or ""
 	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then "DROP G" elseif keys == Enum.PreferredInput.Gamepad then "DROP ▼" else "DROP"
 	dropTouch.base.Visible = loose and not HudController.ShelfOpen and not both.Visible and keys == Enum.PreferredInput.Touch
-	leaveBox.Position = UDim2.fromOffset((WIDE - 240) / 2, if held.Visible or both.Visible then 0 else 22)
-	leaveBox.Visible = phase == "Contract" and State.get("Target") == "Aboard" and me ~= nil and me.aboard and not State.get("Soon")
 end
 
 -- Bottom: the control desk with RETURN and GO DEEPER. A lamp over each button for everyone who chose it.
 type Choice = { face: TextButton, lip: Frame, tick: Frame, rail: Frame, lamps: { Hardware.Lamp }, color: Color3 }
-local voteDock: Frame, risk: TextLabel, bonus: TextLabel, harder: { TextLabel }, choices: { [string]: Choice }
+local voteDock: Frame, keep: TextLabel, risk: TextLabel, bonus: TextLabel, harder: { TextLabel }, choices: { [string]: Choice }
 
 local function buildChoice(desk: Frame, x: number, name: string, icon: string, color: Color3, ink: Color3): Choice
 	local lamps = {}
@@ -391,9 +419,14 @@ local function buildVote()
 	local function window(x: number, w: number, words: string): TextLabel
 		local well = Hardware.window(desk, x, 7, w, 53)
 		text(well, words, 0, 0, w - 6, 18, 15, Kit.IVORY, CENTER)
-		return text(well, "", 0, 15, w - 6, 32, 30, Kit.YELLOW, CENTER)
+		local money = text(well, "", 2, 17, w - 10, 28, 27, Kit.YELLOW, CENTER)
+		money.TextScaled = true
+		make("UITextSizeConstraint", { MaxTextSize = 27 }, money)
+		return money
 	end
-	risk, bonus = window(22, 142, "LOOT AT RISK"), window(172, 142, "DEEPER PAYS")
+	-- What is yours whatever happens, what a failed contract costs, and what the next one pays.
+	keep, risk, bonus = window(20, 98, "YOU KEEP"), window(124, 98, "AT RISK"), window(228, 98, "NEXT PAY")
+	keep.TextColor3, risk.TextColor3 = Kit.MINT, Kit.RED:Lerp(Kit.WHITE, 0.35)
 	local tag = Hardware.tag(desk, 332, 6, 214, 55, 12, 3, 2)
 	Hardware.string(tag, 12)
 	harder = {}
@@ -415,29 +448,32 @@ local function votes(choice: any): number
 	return n
 end
 
+-- What each of the crew takes home when the next contract fails.
+local function safeMoney(): number
+	return RunConfig.failed((State.get("Depth") or 1) + 1, State.get("Pot") or 0, #(State.list("Crew") or {}))
+end
+
 local function drawVote(phase: string)
 	voteDock.Visible = phase == "Vote" and not HudController.ShelfOpen
 	if phase ~= "Vote" then
 		return
 	end
 	local depth = State.get("Depth")
-	local open = depth < RunConfig.DepthLimit
 	local after = RunConfig.depth(depth + 1)
-	risk.Text = RunText.money((State.get("Risk") or 0) + (State.get("Pot") or 0))
-	bonus.Text = if open then `x{after.reward}` else "–"
+	keep.Text, risk.Text = RunText.money(safeMoney()), RunText.money(State.get("Risk") or 0)
+	bonus.Text = `x{math.round(after.reward * 100) / 100}`
 	for i, line in harder do
-		line.Text = if open then after.harder[i] or "" elseif i == 1 then "Nobody has built" elseif i == 2 then `depth {depth + 1} yet` else ""
+		line.Text = after.harder[i] or ""
 	end
 	local mine, here = (State.me() or {}).vote, 0
 	for _, mate in State.list("Crew") or {} do
 		here += if mate.here then 1 else 0
 	end
 	for choice, item in choices do
-		local count, usable = votes(choice), open or choice == "Return"
+		local count = votes(choice)
 		item.tick.Visible = mine == choice
 		item.face.Position = UDim2.fromOffset(11, if mine == choice then 12 else 8) -- your own choice stays pressed in
-		item.face.Active, item.face.AutoButtonColor = usable, usable
-		item.face.BackgroundColor3 = if usable then item.color else Kit.SLATE
+		item.face.BackgroundColor3 = item.color
 		item.lip.BackgroundColor3 = item.face.BackgroundColor3:Lerp(Hardware.INK, 0.55)
 		item.rail.Visible = here > 1 -- alone there is nobody to wait for
 		item.rail.Size = UDim2.fromOffset(here * 24, 21)
@@ -537,6 +573,18 @@ local function buildHurt()
 	hurt = make("Frame", { Name = "Hurt", Position = UDim2.fromOffset(0, -120), Size = UDim2.new(1, 0, 1, 240), BackgroundColor3 = Kit.RED, BackgroundTransparency = 1, ZIndex = 0 }, gui)
 end
 
+-- What a task is about when the doors open, and what happens once it is done.
+local function taskNews(reason: string, id: any): { string }?
+	local row = Objectives.List[id]
+	local sheet = State.list("Sheet")
+	if not row or not sheet then
+		return nil
+	elseif reason == "TaskDone" then
+		return { row.title, row.body, "good" }
+	end
+	return { Objectives.title(id, RunText.name(sheet.spec.target):upper()), row.line, "info" }
+end
+
 local function notify(reason: string, value: any)
 	if
 		reason == "Bite"
@@ -557,7 +605,7 @@ local function notify(reason: string, value: any)
 		TweenService:Create(hurt, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play()
 	end
 	local news = if reason == "Surprise" then RunText.Surprises[value] else nil
-	local words = if news then { news.title, news.warn, if value == "Bonus" then "info" else "warn" } else RunText.Notices[reason]
+	local words = if news then { news.title, news.warn, if value == "Bonus" then "info" else "warn" } elseif reason == "TaskDone" or reason == "TaskStart" then taskNews(reason, value) else RunText.Notices[reason]
 	if not words or State.get("Phase") == "Ended" then -- the pay slip says it all
 		return
 	end
@@ -663,9 +711,9 @@ function HudController.Start()
 	buildToast()
 	bindHands()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) -- it listens to the same keys
-	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus", "Lock" }, draw)
+	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
-	for _, name in { "Carrying", "Slot", "Holding" } do
+	for _, name in { "Carrying", "Slot", "Holding", "TaskBag" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
 	end
 	State.Notice.OnClientEvent:Connect(notify)

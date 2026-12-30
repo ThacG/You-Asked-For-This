@@ -88,7 +88,7 @@ return function(tools: any): { [string]: Play }
 		if not mind.locked then
 			if prey then
 				local far = Brain.away(aim, prey)
-				local step = math.min(far, (19 + (world.depth or 1)) * dt)
+				local step = math.min(far, (20 + Brain.deep(world.depth)) * dt)
 				if far > 0.05 then
 					local x, z = aim.x + (prey.x - aim.x) / far * step, aim.z + (prey.z - aim.z) / far * step
 					if safe({ x = x, z = z }, attack.jaw) then
@@ -328,7 +328,7 @@ return function(tools: any): { [string]: Play }
 			local gap = (math.atan2(prey.x - ball.x, prey.z - ball.z) - ball.yaw + math.pi) % (math.pi * 2) - math.pi
 			ball.yaw += math.clamp(gap, -orb.turn * dt, orb.turn * dt)
 		end
-		local pace = orb.pace + orb.deeper * ((world.depth or 1) - 1)
+		local pace = orb.pace + orb.deeper * Brain.deep(world.depth)
 		ball.x += math.sin(ball.yaw) * pace * dt
 		ball.z += math.cos(ball.yaw) * pace * dt
 		local age, over = world.now - ball.at, false
