@@ -37,7 +37,7 @@ Nothing in them may point to this computer. Pictures and models are uploaded one
 - Start the capsule run from a fresh copy of `CapsuleRun_Work.rbxlx` and install the newest code before the swap. The lobby only needs `dress.py code` when no model changed.
 - Never save a release file with the test driver in it. Search the file for `RunDrive` and `rbxasset://textures/doubleg`, both have to be missing.
 - Roblox keeps at most 1024 pixels a side. A sharper picture has to be cut into tiles, like the loading screen in scripts/art/loading.py.
-- Scripts cannot read the pictures of a MaterialVariant. release.luau marks uploaded ones with the attribute `Uploaded`.
+- No SurfaceAppearance and no MaterialVariant goes into a published place. Roblox merges their pictures into texture packs, and on 30 December 2026 it could not find ours, which made the lobby grey. release.luau takes them off, so surfaces show their plain colour picture and the desert uses Roblox's own ground materials. **Always look at a capture after opening the saved file again**, because it still looked right before saving.
 
 ## Checks
 

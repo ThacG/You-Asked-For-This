@@ -24,41 +24,24 @@ return function()
 		starter.BossDeskSkin:Destroy()
 	end
 
-	if KIND == "Run" then -- the photo grounds, which only show once they are uploaded
-		local store = game:GetService("MaterialService")
-		for name, row in FILES.__grounds :: any do
-			local old = store:FindFirstChild(name)
-			if old then
-				old:Destroy()
+	-- Roblox merges the maps of a SurfaceAppearance or a MaterialVariant into a texture pack. For our uploaded pictures it did not find these
+	-- packs (30 December 2026), and everything that used one was grey. So a published place only has plain colour pictures, and the
+	-- grounds fall back to the materials of Roblox, see Soils.luau.
+	local count = 0
+	for _, item in game:GetDescendants() do
+		if item:IsA("MaterialVariant") then
+			item:Destroy()
+			count += 1
+		elseif item:IsA("SurfaceAppearance") and item.Parent and item.Parent:IsA("MeshPart") then
+			local part, file = item.Parent :: any, if KIND == "Lobby" then (FILES.__skin :: any)[item.Parent.Name] else nil
+			if file then
+				part.TextureID = url(file.ColorMap)
 			end
-			local new = Instance.new("MaterialVariant")
-			new.Name, new.BaseMaterial, new.StudsPerTile, new.MaterialPattern = name, Enum.Material[row.base], row.studs, Enum.MaterialPattern.Organic
-			new.ColorMap, new.NormalMap, new.RoughnessMap = url(row.diff), url(row.nor), url(row.rough)
-			new:SetAttribute("Uploaded", true) -- game scripts may not read the pictures themselves
-			new.Parent = store
-			table.insert(log, "ground " .. name)
+			item:Destroy()
+			count += 1
 		end
-	else -- real surfaces in place of the ones Studio made up from local pictures
-		local looks, count = {}, 0
-		for slot, maps in FILES.__skin :: any do
-			local new = Instance.new("SurfaceAppearance")
-			for map, file in maps do
-				(new :: any)[map] = url(file)
-			end
-			looks[slot] = new
-		end
-		for _, part in game:GetDescendants() do
-			if part:IsA("MeshPart") and looks[part.Name] then
-				local old = part:FindFirstChildOfClass("SurfaceAppearance")
-				if old then
-					old:Destroy()
-				end
-				looks[part.Name]:Clone().Parent = part
-				count += 1
-			end
-		end
-		table.insert(log, count .. " surfaces")
 	end
+	table.insert(log, count .. " merged surfaces taken off")
 	-- Pictures that scripts name themselves.
 	for _, item in game:GetDescendants() do
 		if item:IsA("LuaSourceContainer") then
