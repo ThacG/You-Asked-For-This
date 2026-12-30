@@ -4,6 +4,8 @@
 Every piece is bevelled, gets area-weighted normals and takes its colour from palette.py, so nothing is baked.
 A material name picks the MeshPart it lands in: palette names go to Body, "wood" and "cork" to tiled surfaces,
 "g_*" to a glowing part and "glass" to a clear one.
+"red:cloth" is the colour red on cloth: what follows the colon is one of FAMILIES. The palette picture ignores it, the baked textures
+do not. The names of all faces are saved with the model for scripts/materials/bake.py.
 """
 import json
 import math
@@ -22,6 +24,7 @@ import palette
 
 pi, sin, cos, rad = math.pi, math.sin, math.cos, math.radians
 TILED = {"wood": 14.0, "woodk": 14.0, "cork": 16.0, "desk": 72.0}
+FAMILIES = ("wood", "paintwood", "metal", "paint", "rust", "plastic", "cloth", "canvas", "leather", "fur", "paper", "stone", "brick", "plaster", "concrete", "ceramic", "bark", "leaf", "straw", "sand", "soil", "rubber", "skin", "food")
 rnd = random.Random(7)
 STACK = [Matrix.Identity(4)]
 TRIS = []                  # positions, corner normals, material, piece grain axis
@@ -573,9 +576,13 @@ def export(name, out, ground=0, reach=None, grad=.16):
     reach = reach or max(1.5, min(9, float((hi - lo).max()) * .22))
     raw = len(tris)
     tris = shade(tris, ground, reach)
-    rows = {}
+    rows, made = {}, []
     for p, n, m, g, ao in tris:
         s = slot(m)
+        if s == "Body":
+            made.append(m)
+            if ":" in m and m.split(":")[1] not in FAMILIES:
+                raise ValueError(f"{name}: {m} is not one of {FAMILIES}")
         for v, k, a in zip(p, n, ao):
             if m in TILED:
                 ax = max(range(3), key=lambda i: abs((p[1] - p[0]).cross(p[2] - p[0])[i]))
@@ -591,7 +598,8 @@ def export(name, out, ground=0, reach=None, grad=.16):
             else:
                 uvw, tan = (.5, .5), (1, 0, 0)
             rows.setdefault(s, []).append((v.x, v.z, -v.y, k.x, k.z, -k.y, uvw[0], uvw[1], tan[0], tan[2], -tan[1]))
-    ent, blob = {"parts": {}, "raw": raw}, {}
+    names = sorted(set(made))
+    ent, blob = {"parts": {}, "raw": raw, "made": {"names": names, "faces": [names.index(m) for m in made]}}, {}      # one per triangle of Body, in order
     for s, r in rows.items():
         A = np.array(r, np.float32)
         a, b = A[:, :3].min(0), A[:, :3].max(0)

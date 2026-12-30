@@ -29,8 +29,8 @@ MARGIN = .08
 
 
 def uv(name, shade):
-    """Texture coordinate (v runs down) for a swatch at shade 0 to 1."""
-    i = NAMES.index(name)
+    """Texture coordinate (v runs down) for a swatch at shade 0 to 1. A name may carry what it is made of, "red:cloth"."""
+    i = NAMES.index(name.split(":")[0])
     return (i % COLS + .5) / COLS, (i // COLS + 1 - MARGIN - max(0, min(1, shade)) * (1 - 2 * MARGIN)) / COLS
 
 
