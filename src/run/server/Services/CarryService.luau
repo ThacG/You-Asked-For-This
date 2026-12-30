@@ -16,7 +16,7 @@ local CarryService = {}
 local GROUP = "Fallen" -- touches nothing, so it can never block a doorway or push its carrier
 local REACH = 11
 -- In both arms, face up, across the chest.
-local HOLD = CFrame.fromMatrix(Vector3.new(0, 0.5, -1.7), Vector3.zAxis, -Vector3.xAxis, -Vector3.yAxis)
+local HOLD = CFrame.fromMatrix(Vector3.new(0, -0.2, -1.85), Vector3.zAxis, -Vector3.xAxis, -Vector3.yAxis)
 local LIE = CFrame.Angles(math.rad(90), 0, 0)
 
 type Fallen = { player: Player, character: Model, root: BasePart, prompt: ProximityPrompt, at: CFrame, carrier: Player?, saved: boolean }

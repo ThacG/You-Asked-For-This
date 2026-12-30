@@ -60,6 +60,9 @@ function ReturnController.Start()
 	Ui.focus(card, function()
 		return go
 	end)
+	Ui.freeMouse("ReturnPointer", function()
+		return card.Visible
+	end)
 	me:GetAttributeChangedSignal("RunWaiting"):Connect(draw)
 	draw()
 end

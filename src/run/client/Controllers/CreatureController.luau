@@ -12,6 +12,7 @@ local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):
 local CreatureArt = require(Run:WaitForChild("CreatureArt"))
 
 local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
+local HandsController = require(script.Parent:WaitForChild("HandsController"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Rigs = require(script.Parent.Parent:WaitForChild("Rigs"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
@@ -20,10 +21,11 @@ local CreatureController = {}
 
 type Piece = { part: BasePart, joint: string, offset: CFrame, size: Vector3 }
 type Pose = { [string]: number } -- angles in radians, distances in studs
+type Reach = { low: Vector3, size: Vector3, trunk: number, turn: CFrame }
 type Animal = {
 	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
-	reach: Vector3?, -- how far it sticks out of its middle, upwards and towards you, while you carry it
+	reach: Reach?, -- how much room it takes in your own arms
 }
 local animals: { [Model]: Animal } = {}
 local art: Folder
@@ -530,33 +532,51 @@ local function live(animal: Animal, before: string, feet: CFrame, speed: number)
 	end
 end
 
--- What you carry yourself is drawn lower and further out, so that it fills your arms and not your eyes. Everybody else sees it at your chest.
-local EYES, CLEAR = 1.5, 0.75 -- how high eyes are above the middle of a body, and how far under them the highest feather has to stay
-local function inMyArms(animal: Animal, goal: CFrame): Vector3
-	local player = Players.LocalPlayer
-	local hold = animal.body:FindFirstChild("Hold")
-	local root = player.Character and player.Character.PrimaryPart
-	if not hold or not root or (hold :: WeldConstraint).Part0 ~= root or player.CameraMode ~= Enum.CameraMode.LockFirstPerson then
-		animal.reach = nil
-		return Vector3.zero
+-- What you carry yourself lies in the arms of HandsController, turned so that you see its face. Everybody else sees it at your chest.
+local function whisper(animal: Animal, near: boolean) -- what it says is written for a whole hall and would cover your eyes
+	local bubble = animal.body:FindFirstChild("Bubble") :: BillboardGui?
+	if bubble then
+		bubble.Adornee = if near then animal.pieces[1].part else nil
+		bubble.Size, bubble.StudsOffset = if near then UDim2.fromScale(0.72, 0.11) else UDim2.fromScale(16, 2.4), if near then Vector3.new(0, 0.44, 0) else Vector3.new(0, 4, 0)
 	end
-	local reach = animal.reach
-	if not reach then
-		local up, back = 0, 0
-		for _, piece in animal.pieces do
-			local from, half = piece.part.CFrame, piece.part.Size / 2
-			local offset = from.Position - animal.at.Position
-			local function extent(axis: Vector3): number
-				return math.abs(from.RightVector:Dot(axis)) * half.X + math.abs(from.UpVector:Dot(axis)) * half.Y + math.abs(from.LookVector:Dot(axis)) * half.Z
-			end
-			up = math.max(up, offset.Y + extent(Vector3.yAxis))
-			back = math.max(back, Vector3.new(offset.X, 0, offset.Z).Magnitude + math.min(half.X, half.Z))
+end
+local function measure(animal: Animal, turn: CFrame): Reach -- how large it is when it is turned like that
+	local low, high, trunk = Vector3.one * math.huge, -Vector3.one * math.huge, 0
+	local placed = CreatureArt.solve(animal.kind, {})
+	for _, piece in animal.pieces do
+		local at, half = turn * placed[piece.joint] * piece.offset, piece.size / animal.first / 2
+		local out = (at.RightVector * half.X):Abs() + (at.UpVector * half.Y):Abs() + (at.LookVector * half.Z):Abs()
+		low, high = low:Min(at.Position - out), high:Max(at.Position + out)
+		if piece.joint == "Body" then
+			trunk = math.max(trunk, out.X * 2)
 		end
-		reach = Vector3.new(0, up, math.min(back, 3))
-		animal.reach = reach
 	end
-	local wanted = root.CFrame * Vector3.new(0, EYES - CLEAR - (reach :: Vector3).Y, -1.3 - (reach :: Vector3).Z * 0.75)
-	return wanted - goal.Position
+	return { low = low, size = high - low, trunk = if trunk > 0 then trunk else (high - low).X * 0.7, turn = turn }
+end
+
+local function inMyArms(animal: Animal, scale: number): (CFrame?, number)
+	local hold = animal.body:FindFirstChild("Hold")
+	local character = Players.LocalPlayer.Character
+	if not hold or not character or (hold :: WeldConstraint).Part0 ~= character.PrimaryPart or not HandsController.On() then
+		if animal.reach then
+			animal.reach = nil
+			whisper(animal, false)
+		end
+		return nil, 1
+	end
+	local reach = animal.reach or measure(animal, CFrame.Angles(0, math.rad(-62), 0))
+	if not animal.reach then
+		local flat = measure(animal, CFrame.identity)
+		if flat.size.Z < flat.size.X * 0.62 then -- a pizza or a phone from the side is only an edge
+			reach = measure(animal, CFrame.Angles(0, math.rad(-20), 0))
+		end
+		animal.reach = reach
+		whisper(animal, true)
+	end
+	local size = reach.size
+	local ground, small = HandsController.Cradle(size * scale, math.min(reach.trunk, size.X) * scale)
+	local middle = reach.low + size / 2
+	return ground * CFrame.new(-Vector3.new(middle.X, reach.low.Y, middle.Z) * scale * small) * reach.turn, small
 end
 
 local function draw(animal: Animal, dt: number)
@@ -587,9 +607,7 @@ local function draw(animal: Animal, dt: number)
 		animal.mode, animal.since = mode, animal.clock
 	end
 	-- The body arrives about 20 times a second, so glide after it. In somebody's arms it moves with them.
-	if mode == "Carried" then
-		animal.at = goal + inMyArms(animal, goal)
-	elseif (goal.Position - before.Position).Magnitude > 15 then
+	if mode == "Carried" or (goal.Position - before.Position).Magnitude > 15 then
 		animal.at = goal
 	else
 		animal.at = before:Lerp(goal, 1 - math.exp(-14 * dt))
@@ -615,6 +633,13 @@ local function draw(animal: Animal, dt: number)
 	end
 	local placed = CreatureArt.solve(animal.kind, bend)
 	local scale = (animal.model:GetAttribute("Scale") or 1) :: number -- it is posed at its full size and shrinks afterwards
+	if mode == "Carried" then
+		local mine, small = inMyArms(animal, scale)
+		feet, scale = mine or feet, scale * small
+	elseif animal.reach then
+		animal.reach = nil
+		whisper(animal, false)
+	end
 	local tall = pose.tall or 1
 	local wide = 1 / math.sqrt(tall)
 	local function world(at: CFrame): CFrame

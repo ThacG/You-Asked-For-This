@@ -151,6 +151,9 @@ function PartyController.Start()
 			view.notice(text.title, line, text.tone)
 		end
 	end)
+	Ui.freeMouse("PartyPointer", function()
+		return shown ~= "none"
+	end)
 	while true do -- the clocks
 		task.wait(0.25)
 		if shown ~= "none" then

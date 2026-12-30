@@ -15,6 +15,15 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 31 December 2026 · Claude Code
 
+**First person fixed after Thac's report.** Both files in assets/.local/Release are new and wait for Thac to publish them. They hold the published code plus this fix only. The files before are in old/1231.
+
+| Point | State |
+| --- | --- |
+| Mouse is free while a screen is open: contract form, storage, vote, report, party panel, buyer, letter to come back | Real clicks in Studio on the form, storage, vote and party panel. Buyer and letter use the same function and were not clicked. |
+| Own arms and what they hold, in HandsController | Looked at in Studio: mug, pizza, briefcase, pineapple, fish, register, golden cat, chicken, phone, cow. A carried teammate only with a stand-in. |
+
+**Beach and forest continue only when Thac says so.** Thac asked for them and for party panel C on 31 December, then paused them for this fix. The open changes are uncommitted: Beach light and sand, breakers, gulls, coloured huts, OutdoorController, ten ground photos, scripts/art/party_parts.py. The next step is to look at the beach in Studio, then rate both maps.
+
 **Thac's list of 12 changes after the first playtest is done.** Everything is committed. Both files in assets/.local/Release are new and wait for Thac to publish them, see the [tester release](../TESTER_RELEASE.md).
 
 | Point | State |
@@ -28,7 +37,7 @@ Not tested: two players for any of this, a real phone, a real controller, touch 
 
 **Thac chooses a party panel** from concepts A, B and C in [party concepts](../ui/PARTY_CONCEPTS.md). The panel in the game stays as it is until then.
 
-**Beach and forest are paused until Thac says "continue".** Nobody can choose them in the published game. Their unfinished models are not uploaded, HOLD in scripts/publish/upload.py leaves them out, and BeachPieces is emptied in the release file. The half-finished work is in scripts/blender/shop/beach_*.py and forest_*.py and in the worktree -codex2.
+**Beach and forest wait for Thac, see the top.** Nobody can choose them in the published game. Their unfinished models are not uploaded, HOLD in scripts/publish/upload.py leaves them out, and BeachPieces is emptied in the release file. The half-finished work is in scripts/blender/shop/beach_*.py and forest_*.py and in the worktree -codex2.
 
 **The session before, 30 December.** Thac wants the words people are most likely to type to exist, each with something of its own. 26 things to catch, 26 monsters, 19 problems and 13 places are built and tested with one player. The [plan](../plans/SUPERMARKET_SLICE.md) lists them. Read [adding content](../ADDING_CONTENT.md) before adding more.
 
@@ -96,7 +105,7 @@ Not tested: two players for any of this, a real phone, a real controller, touch 
 
 Bake the effects, skies and shop surfaces with `flare bake` on vfx/CapsuleRun, vfx/SpaceSky and vfx/ShopSurfaces. The capsule stage script copies them too. The first dinosaur and chicken are in assets/.local/Creatures/first. LightingStyle is Realistic, a place setting that must be set in Edit. Sounds are in assets/.local/Creatures/audio.
 
-**Traps:** Studio's capture tool leaves out labels that are always on top, so look at the window itself. Studio scripts may not call this computer, so the word count cannot be tested end to end there. The Output tool of the Studio MCP can stay empty although a script failed, so read LogService:GetLogHistory() on the client and the server. A night ClockTime turns the space sky black, so it stays at 14. Studio does not load local pictures into MaterialVariants, so surfaces are plain Textures. Anything behind Glass material hides pictures and particles, so the window pane is plain plastic. Call Body.unseat before moving a player by script, because a seated player drags the seat along. Lights without shadows shine through walls, so aim them away from rooms. Phones on the lowest graphics level clip bright walls to white. The Studio test tool sends controller buttons as keyboard keys, so it cannot test them.
+**Traps:** A modal button outside the screen does not free the mouse in the first person, so screens call Ui.freeMouse. Studio's capture tool leaves out labels that are always on top, so look at the window itself. Studio scripts may not call this computer, so the word count cannot be tested end to end there. The Output tool of the Studio MCP can stay empty although a script failed, so read LogService:GetLogHistory() on the client and the server. A night ClockTime turns the space sky black, so it stays at 14. Studio does not load local pictures into MaterialVariants, so surfaces are plain Textures. Anything behind Glass material hides pictures and particles, so the window pane is plain plastic. Call Body.unseat before moving a player by script, because a seated player drags the seat along. Lights without shadows shine through walls, so aim them away from rooms. Phones on the lowest graphics level clip bright walls to white. The Studio test tool sends controller buttons as keyboard keys, so it cannot test them.
 
 **Boss's Desk lobby:** finished and waiting for review. The [brief](../maps/BossDeskLobby/BRIEF.md) has the numbers and the [map README](../../maps/BossDeskLobby/README.md) rebuilds it. The widest view draws about 665,000 triangles, so measure on a phone before any upload. The default Rojo project does not map src/lobby or src/run, so the cloud place is unaffected.
 

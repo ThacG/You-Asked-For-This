@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-31 | In first person you see copies of your own arms that belong to the view, with the thing you hold placed in them. Other players still see the real arms. | Reported by Thac: things floated or were not aligned. Real arms hang from the shoulders and cannot follow the view. |
 | 2026-12-31 | A capsule run is played in first person. The camera only leaves the eyes for the film, inside a monster and when somebody is carried. | Requested by Thac |
 | 2026-12-31 | What somebody holds or keeps in their locker comes home as goods and is sold to a buyer in the lobby. A stash holds 60 things, more than that sells the oldest. | Requested by Thac |
 | 2026-12-31 | The company buys the crew cargo at once when the capsule returns, and the money is split equally with the pot | Thac left this to the agent. The cargo belongs to nobody in particular, so money is the only fair split. |

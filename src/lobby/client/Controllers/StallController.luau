@@ -309,6 +309,9 @@ function StallController.Start()
 			draw()
 		end
 	end)
+	Ui.freeMouse("BuyerPointer", function()
+		return panel.Visible
+	end)
 	task.spawn(keeper)
 	while true do
 		local body = root()

@@ -12,6 +12,14 @@ How the game gets from this repository to testers. The lobby and the capsule run
 
 Step 3 decides what people get when they press Play. An agent never does it without a yes from Thac.
 
+## Newest files, 31 December 2026, first person
+
+These replace the ones described below. Publish both the same way.
+
+- The mouse is free whenever a screen is open, in the run and in the lobby.
+- You see your own arms, and things lie in your hands. A carried teammate lies lower, so you can see where you walk.
+- The files before this are in `assets/.local/Release/old/1231`.
+
 ## New files, 31 December 2026
 
 Both files hold the 12 changes from Thac's first playtest. Publish both, because the goods, the buyer and coming back need the new lobby and the new run together.

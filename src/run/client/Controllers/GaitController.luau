@@ -179,14 +179,6 @@ function GaitController.Low(): number
 	return low[player] or 0
 end
 
--- Your own arms follow your eyes up and down, so that you always see what you hold.
-local function lift(): number
-	if player.CameraMode ~= Enum.CameraMode.LockFirstPerson then
-		return 0
-	end
-	return math.clamp(math.asin(math.clamp(workspace.CurrentCamera.CFrame.LookVector.Y, -1, 1)), -0.9, 0.9) + 0.42
-end
-
 local function crouch(_: number, dt: number)
 	for _, who in Players:GetPlayers() do
 		local character = who.Character
@@ -199,15 +191,13 @@ local function crouch(_: number, dt: number)
 		local holds = humanoid ~= nil and humanoid.Health > 0 and who:GetAttribute("Carrying") ~= nil
 		local grips = not holds and humanoid ~= nil and humanoid.Health > 0 and who:GetAttribute("Holding") ~= nil
 		if character and (now > 0.01 or holds or grips) then
-			local up = if who == player and (holds or grips) then lift() else 0
 			for _, joint in jointsOf(who, character) do
-				local turn = if up ~= 0 and string.find(joint[1].Name, "Shoulder") then CFrame.Angles(up, 0, 0) else CFrame.identity
 				if joint[2] then
 					joint[1].Transform *= CFrame.new():Lerp(joint[2], now)
 				elseif holds then
-					joint[1].Transform = turn * joint[3] -- walking must not swing them
+					joint[1].Transform = joint[3] -- walking must not swing them
 				elseif grips and joint[4] then
-					joint[1].Transform = turn * joint[4]
+					joint[1].Transform = joint[4]
 				end
 			end
 		end

@@ -10,6 +10,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
+local HandsController = require(script.Parent:WaitForChild("HandsController"))
 local HudController = require(script.Parent:WaitForChild("HudController"))
 local Kit = require(Client:WaitForChild("Kit"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
@@ -22,7 +23,8 @@ local ANSWER = { Write = true, Reveal = true, Vote = true, Ended = true } :: { [
 
 -- Whose eyes. Changes a few times per run, so it is only looked at a few times per second.
 local own = false
-local pointer: TextButton, dot: Frame
+local pointing = false -- the mouse is a pointer right now
+local dot: Frame
 local turn: (Model, BasePart) -> ()
 local function choose()
 	local player = Players.LocalPlayer
@@ -31,6 +33,7 @@ local function choose()
 	local now = humanoid ~= nil and humanoid.Health > 0 and not film and not player:GetAttribute("Swallowed")
 	if now ~= own then
 		own = now
+		HandsController.Eyes(now)
 		if now then
 			player.CameraMode = Enum.CameraMode.LockFirstPerson
 			if humanoid and humanoid.SeatPart then -- Roblox looks somewhere else after a film and after a new start
@@ -45,22 +48,20 @@ local function choose()
 		end
 	end
 	local asked = HudController.ShelfOpen or ANSWER[State.get("Phase") or ""] == true
-	pointer.Visible = asked or film -- a visible modal button frees the mouse
+	pointing = asked or film or humanoid == nil or humanoid.Health <= 0
 	local mouse = UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse
-	UserInputService.MouseIconEnabled = not (own and mouse and not pointer.Visible) or GuiService.MenuIsOpen
-	dot.Visible = own and not pointer.Visible and State.get("Phase") == "Contract"
+	UserInputService.MouseIconEnabled = not (own and mouse and not pointing) or GuiService.MenuIsOpen
+	dot.Visible = own and not pointing and State.get("Phase") == "Contract"
 end
 
-local function buildPointer()
+local function buildDot()
 	local gui = Kit.gui("RunEyes", 1)
-	pointer = Ui.make("TextButton", { Name = "Pointer", Size = UDim2.fromOffset(1, 1), Position = UDim2.fromOffset(-20, -20), BackgroundTransparency = 1, Text = "", Modal = true, Selectable = false, Visible = false }, gui)
 	dot = Ui.make("Frame", { Name = "Dot", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(5, 5), BackgroundColor3 = Kit.IVORY, BackgroundTransparency = 0.25, Visible = false }, gui)
 	Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, dot)
 	Ui.make("UIStroke", { Color = Kit.INK, Thickness = 1, Transparency = 0.4 }, dot)
 end
 
--- Roblox hides the whole body in the first person. The arms come back while they hold something, and what they hold with them.
-local ARMS = { RightUpperArm = 1, RightLowerArm = 1, RightHand = 1, ["Right Arm"] = 1, LeftUpperArm = 2, LeftLowerArm = 2, LeftHand = 2, ["Left Arm"] = 2 } :: { [string]: number }
+-- Steps and speed. The arms and what they hold are drawn by HandsController.
 local step = 0
 local wide = VIEW.Field
 local function eyes(dt: number)
@@ -68,17 +69,6 @@ local function eyes(dt: number)
 	local character = player.Character
 	if not own or not character or camera.CameraType == Enum.CameraType.Scriptable then
 		return
-	end
-	local holds = if player:GetAttribute("Carrying") then 2 elseif player:GetAttribute("Holding") then 1 else 0
-	for _, part in character:GetChildren() do
-		if part:IsA("BasePart") then
-			local arm = ARMS[part.Name]
-			if (arm and arm <= holds) or RunConfig.Loot[part.Name] then
-				part.LocalTransparencyModifier = 0
-			elseif arm then
-				part.LocalTransparencyModifier = 1
-			end
-		end
 	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	local root = character.PrimaryPart
@@ -214,7 +204,10 @@ end
 
 function CameraController.Start()
 	local player = Players.LocalPlayer
-	buildPointer()
+	buildDot()
+	Ui.freeMouse("CapsulePointer", function()
+		return pointing
+	end)
 	RunService:BindToRenderStep("CapsuleCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
 		if own then
 			eyes(dt)

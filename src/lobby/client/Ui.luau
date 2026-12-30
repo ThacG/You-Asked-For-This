@@ -2,6 +2,7 @@
 -- Small helpers shared by all lobby UI. Nothing here decides how anything looks.
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
@@ -87,6 +88,16 @@ function Ui.focus(panel: GuiObject, first: () -> GuiObject?)
 		signal:Connect(check)
 	end
 	check()
+end
+
+-- Gives the mouse back while a screen wants an answer. In the first person and with shift lock Roblox locks it in the middle again in every
+-- frame, and a modal button outside the screen does not stop that, so this runs right after the camera. The right button still looks around.
+function Ui.freeMouse(name: string, asked: () -> boolean)
+	RunService:BindToRenderStep(name, Enum.RenderPriority.Camera.Value + 5, function()
+		if UserInputService.MouseBehavior ~= Enum.MouseBehavior.Default and asked() and not UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2) then
+			UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+		end
+	end)
 end
 
 function Ui.face(id: number): string

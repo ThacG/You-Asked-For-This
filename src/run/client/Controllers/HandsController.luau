@@ -1,0 +1,296 @@
+--!strict
+-- What you see of yourself in the first person: your own arms with your own sleeves, and whatever they hold.
+-- The real arms hang from the shoulders and swing with the body, so from inside they were as thick as tree trunks and never met what they
+-- held. These are copies that belong to the view. They always sit in the same place on the screen, and everything lies in them.
+-- Only you see them. Everybody else sees your real arms, which GaitController poses.
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local HandsController = {}
+local V = Vector3.new
+
+-- Everything is laid out in studs in front of the eyes and then drawn smaller and nearer, which looks the same but never sticks in a wall.
+local NEAR = 0.36
+local THICK = 0.56 -- how thick a wrist looks, whatever body somebody wears
+
+-- One hand: how each thing is held. Palm: it lies in the open hand. Side: the hand is around its right edge.
+local GRIPS = { Mug = "Side", Beans = "Side", Briefcase = "Side" } :: { [string]: string }
+local TURN = { Mug = -8, Beans = 12, Briefcase = 10, Fish = 24, Pizza = 20, Cheese = 40, Cash = 30 } :: { [string]: number }
+
+type Bone = { part: BasePart, size: Vector3, top: CFrame, bottom: CFrame }
+type Arm = { side: number, bones: { Bone }, size: number } -- from the hand up to the shoulder
+type Item = { kind: string, from: BasePart, body: BasePart, size: Vector3, big: boolean }
+
+local player = Players.LocalPlayer
+local own = false
+local rig: Model?
+local arms: { Arm } = {}
+local worn: { [Instance]: boolean } = {} -- what the copies were made from
+local item: Item?
+local load: { size: Vector3, body: number, at: number }? -- a caught animal, drawn by CreatureController
+local frame = CFrame.identity
+local rise, step, stride, sway, last = 0, 0, 0, Vector2.zero, CFrame.identity
+local showing = ""
+
+local BONES = { { "Hand", "Wrist", nil }, { "LowerArm", "Elbow", "Wrist" }, { "UpperArm", "Shoulder", "Elbow" } } :: { { string } }
+
+local function bare(part: BasePart): BasePart
+	local copy = part:Clone()
+	for _, child in copy:GetChildren() do
+		if not (child:IsA("SurfaceAppearance") or child:IsA("SpecialMesh") or child:IsA("Decal") or child:IsA("Texture")) then
+			child:Destroy()
+		end
+	end
+	copy.Anchored, copy.CanCollide, copy.CanTouch, copy.CanQuery, copy.CastShadow, copy.Massless = true, false, false, false, false, true
+	copy.LocalTransparencyModifier = 0
+	return copy
+end
+
+local function joint(part: BasePart, name: string?, fallback: Vector3): CFrame
+	local at = name and part:FindFirstChild(name .. "RigAttachment") :: Attachment?
+	return if at then CFrame.new(at.CFrame.Position) else CFrame.new(fallback)
+end
+
+local function clear()
+	if rig then
+		rig:Destroy()
+	end
+	rig, item = nil, nil
+	table.clear(arms)
+	table.clear(worn)
+end
+
+-- Copies the arms. A shirt only shows on a body with a Humanoid, so the copies get one that does nothing.
+local function build(character: Model): boolean
+	local model = Instance.new("Model")
+	local list: { Arm } = {}
+	for _, side in { 1, -1 } do
+		local word = if side == 1 then "Right" else "Left"
+		local bones: { Bone } = {}
+		for _, info in BONES do
+			local part = character:FindFirstChild(word .. info[1]) :: BasePart?
+			if part then
+				local half = part.Size.Y / 2
+				local copy = bare(part)
+				copy.Parent = model
+				table.insert(bones, { part = copy, size = part.Size, top = joint(part, word .. info[2], V(0, half, 0)), bottom = joint(part, info[3] and word .. info[3], V(0, -half, 0)) })
+				worn[part] = true
+			end
+		end
+		local whole = character:FindFirstChild(word .. " Arm") :: BasePart? -- the old body with one block for each arm
+		if #bones == 0 and whole then
+			local copy = bare(whole)
+			copy.Parent = model
+			table.insert(bones, { part = copy, size = whole.Size, top = CFrame.new(0, whole.Size.Y / 2, 0), bottom = CFrame.new(0, -whole.Size.Y / 2, 0) })
+			worn[whole] = true
+		end
+		if #bones == 0 then
+			model:Destroy()
+			return false
+		end
+		table.insert(list, { side = side, bones = bones, size = math.clamp(THICK / bones[1].size.X, 0.45, 1.3) })
+	end
+	local humanoid = Instance.new("Humanoid")
+	humanoid.EvaluateStateMachine, humanoid.RequiresNeck, humanoid.BreakJointsOnDeath = false, false, false
+	humanoid.DisplayDistanceType, humanoid.HealthDisplayType = Enum.HumanoidDisplayDistanceType.None, Enum.HumanoidHealthDisplayType.AlwaysOff
+	local real = character:FindFirstChildOfClass("Humanoid")
+	if real then
+		humanoid.RigType = real.RigType
+	end
+	for _, look in character:GetChildren() do
+		if look:IsA("Shirt") or look:IsA("BodyColors") then
+			look:Clone().Parent = model
+			worn[look] = true
+		end
+	end
+	humanoid.Parent = model
+	local glow = Instance.new("PointLight") -- the headlamp shines past them, and nobody wants to hold a black shape
+	glow.Range, glow.Brightness, glow.Shadows, glow.Color, glow.Parent = 3, 0.45, false, Color3.fromHex("FFF0D8"), list[1].bones[1].part
+	model.Name = "MyArms"
+	rig, arms = model, list
+	return true
+end
+
+-- Puts something at a place in front of the eyes.
+local function place(part: BasePart, at: CFrame, size: Vector3, scale: number)
+	part.CFrame = frame * (at.Rotation + at.Position * NEAR)
+	part.Size = size * scale * NEAR
+	part.LocalTransparencyModifier = 0
+end
+
+-- palm: the point the hand touches. way: where the arm points. thumb: where the thumb points. The elbow follows from that.
+local function reach(arm: Arm, palm: Vector3, way: Vector3, thumb: Vector3)
+	local up = -way.Unit
+	local back = -(thumb - up * thumb:Dot(up)).Unit
+	local right = up:Cross(back)
+	local turn = CFrame.fromMatrix(Vector3.zero, right, up, back)
+	local s, hand = arm.size, arm.bones[1]
+	local face = right * -arm.side
+	local elbow = CFrame.fromAxisAngle(turn:VectorToObjectSpace(up:Cross(-Vector3.yAxis)), 0.22) -- the upper arm hangs down behind it
+	local at = turn + palm - face * hand.size.X * s * 0.42
+	for i, bone in arm.bones do
+		if i > 1 then
+			local before = arm.bones[i - 1]
+			local bend = if i == 3 then elbow else CFrame.identity
+			at = at * CFrame.new(before.top.Position * s) * bend * CFrame.new(-bone.bottom.Position * s)
+		end
+		place(bone.part, at, bone.size, s)
+	end
+end
+
+local function hide(arm: Arm)
+	for _, bone in arm.bones do
+		bone.part.LocalTransparencyModifier = 1
+	end
+end
+
+-- Both arms around something this large: where its middle goes. It stays under the middle of the screen.
+local FLOOR, FRONT = -1.72, -1.85
+local function middle(size: Vector3): Vector3
+	return V(0, FLOOR + size.Y / 2, FRONT - size.Z / 2)
+end
+
+local function hug(at: Vector3, wide: number, high: number)
+	for _, arm in arms do
+		reach(arm, at + V(arm.side * wide / 2, -high * 0.12, 0.12), V(-arm.side * 0.16, 0.36, -0.9), Vector3.yAxis)
+	end
+end
+
+local WIDE, HIGH, DEEP = 2.5, 1.55, 2.2 -- the most room something may take in both arms
+local function fit(size: Vector3): number
+	return math.min(1, WIDE / size.X, HIGH / size.Y, DEEP / size.Z)
+end
+
+-- For CreatureController: is the view showing arms, and where does an animal of this size stand in them. Gives the ground under its feet
+-- and how much smaller it is drawn. body: how wide its trunk is, because tails and wings do not count for the hands.
+function HandsController.On(): boolean
+	return own and rig ~= nil
+end
+
+function HandsController.Cradle(size: Vector3, body: number): (CFrame, number)
+	load = { size = size, body = body, at = os.clock() }
+	local scale = fit(size)
+	local at = middle(size * scale)
+	return frame * CFrame.new((at - V(0, size.Y * scale / 2, 0)) * NEAR), scale * NEAR
+end
+
+local function held(character: Model): BasePart?
+	local kind = player:GetAttribute("Holding")
+	local body = kind and character:FindFirstChild(kind)
+	return if body and body:IsA("BasePart") then body else nil
+end
+
+local function take(body: BasePart?, model: Model)
+	if item and item.from == body then
+		return
+	elseif item then
+		item.body:Destroy()
+		item = nil
+	end
+	if body then
+		local copy = bare(body)
+		copy.Parent = model
+		item = { kind = body.Name, from = body, body = copy, size = body.Size, big = player:GetAttribute("Carrying") ~= nil }
+	end
+end
+
+local function draw(dt: number)
+	local character, camera = player.Character, workspace.CurrentCamera
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not own or not character or not humanoid or camera.CameraType == Enum.CameraType.Scriptable then
+		if rig then
+			rig.Parent = nil
+		end
+		last, rise, showing = camera.CFrame, 0, ""
+		return
+	end
+	for from in worn do -- a new body or new clothes
+		if from.Parent ~= character then
+			clear()
+			break
+		end
+	end
+	if not rig and not build(character) then
+		return
+	end
+	local model = rig :: Model
+	local body = held(character)
+	take(body, model)
+	for _, part in character:GetChildren() do
+		if part:IsA("BasePart") and (worn[part] or part == body) then
+			part.LocalTransparencyModifier = 1
+		end
+	end
+	local carrying = player:GetAttribute("Carrying") ~= nil
+	if load and os.clock() - load.at > 0.2 then
+		load = nil
+	end
+	local what = if item then item.kind elseif carrying then "Arms" else ""
+	if what ~= showing then
+		showing, rise = what, 0
+	end
+	model.Parent = if what == "" then nil else camera
+	-- Coming up from below, lagging a little behind a turn, and swinging with every step.
+	local calm = GuiService.ReducedMotionEnabled
+	rise = if calm then 1 else rise + (1 - rise) * (1 - math.exp(-14 * dt))
+	local turned = last:ToObjectSpace(camera.CFrame).LookVector
+	last = camera.CFrame
+	local root = character.PrimaryPart
+	local speed = if root and humanoid.FloorMaterial ~= Enum.Material.Air and not humanoid.Sit then (root.AssemblyLinearVelocity * V(1, 0, 1)).Magnitude else 0
+	if calm then
+		sway, stride = Vector2.zero, 0
+	else
+		local aim = Vector2.new(math.clamp(-turned.X * 1.6, -0.16, 0.16), math.clamp(-turned.Y * 1.6, -0.12, 0.12))
+		sway = sway:Lerp(aim, 1 - math.exp(-11 * dt))
+		stride += (math.min(speed / 16, 1.3) - stride) * (1 - math.exp(-9 * dt))
+		step += dt * (4 + speed * 0.42)
+	end
+	local breath = if calm then 0 else math.sin(os.clock() * 1.7) * 0.012
+	local shift = V(sway.X + math.sin(step) * 0.05 * stride, sway.Y + breath - math.abs(math.cos(step)) * 0.06 * stride - (1 - rise) * 1.3, 0)
+	frame = camera.CFrame * CFrame.new(shift * NEAR) * CFrame.Angles(0, 0, sway.X * -0.25)
+	if what == "" then
+		return
+	elseif item and item.big then
+		local scale = fit(item.size)
+		local size = item.size * scale
+		local at = middle(size)
+		place(item.body, CFrame.new(at) * CFrame.Angles(0.12, 0, 0), item.size, scale)
+		hug(at, size.X, size.Y)
+	elseif item then
+		local grip = GRIPS[item.kind] or "Palm"
+		local scale = math.min(1, 1.3 / math.max(item.size.X, item.size.Z), 1.1 / item.size.Y)
+		local size = item.size * scale
+		local turn = CFrame.Angles(0, math.rad(TURN[item.kind] or 0), 0)
+		local right = arms[1]
+		if grip == "Side" then
+			local at = V(1.34, -0.84, -2.6)
+			place(item.body, CFrame.new(at) * CFrame.Angles(0.1, 0, 0.04) * turn, item.size, scale)
+			reach(right, at + V(size.X / 2 - 0.04, -0.06, 0.06), V(-0.3, 0.4, -0.86), Vector3.yAxis)
+		else
+			local at = V(1.3, -1.3, -2.7)
+			place(item.body, CFrame.new(at + V(0, size.Y / 2, 0)) * CFrame.Angles(0.1, 0, 0) * turn, item.size, scale)
+			reach(right, at + V(size.X * 0.06, 0, size.Z * 0.16), V(-0.42, 0.34, -0.84), V(1, 0, 0.4))
+		end
+		hide(arms[2])
+	elseif load then
+		local scale = fit(load.size)
+		local size = load.size * scale
+		hug(middle(size), load.body * scale * 0.86, size.Y)
+	else -- a teammate, who lies across in front of you
+		for _, arm in arms do
+			reach(arm, V(arm.side * 0.86, -1.28, -2.3), V(-arm.side * 0.34, 0.3, -0.9), Vector3.yAxis)
+		end
+	end
+end
+
+function HandsController.Eyes(now: boolean)
+	own = now
+end
+
+function HandsController.Start()
+	RunService:BindToRenderStep("CapsuleHands", Enum.RenderPriority.Camera.Value + 3, draw)
+	player.CharacterRemoving:Connect(clear)
+end
+
+return HandsController
