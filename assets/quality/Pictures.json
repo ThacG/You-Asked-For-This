@@ -1,0 +1,87 @@
+{
+ "Concept_Desert_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "The parts of the plane lie so close together that the way between them is hard to see"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "3900de5a4c30"
+ },
+ "Concept_Pyramid_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Inside and outside share one picture, so the size of the inside has to be guessed"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "40bcc60d8546"
+ },
+ "Concept_Desert_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The plane shows its nose and its opening at once, which a straight plane cannot"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "3a216591c781"
+ },
+ "Concept_Desert_Models2.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The ruin wall is only seen beside the stairs"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "0381d4efd80d"
+ },
+ "Concept_Desert_Models3.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "Only one cliff, although two are needed"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "b54c5251ff6b"
+ }
+}

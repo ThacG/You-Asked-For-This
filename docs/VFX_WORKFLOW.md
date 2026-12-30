@@ -21,6 +21,12 @@ Do not ask for an effect. Tell a short story and give every beat a time.
 | 6 The break | Yes | At least five times harder than anything before it. One very brief flash, then the damage is shown clearly |
 | 7 The world comes back | | Damage ages and heals. Ends on one small, quiet detail that echoes beat 1 |
 
+## Then the picture
+
+Draw the big moment, or a strip of the beats, from the story. Save it as assets/previews/Concept_Effect_A.png with the name of the effect, and name it in the `BRIEF.md`. Rate it with `kind=effect` in the [quality gate](QUALITY_GATE.md). If it fails, say what is weak and what has to change, and draw it again. Textures, meshes and code start after it has passed.
+
+## Rules for every beat
+
 **The game comes first.** Beats 1 and 5 together are the warning, and their length is the `warn` time of the attack in `Creatures/Kinds.luau`. Beat 6 starts at the moment the server decides the hit, never earlier or later. The marked danger area on the floor stays readable through every beat.
 
 **What must be true.** The main object is the star and its surface changes while it lives: it lights up, cracks, burns or decays. It is never one picture that is moved, turned or faded. Openings and energy have real depth. Trails are twisted and frayed. Every spark, crack and speck of dust has a visible cause. The caster and every player stay findable. There are dark, empty areas around the bright parts.

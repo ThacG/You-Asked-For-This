@@ -17,7 +17,7 @@ Thac set these rules on 30 December 2026. Claude Code is the primary developer, 
 | Usage first | Run `python scripts/codex_usage.py` before every job. When little is left, wait or do it yourself. |
 | After a reset | Stopped work may be picked up again automatically, one job at a time, after checking the usage. |
 
-Quality and checks stay the same for everything Codex makes. Its models go through the same [quality gate](../QUALITY_GATE.md) with the same triangle limits, and the lead gives the marks.
+Quality and checks stay the same for everything Codex makes. Its models go through the same [quality gate](../QUALITY_GATE.md) with the same triangle limits, and the lead gives the marks. The same goes for its pictures: a job that builds something names a concept picture that has passed, and a picture that fails goes back to Codex with what is weak and what has to change.
 
 ## Who does what
 

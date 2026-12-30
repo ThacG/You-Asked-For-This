@@ -1,9 +1,10 @@
 # Quality gate
 
-Set up on 30 December 2026 after a question from Thac. Every model and every place gets a rating before it goes into the game. Below the target it is done again.
+Set up on 30 December 2026 after a question from Thac. Every model and every place gets a rating before it goes into the game. Below the target it is done again. The concept art is rated first, because a weak picture makes a weak model.
 
 | | Judged on, 0 to 10 each | Target |
 | --- | --- | ---: |
+| Concept art, for places, models, creatures, effects and screens | recognise, brief, style, design, build, clean | 8 |
 | Model | recognise, match, detail, surface, clean | 8. Landmarks 9, small things in the background 7. |
 | Place | recognise, match, landmarks, life, light, ground, play | 8 |
 
@@ -12,10 +13,14 @@ The rating is the average, but never more than one point above the weakest mark.
 | Mark | The question |
 | --- | --- |
 | recognise | Does somebody who has not read the name know what it is, also when it is small and far away? |
+| brief | Everything the brief or the story asks for is in the picture? An effect shows its big moment and its colour jobs? |
+| style | Belongs to the same game as the [lobby concept](../assets/previews/Lobby_Concept_v4A.png)? |
+| design | Something of its own, a clear focus and a strong outline? Not the first idea everybody would have? |
+| build | Can it be built in Roblox and within our limits? Do the parts fit together from every side? |
 | match | Same shape, proportions and colours as the picture? For a place: from the same camera? |
 | detail | Bevels, joints, small parts and an outline that is not a plain box? |
 | surface | Real material with wear, and the right shine? |
-| clean | Good from every side in the Blender MCP? Nothing floats, cuts through, is open or shaded wrongly? |
+| clean | Good from every side in the Blender MCP? Nothing floats, cuts through, is open or shaded wrongly? For a picture: no garbled letters, nothing cut off, every model of a sheet alone and whole? |
 | landmarks | Does every direction show something you can name and find again? |
 | life | Traces of people, clutter, movement and sound, and no empty stretches? |
 | light | Sky, sun, colour and mood like in the picture? |
@@ -26,10 +31,23 @@ The rating is the average, but never more than one point above the weakest mark.
 
 The script measures these itself:
 
-- Model: no picture, too many triangles (landmark 20,000, normal 8,000, small and repeated 3,000), faces that look the wrong way, loose pieces in the air, no baked surface, or changed since its rating
-- Place: no picture, fewer than three captures from the game, or one of its models has not passed
+- Concept art: not rated, or drawn over since its rating
+- Model: no picture, a picture that has not passed, too many triangles (landmark 20,000, normal 8,000, small and repeated 3,000), faces that look the wrong way, loose pieces in the air, no baked surface, or changed since its rating
+- Place: no picture, a picture that has not passed, fewer than three captures from the game, or one of its models has not passed
 
-## The loop
+## The loop for concept art
+
+Nothing is built after a picture before it has passed.
+
+1. Look at the picture in full size, beside the brief and the lobby concept. Name what is weak first, then give the marks:
+   `python scripts/quality/gate.py art Concept_Farm_A.png kind=map recognise=9 brief=8 style=8 design=6 build=8 clean=9 fault="no landmark" change="put a tall red barn with a broken roof on the hill in the middle"`. The kind is map, models, creature, effect or screen.
+2. Below the target the script insists on `change`: what the next drawing has to do differently, as something one can point at. It prints the text for the next drawing. Give that to the drawing AI together with the failed picture, so everything that was good stays.
+3. Save the new picture under a new name and rate it with `after=Concept_Farm_A.png`. The failed one is kept, marked as redone.
+4. After three tries, begin with a new idea or with the other drawing AI.
+
+An effect gets a picture of its big moment, or a strip of its beats. Its BRIEF.md names that picture, and `check` lists every effect whose picture is missing or has not passed. The eight effects made before this rule are exempt until they are redone.
+
+## The loop for models and places
 
 1. `python scripts/quality/gate.py compare Desert Saguaro` puts the picture beside the model, large and as small as it is from far away. Look at the model from every side in the Blender MCP too.
 2. `python scripts/quality/gate.py rate Desert Saguaro recognise=9 match=8 detail=8 surface=8 clean=9 fault="thorns too small"`. Name the faults first, then give the marks. Below 9 the script asks for at least one fault.
@@ -41,10 +59,11 @@ The script measures these itself:
 
 | | Lock |
 | --- | --- |
+| Concept art | A model or place whose picture has not passed counts as failed itself, whatever its own marks are. |
 | Models | Both stage scripts leave out every model that has not passed. `--trial` takes them along, only to look at them in the private test place. |
 | Places | src/run/shared/Unfinished.luau, written by the script. Outside Studio nobody can type or roll a place on that list. |
 
-The marks are in assets/quality, one file per place, with every try. A place gets its file when its model sheet is drawn.
+The marks are in assets/quality, one file per place and Pictures.json for concept art, with every try. A place gets its file when its model sheet is drawn.
 
 The 13 places and all creatures that were finished before the gate are not rated. They stay until they are built again from a picture, and need to pass then.
 

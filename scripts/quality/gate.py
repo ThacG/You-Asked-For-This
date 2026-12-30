@@ -1,5 +1,7 @@
 """The quality gate. Nothing gets into the game below its target. The rules are in docs/QUALITY_GATE.md.
 
+    python scripts/quality/gate.py art Concept_Farm_A.png kind=map recognise=9 brief=8 style=8 design=6 build=8 clean=9
+        fault="no landmark" change="put a tall red barn with a broken roof on the hill in the middle"     concept art, before anything is built after it
     python scripts/quality/gate.py compare Desert Saguaro Hoodoo     the picture beside the model, to judge from
     python scripts/quality/gate.py rate Desert Saguaro recognise=9 match=8 detail=8 surface=8 clean=9 fault="thorns too small"
     python scripts/quality/gate.py rate Desert map recognise=8 ... shot=assets/previews/Desert_Play1.jpg
@@ -22,9 +24,14 @@ BOOK, LOCAL, HELD = ROOT/"assets/quality", ROOT/"assets/.local", ROOT/"src/run/s
 # What gets judged, from 0 to 10.
 MODEL = ("recognise", "match", "detail", "surface", "clean")
 MAP = ("recognise", "match", "landmarks", "life", "light", "ground", "play")
-TARGET = {"hero": 9, "normal": 8, "small": 7, "map": 8}
+ART = ("recognise", "brief", "style", "design", "build", "clean")
+KINDS = ("map", "models", "creature", "effect", "screen")
+TARGET = {"hero": 9, "normal": 8, "small": 7, "map": 8, "art": 8}
 MOST = {"hero": 20000, "normal": 8000, "small": 3000}               # triangles, set by Thac. Roblox takes 20,000 per mesh.
 TRIES = 3
+PICTURES, PREVIEWS = BOOK/"Pictures.json", ROOT/"assets/previews"
+# Effects that were finished before concept art had to pass.
+OLD_EFFECTS = {"CapsuleLaunch", "CapsuleRun", "DeskLife", "OfficeSurfaces", "PlaceSurfaces", "PodLaunch", "ShopSurfaces", "SpaceSky"}
 # In the game before the gate existed. They stay until they are built again, and have to pass then.
 OLDER = {"Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City", "Beach", "Museum", "Circus", "Castle"}
 
@@ -36,6 +43,64 @@ def folder(place):
 def book(place):
     f = BOOK/f"{place}.json"
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+
+def pictures():
+    return json.loads(PICTURES.read_text(encoding="utf-8")) if PICTURES.exists() else {}
+
+
+def print_of(picture):
+    return hashlib.sha1((PREVIEWS/picture).read_bytes()).hexdigest()[:12]
+
+
+def art_state(picture):
+    """Whether something may be built after this picture."""
+    row = pictures().get(picture)
+    if not (PREVIEWS/picture).exists():
+        return "FAIL", None, "no such picture"
+    if not row:
+        return "FAIL", None, "the picture is not rated"
+    if row["stamp"] != print_of(picture):
+        return "FAIL", None, "the picture changed since its rating"
+    got = score(row["marks"])
+    return ("PASS", got, "; ".join(row["faults"])) if got >= TARGET["art"] else ("FAIL", got, "the picture failed: "+"; ".join(row["faults"]))
+
+
+def art(picture, *marks):
+    """Rates concept art. Below the target it prints what the next drawing has to be told."""
+    row, got = {"kind": None, "by": "Claude Code", "faults": [], "change": [], "after": None}, {}
+    for m in marks:
+        k, _, v = m.partition("=")
+        if k in ("fault", "change"):
+            row["faults" if k == "fault" else k].append(v)
+        elif k in ("kind", "by", "after"):
+            row[k] = v
+        elif k in ART and 0 <= float(v) <= 10:
+            got[k] = float(v)
+        else:
+            sys.exit(f"{m}? Known: {', '.join(ART)} from 0 to 10, kind, fault, change, after, by")
+    if row["kind"] not in KINDS:
+        sys.exit(f"kind= is one of {', '.join(KINDS)}")
+    if set(got) != set(ART):
+        sys.exit(f"Missing: {', '.join(k for k in ART if k not in got)}")
+    if min(got.values()) < 9 and not row["faults"]:
+        sys.exit("Below 9 there is always something to name, with fault=")
+    good = score(got) >= TARGET["art"]
+    if not good and not row["change"]:
+        sys.exit("It fails, so say what the next drawing has to do differently, with change=")
+    all_ = pictures()
+    if row["after"] and row["after"] not in all_:
+        sys.exit(f"{row['after']} is not rated")
+    all_[picture] = {k: v for k, v in {**row, "on": str(datetime.date.today()), "marks": got, "stamp": print_of(picture)}.items() if v}
+    PICTURES.write_text(json.dumps(all_, indent=1), encoding="utf-8", newline="\n")
+    print(picture, "PASS" if good else "FAIL", score(got), "of", TARGET["art"])
+    if not good:
+        tries, back = 1, row["after"]
+        while back:
+            tries, back = tries+1, all_[back].get("after")
+        print("Give this to the next drawing, together with the failed picture:")
+        print("  Keep everything that is not named here.\n  Weak: "+"; ".join(row["faults"])+"\n  Change: "+"; ".join(row["change"]))
+        print(f"  Save it under a new name and rate it with after={picture}" if tries < TRIES else f"  {tries} tries, so start from a new idea or with another drawing model")
 
 
 def points(place, name):
@@ -101,8 +166,10 @@ def floating(p):
 def stops(place, name, row):
     """What no rating can make up for."""
     out = []
-    if not row.get("picture") or not (ROOT/"assets/previews"/row["picture"]).exists():
+    if not row.get("picture") or not (PREVIEWS/row["picture"]).exists():
         out.append("no picture")
+    elif art_state(row["picture"])[0] != "PASS":
+        out.append(art_state(row["picture"])[2])
     if name == "map":
         shots = row["rounds"][-1].get("shots", []) if row.get("rounds") else []
         if len([s for s in shots if (ROOT/s).exists()]) < 3:
@@ -176,12 +243,23 @@ def hold():
 
 def check(place=None):
     bad = 0
-    for b in [place] if place else sorted(f.stem for f in BOOK.glob("*.json")):
+    for b in [place] if place else sorted(f.stem for f in BOOK.glob("*.json") if f != PICTURES):
         print(b)
         for n in [*book(b)["models"], *(["map"] if book(b).get("map") else [])]:
             s, got, why, need = state(b, n)
             bad += s != "PASS"
             print(f"  {s}  {n:<20} {'  - ' if got is None else f'{got:4.1f}'} of {need}  {'. '.join(why)}")
+    if not place:
+        print("Concept art")
+        for p, row in pictures().items():
+            s, got, why = art_state(p)
+            replaced = s != "PASS" and any(o.get("after") == p for o in pictures().values())
+            bad += s != "PASS" and not replaced
+            print(f"  {'REDONE' if replaced else s}  {p:<34} {'  - ' if got is None else f'{got:4.1f}'} of {TARGET['art']}  {why}")
+        for f in sorted((ROOT/"vfx").glob("*/BRIEF.md")):
+            if f.parent.name not in OLD_EFFECTS and not any(art_state(p)[0] == "PASS" for p in re.findall(r"[\w.-]+\.(?:png|jpg)", f.read_text(encoding="utf-8"))):
+                bad += 1
+                print(f"  FAIL  effect {f.parent.name}: its BRIEF.md names no picture that passed")
     held = hold()
     print("Kept out of the game:", ", ".join(held) or "nothing")
     print("Never rated, older than the gate:", ", ".join(sorted(p for p in OLDER if not book(p))))
@@ -255,6 +333,8 @@ if __name__ == "__main__":
         sys.exit(1 if check(*rest[:1]) else 0)
     elif todo == "compare":
         compare(rest[0], rest[1:])
+    elif todo == "art":
+        art(*rest)
     elif todo == "rate":
         rate(*rest)
     else:

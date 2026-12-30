@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-30 | Concept art is rated as well, for places, models, creatures, effects and screens. A picture that fails is drawn again with its weak points and the changes named, and nothing is built after it before it passes. | Thac asked for it. A model can only be as good as its picture. |
 | 2026-12-30 | Triangle limits: 20,000 for a landmark, 8,000 for a normal model or creature, 3,000 for small things that repeat. They hold for every agent. | Thac raised them. The old 2,000, 3,500 and 5,000 come from Asset Studio, while Roblox takes 20,000 per mesh. Phones draw everything in view, so repeated things stay light. |
 | 2026-12-30 | Every model and place is rated before it goes into the game, and done again below its target. See the [quality gate](../QUALITY_GATE.md). The 13 older places are exempt until they are rebuilt. | Thac asked for it. Targets existed, but nothing enforced them. |
 | 2026-12-30 | A place may have a local monster beside the hunter of the contract. A local is never a monster that can be typed, and a typed monster that belongs there gets a home version. See [more to do](../plans/GAMEPLAY_DEPTH.md). | Thac changed the earlier rule that a place has none. Nothing may appear twice. |
