@@ -124,6 +124,9 @@ local SUITES: { [string]: () -> string } = {
 	shop = function()
 		return load("tests/shop.luau")(load(layout), 60)
 	end,
+	tomb = function()
+		return load("tests/tomb.luau")(load(`{RUN}/Tomb.luau`))
+	end,
 	maze = function()
 		return load("tests/maze.luau")(load(maze))
 	end,

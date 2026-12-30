@@ -67,12 +67,14 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 		end
 		local result = { hits = 0, attacks = 0, early = math.huge, close = 0, stuck = 0, first = nil :: number?, moved = 0, capsule = math.huge, slowest = 0, freed = 0 }
 		local strikes, safeAt, energy, thinkAt = {}, 0, 1, 0
+		local pastUntil = 0 -- who gets hit in a dead end runs past it, instead of staying in the corner
 		local way, step = {}, 1
 		local warned: { [any]: number } = {}
 		local function hit(why: string)
 			if world.now >= safeAt then -- after a hit there is a second and a half of mercy
 				safeAt = world.now + 1.5
 				result.hits += 1
+				pastUntil = world.now + 3
 			end
 		end
 		while world.now < 120 do
@@ -89,7 +91,9 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 			end
 			me.crouched = false
 			me.high = 0
-			if clever and near then
+			if clever and world.now < pastUntil then
+				pace = if energy > 0.1 then 21 else 16
+			elseif clever and near then
 				local danger: any, exit: any = nil, nil
 				for _, mind in minds do -- a ball that follows
 					if mind.orb and Brain.away(mind.orb, me) < 9 then
@@ -261,7 +265,9 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 			check(`{name} {how}: is always announced, {early}`, early >= 0.35)
 			check(`{name}: still while somebody looks, {moved}`, moved == 0)
 		end
-		local health = sum.careless * Kinds.Hurts[Kinds.List[name].attack.why][1]
+		local why = Kinds.List[name].attack.why
+		local each = Kinds.Hurts[why][1] + (if why == "Swallowed" then Kinds.Belly.squeeze * Kinds.Belly.lasts else 0) -- a snake squeezes on
+		local health = sum.careless * each
 		check(`{name} is a danger, {health} health in two minutes`, health >= (if Layout.Hunt then 18 else 25) and health <= 300) -- open ground has a way out on every side
 		check(`{name} can be beaten, {sum.clever} hits instead of {sum.careless}`, sum.clever <= sum.careless * 0.6)
 		check(`{name} is worse further down, {sum.deep} against {sum.careless}`, sum.deep >= sum.careless * 0.6)

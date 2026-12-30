@@ -44,6 +44,7 @@ Lands.List = {
 				{ { "StoneHead", 0, 0, 0 }, { "RuinColumn", -26, -24, 0 }, { "RuinColumn", 26, -24, 0 }, { "RuinColumnLow", -27, 22, 30 }, { "RuinStairs", 22, 26, 180 } },
 				{ { "RuinStairs", 0, -4, 0 }, { "RuinColumn", -27, -8, 0 }, { "RuinColumn", 27, -8, 0 }, { "RuinWall", 0, 26, 180 }, { "RuinColumnLow", -26, 24, 90 }, { "RuinColumn", 27, 22, 0 } },
 			}, cover = { RuinColumn = 2, RuinWall = 1, DesertSlab = 1 }, clutter = { ClayPots = 2, RuinColumnLow = 1 } },
+			Pyramid = { name = "THE PYRAMID", w = 2, h = 2, count = { 1, 1 }, fill = 0, sets = { { { "Pyramid", 0, 0, 0 } } } }, -- people can go in, see shared/Tomb
 			Bones = { name = "SOMETHING HUGE", w = 2, h = 1, count = { 1, 1 }, fill = 0.5, sets = { { { "DinoSkull", -24, 0, -80 }, { "GiantRibs", 14, 0, 90 } } }, clutter = { CowSkullPost = 1, Tumbleweed = 1 } },
 			Market = { name = "MARKET", w = 2, h = 2, count = { 1, 1 }, sets = {
 				{ { "DesertWell", 0, 0, 0 }, { "MarketStallDesert", -19, -15, 25 }, { "MarketStallBlue", 19, -15, -25 }, { "DesertTent", -19, 19, 155 }, { "MarketStallDesert", 19, 18, 205 } },

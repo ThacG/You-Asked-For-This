@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 13 | 6.5 | 1 | 2 | 0 |
 | [Characters](#characters) | 52 | 6.8 | 12 | 9 | 0 |
-| [Models](#models) | 553 | 6.8 | 111 | 89 | 37 |
+| [Models](#models) | 575 | 6.9 | 132 | 89 | 37 |
 | [Screens](#screens) | 13 | 8.7 | 12 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -234,13 +234,13 @@ Average 6.9 · [picture](../assets/previews/sheets/Capsule.jpg). Many details, t
 
 ### Loot
 
-Average 7.2 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
+Average 7.1 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
 
 | Mark | Models |
 | ---: | --- |
 | **5** | Fish |
 | **6** | Meat, Pizza |
-| **7** | Beans, Cheese, Egg, Mug |
+| **7** | Beans, Cat Idol, Cheese, Egg, Mug |
 | **8** | Briefcase, Cash, Parcel, Pineapple, Plush, Register |
 
 ### Hospital
@@ -296,7 +296,7 @@ Average 7.4 · [picture](../assets/previews/sheets/Mansion.jpg). Rich shapes and
 
 ### Desert
 
-Average 8.5
+Average 8.6
 
 | Mark | Models |
 | ---: | --- |
@@ -304,14 +304,17 @@ Average 8.5
 | **7.8** | Chunk Shard A, Chunk Shard B, Chunk Shard C, Chunk Cactus A, Chunk Cactus B |
 | **7.9** | Dry Grass |
 | **8** | Pebbles |
-| **8.2** | Ruin Column Low, Tumbleweed, Wreck Pots, Wreck Stall, Wreck Tent, Wreck Cart, Wreck Drums |
-| **8.4** | Ruin Stairs, Ruin Wall, Mesa Edge B, Desert Tent |
-| **8.5** | Mesa Edge A, Cow Skull Post |
-| **8.6** | Market Stall Blue, Wood Cart, Hoodoo, Desert Slab, Desert Rock, Dig Mound, Treasure Chest Open, Clay Pots |
-| **8.7** | Jeep, Oil Drums |
-| **8.8** | Sand Cooler, Market Stall Desert, Saguaro, Saguaro Small, Prickly Pear, Barrel Cactus, Dead Tree, Telegraph Pole, Ruin Column, Treasure Chest |
-| **9** | Sand Office, Desert Well, Desert Sign, Luggage Pile, Rock Arch, Plane Front, Plane Wing, Dino Skull, Giant Ribs, Stone Head, Trading Post, Wind Pump |
-| **9.1** | Desert Temple |
+| **8.1** | Tomb Floor |
+| **8.2** | Ruin Column Low, Tumbleweed, Wreck Pots, Wreck Stall, Wreck Tent, Wreck Cart, Wreck Drums, Tomb Stone |
+| **8.3** | Tomb Roof |
+| **8.4** | Ruin Stairs, Ruin Wall, Mesa Edge B, Desert Tent, Tomb Wall C, Tomb Plate, Tomb Sun |
+| **8.5** | Mesa Edge A, Cow Skull Post, Tomb Sconce, Tomb Base |
+| **8.6** | Market Stall Blue, Wood Cart, Hoodoo, Desert Slab, Desert Rock, Dig Mound, Treasure Chest Open, Clay Pots, Tomb Wall A, Tomb Bars |
+| **8.7** | Jeep, Oil Drums, Tomb Wall B, Tomb Pillar, Tomb Stair, Tomb Mirror |
+| **8.8** | Sand Cooler, Market Stall Desert, Saguaro, Saguaro Small, Prickly Pear, Barrel Cactus, Dead Tree, Telegraph Pole, Ruin Column, Treasure Chest, Tomb Spikes, Tomb Darts, Tomb Hoard B |
+| **8.9** | Tomb Pot, Tomb Hoard A |
+| **9** | Sand Office, Desert Well, Desert Sign, Luggage Pile, Rock Arch, Plane Front, Plane Wing, Dino Skull, Giant Ribs, Stone Head, Trading Post, Wind Pump, Tomb Door |
+| **9.1** | Desert Temple, Pyramid |
 | **9.2** | Plane Tail |
 
 ### Beach

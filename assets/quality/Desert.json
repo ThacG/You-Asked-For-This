@@ -1649,6 +1649,662 @@
      "stamp": "7e29102689de"
     }
    ]
+  },
+  "Pyramid": {
+   "class": "hero",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.03,
+    0.02,
+    0.5,
+    0.8
+   ],
+   "turn": 18,
+   "height": 61,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "steps are flatter than the picture, sand does not climb as high"
+     ],
+     "stamp": "247a2c62e096"
+    }
+   ]
+  },
+  "TombDoor": {
+   "class": "normal",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.21,
+    0.46,
+    0.27,
+    0.77
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.5
+     },
+     "faults": [
+      "one wide door instead of a tall narrow one, brighter gold"
+     ],
+     "stamp": "ee9a48bc5c72"
+    }
+   ]
+  },
+  "TombWallA": {
+   "class": "normal",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.5,
+    0.0,
+    0.6,
+    0.42
+   ],
+   "turn": 0,
+   "height": 17,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "figures are blockier than painted ones"
+     ],
+     "stamp": "60c700b8de1a"
+    }
+   ]
+  },
+  "TombWallB": {
+   "class": "normal",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.895,
+    0.0,
+    0.985,
+    0.42
+   ],
+   "turn": 0,
+   "height": 17,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "figures are blockier than painted ones"
+     ],
+     "stamp": "472daa6e7be6"
+    }
+   ]
+  },
+  "TombWallC": {
+   "class": "normal",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.5,
+    0.25,
+    0.6,
+    0.42
+   ],
+   "turn": 0,
+   "height": 17,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "writing only, no figure"
+     ],
+     "stamp": "66fda5e3a4f3"
+    }
+   ]
+  },
+  "TombPillar": {
+   "class": "normal",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.495,
+    0,
+    0.6,
+    0.56
+   ],
+   "turn": 25,
+   "height": 17,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "slimmer than in the picture"
+     ],
+     "stamp": "d01ca3a8330a"
+    }
+   ]
+  },
+  "TombFloor": {
+   "class": "small",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.6,
+    0.8,
+    0.88,
+    1
+   ],
+   "turn": 25,
+   "height": 2,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "wide dark joints"
+     ],
+     "stamp": "653cd99a8005"
+    }
+   ]
+  },
+  "TombStone": {
+   "class": "small",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.68,
+    0.64,
+    0.8,
+    0.8
+   ],
+   "turn": 25,
+   "height": 2,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "ring only seen from above"
+     ],
+     "stamp": "7076c06a2047"
+    }
+   ]
+  },
+  "TombRoof": {
+   "class": "normal",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.68,
+    0,
+    0.77,
+    0.2
+   ],
+   "turn": 20,
+   "height": 4,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "mirror hangs flat, the picture has a jointed arm"
+     ],
+     "stamp": "26e2fc2e471d"
+    }
+   ],
+   "hangs": true
+  },
+  "TombStair": {
+   "class": "small",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.68,
+    0.56,
+    0.81,
+    0.66
+   ],
+   "turn": 10,
+   "height": 3.4,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "four steps instead of six"
+     ],
+     "stamp": "111f7446bf17"
+    }
+   ]
+  },
+  "TombSpikes": {
+   "class": "small",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.5,
+    0.86,
+    0.62,
+    1
+   ],
+   "turn": 20,
+   "height": 6,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "blue grey instead of black"
+     ],
+     "stamp": "7a08b5328d31"
+    }
+   ]
+  },
+  "TombBars": {
+   "class": "small",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.69,
+    0.27,
+    0.79,
+    0.38
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "not in the picture, added for the plates"
+     ],
+     "stamp": "86bfe8031523"
+    }
+   ]
+  },
+  "TombMirror": {
+   "class": "normal",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.62,
+    0.16,
+    0.7,
+    0.27
+   ],
+   "turn": 25,
+   "height": 6.6,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "stands on a foot so that people can turn it"
+     ],
+     "stamp": "e962b93d7432"
+    }
+   ]
+  },
+  "TombPlate": {
+   "class": "small",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.83,
+    0.68,
+    0.99,
+    0.77
+   ],
+   "turn": 25,
+   "height": 0.8,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "rim does not glow"
+     ],
+     "stamp": "07e2b9625d68"
+    }
+   ]
+  },
+  "TombPot": {
+   "class": "normal",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.545,
+    0.6,
+    0.615,
+    0.75
+   ],
+   "turn": 20,
+   "height": 4.9,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "handles are not in the picture"
+     ],
+     "stamp": "96b99d238382"
+    }
+   ]
+  },
+  "TombSconce": {
+   "class": "small",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.57,
+    0.31,
+    0.61,
+    0.46
+   ],
+   "turn": 25,
+   "height": 4,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "steel instead of dark bronze"
+     ],
+     "stamp": "5de2837b5dc8"
+    }
+   ],
+   "hangs": true
+  },
+  "TombDarts": {
+   "class": "small",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.92,
+    0.44,
+    1,
+    0.7
+   ],
+   "turn": 25,
+   "height": 6,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "darts are light at the shaft"
+     ],
+     "stamp": "9c11cafa330b"
+    }
+   ]
+  },
+  "TombSun": {
+   "class": "normal",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.69,
+    0.29,
+    0.79,
+    0.37
+   ],
+   "turn": 0,
+   "height": 6,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "rays instead of feathered wings"
+     ],
+     "stamp": "526eaee76375"
+    }
+   ]
+  },
+  "TombHoardA": {
+   "class": "normal",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.69,
+    0.37,
+    0.78,
+    0.49
+   ],
+   "turn": 20,
+   "height": 6,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "wooden chest instead of a golden one"
+     ],
+     "stamp": "8173f994cd35"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "wooden chest instead of a golden one"
+     ],
+     "stamp": "cc38a99e0aa2"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "wooden chest instead of a golden one"
+     ],
+     "stamp": "23fdb08d33c5"
+    }
+   ]
+  },
+  "TombHoardB": {
+   "class": "normal",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.61,
+    0.44,
+    0.87,
+    0.58
+   ],
+   "turn": 20,
+   "height": 6,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "fewer things than in the picture"
+     ],
+     "stamp": "32c1957fa509"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "fewer things than in the picture"
+     ],
+     "stamp": "b295308d2cca"
+    }
+   ]
+  },
+  "TombBase": {
+   "class": "normal",
+   "picture": "Concept_Pyramid_A.png",
+   "box": [
+    0.71,
+    0.76,
+    0.76,
+    0.85
+   ],
+   "turn": 20,
+   "height": 4,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the picture shows the cat carried, so the base is our own"
+     ],
+     "stamp": "aea6b847981a"
+    }
+   ]
   }
  }
 }

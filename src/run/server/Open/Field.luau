@@ -59,7 +59,7 @@ function Field.boxes(kind: string, x: number, z: number, angle: number): { Box }
 	local sin, cos = math.sin(angle), math.cos(angle)
 	local straight = math.abs(sin * cos) < 0.01
 	local list: { Box } = {}
-	for _, solid in row.solids or { { 0, row.h / 2, 0, row.w, row.h, row.d } } do
+	for _, solid in if row.block then { row.block } else row.solids or { { 0, row.h / 2, 0, row.w, row.h, row.d } } do
 		local sx, sy, sz, w, h, d = solid[1], solid[2], solid[3], solid[4], solid[5], solid[6]
 		if sy - h / 2 >= Field.Overhead then
 			continue
@@ -130,6 +130,10 @@ local function put(board: Board, kind: string, c: number, r: number, w: number, 
 end
 
 local function zones(random: Random, land: Lands.Land, board: Board): { any }?
+	local function full(kind: string): boolean -- one building takes all of it
+		local sets = land.zones[kind].sets
+		return sets ~= nil and Furniture.List[sets[1][1][1]].square == true
+	end
 	put(board, "Entrance", 4, 1, 3, 1, true)
 	local function find(kind: string, from: number): boolean
 		local spec, spots = land.zones[kind], {}
@@ -143,6 +147,13 @@ local function zones(random: Random, land: Lands.Land, board: Board): { any }?
 							free = free and board.at[key(x, z)] == false
 						end
 					end
+					if free and full(kind) then -- its door needs land in front of it, on one side at least
+						local ways = 0
+						for i, side in { { c, r - 1, c + 1, r - 1 }, { c, r + h, c + 1, r + h }, { c - 1, r, c - 1, r + 1 }, { c + w, r, c + w, r + 1 } } do
+							ways += if board.at[key(side[1], side[2])] ~= nil and board.at[key(side[3], side[4])] ~= nil then 1 else 0
+						end
+						free = ways >= 2
+					end
 					if free then
 						table.insert(spots, { c, r, w, h, turned })
 					end
@@ -154,6 +165,7 @@ local function zones(random: Random, land: Lands.Land, board: Board): { any }?
 		end
 		local at = spots[random:NextInteger(1, #spots)]
 		put(board, kind, at[1], at[2], at[3], at[4], true, at[5])
+		board.rooms[#board.rooms].full = full(kind) or nil
 		return true
 	end
 	if not find(land.landmark, 4) then
@@ -336,13 +348,34 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 	end
 
 	-- First what makes a zone what it is.
-	for _, room in board.rooms do
+	local order = table.clone(board.rooms)
+	table.sort(order, function(a, b)
+		return if (a.full == true) ~= (b.full == true) then a.full == true else a.id < b.id
+	end)
+	for _, room in order do
 		local spec = if room.wide then land.zones[room.kind] else nil
 		if not spec or not spec.sets then
 			continue
 		end
-		local done = false
-		for _ = 1, 6 do
+		local done, entry = false, Furniture.List[spec.sets[1][1][1]]
+		if entry.square then -- a building with a door: in the middle, and the door looks at open land
+			local first = random:NextInteger(0, 3)
+			for turn = first, first + 3 do
+				local outX, outZ = math.round(math.sin(turn * math.pi / 2)), math.round(math.cos(turn * math.pi / 2))
+				local free = true
+				for _, side in { -20, 20 } do
+					local x, z = room.box.x + outX * (room.box.w / 2 + 12) + outZ * side, room.box.z + outZ * (room.box.d / 2 + 12) + outX * side
+					local there = board.at[key(math.floor((x + HALF) / CELL) + 1, math.floor(z / CELL) + 1)]
+					free = free and there ~= nil and there ~= false and there.wide
+				end
+				if free and try(spec.sets[1][1][1], room.box.x, room.box.z, turn * math.pi / 2, room.id) then
+					table.insert(doors, { x = room.box.x + outX * 50, z = room.box.z + outZ * 50, w = if outX ~= 0 then 24 else 12, d = if outZ ~= 0 then 24 else 12 })
+					done = true
+					break
+				end
+			end
+		end
+		for _ = 1, if entry.square then 0 else 6 do
 			local set, flip, mark = spec.sets[random:NextInteger(1, #spec.sets)], random:NextInteger(0, 1) == 1, #yard.things + 1
 			for i, one in set do
 				local u, v, angle = one[2], one[3], math.rad(one[4])
@@ -538,7 +571,9 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 	end
 	for _, piece in yard.pieces do
 		local row = Furniture.List[piece.kind]
-		if math.max(row.w, row.d) >= 14 then -- long things would hang in the air on a hill
+		if row.square then
+			table.insert(flats, { x = piece.x, z = piece.z, w = 80, d = 80, soft = 16 })
+		elseif math.max(row.w, row.d) >= 14 then -- long things would hang in the air on a hill
 			local wide = math.max(row.w, row.d) * 0.8
 			table.insert(flats, { x = piece.x, z = piece.z, w = wide, d = wide, soft = 12 })
 		end

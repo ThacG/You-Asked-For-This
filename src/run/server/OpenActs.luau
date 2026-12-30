@@ -114,6 +114,11 @@ return function(tools: any): { [string]: any }
 				return true
 			end
 		end
+		for _, piece in now.map.plan.pieces do
+			if piece.kind == "Pyramid" and math.abs(piece.x - x) < 31 and math.abs(piece.z - z) < 31 then
+				return true
+			end
+		end
 		return false
 	end
 

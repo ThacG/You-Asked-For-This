@@ -4,7 +4,7 @@
 -- The shop is a 9 x 9 grid of 40 stud squares. Rooms are packed against each other and the rest of the grid stays empty.
 export type Rect = { x: number, z: number, w: number, d: number } -- the middle, then the size along X and Z
 export type Kind = { name: string, w: number, h: number, wide: boolean, color: string, sign: string? }
-export type Room = { id: number, kind: string, wide: boolean, c: number, r: number, w: number, h: number, box: Rect }
+export type Room = { id: number, kind: string, wide: boolean, full: boolean?, c: number, r: number, w: number, h: number, box: Rect }
 export type Link = { a: number, b: number, kind: "Open" | "Wide" | "Door", x: number, z: number, along: "X" | "Z", width: number }
 export type Thing = { kind: string, room: number, x: number, z: number, w: number, d: number, h: number, turn: number? } -- turn: which way it looks, where that is fixed by the plan
 export type Spot = { room: number, x: number, z: number, walk: number } -- walk: steps on foot from the capsule, in studs

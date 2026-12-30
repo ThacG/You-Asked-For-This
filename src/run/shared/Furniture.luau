@@ -7,7 +7,7 @@ local Furniture = {}
 
 export type Class = "Light" | "Firm" | "Tall" | "Fixed"
 export type Made = "Metal" | "Wood" | "Glass" | "Cloth" | "Paper"
-export type Row = { w: number, d: number, h: number, class: Class, made: Made, color: string, solids: { { number } }? } -- solids: only in the open places
+export type Row = { w: number, d: number, h: number, class: Class, made: Made, color: string, solids: { { number } }?, block: { number }?, square: boolean? } -- the last three only in the open places: what stops people, one box for the planner if they can walk in, and only quarter turns
 
 local function row(w: number, d: number, h: number, class: Class, made: Made, color: string): Row
 	return { w = w, d = d, h = h, class = class, made = made, color = color }

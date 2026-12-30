@@ -841,12 +841,12 @@ local function populate(plan: Plan, random: Random, foot: { [number]: number }):
 						end
 					end
 				end
-				if #here == 0 then
+				if #here == 0 and not room.full then
 					return `nothing to find in {room.kind}`
 				end
 			end
 		end
-		if entered ~= room.wide then
+		if entered ~= room.wide and not room.full then
 			return `wrong hunter access to {room.kind}`
 		end
 	end

@@ -208,6 +208,12 @@ RunText.Notices = {
 	DugLoot = { "BURIED LOOT", "Somebody hid this from the taxman.", "good" },
 	DugBones = { "OLD BONES", "Employee of the month, 1974.", "info" },
 	Scorpions = { "SCORPIONS!", "You dug up their living room. It was loud, too.", "warn" },
+	TombBars = { "CLUNK!", "The bars are up. Turn the mirrors to the sun.", "good" },
+	TombFree = { "LET THERE BE LIGHT", "The cat is free. It has been waiting for you.", "good" },
+	TombWakes = { "IT NOTICED!", "The door shuts in 20 seconds. Run!", "danger" },
+	TombShut = { "SHUT", "Push the door from inside. It takes longer now.", "warn" },
+	Darts = { "DARTS!", "Mind the loose stones. They sit a little crooked.", "danger" },
+	Spikes = { "MIND THE GAP", "Back to the start. Try the bridge.", "danger" },
 	TideSoon = { "THE HORN!", "The sea comes in. Get a board or climb up.", "warn" },
 	Gifts = { "WASHED UP", "The sea left something in the sand.", "good" },
 	Surfing = { "SURF'S UP", "You are fast until the water goes.", "good" },
@@ -407,7 +413,7 @@ RunText.PlaceTips = {
 	Museum = { "Jump over low beams. Wait for tall ones.", "A beam rings the alarm. Everything hears it.", "Yellow fuse boxes switch the beams off." },
 	Circus = { "Climb into a cannon. It fires over the walls.", "Land on a monster and it sees stars.", "Rings on the ground show where you land." },
 	Castle = { "Catapults throw your loot to the capsule.", "It lands loudly. Somebody will come.", "Fire away, then run home without it." },
-	Desert = { "Dig where a spade stands. Or do not.", "Digging is loud. Listen while you dig.", "Storm coming? Hide in a safe building.", "A storm uncovers new things to dig up." },
+	Desert = { "Dig where a spade stands. Or do not.", "Digging is loud. Listen while you dig.", "Storm coming? Hide in a safe building.", "A storm uncovers new things to dig up.", "The pyramid has a door. Push the golden hand.", "Crooked stones on a bridge? Step over them." },
 	Forest = { "Light a campfire. Hunters stay away from it.", "A fire burns for 20 seconds. Stay close to it.", "Fire does not stop what they throw." },
 } :: { [string]: { string } }
 

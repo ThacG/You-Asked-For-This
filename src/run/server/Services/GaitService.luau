@@ -50,6 +50,8 @@ local function apply(player: Player, mine: Legs)
 			speed = math.max(speed, RunConfig.Speed.Walk * player:GetAttribute("Surf"))
 		elseif player:GetAttribute("Wade") then
 			speed *= player:GetAttribute("Wade")
+		elseif player:GetAttribute("Sand") then -- the pyramid comes down, see PyramidService
+			speed *= player:GetAttribute("Sand")
 		end
 		if player:GetAttribute("Frozen") then
 			speed = 0

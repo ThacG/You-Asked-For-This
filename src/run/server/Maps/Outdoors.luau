@@ -10,6 +10,8 @@ local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
 local ShopDress = require(script.Parent.ShopDress)
 local Soils = require(script.Parent.Parent.Open.Soils)
+local Tomb = require(script.Parent.Tomb)
+local TombPlan = require(ReplicatedStorage.Run.Tomb)
 
 local Outdoors = {}
 
@@ -54,7 +56,7 @@ local function rise(plan: Field.Plan, x: number, z: number, out: number): number
 end
 
 -- The ground itself. Everybody walks on it, so it is made here and not on the clients.
-local function earth(threshold: CFrame, plan: Field.Plan, id: string)
+local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFrame?)
 	Soils.Load(id)
 	local soil = Soils.Land[id]
 	local slots: { [string]: number } = {}
@@ -89,6 +91,14 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string)
 			local x, z = -at.X, at.Z
 			local out = beyond(plan, x, z)
 			local top = threshold.Y + FEET + rise(plan, x, z, out)
+			if tomb then -- hollow under the pyramid, its walls hide the edge of the hole
+				local under = tomb:PointToObjectSpace(Vector3.new(from.X + (i - 0.5) * VOXEL, tomb.Y, from.Z + (k - 0.5) * VOXEL))
+				if math.abs(under.X) < TombPlan.Wide + 3 and under.Z < TombPlan.Front + 3 and under.Z > TombPlan.Back - 3 then
+					top = tomb.Y + TombPlan.Pit - 1.4
+				elseif math.abs(under.X) < 6 and under.Z > 0 and under.Z < TombPlan.Out + 6 then
+					top = math.min(top, tomb.Y - 0.6) -- the floor of the way in lies on this
+				end
+			end
 			local name = soil.rest
 			local wobble = math.noise(x / 17, z / 17, 3.5) * 5
 			if out + wobble > 3 or (out == 0 and beyond(plan, x + 7, z) + beyond(plan, x - 7, z) + beyond(plan, x, z + 7) + beyond(plan, x, z - 7) > 5 + wobble) then
@@ -139,12 +149,23 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 	end
 	folder:SetAttribute("FloorY", threshold.Y + FEET)
 	folder:SetAttribute("Middle", threshold * CFrame.new(0, 0, layout.Half))
-	Floor.set(height)
+	-- The pyramid has a floor of its own, see shared/Tomb.
+	local tomb: CFrame?
+	for _, one in plan.pieces do
+		if one.kind == "Pyramid" then
+			tomb = place(Vector3.new(one.x, FEET, one.z)) * CFrame.Angles(0, one.turn, 0)
+		end
+	end
+	Floor.set(if tomb then function(x: number, z: number): number
+		local under = (tomb :: CFrame):PointToObjectSpace(threshold * Vector3.new(-x, 0, z))
+		local level = TombPlan.floor(under.X, under.Z)
+		return if level then (tomb :: CFrame).Y - threshold.Y + level else height(x, z)
+	end else height)
 	folder.Destroying:Once(function()
 		Floor.set(nil)
 		workspace.Terrain:Clear()
 	end)
-	earth(threshold, plan, id)
+	earth(threshold, plan, id, tomb)
 
 	local function group(name: string): Folder
 		local item = Instance.new("Folder")
@@ -241,12 +262,16 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 
 	-- Everything that belongs to one model sits in one folder, so it can be smashed, see SmashService.
 	local homes: { Folder } = {}
+	local room: Tomb.Site?
 	for _, one in plan.pieces do
 		local home = Instance.new("Folder")
 		home.Name, home.Parent = "Thing", places[one.room]
 		local core = piece(home, one.kind, place(Vector3.new(one.x, FEET, one.z)) * CFrame.Angles(0, one.turn, 0))
 		for _, index in one.things do
 			homes[index] = home
+		end
+		if tomb and one.kind == "Pyramid" then
+			room = Tomb.Build(home, tomb, plan.seed)
 		end
 		local glow = Furniture.Glows[one.kind]
 		if glow then
@@ -333,7 +358,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = 12,
-		id = id, gadgets = gadgets, rooms = places,
+		id = id, gadgets = gadgets, rooms = places, tomb = room,
 	}
 end
 

@@ -35,7 +35,7 @@ end
 -- Even a kaiju leaves these standing: natural rock, houses with a floor of their own, and what a place needs for its own act.
 Smash.Rock = {
 	DesertRock = true, DesertSlab = true, Hoodoo = true, MesaEdgeA = true, MesaEdgeB = true, RockArch = true, StoneHead = true,
-	DesertTemple = true, TradingPost = true, DesertWell = true, DigMound = true, MossBoulder = true, BeachRock = true,
+	Pyramid = true, DesertTemple = true, TradingPost = true, DesertWell = true, DigMound = true, MossBoulder = true, BeachRock = true,
 } :: { [string]: boolean }
 Smash.Weight = { Light = 0, Firm = 1, Tall = 1, Fixed = math.huge } :: { [string]: number }
 -- What a monster can do to a building, see power in Fit: 1 pushes small things aside, 2 breaks furniture in a charge,
