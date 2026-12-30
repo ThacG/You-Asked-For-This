@@ -11,13 +11,68 @@ local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
 local StateService = require(script.Parent.StateService)
 
+local Pieces = require(ReplicatedStorage.Run.DepthPieces)
+local Treasures = require(ReplicatedStorage.Run.Treasures)
+local DepthMap = require(script.Parent.Parent.DepthMap)
 local StorageService = {}
+local ledger: Ledger.Ledger = Ledger.new(RunConfig)
+local World = require(script.Parent.DepthWorld)
+local context: any
+local beat: { [number]: number } = {}
+local taken: { [number]: boolean } = {}
+local waiting: { [number]: { who: Player, at: number } } = {}
+StorageService.Sound = nil :: ((Vector3, number) -> ())?
 
+local function noise(at: Vector3, loud: number)
+	if StorageService.Sound then
+		StorageService.Sound(at, loud)
+	end
+end
+
+function StorageService.RemoveHelper(p: Player)
+	for id, request in waiting do
+		if request.who == p then
+			waiting[id] = nil
+		end
+	end
+end
+
+function StorageService.Depth(ctx: any)
+	context = ctx
+	if ctx then
+		ctx.old = {}
+		for _, item in ledger.items do
+			ctx.old[item.id] = true
+		end
+	end
+	table.clear(beat)
+	table.clear(taken)
+	table.clear(waiting)
+end
+
+local function special(kind: string): boolean
+	return Treasures.Rows[kind] ~= nil or kind:sub(1, 6) == "Trophy" or kind:sub(1, 4) == "Tool"
+end
+
+local function make(kind: string): BasePart
+	local row = RunConfig.Loot[kind]
+	if special(kind) then
+		local part = Pieces.make(kind, row.size, row.color)
+		local data = Treasures.Rows[kind]
+		if data and (data.trait == "Glow" or data.catch == "Watch" or data.catch == "Crown") then
+			local lamp = Instance.new("PointLight")
+			lamp.Range, lamp.Brightness, lamp.Color, lamp.Parent = 12, 1.2, row.color, part
+		end
+		return part
+	end
+	return LootArt.make(kind)
+end
+
+StorageService.Landed = nil :: ((Vector3, Player) -> ())?
 StorageService.Barred = nil :: ((Player) -> string?)? -- why somebody cannot pick anything up right now, as a notice
 StorageService.Dropped = nil :: ((Vector3) -> ())? -- something hit the floor, so somebody may have heard it
 
 local REACH = 11 -- a little more than the prompts, to forgive lag
-local ledger: Ledger.Ledger = Ledger.new(RunConfig)
 local bodies: { [number]: BasePart } = {} -- on the floor and on cargo shelves
 local hands: { [Player]: { id: number, character: Model, body: BasePart } } = {} -- the one thing each player shows
 local heavy: { [Player]: boolean } = {} -- whose arms are full because of loot
@@ -54,7 +109,7 @@ local function hold(player: Player)
 	if not item or not root or not character then
 		return
 	end
-	local body = LootArt.make(item.kind)
+	local body = make(item.kind)
 	local hand = character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm")
 	local weld = Instance.new("Weld")
 	if big or not hand then
@@ -74,23 +129,42 @@ local function show(item: Ledger.Item)
 		bodies[item.id] = nil
 	end
 	if item.place == "World" then
-		local body = LootArt.make(item.kind)
+		local body = make(item.kind)
 		body:SetAttribute("Item", item.id)
 		body.CFrame = floor[item.id]
 		local prompt = Instance.new("ProximityPrompt")
-		prompt.ObjectText, prompt.ActionText = `{RunConfig.Loot[item.kind].name} · {RunText.money(item.value)}`, if RunConfig.Loot[item.kind].heavy then "Lift" else "Pick up"
+		prompt.ObjectText, prompt.ActionText =
+			`{RunConfig.Loot[item.kind].name} · {if context and not context.old[item.id] then tostring(item.value) .. " pts" else RunText.money(item.value)}`, if RunConfig.Loot[item.kind].heavy then "Lift" else "Pick up"
 		prompt.HoldDuration, prompt.MaxActivationDistance, prompt.RequiresLineOfSight = if RunConfig.Loot[item.kind].heavy then 0.5 else 0, 8, false
+		local data = Treasures.Rows[item.kind]
+		if data then
+			prompt.ActionText = data.hint
+			if data.catch then
+				prompt.HoldDuration = if taken[item.id] then 0 else Treasures.Hold[data.catch] or 0.7
+				body:SetAttribute("DepthLabel", data.name)
+			elseif data.trait == "Heavy" then
+				prompt.ActionText = if context and context.crew > 1 then "Lift together" else "Heave"
+				prompt.HoldDuration = if context and context.crew > 1 then 0.5 else 2.5
+			end
+		end
 		prompt.Parent = body
-		prompt.Triggered:Connect(function(player)
-			StorageService.Grab(player, item.id)
-		end)
+		local function grab(player: Player)
+			if bodies[item.id] == body then
+				StorageService.Grab(player, item.id)
+			end
+		end
+		if context and (special(item.kind) or context.scaleItems and context.scaleItems[item.id]) then
+			World.guard(context, body, prompt, grab)
+		else
+			prompt.Triggered:Connect(grab)
+		end
 		local glow = Instance.new("Highlight")
 		glow.FillTransparency, glow.OutlineColor, glow.DepthMode = 1, Color3.fromHex("FFC93A"), Enum.HighlightDepthMode.Occluded
 		glow.Parent = body
 		body.Parent = workspace:FindFirstChild("ContractMap") or workspace
 		bodies[item.id] = body
 	elseif item.place == "Cargo" then
-		local body = LootArt.make(item.kind)
+		local body = make(item.kind)
 		body.CFrame = CapsuleService.Parts().slots[item.slot :: number] * CFrame.new(0, body.Size.Y / 2, 0)
 		body.Parent = CapsuleService.Parts().model
 		bodies[item.id] = body
@@ -101,7 +175,7 @@ local function publish()
 	local list = {}
 	for _, item in ledger.items do
 		if item.place == "Hand" or item.place == "Locker" or item.place == "Cargo" then
-			table.insert(list, { id = item.id, kind = item.kind, value = item.value, place = item.place, owner = item.owner, slot = item.slot })
+			table.insert(list, { id = item.id, kind = item.kind, value = item.value, place = item.place, owner = item.owner, slot = item.slot, points = context ~= nil and not context.settled and not context.old[item.id] })
 		end
 	end
 	StateService.SetTable("Items", list)
@@ -125,6 +199,10 @@ function StorageService.Use(new: Ledger.Ledger)
 	publish()
 end
 
+function StorageService.Publish()
+	publish()
+end
+
 function StorageService.Ledger(): Ledger.Ledger
 	return ledger
 end
@@ -133,16 +211,30 @@ end
 function StorageService.Snapshot(): { Ledger.Item }
 	local copy = Ledger.save(ledger)
 	for _, item in copy do
-		if item.place == "World" then
+		if item.place == "World" or item.kind:sub(1, 4) == "Tool" then
 			item.place = "Lost"
 		end
 	end
 	return copy
 end
 
-function StorageService.Spawn(kind: string, value: number, at: CFrame): (Ledger.Item, BasePart?)
+function StorageService.Spawn(kind: string, value: number, at: CFrame, scale: boolean?): (Ledger.Item, BasePart?)
+	-- Keep later cabinets and job objects off occupied loot spots.
+	if context and not context.open and #context.sites.free > 24 then
+		local atMap = CapsuleService.Threshold:PointToObjectSpace(at.Position)
+		for i, p in context.sites.free do
+			if (p.x + atMap.X) ^ 2 + (p.z - atMap.Z) ^ 2 < 16 then
+				table.remove(context.sites.free, i)
+				break
+			end
+		end
+	end
 	local item = Ledger.add(ledger, kind, value)
 	floor[item.id] = at
+	if context and scale then
+		context.scaleItems = context.scaleItems or {}
+		context.scaleItems[item.id] = true
+	end
 	show(item)
 	return item, bodies[item.id]
 end
@@ -171,10 +263,44 @@ end
 
 function StorageService.Grab(player: Player, id: any): boolean
 	local item = Ledger.get(ledger, id)
-	if not item or item.place ~= "World" or not Body.near(player, floor[item.id].Position, REACH) then
+	if not item or item.place ~= "World" or not floor[item.id] or not Body.near(player, floor[item.id].Position, REACH) then
 		return false
 	end
-	return StorageService.Pocket(player, item, Ledger.grab)
+	local data = Treasures.Rows[item.kind]
+	if context and special(item.kind) and (not World.ready(context, player) or player:GetAttribute("Carrying")) then
+		return false
+	end
+	if context and data and data.trait == "Heavy" and context.crew > 1 and #Players:GetPlayers() > 1 then
+		local request = waiting[id]
+		local other = request and request.who
+		if not other or other == player or os.clock() - request.at > 4 or not World.ready(context, other) or not Body.near(other, floor[id].Position, REACH) or other:GetAttribute("Carrying") then
+			waiting[id] = { who = player, at = os.clock() }
+			StateService.Tell(player, "LiftTogether")
+			return false
+		end
+		waiting[id] = nil
+	end
+	local ok = StorageService.Pocket(player, item, Ledger.grab)
+	if ok and data and context then
+		local at = floor[id].Position
+		if data.trait == "Loud" then
+			noise(at, Treasures.Noise)
+		end
+		if data.catch and not taken[id] and not context.old[id] then
+			taken[id], context.stolen = true, true
+			beat[id] = workspace:GetServerTimeNow() + (Treasures.Beats[data.catch] or 0)
+			StateService.Tell(player, "Treasure", data.hint)
+			if data.catch == "Shackle" then
+				player:SetAttribute("SlowUntil", workspace:GetServerTimeNow() + 5)
+			elseif data.catch == "Alarm" then
+				noise(at, 300)
+			elseif data.catch == "Fare" then
+				item.value = math.max(1, item.value - 5)
+				publish()
+			end
+		end
+	end
+	return ok
 end
 
 -- From the floor or a shelf. Whatever they pick up is what they hold next.
@@ -194,6 +320,48 @@ function StorageService.Pocket(player: Player, item: Ledger.Item, how: (Ledger.L
 end
 
 -- The player uses another slot. Full arms cannot.
+function StorageService.Held(player: Player): Ledger.Item?
+	return Ledger.at(ledger, "Hand", player.UserId, slotOf(player))
+end
+
+function StorageService.Give(player: Player, kind: string): number?
+	local item = Ledger.add(ledger, kind, 0)
+	if StorageService.Pocket(player, item, Ledger.grab) then
+		return item.id
+	end
+	Ledger.ruin(ledger, item.id)
+	return nil
+end
+
+-- A disconnect aboard must not strand the only evidence camera.
+function StorageService.ReleaseTools(p: Player, ctx: any)
+	local changed = false
+	for _, item in Ledger.carried(ledger, p.UserId) do
+		if item.kind:sub(1, 4) ~= "Tool" then
+			continue
+		end
+		local root = p.Character and p.Character.PrimaryPart
+		local at = if root then CapsuleService.Threshold:PointToObjectSpace(root.Position) else Vector3.zero
+		local site = DepthMap.near(ctx.sites, -at.X, at.Z)
+		if site and Ledger.drop(ledger, p.UserId, item.slot :: number) then
+			floor[item.id] = ctx.map.place(Vector3.new(site.x, 0.5, site.z))
+			show(item)
+			changed = true
+		end
+	end
+	if changed then
+		publish()
+	end
+end
+
+function StorageService.Discard(item: Ledger.Item)
+	if item.place == "Hand" then
+		Ledger.drop(ledger, item.owner, item.slot :: number)
+	end
+	StorageService.Eat(item.id)
+	publish()
+end
+
 function StorageService.Select(player: Player, slot: any)
 	if type(slot) == "number" and slot % 1 == 0 and slot >= 1 and slot <= RunConfig.HandSlots and not player:GetAttribute("Carrying") then
 		player:SetAttribute("Slot", slot)
@@ -225,7 +393,20 @@ function StorageService.Lose(userId: number, at: CFrame, slot: number?): boolean
 		if item then
 			any = true
 			local spread = if slot then Vector3.zero else Vector3.new(math.cos(number * 1.57), 0, math.sin(number * 1.57)) * 1.6
-			floor[item.id] = CFrame.new(at.Position + spread + Vector3.yAxis * (LootArt.height(item.kind) / 2 - 2.9))
+			floor[item.id] = CFrame.new(at.Position + spread + Vector3.yAxis * (StorageService.High(item.kind) / 2 - 2.9))
+			local data = Treasures.Rows[item.kind]
+			if data and context and not context.old[item.id] then
+				item.value = Treasures.drop(item.kind, item.value)
+				if data.trait == "Roll" then
+					local pos = CapsuleService.Threshold:PointToObjectSpace(at.Position + at.LookVector * 9)
+					local site = DepthMap.near(context.sites, -pos.X, pos.Z)
+					if site and (site.x + pos.X) ^ 2 + (site.z - pos.Z) ^ 2 < 100 then
+						floor[item.id] = context.map.place(Vector3.new(site.x, 0.65, site.z))
+					end
+				elseif data.catch == "Haunt" or data.trait == "Loud" then
+					noise(at.Position, 175)
+				end
+			end
 			dropped[item.id] = true
 			show(item)
 		end
@@ -245,7 +426,10 @@ function StorageService.Fling(player: Player, at: CFrame): number?
 	if not item then
 		return nil
 	end
-	floor[item.id] = CFrame.new(at.X, at.Y + LootArt.height(item.kind) / 2 - 2.9, at.Z) * at.Rotation
+	if StorageService.Landed then
+		StorageService.Landed(at.Position, player)
+	end
+	floor[item.id] = CFrame.new(at.X, at.Y + StorageService.High(item.kind) / 2 - 2.9, at.Z) * at.Rotation
 	dropped[item.id] = true
 	show(item)
 	publish()
@@ -280,7 +464,7 @@ end
 function StorageService.Kinds(): { string }
 	local count: { [string]: number }, list = {}, {}
 	for _, item in ledger.items do
-		if item.place == "World" and not dropped[item.id] and not RunConfig.Loot[item.kind].heavy then
+		if item.place == "World" and not dropped[item.id] and not special(item.kind) and not RunConfig.Loot[item.kind].heavy then
 			if not count[item.kind] then
 				table.insert(list, item.kind)
 			end
@@ -309,8 +493,57 @@ function StorageService.Offer(kind: string, factor: number, glow: boolean)
 	end
 end
 
+function StorageService.LocalLoot(ctx: any, count: number)
+	local sheet = ctx.sheet
+	local ids = Treasures.roll(sheet.spec.location, sheet.seed, count)
+	local list = Treasures.List[sheet.spec.location]
+	if not list then
+		return
+	end
+	table.insert(ids, 1, list[6])
+	for _, kind in ids do
+		local site = DepthMap.take(ctx.sites)
+		if not site then
+			break
+		end
+		local look = RunConfig.Loot[kind]
+		StorageService.Spawn(kind, math.round(look.value * RunConfig.depth(sheet.depth).reward), ctx.map.place(Vector3.new(site.x, look.size.Y / 2, site.z)))
+	end
+end
+
+function StorageService.Step(now: number)
+	if not context then
+		return
+	end
+	for id, when in beat do
+		local item = Ledger.get(ledger, id)
+		if not item or item.place ~= "Hand" or now < when then
+			continue
+		end
+		local p = Players:GetPlayerByUserId(item.owner)
+		local root = p and Body.root(p)
+		if not p or not root or CapsuleService.Contains(root.Position) then
+			continue
+		end
+		local catch = Treasures.Rows[item.kind].catch
+		beat[id] = now + (Treasures.Beats[catch] or math.huge)
+		if catch == "Heat" then
+			p:SetAttribute("SlowUntil", now + 2)
+		elseif catch == "Melt" then
+			item.value = math.max(1, item.value - 2)
+			publish()
+		elseif catch == "Echo" and root.AssemblyLinearVelocity.Magnitude > 2 then
+			noise(root.Position, 120)
+		elseif catch == "Encore" and p:GetAttribute("Gait") == "Sprint" then
+			noise(root.Position, 160)
+		elseif catch == "Pulse" or catch == "Signal" or catch == "Watch" or catch == "Crown" then
+			noise(root.Position, if catch == "Crown" then 900 elseif catch == "Pulse" then 100 else 220)
+		end
+	end
+end
+
 function StorageService.High(kind: string): number
-	return LootArt.height(kind)
+	return if special(kind) then RunConfig.Loot[kind].size.Y else LootArt.height(kind)
 end
 
 -- Takes the thing out of somebody's hand. It is nowhere until Return puts it down.
@@ -328,7 +561,7 @@ end
 function StorageService.Return(id: number, at: Vector3)
 	local item = Ledger.get(ledger, id)
 	if item and item.place == "World" then
-		floor[id] = CFrame.new(at + Vector3.yAxis * (LootArt.height(item.kind) / 2))
+		floor[id] = CFrame.new(at + Vector3.yAxis * (StorageService.High(item.kind) / 2))
 		show(item)
 	end
 end
@@ -357,6 +590,9 @@ function StorageService.Store(player: Player, place: any, slot: any?): boolean
 		return false
 	end
 	local item = Ledger.at(ledger, "Hand", player.UserId, slotOf(player))
+	if item and item.kind:sub(1, 4) == "Tool" then
+		return false
+	end
 	return after(player, item, Ledger.store(ledger, player.UserId, slotOf(player), place, slot))
 end
 
@@ -390,6 +626,9 @@ function StorageService.Hook()
 	local function use(player: Player, place: string)
 		local stored, full = false, false
 		for _, item in Ledger.carried(ledger, player.UserId) do
+			if item.kind:sub(1, 4) == "Tool" then
+				continue
+			end
 			if Ledger.store(ledger, player.UserId, item.slot :: number, place) then
 				stored = true
 				show(item)

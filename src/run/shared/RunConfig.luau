@@ -27,6 +27,12 @@ local RunConfig = {
 	LeaveTogether = 3, -- the same when the whole crew is already aboard
 	DownTime = 12, -- a downed player wakes up in their seat after this
 	ContractTime = 75,
+	LockPieces = { Keycards = { 1, 2, 2, 2 }, Generators = { 1, 2, 2, 3 }, Code = { 2, 3, 3, 3 }, Weight = { 1, 2, 2, 3 }, Bait = { 1, 1, 2, 3 } } :: { [string]: { number } },
+	StartGenerator = 4,
+	ScaleUnit = 12,
+	DepthTime = 240,
+	Trouble = { Loud = 65, Gap = 3, Noise = 0.025, MaxNoise = 0.24, Open = 0.15, Stolen = 0.22, Levels = { 0.18, 0.42, 0.72 }, Last = 25, Pace = 1.07, Sight = 1.15, Beacon = 4 },
+	LockBuffer = 18,
 	MinTime = 0.8, -- all the time cuts together never leave less than this share
 	FairTime = 1.5, -- a contract needs at least this many times its measured solo time
 	SoloTime = { Supermarket = 15, Backrooms = 15, School = 15, Hospital = 15, Prison = 15, Mansion = 15, Station = 15, Forest = 15, City = 15, Beach = 15, Museum = 15, Circus = 15, Castle = 15 }, -- one player, objective only. Measured at 11 on foot, plus time to wait for threats.
@@ -42,6 +48,9 @@ local RunConfig = {
 
 	-- Pay
 	ContractPay = 40,
+	TargetShare = 0.6,
+	Salvage = { Loot = 7, Treasure = 8, Trophies = 9 } :: { [string]: number },
+	Exchange = { Loot = 0.095, Treasure = 0.2, Trophies = 0.08 } :: { [string]: number },
 	LeftBehind = 0.2, -- share of a contract's pay lost for every downed teammate left outside
 	OvertimePay = 1.25,
 	OvertimeTime = 0.85,
@@ -100,6 +109,28 @@ local RunConfig = {
 	RewardStep = 0.25, -- for each depth after the last row
 	RewardCap = 4.5,
 }
+
+local Treasures = require(script.Parent.Treasures)
+for kind, row in Treasures.Rows do
+	local size = Treasures.Sizes[row.index]
+	RunConfig.Loot[kind] =
+		{ name = row.name, value = row.value, odds = 0, shape = if row.trait == "Roll" then "Ball" else "Block", size = Vector3.new(size[1], size[2], size[3]), color = Color3.fromHex(Treasures.Colors[row.index]), heavy = row.trait
+			== "Heavy" }
+end
+
+local Tools = require(script.Parent.Tools)
+for id, row in Tools.List do
+	RunConfig.Loot["Tool" .. id] = { name = row.name, value = 0, odds = 0, shape = "Block", size = Vector3.new(1.1, 0.85, 1.45), color = Color3.fromHex("FFCA38") }
+end
+
+local Nerve = require(script.Parent.Nerve)
+for name, row in Nerve.List do
+	RunConfig.Loot["Trophy" .. name] = { name = row.trophy.name, value = row.trophy.value, odds = 0, shape = "Block", size = Vector3.new(1.2, 1.6, 1.2), color = Color3.fromHex("FFCA38") }
+end
+
+function RunConfig.lockTime(base: number, route: number): number
+	return math.max(RunConfig.DepthTime, base + RunConfig.LockBuffer, math.ceil(route * RunConfig.FairTime) + RunConfig.LockBuffer)
+end
 
 function RunConfig.depth(depth: number): Depth
 	local rows = RunConfig.Depths

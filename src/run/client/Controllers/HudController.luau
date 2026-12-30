@@ -16,6 +16,12 @@ local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
 
+local DepthReport = require(script.Parent:WaitForChild("DepthReport"))
+local JobController = require(script.Parent:WaitForChild("JobController"))
+local ToolController = require(script.Parent:WaitForChild("ToolController"))
+local Treasures = require(ReplicatedStorage.Run:WaitForChild("Treasures"))
+local Pieces = require(ReplicatedStorage.Run:WaitForChild("DepthPieces"))
+local Nerve = require(ReplicatedStorage.Run:WaitForChild("Nerve"))
 local HudController = {}
 HudController.ShelfOpen = false -- the shelf panel needs the same space as the dock
 
@@ -30,10 +36,13 @@ local function group(name: string, w: number, h: number, anchor: Vector2, at: UD
 end
 
 -- Top: seconds left, what to do, what to watch out for
+local trouble: TextLabel
 local strip: Frame, clock: TextLabel, goal: TextLabel, detail: TextLabel
 local function buildStrip()
 	strip = group("Strip", 420, 66, Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 4))
 	plate(strip, 0, 0, 420, 66, Kit.CHARCOAL)
+	trouble = text(strip, "", 8, 66, 185, 24, 14, Kit.YELLOW, CENTER, Kit.BOLD)
+	trouble.BackgroundTransparency, trouble.BackgroundColor3 = 0, Kit.CHARCOAL
 	local well = box(strip, 8, 8, 86, 44, Kit.WELL, 6)
 	clock = text(well, "", 0, 0, 86, 44, 30, Kit.YELLOW, CENTER)
 	goal = text(strip, "", 104, 7, 310, 26, 22, Kit.IVORY)
@@ -53,6 +62,10 @@ end
 
 local function goalText(phase: string, sheet: any): (string, string)
 	if phase == "Contract" and sheet then
+		local lock = State.list("Lock")
+		if lock then
+			return `{lock.kind:upper()}  {lock.have}/{lock.need}`, RunText.Locks[lock.kind]
+		end
 		if State.get("Job") == "returning" then
 			local me = State.me()
 			local target, where = RunText.name(sheet.spec.target):upper(), State.get("Target")
@@ -74,8 +87,13 @@ local function goalText(phase: string, sheet: any): (string, string)
 		local count = math.floor(turn / 2)
 		local where = RunText.PlaceTips[sheet.spec.location] or about
 		local tip = if count % 3 == 0 then where[1 + count // 3 % #where] elseif count % 3 == 1 then about[1 + count // 3 % #about] else danger[1 + count // 3 % #danger]
+		local nerves = sheet.monster and Nerve.List[sheet.monster.id]
+		if sheet.depthOn and nerves and count % 4 == 3 then
+			tip = `Try {nerves.weak}. It laughs at {nerves.laughs}.`
+		end
 		local twist = if turn % 2 == 0 or not sheet.big then RunText.Twists[sheet.twists[1 + math.floor(turn / 2) % math.max(1, #sheet.twists)]] else nil
-		return `{sheet.spec.objective:upper()} THE {RunText.name(sheet.spec.target):upper()}`, if news then news elseif twist then `{twist.name}: {if giant and twist.giant then twist.giant else twist.short}` elseif sheet.big then tip else "At the far end. Grab loot too."
+		return `{sheet.spec.objective:upper()} THE {RunText.name(sheet.spec.target):upper()}`,
+			if news then news elseif twist then `{twist.name}: {if giant and twist.giant then twist.giant else twist.short}` elseif sheet.big then tip else "At the far end. Grab loot too."
 	elseif phase == "Travel" and sheet then
 		return RunText.Phases.Travel, if State.get("EndsAt") then `Depth {State.get("Depth")} · {RunText.name(sheet.spec.location)}` else "Waiting for the rest of the crew"
 	elseif phase == "Vote" then
@@ -166,7 +184,8 @@ local function picture(slot: Slot, kind: string?)
 	slot.kind = kind
 	slot.view:ClearAllChildren()
 	if kind then
-		local item = LootArt.make(kind)
+		local row = RunConfig.Loot[kind]
+		local item = if Treasures.Rows[kind] or kind:sub(1, 4) == "Tool" or kind:sub(1, 6) == "Trophy" then Pieces.make(kind, row.size, row.color) else LootArt.make(kind)
 		item.CFrame, item.Parent = CFrame.Angles(0, math.rad(35), 0), slot.view
 		local camera = Instance.new("Camera")
 		camera.FieldOfView = 30
@@ -192,7 +211,11 @@ local function buildCarry()
 		local base = face.Parent :: Frame
 		base.Name = `Slot{i}`
 		make("UIStroke", { Color = Kit.YELLOW, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Enabled = false }, face)
-		local view = make("ViewportFrame", { Size = UDim2.new(1, -8, 1, -20), Position = UDim2.fromOffset(4, 4), BackgroundTransparency = 1, Ambient = Color3.fromHex("C8C8C8"), LightColor = Kit.WHITE, LightDirection = Vector3.new(-1, -1.4, -0.8) }, face)
+		local view = make(
+			"ViewportFrame",
+			{ Size = UDim2.new(1, -8, 1, -20), Position = UDim2.fromOffset(4, 4), BackgroundTransparency = 1, Ambient = Color3.fromHex("C8C8C8"), LightColor = Kit.WHITE, LightDirection = Vector3.new(-1, -1.4, -0.8) },
+			face
+		)
 		text(face, tostring(i), 5, 2, 20, 16, 14, Kit.SLATE:Lerp(Kit.WHITE, 0.45)).Name = "Number"
 		slots[i] = { base = base, face = face, view = view, value = text(face, "", 0, SIDE - 19, SIDE - 5, 16, 14, Kit.MINT, RIGHT), kind = nil }
 	end
@@ -227,10 +250,10 @@ local function drawCarry(phase: string)
 		local on = i == using and not both.Visible
 		slot.base.Visible = not both.Visible
 		slot.base.Position = UDim2.fromOffset(60 + (i - 1) * STEP, if on then 102 else 108)
-		slot.face.BackgroundTransparency = if on or item then 0.1 else 0.45;
+		slot.face.BackgroundTransparency = if on or item then 0.1 else 0.45
 		(slot.face:FindFirstChildOfClass("UIStroke") :: UIStroke).Enabled = on;
 		(slot.face:FindFirstChild("Number") :: TextLabel).Visible = keys == Enum.PreferredInput.KeyboardAndMouse
-		slot.value.Text = if item then RunText.money(item.value) else ""
+		slot.value.Text = if item and item.kind:sub(1, 4) == "Tool" then item.kind:sub(5) elseif item and item.points then `{item.value} pt` elseif item then RunText.money(item.value) else ""
 		picture(slot, if item then item.kind else nil)
 	end
 	local now = items[using]
@@ -345,7 +368,21 @@ local function buildHurt()
 end
 
 local function notify(reason: string, value: any)
-	if reason == "Bite" or reason == "Charge" or reason == "Rubble" or reason == "Shelf" or reason == "Stomp" or reason == "Club" or reason == "Bitten" or reason == "Beam" or reason == "Burn" or reason == "Lava" or reason == "Meteor" or reason == "Moved" or reason == "Dragged" then
+	if
+		reason == "Bite"
+		or reason == "Charge"
+		or reason == "Rubble"
+		or reason == "Shelf"
+		or reason == "Stomp"
+		or reason == "Club"
+		or reason == "Bitten"
+		or reason == "Beam"
+		or reason == "Burn"
+		or reason == "Lava"
+		or reason == "Meteor"
+		or reason == "Moved"
+		or reason == "Dragged"
+	then
 		hurt.BackgroundTransparency = 0.55
 		TweenService:Create(hurt, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play()
 	end
@@ -384,6 +421,11 @@ local function draw()
 	local phase = State.get("Phase")
 	if not phase then
 		return
+	end
+	local level = State.get("Trouble")
+	trouble.Visible = phase == "Contract" and level ~= nil
+	if level then
+		trouble.Text = `{string.rep("▲", level)} TROUBLE {level} / 4`
 	end
 	strip.Visible = phase ~= "Ended"
 	goal.Text, detail.Text = goalText(phase, State.list("Sheet"))
@@ -436,6 +478,9 @@ end
 
 function HudController.Start()
 	gui = Kit.gui("RunHud", 5)
+	ToolController.Start(gui)
+	DepthReport.Start(gui)
+	JobController.Start(gui)
 	buildHurt()
 	buildStrip()
 	buildCrew()
@@ -445,7 +490,7 @@ function HudController.Start()
 	buildToast()
 	bindHands()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) -- it listens to the same keys
-	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus" }, draw)
+	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus", "Trouble", "Lock" }, draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
 	for _, name in { "Carrying", "Slot", "Holding" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
@@ -462,6 +507,7 @@ function HudController.Start()
 		if State.get("Phase") == "Contract" then -- the tips take turns
 			goal.Text, detail.Text = goalText("Contract", State.list("Sheet"))
 		end
+		ToolController.Draw()
 		local left = State.left()
 		clock.Text = if left then RunText.clock(left) else "–"
 		clock.TextColor3 = if left and left <= 10 then Kit.Signal.danger:Lerp(Kit.WHITE, 0.3) else Kit.YELLOW

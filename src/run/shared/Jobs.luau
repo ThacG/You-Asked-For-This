@@ -1,0 +1,54 @@
+--!strict
+local Jobs = {}
+Jobs.Order = { "Evidence", "Intern", "Maintenance", "Safe", "Fragile", "Inventory", "Delivery", "Clean", "Early", "Feeding" }
+Jobs.List = {
+	Evidence = { title = "Photo • angry hunter", pay = 4 },
+	Intern = { title = "Escort the intern", pay = 4 },
+	Maintenance = { title = "Fix machines", pay = 3 },
+	Safe = { title = "Crack the safe", pay = 4 },
+	Fragile = { title = "Walk the parcel", pay = 4 },
+	Inventory = { title = "Find company ducks", pay = 3 },
+	Delivery = { title = "Plant the flag", pay = 3 },
+	Clean = { title = "No crew down", pay = 3 },
+	Early = { title = "All aboard • 1m left", pay = 3 },
+	Feeding = { title = "Feed the hunter", pay = 4 },
+} :: { [string]: { title: string, pay: number } }
+Jobs.Bonus, Jobs.Panic, Jobs.Walk, Jobs.Photo, Jobs.Early = 3, 28, 9, 22, 60
+Jobs.Symbols = { "Star", "Moon", "Sun" }
+Jobs.Snacks = {
+	Dinosaur = "Steak",
+	Zombie = "Brain flakes",
+	Ghost = "Air biscuit",
+	Statue = "Rock cake",
+	Clown = "Custard pie",
+	Spider = "Fly pudding",
+	Shark = "Fish stick",
+	Robot = "Microchips",
+	Slime = "Jelly",
+	Skeleton = "Spare rib",
+	Vampire = "Red juice",
+	Alien = "Space bar",
+	Werewolf = "Moon cake",
+	Mummy = "Wrap",
+	Witch = "Toad toast",
+	Pirate = "Sea biscuit",
+	Ninja = "Silent chips",
+	Dragon = "Hot wings",
+	Bear = "Honey",
+	Gorilla = "Banana",
+	Snake = "Whole egg",
+	Bees = "Nectar",
+	Wizard = "Magic beans",
+	Devil = "Chilli",
+	Yeti = "Snow cone",
+} :: { [string]: string }
+function Jobs.count(id: string, crew: number): number
+	if id == "Inventory" then
+		return math.min(5, crew + 2)
+	end
+	if id == "Maintenance" or id == "Safe" then
+		return if crew == 1 then 2 else 3
+	end
+	return 1
+end
+return Jobs

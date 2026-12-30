@@ -57,6 +57,22 @@ function Hunter.new(name: string, x: number, z: number, seed: number): Mind
 	return mind
 end
 
+-- Never change the shared row or speed up the rest of the pack.
+function Hunter.anger(mind: Mind, warn: number, pace: number)
+	if mind.angry then
+		return
+	end
+	mind.angry = true
+	if mind.kind then
+		local row = table.clone(mind.kind)
+		row.attack = table.clone(row.attack)
+		row.attack.warn *= warn
+		row.roam *= pace
+		row.run *= pace
+		mind.kind = row
+	end
+end
+
 -- Its own floor: only what it can reach from where hunters start.
 function Hunter.floor(Layout: any, plan: any, body: number): Grid.Floor
 	local floor = Grid.new(Layout, plan, body)
