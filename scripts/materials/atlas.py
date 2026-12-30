@@ -8,7 +8,8 @@ import numpy as np
 import palette
 import looks
 
-SIDE = 1024
+SIDE, LARGE = 1024, 2048      # pixels of a sheet. Buildings that would come out blurred get a large one, Roblox takes up to 4096.
+BLURRED = 9                   # pixels per stud
 PAD = 4
 
 
@@ -36,7 +37,7 @@ def topology(points):
     return faces, adj
 
 
-def groups(order, adj, normals=None, tags=None):
+def groups(order, adj, normals=None, tags=None, turn=.735):
     seen = bytearray(len(adj))
     for seed in order:
         if seen[seed]:
@@ -47,7 +48,7 @@ def groups(order, adj, normals=None, tags=None):
             for j in adj[i]:
                 if seen[j]:
                     continue
-                if tags is not None and (tags[j] != tags[seed] or normals[j] @ normals[seed] < .735):
+                if tags is not None and (tags[j] != tags[seed] or normals[j] @ normals[seed] < turn):
                     continue
                 seen[j] = 1
                 queue.append(j)
@@ -78,6 +79,7 @@ class Model:
             self.blob = dict(src)
         self.charts = []
         self.density = 0
+        self.side = SIDE
         if "Body" not in self.blob:
             return
         q = self.blob["Body"].reshape(-1, 3, 11)
@@ -111,9 +113,9 @@ class Model:
 
         self.uv = np.empty_like(p[:,:,:2])
         for ids in groups(np.argsort(-area).tolist(), adj, n, tags):
-            self.project(ids)
+            self.project(ids, adj, tags)
 
-    def project(self, ids):
+    def project(self, ids, adj=None, tags=None, turn=.735):
         n = self.flat[ids[0]]
         ref = np.eye(3)[np.argmin(abs(n))]
         x = unit(np.cross(n, ref))
@@ -121,10 +123,15 @@ class Model:
         local = self.points[ids] - self.points[ids[0],0]
         uv = local @ axes
         if overlaps(uv):
-
-            # A different seed could put a face on the back of the chart.
-            for i in ids:
-                self.project([i])
+            # It folds over itself. Try flatter pieces first, single faces would waste most of the sheet.
+            if turn < .96:
+                inside = {i: k for k, i in enumerate(ids)}
+                near = [[inside[j] for j in adj[i] if j in inside] for i in ids]
+                for part in groups(range(len(ids)), near, self.flat[ids], [tags[i] for i in ids], turn+.09):
+                    self.project([ids[k] for k in part], adj, tags, turn+.09)
+            else:
+                for i in ids:
+                    self.project([i])
             return
         angle = np.radians(cv2.minAreaRect(uv.reshape(-1,2).astype("f"))[2])
         c, s = np.cos(angle), np.sin(angle)
@@ -148,7 +155,7 @@ class Model:
         n = self.normals
         tangents = unit(t - n*dot(t,n)[...,None])
         q = self.blob["Body"].reshape(-1,3,11)
-        q[:,:,6:8] = self.uv / SIDE
+        q[:,:,6:8] = self.uv / self.side
         q[:,:,7] = 1 - q[:,:,7]
         q[:,:,8:11] = tangents
         self.tangent = tangents
@@ -158,7 +165,7 @@ class Model:
             raise ValueError(f"{self.name}: collapsed or reversed UV")
 
 
-def layout(models, scale=1):
+def layout(models, scale=1, side=SIDE):
     rects = []
     for m in models:
         for ids, size in m.charts:
@@ -167,13 +174,13 @@ def layout(models, scale=1):
     rects.sort(key=lambda r: (-r[1], -r[0]))
     rows, used, plan = [], 0, []
     for w, h, m, ids, size in rects:
-        if w > SIDE:
+        if w > side:
             return
         for row in rows:
-            if row[0] + w <= SIDE:
+            if row[0] + w <= side:
                 break
         else:
-            if used + h > SIDE:
+            if used + h > side:
                 return
             row = [0, used]
             rows.append(row)
@@ -184,16 +191,20 @@ def layout(models, scale=1):
 
 
 def pack(models):
-    scale = 1
-    plan = layout(models)
-    while plan is None:
-        scale *= .955
-        if scale < .1:
-            raise ValueError("Too many islands for one sheet")
-        plan = layout(models, scale)
+    for side in (SIDE, LARGE):
+        scale = 1
+        plan = layout(models, 1, side)
+        while plan is None and scale > .1:
+            scale *= .955
+            plan = layout(models, scale, side)
+        if plan and max(m.density for m in models)*scale >= BLURRED:
+            break
+    if plan is None:
+        raise ValueError("Too many islands for one sheet")
     for m, ids, origin, extent, size in plan:
         m.uv[ids] = origin + m.uv[ids] * (extent/size)
     for m in models:
+        m.side = side
         m.finish()
         m.density *= scale
 
@@ -222,8 +233,8 @@ def job(batch, file):
         p = np.empty((m.faces.max()+1, 3))
         p[m.faces] = m.points
         # Keep shadows within a model. Cycles can use the kit's Y-up space.
-        arrays.append((p + [i*64,0,0], m.faces+offset, m.normals, m.uv/SIDE, m.tangent))
+        arrays.append((p + [i*64,0,0], m.faces+offset, m.normals, m.uv/m.side, m.tangent))
         offset += len(p)
     if arrays:
-        np.savez(file, **{k:np.concatenate(items) for k, items in zip(("p","f","n","uv","t"), zip(*arrays))})
+        np.savez(file, side=batch[0].side, **{k:np.concatenate(items) for k, items in zip(("p","f","n","uv","t"), zip(*arrays))})
 

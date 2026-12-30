@@ -24,7 +24,7 @@ import palette
 
 pi, sin, cos, rad = math.pi, math.sin, math.cos, math.radians
 TILED = {"wood": 14.0, "woodk": 14.0, "cork": 16.0, "desk": 72.0}
-FAMILIES = ("wood", "beam", "paintwood", "metal", "paint", "rust", "plastic", "cloth", "canvas", "leather", "fur", "paper", "stone", "brick", "plaster", "concrete", "ceramic", "bark", "oldbark", "carved", "cliff", "bone", "oldhull", "adobe", "leaf", "straw", "sand", "soil", "rubber", "skin", "food")
+FAMILIES = ("wood", "beam", "paintwood", "metal", "paint", "rust", "plastic", "cloth", "canvas", "leather", "fur", "paper", "stone", "brick", "plaster", "concrete", "ceramic", "bark", "oldbark", "carved", "blocks", "cliff", "bone", "oldhull", "rustpaint", "hay", "adobe", "leaf", "straw", "sand", "soil", "rubber", "skin", "food")
 rnd = random.Random(7)
 STACK = [Matrix.Identity(4)]
 TRIS = []                  # positions, corner normals, material, piece grain axis

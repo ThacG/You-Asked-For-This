@@ -8,7 +8,7 @@ import numpy as np
 
 import looks
 import palette
-from atlas import SIDE, dot, unit
+from atlas import dot, unit
 
 PHOTOS = Path(__file__).resolve().parents[2] / "assets/.local/Materials"
 
@@ -220,9 +220,10 @@ def save(batch, path, dest, sheet):
     if not path.exists():
         return
     bake = np.load(path)
-    out = np.zeros((SIDE,SIDE,8), np.uint8)
+    side = batch[0].side
+    out = np.zeros((side,side,8), np.uint8)
     out[:,:,3:6] = [128,128,255]
-    mask = np.ones((SIDE,SIDE), np.uint8)
+    mask = np.ones((side,side), np.uint8)
     for m in batch:
         if m.charts:
             mask[paint(m,bake,out)] = 0

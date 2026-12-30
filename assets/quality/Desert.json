@@ -902,6 +902,383 @@
     }
    ],
    "height": 10
+  },
+  "DesertTemple": {
+   "class": "hero",
+   "picture": "Concept_Desert_Models3.png",
+   "box": [
+    0.0141,
+    0.0069,
+    0.2812,
+    0.3403
+   ],
+   "turn": 18,
+   "height": 11,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.5,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "lower and wider than the picture because of the room inside, the writing is faint from far away"
+     ],
+     "stamp": "dad19b23c10a"
+    }
+   ]
+  },
+  "MesaEdgeA": {
+   "class": "normal",
+   "picture": "Concept_Desert_Models3.png",
+   "box": [
+    0.293,
+    0.0069,
+    0.6758,
+    0.3472
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "steeper than the picture, with less rubble in front"
+     ],
+     "stamp": "54d320b4b701"
+    }
+   ]
+  },
+  "MesaEdgeB": {
+   "class": "normal",
+   "picture": "Concept_Desert_Models3.png",
+   "box": [
+    0.293,
+    0.0069,
+    0.6758,
+    0.3472
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the gap in the middle is deeper than in the picture"
+     ],
+     "stamp": "54cbd2be3224"
+    }
+   ]
+  },
+  "Jeep": {
+   "class": "normal",
+   "picture": "Concept_Desert_Models3.png",
+   "box": [
+    0.6875,
+    0.0833,
+    0.9859,
+    0.3444
+   ],
+   "turn": -42,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "rust patches are few, no glass in the frame"
+     ],
+     "stamp": "7a369fb59ca5"
+    }
+   ]
+  },
+  "DesertTent": {
+   "class": "normal",
+   "picture": "Concept_Desert_Models3.png",
+   "box": [
+    0.0039,
+    0.3681,
+    0.3398,
+    0.6694
+   ],
+   "turn": -14,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "plain stripes instead of a woven pattern"
+     ],
+     "stamp": "55db1924ccc5"
+    }
+   ]
+  },
+  "TreasureChest": {
+   "class": "small",
+   "picture": "Concept_Desert_Models3.png",
+   "box": [
+    0.3477,
+    0.3889,
+    0.5469,
+    0.6694
+   ],
+   "turn": -20,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the iron is bluer than in the picture"
+     ],
+     "stamp": "02bfcc4ab1f1"
+    }
+   ]
+  },
+  "TreasureChestOpen": {
+   "class": "small",
+   "picture": "Concept_Desert_Models3.png",
+   "box": [
+    0.3477,
+    0.3889,
+    0.5469,
+    0.6694
+   ],
+   "turn": -20,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the heap under the coins is smooth"
+     ],
+     "stamp": "dac11f5438bb"
+    }
+   ]
+  },
+  "OilDrums": {
+   "class": "small",
+   "picture": "Concept_Desert_Models3.png",
+   "box": [
+    0.5664,
+    0.3819,
+    0.8086,
+    0.675
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "less worn paint than in the picture"
+     ],
+     "stamp": "3c111fc0a0e8"
+    }
+   ]
+  },
+  "CowSkullPost": {
+   "class": "small",
+   "picture": "Concept_Desert_Models3.png",
+   "box": [
+    0.832,
+    0.3542,
+    0.9766,
+    0.7014
+   ],
+   "turn": 14,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the rope is thin"
+     ],
+     "stamp": "617bb86dd1b9"
+    }
+   ]
+  },
+  "Tumbleweed": {
+   "class": "small",
+   "picture": "Concept_Desert_Models3.png",
+   "box": [
+    0.0781,
+    0.6875,
+    0.2656,
+    0.9583
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "fewer twigs than in the picture"
+     ],
+     "stamp": "731fbbb0dc01"
+    }
+   ]
+  },
+  "ClayPots": {
+   "class": "small",
+   "picture": "Concept_Desert_Models3.png",
+   "box": [
+    0.3477,
+    0.6806,
+    0.6367,
+    0.9653
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the pattern on the black jar sits low"
+     ],
+     "stamp": "d24e931b3dc3"
+    }
+   ]
+  },
+  "DryGrass": {
+   "class": "small",
+   "picture": "Concept_Desert_Models3.png",
+   "box": [
+    0.6914,
+    0.7153,
+    0.9219,
+    0.9653
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "stands like a bunch, the picture is wider at the ground"
+     ],
+     "stamp": "d40be496528f"
+    }
+   ]
+  },
+  "Pebbles": {
+   "class": "small",
+   "picture": "Concept_Desert_Models3.png",
+   "box": [
+    0.6914,
+    0.8681,
+    0.9219,
+    0.9653
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "one dark stain"
+     ],
+     "stamp": "ab4d56492369"
+    }
+   ]
   }
  }
 }

@@ -179,6 +179,34 @@ def strata(shape, step, depth, seed=0):
     return f
 
 
+def courses(shape, joints, depth, wide=.16, seed=0):
+    """Blocks on top of each other. joints: the heights where they meet. Every block stands out by its own amount."""
+    out = (np.random.default_rng(seed+31).uniform(-1, 1, len(joints)+1)*depth*.6).astype(np.float32)
+    lines = np.array(sorted(joints), np.float32)
+    def f(p):
+        z = p[:, 2]
+        near = np.abs(z[:, None]-lines[None]).min(1)
+        return shape(p)+out[np.searchsorted(lines, z)]+depth*np.exp(-(near/wide)**2)
+    return f
+
+
+def masonry(shape, long, high, depth, wide=.16, seed=0):
+    """A wall of big blocks, each row moved by half a block. Works on walls that face x or y."""
+    g = np.random.default_rng(seed+17)
+    shift, out = g.uniform(-.12, .12, 64)*long, (g.uniform(-1, 1, 512)*depth*.5).astype(np.float32)
+    def f(p):
+        row = np.floor(p[:, 2]/high).astype(int)
+        dz = np.abs(p[:, 2]/high-np.round(p[:, 2]/high))*high
+        slide = (row % 2)*long*.5+shift[row % 64]
+        d = shape(p)
+        side = np.abs(p[:, 0])/18 > np.abs(p[:, 1]-2.6)/15.6      # which wall this is
+        run = np.where(side, p[:, 1], p[:, 0])+slide
+        at = np.floor(run/long).astype(int)
+        dx = np.abs(run/long-np.round(run/long))*long
+        return d+out[(row*37+at*11+side*5) % 512]+depth*np.maximum(np.exp(-(dz/wide)**2), np.exp(-(dx/wide)**2))
+    return f
+
+
 def touch(shape, at, way, far=16):
     """Where a line that starts at a point outside first meets the shape. None if it misses."""
     way = np.array(way, np.float32)/np.linalg.norm(way)
@@ -225,6 +253,20 @@ def sculpt(shape, lo, hi, m, tris=2000, fine=96, bands=(), flat=0, keep=None, to
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=step*.16)
     bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=step*.12)       # slivers cannot hold a surface
     bmesh.ops.triangulate(bm, faces=bm.faces)
+    seen, crumbs = set(), []                      # tiny bits that came off along a groove
+    for v in bm.verts:
+        if v not in seen:
+            seen.add(v)
+            part = [v]
+            for q in part:
+                for e in q.link_edges:
+                    o = e.other_vert(q)
+                    if o not in seen:
+                        seen.add(o)
+                        part.append(o)
+            if len(part) < min(40, len(bm.verts)*.04):
+                crumbs += part
+    bmesh.ops.delete(bm, geom=crumbs, context="VERTS")
     bm.verts.index_update()
     co = np.array([v.co for v in bm.verts], np.float32)
     e = step*(1+flat)

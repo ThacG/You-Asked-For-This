@@ -76,6 +76,9 @@ def mesh(name, p, faces, n, uv, mat):
 
 def bake(file, mat, image):
     with np.load(file) as data:
+        side = int(data["side"])
+        if image.size[0] != side:
+            image.scale(side, side)
         ob = mesh("Batch", data["p"], data["f"], data["n"], data["uv"], mat)
         for key, values in (("U", data["t"]), ("V", np.cross(data["n"], data["t"]))):
             a = ob.data.attributes.new(key, "FLOAT_VECTOR", "CORNER")
@@ -83,7 +86,7 @@ def bake(file, mat, image):
     ob.select_set(True)
     bpy.context.view_layer.objects.active = ob
     bpy.ops.object.bake(type="EMIT", margin=0, use_clear=True)
-    px = np.empty((1024,1024,4), np.float32)
+    px = np.empty((side,side,4), np.float32)
     image.pixels.foreach_get(px.ravel())
     if not np.any(px[:,:,:2]):
         raise RuntimeError("Empty Cycles bake")

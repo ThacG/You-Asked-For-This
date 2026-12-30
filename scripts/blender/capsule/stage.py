@@ -2,7 +2,7 @@
 
 Local preview only, nothing is uploaded. Usage: python stage.py  (needs NumPy), then run the printed line in Studio, in Edit.
 Models that have not passed the quality gate stay out. --trial takes them along, to look at them in the private test place.
-Each piece becomes one MeshPart per surface: Body takes its colours from the palette picture, Glow_* parts shine.
+Each piece becomes one MeshPart per surface: Body takes its colours from the palette picture, or from its own sheet when it is baked, Glow_* parts shine.
 """
 import json
 import pathlib
@@ -43,6 +43,8 @@ return function()
 				part.Material, part.Color, part.CastShadow = Enum.Material.Neon, Color3.fromHex(GLOW[glow]), false
 			elseif v.surface == "Glass" then
 				part.Material, part.Color, part.Transparency = Enum.Material.Glass, Color3.fromHex("CFEFFF"), 0.7
+			elseif v.sheet then
+				part.Material, part.TextureID, part.Color = Enum.Material.SmoothPlastic, "rbxasset://textures/doubleg_run/" .. v.sheet, Color3.new(1, 1, 1)
 			elseif v.surface ~= "Body" then
 				part.Material, part.TextureID, part.Color = Enum.Material.SmoothPlastic, "rbxasset://textures/doubleg_run/Film" .. v.surface .. ".png", Color3.new(1, 1, 1)
 			else
@@ -62,7 +64,7 @@ end"""
 
 def main():
     dst = textures(FOLDER)
-    data, trial = {}, "--trial" in sys.argv
+    data, sheets, trial = {}, {}, "--trial" in sys.argv
     for name, where in SETS.items():
         rows = data[name] = []
         refused = gate.refused(name.removesuffix("Pieces"))
@@ -71,15 +73,26 @@ def main():
         for f in sorted((LOCAL / where).glob("*.json")) + ([ROOT / f"assets/.local/BossDesk/models/{n}.json" for n in LOBBY] if name == "FilmPieces" else []):
             if f.stem in refused and not trial:
                 continue
+            baked = f.parents[1] / "baked/models" / f.name          # has the same form, but coordinates for its own picture
+            if baked.exists():
+                f = baked
             npz = f.with_suffix(".npz")
             tag = int(npz.stat().st_mtime) % 10 ** 7                # Studio remembers files by name
             blob = np.load(npz)
             for stale in dst.glob(f"{name}-{f.stem}-*.mesh"):
                 stale.unlink()
-            for surface, p in json.loads(f.read_text())["parts"].items():
+            row = json.loads(f.read_text())
+            sheet = row.get("sheet")
+            if sheet and sheet not in sheets:
+                picture = f.parents[1] / f"textures/{sheet}_color.png"
+                sheets[sheet] = f"Sheet-{sheet}-{int(picture.stat().st_mtime) % 10 ** 7}.png"
+                for stale in dst.glob(f"Sheet-{sheet}-*.png"):
+                    stale.unlink()
+                shutil.copyfile(picture, dst / sheets[sheet])
+            for surface, p in row["parts"].items():
                 file = f"{name}-{f.stem}-{surface}-{tag}.mesh"
                 (dst / file).write_bytes(mesh_bytes(blob[surface]))
-                rows.append({"name": f.stem, "surface": surface, "file": file, "centre": p["centre"], "size": p["size"]})
+                rows.append({"name": f.stem, "surface": surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet]} if sheet and surface == "Body" else {})})
     for f in (ROOT / "vfx/CapsuleLaunch/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"FilmFx{f.name}")
     for name, art in {"City": "CityA", "Wood": "Wood", "WoodDark": "WoodDark", "Desk": "Desk", "Cork": "Cork"}.items():
