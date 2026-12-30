@@ -6,6 +6,7 @@ local ContentProvider = game:GetService("ContentProvider")
 local GuiService = game:GetService("GuiService")
 local Lighting = game:GetService("Lighting")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local Capsules = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Capsules"))
@@ -156,11 +157,15 @@ local function glaze(pane: BasePart)
 	daylight = make("SurfaceLight", { Face = Enum.NormalId.Back, Range = 20, Angle = 100, Shadows = true }, pane)
 end
 
+-- A parked sky has its planet painted in. The film shows its own, so it gets the sky without one.
 local function wanted(): string
 	local phase = State.get("Phase")
 	local left = State.left()
 	local name = BY_DEPTH[math.clamp(State.get("Depth") or 1, 1, #BY_DEPTH)]
 	local landed = State.get("Depth") == 1 and (phase == "Write" or phase == "Reveal" or phase == "Travel") -- the film ends on the ground
+	if Players.LocalPlayer:GetAttribute("InCinematic") then
+		return name
+	end
 	return if phase == "Contract" or landed or (phase == "Travel" and (left == nil or left < LAND)) then name .. "Parked" else name
 end
 
@@ -178,7 +183,7 @@ local function show(name: string)
 	end
 	near = if before == plain then 1 else 0.05 -- it leaves the planet behind, or comes out somewhere new
 	picture.Image = Art.of(`Planet{view.planet}.png`)
-	ball.Enabled = not parked()
+	ball.Enabled = not parked() and not Players.LocalPlayer:GetAttribute("InCinematic")
 	mist.BackgroundColor3, daylight.Color = view.white, view.light
 	lot:PivotTo(if parked() and home and not open then home else CFrame.new(0, -900, 0))
 	for i, star in streaks do
@@ -337,6 +342,11 @@ function SceneryController.Start()
 			clear(model)
 		end
 	end
+	Players.LocalPlayer:GetAttributeChangedSignal("InCinematic"):Connect(function() -- the film's cuts hide the change
+		if home then
+			show(wanted())
+		end
+	end)
 	workspace.ChildAdded:Connect(attach)
 	for _, item in workspace:GetChildren() do
 		task.spawn(attach, item)

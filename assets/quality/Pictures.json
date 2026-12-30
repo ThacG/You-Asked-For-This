@@ -423,5 +423,39 @@
    "clean": 8.0
   },
   "stamp": "ebdb41b469c7"
+ },
+ "Concept_Storage_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "empty locker slots show a hand, a shelf outline would fit better"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "ca9142f687c5"
+ },
+ "Concept_Buyer_A.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "only one side is shown, the back has to be invented"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "83d8e8067f22"
  }
 }

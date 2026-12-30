@@ -1,0 +1,78 @@
+{
+ "models": {
+  "BuyerStall": {
+   "class": "hero",
+   "picture": "Concept_Buyer_A.png",
+   "box": [
+    0.07,
+    0,
+    0.94,
+    1
+   ],
+   "turn": 8,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the receipt roll is hard to tell from its holder; the back is plain"
+     ],
+     "stamp": "b1162c0c1236"
+    },
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the receipt roll is hard to tell from its holder; the back is plain"
+     ],
+     "stamp": "505f0b17c53d"
+    }
+   ]
+  },
+  "BuyerHead": {
+   "class": "normal",
+   "picture": "Concept_Buyer_A.png",
+   "box": [
+    0.47,
+    0.27,
+    0.66,
+    0.52
+   ],
+   "turn": 0,
+   "height": 4,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the visor is flatter than on the picture; fur has no single hairs"
+     ],
+     "stamp": "38ecaeade79e"
+    }
+   ],
+   "hangs": "on the shoulders of BuyerBody"
+  }
+ }
+}

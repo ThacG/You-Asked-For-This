@@ -24,7 +24,7 @@ function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 			end
 			local monster, target = Fit.monster(real.Place, real.Monster), Fit.target(real.Place, real.Target)
 			for blank, result in { Monster = monster, Target = target } do
-				if result.form ~= "Whole" then
+				if result.form ~= "Whole" and not (result.form == "Outside" and Fit.Rows.Places[real.Place].has.Sky) then -- without a roof nothing is too tall
 					local line = lines[table.find(Blanks.Order, blank) :: number]
 					line.id, line.fit = result.id, result.form
 				end

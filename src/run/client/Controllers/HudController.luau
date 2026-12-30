@@ -355,13 +355,13 @@ local function drawCarry(phase: string)
 end
 
 -- Bottom: the control desk with RETURN and GO DEEPER. A lamp over each button for everyone who chose it.
-type Choice = { face: TextButton, lip: Frame, tick: Frame, lamps: { Hardware.Lamp }, color: Color3 }
+type Choice = { face: TextButton, lip: Frame, tick: Frame, rail: Frame, lamps: { Hardware.Lamp }, color: Color3 }
 local voteDock: Frame, risk: TextLabel, bonus: TextLabel, harder: { TextLabel }, choices: { [string]: Choice }
 
 local function buildChoice(desk: Frame, x: number, name: string, icon: string, color: Color3, ink: Color3): Choice
 	local lamps = {}
-	local rail = box(desk, x + 129 - 48, 63, 96, 21, Hardware.INK, 7)
-	rail.ZIndex = 3
+	local rail = box(desk, x + 129, 63, 96, 21, Hardware.INK, 7) -- one lamp for everybody who is here, see drawVote
+	rail.AnchorPoint, rail.ZIndex = Vector2.new(0.5, 0), 3
 	for i = 1, RunConfig.MaxCrew do
 		lamps[i] = Hardware.lamp(rail, UDim2.fromOffset(12 + (i - 1) * 24, 10.5), 15)
 	end
@@ -382,7 +382,7 @@ local function buildChoice(desk: Frame, x: number, name: string, icon: string, c
 	face.Activated:Connect(function()
 		State.ask("Vote", name)
 	end)
-	return { face = face, lip = lip, tick = tick.base, lamps = lamps, color = color }
+	return { face = face, lip = lip, tick = tick.base, rail = rail, lamps = lamps, color = color }
 end
 
 local function buildVote()
@@ -428,7 +428,10 @@ local function drawVote(phase: string)
 	for i, line in harder do
 		line.Text = if open then after.harder[i] or "" elseif i == 1 then "Nobody has built" elseif i == 2 then `depth {depth + 1} yet` else ""
 	end
-	local mine = (State.me() or {}).vote
+	local mine, here = (State.me() or {}).vote, 0
+	for _, mate in State.list("Crew") or {} do
+		here += if mate.here then 1 else 0
+	end
 	for choice, item in choices do
 		local count, usable = votes(choice), open or choice == "Return"
 		item.tick.Visible = mine == choice
@@ -436,7 +439,10 @@ local function drawVote(phase: string)
 		item.face.Active, item.face.AutoButtonColor = usable, usable
 		item.face.BackgroundColor3 = if usable then item.color else Kit.SLATE
 		item.lip.BackgroundColor3 = item.face.BackgroundColor3:Lerp(Hardware.INK, 0.55)
+		item.rail.Visible = here > 1 -- alone there is nobody to wait for
+		item.rail.Size = UDim2.fromOffset(here * 24, 21)
 		for i, lamp in item.lamps do
+			lamp.base.Visible = i <= here
 			lamp.set(if i <= count then item.color else Hardware.STEEL_DARK, "Person")
 		end
 	end
@@ -465,7 +471,7 @@ local function buildEnding()
 	endTitle.TextWrapped, endTitle.TextScaled = true, true
 	make("UITextSizeConstraint", { MaxTextSize = 36 }, endTitle)
 	endPay = {}
-	for i, words in { "Locker and pockets", "Share of cargo and pay", "BANKED" } do
+	for i, words in { "Goods to sell in the lobby", "Share of cargo and pay", "BANKED" } do
 		local y = if i == 3 then 82 else i * 30 - 14
 		local row = box(slip, 184, y, 234, if i == 3 then 36 else 26, if i == 3 then Kit.YELLOW else Kit.IVORY, if i == 3 then 6 else nil)
 		row.ZIndex = 4

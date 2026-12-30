@@ -1,7 +1,7 @@
 """Paint the tiled surfaces (wood, cork, desk planks) and the dusk sky.
 
 Every tile is built from noise filtered in frequency space, so it repeats without a seam.
-Usage: python textures.py <output folder>   (needs NumPy and Pillow)
+Usage: python textures.py <output folder> [cork]   (needs NumPy and Pillow)
 """
 import pathlib
 import sys
@@ -81,15 +81,43 @@ def desk(n=1024, planks=4):
     save("Desk", col, rough, height, .55)
 
 
-def cork(n=512):
-    """Fine pressed cork. Kept calm and slightly grey, because the lamp adds plenty of orange."""
-    big, mid, fine = noise(n, 9, 9, 2), noise(n, 46, 46, 2), noise(n, 130, 130, 1.4)
-    t = .5 + .10 * big + .11 * mid + .06 * fine
-    c = mix(mix(rgb("5C473D"), rgb("866B5B"), t * 2), rgb("A88E7A"), t * 2 - 1)
-    dark = np.clip(noise(n, 52, 52, 2.2) - 1.6, 0, .6) / .6
-    pale = np.clip(noise(n, 44, 44, 2.2) - 1.8, 0, .5) / .5
-    c = c * (1 - .2 * dark)[..., None] + (rgb("BDA592") - c) * (.3 * pale)[..., None]
-    save("Cork", c, np.clip(.84 + .04 * fine, 0, 1), mid * .22 + fine * .10 - dark * .7 + pale * .2, .8)
+def grains(n, cells, seed):
+    """Irregular pressed granules that repeat without a seam: which one each point belongs to, and how near its edge is."""
+    r = np.random.default_rng(seed)
+    px, py = r.uniform(0, 1, (cells, cells)), r.uniform(0, 1, (cells, cells))
+    wide = r.uniform(.72, 1.35, (cells, cells))
+    wob = noise(n, 60, 60, 2) * .12, noise(n, 60, 60, 2) * .12
+    y, x = np.meshgrid(np.arange(n) / n * cells, np.arange(n) / n * cells, indexing="ij")
+    x, y = x + wob[0], y + wob[1]
+    cx, cy = np.floor(x).astype(int), np.floor(y).astype(int)
+    best, second, who = np.full((n, n), 9.), np.full((n, n), 9.), np.zeros((n, n), int)
+    for j in range(-2, 3):
+        for i in range(-2, 3):
+            gx, gy = (cx + i) % cells, (cy + j) % cells
+            d = np.hypot(cx + i + px[gy, gx] - x, cy + j + py[gy, gx] - y) / wide[gy, gx]
+            near = d < best
+            second = np.where(near, best, np.minimum(second, d))
+            best, who = np.where(near, d, best), np.where(near, gy * cells + gx, who)
+    return who, second - best
+
+
+def cork(n=1024):
+    """Pressed cork as on the concept: warm orange-brown granules of many tones, dark gaps and a few dark flakes.
+    The published lobby shows the colour alone, so the relief is painted into it."""
+    r = np.random.default_rng(5)
+    c, h = np.zeros((n, n, 3)), np.zeros((n, n))
+    tones = np.array([rgb(k) for k in ("7E4A2B", "965B34", "A6683E", "B07247", "BB7F55", "C79068")])
+    big, small = grains(n, 38, 1), grains(n, 84, 2)
+    for (who, edge), share in ((big, 1), (small, .5)):
+        tone = tones[r.choice(6, who.max() + 1, p=(.1, .2, .26, .22, .15, .07))][who] * (1 + r.normal(0, .045, who.max() + 1))[who][..., None]
+        c = c * (1 - share) + tone * share
+        h += np.clip(edge / .22, 0, 1) * share
+    flake = r.random(small[0].max() + 1)[small[0]]
+    c = np.where((flake < .045)[..., None], rgb("6A3C22"), c)                       # bark
+    fine = noise(n, 200, 200, 1.4)
+    light = (np.roll(h, 2, 0) - np.roll(h, -2, 0)) + (np.roll(h, 2, 1) - np.roll(h, -2, 1))
+    c = c * (.80 + .20 * np.clip(h / 1.5, 0, 1) - .10 * np.clip(light, -1, 1) + .03 * fine + .03 * noise(n, 5, 5, 2))[..., None]
+    save("Cork", c, np.clip(.88 + .04 * fine, 0, 1), h * 1.6 + fine * .06, .28)
 
 
 def sky(n=512):
@@ -156,6 +184,8 @@ def city(name, seed, w=1024, h=384):
 
 if __name__ == "__main__":
     out.mkdir(parents=True, exist_ok=True)
+    if len(sys.argv) > 2:                      # only one of them, by name
+        globals()[sys.argv[2]](), sys.exit()
     city("CityA", 5), city("CityB", 21)
     wood("Wood", "7A4A2A", "B9793F", "E3AC6C")
     wood("WoodDark", "3A2116", "6B4028", "95603C", rings=6, rough=.38)

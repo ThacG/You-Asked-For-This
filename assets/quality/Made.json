@@ -231,5 +231,47 @@
    "clean": 9.0
   },
   "before": []
+ },
+ "screen/Sell": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Storage_A.png",
+  "faults": [
+   "the hint slip hangs over the lower edge"
+  ],
+  "shots": [
+   "assets/previews/Screen_Sell_Desktop.jpg",
+   "assets/previews/Screen_Sell_Phone.jpg"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 9.0,
+   "clean": 9.0
+  },
+  "before": []
+ },
+ "screen/Return": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Paper_A.jpg",
+  "faults": [
+   "covers the upper middle until it is answered"
+  ],
+  "shots": [
+   "assets/previews/Screen_Return_Desktop.jpg",
+   "assets/previews/Screen_Return_Phone.jpg"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "match": 8.5,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 9.0,
+   "clean": 9.0
+  },
+  "before": []
  }
 }

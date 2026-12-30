@@ -110,7 +110,7 @@ local function hold(player: Player)
 	local hand = character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm")
 	local weld = Instance.new("Weld")
 	if big or not hand then
-		weld.Part0, weld.C0 = root, CFrame.new(0, 0.1, -1.2 - body.Size.Z / 2)
+		weld.Part0, weld.C0 = root, CFrame.new(0, -0.25, -1.2 - body.Size.Z / 2)
 	else
 		weld.Part0, weld.C0 = hand :: BasePart, CFrame.new(0, -(hand :: BasePart).Size.Y / 2 - 0.1, -0.1) * CFrame.Angles(math.rad(-90), 0, 0) * CFrame.new(0, body.Size.Y * 0.35, -body.Size.Z * 0.2)
 	end
@@ -300,7 +300,7 @@ function StorageService.Grab(player: Player, id: any): boolean
 	return ok
 end
 
--- From the floor or a shelf. Whatever they pick up is what they hold next.
+-- From the floor. Whatever they pick up is what they hold next.
 function StorageService.Pocket(player: Player, item: Ledger.Item, how: (Ledger.Ledger, any, any, number?) -> (boolean, string?)): boolean
 	if player:GetAttribute("Carrying") then
 		return after(player, nil, false, "ArmsFull")
@@ -474,7 +474,7 @@ function StorageService.Kinds(): { string }
 	return list
 end
 
--- One kind of loot gets another price while it lies on the floor. Whoever picked it up keeps that price. glow: seen through the shelves.
+-- One kind of loot gets another price while it lies on the floor. Whoever picked it up keeps that price. glow: lit up, but not through walls.
 function StorageService.Offer(kind: string, factor: number, glow: boolean)
 	for _, item in ledger.items do
 		if item.place == "World" and item.kind == kind and bodies[item.id] and (glow and not dropped[item.id] or bodies[item.id]:GetAttribute("Offer")) then
@@ -484,7 +484,7 @@ function StorageService.Offer(kind: string, factor: number, glow: boolean)
 			body:SetAttribute("Offer", if glow then true else nil)
 			local light = body:FindFirstChildOfClass("Highlight")
 			if glow and light then
-				light.OutlineColor, light.FillColor, light.FillTransparency, light.DepthMode = Color3.fromHex("4FD6A0"), Color3.fromHex("4FD6A0"), 0.55, Enum.HighlightDepthMode.AlwaysOnTop
+				light.OutlineColor, light.FillColor, light.FillTransparency, light.DepthMode = Color3.fromHex("4FD6A0"), Color3.fromHex("4FD6A0"), 0.55, Enum.HighlightDepthMode.Occluded
 			end
 		end
 	end
@@ -581,24 +581,61 @@ local function shelfInReach(player: Player, place: any): boolean
 	return false
 end
 
--- One slot onto a shelf, for the screen.
-function StorageService.Store(player: Player, place: any, slot: any?): boolean
-	if not shelfInReach(player, place) then
-		return false
-	end
-	local item = Ledger.at(ledger, "Hand", player.UserId, slotOf(player))
-	if item and item.kind:sub(1, 4) == "Tool" then
-		return false
-	end
-	return after(player, item, Ledger.store(ledger, player.UserId, slotOf(player), place, slot))
+local function tool(item: Ledger.Item?): boolean
+	return item ~= nil and item.kind:sub(1, 4) == "Tool" -- borrowed for one contract, so it never goes onto a shelf
 end
 
-function StorageService.Take(player: Player, id: any): boolean
+-- From one place on the storage screen to another. Without a slot it takes the first free one, a slot in use means the two change places.
+function StorageService.Move(player: Player, id: any, place: any, slot: any?): boolean
 	local item = Ledger.get(ledger, id)
-	if not item or not shelfInReach(player, item.place) then
+	if not item or not Body.root(player) then
 		return false
 	end
-	return StorageService.Pocket(player, item, Ledger.take)
+	local from, fromSlot = item.place, item.slot
+	for _, shelf in { from :: any, place } do
+		if shelf ~= "Hand" and not shelfInReach(player, shelf) then
+			return false
+		end
+	end
+	local other = if type(slot) == "number" then Ledger.at(ledger, place, if place == "Cargo" then nil else player.UserId, slot) else nil
+	if from ~= place then
+		if tool(item) or tool(other) then
+			return after(player, nil, false, "ToolStays")
+		elseif (place == "Hand" or other) and not Ledger.heavy(ledger, player.UserId) then -- something comes into the hands
+			local barred = if player:GetAttribute("Carrying") then "ArmsFull" elseif StorageService.Barred then StorageService.Barred(player) else nil
+			if barred then
+				return after(player, nil, false, barred)
+			end
+		end
+	end
+	local using = slotOf(player)
+	local ok, why = Ledger.move(ledger, player.UserId, id, place, slot)
+	if ok and other and other ~= item then
+		show(other)
+	end
+	if ok and place == "Hand" and (from ~= place or using == fromSlot) then -- they hold what they just took, and keep holding what they held
+		player:SetAttribute("Slot", item.slot)
+	end
+	return after(player, item, ok, why)
+end
+
+-- Everything in their pockets onto one shelf.
+function StorageService.StoreAll(player: Player, place: any)
+	if (place ~= "Locker" and place ~= "Cargo") or not shelfInReach(player, place) then
+		return
+	end
+	for _, item in Ledger.carried(ledger, player.UserId) do
+		if not tool(item) then
+			local ok, why = Ledger.move(ledger, player.UserId, item.id, place)
+			if ok then
+				show(item)
+			elseif why then
+				StateService.Tell(player, why)
+				break
+			end
+		end
+	end
+	publish()
 end
 
 -- A new character, or arms that just became free or full.
@@ -617,35 +654,13 @@ function StorageService.Sweep(): number
 	return lost
 end
 
--- Call after a capsule is built. One press puts away everything you carry. With nothing to put away, or no room, the shelf opens.
+-- Call after a capsule is built. The prompt opens the storage screen, and everything else happens there.
 function StorageService.Hook()
 	local parts = CapsuleService.Parts()
-	local function use(player: Player, place: string)
-		local stored, full = false, false
-		for _, item in Ledger.carried(ledger, player.UserId) do
-			if item.kind:sub(1, 4) == "Tool" then
-				continue
-			end
-			if Ledger.store(ledger, player.UserId, item.slot :: number, place) then
-				stored = true
-				show(item)
-			else
-				full = true
-			end
-		end
-		if stored then
-			publish()
-		else
-			StateService.Tell(player, "OpenShelf", place)
-		end
-		if full then
-			StateService.Tell(player, "Full")
-		end
-	end
 	for seat, shelf in parts.lockers do
 		shelf.prompt.Triggered:Connect(function(player)
 			if player:GetAttribute("Seat") == seat then
-				use(player, "Locker")
+				StateService.Tell(player, "OpenShelf", "Locker")
 			else
 				StateService.Tell(player, "NotYours")
 			end
@@ -653,7 +668,7 @@ function StorageService.Hook()
 	end
 	for _, shelf in parts.cargo do
 		shelf.prompt.Triggered:Connect(function(player)
-			use(player, "Cargo")
+			StateService.Tell(player, "OpenShelf", "Cargo")
 		end)
 	end
 end

@@ -20,7 +20,7 @@ type Fixture = { part: BasePart, x: number, y: number, z: number, w: number, h: 
 type Roof = { part: BasePart, rect: Smash.Rect }
 type Scene = {
 	map: any, state: Smash.State, falling: { Falling }, before: { [Player]: Vector3 }, clock: number,
-	fixtures: { Fixture }?, roofs: { Roof }, open: { [string]: boolean }, edges: { [string]: Instance }, skies: { Vector3 },
+	fixtures: { Fixture }?, tops: { any }, roofs: { Roof }, open: { [string]: boolean }, edges: { [string]: Instance }, skies: { Vector3 },
 }
 local scene: Scene?
 
@@ -83,7 +83,7 @@ function SmashService.Load(map: any, seed: number)
 		local x, z = toMap(part.Position)
 		table.insert(roofs, { part = part, rect = { x = x, z = z, w = part.Size.X, d = part.Size.Z } })
 	end
-	scene = { map = map, state = Smash.new(map.plan, map.layout, seed + 77), falling = {}, before = {}, clock = 0, roofs = roofs, open = {}, edges = {}, skies = {} }
+	scene = { map = map, state = Smash.new(map.plan, map.layout, seed + 77), falling = {}, before = {}, clock = 0, tops = table.clone(map.tops or {}), roofs = roofs, open = {}, edges = {}, skies = {} }
 end
 
 -- Everything that is part of the building and not of a piece of furniture: walls, skirting, posters, lamps, ducts. Listed the first
@@ -139,6 +139,31 @@ local function burst(now: Scene, kind: string, at: Vector3, size: Vector3, way: 
 	Debris:AddItem(mark, 3)
 end
 
+-- Where there is no roof, treetops, towers and battlements stand on the walls. They fly off and land in front of it.
+local function topple(now: Scene, x: number, z: number, reach: number)
+	local gone = 0
+	for i = #now.tops, 1, -1 do
+		local top = now.tops[i]
+		local dx, dz = top.x - x, top.z - z
+		local far = math.sqrt(dx * dx + dz * dz)
+		if far > reach + top.long / 2 or math.sqrt(top.x ^ 2 + top.z ^ 2) < Smash.Keep then
+			continue
+		end
+		table.remove(now.tops, i)
+		gone += 1
+		local wayX, wayZ = if far > 1 then dx / far else 0, if far > 1 then dz / far else 1
+		local home, throw = top.home :: Instance, now.state.random:NextNumber(7, 15)
+		home:SetAttribute("Kind", top.kind)
+		home:SetAttribute("At", now.map.place(Vector3.new(top.x, top.y, top.z)).Position)
+		home:SetAttribute("Size", Vector3.new(top.long, 6, 5))
+		home:SetAttribute("Land", now.map.place(Vector3.new(top.x + wayX * throw, 0, top.z + wayZ * throw)).Position)
+		home:SetAttribute("Way", now.map.place(Vector3.zero):VectorToWorldSpace(Vector3.new(-wayX, 0, wayZ)))
+		home:SetAttribute("How", "Throw")
+		home:SetAttribute("Broken", workspace:GetServerTimeNow() + math.min(gone * 0.06, 0.5))
+		task.delay(TIDY, home.ClearAllChildren, home)
+	end
+end
+
 -- Takes one piece of a long part out and leaves what is on both sides of it.
 local function cut(list: { Fixture }, one: Fixture, alongX: boolean, from: number, to: number)
 	local middle, long = if alongX then one.x else one.z, if alongX then one.w else one.d
@@ -189,6 +214,7 @@ local function breach(now: Scene, breaches: { Smash.Breach }, x: number, z: numb
 			local away = CapsuleService.Threshold:VectorToWorldSpace(if alongX then Vector3.new(side, 0, 0) else Vector3.new(0, 0, -side)) -- into the hole
 			ShopDress.Put(now.map.folder, "EdgeWall", CFrame.lookAlong(spot, away) * CFrame.Angles(0, math.pi, 0), Vector3.new(1, tall / 16, 1), true)
 		end
+		topple(now, gone.x, gone.z, math.max(gone.w, gone.d) / 2)
 		local way = now.map.place(Vector3.zero):VectorToWorldSpace(if alongX then Vector3.new(0, 0, math.sign(gone.z - z)) else Vector3.new(-math.sign(gone.x - x), 0, 0))
 		burst(now, "Wall", now.map.place(Vector3.new(gone.x, 0, gone.z)).Position, Vector3.new(math.max(gone.w, gone.d), tall, 1), way)
 		if SmashService.Noise then
@@ -225,6 +251,19 @@ end
 -- Opens the roof around this spot, in whole tiles. The sky shines in from now on.
 function SmashService.Roof(x: number, z: number, size: number)
 	local now = scene
+	if now then
+		topple(now, x, z, size / 2)
+	end
+	if now and #now.roofs == 0 and now.map.tops then -- only wires and lamps hang up there
+		local list = fixtures(now)
+		for i = #list, 1, -1 do
+			local item = list[i]
+			if not item.wall and item.y - item.h / 2 > 8 and math.abs(item.x - x) < (size + item.w) / 2 and math.abs(item.z - z) < (size + item.d) / 2 then
+				table.remove(list, i)
+				item.part:Destroy()
+			end
+		end
+	end
 	if not now or #now.roofs == 0 then
 		return
 	end

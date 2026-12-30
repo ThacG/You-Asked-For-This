@@ -32,6 +32,11 @@ Smash.Class = {
 for kind, row in Furniture.List do
 	Smash.Class[kind] = row.class
 end
+-- Even a kaiju leaves these standing: natural rock, houses with a floor of their own, and what a place needs for its own act.
+Smash.Rock = {
+	DesertRock = true, DesertSlab = true, Hoodoo = true, MesaEdgeA = true, MesaEdgeB = true, RockArch = true, StoneHead = true,
+	DesertTemple = true, TradingPost = true, DesertWell = true, DigMound = true, MossBoulder = true, BeachRock = true,
+} :: { [string]: boolean }
 Smash.Weight = { Light = 0, Firm = 1, Tall = 1, Fixed = math.huge } :: { [string]: number }
 -- What a monster can do to a building, see power in Fit: 1 pushes small things aside, 2 breaks furniture in a charge,
 -- 3 runs through inner walls, 4 comes through the roof and nothing stops it. A charge goes through this much and is stopped by the next thing.
@@ -299,7 +304,7 @@ local function gone(state: State, index: number, class: Class)
 end
 
 -- Breaks one thing, pushed along dx, dz. charge: hard enough to take others with it. Returns what happens to everything involved.
--- mighty: not even what holds the roof up is safe. Rocks and landmarks in open places are.
+-- mighty: nothing that people built is safe, nor are trees. Rock is, see Smash.Rock.
 function Smash.hit(state: State, index: number, dx: number, dz: number, charge: boolean?, mighty: boolean?): { Fate }
 	local fates: { Fate } = {}
 	local long = math.sqrt(dx * dx + dz * dz)
@@ -311,7 +316,7 @@ function Smash.hit(state: State, index: number, dx: number, dz: number, charge: 
 
 	local function hurt(i: number, wayX: number, wayZ: number, wait: number, link: number)
 		local thing, class = state.plan.things[i], Smash.class(state, i)
-		if state.broken[i] or (class == "Fixed" and (not mighty or thing.piece ~= nil)) then
+		if state.broken[i] or (class == "Fixed" and (not mighty or Smash.Rock[thing.kind])) then
 			return
 		end
 		gone(state, i, class)
@@ -331,7 +336,7 @@ function Smash.hit(state: State, index: number, dx: number, dz: number, charge: 
 					end
 				end
 			end
-		elseif class == "Tall" then
+		elseif class == "Tall" or (class == "Fixed" and thing.h > math.max(thing.w, thing.d) * 1.8) then -- trees, masts and pillars too
 			-- It falls over its long edge, never lengthways.
 			local alongX = thing.w > thing.d or (thing.w == thing.d and math.abs(wayX) < math.abs(wayZ))
 			local push = if alongX then wayZ else wayX

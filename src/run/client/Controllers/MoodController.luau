@@ -13,6 +13,7 @@ local Fx = require(Client:WaitForChild("Fx"))
 local GaitController = require(script.Parent:WaitForChild("GaitController"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
+local RunConfig = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("RunConfig"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local SceneryController = require(script.Parent:WaitForChild("SceneryController"))
 local State = require(Client:WaitForChild("State"))
@@ -365,12 +366,14 @@ function MoodController.Thump(strength: number)
 end
 
 local function drawFear(dt: number, beasts: { Beast })
-	local character = Players.LocalPlayer.Character
+	local player = Players.LocalPlayer
+	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 	thump *= math.exp(-9 * dt)
 	if humanoid then
-		humanoid.CameraOffset = if thump > 0.01 then Vector3.new(0, -0.45 * thump * math.cos(thump * 9), 0) else Vector3.zero
+		local low = if player.CameraMode == Enum.CameraMode.LockFirstPerson then GaitController.Low() * RunConfig.View.Crouch else 0
+		humanoid.CameraOffset = Vector3.new(0, (if thump > 0.01 then -0.45 * thump * math.cos(thump * 9) else 0) - low, 0)
 	end
 	local fear = 0
 	if root and humanoid and humanoid.Health > 0 and State.get("Phase") == "Contract" then

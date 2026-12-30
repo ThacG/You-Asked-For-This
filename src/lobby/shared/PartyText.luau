@@ -26,7 +26,13 @@ local PartyText = {
 	},
 	HoldOn = "Please hold on. Then hold on more.",
 	-- after a disconnect, while the old run is still going
-	Return = { title = "YOUR CREW IS STILL OUT THERE", line = "%s kept your seat warm. Mostly.", rejoin = "REJOIN", stay = "STAY" },
+	Return = { title = "YOUR CREW IS STILL OUT THERE", line = "%s kept your seat warm. Mostly.", rejoin = "REJOIN", stay = "STAY", small = "RUN STILL ON" },
+	-- the raccoon on the plaza that pays for what crews bring home
+	Buyer = {
+		crate = "BROUGHT HOME", receipt = "RACCOON & SONS", total = "TOTAL", sell = "SELL", busy = "COUNTING...", all = "MARK ALL", none = "UNMARK ALL",
+		more = "and %d more kinds", purse = "Yours: %s", hint = "Tap what you want to sell.", pick = "Nothing marked yet", empty = "Nothing here. Go and bring something!",
+		sold = "%d sold for %s. A pleasure, as always.", failed = "The register is stuck. Please try again.",
+	},
 }
 
 export type Tone = "Refused" | "Info"
@@ -44,6 +50,7 @@ PartyText.Notices = {
 	Expired = { title = "FORM EXPIRED", line = "Paperwork waits for no one. Step off, then try again.", tone = "Info" },
 	TripMissing = { title = "TEST LAUNCH DONE", line = "The trip to the job is not built yet.", tone = "Info" },
 	TripFailed = { title = "ENGINE TROUBLE", line = "The capsule would not leave. Nothing was lost. Try again.", tone = "Refused" },
+	Goods = { title = "HOME SAFE", line = "%s things of yours wait at the buyer on the plaza.", tone = "Info" },
 	PaidLate = { title = "BACK PAY", line = "$%s from your last run is in the bank.", tone = "Info" },
 } :: { [string]: Notice }
 

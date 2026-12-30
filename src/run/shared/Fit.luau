@@ -16,7 +16,7 @@ export type Rows = { Places: { [string]: Place }, Monsters: { [string]: Body }, 
 
 Fit.Arms = 4.5 -- the biggest thing two arms can carry
 Fit.Rows = {
-	-- has: what a creature or a problem can count on. Ground to walk on, Lamps to fail, Roof to come through, Air to fly in, Water to swim in.
+	-- has: what a creature or a problem can count on. Ground to walk on, Lamps to fail, Roof to come through, Sky when there is no roof at all, Air to fly in, Water to swim in.
 	Places = {
 		Supermarket = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Backrooms = { high = 10.5, wide = 12, has = { Ground = true, Lamps = true, Roof = true } }, -- low ceilings: even the dinosaur has to duck
@@ -25,14 +25,14 @@ Fit.Rows = {
 		Prison = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Mansion = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Station = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
-		City = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
-		Forest = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } }, -- a roof of leaves
-		Beach = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		City = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
+		Forest = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } }, -- a roof of leaves
+		Beach = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Museum = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
-		Circus = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
-		Castle = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		Circus = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
+		Castle = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		-- Under the open sky. The lamp is the sun, and what is too big for a building walks about at full size.
-		Desert = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		Desert = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 	},
 	Monsters = {
 		Dinosaur = { high = 12, wide = 6, least = 0.6, needs = "Ground", power = 2 },

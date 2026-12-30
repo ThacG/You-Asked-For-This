@@ -42,9 +42,15 @@ local RunConfig = {
 	Speed = { Walk = 16, Sprint = 21, Sneak = 8, Carry = 12 }, -- Carry: with both arms full, such as a teammate, the chicken or heavy loot
 	Energy = { Lasts = 4, Back = 8, Again = 0.35 }, -- seconds of sprint, seconds to refill, share needed after running dry
 
+	-- Through your own eyes. Field: how wide you see, in degrees, Rush: how much wider while sprinting, Bob: how many studs a step moves the view.
+	View = { Field = 78, Rush = 6, Bob = 0.07, Crouch = 1.1 },
+
+	-- Words that float in the world: how far away they can be read, in studs. Walls hide them.
+	LabelReach = { Speech = 60, Marker = 70, Work = 45 },
+
 	-- Storage
 	HandSlots = 4,
-	LockerSlots = 4,
+	LockerSlots = 16,
 	CargoSlots = 12,
 
 	-- Pay

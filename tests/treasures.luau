@@ -42,7 +42,8 @@ return function(run: any)
 			assert(Ledger.grab(old, item.id, 1, i + 1))
 		end
 		local report = Pay.settle(old.items, past, depth, 13, base)
-		local actual = Ledger.bank(old, { 1 }, report.Target + report.Jobs)[1].total - 10
+		local pay = Ledger.bank(old, { 1 }, report.Target + report.Jobs)[1]
+		local actual = pay.own + pay.share - 10
 		assert(saved.value == 10 and actual == report.Loot + report.Treasure + report.Trophies + report.Target + report.Jobs)
 		assert(actual / base > 2.35 and actual / base < 2.65, tostring(actual / base))
 	end

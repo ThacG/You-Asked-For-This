@@ -72,7 +72,7 @@ end
 
 local function sign(part: BasePart, words: string)
 	local gui = Instance.new("BillboardGui")
-	gui.Name, gui.Size, gui.StudsOffsetWorldSpace, gui.AlwaysOnTop = "Marker", UDim2.fromOffset(132, 30), Vector3.new(0, part.Size.Y / 2 + 3, 0), true
+	gui.Name, gui.Size, gui.StudsOffsetWorldSpace, gui.LightInfluence, gui.MaxDistance = "Marker", UDim2.fromOffset(132, 30), Vector3.new(0, part.Size.Y / 2 + 3, 0), 0, RunConfig.LabelReach.Marker
 	local label = Instance.new("TextLabel")
 	label.Size, label.BackgroundColor3, label.TextColor3 = UDim2.fromScale(1, 1), Color3.fromHex("FFC93A"), Color3.fromHex("202440")
 	label.Text, label.TextSize, label.FontFace = words, 18, Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)

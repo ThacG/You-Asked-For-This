@@ -7,7 +7,8 @@ export type Place = "World" | "Hand" | "Locker" | "Cargo" | "Banked" | "Lost"
 export type Item = { id: number, kind: string, value: number, place: Place, owner: any?, slot: number? }
 export type Rules = { HandSlots: number, LockerSlots: number, CargoSlots: number, Loot: { [string]: any } }
 export type Ledger = { rules: Rules, items: { Item } }
-export type Pay = { own: number, share: number, total: number }
+export type Goods = { { k: string, v: number } } -- kind and value, the way they are saved
+export type Pay = { own: number, share: number, total: number, goods: Goods } -- own: what the goods they bring home are worth. total: money only
 
 function Ledger.new(rules: Rules): Ledger
 	return { rules = rules, items = {} }
@@ -105,43 +106,43 @@ function Ledger.drop(ledger: Ledger, who: any, slot: number): Item?
 	return item
 end
 
--- From one carried slot onto a shelf. Without a shelf slot it takes the first free one. When there is no room, the item stays where it is.
-function Ledger.store(ledger: Ledger, who: any, from: number, place: any, slot: any?): (boolean, string?)
-	local item = Ledger.at(ledger, "Hand", who, from)
-	if not item then
-		return false, "NothingHeld"
-	elseif place ~= "Locker" and place ~= "Cargo" then
+-- Between hands, their own locker and the cargo, for the storage screen. Without a slot it takes the first free one. When something is
+-- in that slot already, the two change places. Whoever holds something heavy has no hand free for anything else.
+function Ledger.move(ledger: Ledger, who: any, id: any, place: any, slot: any?): (boolean, string?)
+	local item = Ledger.get(ledger, id)
+	local sizes = { Hand = ledger.rules.HandSlots, Locker = ledger.rules.LockerSlots, Cargo = ledger.rules.CargoSlots } :: { [any]: number }
+	local size = sizes[place]
+	if not item or not sizes[item.place] then
+		return false, "Gone"
+	elseif item.place ~= "Cargo" and item.owner ~= who then
+		return false, "NotYours"
+	elseif not size or (slot ~= nil and (type(slot) ~= "number" or slot % 1 ~= 0 or slot < 1 or slot > size)) then
 		return false, "NoSuchShelf"
 	end
-	local owner = if place == "Locker" then who else nil
-	local size = if place == "Locker" then ledger.rules.LockerSlots else ledger.rules.CargoSlots
-	if slot ~= nil then
-		if type(slot) ~= "number" or slot % 1 ~= 0 or slot < 1 or slot > size then
-			return false, "NoSuchShelf"
-		elseif Ledger.at(ledger, place, owner, slot) then
-			return false, "Taken"
-		end
-		move(item, place, owner, slot)
+	local owner = if place == "Cargo" then nil else who
+	local to: number? = slot
+	for free = 1, size do
+		to = to or (if Ledger.at(ledger, place, owner, free) then nil else free)
+	end
+	if not to then
+		return false, if place == "Hand" then "HandsFull" else "Full"
+	end
+	local other = Ledger.at(ledger, place, owner, to)
+	if other == item then
 		return true, nil
 	end
-	for free = 1, size do
-		if not Ledger.at(ledger, place, owner, free) then
-			move(item, place, owner, free)
-			return true, nil
+	local from, fromOwner, fromSlot = item.place, item.owner, item.slot
+	if place ~= from and (place == "Hand" or (from == "Hand" and other)) then -- something comes into the hands
+		local big = Ledger.heavy(ledger, who)
+		if big and big ~= item and big ~= other then
+			return false, "ArmsFull"
 		end
 	end
-	return false, "Full"
-end
-
--- Off a shelf. Lockers only open for their owner.
-function Ledger.take(ledger: Ledger, id: any, who: any, want: number?): (boolean, string?)
-	local item = Ledger.get(ledger, id)
-	if not item or (item.place ~= "Locker" and item.place ~= "Cargo") then
-		return false, "Gone"
-	elseif item.place == "Locker" and item.owner ~= who then
-		return false, "NotYours"
+	move(item, place, owner, to)
+	if other then
+		move(other, from, fromOwner, fromSlot)
 	end
-	return pocket(ledger, item, who, want)
+	return true, nil
 end
 
 -- Something on the floor is gone for good.
@@ -178,20 +179,22 @@ function Ledger.risk(ledger: Ledger): number
 	return total
 end
 
--- Turns everything aboard into pay. Lockers and hands belong to their owner. Cargo and pot are split equally between the payees.
+-- The run is over and everything aboard comes home. Lockers and hands belong to their owner, who takes the things along and can sell them
+-- in the lobby. The company buys the cargo at once, and that money and the pot are split equally between the payees.
 function Ledger.bank(ledger: Ledger, payees: { any }, pot: number): { [any]: Pay }
 	local pay: { [any]: Pay } = {}
 	local shared = pot
 	for _, who in payees do
-		pay[who] = { own = 0, share = 0, total = 0 }
+		pay[who] = { own = 0, share = 0, total = 0, goods = {} }
 	end
 	for _, item in ledger.items do
 		if aboard(item) then
 			if item.place == "Cargo" then
 				shared += item.value
 			else
-				pay[item.owner] = pay[item.owner] or { own = 0, share = 0, total = 0 }
+				pay[item.owner] = pay[item.owner] or { own = 0, share = 0, total = 0, goods = {} }
 				pay[item.owner].own += item.value
+				table.insert(pay[item.owner].goods, { k = item.kind, v = item.value })
 			end
 			move(item, "Banked")
 		end
@@ -200,7 +203,7 @@ function Ledger.bank(ledger: Ledger, payees: { any }, pot: number): { [any]: Pay
 		pay[who].share = shared // #payees + (if index <= shared % #payees then 1 else 0)
 	end
 	for _, entry in pay do
-		entry.total = entry.own + entry.share
+		entry.total = entry.share
 	end
 	return pay
 end

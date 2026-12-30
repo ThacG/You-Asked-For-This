@@ -35,8 +35,8 @@ function State.on(names: { string }, act: () -> ())
 	task.defer(act)
 end
 
-function State.ask(action: string, first: any?, second: any?)
-	request:FireServer(action, first, second)
+function State.ask(action: string, first: any?, second: any?, third: any?)
+	request:FireServer(action, first, second, third)
 end
 
 function State.me(): any

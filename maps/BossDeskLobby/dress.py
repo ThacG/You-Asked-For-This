@@ -21,6 +21,10 @@ ROOT = HERE.parents[1]
 LOCAL = ROOT / "assets/.local/BossDesk"
 FOLDER = "doubleg_bossdesk"
 FX = ("FxStaple", "FxSandwich", "FxBell", "FxRoll", "FxSnowman", "FxGears")   # kept in ReplicatedStorage for the effects
+BAKED = ROOT / "assets/.local/CapsuleRun/Lobby/baked"      # models with a picture of their own, see scripts/materials/bake.py
+LOOT = ROOT / "assets/.local/CapsuleRun/Loot/models"        # what a crew brings home, for the shelf at the buyer
+RUN_CLIENT = {"src/lobby/client": ("Hardware", "Sfx"), "src/lobby/client/Controllers": ("Controllers/PromptController",)}   # shared with the run
+STAND = (35, -6, -84)                                       # the buyer on the plaza: x, z and yaw, facing the middle
 EFFECTS = ("DeskLife", "CapsuleLaunch")
 SUN = "40, 9.5"                              # latitude and clock time whose sun shines from the lamp side
 sys.path[:0] = [str(HERE), str(ROOT / "scripts")]
@@ -132,7 +136,9 @@ def dressing():
         x, z = polar(41, a)
         posts[a] = (x, y + 10.7, z)
         put("LampPost", x, y, z, -a)
-    put("CafeRed", -34.5, y, -3), put("CafeTeal", 34.5, y, -3, 50)
+    put("CafeRed", -34.5, y, -3)
+    for m in ("BuyerStall", "BuyerBody", "BuyerHead", "BuyerArm"):
+        put(m, STAND[0], y, STAND[1], STAND[2], .92, ("BuyerStand",) if m == "BuyerStall" else ("BuyerKeeper",))
     for a, p in posts.items():                # festoon from the mug rim to the lamp posts
         x, z = polar(14.6, a)
         string((x, y + 34.6, 24 + z), p)
@@ -172,6 +178,10 @@ def blockers():
             for a in (-16.5, -5.5, 5.5, 16.5):
                 t = math.radians(yaw + a)
                 out.append([5.8, 3, 6.4, x + 28.8 * math.sin(t), y + 1.5, z + 28.8 * math.cos(t), yaw + a])
+        elif model == "BuyerStall":           # the register, its open drawer and the roll on top
+            for w, h, d, dx, dy, dz in ((20.4, 11.6, 9.8, 0, 5.8, 0), (11.8, 3.3, 3.5, 2.1, 1.65, 6.4), (12, 3, 1.4, 1.5, 13, 1.7), (3, 2.6, 3, 8.6, 13, -.6)):
+                sx, sz = around((x, z), yaw, dx * scale, dz * scale)
+                out.append([w * scale, h * scale, d * scale, sx, y + dy * scale, sz, yaw])
     return out
 
 
@@ -204,6 +214,8 @@ def code(folder, name):
             own = ("Script" if ".server." in f.name else "LocalScript" if ".client." in f.name else "ModuleScript", f.read_text(encoding="utf-8"))
         else:
             inside += item(f.stem, text=f.read_text(encoding="utf-8"))
+    for n in RUN_CLIENT.get(folder.relative_to(ROOT).as_posix(), ()):
+        inside += item(n.split("/")[-1], text=(ROOT / f"src/run/client/{n}.luau").read_text(encoding="utf-8"))
     return item(name, *(own or ("Folder", None)), inside)
 
 
@@ -211,7 +223,8 @@ def scripts():
     """src/lobby and src/common as one folder per service."""
     homes = {"ReplicatedFirst": "first", "ReplicatedStorage": "shared", "ServerScriptService": "server", "StarterPlayerScripts": "client"}
     parts = (("Lobby", ROOT / "src/lobby"), ("Common", ROOT / "src/common"))
-    return item("Code", "Folder", inside="".join(item(service, "Folder", inside="".join(code(src / side, name) for name, src in parts if (src / side).is_dir())) for service, side in homes.items()))
+    more = {"ReplicatedStorage": code(ROOT / "src/run/shared", "Run")}          # names, prices and pictures of the loot
+    return item("Code", "Folder", inside="".join(item(service, "Folder", inside="".join(code(src / side, name) for name, src in parts if (src / side).is_dir()) + more.get(service, "")) for service, side in homes.items()))
 
 
 def party_art(dst):                       # placeholder pictures for party look B, never uploaded
@@ -247,15 +260,25 @@ def main():
     ground(), rooms(), places(), dressing()
     models, drawn, keep, files = {}, 0, set(), {}
     for name in sorted({p[0] for p in P} | set(FX)):
-        e = json.loads((LOCAL / f"models/{name}.json").read_text())
-        npz = LOCAL / f"models/{name}.npz"
+        home = BAKED / "models" if (BAKED / f"models/{name}.json").exists() else LOCAL / "models"
+        e, npz = json.loads((home / f"{name}.json").read_text()), home / f"{name}.npz"
         tag = f"{int(npz.stat().st_mtime) % 10 ** 7}"      # Studio remembers files by name, so every rebuild gets a new one
         if not all((dst / f"{name}_{s}_{tag}.mesh").exists() for s in e["parts"]):
             for part, a in np.load(npz).items():
                 (dst / f"{name}_{part}_{tag}.mesh").write_bytes(mesh_bytes(a))
         keep |= {f"{name}_{s}_{tag}.mesh" for s in e["parts"]}
-        models[name] = {s: [*p["centre"], *p["size"], f"{name}_{s}_{tag}.mesh"] for s, p in e["parts"].items()}
+        sheet = e.get("sheet")
+        if sheet:
+            picture = BAKED / f"textures/{sheet}_color.png"
+            files[sheet] = f"{sheet}_{int(picture.stat().st_mtime) % 10 ** 7}.png"
+            shutil.copyfile(picture, dst / files[sheet])
+        models[name] = {s: [*p["centre"], *p["size"], f"{name}_{s}_{tag}.mesh", *([sheet] if sheet and s == "Body" else [])] for s, p in e["parts"].items()}
         drawn += e["tris"] * sum(q[0] == name for q in P)
+    loot = {}                                  # the run's own files, see scripts/blender/capsule/stage.py, so nothing is uploaded twice
+    for f in sorted(LOOT.glob("*.json")):
+        file = next(textures("doubleg_run").glob(f"LootPieces-{f.stem}-Body-*.mesh"), None)
+        if file:
+            loot[f.stem] = [*json.loads(f.read_text())["parts"]["Body"]["size"], file.name]
     for f in (LOCAL / "textures").glob("*.png"):
         files[f.stem] = f"{f.stem}_{int(f.stat().st_mtime) % 10 ** 7}.png"
         shutil.copyfile(f, dst / files[f.stem])
@@ -271,7 +294,7 @@ def main():
     solid = [[*(p["size"]), *(p["pos"]), *p.get("rot", (0, 0, 0)), p["part"], p["id"], p.get("tags", [])]
              for p in pieces if p.get("collide", True) and not p["id"].startswith(skip) and p["id"] != "BonsaiTrunk" or p["id"] == "BonsaiTrunk"]
     solid = [s for s in solid if not s[10].startswith("BonsaiLeaves")]
-    data = json.dumps(dict(models=models, place=P, solid=solid, small=blockers(), screens=SCREENS, fx=FX, files=files), separators=(",", ":"))
+    data = json.dumps(dict(models=models, place=P, solid=solid, small=blockers(), screens=SCREENS, fx=FX, files=files, loot=loot), separators=(",", ":"))
     n = 1 + max([int(f.stem[5:]) for f in dst.glob("Build*.rbxmx")] or [0])
     for f in dst.glob("Build*.rbxmx"):
         f.unlink()

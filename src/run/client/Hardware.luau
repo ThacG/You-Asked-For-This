@@ -325,28 +325,37 @@ function Hardware.sign(parent: Instance, at: UDim2, size: number, kind: string):
 	return all
 end
 
-export type Bay = { base: Frame, face: TextButton, set: (string?, number?, string?) -> () }
+export type Bay = { base: Frame, face: TextButton, view: ViewportFrame, set: (string?, number?, string?) -> (), mark: (boolean) -> (), lift: (boolean) -> () }
 
 -- A deep dark compartment: the item itself, turned a little, its price tag, or an open hand when it is empty.
-function Hardware.bay(parent: Instance, name: string, size: number, act: () -> ()): Bay
-	local base = make("Frame", { Name = name, Size = UDim2.fromOffset(size, size), BackgroundTransparency = 1 }, parent)
-	local rim = Kit.box(base, 0, 0, size, size, Hardware.STEEL, 8)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, rim)
+-- high: for a compartment that is wider than it is high. Its price tag hangs in the corner. mark shows it as the place to drop something, lift
+-- leaves it empty while its item is being dragged.
+function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (), high: number?): Bay
+	local tall = high or size
+	local base = make("Frame", { Name = name, Size = UDim2.fromOffset(size, tall), BackgroundTransparency = 1 }, parent)
+	local rim = Kit.box(base, 0, 0, size, tall, Hardware.STEEL, 8)
+	local edge = make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, rim)
 	shade(rim, 0.62, 1) -- light on the lower edge, so it looks sunk in
-	local face = make("TextButton", { Name = "Face", Position = UDim2.fromOffset(4, 4), Size = UDim2.fromOffset(size - 8, size - 8), BackgroundColor3 = Kit.WHITE, Text = "", AutoButtonColor = false }, base)
+	local face = make("TextButton", { Name = "Face", Position = UDim2.fromOffset(4, 4), Size = UDim2.fromOffset(size - 8, tall - 8), BackgroundColor3 = Kit.WHITE, Text = "", AutoButtonColor = false }, base)
 	round(face, 5)
 	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, face)
 	make("UIGradient", { Color = ColorSequence.new(Color3.fromHex("12161A"), Color3.fromHex("2C343B")), Rotation = 90 }, face)
-	local hand = Hardware.hand(face, UDim2.fromScale(0.5, 0.52), size * 0.52, Color3.fromHex("3E4851"))
-	local view = make("ViewportFrame", { Position = UDim2.fromOffset(2, 6), Size = UDim2.new(1, -4, 1, -12), BackgroundTransparency = 1, Ambient = Color3.fromHex("C8C8C8"), LightColor = Kit.WHITE, LightDirection = Vector3.new(-1, -1.4, -0.8) }, face)
-	local tag = Hardware.tag(base, size / 2 - 22, size - 9, 46, 18, 6, 0, 1.5)
+	local hand = Hardware.hand(face, UDim2.fromScale(0.5, 0.52), math.min(size, tall) * 0.52, Color3.fromHex("3E4851"))
+	local view = make("ViewportFrame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -4, 1, -12), BackgroundTransparency = 1, Ambient = Color3.fromHex("C8C8C8"), LightColor = Kit.WHITE, LightDirection = Vector3.new(-1, -1.4, -0.8) }, face)
+	local tag = Hardware.tag(base, if high then size - 48 else size / 2 - 22, if high then tall - 16 else size - 9, 46, 18, 6, 0, 1.5)
 	local price = Kit.text(tag, "", 9, 0, 35, 18, 14, Color3.fromHex("17694A"), Enum.TextXAlignment.Center)
 	price.ZIndex, price.TextTruncate = 5, Enum.TextTruncate.None
 	tag.Visible = false
 	face.Activated:Connect(act)
 	local shown: string? = nil
 	return {
-		base = base, face = face,
+		base = base, face = face, view = view,
+		mark = function(on: boolean)
+			edge.Color, edge.Thickness = if on then Kit.YELLOW else Hardware.INK, if on then 4 else 1.5
+		end,
+		lift = function(on: boolean)
+			view.Visible, tag.Visible, hand.Visible = not on, not on and shown ~= nil, on or shown == nil
+		end,
 		set = function(kind: string?, value: number?, caption: string?)
 			hand.Visible, tag.Visible = kind == nil, kind ~= nil
 			price.Text = caption or (if value then RunText.money(value) else "")
@@ -361,11 +370,42 @@ function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (
 				item.CFrame, item.Parent = CFrame.Angles(0, math.rad(35), 0), view
 				local camera = Instance.new("Camera")
 				camera.FieldOfView = 30
-				camera.CFrame = CFrame.lookAt(Vector3.new(0, 0.45, 1) * item.Size.Magnitude * 1.75, Vector3.zero)
+				camera.CFrame = CFrame.lookAt(Vector3.new(0, 0.45, 1) * item.Size.Magnitude * (if high then 1.45 else 1.75), Vector3.zero)
 				camera.Parent, view.CurrentCamera = view, camera
 			end
 		end,
 	}
+end
+
+-- An open crate with steel corners, worn edges, a label plate and a handle. After assets/previews/Concept_Storage_A.png. Returns the crate and its label.
+function Hardware.crate(parent: Instance, name: string, x: number, y: number, w: number, h: number, color: Color3): (Frame, TextLabel)
+	local all = make("Frame", { Name = name, Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1 }, parent)
+	local wall = Kit.box(all, 0, 0, w, h, color, 10)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 3 }, wall)
+	shade(wall, 1, 0.8)
+	local worn = Color3.fromHex("6E7378")
+	for i, chip in { { 0.24, 0, 26, 4 }, { 0.68, 0, 15, 3 }, { 0, 0.34, 4, 22 }, { 1, 0.62, 4, 30 }, { 0.78, 1, 34, 4 }, { 0.16, 1, 18, 3 }, { 1, 0.24, 3, 14 }, { 0, 0.7, 3, 16 } } do -- where the paint came off
+		local mark = make("Frame", { AnchorPoint = Vector2.new(chip[1], chip[2]), Position = UDim2.fromScale(chip[1], chip[2]), Size = UDim2.fromOffset(chip[3], chip[4]), BackgroundColor3 = if i % 3 == 0 then worn:Lerp(color, 0.35) else worn }, wall)
+		round(mark, 2)
+	end
+	local inside = Kit.box(all, 11, 11, w - 22, h - 22, color:Lerp(Hardware.INK, 0.17), 7)
+	make("UIStroke", { Color = color:Lerp(Hardware.INK, 0.5), Thickness = 2 }, inside)
+	for i, corner in { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 } } do
+		local plate = make("Frame", { AnchorPoint = Vector2.new(corner[1], corner[2]), Position = UDim2.new(corner[1], if corner[1] == 0 then -3 else 3, corner[2], if corner[2] == 0 then -3 else 3), Size = UDim2.fromOffset(25, 25), BackgroundColor3 = Hardware.STEEL }, all)
+		round(plate, 7)
+		shade(plate, 1, 0.72)
+		make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, plate)
+		Hardware.screw(plate, UDim2.fromScale(0.5, 0.5), 10, i * 40, 2)
+	end
+	local wide = math.min(w - 44, 250)
+	local sign = Hardware.paper(all, w / 2 - wide / 2, -15, wide, 34)
+	sign.ZIndex = 4
+	for i, at in { 10, wide - 10 } do
+		Hardware.screw(sign, UDim2.fromOffset(at, 17), 8, i * 50, 5)
+	end
+	local label = Kit.text(sign, "", 16, 0, wide - 32, 34, if wide < 230 then 20 else 22, Hardware.INK, Enum.TextXAlignment.Center)
+	label.ZIndex = 5
+	return all, label
 end
 
 return Hardware

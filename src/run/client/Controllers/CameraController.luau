@@ -1,13 +1,100 @@
 --!strict
--- Seats stand against the walls, so a camera behind a seated player would end up inside their head.
--- Sitting down turns the camera toward the screens on the back wall, which leaves it the whole room.
--- Aboard, the camera also stays inside the room: glass, pipes and rails do not stop it by themselves.
+-- A run is seen through your own eyes (Thac, 30 December 2026). You see your arms and what they hold, never your own head from inside.
+-- Only somebody who is down or inside a snake looks from outside, because there is nothing to see from in there.
+-- The mouse turns the head. While something on the screen wants an answer it is a pointer again, and the right button looks around.
+-- Sitting down turns the view toward the screens on the back wall. From outside, aboard, the camera also stays inside the room.
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local Client = script.Parent.Parent
+local HudController = require(script.Parent:WaitForChild("HudController"))
+local Kit = require(Client:WaitForChild("Kit"))
+local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
+local State = require(Client:WaitForChild("State"))
+local Ui = require(Client:WaitForChild("Ui"))
 
 local CameraController = {}
+local VIEW = RunConfig.View
+local ANSWER = { Write = true, Reveal = true, Vote = true, Ended = true } :: { [string]: boolean } -- phases with something to press on the screen
 
-local function turn(character: Model, seat: BasePart)
+-- Whose eyes. Changes a few times per run, so it is only looked at a few times per second.
+local own = false
+local pointer: TextButton, dot: Frame
+local turn: (Model, BasePart) -> ()
+local function choose()
+	local player = Players.LocalPlayer
+	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	local film = player:GetAttribute("InCinematic") == true
+	local now = humanoid ~= nil and humanoid.Health > 0 and not film and not player:GetAttribute("Swallowed")
+	if now ~= own then
+		own = now
+		if now then
+			player.CameraMode = Enum.CameraMode.LockFirstPerson
+			if humanoid and humanoid.SeatPart then -- Roblox looks somewhere else after a film and after a new start
+				task.spawn(turn, player.Character :: Model, humanoid.SeatPart)
+			end
+		else
+			player.CameraMode = Enum.CameraMode.Classic
+			player.CameraMinZoomDistance = 9 -- Roblox stays in the first person otherwise
+			task.delay(0.3, function()
+				player.CameraMinZoomDistance = 0.5
+			end)
+		end
+	end
+	local asked = HudController.ShelfOpen or ANSWER[State.get("Phase") or ""] == true
+	pointer.Visible = asked or film -- a visible modal button frees the mouse
+	local mouse = UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse
+	UserInputService.MouseIconEnabled = not (own and mouse and not pointer.Visible) or GuiService.MenuIsOpen
+	dot.Visible = own and not pointer.Visible and State.get("Phase") == "Contract"
+end
+
+local function buildPointer()
+	local gui = Kit.gui("RunEyes", 1)
+	pointer = Ui.make("TextButton", { Name = "Pointer", Size = UDim2.fromOffset(1, 1), Position = UDim2.fromOffset(-20, -20), BackgroundTransparency = 1, Text = "", Modal = true, Selectable = false, Visible = false }, gui)
+	dot = Ui.make("Frame", { Name = "Dot", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(5, 5), BackgroundColor3 = Kit.IVORY, BackgroundTransparency = 0.25, Visible = false }, gui)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, dot)
+	Ui.make("UIStroke", { Color = Kit.INK, Thickness = 1, Transparency = 0.4 }, dot)
+end
+
+-- Roblox hides the whole body in the first person. The arms come back while they hold something, and what they hold with them.
+local ARMS = { RightUpperArm = 1, RightLowerArm = 1, RightHand = 1, ["Right Arm"] = 1, LeftUpperArm = 2, LeftLowerArm = 2, LeftHand = 2, ["Left Arm"] = 2 } :: { [string]: number }
+local step = 0
+local wide = VIEW.Field
+local function eyes(dt: number)
+	local player, camera = Players.LocalPlayer, workspace.CurrentCamera
+	local character = player.Character
+	if not own or not character or camera.CameraType == Enum.CameraType.Scriptable then
+		return
+	end
+	local holds = if player:GetAttribute("Carrying") then 2 elseif player:GetAttribute("Holding") then 1 else 0
+	for _, part in character:GetChildren() do
+		if part:IsA("BasePart") then
+			local arm = ARMS[part.Name]
+			if (arm and arm <= holds) or RunConfig.Loot[part.Name] then
+				part.LocalTransparencyModifier = 0
+			elseif arm then
+				part.LocalTransparencyModifier = 1
+			end
+		end
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local root = character.PrimaryPart
+	local speed = if humanoid and root and humanoid.FloorMaterial ~= Enum.Material.Air and not humanoid.Sit then (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude else 0
+	local calm = GuiService.ReducedMotionEnabled
+	local aim = VIEW.Field + (if speed > RunConfig.Speed.Walk + 1 and not calm then VIEW.Rush else 0)
+	wide += (aim - wide) * (1 - math.exp(-7 * dt))
+	camera.FieldOfView = wide
+	if speed > 1 and not calm then
+		step += dt * (4 + speed * 0.42)
+		local size = VIEW.Bob * math.min(speed / RunConfig.Speed.Walk, 1.3)
+		camera.CFrame *= CFrame.new(math.sin(step) * size * 0.6, -math.abs(math.cos(step)) * size, 0)
+	end
+end
+
+function turn(character: Model, seat: BasePart)
 	if Players.LocalPlayer:GetAttribute("InCinematic") then
 		return
 	end
@@ -18,11 +105,12 @@ local function turn(character: Model, seat: BasePart)
 		return
 	end
 	local side = math.sign(floor.CFrame:PointToObjectSpace(seat.Position).X)
-	local look = floor.CFrame:VectorToWorldSpace(Vector3.new(side * 0.85, -0.35, -1))
+	local look = floor.CFrame:VectorToWorldSpace(Vector3.new(side * 0.85, -0.35, -1)) -- from outside, past yourself
+	local along = floor.CFrame:VectorToWorldSpace(Vector3.new(-side * 0.95, -0.06, -1)) -- from the seat itself, across the room
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	local start = os.clock()
 	repeat -- Roblox turns the camera behind a new character a few frames later, so hold it briefly
-		workspace.CurrentCamera.CFrame = CFrame.lookAt(head.Position - look * 9, head.Position)
+		workspace.CurrentCamera.CFrame = if own then CFrame.lookAlong(head.Position, along) else CFrame.lookAt(head.Position - look * 9, head.Position)
 		task.wait()
 	until os.clock() - start > 0.4 or not humanoid or humanoid.SeatPart ~= seat
 end
@@ -126,9 +214,20 @@ end
 
 function CameraController.Start()
 	local player = Players.LocalPlayer
+	buildPointer()
 	RunService:BindToRenderStep("CapsuleCamera", Enum.RenderPriority.Camera.Value + 1, function(dt)
-		stayInside()
-		clearView(dt)
+		if own then
+			eyes(dt)
+		else
+			stayInside()
+			clearView(dt)
+		end
+	end)
+	task.spawn(function()
+		while true do
+			choose()
+			task.wait(0.1)
+		end
 	end)
 	player.CharacterAdded:Connect(watch)
 	if player.Character then

@@ -7,6 +7,7 @@ local Sfx = require(script.Parent.Parent:WaitForChild("Sfx"))
 local Controller = {}
 local folded = false
 local Run = game:GetService("ReplicatedStorage"):WaitForChild("Run")
+local RunConfig = require(Run:WaitForChild("RunConfig"))
 
 local function meter(model: Model)
 	local root = model.PrimaryPart or model:FindFirstChild("Body")
@@ -43,19 +44,17 @@ local function mark(part: Instance)
 		return
 	end
 	local tag = Instance.new("BillboardGui")
-	tag.Name, tag.Size, tag.StudsOffset, tag.AlwaysOnTop = "WorkTag", UDim2.fromOffset(135, 24), Vector3.yAxis * (part.Size.Y / 2 + 1.4), true
+	tag.Name, tag.Size, tag.StudsOffset, tag.LightInfluence, tag.MaxDistance = "WorkTag", UDim2.fromOffset(135, 24), Vector3.yAxis * (part.Size.Y / 2 + 1.4), 0, RunConfig.LabelReach.Work
 	local label = Instance.new("TextLabel")
 	label.Size, label.Font, label.TextSize = UDim2.fromScale(1, 1), Enum.Font.GothamBold, 13
 	label.BackgroundColor3, label.TextColor3, label.Parent = Kit.CHARCOAL, Kit.YELLOW, tag
 	local function update()
 		local title = part:GetAttribute("DepthLabel")
 		tag.Enabled = title ~= nil
-		tag.MaxDistance = if part:GetAttribute("MainJob") then 750 else 95
 		label.Text = "◆ " .. (title or "")
 	end
 	update()
 	part:GetAttributeChangedSignal("DepthLabel"):Connect(update)
-	part:GetAttributeChangedSignal("MainJob"):Connect(update)
 	if part.Name == "Decoy" then
 		part:GetAttributeChangedSignal("Squeak"):Connect(function()
 			Sfx.at(part.Position, "DuckQuack", 0.7, 125)

@@ -77,8 +77,8 @@ local function makeBird(at: CFrame): Model
 	end
 	model.PrimaryPart = body
 	local bubble = Instance.new("BillboardGui")
-	bubble.Name, bubble.Size, bubble.StudsOffset, bubble.AlwaysOnTop, bubble.Enabled = "Bubble", UDim2.fromScale(16, 2.4), Vector3.new(0, 4, 0), true, false
-	bubble.MaxDistance = 160
+	bubble.Name, bubble.Size, bubble.StudsOffset, bubble.LightInfluence, bubble.Enabled = "Bubble", UDim2.fromScale(16, 2.4), Vector3.new(0, 4, 0), 0, false
+	bubble.MaxDistance = RunConfig.LabelReach.Speech
 	local words = Instance.new("TextLabel")
 	words.Name, words.Size, words.TextScaled = "Words", UDim2.fromScale(1, 1), true
 	words.BackgroundColor3, words.TextColor3 = Color3.fromHex("FFF4D3"), Color3.fromHex("202440")

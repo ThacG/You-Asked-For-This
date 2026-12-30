@@ -36,12 +36,17 @@ function Ui.make(class: string, props: { [string]: any }, parent: Instance?): an
 end
 
 -- Shrinks a w x h design to the space left by the margins, and lets it grow on large screens. Rise lends it pixels from the top bar.
-function Ui.fit(gui: ScreenGui, target: GuiObject, w: number, h: number, sides: number, ends: number, rise: number?)
+-- share: how much of the height it may take on a large screen. A phone needs all of it for thumb-sized keys.
+function Ui.fit(gui: ScreenGui, target: GuiObject, w: number, h: number, sides: number, ends: number, rise: number?, share: number?)
 	local scale = Ui.make("UIScale", {}, target)
 	local function update()
 		local room = gui.AbsoluteSize
 		local limit = math.clamp(room.Y / 660, 1, 1.5)
-		scale.Scale = math.max(0.4, math.min((room.X - sides * 2) / w, (room.Y + (rise or 0) - ends * 2) / h, limit))
+		local most = room.Y + (rise or 0) - ends * 2
+		if share then
+			most *= 1 - (1 - share) * math.clamp((room.Y - 480) / 420, 0, 1)
+		end
+		scale.Scale = math.max(0.4, math.min((room.X - sides * 2) / w, most / h, limit))
 	end
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(update)
 	update()

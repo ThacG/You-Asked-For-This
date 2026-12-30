@@ -10,13 +10,15 @@ local GLOW = { -- neon draws brighter and stronger than its colour, so these are
 local SURFACE = { Body = "Palette", Wood = "Wood", WoodDark = "WoodDark", Cork = "Cork", Desk = "Desk" }
 local NO_SHADOW = { Desk = true, Mat = true, WindowWall = true, Ceiling = true, StringLights = true, Contract = true }
 
-local function skin(part: BasePart, slot: string, model: string)
+local function skin(part: BasePart, slot: string, model: string, sheet: string?)
 	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
 	part.CastShadow = not NO_SHADOW[model]
 	if slot:sub(1, 5) == "Glow_" then
 		part.Material, part.Color, part.CastShadow = Enum.Material.Neon, GLOW[slot:sub(6)], false
 	elseif slot == "Glass" then
 		part.Material, part.Color, part.Transparency, part.CastShadow, part.Reflectance = Enum.Material.SmoothPlastic, Color3.fromRGB(186, 222, 255), 0.8, false, 0
+	elseif sheet then -- a baked model has a picture of its own. The name keeps Skin away from it.
+		part.Name, part.Material, (part :: any).TextureID = "Baked", Enum.Material.SmoothPlastic, `{BASE}{data.files[sheet]}`
 	else
 		part.Material, (part :: any).TextureID = Enum.Material.SmoothPlastic, `{BASE}{data.files[SURFACE[slot]]}` -- Skin adds the full surface
 	end
@@ -48,7 +50,7 @@ return function()
 				end)
 				if ok then
 					part.Name, part.Size, part.CFrame = slot, Vector3.new(v[4], v[5], v[6]), CFrame.new(v[1], v[2], v[3])
-					skin(part, slot, name)
+					skin(part, slot, name, v[8])
 					part.Parent = model
 				else
 					table.insert(failed, `{name}_{slot}: {part}`)
@@ -149,6 +151,19 @@ return function()
 	runner.Source = 'require(game:GetService("ReplicatedStorage"):WaitForChild("BossDeskSkin"))(workspace:WaitForChild("BossDesk"))'
 	runner.Parent = starter
 	local dressed = require((script :: any).Skin)(root)
+	-- What crews bring home, for the shelf at the buyer.
+	local oldLoot = storage:FindFirstChild("LootPieces")
+	if oldLoot then
+		oldLoot:Destroy()
+	end
+	local loot = Instance.new("Folder")
+	loot.Name = "LootPieces"
+	for name, v in data.loot do
+		local part = AssetService:CreateMeshPartAsync(Content.fromUri(`rbxasset://textures/doubleg_run/{v[4]}`), { CollisionFidelity = Enum.CollisionFidelity.Box })
+		part.Name, part.Size, part.Material, part.Color, part.TextureID = name, Vector3.new(v[1], v[2], v[3]), Enum.Material.SmoothPlastic, Color3.new(1, 1, 1), "rbxasset://textures/doubleg_run/CreaturePalette.png"
+		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.Parent = true, false, false, false, loot
+	end
+	loot.Parent = storage
 	-- The room code and the staged effects.
 	local homes: { [string]: Instance } = { ReplicatedFirst = game:GetService("ReplicatedFirst"), ReplicatedStorage = storage, ServerScriptService = game:GetService("ServerScriptService"), StarterPlayerScripts = starter }
 	for _, folder in (script :: any).Code:GetChildren() do

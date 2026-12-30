@@ -23,6 +23,7 @@ type Pose = { [string]: number } -- angles in radians, distances in studs
 type Animal = {
 	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
+	reach: Vector3?, -- how far it sticks out of its middle, upwards and towards you, while you carry it
 }
 local animals: { [Model]: Animal } = {}
 local art: Folder
@@ -529,6 +530,35 @@ local function live(animal: Animal, before: string, feet: CFrame, speed: number)
 	end
 end
 
+-- What you carry yourself is drawn lower and further out, so that it fills your arms and not your eyes. Everybody else sees it at your chest.
+local EYES, CLEAR = 1.5, 0.75 -- how high eyes are above the middle of a body, and how far under them the highest feather has to stay
+local function inMyArms(animal: Animal, goal: CFrame): Vector3
+	local player = Players.LocalPlayer
+	local hold = animal.body:FindFirstChild("Hold")
+	local root = player.Character and player.Character.PrimaryPart
+	if not hold or not root or (hold :: WeldConstraint).Part0 ~= root or player.CameraMode ~= Enum.CameraMode.LockFirstPerson then
+		animal.reach = nil
+		return Vector3.zero
+	end
+	local reach = animal.reach
+	if not reach then
+		local up, back = 0, 0
+		for _, piece in animal.pieces do
+			local from, half = piece.part.CFrame, piece.part.Size / 2
+			local offset = from.Position - animal.at.Position
+			local function extent(axis: Vector3): number
+				return math.abs(from.RightVector:Dot(axis)) * half.X + math.abs(from.UpVector:Dot(axis)) * half.Y + math.abs(from.LookVector:Dot(axis)) * half.Z
+			end
+			up = math.max(up, offset.Y + extent(Vector3.yAxis))
+			back = math.max(back, Vector3.new(offset.X, 0, offset.Z).Magnitude + math.min(half.X, half.Z))
+		end
+		reach = Vector3.new(0, up, math.min(back, 3))
+		animal.reach = reach
+	end
+	local wanted = root.CFrame * Vector3.new(0, EYES - CLEAR - (reach :: Vector3).Y, -1.3 - (reach :: Vector3).Z * 0.75)
+	return wanted - goal.Position
+end
+
 local function draw(animal: Animal, dt: number)
 	local last = animal.mode
 	local mode = animal.model:GetAttribute("Mode") :: string
@@ -557,7 +587,9 @@ local function draw(animal: Animal, dt: number)
 		animal.mode, animal.since = mode, animal.clock
 	end
 	-- The body arrives about 20 times a second, so glide after it. In somebody's arms it moves with them.
-	if mode == "Carried" or (goal.Position - before.Position).Magnitude > 15 then
+	if mode == "Carried" then
+		animal.at = goal + inMyArms(animal, goal)
+	elseif (goal.Position - before.Position).Magnitude > 15 then
 		animal.at = goal
 	else
 		animal.at = before:Lerp(goal, 1 - math.exp(-14 * dt))

@@ -161,7 +161,7 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 	local RISE = 40 -- a phone needs the room beside the top bar for thumb-sized keys
 	local FORM_HOME = UDim2.new(0.5, 0, 0.5, -RISE / 2)
 	local form = make("Frame", { Name = "Form", AnchorPoint = Vector2.one / 2, Position = FORM_HOME, Size = UDim2.fromOffset(W, H), BackgroundTransparency = 1, Visible = false }, gui)
-	Ui.fit(gui, form, W + 40, H, 0, 4, RISE)
+	Ui.fit(gui, form, W + 40, H, 0, 4, RISE, 0.58)
 	for _, x in { 60, W - 150 } do
 		round(box(form, x, 660, 90, 34, INK), 10)
 		round(box(form, x + 4, 656, 82, 32, MINT_DARK), 8)
@@ -184,14 +184,6 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 
 	local desk = box(form, 40, 222, W - 80, 334, CREAM, 26)
 	edge(desk, INK, 3)
-	for _, x in { 18, W - 82 } do -- speaker grilles
-		local grille = box(form, x, 204, 64, 58, KEY, 12)
-		grille.ZIndex = 4
-		edge(grille, INK, 3)
-		for i = 0, 3 do
-			round(box(grille, 14, 13 + i * 10, 36, 4, INK), 2)
-		end
-	end
 	local function heading(words: string, x: number, w: number)
 		text(desk, words, x, 10, w, 42, 30, GREEN, CENTER)
 	end
@@ -222,8 +214,8 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 		end
 	end
 	local pointer = make("Frame", { AnchorPoint = Vector2.one / 2, Position = UDim2.fromOffset(134, 130), Size = UDim2.fromOffset(130, 130), BackgroundTransparency = 1 }, dial)
-	local tip = make("Frame", { AnchorPoint = Vector2.one / 2, Position = UDim2.fromOffset(65, 2), Size = UDim2.fromOffset(38, 38), Rotation = 45, BackgroundColor3 = RED }, pointer)
-	round(tip, 4)
+	local tip = make("Frame", { AnchorPoint = Vector2.one / 2, Position = UDim2.fromOffset(65, 2), Size = UDim2.fromOffset(20, 44), BackgroundColor3 = RED }, pointer) -- a needle that looks out from behind the hub
+	round(tip, 10)
 	edge(tip, INK, 3)
 	local hub = box(dial, 134 - 56, 130 - 56, 112, 112, GREEN, 56)
 	edge(hub, INK, 4)
@@ -317,7 +309,7 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 	-- The invite list ----------------------------------------------------------------------------------------
 	local LIST_HOME = UDim2.fromScale(0.5, 0.36)
 	local list = make("Frame", { Name = "Invite", AnchorPoint = Vector2.one / 2, Position = LIST_HOME, Size = UDim2.fromOffset(400, 330), BackgroundTransparency = 1, Visible = false }, gui)
-	Ui.fit(gui, list, 440, 345, 0, 0)
+	Ui.fit(gui, list, 440, 345, 0, 0, 0, 0.4)
 	shell(list, 0, 0, 400, 320, 24, 3)
 	banner(list, 8, 8, 324, 48, 14)
 	comic(list, PartyText.Invite.title, 8, 12, 324, 44, 30, 4)

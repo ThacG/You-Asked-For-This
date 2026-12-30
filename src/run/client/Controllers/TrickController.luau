@@ -10,6 +10,7 @@ local TweenService = game:GetService("TweenService")
 local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
 local LootArt = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("LootArt"))
+local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
 local RunText = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunText"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Tricks = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Tricks"))
@@ -74,7 +75,7 @@ function looks.Echo(zone) -- a duck that is not there
 	Sfx.at(zone.Position + Vector3.yAxis * 2, "DuckQuack", 0.85, 120)
 	local stand, bubble = Instance.new("Attachment"), Instance.new("BillboardGui")
 	stand.Position, stand.Parent = Vector3.new(0, 3.5, 0), zone
-	bubble.Size, bubble.AlwaysOnTop, bubble.MaxDistance, bubble.Adornee = UDim2.fromScale(9, 1.7), true, 160, stand
+	bubble.Size, bubble.LightInfluence, bubble.MaxDistance, bubble.Adornee = UDim2.fromScale(9, 1.7), 0, RunConfig.LabelReach.Speech, stand
 	local words, corner = Instance.new("TextLabel"), Instance.new("UICorner")
 	local lines = RunText.Pets.Duck.Talk
 	words.Size, words.TextScaled, words.Text = UDim2.fromScale(1, 1), true, lines[math.random(#lines)]

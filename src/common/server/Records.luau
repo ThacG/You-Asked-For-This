@@ -6,10 +6,13 @@ local Vault = require(script.Parent.Vault)
 local Records = {}
 
 export type Pay = { [string]: number } -- user ID as text -> money
+export type Goods = { [string]: { { k: string, v: number } } } -- user ID as text -> what they take home to sell
 export type Record = {
 	run: any, items: { any }, status: string, at: number, waitUntil: number?, pay: Pay?,
 	ifLost: Pay?, -- owed when nobody comes back in time
 	ifCrashed: Pay?, -- owed when the server dies: everything from the last safe room
+	goods: Goods?, -- goes with pay
+	crashGoods: Goods?, -- goes with ifCrashed
 }
 
 Records.Store = Vault.open("Runs") :: Vault.Store
@@ -77,6 +80,12 @@ function Records.judge(record: Record, now: number): string
 	return if now - record.at <= SILENT then "play" else "crashed"
 end
 
+-- What one player gets out of a finished run: money, and goods for their stash.
+function Records.owed(record: Record?, userId: number): (number, { { k: string, v: number } })
+	local id = tostring(userId)
+	return if record and record.pay then record.pay[id] or 0 else 0, if record and record.goods then record.goods[id] or {} else {}
+end
+
 -- Closes a run nobody can finish any more and says what is owed. Returns the verdict and the record as it is now.
 function Records.settle(runId: string, now: number): (string, Record?)
 	local verdict, record = "gone", nil
@@ -87,10 +96,10 @@ function Records.settle(runId: string, now: number): (string, Record?)
 		end
 		verdict = Records.judge(old, now)
 		if verdict == "expired" then
-			old.status, old.pay = "Failed", old.ifLost or {}
+			old.status, old.pay, old.goods = "Failed", old.ifLost or {}, nil
 			return old
 		elseif verdict == "crashed" then
-			old.status, old.pay = "Closed", old.ifCrashed or {}
+			old.status, old.pay, old.goods = "Closed", old.ifCrashed or {}, old.crashGoods
 			return old
 		end
 		return nil

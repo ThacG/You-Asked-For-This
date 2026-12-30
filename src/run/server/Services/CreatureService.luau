@@ -80,8 +80,8 @@ local function makeBody(name: string, tall: number, scale: number): (Model, any)
 	body.Anchored, body.CanCollide, body.CanTouch, body.CanQuery, body.Massless, body.CastShadow = true, false, false, false, true, false
 	body.Parent, model.PrimaryPart = model, body
 	local bubble = Instance.new("BillboardGui")
-	bubble.Name, bubble.Size, bubble.StudsOffset, bubble.AlwaysOnTop, bubble.Enabled = "Bubble", UDim2.fromScale(9, 1.7), Vector3.new(0, tall * scale, 0), true, false
-	bubble.MaxDistance = 160
+	bubble.Name, bubble.Size, bubble.StudsOffset, bubble.LightInfluence, bubble.Enabled = "Bubble", UDim2.fromScale(9, 1.7), Vector3.new(0, tall * scale, 0), 0, false
+	bubble.MaxDistance = RunConfig.LabelReach.Speech
 	local words = Instance.new("TextLabel")
 	words.Name, words.Size, words.TextScaled = "Words", UDim2.fromScale(1, 1), true
 	words.BackgroundColor3, words.TextColor3 = Color3.fromHex("FFF4D3"), Color3.fromHex("202440")

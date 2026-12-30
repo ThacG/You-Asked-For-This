@@ -13,6 +13,9 @@ local TravelService = require(script.Parent.TravelService)
 local ReturnService = {}
 local waiting: { [Player]: string } = {} -- the run each player may return to
 local busy: { [Player]: boolean } = {}
+local AGAIN = 20 -- seconds between two looks at a run that somebody may go back to
+
+ReturnService.Paid = nil :: ((Player) -> ())? -- money or goods arrived late
 
 local function tell(player: Player, reason: string, words: string?)
 	local state = ReplicatedStorage:WaitForChild("RoomState")
@@ -39,9 +42,14 @@ function ReturnService.Check(player: Player)
 			return
 		end
 		offer(player)
-		local owed = if record and record.pay then record.pay[tostring(player.UserId)] or 0 else 0
-		if Bank.pay(player.UserId, runId, owed) and owed > 0 then
-			tell(player, "PaidLate", tostring(owed))
+		local owed, goods = Records.owed(record, player.UserId)
+		if Bank.pay(player.UserId, runId, owed, goods) then
+			if owed > 0 then
+				tell(player, "PaidLate", tostring(owed))
+			end
+			if ReturnService.Paid then
+				ReturnService.Paid(player)
+			end
 		end
 	end)
 	if not ok then
@@ -54,7 +62,7 @@ local function onRequest(player: Player, action: any)
 	if busy[player] or not runId then
 		return
 	elseif action == "Stay" then
-		offer(player) -- the run still pays them when it ends
+		return -- the card gets small. The seat stays theirs until the run ends, and it still pays them then.
 	elseif action == "Rejoin" then
 		busy[player] = true
 		offer(player)
@@ -80,6 +88,16 @@ function ReturnService.Start()
 	for _, player in Players:GetPlayers() do
 		task.spawn(ReturnService.Check, player)
 	end
+	task.spawn(function() -- a run can end while somebody still thinks about it
+		while true do
+			task.wait(AGAIN)
+			for player in table.clone(waiting) do
+				if not busy[player] then
+					ReturnService.Check(player)
+				end
+			end
+		end
+	end)
 end
 
 return ReturnService

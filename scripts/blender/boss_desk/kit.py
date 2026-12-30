@@ -391,9 +391,9 @@ def carve(bm, cutters):
     return out
 
 
-def text(s, c, size, m, rot=(90, 0, 0), depth=.06, align="CENTER", spacing=1):
+def text(s, c, size, m, rot=(90, 0, 0), depth=.06, align="CENTER", spacing=1, fine=2):
     cu = bpy.data.curves.new("t", "FONT")
-    cu.body, cu.size, cu.extrude, cu.resolution_u, cu.align_x, cu.align_y, cu.space_character = s, size, depth, 2, align, "CENTER", spacing
+    cu.body, cu.size, cu.extrude, cu.resolution_u, cu.align_x, cu.align_y, cu.space_character = s, size, depth, fine, align, "CENTER", spacing
     f = os.environ.get("KIT_FONT", "C:/Windows/Fonts/ariblk.ttf")
     if os.path.exists(f):
         cu.font = bpy.data.fonts.load(f, check_existing=True)

@@ -76,6 +76,47 @@ return function(M: { Bank: any, Records: any, Flight: any }): string
 		eq(Bank.read(who).run, id); eq(Bank.pay(who, id, 40), true); eq(Bank.pay(who, id, 40), false)
 		eq(Bank.read(who).coins, 40); eq(Bank.read(who).run, nil)
 	end)
+	test("goods come home once, under numbers that are never used twice", function(id)
+		local who = 9000 + count
+		eq(Bank.pay(who, id, 5, { { k = "Mug", v = 10 }, { k = "Cheese", v = 20 } }), true); eq(Bank.pay(who, id, 5, { { k = "Mug", v = 10 } }), false)
+		local stash = Bank.read(who).stash
+		eq(#stash, 2); eq(stash[1].k, "Mug"); eq(stash[2].v, 20); eq(Bank.read(who).coins, 5)
+		eq((Bank.sell(who, { stash[1].i })), 10); eq(Bank.read(who).coins, 15)
+		eq((Bank.sell(who, { stash[1].i })), 0); eq(Bank.read(who).coins, 15)
+		Bank.pay(who, id .. "b", 0, { { k = "Beans", v = 8 } })
+		eq(Bank.read(who).stash[2].i, 3)
+	end)
+	test("selling everything, twice the same number or nonsense pays what is there", function(id)
+		local who = 9000 + count
+		Bank.pay(who, id, 0, { { k = "Mug", v = 10 }, { k = "Cheese", v = 20 } })
+		local earned, sold, after = Bank.sell(who, { 1, 1, 2, 2, 99, -1, 1.5 })
+		eq(earned, 30); eq(sold, 2); eq(#after.stash, 0); eq(after.coins, 30)
+	end)
+	test("a full stash sells its oldest things", function(id)
+		local who, many = 9000 + count, {}
+		for i = 1, Bank.Shelf + 3 do
+			many[i] = { k = "Mug", v = i }
+		end
+		Bank.pay(who, id, 0, many)
+		eq(#Bank.read(who).stash, Bank.Shelf); eq(Bank.read(who).stash[1].v, 4); eq(Bank.read(who).coins, 6)
+	end)
+	test("a player saved before there was a stash keeps their money", function()
+		local who = 9000 + count
+		Bank.Store.change(`User_{who}`, function()
+			return { coins = 70, receipts = {} }
+		end)
+		eq(Bank.read(who).coins, 70); eq(#Bank.read(who).stash, 0)
+		Bank.pay(who, "x", 1, { { k = "Mug", v = 3 } }); eq(Bank.read(who).coins, 71); eq(#Bank.read(who).stash, 1)
+	end)
+	test("a crash brings home the goods of the last safe room, running out of time does not", function(id)
+		local extra = { waitUntil = 700, ifCrashed = { ["11"] = 50 }, ifLost = { ["11"] = 10 }, crashGoods = { ["11"] = { { k = "Mug", v = 10 } } } }
+		Records.save(id, full(id, "Running", 100, extra)); Records.settle(id, 300)
+		local coins, goods = Records.owed(Records.read(id), 11)
+		eq(coins, 50); eq(#goods, 1); eq(#select(2, Records.owed(Records.read(id), 12)), 0)
+		Records.save(id .. "b", full(id .. "b", "Waiting", 100, extra)); Records.settle(id .. "b", 700)
+		coins, goods = Records.owed(Records.read(id .. "b"), 11)
+		eq(coins, 10); eq(#goods, 0); eq((Records.owed(nil, 11)), 0)
+	end)
 	test("late pay for an old run keeps the new run", function(id)
 		local who = 9000 + count
 		Bank.enlist(who, "older"); Bank.enlist(who, id)

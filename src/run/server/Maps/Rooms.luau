@@ -220,14 +220,18 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	for _, rect in plan.walls do
 		wall(shell, rect, if rect.z < 0 then DOCK else HIGH)
 	end
+	local tops: { any } = {} -- what stands on the walls where there is no roof. Each is a Thing of its own, so it can be knocked off.
 	for _, rect in if style.tops then plan.walls else {} do
 		local long, alongX = math.max(rect.w, rect.d), rect.w >= rect.d
 		local count = math.max(1, math.round(long / 14))
 		for i = 1, count do
 			local off = (i - 0.5) * long / count - long / 2
 			local at = Vector3.new(rect.x + (if alongX then off else 0), (if rect.z < 0 then DOCK else HIGH) - 1.4, rect.z + (if alongX then 0 else off))
-			local tops = style.tops :: { string }
-			ShopDress.Put(shell, tops[random:NextInteger(1, #tops)], place(at) * CFrame.Angles(0, (if alongX then 0 else math.pi / 2) + random:NextInteger(0, 1) * math.pi, 0), Vector3.new(long / count / 14, random:NextNumber(0.8, 1.15), 1), true)
+			local kinds = style.tops :: { string }
+			local kind, home = kinds[random:NextInteger(1, #kinds)], Instance.new("Folder")
+			home.Name, home.Parent = "Thing", shell
+			ShopDress.Put(home, kind, place(at) * CFrame.Angles(0, (if alongX then 0 else math.pi / 2) + random:NextInteger(0, 1) * math.pi, 0), Vector3.new(long / count / 14, random:NextNumber(0.8, 1.15), 1), true)
+			table.insert(tops, { home = home, kind = kind, x = at.X, y = at.Y, z = at.Z, long = long / count, alongX = alongX })
 		end
 	end
 	local niche = Maze.Niche
@@ -462,7 +466,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		table.insert(loot, Vector3.new(spot.x, 1.1, spot.z))
 	end
 	return {
-		folder = folder, place = place, loot = loot, plan = plan, layout = layout, homes = homes, roofs = roofs, top = HIGH,
+		folder = folder, place = place, loot = loot, plan = plan, layout = layout, homes = homes, roofs = roofs, tops = tops, open = style.tops ~= nil, top = HIGH,
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = HIGH - 3,

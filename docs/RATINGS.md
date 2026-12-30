@@ -17,15 +17,15 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 14 | 6.6 | 2 | 2 | 0 |
+| [Places](#places) | 13 | 6.5 | 1 | 2 | 0 |
 | [Characters](#characters) | 52 | 6.8 | 12 | 9 | 0 |
-| [Models](#models) | 628 | 6.9 | 119 | 90 | 39 |
-| [Screens](#screens) | 11 | 8.7 | 10 | 0 | 0 |
+| [Models](#models) | 553 | 6.8 | 111 | 89 | 37 |
+| [Screens](#screens) | 13 | 8.7 | 12 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 197 | 8.6 | 183 | 14 | 0 |
 | [Music](#music) | 25 | 8.0 | 22 | 0 | 3 |
-| [Concept art](#concept-art) | 25 | 9.0 | 25 | 0 | 0 |
+| [Concept art](#concept-art) | 27 | 9.0 | 27 | 0 | 0 |
 
 ## Make these again first
 
@@ -75,7 +75,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **6.5** | [Station](../assets/previews/Place_Station.jpg) | clean and readable, but no view of space, which is the whole point of a space station | first look |
 | **7** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | the best of the older places: wet floor, red emergency light, full shelves. The outer walls are plain. | first look |
 | **7.5** | [Capsule](../assets/previews/Capsule_Docked.jpg) | full of detail and jokes, and you know it is yours. Metal and paint have no wear yet. | first look |
-| **8** | [Lobby](../assets/previews/BossDesk_Overview.jpg) | matches its picture and is fun to look at. Still waits for Thac's verdict, and heavy for phones. | first look |
 | **8.7** | [Desert](../assets/previews/Desert_Play1.jpg) | far dunes have a white sheen against the sun; the back of the trading post is a plain wall; played by one player only | gate |
 
 ## Characters
@@ -295,18 +294,6 @@ Average 7.4 · [picture](../assets/previews/sheets/Mansion.jpg). Rich shapes and
 | **7.5** | Bookcase, Candle Stand, Fern Stand, Folding Screen, Four Poster, Grandfather, Great Bookcase, Oval Mirror, Portrait, Secret Painting, Tapestry, Wall Candle, Wine Rack |
 | **8** | Armchair, Armour, Coffer, Fireplace, Piano Grand, Velvet Sofa |
 
-### Lobby
-
-Average 7.5 · [picture](../assets/previews/sheets/Lobby.jpg). Big friendly office things in one style
-
-| Mark | Models |
-| ---: | --- |
-| **5.5** | Succulent |
-| **6** | Ceiling, Contract, Mat, Pen, Photo Frame |
-| **7.5** | Barrier, Bench, Big Mug, Books A, Books B, Books C, Books Corner, Books Corner B, Books D, Books High, Books High B, Books Low, Books Low B, Boss Chair, Cafe Red, Cafe Teal, Cafe Yellow, Clip, Coaster, Console, Drawer, Drawer Ramp, Drone, Eraser, Fx Bell, Fx Gears, Fx Roll, Fx Sandwich, Fx Snowman, Fx Staple, Garden Bed, Keyboard, Lamp, Lamp Post, Monitor, Monitor Ramp, Mouse Pad, Mug Balcony, Mug Pool, Note 1, Note 2, Note 3, Note 4, Note Big, Note Big Low, Notice, Pad, Pc Deck, Pencil, Phone, Planter, Plaza Tree, Push Pin, Ruler Bridge, Shop Ramp, Sign Frame, Terminal, Trays, Window Wall |
-| **8.5** | Bonsai, Capsule Clock, Capsule Globe, Capsule Lunchbox, Capsule Stapler, Capsule Tape, Desk, Greeter, Mug, Pencil Shop |
-| **–** | Speaker, String Lights |
-
 ### Desert
 
 Average 8.5
@@ -344,6 +331,15 @@ Average 8.7 · [picture](../assets/previews/sheets/Beach.jpg)
 | **9.1** | Lighthouse, Tiki Bar, Giant Sandcastle, Pier Wheel |
 | **9.2** | Ship Wreck |
 
+### Lobby
+
+Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
+
+| Mark | Models |
+| ---: | --- |
+| **8.8** | Buyer Head |
+| **9.2** | Buyer Stall |
+
 ## Screens
 
 | Mark | What | What is weak | Judged by |
@@ -353,10 +349,12 @@ Average 8.7 · [picture](../assets/previews/sheets/Beach.jpg)
 | **8.7** | Storage | no handle on the drawer, and the cargo panel was not looked at on a phone | gate |
 | **8.9** | Contract | the steel frame below the slip is missing, because it would cover the room | gate |
 | **8.9** | Pay Slip | the lower half of the slip is a little empty | gate |
+| **8.9** | Return | covers the upper middle until it is answered | gate |
 | **8.9** | Signals | a prompt can slide under the clock on a phone | gate |
 | **8.9** | Vote | flatter than the picture, so that it fits a phone | gate |
 | **8.9** | Wall | the paper has no texture | gate |
 | **9** | Form | flat and wide instead of tall, so that it fits a phone, and without the mug doodle | gate |
+| **9** | Sell | the hint slip hangs over the lower edge | gate |
 | **9.1** | HUD | no worn paper edges and no price tag on empty bays, on purpose | gate |
 | **9.1** | Loading | on a phone a long hint breaks into two lines; not tried on a real slow phone | gate |
 
@@ -629,6 +627,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.5** | [Party A Phone](../assets/previews/Concept_Party_A_Phone.jpg) | the small line under each key is too small for a phone, and the chosen key is hard to tell apart in grey | gate |
 | **8.7** | [Party C Blanks](../assets/previews/Concept_Party_C_Blanks.jpg) | flat paper sits further away from the 3D lobby than the other two, and the small lines on the tabs are too small for a phone | gate |
 | **8.8** | [Beach Models 1](../assets/previews/Concept_Beach_Models1.png) | the lifeguard station stands on stilts, a safe house needs its door at ground level | gate |
+| **8.8** | [Buyer A](../assets/previews/Concept_Buyer_A.png) | only one side is shown, the back has to be invented | gate |
 | **8.8** | [Desert Broken A](../assets/previews/Concept_DesertBroken_A.png) | the wrecks stand too upright for something people walk over | gate |
 | **8.8** | [Desert Storm A](../assets/previews/Concept_DesertStorm_A.png) | the curl of the gust is one big shape that particles can only hint at | gate |
 | **8.8** | [Desert A](../assets/previews/Concept_Desert_A.png) | The parts of the plane lie so close together that the way between them is hard to see | gate |
@@ -636,6 +635,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Party B Seats](../assets/previews/Concept_Party_B_Seats.jpg) | the door has to be drawn three times, and the cabin once for every kind of capsule | gate |
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
+| **8.8** | [Storage A](../assets/previews/Concept_Storage_A.png) | empty locker slots show a hand, a shelf outline would fit better | gate |
 | **9** | [Beach A](../assets/previews/Concept_Beach_A.png) | the lifeguard door sits above stairs, houses in the game need a door at ground level | gate |
 | **9** | [Desert Models 1](../assets/previews/Concept_Desert_Models1.png) | The plane shows its nose and its opening at once, which a straight plane cannot | gate |
 | **9** | [Desert Models 2](../assets/previews/Concept_Desert_Models2.png) | The ruin wall is only seen beside the stairs | gate |

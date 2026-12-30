@@ -38,6 +38,7 @@ local safe: { Ledger.Item } = {} -- items as they were in the last safe room
 local downUntil: { [Player]: number } = {}
 local why: string? -- how a failed run ended
 local savedAt = 0
+local writes = 0 -- saves on their way to Roblox
 local watched: { [Player]: boolean } = {} -- has loaded and seen the film
 local holdUntil: number? -- the first contract waits for those who have not
 local greeted: { [Player]: Run.Run } = {} -- which run each player was last brought into
@@ -66,17 +67,20 @@ local function save(status: string, waitUntil: number?)
 	local current = run :: Run.Run
 	savedAt = now
 	-- What the lobby pays out if this server never speaks again.
-	local everyone, ifLost, ifCrashed = {}, {}, {}
+	local everyone, ifLost, ifCrashed, crashGoods = {}, {}, {}, {}
 	for _, mate in current.crew do
 		table.insert(everyone, mate.id)
 		ifLost[tostring(mate.id)] = RunConfig.consolation(current.depth)
 	end
 	for id, entry in Ledger.bank(Ledger.load(RunConfig, safe), everyone, current.pot) do
-		ifCrashed[tostring(id)] = entry.total
+		ifCrashed[tostring(id)], crashGoods[tostring(id)] = entry.total, entry.goods
 	end
-	local record: Records.Record = { run = Run.save(current), items = safe, status = status, at = now, waitUntil = waitUntil, ifLost = ifLost, ifCrashed = ifCrashed }
+	local record: Records.Record =
+		{ run = Run.save(current), items = safe, status = status, at = now, waitUntil = waitUntil, ifLost = ifLost, ifCrashed = ifCrashed, crashGoods = crashGoods }
+	writes += 1
 	task.spawn(function()
 		local ok, problem = pcall(Records.save, current.id, record)
+		writes -= 1
 		if not ok then
 			warn("[RunDirector] the run could not be saved:", problem)
 		end
@@ -293,26 +297,29 @@ local function finish()
 		pay = {}
 		local sum = RunConfig.consolation(current.depth)
 		for _, id in everyone do
-			pay[id] = { own = 0, share = sum, total = sum }
+			pay[id] = { own = 0, share = sum, total = sum, goods = {} }
 		end
 	else
 		pay = Ledger.bank(ledger, if #present > 0 then present else everyone, current.pot)
 	end
 
-	local totals, shown = {}, {}
+	local totals, goods, shown = {}, {}, {}
 	for id, entry in pay do
-		totals[tostring(id)] = entry.total
+		totals[tostring(id)], goods[tostring(id)] = entry.total, entry.goods
 		shown[tostring(id)] = entry
 	end
 	-- The amounts are written down first. If a payment fails here, the lobby pays the same receipt later.
-	local record: Records.Record = { run = Run.save(current), items = {}, status = current.outcome :: string, at = clock(), pay = totals }
+	local record: Records.Record = { run = Run.save(current), items = {}, status = current.outcome :: string, at = clock(), pay = totals, goods = goods }
 	local kept, problem = pcall(Records.save, current.id, record)
 	if not kept then
 		warn("[RunDirector] the result could not be saved:", problem)
 	end
 	for id, entry in pay do
+		writes += 1
 		task.spawn(function()
-			if not pcall(Bank.pay, id, current.id, entry.total) then
+			local paid = pcall(Bank.pay, id, current.id, entry.total, entry.goods)
+			writes -= 1
+			if not paid then
 				local player = Players:GetPlayerByUserId(id)
 				if player then
 					StateService.Tell(player, "SaveFailed")
@@ -521,7 +528,7 @@ local function leave(player: Player)
 	end
 end
 
-local function onRequest(player: Player, action: any, first: any, second: any)
+local function onRequest(player: Player, action: any, first: any, second: any, third: any)
 	if action == "Gait" then -- many small presses, with its own limit
 		GaitService.Ask(player, first)
 		return
@@ -551,10 +558,10 @@ local function onRequest(player: Player, action: any, first: any, second: any)
 		end
 	elseif action == "Leave" then
 		leave(player)
-	elseif action == "Store" then
-		StorageService.Store(player, first, second)
-	elseif action == "Take" then
-		StorageService.Take(player, first)
+	elseif action == "Move" then
+		StorageService.Move(player, first, second, third)
+	elseif action == "StoreAll" then
+		StorageService.StoreAll(player, first)
 	elseif action == "Drop" then
 		if not CarryService.PutDown(player) and not ContractService.PutDown(player) then
 			StorageService.Drop(player, first)
@@ -637,9 +644,10 @@ local function begin()
 	TravelService.ToLobby(Players:GetPlayers())
 end
 
--- An empty server is the crew's own choice and already saved as Waiting. Any other shutdown is not their fault, so they are paid.
+-- An empty server is the crew's own choice and already saved as Waiting, so they can come back to it. Roblox does not always give
+-- the reason, so what counts is whether anybody is still aboard. Any other shutdown is not their fault, so they are paid.
 function RunDirector.Close(reason: Enum.CloseReason)
-	if run and run.phase ~= "Ended" and reason ~= Enum.CloseReason.ServerEmpty then
+	if run and run.phase ~= "Ended" and reason ~= Enum.CloseReason.ServerEmpty and #Run.here(run) > 0 then
 		Run.close(run)
 		StorageService.Sweep()
 		finish()
@@ -673,7 +681,11 @@ function RunDirector.Start()
 	end)
 	game:BindToClose(function(reason: Enum.CloseReason)
 		RunDirector.Close(reason)
-		task.wait(2) -- payments run side by side, give them a moment
+		task.wait(1) -- the last player may still be on the way out
+		local limit = os.clock() + 20
+		while writes > 0 and os.clock() < limit do
+			task.wait(0.1)
+		end
 	end)
 	begin()
 	while run do

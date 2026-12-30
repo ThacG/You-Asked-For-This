@@ -32,7 +32,7 @@ end
 -- Lockers -------------------------------------------------------------------------------------------------------
 
 local slats: ScreenGui?
-local freeZoom: number?
+local stowed = false -- true while you stand in a locker
 
 -- The prompt hangs right in front of your nose, but a jump or the button should do, too.
 local function getOut()
@@ -90,21 +90,15 @@ local function hide()
 	end
 	local gui = slats or buildSlats()
 	slats, gui.Enabled = gui, inside
-	if inside and not freeZoom then
-		freeZoom = player.CameraMaxZoomDistance
-		player.CameraMaxZoomDistance, player.CameraMode = 0.5, Enum.CameraMode.LockFirstPerson
+	if inside and not stowed then
+		stowed = true
 		local character = player.Character
 		local root = character and character.PrimaryPart
 		if root then
 			workspace.CurrentCamera.CFrame = CFrame.lookAlong(workspace.CurrentCamera.CFrame.Position, root.CFrame.LookVector)
 		end
-	elseif not inside and freeZoom then
-		player.CameraMode, player.CameraMaxZoomDistance = Enum.CameraMode.Classic, freeZoom
-		player.CameraMinZoomDistance = math.min(9, freeZoom) -- Roblox stays in the first person otherwise
-		freeZoom = nil
-		task.delay(0.2, function()
-			player.CameraMinZoomDistance = 0.5
-		end)
+	elseif not inside and stowed then
+		stowed = false
 	end
 end
 

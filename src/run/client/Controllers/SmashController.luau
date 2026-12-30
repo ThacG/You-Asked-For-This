@@ -15,7 +15,7 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local SmashController = {}
 
 -- wreck: what stays. size: how big that model is. bits: what jumps out of it, on top of the goods that stood there.
-type Look = { wreck: string?, size: Vector3?, bits: { string }, sound: string, lies: boolean? } -- lies: once it has fallen, it stays there
+type Look = { wreck: string?, size: Vector3?, bits: { string }, sound: string, lies: boolean?, flat: boolean? } -- lies: once it has fallen, it stays there. flat: it is stamped into the ground
 local METAL, WOOD = { "ChunkPanel", "ChunkPost", "ChunkBoard" }, { "ChunkPlank", "ChunkPlank", "ChunkCrate" }
 local LOOKS = {
 	Shelf = { wreck = "WreckShelf", size = Vector3.new(18, 1, 8), bits = { "ChunkBoard", "ChunkPost", "ChunkBoard" }, sound = "SmashShelf" },
@@ -53,6 +53,14 @@ local OFFICE = {
 	HalfWall = { wreck = "WreckCubicle", size = Vector3.new(10, 1, 5), bits = { "ChunkPanel", "ChunkPlank" }, sound = "SmashWood" },
 	Boxes = { wreck = "WreckBoxes", size = Vector3.new(5, 1, 5), bits = PAPERS, sound = "SmashWood" },
 	Counter = { wreck = "WreckOfficeCounter", size = Vector3.new(14, 1, 5), bits = { "ChunkPlank", "OneMug", "OneMug", "ChunkPanel" }, sound = "SmashWood" },
+} :: { [string]: Look }
+-- What stands on the walls where there is no roof.
+local LEAVES: Look = { bits = { "ChunkPlank", "ChunkPlank", "ChunkPlank", "ChunkPlank" }, sound = "SmashWood" }
+local STONES: Look = { wreck = "WreckRubble", size = Vector3.new(12, 1, 7), bits = { "ChunkWallA", "ChunkWallB", "ChunkWallC", "ChunkWallB", "ChunkWallA", "ChunkWallC" }, sound = "SmashWall" }
+local TENT: Look = { bits = { "ChunkPlank", "ChunkPost", "ChunkPlank", "ChunkPost" }, sound = "SmashWood" }
+local TOPS = {
+	TreeTop = LEAVES, PineTop = LEAVES, PalmTop = LEAVES, DuneTop = LEAVES, TowerA = STONES, TowerB = STONES, TowerC = STONES, Battlement = STONES, TurretTop = STONES,
+	BigTop = TENT, FlagTop = TENT, WheelTop = { bits = { "ChunkPanel", "ChunkPost", "ChunkPost", "ChunkPanel" }, sound = "SmashShelf" },
 } :: { [string]: Look }
 local PLAIN: Look = { bits = METAL, sound = "SmashShelf" }
 -- Everything else breaks like what it is made of, see Furniture.
@@ -216,20 +224,34 @@ local function land(job: Job, late: boolean)
 	job.done = true
 	local look, floor = job.look, job.land.Y
 	local lies = look.lies and job.how == "Topple"
+	local flat = look.flat and not lies
+	local press = math.clamp(1.8 / job.size.Y, 0.08, 0.4)
+	local lean = CFrame.new(job.land) * CFrame.Angles(random:NextNumber(-0.04, 0.04), random:NextNumber(-0.05, 0.05), random:NextNumber(-0.04, 0.04))
 	for _, piece in job.pieces do
-		if lies then
+		if flat then -- a big model stays what it was, only stamped into the ground
+			local at, size = piece.at, piece.part.Size
+			local up = Vector3.new(math.abs(at.RightVector.Y), math.abs(at.UpVector.Y), math.abs(at.LookVector.Y))
+			local axis = if up.Y >= up.X and up.Y >= up.Z then Vector3.yAxis elseif up.X >= up.Z then Vector3.xAxis else Vector3.zAxis
+			piece.part.Size = size * (Vector3.one - axis * (1 - press))
+			local offset = at.Position - job.land
+			piece.part.CFrame = lean * CFrame.new(offset * Vector3.new(1, press, 1)) * at.Rotation
+		elseif lies then
 			piece.part.CFrame = toppled(job, 1) * piece.at
 		else
 			piece.part:Destroy()
 		end
 	end
 	local side = job.way:Cross(Vector3.yAxis)
-	if look.wreck and look.size and not lies then
+	if look.wreck and look.size and not lies and not flat then
 		local long, deep = job.size.X, if job.how == "Topple" then job.size.Y else job.size.Z
 		local turn = if job.how == "Throw" then CFrame.Angles(0, random:NextNumber(0, 6), 0) elseif job.how == "Topple" then CFrame.lookAlong(Vector3.zero, -job.way) else CFrame.lookAlong(Vector3.zero, if job.alongX then Vector3.zAxis else Vector3.xAxis)
 		local at = CFrame.new(job.land + Vector3.yAxis * 0.02) * turn
-		for _, piece in make(look.wreck, Vector3.new(long / look.size.X, 1, math.min(deep / look.size.Z, 1.4))) do
-			piece.part.CFrame = at * piece.at
+		local heaps = math.clamp(math.round(long / look.size.X), 1, 4) -- a plane leaves several heaps, not one long one
+		for heap = 1, heaps do
+			local spot = at * CFrame.new(((heap - 0.5) / heaps - 0.5) * long, 0, 0) * (if heaps > 1 then CFrame.Angles(0, random:NextNumber(-0.7, 0.7), 0) else CFrame.identity)
+			for _, piece in make(look.wreck, Vector3.new(math.min(long / heaps / look.size.X, 1.8), 1, math.min(deep / look.size.Z, 1.4))) do
+				piece.part.CFrame = spot * piece.at
+			end
 		end
 	end
 	local far = near(job.land)
@@ -325,10 +347,14 @@ local function broken(home: Instance)
 		task.defer(late.Destroy, late)
 	end)
 	local row = Furniture.List[kind]
-	local look: Look = OPEN[kind] or (office and OFFICE[kind]) or (row and kind ~= "Pillar" and MADE[row.made]) or LOOKS[kind] or PLAIN
-	if row and row.solids and row.class == "Tall" then -- a tree or a cactus lies where it fell
+	local look: Look = TOPS[kind] or OPEN[kind] or (office and OFFICE[kind]) or (row and kind ~= "Pillar" and MADE[row.made]) or LOOKS[kind] or PLAIN
+	if row and kind ~= "Pillar" and ((row.solids and row.class == "Tall") or row.class == "Fixed") then -- a tree or a cactus lies where it fell
 		look = table.clone(look)
 		look.lies = true
+	end
+	if row and row.solids and row.class == "Fixed" and row.made ~= "Stone" then
+		look = table.clone(look)
+		look.flat = true
 	end
 	table.insert(jobs, {
 		home = home, look = look, how = how, starts = starts, lasts = if how == "Topple" then 0.55 elseif how == "Throw" then 0.6 else 0, at = at, land = spot, way = if way.Magnitude > 0.1 then way.Unit else Vector3.zAxis,

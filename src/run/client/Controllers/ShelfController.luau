@@ -1,24 +1,35 @@
 --!strict
--- The panel for one shelf: your own locker or the crew cargo. Tap an item to take it.
+-- The storage screen: your pockets on the left, your own locker or the crew cargo on the right. After assets/previews/Concept_Storage_A.png.
+-- A tap sends something to the other side, a drag puts it into the slot you choose. Two things in the way of each other change places.
+-- Nothing moves here before the server says so.
 local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Client = script.Parent.Parent
 local HudController = require(script.Parent:WaitForChild("HudController"))
+local Drag = require(Client:WaitForChild("Drag"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
-local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
 local State = require(Client:WaitForChild("State"))
+local ToolController = require(script.Parent:WaitForChild("ToolController"))
 local Ui = require(Client:WaitForChild("Ui"))
 
 local ShelfController = {}
-local gui: ScreenGui, panel: Frame, drawer: Frame, title: TextLabel, hint: TextLabel
-local cells: { Hardware.Bay } = {}
-local ids: { [number]: number? } = {}
-local WIDE, ROW = 600, 98
+local WIDE, HIGH = 800, 345
+local SHELVES = {
+	Locker = { title = "YOUR LOCKER", color = Kit.MINT, size = RunConfig.LockerSlots, rows = 4 },
+	Cargo = { title = "CREW CARGO", color = Kit.YELLOW, size = RunConfig.CargoSlots, rows = 3 },
+} :: { [string]: { title: string, color: Color3, size: number, rows: number } }
+
+local gui: ScreenGui, panel: Frame, hint: TextLabel, storeAll: TextButton
+local crates: { [string]: { all: Frame, title: TextLabel } } = {}
+local cells: { Drag.Cell } = {}
+local held: { [Drag.Cell]: any } = {} -- the item in each compartment
 local open: string?
 local openedAt = Vector3.zero
+local dragging: () -> boolean, letGo: () -> ()
 local context = Instance.new("InputContext")
 
 local function root(): BasePart?
@@ -27,71 +38,117 @@ local function root(): BasePart?
 end
 
 local function draw()
+	panel.Visible = open ~= nil
 	if not open then
-		panel.Visible = false
 		return
 	end
-	local size = if open == "Locker" then RunConfig.LockerSlots else RunConfig.CargoSlots
-	local items = State.items(open)
-	local each = if size <= 4 then size else 6 -- in one row
-	local height = 118 + math.ceil(size / each) * ROW
-	panel.Size = UDim2.fromOffset(WIDE, height)
-	drawer.BackgroundColor3 = if open == "Locker" then Kit.MINT:Lerp(Hardware.INK, 0.12) else Kit.YELLOW:Lerp(Hardware.INK, 0.06)
-	title.Text = `{if open == "Locker" then "YOUR LOCKER" else "CREW CARGO"}  {#items}/{size}`
-	hint.Text = `You carry {#State.items("Hand")} of {RunConfig.HandSlots}. ` .. (if #items == 0 then "Nothing in here yet." else "Tap something to take it.")
-	for slot, cell in cells do
-		cell.base.Visible = slot <= size
-		local found: any = nil
-		for _, item in items do
-			found = if item.slot == slot then item else found
+	local found: { [string]: any } = {}
+	for _, place in { "Hand", open } do
+		for _, item in State.items(place) do
+			found[`{place}{item.slot}`] = item
 		end
-		ids[slot] = if found then found.id else nil
-		cell.face.Selectable = found ~= nil
-		cell.set(if found then found.kind else nil, if found then found.value else nil)
-		local gap = (WIDE - 60) / each
-		cell.base.Position = UDim2.fromOffset(30 + ((slot - 1) % each + 0.5) * gap - 39, 58 + (slot - 1) // each * ROW)
 	end
-	panel.Visible = true
+	for _, cell in cells do
+		if cell.place == "Hand" or cell.place == open then
+			local item = found[`{cell.place}{cell.slot}`]
+			local before = held[cell]
+			held[cell] = item
+			cell.bay.set(if item then item.kind else nil, if item then item.value else nil, if item then ToolController.Caption(item) else nil)
+			if item and (not before or before.id ~= item.id) then
+				Drag.hop(cell.bay.view)
+			end
+		end
+	end
+	for place, crate in crates do
+		crate.all.Visible = place == "Hand" or place == open
+	end
+	local shelf, count, carried = SHELVES[open], #State.items(open), #State.items("Hand")
+	crates.Hand.title.Text = `POCKETS  {carried}/{RunConfig.HandSlots}`
+	crates[open].title.Text = `{shelf.title}  {count}/{shelf.size}`
+	hint.Text = if carried + count == 0 then "Nothing to put away yet. Bring something back!" elseif open == "Cargo" then "The crew shares what the cargo is worth." else "Tap to move. Drag to choose a slot."
+	storeAll.TextTransparency = if carried > 0 then 0 else 0.55
 end
 
 local function set(place: string?)
+	if open ~= place then
+		letGo()
+		table.clear(held)
+	end
 	open = place
 	HudController.ShelfOpen, context.Enabled = place ~= nil, place ~= nil
+	ProximityPromptService.Enabled = place == nil -- no labels behind the screen
 	local body = root()
 	openedAt = if body then body.Position else Vector3.zero
 	draw()
 	HudController.Draw()
 end
 
+local function crate(place: string, name: string, x: number, w: number, color: Color3, columns: number, rows: number, count: number, bayW: number, bayH: number, pitchX: number, pitchY: number)
+	local all, title = Hardware.crate(panel, name, x, 32, w, 282, color)
+	crates[place] = { all = all, title = title }
+	local left = (w - (columns - 1) * pitchX - bayW) / 2
+	for slot = 1, count do
+		local cell: Drag.Cell
+		local bay = Hardware.bay(all, `{place}{slot}`, bayW, function()
+			local item = held[cell]
+			if item and open and not dragging() then
+				State.ask("Move", item.id, if place == "Hand" then open else "Hand")
+			end
+		end, bayH)
+		cell = { bay = bay, place = place, slot = slot }
+		bay.base.Position = UDim2.fromOffset(left + (slot - 1) % columns * pitchX, 27 + (slot - 1) // columns * pitchY)
+		bay.base.ZIndex = 3
+		table.insert(cells, cell)
+	end
+end
+
 function ShelfController.Start()
 	gui = Kit.gui("RunShelf", 6)
-	panel = Ui.make("Frame", { Name = "Shelf", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -10), Size = UDim2.fromOffset(WIDE, 304), BackgroundTransparency = 1, Visible = false }, gui)
+	panel = Ui.make("Frame", { Name = "Shelf", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(WIDE, HIGH), BackgroundTransparency = 1, Visible = false }, gui)
 	Kit.fit(gui, panel)
-	-- A steel frame with the open drawer in it, a label plate and a handle. After assets/previews/Concept_Panels_A.jpg.
-	local frame = Ui.make("Frame", { Position = UDim2.fromOffset(0, 14), Size = UDim2.new(1, 0, 1, -14), BackgroundColor3 = Hardware.STEEL_DARK:Lerp(Hardware.STEEL, 0.55) }, panel)
-	Ui.make("UICorner", { CornerRadius = UDim.new(0, 12) }, frame)
-	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 3 }, frame)
-	drawer = Ui.make("Frame", { Name = "Drawer", Position = UDim2.fromOffset(14, 22), Size = UDim2.new(1, -28, 1, -36), BackgroundColor3 = Kit.MINT }, frame)
-	Ui.make("UICorner", { CornerRadius = UDim.new(0, 8) }, drawer)
-	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 2.5 }, drawer)
-	Ui.make("UIGradient", { Color = ColorSequence.new(Color3.new(0.72, 0.72, 0.72), Color3.new(1, 1, 1)), Rotation = 90 }, drawer)
-	local label = Hardware.paper(panel, WIDE / 2 - 150, 0, 300, 38)
-	label.ZIndex = 3
-	for i, x in { 11, 289 } do
-		Hardware.screw(label, UDim2.fromOffset(x, 19), 8, i * 40)
+	Hardware.steel(panel, 3, 8, WIDE - 6, HIGH - 20, 14)
+	crate("Hand", "Pockets", 22, 250, Kit.IVORY, 2, 2, RunConfig.HandSlots, 104, 84, 112, 92)
+	crate("Locker", "Locker", 344, 434, SHELVES.Locker.color, 4, 4, SHELVES.Locker.size, 94, 57, 101, 61.5)
+	crate("Cargo", "Cargo", 344, 434, SHELVES.Cargo.color, 4, 3, SHELVES.Cargo.size, 94, 76, 101, 82)
+	storeAll = Kit.button(crates.Hand.all, "STORE ALL", 20, 214, 210, 52, Kit.YELLOW, Hardware.INK, 24, function()
+		if open then
+			State.ask("StoreAll", open)
+		end
+	end)
+	;(storeAll.Parent :: Frame).ZIndex = 3
+
+	-- The plate with both arrows between the crates
+	local plate = Hardware.steel(panel, 279, 112, 58, 116, 9)
+	plate.ZIndex = 2
+	local badge = Ui.make("Frame", { Name = "Swap", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(308, 170), Size = UDim2.fromOffset(64, 64), BackgroundColor3 = Hardware.STEEL_DARK, ZIndex = 4 }, panel)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, badge)
+	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 3 }, badge)
+	Hardware.icon(badge, "Go", UDim2.fromScale(0.5, 0.33), 30, Kit.YELLOW)
+	Hardware.icon(badge, "Go", UDim2.fromScale(0.5, 0.67), 30, Kit.YELLOW).Rotation = 180
+
+	local note = Hardware.paper(panel, WIDE / 2 - 200, HIGH - 30, 400, 27)
+	note.ZIndex = 5
+	for i, x in { 12, 388 } do
+		Hardware.screw(note, UDim2.fromOffset(x, 13), 8, i * 40, 5)
 	end
-	title = Kit.text(label, "", 20, 0, 260, 38, 24, Hardware.INK, Enum.TextXAlignment.Center)
-	title.ZIndex = 4
-	local note = Hardware.paper(panel, WIDE / 2 - 190, 0, 380, 28)
-	note.ZIndex, note.Position = 3, UDim2.new(0.5, -190, 1, -50)
-	hint = Kit.text(note, "", 8, 0, 364, 28, 15.5, Kit.SLATE, Enum.TextXAlignment.Center, Kit.BOLD)
-	hint.ZIndex = 4
-	local close = Hardware.round(panel, "Close", "Cross", 62, function()
+	hint = Kit.text(note, "", 20, 0, 360, 27, 16, Hardware.INK, Enum.TextXAlignment.Center, Kit.BOLD)
+	hint.ZIndex = 5
+	local close = Hardware.round(panel, "Close", "Cross", 58, function()
 		set(nil)
 	end)
-	close.base.Position, close.base.ZIndex, close.label.TextSize = UDim2.fromOffset(WIDE - 26, 26), 4, 13
+	close.base.Position, close.base.ZIndex, close.label.TextSize = UDim2.fromOffset(WIDE - 20, 24), 6, 12
 	close.face.Selectable = true
-	-- On a controller B closes the drawer, and does not sneak while it is open.
+
+	dragging, letGo = Drag.watch(gui, cells, function(cell)
+		return held[cell] ~= nil
+	end, function(from, to)
+		local item = held[from]
+		if item and open then
+			State.ask("Move", item.id, to.place, to.slot)
+		end
+	end)
+
+	-- On a controller B closes the screen, and does not sneak while it is open.
 	context.Name, context.Priority, context.Sink, context.Enabled = "Shelf", 2000, true, false
 	local back, binding = Instance.new("InputAction"), Instance.new("InputBinding")
 	back.Name, back.Type, binding.KeyCode = "Close", Enum.InputActionType.Bool, Enum.KeyCode.ButtonB
@@ -99,18 +156,10 @@ function ShelfController.Start()
 	back.Pressed:Connect(function()
 		set(nil)
 	end)
-	for slot = 1, RunConfig.CargoSlots do
-		cells[slot] = Hardware.bay(panel, `Slot{slot}`, 78, function()
-			if ids[slot] then
-				State.ask("Take", ids[slot])
-			end
-		end)
-		cells[slot].base.ZIndex = 3
-	end
 	Ui.focus(panel, function()
 		for _, cell in cells do
-			if cell.base.Visible and cell.face.Selectable then
-				return cell.face
+			if held[cell] and (cell.place == "Hand" or cell.place == open) then
+				return cell.bay.face
 			end
 		end
 		return close.face
@@ -120,11 +169,10 @@ function ShelfController.Start()
 			set(if open == place then nil else place)
 		end
 	end)
-	State.on({ "Items" }, function()
-		draw()
-	end)
+	State.on({ "Items" }, draw)
 	State.on({ "Phase" }, function()
-		if open and State.get("Phase") == "Ended" then
+		local phase = State.get("Phase")
+		if open and (phase == "Ended" or phase == "Write" or phase == "Reveal") then -- something else needs the whole screen
 			set(nil)
 		end
 	end)

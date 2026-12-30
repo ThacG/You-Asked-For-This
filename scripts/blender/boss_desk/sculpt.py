@@ -215,8 +215,9 @@ def touch(shape, at, way, far=16):
     return tuple(map(float, line[inside[0]])) if len(inside) else None
 
 
-def sculpt(shape, lo, hi, m, tris=2000, fine=96, bands=(), flat=0, keep=None, tone=None):
-    """Mesh a shape inside the box lo..hi. tone: gives the material for a point, for example a dark one inside a hole. bands: [(point, normal, material)] colours what lies beyond a plane, with a clean line."""
+def sculpt(shape, lo, hi, m, tris=2000, fine=96, bands=(), flat=0, keep=None, tone=None, lines=()):
+    """Mesh a shape inside the box lo..hi. tone: gives the material for a point, for example a dark one inside a hole. bands: [(point, normal, material)] colours what lies beyond a plane, with a clean line.
+    lines: functions of points that change sign where two colours of tone meet. Corners move onto them, so the colours meet in a smooth line."""
     lo, hi = np.array(lo, np.float32), np.array(hi, np.float32)
     step = float((hi-lo).max())/fine
     n = np.ceil((hi-lo)/step).astype(int)+3
@@ -268,6 +269,22 @@ def sculpt(shape, lo, hi, m, tris=2000, fine=96, bands=(), flat=0, keep=None, to
                 crumbs += part
     bmesh.ops.delete(bm, geom=crumbs, context="VERTS")
     bm.verts.index_update()
+    moved = set()
+    for line in lines:
+        value = line(np.array([v.co for v in bm.verts], np.float32))
+        near = {}
+        for edge in bm.edges:
+            a, b = edge.verts
+            x, y = value[a.index], value[b.index]
+            if x*y < 0:
+                t = float(x/(x-y))
+                v, o, t = (a, b, t) if t < .5 else (b, a, 1-t)
+                way = (o.co-v.co)*t
+                if v not in moved and (v not in near or way.length < near[v].length):
+                    near[v] = way
+        for v, way in near.items():
+            v.co += way
+        moved |= near.keys()
     co = np.array([v.co for v in bm.verts], np.float32)
     e = step*(1+flat)
     grad = np.stack([shape(co+np.eye(3, dtype=np.float32)[i]*e)-shape(co-np.eye(3, dtype=np.float32)[i]*e) for i in range(3)], 1)

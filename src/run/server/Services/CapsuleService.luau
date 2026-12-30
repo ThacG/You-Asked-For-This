@@ -1,6 +1,7 @@
 --!strict
 -- Builds the crew's capsule and answers questions about it: who is inside, where a seat or shelf is.
 -- The capsule never moves in the run server. Contract maps are placed in front of its door.
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
@@ -11,6 +12,7 @@ local CapsuleService = {}
 local ROOM = Capsules.Room
 local HALF = ROOM.Size / 2
 local WALL = ROOM.Wall
+local SEAT_REST = 2.5 -- seconds a seat leaves whoever just got up alone
 local ORIGIN = CFrame.new(0, 20, 0) -- middle of the floor. The door faces +Z.
 local COLORS = {
 	wall = Color3.fromHex("EADFC8"), floor = Color3.fromHex("5B6472"), dark = Color3.fromHex("262B33"), metal = Color3.fromHex("8A93A0"),
@@ -146,11 +148,22 @@ local function seats(model: Model)
 		seat.Name, seat.Size, seat.CFrame, seat.Color = `Seat{index}`, Vector3.new(2.4, 0.4, 2), ORIGIN * face * CFrame.new(0, 1.7, -0.1), COLORS.red
 		seat.Anchored, seat.TopSurface, seat.Material = true, Enum.SurfaceType.Smooth, Enum.Material.Fabric
 		seat.Transparency = if dressed then 1 else 0
-		seat.CanTouch = false -- otherwise walking past sits you down
+		seat.CanTouch = false -- its own touch also counts for whoever just got up
 		seat.Parent = model
-		prompt(seat, "Sit", "", "Sit", 4).Triggered:Connect(function(player)
-			local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
-			if humanoid and humanoid.Health > 0 and not seat.Occupant then
+		-- Walking onto it sits you down, jumping gets you up. It reaches a little over the front, and a moment after getting up it rests.
+		local cushion = part(model, "SeatTouch", Vector3.new(2, 1.6, 2.4), face * CFrame.new(0, 2.6, -0.4), COLORS.seat, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
+		local last: Humanoid?, up = nil, 0
+		seat:GetPropertyChangedSignal("Occupant"):Connect(function()
+			if seat.Occupant then
+				last = seat.Occupant
+			else
+				up = os.clock()
+			end
+		end)
+		cushion.Touched:Connect(function(limb)
+			local humanoid = limb.Parent and limb.Parent:FindFirstChildOfClass("Humanoid")
+			if humanoid and humanoid.Health > 0 and not humanoid.Sit and not humanoid.PlatformStand and not seat.Occupant
+				and Players:GetPlayerFromCharacter(limb.Parent) and (humanoid ~= last or os.clock() - up > SEAT_REST) then
 				seat:Sit(humanoid)
 			end
 		end)
