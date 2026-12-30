@@ -18,7 +18,7 @@ import urllib.request
 MODEL, HOST = "gemini-nano-banana-3", "https://generativelanguage.googleapis.com/v1beta"
 PRICE = {"1K": .034, "2K": .05, "4K": .113}          # dollars for each picture, from Google's price list in December 2026
 PRIVATE = {"Capsule_Docked.jpg"}                      # shows a player's name, so it never leaves this computer
-SETUP = """There is no GEMINI_API_KEY yet. Draw with Codex instead, or with ElevenLabs when Codex is at its limit.
+SETUP = """There is no GEMINI_API_KEY yet. Draw with gpt-image-2.6-sunburst on ElevenLabs instead, or with Codex when that fails.
 Thac can set it up once: make a key at https://aistudio.google.com/apikey, switch on billing there, and save the key
 in Windows under "Edit environment variables for your account" as GEMINI_API_KEY. Never put it into a chat or a file."""
 

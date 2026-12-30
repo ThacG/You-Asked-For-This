@@ -4,6 +4,10 @@
 
 **Newer than this page:** Thac's reference pictures for the loading screen and the CREW UP! party panel. They use Luckiest Guy for titles, Montserrat for text, thick dark outlines, a mint machine body, magenta banners and an orange main button. When Thac chooses a HUD, bring this page in line with them.
 
+## Picture first
+
+Every new screen starts as a concept picture that passes the [quality gate](../QUALITY_GATE.md) with `kind=screen`. Pop-ups, lists and other screens of one family may reuse one base picture that has passed. Draw a new one when the layout or the purpose is really different.
+
 ## The idea
 
 Every screen is something the company would own: a capsule control panel, a ticket, a form, a badge, a sticky note or a warning plate. If a piece of UI could belong to any other Roblox game, redesign it.

@@ -21,12 +21,12 @@ Set by Thac on 30 December 2026, for every AI and every kind of concept art.
 | Order | Drawing AI | How | Cost |
 | ---: | --- | --- | --- |
 | 1 | Nano Banana 3, on Thac's Google account | `python scripts/art/draw.py <new file> "<words>" --ref <picture to follow>`. `--check` says whether it is set up. | About 5 US cents for a 2K picture, 11 for 4K |
-| 2 | Codex, on the ChatGPT plan | Its built-in image tool, one picture at a time. Look at `python scripts/codex_usage.py` first. | Part of the plan |
-| 3 | ElevenLabs, only when the first two do not work | Its image tool with gpt-image-2.5-sunburst | 216 to 338 credits so far |
+| 2 | Sunburst 2.6 on ElevenLabs | Its image tool with gpt-image-2.6-sunburst | Not measured yet. Version 2.5 took 216 to 338 credits. |
+| 3 | Codex, on the ChatGPT plan | Its built-in image tool, one picture at a time. Look at `python scripts/codex_usage.py` first. | Part of the plan |
 
 - Go to the next one when there is no key, a limit is reached or it fails. Never repeat a paid drawing just to retry it.
 - When a picture failed its rating three times, the next AI on the list may try.
-- Codex does not let anybody choose or see its image model. Its program asks for gpt-image-2, and the pictures only carry the stamp "ChatGPT, gpt-image". The newer Sunburst models need an OpenAI key that is paid for each picture.
+- Codex does not let anybody choose or see its image model. Its program asks for gpt-image-2, and the pictures only carry the stamp "ChatGPT, gpt-image". That is why Sunburst runs through ElevenLabs.
 - Capsule_Docked.jpg shows a player's name, so it is never sent to anybody.
 
 ## Draft Pro
