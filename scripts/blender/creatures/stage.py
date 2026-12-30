@@ -6,13 +6,13 @@ import json
 import pathlib
 import shutil
 import sys
-import winreg
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 LOCAL = ROOT / "assets/.local/Creatures"
 FOLDER = "doubleg_run"
-sys.path.insert(0, str(ROOT / "maps/BossDeskLobby"))
+sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts")]
 from dress import item, mesh_bytes
+from studio_folder import textures
 
 import numpy as np
 
@@ -46,9 +46,7 @@ end"""
 
 
 def main():
-    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Roblox\RobloxStudio") as k:
-        dst = pathlib.Path(winreg.QueryValueEx(k, "ContentFolder")[0]) / "textures" / FOLDER
-    dst.mkdir(parents=True, exist_ok=True)
+    dst = textures(FOLDER)
     data = []
     for f in sorted((LOCAL / "models").glob("*.json")):
         npz = f.with_suffix(".npz")

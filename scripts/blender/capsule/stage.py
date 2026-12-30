@@ -7,7 +7,6 @@ import json
 import pathlib
 import shutil
 import sys
-import winreg
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 LOCAL = ROOT / "assets/.local/CapsuleRun"
@@ -16,8 +15,9 @@ SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": 
         "SchoolPieces": "School/models", "HospitalPieces": "Hospital/models", "PrisonPieces": "Prison/models", "MansionPieces": "Mansion/models", "StationPieces": "Station/models", "ForestPieces": "Forest/models", "CityPieces": "City/models", "BeachPieces": "Beach/models", "MuseumPieces": "Museum/models",
         "CircusPieces": "Circus/models", "CastlePieces": "Castle/models"}
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
-sys.path.insert(0, str(ROOT / "maps/BossDeskLobby"))
+sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts")]
 from dress import item, mesh_bytes
+from studio_folder import textures
 
 import numpy as np
 
@@ -59,8 +59,7 @@ end"""
 
 
 def main():
-    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Roblox\RobloxStudio") as k:
-        dst = pathlib.Path(winreg.QueryValueEx(k, "ContentFolder")[0]) / "textures" / FOLDER
+    dst = textures(FOLDER)
     data = {}
     for name, where in SETS.items():
         rows = data[name] = []

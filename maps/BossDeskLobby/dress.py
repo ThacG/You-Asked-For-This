@@ -12,7 +12,6 @@ import pathlib
 import shutil
 import struct
 import sys
-import winreg
 from xml.sax.saxutils import escape
 
 import numpy as np
@@ -24,8 +23,9 @@ FOLDER = "doubleg_bossdesk"
 FX = ("FxStaple", "FxSandwich", "FxBell", "FxRoll", "FxSnowman", "FxGears")   # kept in ReplicatedStorage for the effects
 EFFECTS = ("DeskLife", "CapsuleLaunch")
 SUN = "40, 9.5"                              # latitude and clock time whose sun shines from the lamp side
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE), str(ROOT / "scripts")]
 import build_plan as plan
+from studio_folder import textures
 from build_plan import CAPSULES, PLAZA_Y, RING, pad_radius, polar
 
 P = []                                        # model, x, y, z, yaw, scale, tags, name, optional aim point
@@ -34,7 +34,6 @@ SCREENS = []                                  # name, the model that holds it, o
 
 def screen(name, on, at, size, tags, lean=0):
     SCREENS.append([name, on, *at, *size, lean, list(tags)])
-
 
 
 def put(model, x, y, z, yaw=0, scale=1, tags=(), name=None, aim=None):
@@ -242,9 +241,7 @@ end"""
 
 
 def main():
-    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Roblox\RobloxStudio") as k:
-        dst = pathlib.Path(winreg.QueryValueEx(k, "ContentFolder")[0]) / "textures" / FOLDER
-    dst.mkdir(parents=True, exist_ok=True)
+    dst = textures(FOLDER)
     if "code" in sys.argv[1:]:
         return only_code(dst)
     ground(), rooms(), places(), dressing()
