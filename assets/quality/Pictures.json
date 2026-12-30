@@ -1026,5 +1026,39 @@
    "clean": 9.3
   },
   "stamp": "bc9c5c2af914"
+ },
+ "Concept_City_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "House windows are many small panes, so they must be drawn on a texture and not modelled one by one"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.5
+  },
+  "stamp": "0d9ea883ddb8"
+ },
+ "Concept_Castle_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "Stones and ivy are very fine, so the stones belong on a texture and the ivy in a few clumps"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "31ef4c2b0918"
  }
 }
