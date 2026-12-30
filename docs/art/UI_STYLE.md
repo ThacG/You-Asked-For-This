@@ -4,6 +4,28 @@
 
 **Newer than this page:** Thac's reference pictures for the loading screen and the CREW UP! party panel. They use Luckiest Guy for titles, Montserrat for text, thick dark outlines, a mint machine body, magenta banners and an orange main button. When Thac chooses a HUD, bring this page in line with them.
 
+## How a screen is made
+
+Set by Thac on 30 December 2026. The roblox-art-director skill explains each step. Small changes to a finished screen start at the step they touch.
+
+| | Step | Done when |
+| --- | --- | --- |
+| 1 | Purpose | One sentence says what the player decides here |
+| 2 | References | Approved screens, this page and the vault note about interface art were looked at |
+| 3 | Direction | An object or scene from our game that no other game would use. Not one of the skill's own examples. |
+| 4 | Two or three compositions | They differ in outline and reading order, not in colour |
+| 5 | Silhouette and order | It reads in grey and as a thumbnail |
+| 6 | Layers | World, backing, body, controls, one thing in front that crosses a seam, its shadow |
+| 7 | Artwork | Made in PhotoCraft where plain frames would look flat. Drawn pieces come from [who draws](../MAP_WORKFLOW.md#who-draws), each on its own and transparent. |
+| 8 | High-fidelity picture | Built from those layers, with real words and states |
+| 9, 10 | Look and correct | Looked at in full size. Faults are named and fixed, two rounds at most. |
+| 11 | Native screen | Roblox draws all text, buttons, states and movement. Pictures only carry artwork. |
+| 12 | Tests | Movement, reduced motion, phone, tablet, desktop, touch, mouse, controller |
+| 13 | Gate | [Quality gate](../QUALITY_GATE.md), first `art` with `kind=screen`, later `made screen`, then Thac's choice |
+| 14 | Memory | What was chosen or refused, and why, goes into the vault note "Interface art for Roblox" |
+
+Leave out decoration that has no job, and extra layers that only make the count higher. If plain frames look right, use plain frames.
+
 ## Picture first
 
 Every new screen starts as a concept picture that passes the [quality gate](../QUALITY_GATE.md) with `kind=screen`. Pop-ups, lists and other screens of one family may reuse one base picture that has passed. Draw a new one when the layout or the purpose is really different.

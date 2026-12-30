@@ -12,6 +12,7 @@ Last checked 29 December 2026 on the Windows 11 workstation with an RTX 5070 Ti.
 | Flare | 1.8.1 | `flare.bat doctor` | Activated. Its own cloud upload is not configured. |
 | ElevenLabs | claude.ai connector | `claude mcp list` | Connected for Claude Code on 29 December 2026. Drew three lobby concept images and made the ten lobby sounds, for about 983 credits. On 30 December it drew the last cat and kaiju pictures (623 credits) and made seven sounds (about 58). Codex access is not set up or checked. |
 | penui | 1.4.0 | `ping` and `usage` tools | Works in Claude Code. Codex: installed, not yet verified. See [penui notes](#penui-notes). |
+| PhotoCraft | 0.25.0 | `claude mcp get photocraft`, or `python scripts/art/photocraft.py` from a script | Works, tested on 30 December 2026. Local scope for Claude Code in this folder. See [PhotoCraft notes](#photocraft-notes). |
 | Draft Pro | 1.0.5 | `draft.bat tier` | Works. Installed under Downloads, so do not move or clean that folder. |
 | Codex CLI and Claude Code | 0.170.0 and 2.1.358 | `--version` | Codex signed in |
 | Node, Git, Git LFS | 26.13.0, 2.55.0, 3.7.1 | `--version` | LFS patterns are in .gitattributes |
@@ -36,6 +37,7 @@ The `claude` command is not on PATH. The VS Code extension bundles it. After a p
 | --- | --- |
 | scripts/quality/ears.py | CLAP, a free listener on this computer. It says how well a sound fits words. It lives in assets/.local/Tools/ears. |
 | scripts/quality/sounds.py | The rating of sounds and music, see the [quality gate](../QUALITY_GATE.md) |
+| scripts/quality/judge.py | Codex rates sounds and music and says what to improve, Antigravity is the fallback |
 | scripts/audio/mix.py | Layers takes, changes pitch, adds bass and echo, and brings files to one loudness. `music` does a whole folder in stereo. |
 
 `lune run scripts/luau/compile` compiles every script. It finds broken syntax that selene overlooks.
@@ -68,3 +70,12 @@ The `claude` command is not on PATH. The VS Code extension bundles it. After a p
 - Check the art before composing. Some local files hold the wrong picture, such as the green button's main layer, and `resize` tears art wider than 1,024 px.
 - Artwork must be uploaded to Roblox before players can see it. Shapes and text made with `overlay` and `glyph` need no upload.
 - Reading penui documents through the resource reader failed. Use `get_studio_workflow` instead.
+
+## PhotoCraft notes
+
+- Official build from the storytold/photocraft releases, checked against its SHA-256 list, portable in `%LOCALAPPDATA%/Programs/PhotoCraftPortable`. Undo: `claude mcp remove photocraft --scope local` and delete that folder.
+- It may only read and write `%LOCALAPPDATA%/RobloxArt/You-Asked-For-This`: `parts` for drawn pieces, `source` for layered .pcraft files, `export` for pictures. That folder is outside Git and Rojo. Copy approved pictures to assets/previews.
+- scripts/art/photocraft.py drives the same server from Python, also for Codex. It needs `fonttools` and `pillow`. scripts/art/party_concepts.py is a full example.
+- One path with about a thousand parts makes version 0.25 stop. Split fields of dots.
+- It only sees fonts that are installed in Windows. `letters()` turns Studio's own fonts into shapes. `text()` stays live text, but shows Inter where the game has Montserrat.
+- Placing files works only through `doc_place`, never through `file.placeEmbedded`.

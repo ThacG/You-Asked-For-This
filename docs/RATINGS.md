@@ -17,15 +17,15 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 16 | 6.3 | 2 | 4 | 0 |
+| [Places](#places) | 15 | 6.4 | 2 | 3 | 0 |
 | [Characters](#characters) | 52 | 6.8 | 12 | 9 | 0 |
-| [Models](#models) | 655 | 6.7 | 89 | 116 | 39 |
+| [Models](#models) | 623 | 6.8 | 89 | 99 | 39 |
 | [Screens](#screens) | 11 | 8.7 | 10 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 197 | 8.6 | 183 | 14 | 0 |
 | [Music](#music) | 25 | 8.0 | 22 | 0 | 3 |
-| [Concept art](#concept-art) | 20 | 9.0 | 20 | 0 | 0 |
+| [Concept art](#concept-art) | 23 | 9.0 | 23 | 0 | 0 |
 
 ## Make these again first
 
@@ -34,7 +34,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | Mark | What | What is weak |
 | ---: | --- | --- |
 | **3.5** | Cheese (characters) | a yellow box with rings on it. Needs a wedge with real holes. |
-| **4** | Beach (places) | a dark yard between plank walls, no sea in view, angular palms. Should be open ground like the desert. |
 | **4** | Fish (characters) | a round orange blob with a mouth. Needs a body, a tail and fins you see from every side. |
 | **4** | Alien Chatter (sounds) | sounds like a witch cackling 91%, not like an alien talking |
 | **4** | Car Bump (sounds) | sounds like a whoosh 84%, not like a car bumping into something |
@@ -65,7 +64,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **4** | [Beach](../assets/previews/Place_Beach.jpg) | a dark yard between plank walls, no sea in view, angular palms. Should be open ground like the desert. | first look |
 | **4.5** | [Forest](../assets/previews/Place_Forest.jpg) | rooms with a tree pattern on the walls, very dark, trees and bushes are green lumps. Should be open ground. | first look |
 | **5.5** | [Castle](../assets/previews/Place_Castle.jpg) | good stone and torch light, but a castle in name only: square yards, no gate, no keep, no height | first look |
 | **5.5** | [City](../assets/previews/Place_City.jpg) | good skyline and shop fronts, but it is made of square rooms and not of streets, and the towers are boxes | first look |
@@ -147,27 +145,14 @@ One table for each place. Models with the same mark share a row.
 
 ### Forest
 
-Average 5.1 · [picture](../assets/previews/sheets/Forest.jpg). Plants are green lumps without leaves or bark
+Average 5.2 · [picture](../assets/previews/sheets/Forest.jpg). Plants are green lumps without leaves or bark
 
 | Mark | Models |
 | ---: | --- |
 | **3** | Berry Bush, Hanging Vines, Shelf Fungus, Tree Top, Wild Hedge |
 | **3.5** | Birch Tree, Moss Boulder, Old Tree, Pine Top |
-| **5** | Fallen Log, Nest Box, Night Eyes, Trail Sign |
 | **6** | Camp Chair, Camp Fire, Camp Tent, Camp Tent B, Cool Box, Lantern Post, Log Pile, Mushroom Ring, Trail Canoe, Trail Post, Tree Carving, Tree Stump |
 | **7** | Bee Hives, Out House, Picnic Table, Wood Shed |
-
-### Beach
-
-Average 5.4 · [picture](../assets/previews/sheets/Beach.jpg). Angular and evenly coloured, no wear, no grain
-
-| Mark | Models |
-| ---: | --- |
-| **3** | Dune Top, Surf Board |
-| **4** | Beach Rock, Fish Net, Palm Top, Palm Tree, Wooden Fish |
-| **5** | Bar Stool, Beach Ball, Beach Shower, Snorkels, String Lights, Tiki Torch |
-| **6** | Anchor Sign, Beach Hut, Crab Pots, Deck Chair, Life Ring, Parasol, Row Boat, Rum Barrels, Shell Pile, Surf Rack, Volley Net |
-| **7** | Ice Cream Cart, Lifeguard Tower, Sand Castle, Tiki Bar |
 
 ### Smash
 
@@ -637,10 +622,13 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
+| **8.5** | [Party A Phone](../assets/previews/Concept_Party_A_Phone.jpg) | the small line under each key is too small for a phone, and the chosen key is hard to tell apart in grey | gate |
+| **8.7** | [Party C Blanks](../assets/previews/Concept_Party_C_Blanks.jpg) | flat paper sits further away from the 3D lobby than the other two, and the small lines on the tabs are too small for a phone | gate |
 | **8.8** | [Beach Models 1](../assets/previews/Concept_Beach_Models1.png) | the lifeguard station stands on stilts, a safe house needs its door at ground level | gate |
 | **8.8** | [Desert Broken A](../assets/previews/Concept_DesertBroken_A.png) | the wrecks stand too upright for something people walk over | gate |
 | **8.8** | [Desert Storm A](../assets/previews/Concept_DesertStorm_A.png) | the curl of the gust is one big shape that particles can only hint at | gate |
 | **8.8** | [Desert A](../assets/previews/Concept_Desert_A.png) | The parts of the plane lie so close together that the way between them is hard to see | gate |
+| **8.8** | [Party B Seats](../assets/previews/Concept_Party_B_Seats.jpg) | the door has to be drawn three times, and the cabin once for every kind of capsule | gate |
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
 | **9** | [Beach A](../assets/previews/Concept_Beach_A.png) | the lifeguard door sits above stairs, houses in the game need a door at ground level | gate |

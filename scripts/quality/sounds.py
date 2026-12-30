@@ -89,9 +89,13 @@ def state(name, row=None):
         return "PASS" if ear["mark"] >= TARGET else "FAIL", ear["mark"], f"{ear['by']}: {ear.get('why', '')}"
     if not row.get("heard") or row["heard"]["stamp"] != now:
         return "FAIL", None, "not heard yet"
-    got = score(row["heard"]["marks"])
+    got, judge = score(row["heard"]["marks"]), row.get("judge")
+    if judge and judge["stamp"] == now:                           # Codex or Antigravity, judge.py. What was measured can still fail it.
+        solid = min(row["heard"]["marks"][m] for m in ("loud", "clean"))
+        got = judge["mark"] if solid >= TARGET - 1 else min(judge["mark"], solid)
+        return "PASS" if got >= TARGET else "FAIL", got, f"{judge['by']}: {judge['improve'] if got < TARGET else judge['good']}"
     if row["kind"] == "music" and got >= TARGET:
-        return "EAR", None, "; ".join([*row["heard"]["faults"], "a person has to say whether it is good, sounds.py ear"])
+        return "EAR", None, "; ".join([*row["heard"]["faults"], "judge.py or a person has to say whether it is good"])
     return "PASS" if got >= TARGET else "FAIL", got, "; ".join(row["heard"]["faults"])
 
 
@@ -149,7 +153,7 @@ def check(names=(), quiet=False):
         if s not in ("PASS", "EAR") and n in rows and old(n, rows[n]):
             s, later = "OLD", later + 1
         bad += s in ("FAIL", "GONE")
-        if rows.get(n, {}).get("kind") == "music" and not rows[n].get("ear"):
+        if rows.get(n, {}).get("kind") == "music" and not rows[n].get("ear") and not rows[n].get("judge"):
             unheard.append(n)
         if s not in ("PASS", "EAR") or names:
             print(f"  {s:<4}  {n:<18} {'  - ' if got is None else f'{got:4.1f}'} of {TARGET}  {why}")

@@ -40,6 +40,23 @@
    "mark": 8.0,
    "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
    "stamp": "a4e61f73359b"
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-30",
+   "stamp": "a4e61f73359b",
+   "listened": false,
+   "mark": 8.2,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.0,
+    "body": 8.0,
+    "shape": 8.0,
+    "clean": 8.0
+   },
+   "good": "The sustained piano harmonics, subdued high frequencies and remarkably even loudness support a distant, claustrophobic office ambience. There is no obvious gap at either end.",
+   "improve": "Keep the continuous ambience beneath the piano. Verify the loop junction by ear and use a 1–2 second equal-power crossfade if the sustained notes or tape noise jump at the seam.",
+   "redo": ""
   }
  },
  "BatsSwarm": {
@@ -1056,6 +1073,23 @@
    "mark": 9.0,
    "why": "Thac on 30 December: good, and better than DinosaurRoar2. No number was given",
    "stamp": "65bc9979673d"
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-30",
+   "stamp": "65bc9979673d",
+   "listened": false,
+   "mark": 8.0,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.0,
+    "body": 9.0,
+    "shape": 7.0,
+    "clean": 9.0
+   },
+   "good": "The spectrum shows enormous low-frequency weight, dense throat texture and two powerful surges. The identification and size scores strongly support a gigantic dinosaur.",
+   "improve": "Shorten the initial swell to 350 ms for a more immediate threat. Bring the 1–3 kHz rasp forward by 2 dB at the second peak and trim roughly 2 seconds of trailing silence.",
+   "redo": "A gigantic T-rex unleashing a terrifying close-range roar immediately before charging, explosive onset, tremendous chest resonance around 60–100 Hz, savage irregular throat vibrations, piercing organic rasp, a second furious surge and a short breathy decay. Cinematic creature recording, 4.5 seconds, no music or dead air."
   }
  },
  "DinosaurRoar2": {
@@ -2208,6 +2242,23 @@
    "faults": [
     "sounds like a crocodile hissing 100%, not like a monkey chattering"
    ]
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-30",
+   "stamp": "cd6b306f3d6b",
+   "listened": false,
+   "mark": 4.0,
+   "marks": {
+    "recognise": 3.0,
+    "mood": 4.0,
+    "body": 4.0,
+    "shape": 5.0,
+    "clean": 8.0
+   },
+   "good": "The first two pitched calls have distinct contours that could support a playful animal vocalization. The ending decays smoothly without measured clipping.",
+   "improve": "Replace the dominant noisy burst at 700 ms with three short voiced calls. Raise the main vocal pitch toward 650–1100 Hz, vary individual calls by 2–4 semitones and shorten the gaps to 40–90 ms.",
+   "redo": "A cheeky little monkey chattering mischievously at close range, five quick irregular high-pitched ook-ook and kek-kek calls, playful rising squeaks, nasal voiced chirps and tiny breaths, natural primate vocal texture, 1.2 seconds, clean isolated recording, no hissing or growling."
   }
  },
  "MonkeyScream": {

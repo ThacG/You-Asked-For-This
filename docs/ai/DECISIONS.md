@@ -4,6 +4,9 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-30 | Codex (Astra) rates sounds, effects and music, Antigravity is the fallback. 20% of Codex's five hours stay free for it. | Requested by Thac. It says what is good and what to improve, which the free listener cannot. |
+| 2026-12-30 | Agents finish the given tasks and stop, instead of running around the clock | Requested by Thac. Replaces "keep going until the usage runs out". |
+| 2026-12-30 | Screens are designed with the roblox-art-director skill and PhotoCraft, before the quality gate judges them | Requested by Thac |
 | 2026-12-30 | Agents may upload our own models, pictures and sounds and create places inside the experience. Publishing over the start place and merging to main still need a yes. | Direction from Thac |
 | 2026-12-30 | Questions of taste go to ChatGPT or Antigravity while Thac is away. Thac's own verdict replaces theirs. | Direction from Thac, who wants the work to run by itself |
 | 2026-12-30 | All ratings are on one page, docs/RATINGS.md, written by a script. Older things have one mark from a first look, which locks nothing. | Asked by Thac, to pick what to make again |

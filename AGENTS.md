@@ -11,8 +11,10 @@ Thac and Mint's original Roblox co-op game serves 1–4 players. A capsule carri
   - At most one Codex run is active at any time, pictures included. Check the usage left with `python scripts/codex_usage.py` before each one.
   - gpt-6.3-astra at medium reasoning and standard speed. High reasoning is only for genuinely complex problems.
   - Combine related tasks into one session and give it only the context it needs. Do trivial fixes, documentation and routine testing yourself.
+  - The last 20% of the five hours belong to rating sounds and music. scripts/codex_job.sh keeps them free. Codex rates first with scripts/quality/judge.py, Antigravity is the fallback.
   - At the usage limit, note the reset time and keep working. The stopped work may be picked up automatically after the reset, one job at a time.
   - Every quality gate and check in this file applies to delegated work too.
+- Finish the tasks Thac gave, then stop and report. Do not go on to other things from the plan, or run around the clock, unless Thac says so. Asking is fine. (Thac, 30 December 2026)
 - Work independently within scope. Reuse working systems, diagnose failures, try safe alternatives and continue independent work. Report material assumptions, evidence, blockers and the smallest manual step left. Keep docs and progress current, including tools, verified work, open tasks and next milestone.
 - Read the installed skill and relevant local guide before using any purchased tool. Discover paths at run time and confirm syntax with local help. Prefer the following tools when suitable. Explain unavailable capabilities and fallbacks. Use native Luau, UI, lighting or tweens when simpler. Greybox layouts freely during validation. Explain limitations before substituting primitive Parts for a finished custom model.
 
@@ -44,8 +46,10 @@ Thac and Mint's original Roblox co-op game serves 1–4 players. A capsule carri
 
 ## UI workflow
 
+- Every screen follows the 14 steps in [UI style](docs/art/UI_STYLE.md#how-a-screen-is-made). The roblox-art-director skill (`~/.claude/skills/roblox-art-director/SKILL.md`, a plain text guide that Codex reads there too) leads the design. The gate judges the result, the skill never replaces it.
+- PhotoCraft makes our own layered artwork, through scripts/art/photocraft.py or its MCP server. Roblox makes everything that works: labels, buttons, chosen states and movement stay native and editable. Never flatten a screen into one picture. Artwork is uploaded only under the existing approval rules.
 - Draw the screen first and rate it with `kind=screen` in the [quality gate](docs/QUALITY_GATE.md). Build after it has passed. Screens of one family may share one base picture that has passed, so name that picture instead of drawing the same thing again.
-- Use penui for UI pieces and Roblox Studio MCP to place and test them. Draft Pro is for maps only.
+- Use penui for ready-made pieces that fit the chosen design, and Roblox Studio MCP to place and test. Draft Pro is for maps only.
 - Follow [UI style](docs/art/UI_STYLE.md). Adapt penui pieces to our style and do not mix unrelated packs.
 - Search and preview for free first. Before any metered call, check usage, tell Thac the expected cost and wait for approval.
 - Keep UI visuals separate from game logic. The server decides contracts, rewards and currency.

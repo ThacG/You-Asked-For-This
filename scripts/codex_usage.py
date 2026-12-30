@@ -1,6 +1,7 @@
 """Shows how much Codex usage is left, without spending any. Run it before handing a job to Codex.
 
     python scripts/codex_usage.py
+    python scripts/codex_usage.py left       only the number for the 5 hours, for scripts
 
 It asks the installed Codex program, which is signed in already. Prints no account details.
 """
@@ -39,6 +40,9 @@ finally:
     timer.cancel()
     server.kill()
 
+if sys.argv[1:] == ["left"]:
+    print(100 - (limits.get("primary") or {}).get("usedPercent", 100))
+    sys.exit()
 found = False
 for key in ("primary", "secondary"):
     window = limits.get(key)

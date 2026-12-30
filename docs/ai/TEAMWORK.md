@@ -15,6 +15,7 @@ Thac set these rules on 30 December 2026. Claude Code is the primary developer, 
 | Little context | Name the few files and sections it has to read. Paste the interface it needs instead of sending it through the whole project. |
 | No pictures in parallel | One picture after another, in one session. |
 | Usage first | Run `python scripts/codex_usage.py` before every job. When little is left, wait or do it yourself. |
+| 20% stay for sounds | Codex rates sounds, effects and music with `python scripts/quality/judge.py <names>`, about 1% for three. scripts/codex_job.sh does not start a job below 30% and stops it at 20%. Antigravity is the fallback. |
 | After a reset | Stopped work may be picked up again automatically, one job at a time, after checking the usage. |
 
 Quality and checks stay the same for everything Codex makes. Its models go through the same [quality gate](../QUALITY_GATE.md) with the same triangle limits, and the lead gives the marks. The same goes for its pictures: a job that builds something names a concept picture that has passed, and a picture that fails goes back to Codex with what is weak and what has to change.
