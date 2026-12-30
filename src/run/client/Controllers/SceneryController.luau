@@ -47,6 +47,7 @@ local bulbs: { Light } = {}
 local glow = 0.8
 local lot: Model
 local shown: string? -- a view, or the same with Parked behind it
+local open = false -- a place with a sky of its own is outside
 local white, rush = 1, 0
 local dip, nextDip = 0, 0
 local random = Random.new()
@@ -173,13 +174,13 @@ local function show(name: string)
 	local plain = string.gsub(name, "Parked", "")
 	local view = VIEWS[plain]
 	for key, sky in skies do
-		sky.Parent = if key == name then Lighting else nil
+		sky.Parent = if key == name and not open then Lighting else nil
 	end
 	near = if before == plain then 1 else 0.05 -- it leaves the planet behind, or comes out somewhere new
 	picture.Image = `{BASE}Planet{view.planet}.png`
 	ball.Enabled = not parked()
 	mist.BackgroundColor3, daylight.Color = view.white, view.light
-	lot:PivotTo(if parked() and home then home else CFrame.new(0, -900, 0))
+	lot:PivotTo(if parked() and home and not open then home else CFrame.new(0, -900, 0))
 	for i, star in streaks do
 		star.Color = view.star:Lerp(Color3.new(1, 1, 1), i % 4 / 4)
 	end
@@ -198,6 +199,16 @@ end
 SceneryController.Edge = EDGE
 function SceneryController.Home(): CFrame?
 	return home
+end
+
+-- In an open place there is no car park and no space sky, see Weather.
+function SceneryController.Open(new: boolean)
+	if new ~= open then
+		open = new
+		if shown then
+			show(shown)
+		end
+	end
 end
 
 -- True once the car park is outside. Until then the shop's darkness has to wait.

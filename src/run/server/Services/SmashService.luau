@@ -7,6 +7,8 @@ local Players = game:GetService("Players")
 
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
+local Floor = require(script.Parent.Parent.Floor)
+local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
 local ShopDress = require(script.Parent.Parent.Maps.ShopDress)
 local Smash = require(script.Parent.Parent.Smash)
@@ -42,18 +44,21 @@ local function act(now: Scene, fates: { Smash.Fate }, by: any?)
 	for _, fate in fates do
 		local home = now.map.homes[fate.index] :: Instance
 		local thing = now.state.plan.things[fate.index]
-		local core = home:FindFirstChild(thing.kind) :: BasePart?
+		local piece = thing.piece and now.state.plan.pieces[thing.piece] -- in open places a model can stand at any angle and be several boxes
+		local row = piece and Furniture.List[thing.kind]
 		local start = clock + fate.wait
 		task.delay(fate.wait, function()
-			if core then -- open at once, so nobody is held up by a shelf that is already leaning
-				core.CanCollide, core.CanQuery, core.CanTouch = false, false, false
+			for _, core in home:GetChildren() do -- open at once, so nobody is held up by a shelf that is already leaning
+				if core:IsA("BasePart") and core.CanCollide then
+					core.CanCollide, core.CanQuery, core.CanTouch = false, false, false
+				end
 			end
 		end)
 		local land = now.map.place(Vector3.new(fate.landX, 0, fate.landZ)).Position
 		local way = now.map.place(Vector3.zero):VectorToWorldSpace(Vector3.new(-fate.x, 0, fate.z))
 		home:SetAttribute("Kind", thing.kind)
-		home:SetAttribute("At", now.map.place(Vector3.new(thing.x, 0, thing.z)).Position)
-		home:SetAttribute("Size", Vector3.new(math.max(thing.w, thing.d), thing.h, math.min(thing.w, thing.d)))
+		home:SetAttribute("At", now.map.place(if piece then Vector3.new(piece.x, 0, piece.z) else Vector3.new(thing.x, 0, thing.z)).Position)
+		home:SetAttribute("Size", if row then Vector3.new(math.max(row.w, row.d), row.h, math.min(row.w, row.d)) else Vector3.new(math.max(thing.w, thing.d), thing.h, math.min(thing.w, thing.d)))
 		home:SetAttribute("Land", land)
 		home:SetAttribute("Way", way)
 		home:SetAttribute("How", fate.how)
@@ -214,7 +219,7 @@ function SmashService.Clear(x: number, z: number, radius: number)
 end
 
 function SmashService.Open(x: number, z: number): boolean -- is there a hole in the roof up here?
-	return scene ~= nil and scene.open[`{x // TILE},{z // TILE}`] == true
+	return scene ~= nil and (scene.map.open or scene.open[`{x // TILE},{z // TILE}`] == true)
 end
 
 -- Opens the roof around this spot, in whole tiles. The sky shines in from now on.
@@ -411,7 +416,7 @@ function SmashService.Step(clock: number)
 			table.remove(now.falling, i)
 			for _, player in Players:GetPlayers() do
 				local root = Body.root(player)
-				if root and SmashService.Hit and root.Position.Y - CapsuleService.Threshold.Y < 7 then
+				if root and SmashService.Hit and root.Position.Y - Floor.at(root.Position) < 7 then
 					local x, z = toMap(root.Position)
 					if Smash.under(one.fate, x, z) then
 						SmashService.Hit(player, RunConfig.Shelf, "Shelf")

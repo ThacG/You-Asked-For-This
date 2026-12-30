@@ -1,0 +1,303 @@
+--!strict
+-- Builds the open places: real ground with hills and a sky above it, from a Field plan. Gives back the same map as Rooms does, so nothing
+-- else has to know the difference. Two things can be trusted here as well: mint leads home, and a mint door frame keeps hunters out.
+local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Field = require(script.Parent.Parent.Open.Field)
+local Floor = require(script.Parent.Parent.Floor)
+local Furniture = require(ReplicatedStorage.Run.Furniture)
+local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
+local ShopDress = require(script.Parent.ShopDress)
+local Soils = require(script.Parent.Parent.Open.Soils)
+
+local Outdoors = {}
+
+local INK, MINT, FRAME = Color3.fromHex("2A2A22"), Color3.fromHex("4FD6A0"), Color3.fromHex("2F8F68") -- neon burns brighter than its colour
+local POLE = Color3.fromHex("6E5238")
+local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
+local FEET = -0.1 -- where things stand, a hair below zero, as in every building
+local MARGIN = 72 -- how far the ground goes on behind the border
+local DEEP = 12 -- and how thick it is
+local VOXEL = 4
+local PORCH = 13.5 -- the door of a safe building, from its middle
+local DOOR = 8.6
+local TIDY = 0.12 -- solid cores stay this far inside the walls of a model
+local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
+
+local function ease(share: number): number
+	local t = math.clamp(share, 0, 1)
+	return t * t * (3 - 2 * t)
+end
+
+-- How far a point is away from the land. 0 on it.
+local function beyond(plan: Field.Plan, x: number, z: number): number
+	local best = math.sqrt(math.max(0, math.abs(x) - 20) ^ 2 + (if z > 0 then z else math.max(0, -z - 24)) ^ 2) -- the place of the capsule
+	for _, room in plan.rooms do
+		local box = room.box
+		local dx, dz = math.max(0, math.abs(x - box.x) - box.w / 2), math.max(0, math.abs(z - box.z) - box.d / 2)
+		best = math.min(best, math.sqrt(dx * dx + dz * dz))
+	end
+	return best
+end
+
+local function toLine(x: number, z: number, line: { number }): number
+	local dx, dz = line[3] - line[1], line[4] - line[2]
+	local t = math.clamp(((x - line[1]) * dx + (z - line[2]) * dz) / math.max(1, dx * dx + dz * dz), 0, 1)
+	return math.sqrt((x - line[1] - dx * t) ^ 2 + (z - line[2] - dz * t) ^ 2)
+end
+
+-- The ground itself. Everybody walks on it, so it is made here and not on the clients.
+local function earth(threshold: CFrame, plan: Field.Plan, height: (number, number) -> number, id: string)
+	Soils.Load(id)
+	local soil = Soils.Land[id]
+	local slots: { [string]: number } = {}
+	for name, one in Soils.List do
+		slots[name] = one.slot
+	end
+	local x1, x2, z2 = -20, 20, 0
+	for _, room in plan.rooms do
+		x1, x2, z2 = math.min(x1, room.box.x - room.box.w / 2), math.max(x2, room.box.x + room.box.w / 2), math.max(z2, room.box.z + room.box.d / 2)
+	end
+	local a, b = threshold * Vector3.new(-x2 - MARGIN, 0, -24 - MARGIN), threshold * Vector3.new(-x1 + MARGIN, 0, z2 + MARGIN)
+	local low = Vector3.new(math.min(a.X, b.X), threshold.Y - DEEP, math.min(a.Z, b.Z))
+	local high = Vector3.new(math.max(a.X, b.X), threshold.Y + 44, math.max(a.Z, b.Z))
+	local region = Region3.new(low, high):ExpandToGrid(VOXEL)
+	local size = region.Size / VOXEL
+	local from = region.CFrame.Position - region.Size / 2
+	local wide, tall, deep = math.round(size.X), math.round(size.Y), math.round(size.Z)
+
+	local paths = {}
+	for i, home in plan.homes do
+		local before = if i % 2 == 1 or i == 1 then nil else plan.homes[i - 1]
+		table.insert(paths, { if before then before.x + before.outX * 22 else 0, if before then before.z + before.outZ * 22 else 4, home.x + home.outX * 22, home.z + home.outZ * 22 })
+	end
+	local solid, kind = table.create(wide), table.create(wide)
+	for i = 1, wide do
+		local columns, kinds = table.create(tall), table.create(tall)
+		for j = 1, tall do
+			columns[j], kinds[j] = table.create(deep), table.create(deep)
+		end
+		for k = 1, deep do
+			local at = threshold:PointToObjectSpace(Vector3.new(from.X + (i - 0.5) * VOXEL, threshold.Y, from.Z + (k - 0.5) * VOXEL))
+			local x, z = -at.X, at.Z
+			local out = beyond(plan, x, z)
+			-- Dunes behind the border hide where the world ends.
+			local top = threshold.Y + FEET + height(x, z) * (1 - ease(out / 30)) + (if out > 9 then ease((out - 9) / 50) * (17 + math.noise(x / 60, z / 60, plan.seed % 97) * 16) else 0)
+			local name = soil.rest
+			local wobble = math.noise(x / 17, z / 17, 3.5) * 5
+			if out + wobble > 3 or (out == 0 and beyond(plan, x + 7, z) + beyond(plan, x - 7, z) + beyond(plan, x, z + 7) + beyond(plan, x, z - 7) > 5 + wobble) then
+				name = soil.edge
+			else
+				for _, room in plan.rooms do
+					local own = soil.zones[room.kind]
+					if own and math.abs(x - room.box.x) < room.box.w / 2 - 5 + wobble and math.abs(z - room.box.z) < room.box.d / 2 - 5 + wobble then
+						name = own
+					end
+				end
+				for _, line in paths do
+					if toLine(x + math.noise(z / 24, x / 40) * 9, z + math.noise(x / 24, z / 40, 5) * 9, line) < 3.4 then
+						name = soil.path
+					end
+				end
+			end
+			if out > 26 then
+				name = soil.rest
+			end
+			local slot = slots[name]
+			for j = 1, tall do
+				columns[j][k] = math.clamp((top - 2 - (from.Y + (j - 1) * VOXEL)) / VOXEL, 0, 1) -- measured: the surface is two studs above this
+				kinds[j][k] = slot
+			end
+		end
+		solid[i], kind[i] = columns, kinds
+	end
+	workspace.Terrain:WriteVoxelChannels(region, VOXEL, { SolidOccupancy = solid, SolidMaterialIndex = kind })
+end
+
+export type Options = { lamps: number?, sealed: boolean?, slick: boolean? }
+
+function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string): any
+	local layout = Field.of(id)
+	local plan: Field.Plan = layout.plan(seed)
+	local land, height = plan.land, plan.height
+	local random = Random.new(seed + 23)
+	ShopDress.Load()
+	local folder = Instance.new("Folder")
+	folder.Name = "ContractMap"
+	folder:SetAttribute("Seed", plan.seed)
+	folder:SetAttribute("Place", id)
+	folder:SetAttribute("Mood", id) -- clients set the light, see MoodController
+	folder:SetAttribute("Open", true) -- no roof and no walls
+	local function place(at: Vector3): CFrame
+		return threshold * CFrame.new(-at.X, at.Y + (if at.Z > 0 then height(at.X, at.Z) else 0), at.Z)
+	end
+	folder:SetAttribute("FloorY", threshold.Y + FEET)
+	folder:SetAttribute("Middle", threshold * CFrame.new(0, 0, layout.Half))
+	Floor.set(height)
+	folder.Destroying:Once(function()
+		Floor.set(nil)
+		workspace.Terrain:Clear()
+	end)
+	earth(threshold, plan, height, id)
+
+	local function group(name: string): Folder
+		local item = Instance.new("Folder")
+		item.Name, item.Parent = name, folder
+		return item
+	end
+	local function block(parent: Instance, name: string, size: Vector3, at: CFrame, color: Color3, props: { [string]: any }?): Part
+		local part = Instance.new("Part")
+		part.Name, part.Size, part.CFrame, part.Color = name, size, at, color
+		part.Anchored, part.Material = true, Enum.Material.SmoothPlastic
+		for key, value in props or {} :: { [string]: any } do
+			(part :: any)[key] = value
+		end
+		part.Parent = parent
+		return part
+	end
+	local shell = group("Shell")
+	local places: { Folder } = {}
+	for _, room in plan.rooms do
+		places[room.id] = group(room.kind)
+	end
+	-- The solid boxes of a model, and the model over them. Returns the first box, which carries the name.
+	local function piece(home: Instance, kind: string, at: CFrame, whole: boolean?): Part
+		local row, ready = Furniture.List[kind], ShopDress.Has(kind)
+		local color, first = Color3.fromHex(row.color), nil :: Part?
+		for i, solid in row.solids or {} do
+			local size = Vector3.new(solid[4], solid[5], solid[6])
+			-- Walls of a building stay visible inside the walls of the model, because the camera only stops at what it can see.
+			local part = block(home, if i == 1 then kind else "Solid", if whole and ready then size - Vector3.one * TIDY * 2 else size, at * CFrame.new(solid[1], solid[2], solid[3]), color, { Transparency = if ready and not whole then 1 else 0, CastShadow = not ready })
+			first = first or part
+		end
+		ShopDress.Put(home, kind, at)
+		return first :: Part
+	end
+
+	-- The border. Rocks all around, and something solid inside them.
+	local corners: { [string]: { any } } = {}
+	for _, edge in plan.border do
+		local angle = math.atan2(edge.outX, edge.outZ) + math.pi -- its front looks at the land
+		local lowest = math.huge
+		for off = -18, 18, 6 do
+			lowest = math.min(lowest, height(edge.x + math.abs(edge.outZ) * off, edge.z + math.abs(edge.outX) * off))
+		end
+		local at = threshold * CFrame.new(-(edge.x + edge.outX * land.reach / 2), FEET + lowest - 0.3, edge.z + edge.outZ * land.reach / 2) * CFrame.Angles(0, -angle, 0)
+		ShopDress.Put(shell, land.edge[random:NextInteger(1, #land.edge)], at)
+		block(shell, "Border", Vector3.new(if edge.outX == 0 then 41 else 1, 60, if edge.outX == 0 then 1 else 41), threshold * CFrame.new(-edge.x, 26, edge.z), INK, { Transparency = 1, CanQuery = false, CastShadow = false })
+		for _, side in { -1, 1 } do
+			local x, z = edge.x + math.abs(edge.outZ) * side * 20, edge.z + math.abs(edge.outX) * side * 20
+			local key = `{x},{z}`
+			corners[key] = corners[key] or { x = x, z = z, c = {} }
+			corners[key].c[`{edge.c},{edge.r}`] = (corners[key].c[`{edge.c},{edge.r}`] or Vector3.zero) + Vector3.new(edge.outX, 0, edge.outZ)
+		end
+	end
+	for _, corner in corners do
+		for _, out in corner.c do
+			if out.X ~= 0 and out.Z ~= 0 then -- the two edges of one square leave a gap here
+				local angle = math.atan2(out.X, out.Z) + math.pi
+				local at = threshold * CFrame.new(-(corner.x + out.X * land.reach * 0.42), FEET + height(corner.x, corner.z) - 0.8, corner.z + out.Z * land.reach * 0.42) * CFrame.Angles(0, -angle, 0)
+				ShopDress.Put(shell, land.edge[random:NextInteger(1, #land.edge)], at, Vector3.new(0.72, random:NextNumber(0.9, 1.12), 1))
+			end
+		end
+	end
+	local niche = layout.Niche
+	for _, side in { -1, 1 } do
+		block(shell, "Border", Vector3.new(1, 60, niche.d), threshold * CFrame.new(side * niche.w / 2, 26, -niche.d / 2), INK, { Transparency = 1, CanQuery = false, CastShadow = false })
+	end
+	block(shell, "Lid", Vector3.new(layout.Half * 2 + 2, 1, niche.d + 2), threshold * CFrame.new(0, 40, -niche.d / 2), INK, { Transparency = 1, CanQuery = false, CastShadow = false })
+
+	-- Everything that belongs to one model sits in one folder, so it can be smashed, see SmashService.
+	local homes: { Folder } = {}
+	for _, one in plan.pieces do
+		local home = Instance.new("Folder")
+		home.Name, home.Parent = "Thing", places[one.room]
+		local core = piece(home, one.kind, place(Vector3.new(one.x, FEET, one.z)) * CFrame.Angles(0, one.turn, 0))
+		for _, index in one.things do
+			homes[index] = home
+		end
+		local glow = Furniture.Glows[one.kind]
+		if glow then
+			local shine = Instance.new("PointLight")
+			shine.Color, shine.Range, shine.Brightness, shine.Shadows, shine.Parent = Color3.fromHex(glow[1]), glow[2], glow[3], false, core
+		end
+	end
+	local clutter = group("Litter")
+	for _, one in plan.litter do
+		ShopDress.Put(clutter, one.kind, place(Vector3.new(one.x, FEET - 0.05, one.z)) * CFrame.Angles(0, one.turn, 0), Vector3.one * one.scale, true)
+	end
+
+	-- Safe buildings: too narrow a door for anything that hunts, and a mint frame that says so.
+	local glow = { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false }
+	for _, one in plan.homes do
+		local at = place(Vector3.new(one.x, FEET, one.z)) * CFrame.Angles(0, -math.atan2(one.outX, one.outZ), 0)
+		piece(places[one.room], one.kind, at, true)
+		for _, side in { -1, 1 } do
+			block(places[one.room], "Frame", Vector3.new(0.3, DOOR, 1.3), at * CFrame.new(side * 2.86, DOOR / 2, PORCH), FRAME, glow)
+			local bulb = block(places[one.room], "Bulb", Vector3.new(0.8, 0.8, 0.8), at * CFrame.new(side * 9, 9.4, -2), Color3.fromHex("FFD08A"), { Material = Enum.Material.Neon, Shape = Enum.PartType.Ball, CanCollide = false, CanQuery = false, CastShadow = false })
+			local light = Instance.new("PointLight")
+			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC98A"), 26, 1.3, false, bulb
+		end
+		block(places[one.room], "Frame", Vector3.new(6, 0.3, 1.3), at * CFrame.new(0, DOOR - 0.15, PORCH), FRAME, glow)
+	end
+
+	-- Mint arrows, always the straight way home. And a light over the capsule that can be seen from everywhere.
+	local foot = layout.walk(plan, layout.Body.Player)
+	for _, room in plan.rooms do
+		for _ = 1, if room.wide and room.id > 1 then room.w * room.h else 0 do
+			local x, z = room.box.x + random:NextNumber(-0.42, 0.42) * room.box.w, room.box.z + random:NextNumber(-0.42, 0.42) * room.box.d
+			if random:NextNumber() < 0.42 and foot[math.round(z / layout.Step) * layout.Side + math.round((x + layout.Half) / layout.Step) + 1] then
+				local at = place(Vector3.new(x, FEET, z)) * CFrame.Angles(0, -math.atan2(-x, -z) + math.pi / 2, random:NextNumber(-0.05, 0.05)) -- its right hand points home
+				block(places[room.id], "SignPost", Vector3.new(0.45, 6.6, 0.45), at * CFrame.new(0, 3, 0), POLE, { CanCollide = false, CanQuery = false, Material = Enum.Material.Wood })
+				local board = block(places[room.id], "Exit", Vector3.new(4.6, 1.3, 0.3), at * CFrame.new(1.2, 5.6, 0), INK, LOOSE)
+				local tip = block(places[room.id], "Exit", Vector3.new(0.92, 0.92, 0.28), at * CFrame.new(3.5, 5.6, 0) * CFrame.Angles(0, 0, math.pi / 4), MINT, glow)
+				tip.Color = FRAME
+				for face, words in { [Enum.NormalId.Front] = "HOME", [Enum.NormalId.Back] = "HOME" } do
+					local gui = Instance.new("SurfaceGui")
+					gui.Name, gui.Face, gui.PixelsPerStud, gui.SizingMode = "Sign", face, 40, Enum.SurfaceGuiSizingMode.PixelsPerStud
+					gui.LightInfluence, gui.MaxDistance, gui.Parent = 0, 140, board
+					local label = Instance.new("TextLabel")
+					label.Size, label.Position, label.BackgroundTransparency = UDim2.fromScale(0.86, 0.8), UDim2.fromScale(0.05, 0.1), 1
+					label.Text, label.TextColor3, label.TextScaled, label.FontFace, label.Parent = words, MINT, true, FONT, gui
+				end
+			end
+		end
+	end
+	local beacon = block(shell, "Beacon", Vector3.new(150, 1.6, 1.6), threshold * CFrame.new(0, 88, -10) * CFrame.Angles(0, 0, math.pi / 2), FRAME, { Shape = Enum.PartType.Cylinder, Material = Enum.Material.Neon, Transparency = 0.45, CanCollide = false, CanQuery = false, CastShadow = false })
+	beacon:SetAttribute("Home", true)
+
+	for _, spot in plan.food do
+		local at = Vector3.new(spot.x, FEET, spot.z)
+		if ShopDress.Has("Feed") then
+			ShopDress.Put(places[spot.room], "Feed", place(at) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
+		else
+			block(places[spot.room], "Food", Vector3.new(3, 0.4, 3), place(at), Color3.fromHex("F7D038"), LOOSE)
+		end
+	end
+
+	-- What only this place has. PlaceService makes it work.
+	local gadgets: { any } = {}
+	for i, one in Gadgets.place(id, plan, layout, plan.seed) do
+		local out = Vector3.new(one.outX, 0, one.outZ)
+		local face = CFrame.Angles(0, math.atan2(-one.outX, one.outZ), 0)
+		local on = homes[one.thing :: number]:FindFirstChild(plan.things[one.thing :: number].kind) :: BasePart
+		on:SetAttribute("Gadget", one.kind) -- clients light it, see PlaceController
+		CollectionService:AddTag(on, "PlaceGadget")
+		gadgets[i] = { part = on, at = one, stand = place(Vector3.new(one.x, 0, one.z) + out * 3) * face, name = land.zones[plan.rooms[one.room].kind].name }
+	end
+
+	local loot = {}
+	for _, spot in plan.loot do
+		table.insert(loot, Vector3.new(spot.x, 1.1, spot.z))
+	end
+	return {
+		folder = folder, place = place, loot = loot, plan = plan, layout = layout, homes = homes, roofs = {}, top = 30, open = true,
+		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
+		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
+		seconds = plan.seconds, lootShare = 2.5, calm = true, float = 12,
+		id = id, gadgets = gadgets, rooms = places,
+	}
+end
+
+return Outdoors

@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
+local Floor = require(script.Parent.Parent.Floor)
 local Giant = require(script.Parent.Parent.Creatures.Giant)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
@@ -54,7 +55,7 @@ end
 
 local function low(near: Near): boolean -- its feet touch the floor
 	local humanoid = Body.humanoid(near.player)
-	return near.root.Position.Y - CapsuleService.Threshold.Y < (if humanoid then humanoid.HipHeight + near.root.Size.Y / 2 else 3) + 1.2
+	return near.root.Position.Y - Floor.at(near.root.Position) < (if humanoid then humanoid.HipHeight + near.root.Size.Y / 2 else 3) + 1.2
 end
 
 -- Something on the floor. Clients draw it, and never right in front of the doors.

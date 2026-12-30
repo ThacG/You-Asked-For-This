@@ -177,6 +177,13 @@ RunText.Notices = {
 	Lit = { "YOU MADE FIRE", "Nothing comes near it. For 20 seconds.", "good" },
 	RunOver = { "RUN OVER", "Get off the road when it honks.", "danger" },
 	Cab = { "TAXI!", "Stand clear. It does not stop for anybody.", "good" },
+	StormSoon = { "SANDSTORM!", "Get into a safe building, or hold on to your hat.", "warn" },
+	StormOver = { "CLEAR SKIES", "You can see again. So can they.", "info" },
+	StormBuried = { "CLEAR SKIES", "The storm buried something new. Look for spades.", "good" },
+	Chest = { "TREASURE!", "%s dug up a chest. Carry it home, all of it.", "good" },
+	DugLoot = { "BURIED LOOT", "Somebody hid this from the taxman.", "good" },
+	DugBones = { "OLD BONES", "Employee of the month, 1974.", "info" },
+	Scorpions = { "SCORPIONS!", "You dug up their living room. It was loud, too.", "warn" },
 	TideSoon = { "THE HORN!", "The sea comes in. Get a board or climb up.", "warn" },
 	Gifts = { "WASHED UP", "The sea left something in the sand.", "good" },
 	Surfing = { "SURF'S UP", "You are fast until the water goes.", "good" },
@@ -376,6 +383,7 @@ RunText.PlaceTips = {
 	Museum = { "Jump over low beams. Wait for tall ones.", "A beam rings the alarm. Everything hears it.", "Yellow fuse boxes switch the beams off." },
 	Circus = { "Climb into a cannon. It fires over the walls.", "Land on a monster and it sees stars.", "The rings on the ground show who lands where." },
 	Castle = { "Catapults throw what you hold to the capsule.", "It lands loudly. Somebody will come and look.", "Fire away, then run home with empty hands." },
+	Desert = { "Dig where a spade stands. Treasure, or trouble.", "Digging is loud. Listen while you dig.", "Storm coming? Hide in a safe building.", "After a storm there is something new to dig up." },
 	Forest = { "Light a campfire. Hunters stay away from it.", "A fire burns for 20 seconds. Stay close to it.", "Fire does not stop what they throw." },
 } :: { [string]: { string } }
 

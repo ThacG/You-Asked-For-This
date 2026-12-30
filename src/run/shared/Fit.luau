@@ -31,6 +31,8 @@ Fit.Rows = {
 		Museum = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Circus = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Castle = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		-- Under the open sky. The lamp is the sun, and what is too big for a building walks about at full size.
+		Desert = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 	},
 	Monsters = {
 		Dinosaur = { high = 12, wide = 6, least = 0.6, needs = "Ground", power = 2 },

@@ -8,8 +8,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local PlaceList = require(game:GetService("ReplicatedStorage").Run.Places)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
+local Lands = require(script.Parent.Parent.Open.Lands)
 local Lanes = require(script.Parent.Parent.Backrooms.Lanes)
 local Maze = require(script.Parent.Parent.Backrooms.Maze)
+local Outdoors = require(script.Parent.Outdoors)
 local ShopDress = require(script.Parent.ShopDress)
 local Styles = require(script.Parent.Styles)
 local Themes = require(script.Parent.Parent.Backrooms.Themes)
@@ -106,6 +108,9 @@ end
 export type Options = { lamps: number?, sealed: boolean?, slick: boolean? }
 
 function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: string): any
+	if Lands.List[id] then -- no rooms at all
+		return Outdoors.Build(threshold, seed, options, id)
+	end
 	local want: Options = options or {}
 	local working = want.lamps or 1
 	local style, theme = Styles.List[id], Themes.List[id]

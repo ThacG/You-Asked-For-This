@@ -22,6 +22,9 @@ Places.List = {
 	-- Get in, and it fires you over the walls to another one. high: the top of the way. squash: whoever stands this close to where you land is stunned.
 	Circus = { only = "Cannons", least = 6, apart = 40, fuse = 1.2, flight = 2.3, high = 40, rest = 9, squash = 7, stun = 5, loud = 70 },
 	-- Throws what you hold to the capsule doors. It lands loudly.
+	-- Mounds to dig up: one chest, some loot, and nests nobody should have opened. A storm blinds everybody and covers some of them again.
+	-- blind: how far hunters see in it. slow: how you walk against it. fills: how many mounds it covers. blows: seconds between things that fly.
+	Desert = { only = "Dig", least = 9, hold = 2.2, loud = 60, loot = 5, nests = 2, sting = 10, first = 75, warn = 6, lasts = 20, every = 95, blind = 0.45, slow = 0.82, fills = 4, blows = 1.6 },
 	Castle = { only = "Catapults", least = 6, flight = 2.8, high = 46, rest = 3, loud = 60, near = 9, far = 15, wide = 9 },
 } :: { [string]: Place }
 

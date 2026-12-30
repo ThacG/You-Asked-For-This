@@ -13,7 +13,7 @@ LOCAL = ROOT / "assets/.local/CapsuleRun"
 FOLDER = "doubleg_run"
 SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": "Window/models", "FilmPieces": "Film/models", "ShopPieces": "Shop/models", "SmashPieces": "Smash/models", "OfficePieces": "Office/models",
         "SchoolPieces": "School/models", "HospitalPieces": "Hospital/models", "PrisonPieces": "Prison/models", "MansionPieces": "Mansion/models", "StationPieces": "Station/models", "ForestPieces": "Forest/models", "CityPieces": "City/models", "BeachPieces": "Beach/models", "MuseumPieces": "Museum/models",
-        "CircusPieces": "Circus/models", "CastlePieces": "Castle/models"}
+        "CircusPieces": "Circus/models", "CastlePieces": "Castle/models", "DesertPieces": "Desert/models"}
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
 sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts")]
 from dress import item, mesh_bytes

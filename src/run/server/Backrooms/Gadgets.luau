@@ -12,7 +12,7 @@ export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: n
 local STAND = 3 -- how far in front of it people stand
 
 -- Places whose special thing is a piece of furniture, and what it becomes.
-local FURNITURE = { Fires = { "CampFire", "Fire" }, Tide = { "SurfRack", "Surf" }, Cannons = { "CircusCannon", "Cannon" }, Catapults = { "Catapult", "Catapult" } } :: { [string]: { string } }
+local FURNITURE = { Fires = { "CampFire", "Fire" }, Tide = { "SurfRack", "Surf" }, Cannons = { "CircusCannon", "Cannon" }, Catapults = { "Catapult", "Catapult" }, Dig = { "DigMound", "Dig" } } :: { [string]: { string } }
 
 local function reach(layout: any, foot: { [number]: number }, x: number, z: number): boolean
 	local column, row = math.round((x + layout.Half) / layout.Step), math.round(z / layout.Step)
@@ -207,6 +207,22 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 		return list
 	end
 	return {}
+end
+
+-- What a mound hides when a storm made it.
+function Gadgets.hoard(random: Random): string
+	local roll = random:NextNumber()
+	return if roll < 0.62 then "Loot" elseif roll < 0.8 then "Nest" else "Bones"
+end
+
+-- What every mound hides: one chest, some loot, a few nests, and old bones in the rest.
+function Gadgets.hoards(count: number, seed: number, row: Places.Place): { string }
+	local list = { "Chest" }
+	for i = 2, count do
+		list[i] = if i <= 1 + row.loot then "Loot" elseif i <= 1 + row.loot + row.nests then "Nest" else "Bones"
+	end
+	Random.new(seed + 911):Shuffle(list)
+	return list
 end
 
 -- Doorways with a beam in them. Low ones are for jumping, the others blink.

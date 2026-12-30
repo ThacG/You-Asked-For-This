@@ -1,6 +1,6 @@
 --!strict
--- Are the special things of every place where people can use them? Maze: with of(). furniture: Furniture.List.
-return function(Maze: any, Gadgets: any, Places: any, Contract: any, RunText: any, Fit: any, Smash: any, Furniture: any): string
+-- Are the special things of every place where people can use them? ids: the places to look at. of: the generator of a place.
+return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any, Contract: any, RunText: any, Fit: any, Smash: any, Furniture: any): string
 	local failed: { string }, checks, notes = {}, 0, {}
 	local function check(rule: string, pass: boolean)
 		checks += 1
@@ -23,8 +23,8 @@ return function(Maze: any, Gadgets: any, Places: any, Contract: any, RunText: an
 	for kind, row in Furniture.List do
 		check(`{kind} breaks like itself`, Smash.Class[kind] == row.class)
 	end
-	for _, id in { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City", "Beach", "Museum", "Circus", "Castle" } do
-		local maze, row = Maze.of(id), Places.List[id]
+	for _, id in ids do
+		local maze, row = of(id), Places.List[id]
 		local fewest, most, near = math.huge, 0, math.huge
 		for seed = 1, 25 do
 			local plan = maze.plan(seed)
@@ -54,8 +54,16 @@ return function(Maze: any, Gadgets: any, Places: any, Contract: any, RunText: an
 				for i in plan.shifts do
 					check(`a lever on both sides of gate`, levers[i] == 2)
 				end
-			elseif row.only == "Hides" or row.only == "Fires" or row.only == "Traffic" or row.only == "Tide" or row.only == "Cannons" or row.only == "Catapults" then
+			elseif row.only == "Hides" or row.only == "Fires" or row.only == "Traffic" or row.only == "Tide" or row.only == "Cannons" or row.only == "Catapults" or row.only == "Dig" then
 				check(`{#list} of {row.least} in {id}`, #list >= row.least)
+				if row.only == "Dig" then
+					local hoards, count = Gadgets.hoards(#list, seed, row), {}
+					for i, what in hoards do
+						count[what] = (count[what] or 0) + 1
+						check("the same hoards again", Gadgets.hoards(#list, seed, row)[i] == what)
+					end
+					check("one chest, some loot, some nests", count.Chest == 1 and count.Loot == row.loot and count.Nest == row.nests)
+				end
 			elseif row.only == "Lasers" then
 				check(`{#list} of {row.count} in {id}`, #list >= row.count - 1)
 				local beams, low = Gadgets.beams(plan, seed, row.share), 0

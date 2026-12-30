@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
+local Floor = require(script.Parent.Parent.Floor)
 local Problems = require(ReplicatedStorage.Run.Problems)
 local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
@@ -171,7 +172,7 @@ function acts.Swap(now, _, _, first)
 		local to = places[order[i]]
 		if #list == 1 then
 			local spot = elsewhere(now, one.root.Position)
-			to = if spot then CFrame.new(spot.X, one.root.Position.Y, spot.Z) * one.root.CFrame.Rotation else to
+			to = if spot then CFrame.new(spot.X, one.root.Position.Y + Floor.at(spot) - Floor.at(one.root.Position), spot.Z) * one.root.CFrame.Rotation else to
 		end
 		(one.player.Character :: Model):PivotTo(to)
 		one.root.AssemblyLinearVelocity = Vector3.zero

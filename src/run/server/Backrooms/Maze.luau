@@ -901,6 +901,7 @@ local function populate(plan: Plan, random: Random, foot: { [number]: number }):
 	plan.seconds = math.ceil(math.max(need, Maze.Seconds[1]) / 10) * 10
 	return if plan.seconds > Maze.Seconds[2] then "too far for the clock" else nil
 end
+Maze.populate = populate
 
 function Maze.attempt(seed: number, try: number, theme: Themes.Theme?): (Plan?, string?)
 	local random = Random.new(seed * 64 + try)

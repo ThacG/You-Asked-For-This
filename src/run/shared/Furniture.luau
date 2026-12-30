@@ -1,11 +1,13 @@
 --!strict
 -- Every piece of furniture in the themed places: how big it is in studs, how it breaks and what it is made of. The server plans with the
 -- sizes, Smash with the class, and clients with the material. The older places have their own lists in Layout, Maze and Smash.
+local OpenPieces = require(script.Parent.OpenPieces)
+
 local Furniture = {}
 
 export type Class = "Light" | "Firm" | "Tall" | "Fixed"
 export type Made = "Metal" | "Wood" | "Glass" | "Cloth" | "Paper"
-export type Row = { w: number, d: number, h: number, class: Class, made: Made, color: string }
+export type Row = { w: number, d: number, h: number, class: Class, made: Made, color: string, solids: { { number } }? } -- solids: only in the open places
 
 local function row(w: number, d: number, h: number, class: Class, made: Made, color: string): Row
 	return { w = w, d = d, h = h, class = class, made = made, color = color }
@@ -81,6 +83,12 @@ Furniture.List = {
 	BannerStand = row(3, 3, 9.6, "Light", "Cloth", "E03A30"), IronBrazier = row(3, 3, 5.6, "Light", "Metal", "2A313B"), Mantlet = row(8, 3, 6.8, "Tall", "Wood", "A66B3D"), HayBale = row(5, 4, 3.8, "Light", "Paper", "E2C184"),
 	Stocks = row(7, 3, 6, "Firm", "Wood", "8A5C42"), SupplySacks = row(6, 4, 4, "Light", "Cloth", "D9B98A"), CannonBalls = row(4, 4, 3.2, "Light", "Metal", "2A313B"),
 } :: { [string]: Row }
+
+for kind, one in OpenPieces do
+	if not Furniture.List[kind] then
+		Furniture.List[kind] = one
+	end
+end
 
 -- Pieces that give light: colour, how far, how bright. It goes out when they break.
 Furniture.Glows = {

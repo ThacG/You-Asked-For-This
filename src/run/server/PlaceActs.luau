@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Body = require(script.Parent.Body)
 local CapsuleService = require(script.Parent.Services.CapsuleService)
 local CreatureService = require(script.Parent.Services.CreatureService)
+local Floor = require(script.Parent.Floor)
 local Gadgets = require(script.Parent.Backrooms.Gadgets)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local Places = require(ReplicatedStorage.Run.Places)
@@ -20,7 +21,7 @@ return function(tools: any): { [string]: any }
 
 	local function feet(player: Player, root: BasePart): number -- above the floor
 		local humanoid = Body.humanoid(player)
-		return root.Position.Y - CapsuleService.Threshold.Y - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)
+		return root.Position.Y - Floor.at(root.Position) - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)
 	end
 
 	-- Beach -------------------------------------------------------------------------------------------------------
@@ -208,7 +209,7 @@ return function(tools: any): { [string]: any }
 			local row = now.row
 			tools.rest(now, index, row.rest)
 			local starts = workspace:GetServerTimeNow() + row.fuse
-			local up = root.Position.Y - CapsuleService.Threshold.Y - feet(player, root) -- how high their middle is when they stand
+			local up = root.Position.Y - Floor.at(root.Position) - feet(player, root) -- how high their middle is when they stand
 			-- Not into the mouth of the other one, but in front of it.
 			local at = other.stand * CFrame.new(0, up, 0) * CFrame.Angles(0, math.pi, 0)
 			local thing = now.map.plan.things[spot.at.thing]

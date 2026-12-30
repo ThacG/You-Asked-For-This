@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
+local Floor = require(script.Parent.Parent.Floor)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
@@ -46,7 +47,7 @@ end
 -- Flat on the floor. Outside that is the shop floor, inside the capsule's own.
 local function lay(one: Fallen, at: CFrame)
 	release(one)
-	local ground = if CapsuleService.Contains(at.Position) then CapsuleService.Origin.Y else CapsuleService.Threshold.Y
+	local ground = if CapsuleService.Contains(at.Position) then CapsuleService.Origin.Y else Floor.at(at.Position)
 	local _, turn = at:ToOrientation()
 	one.root.Anchored = true
 	one.at = CFrame.new(at.X, ground + 0.65, at.Z) * CFrame.Angles(0, turn, 0)

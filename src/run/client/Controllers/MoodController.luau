@@ -15,6 +15,7 @@ local Kit = require(Client:WaitForChild("Kit"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local SceneryController = require(script.Parent:WaitForChild("SceneryController"))
 local State = require(Client:WaitForChild("State"))
+local Weather = require(Client:WaitForChild("Weather"))
 
 local MoodController = {}
 
@@ -69,12 +70,15 @@ local lights: { [Player]: { head: BasePart, light: SpotLight } } = {}
 local mine: Part?
 local drawTorch: () -> () = function() end
 
+local OPEN = {} :: { [string]: any } -- stands for the sky of an open place, which Weather looks after
+
 -- You only notice how loud the lamps were when they stop.
 local function drone()
-	local mood = shop and MOODS[shop:GetAttribute("Mood") or ""]
-	local file = if mood and worn == mood.day then mood.drone else nil
+	local name = shop and shop:GetAttribute("Mood") or ""
+	local mood, open = MOODS[name], Weather.Places[name]
+	local file = if mood and worn == mood.day then mood.drone elseif open and worn == OPEN then open.drone else nil
 	if file and not hum then
-		local sound = Sfx.make(file, (mood :: Mood).loud or 0.25)
+		local sound = Sfx.make(file, (mood or open).loud or 0.25)
 		sound.Looping = true
 		sound:Play()
 		hum = sound
@@ -86,12 +90,16 @@ end
 
 local function dress()
 	local docked, mood = SceneryController.Docked(), shop and MOODS[shop:GetAttribute("Mood") or ""]
-	local want: { [string]: any }? = if Players.LocalPlayer:GetAttribute("InCinematic") then nil elseif not docked or not workspace:FindFirstChild("ContractMap") then FLIGHT elseif shop then (if dark then PITCH elseif not mood then NIGHT elseif closedAt and os.clock() - closedAt > 2 then mood.dusk else mood.day) else nil
-	local fog = shop ~= nil and want ~= nil and want ~= FLIGHT and shop:GetAttribute("Fog") == true
+	local want: { [string]: any }? = if Players.LocalPlayer:GetAttribute("InCinematic") then nil elseif not docked or not workspace:FindFirstChild("ContractMap") then FLIGHT elseif shop then (if shop:GetAttribute("Open") then OPEN elseif dark then PITCH elseif not mood then NIGHT elseif closedAt and os.clock() - closedAt > 2 then mood.dusk else mood.day) else nil
+	local fog = shop ~= nil and want ~= nil and want ~= FLIGHT and want ~= OPEN and shop:GetAttribute("Fog") == true
 	if want == worn and fog == misty then
 		return
 	end
 	worn, misty = want, fog
+	SceneryController.Open(want == OPEN)
+	if want ~= OPEN then
+		Weather.clear()
+	end
 	if want and fog then -- a grey wall that comes along with you
 		want = table.clone(want)
 		want.FogStart, want.FogEnd, want.FogColor = 4, 52, want.FogColor:Lerp(Color3.fromRGB(150, 158, 160), 0.42)
@@ -109,6 +117,18 @@ local function dress()
 		before = old
 	end
 	drone()
+end
+
+-- The sky moves all the time, so it is drawn and not switched.
+local function drawSky(dt: number)
+	local map = shop
+	if worn ~= OPEN or not map then
+		return
+	end
+	local now = workspace:GetServerTimeNow()
+	local at, lasts = map:GetAttribute("StormAt") :: number?, map:GetAttribute("StormLasts") :: number?
+	local storm = if at then math.clamp((now - at + 2.5) / 3.5, 0, 1) * math.clamp((at + (lasts or 0) - now) / 2.5, 0, 1) else 0
+	Weather.draw(map:GetAttribute("Mood") :: string, if closedAt then math.clamp((os.clock() - closedAt) / 25, 0, 1) else 0, dark, if map:GetAttribute("Fog") then 1 else 0, storm, dt)
 end
 
 -- Any map can be dark all night, or only while the power is out.
@@ -262,7 +282,7 @@ end
 
 -- Everyone has a lamp on their head. Your own follows your eyes, the others follow their heads.
 local function drawHeadlamps()
-	local on = worn ~= nil and worn ~= FLIGHT
+	local on = worn ~= nil and worn ~= FLIGHT and (worn ~= OPEN or Weather.Dim > 0.35)
 	for _, player in Players:GetPlayers() do
 		local character = player.Character
 		local head = character and character:FindFirstChild("Head") :: BasePart?
@@ -417,6 +437,7 @@ function MoodController.Start()
 	RunService.PreRender:Connect(function(dt)
 		local beasts = hunters()
 		dress()
+		drawSky(dt)
 		drawHeadlamps()
 		drawFear(dt, beasts)
 		wait += dt

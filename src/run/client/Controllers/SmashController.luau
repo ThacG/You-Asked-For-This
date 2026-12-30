@@ -15,7 +15,7 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local SmashController = {}
 
 -- wreck: what stays. size: how big that model is. bits: what jumps out of it, on top of the goods that stood there.
-type Look = { wreck: string?, size: Vector3?, bits: { string }, sound: string }
+type Look = { wreck: string?, size: Vector3?, bits: { string }, sound: string, lies: boolean? } -- lies: once it has fallen, it stays there
 local METAL, WOOD = { "ChunkPanel", "ChunkPost", "ChunkBoard" }, { "ChunkPlank", "ChunkPlank", "ChunkCrate" }
 local LOOKS = {
 	Shelf = { wreck = "WreckShelf", size = Vector3.new(18, 1, 8), bits = { "ChunkBoard", "ChunkPost", "ChunkBoard" }, sound = "SmashShelf" },
@@ -61,6 +61,8 @@ local MADE = {
 	Wood = { wreck = "WreckDesk", size = Vector3.new(9, 1, 6), bits = { "ChunkPlank", "ChunkPlank", "ChunkCrate", "ChunkPlank" }, sound = "SmashWood" },
 	Glass = { wreck = "WreckFridge", size = Vector3.new(8, 1, 7), bits = { "ChunkGlass", "ChunkGlass", "ChunkPanel", "ChunkGlass", "ChunkGlass" }, sound = "SmashGlass" },
 	Cloth = { bits = { "ChunkPlank", "ChunkBox", "ChunkPost" }, sound = "SmashWood" },
+	Stone = { wreck = "WreckRubble", size = Vector3.new(12, 1, 7), bits = { "ChunkWallA", "ChunkWallB", "ChunkWallC", "ChunkWallB", "ChunkWallA" }, sound = "SmashWall" },
+	Plant = { bits = { "ChunkPlank", "ChunkPlank" }, sound = "SmashWood" },
 	Paper = { wreck = "WreckBoxes", size = Vector3.new(5, 1, 5), bits = PAPERS, sound = "SmashWood" },
 } :: { [string]: Look }
 
@@ -185,15 +187,27 @@ local function near(at: Vector3): number
 	return (workspace.CurrentCamera.CFrame.Position - at).Magnitude
 end
 
+local function toppled(job: Job, t: number): CFrame
+	local deep, high = job.size.Z, job.size.Y
+	local slide = (job.land - job.at).Magnitude - deep / 2 - high / 2
+	local edge = CFrame.lookAlong(job.at + job.way * deep / 2, job.way)
+	return edge * CFrame.new(0, 0, -slide * t) * CFrame.Angles(-math.pi / 2 * t ^ 2.2, 0, 0) * edge:Inverse()
+end
+
 -- The goods jump out along the way it fell, the wreck stays.
 local function land(job: Job, late: boolean)
 	job.done = true
-	for _, piece in job.pieces do
-		piece.part:Destroy()
-	end
 	local look, floor = job.look, job.land.Y
+	local lies = look.lies and job.how == "Topple"
+	for _, piece in job.pieces do
+		if lies then
+			piece.part.CFrame = toppled(job, 1) * piece.at
+		else
+			piece.part:Destroy()
+		end
+	end
 	local side = job.way:Cross(Vector3.yAxis)
-	if look.wreck and look.size then
+	if look.wreck and look.size and not lies then
 		local long, deep = job.size.X, if job.how == "Topple" then job.size.Y else job.size.Z
 		local turn = if job.how == "Throw" then CFrame.Angles(0, random:NextNumber(0, 6), 0) elseif job.how == "Topple" then CFrame.lookAlong(Vector3.zero, -job.way) else CFrame.lookAlong(Vector3.zero, if job.alongX then Vector3.zAxis else Vector3.xAxis)
 		local at = CFrame.new(job.land + Vector3.yAxis * 0.02) * turn
@@ -243,10 +257,7 @@ local function draw(now: number, dt: number)
 				local up = math.clamp(1 + (now - job.starts) / math.min(job.held, 0.8), 0, 1)
 				move = CFrame.new(job.at + Vector3.new(math.sin(now * 41) * 0.12 * up, HELD * up * up, math.cos(now * 37) * 0.12 * up)) * CFrame.Angles(0, 0, math.sin(now * 23) * 0.05 * up) * CFrame.new(-job.at)
 			elseif job.how == "Topple" then
-				local deep, high = job.size.Z, job.size.Y
-				local slide = (job.land - job.at).Magnitude - deep / 2 - high / 2
-				local edge = CFrame.lookAlong(job.at + job.way * deep / 2, job.way)
-				move = edge * CFrame.new(0, 0, -slide * t) * CFrame.Angles(-math.pi / 2 * t ^ 2.2, 0, 0) * edge:Inverse()
+				move = toppled(job, t)
 			else
 				local high = 6 * 4 * t * (1 - t) + (if job.held > 0 then HELD * (1 - t) else 0)
 				local middle = CFrame.new(job.at + Vector3.yAxis * job.size.Y / 2)
@@ -296,8 +307,14 @@ local function broken(home: Instance)
 	home.ChildAdded:Connect(function(late) -- streamed in after it broke
 		task.defer(late.Destroy, late)
 	end)
+	local row = Furniture.List[kind]
+	local look: Look = (office and OFFICE[kind]) or (row and kind ~= "Pillar" and MADE[row.made]) or LOOKS[kind] or PLAIN
+	if row and row.solids and row.class == "Tall" then -- a tree or a cactus lies where it fell
+		look = table.clone(look)
+		look.lies = true
+	end
 	table.insert(jobs, {
-		home = home, look = (office and OFFICE[kind]) or (Furniture.List[kind] and kind ~= "Pillar" and MADE[Furniture.List[kind].made]) or LOOKS[kind] or PLAIN, how = how, starts = starts, lasts = if how == "Topple" then 0.55 elseif how == "Throw" then 0.6 else 0, at = at, land = spot, way = if way.Magnitude > 0.1 then way.Unit else Vector3.zAxis,
+		home = home, look = look, how = how, starts = starts, lasts = if how == "Topple" then 0.55 elseif how == "Throw" then 0.6 else 0, at = at, land = spot, way = if way.Magnitude > 0.1 then way.Unit else Vector3.zAxis,
 		size = size, pieces = list, goods = goods, axis = random:NextUnitVector(), alongX = core == nil or core.Size.X >= core.Size.Z, held = (home:GetAttribute("Held") or 0) :: number, done = false,
 	})
 end

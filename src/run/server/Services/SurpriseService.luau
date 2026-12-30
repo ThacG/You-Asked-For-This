@@ -8,6 +8,7 @@ local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
 local Fit = require(ReplicatedStorage.Run.Fit)
+local Floor = require(script.Parent.Parent.Floor)
 local Ledger = require(script.Parent.Parent.Ledger)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
@@ -46,7 +47,7 @@ local function flat(a: Vector3, b: Vector3): number
 end
 
 local function floorOf(at: Vector3): Vector3
-	return Vector3.new(at.X, CapsuleService.Threshold.Y, at.Z)
+	return Vector3.new(at.X, Floor.at(at), at.Z)
 end
 
 -- A free spot that is a walk away from everybody, but not at the other end of the world.

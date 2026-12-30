@@ -13,6 +13,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 		end
 	end
 	local DT = 1 / 20
+	local HUNT = Layout.Hunt or { sight = 1, pace = 1 } -- see Lands
 	local BREAKS = { Light = true, Firm = true, Tall = true }
 	local walls: { [any]: any } = {}
 
@@ -51,7 +52,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 		local random = Random.new(seed * 7 + (if clever then 1 else 0))
 		local noises = Stimuli.new()
 		local me = { id = 1, x = place.steps[2].x, z = place.steps[2].z, speed = 0, crouched = false, lookX = 0, lookZ = 1, high = 0 }
-		local world = { floor = place.floor, now = 0, people = { me }, noises = noises, crew = crew or 1, depth = depth, food = plan.food, hides = plan.hides, spots = place.spots, rooms = place.rooms, lures = {} }
+		local world = { floor = place.floor, now = 0, people = { me }, noises = noises, crew = crew or 1, depth = depth, food = plan.food, hides = plan.hides, spots = place.spots, rooms = place.rooms, lures = {}, sight = HUNT.sight }
 		local minds = {}
 		local count = if row.count then row.count(crew or 1, depth) else 1
 		for i = 1, count do
@@ -186,7 +187,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 			for i, mind in minds do
 				local x, z, mode = mind.x, mind.z, mind.mode
 				local still = row.shy and Hunter.watched(mind, world)
-				Hunter.move(mind, world, DT)
+				Hunter.move(mind, world, DT * HUNT.pace)
 				if mode == "Windup" and not mind.counted then
 					mind.counted, warned[mind] = true, now
 					result.attacks += 1
@@ -261,7 +262,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 			check(`{name}: still while somebody looks, {moved}`, moved == 0)
 		end
 		local health = sum.careless * Kinds.Hurts[Kinds.List[name].attack.why][1]
-		check(`{name} is a danger, {health} health in two minutes`, health >= 25 and health <= 300)
+		check(`{name} is a danger, {health} health in two minutes`, health >= (if Layout.Hunt then 18 else 25) and health <= 300) -- open ground has a way out on every side
 		check(`{name} can be beaten, {sum.clever} hits instead of {sum.careless}`, sum.clever <= sum.careless * 0.6)
 		check(`{name} is worse further down, {sum.deep} against {sum.careless}`, sum.deep >= sum.careless * 0.6)
 	end

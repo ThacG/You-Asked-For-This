@@ -6,6 +6,7 @@ local Players = game:GetService("Players")
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
+local Floor = require(script.Parent.Parent.Floor)
 local Giant = require(script.Parent.Parent.Creatures.Giant)
 local SmashService = require(script.Parent.SmashService)
 
@@ -89,7 +90,7 @@ local function hurt(one: Live, clock: number)
 		if root and not CapsuleService.Contains(root.Position) and StrikeService.Hit then
 			local x, z = toMap(root.Position)
 			local humanoid = Body.humanoid(player)
-			local high = root.Position.Y - CapsuleService.Threshold.Y - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)
+			local high = root.Position.Y - Floor.at(root.Position) - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)
 			if CLOSE[one.strike.kind] and CreatureService.Warm(x, z) then -- it does not jump into a fire
 				continue
 			end

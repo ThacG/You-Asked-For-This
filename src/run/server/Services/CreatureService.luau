@@ -11,6 +11,7 @@ local Cat = require(script.Parent.Parent.Creatures.Cat)
 local Chicken = require(script.Parent.Parent.Creatures.Chicken)
 local Dinosaur = require(script.Parent.Parent.Creatures.Dinosaur)
 local Fit = require(game:GetService("ReplicatedStorage").Run.Fit)
+local Floor = require(script.Parent.Parent.Floor)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local Hunter = require(script.Parent.Parent.Creatures.Hunter)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
@@ -31,7 +32,7 @@ local CLATTER = 70 -- how far a dropped item is heard
 type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number }
 type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean?, pace: number?, sight: number?, loud: number? } -- the last three are factors, see Problems
 type Size = { id: string, form: string, scale: number } -- from Fit
-type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists }
+type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists, hunt: { sight: number, pace: number } } -- hunt: from Lands, for open ground
 local scene: Scene?
 -- Every monster that can hunt, and everything that can be caught: its brain, how high its bubble floats. Sizes are in Fit.
 local TARGETS = { Chicken = { brain = Chicken, tall = 4.4 }, Cat = { brain = Cat, tall = 5.2 } } :: { [string]: { brain: any, tall: number } }
@@ -154,7 +155,7 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	home.hop = hop
 	local new: Scene = {
 		map = map, now = 0, noises = noises, open = false, caught = false, held = false, cryAt = 8, twists = table.clone(odd),
-		prey = hatch(target, quarry.brain, prey, home, quarry.tall, map, size or 1), hunters = {}, fakes = {},
+		prey = hatch(target, quarry.brain, prey, home, quarry.tall, map, size or 1), hunters = {}, fakes = {}, hunt = Layout.Hunt or { sight = 1, pace = 1 },
 	}
 	scene = new
 	CreatureService.Bring(monster or { id = "Dinosaur", form = "Whole", scale = 1 }, seed)
@@ -182,6 +183,7 @@ function CreatureService.Bring(want: Size, seed: number)
 	local function world(): Brain.World
 		local same = table.clone(new.prey.world)
 		same.floor, same.people, same.lures, same.hop = wide, {}, {}, nil
+		same.sight = (odd.sight or 1) * new.hunt.sight
 		return same
 	end
 	local wanted = workspace:GetAttribute("DevDinosaur") :: any
@@ -413,6 +415,13 @@ function CreatureService.Noise(kind: string, position: Vector3, loud: number, by
 	end
 end
 
+-- Something hangs in the air, and hunters see only this share as far. 1 when it is gone. Said again and again, because new ones may come.
+function CreatureService.Haze(share: number)
+	for _, hunter in if scene then scene.hunters else {} do
+		hunter.world.sight = ((scene :: Scene).twists.sight or 1) * (scene :: Scene).hunt.sight * share
+	end
+end
+
 -- The lights went out, or came back. In the dark everyone sees less of you.
 function CreatureService.Dark(dark: boolean)
 	if scene then
@@ -501,7 +510,7 @@ end
 
 local function high(player: Player, root: BasePart): number -- how far their feet are above the floor
 	local humanoid = Body.humanoid(player)
-	return root.Position.Y - CapsuleService.Threshold.Y - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)
+	return root.Position.Y - Floor.at(root.Position) - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)
 end
 
 -- Where everyone is and how fast they really move. Nobody inside the capsule exists for a creature.
@@ -696,7 +705,7 @@ local function step(now: Scene)
 			think(now, hunter)
 		end
 		local mind = hunter.mind
-		hunter.brain.move(mind, hunter.world, STEP * (now.twists.pace or 1) * (if CreatureService.Drag then CreatureService.Drag(mind.x, mind.z) else 1))
+		hunter.brain.move(mind, hunter.world, STEP * (now.twists.pace or 1) * now.hunt.pace * (if CreatureService.Drag then CreatureService.Drag(mind.x, mind.z) else 1))
 		if #CreatureService.Wards > 0 then
 			shy(mind, hunter.world.floor)
 		end

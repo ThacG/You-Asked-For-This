@@ -7,8 +7,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
+local Floor = require(script.Parent.Parent.Floor)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
 local Lanes = require(script.Parent.Parent.Backrooms.Lanes)
+local OpenActs = require(script.Parent.Parent.OpenActs)
 local PlaceActs = require(script.Parent.Parent.PlaceActs)
 local Places = require(ReplicatedStorage.Run.Places)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
@@ -26,7 +28,7 @@ type Job = {
 	row: Places.Place, reward: number, map: any, seed: number, spots: { Spot }, now: number, opened: number?, nextAt: number, round: number, on: any?,
 	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, lanes: { Lanes.Lane }, cars: { Car }, random: Random,
 }
-type Act = { load: ((Job) -> ())?, step: ((Job, number) -> ())?, use: ((Job, number, Player) -> ())?, unload: ((Job) -> ())?, action: string?, hold: number? }
+type Act = { load: ((Job) -> ())?, step: ((Job, number) -> ())?, use: ((Job, number, Player) -> ())?, unload: ((Job) -> ())?, began: ((Job, number, Player) -> ())?, ended: ((Job, number, Player) -> ())?, action: string?, hold: number? }
 local job: Job?
 
 local function toMap(position: Vector3): (number, number)
@@ -379,7 +381,7 @@ acts.Traffic = {
 			local way = (now.map.place(Vector3.new(lane.dx, 0, lane.dz)).Position - now.map.place(Vector3.zero).Position) * (if car.back then -1 else 1)
 			for _, player in Players:GetPlayers() do
 				local root = Body.root(player)
-				if root and not car.hit[player] and root.Position.Y - CapsuleService.Threshold.Y < 8 then
+				if root and not car.hit[player] and root.Position.Y - Floor.at(root.Position) < 8 then
 					local x, z = toMap(root.Position)
 					if Lanes.meets(lane, car.back, x, z, tail, math.min(nose, lane.long), 0.8) then
 						car.hit[player] = true
@@ -519,13 +521,16 @@ acts.Offers = {
 
 -- -----------------------------------------------------------------------------------------------------------------
 
-for only, act in PlaceActs({
+local tools = {
 	toMap = toMap, everybody = everybody, rest = rest,
 	hit = function(player: Player, hurts: number, why: string): boolean
 		return PlaceService.Hit ~= nil and PlaceService.Hit(player, hurts, why, nil)
 	end,
-}) do
-	acts[only] = act
+}
+for _, more in { PlaceActs, OpenActs } do
+	for only, act in more(tools) do
+		acts[only] = act
+	end
 end
 
 function PlaceService.Unload()
@@ -568,6 +573,13 @@ function PlaceService.Load(map: any, id: string, seed: number, reward: number)
 					use(new, i, player)
 				end
 			end)
+			for signal, tell in { [prompt.PromptButtonHoldBegan] = act.began, [prompt.PromptButtonHoldEnded] = act.ended } :: { [any]: any } do
+				signal:Connect(function(player)
+					if job == new then
+						tell(new, i, player)
+					end
+				end)
+			end
 			spot.prompt = prompt
 		end
 		new.spots[i] = spot

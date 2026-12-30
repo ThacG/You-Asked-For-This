@@ -12,6 +12,7 @@ local CreatureArt = require(ReplicatedStorage.Run.CreatureArt)
 local CreatureService = require(script.Parent.CreatureService)
 local CurseService = require(script.Parent.CurseService)
 local Fit = require(ReplicatedStorage.Run.Fit)
+local Floor = require(script.Parent.Parent.Floor)
 local GiantService = require(script.Parent.GiantService)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
@@ -126,7 +127,7 @@ local function place(player: Player?, at: CFrame?)
 	elseif at then
 		local inside = CapsuleService.Contains(at.Position)
 		local _, turn = at:ToOrientation()
-		bird:PivotTo(CFrame.new(at.X, (if inside then CapsuleService.Origin.Y else CapsuleService.Threshold.Y) + 1.5, at.Z) * CFrame.Angles(0, turn, 0))
+		bird:PivotTo(CFrame.new(at.X, (if inside then CapsuleService.Origin.Y else Floor.at(at.Position)) + 1.5, at.Z) * CFrame.Angles(0, turn, 0))
 	end
 end
 

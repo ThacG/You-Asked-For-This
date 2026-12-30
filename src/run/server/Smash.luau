@@ -200,7 +200,7 @@ function Smash.breach(state: State, hole: Rect): { Breach }
 		local centre = (from + to) / 2
 		local x, z = if alongX then centre else wall.x, if alongX then wall.z else centre
 		local offX, offZ = if alongX then 0 else 2, if alongX then 2 else 0
-		if to <= from or z < 2 or math.sqrt(x * x + z * z) - (to - from) / 2 < Smash.Keep or not indoors(state, x - offX, z - offZ) or not indoors(state, x + offX, z + offZ) then
+		if to <= from or (wall :: any).firm or z < 2 or math.sqrt(x * x + z * z) - (to - from) / 2 < Smash.Keep or not indoors(state, x - offX, z - offZ) or not indoors(state, x + offX, z + offZ) then
 			continue
 		end
 		local gone: Rect = { x = x, z = z, w = if alongX then to - from else wall.w, d = if alongX then wall.d else to - from }
@@ -286,8 +286,20 @@ local function room(state: State, x: number, z: number, dx: number, dz: number, 
 	return far
 end
 
+-- In open places one model can be several things. They all go together.
+local function gone(state: State, index: number, class: Class)
+	local things = state.plan.things
+	local piece = things[index].piece
+	for i = if piece then 1 else index, if piece then #things else index do
+		if not state.broken[i] and things[i].piece == piece then
+			state.broken[i] = true
+			refresh(state, things[i], nil, class)
+		end
+	end
+end
+
 -- Breaks one thing, pushed along dx, dz. charge: hard enough to take others with it. Returns what happens to everything involved.
--- mighty: not even what holds the roof up is safe.
+-- mighty: not even what holds the roof up is safe. Rocks and landmarks in open places are.
 function Smash.hit(state: State, index: number, dx: number, dz: number, charge: boolean?, mighty: boolean?): { Fate }
 	local fates: { Fate } = {}
 	local long = math.sqrt(dx * dx + dz * dz)
@@ -299,11 +311,10 @@ function Smash.hit(state: State, index: number, dx: number, dz: number, charge: 
 
 	local function hurt(i: number, wayX: number, wayZ: number, wait: number, link: number)
 		local thing, class = state.plan.things[i], Smash.class(state, i)
-		if state.broken[i] or (class == "Fixed" and not mighty) then
+		if state.broken[i] or (class == "Fixed" and (not mighty or thing.piece ~= nil)) then
 			return
 		end
-		state.broken[i] = true
-		refresh(state, thing, nil, class)
+		gone(state, i, class)
 		local fate: Fate = { index = i, how = "Burst", wait = wait, x = wayX, z = wayZ, landX = thing.x, landZ = thing.z, w = thing.w, d = thing.d }
 		table.insert(fates, fate)
 		if class == "Light" then
@@ -364,8 +375,7 @@ function Smash.grab(state: State, mind: any, toX: number, toZ: number, reach: nu
 		return nil
 	end
 	local thing = state.plan.things[best]
-	state.broken[best] = true
-	refresh(state, thing, nil, Smash.class(state, best))
+	gone(state, best, Smash.class(state, best))
 	local dx, dz = toX - thing.x, toZ - thing.z
 	local far = math.max(math.sqrt(dx * dx + dz * dz), 0.1)
 	return { index = best, how = "Throw", wait = wait, x = dx / far, z = dz / far, landX = toX, landZ = toZ, w = thing.w, d = thing.d }

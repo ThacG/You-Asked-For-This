@@ -2,6 +2,19 @@
 
 Read [art direction](ART_DIRECTION.md), [handoff](ASSETS.md) and the locally installed asset-studio skill and buyer guide before building. Standalone Roblox Asset Studio takes priority. Keep Draft's bundled copy intact for fallback. Use Draft for placement and Blender MCP for hero details, precision, separation, repairs, topology, UVs and rigging.
 
+## Every model goes through the Blender MCP
+
+The Python file in scripts/blender is the source and stays in Git. Shaping, looking and measuring happen through rust-blender-mcp, never only in a render script:
+
+1. Launch your own headless instance with `session` and pass its number on every call. Leave the windows that are already open alone.
+2. Build with `make.sh build`, then `make.sh blend <out> <gap> <names>` and open that file with `file`.
+3. `look` from the front, the side, at an angle and from behind, beside the concept sheet. Floating parts show from the side first.
+4. `measure` with action check and profile game: triangles, open edges, flipped normals. The warning about faces without area in UV space belongs to the palette and goes away with the baked surfaces.
+5. Fix it in the script, build and look again. Try a value out with `exec` when that is quicker, then write it into the script.
+6. Close your own instance at the end.
+
+Soft forms such as bones, stones and faces come from scripts/blender/boss_desk/sculpt.py. `touch` finds the surface, so that teeth and eyes sit on it.
+
 ## From brief to mesh
 
 **Picture first.** No model is built without a picture of it. Use the model sheet of its place, see [map workflow](MAP_WORKFLOW.md), or draw one for it with Codex, or with ElevenLabs when Codex is at its limit. Put the render beside the picture and correct shape, proportion, colour and wear until they match. Soft bevels, smooth shading with weighted normals and painted or photographed surfaces are what separates our lobby from plain low poly.

@@ -151,8 +151,34 @@ for _, id in PLACES do
 	end
 end
 
-SUITES.places = function()
-	return load("tests/places.luau")(load(maze), load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
+local field = `{SERVER}/Open/Field.luau`
+for id in load(`{SERVER}/Open/Lands.luau`).List do
+	SUITES[`field-{string.lower(id)}`] = function()
+		return load("tests/field.luau")(load(field), load(`{SERVER}/Open/Lands.luau`), load(`{RUN}/Furniture.luau`).List, id, 16)
+	end
+end
+
+for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" } } :: { [string]: { string } } do
+	SUITES[`places{part}`] = function() -- in parts, so that they can run side by side
+		local function of(id: string): any
+			return if load(`{SERVER}/Open/Lands.luau`).List[id] then load(field).of(id) else load(maze).of(id)
+		end
+		return load("tests/places.luau")(ids, of, load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
+	end
+end
+
+-- Hunters and targets on open ground, a few that move in different ways.
+local desert = load(field).of("Desert")
+for _, name in { "Zombie", "Dragon", "Snake", "Bees", "Ninja", "Yeti" } do
+	SUITES[`open-hunter-{string.lower(name)}`] = function()
+		return load("tests/hunters.luau")(desert, creatures, load(`{SERVER}/Smash.luau`), name)
+	end
+end
+SUITES["open-dinosaur"] = function()
+	return load("tests/dinosaur.luau")(desert, creatures, nil, nil, "solo, careful")
+end
+SUITES["open-cat"] = function()
+	return load("tests/prey.luau")(desert, creatures, nil, "Cat", "rules", load(`{SERVER}/Smash.luau`).Class)
 end
 
 for _, part in { "rules", "solo, rushing", "solo, sneaking", "two, rushing", "four, rushing" } do

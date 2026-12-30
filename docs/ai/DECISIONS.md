@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-30 | Every model is looked at and measured through the Rust Blender MCP. Its Python file stays the source. | Thac set the MCP up for this. Side views showed floating teeth and a loose headset that the render script had hidden. |
 | 2026-12-30 | Every map, model, creature and effect starts from concept art, drawn by Codex, or by ElevenLabs when Codex is at its limit. Maps are composed in Draft Pro. This is the main workflow. | Requested by Thac. The desert, forest, city, beach, museum, circus and castle were built from written lists and looked weaker than the lobby. They will be redone from pictures, the desert first. |
 | 2026-12-30 | Museum beams are jumped over or waited out, never crawled under | Characters in this game cannot crouch |
 | 2026-12-30 | How strong a monster is decides what it breaks: small ones break glass and boxes, big ones walls and roofs. See power in Fit.luau. | Thac wants destruction that fits the monster |
