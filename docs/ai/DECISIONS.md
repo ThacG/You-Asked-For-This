@@ -4,6 +4,9 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-30 | Nano Banana 3 runs through Google's Antigravity program on Thac's plan. No API key and no paying per picture. | Thac does not want to pay per use. Its error messages name the model gemini-nano-banana-3. |
+| 2026-12-30 | A player may use no slot at all. The number, tap or click of the slot in use puts the thing away, and the shoulder buttons pass through empty hands. On touch, dropping has its own button. | Set by Thac. The second tap used to drop, which would have clashed. |
+| 2026-12-30 | Prompts and slots are drawn from plain Frames after their picture, and prompts sit on the screen instead of in the world. | Nothing has to be uploaded, they stay sharp and never overlap. The symbol follows the device: key, pointing finger or the controller's own button. |
 | 2026-12-30 | Screens need rated concept art too, and a family of screens may share one base picture. | Set by Thac |
 | 2026-12-30 | Concept art is drawn by Nano Banana 3 on Thac's Google account first, by Sunburst 2.6 on ElevenLabs second and by Codex last. See [who draws](../MAP_WORKFLOW.md#who-draws). This replaces the order in the entry about concept art below. | Set by Thac |
 | 2026-12-30 | Concept art is rated as well, for places, models, creatures, effects and screens. A picture that fails is drawn again with its weak points and the changes named, and nothing is built after it before it passes. | Thac asked for it. A model can only be as good as its picture. |

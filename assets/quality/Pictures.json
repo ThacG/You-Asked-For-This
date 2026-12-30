@@ -83,5 +83,22 @@
    "clean": 9.0
   },
   "stamp": "b54c5251ff6b"
+ },
+ "Concept_Prompt_Slots_A.jpg": {
+  "kind": "screen",
+  "by": "Nano Banana 3 (Antigravity)",
+  "faults": [
+   "The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none."
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "db82bbe3919c"
  }
 }

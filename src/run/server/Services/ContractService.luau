@@ -430,7 +430,7 @@ local function hit(player: Player, now: number)
 	if not root or not humanoid then
 		return
 	end
-	local dropped = StorageService.Lose(player.UserId, root.CFrame, player:GetAttribute("Slot"))
+	local dropped = StorageService.Lose(player.UserId, root.CFrame, player:GetAttribute("Slot") or 0)
 	humanoid:TakeDamage(RunConfig.HitDamage)
 	if humanoid.Health > 0 then
 		local back = if round.phase == "search" then map.setback.near else map.setback.far

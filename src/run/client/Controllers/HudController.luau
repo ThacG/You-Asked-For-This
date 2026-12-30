@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
+local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local LootArt = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("LootArt"))
@@ -141,11 +142,18 @@ local function drawCrew(phase: string)
 	end
 end
 
--- Bottom: four slots for what you carry, what is in your hand above them, and LEAVE once the job is done
-type Slot = { base: Frame, face: TextButton, view: ViewportFrame, value: TextLabel, kind: string? }
-local SIDE, STEP = 64, 70
-local hands: Frame, slots: { Slot }, held: TextLabel, both: Frame, bothName: TextLabel, dropButton: TextButton, leaveBox: Frame
+-- Bottom: the tool belt with four bays, what is in your hand above it, and LEAVE once the job is done.
+-- After assets/previews/Concept_Prompt_Slots_A.jpg. Using the bay in use once more empties your hands.
+type Slot = { base: Frame, face: TextButton, frame: Frame, arrow: TextLabel, view: ViewportFrame, tag: Frame, value: TextLabel, hand: Frame, kind: string? }
+local WIDE, BAY, STEP, TOP = 480, 66, 78, 122 -- of the whole group, one bay, bay to bay, and where the belt starts
+local LEFT = (WIDE - STEP * RunConfig.HandSlots) / 2
+local hands: Frame, belt: Frame, slots: { Slot }, held: TextLabel, both: Frame, bothName: TextLabel, dropButton: TextButton, dropTouch: Frame, leaveBox: Frame
 
+local function using(): number
+	return Players.LocalPlayer:GetAttribute("Slot") or 0
+end
+
+-- 0 is none.
 local function pick(slot: number)
 	local me = Players.LocalPlayer
 	if not me:GetAttribute("Carrying") then
@@ -154,8 +162,12 @@ local function pick(slot: number)
 	end
 end
 
+local function toggle(slot: number)
+	pick(if using() == slot then 0 else slot)
+end
+
 local function drop()
-	State.ask("Drop", Players.LocalPlayer:GetAttribute("Slot") or 1)
+	State.ask("Drop", using())
 end
 
 -- The item itself, turned a little, as the picture in its slot.
@@ -175,43 +187,85 @@ local function picture(slot: Slot, kind: string?)
 	end
 end
 
+-- The metal belt the bays sit in: ivory rails, a worn plate, corner brackets and rivets.
+local function buildBelt()
+	local w, h = STEP * RunConfig.HandSlots + 14, 78
+	belt = make("Frame", { Name = "Belt", Position = UDim2.fromOffset((WIDE - w) / 2, TOP), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1 }, hands)
+	box(belt, -2, 2, w + 4, h + 3, Hardware.INK, 9)
+	local rail = box(belt, 0, 0, w, h, Kit.IVORY:Lerp(Color3.fromHex("8C7A55"), 0.22), 7)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, rail)
+	local plate_ = box(rail, 6, 6, w - 12, h - 12, Hardware.STEEL_DARK:Lerp(Hardware.STEEL, 0.45), 4)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, plate_)
+	make("UIGradient", { Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.new(0.72, 0.72, 0.74)), Rotation = 90 }, plate_)
+	for i, at in { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 } } do
+		local bracket = box(belt, 0, 0, 20, 20, Hardware.STEEL, 5)
+		bracket.AnchorPoint, bracket.Position = Vector2.new(at[1], at[2]), UDim2.new(at[1], at[1] * 8 - 4, at[2], at[2] * 8 - 4)
+		make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, bracket)
+		Hardware.screw(bracket, UDim2.fromScale(0.5, 0.5), 9, i * 40, 1)
+	end
+end
+
+local function buildBay(i: number): Slot
+	local base = make("Frame", { Name = `Slot{i}`, Size = UDim2.fromOffset(BAY, BAY), BackgroundTransparency = 1 }, hands)
+	local frame = box(base, -4, -4, BAY + 8, BAY + 8, Kit.YELLOW, 11)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, frame)
+	local rim = box(base, 0, 0, BAY, BAY, Hardware.STEEL, 8)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, rim)
+	make("UIGradient", { Color = ColorSequence.new(Color3.new(0.62, 0.62, 0.64), Color3.new(1, 1, 1)), Rotation = 90 }, rim) -- light on the lower edge, so it looks sunk in
+	local face = make("TextButton", { Name = "Face", Position = UDim2.fromOffset(4, 4), Size = UDim2.fromOffset(BAY - 8, BAY - 8), BackgroundColor3 = Kit.WHITE, Text = "", AutoButtonColor = false }, base)
+	make("UICorner", { CornerRadius = UDim.new(0, 5) }, face)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, face)
+	make("UIGradient", { Color = ColorSequence.new(Color3.fromHex("12161A"), Color3.fromHex("2C343B")), Rotation = 90 }, face)
+	local hand = Hardware.hand(face, UDim2.fromScale(0.5, 0.52), 34, Color3.fromHex("3E4851"))
+	local view = make("ViewportFrame", { Position = UDim2.fromOffset(2, 6), Size = UDim2.new(1, -4, 1, -12), BackgroundTransparency = 1, Ambient = Color3.fromHex("C8C8C8"), LightColor = Kit.WHITE, LightDirection = Vector3.new(-1, -1.4, -0.8) }, face)
+	local plate_ = box(base, BAY / 2 - 17, -11, 34, 17, Hardware.STEEL, 4)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, plate_)
+	for _, x in { 5, 29 } do
+		box(plate_, x - 1, 7, 3, 3, Hardware.INK, 2)
+	end
+	text(plate_, tostring(i), 0, 0, 34, 17, 14, Kit.IVORY, CENTER).Name = "Number"
+	local tag = Hardware.tag(base, BAY / 2 - 22, BAY - 9, 46, 18, 6, 0, 1.5)
+	local value = text(tag, "", 9, 0, 35, 18, 14, Color3.fromHex("17694A"), CENTER)
+	value.ZIndex, value.TextTruncate = 5, Enum.TextTruncate.None
+	local arrow = text(base, "▼", 0, -30, BAY, 16, 17, Kit.YELLOW, CENTER)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, arrow)
+	face.Activated:Connect(function()
+		toggle(i)
+	end)
+	return { base = base, face = face, frame = frame, arrow = arrow, view = view, tag = tag, value = value, hand = hand, kind = nil }
+end
+
 local function buildCarry()
-	hands = group("Hands", 400, 178, Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -8))
-	held = text(hands, "", 0, 80, 400, 22, 17, Kit.IVORY, CENTER)
+	hands = group("Hands", WIDE, 208, Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -4))
+	held = text(hands, "", 0, 68, WIDE, 22, 17, Kit.IVORY, CENTER)
 	make("UIStroke", { Color = Kit.CHARCOAL, Thickness = 2 }, held)
+	buildBelt()
 	slots = {}
 	for i = 1, RunConfig.HandSlots do
-		local face = button(hands, "", 60 + (i - 1) * STEP, 108, SIDE, SIDE + 6, Kit.CHARCOAL, Kit.IVORY, 15, function()
-			local player = Players.LocalPlayer
-			if UserInputService.PreferredInput == Enum.PreferredInput.Touch and player:GetAttribute("Slot") == i and player:GetAttribute("Holding") and State.get("Phase") == "Contract" then
-				drop() -- a second tap on what you hold
-			else
-				pick(i)
-			end
-		end)
-		local base = face.Parent :: Frame
-		base.Name = `Slot{i}`
-		make("UIStroke", { Color = Kit.YELLOW, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Enabled = false }, face)
-		local view = make("ViewportFrame", { Size = UDim2.new(1, -8, 1, -20), Position = UDim2.fromOffset(4, 4), BackgroundTransparency = 1, Ambient = Color3.fromHex("C8C8C8"), LightColor = Kit.WHITE, LightDirection = Vector3.new(-1, -1.4, -0.8) }, face)
-		text(face, tostring(i), 5, 2, 20, 16, 14, Kit.SLATE:Lerp(Kit.WHITE, 0.45)).Name = "Number"
-		slots[i] = { base = base, face = face, view = view, value = text(face, "", 0, SIDE - 19, SIDE - 5, 16, 14, Kit.MINT, RIGHT), kind = nil }
+		slots[i] = buildBay(i)
 	end
-	-- Both arms full: one plate over all four slots.
-	both = plate(hands, 60, 108, STEP * 4 - 6, SIDE + 6, Kit.YELLOW)
+	-- Both arms full: one plate over all four bays.
+	both = plate(hands, LEFT, TOP + 6, STEP * 4, BAY + 4, Kit.YELLOW)
 	both.Name = "BothArms"
-	bothName = text(both, "", 14, 6, 174, 28, 20, Kit.CHARCOAL)
-	text(both, "Both arms full. No sprinting.", 14, 34, 182, 20, 12, Kit.CHARCOAL, nil, Kit.BOLD)
-	dropButton = button(both, "DROP", 196, 6, 72, 52, Kit.CHARCOAL, Kit.IVORY, 16, drop)
-	leaveBox = box(hands, 80, 0, 240, 74, Kit.MINT)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, both)
+	bothName = text(both, "", 16, 6, 196, 28, 20, Kit.CHARCOAL)
+	text(both, "Both arms full. No sprinting.", 16, 34, 200, 20, 12, Kit.CHARCOAL, nil, Kit.BOLD)
+	dropButton = button(both, "DROP", STEP * 4 - 88, 6, 78, 52, Kit.CHARCOAL, Kit.IVORY, 16, drop)
+	-- A phone has no key for it.
+	local throw = button(hands, "DROP", LEFT + STEP * 4 + 14, TOP + 12, 60, 56, Kit.CHARCOAL, Kit.IVORY, 16, drop)
+	throw.Selectable = false
+	dropTouch = throw.Parent :: Frame
+	dropTouch.Name = "DropTouch"
+	leaveBox = box(hands, (WIDE - 240) / 2, 0, 240, 66, Kit.MINT)
 	leaveBox.Name, leaveBox.BackgroundTransparency = "Leave", 1
-	button(leaveBox, "LEAVE", 0, 0, 240, 74, Kit.MINT, Kit.CHARCOAL, 30, function()
+	button(leaveBox, "LEAVE", 0, 0, 240, 66, Kit.MINT, Kit.CHARCOAL, 30, function()
 		State.ask("Leave")
 	end)
 end
 
 local function drawCarry(phase: string)
 	local player, me = Players.LocalPlayer, State.me()
-	local using, burden = player:GetAttribute("Slot") or 1, player:GetAttribute("Carrying")
+	local slotNow, burden = using(), player:GetAttribute("Carrying")
 	local items: { [number]: any } = {}
 	local any = false
 	for _, item in State.items("Hand") do
@@ -219,27 +273,29 @@ local function drawCarry(phase: string)
 		any = true
 	end
 	hands.Visible = not HudController.ShelfOpen and (phase == "Contract" or (any and phase == "Vote"))
-	hands.Position = UDim2.new(0.5, 0, 1, if phase == "Contract" then -8 else -8 - 198 * (hands:FindFirstChildOfClass("UIScale") or { Scale = 1 } :: any).Scale)
+	hands.Position = UDim2.new(0.5, 0, 1, if phase == "Contract" then -4 else -4 - 198 * (hands:FindFirstChildOfClass("UIScale") or { Scale = 1 } :: any).Scale)
 	local keys = UserInputService.PreferredInput
 	both.Visible = burden ~= nil and phase == "Contract"
 	for i, slot in slots do
 		local item = items[i]
-		local on = i == using and not both.Visible
+		local on = i == slotNow and not both.Visible
 		slot.base.Visible = not both.Visible
-		slot.base.Position = UDim2.fromOffset(60 + (i - 1) * STEP, if on then 102 else 108)
-		slot.face.BackgroundTransparency = if on or item then 0.1 else 0.45;
-		(slot.face:FindFirstChildOfClass("UIStroke") :: UIStroke).Enabled = on;
-		(slot.face:FindFirstChild("Number") :: TextLabel).Visible = keys == Enum.PreferredInput.KeyboardAndMouse
+		slot.base.Position = UDim2.fromOffset(LEFT + (i - 1) * STEP + (STEP - BAY) / 2, TOP + 6 - (if on then 8 else 0))
+		slot.base.ZIndex = if on then 3 else 2
+		slot.frame.Visible, slot.arrow.Visible = on, on
+		slot.hand.Visible, slot.tag.Visible = item == nil, item ~= nil
 		slot.value.Text = if item then RunText.money(item.value) else ""
 		picture(slot, if item then item.kind else nil)
 	end
-	local now = items[using]
-	local key = if keys == Enum.PreferredInput.KeyboardAndMouse then "   G drops it" elseif keys == Enum.PreferredInput.Gamepad then "   ▼ drops it" else "   Tap again to drop"
+	local now = items[slotNow]
+	local loose = now ~= nil and phase == "Contract" and not (me and me.aboard)
+	local key = if keys == Enum.PreferredInput.KeyboardAndMouse then `   G drops it, {slotNow} puts it away` elseif keys == Enum.PreferredInput.Gamepad then "   ▼ drops it" else "   Tap it to put it away"
 	held.Visible = now ~= nil and not both.Visible
-	held.Text = if now then RunConfig.Loot[now.kind].name .. (if phase == "Contract" and not (me and me.aboard) then key else "") else ""
+	held.Text = if now then RunConfig.Loot[now.kind].name .. (if loose then key else "") else ""
 	bothName.Text = burden or ""
 	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then "DROP G" elseif keys == Enum.PreferredInput.Gamepad then "DROP ▼" else "DROP"
-	leaveBox.Position = UDim2.fromOffset(80, if held.Visible or both.Visible then 0 else 24)
+	dropTouch.Visible = loose and not both.Visible and keys == Enum.PreferredInput.Touch
+	leaveBox.Position = UDim2.fromOffset((WIDE - 240) / 2, if held.Visible or both.Visible then 0 else 22)
 	leaveBox.Visible = phase == "Contract" and State.get("Target") == "Aboard" and me ~= nil and me.aboard and not State.get("Soon")
 end
 
@@ -395,7 +451,8 @@ local function draw()
 end
 HudController.Draw = draw
 
--- G or down on the D-pad drops. 1 to 4 or the shoulder buttons choose a slot. Touch uses the slots and buttons on screen.
+-- G or down on the D-pad drops. 1 to 4 choose a slot, the same number again empties the hands. The shoulder buttons go through
+-- the slots and empty hands. Touch uses the slots and buttons on screen.
 local function bindHands()
 	local context = Instance.new("InputContext")
 	context.Name = "RunInput"
@@ -410,7 +467,7 @@ local function bindHands()
 		action.Parent = context
 	end
 	local function turn(by: number)
-		pick(((Players.LocalPlayer:GetAttribute("Slot") or 1) - 1 + by) % RunConfig.HandSlots + 1)
+		pick((using() + by) % (RunConfig.HandSlots + 1))
 	end
 	bind("Drop", { Enum.KeyCode.G, Enum.KeyCode.DPadDown }, function()
 		if State.get("Phase") == "Contract" and (Players.LocalPlayer:GetAttribute("Holding") or Players.LocalPlayer:GetAttribute("Carrying")) then
@@ -419,7 +476,7 @@ local function bindHands()
 	end)
 	for i, key in { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four } do
 		bind(`Slot{i}`, { key }, function()
-			pick(i)
+			toggle(i)
 		end)
 	end
 	bind("Torch", { Enum.KeyCode.T, Enum.KeyCode.DPadUp }, function()

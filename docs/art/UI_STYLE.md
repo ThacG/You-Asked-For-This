@@ -8,6 +8,8 @@
 
 Every new screen starts as a concept picture that passes the [quality gate](../QUALITY_GATE.md) with `kind=screen`. Pop-ups, lists and other screens of one family may reuse one base picture that has passed. Draw a new one when the layout or the purpose is really different.
 
+**The base picture is [Concept_Prompt_Slots_A.jpg](../../assets/previews/Concept_Prompt_Slots_A.jpg)**, drawn by Nano Banana 3 and rated 8.8. Every run screen follows it. Its pieces (tags, string, screws, keycaps) are in src/run/client/Hardware.luau, so use those before drawing new ones.
+
 ## The idea
 
 Every screen is something the company would own: a capsule control panel, a ticket, a form, a badge, a sticky note or a warning plate. If a piece of UI could belong to any other Roblox game, redesign it.

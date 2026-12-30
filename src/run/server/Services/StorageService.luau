@@ -24,8 +24,9 @@ local heavy: { [Player]: boolean } = {} -- whose arms are full because of loot
 local floor: { [number]: CFrame } = {} -- where loose items lie
 local dropped: { [number]: boolean } = {} -- loose items that somebody put down
 
+-- 0 means empty hands: everything stays in the pockets.
 local function slotOf(player: Player): number
-	return player:GetAttribute("Slot") or 1
+	return player:GetAttribute("Slot") or 0
 end
 
 -- Shows what a player holds: the thing in the slot they are using. Heavy loot takes both arms and stays out until it is put down.
@@ -193,9 +194,9 @@ function StorageService.Pocket(player: Player, item: Ledger.Item, how: (Ledger.L
 	return after(player, item, ok, why)
 end
 
--- The player uses another slot. Full arms cannot.
+-- The player uses another slot, or none with 0. Full arms cannot.
 function StorageService.Select(player: Player, slot: any)
-	if type(slot) == "number" and slot % 1 == 0 and slot >= 1 and slot <= RunConfig.HandSlots and not player:GetAttribute("Carrying") then
+	if type(slot) == "number" and slot % 1 == 0 and slot >= 0 and slot <= RunConfig.HandSlots and not player:GetAttribute("Carrying") then
 		player:SetAttribute("Slot", slot)
 		hold(player)
 	end

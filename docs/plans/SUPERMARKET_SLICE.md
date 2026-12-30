@@ -270,8 +270,8 @@ A bug found on the way: the dinosaur could stop behind a crate and snap at the a
 
 | Slots | Keyboard | Gamepad | Phone |
 | --- | --- | --- | --- |
-| Choose | 1 to 4 | L1 and R1 | Tap a slot |
-| Drop | G | D-pad down | Tap the chosen slot again, or DROP |
+| Choose, or put it away with the slot in use | 1 to 4 | L1 and R1, which also pass through empty hands | Tap a slot |
+| Drop | G | D-pad down | DROP beside the slots |
 
 **The concepts Thac picked from:** ![Nine concepts](../../assets/previews/Concept_Sheet.jpg)
 

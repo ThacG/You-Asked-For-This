@@ -72,12 +72,12 @@ function Ledger.at(ledger: Ledger, place: Place, owner: any?, slot: number): Ite
 	return nil
 end
 
--- Into the slot they are using when that is free, otherwise into the first free one. Full arms cannot pick up anything.
+-- Into the slot they are using when that is free, otherwise into the first free one. With empty hands (0) also the first free one. Full arms cannot pick up anything.
 local function pocket(ledger: Ledger, item: Item, who: any, want: number?): (boolean, string?)
 	if Ledger.heavy(ledger, who) then
 		return false, "ArmsFull"
 	end
-	local slot = if want and not Ledger.at(ledger, "Hand", who, want) then want else nil
+	local slot = if want and want >= 1 and not Ledger.at(ledger, "Hand", who, want) then want else nil
 	for free = 1, ledger.rules.HandSlots do
 		slot = slot or (if Ledger.at(ledger, "Hand", who, free) then nil else free)
 	end
