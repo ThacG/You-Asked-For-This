@@ -9,9 +9,9 @@ sys.path[:0] = [here, os.path.join(here, "../boss_desk")]
 from beach_small import *
 
 BARK, BARKD = "bark:oldbark", "trunkD:oldbark"
-MOSS, MOSSD = "mossy:leaf", "moss:leaf"
-STONE, STONED = "mossrock:cliff", "mossrockD:cliff"
-SLATE = ("gunmetal:adobe", "stoneD:adobe", "gunmetal:adobe", "mossrockD:adobe")
+MOSS, MOSSD = "mossy:moss", "kelpL:moss"
+STONE, STONED = "mossrock:crag", "mossrockD:crag"
+SLATE = ("gunmetal:slate", "stoneD:slate", "gunmetal:slate", "mossrockD:slate")
 LEAVES = ("mossy:leaf", "pineL:leaf", "fern:leaf", "leafD:leaf")          # from the top of a crown to its underside
 
 
@@ -30,7 +30,7 @@ def crown(c, r, n, seed=0, leaf=1.1, tones=LEAVES, core="leafD:foliage", under=-
         x = out.cross(Vector((cos(a+1), sin(a+1), .2))).normalized()
         y = out.cross(x)
         k = d.z+g.uniform(-.38, .38)
-        bm = bms[tones[0 if k > .55 else 1 if k > .15 else 2 if k > -.25 else 3]]
+        bm = bms[tones[0 if k > .42 else 1 if k > .02 else 2 if k > -.35 else 3]]
         start, size = g.uniform(0, 6.28), leaf*g.uniform(.8, 1.2)
         for j in range(5):
             t = start+j*2*pi/5
@@ -74,6 +74,15 @@ def mossed(shape, line, wave=1., seed=0, thick=.16, scale=2.2, steep=.1):
     return f
 
 
+def cushion(x, y, z, r, seed=0, m=MOSS, rot=(0, 0, 0)):
+    """A flat patch of moss with a ragged edge."""
+    g = np.random.default_rng(seed+70)
+    n = 14
+    pts = [(r*g.uniform(*((.9, 1.12), (.74, .94))[i % 2])*cos(t), r*g.uniform(*((.66, .86), (.54, .7))[i % 2])*sin(t)) for i, t in enumerate(np.arange(n)*2*pi/n)]
+    with at((x, y, z), rot):
+        plate(pts, .34, m, (0, 0, .02), b=.12)
+
+
 def drips(spots, m=MOSS, long=1., w=.28):
     """Moss that hangs from an edge."""
     for x, y, z in spots:
@@ -81,7 +90,7 @@ def drips(spots, m=MOSS, long=1., w=.28):
         sweep([(x, y, z+.12), (x+u(-.06, .06), y, z-l*.5), (x+u(-.12, .12), y, z-l)], [k, k*.72, .02], m if rnd.random() < .7 else MOSSD, 4, angle=70)
 
 
-def fern(x, y, z, long, n=8, pairs=8, up=1., m=("fern:leaf", "pineL:leaf", "fern:leaf"), start=0.):
+def fern(x, y, z, long, n=8, pairs=8, up=1., m=("fern:leaf", "mossy:leaf", "fern:leaf"), start=0.):
     """Fronds in a circle, each with leaflets that get smaller towards its tip."""
     for i in range(n):
         a, l = start+i*360/n+u(-12, 12), long*u(.8, 1.12)

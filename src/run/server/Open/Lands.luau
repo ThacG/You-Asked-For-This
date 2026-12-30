@@ -12,7 +12,7 @@
 local Lands = {}
 
 export type Odds = { [string]: number }
-export type Zone = { name: string, w: number, h: number, count: { number }, sets: { { { any } } }?, fill: number?, cover: Odds?, clutter: Odds? }
+export type Zone = { shore: boolean?, name: string, w: number, h: number, count: { number }, sets: { { { any } } }?, fill: number?, cover: Odds?, clutter: Odds? }
 export type Land = {
 	id: string, wide: number, deep: number, -- squares
 	bites: { number }, -- how many squares are missing along the edge, so that no two outlines are the same
@@ -20,7 +20,7 @@ export type Land = {
 	rest: string, -- the zone that takes whatever is left over
 	spread: { { kind: string, count: number, least: number, apart: number, square: boolean? } }, -- what the place is about, evenly over all of it
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
-	edge: { string }, foot: { string }, rocks: number, reach: number,
+	rows: number?, stream: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
 }
 -- swell: how high the hills are. long: how far from one to the next. ripple: small unevenness, seen but not felt
@@ -30,7 +30,56 @@ export type Hunt = { sight: number, pace: number }
 -- One side of the land is the sea. fall: how much lower the water's edge is than the land. sand: how many studs of slope
 export type Shore = { fall: number, sand: number }
 
+local function zone(name: string, w: number, h: number, set: { { any } }?, most: number?, shore: boolean?): Zone
+	return { name = name, w = w, h = h, count = { 1, most or 1 }, sets = if set then { set } else nil, shore = shore }
+end
+
 Lands.List = {
+	Beach = {
+		id = "Beach", wide = 8, deep = 8, bites = { 2, 4 }, landmark = "Headland", rest = "Sand",
+		houses = { "SurfShack", "LifeguardStation" }, homes = { 3, 4 }, shore = { fall = 3, sand = 40 },
+		spread = { { kind = "BoardStand", count = 10, least = 8, apart = 46, square = true } },
+		zones = {
+			Entrance = zone("BOARDWALK", 3, 1),
+			Headland = zone("HEADLAND", 2, 2, { { "Lighthouse", 0, 0, 180 } }, 1, true),
+			Wreck = zone("SHIPWRECK", 2, 1, { { "ShipWreck", 0, 0, 0 }, { "FishingGear", -29, 5, 0 }, { "OldRowboat", 29, -5, 90 }, { "Driftwood", -12, -11, 0 } }, 1, true),
+			Castle = zone("SANDCASTLE", 1, 1, { { "GiantSandcastle", 0, 0, 0 }, { "SandBucket", 10, 12, 0 } }),
+			Tiki = zone("TIKI BAR", 1, 1, { { "TikiBar", 0, -4, 0 }, { "TikiFlame", 14, -5, 0 }, { "BoardStand", 9, 9, 180 } }),
+			Huts = zone("BEACH HUTS", 2, 1, { { "StiltHut", 0, 2, 0 }, { "StiltHut", -23, -2, 0 }, { "StiltHut", 23, 0, 0 }, { "LifeRing", 12, 9, 0 } }),
+			Volley = zone("VOLLEYBALL", 1, 1, { { "VolleyballNet", 0, 0, 0 }, { "LoungeSet", -5, 12, 180 }, { "CoolBox", 10, 10, 0 } }),
+			Pools = zone("TIDE POOLS", 2, 1, { { "TidePool", -11, 0, 0 }, { "SeaweedRock", 13, 0, 0 } }, 2, true),
+			Office = zone("OUT OF OFFICE", 1, 1, { { "BeachOffice", 0, 0, 0 } }, 2),
+			Palms = zone("PALM GROVE", 2, 1, { { "PalmTall", -13, 0, 0 }, { "PalmTwin", 13, 0, 0 } }, 3),
+			Sand = zone("SAND", 1, 1),
+		},
+		cover = { SeaweedRock = 5, PalmTall = 6, PalmTwin = 4, OldRowboat = 1, Driftwood = 1, StiltHut = 0.5 },
+		clutter = { LoungeSet = 1, CoolBox = 2, SandBucket = 2, FishingGear = 1, LifeRing = 1, TikiFlame = 2 },
+		litter = { DuneGrass = 1, ShellHeap = 1 }, thick = 5, dense = { 1.6, 1 },
+		edge = { "SeaCliffA", "SeaCliffB" }, foot = { "DuneGrass", "PalmTall", "SeaweedRock" }, rocks = 0.38, reach = 20,
+		ground = { swell = 2, long = 110, ripple = 0.08, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
+	Forest = {
+		id = "Forest", wide = 8, deep = 8, bites = { 3, 6 }, landmark = "Hollow", rest = "Woods",
+		houses = { "LogCabin", "RangerHut" }, homes = { 3, 4 }, stream = true,
+		spread = { { kind = "CampfireRing", count = 10, least = 8, apart = 46, square = true } },
+		zones = {
+			Entrance = zone("TRAILHEAD", 3, 1),
+			Hollow = zone("HOLLOW", 2, 2, { { "HollowTree", 0, 0, 180 } }),
+			Tower = zone("RANGER TOWER", 1, 1, { { "RangerTower", 0, 7, 0 } }),
+			Camp = zone("CAMP SITE", 2, 2, { { "CampfireRing", 0, 0, 0 }, { "RidgeTent", -18, -16, 40 }, { "LeanTo", 18, -16, -40 }, { "DomeTent", -18, 16, 140 }, { "PicnicTable", 18, 16, 0 } }),
+			Stones = zone("THE BOARD MEETING", 2, 2),
+			Bus = zone("FIELD TRIP", 2, 1, { { "OldBus", 0, 0, 90 } }),
+			Office = zone("REMOTE WORK", 1, 1, { { "MossOffice", 0, 0, 0 } }, 2),
+			Grove = zone("OLD GROVE", 2, 1, { { "GnarledOak", -14, 0, 0 }, { "FallenTrunk", 14, 0, 0 } }, 3),
+			Birches = zone("BIRCH WOOD", 1, 1, { { "SilverBirch", 0, 0, 0 } }, 3),
+			Woods = zone("WOODS", 1, 1),
+		},
+		cover = { TallPine = 9, MossBoulder = 4, GnarledOak = 3, SilverBirch = 4, FallenTrunk = 1, WoodShed = 0.5 },
+		clutter = { AxeStump = 2, RedToadstools = 3, BerryBush = 3, LanternPost = 1, PicnicTable = 0.4 },
+		litter = { FernPatch = 3, ForestLitter = 2 }, thick = 9, dense = { 1.8, 1 },
+		edge = { "ForestCliffA", "ForestCliffB" }, foot = { "TallPine", "GnarledOak", "SilverBirch" }, rows = 3, rocks = 0.32, reach = 20,
+		ground = { swell = 1.8, long = 110, ripple = 0.08, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
 	Desert = {
 		id = "Desert", wide = 8, deep = 8, bites = { 3, 6 }, landmark = "Crash", rest = "Dunes", houses = { "DesertTemple", "TradingPost" }, homes = { 3, 4 },
 		spread = { { kind = "DigMound", count = 12, least = 9, apart = 46, square = true } },

@@ -12,7 +12,7 @@ export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: n
 local STAND = 3 -- how far in front of it people stand
 
 -- Places whose special thing is a piece of furniture, and what it becomes.
-local FURNITURE = { Fires = { "CampFire", "Fire" }, Tide = { "SurfRack", "Surf" }, Cannons = { "CircusCannon", "Cannon" }, Catapults = { "Catapult", "Catapult" }, Dig = { "DigMound", "Dig" } } :: { [string]: { string } }
+local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "CircusCannon", "Cannon" }, Catapults = { "Catapult", "Catapult" }, Dig = { "DigMound", "Dig" } } :: { [string]: { string } }
 
 local function reach(layout: any, foot: { [number]: number }, x: number, z: number): boolean
 	local column, row = math.round((x + layout.Half) / layout.Step), math.round(z / layout.Step)
@@ -132,12 +132,14 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 	elseif FURNITURE[only] then
 		local list, foot = {}, layout.walk(plan, layout.Body.Player)
 		for i, thing in plan.things do
-			if thing.kind == FURNITURE[only][1] then
+			if thing.kind == FURNITURE[only][1] and (not plan.pieces or plan.pieces[thing.piece].things[1] == i) then
 				local turn = math.round(thing.turn / (math.pi / 2)) -- its front, then its back, then the sides
 				for _, way in { turn, turn + 2, turn + 1, turn + 3 } do
 					local outX, outZ = -math.round(math.sin(way * math.pi / 2)), math.round(math.cos(way * math.pi / 2))
 					local x, z = thing.x + outX * thing.w / 2, thing.z + outZ * thing.d / 2
-					if reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
+					local box = plan.rooms[thing.room].box
+					local inside = math.abs(x + outX * STAND - box.x) < box.w / 2 and math.abs(z + outZ * STAND - box.z) < box.d / 2
+					if (inside or (only ~= "Fires" and only ~= "Tide")) and reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
 						table.insert(list, { kind = FURNITURE[only][2], x = x, z = z, outX = outX, outZ = outZ, room = thing.room, thing = i })
 						break
 					end

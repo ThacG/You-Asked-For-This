@@ -216,8 +216,8 @@ RunText.Notices = {
 	Spikes = { "MIND THE GAP", "Back to the start. Try the bridge.", "danger" },
 	TideSoon = { "THE HORN!", "The sea comes in. Get a board or climb up.", "warn" },
 	Gifts = { "WASHED UP", "The sea left something in the sand.", "good" },
-	Surfing = { "SURF'S UP", "You are fast until the water goes.", "good" },
-	NoWaves = { "NO WAVES", "Come back when the horn blows.", "info" },
+	Surfing = { "SURF'S UP", "Stay on water to keep your speed.", "good" },
+	NoWaves = { "NO WAVES", "Stand in water to take a board.", "info" },
 	Alarmed = { "ALARM!", "Everything heard that. Jump, or wait.", "danger" },
 	Fused = { "BEAMS OFF", "For 16 seconds the museum is yours.", "good" },
 	Loaded = { "KEEP YOUR ARMS IN", "Three, two, one ...", "info" },
@@ -409,12 +409,12 @@ RunText.PlaceTips = {
 	Mansion = { "Some paintings are doors, for you only.", "Red eyes? Something waits behind it.", "Every painting leads to one other." },
 	Station = { "Violet floor: no gravity. Jump and float.", "Hunters lose their grip in violet rooms.", "It blinks first. Get in, or get out." },
 	City = { "It honks? Get off the road.", "Push TAXI. It hits whatever is on the road.", "Monsters do not look left and right either." },
-	Beach = { "When the horn blows, the sea comes in.", "Surfboards are fast on the water. Take one.", "The sea leaves presents. Look in the sand.", "Climb on something and your feet stay dry." },
+	Beach = { "When the horn blows, the sea comes in.", "Take a board when the water reaches the stand.", "The sea leaves presents. Look in the sand.", "Climb on something and your feet stay dry." },
 	Museum = { "Jump over low beams. Wait for tall ones.", "A beam rings the alarm. Everything hears it.", "Yellow fuse boxes switch the beams off." },
 	Circus = { "Climb into a cannon. It fires over the walls.", "Land on a monster and it sees stars.", "Rings on the ground show where you land." },
 	Castle = { "Catapults throw your loot to the capsule.", "It lands loudly. Somebody will come.", "Fire away, then run home without it." },
 	Desert = { "Dig where a spade stands. Or do not.", "Digging is loud. Listen while you dig.", "Storm coming? Hide in a safe building.", "A storm uncovers new things to dig up.", "The pyramid has a door. Push the golden hand.", "Crooked stones on a bridge? Step over them." },
-	Forest = { "Light a campfire. Hunters stay away from it.", "A fire burns for 20 seconds. Stay close to it.", "Fire does not stop what they throw." },
+	Forest = { "Light a campfire. Hunters stay away from it.", "A fire burns for 20 seconds. Stay close to it.", "Fire does not stop what they throw.", "Take the bridge. The stream slows you down." },
 } :: { [string]: { string } }
 
 RunText.Chatter = {

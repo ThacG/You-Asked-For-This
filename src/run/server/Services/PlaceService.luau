@@ -263,6 +263,11 @@ local function warm(now: Job) -- where nothing that hunts may go
 end
 
 acts.Fires = {
+	load = function(now)
+		CreatureService.Drag = function(x: number, z: number): number
+			return if now.map.plan.wading(x, z) then now.row.wade else 1
+		end
+	end,
 	action = "Light fire", hold = 0.6,
 	use = function(now, index, player)
 		now.fires[index] = now.now + now.row.lasts
@@ -272,6 +277,20 @@ acts.Fires = {
 		StateService.Tell(player, "Lit")
 	end,
 	step = function(now, clock)
+		for _, player in Players:GetPlayers() do
+			local root, humanoid = Body.root(player), Body.humanoid(player)
+			local wade: number? = nil
+			if root and humanoid then
+				local x, z = toMap(root.Position)
+				local feet = root.Position.Y - humanoid.HipHeight - root.Size.Y / 2
+				if now.map.plan.wading(x, z) and feet < CapsuleService.Threshold.Y then
+					wade = now.row.wade
+				end
+			end
+			if player:GetAttribute("Wade") ~= wade then
+				player:SetAttribute("Wade", wade)
+			end
+		end
 		for index, over in now.fires do
 			if clock >= over then
 				now.fires[index] = nil
@@ -281,6 +300,10 @@ acts.Fires = {
 	end,
 	unload = function()
 		CreatureService.Wards = {}
+		CreatureService.Drag = nil
+		for _, player in Players:GetPlayers() do
+			player:SetAttribute("Wade", nil)
+		end
 	end,
 }
 

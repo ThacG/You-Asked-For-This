@@ -5,15 +5,16 @@
 --   pieces   the models, each with the numbers of its things
 --   litter   only looks. border: what stands around the land. homes: the safe buildings
 local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
+local Places = require(game:GetService("ReplicatedStorage").Run.Places)
 local Ground = require(script.Parent.Ground)
 local Lands = require(script.Parent.Lands)
 local Maze = require(script.Parent.Parent.Backrooms.Maze)
 
 export type Rect = Maze.Rect
 export type Piece = { kind: string, room: number, x: number, z: number, turn: number, things: { number }, scale: number? }
-export type Plan = Maze.Plan & { pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
+export type Plan = Maze.Plan & { wading: ((number, number) -> boolean)?, shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }?, scenery: { any }?, pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
 
-local Field = {}
+local Field = { distance = Ground.distance, Bank = Ground.Bank }
 local CELL, GRID, HALF, STEP, SIDE = Maze.Cell, Maze.Grid, Maze.Half, Maze.Step, Maze.Side
 Field.Gap = 15.4 -- between big things, so that the biggest hunter fits
 Field.Pass = 4.6 -- and a person along the border and past buildings
@@ -36,13 +37,20 @@ local function middle(c: number, r: number): (number, number)
 	return (c - 0.5) * CELL - HALF, (r - 0.5) * CELL
 end
 
+local rolls: { [Lands.Odds]: { names: { string }, total: number } } = {}
 local function pick(random: Random, odds: Lands.Odds): string
-	local names, total = {}, 0
-	for name, share in odds do
-		table.insert(names, name)
-		total += share
+	local cached = rolls[odds]
+	if not cached then
+		local names, total = {}, 0
+		for name, share in odds do
+			table.insert(names, name)
+			total += share
+		end
+		table.sort(names)
+		cached = { names = names, total = total }
+		rolls[odds] = cached
 	end
-	table.sort(names)
+	local names, total = cached.names, cached.total
 	local roll = random:NextNumber(0, total)
 	for _, name in names do
 		roll -= odds[name]
@@ -81,11 +89,29 @@ end
 
 -- The rooms and the outline -----------------------------------------------------------------------------------
 
-type Board = { rooms: { Maze.Room }, at: { [number]: Maze.Room | false }, turned: { [number]: boolean } } -- at: false for land nobody uses yet
+type Board = { shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }, rooms: { Maze.Room }, at: { [number]: Maze.Room | false }, turned: { [number]: boolean } } -- at: false for land nobody uses yet
 
 local function outline(random: Random, land: Lands.Land): Board
-	local board: Board = { rooms = {}, at = {}, turned = {} }
+	local board: Board = { rooms = {}, at = {}, turned = {}, crossings = {} }
 	local first = if land.wide >= GRID then 1 else random:NextInteger(math.max(1, 6 - land.wide + 1), math.min(4, GRID - land.wide + 1))
+	if land.shore then
+		local side = random:NextInteger(0, 1) * 2 - 1
+		board.shore = { side = side, line = if side == 1 then (first + land.wide - 1) * CELL - HALF else HALF - (first - 1) * CELL, sand = land.shore.sand, fall = land.shore.fall }
+	elseif land.stream then
+		local line, phase = {}, random:NextNumber(0, 6.28)
+		for i = 0, land.wide * 2 do
+			local x = (first - 1 + i / 2) * CELL - HALF
+			local z = 4 * CELL + 8 * math.sin(x / 39 + phase)
+			table.insert(line, { x = x, z = z })
+			if i == 8 or i == 3 then
+				local kind = if i == 8 then "FootBridge" else "FallenTrunk"
+				local deck = assert(Furniture.List[kind].solids)[1] -- what somebody walks on, without rails and branches
+				table.insert(board.crossings, { kind = kind, x = x, z = z, turn = if i == 8 then 0 else math.pi / 2,
+					w = if i == 8 then deck[4] else deck[6], d = if i == 8 then deck[6] else deck[4] })
+			end
+		end
+		board.stream = line
+	end
 	for c = first, first + land.wide - 1 do
 		for r = 1, land.deep do
 			board.at[key(c, r)] = false
@@ -99,6 +125,12 @@ local function outline(random: Random, land: Lands.Land): Board
 					local open = 0
 					for _, other in { key(c - 1, r), key(c + 1, r), key(c, r - 1), key(c, r + 1) } do
 						open += if board.at[other] == nil then 1 else 0
+					end
+					if board.shore and (c == (if board.shore.side == 1 then first + land.wide - 1 else first)) then
+						continue
+					end
+					if board.stream and (r == 4 or r == 5) then
+						continue
 					end
 					if open >= 2 then
 						table.insert(corners, { c, r })
@@ -129,6 +161,11 @@ local function put(board: Board, kind: string, c: number, r: number, w: number, 
 	end
 end
 
+local function coastal(board: Board, c: number, w: number): boolean
+	local s = board.shore
+	return s ~= nil and ((c - 1 + w / 2) * CELL - HALF) * s.side + w * CELL / 2 == s.line
+end
+
 local function zones(random: Random, land: Lands.Land, board: Board): { any }?
 	local function full(kind: string): boolean -- one building takes all of it
 		local sets = land.zones[kind].sets
@@ -140,7 +177,13 @@ local function zones(random: Random, land: Lands.Land, board: Board): { any }?
 		for _, turned in if spec.w == spec.h then { false } else { false, true } do
 			local w, h = if turned then spec.h else spec.w, if turned then spec.w else spec.h
 			for c = 1, GRID - w + 1 do
-				for r = from, GRID - h + 1 do
+				for r = if spec.shore and kind ~= land.landmark then 1 else from, GRID - h + 1 do
+					if board.shore and (coastal(board, c, w) ~= (spec.shore == true) or (spec.shore and w > h) or (kind == land.landmark and r + h - 1 ~= land.deep)) then
+						continue
+					end
+					if board.stream and ((r <= 4 and r + h > 5) or (kind == "Tower" and (r == 4 or r == 5)) or (kind == "Stones" and (r == 5 or r + h == 5))) then
+						continue
+					end
 					local free = true
 					for x = c, c + w - 1 do
 						for z = r, r + h - 1 do
@@ -168,7 +211,7 @@ local function zones(random: Random, land: Lands.Land, board: Board): { any }?
 		board.rooms[#board.rooms].full = full(kind) or nil
 		return true
 	end
-	if not find(land.landmark, 4) then
+	if not find(land.landmark, if board.stream then 5 else 4) then
 		return nil
 	end
 	local names, extra = {}, {}
@@ -196,7 +239,7 @@ local function zones(random: Random, land: Lands.Land, board: Board): { any }?
 	while #homes < want and tries < 200 do
 		tries += 1
 		local c, r = random:NextInteger(1, GRID), random:NextInteger(3, GRID)
-		if board.at[key(c, r)] ~= false then
+		if board.at[key(c, r)] ~= false or coastal(board, c, 1) or (board.stream and (r == 4 or r == 5)) then
 			continue
 		end
 		local apart = true
@@ -290,18 +333,23 @@ local function apart(a: Rect, b: Rect, gap: number): boolean
 	return math.abs(a.x - b.x) >= (a.w + b.w) / 2 + gap or math.abs(a.z - b.z) >= (a.d + b.d) / 2 + gap
 end
 
-type Yard = { things: { Maze.Thing }, pieces: { Piece }, host: { [number]: number } } -- host: the thing it leans against, or itself
+type Yard = { nearby: { [number]: { number } }, things: { Maze.Thing }, pieces: { Piece }, host: { [number]: number } } -- host: the thing it leans against, or itself
+
+-- Index the clearance around each solid once. A proposed box only visits the cells it touches.
+local function span(x: number, w: number): (number, number)
+	return math.floor((x - w / 2) / CELL), math.floor((x + w / 2) / CELL)
+end
 
 local function furnish(random: Random, land: Lands.Land, board: Board, homes: { any }): Yard?
-	local yard: Yard = { things = {}, pieces = {}, host = {} }
+	local yard: Yard = { nearby = {}, things = {}, pieces = {}, host = {} }
 	local start: Rect = { x = 0, z = Field.Clear.d / 2, w = Field.Clear.w, d = Field.Clear.d }
 	local doors: { Rect } = {}
 	for _, home in homes do
 		table.insert(doors, { x = home.x + home.outX * 28, z = home.z + home.outZ * 28, w = if home.outX ~= 0 then 20 else 9, d = if home.outZ ~= 0 then 20 else 9 })
 	end
 	local function inside(box: Rect): boolean -- on open land, a step away from its border and from buildings
-		for _, sx in { -1, 0, 1 } do
-			for _, sz in { -1, 0, 1 } do
+		for sx = -1, 1 do
+			for sz = -1, 1 do
 				local x, z = box.x + sx * (box.w / 2 + Field.Pass), box.z + sz * (box.d / 2 + Field.Pass)
 				local room = board.at[key(math.floor((x + HALF) / CELL) + 1, math.floor(z / CELL) + 1)]
 				if not room or (not room.wide and math.abs(x - room.box.x) < 19 and math.abs(z - room.box.z) < 19) then
@@ -315,6 +363,16 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 	local function try(kind: string, x: number, z: number, angle: number, room: number, first: number?, host: number?): boolean
 		local boxes = Field.boxes(kind, x, z, angle)
 		for _, box in boxes do
+			if board.stream then
+				if math.abs(box.z - 160) < 25 + box.d / 2 and Ground.distance(board.stream, box.x, box.z) < Ground.Bank + 3 + math.sqrt(box.w ^ 2 + box.d ^ 2) / 2 then
+					return false
+				end
+				for _, crossing in board.crossings do
+					if not apart(box, crossing, 4) then
+						return false
+					end
+				end
+			end
 			if not inside(box) or not apart(box, start, 0) then
 				return false
 			end
@@ -323,10 +381,19 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 					return false
 				end
 			end
-			for i, thing in yard.things do
-				local mate = (first ~= nil and i >= first) or (host ~= nil and yard.host[i] == host)
-				if not apart(box, thing :: any, if mate then 0.2 else Field.Gap) then
-					return false
+			local x1, x2 = span(box.x, box.w)
+			local z1, z2 = span(box.z, box.d)
+			for c = x1, x2 do
+				for r = z1, z2 do
+					local near = yard.nearby[key(c, r)]
+					if near then
+						for _, i in near do
+							local mate = (first ~= nil and i >= first) or (host ~= nil and yard.host[i] == host)
+							if not apart(box, yard.things[i] :: any, if mate then 0.2 else Field.Gap) then
+								return false
+							end
+						end
+					end
 				end
 			end
 		end
@@ -335,6 +402,15 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 			table.insert(yard.things, { kind = kind, room = room, x = box.x, z = box.z, w = box.w, d = box.d, h = box.h, turn = -angle, piece = #yard.pieces + 1 } :: any)
 			table.insert(piece.things, #yard.things)
 			yard.host[#yard.things] = host or piece.things[1]
+			local x1, x2 = span(box.x, box.w + Field.Gap * 2)
+			local z1, z2 = span(box.z, box.d + Field.Gap * 2)
+			for c = x1, x2 do
+				for r = z1, z2 do
+					local id = key(c, r)
+					yard.nearby[id] = yard.nearby[id] or {}
+					table.insert(yard.nearby[id], #yard.things)
+				end
+			end
 		end
 		table.insert(yard.pieces, piece)
 		return true
@@ -354,6 +430,16 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 	end)
 	for _, room in order do
 		local spec = if room.wide then land.zones[room.kind] else nil
+		if room.kind == "Stones" then
+			local n, startAngle, mark = random:NextInteger(5, 7), random:NextNumber(0, 6.28), #yard.things + 1
+			for i = 1, n do
+				local a = startAngle + i * math.pi * 2 / n
+				if not try("SmileStone", room.box.x - 23 * math.sin(a), room.box.z - 23 * math.cos(a), a, room.id, mark) then
+					return nil
+				end
+			end
+			continue
+		end
 		if not spec or not spec.sets then
 			continue
 		end
@@ -387,7 +473,26 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 				end
 				local row = Furniture.List[one[1]]
 				angle += if row.class == "Fixed" and row.w < 20 then random:NextNumber(-0.14, 0.14) else random:NextNumber(-0.05, 0.05)
+				if land.stream or land.shore then
+					if board.stream and (room.r == 4 or room.r == 5) and room.h == 1 then
+						v += if room.r == 4 then -8 else 8
+					end
+					angle = math.round(angle / (math.pi / 2)) * math.pi / 2
+				end
 				local fine = try(one[1], room.box.x + u + random:NextNumber(-1.5, 1.5), room.box.z + v + random:NextNumber(-1.5, 1.5), angle, room.id, mark)
+				if not fine and i > 1 and (land.shore or land.stream) then
+					-- Move a companion within its own zone before giving up the arrangement.
+					for _, offset in { { 0, 0 }, { 4, 0 }, { -4, 0 }, { 0, 4 }, { 0, -4 }, { 6, 6 }, { -6, -6 }, { 6, -6 }, { -6, 6 }, { 0, 10 }, { 0, -10 } } do
+						local dx, dz = u + offset[1], v + offset[2]
+						if math.abs(dx) < room.box.w / 2 and math.abs(dz) < room.box.d / 2 and try(one[1], room.box.x + dx, room.box.z + dz, angle, room.id, mark) then
+							fine = true
+							break
+						end
+					end
+					if not fine then
+						return nil
+					end
+				end
 				if i == 1 then
 					done = fine
 					if not fine then
@@ -445,7 +550,7 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 					local count = math.floor(want + random:NextNumber())
 					local x, z = middle(c, r)
 					for _ = 1, count do
-						for _ = 1, 10 do
+						for _ = 1, if land.shore or land.stream then 4 else 10 do
 							local kind = pick(random, odds)
 							local angle = angleOf(kind)
 							local px, pz, host = x + random:NextNumber(-18, 18), z + random:NextNumber(-18, 18), nil :: number?
@@ -489,8 +594,15 @@ local function litter(random: Random, land: Lands.Land, board: Board, yard: Yard
 				for _ = 1, land.thick do
 					local px, pz = x + random:NextNumber(-20, 20), z + random:NextNumber(-20, 20)
 					local kind, turn, scale = pick(random, land.litter), random:NextNumber(0, math.pi * 2), random:NextNumber(0.7, 1.3)
+					if board.shore then
+						kind = if random:NextNumber() < math.clamp(1 - (board.shore.line - px * board.shore.side) / 170, 0.12, 0.92) then "ShellHeap" else "DuneGrass"
+					end
+					if board.stream and Ground.distance(board.stream, px, pz) < Ground.Bank + 3 + scale * math.max(Furniture.List[kind].w, Furniture.List[kind].d) / 2 then
+						continue
+					end
 					local clear = math.abs(px) > 9 or pz > 20
-					for _, thing in yard.things do
+					for _, i in yard.nearby[key(math.floor(px / CELL), math.floor(pz / CELL))] or {} do
+						local thing = yard.things[i]
 						clear = clear and not (math.abs(thing.x - px) < thing.w / 2 + 0.6 and math.abs(thing.z - pz) < thing.d / 2 + 0.6)
 					end
 					if clear then
@@ -527,6 +639,50 @@ function Field.covered(plan: any): number
 	return good / math.max(1, all)
 end
 
+-- Same four neighbours as Layout.walk. The solid rim lets the flood run without bounds checks.
+local function walk(blocked: { boolean }): ({ [number]: number }, number)
+	local steps = table.create(SIDE * SIDE) :: { [number]: number }
+	local first = 8 / STEP * SIDE + HALF / STEP + 1
+	local queue = table.create(SIDE * SIDE)
+	queue[1], steps[first] = first, 8
+	local head, tail = 1, 1
+	while head <= tail do
+		local at = queue[head]
+		head += 1
+		local far = steps[at] + STEP
+		local to = at - SIDE
+		if blocked[to] == false and not steps[to] then
+			tail += 1
+			queue[tail], steps[to] = to, far
+		end
+		to = at + SIDE
+		if blocked[to] == false and not steps[to] then
+			tail += 1
+			queue[tail], steps[to] = to, far
+		end
+		to = at - 1
+		if blocked[to] == false and not steps[to] then
+			tail += 1
+			queue[tail], steps[to] = to, far
+		end
+		to = at + 1
+		if blocked[to] == false and not steps[to] then
+			tail += 1
+			queue[tail], steps[to] = to, far
+		end
+	end
+	return steps, tail
+end
+
+function Field.onDeck(crossings: { any }, x: number, z: number): boolean
+	for _, deck in crossings do
+		if math.abs(x - deck.x) <= deck.w / 2 and math.abs(z - deck.z) <= deck.d / 2 then
+			return true
+		end
+	end
+	return false
+end
+
 function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, string?)
 	local random = Random.new(seed * 64 + try)
 	local board = outline(random, land)
@@ -541,18 +697,37 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 	end
 	local plan: Plan = {
 		seed = seed, tries = try, rooms = board.rooms, links = links, walls = walls, things = yard.things, shifts = {}, loot = {}, food = {}, hides = {},
+		shore = board.shore, stream = board.stream, crossings = if board.stream then board.crossings else nil,
 		pieces = yard.pieces, border = border, homes = homes, land = land,
 	} :: any
-	local why = Maze.populate(plan, random, Maze.walk(plan, Maze.Body.Player))
+	local foot = walk(Maze.blocked(plan, Maze.Body.Player))
+	local why = Maze.populate(plan, random, foot)
 	if why then
 		return nil, why
 	end
-	-- Whatever hunts has to get nearly everywhere.
-	local reached, open = 0, 0
-	for _ in Maze.walk(plan, 7) do
-		reached += 1
+	if board.stream or board.shore then
+		local function unsafe(spot: any): boolean
+			local s = board.shore
+			if s then
+				return s.line - spot.x * s.side <= s.sand * (1 + Places.List.Beach.sea / s.fall) + 1
+			end
+			return Ground.distance(board.stream :: { Ground.Point }, spot.x, spot.z) < Ground.Bank + 2
+		end
+		if unsafe(plan.chicken) or unsafe(plan.hunter) then
+			return nil, "wet start"
+		end
+		for _, spots in { plan.loot, plan.hides, plan.food } do
+			for i = #spots, 1, -1 do
+				if unsafe(spots[i]) then
+					table.remove(spots, i)
+				end
+			end
+		end
 	end
-	for _, solid in Maze.blocked(plan, 7) do
+	-- Whatever hunts has to get nearly everywhere.
+	local blocked, open = Maze.blocked(plan, 7), 0
+	local _, reached = walk(blocked)
+	for _, solid in blocked do
 		open += if solid then 0 else 1
 	end
 	for _, home in homes do -- nobody that big stands inside a building
@@ -567,19 +742,93 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 	plan.litter = litter(random, land, board, yard)
 	local flats: { Ground.Flat } = { { x = 0, z = -4, w = 44, d = 30, level = 0, soft = 26 } }
 	for _, home in homes do
-		table.insert(flats, { x = home.x + home.outX * 2, z = home.z + home.outZ * 2, w = 42, d = 42, soft = 9 })
+		table.insert(flats, { x = home.x + home.outX * 2, z = home.z + home.outZ * 2, w = 42, d = 42, soft = if board.shore then 21 else 9, level = if board.shore then Places.List.Beach.deep + 0.4 else nil })
 	end
 	for _, piece in yard.pieces do
 		local row = Furniture.List[piece.kind]
 		if row.square then
 			table.insert(flats, { x = piece.x, z = piece.z, w = 80, d = 80, soft = 16 })
-		elseif math.max(row.w, row.d) >= 14 then -- long things would hang in the air on a hill
+		elseif piece.kind == "RangerTower" then
+			table.insert(flats, { x = piece.x, z = piece.z, w = row.w, d = row.d, level = 6, soft = 31 })
+		elseif piece.kind == "Lighthouse" then
+			table.insert(flats, { x = piece.x, z = piece.z, w = row.w, d = row.d, level = Places.List.Beach.deep + 0.8, soft = 20 })
+		elseif piece.kind == "HollowTree" or piece.kind == "OldBus" then
+			local turned = math.abs(math.sin(piece.turn)) > 0.5
+			table.insert(flats, { x = piece.x, z = piece.z, w = if turned then row.d else row.w, d = if turned then row.w else row.d, soft = 15 })
+		elseif not board.shore and not board.stream and math.max(row.w, row.d) >= 14 then -- long things would hang in the air on a hill
 			local wide = math.max(row.w, row.d) * 0.8
 			table.insert(flats, { x = piece.x, z = piece.z, w = wide, d = wide, soft = 12 })
 		end
 	end
-	plan.height = Ground.new(seed + try * 13, land.ground, flats)
+	if board.shore then
+		local s = board.shore
+		plan.scenery = { { kind = "PierWheel", x = s.side * (s.line + Furniture.List.PierWheel.w / 2 + 1), z = random:NextNumber(55, 185), turn = if s.side == 1 then math.pi else 0, y = Places.List.Beach.sea } }
+	elseif board.stream then
+		local stream = board.stream
+		plan.wading = function(x: number, z: number): boolean
+			return not Field.onDeck(board.crossings, x, z) and Ground.distance(stream, x, z) < Ground.Bank
+		end
+		local start = stream[1]
+		plan.scenery = { { kind = "Waterfall", x = start.x - Furniture.List.Waterfall.d / 2, z = start.z, turn = -math.pi / 2, y = -Ground.Bed } }
+	end
+	plan.height = Ground.new(seed + try * 13, land.ground, flats, board.shore, board.stream)
 	return plan, nil
+end
+
+-- Trace the shortest walks back to the capsule. Only the painted trail has to use the bridge.
+function Field.paths(plan: Plan): { { number } }
+	local route = table.clone(plan)
+	route.walls = table.clone(plan.walls)
+	if plan.stream and plan.crossings then
+		local bridge = plan.crossings[2]
+		for i = 2, #plan.stream do
+			local a, b = plan.stream[i - 1], plan.stream[i]
+			local left = if a.x == bridge.x then a.x + bridge.w / 2 else a.x
+			local right = if b.x == bridge.x then b.x - bridge.w / 2 else b.x
+			table.insert(route.walls, { x = (left + right) / 2, z = (a.z + b.z) / 2, w = right - left, d = math.abs(a.z - b.z) + Ground.Bank * 2 })
+		end
+	end
+	local foot, paths, used = Maze.walk(route, Maze.Body.Player), {}, {}
+	local function trace(x: number, z: number)
+		local at, best = 0, math.huge
+		for r = math.round(z / STEP) - 15, math.round(z / STEP) + 15 do
+			for c = math.round((x + HALF) / STEP) - 15, math.round((x + HALF) / STEP) + 15 do
+				local id = r * SIDE + c + 1
+				local distance = (r * STEP - z) ^ 2 + (c * STEP - HALF - x) ^ 2
+				if distance < best and c >= 0 and c < SIDE and foot[id] then
+					at, best = id, distance
+				end
+			end
+		end
+		local last, line = 0, {} :: { number }
+		while foot[at] and not used[at] do
+			used[at] = true
+			local px, pz = (at - 1) % SIDE * STEP - HALF, (at - 1) // SIDE * STEP
+			local step = 0
+			for _, delta in { last, SIDE, -SIDE, 1, -1 } do
+				if foot[at + delta] and foot[at + delta] < foot[at] then
+					step = delta
+					break
+				end
+			end
+			if step == 0 then
+				break
+			end
+			if step ~= last then
+				line = { px, pz, px, pz }
+				table.insert(paths, line)
+			end
+			at, last = at + step, step
+			line[3], line[4] = (at - 1) % SIDE * STEP - HALF, (at - 1) // SIDE * STEP
+		end
+	end
+	local mark = plan.rooms[2].box
+	trace(mark.x, mark.z)
+	for _, home in plan.homes do
+		trace(home.x + home.outX * 20, home.z + home.outZ * 20)
+	end
+	table.insert(paths, { 0, 0, 0, 8 })
+	return paths
 end
 
 function Field.plan(seed: number, land: Lands.Land): Plan

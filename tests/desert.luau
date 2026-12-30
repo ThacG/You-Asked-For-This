@@ -1,0 +1,26 @@
+--!strict
+local function same(a: any, b: any, path: string)
+	if type(a) == "table" then
+		for k, v in a do
+			same(v, b[k], `{path}.{k}`)
+		end
+		for k in b do
+			assert(a[k] ~= nil, `{path}.{k} added`)
+		end
+	elseif type(a) ~= "function" then
+		assert(a == b, `{path} changed from {a} to {b}`)
+	end
+end
+
+return function(before: any, current: any): string
+	for seed = 1, 40 do
+		local a, b = before.plan(seed), current.plan(seed)
+		same(a, b, tostring(seed))
+		for x = -180, 180, 4 do
+			for z = 0, 320, 4 do
+				assert(a.height(x, z) == b.height(x, z), `height changed at {seed}, {x}, {z}`)
+			end
+		end
+	end
+	return "40 identical desert plans and 294840 identical heights"
+end

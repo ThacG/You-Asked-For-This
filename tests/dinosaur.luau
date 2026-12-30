@@ -238,6 +238,8 @@ return function(Layout: any, creatures: any, count: number?, trace: { string }?,
 	-- Thac's playtest: whoever just kept moving was never hit. Each of these runs for half a minute in an empty hall.
 	local function mover(how: string, slick: boolean?, depth: number?): (number, number?)
 		local w, mind = hall()
+		-- The hall has no hiding spots or patrol destinations from the last generated map.
+		w.rooms, w.hides, w.food, w.spots = {}, {}, {}, {}
 		w.depth = depth or 1
 		if slick then -- as CreatureService sets it on slippery floors
 			mind.push, mind.twist, mind.slick = 24, 2.8, true

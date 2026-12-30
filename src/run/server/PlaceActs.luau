@@ -36,7 +36,13 @@ return function(tools: any): { [string]: any }
 
 	-- The sea is polite: it always leaves something.
 	local function gifts(now: any)
-		local spots, kinds, total = table.clone(now.map.loot), {}, 0
+		local spots, kinds, total = {}, {}, 0
+		for _, at in now.map.loot do
+			local y = now.map.plan.height(at.X + 0.9, at.Z + 0.9)
+			if y >= now.row.sea and Places.depth(now.row.deep, y) > 0 then
+				table.insert(spots, at)
+			end
+		end
 		for kind, loot in RunConfig.Loot do
 			if loot.odds > 0 and not loot.heavy then
 				table.insert(kinds, kind)
@@ -60,10 +66,26 @@ return function(tools: any): { [string]: any }
 		end
 	end
 
+	local function wet(now: any, player: Player, level: number): boolean
+		local root = Body.root(player)
+		if not root or CapsuleService.Contains(root.Position) then
+			return false
+		end
+		local x, z = tools.toMap(root.Position)
+		local ground = now.map.plan.height(x, z)
+		return z > 0 and Places.depth(level, ground, ground + feet(player, root)) > 0
+	end
+
 	acts.Tide = {
+		load = function(now: any)
+			now.level = now.row.sea
+			CreatureService.Drag = function(x: number, z: number): number
+				return if z > 0 and Places.depth(now.level, now.map.plan.height(x, z)) > 0 then now.row.drag else 1
+			end
+		end,
 		action = "Take a board", hold = 0.15,
 		use = function(now: any, index: number, player: Player)
-			if not now.map.folder:GetAttribute("TideAt") or player:GetAttribute("Carrying") then
+			if not wet(now, player, now.level) or player:GetAttribute("Carrying") then
 				StateService.Tell(player, if player:GetAttribute("Carrying") then "ArmsFull" else "NoWaves")
 			elseif not player:GetAttribute("Surf") then
 				player:SetAttribute("Surf", now.row.ride)
@@ -80,30 +102,21 @@ return function(tools: any): { [string]: any }
 				now.map.folder:SetAttribute("TideAt", workspace:GetServerTimeNow() + row.warn)
 				tools.everybody("TideSoon")
 			end
-			if not now.on then
-				return
-			end
-			local since = clock - now.on
+			local since = if now.on then clock - now.on else -1
 			if since > row.rise * 2 + row.lasts then
 				now.on, now.nextAt = nil, now.nextAt + row.every
 				now.map.folder:SetAttribute("TideAt", nil)
-				dry()
+				since = -1
 				gifts(now)
 				tools.everybody("Gifts")
-				return
 			end
-			local level = Places.tide(row, since)
-			CreatureService.Drag = if level > 0.4 then function(): number
-				return row.drag
-			end else nil
+			now.level = Places.level(since)
 			for _, player in Players:GetPlayers() do
-				local root = Body.root(player)
-				local wet = root ~= nil and level > 0.3 and not CapsuleService.Contains(root.Position) and feet(player, root) < level * row.deep - 0.7
-				local wade = if wet then row.wade else nil
+				local wade = if wet(now, player, now.level) then row.wade else nil
 				if player:GetAttribute("Wade") ~= wade then
 					player:SetAttribute("Wade", wade)
 				end
-				if player:GetAttribute("Surf") and (not root or CapsuleService.Contains(root.Position) or player:GetAttribute("Carrying")) then
+				if player:GetAttribute("Surf") and (not wade or player:GetAttribute("Carrying")) then
 					player:SetAttribute("Surf", nil)
 				end
 			end

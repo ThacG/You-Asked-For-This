@@ -1,6 +1,6 @@
 --!strict
 -- Checks the open places as a builder would see them. Field: with of(). seeds: how many of each.
-return function(Field: any, Lands: any, Furniture: any, id: string, seeds: number): string
+return function(Field: any, Lands: any, Furniture: any, id: string, seeds: number, Places: any, Config: any, Gadgets: any, original: any?): string
 	local failed: { [string]: number }, checks = {}, 0
 	local function check(rule: string, pass: boolean)
 		checks += 1
@@ -17,10 +17,15 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 		end
 	end
 	local tries, spots, pieces, cover, far, slowest, spare, longest = 0, 0, 0, 0, 0, 0, 0, 0
+	local elapsed, sides = 0, {}
+	local tide = Places.List.Beach
+	check("tide endpoints", Places.level(-1) == tide.sea and math.abs(Places.level(tide.rise) - tide.deep) < 0.001 and Places.level(2 * tide.rise + tide.lasts) == tide.sea)
+	check("feet on rock or high ground", Places.depth(2.4, 0, 3) == 0 and Places.depth(2.4, 3) == 0 and Places.depth(2.4, 0, 1) == 1.4)
 	local outlines, kinds = {}, {}
 	for seed = 1, seeds do
 		local clock = os.clock()
 		local plan = field.plan(seed)
+		elapsed += os.clock() - clock
 		slowest = math.max(slowest, os.clock() - clock)
 		spare += if plan.seed ~= seed then 1 else 0
 		tries += plan.tries
@@ -33,8 +38,69 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 			return math.round(z / 2) * 181 + math.round((x + 180) / 2) + 1
 		end
 		local shape = {}
+		local shore, stream = plan.shore, plan.stream
+		local stones, huts, count = 0, 0, 0
+		local gadgets = Gadgets.place(id, plan, field, seed)
+		check("enough reachable gadgets", #gadgets >= Places.List[id].least)
+		check("fair return", plan.seconds >= Config.FairTime * plan.farthest * 2 / 11)
+		if id == "Beach" then
+			sides[shore.side] = true
+			local endX = shore.side * shore.line
+			for _, edge in plan.border do
+				if edge.x == endX and edge.outX == shore.side then
+					count += 1
+					local depth = Places.depth(tide.sea, plan.height(edge.x, edge.z))
+					check("knee deep at limit", depth > 0.6 and depth < 1.5)
+					check("sea floor falls", plan.height(edge.x + shore.side * 10, edge.z) < plan.height(edge.x, edge.z))
+				end
+			end
+			check("whole coast", count == land.deep)
+			local pier = plan.scenery[1]
+			check("one offshore pier", #plan.scenery == 1 and pier.kind == "PierWheel" and pier.x * shore.side > shore.line and pier.z < 240)
+			for _, home in plan.homes do
+				check("dry house", Places.depth(tide.deep, plan.height(home.x, home.z)) == 0)
+			end
+		elseif id == "Forest" then
+			check("stream spans land", stream[#stream].x - stream[1].x == land.wide * field.Cell)
+			for _, p in stream do
+				check("bed and banks", p.z > 80 + Field.Bank and math.abs(plan.height(p.x, p.z) + 1.6) < 0.01 and Field.distance(stream, p.x, p.z) < 0.001)
+			end
+			for _, crossing in plan.crossings do
+				check("on stream", not plan.wading(crossing.x, crossing.z) and Field.distance(stream, crossing.x, crossing.z) < 0.01)
+				for _, sign in { -1, 1 } do
+					local z = crossing.z + sign * crossing.d / 2
+					check("both ends on land", Field.distance(stream, crossing.x, z) > Field.Bank + 3 and foot[at(crossing.x, z)] ~= nil)
+				end
+				if crossing.kind == "FootBridge" then
+					count += 1
+				end
+			end
+			check("bridge and log", count >= 1 and count <= 2 and #plan.crossings == count + 1)
+			for _, thing in plan.things do
+				check("bank is clear", Field.distance(stream, thing.x, thing.z) >= Field.Bank + 3 + math.sqrt(thing.w ^ 2 + thing.d ^ 2) / 2)
+			end
+			check("water slows off bridge", plan.wading(stream[2].x, stream[2].z) and Places.List.Forest.wade == 0.8)
+		end
+		if shore or stream then
+			local paths = Field.paths(plan)
+			local bridge = if stream then plan.crossings[2] else nil
+			local over = false
+			for _, line in paths do
+				if bridge and math.abs(line[1] - bridge.x) <= bridge.w / 2 and (line[2] - bridge.z) * (line[4] - bridge.z) <= 0 then
+					over = true
+				end
+			end
+			check("trail from doors over bridge", #paths > #plan.homes and (not stream or over))
+		end
 		for i, room in plan.rooms do
 			check("rooms are numbered", room.id == i)
+			if shore and room.kind ~= land.rest then
+				local touches = room.box.x * shore.side + room.box.w / 2 == shore.line
+				check("water zones only", touches == (room.wide and land.zones[room.kind].shore == true))
+				if room.kind == "Headland" then
+					check("far headland", touches and room.r + room.h - 1 == land.deep and room.w == 2 and room.h == 2)
+				end
+			end
 			table.insert(shape, `{room.kind}{room.c}{room.r}`)
 			if room.wide then
 				check("a zone with a name", land.zones[room.kind] ~= nil)
@@ -58,14 +124,34 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 		end
 		local index = {}
 		for _, piece in plan.pieces do
+			local room = plan.rooms[piece.room]
+			if piece.kind == "SmileStone" then
+				stones += 1
+				local dx, dz = room.box.x - piece.x, room.box.z - piece.z
+				local radius = math.sqrt(dx ^ 2 + dz ^ 2)
+				check("stones face centre", radius > 20 and math.abs(-dx * math.sin(piece.turn) + dz * math.cos(piece.turn) - radius) < 0.01)
+			elseif piece.kind == "StiltHut" and room.kind == "Huts" then
+				huts += 1
+			elseif piece.kind == "RangerTower" then
+				check("on hill", plan.height(piece.x, piece.z) >= 5.99)
+			elseif piece.kind == "Lighthouse" then
+				check("lighthouse on headland", room.kind == "Headland")
+			end
 			kinds[piece.kind] = (kinds[piece.kind] or 0) + 1
 			for _, i in piece.things do
 				check("one piece each", not index[i] and plan.things[i].kind == piece.kind)
 				index[i] = true
 			end
 		end
+		check("stone circle", not stream or (stones >= 5 and stones <= 7))
+		check("hut row", not shore or (huts >= 3 and huts <= 4))
 		for _, list in { plan.loot, plan.food, plan.hides, { plan.chicken, plan.hunter } } do
 			for _, spot in list do
+				if stream then
+					check("dry spots", Field.distance(stream, spot.x, spot.z) > Field.Bank)
+				elseif shore then
+					check("dry spots", Places.depth(tide.sea, plan.height(spot.x, spot.z)) == 0)
+				end
 				check("everything can be reached", foot[at(spot.x, spot.z)] ~= nil)
 			end
 		end
@@ -74,11 +160,18 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 		check("time enough", plan.seconds >= 240 and plan.seconds <= 360)
 		-- Hills: flat where the doors open, never steep, and nothing hides in a hollow.
 		check("level at the doors", math.abs(plan.height(0, 0)) < 0.01 and math.abs(plan.height(12, 6)) < 0.05)
+		local old: any = nil
 		for x = -160, 160, 16 do
 			for z = 8, 312, 16 do
 				local slope = math.max(math.abs(plan.height(x + 2, z) - plan.height(x - 2, z)), math.abs(plan.height(x, z + 2) - plan.height(x, z - 2))) / 4
 				longest = math.max(longest, slope)
-				check("no steep ground", slope < 0.5)
+				if slope >= 0.5 and original then
+					old = old or original.plan(seed)
+					local before = math.max(math.abs(old.height(x + 2, z) - old.height(x - 2, z)), math.abs(old.height(x, z + 2) - old.height(x, z - 2))) / 4
+					check("only pre-existing desert slopes", slope == before)
+				else
+					check("no steep ground", slope < 0.5)
+				end
 			end
 		end
 		if seed <= 3 then
@@ -97,6 +190,7 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 	for _ in outlines do
 		different += 1
 	end
+	check("both coasts", id ~= "Beach" or (sides[-1] and sides[1]))
 	check("no two alike", different == seeds)
 	check("the spare is not needed", spare == 0)
 	for name, count in failed do
@@ -110,6 +204,6 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 	for why, count in reasons do
 		table.insert(seen, 1, `[{why}: {count} of 60]`)
 	end
-	return `{id}: {seeds} lands, {checks} checks, {math.round(tries / seeds * 10) / 10} tries each, slowest {math.round(slowest * 1000)} ms, {spots // seeds} loot spots, {pieces // seeds} models, `
+	return `{id}: {seeds} lands, {checks} checks, {math.round(tries / seeds * 10) / 10} tries each, mean {math.round(elapsed * 1000 / seeds)} ms, slowest {math.round(slowest * 1000)} ms, {spots // seeds} loot spots, {pieces // seeds} models, `
 		.. `{math.round(cover / seeds * 100)}% near cover, longest walk {far}, steepest {math.round(longest * 100) / 100}\n{table.concat(seen, ", ")}{if #bad > 0 then "\nFAILED: " .. table.concat(bad, " | ") else ""}`
 end

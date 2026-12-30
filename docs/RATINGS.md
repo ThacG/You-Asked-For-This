@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 13 | 6.5 | 1 | 2 | 0 |
 | [Characters](#characters) | 52 | 6.8 | 12 | 9 | 0 |
-| [Models](#models) | 575 | 6.9 | 132 | 89 | 37 |
+| [Models](#models) | 605 | 7.0 | 161 | 89 | 37 |
 | [Screens](#screens) | 12 | 8.9 | 12 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -293,6 +293,23 @@ Average 7.4 · [picture](../assets/previews/sheets/Mansion.jpg). Rich shapes and
 | **6** | Long Table, Side Table |
 | **7.5** | Bookcase, Candle Stand, Fern Stand, Folding Screen, Four Poster, Grandfather, Great Bookcase, Oval Mirror, Portrait, Secret Painting, Tapestry, Wall Candle, Wine Rack |
 | **8** | Armchair, Armour, Coffer, Fireplace, Piano Grand, Velvet Sofa |
+
+### Forest
+
+Average 8.5 · [picture](../assets/previews/sheets/Forest.jpg)
+
+| Mark | Models |
+| ---: | --- |
+| **7.5** | Forest Litter |
+| **8** | Pine Far |
+| **8.2** | Waterfall, Fern Patch |
+| **8.3** | Gnarled Oak, Silver Birch, Moss Boulder, Fallen Trunk, Berry Bush, Forest Cliff A, Forest Cliff B |
+| **8.4** | Lean To, Tall Pine |
+| **8.5** | Foot Bridge, Campfire Ring, Axe Stump, Wood Shed |
+| **8.6** | Moss Office, Ridge Tent, Dome Tent |
+| **8.7** | Smile Stone |
+| **8.8** | Picnic Table, Red Toadstools, Lantern Post |
+| **9** | Ranger Tower, Hollow Tree, Log Cabin, Ranger Hut, Old Bus, Cave Mouth |
 
 ### Desert
 

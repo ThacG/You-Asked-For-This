@@ -15,7 +15,23 @@
    ],
    "turn": 20,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "cabin and dish are smaller above the legs than in the picture"
+     ],
+     "stamp": "efb0801a2fcd"
+    }
+   ]
   },
   "HollowTree": {
    "class": "hero",
@@ -28,7 +44,53 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "crown is made of flat clouds, branches less twisted than drawn"
+     ],
+     "stamp": "1fc2d3e56e84"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "crown is made of flat clouds, branches less twisted than drawn"
+     ],
+     "stamp": "1d6bde0b673c"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "crown is made of flat clouds, branches less twisted than drawn"
+     ],
+     "stamp": "c4579e0d9283"
+    }
+   ]
   },
   "LogCabin": {
    "class": "hero",
@@ -41,7 +103,23 @@
    ],
    "turn": -28,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "moss on the roof follows whole slates"
+     ],
+     "stamp": "85b23e7dbb50"
+    }
+   ]
   },
   "RangerHut": {
    "class": "hero",
@@ -54,7 +132,23 @@
    ],
    "turn": -14,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "wider and lower than drawn, so four people fit inside"
+     ],
+     "stamp": "394cab0029b1"
+    }
+   ]
   },
   "OldBus": {
    "class": "hero",
@@ -67,7 +161,23 @@
    ],
    "turn": 50,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "leaves of the crown are large"
+     ],
+     "stamp": "e2455a34c4a8"
+    }
+   ]
   },
   "CaveMouth": {
    "class": "hero",
@@ -80,7 +190,38 @@
    ],
    "turn": -14,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "mouth is wider and lower than drawn"
+     ],
+     "stamp": "cf6c44c5846e"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "mouth is wider and lower than drawn"
+     ],
+     "stamp": "b37687e0ce88"
+    }
+   ]
   },
   "FootBridge": {
    "class": "normal",
@@ -93,7 +234,23 @@
    ],
    "turn": 60,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "deck is flat because people walk on it, no arch"
+     ],
+     "stamp": "34aa7e0d8bf0"
+    }
+   ]
   },
   "Waterfall": {
    "class": "normal",
@@ -106,7 +263,23 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "water is solid strands without spray, spray has to come from an effect"
+     ],
+     "stamp": "3c949a035bb7"
+    }
+   ]
   },
   "MossOffice": {
    "class": "normal",
@@ -119,7 +292,23 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "ivy leaves are square"
+     ],
+     "stamp": "7af814a50c2b"
+    }
+   ]
   },
   "RidgeTent": {
    "class": "normal",
@@ -132,7 +321,23 @@
    ],
    "turn": 40,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "cloth hangs very straight"
+     ],
+     "stamp": "0776a5081dfc"
+    }
+   ]
   },
   "LeanTo": {
    "class": "normal",
@@ -145,7 +350,23 @@
    ],
    "turn": 14,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "cloth is lighter than drawn"
+     ],
+     "stamp": "35c0e489075d"
+    }
+   ]
   },
   "DomeTent": {
    "class": "normal",
@@ -158,7 +379,23 @@
    ],
    "turn": 30,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "cloth is lighter than drawn"
+     ],
+     "stamp": "2185918d4125"
+    }
+   ]
   },
   "CampfireRing": {
    "class": "normal",
@@ -171,7 +408,23 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "needs its fire from the game"
+     ],
+     "stamp": "0558f6ed8c75"
+    }
+   ]
   },
   "PicnicTable": {
    "class": "normal",
@@ -184,7 +437,23 @@
    ],
    "turn": 28,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "almost no moss"
+     ],
+     "stamp": "a1593e2d9461"
+    }
+   ]
   },
   "TallPine": {
    "class": "normal",
@@ -197,7 +466,23 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "branches end in broad tips"
+     ],
+     "stamp": "9cafa3094507"
+    }
+   ]
   },
   "GnarledOak": {
    "class": "normal",
@@ -210,7 +495,23 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "bark is smoother than drawn"
+     ],
+     "stamp": "51e07afd7016"
+    }
+   ]
   },
   "SilverBirch": {
    "class": "normal",
@@ -223,7 +524,23 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "crown is made of round balls"
+     ],
+     "stamp": "dc79dfd7dbe2"
+    }
+   ]
   },
   "SmileStone": {
    "class": "normal",
@@ -236,7 +553,23 @@
    ],
    "turn": 14,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "moss only on top"
+     ],
+     "stamp": "e2c5c07546bb"
+    }
+   ]
   },
   "MossBoulder": {
    "class": "normal",
@@ -249,7 +582,23 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "less moss than drawn"
+     ],
+     "stamp": "4b290c5a3bb2"
+    }
+   ]
   },
   "FallenTrunk": {
    "class": "normal",
@@ -262,7 +611,23 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "longer and flatter than drawn, people cross on it"
+     ],
+     "stamp": "299a2ee1f028"
+    }
+   ]
   },
   "AxeStump": {
    "class": "normal",
@@ -275,7 +640,23 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "bark ribs are shallow"
+     ],
+     "stamp": "4c498f1caafc"
+    }
+   ]
   },
   "FernPatch": {
    "class": "small",
@@ -288,7 +669,23 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "leaflets are pointed instead of round"
+     ],
+     "stamp": "78063b02ae4c"
+    }
+   ]
   },
   "RedToadstools": {
    "class": "small",
@@ -301,7 +698,23 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "spots have few corners"
+     ],
+     "stamp": "acaf75a27c3a"
+    }
+   ]
   },
   "LanternPost": {
    "class": "small",
@@ -314,7 +727,23 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "ivy leaves are square"
+     ],
+     "stamp": "031d7443f2ba"
+    }
+   ]
   },
   "WoodShed": {
    "class": "normal",
@@ -327,7 +756,23 @@
    ],
    "turn": 28,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "moss follows whole boards"
+     ],
+     "stamp": "65615706f0d0"
+    }
+   ]
   },
   "BerryBush": {
    "class": "small",
@@ -340,7 +785,23 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "leaves cover the branches"
+     ],
+     "stamp": "eef825af8373"
+    }
+   ]
   },
   "ForestCliffA": {
    "class": "normal",
@@ -353,7 +814,23 @@
    ],
    "turn": -14,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "rock is greyer than drawn"
+     ],
+     "stamp": "3d7470f9b98c"
+    }
+   ]
   },
   "ForestCliffB": {
    "class": "normal",
@@ -366,7 +843,23 @@
    ],
    "turn": -14,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "rock is greyer than drawn"
+     ],
+     "stamp": "59109ff23faf"
+    }
+   ]
   },
   "PineFar": {
    "class": "small",
@@ -379,7 +872,38 @@
    ],
    "turn": 0,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 7.0,
+      "surface": 7.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "only for the horizon"
+     ],
+     "stamp": "030e873efde4"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 7.0,
+      "surface": 7.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "only for the horizon"
+     ],
+     "stamp": "b0424d191f73"
+    }
+   ]
   },
   "ForestLitter": {
    "class": "small",
@@ -392,7 +916,23 @@
    ],
    "turn": 0,
    "height": 20,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.5,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "leaves are large"
+     ],
+     "stamp": "b17771dfdcfd"
+    }
+   ]
   }
  }
 }

@@ -79,7 +79,15 @@ local PLANKS = { "ChunkPlank", "ChunkPlank", "ChunkPlank", "ChunkPlank" }
 local STALL: Look = { wreck = "WreckStall", size = Vector3.new(13, 1, 8.6), bits = { "ChunkPlank", "ChunkShardA", "ChunkPlank", "ChunkShardC", "ChunkShardB", "OneApple", "OneApple", "ChunkPlank" }, sound = "SmashWood" }
 local CART: Look = { wreck = "WreckCart", size = Vector3.new(10.6, 1, 7.4), bits = PLANKS, sound = "SmashWood" }
 local CACTUS: Look = { bits = { "ChunkCactusA", "ChunkCactusB", "ChunkCactusB" }, sound = "SmashCactus" }
+local TIMBER: Look = { bits = PLANKS, sound = "SmashWood" }
 local OPEN = {
+	BeachOffice = OFFICE.Desk, MossOffice = OFFICE.Desk, TikiBar = TIMBER, TikiFlame = TIMBER,
+	PalmTall = TIMBER, PalmTwin = TIMBER, OldRowboat = TIMBER, Driftwood = TIMBER, VolleyballNet = MADE.Cloth,
+	LoungeSet = MADE.Cloth, CoolBox = PLAIN, SandBucket = PLAIN, FishingGear = TIMBER, LifeRing = MADE.Cloth,
+	DuneGrass = MADE.Plant, ShellHeap = { bits = { "ChunkShardA", "ChunkShardB" }, sound = "SmashPots" },
+	SilverBirch = TIMBER, WoodShed = TIMBER, AxeStump = TIMBER, LanternPost = TIMBER, PicnicTable = TIMBER,
+	RidgeTent = MADE.Cloth, LeanTo = TIMBER, DomeTent = MADE.Cloth, RedToadstools = MADE.Plant,
+	BerryBush = MADE.Plant, FernPatch = MADE.Plant, ForestLitter = MADE.Plant,
 	ClayPots = { wreck = "WreckPots", size = Vector3.new(7.2, 1, 5), bits = { "ChunkShardA", "ChunkShardB", "ChunkShardC", "ChunkShardB", "ChunkShardC", "ChunkShardA", "ChunkShardC" }, sound = "SmashPots" },
 	MarketStallDesert = STALL, MarketStallBlue = STALL, WoodCart = CART, TreasureChest = CART, TreasureChestOpen = CART,
 	DesertTent = { wreck = "WreckTent", size = Vector3.new(17.2, 1, 13), bits = { "ChunkPlank", "ChunkPlank" }, sound = "SmashWood" },

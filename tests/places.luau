@@ -26,7 +26,7 @@ return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any,
 	for _, id in ids do
 		local maze, row = of(id), Places.List[id]
 		local fewest, most, near = math.huge, 0, math.huge
-		for seed = 1, 25 do
+		for seed = 1, if maze.Land then 120 else 25 do
 			local plan = maze.plan(seed)
 			local list = Gadgets.place(id, plan, maze, seed)
 			fewest, most = math.min(fewest, #list), math.max(most, #list)

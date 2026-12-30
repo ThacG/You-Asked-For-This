@@ -39,13 +39,24 @@ SOLIDS = {"desert": {
     "PierWheel": [[0, 0, 6.6, 45, 18, 1.6]], "SeaCliffA": [[0, -1, 12, 46, 16, 24]], "SeaCliffB": [[0, -1, 12, 46, 16, 24]],
     "TidePool": [[0, 5.2, 1.3, 13, 4, 2.6], [0, -5.4, .9, 13, 3.8, 1.8], [-6.2, 0, 1, 4.4, 9, 2], [6.2, 0, 1, 4.4, 9, 2], [0, 0, .35, 9, 7.4, .7]],
     "DuneGrass": [], "ShellHeap": [],
+}, "forest": {
+    "RangerTower": [[x, y, 8, 3.4, 3.4, 16] for x in (-8.6, 8.6) for y in (-8.6, 8.6)] + [[0, 1.8, 5.5, 8.8, 3, 11], [5.2, 4.4, 1.3, 6.4, 3.6, 2.6], [0, 0, 33, 20.4, 20.4, 12]],
+    "HollowTree": [[-9.4, 1.5, 8, 6, 15, 16], [9.4, 1.5, 8, 6, 15, 16], [0, 10, 8, 15, 6, 16], [-6.3, -8.8, 8, 4.8, 5.6, 16], [6.3, -8.8, 8, 4.8, 5.6, 16], [0, 1, 17, 20, 18, 8]],
+    "LogCabin": HOUSE(12, [[-14.9, -15.9, 6.7, 6.4, 4.6, 13.4]]), "RangerHut": HOUSE(12, [[-12, -15.6, 2.7, 10, 3, 5.4]]),
+    "OldBus": [[0, .6, 6.2, 11.4, 35.4, 12.4]],
+    "CaveMouth": [[-17, -1, 12, 14, 14, 24], [17, -1, 12, 14, 14, 24], [0, 3, 13, 20, 8, 26]],
+    "FootBridge": [[0, 0, 2.1, 9, 20, .8], [-4.35, 0, 4, .5, 20, 3], [4.35, 0, 4, .5, 20, 3]],
+    "Waterfall": [[0, 3, 8, 26, 12, 16]], "FallenTrunk": [[-4.6, 0, 2.05, 18.4, 4, 4.1]], "CampfireRing": [[0, 0, .8, 5.2, 5.2, 1.6]],
+    "TallPine": [[0, 0, 6, 3, 3, 12]], "PineFar": [[0, 0, 6, 2, 2, 12]], "GnarledOak": [[0, 0, 6, 6.4, 6, 12]],
+    "ForestCliffA": [[0, -1, 12, 46, 13, 24]], "ForestCliffB": [[0, -1, 12, 46, 13, 24]], "FernPatch": [], "ForestLitter": [],
 }}
-STEM = ("Saguaro", "SaguaroSmall", "DeadTree", "TelegraphPole", "CowSkullPost", "DesertSign", "PalmTall", "PalmTwin", "LifeRing", "TikiFlame")      # only the trunk stops people
+STEM = ("Saguaro", "SaguaroSmall", "DeadTree", "TelegraphPole", "CowSkullPost", "DesertSign", "PalmTall", "PalmTwin", "LifeRing", "TikiFlame", "SilverBirch", "LanternPost")      # only the trunk stops people
 KIND = {"desert": {                                                                                             # weight, material, colour, does it hide somebody
     "DinoSkull": ("Fixed", "Stone", "F0E4CB", 1), "PlaneFront": ("Fixed", "Metal", "A9B1B8", 1), "PlaneTail": ("Fixed", "Metal", "A9B1B8", 1), "PlaneWing": ("Fixed", "Metal", "A9B1B8", 0),
     "GiantRibs": ("Fixed", "Stone", "F0E4CB", 0), "WindPump": ("Fixed", "Wood", "8A5C42", 0), "RuinStairs": ("Fixed", "Stone", "DBA05A", 1), "LuggagePile": ("Light", "Cloth", "8A5C42", 0),
     "DesertSign": ("Light", "Wood", "6E5238", 0), "MarketStallBlue": ("Firm", "Wood", "3C7FC0", 0),
-}, "beach": {"StiltHutB": ("Fixed", "Wood", "E0B23A", 1), "StiltHutC": ("Fixed", "Wood", "D982A0", 1), "StiltHutD": ("Fixed", "Wood", "2F9C8A", 1)}}
+}, "beach": {"StiltHutB": ("Fixed", "Wood", "E0B23A", 1), "StiltHutC": ("Fixed", "Wood", "D982A0", 1), "StiltHutD": ("Fixed", "Wood", "2F9C8A", 1)},
+        "forest": {"PineFar": ("Tall", "Wood", "5B4632", 0)}}
 GONE = {"desert": ("CargoPlane", "RugStack", "JerryCans", "SandStones")}
 
 

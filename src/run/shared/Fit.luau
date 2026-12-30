@@ -26,8 +26,8 @@ Fit.Rows = {
 		Mansion = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Station = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		City = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
-		Forest = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } }, -- a roof of leaves
-		Beach = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
+		Forest = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
+		Beach = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Museum = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Circus = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Castle = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },

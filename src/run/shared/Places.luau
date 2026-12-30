@@ -13,10 +13,10 @@ Places.List = {
 	Prison = { only = "Gates", rest = 3, loud = 55, reach = 9, stun = 8 }, -- levers drop cell doors, also onto monsters
 	Mansion = { only = "Passages", count = 8, apart = 34, rest = 6, warns = 48 }, -- paintings lead to other paintings
 	Station = { only = "Weightless", first = 12, warn = 3, lasts = 15, every = 24, share = 0.34, pull = 40, drag = 0.45 }, -- rooms lose their gravity
-	Forest = { only = "Fires", least = 8, lasts = 20, rest = 18, wide = 14 }, -- campfires to light. Nothing that hunts comes closer than wide
+	Forest = { only = "Fires", wade = 0.8, least = 8, lasts = 20, rest = 18, wide = 14 }, -- campfires to light. Nothing that hunts comes closer than wide
 	City = { only = "Traffic", least = 6, first = 14, every = 8, warn = 2.4, quick = 1.1, rest = 12, speed = 80, hurts = 35, stun = 4, near = 45, loud = 60 }, -- cars, and a button for a taxi
 	-- The sea comes in: everybody wades, a board makes you quick, and it leaves something behind. deep: studs. gifts: things in the sand.
-	Beach = { only = "Tide", least = 8, first = 24, warn = 4, rise = 3, lasts = 12, every = 46, deep = 2.4, wade = 0.6, ride = 1.7, drag = 0.55, gifts = 2 },
+	Beach = { only = "Tide", sea = -2, least = 8, first = 24, warn = 4, rise = 3, lasts = 12, every = 46, deep = 2.4, wade = 0.6, ride = 1.7, drag = 0.55, gifts = 2 },
 	-- Beams in doorways. Low ones to jump over, tall ones that blink. reach: how close to a beam counts. off: how long a fuse box helps.
 	Museum = { only = "Lasers", count = 6, apart = 44, share = 0.6, low = 1.7, blink = 3.2, on = 1.7, reach = 0.7, hurts = 8, loud = 130, again = 4, off = 16, rest = 34 },
 	-- Get in, and it fires you over the walls to another one. high: the top of the way. squash: whoever stands this close to where you land is stunned.
@@ -33,6 +33,16 @@ function Places.tide(row: Place, since: number): number
 	local up, down = since / row.rise, (row.rise * 2 + row.lasts - since) / row.rise
 	local share = math.clamp(math.min(up, down), 0, 1)
 	return share * share * (3 - 2 * share)
+end
+
+-- Feet and water use the same datum as the capsule floor.
+function Places.level(since: number): number
+	local row = Places.List.Beach
+	return row.sea + (row.deep - row.sea) * Places.tide(row, since)
+end
+
+function Places.depth(level: number, ground: number, feet: number?): number
+	return math.max(0, level - math.max(ground, feet or ground))
 end
 
 -- For how many seconds a tall beam has been on. 0 while it is off. time: the server's clock, which every client knows.

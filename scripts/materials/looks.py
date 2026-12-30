@@ -39,6 +39,9 @@ FINISH = {
     "stone": Finish("rock_face_03", 6, .73, (.57,.95), 0, .26, "BCB8AB", .74),
     "carved": Finish("sandstone_cracks", 7, .92, (.62,.92), 0, .85, "FBDCB0", .42),
     "cliff": Finish("rock_face_03", 7, .92, (.6,.93), 0, .85, "F0A27A", .5),
+    "crag": Finish("rock_face_03", 7, .92, (.6,.93), 0, .6, "BDB6AC", .56),
+    "moss": Finish("curly_teddy_natural", 2.7, .9, (.72,.97), 0, 0, "", .8),
+    "slate": Finish("sandstone_cracks", 7, .94, (.62,.9), 0, .6, "AEB4B8", .42),
     "bone": Finish("sandstone_cracks", 5, .94, (.5,.82), 0, .5, "FFF0D6", .3),
     "oldhull": Finish("metal_plate_02", 5, .95, (.42,.74), .12, .8, "F4ECDF", .3),
     "rustpaint": Finish("metal_plate_02", 5, .95, (.46,.8), .1, .8, "7A3D22", .5),
@@ -64,7 +67,7 @@ FINISH = {
     "eye": Finish("leather_white", 1, 1, (.1,.18), 0, 0, "", 0),
 }
 # Stone somebody painted by hand: how dark the pits and cracks are, how many cells have a pit, studs between cracks, how many stay, and stains.
-WEAR = {"carved": (.42, .12, 3.4, .36, None), "cliff": (.45, .08, 4.2, .4, None), "bone": (.42, .06, 3, .3, "DDB888"),
+WEAR = {"carved": (.42, .12, 3.4, .36, None), "cliff": (.45, .08, 4.2, .4, None), "crag": (.45, .08, 4.2, .4, None), "slate": (.3, .04, 6, .3, None), "bone": (.42, .06, 3, .3, "DDB888"),
         "oldhull": (.45, .3, 5, -1, "8C5A3A"), "rustpaint": (.4, .4, 5, -1, "9C7455"), "adobe": (.3, .04, 6, .3, None), "sandblocks": (.25, .05, 7, -1, None), "leather": (.4, .2, 5, .1, "6A4426")}
 DEFAULT = {key: family for family, keys in {
     "paint": "charcoal white red darkred blue navy teal green darkgreen yellow orange pink violet lilac mint snow",

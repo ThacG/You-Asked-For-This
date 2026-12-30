@@ -97,10 +97,19 @@ local game = {
 }
 local task = { wait = function() end } -- nothing to be polite to out here
 local loaded: { [string]: any } = {}
+local revision: string?
 local function load(which: any): any
 	local path = if type(which) == "string" then which else which.path
 	if loaded[path] == nil then
-		loaded[path] = luau.load(luau.compile(fs.readFile(path), { optimizationLevel = 2, debugLevel = 1 }), {
+		local source
+		if revision then
+			local result = process.exec("git", { "show", revision .. ":" .. path })
+			assert(result.ok, result.stderr)
+			source = result.stdout
+		else
+			source = fs.readFile(path)
+		end
+		loaded[path] = luau.load(luau.compile(source, { optimizationLevel = 2, debugLevel = 1 }), {
 			debugName = path, codegenEnabled = true,
 			environment = {
 				script = node(path), require = load, Random = Random, task = task, game = game, workspace = {}, warn = print,
@@ -155,9 +164,19 @@ for _, id in PLACES do
 end
 
 local field = `{SERVER}/Open/Field.luau`
+local function originalDesert(): any
+	local cache = loaded
+	-- The last commit before the open beach and forest, with the pyramid. Pinned so the check survives the next commit.
+	loaded, revision = {}, "6561f11"
+	local before = load(field).of("Desert")
+	loaded, revision = cache, nil
+	return before
+end
+
 for id in load(`{SERVER}/Open/Lands.luau`).List do
 	SUITES[`field-{string.lower(id)}`] = function()
-		return load("tests/field.luau")(load(field), load(`{SERVER}/Open/Lands.luau`), load(`{RUN}/Furniture.luau`).List, id, 16)
+		return load("tests/field.luau")(load(field), load(`{SERVER}/Open/Lands.luau`), load(`{RUN}/Furniture.luau`).List, id, 120,
+			load(`{RUN}/Places.luau`), load(`{RUN}/RunConfig.luau`), load(`{SERVER}/Backrooms/Gadgets.luau`), if id == "Desert" then originalDesert() else nil)
 	end
 end
 
@@ -171,17 +190,24 @@ for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison
 end
 
 -- Hunters and targets on open ground, a few that move in different ways.
-local desert = load(field).of("Desert")
-for _, name in { "Zombie", "Dragon", "Snake", "Bees", "Ninja", "Yeti" } do
-	SUITES[`open-hunter-{string.lower(name)}`] = function()
-		return load("tests/hunters.luau")(desert, creatures, load(`{SERVER}/Smash.luau`), name)
+SUITES["desert-baseline"] = function()
+	return load("tests/desert.luau")(originalDesert(), load(field).of("Desert"))
+end
+
+for id in load(`{SERVER}/Open/Lands.luau`).List do
+	local land = load(field).of(id)
+	local prefix = if id == "Desert" then "open-" else "open-" .. string.lower(id) .. "-"
+	for _, name in { "Zombie", "Dragon", "Snake", "Bees", "Ninja", "Yeti" } do
+		SUITES[`{prefix}hunter-{string.lower(name)}`] = function()
+			return load("tests/hunters.luau")(land, creatures, load(`{SERVER}/Smash.luau`), name)
+		end
 	end
-end
-SUITES["open-dinosaur"] = function()
-	return load("tests/dinosaur.luau")(desert, creatures, nil, nil, "solo, careful")
-end
-SUITES["open-cat"] = function()
-	return load("tests/prey.luau")(desert, creatures, nil, "Cat", "rules", load(`{SERVER}/Smash.luau`).Class)
+	SUITES[prefix .. "dinosaur"] = function()
+		return load("tests/dinosaur.luau")(land, creatures, 120, nil, "solo, careful")
+	end
+	SUITES[prefix .. "cat"] = function()
+		return load("tests/prey.luau")(land, creatures, 120, "Cat", "rules", load(`{SERVER}/Smash.luau`).Class)
+	end
 end
 
 for _, part in { "rules", "solo, rushing", "solo, sneaking", "two, rushing", "four, rushing" } do

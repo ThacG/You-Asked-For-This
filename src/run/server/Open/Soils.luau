@@ -7,6 +7,16 @@ local Soils = {}
 
 export type Soil = { slot: number, base: Enum.Material, variant: string, plain: Enum.Material, color: string, tint: string }
 Soils.List = {
+	BeachSand = { slot = 28, base = Enum.Material.Sand, variant = "BeachSand", plain = Enum.Material.Sand, color = "EAC98D", tint = "FFFFFF" },
+	WetSand = { slot = 29, base = Enum.Material.Ground, variant = "WetSand", plain = Enum.Material.Ground, color = "B58D60", tint = "FFFFFF" },
+	DuneSand = { slot = 30, base = Enum.Material.Sand, variant = "DuneSand", plain = Enum.Material.Sand, color = "D9AE71", tint = "FFFFFF" },
+	Boardwalk = { slot = 31, base = Enum.Material.Mud, variant = "Boardwalk", plain = Enum.Material.Mud, color = "B88858", tint = "FFFFFF" },
+	Rock = { slot = 32, base = Enum.Material.Rock, variant = "Rock", plain = Enum.Material.Rock, color = "776D65", tint = "FFFFFF" },
+	ForestFloor = { slot = 33, base = Enum.Material.Ground, variant = "ForestFloor", plain = Enum.Material.Ground, color = "60553B", tint = "FFFFFF" },
+	Moss = { slot = 34, base = Enum.Material.Grass, variant = "Moss", plain = Enum.Material.Grass, color = "57713C", tint = "FFFFFF" },
+	Trail = { slot = 35, base = Enum.Material.Mud, variant = "Trail", plain = Enum.Material.Mud, color = "95724F", tint = "FFFFFF" },
+	Leaves = { slot = 36, base = Enum.Material.LeafyGrass, variant = "Leaves", plain = Enum.Material.LeafyGrass, color = "81613F", tint = "FFFFFF" },
+	Stream = { slot = 37, base = Enum.Material.Pebble, variant = "Stream", plain = Enum.Material.Pebble, color = "455959", tint = "FFFFFF" },
 	Dune = { slot = 23, base = Enum.Material.Sand, variant = "Dune", plain = Enum.Material.Sand, color = "DDA56A", tint = "FFE8BE" },
 	RedSand = { slot = 24, base = Enum.Material.Ground, variant = "RedSand", plain = Enum.Material.Ground, color = "D4874E", tint = "FFE6CC" },
 	Track = { slot = 25, base = Enum.Material.Mud, variant = "Track", plain = Enum.Material.Sand, color = "B9804E", tint = "FFE8C2" },
@@ -17,12 +27,17 @@ Soils.List = {
 -- Which soil lies where. rest: everywhere else. zones: by the kind of room. path: the worn way from the capsule to the safe buildings.
 -- edge: along the border.
 Soils.Land = {
+	Beach = { rest = "BeachSand", zones = { Headland = "Rock" }, path = "Boardwalk", edge = "DuneSand", water = "WetSand" },
+	Forest = { rest = "ForestFloor", zones = { Grove = "Moss", Hollow = "Moss", Stones = "Moss", Birches = "Leaves", Camp = "Leaves" }, path = "Trail", edge = "Rock", water = "Stream" },
 	Desert = { rest = "Dune", zones = { Canyon = "RedSand", Ruins = "Paving", Market = "Paving", Oasis = "Clay", Bones = "Clay", Cacti = "Clay" }, path = "Track", edge = "RedSand" },
-} :: { [string]: { rest: string, zones: { [string]: string }, path: string, edge: string } }
+} :: { [string]: { rest: string, zones: { [string]: string }, path: string, edge: string, water: string? } }
 
 function Soils.Load(land: string)
 	local want = Soils.Land[land]
 	local names = { want.rest, want.path, want.edge }
+	if want.water then
+		table.insert(names, want.water)
+	end
 	for _, name in want.zones do
 		table.insert(names, name)
 	end

@@ -52,6 +52,9 @@ end
 
 -- The land rises behind its border, so dunes hide where the world ends.
 local function rise(plan: Field.Plan, x: number, z: number, out: number): number
+	if plan.shore and x * plan.shore.side >= plan.shore.line - 20 then
+		return plan.height(x, z)
+	end
 	return plan.height(x, z) * (1 - ease(out / 30)) + ease((out - 1) / 46) * (17 + math.noise(x / 52, z / 52, plan.seed % 97) * 20)
 end
 
@@ -79,6 +82,9 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 	for i, home in plan.homes do
 		local before = if i % 2 == 1 or i == 1 then nil else plan.homes[i - 1]
 		table.insert(paths, { if before then before.x + before.outX * 22 else 0, if before then before.z + before.outZ * 22 else 4, home.x + home.outX * 22, home.z + home.outZ * 22 })
+	end
+	if plan.shore or plan.stream then
+		paths = Field.paths(plan)
 	end
 	local solid, kind = table.create(wide), table.create(wide)
 	for i = 1, wide do
@@ -110,14 +116,21 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 						name = own
 					end
 				end
+				local drift = if plan.stream or plan.shore then 1.5 else 9
+				local px, pz = x + math.noise(z / 24, x / 40) * drift, z + math.noise(x / 24, z / 40, 5) * drift
 				for _, line in paths do
-					if toLine(x + math.noise(z / 24, x / 40) * 9, z + math.noise(x / 24, z / 40, 5) * 9, line) < 3.4 then
+					if toLine(px, pz, line) < 3.4 then
 						name = soil.path
 					end
 				end
 			end
 			if out > 14 then
 				name = soil.rest
+			end
+			if plan.shore and plan.shore.line - x * plan.shore.side < 23 + wobble then
+				name = "WetSand"
+			elseif plan.stream and Field.distance(plan.stream, x, z) <= Field.Bank + 1 then
+				name = "Stream"
 			end
 			local slot = slots[name]
 			for j = 1, tall do
@@ -144,11 +157,29 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 	folder:SetAttribute("Place", id)
 	folder:SetAttribute("Mood", id) -- clients set the light, see MoodController
 	folder:SetAttribute("Open", true) -- no roof and no walls
+	local function floor(x: number, z: number): number
+		return if plan.crossings and Field.onDeck(plan.crossings, x, z) then 0.25 else height(x, z)
+	end
 	local function place(at: Vector3): CFrame
-		return threshold * CFrame.new(-at.X, at.Y + (if at.Z > 0 then height(at.X, at.Z) else 0), at.Z)
+		return threshold * CFrame.new(-at.X, at.Y + (if at.Z > 0 then floor(at.X, at.Z) else 0), at.Z)
 	end
 	folder:SetAttribute("FloorY", threshold.Y + FEET)
 	folder:SetAttribute("Middle", threshold * CFrame.new(0, 0, layout.Half))
+	if plan.shore then
+		folder:SetAttribute("Shore", Vector3.new(plan.shore.side * plan.shore.line, plan.shore.sand, plan.shore.fall))
+		folder:SetAttribute("Coast", threshold * CFrame.new(0, FEET, land.deep * layout.Cell / 2))
+		local length, profile = land.deep * layout.Cell, {}
+		folder:SetAttribute("Length", length)
+		-- One byte per four studs. Clients can follow the shore without terrain raycasts.
+		for z = 5, length, 10 do
+			for inland = 0, length - 4, 4 do
+				local x = plan.shore.side * (plan.shore.line - inland)
+				local y = rise(plan, x, z, beyond(plan, x, z))
+				table.insert(profile, string.char(math.clamp(math.round(y * 15) + 78, 32, 126)))
+			end
+		end
+		folder:SetAttribute("Profile", table.concat(profile))
+	end
 	-- The pyramid has a floor of its own, see shared/Tomb.
 	local tomb: CFrame?
 	for _, one in plan.pieces do
@@ -159,8 +190,8 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 	Floor.set(if tomb then function(x: number, z: number): number
 		local under = (tomb :: CFrame):PointToObjectSpace(threshold * Vector3.new(-x, 0, z))
 		local level = TombPlan.floor(under.X, under.Z)
-		return if level then (tomb :: CFrame).Y - threshold.Y + level else height(x, z)
-	end else height)
+		return if level then (tomb :: CFrame).Y - threshold.Y + level else floor(x, z)
+	end else floor)
 	folder.Destroying:Once(function()
 		Floor.set(nil)
 		workspace.Terrain:Clear()
@@ -205,11 +236,38 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 		return first :: Part
 	end
 
+	for _, one in plan.scenery or {} do
+		ShopDress.Put(shell, one.kind, threshold * CFrame.new(-one.x, FEET + one.y, one.z) * CFrame.Angles(0, one.turn, 0))
+	end
+	if plan.stream then
+		local stream = plan.stream
+		for i = 2, #stream do
+			local a, b = stream[i - 1], stream[i]
+			local dx, dz = b.x - a.x, b.z - a.z
+			local at = threshold * CFrame.new(-(a.x + b.x) / 2, FEET - 0.14, (a.z + b.z) / 2) * CFrame.Angles(0, math.atan2(dz, dx), 0)
+			local water = block(shell, "Water", Vector3.new(math.sqrt(dx * dx + dz * dz) + 0.5, 0.2, Field.Bank * 2), at, Color3.fromHex("3E8E9E"),
+				{ CanCollide = false, CanQuery = false, CanTouch = false, Transparency = 0.35, CastShadow = false })
+			water:SetAttribute("Stream", true)
+		end
+		for _, one in plan.crossings or {} do
+			local at = threshold * CFrame.new(-one.x, FEET, one.z)
+			local row = Furniture.List[one.kind]
+			local deck = assert(row.solids)[1]
+			-- Keep the top flush with both banks so the same floor works for hunters and people.
+			local offset = deck[2] + deck[5] / 2
+			ShopDress.Put(shell, one.kind, at * CFrame.new(0, -offset + 0.25, 0) * CFrame.Angles(0, one.turn, 0) * CFrame.new(-deck[1], 0, -deck[3]))
+			block(shell, "Crossing", Vector3.new(one.w, 0.5, one.d), at, BOARD, { Transparency = if ShopDress.Has(one.kind) then 1 else 0 })
+		end
+	end
+
 	-- The border. Rocks on some stretches of it, small things along the others, and the dunes behind them. Nobody gets past it.
 	local corners: { [string]: { any } } = {}
 	local seen: { { any } } = {}
 	for i, edge in plan.border do
-		seen[i] = { i, math.noise(edge.x / 75, edge.z / 75, plan.seed % 89 + 0.5) }
+		if (plan.shore and edge.x * plan.shore.side > plan.shore.line - 35) or (plan.stream and Field.distance(plan.stream, edge.x, edge.z) < 34) then
+			continue
+		end
+		seen[#seen + 1] = { i, math.noise(edge.x / 75, edge.z / 75, plan.seed % 89 + 0.5) }
 	end
 	table.sort(seen, function(a, b)
 		return a[2] > b[2]
@@ -224,9 +282,26 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 		for off = -18, 18, 6 do
 			lowest = math.min(lowest, height(edge.x + math.abs(edge.outZ) * off, edge.z + math.abs(edge.outX) * off))
 		end
-		if rocky[i] then
+		if plan.shore and edge.x * plan.shore.side > plan.shore.line - 35 then
+			-- The invisible limit continues into the shallows.
+		elseif plan.stream and Field.distance(plan.stream, edge.x, edge.z) < 34 then
+			-- Keep the source and the outlet clear.
+		elseif rocky[i] then
 			local at = threshold * CFrame.new(-(edge.x + edge.outX * land.reach / 2), FEET + lowest - 0.3, edge.z + edge.outZ * land.reach / 2) * CFrame.Angles(0, -angle, 0)
-			ShopDress.Put(shell, land.edge[random:NextInteger(1, #land.edge)], at, Vector3.new(1, random:NextNumber(0.65, 1.3), 1))
+			local kind = if plan.stream and i == seen[1][1] then "CaveMouth" else land.edge[random:NextInteger(1, #land.edge)]
+			ShopDress.Put(shell, kind, at, Vector3.new(1, random:NextNumber(0.65, 1.3), 1))
+		elseif land.rows then
+			for row = 1, land.rows do
+				for j = 1, 5 do
+					local off, out = (j - 3) * 8 + random:NextNumber(-3, 3), row * 10 + random:NextNumber(-2, 2)
+					local x, z = edge.x + edge.outX * out + math.abs(edge.outZ) * off, edge.z + edge.outZ * out + math.abs(edge.outX) * off
+					local far = beyond(plan, x, z)
+					if far > 3 then
+						local at = threshold * CFrame.new(-x, FEET + rise(plan, x, z, far) - 0.6, z)
+						ShopDress.Put(shell, land.foot[random:NextInteger(1, #land.foot)], at * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
+					end
+				end
+			end
 		else
 			for _ = 1, random:NextInteger(1, 3) do
 				local off, out = random:NextNumber(-19, 19), random:NextNumber(3, 16)
@@ -274,9 +349,17 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 			room = Tomb.Build(home, tomb, plan.seed)
 		end
 		local glow = Furniture.Glows[one.kind]
-		if glow then
+		if glow and one.kind ~= "CampfireRing" then
 			local shine = Instance.new("PointLight")
-			shine.Color, shine.Range, shine.Brightness, shine.Shadows, shine.Parent = Color3.fromHex(glow[1]), glow[2], glow[3], false, core
+			local lamp: Instance = core
+			if one.kind == "Lighthouse" or one.kind == "HollowTree" then
+				local hook = Instance.new("Attachment")
+				hook.Parent = core
+				local y = if one.kind == "Lighthouse" then Furniture.List[one.kind].h * 0.9 else 6
+				hook.WorldPosition = place(Vector3.new(one.x, y, one.z)).Position
+				lamp = hook
+			end
+			shine.Color, shine.Range, shine.Brightness, shine.Shadows, shine.Parent = Color3.fromHex(glow[1]), glow[2], glow[3], false, lamp
 		end
 	end
 	local clutter = group("Litter")
@@ -309,7 +392,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, _: Options?, id: string
 	for _, room in plan.rooms do
 		for _ = 1, if room.wide and room.id > 1 then room.w * room.h else 0 do
 			local x, z = room.box.x + random:NextNumber(-0.42, 0.42) * room.box.w, room.box.z + random:NextNumber(-0.42, 0.42) * room.box.d
-			if random:NextNumber() < 0.42 and foot[math.round(z / layout.Step) * layout.Side + math.round((x + layout.Half) / layout.Step) + 1] then
+			if (not plan.stream or Field.distance(plan.stream, x, z) > Field.Bank + 5) and random:NextNumber() < 0.42 and foot[math.round(z / layout.Step) * layout.Side + math.round((x + layout.Half) / layout.Step) + 1] then
 				local at = place(Vector3.new(x, FEET, z)) * CFrame.Angles(0, -math.atan2(-x, -z) + math.pi / 2, random:NextNumber(-0.05, 0.05)) -- its right hand points home
 				block(places[room.id], "SignPost", Vector3.new(0.45, 5.2, 0.45), at * CFrame.new(0, 2.35, 0), POLE, { CanCollide = false, CanQuery = false, Material = Enum.Material.Wood })
 				local board = block(places[room.id], "Exit", Vector3.new(4.6, 1.4, 0.3), at * CFrame.new(1.2, 5.6, 0), BOARD, { CanCollide = false, CanQuery = false, Material = Enum.Material.WoodPlanks })

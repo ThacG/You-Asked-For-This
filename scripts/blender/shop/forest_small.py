@@ -7,7 +7,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [here, os.path.join(here, "../boss_desk")]
 from woods import *
 
-ORANGE = "coral:ceramic"
+ORANGE = "orange:ceramic"
 
 
 # Trees ---------------------------------------------------------------------------------------------------------------
@@ -25,26 +25,26 @@ def bough(z, a, long, wide, rise, m):
 
 def tall_pine():
     rnd.seed(4)
-    sweep([(0, 0, -.4), (0, 0, .5), (.1, 0, 3), (.1, .1, 9), (0, 0, 20), (0, 0, 34)], [1.9, 1.3, .95, .8, .5, .08], BARK, 9)
+    sweep([(0, 0, -.4), (0, 0, .5), (.1, 0, 3), (.1, .1, 9), (0, 0, 20), (0, 0, 34)], [2.9, 2.1, 1.6, 1.25, .7, .08], BARK, 11)
     for i in range(6):
         a = i*60+u(-14, 14)
-        sweep([(.7*cos(rad(a)), .7*sin(rad(a)), 1.6), (1.5*cos(rad(a)), 1.5*sin(rad(a)), .5), (2.7*cos(rad(a)), 2.7*sin(rad(a)), -.2)], [.5, .4, .12], BARK, 5)
+        sweep([(1.2*cos(rad(a)), 1.2*sin(rad(a)), 3), (2.3*cos(rad(a)), 2.3*sin(rad(a)), .9), (4*cos(rad(a)), 4*sin(rad(a)), -.2)], [.7, .65, .16], BARK, 5)
     tiers = 9
     for k in range(tiers):
         t = k/(tiers-1)
         n = (13, 13, 12, 11, 11, 10, 9, 7, 5)[k]
         for i in range(n):
-            bough(9.4+23.6*t**.94+u(-.4, .4), i*360/n+k*37+u(-7, 7), (8.7*(1-t)**.86+1.1)*u(.88, 1.1), (1.75*(1-t)+.62)*u(.9, 1.1), 1.5*(1-t)+.2, ("pine:leaf", "leafC:leaf", "pine:leaf", "leafD:leaf")[(i+k) % 4])
+            bough(9.4+23.6*t**.94+u(-.4, .4), i*360/n+k*37+u(-7, 7), (9.8*(1-t)**.9+1.1)*u(.88, 1.1), (1.95*(1-t)+.66)*u(.9, 1.1), 1.5*(1-t)+.2, ("pine:leaf", "leafC:leaf", "pine:leaf", "leafD:leaf")[(i+k) % 4])
     sweep([(0, 0, 32), (.05, 0, 36)], [.5, .02], "pine:leaf", 6)
-    ico((0, 0, .1), (2.4, 2.4, .9), MOSS, 2, .3, .9)
+    ico((0, 0, .1), (3.4, 3.4, .9), MOSS, 2, .3, .9)
     for a in range(0, 360, 72):
-        broad(1.9*cos(rad(a)), 1.9*sin(rad(a)), 0, 5, 1.2, .3, m=("fern:leaf", "leafD:leaf"))
+        broad(2.9*cos(rad(a)), 2.9*sin(rad(a)), 0, 5, 1.3, .3, m=("fern:leaf", "leafD:leaf"))
 
 
 def far_pine():
     """For the rows behind the border: from there nobody sees more than the outline."""
     rnd.seed(5)
-    sweep([(0, 0, -.6), (0, 0, 9), (0, 0, 26)], [1.3, .8, .4], BARK, 6)
+    sweep([(0, 0, -.6), (0, 0, 9), (0, 0, 29.6)], [1.3, .8, .3], BARK, 6)
     for k in range(7):
         t, n = k/6, 8
         r, z = 8.6*(1-t)**.86+1.2, 8+22.6*t
@@ -59,21 +59,29 @@ def far_pine():
 
 
 def oak():
+    """Older than the company, and it shows in the roots."""
     rnd.seed(8)
-    strand = lambda a, r0, w, end: [(r0*cos(rad(a+t*150))*(1-.45*t), r0*sin(rad(a+t*150))*(1-.45*t), -.5+11.5*t) for t in (0, .25, .5, .75, 1)]+end
-    parts = [S.limb(strand(200, 2.1, 1, [(-3.4, .4, 13.6), (-7.4, .6, 15.6), (-10.6, .2, 15.2)]), [2.3, 1.9, 1.7, 1.55, 1.4, 1.1, .8, .4], 6, .22, .7),
-             S.limb(strand(320, 2.1, 1, [(3.6, -.6, 12.6), (7.6, -.4, 14.8), (11, 0, 14.4)]), [2.2, 1.9, 1.7, 1.5, 1.35, 1.05, .75, .4], 6, .22, .8),
-             S.limb(strand(80, 2, 1, [(1.2, .4, 15), (-.6, .8, 19), (-3, 1, 22)]), [2.3, 2, 1.8, 1.6, 1.4, 1.2, .9, .5], 6, .22, .7),
-             S.limb([(1, .3, 13), (4, 1, 17), (6.4, 1.4, 20.4)], [1.1, .8, .4], 5, .2, .8), S.limb([(0, .6, 10.6), (.4, 4, 14), (0, 6.4, 17)], [1.2, .8, .4], 5, .2, .8)]
-    feet = roots(9, 2.6, 11.4, 5, 1.35, 22, skip=((-90, 14),))
-    shape = S.join(*parts, *feet, k=.35)
-    hollow = S.ball((.2, -3.2, 2.6), (1.25, 2.6, 3.8), (6, 0, 0))
-    S.sculpt(S.cut(shape, hollow, k=.3), (-12.4, -12, -.4), (12.6, 12, 22.5), BARK, 3300, 200, tone=lambda m: "ink:soil" if m[1] < -.6 and hollow(np.array([m], np.float32))[0] < .16 else None)
-    S.sculpt(mossed(shape, 2.4, 1.8, 2, .13, 1.4, .42), (-12, -12, -.2), (12, 12, 17), MOSS, 620, 150)
-    for i, (c, r, n) in enumerate((((-10.2, .4, 16.9), (5.2, 4.6, 2.6), 52), ((10.6, .1, 16.4), (5.1, 4.5, 2.6), 50), ((-3.8, 1, 23.2), (5.6, 5, 3), 54), ((6, 1.4, 21.6), (5.2, 4.8, 2.7), 50), ((.4, 7, 18.8), (5, 4, 2.5), 34))):
-        crown(c, r, n, i, 1.5)
-    for x, y, h, r in ((-3.4, -3.6, 2, 1.1), (-4.8, -4.1, 1.5, .9), (-2.4, -5, 1.2, .75), (3.6, -3.6, 1.8, 1), (5, -3.2, 1.3, .75), (2, -2, 5, .75), (2.7, -1.9, 4.3, .55)):
-        toadstool(x, y, .1, h, r, ORANGE, n=8, glow="g_fire")
+    ring = lambda a, r, z: (r*cos(rad(a)), r*.9*sin(rad(a)), z)
+    core = S.limb([(0, 0, -.4), (.2, 0, 4), (-.2, .1, 8), (.2, .2, 12.4)], [4.5, 3.6, 3.1, 2.2], 9, .2, .3)
+    wrap = [S.limb([ring(a, 5, -.4), ring(a+t*.3, 4, 3), ring(a+t*.7, 3.1, 8), ring(a+t, 2.3, 12.6)], [1.35*k, 1.1*k, .95*k, .7*k], 5, .2, .5) for a, t, k in ((-40, 60, 1), (10, -45, .8), (58, 55, 1.1), (112, -40, .9), (165, 60, 1.1), (222, -50, 1))]
+    lines = (([(-2, .2, 7.6), (-5.6, -1, 10), (-8, -.8, 9), (-10.6, -.2, 11.2), (-12.6, .2, 10.8)], 1.6), ([(-1, .4, 11), (-3.8, .6, 14.6), (-3.2, .2, 17.4), (-5.4, 0, 20)], 1.7),
+             ([(1, .4, 11), (3.6, 1, 14.4), (3, .4, 17.6), (5.4, .6, 20.4)], 1.7), ([(2, 0, 7.4), (5.8, -.8, 9.4), (8.2, -.6, 11.8), (10.6, 0, 11.2), (12.8, .2, 13)], 1.6), ([(0, 2, 9), (.8, 5, 12.6), (-.2, 7, 15.6)], 1.4))
+    boughs = [S.limb(l, [r*k for k in ((1, .7, .54, .38, .16) if len(l) == 5 else (1, .7, .48, .2) if len(l) == 4 else (1, .6, .25))], 5, .2, .9) for l, r in lines]
+    feet = roots(12, 4, 13, 5, 1.7, 22, 10, skip=((-90, 15),))
+    shape = S.join(core, *wrap, *boughs, *feet, k=.3)
+    hollow = S.ball((.2, -4.4, 2.4), (1.2, 3, 3.9), (6, 0, 0))
+    S.sculpt(S.cut(shape, hollow, k=.3), (-14, -13, -.4), (14, 13, 21), BARK, 3150, 220, tone=lambda m: "ink:soil" if hollow(np.array([m], np.float32))[0] < .16 else None)
+    S.sculpt(mossed(shape, 2.6, 1.8, 2, .13, 1.4, .36), (-14, -13, -.2), (14, 13, 6), MOSS, 520, 170)
+    S.sculpt(mossed(shape, 8.6, 1.4, 4, .13, 1.4, .5), (-12, -4, 7), (12, 8, 17), MOSS, 320, 150)
+    for i, (c, r, n) in enumerate((((-12.4, 0, 12.6), (3.6, 3.2, 1.9), 28), ((-7.2, -1, 13), (3, 2.6, 1.7), 20), ((-5.8, 0, 21.4), (4.2, 3.8, 2.3), 36), ((.2, .4, 23), (4, 3.6, 2.2), 32), ((5.8, .6, 21.8), (4.2, 3.8, 2.3), 36), ((8, -.6, 14.8), (3, 2.6, 1.7), 20), ((12.6, .2, 14.8), (3.6, 3.2, 1.9), 28), ((-.2, 7.2, 17), (4, 3.4, 2.1), 28))):
+        crown(c, r, n, i, 1.35)
+    for x, y, h, r in ((-4.8, -5.6, 2.3, 1.3), (-6.3, -5.2, 1.7, 1), (-3.6, -7, 1.4, .9), (4.9, -5.6, 2.1, 1.2), (6.5, -4.8, 1.6, .9), (-9, -3.4, 1.4, .9), (9.4, -3, 1.4, .9)):
+        toadstool(x, y, .1, h, r, "orange:ceramic", n=8, glow="g_fire")
+    for a, z, r in ((-52, 5.4, 1), (-40, 4.4, .8)):
+        d = Vector((cos(rad(a)), sin(rad(a)), 0))
+        hit = S.touch(shape, tuple(d*9+Vector((0, 0, z))), tuple(-d), 8)
+        if hit:
+            toadstool(hit[0], hit[1], z-.4, 1, r, "orange:ceramic", n=8, glow="g_fire", lean=(-d.y*16, d.x*16))
 
 
 def birch():
@@ -103,82 +111,96 @@ def birch():
 def smile():
     """The board. It has agreed to everything since the stone age."""
     rnd.seed(3)
-    shape = S.rough(S.join(S.boulder((0, 0, 4), (7, 4.6, 11), 8, .8, .66), S.boulder((0, .1, 7.4), (5.4, 3.9, 10.4), 9, .9, .5), k=1.4), .1, 2.6, 4)
+    g = np.random.default_rng(12)
+    planes = [((0, -1, .05), 2.5), ((.05, 1, .1), 2.6), ((-1, 0, .15), 4.3), ((1, .05, .11), 4), ((-.72, -.7, .1), 3.6), ((.74, -.68, .08), 3.75), ((-.7, .7, .1), 3.8), ((.7, .7, .1), 3.8), ((.14, -.06, 1), 12.9), ((-.72, -.1, .7), 10), ((.6, -.1, .8), 11.1), ((0, -.62, .78), 10.5)]
+    planes = [(np.array(n, np.float32)/np.linalg.norm(n), r) for n, r in planes]
+    def slab(p):
+        d = np.full(len(p), -99., np.float32)
+        for n, r in planes:
+            d = -S.smin(-d, -(p @ n-r), .34)
+        return d
+    crack = S.path([(.5, -2.9, 13), (.2, -2.8, 11), (.34, -2.8, 9.8)], [.13, .09, .03], .02)
+    side = S.path([(-2.4, -3, 5.4), (-2, -3, 4), (-2.3, -3, 2.6), (-1.9, -3, 1.4)], [.03, .12, .1, .03], .02)
+    shape = S.rough(slab, .07, 2.2, 4)
     front = lambda x, z: (S.touch(shape, (x, -6, z), (0, 1, 0), 8) or (0, -2, 0))[1]
-    curve_ = [(2*sin(t), 7.7-1.5*cos(t)) for t in np.linspace(-1.2, 1.2, 11)]
-    face = [S.ball((s*1.15, front(s*1.15, 9.2), 9.2), (.5, .5, .68)) for s in sides2]
+    curve_ = [(1.95*sin(t), 8.3-1.5*cos(t)) for t in np.linspace(-1.25, 1.25, 11)]
+    face = [S.ball((s*1.1, front(s*1.1, 9.4), 9.4), (.46, .6, .66)) for s in sides2]
     mouth = S.path([(x, front(x, z), z) for x, z in curve_], .3, .05)
-    S.sculpt(S.cut(shape, *face, mouth, k=.14), (-4, -3.2, -.4), (4, 3.2, 12.9), STONE, 2300, 150)
+    S.sculpt(S.cut(shape, *face, mouth, crack, side, k=.1), (-5, -3.4, -.4), (5, 3.4, 13.4), STONED, 2700, 170, tone=lambda m: STONE if sin(m[0]*.9+m[2]*.5) > .2 else None)
     for s in sides2:                                                    # the dark lies in the hollows
-        with at((s*1.15, front(s*1.15, 9.2)+.42, 9.2), (90, 0, 0)):
-            ico((0, 0, 0), (.52, .7, .16), "ink:soil", 2)
+        with at((s*1.1, front(s*1.1, 9.4)+.4, 9.4), (90, 0, 0)):
+            ico((0, 0, 0), (.5, .68, .16), "ink:soil", 2)
     P = [(x, front(x, z)+.2, z) for x, z in curve_]
     sweep(P, [.1]+[.27]*9+[.1], "ink:soil", 6)
-    S.sculpt(mossed(shape, 11.2, 1.9, 5, .2, .9, -.3), (-4, -3.4, 7.6), (4, 3.4, 13.4), MOSS, 620, 110)
-    drips([(x, front(x, 10.6)-.05, 10.7+u(-.3, .5)) for x in (-2.3, -1.9, 1.8, 2.3)], long=2, w=.34)
-    for a, r in ((200, 3.7), (238, 3.1), (270, 2.7), (300, 3.1), (340, 3.8), (60, 3.2), (130, 3.2)):
-        broad(r*cos(rad(a)), r*.82*sin(rad(a)), 0, 8, 1.7, .36, m=("fern:leaf", "leafD:leaf", "pineL:leaf"))
+    clear = lambda m: not (m[1] < 0 and abs(m[0]) < 2.4 and m[2] < 10.9)
+    S.sculpt(mossed(shape, 10.6, 1.7, 5, .24, .9, -.35), (-5, -3.6, 5), (5, 3.6, 13.8), MOSS, 900, 120, keep=clear)
+    drips([(x, front(x, 10.6)-.05, 10.7+u(-.3, .5)) for x in (-2.7, -2.3, 2.2, 2.7)], long=1.7, w=.34)
+    cushion_ = [(-3.4, -2.7, 0), (3.3, -2.6, 0), (0, -3, 0), (-3.6, 1.6, 0), (3.6, 1.8, 0)]
+    for x, y, z in cushion_:
+        ico((x, y, z), (1.1, .8, .45), MOSS, 1, .2)
+    for a, r in ((200, 4.2), (232, 3.8), (262, 3.1), (292, 3.4), (326, 4.1), (60, 3.6), (130, 3.6)):
+        broad(r*cos(rad(a)), r*.86*sin(rad(a)), 0, 8, 1.9, .36, m=("fern:leaf", "leafD:leaf", "pineL:leaf"))
 
 
 def boulder():
     rnd.seed(6)
-    big = S.join(S.ball((0, .3, 1.6), (6, 4.4, 6), (0, 6, 8)), S.ball((2.6, .5, 1), (4, 3.8, 4.4)), k=1.4)
-    shape = S.rough(S.join(S.both(big, S.boulder((0, .2, 2.4), (12.4, 9, 11), 13, .3, .5), k=.5), S.boulder((-4.6, -3.6, .5), (3.8, 3, 3), 10, .4, .4), k=.15), .2, 2.6, 3)
-    S.sculpt(shape, (-7.2, -5.6, -.4), (7.2, 5.4, 8.2), STONED, 2000, 120, tone=lambda m: STONE if sin(m[0]*1.1+m[2]*.8)+sin(m[1]*1.4) > .7 else None)
-    S.sculpt(mossed(shape, 4, 2.6, 1, .2, 1.5, .22), (-7.2, -5.6, 1), (7.2, 5.6, 8.6), MOSS, 1200, 130)
+    big = S.join(S.boulder((-.8, .3, 2.4), (11, 8.6, 12.6), 12, .5, .22, (0, 9, 6)), S.boulder((3, .2, 1.4), (7.4, 7.4, 7.6), 10, .5, .25, (0, 20, 30)), k=.8)
+    shape = S.rough(S.join(big, S.boulder((-4.8, -3.9, .5), (3.8, 3, 2.9), 10, .3, .1), k=.12), .1, 2.2, 3)
+    S.sculpt(shape, (-7.6, -5.8, -.4), (7.4, 5.6, 9), STONED, 2100, 130, tone=lambda m: STONE if sin(m[0]*1.1+m[2]*.8)+sin(m[1]*1.4) > .7 else None)
+    S.sculpt(mossed(shape, 5, 2.8, 1, .22, 1.2, .5), (-7.4, -5.6, 1), (7.4, 5.6, 9.4), MOSS, 1300, 150)
     fern(5, -3.8, 0, 4.4, 8, 7, 1.5), fern(-6.2, -2, 0, 3.4, 7, 6, 1.5), tuft(-1.4, -5, 2.8, 16, 1.1, ("fern:leaf", "pineL:leaf")), tuft(1.8, -5, 2.2, 12, 1, ("fern:leaf", "pineL:leaf"))
 
 
 def fallen():
     rnd.seed(7)
-    line = [(-10, -.5, 1.9), (-5, 0, 2.1), (0, .2, 2.6), (5, 0, 3.8), (8.6, .4, 5.8), (10.4, .4, 7.8)]
+    line = [(-13.8, -.5, 1.9), (-7, 0, 2), (0, .2, 2.2), (4.8, 0, 3), (8.6, .4, 5.8), (10.4, .4, 7.8)]
     trunk = S.join(S.limb(line, [2.05, 2.1, 1.95, 1.55, .85, .25], 11, .22, .5), S.limb([(4.6, 0, 3.4), (7.4, -1, 2.8), (9.8, -2, 1.2)], [.9, .6, .3], 6, .2, .8),
                    S.limb([(1.6, .2, 3.6), (2.4, .3, 5.6), (3.3, .3, 6.8)], [.6, .45, .3], 5, .15, 1), S.limb([(6, .2, 4.4), (6, .4, 6.4), (6.8, .5, 7.8)], [.5, .36, .12], 5, .15, 1), k=.35)
-    S.sculpt(S.cut(trunk, S.ball((-11, -.5, 1.9), (3, 1.3, 1.3)), k=.2), (-10.4, -3.2, -.3), (10.9, 2.8, 8.6), BARK, 2700, 190,
-             tone=lambda m: "trunkD:soil" if m[0] < -8.4 and ((m[1]+.5)**2+(m[2]-1.9)**2) < 1.55 else "crust:wood" if m[0] < -10.28 else None)
-    S.sculpt(mossed(trunk, 3.2, 1.3, 4, .15, 1.5, .4), (-9.6, -2.6, .8), (8, 2.6, 7), MOSS, 900, 170)
-    drips([(x, -1.4+u(-.1, .2), 2.4+max(0, x)*.2) for x in (-7, -6.6, -5.6, -3, -2.6, -1.2, .8, 1.2, 2.6)], long=1.7, w=.36)
-    broad(-6.6, -3, 0, 10, 2.3, .36, m=("fern:leaf", "leafD:leaf", "pineL:leaf")), fern(-6.4, 2.8, 0, 4.4, 8, 7, 1.7), fern(5.6, 2.2, 0, 3.4, 7, 6, 1.7), broad(9.4, -1.6, 0, 8, 1.6, .36, m=("fern:leaf", "leafD:leaf"))
-    hewn((-4, -2.7, .4), (1.9, 1.6, 1.3), STONED, 90, 26, 6, .1, .5)
+    S.sculpt(S.cut(trunk, S.ball((-14.8, -.5, 1.9), (3, 1.3, 1.3)), k=.2), (-14.2, -3.2, -.3), (10.9, 2.8, 8.6), BARK, 3000, 210,
+             tone=lambda m: "trunkD:soil" if m[0] < -12.2 and ((m[1]+.5)**2+(m[2]-1.9)**2) < 1.55 else "crust:wood" if m[0] < -14.08 else None)
+    S.sculpt(mossed(trunk, 3.2, 1.3, 4, .15, 1.5, .4), (-13.4, -2.6, .8), (8, 2.6, 7), MOSS, 1000, 190)
+    drips([(x, -1.4+u(-.1, .2), 2.4+max(0, x)*.2) for x in (-11, -10.6, -7, -6.6, -5.6, -3, -2.6, -1.2, .8, 1.2, 2.6)], long=1.7, w=.36)
+    broad(-9.6, -3, 0, 10, 2.3, .36, m=("fern:leaf", "leafD:leaf", "pineL:leaf")), fern(-6.4, 2.8, 0, 4.4, 8, 7, 1.7), fern(5.6, 2.2, 0, 3.4, 7, 6, 1.7), broad(9.4, -1.6, 0, 8, 1.6, .36, m=("fern:leaf", "leafD:leaf"))
+    hewn((-4, -2.7, .4), (1.9, 1.6, 1.3), STONED, 90, 26, 10, .12, .2)
 
 
 def stump():
     rnd.seed(9)
-    shape = S.join(S.limb([(0, 0, -.4), (0, 0, 2), (.1, 0, 4.4)], [3, 2.4, 2.2], 13, .16, .4), *roots(7, 2, 4.8, 3, .9, 22), k=.4)
+    shape = S.join(S.limb([(0, 0, -.4), (0, 0, 2), (.1, 0, 4.4)], [3, 2.45, 2.3], 11, .24, .1), *roots(8, 2.2, 5.2, 3, 1.15, 22), k=.35)
     S.sculpt(S.cut(shape, S.block((0, 0, 6.8), (9, 9, 6), .05), k=.05), (-5, -5, -.3), (5, 5, 4.2), BARK, 2300, 130, tone=lambda m: "crust:wood" if m[2] > 3.68 else None)
     for r in (.7, 1.3, 1.8):
         torus((.05, 0, 3.8), r, .05, "woodM:wood", n=14, k=4)
-    S.sculpt(mossed(shape, .9, 1.2, 2, .14, 1, .34), (-5, -5, -.2), (5, 5, 2.6), MOSS, 520, 130)
+    S.sculpt(mossed(shape, .9, 1.1, 2, .08, .7, .35), (-5.4, -5.4, -.2), (5.4, 5.4, 2.6), MOSS, 900, 60)
     with at((-.5, -.2, 3.75), (0, 0, -12)):                             # the axe, left in the middle of a sentence
         way = lambda t: (1.5+3.6*t, 0, 1.35+1.9*t+.35*sin(pi*t))
         sweep([(-.5, 0, .55)]+[way(t) for t in (0, .3, .6, .8)], [.19, .21, .2, .19, .2], "woodL:wood", 7)
         sweep([way(t) for t in (.62, .85, 1.02)], [.26, .25, .3], "brick:leather", 7)
         with at((.2, 0, .9), (0, -28, 0)):                              # its edge is in the wood
-            loft([[(-a, -w, z), (b_, -w, z), (b_, w, z), (-a, w, z)] for z, a, b_, w in ((.62, .42, .5, .3), (.1, .4, .46, .3), (-.5, .55, .6, .18), (-1.25, .95, .95, .03))], "steel:rust", 30)
+            loft([[(-a, -w, z), (b_, -w, z), (b_, w, z), (-a, w, z)] for z, a, b_, w in ((.62, .42, .5, .3), (.1, .4, .46, .3), (-.5, .55, .6, .18), (-1.25, .95, .95, .03))], "steel:metal", 30)
     for x, y, h, r in ((-3.6, -2.6, 1.5, .9), (-4.3, -1.6, 1, .6), (2.6, -3.4, 1.2, .8), (3.8, -2.8, .8, .5), (-2.6, -3.5, .8, .5)):
         toadstool(x, y, 0, h, r, ORANGE, ("cream:paper", 5), n=9)
-    broad(3.6, 1.6, 0, 8, 2, .36, m=("fern:leaf", "leafD:leaf")), broad(-3.4, 2.2, 0, 8, 2, .36, m=("fern:leaf", "leafD:leaf")), hewn((-1.8, -4, .4), (1.9, 1.5, 1.2), STONED, 90, 26, 6, .1, .5)
+    broad(3.6, 1.6, 0, 8, 2, .36, m=("fern:leaf", "leafD:leaf")), broad(-3.4, 2.2, 0, 8, 2, .36, m=("fern:leaf", "leafD:leaf")), hewn((-1.8, -4, .4), (1.9, 1.5, 1.2), STONED, 90, 26, 10, .12, .2)
 
 
 def ferns():
     rnd.seed(1)
     fern(0, 0, 0, 4.4, 9, 9, 1.35), fern(.2, .2, .1, 4, 5, 8, 2.6, start=20)
-    hewn((1.5, -2, .4), (1.9, 1.4, 1.2), STONED, 90, 26, 6, .1, .5)
+    hewn((1.5, -2, .4), (1.9, 1.4, 1.2), STONED, 90, 26, 10, .12, .2)
     broad(-1.4, -1.6, 0, 6, 1.1, .36, m=("leafD:leaf", "fern:leaf"))
 
 
 def toadstools():
     rnd.seed(2)
     red = "hullred:ceramic"
-    toadstool(-.7, 0, 0, 3.5, 2.1, red, ("cream:paper", 17), (3, -4), 16)
-    toadstool(1.8, .3, 0, 2.2, 1.35, red, ("cream:paper", 12), (0, 7), 14)
+    toadstool(-.7, 0, 0, 3.5, 2.1, red, ("cream:paper", 17), (3, -4), 20)
+    toadstool(1.8, .3, 0, 2.2, 1.35, red, ("cream:paper", 12), (0, 7), 17)
     toadstool(.9, -1.5, 0, 1.25, .8, red, ("cream:paper", 8), (4, 0), 12)
     for x, y, h, r in ((-.7, 0, 2.7, .62), (1.8, .3, 1.6, .42)):               # the ring under the cap
         lathe([(r*.7, h+.12), (r*1.25, h-.2), (r*.7, h)], "cream:cloth", (x, y, 0), n=9)
     for x, y in ((-2.1, -.7), (-1.2, -1.5), (2.4, -.9), (.2, 1.5), (2.7, 1), (-2, 1)):
         broad(x, y, 0, 5, 1.05, .4, m=("fern:leaf", "leafD:leaf"))
     hewn((-.1, -1.4, .15), (1, .9, .7), STONED, 60, 20, 6, .08, .5)
-    mound(0, 0, 5.6, 4.4, .3, "moss:leaf", 3, 110)
+    mound(0, 0, 5.6, 4.4, .3, MOSS, 3, 110)
 
 
 def litter():
@@ -292,7 +314,7 @@ def campfire():
     rnd.seed(6)
     for i in range(11):
         a = i*360/11+u(-5, 5)
-        hewn((2.7*cos(rad(a)), 2.7*sin(rad(a)), .5), (1.5, 1.3, 1.25), STONE if i % 3 else STONED, 84, 24, 6, .12, .55, (0, 0, a), 1)
+        hewn((2.7*cos(rad(a)), 2.7*sin(rad(a)), .5), (1.5, 1.3, 1.25), STONE if i % 3 else STONED, 84, 24, 10, .12, .2, (0, 0, a), 1)
     S.sculpt(S.rough(S.ball((0, 0, -.2), (2.5, 2.5, .8)), .1, .8, 2), (-2.6, -2.6, -.1), (2.6, 2.6, .9), "charcoal:soil", 160, 40)
     for i in range(6):                                                      # laid like a tent, black where they have burned
         a = rad(i*60+12)
@@ -391,7 +413,7 @@ def lantern_post():
     cyl((0, -.78, 8.1), .16, .3, iron, (90, 0, 0), .03, 7)
     lamp_box(3.6, 0, 3.7, 1.35, 3.1)
     ivy([(.2, -.9, .2), (-.3, -.95, 1.8), (.3, -.9, 3.4), (0, -.88, 4.8)], 20, .6), ivy([(-.8, -.3, .2), (-.9, -.4, 2), (-.85, .1, 3.4)], 12, .55, out=(-1, 0, 0))
-    hewn((1.5, -.5, .6), (2.4, 1.9, 1.7), STONED, 110, 28, 6, .14, .5), hewn((2.8, .2, .4), (1.6, 1.4, 1.1), STONE, 90, 26, 6, .1, .5), hewn((-1.4, -.4, .3), (1.4, 1.2, .9), STONE, 80, 24, 6, .1, .5)
+    hewn((1.5, -.5, .6), (2.4, 1.9, 1.7), STONED, 110, 28, 10, .12, .2), hewn((2.8, .2, .4), (1.6, 1.4, 1.1), STONE, 90, 26, 10, .12, .2), hewn((-1.4, -.4, .3), (1.4, 1.2, .9), STONE, 80, 24, 10, .12, .2)
     broad(-1.4, .6, 0, 7, 1.4, .36, m=("fern:leaf", "leafD:leaf")), broad(.8, -1.4, 0, 6, 1.1, .36, m=("fern:leaf", "pineL:leaf"))
 
 
@@ -400,7 +422,7 @@ def woodshed():
     W, D = 8.6, 4.6
     for x in (-W/2, W/2):
         for y in (-D/2, D/2):
-            hewn((x, y, .5), (1.7, 1.5, 1.3), "stone:cliff", 80, 24, 4, .1, .8)
+            hewn((x, y, .5), (1.7, 1.5, 1.3), "stone:crag", 80, 24, 4, .1, .8)
             plank(x, y, 3.3, .8, .8, 5.4, "woodM:beam", .08)
         for y in (-D/2+.1,):
             sweep([(x, y, 4.2), (x*.68, y, 5.8)], .26, "woodM:beam", section=[(-1, -1), (1, -1), (1, 1), (-1, 1)], angle=30)
@@ -411,19 +433,16 @@ def woodshed():
     for y in (-D/2, D/2):
         plank(0, y, 5.9, W+1.4, .7, .7, "woodM:beam", .08)
     with at((0, 0, 6.1), (0, 0, 90)):                                       # the ridge runs along the long side
-        tones = lambda r, c, s: rnd.choice(("trunk:planks", "oldwood:planks", "woodD:planks"))
+        tones = lambda r, c, s: MOSS if sin(c*1.3+s*2)+sin(c*.7+r) > .75 else rnd.choice(("trunk:planks", "oldwood:planks", "woodD:planks"))
         pitched(D, W, 2.1, 1.1, tones, 2, 10, .3, .9, .05)
         for y in (-W/2, W/2):
             gable_trim(D, 2.1, 1.1, y*1.13, "woodM:beam", .6, .3)
             plate([(-D/2, 0), (D/2, 0), (0, 2)], .2, "woodD:planks", (0, y+.1, 0), (90, 0, 0), 0)
-    for i, (x, t, r_) in enumerate(((-4, .9, 1.1), (-2.7, .55, 1), (-3.2, .1, .9), (.2, .2, 1.1), (1, .7, 1.2), (2.2, 1, .9), (4, .3, 1), (4.3, .8, .8), (-.8, 1, .8))):
-        with at((x, -(D/2+1)*t, 8.5-2.95*t), (degrees(atan2(2.1, D/2)), 0, u(0, 360) if False else 0)):
-            ico((0, 0, .02), (r_, r_*.8, .2), MOSS if i % 3 else MOSSD, 2, .3, 1.1, seed=i)
     drips([(-4.6+i*.85, -D/2-1.1, 5.4) for i in range(11) if i % 3], long=.9)
     for row, n in enumerate((6, 5, 4, 3)):
         for i in range(n):
             x = (i-(n-1)/2)*1.18+u(-.04, .04)
-            log((x, -D/2-.1+u(-.2, .2), 1.7+row*1), (x, D/2-.4, 1.7+row*1), .58, "bark:oldbark", n=8)
+            log((x, -D/2-.1+u(-.2, .2), 1.7+row*1), (x, D/2-.4, 1.7+row*1), .58, "bark:oldbark", n=7)
     ivy([(W/2+.4, -D/2-.2, .4), (W/2+.5, -D/2, 2.4), (W/2+.4, -D/2, 4.4)], 16, .6), broad(-W/2-.6, -D/2-.5, 0, 7, 1.4, .36, m=("fern:leaf", "leafD:leaf")), broad(W/2+.6, -D/2-.6, 0, 7, 1.4, .36, m=("fern:leaf", "leafD:leaf"))
 
 
@@ -440,7 +459,7 @@ def berries():
         d = Vector((cos(rad(a))*(1-z*z)**.5, sin(rad(a))*(1-z*z)**.5, z))*(r*1.22)
         for k in range(5):
             ico((c[0]+d.x+u(-.26, .26), c[1]+d.y+u(-.26, .26), c[2]+d.z+u(-.26, .26)), .2, "hullred:ceramic", 1)
-    hewn((-1, -2.6, .5), (2.2, 1.6, 1.4), STONED, 100, 26, 6, .12, .5), broad(1.6, -2.4, 0, 6, 1.1, .36, m=("fern:leaf", "leafD:leaf"))
+    hewn((-1, -2.6, .5), (2.2, 1.6, 1.4), STONED, 100, 26, 10, .12, .2), broad(1.6, -2.4, 0, 6, 1.1, .36, m=("fern:leaf", "leafD:leaf"))
 
 
 SMALL = {"TallPine": tall_pine, "PineFar": far_pine, "GnarledOak": oak, "SilverBirch": birch, "SmileStone": smile, "MossBoulder": boulder, "FallenTrunk": fallen, "AxeStump": stump, "FernPatch": ferns,

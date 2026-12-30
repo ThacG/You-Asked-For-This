@@ -69,6 +69,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 		local strikes, safeAt, energy, thinkAt = {}, 0, 1, 0
 		local pastUntil = 0 -- who gets hit in a dead end runs past it, instead of staying in the corner
 		local way, step = {}, 1
+		local retreat, nextTurn = {}, 0
 		local warned: { [any]: number } = {}
 		local function hit(why: string)
 			if world.now >= safeAt then -- after a hit there is a second and a half of mercy
@@ -134,7 +135,35 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 				elseif gap < (if row.attack.step then 24 else 13) and near.mode ~= "Box" then
 					pace, goal = if energy > 0.1 and gap < 17 then 21 else 16, near
 				end
-				if goal then -- away from it, wherever there is room
+				if Layout.Hunt and row.horde and goal == near then
+					-- On open ground the nearest zombie changes often. Pick a way past the whole group
+					-- and follow it for a moment, instead of reversing into the next pair of arms.
+					if now >= nextTurn or #retreat == 0 then
+						nextTurn = now + 0.8
+						local dangers = {}
+						for _, mind in minds do
+							table.insert(dangers, { x = mind.x, z = mind.z, near = 12 })
+						end
+						local search = Grid.search(legs, me, 26, nil, dangers)
+						local target, best = nil, -math.huge
+						for _, id in search.reached do
+							local at = Grid.at(legs, id)
+							local space = math.huge
+							for _, mind in minds do
+								space = math.min(space, Brain.away(at, mind))
+							end
+							local score = space - 0.15 * search.cost[id]
+							if score > best then
+								best, target = score, id
+							end
+						end
+						retreat = if target then Grid.way(legs, search, target, me, dangers) else {}
+					end
+					while retreat[1] and Brain.away(me, retreat[1]) < 1 do
+						table.remove(retreat, 1)
+					end
+					goal = retreat[1]
+				elseif goal then -- away from it, wherever there is room
 					local best, bestScore = nil, -math.huge
 					for i = 0, 11 do
 						local turn = i * math.pi / 6
@@ -249,7 +278,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?): string
 		local sum = {}
 		for _, how in { "careless", "clever", "deep" } do
 			local hits, attacks, first, met, capsule, stuck, moved, early, slowest = 0, 0, 0, 0, math.huge, 0, 0, math.huge, 0
-			local rounds = if Layout.Hunt then 24 else 10 -- open maps differ more from each other
+			local rounds = if Layout.Hunt then 120 else 10 -- open maps differ more from each other
 			for seed = 1, rounds do
 				local one = play(name, seed, how == "clever", if how == "deep" then 3 else 1)
 				hits, attacks, stuck, moved = hits + one.hits, attacks + one.attacks, stuck + one.stuck, moved + one.moved
