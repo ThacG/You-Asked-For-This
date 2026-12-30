@@ -66,6 +66,23 @@ local MADE = {
 	Paper = { wreck = "WreckBoxes", size = Vector3.new(5, 1, 5), bits = PAPERS, sound = "SmashWood" },
 } :: { [string]: Look }
 
+-- Things in the open. They have nothing of a shop in them, so they leave their own pieces behind.
+local PLANKS = { "ChunkPlank", "ChunkPlank", "ChunkPlank", "ChunkPlank" }
+local STALL: Look = { wreck = "WreckStall", size = Vector3.new(13, 1, 8.6), bits = { "ChunkPlank", "ChunkShardA", "ChunkPlank", "ChunkShardC", "ChunkShardB", "OneApple", "OneApple", "ChunkPlank" }, sound = "SmashWood" }
+local CART: Look = { wreck = "WreckCart", size = Vector3.new(10.6, 1, 7.4), bits = PLANKS, sound = "SmashWood" }
+local CACTUS: Look = { bits = { "ChunkCactusA", "ChunkCactusB", "ChunkCactusB" }, sound = "SmashCactus" }
+local OPEN = {
+	ClayPots = { wreck = "WreckPots", size = Vector3.new(7.2, 1, 5), bits = { "ChunkShardA", "ChunkShardB", "ChunkShardC", "ChunkShardB", "ChunkShardC", "ChunkShardA", "ChunkShardC" }, sound = "SmashPots" },
+	MarketStallDesert = STALL, MarketStallBlue = STALL, WoodCart = CART, TreasureChest = CART, TreasureChestOpen = CART,
+	DesertTent = { wreck = "WreckTent", size = Vector3.new(17.2, 1, 13), bits = { "ChunkPlank", "ChunkPlank" }, sound = "SmashWood" },
+	OilDrums = { wreck = "WreckDrums", size = Vector3.new(7, 1, 6.2), bits = { "ChunkPanel", "ChunkPanel" }, sound = "SmashShelf" },
+	SandOffice = OFFICE.Desk, SandCooler = MADE.Metal,
+	BarrelCactus = CACTUS, PricklyPear = CACTUS, Saguaro = CACTUS, SaguaroSmall = CACTUS,
+	RuinColumn = { bits = { "ChunkCarvedA", "ChunkCarvedB", "ChunkCarvedB", "ChunkCarvedA", "ChunkCarvedB" }, sound = "SmashWall" },
+	DesertSign = { bits = PLANKS, sound = "SmashWood" }, CowSkullPost = { bits = PLANKS, sound = "SmashWood" }, DeadTree = { bits = PLANKS, sound = "SmashWood" }, TelegraphPole = { bits = PLANKS, sound = "SmashWood" },
+	Tumbleweed = { bits = {}, sound = "SmashWood" },
+} :: { [string]: Look }
+
 -- A single one of what stands on a shelf.
 local ONE = { GoodsCereal = { "OneCereal", "OneCereal2" }, GoodsCans = { "OneCan", "OneCan2" }, GoodsBottles = { "OneBottle" }, GoodsJars = { "OneJar" }, GoodsBags = { "OneBag" }, GoodsMilk = { "OneMilk" }, GoodsRolls = { "OneRoll" }, GoodsSoap = { "OneSoap" }, GoodsDucks = { "OneDuck" }, GoodsBread = { "OneBread" }, Load = { "ChunkBox" } } :: { [string]: { string } }
 
@@ -83,7 +100,7 @@ local function find(name: string): { BasePart }
 	local ready = pieces
 	if not ready then
 		local list: { [string]: { BasePart } } = {}
-		for _, set in { "SmashPieces", "OfficePieces" } do -- wrecks, chunks and single goods
+		for _, set in { "SmashPieces", "OfficePieces", "DesertPieces" } do -- wrecks, chunks and single goods
 			local folder = ReplicatedStorage:FindFirstChild(set)
 			for _, part in if folder then folder:GetChildren() else {} do
 				if part:IsA("BasePart") then
@@ -308,7 +325,7 @@ local function broken(home: Instance)
 		task.defer(late.Destroy, late)
 	end)
 	local row = Furniture.List[kind]
-	local look: Look = (office and OFFICE[kind]) or (row and kind ~= "Pillar" and MADE[row.made]) or LOOKS[kind] or PLAIN
+	local look: Look = OPEN[kind] or (office and OFFICE[kind]) or (row and kind ~= "Pillar" and MADE[row.made]) or LOOKS[kind] or PLAIN
 	if row and row.solids and row.class == "Tall" then -- a tree or a cactus lies where it fell
 		look = table.clone(look)
 		look.lies = true

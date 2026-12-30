@@ -112,8 +112,9 @@ fn space(d: vec3f) -> vec3f {
     c = mix(c, mix(vec3f(0.47, 0.31, 0.46), gold, 0.32 + 0.25 * toward), smoothstep(row2 + 0.0015, row2 - 0.0015, h));
     let row1 = mesas(flat2, 3.4, 5.0, 0.165) * room;
     let bands = 0.5 + 0.5 * sin(h * 210.0 + 14.0 * around(flat2, 7.0, 2.0, 4));
-    let cracks = around(flat2, 60.0, 31.0 + h * 3.0, 4);
-    let sunny = clamp((around(flat2 + 0.02 * normalize(sun.xz), 3.4 * 5.0, 5.0, 4) - around(flat2, 3.4 * 5.0, 5.0, 4)) * 5.0 + 0.45, 0.0, 1.0);
+    let cracks = 0.55 * around(flat2, 60.0, 31.0 + h * 9.0, 5) + 0.45 * around(flat2, 95.0, 11.0 + h * 90.0, 4); // down the face, and broken off across it
+    let ledge = 5.0 + h * 14.0;
+    let sunny = clamp((around(flat2 + 0.02 * normalize(sun.xz), 17.0, ledge, 4) - around(flat2, 17.0, ledge, 4)) * 4.0 + 0.45 + (cracks - 0.5) * 0.8, 0.0, 1.0);
     var rock = mix(vec3f(0.36, 0.17, 0.20), vec3f(0.80, 0.38, 0.24), sunny * (0.35 + 0.5 * toward));
     rock *= 0.93 + 0.07 * bands + 0.22 * (cracks - 0.5);
     rock = mix(rock, gold, 0.24 + 0.35 * smoothstep(0.05, 0.0, h));
@@ -127,7 +128,12 @@ fn space(d: vec3f) -> vec3f {
         let hole = length(vec2f((u + 0.01) / 0.150, (h - 0.012) / 0.092)) + wob * 6.0;
         let leg = step(abs(u), 0.26);
         let stone = smoothstep(outer + 0.0015, outer - 0.0015, h) * smoothstep(0.985, 1.015, hole) * leg;
-        var rim = mix(vec3f(0.42, 0.20, 0.21), vec3f(0.90, 0.45, 0.27), clamp(0.55 - u * 2.6 + (cracks - 0.5), 0.0, 1.0)) * (0.93 + 0.08 * bands);
+        // Stone laid down in soft layers, worn round: lit from the side of the sun, dark under the span.
+        let grain = fbm3(vec3f(u * 34.0, h * 46.0, 5.0), 5);
+        let layer = 0.5 + 0.5 * sin(h * 260.0 + 5.0 * fbm3(vec3f(u * 9.0, h * 12.0, 8.0), 3));
+        let under = smoothstep(0.0, 0.32, hole - 1.0);
+        var rim = mix(vec3f(0.42, 0.20, 0.21), vec3f(0.90, 0.45, 0.27), clamp(0.50 - u * 2.2 + (grain - 0.5) * 1.5, 0.0, 1.0));
+        rim *= (0.94 + 0.07 * layer) * (0.74 + 0.26 * under);
         rim = mix(rim, gold, 0.16 + 0.3 * smoothstep(0.05, 0.0, h));
         c = mix(c, rim, stone);
     }

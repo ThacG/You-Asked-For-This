@@ -166,5 +166,27 @@
    "clean": 9.0
   },
   "before": []
+ },
+ "effect/DesertStorm": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_DesertStorm_A.png",
+  "faults": [
+   "the sand snakes are thin beside the picture, not judged on a phone"
+  ],
+  "shots": [
+   "assets/previews/DesertStorm_Play1.jpg",
+   "assets/previews/DesertStorm_Play2.jpg",
+   "assets/previews/DesertStorm_Play3.jpg"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "match": 8.0,
+   "story": 9.0,
+   "timing": 9.0,
+   "readable": 8.0,
+   "clean": 8.0
+  },
+  "before": []
  }
 }

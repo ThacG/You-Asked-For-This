@@ -154,5 +154,42 @@
    "clean": 9.5
   },
   "stamp": "5b49d4490795"
+ },
+ "Concept_DesertStorm_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the curl of the gust is one big shape that particles can only hint at"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "e8db9027a15d"
+ },
+ "Concept_DesertBroken_A.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the wrecks stand too upright for something people walk over"
+  ],
+  "change": [
+   "build them flatter than drawn"
+  ],
+  "on": "2026-12-30",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "27f4a0a6d8ab"
  }
 }

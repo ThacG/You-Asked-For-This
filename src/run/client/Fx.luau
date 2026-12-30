@@ -58,14 +58,14 @@ end
 
 local function sparks(on: Instance, count: number, speed: number, props: { [string]: any }?)
 	local all: { [string]: any } = {
-		Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.7, 0.35), NumberSequenceKeypoint.new(1, 0.1) }), Squash = S(1.4), Lifetime = N(0.25, 0.9), Speed = N(speed * 0.35, speed),
+		Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.7, 0.35), NumberSequenceKeypoint.new(1, 0.1) }), Squash = S(-1.4), Lifetime = N(0.25, 0.9), Speed = N(speed * 0.35, speed),
 		SpreadAngle = Vector2.new(75, 75), Acceleration = V(0, -60, 0), Drag = 1.5, Orientation = Enum.ParticleOrientation.VelocityParallel,
 		LightEmission = 1, LightInfluence = 0, Brightness = 3, Color = ColorSequence.new(Color3.fromHex("FFF3C4"), Color3.fromHex("FF8A2A")),
 	}
 	for key, value in props or {} :: { [string]: any } do
 		all[key] = value
 	end
-	emit(on, "Spark", count, all)
+	emit(on, "Streak", count, all) -- Studio lays the width of a picture along the flight, so the picture lies on its side
 end
 
 -- Something this heavy leaves dust where it steps. strength is 0 to 1.
@@ -220,8 +220,8 @@ end
 -- Dust that flies through a box, the way the box looks. The caller sets how much.
 function Fx.Wind(box: BasePart): ParticleEmitter
 	local lines = Instance.new("ParticleEmitter")
-	lines.Texture, lines.Rate, lines.EmissionDirection = `{BASE}FxSpark.png`, 0, Enum.NormalId.Front
-	lines.Size, lines.Squash, lines.Orientation = S(0.7, 0.4), S(2.6), Enum.ParticleOrientation.VelocityParallel
+	lines.Texture, lines.Rate, lines.EmissionDirection = `{BASE}FxStreak.png`, 0, Enum.NormalId.Front
+	lines.Size, lines.Squash, lines.Orientation = S(0.5, 0.25), S(-2.6), Enum.ParticleOrientation.VelocityParallel
 	lines.Speed, lines.Lifetime, lines.SpreadAngle = N(58, 90), N(0.5, 0.8), Vector2.new(4, 4)
 	lines.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.3, 0.55), NumberSequenceKeypoint.new(1, 1) })
 	lines.Color, lines.LightInfluence, lines.LightEmission = ColorSequence.new(Color3.fromHex("E8F0F2")), 0.3, 0.2

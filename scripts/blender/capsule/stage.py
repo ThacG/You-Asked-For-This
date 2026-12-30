@@ -107,6 +107,8 @@ def main():
         shutil.copyfile(f, dst / f"{f.stem if f.stem.startswith('Planet') else 'Sky' + f.stem}.png")
     for f in (ROOT / "vfx/DesertSky/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"Sky{f.name}")
+    for f in (ROOT / "vfx/DesertStorm/baked").glob("*.png"):
+        shutil.copyfile(f, dst / f"Sand{f.name}")
     for f in (ROOT / "vfx/ShopSurfaces/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"ShopSurface{f.name}")
     for f in (ROOT / "vfx/OfficeSurfaces/baked").glob("*.png"):

@@ -1279,6 +1279,354 @@
      "stamp": "ab4d56492369"
     }
    ]
+  },
+  "WreckPots": {
+   "class": "normal",
+   "picture": "Concept_DesertBroken_A.png",
+   "box": [
+    0.0195,
+    0.1319,
+    0.2539,
+    0.4722
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "lower than drawn on purpose, because people walk over it"
+     ],
+     "stamp": "00a21acaaab0"
+    }
+   ]
+  },
+  "WreckStall": {
+   "class": "normal",
+   "picture": "Concept_DesertBroken_A.png",
+   "box": [
+    0.0117,
+    0.5417,
+    0.2617,
+    0.8958
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "lower than drawn on purpose, because people walk over it"
+     ],
+     "stamp": "f699375150e1"
+    }
+   ]
+  },
+  "WreckTent": {
+   "class": "normal",
+   "picture": "Concept_DesertBroken_A.png",
+   "box": [
+    0.2539,
+    0.5486,
+    0.5078,
+    0.8889
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "lower than drawn on purpose, because people walk over it"
+     ],
+     "stamp": "774a32c613c3"
+    }
+   ]
+  },
+  "WreckCart": {
+   "class": "normal",
+   "picture": "Concept_DesertBroken_A.png",
+   "box": [
+    0.5039,
+    0.5486,
+    0.7461,
+    0.8889
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "lower than drawn on purpose, because people walk over it"
+     ],
+     "stamp": "ce9925688e30"
+    }
+   ]
+  },
+  "WreckDrums": {
+   "class": "normal",
+   "picture": "Concept_DesertBroken_A.png",
+   "box": [
+    0.7539,
+    0.5486,
+    0.9883,
+    0.8958
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "lower than drawn on purpose, because people walk over it"
+     ],
+     "stamp": "49c2741b959a"
+    }
+   ]
+  },
+  "ChunkShardA": {
+   "class": "small",
+   "picture": "Concept_DesertBroken_A.png",
+   "box": [
+    0.2891,
+    0.1528,
+    0.4883,
+    0.4722
+   ],
+   "turn": 200,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "few details, it flies past in half a second"
+     ],
+     "stamp": "7461359c9c1b"
+    }
+   ]
+  },
+  "ChunkShardB": {
+   "class": "small",
+   "picture": "Concept_DesertBroken_A.png",
+   "box": [
+    0.2891,
+    0.1528,
+    0.4883,
+    0.4722
+   ],
+   "turn": 200,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "few details, it flies past in half a second"
+     ],
+     "stamp": "d6913d45694b"
+    }
+   ]
+  },
+  "ChunkShardC": {
+   "class": "small",
+   "picture": "Concept_DesertBroken_A.png",
+   "box": [
+    0.2891,
+    0.1528,
+    0.4883,
+    0.4722
+   ],
+   "turn": 200,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "few details, it flies past in half a second"
+     ],
+     "stamp": "5855310c7ece"
+    }
+   ]
+  },
+  "ChunkCactusA": {
+   "class": "small",
+   "picture": "Concept_DesertBroken_A.png",
+   "box": [
+    0.5117,
+    0.1319,
+    0.7383,
+    0.4722
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "few details, it flies past in half a second"
+     ],
+     "stamp": "ef96e6986e3e"
+    }
+   ]
+  },
+  "ChunkCarvedA": {
+   "class": "small",
+   "picture": "Concept_DesertBroken_A.png",
+   "box": [
+    0.7422,
+    0.1458,
+    0.9766,
+    0.4792
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the carved arches are only hinted at"
+     ],
+     "stamp": "9457e2a7dc4b"
+    }
+   ]
+  },
+  "ChunkCactusB": {
+   "class": "small",
+   "picture": "Concept_DesertBroken_A.png",
+   "box": [
+    0.5117,
+    0.1319,
+    0.7383,
+    0.4722
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "few details, it flies past in half a second"
+     ],
+     "stamp": "790b4dddadf8"
+    }
+   ]
+  },
+  "ChunkCarvedB": {
+   "class": "small",
+   "picture": "Concept_DesertBroken_A.png",
+   "box": [
+    0.7422,
+    0.1458,
+    0.9766,
+    0.4792
+   ],
+   "turn": 0,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2026-12-30",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the carved arches are only hinted at"
+     ],
+     "stamp": "7e29102689de"
+    }
+   ]
   }
  }
 }

@@ -3624,6 +3624,27 @@
    "faults": []
   }
  },
+ "SmashCactus": {
+  "kind": "sound",
+  "words": "a big vegetable being snapped and crunched",
+  "brief": "a thick cactus is snapped in half, wet and crunchy",
+  "kin": [
+   "biting and chewing",
+   "slime squishing",
+   "wood breaking"
+  ],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "0283cd6a3f9f",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "SmashCans": {
   "kind": "sound",
   "brief": "a stack of cans collapsing",
@@ -3658,6 +3679,26 @@
    "stamp": "65bb0192cb4c",
    "marks": {
     "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SmashPots": {
+  "kind": "sound",
+  "words": "clay pots smashing",
+  "brief": "big clay jars smash on dry ground, thick shards roll and settle",
+  "kin": [
+   "glass breaking",
+   "rocks falling"
+  ],
+  "heard": {
+   "on": "2026-12-30",
+   "stamp": "be46b96e0931",
+   "marks": {
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
