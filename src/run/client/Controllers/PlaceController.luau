@@ -217,6 +217,29 @@ function gadgets.Painting(part)
 	end)
 end
 
+-- A taxi button: mint while a taxi can come.
+function gadgets.Taxi(part)
+	local light, again = lamp(part, MINT, 10, 0.9), 0
+	local function wait()
+		local rest = ((part:GetAttribute("Rest") or 0) :: number) - workspace:GetServerTimeNow()
+		light.Enabled = rest <= 0
+		glowing(part, function(glow)
+			glow.Color, glow.Material = if rest > 0 then Color3.fromHex("2C4A40") else MINT, if rest > 0 then Enum.Material.SmoothPlastic else Enum.Material.Neon
+		end)
+		if rest > 0 then
+			again += 1
+			local mine = again
+			task.delay(rest + 0.05, function()
+				if mine == again and part.Parent then
+					wait()
+				end
+			end)
+		end
+	end
+	changed(part, "Rest", wait)
+	wait()
+end
+
 -- A campfire: flames, sparks, a light that breathes, and a warm circle that shows how far it helps.
 function gadgets.Fire(part)
 	local turnNo = 0

@@ -143,6 +143,25 @@ Themes.List = {
 		Server = { name = "BEEHIVES", sides = { { { "BeeHives", -7 }, { "BeeHives", 0 }, { "BeeHives", 7 } } }, corners = { "BeeHives" }, chance = 1 },
 		Access = { name = "ANIMAL TRAIL", inner = "Blank", corners = { "BerryBush" }, chance = 0.4 },
 	} },
+	-- Roads run through the middle of squares, so furniture keeps to the kerb, 9 studs or more from the middle of a wall.
+	City = { id = "City", rooms = {
+		Entrance = { name = "CAR PARK", sets = { { { "StreetLamp", -20, 2, 0, true }, { "StreetLamp", 20, 2, 0, true }, { "PhoneBooth", 34, -16, 0 }, { "BusStop", -34, -16, 0 }, { "ParkedCar", 50, -2, 1 }, { "ParkedCarB", -50, 0, 3 } } }, corners = { "TrashCans", "TrafficCone" }, chance = 0.7 },
+		Corridor = { name = "STREET", sides = { { { "ParkedCar", -14 }, { "StreetLamp", 11 }, { "FireHydrant", 15 } }, { { "TrashCans", -12 }, { "ParkedCarB", 14 } }, { { "StreetLamp", -11 }, { "MailBox", -15 }, { "ParkBench", 13 } } }, corners = { "TrafficCone" }, chance = 0.4 },
+		Hall = { name = "FOUNDER SQUARE", sets = { { { "FounderStatue", 0, 0, 0 }, { "ParkBench", -9, 0, 1 }, { "ParkBench", 9, 0, 3 }, { "StreetTree", 0, -9, 0 }, { "StreetTree", 0, 9, 0 } }, { { "FounderStatue", 0, 0, 0 }, { "HotDogCart", -9, 0, 1 }, { "NewsStand", 9, 0, 3 }, { "CafeTable", 0, 9, 0 }, { "CafeTable", 0, -9, 0 } } }, sides = { { { "NewsStand", -14 }, { "StreetLamp", 11 } }, { { "BusStop", 14 }, { "TrashCans", -12 } }, { { "ParkedCar", 14 }, { "MailBox", -11 } } }, corners = { "StreetLamp", "PhoneBooth", "StreetTree" }, chance = 0.7 },
+		Waiting = { name = "FOOD MARKET", sets = { { { "HotDogCart", -6, -5, 0 }, { "HotDogCart", 6, 5, 2 }, { "CafeTable", 6, -5, 0 }, { "CafeTable", -6, 5, 0 }, { "StreetLamp", 0, 0, 0 } }, { { "NewsStand", 0, -4, 0 }, { "HotDogCart", 0, 5, 2 }, { "CafeTable", -9, 0, 0 }, { "CafeTable", 9, 0, 0 } } }, sides = { { { "CafeTable", -12 }, { "CafeTable", 13 } }, { { "HotDogCart", 13 }, { "StreetTree", -12 } }, { { "NewsStand", -14 }, { "TrashCans", 13 } } }, corners = { "PhoneBooth", "TrashCans", "StreetLamp" }, chance = 0.7 },
+		Office = { name = "PARKING LOT", sets = { { { "ParkedCar", -6, -5, 0 }, { "ParkedCarB", 6, 5, 2 }, { "StreetLamp", 0, 0, 0 }, { "TrafficCone", -9, 6, 0 }, { "TrafficCone", 9, -6, 0 } } }, sides = { { { "ParkedCar", -14 }, { "ParkedCarB", 14 } }, { { "ParkedCarB", 14 }, { "StreetLamp", -11 } }, { { "RoadBarrier", 14 }, { "ParkedCar", -14 } } }, corners = { "StreetLamp", "TrafficCone" }, chance = 0.6 },
+		Cubicles = { name = "MARKET STREET", sides = { { { "NewsStand", -14 }, { "HotDogCart", 13 } }, { { "CafeTable", -12 }, { "StreetTree", 12 } }, { { "BusStop", -14 }, { "FireHydrant", 11 } } }, corners = { "MailBox", "TrashCans" }, chance = 0.5 },
+		Archive = { name = "BACK ALLEY", sides = { { { "Dumpster", -13 }, { "TrashCans", 12 } }, { { "Scaffold", 14 }, { "TrashCans", -12 } }, { { "Dumpster", 13 }, { "Dumpster", -14 } } }, corners = { "TrashCans", "StreetLamp" }, chance = 0.7 },
+		Meeting = { name = "CAFE CORNER", sides = { { { "CafeTable", -12 }, { "CafeTable", 12 } }, { { "StreetTree", -12 }, { "CafeTable", 12 } }, { { "ParkBench", 14 }, { "StreetLamp", -11 } } }, corners = { "StreetTree", "MailBox" }, chance = 0.7 },
+		Kitchen = { name = "HOT DOG CORNER", sides = { { { "HotDogCart", -13 }, { "TrashCans", 13 } }, { { "CafeTable", 12 }, { "HotDogCart", -13 } } }, corners = { "TrashCans", "StreetLamp" }, chance = 0.7 },
+		Copy = { name = "NEWS CORNER", sides = { { { "NewsStand", -14 }, { "MailBox", 11 } }, { { "NewsStand", 14 }, { "PhoneBooth", -12 } } }, corners = { "MailBox", "PhoneBooth" }, chance = 0.7 },
+		Payroll = { name = "BUS STOP", sides = { { { "BusStop", 14 }, { "TrashCans", -12 } }, { { "BusStop", -14 }, { "StreetLamp", 11 } } }, corners = { "MailBox", "StreetTree" }, chance = 0.7 },
+		Annex = { name = "BACK YARD", inner = "Stub", sides = { { { "Dumpster", 13 }, { "TrashCans", -12 } }, { { "ParkBench", -13 }, { "StreetTree", 12 } } }, corners = { "TrashCans", "TrafficCone", "PhoneBooth" }, chance = 0.7 },
+		Partition = { name = "BUILDING SITE", inner = "Split", sides = { { { "Scaffold", 14 }, { "RoadBarrier", -14 } }, { { "RoadBarrier", 14 }, { "TrafficCone", -10 }, { "TrafficCone", -13 } } }, corners = { "TrafficCone", "Dumpster" }, chance = 0.8 },
+		Storage = { name = "DEPOT", sides = { { { "Dumpster", 0 } }, { { "Scaffold", 0 } } }, corners = { "TrafficCone", "TrashCans" }, chance = 1 },
+		Server = { name = "SEWER OFFICE", sides = { { { "TrashCans", -6 }, { "MailBox", 0 }, { "TrashCans", 7 } } }, corners = { "PhoneBooth" }, chance = 1 },
+		Access = { name = "SIDE ALLEY", inner = "Blank", corners = { "TrashCans" }, chance = 0.5 },
+	} },
 } :: { [string]: Theme }
 
 return Themes

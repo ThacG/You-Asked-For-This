@@ -40,6 +40,7 @@ local MOODS = {
 	Prison = { day = light("40464E", "0A0C10", 35, 210), dusk = light("22252A", "060708", 28, 160), drone = "RoomPrison", loud = 0.35 }, -- grey, with hard pools of light
 	Mansion = { day = light("33262C", "0D070A", 32, 190), dusk = light("1D1519", "070405", 26, 150), drone = "RoomMansion", loud = 0.35 }, -- candles in the dark
 	Station = { day = light("2C3448", "060812", 45, 250), dusk = light("191D2A", "04050B", 32, 180), drone = "RoomStation", loud = 0.3 }, -- blue and clean
+	City = { day = light("41435A", "171622", 60, 300), dusk = light("26283A", "0B0A12", 42, 220), drone = "RoomCity", loud = 0.35 }, -- violet night over warm windows
 	Forest = { day = light("33454C", "0C171B", 50, 260), dusk = light("1C272D", "060C0F", 34, 190), drone = "RoomForest", loud = 0.35 }, -- moonlight and paper lanterns
 } :: { [string]: Mood }
 -- On the way only the lamps and the window light the capsule.

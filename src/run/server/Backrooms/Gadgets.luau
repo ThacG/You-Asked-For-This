@@ -1,12 +1,13 @@
 --!strict
 -- Where the special things of a place go: lockers to hide in, call buttons, levers and secret paintings. Everybody can reach them, nothing
 -- stands in front of them. Pure rules in map space.
+local Lanes = require(script.Parent.Lanes)
 local Places = require(game:GetService("ReplicatedStorage").Run.Places)
 
 local Gadgets = {}
 
 -- x, z: on the wall, or the front of a thing. outX, outZ: away from it, where people stand. pair: another one in this list.
-export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: number, room: number, thing: number?, shift: number?, pair: number? }
+export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: number, room: number, thing: number?, shift: number?, pair: number?, lane: number?, last: boolean? }
 
 local STAND = 3 -- how far in front of it people stand
 
@@ -127,6 +128,27 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 					local x, z = thing.x + way[1] * thing.w / 2, thing.z + way[2] * thing.d / 2
 					if reach(layout, foot, x + way[1] * STAND, z + way[2] * STAND) then
 						table.insert(list, { kind = "Fire", x = x, z = z, outX = way[1], outZ = way[2], room = thing.room, thing = i })
+						break
+					end
+				end
+			end
+		end
+		return list
+	elseif only == "Traffic" then -- one button beside every tunnel
+		local list, foot = {}, layout.walk(plan, layout.Body.Player)
+		for i, lane in Lanes.find(plan, layout) do
+			for _, last in { false, true } do
+				local x, z, way = if last then lane.x1 else lane.x0, if last then lane.z1 else lane.z0, if last then -1 else 1
+				local outX, outZ = lane.dx * way, lane.dz * way
+				for _, side in { 7.6, -7.6 } do
+					local px, pz = x + lane.dz * side, z + lane.dx * side
+					if reach(layout, foot, px + outX * STAND, pz + outZ * STAND) then
+						for _, room in plan.rooms do
+							if math.abs(px + outX - room.box.x) < room.box.w / 2 and math.abs(pz + outZ - room.box.z) < room.box.d / 2 then
+								table.insert(list, { kind = "Taxi", x = px, z = pz, outX = outX, outZ = outZ, room = room.id, lane = i, last = last })
+								break
+							end
+						end
 						break
 					end
 				end

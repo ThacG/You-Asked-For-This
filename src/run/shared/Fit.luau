@@ -25,6 +25,7 @@ Fit.Rows = {
 		Prison = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Mansion = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Station = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		City = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Forest = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true } }, -- a roof of leaves
 	},
 	Monsters = {

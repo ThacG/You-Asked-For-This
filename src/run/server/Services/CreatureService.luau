@@ -355,7 +355,7 @@ function CreatureService.Move(x: number, z: number): boolean
 end
 
 -- Whatever hunts and steps here lies flat for a moment. Not everything has feet.
-function CreatureService.Trip(x: number, z: number, radius: number): boolean
+function CreatureService.Trip(x: number, z: number, radius: number, seconds: number?): boolean
 	local any = false
 	for _, hunter in if scene then scene.hunters else {} do
 		local mind = hunter.mind
@@ -363,7 +363,7 @@ function CreatureService.Trip(x: number, z: number, radius: number): boolean
 		local busy = mind.mode == "Rest" or mind.mode == "Stunned" or mind.mode == "Air" or mind.mode == "Gone" or mind.mode == "Vanish" or mind.mode == "Smoke" or mind.mode == "Pile"
 		if (scene :: Scene).open and not busy and not (kind and (kind.walls or kind.under)) and Brain.away(mind, { x = x, z = z }) < radius then
 			Brain.stop(mind)
-			mind.until_, any = (scene :: Scene).now + 2.4, true
+			mind.until_, any = (scene :: Scene).now + (seconds or 2.4), true
 			Brain.become(mind, (scene :: Scene).now, if kind then "Rest" else "Stunned")
 		end
 	end

@@ -649,7 +649,7 @@ local function draw(animal: Animal, dt: number)
 end
 
 -- A charge throws you. The server took the health already, the push is only for the feeling.
-local THROWS = { Charge = 1, Kicked = 1, Flushed = 0.95, Slipped = 0.6 } :: { [string]: number }
+local THROWS = { Charge = 1, Kicked = 1, Flushed = 0.95, Slipped = 0.6, RunOver = 1.35 } :: { [string]: number }
 local function thrown(away: Vector3, force: number)
 	local character = Players.LocalPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?

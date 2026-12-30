@@ -102,6 +102,29 @@ SURFACES = dict(
     let fallen = (1.0 - smoothstep(0.8, 1.0, length(r / vec2f(0.26, 0.12)))) * step(0.72, h); let tone = floor(mid * 7.0) / 7.0;
     s.color = mix({rgb('3E6B3B')}, {rgb('6E9C4B')}, tone) * (0.8 + 0.35 * fine); s.color = mix(s.color, mix({rgb('5A4234')}, {rgb('7E6047')}, mid) * (0.85 + 0.25 * fine), earth);
     s.color = mix(s.color, mix({rgb('C8772E')}, {rgb('8E3F2A')}, fract(h * 7.0)), fallen); s.high = 0.3 * mid + 0.12 * fine * (1.0 - earth) - 0.3 * earth + 0.25 * fallen;""",
+    # A street front: bricks with sash windows above, a shop with a shutter and a door below.
+    CityWall=f"""
+    let b = brick(p * vec2f(18.0, 40.0), 0.13); let own = hash21(vec2f(b.y, b.z) + 3.0); let soot = tile_fbm2(p, vec2f(5.0), 5, 4.0);
+    s.color = mix(mix({rgb('8A4B45')}, {rgb('6A3A48')}, own), {rgb('4B3040')}, b.x) * (1.1 - 0.5 * (soot - 0.35)); s.high = 0.35 * (1.0 - b.x);
+    let w = vec2f(fract(p.x * 3.0) - 0.5, p.y - 0.235); let id = floor(p.x * 3.0); let frame = box(w, vec2f(0.3, 0.15), 0.02); let glass = box(w, vec2f(0.25, 0.128), 0.01); let sill = box(vec2f(w.x, p.y - 0.4), vec2f(0.34, 0.016), 0.006);
+    let lit = step(1.5, id); let bars = step(abs(w.x), 0.012) + step(abs(w.y), 0.006); let blind = step(p.y, 0.235) * step(0.5, fract(p.y * 46.0));
+    s.color = mix(s.color, {rgb('D8CDBB')}, max(1.0 - step(0.0, frame), 1.0 - step(0.0, sill))); s.color = mix(s.color, mix({rgb('22304E')} * (1.0 + 0.8 * p.y), mix({rgb('F2BE6A')}, {rgb('C98F48')}, blind), lit), (1.0 - step(0.0, glass)) * (1.0 - min(1.0, bars)));
+    s.high = mix(s.high, 0.9, max(1.0 - smoothstep(-0.01, 0.0, frame), 1.0 - smoothstep(-0.01, 0.0, sill))); s.high = mix(s.high, 0.2, 1.0 - smoothstep(-0.004, 0.0, glass));
+    let low = step(0.47, p.y); let sign = step(p.y, 0.55); let col = abs(fract(p.x * 2.0) - 0.5); let post = step(0.455, col); let left = step(p.x, 0.5);
+    let slat = abs(fract(p.y * 38.0) - 0.5) * 2.0; let shutter = mix({rgb('6F7C92')}, {rgb('9AA8BC')}, slat); let q = vec2f(p.x - 0.75, p.y - 0.8); let door = box(q, vec2f(0.075, 0.2), 0.004); let pane = box(vec2f(abs(q.x), q.y), vec2f(0.055, 0.14), 0.004);
+    let show = mix({rgb('1C2742')}, {rgb('35507A')}, step(0.5, fract((p.x * 1.4 + p.y) * 3.0))); var shop = mix(show, shutter, left); shop = mix(shop, {rgb('17A398')} * 0.75, 1.0 - step(0.0, door)); shop = mix(shop, {rgb('EDB863')}, 1.0 - step(0.0, pane));
+    let base = mix({rgb('2F4F63')}, {rgb('1F3448')}, step(0.95, p.y)); shop = mix(shop, base, max(post, step(0.95, p.y))); shop = mix(shop, mix({rgb('B5382F')}, {rgb('1E7A66')}, 1.0 - left), sign); shop = mix(shop, {rgb('F0D9A0')}, sign * step(abs(p.y - 0.51), 0.011) * step(0.35, fract(p.x * 23.0)) * step(col, 0.36));
+    s.color = mix(s.color, shop * (1.08 - 0.45 * (soot - 0.35)), low); s.high = mix(s.high, 0.5 * slat * left * (1.0 - sign) + 0.9 * max(post, sign) + 0.5 * (1.0 - smoothstep(-0.004, 0.0, door)), low); s.high = s.high - 1.2 * step(abs(p.y - 0.468), 0.004);""",
+    # Paving slabs, some cracked, chewing gum that head office knows about.
+    CityFloor=f"""
+    let b = brick(p * vec2f(8.0, 8.0), 0.035); let own = hash21(vec2f(b.y, b.z) + 7.0); let worn = tile_fbm2(p, vec2f(4.0), 6, 3.0); let fine = tile_noise2(p, vec2f(150.0), 6.0);
+    let crack = (1.0 - smoothstep(0.0, 0.035, abs(tile_fbm2(p, vec2f(9.0), 4, 21.0) - 0.5))) * step(0.72, own); let g = p * 14.0; let h = hash21(floor(g) + 2.0); let gum = (1.0 - smoothstep(0.1, 0.13, length(fract(g) - 0.5))) * step(0.86, h);
+    s.color = mix({rgb('6E7688')}, {rgb('8B92A2')}, own) * (0.9 + 0.12 * fine) * (1.12 - 0.5 * (worn - 0.3)); s.color *= 1.0 - 0.5 * b.x - 0.35 * crack; s.color = mix(s.color, {rgb('565D70')}, gum); s.high = -0.5 * b.x - 0.3 * crack + 0.05 * fine;""",
+    # One lane of road. x runs across it, y along it: kerb lines, a dashed middle and tyre marks.
+    CityRoad=f"""
+    let fine = tile_noise2(p, vec2f(170.0), 6.0); let big = tile_fbm2(p, vec2f(3.0), 5, 5.0); let x = abs(p.x - 0.5); let chip = smoothstep(0.35, 0.5, tile_fbm2(p, vec2f(40.0), 4, 9.0));
+    let edge = step(0.45, x) * step(x, 0.475); let dash = step(x, 0.022) * step(fract(p.y * 2.0), 0.55); let tyre = (1.0 - smoothstep(0.02, 0.07, abs(x - 0.2))) * 0.35; let kerb = step(0.485, x);
+    s.color = mix({rgb('343A4A')}, {rgb('4A5162')}, fine * 0.7 + big * 0.5) * (1.0 - tyre); s.color = mix(s.color, {rgb('E9E2CF')}, edge * chip); s.color = mix(s.color, {rgb('FFC933')}, dash * chip); s.color = mix(s.color, {rgb('9AA2B2')}, kerb); s.high = 0.25 * fine + 0.8 * kerb;""",
 )
 SIZE = 1024
 
