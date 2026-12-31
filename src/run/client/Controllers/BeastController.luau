@@ -2,12 +2,14 @@
 -- What some monsters do to people for more than a moment: the inside of a snake, a block of ice. And the wizard's ball, which follows
 -- somebody around. The rules are in CurseService and Moves, this only shows them and passes on your kicks.
 local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local Hardware = require(Client:WaitForChild("Hardware"))
+local Poses = require(Client:WaitForChild("Poses"))
 local Kit = require(Client:WaitForChild("Kit")) :: any
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -183,6 +185,64 @@ local function swallow(player: Player)
 	end
 end
 
+-- Detention: a chalk circle on the floor, how long it still takes, and somebody who has to sit in it.
+type Sent = { parts: { BasePart }, sign: BillboardGui, words: TextLabel }
+local sat: { [Player]: Sent } = {}
+local hushed = false -- this screen has its prompts off
+local SIT: Poses.Pose = {
+	Root = CFrame.new(0, -1.7, 0), Waist = CFrame.Angles(-0.12, 0, 0), Neck = CFrame.Angles(-0.2, 0, 0),
+	LeftHip = CFrame.Angles(1.55, 0, -0.35), RightHip = CFrame.Angles(1.55, 0, 0.35), LeftKnee = CFrame.Angles(-0.25, 0, 0), RightKnee = CFrame.Angles(-0.25, 0, 0),
+	LeftShoulder = CFrame.Angles(0.55, 0, -0.1), RightShoulder = CFrame.Angles(0.55, 0, 0.1), LeftElbow = CFrame.Angles(0.5, 0, 0), RightElbow = CFrame.Angles(0.5, 0, 0),
+	LeftAnkle = CFrame.identity, RightAnkle = CFrame.identity,
+}
+
+local function let(player: Player)
+	local mine = sat[player]
+	if mine then
+		sat[player] = nil
+		for _, part in mine.parts do
+			part:Destroy()
+		end
+		mine.sign:Destroy()
+	end
+	if player == Players.LocalPlayer and hushed then
+		hushed, ProximityPromptService.Enabled = false, true
+	end
+end
+
+local function chalk(player: Player)
+	local at = player:GetAttribute("DetentionAt") :: Vector3?
+	local over = player:GetAttribute("Detention") :: number?
+	if not at or not over then
+		let(player)
+		return
+	end
+	local mine = sat[player]
+	if not mine then
+		local parts = {}
+		for i = 1, 20 do -- the ring, in short strokes
+			local turn = i * math.pi / 10
+			local part = Props.plain(Vector3.new(1.1, 0.08, 0.28), Color3.fromHex("F4F1E8"))
+			part.CFrame = CFrame.new(at + Vector3.new(math.sin(turn) * 3.6, 0.06, math.cos(turn) * 3.6)) * CFrame.Angles(0, turn, 0)
+			table.insert(parts, part)
+		end
+		local hold = Props.plain(Vector3.one * 0.2, Color3.new())
+		hold.Transparency, hold.CFrame = 1, CFrame.new(at + Vector3.yAxis * 6)
+		table.insert(parts, hold)
+		local sign = Instance.new("BillboardGui")
+		sign.Size, sign.AlwaysOnTop, sign.MaxDistance, sign.LightInfluence = UDim2.fromOffset(150, 30), true, 220, 0
+		local words = Instance.new("TextLabel")
+		words.Size, words.BackgroundColor3, words.TextColor3, words.FontFace, words.TextSize = UDim2.fromScale(1, 1), Kit.CHARCOAL, Color3.fromHex("FFC933"), Kit.BOLD, 18
+		words.Parent, sign.Parent = sign, hold
+		local new: Sent = { parts = parts, sign = sign, words = words }
+		sat[player], mine = new, new
+	end
+	(mine :: Sent).words.Text = `DETENTION {math.max(0, math.ceil(over - workspace:GetServerTimeNow()))}`
+	if player == Players.LocalPlayer and not hushed and ProximityPromptService.Enabled then
+		hushed, ProximityPromptService.Enabled = true, false -- no climbing onto things from in here
+	end
+end
+
 function BeastController.Start()
 	local function look(item: Instance)
 		if item:IsA("Model") and item:GetAttribute("Creature") == "Wizard" then
@@ -213,6 +273,14 @@ function BeastController.Start()
 			part:Destroy()
 		end
 		iced[player], eaten[player] = nil, nil
+		let(player)
+	end)
+	RunService.Stepped:Connect(function()
+		for player in sat do
+			if player.Character then
+				Poses.apply(player.Character, SIT, 1)
+			end
+		end
 	end)
 	RunService.PreRender:Connect(function(dt)
 		local now = workspace:GetServerTimeNow()
@@ -220,6 +288,7 @@ function BeastController.Start()
 		for _, player in Players:GetPlayers() do
 			freeze(player)
 			swallow(player)
+			chalk(player)
 		end
 	end)
 end

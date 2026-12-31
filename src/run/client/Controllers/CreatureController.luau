@@ -34,6 +34,7 @@ type Animal = {
 	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
 	haul: BasePart?, hauls: string?, -- what it stole
+	crows: { BasePart }?, -- the birds of a scarecrow
 	reach: Reach?, -- how much room it takes in your own arms
 }
 local animals: { [Model]: Animal } = {}
@@ -184,6 +185,41 @@ local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?
 	end
 end
 
+-- A scarecrow's crows. In the air they circle over it, which says that it can move. On its arms and hat they say that it cannot.
+local PERCHES = { Vector3.new(2.1, 5.5, 0), Vector3.new(-2.3, 5.5, 0), Vector3.new(0, 7.2, 0) }
+local function birds(animal: Animal, feet: CFrame, scale: number, dt: number)
+	local mine = animal.crows
+	if not mine then
+		mine = {}
+		for i = 1, #PERCHES do
+			for part, size in { Vector3.new(0.55, 0.5, 0.9), Vector3.new(1.7, 0.1, 0.45), Vector3.new(0.16, 0.16, 0.35) } do -- body, wings, beak
+				local bird = Instance.new("Part")
+				bird.Name, bird.Size, bird.Material = "Crow", size, Enum.Material.SmoothPlastic
+				bird.Color = if part == 3 then Color3.fromHex("F5A62A") else Color3.fromHex("1C1D26")
+				bird.Anchored, bird.CanCollide, bird.CanTouch, bird.CanQuery, bird.CastShadow = true, false, false, false, false
+				bird.Parent = art
+				table.insert(mine, bird)
+			end
+		end
+		animal.crows = mine
+	end
+	local up = animal.model:GetAttribute("Crows") == true
+	for i, perch in PERCHES do
+		local body, wings, beak = mine[i * 3 - 2], mine[i * 3 - 1], mine[i * 3]
+		local turn = animal.clock * (2.4 + i * 0.3) + i * 2.1
+		local goal = if up
+			then CFrame.new((feet * CFrame.new(math.cos(turn) * 3.4 * scale, (9 + i * 0.7 + math.sin(turn * 2) * 0.4) * scale, math.sin(turn) * 3.4 * scale)).Position) * CFrame.Angles(0, -turn + math.pi, 0)
+			else feet * CFrame.new(perch * scale)
+		local at = body.CFrame:Lerp(goal, 1 - math.exp(-(if up then 7 else 4) * dt))
+		if (at.Position - goal.Position).Magnitude > 30 then
+			at = goal
+		end
+		body.CFrame = at
+		wings.CFrame = at * CFrame.Angles(0, 0, if up then math.sin(animal.clock * 18 + i) * 0.5 else 0)
+		beak.CFrame = at * CFrame.new(0, 0.05, -0.6)
+	end
+end
+
 local function add(model: Model)
 	local body = model:WaitForChild("Body", 10) :: BasePart?
 	if not body or not model.Parent or animals[model] then
@@ -228,6 +264,9 @@ local function remove(model: Model)
 		animals[model] = nil
 		if animal.haul then
 			animal.haul:Destroy()
+		end
+		for _, bird in animal.crows or {} do
+			bird:Destroy()
 		end
 		for _, piece in animal.pieces do
 			piece.part:Destroy()
@@ -692,7 +731,13 @@ local function draw(animal: Animal, dt: number)
 	local pose = animal.pose
 	local ease = 1 - math.exp(-(if mode == "Startle" or mode == "Snap" then 40 elseif rig and (mode == "Windup" or mode == "Air" or mode == "Pop") then 26 else 16) * dt)
 	if not still or next(pose) == nil then -- a statue that arrives while somebody looks still needs its first pose
-		for key, value in (if rig then rig.pose(animal, speed) else poses[animal.art.moves or animal.kind](animal, speed)) do
+		local goals = if rig then rig.pose(animal, speed) else poses[animal.art.moves or animal.kind](animal, speed)
+		if mode == "Perch" then -- arms out on the cross piece, and not a twitch
+			for key, value in { armL = 0, armR = 0, wideL = 1.5, wideR = 1.5, foreL = 0, foreR = 0, lean = 0, roll = 0, twist = 0, lift = 0, stride = 0, head = 0.1, look = 0, tilt = 0.35, jaw = 0.05 } do
+				goals[key] = value
+			end
+		end
+		for key, value in goals do
 			local now = pose[key] or value
 			pose[key] = if animal.art.shy then value else now + (value - now) * ease
 		end
@@ -751,6 +796,9 @@ local function draw(animal: Animal, dt: number)
 	end
 	if animal.art.beak then
 		haul(animal, world, placed)
+	end
+	if animal.kind == "Scarecrow" then
+		birds(animal, feet * CFrame.Angles(0, math.pi, 0), scale, dt)
 	end
 	if animal.art.double then
 		local worn = Doubles.Draw(animal.model, feet * CFrame.Angles(0, math.pi, 0), scale, speed, mode, if unseen then fade else 0, dt)

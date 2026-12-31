@@ -53,7 +53,10 @@ function Hunter.new(name: string, x: number, z: number, seed: number): Mind
 	mind.high = 0 -- how far above the floor it is, for whatever climbs and leaps
 	if row.pops then
 		mind.mode, mind.until_ = "Gone", 4
+	elseif row.crows then
+		mind.mode = "Perch"
 	end
+	mind.naughty, mind.upUntil = {}, 0
 	return mind
 end
 
@@ -247,6 +250,62 @@ local function wrapped(mind: Mind, world: World): boolean -- puts a present on t
 	return true
 end
 
+-- Who has been running, or made a racket within earshot? A teacher remembers that for a little while.
+local function tattle(mind: Mind, world: World, noises: any)
+	local rules, now = Kinds.Strict, world.now
+	for _, person in world.people do
+		local known = mind.known[person.id]
+		if known and now - known.at < 0.3 and Brain.running(person, rules.running) then -- seen or heard doing it
+			mind.naughty[person.id] = now
+		end
+	end
+	for _, noise in noises do
+		if (noise.loud >= 50 or noise.kind == "Clatter") and type(noise.by) ~= "table" then -- what monsters do is not your fault
+			local who: any, close = nil, rules.blame
+			for _, person in world.people do
+				local gap = Brain.away(person, noise)
+				if gap < close then
+					who, close = person, gap
+				end
+			end
+			if who then
+				mind.naughty[who.id] = now
+				mind.known[who.id] = { id = who.id, x = who.x, z = who.z, at = now, seen = false, gait = "Sprint" }
+			end
+		end
+	end
+end
+
+-- Whatever sends crows up: somebody running close by, and every loud thing that is not only a monster talking.
+local function flush(mind: Mind, world: World, noises: any)
+	local rules, loud = Kinds.Crows, false
+	for _, person in world.people do
+		loud = loud or (Brain.running(person, Kinds.Strict.running) and Brain.away(mind, person) <= rules.near * (person.quiet or 1))
+	end
+	for _, noise in noises do
+		loud = loud or noise.kind == "Clatter" or noise.kind == "Squawk" or (noise.loud >= 50 and type(noise.by) ~= "table")
+	end
+	if loud then
+		if world.now >= mind.upUntil then
+			Brain.say(mind, "Caw", 40, world)
+		end
+		mind.upUntil = world.now + rules.lasts
+	end
+end
+
+-- The crows are down, and it is a scarecrow again, wherever it stands. Never by the capsule: from there it walks away first.
+local function perched(mind: Mind, world: World): boolean
+	if not mind.kind.crows or world.now < mind.upUntil or Brain.away(mind, CAPSULE) < Hunter.Door then
+		return false
+	end
+	if mind.mode ~= "Perch" then
+		Brain.become(mind, world.now, "Perch")
+		Brain.stop(mind)
+		mind.speed, mind.want, mind.face, mind.locked, mind.target = 0, 0, nil, nil, nil
+	end
+	return true
+end
+
 -- Who is it aware of right now?
 local function notice(mind: Mind, world: World): (any, number)
 	local row, now = kind(mind), world.now
@@ -262,6 +321,9 @@ local function notice(mind: Mind, world: World): (any, number)
 		if not known or now - known.at > 0.45 or now < (mind.bored[person.id] or 0) or (world.taken and world.taken[person.id] and not row.horde) then
 			continue
 		end
+		if row.strict and now - (mind.naughty[person.id] or -99) >= Kinds.Strict.grudge then -- walking nicely
+			continue
+		end
 		if Brain.away(person, CAPSULE) < Hunter.Stop + 4 then -- nearly home, let them go
 			continue
 		end
@@ -273,7 +335,7 @@ local function notice(mind: Mind, world: World): (any, number)
 		end
 		if row.under and (known.seen or ((person :: any).high or 0) > Hunter.High) then
 			continue -- it has no eyes for the world above
-		elseif not row.under and not known.seen and not (mind.mode == "Chase" and mind.target == person.id and known.gait == "Sprint") then
+		elseif not row.under and not known.seen and not row.strict and not row.crows and not (mind.mode == "Chase" and mind.target == person.id and known.gait == "Sprint") then
 			continue
 		end
 		local score = gap * (if person.id == mind.target then 0.7 else 1)
@@ -340,6 +402,17 @@ end
 function Hunter.think(mind: Mind, world: World)
 	local now, row = world.now, kind(mind)
 	local noises = Brain.sense(mind, world, { sight = row.sight, crouched = row.crouched, view = math.cos(math.rad(math.min(row.view, 179.9))), close = row.close })
+	if row.strict then
+		tattle(mind, world, noises)
+	elseif row.crows then
+		flush(mind, world, noises)
+		if perched(mind, world) then
+			return
+		elseif mind.mode == "Perch" then -- up they go
+			Brain.become(mind, now, "Roam")
+			mind.until_, mind.planAt = now, now
+		end
+	end
 	if busy(mind, now) then
 		return
 	end
@@ -906,6 +979,10 @@ function Hunter.move(mind: Mind, world: World, dt: number)
 		if mind.mode == "Chase" and Brain.away(mind, prey) < 20 then -- it does not need its nose for this
 			mind.scent = {}
 		end
+	end
+
+	if perched(mind, world) then -- also in the middle of an attack
+		return
 	end
 
 	if row.shy then

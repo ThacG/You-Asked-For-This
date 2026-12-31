@@ -6,7 +6,7 @@ local Stimuli = require(script.Parent.Stimuli)
 
 local Brain = {}
 
-export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, quiet: number?, big: number?, lookX: number?, lookZ: number? } -- speed is measured, not claimed. big: a huge head shows further, unless they duck. unlit: no torch, in the dark. quiet: how far their steps carry, 1 or less
+export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, sprints: boolean?, quiet: number?, big: number?, lookX: number?, lookZ: number? } -- speed is measured, not claimed. big: a huge head shows further, unless they duck. unlit: no torch, in the dark. quiet: how far their steps carry, 1 or less
 export type Known = { id: any, x: number, z: number, at: number, seen: boolean, gait: string, look: number? } -- the last thing noticed about someone. look: 1 when they look straight at it, -1 with their back to it
 export type World = {
 	floor: Grid.Floor, now: number, people: { Person }, noises: Stimuli.List, crew: number,
@@ -50,6 +50,15 @@ end
 
 function Brain.gait(person: Person): string
 	return if person.speed < 1.5 then "Still" elseif person.speed < 11 then "Sneak" elseif person.speed < 19 then "Walk" else "Sprint"
+end
+
+-- Running, for whoever minds that. A walk that something made fast is still a walk, so where the server knows which gait was asked for,
+-- that decides. always: a speed that is running whatever anybody claims.
+function Brain.running(person: Person, always: number): boolean
+	if person.sprints == nil then
+		return Brain.gait(person) == "Sprint"
+	end
+	return person.sprints and person.speed >= 12 or person.speed >= always
 end
 
 -- Footsteps of everyone, for the shared list of noises. Call a few times a second.

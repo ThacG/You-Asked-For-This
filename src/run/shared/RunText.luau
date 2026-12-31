@@ -203,6 +203,10 @@ RunText.Notices = {
 	Stomped = { "STOMPED", "Every beat lands where you just stood.", "danger" },
 	Nipped = { "NIPPED", "Geese do not need a reason.", "danger" },
 	Snatched = { "MINE NOW", "It took your %s. Follow the honking and corner it.", "danger" },
+	Detained = { "DETENTION", "A friend can sign you out. Or wait.", "warn" },
+	SignedOut = { "SIGNED OUT", "Off you go. Walking.", "good" },
+	Released = { "DETENTION IS OVER", "Off you go. Walking.", "good" },
+	Pecked = { "FULL OF STRAW", "Stay quiet and it cannot move.", "danger" },
 	Copied = { "COPIED", "It wears your face now. Yours comes back soon.", "danger" },
 	Thawed = { "ICE BROKEN", "Thank your colleague.", "good" },
 	NoHands = { "NO HANDS FREE", "Not right now.", "warn" },
@@ -391,6 +395,8 @@ RunText.OnTheBeat = "WALK ON THE BEAT"
 RunText.Brainrot = { Spot = { "CROISSANTINO!", "THIS IS MY SONG!" }, Attack = { "BAGUETTI! SPAGHETTI!", "AND ONE, AND TWO!" }, Idle = { "Croi, croi, croissantino.", "Butter side up, bestie.", "Nobody asked. I sing anyway.", "Left shoe. Other left shoe." } }
 RunText.Goose = { Spot = { "HONK.", "MINE. ALL OF IT." }, Attack = { "GIVE.", "HONK!" }, Idle = { "Honk.", "This is my office now.", "Peace was never offered.", "Bread. Now." }, Honk = { "HONK! HONK!", "MINE NOW!", "FINDERS KEEPERS!" }, Hiss = { "Hssss. Fine.", "It was heavy anyway." } }
 RunText.Doppelganger = { Spot = { "I AM YOU NOW.", "NICE FACE. MINE." }, Attack = { "TAG!", "SAME HERE!" }, Idle = { "Hello, fellow colleague.", "I also enjoy work.", "I have the usual number of legs.", "What a normal day.", "We are all people here." } }
+RunText.Teacher = { Spot = { "NO RUNNING!", "WALK, PLEASE!" }, Attack = { "DETENTION!" }, Idle = { "Inside voices.", "Lovely walking, everyone.", "I can wait.", "Did you all sign in?" }, Sniff = { "Who was that?" } }
+RunText.Scarecrow = { Spot = { "WHO MADE THAT RACKET?" }, Attack = { "STRAW HUG!" }, Caw = { "CAW! CAW!" }, Idle = { "Howdy.", "Only standing here.", "Nice field." } }
 RunText.Ninja = { Attack = { "..." }, Land = { "Behind you.", "HYA!" }, Idle = { "You did not see me." } }
 
 -- Tips for whatever has to be caught, and for what is after the crew. The clock takes them in turns.
@@ -451,6 +457,8 @@ RunText.MonsterTips = {
 	Brainrot = { "Its song makes you walk on the beat.", "Red circles? Never stop walking.", "Get out of earshot and your legs are free.", "It rests after every chorus. Run!" },
 	Goose = { "It takes what you hold in your hand.", "Pockets are safe. Put things away.", "Corner it, and it lets go.", "Follow the honking. Monsters do, too." },
 	Doppelganger = { "No name above its head? Not a colleague.", "It only attacks when you come close.", "It copies a jump, half a second late.", "Two circles? Step sideways." },
+	Teacher = { "Walk or sneak past. Never run.", "No racket. Nothing breaks, nothing drops.", "Detention? A friend can sign you out.", "Ran already? Keep your distance, walk." },
+	Scarecrow = { "Quiet? It cannot move at all.", "A noise sends the crows up. Then it moves.", "Crows landing? It stops where it stands.", "Walk past. Running close wakes it." },
 	Slime = { "It is slow, but it never stops.", "Each jump can split it.", "Leave the red circle, then pass it.", "Do not get stuck between them." },
 } :: { [string]: { string } }
 

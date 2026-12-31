@@ -490,6 +490,16 @@ function CreatureService.Closest(name: string, x: number, z: number): (Brain.Min
 	return nil, nil
 end
 
+-- Where the hunter of this kind that is nearest could send somebody: places it knows, in map space.
+function CreatureService.Rooms(name: string): { Grid.Point }
+	for _, hunter in if scene then scene.hunters else {} do
+		if hunter.name == name then
+			return hunter.world.rooms
+		end
+	end
+	return {}
+end
+
 -- A vampire that bit somebody is stronger for a while.
 function CreatureService.Feed()
 	for _, hunter in if scene then scene.hunters else {} do
@@ -620,7 +630,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") then
+		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") then
 			local x, z = toMap(root.Position)
 			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
 			local lookX, lookZ, seen = -look.X, look.Z, looks[player]
@@ -634,7 +644,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 				speed = (before.speed + math.min(pace, 30)) / 2 -- one lag spike is not a sprint
 			end
 			last[player] = { x = x, z = z, at = clock, speed = speed }
-			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?), big = Ailments.seen(player:GetAttribute("HeadSize") or 1), lookX = lookX, lookZ = lookZ, high = high(player, root) })
+			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?), big = Ailments.seen(player:GetAttribute("HeadSize") or 1), lookX = lookX, lookZ = lookZ, high = high(player, root) })
 		else
 			last[player] = nil
 		end
@@ -887,6 +897,9 @@ local function step(now: Scene)
 		if hunter.mind.kind and hunter.mind.kind.sings then -- it only sings while it is after somebody, and stops to catch its breath
 			local sings = not helpless and (hunter.mind.mode == "Chase" or hunter.mind.mode == "Windup")
 			hunter.model:SetAttribute("Song", if sings then hunter.model:GetAttribute("Song") or workspace:GetServerTimeNow() else nil)
+		end
+		if hunter.mind.kind and hunter.mind.kind.crows then -- every screen draws the birds
+			hunter.model:SetAttribute("Crows", not helpless and now.now < hunter.mind.upUntil)
 		end
 		if helpless then
 			continue

@@ -2,10 +2,12 @@
 -- What is left of an attack after it landed: a frog that was a colleague, somebody who wakes up in another room, a vampire that feels
 -- better, loot in a pirate's chest, a snake with somebody inside, a snowman, and furniture on fire. Who attacks whom is decided in Creatures/Hunter and Moves, the numbers are in Kinds.
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
+local Detention = require(script.Parent.Parent.Creatures.Detention)
 local Floor = require(script.Parent.Parent.Floor)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local ProblemService = require(script.Parent.ProblemService)
@@ -27,8 +29,112 @@ local thawed: { [Player]: number } = {}
 local fires: { [number]: Fire } = {} -- by the furniture that burns
 local lit: { [number]: number } = {} -- how many things each blaze has reached
 local blaze, floorAt = 0, 0
+type Pupil = { kept: Detention.Kept, at: CFrame, part: BasePart, jump: number }
+local pupils: { [Player]: Pupil } = {} -- who sits in detention
 
 CurseService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of the target or a colleague
+
+-- When the doors shut, as every clock shows it.
+local function closing(): number?
+	local state = ReplicatedStorage:FindFirstChild("RunState")
+	return if state then state:GetAttribute("EndsAt") :: number? else nil
+end
+
+-- The end of detention, by a signature, by the clock, or because it all ends.
+local function release(player: Player, why: string?)
+	local pupil = pupils[player]
+	if not pupil then
+		return
+	end
+	pupils[player] = nil
+	pupil.part:Destroy()
+	player:SetAttribute("Detention", nil)
+	player:SetAttribute("DetentionAt", nil)
+	local root, humanoid = Body.root(player), Body.humanoid(player)
+	if root then
+		root.Anchored = false
+	end
+	if humanoid then
+		humanoid.JumpHeight = pupil.jump
+	end
+	if why and root then
+		StateService.Tell(player, why)
+	end
+end
+
+-- Who of the crew could still come and sign?
+local function helpers(pupil: Player): number
+	local count = 0
+	for _, other in Players:GetPlayers() do
+		if other ~= pupil and not pupils[other] and Body.root(other) then
+			count += 1
+		end
+	end
+	return count
+end
+
+-- A teacher caught them running. They sit in a chalk circle far from the capsule until a colleague signs, or the time is up.
+local function detain(player: Player)
+	local root, humanoid = Body.root(player), Body.humanoid(player)
+	if pupils[player] or not root or not humanoid then
+		return
+	end
+	local x, z = CreatureService.Map(root.Position)
+	local spot = Detention.spot(CreatureService.Rooms("Teacher"), { x = x, z = z })
+	if not spot then
+		return
+	end
+	if CurseService.Drop then
+		CurseService.Drop(player)
+	end
+	local ground = map.place(Vector3.new(spot.x, 0, spot.z)).Position
+	local floor = Floor.at(ground + Vector3.yAxis * 3)
+	local at = CFrame.new(ground.X, floor + root.Position.Y - Floor.at(root.Position), ground.Z) * root.CFrame.Rotation
+	Body.unseat(player.Character :: Model)
+	;(player.Character :: Model):PivotTo(at)
+	root.AssemblyLinearVelocity = Vector3.zero
+	root.Anchored = true
+
+	local part = Instance.new("Part")
+	part.Name, part.Size, part.Transparency = "SignOut", Vector3.one, 1
+	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
+	part.CFrame = CFrame.new(ground.X, floor + 3, ground.Z)
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name, prompt.ActionText, prompt.ObjectText = "SignOut", "Sign out", player.DisplayName
+	prompt.MaxActivationDistance, prompt.HoldDuration, prompt.RequiresLineOfSight = Detention.Reach - 2, 1.2, false
+	prompt.Parent = part
+	part.Parent = map.folder
+
+	local now = workspace:GetServerTimeNow()
+	local kept = Detention.new(now, helpers(player), closing())
+	pupils[player] = { kept = kept, at = at, part = part, jump = humanoid.JumpHeight }
+	humanoid.JumpHeight = 0
+	player:SetAttribute("Detention", kept.over)
+	player:SetAttribute("DetentionAt", Vector3.new(ground.X, floor, ground.Z))
+	prompt.Triggered:Connect(function(helper: Player)
+		local pupil, from = pupils[player], Body.root(helper)
+		if pupil and pupil.part == part and from and not CurseService.Safe(helper) and Detention.signs(helper, player, (from.Position - part.Position).Magnitude, pupils[helper] ~= nil) then
+			release(player, "SignedOut")
+		end
+	end)
+end
+
+local function sit(now: number)
+	local shuts = closing()
+	for player, pupil in pupils do
+		local root = Body.root(player)
+		if not root then
+			release(player)
+		elseif Detention.over(pupil.kept, now, helpers(player), shuts) then
+			release(player, "Released")
+		else
+			player:SetAttribute("Detention", pupil.kept.over)
+			if (root.Position - pupil.at.Position).Magnitude > 2 then -- something moved them. Detention is here
+				(player.Character :: Model):PivotTo(pupil.at)
+			end
+		end
+	end
+end
 
 -- Out it goes, wherever the snake is right now.
 local function spit(player: Player, why: string)
@@ -65,7 +171,7 @@ end
 
 -- Nothing else hurts somebody who is inside a snake or a block of ice.
 function CurseService.Safe(player: Player): boolean
-	return bellies[player] ~= nil or iced[player] ~= nil
+	return bellies[player] ~= nil or iced[player] ~= nil or pupils[player] ~= nil
 end
 
 -- One kick against the inside of a snake.
@@ -133,6 +239,9 @@ local function passed(_: string, x: number, z: number, radius: number)
 end
 
 function CurseService.Unload()
+	for player in table.clone(pupils) do
+		release(player)
+	end
 	map, chest = nil, nil
 	for player in table.clone(bellies) do
 		spit(player, "SpatOut")
@@ -222,6 +331,8 @@ function CurseService.Struck(player: Player, why: string)
 			player:SetAttribute("Swallowed", model.Name)
 			model:SetAttribute("Full", true)
 		end
+	elseif why == "Detained" then
+		detain(player)
 	elseif why == "Copied" then
 		player:SetAttribute("Copied", now + Kinds.Fake.blank)
 		CreatureService.Wear(player)
@@ -264,6 +375,7 @@ function CurseService.Step(now: number)
 		end
 	end
 	burn(now)
+	sit(now)
 	for _, player in Players:GetPlayers() do
 		local over = player:GetAttribute("Frog")
 		if over and now >= over then
@@ -286,6 +398,7 @@ function CurseService.Start()
 			bellies[player].mind.full = nil
 			bellies[player].model:SetAttribute("Full", nil)
 		end
+		release(player)
 		bellies[player], iced[player], thawed[player] = nil, nil, nil
 	end)
 	StorageService.Barred = function(player)
