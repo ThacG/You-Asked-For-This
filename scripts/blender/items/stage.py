@@ -2,7 +2,9 @@
 
 Local preview only, nothing is uploaded. Usage: python scripts/blender/items/stage.py [--trial] [ids], then run the printed line in Studio, in Edit.
 Run it after scripts/blender/capsule/stage.py, because that one makes LootPieces anew. Older pieces with the same name are replaced, all others stay.
---trial takes along what has not passed the quality gate, to look at it in the private test place."""
+--trial takes along what has not passed the quality gate, to look at it in the private test place.
+--pack NAME gives the file a name of its own, so that it can lie beside the Items pack: --pack Tools takes the tools of the tasks alone.
+Without it the tools are left out. The pieces in DEPTH go into DepthPieces, where the game puts them by their middle."""
 import json
 import pathlib
 import shutil
@@ -25,6 +27,13 @@ OLD = """		local old = home:FindFirstChild(set)
 		local folder = Instance.new("Folder")
 		folder.Name = set
 """
+# The middle of the thing in the game, in studs from the floor of the model, where that is not the middle of the model itself.
+DEPTH = {"ToolNetCast": .25, "ToolCoverOn": 1.12, "ToolRack": 1.1, "PhotoFrame": 1.55}
+PIVOT = """			part:SetAttribute("Surface", v.surface)
+			if v.pivot then
+				part.PivotOffset = CFrame.new(unpack(v.pivot))
+			end
+"""
 NEW = """		local folder = home:FindFirstChild(set) or Instance.new("Folder")
 		folder.Name = set
 		local fresh = {}
@@ -40,12 +49,15 @@ NEW = """		local folder = home:FindFirstChild(set) or Instance.new("Folder")
 
 
 def main():
-    trial, only = "--trial" in sys.argv, [a for a in sys.argv[1:] if not a.startswith("--")]
+    args = sys.argv[1:]
+    pack = args.pop(args.index("--pack")+1) if "--pack" in args else "Items"
+    trial, only = "--trial" in args, [a for a in args if not a.startswith("--")]
+    tools = json.loads((pathlib.Path(__file__).parent/"sheets.json").read_text())["tools"]["items"]
     assert OLD in capsule.BUILD, "capsule/stage.py builds its folder in another way now"
-    dst, rows, sheets = textures(FOLDER), [], {}
+    dst, rows, sheets = textures(FOLDER), {"LootPieces": [], "DepthPieces": []}, {}
     refused = gate.refused("Items")
     for f in sorted((LOCAL/"models").glob("*.json")):
-        if only and f.stem not in only:
+        if (only and f.stem not in only) or (f.stem in tools) != (pack == "Tools"):
             continue
         if f.stem in refused:
             print("ON TRIAL" if trial else "LEFT OUT", f.stem, "- "+". ".join(refused[f.stem]))
@@ -57,7 +69,9 @@ def main():
         blob, row = np.load(npz), json.loads(f.read_text())
         for stale in dst.glob(f"LootPieces-{f.stem}-*.mesh"):
             stale.unlink()
-        sheet = row["sheet"]
+        sheet, home = row["sheet"], "DepthPieces" if f.stem in DEPTH else "LootPieces"
+        if f.stem in DEPTH:
+            assert len(row["parts"]) == 1, f"{f.stem} has to be one part"
         if sheet not in sheets:
             picture = LOCAL/f"baked/textures/{sheet}_color.png"
             sheets[sheet] = f"Sheet-{sheet}-{int(picture.stat().st_mtime) % 10**7}.png"
@@ -67,14 +81,20 @@ def main():
         for surface, p in row["parts"].items():
             file = f"LootPieces-{f.stem}-{surface}-{tag}.mesh"
             (dst/file).write_bytes(mesh_bytes(blob[surface]))
-            rows.append({"name": f.stem, "surface": surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet], "dull": False} if surface == "Body" else {})})
-    n = 1+max([int(f.stem[5:]) for f in dst.glob("Items*.rbxmx")] or [0])
-    for f in dst.glob("Items*.rbxmx"):
-        f.unlink()
-    code = capsule.BUILD.replace(OLD, NEW).replace("__DATA__", json.dumps({"LootPieces": rows}))
-    (dst/f"Items{n}.rbxmx").write_text(f'<roblox version="4">{item("Items", text=code)}</roblox>', encoding="utf-8")
-    print(len({r["name"] for r in rows}), "items,", len(rows), "parts")
-    print(f'return require(game:GetObjects("rbxasset://textures/{FOLDER}/Items{n}.rbxmx")[1])()')
+            pivot = {"pivot": [-p["centre"][0], round(DEPTH[f.stem]-p["centre"][1], 4), -p["centre"][2]]} if f.stem in DEPTH else {}
+            rows[home].append({**pivot, "name": f.stem, "surface": surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet], "dull": False} if surface == "Body" else {})})
+    n = 1+max([int(f.stem[len(pack):]) for f in dst.glob(f"{pack}*.rbxmx") if f.stem[len(pack):].isdigit()] or [0])
+    for f in dst.glob(f"{pack}*.rbxmx"):
+        if f.stem[len(pack):].isdigit():
+            f.unlink()
+    mark = """			part:SetAttribute("Surface", v.surface)
+"""
+    assert mark in capsule.BUILD, "capsule/stage.py names its surfaces in another way now"
+    code = capsule.BUILD.replace(OLD, NEW).replace(mark, PIVOT).replace("__DATA__", json.dumps({k: v for k, v in rows.items() if v}))
+    (dst/f"{pack}{n}.rbxmx").write_text(f'<roblox version="4">{item(pack, text=code)}</roblox>', encoding="utf-8")
+    for k, v in rows.items():
+        print(k, len({r["name"] for r in v}), "models,", len(v), "parts")
+    print(f'return require(game:GetObjects("rbxasset://textures/{FOLDER}/{pack}{n}.rbxmx")[1])()')
 
 
 if __name__ == "__main__":

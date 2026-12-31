@@ -19,11 +19,11 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 22 | 8.5 | 22 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
-| [Models](#models) | 996 | 8.1 | 752 | 0 | 0 |
+| [Models](#models) | 1010 | 8.1 | 765 | 0 | 0 |
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 289 | 8.0 | 158 | 9 | 79 |
+| [Sounds](#sounds) | 342 | 8.0 | 158 | 9 | 132 |
 | [Music](#music) | 26 | 8.1 | 25 | 0 | 1 |
 | [Concept art](#concept-art) | 129 | 8.9 | 129 | 0 | 0 |
 
@@ -205,20 +205,6 @@ Average 7.7 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on
 | **8.3** | Desk Manager, Generator |
 | **8.4** | Desk Security, Fridge Drinks |
 
-### Items
-
-Average 7.8
-
-| Mark | Models |
-| ---: | --- |
-| **7.2** | Museum Roll, Prison Fragile, Beach Roll, Beach Heavy, Circus Fragile, Desert Roll, Desert Loud, Desert Treasure, Farm Treasure |
-| **7.4** | Lava Lamp, Hospital Roll, Castle Glow, Prison Heavy, Station Treasure, Forest Fragile, City Roll, Beach Glow |
-| **7.6** | Plant, Poster, Parachute, Supermarket Heavy, Backrooms Fragile, Backrooms Loud, School Roll, Hospital Heavy, Museum Glow, Prison Roll, Mansion Fragile, Mansion Treasure, Beach Fragile, Circus Heavy, Desert Glow, Farm Heavy, Farm Glow, Graveyard Loud, Graveyard Treasure |
-| **7.8** | Coffee, Supermarket Roll, Backrooms Roll, Hospital Fragile, Hospital Glow, Castle Fragile, Museum Fragile, Museum Treasure, Prison Loud, Station Glow, Station Roll, Station Fragile, Mansion Heavy, Forest Glow, City Fragile, City Heavy, Circus Glow, Desert Fragile, Farm Roll, Graveyard Roll, Graveyard Glow, Graveyard Heavy, Cavern Roll |
-| **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure |
-| **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud |
-| **8.4** | Circus Treasure |
-
 ### Office
 
 Average 7.8 · [picture](../assets/previews/sheets/Office.jpg). Wood, worn metal and paper, right proportions. Looked at again on 31 December with worn surfaces
@@ -229,6 +215,23 @@ Average 7.8 · [picture](../assets/previews/sheets/Office.jpg). Wood, worn metal
 | **8** | Cubicle Wall, File Boxes, Filing Cabinet, Filing Row, Meeting Table, Office Chair, Office Counter, Office Desk Bare, Office Plant, Office Rack, One Keyboard, One Mug, One Stapler, Waiting Chair, Wall Clock, Wall Notice, Wall Phone, Wall Socket, Wall Vent, Water Cooler, Wet Spot Sign, Wreck Boxes, Wreck Cabinet, Wreck Copier, Wreck Cubicle, Wreck Filing, Wreck Rack IT |
 | **8.1** | Copier |
 | **8.2** | Office Desk |
+
+### Items
+
+Average 7.9
+
+| Mark | Models |
+| ---: | --- |
+| **7.2** | Museum Roll, Prison Fragile, Beach Roll, Beach Heavy, Circus Fragile, Desert Roll, Desert Loud, Desert Treasure, Farm Treasure |
+| **7.4** | Lava Lamp, Hospital Roll, Castle Glow, Prison Heavy, Station Treasure, Forest Fragile, City Roll, Beach Glow |
+| **7.6** | Plant, Poster, Parachute, Supermarket Heavy, Backrooms Fragile, Backrooms Loud, School Roll, Hospital Heavy, Museum Glow, Prison Roll, Mansion Fragile, Mansion Treasure, Beach Fragile, Circus Heavy, Desert Glow, Farm Heavy, Farm Glow, Graveyard Loud, Graveyard Treasure |
+| **7.8** | Coffee, Supermarket Roll, Backrooms Roll, Hospital Fragile, Hospital Glow, Castle Fragile, Museum Fragile, Museum Treasure, Prison Loud, Station Glow, Station Roll, Station Fragile, Mansion Heavy, Forest Glow, City Fragile, City Heavy, Circus Glow, Desert Fragile, Farm Roll, Graveyard Roll, Graveyard Glow, Graveyard Heavy, Cavern Roll |
+| **7.9** | Tool Cover On |
+| **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure, Tool Cover, Tool Prism |
+| **8.1** | Tool Net, Tool Lunchbox, Tool Basket, Tool Wrench, Tool Stick, Tool Rack |
+| **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud, Tool Camera, Tool Key |
+| **8.3** | Tool Whistle, Tool Horn, Tool Detector |
+| **8.4** | Circus Treasure |
 
 ### Candy
 
@@ -749,6 +752,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Basket Drop | nobody has judged it yet | computer |
 | **–** | Bats Swarm | not heard yet | computer |
 | **–** | Bees Angry | not heard yet | computer |
+| **–** | Binder Close | nobody has judged it yet | computer |
+| **–** | Binder Open | nobody has judged it yet | computer |
 | **–** | Blast | not heard yet | computer |
 | **–** | Boss Angry 1 | nobody has judged it yet | computer |
 | **–** | Boss Angry 2 | nobody has judged it yet | computer |
@@ -770,6 +775,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Boss Surprised 1 | nobody has judged it yet | computer |
 | **–** | Boss Surprised 2 | nobody has judged it yet | computer |
 | **–** | Boss Surprised 3 | nobody has judged it yet | computer |
+| **–** | Box Close | nobody has judged it yet | computer |
+| **–** | Box Open | nobody has judged it yet | computer |
+| **–** | Card Out | nobody has judged it yet | computer |
+| **–** | Card Punch | nobody has judged it yet | computer |
+| **–** | Catalog Open | nobody has judged it yet | computer |
+| **–** | Clipboard Open | nobody has judged it yet | computer |
 | **–** | Closing Arctic | nobody has judged it yet | computer |
 | **–** | Closing Backrooms | nobody has judged it yet | computer |
 | **–** | Closing Beach | nobody has judged it yet | computer |
@@ -794,6 +805,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Detector Beep | nobody has judged it yet | computer |
 | **–** | Devil Laugh | not heard yet | computer |
 | **–** | Dinosaur Munch 2 | not heard yet | computer |
+| **–** | Error Rip | nobody has judged it yet | computer |
+| **–** | File Close | nobody has judged it yet | computer |
+| **–** | File Open | nobody has judged it yet | computer |
 | **–** | Film Tear | not heard yet | computer |
 | **–** | Fuse Hiss | not heard yet | computer |
 | **–** | Gravity Off | not heard yet | computer |
@@ -806,19 +820,61 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Net Throw | nobody has judged it yet | computer |
 | **–** | Orb Hum | not heard yet | computer |
 | **–** | Orb Pop | not heard yet | computer |
+| **–** | Padlock Open | nobody has judged it yet | computer |
+| **–** | Padlock Shut | nobody has judged it yet | computer |
+| **–** | Page Flip 1 | nobody has judged it yet | computer |
+| **–** | Page Flip 2 | nobody has judged it yet | computer |
+| **–** | Page Flip 3 | nobody has judged it yet | computer |
+| **–** | Page Flip 4 | nobody has judged it yet | computer |
+| **–** | Parcel Open | nobody has judged it yet | computer |
+| **–** | Parcel Ready | nobody has judged it yet | computer |
+| **–** | Pencil Tick 1 | nobody has judged it yet | computer |
+| **–** | Pencil Tick 2 | nobody has judged it yet | computer |
+| **–** | Pencil Tick 3 | nobody has judged it yet | computer |
 | **–** | Photo Print | nobody has judged it yet | computer |
+| **–** | Pin In | nobody has judged it yet | computer |
+| **–** | Pin Out | nobody has judged it yet | computer |
 | **–** | Problem Splash | not heard yet | computer |
 | **–** | Problem Swap | not heard yet | computer |
 | **–** | Purchase Denied | not heard yet | computer |
 | **–** | Rank Up | nobody has judged it yet | computer |
+| **–** | Reward Pop 1 | nobody has judged it yet | computer |
+| **–** | Reward Pop 2 | nobody has judged it yet | computer |
+| **–** | Reward Pop 3 | nobody has judged it yet | computer |
 | **–** | Room Graveyard | not heard yet | computer |
+| **–** | Scroll Paper 1 | nobody has judged it yet | computer |
+| **–** | Scroll Paper 2 | nobody has judged it yet | computer |
+| **–** | Scroll Paper 3 | nobody has judged it yet | computer |
+| **–** | Select All | nobody has judged it yet | computer |
 | **–** | Shop Heartbeat | not heard yet | computer |
 | **–** | Skeleton Rattle | not heard yet | computer |
+| **–** | Slider Tick | nobody has judged it yet | computer |
 | **–** | Slime Squish | not heard yet | computer |
 | **–** | Spider Hiss | not heard yet | computer |
 | **–** | Streak Reward | nobody has judged it yet | computer |
+| **–** | Switch Off | nobody has judged it yet | computer |
+| **–** | Switch On | nobody has judged it yet | computer |
+| **–** | Tab Pull 1 | nobody has judged it yet | computer |
+| **–** | Tab Pull 2 | nobody has judged it yet | computer |
+| **–** | Tab Pull 3 | nobody has judged it yet | computer |
 | **–** | Tornado Lift | nobody has judged it yet | computer |
 | **–** | Tornado Loop | nobody has judged it yet | computer |
+| **–** | Type Back | nobody has judged it yet | computer |
+| **–** | Type Key 1 | nobody has judged it yet | computer |
+| **–** | Type Key 2 | nobody has judged it yet | computer |
+| **–** | Type Key 3 | nobody has judged it yet | computer |
+| **–** | Type Key 4 | nobody has judged it yet | computer |
+| **–** | Type Key 5 | nobody has judged it yet | computer |
+| **–** | Ui Close | nobody has judged it yet | computer |
+| **–** | Ui Hover 1 | nobody has judged it yet | computer |
+| **–** | Ui Hover 2 | nobody has judged it yet | computer |
+| **–** | Ui Hover 3 | nobody has judged it yet | computer |
+| **–** | Ui No | nobody has judged it yet | computer |
+| **–** | Ui Open | nobody has judged it yet | computer |
+| **–** | Ui Tap 1 | nobody has judged it yet | computer |
+| **–** | Ui Tap 2 | nobody has judged it yet | computer |
+| **–** | Ui Tap 3 | nobody has judged it yet | computer |
+| **–** | Ui Tap 4 | nobody has judged it yet | computer |
 | **–** | Waterfall | not heard yet | computer |
 | **–** | Whistle | nobody has judged it yet | computer |
 | **–** | Wrench Turn | nobody has judged it yet | computer |

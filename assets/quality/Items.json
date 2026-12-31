@@ -3438,6 +3438,436 @@
      "stamp": "409b4584cbe5"
     }
    ]
+  },
+  "ToolCamera": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.0,
+    0,
+    0.2,
+    0.35
+   ],
+   "turn": 208,
+   "height": 22,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "paint is less chipped than in the picture"
+     ],
+     "stamp": "4b233b9137c9"
+    }
+   ]
+  },
+  "ToolNet": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.21,
+    0,
+    0.41,
+    0.35
+   ],
+   "turn": -48,
+   "height": 36,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "the bag is shallower than in the picture, so that it can lean on the rack"
+     ],
+     "stamp": "887690df9c37"
+    }
+   ]
+  },
+  "ToolWhistle": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.4,
+    0.03,
+    0.61,
+    0.32
+   ],
+   "turn": 38,
+   "height": 24,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the slot and the mouth are dark plates and no real holes"
+     ],
+     "stamp": "d6ff6cb74ddd"
+    }
+   ]
+  },
+  "ToolLunchbox": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.6,
+    0,
+    0.79,
+    0.34
+   ],
+   "turn": -36,
+   "height": 30,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "hardly any chipped paint"
+     ],
+     "stamp": "3d674f290963"
+    }
+   ]
+  },
+  "ToolBasket": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.8,
+    0.03,
+    1,
+    0.33
+   ],
+   "turn": 14,
+   "height": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "the weave is a little darker and flatter than in the picture"
+     ],
+     "stamp": "ecfd0ddf2dbe"
+    }
+   ]
+  },
+  "ToolWrench": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.0,
+    0.36,
+    0.2,
+    0.65
+   ],
+   "turn": 42,
+   "height": 58,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "the screw sits half sunk in the head"
+     ],
+     "stamp": "863f9ec88f3f"
+    }
+   ]
+  },
+  "ToolCover": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.2,
+    0.35,
+    0.41,
+    0.65
+   ],
+   "turn": 28,
+   "height": 36,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "seams are dark lines and no stitches"
+     ],
+     "stamp": "9964e05f52b1"
+    }
+   ]
+  },
+  "ToolCoverOn": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.2,
+    0.35,
+    0.41,
+    0.65
+   ],
+   "turn": 28,
+   "height": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "not in the picture itself, made in the same way as the folded one"
+     ],
+     "stamp": "1c2823eb3301"
+    }
+   ]
+  },
+  "ToolHorn": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.41,
+    0.34,
+    0.58,
+    0.65
+   ],
+   "turn": 120,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the stripe has a seam at the back"
+     ],
+     "stamp": "5d14eeb435f7"
+    }
+   ]
+  },
+  "ToolKey": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.61,
+    0.35,
+    0.78,
+    0.65
+   ],
+   "turn": 150,
+   "height": 55,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the bow has no soft waist between its ears"
+     ],
+     "stamp": "d9acd687bed7"
+    }
+   ]
+  },
+  "ToolDetector": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.81,
+    0.33,
+    0.97,
+    0.65
+   ],
+   "turn": -18,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the dish is darker than in the picture"
+     ],
+     "stamp": "1557d1f4a67c"
+    }
+   ]
+  },
+  "ToolStick": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.0,
+    0.66,
+    0.2,
+    0.99
+   ],
+   "turn": -42,
+   "height": 50,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "the paper is wound in rings and hardly creased"
+     ],
+     "stamp": "05cbb30c37eb"
+    }
+   ]
+  },
+  "ToolPrism": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.22,
+    0.66,
+    0.35,
+    0.99
+   ],
+   "turn": -14,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "solid glass, no light goes through it"
+     ],
+     "stamp": "63ab52a31c6f"
+    }
+   ]
+  },
+  "ToolRack": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.765,
+    0.69,
+    0.985,
+    0.97
+   ],
+   "turn": 16,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "stands on legs because the game puts it on the floor, back is plain"
+     ],
+     "stamp": "973ef99fc32c"
+    }
+   ]
+  },
+  "ToolNetCast": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.21,
+    0,
+    0.41,
+    0.35
+   ],
+   "turn": 20,
+   "height": 35
+  },
+  "PhotoFrame": {
+   "class": "small",
+   "picture": "Concept_Tools_A.png",
+   "box": [
+    0.765,
+    0.69,
+    0.985,
+    0.97
+   ],
+   "turn": 200,
+   "height": 12
   }
  }
 }
