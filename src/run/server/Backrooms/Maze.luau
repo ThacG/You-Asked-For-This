@@ -751,6 +751,12 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 	local lifts: { [number]: { { number } } } = {}
 	if theme.lifts then
 		local found: { { number } } = {}
+		local lobby = { x = 0, z = 0 }
+		for _, room in rooms do
+			if room.kind == "Hall" then
+				lobby = room.box
+			end
+		end
 		for _, room in rooms do
 			if room.kind ~= "Corridor" then
 				continue
@@ -763,7 +769,7 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 			end
 			for _, way in { { 0, 1 }, { 0, -1 } } do -- the long walls, the middle of the corridor stays free
 				local ex, ez = box.x - way[1] * box.w / 2, box.z - way[2] * box.d / 2
-				if not open[ez * 400 + ex] and not (ex == 0 and ez == 0) then
+				if not open[ez * 400 + ex] and not (ex == 0 and ez == 0) and (ex - lobby.x) ^ 2 + (ez - lobby.z) ^ 2 >= 70 ^ 2 then
 					table.insert(found, { room.id, ex, ez, way[1], way[2] })
 				end
 			end
@@ -837,7 +843,7 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 			local ex, ez, way = one[2], one[3], { one[4], one[5] }
 			local deep = GAP + Furniture.List.LiftDoor.d / 2
 			add("LiftDoor", ex + way[1] * deep, ez + way[2] * deep, way[1], way[2], true)
-			local front = GAP + Furniture.List.LiftDoor.d + 4.1 -- and nothing stands in front of its gate
+			local front = GAP + Furniture.List.LiftDoor.d + 4.3 -- and nothing stands in front of its gate
 			table.insert(solid, { x = ex + way[1] * front, z = ez + way[2] * front, w = if way[1] == 0 then 12 else 8, d = if way[1] == 0 then 8 else 12 })
 		end
 		if role.great then

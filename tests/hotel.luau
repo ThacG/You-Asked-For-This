@@ -1,6 +1,6 @@
 --!strict
 -- The lift that never goes where you press, and the guest rooms with their keys. return function: true when all is well.
-return function(Lift: any, Guests: any): string
+return function(Lift: any, Guests: any, Hotel: any, maze: any, Furniture: any, Grid: any): string
 	local fine = 0
 	local function check(what: string, ok: any)
 		if not ok then
@@ -154,5 +154,119 @@ return function(Lift: any, Guests: any): string
 	check("keys fall", #fell == 1 and fell[1] == mark and Guests.take(house, mark, 9))
 	check("nothing to drop", #Guests.drop(house, 77) == 0)
 	check("the minibar", Guests.snack(house, 1) and not Guests.snack(house, 1) and Guests.price(1) == 12 and Guests.price(5) > Guests.price(4))
+	-- Whole hotels, many of them: every key, lift door and safe house can be reached with all the locked doors shut.
+	local tightest = math.huge
+	for seed = 1, 60 do
+		local plan = maze.plan(seed)
+		local what = `seed {seed}: `
+		check(what .. "its own seed", plan.seed == seed)
+		check(what .. "six locked rooms", #(plan.locks or {}) == 6)
+		local shutWalls = table.clone(plan.walls)
+		for _, lock in plan.locks do
+			table.insert(shutWalls, lock)
+		end
+		local shut = table.clone(plan)
+		shut.walls = shutWalls
+		local function walk(floorPlan: any, body: number): (any, (number, number, number?) -> boolean)
+			local floor = Grid.new(maze, floorPlan, body)
+			local reach = Grid.search(floor, { x = 0, z = 10 }, math.huge)
+			return floor, function(x: number, z: number, near: number?): boolean
+				local id = Grid.nearest(floor, x, z)
+				if not id or not reach.cost[id] then
+					return false
+				end
+				local p = Grid.at(floor, id)
+				return (p.x - x) ^ 2 + (p.z - z) ^ 2 <= (near or 6) ^ 2
+			end
+		end
+		local _, player = walk(shut, 2)
+		local _, opened = walk(plan, 2)
+		local _, hunter = walk(shut, 6)
+		local guests, linen, luggage, stairs = 0, 0, 0, 0
+		for i, room in plan.rooms do
+			local box = room.box
+			if room.kind == "Guest" then
+				guests += 1
+				check(what .. "locked means locked", room.locked and room.wide == false)
+			end
+			linen += if room.kind == "Storage" then 1 else 0
+			luggage += if room.kind == "Server" then 1 else 0
+			local found, behind, big = false, false, false
+			for dx = -14, 14, 4 do
+				for dz = -14, 14, 4 do
+					found = found or player(box.x + dx, box.z + dz, 3)
+					behind = behind or opened(box.x + dx, box.z + dz, 3)
+					big = big or hunter(box.x + dx, box.z + dz, 3)
+				end
+			end
+			if room.kind == "Guest" then
+				check(what .. `guest room {i} only with its key`, not found and behind)
+			else
+				check(what .. `room {i} {room.kind}`, found)
+				check(what .. `hunters in the wide {room.kind} and nowhere narrow`, big == room.wide or room.id == 1)
+			end
+		end
+		check(what .. "linen and luggage rooms", linen >= 1 and luggage >= 1 and guests == 6)
+		for _, thing in plan.things do
+			stairs += if thing.kind == "CurvedStairs" then 1 else 0
+		end
+		check(what .. "one pair of stairs", stairs == 1)
+		local doors = Hotel.doors(plan)
+		local c = {} for _, t in plan.things do c[t.kind] = (c[t.kind] or 0) + 1 end local list = {} for k, v in c do table.insert(list, k .. "=" .. v) end check(what .. "four doors " .. #doors .. " " .. table.concat(list, " "), #doors == 4 and doors[1].kind == "Hall" and doors[4].kind == "Door")
+		for i, door in doors do
+			local x, z = Hotel.toMap(door, 0, Hotel.Cabins[door.kind].front - 1)
+			check(what .. `lift door {i} for players`, player(x, z))
+			check(what .. `lift door {i} is not in a locked room`, opened(x, z))
+			local lx, lz = Hotel.toDoor(door, x, z)
+			check(what .. "there and back", math.abs(lx) < 0.01 and math.abs(lz - Hotel.Cabins[door.kind].front + 1) < 0.01)
+			for j = i + 1, 4 do
+				local apart = (door.x - doors[j].x) ^ 2 + (door.z - doors[j].z) ^ 2
+				tightest = math.min(tightest, apart)
+			end
+		end
+		local keys = Hotel.keys(plan, 6, seed)
+		local marks, hung = {}, 0
+		for _, key in keys do
+			marks[key.mark] = true
+			hung += if key.wall then 1 else 0
+			local near = false -- within arm's length of a place where somebody can stand
+			for dx = -6, 6, 2 do
+				for dz = -6, 6, 2 do
+					near = near or player(key.x + dx, key.z + dz, 2)
+				end
+			end
+			local r = "?" for _, room in plan.rooms do if math.abs(key.x - room.box.x) < room.box.w / 2 and math.abs(key.z - room.box.z) < room.box.d / 2 then r = room.kind end end check(what .. `the {key.mark} key can be taken {key.x} {key.z} {r} {key.wall}`, near)
+		end
+		local count = 0
+		for _ in marks do
+			count += 1
+		end
+		check(what .. "six keys, three on the wall", #keys == 6 and count == 6 and hung == 3)
+		local bars = 0
+		for _, thing in plan.things do
+			bars += if thing.kind == "MiniBar" then 1 else 0
+		end
+		check(what .. "a minibar somewhere", bars >= 1)
+	end
+	check(`doors far apart: {math.sqrt(tightest)}`, tightest >= 45 ^ 2)
+	for _, mark in Guests.Marks do
+		check(`a picture for {mark}`, Hotel.Pictures[mark] ~= nil and #Hotel.Pictures[mark] >= 3)
+	end
+	for _, kind in { "Hall", "Door" } do
+		local cabin = Hotel.Cabins[kind]
+		for x = -8, 8, 1 do
+			for z = -6, 9, 1 do
+				local px, pz = Hotel.place(kind, x, z)
+				check("never put into a wall", math.abs(px) <= cabin.half - 1 and pz >= cabin.back and pz < cabin.gate and Hotel.where(kind, px, pz) == "Cabin")
+				local qx, qz, inside = Hotel.push(kind, x, z)
+				check("pushed in or out", Hotel.where(kind, qx, qz) == (if inside then "Cabin" else "Front") or not inside)
+			end
+		end
+	end
+	for name, row in Furniture do
+		if name == "LiftDoor" or name == "CurvedStairs" then
+			check(`{name} is there for good`, row.class == "Fixed")
+		end
+	end
 	return `hotel: {fine} checks`
 end
