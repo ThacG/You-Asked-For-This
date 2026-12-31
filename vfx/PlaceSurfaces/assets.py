@@ -115,7 +115,7 @@ DEEP = dict(
     let k = slab(p, vec2f(7.0, 14.0), 0.5); let t = slab(vec2f(p.x, p.y - 0.618), vec2f(15.0, 15.0), 0.0); let rail = 1.0 - smoothstep(0.016, 0.03, abs(p.y - 0.594)); let foot = smoothstep(0.945, 0.95, p.y);
     let low = step(0.61, p.y) * (1.0 - foot); let own = hash21(k.yz + 3.0); let tone = hash21(t.yz + 9.0); let grime = tile_fbm2(p, vec2f(3.0), 5, 7.0); let pores = tile_noise2(p, vec2f(120.0), 6.0);
     let kh = smoothstep(0.0025, 0.010, k.x); let th = smoothstep(0.0025, 0.009, t.x); let chip = smoothstep(0.60, 0.63, tile_fbm2(p, vec2f(17.0), 4, 31.0)) * step(0.80, tone);
-    s.color = mix({rgb('A89C82')}, {rgb('EDE2C6')} * (0.90 + 0.13 * own), kh) * (0.97 + 0.06 * pores); s.color = mix(s.color, mix({rgb('8C8FA0')}, {rgb('2C3F7A')} * (0.80 + 0.42 * tone), th), low); s.color = mix(s.color, {rgb('C9C2B4')}, chip * low * th);
+    s.color = mix({rgb('CDBF9F')}, {rgb('EDE2C6')} * (0.90 + 0.13 * own), kh) * (0.97 + 0.06 * pores); s.color = mix(s.color, mix({rgb('8C8FA0')}, {rgb('2C3F7A')} * (0.80 + 0.42 * tone), th), low); s.color = mix(s.color, {rgb('C9C2B4')}, chip * low * th);
     s.color = mix(s.color, {rgb('E3A02C')}, step(0.5, rail)); s.color = mix(s.color, {rgb('6B4632')}, foot); s.color *= 1.0 - 0.22 * (grime - 0.4) - 0.24 * smoothstep(0.80, 0.95, p.y) * (0.5 + grime) * low;
     s.high = mix(1.0 * kh + 0.10 * pores, 1.0 * th - 0.35 * chip, low); s.high = mix(s.high, 2.6, rail); s.high = mix(s.high, 2.2, foot); s.shine = low * th * (1.0 - chip) + 0.4 * rail + 0.2 * foot;""",
     # Lino tiles in two tones, laid with a bevel, polished where nobody walks.

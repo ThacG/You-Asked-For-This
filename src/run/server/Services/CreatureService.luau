@@ -1443,10 +1443,11 @@ local function step(now: Scene)
 		end
 		local mind = hunter.mind
 		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
-		if #wards() > 0 and not (mind.kind and mind.kind.rolls) then -- a snowman walks right up to a fire, and regrets it
-			for _, ward in wards() do
-				Shy.step(mind, ward, hunter.world.floor, STEP, now.now)
-			end
+		local circles = wards()
+		if #circles > 0 and not (mind.kind and mind.kind.rolls) then -- a snowman walks right up to a fire, and regrets it
+			Shy.step(mind, circles, hunter.world.floor, STEP, now.now)
+		else
+			mind.out = nil
 		end
 		if NerveService.Down(hunter) then
 			letGo(now, hunter)

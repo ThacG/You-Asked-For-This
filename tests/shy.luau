@@ -37,7 +37,7 @@ return function(Maze: any, Halls: any, Grid: any, Shy: any): string
 							mind.x, mind.z = tx, tz
 						end
 						local began = os.clock()
-						Shy.step(mind, ward, floor, STEP, step * STEP)
+						Shy.step(mind, { ward }, floor, STEP, step * STEP)
 						local took = os.clock() - began
 						spent += took
 						searches = math.max(searches, took)
@@ -61,6 +61,52 @@ return function(Maze: any, Halls: any, Grid: any, Shy: any): string
 		local good = inside == 0 and through == 0 and worst <= 4
 		failed += if good then 0 else 1
 		table.insert(text, `{if good then "ok" else "FAILED"} {place}: {starts} hunters, {inside} still inside after 20 s, {through} in a wall, longest step {math.round(worst * 10) / 10} studs, the last one is out after {math.round(slowest * 10) / 10} s, worst step {math.round(searches * 1e4) / 10} ms`)
+	end
+	-- Two circles that overlap, and a carried light that is a new circle with every step.
+	do
+		local layout = Maze.of("Mansion")
+		local plan = layout.plan(3)
+		local floor = Grid.new(layout, plan, layout.Body.Hunter)
+		local hall: any
+		for _, room in plan.rooms do
+			hall = if room.great then room else hall
+		end
+		local count, search = 0, Grid.search
+		Grid.search = function(...)
+			count += 1
+			return search(...)
+		end
+		for _, case in { "two circles", "a carried light" } do
+			local left, slowest, most = 0, 0, 0
+			for v = 30, 54, 4 do
+				local x, z = Halls.point(hall.box, hall.great, 0, v)
+				if not Grid.open(floor, x, z) then
+					continue
+				end
+				local mind: any = { x = x, z = z }
+				count = 0
+				local out = 0
+				for step = 1, 400 do
+					local wards = {}
+					for _, side in if case == "two circles" then { 34, 50 } else { 40 + step * 0.01 } do
+						local cx, cz = Halls.point(hall.box, hall.great, 0, side)
+						table.insert(wards, { x = cx, z = cz, wide = 14 })
+					end
+					Shy.step(mind, wards, floor, STEP, step * STEP)
+					local free = true
+					for _, ward in wards do
+						free = free and (mind.x - ward.x) ^ 2 + (mind.z - ward.z) ^ 2 >= (ward.wide - 1) ^ 2
+					end
+					out = if free then (if out == 0 then step * STEP else out) else 0
+				end
+				left += if out == 0 then 1 else 0
+				slowest, most = math.max(slowest, out), math.max(most, count)
+			end
+			local good = left == 0 and most <= 21 and slowest <= 6 -- one search a second at most
+			failed += if good then 0 else 1
+			table.insert(text, `{if good then "ok" else "FAILED"} {case}: {left} still inside, the last one is out after {math.round(slowest * 10) / 10} s, {most} searches at most`)
+		end
+		Grid.search = search
 	end
 	return table.concat(text, "\n") .. `\n{failed} failed`
 end

@@ -554,16 +554,16 @@
  },
  "effect": {
   "PlaceSurfaces": {
-   "mark": 6.0,
-   "why": "walls and floors of the older places. Good patterns, flat, no depth when light falls along them."
+   "mark": 8.2,
+   "why": "walls and floors of the older places sculpted again: bevelled joints, rails that throw a shadow, padded panels with bolts, carved wood, chipped tiles. Seen in a corridor in Studio. City, circus and castle still have the older walls."
   },
   "OfficeSurfaces": {
-   "mark": 6.5,
-   "why": "carpet and wallpaper of the back office, flat from close by"
+   "mark": 8.0,
+   "why": "only the ceiling is still used, a metal grid with punched tiles and an old water stain. The office itself has its own painted set."
   },
   "ShopSurfaces": {
-   "mark": 7.0,
-   "why": "wet floor and metal walls carry the shop, the outer walls repeat"
+   "mark": 8.0,
+   "why": "wet floor and metal walls carry the shop, the walls of each department are painted now, the concrete has cracks, sawn joints and broken corners"
   },
   "CapsuleRun": {
    "mark": 7.0,

@@ -21,7 +21,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Characters](#characters) | 73 | 8.2 | 71 | 0 | 0 |
 | [Models](#models) | 868 | 8.0 | 591 | 0 | 0 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
-| [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
+| [Effects](#effects) | 10 | 7.8 | 6 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 231 | 8.7 | 220 | 6 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
@@ -523,14 +523,14 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **6** | Place Surfaces | walls and floors of the older places. Good patterns, flat, no depth when light falls along them. | first look |
-| **6.5** | Office Surfaces | carpet and wallpaper of the back office, flat from close by | first look |
 | **7** | Capsule Run | dust, stars, the crash and the landing. Clear and short, but made before the Story Method. | first look |
-| **7** | Shop Surfaces | wet floor and metal walls carry the shop, the outer walls repeat | first look |
 | **7.5** | Capsule Launch | flames and smoke, each capsule throws its own things | first look |
 | **7.5** | Desk Life | the small life on the desk | first look |
 | **7.5** | Pod Launch | the five launches from the desk | first look |
+| **8** | Office Surfaces | only the ceiling is still used, a metal grid with punched tiles and an old water stain. The office itself has its own painted set. | first look |
+| **8** | Shop Surfaces | wet floor and metal walls carry the shop, the walls of each department are painted now, the concrete has cracks, sawn joints and broken corners | first look |
 | **8** | Space Sky | planets and nebulae, strong in the window and in the film | first look |
+| **8.2** | Place Surfaces | walls and floors of the older places sculpted again: bevelled joints, rails that throw a shadow, padded panels with bolts, carved wood, chipped tiles. Seen in a corridor in Studio. City, circus and castle still have the older walls. | first look |
 | **8.4** | Desert Sky | the cloud wall stands still until the storm itself comes; far mesas have flat outlines | gate |
 | **8.4** | Desert Storm | the sand snakes are thin beside the picture, not judged on a phone | gate |
 
