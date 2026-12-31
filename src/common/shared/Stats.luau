@@ -18,6 +18,8 @@ Stats.List = {
 	{ id = "time", group = "Time", name = "Time played", kind = "Time" }, -- lobby and runs together
 	{ id = "lobbyTime", group = "Time", name = "Time in the office", kind = "Time" },
 	{ id = "runTime", group = "Time", name = "Time on runs", kind = "Time", tally = "Time" },
+	{ id = "stamps", group = "Time", name = "Days clocked in", kind = "Count" },
+	{ id = "parcels", group = "Time", name = "Overtime parcels", kind = "Count" },
 	{ id = "streakBest", group = "Time", name = "Longest daily streak", kind = "Count" },
 
 	{ id = "runs", group = "Contracts", name = "Runs", kind = "Count" },

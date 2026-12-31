@@ -8,13 +8,16 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Bank = require(script.Parent.Bank)
 local Career = require(script.Parent.Career)
+local Clock = require(script.Parent.Clock)
 local GiftDesk = require(script.Parent.GiftDesk)
 local PassDesk = require(script.Parent.PassDesk)
 local Profile = require(script.Parent.Profile)
+local Daily = require(ReplicatedStorage.Common.Daily)
 local Levels = require(ReplicatedStorage.Common.Levels)
 local Passes = require(ReplicatedStorage.Common.Passes)
 local Settings = require(ReplicatedStorage.Common.Settings)
 local Shop = require(ReplicatedStorage.Common.Shop)
+local TimeCard = require(ReplicatedStorage.Common.TimeCard)
 local Vault = require(script.Parent.Vault)
 local Watcher = require(script.Parent.Watcher)
 
@@ -25,6 +28,7 @@ type Guest = {
 	run: string?, packed: boolean, packing: boolean, -- which run they are on, and whether the bag has been unpacked for it
 	pending: { [string]: any }, dueAt: number, saving: boolean, -- settings that are not saved yet
 	asked: { number }, visit: string, since: number, -- this stay in the lobby, for the time in their profile
+	watch: Clock.Watch, ready: number, keepAt: number, -- the time clock: how many parcels and stamps wait, and when to save its time again
 }
 local guests: { [Player]: Guest } = {}
 local where, started = "Lobby", false
@@ -225,6 +229,58 @@ end
 
 local lunch: (Player, Guest) -> ()
 
+-- The time clock ------------------------------------------------------------------------------------------------------------------------
+
+-- They pressed something, so they are not asleep.
+function Perks.press(player: Player)
+	if guests[player] then
+		Clock.press(guests[player].watch)
+	end
+end
+
+function Perks.awake(player: Player): boolean
+	return guests[player] ~= nil and Clock.awake(guests[player].watch)
+end
+
+-- ClockReady, ClockNext and ClockPunch, for the button in the lobby. Returns how many things wait.
+local function chime(player: Player, guest: Guest): number
+	if where ~= "Lobby" or not guest.loaded then
+		return 0
+	end
+	local state, today = Clock.live(guest.profile.clock, guest.visit, guest.watch), Clock.day()
+	local count, left = TimeCard.waiting(state, today)
+	set(player, "ClockPunch", if today > state.day then true else nil)
+	set(player, "ClockReady", count)
+	local at = if left then workspace:GetServerTimeNow() + left else nil -- moves on with the time while they are asleep
+	local old = player:GetAttribute("ClockNext")
+	if (at == nil) ~= (old == nil) or (at and old and math.abs(at - old) > 2) then
+		player:SetAttribute("ClockNext", at)
+	end
+	return count
+end
+
+function Perks.clock(player: Player): { [string]: any }
+	local guest = guests[player]
+	local view = TimeCard.view(if guest then Clock.live(guest.profile.clock, guest.visit, guest.watch) else TimeCard.clean(nil), Clock.day())
+	view.left = Daily.left(os.time())
+	return view
+end
+
+-- Yields. what: nil for the stamp, or the number of a parcel. Returns the reward and the money instead of things without room, or nil and why not.
+function Perks.take(player: Player, what: number?): (TimeCard.Reward?, string?, number)
+	local guest = guests[player]
+	if not guest or not guest.loaded or where ~= "Lobby" then
+		return nil, "Busy", 0
+	end
+	local reward, why, profile, instead = Profile.clock(guest.userId, what, Clock.day(), guest.visit, guest.watch.days, Perks.ticket())
+	Perks.update(player, profile)
+	if reward then
+		local card = TimeCard.clean(profile.clock)
+		Watcher.clock(player, if what then "Parcel" else "Punch", what or card.at, card.full)
+	end
+	return reward, why, instead
+end
+
 -- A newer state of somebody's profile, right after it was saved. A slower answer must not bring back the past, nor a supply that was
 -- used a moment ago.
 function Perks.update(player: Player, profile: Shop.Profile?, coins: number?)
@@ -249,6 +305,7 @@ function Perks.update(player: Player, profile: Shop.Profile?, coins: number?)
 	guest.coins = math.max(guest.coins, coins or 0)
 	money(player, guest)
 	apply()
+	guest.ready = chime(player, guest)
 	lunch(player, guest)
 end
 
@@ -298,11 +355,48 @@ local function save(guest: Guest): boolean
 end
 
 -- The time of this visit. In a run the run counts it.
-local function stay(guest: Guest)
+local function stay(guest: Guest): Shop.Profile?
 	if where == "Lobby" and guest.loaded then
 		writes += 1
-		pcall(Profile.stayed, guest.userId, guest.visit, os.clock() - guest.since)
+		local ok, profile = pcall(Profile.stayed, guest.userId, guest.visit, os.clock() - guest.since, guest.watch.days)
 		writes -= 1
+		return if ok then profile else nil
+	end
+	return nil
+end
+
+local KEEP = 600 -- seconds after which the time is saved without a reason, for a server that falls over
+
+-- Once a second. The time is saved when a parcel gets ready, when a day ends and now and then, so a crash costs little.
+local function tick(player: Player, guest: Guest)
+	local watch, today = guest.watch, Clock.day()
+	Clock.look(watch, player)
+	if not guest.loaded or where ~= "Lobby" then
+		return
+	end
+	local over = false
+	for day in watch.days do
+		over = over or day < today
+	end
+	local before, now = guest.ready, os.clock()
+	guest.ready = chime(player, guest)
+	if guest.keepAt == 0 then
+		guest.keepAt = now + KEEP
+	elseif (guest.ready > before and now > guest.keepAt - KEEP + 30) or (over and now > guest.keepAt - KEEP + 30) or now >= guest.keepAt then
+		guest.keepAt = now + KEEP
+		task.spawn(function()
+			local profile = stay(guest)
+			if profile and guests[player] == guest then
+				for day in table.clone(watch.days) do -- what was over before this save is in it
+					watch.days[day] = if day < today then nil else watch.days[day]
+				end
+				local more = profile.extra > guest.profile.extra
+				Perks.update(player, profile)
+				if more then -- parcels of yesterday
+					Perks.tell(player)
+				end
+			end
+		end)
 	end
 end
 
@@ -320,6 +414,7 @@ local function onSetting(player: Player, id: any, value: any)
 		return
 	end
 	table.insert(guest.asked, now)
+	Clock.press(guest.watch)
 	guest.pending[id] = good
 	guest.dueAt = now + WAIT
 	set(player, "Set" .. id, good)
@@ -433,7 +528,7 @@ local function arrive(player: Player)
 	if guests[player] then
 		return
 	end
-	local guest: Guest = { userId = player.UserId, profile = Shop.fill(nil), coins = 0, loaded = false, run = nil, packed = false, packing = false, pending = {}, dueAt = 0, saving = false, asked = {}, visit = Perks.ticket(), since = os.clock() }
+	local guest: Guest = { userId = player.UserId, profile = Shop.fill(nil), coins = 0, loaded = false, run = nil, packed = false, packing = false, pending = {}, dueAt = 0, saving = false, asked = {}, visit = Perks.ticket(), since = os.clock(), watch = Clock.new(), ready = 0, keepAt = 0 }
 	guests[player] = guest
 	showSettings(player, guest)
 	apply()
@@ -538,7 +633,8 @@ function Perks.start(place: string)
 	task.spawn(function()
 		while true do
 			task.wait(1)
-			for _, guest in guests do
+			for player, guest in guests do
+				tick(player, guest)
 				if next(guest.pending) and os.clock() >= guest.dueAt then
 					task.spawn(save, guest)
 				end

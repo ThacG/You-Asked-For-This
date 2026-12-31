@@ -977,6 +977,9 @@ end)
 later("career", function(test) -- the same on the pretend server: saving, counting, outages and old servers
 	return test(theatre, node(RUN), node(SERVER), node("src/common"), load("src/lobby/server/Party.luau"), load("src/lobby/shared/RoomConfig.luau"))
 end)
+later("timecard", function(test) -- the time clock: its rules, then on the pretend server
+	return test(theatre, node(RUN), node(SERVER), node("src/common"))
+end)
 later("progression", function(test) -- levels, index, numbers, awards and the contract of the day
 	return test(node(RUN), node("src/common"))
 end)

@@ -63,6 +63,16 @@ function Watcher.money(player: Player, amount: number, balance: number, how: str
 	end
 end
 
+-- The time clock. what: "Punch" with the number of the stamp, or "Parcel" with the number of the parcel. full: cards filled so far.
+function Watcher.clock(player: Player, what: string, number: number, full: number)
+	send(player, function(service, one)
+		service:LogCustomEvent(one, "Clock" .. what, number, {
+			[Enum.AnalyticsCustomFieldKeys.CustomField01.Name] = `{what} {number}`,
+			[Enum.AnalyticsCustomFieldKeys.CustomField02.Name] = `Cards {math.min(full, 6)}`,
+		})
+	end)
+end
+
 local function band(value: number, steps: { number }): string
 	local from = 1
 	for _, step in steps do

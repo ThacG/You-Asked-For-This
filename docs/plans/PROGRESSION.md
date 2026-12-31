@@ -68,6 +68,36 @@ Place, monster, objective, thing, problem and seed follow from the date in UTC, 
 - Every missed day costs one day of the streak, never all of it.
 - A run that began before midnight counts for its own day for three more hours.
 
+## Time clock
+
+`TimeCard`, suite `timecard`. Not the streak of the contract of the day: this one is for being here.
+
+**Punch:** one stamp for each day in UTC, by coming to the lobby. Seven fill a card, then a new one begins. A missed day takes nothing away, the card waits.
+
+| Stamp | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Reward | $50 | 2 batteries | $80 | 3 energy bars | $130 | 3 biscuits | $200 and a gift |
+| Experience | 20 | 25 | 30 | 35 | 40 | 50 | 80 |
+
+- Each full card adds 10% money to the stamps after it, up to 50%.
+- Gifts of the first five cards: morning lamps, title Clocked In, lunch break light, ink stamp trail, title Part of the Furniture. After that two boxes of doughnuts. They only come from here.
+
+**Overtime:** eight parcels for the time played on this day, lobby and runs together.
+
+| Minutes | 5 | 10 | 20 | 30 | 45 | 60 | 90 | 120 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Reward | $15 | $25 | Batteries | $50 | 2 energy bars | $80 | 2 biscuits | $120 |
+| Experience | 10 | 10 | 15 | 20 | 25 | 30 | 40 | 50 |
+
+- Time stands still after five minutes without a step or a press. Asking for `Clock`, `Mine` or `Daily` is no press, because a screen may do that by itself.
+- The time of a run counts when the run is over, each part for the day it was played on.
+- A parcel that was ready and not opened is handed over on the next day they play, with the first stamp or save, so nobody has to hurry. It then stands in `career.fresh`.
+- Half an hour a day brings about $228 with supplies at shop price, an estimated 20% of everything somebody gets in a day. The other $890 are a guess from the pay table: $600 from runs, the contract of the day, levels and the index. Measure it with real players.
+
+**Saving:** `profile.clock`, one change for each press together with the reward. Time is kept by visit and by run, so a second delivery counts nothing. It is saved when a parcel gets ready, when a day ends, every ten minutes and on leaving.
+
+**Trying it in Studio:** before Play set `DevPlayed` on Workspace to begin with that many minutes. `DevDay` moves the date by that many days and may be changed while playing.
+
 ## For the screens: remotes in the lobby
 
 `ReplicatedStorage.Office.Career`, a RemoteFunction. `InvokeServer(action, ...)` returns `{ ok, reason?, ... }`. Reasons have words in OfficeText.Reasons. Up to 12 requests in 5 seconds, then `Busy`.
@@ -81,6 +111,9 @@ Place, monster, objective, thing, problem and seed follow from the date in UTC, 
 | `"Lock", numbers, on` | Locked things cannot be sold. Up to 5,000 numbers |
 | `"Show", i, stand` | Puts a thing on a stand of their office, 1 to `career.stands`. `false` takes it away. What stands there cannot be sold |
 | `"Profile", userId` | `profile`, see below. For everybody in this server or on a board. `Private` when they do not want it |
+| `"Clock"` | `day, left, card = { at, stamped, full }, played, parcels = { { need, state = "wait" / "ready" / "open", reward } }, rewards`. Seconds, also `need`. rewards: the seven of this card, with its extra money |
+| `"Punch"` | `reward, instead?, clock`. The stamp of today. Else `Stamped` |
+| `"Parcel", n` | `reward, instead?, clock`. Else `TooSoon` or `Opened` |
 | `"Daily"` | `day, left, sheet, streak, next, done, best, tries`. next: the reward of the next first try. done: today's was given |
 
 `career = { rev, xp, level, stars, rank, into, need, stands, index = { have, of, pages = { [id] = { have, of } } }, bonus = { sell, mutation, luck }, streak, tutorial, fresh? }`
@@ -91,6 +124,9 @@ Place, monster, objective, thing, problem and seed follow from the date in UTC, 
 
 - `ReplicatedStorage.Office.News` also sends `"Career", career` whenever something changed.
 - Player attributes in both places: `Level`, `Stars`, `Rank` (id in Levels.Ranks). In the lobby also `Shown`, a JSON list of `{ s, k, v, m? }`: what stands in their office, for everybody to see.
+- For the button of the time clock, in the lobby only: `ClockReady`, how many stamps and parcels can be taken now, and `ClockNext`, the server time (`workspace:GetServerTimeNow()`) at which the next parcel is ready. It is nil after the last one, and moves on with the time while they are asleep. `ClockPunch` is true while the stamp of today waits.
+- `reward = { money, xp, supplies = { [id] = count }?, item = id? }`, one picture each: money is 0 when it is a supply, and only stamp 7 has two. `instead`: money that came on top because a supply had no room on the shelf. `clock`: the same as the answer of `"Clock"`, also when it was refused.
+- Setting `ClockCard`, attribute `SetClockCard`: whether the card shows by itself once a day.
 - Selling stays on `ReplicatedStorage.Stall`: `"Sell", numbers`, now up to 5,000. `"Open"` and `"Sold"` send only the 60 newest things and as a last argument how many there are.
 - `Office.Boards`: rows of `Find` have `item = { k, v, m? }`. New boards: `Daily` (today) and `DailyBefore` (yesterday).
 - Hosting a contract of the day: a fourth argument, `RoomState.Request:FireServer("Create", max, access, true)`. The state of the pad then has the attribute `Daily`. The server takes the date itself.
@@ -109,7 +145,7 @@ A third place of its own with exactly the name **Tutorial**. `Atlas.find(Atlas.T
 
 | Store | Entry | What is new |
 | --- | --- | --- |
-| `Profiles` | `User_<id>` | `xp`, `rewarded` (last level that was paid out), `extra` (money given in the lobby), `index`, `awards`, `best`, `daily`, `tutorial`, `fresh`, `visit`, more in `stats` |
+| `Profiles` | `User_<id>` | `xp`, `rewarded` (last level that was paid out), `extra` (money given in the lobby), `index`, `awards`, `best`, `daily`, `tutorial`, `clock`, `fresh`, `visit`, more in `stats` |
 | `Players` | `User_<id>` | Things in the stash may have `lock` and `s`, the stand they are on. No limit of 60 any more |
 | `TopFind2` | ordered | Best finds of the first finder. `TopFind` stays as it is and is not read any more |
 | `TopDaily0`, `TopDaily1` | ordered | Even and odd days, `day * 10000 + score`. A day reads only its own range, so nothing has to be deleted |

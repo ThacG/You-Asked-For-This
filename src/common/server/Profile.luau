@@ -14,6 +14,7 @@ local Levels = require(ReplicatedStorage.Common.Levels)
 local Settings = require(ReplicatedStorage.Common.Settings)
 local Shop = require(ReplicatedStorage.Common.Shop)
 local Stats = require(ReplicatedStorage.Common.Stats)
+local TimeCard = require(ReplicatedStorage.Common.TimeCard)
 local Vault = require(script.Parent.Vault)
 
 local Profile = {}
@@ -122,7 +123,10 @@ local function wake(now: Shop.Profile): boolean
 		return false
 	end
 	now.xp = 0
-	climb(now, Levels.start(now.stats))
+	local start = Levels.start(now.stats)
+	if start > 0 then -- somebody new has no news
+		climb(now, start)
+	end
 	now.index = Index.clean(now.index)
 	return true
 end
@@ -153,8 +157,53 @@ local function learn(now: Shop.Profile, entries: { [string]: { number } }, raise
 	return new
 end
 
+-- The reward of the time clock. The screen of the clock shows it, so it is no news: only a new level is. Returns what came in money because
+-- there was no room for the thing itself.
+local function earn(now: Shop.Profile, reward: TimeCard.Reward): number
+	if not now.xp then
+		wake(now)
+	end
+	local before = now.extra
+	give(now, { items = {}, money = 0 }, if reward.item then { reward.item } else nil, reward.supplies, reward.money)
+	local instead = now.extra - before - reward.money
+	local xp = (now.xp or 0) + reward.xp
+	if Levels.steps(xp) > now.rewarded then
+		climb(now, reward.xp)
+	else
+		now.xp = xp
+	end
+	return instead
+end
+
+-- Time played, by day. visit: the stay in the lobby or the run. Parcels of a day that is over, ready but never opened, are handed over.
+local function spend(now: Shop.Profile, state: TimeCard.State, visit: string, days: { [any]: number }): boolean
+	local list, any = {}, false
+	for day, seconds in days do
+		local number = tonumber(day)
+		if number and type(seconds) == "number" then
+			table.insert(list, { number, seconds })
+		end
+	end
+	table.sort(list, function(a, b)
+		return a[1] < b[1]
+	end)
+	for _, one in list do
+		local new, late = TimeCard.put(state, one[1], visit, one[2])
+		any = any or new
+		for _, reward in late do
+			earn(now, reward)
+			news(now).money += reward.money
+			now.stats.parcels = whole(now.stats.parcels) + 1
+		end
+	end
+	if any then
+		now.clock = state
+	end
+	return any
+end
+
 -- One finished run on the way up. Only called for a run that is not in the receipts.
-local function career(now: Shop.Profile, one: any)
+local function career(now: Shop.Profile, one: any, runId: string)
 	local stats = now.stats
 	for what, count in if type(one.n) == "table" then one.n else {} do
 		local id = Stats.Of[what]
@@ -203,6 +252,9 @@ local function career(now: Shop.Profile, one: any)
 	end
 	climb(now, xp)
 	learn(now, if type(one.index) == "table" then one.index else {}, false)
+	if type(one.clock) == "table" then
+		spend(now, TimeCard.clean(now.clock), runId, one.clock)
+	end
 end
 
 -- What they own already belongs in the index, and whoever played before there were levels gets theirs. Safe to call every time they come:
@@ -249,18 +301,49 @@ function Profile.seen(userId: number, rev: number): Shop.Profile
 	end)
 end
 
--- Seconds in the lobby. visit: new for every visit, seconds: since it began, so writing it twice counts once.
-function Profile.stayed(userId: number, visit: string, seconds: number): Shop.Profile
+-- Seconds in the lobby. visit: new for every visit, seconds: since it began, so writing it twice counts once. days: the seconds they were
+-- busy, by UTC day, for the time clock.
+function Profile.stayed(userId: number, visit: string, seconds: number, days: { [number]: number }?): Shop.Profile
 	return change(userId, function(now)
+		local ticked = spend(now, TimeCard.clean(now.clock), visit, days or {})
 		local old = if type(now.visit) == "table" and now.visit.id == visit then whole(now.visit.s) else 0
 		local more = math.min(whole(seconds), 7 * 86400) - old
 		if more <= 0 then
-			return false
+			return ticked
 		end
 		now.visit = { id = visit, s = old + more }
 		now.stats.lobbyTime = whole(now.stats.lobbyTime) + more
 		return true
 	end)
+end
+
+-- A button of the time clock. what: nil for the stamp of the day, or the number of a parcel. visit, days: the time that is not saved yet.
+-- ticket: new for every press, so a lost answer neither pays twice nor loses the reward on the screen.
+-- Returns the reward, or nil and why not, then the profile, and the money that came instead of things without room.
+function Profile.clock(userId: number, what: number?, day: number, visit: string, days: { [number]: number }, ticket: string): (TimeCard.Reward?, string?, Shop.Profile, number)
+	local reward: TimeCard.Reward?, why: string?, instead: number = nil, nil, 0
+	local profile = change(userId, function(now)
+		local state = TimeCard.clean(now.clock)
+		if state.ticket == ticket then
+			return false -- the first try was saved after all
+		end
+		local ticked = spend(now, state, visit, days)
+		if what then
+			reward, why = TimeCard.parcel(state, day, what)
+		else
+			reward, why = TimeCard.punch(state, day)
+		end
+		if not reward then
+			return ticked
+		end
+		instead = earn(now, reward)
+		local count = if what then "parcels" else "stamps"
+		now.stats[count] = whole(now.stats[count]) + 1
+		state.ticket = ticket
+		now.clock = state
+		return true
+	end)
+	return reward, why, profile, instead
 end
 
 Profile.Lesson = { money = 150, xp = 50 } -- for finishing the tutorial, once
@@ -361,7 +444,7 @@ function Profile.finish(userId: number, runId: string, summary: Summary): (boole
 		stats.runs += 1
 		stats.wins += if summary.won then 1 else 0
 		if type(summary.career) == "table" then
-			career(now, summary.career)
+			career(now, summary.career, runId)
 		end
 		table.insert(now.receipts, runId)
 		while #now.receipts > KEPT do
