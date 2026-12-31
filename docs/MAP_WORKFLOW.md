@@ -4,7 +4,7 @@
 
 Set by Thac on 30 December 2026. The lobby was made this way and it shows.
 
-1. **Brief.** The idea, the first five seconds, landmarks, what players do there and what only this place has.
+1. **Brief.** The idea, the first five seconds, landmarks, what players do there, what only this place has, and how many floors it should have.
 2. **Concept picture.** One picture of the whole place, see [who draws](#who-draws). Give it the [lobby concept](../assets/previews/Lobby_Concept_v4A.png) as the style. Save it as assets/previews/Concept_Place_A.png, with the name of the place. Rate it with the [quality gate](QUALITY_GATE.md), draw it again with the named changes until it passes, and send it to Thac.
 3. **Model sheet.** One picture of all models of the place, drawn with the concept as its reference, each one alone and from the front side. It is rated and drawn again the same way.
 4. **Models** in Blender, one after the other beside the sheet. See the [asset pipeline](ASSET_PIPELINE.md).

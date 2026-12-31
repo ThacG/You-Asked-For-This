@@ -4,6 +4,10 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-31 | A map can have two or more floors. How many is decided in its brief, by what makes sense for the real place, and entered in `Places.Floors`. The time of a contract follows how complex the map is. | Thac's rule |
+| 2026-12-31 | The difficulty number is true in play: hard places are full of traps and hard to move in, hard things are hard to fetch. | Thac's rule |
+| 2026-12-31 | Codex's rating decides for sounds and music. Nobody is asked to listen and mark any more, a mark by Thac or Mint still counts more when it comes. | Thac's rule, repeated |
+| 2026-12-31 | A fourth leaderboard shows the most expensive single thing somebody ever picked up in a run. Found counts, also when it never gets home. | Requested by Thac. That found is enough is our reading |
 | 2026-12-31 | Every word has a difficulty from 1 to 10, and together they set what a contract pays. A very hard place, monster, problem and objective pays far more than an easy one. This holds for everything added from now on. | Thac's rule |
 | 2026-12-31 | Codex is always used when it has usage left, also in Studio runs. One job at a time, and the last 20% of its five hours stay free for rating sounds and giving advice. This replaces the part about Codex in the entry about Studio Mode below. | Set by Thac as the norm |
 | 2026-12-31 | Everything on a map can break, also outer walls, rocks, huts and the tomb. Monsters roll a size, from small to bigger than the kaiju, and power follows size. | Thac's rule. It used to stop at outer walls, rocks and small houses, and only the kaiju was huge |

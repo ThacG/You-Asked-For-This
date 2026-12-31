@@ -27,6 +27,28 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 
 **Failing** costs every item. What the crew had earned with its contracts is shared out, and everybody gets at least 10, or more from deeper levels.
 
+## Floors and time
+
+A map can have more than one floor, upwards or downwards. How many is decided for every new place by what makes sense for the real one.
+
+| Place | Floors | What they are |
+| --- | ---: | --- |
+| Hospital, prison, hotel | 3 | Ground floor and two whole floors of rooms above it |
+| Castle | 3 | The keep: hall, chamber, roof |
+| Mansion, school, museum | 2 | Ground floor and one whole floor of rooms above it |
+| Station | 2 | The deck and a lower deck |
+| Cavern | 2 | The cave and a lower mine, down a ramp |
+| City | 2 | The houses you can walk into have an upstairs |
+| Supermarket | 2 | A staff floor above the store rooms |
+| Backrooms, forest, beach, circus, desert, graveyard, farm, arctic, Candyland, volcano, underwater, moon | 1 | Endless on one level, or open land |
+
+- The halls of the prison, station, school, hospital, mansion and hotel also have a gallery you can climb to.
+- Wide staircases join the floors. The signs say UPSTAIRS and DOWNSTAIRS. Monsters use them too, except the ones that stay outside.
+- Loot, traps, special finds and jobs lie on every floor. What you have to fetch is on another floor in about one of three contracts for each extra floor.
+- When a giant or another very strong monster is written, the place has only its ground floor, because giants knock holes in roofs.
+- The clock starts with the way to the farthest corner and back, with slack: 240 to 360 seconds. Every extra floor adds 12%.
+- Depth takes some of it away again, see the table above.
+
 ## Difficulty and pay
 
 Every word has a difficulty from 1 to 10, and together they set what the contract pays. Nothing new goes into the game without its number.
@@ -36,9 +58,9 @@ Every word has a difficulty from 1 to 10, and together they set what the contrac
 | **1** | – | loafer | giant heads, birthday | – | cake, coffee |
 | **2** | beach | goose, gnome, santa | gold, bubbles, low gravity | – | capybara, dog, pig, umbrella, teddy |
 | **3** | supermarket, school, candyland | zombie, slime, teacher, gingerbread, rat, grandma | speed, hiccups, sneeze, sticky | photo, feed, pinata | chicken, cow, banana, pumpkin, fish, donut, star, magnet |
-| **4** | forest, museum, circus, farm, hospital | skeleton, mummy, pirate, scarecrow, frog | slippery, overtime, wind, swap, dance, friendship, tiny | catch, deliver, wake | cat, duck, penguin, burger, ice cream, taco, unicorn, crown |
-| **5** | hotel, desert, city, castle, prison, station | dinosaur, ghost, clown, spider, robot, bear, bees, brainrot, snowman, tiger | echoes, fog, sleepy, tag, flood, traffic light | collect, guard, find, rainbow | rabbit, monkey, pizza, phone, toilet, balloon, train, potato, toy car, lucky block |
-| **6** | mansion, graveyard, backrooms | shark, vampire, alien, witch, gorilla, snake, doppelganger, octopus, crocodile | freeze, earthquake, lag, backwards | escort, swap | cheese, money, diamond, homework, football |
+| **4** | forest, museum, circus, farm, hospital | skeleton, mummy, pirate, scarecrow, frog | slippery, overtime, wind, swap, dance, friendship, tiny | catch, deliver, wake | cat, duck, balloon, penguin, burger, ice cream, taco, unicorn, crown |
+| **5** | hotel, desert, city, castle, prison, station | dinosaur, ghost, clown, spider, robot, bear, bees, brainrot, snowman, tiger | echoes, fog, sleepy, tag, flood, traffic light | collect, guard, find, rainbow | rabbit, monkey, pizza, phone, toilet, train, potato, toy car, lucky block, money, homework |
+| **6** | mansion, graveyard, backrooms | shark, vampire, alien, witch, gorilla, snake, doppelganger, octopus, crocodile | freeze, earthquake, lag, backwards | escort, swap | cheese, diamond, football |
 | **7** | cavern, arctic, moon | statue, werewolf, wizard, yeti, tornado | blackout, rage, meteors | assemble | sock, piano, nest egg |
 | **8** | underwater | ninja, dragon, devil | double, invisible | – | – |
 | **9** | volcano | – | lava | – | – |
@@ -49,6 +71,41 @@ Every word has a difficulty from 1 to 10, and together they set what the contrac
 - An average contract (4.5) pays the usual. Every 2 points more double it: the easiest pays × 0.6, the hardest about × 4.
 - The depth multiplies that again, and each problem or monster that head office adds pays a little extra.
 - What you find and sell is not touched by it. The dice write contracts of every difficulty.
+
+## Traps and hard things
+
+The number of a word is true in play: hard places are hard to move around in, hard things make their job hard. Easy ones stay easy.
+
+**Company "attention tests"** lie around in hard places. Head office left them there. Every one can be seen and avoided, gives a warning, and none closes the only way. They never lie near the capsule, a door, a ladder or a find, nor on stairs or water, and nothing but a puddle lies near a task spot. A new contract clears them all.
+
+| Trap | From | What it does | How to get past |
+| --- | --- | --- | --- |
+| Puddle (mud, slush, jam, tar, ectoplasm, after the place) | 4 | walking through it is slow (pace 0.55) | walk around or jump over |
+| Giant binder clip | 5 | holds 1.5 s, 0.3 s more for each point over 5. A colleague opens it at once | sneak over it |
+| Reception bell | 6 | rings, and hunters hear it, the further the harder the place | sneak over it |
+| Giant hand dryer | 7 | hums and glows 1 s, blows 0.8 s (throws and hurts 5), rests 2.5 s | cross while it rests |
+| Parcel delivery | 8 | a ringed shadow grows for 1.3 s, then the parcel lands: stunned 1.2 s, 12 damage. Every 14 s per person, every 10 s from 9 | step aside |
+
+On the way from the capsule to a far task spot a crew meets about this many, whatever the depth:
+
+| Place | 1 to 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Traps met | 0 | 1 | 2 | 3 | 5 | 7 | 9 | 11 |
+
+Small or narrow maps have room for fewer. Monsters with a body get caught by clips too, once each, and what is strong enough smashes traps.
+
+**The thing that was written** changes its own job:
+
+| Difficulty of the thing | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| How fast, how far it sees, how long it keeps running | × 0.85 | × 0.9 | × 0.95 | 1 | 1 | × 1.09 | × 1.18 | × 1.24 | × 1.3 | × 1.35 |
+| Speed of whoever carries it | 1 | 1 | 1 | 1 | 1 | 0.95 | 0.9 | 0.87 | 0.83 | 0.8 |
+| Slips out of the same arms after | – | – | – | – | – | 18 s | 13 s | 13 s | 13 s | 13 s |
+| More to collect, find, feed or guard | – | – | – | – | – | 1 more | 1 more | 2 more | 2 more | 2 more |
+
+- Before it slips out it wriggles for 2 s. Stand still, hand it over or put it down, or it jumps. Things with a trick that already does this (fish, potato, pizza, football and the like) do not do it twice.
+- Counting tasks stop at what the task can have. Guarding takes 10 s longer for each one more instead.
+- From 6 the task spots lie further out, with traps around them where the place has traps. For 1 and 2 they lie close.
 
 ## Monsters and breaking things
 
@@ -165,6 +222,8 @@ The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares 
 | Rule | File |
 | --- | --- |
 | Difficulty of every word | [Difficulty.luau](../src/run/shared/Difficulty.luau) |
+| Traps | [Traps.luau](../src/run/shared/Traps.luau), [TrapPlan.luau](../src/run/server/TrapPlan.luau) |
+| What a hard thing does to its job | [Toughness.luau](../src/run/shared/Toughness.luau) |
 | Time, pay, levels, speed | [RunConfig.luau](../src/run/shared/RunConfig.luau) |
 | Tasks | [Objectives](plans/OBJECTIVES.md) |
 | Items and all mutations | [Items.luau](../src/common/shared/Items.luau), [Mutations.luau](../src/common/shared/Mutations.luau) |

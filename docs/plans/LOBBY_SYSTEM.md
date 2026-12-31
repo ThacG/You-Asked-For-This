@@ -105,7 +105,7 @@ type Setting = {
 
 ### Office.Boards
 
-`InvokeServer(board, circle)` with board `"Depth"`, `"Money"` or `"Contracts"` and circle `"Global"` or `"Friends"`:
+`InvokeServer(board, circle)` with board `"Depth"`, `"Money"`, `"Contracts"` or `"Find"` (the most expensive single find somebody brought back) and circle `"Global"` or `"Friends"`:
 
 ```lua
 { ok = true, at = 1735600000, me = 1234,   -- when it was read, and my own score
@@ -114,7 +114,7 @@ type Setting = {
 
 Reasons: `Busy`, `Failed`, `Empty` (nobody yet). Global lists are read every 3 minutes, a friends list at most every 2 minutes per player.
 
-For boards that hang in the world: the attributes `BoardDepth`, `BoardMoney` and `BoardContracts` on `ReplicatedStorage.Office` hold the ten best as JSON, `[{"r":1,"i":123,"n":"Mint","s":14}]`. They are missing until something was read.
+For boards that hang in the world: the attributes `BoardDepth`, `BoardMoney`, `BoardContracts` and `BoardFind` on `ReplicatedStorage.Office` hold the ten best as JSON, `[{"r":1,"i":123,"n":"Mint","s":14}]`. They are missing until something was read.
 
 ### RoomState.Invite
 
@@ -231,8 +231,8 @@ Take an ID out of `Shop.Waiting` once it can be seen or felt. Nothing in that li
 
 ## For Thac on the Creator page
 
-1. **Gamepasses:** Monetization, Passes, Create. Names, texts and prices are in `src/common/shared/Passes.luau`. Icons are 512 x 512 and are cut to a circle. Give Claude the five pass numbers, they go into `number`. Until then the tab says COMING SOON.
+1. **Gamepasses:** Monetization, Passes, Create. Names, texts and prices are in `src/common/shared/Passes.luau`. Icons are 512 x 512 and are cut to a circle. **The five passes exist since 31 December**, their numbers are in `number`. They go on sale once the new version is live, until then the tab says COMING SOON.
 2. **Leaderboard in Roblox's own player list:** Leaderboard, Create, ordered data store `TopDepth`, key `User_{UserId}`, then make it active. Only one can be active.
-3. **Deleting data on request:** Data Stores Manager, RTBF Deletion, template `User_{UserId}`, scope global. It covers `Players`, `Profiles`, `TopDepth`, `TopMoney`, `TopContracts`.
-4. **Questionnaire:** purchases change from no to yes. There are no paid random items.
+3. **Deleting data on request:** Data Stores Manager, RTBF Deletion, template `User_{UserId}`, scope global. It covers `Players`, `Profiles`, `TopDepth`, `TopMoney`, `TopContracts`, `TopFind`. **Done by Thac on 31 December.**
+4. **Questionnaire:** purchases change from no to yes. There are no paid random items. **Done by Thac on 31 December.**
 5. Publish the lobby and the run together. If only one is new, nothing breaks, but bought gear does not work in the old one.

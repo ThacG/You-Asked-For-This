@@ -22,11 +22,12 @@ Anyone from five years up should be able to play. Roblox shows a game to Kids (5
 
 ## The questionnaire
 
-It has to be answered again whenever an answer changes. The state of 30 December 2026:
+It has to be answered again whenever an answer changes. Filled in by Thac on 31 December 2026:
 
-- Violence yes: against humans and non-humans, fantastical, animated, unrealistic reactions, "often and far away" and "rarely and close up", direct. No blood, no gore.
+- Violence yes: against humans and non-humans, fantastical, animated, unrealistic reactions, "often and close up", direct. No blood, no gore.
 - Fear yes: scary often, horrifying not often. This is the answer most likely to raise the rating.
 - Crude humour yes, toilet jokes only.
-- Sexuality, gambling, language, alcohol, tobacco, drugs, purchases no.
+- Sexuality, gambling, language, alcohol, tobacco, drugs no.
+- Digital purchases yes, since the shop and the passes. No paid random items.
 - Players can communicate, block and report, and chat is moderated.
 - AI interaction yes, limited. It sorts typed words and never speaks to players.
