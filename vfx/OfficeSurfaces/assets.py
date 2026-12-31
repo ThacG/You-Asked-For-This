@@ -27,16 +27,18 @@ SURFACES = dict(
     let damp = smoothstep(0.5, 0.76, tile_fbm2(p, vec2f(6.0), 5, 30.0));
     s.high = 0.25 * loops;
     s.light = (0.84 + 0.1 * (loops - 0.5) - 0.2 * (worn - 0.42)) * (1.0 - 0.34 * damp);""",
-    # 16 studs square: four by four plain tiles in a thin dark grid.
+    # 16 studs square: four by four mineral tiles lying in a metal grid, with punched holes, sagging corners and one old water stain.
     Tiles="""
-    let g = p * 4.0; let id = floor(g); let f = abs(fract(g) - 0.5);
-    let edge = max(f.x, f.y); let bar = smoothstep(0.478, 0.488, edge);
-    let own = hash21(id + 5.0); let pores = smoothstep(0.72, 0.85, tile_noise2(p, vec2f(220.0), 6.0));
-    let grime = tile_fbm2(p, vec2f(4.0), 4, 4.0);
-    s.high = -0.5 * bar;
-    s.light = (0.86 + 0.07 * own - 0.08 * pores - 0.16 * (grime - 0.4)) * (1.0 - 0.42 * bar);""",
+    let g = p * 4.0; let id = floor(g); let c = 0.5 - abs(fract(g) - 0.5); let e = min(c.x, c.y);
+    let bar = 1.0 - smoothstep(0.018, 0.026, e); let step_ = smoothstep(0.030, 0.052, e); let own = hash21(id + 5.0);
+    let h = p * 88.0; let k = hash21(floor(h) + 2.0); let hole = (1.0 - smoothstep(0.16, 0.30, length(fract(h) - 0.5 - (k - 0.5) * 0.4))) * step(0.42, k) * step_;
+    let worm = smoothstep(0.72, 0.80, tile_noise2(p, vec2f(120.0, 90.0), 6.0)) * step_; let grime = tile_fbm2(p, vec2f(4.0), 5, 4.0);
+    let blot = tile_fbm2(p, vec2f(5.0), 5, 61.0) * step(0.80, own) * step_; let rim = 1.0 - smoothstep(0.0, 0.03, abs(blot - 0.50)); let inside = smoothstep(0.50, 0.56, blot);
+    let shade_ = 1.0 - 0.40 * smoothstep(0.085, 0.024, e) * (1.0 - bar);
+    s.high = 1.5 * bar + 0.55 * step_ - 0.35 * hole - 0.12 * worm;
+    s.light = mix((0.84 + 0.10 * own - 0.18 * (grime - 0.4)) * (1.0 - 0.45 * hole) * (1.0 - 0.10 * worm) * (1.0 - 0.30 * rim - 0.16 * inside), 0.97, bar) * shade_;""",
 )
-SIZE, STEEP = 1024, dict(Paper=1.5, Carpet=1.0, Tiles=1.6)
+SIZE, STEEP = 1024, dict(Paper=1.5, Carpet=1.0, Tiles=2.6)
 
 for name, body in SURFACES.items():
     shader.bake_shader(f"""

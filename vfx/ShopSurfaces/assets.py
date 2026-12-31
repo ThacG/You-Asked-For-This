@@ -23,15 +23,15 @@ SURFACES = dict(
     s.high = (1.0 - joint) * (0.9 + 0.1 * own) - 0.5 * chip + 0.05 * grime * (1.0 - wet);
     s.light = mix(0.74 + 0.12 * own - 0.3 * (grime - 0.4) - 0.1 * scuff, 0.3, max(joint * 0.9, 0.0)) * mix(1.0, 0.62, wet);
     s.rough = mix(mix(0.3 + 0.3 * grime + 0.2 * scuff, 0.85, joint), 0.05, wet);""",
-    # Poured floor with joints, stains and hairline cracks.
+    # Poured slabs with sawn joints, broken corners, trowel marks, cracks and old oil.
     Concrete="""
-    let f = abs(fract(p * 2.0) - 0.5);
-    let joint = smoothstep(0.488, 0.496, max(f.x, f.y));
-    let big = tile_fbm2(p, vec2f(4.0), 6, 1.0); let fine = tile_fbm2(p, vec2f(40.0), 3, 6.0);
-    let crack = smoothstep(0.94, 0.985, tile_ridged_fbm2(p, vec2f(3.0), 5, 12.0));
-    let oil = smoothstep(0.6, 0.72, tile_fbm2(p, vec2f(5.0), 4, 31.0));
-    s.high = 0.6 * big + 0.12 * fine - joint - 0.8 * crack;
-    s.light = (0.62 + 0.5 * (big - 0.45) + 0.12 * (fine - 0.5)) * (1.0 - 0.55 * joint) * (1.0 - 0.5 * crack) * (1.0 - 0.45 * oil);
+    let g = p * 2.0; let c = 0.5 - abs(fract(g) - 0.5); let own = hash21(floor(g) + 4.0); let big = tile_fbm2(p, vec2f(4.0), 6, 1.0); let fine = tile_fbm2(p, vec2f(56.0), 4, 6.0); let grit = tile_noise2(p, vec2f(200.0), 8.0);
+    let e = min(c.x, c.y) - 0.012 * smoothstep(0.56, 0.76, tile_fbm2(p, vec2f(11.0), 5, 41.0)); let slab = smoothstep(0.004, 0.016, e);
+    let crack = (1.0 - smoothstep(0.0, 0.006, abs(tile_fbm2(p, vec2f(3.0), 6, 12.0) - 0.5))) * smoothstep(0.52, 0.66, tile_fbm2(p, vec2f(3.0), 4, 71.0));
+    let dots = p * 46.0; let k = hash21(floor(dots) + 15.0); let pit = (1.0 - smoothstep(0.06, 0.18, length(fract(dots) - 0.5 - (k - 0.5) * 0.5))) * step(0.90, k); let sweep_ = tile_fbm2(p + 0.03 * vec2f(sin(p.y * 12.566), 0.0), vec2f(6.0, 90.0), 4, 9.0);
+    let oil = smoothstep(0.60, 0.68, tile_fbm2(p, vec2f(5.0), 5, 31.0)); let ring = 1.0 - smoothstep(0.0, 0.025, abs(tile_fbm2(p, vec2f(5.0), 5, 31.0) - 0.575));
+    s.high = 1.1 * slab + 0.35 * big + 0.20 * fine + 0.10 * sweep_ - 0.45 * crack - 0.3 * pit;
+    s.light = (0.60 + 0.10 * own + 0.55 * (big - 0.45) + 0.22 * (fine - 0.5) + 0.10 * (sweep_ - 0.45) + 0.06 * (grit - 0.5)) * mix(0.42, 1.0, slab) * (1.0 - 0.45 * crack) * (1.0 - 0.28 * pit) * (1.0 - 0.42 * oil) * (1.0 - 0.10 * ring);
     s.rough = 0.75 + 0.2 * fine - 0.5 * oil;""",
     # Small tiles, every other one darker: bakery, butcher, toilets.
     Check="""

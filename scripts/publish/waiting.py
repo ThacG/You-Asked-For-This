@@ -11,7 +11,12 @@ OBJECTIVES = ["Pinata", "Rainbow"]
 TARGETS = ["Balloon", "Football", "Magnet", "Pumpkin", "Piano", "Train", "Potato", "NestEgg", "Unicorn", "Teddy", "ToyCar", "LuckyBlock", "Umbrella", "Star", "Crown"]
 PICTURES = r"Office|Ground|Fx(Foam|Surf|Gleam)|SkyDusk|SkyHarvest|SkyAurora|SkyMoon|SurfaceCavern|SurfacePainting|SurfaceArcticIce|SurfaceHotel|SurfaceShop"
 
-SETS = "|".join([*PLACES.values(), "Party", "Finds"])
+# Pictures that are online already and were made again. book.py keeps the number of the old one until the new one is allowed.
+REMADE = r"PlaceSurface(School|Hospital|Mansion|Station|Museum)(Wall|Floor|Ceiling)|PlaceSurfacePrisonWall|ShopSurface(Concrete|Check|Panel|Roof|Tile)|OfficeSurfaceTiles"
+
+PARTY = r"^(BirthdayHat|BubbleHorn|PartyGift|Gingerbread_Pieces|Tornado_(Face|Mid|Top))|Sheet-Creatures_(3[789]|[4-9]\d)"
+
+SETS = "|".join([*PLACES.values(), "Party", "Find", "Finds"])
 # A character's file is called after it and the piece: SnowmanBall_Body_123.mesh
 WHO = rf"^({'|'.join([*MONSTERS, *TARGETS, 'Crow'])})_?(Body|Head|Lids|Eyes|Jaw|Ball|Paw|Tail|Arm|Fore|Leg|Shin|Wing)"
-FILES = re.compile(rf"({SETS})Pieces-|Sheet[-_]({SETS}|City)_|{PICTURES}|{WHO}|-Held[.]")
+FILES = re.compile(rf"({SETS})Pieces-|Sheet[-_]({SETS}|City)_|{PICTURES}|{REMADE}|{WHO}|{PARTY}|-Held[.]")

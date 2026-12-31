@@ -85,10 +85,11 @@ def label(path):
 
 def staged():
     """Every model and picture in Studio's folder: path, kind and how Studio calls it."""
+    rows = book()
     for folder in FOLDERS:
         for f in sorted(textures(folder).glob("*")):
             kind = {".mesh": "Mesh", ".png": "Image", ".jpg": "Image"}.get(f.suffix)
-            if kind and not SKIP.match(f.name) and not HOLD.search(f.name):
+            if kind and not SKIP.match(f.name) and (not HOLD.search(f.name) or sha(f) in rows):    # what has a number was allowed
                 yield f, kind, f"rbxasset://textures/{folder}/{f.name}"
 
 
