@@ -42,6 +42,36 @@
       "Tail curls higher than the sheet and bones are pale. Skull openings, separated teeth, tendon ridges, gait and mounted rail hold up from both sides."
      ],
      "stamp": "864a9593c5fc"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.6,
+      "detail": 9.0,
+      "surface": 8.6,
+      "clean": 8.8
+     },
+     "faults": [
+      "The rocks of the base lie in rows, and the toes sink into them."
+     ],
+     "stamp": "3ae122c363c9"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "The jaw opens less than in the picture and the brown of old bone is missing."
+     ],
+     "stamp": "fea4a06b37cd"
     }
    ]
   },
@@ -73,6 +103,21 @@
       "Back lacks the mottled highlights of the painting."
      ],
      "stamp": "4be7a12ffed3"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.4,
+      "detail": 8.2,
+      "surface": 8.2,
+      "clean": 8.8
+     },
+     "faults": [
+      "Smoother and bluer than the picture, fewer knobs on the head."
+     ],
+     "stamp": "8c25bced8e2b"
     }
    ]
   },
@@ -102,6 +147,21 @@
      },
      "faults": [
       "Cylindrical strands do not show the full twist of hemp."
+     ],
+     "stamp": "7d55ee202e4b"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.6,
+      "detail": 7.4,
+      "surface": 7.8,
+      "clean": 8.4
+     },
+     "faults": [
+      "Thin straight ropes, the plates are small."
      ],
      "stamp": "7d55ee202e4b"
     }
@@ -149,6 +209,21 @@
       "Arch is flatter to preserve ten studs of headroom. Outer walls follow the treads in segments."
      ],
      "stamp": "8beff265f2a1"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.7,
+      "detail": 8.8,
+      "surface": 8.6,
+      "clean": 8.2
+     },
+     "faults": [
+      "The side of the arch is a plain block."
+     ],
+     "stamp": "fadc218e4b42"
     }
    ]
   },
@@ -180,6 +255,21 @@
       "The wide bay makes the ribs look shallow and the side windows lack the gold glow."
      ],
      "stamp": "64b8647082c9"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.4,
+      "match": 8.0,
+      "detail": 8.2,
+      "surface": 8.0,
+      "clean": 8.2
+     },
+     "faults": [
+      "The lit arches at the bottom are only small teeth."
+     ],
+     "stamp": "5f91bc919e59"
     }
    ]
   },
@@ -210,13 +300,28 @@
       "Scrolls are squat and the shaft has fewer veins."
      ],
      "stamp": "3f597fffd73e"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.2,
+      "detail": 8.0,
+      "surface": 8.2,
+      "clean": 8.4
+     },
+     "faults": [
+      "The capital is flatter than in the picture."
+     ],
+     "stamp": "3f597fffd73e"
     }
    ]
   },
   "PillarTall": {
    "turn": 15,
    "height": 12,
-   "most": 1500,
+   "most": 3000,
    "class": "small",
    "picture": "Concept_Museum_Models1.png",
    "box": [
@@ -240,6 +345,21 @@
       "The 44 stud shaft makes the capital small at hall distance."
      ],
      "stamp": "72cca3f02627"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.2,
+      "surface": 8.2,
+      "clean": 8.6
+     },
+     "faults": [
+      "Small leaves on the capital, seen from below only."
+     ],
+     "stamp": "54f1e184de34"
     }
    ]
   },
@@ -270,13 +390,28 @@
       "Balusters have simpler profiles than the stair reference."
      ],
      "stamp": "40c28a725afd"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.4,
+      "match": 7.8,
+      "detail": 7.6,
+      "surface": 8.0,
+      "clean": 8.4
+     },
+     "faults": [
+      "Balusters are thin and there is no stone post."
+     ],
+     "stamp": "40c28a725afd"
     }
    ]
   },
   "ReceptionDesk": {
    "turn": 14,
    "height": 12,
-   "most": 3000,
+   "most": 5000,
    "class": "normal",
    "picture": "Concept_Museum_Models1.png",
    "box": [
@@ -300,13 +435,28 @@
       "The backrest looks squared and the wood trim is narrow."
      ],
      "stamp": "b89d51718b5c"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.4,
+      "surface": 8.2,
+      "clean": 8.6
+     },
+     "faults": [
+      "The top is flatter and wider than in the picture."
+     ],
+     "stamp": "c6a7ffc38e3f"
     }
    ]
   },
   "GoldCoffin": {
    "turn": 22,
    "height": 12,
-   "most": 3000,
+   "most": 7000,
    "class": "normal",
    "picture": "Concept_Museum_Models1.png",
    "box": [
@@ -330,13 +480,28 @@
       "The gold headdress has fewer stripes than the sheet."
      ],
      "stamp": "874b51168275"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.7,
+      "detail": 9.0,
+      "surface": 8.6,
+      "clean": 8.6
+     },
+     "faults": [
+      "The writing on the body is only seven squares."
+     ],
+     "stamp": "e1a87b57a496"
     }
    ]
   },
   "JackalStatue": {
    "turn": -35,
    "height": 12,
-   "most": 3000,
+   "most": 4000,
    "class": "normal",
    "picture": "Concept_Museum_Models1.png",
    "box": [
@@ -360,6 +525,21 @@
       "The black stone has strong pale streaks on the front legs."
      ],
      "stamp": "a353b6e59c96"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 9.0,
+      "detail": 8.4,
+      "surface": 8.6,
+      "clean": 8.8
+     },
+     "faults": [
+      "Ears are a little thin from the side."
+     ],
+     "stamp": "7a5250ec9dcd"
     }
    ]
   },
@@ -405,6 +585,21 @@
       "The visor has a lighter finish than the illustrated steel."
      ],
      "stamp": "60ef5777c392"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.2,
+      "detail": 8.4,
+      "surface": 8.2,
+      "clean": 8.4
+     },
+     "faults": [
+      "Bright steel and a stiff cape."
+     ],
+     "stamp": "6195598d42ff"
     }
    ]
   },
@@ -433,6 +628,21 @@
      },
      "faults": [
       "Tail fins are narrow in a straight view."
+     ],
+     "stamp": "8210340dd599"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.4,
+      "surface": 8.6,
+      "clean": 8.8
+     },
+     "faults": [
+      "The nozzle is a plain cone."
      ],
      "stamp": "8210340dd599"
     }
@@ -465,6 +675,21 @@
       "Opaque crystal tips lack internal glow."
      ],
      "stamp": "aca29855c351"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.8,
+      "surface": 8.0,
+      "clean": 8.4
+     },
+     "faults": [
+      "Pink tips instead of an inner glow. The game adds the light."
+     ],
+     "stamp": "aca29855c351"
     }
    ]
   },
@@ -495,6 +720,21 @@
       "Latitude bands are straight compared with the swirling atmosphere."
      ],
      "stamp": "6576fc7233d7"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.2,
+      "surface": 8.2,
+      "clean": 8.4
+     },
+     "faults": [
+      "Bands are harder than in the picture."
+     ],
+     "stamp": "d0480c6d8f7e"
     }
    ]
   },
@@ -525,6 +765,21 @@
       "Ribs meet at a sharper angle than the fossil reference."
      ],
      "stamp": "e4dc7cb26fd9"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.2,
+      "detail": 8.4,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "A small gap beside the heart of the coil, and oranger than stone."
+     ],
+     "stamp": "3efdc8219cea"
     }
    ]
   },
@@ -553,6 +808,21 @@
      },
      "faults": [
       "Brass supports are narrow and the base plaque is blank."
+     ],
+     "stamp": "284ce76cbd97"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.6,
+      "detail": 8.0,
+      "surface": 8.4,
+      "clean": 8.6
+     },
+     "faults": [
+      "Pale."
      ],
      "stamp": "284ce76cbd97"
     }
@@ -585,6 +855,21 @@
       "Lower facets are darker than the concept."
      ],
      "stamp": "93c0610fafec"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.2,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.4
+     },
+     "faults": [
+      "No glass in the mesh, the game adds it. The stone stands on a pin."
+     ],
+     "stamp": "93c0610fafec"
     }
    ]
   },
@@ -615,13 +900,28 @@
       "Ruby needs stronger reflected highlights at the point."
      ],
      "stamp": "b762271ac6a2"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.2,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.4
+     },
+     "faults": [
+      "No glass in the mesh, the game adds it. The stone stands on a pin."
+     ],
+     "stamp": "b762271ac6a2"
     }
    ]
   },
   "PaintingLarge": {
    "turn": 15,
    "height": 12,
-   "most": 800,
+   "most": 2000,
    "class": "small",
    "picture": "Concept_Museum_Models1.png",
    "box": [
@@ -645,13 +945,28 @@
       "Mountain silhouettes are simple and the lake has little reflection detail."
      ],
      "stamp": "b0da9ad07dc0"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.6,
+      "surface": 8.2,
+      "clean": 8.6
+     },
+     "faults": [
+      "The canvas is empty until the game hangs a painting over it."
+     ],
+     "stamp": "1f1bf134c57d"
     }
    ]
   },
   "PaintingSmall": {
    "turn": 16,
    "height": 12,
-   "most": 800,
+   "most": 2000,
    "class": "small",
    "picture": "Concept_Museum_Models1.png",
    "box": [
@@ -675,6 +990,21 @@
       "Original pear still life replaces the lighthouse subject. Corner carvings are simple."
      ],
      "stamp": "6b6b4a65c739"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.6,
+      "surface": 8.2,
+      "clean": 8.6
+     },
+     "faults": [
+      "The canvas is empty until the game hangs a painting over it."
+     ],
+     "stamp": "1ba371cfaf32"
     }
    ]
   },
@@ -703,6 +1033,21 @@
      },
      "faults": [
       "Cushion seams are broad near the corners."
+     ],
+     "stamp": "6a6bb938804d"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.4,
+      "match": 7.4,
+      "detail": 7.4,
+      "surface": 7.6,
+      "clean": 8.2
+     },
+     "faults": [
+      "Five separate cushions instead of one buttoned seat."
      ],
      "stamp": "6a6bb938804d"
     }
@@ -735,13 +1080,28 @@
       "Cord is smooth rather than braided."
      ],
      "stamp": "3551e6d8d443"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.4,
+      "detail": 7.8,
+      "surface": 8.2,
+      "clean": 8.8
+     },
+     "faults": [
+      "Thin posts."
+     ],
+     "stamp": "5ea9a3f840f0"
     }
    ]
   },
   "PalmPot": {
    "turn": 18,
    "height": 12,
-   "most": 1500,
+   "most": 3000,
    "class": "small",
    "picture": "Concept_Museum_Models1.png",
    "box": [
@@ -765,6 +1125,21 @@
       "Broad pointed leaves lack fine palm divisions."
      ],
      "stamp": "23c78fabd6a6"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.6,
+      "detail": 8.6,
+      "surface": 8.2,
+      "clean": 8.4
+     },
+     "faults": [
+      "Spines are a little blue."
+     ],
+     "stamp": "247f77ea89ef"
     }
    ]
   },
@@ -796,6 +1171,21 @@
       "Shade has a brass rim but little light contrast."
      ],
      "stamp": "13a783248866"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.6,
+      "detail": 8.2,
+      "surface": 8.4,
+      "clean": 8.6
+     },
+     "faults": [
+      "Round plate instead of a long one."
+     ],
+     "stamp": "6a192df8d9e6"
     }
    ]
   },
@@ -826,6 +1216,21 @@
       "Coat shoulders are angular with little visible lapel detail."
      ],
      "stamp": "5e53a11f3bc4"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.2,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.4
+     },
+     "faults": [
+      "Coats hang flat."
+     ],
+     "stamp": "ee148d10a1f7"
     }
    ]
   },
@@ -856,6 +1261,21 @@
       "Cards repeat a small mountain silhouette."
      ],
      "stamp": "6cbb52656c08"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.2
+     },
+     "faults": [
+      "Every card is the same mountain."
+     ],
+     "stamp": "580d366cc700"
     }
    ]
   },
@@ -886,13 +1306,28 @@
       "Fossil souvenirs and dinosaur are simplified."
      ],
      "stamp": "e74f529992e4"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.2,
+      "detail": 8.4,
+      "surface": 8.0,
+      "clean": 8.2
+     },
+     "faults": [
+      "The shells are plain lumps."
+     ],
+     "stamp": "e74f529992e4"
     }
    ]
   },
   "MarbleBust": {
    "turn": 23,
    "height": 12,
-   "most": 1500,
+   "most": 3000,
    "class": "small",
    "picture": "Concept_Museum_Models1.png",
    "box": [
@@ -916,6 +1351,21 @@
       "Face is small with angular curls and a strong stone vein."
      ],
      "stamp": "2b10baf1dbde"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.4,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "One crack runs down the throat."
+     ],
+     "stamp": "b9418de8e222"
     }
    ]
   },
@@ -944,6 +1394,21 @@
      },
      "faults": [
       "Red sockets are small from the front. Beams left for gameplay."
+     ],
+     "stamp": "85444e2f72af"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.2,
+      "detail": 8.0,
+      "surface": 8.2,
+      "clean": 8.6
+     },
+     "faults": [
+      "Darker than the picture. The game adds the beams."
      ],
      "stamp": "85444e2f72af"
     }

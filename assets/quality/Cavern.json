@@ -685,6 +685,21 @@
       "The main roots divide more evenly than in the sheet."
      ],
      "stamp": "1e989b882625"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.2,
+      "clean": 8.4
+     },
+     "faults": [
+      "Few fine hairs, all roots bend alike."
+     ],
+     "stamp": "1e989b882625"
     }
    ]
   },
@@ -758,6 +773,21 @@
      },
      "faults": [
       "The shallow eave reads best from above. Wall-mounted version omits posts."
+     ],
+     "stamp": "c7d7588d8261"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.4,
+      "match": 8.2,
+      "detail": 8.6,
+      "surface": 8.4,
+      "clean": 8.8
+     },
+     "faults": [
+      "Hangs without legs, because it is mounted on the wall."
      ],
      "stamp": "c7d7588d8261"
     }

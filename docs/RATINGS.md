@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 17 | 7.1 | 6 | 2 | 0 |
 | [Characters](#characters) | 54 | 8.3 | 54 | 0 | 0 |
-| [Models](#models) | 827 | 7.4 | 335 | 80 | 37 |
+| [Models](#models) | 827 | 7.4 | 342 | 80 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -285,37 +285,6 @@ Average 7.8
 | **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud |
 | **8.4** | Circus Treasure |
 
-### Museum
-
-Average 8.0 · [picture](../assets/previews/sheets/Museum.jpg)
-
-| Mark | Models |
-| ---: | --- |
-| **7.4** | Palm Pot, Marble Bust |
-| **7.6** | Ropes, Painting Large, Painting Small |
-| **7.8** | Giant Ammonite, Postcard Rack |
-| **8** | Hanging Whale, Hall Roof, Pillar Tall, Gallery Rail, Jackal Statue, Plate Knight, Gem Cluster, Ringed Globe, Tusk Stand, Gem Case Blue, Gem Case Red, Brass Wall Lamp, Coat Rack, Toy Shelf |
-| **8.2** | Reception Desk, Gold Coffin |
-| **8.4** | Grand Stairs, Marble Column, Rocket Exhibit, Leather Bench, Rope Barrier, Laser Frame |
-| **9** | Rex Skeleton |
-
-### Farm
-
-Average 8.1
-
-| Mark | Models |
-| ---: | --- |
-| **7** | Corn Stubble |
-| **7.4** | Apple Tree, Farm Hill A, Farm Hill B |
-| **7.5** | Corn Block |
-| **7.8** | Big Hay Bale |
-| **8** | Wheel Front, Farm House, Rail Fence, Pumpkin Patch, Pig Trough |
-| **8.2** | Farm Tractor, Feed Store |
-| **8.4** | Wheel Back, Farm Trailer, Stone Well, Rail Fence Lantern, Straw Scarecrow |
-| **8.6** | Chicken Coop, Water Tank, Fan |
-| **8.8** | Grain Silo, Wind Mill |
-| **9.1** | Red Barn |
-
 ### Cavern
 
 Average 8.2
@@ -324,12 +293,30 @@ Average 8.2
 | ---: | --- |
 | **7.8** | Stalagmite Tall |
 | **7.9** | Lake Water, Stone Rubble |
-| **8** | Cave Lantern, Cave Souvenirs, Rock Ledge, Hanging Roots, Cave Map Board |
+| **8** | Cave Lantern, Cave Souvenirs, Rock Ledge |
 | **8.1** | Mine Rails, Cave Dripstone, Crystal Giant |
 | **8.2** | Stalagmite Group, Cave Work Lamp, Cave Signpost, Mine Cart, Mint Mushrooms, Giant Mushroom, Crystal Cluster, Cave Boulder |
-| **8.3** | Cave Ticket Hut, Lake Jetty, Mine Frame, Pick Rack |
+| **8.3** | Cave Ticket Hut, Lake Jetty, Mine Frame, Pick Rack, Hanging Roots |
 | **8.4** | Lake Boat, Powder Crates, Bat Row |
 | **8.5** | Drip Column, Cave Helmet Rack, Cave Rope Fence, Mine Lift, Flowstone Shelf |
+| **8.7** | Cave Map Board |
+
+### Farm
+
+Average 8.3
+
+| Mark | Models |
+| ---: | --- |
+| **7** | Corn Stubble |
+| **7.4** | Farm Hill A, Farm Hill B |
+| **7.5** | Corn Block |
+| **7.8** | Big Hay Bale |
+| **8** | Wheel Front, Rail Fence, Pig Trough |
+| **8.2** | Feed Store |
+| **8.4** | Farm House, Farm Trailer, Stone Well, Rail Fence Lantern, Pumpkin Patch, Straw Scarecrow |
+| **8.6** | Wheel Back, Chicken Coop, Water Tank, Fan |
+| **8.8** | Farm Tractor, Grain Silo, Wind Mill, Apple Tree |
+| **9.1** | Red Barn |
 
 ### Graveyard
 
@@ -337,16 +324,33 @@ Average 8.4
 
 | Mark | Models |
 | ---: | --- |
-| **7.6** | Grave Flowers |
-| **8** | Stone Urn |
 | **8.1** | Leaf Heap, Fallen Leaves |
-| **8.2** | Grave Obelisk, Dug Hole, Heather Patch, Grave Hill A, Grave Hill B |
-| **8.3** | Stone Angel Statue, Keepers Barrow |
-| **8.4** | Grave Broken, Keepers Shed |
+| **8.2** | Dug Hole, Heather Patch, Grave Hill A, Grave Hill B |
+| **8.3** | Stone Angel Statue, Keepers Barrow, Stone Urn |
+| **8.4** | Grave Broken, Keepers Shed, Grave Flowers |
 | **8.5** | Offering Stone, Mausoleum, Bare Tree |
-| **8.6** | Grave Leaning, Grave Double, Cypress Tree |
+| **8.6** | Grave Leaning, Grave Double, Grave Obelisk, Cypress Tree |
 | **8.7** | Grave Round, Grave Fence, Grave Lantern |
 | **9** | Chapel |
+
+### Museum
+
+Average 8.5 · [picture](../assets/previews/sheets/Museum.jpg)
+
+| Mark | Models |
+| ---: | --- |
+| **7.8** | Ropes, Leather Bench |
+| **8** | Gallery Rail |
+| **8.2** | Hall Roof, Gem Cluster, Postcard Rack |
+| **8.3** | Giant Ammonite, Gem Case Blue, Gem Case Red, Coat Rack, Laser Frame |
+| **8.4** | Marble Column, Ringed Globe, Toy Shelf |
+| **8.5** | Pillar Tall, Reception Desk, Plate Knight, Tusk Stand, Rope Barrier |
+| **8.6** | Hanging Whale, Painting Large, Painting Small, Palm Pot, Brass Wall Lamp |
+| **8.7** | Grand Stairs |
+| **8.8** | Jackal Statue |
+| **8.9** | Gold Coffin, Rocket Exhibit |
+| **9** | Marble Bust |
+| **9.1** | Rex Skeleton |
 
 ### Forest
 

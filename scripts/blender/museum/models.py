@@ -52,7 +52,7 @@ def build(name):
             ns[j]=Vector(np.array(ns[j])/scale).normalized()
     kit.export(name,sys.argv[sys.argv.index('--')+1])
 models={}
-for file in ['landmarks','whale','hall','exhibits','fittings']:
+for file in ['landmarks','whale','hall','exhibits','fittings','gallery']:
     path=HERE/(file+'.py')
     if path.exists(): exec(compile(path.read_text(),str(path),'exec'))
 kit.shade=lambda tris,ground,reach:[(*t,[1,1,1]) for t in tris]

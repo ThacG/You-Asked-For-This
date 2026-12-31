@@ -17,7 +17,7 @@ CornBlock 10 10 9 1500 Light Wood 819136 39 388 304 549
 CornStubble 10 10 1 400 Light Wood A18F46 39 510 304 549
 BigHayBale 9 8 8.5 1500 Firm Wood DCA24A 367 390 600 552
 StoneWell 9 9 11 3000 Fixed Stone 988977 689 384 874 553
-AppleTree 16 16 19 3000 Fixed Wood 667A2C 984 386 1227 556
+AppleTree 19 19 16 8000 Fixed Wood 667A2C 984 386 1227 556
 StrawScarecrow 8 3 11 3000 Tall Wood 796350 67 548 268 720
 PumpkinPatch 7 6 3.4 3000 Light Wood D8751A 334 562 578 718
 RailFence 13.8 1.6 5 800 Tall Wood 926336 613 564 860 710
@@ -54,7 +54,7 @@ for line in rows.strip().splitlines():
     if n.startswith('Corn'): boxes=[]
     if n=='FarmTrailer': boxes=[[0,1,2.8,9,12,.8],[0,-4.74,4.6,8,.5,2.8],[0,6.74,4.6,8,.5,2.8]]+[[s*4.25,1,4.6,.5,12,2.8] for s in (-1,1)]
     if n=='FarmTractor': boxes=[[0,0,3,8,14,4],[0,-3.7,6,4,7,2]]
-    if n=='AppleTree': boxes=[[0,0,5,3,3,10],[0,0,13,13,13,7]]
+    if n=='AppleTree': boxes=[[0,0,4.5,3,3,9],[0,0,11.5,15,15,6]]
     if n.startswith('FarmHill'): boxes=[[i*8,0,h/2,8,16,h] for i,h in enumerate([7,12,16,13,7],-2)]
     farm[n]=dict(size=size,solid=boxes,weight=w,material=m,colour=c,hides=n in ('RedBarn','FarmHouse','FeedStore','CornBlock'))
     kind = 'hero' if int(t)==20000 else 'normal' if int(t)==8000 else 'small'

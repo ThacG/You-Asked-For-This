@@ -1,14 +1,11 @@
 """Fossil mount, living proportions of the whale, matching suspension points."""
 def rex():
     plinth(33,13,1.55)
-    for i in range(15):
-        x=i%5*5.45-10.9+u(-.87,.87)
-        y=i//5*3.33-3.33+u(-.46,.46)
-        ico((x,y,1.93),(u(3.34,4.66),u(2.33,3.07),u(1.19,1.98)),rnd.choice(['tslateD:stone','tcorn:stone','tironL:stone']),2,.24,seed=i,flat=True)
-    for i in range(17):
-        x=u(-14,14)
-        y=rnd.choice(sides)*u(3.3,5.2)
-        ico((x,y,u(1.61,2.23)),(u(.68,1.97),1.14,u(.57,1.44)),rnd.choice(['tcorn:stone','tslateD:stone']),1,.21,seed=i,flat=True)
+    # One rocky mound under both feet, with loose stones around it. No two stand in a row.
+    mound=[S.boulder((x,y,z),(w,d,h),9,.3,.4,(0,0,turn)) for x,y,z,w,d,h,turn in [(-1.4,3.1,1.9,10.5,6.2,3.6,12),(-3.2,-3.2,1.9,9.4,5.6,3.4,-18),(5.6,-.4,1.6,9,8.2,3.2,31),(-9.6,.5,1.4,7.6,7.4,2.6,-9),(11.2,1.8,1.2,5.6,5.4,2.2,40),(10.6,-3.4,1.1,4.6,3.2,1.9,15)]]
+    S.sculpt(S.rough(S.join(*mound,k=.18),.12,1.4,3),(-14.2,-5.9,1.2),(14.2,5.9,4.3),'tcorn:stone',1500,120)
+    for x,y,w,m in [(-12.7,-4.4,1.3,'tcorn:stone'),(-6.4,4.9,.9,'tslateD:stone'),(3.3,-5,1.1,'tcorn:stone'),(7.6,4.8,1.2,'tironL:stone'),(12.9,-.6,1,'tcorn:stone'),(-12.4,3.9,.9,'tironL:stone'),(1.4,5.3,.6,'tcorn:stone'),(-8.5,-5.2,.7,'tironL:stone')]:
+        ico((x,y,1.7+w*.2),(w,w*.8,w*.62),m,1,.2,seed=int(x*3),flat=True)
     for s in sides:
         for x in (-14,-7,0,7,14):
             disk(x,s*6.24,2.74,.109,2.57,G,8)
@@ -73,7 +70,6 @@ def rex():
         bone(knee,heel,.78)
         arc([knee,(knee[0]+1.21,y*1.67,9.99),heel],.24,A)
         bone(heel,foot,.59)
-        ico((foot[0]-1,foot[1],2.71),(3.59,2.12,1.17),'tcorn:stone',2,.2,seed=s+2,flat=True)
         for j in (-1,0,1):
             x,y0,z=foot
             tip=(x-2.31+.58*abs(j),y0+j*1.15,4.14)

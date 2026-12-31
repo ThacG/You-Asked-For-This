@@ -193,6 +193,21 @@
       "The front axle is plain and hood wear is restrained."
      ],
      "stamp": "dc53dd97ad73"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.4,
+      "match": 8.8,
+      "detail": 8.8,
+      "surface": 8.6,
+      "clean": 8.6
+     },
+     "faults": [
+      "Lugs stand out like steps on the big wheels."
+     ],
+     "stamp": "dc53dd97ad73"
     }
    ]
   },
@@ -268,6 +283,21 @@
       "The chevrons have square ends."
      ],
      "stamp": "f45275b86d90"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.6,
+      "detail": 8.2,
+      "surface": 8.4,
+      "clean": 8.6
+     },
+     "faults": [
+      "Lugs are far apart."
+     ],
+     "stamp": "f45275b86d90"
     }
    ]
   },
@@ -341,6 +371,21 @@
      },
      "faults": [
       "Porch depth and stair rise are constrained by the existing entrance. Bushes are small."
+     ],
+     "stamp": "229a4f189fc4"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.2,
+      "detail": 8.4,
+      "surface": 8.2,
+      "clean": 8.4
+     },
+     "faults": [
+      "Longer and lower than in the picture, the porch is shallow."
      ],
      "stamp": "229a4f189fc4"
     }
@@ -431,6 +476,21 @@
      },
      "faults": [
       "The corn is easy to read. Sacks have few fabric folds and the rear hatch is shallow."
+     ],
+     "stamp": "8909810d53aa"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.4,
+      "match": 8.0,
+      "detail": 8.2,
+      "surface": 8.2,
+      "clean": 8.4
+     },
+     "faults": [
+      "Compared with the coop, because it has no picture of its own. Reads as a barn shop."
      ],
      "stamp": "8909810d53aa"
     }
@@ -767,8 +827,8 @@
    ]
   },
   "AppleTree": {
-   "class": "small",
-   "most": 3000,
+   "class": "normal",
+   "most": 8000,
    "turn": 32,
    "height": 14,
    "picture": "Concept_Farm_Models1.png",
@@ -838,6 +898,21 @@
       "Leaf clumps now break up the top but individual leaves remain sparse."
      ],
      "stamp": "2829b9cea878"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.4,
+      "match": 8.8,
+      "detail": 8.6,
+      "surface": 8.6,
+      "clean": 8.6
+     },
+     "faults": [
+      "Leaves are bigger than in the picture and the boughs are hidden."
+     ],
+     "stamp": "0fe682103131"
     }
    ]
   },
@@ -896,6 +971,21 @@
      },
      "faults": [
       "Tendrils turn too uniformly and the rind needs more speckling."
+     ],
+     "stamp": "8ed404a8e138"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.2,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.6
+     },
+     "faults": [
+      "Flat leaves and no curls."
      ],
      "stamp": "8ed404a8e138"
     }

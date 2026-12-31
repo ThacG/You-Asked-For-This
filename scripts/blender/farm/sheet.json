@@ -160,8 +160,8 @@
    "height": 14
   },
   "AppleTree": {
-   "class": "small",
-   "most": 3000,
+   "class": "normal",
+   "most": 8000,
    "px": [
     984,
     386,

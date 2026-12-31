@@ -85,7 +85,7 @@
    ],
    "turn": 15,
    "height": 12,
-   "most": 1500,
+   "most": 3000,
    "class": "small"
   },
   "GalleryRail": {
@@ -109,7 +109,7 @@
    ],
    "turn": 14,
    "height": 12,
-   "most": 3000,
+   "most": 5000,
    "class": "normal"
   },
   "GoldCoffin": {
@@ -121,7 +121,7 @@
    ],
    "turn": 22,
    "height": 12,
-   "most": 3000,
+   "most": 7000,
    "class": "normal"
   },
   "JackalStatue": {
@@ -133,7 +133,7 @@
    ],
    "turn": -35,
    "height": 12,
-   "most": 3000,
+   "most": 4000,
    "class": "normal"
   },
   "PlateKnight": {
@@ -241,7 +241,7 @@
    ],
    "turn": 15,
    "height": 12,
-   "most": 800,
+   "most": 2000,
    "class": "small"
   },
   "PaintingSmall": {
@@ -253,7 +253,7 @@
    ],
    "turn": 16,
    "height": 12,
-   "most": 800,
+   "most": 2000,
    "class": "small"
   },
   "LeatherBench": {
@@ -289,7 +289,7 @@
    ],
    "turn": 18,
    "height": 12,
-   "most": 1500,
+   "most": 3000,
    "class": "small"
   },
   "BrassWallLamp": {
@@ -350,7 +350,7 @@
    ],
    "turn": 23,
    "height": 12,
-   "most": 1500,
+   "most": 3000,
    "class": "small"
   },
   "LaserFrame": {

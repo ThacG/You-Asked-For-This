@@ -292,27 +292,62 @@ models.update(WindMill=lambda:tower(True),Fan=fan,WaterTank=lambda:tower(False),
               BigHayBale=bale,RailFence=lambda:fence(False),RailFenceLantern=lambda:fence(True),CornStubble=lambda:corn(True))
 
 def apple():
+    """A stout old trunk that forks low, a wide crown out of real leaves, and apples that hang where one can see them."""
+    import bmesh, sculpt as S
     bark='tbark:oldbark'
-    sweep([(0,0,0),(.19,0,1.85),(-.51,.4,5.8),(.46,0,10.4),(1,0,14.5)],[2,1.68,1.34,1.07,.45],bark,9)
-    for i in range(8):
-        with at(rot=(0,0,i*45)):
-            sweep([(0,0,2.5),(1.55,0,.87),(3.74,.45,.13)],[.91,.74,.14],bark,5)
-            z=u(10,13)
-            sweep([(0,0,5.5),(3.72,0,8.1),(5.31,0,z)],[.84,.62,.26],bark,6)
-            sweep([(3.1,0,7.78),(3.78,1.41,10.04),(3.2,2.21,12)],[.55,.35,.17],bark,5)
-            ico((5.12,0,z),(3.35,3.16,2.75),pick(['tleafD:foliage','tbin:foliage']),1,.23,seed=i)
-            for j in range(2):
-                ico((u(5.7,7.13),u(-1.68,1.68),z+u(-1,1.85)),(1.86,1.54,1.49),pick(['tleaf:foliage','tleafD:foliage']),1,.13,seed=i+j)
-            for j in range(7):
-                a=j*2*pi/7
-                ico((6.72,2.04*cos(a),z+2.16*sin(a)),(1.41,.62,.5),pick(['pasture:leaf','tleaf:leaf','tleafL:leaf']),1,rot=(0,u(-47,47),u(-41,41)))
-            lathe([(0,-.68),(.62,-.5),(.82,.11),(.65,.64),(0,.7)],'tred:food',(7.93,0,z-.76),n=7,angle=89)
-    for j in range(10):
-        with at(rot=(0,0,j*36)):
-            ico((4.19,0,15.21+.34*sin(j)),(1.48,.89,.76),'tleafL:leaf',1,rot=(0,33,j*11))
-    for j in range(5):
-        with at(rot=(0,0,j*72)):
-            ico((2.93,0,13.38),(4.16,3.74,2.87),'tleaf:foliage',1,.23,seed=j)
+    J=S.join
+    parts=[S.rod((0,0,-.2),(.2,0,3.2),1.75,1.25),S.rod((.2,0,3.2),(0,.1,5.4),1.25,1.35)]
+    for i in range(7):
+        a=i*2*pi/7+.2*(i%2)
+        parts.append(S.path([(cos(a)*.9,sin(a)*.9,1.5),(cos(a)*2,sin(a)*2,.55),(cos(a)*3.5,sin(a)*3.5,.02)],[.72,.55,.2]))
+    ends=[]
+    for i in range(6):
+        a=i*pi/3+.25
+        r=5.2+.8*(i%2)
+        mid=(cos(a)*2.4,sin(a)*2.4,7.2+.5*(i%3))
+        end=(cos(a)*r,sin(a)*r,9.3+.8*(i%2))
+        parts.append(S.path([(cos(a)*.4,sin(a)*.4,4.7),mid,end],[.9,.62,.34]))
+        ends.append(end)
+    parts.append(S.path([(0,0,5),(.3,.2,8),(0,0,11)],[1,.7,.4]))
+    S.sculpt(J(*parts,k=.5),(-7,-7,0),(7,7,11.5),bark,1500,110)
+    lumps=[(Vector((x*1.08,y*1.08,z+.9)),Vector((3.3,3.3,2.2))) for x,y,z in ends]+[(Vector((0,0,12.6)),Vector((4.7,4.7,2.7))),(Vector((2.2,1.4,11.4)),Vector((4,4,2.4))),(Vector((-2.4,-1.2,11.2)),Vector((4,4,2.4)))]
+    for i,(c,r) in enumerate(lumps): ico(tuple(c),tuple(r*.86),'tleafD:foliage',1,.18,seed=i)
+    def inside(p,but):
+        return any(k!=but and sum(((p[j]-c[j])/(r[j]*.9))**2 for j in range(3))<1 for k,(c,r) in enumerate(lumps))
+    sets={}
+    for k,(c,r) in enumerate(lumps):
+        n=46
+        for i in range(n):
+            z=1-2*(i+.5)/n
+            a=i*2.39996+k
+            way=Vector((cos(a)*(1-z*z)**.5,sin(a)*(1-z*z)**.5,z))
+            at_=c+Vector((way[j]*r[j]*.9 for j in range(3)))
+            if inside(at_,k): continue
+            side=way.cross(Vector((0,0,1)))
+            side=side.normalized() if side.length>.05 else Vector((1,0,0))
+            up=side.cross(way).normalized()
+            for j in range(6):
+                q=j*pi/3+i
+                d=(side*cos(q)+up*sin(q)).normalized()
+                e=way.cross(d).normalized()
+                long=u(1.05,1.45)
+                base=at_+way*.12
+                tip=base+d*long+way*u(.05,.55)
+                m=base+d*long*.5+way*.42
+                name=pick(['tleaf:leaf','tleafL:leaf','tleafL:leaf','tleafD:leaf','pasture:leaf'])
+                bm=sets.setdefault(name,bmesh.new())
+                v=[bm.verts.new(x) for x in (base,m-e*long*.3,tip,m+e*long*.3)]
+                for tri in ((0,1,2),(0,2,3)):
+                    f=[v[t] for t in tri]
+                    if (f[1].co-f[0].co).cross(f[2].co-f[0].co).dot(way)<0: f.reverse()
+                    bm.faces.new(f)
+    for name,bm in sets.items(): kit.emit(bm,[name],20)
+    for k,(c,r) in enumerate(lumps[:6]):
+        for j,(turn,low) in enumerate(((-.45,-.25),(.5,.15),(.05,-.75))):
+            a=math.atan2(c.y,c.x)+turn
+            x,y,z=c.x+cos(a)*r.x*1.02,c.y+sin(a)*r.y*1.02,c.z+low*r.z
+            lathe([(0,-.55),(.42,-.52),(.72,-.05),(.66,.4),(.3,.62),(0,.5)],'tred:food',(x,y,z),n=8,angle=80)
+            sweep([(x,y,z+.5),(x+.05,y,z+.95)],[.07,.05],bark,4)
 
 def pumpkins():
     for x,y,r in [(0,.69,1.59),(-1.86,-1.24,1.11),(1.93,-1.22,.94)]:
