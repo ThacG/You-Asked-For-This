@@ -122,9 +122,17 @@ local function startIndex()
 			return
 		end
 		task.spawn(function()
-			local answer = Career.call("Page", id)
-			if answer.ok and type(answer.page) == "table" then
-				pages[id] = answer.page
+			task.wait(0.15) -- somebody who leafs through quickly only asks for the page they stop at
+			for _ = 1, 4 do
+				if view.at() ~= id or not view.panel.Visible then
+					return
+				end
+				local answer = Career.call("Page", id)
+				if answer.ok and type(answer.page) == "table" then
+					pages[id] = answer.page
+					break
+				end
+				task.wait(1.5) -- asked too often, or the store takes a breath
 			end
 			if view.at() == id then
 				view.draw(pages[id])

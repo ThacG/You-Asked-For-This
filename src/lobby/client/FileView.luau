@@ -23,7 +23,7 @@ local CENTER, LEFT = Enum.TextXAlignment.Center, Enum.TextXAlignment.Left
 local WORDS = OfficeText.File
 
 export type Profile = {
-	id: number, name: string, level: number, stars: number, rank: number, title: string?, stats: { [string]: any }, awards: { [string]: number },
+	id: number, name: string, level: number, stars: number, rank: string, title: string?, stats: { [string]: any }, awards: { [string]: number },
 	index: { have: number, of: number },
 }
 export type Act = { tab: (string) -> (), close: () -> () }
@@ -171,8 +171,12 @@ function FileView.new(gui: ScreenGui, act: Act): View
 			photo.Image = Avatars.photo(profile.id)
 			name.Text = profile.name:upper()
 			name.TextSize = Kit.size(name.Text, 162, 23)
-			local place = Levels.Ranks[profile.rank] or Levels.Ranks[1]
-			rank.Text = place.name:upper()
+			rank.Text = Levels.Ranks[1].name:upper()
+			for _, one in Levels.Ranks do
+				if one.id == profile.rank then
+					rank.Text = one.name:upper()
+				end
+			end
 			rank.TextSize = Kit.size(rank.Text, 134, 21)
 			level.Text = tostring(profile.level)
 			level.TextSize = Kit.size(level.Text, 76, 38)
@@ -250,7 +254,7 @@ function FileView.example(gui: ScreenGui, own: boolean?, id: number?): View
 		monster = "Kaiju", broken = 1870, photos = 9, tools = 45, awards = 63,
 	}
 	view.draw({
-		id = id or 1, name = "Pickle", level = 42, stars = if own then 0 else 3, rank = 5, stats = stats, awards = { Runner = 12, Breaker = 9, Rescuer = 7, Napper = 4, Untouched = 3, Lucky = 1, Snacker = 2 }, index = { have = 160, of = 410 },
+		id = id or 1, name = "Pickle", level = 42, stars = if own then 0 else 3, rank = "Senior", stats = stats, awards = { Runner = 12, Breaker = 9, Rescuer = 7, Napper = 4, Untouched = 3, Lucky = 1, Snacker = 2 }, index = { have = 160, of = 410 },
 	}, if own then { into = 1240, need = 2000 } else nil)
 	view.show(true)
 	return view

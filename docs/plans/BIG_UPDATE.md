@@ -9,27 +9,30 @@ It is worked through around the clock, with at most 5 helpers at once, until Tha
 | | Task | From | State |
 | --- | --- | --- | --- |
 | **Release 1** | **Repairs and quick wins** | | |
-| 1 | [Being teleported away from the capsule](#1-being-teleported-away) | Point 2 | Planned |
-| 2 | [See your own title](#2-your-own-title) | Point 4 | Planned |
-| 3 | [A real tornado](#3-a-real-tornado) | Point 1 | Planned |
-| 4 | [Tools that belong to the objective](#4-tools-for-every-objective) | Point 3 | Planned |
-| 5 | [Best finds: the item, and only for who picked it up first](#5-best-finds) | Point 6 | Planned |
-| 6 | [See where players quit](#6-see-where-players-quit) | Idea 3 | Planned |
+| 1 | [Being teleported away from the capsule](#1-being-teleported-away) | Point 2 | Built, tested in Studio with one player |
+| 2 | [See your own title](#2-your-own-title) | Point 4 | In work |
+| 3 | [A real tornado](#3-a-real-tornado) | Point 1 | Built, tried in Studio outdoors. Sounds missing |
+| 4 | [Tools that belong to the objective](#4-tools-for-every-objective) | Point 3 | Built, tried in Studio with one player. Models missing |
+| 5 | [Best finds: the item, and only for who picked it up first](#5-best-finds) | Point 6 | Saved and counted. The board has to show the item |
+| 6 | [See where players quit](#6-see-where-players-quit) | Idea 3 | Built, not seen in the published game |
 | **Release 2** | **Owning and growing** | | |
-| 7 | [Inventory without a limit](#7-inventory) | Point 4b | Planned |
-| 8 | [Index](#8-index) | Idea 5, point 5 | Planned |
-| 9 | [Levels, ranks and rewards](#9-levels-and-ranks) | Idea 6 | Planned |
-| 10 | [Player profile](#10-player-profile) | Point 7 | Planned |
-| 11 | [Funny crew awards](#11-crew-awards) | Idea 7 | Planned |
+| 7 | [Inventory without a limit](#7-inventory) | Point 4b | Built, tried with 1,240 things |
+| 8 | [Index](#8-index) | Idea 5, point 5 | Built, tried. Portraits of the monsters missing |
+| 9 | [Levels, ranks and rewards](#9-levels-and-ranks) | Idea 6 | Saved and counted. Bar and celebration missing |
+| 10 | [Player profile](#10-player-profile) | Point 7 | Built, tried |
+| 11 | [Funny crew awards](#11-crew-awards) | Idea 7 | Counted. Not shown after a run yet |
+| 17 | [A sound for every button and screen](#17-sounds-for-every-screen) | Added by Thac | In work |
+| 18 | [Daily rewards and playtime rewards](#18-daily-and-playtime-rewards) | Added by Thac | In work |
+| 19 | [Buttons where other games have them](#19-where-the-buttons-are) | Added by Thac | In work |
 | **Release 3** | **The lobby comes alive** | | |
 | 12 | [Tutorial with the boss](#12-tutorial-with-the-boss) | Idea 2 | Planned |
 | 13 | [16 offices to show your items](#13-sixteen-offices) | Idea 8 | Planned |
-| 14 | [Contract of the day](#14-contract-of-the-day) | Idea 4 | Planned |
+| 14 | [Contract of the day](#14-contract-of-the-day) | Idea 4 | Rules and saving built. Button and board missing |
 | **Release 4** | **More to do in a contract** | | |
 | 15 | [Side jobs, locks, tools and trophies](#15-side-jobs-and-locks) | Idea 1 | Planned |
 | **Then** | **Without an end, until Thac says stop** | | |
-| 0 | [Sounds below 8](#0-sounds-below-8), beside everything else | Thac | Planned |
-| 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | Planned |
+| 0 | [Sounds below 8](#0-sounds-below-8), beside everything else | Thac | In work |
+| 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | In work, the held back words first |
 
 Left out, as Thac said: something to do while down (idea 9) and the weekly event (idea 10).
 
@@ -225,6 +228,47 @@ First what is half done, then new words. Everything gets a difficulty, something
 
 Words that real players typed and the game did not know come before this list, as soon as that count is switched on.
 
+### 17. Sounds for every screen
+
+Every part of every screen answers with a sound, in the lobby and in a run. One module does it for all buttons, so a new screen has sounds without extra work.
+
+| What you do | What you hear |
+| --- | --- |
+| Point at a button, press it, press one that is greyed out | Soft paper tick, a press on card, a dull thud |
+| Open and close a screen | What it is made of: the box, the ring binder, the staff file, the catalogue, the clipboard |
+| Turn a page or change a tab in the index | A page turning, a tab being pulled |
+| Lock, unlock, put on show, take down | A padlock, a pin in the wall |
+| Pick things to sell, sell them | A pencil tick, coins and the till |
+| Switches, sliders, typing, scrolling | A light switch, small clicks, a typewriter key, paper sliding |
+| Rewards, a new level, a new entry in the index, something that does not work | A sound of their own |
+
+Many sounds have several versions, so they do not get on your nerves. They follow the slider for effects.
+
+### 18. Daily and playtime rewards
+
+It is the **time clock** of the office, with one button on the right side of the lobby.
+
+- **Punch in:** one stamp a day on a card with 7 days. The rewards grow until day 7, then a new card begins. A missed day never takes the card away.
+- **Overtime:** 8 parcels for the time played today, after 5, 10, 20, 30, 45, 60, 90 and 120 minutes. The lobby and runs both count, and changing places loses nothing.
+- **What is inside:** game money, experience, supplies, and on day 7 something for your office. Nothing costs Robux and nothing is random.
+- The card shows by itself once a day, and the button has a red dot when something is ready.
+- This is not the streak of the contract of the day. That one is for playing the contract.
+
+### 19. Where the buttons are
+
+Today everything hangs at the top right. Looked up on 1 January 2027: Roblox's own [design guide](https://create.roblox.com/docs/production/game-design/ui-ux-design) and [thumb zones](https://create.roblox.com/docs/ui/position-and-size), Fortnite's [guide for phones](https://dev.epicgames.com/documentation/fortnite/designing-for-mobile-in-fortnite), and where guides send players for the buttons of known Roblox games, which is mostly the left edge.
+
+| Where | What |
+| --- | --- |
+| Left edge, half height | Shop, items, index, profile. Large, with their name below |
+| Above them | Money |
+| Right edge, half height | Time clock with a countdown, contract of the day, invite friends |
+| Lower edge, middle | Level bar with your rank |
+| Top right | Only the settings and the boards |
+| Both lower corners | Nothing, because thumbs are there on a phone |
+
+On a phone the buttons are smaller and closer to the thumbs. While a screen is open they step aside. The keys and controller buttons stay.
+
 ## Order and why
 
 - **The repairs come first,** because they spoil rounds today. The counting of task 6 goes with them, so we can compare before and after.
@@ -260,3 +304,6 @@ Words that real players typed and the game did not know come before this list, a
 | When | What |
 | --- | --- |
 | 1 January 2027 | List written and approved by Thac. 121,000 ElevenLabs credits are there, so sounds and pictures do not have to wait |
+| 1 January 2027 | Tasks 1, 3 and 4 built and tried. Saving and counting for tasks 5 to 11 and 14 merged. Items, index, staff file and the buyer's new screen work with 1,240 things. **Release 1 and 2 go out together**, because they share the saved data |
+| 1 January 2027 | **Found on the way:** the published game only ever finds 14 kinds of items, because the other finished models were never put into the file. The lobby shows those 14 with the wrong picture. The extra pocket from the shop was lost after the first contract. All three are repaired for the next release |
+| 1 January 2027 | Thac added tasks 17 to 19 |
