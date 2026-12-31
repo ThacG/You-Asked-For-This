@@ -288,7 +288,7 @@ function carried.Hot(now, clock, player, _, dt)
 	elseif heat >= now.row.holds then
 		now.busy[player] = clock + now.row.rest
 		if TrickService.Hit then
-			TrickService.Hit(player, now.row.hurts, "HotPotato")
+			TrickService.Hit(player, now.row.hurts, "TooHot")
 		end
 		if TrickService.Drop then
 			TrickService.Drop(player)

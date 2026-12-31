@@ -45,63 +45,132 @@ PINK, DEEP, VIOLET, BLUE, GREEN, YELLOW, ORANGE = "pink:paper", "berry:paper", "
 CREAM, HOOF, ROPE = "cream:paper", "trunk:paper", "tan:canvas"
 BANDS = ((1.64, DEEP), (1.85, VIOLET), (2.06, BLUE), (2.28, GREEN), (2.5, YELLOW), (2.73, ORANGE))
 RING = Vector((.12, 0, 3.2))
-BARREL = S.join(B((.22, 0, 2.4), (1.22, 1.04, .92)), B((-.5, 0, 2.48), (.84, .94, .82)), k=.4)
+BARREL = S.join(B((.22, 0, 2.38), (1.22, 1.06, 1.02)), B((-.5, 0, 2.46), (.84, .96, .92)), k=.4)
 NECK_ = P([(-.72, 0, 2.6), (-.95, -.06, 3.5)], [.55, .44])
-HEAD_ = B((-1.02, -.1, 3.7), (.66, .62, .6))
-HOLE = Vector((.78, -.72, 2.25))
+HEAD_ = B((-1.02, -.1, 3.72), (.69, .66, .64))
+HOLE = Vector((.64, -.82, 2.42))
+HOLE_R = Vector((1.0, .92, .86))
+EYES = tuple(Vector((-1.02, -.1, 3.86)) + unit(w) * .68 for w in ((-.28, -1, .05), (-.28, 1, .05)))
+MUZZLE = Vector((-1.56, -.3, 3.48))
 
 
-def flap(form, hit, long, wide, m, out=.065):
-    """One tongue of fringe paper, one quad: it starts on the skin and hangs down, its tip stands off a little."""
+def torn(q):
+    """The hole: an ellipsoid with a jagged rim."""
+    d = (q - np.array(HOLE, np.float32)) / np.array(HOLE_R, np.float32)
+    r = np.linalg.norm(d, axis=1)
+    a = np.arctan2(d[:, 2], d[:, 0])
+    saw = lambda f, o: 2 * np.abs((a * f / (2 * pi) + o) % 1 - .5)
+    return (r - 1 - .17 * (saw(7, .1) - .5) - .12 * (saw(13, .4) - .5)) * .85
+
+
+def band(p):
+    """The colour of the paper at a place: pink head and neck, then the rainbow down the body."""
+    if p[0] < -.42 and p[2] > 2.72:
+        return PINK
+    return next((m for z, m in ((1.86, VIOLET), (2.14, BLUE), (2.45, GREEN), (2.86, YELLOW), (9, ORANGE)) if p[2] < z))
+
+
+def tab(form, hit, long, wide, m, rr, flow=None):
+    """One cut strip of crepe paper: tucked in at the top, the lower end bent off the body."""
     n = normal(form, hit)
     p = Vector(hit)
-    d = Vector((0, 0, -1)) - n * -n.z
+    d = Vector(flow) if flow else Vector((0, 0, -1))
+    d -= n * d.dot(n)
     if d.length < .2:
-        d = Vector((n.x, n.y, -.2))
+        d = Vector((p.x, p.y, -.3))
+        d -= n * d.dot(n)
     d.normalize()
     side = d.cross(n).normalized()
-    a, t = p - n * .036, p + d * long + n * out
-    f = [a - side * wide / 2, a + side * wide / 2, t + side * wide * .43, t - side * wide * .43 - d * .025]
-    if (f[1] - f[0]).cross(f[2] - f[0]).dot(n) < 0:
-        f = f[::-1]
-    mesh([f], m, 70)
+    out = rr.uniform(.05, .1)
+    long *= rr.uniform(.86, 1.14)
+    top = p - d * .03 + n * .014
+    mid = p + d * long * .62 + n * out * .55
+    tip = p + d * long + n * out + side * rr.uniform(-.03, .03)
+    rows = [(top, wide / 2), (mid, wide * .49), (tip, wide * .34)]
+    for (c0, w0), (c1, w1) in zip(rows, rows[1:]):
+        f = [c0 - side * w0, c0 + side * w0, c1 + side * w1, c1 - side * w1]
+        if (f[1] - f[0]).cross(f[2] - f[0]).dot(n) < 0:
+            f = f[::-1]
+        mesh([f], m, 70)
 
 
-def fringe(form, centre, high, count, long, wide, colour, skip=None, seed=1, a0=0):
-    """A row of fringe all around at one height. centre(a) gives the point inside that the ray aims at."""
-    rr = random.Random(seed)
-    for i in range(count):
-        a = 2 * pi * (i + a0) / count
-        c = Vector(centre(a))
+def rows_of(form, cx, cy, z, gap, shift):
+    """Evenly spaced places around a form at one height."""
+    pts = []
+    for i in range(73):
+        a = 2 * pi * i / 72
         d = Vector((sin(a), -cos(a), 0))
-        hit = S.touch(form, tuple(c + d * 3), tuple(-d), 3.2)
-        if not hit or (skip and skip(Vector(hit))):
-            continue
-        flap(form, hit, long * rr.uniform(.9, 1.15), wide, DEEP if colour == PINK and i % 3 == 0 else colour)
+        hit = S.touch(form, tuple(Vector((cx, cy, z)) + d * 3), tuple(-d), 3.2)
+        pts.append(Vector(hit) if hit else None)
+    run_ = [0.]
+    for p, q in zip(pts, pts[1:]):
+        run_.append(run_[-1] + ((q - p).length if p and q else 0))
+    count = max(1, round(run_[-1] / gap))
+    step, j = run_[-1] / count, 0
+    for k in range(count):
+        s = (k + shift) * step
+        while j < 71 and run_[j + 1] < s:
+            j += 1
+        if pts[j] and pts[j + 1]:
+            p = pts[j].lerp(pts[j + 1], (s - run_[j]) / max(1e-6, run_[j + 1] - run_[j]))
+            d = Vector((p.x - cx, p.y - cy, 0)).normalized()
+            hit = S.touch(form, tuple(p + d * .4), tuple(-d), 1.0)
+            if hit:
+                yield Vector(hit)
 
 
 def llama_hide(open_):
     skin_ = S.join(BARREL, NECK_, HEAD_, k=.14)
+    whole = skin_
     if open_:
-        hole = B(tuple(HOLE), (.95, .85, .85))
-        skin_ = S.cut(skin_, hole, k=.04)
-        clay(skin_, (-1.9, -1.1, 1.3), (1.6, 1.1, 4.45), PINK, 260, tones((lambda p: hole(p) - .03, "tan:canvas")), [lambda p: hole(p) - .03], 72)
+        skin_ = S.cut(skin_, torn, k=.02)
+        inside = lambda p: torn(p) - .03
+        clay(skin_, (-1.9, -1.15, 1.3), (1.6, 1.1, 4.45), PINK, 620, lambda q: "woodM:paper" if one(torn, q) < .03 else band(q), [inside], 72)
     else:
-        clay(skin_, (-1.9, -1.1, 1.3), (1.6, 1.1, 4.45), PINK, 340, None, (), 60)
-    gone = (lambda p: (p - HOLE).length < 1.08) if open_ else None
-    for k, (z, m) in enumerate(BANDS):
-        fringe(BARREL, lambda a, z=z: (-.03, 0, z), z, 55 if 0 < k < 5 else 44, .36, .205, m, gone, k, .5 * (k % 2))
-    for k, (z, n) in enumerate(((2.93, 34), (3.06, 30), (3.18, 26), (3.28, 18))):                                                  # the back
-        fringe(BARREL, lambda a, z=z: (-.03, 0, z), z, n * 2, .34, .21, PINK, lambda p: (gone and gone(p)), 9 + k, .5 * (k % 2))
-    for k, (z, n) in enumerate(((2.9, 16), (3.08, 15), (3.26, 15), (3.44, 14), (3.62, 14), (3.79, 14), (3.96, 13), (4.12, 11), (4.24, 8))):                                                  # the neck
-        cx = -.72 - .23 * min(1, (z - 2.6) / .9)
-        fringe(S.join(BARREL, NECK_, HEAD_, k=.14), lambda a, z=z, cx=cx: (cx, -.05, z), z, n * 2, .29, .19, PINK, lambda p: (p.x < -1.36 and 3.2 < p.z < 3.85) or (p.x < -.93 and 3.72 < p.z < 4.1 and abs(p.y + .1) > .39), 20 + k, .5 * (k % 2))
-    for x, y in ((-.95, -.1), (-.72, -.35), (-.72, .15), (-.55, -.12), (-1.2, -.3), (-1.2, .1)):                     # the top of the head
-        hit = S.touch(HEAD_, (x, y, 6), (0, 0, -1), 4)
-        if hit:
-            n = normal(HEAD_, hit)
-            p = Vector(hit) + n * .04
-            mesh([[p + Vector((-.17, -.16, -.03)), p + Vector((.0, -.2, .02)), p + Vector((.26, -.0, -.12)), p + Vector((0, .2, .02)), p + Vector((-.17, .16, -.03))]], PINK)
+        clay(skin_, (-1.9, -1.1, 1.3), (1.6, 1.1, 4.45), PINK, 420, band, (), 64)
+    rr = random.Random(3)
+
+    def bare(p, long):
+        q = Vector(p) - Vector((0, 0, long * .8))
+        if (Vector(p) - MUZZLE).length < .4 or (q - MUZZLE).length < .34:
+            return True
+        if any((Vector(p) - e).length < .34 or (q - e).length < .36 for e in EYES):
+            return True
+        return open_ and min(one(torn, p), one(torn, q)) < .04
+
+    def lay(hit, long, wide, flow=None):
+        m = band(hit)
+        if m == PINK and rr.random() < .28:
+            m = DEEP
+        if not bare(hit, long):
+            tab(whole, hit, long, wide, m, rr, flow)
+
+    z, k = 1.52, 0
+    while z < 3.14:                                                                          # the body
+        for p in rows_of(whole, -.03, 0, z, .2, .5 * (k % 2)):
+            if (p.x > -.62 or z < 2.66) and normal(whole, p).z < .86:
+                lay(p, .29, .2)
+        z, k = z + .158, k + 1
+    z = 2.62
+    while z < 4.26:                                                                          # the neck and the head
+        cx = -.72 - .3 * min(1, max(0, (z - 2.6) / 1.0))
+        for p in rows_of(whole, cx, -.07, z, .19, .5 * (k % 2)):
+            if p.x <= (-.45 if z < 3.3 else .2) and normal(whole, p).z < .86:
+                lay(p, .26, .19)
+        z, k = z + .15, k + 1
+    for i in range(20):                                                                      # the back, from above
+        x = -.62 + i * .105
+        for j in range(-6, 7):
+            y = j * .15 + (i % 2) * .075
+            hit = S.touch(BARREL, (x, y, 6), (0, 0, -1), 5)
+            if hit and normal(whole, hit).z >= .78 and one(NECK_, hit) > .06:
+                lay(Vector(hit), .27, .19, (.75, y * 1.6, -.2))
+    for i in range(-3, 4):                                                                   # the crown
+        for j in range(-3, 4):
+            x, y = -1.0 + i * .14, -.1 + j * .15 + (i % 2) * .07
+            hit = S.touch(HEAD_, (x, y, 6), (0, 0, -1), 4)
+            if hit and normal(HEAD_, hit).z >= .78:
+                lay(Vector(hit), .24, .18, (x + 1.25, (y + .1) * 1.6, -.2))
 
 
 def llama_face():
@@ -122,35 +191,48 @@ def llama_face():
     for s in SIDES:                                                                                                  # the ears
         base = Vector((-.82, s * .34 - .08, 4.12))
         with toward(base, (.12, s * .2, 1)):
-            out = [(-.22, 0), (-.25, .28), (-.12, .58), (0, .72), (.12, .58), (.25, .28), (.22, 0)]
+            out = [(x * 1.2, y * 1.14) for x, y in ((-.22, 0), (-.25, .28), (-.12, .58), (0, .72), (.12, .58), (.25, .28), (.22, 0))]
             plate(out, .13, PINK, (.065, 0, 0), (90, 0, 90), .035, 1)
-            plate([(x * .55, y * .72 + .08) for x, y in out], .03, CREAM, (-.075, 0, 0), (90, 0, 90), 0)
+            plate([(x * .55, y * .72 + .08) for x, y in out], .03, CREAM, (-.062, 0, 0), (90, 0, 90), 0)
 
 
 def llama_legs():
+    rr = random.Random(8)
     for x, y in ((-.55, -.42), (-.55, .42), (.68, -.42), (.68, .42)):
         lathe([(0, 1.02), (.26, 1.02), (.3, 1.45), (.34, 1.9), (0, 1.9)], PINK, (x, y, 0), n=9, angle=50)
-        lathe([(0, .82), (.27, .82), (.29, .9), (.27, 1.08), (0, 1.08)], HOOF, (x, y, 0), n=9, angle=50)
-        for z, m, turn in ((1.52, VIOLET, 0), (1.3, PINK, .5)):
-            for i in range(12):
-                a = 2 * pi * (i + turn) / 12
-                d = Vector((cos(a), sin(a), 0))
-                p = Vector((x, y, z)) + d * .3
-                t = Vector((-d.y, d.x, 0)) * .13
-                mesh([[p - t * .7 + d * .05 - Vector((0, 0, .3)), p + t * .7 + d * .05 - Vector((0, 0, .3)), p + t, p - t]], m)
+        lathe([(0, .82), (.24, .82), (.28, .86), (.29, .9), (.27, 1.08), (0, 1.08)], HOOF, (x, y, 0), n=10, angle=50)
+        for k, z in enumerate((1.62, 1.44, 1.27)):
+            r = .28 + .05 * (z - 1.05)
+            for i in range(11):
+                a = 2 * pi * (i + .5 * (k % 2)) / 11
+                d, t = Vector((cos(a), sin(a), 0)), Vector((-sin(a), cos(a), 0)) * .088
+                p = Vector((x, y, z)) + d * r
+                mid, tip = p + d * .045 - Vector((0, 0, .17)), p + d * rr.uniform(.06, .1) - Vector((0, 0, rr.uniform(.23, .29)))
+                m = DEEP if rr.random() < .28 else PINK
+                mesh([[p - t, mid - t, mid + t, p + t][::-1]], m, 70)
+                mesh([[mid - t, tip - t * .7, tip + t * .7, mid + t][::-1]], m, 70)
 
 
 def llama_tail():
+    rr = random.Random(4)
     for k, m in enumerate((VIOLET, BLUE, GREEN, YELLOW, ORANGE, PINK)):
         y = -.22 + .09 * k
         h = .11 * k
-        sweep(curve([(1.22, y * .6, 2.75), (1.55, y, 3.0 + h), (1.92, y * 1.2, 2.95 + h), (2.0 - .03 * k, y * 1.3, 2.55 + h * .6)], 2), [.09, .12, .12, .11, .09, .06, .02], m, 5)
+        line = curve([(1.22, y * .6, 2.75), (1.55, y, 3.0 + h), (1.92, y * 1.2, 2.95 + h), (2.0 - .03 * k, y * 1.3, 2.55 + h * .6)], 2)
+        sweep(line, [.09, .13, .14, .13, .11, .08, .02], m, 5)
+        for p in [Vector(q) for q in line][2:]:
+            for s in SIDES:
+                a = p + Vector((0, s * .09, .03))
+                tip = a + Vector((rr.uniform(-.02, .14), s * rr.uniform(.05, .12), -rr.uniform(.18, .3)))
+                u = Vector((.085, 0, .03))
+                f = [a - u, tip - u * .6, tip + u * .6, a + u]
+                mesh([f if (f[1] - f[0]).cross(f[2] - f[0]).y * s > 0 else f[::-1]], m, 70)
 
 
 def hanger(end):
     torus(tuple(RING + Vector((0, 0, .1))), .14, .045, "gunmetal:metal", (90, 0, 0), 12, 5)
     a, b = RING + Vector((0, 0, .2)), Vector(end)
-    rope([a.lerp(b, i / 24) for i in range(25)], .085, ROPE, .7, 6)
+    rope([a.lerp(b, i / 24) for i in range(25)], .11, ROPE, .7, 6)
     for p in (a, b):
         lathe([(0, -.1), (.12, -.07), (.13, .07), (0, .1)], ROPE, tuple(p), n=8)
 
@@ -164,48 +246,86 @@ def llama():
 SWEET_COLOURS = ("red:plastic", "yellow:plastic", "blue:plastic", "green:plastic", "orange:plastic", "violet:plastic")
 
 
+def sweet(c, kind, m, rr, big=1.0):
+    """Four kinds of sweet: a ball, a wrapped twist, a flat coin and a gumdrop."""
+    c = Vector(c)
+    turn = (rr.uniform(-40, 40), rr.uniform(-40, 40), rr.uniform(0, 180))
+    with at(tuple(c), turn, big):
+        if kind == 0:
+            ball((0, 0, 0), (.21, .21, .21), m, n=8)
+        elif kind == 1:
+            ball((0, 0, 0), (.3, .19, .19), m, n=7)
+            for s in SIDES:
+                lathe([(0, 0), (.04, .02), (.14, .17), (0, .12)], CREAM if m.startswith(("red", "blue")) else m, (s * .13, 0, 0), (0, s * 90, 0), n=5, angle=40)
+        elif kind == 2:
+            lathe([(0, -.05), (.13, -.05), (.155, 0), (.13, .05), (0, .05)], "yellow:metal", n=9, angle=50)
+        else:
+            lathe([(0, -.1), (.13, -.1), (.115, .02), (.07, .09), (0, .11)], m, n=8, angle=60)
+
+
 def llama_open():
-    """Burst: the side is open, sweets sit inside and scraps lie under it. It has slumped on its rope."""
+    """Burst: the side is torn open, cardboard and paper curl outwards, sweets heap inside and spill onto the floor."""
     with at(tuple(RING), (0, 18, 0), 1.15):
         with at(tuple(-RING)):
             llama_hide(True), llama_face(), llama_legs(), llama_tail()
             rr = random.Random(5)
-            for i in range(24):                                                                                      # the sweets inside
-                c = HOLE + Vector((rr.uniform(-.42, .38), rr.uniform(.06, .36), -.52 + .26 * (i // 6) + rr.uniform(-.06, .08)))
-                ball(tuple(c), (.24, .18, .145), SWEET_COLOURS[i % 6], (rr.uniform(-40, 40), rr.uniform(-40, 40), rr.uniform(0, 180)), 6)
-            # Split kraft lining, ragged white core, curling dyed outer paper.
-            outward = normal(BARREL, HOLE)
-            u = Vector((0, 0, 1)).cross(outward).normalized()
-            v = outward.cross(u)
-            def edge(i, radius, depth):
-                a = 2 * pi * (i % 32) / 32
-                along = u * cos(a) + v * sin(a)
-                # Find the actual seam of the ellipsoidal cut with the round shell.
-                low, high = -.15, 1.4
-                for _ in range(10):
-                    t = (low + high) / 2
-                    d = along * cos(t) - outward * sin(t)
-                    q = HOLE + Vector((.95 * d.x, .85 * d.y, .85 * d.z))
-                    if one(BARREL, q) > 0:
-                        low = t
-                    else:
-                        high = t
-                return q + along * (radius - 1) * .72 - outward * (depth + .055)
+            whole = S.join(BARREL, NECK_, HEAD_, k=.14)
+            mid = Vector((.3, 0, 2.4))
+            out_ = normal(BARREL, S.touch(BARREL, tuple(HOLE + (HOLE - mid) * 3), tuple((mid - HOLE).normalized()), 6))
+            u = Vector((0, 0, 1)).cross(out_).normalized()
+            v = out_.cross(u)
 
-            for i in range(32):
-                k = rr.uniform(.63, .8) if i % 2 else rr.uniform(.87, .99)
-                j = i + 1
-                for layer, material in enumerate(("woodM:paper", ROPE, CREAM)):
-                    h = -.035 - .043 * layer
-                    mesh([[edge(i, 1.13, .14), edge(j, 1.13, .14), edge(j, .92, h - .03),
-                           edge(i + .45, k + layer * .05, h - .12), edge(i, .92, h - .03)]], material)
-                if i in (1, 4, 9, 15, 18, 21, 26, 30):
-                    colour = BANDS[min(5, max(0, int((edge(i, 1, 0).z - 1.56) / .22)))][1]
-                    row = [[edge(t, r, y) for t in (i, i + 1.35)] for r, y in
-                           ((1.15, .14), (.98, -.15), (.94, -.26), (1.04, -.33), (1.11, -.29))]
-                    sheet(row, .018, colour, ROPE)
-    for i, (x, y) in enumerate(((.6, -.95), (1.05, -.75), (1.3, -1.05))):                                            # some have fallen out
-        ball((x, y, .16), (.24, .18, .16), SWEET_COLOURS[(i * 2) % 6], (0, 0, 40 * i), 6)
+            def seam(a):
+                """Where the rim of the hole runs over the skin, a in turns."""
+                along = u * cos(2 * pi * a) + v * sin(2 * pi * a)
+                low, high = 0., 1.9
+                for _ in range(11):
+                    t = (low + high) / 2
+                    d = (HOLE + along * t - mid).normalized()
+                    q = Vector(S.touch(whole, tuple(mid + d * 3.5), tuple(-d), 4))
+                    low, high = (t, high) if one(torn, q) < 0 else (low, t)
+                n = normal(whole, q)
+                away = q - HOLE
+                away = (away - n * away.dot(n)).normalized()
+                return q, n, away
+
+            N = 30
+            rim = [seam(i / N) for i in range(N)]
+            for i in range(N):                                                               # the torn cardboard lip
+                (p, n, w), (q, m_, x) = rim[i], rim[(i + 1) % N]
+                lift, deep = rr.uniform(.02, .11), rr.uniform(.1, .2)
+                peak = (p + q) / 2 - (w + x) / 2 * (deep + .07) + (n + m_) / 2 * lift
+                sheet([[p + w * .03 + n * .02, q + x * .03 + m_ * .02], [p - w * .14 + n * .045, q - x * .14 + m_ * .045]], .07, "tan:canvas", CREAM)
+                mesh([[p - w * .14 + n * .065, peak, q - x * .14 + m_ * .065]], "tan:canvas" if i % 3 else CREAM)
+                mesh([[q - x * .14 + m_ * .045, peak, p - w * .14 + n * .045]], "woodM:paper")
+            for i in range(19):                                                              # paper curling outwards
+                p, n, w = seam((i + rr.uniform(-.2, .2)) / 19)
+                side = w.cross(n).normalized() * rr.uniform(.1, .16)
+                long = rr.uniform(.32, .55)
+                m = band(p)
+                path_ = ((-.04, .02, .9), (long * .45, .13, 1.0), (long * .72, .28, .9), (long * .58, .4, .7), (long * .38, .38, .45))
+                sheet([[p + w * a + n * b - side * s, p + w * a + n * b + side * s] for a, b, s in path_], .016, DEEP if m == PINK and i % 2 else m, ROPE)
+            for i, a in enumerate((.66, .71, .76, .81, .87)):                                  # streamers hanging from the lower rim
+                p, n, w = seam(a)
+                side = w.cross(n).normalized() * .075
+                long = rr.uniform(.45, .85)
+                path_ = (p, p + n * .16 - Vector((0, 0, .08)), p + n * .2 - Vector((0, 0, long * .55)),
+                         p + n * .14 - Vector((rr.uniform(-.1, .1), 0, long)))
+                sheet([[c - side, c + side] for c in path_], .016, BANDS[(i + 1) % 6][1], ROPE)
+            kinds = 0
+            for row, (dz, count, deep) in enumerate(((-.58, 4, .4), (-.56, 5, .2), (-.43, 6, .44), (-.38, 5, .24), (-.24, 5, .48), (-.08, 3, .54))):   # the heap inside
+                for i in range(count):
+                    x = (i - (count - 1) / 2) * .22 + rr.uniform(-.05, .05)
+                    c = HOLE + Vector((x * .94, .17 + deep + rr.uniform(-.04, .05), dz + rr.uniform(-.05, .05) - .03 * abs(x)))
+                    sweet(c, (1, 0, 1, 3, 2, 1, 3)[kinds % 7], SWEET_COLOURS[(kinds * 5 + row) % 6], rr)
+                    kinds += 1
+            for i, a in enumerate((.70, .745, .79)):                                           # over the edge
+                p, n, w = seam(a)
+                sweet(p + n * .07 + Vector((0, 0, .06)), i % 2, SWEET_COLOURS[(i * 2 + 1) % 6], rr)
+    rr = random.Random(9)
+    for i, (x, y, z) in enumerate(((.45, -.95, 0), (.82, -1.12, 0), (1.12, -.82, 0), (1.42, -1.1, 0), (.95, -.72, 0), (.68, -.78, 0),
+                                   (1.3, -.66, 0), (.82, -.9, .2), (1.08, -.95, .19), (.55, -1.28, 0), (1.72, -.8, 0), (.18, -1.05, 0))):   # spilt
+        sweet((x, y, .13 + z), i % 4, SWEET_COLOURS[(i * 5) % 6], rr, 1.05)
     hanger((0, 0, 5.82))
     rr = random.Random(11)
     for i in range(12):                                                                                              # scraps on the floor
