@@ -90,13 +90,11 @@ def state(name, row=None):
     if not row.get("heard") or row["heard"]["stamp"] != now:
         return "FAIL", None, "not heard yet"
     got, judge = score(row["heard"]["marks"]), row.get("judge")
-    if judge and judge["stamp"] == now:                           # Codex or Antigravity, judge.py. What was measured can still fail it.
+    if judge and judge["stamp"] == now and judge.get("listened"):  # Astra has heard it, hearing.py. What was measured can still fail it.
         solid = min(row["heard"]["marks"][m] for m in ("loud", "clean"))
         got = judge["mark"] if solid >= TARGET - 1 else min(judge["mark"], solid)
         return "PASS" if got >= TARGET else "FAIL", got, f"{judge['by']}: {judge['improve'] if got < TARGET else judge['good']}"
-    if row["kind"] == "music" and got >= TARGET:
-        return "EAR", None, "; ".join([*row["heard"]["faults"], "judge.py or a person has to say whether it is good"])
-    return "PASS" if got >= TARGET else "FAIL", got, "; ".join(row["heard"]["faults"])
+    return "FAIL", None, "; ".join([*row["heard"]["faults"], "the judge has not heard it yet, hearing.py"])
 
 
 def old(name, row, at=None):

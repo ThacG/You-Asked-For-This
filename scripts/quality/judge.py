@@ -1,4 +1,5 @@
-"""Codex (gpt-6.3-astra) rates sounds, effects and music, and says what is good and what to improve. Antigravity takes over when Codex has nothing left.
+"""A free first look at sounds by Codex (gpt-6.3-astra), from a picture of them. The rating that counts is hearing.py, where the same model really hears.
+Antigravity takes over when Codex has nothing left.
 
     python scripts/quality/judge.py DinosaurRoar MusicShop          up to 8 at once, rated in one go
     python scripts/quality/judge.py DinosaurRoar --by antigravity   ask the second one on purpose

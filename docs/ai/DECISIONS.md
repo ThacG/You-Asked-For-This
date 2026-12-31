@@ -4,6 +4,10 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2027-01-01 | A sound passes only when Astra has heard it: scripts/quality/hearing.py sends it through ElevenLabs as the sound of a black video. Marks from a picture of a sound no longer pass anything. | Thac pointed out that Astra can listen. Many marks from pictures were wrong. |
+| 2027-01-01 | A run is over when its last player leaves. No way back, no second try, it counts as failed. | Requested by Thac |
+| 2027-01-01 | Lobby panels have no wash behind them. Only the paper takes clicks, and the room stays bright. | Requested by Thac |
+| 2027-01-01 | Passes can be given to others, in the server or by name or user ID, through one developer product per pass. A gift that cannot arrive becomes a credit, never lost. | Requested by Thac |
 | 2026-12-31 | Whoever builds something no longer gives it its last mark alone. Somebody who did not build it looks at new captures beside the picture before it counts as passed. | An independent review found marks of maps that had gone up without a visible change. They were taken back and the places repaired |
 | 2026-12-31 | Floors: a real place gets the floors it has in real life, up or down. Which one has how many stands in [game rules](../GAME_RULES.md#floors-and-time). | Thac's rule |
 | 2026-12-31 | A map can have two or more floors. How many is decided in its brief, by what makes sense for the real place, and entered in `Places.Floors`. The time of a contract follows how complex the map is. | Thac's rule |

@@ -38,7 +38,8 @@ The `claude` command is not on PATH. The VS Code extension bundles it. After a p
 | --- | --- |
 | scripts/quality/ears.py | CLAP, a free listener on this computer. It says how well a sound fits words. It lives in assets/.local/Tools/ears. |
 | scripts/quality/sounds.py | The rating of sounds and music, see the [quality gate](../QUALITY_GATE.md) |
-| scripts/quality/judge.py | Codex rates sounds and music and says what to improve, Antigravity is the fallback |
+| scripts/quality/hearing.py | gpt-6.3-astra hears sounds and music through ElevenLabs and rates them. This mark counts. |
+| scripts/quality/judge.py | A free first look by Codex from a picture of the sound. Passes nothing. |
 | scripts/audio/mix.py | Layers takes, changes pitch, adds bass and echo, and brings files to one loudness. `music` does a whole folder in stereo. |
 
 `lune run scripts/luau/compile` compiles every script. It finds broken syntax that selene overlooks.

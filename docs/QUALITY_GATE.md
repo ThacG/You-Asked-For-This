@@ -83,11 +83,11 @@ A program on this computer, CLAP, listens to every file and says how well it fit
 
 1. Write down what it should sound like: `python scripts/quality/sounds.py add BearRoar kind=sound words="a grizzly bear roaring" kin="a cow mooing; a lion roaring" scary=1`. The kin are what it must not be mistaken for.
 2. `python scripts/quality/sounds.py hear BearRoar` measures and rates it. It names what is wrong, such as too quiet, or closer to a cow than to a bear.
-3. `python scripts/quality/judge.py BearRoar` asks Codex for marks, what is good, what to improve and a prompt for the next take. This is the rating that counts, for music too. When Codex has nothing left, the script asks Antigravity. What was measured as too quiet, cut off or distorted still fails it.
+3. `python scripts/quality/hearing.py tape OUT BearRoar` packs the sound into a black video that gpt-6.3-astra hears through ElevenLabs. It gives the marks, what is good and what to improve. **This is the rating that counts, for music too** (Thac, 1 January 2027). The steps are at the top of the script. A short sound costs about 5 credits, a room or music about 25. New takes are heard with `try` and `read` before one of them goes into the game.
 4. Below the target: change what the judge named. Draw new takes in ElevenLabs, or layer and level them with scripts/audio/mix.py, then do steps 2 and 3 again.
 5. Somebody who listened gives the last word: `python scripts/quality/sounds.py ear BearRoar 9 "deep and close" by=Thac`.
 
-**What the judge can hear:** Codex cannot be sent sound. It judges from a picture of the loudness and pitches, the measurements and the brief, so it is good at weight, length, gaps and noise and weaker at taste. Antigravity gets the file itself, but its weekly allowance is small. On 30 December 2026 Codex gave the dinosaur roar 8.0 where Thac had said good, and a monkey that hisses 4.0.
+**What the judge can hear:** the Codex program takes only pictures, but the same model hears the sound of a video. In the first round on 1 January 2027 it heard all 254 sounds, and 169 were below 8, many of them passed before by a picture of their loudness. So judge.py, which rates from such a picture, is only a free first look and its mark never passes a sound. The request says do not be kind, is never softened, and the same file is never sent again in the hope of a better mark. A mark by Thac or Mint (sounds.py ear) always counts more.
 
 `python scripts/quality/sounds.py` lists everything. Sounds made before this rule are marked OLD and stay until they are replaced. Never use Thac's Google plan to listen to files in bulk. That used up a whole week of drawings on 30 December 2026.
 
