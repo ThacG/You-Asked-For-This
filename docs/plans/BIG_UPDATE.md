@@ -1,8 +1,8 @@
 # The big update
 
-Thac's list of 1 January 2027, put together from the ideas Thac picked (1 to 8) and Thac's own list of points. **State: waiting for Thac's review. Nothing here has been started.**
+Thac's list of 1 January 2027, put together from the ideas Thac picked (1 to 8) and Thac's own list of points. **State: approved by Thac on 1 January 2027 and in work.**
 
-After Thac's yes it is worked through around the clock, with at most 5 helpers at once, until Thac says stop. Everything keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate of 8, all ages, the server decides, tests before a release. Numbers below are proposals and can be changed in one place later.
+It is worked through around the clock, with at most 5 helpers at once, until Thac says stop. `/stop` then finishes the piece in progress, saves everything and gives a summary. Everything keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate of 8, all ages, the server decides, tests before a release. Numbers below are proposals and can be changed in one place later.
 
 ## The whole list
 
@@ -28,11 +28,23 @@ After Thac's yes it is worked through around the clock, with at most 5 helpers a
 | **Release 4** | **More to do in a contract** | | |
 | 15 | [Side jobs, locks, tools and trophies](#15-side-jobs-and-locks) | Idea 1 | Planned |
 | **Then** | **Without an end, until Thac says stop** | | |
+| 0 | [Sounds below 8](#0-sounds-below-8), beside everything else | Thac | Planned |
 | 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | Planned |
 
 Left out, as Thac said: something to do while down (idea 9) and the weekly event (idea 10).
 
 ## What each task means
+
+### 0. Sounds below 8
+
+107 sounds are below 8 by ear, and most places have no closing sound of their own. There are 121,000 ElevenLabs credits until the start of February. Every sound is made again until it passes the average of three hearings by Astra. Thac uploads the finished pack by hand.
+
+| Credits | For |
+| --- | --- |
+| 45,000 | Sounds, new takes and hearings |
+| 45,000 | Pictures, about 200 credits each |
+| 10,000 | Music |
+| 21,000 | Kept back |
 
 ### 1. Being teleported away
 
@@ -223,12 +235,8 @@ Words that real players typed and the game did not know come before this list, a
 
 | What | Until when | What happens meanwhile |
 | --- | --- | --- |
-| **Astra** (makes and rates sounds) has 3% left this week | 6 January, 12:29 | The boss's mumble and all other sounds are described and connected, then made on that day |
-| **New pictures:** Google's allowance is used up, ElevenLabs has no credits | About 6 January, ElevenLabs about 12 January | Rules, saving and tests first. Screens use picture families that have passed. Models only where a picture exists |
 | **Claude's own limit** | Resets by itself | The work stops and goes on afterwards |
 | **This computer** | Always | It has to stay on, with VS Code open. Only one agent at a time can use Studio |
-
-So releases 1 and 2 come first in any case. The boss's figure, the offices and the 150 models need new pictures.
 
 ## What needs Thac
 
@@ -236,7 +244,7 @@ So releases 1 and 2 come first in any case. The boss's figure, the offices and t
 | --- | --- |
 | Now | A yes to this list, or changes |
 | After each release | Publish both places, one right after the other. I prepare the files and say which clicks |
-| From 6 January | Choose the boss from three pictures. Upload the sound pack by hand |
+| When they are ready | Choose the boss from three pictures. Upload the sound pack by hand |
 | Any time | A round on a real phone, and one with two real players |
 
 **Four choices I made.** They stay like this unless Thac changes them:
@@ -250,4 +258,4 @@ So releases 1 and 2 come first in any case. The boss's figure, the offices and t
 
 | When | What |
 | --- | --- |
-| 1 January 2027 | List written, waiting for review |
+| 1 January 2027 | List written and approved by Thac. 121,000 ElevenLabs credits are there, so sounds and pictures do not have to wait |
