@@ -1,6 +1,7 @@
 --!strict
 -- TIME CLOCK: the old punch clock of the office. On the left the card that gets one stamp a day, on the right the parcels for the time
 -- played today. Rules: src/common/shared/TimeCard.luau. Drawn in the paper of assets/previews/ui/Concept_Shop_A.png.
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local Common = ReplicatedStorage:WaitForChild("Common")
@@ -167,6 +168,13 @@ function ClockView.new(gui: ScreenGui, act: Act): View
 	local empty = Kit.text(panel, WORDS.Loading, 366, 210, 382, 80, 26, CUT.Ink, CENTER, Kit.HAND)
 	empty.TextWrapped, empty.Visible = true, false
 	local say = Kit.note(panel, 372, 344, 372)
+
+	Kit.keys(gui, panel, { [Enum.KeyCode.ButtonB] = act.close })
+	if Players.LocalPlayer then
+		Ui.focus(panel, function()
+			return punch.key
+		end)
+	end
 
 	local rewarded: { Reward }? = nil -- what the days show, so that the pictures are built once
 	local function clock(left: number, played: number)

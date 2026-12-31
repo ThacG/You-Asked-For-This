@@ -115,6 +115,12 @@ for id, hard in Difficulty.List.Task do
 		add("O", id, RunText.name(id), rare(hard), Objectives.List[id].line)
 	end
 end
+add = page("Catches", "Things to catch", "World")
+for id, hard in Difficulty.List.Target do
+	if not held("Target", id) then
+		add("C", id, RunText.name(id), rare(hard))
+	end
+end
 add = page("Problems", "Problems", "World")
 for id, hard in Difficulty.List.Twist do
 	if not held("Twist", id) then
@@ -136,7 +142,7 @@ if RunConfig.DepthOn then -- without the tools nothing leaves a trophy
 	end
 end
 
-for _, id in { "General", "Special", "Trophies", "@", "Mutations", "Monsters", "Objectives", "Problems", "Finds" } do
+for _, id in { "General", "Special", "Trophies", "@", "Mutations", "Monsters", "Catches", "Objectives", "Problems", "Finds" } do
 	for _, one in if id == "@" then places else { id } do
 		local new = pageOf[one]
 		if new and #new.entries > 0 then

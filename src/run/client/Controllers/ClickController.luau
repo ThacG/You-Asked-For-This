@@ -23,7 +23,7 @@ local SETS: { [string]: { number } } = {
 -- What each office screen sounds like when it opens and when it is put away.
 local SCREENS: { [string]: { string } } = {
 	Stuff = { "BoxOpen", "BoxClose" }, Sell = { "BoxOpen", "BoxClose" }, Index = { "BinderOpen", "BinderClose" }, File = { "FileOpen", "FileClose" }, Shop = { "CatalogOpen", "UiClose" },
-	Boards = { "ClipboardOpen", "UiClose" }, Clock = { "ClipboardOpen", "UiClose" }, Daily = { "ClipboardOpen", "UiClose" }, Settings = { "UiOpen", "UiClose" },
+	Boards = { "ClipboardOpen", "UiClose" }, Clock = { "ClipboardOpen", "UiClose" }, Daily = { "ClipboardOpen", "UiClose" }, Settings = { "UiOpen", "UiClose" }, Memo = { "PageFlip", "UiClose" },
 }
 local FAMILY = { Stuff = true, Index = true, File = true } -- from one to the other one only pulls a tab
 

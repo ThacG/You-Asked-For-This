@@ -140,6 +140,9 @@ function Tally.contract(everybody: { any }, sheet: any, won: boolean)
 		end
 		if won then
 			Tally.open(who, "O" .. (sheet.task or "Catch"))
+			if sheet.spec and sheet.spec.target then
+				Tally.open(who, "C" .. sheet.spec.target)
+			end
 			for _, twist in sheet.twists or {} do
 				Tally.open(who, "P" .. twist)
 			end

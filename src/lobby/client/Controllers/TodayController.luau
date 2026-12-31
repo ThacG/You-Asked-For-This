@@ -96,7 +96,7 @@ local function startClock(): Frame
 			me:GetAttributeChangedSignal("ClockPunch"):Wait()
 		end
 		task.wait(4)
-		while me:GetAttribute("InCinematic") or me:GetAttribute("PartyForm") or me:GetAttribute("OfficeScreen") or me:GetAttribute("Party") or me.PlayerGui:FindFirstChild("Loading") do
+		while me:GetAttribute("MemoDue") or me:GetAttribute("InCinematic") or me:GetAttribute("PartyForm") or me:GetAttribute("OfficeScreen") or me:GetAttribute("Party") or me.PlayerGui:FindFirstChild("Loading") do
 			task.wait(1)
 		end
 		if me:GetAttribute("ClockPunch") and Settings.of(me, "ClockCard") ~= false then

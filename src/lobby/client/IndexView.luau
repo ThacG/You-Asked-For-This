@@ -33,9 +33,33 @@ type Spot = { seen: Seen?, rank: number }
 -- The tabs along the upper edge, each opens the first page of its kind.
 local PARTS = {
 	{ page = "General", icon = "Box", color = CUT.Orange }, { page = "@", icon = "Map", color = CUT.Leaf }, { page = "Mutations", icon = "Sparkles", color = CUT.Lilac }, { page = "Monsters", icon = "Monster", color = CUT.Sky },
-	{ page = "Objectives", icon = "Paw", color = CUT.Mustard }, { page = "Problems", icon = "Flame", color = CUT.Coral }, { page = "Finds", icon = "Ghost", color = CUT.Teal },
+	{ page = "Catches", icon = "Paw", color = CUT.Orange }, { page = "Objectives", icon = "Contract", color = CUT.Mustard }, { page = "Problems", icon = "Flame", color = CUT.Coral }, { page = "Finds", icon = "Ghost", color = CUT.Teal },
 }
-local ICONS = { B = "Monster", O = "Paw", P = "Flame", F = "Ghost", T = "Cup", M = "Sparkles", I = "Box" }
+local ICONS = { B = "Monster", C = "Paw", O = "Contract", P = "Flame", F = "Ghost", T = "Cup", M = "Sparkles", I = "Box" }
+
+local OBJECTIVES = {
+	Photo = "Camera", Feed = "Burger", Pinata = "Broken", Catch = "Paw", Deliver = "Box", Wake = "Clock", Collect = "Bag", Guard = "Lifebuoy", Find = "Map", Rainbow = "Sparkles", Escort = "Steps", Swap = "Run", Assemble = "Wrench",
+}
+
+local PROBLEMS = {
+	Gold = "Coins", Speed = "Run", Slippery = "Spill", Overtime = "Clock", Swap = "Bag", Friendship = "Heart", Invisible = "Ghost", Double = "Monster", Birthday = "Burger", Dance = "Steps", Bubbles = "Sparkles",
+	GiantHeads = "Crown", LowGravity = "Mountain", Earthquake = "Broken", Lag = "Wrench", Tag = "Paw", Flood = "Lifebuoy", TrafficLight = "Calendar",
+}
+
+local function icon(entry: Index.Entry): string
+	return if entry.kind == "O" then (OBJECTIVES :: any)[entry.of] or ICONS.O elseif entry.kind == "P" then (PROBLEMS :: any)[entry.of] or ICONS.P else (ICONS :: any)[entry.kind]
+end
+
+-- The picture of an entry, for this screen and for others that show something new.
+function IndexView.picture(parent: Instance, entry: Index.Entry, at: UDim2, size: number)
+	if entry.kind == "I" or entry.kind == "T" or entry.kind == "M" then
+		local view = ItemCard.window(parent, 0, 0, size, size)
+		view.AnchorPoint, view.Position = Vector2.new(0.5, 0.5), at
+		ItemCard.fill(view, if entry.kind == "I" then entry.of elseif entry.kind == "T" then "Trophy" .. entry.of else "Mug", if entry.kind == "M" then { entry.of } else nil, 1.05)
+	elseif not ((entry.kind == "B" or entry.kind == "C") and Icons.being(parent, entry.of, at, size)) then
+		Icons.paper(parent, icon(entry), at, size)
+	end
+end
 
 local function part(page: any): number
 	for i, one in PARTS do
@@ -63,7 +87,7 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 	local parts: { Kit.Press } = {}
 	local open: (number) -> ()
 	for i, one in PARTS do
-		local key = Kit.press(panel, "", 214 + (i - 1) * 52, 42, 48, 52, one.color, CUT.Ink, 15, function()
+		local key = Kit.press(panel, "", 214 + (i - 1) * 50, 42, 46, 52, one.color, CUT.Ink, 15, function()
 			for number, page in Index.Pages do
 				if one.page == page.id or (one.page == "@" and page.group == "Places") then
 					open(number)
@@ -122,10 +146,10 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 				dark.Rotation = -2
 				Kit.text(dark, WORDS.Unknown, 0, 0, W - 34, H - 46, 26, CUT.White, CENTER, Kit.HAND)
 			elseif entry.kind ~= "I" and entry.kind ~= "T" and entry.kind ~= "M" then
-				if (entry.kind == "B" or entry.kind == "O") and Icons.being(cover, entry.of, UDim2.new(0.5, 0, 0, 38), 74) then
+				if (entry.kind == "B" or entry.kind == "C") and Icons.being(cover, entry.of, UDim2.new(0.5, 0, 0, 38), 74) then
 					return
 				end
-				Icons.paper(cover, (ICONS :: any)[entry.kind], UDim2.new(0.5, 0, 0, 28), 44)
+				Icons.paper(cover, icon(entry), UDim2.new(0.5, 0, 0, 28), 44)
 				local label = Kit.text(cover, entry.name:upper(), 3, 47, W - 12, 26, Kit.size(entry.name, W - 14, 14, 2), CUT.Ink, CENTER, Kit.COMIC)
 				label.TextWrapped, label.TextTruncate = true, Enum.TextTruncate.None
 			end
@@ -211,8 +235,8 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 				local row = Mutations.Rows[entry.of]
 				table.insert(list, { WORDS.Worth, `x{row.times}` })
 				table.insert(list, { WORDS.Chance, `1 IN {Kit.money(math.floor(1 / row.chance + 0.5)):gsub("%$", "")}` })
-			elseif not ((entry.kind == "B" or entry.kind == "O") and Icons.being(large, entry.of, UDim2.fromScale(0.5, 0.5), 118)) then
-				Icons.paper(large, (ICONS :: any)[entry.kind], UDim2.fromScale(0.5, 0.5), 104)
+			elseif not ((entry.kind == "B" or entry.kind == "C") and Icons.being(large, entry.of, UDim2.fromScale(0.5, 0.5), 118)) then
+				Icons.paper(large, icon(entry), UDim2.fromScale(0.5, 0.5), 104)
 			end
 			table.insert(list, { (WORDS.Count :: any)[entry.kind], tostring(seen.count) })
 			if (entry.kind == "I" or entry.kind == "T") and seen.best > 0 then

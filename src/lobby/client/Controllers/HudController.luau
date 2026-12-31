@@ -56,9 +56,15 @@ function HudController.Start()
 	end)
 	Career.follow(function(career)
 		hud.level(career)
-		local fresh = career.fresh
-		hud.news("Index", fresh ~= nil and type(fresh.entries) == "table" and #fresh.entries > 0)
 	end)
+	local function index()
+		if me:GetAttribute("OfficeScreen") == "Index" then
+			me:SetAttribute("IndexNew", nil) -- set by the memo
+		end
+		hud.news("Index", me:GetAttribute("IndexNew") == true)
+	end
+	me:GetAttributeChangedSignal("IndexNew"):Connect(index)
+	me:GetAttributeChangedSignal("OfficeScreen"):Connect(index)
 	local function daily()
 		hud.news("Daily", me:GetAttribute("DailyDone") == false)
 	end

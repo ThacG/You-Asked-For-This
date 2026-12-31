@@ -1,6 +1,7 @@
 --!strict
 -- CONTRACT OF THE DAY: today's sheet on the left, one's own days in a row, reward and best result on the right. What it is worth and what is
 -- on it comes from src/common/shared/Daily.luau. Drawn in the paper of assets/previews/ui/Concept_Shop_A.png.
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunText = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunText")) :: any
 local OfficeText = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("OfficeText"))
@@ -68,6 +69,13 @@ function DailyView.new(gui: ScreenGui, act: { close: () -> (), play: () -> () })
 	play.key.Name = "Play"
 	play.key:SetAttribute("Sfx", "ContractStamp")
 	local say = Kit.note(panel, 176, 404, 470)
+
+	Kit.keys(gui, panel, { [Enum.KeyCode.ButtonB] = act.close })
+	if Players.LocalPlayer then
+		Ui.focus(panel, function()
+			return play.key
+		end)
+	end
 
 	local function tick(seconds: number)
 		left.Text = WORDS.Left:format(ClockView.span(seconds))

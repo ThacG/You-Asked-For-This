@@ -78,7 +78,7 @@ return function(theatre: any, run: any, server: any, common: any, Party: any, Ro
 	-- What a run counts ----------------------------------------------------------------------------------------------------------------
 	local A, B = 11, 22
 	local function sheet(more: any?): any
-		local one = { depth = 1, hard = 4.5, spec = { location = "Desert" }, monster = { id = "Zombie" }, company = { "Ghost", "Zombie" }, task = "Photo", twists = { "Fog", "Wind" } }
+		local one = { depth = 1, hard = 4.5, spec = { location = "Desert", target = "Duck" }, monster = { id = "Zombie" }, company = { "Ghost", "Zombie" }, task = "Photo", twists = { "Fog", "Wind" } }
 		for key, value in more or {} do
 			(one :: any)[key] = value
 		end
@@ -92,7 +92,7 @@ return function(theatre: any, run: any, server: any, common: any, Party: any, Ro
 		eq(out["11"].xp, 133); eq(out["22"].xp, 100)
 		eq(out["11"].won, 1); eq(out["11"].lost, 1); eq(out["11"].places.Desert, 2)
 		eq(out["11"].index.BZombie[1], 2); eq(out["11"].index.BBear[1], 1); eq(out["22"].index.BBear, nil)
-		eq(out["11"].index.OPhoto[1], 1); eq(out["11"].index.PFog[1], 1); eq(out["11"].index.PWind[1], 1)
+		eq(out["11"].index.OPhoto[1], 1); eq(out["11"].index.CDuck[1], 1); eq(out["11"].index.PFog[1], 1); eq(out["11"].index.PWind[1], 1)
 	end)
 	test("a best find belongs to whoever picked it up first, wherever it lies at the end", function()
 		Tally.start(nil)

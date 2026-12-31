@@ -110,6 +110,23 @@ OfficeText.Daily = {
 	Walk = "Step on any capsule and choose DAILY.",
 }
 
+-- The memo after a run, with everything that is new.
+OfficeText.Memo = {
+	Title = "WHILE YOU WERE OUT",
+	To = "TO:",
+	Level = "LEVEL",
+	Up = "LEVEL UP!",
+	Promoted = "PROMOTED!",
+	From = "from level %d",
+	New = "NEW FOR YOU: %d",
+	Nothing = "Quiet day.\nThe plant is fine.",
+	Point = "Point at one to see what it is.",
+	Entry = "New in your index: %s",
+	Daily = "Contract of the day! Days in a row: %d",
+	More = "The rest is in your index and in the shop.",
+	Fine = "NICE!",
+}
+
 -- Everything one owns, and selling it at the buyer.
 OfficeText.Stuff = {
 	Title = "MY STUFF",
@@ -150,10 +167,10 @@ OfficeText.Index = {
 	Worth = "VALUE",
 	Chance = "CHANCE",
 	Prize = "PRIZE",
-	Count = { I = "FOUND", T = "FOUND", M = "FOUND", B = "MET", O = "DONE", P = "SURVIVED", F = "SEEN" },
+	Count = { I = "FOUND", T = "FOUND", M = "FOUND", B = "MET", C = "DONE", O = "DONE", P = "SURVIVED", F = "SEEN" },
 	How = {
 		I = "Bring it home to find out.", T = "Bring it home to find out.", M = "Bring home something odd like this.", B = "Meet it on a contract.",
-		O = "Do a contract with it.", P = "Survive a contract with it.", F = "Look closer out there.",
+		C = "Finish a contract about it.", O = "Do a contract with it.", P = "Survive a contract with it.", F = "Look closer out there.",
 	},
 	Sales = "FULL PAGE\n%s SALES",
 	Full = "PAGE FULL!\n%s SALES",
