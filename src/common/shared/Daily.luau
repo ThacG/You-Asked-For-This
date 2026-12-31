@@ -121,6 +121,11 @@ function Daily.streak(state: State, day: number): number
 	return math.max(1, state.streak + 1 - 2 * (day - state.day - 1))
 end
 
+-- The streak as it stands on this day. It is what a try today would make, less that try.
+function Daily.standing(state: State, day: number): number
+	return if state.day >= day - 1 then state.streak else math.max(0, Daily.streak(state, day) - 1)
+end
+
 function Daily.reward(streak: number): Reward
 	return Daily.Rewards[math.clamp(streak, 1, #Daily.Rewards)]
 end

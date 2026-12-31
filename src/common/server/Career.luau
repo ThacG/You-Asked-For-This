@@ -27,7 +27,7 @@ function Career.view(profile: Shop.Profile): { [string]: any }
 	end
 	view.rank = Levels.Ranks[view.rank].id
 	view.rev, view.stands, view.index = profile.rev, Levels.stands(view.level), { have = have, of = of, pages = pages }
-	view.bonus, view.streak, view.tutorial, view.fresh = Index.bonus(profile.index), Daily.clean(profile.daily).streak, profile.tutorial, profile.fresh
+	view.bonus, view.streak, view.tutorial, view.fresh = Index.bonus(profile.index), Daily.standing(Daily.clean(profile.daily), Daily.day(os.time())), profile.tutorial, profile.fresh
 	return view
 end
 

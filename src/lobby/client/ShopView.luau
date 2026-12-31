@@ -276,7 +276,8 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		local passes = section == "Passes"
 		local ids = {}
 		for _, thing in (if passes then Passes.List else Shop.List) :: { any } do
-			if passes or thing.section == section then
+			local hidden = not passes and thing.earned and not (seen and mine(thing, seen)) -- a reward is only there for those who have it
+			if not hidden and (passes or thing.section == section) then
 				table.insert(ids, thing.id)
 			end
 		end

@@ -642,6 +642,9 @@ local function theatre(studio: boolean): any
 		local root = self:FindFirstChild("HumanoidRootPart")
 		return (root or self).CFrame
 	end
+	function methods:GetScale(): number
+		return 1
+	end
 	function methods:PivotTo(at: any)
 		local root = self:FindFirstChild("HumanoidRootPart") or self
 		root.CFrame, root.Position = at, at.Position
@@ -686,12 +689,14 @@ local function theatre(studio: boolean): any
 			end
 			return copy(new)
 		end
-		function item:GetSortedAsync(_: boolean, count: number): any
+		function item:GetSortedAsync(_: boolean, count: number, least: number?, most: number?): any
 			before("Sorted")
 			here.sorted[name] = (here.sorted[name] or 0) + 1
 			local list = {}
 			for key, value in here.stores[name] or {} do
-				table.insert(list, { key = key, value = value })
+				if value >= (least or value) and value <= (most or value) then
+					table.insert(list, { key = key, value = value })
+				end
 			end
 			table.sort(list, function(a, b)
 				return a.value > b.value
@@ -771,7 +776,16 @@ local function theatre(studio: boolean): any
 	for name, path in { Common = "src/common/shared", Lobby = "src/lobby/shared", Run = "src/run/shared" } do
 		raw(replicated).values[name] = node(path)
 	end
+	here.events = {} -- what the analytics were told: the method and its arguments
 	local services: { [string]: any } = {
+		AnalyticsService = setmetatable({}, {
+			__index = function(_, method: string)
+				return function(_, ...: any)
+					assert(not here.down.Analytics, "pretend outage")
+					table.insert(here.events, { method, ... })
+				end
+			end,
+		}),
 		Players = players, ReplicatedStorage = replicated, ServerScriptService = { Common = node("src/common/server") }, MarketplaceService = make("MarketplaceService"), TeleportService = make("TeleportService"), AssetService = make("AssetService"), GuiService = make("GuiService"), UserInputService = make("UserInputService"),
 		RunService = {
 			Heartbeat = signal(),
@@ -811,6 +825,9 @@ local function theatre(studio: boolean): any
 					end
 				end
 				return list
+			end,
+			GetInstanceAddedSignal = function()
+				return signal()
 			end,
 			HasTag = function(_, item, tag)
 				return item:HasTag(tag)
@@ -881,6 +898,9 @@ local function theatre(studio: boolean): any
 		return list
 	end
 	here.make, here.players, here.replicated, here.workspace, here.market = make, players, replicated, world, services.MarketplaceService
+	here.size = function(value: any): number -- letters it takes in a store
+		return #serde.encode("json", value)
+	end
 	here.heartbeat = services.RunService.Heartbeat
 	here.Vector3, here.CFrame = roblox.Vector3, roblox.CFrame
 
@@ -915,11 +935,11 @@ local function theatre(studio: boolean): any
 	function here.stand(path: string, value: any) -- a stand-in for a module, for everything that is loaded after this
 		own[path] = value
 	end
-	function here.load(path: string): any -- a module that lives in this theatre only. Not inside play, because reading a file waits in its own way.
+	function here.load(path: string, old: string?): any -- a module that lives in this theatre only. Not inside play, because reading a file waits in its own way. old: as it was in this commit, one theatre for each.
 		local before, beforeStage = loaded, stage
-		loaded, stage = own, env
+		loaded, stage, revision = own, env, old
 		local ok, result = pcall(load, path)
-		loaded, stage = before, beforeStage
+		loaded, stage, revision = before, beforeStage, nil
 		assert(ok, result)
 		return result
 	end
@@ -948,6 +968,9 @@ later("shopkeeper", function(test)
 end)
 later("items", function(test)
 	return test(node(RUN), node(SERVER), node("src/common"))
+end)
+later("career", function(test) -- the same on the pretend server: saving, counting, outages and old servers
+	return test(theatre, node(RUN), node(SERVER), node("src/common"), load("src/lobby/server/Party.luau"), load("src/lobby/shared/RoomConfig.luau"))
 end)
 later("progression", function(test) -- levels, index, numbers, awards and the contract of the day
 	return test(node(RUN), node("src/common"))

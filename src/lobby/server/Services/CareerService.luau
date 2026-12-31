@@ -177,7 +177,7 @@ local ACTIONS: { [string]: (Player, any, any) -> (string?, { [string]: any }?) }
 		local day, state = Daily.day(now), Daily.clean(Perks.profile(player).daily)
 		local today = state.bestDay == day
 		return nil, {
-			day = day, left = Daily.left(now), sheet = Daily.sheet(day), streak = if state.day >= day - 1 then state.streak else math.max(0, Daily.streak(state, day) - 1),
+			day = day, left = Daily.left(now), sheet = Daily.sheet(day), streak = Daily.standing(state, day),
 			next = Daily.reward(Daily.streak(state, if state.day >= day then day + 1 else day)), done = state.day >= day, best = if today then state.best else 0, tries = if today then state.tries else 0,
 		}
 	end,
