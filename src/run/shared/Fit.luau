@@ -115,6 +115,9 @@ Fit.Rows = {
 		Invisible = { clash = { "Blackout", "Fog", "Double", "Rage" } },
 		Freeze = { clash = { "Slippery", "Wind", "Lava", "Meteors", "Backwards" } }, -- standing still has to be possible, and safe
 		Swap = { clash = { "Backwards" } },
+		GiantHeads = { clash = { "Tiny" } },
+		Hiccups = {},
+		Sticky = { needs = "Ground", clash = { "Slippery", "Flood" } },
 	},
 } :: Rows
 

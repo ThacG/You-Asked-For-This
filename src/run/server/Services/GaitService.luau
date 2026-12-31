@@ -39,7 +39,7 @@ local function apply(player: Player, mine: Legs)
 		if player:GetAttribute("Carrying") then
 			speed = math.min(speed, RunConfig.Speed.Carry * (player:GetAttribute("PerkCarry") or 1)) -- Perk…: from the office shop, see Perks
 		end
-		speed *= ProblemService.Legs() * (player:GetAttribute("Pace") or 1) -- Pace: from the target nearby, see TrickService
+		speed *= ProblemService.Legs(player) * (player:GetAttribute("Pace") or 1) -- Pace: from the target nearby, see TrickService
 		if player:GetAttribute("Frog") then
 			speed *= Kinds.Frog.legs
 		end

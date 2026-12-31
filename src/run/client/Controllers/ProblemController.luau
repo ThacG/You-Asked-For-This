@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Client = script.Parent.Parent
+local Ailments = require(Client:WaitForChild("Ailments"))
 local Fx = require(Client:WaitForChild("Fx"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
@@ -103,13 +104,20 @@ local function legs()
 		return
 	end
 	local flip, wind = wave(folder, "Backwards"), wave(folder, "Wind")
+	local move: Vector3? = nil
 	if flip and flip.step == "On" then
-		humanoid:Move(-wish(humanoid), false)
+		move = -wish(humanoid)
 	elseif wind and wind.step == "On" then
 		local way = blow(folder, wind)
 		if not sheltered(root, way) then
-			humanoid:Move(wish(humanoid) + way * Problems.Gust, false)
+			move = wish(humanoid) + way * Problems.Gust
 		end
+	end
+	if player:GetAttribute("HeadSize") then -- a big head does not pass a narrow door upright
+		move = Ailments.walk(root, move or wish(humanoid)) or move
+	end
+	if move then
+		humanoid:Move(move, false)
 	end
 end
 
@@ -212,6 +220,10 @@ local function show(folder: Instance?)
 			local whole = (Problems.Kinds[id].wave :: any)[if step == "Warn" then "warn" else "lasts"]
 			text, color, share = RunText.Signals[id][step], if step == "Warn" then Kit.YELLOW else Kit.RED, math.clamp(now.left / whole, 0, 1)
 		end
+	end
+	local ailing, left = Ailments.draw(if inTomb then nil else folder)
+	if ailing and not text then
+		text, color, share = ailing, Kit.YELLOW, left
 	end
 	local root = body()
 	sign.Visible = text ~= nil and root ~= nil and not inTomb

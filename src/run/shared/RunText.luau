@@ -49,7 +49,13 @@ RunText.Twists = { -- short is for the line under the clock, which holds about 3
 	Invisible = { name = "INVISIBLE", tip = "You cannot see what hunts you. Watch for dust and listen.", short = "Watch the dust. Listen." },
 	Freeze = { name = "FREEZE", tip = "When the music stops, stand still.", short = "Music stops? Stand still." },
 	Swap = { name = "SWAP", tip = "Every now and then you trade places.", short = "You will trade places." },
+	GiantHeads = { name = "GIANT HEADS", tip = "Heads grow. Later, sneak through narrow doors.", short = "Duck in narrow doors." },
+	Hiccups = { name = "HICCUPS", tip = "You hop and squeak. Stand still to stop it.", short = "Stand still to stop them." },
+	Sticky = { name = "STICKY", tip = "Litter sticks to you. Jump to shake it off.", short = "Jump to shake it off." },
 }
+
+-- The sign while something happens to your own body.
+RunText.Ailments = { Hiccup = "HIC! HERE IT COMES", Door = "DUCK! SNEAK THROUGH" }
 
 -- A sign in the middle of the screen while a problem comes and goes. Two or three words, read in passing.
 RunText.Signals = {
@@ -102,6 +108,10 @@ RunText.Locks = {
 } :: { [string]: string }
 
 RunText.Notices = {
+	BigHead = { "BIG HEAD", "Sneak to get through narrow doors.", "warn" },
+	Hiccups = { "HICCUPS", "Stand still for a moment to stop them.", "warn" },
+	HiccupsGone = { "BETTER", "No hiccups for a while.", "good" },
+	Clung = { "STUCK TO YOU", "Jump to shake it off.", "info" },
 	Reinforcements = { "EXTRA STAFF", "%s has clocked in. Mind the new shift.", "danger" },
 	LiftTogether = { "TWO TO LIFT", "Stay here. Ask a colleague to lift too.", "info" },
 	Treasure = { "VALUABLE PROBLEM", "%s", "warn" },

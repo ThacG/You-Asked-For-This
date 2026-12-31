@@ -41,6 +41,10 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 - **Graveyard:** six stones trade once each. Lay down one thing that fits in a hand, and 3 seconds later something else lies there: half the time one rarity better, otherwise just as good, never worth less. Its mutations stay on it. The price is the bell, which every monster hears.
 - Monsters come in five sizes: Small, Usual, Big, Huge and Giant, up to 96 studs high. Huge and Giant need open sky. Deeper contracts bring bigger ones, and words such as "giant bear" ask for one. The bigger, the more they break.
 
+- **Giant heads:** every head grows by a quarter per minute of the contract, up to 2.2 times. From 1.6 times it only passes a narrow door when you sneak. Getting out always works. Whoever stands upright is seen a little further.
+- **Hiccups:** every 6 to 11 seconds you hop and squeak, after half a second of warning, and it is as loud as a hard landing. Standing still for 3 seconds stops them for 20.
+- **Sticky:** office litter sticks to whoever walks over it, up to 4 pieces. Each makes you 6% slower and your steps 12% easier to hear. A jump shakes them all off.
+
 ## Items
 
 | Rarity | Colour of the name | Out of 100 general finds | Worth on level 1 |

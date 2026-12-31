@@ -4,6 +4,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local AilmentService = require(script.Parent.AilmentService)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
@@ -50,6 +51,7 @@ local function resize(player: Player, size: number)
 end
 
 function ProblemService.Unload()
+	AilmentService.Unload()
 	if job then
 		for _, player in Players:GetPlayers() do
 			resize(player, 1)
@@ -68,6 +70,7 @@ function ProblemService.Load(map: any, sheet: any, spots: { Vector3 })
 		end
 	end
 	map.folder:SetAttribute("Seed", sheet.seed)
+	AilmentService.Load(map, sheet.twists, sheet.seed, spots)
 end
 
 function ProblemService.Open(now: number)
@@ -90,8 +93,8 @@ function ProblemService.Resize(player: Player, share: number)
 end
 
 -- How fast everybody walks today.
-function ProblemService.Legs(): number
-	return if job and job.openAt then Problems.factor(job.twists, "legs") else 1
+function ProblemService.Legs(player: Player?): number
+	return if job and job.openAt then Problems.factor(job.twists, "legs") * AilmentService.Legs(player) else 1
 end
 
 local acts: { [string]: (Job, number, number, boolean) -> () } = {} -- job, clock, which wave, and is this its first moment
@@ -215,6 +218,7 @@ function ProblemService.Step(clock: number)
 	if not now or not now.openAt then
 		return
 	end
+	AilmentService.Step(clock, now.openAt, outside)
 	for _, id in now.twists do
 		if acts[id] then
 			local since = clock - now.openAt

@@ -50,7 +50,8 @@ end
 
 -- Capsule runs. config is RunConfig, crew is {alive=, aboard=} as counted by the server.
 Contract.twists = {"LowGravity","Slippery","Blackout","Overtime","Echoes","Rage","Double",
-    "Fog","Flood","Lava","Meteors","Tiny","Speed","Sleepy","Backwards","Wind","Invisible","Freeze","Swap"}
+    "Fog","Flood","Lava","Meteors","Tiny","Speed","Sleepy","Backwards","Wind","Invisible","Freeze","Swap",
+    "GiantHeads","Hiccups","Sticky"}
 
 -- One job as shown on the contract board. Everything in it can be saved and sent.
 -- written: what the crew asked for, {target=, location=, twist=}. Deeper down head office adds twists of its own.
@@ -61,7 +62,7 @@ function Contract.sheet(config, seed, depth, crew, written)
     local row = config.depth(depth)
     spec.objective, spec.target, spec.location = "Catch", written.target, written.location
     local twists = {written.twist}
-    local pick = seed * 7 + depth
+    local pick = seed * 31 + depth -- a prime above the number of problems, so that every one of them comes up
     for _ = 1, row.twists do
         local left = {}
         for _, twist in ipairs(Contract.twists) do
