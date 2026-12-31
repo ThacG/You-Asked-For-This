@@ -63,6 +63,14 @@ Weather.Places = {
 		sky = "Harvest", lean = 30, moon = 16,
 		drone = "RoomForest", loud = 0.3, -- until it has a sound of its own
 	},
+	-- Night over the fair: warm bulbs below, dark blue above and a big moon.
+	Circus = {
+		day = look("4C4860", "7E7698", 2.9, 0.8, 0.27, 1.4, "5A4A72", "241E3E", 0.2, 0, "4A4264", 0.12),
+		dusk = look("3C3850", "605A7C", 2.1, 1.2, 0.34, 1.8, "44385E", "1A1630", 0.22, 0, "3A3454", 0.08),
+		dark = look("12111C", "191726", 0.12, 0.2, 0.42, 1.4, "221C36", "0A0814", 0, 0, "1C182C"),
+		lean = 48, moon = 18,
+		drone = "RoomCircus", loud = 0.35,
+	},
 	-- A clear polar night: deep blue, a big moon on the snow. The northern lights are drawn by FrostController.
 	Arctic = {
 		day = look("4A5A80", "7C96C8", 3.2, 1.6, 0.28, 1.4, "3E5E92", "182A4C", 0.15, 0, "3C5478", 0.2),

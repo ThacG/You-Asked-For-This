@@ -20,7 +20,7 @@ Places.List = {
 	-- Beams in doorways. Low ones to jump over, tall ones that blink. reach: how close to a beam counts. off: how long a fuse box helps.
 	Museum = { only = "Lasers", count = 6, apart = 44, share = 0.6, low = 1.7, blink = 3.2, on = 1.7, reach = 0.7, hurts = 8, loud = 130, again = 4, off = 16, rest = 34, whale = 30, flat = 7 }, -- whale: what it does to whoever stands under it. flat: how long a hunter stays down
 	-- Get in, and it fires you over the walls to another one. high: the top of the way. squash: whoever stands this close to where you land is stunned.
-	Circus = { only = "Cannons", least = 6, apart = 40, fuse = 1.2, flight = 2.3, high = 40, rest = 9, squash = 7, stun = 5, loud = 70 },
+	Circus = { only = "Cannons", least = 6, apart = 40, fuse = 1.2, flight = 2.3, high = 40, rest = 9, squash = 7, stun = 5, loud = 70, spin = 0.32 },
 	-- Throws what you hold to the capsule doors. It lands loudly.
 	-- Mounds to dig up: one chest, some loot, and nests nobody should have opened. A storm blinds everybody and covers some of them again.
 	-- blind: how far hunters see in it. slow: how you walk against it. fills: how many mounds it covers. blows: seconds between things that fly.

@@ -217,6 +217,13 @@ return function(run: any, server: any, shop: any, maze: any, part: { string }?):
 						local thing = plan.things[one.thing]
 						check(thing and thing.kind == row.main and thing.room == one.room and plan.rooms[one.room].name == row.name, `{what}: not the right piece`)
 						check(thing and math.abs(one.x - thing.x) <= thing.w / 2 + 0.1 and math.abs(one.z - thing.z) <= thing.d / 2 + 0.1, `{what}: not at its front`)
+						if row.act == "Thaw" then
+							local near = false
+							for _, basket in plan.things do
+								near = near or (basket.kind == "SnowBrazier" and (basket.x - one.x) ^ 2 + (basket.z - one.z) ^ 2 <= (Finds.Acts.Thaw.fire - 1.6) ^ 2)
+							end
+							check(near, `{what}: no fire basket close enough to melt the ice`)
+						end
 						for j = i + 1, #plan.finds do
 							check(plan.finds[j].room ~= one.room, `{what}: two in one room`)
 						end

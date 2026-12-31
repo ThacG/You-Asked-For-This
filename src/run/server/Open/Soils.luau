@@ -48,6 +48,7 @@ Soils.Land = {
 	Desert = { rest = "Dune", zones = { Canyon = "RedSand", Ruins = "Paving", Market = "Paving", Oasis = "Clay", Bones = "Clay", Cacti = "Clay" }, path = "Track", edge = "RedSand" },
 	Graveyard = { rest = "ChurchLawn", bare = true, zones = { Rows = "DryLawn", Family = "DryLawn", Chapel = "GravePath", Plot = "GraveEarth", Angels = "GravePath" }, path = "GravePath", edge = "DryLawn" },
 	Arctic = { rest = "Snowfield", bare = true, zones = { Village = "PackedSnow", Workshop = "PackedSnow", Yard = "PackedSnow", Station = "PackedSnow", Lake = "LakeBed" }, path = "PackedSnow", edge = "Snowfield" },
+	Circus = { rest = "FarmMeadow", bare = true, zones = { Top = "BeachSand", Midway = "Boardwalk", Camp = "Trail", Parking = "Trail" }, path = "Boardwalk", edge = "FarmMeadow" },
 	Farm = { rest = "FarmMeadow", bare = true, zones = { Corn = "CornEarth", Maze = "CornEarth", Pigs = "CornEarth", Pumpkins = "CornEarth", Barn = "FarmTrack" }, path = "FarmTrack", edge = "FarmMeadow" },
 	Castle = { rest = "CastleYard", bare = true, zones = { Entrance = "Moss", Bank = "Moss", Keep = "CastlePaving", Market = "CastlePaving", Forge = "CastlePaving" }, path = "CastlePaving", edge = "Moss", water = "Stream" },
 	City = { rest = "Courtyard", zones = { Entrance = "TownSquare", Fountain = "TownSquare", Cinema = "TownSquare" }, path = "TownSquare", edge = "Courtyard" }, -- the streets are parts, see Maps/Streets

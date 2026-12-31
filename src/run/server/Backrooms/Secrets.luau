@@ -345,9 +345,14 @@ local function zone(random: Random, plan: any, layout: any, row: Finds.Find, bef
 			local whole = true
 			for _, kind in row.set or {} do
 				local set = false
-				for _ = 1, 30 do
+				local fire = if row.act == "Thaw" then Finds.Acts.Thaw.fire - 3 else nil -- it only melts the ice from close to its front
+				for _ = 1, if fire then 90 else 30 do
 					local turn, far = random:NextNumber(0, math.pi * 2), random:NextNumber(6, 14)
-					if put(kind, mine[1].x + math.sin(turn) * far, mine[1].z + math.cos(turn) * far, random:NextInteger(0, 3) * math.pi / 2) then
+					local x, z = mine[1].x + math.sin(turn) * far, mine[1].z + math.cos(turn) * far
+					if fire and (x - secret.x) ^ 2 + (z - secret.z) ^ 2 > fire ^ 2 then
+						continue
+					end
+					if put(kind, x, z, random:NextInteger(0, 3) * math.pi / 2) then
 						set = true
 						break
 					end

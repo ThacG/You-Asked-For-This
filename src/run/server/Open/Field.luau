@@ -11,6 +11,7 @@ local Corn = require(script.Parent.Corn)
 local Ground = require(script.Parent.Ground)
 local Lands = require(script.Parent.Lands)
 local Maze = require(script.Parent.Parent.Backrooms.Maze)
+local Fair = require(script.Parent.Fair)
 local Frozen = require(script.Parent.Frozen)
 local Town = require(script.Parent.Town)
 
@@ -488,6 +489,16 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 		table.insert(doors, { x = 0, z = Field.Ring + 6, w = 36, d = 66 })
 		table.insert(doors, { x = board.breach.x, z = Field.Ring, w = 18, d = 58 })
 	end
+	if land.fair then -- the gate, and the fence on both sides of it
+		local room = (board.at[key(5, 2)] :: Maze.Room).id
+		add("CircusGate", 0, Fair.Gate, math.pi, room)
+		for _, x in Fair.Fence do
+			add("StripedFence", x, Fair.Gate, 0, room)
+		end
+		for _, way in Fair.Ways do
+			table.insert(doors, way)
+		end
+	end
 	local function angleOf(kind: string): number
 		local row = Furniture.List[kind]
 		if board.town then
@@ -597,6 +608,13 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 		end
 	end
 
+	if land.fair then -- nothing stands on the floor that turns
+		for _, piece in yard.pieces do
+			if piece.kind == "Carousel" then
+				table.insert(doors, { x = piece.x, z = piece.z, w = Fair.Deck, d = Fair.Deck })
+			end
+		end
+	end
 	if land.lake and not Frozen.fires(random, board, try, key) then
 		return nil
 	end
@@ -882,7 +900,7 @@ end
 function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, string?)
 	local random = Random.new(seed * 64 + try)
 	local board = outline(random, land)
-	local homes = if board.town then Town.lay(random, land, board, put, key) elseif land.lake then Frozen.lay(random, land, board, put, key) else zones(random, land, board)
+	local homes = if board.town then Town.lay(random, land, board, put, key) elseif land.lake then Frozen.lay(random, land, board, put, key) elseif land.fair then Fair.lay(random, land, board, put, key) else zones(random, land, board)
 	if not homes then
 		return nil, "the zones did not fit"
 	end
@@ -961,6 +979,18 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 			return nil, "too few hiding places or meals"
 		end
 	end
+	if land.fair then -- and nothing lies on it
+		for _, spots in { plan.loot, plan.hides, plan.food } do
+			for i = #spots, 1, -1 do
+				if Fair.turns(plan.pieces, spots[i].x, spots[i].z) then
+					table.remove(spots, i)
+				end
+			end
+		end
+		if Fair.turns(plan.pieces, plan.chicken.x, plan.chicken.z) or Fair.turns(plan.pieces, plan.hunter.x, plan.hunter.z) then
+			return nil, "a start on the carousel"
+		end
+	end
 	-- Whatever hunts has to get nearly everywhere.
 	local blocked, open = Maze.blocked(plan, 7), 0
 	local steps, reached = walk(blocked)
@@ -1005,6 +1035,8 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 			elseif row.class == "Firm" then
 				table.insert(flats, { x = piece.x, z = piece.z, w = 14, d = 14, soft = 12 })
 			end
+		elseif land.fair and (piece.kind == "CircusTent" or piece.kind == "Carousel") then
+			table.insert(flats, { x = piece.x, z = piece.z, w = row.w + 8, d = row.d + 8, soft = 14 })
 		elseif row.square then
 			table.insert(flats, { x = piece.x, z = piece.z, w = if land.lake then 66 else 80, d = if land.lake then 66 else 80, soft = 16 })
 		elseif piece.kind == "RangerTower" then

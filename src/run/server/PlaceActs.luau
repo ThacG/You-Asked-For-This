@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Body = require(script.Parent.Body)
 local CapsuleService = require(script.Parent.Services.CapsuleService)
+local Carousel = require(script.Parent.Carousel)
 local Ceiling = require(ReplicatedStorage.Run.Ceiling)
 local CreatureService = require(script.Parent.Services.CreatureService)
 local Fit = require(ReplicatedStorage.Run.Fit)
@@ -247,6 +248,7 @@ return function(tools: any): { [string]: any }
 		action = "Climb in", hold = 0.3,
 		load = function(now: any)
 			now.flights = {}
+			now.rides = Carousel.Load(now.map, now.row.spin)
 		end,
 		use = function(now: any, index: number, player: Player)
 			local root = Body.root(player)
@@ -276,6 +278,7 @@ return function(tools: any): { [string]: any }
 			CreatureService.Noise("Clatter", mouth, row.loud)
 		end,
 		step = function(now: any, clock: number)
+			Carousel.Step(now.rides, SmashService.Broken() or {})
 			for player, flight in now.flights do
 				if not Body.root(player) then
 					land(now, player, flight)

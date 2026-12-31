@@ -24,7 +24,7 @@ Cold.Refreeze = 45 -- seconds a hole stays open
 Cold.Holes = 40 -- at once, so there is always ice left
 Cold.Dunk = 6 -- seconds a hunter is out after a bath
 Cold.Heard = 14 -- studs within which the cracking is heard and seen
-Cold.Slow = 17 -- faster than this counts as running
+Cold.Slow = 20 -- faster than this counts as running. Walking is 16, and what the server measures jumps by a stud or two
 
 export type State = { warm: boolean?, wet: boolean?, cocoa: boolean?, paired: boolean?, running: boolean? }
 

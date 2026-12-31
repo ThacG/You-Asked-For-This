@@ -383,7 +383,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	one:SetAttribute("Gait", "Walk")
 	pass(1)
 	for step = 1, 10 do
-		position(one, 5, 140 + step * 0.6)
+		position(one, 5, 140 + step * 0.6 + step % 2 * 1.2) -- up to 18 a second, as uneven as the network makes it
 		pass(0.1)
 	end
 	check("walking is safe", slabs[index]:GetAttribute("State") == nil)

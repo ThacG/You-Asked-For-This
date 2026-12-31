@@ -16,7 +16,7 @@ Ten places were built before there was a quality gate. They got 5.5 to 7 because
 | --- | --- | ---: | --- | --- |
 | 1 | City, done | 8.7 | [A](../../assets/previews/Concept_City_A.png), 9.2 | Open land with real streets, pavements and six house fronts that are mixed. A clock tower on a round square. Traffic drives on the streets |
 | 2 | Castle, done | 8.6 | [A](../../assets/previews/Concept_Castle_A.png), 9.2 | Open land inside a ring wall with gatehouse, moat and corner towers. The keep is the landmark, its ground floor can be entered |
-| 3 | Circus | 6 | [A](../../assets/previews/Concept_Circus_A.png), 9.4 | Open fairground around one big top with a ring inside, carousel, ferris wheel and caravans |
+| 3 | Circus, rules done | 6 | [A](../../assets/previews/Concept_Circus_A.png), 9.4 | Open fairground around one big top with a ring inside, carousel, ferris wheel and caravans |
 | 4 | Museum, done | 8.3 | [A](../../assets/previews/Concept_Museum_A.png), 9.3 | Rooms stay. A great hall with a glass roof, the dinosaur, a whale and a gallery to look at |
 | 5 | Prison | 6 | Older picture | Rooms stay. A cell block over three floors to look at, one watch tower |
 | 6 | Station | 6.5 | Older picture | Rooms stay. A hall with a window wall onto a planet |
@@ -110,7 +110,7 @@ From the [sheet](../../assets/previews/Concept_Circus_Models1.png), rated 9.1.
 
 | Model | Size | Limit | Remarks |
 | --- | --- | ---: | --- |
-| BigTop | 90 x 76 x 62 | 20,000 | The landmark. Hollow, two entrances of 14 x 14, canvas thick enough to look right from inside |
+| CircusTent | 90 x 72 x 62 | 20,000 | The landmark. Hollow, two entrances of 14 x 14, canvas thick enough to look right from inside |
 | FerrisWheel | 44 x 16 x 52 | 8,000 | The wheel and the gondolas are parts of their own, so that the gondolas stay upright |
 | Carousel | 36 x 36 x 30 | 8,000 | The turning part is separate from the base |
 | MirrorHall | 34 x 24 x 28 | 8,000 | Hollow, way through |

@@ -9,6 +9,7 @@
 --   houses    safe rooms, each a real building of one square with one narrow door
 --   town      streets and blocks instead of zones, see Town
 --   walled    a ring wall with a gate and a moat in front of it. The zone called Bank is what lies outside, the rest is inside
+--   fair      a big top in the middle, a gate and a fence in front of it, and rides far from each other, see Fair
 --   lake      a frozen lake in the middle with a village and a station around it, see Frozen
 --   corn      the zones called Corn and Maze grow it, see Corn, and a tractor is parked somewhere
 --   edge      what the land ends in: dunes that rise all around, rocks on some stretches of them, and foot, what lies along the rest.
@@ -24,7 +25,7 @@ export type Land = {
 	rest: string, -- the zone that takes whatever is left over
 	spread: { { kind: string, count: number, least: number, apart: number, square: boolean? } }, -- what the place is about, evenly over all of it
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
-	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, town: boolean?, corn: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
+	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, fair: boolean?, town: boolean?, corn: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
 	lamp: string?, -- the colour of windows and lanterns, where it is night
 }
@@ -213,6 +214,39 @@ Lands.List = {
 		litter = {}, thick = 0, dense = { 1.4, 0.6 },
 		edge = { "TownEdgeA", "TownEdgeB" }, foot = {}, rocks = 1, reach = 17,
 		ground = { swell = 0, long = 110, ripple = 0, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
+	-- The show is over and nobody switched it off. See Fair for where the zones go.
+	Circus = {
+		id = "Circus", fair = true, lamp = "FFC36A", wide = 9, deep = 8, bites = { 2, 4 }, landmark = "Top", rest = "Green",
+		houses = { "CaravanRed", "CaravanGreen" }, homes = { 2, 2 },
+		spread = {
+			{ kind = "StarCannon", count = 8, least = 6, apart = 54, square = true }, { kind = "LightPost", count = 10, least = 4, apart = 34 },
+			{ kind = "CircusLantern", count = 8, least = 3, apart = 40 },
+		},
+		zones = {
+			Entrance = { name = "GUEST PARKING", w = 3, h = 1, count = { 1, 1 }, fill = 0.3, cover = { BalloonCrate = 1 }, clutter = { BalloonCrate = 1, StarDrum = 1 } },
+			Top = { name = "THE BIG TOP", w = 3, h = 2, count = { 1, 1 }, fill = 0, sets = { {
+				{ "CircusTent", 0, 0, 0 }, { "CircusRing", 0, 0, 0 }, { "StandSection", -35.4, 11, 90 }, { "StandSection", -35.4, -11, 90 }, { "StandSection", 35.4, 11, -90 }, { "StandSection", 35.4, -11, -90 },
+				{ "TrapezeTower", -34.6, -28.6, 0 }, { "TrapezeTower", 34.6, -28.6, 0 }, { "StarDrum", -37, 28, 0 }, { "JugglingPile", 37, 28, 0 },
+			} } },
+			Midway = { name = "THE MIDWAY", w = 3, h = 2, count = { 1, 1 }, fill = 0.2, sets = {
+				{ { "CanStall", -23, 6, 90 }, { "BearStall", 23, 2, -90 }, { "PopcornWagon", -24, -9, 80 }, { "CandyFlossCart", 24, -13, -80 }, { "BalloonCrate", -22, 19, 0 }, { "CircusLantern", 21, 17, 0 } },
+				{ { "BearStall", -23, 2, 90 }, { "CanStall", 23, 6, -90 }, { "CandyFlossCart", -24, -13, 80 }, { "PopcornWagon", 24, -9, -80 }, { "CircusLantern", -21, 17, 0 }, { "BalloonCrate", 22, 19, 0 } },
+			}, cover = { StripedFence = 1 }, clutter = { BalloonCrate = 1, JugglingPile = 1 } },
+			Carousel = { name = "THE CAROUSEL", w = 2, h = 2, count = { 1, 1 }, fill = 0.3, sets = { { { "Carousel", 0, 0, 0 } } }, clutter = { StarDrum = 1, BalloonCrate = 1 } },
+			Wheel = { name = "THE BIG WHEEL", w = 2, h = 2, count = { 1, 1 }, fill = 0.4, sets = { { { "FerrisWheel", 0, 0, 0 } } }, clutter = { BalloonCrate = 1, StarDrum = 1 } },
+			Mirrors = { name = "HALL OF MIRRORS", w = 2, h = 1, count = { 1, 1 }, fill = 0.2, sets = { { { "MirrorHall", 0, 0, 0 } } }, clutter = { StarDrum = 1 } },
+			Camp = { name = "THE CARAVANS", w = 1, h = 2, count = { 1, 1 }, fill = 0.3, sets = { { { "CampfireRing", 0, 0, 0 }, { "CaravanBlue", 0, 28, 0 } } }, cover = { StarDrum = 1 }, clutter = { JugglingPile = 1, StarDrum = 1 } },
+			Parking = { name = "CLOWN PARKING", w = 1, h = 1, count = { 1, 2 }, fill = 0.4, sets = { { { "SpottedCar", 0, 0, 0 } } }, clutter = { JugglingPile = 1, BalloonCrate = 1 } },
+			Strength = { name = "TEST YOUR STRENGTH", w = 1, h = 1, count = { 1, 1 }, fill = 0.3, sets = { { { "StrengthTower", 0, 0, 0 }, { "StarDrum", 9, 4, 0 } } }, clutter = { StarDrum = 1 } },
+			Grove = { name = "THE FIRS", w = 1, h = 1, count = { 2, 3 }, cover = { TallPine = 1 }, clutter = { MossBoulder = 1, BerryBush = 2 } },
+			Green = { name = "THE GREEN", w = 1, h = 1, count = { 0, 0 } },
+		},
+		cover = { StripedFence = 4, SpottedCar = 1, PopcornWagon = 2, CandyFlossCart = 1, TallPine = 2 },
+		clutter = { BalloonCrate = 3, StarDrum = 3, JugglingPile = 3, BerryBush = 1 },
+		litter = { DryGrass = 2 }, thick = 3, dense = { 1.6, 1.1 },
+		edge = { "ForestCliffA", "ForestCliffB" }, foot = { "TallPine", "StripedFence", "TallPine" }, rows = 2, rocks = 0.25, reach = 18,
+		ground = { swell = 1, long = 110, ripple = 0.05, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
 	-- A quiet night under northern lights. It wants you to stop moving. See Frozen for where the zones go.
 	Arctic = {

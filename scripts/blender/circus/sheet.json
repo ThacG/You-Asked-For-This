@@ -1,0 +1,332 @@
+{
+ "picture": "Concept_Circus_Models1.png",
+ "models": {
+  "CircusTent": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    0,
+    0,
+    490,
+    310
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "FerrisWheel": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    465,
+    10,
+    725,
+    310
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "Carousel": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    745,
+    25,
+    1010,
+    310
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "MirrorHall": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    1025,
+    65,
+    1275,
+    310
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CircusGate": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    5,
+    335,
+    190,
+    505
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CaravanRed": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    195,
+    325,
+    350,
+    505
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CaravanGreen": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    350,
+    370,
+    485,
+    505
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CaravanBlue": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    485,
+    370,
+    620,
+    505
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CanStall": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    620,
+    340,
+    740,
+    495
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "BearStall": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    740,
+    340,
+    855,
+    495
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CircusRing": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    845,
+    430,
+    965,
+    500
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "StandSection": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    965,
+    360,
+    1120,
+    500
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "TrapezeTower": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    1115,
+    310,
+    1275,
+    510
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "PopcornWagon": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    5,
+    535,
+    135,
+    705
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CandyFlossCart": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    140,
+    545,
+    260,
+    705
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "StarCannon": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    265,
+    555,
+    405,
+    705
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "SpottedCar": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    400,
+    550,
+    555,
+    700
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "BalloonCrate": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    550,
+    530,
+    640,
+    700
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "LightPost": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    640,
+    550,
+    765,
+    700
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "StripedFence": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    740,
+    605,
+    885,
+    700
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "StrengthTower": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    890,
+    525,
+    975,
+    700
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CircusLantern": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    975,
+    550,
+    1050,
+    700
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "JugglingPile": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    1045,
+    590,
+    1160,
+    700
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "StarDrum": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    1155,
+    610,
+    1280,
+    700
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "BigWheelRim": {
+   "class": "small",
+   "most": 5000,
+   "hangs": true,
+   "px": [
+    480,
+    15,
+    720,
+    240
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "WheelGondola": {
+   "class": "small",
+   "most": 800,
+   "hangs": true,
+   "px": [
+    500,
+    55,
+    555,
+    120
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CarouselRide": {
+   "class": "small",
+   "most": 6000,
+   "hangs": true,
+   "px": [
+    750,
+    175,
+    1005,
+    310
+   ],
+   "turn": 30,
+   "height": 14
+  }
+ }
+}

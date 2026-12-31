@@ -33,7 +33,7 @@ local TIDY = 0.34 -- solid cores stay this far inside the walls of a model, deep
 local ROUND = 0.8 -- and this far from its corners, which are never sharp
 local FILMS = { "MONDAY, PART 2", "THE LONG MEETING", "INBOX OF DOOM", "LUNCH: THE MOVIE", "STAPLER: ORIGINS" } -- what the cinema shows
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
-local PORCHES = { BigIgloo = 15 } :: { [string]: number } -- safe buildings whose door is further out
+local PORCHES = { BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1 } :: { [string]: number } -- safe buildings whose door is further out
 local ICE, DARK = Color3.fromHex("BFE3F2"), Color3.fromHex("123450")
 
 local function ease(share: number): number

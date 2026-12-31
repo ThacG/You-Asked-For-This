@@ -82,6 +82,42 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 			end
 			check("water slows off bridge", plan.wading(stream[2].x, stream[2].z) and Places.List.Forest.wade == 0.8)
 		end
+		if id == "Circus" then
+			local where: { [string]: any } = {}
+			for _, piece in plan.pieces do
+				where[piece.kind] = piece
+			end
+			local top, ride, wheel, hall = where.CircusTent, where.Carousel, where.FerrisWheel, where.MirrorHall
+			for _, spot in { { "the gate", 0, 47 }, { "the front of the big top", 0, top.z - 34 }, { "the ring", 0, top.z }, { "the back of the big top", 0, top.z + 34 } } do
+				check(`{spot[1]} is open to people`, foot[at(spot[2] :: number, spot[3] :: number)] ~= nil)
+				check(`{spot[1]} is open to hunters`, hunter[at(spot[2] :: number, spot[3] :: number)] ~= nil)
+			end
+			local on = false
+			for _, way in { { 12, 0 }, { -12, 0 }, { 0, 12 }, { 0, -12 } } do
+				on = on or hunter[at(ride.x + way[1], ride.z + way[2])] ~= nil
+			end
+			check("hunters step on the carousel", on)
+			check("a way through the hall of mirrors", foot[at(hall.x, hall.z)] ~= nil)
+			for _, one in { ride, wheel, hall } do
+				for _, other in { ride, wheel, hall } do
+					check("the rides are far from each other", one == other or math.sqrt((one.x - other.x) ^ 2 + (one.z - other.z) ^ 2) >= 60)
+				end
+			end
+			for _, thing in plan.things do
+				local dx, dz = math.max(0, math.abs(thing.x - ride.x) - thing.w / 2), math.max(0, math.abs(thing.z - ride.z) - thing.d / 2)
+				check("the turning floor is free", thing.kind == "Carousel" or dx * dx + dz * dz > 17 * 17)
+			end
+			for _, list in { plan.loot, plan.hides, plan.food } do
+				for _, spot in list do
+					check("nothing lies on the turning floor", (spot.x - ride.x) ^ 2 + (spot.z - ride.z) ^ 2 > 17 * 17)
+				end
+			end
+			check("two caravans, two colours", #plan.homes == 2 and plan.homes[1].kind ~= plan.homes[2].kind)
+			for _, one in gadgets do
+				check("every cannon has somewhere to go", one.pair ~= nil and one.pair ~= table.find(gadgets, one))
+			end
+			sides[ride.x < 0] = true
+		end
 		if id == "Castle" then
 			local wall = plan.shifts[1].wall
 			check("moat in front of the wall", stream[1].x == -180 and stream[#stream].x == 180 and stream[10].z < wall.z - 15)
