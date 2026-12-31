@@ -393,6 +393,10 @@ acts.Traffic = {
 		now.lanes = now.map.plan.town.roads
 	end,
 	use = function(now, index, player)
+		local home = now.spots[index].part.Parent
+		if not home or home:GetAttribute("Broken") then -- nobody answers from a wreck
+			return
+		end
 		local spot = now.spots[index].at
 		if busy(now, spot.lane :: number) then
 			return -- something is coming already

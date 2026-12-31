@@ -9,7 +9,8 @@ local Town = require(script.Parent.Parent.Open.Town)
 
 local Streets = {}
 
-local ASPHALT, SLAB, STONE = Color3.fromHex("34363F"), Color3.fromHex("8A817C"), Color3.fromHex("B3AAA0")
+local ASPHALT, SLAB, STONE = Color3.fromHex("2A2D37"), Color3.fromHex("948B88"), Color3.fromHex("B3AAA0")
+local WET = { Reflectance = 0.16 } -- it rains
 local WHITE, YELLOW, INK, DEAD = Color3.fromHex("D9D4C8"), Color3.fromHex("D9A233"), Color3.fromHex("08080C"), Color3.fromHex("5A1512")
 local ROAD, WALK, RING = Town.Road, Town.Walk, Town.Ring
 local LOW = 4 -- how far the ground goes down below the streets
@@ -49,17 +50,17 @@ function Streets.Build(shell: Instance, threshold: CFrame, level: number, town: 
 
 	-- Asphalt. The streets to the south lie on top, the others end at them.
 	for _, x in town.xs do
-		flat("Floor", x, z2 / 2, ROAD * 2, z2 + 40, street, 2, ASPHALT, Enum.Material.Asphalt)
+		flat("Floor", x, z2 / 2, ROAD * 2, z2 + 40, street, 2, ASPHALT, Enum.Material.Asphalt, WET)
 	end
 	for _, z in town.zs do
 		local from = x1 - 20
 		for i = 1, 3 do
 			local to = if i < 3 then town.xs[i] - ROAD else x2 + 20
-			flat("Floor", (from + to) / 2, z, to - from, ROAD * 2, street, 2, ASPHALT, Enum.Material.Asphalt)
+			flat("Floor", (from + to) / 2, z, to - from, ROAD * 2, street, 2, ASPHALT, Enum.Material.Asphalt, WET)
 			from = to + ROAD * 2
 		end
 	end
-	disc(town.x, town.z, RING, street + 0.02, 2, ASPHALT, Enum.Material.Asphalt)
+	disc(town.x, town.z, RING, street + 0.02, 2, ASPHALT, Enum.Material.Asphalt, WET)
 	disc(town.x, town.z, Town.Island + 0.2, -0.03, 2, STONE, Enum.Material.Concrete)
 	disc(town.x, town.z, Town.Island - 0.4, 0.05, 2, SLAB, stone)
 

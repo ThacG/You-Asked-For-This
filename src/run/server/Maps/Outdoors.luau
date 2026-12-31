@@ -464,9 +464,9 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		local slide, porch = if door then door.side else 0, if door then door.out else PORCH
 		for _, side in { -1, 1 } do
 			block(home, "Frame", Vector3.new(0.3, DOOR, 1.3), at * CFrame.new(slide + side * 2.86, DOOR / 2, porch), FRAME, glow)
-			local bulb = block(home, "Bulb", Vector3.new(0.8, 0.8, 0.8), at * CFrame.new(side * 9, 9.4, -2), Color3.fromHex("FFD08A"), { Material = Enum.Material.Neon, Shape = Enum.PartType.Ball, CanCollide = false, CanQuery = false, CastShadow = false })
+			local bulb = block(home, "Bulb", Vector3.new(0.8, 0.8, 0.8), at * CFrame.new(side * 9, 9.4, -2), Color3.fromHex("FFD08A"), { Material = Enum.Material.Neon, Shape = Enum.PartType.Ball, Transparency = if door then 1 else 0, CanCollide = false, CanQuery = false, CastShadow = false }) -- the houses of the town have lamps of their own
 			local light = Instance.new("PointLight")
-			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC98A"), 26, 1.3, false, bulb
+			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC98A"), 26, if door then 0.7 else 1.3, false, bulb
 		end
 		block(home, "Frame", Vector3.new(6, 0.3, 1.3), at * CFrame.new(slide, DOOR - 0.15, porch), FRAME, glow)
 	end

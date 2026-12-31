@@ -142,7 +142,7 @@ Lands.List = {
 	},
 	-- Dusk in a friendly old town without brakes. Its streets and houses are planned in Town, only the courtyards are filled from here.
 	City = {
-		id = "City", town = true, lamp = "FFB45E", wide = 8, deep = 8, bites = { 0, 0 }, landmark = "Round", rest = "Yard",
+		id = "City", town = true, lamp = "C87028", wide = 8, deep = 8, bites = { 0, 0 }, landmark = "Round", rest = "Yard",
 		houses = { "Diner", "LaunderetteHouse" }, homes = { 2, 3 },
 		spread = {},
 		zones = {

@@ -10,6 +10,7 @@ local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):
 local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
+local Wet = require(script.Parent.Parent:WaitForChild("Wet"))
 
 local OutdoorController = {}
 
@@ -45,7 +46,7 @@ local waters: { { layer: Texture, speed: number } } = {}
 local hands: { { part: BasePart, at: CFrame, turn: number } } = {} -- of the clock tower. turn: how much of a circle one contract is
 local total, tickAt = 0, 0 -- how long the contract is, and when the hands move next
 local map: Instance?
-local air: { box: Part, flies: ParticleEmitter, mist: ParticleEmitter }?
+local air: { box: Part, flies: ParticleEmitter, mist: ParticleEmitter?, over: number? }? -- over: it hangs so high above your eyes, for rain
 
 local function spot(part: BasePart, at: Vector3): Attachment
 	local item = Instance.new("Attachment")
@@ -138,6 +139,23 @@ local function breathe(low: boolean?): typeof(air)
 	}
 end
 
+-- Rain over the city. It stops while there is a roof above you.
+local dryAt = 0
+local function pour(): typeof(air)
+	local box = Instance.new("Part")
+	box.Name, box.Size, box.Transparency = "NightAir", V(96, 1, 96), 1
+	box.Anchored, box.CanCollide, box.CanTouch, box.CanQuery, box.CastShadow, box.Parent = true, false, false, false, false, workspace
+	return {
+		box = box, over = 30,
+		flies = emitter(box, "FxStreak", 600, { EmissionDirection = Enum.NormalId.Bottom, Orientation = Enum.ParticleOrientation.VelocityParallel, Size = S(0.8), Squash = S(-2.8), Lifetime = N(0.42, 0.5), Speed = N(92, 108), SpreadAngle = Vector2.new(1.5, 1.5), Color = ColorSequence.new(hex("BFD0F4")), Transparency = S(0.55), LightInfluence = 0.5, LightEmission = 0.3 }),
+	}
+end
+local function roofed(eye: Vector3): boolean
+	local rule = RaycastParams.new()
+	rule.FilterType, rule.FilterDescendantsInstances = Enum.RaycastFilterType.Include, { map :: Instance }
+	return workspace:Raycast(eye, V(0, 40, 0), rule) ~= nil
+end
+
 -- Gulls: a body and two wings that beat for a while and then glide.
 type Gull = { body: Part, wings: { Part }, wide: number, high: number, speed: number, phase: number }
 local gulls: { Gull } = {}
@@ -177,10 +195,8 @@ end
 -- The clock shows how much of the contract is left: once around, and both hands stand at twelve when the gate closes.
 local function strike()
 	local left = State.left()
-	if left then
-		total = math.max(total, left)
-	end
-	local share = if left and total > 0 then left / total else 1
+	total = (map and map:GetAttribute("Lasts") or 0) :: number
+	local share = if left and total > 0 then math.min(1, left / total) else 1
 	for i = #hands, 1, -1 do
 		local one = hands[i]
 		if one.part.Parent then
@@ -205,6 +221,7 @@ local function leave()
 	map = nil
 	if air then
 		air.box:Destroy()
+		Wet.stop()
 		air = nil
 	end
 end
@@ -219,6 +236,9 @@ local function enter(new: Instance)
 		air = breathe()
 	elseif new:GetAttribute("Place") == "Graveyard" then
 		air = breathe(true)
+	elseif new:GetAttribute("Place") == "City" then
+		air = pour()
+		Wet.start(new, few())
 	elseif new:GetAttribute("Place") == "Beach" then
 		flock()
 	end
@@ -264,6 +284,15 @@ function OutdoorController.Start()
 		if air then
 			local eye = workspace.CurrentCamera.CFrame
 			local ahead = eye.LookVector * V(1, 0, 1)
+			if air.over then
+				Wet.step(eye.Position, t)
+				air.box.CFrame = CFrame.new(eye.Position + V(0, air.over, 0) + ahead * 26)
+				if t > dryAt then
+					dryAt = t + 0.3
+					air.flies.Enabled = not roofed(eye.Position)
+				end
+				return
+			end
 			local low = ((map :: Instance):GetAttribute("FloorY") or 0) :: number
 			air.box.CFrame = CFrame.new(V(eye.X, low + air.box.Size.Y / 2 + 0.5, eye.Z) + (if ahead.Magnitude > 0.1 then ahead.Unit * 34 else Vector3.zero))
 		end

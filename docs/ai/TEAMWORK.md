@@ -54,7 +54,7 @@ Good jobs for the helper: a whole set of models for a place, a large rule system
 A team of Claude agents in one Claude Code session, switched on by Thac with `/studio`. Everything on this page about folders, one user at a time, briefs and merging applies to it too. Differences:
 
 - The session Thac talks to is the lead. Its workers are Claude agents and work in the same folder on files that a task gives them, or in their own worktree.
-- Codex is not used unless Thac asks for it in that run.
+- Codex is used in every run whenever it has usage left (Thac, 31 December 2026). The rules above stay: one job at a time, and the last 20% for rating sounds.
 - "Ready" lines in [tasks](TASKS.md) are the approved backlog of `/studio start` and `/studio sprint`. Blocked and paused ones need Thac to name them. So keep the Status column right.
 - Codex, when it takes over: a Studio run only lives in a Claude session. Its results are in the files and in the [handover](HANDOVER.md), as always.
 

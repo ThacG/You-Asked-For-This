@@ -17,7 +17,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 15 | 6.8 | 3 | 2 | 0 |
+| [Places](#places) | 16 | 6.9 | 4 | 2 | 0 |
 | [Characters](#characters) | 54 | 8.3 | 54 | 0 | 0 |
 | [Models](#models) | 801 | 7.3 | 294 | 89 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 218 | 8.7 | 211 | 7 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
-| [Concept art](#concept-art) | 77 | 8.9 | 77 | 0 | 0 |
+| [Concept art](#concept-art) | 78 | 8.9 | 78 | 0 | 0 |
 
 ## Make these again first
 
@@ -62,6 +62,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
 | **8.7** | [Desert](../assets/previews/Desert_Play1.jpg) | far dunes have a white sheen against the sun; the back of the trading post is a plain wall; played by one player only | gate |
 | **8.7** | [Forest](../assets/previews/Place_Forest.jpg) | leaves of the big pines are large flat faces when you stand right under them | gate |
+| **8.7** | Town | the cinema, the subway entrance and the green traffic lights of the picture are not there; the menu board in the diner is a plain orange plate; not tried with two players or on a phone | gate |
 
 ## Characters
 
@@ -737,6 +738,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Desert Storm A](../assets/previews/Concept_DesertStorm_A.png) | the curl of the gust is one big shape that particles can only hint at | gate |
 | **8.8** | [Desert A](../assets/previews/Concept_Desert_A.png) | The parts of the plane lie so close together that the way between them is hard to see | gate |
 | **8.8** | [Game Thumbnail A](../assets/previews/Concept_Game_Thumbnail_A.png) | the oranges have holes like bowling balls and the blond worker does not look back | gate |
+| **8.8** | [Graveyard Cavern Extra](../assets/previews/Concept_Graveyard_Cavern_Extra.png) | the flowers and thin roots have to become fewer, thicker shapes to stay in the triangle limits | gate |
 | **8.8** | [Items Beach](../assets/previews/Concept_Items_Beach.png) | clear glass castle will have to be solid in the game | gate |
 | **8.8** | [Items Castle](../assets/previews/Concept_Items_Castle.png) | vine pattern on the cup and dragon are very fine | gate |
 | **8.8** | [Items Cavern](../assets/previews/Concept_Items_Cavern.png) | pebble is an egg shape and not quite round | gate |

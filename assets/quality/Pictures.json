@@ -1349,5 +1349,22 @@
    "clean": 9.0
   },
   "stamp": "8e4621728cb5"
+ },
+ "Concept_Graveyard_Cavern_Extra.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the flowers and thin roots have to become fewer, thicker shapes to stay in the triangle limits"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.5,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "e95978aa10ca"
  }
 }

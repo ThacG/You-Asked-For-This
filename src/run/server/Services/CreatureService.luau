@@ -534,7 +534,7 @@ function CreatureService.Hunters(): { any }
 	local list = {}
 	for _, hunter in if scene then scene.hunters else {} do
 		local row = hunter.mind.kind
-		table.insert(list, { x = hunter.mind.x, z = hunter.mind.z, body = if type(row) == "table" then row.body else nil })
+		table.insert(list, { x = hunter.mind.x, z = hunter.mind.z, body = if type(row) == "table" then row.body else Dinosaur.Body })
 	end
 	return list
 end

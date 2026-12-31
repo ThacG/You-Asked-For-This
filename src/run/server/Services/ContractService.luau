@@ -407,6 +407,9 @@ end
 
 function ContractService.Open(now: number)
 	round = Contract.begin(sheet.spec, now, sheet.seconds)
+	if map then
+		map.folder:SetAttribute("Lasts", sheet.seconds) -- the tower clock of the city goes once around in this time
+	end
 	Depth.Open(now, round.deadline)
 	ObjectiveService.Open(round.deadline)
 	CreatureService.Open()

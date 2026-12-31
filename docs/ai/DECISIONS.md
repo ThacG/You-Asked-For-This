@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-31 | Codex is always used when it has usage left, also in Studio runs. One job at a time, and the last 20% of its five hours stay free for rating sounds and giving advice. This replaces the part about Codex in the entry about Studio Mode below. | Set by Thac as the norm |
 | 2026-12-31 | Everything on a map can break, also outer walls, rocks, huts and the tomb. Monsters roll a size, from small to bigger than the kaiju, and power follows size. | Thac's rule. It used to stop at outer walls, rocks and small houses, and only the kaiju was huge |
 | 2026-12-31 | Nobody is moved by a problem or a monster while they are in the capsule, its doorway or 16 studs in front of it. | The server sees a runner a little late, so somebody already inside was sent across the map |
 | 2026-12-31 | Claude Code can lead a team of Claude agents, called Studio Mode. It is off until Thac switches it on, and Codex stays out of it unless Thac asks. | Requested by Thac |

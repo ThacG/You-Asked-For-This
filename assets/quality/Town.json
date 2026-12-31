@@ -1,4 +1,32 @@
 {
+ "map": {
+  "picture": "Concept_City_A.png",
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.5,
+     "landmarks": 9.0,
+     "life": 8.5,
+     "light": 9.0,
+     "ground": 9.0,
+     "play": 8.0
+    },
+    "faults": [
+     "the cinema, the subway entrance and the green traffic lights of the picture are not there",
+     "the menu board in the diner is a plain orange plate",
+     "not tried with two players or on a phone"
+    ],
+    "shots": [
+     "assets/previews/City_Play1.jpg",
+     "assets/previews/City_Play2.jpg",
+     "assets/previews/City_Play3.jpg"
+    ]
+   }
+  ]
+ },
  "models": {
   "ClockTower": {
    "class": "hero",

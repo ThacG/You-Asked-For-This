@@ -439,9 +439,6 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			for _, one in gadgets do
 				free = free and (one.at.thing ~= nil or math.abs(one.at.x - at.X) + math.abs(one.at.z - at.Z) > 6)
 			end
-			for _, one in tunnels do
-				free = free and math.abs(one.x - at.X) + math.abs(one.z - at.Z) > 10
-			end
 			for _, thing in if theme then plan.things else {} do -- not behind a cupboard
 				free = free and not (thing.h > style.at[name] - 1.5 and math.abs(thing.x - at.X) < thing.w / 2 + 1.5 and math.abs(thing.z - at.Z) < thing.d / 2 + 1.5)
 			end
