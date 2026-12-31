@@ -395,7 +395,7 @@ function Rules.use(s: State, who: any, number: number, world: World): boolean
 	return false
 end
 
--- A picture of the living thing. mode: its mood, from its brain. Tells the photographer what was wrong with a bad one.
+-- A picture of the living thing. mode: its mood, from its brain. s.shot says what was wrong with a bad one, the printed card shows it.
 function Rules.photo(s: State, who: any, from: Person, thing: { x: number, z: number, mode: string }, world: World): boolean
 	if s.id ~= "Photo" or s.stage ~= "Work" or world.now < s.nextAt or from.aboard or away(from, thing) > Rules.Lens then
 		return false
@@ -403,19 +403,16 @@ function Rules.photo(s: State, who: any, from: Person, thing: { x: number, z: nu
 	s.nextAt, s.shot = world.now + 1.5, "Good"
 	if not world.sees(from, thing) then
 		s.shot = "NoView"
-		tell(s, "NoView", who)
 		return false
 	end
 	noise(s, from, 40) -- the flash
 	if SCARED[thing.mode] then
 		s.shot = "Blurred"
-		tell(s, "Blurred", who)
 		return false
 	end
 	for _, pose in s.poses do
 		if pose.mode == thing.mode and away(pose, thing) < Rules.Apart then
 			s.shot = "SamePose"
-			tell(s, "SamePose", who)
 			return false
 		end
 	end

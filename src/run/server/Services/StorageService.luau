@@ -23,7 +23,7 @@ local StorageService = {}
 local ledger: Ledger.Ledger = Ledger.new(RunConfig)
 -- Extra pockets from the shop, by user ID. The last answer is remembered for somebody who is just leaving.
 local seen: { [any]: number } = {}
-local hands: { [any]: number } = setmetatable({}, {
+local pockets: { [any]: number } = setmetatable({}, {
 	__index = function(_, id: any): number
 		local player = game:GetService("Players"):GetPlayerByUserId(id)
 		if player then
@@ -255,7 +255,7 @@ function StorageService.Use(new: Ledger.Ledger)
 		body:Destroy()
 		bodies[id] = nil
 	end
-	ledger, new.hands = new, hands
+	ledger, new.hands = new, pockets
 	table.clear(floor)
 	table.clear(dropped)
 	table.clear(born)

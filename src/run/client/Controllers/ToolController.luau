@@ -144,7 +144,7 @@ function Controller.Draw()
 		(extra.Parent :: Frame).Visible = camera(tool) and (raised or extra == second)
 	end
 	if tool and row then
-		local key = if pad then "RT " elseif tool.borrowed and mouse then "CLICK " else ""
+		local key = if pad then "RT " elseif tool.borrowed and mouse then "CLICK: " else ""
 		if tool.name == "Cover" then
 			use.Text = key .. (if me:GetAttribute("ToolOn") then `OFF {uses}s` elseif uses > 0 then `COVER {uses}s` else "WORN OUT")
 		elseif left > 0 and (tool.name ~= "Camera" or raised or not tool.borrowed) then
@@ -155,8 +155,8 @@ function Controller.Draw()
 			use.Text = (if pad then "RT " else "USE ") .. (if uses > 0 then `×{uses}` else "FLASH")
 		end
 		if camera(tool) then
-			second.Text = (if pad then "LT " elseif mouse then "RIGHT " else "") .. (if raised then "LOWER" else "RAISE")
-			third.Text = (if pad then "R3 " elseif mouse then "WHEEL " else "") .. "ZOOM"
+			second.Text = (if pad then "LT " elseif mouse then "RIGHT: " else "") .. (if raised then "LOWER" else "RAISE")
+			third.Text = (if pad then "R3 " elseif mouse then "WHEEL: " else "") .. "ZOOM"
 		end
 	elseif belt then
 		use.Text = if mouse then `KEY {me:GetAttribute("Slot") or 0}: TOOL` elseif pad then "RB: TOOL" else "TAKE TOOL"
