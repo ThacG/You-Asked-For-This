@@ -1560,6 +1560,27 @@
      "assets/previews/Museum_Play3.jpg",
      "assets/previews/Museum_Play4.jpg"
     ]
+   },
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.5,
+     "landmarks": 9.0,
+     "life": 8.0,
+     "light": 8.0,
+     "ground": 9.0,
+     "play": 8.5
+    },
+    "faults": [
+     "the ceiling of the low rooms is plain"
+    ],
+    "shots": [
+     "assets/previews/Museum_Floors1.jpg",
+     "assets/previews/Museum_Floors2.jpg",
+     "assets/previews/Museum_Floors3.jpg"
+    ]
    }
   ]
  }

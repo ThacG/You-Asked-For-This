@@ -1,0 +1,453 @@
+{
+ "models": {
+  "RescueHelicopter": {
+   "class": "hero",
+   "most": 20000,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_HospitalHall_Models1.png",
+   "box": [
+    0.02392,
+    0.04251,
+    0.25718,
+    0.29756
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "cabin is longer and lower than in the picture because it is 14 high and 38 long, paint is flatter than the drawn gloss"
+     ],
+     "stamp": "0985588fb6d4"
+    }
+   ]
+  },
+  "Rotor": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 25,
+   "height": 14,
+   "hangs": true,
+   "picture": "Concept_HospitalHall_Models1.png",
+   "box": [
+    0.02392,
+    0.04782,
+    0.22727,
+    0.13815
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "blades have no droop"
+     ],
+     "stamp": "2d829838e537"
+    }
+   ]
+  },
+  "GlassDome": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 25,
+   "height": 14,
+   "hangs": true,
+   "picture": "Concept_HospitalHall_Models1.png",
+   "box": [
+    0.27213,
+    0.06908,
+    0.52333,
+    0.2763
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "white corners fill the square around the round dome, open edges show where a neighbour quarter has broken away"
+     ],
+     "stamp": "ef13727b7e21"
+    }
+   ]
+  },
+  "HeartModel": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 25,
+   "height": 14,
+   "hangs": true,
+   "picture": "Concept_HospitalHall_Models1.png",
+   "box": [
+    0.55622,
+    0.02125,
+    0.71172,
+    0.30818
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "paint shows less shine than the picture"
+     ],
+     "stamp": "c5488a15fda2"
+    }
+   ]
+  },
+  "RoundReception": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_HospitalHall_Models1.png",
+   "box": [
+    0.75359,
+    0.06908,
+    0.98385,
+    0.29224
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "lower and wider than the picture because it is 26 wide and 6 high, wood grain on the inner table is blotchy"
+     ],
+     "stamp": "45728410f781"
+    }
+   ]
+  },
+  "TubeStation": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_HospitalHall_Models1.png",
+   "box": [
+    0.06579,
+    0.33475,
+    0.18541,
+    0.64825
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "end piece of the pipe is a block, the pipe is thinner than in the picture"
+     ],
+     "stamp": "ad0c92ab3f5b"
+    }
+   ]
+  },
+  "WaitingSofa": {
+   "class": "normal",
+   "most": 1500,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_HospitalHall_Models1.png",
+   "box": [
+    0.26316,
+    0.41977,
+    0.49043,
+    0.62699
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "cushions are flatter than in the picture"
+     ],
+     "stamp": "897bae3396c8"
+    }
+   ]
+  },
+  "RoundPlanter": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_HospitalHall_Models1.png",
+   "box": [
+    0.55024,
+    0.34538,
+    0.69378,
+    0.63762
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "pot outline shows its corners, some leaves pass through each other near the stem"
+     ],
+     "stamp": "78a5e64aa5a9"
+    }
+   ]
+  },
+  "WheelBed": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_HospitalHall_Models1.png",
+   "box": [
+    0.76256,
+    0.38789,
+    0.96591,
+    0.62699
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "narrower and taller at the head than in the picture"
+     ],
+     "stamp": "32973e7e8f9c"
+    }
+   ]
+  },
+  "DripStand": {
+   "class": "small",
+   "most": 800,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_HospitalHall_Models1.png",
+   "box": [
+    0.07476,
+    0.66419,
+    0.17644,
+    0.97237
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "the bag is solid instead of clear, wheels are eight-sided"
+     ],
+     "stamp": "74b0fdf438cb"
+    }
+   ]
+  },
+  "GlassRail": {
+   "class": "small",
+   "most": 500,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_HospitalHall_Models1.png",
+   "box": [
+    0.25419,
+    0.73858,
+    0.48744,
+    0.9458
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "handrail is eight-sided"
+     ],
+     "stamp": "6eba33830b33"
+    }
+   ]
+  },
+  "WardDoor": {
+   "class": "normal",
+   "most": 1500,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_HospitalHall_Models1.png",
+   "box": [
+    0.54127,
+    0.68544,
+    0.70873,
+    0.95643
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "orange is a little duller than in the picture"
+     ],
+     "stamp": "f148e7c1c29d"
+    }
+   ]
+  },
+  "FloorSign": {
+   "class": "small",
+   "most": 800,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_HospitalHall_Models1.png",
+   "box": [
+    0.80742,
+    0.67481,
+    0.936,
+    0.96174
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "frame corners are coarse"
+     ],
+     "stamp": "bbcf19ebbcfe"
+    }
+   ]
+  },
+  "WardStair": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_HospitalHall_A.png",
+   "box": [
+    0.26332,
+    0.49416,
+    0.35428,
+    0.7407
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "straight instead of the two sweeping flights of the picture, because the solids are straight, and the steps are white with teal mats"
+     ],
+     "stamp": "3af2f7e40706"
+    }
+   ]
+  }
+ },
+ "map": {
+  "picture": "Concept_HospitalHall_A.png",
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.0,
+     "landmarks": 9.0,
+     "life": 8.0,
+     "light": 8.0,
+     "ground": 8.0,
+     "play": 8.0
+    },
+    "faults": [
+     "walls between the lamps are plain, the scanner of the picture stands in a side room"
+    ],
+    "shots": [
+     "assets/previews/Hospital_Play1.jpg",
+     "assets/previews/Hospital_Play2.jpg",
+     "assets/previews/Hospital_Play3.jpg"
+    ]
+   }
+  ]
+ }
+}

@@ -64,7 +64,7 @@
   },
   "EyePortrait": {
    "class": "normal",
-   "most": 1500,
+   "most": 8000,
    "px": [
     100,
     255,
@@ -159,6 +159,45 @@
    ],
    "turn": 25,
    "height": 14
+  },
+  "ManorStair": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    935,
+    470,
+    1185,
+    735
+   ],
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_Mansion_B.png"
+  },
+  "GrandRug": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    390,
+    730,
+    1190,
+    920
+   ],
+   "turn": 25,
+   "height": 1,
+   "picture": "Concept_Mansion_B.png"
+  },
+  "OldRib": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    90,
+    0,
+    1580,
+    330
+   ],
+   "turn": 25,
+   "height": 26,
+   "picture": "Concept_Mansion_B.png"
   }
  }
 }

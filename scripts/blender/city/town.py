@@ -22,6 +22,9 @@ LEAF = ("tleaf:leaf", "tleafL:leaf", "tleafD:leaf")
 GLOW = "g_warm"
 
 
+ROOMS = []                                                  # boxes (x0, x1, y0, y1, z0, z1) of rooms upstairs: people see them, although no ray from outside gets there
+
+
 def seen(tris, ground, reach):
     """Leaves out what nobody can ever see, then shades like the beach does."""
     if ground is None:                                      # hangs in the air and turns
@@ -33,6 +36,9 @@ def seen(tris, ground, reach):
         p = t[0]
         f = (p[1]-p[0]).cross(p[2]-p[0]).normalized()
         c = (p[0]+p[1]+p[2])/3
+        if any(r[0] < c.x < r[1] and r[2] < c.y < r[3] and r[4] < c.z < r[5] for r in ROOMS):
+            out.append(t)
+            continue
         if max(v.z for v in p) <= 0 or (f.z < -.97 and c.z < .1):
             continue
         k = min(7, 2+int(max((p[1]-p[0]).length, (p[2]-p[1]).length, (p[0]-p[2]).length)/1.6))
@@ -271,6 +277,34 @@ def panel_door(x, z, w, h, m, glass=True, knob=1):
         plank(x, -.36, z+h*.66, .16, .16, h*.48, m)
     box((x, -.34, z+h*.21), (w*.62, .16, h*.26), m, .06, seg=1)
     ico((x+knob*w*.4, -.48, z+h*.42), .18, "tgold:metal", 1)
+
+
+def stairs(x0, x1, y0, y1, z0, z1, n, m, side, dark=None):
+    """Steps that rise from x0 to x1 (either way), with a closed flank to the front. People walk on the line from (x0, z0) to (x1, z1)."""
+    go, rise, s = (x1-x0)/n, (z1-z0)/n, 1 if x1 > x0 else -1
+    face = lambda pts: one([[pts[0], pts[1]], [pts[3], pts[2]]], m if pts[0][2] == pts[2][2] else side)
+    for i in range(n):
+        a, b, z = x0+i*go, x0+(i+1)*go, z0+i*rise
+        riser = [(a, y1, z), (a, y0, z), (a, y0, z+rise), (a, y1, z+rise)]
+        tread = [(a, y0, z+rise), (b, y0, z+rise), (b, y1, z+rise), (a, y1, z+rise)]
+        flank = [(a, y0, z0), (b, y0, z0), (b, y0, z+rise), (a, y0, z+rise)]
+        for pts in (riser, tread, flank):
+            face(pts if s > 0 else [pts[1], pts[0], pts[3], pts[2]])
+
+
+def holed(outline, hole, z, m, up=True):
+    """A flat floor with an opening in it."""
+    from mathutils.geometry import tessellate_polygon
+    loops = [[Vector((x, y, z)) for x, y in outline], [Vector((x, y, z)) for x, y in hole]]
+    flat = [v for l in loops for v in l]
+    bm = bmesh.new()
+    vs = [bm.verts.new(v) for v in flat]
+    for t in tessellate_polygon(loops):
+        a, b, c = (flat[i] for i in t)
+        t = t if ((b-a).cross(c-a).z > 0) == up else t[::-1]
+        if (b-a).cross(c-a).length > 1e-6:
+            bm.faces.new([vs[i] for i in t])
+    emit(bm, m, 30)
 
 
 def railing(a, b, h=3., m=IRON, step=.75, ball=True):

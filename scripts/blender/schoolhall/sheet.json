@@ -1,0 +1,162 @@
+{
+ "picture": "Concept_SchoolHall_Models1.png",
+ "models": {
+  "GymStage": {
+   "class": "hero",
+   "most": 15000,
+   "px": [
+    85,
+    40,
+    420,
+    302
+   ],
+   "turn": 25,
+   "height": 32
+  },
+  "PaperDino": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    485,
+    45,
+    815,
+    305
+   ],
+   "turn": 25,
+   "height": 16
+  },
+  "BasketHoop": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    930,
+    28,
+    1162,
+    305
+   ],
+   "turn": 25,
+   "height": 16
+  },
+  "WallBars": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    1303,
+    52,
+    1602,
+    298
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "ClimbRope": {
+   "class": "small",
+   "most": 500,
+   "px": [
+    215,
+    328,
+    272,
+    605
+   ],
+   "turn": 25,
+   "height": 24
+  },
+  "GymBleachers": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    466,
+    372,
+    825,
+    575
+   ],
+   "turn": 25,
+   "height": 9
+  },
+  "VaultingBox": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    886,
+    382,
+    1184,
+    575
+   ],
+   "turn": 25,
+   "height": 5
+  },
+  "GymMat": {
+   "class": "small",
+   "most": 300,
+   "px": [
+    1250,
+    415,
+    1630,
+    552
+   ],
+   "turn": 25,
+   "height": 1
+  },
+  "ScoreBoard": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    92,
+    670,
+    398,
+    855
+   ],
+   "turn": 25,
+   "height": 7
+  },
+  "TrophyCase": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    514,
+    630,
+    770,
+    886
+   ],
+   "turn": 25,
+   "height": 7
+  },
+  "GymLocker": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    903,
+    645,
+    1175,
+    890
+   ],
+   "turn": 25,
+   "height": 10
+  },
+  "BallCart": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    1302,
+    628,
+    1590,
+    893
+   ],
+   "turn": 25,
+   "height": 4
+  },
+  "GymStair": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    1022,
+    412,
+    1185,
+    562
+   ],
+   "turn": 25,
+   "height": 12,
+   "picture": "Concept_SchoolHall_A.png"
+  }
+ }
+}

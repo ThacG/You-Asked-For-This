@@ -30,7 +30,7 @@ CupcakeStand 11 8 11 3000 Tall Food E88FB0
 S = (-1, 1)
 BOX = {
     "LiquoriceWheel": [[0, 0, 13, 26, 5, 26]],
-    "WaferBridge": [[0, 0, .25, 8, 18, .5]] + [[s * 4.2, 0, 2.5, .6, 18, 5] for s in S],
+    "WaferBridge": [[0.0, 7.2, 0.48, 8.0, 3.6, 0.96], [0.0, 3.6, 0.84, 8.0, 3.6, 1.68], [0.0, 0, 0.98, 8.0, 3.6, 1.96], [0.0, -3.6, 0.84, 8.0, 3.6, 1.68], [0.0, -7.2, 0.48, 8.0, 3.6, 0.96]] + [[s * 4.2, 0, 2.5, .6, 18, 5] for s in S],
     "JellyHill": [], "JellyCube": [],          # soft: the game throws whoever touches one
     "LollipopTree": [[0, 0, 6, 1.6, 1.6, 12], [0, 0, 15.5, 9, 3, 9]],
     "CottonTree": [[0, 0, 5.5, 2.4, 2.4, 11], [0, 0, 15.5, 14, 14, 9]],
@@ -53,8 +53,14 @@ for line in rows.strip().splitlines():
     x, y, z = map(float, (x, y, z))
     boxes, more = BOX.get(n, []), {}
     if n == "SweetFactory":          # hollow, a gate of 14 x 14 in front
-        boxes = [[s * 29, 0, 12, 2, 46, 24] for s in S] + [[0, 22, 12, 56, 2, 24]] + [[s * 18, -22, 12, 22, 2, 24] for s in S]
-        boxes += [[0, -22, 19, 14, 2, 10], [0, 0, 25, 60, 46, 2], [0, 0, 38, 30, 30, 24], [0, 0, -.1, 56, 42, .2]]
+        boxes = [  # a middle house with two wings of one storey, open towards the hall
+            [-11.0, -22.0, 16.5, 8.0, 2.0, 33.0], [11.0, -22.0, 16.5, 8.0, 2.0, 33.0], [0.0, -22.0, 23.5, 14.0, 2.0, 19.0], [-14.1, -16.5, 16.5, 1.8, 9.0, 33.0],
+            [14.1, -19.0, 16.5, 1.8, 4.0, 33.0], [-14.1, 5.0, 24.5, 1.8, 34.0, 17.0], [14.1, 2.5, 27.0, 1.8, 39.0, 12.0], [0.0, 22.0, 16.5, 30.0, 2.0, 33.0],
+            [0.0, 0, 24.6, 26.4, 42.0, 1.2], [0.0, 0, 37.0, 30.0, 46.0, 8.0], [-22.4, -11.0, 8.5, 14.8, 2.0, 17.0], [-28.9, 5.5, 8.5, 1.8, 31.0, 17.0],
+            [-22.4, 22.0, 8.5, 14.8, 2.0, 17.0], [-22.4, 5.0, 19.0, 14.8, 36.0, 4.0], [22.4, -16.0, 11.0, 14.8, 2.0, 22.0], [28.9, 3.0, 11.0, 1.8, 36.0, 22.0],
+            [22.4, 22.0, 11.0, 14.8, 2.0, 22.0], [22.4, 3.0, 24.0, 14.8, 40.0, 4.0], [-26.4, -18.6, 5.0, 7.0, 7.0, 10.0], [-19.3, -13.8, 1.5, 7.4, 2.6, 3.0],
+            [-17.6, -19.2, 4.7, 5.0, 5.0, 9.4], [0.0, 0, -0.1, 56.0, 42.0, 0.2],
+        ]
         more["square"] = True
     if n == "GingerHouse":           # a safe house with one door of 6 x 8.5
         boxes = [[s * 18, 0, 9, 2, 38, 18] for s in S] + [[0, 18, 9, 34, 2, 18]] + [[s * 11, -18, 9, 16, 2, 18] for s in S]
@@ -64,5 +70,5 @@ for line in rows.strip().splitlines():
     kind = "hero" if int(t) == 20000 else "normal" if int(t) == 8000 else "small"
     book[n] = {"class": kind, "most": int(t)}
 if __name__ == "__main__":
-    for name, data in [("candy", candy), ("sheet", dict(picture="Concept_Candyland_Models.png", models=book))]:
+    for name, data in [("candy", candy)]:  # sheet.json is kept by hand now, it holds the crops
         (HERE / (name + ".json")).write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")

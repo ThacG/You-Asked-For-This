@@ -121,16 +121,71 @@ def chair(x, y, turn, m="red"):
         cyl((0, 0, 1), .13, 1.6, "chrome", b=0, n=6), box((0, 0, 1.95), (1.9, 1.9, .36), m, .1, seg=1), box((0, .9, 3.3), (1.7, .3, 1.9), m, .1, seg=1), box((0, 1.05, 2.4), (.24, .16, 1), "ink", 0)
 
 
+def flat(pts, m, d=0):
+    plate(pts, .02, m, (0, -.32 - d, 0), UP, b=0)
+
+
+def rect(x0, z0, x1, z1, m, d=0):
+    flat([(x0, z0), (x1, z0), (x1, z1), (x0, z1)], m, d)
+
+
+def disc(x, z, rx, rz, m, d=0, n=9):
+    flat([(x + rx * cos(2 * pi * k / n), z + rz * sin(2 * pi * k / n)) for k in range(n)], m, d)
+
+
+def camera_view(n):
+    """What the six cameras see, in flat shapes on a screen 2.3 wide and 1.5 high."""
+    if n == 0:                                                     # an aisle running away from the camera
+        flat([(-1.1, -.7), (1.1, -.7), (.22, -.05), (-.22, -.05)], "stone")
+        for s in (-1, 1):
+            flat([(s * 1.12, -.7), (s * 1.12, .7), (s * .22, .22), (s * .22, -.05)], "gunmetal", .006)
+            for k, z in enumerate((-.34, .04, .4)):
+                flat([(s * 1.1, z), (s * 1.1, z + .2), (s * .28, z * .3 + .1), (s * .28, z * .3 + .03)], ("red", "yellow", "teal")[k], .02)
+        rect(-.22, -.05, .22, .22, "charcoal", .01)
+        for z, w in ((-.52, .76), (-.3, .46)):
+            rect(-w, z - .012, w, z + .012, "charcoal", .012)
+    elif n == 1:                                                   # a door, half open, with its way-out sign
+        rect(-1.1, -.7, 1.1, -.45, "stone")
+        rect(-.5, -.5, .5, .5, "charcoal", .004), rect(-.4, -.45, .1, .42, "ink", .012)
+        flat([(.1, -.45), (.4, -.56), (.4, .5), (.1, .42)], "tan", .018), disc(.32, -.05, .05, .05, "yellow", .03, 6)
+        rect(-.28, .55, .28, .7, "darkgreen", .012)
+        rect(.62, -.45, 1.0, -.05, "tan", .01), rect(.62, -.27, 1.0, -.23, "woodD", .022)
+    elif n == 2:                                                   # the night guard, asleep on his desk
+        rect(-1.1, -.7, 1.1, -.32, "woodM", .02)
+        flat([(-.75, -.34), (-.62, .08), (-.3, .2), (.18, .02), (.3, -.34)], "navy", .03)
+        disc(.3, -.1, .27, .25, "skin", .04), disc(.36, .14, .28, .12, "navy", .05), rect(.45, .03, .78, .11, "ink", .055)
+        for x in (.2, .42):
+            rect(x, -.13, x + .12, -.1, "ink", .065)
+        rect(-.2, -.36, .5, -.24, "skin", .05)
+        for k, r in enumerate((.06, .09, .13)):
+            disc(.62 + k * .16, .24 + k * .17, r, r, "white", .03, 8)
+    elif n == 3:                                                   # something with a tail is crossing the floor
+        rect(-1.1, -.7, 1.1, -.42, "stone")
+        flat([(-.95, -.28), (-.35, -.1), (-.05, .22), (.3, .28), (.45, .55), (.85, .55), (.92, .34), (.6, .26), (.58, .08), (.74, -.02), (.54, -.02), (.42, -.14), (.4, -.45), (.54, -.52), (.24, -.52), (.2, -.2), (-.02, -.22), (-.08, -.52), (-.28, -.52), (-.16, -.44), (-.24, -.22), (-.55, -.24)], "ink", .012)
+        disc(.68, .45, .05, .05, "yellow", .03, 6)
+    elif n == 4:                                                   # the freezers
+        rect(-1.1, -.7, 1.1, -.38, "stone")
+        for x in (-.72, .02, .76):
+            rect(x - .3, -.4, x + .3, .56, "charcoal", .006), rect(x - .24, -.32, x + .24, .48, "snow", .014)
+            for k, z in enumerate((-.14, .1, .34)):
+                rect(x - .2, z - .03, x + .2, z, "gunmetal", .026), rect(x - .16, z, x - .02, z + .14, ("red", "blue", "green")[k], .026), rect(x + .03, z, x + .15, z + .11, "orange", .026)
+    else:                                                          # the loading dock and a waiting pallet
+        rect(-1.1, -.7, 1.1, -.42, "stone")
+        rect(-.95, -.42, .25, .55, "gunmetal", .006)
+        for k in range(5):
+            rect(-.9, -.3 + k * .17, .2, -.27 + k * .17, "charcoal", .018)
+        for x, z, m in ((.38, -.5, "tan"), (.74, -.5, "crust"), (.55, -.18, "tan")):
+            rect(x, z, x + .34, z + .3, m, .025), rect(x + .14, z, x + .2, z + .3, "woodD", .035)
+        rect(.34, -.58, 1.12, -.5, "woodD", .03)
+
+
 def desk_security():
     table("charcoal", "gunmetal")
     for i in range(3):
         for k in range(2):
             with at((-2.8 + i * 2.8, 1.5, 4.5 + k * 2), (8 if k else 0, 0, (1 - i) * -14)):
                 box((0, 0, 0), (2.6, .5, 1.8), "ink", .06, seg=1), box((0, -.28, 0), (2.3, .06, 1.5), "g_cyan" if (i + k) % 2 else "g_mint", 0)
-                if (i, k) == (1, 0):
-                    plate([(-.6, -.5), (.2, -.5), (.3, 0), (.7, .1), (.6, .4), (-.2, .5), (-.5, .1)], .04, "ink", (0, -.31, 0), UP, b=0)
-                else:
-                    box((-.4, -.32, -.3), (.5, .03, .6), "ink", 0), box((.5, -.32, -.2), (.6, .03, .4), "ink", 0)
+                camera_view(i + k * 3)
     box((0, 1.9, 5.4), (8.6, .16, .3), "steel", 0)
     box((0, -.6, 3.5), (4, 1.3, .2), "gunmetal", .04, seg=1)
     for k in range(10):
@@ -345,5 +400,17 @@ MODELS = {
     "DeskSecurity": desk_security, "DeskManager": desk_manager, "TableBreak": table_break, "Sinks": sinks, "Generator": generator,
     "Spill": spill, "WetSign": wet_sign, "Mop": mop, "Litter": litter, "Cone": cone, "PalletJack": jack, "LostTrolley": lost_trolley, "Bin": bin_, "Cartons": cartons, "TrashBags": bags, "Footprint": footprint,
 }
+import detail  # noqa: E402
+MODELS["Lockers"] = detail.dressed(MODELS["Lockers"], detail.lockers)
+MODELS["ServerRack"] = detail.dressed(MODELS["ServerRack"], detail.server_rack)
+MODELS["Filing"] = detail.dressed(MODELS["Filing"], detail.filing)
+MODELS["Safe"] = detail.dressed(MODELS["Safe"], detail.safe)
+MODELS["Switchgear"] = detail.dressed(MODELS["Switchgear"], detail.switchgear)
+MODELS["Sinks"] = detail.dressed(MODELS["Sinks"], detail.sinks)
+MODELS["Generator"] = detail.dressed(MODELS["Generator"], detail.generator)
+MODELS["Cubicle"] = detail.dressed(MODELS["Cubicle"], detail.cubicle)
+MODELS["DeskSecurity"] = detail.dressed(MODELS["DeskSecurity"], detail.desk_security)
+MODELS["DeskManager"] = detail.dressed(MODELS["DeskManager"], detail.desk_manager)
+MODELS["PalletJack"] = detail.dressed(MODELS["PalletJack"], detail.jack)
 if __name__ == "__main__":
     run(MODELS)

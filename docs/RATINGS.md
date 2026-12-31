@@ -17,15 +17,15 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 20 | 7.9 | 15 | 0 | 0 |
-| [Characters](#characters) | 73 | 8.2 | 71 | 0 | 0 |
-| [Models](#models) | 868 | 8.0 | 591 | 0 | 0 |
+| [Places](#places) | 22 | 8.5 | 22 | 0 | 0 |
+| [Characters](#characters) | 73 | 8.3 | 73 | 0 | 0 |
+| [Models](#models) | 991 | 8.1 | 749 | 0 | 0 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
-| [Effects](#effects) | 10 | 7.8 | 6 | 0 | 0 |
+| [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 231 | 8.7 | 220 | 6 | 0 |
+| [Sounds](#sounds) | 231 | 8.7 | 219 | 4 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
-| [Concept art](#concept-art) | 93 | 9.0 | 93 | 0 | 0 |
+| [Concept art](#concept-art) | 114 | 8.9 | 114 | 0 | 0 |
 
 ## Make these again first
 
@@ -33,36 +33,36 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak |
 | ---: | --- | --- |
-| **3** | Shop Power Cut (sounds) | Codex: Lower the opening impact by 8 dB and shorten its boom to 200 ms. Add a steady electrical buzz before the failure, then five distinct relay clacks and fluorescent sputters spaced 250–550 ms apart. Remove a layer of hum with each shutdown until the room falls silent. |
 | **4** | Scorpion Nest (sounds) | Codex: Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz. |
-| **5** | Penguin Honk (sounds) | Codex: Remove 280 ms of leading silence. Lower the main call by four semitones, add a rough nasal throat layer 8 dB underneath and give the second note more presence. The smooth harmonics suggest a cartoon cackle. |
+| **5.5** | Shop Power Cut (sounds) | Codex: Reduce the explosive transients by 8 dB and shorten them to 30–70 ms. Establish a 50 Hz electrical hum with 100 Hz harmonics before the first switch, then remove successive lamp buzz layers every 350–500 ms. Let the final breaker kill the hum within 100 ms, leaving a short room decay. |
 | **5.6** | Room (sounds) | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. |
-| **5.8** | Room Graveyard (sounds) | Codex: Raise the wind bed by 8 dB and lower the call by 4 dB. Replace the sustained howl-like contour with two rounded owl hoots around 350–500 Hz, separated by 400 ms. Introduce gentle wind movement throughout. |
 | **5.8** | Sand Pour Loop (sounds) | Codex: Reduce the sharp crinkling peaks by 4–6 dB and narrow the level swings to about 3 dB. Add a continuous softer stream of grains striking stone around 500 Hz–3 kHz, occasional individual pebble ticks and a quiet 0.5-second stone-room reflection. Crossfade the loop over 400 ms. |
 
 ## Places
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **6** | [Hospital](../assets/previews/Place_Hospital.jpg) | the models are good, the rooms are bare and the walls are plain | first look |
-| **6** | [Prison](../assets/previews/Place_Prison.jpg) | good walls and doors, no cell block over several floors that would make it a prison at first glance | first look |
-| **6** | [School](../assets/previews/Place_School.jpg) | clear and tidy, but bare. Few things in each room, and all lockers look new. | first look |
-| **6.5** | [Mansion](../assets/previews/Place_Mansion.jpg) | good wood and wallpaper, too dark to enjoy, no staircase as a landmark | first look |
-| **6.5** | [Station](../assets/previews/Place_Station.jpg) | clean and readable, but no view of space, which is the whole point of a space station | first look |
-| **8** | Hotel | marks of the independent review: flowers, rugs, papers and people of the picture are missing; lift corners square; lamp shades do not glow by themselves | gate |
-| **8.2** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | lower and darker than the picture, the light of the alcoves is weaker | gate |
+| **8.2** | Prison Hall | no yellow lines on the floor, upper cells only on the end wall | gate |
 | **8.3** | [Backrooms](../assets/previews/Backrooms_Play1.jpg) | the lamps burn white where the picture has them pale yellow; carpet stains repeat every 20 studs | gate |
 | **8.3** | [Capsule](../assets/previews/Capsule_Docked.jpg) | looked at again on 31 December: scuffed metal, chipped paint and leather seats, full of jokes. The yellow back of the shelves is still flat. | first look |
-| **8.3** | [Museum](../assets/previews/Place_Museum.jpg) | Green wallpaper instead of pale stone with arches, and the openings to the side rooms are plain rectangles without any trim. | gate |
+| **8.3** | Hospital Hall | walls between the lamps are plain, the scanner of the picture stands in a side room | gate |
+| **8.3** | Station Hall | the glow of the reactor is one flat green, no plants on the gallery | gate |
+| **8.4** | Keep | walls inside the keep are a little blurred close up | gate |
+| **8.4** | School Hall | no lockers up on the galleries as in the picture, ceiling without beams | gate |
+| **8.4** | [Volcano](../assets/previews/Volcano_Play1.jpg) | terraces look flatter than the picture, no sea around | gate |
+| **8.5** | Candy | the river is narrower than in the picture and the jellies are all red | gate |
+| **8.5** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | the loft can only be found from the warehouse | gate |
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
 | **8.6** | Fair | the picture is fuller and warmer: lamp strings run along every fence and the stalls stand closer together | gate |
 | **8.6** | [Farm](../assets/previews/Farm_Play1.jpg) | No pond, the pig pen has no pigs, and the air to the west is a flat red. | gate |
-| **8.6** | Keep | the yard is a little even, without the puddles and wheel tracks of the picture, and flames in the baskets are small | gate |
+| **8.6** | [Hotel](../assets/previews/Hotel_Play1.jpg) | wide rooms upstairs have an empty middle | gate |
+| **8.6** | Manor | the knight stands in a corner, the hall is brighter than the picture | gate |
+| **8.6** | [Museum](../assets/previews/Place_Museum.jpg) | the ceiling of the low rooms is plain | gate |
 | **8.7** | [Cavern](../assets/previews/Cavern_Play1.jpg) | The hole over the lake shows a plain bright disc instead of trees. No stairs and no upper paths as in the picture. Beside doors the wall is flat. | gate |
 | **8.7** | [Desert](../assets/previews/Desert_Play1.jpg) | far dunes have a white sheen against the sun; the back of the trading post is a plain wall; played by one player only | gate |
 | **8.7** | [Forest](../assets/previews/Place_Forest.jpg) | leaves of the big pines are large flat faces when you stand right under them | gate |
 | **8.7** | [Graveyard](../assets/previews/Graveyard_Play1.jpg) | The hills behind are bare and the rear walls of the sheds are plain. The mist is thinner than in the picture. | gate |
-| **8.7** | Town | the cinema, the subway entrance and the green traffic lights of the picture are not there; the menu board in the diner is a plain orange plate; not tried with two players or on a phone | gate |
+| **8.7** | Town | only two houses can be entered | gate |
 | **8.8** | [Arctic](../assets/previews/Arctic_Play1.jpg) | the shore of the lake follows its squares, and the station stands lower than the hill in the picture | gate |
 
 ## Characters
@@ -71,8 +71,6 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **7** | Magnet | reads as a dome: the gap between the poles is too narrow and short; the mouth is a patchwork of white and pink | gate |
-| **7.2** | Tiger | stripes are square blotches; face tense | gate |
 | **8** | Balloon | heavy grey eyelids where the picture smiles with closed eyes; string replaced by legs | gate |
 | **8** | Bubble Horn | Bubbles are opaque pearls and few | gate |
 | **8** | Cat | Thac's pick, moves like a cat | first look |
@@ -109,6 +107,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.3** | Duck | The chest feathers end in points and the wings are smaller than in the picture | gate |
 | **8.3** | Ghost | The folds are shallow and the arms hang straighter than in the picture | gate |
 | **8.3** | Gnome | Hat has less wear than the picture | gate |
+| **8.3** | Magnet | sleepy lids, paint less chipped than in the picture | gate |
 | **8.3** | Ninja | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. No quilting on the jacket. | gate |
 | **8.3** | Penguin | The tailcoat only shows from the side and the back | gate |
 | **8.3** | Pig | The coat shows no single hairs and the ears are more open than in the picture | gate |
@@ -141,6 +140,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.6** | Money | Sack weave is softer than drawn, one bow end comes close to the left eye | gate |
 | **8.6** | Monkey | The ears show no hollow and the arms are straighter than in the picture | gate |
 | **8.6** | Snowman | No ring of snow clumps at the base, because the ball rolls; Scarf is flat stripes without the knit, eyes and brows smaller than in the picture | gate |
+| **8.6** | Tiger | cheek ruff ends in sharp fans | gate |
 | **8.7** | Phone | The bumper corners are rounder than drawn and the back is plain | gate |
 | **8.7** | Sock | The smile sits half behind the eyes and the knit is finer than drawn | gate |
 | **8.9** | Homework | Worn edges are only at two corners | gate |
@@ -170,34 +170,20 @@ Average 7.5 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
 
 ### Shop
 
-Average 7.5 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on 31 December with worn surfaces: every shelf and fitting is clear at a glance, the goods stay simple from close by
+Average 7.7 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on 31 December with worn surfaces: every shelf and fitting is clear at a glance, the goods stay simple from close by
 
 | Mark | Models |
 | ---: | --- |
 | **7** | Drain, Edge Roof, Edge Wall, Floor Line, Footprint, Litter, Sign Frame, Trash Bags, Tray, Truss, Wall Grille, Wall Trim |
-| **7.4** | Arrow, Banner Fresh, Banner Run, Banner Sale, Basket, Baskets, Bin, Bunting, Can Spill, Cartons, Cold Rack, Cone, Cooler, Counter Bread, Counter Fish, Cubicle, Desk Manager, Display Boxes, Dock Gate, Duct, Exit Door, Exit Wide, Frame Door, Frame Wide, Freezer Peas, Freezer Pizza, Fridge Drinks, Fridge Meat, Goods Bottles A, Goods Bottles B, Goods Bottles C, Goods Bread, Goods Ducks, Goods Jars A, Goods Jars B, Goods Milk B, Goods Rolls, Goods Soap A, Goods Soap B, Hang Meat, High Window, Icon Aisles, Icon Bakery, Icon Butcher, Icon Checkouts, Icon Dock, Icon Freezers, Icon Produce, Icon Warehouse, Lamp Case, Lane Open, Lane Shut, Load Boxes, Load Crates, Load Drums, Load Sacks, Load Wrap, Oven, Pallet Boxes, Pallet Jack, Pallet Wrap, Pillar, Rack, Server Rack, Shelf Broken, Shelf Low, Sinks, Siren, Switchgear, Wall Camera, Wall Clock, Wall Extinguisher, Wall Fuses, Wall Hose, Wall Pipes, Wall Thermo, Wall Tools, Wet Sign |
-| **7.5** | Bones, Desk Security, Display Bin, Display Cans, Feed, Generator, Goods Cans A, Goods Cans B, Goods Gap, Goods Mess, Goods Milk A, Lost Trolley, Mop, Safe, Shelf |
-| **7.7** | Filing, Glass Bits, Goods Bags A, Goods Bags B, Goods Cereal A, Goods Cereal B, Goods Cereal C, Lockers, Spill |
-| **8** | Staff Fridge, Stand Apples, Stand Bananas, Stand Cabbages, Stand Carrots, Stand Oranges, Stand Pumpkins, Table Break, Till, Trolleys, Vending, Wall Board, Wall Bread, Wall Crates, Wall Days, Wall Knives, Wall Phone, Wall Poster Quiet, Wall Poster Sale, Wall Poster Staff, Wall Sweets |
-
-### Office
-
-Average 7.7 · [picture](../assets/previews/sheets/Office.jpg). Wood, worn metal and paper, right proportions. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **7** | Copier, Office Chair, Office Desk, One Binder, One Folder, One Paper, Water Cooler, Wreck Office Counter, Wreck Office Desk, Wreck Table |
-| **8** | Cubicle Wall, File Boxes, Filing Cabinet, Filing Row, Meeting Table, Office Counter, Office Desk Bare, Office Plant, Office Rack, One Keyboard, One Mug, One Stapler, Waiting Chair, Wall Clock, Wall Notice, Wall Phone, Wall Socket, Wall Vent, Wet Spot Sign, Wreck Boxes, Wreck Cabinet, Wreck Copier, Wreck Cubicle, Wreck Filing, Wreck Rack IT |
-
-### Capsule
-
-Average 7.8 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and metal since 31 December, inside and outside
-
-| Mark | Models |
-| ---: | --- |
-| **7.3** | Hull Clock, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape |
-| **7.5** | Cap Ceiling, Cap Floor |
-| **8** | Cap Back, Cap Cargo, Cap Console, Cap Door, Cap Front, Cap Locker, Cap Seat, Cap Side L, Cap Side R, Hull Door, Top Clock, Top Globe, Top Lunchbox, Top Stapler, Top Tape |
+| **7.4** | Arrow, Banner Fresh, Banner Run, Banner Sale, Basket, Baskets, Bin, Bunting, Can Spill, Cartons, Cone, Display Boxes, Duct, Goods Bottles A, Goods Bottles B, Goods Bottles C, Goods Bread, Goods Ducks, Goods Jars A, Goods Jars B, Goods Milk B, Goods Rolls, Goods Soap A, Goods Soap B, Hang Meat, Icon Aisles, Icon Bakery, Icon Butcher, Icon Checkouts, Icon Dock, Icon Freezers, Icon Produce, Icon Warehouse, Lamp Case, Siren, Wall Camera, Wall Clock, Wall Extinguisher, Wall Fuses, Wall Hose, Wall Pipes, Wall Thermo, Wall Tools, Wet Sign |
+| **7.5** | Bones, Goods Cans A, Goods Cans B, Goods Gap, Goods Mess, Goods Milk A, Lost Trolley, Mop |
+| **7.7** | Glass Bits, Goods Bags A, Goods Bags B, Goods Cereal A, Goods Cereal B, Goods Cereal C, Spill |
+| **7.9** | Exit Wide, Freezer Peas, Freezer Pizza, Load Wrap, Pallet Wrap |
+| **8** | Cubicle, Display Bin, Display Cans, Frame Wide, High Window, Lane Open, Lane Shut, Load Boxes, Load Sacks, Pallet Boxes, Pillar, Safe, Shelf, Shelf Broken, Shelf Low, Staff Fridge, Stand Apples, Stand Bananas, Stand Cabbages, Stand Carrots, Stand Oranges, Stand Pumpkins, Table Break, Till, Trolleys, Vending, Wall Board, Wall Bread, Wall Crates, Wall Days, Wall Knives, Wall Phone, Wall Poster Quiet, Wall Poster Sale, Wall Poster Staff, Wall Sweets |
+| **8.1** | Cold Rack, Cooler, Counter Bread, Counter Fish, Dock Gate, Exit Door, Filing, Load Crates, Load Drums, Lockers, Oven, Pallet Jack, Sinks, Switchgear |
+| **8.2** | Feed, Frame Door, Fridge Meat, Rack, Server Rack |
+| **8.3** | Desk Manager, Generator |
+| **8.4** | Desk Security, Fridge Drinks |
 
 ### Items
 
@@ -212,6 +198,43 @@ Average 7.8
 | **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure |
 | **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud |
 | **8.4** | Circus Treasure |
+
+### Office
+
+Average 7.8 · [picture](../assets/previews/sheets/Office.jpg). Wood, worn metal and paper, right proportions. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **7** | One Binder, One Folder, One Paper, Wreck Office Counter, Wreck Office Desk, Wreck Table |
+| **8** | Cubicle Wall, File Boxes, Filing Cabinet, Filing Row, Meeting Table, Office Chair, Office Counter, Office Desk Bare, Office Plant, Office Rack, One Keyboard, One Mug, One Stapler, Waiting Chair, Wall Clock, Wall Notice, Wall Phone, Wall Socket, Wall Vent, Water Cooler, Wet Spot Sign, Wreck Boxes, Wreck Cabinet, Wreck Copier, Wreck Cubicle, Wreck Filing, Wreck Rack IT |
+| **8.1** | Copier |
+| **8.2** | Office Desk |
+
+### Candy
+
+Average 7.9
+
+| Mark | Models |
+| ---: | --- |
+| **7** | Jelly Hill, Jelly Cube, Marshmallow Bench |
+| **7.4** | Cotton Tree, Chocolate Fountain |
+| **7.6** | Lollipop Tree |
+| **7.8** | Sweet Jar |
+| **8** | Wafer Bridge, Cane Lamp, Doughnut Arch, Gumball Machine, Sugar Crystal, Cupcake Stand |
+| **8.1** | Cookie Rock |
+| **8.2** | Cane Fence, Wafer Stack |
+| **8.3** | Liquorice Wheel, Ice Cream Mountain |
+| **8.4** | Ginger House |
+| **9.1** | Sweet Factory |
+
+### Capsule
+
+Average 8.0 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and metal since 31 December, inside and outside
+
+| Mark | Models |
+| ---: | --- |
+| **7.5** | Cap Ceiling, Cap Floor |
+| **8** | Cap Back, Cap Cargo, Cap Console, Cap Door, Cap Front, Cap Locker, Cap Seat, Cap Side L, Cap Side R, Hull Clock, Hull Door, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape, Top Clock, Top Globe, Top Lunchbox, Top Stapler, Top Tape |
 
 ### Hospital
 
@@ -229,21 +252,22 @@ Average 8.0 · [picture](../assets/previews/sheets/Station.jpg). One style, scuf
 | ---: | --- |
 | **8** | Cargo Crate, Cryo Pod, Galley Unit, Holo Table, Lab Tank, Pipe Bank, Plant Rack, Reactor, Sleep Pod, Station Console, Station Kit, Station Port, Station Screen, Station Sign, Station Stool, Station Vent, Suit Locker |
 
-### Finds
+### Volcano
 
 Average 8.1
 
 | Mark | Models |
 | ---: | --- |
-| **7** | Find Quiet Room |
-| **7.6** | Task Parcel |
-| **7.7** | Find Secret Stair, Find Lion Lullaby |
-| **7.9** | Find Spoon Tunnel |
-| **8.1** | Task Box |
-| **8.2** | Find Crystal Ball, Find Cavern Hoard |
-| **8.3** | Find Laundry Chute, Find Actual Exit, Find Tea Leaves, Find Office Party, Task Clock |
-| **8.5** | Find Star Radar |
-| **8.9** | Task Bench |
+| **7.2** | Volcano Fern, Steam Vent |
+| **7.4** | Obsidian Spike, Ash Tree, Heat Shield |
+| **7.6** | Basalt Columns, Black Boulder |
+| **7.8** | Sensor Mast, Ore Cart |
+| **8** | Rock Ladder |
+| **8.2** | Lava Pump, Cooling Barrel, Stone Head, Lift Cage |
+| **8.4** | Research Hut, Rail Piece |
+| **8.6** | Rope Bridge, Mine Lift, Warning Lamp, Supply Crate, Pump Wheel |
+| **8.8** | Drill Bit |
+| **9.1** | Crater Drill |
 
 ### School
 
@@ -271,21 +295,6 @@ Average 8.2
 | **8.5** | Snow Rock, Striped Pole |
 | **9** | Polar Station |
 
-### Hotel
-
-Average 8.2
-
-| Mark | Models |
-| ---: | --- |
-| **7** | Chandelier Rope |
-| **7.8** | Brass Palm |
-| **8** | Lift Hand, Reception Long, Guest Leaf, Quilt Bed, Tall Wardrobe, Silver Trolley, Velvet Chair, Marble Hearth, Mini Bar |
-| **8.2** | Revolving Door |
-| **8.3** | Chandelier |
-| **8.4** | Lift Gate, Lift Door, Curved Stairs, Key Wall, Guest Door, Luggage Trolley, Cleaning Cart, Hotel Piano, Suitcase Stack, Gallery Rail, Hall Column |
-| **8.6** | Brass Lift, Fabric Lamp |
-| **8.7** | Night Table |
-
 ### Party
 
 Average 8.2
@@ -309,6 +318,22 @@ Average 8.2 · [picture](../assets/previews/sheets/Prison.jpg). Worn steel, wood
 | ---: | --- |
 | **8** | Cell Toilet, Height Chart, Laundry Machine, Rules Board, Tally Marks, Weight Bench |
 | **8.3** | Barrier, Bunk Bed, Cell Lever, Guard Desk, Laundry Cart, Mess Counter, Mess Table, Prison Locker, Prison Lockers, Search Light, Siren Light, Stool Bolted, Visit Booth, Wall Camera, Warehouse Crates |
+
+### Hotel
+
+Average 8.2
+
+| Mark | Models |
+| ---: | --- |
+| **7** | Chandelier Rope |
+| **7.8** | Brass Palm |
+| **8** | Lift Hand, Reception Long, Guest Leaf, Quilt Bed, Tall Wardrobe, Silver Trolley, Velvet Chair, Marble Hearth, Mini Bar |
+| **8.2** | Revolving Door |
+| **8.3** | Chandelier |
+| **8.4** | Lift Gate, Lift Door, Curved Stairs, Key Wall, Guest Door, Luggage Trolley, Cleaning Cart, Hotel Piano, Suitcase Stack, Gallery Rail, Hall Column |
+| **8.6** | Fabric Lamp |
+| **8.7** | Night Table |
+| **9** | Brass Lift |
 
 ### Cavern
 
@@ -342,6 +367,34 @@ Average 8.2
 | **8.6** | Wheel Back, Water Tank, Fan |
 | **8.8** | Farm Tractor, Wind Mill, Apple Tree |
 | **9.1** | Red Barn |
+
+### Finds
+
+Average 8.3
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Trap Clip Jaw |
+| **8.1** | Find Spoon Tunnel, Task Box |
+| **8.2** | Find Crystal Ball, Find Quiet Room, Find Cavern Hoard, Task Parcel, Trap Clip, Trap Dryer, Trap Chute |
+| **8.3** | Find Laundry Chute, Find Actual Exit, Find Secret Stair, Find Tea Leaves, Find Lion Lullaby, Find Office Party, Task Clock, Trap Bell Button, Trap Dryer Fan, Trap Crate |
+| **8.4** | Trap Bell |
+| **8.5** | Find Star Radar |
+| **8.9** | Task Bench |
+
+### PrisonHall
+
+Average 8.3
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Catwalk Rail, Tower Lever |
+| **8.1** | Horn Lamp |
+| **8.2** | Cell Inside, Yard Stair, Bar Window |
+| **8.3** | Lamp |
+| **8.4** | Cell Front |
+| **8.8** | Door |
+| **9** | Guard Tower |
 
 ### Fair
 
@@ -404,6 +457,61 @@ Average 8.4 · [picture](../assets/previews/sheets/Museum.jpg)
 | **9** | Marble Bust |
 | **9.1** | Rex Skeleton |
 
+### StationHall
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **7.7** | Space Rocks |
+| **8.2** | Green Shelf |
+| **8.3** | Deck Stair, Grip Bar |
+| **8.4** | Pilot Desk |
+| **8.5** | Deck Rail, Pipe Run |
+| **8.6** | Planet Window, Hanging Satellite |
+| **8.7** | Ring Planet |
+| **9** | Reactor Column |
+
+### Flights
+
+Average 8.5
+
+| Mark | Models |
+| ---: | --- |
+| **8.4** | Flight School, Flight Hospital, Flight Museum |
+| **8.5** | Flight Prison, Flight Hotel, Flight Mine |
+| **8.6** | Flight Station |
+| **8.7** | Flight Mansion |
+
+### Manor
+
+Average 8.5
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Bell Pull |
+| **8.2** | Grand Chandelier, Big Fireplace, Armour Stand, Eye Portrait, Moon Window, Grand Rug |
+| **8.4** | Eyes, Mirror Frame, Old Rib |
+| **8.6** | Manor Stair |
+| **8.8** | Old Rail |
+| **9** | Pipe Organ, Candle Stand |
+| **9.1** | Grand Stair |
+| **9.2** | Tall Clock |
+
+### HospitalHall
+
+Average 8.5
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Drip Stand, Ward Stair |
+| **8.3** | Glass Rail |
+| **8.4** | Tube Station, Floor Sign |
+| **8.5** | Glass Dome, Round Reception, Waiting Sofa |
+| **8.6** | Round Planter, Wheel Bed |
+| **8.8** | Rotor, Heart Model, Ward Door |
+| **9** | Rescue Helicopter |
+
 ### Forest
 
 Average 8.5 · [picture](../assets/previews/sheets/Forest.jpg)
@@ -444,6 +552,20 @@ Average 8.6
 | **9.1** | Desert Temple, Pyramid |
 | **9.2** | Plane Tail |
 
+### Town
+
+Average 8.6
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Diner, Subway Stairs, Water |
+| **8.2** | Pavement Tree |
+| **8.4** | City Taxi, City Van, Waste Container, Paper Kiosk |
+| **8.6** | Hour, Minute, Fire Escape House, Brownstone House, Launderette House, City Bus, Bus Shelter, Call Box, Old Street Lamp, Town Edge A, Town Edge B |
+| **8.8** | Bakery House, Barber House, Traffic Light, Red Hydrant |
+| **9** | Cinema, Stone Fountain |
+| **9.2** | Clock Tower |
+
 ### Keep
 
 Average 8.6
@@ -456,19 +578,21 @@ Average 8.6
 | **8.8** | Gate House, Gate Grille, Chapel Small, Blacksmith House, Castle Banner, Castle Stall |
 | **9** | Keep, Corner Tower, Stacked Barrels, Court Well |
 
-### Town
+### SchoolHall
 
 Average 8.6
 
 | Mark | Models |
 | ---: | --- |
-| **8** | Subway Stairs, Water |
-| **8.2** | Pavement Tree |
-| **8.4** | City Taxi, City Van, Waste Container, Paper Kiosk |
-| **8.6** | Hour, Minute, Fire Escape House, Brownstone House, Diner, Launderette House, City Bus, Bus Shelter, Call Box, Old Street Lamp, Town Edge A, Town Edge B |
-| **8.8** | Bakery House, Barber House, Traffic Light, Red Hydrant |
-| **9** | Cinema, Stone Fountain |
-| **9.2** | Clock Tower |
+| **8** | Climb Rope |
+| **8.2** | Ball Cart |
+| **8.3** | Paper Dino, Trophy Case |
+| **8.5** | Basket Hoop |
+| **8.6** | Gym Mat |
+| **8.7** | Vaulting Box |
+| **8.8** | Gym Locker, Gym Stair |
+| **8.9** | Wall Bars, Gym Bleachers, Score Board |
+| **9.1** | Gym Stage |
 
 ### Beach
 
@@ -523,14 +647,13 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **7** | Capsule Run | dust, stars, the crash and the landing. Clear and short, but made before the Story Method. | first look |
-| **7.5** | Capsule Launch | flames and smoke, each capsule throws its own things | first look |
-| **7.5** | Desk Life | the small life on the desk | first look |
-| **7.5** | Pod Launch | the five launches from the desk | first look |
 | **8** | Office Surfaces | only the ceiling is still used, a metal grid with punched tiles and an old water stain. The office itself has its own painted set. | first look |
 | **8** | Shop Surfaces | wet floor and metal walls carry the shop, the walls of each department are painted now, the concrete has cracks, sawn joints and broken corners | first look |
 | **8** | Space Sky | planets and nebulae, strong in the window and in the film | first look |
+| **8.1** | Capsule Run | the lamp spills a few short streaks, not the fountain of the picture | gate |
+| **8.1** | Desk Life | the two gears of light are closed shapes without a hole, so they melt together edge-on; the coffee lands in a teal pool, only a brown patch around it fits the picture; yellow pad curtain is hard to see from across the plaza | gate |
 | **8.2** | Place Surfaces | walls and floors of the older places sculpted again: bevelled joints, rails that throw a shadow, padded panels with bolts, carved wood, chipped tiles. Seen in a corridor in Studio. City, circus and castle still have the older walls. | first look |
+| **8.3** | Capsule Launch | the stapler is one mesh, so its whole body rears up instead of only the lid; the smoke trail leans but hardly shows the S of the picture; low smoke covers the pad next door for about a second | gate |
 | **8.4** | Desert Sky | the cloud wall stands still until the storm itself comes; far mesas have flat outlines | gate |
 | **8.4** | Desert Storm | the sand snakes are thin beside the picture, not judged on a phone | gate |
 
@@ -544,19 +667,20 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **3** | Shop Power Cut | Codex: Lower the opening impact by 8 dB and shorten its boom to 200 ms. Add a steady electrical buzz before the failure, then five distinct relay clacks and fluorescent sputters spaced 250–550 ms apart. Remove a layer of hum with each shutdown until the room falls silent. | Codex |
 | **4** | Scorpion Nest | Codex: Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz. | Codex |
-| **5** | Penguin Honk | Codex: Remove 280 ms of leading silence. Lower the main call by four semitones, add a rough nasal throat layer 8 dB underneath and give the second note more presence. The smooth harmonics suggest a cartoon cackle. | Codex |
+| **5.5** | Shop Power Cut | Codex: Reduce the explosive transients by 8 dB and shorten them to 30–70 ms. Establish a 50 Hz electrical hum with 100 Hz harmonics before the first switch, then remove successive lamp buzz layers every 350–500 ms. Let the final breaker kill the hum within 100 ms, leaving a short room decay. | Codex |
 | **5.6** | Room | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. | Codex |
-| **5.8** | Room Graveyard | Codex: Raise the wind bed by 8 dB and lower the call by 4 dB. Replace the sustained howl-like contour with two rounded owl hoots around 350–500 Hz, separated by 400 ms. Introduce gentle wind movement throughout. | Codex |
 | **5.8** | Sand Pour Loop | Codex: Reduce the sharp crinkling peaks by 4–6 dB and narrow the level swings to about 3 dB. Add a continuous softer stream of grains striking stone around 500 Hz–3 kHz, occasional individual pebble ticks and a quiet 0.5-second stone-room reflection. Crossfade the loop over 400 ms. | Codex |
-| **6** | Dust Trickle | Codex: Lower the continuous 6–12 kHz hiss by 5 dB. Add irregular grain impacts around 1–4 kHz and several tiny pebble ticks, keeping the trickle active until 1.65 s before a short fade. | Codex |
+| **6** | Double Giggle | Codex: Make the first 0.9 seconds warmer and more conversational. Reserve the unnatural quality for the last two chuckles by raising their pitch 2 semitones and adding a duplicate delayed 35 ms at −15 dB. Keep the ending playful and avoid a sinister cackle. | Codex |
 | **6** | Goose Hiss | Codex: Reduce the initial sub-100 Hz thump by 8–10 dB. Add a 15–30 ms hard beak clack and a low, raspy avian throat sound underneath the hiss at about −8 dB relative to it. Give the airflow a more aggressive initial attack and slightly uneven pressure. | Codex |
 | **6** | Goose Honk | Codex: Each group currently has three pronounced pulses. Merge them into two unmistakable sustained honks of roughly 350 and 500 ms with a 180 ms gap. Add a deep throaty resonance around 180–300 Hz, preserve a piercing nasal edge around 1–2 kHz and make the second honk 2 dB louder. | Codex |
+| **6** | Penguin Honk | Codex: Replace the duck-like attack and sustained brass-like tone with a rough, double-voiced penguin bray. Add irregular 6–9 Hz throat pulses and a falling pitch over the final 200 ms. | Codex |
 | **6.4** | Alien Chatter | Codex: Break up the cackling quality with two or three contrasting consonants and a short breath between phrases. Add a subtly detuned throat resonance 12 dB below the voice for creepiness. Allow 80–120 ms for the final syllable to decay. | Codex |
-| **6.8** | Room Cavern | Codex: Reduce the prominent burst around 9.7 s by 6 dB. Add distinct water drops with 0.8–1.5 s cavern reflections and a gently moving 100–300 Hz air layer. Crossfade the loop over 500 ms. | Codex |
+| **6.5** | Dust Trickle | Codex: Lower the continuous hiss by 5 dB. Add distinct dry grit impacts lasting 15–40 ms and three small stone ticks around 500–1500 Hz during the final 700 ms. Preserve the accelerating build. | Codex |
+| **7.3** | Room Cavern | Codex: Clarify the water drops with short 2–4 kHz impact details and 1.5–2.5 second diffuse reflections. Reduce any cough-like midrange bursts by 3 dB. Apply a 100 ms wraparound crossfade to smooth the measured onset dip while retaining the continuous air bed. | Codex |
+| **7.8** | Room Graveyard | Codex: Make the distant owl identifiable with a paired rounded hoot around 350–500 Hz, the second note 2–3 semitones lower. Reduce the strongest wind swell by 2 dB and vary the spacing of the three broad gusts to avoid a surf-like rhythm. Smooth the first 15 ms with a wraparound crossfade. | Codex |
 
-<details><summary>220 sounds that are good enough</summary>
+<details><summary>219 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -601,7 +725,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Dinosaur Snap 2 |  | computer |
 | **8.5** | Dog Bark |  | computer |
 | **8.5** | Dog Whine |  | computer |
-| **8.5** | Double Giggle |  | computer |
 | **8.5** | Double Tag |  | computer |
 | **8.5** | Dragon Roar |  | computer |
 | **8.5** | Duck Quack |  | computer |
@@ -820,11 +943,29 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
+| **8** | [Hospital Hall A](../assets/previews/Concept_HospitalHall_A.png) | Dome ribs obscure parts of rotor and platform support is unclear | gate |
+| **8** | [Station Hall A](../assets/previews/Concept_StationHall_A.png) | Extra third stair at right and grip bars blend with railings | gate |
+| **8.5** | [FX Capsule Run A](../assets/previews/Concept_FX_CapsuleRun_A.png) | The dinosaur has much longer forelimbs in the windup than in the charge. | gate |
+| **8.5** | [Mansion Models 1](../assets/previews/Concept_Mansion_Models1.png) | The canopy hides the far bedpost and the secret door and organ have very little vertical separation. | gate |
 | **8.5** | [Party A Phone](../assets/previews/Concept_Party_A_Phone.jpg) | the small line under each key is too small for a phone, and the chosen key is hard to tell apart in grey | gate |
+| **8.5** | [School Hall Models 1](../assets/previews/Concept_SchoolHall_Models1.png) | Dot scoreboard resembles a button panel without the court context | gate |
+| **8.5** | [Station Hall Models 1](../assets/previews/Concept_StationHall_Models1.png) | Planet window reads as a standalone display more than a repeating pane | gate |
+| **8.7** | [Candyland A](../assets/previews/Concept_Candyland_A.png) | The jelly wobble is subtle beyond the tilted hill on the left. | gate |
+| **8.7** | [Candyland Models 1](../assets/previews/Concept_Candyland_Models1.png) | The ice cream mountain reads more like a sundae at small scale. | gate |
+| **8.7** | [FX Capsule Launch A](../assets/previews/Concept_FX_CapsuleLaunch_A.png) | The hinge switches sides on ascent without a visible turn. The boarding pad is missing. | gate |
+| **8.7** | [FX Desk Life A](../assets/previews/Concept_FX_DeskLife_A.png) | The mint curtain looks like a full-height gate and the dark reset state is absent. | gate |
+| **8.7** | [FX Pod Launch A](../assets/previews/Concept_FX_PodLaunch_A.png) | The worker makes the pod look about three workers tall instead of five. | gate |
+| **8.7** | [Hospital Hall Models 1](../assets/previews/Concept_HospitalHall_Models1.png) | Dome quarter joints are hard to distinguish from regular ribs | gate |
 | **8.7** | [Items Backrooms](../assets/previews/Concept_Items_Backrooms.png) | ballast and ceiling tile are hard to name without knowing the place | gate |
 | **8.7** | [Items General 1](../assets/previews/Concept_Items_General1.png) | poster and lamp need clear glass and painted detail that has to be simplified | gate |
 | **8.7** | [Items Supermarket](../assets/previews/Concept_Items_Supermarket.png) | nine cans with printed labels and torn film are too much for one small model | gate |
+| **8.7** | [Mansion B](../assets/previews/Concept_Mansion_B.png) | The matched stair flights are quite orderly for a crooked house. Moonlight comes from one multi-pane window. | gate |
 | **8.7** | [Party C Blanks](../assets/previews/Concept_Party_C_Blanks.jpg) | flat paper sits further away from the 3D lobby than the other two, and the small lines on the tabs are too small for a phone | gate |
+| **8.7** | [Prison Hall A](../assets/previews/Concept_PrisonHall_A.png) | Upper catwalk access is hidden and the beam fades before the floor | gate |
+| **8.7** | [Prison Hall Models 1](../assets/previews/Concept_PrisonHall_Models1.png) | Scenery behind the bars makes the window opening less clear | gate |
+| **8.7** | [School Hall A](../assets/previews/Concept_SchoolHall_A.png) | Climbing ropes line up with bleachers so landing clearance is unclear | gate |
+| **8.7** | [Targets 4 A](../assets/previews/Concept_Targets4_A.png) | The potato steam fades at the top edge and the seated bear leaves little clearance above the winding key. | gate |
+| **8.7** | [Volcano A](../assets/previews/Concept_Volcano_A.png) | The drill and lift have little sky clearance and the crater rim is mostly hidden by the rig. | gate |
 | **8.7** | [ui/Boards B](../assets/previews/ui/Concept_Boards_B.png) | tabs on the right are smaller than the photos deserve | gate |
 | **8.7** | [ui/Invite B](../assets/previews/ui/Concept_Invite_B.png) | card touches the money tag, claw is cut by the upper edge | gate |
 | **8.7** | [ui/Settings A](../assets/previews/ui/Concept_Settings_A.png) | graphics stands on the sound page, no room for the explaining lines | gate |
@@ -857,11 +998,13 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Items Prison](../assets/previews/Concept_Items_Prison.png) | tiny key heads are hard to model at this size | gate |
 | **8.8** | [Items School](../assets/previews/Concept_Items_School.png) | globe shows very fine coastlines | gate |
 | **8.8** | [Items Station](../assets/previews/Concept_Items_Station.png) | station badge is small | gate |
+| **8.8** | [Monsters 6 A](../assets/previews/Concept_Monsters6_A.png) | The far tools are hidden behind the head in profile, so use the front view for arm spacing. | gate |
 | **8.8** | [Party B Seats](../assets/previews/Concept_Party_B_Seats.jpg) | the door has to be drawn three times, and the cabin once for every kind of capsule | gate |
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
 | **8.8** | [Shop C](../assets/previews/Concept_Shop_C.png) | shelves are four storeys high, the game keeps its low ceiling | gate |
 | **8.8** | [Storage A](../assets/previews/Concept_Storage_A.png) | empty locker slots show a hand, a shelf outline would fit better | gate |
+| **8.8** | [Volcano Models 1](../assets/previews/Concept_Volcano_Models1.png) | The sensor mast has a short stem and could read as a portable instrument. | gate |
 | **8.8** | [ui/Party C2 Avatars](../assets/previews/ui/Concept_Party_C2_Avatars.png) | person 3 stands closer than the others | gate |
 | **8.9** | [Backrooms D](../assets/previews/Concept_Backrooms_D.png) | no furniture in it, which the game has from the older pictures | gate |
 | **8.9** | [Characters B](../assets/previews/Concept_Characters_B.png) | Coffee steam and splash touch the top edge; the diamond's glitter stars and the coffee drops hang in the air and have to be left out of the model | gate |
@@ -885,6 +1028,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.1** | [Monsters 3 A](../assets/previews/Concept_Monsters3_A.png) | The fingers of the teacher are finer than our people can have. The scarecrow stands on air beside its pole. | gate |
 | **9.1** | [Museum Models 1](../assets/previews/Concept_Museum_Models1.png) | the brass plates would be too small to read, so they stay blank | gate |
 | **9.1** | [Targets 2 A](../assets/previews/Concept_Targets2_A.png) | The shoes of the football have three stripes like a brand, so the model gets plain shoes. The string of the balloon is too thin to build. | gate |
+| **9.1** | [Traps Models 1](../assets/previews/Concept_Traps_Models1.png) | the clip is half open and not flat | gate |
 | **9.2** | [Castle A](../assets/previews/Concept_Castle_A.png) | The keep and the ring wall need reusable stone modules, or the triangles run away | gate |
 | **9.2** | [Cavern Models 1](../assets/previews/Concept_Cavern_Models1.png) | crates stand beside the booth, build them as loose props | gate |
 | **9.2** | [Cavern Models 2](../assets/previews/Concept_Cavern_Models2.png) | The front rail of the lift is missing on one side only | gate |

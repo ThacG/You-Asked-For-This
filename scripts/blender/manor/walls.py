@@ -18,47 +18,95 @@ def moulding(pts, y, r, m=GOLD):
     sweep([(x, y, z) for x, z in pts], r, m, 6, closed=True, angle=50)
 
 
+def dome(cx, cz, rx, rz, back, deep, m, n=16, rings=(.0, .5, .82, 1.0)):
+    """A soft painted relief: an oval that swells towards the front and is shaded smoothly."""
+    bm = bmesh.new()
+    mid = bm.verts.new((cx, back - deep, cz))
+    loops = [[bm.verts.new((cx + rx * r * cos(2 * pi * i / n), back - deep * max(0, 1 - r * r) ** .5, cz + rz * r * sin(2 * pi * i / n))) for i in range(n)] for r in rings[1:]]
+    for i in range(n):
+        bm.faces.new([mid, loops[0][i], loops[0][(i + 1) % n]])
+    for a, b in zip(loops, loops[1:]):
+        for i in range(n):
+            bm.faces.new([a[i], b[i], b[(i + 1) % n], a[(i + 1) % n]])
+    emit(bm, m, 80)
+
+
 def eyeportrait():
-    """A gentleman in a white wig. His eyeballs are white here; what looks around is the model Eyes."""
-    xz([(-3.0, .5), (3.0, .5), (3.0, 8.0), (-3.0, 8.0)], .4, .3, "mncanvas:cloth", 0)
-    # the frame: a broad moulding, two beads and carved corners
-    for x0, x1, z0, z1 in ((-3.5, 3.5, .1, .95), (-3.5, 3.5, 7.55, 8.4), (-3.5, -2.65, .95, 7.55), (2.65, 3.5, .95, 7.55)):
-        span(x0, x1, -.2, .5, z0, z1, GOLD, .18)
-    moulding([(-2.62, .98), (2.62, .98), (2.62, 7.52), (-2.62, 7.52)], -.2, .12, GOLDL)
-    rail([(-3.38, -.2, .24), (3.38, -.2, .24)], .12, GOLDD)
+    """A cheerful gentleman with a grey wig and a great moustache. His eyeballs are white here; what looks around is the model Eyes."""
+    face([(-2.8, .2, .7), (2.8, .2, .7), (2.8, .2, 7.8), (-2.8, .2, 7.8)], "mncanvas:cloth")
+    dome(0, 5.0, 2.45, 2.75, .2, .08, "mnback:cloth", 20, (0, .6, 1.0))
+
+    # the frame: one carved moulding, its profile carried round the four corners
+    bm = bmesh.new()
+    loops = []
+    for inset, y in ((0, .5), (0, -.16), (.14, -.42), (.3, -.34), (.4, -.2), (.52, -.22), (.6, -.4), (.72, -.14), (.72, .2)):
+        w, z0, z1 = 3.3 - inset, .3 + inset, 8.2 - inset
+        loops.append([bm.verts.new(p) for p in ((-w, y, z0), (w, y, z0), (w, y, z1), (-w, y, z1))])
+    for p, q in zip(loops, loops[1:]):
+        for i in range(4):
+            bm.faces.new((p[i], p[(i + 1) % 4], q[(i + 1) % 4], q[i]))
+    emit(bm, GOLD, 40)
+
+    def carve(pts, th, y=-.45, m=GOLDL):
+        sweep([(x, y, z) for x, z in pts], th, m, 6, angle=70)
+
+    def curl(x, z, r, turn, s, th, y=-.45):
+        at = [(rad(turn) + s * i * rad(50), r * (1 - i * .1)) for i in range(8)]
+        carve([(x + cos(a) * k, z + sin(a) * k) for a, k in at], [th * t for t in (.6, 1, 1.1, 1, .9, .75, .6, .45)], y)
+
     for sx in (-1, 1):
-        for z, t in ((.55, 90 if sx < 0 else 0), (7.95, 180 if sx < 0 else 270)):
-            ball_((sx * 3.05, -.22, z), .42, GOLDL)
-        disc(sx * 3.07, 4.25, -.2, .3, .42, GOLDL, .16, 6)
+        for sz, z in ((-1, .66), (1, 7.84)):                       # every corner: a boss and two leaves that curl away
+            dome(sx * 2.94, z, .46, .46, -.2, .34, GOLDL, 10, (0, .55, 1.0))
+            carve([(sx * 2.8, z + sz * .22), (sx * 2.2, z + sz * .36), (sx * 1.6, z + sz * .1)], [.2, .17, .09])
+            curl(sx * 1.6, z - sz * .1, .22, 90 * sz, sx * sz, .1)
+            carve([(sx * 3.16, z - sz * .25), (sx * 3.3, z - sz * .85), (sx * 2.98, z - sz * 1.45)], [.2, .17, .09])
+            curl(sx * 2.98, z - sz * 1.22, .22, -90 * sz, -sx * sz, .1)
+        curl(sx * 3.12, 4.62, .32, -90, sx, .13)                    # a double scroll half way up
+        curl(sx * 3.12, 3.98, .32, 90, -sx, .13)
+        dome(sx * 2.98, 4.3, .24, .24, -.3, .26, GOLDL, 8, (0, 1.0))
+        curl(sx * .78, 8.28, .42, 180 if sx > 0 else 0, -sx, .17)   # the crest and the foot
+        carve([(sx * 1.2, 8.2), (sx * 1.7, 8.34), (sx * 2.0, 8.12)], [.15, .13, .07])
+        curl(sx * .74, .42, .34, 180 if sx > 0 else 0, sx, .14)
+    dome(0, 8.45, .42, .53, -.15, .36, GOLDL, 12, (0, .55, 1.0))
+    dome(0, .44, .46, .4, -.2, .34, GOLDL, 12, (0, .55, 1.0))
+
+    # coat with a standing collar, waistcoat, gold edged lapels, the ruffle
+    xz([(-2.55, 1.02), (2.55, 1.02), (2.45, 2.0), (2.05, 2.75), (1.35, 3.3), (.6, 3.55), (-.6, 3.55), (-1.35, 3.3), (-2.05, 2.75), (-2.45, 2.0)], .06, .22, "mncoat:velvet", 0)
+    face([(-.62, -.07, 1.02), (.62, -.07, 1.02), (.85, -.07, 3.3), (-.85, -.07, 3.3)], "mnwoodL:velvet")
     for s in (-1, 1):
-        scroll(s * .65, 8.45, .46, 90, -s)
-    ball_((0, -.22, 8.5), .46, GOLDL)
-    disc(0, .42, -.2, .5, .32, GOLDL, .2, 6)
-    # coat, lapels, cravat
-    xz([(-2.62, 1.0), (2.62, 1.0), (2.5, 2.2), (1.7, 3.0), (.7, 3.55), (-.7, 3.55), (-1.7, 3.0), (-2.5, 2.2)], .15, .3, "mncoat:velvet", .12)
+        sweep([(s * .55, -.1, 3.45), (s * 1.3, -.13, 2.85), (s * .92, -.12, 2.3), (s * .68, -.11, 1.02)], [.15, .2, .1, .08], "mncoat:velvet", 8, angle=80)
+        sweep([(s * .66, -.2, 3.45), (s * 1.48, -.22, 2.86), (s * 1.08, -.2, 2.28), (s * .82, -.18, 1.02)], .055, GOLD, 5, angle=80)
+        for z in (1.45, 1.95):
+            ball_((s * .42, -.14, z), .1, GOLDL)
+    for x, z, rx, rz, y in ((0, 3.24, .72, .3, -.1), (-.22, 2.82, .46, .38, -.14), (.22, 2.8, .46, .38, -.16), (-.12, 2.36, .36, .36, -.2), (.14, 2.14, .32, .34, -.22)):
+        dome(x, z, rx, rz, y, .2, CREAM, 12, (0, .6, 1.0))
+
+    # the wig: a soft mass behind, rolls at the sides and waves swept back from the forehead
+    dome(0, 5.55, 2.02, 1.85, .1, .24, "mnhair:coat", 24, (0, .55, .85, 1.0))
+    dome(0, 5.0, 1.38, 1.66, -.02, .34, "mnskin:coat", 24, (0, .4, .7, .9, 1.0))
+
+    def lock(pts, th):
+        sweep(pts, th, "mnhair:coat", 7, angle=100)
+
     for s in (-1, 1):
-        xz([(s * .45, 3.6), (s * 1.35, 3.1), (s * .8, 1.0), (s * .45, 1.0)][::s], -.14, .1, "mncoat:cloth", .03)
-        for z in (1.6,):
-            disc(s * 1.25, z, -.2, .16, .16, GOLDL, .1, 6)
-    for z, w in ((3.3, .72), (2.75, .58), (2.25, .44), (1.8, .3)):
-        disc(0, z, -.1, w, .4, WHITE, .18, 8)
-    ball_((0, -.4, 3.55), .2)
-    # head, ears and wig
-    ico((0, -.03, 5.15), (1.45, .42, 1.75), "mnskin:coat", 1, angle=80)
-    for x, z, rx, rz in ((-1.55, 5.9, .7, .75), (1.55, 5.9, .7, .75), (-1.75, 4.85, .62, .62), (1.75, 4.85, .62, .62), (-1.55, 3.95, .55, .55), (1.55, 3.95, .55, .55),
-                          (-.85, 6.75, .78, .62), (.85, 6.75, .78, .62), (0, 7.02, .8, .5)):
-        ico((x, .02, z), (rx, .38, rz), "mnhair:cloth", 1, angle=80)
-        if z > 6:
-            scroll(x, z, rz * .55, 40, 1 if x > 0 else -1, -.35, .09, "mnhair:coat")
-    # eyes: the white, the lids and the brows
+        dome(s * 1.4, 4.9, .25, .36, -.14, .12, "mnskin:coat", 10, (0, .6, 1.0))
+        lock([(s * .02, -.3, 6.5), (s * .5, -.36, 6.92), (s * 1.05, -.32, 6.82), (s * 1.45, -.24, 6.35), (s * 1.62, -.16, 5.8)], [.14, .33, .36, .3, .18])
+        lock([(s * .2, -.16, 7.0), (s * .9, -.16, 7.16), (s * 1.55, -.12, 6.75), (s * 1.86, -.1, 6.05)], [.1, .27, .3, .2])
+        for z, x, r in ((5.45, 1.72, .34), (4.8, 1.76, .36), (4.18, 1.6, .32)):      # three rolled curls
+            at = [(rad(100) + i * rad(52), r * (1 - i * .09)) for i in range(8)]
+            lock([(s * (x - cos(a) * k), -.2 - i * .012, z + sin(a) * k) for i, (a, k) in enumerate(at)], [.13, .19, .2, .19, .17, .14, .11, .07])
+
+    # eyes: the white, a lid and a brow; soft cheeks, a round nose, the moustache, a smile and a chin
     for x, z in EYES:
-        disc(x, z, -.3, .58, .5, "mnwhite:coat", .1, 12)
-        sweep([(x - .66, -.4, z + .28), (x, -.44, z + .58), (x + .66, -.4, z + .28)], .09, "mnskinD:coat", 3)
-        sweep([(x - .62, -.34, z + .86), (x, -.4, z + 1.05), (x + .62, -.34, z + .92)], .12, "mnhair:coat", 4)
-    ico((0, -.34, 4.85), (.36, .3, .52), "mnskinD:coat", 1, angle=80)
-    for s in (-1, 1):
-        sweep([(s * .05, -.45, 4.32), (s * .55, -.45, 4.12), (s * 1.05, -.4, 4.2), (s * 1.28, -.36, 4.55)], [.24, .24, .14, .05], "mnhair:cloth", 4)
-    sweep([(-.42, -.38, 3.92), (0, -.4, 3.8), (.42, -.38, 3.94)], .07, "mncoat:coat", 4)
+        s = 1 if x > 0 else -1
+        disc(x, z, -.3, .5, .45, "mnwhite:coat", .1, 20)
+        sweep([(x - .54, -.38, z + .12), (x - .3, -.42, z + .4), (x, -.43, z + .47), (x + .3, -.42, z + .4), (x + .54, -.38, z + .12)], .07, "mnskinD:coat", 5, angle=90)
+        sweep([(x - s * .45, -.37, z + .72), (x, -.44, z + .92), (x + s * .5, -.36, z + .68)], [.07, .13, .05], "mnwoodD:coat", 6, angle=90)
+        dome(s * .86, 4.62, .36, .26, -.285, .05, "mnrose:coat", 14, (0, .6, 1.0))
+        sweep([(0, -.46, 4.3), (s * .34, -.52, 4.14), (s * .72, -.48, 4.12), (s * 1.02, -.42, 4.28), (s * 1.12, -.4, 4.55), (s * .98, -.4, 4.62)], [.14, .2, .16, .11, .06, .03], "mnhair:coat", 8, angle=100)
+    dome(0, 4.66, .38, .46, -.28, .32, "mnskinD:coat", 14, (0, .55, .85, 1.0))
+    sweep([(-.52, -.32, 3.94), (-.26, -.36, 3.78), (0, -.37, 3.73), (.26, -.36, 3.78), (.52, -.32, 3.94)], [.04, .075, .085, .075, .04], "mncoat:coat", 6, angle=90)
+    dome(0, 3.52, .42, .2, -.22, .12, "mnskin:coat", 12, (0, .6, 1.0))
 
 
 def eyes():

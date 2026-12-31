@@ -1,0 +1,205 @@
+{
+ "picture": "Concept_StationHall_Models1.png",
+ "models": {
+  "ReactorColumn": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    140,
+    15,
+    312,
+    305
+   ],
+   "size": [
+    18,
+    44,
+    18
+   ],
+   "turn": 28,
+   "height": 44,
+   "hangs": false
+  },
+  "PlanetWindow": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    520,
+    12,
+    740,
+    302
+   ],
+   "size": [
+    20,
+    40,
+    3
+   ],
+   "turn": 14,
+   "height": 40,
+   "hangs": false
+  },
+  "DeckRail": {
+   "class": "small",
+   "most": 500,
+   "px": [
+    850,
+    135,
+    1228,
+    265
+   ],
+   "size": [
+    10,
+    4,
+    1
+   ],
+   "turn": 14,
+   "height": 4,
+   "hangs": false
+  },
+  "DeckStair": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1330,
+    20,
+    1605,
+    295
+   ],
+   "size": [
+    9,
+    12,
+    22
+   ],
+   "turn": 38,
+   "height": 12,
+   "hangs": false
+  },
+  "HangingSatellite": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    38,
+    325,
+    392,
+    578
+   ],
+   "size": [
+    24,
+    10,
+    14
+   ],
+   "turn": 12,
+   "height": 10,
+   "hangs": true
+  },
+  "PilotDesk": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    878,
+    345,
+    1238,
+    590
+   ],
+   "size": [
+    14,
+    7,
+    6
+   ],
+   "turn": 24,
+   "height": 7,
+   "hangs": false
+  },
+  "GreenShelf": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1315,
+    345,
+    1612,
+    590
+   ],
+   "size": [
+    9,
+    11,
+    4
+   ],
+   "turn": 26,
+   "height": 11,
+   "hangs": false
+  },
+  "PipeRun": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    872,
+    650,
+    1215,
+    892
+   ],
+   "size": [
+    10,
+    5,
+    4
+   ],
+   "turn": 14,
+   "height": 5,
+   "hangs": true
+  },
+  "GripBar": {
+   "class": "small",
+   "most": 500,
+   "px": [
+    1305,
+    725,
+    1602,
+    812
+   ],
+   "size": [
+    10,
+    2,
+    1
+   ],
+   "turn": 10,
+   "height": 2,
+   "hangs": true
+  },
+  "RingPlanet": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    410,
+    150,
+    870,
+    375
+   ],
+   "size": [
+    38,
+    26,
+    1
+   ],
+   "turn": 0,
+   "height": 26,
+   "hangs": true,
+   "picture": "Concept_StationHall_A.png"
+  },
+  "SpaceRocks": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    860,
+    150,
+    1270,
+    330
+   ],
+   "size": [
+    30,
+    16,
+    1
+   ],
+   "turn": 0,
+   "height": 16,
+   "hangs": true,
+   "picture": "Concept_StationHall_A.png"
+  }
+ }
+}

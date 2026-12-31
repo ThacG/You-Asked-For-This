@@ -314,5 +314,7 @@ MODELS = {
     "WallSweets": wall_sweets, "WallKnives": wall_knives, "WallCrates": wall_crates, "WallBread": wall_bread, "WallTools": wall_tools, "WallDays": wall_days, "WallThermo": wall_thermo,
     "Feed": feed, "Bones": bones, "CanSpill": can_spill, "GlassBits": glass_bits, "Drain": drain, "FloorLine": floor_line, "Basket": basket,
 }
+import detail  # noqa: E402
+MODELS["Feed"] = detail.dressed(MODELS["Feed"], detail.feed)
 if __name__ == "__main__":
     run(MODELS)

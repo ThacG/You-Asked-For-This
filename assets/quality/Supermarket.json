@@ -24,6 +24,27 @@
      "assets/previews/Shop_Play3.jpg",
      "assets/previews/Shop_Play4.jpg"
     ]
+   },
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.5,
+     "landmarks": 8.0,
+     "life": 8.5,
+     "light": 8.5,
+     "ground": 8.5,
+     "play": 8.5
+    },
+    "faults": [
+     "the loft can only be found from the warehouse"
+    ],
+    "shots": [
+     "assets/previews/Shop_Loft1.jpg",
+     "assets/previews/Shop_Loft2.jpg",
+     "assets/previews/Shop_Play1.jpg"
+    ]
    }
   ]
  }

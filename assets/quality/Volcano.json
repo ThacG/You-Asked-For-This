@@ -1,0 +1,857 @@
+{
+ "models": {
+  "CraterDrill": {
+   "class": "hero",
+   "most": 20000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.00904,
+    0.01582,
+    0.24111,
+    0.25844
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 6.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "tall and narrow against the squat drill of the sheet (size is fixed), low rock foot, little lava glow"
+     ],
+     "stamp": "d0bc8088cac0"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "a little taller than the squat drill of the sheet, lava pool is flat orange, engines simpler"
+     ],
+     "stamp": "557745db07d7"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "lava is faceted rings without the soft glow and splash of the sheet, machines simpler and boxier, paint cleaner, low rock base"
+     ],
+     "stamp": "3f19bb6df532"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "legs lean less and the frame is wider than the picture, engines a little smaller, rock edges lighter than drawn"
+     ],
+     "stamp": "38bd7233a225"
+    }
+   ]
+  },
+  "ResearchHut": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.24412,
+    0.00527,
+    0.40386,
+    0.27215
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 6.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the lower storey is a braced box, not open stilts (solids fix walls there), cabin and dome small"
+     ],
+     "stamp": "e6420e89663a"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "dark walled store stands behind the stilts, domes and dish smaller than on the sheet"
+     ],
+     "stamp": "696af29d665c"
+    }
+   ]
+  },
+  "RopeBridge": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.41893,
+    0.08966,
+    0.61181,
+    0.25844
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "deck does not sag"
+     ],
+     "stamp": "21df5cc7a08d"
+    }
+   ]
+  },
+  "MineLift": {
+   "class": "normal",
+   "most": 8000,
+   "turn": -60,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.64798,
+    0.00527,
+    0.75045,
+    0.27637
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "cage hangs inside the tower, winch small, no crates in front"
+     ],
+     "stamp": "36cbed3a1076"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "taller and slimmer than the sheet, crates half hidden inside the tower, no chain links"
+     ],
+     "stamp": "7a30ae31e00e"
+    }
+   ]
+  },
+  "LavaPump": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.7836,
+    0.02637,
+    0.98553,
+    0.25844
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "wheel covers part of the drum, glow pipe flat, stands taller than wide"
+     ],
+     "stamp": "fb7cc52b0bf6"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "elbow is one flat orange, drum shorter than on the sheet"
+     ],
+     "stamp": "84f1187d13f6"
+    }
+   ]
+  },
+  "BasaltColumns": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.03315,
+    0.29536,
+    0.19892,
+    0.50633
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "many thin columns where the sheet has a few chunky ones"
+     ],
+     "stamp": "d13ebbde585c"
+    }
+   ]
+  },
+  "BlackBoulder": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.24111,
+    0.30591,
+    0.37673,
+    0.50105
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "smoother than the sheet, few glowing veins"
+     ],
+     "stamp": "cb8447d1d6d1"
+    }
+   ]
+  },
+  "ObsidianSpike": {
+   "class": "small",
+   "most": 800,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.44002,
+    0.29325,
+    0.55756,
+    0.50633
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "upright more than leaning, matt instead of glassy"
+     ],
+     "stamp": "489eaa744907"
+    }
+   ]
+  },
+  "AshTree": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.62387,
+    0.29325,
+    0.7607,
+    0.50633
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "narrower crown, blunt twigs"
+     ],
+     "stamp": "dfb3d9bafc47"
+    }
+   ]
+  },
+  "VolcanoFern": {
+   "class": "small",
+   "most": 800,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.81977,
+    0.31646,
+    0.98131,
+    0.50422
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "leaflets angular, more grass than fern"
+     ],
+     "stamp": "7d10610520fe"
+    }
+   ]
+  },
+  "SteamVent": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.03014,
+    0.52215,
+    0.1748,
+    0.74051
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "flames are flat spikes"
+     ],
+     "stamp": "cd8687ac41c5"
+    }
+   ]
+  },
+  "WarningLamp": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.27728,
+    0.52215,
+    0.34358,
+    0.74895
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "lamp glow less warm than on the sheet"
+     ],
+     "stamp": "aa86b3f1ec4e"
+    }
+   ]
+  },
+  "CoolingBarrel": {
+   "class": "small",
+   "most": 800,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.45509,
+    0.5327,
+    0.54551,
+    0.74367
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "ice smoother than the sheet"
+     ],
+     "stamp": "c80e97286b19"
+    }
+   ]
+  },
+  "SensorMast": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.63894,
+    0.51688,
+    0.7384,
+    0.74895
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "taller and thinner than the sheet, size is fixed"
+     ],
+     "stamp": "0ab611d818ad"
+    }
+   ]
+  },
+  "SupplyCrate": {
+   "class": "small",
+   "most": 800,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.827,
+    0.5538,
+    0.92948,
+    0.7384
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "wood duller than on the sheet"
+     ],
+     "stamp": "047f51cae7ff"
+    }
+   ]
+  },
+  "OreCart": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.02411,
+    0.76793,
+    0.17963,
+    0.96835
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "glowing ore pieces look like tokens on the rocks"
+     ],
+     "stamp": "52c7e31a83c6"
+    }
+   ]
+  },
+  "RailPiece": {
+   "class": "small",
+   "most": 500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.21579,
+    0.79325,
+    0.41109,
+    0.93354
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "sleepers thinner and rail plates smaller than on the sheet"
+     ],
+     "stamp": "ac303edd0073"
+    }
+   ]
+  },
+  "StoneHead": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.42495,
+    0.76477,
+    0.58348,
+    0.96835
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "head still drum shaped and taller than the squat dome, moss like cushions"
+     ],
+     "stamp": "a5acf5751e14"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "smoother dome than the sheet, moss as small flat flecks, few rocks beside the ears"
+     ],
+     "stamp": "2e2fc3cb7cef"
+    }
+   ]
+  },
+  "RockLadder": {
+   "class": "small",
+   "most": 500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.63291,
+    0.76477,
+    0.7173,
+    0.96835
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "no second pair of legs as on the sheet (depth is fixed)"
+     ],
+     "stamp": "6721cc9567bd"
+    }
+   ]
+  },
+  "HeatShield": {
+   "class": "small",
+   "most": 800,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.79867,
+    0.75949,
+    0.98975,
+    0.95992
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "flat colour bands, no warm glow across the plate"
+     ],
+     "stamp": "c8a4adb262ed"
+    }
+   ]
+  },
+  "DrillBit": {
+   "class": "normal",
+   "most": 5000,
+   "turn": 30,
+   "height": 14,
+   "hangs": true,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.07836,
+    0.03165,
+    0.15973,
+    0.24789
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "fewer and flatter threads than the sheet, plain tip"
+     ],
+     "stamp": "65500fe97364"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "fewer and flatter threads than the sheet, plain tip"
+     ],
+     "stamp": "757c576be78f"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "threads a little thinner than the picture"
+     ],
+     "stamp": "01152b84b496"
+    }
+   ]
+  },
+  "LiftCage": {
+   "class": "normal",
+   "most": 3000,
+   "turn": -60,
+   "height": 14,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.64798,
+    0.11603,
+    0.69319,
+    0.22152
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "eight sided where the sheet cage is square, no mesh panels"
+     ],
+     "stamp": "081130811844"
+    }
+   ]
+  },
+  "PumpWheel": {
+   "class": "normal",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "hangs": true,
+   "picture": "Concept_Volcano_Models1.png",
+   "box": [
+    0.91019,
+    0.05274,
+    0.97348,
+    0.17932
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "rim and hub flatter than on the sheet"
+     ],
+     "stamp": "dc6b71468527"
+    }
+   ]
+  }
+ },
+ "map": {
+  "picture": "Concept_Volcano_A.png",
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.0,
+     "landmarks": 8.5,
+     "life": 8.0,
+     "light": 8.0,
+     "ground": 9.0,
+     "play": 8.0
+    },
+    "faults": [
+     "terraces look flatter than the picture, no sea around"
+    ],
+    "shots": [
+     "assets/previews/Volcano_Play1.jpg",
+     "assets/previews/Volcano_Play2.jpg",
+     "assets/previews/Volcano_Play3.jpg"
+    ]
+   }
+  ]
+ }
+}

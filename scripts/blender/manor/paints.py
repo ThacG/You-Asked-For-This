@@ -14,6 +14,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("mnskin", "E9AC86", "tan"), ("mnskinD", "C98466", "tan"), ("mnhair", "D8D4D0", "white"), ("mncoat", "8C2634", "darkred"),
     ("mncanvas", "4A3326", "woodD"), ("mnmirror", "AFC0D8", "glazeL"), ("mnmirrorL", "E8F0FA", "white"),
     ("mnnight", "34286A", "navy"), ("mnnightM", "5A45A0", "lilac"), ("mnnightL", "8A72C8", "lilac"), ("mnmoon", "F6F0D8", "white"),
+    ("mnarm", "7E7068", "gunmetal"), ("mnarmD", "4A403C", "charcoal"), ("mnrose", "E07C6C", "pink"), ("mnback", "6A4630", "woodD"),
     ("mngem", "A45ADC", "lilac")]})
 tones.FINISHES.update({
     "mnbrass": (looks.Finish("metal_plate_02", 4, .97, (.24, .5), .7, .55, "6B4A1E", .3), (.3, .08, 4, -1, "7E5E28")),

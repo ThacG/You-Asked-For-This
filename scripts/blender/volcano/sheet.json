@@ -1,0 +1,283 @@
+{
+ "picture": "Concept_Volcano_Models1.png",
+ "models": {
+  "CraterDrill": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    15,
+    15,
+    400,
+    245
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "DrillBit": {
+   "class": "normal",
+   "most": 5000,
+   "px": [
+    130,
+    30,
+    265,
+    235
+   ],
+   "turn": 30,
+   "height": 14,
+   "hangs": true
+  },
+  "ResearchHut": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    405,
+    5,
+    670,
+    258
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "RopeBridge": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    695,
+    85,
+    1015,
+    245
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "MineLift": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    1075,
+    5,
+    1245,
+    262
+   ],
+   "turn": -60,
+   "height": 14
+  },
+  "LiftCage": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1075,
+    110,
+    1150,
+    210
+   ],
+   "turn": -60,
+   "height": 14
+  },
+  "LavaPump": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1300,
+    25,
+    1635,
+    245
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "PumpWheel": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    1510,
+    50,
+    1615,
+    170
+   ],
+   "turn": 30,
+   "height": 14,
+   "hangs": true
+  },
+  "BasaltColumns": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    55,
+    280,
+    330,
+    480
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "BlackBoulder": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    400,
+    290,
+    625,
+    475
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "ObsidianSpike": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    730,
+    278,
+    925,
+    480
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "AshTree": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    1035,
+    278,
+    1262,
+    480
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "VolcanoFern": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1360,
+    300,
+    1628,
+    478
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "SteamVent": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    50,
+    495,
+    290,
+    702
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "WarningLamp": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    460,
+    495,
+    570,
+    710
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CoolingBarrel": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    755,
+    505,
+    905,
+    705
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "SensorMast": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    1060,
+    490,
+    1225,
+    710
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "SupplyCrate": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1372,
+    525,
+    1542,
+    700
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "OreCart": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    40,
+    728,
+    298,
+    918
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "RailPiece": {
+   "class": "small",
+   "most": 500,
+   "px": [
+    358,
+    752,
+    682,
+    885
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "StoneHead": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    705,
+    725,
+    968,
+    918
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "RockLadder": {
+   "class": "small",
+   "most": 500,
+   "px": [
+    1050,
+    725,
+    1190,
+    918
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "HeatShield": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1325,
+    720,
+    1642,
+    910
+   ],
+   "turn": 30,
+   "height": 14
+  }
+ }
+}

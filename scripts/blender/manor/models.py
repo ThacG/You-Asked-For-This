@@ -9,8 +9,9 @@ from stairs import STAIRS  # noqa: E402
 from lights import LIGHTS  # noqa: E402
 from walls import WALLS  # noqa: E402
 from big import BIG  # noqa: E402
+from hallmore import EXTRAS  # noqa: E402
 
-MODELS = {**STAIRS, **LIGHTS, **WALLS, **BIG}
+MODELS = {**STAIRS, **LIGHTS, **WALLS, **BIG, **EXTRAS}
 
 kit.shade = lambda tris, ground, reach: [(*t, [1, 1, 1]) for t in tris]
 args = sys.argv[sys.argv.index('--') + 1:]

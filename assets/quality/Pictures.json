@@ -2057,5 +2057,85 @@
    "clean": 9.0
   },
   "stamp": "9f74b1243900"
+ },
+ "Concept_FX_PodLaunch_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The worker makes the pod look about three workers tall instead of five."
+  ],
+  "change": [
+   "Reduce worker size in close views to a fifth of the machine height."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 8.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "06c1176f13cc"
+ },
+ "Concept_FX_CapsuleLaunch_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The hinge switches sides on ascent without a visible turn. The boarding pad is missing."
+  ],
+  "change": [
+   "Keep hinge on right during climb and show a mint rim beneath the stapler."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 8.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "90a670ad24a4"
+ },
+ "Concept_FX_DeskLife_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The mint curtain looks like a full-height gate and the dark reset state is absent."
+  ],
+  "change": [
+   "Lower the mint curtain to knee height and place a dark pad beyond the blue pulse."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 8.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "6b1fdcfd6d8e"
+ },
+ "Concept_FX_CapsuleRun_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The dinosaur has much longer forelimbs in the windup than in the charge."
+  ],
+  "change": [
+   "Keep both short arms tucked in and shift the windup weight to the hind legs."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "90bdfcba912e"
  }
 }

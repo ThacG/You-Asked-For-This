@@ -16,10 +16,10 @@ SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": 
         "SchoolPieces": "School/models", "HospitalPieces": "Hospital/models", "PrisonPieces": "Prison/models", "MansionPieces": "Mansion/models", "StationPieces": "Station/models", "ForestPieces": "Forest/models", "CityPieces": "City/models", "BeachPieces": "Beach/models", "MuseumPieces": "Museum/models",
         "CircusPieces": "Circus/models", "CastlePieces": "Castle/models", "DesertPieces": "Desert/models",
         "TownPieces": "Town/models", "GraveyardPieces": "Graveyard/models", "CavernPieces": "Cavern/models", "FarmPieces": "Farm/models", "KeepPieces": "Keep/models", "ArcticPieces": "Arctic/models", "CandyPieces": "Candy/models", "VolcanoPieces": "Volcano/models", "UnderwaterPieces": "Underwater/models", "FairPieces": "Fair/models", "HotelPieces": "Hotel/models", "MoonPieces": "Moon/models",
-        "PartyPieces": "Party/models", "FindPieces": "Finds/models"}
-NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}, "ArcticPieces": {"IronBrazier": "SnowBrazier"}, "VolcanoPieces": {"StoneHead": "TickleHead"}, "MoonPieces": {"CrystalCluster": "MoonCrystals"}}  # names other places have, see scripts/open_pieces.py
+        "PartyPieces": "Party/models", "FindPieces": "Finds/models",
+        **{f"{n}Pieces": f"{n}/models" for n in ("Manor", "PrisonHall", "StationHall", "SchoolHall", "HospitalHall", "Flights")}}
+NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}, "ArcticPieces": {"IronBrazier": "SnowBrazier"}, "VolcanoPieces": {"StoneHead": "TickleHead", "Basket": "LiftCage"}, "MoonPieces": {"CrystalCluster": "MoonCrystals"}}  # names other places have, see scripts/open_pieces.py
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
-WORN = {f"{n}Pieces" for n in ("Capsule", "Film", "Window", "Loot", "Shop", "Smash", "Office", "School", "Hospital", "Prison", "Mansion", "Station")}  # their worn surfaces wait for a yes, so the live game keeps the plain colours
 SHINY = ("Metal", "Glass")                                         # everything else is matt, or the sun makes plastic of it
 sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality")]
 import gate
@@ -88,11 +88,8 @@ def main():
         for f in sorted((LOCAL / where).glob("*.json")) + ([ROOT / f"assets/.local/BossDesk/models/{n}.json" for n in LOBBY] if name == "FilmPieces" else []):
             if f.stem in refused and not trial:
                 continue
-            worn = name in WORN
             baked = f.parents[1] / ("Capsule" if name == "CapsulePieces" else "") / "baked/models" / f.name  # has the same form, but coordinates for its own picture
-            held = ""
-            if baked.exists() and (trial or not worn):
-                held = "-Held" if worn else ""
+            if baked.exists():
                 f = baked
             npz = f.with_suffix(".npz")
             tag = int(npz.stat().st_mtime) % 10 ** 7                # Studio remembers files by name
@@ -103,12 +100,12 @@ def main():
             sheet = row.get("sheet")
             if sheet and sheet not in sheets:
                 picture = f.parents[1] / f"textures/{sheet}_color.png"
-                sheets[sheet] = f"Sheet-{sheet}-{int(picture.stat().st_mtime) % 10 ** 7}{held}.png"
+                sheets[sheet] = f"Sheet-{sheet}-{int(picture.stat().st_mtime) % 10 ** 7}.png"
                 for stale in dst.glob(f"Sheet-{sheet}-*.png"):
                     stale.unlink()
                 shutil.copyfile(picture, dst / sheets[sheet])
             for surface, p in row["parts"].items():
-                file = f"{name}-{f.stem}-{surface}-{tag}{held}.mesh"
+                file = f"{name}-{f.stem}-{surface}-{tag}.mesh"
                 (dst / file).write_bytes(mesh_bytes(blob[surface]))
                 rows.append({"name": NAMES.get(name, {}).get(f.stem, f.stem), "surface": "Orb" if (f.stem, surface) == ("FindCrystalBall", "Glow_cyan") else surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet], "dull": made.get(f.stem, {}).get("material") not in SHINY} if sheet and surface == "Body" else {})})
     for f in (ROOT / "vfx/CapsuleLaunch/baked").glob("*.png"):
@@ -127,7 +124,7 @@ def main():
         shutil.copyfile(f, dst / f"ShopSurface{f.name}")
     for f in (ROOT / "vfx/OfficeSurfaces/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"OfficeSurface{f.name}")
-    for f in [*(LOCAL / "Foam").glob("Fx*.png"), *(LOCAL / "Foam").glob("PlaceSurface*.png")]:   # scripts/materials: foam.py, gleam.py, cave.py
+    for f in [*(LOCAL / "Foam").glob("Fx*.png"), *(LOCAL / "Foam").glob("PlaceSurface*.png")]:   # scripts/materials: foam.py, gleam.py, cave.py, lava.py
         shutil.copyfile(f, dst / f.name)
     for f in (ROOT / "vfx/PlaceSurfaces/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"PlaceSurface{f.name}")

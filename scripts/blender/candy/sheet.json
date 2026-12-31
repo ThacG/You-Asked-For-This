@@ -1,85 +1,205 @@
 {
- "picture": "Concept_Candyland_Models.png",
+ "picture": "Concept_Candyland_Models1.png",
  "models": {
   "SweetFactory": {
    "class": "hero",
-   "most": 20000
+   "most": 20000,
+   "px": [
+    28,
+    5,
+    395,
+    242
+   ]
   },
   "LiquoriceWheel": {
-   "class": "small",
-   "most": 3000
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    430,
+    30,
+    648,
+    255
+   ]
   },
   "WaferBridge": {
-   "class": "small",
-   "most": 3000
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    705,
+    50,
+    1035,
+    240
+   ]
   },
   "JellyHill": {
    "class": "small",
-   "most": 1500
+   "most": 1500,
+   "px": [
+    1082,
+    35,
+    1310,
+    235
+   ]
   },
   "JellyCube": {
    "class": "small",
-   "most": 500
+   "most": 500,
+   "px": [
+    1402,
+    55,
+    1612,
+    240
+   ]
   },
   "LollipopTree": {
    "class": "small",
-   "most": 1500
+   "most": 1500,
+   "px": [
+    95,
+    262,
+    220,
+    478
+   ]
   },
   "CottonTree": {
    "class": "small",
-   "most": 3000
+   "most": 3000,
+   "px": [
+    385,
+    258,
+    620,
+    478
+   ]
   },
   "IceCreamMountain": {
-   "class": "small",
-   "most": 3000
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    672,
+    250,
+    990,
+    465
+   ]
   },
   "GingerHouse": {
    "class": "normal",
-   "most": 8000
+   "most": 8000,
+   "px": [
+    1048,
+    248,
+    1292,
+    475
+   ]
   },
   "CookieRock": {
    "class": "small",
-   "most": 1500
+   "most": 1500,
+   "px": [
+    1375,
+    292,
+    1600,
+    465
+   ]
   },
   "CaneFence": {
    "class": "small",
-   "most": 800
+   "most": 800,
+   "px": [
+    35,
+    535,
+    330,
+    692
+   ]
   },
   "CaneLamp": {
    "class": "small",
-   "most": 1500
+   "most": 1500,
+   "px": [
+    405,
+    485,
+    580,
+    700
+   ]
   },
   "ChocolateFountain": {
    "class": "small",
-   "most": 3000
+   "most": 3000,
+   "px": [
+    680,
+    480,
+    950,
+    710
+   ]
   },
   "SweetJar": {
    "class": "small",
-   "most": 1500
+   "most": 1500,
+   "px": [
+    1070,
+    482,
+    1252,
+    705
+   ]
   },
   "DoughnutArch": {
    "class": "small",
-   "most": 3000
+   "most": 3000,
+   "px": [
+    1340,
+    485,
+    1625,
+    700
+   ]
   },
   "WaferStack": {
    "class": "small",
-   "most": 800
+   "most": 800,
+   "px": [
+    45,
+    742,
+    312,
+    915
+   ]
   },
   "GumballMachine": {
    "class": "small",
-   "most": 3000
+   "most": 3000,
+   "px": [
+    428,
+    708,
+    565,
+    935
+   ]
   },
   "MarshmallowBench": {
    "class": "small",
-   "most": 800
+   "most": 800,
+   "px": [
+    680,
+    730,
+    965,
+    935
+   ]
   },
   "SugarCrystal": {
    "class": "small",
-   "most": 800
+   "most": 800,
+   "px": [
+    1030,
+    720,
+    1270,
+    925
+   ]
   },
   "CupcakeStand": {
    "class": "small",
-   "most": 3000
+   "most": 3000,
+   "px": [
+    1370,
+    700,
+    1565,
+    935
+   ]
   }
  }
 }

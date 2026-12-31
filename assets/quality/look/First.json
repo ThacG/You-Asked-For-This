@@ -3,38 +3,6 @@
  "on": "2026-12-30",
  "by": "Claude Code",
  "map": {
-  "Beach": {
-   "mark": 4.0,
-   "why": "a dark yard between plank walls, no sea in view, angular palms. Should be open ground like the desert."
-  },
-  "Forest": {
-   "mark": 4.5,
-   "why": "rooms with a tree pattern on the walls, very dark, trees and bushes are green lumps. Should be open ground."
-  },
-  "School": {
-   "mark": 6.0,
-   "why": "clear and tidy, but bare. Few things in each room, and all lockers look new."
-  },
-  "Hospital": {
-   "mark": 6.0,
-   "why": "the models are good, the rooms are bare and the walls are plain"
-  },
-  "Prison": {
-   "mark": 6.0,
-   "why": "good walls and doors, no cell block over several floors that would make it a prison at first glance"
-  },
-  "Museum": {
-   "mark": 6.5,
-   "why": "beautiful floor, rooms with a theme. Too few exhibits, no great hall with one big thing in it."
-  },
-  "Mansion": {
-   "mark": 6.5,
-   "why": "good wood and wallpaper, too dark to enjoy, no staircase as a landmark"
-  },
-  "Station": {
-   "mark": 6.5,
-   "why": "clean and readable, but no view of space, which is the whole point of a space station"
-  },
   "Capsule": {
    "mark": 8.3,
    "why": "looked at again on 31 December: scuffed metal, chipped paint and leather seats, full of jokes. The yellow back of the shelves is still flat."
@@ -408,10 +376,10 @@
     "WreckTable": 7.0,
     "WreckOfficeDesk": 7.0,
     "WreckOfficeCounter": 7.0,
-    "OfficeChair": 7.0,
-    "WaterCooler": 7.0,
-    "Copier": 7.0,
-    "OfficeDesk": 7.0
+    "OfficeChair": 8.0,
+    "WaterCooler": 8.0,
+    "Copier": 8.1,
+    "OfficeDesk": 8.2
    }
   },
   "Shop": {
@@ -420,29 +388,29 @@
    "but": {
     "Footprint": 7.0,
     "Bones": 7.5,
-    "Feed": 7.5,
+    "Feed": 8.2,
     "Litter": 7.0,
     "GoodsGap": 7.5,
     "GoodsMess": 7.5,
     "Mop": 7.5,
-    "Shelf": 7.5,
+    "Shelf": 8.0,
     "GoodsCansA": 7.5,
     "GoodsCansB": 7.5,
     "GoodsCerealA": 7.7,
     "GoodsCerealB": 7.7,
     "GoodsMilkA": 7.5,
-    "DisplayBin": 7.5,
-    "DisplayCans": 7.5,
-    "DeskSecurity": 7.5,
+    "DisplayBin": 8.0,
+    "DisplayCans": 8.0,
+    "DeskSecurity": 8.4,
     "LostTrolley": 7.5,
-    "Generator": 7.5,
-    "Safe": 7.5,
+    "Generator": 8.3,
+    "Safe": 8.0,
     "GoodsCerealC": 7.7,
     "GoodsBagsA": 7.7,
     "GoodsBagsB": 7.7,
     "GlassBits": 7.7,
-    "Lockers": 7.7,
-    "Filing": 7.7,
+    "Lockers": 8.1,
+    "Filing": 8.1,
     "EdgeRoof": 7.0,
     "EdgeWall": 7.0,
     "SignFrame": 7.0,
@@ -474,7 +442,41 @@
     "WallTrim": 7.0,
     "WallGrille": 7.0,
     "TrashBags": 7.0,
-    "Spill": 7.7
+    "Spill": 7.7,
+    "FridgeDrinks": 8.4,
+    "DeskManager": 8.3,
+    "Rack": 8.2,
+    "FrameDoor": 8.2,
+    "ServerRack": 8.2,
+    "FridgeMeat": 8.2,
+    "ColdRack": 8.1,
+    "CounterBread": 8.1,
+    "CounterFish": 8.1,
+    "Cooler": 8.1,
+    "DockGate": 8.1,
+    "LoadCrates": 8.1,
+    "LoadDrums": 8.1,
+    "Oven": 8.1,
+    "PalletJack": 8.1,
+    "Sinks": 8.1,
+    "Switchgear": 8.1,
+    "ExitDoor": 8.1,
+    "ShelfBroken": 8.0,
+    "ShelfLow": 8.0,
+    "LaneOpen": 8.0,
+    "LaneShut": 8.0,
+    "Cubicle": 8.0,
+    "HighWindow": 8.0,
+    "LoadBoxes": 8.0,
+    "LoadSacks": 8.0,
+    "PalletBoxes": 8.0,
+    "Pillar": 8.0,
+    "FrameWide": 8.0,
+    "FreezerPeas": 7.9,
+    "FreezerPizza": 7.9,
+    "LoadWrap": 7.9,
+    "PalletWrap": 7.9,
+    "ExitWide": 7.9
    }
   },
   "Loot": {
@@ -512,11 +514,11 @@
    "but": {
     "CapCeiling": 7.5,
     "CapFloor": 7.5,
-    "HullClock": 7.3,
-    "HullGlobe": 7.3,
-    "HullLunchbox": 7.3,
-    "HullStapler": 7.3,
-    "HullTape": 7.3,
+    "HullClock": 8.0,
+    "HullGlobe": 8.0,
+    "HullLunchbox": 8.0,
+    "HullStapler": 8.0,
+    "HullTape": 8.0,
     "CapFront": 8.0,
     "CapSeat": 8.0,
     "TopStapler": 8.0,
@@ -564,22 +566,6 @@
   "ShopSurfaces": {
    "mark": 8.0,
    "why": "wet floor and metal walls carry the shop, the walls of each department are painted now, the concrete has cracks, sawn joints and broken corners"
-  },
-  "CapsuleRun": {
-   "mark": 7.0,
-   "why": "dust, stars, the crash and the landing. Clear and short, but made before the Story Method."
-  },
-  "DeskLife": {
-   "mark": 7.5,
-   "why": "the small life on the desk"
-  },
-  "CapsuleLaunch": {
-   "mark": 7.5,
-   "why": "flames and smoke, each capsule throws its own things"
-  },
-  "PodLaunch": {
-   "mark": 7.5,
-   "why": "the five launches from the desk"
   },
   "SpaceSky": {
    "mark": 8.0,

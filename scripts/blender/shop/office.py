@@ -4,7 +4,7 @@ BOSSDESK=assets/.local/Office sh scripts/blender/boss_desk/make.sh build ../shop
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk"))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk")]
 from kit import *  # noqa: F403
 
 
@@ -407,7 +407,7 @@ def cooler():
         cyl((s * .42, -1.11, 2.34), .093, .21, "charcoal", b=0, n=7)
     lathe([(0, 3.17), (.45, 3.17), (.48, 3.38), (.86, 3.62), (.96, 3.72), (.96, 3.89),
            (.89, 3.93), (.89, 4.56), (.96, 4.61), (.96, 4.82), (.84, 4.96), (.61, 5), (0, 5)],
-          ["gunmetal", "gunmetal", "stone", "stone", "steel", "steel", "stone", "steel", "steel", "stone", "stone", "stoneD"], n=12)
+          ["gunmetal", "gunmetal", "noteB", "noteB", "glazeL", "glazeL", "noteB", "glazeL", "glazeL", "noteB", "snow", "snow"], n=12)
     with at((0, 1.195, 0), (0, 0, 180)):
         for j in range(5):
             label(0, -.005, .66 + .144 * j, 1.49, .069, "stoneD")
@@ -719,6 +719,13 @@ MODELS.update({name: piece(fn, (w, d, None)) for name, (fn, w, d) in WRECKS.item
 MODELS["WetSpotSign"] = piece(sign, (1.6, 1.4, 2.8))
 MODELS.update({name: piece(fn, size, "wall") for name, (fn, size) in WALL.items()})
 MODELS.update({name: piece(fn, pivot="centre") for name, fn in LOOSE.items()})
+
+import detail  # noqa: E402
+# the details go inside piece(), so they are fitted into the same box as the rest
+MODELS["OfficeDesk"] = piece(detail.dressed(desk, detail.office_desk))
+MODELS["OfficeChair"] = piece(detail.dressed(chair, detail.office_chair), (3, 3, None))
+MODELS["WaterCooler"] = piece(detail.dressed(cooler, detail.office_cooler))
+MODELS["Copier"] = piece(detail.dressed(copier, detail.office_copier), (5, 4, 4))
 
 if __name__ == "__main__":
     run(MODELS)

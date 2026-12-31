@@ -1,0 +1,126 @@
+{
+ "picture": "Concept_PrisonHall_Models1.png",
+ "models": {
+  "GuardTower": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    115,
+    22,
+    358,
+    342
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "Lamp": {
+   "class": "small",
+   "most": 2000,
+   "px": [
+    245,
+    22,
+    315,
+    75
+   ],
+   "turn": 30,
+   "height": 14,
+   "hangs": true
+  },
+  "CellFront": {
+   "class": "small",
+   "most": 2000,
+   "px": [
+    497,
+    35,
+    778,
+    328
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "Door": {
+   "class": "small",
+   "most": 1000,
+   "px": [
+    590,
+    112,
+    697,
+    315
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CellInside": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    882,
+    48,
+    1192,
+    322
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CatwalkRail": {
+   "class": "small",
+   "most": 500,
+   "px": [
+    1252,
+    138,
+    1635,
+    288
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "YardStair": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    115,
+    372,
+    358,
+    622
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "BarWindow": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    528,
+    358,
+    722,
+    625
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "HornLamp": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    892,
+    698,
+    1162,
+    885
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "TowerLever": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1350,
+    658,
+    1545,
+    895
+   ],
+   "turn": 30,
+   "height": 14
+  }
+ }
+}

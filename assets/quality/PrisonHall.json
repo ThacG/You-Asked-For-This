@@ -1,0 +1,391 @@
+{
+ "models": {
+  "GuardTower": {
+   "class": "hero",
+   "most": 20000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_PrisonHall_Models1.png",
+   "box": [
+    0.06932,
+    0.02321,
+    0.21579,
+    0.36076
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "taller and slimmer than the picture (the game fixes 18x34), foot ring narrower, lanterns and windows do not glow as warmly, shaft stone flatter"
+     ],
+     "stamp": "f93b82feb2b6"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "taller and slimmer than the picture (the game fixes 18x34), foot ring narrower, lanterns and windows do not glow as warmly, shaft stone flatter"
+     ],
+     "stamp": "6e8a37ba61cc"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "shaft a little taller than the picture, lanterns and windows do not glow as warmly, desk lamp reads only faintly behind the glass, stone flatter"
+     ],
+     "stamp": "e8624b1b9f07"
+    }
+   ]
+  },
+  "Lamp": {
+   "class": "small",
+   "most": 2000,
+   "turn": 30,
+   "height": 14,
+   "hangs": true,
+   "picture": "Concept_PrisonHall_Models1.png",
+   "box": [
+    0.14768,
+    0.02321,
+    0.18987,
+    0.07911
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "flat glow lens without the hot centre of the picture, yoke simpler"
+     ],
+     "stamp": "8e493dc49d3f"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "flat glow lens without the hot centre of the picture, yoke simpler"
+     ],
+     "stamp": "8819edad4f24"
+    }
+   ]
+  },
+  "CellFront": {
+   "class": "small",
+   "most": 2000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_PrisonHall_Models1.png",
+   "box": [
+    0.29958,
+    0.03692,
+    0.46896,
+    0.34599
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "canopy and pillars protrude less than in the picture, stone plainer"
+     ],
+     "stamp": "732b494d7b49"
+    }
+   ]
+  },
+  "Door": {
+   "class": "small",
+   "most": 1000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_PrisonHall_Models1.png",
+   "box": [
+    0.35564,
+    0.11814,
+    0.42013,
+    0.33228
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "handle and lower panel simpler than in the picture"
+     ],
+     "stamp": "cc7fb7709389"
+    }
+   ]
+  },
+  "CellInside": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_PrisonHall_Models1.png",
+   "box": [
+    0.53165,
+    0.05063,
+    0.71851,
+    0.33966
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "front frame thinner and less chamfered, no warm light inside"
+     ],
+     "stamp": "bdedb22f2c3d"
+    }
+   ]
+  },
+  "CatwalkRail": {
+   "class": "small",
+   "most": 500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_PrisonHall_Models1.png",
+   "box": [
+    0.75467,
+    0.14557,
+    0.98553,
+    0.3038
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "rail taller and more open than the picture, corbels small"
+     ],
+     "stamp": "37aecc9bad4a"
+    }
+   ]
+  },
+  "YardStair": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_PrisonHall_Models1.png",
+   "box": [
+    0.06932,
+    0.39241,
+    0.21579,
+    0.65612
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "closed sides (the game's solid), lamp posts smaller and handrail more orange-gold in the picture"
+     ],
+     "stamp": "fa433a2f21f0"
+    }
+   ]
+  },
+  "BarWindow": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_PrisonHall_Models1.png",
+   "box": [
+    0.31826,
+    0.37764,
+    0.4352,
+    0.65928
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "wider and squatter than the picture, no sky of its own (the game puts the morning plate behind it)"
+     ],
+     "stamp": "608d09891686"
+    }
+   ]
+  },
+  "HornLamp": {
+   "class": "small",
+   "most": 800,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_PrisonHall_Models1.png",
+   "box": [
+    0.53767,
+    0.73629,
+    0.70042,
+    0.93354
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "dome is a flat red glow without gloss, horn and dome crowd each other"
+     ],
+     "stamp": "eb893e56c8fc"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "flat red dome without gloss, horn larger against the dome than in the picture"
+     ],
+     "stamp": "b60c2b18ff78"
+    }
+   ]
+  },
+  "TowerLever": {
+   "class": "small",
+   "most": 800,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_PrisonHall_Models1.png",
+   "box": [
+    0.81374,
+    0.69409,
+    0.93128,
+    0.94409
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "stands on a post the picture does not have (the game puts it free in the yard)"
+     ],
+     "stamp": "91c9e0dd79ee"
+    }
+   ]
+  }
+ },
+ "map": {
+  "picture": "Concept_PrisonHall_A.png",
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.0,
+     "landmarks": 9.0,
+     "life": 8.0,
+     "light": 8.0,
+     "ground": 7.5,
+     "play": 8.0
+    },
+    "faults": [
+     "no yellow lines on the floor, upper cells only on the end wall"
+    ],
+    "shots": [
+     "assets/previews/Prison_Play1.jpg",
+     "assets/previews/Prison_Play2.jpg",
+     "assets/previews/Prison_Play3.jpg"
+    ]
+   }
+  ]
+ }
+}

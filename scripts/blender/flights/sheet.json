@@ -1,0 +1,108 @@
+{
+ "models": {
+  "FlightSchool": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_SchoolHall_A.png",
+   "px": [
+    500,
+    405,
+    645,
+    565
+   ],
+   "turn": 25,
+   "height": 18
+  },
+  "FlightHospital": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_HospitalHall_A.png",
+   "px": [
+    440,
+    460,
+    600,
+    705
+   ],
+   "turn": 25,
+   "height": 18
+  },
+  "FlightPrison": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_PrisonHall_Models1.png",
+   "px": [
+    175,
+    365,
+    370,
+    625
+   ],
+   "turn": 25,
+   "height": 18
+  },
+  "FlightMansion": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_Mansion_B.png",
+   "px": [
+    935,
+    470,
+    1185,
+    735
+   ],
+   "turn": 25,
+   "height": 18
+  },
+  "FlightStation": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_StationHall_Models1.png",
+   "px": [
+    1320,
+    12,
+    1615,
+    300
+   ],
+   "turn": 25,
+   "height": 18
+  },
+  "FlightHotel": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_Hotel_A.png",
+   "px": [
+    400,
+    180,
+    580,
+    395
+   ],
+   "turn": 25,
+   "height": 18
+  },
+  "FlightMuseum": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_Museum_Models1.png",
+   "px": [
+    532,
+    54,
+    865,
+    265
+   ],
+   "turn": 25,
+   "height": 18
+  },
+  "FlightMine": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_Cavern_A.png",
+   "px": [
+    800,
+    160,
+    930,
+    370
+   ],
+   "turn": 25,
+   "height": 18
+  }
+ }
+}

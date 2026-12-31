@@ -6,7 +6,7 @@ Trims are ten long and get stretched to the length of their wall. Uses the Boss'
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk"))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk")]
 from kit import *  # noqa: F403
 
 UP = (90, 0, 0)
@@ -438,5 +438,14 @@ MODELS = {
     "WallExtinguisher": extinguisher, "WallHose": hose, "WallFuses": fuses, "WallBoard": board, "WallPosterStaff": poster("snow", poster_month), "WallPosterQuiet": poster("noteY", poster_quiet), "WallPosterSale": poster("blue", poster_sale),
     "WallCamera": camera, "WallClock": clock, "WallPipes": pipes, "WallGrille": grille, "WallPhone": phone, "DockGate": shutter,
 }
+import detail  # noqa: E402
+MODELS["Cooler"] = detail.dressed(MODELS["Cooler"], detail.cooler)
+MODELS["HighWindow"] = detail.dressed(MODELS["HighWindow"], detail.high_window)
+MODELS["FrameDoor"] = detail.dressed(MODELS["FrameDoor"], detail.frame_door)
+MODELS["FrameWide"] = detail.dressed(MODELS["FrameWide"], detail.frame_wide)
+MODELS["ExitDoor"] = detail.dressed(MODELS["ExitDoor"], detail.exit_door)
+MODELS["ExitWide"] = detail.dressed(MODELS["ExitWide"], detail.exit_wide)
+MODELS["DockGate"] = detail.dressed(MODELS["DockGate"], detail.dock_gate)
+MODELS["Pillar"] = detail.dressed(MODELS["Pillar"], detail.pillar)
 if __name__ == "__main__":
     run(MODELS)

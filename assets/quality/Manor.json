@@ -27,6 +27,21 @@
       "the sheet shows two curved flights round an open arch; the game solids want one straight flight up the middle and two straight ones back, so only the banisters sweep and the arch is closed by the gallery"
      ],
      "stamp": "2cc66409d9ff"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the arch under the bridge is a dark way in instead of open, and a third flight goes on behind, because the game needs both"
+     ],
+     "stamp": "22bcfd156ec8"
     }
    ]
   },
@@ -163,12 +178,27 @@
       "steel is paler and greyer than the warm polished armour drawn, the duster is small and the helmet lacks its curled crest"
      ],
      "stamp": "6aa147c8e2bd"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 7.8,
+      "detail": 8.0,
+      "surface": 7.8,
+      "clean": 8.4
+     },
+     "faults": [
+      "steel duller and browner than drawn, visor is a plain slotted box, curled crest partly hidden behind the duster"
+     ],
+     "stamp": "5ab00594f8e3"
     }
    ]
   },
   "EyePortrait": {
    "class": "normal",
-   "most": 1500,
+   "most": 8000,
    "turn": 25,
    "height": 14,
    "picture": "Concept_Mansion_Models1.png",
@@ -193,6 +223,21 @@
       "wig and moustache are faceted lumps and the face looks straight ahead, flatter and stiffer than the drawn gentleman"
      ],
      "stamp": "d9ad1a9e4c6a"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.4,
+      "surface": 7.8,
+      "clean": 8.0
+     },
+     "faults": [
+      "hair rolls and frame scrolls read as round tubing rather than painted curls and solid carving, rim of the backdrop oval shows"
+     ],
+     "stamp": "00bb050c6369"
     }
    ]
   },
@@ -407,6 +452,122 @@
      "stamp": "248fddc7af8f"
     }
    ]
+  },
+  "ManorStair": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_Mansion_B.png",
+   "box": [
+    0.55921,
+    0.49947,
+    0.70873,
+    0.78108
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "straight, where the picture has a curved one, because it follows the wall"
+     ],
+     "stamp": "6dc47b25e429"
+    }
+   ]
+  },
+  "GrandRug": {
+   "class": "small",
+   "most": 3000,
+   "turn": 25,
+   "height": 1,
+   "picture": "Concept_Mansion_B.png",
+   "box": [
+    0.23325,
+    0.77577,
+    0.71172,
+    0.97768
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "a clean pattern of leaves instead of the worn flowers drawn"
+     ],
+     "stamp": "0d95d48d1a6a"
+    }
+   ]
+  },
+  "OldRib": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 25,
+   "height": 26,
+   "picture": "Concept_Mansion_B.png",
+   "box": [
+    0.05383,
+    0.0,
+    0.94498,
+    0.35069
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "no rafters running lengthwise between the arches"
+     ],
+     "stamp": "c106c46b057c"
+    }
+   ]
   }
+ },
+ "map": {
+  "picture": "Concept_Mansion_B.png",
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.5,
+     "landmarks": 9.0,
+     "life": 8.5,
+     "light": 8.0,
+     "ground": 9.0,
+     "play": 8.0
+    },
+    "faults": [
+     "the knight stands in a corner, the hall is brighter than the picture"
+    ],
+    "shots": [
+     "assets/previews/Mansion_Play1.jpg",
+     "assets/previews/Mansion_Play2.jpg",
+     "assets/previews/Mansion_Play3.jpg"
+    ]
+   }
+  ]
  }
 }

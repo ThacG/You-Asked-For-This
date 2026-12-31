@@ -17,7 +17,6 @@ FOLDER = "doubleg_run"
 sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality"), str(ROOT / "scripts/publish"), str(pathlib.Path(__file__).resolve().parent)]
 import gate
 import sounds
-import waiting
 import whole
 from dress import item, mesh_bytes
 from studio_folder import textures
@@ -87,8 +86,7 @@ def main():
         sheet = head.get("sheet")
         if sheet and sheet not in sheets:
             picture = LOCAL / f"baked/textures/{sheet}_color.png"
-            held = "-Held" if re.match(waiting.WHO, f.stem) else ""    # its picture may not be uploaded either
-            sheets[sheet] = f"Sheet-{sheet}-{int(picture.stat().st_mtime) % 10 ** 7}{held}.png"
+            sheets[sheet] = f"Sheet-{sheet}-{int(picture.stat().st_mtime) % 10 ** 7}.png"
             for stale in dst.glob(f"Sheet-{sheet}-*.png"):
                 stale.unlink()
             shutil.copyfile(picture, dst / sheets[sheet])

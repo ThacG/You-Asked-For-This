@@ -97,21 +97,44 @@ def diner():
     # the back is closed
     box((0, cy+DD/2-.35, 7.35), (W-2*R, .5, 5.6), "tcream:tiles", 0, seg=1)
     # roof out of polished sheet, with ribs over both ends
-    prof = [(.35, 13.2), (.85, 13.35), (1, 13.9), (.85, 14.5), (.3, 15), (-.6, 15.25), (-1.6, 15.1), (-2, 14.9)]
+    prof = [(.35, 13.2), (.85, 13.35), (1, 13.9), (.85, 14.5), (.3, 15), (-.3, 15.2), (-.8, 15), (-.9, 14)]
     rows = [[(x, y, z) for x, y in ring_(o)+[ring_(o)[0]]] for o, z in prof]
     one(rows, CHROME, 50)
-    plate(ring_(-1.9), .05, "tironL:coat", (0, 0, 14.92), b=0)
-    plate(ring_(-.3), .1, "tcream:coat", (0, 0, 13.1), b=0)
+    hole = [(-10, 5.4), (1.2, 5.4), (1.2, 10.2), (-10, 10.2)]     # the stairs come up here. It has to stay inside the floor, or the floor closes it.
+    holed(ring_(-.88), hole, 14, "twoodL:planks"), holed(ring_(-.3), hole, 13.1, "tcream:coat", False)
+    for (x0, a), (x1, b) in zip(hole, hole[1:]+hole[:1]):
+        one([[(x0, a, 13.1), (x1, b, 13.1)], [(x0, a, 14), (x1, b, 14)]][::-1], CHROME)
     for s in sides2:
         for i, (x, r) in enumerate(((14.6, .8), (13, .95), (11.3, 1.05))):
             y0, y1 = -DD/2+cy-.75, DD/2+cy+.4
             sweep([(s*x, y0+.2, 12.9), (s*x, y0-.2, 13.6), (s*x, y0+.1, 14.6), (s*x, y0+1.4, 15.3), (s*x, y1-1.6, 15.3), (s*x, y1-.3, 14.6), (s*x, y1, 13.4)], [r*.8, r*.9, r, r, r, r, r*.8], CHROME, 7, angle=70)
-    # machine on the roof
-    with at((-1.4, cy+1, 14.9)):
-        box((0, 0, 1), (6.4, 4.6, 2), IRONL, .12, seg=1), box((0, 0, 2.05), (6.8, 5, .25), CHROME, .06, seg=1)
-        for i in range(5):
-            plank(0, -2.36, .45+i*.3, 5.4, .1, .14, IRON)
-        cyl((4.6, .6, .6), .5, 1.2, CHROME, b=.06, n=8)
+    # the terrace on the roof: a rail around it and around the stairs, two tables under umbrellas, the machine in a corner
+    line = ring_(-.55)
+    for z in (16.3, 17.3):
+        sweep([(x, y, z) for x, y in line+line[:1]], .11, CHROME, 4, caps=False)
+    for i, (x, y) in enumerate(line):
+        if i % 2 == 0:
+            plank(x, y, 16.2, .22, .22, 2.4, CHROME)
+    for x in (-7.4, 0, 7.4):
+        plank(x, cy+DD/2-.55, 16.2, .22, .22, 2.4, CHROME)
+    for z in (15.6, 17.2):
+        bar((-8, 5.3, z), (1.3, 5.3, z), .2, CHROME), bar((1.3, 5.3, z), (1.3, 10.4, z), .2, CHROME)
+    for x, y in ((-8, 5.3), (-3.4, 5.3), (1.3, 5.3)):
+        plank(x, y, 15.6, .26, .26, 3.3, CHROME)
+    with at((11, -3.4, 14)):
+        box((0, 0, 1), (5.4, 4.2, 2), IRONL, .12, seg=1), box((0, 0, 2.05), (5.8, 4.6, .25), CHROME, 0, seg=1)
+        for i in range(4):
+            plank(0, -2.16, .5+i*.35, 4.6, .1, .14, IRON)
+    for x, cols in ((-9.4, ("tred:cloth", "tcream:cloth")), (.6, ("taqua:cloth", "tcream:cloth"))):
+        with at((x, -1.8, 14)):
+            cyl((0, 0, 1.2), .2, 2.4, CHROME, b=0, n=6), cyl((0, 0, 2.5), 1.9, .25, "tcream:ceramic", b=0, n=10), cyl((0, 0, .1), 1.1, .2, CHROME, b=0, n=8)
+            plank(0, 0, 5.6, .18, .18, 6.2, CHROME)
+            for i in range(8):
+                p, q = [(3.7*cos(rad(a_)), 3.7*sin(rad(a_)), 7.6) for a_ in (i*45, i*45+45)]
+                both([[p, q], [(0, 0, 9), (0, 0, 9)]], cols[i % 2], 60, .05)
+            for t in (-90, 90):
+                with at((0, 0, 0), (0, 0, t)):
+                    plank(0, -3, .65, .3, .3, 1.5, CHROME), cyl((0, -3, 1.45), .85, .4, SEAT, b=0, n=8)
     # the entrance with its rounded hood
     y0 = -DD/2+cy
     for s in sides2:
@@ -129,32 +152,37 @@ def diner():
                 plank(-1.6, f*.3, 4.4, .2, .3, 2, CHROME)
     for x in (dx-5.2, dx+6.4):
         pot_plant(x, y0-1.55, .95, 3.9, .1)
-    # inside: counter, stools, booths, lamps
-    c = cy+DD/2-5
-    box((-1, c, 2.1), (19, 2, 3.3), RED, .08, seg=1), box((-1, c, 3.95), (19.8, 2.8, .4), "tcream:ceramic", .1, seg=1)
+    # inside: counter, stools, booths, lamps, and the stairs to the terrace along the back
+    c = 3  # its front stays behind 2.1, because the middle of the room is where the planner looks for the way in
+    box((-2, c, 2.1), (18, 1.2, 3.3), RED, .08, seg=1), box((-2, c, 3.95), (18.8, 1.8, .4), "tcream:ceramic", .1, seg=1)
     for z in (1.2, 2.9):
-        plank(-1, c-1.06, z, 19.1, .14, .25, CHROME)
+        plank(-2, c-.66, z, 18.1, .14, .25, CHROME)
     for i in range(5):
-        x = -8.6+i*3.8
-        cyl((x, c-2.6, 1.3), .18, 1.7, CHROME, b=0, n=6), cyl((x, c-2.6, .55), .7, .2, CHROME, b=0, n=9), cyl((x, c-2.6, 2.3), .85, .55, SEAT, b=.14, n=10)
-    box((-1, cy+DD/2-1.4, 2.1), (22, 1.6, 3.4), CHROME, .08, seg=1)
-    for i, x in enumerate((-9, -4, 1.5, 7)):
+        x = -9.6+i*3.8
+        cyl((x, c-1.9, 1.3), .18, 1.7, CHROME, b=0, n=6), cyl((x, c-1.9, .55), .7, .2, CHROME, b=0, n=9), cyl((x, c-1.9, 2.3), .85, .55, SEAT, b=0, n=10)
+    box((-2, 4.6, 2.1), (18.8, 1.5, 3.4), CHROME, .08, seg=1)
+    for i, x in enumerate((-9, -4, 1.5)):
         if i % 2:
-            box((x, cy+DD/2-1.4, 4.8), (2.4, 1.3, 2), CHROME, .12, seg=1), quad(x-.8, x+.8, 4.6, 5.4, cy+DD/2-2.08, "g_red")
+            box((x, 4.6, 4.8), (2.4, 1.3, 2), CHROME, .12, seg=1), quad(x-.8, x+.8, 4.6, 5.4, 3.92, "g_red")
         else:
             for k in range(3):
-                lathe([(.35, 3.8), (.42, 4.4), (.2, 4.8), (.2, 5.1), (0, 5.15)], ("tcream:ceramic", "tred:ceramic", "tbreadD:ceramic")[k], (x-1+k, cy+DD/2-1.4, 0), n=7)
-    for i in range(3):
-        quad(-11.6+i*7.8, -4.2+i*7.8, 5.4, 9.8, cy+DD/2-.66, GLOW)
+                lathe([(.35, 3.8), (.42, 4.4), (.2, 4.8), (.2, 5.1), (0, 5.15)], ("tcream:ceramic", "tred:ceramic", "tbreadD:ceramic")[k], (x-1+k, 4.6, 0), n=7)
+    ROOMS.append((-10.1, 8.1, 5.3, 10.5, .3, 14.1))
+    stairs(8, -10, 5.4, 10.2, .45, 14, 13, "tcream:ceramic", RED, CHROME)
+    one([[(-10, 5.4, .45), (-10, 10.2, .45)], [(-10, 5.4, 13.1), (-10, 10.2, 13.1)]], RED)
+    for t in (0, .33, .66, .93):
+        plank(8-18*t, 5.5, .45+13.55*t+1.7, .22, .22, 3.4, CHROME)
+    bar((8, 5.5, 3.8), (-8.8, 5.5, 16.45), .24, CHROME)
+    quad(9.4, 14.4, 5.4, 9.8, cy+DD/2-.66, GLOW)
     for x in (-13.2, -7.2, -1.2):
         bench(x-.0, y0+2.9, .47, 3.8, 90), bench(x+4.4, y0+2.9, .47, 3.8, -90) if x < -2 else None
         if x < -2:
             box((x+2.2, y0+2.7, 3.1), (2.2, 3.6, .25), "tcream:ceramic", .08, seg=1), cyl((x+2.2, y0+2.7, 1.8), .2, 2.6, CHROME, b=0, n=6)
             lamp(x+2.2, y0+3, 8.7, 13.1)
-    bench(13.6, cy+1.6, .47, 4.6, -90)
-    for x in (-8, -1, 6):
+    bench(13.8, .6, .47, 4.6, -90)
+    for x in (-8, -1, 5):
         lamp(x, c-.4, 9, 13.1)
-    for y in (cy-3.6, cy+3.4):                         # light under the ceiling
+    for y in (cy-3.6, cy+1.6):                         # light under the ceiling
         plank(0, y, 12.95, 24, 1.6, .3, GLOW)
     box((12.6, y0+2.4, 1.7), (2, 2, 2.4), "tcream:coat", .1, seg=1)
 
@@ -203,6 +231,42 @@ def washer(x, y, z=0., turn=0, k=1.):
         box((1, -1.62, 3.95), (.7, .1, .34), "tblack:ceramic", 0, seg=1)
 
 
+def flat_upstairs(W, D, CY):
+    """Somebody lives over the machines: a bed, a sofa, a rug, a table with a lamp. The floor is at 14, the ceiling at 22.6."""
+    x, y0, y1 = W/2-.8, CY-D/2+.8, CY+D/2-.8
+    ROOMS.append((-x-.05, x+.05, y0-.05, y1+.05, 13.9, 22.7))
+    for s in sides2:
+        box((s*(W/2-.4), CY, 18.1), (.8, D, 9.4), PLASTER, 0, seg=1)
+        box((0, CY+s*(D/2-.4), 18.1), (W-1.6, .8, 9.4), PLASTER, 0, seg=1)
+    m = "twarm:plaster"
+    for a, b in (((-x, y1), (x, y1)), ((x, y1), (x, y0)), ((x, y0), (-x, y0)), ((-x, y0), (-x, y1))):
+        a, b = Vector((*a, 0)), Vector((*b, 0))
+        o = Vector((-(b-a).y, (b-a).x, 0)).normalized()*-.02
+        rows = [[a+o+Vector((0, 0, z)), b+o+Vector((0, 0, z))] for z in (14, 15.2, 22.6)]
+        one(rows[:2], "taquaD:coat"), one(rows[1:], m)
+    one([[(-x, y1, 22.6), (x, y1, 22.6)], [(-x, y0, 22.6), (x, y0, 22.6)]], "tcream:plaster")
+    for wx in (-11, 0, 11):                                 # the windows from inside, with their frames
+        one([[(wx+2, y0+.05, 16.6), (wx-2, y0+.05, 16.6)], [(wx+2, y0+.05, 21.4), (wx-2, y0+.05, 21.4)]], GLOW)
+        plank(wx, y0+.12, 19, .25, .2, 4.8, TIMBERD), plank(wx, y0+.12, 16.5, 4.8, .3, .3, TIMBERD), plank(wx, y0+.12, 21.5, 4.8, .3, .3, TIMBERD)
+    for z in (15.6, 17.2):                                  # the rail around the stairs
+        bar((-5, 5, z), (3.7, 5, z), .22, TIMBERD), bar((3.7, 5, z), (3.7, y1, z), .22, TIMBERD)
+    for px in (-5, -.6, 3.7):
+        plank(px, 5, 15.6, .28, .28, 3.3, TIMBERD)
+    one([[(-7, -4.4, 14.04), (5, -4.4, 14.04)], [(-7, 2.6, 14.04), (5, 2.6, 14.04)]], "tred:cloth")
+    with at((-13.6, -3.4, 14)):                             # the bed
+        box((0, 0, .9), (4.6, 7, 1), TIMBER, 0, seg=1), box((0, .1, 1.7), (4.3, 6.6, .8), "tcream:cloth", 0, seg=1), box((0, 1.2, 1.85), (4.5, 4.6, .8), "taqua:cloth", .12, seg=1)
+        plank(0, -3.4, 1.9, 4.8, .4, 3.6, TIMBERD), box((0, -2.3, 2.3), (3, 1.3, .6), "tcream:cloth", 0, seg=1)
+    with at((14.4, -1.5, 14)):                              # the sofa
+        box((0, 0, 1.1), (3, 7, 1.4), "tpink:cloth", 0, seg=1), box((1.2, 0, 2.4), (.9, 7, 2.6), "tpink:cloth", .12, seg=1)
+        for s in sides2:
+            box((0, s*3.2, 1.6), (3, .8, 2), "tpink:cloth", 0, seg=1)
+    with at((13.4, 8, 14)):                                 # a chest of drawers with a lamp
+        box((0, .6, 1.7), (5, 2, 3.4), TIMBER, 0, seg=1)
+        for i in range(3):
+            plank(0, -.42, .7+i*1, 4.4, .1, .8, TIMBERD)
+        plank(-1.2, .6, 4, .3, .3, 1.4, CHROME), lathe([(0, 4.5), (1, 4.4), (.6, 5.8), (0, 5.8)], GLOW, (-1.2, .6, 0), n=6)
+
+
 def launderette():
     """Everything comes out clean, also the footprints of whoever followed you."""
     import houses
@@ -211,7 +275,8 @@ def launderette():
     y0 = CY-D/2
     trim, paint, paintd = STONE, "taquaD:coat", "taqua:coat"
     # walls around a hollow ground floor, 13 high
-    box((0, CY, (13.4+H)/2), (W, D, H-13.4), PLASTER, 0, seg=1)
+    box((0, CY, (22.8+H)/2), (W, D, H-22.8), PLASTER, 0, seg=1)
+    flat_upstairs(W, D, CY)
     box((0, CY, .2), (W, D, .4), "ttile:tiles", 0, seg=1)
     for s in sides2:
         box((s*(W/2-.4), CY, 6.8), (.8, D, 13.2), PLASTER, 0, seg=1)
@@ -220,7 +285,11 @@ def launderette():
     box((0, CY+D/2-.4, 6.8), (W-1.6, .8, 13.2), PLASTER, 0, seg=1)
     box((0, CY+D/2-.86, 6.8), (W-1.6, .14, 13.2), "taqua:tiles", 0, seg=1)
     box((0, y0+.5, 11.6), (W-4.4, 1, 3.6), PLASTER, 0, seg=1)
-    one([[(-W/2+.8, CY+D/2-.8, 13.38), (W/2-.8, CY+D/2-.8, 13.38)], [(-W/2+.8, y0+.8, 13.38), (W/2-.8, y0+.8, 13.38)]], "tcream:plaster")
+    room = [(-W/2+.8, y0+.8), (W/2-.8, y0+.8), (W/2-.8, CY+D/2-.8), (-W/2+.8, CY+D/2-.8)]
+    hole = [(-7, 5.1), (3.6, 5.1), (3.6, 10.4), (-7, 10.4)]
+    holed(room, hole, 13.2, "tcream:plaster", False), holed(room, hole, 14, "twoodL:planks")
+    for (xa, a), (xb, b) in zip(hole, hole[1:]+hole[:1]):
+        one([[(xa, a, 13.2), (xb, b, 13.2)], [(xa, a, 14), (xb, b, 14)]][::-1], TIMBERD)
     band(W, D, 12.8, .8, .36, STONE, CY, .1)
     corners(W, D, .1, H, STONE, CY, 3, 2.1, 1.35, .22)
     with wall(0, W, D, CY):
@@ -261,22 +330,27 @@ def launderette():
         for i, z in enumerate((16.4, 23.6, 30.6)):
             for k, x in enumerate((-11, 0, 11)):
                 window(x, z, 3.6, 5, STONE, TIMBERD, lit=houses.lights(i*2+k), plain=True)
-        brick_patch(6, 7, 6, 5), brick_patch(-9, 22, 3, 3)
+        brick_patch(6, 7, 6, 5)
     m = "taquaD:coat"
     cornice(W, D, H-1.3, m, CY, .5, 2.8, 2.7, sides=(0, 1, 3))
     one([[(-W/2, CY-D/2, H+1.52), (W/2, CY-D/2, H+1.52)], [(-W/2, CY+D/2, H+1.52), (W/2, CY+D/2, H+1.52)]], "tironL:concrete")
     chimney(-12, CY+2, H+1.4, 4.4, 3, 3), chimney(12.4, CY+2, H+1.4, 3.8, 3, 2.7)
     # inside: machines, a table to fold, a bench, a basket
-    yb = CY+D/2-2.5
-    for i in range(7):
-        washer(-12.6+i*3.7, yb, .4)
-        if i in (2, 4, 6):
-            washer(-12.6+i*3.7, yb+.1, 4.85, k=.98)
+    yb = 6.7
+    for i in range(5):
+        washer(-14.4+i*3.7, yb, .4)
+        if i in (0, 1):
+            washer(-14.4+i*3.7, yb+.1, 4.85, k=.98)
+    ROOMS.append((-7.1, 11.1, 5.4, 10.5, 4.9, 14.1))
+    stairs(11, -7, 5.5, 10.4, .4, 14, 13, "twoodL:planks", paintd)     # up to the flat, over the machines
+    for t in (0, .33, .66, .93):
+        plank(11-18*t, 5.3, .4+13.6*t+1.7, .24, .24, 3.4, paint)
+    bar((11, 5.3, 3.8), (-5.8, 5.3, 16.5), .26, paint)
     for i in range(3):
         washer(-12.4+i*3.75, y0+2.8, 1.8, k=1.06)
     box((-8.7, y0+2.8, 1.1), (11.6, 3.4, 1.4), paintd, 0, seg=1)
     box((-8.7, y0+4.9, 5.2), (11.8, .4, 9.6), "twarm:plaster", 0, seg=1), quad(-14.4, -3, 5.6, 9.7, y0+4.66, GLOW), box((-8.7, y0+4.6, 5.5), (11.8, .5, .2), paintd, 0, seg=1)
-    with at((8.6, CY-1.6, .4)):
+    with at((7, -2, .4)):
         box((0, 0, 2.6), (8, 3, .3), "twoodL:planks", .06, seg=1)
         for x in (-3.6, 3.6):
             for y in (-1.1, 1.1):
@@ -284,8 +358,8 @@ def launderette():
         for x, w, cols in ((-2.4, 1.7, ("tcream:cloth", "tred:cloth", "taqua:cloth")), (1.2, 1.9, ("tpink:cloth", "tcream:cloth"))):
             for k, c in enumerate(cols):
                 box((x, 0, 2.92+k*.34), (w, 1.7, .32), c, .1, seg=1)
-    box((14.6, CY-1, 1.9), (2, 9, .4), SEAT, .12, seg=1), box((14.6, CY-1, .9), (1.5, 8, 1.6), CHROME, 0, seg=1)
-    for x, y in ((-6, CY-2.4), (2.6, CY-3.4)):
+    box((14.6, -2.6, 1.9), (2, 8, .4), SEAT, .12, seg=1), box((14.6, -2.6, .9), (1.5, 7, 1.6), CHROME, 0, seg=1)
+    for x, y in ((2, CY-3.4),):
         lathe([(1.1, .4), (1.45, 2.1), (1.3, 2.1), (1, 1.6), (0, 1.8)], ["taqua:plastic"]*3+["tcream:cloth"], (x, y, 0), n=10)
     for x in (-8, 8):
         plank(x, CY-1, 13.2, 10, 1.4, .3, GLOW)

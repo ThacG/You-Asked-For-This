@@ -36,7 +36,8 @@ def enter(names):
     for name in names:
         row = dict(book['models'][name])
         row.setdefault('picture', book['picture'])
-        row['box'] = [round(p / d, 5) for p, d in zip(row.pop('px'), [1659, 948] * 2)]
+        wide = [1672, 941] if row['picture'].endswith('_B.png') else [1659, 948]
+        row['box'] = [round(p / d, 5) for p, d in zip(row.pop('px'), wide * 2)]
         data['models'].setdefault(name, {}).update(row)
     path.write_text(json.dumps(data, indent=1) + '\n')
 

@@ -1,0 +1,540 @@
+{
+ "models": {
+  "GymStage": {
+   "class": "hero",
+   "most": 15000,
+   "turn": 25,
+   "height": 32,
+   "picture": "Concept_SchoolHall_Models1.png",
+   "box": [
+    0.05084,
+    0.04251,
+    0.2512,
+    0.32094
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "opening wider and lower than the picture, arch crown flatter, front nearly straight: the game solids fix 44 by 24 with the floor at 12"
+     ],
+     "stamp": "8050b48ae05d"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "still much wider and lower than the picture, because the deck at 12 makes the base half the height; no light beams, front only gently rounded"
+     ],
+     "stamp": "13215c81bcab"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "no light beams from the lamps, deck front only gently rounded, base has store doors the picture does not show, still a little wider than the picture"
+     ],
+     "stamp": "4d57d7d79aa7"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the deck at 12 leaves a tall plain shadowed wall under the low plinth, no light beams, deck front only gently rounded"
+     ],
+     "stamp": "9d5c57c6e2cd"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "base twice as tall as the picture because the game fixes the deck at 12, light beams are painted on the cloth and not in the air"
+     ],
+     "stamp": "5c7abd98bb15"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "base twice as tall as the picture because the game fixes the deck at 12, light beams are painted on the cloth and not in the air"
+     ],
+     "stamp": "5c7abd98bb15"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "base twice as tall as the picture because the game fixes the deck at 12, light beams are painted on the cloth and not in the air"
+     ],
+     "stamp": "5c7abd98bb15"
+    }
+   ]
+  },
+  "PaperDino": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 25,
+   "height": 16,
+   "picture": "Concept_SchoolHall_Models1.png",
+   "box": [
+    0.29007,
+    0.04782,
+    0.48744,
+    0.32412
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "legs and belly slimmer than the picture, no fold lines on the paper plates"
+     ],
+     "stamp": "c6712ba375ba"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "legs and belly slimmer than the picture, no fold lines on the paper plates"
+     ],
+     "stamp": "10169cf9c3af"
+    }
+   ]
+  },
+  "BasketHoop": {
+   "class": "normal",
+   "most": 1500,
+   "turn": 25,
+   "height": 16,
+   "picture": "Concept_SchoolHall_Models1.png",
+   "box": [
+    0.55622,
+    0.02976,
+    0.69498,
+    0.32412
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "neck less bent than the picture, rim and board thinner"
+     ],
+     "stamp": "3829828de8af"
+    }
+   ]
+  },
+  "WallBars": {
+   "class": "normal",
+   "most": 1500,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_SchoolHall_Models1.png",
+   "box": [
+    0.77931,
+    0.05526,
+    0.95813,
+    0.31668
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "no bolt heads on the posts"
+     ],
+     "stamp": "f6631cc23211"
+    }
+   ]
+  },
+  "ClimbRope": {
+   "class": "small",
+   "most": 500,
+   "turn": 25,
+   "height": 24,
+   "picture": "Concept_SchoolHall_Models1.png",
+   "box": [
+    0.12859,
+    0.34857,
+    0.16268,
+    0.64293
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "knots are simple loops and look blocky, rope thinner than the picture"
+     ],
+     "stamp": "e922085e12a8"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 7.0,
+      "surface": 7.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "knots are plain balls, not twisted loops; rope twist coarser than the picture"
+     ],
+     "stamp": "64ce33720a97"
+    }
+   ]
+  },
+  "GymBleachers": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 25,
+   "height": 9,
+   "picture": "Concept_SchoolHall_Models1.png",
+   "box": [
+    0.27871,
+    0.39532,
+    0.49342,
+    0.61105
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "planks overhang less than in the picture"
+     ],
+     "stamp": "969dd082f487"
+    }
+   ]
+  },
+  "VaultingBox": {
+   "class": "small",
+   "most": 800,
+   "turn": 25,
+   "height": 5,
+   "picture": "Concept_SchoolHall_Models1.png",
+   "box": [
+    0.5299,
+    0.40595,
+    0.70813,
+    0.61105
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "hand holes are flat plates, not holes"
+     ],
+     "stamp": "0102d91c2418"
+    }
+   ]
+  },
+  "GymMat": {
+   "class": "small",
+   "most": 300,
+   "turn": 25,
+   "height": 1,
+   "picture": "Concept_SchoolHall_Models1.png",
+   "box": [
+    0.74761,
+    0.44102,
+    0.97488,
+    0.58661
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "edges flatter than the soft ones of the picture"
+     ],
+     "stamp": "b83efcf23dd8"
+    }
+   ]
+  },
+  "ScoreBoard": {
+   "class": "normal",
+   "most": 1500,
+   "turn": 25,
+   "height": 7,
+   "picture": "Concept_SchoolHall_Models1.png",
+   "box": [
+    0.05502,
+    0.71201,
+    0.23804,
+    0.90861
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "lamps and their rings are eight sided"
+     ],
+     "stamp": "bd3d8697e067"
+    }
+   ]
+  },
+  "TrophyCase": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 25,
+   "height": 7,
+   "picture": "Concept_SchoolHall_Models1.png",
+   "box": [
+    0.30742,
+    0.6695,
+    0.46053,
+    0.94155
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "cups a flat pale gold, side cups half hidden from an angle"
+     ],
+     "stamp": "a1ee471cd9ae"
+    }
+   ]
+  },
+  "GymLocker": {
+   "class": "normal",
+   "most": 1500,
+   "turn": 25,
+   "height": 10,
+   "picture": "Concept_SchoolHall_Models1.png",
+   "box": [
+    0.54007,
+    0.68544,
+    0.70275,
+    0.9458
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "surface plainer than the picture"
+     ],
+     "stamp": "5bccf3797756"
+    }
+   ]
+  },
+  "BallCart": {
+   "class": "normal",
+   "most": 1500,
+   "turn": 25,
+   "height": 4,
+   "picture": "Concept_SchoolHall_Models1.png",
+   "box": [
+    0.77871,
+    0.66738,
+    0.95096,
+    0.94899
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "balls faceted, seams hardly show, wheels small and blocky"
+     ],
+     "stamp": "8bb710f487c4"
+    }
+   ]
+  },
+  "GymStair": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 25,
+   "height": 12,
+   "picture": "Concept_SchoolHall_A.png",
+   "box": [
+    0.61124,
+    0.43783,
+    0.70873,
+    0.59724
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "closed wall under the flight where the picture is open with lockers, one gold rail pair only per side"
+     ],
+     "stamp": "c35edfc9f970"
+    }
+   ]
+  }
+ },
+ "map": {
+  "picture": "Concept_SchoolHall_A.png",
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.0,
+     "landmarks": 9.0,
+     "life": 8.0,
+     "light": 8.0,
+     "ground": 9.0,
+     "play": 8.0
+    },
+    "faults": [
+     "no lockers up on the galleries as in the picture, ceiling without beams"
+    ],
+    "shots": [
+     "assets/previews/School_Play1.jpg",
+     "assets/previews/School_Play2.jpg",
+     "assets/previews/School_Play3.jpg"
+    ]
+   }
+  ]
+ }
+}

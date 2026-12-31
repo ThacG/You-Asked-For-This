@@ -1,0 +1,244 @@
+{
+ "models": {
+  "FlightSchool": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_SchoolHall_A.png",
+   "turn": 25,
+   "height": 18,
+   "box": [
+    0.29904,
+    0.43039,
+    0.38577,
+    0.60043
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "corner posts and rails slimmer than drawn, the clear width leaves them .66 studs"
+     ],
+     "stamp": "1929660c358d"
+    }
+   ]
+  },
+  "FlightHospital": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_HospitalHall_A.png",
+   "turn": 25,
+   "height": 18,
+   "box": [
+    0.26332,
+    0.48884,
+    0.35907,
+    0.7492
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "straight instead of the drawn curve, treads are plain vinyl"
+     ],
+     "stamp": "ff4a6d5c7a27"
+    }
+   ]
+  },
+  "FlightPrison": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_PrisonHall_Models1.png",
+   "turn": 25,
+   "height": 18,
+   "box": [
+    0.10549,
+    0.38502,
+    0.22303,
+    0.65928
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "lamp posts at the foot are narrower than drawn"
+     ],
+     "stamp": "1186877d5717"
+    }
+   ]
+  },
+  "FlightMansion": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_Mansion_B.png",
+   "turn": 25,
+   "height": 18,
+   "box": [
+    0.55921,
+    0.49947,
+    0.70873,
+    0.78108
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "newel posts slimmer than drawn, the carpet has no fringe"
+     ],
+     "stamp": "aa9fb92aa35d"
+    }
+   ]
+  },
+  "FlightStation": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_StationHall_Models1.png",
+   "turn": 25,
+   "height": 18,
+   "box": [
+    0.78947,
+    0.01275,
+    0.96591,
+    0.31881
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "corner posts slimmer than drawn, the wide orange treads are loud"
+     ],
+     "stamp": "86ec49bd113a"
+    }
+   ]
+  },
+  "FlightHotel": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_Hotel_A.png",
+   "turn": 25,
+   "height": 18,
+   "box": [
+    0.3125,
+    0.25,
+    0.45312,
+    0.54861
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "marble lighter than in the dim picture, straight instead of curved"
+     ],
+     "stamp": "35f4cde073f3"
+    }
+   ]
+  },
+  "FlightMuseum": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_Museum_Models1.png",
+   "turn": 25,
+   "height": 18,
+   "box": [
+    0.41563,
+    0.075,
+    0.67578,
+    0.36806
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the carpet is plain and the steps have less carving than drawn"
+     ],
+     "stamp": "3d0b70aa0b8f"
+    }
+   ]
+  },
+  "FlightMine": {
+   "class": "normal",
+   "most": 8000,
+   "picture": "Concept_Cavern_A.png",
+   "turn": 25,
+   "height": 18,
+   "box": [
+    0.625,
+    0.22222,
+    0.72656,
+    0.51389
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "more timber than the bare stone steps of the picture, as the task asked"
+     ],
+     "stamp": "e8dceed62ebe"
+    }
+   ]
+  }
+ }
+}

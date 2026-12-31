@@ -5,8 +5,9 @@ Uses the Boss's Desk kit: 1 unit is 1 stud, Z up.
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk"))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk")]
 from kit import *  # noqa: F403
+import detail  # noqa: E402
 
 UP = (90, 0, 0)
 
@@ -46,14 +47,37 @@ def chest(stock, opened):
 
 
 def peas(x, y, z):
-    with at((x, y, z), (rnd.uniform(-12, 12), rnd.uniform(-12, 12), rnd.uniform(0, 90))):
-        c = rnd.choice(("green", "green", "orange", "blue"))
-        box((0, 0, 0), (1.3, .95, .4), c, .12, seg=1), box((0, 0, .21), (.7, .5, .04), "cream", 0)
+    """Frozen things of four kinds: bags of peas, boxes of fish fingers, round tubs and ice lollies."""
+    with at((x, y, z + .3), (rnd.uniform(-12, 12), rnd.uniform(-12, 12), rnd.uniform(0, 90))):
+        kind = rnd.randrange(4)
+        if kind == 0:
+            box((0, 0, 0), (1.3, .95, .36), rnd.choice(("green", "lettuce")), .14, seg=1)
+            for k in (-.3, 0, .3):
+                box((k, k * .4, .2), (.2, .2, .03), "leafB", 0)
+        elif kind == 1:
+            box((0, 0, 0), (1.4, .9, .4), rnd.choice(("orange", "blue")), 0), box((0, 0, .21), (1.0, .55, .03), "cream", 0)
+            for k in (-.3, 0, .3):
+                box((k, 0, .24), (.18, .45, .03), "crust", 0)
+        elif kind == 2:
+            m = rnd.choice(("pink", "violet", "cream"))
+            cyl((0, 0, .05), .52, .6, m, b=0, n=9), cyl((0, 0, .4), .56, .12, "white", b=0, n=9), cyl((0, 0, .47), .24, .03, m, b=0, n=6)
+        else:
+            for k, m in enumerate(("red", "yellow", "teal")):
+                box((-.36 + k * .36, .1, 0), (.3, .8, .22), m, 0), box((-.36 + k * .36, -.42, 0), (.09, .3, .08), "woodL", 0)
 
 
 def pizzas(x, y, z):
-    with at((x, y, z), (rnd.uniform(-14, 14), rnd.uniform(-14, 14), rnd.uniform(0, 90))):
-        box((0, 0, 0), (1.5, 1.5, .2), rnd.choice(("red", "red", "cream", "teal")), 0), cyl((0, 0, .13), .55, .06, "cheese", b=0, n=10), cyl((.15, .1, .17), .14, .04, "tomato", b=0, n=6), cyl((-.2, -.1, .17), .14, .04, "tomato", b=0, n=6)
+    with at((x, y, z + .3), (rnd.uniform(-14, 14), rnd.uniform(-14, 14), rnd.uniform(0, 90))):
+        kind = rnd.randrange(5)
+        if kind < 3:
+            box((0, 0, 0), (1.5, 1.5, .2), ("red", "cream", "teal")[kind], 0), cyl((0, 0, .13), .55, .06, "cheese", b=0, n=10), cyl((.15, .1, .17), .14, .04, "tomato", b=0, n=6), cyl((-.2, -.1, .17), .14, .04, "tomato", b=0, n=6)
+        elif kind == 3:
+            for k, m in enumerate(("pink", "noteB")):
+                cyl((-.4 + k * .8, 0, .1), .4, .6, m, b=0, n=9), cyl((-.4 + k * .8, 0, .45), .43, .12, "white", b=0, n=9)
+        else:
+            box((0, 0, 0), (1.5, 1.1, .45), "violet", 0), box((0, 0, .235), (1.2, .8, .03), "cream", 0)
+            for k in (-.35, 0, .35):
+                ball((k, 0, .27), (.16, .3, .08), "crust", n=8)
 
 
 def glass_fridge(fill, glow):
@@ -79,17 +103,57 @@ def glass_fridge(fill, glow):
     return make
 
 
+SHELF = {"drinks": 0, "meats": 0}
+
+
 def drinks():
+    """Every shelf holds another kind: bottles, two tiers of cans, milk, juice boxes."""
+    kind = ("bottle", "can", "milk", "juice", "bottle", "can")[SHELF["drinks"] % 6]
+    SHELF["drinks"] += 1
     c = rnd.choice(("red", "green", "blue", "orange"))
     for i in range(8):
         x = -3.1 + i * .88
-        lathe([(.3, 0), (.3, 1.05), (.12, 1.4), (.12, 1.65), (0, 1.65)], [c, c, "white", "white"], (x, -.4, 0), n=6), lathe([(.315, .3), (.315, .75)], "cream", (x, -.4, 0), n=6)
+        if kind == "bottle":
+            lathe([(.3, 0), (.3, 1.05), (.12, 1.4), (.12, 1.65), (0, 1.65)], [c, c, "white", "white"], (x, -.4, 0), n=6), lathe([(.315, .3), (.315, .75)], "cream", (x, -.4, 0), n=6)
+        elif kind == "can":
+            for k in range(2):
+                m = ("red", "teal", "yellow")[(i // 2 + k) % 3]
+                lathe([(.34, 0), (.34, .76), (0, .76)], [m, "chrome"], (x, -.4, k * .8), n=7)
+        elif kind == "milk":
+            box((x, -.4, .55), (.62, .62, 1.1), "white", 0), box((x, -.4, .5), (.64, .64, .34), "blue", 0)
+            plate([(-.31, 0), (.31, 0), (0, .34)], .6, "white", (x, -.1, 1.1), UP, b=0), box((x, -.4, 1.48), (.1, .56, .12), "blue", 0)
+        else:
+            m = ("orange", "yellow", "pink", "green")[i % 4]
+            box((x, -.4, .62), (.66, .55, 1.24), m, 0), box((x, -.69, .62), (.44, .04, .6), "cream", 0), cyl((x, -.72, .66), .14, .05, "orange", UP, 0, 6)
 
 
 def meats():
+    """Trays of different things: steak, sausages, cheese, eggs, yoghurt."""
+    shelf = SHELF["meats"]
+    SHELF["meats"] += 1
     for i in range(4):
+        kind = (i + shelf * 2) % 5
         with at((-2.6 + i * 1.75, -.2, .1)):
-            box((0, 0, .1), (1.4, 1.5, .2), "ink", 0), ball((0, 0, .3), (.55, .6, .2), rnd.choice(("red", "tomato", "darkred")), n=8), box((.1, -.1, .44), (.5, .16, .1), "snow", 0, (0, 0, 30))
+            box((0, 0, .1), (1.4, 1.5, .2), "ink" if kind < 2 else "cream", 0)
+            if kind == 0:
+                ball((0, 0, .3), (.55, .6, .2), rnd.choice(("red", "darkred")), n=7), box((.1, -.1, .5), (.5, .14, .06), "snow", 0, (0, 0, 30))
+            elif kind == 1:
+                for k in range(3):
+                    sweep([(-.4 + k * .4, -.55, .32), (-.37 + k * .4, -.3, .38), (-.37 + k * .4, .3, .38), (-.4 + k * .4, .55, .32)], .16, "tomato", 4)
+            elif kind == 2:
+                plate([(-.6, -.5), (.6, -.2), (-.6, .55)], .62, "cheese", (0, 0, .2), b=0)
+                for x, y in ((-.3, -.1), (-.05, -.2), (-.4, .2)):
+                    cyl((x, y, .83), .1, .03, "crust", b=0, n=6)
+            elif kind == 3:
+                box((0, 0, .34), (1.3, 1.0, .28), "tan", 0)
+                for x in (-.4, 0, .4):
+                    for y in (0,):
+                        ico((x, y, .58), (.19, .38, .22), "cream", 1)
+            else:
+                for x in (-.34, .34):
+                    for y in (-.34, .34):
+                        m = ("pink", "violet", "noteB", "yellow")[(x > 0) * 2 + (y > 0)]
+                        cyl((x, y, .52), .28, .62, m, b=0, n=6)
 
 
 # --- tills, counters, ovens --------------------------------------------------------------------------
@@ -300,11 +364,18 @@ def load_boxes():
 
 
 def load_wrap():
+    """Cartons three by two, two high, half out of their stretch film."""
     pallet_base()
-    rbox((0, 0, .58), (7.2, 4.6, 2.9), "noteB", .3, .15, seg=1, bseg=1)
-    for z in (1.2, 2, 2.8):
-        rbox((0, 0, z), (7.26, 4.66, .1), "snow", .3, .02, seg=1, bseg=1)
-    box((1.6, -2.36, 2), (1.8, .06, 1.2), "paper", 0), box((1.6, -2.4, 2.2), (1.2, .04, .3), "ink", 0)
+    for i in range(3):
+        for j in range(2):
+            for k in range(2):
+                c = ("tan", "crust", "woodL", "tan")[(i * 2 + j + k * 3) % 4]
+                top = k * 1.49
+                with at((-2.4 + i * 2.4, -1.13 + j * 2.26, 1.29 + top), (0, 0, rnd.uniform(-1.6, 1.6))):
+                    box((0, 0, 0), (2.28, 2.16, 1.4), c, .06, seg=1)
+                    box((0, 0, .705), (.34, 2.17, .012), "cream", 0)
+                    face = -1 if j == 0 else 1
+                    box((.45, face * 1.09, .1), (.8, .03, .5), "paper", 0), box((-.55, face * 1.09, -.2), (.5, .03, .3), "red" if (i + k) % 2 else "ink", 0)
 
 
 def load_drums():
@@ -363,7 +434,7 @@ def pallet(kind):
     """On the floor, 6 by 6 by 4. Gets stretched a little."""
     def make():
         with at((0, 0, 0), scale=(.74, 1.18, 1)):
-            (load_boxes if kind else load_wrap)()
+            detail.dressed(load_boxes if kind else load_wrap, detail.load_boxes if kind else detail.load_wrap)()
         if kind:
             box((.6, .4, 3.75), (1.6, 1.5, .5), "tan", 0, (0, 0, 24))
     return make
@@ -435,7 +506,13 @@ def display_bin():
         x, y, c = -1.15 + i % 3 * 1.15, -1.15 + i // 3 * 1.15, rnd.choice(("lilac", "pink", "noteB", "yellow", "leafB"))
         ball((x, y, 2.3), (.62, .62, .6), c, n=8)
         for s in (-1, 1):
-            ball((x + s * .36, y + .1, 2.86), .2, c, n=6), box((x + s * .2, y - .34, 2.74), (.13, .1, .13), "ink", 0)
+            if i % 3 == 1:
+                box((x + s * .24, y + .1, 3.0), (.2, .14, .7), c, 0, (0, s * 14, 0))         # long ears
+                box((x + s * .2, y - .34, 2.74), (.13, .1, .13), "ink", 0)
+            else:
+                ball((x + s * .36, y + .1, 2.86), .2, c, n=6), box((x + s * .2, y - .34, 2.74), (.13, .1, .13), "ink", 0)
+        if i % 3 == 0:
+            plate([(-.22, 0), (.22, 0), (0, -.2)], .2, "orange", (x, y - .5, 2.58), UP, b=0)          # a beak
     box((0, 1.95, 3.6), (3, .1, 1.1), "yellow", 0), box((0, 1.88, 3.6), (2.2, .06, .36), "red", 0)
 
 
@@ -456,5 +533,23 @@ MODELS = {
     "Rack": rack, "LoadBoxes": load_boxes, "LoadWrap": load_wrap, "LoadDrums": load_drums, "LoadCrates": load_crates, "LoadSacks": load_sacks, "ColdRack": cold_rack, "PalletBoxes": pallet(1), "PalletWrap": pallet(0),
     "Trolleys": trolleys, "Baskets": baskets, "DisplayCans": display_cans, "DisplayBin": display_bin, "DisplayBoxes": display_boxes,
 }
+MODELS["FreezerPeas"] = detail.dressed(MODELS["FreezerPeas"], detail.chest)
+MODELS["FreezerPizza"] = detail.dressed(MODELS["FreezerPizza"], detail.chest)
+MODELS["FridgeDrinks"] = detail.dressed(MODELS["FridgeDrinks"], detail.fridge)
+MODELS["FridgeMeat"] = detail.dressed(MODELS["FridgeMeat"], detail.fridge)
+MODELS["ColdRack"] = detail.dressed(MODELS["ColdRack"], detail.cold_rack)
+MODELS["CounterBread"] = detail.dressed(MODELS["CounterBread"], detail.counter)
+MODELS["CounterFish"] = detail.dressed(MODELS["CounterFish"], detail.counter)
+MODELS["LaneOpen"] = detail.dressed(MODELS["LaneOpen"], detail.lane)
+MODELS["LaneShut"] = detail.dressed(MODELS["LaneShut"], detail.lane)
+MODELS["Oven"] = detail.dressed(MODELS["Oven"], detail.oven)
+MODELS["Rack"] = detail.dressed(MODELS["Rack"], detail.rack)
+MODELS["LoadBoxes"] = detail.dressed(MODELS["LoadBoxes"], detail.load_boxes)
+MODELS["LoadWrap"] = detail.dressed(MODELS["LoadWrap"], detail.load_wrap)
+MODELS["LoadDrums"] = detail.dressed(MODELS["LoadDrums"], detail.load_drums)
+MODELS["LoadCrates"] = detail.dressed(MODELS["LoadCrates"], detail.load_crates)
+MODELS["LoadSacks"] = detail.dressed(MODELS["LoadSacks"], detail.load_sacks)
+MODELS["DisplayBin"] = detail.dressed(MODELS["DisplayBin"], detail.display_bin)
+MODELS["DisplayCans"] = detail.dressed(MODELS["DisplayCans"], detail.display_cans)
 if __name__ == "__main__":
     run(MODELS)

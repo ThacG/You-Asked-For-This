@@ -220,5 +220,9 @@ MODELS = {
     "GoodsBagsA": bags(("red", "yellow", "blue")), "GoodsBagsB": bags(("teal", "violet", "orange")), "GoodsMilkA": cartons("blue"), "GoodsMilkB": cartons("red"),
     "GoodsRolls": rolls, "GoodsSoapA": soap(("blue", "pink")), "GoodsSoapB": soap(("green", "orange")), "GoodsDucks": ducks, "GoodsBread": breads, "GoodsGap": gap, "GoodsMess": mess,
 }
+import detail  # noqa: E402
+MODELS["Shelf"] = detail.dressed(MODELS["Shelf"], lambda: detail.gondola(9, LEVELS))
+MODELS["ShelfBroken"] = detail.dressed(MODELS["ShelfBroken"], lambda: detail.gondola(9, LEVELS))
+MODELS["ShelfLow"] = detail.dressed(MODELS["ShelfLow"], lambda: detail.gondola(4.5, (.7, 3.0)))
 if __name__ == "__main__":
     run(MODELS)

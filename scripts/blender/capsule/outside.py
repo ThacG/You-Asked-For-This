@@ -6,8 +6,9 @@ The shop's own walls hide the sides from x = 20 on, and its roof steel starts at
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk"))
+sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "../shop")]
 from kit import *  # noqa: F403
+import detail  # noqa: E402
 
 UP = (90, 0, 0)
 F = -8.05                                                          # the plain front wall
@@ -33,6 +34,7 @@ def sides(paint, trim, number):
             with at((s * 16.9, -9.3, .1)):                          # the clamp that holds on to the shop floor
                 rbox((0, 0, 0), (2.4, 1.6, 1.5), "yellow", .25, .12, seg=2, bseg=1), box((0, -.95, .2), (2.8, 1.0, .4), "charcoal", .08, seg=1)
                 cyl((0, -.1, 1.9), .34, 1.2, "chrome", b=.05, n=10)
+        detail.hull(paint, trim)
         return {"ground": 0, "reach": 3}
     return build
 

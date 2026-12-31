@@ -1,0 +1,177 @@
+{
+ "picture": "Concept_HospitalHall_Models1.png",
+ "models": {
+  "RescueHelicopter": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    40,
+    40,
+    430,
+    280
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "Rotor": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    40,
+    45,
+    380,
+    130
+   ],
+   "turn": 25,
+   "height": 14,
+   "hangs": true
+  },
+  "GlassDome": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    455,
+    65,
+    875,
+    260
+   ],
+   "turn": 25,
+   "height": 14,
+   "hangs": true
+  },
+  "HeartModel": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    930,
+    20,
+    1190,
+    290
+   ],
+   "turn": 25,
+   "height": 14,
+   "hangs": true
+  },
+  "RoundReception": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    1260,
+    65,
+    1645,
+    275
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "TubeStation": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    110,
+    315,
+    310,
+    610
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "WaitingSofa": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    440,
+    395,
+    820,
+    590
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "RoundPlanter": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    920,
+    325,
+    1160,
+    600
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "WheelBed": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1275,
+    365,
+    1615,
+    590
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "DripStand": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    125,
+    625,
+    295,
+    915
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "GlassRail": {
+   "class": "small",
+   "most": 500,
+   "px": [
+    425,
+    695,
+    815,
+    890
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "WardDoor": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    905,
+    645,
+    1185,
+    900
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "FloorSign": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1350,
+    635,
+    1565,
+    905
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "WardStair": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    440,
+    465,
+    592,
+    697
+   ],
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_HospitalHall_A.png"
+  }
+ }
+}

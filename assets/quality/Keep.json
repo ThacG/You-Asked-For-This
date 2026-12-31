@@ -22,6 +22,27 @@
      "assets/previews/Castle_Play2.jpg",
      "assets/previews/Castle_Play3.jpg"
     ]
+   },
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.0,
+     "landmarks": 9.0,
+     "life": 8.0,
+     "light": 8.0,
+     "ground": 8.0,
+     "play": 8.5
+    },
+    "faults": [
+     "walls inside the keep are a little blurred close up"
+    ],
+    "shots": [
+     "assets/previews/Castle_Keep1.jpg",
+     "assets/previews/Castle_Keep2.jpg",
+     "assets/previews/Castle_Keep3.jpg"
+    ]
    }
   ]
  },
@@ -53,6 +74,21 @@
       "no raised stair, the floor is at ground level for the collider; doors stand open instead of closed; buttresses flare less and less ivy"
      ],
      "stamp": "31ada428ac30"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "three floors inside now; flat rugs, no raised stair at the front, less ivy than the picture"
+     ],
+     "stamp": "070db687bdd2"
     }
    ]
   },

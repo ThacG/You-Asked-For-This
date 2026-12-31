@@ -1,5 +1,6 @@
 """Binding dimensions and collider centres of the castle in Blender coordinates: front -Y, up +Z, studs. Writes castle.json and sheet.json."""
 import json
+import math
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -28,6 +29,31 @@ CastleBanner 3.4 3 12 1500 Light Cloth C2362E 1045 560 1110 710
 WaterTrough 8 4 3.6 1500 Firm Stone 8E8C88 1115 620 1280 712
 """
 castle, book = {}, {}
+
+
+def ramp(x, w, y0, y1, z0, z1, t=1.):
+    """People walk on the line from (y0, z0) to (y1, z1). Tilted around X."""
+    run, rise = y1 - y0, z1 - z0
+    a, long = math.atan2(rise, run), math.hypot(run, rise)
+    return [x, (y0 + y1) / 2 + math.sin(a) * t / 2, (z0 + z1) / 2 - math.cos(a) * t / 2, w, long, t, round(math.degrees(a), 2)]
+
+
+def keep_storeys():
+    """Chamber at 18 and treasury at 34, one flight on the right and one on the left. The numbers are those of storeys() in fort.py."""
+    out = [[s * 23.75, 2, 32.5, 2.5, 40, 29] for s in (-1, 1)] + [[0, -16.75, 32.5, 45, 2.5, 29], [0, 20.75, 32.5, 45, 2.5, 29], [0, 2, 55.5, 50, 40, 17]]
+    for s, z0, z1, y0, y1, h0 in ((1, 0, 18, -11.5, 12, .5), (-1, 18, 34, -11.5, 9.5, -2)):
+        x, w = s * 19.7, 5.6
+        out += [[-s * 2.8, 2, z1 - .5, 39.4, 35, 1], [x, (h0 - 15.5) / 2, z1 - .5, w, h0 + 15.5, 1], [x, (y1 + 19.5) / 2, z1 - .5, w, 19.5 - y1, 1]]
+        out.append(ramp(x, w, y0, y1, z0, z1))
+        n, go = 6, (y1 - y0) / 6
+        for i in range(1, n):                               # nobody gets under the steps
+            h = (z1 - z0) * i / n - .9
+            out.append([x, y0 + (i + .5) * go, z0 + h / 2, w, go, h])
+        out += [[s * 16.8, (h0 + y1 - 2) / 2, z1 + 1.7, .4, y1 - 2 - h0, 3.4], [x, h0 - .2, z1 + 1.7, w, .4, 3.4]]
+    out += [[sx * 21.6, y, 32.5, 1.8, 1.8, 29] for sx in (-1, 1) for y in (-14.6, 18.6)]     # the corner stones stand out inside
+    return out + [[0, -1, 19.6, 13, 4.4, 3.2], [0, 18.6, 25, 10, 1.8, 14], [1.5, 17, 35.6, 13.6, 3, 3.2]]
+
+
 S = (-1, 1)
 for line in rows.strip().splitlines():
     n, x, y, z, t, w, m, c, *crop = line.split()
@@ -37,7 +63,7 @@ for line in rows.strip().splitlines():
         boxes = [[s * 23.75, 2, 9, 2.5, 40, 18] for s in S]
         boxes += [[s * 16, -16.75, 9, 18, 2.5, 18] for s in S] + [[0, -16.75, 15.5, 14, 2.5, 5]]
         boxes += [[s * 14.75, 20.75, 9, 20.5, 2.5, 18] for s in S] + [[0, 20.75, 13.75, 9, 2.5, 8.5]]
-        boxes += [[0, 2, 41, 50, 40, 46], [0, 2, -.1, 45, 35, .2]]
+        boxes += [[0, 2, -.1, 45, 35, .2]] + keep_storeys()
         more["square"] = True
     if n == "GateHouse":                                    # the way through is 16 wide and 16 high
         boxes = [[s * 19.5, 0, 20, 23, 20, 40] for s in S] + [[0, 0, 28, 16, 14, 24]]

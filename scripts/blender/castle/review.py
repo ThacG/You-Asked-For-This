@@ -17,6 +17,8 @@ def load(out, name, quick):
     for part in z.files:
         data = z[part].copy()
         data[:, :3] += meta['parts'][part]['centre']
+        if part == 'Glass':
+            continue
         if part.startswith('Glow'):
             tex = np.full((4, 4, 3), (90, 190, 255), np.uint8)
             data[:, 6:8] = .5
