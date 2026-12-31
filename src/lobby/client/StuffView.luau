@@ -354,7 +354,7 @@ function StuffView.example(gui: ScreenGui, many: number?, selling: boolean?): Vi
 			end
 			view.clear()
 			view.draw(list)
-			view.say(WORDS.Sold, true)
+			view.say(WORDS.Sold:format(#numbers, "$1"), true)
 		end,
 	})
 	view.draw(list)

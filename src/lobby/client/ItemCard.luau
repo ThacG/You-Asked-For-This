@@ -66,7 +66,8 @@ export type Look = { picked: boolean?, chosen: boolean?, locked: boolean?, shown
 export type Card = {
 	base: Frame, key: TextButton,
 	bind: (kind: string, price: string, mutations: { string }?, look: Look) -> (), -- everything but the picture
-	paint: (kind: string, mutations: { string }?) -> (),
+	paint: (kind: string?, mutations: { string }?) -> (),
+	tint: (color: Color3, rank: number) -> (), -- the strip and the steps of rarity, for something that is no item
 }
 
 function ItemCard.new(parent: Instance, w: number, h: number, act: () -> ()): Card
@@ -87,8 +88,17 @@ function ItemCard.new(parent: Instance, w: number, h: number, act: () -> ()): Ca
 	local lock = Icons.sign(seal, "Lock", UDim2.fromScale(0.5, 0.48), 13, CUT.White, CUT.Coral)
 	local tick = Icons.sign(seal, "Tick", UDim2.fromScale(0.5, 0.5), 14, CUT.White, CUT.Pine)
 	key.Activated:Connect(act)
+	local function pips(color: Color3, rank: number) -- so that nobody has to tell the colours apart
+		for i = 1, rank do
+			Kit.box(dots, 3 + (i - 1) * 7, 4, 5, 5, color:Lerp(CUT.Ink, 0.25)).Rotation = 45
+		end
+	end
 	return {
 		base = base, key = key,
+		tint = function(color, rank)
+			strip.BackgroundColor3 = color
+			pips(color, rank)
+		end,
 		bind = function(kind, words, mutations, look)
 			strip.BackgroundColor3 = ItemCard.paper(kind)
 			price.Text = words
@@ -103,10 +113,7 @@ function ItemCard.new(parent: Instance, w: number, h: number, act: () -> ()): Ca
 			dots:ClearAllChildren()
 			local rarity = Items.rarity(kind)
 			if rarity then
-				for i = 1, rarity.rank do -- so that nobody has to tell the colours apart
-					local pip = Kit.box(dots, 3 + (i - 1) * 7, 4, 5, 5, rarity.color:Lerp(CUT.Ink, 0.25))
-					pip.Rotation = 45
-				end
+				pips(rarity.color, rarity.rank)
 			end
 			for i, id in Mutations.clean(mutations) do
 				if i <= 5 then

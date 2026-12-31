@@ -14,6 +14,17 @@ return function(run: any, common: any): string
 		passed += 1
 	end
 
+	-- A line for every item, short enough for the page
+	local jokes: { [string]: string } = require(common.shared.Jokes)
+	for id, entry in Index.Rows do
+		if entry.kind == "I" then
+			ok(jokes[entry.of] and #jokes[entry.of] <= 42, `a short line for {entry.of}`)
+		end
+	end
+	for kind in jokes do
+		ok(Items.Rows[kind], `{kind} is an item`)
+	end
+
 	-- Levels
 	eq(Levels.at(1), 0, "level 1 is free")
 	for level = 2, 130 do

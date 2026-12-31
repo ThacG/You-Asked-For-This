@@ -24,6 +24,7 @@ OfficeText.Reasons = {
 	Failed = "The register is stuck. Nothing was taken. Please try again.",
 	Has = "You have this pass already.",
 	Empty = "Nobody is on this list yet.",
+	Private = "This file is locked away.",
 	GiftSelf = "That is you. Gifts are for somebody else.",
 	GiftHas = "They have this pass already.",
 	GiftNobody = "Nobody works here under that name.",
@@ -87,9 +88,48 @@ OfficeText.Stuff = {
 	Sell = "SELL",
 	Busy = "COUNTING...",
 	Pick = "Pick what goes.",
-	Sold = "Sold! The raccoon is happy.",
+	Sold = "%d sold for %s. The raccoon is happy.",
+	NoStand = "All %d stands of your office are taken.",
+	Up = "It stands in your office now.",
+	Down = "Back in the box.",
 	Failed = "That did not work. Nothing is lost. Please try again.",
 	Old = "Something old",
+}
+
+-- The index. Count: what is counted on the right page, by the letter of an entry in Index.
+OfficeText.Index = {
+	Title = "INDEX",
+	Unknown = "???",
+	Rarity = "RARITY",
+	Price = "PRICE",
+	Best = "BEST",
+	Worth = "VALUE",
+	Chance = "CHANCE",
+	Prize = "PRIZE",
+	Count = { I = "FOUND", T = "FOUND", M = "FOUND", B = "MET", O = "DONE", P = "SURVIVED", F = "SEEN" },
+	How = {
+		I = "Bring it home to find out.", T = "Bring it home to find out.", M = "Bring home something odd like this.", B = "Meet it on a contract.",
+		O = "Do a contract with it.", P = "Survive a contract with it.", F = "Look closer out there.",
+	},
+	Sales = "FULL PAGE\n%s SALES",
+	Full = "PAGE FULL!\n%s SALES",
+	Bonus = "YOUR BONUS: %s",
+	NoBonus = "Fill a page for a better price on everything.",
+	Loading = "Turning the page...",
+}
+
+-- The staff file: the numbers of one player.
+OfficeText.File = {
+	Title = "STAFF FILE",
+	Read = "Staff file", -- on the prompt beside a colleague
+	Numbers = "NUMBERS",
+	Awards = "AWARDS",
+	NoAwards = "No awards yet.\nEvery run brings one.",
+	Private = "This file is locked away.",
+	Loading = "Opening the drawer...",
+	Level = "LEVEL",
+	None = "None yet",
+	Star = "GOLDEN STARS",
 }
 
 -- Giving a game pass to somebody. The reasons why something did not work are in Reasons.

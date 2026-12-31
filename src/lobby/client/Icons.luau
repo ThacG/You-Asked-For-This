@@ -51,6 +51,12 @@ local GOODS = {
 }
 local PASSES = { "CrewCoffee", "NightShift", "FirstAid", "PackedLunch", "GoldBadge", "Monster" } -- OfficePasses.png, three in a row of 340
 
+-- OfficeIcons.png, six in a row of 170.
+local PAPERS = {
+	"Clock", "Contract", "Mountain", "Coins", "Lifebuoy", "Heart", "Monster", "Broken", "Camera", "Steps", "Cup", "Box",
+	"Map", "Sparkles", "Paw", "Bag", "Flame", "Calendar", "Burger", "Run", "Wrench", "Spill", "Ghost", "Crown",
+}
+
 local function cell(parent: Instance, sheet: string, list: { string }, id: string, columns: number, wide: number, at: UDim2, size: number): ImageLabel
 	local i = (table.find(list, id) or 1) - 1
 	local item = Kit.art(parent, sheet, 0, 0, size, size)
@@ -61,6 +67,37 @@ end
 
 function Icons.pass(parent: Instance, id: string, at: UDim2, size: number): ImageLabel
 	return cell(parent, "Passes", PASSES, id, 3, 340, at, size)
+end
+
+-- A small cut-out picture, for a number of the staff file, a page of the index or an award.
+function Icons.paper(parent: Instance, id: string, at: UDim2, size: number): ImageLabel
+	return cell(parent, "Icons", PAPERS, id, 6, 170, at, size)
+end
+
+-- The boss with one of six faces, see OfficeBoss.png. Three in a row of 340.
+local FACES = { "Calm", "Talk", "Happy", "Angry", "Surprised", "Phone" }
+function Icons.boss(parent: Instance, face: string, at: UDim2, size: number): ImageLabel
+	return cell(parent, "Boss", FACES, face, 3, 340, at, size)
+end
+function Icons.face(picture: ImageLabel, face: string)
+	local i = (table.find(FACES, face) or 1) - 1
+	picture.ImageRectOffset = Vector2.new(i % 3 * 340, i // 3 * 340)
+end
+
+-- What each award shows in the middle of its rosette, and the colour of the ribbon.
+local AWARDS: { [string]: { string } } = {
+	Runner = { "Steps", "Blue" }, Rescuer = { "Lifebuoy", "Red" }, Napper = { "Heart", "Purple" }, Standing = { "Mountain", "Gold" }, Breaker = { "Broken", "Purple" }, Photographer = { "Camera", "Blue" },
+	Gadgets = { "Wrench", "Gold" }, Collector = { "Box", "Red" }, Donor = { "Heart", "Red" }, Earner = { "Coins", "Gold" }, Eye = { "Sparkles", "Purple" }, Butter = { "Spill", "Blue" }, Snacker = { "Burger", "Red" },
+	Jobs = { "Contract", "Gold" }, Mover = { "Box", "Blue" }, Courier = { "Bag", "Purple" }, Explorer = { "Map", "Blue" }, Homebody = { "Heart", "Gold" }, First = { "Run", "Purple" }, Last = { "Clock", "Red" },
+	Jumper = { "Paw", "Gold" }, Statue = { "Clock", "Blue" }, Together = { "Lifebuoy", "Gold" }, Alone = { "Ghost", "Purple" }, Magnet = { "Monster", "Red" }, Untouched = { "Crown", "Blue" }, Bouncer = { "Heart", "Purple" },
+	Sprinter = { "Run", "Red" }, Careful = { "Sparkles", "Gold" }, Saver = { "Calendar", "Blue" }, Swapper = { "Bag", "Gold" }, Finder = { "Map", "Purple" }, Lucky = { "Sparkles", "Red" },
+}
+function Icons.award(parent: Instance, id: string, at: UDim2, size: number): ImageLabel
+	local look = AWARDS[id] or { "Cup", "Gold" }
+	local rosette = Kit.art(parent, "Rosette" .. look[2], 0, 0, size * 0.835, size)
+	rosette.AnchorPoint, rosette.Position = Vector2.new(0.5, 0.5), at
+	cell(rosette, "Icons", PAPERS, look[1], 6, 170, UDim2.fromScale(0.5, 0.42), size * 0.42)
+	return rosette
 end
 
 local RAINBOW = { "FF6A5C", "FFB04A", "FFE27A", "65F5BE", "5FC8FF", "B08CFF" }

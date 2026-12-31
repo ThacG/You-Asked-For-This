@@ -159,9 +159,18 @@ def goods():
     return fit(solid(cv2.imread(str(ART / "parts/raw_goods.png"), -1)), 1020, 680)
 
 
-def sheet_of(file):
-    """Six icons in a row of 170 pixels each, or three faces of the boss in a row of 340."""
-    return fit(solid(cv2.imread(str(ART / f"parts/{file}.png"), -1)), 1020, 680)
+def sheet_of(file, size=170):
+    """Six icons in a row of 170 pixels each, or three faces of the boss in a row of 340. What a neighbour lets hang into a cell is wiped out."""
+    sheet = fit(solid(cv2.imread(str(ART / f"parts/{file}.png"), -1)), 1020, 680)
+    for y in range(0, 680, size):
+        for x in range(0, 1020, size):
+            cell = sheet[y:y + size, x:x + size]
+            _, marks, stats, _ = cv2.connectedComponentsWithStats((cell[..., 3] > 8).astype("u1"))
+            for i, (left, top, w, h, area) in enumerate(stats):
+                edge = left == 0 or top == 0 or left + w == size or top + h == size
+                if i and edge and area < 0.05 * size * size:
+                    cell[marks == i] = 0
+    return sheet
 
 
 def box():
@@ -214,7 +223,7 @@ def props(file="raw_props", names=PROPS, size=384):
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     made = {"Paper": paper(), "Scrap": scrap(), "Tab": tab(), "Strip": strip(), "Stamp": stamp(), "Airmail": airmail(), "Cork": cork(),
-            "Goods": goods(), "Passes": passes(), "Icons": sheet_of("raw_icons"), "Boss": sheet_of("raw_boss"), "Box": box()} | dict(props()) | dict(props("raw_loose", LOOSE, 256))
+            "Goods": goods(), "Passes": passes(), "Icons": sheet_of("raw_icons"), "Boss": sheet_of("raw_boss", 340), "Box": box()} | dict(props()) | dict(props("raw_loose", LOOSE, 256))
     for name in CREW:
         made["Crew" + name] = cv2.imread(str(ART / f"export/crew/Crew{name}.png"), -1)
     stage = textures()
