@@ -9,6 +9,7 @@ local RunService = game:GetService("RunService")
 
 local Client = script.Parent.Parent
 local Candy = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Candy"))
+local Drift = require(Client:WaitForChild("Drift"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -204,7 +205,7 @@ local function under(on: boolean)
 end
 
 -- Before physics: the river carries you, and after the lemonade you glide where you look.
-local function move()
+local function move(_: number, dt: number)
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
@@ -214,8 +215,7 @@ local function move()
 	local current = player:GetAttribute("Current") :: Vector3?
 	under(current ~= nil)
 	if current then
-		local own = humanoid.MoveDirection * humanoid.WalkSpeed
-		root.AssemblyLinearVelocity = Vector3.new(current.X + own.X, root.AssemblyLinearVelocity.Y, current.Z + own.Z)
+		Drift.push(root, current, dt)
 	elseif os.clock() < glide and humanoid.FloorMaterial == Enum.Material.Air then
 		local ahead = (workspace.CurrentCamera.CFrame.LookVector * Vector3.new(1, 0, 1))
 		if ahead.Magnitude > 0.1 and root.AssemblyLinearVelocity.Y < 0 then

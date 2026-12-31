@@ -2,13 +2,14 @@
 -- Head office's paper desk: turns what the crew wrote into a job that exists. Pure rules, the caller brings the modules.
 -- A word the game knows is printed and delivered. One it does not know is printed too, and replaced. A missing one is picked by the dice.
 -- What does not fit into the place is made to fit, see Fit. What has to be done with the thing is head office's idea, see Objectives.
+local Difficulty = require(game:GetService("ReplicatedStorage").Run.Difficulty)
 local Objectives = require(game:GetService("ReplicatedStorage").Run.Objectives)
 local Sizes = require(script.Parent.Creatures.Sizes)
 
 local Desk = {}
 
 export type Word = { word: string, id: string?, by: string?, near: boolean?, size: string? } -- as checked by the server. No id: nothing real goes by that name. near: the id is only the closest thing, see GuessService. size: how big they asked for it, see Sizes
-export type Line = { blank: string, word: string?, by: string?, id: string, swap: boolean?, near: boolean?, fit: string?, task: string?, size: string? } -- blank "Office": a problem head office added, "Company": another monster. task: on the first line, what to do with it. fit: how it was made to fit.
+export type Line = { blank: string, word: string?, by: string?, id: string, swap: boolean?, near: boolean?, fit: string?, task: string?, size: string?, hard: number? } -- blank "Office": a problem head office added, "Company": another monster. task: on the first line, what to do with it. fit: how it was made to fit.
 
 function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 	return {
@@ -49,7 +50,7 @@ function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 				line.id, line.fit = twist, "Swap"
 			end
 			local task = Objectives.pick(seed, depth)
-			local sheet = Contract.sheet(Config, seed, depth, crew, { target = target.id, location = real.Place, twist = twist, fits = fits, task = task, pay = Objectives.row(task).pay })
+			local sheet = Contract.sheet(Config, seed, depth, crew, { target = target.id, location = real.Place, twist = twist, fits = fits, task = task })
 			local sized = Sizes.roll(monster, real.Place, depth, seed, if words.Monster then words.Monster.size else nil)
 			sheet.monster, sheet.size = sized, target.scale
 			local about = lines[table.find(Blanks.Order, "Monster") :: number]
@@ -58,13 +59,25 @@ function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 				about.fit = "Outside"
 			end
 			lines[table.find(Blanks.Order, "Target") :: number].task = task
+			-- How hard every word is, and what that does to the pay.
+			for _, line in lines do
+				line.hard = Difficulty.of(line.blank :: any, line.id, line.size)
+			end
+			local extra = {}
+			local function add(blank: string, id: string, kind: Difficulty.Blank)
+				local line: Line = { blank = blank, id = id, hard = Difficulty.of(kind, id) }
+				table.insert(lines, line)
+				table.insert(extra, line.hard :: number)
+			end
 			for i = 2, #sheet.twists do
-				table.insert(lines, { blank = "Office", id = sheet.twists[i] })
+				add("Office", sheet.twists[i], "Twist")
 			end
 			sheet.company = Fit.company(real.Place, monster.id, Config.depth(depth).company or 0, seed)
 			for _, id in sheet.company do
-				table.insert(lines, { blank = "Company", id = id })
+				add("Company", id, "Monster")
 			end
+			local sum = Difficulty.sum({ Place = real.Place, Monster = monster.id, Twist = twist, Task = task, Target = target.id }, sized.size, extra)
+			sheet.hard, sheet.pay = sum.of, math.floor(sheet.pay * sum.pay + 0.5)
 			sheet.lines = lines
 			return sheet
 		end,

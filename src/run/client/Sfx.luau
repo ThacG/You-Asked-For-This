@@ -53,6 +53,10 @@ function Sfx.quiet(share: number)
 	end
 end
 
+function Sfx.heard(): number -- how much is heard now, for voices that do not come through here
+	return muffle
+end
+
 -- channel: "Effects" (when left out), "Creatures" or "Music".
 function Sfx.make(file: string, volume: number, channel: string?): AudioPlayer
 	local player, wire = Instance.new("AudioPlayer"), Instance.new("Wire")

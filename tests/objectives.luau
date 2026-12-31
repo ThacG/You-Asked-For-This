@@ -23,7 +23,6 @@ return function(run: any, server: any, shop: any, maze: any): string
 			check(#line <= 38, `{id}: "{line}" is too long for the clock`)
 		end
 		check(#row.title <= 24 and #row.body <= 50, `{id}: the note is too long`)
-		check(row.pay >= 1 and row.pay <= 1.5, `{id} pays oddly`)
 		check(not row.bag or row.room, `{id} has no room in its bag`)
 		check(row.ends == "Home" or row.ends == "Carry", `{id} never ends`)
 		for crew = 1, 4 do

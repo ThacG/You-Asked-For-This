@@ -4,6 +4,7 @@
 -- MoonController only draws. PlaceService runs this.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Body = require(script.Parent.Body)
 local CapsuleService = require(script.Parent.Services.CapsuleService)
@@ -17,6 +18,7 @@ local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
 
+local BEAT = 1 / 30 -- the rover moves this often, which is smoother than the steps of a contract
 local JUMP = 7.2 -- how high everybody jumps anywhere else
 
 type Falling = { x: number, z: number, at: number, mark: Instance }
@@ -27,7 +29,7 @@ type State = {
 	crystals: number, known: { [number]: boolean }?, sinking: { Sinking }, gravity: number,
 	rover: any, floor: any, model: Model, body: BasePart, seats: { Seat }, riders: { [number]: Rider },
 	steer: number, gas: number, steerAt: number, sent: { [Player]: { at: number, count: number } }, hit: { [any]: number },
-	links: { RBXScriptConnection }, last: number?,
+	links: { RBXScriptConnection }, quiet: number, wait: number, -- seconds since the last step of the contract, and until the next move of the rover
 }
 
 return function(tools: any): { [string]: any }
@@ -142,6 +144,12 @@ return function(tools: any): { [string]: any }
 		end
 	end
 
+	-- Is that spot in front of the bumper it drives with? What is behind it or came in from the side never holds it back.
+	local function ahead(rover: any, x: number, z: number): boolean
+		local along = (x - rover.x) * math.sin(rover.yaw) + (z - rover.z) * math.cos(rover.yaw)
+		return along * math.sign(rover.speed) > Moon.Rover.long * 0.6
+	end
+
 	-- Nobody is rolled over: people are pushed to the side and small monsters tumble.
 	local function shove(now: any)
 		local state: State = now.moon
@@ -154,7 +162,7 @@ return function(tools: any): { [string]: any }
 					local tx, tz = Moon.aside(rover, x, z)
 					if Grid.open(state.floor, tx, tz) then
 						character:PivotTo(CFrame.new(ground(now, tx, tz, humanoid.HipHeight + root.Size.Y / 2 + 0.3)) * root.CFrame.Rotation)
-					else
+					elseif ahead(rover, x, z) then
 						rover.speed = 0
 					end
 				end
@@ -163,7 +171,9 @@ return function(tools: any): { [string]: any }
 		for _, beast in CreatureService.Hunters() do
 			if not beast.walls and not beast.under and Moon.under(rover, beast.x, beast.z, beast.body) then
 				if beast.body >= Moon.Rover.small then
-					rover.speed = 0
+					if ahead(rover, beast.x, beast.z) then
+						rover.speed = 0
+					end
 				elseif now.now >= (state.hit[beast.hunter] or 0) then
 					state.hit[beast.hunter] = now.now + Moon.Rover.again
 					CreatureService.Trip(beast.x, beast.z, 1.5, Moon.Rover.stun, "Rover", state.riders[1] and state.riders[1].player)
@@ -398,7 +408,7 @@ return function(tools: any): { [string]: any }
 					prints = Moon.prints(), noses = {}, marks = folder("Prints"), meteors = folder("Meteors"), craters = {}, falling = {}, shower = 0, nextRock = 0,
 					crystals = 0, sinking = {}, gravity = workspace.Gravity,
 					rover = Moon.rover(spot.x, spot.z, spot.yaw), floor = floor, model = model, body = body, seats = seats, riders = {},
-					steer = 0, gas = 0, steerAt = 0, sent = {}, hit = {}, links = {},
+					steer = 0, gas = 0, steerAt = 0, sent = {}, hit = {}, links = {}, quiet = 0, wait = 0,
 				}
 				now.moon = state
 				show(now)
@@ -424,6 +434,15 @@ return function(tools: any): { [string]: any }
 						press(now, player)
 					end
 				end))
+				table.insert(state.links, RunService.Heartbeat:Connect(function(dt)
+					state.quiet += dt
+					state.wait += dt
+					if now.moon == state and state.wait >= BEAT and state.quiet < 0.5 then -- it stands still when the contract does
+						local passed = math.min(state.wait, 0.1)
+						state.wait = 0
+						drive(now, passed)
+					end
+				end))
 				table.insert(state.links, StateService.Steer.OnServerEvent:Connect(function(player, value, ahead)
 					if now.moon == state then
 						steer(now, player, value, ahead)
@@ -432,8 +451,6 @@ return function(tools: any): { [string]: any }
 			end,
 			step = function(now, clock)
 				local state: State = now.moon
-				local dt = math.clamp(clock - (state.last or clock), 0, 0.1)
-				state.last = clock
 				workspace.Gravity = Moon.Gravity
 				local ledger = StorageService.Ledger()
 				for _, player in Players:GetPlayers() do
@@ -445,7 +462,7 @@ return function(tools: any): { [string]: any }
 					player:SetAttribute("Light", if Ledger.heavy(ledger, player.UserId) then true else nil)
 					walk(now, player)
 				end
-				drive(now, dt)
+				state.quiet = 0
 				Moon.fade(state.prints, clock)
 				mirror(now)
 				weather(now)

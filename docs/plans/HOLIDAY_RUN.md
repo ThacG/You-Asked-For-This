@@ -29,6 +29,7 @@ Every item keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate, a
 | C | Everything on a map can break: outer walls, rocks, huts and the tomb too | **Done.** Everything but the ground, the edge, the pyramid itself and 26 studs around the capsule. Played in Studio: city houses, desert, school |
 | D | Monsters of every size, up to bigger than the kaiju. Big ones break more | **Done.** Small to giant (up to 96 studs), by dice and by word: "giant bear" typed into the form gives a giant bear. Played in Studio with one player |
 | E | Special finds: things that belong to one place and have their own chance, from always (the pyramid) over 20% (a treasure room in the cavern) to 1% (a buried treasure). Some places keep a fixed one | In the game for thirteen places, see [FINDS.md](FINDS.md). All eleven models that were missing are made and in the game, one of them (the spoon tunnel) has 7.9 instead of 8. Seen in Studio so far: the crystal ball |
+| F | Every word has a difficulty from 1 to 10 that sets the pay of the contract, also for everything added from now on | In the game, with a test that fails when a word has none. The numbers are in [game rules](../GAME_RULES.md) and can be changed in one file |
 
 ## Waiting for Thac
 

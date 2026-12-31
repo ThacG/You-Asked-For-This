@@ -360,7 +360,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 		local first = run.pot
 		eq(first > 0, true); eq(run.done, 1)
 		Run.vote(run, "ann", "Deeper", now); Run.tick(run, now + 3); toVote(run, now + 3)
-		eq(run.pot > first * 2, true) -- the second one pays more
+		eq(run.pot > first, true) -- both count, and how much the second pays depends on its words, see Difficulty
 	end)
 	test("missing a contract ends the run", function()
 		local run = start("ann")

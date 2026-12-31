@@ -27,6 +27,29 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 
 **Failing** costs every item. What the crew had earned with its contracts is shared out, and everybody gets at least 10, or more from deeper levels.
 
+## Difficulty and pay
+
+Every word has a difficulty from 1 to 10, and together they set what the contract pays. Nothing new goes into the game without its number.
+
+| | Place | Monster | Problem | Objective | Thing |
+| --- | --- | --- | --- | --- | --- |
+| **1** | – | loafer | giant heads, birthday | – | cake, coffee |
+| **2** | beach | goose, gnome, santa | gold, bubbles, low gravity | – | capybara, dog, pig, umbrella, teddy |
+| **3** | supermarket, school, candyland | zombie, slime, teacher, gingerbread, rat, grandma | speed, hiccups, sneeze, sticky | photo, feed, pinata | chicken, cow, banana, pumpkin, fish, donut, star, magnet |
+| **4** | forest, museum, circus, farm, hospital | skeleton, mummy, pirate, scarecrow, frog | slippery, overtime, wind, swap, dance, friendship, tiny | catch, deliver, wake | cat, duck, penguin, burger, ice cream, taco, unicorn, crown |
+| **5** | hotel, desert, city, castle, prison, station | dinosaur, ghost, clown, spider, robot, bear, bees, brainrot, snowman, tiger | echoes, fog, sleepy, tag, flood, traffic light | collect, guard, find, rainbow | rabbit, monkey, pizza, phone, toilet, balloon, train, potato, toy car, lucky block |
+| **6** | mansion, graveyard, backrooms | shark, vampire, alien, witch, gorilla, snake, doppelganger, octopus, crocodile | freeze, earthquake, lag, backwards | escort, swap | cheese, money, diamond, homework, football |
+| **7** | cavern, arctic, moon | statue, werewolf, wizard, yeti, tornado | blackout, rage, meteors | assemble | sock, piano, nest egg |
+| **8** | underwater | ninja, dragon, devil | double, invisible | – | – |
+| **9** | volcano | – | lava | – | – |
+| **10** | – | kaiju | – | – | – |
+
+- 1 to 3 is easy, 4 to 6 fair, 7 to 8 hard, 9 to 10 brutal. The printed contract shows it behind every word and for the whole contract.
+- The contract has the average of its five words. The monster counts a little more, the thing half as much. A small monster is one point easier, a big one 1 harder, a huge one 2 and a giant 3.
+- An average contract (4.5) pays the usual. Every 2 points more double it: the easiest pays × 0.6, the hardest about × 4.
+- The depth multiplies that again, and each problem or monster that head office adds pays a little extra.
+- What you find and sell is not touched by it. The dice write contracts of every difficulty.
+
 ## Monsters and breaking things
 
 - Every attack is announced. Attacks cost health, nothing takes all of it at once.
@@ -141,6 +164,7 @@ The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares 
 
 | Rule | File |
 | --- | --- |
+| Difficulty of every word | [Difficulty.luau](../src/run/shared/Difficulty.luau) |
 | Time, pay, levels, speed | [RunConfig.luau](../src/run/shared/RunConfig.luau) |
 | Tasks | [Objectives](plans/OBJECTIVES.md) |
 | Items and all mutations | [Items.luau](../src/common/shared/Items.luau), [Mutations.luau](../src/common/shared/Mutations.luau) |

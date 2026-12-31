@@ -15,6 +15,7 @@ Moon.Max = 240
 Moon.Find = 14 -- this close to a print a monster starts following
 Moon.Lose = 30 -- and loses the trail when the next one is further than this
 Moon.Reached = 4
+Moon.Near, Moon.Patience = 12, 1.5 -- stuck this close for so many seconds, it goes on to the next print. further away four times as long
 Moon.Lifted = 1.5 -- feet this far above the ground are in the air
 
 Moon.Every, Moon.Shower, Moon.Warn = 80, 10, 5 -- seconds: from one shower to the next, how long one lasts, how long the lamps are red before
@@ -105,7 +106,8 @@ function Moon.lying(prints: Prints): number
 end
 
 -- What one monster knows of the trail it is on. at: the print it walks to. done: per owner, the last one it has been to or lost.
-export type Nose = { at: Print?, done: { [any]: number } }
+-- close, since: how near it has come to that print and when, because some lie where a wide body cannot go.
+export type Nose = { at: Print?, done: { [any]: number }, close: number?, since: number? }
 
 function Moon.nose(): Nose
 	return { done = {} }
@@ -141,7 +143,13 @@ function Moon.follow(prints: Prints, nose: Nose, x: number, z: number, now: numb
 	local here = at :: Print
 	local there = prints.slots[here.slot]
 	local gone = there == nil or there.n ~= here.n -- wiped out, faded or overwritten
-	if gone or (here.x - x) ^ 2 + (here.z - z) ^ 2 <= Moon.Reached ^ 2 then
+	local far = math.sqrt((here.x - x) ^ 2 + (here.z - z) ^ 2)
+	if not nose.close or not nose.since or far < nose.close - 0.5 then
+		nose.close, nose.since = far, now
+	end
+	local tired = now - (nose.since :: number) > (if far <= Moon.Near then Moon.Patience else Moon.Patience * 4)
+	if gone or tired or far <= Moon.Reached then
+		nose.close, nose.since = nil, nil
 		nose.done[here.owner] = math.max(nose.done[here.owner] or 0, here.n)
 		local next = after(prints, here.owner, here.n)
 		if not next or (next.x - x) ^ 2 + (next.z - z) ^ 2 > Moon.Lose ^ 2 then
@@ -243,8 +251,8 @@ function Moon.drive(rover: Rover, dt: number, steer: number, gas: number, solid:
 		rover.speed = 0
 		return "Still"
 	end
-	-- It turns wide, and never on the spot. Steering right turns it to the right of the way it looks.
-	local turn = -row.turn * dt * math.clamp(rover.speed / 12, -1, 1) * steer
+	-- It turns wide, and never on the spot. Right is towards larger x when it looks along z, see CapsuleService for the map.
+	local turn = row.turn * dt * math.clamp(rover.speed / 12, -1, 1) * steer
 	local far = rover.speed * dt
 	-- In short pieces, so that nothing thin is jumped over.
 	local pieces = math.max(1, math.ceil(math.abs(far) / 1.5))

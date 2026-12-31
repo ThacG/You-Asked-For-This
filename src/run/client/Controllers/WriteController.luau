@@ -10,6 +10,7 @@ local Client = script.Parent.Parent
 local Blanks = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Blanks"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Difficulty = require(ReplicatedStorage.Run:WaitForChild("Difficulty"))
 local Objectives = require(ReplicatedStorage.Run:WaitForChild("Objectives"))
 local RunConfig = require(ReplicatedStorage.Run:WaitForChild("RunConfig"))
 local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
@@ -176,8 +177,8 @@ local function drawForm()
 end
 
 -- The finished contract ---------------------------------------------------------------------------------------
-type Row = { base: Frame, lead: TextLabel, word: TextLabel, note: TextLabel, by: TextLabel, strike: Frame, stamp: Frame }
-local paper: Frame, slip: Frame, foot: Frame, pay: TextLabel, depthText: TextLabel, skip: TextButton
+type Row = { base: Frame, lead: TextLabel, word: TextLabel, note: TextLabel, by: TextLabel, strike: Frame, stamp: Frame, hard: TextLabel }
+local paper: Frame, slip: Frame, foot: Frame, pay: TextLabel, depthText: TextLabel, hardText: TextLabel, skip: TextButton
 local LINE = 39 -- the height of one printed line
 local SMALL = 21 -- and of two short ones side by side
 local ROOM = 2 -- this many extra lines from head office are printed in full. More of them share their lines, so that the paper still fits a phone
@@ -200,6 +201,7 @@ local function buildPaper()
 		local row = {
 			base = base, lead = text(base, "", 0, 1, 146, 24, 16, Kit.SLATE, RIGHT), word = text(base, "", 156, 0, 220, 26, 25, Hardware.INK),
 			note = text(base, "", 156, 22, 404, 17, 14, INK_RED, nil, Kit.BOLD), by = text(base, "", 438, 4, 122, 18, 14, Kit.SLATE, RIGHT, Kit.BOLD), strike = box(base, 156, 12, 10, 3, INK_RED),
+			hard = text(base, "", 0, 22, 146, 17, 14, Kit.SLATE, RIGHT, Kit.BOLD),
 			stamp = make("Frame", { Name = "Danger", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(300, 13), Size = UDim2.fromOffset(21, 21), Rotation = 12, BackgroundTransparency = 1, Visible = false }, base),
 		}
 		rows[i] = row
@@ -218,6 +220,9 @@ local function buildPaper()
 	local depthBox = box(foot, 180, 12, 112, 34, Kit.YELLOW, 6)
 	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, depthBox)
 	depthText = text(depthBox, "", 0, 0, 112, 34, 21, Hardware.INK, Enum.TextXAlignment.Center)
+	local hardBox = box(foot, 300, 12, 114, 34, Kit.PAPER, 6)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, hardBox)
+	hardText = text(hardBox, "", 0, 0, 114, 34, 19, Hardware.INK, Enum.TextXAlignment.Center)
 	skip = button(foot, "SKIP", 422, 7, 138, 45, Kit.YELLOW, Hardware.INK, 20, function()
 		State.ask("Vote", "Skip")
 	end)
@@ -238,9 +243,10 @@ end
 local function shape(row: Row, x: number, y: number, short: boolean)
 	row.base.Position, row.base.Size = UDim2.fromOffset(x, y), UDim2.fromOffset(if short then 278 else 560, if short then SMALL else LINE - 2)
 	row.lead.Size, row.lead.TextSize = UDim2.fromOffset(if short then 92 else 146, if short then SMALL else 24), if short then 13 else 16
-	row.word.Position, row.word.Size, row.word.TextSize = UDim2.fromOffset(if short then 100 else 156, 0), UDim2.fromOffset(if short then 178 else 220, if short then SMALL else 26), if short then 17 else 25
+	row.word.Position, row.word.Size, row.word.TextSize = UDim2.fromOffset(if short then 100 else 156, 0), UDim2.fromOffset(if short then 146 else 220, if short then SMALL else 26), if short then 17 else 25
 	row.word.TextColor3 = if short then INK_RED else Hardware.INK
 	row.note.Visible, row.by.Visible = not short, not short
+	row.hard.Position, row.hard.Size = UDim2.fromOffset(if short then 248 else 0, if short then 0 else 22), UDim2.fromOffset(if short then 28 else 146, if short then SMALL else 17)
 end
 
 local function writeRow(row: Row, line: any, index: number, seed: number, short: boolean)
@@ -272,6 +278,9 @@ local function writeRow(row: Row, line: any, index: number, seed: number, short:
 	end
 	local office = line.blank == "Office" or line.blank == "Company"
 	row.note.TextColor3 = if line.swap or line.fit or office then INK_RED else Color3.fromHex("17694A")
+	local of = line.hard or 1 -- how hard this word is, as a number and as a word, so that nothing depends on the colour
+	row.hard.Text = if short then `{of}` else `{Difficulty.word(of)} {of}/10`
+	row.hard.TextColor3 = if of < 6.5 then Kit.SLATE else INK_RED
 	row.by.Text = if line.by then `by {line.by}` elseif office then "" else "by the dice"
 	row.strike.Visible = line.swap == true or line.fit == "Swap"
 	local wide = row.word.TextBounds.X / math.max(0.1, (paper:FindFirstChildOfClass("UIScale") :: UIScale).Scale)
@@ -289,6 +298,7 @@ local function drawPaper()
 			slip.Size = UDim2.fromOffset(588, 10)
 			foot.Position = UDim2.fromOffset(14, (select(4, spot(sheet.lines, #sheet.lines))))
 			pay.Text, depthText.Text = `PAYS {RunText.money(sheet.pay)}`, `DEPTH {sheet.depth}`
+			hardText.Text = `{Difficulty.word(sheet.hard or 1)} {sheet.hard or 1}`
 			foot.Visible = false
 			for i, row in rows do
 				row.base.Visible = false

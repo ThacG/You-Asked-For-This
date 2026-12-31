@@ -86,7 +86,7 @@ local function status(part: BasePart): () -> ()
 	return function()
 		local now, sheet = State.get("Depth") or 1, State.list("Sheet")
 		depth.Text = tostring(now)
-		local danger = math.clamp((sheet and sheet.threats or 0) + (sheet and #sheet.twists or 0) + (sheet and #(sheet.company or {}) or 0), 0, 5)
+		local danger = if sheet then math.clamp(math.round((sheet.hard or 1) / 2), 1, 5) else 0 -- the difficulty of the contract, two points a lamp
 		for i, item in lamps do
 			item.set(if i <= danger then Kit.RED else Hardware.STEEL_DARK, if i <= danger then "Bang" else nil)
 		end

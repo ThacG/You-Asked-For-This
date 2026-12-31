@@ -9,6 +9,7 @@ local RunService = game:GetService("RunService")
 
 local Client = script.Parent.Parent
 local Deep = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Deep"))
+local Drift = require(Client:WaitForChild("Drift"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -246,7 +247,7 @@ local function find(item: Instance)
 end
 
 -- Before physics: the water carries you, and you come down slowly.
-local function move()
+local function move(_: number, dt: number)
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
@@ -254,16 +255,12 @@ local function move()
 		return
 	end
 	local stream = player:GetAttribute("Stream") :: Vector3?
-	local velocity = root.AssemblyLinearVelocity
 	if stream then
-		local own = humanoid.MoveDirection * humanoid.WalkSpeed
-		velocity = Vector3.new(stream.X + own.X, velocity.Y, stream.Z + own.Z)
+		Drift.push(root, stream, dt)
 	end
+	local velocity = root.AssemblyLinearVelocity
 	if velocity.Y < -Deep.Fall then
-		velocity = Vector3.new(velocity.X, -Deep.Fall, velocity.Z)
-	end
-	if velocity ~= root.AssemblyLinearVelocity then
-		root.AssemblyLinearVelocity = velocity
+		root.AssemblyLinearVelocity = Vector3.new(velocity.X, -Deep.Fall, velocity.Z)
 	end
 end
 

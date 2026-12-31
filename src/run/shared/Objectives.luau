@@ -1,5 +1,6 @@
 --!strict
--- What head office wants done with the thing the crew wrote. One row for each task: its words, what it pays and its numbers.
+-- What head office wants done with the thing the crew wrote. One row for each task: its words and its numbers. How hard it is, and so what it
+-- pays, is in Difficulty.
 -- The rules are in Objectives/Rules on the server, and docs/plans/OBJECTIVES.md explains them.
 local Objectives = {}
 
@@ -12,7 +13,6 @@ export type Row = {
 	last: string?, -- and when only the last step is left
 	title: string, body: string, -- the note when it is done
 	ends: string, -- Carry: the thing has to be carried home. Home: the crew only has to get back
-	pay: number,
 	need: { number }, -- how many alone at depth 1, how many more for a crew of 3 or 4, one more after this many depths, and the most
 	bag: string?, -- what is carried around for it
 	room: number?, -- how many of those one person can take
@@ -27,55 +27,55 @@ Objectives.Order = { "Catch", "Photo", "Escort", "Feed", "Collect", "Assemble", 
 Objectives.List = {
 	Catch = {
 		lead = "CATCH", some = true, verb = "CATCH THE", line = "Tire it out, then grab it.", title = "CAUGHT", body = "Carry it to the capsule. It will not shut up.",
-		ends = "Carry", pay = 1, need = { 1, 0, 99, 1 }, live = true, quiet = true,
+		ends = "Carry", need = { 1, 0, 99, 1 }, live = true, quiet = true,
 	},
 	Photo = {
 		lead = "PHOTOGRAPH", some = true, verb = "PHOTOGRAPH THE", line = "Not scared, and a new pose each time.", title = "LOVELY PICTURES", body = "Marketing is happy. Back to the capsule.",
-		ends = "Home", pay = 1.1, need = { 3, 0, 4, 5 }, live = true,
+		ends = "Home", need = { 3, 0, 4, 5 }, live = true,
 	},
 	Escort = {
 		lead = "RESCUE", some = true, verb = "RESCUE THE", line = "Call it. It follows you for a while.", title = "SAFE AND SOUND", body = "It is aboard and already complaining.",
-		ends = "Home", pay = 1.2, need = { 1, 0, 99, 1 },
+		ends = "Home", need = { 1, 0, 99, 1 },
 	},
 	Feed = {
 		lead = "FEED", some = true, verb = "FEED THE", line = "Bring its favourite snacks.", hint = "Bring it over. Everybody smells it.", title = "FULL AND HAPPY", body = "It burped. That counts. Back to the capsule.",
-		ends = "Home", pay = 1.1, need = { 3, 1, 4, 5 }, bag = "Snack", room = 2,
+		ends = "Home", need = { 3, 1, 4, 5 }, bag = "Snack", room = 2,
 	},
 	Collect = {
 		lead = "ROUND UP EVERY", verb = "ROUND UP EVERY", line = "It multiplied. Sneak up on them.", hint = "Bring the small ones aboard.", title = "ALL ACCOUNTED FOR", body = "Nobody ask how this happened.",
-		ends = "Home", pay = 1.15, need = { 4, 2, 3, 9 }, bag = "Copy", room = 3, gone = true,
+		ends = "Home", need = { 4, 2, 3, 9 }, bag = "Copy", room = 3, gone = true,
 	},
 	Assemble = {
 		lead = "ASSEMBLE", some = true, verb = "ASSEMBLE THE", line = "Carry every box to the workbench.", hint = "Bring it to the workbench.", last = "Now build it. That will be loud.", title = "SOME PARTS LEFT OVER", body = "Probably fine. Carry it to the capsule.",
-		ends = "Carry", pay = 1.25, need = { 3, 1, 4, 5 }, bag = "Box", room = 1, big = true, gone = true,
+		ends = "Carry", need = { 3, 1, 4, 5 }, bag = "Box", room = 1, big = true, gone = true,
 	},
 	Deliver = {
 		lead = "DELIVER TO", some = true, verb = "DELIVER TO THE", line = "Fetch the parcel at the capsule.", hint = "Get it signed. It hums on the way.", title = "SIGNED", body = "Nobody asks what was in it. Back to the capsule.",
-		ends = "Home", pay = 1.1, need = { 1, 1, 4, 3 }, bag = "Parcel", room = 1, big = true,
+		ends = "Home", need = { 1, 1, 4, 3 }, bag = "Parcel", room = 1, big = true,
 	},
 	Guard = {
 		lead = "GUARD", some = true, verb = "GUARD THE", line = "Stay close. Lure away what comes.", title = "SHIFT COMPLETE", body = "It finished its work. That makes one of us.",
-		ends = "Home", pay = 1.15, need = { 40, 0, 1, 70 }, unit = "s",
+		ends = "Home", need = { 40, 0, 1, 70 }, unit = "s",
 	},
 	Wake = {
 		lead = "WAKE UP", some = true, verb = "WAKE UP THE", line = "Ring the alarm clocks. All are loud.", title = "GOOD MORNING", body = "It is awake and grumpy. Carry it home.",
-		ends = "Carry", pay = 1.15, need = { 3, 0, 5, 4 },
+		ends = "Carry", need = { 3, 0, 5, 4 },
 	},
 	Swap = {
 		lead = "REPLACE", some = true, verb = "REPLACE THE", line = "Fetch the cardboard at the capsule.", hint = "Swap them while no monster looks.", title = "PERFECT COPY", body = "Carry the real one home before they notice.",
-		ends = "Carry", pay = 1.2, need = { 1, 0, 99, 1 }, bag = "Copy", room = 1, big = true,
+		ends = "Carry", need = { 1, 0, 99, 1 }, bag = "Copy", room = 1, big = true,
 	},
 	Find = {
 		lead = "FIND THE REAL", verb = "FIND THE REAL", line = "A fake tells how far off you are.", title = "THE REAL ONE", body = "It has the receipt. Carry it to the capsule.",
-		ends = "Carry", pay = 1.15, need = { 4, 0, 2, 7 }, gone = true,
+		ends = "Carry", need = { 4, 0, 2, 7 }, gone = true,
 	},
 	Pinata = {
 		lead = "THROW A PARTY FOR", some = true, verb = "PARTY FOR THE", line = "Bonk the pinata. Grab every sweet.", title = "SWEET VICTORY", body = "Every sweet counted. Back to the capsule.",
-		ends = "Home", pay = 1.1, need = { 8, 4, 4, 14 },
+		ends = "Home", need = { 8, 4, 4, 14 },
 	},
 	Rainbow = {
 		lead = "MAKE A RAINBOW FOR", some = true, verb = "RAINBOW FOR THE", line = "Light both ends at the same time.", title = "LOVELY COLOURS", body = "Head office has a new logo. Go home.",
-		ends = "Home", pay = 1.15, need = { 1, 0, 5, 2 },
+		ends = "Home", need = { 1, 0, 5, 2 },
 	},
 } :: { [string]: Row }
 

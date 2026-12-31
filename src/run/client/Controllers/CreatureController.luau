@@ -21,6 +21,7 @@ local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Rigs = require(script.Parent.Parent:WaitForChild("Rigs"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
 local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
+local Sfx = require(script.Parent.Parent:WaitForChild("Sfx"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
@@ -173,7 +174,7 @@ local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?
 	local player = Instance.new("AudioPlayer")
 	local take = sound[4] and math.random(sound[4]) or 1 -- some have several files: Name, Name2
 	caption(animal, kind, sound[3], echo)
-	player.Volume, player.PlaybackSpeed = sound[2] * (soft or 1) * Settings.of(Players.LocalPlayer, "Creatures") / 100, (0.94 + math.random() * 0.14) * (animal.art.pitch or 1) / math.sqrt(animal.scale) -- small ones have small voices
+	player.Volume, player.PlaybackSpeed = sound[2] * (soft or 1) * Settings.of(Players.LocalPlayer, "Creatures") / 100 * Sfx.heard(), (0.94 + math.random() * 0.14) * (animal.art.pitch or 1) / math.sqrt(animal.scale) -- small ones have small voices
 	Art.hear(player, if take > 1 then `{sound[1]}{take}` else sound[1])
 	local wire = Instance.new("Wire")
 	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, animal.voice, player

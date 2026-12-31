@@ -84,9 +84,16 @@ local function show(now: Scene, animal: Animal)
 	local mind = animal.mind
 	local hop = 0
 	if now.moon then
-		mind.far = (mind.far or 0) + math.min(4, math.sqrt((mind.x - (mind.wasX or mind.x)) ^ 2 + (mind.z - (mind.wasZ or mind.z)) ^ 2))
+		local went = math.sqrt((mind.x - (mind.wasX or mind.x)) ^ 2 + (mind.z - (mind.wasZ or mind.z)) ^ 2)
 		mind.wasX, mind.wasZ = mind.x, mind.z
-		hop = now.moon.bound(mind.far)
+		if went > 0.02 then
+			mind.far = (mind.far or 0) + math.min(4, went)
+			hop = now.moon.bound(mind.far)
+		else -- whoever stops comes down, and the next bound begins on the ground
+			hop = math.max(0, (mind.hung or 0) - 0.35)
+			mind.far = 0
+		end
+		mind.hung = hop
 	end
 	local at = now.map.place(Vector3.new(mind.x, HEIGHT + (mind.high or 0) + (mind.over or 0) + hop, mind.z))
 	local root = animal.model.PrimaryPart :: BasePart

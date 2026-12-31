@@ -106,6 +106,13 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	lost = Moon.nose()
 	lost.at = jumped.slots[2]
 	check("a jump of more than thirty loses it", Moon.follow(jumped, lost, 10, 100, 6) == nil and lost.at == nil)
+	local wide = Moon.nose() -- a print somewhere a wide body cannot reach: it goes on after a moment
+	local first = Moon.follow(trail, wide, x + 7, z, 11)
+	local later = first
+	for i = 1, 20 do
+		later = Moon.follow(trail, wide, x + 7, z, 11 + i / 10)
+	end
+	check("it does not stand at a print it cannot reach", first == nil or later == nil or later.n > first.n)
 	local wiped = Moon.nose()
 	wiped.at = trail.slots[3]
 	Moon.wipe(trail, trail.slots[3].x, trail.slots[3].z, 1)
@@ -148,7 +155,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	for _ = 1, 20 do
 		Moon.drive(turning, 0.05, 1, 1, free)
 	end
-	check("steering right goes to its right", turning.x < -1)
+	check("steering right goes to its right", turning.x > 1) -- right is +x for whoever looks along +z
 	local still = Moon.rover(0, 0, 0)
 	check("no turning on the spot", Moon.drive(still, 0.05, 1, 0, free) == "Still" and still.yaw == 0)
 	local walled = Moon.rover(0, 0, 0)
@@ -290,6 +297,9 @@ return function(run: any, server: any, Field: any, theatre: any): string
 			clock += 0.1
 			here.now, now.now = clock, clock
 			act.step(now, clock)
+			for _ = 1, 3 do
+				here.heartbeat:Fire(1 / 30)
+			end
 		end
 	end
 	local function count(holder: any): number
@@ -388,6 +398,15 @@ return function(run: any, server: any, Field: any, theatre: any): string
 			pass(0.1)
 		end
 		check("the driver does", forth > 1 or (rover_.Position - start).Magnitude > 1)
+		-- Something big stands between its wheels: it still gets away.
+		beasts = { { hunter = "x", x = -rover_.Position.X, z = rover_.Position.Z, body = 6 } }
+		start = rover_.Position
+		for _ = 1, 10 do
+			steer.OnServerEvent:Fire(two, 0, if forth > 1 then 1 else -1)
+			pass(0.1)
+		end
+		check("a big monster under it does not hold it", (rover_.Position - start).Magnitude > 4)
+		beasts = {}
 		steer.OnServerEvent:Fire(two, "Off")
 		steer.OnServerEvent:Fire(three, "Off")
 		check("they get off", two:GetAttribute("Ride") == nil and three:GetAttribute("Ride") == nil)
