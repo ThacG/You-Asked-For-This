@@ -204,6 +204,9 @@ function Kit.press(parent: Instance, words: string, x: number, y: number, w: num
 	return {
 		base = base, key = key, face = face,
 		set = function(now: boolean, text: string?, paint: Color3?)
+			if on ~= now then
+				key:SetAttribute("Off", if now then nil else os.clock()) -- since when it is greyed out, see ClickController
+			end
 			on, plain = now, if now then paint or color else CUT.Grey
 			key.Text = text or key.Text
 			key.TextTransparency, key.TextColor3 = if now then 0 else 0.4, if now then ink else CUT.Ink
@@ -265,6 +268,7 @@ function Kit.tabs(parent: Instance, x: number, y: number, list: { { id: string, 
 	for _, tab in list do
 		at += tab.gap or 0
 		local key = make("TextButton", { Name = tab.id, Position = UDim2.fromOffset(x, at), Size = UDim2.fromOffset(142, 58), BackgroundTransparency = 1, AutoButtonColor = false, Text = "", SelectionImageObject = Kit.halo() }, parent)
+		key:SetAttribute("Sfx", "TabPull")
 		local piece = Kit.piece(key, "Tab", 0, 3, 122, 50, tab.color, 0, 3, 4)
 		local label = Kit.text(piece.face, tab.name, 0, 0, 0, 0, 19, CUT.Ink, Enum.TextXAlignment.Center, Kit.COMIC)
 		label.Position, label.Size, label.TextWrapped, label.TextTruncate = UDim2.fromOffset(18, 1), UDim2.new(1, -22, 1, 0), false, Enum.TextTruncate.None
@@ -334,6 +338,9 @@ function Kit.note(parent: Instance, x: number, y: number, w: number): (words: st
 		said += 1
 		local mine = said
 		label.Text, label.TextSize = words, Kit.size(words, w - 24, 17)
+		if not good then
+			script.Parent:SetAttribute("Refused", said + os.clock()) -- heard by ClickController
+		end
 		note.face.ImageColor3 = if good then CUT.Pine else CUT.Red
 		note.face.BackgroundColor3, note.base.Visible = note.face.ImageColor3, true
 		task.delay(3, function()
@@ -354,6 +361,7 @@ function Kit.close(parent: Instance, x: number, y: number, act: () -> ()): TextB
 		local bar = Kit.box(face, 22, 22, 28, 7, CUT.Ink, 3)
 		bar.AnchorPoint, bar.Rotation = Vector2.new(0.5, 0.5), turn
 	end
+	key:SetAttribute("Sfx", "") -- the screen makes its own noise when it is put away
 	key.Activated:Connect(act)
 	return key
 end

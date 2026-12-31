@@ -110,11 +110,13 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 		clip.AnchorPoint, clip.Rotation = Vector2.new(0.5, 0.5), 9
 		local value = Kit.text(base, "", LEFT + 278, 0, 76, ROW, 21, CUT.Ink, CENTER, Kit.COMIC)
 		local key = make("TextButton", { Name = setting.id, Position = UDim2.fromOffset(LEFT - 6, 3), Size = UDim2.fromOffset(282, ROW - 6), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, SelectionImageObject = Kit.halo() }, base)
+		key:SetAttribute("Sfx", "") -- the clip ticks along the ruler instead
 		key.NextSelectionLeft, key.NextSelectionRight = key, key -- left and right move the clip
 		local function put(new: number)
 			local clean = Settings.clean(setting.id, new)
 			if clean ~= nil and clean ~= data.read(setting.id) then
 				change(setting.id, clean)
+				script.Parent:SetAttribute("Slid", clean) -- heard by ClickController
 				explain(setting)
 				draw()
 			end
@@ -185,6 +187,7 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 				end
 			end)
 			press.key.Name = `{setting.id}{i}`
+			press.key:SetAttribute("Sfx", if setting.kind == "Switch" then (if option.value then "SwitchOn" else "SwitchOff") else "PencilTick")
 			watch(press.key, setting)
 			all[i] = { press = press, ring = Kit.circle(press.key), option = option }
 		end

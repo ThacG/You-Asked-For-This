@@ -45,7 +45,7 @@
           },
           "Icons": {
             "$path": "src/lobby/client/Icons.luau"
-          },
+          }, "Faces": { "$path": "src/lobby/client/Faces.luau" },
           "SettingsView": {
             "$path": "src/lobby/client/SettingsView.luau"
           },

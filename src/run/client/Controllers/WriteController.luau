@@ -104,6 +104,7 @@ local function buildForm()
 			roll(cell)
 		end);
 		(dice.Parent :: Frame).Name = "Dice"
+		dice:SetAttribute("Sfx", "") -- it rattles by itself, see roll
 		local pips = {}
 		for p = 1, 9 do
 			pips[p] = box(dice, 9 + (p - 1) % 3 * 12, 6 + math.floor((p - 1) / 3) * 12, 8, 8, Hardware.INK, 4)
@@ -127,6 +128,7 @@ local function buildForm()
 	end
 	send = button(back, "HAND IT IN", 176, 0, 280, 50, Kit.MINT, Hardware.INK, 24, hand);
 	(send.Parent :: Frame).ZIndex = 4
+	send:SetAttribute("Sfx", "") -- see hand
 end
 
 -- Enter goes to the next empty blank, or hands the form in.

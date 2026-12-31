@@ -72,6 +72,7 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 			end
 		end)
 		key.key.Name = one.page
+		key.key:SetAttribute("Sfx", "PageFlip")
 		Icons.paper(key.face, one.icon, UDim2.new(0.5, 0, 0, 19), 34)
 		parts[i] = key
 	end
@@ -96,6 +97,7 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 			open((at - 1 + by) % #Index.Pages + 1)
 		end)
 		press.key.Name = if by > 0 then "Next" else "Before"
+		press.key:SetAttribute("Sfx", "PageFlip")
 		Icons.sign(press.face, "Back", UDim2.fromScale(0.5, 0.5), 20, CUT.Ink).Rotation = turn
 		return press
 	end
@@ -120,6 +122,9 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 				dark.Rotation = -2
 				Kit.text(dark, WORDS.Unknown, 0, 0, W - 34, H - 46, 26, CUT.White, CENTER, Kit.HAND)
 			elseif entry.kind ~= "I" and entry.kind ~= "T" and entry.kind ~= "M" then
+				if (entry.kind == "B" or entry.kind == "O") and Icons.being(cover, entry.of, UDim2.new(0.5, 0, 0, 38), 74) then
+					return
+				end
 				Icons.paper(cover, (ICONS :: any)[entry.kind], UDim2.new(0.5, 0, 0, 28), 44)
 				local label = Kit.text(cover, entry.name:upper(), 3, 47, W - 12, 26, Kit.size(entry.name, W - 14, 14, 2), CUT.Ink, CENTER, Kit.COMIC)
 				label.TextWrapped, label.TextTruncate = true, Enum.TextTruncate.None
@@ -206,7 +211,7 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 				local row = Mutations.Rows[entry.of]
 				table.insert(list, { WORDS.Worth, `x{row.times}` })
 				table.insert(list, { WORDS.Chance, `1 IN {Kit.money(math.floor(1 / row.chance + 0.5)):gsub("%$", "")}` })
-			else
+			elseif not ((entry.kind == "B" or entry.kind == "O") and Icons.being(large, entry.of, UDim2.fromScale(0.5, 0.5), 118)) then
 				Icons.paper(large, (ICONS :: any)[entry.kind], UDim2.fromScale(0.5, 0.5), 104)
 			end
 			table.insert(list, { (WORDS.Count :: any)[entry.kind], tostring(seen.count) })

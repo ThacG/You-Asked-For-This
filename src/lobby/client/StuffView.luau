@@ -131,6 +131,8 @@ function StuffView.new(gui: ScreenGui, act: Act): View
 		toggle(Pile.free)
 	end, nil, 0.8)
 	every.key.Name = "All"
+	dull.key:SetAttribute("Sfx", "SelectAll")
+	every.key:SetAttribute("Sfx", "SelectAll")
 	local trade = Kit.press(buy, WORDS.Sell, 10, 276, W - 20, 56, CUT.Coral, CUT.White, 27, function()
 		local _, numbers = Pile.sum(all or {}, picked)
 		if #numbers > 0 and not waiting then
@@ -178,6 +180,8 @@ function StuffView.new(gui: ScreenGui, act: Act): View
 		price.Text = if one then Kit.money(one.v) else ""
 		price.Position = UDim2.fromOffset(10, if sell then 169 else 199)
 		own.Visible, buy.Visible = not sell and one ~= nil, sell
+		lock.key:SetAttribute("Sfx", if one and one.lock then "PadlockOpen" else "PadlockShut")
+		shown.key:SetAttribute("Sfx", if one and one.s then "PinOut" else "PinIn")
 		lock.set(not waiting, if one and one.lock then WORDS.Unlock else WORDS.Lock, if one and one.lock then CUT.Sun else CUT.White)
 		shown.set(not waiting, if one and one.s then WORDS.Hide else WORDS.Show, if one and one.s then CUT.Sky else CUT.Leaf)
 		if sell then
@@ -214,6 +218,7 @@ function StuffView.new(gui: ScreenGui, act: Act): View
 			base = card.base, key = card.key,
 			bind = function(one: Pile.Thing)
 				mine = one
+				card.key:SetAttribute("Sfx", if sell then "PencilTick" else nil)
 				card.bind(one.k, ItemCard.price(one.v), one.m, { picked = sell and picked[one.i] == true, chosen = one.i == chosen, locked = one.lock == true, shown = one.s ~= nil, dim = sell and not Pile.free(one) })
 			end,
 			paint = function(one: Pile.Thing)

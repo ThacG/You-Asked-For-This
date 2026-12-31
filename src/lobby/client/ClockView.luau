@@ -125,6 +125,7 @@ function ClockView.new(gui: ScreenGui, act: Act): View
 		end
 	end, nil, -0.6)
 	punch.key.Name = "Punch"
+	punch.key:SetAttribute("Sfx", "") -- the machine is heard when the server has stamped, see TodayController
 
 	-- The sheet with the parcels
 	Kit.scraps(panel, WORDS.Title, 96, 10, 50)
@@ -132,13 +133,15 @@ function ClockView.new(gui: ScreenGui, act: Act): View
 	Kit.art(panel, "Pin", 546, 62, 24, 30)
 	Kit.marker(panel, WORDS.Heading, 372, 92, 168, 36, 24, CUT.Leaf)
 	local today = Kit.text(panel, "", 548, 95, 194, 30, 21, CUT.Ink, RIGHT, Kit.COMIC)
-	local parcels: { { key: TextButton, box: ImageLabel, gone: ImageLabel, tick: Frame, tag: Kit.Piece, words: TextLabel, glow: Frame, reward: TextLabel } } = {}
+	local parcels: { { key: TextButton, box: ImageLabel, gone: ImageLabel, tick: Frame, tag: Kit.Piece, words: TextLabel, glow: Frame, reward: TextLabel, inside: Frame } } = {}
 	for i = 1, 8 do
 		local x, y = 368 + (i - 1) % 4 * 96, 134 + (i - 1) // 4 * 122
 		local key = make("TextButton", { Name = `Parcel{i}`, Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(90, 116), BackgroundTransparency = 1, AutoButtonColor = false, Text = "", SelectionImageObject = Kit.halo() }, panel)
+		key:SetAttribute("Sfx", "")
 		local glow = Kit.box(key, 6, 4, 78, 78, CUT.Sun, 39)
 		glow.BackgroundTransparency, glow.Visible = 0.35, false
 		local box = Icons.paper(key, "Box", UDim2.fromOffset(45, 43), 78)
+		local inside = make("Frame", { Name = "Inside", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, key)
 		local gone = Icons.paper(key, "Spill", UDim2.fromOffset(45, 43), 78)
 		gone.ImageTransparency, gone.Visible = 0.35, false
 		local tick = Icons.sign(key, "Tick", UDim2.fromOffset(45, 43), 38, CUT.Pine)
@@ -153,7 +156,7 @@ function ClockView.new(gui: ScreenGui, act: Act): View
 				act.parcel(i)
 			end
 		end)
-		parcels[i] = { key = key, box = box, gone = gone, tick = tick, tag = tag, words = words, glow = glow, reward = reward }
+		parcels[i] = { key = key, box = box, gone = gone, tick = tick, tag = tag, words = words, glow = glow, reward = reward, inside = inside }
 	end
 	local groove = Kit.box(panel, 374, 384, 366, 18, CUT.White, 9)
 	make("UIStroke", { Color = CUT.Ink, Thickness = 3 }, groove)
@@ -204,6 +207,13 @@ function ClockView.new(gui: ScreenGui, act: Act): View
 		end
 		if rewarded ~= now.rewards then
 			rewarded = now.rewards
+			for i, one in parcels do
+				local reward = if now.parcels[i] then now.parcels[i].reward else nil
+				one.inside:ClearAllChildren()
+				if reward and reward.supplies then
+					picture(one.inside, reward, 45, 38, 40)
+				end
+			end
 			for i, day in days do
 				local reward = now.rewards[i]
 				day.inside:ClearAllChildren()
@@ -215,7 +225,8 @@ function ClockView.new(gui: ScreenGui, act: Act): View
 					else
 						picture(day.inside, reward, if i == 7 then 68 else 32, 43, 44)
 					end
-					day.words.Text = if reward.money > 0 then Kit.money(reward.money) else ""
+					local _, supplies = next(reward.supplies or {})
+					day.words.Text = if reward.money > 0 then Kit.money(reward.money) elseif supplies then `{supplies} x` else ""
 				end
 			end
 		end
@@ -237,7 +248,14 @@ function ClockView.new(gui: ScreenGui, act: Act): View
 				one.tag.face.BackgroundColor3 = one.tag.face.ImageColor3
 				one.words.Text = if ready then WORDS.Open else WORDS.Minutes:format(parcel.need // 60)
 				one.words.TextColor3 = if ready then CUT.White else CUT.Ink
-				one.reward.Text = if open then "" elseif parcel.reward.money > 0 then Kit.money(parcel.reward.money) else ""
+				local _, supplies = next(parcel.reward.supplies or {})
+				one.inside.Visible = not open
+				one.reward.Text = if open then "" elseif parcel.reward.money > 0 then Kit.money(parcel.reward.money) elseif supplies then `{supplies} x` else ""
+				if ready then
+					one.key:SetAttribute("Off", nil)
+				elseif not one.key:GetAttribute("Off") then
+					one.key:SetAttribute("Off", os.clock())
+				end
 			end
 		end
 		clock(now.left, now.played)

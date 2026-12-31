@@ -4,6 +4,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Common = ReplicatedStorage:WaitForChild("Common")
 local Shop = require(Common:WaitForChild("Shop"))
+local Faces = require(script.Parent:WaitForChild("Faces")) :: { string }
 local Kit = require(script.Parent:WaitForChild("Kit"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 
@@ -82,6 +83,18 @@ end
 function Icons.face(picture: ImageLabel, face: string)
 	local i = (table.find(FACES, face) or 1) - 1
 	picture.ImageRectOffset = Vector2.new(i % 3 * 340, i // 3 * 340)
+end
+
+-- A monster or something to catch, cut out of paper. Nothing if it has no portrait yet.
+function Icons.being(parent: Instance, id: string, at: UDim2, size: number): ImageLabel?
+	local i = table.find(Faces, id)
+	if not i then
+		return nil
+	end
+	local item = Kit.art(parent, `Faces{(i - 1) // 64 + 1}`, 0, 0, size, size)
+	item.AnchorPoint, item.Position, item.ZIndex = Vector2.new(0.5, 0.5), at, 2
+	item.ImageRectSize, item.ImageRectOffset = Vector2.new(128, 128), Vector2.new((i - 1) % 8 * 128, (i - 1) % 64 // 8 * 128)
+	return item
 end
 
 -- What each award shows in the middle of its rosette, and the colour of the ribbon.

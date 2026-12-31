@@ -11,6 +11,7 @@ local Career = require(Client:WaitForChild("Career"))
 local ClockView = require(Client:WaitForChild("ClockView"))
 local HudView = require(Client:WaitForChild("HudView"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Click = require(Client:WaitForChild("Shared"):WaitForChild("ClickController"))
 
 local HudController = {}
 local me = Players.LocalPlayer
@@ -63,11 +64,17 @@ function HudController.Start()
 	end
 	me:GetAttributeChangedSignal("DailyDone"):Connect(daily)
 	daily()
+	local had = 0
 	while true do
 		local ready, next_ = me:GetAttribute("ClockReady"), me:GetAttribute("ClockNext")
-		hud.news("Clock", type(ready) == "number" and ready > 0)
+		local parcels = if type(ready) == "number" then ready else 0
+		if parcels > had and me:GetAttribute("OfficeScreen") == nil and not me:GetAttribute("InCinematic") then
+			Click.Say("ParcelReady")
+		end
+		had = parcels
+		hud.news("Clock", parcels > 0 or me:GetAttribute("ClockPunch") == true)
 		local wait_ = if type(next_) == "number" then next_ - workspace:GetServerTimeNow() else 0
-		hud.clock(if type(ready) == "number" and ready > 0 then OfficeText.Hud.Ready elseif wait_ > 0 then ClockView.span(wait_) else nil)
+		hud.clock(if parcels > 0 then OfficeText.Hud.Ready elseif wait_ > 0 then ClockView.span(wait_) else nil)
 		task.wait(1)
 	end
 end

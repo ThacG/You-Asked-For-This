@@ -1,8 +1,7 @@
 --!strict
 -- A sound for everything one can press, point at, type into or scroll, in the lobby and in runs. It finds the buttons by itself, so a new
 -- screen needs no extra work. A button that wants something else than a tap says so with the attribute Sfx: a name out of SETS or of the
--- sound list, or "" for silence, because its screen makes its own noise. The attribute Off marks a button that is greyed out.
-local GuiService = game:GetService("GuiService")
+-- sound list, or "" for silence, because its screen makes its own noise. The attribute Off says since when a button is greyed out.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -32,7 +31,7 @@ local last: { [string]: number } = {} -- which version came last, so that none c
 local ready: { [string]: AudioPlayer } = {} -- kept, so that a press is heard at once
 
 local function say(name: string, rest: number?)
-	if name == "" or not me:GetAttribute("Loaded") and me.PlayerGui:FindFirstChild("Loading") then
+	if name == "" then
 		return
 	end
 	local now = os.clock()
@@ -66,8 +65,12 @@ ClickController.Say = say
 
 local pressed = "" -- what the last press sounded like, so that a screen that opens with it does not talk over it
 local function button(item: GuiButton)
+	local function grey(): boolean -- a press that greys the button out itself still counts as a press
+		local since = item:GetAttribute("Off")
+		return type(since) == "number" and os.clock() - since > 0.1
+	end
 	local function near()
-		if item:GetAttribute("Sfx") ~= "" and item.Active ~= false and not item:GetAttribute("Off") and item.AbsoluteSize.X < 700 then
+		if not grey() and item.AbsoluteSize.X < 700 then
 			say("UiHover", 0.05)
 		end
 	end
@@ -79,7 +82,7 @@ local function button(item: GuiButton)
 	item.SelectionGained:Connect(near)
 	item.Activated:Connect(function()
 		local own = item:GetAttribute("Sfx")
-		pressed = if item:GetAttribute("Off") then "UiNo" elseif type(own) == "string" then own else "UiTap"
+		pressed = if grey() then "UiNo" elseif type(own) == "string" then own else "UiTap"
 		say(pressed)
 	end)
 end
@@ -150,8 +153,12 @@ function ClickController.Start()
 	me:GetAttributeChangedSignal("PartyForm"):Connect(function()
 		say(if me:GetAttribute("PartyForm") then "ClipboardOpen" else "UiClose")
 	end)
-	GuiService.MenuOpened:Connect(function()
-		moved = -1
+	local client = script.Parent.Parent
+	client:GetAttributeChangedSignal("Refused"):Connect(function()
+		say("ErrorRip", 0.2)
+	end)
+	client:GetAttributeChangedSignal("Slid"):Connect(function()
+		say("SliderTick", 0.05)
 	end)
 end
 

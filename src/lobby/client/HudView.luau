@@ -45,6 +45,9 @@ local function tile(parent: Instance, name: string, x: number, y: number, size: 
 	label.Name, label.ZIndex, label.TextTruncate = "Label", 3, Enum.TextTruncate.None
 	make("UIStroke", { Color = CUT.Ink, Thickness = 2.5 }, label)
 	local dot = Kit.box(press.base, size - 17, -7, 24, 24, CUT.Red, 12)
+	if name ~= "Invite" then
+		press.key:SetAttribute("Sfx", "") -- the screen that opens is heard instead
+	end
 	dot.Name, dot.Visible, dot.ZIndex = "New", false, 4
 	make("UIStroke", { Color = CUT.White, Thickness = 2.5 }, dot)
 	Kit.text(dot, "!", 0, 1, 24, 23, 19, CUT.White, CENTER, Kit.COMIC)
@@ -105,6 +108,7 @@ function HudView.new(gui: ScreenGui, open: (string) -> ()): View
 		Kit.box(top, x + 21, -30, 2, 42, CUT.Brown)
 		local press = Kit.press(top, "", x, 5, 44, 44, tag[3], CUT.Ink, 15, call(tag[1]), nil, if i % 2 == 0 then 2 else -2)
 		press.key.Name = tag[1]
+		press.key:SetAttribute("Sfx", "")
 		Icons.sign(press.face, tag[2], UDim2.fromScale(0.5, 0.5), 25, CUT.Ink, tag[3])
 		table.insert(pads, hint(press.face, tag[4], 26, 28))
 	end
@@ -123,6 +127,7 @@ function HudView.new(gui: ScreenGui, open: (string) -> ()): View
 	local leftScale = make("UIScale", {}, left)
 	local purse = Kit.press(left, "", 2, 0, 172, 44, CUT.White, CUT.Red, 25, call("Shop"), nil, -1)
 	purse.key.Name = "Money"
+	purse.key:SetAttribute("Sfx", "")
 	Icons.paper(purse.base, "Coins", UDim2.fromOffset(20, 20), 46)
 	purse.key.Position, purse.key.Size = UDim2.fromOffset(38, 0), UDim2.new(1, -42, 1, 0)
 	for i, one in { { "Shop", CUT.Sun, -1.5 }, { "Stuff", CUT.Orange, 1 }, { "Index", CUT.Leaf, 1 }, { "File", CUT.Sky, -1 } } :: { { any } } do

@@ -30,13 +30,14 @@ function DailyView.new(gui: ScreenGui, act: { close: () -> (), play: () -> () })
 	Kit.art(panel, "Clip", 188, 60, 96, 48)
 	Kit.scraps(panel, WORDS.Title, 32, 10, 40)
 	Kit.close(panel, 768, 4, act.close)
-	local lines: { TextLabel } = {}
+	local lines: { TextLabel }, pictures: { ImageLabel } = {}, {}
+	local drawn: { ImageLabel } = {} -- who it is today, over the plain pictures
 	for i, row in ROWS do
 		local y = 116 + (i - 1) * 70
 		local tile = Kit.piece(panel, "Scrap", 44, y, 58, 58, row[3], if i % 2 == 0 then 2 else -2, 3, 4)
-		Icons.paper(tile.face, row[2], UDim2.fromScale(0.5, 0.5), 50)
+		pictures[i] = Icons.paper(tile.face, row[2], UDim2.fromScale(0.5, 0.5), 50)
 		Kit.text(panel, (WORDS.Rows :: any)[row[1]], 118, y + 2, 200, 20, 16, CUT.Teal, LEFT, Kit.COMIC)
-		local line = Kit.text(panel, "", 118, y + 20, 312, 36, 25, CUT.Ink, LEFT, Kit.HAND)
+		local line = Kit.text(panel, "", 118, y + 20, 312, 36, 29, CUT.Ink, LEFT, Kit.HAND)
 		Kit.box(panel, 118, y + 57, 306, 2, hex("9DB8C0")).BackgroundTransparency = 0.35
 		lines[i] = line
 	end
@@ -49,7 +50,7 @@ function DailyView.new(gui: ScreenGui, act: { close: () -> (), play: () -> () })
 	Kit.text(panel, WORDS.Streak, 490, 134, 256, 20, 16, CUT.Teal, CENTER, Kit.COMIC)
 	local dots: { { ring: Frame, tick: Frame } } = {}
 	for i = 1, 7 do
-		local ring = Kit.box(panel, 489 + (i - 1) * 37, 158, 32, 32, CUT.White, 16)
+		local ring = Kit.box(panel, 494 + (i - 1) * 36, 158, 30, 30, CUT.White, 15)
 		make("UIStroke", { Color = CUT.Ink, Thickness = 2.5 }, ring)
 		local tick = Icons.sign(ring, "Tick", UDim2.fromScale(0.5, 0.5), 20, CUT.White)
 		dots[i] = { ring = ring, tick = tick }
@@ -65,6 +66,7 @@ function DailyView.new(gui: ScreenGui, act: { close: () -> (), play: () -> () })
 	local tries = Kit.text(panel, "", 640, 313, 102, 26, 21, CUT.Red, Enum.TextXAlignment.Right, Kit.COMIC)
 	local play = Kit.press(panel, WORDS.Play, 490, 372, 256, 64, CUT.Coral, CUT.White, 34, act.play, nil, -1)
 	play.key.Name = "Play"
+	play.key:SetAttribute("Sfx", "ContractStamp")
 	local say = Kit.note(panel, 176, 404, 470)
 
 	local function tick(seconds: number)
@@ -89,7 +91,18 @@ function DailyView.new(gui: ScreenGui, act: { close: () -> (), play: () -> () })
 			local twist = RunText.Twists[sheet.twist]
 			local problem = if twist then twist.name else sheet.twist
 			for i, words in { RunText.name(sheet.place), RunText.name(sheet.monster), `{task_}: {RunText.name(sheet.target)}`, problem:sub(1, 1):upper() .. problem:sub(2):lower() } do
-				lines[i].Text, lines[i].TextSize = words, Kit.size(words, 312, 25)
+				lines[i].Text, lines[i].TextSize = words, Kit.size(words, 312, 29)
+			end
+			for _, old in drawn do
+				old:Destroy()
+			end
+			table.clear(drawn)
+			for i, id in { [2] = sheet.monster, [3] = sheet.target } do
+				local being = Icons.being(pictures[i].Parent :: Instance, id, UDim2.fromScale(0.5, 0.5), 56)
+				pictures[i].Visible = being == nil
+				if being then
+					table.insert(drawn, being)
+				end
 			end
 			for i, dot in dots do
 				local on = i <= state.streak

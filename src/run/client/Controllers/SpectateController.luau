@@ -162,6 +162,7 @@ local function build()
 			step(if i == 1 then -1 else 1)
 		end)
 		arrow.base.Position, arrow.base.ZIndex = UDim2.fromOffset(if i == 1 then 38 else WIDE - 38, HIGH / 2), 3
+		arrow.face:SetAttribute("Sfx", "") -- see step
 		arrows[i] = arrow
 	end
 end

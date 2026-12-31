@@ -12,6 +12,7 @@ local ClockView = require(Client:WaitForChild("ClockView"))
 local DailyView = require(Client:WaitForChild("DailyView"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Ui = require(Client:WaitForChild("Ui"))
+local Click = require(Client:WaitForChild("Shared"):WaitForChild("ClickController"))
 
 local TodayController = {}
 local me = Players.LocalPlayer
@@ -49,6 +50,8 @@ local function startClock(): Frame
 			view.busy(false)
 			if answer.ok then
 				view.pop(number)
+				Click.Say(if number then "ParcelOpen" else "CardPunch")
+				task.delay(0.3, Click.Say, "RewardPop")
 				view.say(words:format(ClockView.words(answer.reward or { money = 0 })), true)
 			else
 				view.say(why(answer), false)
