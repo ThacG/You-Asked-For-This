@@ -1,5 +1,7 @@
 """Foot-centred dimensions and collision in studs. Generate both manifests together."""
 import json, math
+LIGHT=('RopeBarrier','PalmPot','CoatRack','PostcardRack','MarbleBust')                  # a bump knocks them over
+TALL=('GoldCoffin','PlateKnight','RocketExhibit','ToyShelf','GemCaseBlue','GemCaseRed')
 from pathlib import Path
 rows="""
 RexSkeleton 34 14 26 20000 0 25 265 270 23
@@ -53,7 +55,7 @@ for line in rows.strip().splitlines():
     if n=='HangingWhale': boxes=[[0,-4,5,9,28,8]]
     stone=n in 'GrandStairs MarbleColumn PillarTall MarbleBust RexSkeleton GemCluster GiantAmmonite'.split()
     wood=n in 'ReceptionDesk CoatRack ToyShelf PaintingLarge PaintingSmall LeatherBench'.split()
-    museum[n]=dict(size=[x,y,z],solid=boxes,weight='Fixed' if t>=8000 or 'Column' in n or n=='PillarTall' else 'Firm',material='Stone' if stone else 'Wood' if wood else 'Metal',colour='DCCAB2' if stone else '663727' if wood else 'B68A47',hides=False)
+    museum[n]=dict(size=[x,y,z],solid=boxes,weight='Fixed' if t>=8000 or 'Column' in n or n=='PillarTall' else 'Light' if n in LIGHT else 'Tall' if n in TALL else 'Firm',material='Stone' if stone else 'Wood' if wood else 'Metal',colour='DCCAB2' if stone else '663727' if wood else 'B68A47',hides=False)
     book[n]=dict(px=list(map(int,px)),turn=int(turn),height=12,most=t)
     book[n]['class']='hero' if t==20000 else 'normal' if t>=8000 or n in ('GoldCoffin','JackalStatue','PlateKnight','RocketExhibit','ReceptionDesk','LaserFrame') else 'small'
     if n in ('Ropes','HangingWhale','HallRoof','BrassWallLamp'): book[n]['hangs']=True

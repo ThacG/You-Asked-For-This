@@ -342,7 +342,7 @@ function ContractService.Load(newSheet: any)
 			end
 		end
 		local lift = if has("LowGravity") then Vector3.yAxis * math.min(RunConfig.FloatHeight, map.float or math.huge) else Vector3.zero
-		StorageService.Spawn(pick, math.floor(RunConfig.Loot[pick].value * RunConfig.depth(sheet.depth).reward + 0.5), map.place(Vector3.new(at.X, LootArt.height(pick) / 2 - 0.05, at.Z) + lift) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
+		StorageService.Spawn(pick, math.floor(RunConfig.Loot[pick].value * RunConfig.depth(sheet.depth).reward + 0.5), map.place(Vector3.new(at.X, math.max(0, at.Y - 1.1) + LootArt.height(pick) / 2 - 0.05, at.Z) + lift) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
 	end
 
 	StrikeService.Load(map)

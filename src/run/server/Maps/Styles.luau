@@ -12,6 +12,7 @@ export type Style = {
 	map: string, -- over the floor plan opposite the capsule
 	space: number?, -- how high the rooms are where gravity fails: a jump goes 21 studs up there, see pull in Places
 	puddles: number?, soft: boolean?, wobble: boolean?, -- soft: carpet. wobble: shift the pictures, so nobody sees the same stain in every room
+	brass: boolean?, full: number?, -- brass: one small lamp in a brass ring instead of four panels. full: the share of long walls with something on them
 	rock: boolean?, -- a cave: terrain grows over the walls, see Rock
 	tops: { string }?, -- outdoors: no ceiling, the lamps hang on wires, and these models stand on the walls
 	hang: { string }, at: { [string]: number }, -- what hangs on long walls, and how high
@@ -69,8 +70,8 @@ Styles.List = {
 	Museum = {
 		mood = "Museum", high = 17, open = { Wide = 13, Door = 9 }, names = true,
 		wall = { art = "PlaceSurfaceMuseumWall", wide = 17, color = "3E5F5A" }, floor = { art = "PlaceSurfaceMuseumFloor", wide = 16, high = 16, color = "C9BFAE" }, ceiling = { art = "PlaceSurfaceMansionCeiling", wide = 20, high = 20, color = "8C8474" },
-		edge = "C8BCA4", trim = "B08D45", glow = "FFF0D2", lamp = Vector3.new(6, 0.4, 6), exit = "GIFT SHOP", map = "PLEASE DO NOT TOUCH",
-		hang = { "GoldFrameA", "GoldFrameB", "GoldFrameA", "TribalMask", "MuseumBanner", "FossilSlab", "AlarmHorn" }, at = { GoldFrameA = 7, GoldFrameB = 7, TribalMask = 7.6, MuseumBanner = 9, FossilSlab = 6.4, AlarmHorn = 11 },
+		edge = "C8BCA4", trim = "B08D45", glow = "FFE2B0", lamp = Vector3.new(3, 0.5, 3), brass = true, full = 0.9, exit = "GIFT SHOP", map = "PLEASE DO NOT TOUCH",
+		hang = { "PaintingLarge", "BrassWallLamp", "PaintingSmall", "BrassWallLamp", "PaintingLarge" }, at = { PaintingLarge = 5.6, PaintingSmall = 6, BrassWallLamp = 8.4 },
 	},
 	Circus = {
 		mood = "Circus", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.2, tops = { "BigTop", "FlagTop", "WheelTop" },

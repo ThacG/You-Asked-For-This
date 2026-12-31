@@ -12,6 +12,7 @@ Nerve.Loss = {
 	Fire = 14,
 	Slip = 14,
 	Laser = 19,
+	Whale = 48,
 	Hunter = 20,
 	Flash = 16,
 	Net = 24,

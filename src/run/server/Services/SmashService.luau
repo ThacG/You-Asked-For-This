@@ -22,7 +22,7 @@ type Roof = { part: BasePart, rect: Smash.Rect }
 type Scene = {
 	map: any, state: Smash.State, falling: { Falling }, before: { [Player]: Vector3 }, clock: number,
 	fixtures: { Fixture }?, tops: { any }, roofs: { Roof }, open: { [string]: boolean }, edges: { [string]: Instance }, skies: { Vector3 },
-	fallen: { [number]: boolean }, chipped: number,
+	fallen: { [number]: boolean }, chipped: number, bays: { any }, whale: any?,
 }
 local scene: Scene?
 
@@ -87,7 +87,7 @@ function SmashService.Load(map: any, seed: number)
 		local x, z = toMap(part.Position)
 		table.insert(roofs, { part = part, rect = { x = x, z = z, w = part.Size.X, d = part.Size.Z } })
 	end
-	scene = { map = map, state = Smash.new(map.plan, map.layout, seed + 77), falling = {}, before = {}, clock = 0, tops = table.clone(map.tops or {}), roofs = roofs, open = {}, edges = {}, skies = {}, fallen = {}, chipped = 0 }
+	scene = { map = map, state = Smash.new(map.plan, map.layout, seed + 77), falling = {}, before = {}, clock = 0, tops = table.clone(map.tops or {}), roofs = roofs, open = {}, edges = {}, skies = {}, fallen = {}, chipped = 0, bays = table.clone(map.bays or {}), whale = map.whale }
 end
 
 -- Everything that is part of the building and not of a piece of furniture: walls, skirting, posters, lamps, ducts. Listed the first
@@ -308,6 +308,53 @@ function SmashService.Clear(x: number, z: number, radius: number)
 	end
 end
 
+-- Breaks something that hangs up there. Clients act it out like a piece of furniture.
+local function shatter(now: Scene, one: any)
+	local at = now.map.place(Vector3.new(one.x, 0, one.z)).Position
+	for _, part in one.home:GetChildren() do
+		if part:IsA("BasePart") then
+			part.CanCollide, part.CanQuery = false, false
+		end
+	end
+	one.home:SetAttribute("Kind", one.kind)
+	one.home:SetAttribute("At", at)
+	one.home:SetAttribute("Size", Vector3.new(math.max(one.w, one.d), 4, math.min(one.w, one.d)))
+	one.home:SetAttribute("Land", at)
+	one.home:SetAttribute("Way", Vector3.zero)
+	one.home:SetAttribute("How", "Burst")
+	one.home:SetAttribute("Broken", workspace:GetServerTimeNow())
+	task.delay(TIDY, one.home.ClearAllChildren, one.home)
+end
+
+-- The whale comes down. Clients let it drop, see SightsController, and it goes to pieces on the ground. landed: when it does.
+SmashService.WhaleFalls = 1.7 -- the ropes groan first, then it falls
+function SmashService.Whale(landed: ((x: number, z: number, reach: number) -> ())?): boolean
+	local now = scene
+	local whale = now and now.whale
+	if not now or not whale then
+		return false
+	end
+	now.whale = nil
+	whale.home:SetAttribute("Falls", workspace:GetServerTimeNow())
+	whale.home:SetAttribute("Drop", whale.high)
+	task.delay(SmashService.WhaleFalls, function()
+		if scene ~= now then
+			return
+		end
+		shatter(now, { home = whale.home, kind = "HangingWhale", x = whale.x, z = whale.z, w = 22, d = 38 })
+		SmashService.Crush(whale.x, whale.z, 13, 3)
+		if SmashService.Noise then
+			SmashService.Noise(now.map.place(Vector3.new(whale.x, 1, whale.z)).Position, 150)
+		end
+		local after = landed or SmashService.Landed
+		if after then
+			after(whale.x, whale.z, whale.reach)
+		end
+	end)
+	return true
+end
+SmashService.Landed = nil :: ((number, number, number) -> ())? -- set by whoever knows what is under it
+
 function SmashService.Open(x: number, z: number): boolean -- is there a hole in the roof up here?
 	return scene ~= nil and (scene.map.open or scene.open[`{x // TILE},{z // TILE}`] == true)
 end
@@ -317,6 +364,21 @@ function SmashService.Roof(x: number, z: number, size: number)
 	local now = scene
 	if now then
 		topple(now, x, z, size / 2)
+		for i = #now.bays, 1, -1 do -- the glass over the great hall, one bay at a time
+			local bay = now.bays[i]
+			if math.abs(bay.x - x) < (bay.w + size) / 2 - 1 and math.abs(bay.z - z) < (bay.d + size) / 2 - 1 then
+				table.remove(now.bays, i)
+				shatter(now, bay)
+				for cx = bay.x - bay.w / 2 + TILE / 2, bay.x + bay.w / 2, TILE do
+					for cz = bay.z - bay.d / 2 + TILE / 2, bay.z + bay.d / 2, TILE do
+						now.open[`{cx // TILE},{cz // TILE}`] = true
+					end
+				end
+				if now.whale and math.abs(bay.x - now.whale.x) < 40 and math.abs(bay.z - now.whale.z) < 40 then
+					SmashService.Whale() -- that was what it hung from
+				end
+			end
+		end
 	end
 	if now and #now.roofs == 0 and now.map.tops then -- only wires and lamps hang up there
 		local list = fixtures(now)

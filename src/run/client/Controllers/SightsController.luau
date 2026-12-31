@@ -769,6 +769,56 @@ local function burn(part: Instance)
 	end
 end
 
+-- The whale of the museum: its ropes groan, then it falls. When it lands, SmashController has it.
+type Whale = { starts: number, drop: number, parts: { BasePart }, frames: { CFrame }, fell: boolean }
+local whales: { [Instance]: Whale } = {}
+local GROAN, PULL = 0.8, 65
+local function whale(home: Instance)
+	local function falls()
+		local starts, list, frames = home:GetAttribute("Falls") :: number?, {}, {}
+		if not starts or whales[home] then
+			return
+		end
+		for _, part in home:GetChildren() do
+			if part:IsA("BasePart") then
+				table.insert(list, part)
+				table.insert(frames, part.CFrame)
+			end
+		end
+		if list[1] then
+			whales[home] = { starts = starts, drop = (home:GetAttribute("Drop") or 26) :: number, parts = list, frames = frames, fell = false }
+			Sfx.at(frames[1].Position, "CeilingCreak", 1, 160)
+		end
+	end
+	home:GetAttributeChangedSignal("Falls"):Connect(falls)
+	falls()
+end
+local function drops(t: number)
+	for home, one in whales do
+		local since = t - one.starts - GROAN
+		if since > 1.4 or not home.Parent or not one.parts[1].Parent then
+			whales[home] = nil
+			continue
+		end
+		local down = if since > 0 then math.min(one.drop, PULL / 2 * since * since) else 0
+		local tilt = if since > 0 then math.min(since, 0.9) * 0.16 elseif calm() then 0 else math.sin(t * 22) * 0.012
+		local middle = one.frames[1]
+		local move = CFrame.new(0, -down, 0) * middle * CFrame.Angles(tilt, 0, tilt * 0.5) * middle:Inverse()
+		for i, part in one.parts do
+			part.CFrame = move * one.frames[i]
+		end
+		if down >= one.drop and not one.fell then
+			one.fell = true
+			local ground = Vector3.new(middle.X, floorY(), middle.Z)
+			Sfx.at(ground, "DinosaurCrash", 1, 260, 0.8)
+			for i = 1, 6 do
+				local turn = i * math.pi / 3
+				Props.puffs(ground + Vector3.new(math.cos(turn) * 9, 1, math.sin(turn) * 9), 4, 2)
+			end
+		end
+	end
+end
+
 local function enter(new: Instance)
 	if new.Name == "ContractMap" and new ~= map then
 		drain()
@@ -814,6 +864,10 @@ function SightsController.Start()
 			lake = nil
 		end
 	end)
+	CollectionService:GetInstanceAddedSignal("HangingWhale"):Connect(whale)
+	for _, item in CollectionService:GetTagged("HangingWhale") do
+		whale(item)
+	end
 	CollectionService:GetInstanceAddedSignal("PlaceGadget"):Connect(gadget)
 	for _, item in CollectionService:GetTagged("PlaceGadget") do
 		task.spawn(gadget, item)
@@ -838,6 +892,7 @@ function SightsController.Start()
 		fly(t)
 		sail(t)
 		hearken(t, dt)
+		drops(t)
 	end)
 end
 

@@ -18,7 +18,7 @@ Places.List = {
 	-- The sea comes in: everybody wades, a board makes you quick, and it leaves something behind. deep: studs. gifts: things in the sand.
 	Beach = { only = "Tide", sea = -2, least = 8, first = 24, warn = 4, rise = 3, lasts = 12, every = 46, deep = 2.4, wade = 0.6, ride = 1.7, drag = 0.55, gifts = 2 },
 	-- Beams in doorways. Low ones to jump over, tall ones that blink. reach: how close to a beam counts. off: how long a fuse box helps.
-	Museum = { only = "Lasers", count = 6, apart = 44, share = 0.6, low = 1.7, blink = 3.2, on = 1.7, reach = 0.7, hurts = 8, loud = 130, again = 4, off = 16, rest = 34 },
+	Museum = { only = "Lasers", count = 6, apart = 44, share = 0.6, low = 1.7, blink = 3.2, on = 1.7, reach = 0.7, hurts = 8, loud = 130, again = 4, off = 16, rest = 34, whale = 30, flat = 7 }, -- whale: what it does to whoever stands under it. flat: how long a hunter stays down
 	-- Get in, and it fires you over the walls to another one. high: the top of the way. squash: whoever stands this close to where you land is stunned.
 	Circus = { only = "Cannons", least = 6, apart = 40, fuse = 1.2, flight = 2.3, high = 40, rest = 9, squash = 7, stun = 5, loud = 70 },
 	-- Throws what you hold to the capsule doors. It lands loudly.

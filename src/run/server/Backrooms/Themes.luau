@@ -3,13 +3,14 @@
 --   inner    walls inside the room: "Grid", "Corner", "Split", "Stub" or "Blank", see Maze.inner
 --   sets     one of these is picked: { kind, u, v, quarter turns, force? }. u runs along the longer side. force: may stand in the walkway
 --   sides    one of these stands along every wall without an opening: { kind, along, quarter turns?, away from the wall? }
+--   great    a hall that looks the same every time, turned so that its back is a wall without an opening: { kind, u, v from that wall, quarter turns?, may be left out? }
 --   corners  these fill corners that are still free, with this chance
 -- A quarter turn of 0 looks along v, or into the room for a side. Whatever does not fit is left out.
 -- A room with a hide in it needs nothing here: a piece called SchoolLocker is one, see PlaceService.
 local Themes = {}
 
 export type Piece = { any }
-export type Room = { name: string, inner: string?, sets: { { Piece } }?, sides: { { Piece } }?, corners: { string }?, chance: number? }
+export type Room = { name: string, inner: string?, sets: { { Piece } }?, sides: { { Piece } }?, great: { Piece }?, corners: { string }?, chance: number? }
 export type Theme = { id: string, rooms: { [string]: Room }, levers: boolean? }
 
 -- The same piece several times along u.
@@ -164,21 +165,25 @@ Themes.List = {
 	} },
 	-- Beams go into its doorways, see Gadgets.beams, so nothing heavy stands right beside them.
 	Museum = { id = "Museum", rooms = {
-		Entrance = { name = "TICKET HALL", sets = { { { "Pillar", -20, 2, 0, true }, { "Pillar", 20, 2, 0, true }, { "TicketDesk", 38, -14, 0 }, { "InfoStand", 28, -17, 0 }, { "MuseumBench", -36, -17, 0 }, { "BustPlinth", -28, -17, 0 }, { "BustPlinth", -46, -17, 0 } } }, sides = { { { "VelvetRope", -4 }, { "BustPlinth", 4 } } }, corners = { "BustPlinth", "InfoStand" }, chance = 0.9 },
-		Corridor = { name = "LONG GALLERY", sides = { { { "BustPlinth", -14 }, { "MuseumBench", -5 }, { "BustPlinth", 4 }, { "VaseStand", 10 }, { "GlassCase", 15 } }, { { "LongCase", -10 }, { "VaseStand", -1 }, { "LongCase", 9 } }, { { "PictureWall", -8 }, { "MuseumBench", 6 }, { "BustPlinth", 14 } } } },
-		Hall = { name = "DINOSAUR HALL", inner = "Corner", sets = { { { "DinoBones", 0, 0, 0 }, { "VelvetRope", 0, -7, 0 }, { "VelvetRope", 0, 7, 0 }, { "LongCase", 0, -33, 0 }, { "MuseumBench", 0, 33, 2 } }, { { "MammothModel", 0, 0, 0 }, { "VelvetRope", 0, -7, 0 }, { "VelvetRope", 0, 7, 0 }, { "LongCase", 33, 0, 3 }, { "MuseumBench", -33, 0, 1 } } }, sides = { { { "PictureWall", 0 } }, { { "GlassCase", -6 }, { "InfoStand", 0 }, { "GlassCase", 6 } } }, corners = { "GlassCase", "BustPlinth" }, chance = 0.7 },
-		Waiting = { name = "SPACE HALL", sets = { join(COLUMNS, { { "RocketModel", 0, 0, 0 }, { "GreatGlobe", -9, 0, 0 }, { "MeteorStand", 9, 0, 0 }, { "MuseumBench", 0, -33, 0 }, { "LongCase", 0, 33, 2 } }) }, sides = { { { "MeteorStand", -5 }, { "InfoStand", 1 }, { "MeteorStand", 7 } }, { { "PictureWall", 0 } } }, corners = { "GlassCase", "GreatGlobe" }, chance = 0.8 },
+		Entrance = { name = "TICKET HALL", sets = { { { "MarbleColumn", -20, 2, 0, true }, { "MarbleColumn", 20, 2, 0, true }, { "ReceptionDesk", 38, -9, 0 }, { "PalmPot", 26, -16, 0 }, { "LeatherBench", -36, -17.5, 0 }, { "PalmPot", -28, -16, 0 }, { "CoatRack", -47, -17.5, 0 } } }, sides = { { { "RopeBarrier", -4 }, { "MarbleBust", 3 } }, { { "CoatRack", -4 }, { "PalmPot", 4 } } }, corners = { "PalmPot", "MarbleBust" }, chance = 0.9 },
+		Corridor = { name = "LONG GALLERY", sides = { { { "MarbleBust", -14 }, { "LeatherBench", -6 }, { "MarbleBust", 2 }, { "PalmPot", 11 } }, { { "GemCaseBlue", -12 }, { "TuskStand", -3 }, { "GemCaseRed", 8 } }, { { "PictureWall", -8 }, { "LeatherBench", 6 }, { "MarbleBust", 14 } } } },
+		Hall = { name = "GREAT HALL", great = {
+			{ "GrandStairs", 0, 13.65 }, { "RexSkeleton", 0, 49 }, { "PillarTall", -35.6, 4.4 }, { "PillarTall", 35.6, 4.4 }, { "PillarTall", -35.6, 75.6 }, { "PillarTall", 35.6, 75.6 },
+			{ "RopeBarrier", -8.4, 59.5, 0, true }, { "RopeBarrier", 0, 59.5, 0, true }, { "RopeBarrier", 8.4, 59.5, 0, true }, { "PalmPot", -26, 25, 0, true }, { "PalmPot", 26, 25, 0, true },
+			{ "LeatherBench", -37.6, 40, 1, true }, { "LeatherBench", 37.6, 40, 3, true }, { "GiantAmmonite", 0, 77.4, 2, true }, { "PalmPot", -28, 75.6, 0, true }, { "PalmPot", 28, 75.6, 0, true },
+		} },
+		Waiting = { name = "SPACE HALL", sets = { { { "MarbleColumn", -20, -20, 0, true }, { "MarbleColumn", 20, -20, 0, true }, { "MarbleColumn", -20, 20, 0, true }, { "MarbleColumn", 20, 20, 0, true }, { "RocketExhibit", 0, 0, 0 }, { "RingedGlobe", -9, 0, 0 }, { "GiantAmmonite", 9, 0, 0 }, { "RopeBarrier", 0, 6, 0 }, { "LeatherBench", 0, -33, 0 }, { "GemCluster", 0, 33, 2 } } }, sides = { { { "GemCluster", -6 }, { "RingedGlobe", 6 } }, { { "RocketExhibit", -5 }, { "MarbleBust", 3 } } }, corners = { "RingedGlobe", "GemCaseBlue", "PalmPot" }, chance = 0.8 },
 		Office = { name = "CLOSED WING", inner = "Grid" },
-		Cubicles = { name = "PAINTINGS", sets = { join(rows("PictureWall", 0, 0, -15, 15), { { "MuseumBench", 0, 0, 1, true } }) }, sides = { { { "PictureWall", 0 } }, { { "BustPlinth", -6 }, { "BustPlinth", 0 }, { "BustPlinth", 6 } } }, corners = { "VaseStand", "BustPlinth" }, chance = 0.7 },
-		Archive = { name = "THE ARCHIVE", sets = { double("ArtCrates", 5.6, -15, -8, 8, 15) }, corners = { "ArtCrates", "StoneIdol" }, chance = 0.7 },
-		Meeting = { name = "EGYPT", sets = { { { "Sarcophagus", -9, 0, 0, true }, { "Sarcophagus", 0, 0, 0, true }, { "Sarcophagus", 9, 0, 0, true } } }, sides = { { { "StoneIdol", 0 } }, { { "GlassCase", -5 }, { "VaseStand", 1 }, { "GlassCase", 7 } } }, corners = { "VaseStand", "StoneIdol" }, chance = 0.7 },
-		Kitchen = { name = "MUSEUM CAFE", sets = { { { "TicketDesk", 0, 0, 0, true } } }, sides = { { { "MuseumBench", 0 } }, { { "GiftShelf", 0 } } }, corners = { "VaseStand", "InfoStand" }, chance = 0.8 },
-		Copy = { name = "GIFT SHOP", sets = { { { "TicketDesk", 0, 0, 0, true } } }, sides = { { { "GiftShelf", 0 } } }, corners = { "GreatGlobe", "ArtCrates" }, chance = 0.8 },
-		Payroll = { name = "THE CURATOR", sets = { { { "GreatGlobe", 0, 0, 0, true } } }, sides = { { { "GiftShelf", 0 } }, { { "PictureWall", 0 } } }, corners = { "BustPlinth", "GlassCase" }, chance = 0.9 },
-		Annex = { name = "MASKS", inner = "Stub", sides = { { { "TotemPole", -6 }, { "TotemPole", 0 }, { "TotemPole", 6 } } }, corners = { "TotemPole", "GlassCase", "VaseStand" }, chance = 0.9 },
-		Partition = { name = "ROMAN ROOMS", inner = "Split", sides = { { { "BustPlinth", -9 }, { "Sarcophagus", -2 }, { "BustPlinth", 5 } }, { { "LongCase", -4 }, { "VaseStand", 5 } } }, corners = { "BustPlinth", "VaseStand" }, chance = 0.7 },
-		Storage = { name = "THE VAULT", sides = { { { "ArtCrates", -7 }, { "ArtCrates", 0 }, { "ArtCrates", 7 } } }, corners = { "ArtCrates" }, chance = 1 },
-		Server = { name = "RESTORATION", sides = { { { "GiftShelf", 0 } } }, corners = { "ArtCrates" }, chance = 1 },
+		Cubicles = { name = "PAINTINGS", sets = { join(rows("PictureWall", 0, 0, -15, 15), { { "LeatherBench", 0, 0, 1, true } }) }, sides = { { { "LeatherBench", 0 } }, { { "MarbleBust", -8 }, { "MarbleBust", 8 } } }, corners = { "PalmPot", "MarbleBust" }, chance = 0.7 },
+		Archive = { name = "THE ARCHIVE", sets = { double("ArtCrates", 5.6, -15, -8, 8, 15) }, corners = { "ArtCrates", "TuskStand" }, chance = 0.7 },
+		Meeting = { name = "EGYPT", sets = { { { "GoldCoffin", 0, 0, 0, true }, { "JackalStatue", -9, 0, 0, true }, { "JackalStatue", 9, 0, 0, true } } }, sides = { { { "JackalStatue", -5 }, { "JackalStatue", 5 } }, { { "GoldCoffin", -5 }, { "PalmPot", 1.5 }, { "JackalStatue", 7 } } }, corners = { "PalmPot", "JackalStatue" }, chance = 0.7 },
+		Kitchen = { name = "MUSEUM CAFE", sets = { { { "ReceptionDesk", 0, 0, 0, true } } }, sides = { { { "LeatherBench", 0 } }, { { "PostcardRack", -5 }, { "PalmPot", 4 } } }, corners = { "PalmPot", "PostcardRack" }, chance = 0.8 },
+		Copy = { name = "GIFT SHOP", sets = { { { "PostcardRack", -4, 0, 0, true }, { "PostcardRack", 4, 0, 0, true } } }, sides = { { { "ToyShelf", -4 }, { "ToyShelf", 4 } } }, corners = { "RingedGlobe", "PostcardRack" }, chance = 0.8 },
+		Payroll = { name = "THE CURATOR", sets = { { { "TuskStand", 0, 0, 0, true } } }, sides = { { { "ToyShelf", 0 } }, { { "PictureWall", 0 } } }, corners = { "MarbleBust", "GemCaseRed" }, chance = 0.9 },
+		Annex = { name = "SIDE GALLERY", inner = "Stub", sides = { { { "PlateKnight", -7 }, { "PlateKnight", 0 }, { "PlateKnight", 7 } }, { { "TuskStand", -6 }, { "MarbleBust", 0 }, { "GiantAmmonite", 6 } }, { { "GemCaseRed", -7 }, { "GemCluster", 0 }, { "GemCaseBlue", 7 } }, { { "LeatherBench", 0 } }, { { "RingedGlobe", -5 }, { "RocketExhibit", 5 } } }, corners = { "PalmPot", "MarbleBust", "PlateKnight" }, chance = 0.9 },
+		Partition = { name = "ROMAN ROOMS", inner = "Split", sides = { { { "MarbleBust", -9 }, { "MarbleColumn", -2 }, { "MarbleBust", 5 } }, { { "TuskStand", -4 }, { "MarbleBust", 5 } } }, corners = { "MarbleBust", "PalmPot" }, chance = 0.7 },
+		Storage = { name = "THE VAULT", sides = { { { "GemCaseBlue", -7 }, { "GemCluster", 0 }, { "GemCaseRed", 7 } } }, corners = { "GemCaseBlue", "GemCaseRed" }, chance = 1 },
+		Server = { name = "RESTORATION", sides = { { { "GiantAmmonite", -6 }, { "ArtCrates", 4 } } }, corners = { "ArtCrates" }, chance = 1 },
 		Access = { name = "STAFF ONLY", inner = "Blank", corners = { "ArtCrates" }, chance = 0.4 },
 	} },
 	-- A piece called CircusCannon is one end of a flight, see Gadgets.

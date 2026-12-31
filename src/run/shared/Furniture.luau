@@ -99,6 +99,7 @@ Furniture.Glows = {
 	GraveLantern = { "FFB765", 24, 1.3 }, OfferingStone = { "6FF0C0", 12, 0.9 }, Chapel = { "FFC27A", 30, 1 },
 	LanternPost = { "FFC56B", 12, 0.8 }, MushroomRing = { "7CF5C4", 10, 0.6 },
 	DesertTent = { "FFC98A", 20, 1.1 }, MarketStallDesert = { "FFC98A", 18, 0.9 }, MarketStallBlue = { "FFC98A", 18, 0.9 }, PlaneFront = { "FFB870", 26, 1.2 }, PlaneTail = { "FFB870", 20, 0.9 },
+	GemCaseBlue = { "6FC8FF", 14, 1 }, GemCaseRed = { "FF7F8C", 14, 1 }, GemCluster = { "A56BFF", 16, 1.1 }, RocketExhibit = { "FFD9A0", 12, 0.7 }, RingedGlobe = { "9CC4FF", 12, 0.7 }, GoldCoffin = { "FFC56B", 14, 0.8 },
 	StationConsole = { "5FD0FF", 14, 0.8 }, HoloTable = { "5FD0FF", 18, 1 }, Reactor = { "6FFFC8", 28, 1.6 }, PlantRack = { "B07CFF", 18, 1 }, CryoPod = { "A8ECFF", 12, 0.7 },
 } :: { [string]: { any } }
 

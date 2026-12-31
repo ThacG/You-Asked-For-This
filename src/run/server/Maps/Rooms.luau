@@ -5,8 +5,10 @@
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Floor = require(script.Parent.Parent.Floor)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
+local Great = require(script.Parent.Great)
 local Lands = require(script.Parent.Parent.Open.Lands)
 local Maze = require(script.Parent.Parent.Backrooms.Maze)
 local Outdoors = require(script.Parent.Outdoors)
@@ -171,12 +173,18 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 
 	local shell = group("Shell")
 	local places: { Folder }, roofs: { Part } = {}, {}
+	local hall: Great.Hall? = nil -- only the museum has one
 	for _, room in plan.rooms do
 		local box = room.box
 		local home = group(room.kind)
 		places[room.id] = home
 		if not lake or lake.room ~= room.id then -- the bed of a lake is terrain
 			ground(block(home, "Floor", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, -0.6, box.z), if style.soft then TRIM else FLOOR, { Material = if style.soft then Enum.Material.Fabric else Enum.Material.SmoothPlastic }))
+		end
+		local back = (room :: any).great :: number?
+		if back then
+			hall = Great.Build(home, box, back, HIGH, { place = place, block = block, paper = paper }, Random.new(seed + 31), { edge = EDGE, trim = TRIM, glow = GLOW })
+			continue
 		end
 		local ceiling = block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, ROOF + 0.4, box.z), CEILING, { CastShadow = false })
 		if style.tops then -- nobody sees it, but nobody jumps over the trees
@@ -203,7 +211,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				end
 				local lamp: Part
 				for i, spot in SPOTS do
-					if style.rock and i ~= pick then -- one lantern on a rope, and no dead ones
+					if (style.rock or style.brass) and i ~= pick then -- one lantern on a rope, and no dead ones
 						continue
 					end
 					local at = Vector3.new(left + spot[1], (if style.tops then LAMPS - 1.8 else LAMPS - 0.02) - style.lamp.Y / 2, top + spot[2])
@@ -211,6 +219,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 						block(home, "Wire", Vector3.new(Maze.Cell, 0.12, 0.12), Vector3.new(left + Maze.Cell / 2, HIGH - 1.75, top + spot[2]), GONE, LOOSE)
 					end
 					local panel = block(home, if i == pick then "Lamp" else "DeadLamp", style.lamp, at, if i == pick then GLOW else GONE, { Material = if i == pick then Enum.Material.Neon else Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false })
+					if style.brass then
+						block(home, "LampCap", style.lamp + Vector3.new(0.9, 0, 0.9), at + Vector3.yAxis * 0.12, TRIM, { Material = Enum.Material.Metal, CanCollide = false, CanQuery = false, CastShadow = false })
+					end
 					if HIGH > LAMPS and i == pick then
 						block(home, "Rod", Vector3.new(0.18, HIGH - LAMPS, 0.18), Vector3.new(at.X, (HIGH + LAMPS) / 2, at.Z), GONE, LOOSE)
 					end
@@ -345,6 +356,34 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		home.Name, home.Parent, homes[i] = "Thing", places[thing.room], home
 		local model = if #look.models > 0 then look.models[random:NextInteger(1, #look.models)] else nil
 		local ready = model ~= nil and ShopDress.Has(model)
+		local row = if theme then Furniture.List[thing.kind] else nil
+		if thing.kind == "PictureWall" and theme then -- a piece of wall with a painting on both sides
+			local wide = thing.w > thing.d
+			local board = block(home, thing.kind, Vector3.new(if wide then 14 else 1.4, 11, if wide then 1.4 else 14), Vector3.new(thing.x, 5.4, thing.z), EDGE)
+			paper(board, wide, 11)
+			block(home, "Skirting", board.Size * Vector3.new(1, 0, 1) + Vector3.new(0.24, 0.9, 0.24), Vector3.new(thing.x, 0.35, thing.z), TRIM, LOOSE)
+			block(home, "Skirting", board.Size * Vector3.new(1, 0, 1) + Vector3.new(0.3, 0.5, 0.3), Vector3.new(thing.x, 11, thing.z), TRIM, LOOSE)
+			for _, side in { -1, 1 } do
+				local out = if wide then Vector3.new(0, 0, side) else Vector3.new(side, 0, 0)
+				Great.Paint(home, "PaintingLarge", place(Vector3.new(thing.x, 2.6, thing.z) + out) * CFrame.Angles(0, math.atan2(-out.X, out.Z), 0), random)
+			end
+			continue
+		elseif row and row.solids and #row.solids > 0 and thing.turn and ready then -- several boxes, so that people can climb it or walk under it
+			local at = place(Vector3.new(thing.x, -0.1, thing.z)) * CFrame.Angles(0, thing.turn, 0)
+			local first: Part? = nil
+			for i, solid in row.solids do
+				local box = block(home, if i == 1 then thing.kind else "Solid", Vector3.new(solid[4], solid[5], solid[6]), Vector3.zero, EDGE, { Transparency = 1, CastShadow = false })
+				box.CFrame = at * CFrame.new(solid[1], solid[2], solid[3])
+				first = first or box
+			end
+			ShopDress.Put(home, thing.kind, at)
+			local glow = Furniture.Glows[thing.kind]
+			if glow and first then
+				local shine = Instance.new("PointLight")
+				shine.Color, shine.Range, shine.Brightness, shine.Shadows, shine.Parent = Color3.fromHex(glow[1]), glow[2], glow[3], false, first
+			end
+			continue
+		end
 		local core = block(home, thing.kind, Vector3.new(thing.w, if thing.kind == "Pillar" then HIGH else thing.h, thing.d), Vector3.new(thing.x, (if thing.kind == "Pillar" then HIGH else thing.h) / 2 - 0.1, thing.z), if thing.kind == "Pillar" then EDGE else Color3.fromHex(look.color), { Transparency = if ready then 1 else 0, CastShadow = not ready })
 		local glow = if theme then Furniture.Glows[thing.kind] else nil
 		if glow then
@@ -454,7 +493,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 
 	-- A few things on long walls.
 	for _, rect in plan.walls do
-		if rect.z > 1 and math.max(rect.w, rect.d) >= 20 and random:NextNumber() < (if theme then 0.4 else 0.22) then
+		if rect.z > 1 and math.max(rect.w, rect.d) >= 20 and random:NextNumber() < (style.full or if theme then 0.4 else 0.22) then
 			local alongX, side = rect.w > rect.d, if random:NextInteger(0, 1) == 1 then 1 else -1
 			local name = style.hang[random:NextInteger(1, #style.hang)]
 			local off = random:NextNumber(-0.3, 0.3) * math.max(rect.w, rect.d)
@@ -470,7 +509,17 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			if not free then
 				continue
 			end
-			ShopDress.Put(shell, name, place(at) * CFrame.Angles(0, math.atan2(-into.X, into.Z), 0), nil, true)
+			local face = place(at) * CFrame.Angles(0, math.atan2(-into.X, into.Z), 0)
+			if string.find(name, "^Painting") then
+				Great.Paint(shell, name, face * CFrame.new(0, 0, 0.25), random)
+			elseif name == "BrassWallLamp" then
+				ShopDress.Put(shell, name, face * CFrame.new(0, 0, 1.45), nil, true)
+				local bulb = block(shell, "Bulb", Vector3.new(0.9, 1.2, 0.9), at + into * 1.5 + Vector3.yAxis * 1.4, GLOW, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
+				local light = Instance.new("PointLight")
+				light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 22, 0.8, GLOW, false, bulb
+			else
+				ShopDress.Put(shell, name, face, nil, true)
+			end
 			keep(at + into * 2.4, 5)
 		end
 	end
@@ -542,6 +591,15 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	for _, spot in plan.loot do
 		table.insert(loot, Vector3.new(spot.x, 1.1, spot.z))
 	end
+	if hall then
+		table.move(hall.loot, 1, #hall.loot, #loot + 1, loot)
+	end
+	Floor.set(if hall then hall.height else nil)
+	if hall then
+		folder.Destroying:Once(function()
+			Floor.set(nil)
+		end)
+	end
 	return {
 		folder = folder, place = place, loot = loot, plan = plan, layout = layout, homes = homes, roofs = roofs, tops = tops, open = style.tops ~= nil, top = HIGH,
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
@@ -549,6 +607,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		carve = if cave then cave.carve else nil,
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = HIGH - 3,
 		wall = if theme then nil else wall, -- only the offices move their walls
+		bays = if hall then hall.bays else nil, whale = if hall then hall.whale else nil,
 		id = id, gadgets = gadgets, gate = gate, rooms = places,
 	}
 end

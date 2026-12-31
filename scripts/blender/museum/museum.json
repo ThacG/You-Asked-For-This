@@ -422,7 +422,7 @@
     11.040000000000001
    ]
   ],
-  "weight": "Firm",
+  "weight": "Tall",
   "material": "Metal",
   "colour": "B68A47",
   "hides": false
@@ -464,7 +464,7 @@
     11.040000000000001
    ]
   ],
-  "weight": "Firm",
+  "weight": "Tall",
   "material": "Metal",
   "colour": "B68A47",
   "hides": false
@@ -485,7 +485,7 @@
     10.120000000000001
    ]
   ],
-  "weight": "Firm",
+  "weight": "Tall",
   "material": "Metal",
   "colour": "B68A47",
   "hides": false
@@ -590,7 +590,7 @@
     6.44
    ]
   ],
-  "weight": "Firm",
+  "weight": "Tall",
   "material": "Metal",
   "colour": "B68A47",
   "hides": false
@@ -611,7 +611,7 @@
     6.44
    ]
   ],
-  "weight": "Firm",
+  "weight": "Tall",
   "material": "Metal",
   "colour": "B68A47",
   "hides": false
@@ -695,7 +695,7 @@
     3.68
    ]
   ],
-  "weight": "Firm",
+  "weight": "Light",
   "material": "Metal",
   "colour": "B68A47",
   "hides": false
@@ -716,7 +716,7 @@
     7.36
    ]
   ],
-  "weight": "Firm",
+  "weight": "Light",
   "material": "Metal",
   "colour": "B68A47",
   "hides": false
@@ -749,7 +749,7 @@
     7.36
    ]
   ],
-  "weight": "Firm",
+  "weight": "Light",
   "material": "Wood",
   "colour": "663727",
   "hides": false
@@ -770,7 +770,7 @@
     6.44
    ]
   ],
-  "weight": "Firm",
+  "weight": "Light",
   "material": "Metal",
   "colour": "B68A47",
   "hides": false
@@ -791,7 +791,7 @@
     8.280000000000001
    ]
   ],
-  "weight": "Firm",
+  "weight": "Tall",
   "material": "Wood",
   "colour": "663727",
   "hides": false
@@ -812,7 +812,7 @@
     6.808000000000001
    ]
   ],
-  "weight": "Firm",
+  "weight": "Light",
   "material": "Stone",
   "colour": "DCCAB2",
   "hides": false

@@ -610,7 +610,7 @@ local function guard(room: Room, links: { Link }, walls: { Rect }, body: number,
 end
 
 -- Puts the furniture of a theme into the rooms. A piece that would block a way, a lever or another piece is left out.
-local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { Rect }, moving: number, theme: Themes.Theme): { Thing }
+local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { Rect }, moving: number, theme: Themes.Theme): { Thing }?
 	local things: { Thing } = {}
 	for _, room in rooms do
 		local role, box = theme.rooms[room.kind], room.box
@@ -656,6 +656,25 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 			end
 		end
 		local DIRS = { [0] = { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } }
+		if role.great then
+			local turns, back = shuffle(random, { 0, 1, 2, 3 }), nil :: number?
+			for _, quarter in turns do
+				local way, free = DIRS[quarter], true
+				for _, u in { -20, 20 } do
+					free = free and not open[(box.z - way[2] * 40 + way[1] * u) * 400 + box.x - way[1] * 40 + way[2] * u]
+				end
+				back = back or (if free then quarter else nil)
+			end
+			if not back then
+				return nil
+			end
+			(room :: any).great = back -- the way its back wall looks, see Great
+			local way = DIRS[back]
+			for _, piece in role.great :: { any } do
+				local u, v, face = piece[2], piece[3] - 40, DIRS[(back + (piece[4] or 0)) % 4]
+				add(piece[1], box.x + way[1] * v + way[2] * u, box.z + way[2] * v + way[1] * u, face[1], face[2], not piece[5])
+			end
+		end
 		if role.sets then
 			for _, piece in role.sets[random:NextInteger(1, #role.sets)] do
 				local way = DIRS[piece[4] % 4]
@@ -916,6 +935,9 @@ function Maze.attempt(seed: number, try: number, theme: Themes.Theme?): (Plan?, 
 	end
 	local walls = shell(board, links)
 	local things = if theme then dress(random, board.rooms, links, walls, #shifts, theme) else furnish(random, board.rooms, links, walls)
+	if not things then
+		return nil, "no wall for the great hall"
+	end
 	local plan: Plan = {
 		seed = seed, tries = try, rooms = board.rooms, links = links, walls = walls, things = things,
 		shifts = shifts, loot = {}, food = {}, hides = {},

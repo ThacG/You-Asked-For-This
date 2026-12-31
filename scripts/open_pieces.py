@@ -9,7 +9,7 @@ A model people can walk into has a block as well: the one box the planner sees. 
 import glob, json, os, sys
 
 here = os.path.dirname(os.path.abspath(__file__))
-PLACES = ("desert", "beach", "farm", "graveyard", "forest")
+PLACES = ("desert", "beach", "farm", "graveyard", "forest", "museum")
 TOWN = os.path.join(here, "blender", "city", "town.json")
 HOMES = ("Diner", "LaunderetteHouse")                       # people walk in, so the planner has to see their walls
 

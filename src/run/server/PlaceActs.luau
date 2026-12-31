@@ -151,6 +151,35 @@ return function(tools: any): { [string]: any }
 				mark.Parent = now.map.folder
 				now.marks[i] = mark
 			end
+			local whale = now.map.whale
+			if whale then
+				local prompt = Instance.new("ProximityPrompt")
+				prompt.ObjectText, prompt.ActionText, prompt.HoldDuration = "WHALE ROPE", "Let go", 1
+				prompt.MaxActivationDistance, prompt.RequiresLineOfSight, prompt.Parent = 9, false, whale.lever
+				prompt.Triggered:Connect(function(player)
+					local root = Body.root(player)
+					if root and (root.Position - whale.lever.Position).Magnitude < 14 and SmashService.Whale() then
+						prompt.Enabled = false
+						whale.lever:SetAttribute("Pulled", true)
+						StateService.Tell(player, "WhaleGo")
+					end
+				end)
+				SmashService.Landed = function(x: number, z: number, reach: number)
+					for _, player in Players:GetPlayers() do
+						local root = Body.root(player)
+						if root then
+							local px, pz = tools.toMap(root.Position)
+							if (px - x) ^ 2 + (pz - z) ^ 2 < (reach - 3) ^ 2 and feet(player, root) < 9 then
+								tools.hit(player, now.row.whale, "Whaled")
+							end
+						end
+					end
+					CreatureService.Trip(x, z, reach + 4, now.row.flat, "Whale")
+				end
+			end
+		end,
+		unload = function()
+			SmashService.Landed = nil
 		end,
 		use = function(now: any, _: number, player: Player)
 			for i in now.spots do
