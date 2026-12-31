@@ -211,7 +211,7 @@ return function(run: any, server: any, shop: any, maze: any, part: { string }?):
 							stands += if not plan.corn.down[b] and gap < 15 ^ 2 then 1 else 0
 						end
 						check(one.thing == nil and foot[at(one.x, one.z)] and lies >= 4 and stands == 0, `{what}: no circle`)
-					elseif row.act == "Dig" then
+					elseif row.act == "Dig" or row.act == "Aurora" then
 						check(one.thing == nil and foot[at(one.x, one.z)], `{what}: something stands on it`)
 					else
 						local thing = plan.things[one.thing]

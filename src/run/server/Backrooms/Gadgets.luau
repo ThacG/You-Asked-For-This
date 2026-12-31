@@ -149,7 +149,7 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 					local x, z = thing.x + outX * thing.w / 2, thing.z + outZ * thing.d / 2
 					local box = plan.rooms[thing.room].box
 					local inside = math.abs(x + outX * STAND - box.x) < box.w / 2 and math.abs(z + outZ * STAND - box.z) < box.d / 2
-					if (inside or (only ~= "Fires" and only ~= "Tide" and only ~= "Siege")) and reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
+					if (inside or (only ~= "Fires" and only ~= "Tide" and only ~= "Siege" and only ~= "Cold")) and reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
 						table.insert(list, { kind = FURNITURE[only][2], x = x, z = z, outX = outX, outZ = outZ, room = thing.room, thing = i })
 						break
 					end
