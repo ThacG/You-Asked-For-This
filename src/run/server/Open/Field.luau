@@ -5,11 +5,13 @@
 --   pieces   the models, each with the numbers of its things
 --   litter   only looks. border: what stands around the land. homes: the safe buildings
 local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
+local Cold = require(game:GetService("ReplicatedStorage").Run.Cold)
 local Places = require(game:GetService("ReplicatedStorage").Run.Places)
 local Corn = require(script.Parent.Corn)
 local Ground = require(script.Parent.Ground)
 local Lands = require(script.Parent.Lands)
 local Maze = require(script.Parent.Parent.Backrooms.Maze)
+local Frozen = require(script.Parent.Frozen)
 local Town = require(script.Parent.Town)
 
 export type Rect = Maze.Rect
@@ -93,7 +95,7 @@ end
 
 -- The rooms and the outline -----------------------------------------------------------------------------------
 
-type Board = { shore: Ground.Shore?, stream: { Ground.Point }?, town: Town.Town?, crossings: { any }, breach: any?, rooms: { Maze.Room }, at: { [number]: Maze.Room | false }, turned: { [number]: boolean } } -- at: false for land nobody uses yet
+type Board = { face: { [number]: number }?, shore: Ground.Shore?, stream: { Ground.Point }?, town: Town.Town?, crossings: { any }, breach: any?, rooms: { Maze.Room }, at: { [number]: Maze.Room | false }, turned: { [number]: boolean } } -- at: false for land nobody uses yet
 
 local function outline(random: Random, land: Lands.Land): Board
 	local board: Board = { rooms = {}, at = {}, turned = {}, crossings = {} }
@@ -146,6 +148,9 @@ local function outline(random: Random, land: Lands.Land): Board
 						continue
 					end
 					if board.stream and (r == 4 or r == 5) then
+						continue
+					end
+					if land.lake and (c >= 3 and c <= 7 or r <= 5 and c >= 2 and c <= 8) then -- the lake, its shore and the way behind it
 						continue
 					end
 					if open >= 2 then
@@ -427,6 +432,9 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 			if board.town and not Town.clear(board.town, box) then
 				return false
 			end
+			if land.lake and not Frozen.Stands[kind] and Frozen.wet(box.x, box.z, box.w, box.d) then
+				return false
+			end
 			if board.stream then
 				if math.abs(box.z - (if land.walled then Field.Moat else 160)) < 25 + box.d / 2 and Ground.distance(board.stream, box.x, box.z) < Ground.Bank + 3 + math.sqrt(box.w ^ 2 + box.d ^ 2) / 2 then
 					return false
@@ -518,8 +526,9 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 		end
 		local done, entry = false, Furniture.List[spec.sets[1][1][1]]
 		if entry.square then -- a building with a door: in the middle, and the door looks at open land
-			local first = if land.walled then 2 else random:NextInteger(0, 3) -- a keep looks at its gate
-			for turn = first, first + (if land.walled then 0 else 3) do
+			local set = board.face and board.face[room.id] or (if land.walled then 2 else nil) -- a keep looks at its gate
+			local first = set or random:NextInteger(0, 3)
+			for turn = first, first + (if set then 0 else 3) do
 				local outX, outZ = math.round(math.sin(turn * math.pi / 2)), math.round(math.cos(turn * math.pi / 2))
 				local free = true
 				for _, side in { -20, 20 } do
@@ -586,6 +595,10 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 		if not done then
 			return nil
 		end
+	end
+
+	if land.lake and not Frozen.fires(random, board, try, key) then
+		return nil
 	end
 
 	-- What the whole place is about, spread over all of it.
@@ -735,7 +748,7 @@ function Field.covered(plan: any): number
 	end
 	local all, good = 0, 0
 	for id, solid in walk do
-		if not solid then
+		if not solid and not (plan.lake and Cold.cell(plan.lake, (id - 1) % SIDE * STEP - HALF, (id - 1) // SIDE * STEP)) then -- the lake is meant to be open
 			all += 1
 			good += if near[id] then 1 else 0
 		end
@@ -869,7 +882,7 @@ end
 function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, string?)
 	local random = Random.new(seed * 64 + try)
 	local board = outline(random, land)
-	local homes = if board.town then Town.lay(random, land, board, put, key) else zones(random, land, board)
+	local homes = if board.town then Town.lay(random, land, board, put, key) elseif land.lake then Frozen.lay(random, land, board, put, key) else zones(random, land, board)
 	if not homes then
 		return nil, "the zones did not fit"
 	end
@@ -887,6 +900,9 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 	} :: any
 	if land.corn then
 		plan.corn = Corn.lay(random, board.rooms, yard.things, table.move(yard.doors, 1, #yard.doors, 2, { { x = 0, z = 26, w = 44, d = 52 } }))
+	end
+	if land.lake then
+		plan.lake = Frozen.lake(seed, yard.things)
 	end
 	local foot = walk(Maze.blocked(plan, Maze.Body.Player))
 	local why = Maze.populate(plan, random, foot)
@@ -929,6 +945,22 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 			end
 		end
 	end
+	if plan.lake then -- nothing anybody needs starts on ice that can give way
+		local lake = plan.lake
+		if Cold.cell(lake, plan.chicken.x, plan.chicken.z) or Cold.cell(lake, plan.hunter.x, plan.hunter.z) then
+			return nil, "on thin ice"
+		end
+		for _, spots in { plan.hides, plan.food } do
+			for i = #spots, 1, -1 do
+				if Cold.cell(lake, spots[i].x, spots[i].z) then
+					table.remove(spots, i)
+				end
+			end
+		end
+		if #plan.hides < 6 or #plan.food < 4 then
+			return nil, "too few hiding places or meals"
+		end
+	end
 	-- Whatever hunts has to get nearly everywhere.
 	local blocked, open = Maze.blocked(plan, 7), 0
 	local steps, reached = walk(blocked)
@@ -952,6 +984,9 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 	for _, home in homes do
 		table.insert(flats, { x = home.x + home.outX * 2, z = home.z + home.outZ * 2, w = 42, d = 42, soft = if board.shore then 21 elseif land.walled then 15 else 9, level = if board.shore then Places.List.Beach.deep + 0.4 else nil })
 	end
+	if land.lake then -- ice is flat
+		table.insert(flats, { x = 0, z = 140, w = 140, d = 140, level = 0, soft = 18 })
+	end
 	if land.walled then
 		local keep = board.rooms[2].box
 		table.insert(flats, 2, { x = keep.x, z = keep.z, w = 62, d = 58, level = 4, soft = 26 }) -- on a hill of its own
@@ -971,7 +1006,7 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 				table.insert(flats, { x = piece.x, z = piece.z, w = 14, d = 14, soft = 12 })
 			end
 		elseif row.square then
-			table.insert(flats, { x = piece.x, z = piece.z, w = 80, d = 80, soft = 16 })
+			table.insert(flats, { x = piece.x, z = piece.z, w = if land.lake then 66 else 80, d = if land.lake then 66 else 80, soft = 16 })
 		elseif piece.kind == "RangerTower" then
 			table.insert(flats, { x = piece.x, z = piece.z, w = row.w, d = row.d, level = 6, soft = 31 })
 		elseif piece.kind == "Lighthouse" then

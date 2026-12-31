@@ -11,7 +11,7 @@ export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: n
 local STAND = 3 -- how far in front of it people stand
 
 -- Places whose special thing is a piece of furniture, and what it becomes.
-local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "CircusCannon", "Cannon" }, Siege = { "BigCatapult", "Catapult" }, Dig = { "DigMound", "Dig" }, Trades = { "OfferingStone", "Trade" }, Traffic = { "CallBox", "Taxi" } } :: { [string]: { string } }
+local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "CircusCannon", "Cannon" }, Siege = { "BigCatapult", "Catapult" }, Cold = { "SnowBrazier", "Brazier" }, Dig = { "DigMound", "Dig" }, Trades = { "OfferingStone", "Trade" }, Traffic = { "CallBox", "Taxi" } } :: { [string]: { string } }
 
 -- Is a place about this piece? Then nothing else may take its spot.
 function Gadgets.special(kind: string): boolean
@@ -172,6 +172,29 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 					for _, room in plan.rooms do
 						if math.abs(x - room.box.x) < room.box.w / 2 and math.abs(z - room.box.z) < room.box.d / 2 then
 							list[#list].room = room.id
+						end
+					end
+				end
+			end
+		end
+		if only == "Cold" then -- the hot chocolate of the workshop, and the horn of the snowcat
+			for _, piece in plan.pieces do
+				if piece.kind == "ParcelCabin" then
+					local outX, outZ = -math.round(math.sin(piece.turn)), math.round(math.cos(piece.turn))
+					local x, z = piece.x + outX * 9, piece.z + outZ * 9
+					if reach(layout, foot, x, z) then
+						table.insert(list, { kind = "Cocoa", x = x, z = z, outX = outX, outZ = outZ, room = piece.room, thing = piece.things[1] })
+					end
+				elseif piece.kind == "SnowCat" then
+					local i = piece.things[1]
+					local thing = plan.things[i]
+					local turn = math.round(thing.turn / (math.pi / 2))
+					for _, way in { turn, turn + 2, turn + 1, turn + 3 } do
+						local outX, outZ = -math.round(math.sin(way * math.pi / 2)), math.round(math.cos(way * math.pi / 2))
+						local x, z = thing.x + outX * thing.w / 2, thing.z + outZ * thing.d / 2
+						if reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
+							table.insert(list, { kind = "Horn", x = x, z = z, outX = outX, outZ = outZ, room = thing.room, thing = i })
+							break
 						end
 					end
 				end
