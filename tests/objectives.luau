@@ -3,7 +3,7 @@
 -- A monster chases whoever is close, people go down and leave, and the clock is the real one.
 return function(run: any, server: any, shop: any, maze: any): string
 	local Objectives, Rules, DepthMap, Grid = require(run.Objectives), require(server.Objectives.Rules), require(server.DepthMap), require(server.Creatures.Grid)
-	local Toughness = require(run.Toughness)
+	local Toughness, Tools = require(run.Toughness), require(run.Tools)
 	local Config, Contract, Desk, Blanks, Fit = require(run.RunConfig), require(server.Parent.Parent.shared.Contract), require(server.Desk), require(run.Blanks), require(run.Fit)
 	local Field, Lands, RunText = require(server.Open.Field), require(server.Open.Lands), require(run.RunText)
 	local failed: { string } = {}
@@ -89,6 +89,7 @@ return function(run: any, server: any, shop: any, maze: any): string
 	local worst = ""
 
 	-- trouble: 1 to 4 people, a monster, and from two people on one goes down and one leaves for good.
+	-- Every wild round is played with the tools of the task, all others with bare hands, because nobody has to have one.
 	local function play(place: string, sites: any, home: any, mapSeconds: number, id: string, crew: number, depth: number, seed: number, wild: boolean, tough: any?)
 		local where = `{id} in {place}, crew {crew}, depth {depth}, seed {seed}`
 		local route = Rules.measure(id, sites, home, crew, depth, seed, tough)
@@ -100,11 +101,14 @@ return function(run: any, server: any, shop: any, maze: any): string
 		local s = Rules.new(id, sites, home, crew, depth, seed, tough)
 		local floor, random = sites.floor, Random.new(seed + crew)
 		for _, post in s.posts do
-			check(sites.reach.cost[Grid.nearest(floor, post.x, post.z)], `{where}: a {post.kind} out of reach`)
+			check(if post.home then post.z < 0 else sites.reach.cost[Grid.nearest(floor, post.x, post.z)], `{where}: a {post.kind} out of reach`)
 		end
 		local people = {}
 		for i = 1, crew do
 			people[i] = { id = i, x = i * 2, z = 2, speed = 0, aboard = true, path = {}, goal = nil, holding = 0, rest = 0, down = false }
+		end
+		for i = 1, if wild and Tools.For[id] then math.min(crew, Tools.many(Tools.For[id], crew)) else 0 do
+			s.kit[i] = Tools.For[id]
 		end
 		local hunter = { x = home.x, z = home.z, path = {}, planAt = 0, rest = 12 }
 		local thing = { x = s.home.x, z = s.home.z, mode = "Wander", next = 9 }
@@ -232,7 +236,7 @@ return function(run: any, server: any, shop: any, maze: any): string
 				end
 				local goal, near = nil, math.huge
 				for _, spot in Rules.goals(s, one.id) do
-					local far = away(spot, one) + (if spot.label == "Home" and Rules.holds(s, one.id) < (s.row.room or 1) then 25 else 0) + (if spot.post and taken[spot.post] then 500 else 0)
+					local far = away(spot, one) + (if spot.label == "Home" and Rules.holds(s, one.id) < Rules.room(s, one.id) then 25 else 0) + (if spot.post and taken[spot.post] then 500 else 0)
 					if far < near then
 						goal, near = spot, far
 					end
@@ -245,6 +249,7 @@ return function(run: any, server: any, shop: any, maze: any): string
 				if goal.post then
 					taken[goal.post] = true
 				end
+				goal = if goal.z < 0 then { x = 0, z = 0, post = goal.post, label = goal.label } else goal -- in the capsule, which has no map
 				local far = away(one, goal)
 				if far > (if id == "Guard" then 10 else 3) then
 					one.holding = 0
@@ -252,7 +257,7 @@ return function(run: any, server: any, shop: any, maze: any): string
 				elseif goal.post then
 					one.speed = 0
 					one.holding += DT
-					if one.holding >= s.posts[goal.post].hold then
+					if one.holding >= Rules.hold(s, one.id, s.posts[goal.post]) then
 						one.holding = 0
 						Rules.use(s, one.id, goal.post, world)
 					end
@@ -398,6 +403,90 @@ return function(run: any, server: any, shop: any, maze: any): string
 	table.clear(swap.out)
 	Rules.step(swap, 0.1, 11, {}, {})
 	check(swap.out[1] and swap.out[1].loud == 140, "nobody noticed")
+	-- What waits in the capsule comes back there when nobody looks after it
+	for _, id in { "Swap", "Deliver" } do
+		local left = fresh(id)
+		local post = left.posts[1]
+		check(post.z < 0 and post.home, `{id}: it does not wait in the capsule`)
+		Rules.use(left, 1, 1, blind)
+		check(Rules.drop(left, 1, home.x, home.z) and post.z > 2, `{id}: dropped into nowhere`)
+		local me = { { id = 1, x = post.x + 10, z = post.z, speed = 0, aboard = false } }
+		for t = 0, 60 do
+			Rules.step(left, 0.5, 100 + t, me, {})
+		end
+		check(post.z > 2, `{id}: it left although somebody stands beside it`)
+		me[1].x, me[1].z = 500, 500
+		for t = 61, 79 do
+			Rules.step(left, 0.5, 100 + t, me, {})
+		end
+		check(post.z > 2, `{id}: it left too soon`)
+		Rules.step(left, 0.5, 181, me, {})
+		check(post.z < 0 and post.on, `{id}: it is lost`)
+		Rules.use(left, 1, 1, blind)
+		Rules.drop(left, 1, 2, -5)
+		check(post.z < 0, `{id}: put down aboard and thrown out`)
+	end
+	-- The tools: a little easier for whoever has one, never needed
+	local fed = fresh("Feed")
+	fed.kit.A = "Lunchbox"
+	for i = 2, 4 do
+		check(Rules.use(fed, "A", i, blind), "the lunchbox does not hold three")
+	end
+	check(Rules.room(fed, "B") == 2, "somebody else has the lunchbox")
+	local many = fresh("Collect", 4)
+	many.kit.A = "Basket"
+	for i = 1, 4 do
+		check(Rules.use(many, "A", i, blind), "the basket does not hold four")
+	end
+	check(not Rules.use(many, "A", 5, blind), "the basket has no bottom")
+	local built = fresh("Assemble")
+	local bench = built.posts[1]
+	built.kit.A = "Wrench"
+	check(Rules.hold(built, "A", bench) == bench.hold, "the wrench puts boxes down")
+	bench.needs, bench.hold = nil, 3
+	check(math.abs(Rules.hold(built, "A", bench) - 1.8) < 0.01 and Rules.hold(built, "B", bench) == 3, "the wrench does not help")
+	local rung = fresh("Wake")
+	rung.kit.A = "Key"
+	check(Rules.hold(rung, "A", rung.posts[1]) == rung.posts[1].hold / 2, "the key does not wind")
+	local calm = fresh("Deliver")
+	Rules.use(calm, "A", 1, blind)
+	local bearer = { { id = "A", x = home.x, z = home.z, speed = 8, aboard = false } }
+	calm.quiet.A = true
+	table.clear(calm.out)
+	Rules.step(calm, 0.1, 50, bearer, {})
+	check(#calm.out == 0, "it hums under its cover")
+	calm.quiet.A = nil
+	Rules.step(calm, 0.1, 60, bearer, {})
+	check(#calm.out == 1 and calm.out[1].loud == Rules.Hum, "it does not hum")
+	local party = fresh("Pinata")
+	party.kit.A = "Stick"
+	Rules.use(party, "A", 1, blind)
+	check(party.have == 2, "the stick bonks once")
+	for _ = 1, party.need do
+		Rules.use(party, "A", 1, blind)
+	end
+	check(#party.posts == 1 + party.sweets, "the stick does not break it")
+	local glass = fresh("Rainbow", 2)
+	glass.kit.A, blind.now = "Prism", 100
+	Rules.use(glass, "A", 1, blind)
+	Rules.step(glass, 0.1, 100 + Rules.Together + 2, {}, {})
+	check(glass.posts[1].lit ~= nil, "the prism does not glow on")
+	Rules.step(glass, 0.1, 100 + Rules.Together * Rules.Prism + 0.1, {}, {})
+	check(glass.posts[1].lit == nil, "the prism glows for ever")
+	blind.now = 0
+	local dog = fresh("Escort")
+	check(not Rules.whistle(dog, "A", { x = home.x + 300, z = home.z }, 1), "it hears a whistle from anywhere")
+	check(Rules.whistle(dog, "A", { x = home.x, z = home.z + 45 }, 1) and dog.walker.leader == "A", "it does not come")
+	Rules.step(dog, 0.2, 1.2, { { id = "A", x = home.x, z = home.z + 45, speed = 0, aboard = false } }, {})
+	check(dog.walker.mode == "Follow", "it forgets the whistle at once")
+	dog.walker.mode = "Panic"
+	check(not Rules.whistle(dog, "A", home, 3), "a whistle stops panic")
+	local seek = fresh("Find")
+	local truth = seek.posts[seek.real]
+	check(Rules.signal(seek, truth) == 1 and Rules.signal(seek, { x = truth.x + 40, z = truth.z }) < 0.7 and Rules.signal(seek, { x = truth.x + 200, z = truth.z }) == 0, "the detector lies")
+	for _, id in Objectives.Order do
+		check(id == "Swap" or Tools.List[Tools.For[id]], `{id} has no tool`)
+	end
 	local guard = fresh("Guard")
 	Rules.step(guard, 5, 1, {}, {})
 	check(guard.have == 0 and guard.mood == "Alone", "it works alone")
@@ -412,6 +501,7 @@ return function(run: any, server: any, shop: any, maze: any): string
 		return Rules.photo(photo, 1, { id = 1, x = x, z = home.z, speed = 0, aboard = false }, { x = x, z = home.z, mode = mode }, blind)
 	end
 	check(not snap("Run", 0, 10) and snap("Eat", 0, 20) and not snap("Eat", 0, 30), "a bad picture counts")
+	check(photo.shot == "SamePose", "the picture does not say what is wrong")
 	check(snap("Watch", 0, 40) and not snap("Loaf", 0, 40.5) and snap("Eat", 40, 50) and photo.stage == "Home", "good pictures do not count")
 	local copies = fresh("Collect", 4)
 	for i = 1, 3 do

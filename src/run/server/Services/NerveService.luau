@@ -255,9 +255,9 @@ function Service.Apply(current: any, show: any, a: any, p: Player, cause: string
 	if a ~= current.prey and not Service.Hit(a, current.now, cause, p) then
 		return
 	end
-	if cause == "Glove" then
+	if cause == "Glove" or cause == "Horn" then
 		local dir = CapsuleService.Threshold:VectorToObjectSpace(aim)
-		for _ = 1, Tools.Push do
+		for _ = 1, if cause == "Horn" then Tools.Blow else Tools.Push do
 			local x, z = m.x - dir.X, m.z + dir.Z
 			if x * x + z * z < 20 ^ 2 or not Grid.open(a.world.floor, x, z) then
 				break

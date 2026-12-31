@@ -121,6 +121,16 @@ RunText.Locks = {
 	Bait = "Find the food and lay it on the tray.",
 } :: { [string]: string }
 
+-- Stamped on the picture that comes out of the camera, and what was wrong with it.
+RunText.Photos = {
+	Good = { "LOVELY", "Marketing wants a poster." },
+	Far = { "WHAT IS THAT?", "Too far away. Go closer." },
+	Off = { "ARTISTIC", "It is not in the picture." },
+	Blurred = { "BLURRED", "It was running. Let it calm down." },
+	SamePose = { "SEEN IT", "Wait for a new pose or another spot." },
+	NoView = { "NICE WALL", "Something is in the way." },
+} :: { [string]: { string } }
+
 RunText.Notices = {
 	Clipped = { "CLIPPED", "An attention test. A friend can open it.", "warn" },
 	Unclipped = { "FREE", "A colleague opened it.", "good" },
@@ -156,6 +166,15 @@ RunText.Notices = {
 	HandsFull = { "POCKETS FULL", "You can carry four things. Drop one or go back.", "info" },
 	ArmsFull = { "BOTH ARMS FULL", "Put that down first.", "info" },
 	Full = { "FULL", "No room left. You still carry the rest.", "warn" },
+	KitOne = { "ONE EACH", "Head office counted. Put yours back first.", "info" },
+	NoCamera = { "NICE POSE", "A camera would help. It is on the rack.", "info" },
+	Netted = { "NETTED", "It slows down for a moment. Hurry.", "good" },
+	NetMissed = { "NICE THROW", "You caught some air. Get closer.", "info" },
+	HornMissed = { "HONK", "Nobody there to impress. Point it at one.", "info" },
+	WhistleFar = { "NO ANSWER", "It cannot hear you from here.", "info" },
+	WhistlePanic = { "NOT NOW", "It is busy panicking. Try again shortly.", "warn" },
+	CoverWorn = { "COSY WORN OUT", "The parcel hums again. Walk faster.", "warn" },
+	CopyBack = { "RETURNED TO SENDER", "What you left behind is in the capsule.", "info" },
 	ToolStays = { "BORROWED", "Head office wants its tools back. They stay with you.", "info" },
 	NotYours = { "NOT YOUR LOCKER", "Only its owner can open it.", "warn" },
 	Gone = { "GONE", "Somebody was faster.", "info" },

@@ -35,6 +35,7 @@ local PyramidService = require(script.Parent.PyramidService)
 local ProblemService = require(script.Parent.ProblemService)
 local Places = require(ReplicatedStorage.Run.Places)
 local Problems = require(ReplicatedStorage.Run.Problems)
+local RackService = require(script.Parent.RackService)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
 local ShiftService = require(script.Parent.ShiftService)
@@ -340,6 +341,7 @@ end
 -- Every part ends by itself. One that fails must not keep the next map from being built.
 function ContractService.Unload()
 	Guard.run("End Depth.Reset", Depth.Reset)
+	Guard.run("End RackService.Unload", RackService.Unload)
 	Guard.run("End ObjectiveService.Unload", ObjectiveService.Unload)
 	if carrier then
 		Guard.run("End carrying", place, nil)
@@ -900,6 +902,7 @@ function ContractService.Load(newSheet: any)
 		table.insert(spots, { x = x, z = z })
 		TrapService.Load(map, sheet, spots, around)
 	end
+	Guard.run("Rack", RackService.Load, sheet.task) -- a contract without its tools can still be done
 	Depth.Build(bird :: Model, prompt, function()
 		if map.calm and (sheet.task == "Catch" or TrickService.Anytime(sheet.spec.target)) then -- most tricks are all about being caught
 			TrickService.Load(map, sheet.spec.target, bird :: Model, sheet.seed, sheet.depth)
@@ -1191,6 +1194,7 @@ function ContractService.Step(crew: { Player }, now: number): string?
 			prompt.Enabled = true
 		end
 	end
+	Guard.run("Rack", RackService.Step, now)
 	Guard.run("Depth", Depth.Step, now, ContractService.Target() ~= "Loose", bird :: Model)
 	Guard.run("Smash", SmashService.Step, now)
 	Guard.run("Shift", ShiftService.Step, now, ContractService.Target() ~= "Loose")

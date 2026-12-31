@@ -13,6 +13,16 @@ What is true in the game today, on one page. The numbers come from the code, and
 
 Whoever is down watches the others. The bar at the bottom shows whose eyes they follow, and its arrows (or A and D, or the shoulder buttons) switch to somebody else. When the one they watch goes down too, it moves on by itself. Carried home, they get their own view back.
 
+## Tools of the task
+
+A tool for the task stands on the rack in the capsule: a net for catching, an instant camera for photographs, a whistle for rescues, a lunchbox, a basket, a wrench, a cosy that quiets a parcel, an air horn, a winding key, a detector, a party stick or a prism. A crew of three or four mostly gets two. [The list](plans/OBJECTIVES.md#tools) says what each one does.
+
+- One each. It costs no pocket: it is in your hand whenever no pocket is in use, and hangs from your belt otherwise.
+- G puts it down. Lost ones are on the rack again after 20 seconds, and so are the cardboard copy and the parcels, which wait in the capsule too.
+- Only a photograph needs its tool. Everything else also works with bare hands.
+- They are borrowed: never sold, never a find, never taken home, gone with the contract.
+- The best photograph of a contract hangs in the capsule.
+
 ## Getting a crew together
 
 Every pad in the lobby has invisible walls. Whoever touches them from outside joins and is put inside, whoever is not let in stays outside. Walking or jumping out does not work: only LEAVE lets somebody go. The host picks how many are going with − and +, and who may join with three keys: anyone, friends or invite only.
@@ -237,6 +247,7 @@ The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares 
 | What a hard thing does to its job | [Toughness.luau](../src/run/shared/Toughness.luau) |
 | Time, pay, levels, speed | [RunConfig.luau](../src/run/shared/RunConfig.luau) |
 | Tasks | [Objectives](plans/OBJECTIVES.md) |
+| Tools of the tasks | [Tools.luau](../src/run/shared/Tools.luau) |
 | Items and all mutations | [Items.luau](../src/common/shared/Items.luau), [Mutations.luau](../src/common/shared/Mutations.luau) |
 | Shop, passes, leaderboards, settings | [Lobby system](plans/LOBBY_SYSTEM.md) |
 | What fits into which place | [Fit.luau](../src/run/shared/Fit.luau) |

@@ -13,6 +13,13 @@ function Access.cancel(s: any, p: any, key: any)
 		s.holds[p] = nil
 	end
 end
+-- The button is up again. For a full hold this arrives just before Triggered, which still needs it, so only an early release counts.
+function Access.ended(s: any, p: any, key: any, now: number, hold: number)
+	local h = s.holds[p]
+	if h and now - h.at < hold - 0.12 then
+		Access.cancel(s, p, key)
+	end
+end
 function Access.accept(s: any, p: any, key: any, life: any, now: number, hold: number): boolean
 	local h = s.holds[p]
 	s.holds[p] = nil

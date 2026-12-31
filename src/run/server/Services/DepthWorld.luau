@@ -64,7 +64,11 @@ function World.ready(ctx: any, p: Player): boolean
 		and not (p:GetAttribute("Swallowed") or p:GetAttribute("Frozen") or p:GetAttribute("Hidden") or p:GetAttribute("Flight") or p:GetAttribute("Whirled") or p:GetAttribute("Turtle"))
 end
 
-function World.guard(ctx: any, part: BasePart, prompt: ProximityPrompt, act: (Player) -> (), before: boolean?)
+-- quick: how long this very person has to hold it, when a tool makes them faster. Their own screen shows the short ring, see ToolController.
+function World.guard(ctx: any, part: BasePart, prompt: ProximityPrompt, act: (Player) -> (), before: boolean?, quick: ((Player) -> number)?)
+	local function need(p: Player): number
+		return if quick then math.min(quick(p), prompt.HoldDuration) else prompt.HoldDuration
+	end
 	local function valid(p: Player): boolean
 		if not ctx.live or not prompt.Enabled or not part:IsDescendantOf(workspace) or prompt.Parent ~= part or not Body.near(p, part.Position, 10) then
 			return false
@@ -77,14 +81,19 @@ function World.guard(ctx: any, part: BasePart, prompt: ProximityPrompt, act: (Pl
 	prompt.PromptButtonHoldBegan:Connect(function(p)
 		if valid(p) then
 			Access.begin(ctx.access, p, prompt, p.Character, os.clock())
-			ctx.access.holds[p].selection = prompt.ObjectText
+			local hold, seconds = ctx.access.holds[p], need(p)
+			hold.selection = prompt.ObjectText
+			if seconds < prompt.HoldDuration - 0.05 then -- done after the short time, whatever ring their screen shows
+				task.delay(seconds, function()
+					if ctx.access.holds[p] == hold and valid(p) and Access.accept(ctx.access, p, prompt, p.Character, os.clock(), seconds) then
+						act(p)
+					end
+				end)
+			end
 		end
 	end)
-	prompt.PromptButtonHoldEnded:Connect(function(p) -- for a full hold this arrives just before Triggered, which still needs it
-		local hold = ctx.access.holds[p]
-		if hold and os.clock() - hold.at < prompt.HoldDuration - 0.12 then
-			Access.cancel(ctx.access, p, prompt)
-		end
+	prompt.PromptButtonHoldEnded:Connect(function(p)
+		Access.ended(ctx.access, p, prompt, os.clock(), need(p))
 	end)
 	prompt.Triggered:Connect(function(p)
 		local hold = ctx.access.holds[p]
@@ -92,16 +101,16 @@ function World.guard(ctx: any, part: BasePart, prompt: ProximityPrompt, act: (Pl
 			Access.cancel(ctx.access, p, prompt)
 			return
 		end
-		if valid(p) and Access.accept(ctx.access, p, prompt, p.Character, os.clock(), prompt.HoldDuration) then
+		if valid(p) and Access.accept(ctx.access, p, prompt, p.Character, os.clock(), need(p)) then
 			act(p)
 		end
 	end)
 end
 
-function World.prompt(ctx: any, part: BasePart, what: string, action: string, seconds: number, act: (Player) -> (), before: boolean?): ProximityPrompt
+function World.prompt(ctx: any, part: BasePart, what: string, action: string, seconds: number, act: (Player) -> (), before: boolean?, quick: ((Player) -> number)?): ProximityPrompt
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.ObjectText, prompt.ActionText, prompt.HoldDuration, prompt.MaxActivationDistance, prompt.RequiresLineOfSight = what, action, seconds, 8, false
-	World.guard(ctx, part, prompt, act, before)
+	World.guard(ctx, part, prompt, act, before, quick)
 	prompt.Parent = part
 	return prompt
 end

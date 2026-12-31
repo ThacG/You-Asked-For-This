@@ -83,6 +83,7 @@ end
 -- Steps and speed. The arms and what they hold are drawn by HandsController.
 local step = 0
 local wide = VIEW.Field
+local near = 1 -- how far the lens of a raised camera brings things closer, see PhotoController
 local function eyes(dt: number)
 	local player, camera = Players.LocalPlayer, workspace.CurrentCamera
 	local character = player.Character
@@ -106,7 +107,8 @@ local function eyes(dt: number)
 	end
 	local aim = Settings.of(player, "Field") + (if speed > RunConfig.Speed.Walk + 1 and not calm then VIEW.Rush else 0)
 	wide += (aim - wide) * (1 - math.exp(-7 * dt))
-	camera.FieldOfView = wide
+	near += ((player:GetAttribute("Zoom") or 1) :: number - near) * (if calm then 1 else 1 - math.exp(-14 * dt))
+	camera.FieldOfView = wide / near
 	if speed > 1 and not calm and Settings.of(player, "Bob") then
 		step += dt * (4 + speed * 0.42)
 		local size = VIEW.Bob * math.min(speed / RunConfig.Speed.Walk, 1.3)

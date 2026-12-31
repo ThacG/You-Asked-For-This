@@ -18,7 +18,9 @@ local DepthMap = require(script.Parent.Parent.DepthMap)
 local DepthPieces = require(ReplicatedStorage.Run.DepthPieces)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
+local Fit = require(ReplicatedStorage.Run.Fit)
 local Objectives = require(ReplicatedStorage.Run.Objectives)
+local Photos = require(ReplicatedStorage.Run.Photos)
 local Rules = require(script.Parent.Parent.Objectives.Rules)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
@@ -33,11 +35,15 @@ local ObjectiveService = {}
 type Item = { post: Rules.Post, thing: Instance, body: BasePart, prompt: ProximityPrompt?, own: boolean, high: number, look: string, shown: string }
 type Scene = {
 	map: any, sheet: any, state: Rules.State, ctx: any, items: { Item }, bird: Model?, before: number, stage: string, last: { [Player]: { x: number, z: number } },
-	bubbleAt: number, turned: CFrame?,
+	bubbleAt: number, turned: CFrame?, shots: number,
 }
 local scene: Scene?
 
 local SMALL = 0.45 -- of its real size
+local FOLDED = 0.5 -- the cardboard copy, until it stands where it belongs
+-- One good picture, for the frame in the capsule. eye: where the camera was and what it looked at.
+export type Shot = { n: number, by: Player, kind: string, scale: number, mode: string, eye: CFrame, at: Vector3, field: number, score: number }
+ObjectiveService.Pictured = nil :: ((Shot) -> ())? -- set by RackService
 local SNACKS = { "Beans", "Fish", "Pizza", "Cheese", "Pineapple" }
 -- Stand-ins from DepthPieces until each has a model of its own: size and colour.
 local PIECES = {
@@ -76,6 +82,9 @@ local function pivot(thing: Instance, at: CFrame)
 end
 
 local function where(now: Scene, x: number, high: number, z: number): CFrame
+	if z < 0 then -- the capsule is no part of the map and has only one floor
+		return CapsuleService.Threshold * CFrame.new(-x, high, z)
+	end
 	return now.map.place(Vector3.new(x, high, z))
 end
 
@@ -117,8 +126,8 @@ local function let(item: Item)
 	CollectionService:RemoveTag(item.body, "InArms")
 end
 
--- Up to three small things lie side by side in front of the chest: the middle, left, right.
-local ASIDE = { 0, -1.15, 1.15 }
+-- Up to three small things lie side by side in front of the chest: the middle, left, right. A basket holds one more on top.
+local ASIDE, TOP = { 0, -1.15, 1.15, 0 }, { 0, 0, 0, 1.1 }
 
 -- Brings one post into the state the rules say it is in.
 local function show(now: Scene, item: Item)
@@ -138,6 +147,8 @@ local function show(now: Scene, item: Item)
 		if post.kind == "Bench" then
 			item.prompt.ActionText = if post.needs then "Put it down" else "Build"
 		end
+		item.prompt:SetAttribute("Full", post.hold) -- a tool makes it shorter, see ToolController
+		item.prompt:SetAttribute("Work", if post.needs then nil else post.kind)
 	end
 	if not item.own then
 		return
@@ -187,10 +198,10 @@ local function show(now: Scene, item: Item)
 		local big = now.state.row.big
 		if item.thing:IsA("Model") then
 			item.thing:SetAttribute("Mode", if big then "Carried" else "Loaf")
-			pivot(item.thing, root.CFrame * (if big then CFrame.new(0, -0.45, -2) * CFrame.Angles(0, math.rad(65), 0) else CFrame.new(ASIDE[place] or 0, -0.3, -1.8) * CFrame.Angles(0, math.rad(65), 0)))
+			pivot(item.thing, root.CFrame * (if big then CFrame.new(0, -0.45, -2) * CFrame.Angles(0, math.rad(65), 0) else CFrame.new(ASIDE[place] or 0, (TOP[place] or 0) - 0.3, -1.8) * CFrame.Angles(0, math.rad(65), 0)))
 		else
 			item.body:SetAttribute("DepthLabel", nil)
-			pivot(item.thing, root.CFrame * (if big then CFrame.new(0, -0.5, -1.4 - item.body.Size.Z / 2) else CFrame.new(ASIDE[place] or 0, -0.4, -1.3 - item.body.Size.Z / 2)))
+			pivot(item.thing, root.CFrame * (if big then CFrame.new(0, -0.5, -1.4 - item.body.Size.Z / 2) else CFrame.new(ASIDE[place] or 0, (TOP[place] or 0) - 0.4, -1.3 - item.body.Size.Z / 2)))
 		end
 		local weld = Instance.new("WeldConstraint")
 		weld.Name, weld.Part0, weld.Part1, weld.Parent = if big then "Hold" else "Ride", root, item.body, item.body
@@ -240,7 +251,7 @@ local function build(now: Scene, post: Rules.Post, name: string, size: number)
 	local thing: Instance, body: BasePart, own, high, look = bird, bird.PrimaryPart :: BasePart, false, 1.5, "Watch"
 	if kind == "Copy" or kind == "Look" or kind == "Stand" or (kind == "Desk" and post.id > 2) then
 		look = if kind == "Copy" then "Eat" elseif kind == "Stand" then "Loaf" else "Watch"
-		thing, body = figure(name, size * (if kind == "Copy" then SMALL else 1), look)
+		thing, body = figure(name, size * (if kind == "Copy" then SMALL elseif kind == "Stand" then FOLDED else 1), look)
 		own = true
 	elseif kind == "Snack" then
 		local snack = SNACKS[(now.sheet.seed + post.id) % #SNACKS + 1]
@@ -269,37 +280,84 @@ local function build(now: Scene, post: Rules.Post, name: string, size: number)
 		local act = Objectives.Acts[kind]
 		item.prompt = World.prompt(now.ctx, body, if thing:IsA("Model") then RunText.name(name) else Objectives.Labels[kind], act, post.hold, function(player)
 			use(now, item, player)
+		end, nil, function(player)
+			return Rules.hold(now.state, player.UserId, post)
 		end);
 		(item.prompt :: ProximityPrompt).Name = "Task"
+		CollectionService:AddTag(item.prompt :: ProximityPrompt, "Task")
 	end
 	table.insert(now.items, item)
 end
 
--- A picture works from further away than anything else, so it is checked here. Everybody sees and hears the flash.
+-- Everybody sees the flash.
+local function flash(now: Scene, from: Rules.Person)
+	local bulb, light = Instance.new("Part"), Instance.new("PointLight")
+	bulb.Name, bulb.Size, bulb.Transparency = "Flash", Vector3.one * 0.2, 1
+	bulb.Anchored, bulb.CanCollide, bulb.CanTouch, bulb.CanQuery = true, false, false, false
+	bulb.CFrame = where(now, from.x, 5, from.z)
+	light.Range, light.Brightness, light.Shadows, light.Parent = 26, 6, false, bulb
+	bulb.Parent = now.map.folder
+	Debris:AddItem(bulb, 0.18)
+end
+
+-- Somebody took a picture. aim: where the lens points in the world, or nothing when it was taken with E, which always aims well.
+-- The rules say what it is worth. The card that comes out of the camera is drawn by the client, see PhotoController.
+local function shoot(now: Scene, player: Player, aim: Vector3?, field: number)
+	local from, look, root = person(player), CreatureService.Look(), Body.root(player)
+	local bird, clock = now.bird, workspace:GetServerTimeNow()
+	if not from or not look or not root or not bird or now.state.stage ~= "Work" then
+		return
+	end
+	local at = bird:GetPivot().Position
+	local way = (at - root.Position) * Vector3.new(1, 0, 1)
+	local off = if aim and way.Magnitude > 0.5 then math.deg(math.acos(math.clamp(way.Unit:Dot(aim), -1, 1))) else 0
+	local range = math.sqrt((from.x - look.x) ^ 2 + (from.z - look.z) ^ 2)
+	local verdict: string? = Photos.view(range, off, field, Photos.Slack)
+	if from.aboard then
+		verdict = "Far"
+	elseif verdict == "Ready" then
+		local before = now.state.nextAt
+		Rules.photo(now.state, player.UserId, from, { x = look.x, z = look.z, mode = look.mode }, world(now, clock))
+		verdict = if now.state.nextAt ~= before then now.state.shot else nil
+	elseif clock < now.state.nextAt then
+		verdict = nil
+	else
+		now.state.nextAt = clock + 1.5
+		CreatureService.Noise("Clatter", root.Position, 40)
+	end
+	if not verdict then
+		return
+	end
+	now.shots += 1
+	flash(now, from)
+	StateService.Tell(player, "Snap", { n = now.shots, v = verdict, kind = bird.Name })
+	if verdict == "Good" and ObjectiveService.Pictured then
+		local row = Fit.Rows.Targets[bird.Name]
+		local scale = (bird:GetAttribute("Scale") or 1) :: number
+		local tall = (if row then row.high else 4.4) * scale
+		local eye = root.Position + Vector3.yAxis * 1.6
+		ObjectiveService.Pictured({
+			n = now.shots, by = player, kind = bird.Name, scale = scale, mode = look.mode, eye = CFrame.lookAt(eye, at + Vector3.yAxis * (tall / 2 - 1.5)), at = at, field = field,
+			score = Photos.score((at - eye).Magnitude, off, field, tall),
+		})
+	end
+	ObjectiveService.Sync()
+end
+
+-- Without aiming: whoever has the camera in the hand can simply press E near the model. It works from further away than anything else, so it is checked here.
 local function camera(now: Scene, bird: Model)
 	local body = bird.PrimaryPart :: BasePart
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name, prompt.ObjectText, prompt.ActionText = "Task", RunText.name(bird.Name), "Photograph"
 	prompt.MaxActivationDistance, prompt.HoldDuration, prompt.RequiresLineOfSight = Rules.Lens - 2, 0, false
 	prompt.Triggered:Connect(function(player)
-		local from, look = person(player), CreatureService.Look()
-		local clock = workspace:GetServerTimeNow()
-		if scene ~= now or not from or not look or not World.ready(now.ctx, player) or not Access.accept(now.ctx.access, player, prompt, player.Character, os.clock(), 0) then
+		if scene ~= now or not World.ready(now.ctx, player) or not Access.accept(now.ctx.access, player, prompt, player.Character, os.clock(), 0) then
+			return
+		elseif player:GetAttribute("Holding") ~= "ToolCamera" then
+			StateService.Tell(player, "NoCamera")
 			return
 		end
-		local before = now.state.nextAt
-		Rules.photo(now.state, player.UserId, from, { x = look.x, z = look.z, mode = look.mode }, world(now, clock))
-		if now.state.nextAt ~= before then
-			StateService.Tell(player, "Snap")
-			local flash, light = Instance.new("Part"), Instance.new("PointLight")
-			flash.Name, flash.Size, flash.Transparency = "Flash", Vector3.one * 0.2, 1
-			flash.Anchored, flash.CanCollide, flash.CanTouch, flash.CanQuery = true, false, false, false
-			flash.CFrame = where(now, from.x, 5, from.z)
-			light.Range, light.Brightness, light.Shadows, light.Parent = 26, 6, false, flash
-			flash.Parent = now.map.folder
-			Debris:AddItem(flash, 0.18)
-		end
-		ObjectiveService.Sync()
+		shoot(now, player, nil, 70)
 	end)
 	prompt.Parent = body
 end
@@ -348,7 +406,7 @@ function ObjectiveService.Plan(map: any, sheet: any)
 	sheet.seconds = math.max(sheet.seconds, Rules.clock(Rules.measure(sheet.task, sites, home, crew, sheet.depth, sheet.seed, tough) * slow, RunConfig.FairTime))
 	local state = Rules.new(sheet.task, sites, home, crew, sheet.depth, sheet.seed, tough)
 	scene = {
-		map = map, sheet = sheet, state = state, items = {}, bird = nil, before = 0, stage = "Work", last = {}, bubbleAt = 0, turned = nil,
+		map = map, sheet = sheet, state = state, items = {}, bird = nil, before = 0, stage = "Work", last = {}, bubbleAt = 0, turned = nil, shots = 0,
 		ctx = { map = map, sheet = sheet, live = true, open = false, deadline = math.huge, access = Access.new(), parts = {} },
 	}
 end
@@ -409,6 +467,48 @@ function ObjectiveService.Catchable(): boolean
 	return scene == nil or scene.state.stage == "Carry"
 end
 
+-- What the tools of the rack do for the task, see RackService. Nobody has to have one.
+-- name: what this player has, or nothing. quiet: the cover lies over their parcel.
+function ObjectiveService.Gear(userId: number, name: string?, quiet: boolean)
+	if scene then
+		scene.state.kit[userId], scene.state.quiet[userId] = name, if quiet then true else nil
+	end
+end
+
+local function live(player: Player): Scene?
+	return if scene and World.ready(scene.ctx, player) then scene else nil
+end
+
+function ObjectiveService.Shoot(player: Player, aim: Vector3, field: number)
+	local now = live(player)
+	if now and now.state.id == "Photo" then
+		shoot(now, player, aim, field)
+	end
+end
+
+function ObjectiveService.Whistle(player: Player)
+	local now, one = live(player), person(player)
+	if now and one then
+		Rules.whistle(now.state, player.UserId, one, workspace:GetServerTimeNow())
+		ObjectiveService.Sync()
+	end
+end
+
+function ObjectiveService.Signal(player: Player): number
+	local now, one = live(player), person(player)
+	return if now and one and not one.aboard then Rules.signal(now.state, one) else 0
+end
+
+-- The parcel somebody carries, for the cover.
+function ObjectiveService.Parcel(player: Player): BasePart?
+	for _, item in if scene and scene.state.id == "Deliver" then scene.items else {} do
+		if item.post.by == player.UserId and not item.post.done then
+			return item.body
+		end
+	end
+	return nil
+end
+
 function ObjectiveService.Id(): string
 	return if scene then scene.state.id else "Catch"
 end
@@ -430,9 +530,10 @@ function ObjectiveService.Sync()
 	StateService.SetTable("Task", { id = state.id, have = state.have, need = state.need, stage = state.stage, mood = state.mood, last = state.id == "Assemble" and state.have >= state.need })
 	for _, player in Players:GetPlayers() do
 		burden(now, player)
-		local goals = {}
+		local goals, root = {}, Body.root(player)
+		local aboard = root ~= nil and CapsuleService.Contains(root.Position)
 		for _, goal in Rules.goals(state, player.UserId) do
-			if goal.label == "Home" then -- nobody is shown the way back
+			if goal.label == "Home" or (goal.z < 0 and not aboard) then -- nobody is shown the way back
 				continue
 			end
 			local at = where(now, goal.x, if goal.label == "Bench" then 4 else 3, goal.z).Position

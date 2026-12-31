@@ -28,6 +28,7 @@ local RunText = require(game:GetService("ReplicatedStorage").Run.RunText)
 local Sizes = require(script.Parent.Parent.Creatures.Sizes)
 local Smash = require(script.Parent.Parent.Smash)
 local Stimuli = require(script.Parent.Parent.Creatures.Stimuli)
+local Tools = require(game:GetService("ReplicatedStorage").Run.Tools)
 local Toughness = require(game:GetService("ReplicatedStorage").Run.Toughness)
 local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
@@ -880,6 +881,15 @@ function CreatureService.Apply(a: any, p: Player, cause: string, seconds: number
 	NerveService.Apply(scene, show, a, p, cause, seconds, aim)
 end
 
+-- A net on the target: for a moment it only gets on slowly. Gives its model, or nothing when there is none to slow down.
+function CreatureService.Slow(seconds: number): Model?
+	if not scene or not scene.open or scene.caught or scene.prey.mind.lockedAway or not scene.prey.model.Parent then
+		return nil
+	end
+	(scene.prey.mind :: any).netted = scene.now + seconds
+	return scene.prey.model
+end
+
 CreatureService.Map = toMap
 function CreatureService.Clock(): number -- the clock that brains go by
 	return if scene then scene.now else 0
@@ -1400,7 +1410,7 @@ local function step(now: Scene)
 		events(fake)
 	end
 	if not now.caught and not prey.mind.lockedAway and now.now >= (prey.mind.pinned or 0) then
-		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1) * (if CreatureService.Drag then CreatureService.Drag(prey.mind.x, prey.mind.z) else 1))
+		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1) * (if CreatureService.Drag then CreatureService.Drag(prey.mind.x, prey.mind.z) else 1) * (if now.now < ((prey.mind :: any).netted or 0) then Tools.Slow else 1))
 		if prey.world.hop then
 			local over = if prey.mind.mode == "Run" then SmashService.Top(prey.mind.x, prey.mind.z) else 0
 			prey.mind.over = (prey.mind.over or 0) + (over - (prey.mind.over or 0)) * 0.4
