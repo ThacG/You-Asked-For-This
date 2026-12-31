@@ -80,7 +80,7 @@ Fit.Rows = {
 		Tiger = { high = 6, wide = 5, least = 0.6, needs = "Ground", power = 2 },
 		Gingerbread = { high = 7, wide = 4, least = 0.6, needs = "Ground", power = 1 },
 		Gnome = { high = 2.8, wide = 2, least = 0.6, needs = "Ground", power = 0 },
-		Tornado = { high = 9, wide = 6, least = 0.6, power = 0 },
+		Tornado = { high = 9, wide = 6, least = 0.6, power = 3 },
 		Octopus = { high = 5.5, wide = 5, least = 0.6, needs = "Ground", power = 1 },
 		Frog = { high = 4, wide = 4, least = 0.6, needs = "Ground", power = 1 },
 		Grandma = { high = 5.5, wide = 3, least = 0.6, needs = "Ground", power = 0 },

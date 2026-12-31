@@ -525,7 +525,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 	local heat: { any } = if count > 0 and row and row.rolls then lamps(new, rooms, seed) else {}
 	local rough, hard
 	if count > 0 and row then
-		SmashService.Watch(wide, row.body, if row.climbs then BREAKS else nil, true)
+		SmashService.Watch(wide, row.body, if row.climbs then BREAKS else nil, row.own ~= "Whirl") -- the tornado breaks so much that this alone would cost too much
 	elseif count > 0 then -- nobody else needs to know where a big body can go
 		local small = { Light = true }
 		rough, hard = Dinosaur.floor(Layout, Smash.without(plan, small)), Dinosaur.floor(Layout, Smash.without(plan, BREAKS))
@@ -551,17 +551,18 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 		end
 		local mind = if row then Hunter.new(want.id, at.x, at.z, seed + (i - 1) * 101) else kind.brain.new(at.x, at.z, seed + (i - 1) * 101, if i == 1 and kind.brain.Natures[wanted] then wanted else nil)
 		local scale = want.scale * (if count > 1 and not row then RunConfig.Twin elseif row and row.horde then 0.94 + 0.12 * mind.random:NextNumber() else 1)
-		if row and row.own == "Whirl" then -- under a roof it shrinks, and only takes small things
+		if row and row.own == "Whirl" then -- under a roof it is smaller, see Whirl
 			local place = map.id and Fit.Rows.Places[map.id]
 			mind.small = not (place and place.has.Sky)
-			scale *= if mind.small then Kinds.Whirl.indoors else 1
+			mind.lands = math.huge -- until StormService has sounded the siren
+			mind.bare = Grid.new(Layout, Smash.without(plan, BREAKS), 0)
 		end
 		if row and row ~= usual then
 			mind.kind, mind.push, mind.twist = row, (row.push or 60) * want.scale ^ -0.3, (row.twist or 6) * want.scale ^ -0.4
 		end
 		mind.size, mind.power = scale, math.min(4, Sizes.power(Fit.Rows.Monsters[want.id].power or 2, want.size) + (if odd.rage then 1 else 0)) -- an angry one goes through walls
 		mind.share = Sizes.hurt(want.scale)
-		mind.big = want.size == "Big" and row ~= nil and not row.walls and not row.under
+		mind.big = want.size == "Big" and row ~= nil and not row.walls and not row.under and row.own ~= "Whirl"
 		if odd.slick then
 			mind.push, mind.twist, mind.slick = math.min(24, mind.push), math.min(2.8, mind.twist), true
 		end
@@ -808,6 +809,30 @@ function CreatureService.Carry(hunter: any, x: number, z: number)
 	Brain.stop(mind)
 	mind.x, mind.z = x, z
 	mind.pinned = math.max(mind.pinned or 0, scene.now + 0.3)
+end
+
+-- The thing to catch with everything that belongs to it, while it is loose and may go where it likes.
+function CreatureService.Prey(): any
+	return if scene and not scene.caught and not scene.prey.mind.lockedAway then scene.prey else nil
+end
+
+-- The tornado has this one, a hunter or the thing to catch: it is where the wind says, this high over the floor, and does nothing meanwhile.
+function CreatureService.Lift(animal: any, x: number, z: number, high: number)
+	if scene then
+		local mind = animal.mind
+		Brain.stop(mind)
+		mind.x, mind.z, mind.over = x, z, high
+		mind.pinned = math.max(mind.pinned or 0, scene.now + 0.3)
+		show(scene, animal)
+	end
+end
+
+-- The wind pushes one of them a little, but never into anything.
+function CreatureService.Drift(animal: any, dx: number, dz: number)
+	local mind = animal.mind
+	if Grid.open(animal.world.floor, mind.x + dx, mind.z + dz) then
+		mind.x, mind.z = mind.x + dx, mind.z + dz
+	end
 end
 
 -- One that Hunters() gave is stuck where it stands, such as in caramel.

@@ -1016,6 +1016,15 @@ later("homeward", function(test) -- who may be moved by a problem or a monster, 
 		return if place == "Supermarket" then load(layout) elseif Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
 	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic" }, theatre)
 end)
+later("storm", function(test) -- the tornado: its rules on real maps, and what it does on the pretend server
+	local Lands = load(`{SERVER}/Open/Lands.luau`)
+	return test({
+		Whirl = load(`{SERVER}/Creatures/Whirl.luau`), Whirling = load(`{RUN}/Whirling.luau`), Kinds = load(`{SERVER}/Creatures/Kinds.luau`), Grid = load(`{SERVER}/Creatures/Grid.luau`),
+		Brain = load(`{SERVER}/Creatures/Brain.luau`), Homeward = load(`{SERVER}/Homeward.luau`), Smash = load(`{SERVER}/Smash.luau`), Fit = load(`{RUN}/Fit.luau`), RunConfig = load(`{RUN}/RunConfig.luau`),
+	}, function(place: string): any
+		return if Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
+	end, theatre)
+end)
 later("difficulty", function(test)
 	return test(node(RUN), node(SERVER))
 end)

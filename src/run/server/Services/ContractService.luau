@@ -42,6 +42,8 @@ local ShiftService = require(script.Parent.ShiftService)
 local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local StormService = require(script.Parent.StormService)
+local Whirl = require(script.Parent.Parent.Creatures.Whirl)
 local StrikeService = require(script.Parent.StrikeService)
 local SurpriseService = require(script.Parent.SurpriseService)
 local Threats = require(ReplicatedStorage.Run.Threats)
@@ -1279,6 +1281,16 @@ function ContractService.Start()
 	CurseService.Drop = function(player)
 		if not CarryService.PutDown(player) then
 			ContractService.PutDown(player)
+		end
+	end
+	StormService.Drop = CurseService.Drop
+	StormService.Hurt = function(player, hurts) -- a hard landing, which nobody dies from
+		local humanoid = Body.humanoid(player)
+		if ContractService.IsOpen() and humanoid then
+			hitAt[player] = workspace:GetServerTimeNow()
+			Depth.Hurt(player)
+			humanoid:TakeDamage(Whirl.hurt(humanoid.Health, pain(hurts)))
+			popped(player)
 		end
 	end
 	StrikeService.Hit = function(player, damage, why, away)

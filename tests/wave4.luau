@@ -174,14 +174,7 @@ return function(part: string, Layout: any, creatures: any, shared: any, theatre:
 
 	local function tornado()
 		local Whirl = require(creatures.Whirl) :: any
-		check("never from around the capsule", not Whirl.takes({ x = 20, z = 20 }) and Whirl.takes({ x = 0, z = 60 }))
-		check("the target is never moved much further off", Whirl.fine({ x = 0, z = 100 }, { x = 0, z = 155 }) and not Whirl.fine({ x = 0, z = 100 }, { x = 0, z = 170 }) and not Whirl.fine({ x = 0, z = 100 }, { x = 0, z = 10 }))
-		local random = Random.new(4)
-		for _ = 1, 200 do
-			local from = { x = 0, z = 80 }
-			local spot = Whirl.spot({ { x = 0, z = 10 }, { x = 0, z = 90 }, { x = 60, z = 90 }, { x = -60, z = 150 } }, from, random)
-			check("it puts down far from the capsule and from where it was", spot and Whirl.takes(spot) and Brain.away(spot, from) > Kinds.Whirl.apart)
-		end
+		check("never from around the capsule", not Whirl.takes({ x = 20, z = 20 }) and Whirl.takes({ x = 0, z = 60 })) -- all the rest is in storm.luau
 		for seed = 1, 4 do
 			local s = stage("Tornado", seed)
 			ahead(s, 10)
@@ -380,33 +373,7 @@ return function(part: string, Layout: any, creatures: any, shared: any, theatre:
 		Curse.Struck(ann, "Laced")
 		check("and none are tied in there", not ann:GetAttribute("Laced"))
 
-		local eye = here.make("Model", "Tornado")
-		eye.PrimaryPart = here.make("Part", "Body", eye)
-		eye.PrimaryPart.CFrame = CF.new(0, 1, 70)
-		local mind = { x = 0, z = 70, kind = Kinds.List.Tornado, random = Random.new(2) }
-		table.insert(hunters, { x = 0, z = 70, walls = false, hunter = { mind = mind, model = eye } })
 		ann.Character:PivotTo(CF.new(0, 3, 70))
-		go(0.25)
-		check("the funnel takes her up", ann:GetAttribute("Whirled") and root.Anchored and Curse.Safe(ann))
-		local ride = Curse
-		for _ = 1, 16 do
-			here.run(0.25)
-			here.heartbeat:Fire(0.25)
-			ride.Step(1000 + here.now)
-		end
-		check("and puts her down within a few seconds, away from the capsule", not ann:GetAttribute("Whirled") and not root.Anchored and root.Position.Z >= 40 and not Curse.Safe(ann))
-		ann.Character:PivotTo(CF.new(0, 3, 70))
-		go(4)
-		check("not again straight away", not ann:GetAttribute("Whirled"))
-		go(Kinds.Whirl.safe)
-		check("but later", ann:GetAttribute("Whirled"))
-		for round = 1, 2 do
-			Curse.Unload()
-			check(`round {round}: the end of a contract puts everybody down`, not ann:GetAttribute("Whirled") and not root.Anchored)
-			load()
-			ann.Character:PivotTo(CF.new(0, 3, 70))
-			go(0.5)
-		end
 		Curse.Struck(ann, "Laced")
 		here.quit(ann)
 		check("leaving cleans up", #here.errors == 0)
