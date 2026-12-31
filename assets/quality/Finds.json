@@ -117,6 +117,36 @@
       "The torn cloth hangs stiffly on long pins and the wall lacks moss."
      ],
      "stamp": "56c8754a79fc"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The fixed 5 by 7 front remains narrower than the picture and the brick backing looks plain from behind."
+     ],
+     "stamp": "5e0eb72f210a"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "bricks stand upright on the back"
+     ],
+     "stamp": "0dff8e54fa75"
     }
    ]
   },
@@ -217,6 +247,36 @@
       "straight wooden-looking steps where the picture winds up a stone stair; ivy reads as a caterpillar; flat white flame"
      ],
      "stamp": "31bc0b3f8fa4"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 6.5
+     },
+     "faults": [
+      "A small triangular hole is visible between a tread and the rear lining from straight ahead after export."
+     ],
+     "stamp": "43dc0d652809"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "ivy is sparse"
+     ],
+     "stamp": "0e6c5b595632"
     }
    ]
   },
@@ -367,6 +427,36 @@
       "face is hidden and hard to read, hair is a heap of rocks, the robe is a few flat planes, moss is loose balls"
      ],
      "stamp": "af17de9ad48d"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The swept hair still forms a broad band above the glasses and the book hand has little finger definition."
+     ],
+     "stamp": "4af44525a6b8"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "little moss"
+     ],
+     "stamp": "f9134f479083"
     }
    ]
   },
@@ -376,7 +466,7 @@
    "size": [
     6.0,
     5.0,
-    6.0
+    4.05
    ],
    "picture": "Concept_Finds_Models.png",
    "box": [
@@ -417,6 +507,36 @@
       "the lion stands up in a heap where the picture lies curled; base too tall; key is flat and jagged"
      ],
      "stamp": "5ebb2677e7b5"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Mane locks are rounded lumps rather than flowing tufts and the tail partly sinks into the haunch."
+     ],
+     "stamp": "b1fb0080a758"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "mane is browner and coarser"
+     ],
+     "stamp": "d2a72164b6d9"
     }
    ]
   },
@@ -602,6 +722,36 @@
       "paper flaps stand off the right side like boards, no creases"
      ],
      "stamp": "4c90ac045ae2"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "The wrapper is still too smooth across the broad faces and the corner folds show thin intersection lines."
+     ],
+     "stamp": "ab17df166b04"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "paper smoother than in the picture"
+     ],
+     "stamp": "c51a1d2c2ae3"
     }
    ]
   },
@@ -687,6 +837,286 @@
       "casing darker than in the picture"
      ],
      "stamp": "bd446eb32e1e"
+    }
+   ]
+  },
+  "TrapClip": {
+   "class": "normal",
+   "most": 3000,
+   "size": [
+    5.0,
+    5.0,
+    1.2
+   ],
+   "picture": "Concept_Traps_Models1.png",
+   "box": [
+    0.0234,
+    0.4722,
+    0.3438,
+    0.8611
+   ],
+   "turn": 24,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "wire handles lie closer to the clip than in the picture"
+     ],
+     "stamp": "92fcb683e3ad"
+    }
+   ]
+  },
+  "TrapClipJaw": {
+   "class": "normal",
+   "most": 3000,
+   "size": [
+    4.4,
+    1.0,
+    3.0
+   ],
+   "picture": "Concept_Traps_Models1.png",
+   "box": [
+    0.0938,
+    0.4722,
+    0.3125,
+    0.75
+   ],
+   "turn": 24,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "flat back instead of the folded spring of the picture"
+     ],
+     "stamp": "b5f5f6c7470d"
+    }
+   ]
+  },
+  "TrapBell": {
+   "class": "normal",
+   "most": 3000,
+   "size": [
+    4.0,
+    4.0,
+    2.0
+   ],
+   "picture": "Concept_Traps_Models1.png",
+   "box": [
+    0.3281,
+    0.4236,
+    0.5547,
+    0.8194
+   ],
+   "turn": 24,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "bell less scratched than in the picture"
+     ],
+     "stamp": "443c4c961ae6"
+    }
+   ]
+  },
+  "TrapBellButton": {
+   "class": "normal",
+   "most": 3000,
+   "size": [
+    1.3,
+    1.3,
+    0.8
+   ],
+   "picture": "Concept_Traps_Models1.png",
+   "box": [
+    0.3906,
+    0.4236,
+    0.4844,
+    0.5694
+   ],
+   "turn": 24,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "rim is a little rough"
+     ],
+     "stamp": "03a3fbed93c6"
+    }
+   ]
+  },
+  "TrapDryer": {
+   "class": "normal",
+   "most": 3000,
+   "size": [
+    5.0,
+    5.0,
+    2.0
+   ],
+   "picture": "Concept_Traps_Models1.png",
+   "box": [
+    0.5469,
+    0.5278,
+    0.7891,
+    0.8194
+   ],
+   "turn": 24,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "chrome is matt grey"
+     ],
+     "stamp": "02930166b189"
+    }
+   ]
+  },
+  "TrapDryerFan": {
+   "class": "normal",
+   "most": 3000,
+   "size": [
+    3.2,
+    3.2,
+    0.3
+   ],
+   "picture": "Concept_Traps_Models1.png",
+   "box": [
+    0.5859,
+    0.6389,
+    0.75,
+    0.7917
+   ],
+   "turn": 24,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "blades have square ends"
+     ],
+     "stamp": "edec8507bd70"
+    }
+   ]
+  },
+  "TrapCrate": {
+   "class": "normal",
+   "most": 3000,
+   "size": [
+    4.0,
+    4.0,
+    4.0
+   ],
+   "picture": "Concept_Traps_Models1.png",
+   "box": [
+    0.7812,
+    0.4167,
+    0.9883,
+    0.8333
+   ],
+   "turn": 24,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "corner guards are square"
+     ],
+     "stamp": "a7799c2f10c7"
+    }
+   ]
+  },
+  "TrapChute": {
+   "class": "normal",
+   "most": 3000,
+   "size": [
+    6.0,
+    6.0,
+    4.6
+   ],
+   "picture": "Concept_Traps_Models1.png",
+   "box": [
+    0.7734,
+    0.0417,
+    0.9961,
+    0.5139
+   ],
+   "turn": 24,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "edge is less ragged"
+     ],
+     "stamp": "311b4e8077ff"
     }
    ]
   }

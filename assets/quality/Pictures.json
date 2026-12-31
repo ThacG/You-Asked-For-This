@@ -1759,5 +1759,303 @@
    "clean": 8.0
   },
   "stamp": "8828217903bc"
+ },
+ "Concept_Traps_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the clip is half open and not flat"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "988dbd0d42b0"
+ },
+ "Concept_Candyland_Try1.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Camera too low and close, chimney and near bridge end cropped."
+  ],
+  "change": [
+   "Pull back to an elevated wide overview showing the whole factory with sky above the chimneys and both ends of the wafer bridge. Shrink workers."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 6.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 6.0
+  },
+  "stamp": "e594fa5b18fe"
+ },
+ "Concept_Mansion_B_Try1.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Top of chandelier and left portrait frame cropped."
+  ],
+  "change": [
+   "Pull camera back and aim slightly higher to show the whole chandelier, its chain and both portrait frames with clear wall above."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 8.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 6.0
+  },
+  "stamp": "235cd4efb458"
+ },
+ "Concept_PrisonHall_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Upper catwalk access is hidden and the beam fades before the floor"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 8.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "cc7c7e128700"
+ },
+ "Concept_PrisonHall_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "Scenery behind the bars makes the window opening less clear"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "b55195b91c30"
+ },
+ "Concept_StationHall_Try1.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Glass stops at the gallery and shelving masks the right stair"
+  ],
+  "change": [
+   "Extend four tall glass panes all the way to ground level behind the gallery. Clear the right stair landing."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 6.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "69f29b5a09f5"
+ },
+ "Concept_StationHall_Try2.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Right staircase disappeared"
+  ],
+  "change": [
+   "Add a second staircase to the right of the reactor matching the left stairs. Keep both levels glazed."
+  ],
+  "after": "Concept_StationHall_Try1.png",
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 6.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "5666ff7bc43f"
+ },
+ "Concept_StationHall_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Extra third stair at right and grip bars blend with railings"
+  ],
+  "after": "Concept_StationHall_Try2.png",
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 7.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 7.0,
+   "clean": 8.0
+  },
+  "stamp": "a10f65a1ff6c"
+ },
+ "Concept_StationHall_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "Planet window reads as a standalone display more than a repeating pane"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "04c0306729e9"
+ },
+ "Concept_SchoolHall_Try1.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Foreground bleachers and rope anchors clipped by picture edges"
+  ],
+  "change": [
+   "Pull camera back to include both ends of all bleachers and both rope attachments inside the frame."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 6.0
+  },
+  "stamp": "2e2a5d6fae9f"
+ },
+ "Concept_SchoolHall_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Climbing ropes line up with bleachers so landing clearance is unclear"
+  ],
+  "after": "Concept_SchoolHall_Try1.png",
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "2d395ad557fe"
+ },
+ "Concept_SchoolHall_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "Dot scoreboard resembles a button panel without the court context"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 8.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "b0ed5a33f273"
+ },
+ "Concept_HospitalHall_Try1.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Top of dome cropped and suspension cable crosses helicopter cockpit"
+  ],
+  "change": [
+   "Zoom out to show the full dome against sky and position the helicopter on the left of the cable."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 8.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 6.0
+  },
+  "stamp": "337f4e0810a6"
+ },
+ "Concept_HospitalHall_Try2.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Helicopter floats inside and pictogram floor sign vanished"
+  ],
+  "change": [
+   "Park helicopter skids firmly on a flat transparent roof platform above glass ribs. Restore freestanding bed and arrow sign beside tube."
+  ],
+  "after": "Concept_HospitalHall_Try1.png",
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 6.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "b9e69798dd44"
+ },
+ "Concept_HospitalHall_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "Dome ribs obscure parts of rotor and platform support is unclear"
+  ],
+  "after": "Concept_HospitalHall_Try2.png",
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 7.0,
+   "clean": 8.0
+  },
+  "stamp": "b25bc9ef6c0b"
+ },
+ "Concept_HospitalHall_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "Dome quarter joints are hard to distinguish from regular ribs"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "9f74b1243900"
  }
 }

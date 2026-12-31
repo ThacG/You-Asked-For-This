@@ -15,10 +15,10 @@ def finial(x, y, z, k=1.0):
     ball_((x, y, z + 1.95 * k), .26 * k, BRASSL)
 
 
-def rosette(x, z, y, r):
+def rosette(x, z, y, r, bevel=.03):
     """A gilt eight-pointed flower on a panel that shows towards -y."""
     pts = [((r if i % 2 == 0 else r * .5) * cos(pi * i / 8), (r if i % 2 == 0 else r * .5) * sin(pi * i / 8)) for i in range(16)]
-    plate(pts, .1, BRASS, (x, y, z), (90, 0, 0), .03, 1)
+    plate(pts, .1, BRASS, (x, y, z), (90, 0, 0), bevel, 1)
     ball_((x, y - .12, z), r * .24, BRASSL)
 
 
@@ -43,7 +43,7 @@ def side_panels(length):
         rosette(x, 1.6, -.12, min(w * .25, .8))
 
 
-def fan(y, z, r, hood, n=18):
+def fan(y, z, r, hood, n=18, inset=0):
     """The half-round dial: cream segments between brass spokes, a brass ring and a thick hood arch. y is its face."""
     at_ = lambda q, a, d=0.: (q * cos(a), y + d, z + q * sin(a))
     for i in range(n):
@@ -54,7 +54,7 @@ def fan(y, z, r, hood, n=18):
         a = pi * i / 9
         rod(at_(r * .62, a, -.03), at_(r * .97, a, -.03), .05, BRASSD, 3)
     for q, t, m in ((r * .62, .05, BRASSD), (r + .1, .2, BRASSL), (hood, .34, BRASS)):
-        sweep([at_(q, pi * i / 20, -.02 if q < r else .05) for i in range(21)], t, m, 6 if t > .1 else 3, caps=t > .1)
+        sweep([at_(q, pi * i / 20, -.02 if q < r else .05+inset) for i in range(21)], t, m, 6 if t > .1 else 3, caps=t > .1)
     xz([(hood * cos(pi * i / 20), z + hood * sin(pi * i / 20)) for i in range(21)], y + 1.2, 1.17, PATD, 0)
 
 
@@ -75,7 +75,7 @@ def column(x, y, r, n=10):
 
 def urn(x, y, z):
     """The tall finial over a cluster."""
-    lathe([(.6, z), (.62, z + .25), (.25, z + .5), (.62, z + 1.0), (.68, z + 1.35), (.28, z + 1.7), (.16, z + 2.0), (.34, z + 2.25), (.1, z + 2.55), (.06, z + 2.9)], BRASS, (x, y, 0), n=10, angle=45)
+    lathe([(.6, z), (.62, z + .25), (.25, z + .5), (.62, z + 1.0), (.68, z + 1.35), (.28, z + 1.7), (.16, z + 2.0), (.34, z + 2.25), (.1, z + 2.55), (.06, z + 2.9)], BRASS, (x, y, 0), n=8, angle=45)
     ball_((x, y, z + 3.0), .2, BRASSL)
 
 
@@ -99,132 +99,109 @@ def shaft(x, y, z1, r, m=BRASS):
         cyl((x, y, z), r * 1.45, .3, BRASSL, b=0, n=8)
 
 
-def vault():
-    """One low broad vault over the whole roof: dark mesh panels between brass ribs."""
-    n, z0, high = 16, 12.05, 6.5
-    levels = (0, 17, 34, 50, 65, 78, 86)
-
-    def spot(i, p, lift=1.0):
-        t = 2 * pi * (i + .5) / n
-        k = cos(rad(p)) ** .75
-        e = 2 / (3.4 - 1.2 * p / 90)                     # square at the eaves, round at the crown
-        c, q = cos(t), sin(t)
-        return (9.35 * k * math.copysign(abs(c) ** e, c) * lift, 7.35 * k * math.copysign(abs(q) ** e, q) * lift, z0 + high * sin(rad(p)) * lift)
-
-    bm = bmesh.new()
-    rows = [[bm.verts.new(spot(i, p)) for i in range(n)] for p in levels]
-    top = bm.verts.new((0, 0, z0 + high))
-    for lo, hi in zip(rows, rows[1:]):
-        for i in range(n):
-            bm.faces.new((lo[i], lo[(i + 1) % n], hi[(i + 1) % n], hi[i]))
-    for i in range(n):
-        bm.faces.new((rows[-1][i], rows[-1][(i + 1) % n], top))
-    emit(bm, "hpatD:enamel", 35)
-    for i in range(n):
-        sweep([spot(i, p, 1.012) for p in levels] + [(0, 0, z0 + high + .08)], .4, BRASS, 4, caps=False)
-        ico(spot(i, 3, 1.03), .48, BRASSL, 1)
-        for lo, hi in zip(levels[:5], levels[1:6]):      # the mesh
-            for a, b in ((i, i + 1), (i + 1, i)):
-                rod(spot(a, lo, 1.014), spot(b, hi, 1.014), .045, BRASSD, 3)
-    for p in (0, 50):
-        sweep([spot(i, p, 1.016) for i in range(n)] + [spot(0, p, 1.016)], .34 if p == 0 else .24, BRASS, 4, caps=False)
-    lathe([(1.5, 18.35), (1.3, 18.65), (.6, 18.8), (.35, 19.05), (.5, 19.3), (.2, 19.55), (0, 19.7)], BRASS, n=10)
-
-
-def darker():
-    """Browner brass for the big lift, the light gold only on rings, beads and lips."""
-    swap = {BRASS: "hbrassP:brass", BRASSL: BRASS}
-    for i, (p, n, m, g) in enumerate(kit.TRIS):
-        kit.TRIS[i] = (p, n, swap.get(m, m), g)
-
-
 def brasslift():
-    # floor and threshold
+    """Continuous bowed glazing from one jamb around the car to the other."""
+    def rim(r, z):
+        line = [(4, -4.7-r, z)]
+        for j, (x,y) in enumerate(((6.7,-4.7),(6.7,4.7),(-6.7,4.7),(-6.7,-4.7))):
+            for i in range(9):
+                a = (j-1+i/8)*pi/2
+                line.append((x+r*cos(a),y+r*sin(a),z))
+        return line+[(-4,-4.7-r,z)]
+
+    def ribbon(r, bottom, top, mat):
+        line = rim(r,bottom)
+        for a,b in zip(line,line[1:]):
+            verts = [a,b,(*b[:2],top),(*a[:2],top)]
+            face(verts[::-1] if mat==WAL else verts,mat)
+
+    plate([p[:2] for p in rim(2.93,0)]+[(-4,-7.63),(-4,-6),(4,-6),(4,-7.63)],.08,WAL,b=0)
+    ribbon(2.9,.08,2.94,WAL)
     for i in range(6):
         for j in range(6):
-            span(-6 + i * 2, -4 + i * 2, -6 + j * 2, -4 + j * 2, 0, .14, MARB if (i + j) % 2 else MARBD, 0)
-    span(-4.1, 4.1, -8, -6, 0, .16, BRASSD, .03)
-    for i in range(3):
-        span(-4, 4, -7.6 + i * .55, -7.4 + i * .55, .16, .2, BRASSL, 0)
-    # walls: patinated enamel outside, walnut inside, the outer corners taken off
-    for s in (-1, 1):
-        pts = [(6.15, -7.75), (8.45, -7.75), (9.75, -6.45), (9.75, 6.45), (8.45, 7.75), (6.15, 7.75)]
-        plate([(s * x, y) for x, y in pts], 11, PAT, b=0)
-        span(*sorted((s * 6.0, s * 6.15)), -6, 6, 0, 11, WAL, 0)
-        span(*sorted((s * 4.3, s * 6.15)), -7.75, -6.1, 0, 11, PAT, .06)       # beside the gate
-        span(*sorted((s * 4.3, s * 6.0)), -6.1, -6.0, 0, 11, WAL, 0)
-        with at((s * 9.75, 0, 0), (0, 0, s * 90)):
-            side_panels(10.8)
-        with at((s * 6.45, -7.75, 0)):                   # the front between the columns
-            B((0, -.02, 5.95), (1.4, .14, 7.4), PATD, 0)
-            frame(0, 5.95, 1.6, 7.6, -.05, BRASS, .18, .16)
-            rosette(0, 7.6, -.12, .55)
-            rosette(0, 4.2, -.12, .55)
-            frame(0, 1.6, 1.6, 2.4, -.05, BRASS, .18, .16)
-            rosette(0, 1.6, -.1, .5)
-        column(s * 9.25, -7.25, .7)                      # three at each front corner
-        column(s * 8.05, -7.42, .55, 8)
-        column(s * 9.42, -6.05, .55, 8)
-        column(s * 9.25, 7.25, .7)                       # two at each back corner
-        column(s * 9.42, 6.05, .55, 8)
-        urn(s * 9.25, -7.25, 12.1)
-        urn(s * 9.25, 7.25, 12.1)
-        for y in (-3, 3):                                # walnut panelling inside
-            with at((s * 6.0, y, 0), (0, 0, -s * 90)):
-                frame(0, 6.6, 4.6, 6.2, 0, BRASSD, .1, .08)
-                frame(0, 1.9, 4.6, 2.2, 0, WALL, .16, .08)
-        rod((s * 5.7, -5.8, 3.6), (s * 5.7, 5.8, 3.6), .12)
-        for y in (-4, 0, 4):
-            rod((s * 6.05, y, 3.6), (s * 5.7, y, 3.6), .08, BRASS, 4)
-        shaft(s * 4.45, -7.62, 9.2, .28)
-        shaft(s * 5.3, -7.66, 10.95, .3)
-    span(-6.2, 6.2, 6.15, 7.75, 0, 11, PAT, 0)
-    span(-6, 6, 6, 6.15, 0, 11, WAL, 0)
-    for x in (-3, 3):
-        with at((x, 6, 0)):
-            frame(0, 6.6, 4.6, 6.2, 0, BRASSD, .1, .08)
-            frame(0, 1.9, 4.6, 2.2, 0, WALL, .16, .08)
-    with at((0, 7.75, 0), (0, 0, 180)):
-        side_panels(12)
-    rod((-5.8, 5.7, 3.6), (5.8, 5.7, 3.6), .12)
-    for x in (-3, 0, 3):
-        rod((x, 6.05, 3.6), (x, 5.7, 3.6), .08, BRASS, 4)
-    # lintel and its lamp
-    span(-4.3, 4.3, -7.75, -6.1, 9.1, 11, PAT, .06)
-    span(-4.3, 4.3, -7.95, -7.7, 9.0, 9.35, BRASS, .05)
-    frame(0, 10.15, 7.8, 1.4, -7.75, BRASS, .1, .12)
-    for i in range(7):
-        rosette(-3.6 + 1.2 * i, 10.3, -7.86, .48)
-    liftlamp(-7.85, 9.35, .8)
-    lathe([(0, 10.72), (1.3, 10.8), (1.5, 11.0)], GLOW, n=12, inside=True)
-    torus((0, 0, 10.95), 1.55, .14, BRASS, n=16, k=4)
-    # brass courses around the sides
-    for s in (-1, 1):
-        for z in (.35, 2.95):
-            span(*sorted((s * 9.7, s * 9.95)), -5.5, 5.5, z - .13, z + .13, BRASS, 0)
-            span(*sorted((s * 4.6, s * 7.6)), -7.98, -7.72, z - .13, z + .13, BRASS, 0)
-    # the cornice in three steps
-    cornice(9.78, 7.78, 10.95, 11.3, BRASS)
-    cornice(9.88, 7.88, 11.3, 11.62, PATD)
-    cornice(9.93, 7.93, 11.62, 11.82, BRASSL)
-    cornice(10, 8, 11.82, 12.12, BRASS)
-    for i in range(17):
-        x = -8.0 + i
-        if 4.6 < abs(x) < 7:
-            ball_((x, -7.55, 11.46), .17, BRASSL)
-    for i in range(13):
-        for s in (-1, 1):
-            ball_((s * 9.55, -5.0 + i * .83, 11.46), .17, BRASSL)
-    vault()
-    fan(-8.0, 12.45, 3.8, 4.45)
-    span(-4.8, 4.8, -8.0, -6.8, 12.05, 12.45, BRASS, .08)
-    finial(0, -7.4, 17.05, .85)                             # the crest on the hood
-    for s in (-1, 1):
-        sweep(curve([(s * .35, -7.7, 17.15), (s * 1.3, -7.7, 17.75), (s * 2.1, -7.7, 17.25), (s * 1.6, -7.7, 16.85), (s * 1.3, -7.7, 17.2)], 4), .18, BRASS, 5)
-    for i in range(5):
-        a = pi * (i + .5) / 5
-        rod((0, -7.95, 17.05), (cos(a) * 1.0, -7.95, 17.05 + sin(a) * .95), .14, BRASSL, 4)
-    darker()
+            span(-6+i*2,-4+i*2,-6+j*2,-4+j*2,0,.14,MARB if (i+j)%2 else MARBD,0)
+    for i in range(2):
+        edge = [(4.2*cos(pi*k/24),-6-(2-.74*i)*sin(pi*k/24)) for k in range(25)]
+        plate(edge,.075,BRASSD if not i else BRASS,(0,0,.07*i),b=0)
+        sweep([(x*.99,y+.04,.055+.07*i) for x,y in edge],.04,BRASSL,4)
+    # Recessed enamel apron with a rolled brass foot and sill.
+    ribbon(2.92,0,2.94,PAT)
+    ribbon(2.94,2.94,10.65,'glass')
+    for z,r,t,m in ((.26,3.01,.28,BRASSD),(.54,3,.13,BRASSL),(.81,2.96,.07,BRASS),
+                    (2.56,2.96,.07,BRASSL),(2.85,3,.19,BRASS),(3.1,3,.065,BRASSL),
+                    (8.98,2.97,.07,BRASS),(10.43,3,.19,BRASS)):
+        sweep(rim(r,z),t,m,6)
+    for z,h,r,m in ((10.5,.33,3.12,BRASS),(10.83,.69,2.98,PATD),(11.52,.23,3.15,BRASSL),
+                    (11.75,.36,3.3,BRASS)):
+        plate([p[:2] for p in rim(r,z)[1:-1]],h,m,(0,0,z),b=0)
+    for z in (10.87,11.44,12.03):
+        sweep(rim(3.15,z)[1:-1],.08,BRASSL,5,closed=True)
+    # The four corner drums are divided by turned stanchions.
+    for s in (-1,1):
+        for t in (-1,1):
+            for i in range(5):
+                a = pi*i/8
+                r = 2.98 if i%2 else 2.86
+                x,y = s*(6.7+r*cos(a)),t*(4.7+r*sin(a))
+                if i%2:
+                    rod((x,y,2.85),(x,y,10.55),.075,BRASSL,5)
+                    continue
+                lathe([(.44,0),(.44,.65),(.32,.93),(.32,2.6),(.43,2.88),(.29,3.26),
+                       (.26,9.88),(.44,10.33),(.44,10.55)],BRASS,(x,y,0),n=8)
+                for z in (.68,2.94,9.94):
+                    cyl((x,y,z),.40,.17,BRASSL,b=0,n=8)
+                if i==2:
+                    urn(x,y,12.1)
+        for j in range(-3,4):
+            x = s*9.66
+            rod((x,j*1.18,2.88),(x,j*1.18,10.6),.085,BRASS,6)
+        for j in (-1,1):
+            with at((s*9.63,j*2.35,0),(0,0,s*90)):
+                frame(0,1.67,4.38,1.5,0,BRASS,.09,.08)
+                rosette(0,1.67,-.09,.61,0)
+        with at((s*5.42,-7.64,0)):
+            rosette(0,1.65,-.04,.68,0)
+            rod((0,0,2.85),(0,0,10.55),.14,BRASS,6)
+        shaft(s*4.49,-7.46,10.6,.3)
+        B((s*4.15,-6.86,4.52),(.3,1.42,9.04),BRASSD,.06)
+    for i in range(-5,6):
+        rod((i*1.12,7.66,2.9),(i*1.12,7.66,10.6),.08,BRASS,5)
+    for i in range(-1,2):
+        with at((i*4.42,7.63,0),(0,0,180)):
+            frame(0,1.68,4.24,1.5,0,BRASS,.09,.08)
+            rosette(0,1.68,-.08,.65,0)
+    span(-4.4,4.4,-7.63,-6,9,10.55,WAL,.06)
+    frame(0,9.8,8.4,1.27,-7.64,BRASS,.16,.18)
+    for side in (-1,1):
+        for k in range(3):
+            B((side*2.18,-7.75,9.8+.21*(k-1)),(3.1-.52*abs(k-1),.09,.068),BRASSL,0)
+        for k in range(7):
+            a = (k+1)*pi/16
+            ball_((side*4.17*cos(a),-7.92,12.45+4.17*sin(a)),.078,BRASSL)
+    rosette(0,9.8,-7.74,.51,0)
+    liftlamp(-5.3,10.22,.98)
+    # Elliptical lantern, capped at the north pole.
+    def dome(i,j):
+        a,b = 2*pi*i/32,pi*j*.075                                                 # seven rows up to the cap
+        return (9.18*cos(a)*cos(b),7.08*sin(a)*cos(b),12.09+7.5*sin(b))
+    for i in range(32):
+        for j in range(6):
+            face([dome(i,j),dome(i+1,j),dome(i+1,j+1),dome(i,j+1)],PATD if j<3 else PAT)                                   # dark panels, as in the picture
+        if not i%2:
+            sweep([dome(i,j) for j in range(7)],.175,BRASS,6)
+    for j in (0,3,6):
+        sweep([dome(i,j) for i in range(32)],.13,BRASSL,5,closed=True)
+    lathe([(1.55,19.41),(1.58,19.62),(.9,19.8),(.56,19.96),(0,19.96)],BRASS,n=20)
+    finial(0,0,19.94)
+    fan(-7.91,12.45,3.81,4.47,24,.24)
+    for r,y,t,m in ((4.1,-7.73,.25,BRASSD),(4.32,-7.84,.105,BRASSL),(4.69,-7.59,.27,BRASSD),
+                    (4.89,-7.74,.085,BRASSL)):
+        sweep([(r*cos(i*pi/32),y,12.45+r*sin(i*pi/32)) for i in range(33)],t,m,6)
+    for i in range(1,36):
+        a = pi*i/36
+        rod((3.52*cos(a),-7.96,12.45+3.52*sin(a)),(3.76*cos(a),-7.96,12.45+3.76*sin(a)),.034,BRASSD,4)
+    span(-5,5,-8,-6.5,12.06,12.45,BRASS,.08)
+    finial(0,-7.4,17.15,.86)
 
 
 def liftdoor():

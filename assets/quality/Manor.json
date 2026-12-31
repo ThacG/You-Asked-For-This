@@ -1,0 +1,412 @@
+{
+ "models": {
+  "GrandStair": {
+   "class": "hero",
+   "most": 20000,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_Mansion_Models1.png",
+   "box": [
+    0.01507,
+    0.00527,
+    0.25015,
+    0.26371
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the sheet shows two curved flights round an open arch; the game solids want one straight flight up the middle and two straight ones back, so only the banisters sweep and the arch is closed by the gallery"
+     ],
+     "stamp": "2cc66409d9ff"
+    }
+   ]
+  },
+  "GrandChandelier": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 25,
+   "height": 14,
+   "hangs": true,
+   "picture": "Concept_Mansion_Models1.png",
+   "box": [
+    0.25919,
+    0.00527,
+    0.41893,
+    0.26899
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "arms thinner and more angular than the sheet, the middle bowl is flat and reads less heavy, flames are plain points"
+     ],
+     "stamp": "988e6ba37227"
+    }
+   ]
+  },
+  "TallClock": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_Mansion_Models1.png",
+   "box": [
+    0.48222,
+    0.00527,
+    0.55455,
+    0.26899
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "hood crest a little simpler than the drawn scrollwork"
+     ],
+     "stamp": "601371279631"
+    }
+   ]
+  },
+  "BigFireplace": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_Mansion_Models1.png",
+   "box": [
+    0.62387,
+    0.00527,
+    0.78059,
+    0.26899
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "ivy is sparse beside the sheet, the flower heads are faceted and the carved shield is plain"
+     ],
+     "stamp": "45bd607f1955"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "ivy is sparse beside the sheet, the flower heads are faceted and the carved shield is plain"
+     ],
+     "stamp": "165da0ab713f"
+    }
+   ]
+  },
+  "ArmourStand": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_Mansion_Models1.png",
+   "box": [
+    0.83484,
+    0.0,
+    0.9343,
+    0.26899
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "steel is paler and greyer than the warm polished armour drawn, the duster is small and the helmet lacks its curled crest"
+     ],
+     "stamp": "6aa147c8e2bd"
+    }
+   ]
+  },
+  "EyePortrait": {
+   "class": "normal",
+   "most": 1500,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_Mansion_Models1.png",
+   "box": [
+    0.06028,
+    0.26899,
+    0.1748,
+    0.5116
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "wig and moustache are faceted lumps and the face looks straight ahead, flatter and stiffer than the drawn gentleman"
+     ],
+     "stamp": "d9ad1a9e4c6a"
+    }
+   ]
+  },
+  "Eyes": {
+   "class": "small",
+   "most": 300,
+   "turn": 25,
+   "height": 14,
+   "hangs": true,
+   "picture": "Concept_Mansion_Models1.png",
+   "box": [
+    0.06028,
+    0.26899,
+    0.1748,
+    0.5116
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain round irises with no eyelid movement"
+     ],
+     "stamp": "f096fef14a53"
+    }
+   ]
+  },
+  "MirrorFrame": {
+   "class": "normal",
+   "most": 1500,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_Mansion_Models1.png",
+   "box": [
+    0.25316,
+    0.27215,
+    0.34961,
+    0.52215
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "carved curls are fewer and smoother than on the sheet"
+     ],
+     "stamp": "cfe2fca6fd40"
+    }
+   ]
+  },
+  "PipeOrgan": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_Mansion_Models1.png",
+   "box": [
+    0.63593,
+    0.51688,
+    0.77758,
+    0.75949
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the back is bare boards and the crest is simpler than drawn"
+     ],
+     "stamp": "1d0a0aca028d"
+    }
+   ]
+  },
+  "CandleStand": {
+   "class": "small",
+   "most": 800,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_Mansion_Models1.png",
+   "box": [
+    0.86197,
+    0.5116,
+    0.9343,
+    0.75422
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "stem has fewer turnings and arms are angular"
+     ],
+     "stamp": "db11f2ecbfbc"
+    }
+   ]
+  },
+  "MoonWindow": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_Mansion_Models1.png",
+   "box": [
+    0.81374,
+    0.75422,
+    0.97348,
+    0.98629
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the moon is warm yellow and partly crossed by the tracery, the clouds are flat ovals"
+     ],
+     "stamp": "9d93a599de88"
+    }
+   ]
+  },
+  "BellPull": {
+   "class": "small",
+   "most": 500,
+   "turn": 25,
+   "height": 14,
+   "hangs": true,
+   "picture": "Concept_Mansion_Models1.png",
+   "box": [
+    0.40084,
+    0.6962,
+    0.4129,
+    0.7173
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "not drawn on the sheet, so it can only be judged against the style; it reads as a hanging band more than a cord"
+     ],
+     "stamp": "72180e0ec2cb"
+    }
+   ]
+  },
+  "OldRail": {
+   "class": "small",
+   "most": 500,
+   "turn": 25,
+   "height": 14,
+   "picture": "Concept_Mansion_Models1.png",
+   "box": [
+    0.08137,
+    0.0211,
+    0.23207,
+    0.10549
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "balusters are simpler turnings than drawn"
+     ],
+     "stamp": "248fddc7af8f"
+    }
+   ]
+  }
+ }
+}

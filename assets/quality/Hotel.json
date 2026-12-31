@@ -55,6 +55,36 @@
       "walls stay square with column clusters where the picture's corners are round drums with curved glazing; brass is flat without the bright polished edges; front steps and curved base are missing; 19.7 high in a 26 high size"
      ],
      "stamp": "b12239ddc10a"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The broad flat roof deck shows through the ribs and the brass lacks the sharp polished highlights of the reference."
+     ],
+     "stamp": "ef7cf4bd5dfa"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.5
+     },
+     "faults": [
+      "side glass has no wire mesh as in the picture, brass is a little matt"
+     ],
+     "stamp": "f15ee929c0fc"
     }
    ]
   },

@@ -144,15 +144,17 @@ def shop_power_cut(rng):
     out, t = np.zeros(n(long)), time(long)
     cuts = [.75, 1.25, 1.6, 2.1, 2.65]
     for k, cut in enumerate(cuts):
-        base = 100 * (1 + .004 * k)
+        base = 100 * (1 + .0006 * k)                                                # one mains, so no chord
         sag = np.where(t < cut, 1, np.exp(-(t - cut) * 5))                      # the pitch sinks while it dies
         phase = 2 * PI * np.cumsum(base * (.55 + .45 * sag)) / RATE
-        hum = sum(a * np.sin(h * phase + k) for h, a in ((1, .5), (2, 1), (3, .45), (4, .5), (6, .35), (9, .2), (12, .16), (17, .1)))
+        hum = sum(a * np.sin(h * phase) for h, a in ((1, 1), (2, .55), (3, .7), (5, .45), (7, .3), (9, .2), (11, .16), (15, .1)))
         buzz = band(rng.standard_normal(len(t)), 1800 + 500 * k, 5200 + 500 * k) * np.clip(np.sin(phase), 0, 1) ** 4
         gone = np.where(t < cut, 1, np.exp(-(t - cut) / .07))
         out += (.05 * hum + .11 * buzz) * gone
         tones = [(rng.uniform(.9, 1.1) * f, a, d) for f, a, d in ((310, 1, 1.4), (870, .8, 1), (1650, .6, .7), (2900, .4, .4))]
-        clack = ring(rng, tones, .16, .016, 1.1)
+        clack = ring(rng, tones, .16, .009, 1.1)
+        snap = band(rng.standard_normal(n(.09)), 500, 6500) * np.exp(-time(.09) / .010)
+        put(out, snap, cut, .20), put(out, snap[::-1][-n(.03):] * np.linspace(1, 0, n(.03)), cut + .028, .10)
         put(out, clack, cut, .30 if k else .26), put(out, clack[::1], cut + .028, .13)
         thud = np.sin(2 * PI * 85 * time(.2)) * np.exp(-time(.2) / .045)
         put(out, thud, cut, .22 if k < 4 else .34)
@@ -171,32 +173,32 @@ def scorpion_nest(rng):
     long = 2.3
     out = np.zeros(n(long))
     for k in range(9):
-        at, tone, gain = rng.uniform(0, .5), rng.uniform(1900, 4600), rng.uniform(.35, 1)
+        at, tone, gain = rng.uniform(0, .5), rng.uniform(1300, 3300), rng.uniform(.35, 1)
         stop = rng.uniform(1.5, 2.15)
         while at < stop:
             for _ in range(rng.integers(3, 8)):                                 # a short run, then a halt
                 f = tone * rng.uniform(.85, 1.2)
-                tap = ring(rng, [(f, 1, 1), (f * 1.73, .5, .6), (f * .46, .5, .8)], .035, rng.uniform(.002, .005), .7)
+                tap = ring(rng, [(f, 1, 1), (f * 1.73, .35, .6), (f * .46, .7, .9)], .045, rng.uniform(.005, .010), .28)
                 put(out, tap, at, gain * rng.uniform(.4, 1))
                 at += rng.uniform(.018, .052)
             at += rng.uniform(.03, .17)
     for _ in range(26):                                                       # shells
         f = rng.uniform(700, 1500)
         put(out, ring(rng, [(f, 1, 1), (f * 2.4, .4, .5)], .05, .006, .3), rng.uniform(.05, 2.05), rng.uniform(.25, .6))
-    for _ in range(11):                                                       # gritty scrapes
+    for _ in range(5):                                                        # gritty scrapes
         wide = rng.uniform(.05, .13)
         grit = band(rng.standard_normal(n(wide)), 1800, 6500) * np.abs(smooth(rng.standard_normal(n(wide)), .0012)) * 9 * np.sin(PI * time(wide) / wide) ** 2
-        put(out, grit, rng.uniform(.1, 2), rng.uniform(.3, .7))
+        put(out, grit, rng.uniform(.1, 2), rng.uniform(.18, .4))
     out = out * curve([(0, .25), (.35, .8), (1, 1), (1.6, .8), (2.3, .1)], long)
     return ends(level(hall(rng, out, .35, 400, 6000, .22), .8), .003, .12)
 
 
 def penguin_honk(rng):
     x = read("PenguinHonk")[n(.30):n(.76)]
-    x = pitch(band(x, 200, 9000), -4)
+    x = pitch(band(x, 260, 9000), -1.5)
     t = np.arange(len(x)) / RATE
-    rasp = band(x * (np.abs((t * 62) % 1 * 2 - 1) ** 2), 260, 1700)
-    one = x / np.abs(x).max() + db(-5) * rasp / np.abs(rasp).max()
+    rasp = band(x * (np.abs((t * 47) % 1 * 2 - 1) ** 5), 700, 4200)
+    one = .55 * x / np.abs(x).max() + rasp / np.abs(rasp).max()
     long = len(one) / RATE
     one = ends(one, .008, .06)
     out = np.zeros(n(long * 2 + .5))
@@ -210,7 +212,7 @@ def room(rng):
     long = len(x) / RATE
     air = band(rng.standard_normal(len(x)), 150, 400)
     air = air / np.std(air) * db(-50) * drift(rng, long, 3, .85, 1.15)[:len(x)]
-    return x + air
+    return (x + air) * db(5)
 
 
 def room_graveyard(rng):
@@ -231,9 +233,9 @@ def room_graveyard(rng):
         ph = 2 * PI * np.cumsum(pitch_) / RATE
         x = (np.sin(ph) + .16 * np.sin(2 * ph) + .05 * np.sin(3 * ph)) * np.sin(PI * np.clip(t / wide, 0, 1)) ** .7
         put(owls, x, at, gain, True)
-    for at, f, gain in ((5.2, 392, 1), (13.4, 455, .45)):
-        hoot(at, f, .34, .75 * gain), hoot(at + .74, f * .985, .62, gain)
-    owls = hall(rng, owls, 1.6, 250, 2200, .75, True)
+    for at, f, gain in ((5.2, 372, 1), (13.4, 430, .45)):                       # hoo, hoo-hoo, hoo
+        hoot(at, f, .30, .8 * gain), hoot(at + .62, f * 1.01, .15, .7 * gain), hoot(at + .83, f * 1.01, .17, .8 * gain), hoot(at + 1.32, f * .985, .40, gain)
+    owls = hall(rng, owls, 1.3, 250, 1800, .45, True)
     out = wind * db(-39) + leaves * db(-39) + owls * db(-29)
     return out
 
@@ -244,7 +246,8 @@ def grains(rng, seconds, every, low, high, around):
     for k in range(8):
         hits = (rng.random(size) < every / 8 / RATE) * rng.lognormal(0, .55, size) * rng.choice([-1, 1], size)
         f = low * (high / low) ** ((k + rng.random()) / 8)
-        body = ring(rng, [(f, 1, 1), (f * 1.62, .5, .6)], .012, .0011 + 1.1 / f, .35)
+        wide = n(.012)
+        body = band(np.concatenate([rng.standard_normal(wide), np.zeros(wide)]), f * .7, f * 1.5)[:wide] * np.exp(-np.arange(wide) / RATE / (.0009 + 1.0 / f))
         out += np.fft.irfft(np.fft.rfft(hits, size) * np.fft.rfft(body, size), size) * (low / f) ** .35
     return out / np.std(out)
 
@@ -252,11 +255,11 @@ def grains(rng, seconds, every, low, high, around):
 def sand_pour_loop(rng):
     long = 6.
     size = n(long)
-    flow = band(rng.standard_normal(size), 700, 6500)
+    flow = band(rng.standard_normal(size), 350, 3200)
     flow = flow / np.std(flow) * drift(rng, long, .35, .85, 1.15)
-    fine, stone = grains(rng, long, 2600, 1500, 6500, True), grains(rng, long, 500, 500, 3000, True)
+    fine, stone = grains(rng, long, 1500, 1100, 4200, True), grains(rng, long, 420, 400, 2200, True)
     fine, stone = np.tanh(fine * .6), np.tanh(stone * .5)
-    out = .42 * flow + .50 * fine + .55 * stone * drift(rng, long, .5, .8, 1.2)
+    out = .26 * flow + .55 * fine + .70 * stone * drift(rng, long, .5, .8, 1.2)
     for _ in range(16):
         f = rng.uniform(900, 2300)
         put(out, ring(rng, [(f, 1, 1), (f * 2.2, .5, .5)], .05, .005, .5), rng.uniform(0, long), rng.uniform(.8, 1.7), True)
@@ -281,12 +284,12 @@ def goose_hiss(rng):
     size = n(1.0)
     x = np.concatenate([x, np.zeros(max(0, size - len(x)))])[:size]
     t = time(1.0)
-    push = curve([(0, 0), (.03, 1.25), (.12, 1), (.35, .8), (.42, 1.05), (.62, .75), (.85, .1), (1, 0)], 1.0) * drift(rng, 1.0, .045, .72, 1.25)
+    push = curve([(0, 0), (.03, 1.25), (.12, 1), (.35, .8), (.42, 1.05), (.62, .75), (.85, .1), (1, 0)], 1.0) * drift(rng, 1.0, .11, .85, 1.12)
     air = band(rng.standard_normal(size), 1400, 7500)
     out = .55 * x / np.abs(x).max() + .16 * air / np.std(air) * push
-    throat = voice(rng, 118 + 26 * np.sin(PI * np.minimum(t / .8, 1)), [(520, 240, 1), (1150, 300, .8), (2300, 500, .35)], .9, .5)
-    out = out + db(-9) * throat / np.abs(throat).max() * push
-    clack = ring(rng, [(1150, 1, 1), (2650, .7, .7), (520, .6, 1.2)], .05, .006, 1)
+    throat = band(rng.standard_normal(size), 350, 1300)
+    out = out + db(-8) * throat / np.abs(throat).max() * push
+    clack = ring(rng, [(620, 1, 1), (1350, .6, .7), (330, .6, 1.2)], .05, .004, .8)
     out = np.concatenate([np.zeros(n(.03)), out])
     put(out, clack, 0, .30), put(out, clack, .022, .16)
     return ends(level(out, .8), .001, .08)
@@ -310,14 +313,14 @@ def alien_chatter(rng):
     x = read("AlienChatter")
     a, b, c = x[:n(.44)], x[n(.44):n(.98)], x[n(.98):]
     out = np.zeros(n(2.25))
-    put(out, ends(a, .002, .03), .03), put(out, ends(pitch(b, -2.5), .004, .03), .56), put(out, ends(pitch(c, 1.5), .004, .06), 1.45)
+    put(out, ends(a, .002, .03), .03), put(out, ends(pitch(b, -2.5), .004, .03), .56), put(out, ends(pitch(c, -1), .004, .06), 1.45)
     breath = band(rng.standard_normal(n(.13)), 900, 3800) * np.sin(PI * time(.13) / .13) ** 2
     put(out, breath, 1.27, .10)
     for at, f in ((.0, 2300), (.53, 900), (1.42, 1500)):                        # t, k and a wet click
         put(out, ring(rng, [(f, 1, 1), (f * 1.9, .6, .5)], .04, .005, 1), at, .22)
     t = np.arange(len(out)) / RATE
-    throat = band(out * np.sin(2 * PI * 73 * t), 120, 900)
-    out = out + db(-9) * throat / np.abs(throat).max() * np.abs(out).max()
+    throat = band(out * np.sin(2 * PI * 41 * t), 120, 900)
+    out = out + db(-14) * throat / np.abs(throat).max() * np.abs(out).max()
     return ends(level(hall(rng, out, .35, 300, 4500, .2), .75), .002, .14)
 
 

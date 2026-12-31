@@ -144,6 +144,49 @@ def weather(colour, pos, family):
     colour += (245-colour)*(np.maximum(rim,glint)*.16)[:,None]
 
 
+def tiger_coat(name, points, colour):
+    """Paint in bind space so a stripe crosses UV seams and stays on its limb."""
+    x, z, front = points.T
+    x, y = np.abs(x), -front
+    dark = np.zeros_like(x)
+    cream = np.zeros_like(x)
+
+    def stroke(distance, half_width):
+        np.maximum(dark, np.clip((half_width-np.abs(distance))*28+.5, 0, 1)*(np.asarray(half_width) > .007), out=dark)
+
+    if name == "TigerBody":
+        cream = np.clip((1.94-z+.18*np.cos(2*y))*10,0,1)
+        cream = np.maximum(cream, np.clip((-y-2.03-.46*x)*9,0,1))
+        for i, centre in enumerate((-1.88,-1.13,-.43,.26,1.01,1.76,2.47)):
+            t = np.clip((z-1.9-.52*(i%2))/1.85,0,1)
+            stroke(y-centre+.37*(1-t)+.18*np.sin(3.8*t+i), (.19+.04*np.sin(i))*t**.74)
+    elif name.startswith("TigerPaw"):
+        v = y-(-1.72 if name[8]=="F" else 1.99)
+        cream = np.clip((.86-z-.17*v)*14,0,1)
+        for i in range(3):
+            t = np.clip(.51+.51*(x-1.3)+.32*v,0,1)
+            stroke(z-1.32-i*.69-.24*v+.12*np.sin(3*v+i),.21*t)
+    elif name.startswith("TigerTail"):
+        # Distance along the crook, measured about the centre of each bend.
+        u = np.arctan2(y-2.55,5.78-z)*2.35
+        if name.endswith("Tip"):
+            u = 3.69+1.2*np.arctan2(z-5.78,y-3.6)
+            cream = np.clip((u-4.92)*13,0,1)
+        for a in (.78,1.77,2.8,3.92,4.79):
+            stroke(u-a+.12*np.sin(5*x+a),.23+.09*np.cos(4*x))
+    elif name == "TigerHead":
+        for a in (0,.54):
+            t = np.clip((z-5.61-.32*a)*1.6,0,1)
+            stroke(x-a-.13*np.sin(y*3)*t,.148*t)
+        for i in range(3):
+            t = np.clip((x-.94)*1.55,0,1)
+            stroke(z-4.33-i*.55-.18*np.sin(2*y+i),.17*t)
+    colour += (rgb("38212A")-colour)*dark[:,None]*.97
+    colour += (rgb("FFE6BD")-colour)*cream[:,None]*.92
+
+
+
+
 def paint(model, bake, out):
     x,y,ids,w = pixels(model)
     seed = crc32(model.name.encode())
@@ -181,6 +224,8 @@ def paint(model, bake, out):
             grain = np.where(small, .23, 1).astype("f") * strength
             shade = (jitter[:,2:3]-.5)*.095
             colour = base*(1+shade) + (detail*.55 + detail.mean(1,keepdims=True)*.45)*grain[:,None]*min(20,base.mean()*.16)
+            if model.name.startswith("Tiger") and key == "orange" and family == "fur":
+                tiger_coat(model.name, pos + model.meta["parts"]["Body"]["centre"], colour)
             z = pos[:,1] + model.meta["parts"]["Body"]["centre"][1]
             outside = model.path.parents[1].name in looks.OUTSIDE
             fade = (.055 if outside else .012)*normal[:,1].clip(0,1)

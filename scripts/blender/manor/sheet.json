@@ -1,0 +1,164 @@
+{
+ "picture": "Concept_Mansion_Models1.png",
+ "models": {
+  "GrandStair": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    25,
+    5,
+    415,
+    250
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "GrandChandelier": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    430,
+    5,
+    695,
+    255
+   ],
+   "turn": 25,
+   "height": 14,
+   "hangs": true
+  },
+  "TallClock": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    800,
+    5,
+    920,
+    255
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "BigFireplace": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1035,
+    5,
+    1295,
+    255
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "ArmourStand": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1385,
+    0,
+    1550,
+    255
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "EyePortrait": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    100,
+    255,
+    290,
+    485
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "Eyes": {
+   "class": "small",
+   "most": 300,
+   "px": [
+    100,
+    255,
+    290,
+    485
+   ],
+   "turn": 25,
+   "height": 14,
+   "hangs": true
+  },
+  "MirrorFrame": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    420,
+    258,
+    580,
+    495
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "PipeOrgan": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    1055,
+    490,
+    1290,
+    720
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "CandleStand": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1430,
+    485,
+    1550,
+    715
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "MoonWindow": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1350,
+    715,
+    1615,
+    935
+   ],
+   "turn": 25,
+   "height": 14
+  },
+  "BellPull": {
+   "class": "small",
+   "most": 500,
+   "px": [
+    665,
+    660,
+    685,
+    680
+   ],
+   "turn": 25,
+   "height": 14,
+   "hangs": true
+  },
+  "OldRail": {
+   "class": "small",
+   "most": 500,
+   "px": [
+    135,
+    20,
+    385,
+    100
+   ],
+   "turn": 25,
+   "height": 14
+  }
+ }
+}

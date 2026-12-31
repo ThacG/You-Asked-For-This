@@ -299,85 +299,20 @@ def capy_paw(s, front_):
 ORANGE, STRIPE, CREAM, EARS, PINK = "orange:fur", "trunkD:fur", "cream:fur", "trunkD:fur", "patch:skin"
 
 
-def bands(rows, keep=None):
-    """Painted stripes as one form: every row is a list of points and radii, thin at the ends."""
-    forms = [P([tuple(p) for p in pts], rad_, .02) for pts, rad_ in rows]
-
-    def f(p):
-        d = forms[0](p)
-        for g in forms[1:]:
-            d = np.minimum(d, g(p))
-        return d if keep is None else np.maximum(d, -keep(p))
-    return f
-
-
-def painted(form, rows):
-    """Project stripe centres onto the hide before cutting the colour boundaries."""
-    paths = []
-    for pts, radii in rows:
-        path = []
-        for v in curve(pts, 3):
-            p = Vector(v)
-            for _ in range(5):
-                p -= normal(form, p) * one(form, p)
-            path.append(tuple(p))
-        paths.append((path, np.interp(np.linspace(0, 1, len(path)), np.linspace(0, 1, len(radii)), radii)))
-    return bands(paths)
-
-
-def striped_hide(shape, budget, paint, *zones, fine=90):
-    """Cut each crossing triangle on the skin, interpolating both position and normal."""
-    start = len(TRIS)
-    solid(shape, ORANGE, budget, *zones, fine=fine)
-    skin = TRIS[start:]
-    del TRIS[start:]
-    inv = S.kit.STACK[-1].inverted()
-    field = paint(np.array([inv @ p for pts, *_ in skin for p in pts], np.float32)).reshape(-1, 3)
-    for tri, values in zip(skin, field):
-        pts, normals, mat, grain = tri
-        if mat != ORANGE or min(values) >= 0:
-            TRIS.append(tri)
-            continue
-        polygons = [[], []]
-        for i, value in enumerate(values):
-            polygons[int(value < 0)].append((pts[i], normals[i]))
-            j = (i + 1) % 3
-            if (value < 0) != (values[j] < 0):
-                t = max(.12, min(.88, float(value / (value - values[j]))))
-                cut = pts[i].lerp(pts[j], t), normals[i].lerp(normals[j], t).normalized()
-                for poly in polygons:
-                    poly.append(cut)
-        for poly, colour in zip(polygons, (ORANGE, STRIPE)):
-            for j in range(1, len(poly) - 1):
-                vs, ns = zip(poly[0], poly[j], poly[j + 1])
-                TRIS.append((list(vs), list(ns), colour, grain))
-
-
-def hoop_(y, z_low, half, z_top, lean=.25, w=.25, over=False):
-    """A stripe down one flank and its mirror, from the back downwards, pointed below."""
-    rows = []
-    for s in SIDES:
-        pts = [(s * .14, y - .02, z_top), (s * half * .72, y, z_top - .2), (s * half, y + lean * .5, (z_top + z_low) / 2 + .15), (s * half * .9, y + lean, z_low)]
-        rows.append((pts, [w * .45, w, w * .7, .012]))
-    return rows
-
-
-TIGER = S.join(B((0, 1.6, 2.75), (1.55, 1.45, 1.35)), B((0, .25, 2.55), (1.42, 1.6, 1.22)), B((0, -1.0, 2.75), (1.95, 1.5, 1.68)), B((0, -1.65, 3.6), (1.35, 1.1, 1.1)), k=.55)
+# The colour bake paints stripes in bind space, independently of triangulation.
+TIGER = S.join(B((0, .35, 2.77), (1.71, 2.82, 1.51)),
+               B((0, -1.4, 3.1), (1.78, 1.35, 1.6)),
+               B((0, -1.92, 3.7), (1.44, 1.04, 1.22)), k=.53)
 
 
 def tiger_body():
-    belly = S.join(B((0, -2.3, 2.75), (1.05, 1.0, 1.35)), B((0, .2, 1.05), (1.15, 2.4, .72)), k=.5)
-    rows = []
-    for y, zl, half, zt, lean, w in ((-.75, 2.2, 1.85, 4.55, .35, .26), (.1, 1.85, 1.6, 4.05, .42, .29), (.95, 2.0, 1.6, 4.05, .42, .29), (1.8, 2.1, 1.66, 4.2, .4, .3), (2.55, 2.5, 1.2, 4.0, .3, .22)):
-        rows += hoop_(y, zl, half, zt, lean, w * 1.12)
-    paint = painted(TIGER, rows)
-    striped_hide(TIGER, 1040, paint, (belly, CREAM))
-    locks(TIGER, (0, -1.3, 2.9), (1.6, 1.3, 1.5), 90, .62, .2, [CREAM], lambda x, y, z: y > -1.75 or z > 3.7 or z < 1.7 or abs(x) > 1.0, lie=62, seed=3)
-    locks(TIGER, (0, .4, 2.7), (1.6, 2.4, 1.45), 80, .42, .15, lambda x, y, z: STRIPE if one(paint, (x, y, z)) < .02 else CREAM if one(belly, (x, y, z)) < .05 else ORANGE,
-          lambda x, y, z: z > 2.3 and y < 2.2, lie=72, seed=5)
+    solid(TIGER, ORANGE, 1250)
+    for i in range(-2,3):
+        with at((i*.38,-2.77+.13*abs(i),3.54), (189, -i*9, 0)):
+            tuft((0,0,0),(0,0,0),1.61-.19*abs(i),.46,CREAM,.12,8,.86,5)
 
 
-SKULL = S.join(B((0, -2.75, 4.78), (1.42, 1.18, 1.3)), *[B((s * .75, -3.05, 4.4), (.82, .8, .75)) for s in SIDES], k=.35)
+SKULL = S.join(B((0, -2.75, 4.78), (1.54, 1.16, 1.38)), *[B((s * .75, -3.05, 4.4), (.87, .83, .81)) for s in SIDES], k=.35)
 EYE_T = (.57, -3.72, 4.98)
 
 
@@ -401,17 +336,12 @@ def tiger_face():
     form = S.cut(form, lip, R((0, -4.5, 4.14), (0, -4.5, 4.4), .035), k=.02)
     cheeks = S.join(*[B((s * .95, -3.45, 4.0), (.85, .8, .62)) for s in SIDES], muzzle, k=.25)
     brows = S.join(*[B((s * .62, -3.85, 5.46), (.34, .4, .2), (0, s * -12, 0)) for s in SIDES], k=.05)
-    light = S.join(cheeks, brows, k=.02)
-    rows = []
-    for x, a, b, w in ((0, 6.0, 5.42, .14), (-.42, 6.02, 5.6, .11), (.42, 6.02, 5.6, .11)):
-        rows.append(([(x * 1.2, -2.7, a + .12), (x, -3.6, 5.85), (x * .7, -3.95, b)], [w * .7, w, .02]))
+    light = S.join(cheeks, brows, B((0,-4,4.1),(.85,.95,.77)), k=.02)
+    solid(form, ORANGE, 1470, (light, CREAM))
     for s in SIDES:
-        for z, x1, w in ((5.2, .95, .16), (4.66, .9, .17), (4.2, 1.05, .14)):
-            rows.append(([(s * 1.55, -2.55, z + .1), (s * 1.38, -3.2, z), (s * x1, -3.85, z - .12)], [w * .7, w, .02]))
-        rows.append(([(s * 1.2, -2.3, 5.5), (s * .7, -1.7, 5.4), (s * .2, -1.6, 5.55)], [.04, .17, .04]))
-        rows.append(([(s * 1.35, -2.1, 4.7), (s * .8, -1.55, 4.55), (s * .2, -1.45, 4.7)], [.04, .17, .04]))
-    paint = painted(form, rows)
-    striped_hide(form, 1150, paint, (light, CREAM))
+        smile = [(s*x, front(form,s*x,z)-.016,z) for x,z in
+                 ((0,4.21),(.08,4.12),(.23,4.06),(.38,4.09),(.52,4.18))]
+        sweep(smile,[.035,.036,.037,.032,.013],STRIPE,5)
     y = front(form, 0, 4.5) - .03
     with at((0, y, 4.47), (-12, 0, 0)):
         nose = [(-.27, .12), (-.2, .19), (0, .16), (.2, .19), (.27, .12), (.1, -.1), (0, -.15), (-.1, -.1)]
@@ -436,8 +366,8 @@ def tiger_face():
             ball((-s * .05, -.225, -.02), (.173, .042, .205), "ink:eye", n=10)
             ball((-s * .05 - .08, -.26, .09), (.06, .02, .06), "snow:eye", n=6)
             sweep([(q * .4, -.2 + .08 * q * q, .38 - .16 * q * q) for q in (-1, -.5, 0, .5, 1)], [.02, .035, .045, .035, .02], "trunkD:skin", 4)
-        pts = [(s * x, (front(form, s * x, z) or -3.8) - .02, z) for x, z in ((.29, 5.62), (.53, 5.77 + s * .055), (.87, 5.54))]
-        sweep(pts, [.03, .05, .03], "trunkD:fur", 5)
+        pts = [(s * x, (front(form, s * x, z) or -3.8) - .02, z) for x, z in ((.29, 5.62), (.53, 5.69 + s * .025), (.87, 5.57))]
+        sweep(curve(pts, 3), [.02,.05,.065,.07,.06,.045,.016], "trunkD:fur", 6)
 
 
 def tiger_lids():
@@ -448,53 +378,25 @@ def tiger_lids():
                     lathe([(.95, .02), (1.04, -.01), (1.07, .08), (.88, .52), (.54, .86), (0, 1.0)], ORANGE, n=10, angle=80)
 
 
-def ringed(pts, radii, m, at_, wide, tris, tip=None):
-    """A tail: a soft form with rings painted around it. at_: how far along each ring sits, 0 to 1."""
-    form = P([tuple(p) for p in pts], radii, .1)
-    line_ = [Vector(q) for q in curve(pts, 8)]
-    rows = []
-    for a in at_:
-        i = min(len(line_) - 2, int(a * (len(line_) - 1)))
-        c, d = line_[i], (line_[i + 1] - line_[i]).normalized()
-        u = d.orthogonal().normalized()
-        v = d.cross(u)
-        rows.append(([c + (u * cos(rad(q)) + v * sin(rad(q))) * .46 for q in range(0, 361, 45)], [wide] * 9))
-    striped_hide(form, tris, painted(form, rows), *([(tip, CREAM)] if tip is not None else []), fine=80)
-    return form
-
-
 def tiger_tail():
-    pts = [(0, 2.55, 3.35), (0, 3.6, 3.45), (0, 4.45, 4.05), (0, 4.82, 5.0), (0, 4.8, 5.95)]
-    ringed(pts, [.58, .47, .44, .43, .43], ORANGE, (.3, .53, .74, .93), .14, 260)
+    solid(P([(0,2.54,3.35),(0,3.6,3.48),(0,4.42,4.05),(0,4.8,5.0),(0,4.8,5.91)],
+            [.59,.5,.46,.46,.46],.18), ORANGE, 395)
 
 
 def tiger_tip():
-    pts = [(0, 4.8, 5.7), (0, 4.68, 6.45), (0, 4.3, 6.95), (0, 3.8, 7.05)]
-    end = plane((0, 4.5, 6.55), (0, .55, -.8))
-    ringed(pts, [.45, .47, .47, .4], ORANGE, (.17,), .14, 280, end)
-    for k in range(5):
-        a = rad(72 * k)
-        with at((.17 * cos(a), 3.85 + .06 * sin(a), 7.02 + .17 * sin(a)), (95 + 18 * sin(a), 0, 22 * cos(a))):
-            tuft((0, 0, 0), (0, 0, 0), .48, .2, CREAM, .1, 4, .45, 2)
+    solid(P([(0,4.8,5.72),(0,4.65,6.4),(0,4.25,6.84),(0,3.72,7.0)],
+            [.46,.49,.53,.45],.2), ORANGE, 330)
 
 
 def tiger_paw(s, front_):
     def build():
-        if front_:
-            x, y = s * 1.5, -1.75
-            shape = P([(s * 1.25, -1.35, 3.0), (x, -1.55, 1.9), (x, -1.75, .7)], [.9, .8, .68], .25)
-            rows = [([(x - s * .65, -1.2, z), (x + s * .62, -1.45, z - .05), (x + s * .55, -2.3, z - .2)], [.03, .17, .012]) for z in (1.35, 2.05)]
-            rows.append(([(x + s * .8, -.7, 2.75), (x + s * .8, -1.6, 2.6), (x + s * .5, -2.25, 2.45)], [.1, .18, .02]))
-        else:
-            x, y = s * 1.55, 1.95
-            thigh_ = B((s * 1.25, 1.8, 2.35), (.75, 1.1, 1.05), (-18, 0, 0))
-            shape = S.join(thigh_, P([(s * 1.45, 2.0, 1.9), (x, 2.55, 1.15), (x, 2.05, .5)], [.74, .62, .58], .2), k=.35)
-            rows = [([(x - s * .2, 3.1, z + .2), (x + s * .75, 2.2, z), (x + s * .4, 1.1, z - .25)], [.03, .2, .012]) for z in (1.6, 2.35, 2.95)]
-        toes = [B((x + (t - 1.5) * .4, y - .76 + .07 * abs(t - 1.5), .34), (.23, .4, .34)) for t in range(4)]
-        foot = S.join(B((x, y - .25, .44), (.84, .78, .46)), S.join(*toes, k=.01), k=.1)
-        shape = inter(S.join(shape, foot, k=.2), plane((0, 0, 0), (0, 0, -1)), k=.05)
-        white = plane((0, 0, .72), (0, -.12, 1))
-        striped_hide(shape, 325, painted(shape, rows), (white, CREAM))
+        x,y = s*1.43, -1.72 if front_ else 1.99
+        knee = y+.16 if front_ else y+.52
+        leg = P([(s*1.19,y+.11,2.95),(x,knee,1.75),(x,y,.62)],
+                [.93, .77 if front_ else .88, .68], .36)
+        toes = [B((x+i*.54,y-.83+.09*abs(i),.4),(.37,.55,.41)) for i in (-1,0,1)]
+        foot = S.join(B((x,y-.24,.52),(.97,.91,.55)),S.join(*toes,k=.055),k=.13)
+        solid(inter(S.join(leg,foot,k=.25),plane((0,0,0),(0,0,-1)),k=.05),ORANGE,465)
     return build
 
 

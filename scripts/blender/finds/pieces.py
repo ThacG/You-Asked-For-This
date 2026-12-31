@@ -5,6 +5,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE),str(HERE.parent/"creatures")]
 from go import BOOK
 from clay import *
+import traps
 
 W,D,T = "woodM:wood","trunkD:wood","woodL:wood"
 G,M,F = "brass:metal","gunmetal:metal","steel:metal"
@@ -119,29 +120,49 @@ def spoon(x,y,z,angle,size=1):
 
 
 def tunnel():
-    for j in range(10):
-        for i in range(6):
-            x=(i-2.5)*.829
-            z=(j+.5)*.694
-            if x*x+(z-2.36)**2<1.49**2:
+    rr=random.Random(74)
+    bricks=("hullred:brick","patch:brick","trunk:brick")
+    b(0,.655,3.24,4.86,.56,6.48,"trunk:brick",0)
+    for j in range(9):
+        for i in range(5):
+            x=(i-2)*.99
+            z=(j+.5)*.71
+            if (x-.32)**2+(z-2.19)**2 < 1.51**2:
                 continue
-            b(x,.82,z,.825,1.25,.687,("hullred:brick","patch:brick","trunk:brick")[(i+j*j)%3],.069)
-    b(0,1.513,3.47,4.951,.182,6.92,"patch:brick")
-    disc(0,1.34,2.36,1.96,.2,K,22,UPRIGHT)
-    lathe([(1.31,-.98),(1.31,.24),(1.35,.33),(1.71,.33),(1.81,.21),(1.81,-.9),(1.31,-.98)],
-          "trunkD:rust",(0,.11,2.36),UPRIGHT,24)
-    for i in range(14):
-        a=2*pi*i/14
-        rivet(1.558*cos(a),-.258,2.36+1.558*sin(a),.088,"copper:metal")
-    rr=random.Random(17)
-    edge=[(-1.725+i*.178,1.45+i*.157+rr.uniform(-.34,.34)) for i in range(21)]
-    face(edge+[(1.81,6.52),(-1.825,6.11)],-.39,.091,"tarp:canvas",.01)
+            b(x,rr.uniform(.26,.34),z,.978,.65,.686,rr.choice(bricks),.047)
+    b(-.84,.33,6.65,2.11,.65,.49,bricks[0],.048)
+    disc(.32,.31,2.19,1.45,.12,K,22,UPRIGHT,0)
+    lathe([(1.14,-.36),(1.14,.24),(1.22,.31),(1.53,.31),(1.63,.21),(1.63,-.39),(1.14,-.36)],
+          "trunkD:rust",(.32,0,2.19),UPRIGHT,20)
+    for i in range(11):
+        a=2*pi*i/11
+        disc(.32+1.39*cos(a),-.326,2.19+1.39*sin(a),.083,.09,"copper:metal",6,UPRIGHT,0)
+    # Bias-cut torn hem. Tension radiates from the higher tack.
+    cloth=[]
+    for i in range(22):
+        u=i/21
+        top=5.84+.41*u-.24*sin(pi*u)
+        hem=1.42+2.85*u+rr.uniform(-.31,.28)
+        row=[]
+        for j in range(6):
+            t=j/5
+            fold=.23*sin(15*u+5*t)+.115*cos(27*u-5*t)
+            row.append((-1.83+3.46*u+.16*t*sin(5*u+3*t),
+                        -.12-.54*sin(t*1.65)+t*fold-.15*sin(pi*u),
+                        top+(hem-top)*t))
+        cloth.append(row)
+    sheet(cloth,.046,"tarp:canvas")
+    for i in (1,20):
+        x,y,z=cloth[i][0]
+        disc(x,y-.018,z-.09,.119,.19,M,9,UPRIGHT,.022)
+    for i in range(15):
+        x,z=rr.choice([(-2,.65),(-2,1.47),(2,4.91),(-1,6.44),(2,.72)])
+        ico((x+rr.uniform(-.3,.3),-.045,z+rr.uniform(-.12,.12)),(.39,.115,.147),"moss:leaf",1)
     for s in S2:
-        disc(s*1.55,-.146,6.01+s*.18,.129,.79,M,9,UPRIGHT)
-        for i in range(3):
-            b(s*(1.62+i*.179),-.613+i*.36,.321+i*.353,1.02,.79,.565,"hullred:brick",.079,(0,i*s*17,12*s))
-    for i,a in enumerate((-52,-25,34,66,-71,49)):
-        spoon((i-2.6)*.36,-.68-.122*i,1.307*abs(cos(rad(a)))+.026,a,.936)
+        b(s*1.77,-.49,.34,1.15,.89,.66,bricks[0],.062,(0,0,s*15))
+    for i,a in enumerate((-53,40,74,-83)):
+        spoon((i-1.5)*.41,-.74-.15*i,1.27*abs(cos(rad(a)))+.026,a,.94)
+
 
 
 def lamp(x,y,z):
@@ -174,30 +195,64 @@ def exit_door():
     lamp(0,-.076,7.53)
 
 
+def ivy(x,y,z,a,r):
+    with at((x,y,z),(0,a,0),r):
+        face([(-.15,.1),(-.47,-.06),(-.29,-.1),(-.37,-.39),(-.14,-.31),
+              (0,-.68),(.16,-.33),(.37,-.41),(.28,-.13),(.45,-.07),(.12,.1)],0,.066,U,0)
+        line([(0,-.069,.04),(0,-.086,-.52)],[.026,.008],"moss:leaf",3)
+
+
 def stair():
-    face([(-2.59,0),(2.59,0)]+[(2.59*cos(i*pi/12),4.28+2.59*sin(i*pi/12)) for i in range(13)],1.961,.417,"soil:stone")
-    for i in range(6):
-        b(0,1.54,3.192+.491*i,3.522,.06,.042,"trunkD:stone",.01)
-    for j in range(7):
-        b(0,-1.57+.498*j,.249*(j+1),4.35,.572,.498*(j+1),"trunk:stone",.056)
-        b(0,-1.825+.498*j,.498*(j+1)-.06,4.302,.134,.114,A,.029)
+    # Fan out from the newel. Clip the outer edge to the inside of the masonry.
+    stone="greyrockD:stone"
+    def tread(a,r=None):
+        if r is None:
+            r=min(4.11/max(.001,cos(a)),3.19/max(.001,sin(a)))
+        return -1.94+r*cos(a),-1.56+r*sin(a)
+    for j in range(8):
+        a,d=j*pi/16,(j+1)*pi/16
+        rim=[tread(a),tread(d)]
+        corner=math.atan2(3.19,4.11)
+        if a<corner<d:
+            rim.insert(1,tread(corner))
+        plate([tread(a,.08)]+rim+[tread(d,.08)],.352*(j+1),"oldwood:stone" if j%3 else "trunk:stone",b=0 if j==3 else .041,seg=1)
+    spin([(.46,0),(.46,.37),(.335,.49),(.335,3.59),(.46,3.73),(.46,4.17)],H,10,c=(-1.94,-1.56,0))
+    for j in range(5):
+        b(-1.49,-1.44+.685*j,4.02,1.29,.69,.45,H,.046)
+    face([(-2.33,0),(2.33,0)]+[(2.33*cos(i*pi/14),4.21+2.33*sin(i*pi/14)) for i in range(15)],
+         2,.39,stone,0)
+    for j in range(8):
+        for i in range(3):
+            b((i-1)*1.41,1.49,.63+j*.75,1.41,.145,.747,"oldwood:stone" if (i+j)%3 else "trunk:stone",.024)
     for s in S2:
-        for j in range(4):
-            b(2.758*s,0,.537+1.074*j,1.296,3.959,1.074,(L,H,L,"tarpD:stone")[j],.087)
-        for i in range(9):
-            ico((s*(2.338+.88*(i%3)/2+.11*sin(3*i)),-2.039,.36+(i//3)*.39),(.281,.22,.338),U,1,rot=(0,i*29,0))
-    for i in range(11):
-        a=pi*i/11+.008
-        d=pi*(i+1)/11-.008
-        face([(r*cos(t),4.277+r*sin(t)) for r,t in ((2.11,a),(3.41,a),(3.41,d),(2.11,d))],
-             1.977,3.958,L if i%3 else H,.067)
-    for i in range(14):
-        a=2.101+.077*i
-        orb(2.964*cos(a),-1.996,4.26+2.975*sin(a),.216,.094,.42,U,7,(0,-i*24,0))
-    line([(2.325,-.52,2.9),(1.691,-.715,3.341),(1.505,-.869,4.184)],.126,M)
-    cyl((1.51,-.87,4.156),.222,.374,M,n=9,r2=.34)
-    line([(1.505,-.87,4.31),(1.494,-.88,4.664),(1.335,-.88,4.935),(1.562,-.87,5.417)],
-         [.141,.293,.175,.01],"g_torch",9)
+        for j in range(3):
+            b(2.77*s,0,.705+1.41*j,1.31,3.94,1.407,H if (s+j)%3 else "mossrockD:stone",.085)
+        for i in range(4):
+            ivy(s*2.9+.155*(i-1.5),-1.99,.41+.11*i,-102+i*55,.91)
+    for i in range(9):
+        a,d=pi*i/9,pi*(i+1)/9
+        face([(r*cos(t),4.23+r*sin(t)) for r,t in ((2.14,a),(3.46,a),(3.46,d),(2.14,d))],
+             1.97,3.94,H if i%4 else "mossrockD:stone",.061)
+    vine=[(3*cos(1.97+.133*i),-1.981,4.23+3*sin(1.97+.133*i)) for i in range(10)]
+    vine += [(-3.1,-1.98,3.65),(-3.19,-1.982,3.15)]
+    line(vine,.053,"moss:leaf",4)
+    for i,(x,y,z) in enumerate(vine):
+        ivy(x,y-.038,z,(-53 if i%2 else 32)+i*2,.68+.19*sin(i*4))
+    with at((-.24,-.62,0)):
+        torch()
+
+
+def torch():
+    b(2.35,-.52,3.59,.18,.38,.93,M,.048)
+    line([(2.35,-.52,3.57),(1.61,-.52,3.57)],.076,M)
+    line([(1.81,-.52,3.02),(1.45,-.52,4.29)],.095,D)
+    spin([(.15,4.05),(.33,4.36),(.35,4.49)],M,10,c=(1.42,-.52,0))
+    for dx in (-1,0,1):
+        x=1.42+.13*dx
+        line([(x,-.52,4.42),(x+.04*dx,-.52,4.7),(x+.16*dx-.086,-.52,4.95),
+              (x+.19*dx+.04,-.52,5.61-.43*abs(dx))],[.108,.159,.082,.007],"orange:paint",6)
+    line([(1.42,-.66,4.45),(1.44,-.7,4.67),(1.36,-.66,5.09)],[.09,.154,.009],"g_torch",7)
+
 
 
 def desk(m,knobs):
@@ -312,78 +367,100 @@ def tea():
 
 
 def quiet():
-    for z,w,d,h in ((.169,4.92,4.87,.338),(.543,4.682,4.58,.524),(.91,4.937,4.9,.248)):
-        b(0,0,z,w,d,h,H,.078)
-    stone="tarpD:carved"
-    spin([(1.96,1),(2.01,1.233),(1.577,2.615),(1.552,3.683),(1.764,4.307),(.937,4.881),(.547,5.212)],
-         stone,40,lambda a,i,z:.156*sin(10*a) if i<3 else .041*sin(10*a),deep=.77)
-    orb(0,-.149,5.981,1.289,1.178,1.443,L,16)
-    orb(0,.263,6.454,1.49,1.243,1.349,H,13)
-    orb(0,.418,7.52,.683,.692,.48,H,12)
+    stone, hair, shade = "tarp:carved", "tarpD:carved", "greyrockD:stone"
+    for z,w,h in ((.15,5,.3),(.61,4.73,.66),(1.05,4.98,.25)):
+        b(0,0,z,w,w,h,H,.072)
+    def folds(a,i,z):
+        return (.262*sin(9*a+.28*z)+.055*cos(5*a))*(5.25-z)/4,.053*cos(9*a)*max(0,2-z)
+    spin([(2.1,1.12),(2.14,1.34),(1.86,2.21),(1.62,3.75),(1.84,4.28),
+          (1.45,4.87),(.76,5.22)],stone,48,folds,deep=.78)
+    # A single rounded cap with swept locks framing the cheeks.
+    orb(0,.32,6.15,1.82,1.35,1.52,hair,14)
+    orb(0,.4,7.53,.79,.71,.58,hair,14)
+    orb(0,-.56,6.05,1.48,1.11,1.21,L,21)
     for s in S2:
-        for i in range(4):
-            orb(s*(1.343-.18*i),-.425,5.84+i*.429,.492,.522,.527,H,9)
-        circle(s*.493,-1.248,6.115,.431,.049,stone,14)
-        line([(s*.189,-1.349,6.067),(s*.436,-1.36,6.12),(s*.767,-1.191,6.106)],.06,"greyrockD:stone")
-        orb(s*.542,-.919,6.926,.744,.365,.319,H,10,(0,s*24,0))
-        orb(s*1.394,-.323,3.483,.583,.713,1.007,stone,10,(0,s*8,0))
-    orb(0,-1.314,5.84,.226,.306,.241,L)
-    line([(-.307,-1.247,5.518),(0,-1.299,5.449),(.307,-1.247,5.518)],.042,A)
-    with at((.662,-1.342,3.921),(7,17,-8)):
-        b(0,0,0,1.379,.519,1.813,H,.066)
-        b(0,0,0,1.308,.417,1.858,L)
-        b(0,-.275,0,1.379,.088,1.813,H,.028)
-        b(-.581,-.317,0,.174,.125,1.788,stone)
-    line([(1.582,-.579,3.008),(1.622,-1.138,2.962),(.892,-1.759,3.346)],.39,stone,9)
-    orb(.87,-1.794,3.453,.431,.287,.352,L)
-    line([(-1.446,-.521,3.42),(-1.567,-1.149,3.494),(-.51,-1.471,4.632)],[.491,.471,.333],stone,10)
-    orb(-.383,-1.545,4.794,.357,.314,.433,L,10)
-    bar((-.241,-1.533,4.918),(-.091,-1.484,5.717),.137,L,8)
+        line(curve([(-.18,-1.16,7.04),(s*.64,-1.16,7.12),(s*1.45,-.74,6.65),
+                    (s*1.58,-.28,6.04),(s*1.34,.1,5.59)],2),
+             [.16,.24,.3,.32,.36,.36,.37,.33,.23],hair,7)
+        orb(s*1.31,-.92,5.88,.225,.22,.31,L,7)
+        sweep([(s*.56+.472*cos(i*pi/8),-1.701,6.23+.435*sin(i*pi/8)) for i in range(16)],
+              .047,shade,4,closed=True)
+        line([(s*1.02,-1.69,6.2),(s*1.39,-.73,6.2)],.045,shade,4)
+        line([(s*(.56+.25*t),-1.62+.104*t,6.21+.105*(1-t*t)) for t in (-1,-.5,0,.5,1)],.046,shade,4)
+    for s in S2:
+        line(curve([(s*.12,-1.21,7.1),(s*.69,-1.35,7.16),(s*1.25,-1.1,6.91),
+                    (s*1.58,-.74,6.87)],3),[.04,.06,.08,.1,.12,.13,.12,.11,.08,.035],stone,6)
+    line([(-.11,-1.7,6.24),(.11,-1.7,6.24)],.043,shade,4)
+    orb(0,-1.64,5.99,.206,.221,.176,L,9)
+    line([(t*.51,-1.615+.065*t*t,5.64+.143*t*t) for t in (-1,-.66,-.33,0,.33,.66,1)],.04,shade,5)
+    with at((.69,-1.48,3.82),(7,16,-9)):
+        b(0,0,0,1.49,.39,1.83,L,.035)
+        for s in S2:
+            b(0,.23*s,0,1.59,.1,1.95,H,.035)
+        b(-.72,0,0,.2,.58,1.94,hair,.073)
+        b(-.53,-.29,0,.048,.045,1.83,stone,0)
+    line([(1.22,0,4.4),(1.68,-.54,3.97),(1.79,-1,3.36),(1.36,-1.68,3.24)],
+         [.55,.57,.55,.5],stone,9)
+    orb(.98,-1.85,3.2,.55,.33,.33,L,9)
+    line([(1.11,-1.97,3.32),(.59,-2.03,3.53)],.121,L,6)
+    line([(-1.27,0,4.32),(-1.67,-.69,3.84),(-1.61,-1.25,3.72),(-.85,-1.69,4.49)],
+         [.58,.62,.61,.51],stone,9)
+    line([(-.88,-1.69,4.46),(-.31,-1.78,5.01)],[.37,.269],L,8)
+    orb(-.23,-1.79,5.01,.36,.29,.4,L,9)
+    line([(-.12,-1.86,5.07),(-.045,-1.73,5.61),(0,-1.693,5.74)],[.155,.117,.079],L,8)
     for i in range(3):
-        orb(.647+i*.161,-2.004,3.364+i*.094,.103,.101,.202,L,7,(0,65,0))
-        orb(-1.377,-.683,4.207+i*.074,.284,.261,.184,U,7,(0,i*29,0))
-    for i in range(8):
-        a=2*pi*i/8
-        ico((1.972*sin(a),1.513*cos(a),1.112),(.304,.361,.237),U,1)
+        orb(-.05,-2.01,4.89+i*.124,.215,.113,.094,L,6)
+    for x,y,z in ((1.55,-1.19,1.22),(-1.26,-1.52,1.21),(-1.67,-.73,4.244),(0,1.66,1.19)):
+        for i in range(4):
+            ico((x+.19*i-.3,y+.077*sin(i),z+.06*cos(i)),(.31,.29,.176),"moss:leaf",1)
+
 
 
 def lion():
-    spin([(2.142,.23),(2.376,.414),(2.376,1.871),(2.228,2.082)],R,26)
-    for z in (.384,1.896):
-        circle(0,0,z,2.324,.126,G,24,(0,0,0))
-    for i in range(12):
-        with at(rot=(0,0,i*30)):
-            line([(.545*cos(j*pi/8),-2.325,.495+.97*sin(j*pi/8)) for j in range(9)],.048,G,4)
-            rivet(0,-2.388,1.526,.1,G)
-            if i%3==1:
-                orb(0,-1.88,.221,.36,.36,.231,G,7)
-    orb(0,0,2.028,2.197,2.199,.417,"patch:velvet",15)
-    line([(2.19,0,1.147),(3.014,0,1.147)],.148,G)
-    for z in (.744,1.55):
-        circle(3.179,0,z,.372,.169,G,12)
-    for i in range(6):
-        with at(rot=(0,0,60*i)):
-            face([(-.418,.509),(.418,.509),(.408,.927),(.274,1.211),(0,1.324),(-.274,1.211),(-.412,.927)],-2.333,.059,"crust:paint")
-    orb(.403,.27,2.944,1.54,1.04,.749,"crust:fur",13)
-    orb(1.259,-.267,2.856,.717,.855,.678,"crust:fur",10)
-    line([(1.491,.315,2.975),(1.87,-.678,2.8),(1.369,-1.358,2.51),(.748,-1.557,2.541)],.176,"crust:fur",8)
-    orb(.669,-1.552,2.571,.451,.281,.266,"trunk:fur",9)
-    with at((-.673,-.687,3.176),(4,-22,0),(1.06,1,.89)):
-        orb(0,0,0,1.129,.749,1.028,"trunk:fur",12)
-        for i in range(12):
-            a=pi*i/6
-            orb(.89*sin(a),-.279,.836*cos(a),.34,.381,.493,"autumn:fur" if i%3==0 else "trunk:fur",8,(0,30*i+21,0))
-        orb(0,-.583,.057,.802,.586,.748,"crust:fur",12)
+    fur,mane="crust:fur","trunk:fur"
+    # Low, rolled music-box shell and a plump piped velvet pad.
+    spin([(2.47,.24),(2.59,.33),(2.49,.46),(2.49,1.18),(2.57,1.26),(2.48,1.35)],R,22)
+    for z in (.34,1.25):
+        spin([(2.56,z-.086),(2.63,z-.054),(2.63,z+.05),(2.56,z+.087)],G,20)
+    for i in range(8):
+        with at(rot=(0,0,i*45)):
+            line([(.74*cos(j*pi/6),-2.502+.113*cos(j*pi/6)**2,.41+.61*sin(j*pi/6))
+                  for j in range(7)],.044,G,4)
+            ico((0,-2.52,1.045),(.087,.072,.094),G,1)
+            if i%2:
+                face([(-.5,.39),(.5,.39),(.45,.67),(.26,.84),(0,.92),(-.26,.84),(-.45,.67)],
+                     -2.42,.085,"tan:paint",0)
+    for s in S2:
+        for t in S2:
+            orb(1.56*s,1.39*t,.169,.34,.34,.174,G,7)
+    orb(0,0,1.32,2.46,2.46,.393,"patch:velvet",13)
+    # Turn the double bow into the viewing plane and compensate for the fitted height.
+    line([(2.4,0,.82),(3.06,0,.82)],.13,G,8)
+    with at((3.13,0,.82),scale=(1,1,.72)):
         for s in S2:
-            orb(s*.742,-.622,.645,.254,.164,.252,"crust:fur",8)
-            orb(s*.742,-.757,.645,.146,.076,.149,"trunk:fur",7)
-            orb(s*.161,-1.084,-.204,.27,.199,.213,"cream:fur",9)
-            line([(s*.137,-1.158,.13),(s*.312,-1.118,.067),(s*.485,-1.015,.138)],.036,D,5)
-        orb(0,-1.273,-.079,.139,.086,.099,D,8)
-    for x in (-1.106,-.129):
-        orb(x,-1.485,2.431,.413,.429,.278,"crust:fur",9)
+            circle(0,0,s*.355,.338,.121,G,15)
+    orb(.28,.47,1.929,1.816,1.385,.597,fur,11)
+    orb(1.314,-.26,1.906,.815,.97,.571,fur,9)
+    line(curve([(1.63,.43,1.95),(2.01,-.56,1.84),(1.58,-1.15,1.72),
+                (.59,-1.6,1.698)],3),.143,fur,6)
+    orb(.57,-1.662,1.74,.47,.241,.194,mane,8,(0,-13,21))
+    with at((-.864,-.524,2.102),(9,-21,9),(1.05,1,.65)):
+        orb(0,0,0,1.19,.93,1.15,mane,10)
+        for i in range(11):
+            a=2*pi*i/11
+            orb(.93*sin(a),-.44,.88*cos(a),.361,.483,.52,mane,7,(0,360*i/11+34,0))
+        orb(0,-.819,.052,.837,.605,.785,fur,12)
+        for s in S2:
+            orb(s*.682,-.897,.642,.251,.17,.26,fur,8)
+            orb(s*.682,-1.036,.642,.14,.072,.143,mane,7)
+            orb(s*.176,-1.339,-.199,.287,.215,.228,"cream:fur",9)
+            line([(s*.14,-1.422,.197),(s*.313,-1.383,.104),(s*.519,-1.276,.189)],.039,K,5)
+        orb(0,-1.537,-.045,.151,.104,.12,K,8)
+    for x in (-1.21,-.216):
+        orb(x,-1.58,1.701,.407,.481,.192,fur,7)
         for j in (-1,0,1):
-            orb(x+j*.186,-1.764,2.425,.138,.181,.171,"crust:fur",7)
+            orb(x+j*.19,-1.891,1.68,.145,.194,.135,fur,6)
+
 
 
 def office():
@@ -485,26 +562,68 @@ def carton():
 
 
 def parcel():
-    b(0,0,.94,2.16,2.108,1.88,"tan:paper",.149)
+    # The wrapper itself carries the corner creases. Layers share the box surface.
+    kraft,fold,twine="crust:paper","tan:paper","cream:canvas"
+    b(0,0,.858,2.09,2.008,1.676,kraft,.056)
+    for side in S2:
+        with at(rot=(0,0,90*side)):
+            for top in S2:
+                rows=[]
+                for i in range(9):
+                    u=(i-4)/4
+                    z=.86+top*(.72*abs(u)-.13+.048*sin(u*4))
+                    rows.append([(u*.98,-1.039, .86+top*.777),
+                                 (u*.98,-1.058,.86+top*.714),
+                                 (u*.98,-1.046,(z+.86+top*.73)/2),
+                                 (u*.98,-1.063+.007*sin(i),z+top*.047),
+                                 (u*.98,-1.052,z)])
+                sheet(rows,.016,kraft)
+            for s in S2:
+                line([(s*.94,-1.039,.23),(s*.83,-1.056,.52),(s*.69,-1.048,.64)],
+                     [.005,.012,.002],fold,3)
+        with at(rot=(0,0,90+90*side)):
+            # Corrugate the continuous front skin along diagonal compression folds.
+            rows=[]
+            for i in range(9):
+                u=(i-4)/4
+                row=[]
+                for j in range(9):
+                    v=(j-4)/4
+                    f=max(0,abs(u)+abs(v)-.64)
+                    crease=.039*f*math.exp(-65*(abs(u)-abs(v))**2)
+                    roll=.02*max(abs(u),abs(v))**14                                      # more, and the box shows through
+                    row.append((u*1.027,-1.054+roll+crease-.015*sin(8*u+5*v)*f,.858+v*.823))
+                rows.append(row)
+            sheet(rows,.014,kraft)
+    for angle in (0,90):
+        with at(rot=(0,0,angle)):
+            # Two twisted strands following the same rounded corners.
+            path=[]
+            for y,z,a in ((-.93,.136,180),(-.93,1.57,90),(.93,1.57,0),(.93,.136,-90)):
+                for j in range(4):
+                    t=rad(a+90-30*j)
+                    path.append(Vector((0,y+.144*cos(t),z+.144*sin(t))))
+            for s in S2:
+                rope=[]
+                for i,p in enumerate(path):
+                    q=path[(i+1)%len(path)]
+                    outward=(q-p).cross(Vector((1,0,0))).normalized()
+                    steps=1 if i%4!=3 else 11
+                    for j in range(steps):
+                        t=j/steps
+                        a=(i//4*14+min(3,i%4)+j)*pi/2
+                        rope.append(p.lerp(q,t)+s*.014*(Vector((cos(a),0,0))+outward*sin(a)))
+                sweep(rope,.029,twine,3,closed=True)
     for s in S2:
-        with at(rot=(0,0,90*s)):
-            for t in S2:
-                face([(t*1.025,.101),(t*1.026,1.766),(t*.185,.926)],-1.031,.065,"tarp:paper",.019)
-            face([(-1,.095),(0,1.044),(1,.095)],-1.074,.042,"tan:paper",.016)
-    for a in (0,90):
-        with at(rot=(0,0,a)):
-            for k in S2:
-                sweep([(k*.035,y,z) for y,z in ((-.981,.018),(-1.099,.109),(-1.098,1.742),(-1,1.902),
-                       (1,1.902),(1.093,1.781),(1.093,.113),(1.007,.018))],.036,"straw:canvas",6,closed=True)
-    for s in S2:
-        line(curve([(0,0,1.934),(.29*s,.222,2.105),(.592*s,.187,2.201),(.664*s,-.054,2.097),
-                    (.396*s,-.111,2.002),(0,0,1.939),(-.399*s,-.489,1.921)],3),.048,"straw:canvas")
-    orb(0,0,1.981,.139,.116,.091,"straw:canvas")
-    disc(0,-1.176,1.429,.276,.12,"hullred:plastic",16,UPRIGHT)
-    circle(0,-1.24,1.429,.212,.032,"darkred:plastic")
-    for i in range(9):
-        a=2*pi*i/9
-        orb(.227*sin(a),-1.171,1.429+.227*cos(a),.079,.063,.079,"hullred:plastic",6)
+        line(curve([(0,0,1.779),(s*.29,.21,1.891),(s*.526,.263,1.938),(s*.565,.048,1.88),
+                    (s*.27,-.04,1.792),(0,0,1.777),(-s*.36,-.397,1.726)],3),.044,twine,5)
+    orb(0,0,1.78,.131,.119,.094,twine,9)
+    with at((0,-1.083,1.414),(90,0,0)):
+        spin([(.225,-.039),(.287,.011),(.273,.091),(.223,.107)],"hullred:plastic",27,
+             lambda a,i,z:.017*cos(9*a))
+        circle(0,0,.107,.195,.021,"darkred:plastic",18,(0,0,0))
+        disc(0,0,.106,.168,.016,"hullred:plastic",16,edge=0)
+
 
 
 def bench():
@@ -614,6 +733,6 @@ if __name__ == "__main__":
         "FindActualExit": exit_door, "FindSecretStair": stair, "FindStarRadar": radar,
         "FindTeaLeaves": tea, "FindQuietRoom": quiet, "FindLionLullaby": lion,
         "FindOfficeParty": office, "FindCavernHoard": hoard, "TaskBox": carton,
-        "TaskParcel": parcel, "TaskBench": bench, "TaskClock": clock,
+        "TaskParcel": parcel, "TaskBench": bench, "TaskClock": clock, **traps.MODELS,
     }
     run({n: fitted(n, fn) for n, fn in builders.items()})

@@ -1417,6 +1417,36 @@
       "stripes are square blotches; face tense"
      ],
      "stamp": "2ca14d4d7f10"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Cheek ruff still ends in sharp fans and the raised tail is more vertical than the concept."
+     ],
+     "stamp": "319e5f060342"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 9.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "cheek ruff ends in sharp fans"
+     ],
+     "stamp": "7c8c6f5ae967"
     }
    ]
   },
@@ -1671,6 +1701,36 @@
       "reads as a dome: the gap between the poles is too narrow and short; the mouth is a patchwork of white and pink"
      ],
      "stamp": "4a3e1d3a4588"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The shared eyelids make the smile look sleepy, and the spoon bowl reads flatter than the reference."
+     ],
+     "stamp": "7d0c4f4ad9a9"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "sleepy lids, paint less chipped than in the picture"
+     ],
+     "stamp": "d3b147ee30d5"
     }
    ],
    "most": 8000
