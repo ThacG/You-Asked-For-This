@@ -4,6 +4,7 @@
 -- In Studio the Workspace attribute DevObjective forces a task, see docs/plans/OBJECTIVES.md.
 local Debris = game:GetService("Debris")
 local HttpService = game:GetService("HttpService")
+local TweenService = game:GetService("TweenService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -38,8 +39,9 @@ local SNACKS = { "Beans", "Fish", "Pizza", "Cheese", "Pineapple" }
 -- Stand-ins from DepthPieces until each has a model of its own: size and colour.
 local PIECES = {
 	Box = { Vector3.new(2.4, 1.8, 2), "C98F4E" }, Parcel = { Vector3.new(2.2, 2, 2.2), "D8A35C" }, Bench = { Vector3.new(6, 3, 3), "4B565F" }, Clock = { Vector3.new(2, 3.4, 1.4), "FFCA38" },
+	Pinata = { Vector3.new(3, 3.6, 2.2), "FF7A2F" }, Sweet = { Vector3.new(1.2, 1, 1.2), "E0439B" }, End = { Vector3.new(4, 0.6, 4), "8B93A3" },
 } :: { [string]: { any } }
-local MODES = { Feed = "Tired", Deliver = "Watch", Guard = "Eat", Wake = "Loaf", Swap = "Watch", Escort = "Hide" } :: { [string]: string } -- how it waits for you
+local MODES = { Feed = "Tired", Deliver = "Watch", Guard = "Eat", Wake = "Loaf", Swap = "Watch", Escort = "Hide", Pinata = "Watch", Rainbow = "Watch" } :: { [string]: string } -- how it waits for you
 
 local function toMap(position: Vector3): (number, number)
 	local at = CapsuleService.Threshold:PointToObjectSpace(position)
@@ -120,7 +122,7 @@ local function show(now: Scene, item: Item)
 	if post.by ~= nil then
 		place = table.find(now.state.bag[post.by] or {}, post) or 1
 	end
-	local key = `{post.on}/{post.done}/{post.by}/{place}/{post.needs}/{math.round(post.x)}/{math.round(post.z)}`
+	local key = `{post.on}/{post.done}/{post.by}/{place}/{post.needs}/{post.lit ~= nil}/{math.round(post.x)}/{math.round(post.z)}`
 	if key == item.shown then
 		return
 	end
@@ -150,6 +152,20 @@ local function show(now: Scene, item: Item)
 		item.thing:Destroy()
 		return
 	end
+	if post.kind == "End" then -- a column of light stands on a lit end
+		local column = item.body:FindFirstChild("Column")
+		item.body.Color = Color3.fromHex(if post.lit then "65F5BE" else "8B93A3")
+		if post.lit and not column then
+			local light = Instance.new("Part")
+			light.Name, light.Size = "Column", Vector3.new(1.6, 16, 1.6)
+			light.Color, light.Material, light.Transparency = Color3.fromHex(if post.id == 1 then "65F5BE" else "FFCA38"), Enum.Material.Neon, 0.35
+			light.Anchored, light.CanCollide, light.CanTouch, light.CanQuery = true, false, false, false
+			light.CFrame = item.body.CFrame * CFrame.new(0, 8, 0)
+			light.Parent = item.body
+		elseif not post.lit and column then
+			column:Destroy()
+		end
+	end
 	let(item)
 	local holder = post.by and Players:GetPlayerByUserId(post.by)
 	local root = holder and Body.root(holder)
@@ -172,6 +188,10 @@ local function show(now: Scene, item: Item)
 			item.body:SetAttribute("DepthLabel", Objectives.Labels[kind])
 		end
 		pivot(item.thing, where(now, post.x, item.high, post.z) * CFrame.Angles(0, post.id * 2.4, 0))
+		local column = item.body:FindFirstChild("Column") :: BasePart?
+		if column then
+			column.CFrame = item.body.CFrame * CFrame.new(0, 8, 0)
+		end
 	end
 end
 
@@ -219,6 +239,12 @@ local function build(now: Scene, post: Rules.Post, name: string, size: number)
 			body:SetAttribute("DepthLabel", Objectives.Labels[kind])
 		end
 		thing.Parent = folder
+		if kind == "Sweet" then -- out of the pinata and across the floor
+			local to = body.CFrame
+			body.CFrame = where(now, now.state.home.x, 3, now.state.home.z)
+			TweenService:Create(body, TweenInfo.new(Rules.Roll, Enum.EasingStyle.Bounce), { CFrame = to }):Play()
+			item.shown = `{post.on}/{post.done}/{post.by}/0/{post.needs}/false/{math.round(post.x)}/{math.round(post.z)}`
+		end
 	end
 	if kind ~= "Post" then
 		local act = Objectives.Acts[kind]
@@ -363,6 +389,10 @@ function ObjectiveService.Sync()
 		return
 	end
 	local state = now.state
+	for i = #now.items + 1, #state.posts do -- sweets that were not there before
+		local bird = now.bird :: Model
+		build(now, state.posts[i], bird.Name, bird:GetAttribute("Scale") or 1)
+	end
 	for _, item in now.items do
 		show(now, item)
 	end

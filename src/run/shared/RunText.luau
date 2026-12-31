@@ -164,6 +164,7 @@ RunText.Notices = {
 	ItWandered = { "IT GOT DISTRACTED", "Say hello again, and it comes along.", "info" },
 	TheyNoticed = { "THE ALARM GOES OFF", "They found the cardboard. Run.", "danger" },
 	Cardboard = { "THAT ONE WAS FAKE", "The real one is about %s steps from there.", "info" },
+	PinataBroke = { "IT BURST", "Sweets everywhere. Walk over every one.", "good" },
 	TaskDropped = { "SOMETHING FELL DOWN", "A teammate dropped it. The marker shows where.", "warn" },
 	Rubble = { "MIND YOUR HEAD", "A shadow on the floor means something is falling.", "danger" },
 	Shelf = { "TIMBER", "Shelves fall over when something runs into them.", "danger" },
