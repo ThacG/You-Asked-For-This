@@ -1,4 +1,5 @@
 """Ice, trees, rock and the mammoth in its block."""
+from crags import chunk, peak, ice_wall
 from snowkit import *  # noqa: F403
 
 NEEDLE = ["apine:foliage", "apine:foliage", "apineD:foliage", "apineL:foliage"]
@@ -10,19 +11,19 @@ def cap(x, y, z, rx, ry, h, seed=0, sub=2):
 
 
 def ice_cliff():
-    """A wall of glacier ice: a few massive crags that step down, snowed-over tops and broken blocks at the foot."""
-    g = np.random.default_rng(5)
-    #        x,     y,   rx,  ry,    h
-    back = [(-11.6, 2.4, 9.0, 6.8, 35.8), (0.6, 3.0, 8.6, 6.4, 30.0), (12.4, 2.6, 8.0, 6.2, 25.0)]
-    mid = [(-15.4, -3.2, 5.4, 4.6, 24.0), (-5.6, -2.8, 7.0, 4.8, 20.5), (5.4, -3.4, 6.4, 4.6, 17.0), (15.0, -2.8, 5.4, 4.4, 14.0)]
-    low = [(-12.4, -6.2, 5.8, 3.2, 10.5), (-2.0, -6.4, 5.2, 3.0, 7.0), (7.2, -6.4, 5.8, 3.0, 9.0), (15.4, -5.6, 4.0, 3.2, 6.0)]
-    for i, (x, y, rx, ry, h) in enumerate(back + mid + low):
-        lean = (float(g.uniform(-.8, .8)), float(g.uniform(0, .5)))
-        shard(x, y, 0, rx, ry, h - .9, 6 + i % 2, lean, g.uniform(0, 1), .04, mats=(ICED, ICE, ICEL), seed=i, taper=.86, deep=0, rings=4, streak=2)
-        pad(x + lean[0], y + lean[1], h - 1.5, rx * 1.6, ry * 1.55, 1.5 if i < 7 else 1.0, 56, i, lumps=3)
-        icicles((x + lean[0] - rx * .7, y - ry * .8, h - 1.3), (x + lean[0] + rx * .7, y - ry * .8, h - 1.3), 3, 2.6, .36, i)
-    for i, (x, y, w, d, h) in enumerate(((-15, -7.4, 11, 4.6, 2.8), (-5, -7.8, 11, 4.0, 2.2), (4.5, -7.6, 11, 4.4, 3.0), (13.6, -7.2, 11, 4.4, 2.2), (-16, 6.6, 8, 5, 2), (12, 7.0, 10, 4.6, 2))):
-        drift(x, y, w, d, h, 70, 20 + i)
+    """One craggy wall of glacier ice that steps down to the right, with broken blocks at its foot."""
+    xs = [-20.3, -18.2, -15.6, -13.0, -10.6, -7.8, -5.2, -2.9, -.2, 2.6, 5.0, 7.7, 10.4, 12.8, 15.4, 17.9, 20.2]
+    tops = [27.0, 31.5, 33.6, 34.4, 33.0, 31.0, 31.8, 29.0, 29.6, 27.4, 24.0, 24.8, 22.6, 23.4, 18.0, 18.6, 14.5]
+    ice_wall(xs, tops, 5)
+    for i, (x, y, sx, sy, sz, t) in enumerate(((-16.6, -7.3, 6.2, 4.2, 9.0, 12), (-10.8, -8.0, 4.0, 3.2, 4.6, -30), (-2.4, -7.4, 7.0, 4.0, 7.4, -8), (4.4, -8.1, 3.8, 3.0, 3.8, 40), (10.0, -7.2, 6.4, 4.2, 8.6, 6), (16.6, -7.2, 5.2, 4.0, 5.4, -22))):
+        chunk(x, y, 0, sx, sy, sz, i, t)
+        if i % 2 == 0:
+            drift(x, y, sx * .9, sy * .9, 1.3, 56, 60 + i, sz * .86)
+    for i, (x, y, z, sx, sz, t) in enumerate(((-7.6, -6.3, 13.0, 5.2, 7.5, 34), (6.4, -6.2, 9.0, 4.4, 7.0, -30), (-14.0, -5.9, 17.0, 4.0, 6.5, -20))):          # slabs that have split off the face
+        chunk(x, y, z, sx, 3.4, sz, 11 + i, t)
+        drift(x, y - .2, sx * .9, 3.0, 1.2, 48, 70 + i, z + sz * .84)
+    for i, (x, y, w, d, h) in enumerate(((-15, -7.6, 11, 4.4, 2.2), (-6, -8.0, 11, 4.0, 1.9), (3.5, -7.8, 11, 4.2, 2.3), (13.6, -7.6, 11, 4.4, 2.0), (-14, 7.6, 10, 4.4, 2), (10, 7.6, 12, 4.4, 2))):
+        drift(x, y, w, d, h, 80, 20 + i)
 
 
 def tree(high, radius, tiers, per, seed=0, lights=False):
@@ -94,17 +95,13 @@ def festive_fir():
 
 
 def berg():
-    """One great peak with a shoulder on each side and snow on the ledges."""
-    #        x,    y,   rx,  ry,  h,   peak, leanx, sides
-    big = [(1.6, 1.6, 9.0, 7.4, 24.0, .55, -2.6, 6), (-5.4, .2, 6.4, 6.0, 15.0, .46, -.6, 5), (7.4, .2, 4.8, 5.4, 13.0, .42, .7, 5),
-           (-1.0, -4.6, 6.0, 4.2, 9.0, .22, 0, 6), (7.0, -5.0, 4.4, 3.6, 6.5, .25, .2, 5), (-8.2, -3.6, 3.8, 4.0, 7.0, .3, -.2, 5)]
-    for i, (x, y, rx, ry, h, peak, lean, n) in enumerate(big):
-        shard(x, y, 0, rx, ry, h, n, (lean, .3), i * .9, peak, mats=(ICED, ICE, ICEL), seed=i * 3, taper=.72, deep=0, rings=4, streak=2)
-        if i >= 3:
-            pad(x + lean, y + .3, h * (1 - peak) - .6, rx * 1.3, ry * 1.3, 1.3, 70, 30 + i, lumps=3)
-    for x, y, z, rx in ((-5.6, -2.0, 10.4, 6.0), (5.8, -2.4, 8.8, 5.0)):          # snow caught on the shoulders
-        pad(x, y, z, rx, 4.2, 1.1, 60, int(z), lumps=3)
-    for i, (x, y, w, d, h) in enumerate(((-7, -7.4, 10, 5.6, 2.2), (4, -8.0, 11, 5.0, 2.0), (9.6, 3, 5.6, 9, 1.8), (-9.8, 2, 5.6, 8, 1.7), (0, 8.2, 12, 4.8, 2.0))):
+    """One great leaning peak and a smaller one beside it, snow lying on their slopes."""
+    peak(-1.4, .2, 9.0, 7.6, 24.0, (-2.6, .8), 10, 4, .3)
+    peak(6.6, -1.2, 5.4, 5.8, 15.0, (1.6, .2), 8, 9, .9)
+    peak(1.0, -5.0, 5.6, 4.4, 8.6, (-.6, -.6), 8, 13, .1)
+    for i, (x, y, sx, sy, sz, t) in enumerate(((-8.6, -5.2, 4.2, 3.4, 4.6, 24), (8.4, -5.8, 3.6, 3.0, 3.6, -18), (-5.4, -7.0, 3.0, 2.6, 2.8, 50))):
+        chunk(x, y, 0, sx, sy, sz, i + 3, t)
+    for i, (x, y, w, d, h) in enumerate(((-6.4, -7.2, 11, 5.4, 2.0), (4, -7.8, 11, 5.0, 1.8), (9.0, 2.4, 6.4, 9, 1.7), (-9.0, 2.4, 6.4, 9, 1.6), (0, 7.8, 13, 5.0, 1.9))):
         drift(x, y, w, d, h, 90, 40 + i)
 
 
@@ -147,78 +144,132 @@ def snow_rock():
     drift(2.7, -2.6, 3.8, 2.8, .65, 60, 7)
 
 
+def crack(pts, wide, m=SNOW):
+    """A white break inside the ice: a thin jagged blade that narrows to nothing."""
+    pts = [Vector(p) for p in pts]
+    sweep([tuple(p) for p in pts], [wide * (1 - .85 * i / (len(pts) - 1)) for i in range(len(pts))], m, 3)
+
+
 def ice_block():
-    """The block: a clear, faceted cube (a part named Ice), snow on top and at its foot."""
+    """The block: a chunky lump of ice with broken corners (a part named Ice), cracks and deep blue inside, snow on top and around."""
     g = np.random.default_rng(12)
     bm = bmesh.new()
-    bmesh.ops.create_cube(bm, size=1)
-    bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=3, use_grid_fill=True)
+    bmesh.ops.create_icosphere(bm, subdivisions=4, radius=1)
+    cuts = [(Vector(n).normalized(), d) for n, d in (((1, -1, 1), 8.4), ((-1, -1, .9), 8.6), ((-1, 1, 1), 9.0), ((1, 1, .7), 9.6), ((1, -1, -.2), 9.4), ((-1, -.4, 0), 6.6))]
     for v in bm.verts:
-        p = v.co * 2
-        edge = sum(abs(c) > .99 for c in p)
-        shrink = 1 - (.035 if edge > 1 else 0) - (.035 if edge > 2 else 0)
-        v.co = Vector((p.x * 6.15 * shrink, p.y * 8.2 * shrink, 7.1 + p.z * 7.0 * shrink))
-        if p.z > -.99:
-            v.co += Vector((g.uniform(-.45, .25), g.uniform(-.35, .35), g.uniform(-.5, .25)))
+        u_ = v.co.normalized()
+        r = (abs(u_.x) ** 4.6 + abs(u_.y) ** 4.6 + abs(u_.z) ** 4.6) ** (-1 / 4.6)
+        p = Vector((u_.x * r * 5.9, u_.y * r * 7.6, u_.z * r * 7.2))
+        p *= 1.02 + .085 * sin(p.x * .95 + p.z * .75) * sin(p.y * .85 - p.z) + float(g.uniform(-.026, .026))
+        for n_, d in cuts:
+            over = p.dot(n_) - d
+            if over > 0:
+                p -= n_ * over
+        v.co = Vector((p.x, p.y, max(0., p.z + 7.15)))
+    bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(5), verts=bm.verts, edges=bm.edges)
     bmesh.ops.triangulate(bm, faces=bm.faces)
     emit(bm, "ICEPART", 10, flat=True)
-    for i, (x, y, w, d) in enumerate(((0, 0, 11.6, 15.6),)):
-        pad(x, y, 13.75, w, d, .95, 420, 3, sag=True, lumps=9)
-    icicles((-5.6, -8.2, 13.9), (5.6, -8.2, 13.9), 9, 1.7, .26, 2)
-    icicles((6.1, -7.6, 13.9), (6.1, 7.6, 13.9), 8, 1.4, .24, 3)
-    icicles((-6.1, -7.6, 13.9), (-6.1, 7.6, 13.9), 8, 1.4, .24, 4)
-    for i, (x, y, w, d, h) in enumerate(((-3.8, -6.4, 5.6, 3.0, 1.7), (3.6, -6.6, 5.6, 2.6, 1.3), (-4.8, 0, 3.2, 9, 1.5), (4.8, 1, 3.2, 9, 1.8), (0, 6.8, 10, 3.0, 2.0))):
+    pad(0, 0, 13.6, 8.6, 12.0, 1.2, 320, 3, sag=True, lumps=9)
+    for i, (x, y, w, d) in enumerate(((-2.6, -4.6, 7, 6), (2.8, 3.6, 6.4, 8), (1.6, -3.4, 6, 6.6))):          # lumpy snow on the crown
+        drift(x, y, w, d, 1.0, 60, 90 + i, 14.0)
+    icicles((-3.8, -6.6, 14.0), (3.8, -6.6, 14.0), 9, 1.9, .34, 2)
+    icicles((4.8, -5.4, 14.0), (4.8, 5.4, 14.0), 8, 1.6, .3, 3)
+    icicles((-4.8, -5.4, 14.0), (-4.8, 5.4, 14.0), 8, 1.6, .3, 4)
+    crack([(-5.0, -7.5, 14.2), (-3.6, -7.6, 11.0), (-4.6, -7.7, 8.8), (-3.2, -7.6, 6.4)], .3)
+    crack([(-4.0, -7.6, 11.4), (-2.2, -7.4, 10.2), (-1.4, -7.3, 8.4)], .2)
+    crack([(5.6, -5.2, 14.2), (4.4, -6.8, 10.6), (5.4, -6.6, 8.0), (3.9, -7.2, 4.8)], .28)
+    crack([(5.9, -2.0, 14.2), (6.0, .2, 10.2), (5.9, -.8, 7.6), (6.0, 1.4, 4.2)], .28)
+    crack([(-5.9, 3.0, 14.2), (-6.0, .6, 9.8), (-5.9, 2.0, 7.0), (-6.0, 0, 3.6)], .28)
+    crack([(1.0, 7.6, 14.2), (-1.0, 7.7, 10.0), (.6, 7.7, 6.8)], .3)
+    for pts in ([(-1.0, -7.4, 14.2), (.6, -7.5, 12.2), (-.2, -7.6, 10.8)], [(3.2, -7.4, 14.2), (2.0, -7.6, 11.8), (3.4, -7.6, 9.6), (2.6, -7.6, 8.2)],
+                [(-3.6, -7.6, 11.0), (-5.6, -7.0, 9.6)], [(4.4, -6.8, 10.6), (2.8, -7.5, 8.6)], [(-3.2, -7.6, 6.4), (-4.4, -7.5, 4.0), (-3.0, -7.6, 2.2), (-3.8, -7.6, .3)],
+                [(5.4, -6.6, 8.0), (5.9, -4.4, 5.6), (5.9, -5.0, 2.8)], [(6.0, .2, 10.2), (5.9, 3.4, 8.4), (5.9, 4.6, 5.0)], [(-6.0, .6, 9.8), (-5.9, -3.0, 8.0), (-5.9, -4.4, 4.6)]):
+        crack(pts, .34)
+    block(0, .4, .2, 10.6, 14.0, .4, ICEX)                      # the deep blue floor of the block
+    for i, (x, y, sx, sy, sz, t) in enumerate(((-3.4, 5.8, 4.2, 2.6, 9.6, 14), (.6, 6.2, 4.6, 2.4, 12.0, -6), (4.0, 5.4, 3.4, 2.8, 7.4, -24))):          # blue depth behind him
+        chunk(x, y, 0, sx, sy, sz, i + 1, t, )
+    for i, (x, y, sx, sz) in enumerate(((-4.7, -6.6, 2.4, 3.4), (4.7, -6.2, 2.2, 4.4), (-5.2, 1.0, 1.8, 2.6))):
+        chunk(x, y, 0, sx, sx, sz, i + 8, i * 40)
+    for i, (x, y, w, d, h) in enumerate(((-3.6, -6.8, 5.6, 3.0, 1.8), (3.4, -6.8, 5.8, 3.0, 1.5), (-4.8, 0, 3.2, 10, 1.6), (4.8, 1, 3.2, 10, 1.9), (0, 6.8, 10, 3.0, 2.0))):
         drift(x, y, w, d, h, 100, 80 + i)
-    for i, (x, y) in enumerate(((-4.9, -6.6), (5.0, -4.2), (4.6, 6.4))):
-        shard(x, y, 0, 1.5, 1.5, 4.6 + i * 1.3, 5, (0, 0), i, .3, seed=90 + i)
+
+
+def lock(p, out, down, long, wide, m):
+    """One thick lock of hair: broad where it grows, hanging down over the next one, ending in a soft point."""
+    p, out = Vector(p), Vector(out).normalized()
+    d = Vector(down) - out * Vector(down).dot(out)
+    d = d.normalized() if d.length > .1 else Vector((0, 0, -1))
+    side = d.cross(out).normalized()
+    bm = bmesh.new()
+    rows = []
+    for t, w, lift in ((-.08, .75, -.1), (.4, 1.0, .34), (.76, .66, .42)):
+        c = p + d * (long * t) + out * (wide * lift) + Vector((0, 0, -long * .25 * max(0, t)))
+        th = wide * .34 * w
+        rows.append([bm.verts.new(c + side * (wide * w / 2)), bm.verts.new(c + out * th), bm.verts.new(c - side * (wide * w / 2)), bm.verts.new(c - out * th * .5)])
+    tip = bm.verts.new(p + d * long + out * (wide * .3) + Vector((0, 0, -long * .27)))
+    for a_, b_ in zip(rows, rows[1:]):
+        for i in range(4):
+            bm.faces.new((a_[i], a_[(i + 1) % 4], b_[(i + 1) % 4], b_[i]))
+    for i in range(4):
+        bm.faces.new((rows[-1][i], rows[-1][(i + 1) % 4], tip))
+    bm.faces.new(rows[0][::-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    emit(bm, m, 50)
 
 
 def mammoth():
-    """Asleep on its feet: closed eyes, a smile, big curled tusks."""
-    fur, dark = "amam:fur", "amamD:fur"
+    """Friendly: a domed head with a tuft, wide open eyes, curled tusks and trunk, a shaggy coat down to the feet."""
+    fur, dark, pale = "amam:fur", "amamD:fur", "amamL:fur"
+    g = np.random.default_rng(8)
     with at((0, .6, 0), (0, 0, -24)):
-        body = S.join(S.ball((0, 1.7, 6.0), (3.6, 4.3, 3.7)), S.ball((0, .2, 7.4), (3.3, 3.0, 3.3)), S.ball((0, 4.2, 4.9), (2.9, 2.6, 2.9)), k=1.2)
-        S.sculpt(S.rough(body, .13, 1.2, 2), (-4.2, -3.2, 1.6), (4.2, 7.2, 11.2), fur, 1700, 64)
-        head = S.join(S.ball((0, -2.9, 7.3), (2.7, 2.4, 2.7)), S.ball((0, -2.6, 9.3), (1.9, 1.8, 1.5)), S.ball((0, -3.6, 6.0), (1.8, 1.8, 1.7)), k=.9)
-        S.sculpt(S.rough(head, .06, .9, 5), (-3.1, -5.6, 3.9), (3.1, -.2, 11.1), fur, 1100, 56)
-        trunk = S.path([(0, -4.3, 6.4), (0, -5.1, 4.8), (0, -5.2, 3.0), (.3, -5.3, 1.9), (1.2, -5.5, 1.5), (1.7, -5.6, 2.1)], [1.15, .95, .72, .58, .5, .42], .25)
-        S.sculpt(S.rough(trunk, .04, .55, 8), (-1.4, -6.8, .8), (2.4, -3.0, 7.8), "amam:fur", 650, 60)
-        for k, (yy, zz, rr) in enumerate(((-5.0, 4.6, .82), (-5.2, 3.7, .72), (-5.22, 2.85, .66), (-5.3, 2.15, .58))):          # wrinkles of the trunk
-            torus((0, yy, zz), rr, .09, dark, (10 + k * 7, 0, 0), n=10, k=3)
+        body = S.join(S.ball((0, 1.7, 6.0), (3.5, 4.2, 3.6)), S.ball((0, .2, 7.4), (3.2, 2.9, 3.2)), S.ball((0, 4.2, 4.9), (2.8, 2.5, 2.8)), k=1.2)
+        S.sculpt(S.rough(body, .1, 1.2, 2), (-4.2, -3.2, 1.6), (4.2, 7.2, 11.2), fur, 1100, 56)
+        head = S.join(S.ball((0, -2.9, 7.3), (2.7, 2.4, 2.7)), S.ball((0, -2.5, 9.6), (2.0, 1.9, 1.7)), S.ball((0, -3.6, 6.0), (1.8, 1.8, 1.7)), k=.9)
+        S.sculpt(head, (-3.1, -5.6, 3.9), (3.1, -.2, 11.5), fur, 1000, 56)
+        path = [(0, -4.4, 6.5), (0, -5.5, 5.2), (0, -5.9, 3.4), (0, -5.9, 2.1), (.45, -6.1, 1.3), (1.35, -6.3, 1.25), (1.85, -6.3, 1.95), (1.4, -6.25, 2.45)]
+        trunk = S.path(path, [1.15, .92, .72, .6, .52, .45, .38, .3], .25)
+        S.sculpt(S.rough(trunk, .03, .55, 8), (-1.4, -7.2, .7), (2.6, -3.0, 7.9), fur, 650, 64)
+        for k, (yy, zz, rr) in enumerate(((-5.45, 5.0, .9), (-5.75, 4.1, .8), (-5.9, 3.2, .72), (-5.9, 2.4, .63))):          # wrinkles of the trunk
+            torus((0, yy, zz), rr, .1, dark, (18 - k * 6, 0, 0), n=10, k=3)
         for x in (-1.55, 1.55):
             for y, r in ((-.4, 1.35), (3.8, 1.4)):
                 lathe([(0, .25), (r * 1.08, .25), (r * 1.12, .8), (r * .92, 2.3), (r * 1.05, 4.4), (0, 4.6)], fur, (x * (1 if y < 0 else 1.05), y, 0), n=10)
                 for k in (-.55, 0, .55):
-                    ico((x + k, y - r * .98, .62), (.32, .22, .36), "aivory:bone", 1)
+                    ico((x + k, y - r * 1.04, .62), (.34, .24, .4), "aivory:bone", 1)
+                for i in range(7):                                  # the skirt that hangs over the feet
+                    a = i * 2 * pi / 7 + (x + y)
+                    n_ = (cos(a), sin(a), .15)
+                    lock((x * (1 if y < 0 else 1.05) + r * .98 * cos(a), y + r * .98 * sin(a), 3.7), n_, (0, 0, -1), g.uniform(1.7, 2.3), 1.15, fur if i % 2 else dark)
+        for row, (v, count, long) in enumerate(((.93, 6, 2.4), (.7, 11, 2.7), (.4, 15, 2.8), (.05, 17, 2.8), (-.3, 16, 2.7), (-.62, 13, 2.2))):
+            for i in range(count):
+                a = (i + .5 * (row % 2)) * 2 * pi / count + g.uniform(-.1, .1)
+                k = (1 - v * v) ** .5
+                x, y, z = 3.55 * k * cos(a), 1.7 + 4.25 * k * sin(a), 6.0 + 3.65 * v
+                if y < -1.4:
+                    continue                                        # the head is there
+                down = (0, 1, -.35) if v > .8 else (0, .25, -1)
+                lock((x, y, z), (x / 3.55 ** 2, (y - 1.7) / 4.25 ** 2, (z - 6.0) / 3.65 ** 2), down, long * g.uniform(.85, 1.12), 1.5 if v < .9 else 1.3, pick([fur, fur, dark, fur, pale if row == 1 else fur]))
+        for i in range(9):                                          # neck and the back of the head
+            a = pi * (-.05 + 1.1 * i / 8)
+            lock((2.6 * cos(a), -2.5 + 1.0 * abs(sin(a)), 7.4 + 2.3 * sin(a)), (cos(a), .4, sin(a)), (0, .5, -1), 2.2, 1.3, fur if i % 2 else pale)
         for s in (-1, 1):
-            # ears, tusks and closed eyes
-            with at((s * 3.0, -2.3, 7.9), (8, s * 14, s * -40)):
-                ico((0, 0, 0), (.4, 1.6, 2.1), dark, 2, .12, 1.4, angle=60, seed=s + 3)
-                ico((s * .28, -.1, -.05), (.2, 1.0, 1.4), "amamP:skin", 1, 0, 1, angle=60)
-            pts = [(s * 1.25, -4.2, 5.7), (s * 1.9, -5.5, 4.1), (s * 2.55, -6.5, 3.2), (s * 3.0, -6.9, 3.6), (s * 3.05, -6.8, 4.8)]
+            for i in range(3):                                      # whiskers of the cheeks
+                lock((s * (2.35 - i * .45), -3.7 - i * .4, 6.0 - i * .35), (s * .9, -.45, 0), (s * .1, 0, -1), 2.0, .95, dark if i % 2 else fur)
+        for i, (x, y, z, dx, dy, m) in enumerate(((0, -3.2, 11.0, .1, -1, fur), (-.7, -3.0, 10.85, -.8, -.8, dark), (.7, -3.0, 10.85, .8, -.8, dark), (-.3, -2.4, 11.15, -.5, -.3, pale), (.45, -2.3, 11.1, .6, -.1, fur), (0, -1.7, 10.9, 0, 1, dark))):
+            lock((x, y, z), (x * .3, dy * .3, 1), (dx, dy, -.25), 2.1, 1.1, m)          # the tuft on the dome
+        for s in (-1, 1):
+            with at((s * 3.0, -2.2, 7.7), (8, s * 14, s * -40)):
+                ico((0, 0, 0), (.4, 1.6, 2.0), dark, 2, .1, 1.4, angle=60, seed=s + 3)
+                ico((s * .28, -.1, -.05), (.2, 1.0, 1.35), "amamP:skin", 1, 0, 1, angle=60)
+            pts = [(s * 1.25, -4.3, 5.7), (s * 1.95, -5.6, 4.2), (s * 2.7, -6.6, 3.4), (s * 3.2, -7.0, 3.9), (s * 3.2, -6.8, 5.2)]
             sweep(curve(pts, 3), [float(r) for r in np.linspace(.55, .14, len(curve(pts, 3)))], "aivory:bone", 7)
-            lid = [(s * (1.0 + .34 * k), -5.12 + .04 * abs(k) + abs(k) * .04, 7.75 - .22 * (1 - k * k)) for k in (-1, -.5, 0, .5, 1)]
-            sweep(lid, .11, "asoot:fur", 5)
-            ico((s * 1.55, -4.85, 6.85), (.42, .24, .28), "amamP:skin", 1)
-        g = np.random.default_rng(8)
-        for i in range(120):                                      # shaggy locks that hang from the coat
-            a, h = g.uniform(0, 6.28), g.uniform(-.75, .45)
-            k = (1 - h * h) ** .5
-            x, y, z = 3.55 * k * cos(a), 1.7 + 4.25 * k * sin(a), 6.0 + 3.65 * h
-            lathe([(0, -g.uniform(1.1, 2.0)), (.4, 0), (0, .4)], fur if i % 3 else ("amamL:fur" if i % 2 else dark), (x, y, z), n=4, angle=30)
-        for i in range(170):                                      # a second, looser layer of long hair on the back and flanks
-            a_, h = g.uniform(0, 6.28), g.uniform(-.45, .85)
-            k = (1 - h * h) ** .5
-            x, y, z = 3.6 * k * cos(a_), 1.7 + 4.3 * k * sin(a_), 6.0 + 3.75 * h
-            lathe([(0, -g.uniform(1.0, 2.2)), (.34, 0), (0, .3)], pick([fur, fur, "amamL:fur", fur]), (x, y, z), n=3, angle=30)
-        for i in range(7):                                        # a tuft of hair on the head and along the back
-            x = (i - 3) * .45
-            lathe([(.42, 0), (0, 1.5 - abs(i - 3) * .2)], dark, (x, -2.6 + (i % 2) * .5, 10.35), (-18 + (i % 2) * 30, (i - 3) * 14, 0), n=5)
-        for i in range(12):
-            a = i * pi / 6
-            lathe([(.55, 0), (0, -1.5)], fur, (3.25 * cos(a), 1.7 + 3.9 * sin(a), 3.9), (0, 0, 0), n=5)
+            ico((s * 1.1, -5.22, 7.9), (.66, .42, .76), "awhite:coat", 2, angle=70)          # wide open eyes
+            ico((s * 1.0, -5.62, 7.84), (.36, .16, .44), "asoot:fur", 2, angle=70)
+            ico((s * 1.0 - .13, -5.78, 8.03), (.11, .06, .12), "awhite:coat", 1)
+            sweep([(s * .4, -5.4, 8.8), (s * 1.1, -5.55, 9.05), (s * 1.85, -5.0, 8.75)], [.16, .22, .12], dark, 6)          # raised, friendly brows
+            ico((s * 2.0, -4.85, 6.8), (.45, .3, .3), "amamP:skin", 1)
         sweep([(0, 6.3, 5.8), (0, 7.0, 4.6), (0, 7.1, 3.4)], [.35, .28, .16], fur, 6)
-        lathe([(0, -.6), (.42, 0), (0, .5)], dark, (0, 7.1, 3.0), n=6)
+        lathe([(0, -.9), (.45, 0), (0, .5)], dark, (0, 7.1, 3.0), n=6)
 
 
 MODELS = {"IceCliff": ice_cliff, "SnowFir": snow_fir, "FestiveFir": festive_fir, "IceBerg": berg, "IceFloe": ice_floe, "SnowRock": snow_rock,

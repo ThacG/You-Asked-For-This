@@ -17,9 +17,9 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 20 | 7.3 | 9 | 2 | 0 |
+| [Places](#places) | 21 | 7.4 | 10 | 2 | 0 |
 | [Characters](#characters) | 57 | 8.3 | 57 | 0 | 0 |
-| [Models](#models) | 887 | 7.4 | 391 | 80 | 37 |
+| [Models](#models) | 914 | 7.5 | 419 | 80 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -67,6 +67,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **8.7** | [Forest](../assets/previews/Place_Forest.jpg) | leaves of the big pines are large flat faces when you stand right under them | gate |
 | **8.7** | [Graveyard](../assets/previews/Graveyard_Play1.jpg) | The hills behind are bare and the rear walls of the sheds are plain. The mist is thinner than in the picture. | gate |
 | **8.7** | Town | the cinema, the subway entrance and the green traffic lights of the picture are not there; the menu board in the diner is a plain orange plate; not tried with two players or on a phone | gate |
+| **8.8** | [Arctic](../assets/previews/Arctic_Play1.jpg) | the shore of the lake follows its squares, and the station stands lower than the hill in the picture | gate |
 
 ## Characters
 
@@ -293,23 +294,20 @@ Average 7.8
 
 ### Arctic
 
-Average 7.9
+Average 8.1
 
 | Mark | Models |
 | ---: | --- |
-| **6.7** | Ice Berg |
-| **6.8** | Ice Cliff |
-| **7.1** | Mammoth Block |
-| **7.2** | Mammoth |
 | **7.3** | Ice Floe |
-| **7.7** | Parcel Cabin, Camp Ring |
-| **7.8** | Radio Mast |
-| **8** | Festive Fir, Iron Brazier, Parcel Stack |
-| **8.1** | Snow Cat, Fur Sledge |
+| **7.5** | Ice Cliff |
+| **7.7** | Camp Ring |
+| **7.9** | Parcel Cabin |
+| **8** | Radio Mast, Festive Fir, Mammoth Block, Iron Brazier, Parcel Stack |
+| **8.1** | Ice Berg, Snow Cat, Fur Sledge |
 | **8.2** | Snow Fir |
-| **8.3** | Big Igloo, Rope Fence |
-| **8.4** | Polar Station, Ice Hut, Parcel Belt |
-| **8.5** | Snow Rock, Striped Pole |
+| **8.3** | Big Igloo, Mammoth, Rope Fence |
+| **8.4** | Ice Hut, Parcel Belt |
+| **8.5** | Polar Station, Snow Rock, Striped Pole |
 
 ### Party
 
@@ -358,6 +356,23 @@ Average 8.2
 | **8.6** | Wheel Back, Water Tank, Fan |
 | **8.8** | Farm Tractor, Wind Mill, Apple Tree |
 | **9.1** | Red Barn |
+
+### Fair
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **7** | Circus Ring |
+| **7.6** | Light Post |
+| **7.8** | Wheel Gondola |
+| **8** | Caravan Red, Caravan Green, Spotted Car, Juggling Pile, Mirror Hall |
+| **8.2** | Big Wheel Rim |
+| **8.4** | Carousel Ride, Circus Gate, Candy Floss Cart, Striped Fence, Strength Tower |
+| **8.6** | Caravan Blue, Can Stall, Bear Stall, Stand Section, Trapeze Tower, Star Cannon |
+| **8.8** | Ferris Wheel, Carousel, Popcorn Wagon, Balloon Crate |
+| **9** | Circus Tent, Circus Lantern |
+| **9.2** | Star Drum |
 
 ### Graveyard
 

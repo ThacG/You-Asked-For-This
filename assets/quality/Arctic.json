@@ -27,6 +27,36 @@
       "stilts taller and thinner than the picture, snow and weathering lighter, windows smaller and paler"
      ],
      "stamp": "e7f90c8d7995"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "stilts still slimmer in effect than the picture, stairs thin, panels less worn and icicles sparser"
+     ],
+     "stamp": "0567ef48b7aa"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "stilts and stairs lighter than the picture, panels less worn"
+     ],
+     "stamp": "3cda35fd2255"
     }
    ]
   },
@@ -57,6 +87,21 @@
       "mast narrower than the picture, dishes and red lamp too small"
      ],
      "stamp": "d3bb4540c4c8"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "narrower base than the picture, dishes seen edge-on from some sides"
+     ],
+     "stamp": "1849f27e2642"
     }
    ]
   },
@@ -117,6 +162,36 @@
       "open front narrow and dark, table and parcels hardly seen, icicles thinner than the picture"
      ],
      "stamp": "677fae78815f"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "from outside the front still reads mostly closed and dim, warm inside shows little without game lights"
+     ],
+     "stamp": "988d78d259dc"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "left front is still a log wall and the doorway reads dim without game lights"
+     ],
+     "stamp": "3b37dceb012e"
     }
    ]
   },
@@ -177,6 +252,21 @@
       "reads as separate square columns, not one craggy wall of ice, no inner blue"
      ],
      "stamp": "2666a96a1b93"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "ribs still mostly upright, snow cap in hard segments, blue paler than the picture"
+     ],
+     "stamp": "451da6ed6649"
     }
    ]
   },
@@ -267,6 +357,21 @@
       "pale crystal cluster with snow lumps, not one craggy snowy peak"
      ],
      "stamp": "3d0658ea04f1"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "facets more regular and paler than the picture, little snow on slopes"
+     ],
+     "stamp": "b0c1ba64ae18"
     }
    ]
   },
@@ -357,6 +462,36 @@
       "block is a plain cube with thin ice, no cracks or blue depth"
      ],
      "stamp": "b500a25ae1e9"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "cracks thin and few, block narrower and smoother than the picture"
+     ],
+     "stamp": "a556406630b8"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 7.5
+     },
+     "faults": [
+      "cracks crowd the front, block narrower and smoother than the picture"
+     ],
+     "stamp": "7f9f44bce3d3"
     }
    ]
   },
@@ -388,6 +523,21 @@
       "fur reads as stuck-on spikes, legs as posts, eyes closed where the picture has them open"
      ],
      "stamp": "32c83afb432e"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "locks read as flat leaves close up, mouth closed"
+     ],
+     "stamp": "95b94233dd15"
     }
    ]
   },
@@ -631,5 +781,31 @@
     }
    ]
   }
+ },
+ "map": {
+  "picture": "Concept_Arctic_A.png",
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.6,
+     "match": 8.7,
+     "landmarks": 9.2,
+     "life": 8.2,
+     "light": 9.1,
+     "ground": 8.2,
+     "play": 8.3
+    },
+    "faults": [
+     "the shore of the lake follows its squares, and the station stands lower than the hill in the picture"
+    ],
+    "shots": [
+     "assets/previews/Arctic_Play1.jpg",
+     "assets/previews/Arctic_Play2.jpg",
+     "assets/previews/Arctic_Play3.jpg"
+    ]
+   }
+  ]
  }
 }

@@ -12,20 +12,22 @@ def red_module(x0, x1, y0, y1, z0, z1, windows=(), sides=2, back=2, door=None, s
         with at((off[0], off[1], 0), face):
             n = max(3, int(long / 1.9))
             for i in range(n):
-                block(-long / 2 + (i + .5) * long / n, -.18 - .05 * (i % 2), (z0 + z1) / 2, long / n - .42, .36, h - .5, pick([PANEL, PANEL, PANEL, "aredD:rust"]))
+                block(-long / 2 + (i + .5) * long / n, -.18 - .05 * (i % 2), (z0 + z1) / 2, long / n - .42, .36, h - .5, pick([PANEL, PANEL, PANELD, "aredD:rust", "ared:rust"]))
+                if i % 3 == 1:                                          # rust that has run down from the frame
+                    block(-long / 2 + (i + .7) * long / n, -.42, z1 - .7 - (i % 2) * .5 - 1.0, .3, .1, 2.0 + (i % 2), "aorangeD:rust")
             for z in (z0 + .3, z1 - .3):
                 block(0, -.3, z, long + .5, .6, .6, WHITE)
             for s in (-1, 1):
                 block(s * long / 2, -.2, (z0 + z1) / 2, .75, .75, h, WHITE)
     for x in windows:
-        window(x, z0 + 3.5, 3.3, 3.9, GREY, y0 - .34)
+        window(x, z0 + 4.2, 5.0, 5.4, GREY, y0 - .34)
     for i in range(sides):
         for s, off in ((1, x1), (-1, x0)):
             with at((off, cy, 0), (0, 0, 90 * s)):
-                window((i - (sides - 1) / 2) * d / sides * .9, z0 + 3.8, 2.6, 3.0, GREY, -.34)
+                window((i - (sides - 1) / 2) * d / sides * .9, z0 + 4.2, 3.8, 4.2, GREY, -.34)
     for i in range(back):
         with at((cx, y1, 0), (0, 0, 180)):
-            window((i - (back - 1) / 2) * w / back * .8, z0 + 3.8, 2.6, 3.0, GREY, -.34)
+            window((i - (back - 1) / 2) * w / back * .8, z0 + 4.2, 3.6, 4.0, GREY, -.34)
     if door is not None:
         x = door
         block(x, y0 - .42, z0 + 3.5, 4.0, .5, 7.0, GREY, .16)
@@ -35,7 +37,10 @@ def red_module(x0, x1, y0, y1, z0, z1, windows=(), sides=2, back=2, door=None, s
         block(x, y0 - 1.2, z0 + 7.6, 5.0, 2.0, .35, IRON, .1)
         pad(x, y0 - 1.2, z0 + 7.75, 5.0, 2.0, .7, 90, seed, sag=False)
     block(cx, cy, z1 + .2, w + .9, d + .9, .45, IRON)
-    pad(cx, cy, z1 + .38, w + 1.3, d + 1.3, 2.4, snowtris, seed)
+    for i, x in enumerate(windows):                               # snow on every sill and rust that creeps up from below
+        block(x, y0 - .75, z0 + 1.55, 5.2, .8, .55, SNOW)
+        block(x + (1.6 if i % 2 else -1.6), y0 - .44, z0 + 1.0, 1.5, .1, 1.1, "aorangeD:rust")
+    pad(cx, cy, z1 + .38, w + 1.5, d + 1.5, 3.0, snowtris, seed)
     icicles((x0 - .3, y0 - .55, z1 + .15), (x1 + .3, y0 - .55, z1 + .15), int(w / 2.2), 3.0, .42, seed)
     icicles((x1 + .55, y0, z1 + .15), (x1 + .55, y1, z1 + .15), int(d / 4.5), 1.3, .22, seed + 1)
     icicles((x0 - .55, y0, z1 + .15), (x0 - .55, y1, z1 + .15), int(d / 5), 1.3, .22, seed + 2)
@@ -49,6 +54,11 @@ def rail(a, b, z, h=2.6, step=3.6):
         block(p.x, p.y, z + h / 2, .34, .34, h, IRONL)
     for k in (h, h * .55):
         beam((a.x, a.y, z + k), (b.x, b.y, z + k), .28, IRONL)
+    along = (b - a).normalized()
+    for i in range(n):                                        # snow that lies along the top rail
+        p = a.lerp(b, (i + .5) / n)
+        long = (b - a).length / n * (.95 if i % 3 else .7)
+        block(p.x, p.y, z + h + .36, long if abs(along.x) > .5 else .66, .66 if abs(along.x) > .5 else long, .48 + .14 * (i % 2), SNOW)
 
 
 def lower_room():
@@ -108,25 +118,24 @@ def stilts():
     for sx in (-1, 1):
         for sy in (-1, 1):
             x, y = sx * 26, sy * 17
-            block(x, y, 11.3, 3.0, 3.0, 22.0, "agrey:coat", .45)
-            for z in (4.5, 11, 17.5):
-                block(x, y, z, 3.4, 3.4, .7, IRON, .14)
-            block(x, y, 1.1, 4.4, 4.4, 2.4, CONC, .5)
-            pad(x, y, 2.25, 4.4, 4.4, .9, 60, int(sx * 3 + sy + 8), sag=False)
-            drift(x, y, 6.0, 6.0, 1.3, 70, int(sx * 5 + sy + 17))
-            icicles((x - 1.6, y - 1.6, 17.3), (x + 1.6, y - 1.6, 17.3), 3, 1.2, .18, int(sx + sy + 4))
+            block(x, y, 11.3, 4.2, 4.2, 22.0, "agrey:coat", .7)
+            block(x, y, 12.0, 4.8, 4.8, 1.0, IRON, .14)
+            block(x, y, 2.0, 5.8, 5.8, 4.2, CONC, .9)
+            pad(x, y, 4.1, 5.8, 5.8, 1.3, 70, int(sx * 3 + sy + 8), sag=True, lumps=2)
+            drift(x, y, 8.0, 8.0, 1.8, 56, int(sx * 5 + sy + 17))
+            icicles((x - 2.2, y - 2.3, 11.5), (x + 2.2, y - 2.3, 11.5), 3, 1.8, .26, int(sx + sy + 4))
     for sx in (-1, 1):                                        # crosses on the sides, over everybody's head
         x = sx * 26
-        beam((x, -17, 10.5), (x, 17, 21.6), .8, IRON)
-        beam((x, 17, 10.5), (x, -17, 21.6), .8, IRON)
-        beam((x, -17, 11), (x, 17, 11), .7, IRON)
+        beam((x, -17, 10.5), (x, 17, 21.6), 1.3, IRON)
+        beam((x, 17, 10.5), (x, -17, 21.6), 1.3, IRON)
+        beam((x, -17, 11), (x, 17, 11), 1.1, IRON)
     for sy in (-1, 1):
         y = sy * 17
         for s in (-1, 1):
-            beam((s * 26, y, 11.5), (s * 14, y, 21.8), .9, IRON)
-            beam((s * 2, y, 21.8), (s * 14, y, 13.5), .9, IRON)
-            beam((s * 14, y, 21.8), (s * 14, y, 13), .8, IRON)
-        beam((-26, y, 13.3), (26, y, 13.3), .75, IRON)
+            beam((s * 26, y, 11.5), (s * 14, y, 21.8), 1.4, IRON)
+            beam((s * 26, y, 21.8), (s * 14, y, 12.6), 1.4, IRON)
+            beam((s * 14, y, 21.8), (s * 14, y, 12.6), 1.2, IRON)
+        beam((-26, y, 12.6), (26, y, 12.6), 1.2, IRON)
     for x in (-8, 8):                                         # the room carries the middle of the deck
         for y in (-8, 8):
             block(x, y, 17.4, 1.2, 1.2, 9.6, IRONL, .2)
@@ -149,11 +158,11 @@ def deck():
     rail((30.3, -18.4), (30.3, 21.3), 23.3)
     rail((-30.3, 21.3), (30.3, 21.3), 23.3)
     for i in range(11):
-        drift(-28 + i * 5.5 + (7 if i == 6 else 0), -17.6, 4.8, 2.2, .6, 38, 100 + i, 23.2)
+        drift(-28 + i * 5.5 + (7 if i == 6 else 0), -17.6, 4.8, 2.2, .6, 27, 100 + i, 23.2)
     for x, y in ((-29, -8), (-29, 6), (-29, 18), (29, -4), (29, 12), (-14, 20), (6, 20), (22, 20)):
         drift(x, y, 3.4, 4.4, .9, 60, int(x + y + 60), 23.2)
     for i, (a, b) in enumerate((((-30.2, -18.9, 21.8), (2, -18.9, 21.8)), ((11, -18.9, 21.8), (30.2, -18.9, 21.8)), ((31.0, -17, 21.8), (31.0, 20, 21.8)), ((-31.0, -17, 21.8), (-31.0, 20, 21.8)))):
-        icicles(a, b, int(abs(b[0] - a[0] + b[1] - a[1]) / 2.6), 2.0, .26, 30 + i)
+        icicles(a, b, int(abs(b[0] - a[0] + b[1] - a[1]) / 1.9), 2.6, .34, 30 + i)
 
 
 def stairs():
@@ -164,11 +173,12 @@ def stairs():
         block(p.x, p.y, p.z, 1.5, 3.7, .32, IRONL)
         block(p.x + .1, p.y, p.z + .24, 1.2, 3.1, .18, SNOW)
     for y in (-22.0, -18.3):
-        beam((top.x - .4, y, top.z - .2), (foot.x + .4, y, foot.z - .2), .45, IRON, .9)
+        beam((top.x - .4, y, top.z - .2), (foot.x + .4, y, foot.z - .2), .7, IRON, 1.5)
         for i in range(6):
             p = top.lerp(foot, i / 5)
-            block(p.x, y, p.z + 1.6, .24, .24, 3.2, IRONL)
-        beam((top.x, y, top.z + 3.1), (foot.x, y, foot.z + 3.1), .3, IRONL)
+            block(p.x, y, p.z + 1.6, .45, .45, 3.2, IRONL)
+        beam((top.x, y, top.z + 3.1), (foot.x, y, foot.z + 3.1), .55, IRONL)
+        beam((top.x, y, top.z + 3.55), (foot.x, y, foot.z + 3.55), .5, SNOW, .3)
     block(5.0, -19.4, 22.9, 3.0, 3.4, .5, IRON)
     block(28.6, -20.2, .35, 3.0, 3.8, .7, CONC, .2)
     drift(28.8, -20.2, 4.0, 3.5, .7, 60, 44)
@@ -176,29 +186,29 @@ def stairs():
 
 def radome(x, y, z):
     """The white dome of the radar on its round tower."""
-    lathe([(6.2, 0), (6.2, .6), (5.2, .8), (5.2, 4.6), (5.8, 4.8), (5.8, 5.4), (0, 5.4)], [IRON, IRON, RED, IRON, IRON, IRON], (x, y, z), n=16)
+    lathe([(6.2, 0), (6.2, .6), (5.2, .8), (5.2, 3.0), (5.8, 3.2), (5.8, 3.8), (0, 3.8)], [IRON, IRON, RED, IRON, IRON, IRON], (x, y, z), n=16)
     for i in range(8):
         a = i * pi / 4 + pi / 8
-        with at((x + 5.2 * cos(a), y + 5.2 * sin(a), z + 2.6), (0, 0, math.degrees(a) + 90)):
+        with at((x + 5.2 * cos(a), y + 5.2 * sin(a), z + 1.9), (0, 0, math.degrees(a) + 90)):
             block(0, -.08, 0, 2.0, .24, 1.7, GREY)
             block(0, -.22, 0, 1.55, .1, 1.3, "g_warm")
     ring_r = 6.3
     for i in range(20):
         a, b = i * pi / 10, (i + 1) * pi / 10
-        block(x + ring_r * cos(a), y + ring_r * sin(a), z + 6.3, .22, .22, 1.9, IRONL)
-        beam((x + ring_r * cos(a), y + ring_r * sin(a), z + 7.2), (x + ring_r * cos(b), y + ring_r * sin(b), z + 7.2), .24, IRONL)
-    lathe([(0, 5.4), (6.4, 5.4), (6.4, 5.8), (0, 5.8)], IRON, (x, y, z), n=20)
-    ico((x, y, z + 10.2), 5.9, "awhite:coat", 3, 0, .6, (0, 0, 8), 1, True)
-    ico((x, y, z + 14.8), (3.4, 3.4, 1.3), SNOW, 2, .1, 1.0, angle=75)
+        block(x + ring_r * cos(a), y + ring_r * sin(a), z + 4.7, .22, .22, 1.9, IRONL)
+        beam((x + ring_r * cos(a), y + ring_r * sin(a), z + 5.6), (x + ring_r * cos(b), y + ring_r * sin(b), z + 5.6), .24, IRONL)
+    lathe([(0, 3.8), (6.4, 3.8), (6.4, 4.2), (0, 4.2)], IRON, (x, y, z), n=20)
+    ico((x, y, z + 9.6), 6.8, "awhite:coat", 3, 0, .6, (0, 0, 8), 1, True)
+    ico((x, y, z + 15.0), (3.6, 3.6, 1.2), SNOW, 2, .1, 1.0, angle=75)
 
 
 def station():
     stilts()
     lower_room()
     deck()
-    red_module(-28.5, -10, -14, 13, 23.2, 34.2, windows=(-23.8, -18.6, -13.6), sides=2, back=3, snowtris=440, seed=2)
-    red_module(-9.6, 13, -16.2, 12, 23.2, 35.4, windows=(-5.6, 9.0), sides=1, back=3, door=2.0, snowtris=440, seed=3)
-    red_module(13.4, 28.0, -13, 15, 23.2, 33.4, windows=(17.4, 23.6), sides=2, back=2, snowtris=340, seed=4)
+    red_module(-28.5, -10, -14, 13, 23.2, 34.2, windows=(-22.6, -15.4), sides=2, back=3, snowtris=300, seed=2)
+    red_module(-9.6, 13, -16.2, 12, 23.2, 35.4, windows=(-5.6, 9.0), sides=1, back=3, door=2.0, snowtris=300, seed=3)
+    red_module(13.4, 28.0, -13, 15, 23.2, 33.4, windows=(17.4, 23.6), sides=2, back=2, snowtris=260, seed=4)
     # the radar tower stands on the middle module, the grey observation room beside it
     radome(6.5, -1.0, 36.0)
     block(-9.5, 1.5, 39.1, 15, 15, 5.6, "agrey:coat", .25)
@@ -208,7 +218,7 @@ def station():
         with at((-9.5 + s * 7.5, 1.5, 0), (0, 0, 90 * s)):
             window(0, 38.0, 4.0, 2.4, IRON, 0, sill=False, cross=(2, 0))
     block(-9.5, 1.5, 42.1, 16, 16, .45, IRON)
-    pad(-9.5, 1.5, 42.3, 15.6, 15.6, 1.2, 380, 9)
+    pad(-9.5, 1.5, 42.3, 15.6, 15.6, 1.2, 300, 9)
     icicles((-17.2, -6.4, 42.0), (-1.8, -6.4, 42.0), 11, 1.4, .22, 12)
     block(20.5, 2, 35.6, 7, 9, 3.2, "agrey:coat", .25)
     pad(20.5, 2, 37.2, 7.4, 9.4, .9, 180, 14)
@@ -244,12 +254,12 @@ def station():
         lathe([(0, 0), (1.3, 0), (1.45, .25), (1.3, .55), (1.3, 2.4), (1.45, 2.7), (1.3, 3.4), (0, 3.4)], [m, IRON, IRON, m, IRON, m, m], (x, y, 0), n=10)
         ico((x, y, 3.4), (1.1, 1.1, .5), SNOW, 1, .15, 1, angle=70)
     for x, y, w, d in ((-12.8, -13.4, 6, 4), (10.5, -13.2, 7, 3.6), (-14, 6, 5, 8), (14.2, 4, 5, 10), (-6, 14.6, 9, 4.6), (7, 14.4, 8, 4)):
-        drift(x, y, w, d, 1.2, 110, int(x * 3 + y + 200))
+        drift(x, y, w, d, 1.2, 36, int(x * 3 + y + 200))
 
 
 def mast():
     """A tapering lattice mast in red and white with three dishes and a red lamp on top."""
-    H, B, T = 52.0, 3.5, .85
+    H, B, T = 52.0, 3.75, 1.1
     def corner(i, z):
         k = B + (T - B) * z / H
         return Vector((((-1, -1), (1, -1), (1, 1), (-1, 1))[i][0] * k, ((-1, -1), (1, -1), (1, 1), (-1, 1))[i][1] * k, z))
@@ -260,28 +270,28 @@ def mast():
     for i, (a, b) in enumerate(zip(zs, zs[1:])):
         m = "abred:coat" if i % 3 != 1 else "awhite:coat"
         for c in range(4):
-            beam(corner(c, a), corner(c, b), .42, m)
-            beam(corner(c, a), corner((c + 1) % 4, b), .2, m)
-            beam(corner(c, b), corner((c + 1) % 4, b), .26, m)
+            beam(corner(c, a), corner(c, b), .85, m)
+            beam(corner(c, a), corner((c + 1) % 4, b), .46, m)
+            beam(corner(c, b), corner((c + 1) % 4, b), .55, m)
     for c in range(4):
         p = corner(c, 2)
         block(p.x * 1.06, p.y * 1.06, 1.15, 1.9, 1.9, 2.4, CONC, .35)
         ico((p.x * 1.06, p.y * 1.06, 2.35), (1.25, 1.25, .65), SNOW, 1, .16, 1, angle=75, seed=c)
-        drift(p.x * 1.12, p.y * 1.12, 2.3, 2.3, .6, 50, c + 2)
+        drift(p.x * 1.04, p.y * 1.04, 2.2, 2.2, .6, 50, c + 2)
     block(0, 0, H + .15, 2.8, 2.8, .35, IRON)
     pad(0, 0, H + .28, 2.6, 2.6, .5, 50, 6, sag=False)
-    beam((0, 0, H), (0, 0, 55.6), .42, IRON)
-    block(0, 0, 55.9, 1.5, 1.5, .4, IRON)
-    ico((0, 0, 56.8), .9, "g_red", 1)
-    lathe([(.75, 0), (.55, .45), (0, .55)], IRON, (0, 0, 57.3), n=6)
-    for x, z, a, r in ((2.6, 43, 30, 2.1), (2.9, 35, 55, 2.0), (-2.6, 39, -40, 1.7)):
-        with at((x, -1.2, z), (90, 0, a)):
-            lathe([(0, 0), (r * .6, .2), (r, .7), (r * 1.04, .9), (r * .9, .85), (0, .35)], "awhite:coat", n=14)
-            beam((0, 0, .3), (0, 0, 1.8), .2, IRON)
-            ico((0, 0, 1.8), .28, "abred:coat", 1)
-            beam((0, 0, -.1), (0, 0, -1.0), .4, IRON)
+    beam((0, 0, H), (0, 0, 54.6), .9, IRON)
+    lathe([(0, 0), (1.6, 0), (1.6, .5), (0, .5)], IRON, (0, 0, 54.2), n=10)
+    ico((0, 0, 55.9), (1.7, 1.7, 1.9), "g_red", 2, angle=50)
+    for x, z, a, r in ((1.5, 44.5, 22, 2.8), (-1.5, 35.5, -28, 2.9)):
+        with at((x, -1.7, z), (90, 0, a)):
+            lathe([(0, 0), (r * .6, .25), (r, .9), (r * 1.05, 1.15), (r * .9, 1.05), (0, .4)], "awhite:coat", n=16)
+            lathe([(r * 1.07, .9), (r * 1.09, 1.2), (r * .97, 1.2)], IRON, n=16)
+            beam((0, 0, .3), (0, 0, 2.2), .3, IRON)
+            ico((0, 0, 2.2), .5, "abred:coat", 1)
+            beam((0, 0, -.1), (0, 0, -1.2), .7, IRON)
         k = B + (T - B) * z / H
-        beam((x, -1.0, z), (math.copysign(k, x), -k, z), .35, IRON)
+        beam((x, -1.2, z), (math.copysign(k, x), -k, z), .55, IRON)
     for z in (20.0, 31.0):
         icicles((-2.2, -2.3, z), (2.2, -2.3, z), 4, 1.0, .16, int(z))
     for z, s in ((zs[3], 1), (zs[6], -1)):

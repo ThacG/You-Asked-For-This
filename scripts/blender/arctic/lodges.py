@@ -199,7 +199,7 @@ def big_igloo():
 LOGS = ["alog:beam", "awood:beam", "awood:beam", "awoodL:beam"]
 
 
-def roof_side(s, eave=18.2, z0=15.9, z1=25.2, d=30.0):
+def roof_side(s, eave=18.2, z0=15.9, z1=25.2, d=30.8):
     """One slope of the cabin roof with its boards, the thick snow on it and icicles at the eave."""
     long = math.hypot(eave, z1 - z0)
     a = math.degrees(math.atan2(z1 - z0, eave))
@@ -210,7 +210,7 @@ def roof_side(s, eave=18.2, z0=15.9, z1=25.2, d=30.0):
         beam((s * eave, y, z0 - .35), (0, y, z1 - .35), .9, WOODD, 1.0)
     pad(cx, 0, cz + .1, long - .2, d - .1, 1.75, 320, 20 + int(s), (0, s * a, 0), lumps=14)
     icicles((s * (eave - .35), -d / 2, z0 - .4), (s * (eave - .35), d / 2, z0 - .4), 12, 2.0, .34, 9 + int(s))
-    icicles((0, -d / 2 - .95, z1 - .6), (s * eave, -d / 2 - .95, z0 - .6), 8, 2.3, .34, 14 + int(s))
+    icicles((0, -d / 2 - .1, z1 - .6), (s * eave, -d / 2 - .1, z0 - .6), 6, 3.0, .42, 14 + int(s))
 
 
 def parcel_cabin():
@@ -218,26 +218,34 @@ def parcel_cabin():
     zs = [R * .92 + i * 1.98 for i in range(8)]
     for i, z in enumerate(zs):
         for s in (-1, 1):
+            front_ = not (s > 0 and 2 <= i < 6)                  # the right side of the front is a wide hatch over a counter
             log((s * 17.9, -15.9, z), (s * 17.9, 15.9, z), R, pick(LOGS), n=6)
-            log((s * 7.0, -15.0, z + .5 if i < 7 else z), (s * 18.95, -15.0, z + .5 if i < 7 else z), R, pick(LOGS), n=7)
+            if front_:
+                log((s * 7.0, -14.4, z + .5 if i < 7 else z), (s * 18.95, -14.4, z + .5 if i < 7 else z), R, pick(LOGS), n=7)
         log((-18.95, 15.0, z + .5 if i < 7 else z), (18.95, 15.0, z + .5 if i < 7 else z), R, pick(["awoodD:beam", "awoodD:beam", "awood:beam"]), cap=False, n=6)
     block(0, 15.0, 8, 35.6, .9, 16, WOODD)                    # nothing shines through between the logs
-    block(0, 13.9, 8, 34.0, .2, 16, "awoodL:planks", 0)          # pale boards inside, so the room reads as warm
+    block(0, 13.9, 8, 34.0, .2, 16, "awoodW:planks", 0)          # pale boards inside, so the room reads as warm
     for s in (-1, 1):
         block(s * 17.9, 0, 8, .9, 30, 16, WOODD)
-        block(s * 12.4, -15.0, 8, 10.6, .9, 16, WOODD)
-        block(s * 16.7, -.2, 8, .2, 28.2, 16, "awoodL:planks", 0)
+        if s < 0:
+            block(s * 12.4, -14.4, 8, 10.6, .9, 16, WOODD)
+        else:
+            block(12.4, -14.4, 2.0, 10.6, .9, 4.0, WOODD)
+            block(12.4, -14.4, 14.6, 10.6, .9, 2.8, WOODD)
+            block(12.4, -14.6, 4.2, 10.4, 2.0, .5, "awoodL:beam", .1)
+        block(s * 16.7, -.2, 8, .2, 28.2, 16, "awoodW:planks", 0)
         # the timber frame of the open front
-        block(s * 7.55, -15.2, 6.0, 1.3, 2.4, 12.0, "awoodL:beam", .2)
-        beam((s * 7.0, -15.6, 8.4), (s * 3.6, -15.6, 12.4), .9, "awoodL:beam")
-        block(s * 7.55, -15.1, .5, 2.0, 2.4, 1.0, CONC, .2)
-    log((-18.95, -15.2, 13.2), (18.95, -15.2, 13.2), 1.2, "awoodL:beam")
-    log((-18.95, -15.0, 15.4), (18.95, -15.0, 15.4), 1.0, pick(LOGS))
+        block(s * 7.55, -14.7, 6.0, 1.3, 2.2, 12.0, "awoodL:beam", .2)
+        beam((s * 7.0, -15.0, 8.4), (s * 3.6, -15.0, 12.4), .9, "awoodL:beam")
+        block(s * 7.55, -14.8, .5, 2.0, 2.4, 1.0, CONC, .2)
+    log((-18.95, -14.7, 13.2), (18.95, -14.7, 13.2), 1.2, "awoodL:beam")
+    log((-18.95, -14.4, 15.4), (18.95, -14.4, 15.4), 1.0, pick(LOGS))
     # gables, boards behind and a truss of beams in front
-    for y, front in ((-14.6, True), (14.9, False)):
+    for y, front in ((-12.4, True), (14.9, False)):
         def top(x):
             return 25.0 - abs(x) / 19.0 * 9.0
-        plankfill(-18.0, 18.0, 16.0, 25.2, y, .5, 2.0, top)
+        if not front:                                             # the front gable is an open truss
+            plankfill(-18.0, 18.0, 16.0, 25.2, y, .5, 2.0, top)
         if front:
             beam((-13, y - .7, 17.6), (13, y - .7, 17.6), .9, "awoodL:beam")
             beam((0, y - .7, 17.6), (0, y - .7, 24.4), .9, "awoodL:beam")
@@ -257,12 +265,21 @@ def parcel_cabin():
             block(10.5 + dx * 1.3 + u(-.08, .08), 4.5 + dy * 1.3 + u(-.08, .08), z, 2.3, 2.3, 1.24, pick([ROCK, ROCKD, "astone:sett"]), 0, (0, 0, u(-5, 5)))
     block(10.5, 4.5, 26.6, 5.4, 5.4, .45, "astoneD:sett", .12)
     pad(10.5, 4.5, 26.6, 5.2, 5.2, .5, 70, 3, sag=False)
-    window(-12.4, 4.6, 4.6, 4.8, "awoodL:beam", -16.0, sill=False)
-    block(-12.4, -16.1, 4.1, 5.8, .6, .35, "awoodL:beam")
-    pad(-12.4, -16.1, 4.25, 5.4, .6, .4, 40, 2, sag=False)
-    lantern(9.6, -15.85, 7.4, .85)
-    beam((9.6, -15.4, 9.3), (9.6, -16.2, 9.3), .22, IRON)
+    window(-12.4, 4.6, 4.6, 4.8, "awoodL:beam", -15.4, sill=False)
+    block(-12.4, -15.5, 4.1, 5.8, .6, .35, "awoodL:beam")
+    pad(-12.4, -15.5, 4.25, 5.4, .6, .4, 40, 2, sag=False)
+    for x, y, z, w, h in ((10.0, -13.6, 4.4, 2.8, 2.6), (13.6, -13.7, 4.4, 3.4, 3.0), (13.4, -13.7, 7.4, 2.4, 2.2)):          # parcels waiting on the counter
+        parcel(x, y, z, w, 2.4, h, pick(["akraft:paper", "akraftD:paper"]), pick(["aribR:cloth", "aribG:cloth"]), u(-9, 9))
     cabin_inside()
+    for i in range(15):                                      # a string of little lamps along the front beam
+        x = -16.1 + i * 2.3
+        lathe([(0, -.42), (.4, 0), (0, .42)], "g_warm", (x, -16.0, 11.95 - .25 * (i % 2)), n=4)
+    for y_, z_ in ((-12.6, 9.4),):                             # a lamp in the hatch
+        beam((12.4, y_, 13.4), (12.4, y_, z_ + 1.2), .14, IRON)
+        lathe([(1.4, 0), (.5, .8), (0, 1.2)], IRON, (12.4, y_, z_), n=8)
+        ico((12.4, y_, z_ - .1), (.85, .85, .7), "g_warm", 1)
+    for w, z in ((24.0, 17.3), (15.0, 19.9), (7.0, 22.3)):          # pale boards at the back of the open gable
+        block(0, 14.3, z, w, .2, 2.5, "awoodW:planks", 0)
     for i, (x, y, w, d, h) in enumerate(((-13, -14.6, 8, 2.6, 1.6), (13.5, -14.6, 8, 2.6, 1.5), (-16.5, -4, 3.6, 10, 1.5), (16.5, 5, 3.6, 11, 1.6), (-16.5, 11, 3.6, 8, 1.8), (-6, 14.6, 13, 2.6, 1.6), (9, 14.6, 12, 2.6, 1.5))):
         drift(x, y, w, d, h, 90, 60 + i)
 
@@ -291,19 +308,22 @@ def cabin_inside():
     block(0, -15.3, .12, 13.6, 2.2, .12, "awoodL:planks")
     ribbons = ["aribR:cloth", "aribR:cloth", "aribG:cloth", "agold:shiny"]
     # the packing table in the middle of the back, shelves full of parcels above it
-    table(-4, 10.5, 13, 4.4, 4.0)
-    parcel(-8, 10.5, 4.25, 3.0, 2.6, 2.2, turn=12, ribbon="aribG:cloth")
-    parcel(-2.8, 10.2, 4.25, 2.4, 2.4, 1.7, turn=-20, bow=False)
-    log((-6.4, 9.2, 4.65), (-.4, 9.0, 4.65), .55, "aribR:paper", "akraft:paper")
-    for z in (8.0, 11.2):
-        block(1.0, 13.5, z, 27, 2.0, .4, WOODL)
-        for x in (-12.4, -5.0, 2.4, 9.8, 14.4):
-            block(x, 14.1, z - .8, .4, .8, 1.3, WOODD)
-        x = -10.8
-        while x < 13:
-            w = u(1.5, 2.7)
-            parcel(x + w / 2, 13.4, z + .2, w, 1.6, u(1.2, 2.2), pick(["akraft:paper", "akraftD:paper", "akraft:paper"]), pick(ribbons), u(-7, 7), rnd.random() < .35)
-            x += w + u(2.2, 3.6)
+    table(0, 10.7, 13, 3.8, 3.6)                                # the packing bench faces the open front
+    block(0, 8.8, 1.9, 9.0, 1.1, .45, "awoodW:planks", .1)
+    for x in (-3.8, 3.8):
+        block(x, 8.8, .9, .5, .9, 1.7, WOODD)
+    parcel(-4.2, 10.7, 3.85, 3.2, 2.8, 2.4, turn=12, ribbon="aribG:cloth")
+    parcel(.2, 10.5, 3.85, 2.6, 2.6, 2.0, turn=-20)
+    log((2.6, 10.1, 4.4), (6.4, 9.9, 4.4), .55, "aribR:paper", "akraft:paper")
+    for z in (7.0, 10.2):
+        block(0, 13.0, z, 22, 1.7, .4, "awoodW:planks")
+        for x in (-10.4, -3.6, 3.6, 10.4):
+            block(x, 13.5, z - .8, .4, .8, 1.3, WOODD)
+        x = -10.0
+        while x < 9:
+            w = u(1.9, 2.8)
+            parcel(x + w / 2, 12.9, z + .2, w, 1.5, u(1.6, 2.5), pick(["akraft:paper", "akraftD:paper", "akraft:paper"]), pick(ribbons), u(-7, 7), rnd.random() < .25)
+            x += w + u(1.1, 1.9)
     # a rack of wrapping paper on the right, parcels and sacks on the floor at the sides
     for i, (z, m) in enumerate(((1.0, "aribR:paper"), (2.5, "aribG:paper"), (4.0, "agold:paper"), (5.5, "akraft:paper"))):
         for dy in (-.0,):
@@ -315,14 +335,12 @@ def cabin_inside():
     parcel(13.6, -2.8, 3.45, 2.6, 2.4, 1.3, turn=30)
     for x, y, w, h, t, r in ((-14.6, 2, 3.4, 3.0, 8, "aribR:cloth"), (-14.4, 9.0, 3.6, 3.4, -8, "aribR:cloth")):
         parcel(x, y, .15, w, w * .9, h, pick(["akraft:paper", "akraftD:paper"]), r, t)
-    for x in (-4.2, 4.2):                                      # two lamps in the open front, high over every head
-        beam((x, -14.9, 12.4), (x, -14.9, 11.2), .16, IRON)
-        lathe([(1.5, 0), (.5, .9), (.2, 1.3), (0, 1.3)], IRON, (x, -14.9, 10.1), n=10)
-        ico((x, -14.9, 10.05), (.75, .75, .6), "g_warm", 1)
-    for x in (-9, 9):
-        beam((x, -2, 16.4), (x, -2, 12.8), .14, IRON)
-        lathe([(1.5, 0), (.5, .9), (.2, 1.3), (0, 1.3)], IRON, (x, -2, 11.6), n=10)
-        ico((x, -2, 11.55), (.6, .6, .5), "g_warm", 1)
+    for y in (-13.8, -9.0, 6.0):                                # tie beams that carry the lamps
+        log((-18.4, y, 16.4), (18.4, y, 16.4), .4, WOODD, n=5)
+    for x, y, z in ((-4.2, -13.8, 10.0), (4.2, -13.8, 10.0), (0, -9.0, 19.0), (0, 6.0, 11.2), (-12.5, -9, 10.4), (12.5, -9, 10.4)):          # big warm lamps
+        beam((x, y, 16.4), (x, y, z + 1.3), .16, IRON)
+        lathe([(1.7, 0), (.6, 1.0), (.2, 1.4), (0, 1.4)], IRON, (x, y, z), n=8)
+        ico((x, y, z - .15), (1.0, 1.0, .8), "g_warm", 1)
     for x in (-9, 0, 9):
         log((x, -14.6, 16.0), (x, 14.6, 16.0), .55, WOODD)
 

@@ -4,8 +4,8 @@ import tones
 
 tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("asnow", "E6F0FC", "snow"), ("asnowB", "CFE2F6", "snow"), ("asnowS", "A9C4E2", "snow"), ("asnowW", "F1C98E", "snow"), ("asnowW2", "E5B06A", "snow"),
-    ("aice", "8CC9EA", "glazeL"), ("aiceL", "C9EBFA", "glazeL"), ("aiceD", "58A3D4", "glazeL"), ("aiceX", "2F7AB8", "glazeL"),
-    ("awood", "8A5A36", "woodM"), ("awoodD", "55341F", "woodD"), ("awoodL", "B47C4A", "woodL"), ("alog", "9C643A", "woodM"), ("aend", "D2A86E", "woodL"),
+    ("aice", "8CC9EA", "glazeL"), ("aiceL", "C9EBFA", "glazeL"), ("aiceD", "3C86C4", "glazeL"), ("aiceX", "2F7AB8", "glazeL"),
+    ("awood", "8A5A36", "woodM"), ("awoodD", "55341F", "woodD"), ("awoodL", "B47C4A", "woodL"), ("awoodW", "E0A45E", "woodL"), ("alog", "9C643A", "woodM"), ("aend", "D2A86E", "woodL"),
     ("ared", "B23A2E", "red"), ("aredD", "7C2A23", "darkred"), ("aorange", "E2691F", "orange"), ("aorangeD", "AE4A14", "orange"),
     ("awhite", "E4E2DC", "white"), ("agrey", "9CA2AA", "gunmetal"), ("airon", "3A3D44", "charcoal"), ("aironL", "777C86", "gunmetal"), ("asteel", "B4BAC2", "steel"),
     ("astone", "7B7B82", "stone"), ("astoneD", "55565E", "stoneD"), ("aconc", "9B9A96", "stone"), ("arock", "7E848E", "stone"), ("arockD", "5C616B", "stoneD"),
