@@ -18,11 +18,11 @@ Ten places were built before there was a quality gate. They got 5.5 to 7 because
 | 2 | Castle, done | 8.6 | [A](../../assets/previews/Concept_Castle_A.png), 9.2 | Open land inside a ring wall with gatehouse, moat and corner towers. The keep is the landmark, its ground floor can be entered |
 | 3 | Circus, done | 8.6 | [A](../../assets/previews/Concept_Circus_A.png), 9.4 | Open fairground around one big top with a ring inside, carousel, ferris wheel and caravans |
 | 4 | Museum, done | 8.3 | [A](../../assets/previews/Concept_Museum_A.png), 9.3 | Rooms stay. A great hall with a glass roof, the dinosaur, a whale and a gallery to look at |
-| 5 | Prison | 6 | Older picture | Rooms stay. A cell block over three floors to look at, one watch tower |
-| 6 | Station | 6.5 | Older picture | Rooms stay. A hall with a window wall onto a planet |
+| 5 | Prison | 6 | Older picture | See [four halls](#four-halls-prison-station-school-hospital) |
+| 6 | Station | 6.5 | Older picture | See four halls |
 | 7 | Mansion | 6.5 | Older picture | Rooms stay, brighter. An entrance hall with a double staircase and a chandelier |
-| 8 | School | 6 | Older picture | Rooms stay, fuller. A gym with stage and basketball hoops, worn lockers |
-| 9 | Hospital | 6 | Older picture | Rooms stay, fuller. A round reception with a glass dome and a helicopter on the roof |
+| 8 | School | 6 | Older picture | See four halls |
+| 9 | Hospital | 6 | Older picture | See four halls |
 | 10 | Backrooms | 6.5 | Older pictures | Better surfaces only. The emptiness is what it is about |
 | 11 | Supermarket, capsule | 7, 7.5 | Older pictures | Outer walls of the shop, wear on metal and paint in the capsule |
 
@@ -149,3 +149,27 @@ From the [sheet](../../assets/previews/Concept_Museum_Models1.png), rated 9.1. W
 | PaintingLarge, PaintingSmall | 9 x 0.8 x 7, 5 x 0.7 x 6 | 800 | Our own pictures, never a known painting |
 | LeatherBench, RopeBarrier, PalmPot, BrassWallLamp, CoatRack, PostcardRack, ToyShelf, MarbleBust | 3 to 9 | 1,500 | |
 | LaserFrame | 14 x 3 x 13 | 3,000 | The beams belong to the game, not to the model |
+
+## Four halls: prison, station, school, hospital
+
+These four stay buildings from the maze and keep their special rule, their items and their small rooms. What they lack is one tall room that says where you are. As in the museum and the hotel, the hall of 80 by 80 studs, 44 high, becomes that room, in every seed. Each hall has a landmark, a gallery 12 up with two ways down, one thing that falls, and one small rule of its own.
+
+| Place | The hall | Landmark | Its own small rule | What falls |
+| --- | --- | --- | --- | --- |
+| Prison | A cell block on three floors around a yard, orange doors, morning light through high barred windows | A round watch tower in the middle with a searchlight | The searchlight walks around the hall. Whoever stands in it for a second sets off the horn, 130 studs. Its lever in the tower turns it off for 30 seconds. It also blinds hunters for 2 seconds | The lamp of the tower |
+| Station | An observation deck, one wall all of glass with a ringed planet and passing rocks behind it | A green reactor column that goes through all floors | When the hall loses its gravity, people float up to the gallery. Grip bars along the glass pull them along | A satellite that hangs from the ceiling |
+| School | A gym with a stage, wall bars, climbing ropes and two baskets | The stage with its curtain and a big papier-mâché dinosaur | Balls lie around. A ball through a basket rings the break bell, and every hunter leaves for the yard for 8 seconds. Once a minute | The dinosaur |
+| Hospital | A round reception under a glass dome, white, mint and warm wood, tall plants | A red rescue helicopter on the glass roof, seen from below, and a giant heart model under it | The pneumatic post: put loot into a tube, press, and it lies in the rack beside the capsule door. One small thing every 20 seconds | The heart model, which bounces |
+
+### Models of the halls
+
+Width, depth and height in studs. Each hall gets its own picture and its own sheet in this order.
+
+**Prison:** GuardTower (18 x 18 x 34, 20,000, the lamp is a part of its own named Lamp), CellFront (13 x 2 x 12, 3,000, the door is a part named Door), CellInside (13 x 9 x 12, 3,000), CatwalkRail (10 x 1 x 4, 500), YardStair (9 x 22 x 12, 3,000), BarWindow (14 x 2 x 12, 1,500), MessTable (12 x 9 x 5, 3,000), WeightBench (9 x 7 x 6, 3,000), VisitBooth (16 x 6 x 10, 3,000), LaundryCart (7 x 5 x 6, 1,500), HornLamp (3 x 3 x 4, 800), TowerLever (3 x 2 x 6, 800).
+
+**Station:** ReactorColumn (18 x 18 x 44, 20,000), PlanetWindow (20 x 3 x 40, 3,000, four side by side), DeckRail (10 x 1 x 4, 500), DeckStair (9 x 22 x 12, 3,000), HangingSatellite (24 x 14 x 10, 8,000), HoloTable (11 x 11 x 5, 3,000), PilotDesk (14 x 6 x 7, 3,000), GreenShelf (9 x 4 x 11, 3,000), SleepPod (6 x 5 x 12, 3,000), SuitLocker (6 x 4 x 11, 3,000), PipeRun (10 x 4 x 5, 1,500), GripBar (10 x 1 x 2, 500).
+
+**School:** GymStage (44 x 18 x 24, 8,000), PaperDino (18 x 10 x 16, 8,000), BasketHoop (8 x 8 x 16, 1,500), WallBars (12 x 1.5 x 14, 1,500), ClimbRope (4 x 4 x 24, 500), Bleachers (24 x 10 x 9, 3,000), VaultingBox (7 x 4 x 5, 800), GymMat (9 x 5 x 1, 300), ScoreBoard (12 x 2 x 7, 1,500), TrophyCase (11 x 4 x 10, 3,000), GymLocker (9 x 3 x 10, 1,500), BallCart (6 x 5 x 6, 1,500).
+
+**Hospital:** RescueHelicopter (22 x 40 x 14, 20,000, rotors as a part named Rotor), GlassDome (80 x 80 x 16 in four quarters, 3,000 each), HeartModel (14 x 11 x 17, 8,000), RoundReception (26 x 26 x 6, 8,000), TubeStation (6 x 4 x 11, 3,000), WaitingSofa (14 x 5 x 5, 1,500), RoundPlanter (10 x 10 x 14, 3,000), WheelBed (5 x 11 x 6, 3,000), DripStand (3 x 3 x 9, 800), GlassRail (10 x 1 x 4, 500), WardDoor (12 x 2 x 12, 1,500), FloorSign (8 x 1 x 10, 800, pictures instead of words).
+
