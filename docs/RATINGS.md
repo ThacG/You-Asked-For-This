@@ -17,15 +17,15 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 23 | 7.5 | 12 | 2 | 0 |
+| [Places](#places) | 20 | 7.8 | 13 | 0 | 0 |
 | [Characters](#characters) | 73 | 8.2 | 71 | 0 | 0 |
-| [Models](#models) | 956 | 7.5 | 459 | 80 | 37 |
+| [Models](#models) | 868 | 7.7 | 455 | 57 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 231 | 8.7 | 220 | 6 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
-| [Concept art](#concept-art) | 91 | 9.0 | 91 | 0 | 0 |
+| [Concept art](#concept-art) | 92 | 9.0 | 92 | 0 | 0 |
 
 ## Make these again first
 
@@ -36,8 +36,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **3** | Shop Power Cut (sounds) | Codex: Lower the opening impact by 8 dB and shorten its boom to 200 ms. Add a steady electrical buzz before the failure, then five distinct relay clacks and fluorescent sputters spaced 250–550 ms apart. Remove a layer of hum with each shutdown until the room falls silent. |
 | **4** | Scorpion Nest (sounds) | Codex: Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz. |
 | **5** | Penguin Honk (sounds) | Codex: Remove 280 ms of leading silence. Lower the main call by four semitones, add a rough nasal throat layer 8 dB underneath and give the second note more presence. The smooth harmonics suggest a cartoon cackle. |
-| **5.5** | City (places) | good skyline and shop fronts, but it is made of square rooms and not of streets, and the towers are boxes |
-| **5.5** | Castle (places) | good stone and torch light, but a castle in name only: square yards, no gate, no keep, no height |
 | **5.6** | Room (sounds) | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. |
 | **5.8** | Room Graveyard (sounds) | Codex: Raise the wind bed by 8 dB and lower the call by 4 dB. Replace the sustained howl-like contour with two rounded owl hoots around 350–500 Hz, separated by 400 ms. Introduce gentle wind movement throughout. |
 | **5.8** | Sand Pour Loop (sounds) | Codex: Reduce the sharp crinkling peaks by 4–6 dB and narrow the level swings to about 3 dB. Add a continuous softer stream of grains striking stone around 500 Hz–3 kHz, occasional individual pebble ticks and a quiet 0.5-second stone-room reflection. Crossfade the loop over 400 ms. |
@@ -46,18 +44,15 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **5.5** | [Castle](../assets/previews/Place_Castle.jpg) | good stone and torch light, but a castle in name only: square yards, no gate, no keep, no height | first look |
-| **5.5** | [City](../assets/previews/Place_City.jpg) | good skyline and shop fronts, but it is made of square rooms and not of streets, and the towers are boxes | first look |
-| **6** | [Circus](../assets/previews/Place_Circus.jpg) | you know at once where you are, but there is no big tent with a ring to stand in | first look |
 | **6** | [Hospital](../assets/previews/Place_Hospital.jpg) | the models are good, the rooms are bare and the walls are plain | first look |
 | **6** | [Prison](../assets/previews/Place_Prison.jpg) | good walls and doors, no cell block over several floors that would make it a prison at first glance | first look |
 | **6** | [School](../assets/previews/Place_School.jpg) | clear and tidy, but bare. Few things in each room, and all lockers look new. | first look |
-| **6.5** | [Backrooms](../assets/previews/BackOffice_Hunter.jpg) | the yellow light and the emptiness work. The surfaces are flat from close by. | first look |
 | **6.5** | [Mansion](../assets/previews/Place_Mansion.jpg) | good wood and wallpaper, too dark to enjoy, no staircase as a landmark | first look |
 | **6.5** | [Station](../assets/previews/Place_Station.jpg) | clean and readable, but no view of space, which is the whole point of a space station | first look |
 | **7** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | the best of the older places: wet floor, red emergency light, full shelves. The outer walls are plain. | first look |
 | **7.5** | [Capsule](../assets/previews/Capsule_Docked.jpg) | full of detail and jokes, and you know it is yours. Metal and paint have no wear yet. | first look |
 | **8** | Hotel | marks of the independent review: flowers, rugs, papers and people of the picture are missing; lift corners square; lamp shades do not glow by themselves | gate |
+| **8.3** | [Backrooms](../assets/previews/Backrooms_Play1.jpg) | the lamps burn white where the picture has them pale yellow; carpet stains repeat every 20 studs | gate |
 | **8.3** | [Museum](../assets/previews/Place_Museum.jpg) | Green wallpaper instead of pale stone with arches, and the openings to the side rooms are plain rectangles without any trim. | gate |
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
 | **8.6** | Fair | the picture is fuller and warmer: lamp strings run along every fence and the stalls stand closer together | gate |
@@ -164,19 +159,6 @@ Average 5.4 · [picture](../assets/previews/sheets/Smash.jpg). Loose goods and w
 | **5.5** | Chunk Beam, Chunk Board, Chunk Box, Chunk Crate, Chunk Glass, Chunk Panel, Chunk Plank, Chunk Post, Chunk Screen, Chunk Sheet, Chunk Tile, Chunk Wall A, Chunk Wall B, Chunk Wall C, One Bottle, One Bread, One Can, One Can 2, One Cereal, One Cereal 2, One Duck, One Jar, One Milk, One Roll, One Soap, Wreck Counter, Wreck Crate, Wreck Desk, Wreck Display, Wreck Freezer, Wreck Fridge, Wreck Locker, Wreck Pallet, Wreck Rack, Wreck Rubble, Wreck Shelf, Wreck Shelf Low, Wreck Till |
 | **7** | One Chair, One Trolley |
 
-### Castle
-
-Average 5.9 · [picture](../assets/previews/sheets/Castle.jpg). Good shapes, flat colours without stone or wood grain
-
-| Mark | Models |
-| ---: | --- |
-| **3.5** | Hay Cart |
-| **4** | Arrow Slit, Battlement, Iron Brazier, Wall Torch |
-| **5** | Hay Bale, Supply Sacks, Training Dummy, Turret Top |
-| **6** | Archery Target, Banner Stand, Catapult Arm, Chain Hook, Knight Shield, Mantlet, Royal Banner |
-| **7** | Barrel Stack, Feast Table, King Statue, Market Stall, Smith Forge, Stocks, Stone Well, Weapon Rack |
-| **7.5** | Cannon Balls, Catapult, Throne Seat |
-
 ### Office
 
 Average 5.9 · [picture](../assets/previews/sheets/Office.jpg). Right proportions, one plain colour each. The colours come from the place.
@@ -186,30 +168,6 @@ Average 5.9 · [picture](../assets/previews/sheets/Office.jpg). Right proportion
 | **5** | One Binder, One Folder, One Paper, Wreck Office Counter, Wreck Office Desk, Wreck Table |
 | **6** | Cubicle Wall, File Boxes, Filing Cabinet, Filing Row, Meeting Table, Office Counter, Office Desk Bare, Office Plant, Office Rack, One Keyboard, One Mug, One Stapler, Waiting Chair, Wall Clock, Wall Notice, Wall Phone, Wall Socket, Wall Vent, Wet Spot Sign, Wreck Boxes, Wreck Cabinet, Wreck Copier, Wreck Cubicle, Wreck Filing, Wreck Rack IT |
 | **7** | Copier, Office Chair, Office Desk, Water Cooler |
-
-### City
-
-Average 6.2 · [picture](../assets/previews/sheets/City.jpg). Clear shapes, flat colours without dirt
-
-| Mark | Models |
-| ---: | --- |
-| **3.5** | Street Tree |
-| **4** | Tower A, Tower B, Tower C |
-| **5** | Parked Car, Parked Car B, Poster Wall, Shop Awning |
-| **6** | Aircon Box, Bus Stop, Cab Button, Cafe Table, Fire Escape, Park Bench, Sign Noodle, Sign Open, Street Lamp, Tunnel Gate |
-| **7** | Car Bus, Dumpster, Founder Statue, Hot Dog Cart, Mail Box, News Stand, Phone Booth, Road Barrier, Scaffold |
-| **7.5** | Car Police, Car Taxi, Car Van, Fire Hydrant, Traffic Cone, Trash Cans |
-
-### Circus
-
-Average 6.4 · [picture](../assets/previews/sheets/Circus.jpg). Colourful and clear, flat colours
-
-| Mark | Models |
-| ---: | --- |
-| **3** | Mask Pair |
-| **5** | Big Top, Bulb Arrow, Bulb Star, Pennants, Ring Block |
-| **6.5** | Ball Pyramid, Balloon Stand, Bleachers, Elephant Stool, Fire Hoop, Flag Top, Fun Mirror, High Striker, Prop Trunk, Ring Light, Show Poster, Show Poster B, Tightrope Pole |
-| **7.5** | Candy Cart, Carousel Horse, Circus Cannon, Clown Car, Game Stall, Lion Cage, Popcorn Cart, Ticket Booth, Wheel Top |
 
 ### Shop
 
@@ -309,6 +267,22 @@ Average 7.8
 | **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud |
 | **8.4** | Circus Treasure |
 
+### Finds
+
+Average 8.1
+
+| Mark | Models |
+| ---: | --- |
+| **7** | Find Quiet Room |
+| **7.6** | Task Parcel |
+| **7.7** | Find Secret Stair, Find Lion Lullaby |
+| **7.9** | Find Spoon Tunnel |
+| **8.1** | Task Box |
+| **8.2** | Find Crystal Ball, Find Cavern Hoard |
+| **8.3** | Find Laundry Chute, Find Actual Exit, Find Tea Leaves, Find Office Party, Task Clock |
+| **8.5** | Find Star Radar |
+| **8.9** | Task Bench |
+
 ### Arctic
 
 Average 8.2
@@ -388,21 +362,6 @@ Average 8.2
 | **8.6** | Wheel Back, Water Tank, Fan |
 | **8.8** | Farm Tractor, Wind Mill, Apple Tree |
 | **9.1** | Red Barn |
-
-### Finds
-
-Average 8.3
-
-| Mark | Models |
-| ---: | --- |
-| **7.9** | Find Spoon Tunnel |
-| **8** | Find Quiet Room |
-| **8.1** | Find Secret Stair, Task Box |
-| **8.2** | Find Crystal Ball, Task Parcel |
-| **8.3** | Find Laundry Chute, Find Tea Leaves, Find Lion Lullaby, Find Cavern Hoard |
-| **8.4** | Find Actual Exit, Find Office Party, Task Clock |
-| **8.6** | Find Star Radar |
-| **8.9** | Task Bench |
 
 ### Fair
 
@@ -915,6 +874,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
 | **8.8** | [Storage A](../assets/previews/Concept_Storage_A.png) | empty locker slots show a hand, a shelf outline would fit better | gate |
 | **8.8** | [ui/Party C2 Avatars](../assets/previews/ui/Concept_Party_C2_Avatars.png) | person 3 stands closer than the others | gate |
+| **8.9** | [Backrooms D](../assets/previews/Concept_Backrooms_D.png) | no furniture in it, which the game has from the older pictures | gate |
 | **8.9** | [Characters B](../assets/previews/Concept_Characters_B.png) | Coffee steam and splash touch the top edge; the diamond's glitter stars and the coffee drops hang in the air and have to be left out of the model | gate |
 | **8.9** | [Characters C](../assets/previews/Concept_Characters_C.png) | The far arm of the toilet is hidden, so the build has to follow the other arm; lids are thinner than on sheets A and B | gate |
 | **9** | [Beach A](../assets/previews/Concept_Beach_A.png) | the lifeguard door sits above stairs, houses in the game need a door at ground level | gate |

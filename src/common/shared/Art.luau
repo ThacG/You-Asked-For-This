@@ -17,6 +17,11 @@ function Art.of(file: string, folder: string?): string
 	return if id then `rbxassetid://{id}` else `rbxasset://textures/{folder or RUN}/{file}`
 end
 
+-- Is this picture there to be shown? In a live game only what is uploaded, in Studio everything.
+function Art.known(file: string, folder: string?): boolean
+	return game:GetService("RunService"):IsStudio() or Published.Pictures[key(file, folder)] ~= nil
+end
+
 -- Gives a player its sound, by name without an ending. Sounds that come with Roblox are named by their whole address.
 function Art.hear(player: AudioPlayer, name: string, folder: string?)
 	if string.find(name, "://", 1, true) then

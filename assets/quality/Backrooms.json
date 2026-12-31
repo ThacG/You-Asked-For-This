@@ -1,0 +1,29 @@
+{
+ "models": {},
+ "map": {
+  "picture": "Concept_Backrooms_D.png",
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.5,
+     "landmarks": 8.0,
+     "life": 8.0,
+     "light": 8.5,
+     "ground": 8.0,
+     "play": 8.0
+    },
+    "faults": [
+     "the lamps burn white where the picture has them pale yellow; carpet stains repeat every 20 studs"
+    ],
+    "shots": [
+     "assets/previews/Backrooms_Play1.jpg",
+     "assets/previews/Backrooms_Play2.jpg",
+     "assets/previews/Backrooms_Play3.jpg"
+    ]
+   }
+  ]
+ }
+}

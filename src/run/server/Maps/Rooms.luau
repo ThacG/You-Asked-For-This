@@ -43,6 +43,10 @@ local LOOKS = {
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 -- tall: how high the part is when it is a wall. The picture is lined up with the floor.
 local function cover(on: BasePart, surface: Styles.Surface, high: number, faces: { Enum.NormalId }, tall: number?, wobble: boolean?)
+	if surface.older and not Art.known(`{surface.art}.png`) then -- the new picture is not uploaded yet
+		high = if high == surface.high then surface.older.wide else high
+		surface = surface.older
+	end
 	for _, face in faces do
 		local art = Instance.new("Texture")
 		art.Name, art.Texture, art.Face, art.Color3 = "Surface", Art.of(`{surface.art}.png`), face, if string.find(surface.art, "^PlaceSurface") then Color3.new(1, 1, 1) else Color3.fromHex(surface.color) -- those are painted in full colour
@@ -124,6 +128,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	local HIGH = if style.tops then LAMPS else ROOF
 	local DOCK = math.max(DOCK, ROOF + 6)
 	local WALL, EDGE, TRIM = Color3.fromHex(style.wall.color), Color3.fromHex(style.edge), Color3.fromHex(style.trim)
+	local DEAD = if style.off then Color3.fromHex(style.off) else GONE
 	local FLOOR, CEILING = Color3.fromHex(style.floor.color), Color3.fromHex(style.ceiling.color)
 	local UP = style.wall.high or LAMPS
 	local layout: any = if theme then Maze.of(id) else Maze
@@ -225,12 +230,20 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 					if style.tops and i % 2 == 1 then
 						block(home, "Wire", Vector3.new(Maze.Cell, 0.12, 0.12), Vector3.new(left + Maze.Cell / 2, HIGH - 1.75, top + spot[2]), GONE, LOOSE)
 					end
-					local panel = block(home, if i == pick then "Lamp" else "DeadLamp", style.lamp, at, if i == pick then GLOW else GONE, { Material = if i == pick then Enum.Material.Neon else Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false })
+					local faint = i ~= pick and style.panels ~= nil and state ~= "Dead" and lit:NextNumber() < style.panels * working
+					local panel = block(home, if i == pick then "Lamp" else "DeadLamp", style.lamp, at, if i == pick or faint then GLOW else DEAD, { Material = if i == pick or faint then Enum.Material.Neon else Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false })
 					if style.brass then
 						block(home, "LampCap", style.lamp + Vector3.new(0.9, 0, 0.9), at + Vector3.yAxis * 0.12, TRIM, { Material = Enum.Material.Metal, CanCollide = false, CanQuery = false, CastShadow = false })
 					end
 					if HIGH > LAMPS and i == pick then
 						block(home, "Rod", Vector3.new(0.18, HIGH - LAMPS, 0.18), Vector3.new(at.X, (HIGH + LAMPS) / 2, at.Z), GONE, LOOSE)
+					end
+					if faint then -- glows, but hardly lights the floor
+						local light = Instance.new("SurfaceLight")
+						light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, LAMPS * 2, 130, 0.7, GLOW, false, panel
+						panel:SetAttribute("Off", if style.off then DEAD else nil)
+						panel:SetAttribute("State", if lit:NextNumber() < 0.2 then "Flicker" else "On")
+						CollectionService:AddTag(panel, "ShopLamp")
 					end
 					if i == pick then
 						lamp = panel
@@ -247,6 +260,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 					light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, LAMPS * 3, 140, 1.5, GLOW, false, lamp
 				end
 				lamp:SetAttribute("State", state)
+				lamp:SetAttribute("Off", if style.off then DEAD else nil)
 				CollectionService:AddTag(lamp, "ShopLamp")
 			end
 		end

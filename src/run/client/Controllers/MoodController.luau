@@ -31,7 +31,7 @@ local NIGHT = { Ambient = Color3.fromRGB(40, 43, 56), OutdoorAmbient = Color3.fr
 local PITCH = table.clone(NIGHT)
 PITCH.Ambient, PITCH.OutdoorAmbient, PITCH.FogEnd = Color3.fromRGB(17, 18, 26), Color3.fromRGB(17, 18, 26), 150
 -- The back office: a sick yellow haze between the few lamps that still work. Then its power goes, too.
-local OFFICE = { Ambient = Color3.fromRGB(44, 43, 28), OutdoorAmbient = Color3.fromRGB(44, 43, 28), Brightness = 0, ClockTime = 14, FogColor = Color3.fromRGB(9, 9, 4), FogStart = 35, FogEnd = 220 } :: { [string]: any }
+local OFFICE = { Ambient = Color3.fromRGB(104, 101, 68), OutdoorAmbient = Color3.fromRGB(104, 101, 68), Brightness = 0, ClockTime = 14, FogColor = Color3.fromRGB(52, 50, 27), FogStart = 45, FogEnd = 260 } :: { [string]: any }
 local DUSK = { Ambient = Color3.fromRGB(24, 23, 14), OutdoorAmbient = Color3.fromRGB(24, 23, 14), Brightness = 0, ClockTime = 14, FogColor = Color3.fromRGB(6, 6, 3), FogStart = 30, FogEnd = 170 } :: { [string]: any }
 -- Every other place has a light of its own. air: how bright it is where no lamp shines, haze: what the distance fades into, seen: how far you
 -- see. drone: what you hear all the time. dying: the same light once the power is gone.
@@ -61,7 +61,7 @@ local FLIGHT = { Ambient = Color3.fromRGB(66, 64, 74), OutdoorAmbient = Color3.f
 local OFF = Color3.fromRGB(46, 48, 54)
 local HUNTS = { Chase = 1, Notice = 1, Windup = 1, Charge = 1, Snap = 1, Proud = 1, Stunned = 0.8, Air = 1, Pop = 1, Rest = 0.8, Won = 0.8, Scan = 0.7, Box = 0.25, Search = 0.55, Investigate = 0.5, Stalk = 0.3 } :: { [string]: number }
 
-type Lamp = { part: BasePart, light: Light, bright: number, color: Color3, state: string, seed: number, at: Vector3, diesAt: number, popped: boolean? }
+type Lamp = { part: BasePart, light: Light, bright: number, color: Color3, off: Color3, state: string, seed: number, at: Vector3, diesAt: number, popped: boolean? }
 local lamps: { Lamp } = {}
 local alarms: { { part: BasePart, light: Light } } = {}
 local shop: Instance?
@@ -188,7 +188,7 @@ end
 local function addLamp(part: Instance)
 	local light = lightOf(part)
 	if part:IsA("BasePart") and light and part:IsDescendantOf(workspace) then
-		table.insert(lamps, { part = part, light = light, bright = light.Brightness, color = part.Color, state = part:GetAttribute("State") or "On", seed = math.random() * 100, at = part.Position, diesAt = math.huge })
+		table.insert(lamps, { part = part, light = light, bright = light.Brightness, color = part.Color, off = part:GetAttribute("Off") or OFF, state = part:GetAttribute("State") or "On", seed = math.random() * 100, at = part.Position, diesAt = math.huge })
 	end
 end
 
@@ -262,7 +262,7 @@ local function drawLamps(now: number, beasts: { Beast })
 		local bright = lamp.bright * level
 		if math.abs(lamp.light.Brightness - bright) > 0.01 then
 			lamp.light.Brightness, lamp.light.Enabled = bright, bright > 0.01
-			lamp.part.Color = OFF:Lerp(lamp.color, level)
+			lamp.part.Color = lamp.off:Lerp(lamp.color, level)
 			lamp.part.Material = if level > 0.05 then Enum.Material.Neon else Enum.Material.SmoothPlastic
 		end
 	end

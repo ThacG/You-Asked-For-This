@@ -11,18 +11,6 @@
    "mark": 4.5,
    "why": "rooms with a tree pattern on the walls, very dark, trees and bushes are green lumps. Should be open ground."
   },
-  "City": {
-   "mark": 5.5,
-   "why": "good skyline and shop fronts, but it is made of square rooms and not of streets, and the towers are boxes"
-  },
-  "Castle": {
-   "mark": 5.5,
-   "why": "good stone and torch light, but a castle in name only: square yards, no gate, no keep, no height"
-  },
-  "Circus": {
-   "mark": 6.0,
-   "why": "you know at once where you are, but there is no big tent with a ring to stand in"
-  },
   "School": {
    "mark": 6.0,
    "why": "clear and tidy, but bare. Few things in each room, and all lockers look new."
@@ -46,10 +34,6 @@
   "Station": {
    "mark": 6.5,
    "why": "clean and readable, but no view of space, which is the whole point of a space station"
-  },
-  "Backrooms": {
-   "mark": 6.5,
-   "why": "the yellow light and the emptiness work. The surfaces are flat from close by."
   },
   "Supermarket": {
    "mark": 7.0,
@@ -332,82 +316,6 @@
     "BeeHives": 7.0,
     "OutHouse": 7.0,
     "WoodShed": 7.0
-   }
-  },
-  "Castle": {
-   "mark": 6,
-   "why": "good shapes, flat colours without stone or wood grain",
-   "but": {
-    "HayCart": 3.5,
-    "Battlement": 4.0,
-    "ArrowSlit": 4.0,
-    "WallTorch": 4.0,
-    "IronBrazier": 4.0,
-    "HayBale": 5.0,
-    "SupplySacks": 5.0,
-    "TurretTop": 5.0,
-    "TrainingDummy": 5.0,
-    "SmithForge": 7.0,
-    "FeastTable": 7.0,
-    "WeaponRack": 7.0,
-    "MarketStall": 7.0,
-    "StoneWell": 7.0,
-    "KingStatue": 7.0,
-    "BarrelStack": 7.0,
-    "Stocks": 7.0,
-    "ThroneSeat": 7.5,
-    "Catapult": 7.5,
-    "CannonBalls": 7.5
-   }
-  },
-  "Circus": {
-   "mark": 6.5,
-   "why": "colourful and clear, flat colours",
-   "but": {
-    "MaskPair": 3.0,
-    "BigTop": 5.0,
-    "Pennants": 5.0,
-    "RingBlock": 5.0,
-    "BulbArrow": 5.0,
-    "BulbStar": 5.0,
-    "ClownCar": 7.5,
-    "CircusCannon": 7.5,
-    "LionCage": 7.5,
-    "PopcornCart": 7.5,
-    "CarouselHorse": 7.5,
-    "TicketBooth": 7.5,
-    "GameStall": 7.5,
-    "CandyCart": 7.5,
-    "WheelTop": 7.5
-   }
-  },
-  "City": {
-   "mark": 6,
-   "why": "clear shapes, flat colours without dirt",
-   "but": {
-    "StreetTree": 3.5,
-    "TowerA": 4.0,
-    "TowerB": 4.0,
-    "TowerC": 4.0,
-    "ParkedCar": 5.0,
-    "ParkedCarB": 5.0,
-    "PosterWall": 5.0,
-    "ShopAwning": 5.0,
-    "CarBus": 7.0,
-    "PhoneBooth": 7.0,
-    "Scaffold": 7.0,
-    "NewsStand": 7.0,
-    "HotDogCart": 7.0,
-    "Dumpster": 7.0,
-    "MailBox": 7.0,
-    "RoadBarrier": 7.0,
-    "FounderStatue": 7.0,
-    "CarTaxi": 7.5,
-    "CarPolice": 7.5,
-    "CarVan": 7.5,
-    "FireHydrant": 7.5,
-    "TrafficCone": 7.5,
-    "TrashCans": 7.5
    }
   },
   "Museum": {

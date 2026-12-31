@@ -3,7 +3,7 @@
 -- Surfaces: the picture under textures/doubleg_run, how many studs it covers sideways, and up when that is not the height of the wall.
 local Styles = {}
 
-export type Surface = { art: string, wide: number, high: number?, color: string }
+export type Surface = { art: string, wide: number, high: number?, color: string, older: Surface? } -- older: shown as long as the picture is not uploaded
 export type Style = {
 	mood: string, high: number, open: { Wide: number, Door: number }, -- high: the ceiling. open: how high the openings are
 	wall: Surface, floor: Surface, ceiling: Surface, edge: string, trim: string, -- edge: bare ends of a wall
@@ -12,6 +12,7 @@ export type Style = {
 	map: string, -- over the floor plan opposite the capsule
 	space: number?, -- how high the rooms are where gravity fails: a jump goes 21 studs up there, see pull in Places
 	puddles: number?, soft: boolean?, wobble: boolean?, -- soft: carpet. wobble: shift the pictures, so nobody sees the same stain in every room
+	panels: number?, off: string?, -- panels: how many of the lamps beside the one that counts still glow, as light on the ceiling only. off: the colour of a dead one
 	brass: boolean?, full: number?, -- brass: one small lamp in a brass ring instead of four panels. full: the share of long walls with something on them
 	rock: boolean?, -- a cave: terrain grows over the walls, see Rock
 	tops: { string }?, -- outdoors: no ceiling, the lamps hang on wires, and these models stand on the walls
@@ -21,8 +22,8 @@ export type Style = {
 Styles.List = {
 	Backrooms = {
 		mood = "Office", high = 12, open = { Wide = 10.5, Door = 8.5 }, puddles = 0.4, soft = true, wobble = true,
-		wall = { art = "OfficeSurfacePaper", wide = 12, color = "CBC688" }, floor = { art = "OfficeSurfaceCarpet", wide = 40, color = "958B5E" }, ceiling = { art = "OfficeSurfaceTiles", wide = 16, color = "A8A47C" },
-		edge = "9D9865", trim = "6B6742", glow = "F3F0B4", lamp = Vector3.new(8, 0.2, 4), exit = "WAY OUT", map = "FLOOR PLAN",
+		wall = { art = "PlaceSurfaceOfficeWall", wide = 12, color = "CBC688", older = { art = "OfficeSurfacePaper", wide = 12, color = "CBC688" } }, floor = { art = "PlaceSurfaceOfficeFloor", wide = 20, high = 20, color = "958B5E", older = { art = "OfficeSurfaceCarpet", wide = 40, color = "958B5E" } }, ceiling = { art = "PlaceSurfaceOfficeCeiling", wide = 16, color = "A8A47C", older = { art = "OfficeSurfaceTiles", wide = 16, color = "A8A47C" } },
+		panels = 0.7, off = "6B674E", edge = "9D9865", trim = "6B6742", glow = "E6E89A", lamp = Vector3.new(8, 0.2, 4), exit = "WAY OUT", map = "FLOOR PLAN",
 		hang = { "WallClock", "WallPhone", "WallNotice", "WallSocket", "WallSocket", "WallVent", "WallNotice" }, at = { WallClock = 8.4, WallPhone = 5, WallNotice = 5.6, WallSocket = 1.5, WallVent = 10 },
 	},
 	School = {

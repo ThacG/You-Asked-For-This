@@ -23,7 +23,7 @@ Ten places were built before there was a quality gate. They got 5.5 to 7 because
 | 7 | Mansion | 6.5 | Older picture | Rooms stay, brighter. An entrance hall with a double staircase and a chandelier |
 | 8 | School | 6 | Older picture | See four halls |
 | 9 | Hospital | 6 | Older picture | See four halls |
-| 10 | Backrooms | 6.5 | Older pictures | Better surfaces only. The emptiness is what it is about |
+| 10 | Backrooms | **8.3, done** | Concept_Backrooms_D | New wallpaper, carpet tiles and ceiling, rows of glowing panels. The live game keeps the old surfaces until the new ones are uploaded |
 | 11 | Supermarket, capsule | 7, 7.5 | Older pictures | Outer walls of the shop, wear on metal and paint in the capsule |
 
 ## City in detail

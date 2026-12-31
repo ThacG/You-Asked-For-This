@@ -1587,5 +1587,22 @@
    "clean": 9.3
   },
   "stamp": "0b7a4071bcfa"
+ },
+ "Concept_Backrooms_D.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "no furniture in it, which the game has from the older pictures"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 8.5,
+   "design": 8.5,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "419540d8d462"
  }
 }
