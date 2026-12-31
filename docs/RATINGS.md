@@ -311,36 +311,20 @@ Average 7.8
 
 ### Arctic
 
-Average 8.1
-
-| Mark | Models |
-| ---: | --- |
-| **7.3** | Ice Floe |
-| **7.5** | Ice Cliff |
-| **7.7** | Camp Ring |
-| **8** | Radio Mast, Festive Fir, Mammoth Block, Iron Brazier, Parcel Stack |
-| **8.1** | Ice Berg, Snow Cat, Fur Sledge |
-| **8.2** | Snow Fir |
-| **8.3** | Big Igloo, Mammoth, Rope Fence |
-| **8.4** | Parcel Cabin, Ice Hut, Parcel Belt |
-| **8.5** | Snow Rock, Striped Pole |
-| **9** | Polar Station |
-
-### Party
-
 Average 8.2
 
 | Mark | Models |
 | ---: | --- |
-| **7.6** | Sweet Jelly |
-| **7.9** | Rainbow Lens, Heat Lamp Coil |
-| **8** | Sweet Twist, Sweet Lolly |
-| **8.1** | Sweet Coin |
-| **8.2** | Pinata Open |
-| **8.3** | Pinata Llama, Sweet Ball |
-| **8.5** | Pinata Stand |
-| **8.6** | Heat Lamp Stand |
-| **8.7** | Rainbow Machine |
+| **7.3** | Ice Floe |
+| **7.7** | Camp Ring |
+| **7.9** | Ice Cliff |
+| **8** | Radio Mast, Festive Fir, Iron Brazier, Parcel Stack |
+| **8.1** | Ice Berg, Snow Cat, Fur Sledge |
+| **8.2** | Snow Fir, Mammoth Block |
+| **8.3** | Big Igloo, Mammoth, Rope Fence |
+| **8.4** | Parcel Cabin, Ice Hut, Parcel Belt |
+| **8.5** | Snow Rock, Striped Pole |
+| **9** | Polar Station |
 
 ### Hotel
 
@@ -356,6 +340,21 @@ Average 8.2
 | **8.4** | Lift Gate, Lift Door, Curved Stairs, Key Wall, Guest Door, Luggage Trolley, Cleaning Cart, Hotel Piano, Suitcase Stack, Gallery Rail, Hall Column |
 | **8.6** | Brass Lift, Fabric Lamp |
 | **8.7** | Night Table |
+
+### Party
+
+Average 8.2
+
+| Mark | Models |
+| ---: | --- |
+| **7.6** | Sweet Jelly |
+| **7.9** | Rainbow Lens, Heat Lamp Coil |
+| **8** | Sweet Twist, Sweet Lolly |
+| **8.1** | Sweet Coin |
+| **8.3** | Pinata Open, Sweet Ball |
+| **8.5** | Pinata Stand |
+| **8.6** | Pinata Llama, Heat Lamp Stand |
+| **8.7** | Rainbow Machine |
 
 ### Cavern
 

@@ -418,7 +418,7 @@ local function drawCarry(phase: string)
 	local key = if keys == Enum.PreferredInput.KeyboardAndMouse then `   G drops it, {slotNow} puts it away` elseif keys == Enum.PreferredInput.Gamepad then "   ▼ drops it" else "   Tap it to put it away"
 	held.Visible = now ~= nil and not both.Visible and phase == "Contract"
 	held.Text = if now then Mutations.rich(RunConfig.Loot[now.kind].name, now.kind, now.m) .. (if loose then key else "") else ""
-	bothName.Text = burden or ""
+	bothName.Text = if burden then RunText.name(burden) else ""
 	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then "DROP G" elseif keys == Enum.PreferredInput.Gamepad then "DROP ▼" else "DROP"
 	dropTouch.base.Visible = loose and not HudController.ShelfOpen and not both.Visible and keys == Enum.PreferredInput.Touch
 end

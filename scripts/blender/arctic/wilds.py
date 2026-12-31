@@ -1,6 +1,7 @@
 """Ice, trees, rock and the mammoth in its block."""
 from crags import chunk, peak, ice_wall
 from snowkit import *  # noqa: F403
+import random
 
 NEEDLE = ["apine:foliage", "apine:foliage", "apineD:foliage", "apineL:foliage"]
 
@@ -144,10 +145,22 @@ def snow_rock():
     drift(2.7, -2.6, 3.8, 2.8, .65, 60, 7)
 
 
-def crack(pts, wide, m=SNOW):
-    """A white break inside the ice: a thin jagged blade that narrows to nothing."""
+def hairline(pts, wide=.085):
+    """A crack in the ice: a hair of white that jerks from side to side, forks once and dies out."""
+    g = random.Random(int(sum(abs(c) * 97 for p in pts for c in p)))
     pts = [Vector(p) for p in pts]
-    sweep([tuple(p) for p in pts], [wide * (1 - .85 * i / (len(pts) - 1)) for i in range(len(pts))], m, 3)
+    line = [pts[0]]
+    for p, q in zip(pts, pts[1:]):
+        flat_ = Vector((1, 0, 0)) if abs(p.x) > 5.4 and abs(q.x) > 5.4 else Vector((0, 1, 0))
+        side = (q - p).cross(flat_).normalized()
+        line += [p.lerp(q, t) + side * g.uniform(-.34, .34) for t in (.3, .66)] + [q]
+    last = len(line) - 1
+    sweep([tuple(p) for p in line], [wide * (1 - .7 * i / last) for i in range(len(line))], SNOW, 3)
+    k = g.randrange(2, last)
+    p, way = line[k], line[k] - line[k - 1]
+    flat_ = Vector((1, 0, 0)) if abs(p.x) > 5.4 else Vector((0, 1, 0))
+    fork = way.normalized() * .5 + way.cross(flat_).normalized() * g.choice((-.8, .8))
+    sweep([tuple(p), tuple(p + fork * .7 + way * .15), tuple(p + fork * 1.5)], [wide * .6, wide * .45, wide * .15], SNOW, 3)
 
 
 def ice_block():
@@ -175,16 +188,11 @@ def ice_block():
     icicles((-3.8, -6.6, 14.0), (3.8, -6.6, 14.0), 9, 1.9, .34, 2)
     icicles((4.8, -5.4, 14.0), (4.8, 5.4, 14.0), 8, 1.6, .3, 3)
     icicles((-4.8, -5.4, 14.0), (-4.8, 5.4, 14.0), 8, 1.6, .3, 4)
-    crack([(-5.0, -7.5, 14.2), (-3.6, -7.6, 11.0), (-4.6, -7.7, 8.8), (-3.2, -7.6, 6.4)], .3)
-    crack([(-4.0, -7.6, 11.4), (-2.2, -7.4, 10.2), (-1.4, -7.3, 8.4)], .2)
-    crack([(5.6, -5.2, 14.2), (4.4, -6.8, 10.6), (5.4, -6.6, 8.0), (3.9, -7.2, 4.8)], .28)
-    crack([(5.9, -2.0, 14.2), (6.0, .2, 10.2), (5.9, -.8, 7.6), (6.0, 1.4, 4.2)], .28)
-    crack([(-5.9, 3.0, 14.2), (-6.0, .6, 9.8), (-5.9, 2.0, 7.0), (-6.0, 0, 3.6)], .28)
-    crack([(1.0, 7.6, 14.2), (-1.0, 7.7, 10.0), (.6, 7.7, 6.8)], .3)
-    for pts in ([(-1.0, -7.4, 14.2), (.6, -7.5, 12.2), (-.2, -7.6, 10.8)], [(3.2, -7.4, 14.2), (2.0, -7.6, 11.8), (3.4, -7.6, 9.6), (2.6, -7.6, 8.2)],
-                [(-3.6, -7.6, 11.0), (-5.6, -7.0, 9.6)], [(4.4, -6.8, 10.6), (2.8, -7.5, 8.6)], [(-3.2, -7.6, 6.4), (-4.4, -7.5, 4.0), (-3.0, -7.6, 2.2), (-3.8, -7.6, .3)],
-                [(5.4, -6.6, 8.0), (5.9, -4.4, 5.6), (5.9, -5.0, 2.8)], [(6.0, .2, 10.2), (5.9, 3.4, 8.4), (5.9, 4.6, 5.0)], [(-6.0, .6, 9.8), (-5.9, -3.0, 8.0), (-5.9, -4.4, 4.6)]):
-        crack(pts, .34)
+    for pts in ([(-5.0, -7.6, 14.2), (-3.9, -7.6, 11.6), (-4.6, -7.7, 9.0), (-3.4, -7.6, 6.4)], [(-3.9, -7.6, 11.6), (-2.2, -7.5, 10.4), (-1.6, -7.5, 9.0)],
+                [(4.6, -7.0, 8.0), (3.6, -7.5, 5.4), (4.4, -7.4, 3.2), (3.4, -7.6, .4)], [(3.6, -7.5, 5.4), (2.0, -7.6, 4.4)], [(1.4, -7.5, 14.2), (2.4, -7.6, 12.4), (1.8, -7.6, 11.4)],
+                [(5.6, -5.2, 14.2), (4.9, -6.6, 11.0), (5.5, -6.5, 8.4)], [(5.9, -2.0, 14.2), (6.0, .2, 10.2), (5.9, -.8, 7.6), (6.0, 1.4, 4.2)], [(6.0, .2, 10.2), (5.9, 3.4, 8.4)],
+                [(-5.9, 3.0, 14.2), (-6.0, .6, 9.8), (-5.9, 2.0, 7.0), (-6.0, 0, 3.6)], [(-6.0, .6, 9.8), (-5.9, -3.0, 8.0)], [(1.0, 7.6, 14.2), (-1.0, 7.7, 10.0), (.6, 7.7, 6.8)]):
+        hairline(pts)
     block(0, .4, .2, 10.6, 14.0, .4, ICEX)                      # the deep blue floor of the block
     for i, (x, y, sx, sy, sz, t) in enumerate(((-3.4, 5.8, 4.2, 2.6, 9.6, 14), (.6, 6.2, 4.6, 2.4, 12.0, -6), (4.0, 5.4, 3.4, 2.8, 7.4, -24))):          # blue depth behind him
         chunk(x, y, 0, sx, sy, sz, i + 1, t, )

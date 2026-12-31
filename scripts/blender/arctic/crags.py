@@ -58,7 +58,8 @@ def ice_wall(xs, tops, seed=5):
             col.append(bm.verts.new((max(-20.6, min(20.6, x + jx + (lean[i] * (t - .45) if 0 < i < n - 1 else 0))), max(-9.8, y), h * t + jz)))
         front.append(col)
         top_y.append(col[-1].co.y)
-        back.append([bm.verts.new((x, 7.6 + float(g.uniform(-.9, 1.4)) - 1.6 * t, h * t)) for t in (0., .55, 1.)])
+        ridge = float(np.interp(x, (-21., -12., -2., 9., 21.), (6.8, 9.2, 7.2, 9.0, 6.6)))          # a few broad planes at the back
+        back.append([bm.verts.new((x, ridge - 1.6 * t + (.7 if k == 1 else 0), h * t)) for k, t in enumerate((0., .55, 1.))])
     for i in range(n - 1):
         a, b = front[i], front[i + 1]
         pair = {kind[i], kind[i + 1]}
@@ -77,7 +78,7 @@ def ice_wall(xs, tops, seed=5):
                 face(bm, [quad[q] for q in t], m)
         c, d = back[i], back[i + 1]
         for k in range(2):
-            face(bm, (d[k], c[k], c[k + 1], d[k + 1]), (i + k) % 2 + 0)
+            face(bm, (d[k], c[k], c[k + 1], d[k + 1]), 1)
         face(bm, (a[-1], b[-1], d[-1], c[-1]), 1)
     for f, r, turned_ in ((front[0], back[0], False), (front[-1], back[-1], True)):
         ring = list(f) + list(r)[::-1]

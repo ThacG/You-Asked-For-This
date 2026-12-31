@@ -357,6 +357,21 @@
       "ribs still mostly upright, snow cap in hard segments, blue paler than the picture"
      ],
      "stamp": "451da6ed6649"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "taller and less stepped than the drawn blocks; back is nearly one flat tone"
+     ],
+     "stamp": "1db3df00f045"
     }
    ]
   },
@@ -582,6 +597,21 @@
       "cracks crowd the front, block narrower and smoother than the picture"
      ],
      "stamp": "7f9f44bce3d3"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "block still narrower and smoother than the picture, without its many inner facets"
+     ],
+     "stamp": "47838f613706"
     }
    ]
   },
