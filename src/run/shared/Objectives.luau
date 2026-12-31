@@ -121,4 +121,13 @@ function Objectives.pick(seed: number, depth: number): string
 	return list[place]
 end
 
+-- The live game leaves out tasks whose models are not ready, see Unfinished.
+function Objectives.hold(ids: { string })
+	for i = #Objectives.Order, 1, -1 do
+		if table.find(ids, Objectives.Order[i]) then
+			table.remove(Objectives.Order, i)
+		end
+	end
+end
+
 return Objectives

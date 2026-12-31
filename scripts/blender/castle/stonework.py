@@ -145,10 +145,14 @@ def voussoirs(w, spring, rise, t=1.4, d=.9, n=9, y=0.):
         prism(pts, y + .2 - d, "kstoneC:sett" if i % 2 else "kstone:sett", .12, y + .25)
 
 
-def window(x, z, w=2.2, h=4.2, trim="kstoneC:sett", y=0., sill=True, bars=True):
+def window(x, z, w=2.2, h=4.2, trim="kstoneC:sett", y=0., sill=True, bars=True, dim=False):
     """An arched window that glows, on the wall plane y."""
     with at((x, y, 0)):
-        plate(arch_pts(w, z, z + h - w / 2, w / 2, 6), .12, FIRE, (0, -.37, 0), (90, 0, 0), 0)
+        if dim:
+            plate(arch_pts(w, z, z + h - w / 2, w / 2, 6), .12, "ksoot:coat", (0, -.37, 0), (90, 0, 0), 0)
+            plate(arch_pts(w * .5, z + .25, z + h * .46, w * .25, 4), .1, FIRE, (0, -.48, 0), (90, 0, 0), 0)
+        else:
+            plate(arch_pts(w, z, z + h - w / 2, w / 2, 6), .12, FIRE, (0, -.37, 0), (90, 0, 0), 0)
         for s in (-1, 1):
             dressed(s * (w / 2 + .3), 0, z + (h - w / 2) / 2, .6, h - w / 2, .66, trim)
         with at((0, -.3, 0)):
@@ -221,7 +225,7 @@ def banner(x, z, w, h, y=0., pole=True):
         pts = [(x0, z - h + abs(x0) * -2.2 + w * 1.1), (x0, z), (x1, z), (x1, z - h + abs(x1) * -2.2 + w * 1.1)]
         if x0 < 0 < x1:
             pts.append((0, z - h + w * 1.1))
-        plate([(a + x, b) for a, b in pts], depth, m, (0, y, 0), (90, 0, 0), 0)
+        plate([(a + x, b) for a, b in pts], depth, m, (0, y + depth / 2 - .11, 0), (90, 0, 0), 0)
     cut(-w / 2, w / 2, GOLD, .22)
     cut(-w * .36, 0, RED, .34)
     cut(0, w * .36, RED, .34)

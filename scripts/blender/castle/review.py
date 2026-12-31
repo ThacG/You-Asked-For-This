@@ -94,6 +94,10 @@ def compare(names, out, quick=False, size=420, views=((28, 16), (210, 18), (0, 3
     (out / 'review').mkdir(parents=True, exist_ok=True)
     for n in names:
         parts = load(out, n, quick)
+        if n == 'BigCatapult' and (out / 'baked/models/BigCatapultArm.npz').exists():
+            for data, tex in load(out, 'BigCatapultArm', quick):
+                data[:, :3] += [0, 6.5, -1.5]          # the axle at Blender 0, 1.5, 6.5
+                parts.append((data, tex))
         p = np.concatenate([d[:, :3] for d, t in parts])
         turned = [(t + (180 if n == 'DrawBridge' else 0), h) for t, h in views]
         card = np.hstack([crop(n, size)] + [render(parts, t, h, size) for t, h in turned])

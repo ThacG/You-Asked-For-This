@@ -60,7 +60,7 @@ def keep():
         with face(side, W, D, CY):
             for z, xs in rows:
                 for x in xs:
-                    window(x, z, 2.4, 4.6, bars=False, sill=side == 0)
+                    window(x, z, 2.4, 4.6, bars=False, sill=side == 0, dim=True)
             if side % 2:
                 banner(-15.5 if side == 1 else 15.5, 46, 4.4, 17, -.8)
     with face(0, W, D, CY):
@@ -162,6 +162,11 @@ def keep():
                 for ex in (-1, 1):
                     for ey in (-1, 1):
                         merlon(ex * 3.2, ey * 3.2, 60.9, 2.7, 2.7, 3.1)
+    for x in range(-21, 23, 6):
+        if abs(x) > 11:
+            tuft(x, -20.4 + u(0, .6), 1.5)
+    ivy(-9.5, 1, 9, CY - D / 2 - .25, 14, 1.2, 1.2)
+    ivy(17, 14, 27, CY - D / 2 - .2, 18, 1.8, 1.3)
     ivy(-19.5, 1, 33, CY - D / 2 - .2, 46, 2.8, 1.4)
     ivy(20.5, 1, 17, CY - D / 2 - .2, 16, 2.0, 1.3)
     with face(3, W, D, CY):
@@ -177,13 +182,13 @@ def gatehouse():
         ring(9.45, 0, 3.2, 1.6, 6.5, .15, cx=cx, stones=["kstoneB:sett"])
         lathe([(9.6, 3.2), (9.2, 4.0)], "kstoneC:sett", (cx, 0, 0), n=26)
         slits = [(0, 9, 9, 14.2), (0, 9, 25.6, 31)]
-        ring(9.0, 3.6, 32.5, 3.6, 6.4, .28, holes=slits, cx=cx)
+        ring(8.6, 3.6, 32.5, 3.6, 6.2, .28, holes=slits, cx=cx)
         with at((cx, 0, 0)):
-            slit(0, 9.8, 3.6, -9.1)
-            window(0, 26.4, 2.2, 4, y=-9.0, bars=False)
-            slit(s * 6.6, 18, 3.2, -6.3)
-        lathe([(8.9, 32.3), (8.9, 34.4)], "kstoneB:sett", (cx, 0, 0), n=20)
-        corbels(9.0, 32.4, 10, cx, 0, 1.0)
+            slit(0, 9.8, 3.6, -8.7)
+            window(0, 26.4, 2.2, 4, y=-8.6, bars=False, dim=True)
+            slit(s * 6.3, 18, 3.2, -6.0)
+        lathe([(8.55, 32.3), (8.55, 34.4)], "kstoneB:sett", (cx, 0, 0), n=20)
+        corbels(8.6, 32.4, 10, cx, 0, 1.25)
         for dx, y, z in ((s * 8.2, -7.6, 1.5), (-s * 7.2, -8.3, 1.3)):
             rock(cx + dx, y, z, 3.4)
         ring(9.35, 34.2, 36.6, 2.4, 6, .22, cx=cx)
@@ -217,7 +222,7 @@ def gatehouse():
                     block(x, -.55, 22.6, .5, 1.2, 1.1, IRON, .1)
             else:
                 for x in (-6, 6):
-                    window(x, 24, 2, 4, bars=False)
+                    window(x, 24, 2, 4, bars=False, dim=True)
     block(0, 0, 31.6, 24, 12, .8, "kstoneB:sett")
     block(0, 0, 16.4, 16.2, 12.2, .7, "kwoodD:planks")
     for y in (-4, 0, 4):
@@ -242,40 +247,35 @@ def gategrille():
 
 # ---------------------------------------------------------------- towers and walls
 def cornertower():
-    ring(9.1, 0, 3.6, 1.8, 4.2, .25, stones=["kstoneB:sett"])
-    lathe([(9.3, 3.6), (8.5, 4.8)], "kstoneC:sett", n=22)
-    ring(8.3, 4.4, 27.6, 2.6, 4.2, .28, holes=[(20, 8, 10, 15), (-25, 8, 19, 24.5), (110, 8, 12, 17), (200, 8, 19, 24)])
+    ring(8.8, 0, 3.6, 1.8, 4.2, .25, stones=["kstoneB:sett"])
+    lathe([(9.0, 3.6), (7.9, 4.8)], "kstoneC:sett", n=22)
+    ring(7.6, 4.4, 27.6, 2.6, 4.0, .28, holes=[(20, 9, 10, 15), (-25, 9, 19, 24.5), (110, 9, 12, 17), (200, 9, 19, 24)])
     for a, z in ((20, 10.4), (-25, 19.4), (110, 12.4), (200, 19.4)):
         with at((0, 0, 0), (0, 0, a)):
-            window(0, z, 1.8, 3.8, y=-8.35, bars=False)
-    lathe([(8.25, 27.3), (8.25, 29.4)], "kstoneB:sett", n=22)
-    corbels(8.3, 27.4, 14, out=1.3)
-    for a in range(20, 360, 52):
-        rock(8.5 * sin(rad(a)), -8.5 * cos(rad(a)), 1.1, 2.6)
-    holes = [(a, 9, 30.5, 35) for a in (0, 90, 180, 270)]
-    ring(9.1, 29.2, 34.4, 2.6, 4.2, .25, holes=holes)
-    for a in (0, 90, 180, 270):
+            window(0, z, 1.8, 3.8, y=-7.65, bars=False, dim=True)
+    lathe([(7.55, 27.3), (7.55, 29.4)], "kstoneB:sett", n=22)
+    corbels(7.6, 27.4, 14, out=1.9)
+    ring(9.2, 29.2, 36.4, 2.4, 4.2, .25, holes=[(a, 9, 30.5, 35.5) for a in range(0, 360, 45)])
+    for a in range(0, 360, 45):
         with at((0, 0, 0), (0, 0, a)):
-            window(0, 30.4, 2.0, 3.6, y=-9.35, bars=False)
-    lathe([(9.5, 34.4), (9.5, 35), (0, 35)], "kstoneC:sett", n=26)
-    for i in range(8):
-        a = i * 45 + 22.5
-        merlon(8.5 * sin(rad(a)), -8.5 * cos(rad(a)), 34.9, 3.6, 1.6, 2.8, a)
-    lathe([(6.9, 35), (6.9, 37.2)], "kstone:sett", n=20)
-    cone(8.4, 36.6, 46.6, 8)
-    lathe([(.7, 46), (.25, 46.8), (0, 47)], "kgold:coat", n=8)
-    cyl((0, 0, 48), .16, 4, IRON, b=0, n=6)
-    ico((0, 0, 49.8), .2, "kgold:coat", 1)
-    for i, (m, z0, z1) in enumerate(((GOLD, 48, 48.5), (RED, 48.5, 49.3), (GOLD, 49.3, 49.7))):
-        xs = [0, 1.3, 2.7, 4.2]
+            window(0, 31.2, 1.6, 3.2, y=-9.2, bars=False, dim=True, sill=False)
+    lathe([(9.6, 36.2), (9.6, 36.8), (0, 36.8)], "kstoneC:sett", n=24)
+    cone(9.95, 36.9, 46.6, 8)
+    lathe([(.8, 45.9), (.3, 46.8), (0, 47)], "kgold:coat", n=8)
+    cyl((0, 0, 48), .2, 4, IRON, b=0, n=6)
+    ico((0, 0, 49.75), .25, "kgold:coat", 1)
+    for m, z0, z1 in ((RED, 48.3, 49.7), (GOLD, 46.9, 48.3)):
+        xs = [0, 1.8, 3.6, 5.4, 6.8]
+        k = lambda x, z: (x, .5 * math.sin(x * 1.3), 48.3 + (z - 48.3) * (1 - x / 9) - .05 * x)
         for a, b in zip(xs, xs[1:]):
-            k = lambda x, z: (x, .35 * math.sin(x * 1.7), 48.85 + (z - 48.85) * (1 - x / 6) - .08 * x)
-            for y in (-.04, .04):
+            for y in (-.05, .05):
                 v = [(p[0], p[1] + y, p[2]) for p in (k(a, z0), k(b, z0), k(b, z1), k(a, z1))]
                 quadface(v if y < 0 else v[::-1], m)
-    ivy(-4.6, 1, 22, -6.9, 70, 1.6, 1.0)
-    ivy(6.6, 1, 11, -5.1, 26, 1.0, .9)
-    for x, y in ((-7, -6.6), (3, -9), (8.6, -3), (-9, 2)):
+    for a in range(20, 360, 52):
+        rock(8.2 * sin(rad(a)), -8.2 * cos(rad(a)), 1.1, 2.6)
+    ivy(-4.3, 1, 22, -6.4, 70, 1.6, 1.0)
+    ivy(6.0, 1, 11, -4.7, 26, 1.0, .9)
+    for x, y in ((-6.6, -6.3), (3, -8.6), (8.2, -3), (-8.6, 2)):
         tuft(x, y, 1.2)
 
 
@@ -397,7 +397,9 @@ def drawbridge():
             block(0, 0, 15.4, 3.7, 4.4, .8, "kstoneC:sett", .25)
             for ey in (-1, 1):
                 merlon(0, ey * 1.35, 15.7, 3.1, 1.4, 2.3)
-        block(s * 10.3, -10.6, .8, 1.4, 2.6, 1.6, DARK, .4)
+        block(s * 9.4, -9.0, 1.3, 2.9, 2.2, 2.6, DARK, .4)
+        block(s * 9.4, -9.0, 3.0, 2.3, 1.8, 1.1, pick(STONES), .35)
+        block(s * 9.5, -7.2, .7, 2.4, 1.8, 1.4, pick(STONES), .35)
         tuft(s * 9.9, -9.2, 1.0)
         tuft(s * 9.6, -14.0, .8)
         chain((s * 7.0, -11.2, 14.4), (s * 6.6, 11.4, 1.9))

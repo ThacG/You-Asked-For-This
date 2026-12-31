@@ -219,10 +219,10 @@ def kitchen():
     with face(0, 2 * A, 2 * B):
         for s in (-1, 1):
             for i in range(4):
-                dressed(11.5 + s * 4.3, 0, 1.2 + i * 2.1, 2.0 + .4 * (i % 2), 2.0, .8)
+                dressed(11.5 + s * 4.3, 0, 1.2 + i * 2.1, 2.0 + .4 * (i % 2), 2.0, 1.1)
         with at((11.5, 0, 0)):
             voussoirs(6.6, 8.4, 2.6, 1.4, 1.2, 5)
-            plate([(-3.3, 0), (3.3, 0), (3.3, 8.4)] + [(3.3 * cos(pi * i / 8), 8.4 + 2.6 * sin(pi * i / 8)) for i in range(1, 8)] + [(-3.3, 8.4)], .3, "tbrick:bricks", (0, .05, 0), (90, 0, 0), 0)
+            plate([(-3.3, 0), (3.3, 0), (3.3, 8.4)] + [(3.3 * cos(pi * i / 8), 8.4 + 2.6 * sin(pi * i / 8)) for i in range(1, 8)] + [(-3.3, 8.4)], .3, "tbrick:bricks", (0, -.42, 0), (90, 0, 0), 0)
     for i in range(7):
         a = pi * (1 + i / 6)
         rock(11.5 + 2.6 * cos(a), -19.2 + 1.5 * sin(a), .5, 1.25)
@@ -232,13 +232,14 @@ def kitchen():
     bar((8.4, -20.1, 7.8), (14.6, -20.1, 7.8), .3, IRON)
     for x in (8.5, 14.5):
         bar((x, -20.1, 0), (x, -20.1, 8.0), .35, IRON)
-    cauldron(11.5, -19.5, 2.0, 1.7)
+    cauldron(11.5, -19.55, 2.2, 1.85)
     for s in (-1, 1):
         bar((11.5 + s * 1.7, -20.0, 4.4), (11.5, -20.1, 7.7), .14, IRONL)
     for x in (5.2, 17.8):
-        block(x, -20.3, 6.2, .9, .9, 12.4, WOOD, .14)
-        bar((x, -20.3, 9.4), (x, -19.0, 11.6), .5, WOODD)
-    block(11.5, -20.3, 12.2, 13.6, .9, .9, WOOD, .14)
+        block(x, -20.3, 6.2, 1.2, 1.2, 12.4, WOOD, .18)
+        bar((x, -20.3, 9.4), (x, -19.0, 11.6), .7, WOOD)
+        bar((x, -20.3, 9.0), (x + (3 if x < 11 else -3), -20.3, 11.9), .7, WOOD)
+    block(11.5, -20.3, 12.2, 14.0, 1.2, 1.2, WOOD, .18)
     tiles((4.4, -20.75, 12.3), (18.8, -20.75, 12.3), (18.8, -19.2, 15.0), (4.4, -19.2, 15.0), 2, 3.0)
     # logs and a lean-to at the right end
     with at((20.5, 4, 0), (0, 0, 90)):
@@ -289,28 +290,29 @@ def kitchen():
         tuft(x, y, 1.0)
 
 
-def horse(x, coat, mane):
-    """A friendly horse that looks over its half door."""
+def horse(x, coat, mane, turn=30):
+    """A friendly horse that looks over its half door, the head turned so that its long face shows."""
     with at((x, 0, 0)):
         ico((0, 2.6, 4.4), (1.9, 3.0, 2.0), coat, 2)
         for s in (-1, 1):
             for y in (.8, 4.4):
                 sweep([(s * 1.1, y, 3.6), (s * 1.15, y, .1)], [.65, .42], coat, 6)
-        sweep([(0, .8, 4.8), (0, -.9, 6.5), (0, -2.0, 8.2), (0, -2.3, 9.0)], [1.45, 1.05, .82, .72], coat, 9)
-        with at((0, -2.6, 9.0), (26, 0, 0)):
-            ico((0, -.35, 0), (.95, 1.35, .95), coat, 2)
-            sweep([(0, -.9, -.1), (0, -2.45, -.3)], [.76, .56], coat, 9)
-            ico((0, -2.5, -.32), (.6, .42, .52), "tstone:fur" if coat != "twhite:fur" else "tpink:skin", 2)
-            for s in (-1, 1):
-                lathe([(.34, 0), (.24, .7), (0, 1.35)], coat, (s * .55, .25, .7), (0, s * 16, 0), n=6)
-                ico((s * .86, -.75, .25), .24, "tblack:coat", 2)
-                ico((s * .99, -.84, .35), .08, "twhite:coat", 1)
-                ico((s * .28, -2.86, -.22), .12, "tblack:coat", 1)
-            for i in range(3):
-                ico((0, .2 - i * .45, .95 - i * .1), (.28, .5, .42), mane, 1, .2, 1.5)
+        sweep([(0, .8, 4.8), (0, -1.0, 6.6), (0, -2.3, 8.3), (0, -3.0, 9.6)], [1.6, 1.2, 1.0, .9], coat, 9)
+        with at((0, -3.2, 9.8), (0, 0, turn)):
+            with at((0, 0, 0), (38, 0, 0), 1.18):
+                ico((0, -.3, 0), (.9, 1.2, 1.0), coat, 2)
+                sweep([(0, -.8, -.05), (0, -2.0, -.2), (0, -3.0, -.3)], [.82, .6, .56], coat, 9)
+                ico((0, -3.05, -.32), (.62, .5, .55), "tstoneD:fur", 2)
+                for s in (-1, 1):
+                    lathe([(.3, 0), (.24, .6), (0, 1.2)], coat, (s * .5, .35, .7), (0, s * 14, 0), n=6)
+                    ico((s * .84, -.75, .25), .25, "tblack:coat", 2)
+                    ico((s * 1.0, -.86, .36), .08, "twhite:coat", 1)
+                    ico((s * .3, -3.45, -.22), .13, "tblack:coat", 1)
+                for i in range(3):
+                    ico((0, .1 - i * .5, 1.0 - i * .08), (.3, .55, .45), mane, 1, .2, 1.5)
         for i in range(6):
             t = i / 5
-            ico((0, .9 - 3.0 * t, 6.5 + 2.9 * t), (.36, .75, .85), mane, 1, .25, 1.5, (30, 0, 0))
+            ico((0, 1.1 - 3.4 * t, 6.8 + 3.2 * t), (.4, .75, .95), mane, 1, .25, 1.5, (32, 0, 0))
 
 
 def lantern(x, y, z):
@@ -353,8 +355,8 @@ def stable():
     # half doors with a brace across, and the partitions
     for x0, x1 in ((-16.3, -6.8), (-5.6, 5.6), (6.8, 16.3)):
         cx, w = (x0 + x1) / 2, x1 - x0
-        plankfill(x0, x1, .3, 5.6, -2.6, .5, 1.6)
-        for z in (.8, 5.6):
+        plankfill(x0, x1, .3, 5.2, -2.6, .5, 1.6)
+        for z in (.8, 5.2):
             block(cx, -3.0, z, w, .4, .7, WOOD, .14)
         for s in (-1, 1):
             block(cx + s * (w / 2 - .35), -3.0, 3.2, .7, .4, 4.6, WOOD, .14)
@@ -364,8 +366,8 @@ def stable():
         plankfill(x - .3, x + .3, 0, 6, 0, .6, .6)
         for i in range(6):
             block(x, -2.0 + i * 1.55, 3, .5, 1.45, 6, WOODL, .08)
-    horse(-9.6, "tbrown:fur", "tcorn:fur")
-    horse(2.4, "twhite:fur", "tvan:fur")
+    horse(-10.8, "tbrown:fur", "tcorn:fur", 34)
+    horse(1.2, "twhite:fur", "tvan:fur", -34)
     # roof with its two gable ends
     gable_roof(18.4, 36, 13.9, 18.9, 4, 0, 3.4, "x")
     for s in (-1, 1):

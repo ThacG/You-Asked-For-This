@@ -303,7 +303,7 @@ def hold():
     out = [p for p in re.findall(r'"(\w+)"', places) if (p not in OLDER or book(p)) and (not book(p) or state(p, "map")[0] != "PASS")]
     sys.path.insert(0, str(ROOT/"scripts/publish"))
     import waiting                                                  # passed or not, their models are not on Roblox yet
-    kinds = {"Place": sorted({*out, *waiting.PLACES}), "Monster": waiting.MONSTERS, "Target": waiting.TARGETS}
+    kinds = {"Place": sorted({*out, *waiting.PLACES}), "Monster": waiting.MONSTERS, "Target": waiting.TARGETS, "Objective": waiting.OBJECTIVES}
     rows = ", ".join(f"{k} = {{ " + ", ".join(f'"{n}"' for n in v) + " }" for k, v in kinds.items())
     text = "--!strict\n-- Written by scripts/quality/gate.py, never by hand. These have not passed the quality gate or are not uploaded yet, so only Studio offers them.\nreturn { " + rows + " } :: { [string]: { string } }\n"
     if not HELD.exists() or HELD.read_text(encoding="utf-8") != text:

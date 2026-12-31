@@ -431,5 +431,10 @@ return function(run: any, server: any, shop: any, maze: any): string
 
 	table.sort(failed)
 	local shown = table.concat(failed, "\n", 1, math.min(#failed, 25))
+	local all = table.clone(Objectives.Order)
+	Objectives.hold({ "Pinata", "Rainbow" })
+	check(#Objectives.Order == #all - 2 and not table.find(Objectives.Order, "Pinata"), "a task that is not ready is held back")
+	table.clear(Objectives.Order)
+	table.move(all, 1, #all, 1, Objectives.Order)
 	return `{#Objectives.Order} tasks, {#things} things, {#Contract.places} places. {played} rounds played, longest clock {slowest} s, {hits} bites, least time left {math.floor(least)} s ({worst}).\n{if #failed == 0 then "0 failed" else `{#failed} FAILED\n{shown}`}`
 end

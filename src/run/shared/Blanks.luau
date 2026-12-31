@@ -269,6 +269,9 @@ end
 -- Takes things that are not ready off the list. Nobody can roll them, and typing them counts like any other word we do not have.
 function Blanks.hold(unfinished: { [string]: { string } })
 	for blank, ids in unfinished do
+		if not Blanks.Things[blank] then -- tasks, see Objectives.hold
+			continue
+		end
 		local ready = {}
 		for _, thing in Blanks.Things[blank] do
 			if not table.find(ids, thing.id) then
