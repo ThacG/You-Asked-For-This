@@ -164,6 +164,55 @@ Width, depth and height in studs.
 | SeaTurtle | 9 x 10 x 4 | 3,000 | Flippers are parts of their own |
 | FindWhale | 60 x 18 x 16 | 8,000 | Far above, only seen from below |
 
+## Moon in detail
+
+**The feeling:** leaping in great arcs over a silent grey plain, and always knowing that your own steps give you away. The big blue planet hangs in the sky. Lonely and funny, never frightening. Everybody wears a round helmet, nobody runs out of air.
+
+**The ground.** Open land of 8 by 8 squares: pale grey dust, craters with raised rims to look over, dark plains. The freight rocket is the landmark, 60 studs high with its ramp down. The other zones: moon base with glass tunnels, solar field, radar dish, drill site, crystal crater, lander with a flag that shows nothing, the rover's garage, branch office in a dome.
+
+**Silence.** Nothing here makes a noise that monsters hear. Noises of every kind reach 0 studs outdoors, and 130 as usual inside the base and the domes, where there is air. On the client all sounds outdoors are muffled to a quarter, own steps and breath stay. So bells, alarms and shouting help only inside, and what is loud elsewhere (gong, reply-all button) is harmless here.
+
+**Prints** are what the place is about. Whoever walks on dust leaves a print every 5 studs for 90 seconds, whoever sneaks every 10 studs. A monster that comes within 14 studs of a print younger than 60 seconds follows the trail from print to print towards the younger one, at a pace between walking and hunting, until it sees somebody. These leave none:
+
+- stones, crater rims, the floor of the base, plates and ramps
+- a jump: gravity is a fifth, a jump goes 14 studs high and about 25 far, so the trail has long gaps, and a monster loses it when the next print is more than 30 studs away
+- the rover. It has two seats, drives 34 studs a second, and wipes out every print within 5 studs of its way. It turns wide, stops at stones and rolls over nobody: people are pushed aside, small monsters tumble
+
+At most 240 prints lie there at once, the oldest goes first. The server keeps them as points, clients draw them.
+
+**Moving.** Fifth of the gravity, falls do no harm. Heavy loot counts as light: it can be carried at full speed, but not thrown further than elsewhere. Monsters leap too, no farther than 12 studs.
+
+**Meteor shower:** every 80 seconds for 10, announced 5 seconds before by the lamps of the base turning red. Under a roof, a dish or a panel it is safe. A hit costs 15 health and leaves a small crater with a crystal in one of four, worth something.
+
+**Finds:** the shy little alien (10%): it peeks out from behind stones, runs from everybody who looks at it, and gives a rare thing to whoever turns their back within 12 studs for 3 seconds. The golden golf ball (5%): lies far out, hit it with E and it flies 120 studs, into the crater with the flag it pays well.
+
+**Treasure catch:** it is light too. Dropped, it floats down in 4 seconds, and a throw goes twice as far.
+
+### Models
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| FreightRocket | 26 x 26 x 60 | 20,000 | The landmark, ramp down, open hold of 12 x 10 |
+| BaseDome | 42 x 42 x 22 | 8,000 | Safe house like the other open houses, door 6 x 8.5 |
+| GlassTunnel | 10 x 24 x 10 | 3,000 | People walk through |
+| AirLock | 12 x 8 x 11 | 3,000 | |
+| MoonRover | 9 x 13 x 7 | 8,000 | Two seats, wheels are parts of their own |
+| SolarPanel | 12 x 6 x 9 | 1,500 | Shelter from meteors |
+| RadarDish | 24 x 24 x 26 | 8,000 | Dish is a part of its own named Dish and turns |
+| CraterRim | 24 x 8 x 6 | 1,500 | Quarter of a ring, people climb over it |
+| MoonRockA | 16 x 14 x 12 | 1,500 | |
+| MoonRockB | 7 x 6 x 5 | 800 | |
+| CrystalCluster | 7 x 7 x 8 | 1,500 | Glows a little |
+| MoonDrill | 14 x 14 x 26 | 8,000 | |
+| BlankFlag | 5 x 1 x 9 | 800 | Shows nothing |
+| OxygenTank | 6 x 4 x 7 | 800 | |
+| LandingLamp | 3 x 3 x 4 | 800 | Glass is a part named Glow |
+| StrapCrate | 6 x 5 x 5 | 800 | |
+| LunarLander | 18 x 18 x 18 | 8,000 | |
+| Telescope | 8 x 8 x 10 | 1,500 | |
+| WalkPlate | 8 x 8 x 0.4 | 300 | Leaves no print |
+| ShyAlien | 2.6 x 2.6 x 3.4 | 3,000 | The find |
+
 ## Farm in detail
 
 **The feeling:** a warm evening on a farm where something walks through the corn next to you, and you can hear it as badly as it can see you.
