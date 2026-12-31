@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 19 | 7.3 | 8 | 2 | 0 |
 | [Characters](#characters) | 54 | 8.3 | 54 | 0 | 0 |
-| [Models](#models) | 832 | 7.4 | 346 | 80 | 37 |
+| [Models](#models) | 854 | 7.4 | 368 | 80 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -394,6 +394,18 @@ Average 8.6
 | **9** | Sand Office, Desert Well, Desert Sign, Luggage Pile, Rock Arch, Plane Front, Plane Wing, Dino Skull, Giant Ribs, Stone Head, Trading Post, Wind Pump, Tomb Door |
 | **9.1** | Desert Temple, Pyramid |
 | **9.2** | Plane Tail |
+
+### Keep
+
+Average 8.6
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Castle Kitchen, Hay Wagon, Fire Basket, Shield Rack, Water Trough |
+| **8.4** | Big Catapult Arm, Straw Dummy |
+| **8.6** | Ring Wall, Ring Wall Broken, Draw Bridge, Stable Row, Big Catapult |
+| **8.8** | Gate House, Gate Grille, Chapel Small, Blacksmith House, Castle Banner, Castle Stall |
+| **9** | Keep, Corner Tower, Stacked Barrels, Court Well |
 
 ### Town
 

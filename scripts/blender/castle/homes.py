@@ -119,12 +119,12 @@ def chapel():
             pass
     voussoirs(3.5, 33.6, 1.75, 1.1, 1.7, 7, y + .65)
     for s in (-1, 1):
-        bar((s * 3.7, y, 33.9), (0, y, 36.0), .7, "kslate:slate", 2.2)
+        bar((s * 3.7, y, 33.4), (0, y, 35.3), .65, "kslate:slate", 2.2)
     bar((-2.2, y, 33.4), (2.2, y, 33.4), .35, WOODD)
     lathe([(0, 2.2), (.55, 2.15), (.85, 1.3), (1.0, .5), (1.45, 0), (1.2, 0), (0, .3)], "tgold:metal", (0, y, 30.8), n=12)
     ico((0, y, 30.8), .3, IRON, 1)
-    block(0, y, 36.9, .5, .5, 2.2, "kstoneC:sett", .1)
-    block(0, y, 37.15, 1.8, .5, .5, "kstoneC:sett", .1)
+    block(0, y, 36.7, .75, .75, 2.6, "kstoneC:sett")
+    block(0, y, 37.0, 2.2, .75, .75, "kstoneC:sett")
     # inside
     room_floor(13, 18)
     ceiling(13, 18)
@@ -147,9 +147,9 @@ def chapel():
         tuft(x, y, 1.1)
 
 
-def cauldron(x, y, z, r=1.8, fire=True):
+def cauldron(x, y, z, r=1.8, fire=True, skin="kiron:coat"):
     lathe([(0, 0), (r * .65, .15), (r, r * .6), (r * .96, r * 1.0), (r * .76, r * 1.28), (r * .9, r * 1.42), (r * .74, r * 1.45), (r * .7, r * 1.25), (0, r * 1.25)],
-          "kiron:coat", (x, y, z), n=10)
+          skin, (x, y, z), n=10)
     cyl((x, y, z + r * 1.28), r * .72, .1, "tleafL:ceramic", b=0, n=10)
     for i in range(5):
         a = i * 1.3
@@ -222,7 +222,8 @@ def kitchen():
                 dressed(11.5 + s * 4.3, 0, 1.2 + i * 2.1, 2.0 + .4 * (i % 2), 2.0, 1.1)
         with at((11.5, 0, 0)):
             voussoirs(6.6, 8.4, 2.6, 1.4, 1.2, 5)
-            plate([(-3.3, 0), (3.3, 0), (3.3, 8.4)] + [(3.3 * cos(pi * i / 8), 8.4 + 2.6 * sin(pi * i / 8)) for i in range(1, 8)] + [(-3.3, 8.4)], .3, "tbrick:bricks", (0, -.42, 0), (90, 0, 0), 0)
+            plate([(-3.3, 0), (3.3, 0), (3.3, 8.4)] + [(3.3 * cos(pi * i / 8), 8.4 + 2.6 * sin(pi * i / 8)) for i in range(1, 8)] + [(-3.3, 8.4)], .3, "tbrickD:bricks", (0, -.36, 0), (90, 0, 0), 0)
+            plate([(-2.6, 0), (2.6, 0), (3.0, 2.8), (2.0, 4.4), (1.8, 3.4), (.7, 6.4), (-.1, 4.6), (-1.3, 5.8), (-1.9, 3.5), (-2.9, 3.0)], .12, FIRE, (0, -.68, 0), (90, 0, 0), 0)
     for i in range(7):
         a = pi * (1 + i / 6)
         rock(11.5 + 2.6 * cos(a), -19.2 + 1.5 * sin(a), .5, 1.25)
@@ -232,7 +233,7 @@ def kitchen():
     bar((8.4, -20.1, 7.8), (14.6, -20.1, 7.8), .3, IRON)
     for x in (8.5, 14.5):
         bar((x, -20.1, 0), (x, -20.1, 8.0), .35, IRON)
-    cauldron(11.5, -19.55, 2.2, 1.85)
+    cauldron(11.5, -19.45, 2.3, 2.0, skin="kiron:ironwork")
     for s in (-1, 1):
         bar((11.5 + s * 1.7, -20.0, 4.4), (11.5, -20.1, 7.7), .14, IRONL)
     for x in (5.2, 17.8):
@@ -251,14 +252,13 @@ def kitchen():
     with at((-20.3, -6, 0)):
         barrel(0, 0, 0, 1.6, 3.6)
             # chimney and smoke
-    block(12, 7, 22.2, 4.6, 4.0, 7.0, MORTAR)
+    block(12, 7, 21.6, 4.6, 4.0, 5.8, MORTAR)
     with at((12, 7, 0)):
         for side in range(4):
             with face(side, 4.6 if side % 2 == 0 else 4.0, 4.0 if side % 2 == 0 else 4.6):
-                courses(*((-2.3, 2.3) if side % 2 == 0 else (-2.0, 2.0)), 20.2, 25.6, 2.7, 3.0, (), 0, out=.22)
-        block(0, 0, 25.85, 5.8, 5.2, .6, "kstoneC:sett", .2)
-        block(0, 0, 26.45, 3.0, 2.6, .7, "kstoneB:sett", .2)
-    for x, y, z, r in ((12.1, 7, 26.7, .75), (12.8, 7.2, 26.8, .85), (13.9, 7.3, 26.7, .95)):
+                courses(*((-2.3, 2.3) if side % 2 == 0 else (-2.0, 2.0)), 19.6, 24.4, 2.4, 3.0, (), 0, out=.22)
+        block(0, 0, 24.6, 5.8, 5.2, .6, "kstoneC:sett", .2)
+    for x, y, z, r in ((12.1, 7, 25.2, .6), (12.7, 7.1, 26.1, .85), (14.0, 7.3, 26.8, 1.15)):
         ico((x, y, z), r, SMOKE, 2, .12, 1.2, angle=60)
     ivy(-17, .5, 12, -B, 20, 1.5, 1.3)
     # inside: the pot on its hearth at the back, a table, shelves

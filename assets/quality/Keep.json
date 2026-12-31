@@ -1,0 +1,665 @@
+{
+ "models": {
+  "Keep": {
+   "class": "hero",
+   "most": 20000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.0,
+    0.0,
+    0.23438,
+    0.41667
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "no raised stair, the floor is at ground level for the collider; doors stand open instead of closed; buttresses flare less and less ivy"
+     ],
+     "stamp": "31ada428ac30"
+    }
+   ]
+  },
+  "GateHouse": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.23438,
+    0.08333,
+    0.48828,
+    0.40972
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "rocks at the tower feet smaller and less moss than the picture; banners striped; corbels simpler"
+     ],
+     "stamp": "5b9db1939f7e"
+    }
+   ]
+  },
+  "GateGrille": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.32812,
+    0.25,
+    0.40234,
+    0.35417
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "square top, the picture's grille is seen through an arch and has wooden bars"
+     ],
+     "stamp": "1a14d8fc4b5a"
+    }
+   ]
+  },
+  "CornerTower": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.5,
+    0.0,
+    0.60938,
+    0.40972
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "lower windows dark and small; corbels simpler than the picture"
+     ],
+     "stamp": "3ff5a9c3963f"
+    }
+   ]
+  },
+  "RingWall": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.61328,
+    0.15972,
+    0.82031,
+    0.40972
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "stones larger and more even; walkway stands on posts, fewer brackets, stair thinner"
+     ],
+     "stamp": "789f4127dee0"
+    }
+   ]
+  },
+  "RingWallBroken": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.82031,
+    0.16667,
+    1.0,
+    0.40972
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the collider gap splits it into two piles; rubble smaller and sparser"
+     ],
+     "stamp": "a6b46e967545"
+    }
+   ]
+  },
+  "DrawBridge": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.0,
+    0.45139,
+    0.19141,
+    0.74306
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "deck lies flat and longer; fewer stepped stones and no moss at the pillars"
+     ],
+     "stamp": "e45a238bc9e7"
+    }
+   ]
+  },
+  "ChapelSmall": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.1875,
+    0.40278,
+    0.35938,
+    0.73611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "door stands open; gable stones large and smooth; rose window and buttress caps simpler"
+     ],
+     "stamp": "4ea8602a086a"
+    }
+   ]
+  },
+  "CastleKitchen": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.77344,
+    0.40278,
+    1.0,
+    0.73611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "hearth reads as an arched fireplace in the wall rather than an open timber porch; smoke is small balls; herbs thin"
+     ],
+     "stamp": "2c6d8cff575a"
+    }
+   ]
+  },
+  "StableRow": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.35547,
+    0.47917,
+    0.57031,
+    0.73611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "horse heads thin and simple; less timber bracing; hay heaps smaller"
+     ],
+     "stamp": "e8562fb64398"
+    }
+   ]
+  },
+  "BlacksmithHouse": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.56875,
+    0.4375,
+    0.78125,
+    0.73889
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "fire is flat orange; stones larger than the picture"
+     ],
+     "stamp": "cb0f7657effb"
+    }
+   ]
+  },
+  "HayWagon": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.41016,
+    0.81944,
+    0.53125,
+    0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "straw duller and smoother than the picture, stalks read as sticks"
+     ],
+     "stamp": "1e56a81449a3"
+    }
+   ]
+  },
+  "BigCatapult": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.22266,
+    0.79861,
+    0.35156,
+    0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "frame taller and narrower than the picture; stone balls lie under the frame"
+     ],
+     "stamp": "1592579eb7e2"
+    }
+   ]
+  },
+  "BigCatapultArm": {
+   "class": "small",
+   "most": 1500,
+   "hangs": true,
+   "turn": 30,
+   "height": 12,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.25781,
+    0.80556,
+    0.34375,
+    0.90278
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "arm shorter and lower than in the picture"
+     ],
+     "stamp": "1b387befa950"
+    }
+   ]
+  },
+  "FireBasket": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.35547,
+    0.79861,
+    0.41016,
+    0.97917
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "flame is one flat orange"
+     ],
+     "stamp": "da0960ce14c5"
+    }
+   ]
+  },
+  "ShieldRack": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.53125,
+    0.79167,
+    0.63438,
+    0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "lion is crude; blunt rounded heads in place of pointed spears, for all ages"
+     ],
+     "stamp": "eaf831d0629b"
+    }
+   ]
+  },
+  "StackedBarrels": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.64453,
+    0.84028,
+    0.74609,
+    0.98333
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "extra sack and a fourth barrel"
+     ],
+     "stamp": "89562f7ffed6"
+    }
+   ]
+  },
+  "StrawDummy": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.74609,
+    0.8125,
+    0.81641,
+    0.98333
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "sacking smooth, few stitches and ropes"
+     ],
+     "stamp": "e447078a024a"
+    }
+   ]
+  },
+  "CastleBanner": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.81641,
+    0.77778,
+    0.86719,
+    0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "cloth flat without folds"
+     ],
+     "stamp": "2e6322f37fda"
+    }
+   ]
+  },
+  "WaterTrough": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.87109,
+    0.86111,
+    1.0,
+    0.98889
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "stones bevelled like tiles, less moss and grass; water seen only from above"
+     ],
+     "stamp": "5bf6ee99a559"
+    }
+   ]
+  },
+  "CastleStall": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.00391,
+    0.79167,
+    0.12891,
+    0.98889
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "carrots small and yellowish; roof cloth flat"
+     ],
+     "stamp": "22b119b8090b"
+    }
+   ]
+  },
+  "CourtWell": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Castle_Models1.png",
+   "box": [
+    0.14062,
+    0.79167,
+    0.22266,
+    0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "stones more bevelled than the picture; crank small"
+     ],
+     "stamp": "710abdac2631"
+    }
+   ]
+  }
+ }
+}

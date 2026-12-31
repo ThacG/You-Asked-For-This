@@ -4,7 +4,7 @@ import kit
 import math
 import paints  # noqa: F401
 
-STONES = ["kstone:sett"] * 3 + ["kstoneB:sett", "kstoneC:sett"]
+STONES = ["kstone:sett"] * 4 + ["kstoneB:sett"] * 2 + ["kstoneC:sett"] * 2 + ["kstoneW:sett", "kstoneS:sett"]
 MORTAR, DARK = "kmortar:sett", "kstoneB:sett"
 WOOD, WOODD, WOODL = "kwood:beam", "kwoodD:beam", "kwoodL:planks"
 SLATES = ["kslate:slate"] * 4 + ["kslateD:slate", "kslateL:slate"]
@@ -87,7 +87,8 @@ def courses(x0, x1, z0, z1, h=2.6, w=4.6, holes=(), core=1.0, coreM=MORTAR, out=
                 if not top or b <= top((x + e) / 2):
                     if core and top:
                         block((x + e) / 2, core / 2, (a + b) / 2, e - x, core, b - a, coreM)
-                    stone(x, e, a, b, pick(stones), out)
+                    # weathering: green stones low down, where the wall stays damp
+                    stone(x, e, a, b, "kstoneG:sett" if a < 6 and rnd.random() < (.45 if a < 3 else .2) else pick(stones), out)
                 x = e
 
 
@@ -331,3 +332,10 @@ def straw(x, y, z, sx, sy, sz, n=30, seed=1):
         p = Vector((x + sx * k * cos(a) * .93, y + sy * k * sin(a) * .93, z + sz * h * .93))
         d = Vector((cos(a) * k + u(-.5, .5), sin(a) * k + u(-.5, .5), h + u(-.4, .4))).normalized()
         bar(p, p + d * u(.6, 1.1), .1, "kstraw:straw")
+
+
+def moss(x, y, z, w, d=.6, n=10):
+    """Cushions of moss that lie on a ledge or in the corner at the foot of a wall."""
+    for i in range(n):
+        s = u(.35, .75)
+        leaf((x + u(-w / 2, w / 2), y + u(-d / 2, d / 2), z + u(0, .15)), (u(-.25, .25), u(-.25, .25), 1), s, pick(["kmoss:foliage", "kmoss:foliage", "tleafD:foliage"]))

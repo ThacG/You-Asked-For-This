@@ -134,6 +134,7 @@ local SUITES: { [string]: () -> string } = {
 	end,
 	targets3 = function()
 		return load("tests/targets3.luau")({
+			Items = load("src/common/shared/Items.luau"),
 			Lifting = load(`{RUN}/Lifting.luau`), Rolling = load(`{SERVER}/Rolling.luau`), Row = load(`{RUN}/Rolling.luau`), Pulling = load(`{RUN}/Pulling.luau`),
 			Tricks = load(`{RUN}/Tricks.luau`), Pets = load(`{SERVER}/Creatures/Pets.luau`), Layout = load(layout), Grid = load(`{SERVER}/Creatures/Grid.luau`),
 		})

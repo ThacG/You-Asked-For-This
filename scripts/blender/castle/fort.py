@@ -49,11 +49,14 @@ def keep():
     for sx in (-1, 1):
         for sy in (-1, 1):
             quoins(sx * W / 2, CY + sy * D / 2, 2.4, 47, sx, sy, 3.7, 4.2, 2.6, .5)
-            # battered buttresses at the foot of every corner
-            x, y = sx * 22.2, CY + sy * D / 2
-            d = 2.4 if sy < 0 else .9
-            for z, h, w, t in ((0, 4, 5.6, 1.0), (4, 3.6, 4.8, .78), (7.6, 3.4, 4.0, .56), (11, 3, 3.2, .36)):
-                block(sx * (25 - w / 2), y + sy * (d * t - .5), z + h / 2, w, 1.0 + d * t * .4, h - .12, pick(STONES), .4)
+            # battered buttresses at the foot of every corner; in front they step far out
+            y = CY + sy * D / 2
+            d = 4.3 if sy < 0 else .3
+            for z, h, w, t in ((0, 4.2, 6.6, 1.0), (4.2, 3.9, 5.7, .76), (8.1, 3.7, 4.8, .53), (11.8, 3.4, 3.9, .32)):
+                block(sx * (25 - w / 2), y + sy * (d * t / 2 - .5), z + h / 2, w, d * t + 1.0, h - .12, pick(STONES), .45)
+                block(sx * (25 - w / 2), y + sy * (d * t / 2 - .5), z + h - .05, w + .02, d * t + 1.1, .4, "kstoneC:sett")
+                if sy < 0:
+                    moss(sx * (24.9 - w / 2), y - d * t - .2, z + h + .15, w * .8, .7, 7)
     # windows
     for side, rows in ((0, [(28, (-6, 6)), (37, (-8, 0, 8)), (45.5, (-8, 0, 8))]), (1, [(27, (-8, 8)), (37, (-9, 0, 9)), (45.5, (-9, 0, 9))]),
                        (2, [ (37, (-12, 0, 12)), (45.5, (-12, 0, 12))]), (3, [(27, (-8, 8)), (37, (-9, 0, 9)), (45.5, (-9, 0, 9))])):
@@ -126,18 +129,18 @@ def keep():
             banner(0, 14.5, 4.6, 9.5, 0)
     plate([(-4, -12), (4, -12), (4, 16), (-4, 16)], .08, "kred:cloth", (0, 0, .12), b=0)
     # the top: corbels, parapet, merlons, four little turrets
-    block(0, CY, 53.6, W - .4, D - .4, 1.2, "kstoneB:sett")
+    block(0, .95, 53.9, 48.4, 40.6, .7, "kstoneB:sett")
     for side in range(4):
         with face(side, W, D, CY):
             block(0, -.25, 50.6, (W if side % 2 == 0 else D) - 8, .3, 1.2, "kmortar:sett")
     for side in range(4):
-        with face(side, 49, 41, 1.75):
-            w = 49 if side % 2 == 0 else 41
-            n = round((w - 12) / 5.6)
+        with face(side, 49.2, 41.4, .95):
+            w = 49.2 if side % 2 == 0 else 41.4
+            n = round((w - 12) / 3.5)
             for i in range(n):
                 x = -(w - 14) / 2 + i * (w - 14) / (n - 1)
-                block(x, .75, 51.6, 1.3, 1.2, 1.6, "kstoneB:sett")
-                block(x, .35, 53.1, 1.5, 1.6, 1.3, "kstoneC:sett")
+                block(x, 1.3, 51.3, 1.4, 1.6, 1.9, "kstoneB:sett")
+                block(x, .7, 53.0, 1.6, 2.4, 1.6, "kstoneC:sett")
             courses(-w / 2 + 5, w / 2 - 5, 53.7, 58, 2.15, 6, (), 1.6)
             block(0, .8, 58.2, w - 10, 1.9, .5, "kstoneC:sett", .14)
             n = 4
@@ -145,7 +148,7 @@ def keep():
                 merlon(-(w - 17) / 2 + i * (w - 17) / (n - 1), .8, 58.4, 3.6, 1.8, 3.4)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            x, y = sx * 19.8, (-14.6 if sy < 0 else 16.7)
+            x, y = sx * 19.8, (-15.4 if sy < 0 else 16.7)
             for i in range(3):
                 block(x + sx * (i * .4 - .8), y + sy * (i * .4 - .8), 47.6 + i * 1.3, 7.6, 7.6, 1.34, pick(STONES))
             block(x, y, 55.6, 8.2, 8.2, 9.2, MORTAR)
@@ -164,8 +167,10 @@ def keep():
                         merlon(ex * 3.2, ey * 3.2, 60.9, 2.7, 2.7, 3.1)
     for x in range(-21, 23, 6):
         if abs(x) > 11:
-            tuft(x, -20.4 + u(0, .6), 1.5)
+            tuft(x, -20.3 if abs(x) < 17 else -21.3, 1.0)
     ivy(-9.5, 1, 9, CY - D / 2 - .25, 14, 1.2, 1.2)
+    ivy(10.5, 1, 12, CY - D / 2 - .25, 18, 1.4, 1.2)
+    ivy(-13, 16, 30, CY - D / 2 - .2, 16, 2.0, 1.4)
     ivy(17, 14, 27, CY - D / 2 - .2, 18, 1.8, 1.3)
     ivy(-19.5, 1, 33, CY - D / 2 - .2, 46, 2.8, 1.4)
     ivy(20.5, 1, 17, CY - D / 2 - .2, 16, 2.0, 1.3)
@@ -317,6 +322,8 @@ def ringwall():
     for x in (-19.4, -10, -.6, 5.6, 18.9):
         block(x, -3.5, .6, 1.6, 1.4, 1.2, pick(STONES), .25)
     ivy(-14.5, .5, 14, 0, 16, 1.8, 1.3)
+    for x in (-17, -4, 9, 16):
+        moss(x, -.3, .1, 3.5, .5, 3)
     for x in (-18, -5, 8, 19):
         tuft(x, -.9, 1.3)
 
@@ -354,6 +361,8 @@ def ringwallbroken():
     for x, y in ((-7, 1), (-5.8, 2.6), (6.6, .2), (7.2, -2.2), (5.6, 2.4), (-6.8, -1.4)):
         rock(x, y, .25, u(.8, 1.2))
     ivy(-18.4, .5, 17, .15, 22, 1.5, 1.3)
+    for x, z in ((-17, 2.45), (12, 4.9), (-13, 9.95), (17.5, 9.8), (-10, 7.35)):
+        moss(x, .6, z, 2.6, .8, 6)
     for x, y in ((-19, -1.8), (-10.5, -2.4), (-15, -2.2), (9.5, -3.0), (19, -3.0), (13, 3.2), (-13, 3.2), (16, 3.3)):
         tuft(x, y, 1.3)
 

@@ -4,7 +4,7 @@ local function check(what: string, fine: boolean)
 	assert(fine, what)
 end
 
-return function(M: { Lifting: any, Rolling: any, Row: any, Pulling: any, Tricks: any, Pets: any, Layout: any, Grid: any }): string
+return function(M: { Items: any, Lifting: any, Rolling: any, Row: any, Pulling: any, Tricks: any, Pets: any, Layout: any, Grid: any }): string
 	local Lifting, Rolling, Row, Pulling, Grid = M.Lifting, M.Rolling, M.Row, M.Pulling, M.Grid
 	local done = 0
 	local function test(name: string, run: () -> ())
@@ -136,6 +136,9 @@ return function(M: { Lifting: any, Rolling: any, Row: any, Pulling: any, Tricks:
 
 	test("only metal is pulled, and only light furniture creeps", function()
 		check("loot", Pulling.metal("Stapler") and Pulling.metal("Register") and not Pulling.metal("Cake") and not Pulling.metal("Plush"))
+		for kind in Pulling.Loot do
+			check(`{kind} is a real item`, M.Items.Rows[kind] ~= nil)
+		end
 		check("furniture", Pulling.furniture("SchoolChair", "Light", "Metal") and Pulling.furniture("Basket", "Light") and not Pulling.furniture("Shelf", "Tall", "Metal") and not Pulling.furniture("PupilDesk", "Light", "Wood"))
 		check("creeps a little", Pulling.Creep < 1 and Pulling.Clear > Pulling.Creep + 3)
 	end)
