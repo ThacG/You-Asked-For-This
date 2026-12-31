@@ -29,6 +29,19 @@ OTHER = {"Snowman": ("Ball", "Body", "Head", "ArmL", "ArmR"), "Goose": ("Body", 
 OPEN = {"Dog": (.8, 3.45, 2.3), "Pig": (.5, 3, 2.34), "Rabbit": (.9, 2.94, 2.12), "Monkey": (.7, 3.34, 2.24), "Duck": (.7, 3.62, .86), "Penguin": (.7, 3.9, .86)}      # awake in PetArt
 
 
+RUNNER = ("Body", "Eyes", "Lids", "WingL", "WingR", "LegL", "LegR")
+# How the game holds a piece while it is awake or runs: axis, radians, and the joint it turns around, in Blender's axes.
+BENT = {"Potato": {"Lids": ("x", -1.05, (0, -1.12, 2.55)), "WingL": ("y", -2.5, (1.45, 0, 2.15)), "WingR": ("y", 2.5, (-1.45, 0, 2.15))},
+        "Unicorn": {"Lids": ("x", -1.05, (0, -2.06, 3.2))}}
+
+
+def turned(axis, a, pivot):
+    c, s = math.cos(a), math.sin(a)
+    m = np.array({"x": [[1, 0, 0], [0, c, -s], [0, s, c]], "y": [[c, 0, s], [0, 1, 0], [-s, 0, c]]}[axis])
+    p = np.array(pivot, float)
+    return m, tuple(p - m @ p)
+
+
 def parts(name):
     """[(piece, matrix, offset)] in studs, Z up, front -Y."""
     I = np.eye(3)
@@ -37,9 +50,12 @@ def parts(name):
     wave = {"Gingerbread": PERSON, "Gnome": ("Body", "Head", "LegL", "LegR"),
             "Tornado": ("Body", "Mid", "Top", "Face"),
             "Octopus": ("Body", "Head", "ForeL", "ForeR", "ArmL", "ArmR", "CurlL", "CurlR"),
-            "Frog": ("Body", "Head", "Jaw", "ArmL", "ArmR", "LegL", "LegR"), "Grandma": PERSON}
+            "Frog": ("Body", "Head", "Jaw", "ArmL", "ArmR", "LegL", "LegR"), "Grandma": PERSON,
+            "Potato": RUNNER, "NestEgg": [k for k in RUNNER if k != "Lids"], "Teddy": [k for k in RUNNER if k != "Lids"],
+            "Unicorn": [k for k in FOUR if k != "TailTip"], "ToyCar": ("Body", "PawFL", "PawFR", "PawBL", "PawBR")}
     if name in wave:
-        return [(name+"_"+k, I, (0, 0, 0)) for k in wave[name]]
+        bent = BENT.get(name, {})
+        return [(name+"_"+k, *(turned(*bent[k]) if k in bent else (I, (0, 0, 0)))) for k in wave[name]]
     if name in ("Pumpkin", "Piano", "Train"):
         return [(name+"_"+k, I, (0, 0, 0)) for k in ("Body", "Eyes", "Lids", "WingL", "WingR", "LegL", "LegR")]
     if name in ("Teacher", "Scarecrow", "Crow"):

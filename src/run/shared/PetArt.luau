@@ -121,11 +121,11 @@ Art.Magnet.joints.LegR.at = V(-1.35, 1.3, 0)
 thing("Pumpkin", "F5882A", { 2.75, 0.6 }, { 1.05 }, { own = true, pitch = 0.95, glow = "FFC933" })
 thing("Piano", "2B2440", { 2.75, 0.8 }, { 1.05 }, { own = true, pitch = 0.7, trail = "F4F9FF" })
 thing("Train", "C4332B", { 2.75, 1.02 }, { 1.05 }, { own = true, pitch = 0.75, trail = "B8C4CC" })
-thing("Potato", "C79A5B", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.1 }) -- stand-in until it has a model
-thing("NestEgg", "F4EBD0", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.5 }) -- stand-in until it has a model
-thing("Unicorn", "F4F9FF", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.3, trail = "FF8FB8" }) -- stand-in until it has a model
-thing("Teddy", "A8703F", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.2 }) -- stand-in until it has a model
-thing("ToyCar", "E03A30", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.4, trail = "B8C4CC" }) -- stand-in until it has a model
+thing("Potato", "C79A5B", { 2.55, 1.12 }, { 1.45, 2.15 }, { own = true, pitch = 1.1, glow = "FFC933" })
+thing("NestEgg", "F4EBD0", { 2.85, 1.24 }, { 1.32, 2.1 }, { own = true, pitch = 1.5 }) -- its eyes are two drops of ink, so it has no lids
+beast("Unicorn", "F4F9FF", { eye = { 3.2, 2.06 }, head = { 2, 1.1 }, tail = { 2, -1.35 }, without = { "TailTip" }, legs = { 1.2, 0.65, 0.75, 0.65, -0.9 }, awake = 1.05, pitch = 1.3, sounds = own("ThingMumble") })
+thing("Teddy", "A8703F", { 2.98, 1.05 }, { 0.95, 2.05 }, { own = true, pitch = 1.2 }) -- buttons do not blink
+beast("ToyCar", "E03A30", { eye = { 1.45, 1.98 }, head = { 1.5, 1 }, tail = { 1.5, -1.9 }, without = { "Head", "Lids", "Tail", "TailTip" }, legs = { 0.52, 1.4, 1.05, 1.4, -1.19 }, pitch = 1.4, sounds = own("ThingMumble") }) -- four wheels on their axles
 
 thing("LuckyBlock", "FFC933", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.3 }) -- stand-in until it has a model
 thing("Umbrella", "D93A8A", { 2.75, 0.86 }, { 1.2 }, { pitch = 1 }) -- stand-in until it has a model

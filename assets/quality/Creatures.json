@@ -2294,6 +2294,151 @@
      "stamp": "fbaac450bddb"
     }
    ]
+  },
+  "Potato": {
+   "picture": "Concept_Targets4_A.png",
+   "box": [
+    0.078,
+    0.0,
+    0.218,
+    0.216
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Skin is smoother than the crusty peel of the picture, steam is two solid white ribbons"
+     ],
+     "stamp": "c14507fe9d0d"
+    }
+   ]
+  },
+  "NestEgg": {
+   "picture": "Concept_Targets4_A.png",
+   "box": [
+    0.09,
+    0.218,
+    0.203,
+    0.404
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Dots are darker than the pastel ones of the picture and arms end in open hands instead of fists"
+     ],
+     "stamp": "cd6a8bc7d442"
+    }
+   ]
+  },
+  "Unicorn": {
+   "picture": "Concept_Targets4_A.png",
+   "box": [
+    0.084,
+    0.407,
+    0.193,
+    0.595
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Mane is stiff locks without the curls of the picture, colours are stronger, coat is bare of fur"
+     ],
+     "stamp": "f86eea5aea5b"
+    }
+   ]
+  },
+  "Teddy": {
+   "picture": "Concept_Targets4_A.png",
+   "box": [
+    0.099,
+    0.6,
+    0.196,
+    0.794
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Fur is a surface and not tufts, bare forehead seam is short"
+     ],
+     "stamp": "6bf5afdc4c37"
+    }
+   ]
+  },
+  "ToyCar": {
+   "picture": "Concept_Targets4_A.png",
+   "box": [
+    0.099,
+    0.799,
+    0.203,
+    0.99
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Lamps stand out in cones behind and the mouth is narrower than in the picture"
+     ],
+     "stamp": "ec3675724079"
+    }
+   ]
   }
  }
 }
