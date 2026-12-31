@@ -116,6 +116,13 @@ Numbers live in src/common/shared/Items.luau and Mutations.luau. This page expla
 | ArcticHeavy | Fish in an ice block | Epic | 2.4 × 1.8 × 1.8 | A clear block of blue ice with a surprised fat fish inside and a delivery label frozen on. |
 | ArcticFragile | Unmelted snowflake | Legendary | 1.6 × 1.6 × 0.4 | One hand-sized six-armed crystal on a small black velvet stand, very thin arms. |
 | ArcticTreasure | Undelivered present | Mythic | 1.5 × 1.5 × 1.5 | A red present with a gold bow and a snowed-on label that says RETURN TO SENDER. |
+| VolcanoRoll | Hopping lava stone | Common | 1.2 x 1.2 x 1.2 | A glowing round stone that looks ready to hop. |
+| VolcanoLoud | Quake bell | Uncommon | 1.3 x 1.5 x 1.3 | A squat bronze bell on a cracked stone foot. |
+| VolcanoGlow | Ember in a jar | Rare | 1 x 1.6 x 1 | A jam jar with one orange ember and a lid with air holes. |
+| VolcanoHeavy | Basalt block | Epic | 2.4 x 1.8 x 1.8 | A six-sided block of basalt with a delivery label. |
+| VolcanoFragile | Obsidian mirror | Legendary | 1.5 x 1.7 x 0.4 | A polished black mirror in a thin brass ring. |
+| VolcanoTreasure | Fire opal | Mythic | 1.3 x 1.2 x 1.3 | An opal with red and orange fire in it, on a small cushion. |
+| WarmEgg | Warm stone egg | Mythic, nest only | 1.4 x 1.8 x 1.4 | A speckled stone egg that glows from inside. |
 | CastleRoll | Cannonball | Common | 1.3 × 1.3 × 1.3 | Pitted iron ball with a paper postage stamp and a return address label. |
 | CastleLoud | Royal trumpet | Uncommon | 0.8 × 1 × 1.7 | Brass herald trumpet with a small blue pennant, a crown in relief, a dent in the bell. |
 | CastleFragile | Dragon teacup | Rare | 1.4 × 1.1 × 1.2 | Green china teacup, its handle a curled dragon that puts one claw into the tea, gold rim, saucer. |

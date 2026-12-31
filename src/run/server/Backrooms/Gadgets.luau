@@ -132,7 +132,7 @@ local function side(plan: any, layout: any, foot: { [number]: number }, thing: a
 		local x, z = thing.x + outX * thing.w / 2, thing.z + outZ * thing.d / 2
 		local box = plan.rooms[thing.room].box
 		local inside = math.abs(x + outX * STAND - box.x) < box.w / 2 and math.abs(z + outZ * STAND - box.z) < box.d / 2
-		if (inside or (only ~= "Fires" and only ~= "Tide" and only ~= "Siege" and only ~= "Cold" and only ~= "Cannons")) and reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
+		if (inside or (only ~= "Fires" and only ~= "Tide" and only ~= "Siege" and only ~= "Cold" and only ~= "Cannons" and only ~= "Lava")) and reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
 			return { x = x, z = z, outX = outX, outZ = outZ }
 		end
 	end
@@ -244,7 +244,9 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 				for _, turn in { first, first + math.pi, first + math.pi / 2, first - math.pi / 2 } do
 					local outX, outZ = math.round(math.sin(turn)), math.round(math.cos(turn))
 					local x, z = piece.x + outX * (row.w / 2), piece.z + outZ * (row.d / 2)
-					if reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
+					local box = plan.rooms[piece.room].box
+					local inside = math.abs(x + outX * STAND - box.x) < box.w / 2 and math.abs(z + outZ * STAND - box.z) < box.d / 2
+					if inside and reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
 						table.insert(list, { kind = kind, x = x, z = z, outX = outX, outZ = outZ, room = piece.room, thing = i })
 						break
 					end

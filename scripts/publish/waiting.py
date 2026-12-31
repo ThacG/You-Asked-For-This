@@ -5,7 +5,7 @@ would be plain blocks. After a yes, take the line out here, upload, and run gate
 import re
 
 # Place, monster or thing to catch, and the set of models in Studio's folder that belongs to it.
-PLACES = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel"}
+PLACES = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel", "Volcano": "Volcano"}
 MONSTERS = ["Teacher", "Scarecrow", "Snowman", "Loafer", "Tiger", "Gingerbread", "Gnome", "Tornado", "Octopus", "Frog", "Grandma"]
 OBJECTIVES = ["Pinata", "Rainbow"]
 TARGETS = ["Balloon", "Football", "Magnet", "Pumpkin", "Piano", "Train", "Potato", "NestEgg", "Unicorn", "Teddy", "ToyCar"]
