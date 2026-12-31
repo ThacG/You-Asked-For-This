@@ -23,6 +23,9 @@ Problems.Kinds = {
 	Swap = { wave = { first = 22, every = 34, warn = 3, lasts = 0.6, shaky = 8 } },
 	Lava = { wave = { first = 6, every = 5, warn = 0.2, lasts = 0.4, shaky = 1.5 } }, -- each puddle has its own warning
 	Meteors = { wave = { first = 12, every = 11, warn = 0.2, lasts = 0.4, shaky = 4 } },
+	GiantHeads = {}, -- these three are in Ailments
+	Hiccups = {},
+	Sticky = {},
 } :: { [string]: Kind }
 
 Problems.Lava = { warn = 1.7, lasts = 11, hurts = 18, least = 3.5, most = 6.5, high = 1.1 } -- high: whoever stands or jumps higher than this is safe

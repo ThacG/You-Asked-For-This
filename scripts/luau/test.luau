@@ -270,6 +270,12 @@ SUITES.ages = function()
 	return load("tests/ages.luau")(load(`{RUN}/Ages.luau`), load(`{RUN}/Blanks.luau`), load(`{SERVER}/Desk.luau`), texts)
 end
 
+SUITES["heads-hiccups-sticky"] = function()
+	return load("tests/heads-hiccups-sticky.luau")({
+		Ailments = load(`{RUN}/Ailments.luau`), Fit = load(`{RUN}/Fit.luau`), Blanks = load(`{RUN}/Blanks.luau`), Problems = load(`{RUN}/Problems.luau`), RunText = load(`{RUN}/RunText.luau`), Contract = load("src/shared/Contract.lua"),
+	})
+end
+
 SUITES.finds = function()
 	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze))
 end

@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
+local Ailments = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("Ailments"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Problems = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Problems"))
@@ -73,7 +74,7 @@ local function set(new: string, hold: boolean?)
 	if humanoid and not (new == "Sprint" and (player:GetAttribute("Spent") or player:GetAttribute("Frog"))) then
 		local speed = (RunConfig.Speed :: any)[new] -- at once, without waiting for the server
 		local sheet = State.list("Sheet")
-		humanoid.WalkSpeed = (if player:GetAttribute("Carrying") then math.min(speed, RunConfig.Speed.Carry * (player:GetAttribute("PerkCarry") or 1)) else speed) * (if sheet and State.get("Phase") == "Contract" then Problems.factor(sheet.twists, "legs") else 1) * (player:GetAttribute("Pace") or 1)
+		humanoid.WalkSpeed = (if player:GetAttribute("Carrying") then math.min(speed, RunConfig.Speed.Carry * (player:GetAttribute("PerkCarry") or 1)) else speed) * (if sheet and State.get("Phase") == "Contract" then Problems.factor(sheet.twists, "legs") else 1) * (player:GetAttribute("Pace") or 1) * Ailments.legs(player:GetAttribute("Clung") :: number?)
 	end
 	for name, button in buttons do
 		button.set(name == want)
