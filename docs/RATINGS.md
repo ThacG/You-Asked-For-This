@@ -17,13 +17,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 21 | 7.4 | 10 | 2 | 0 |
-| [Characters](#characters) | 57 | 8.3 | 57 | 0 | 0 |
-| [Models](#models) | 914 | 7.5 | 419 | 80 | 37 |
+| [Places](#places) | 22 | 7.5 | 11 | 2 | 0 |
+| [Characters](#characters) | 63 | 8.3 | 62 | 0 | 0 |
+| [Models](#models) | 929 | 7.5 | 433 | 80 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
-| [Sounds](#sounds) | 231 | 8.9 | 220 | 0 | 11 |
+| [Sounds](#sounds) | 231 | 8.7 | 220 | 6 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
 | [Concept art](#concept-art) | 91 | 9.0 | 91 | 0 | 0 |
 
@@ -33,8 +33,14 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak |
 | ---: | --- | --- |
+| **3** | Shop Power Cut (sounds) | Codex: Lower the opening impact by 8 dB and shorten its boom to 200 ms. Add a steady electrical buzz before the failure, then five distinct relay clacks and fluorescent sputters spaced 250–550 ms apart. Remove a layer of hum with each shutdown until the room falls silent. |
+| **4** | Scorpion Nest (sounds) | Codex: Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz. |
+| **5** | Penguin Honk (sounds) | Codex: Remove 280 ms of leading silence. Lower the main call by four semitones, add a rough nasal throat layer 8 dB underneath and give the second note more presence. The smooth harmonics suggest a cartoon cackle. |
 | **5.5** | City (places) | good skyline and shop fronts, but it is made of square rooms and not of streets, and the towers are boxes |
 | **5.5** | Castle (places) | good stone and torch light, but a castle in name only: square yards, no gate, no keep, no height |
+| **5.6** | Room (sounds) | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. |
+| **5.8** | Room Graveyard (sounds) | Codex: Raise the wind bed by 8 dB and lower the call by 4 dB. Replace the sustained howl-like contour with two rounded owl hoots around 350–500 Hz, separated by 400 ms. Introduce gentle wind movement throughout. |
+| **5.8** | Sand Pour Loop (sounds) | Codex: Reduce the sharp crinkling peaks by 4–6 dB and narrow the level swings to about 3 dB. Add a continuous softer stream of grains striking stone around 500 Hz–3 kHz, occasional individual pebble ticks and a quiet 0.5-second stone-room reflection. Crossfade the loop over 400 ms. |
 
 ## Places
 
@@ -53,6 +59,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **7.5** | [Capsule](../assets/previews/Capsule_Docked.jpg) | full of detail and jokes, and you know it is yours. Metal and paint have no wear yet. | first look |
 | **8.3** | [Museum](../assets/previews/Place_Museum.jpg) | Green wallpaper instead of pale stone with arches, and the openings to the side rooms are plain rectangles without any trim. | gate |
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
+| **8.6** | Fair | the picture is fuller and warmer: lamp strings run along every fence and the stalls stand closer together | gate |
 | **8.6** | [Farm](../assets/previews/Farm_Play1.jpg) | No pond, the pig pen has no pigs, and the air to the west is a flat red. | gate |
 | **8.6** | Keep | the yard is a little even, without the puddles and wheel tracks of the picture, and flames in the baskets are small | gate |
 | **8.7** | [Cavern](../assets/previews/Cavern_Play1.jpg) | The hole over the lake shows a plain bright disc instead of trees. No stairs and no upper paths as in the picture. Beside doors the wall is flat. | gate |
@@ -68,6 +75,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
+| **7.7** | Tiger | Flush stripes still break into angular islands on the legs and tail, and the brows still look tense. | gate |
 | **8** | Cat | Thac's pick, moves like a cat | first look |
 | **8** | Chicken | the first character, a face you remember | first look |
 | **8** | Clown | colourful and creepy | first look |
@@ -83,7 +91,10 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8** | Vampire | cape and face are strong | first look |
 | **8** | Witch | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is shorter, the hat brim is not torn and the shawl is small. | gate |
 | **8** | Wizard | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fewer stars, plain cape at the back, staff held level. | gate |
+| **8.1** | Crow | The outer feather tips are angular at close range. | gate |
+| **8.1** | Teacher | The overlapping skirt stays closed but the centre pleat looks stiff during a long stride. | gate |
 | **8.2** | Alien | The suit is slimmer and shows less quilting than in the picture | gate |
+| **8.2** | Balloon | The shared half-open eyes lose the peaceful closed-eye expression. | gate |
 | **8.2** | Rabbit | The body has no single hairs and the ears have straight edges | gate |
 | **8.2** | Yeti | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fur locks are coarse and the scarf has no knitted stitches. | gate |
 | **8.2** | Zombie | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is spiky and the shirt is cleaner than in the picture. | gate |
@@ -93,12 +104,12 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.3** | Diamond | The facets are plain colours without the glassy depth of the picture | gate |
 | **8.3** | Duck | The chest feathers end in points and the wings are smaller than in the picture | gate |
 | **8.3** | Ghost | The folds are shallow and the arms hang straighter than in the picture | gate |
+| **8.3** | Loafer | The fur reads shorter and curlier than the long brushed coat in the picture. | gate |
 | **8.3** | Ninja | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. No quilting on the jacket. | gate |
 | **8.3** | Penguin | The tailcoat only shows from the side and the back | gate |
 | **8.3** | Pig | The coat shows no single hairs and the ears are more open than in the picture | gate |
 | **8.3** | Slime | The curl on top is smaller, and the drips and bubbles hardly show | gate |
 | **8.3** | Taco | The meat is hidden by the lettuce and the cheese shreds are few | gate |
-| **8.3** | Tiger | Head smaller than the picture and less fluffy at the cheeks, no smile in profile; Stripes stand a little proud of the fur, eyes bulge slightly from the side | gate |
 | **8.3** | Toilet | The bath mat is knobbly instead of shaggy and the bubbles are not clear | gate |
 | **8.3** | Werewolf | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Stands upright instead of hunched. | gate |
 | **8.4** | Banana | The bend is hidden from the front, the peel tips are blunter than drawn | gate |
@@ -109,7 +120,9 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.4** | Cow | The hair is spiky and the legs have no knees | gate |
 | **8.4** | Donut | The sprinkles sit in a more even pattern than in the picture and the left rim shows little dough | gate |
 | **8.4** | Fish | The bowl is solid because the game has no clear glass for it, and the fins are stiffer than the veils in the picture | gate |
+| **8.4** | Football | The leather has little of the grass wear in the drawing. | gate |
 | **8.4** | Ice Cream | The strawberry scoop drips less and the smile is small | gate |
+| **8.4** | Magnet | The lower screws are hard to distinguish among the attached objects. | gate |
 | **8.4** | Pizza | The drips are thicker and the browning of the cheese is weaker than drawn | gate |
 | **8.4** | Snake | The coils are wider and less even than the neat ring in the picture | gate |
 | **8.5** | Cheese | The bite at the thin end is seen from the side more than from the front, and the rind is straighter than in the picture | gate |
@@ -118,11 +131,11 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.6** | Brainrot | The flakes on the crust are few and a little regular | gate |
 | **8.6** | Dog | The tail is slimmer than in the picture and the locks are coarse | gate |
 | **8.6** | Goose | Tail feathers look like stacked plates from behind; Body sides bare under spread wings | gate |
-| **8.6** | Loafer | Paler than the picture and thinner fur clumps on chest and legs; Towel smoother and brighter, nose pad sits like a separate patch | gate |
 | **8.6** | Money | Sack weave is softer than drawn, one bow end comes close to the left eye | gate |
 | **8.6** | Monkey | The ears show no hollow and the arms are straighter than in the picture | gate |
 | **8.6** | Snowman | No ring of snow clumps at the base, because the ball rolls; Scarf is flat stripes without the knit, eyes and brows smaller than in the picture | gate |
 | **8.7** | Phone | The bumper corners are rounder than drawn and the back is plain | gate |
+| **8.7** | Scarecrow | The hat brim needs a deeper tear and a rougher cloth edge. | gate |
 | **8.7** | Sock | The smile sits half behind the eyes and the knit is finer than drawn | gate |
 | **8.9** | Homework | Worn edges are only at two corners | gate |
 
@@ -310,8 +323,9 @@ Average 8.2
 | ---: | --- |
 | **7.6** | Sweet Jelly |
 | **7.9** | Rainbow Lens, Heat Lamp Coil |
-| **8** | Pinata Open, Sweet Twist, Sweet Lolly |
+| **8** | Sweet Twist, Sweet Lolly |
 | **8.1** | Sweet Coin |
+| **8.2** | Pinata Open |
 | **8.3** | Pinata Llama, Sweet Ball |
 | **8.5** | Pinata Stand |
 | **8.6** | Heat Lamp Stand |
@@ -349,6 +363,21 @@ Average 8.2
 | **8.6** | Wheel Back, Water Tank, Fan |
 | **8.8** | Farm Tractor, Wind Mill, Apple Tree |
 | **9.1** | Red Barn |
+
+### Finds
+
+Average 8.3
+
+| Mark | Models |
+| ---: | --- |
+| **7.9** | Find Spoon Tunnel |
+| **8** | Find Quiet Room |
+| **8.1** | Find Secret Stair, Task Box |
+| **8.2** | Find Crystal Ball, Task Parcel |
+| **8.3** | Find Laundry Chute, Find Tea Leaves, Find Lion Lullaby, Find Cavern Hoard |
+| **8.4** | Find Actual Exit, Find Office Party, Task Clock |
+| **8.6** | Find Star Radar |
+| **8.9** | Task Bench |
 
 ### Fair
 
@@ -543,17 +572,17 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **–** | Alien Chatter | not heard yet | Codex |
-| **–** | Dust Trickle | not heard yet | Codex |
-| **–** | Goose Hiss | not heard yet | Codex |
-| **–** | Goose Honk | not heard yet | Codex |
-| **–** | Penguin Honk | not heard yet | Codex |
-| **–** | Room | not heard yet | Codex |
-| **–** | Room Cavern | not heard yet | Codex |
-| **–** | Room Graveyard | not heard yet | Codex |
-| **–** | Sand Pour Loop | not heard yet | Codex |
-| **–** | Scorpion Nest | not heard yet | Codex |
-| **–** | Shop Power Cut | not heard yet | Codex |
+| **3** | Shop Power Cut | Codex: Lower the opening impact by 8 dB and shorten its boom to 200 ms. Add a steady electrical buzz before the failure, then five distinct relay clacks and fluorescent sputters spaced 250–550 ms apart. Remove a layer of hum with each shutdown until the room falls silent. | Codex |
+| **4** | Scorpion Nest | Codex: Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz. | Codex |
+| **5** | Penguin Honk | Codex: Remove 280 ms of leading silence. Lower the main call by four semitones, add a rough nasal throat layer 8 dB underneath and give the second note more presence. The smooth harmonics suggest a cartoon cackle. | Codex |
+| **5.6** | Room | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. | Codex |
+| **5.8** | Room Graveyard | Codex: Raise the wind bed by 8 dB and lower the call by 4 dB. Replace the sustained howl-like contour with two rounded owl hoots around 350–500 Hz, separated by 400 ms. Introduce gentle wind movement throughout. | Codex |
+| **5.8** | Sand Pour Loop | Codex: Reduce the sharp crinkling peaks by 4–6 dB and narrow the level swings to about 3 dB. Add a continuous softer stream of grains striking stone around 500 Hz–3 kHz, occasional individual pebble ticks and a quiet 0.5-second stone-room reflection. Crossfade the loop over 400 ms. | Codex |
+| **6** | Dust Trickle | Codex: Lower the continuous 6–12 kHz hiss by 5 dB. Add irregular grain impacts around 1–4 kHz and several tiny pebble ticks, keeping the trickle active until 1.65 s before a short fade. | Codex |
+| **6** | Goose Hiss | Codex: Reduce the initial sub-100 Hz thump by 8–10 dB. Add a 15–30 ms hard beak clack and a low, raspy avian throat sound underneath the hiss at about −8 dB relative to it. Give the airflow a more aggressive initial attack and slightly uneven pressure. | Codex |
+| **6** | Goose Honk | Codex: Each group currently has three pronounced pulses. Merge them into two unmistakable sustained honks of roughly 350 and 500 ms with a 180 ms gap. Add a deep throaty resonance around 180–300 Hz, preserve a piercing nasal edge around 1–2 kHz and make the second honk 2 dB louder. | Codex |
+| **6.4** | Alien Chatter | Codex: Break up the cackling quality with two or three contrasting consonants and a short breath between phrases. Add a subtly detuned throat resonance 12 dB below the voice for creepiness. Allow 80–120 ms for the final syllable to decay. | Codex |
+| **6.8** | Room Cavern | Codex: Reduce the prominent burst around 9.7 s by 6 dB. Add distinct water drops with 0.8–1.5 s cavern reflections and a gently moving 100–300 Hz air layer. Crossfade the loop over 500 ms. | Codex |
 
 <details><summary>220 sounds that are good enough</summary>
 

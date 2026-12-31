@@ -46,6 +46,8 @@ return function()
 			local glow = string.match(v.surface, "^Glow_(.+)")
 			if glow then
 				part.Material, part.Color, part.CastShadow = Enum.Material.Neon, Color3.fromHex(GLOW[glow] or GLOW.warm), false
+			elseif v.surface == "Orb" then
+				part.Material, part.Color, part.Transparency, part.Reflectance = Enum.Material.SmoothPlastic, Color3.fromHex("8FD3F2"), 0.25, 0.15
 			elseif v.surface == "Glass" then
 				part.Material, part.Color, part.Transparency = Enum.Material.Glass, Color3.fromHex("CFEFFF"), 0.7
 			elseif v.surface == "Ice" then
@@ -104,7 +106,7 @@ def main():
             for surface, p in row["parts"].items():
                 file = f"{name}-{f.stem}-{surface}-{tag}.mesh"
                 (dst / file).write_bytes(mesh_bytes(blob[surface]))
-                rows.append({"name": NAMES.get(name, {}).get(f.stem, f.stem), "surface": surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet], "dull": made.get(f.stem, {}).get("material") not in SHINY} if sheet and surface == "Body" else {})})
+                rows.append({"name": NAMES.get(name, {}).get(f.stem, f.stem), "surface": "Orb" if (f.stem, surface) == ("FindCrystalBall", "Glow_cyan") else surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet], "dull": made.get(f.stem, {}).get("material") not in SHINY} if sheet and surface == "Body" else {})})
     for f in (ROOT / "vfx/CapsuleLaunch/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"FilmFx{f.name}")
     for name, art in {"City": "CityA", "Wood": "Wood", "WoodDark": "WoodDark", "Desk": "Desk", "Cork": "Cork"}.items():

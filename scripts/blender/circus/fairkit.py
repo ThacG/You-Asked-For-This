@@ -44,10 +44,18 @@ def grid(rows, m, angle=40):
 
 
 def bulb(p, s=.34, m=LAMP):
-    """A lamp: a round one of twenty triangles."""
+    """A lamp: a round one of twenty triangles. Tiny ones, such as rivets and eyes, get ten."""
     bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=1, radius=s)
-    bmesh.ops.translate(bm, verts=bm.verts, vec=Vector(p))
+    p = Vector(p)
+    if s >= .25:
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=s)
+        bmesh.ops.translate(bm, verts=bm.verts, vec=p)
+    else:
+        v = [bm.verts.new(p + Vector((cos(i * 1.2566) * s, sin(i * 1.2566) * s, 0))) for i in range(5)]
+        top, low = bm.verts.new(p + Vector((0, 0, s))), bm.verts.new(p - Vector((0, 0, s)))
+        for i in range(5):
+            bm.faces.new((v[i], v[(i + 1) % 5], top))
+            bm.faces.new((v[(i + 1) % 5], v[i], low))
     emit(bm, m, 120)
 
 

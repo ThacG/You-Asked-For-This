@@ -41,10 +41,7 @@ def circusring():
             section = [(.75, 0), (.75, 1.45), (.95, 1.55), (.95, 1.95), (.6, 2.05), (-.6, 2.05), (-.95, 1.95), (-.95, 1.55), (-.75, 1.45), (-.75, 0)]
             mats = [PRED, GOLD, GOLD, GOLD, PCREAM, GOLD, GOLD, GOLD, PRED]
             rows = [line(off, z) for off, z in section]
-            if sx * sy < 0:
-                grid(rows, lambda i, j: mats[i], 40)
-            else:
-                grid([r[::-1] for r in rows], lambda i, j: mats[i], 40)
+            grid([r[::-1] for r in rows], lambda i, j: mats[i], 40)  # all four paths run the same way round
             for end, way in ((0, -1), (len(path) - 1, 1)):
                 t = (Vector((*path[end], 0)) - Vector((*path[end - way], 0))).normalized()
                 pts = [Vector((path[end][0], path[end][1], z)) + outs[end] * off for off, z in section]

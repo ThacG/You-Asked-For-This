@@ -59,14 +59,14 @@ def rim():
         cyl((0, y + u_ * .35, 0), 4.3, .5, GOLD, (90, 0, 0), .15, 20)
         disc((0, y + u_ * .6, 0), 3.5, PRED, way, .12, 20)
         star((0, y + u_ * .75, 0), 3.0, GOLDL, way, .2)
-        for i in range(12):
-            a = 2 * pi * i / 12
+        for i in range(5):
+            a = 2 * pi * (i + .5) / 5
             bulb((sin(a) * 3.9, y + u_ * .85, cos(a) * 3.9), .4)
-        for i in range(40):
-            a = 2 * pi * (i + .5) / 40
+        for i in range(32):
+            a = 2 * pi * (i + .5) / 32
             bulb((sin(a) * 21, y + u_ * .62, cos(a) * 21), .58)
         for k in range(8):
-            for r in (7.5, 11, 14):
+            for r in (8.5, 13.5):
                 a = 2 * pi * k / 8
                 bulb((sin(a) * r, y + u_ * .62, cos(a) * r), .54)
     for k in range(8):
@@ -112,16 +112,14 @@ def carousel():
             star((0, -2.92, 9.7), .55, GOLD, "-y", .1)
         b = rad(a + 22.5)
         cyl((cos(b) * 3.2, sin(b) * 3.2, 9.5), .28, 16, GOLD, b=0, n=5)
-        for z in (4, 9.5, 15):
-            bulb((cos(b) * 3.55, sin(b) * 3.55, z), .28)
+        bulb((cos(b) * 3.55, sin(b) * 3.55, 9.5), .3)
     ring_ = lambda r, z, n=32: [(cos(2 * pi * i / n) * r, sin(2 * pi * i / n) * r, z) for i in range(n + 1)]
     # the ceiling, seen from below
     grid([ring_(17.2, 19.2), ring_(3.0, 18.6)], lambda i, j: RED if j % 2 else CREAM)
     for i in range(16):
         a = 2 * pi * i / 16
         rope((cos(a) * 3.4, sin(a) * 3.4, 18.4), (cos(a) * 17.2, sin(a) * 17.2, 18.95), .25, GOLD)
-        for r in (7, 11, 15):
-            bulb((cos(a) * r, sin(a) * r, 18.45), .36)
+        bulb((cos(a) * 11, sin(a) * 11, 18.45), .45)
     # the painted crown: sixteen boards with a rounded top
     n = 16
     for i in range(n):
@@ -135,14 +133,14 @@ def carousel():
         for edge in (low, top):
             for k in range(4):
                 beam(p(ts[k], edge[k], 17.6), p(ts[k + 1], edge[k + 1], 17.6), .45, GOLD)
-        for k in (0, 1, 2, 3):
-            bulb(p((ts[k] + ts[k + 1]) / 2, (low[k] + low[k + 1]) / 2 - .35, 17.85), .42)
+        for t, z in ((.1, 18.65), (.5, 18.9), (.9, 18.65)):
+            bulb(p(t, z - .35, 17.85), .46)
         for k in (1, 2):
             bulb(p((ts[k] + ts[k + 1]) / 2, (top[k] + top[k + 1]) / 2 + .4, 17.85), .42)
         m = a + (b - a) / 2
         with at((cos(m) * 17.55, sin(m) * 17.55, 20.9), (0, 0, math.degrees(m) + 90)):
             star((0, 0, 0), 1.3, GOLDL, "-y", .25)
-        cyl((cos(a) * 17.45, sin(a) * 17.45, 20.6), .42, 3.8, GOLD, b=.1, n=8)
+        cyl((cos(a) * 17.45, sin(a) * 17.45, 20.6), .42, 3.8, GOLD, b=.1, n=6)
         ico((cos(a) * 17.45, sin(a) * 17.45, 22.9), .6, GOLD, 1)
     # the striped roof
     profile = [(17.3, 22.0), (12.6, 23.4), (7.8, 25.2), (3.6, 27.2), (.9, 28.6)]
@@ -152,12 +150,12 @@ def carousel():
         for (r0, z0), (r1, z1) in zip(profile, profile[1:]):
             rope((cos(rad(a)) * r0, sin(rad(a)) * r0, z0 + .12), (cos(rad(a)) * r1, sin(rad(a)) * r1, z1 + .12), .18, GOLD)
     lathe([(1.5, 28.0), (.7, 28.9), (.45, 29.1), (0, 29.2)], GOLD, n=10)
-    ico((0, 0, 29.6), .8, GOLD, 2)
+    ico((0, 0, 29.6), .8, GOLD, 1)
     # the rim of lamps on the ground, outside the turning floor
     lathe([(17.3, 0), (17.95, 0), (17.95, .35), (17.8, .5), (17.3, .5), (17.3, 0)], [PBLUE, PBLUE, GOLD, GOLD, PBLUE], n=40, angle=20)
-    for i in range(32):
-        a = 2 * pi * i / 32
-        bulb((cos(a) * 17.62, sin(a) * 17.62, .72), .26)
+    for i in range(15):
+        a = 2 * pi * i / 15
+        bulb((cos(a) * 17.62, sin(a) * 17.62, .72), .34)
 
 
 def horse(body="fwhite:paintwood", mane="fgold:coat", cloth=PRED):
@@ -203,8 +201,7 @@ def carouselride():
         r, z = 12.2, 3.6 + (1.2 if k % 2 else 0)
         with at((0, 0, 0), (0, 0, a)):
             cyl((r, 0, 9.4), .24, 18.4, GOLD, b=0, n=6)
-            for zz in (.55, z + 2.6, 17.6):
-                bulb((r, 0, zz), .48, GOLD)
+            bulb((r, 0, z + 2.6), .48, GOLD)
             with at((r, 0, z), (0, 0, 90), 1.25):
                 horse(cloth=cloths[k % 2])
 
@@ -269,12 +266,12 @@ def facade(way):
         q = [(x0, yo, z0), (x0, yi, z0), (x1, yi, z1), (x1, yo, z1)]
         face(q if way < 0 else q[::-1], "fblue:paintwood")
     sweep([(x * 1.13, yo + way * .25, z + (.45 if z else 0)) for x, z in path], .42, GOLD, section=SQ, angle=30)
-    arch_lamps(0, 0, 2 * w + .4, spring + 3.0, yo, way, 13)
+    arch_lamps(0, 0, 2 * w + .4, spring + 3.0, yo, way, 8)
     name = "-y" if way < 0 else "+y"
     for s in (-1, 1):
         x = s * 9.8
         mirror(x, 1.6, 5.4, 10.0, yo, way, "fmirrorV:shiny")
-        arch_lamps(x, 1.6, 5.4, 10.0, yo, way, 9)
+        arch_lamps(x, 1.6, 5.4, 10.0, yo, way, 5)
         pilaster(s * 5.9, way * 11.1)
         pilaster(s * 15.2, way * 10.8)
         for x in (s * 7.4, s * 12.2):
@@ -303,22 +300,22 @@ def mirrorhall():
         box((0, way * 11.0, 14.6), (33.2, 1.3, 1.2), PBLUE, .2, seg=1)
         for z in (14.05, 15.2):
             box((0, way * 11.7, z), (33.6, .35, .35), GOLD, 0)
-        for i in range(12):
-            bulb((-15.5 + i * 31 / 11, way * 11.95, 14.6), .42)
+        for i in (0, 1, 2, 3, 8, 9, 10, 11):
+            bulb((-15.5 + i * 31 / 11, way * 11.95, 14.6), .46)
         crest = [(-7, 15.2), (-5.6, 17.0), (-3.6, 17.2), (-2.6, 16.6), (-2.0, 18.4), (0, 19.2), (2.0, 18.4), (2.6, 16.6), (3.6, 17.2), (5.6, 17.0), (7, 15.2)]
         flat(crest, (0, way * 11.3, 0), PRED, "-y" if way < 0 else "+y", .5, GOLD)
-        for (x0, z0), (x1, z1) in zip(crest, crest[1:]):
+        for i, ((x0, z0), (x1, z1)) in enumerate(zip(crest, crest[1:])):
             beam((x0, way * 11.8, z0), (x1, way * 11.8, z1), .45, GOLD)
-            bulb(((x0 + x1) / 2, way * 12.0, (z0 + z1) / 2 + .35), .38)
+            if i % 2 == 0:
+                bulb(((x0 + x1) / 2, way * 12.0, (z0 + z1) / 2 + .35), .44)
         star((0, way * 11.75, 17.1), 1.6, GOLDL, "-y" if way < 0 else "+y", .25)
     for s in (-1, 1):
         box((s * 16.4, 0, 14.6), (.9, 23, 1.2), PBLUE, .2, seg=1)
         beam((s * 16.9, -11.6, 15.2), (s * 16.9, 11.6, 15.2), .35, GOLD)
     # ceiling and the striped roof that rises to its ball
     face([(-15, -10, 14), (-15, 10, 14), (15, 10, 14), (15, -10, 14)], "fblue:paintwood")
-    for x in (-9, 0, 9):
-        for y in (-5, 5):
-            bulb((x, y, 13.5), .55)
+    for x in (-8, 8):
+        bulb((x, 0, 13.5), .55)
     base, mid, peak = (17.0, 11.8, 15.3), (10.5, 7.4, 20.5), (1.0, .8, 25.2)
 
     def around(h, k, n):
