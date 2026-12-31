@@ -511,6 +511,14 @@ function CreatureService.Dunk(hunter: any, x: number, z: number, seconds: number
 	Brain.become(mind, scene.now, if mind.kind then "Rest" else "Stunned")
 end
 
+-- Where the thing to catch is, while nobody has it.
+function CreatureService.Loose(): (number?, number?)
+	if scene and not scene.caught then
+		return scene.prey.mind.x, scene.prey.mind.z
+	end
+	return nil, nil
+end
+
 function CreatureService.First(): any
 	return scene and scene.hunters[1]
 end

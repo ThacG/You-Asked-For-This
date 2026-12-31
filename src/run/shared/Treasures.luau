@@ -30,6 +30,7 @@ Treasures.Catches = {
 	Museum = { "Alarm", "Sets off the gallery alarm" },
 	Circus = { "Encore", "Laughs whenever you run" },
 	Castle = { "Crown", "Hunters always see the wearer" },
+	Arctic = { "Melt", "Loses value in warm hands" },
 	Desert = { "Heat", "Stop to cool it every ten seconds" },
 	Farm = { "Melt", "Loses value in warm hands" },
 	Graveyard = { "Haunt", "A ghost call follows each drop" },

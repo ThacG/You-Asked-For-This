@@ -489,6 +489,13 @@ function SmashService.Watch(floor: any, body: number, ignore: { [string]: boolea
 	end
 end
 
+-- A hole in the ice opened, or froze over.
+function SmashService.Pit(rect: any, open: boolean)
+	if scene then
+		Smash.pit(scene.state, rect, open)
+	end
+end
+
 -- A wall went up, or came down.
 function SmashService.Wall(rect: any, closed: boolean)
 	if scene then

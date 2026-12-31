@@ -7,6 +7,7 @@ local Finds = require(Run.Finds)
 local Furniture = require(Run.Furniture)
 local Corn = require(script.Parent.Parent.Open.Corn)
 local Field = require(script.Parent.Parent.Open.Field)
+local Frozen = require(script.Parent.Parent.Open.Frozen)
 local Gadgets = require(script.Parent.Gadgets)
 
 local Secrets = {}
@@ -269,6 +270,8 @@ local function dry(plan: any, x: number, z: number, wide: number): boolean
 		return Field.distance(plan.stream, x, z) >= Field.Bank + 3 + wide
 	elseif plan.shore then
 		return plan.shore.line - x * plan.shore.side > plan.shore.sand + 6 + wide
+	elseif plan.lake then -- nothing is hidden under the ice
+		return not Frozen.wet(x, z, wide * 2, wide * 2)
 	end
 	return true
 end
@@ -290,7 +293,7 @@ local function zone(random: Random, plan: any, layout: any, row: Finds.Find, bef
 			-- The dunes that stood here give way, but never what the whole place is about.
 			local pieces, things = {}, {}
 			for _, piece in plan.pieces do
-				if piece.room ~= room.id or about[piece.kind] then
+				if piece.room ~= room.id or about[piece.kind] or (plan.lake and Gadgets.special(piece.kind)) then -- the fire baskets stay
 					local copy = table.clone(piece)
 					copy.things = {}
 					for _, index in piece.things do
@@ -339,13 +342,20 @@ local function zone(random: Random, plan: any, layout: any, row: Finds.Find, bef
 			if not secret then
 				continue
 			end
+			local whole = true
 			for _, kind in row.set or {} do
+				local set = false
 				for _ = 1, 30 do
 					local turn, far = random:NextNumber(0, math.pi * 2), random:NextNumber(6, 14)
 					if put(kind, mine[1].x + math.sin(turn) * far, mine[1].z + math.cos(turn) * far, random:NextInteger(0, 3) * math.pi / 2) then
+						set = true
 						break
 					end
 				end
+				whole = whole and set
+			end
+			if row.act == "Thaw" and not whole then -- the mammoth needs its fire basket
+				continue
 			end
 			local try = table.clone(plan)
 			try.things, try.pieces, try.loot = things, pieces, loot(plan, secret, mine)
@@ -431,7 +441,7 @@ function Secrets.add(plan: any, layout: any, finds: { string }?, seed: number): 
 			continue
 		end
 		local random, before = Finds.dice(id .. "Place", seed), examine(plan, layout)
-		local secret = if row.act == "Dig" then bury(random, plan, layout, row, before, taken)
+		local secret = if row.act == "Dig" or row.act == "Aurora" then bury(random, plan, layout, row, before, taken)
 			elseif row.act == "Lift" then press(random, plan, layout, row, before, taken)
 			elseif plan.pieces then zone(random, plan, layout, row, before, taken)
 			else chamber(random, plan, layout, row, before, taken)

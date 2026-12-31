@@ -110,6 +110,12 @@ Numbers live in src/common/shared/Items.luau and Mutations.luau. This page expla
 | CircusLoud | Applause machine | Epic | 1.5 × 1.6 × 1.2 | Brass crank box with two white-gloved hands on springs and a painted sign with two lightbulbs. |
 | CircusFragile | Crystal nose | Legendary | 1.1 × 1.1 × 1.1 | Clown nose cut like a ruby, elastic band in silver, on a small white cushion. |
 | CircusTreasure | Last laugh | Mythic | 1.4 × 1.5 × 1.2 | Violet music box with a jester head on a spring, golden bells, its mouth mid-laugh. |
+| ArcticRoll | Perfect snowball | Common | 1.3 × 1.3 × 1.3 | A flawless white snowball with a few ice crystals and one blue thumbprint. |
+| ArcticLoud | Icebreaker bell | Uncommon | 1.2 × 1.5 × 1.2 | A ship's brass bell on a short oak yoke, frost on the rim, clapper on a red cord. |
+| ArcticGlow | Bottled northern light | Rare | 0.9 × 1.7 × 0.9 | A stoppered glass bottle with a curling ribbon of green light (Glow_mint) and a parcel tag. |
+| ArcticHeavy | Fish in an ice block | Epic | 2.4 × 1.8 × 1.8 | A clear block of blue ice with a surprised fat fish inside and a delivery label frozen on. |
+| ArcticFragile | Unmelted snowflake | Legendary | 1.6 × 1.6 × 0.4 | One hand-sized six-armed crystal on a small black velvet stand, very thin arms. |
+| ArcticTreasure | Undelivered present | Mythic | 1.5 × 1.5 × 1.5 | A red present with a gold bow and a snowed-on label that says RETURN TO SENDER. |
 | CastleRoll | Cannonball | Common | 1.3 × 1.3 × 1.3 | Pitted iron ball with a paper postage stamp and a return address label. |
 | CastleLoud | Royal trumpet | Uncommon | 0.8 × 1 × 1.7 | Brass herald trumpet with a small blue pennant, a crown in relief, a dent in the bell. |
 | CastleFragile | Dragon teacup | Rare | 1.4 × 1.1 × 1.2 | Green china teacup, its handle a curled dragon that puts one claw into the tea, gold rim, saucer. |

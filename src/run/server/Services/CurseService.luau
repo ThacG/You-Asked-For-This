@@ -25,7 +25,7 @@ type Fire = { index: number, x: number, z: number, w: number, d: number, over: n
 local map: any
 local chest: Chest?
 local bellies: { [Player]: Meal } = {}
-local iced: { [Player]: { over: number, jump: number } } = {}
+local iced: { [Player]: { over: number, jump: number, hard: boolean? } } = {} -- hard: the cold itself, a touch is not enough
 local toys: { [Player]: { mind: any, model: Model } } = {} -- in a tiger's mouth
 local thawed: { [Player]: number } = {}
 local fires: { [number]: Fire } = {} -- by the furniture that burns
@@ -210,6 +210,26 @@ local function thaw(player: Player, why: string?)
 	end
 	if why then
 		StateService.Tell(player, why)
+	end
+end
+
+-- A block of ice from the cold of the arctic. It only melts with time, or when a colleague works at it, see ArcticActs.
+function CurseService.Freeze(player: Player, seconds: number): boolean
+	local humanoid = Body.humanoid(player)
+	if not humanoid or CurseService.Safe(player) then
+		return false
+	end
+	local now = workspace:GetServerTimeNow()
+	iced[player] = { over = now + seconds, jump = humanoid.JumpHeight, hard = true }
+	humanoid.JumpHeight = 0
+	Body.unseat(player.Character :: Model)
+	player:SetAttribute("Frozen", now + seconds)
+	return true
+end
+
+function CurseService.Thaw(player: Player, why: string?)
+	if iced[player] then
+		thaw(player, why)
 	end
 end
 
@@ -430,7 +450,7 @@ function CurseService.Step(now: number)
 			local near = other ~= player and not iced[other] and Body.root(other)
 			help = help or (root ~= nil and near and (near.Position - root.Position).Magnitude < Kinds.Ice.touch) == true
 		end
-		if not root or now >= ice.over or (help and ice.over - now < Kinds.Ice.lasts - 0.6) then
+		if not root or now >= ice.over or (help and not ice.hard and ice.over - now < Kinds.Ice.lasts - 0.6) then
 			thaw(player, if help then "Thawed" else nil)
 		end
 	end

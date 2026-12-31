@@ -57,6 +57,21 @@ function Cold.pairs(list: { { x: number, z: number } }): { boolean }
 	return out
 end
 
+-- Warm rooms: the inside of a building that shelters, in its own Studio directions, as { x from, x to, z from, z to }.
+Cold.Rooms = { BigIgloo = { -11, 11, -13, 7 }, ParcelCabin = { -17, 17, -14, 14 }, PolarStation = { -10, 10, -10, 10 } } :: { [string]: { number } }
+
+-- Is a point of the map inside one that stands at cx, cz, looking along angle, the way Field.boxes turns it?
+function Cold.inside(kind: string, cx: number, cz: number, angle: number, x: number, z: number): boolean
+	local room = Cold.Rooms[kind]
+	if not room then
+		return false
+	end
+	local sin, cos = math.sin(angle), math.cos(angle)
+	local dx, dz = x - cx, z - cz
+	local lx, lz = -dx * cos + dz * sin, dx * sin + dz * cos
+	return lx >= room[1] and lx <= room[2] and lz >= room[3] and lz <= room[4]
+end
+
 -- The lake -----------------------------------------------------------------------------------------------------
 
 export type Lake = { x: number, z: number, cell: number, n: number, mask: { [number]: boolean }, safe: { [number]: boolean } }

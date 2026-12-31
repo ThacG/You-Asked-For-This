@@ -155,6 +155,14 @@ Items.Places = {
 		{ trait = "Fragile", name = "Crystal nose", value = 170, size = Vector3.new(1.1, 1.1, 1.1), color = hex("E8364A") },
 		{ trait = "Treasure", name = "Last laugh", value = 355, size = Vector3.new(1.4, 1.5, 1.2), color = hex("7A4FB0") },
 	},
+	Arctic = {
+		{ trait = "Roll", name = "Perfect snowball", value = 12, size = Vector3.new(1.3, 1.3, 1.3), color = hex("EAF4FA") },
+		{ trait = "Loud", name = "Icebreaker bell", value = 27, size = Vector3.new(1.2, 1.5, 1.2), color = hex("B8893C") },
+		{ trait = "Glow", name = "Bottled northern light", value = 48, size = Vector3.new(0.9, 1.7, 0.9), color = hex("5FE0B0") },
+		{ trait = "Heavy", name = "Fish in an ice block", value = 92, size = Vector3.new(2.4, 1.8, 1.8), color = hex("8FC6E4") },
+		{ trait = "Fragile", name = "Unmelted snowflake", value = 165, size = Vector3.new(1.6, 1.6, 0.4), color = hex("D6EEFF") },
+		{ trait = "Treasure", name = "Undelivered present", value = 370, size = Vector3.new(1.5, 1.5, 1.5), color = hex("C2362E") },
+	},
 	Castle = {
 		{ trait = "Roll", name = "Cannonball", value = 13, size = Vector3.new(1.3, 1.3, 1.3), color = hex("3D4247") },
 		{ trait = "Loud", name = "Royal trumpet", value = 28, size = Vector3.new(0.8, 1, 1.7), color = hex("D9A93B") },

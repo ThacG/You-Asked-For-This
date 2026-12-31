@@ -1,6 +1,7 @@
 --!strict
 -- Reserve clear cells on the same connected floor as the doors.
 local Grid = require(script.Parent.Creatures.Grid)
+local Cold = require(game:GetService("ReplicatedStorage").Run.Cold)
 local DepthMap = {}
 
 function DepthMap.new(layout: any, plan: any, loot: { Vector3 }, seed: number)
@@ -14,7 +15,7 @@ function DepthMap.new(layout: any, plan: any, loot: { Vector3 }, seed: number)
 			return
 		end
 		local p = if floor then Grid.at(floor, id) else { x = x, z = z }
-		if p.x ^ 2 + p.z ^ 2 < (safe + 4) ^ 2 then
+		if p.x ^ 2 + p.z ^ 2 < (safe + 4) ^ 2 or plan and plan.lake and Cold.cell(plan.lake, p.x, p.z) then -- and nothing to do on thin ice
 			return
 		end
 		for _, other in spots do

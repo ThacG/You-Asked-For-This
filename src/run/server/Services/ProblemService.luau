@@ -199,6 +199,9 @@ end
 
 -- A gust takes whatever is light with it.
 function acts.Wind(now, _, index, first)
+	if now.map then
+		now.map.folder:SetAttribute("Gust", index) -- the arctic loses a fire to it
+	end
 	local look = if first then SmashService.Look() else nil
 	if not look then
 		return

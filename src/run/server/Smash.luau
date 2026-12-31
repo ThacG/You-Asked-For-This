@@ -20,6 +20,7 @@ export type State = {
 	plan: any, layout: any, broken: { [number]: boolean }, watched: { Watched }, random: Random,
 	walls: { Rect }, fixed: number, -- the first of them, this many, never move. The others are doors of the back office, see Shifts.
 	sight: { boolean }?, breached: boolean,
+	pits: { Rect }, -- holes in the ice: nothing walks over them, everything sees across
 }
 
 -- Light things fly at a touch. Firm ones only give way to something heavy. Tall ones tip over. Fixed ones only give way to the strongest.
@@ -53,7 +54,7 @@ Smash.Chain = 3 -- shelves that take each other down
 Smash.Fly = 22 -- how far light things are thrown by a charge
 
 function Smash.new(plan: any, layout: any, seed: number): State
-	return { plan = plan, layout = layout, broken = {}, watched = {}, random = Random.new(seed), walls = table.clone(plan.walls), fixed = #plan.walls, breached = false }
+	return { plan = plan, layout = layout, broken = {}, watched = {}, random = Random.new(seed), walls = table.clone(plan.walls), fixed = #plan.walls, breached = false, pits = {} }
 end
 
 function Smash.class(state: State, index: number): Class
@@ -128,6 +129,9 @@ local function refresh(state: State, gone: Rect, only: Watched?, removed: Class?
 					blocked = blocked or covers(wall, body, x, z)
 					cover = cover or covers(wall, -0.01, x, z)
 				end
+				for _, pit in state.pits do
+					blocked = blocked or covers(pit, 0.5, x, z) -- right up to the edge
+				end
 				local tall, low = cover, cover
 				for _, thing in near do
 					blocked = blocked or covers(thing, body, x, z)
@@ -166,6 +170,22 @@ function Smash.watch(state: State, floor: any, body: number, ignore: { [string]:
 	for i = state.fixed + 1, #state.walls do
 		refresh(state, state.walls[i], watched)
 	end
+	for _, pit in state.pits do
+		refresh(state, pit, watched)
+	end
+end
+
+-- A hole in the ice opens, or freezes over.
+function Smash.pit(state: State, rect: Rect, open: boolean)
+	local index = table.find(state.pits, rect)
+	if open and not index then
+		table.insert(state.pits, rect)
+	elseif not open and index then
+		table.remove(state.pits, index)
+	else
+		return
+	end
+	refresh(state, rect)
 end
 
 -- What is left of a rectangle after another one is taken out of it.

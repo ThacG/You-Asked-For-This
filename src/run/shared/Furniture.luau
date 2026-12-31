@@ -103,6 +103,7 @@ Furniture.Glows = {
 	DesertTent = { "FFC98A", 20, 1.1 }, MarketStallDesert = { "FFC98A", 18, 0.9 }, MarketStallBlue = { "FFC98A", 18, 0.9 }, PlaneFront = { "FFB870", 26, 1.2 }, PlaneTail = { "FFB870", 20, 0.9 },
 	GemCaseBlue = { "6FC8FF", 14, 1 }, GemCaseRed = { "FF7F8C", 14, 1 }, GemCluster = { "A56BFF", 16, 1.1 }, RocketExhibit = { "FFD9A0", 12, 0.7 }, RingedGlobe = { "9CC4FF", 12, 0.7 }, GoldCoffin = { "FFC56B", 14, 0.8 },
 	StationConsole = { "5FD0FF", 14, 0.8 }, HoloTable = { "5FD0FF", 18, 1 }, Reactor = { "6FFFC8", 28, 1.6 }, PlantRack = { "B07CFF", 18, 1 }, CryoPod = { "A8ECFF", 12, 0.7 },
+	PolarStation = { "FFC36A", 40, 1.2, 8, 13 }, ParcelCabin = { "FFC98A", 24, 1, 10, 6 }, CampRing = { "FFA85C", 30, 1.6, 3, 0 }, RadioMast = { "FF6A5A", 14, 0.8, 56, 0 },
 } :: { [string]: { any } }
 
 -- What stands inside a safe building of the open places: piece, to the side, to the back, turned by. All of it along the walls.
@@ -110,6 +111,7 @@ Furniture.Inside = {
 	ChapelSmall = { { "CastleBanner", -11, -15.5, 0 }, { "CastleBanner", 11, -15.5, 0 }, { "FireBasket", -10.5, 14, 0 } },
 	CastleKitchen = { { "StackedBarrels", -12, -14.5, 0 }, { "SupplySacks", 13, -15, 0 }, { "StackedBarrels", 14, 12, 90 } },
 	KeepersShed = { { "KeepersBarrow", -14, -11, 25 }, { "GraveLantern", 15, -15, 0 }, { "StoneUrn", 15, -9, 0 }, { "StoneUrn", 11, -15.5, 0 }, { "LeafHeap", -13, 4, 90 } },
+	BigIgloo = { { "FurSledge", -7.5, -4, 0 }, { "ParcelStack", 7, -9, 0 } },
 	Mausoleum = { { "OfferingStone", 0, -14.5, 0 }, { "StoneUrn", -8, -15, 0 }, { "StoneUrn", 8, -15, 0 }, { "GraveFlowers", -14.5, -3, 90 }, { "GraveFlowers", 14.5, -3, -90 } },
 } :: { [string]: { { any } } }
 
