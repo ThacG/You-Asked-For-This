@@ -87,8 +87,11 @@ def main():
         for f in sorted((LOCAL / where).glob("*.json")) + ([ROOT / f"assets/.local/BossDesk/models/{n}.json" for n in LOBBY] if name == "FilmPieces" else []):
             if f.stem in refused and not trial:
                 continue
-            baked = f.parents[1] / "baked/models" / f.name          # has the same form, but coordinates for its own picture
-            if baked.exists():
+            worn = name == "CapsulePieces"                          # the capsule's worn paint waits for a yes, so the live game keeps the plain colours
+            baked = f.parents[1] / ("Capsule" if worn else "") / "baked/models" / f.name  # has the same form, but coordinates for its own picture
+            held = ""
+            if baked.exists() and (trial or not worn):
+                held = "-Held" if worn else ""
                 f = baked
             npz = f.with_suffix(".npz")
             tag = int(npz.stat().st_mtime) % 10 ** 7                # Studio remembers files by name
@@ -99,12 +102,12 @@ def main():
             sheet = row.get("sheet")
             if sheet and sheet not in sheets:
                 picture = f.parents[1] / f"textures/{sheet}_color.png"
-                sheets[sheet] = f"Sheet-{sheet}-{int(picture.stat().st_mtime) % 10 ** 7}.png"
+                sheets[sheet] = f"Sheet-{sheet}-{int(picture.stat().st_mtime) % 10 ** 7}{held}.png"
                 for stale in dst.glob(f"Sheet-{sheet}-*.png"):
                     stale.unlink()
                 shutil.copyfile(picture, dst / sheets[sheet])
             for surface, p in row["parts"].items():
-                file = f"{name}-{f.stem}-{surface}-{tag}.mesh"
+                file = f"{name}-{f.stem}-{surface}-{tag}{held}.mesh"
                 (dst / file).write_bytes(mesh_bytes(blob[surface]))
                 rows.append({"name": NAMES.get(name, {}).get(f.stem, f.stem), "surface": "Orb" if (f.stem, surface) == ("FindCrystalBall", "Glow_cyan") else surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet], "dull": made.get(f.stem, {}).get("material") not in SHINY} if sheet and surface == "Body" else {})})
     for f in (ROOT / "vfx/CapsuleLaunch/baked").glob("*.png"):

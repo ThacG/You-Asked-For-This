@@ -82,6 +82,9 @@ DEFAULT = {key: family for family, keys in {
 OUTSIDE = {"Beach", "Castle", "Forest", "City", "Circus", "Desert", "Farm", "Graveyard"}
 # Match a colour or its default family (@wood). Last match wins.
 RULES = [
+    ("Capsule", "Cap(Back|SideL|SideR|Ceiling|Front)", "cream", "paint"),
+    ("Capsule", "CapSeat", "red darkred", "leather"),
+    ("Capsule", "TopGlobe", "white snow", "plaster"),
     ("Beach|Castle|Forest", ".*", "@wood", "timber"),
     ("Beach", "RowBoat|WoodenFish|BeachHut|LifeguardTower|BeachShower", "@paint cream", "paintwood"),
     ("Beach", "Parasol|VolleyNet|BarStool|BeachShower|SurfRack", "crust", "wood"),

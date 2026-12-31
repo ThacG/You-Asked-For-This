@@ -17,9 +17,9 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 20 | 7.9 | 14 | 0 | 0 |
+| [Places](#places) | 20 | 7.9 | 15 | 0 | 0 |
 | [Characters](#characters) | 73 | 8.2 | 71 | 0 | 0 |
-| [Models](#models) | 868 | 7.7 | 455 | 57 | 37 |
+| [Models](#models) | 868 | 7.7 | 466 | 57 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -49,10 +49,10 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **6** | [School](../assets/previews/Place_School.jpg) | clear and tidy, but bare. Few things in each room, and all lockers look new. | first look |
 | **6.5** | [Mansion](../assets/previews/Place_Mansion.jpg) | good wood and wallpaper, too dark to enjoy, no staircase as a landmark | first look |
 | **6.5** | [Station](../assets/previews/Place_Station.jpg) | clean and readable, but no view of space, which is the whole point of a space station | first look |
-| **7.5** | [Capsule](../assets/previews/Capsule_Docked.jpg) | full of detail and jokes, and you know it is yours. Metal and paint have no wear yet. | first look |
 | **8** | Hotel | marks of the independent review: flowers, rugs, papers and people of the picture are missing; lift corners square; lamp shades do not glow by themselves | gate |
 | **8.2** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | lower and darker than the picture, the light of the alcoves is weaker | gate |
 | **8.3** | [Backrooms](../assets/previews/Backrooms_Play1.jpg) | the lamps burn white where the picture has them pale yellow; carpet stains repeat every 20 studs | gate |
+| **8.3** | [Capsule](../assets/previews/Capsule_Docked.jpg) | looked at again on 31 December: scuffed metal, chipped paint and leather seats, full of jokes. The yellow back of the shelves is still flat. | first look |
 | **8.3** | [Museum](../assets/previews/Place_Museum.jpg) | Green wallpaper instead of pale stone with arches, and the openings to the side rooms are plain rectangles without any trim. | gate |
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
 | **8.6** | Fair | the picture is fuller and warmer: lamp strings run along every fence and the stalls stand closer together | gate |
@@ -181,16 +181,6 @@ Average 6.5 · [picture](../assets/previews/sheets/Shop.jpg). Full shelves look 
 | **7.5** | Desk Security, Display Bin, Display Cans, Generator, Goods Cans A, Goods Cans B, Goods Cereal A, Goods Cereal B, Goods Milk A, Lost Trolley, Safe, Shelf |
 | **–** | Spill, Staff Fridge, Stand Apples, Stand Bananas, Stand Cabbages, Stand Carrots, Stand Oranges, Stand Pumpkins, Switchgear, Table Break, Till, Trash Bags, Tray, Trolleys, Truss, Vending, Wall Board, Wall Bread, Wall Camera, Wall Clock, Wall Crates, Wall Days, Wall Extinguisher, Wall Fuses, Wall Grille, Wall Hose, Wall Knives, Wall Phone, Wall Pipes, Wall Poster Quiet, Wall Poster Sale, Wall Poster Staff, Wall Sweets, Wall Thermo, Wall Tools, Wall Trim, Wet Sign |
 
-### Capsule
-
-Average 6.9 · [picture](../assets/previews/sheets/Capsule.jpg). Many details, the outside pieces are plain
-
-| Mark | Models |
-| ---: | --- |
-| **6** | Cap Ceiling, Cap Floor, Hull Clock, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape |
-| **7** | Cap Back, Cap Cargo, Cap Console, Cap Door, Cap Locker, Cap Side L, Cap Side R, Hull Door, Top Globe, Top Lunchbox, Top Tape |
-| **8** | Cap Front, Cap Seat, Top Clock, Top Stapler |
-
 ### Loot
 
 Average 7.1 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
@@ -231,6 +221,15 @@ Average 7.4 · [picture](../assets/previews/sheets/Prison.jpg). Clear, good smal
 | **6** | Height Chart, Rules Board, Tally Marks |
 | **7.5** | Barrier, Bunk Bed, Cell Lever, Guard Desk, Laundry Cart, Mess Counter, Mess Table, Prison Locker, Prison Lockers, Search Light, Siren Light, Stool Bolted, Visit Booth, Wall Camera, Warehouse Crates |
 | **8** | Cell Toilet, Laundry Machine, Weight Bench |
+
+### Capsule
+
+Average 7.4 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and metal since 31 December, inside and outside
+
+| Mark | Models |
+| ---: | --- |
+| **6** | Cap Ceiling, Cap Floor, Hull Clock, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape |
+| **8** | Cap Back, Cap Cargo, Cap Console, Cap Door, Cap Front, Cap Locker, Cap Seat, Cap Side L, Cap Side R, Hull Door, Top Clock, Top Globe, Top Lunchbox, Top Stapler, Top Tape |
 
 ### Station
 

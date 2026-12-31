@@ -36,8 +36,8 @@
    "why": "clean and readable, but no view of space, which is the whole point of a space station"
   },
   "Capsule": {
-   "mark": 7.5,
-   "why": "full of detail and jokes, and you know it is yours. Metal and paint have no wear yet."
+   "mark": 8.3,
+   "why": "looked at again on 31 December: scuffed metal, chipped paint and leather seats, full of jokes. The yellow back of the shelves is still flat."
   },
   "Lobby": {
    "mark": 8.0,
@@ -477,8 +477,8 @@
    }
   },
   "Capsule": {
-   "mark": 7,
-   "why": "many details, the outside pieces are plain",
+   "mark": 8.0,
+   "why": "worn paint and metal since 31 December, inside and outside",
    "but": {
     "CapCeiling": 6.0,
     "CapFloor": 6.0,
