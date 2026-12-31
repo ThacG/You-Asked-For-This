@@ -10,7 +10,8 @@ local Prey = require(script.Parent.Prey)
 -- run: studs per second, for one player. stamina, rest: seconds. fear: how much earlier it gets scared. nature: factors for all natures.
 -- loud, wait: how far its calls carry and how often they come. fears: distances of its own.
 type Pet = { like: any, run: number, stamina: number, rest: number, fear: number, nature: { [string]: any }?, loud: number?, wait: { number }?, yell: number?, fears: { [string]: number }?, walk: number?, startle: number?, follows: boolean?,
-	hops: boolean?, rolls: boolean?, cry: number? } -- hops, rolls: how it runs. cry: how far it is heard in somebody's arms, 100 is normal
+	hops: boolean?, rolls: boolean?, cry: number?, floats: boolean? } -- hops, rolls: how it runs. cry: how far it is heard in somebody's arms, 100 is normal
+-- floats: it hangs in the air.
 
 -- Something round goes where it looks: straight on, as far as it can, until it hits something. Then the world keeps turning for a while.
 local function roll(mind: any, world: any, near: { Grid.Danger }, pace: number)
@@ -80,6 +81,9 @@ local function make(pet: Pet): any
 	end
 	function kind.move(mind: any, world: any, dt: number)
 		Prey.move(kind, mind, world, dt)
+		if pet.floats then
+			mind.high = 1.4 + math.sin(world.now * 1.7) * 0.5
+		end
 	end
 	return kind
 end
@@ -112,4 +116,8 @@ return {
 	Diamond = make({ like = Chicken, run = 23, stamina = 5.5, rest = 3, fear = 1.3, loud = 38, yell = 60, nature = { hide = 1.6 } }), -- quiet and shy, but it glows
 	Sock = make({ like = Chicken, run = 23, stamina = 5, rest = 3, fear = 1.05, loud = 32, wait = { 7, 11 }, yell = 55, nature = { hide = 1.7 }, cry = 45 }), -- hides, as socks do
 	Homework = make({ like = Chicken, run = 21, stamina = 6, rest = 3.4, fear = 0.7, nature = { visit = true, hide = 0.4 } }), -- it finds you
+	-- Toys
+	Balloon = make({ like = Chicken, run = 13, stamina = 12, rest = 3.8, fear = 0.75, walk = 3.5, loud = 40, wait = { 7, 11 }, yell = 55, startle = 0.6, nature = { hide = 0.4 }, floats = true }), -- drifts, and is slow to get away
+	Football = make({ like = Chicken, run = 20, stamina = 7, rest = 3, fear = 1 }), -- in a contract it never runs: ContractService holds it, and it only rolls
+	Magnet = make({ like = Chicken, run = 19, stamina = 8, rest = 3.2, fear = 0.9, loud = 60, nature = { hide = 0.8 } }),
 } :: { [string]: any }

@@ -7,8 +7,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
+local CollectionService = game:GetService("CollectionService")
 local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
+local Lifting = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Lifting"))
 local LootArt = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("LootArt"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
 local RunText = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunText"))
@@ -191,6 +193,18 @@ local function follow(model: Model)
 	model:GetAttributeChangedSignal("Cheer"):Connect(function()
 		Fx.Heal(body.Position)
 	end)
+	model:GetAttributeChangedSignal("Pop"):Connect(function() -- the balloon bursts where it was, not where the next one is
+		local at = model:GetAttribute("PopAt") :: Vector3?
+		if at then
+			Fx.Sparkle(at)
+			Fx.Step(at, 1)
+			Sfx.at(at, "SmashCans", 1, 150, 2.4)
+		end
+	end)
+	model:GetAttributeChangedSignal("Kick"):Connect(function()
+		Fx.Step(body.Position - Vector3.yAxis * body.Size.Y / 2, 0.5)
+		Sfx.at(body.Position, "SmashCans", 0.45, 80, 0.7)
+	end)
 	local steam = 0
 	model:GetAttributeChangedSignal("Heat"):Connect(function()
 		local heat = model:GetAttribute("Heat") :: number?
@@ -201,7 +215,72 @@ local function follow(model: Model)
 	end)
 end
 
+-- Furniture that a magnet pulls at: it shakes and leans that way on this screen only. Nothing moves far enough to shut anybody in.
+local creeping: { [Instance]: { [BasePart]: CFrame } } = {}
+local rattled = 0
+
+local function still(home: Instance)
+	for part, at in creeping[home] or {} do
+		if part.Parent then
+			part.CFrame = at
+		end
+	end
+	creeping[home] = nil
+end
+
+local function shuffle()
+	local clock = os.clock()
+	for home, parts in creeping do
+		local way = home:GetAttribute("Creep") :: Vector3?
+		if not way or home:GetAttribute("Broken") then
+			continue
+		end
+		local shake = if Ui.calm() then 0 else math.sin(clock * 34) * 0.07
+		local by = way * (0.75 + 0.25 * math.sin(clock * 7)) + way:Cross(Vector3.yAxis) * shake
+		local first: BasePart? = nil
+		for part, at in parts do
+			if part.Parent then
+				part.CFrame, first = at + by, part
+			end
+		end
+		if first and clock - rattled > 0.8 then
+			rattled = clock
+			Sfx.at(first.Position, "SmashCans", 0.2, 50, 1.8)
+		end
+	end
+end
+
+local function creep(home: Instance)
+	local parts = {}
+	for _, part in home:GetDescendants() do
+		if part:IsA("BasePart") and part.Anchored then
+			parts[part] = part.CFrame
+		end
+	end
+	creeping[home] = parts
+end
+
+-- Whoever holds the balloon comes down slowly. Everybody owns their own character, so their own screen does it.
+local function float()
+	local player = Players.LocalPlayer
+	local root = player.Character and player.Character.PrimaryPart
+	if root and player:GetAttribute("Balloon") then
+		local speed = root.AssemblyLinearVelocity
+		local slow = Lifting.fall(speed.Y)
+		if slow ~= speed.Y then
+			root.AssemblyLinearVelocity = Vector3.new(speed.X, slow, speed.Z)
+		end
+	end
+end
+
 function TrickController.Start()
+	CollectionService:GetInstanceAddedSignal("Creeping"):Connect(creep)
+	CollectionService:GetInstanceRemovedSignal("Creeping"):Connect(still)
+	for _, home in CollectionService:GetTagged("Creeping") do
+		creep(home)
+	end
+	RunService.PreRender:Connect(shuffle)
+	RunService.PreSimulation:Connect(float)
 	local function look(item: Instance)
 		if item.Name == "Mess" and item:IsA("BasePart") then
 			task.spawn(lie, item)
@@ -229,6 +308,7 @@ function TrickController.Start()
 	workspace.ChildRemoved:Connect(function(folder)
 		if folder.Name == "ContractMap" then
 			table.clear(spots)
+			table.clear(creeping)
 		end
 	end)
 	for _, item in workspace:GetChildren() do

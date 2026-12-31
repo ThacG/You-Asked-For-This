@@ -10,7 +10,13 @@ local CreatureService = require(script.Parent.CreatureService)
 local Floor = require(script.Parent.Parent.Floor)
 local Giant = require(script.Parent.Parent.Creatures.Giant)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
+local Furniture = require(ReplicatedStorage.Run.Furniture)
+local Pulling = require(ReplicatedStorage.Run.Pulling)
+local Smash = require(script.Parent.Parent.Smash)
+local SmashService = require(script.Parent.SmashService)
+local Treasures = require(ReplicatedStorage.Run.Treasures)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
+local CollectionService = game:GetService("CollectionService")
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local StrikeService = require(script.Parent.StrikeService)
@@ -28,6 +34,7 @@ type Job = {
 	row: Tricks.Trick, name: string, map: any, model: Model, worth: number, messes: { Mess }, random: Random, mode: string,
 	at: { x: number, z: number }, readyAt: number, busy: { [Player]: number }, -- readyAt: when it can do it again. busy: who cannot grab it yet
 	count: number, ran: number, held: { [Player]: number }, warned: boolean, loot: number?, last: number,
+	floor: Grid.Floor?, pulled: { [number]: { part: BasePart } }, creeping: { [Instance]: boolean }, -- the magnet
 }
 type Near = { player: Player, root: BasePart, x: number, z: number, far: number }
 local job: Job?
@@ -74,7 +81,30 @@ local function mess(now: Job, kind: string, x: number, z: number, radius: number
 	table.insert(now.messes, { part = part, kind = kind, x = x, z = z, radius = radius, over = workspace:GetServerTimeNow() + lasts })
 end
 
+local function creep(now: Job, home: Instance, way: Vector3?)
+	if way then
+		now.creeping[home] = true
+		home:SetAttribute("Creep", way)
+		CollectionService:AddTag(home, "Creeping") -- clients shuffle it, see TrickController
+	elseif now.creeping[home] then
+		now.creeping[home] = nil
+		CollectionService:RemoveTag(home, "Creeping")
+		home:SetAttribute("Creep", nil)
+	end
+end
+
+-- Some tricks work whatever the task is, because they are about holding it and not about catching it.
+function TrickService.Anytime(target: string): boolean
+	local row = Tricks.List[target]
+	return row ~= nil and row.trick == "Pulls"
+end
+
 function TrickService.Unload()
+	if job then
+		for home in job.creeping do
+			creep(job, home, nil)
+		end
+	end
 	for _, player in Players:GetPlayers() do
 		player:SetAttribute("Pace", nil)
 	end
@@ -87,7 +117,7 @@ function TrickService.Load(map: any, target: string, model: Model, seed: number,
 	local row = Tricks.List[target]
 	job = {
 		row = row, name = target, map = map, model = model, worth = RunConfig.depth(depth).reward, messes = {}, random = Random.new(seed + 71), mode = "", at = { x = 0, z = 0 }, readyAt = 0, busy = {},
-		count = 0, ran = 0, held = {}, warned = false, loot = nil, last = workspace:GetServerTimeNow(),
+		count = 0, ran = 0, held = {}, warned = false, loot = nil, last = workspace:GetServerTimeNow(), pulled = {}, creeping = {},
 	}
 	CreatureService.Greedy = row.trick == "Eats"
 	CreatureService.Peace = if row.trick == "Calm" then row.near else 0
@@ -417,6 +447,106 @@ function loose.Vanishes(now, clock, look)
 	end
 end
 
+-- The magnet. Loot on the floor comes closer, and light metal furniture rattles. See Pulling for what counts.
+local function lying(now: Job, id: number): BasePart?
+	for _, part in now.map.folder:GetChildren() do
+		if part:IsA("BasePart") and part:GetAttribute("Item") == id then
+			return part
+		end
+	end
+	return nil
+end
+
+-- Where it has slid to is where it lies from now on.
+local function rest(now: Job, id: number)
+	local part = (now.pulled :: { [number]: any })[id].part
+	now.pulled[id] = nil
+	if part.Parent then
+		StorageService.Return(id, part.Position - Vector3.yAxis * part.Size.Y / 2)
+	end
+end
+
+local function letBe(now: Job)
+	for id in now.pulled do
+		rest(now, id)
+	end
+	for home in now.creeping do
+		creep(now, home, nil)
+	end
+end
+
+function carried.Pulls(now, clock, _, root, dt)
+	if CapsuleService.Contains(root.Position) then
+		letBe(now)
+		return
+	end
+	dt = math.clamp(dt, 0, 0.3)
+	local hx, hz = toMap(root.Position)
+	local floor = now.floor
+	if not floor and now.map.plan and now.map.layout then
+		floor = Grid.new(now.map.layout, now.map.plan, 0.5)
+		SmashService.Watch(floor, 0.5)
+		now.floor = floor
+	end
+	local moving = false
+	for _, one in StorageService.Lying() do
+		local item = StorageService.Ledger().items[one.id]
+		if not item or not Pulling.metal(item.kind) or Treasures.special(item.kind) or StorageService.Weight(one.id) then
+			continue
+		end
+		local held = now.pulled[one.id]
+		local part = if held then held.part else lying(now, one.id)
+		if not part or not part.Parent then
+			now.pulled[one.id] = nil
+			continue
+		end
+		local x, z = toMap(part.Position)
+		local nx, nz = Pulling.slide(x, z, hx, hz, dt)
+		if nx and nz and floor and Grid.open(floor, nx, nz) and Grid.sees(floor, { x = x, z = z }, { x = hx, z = hz }) then
+			local to = part.Position + (world(now, nx, nz) - world(now, x, z)) * Vector3.new(1, 0, 1)
+			local rise = Floor.at(to) - Floor.at(part.Position) -- hills
+			part.CFrame = part.CFrame.Rotation + to + Vector3.yAxis * rise
+			now.pulled[one.id] = held or { part = part }
+			moving = true
+		elseif held then
+			rest(now, one.id)
+		end
+	end
+
+	local broken = SmashService.Broken() or {}
+	local wanted: { [Instance]: Vector3 | false } = {} -- one model can be several boxes, and one of them near somebody holds all
+	for i, thing in if now.map.plan then now.map.plan.things else {} do
+		local home = now.map.homes and now.map.homes[i]
+		local row = Furniture.List[thing.kind]
+		if not home or not Pulling.furniture(thing.kind, Smash.Class[thing.kind], row and row.made) then
+			continue
+		end
+		local far = math.sqrt((thing.x - hx) ^ 2 + (thing.z - hz) ^ 2)
+		local near = far > Pulling.Reach or broken[i] == true
+		for _, someone in if near then {} else outside(thing.x, thing.z) do
+			near = near or someone.far < Pulling.Clear
+		end
+		if near then
+			wanted[home] = false
+		elseif wanted[home] == nil then
+			wanted[home] = (world(now, hx, hz) - world(now, thing.x, thing.z)).Unit * Pulling.Creep
+		end
+	end
+	for home, way in wanted do
+		creep(now, home, way or nil)
+		moving = moving or way ~= false
+	end
+	if moving and clock >= now.readyAt then
+		now.readyAt = clock + Pulling.Every
+		CreatureService.Noise("Clatter", root.Position, Pulling.Loud)
+	end
+end
+function always.Pulls(now, _, inHand)
+	if not inHand then
+		letBe(now)
+	end
+end
+
 local function pace(now: Job, inHand: Player?)
 	local x, z = toMap((now.model.PrimaryPart :: BasePart).Position) -- some are good or bad company
 	local row = now.row
@@ -507,7 +637,7 @@ function TrickService.Step(clock: number, state: string, carrier: Player?)
 			carried[trick](now, clock, carrier, root, clock - now.last)
 		end
 	end
-	if always[trick] and state ~= "Aboard" then
+	if always[trick] and (state ~= "Aboard" or trick == "Pulls") then
 		always[trick](now, clock, carrier ~= nil)
 	end
 	slips(now)

@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
+local Capsules = require(ReplicatedStorage.Common.Capsules)
 local CarryService = require(script.Parent.CarryService)
 local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local CreatureArt = require(ReplicatedStorage.Run.CreatureArt)
@@ -14,6 +15,12 @@ local CurseService = require(script.Parent.CurseService)
 local FindService = require(script.Parent.FindService)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local Floor = require(script.Parent.Parent.Floor)
+local Giant = require(script.Parent.Parent.Creatures.Giant)
+local Grid = require(script.Parent.Parent.Creatures.Grid)
+local Lifting = require(ReplicatedStorage.Run.Lifting)
+local Rolling = require(script.Parent.Parent.Rolling)
+local RollingRow = require(ReplicatedStorage.Run.Rolling)
+local Tricks = require(ReplicatedStorage.Run.Tricks)
 local GiantService = require(script.Parent.GiantService)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
@@ -45,10 +52,39 @@ local carrier: Player? -- has the caught bird in both arms
 local delivered = false
 local talkAt = 0
 local normalGravity = workspace.Gravity
+local ball: Rolling.Ball?, ground: any -- the football, and what it rolls over
+local kicked: { [Player]: number } = {}
+local rolledAt = 0
+local health = 0 -- what whoever holds the balloon had left a moment ago
 local HOLD = CFrame.new(0, -0.45, -2) * CFrame.Angles(0, math.rad(65), 0) -- in both arms, half turned so everyone sees its face
 
 local function has(twist: string): boolean
 	return sheet ~= nil and table.find(sheet.twists, twist) ~= nil
+end
+
+-- What this target does that changes how it is carried: "Lifts" is the balloon, "Ball" the football. See Tricks.
+local function habit(): string?
+	local row = sheet and Tricks.List[sheet.spec.target]
+	return if row then row.trick else nil
+end
+
+local function jump(): number
+	return if has("LowGravity") then RunConfig.LowGravityJump else 7.2
+end
+
+-- The balloon lifts whoever holds it.
+local function lift(player: Player, on: boolean)
+	local humanoid = Body.humanoid(player)
+	if humanoid then
+		humanoid.JumpHeight = if on then Lifting.jump(jump(), map and map.float) else jump()
+		health = humanoid.Health
+	end
+	player:SetAttribute("Balloon", if on then true else nil)
+end
+
+local function toMap(position: Vector3): (number, number)
+	local at = CapsuleService.Threshold:PointToObjectSpace(position)
+	return -at.X, at.Z
 end
 
 -- Animals on four legs are held higher.
@@ -102,6 +138,9 @@ local function place(player: Player?, at: CFrame?)
 	if carrier then
 		carrier:SetAttribute("Carrying", nil)
 		StorageService.Refresh(carrier)
+		if habit() == "Lifts" then
+			lift(carrier, false)
+		end
 	end
 	carrier = player
 	if not bird or not body then
@@ -121,6 +160,9 @@ local function place(player: Player?, at: CFrame?)
 	if player and root then
 		player:SetAttribute("Carrying", bird.Name)
 		StorageService.Refresh(player)
+		if habit() == "Lifts" then
+			lift(player, true)
+		end
 		for _, part in bird:GetChildren() do
 			if part:IsA("BasePart") and part ~= body then
 				local join = part:FindFirstChildOfClass("WeldConstraint") or Instance.new("WeldConstraint")
@@ -141,12 +183,40 @@ local function place(player: Player?, at: CFrame?)
 	end
 end
 
+-- The balloon bursts, loudly, and the next one floats up somewhere else.
+local function pop()
+	if delivered or not bird or not carrier or habit() ~= "Lifts" then
+		return
+	end
+	local mine, holder = bird :: Model, carrier :: Player
+	local at = mine:GetPivot().Position
+	local x, z = toMap(at)
+	local spot = Lifting.spot(map.loot, x, z, function(sx, sz)
+		return Giant.safe(sx, sz, 6)
+	end, Random.new())
+	mine:SetAttribute("PopAt", at)
+	mine:SetAttribute("Pop", (mine:GetAttribute("Pop") or 0) + 1) -- last, because clients wait for this one
+	place(nil, map.place(Vector3.new(if spot then spot.x else x, 0, if spot then spot.z else z)))
+	CreatureService.Noise("Clatter", at, Lifting.Loud)
+	StateService.Tell(holder, "Popped")
+end
+
+local function popped(player: Player)
+	if player == carrier then
+		pop()
+	end
+end
+
 -- Puts the bird, or whatever else the task has them carry, down in front of somebody. False when they carry neither.
 function ContractService.PutDown(player: Player): boolean
 	if carrier ~= player then
 		return ObjectiveService.PutDown(player)
 	end
 	local root = Body.root(player)
+	if habit() == "Lifts" and (not root or (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude > Lifting.Run) then
+		pop() -- dropped from a run
+		return true
+	end
 	place(nil, if root then root.CFrame * CFrame.new(0, 0, -1.5) else last[player.UserId].at)
 	return true
 end
@@ -239,11 +309,115 @@ function ContractService.Unload()
 		map.folder:Destroy()
 	end
 	table.clear(threats)
+	table.clear(kicked)
+	ball, ground = nil, nil
 	map, bird, round, sheet, delivered = nil, nil, nil, nil, false
 	workspace.Gravity = normalGravity
 end
 
+-- May the ball be kicked about now? Once the thing may be carried, and for pictures, because a kick gives it a new pose.
+local function kickable(): boolean
+	return ball ~= nil and not delivered and bird ~= nil and bird.Parent ~= nil and (ObjectiveService.Catchable() or ObjectiveService.Id() == "Photo")
+end
+
+-- The first kick is the catch: from now on all that counts is getting it home.
+local function took()
+	if round.phase == "search" and ObjectiveService.Catchable() then
+		Contract.step(round, workspace:GetServerTimeNow(), "catch", true)
+		CreatureService.Caught()
+		CreatureService.Held(false)
+		for _, other in if ObjectiveService.Id() == "Catch" then Players:GetPlayers() else {} do
+			StateService.Tell(other, "JobDone")
+		end
+	end
+end
+
+-- Puts the thing where the rules say the ball is, turned the way it rolls.
+local function put()
+	local now, mine = ball :: Rolling.Ball, bird :: Model
+	local look = CreatureService.Look()
+	if look then -- so that whatever asks where the thing is hears the same
+		look.mind.x, look.mind.z, look.mind.high = now.x, now.z, now.high
+	end
+	local speed = Rolling.speed(now)
+	local way = if speed > 0.5 then CapsuleService.Threshold:VectorToWorldSpace(Vector3.new(-now.vx / speed, 0, now.vz / speed)) else mine:GetPivot().LookVector * Vector3.new(1, 0, 1)
+	local at = map.place(Vector3.new(now.x, 1.5 + now.high, now.z)).Position
+	mine:PivotTo(CFrame.lookAlong(at, if way.Magnitude > 0.1 then way.Unit else Vector3.zAxis))
+end
+
+-- Where it is now. Whatever else moved it, such as a task, is where it rolls on from.
+local function find(): Rolling.Ball
+	local now = ball :: Rolling.Ball
+	local x, z = toMap((bird :: Model):GetPivot().Position)
+	if (x - now.x) ^ 2 + (z - now.z) ^ 2 > 16 then
+		now = Rolling.new(x, z)
+		ball = now
+		if not ground.way(x, z) then
+			now.startX, now.startZ = 0, 12 -- in front of the doors, which always works
+		end
+	end
+	return now
+end
+
+-- Somebody kicks the football the way they face. By the prompt, or by walking into it.
+function ContractService.Kick(player: Player, soft: boolean?): boolean
+	local now = workspace:GetServerTimeNow()
+	local root, body = Body.root(player), bird and bird.PrimaryPart
+	if Depth.Locked() or not kickable() or not ContractService.IsOpen() or now >= round.deadline or not root or not body
+		or not Body.near(player, body.Position, RollingRow.Reach) or now - (kicked[player] or 0) < RollingRow.Again then
+		return false
+	end
+	local way = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
+	local rush = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
+	local speed = if not soft then RollingRow.Kick elseif rush > RunConfig.Speed.Walk + 1 then RollingRow.Sprint else RollingRow.Walk
+	local mine = find()
+	if not Rolling.kick(mine, ground, -way.X, way.Z, speed) then
+		return false
+	end
+	kicked[player] = now
+	took()
+	mine.lost = 0
+	CreatureService.Noise("Clatter", body.Position, RollingRow.Loud)
+	local sign = bird :: Model
+	sign:SetAttribute("Kick", (sign:GetAttribute("Kick") or 0) + 1)
+	return true
+end
+
+local function roll(crew: { Player }, now: number)
+	local dt = math.clamp(now - rolledAt, 0, 0.2)
+	rolledAt = now
+	local body = bird and bird.PrimaryPart
+	if not kickable() or not body then
+		return
+	end
+	local prompt = body:FindFirstChild("Catch") :: ProximityPrompt?
+	if prompt then
+		prompt.Enabled, prompt.ActionText, prompt.HoldDuration = true, "Kick", 0
+	end
+	local mine = find()
+	for _, player in crew do
+		local root = Body.root(player)
+		if root and math.abs(root.Position.Y - body.Position.Y) < 4 and ((root.Position - body.Position) * Vector3.new(1, 0, 1)).Magnitude < RollingRow.Touch
+			and (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude > RollingRow.Walking then
+			ContractService.Kick(player, true)
+		end
+	end
+	mine = find()
+	local event = Rolling.step(mine, ground, dt)
+	put()
+	bird:SetAttribute("Mode", if Rolling.speed(mine) > 2 then "Run" else "Tired")
+	if event == "Bounce" then
+		CreatureService.Noise("Clatter", body.Position, RollingRow.Thud)
+	elseif event == "Inside" then
+		took()
+		deliver()
+	end
+end
+
 function ContractService.Catch(player: Player): boolean
+	if ball then
+		return ContractService.Kick(player)
+	end
 	local now = workspace:GetServerTimeNow()
 	local body = bird and bird.PrimaryPart
 	if Depth.Locked() or not ObjectiveService.Catchable() or not ContractService.IsOpen() or now >= round.deadline or carrier or delivered or not body or not Body.near(player, body.Position, 11) then
@@ -365,6 +539,27 @@ function ContractService.Load(newSheet: any)
 	else
 		bird = makeBird(map.place(map.objective[random:NextInteger(1, #map.objective)]))
 	end
+	if habit() == "Ball" and map.calm then
+		local floor = Grid.new(map.layout, map.plan, RollingRow.Body)
+		SmashService.Watch(floor, RollingRow.Body)
+		ground = {
+			drag = (if has("Slippery") then 0.4 else 1) * (if has("LowGravity") then 0.6 else 1),
+			height = map.plan.height,
+			open = function(x: number, z: number): boolean
+				if z < 0 then -- between the map and the room there is only the doorway
+					return z > -Capsules.Room.Wall - 2 and math.abs(x) <= Capsules.Room.Door.X / 2 - 1.5
+				end
+				return Grid.open(floor, x, z)
+			end,
+			inside = function(x: number, z: number): boolean
+				return CapsuleService.Contains(map.place(Vector3.new(x, 1.5, z)).Position)
+			end,
+			way = function(x: number, z: number): boolean
+				return Grid.path(floor, { x = x, z = z }, { x = 0, z = 2 }) ~= nil
+			end,
+		}
+		ball = Rolling.new(0, -1000) -- nowhere yet, so that the first kick takes it from where it lies
+	end
 	local body = (bird :: Model).PrimaryPart
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "Catch"
@@ -377,8 +572,11 @@ function ContractService.Load(newSheet: any)
 		prompt.Enabled, prompt.ActionText = false, "Pick up"
 		ObjectiveService.Load(bird :: Model)
 	end
+	if ball then -- it has no legs of its own: it moves when somebody kicks it
+		CreatureService.Confine()
+	end
 	Depth.Build(bird :: Model, prompt, function()
-		if map.calm and sheet.task == "Catch" then -- its tricks are all about being caught
+		if map.calm and (sheet.task == "Catch" or TrickService.Anytime(sheet.spec.target)) then -- most tricks are all about being caught
 			TrickService.Load(map, sheet.spec.target, bird :: Model, sheet.seed, sheet.depth)
 		end
 	end, addThreat)
@@ -420,7 +618,7 @@ function ContractService.Open(now: number)
 	SurpriseService.Open(now, sheet.seconds)
 	GiantService.Open(now)
 	ProblemService.Open(now)
-	talkAt = now + 4
+	talkAt, rolledAt = now + 4, now
 	table.clear(hitAt)
 	if has("LowGravity") then
 		workspace.Gravity = RunConfig.LowGravity
@@ -472,6 +670,7 @@ local function hit(player: Player, now: number)
 	if not root or not humanoid then
 		return
 	end
+	popped(player) -- before anybody is moved
 	local dropped = StorageService.Lose(player.UserId, root.CFrame, player:GetAttribute("Slot") or 0)
 	Depth.Hurt(player)
 	humanoid:TakeDamage(pain(RunConfig.HitDamage))
@@ -499,6 +698,9 @@ local function strike(player: Player, how: string, away: Vector3, share: number?
 	end
 	if hurts.slow then
 		player:SetAttribute("SlowUntil", now + hurts.slow)
+	end
+	if hurts[1] > 0 or hurts.slow then
+		popped(player)
 	end
 	if humanoid.Health > 0 then
 		StateService.Tell(player, how, away)
@@ -565,15 +767,27 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	end
 	dangers(crew, now)
 	if carrier then
-		local root = Body.root(carrier)
+		local root, humanoid = Body.root(carrier), Body.humanoid(carrier)
 		if not root then -- down or gone: it stays where they were
-			place(nil, last[carrier.UserId].at)
-			for _, player in crew do
-				StateService.Tell(player, "TargetDown")
+			if habit() == "Lifts" then
+				pop()
+			else
+				place(nil, last[carrier.UserId].at)
+				for _, player in crew do
+					StateService.Tell(player, "TargetDown")
+				end
 			end
 		elseif CapsuleService.Contains(root.Position) then
 			deliver()
+		elseif habit() == "Lifts" and humanoid then
+			if humanoid.Health < health then -- hurt by anything at all
+				pop()
+			end
+			health = humanoid.Health
 		end
+	end
+	if ball then
+		roll(crew, now)
 	end
 	if has("Echoes") and not map.calm then
 		chatter(crew, now)
@@ -618,6 +832,7 @@ local function crush(player: Player, damage: number, why: string, away: Vector3?
 		hitAt[player] = now
 		Depth.Hurt(player)
 		humanoid:TakeDamage(pain(damage))
+		popped(player)
 		local hurts = Kinds.Hurts[why]
 		if hurts and hurts.slow then
 			player:SetAttribute("SlowUntil", now + hurts.slow)
@@ -639,6 +854,9 @@ local function trick(player: Player, damage: number, why: string, away: Vector3?
 		hitAt[player] = now
 		Depth.Hurt(player)
 		humanoid:TakeDamage(math.min(damage, humanoid.Health - 1)) -- catching something never kills
+		if damage > 0 then
+			popped(player)
+		end
 	end
 	StateService.Tell(player, why, away)
 	return true

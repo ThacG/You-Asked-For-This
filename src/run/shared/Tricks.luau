@@ -32,6 +32,9 @@ Tricks.List = {
 	Sock = { trick = "Vanishes", every = 15 }, -- is somewhere else as soon as nobody looks
 	Homework = { trick = "Boring", near = 14, pace = 0.72, held = 0.88 }, -- follows you around and makes you slow
 	Fish = { trick = "Flops", holds = 8 }, -- jumps out of your arms, to where you look
+	Balloon = { trick = "Lifts" }, -- higher jumps and slow falling until it pops, see Lifting
+	Football = { trick = "Ball" }, -- nobody can carry it, so kick it home, see Rolling
+	Magnet = { trick = "Pulls" }, -- metal comes to whoever holds it, see Pulling
 } :: { [string]: Trick }
 
 -- Does somebody at x, z stand behind a body that looks along yaw?
