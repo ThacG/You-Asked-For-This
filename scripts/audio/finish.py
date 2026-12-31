@@ -51,7 +51,7 @@ def close(x, seam=.6):
 
 def finish(name, take, out):
     row = sounds.book()[name]
-    loop, x, now = row["kind"] != "sound", load(take), load(sounds.find(name))
+    loop, x, now = row["kind"] != "sound", load(take), load(sounds.find(name) or sounds.find(row["like"]))  # like: a sound as loud as a new one should be
     gain = loudest(now, loop) / loudest(x, loop)
     if loop:
         x = x if len(x) % FRAME == 0 else close(x)

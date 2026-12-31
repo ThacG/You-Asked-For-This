@@ -66,6 +66,9 @@ def judge(home, names, i):
 
 
 def main(jobs, home, rounds=4):
+    strange = [j["name"] for j in jobs if j["name"] not in hearing.sounds.book()]
+    if strange:
+        sys.exit(f"Add these with sounds.py add first, or nobody can mark them: {strange}")
     home.mkdir(parents=True, exist_ok=True)
     (home / "out").mkdir(exist_ok=True)
     (home / "best").mkdir(exist_ok=True)

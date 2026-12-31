@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 228 | 7.7 | 126 | 21 | 0 |
+| [Sounds](#sounds) | 234 | 7.7 | 128 | 21 | 4 |
 | [Music](#music) | 26 | 8.0 | 25 | 0 | 0 |
 | [Concept art](#concept-art) | 114 | 8.9 | 114 | 0 | 0 |
 
@@ -790,8 +790,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.9** | Fuse Hiss | Astra: finer continuous hiss beneath less repetitive crackles | Astra |
 | **7.9** | Stone Fall | Astra: extend the cave reflections and deepen stone resonance | Astra |
 | **7.9** | Surprise Jam | Astra: add brief motor strain and buckling to communicate jamming | Astra |
+| **–** | Closing Circus | nobody has judged it yet | computer |
+| **–** | Closing City | nobody has judged it yet | computer |
+| **–** | Closing Prison | nobody has judged it yet | computer |
+| **–** | Closing Station | nobody has judged it yet | computer |
 
-<details><summary>126 sounds that are good enough</summary>
+<details><summary>128 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -834,6 +838,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Vampire Hiss | Astra: menacing throat texture | Astra |
 | **8.1** | Wizard Cast | Astra: forceful rushing discharge | Astra |
 | **8.2** | Cat Caught | Astra: expressive nasal complaint | Astra |
+| **8.2** | Closing Candyland | Astra: charming deceleration | Astra |
 | **8.2** | Dinosaur Breath | Astra: immense rumble and saliva detail | Astra |
 | **8.2** | Dinosaur Grunt 2 | Astra: excellent descending guttural resonance | Astra |
 | **8.2** | Dinosaur Munch | Astra: convincing wet resistance and vocal weight | Astra |
@@ -878,6 +883,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Camera Shutter | Astra: crisp paired mechanical transients | Astra |
 | **8.5** | Cat Purr | Astra: believable breathing cycles and chest vibration | Astra |
 | **8.5** | Chicken Pant | Astra: hilarious exhausted finish | Astra |
+| **8.5** | Closing School | Astra: convincing rapid metallic strikes | Astra |
 | **8.5** | Film Arrive | Astra: clear mechanical storytelling | Astra |
 | **8.5** | Ghost Boo | Astra: startling entrance and spectral echo | Astra |
 | **8.5** | Pirate Arr | Astra: sustained gravelly vowel with character | Astra |

@@ -4,9 +4,10 @@ Thac's or Mint's ear is worth more than the listener.
     python scripts/quality/sounds.py hear [names]                       listens to what is new or changed and gives marks
     python scripts/quality/sounds.py check [names]                      what passes and what has to be made again
     python scripts/quality/sounds.py ear DinosaurRoar 9 "scary now"     what a person heard, by=Mint for Mint
-    python scripts/quality/sounds.py add Name kind=sound words="a cow mooing" kin="a cow mooing" [scary=1] [brief="..."]
+    python scripts/quality/sounds.py add Name kind=sound words="a cow mooing" kin="a cow mooing" [scary=1] [brief="..."] [like=GraveBell]
 
-kind: sound, loop, room (quiet background, a loop) or music. words: what it should be recognised as. kin: names from ears.py that are right as well."""
+kind: sound, loop, room (quiet background, a loop) or music. words: what it should be recognised as. kin: names from ears.py that are right as well.
+like: for a new sound, one in the game that is as loud as it should be. astra_make.py needs the row and this before it starts."""
 import datetime
 import hashlib
 import json

@@ -1323,6 +1323,121 @@
    "redo": ""
   }
  },
+ "ClosingCandyland": {
+  "kind": "sound",
+  "words": "a music box",
+  "like": "OfferChime",
+  "brief": "a sweet toy music box playing a short bedtime melody that slows down at the end",
+  "kin": [
+   "a bell ringing"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "f0ebf45a017d",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.33,
+    "mood": 8.6,
+    "body": 7.2,
+    "shape": 8.63,
+    "clean": 8.47
+   },
+   "heard": "toy glockenspiel winding down",
+   "good": "charming deceleration",
+   "improve": "add delicate mechanical plucks and softer metallic resonance"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "f0ebf45a017d",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ClosingCircus": {
+  "kind": "sound",
+  "words": "a circus organ fanfare",
+  "like": "OfferChime",
+  "brief": "a short cheerful circus fanfare on a fairground steam organ",
+  "kin": [
+   "a whistle"
+  ]
+ },
+ "ClosingCity": {
+  "kind": "sound",
+  "words": "a big clock tower bell",
+  "like": "GraveBell",
+  "brief": "a big city clock tower striking three times over distant streets",
+  "kin": [
+   "a bell ringing"
+  ]
+ },
+ "ClosingPrison": {
+  "kind": "sound",
+  "words": "a prison yard buzzer",
+  "like": "StormSiren",
+  "brief": "a harsh prison yard buzzer, two long electric honks between concrete walls",
+  "kin": [
+   "a siren",
+   "a car horn"
+  ]
+ },
+ "ClosingSchool": {
+  "kind": "sound",
+  "words": "a school bell ringing",
+  "like": "CallBell",
+  "brief": "an electric school corridor bell ringing for the end of lessons",
+  "kin": [
+   "a bell ringing"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "a984875703c5",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 9.17,
+    "mood": 8.57,
+    "body": 7.97,
+    "shape": 8.47,
+    "clean": 8.1
+   },
+   "heard": "old-fashioned school dismissal bell",
+   "good": "convincing rapid metallic strikes",
+   "improve": "vary hammer impacts and deepen mounting resonance"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "a984875703c5",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric guitar 98%, not like a school bell ringing"
+   ]
+  }
+ },
+ "ClosingStation": {
+  "kind": "sound",
+  "words": "a railway station announcement chime",
+  "like": "OfferChime",
+  "brief": "a railway station announcement chime from loudspeakers in a wide hall",
+  "kin": [
+   "a bell ringing"
+  ]
+ },
  "ClownGiggle": {
   "kind": "sound",
   "brief": "an evil clown giggling, creepy",

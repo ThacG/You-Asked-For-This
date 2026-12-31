@@ -27,7 +27,9 @@ Update the section below before stopping and after each milestone, since a limit
 | Lobby pads, hosting form | RoomService `fence`, PartyView. Walked, jumped and clicked with one player |
 | Money board, best find | Only treasures had counted as finds, now everything does. Money is written up and down. Rule suites, money also in Studio |
 
-Codex has very little left this week, reset 6 January 12:29. The next sounds have to wait for it.
+**Closing sounds so far**, heard three times by Astra: ClosingSchool 8.5 and ClosingCandyland 8.2 pass and are in the audio folder and the sound book. ClosingPrison 7.9, ClosingStation 7.8, ClosingCircus 7.4 and ClosingCity 7.2 do not, their best takes are in closing/job2/best and what to improve in closing/job2/log.txt. The other places have none yet. `CUES` still names the older sounds on purpose: point it to the new ones only when sound pack 9 is uploaded, or those places are silent in the published game.
+
+Codex has 3% left this week, reset 6 January 12:29. The next sounds have to wait for it.
 
 ## Before that · 1 January 2027, early morning · Claude Code
 

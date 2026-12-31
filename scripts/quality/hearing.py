@@ -151,11 +151,11 @@ def put(at, old, least):
     jobs = {pathlib.Path(p).stem: pathlib.Path(p) for job in json.loads((at.parent / "jobs.json").read_text(encoding="utf-8")) for _, p, _ in job["clips"]}
     rows, done = sounds.book(), []
     for r in json.loads(at.with_suffix(".marks.json").read_text(encoding="utf-8")):
-        now, judge = sounds.find(r["name"]), rows[r["name"]].get("judge") or {}
+        now, judge = sounds.find(r["name"]) or sounds.find(rows[r["name"]].get("like", "")).with_name(r["name"] + ".mp3"), rows[r["name"]].get("judge") or {}   # a new one goes beside the one it is as loud as
         better = r["mark"] > judge.get("mark", 0) or judge.get("stamp") != sounds.print_of(now)
         if r["mark"] < least or not better or sounds.print_of(jobs[r["take"]]) != r["stamp"]:
             continue
-        if not (old / now.name).exists():
+        if now.exists() and not (old / now.name).exists():
             shutil.copy2(now, old / now.name)
         shutil.copyfile(jobs[r["take"]], now)
         rows[r["name"]]["judge"] = {"by": "Astra", "on": str(datetime.date.today()), "listened": True, "redo": "", **{k: r[k] for k in ("stamp", "mark", "marks", "heard", "good", "improve")}}
