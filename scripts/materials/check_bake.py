@@ -28,7 +28,8 @@ def check(place):
                 break
             p = out/"textures"/f"{sheet}_{kind}.png"
             img = cv2.imread(str(p),cv2.IMREAD_UNCHANGED)
-            assert img.dtype==np.uint8 and img.shape==((1024,1024,3) if k<2 else (1024,1024)),p
+            side = img.shape[0]                  # a very large model gets 2048
+            assert img.dtype==np.uint8 and side in (1024,2048) and img.shape==((side,side,3) if k<2 else (side,side)),p
             size += p.stat().st_size
             if k==1:
                 assert img[:,:,0].min()>=128,p
