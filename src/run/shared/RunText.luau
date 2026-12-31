@@ -461,6 +461,8 @@ RunText.Notices = {
 	SaveFailed = { "PAY IS LATE", "It is safe and arrives in the lobby.", "warn" },
 } :: { [string]: { string } }
 
+RunText.Awards = { Title = "STAFF AWARDS", Level = "LEVEL", Up = "LEVEL UP!", Promoted = "NOW %s!", Fine = "NICE!" }
+
 RunText.Endings = {
 	Returned = { "SHIFT OVER", "Everything aboard is banked." },
 	Missed = { "CONTRACT MISSED", "Everything aboard was confiscated. What you earned before stays yours." },

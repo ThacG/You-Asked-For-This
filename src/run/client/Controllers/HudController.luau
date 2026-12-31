@@ -590,7 +590,7 @@ end
 local GREEN = Color3.fromHex("17694A")
 local function drawEnding(phase: string)
 	local result = State.list("Ending")
-	ending.Visible = phase == "Ended" and result ~= nil
+	ending.Visible = phase == "Ended" and result ~= nil and not Players.LocalPlayer:GetAttribute("AwardsOpen")
 	if not ending.Visible then
 		return
 	end
@@ -774,6 +774,7 @@ function HudController.Start()
 	bindHands()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) -- it listens to the same keys
 	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus", "Lock", "Task" }, draw)
+	Players.LocalPlayer:GetAttributeChangedSignal("AwardsOpen"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
 	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
