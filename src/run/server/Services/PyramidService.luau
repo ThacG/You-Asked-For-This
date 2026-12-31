@@ -13,6 +13,7 @@ local LootArt = require(ReplicatedStorage.Run.LootArt)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local Tally = require(script.Parent.Parent.Tally)
 local Tomb = require(ReplicatedStorage.Run.Tomb)
 
 local PyramidService = {}
@@ -132,6 +133,7 @@ function use.Door(now, player)
 		return
 	end
 	CreatureService.Noise("Clatter", now.site.hooks.Door.Position, Tomb.Loud)
+	Tally.secret({ player }, "FindPyramid")
 	pass(now, player, "Door")
 end
 

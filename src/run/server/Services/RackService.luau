@@ -19,6 +19,7 @@ local Rack = require(script.Parent.Parent.Rack)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local Tally = require(script.Parent.Parent.Tally)
 local Tools = require(ReplicatedStorage.Run.Tools)
 local World = require(script.Parent.DepthWorld)
 
@@ -216,6 +217,7 @@ end
 local function heard(player: Player, name: string)
 	used += 1
 	player:SetAttribute("ToolUsed", `{name} {used}`)
+	Tally.add(player, "Tool")
 end
 
 local function net(player: Player, root: BasePart, aim: Vector3): boolean

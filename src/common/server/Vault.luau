@@ -6,10 +6,10 @@ local RunService = game:GetService("RunService")
 
 local Vault = {}
 
--- A list of numbers that can be read from the highest down. raise only ever makes a number larger, set writes any number. room says whether Roblox still has
+-- A list of numbers that can be read from the highest down. raise only ever makes a number larger, set writes any number. least, most: only numbers in between. room says whether Roblox still has
 -- budget for one more request of that kind: "Read", "Write" or "List".
 export type Ranks = {
-	raise: (key: string, value: number) -> (), set: (key: string, value: number) -> (), top: (count: number) -> { { key: string, value: number } }, many: (keys: { string }) -> { [string]: number }, room: (kind: string) -> boolean,
+	raise: (key: string, value: number) -> (), set: (key: string, value: number) -> (), top: (count: number, least: number?, most: number?) -> { { key: string, value: number } }, many: (keys: { string }) -> { [string]: number }, room: (kind: string) -> boolean,
 }
 export type Store = { read: (key: string) -> any, change: (key: string, how: (any) -> any?, userIds: { number }?) -> any }
 
@@ -76,10 +76,12 @@ function Vault.memoryRanks(): Ranks
 		set = function(key, value)
 			data[key] = value
 		end,
-		top = function(count)
+		top = function(count, least, most)
 			local list = {}
 			for key, value in data do
-				table.insert(list, { key = key, value = value })
+				if value >= (least or value) and value <= (most or value) then
+					table.insert(list, { key = key, value = value })
+				end
 			end
 			table.sort(list, function(a, b)
 				return a.value > b.value
@@ -116,9 +118,9 @@ function Vault.ranks(name: string): Ranks
 				return if old == value then nil else value
 			end)
 		end,
-		top = function(count)
+		top = function(count, least, most)
 			local list = {}
-			for _, entry in store:GetSortedAsync(false, count):GetCurrentPage() do
+			for _, entry in store:GetSortedAsync(false, count, least, most):GetCurrentPage() do
 				table.insert(list, { key = entry.key, value = entry.value })
 			end
 			return list

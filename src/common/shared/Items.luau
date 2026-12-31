@@ -321,9 +321,10 @@ end
 -- What really lies there. A caller picked the general item kind. Sometimes it belongs to the place instead, and deeper down it is
 -- sometimes one better. index: which find of the contract this is. arms: false when it has to fit into one hand, like the item it replaces.
 -- ready: which kinds have a model. Without one a thing never appears, and the next lower one takes its turn.
-function Items.find(random: any, kind: string, place: string?, depth: number, index: number, arms: boolean, ready: ((string) -> boolean)?): string
+-- luck: more of that chance, for a crew that knows the place by heart, see Index.
+function Items.find(random: any, kind: string, place: string?, depth: number, index: number, arms: boolean, ready: ((string) -> boolean)?, luck: number?): string
 	local own = random:NextNumber() < Items.Finds.share or index == Items.Finds.sure
-	local better = random:NextNumber() < Items.luck(depth)
+	local better = random:NextNumber() < Items.luck(depth) + (luck or 0)
 	local ownRank, pick = weighed(random, "own"), random:NextNumber()
 	local row = Items.General[kind]
 	if not row then

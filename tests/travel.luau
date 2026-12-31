@@ -92,13 +92,13 @@ return function(M: { Bank: any, Records: any, Flight: any }): string
 		local earned, sold, after = Bank.sell(who, { 1, 1, 2, 2, 99, -1, 1.5 })
 		eq(earned, 30); eq(sold, 2); eq(#after.stash, 0); eq(after.coins, 30)
 	end)
-	test("a full stash sells its oldest things", function(id)
+	test("a stash has no limit", function(id)
 		local who, many = 9000 + count, {}
-		for i = 1, Bank.Shelf + 3 do
+		for i = 1, 200 do
 			many[i] = { k = "Mug", v = i }
 		end
 		Bank.pay(who, id, 0, many)
-		eq(#Bank.read(who).stash, Bank.Shelf); eq(Bank.read(who).stash[1].v, 4); eq(Bank.read(who).coins, 6)
+		eq(#Bank.read(who).stash, 200); eq(Bank.read(who).stash[1].v, 1); eq(Bank.read(who).coins, 0)
 	end)
 	test("a player saved before there was a stash keeps their money", function()
 		local who = 9000 + count

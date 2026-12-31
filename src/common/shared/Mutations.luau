@@ -107,10 +107,11 @@ function Mutations.chance(id: string, tags: { [string]: boolean }?, depth: numbe
 end
 
 -- One roll for each, always all of them, so no result has anything to do with another one.
-function Mutations.roll(random: any, tags: { [string]: boolean }?, depth: number?): { string }
+-- more: this share likelier, for a crew that has collected many of them, see Index.
+function Mutations.roll(random: any, tags: { [string]: boolean }?, depth: number?, more: number?): { string }
 	local list = {}
 	for _, row in Mutations.List do
-		if random:NextNumber() < Mutations.chance(row.id, tags, depth) then
+		if random:NextNumber() < math.min(Mutations.Most, Mutations.chance(row.id, tags, depth) * (1 + (more or 0))) then
 			table.insert(list, row.id)
 		end
 	end

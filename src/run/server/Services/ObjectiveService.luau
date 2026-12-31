@@ -28,6 +28,7 @@ local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local Toughness = require(ReplicatedStorage.Run.Toughness)
 local World = require(script.Parent.DepthWorld)
+local Tally = require(script.Parent.Parent.Tally)
 
 local ObjectiveService = {}
 
@@ -331,6 +332,9 @@ local function shoot(now: Scene, player: Player, aim: Vector3?, field: number)
 	now.shots += 1
 	flash(now, from)
 	StateService.Tell(player, "Snap", { n = now.shots, v = verdict, kind = bird.Name })
+	if verdict == "Good" then
+		Tally.add(player, "Photo")
+	end
 	if verdict == "Good" and ObjectiveService.Pictured then
 		local row = Fit.Rows.Targets[bird.Name]
 		local scale = (bird:GetAttribute("Scale") or 1) :: number

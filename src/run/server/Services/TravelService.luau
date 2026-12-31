@@ -15,13 +15,13 @@ TravelService.IsStub = true -- until somebody arrives from a lobby
 function TravelService.Start()
 	local function met(player: Player)
 		local from = player:GetJoinData()
-		if TravelService.IsStub and from.SourceGameId == game.GameId and (from.SourcePlaceId or 0) ~= 0 and from.SourcePlaceId ~= game.PlaceId then
+		if TravelService.IsStub and from.SourceGameId == game.GameId and (from.SourcePlaceId or 0) ~= 0 and from.SourcePlaceId ~= game.PlaceId and from.SourcePlaceId ~= Atlas.find(Atlas.Tutorial) then
 			TravelService.LobbyPlace, TravelService.IsStub = from.SourcePlaceId :: number, false
 		end
 	end
 	Players.PlayerAdded:Connect(met)
 	for _, player in Players:GetPlayers() do
-		met(player)
+		task.spawn(met, player)
 	end
 end
 

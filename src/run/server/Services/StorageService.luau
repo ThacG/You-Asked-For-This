@@ -16,6 +16,7 @@ local Mutations = require(ReplicatedStorage.Common.Mutations)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
 local StateService = require(script.Parent.StateService)
+local Tally = require(script.Parent.Parent.Tally)
 
 local Treasures = require(ReplicatedStorage.Run.Treasures)
 local DepthMap = require(script.Parent.Parent.DepthMap)
@@ -74,7 +75,7 @@ local function newFinds()
 	for _, twist in sheet and sheet.twists or {} do
 		table.insert(words, twist)
 	end
-	finds = { place = spec and spec.location, depth = sheet and sheet.depth or 1, tags = Mutations.tags(words), count = 0, random = Random.new() }
+	finds = { place = spec and spec.location, depth = sheet and sheet.depth or 1, tags = Mutations.tags(words), count = 0, random = if sheet and sheet.daily then Random.new(sheet.seed) else Random.new() } -- the contract of the day has the same things for everybody
 end
 
 -- Something this contract brought, so what is awkward about it still counts.
@@ -126,7 +127,7 @@ local function title(item: Ledger.Item): string
 end
 
 StorageService.Landed = nil :: ((Vector3, Player) -> ())?
-StorageService.Found = nil :: ((Player, number) -> ())? -- somebody picked up something worth this much, for the leaderboard of finds
+StorageService.Bonus = { mutation = 0, luck = {} :: { [string]: number } } -- what the index of the crew is good for, see Index.crew
 StorageService.Barred = nil :: ((Player) -> string?)? -- why somebody cannot pick anything up right now, as a notice
 StorageService.Dropped = nil :: ((Vector3) -> ())? -- something hit the floor, so somebody may have heard it
 
@@ -324,13 +325,13 @@ local function find(kind: string, value: number, at: CFrame, exact: boolean?): (
 		local arms = row.heavy == true or not (state and state:GetAttribute("Phase") == "Contract") -- what appears during a contract fits into one hand
 		local ready = if RunService:IsStudio() then nil else LootArt.ready
 		local want = forced("DevItem")
-		local other = if want and Items.Rows[want] then want else Items.find(finds.random, kind, finds.place, finds.depth, finds.count, arms, ready)
+		local other = if want and Items.Rows[want] then want else Items.find(finds.random, kind, finds.place, finds.depth, finds.count, arms, ready, StorageService.Bonus.luck[finds.place or ""])
 		if other ~= kind then
 			value = math.max(1, math.floor(value * Items.Rows[other].value / row.value + 0.5))
 			kind = other
 		end
 	end
-	local odd = Mutations.roll(finds.random, finds.tags, finds.depth)
+	local odd = Mutations.roll(finds.random, finds.tags, finds.depth, StorageService.Bonus.mutation)
 	local wish = forced("DevMutations")
 	if wish then
 		odd = Mutations.clean(if wish == "All" then { Mutations.List[(finds.count - 1) % #Mutations.List + 1].id } else wish)
@@ -377,6 +378,7 @@ function StorageService.Trade(id: number, kind: string, value: number, at: CFram
 	local odd = before.m
 	StorageService.Eat(id)
 	local item = Ledger.add(ledger, kind, math.max(Mutations.value(value, odd), before.value), odd)
+	item.first = before.first
 	floor[item.id] = at + Vector3.yAxis * (LootArt.height(kind, odd) - LootArt.height(kind)) / 2
 	if not old then
 		born[item.id] = true
@@ -440,8 +442,9 @@ function StorageService.Grab(player: Player, id: any): boolean
 			StateService.Tell(mate, "Find", `{player.DisplayName}: {title(item)}`)
 		end
 	end
-	if ok and StorageService.Found and not StorageService.Weight(id) then -- all loot counts, also what is no treasure
-		StorageService.Found(player, item.value)
+	if ok and not StorageService.Weight(id) then -- all loot counts, also what is no treasure
+		item.first = item.first or player.UserId -- a best find is theirs, whoever carries it home
+		Tally.add(player, "Grab")
 	end
 	if ok and data then
 		local at = floor[id].Position
@@ -550,7 +553,9 @@ function StorageService.Drop(player: Player, slot: any): boolean
 		end
 		return false
 	end
-	return StorageService.Lose(player.UserId, root.CFrame, slotOf(player))
+	local dropped = StorageService.Lose(player.UserId, root.CFrame, slotOf(player))
+	Tally.add(player, "Drop", if dropped then 1 else 0)
+	return dropped
 end
 
 -- Something round goes on for a few studs, but never through a wall, over an edge or into the capsule.

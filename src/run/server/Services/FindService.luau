@@ -24,6 +24,7 @@ local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local Volcano = require(ReplicatedStorage.Run.Volcano)
 local World = require(script.Parent.DepthWorld)
+local Tally = require(script.Parent.Parent.Tally)
 
 Finds.Ready = function(kind: string): boolean
 	return ShopDress.Load() and ShopDress.Has(kind)
@@ -45,6 +46,7 @@ local scene: Scene?
 local BEAT = 0.5 -- seconds between two looks around
 
 local function everybody(reason: string)
+	Tally.secret(Players:GetPlayers(), reason)
 	for _, player in Players:GetPlayers() do
 		StateService.Tell(player, reason)
 	end
@@ -106,6 +108,7 @@ function acts.Feast(_, item, player)
 			humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + item.act.heal)
 			mate:SetAttribute("Fed", (mate:GetAttribute("Fed") or 0) + 1)
 			StateService.Tell(mate, "FindFed")
+			Tally.add(mate, "Eat")
 		end
 	end
 	if ate then

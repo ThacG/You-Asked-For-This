@@ -20,7 +20,7 @@ export type Item = {
 export type Pack = { run: string, items: { [string]: number } }
 export type Order = { pass: string, to: number?, state: string, at: number } -- a paid gift: "open", "sent", or "credit" when it was kept
 export type Gift = { from: number?, ticket: string, at: number, seen: boolean, card: string? } -- card: which look at it has shown it
-export type Stats = { depth: number, contracts: number, objectives: number, bestRun: number, bestFind: number, runs: number, wins: number }
+export type Stats = { depth: number, contracts: number, objectives: number, bestRun: number, bestFind: number, runs: number, wins: number, [string]: any } -- all of them are listed in Stats
 export type Profile = {
 	v: number,
 	rev: number, -- goes up with every change, so that a late answer can be told from a new one
@@ -42,6 +42,16 @@ export type Profile = {
 	gifts: { [string]: Gift }, -- what somebody else has given
 	held: { [string]: { by: number, at: number } }, -- who is about to give this to them
 	turned: { string }, -- tickets of gifts that came when they had the pass already
+	-- The way up, see docs/plans/PROGRESSION.md. Older servers do not know these fields and hand them on as they are.
+	extra: number, -- money that was given in here and not by the Bank: for levels, the index, the contract of the day
+	xp: number?, -- nil: never counted yet
+	rewarded: number, -- every level and star up to this one has been paid
+	index: { [string]: { number } }, -- see Index
+	awards: { [string]: number }, -- how often they got each of them
+	best: { k: string, v: number, m: { string }? }?, -- the best thing they picked up first that came home
+	daily: { [string]: number }, -- see Daily
+	fresh: any?, -- what they have not been shown yet
+	tutorial: { [string]: boolean },
 	[string]: any,
 }
 -- The part of a profile that is enough to look at prices. What a client gets is one of these.
@@ -206,7 +216,10 @@ function Shop.fill(old: any): Profile
 	now.v = tonumber(now.v) or 1
 	now.rev = tonumber(now.rev) or 0
 	now.spent = math.max(0, tonumber(now.spent) or 0)
-	for _, key in { "owned", "equipped", "supplies", "bag", "settings", "stats", "posted", "receipts" } do
+	now.extra = math.max(0, tonumber(now.extra) or 0)
+	now.rewarded = math.max(1, tonumber(now.rewarded) or 1)
+	now.xp = tonumber(now.xp)
+	for _, key in { "owned", "equipped", "supplies", "bag", "settings", "stats", "posted", "receipts", "index", "awards", "daily", "tutorial" } do
 		now[key] = if type(now[key]) == "table" then table.clone(now[key]) else {}
 	end
 	for _, key in { "giving", "orders", "gifts", "held" } do

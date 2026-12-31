@@ -51,6 +51,7 @@ Settings.List = {
 	choice("Sneak", "Controls", "Sneak key", "Hold it down, or press once to start and once to stop.", "Run", { { "Hold", "Hold" }, { "Toggle", "Press once" } }),
 
 	choice("Invites", "Players", "Who can invite me", "To a capsule in the lobby.", "Lobby", { { "Everybody", "Everybody" }, { "Friends", "Friends" }, { "Nobody", "Nobody" } }),
+	choice("Profile", "Players", "Who can see my profile", "Your numbers and awards. Your office is always open.", "Both", { { "Everybody", "Everybody" }, { "Friends", "Friends" }, { "Nobody", "Nobody" } }),
 	switch("Trails", "Players", "Trails of others", "Shows the trails other players wear.", true, "Both"),
 } :: { Setting }
 

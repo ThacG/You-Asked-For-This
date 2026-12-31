@@ -12,6 +12,7 @@ local Creatures = require(script.Parent.CreatureService)
 local Storage = require(script.Parent.StorageService)
 local World = require(script.Parent.DepthWorld)
 local State = require(script.Parent.StateService)
+local Tally = require(script.Parent.Parent.Tally)
 -- The tools of the depths: out of cabinets, into a pocket. Those of the tasks stand on a rack and belong to RackService. Both share the
 -- list, the waiting, the aiming, the remote and the button.
 local Service = {}
@@ -246,6 +247,7 @@ function Service.Use(p: Player, id: any, yaw: any, extra: any)
 			Creatures.Noise("Clatter", at, Tools.Noise)
 		end
 	end
+	Tally.add(p, "Tool")
 	if row.uses > 0 and tool.left == 0 then
 		stock[id] = nil
 		Storage.Discard(item)

@@ -15,6 +15,7 @@ local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
 local ShopDress = require(script.Parent.Parent.Maps.ShopDress)
 local Smash = require(script.Parent.Parent.Smash)
+local Tally = require(script.Parent.Parent.Tally)
 
 local SmashService = {}
 
@@ -52,6 +53,7 @@ local function act(now: Scene, fates: { Smash.Fate }, by: any?)
 		local thing = now.state.plan.things[fate.index]
 		local piece = thing.piece and now.state.plan.pieces[thing.piece] -- in open places a model can stand at any angle and be several boxes
 		local row = piece and Furniture.List[thing.kind]
+		Tally.broke(thing.x, thing.z)
 		if SmashService.Broke then
 			SmashService.Broke(thing.x, thing.z)
 		end

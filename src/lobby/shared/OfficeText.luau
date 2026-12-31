@@ -4,7 +4,7 @@ local OfficeText = {}
 
 OfficeText.Sections = { Gear = "GEAR", Supplies = "SUPPLIES", Capsule = "CAPSULE", Style = "STYLE", Passes = "GAME PASSES" }
 OfficeText.Soon = "COMING SOON"
-OfficeText.Boards = { Depth = "DEEPEST DEPTH", Money = "MOST MONEY", Contracts = "MOST CONTRACTS", Find = "MOST EXPENSIVE FIND" }
+OfficeText.Boards = { Depth = "DEEPEST DEPTH", Money = "MOST MONEY", Contracts = "MOST CONTRACTS", Find = "MOST EXPENSIVE FIND", Daily = "CONTRACT OF THE DAY", DailyBefore = "YESTERDAY'S CONTRACT" }
 OfficeText.Circles = { Global = "EVERYBODY", Friends = "FRIENDS" }
 OfficeText.Stats = { depth = "Deepest depth", contracts = "Contracts", objectives = "Objectives", bestRun = "Best run", bestFind = "Best find", runs = "Runs", wins = "Safe returns" }
 
@@ -16,6 +16,11 @@ OfficeText.Reasons = {
 	Locked = "Not yet. A record is missing.",
 	Soon = "Coming soon.",
 	PassOnly = "Comes with a game pass.",
+	Earned = "Not for sale. This one has to be earned.",
+	Private = "They keep their numbers to themselves.",
+	Gone = "They have left the building.",
+	NoStand = "There is no such stand in your office yet.",
+	NoPage = "This page is missing.",
 	Changed = "The shelf has changed. Have another look.",
 	NotYours = "That is not yours yet.",
 	BagFull = "Three kinds fit into the bag.",
