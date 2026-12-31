@@ -452,5 +452,47 @@ return function(tools: any): { [string]: Play }
 		end
 	end
 
+	-- Teacher: a blow on the whistle, a finger, and only the one she was after goes to detention. Nobody is touched.
+	function moves.Detention(mind, world, prey, dt)
+		local attack, since = mind.kind.attack, world.now - mind.since
+		if prey then
+			steer(mind, prey, 7 * dt)
+			if Brain.away(mind, prey) > 3 then
+				creep(mind, world, attack.step or 0, dt)
+			end
+		end
+		if since >= attack.warn then
+			for _, person in world.people do
+				if person.id == mind.target and Brain.away(mind, person) <= attack.jaw and Grid.sees(world.floor, mind, person) then
+					table.insert(mind.events, { "Hit", person.id, attack.why } :: any)
+					mind.hit, mind.naughty[person.id] = true, nil
+					mind.bored[person.id] = world.now + 8
+				end
+			end
+			done(mind, world)
+		end
+	end
+
+	-- Scarecrow: both arms flap, and whoever is within them gets a faceful of straw.
+	function moves.Flap(mind, world, prey, dt)
+		local attack, since = mind.kind.attack, world.now - mind.since
+		if prey then
+			steer(mind, prey, 6 * dt)
+			if Brain.away(mind, prey) > 3 then
+				creep(mind, world, attack.step or 0, dt)
+			end
+		end
+		if since >= attack.warn then
+			for _, person in world.people do
+				if Brain.away(mind, person) <= attack.jaw and Grid.sees(world.floor, mind, person) then
+					table.insert(mind.events, { "Hit", person.id, attack.why } :: any)
+					mind.hit = true
+					mind.bored[person.id] = world.now + 6
+				end
+			end
+			done(mind, world)
+		end
+	end
+
 	return moves
 end

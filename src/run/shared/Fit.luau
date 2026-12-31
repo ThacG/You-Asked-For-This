@@ -67,6 +67,8 @@ Fit.Rows = {
 		Brainrot = { high = 6.8, wide = 4.4, least = 0.6, needs = "Ground", power = 1 },
 		Goose = { high = 9.6, wide = 5, least = 0.6, needs = "Ground", power = 1 },
 		Doppelganger = { high = 6, wide = 3, least = 0.6, needs = "Ground", power = 1 },
+		Teacher = { high = 6.8, wide = 3, least = 0.6, needs = "Ground", power = 1 },
+		Scarecrow = { high = 7.4, wide = 4, least = 0.6, needs = "Ground", power = 1 },
 	},
 	Targets = {
 		Chicken = { high = 4.4, wide = 3, least = 0.6, needs = "Ground" },

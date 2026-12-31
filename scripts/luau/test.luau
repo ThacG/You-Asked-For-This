@@ -263,6 +263,17 @@ SUITES.goose = function()
 	return load("tests/goose.luau")(load(layout), creatures)
 end
 
+for suite, part in { monsters4 = "rules", ["monsters4-sizes"] = "sizes" } :: { [string]: string } do -- the teacher and the scarecrow
+	SUITES[suite] = function()
+		return load("tests/monsters4.luau")(part, load(maze), creatures, nil, load(`{RUN}/Blanks.luau`))
+	end
+end
+for suite, id in { ["monsters4-open"] = "Desert", ["monsters4-shop"] = "" } :: { [string]: string } do
+	SUITES[suite] = function()
+		return load("tests/monsters4.luau")("map", if id == "" then load(layout) else load(field).of(id), creatures)
+	end
+end
+
 SUITES.ages = function()
 	local texts = {}
 	for path in known do
@@ -795,6 +806,9 @@ SUITES.travel = function() -- with pretend time, so the waiting between two tele
 	return here.play(function()
 		return test(modules)
 	end, 600)
+end
+SUITES["monsters4-server"] = function() -- detention, with pretend time
+	return load("tests/monsters4.luau")("server", load(maze), creatures, theatre)
 end
 later("city", function(test)
 	return test(node(RUN), node(SERVER), load(field))

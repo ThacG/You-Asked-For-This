@@ -35,6 +35,8 @@ export type Kind = {
 	sings: boolean?, -- whoever hears it while it hunts can only walk on the beat, see the client's Songs
 	snatches: boolean?, -- takes what you hold and runs away with it
 	calm: boolean?, -- has no interest in anybody who stands still
+	strict: boolean?, -- only minds whoever runs or makes a racket, see Kinds.Strict
+	crows: boolean?, -- moves only while its crows are in the air, see Kinds.Crows
 }
 
 Kinds.List = {
@@ -171,6 +173,17 @@ Kinds.List = {
 		end,
 		attack = { way = "Swipe", reach = 7, warn = 0.55, jaw = 6.5, rest = 1.8, why = "Nipped", step = 13 },
 	},
+	Teacher = {
+		body = 3, sight = 66, crouched = 30, view = 110, close = 7, roam = 8, run = 18, notice = 0.6, patience = 16, peace = 6, push = 100, twist = 7,
+		strict = true, attack = { way = "Detention", reach = 6, warn = 0.7, jaw = 6, rest = 2, why = "Detained", step = 12 },
+	},
+	Scarecrow = {
+		body = 3, sight = 70, crouched = 40, view = 180, close = 8, roam = 9, run = 18.5, notice = 0.35, patience = 30, peace = 6, push = 120, twist = 8,
+		crows = true, count = function(crew, depth)
+			return if crew >= 3 or depth >= 4 then 2 else 1
+		end,
+		attack = { way = "Flap", reach = 5.5, warn = 0.6, jaw = 6, rest = 2.4, why = "Pecked", step = 9 },
+	},
 } :: { [string]: Kind }
 
 -- What a hit costs. slow: seconds in which you are slower.
@@ -179,12 +192,17 @@ Kinds.Hurts = {
 	Grabbed = { 16, slow = 1 }, Chilled = { 25, slow = 3 }, Statue = { 45 }, Honked = { 35 }, Webbed = { 25, slow = 2.5 }, Jaws = { 45 }, Zapped = { 22 }, Slimed = { 20, slow = 2.5 },
 	Boned = { 20 }, Drained = { 24 }, Abducted = { 18 }, Howled = { 0, slow = 1.6 }, Clawed = { 30 }, Lassoed = { 16, slow = 1.2 }, Frogged = { 12 }, Cannon = { 32 }, Shadowed = { 28 }, Starred = { 14 },
 	Torched = { 28 }, Scorched = { 8 }, Quaked = { 28, slow = 1 }, Hurled = { 30 }, Swallowed = { 12 }, Stung = { 9 }, Orbed = { 26 }, Caged = { 30 }, Frozen = { 14 }, Copied = { 42 }, Stomped = { 16 }, Nipped = { 14 },
+	Detained = { 0 }, Pecked = { 22, slow = 1.5 }, -- detention costs time, not health
 } :: { [string]: { [any]: number } }
 Kinds.Slow = 0.6 -- of your usual speed
 Kinds.Frog = { lasts = 7, size = 0.5, legs = 0.9 } -- what a flask turns you into
 Kinds.Fed = { lasts = 12, legs = 1.14 } -- how a vampire feels after a bite
 Kinds.Chest = { most = 8, near = 12 } -- how much fits into a pirate's chest, and how close to it he leaves things alone
 Kinds.Meal = { near = 48, takes = 4.5 } -- how far a bear smells loot on the floor, and how long it is busy with it
+-- A teacher. running: studs a second that count as running, whatever the legs are told. grudge: seconds of walking nicely until you are
+-- forgiven. blame: how close to a racket somebody has to be to get the blame for it.
+Kinds.Strict = { running = 26, grudge = 6, blame = 10 }
+Kinds.Crows = { lasts = 7, near = 40 } -- seconds in the air after a noise, and how close running has to be to scare them up
 Kinds.Still = 4 -- slower than this, and bees think you are a flower
 Kinds.Orb = { pace = 14.6, deeper = 0.5, turn = 1.5, lasts = 5.5, daze = 5 } -- the wizard's ball of magic. daze: how long he is out when it comes back to him
 Kinds.Cage = { half = 0.6, closes = 2.3, room = 5 } -- half: of the gap in the ring, as an angle. room: how much free ground has to be behind the gap
