@@ -1,0 +1,270 @@
+{
+ "picture": "Concept_Castle_Models1.png",
+ "models": {
+  "Keep": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    0,
+    0,
+    300,
+    300
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "GateHouse": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    300,
+    60,
+    625,
+    295
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "GateGrille": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    420,
+    180,
+    515,
+    255
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CornerTower": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    640,
+    0,
+    780,
+    295
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "RingWall": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    785,
+    115,
+    1050,
+    295
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "RingWallBroken": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    1050,
+    120,
+    1280,
+    295
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "DrawBridge": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    0,
+    325,
+    245,
+    535
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "ChapelSmall": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    240,
+    290,
+    460,
+    530
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CastleKitchen": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    990,
+    290,
+    1280,
+    530
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "StableRow": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    455,
+    345,
+    730,
+    530
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "BlacksmithHouse": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    728,
+    315,
+    1000,
+    532
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CastleStall": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    5,
+    570,
+    165,
+    712
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CourtWell": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    180,
+    570,
+    285,
+    710
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "HayWagon": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    525,
+    590,
+    680,
+    710
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "BigCatapult": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    285,
+    575,
+    450,
+    710
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "FireBasket": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    455,
+    575,
+    525,
+    705
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "ShieldRack": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    680,
+    570,
+    812,
+    710
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "StackedBarrels": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    825,
+    605,
+    955,
+    708
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "StrawDummy": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    955,
+    585,
+    1045,
+    708
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CastleBanner": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    1045,
+    560,
+    1110,
+    710
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "WaterTrough": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    1115,
+    620,
+    1280,
+    712
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CatapultArm": {
+   "class": "small",
+   "most": 1500,
+   "hangs": true,
+   "px": [
+    330,
+    580,
+    440,
+    650
+   ],
+   "turn": 30,
+   "height": 12
+  }
+ }
+}
