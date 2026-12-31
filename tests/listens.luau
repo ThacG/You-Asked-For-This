@@ -58,6 +58,8 @@ return function(maze: any, theatre: any): string
 	end })
 	here.stand(base .. "Floor.luau", { at = function()
 		return 0
+	end, map = function(position)
+		return -position.X, position.Z
 	end })
 	here.stand(base .. "Backrooms/Gadgets.luau", {})
 	local C = here.load("src/run/shared/Ceiling.luau")

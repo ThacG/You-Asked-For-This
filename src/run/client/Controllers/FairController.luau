@@ -1,6 +1,6 @@
 --!strict
 -- The rides of the circus never stop: the big wheel turns with its gondolas upright, and the carousel goes round at the speed of the floor
--- people stand on, see server/Carousel. Only looks, the server never asks for any of it.
+-- people stand on, see server/Carousel. In the volcano the bit of the drill and the wheels of the pumps turn. Only looks, the server never asks for any of it.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -11,7 +11,8 @@ local FairController = {}
 
 type Moved = { part: BasePart, at: CFrame, centre: CFrame, kind: string, hub: CFrame? }
 
-local TURNS = { BigWheelRim = true, WheelGondola = true, CarouselRide = true } :: { [string]: boolean }
+local TURNS = { BigWheelRim = true, WheelGondola = true, CarouselRide = true, DrillBit = true, PumpWheel = true } :: { [string]: boolean }
+local OWN = { DrillBit = Vector3.new(0, 1.4, 0), PumpWheel = Vector3.new(0, 0, 0.7) } :: { [string]: Vector3 } -- around their own middle, radians a second
 local WHEEL = 0.09 -- turns of the big wheel, in radians a second
 
 local map: Instance? = nil
@@ -37,6 +38,9 @@ local function turn(t: number)
 		local one = moved[i]
 		if not one.part.Parent or not one.part.Anchored then
 			table.remove(moved, i) -- it broke
+		elseif OWN[one.kind] then
+			local by = OWN[one.kind] * t
+			one.part.CFrame = one.at * one.centre * CFrame.Angles(0, by.Y % (math.pi * 2), by.Z % (math.pi * 2))
 		elseif one.kind == "CarouselRide" then
 			one.part.CFrame = one.at * CFrame.Angles(0, t * spin % (math.pi * 2), 0) * one.centre
 		else
@@ -67,7 +71,7 @@ local function leave()
 end
 
 local function enter(new: Instance)
-	if new.Name ~= "ContractMap" or new == map or new:GetAttribute("Place") ~= "Circus" or not new:GetAttribute("Open") then
+	if new.Name ~= "ContractMap" or new == map or (new:GetAttribute("Place") ~= "Circus" and new:GetAttribute("Place") ~= "Volcano") or not new:GetAttribute("Open") then
 		return
 	end
 	leave()

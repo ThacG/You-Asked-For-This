@@ -41,10 +41,7 @@ type Job = {
 type Act = { load: ((Job) -> ())?, step: ((Job, number) -> ())?, use: ((Job, number, Player) -> ())?, unload: ((Job) -> ())?, began: ((Job, number, Player) -> ())?, ended: ((Job, number, Player) -> ())?, action: string?, hold: number? }
 local job: Job?
 
-local function toMap(position: Vector3): (number, number)
-	local at = CapsuleService.Threshold:PointToObjectSpace(position)
-	return -at.X, at.Z
-end
+local toMap = Floor.map
 
 local function everybody(why: string, detail: any?)
 	for _, player in Players:GetPlayers() do

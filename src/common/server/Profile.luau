@@ -12,7 +12,7 @@ local Vault = require(script.Parent.Vault)
 
 local Profile = {}
 
-export type Summary = { depth: number, contracts: number, objectives: number, value: number, won: boolean } -- one run of one player
+export type Summary = { depth: number, contracts: number, objectives: number, value: number, won: boolean, find: number? } -- one run of one player
 
 Profile.Store = Vault.open("Profiles") :: Vault.Store
 
@@ -118,6 +118,7 @@ function Profile.finish(userId: number, runId: string, summary: Summary): (boole
 		stats.contracts += whole(summary.contracts)
 		stats.objectives += whole(summary.objectives)
 		stats.bestRun = math.max(stats.bestRun, whole(summary.value))
+		stats.bestFind = math.max(stats.bestFind, whole(summary.find))
 		stats.runs += 1
 		stats.wins += if summary.won then 1 else 0
 		table.insert(now.receipts, runId)

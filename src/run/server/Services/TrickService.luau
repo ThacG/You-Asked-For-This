@@ -49,10 +49,7 @@ type Job = {
 type Near = { player: Player, root: BasePart, x: number, z: number, far: number }
 local job: Job?
 
-local function toMap(position: Vector3): (number, number)
-	local at = CapsuleService.Threshold:PointToObjectSpace(position)
-	return -at.X, at.Z
-end
+local toMap = Floor.map
 
 local function world(now: Job, x: number, z: number): Vector3
 	return now.map.place(Vector3.new(x, 0, z)).Position
@@ -174,7 +171,7 @@ end
 -- An open umbrella stops what falls from above.
 function TrickService.Shades(player: Player, why: string): boolean
 	local now = job
-	return now ~= nil and now.carrier == player and now.brolly ~= nil and now.brolly.open and (why == "Meteor" or why == "Rubble" or why == "Shelf")
+	return now ~= nil and now.carrier == player and now.brolly ~= nil and now.brolly.open and (why == "Meteor" or why == "Rubble" or why == "Shelf" or why == "Delivery")
 end
 
 -- Nil-safe: may this head or these hands take it now?

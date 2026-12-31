@@ -22,6 +22,8 @@ return function(theatre: any): string
 	end })
 	here.stand(base .. "Floor.luau", { at = function()
 		return 0
+	end, map = function(position)
+		return -position.X, position.Z
 	end })
 	here.stand(base .. "Services/CreatureService.luau", { Wards = {}, Hunters = function()
 		return {}

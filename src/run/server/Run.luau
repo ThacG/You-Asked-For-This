@@ -6,11 +6,11 @@ local Run = {}
 
 export type Phase = "Boarding" | "Write" | "Reveal" | "Travel" | "Contract" | "Vote" | "Ended"
 export type Outcome = "Returned" | "Failed" | "Closed"
-export type Mate = { id: any, seat: number, here: boolean }
+export type Mate = { id: any, seat: number, here: boolean, find: number } -- find: what the most expensive thing they ever picked up in this run was worth
 export type Sheet = { depth: number, pay: number, [string]: any }
 -- Who fills which blank, and the job that comes out of the words. Both come from the caller.
 export type Desk = { share: (crew: { any }, turn: number) -> { [string]: any }, compose: (seed: number, depth: number, crew: number, words: { [string]: any }) -> Sheet }
-export type Saved = { id: string, capsule: string, crew: { any }, depth: number, damage: number, done: number, pot: number, seed: number, resume: Phase, sheet: Sheet?, status: string }
+export type Saved = { id: string, capsule: string, crew: { any }, depth: number, damage: number, done: number, pot: number, seed: number, resume: Phase, sheet: Sheet?, status: string, finds: { [string]: number }? }
 export type Run = {
 	rules: any,
 	desk: Desk,
@@ -40,7 +40,7 @@ export type Run = {
 local function build(rules: any, desk: Desk, saved: Saved, now: number, wait: number): Run
 	local crew = {}
 	for seat, id in saved.crew do
-		crew[seat] = { id = id, seat = seat, here = false }
+		crew[seat] = { id = id, seat = seat, here = false, find = (saved.finds or {} :: any)[tostring(id)] or 0 }
 	end
 	return {
 		rules = rules, desk = desk, id = saved.id, capsule = saved.capsule, crew = crew,
@@ -71,9 +71,10 @@ end
 
 -- The last safe room. Taken in the middle of a contract, it describes the moment before that contract.
 function Run.save(run: Run): Saved
-	local crew = {}
+	local crew, finds = {}, {}
 	for seat, mate in run.crew do
 		crew[seat] = mate.id
+		finds[tostring(mate.id)] = if mate.find > 0 then mate.find else nil
 	end
 	local resume = run.phase
 	if resume == "Boarding" then
@@ -83,8 +84,16 @@ function Run.save(run: Run): Saved
 	end
 	return {
 		id = run.id, capsule = run.capsule, crew = crew, depth = run.depth, damage = run.damage, done = run.done, pot = run.pot,
-		seed = run.seed, resume = resume, sheet = plain(run.sheet), status = run.outcome or "Running",
+		seed = run.seed, resume = resume, sheet = plain(run.sheet), status = run.outcome or "Running", finds = finds,
 	}
+end
+
+-- Somebody picked something up. Only the best find counts, whether or not it ever gets home.
+function Run.found(run: Run, id: any, value: number)
+	local mate = Run.mate(run, id)
+	if mate and value == value then
+		mate.find = math.max(mate.find, math.floor(value))
+	end
 end
 
 function Run.mate(run: Run, id: any): Mate?

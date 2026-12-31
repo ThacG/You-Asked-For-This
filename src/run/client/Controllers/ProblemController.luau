@@ -335,6 +335,7 @@ local function legs()
 	end
 end
 
+local storey = 0 -- how high the floor is that the water stands on now
 -- A sheet of water over the whole floor. It starts at the doors and rises when they open.
 local function flood(folder: Instance?, dt: number)
 	if not folder or not folder:GetAttribute("Flood") then
@@ -354,12 +355,28 @@ local function flood(folder: Instance?, dt: number)
 		new.Name, new.Size, new.Color, new.Material, new.Transparency = "Flood", Vector3.new(420, 0.1, 420), Color3.fromHex("3E9FB0"), Enum.Material.SmoothPlastic, 0.45
 		new.Anchored, new.CanCollide, new.CanTouch, new.CanQuery, new.CastShadow = true, false, false, false, false
 		new.CFrame, new.Parent = door * CFrame.new(0, -0.4, 212), workspace
-		water, sheet = new, new
+		water, sheet, storey = new, new, 0
 	end
 	local high = if folder:GetAttribute("OpenAt") then DEEP else 0.3
-	local now = (sheet :: BasePart).Position.Y - door.Y
+	local mine = 0 -- in a building with more floors the water stands on the one you are on
+	local bases, body = folder:GetAttribute("Bases") :: string?, player.Character and player.Character.PrimaryPart
+	if bases and body then
+		local feet, best = body.Position.Y - door.Y - 2.5, nil :: number?
+		for _, number in string.split(bases, " ") do
+			local high = tonumber(number) or 0
+			if feet > high - 1 and (not best or high > best) then
+				best = high
+			end
+		end
+		mine = best or 0
+	end
+	if mine ~= storey then -- on another floor it stands as high as here
+		(sheet :: BasePart).CFrame += Vector3.yAxis * (mine - storey)
+		storey = mine
+	end
+	local now = (sheet :: BasePart).Position.Y - door.Y - mine
 	local t = os.clock();
-	(sheet :: BasePart).CFrame = door * CFrame.new(0, now + (high + math.sin(t * 0.9) * 0.07 - now) * (1 - math.exp(-0.8 * dt)), 212)
+	(sheet :: BasePart).CFrame = door * CFrame.new(0, mine + now + (high + math.sin(t * 0.9) * 0.07 - now) * (1 - math.exp(-0.8 * dt)), 212)
 	for _, other in Players:GetPlayers() do -- everybody splashes, but only close ones are worth a sound
 		local character = other.Character
 		local root = character and character.PrimaryPart
@@ -368,7 +385,7 @@ local function flood(folder: Instance?, dt: number)
 			local quiet = player:GetAttribute("Gait") == "Sneak"
 			Sfx.at(root.Position - Vector3.yAxis * 2, "ProblemSplash", if quiet then 0.12 else 0.55, 60, 0.9 + math.random() * 0.25)
 			if not quiet then
-				Fx.Splash(Vector3.new(root.Position.X, door.Y + now, root.Position.Z))
+				Fx.Splash(Vector3.new(root.Position.X, door.Y + mine + now, root.Position.Z))
 			end
 		end
 	end

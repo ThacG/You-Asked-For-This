@@ -2,6 +2,8 @@
 -- What head office wants done with the thing the crew wrote. One row for each task: its words and its numbers. How hard it is, and so what it
 -- pays, is in Difficulty.
 -- The rules are in Objectives/Rules on the server, and docs/plans/OBJECTIVES.md explains them.
+local Toughness = require(script.Parent.Toughness)
+
 local Objectives = {}
 
 export type Row = {
@@ -93,11 +95,12 @@ function Objectives.title(id: string?, thing: string): string
 	return `{Objectives.row(id).verb} {thing}`
 end
 
--- How much of it there is to do.
-function Objectives.need(id: string, crew: number, depth: number): number
+-- How much of it there is to do. extra: what a hard thing adds, see Toughness. Guarding takes longer instead, and waking holds longer.
+function Objectives.need(id: string, crew: number, depth: number, extra: number?): number
 	local need = Objectives.row(id).need
 	local more = math.max(0, depth - 1) // need[3]
-	return math.min(need[4], need[1] + (if crew >= 3 then need[2] else 0) + more * (if id == "Guard" then 5 else 1))
+	local hard = if id == "Wake" then 0 else (extra or 0) * (if id == "Guard" then Toughness.Longer else 1)
+	return math.min(need[4], need[1] + (if crew >= 3 then need[2] else 0) + more * (if id == "Guard" then 5 else 1) + hard)
 end
 
 -- A run takes one seed higher for each depth, so both together always lead back to where it began. Every task has its turn before one

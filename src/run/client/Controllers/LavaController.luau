@@ -6,6 +6,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
 local Client = script.Parent.Parent
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -21,6 +22,8 @@ local LavaController = {}
 local map: Instance?
 local sheet: Part?
 local band: Part?
+local coming: RBXScriptConnection?
+local skins: { { layer: Texture, speed: number, from: number } } = {}
 local shown, warned, smoke, steam = Volcano.Low, 0, 0, 0
 
 local function flat(name: string, color: Color3, clear: number): Part
@@ -38,6 +41,29 @@ local function leave()
 		end
 	end
 	map, sheet, band = nil, nil, nil
+	table.clear(skins)
+	if coming then
+		coming:Disconnect()
+		coming = nil
+	end
+end
+
+-- A red skin with dark crust drifts over the glow. Only a stream that a cold crust covers has none, because that lies above it.
+local function skin(part: BasePart, face: Enum.NormalId, wide: number, speed: number)
+	local layer = Instance.new("Texture")
+	layer.Texture, layer.Face, layer.StudsPerTileU, layer.StudsPerTileV = Art.of("PlaceSurfaceLava.png"), face, wide, wide
+	local from = if part.Name == "LavaStream" then part.Size.Z / 2 - part.Position.Z else 0 -- so the pieces of a stream join without a seam
+	layer.OffsetStudsV, layer.Parent = from % wide, part
+	table.insert(skins, { layer = layer, speed = speed, from = from })
+end
+
+local function dress(part: Instance)
+	if part:IsA("BasePart") and part.Name == "LavaStream" then
+		skin(part, Enum.NormalId.Top, 26, 2.2)
+	elseif part:IsA("BasePart") and part.Name == "LavaFall" then
+		skin(part, Enum.NormalId.Front, 14, 6)
+		skin(part, Enum.NormalId.Back, 14, 6)
+	end
 end
 
 local function enter(new: Instance)
@@ -50,7 +76,13 @@ local function enter(new: Instance)
 		end
 		leave()
 		map, shown, warned = new, new:GetAttribute("Lava") or Volcano.Low, 0
-		sheet = flat("LavaSheet", LAVA, 0.05)
+		local lake = flat("LavaSheet", LAVA, 0)
+		skin(lake, Enum.NormalId.Top, 60, 1.1)
+		sheet = lake
+		for _, part in new:GetDescendants() do
+			dress(part)
+		end
+		coming = new.DescendantAdded:Connect(dress) -- the streams may arrive after the map
 		band = flat("LavaGlow", GLOW, 1)
 	end)
 end
@@ -75,6 +107,12 @@ local function frame(dt: number)
 	shown += ((folder:GetAttribute("Lava") or Volcano.Low) - shown) * math.min(1, dt * 4)
 	lava.Size = Vector3.new(WIDE, 0.4, WIDE)
 	lava.CFrame = middle + Vector3.yAxis * (floor + shown - 0.2 - middle.Y + (if calm then 0 else math.sin(t * 1.3) * 0.08))
+
+	if not calm then
+		for _, one in skins do
+			one.layer.OffsetStudsV = (t * one.speed + one.from) % one.layer.StudsPerTileV
+		end
+	end
 
 	local k = folder:GetAttribute("Warn") :: number?
 	if k then

@@ -79,7 +79,11 @@ return function(run: any, server: any, Field: any, theatre: any): string
 				end
 				return n
 			end
+			local puddle = { x = land.left + 1, z = 281, w = 0.1, d = 0.1, wades = Volcano.Big } -- has both floors worked out anew, so pockets nobody big gets into count on both sides
+			Smash.pit(state, puddle, true)
 			local before = free(large)
+			check("the top is mostly one piece for big ones", before > 2000)
+			Smash.pit(state, puddle, false)
 			Smash.pit(state, lake, true)
 			check("big ones wade, small ones do not", free(large) > before * 0.95 and free(small) < 60)
 		end
@@ -309,7 +313,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		check("that melts", folder:FindFirstChild("Crust") == nil)
 	end
 	act.unload(now)
-	check("cleaned up", low:GetAttribute("Smoke") == nil and folder:FindFirstChild("Basket") == nil)
+	check("cleaned up", low:GetAttribute("Smoke") == nil and folder:FindFirstChild("LiftBasket") == nil)
 
 	-- The next round starts fresh, and the lift carries somebody up.
 	clock += 1

@@ -422,8 +422,12 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 	test("a saved run comes back the same", function()
 		local run = start("ann", "bob")
 		local now = toVote(run, 0)
+		Run.found(run, run.crew[1].id, 250)
+		Run.found(run, run.crew[1].id, 90)
+		Run.found(run, "nobody", 9999)
 		local saved = Run.save(run)
 		local again = Run.load(Config, desk, saved, now)
+		eq(again.crew[1].find, 250) -- the best find of a run survives a new server
 		eq(again.id, "run-1"); eq(again.capsule, "Stapler"); eq(again.pot, run.pot); eq(again.depth, 1); eq(again.done, 1)
 		eq(Run.arrive(again, "bob", now), 2); eq(Run.arrive(again, "ann", now), 1)
 		eq(Run.tick(again, now), "vote")

@@ -130,14 +130,9 @@ function Toys.follow(led: Led, floor: Grid.Floor, to: Grid.Point, pace: number, 
 	end
 	local left = pace * dt
 	while left > 0 and led.way[led.step] do
-		local goal = led.way[led.step]
-		local dx, dz = goal.x - led.x, goal.z - led.z
-		local far = math.sqrt(dx * dx + dz * dz)
-		if far <= left then
-			led.x, led.z, left = goal.x, goal.z, left - far
+		left = Grid.step(led, led.way[led.step], left)
+		if left > 0 then
 			led.step += 1
-		else
-			led.x, led.z, left = led.x + dx / far * left, led.z + dz / far * left, 0
 		end
 	end
 end
@@ -178,7 +173,9 @@ function Toys.lap(floor: Grid.Floor, spots: { Grid.Point }): { Grid.Point }
 	for i, spot in spots do
 		for _, point in Grid.path(floor, spot, spots[i % #spots + 1]) or {} do
 			local last = lap[#lap]
-			if not last or math.abs(last.x - point.x) + math.abs(last.z - point.z) > 0.5 then
+			if Grid.Storey(point.z) ~= Grid.Storey(spot.z) then
+				return {} -- it cannot take stairs
+			elseif not last or math.abs(last.x - point.x) + math.abs(last.z - point.z) > 0.5 then
 				table.insert(lap, point)
 			end
 		end
@@ -217,7 +214,7 @@ function Toys.route(floor: Grid.Floor, from: Grid.Point, spots: { Grid.Point }?)
 				local angle = turn * math.pi / 2
 				local at = Grid.nearest(floor, first.x + math.sin(angle) * radius, first.z + math.cos(angle) * radius)
 				local point = if at then Grid.at(floor, at) else nil
-				if point and point.x ^ 2 + point.z ^ 2 > row.home ^ 2 and Grid.path(floor, ring[#ring], point) then
+				if point and Grid.Storey(point.z) == Grid.Storey(first.z) and point.x ^ 2 + point.z ^ 2 > row.home ^ 2 and Grid.path(floor, ring[#ring], point) then
 					table.insert(ring, point)
 				end
 			end

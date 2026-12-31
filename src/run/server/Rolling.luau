@@ -15,6 +15,7 @@ export type World = {
 	inside: (number, number) -> boolean, -- is this in the capsule?
 	way: (number, number) -> boolean, -- is there any way from here to the capsule?
 	height: ((number, number) -> number)?, -- the ground of an open place
+	through: ((number, number) -> number?)?, -- in the opening at the end of some stairs, how much further along Z it is from there on, see Grid.through
 	drag: number, -- share of the usual friction, less on a slippery floor and in low gravity
 }
 
@@ -126,6 +127,7 @@ function Rolling.step(ball: Ball, world: World, dt: number): string?
 			event = if math.abs(ball.vz) > 8 then "Bounce" else event
 			ball.vz = -ball.vz * Row.Bounce
 		end
+		ball.z += world.through and world.through(ball.x, ball.z) or 0
 		if world.inside(ball.x, ball.z) then
 			ball.vx, ball.vz = 0, 0
 			return "Inside"

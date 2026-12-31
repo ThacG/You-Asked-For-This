@@ -11,6 +11,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Access = require(script.Parent.Parent.DepthAccess)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
+local Floor = require(script.Parent.Parent.Floor)
 local CreatureService = require(script.Parent.CreatureService)
 local DepthMap = require(script.Parent.Parent.DepthMap)
 local DepthPieces = require(ReplicatedStorage.Run.DepthPieces)
@@ -22,6 +23,7 @@ local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local Toughness = require(ReplicatedStorage.Run.Toughness)
 local World = require(script.Parent.DepthWorld)
 
 local ObjectiveService = {}
@@ -43,10 +45,7 @@ local PIECES = {
 } :: { [string]: { any } }
 local MODES = { Feed = "Tired", Deliver = "Watch", Guard = "Eat", Wake = "Loaf", Swap = "Watch", Escort = "Hide", Pinata = "Watch", Rainbow = "Watch" } :: { [string]: string } -- how it waits for you
 
-local function toMap(position: Vector3): (number, number)
-	local at = CapsuleService.Threshold:PointToObjectSpace(position)
-	return -at.X, at.Z
-end
+local toMap = Floor.map
 
 local function tell(reason: string, detail: any?)
 	for _, player in Players:GetPlayers() do
@@ -101,6 +100,7 @@ local function burden(now: Scene, player: Player)
 	player:SetAttribute("TaskBag", if count > 0 then count else nil)
 	if now.state.row.big and (count > 0) ~= (before > 0) then
 		player:SetAttribute("Carrying", if count > 0 then now.state.row.bag else nil)
+		player:SetAttribute("Heft", if count > 0 then Toughness.of(now.sheet.spec.target).carry else nil)
 		StorageService.Refresh(player)
 	end
 end
@@ -307,6 +307,7 @@ function ObjectiveService.Unload()
 	for _, player in Players:GetPlayers() do
 		if player:GetAttribute("TaskBag") then
 			player:SetAttribute("Carrying", nil)
+			player:SetAttribute("Heft", nil)
 			StorageService.Refresh(player)
 		end
 		player:SetAttribute("TaskBag", nil)
@@ -332,8 +333,10 @@ function ObjectiveService.Plan(map: any, sheet: any)
 	local crew = math.clamp(#Players:GetPlayers(), 1, RunConfig.MaxCrew)
 	local sites = DepthMap.new(map.layout, map.plan, map.loot, sheet.seed)
 	local home = if Objectives.List[sheet.task].live then map.plan.chicken else DepthMap.home(sites, map.plan) -- what walks finds its own way uphill
-	sheet.seconds = math.max(sheet.seconds, Rules.clock(Rules.measure(sheet.task, sites, home, crew, sheet.depth, sheet.seed), RunConfig.FairTime))
-	local state = Rules.new(sheet.task, sites, home, crew, sheet.depth, sheet.seed)
+	local tough = Toughness.of(sheet.spec.target)
+	local slow = if Objectives.List[sheet.task].bag then 1 / tough.carry else 1 -- heavy things take longer to bring
+	sheet.seconds = math.max(sheet.seconds, Rules.clock(Rules.measure(sheet.task, sites, home, crew, sheet.depth, sheet.seed, tough) * slow, RunConfig.FairTime))
+	local state = Rules.new(sheet.task, sites, home, crew, sheet.depth, sheet.seed, tough)
 	scene = {
 		map = map, sheet = sheet, state = state, items = {}, bird = nil, before = 0, stage = "Work", last = {}, bubbleAt = 0, turned = nil,
 		ctx = { map = map, sheet = sheet, live = true, open = false, deadline = math.huge, access = Access.new(), parts = {} },
@@ -348,6 +351,15 @@ function ObjectiveService.Taken(x: number, z: number): boolean
 		end
 	end
 	return false
+end
+
+-- Where everything of the task stands, and where it waits.
+function ObjectiveService.Spots(): { { x: number, z: number } }
+	local list = {}
+	for _, post in if scene then scene.state.posts else {} do
+		table.insert(list, { x = post.x, z = post.z })
+	end
+	return list
 end
 
 -- Once the thing and whatever hunts are there.

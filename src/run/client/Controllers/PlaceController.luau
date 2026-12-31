@@ -465,7 +465,7 @@ local function within(room: Room): boolean
 		return false
 	end
 	local spot = room.floor.CFrame:PointToObjectSpace(root.Position)
-	return math.abs(spot.X) < room.floor.Size.X / 2 and math.abs(spot.Z) < room.floor.Size.Z / 2
+	return spot.Y > -2 and spot.Y < 29 and math.abs(spot.X) < room.floor.Size.X / 2 and math.abs(spot.Z) < room.floor.Size.Z / 2
 end
 
 local function turn(home: Instance, room: Room)

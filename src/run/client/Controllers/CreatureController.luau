@@ -777,6 +777,9 @@ local function draw(animal: Animal, dt: number)
 	end
 
 	local feet = animal.at * CFrame.new(0, -animal.body.Size.Y / 2, 0) * CFrame.Angles(0, math.pi, 0)
+	if animal.model:GetAttribute("Wriggle") and not Ui.calm() then -- it wants down, see Toughness
+		feet *= CFrame.new(math.sin(animal.clock * 34) * 0.22, 0, 0) * CFrame.Angles(0, 0, math.sin(animal.clock * 27) * 0.14)
+	end
 	local bend, hidden
 	if rig then
 		bend, hidden = rig.turns(animal, pose)
@@ -925,7 +928,7 @@ local function draw(animal: Animal, dt: number)
 end
 
 -- A charge throws you. The server took the health already, the push is only for the feeling.
-local THROWS = { Charge = 1, Kicked = 1, Flushed = 0.95, Slipped = 0.6, RunOver = 1.35, Quaked = 0.7, Hurled = 0.8, Handbagged = 1.3, Draught = 0.45, Sneezed = 0.5, Blown = 0.45 } :: { [string]: number }
+local THROWS = { Charge = 1, Kicked = 1, Flushed = 0.95, Slipped = 0.6, RunOver = 1.35, Quaked = 0.7, Hurled = 0.8, Handbagged = 1.3, Draught = 0.45, Sneezed = 0.5, Blown = 0.45, HandDried = 0.85 } :: { [string]: number }
 local function thrown(away: Vector3, force: number)
 	local character = Players.LocalPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?

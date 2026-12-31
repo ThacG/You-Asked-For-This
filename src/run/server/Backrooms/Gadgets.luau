@@ -41,7 +41,7 @@ local function walls(plan: any, layout: any, foot: { [number]: number }, kind: s
 		open[link.z * 400 + link.x] = true
 	end
 	for _, room in plan.rooms do
-		if not room.wide or room.id == 1 then
+		if not room.wide or room.id == 1 or room.kind == "Stairs" then
 			continue
 		end
 		local box = room.box
@@ -329,7 +329,7 @@ export type Beam = { link: number, low: boolean, x: number, z: number, along: st
 function Gadgets.beams(plan: any, seed: number, share: number): { Beam }
 	local random, list = Random.new(seed + 733), {}
 	for i, link in plan.links do
-		if link.a ~= 1 and link.b ~= 1 and link.kind ~= "Open" then -- the way out of the first room is free
+		if link.a ~= 1 and link.b ~= 1 and link.kind ~= "Open" and plan.rooms[link.a].kind ~= "Stairs" and plan.rooms[link.b].kind ~= "Stairs" then -- the way out of the first room is free
 			table.insert(list, { link = i, low = random:NextInteger(0, 1) == 1, x = link.x, z = link.z, along = link.along, width = link.width, phase = random:NextNumber(0, 8) })
 		end
 	end
@@ -345,8 +345,8 @@ function Gadgets.weightless(plan: any, seed: number, round: number, share: numbe
 			before[id] = true
 		end
 	end
-	for _, room in plan.rooms do
-		if room.wide and room.id > 1 and not before[room.id] then
+	for _, room in plan.rooms do -- on the ground only: the lower deck is not high enough to jump about in
+		if room.wide and room.id > 1 and room.kind ~= "Stairs" and room.box.z < 380 and not before[room.id] then
 			table.insert(rooms, room.id)
 		end
 	end

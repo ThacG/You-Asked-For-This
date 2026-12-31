@@ -95,7 +95,9 @@ function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise 
 	end
 	local lookX, lookZ = math.sin(mind.yaw), math.cos(mind.yaw)
 	for _, person in world.people do
-		local dx, dz = person.x - mind.x, person.z - mind.z
+		-- On another storey somebody is as far away as they would be in one building, and only seen through the stairs.
+		local apart = Grid.Storey(person.z) - Grid.Storey(mind.z)
+		local dx, dz = person.x - mind.x, person.z - mind.z - apart * 400
 		local far = math.sqrt(dx * dx + dz * dz)
 		-- Something that is after you and this close does not lose you because you duck or it turns its head.
 		local hot = mind.mode == "Chase" and mind.target == person.id and far < 14
@@ -105,7 +107,7 @@ function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise 
 			continue
 		end
 		local inView = hot or far < 0.1 or (dx * lookX + dz * lookZ) / far >= senses.view
-		if (inView and Grid.sees(world.floor, mind, person, ducked)) or (far <= senses.close and not Grid.hidden(world.floor, mind, person)) then
+		if (inView and Grid.sees(world.floor, mind, person, ducked)) or (apart == 0 and far <= senses.close and not Grid.hidden(world.floor, mind, person)) then
 			mind.known[person.id] = { id = person.id, x = person.x, z = person.z, at = world.now, seen = true, gait = Brain.gait(person), holds = person.holds, look = if person.lookX and person.lookZ then -(dx * person.lookX + dz * person.lookZ) / math.max(far, 0.1) else nil }
 		end
 	end
@@ -164,8 +166,16 @@ function Brain.move(mind: Mind, dt: number)
 	mind.speed += math.clamp(pace - mind.speed, -90 * dt, (mind.push or 110) * dt)
 	local left = mind.speed * dt
 	while goal and left > 0 do
-		local dx, dz = goal.x - mind.x, goal.z - mind.z
+		local apart = Grid.Storey(goal.z) - Grid.Storey(mind.z)
+		local dx, dz = goal.x - mind.x, goal.z - mind.z - apart * 400
 		local far = math.sqrt(dx * dx + dz * dz)
+		if apart ~= 0 and far - 8 <= left then -- through the opening at the end of the stairs: from here on it is the next storey
+			local step = math.max(far - 8, 0)
+			mind.x += dx / math.max(far, 0.01) * step
+			mind.z += dz / math.max(far, 0.01) * step + apart * 400
+			left -= step
+			continue
+		end
 		if far > 0.05 then
 			mind.yaw = turn(mind.yaw, math.atan2(dx, dz), (mind.twist or 12) * dt)
 		end

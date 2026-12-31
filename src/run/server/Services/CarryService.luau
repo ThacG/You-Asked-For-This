@@ -48,6 +48,10 @@ end
 local function lay(one: Fallen, at: CFrame)
 	release(one)
 	local ground = if CapsuleService.Contains(at.Position) then CapsuleService.Origin.Y else Floor.at(at.Position)
+	local up = if CapsuleService.Contains(at.Position) then nil else Floor.up(at.Position)
+	if up then
+		ground = CapsuleService.Threshold.Y + up
+	end
 	local _, turn = at:ToOrientation()
 	one.root.Anchored = true
 	one.at = CFrame.new(at.X, ground + 0.65, at.Z) * CFrame.Angles(0, turn, 0)

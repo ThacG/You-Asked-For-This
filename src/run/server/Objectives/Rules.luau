@@ -162,7 +162,8 @@ local function sweet(s: State, post: Post)
 end
 
 -- sites: from DepthMap.new for this map. home: where the thing starts.
-function Rules.new(id: string, sites: any, home: Point, crew: number, depth: number, seed: number): State
+-- tough: how hard the thing makes it, see shared/Toughness.
+function Rules.new(id: string, sites: any, home: Point, crew: number, depth: number, seed: number, tough: any?): State
 	local row = Objectives.row(id)
 	sites.reach = sites.reach or Grid.search(sites.floor, { x = 0, z = 0 }, math.huge)
 	sites.free, sites.used = table.clone(sites.spots), {}
@@ -175,8 +176,20 @@ function Rules.new(id: string, sites: any, home: Point, crew: number, depth: num
 			table.remove(sites.free, i)
 		end
 	end
+	local need = Objectives.need(id, crew, depth, tough and tough.more)
+	if tough and (tough.far or tough.near) then -- a hard thing is kept further from the capsule, an easy one close
+		local order = table.clone(sites.free)
+		table.sort(order, function(a, b)
+			return if a.walk ~= b.walk then a.walk < b.walk else a.x * 1000 + a.z < b.x * 1000 + b.z
+		end)
+		local drop = math.min(#order - need * 2 - 8, #order * 2 // 5)
+		for i = 1, drop do
+			local spot = order[if tough.far then i else #order + 1 - i]
+			table.remove(sites.free, table.find(sites.free, spot) :: number)
+		end
+	end
 	local s: State = {
-		id = id, row = row, crew = crew, depth = depth, have = 0, need = Objectives.need(id, crew, depth), stage = "Work",
+		id = id, row = row, crew = crew, depth = depth, have = 0, need = need, stage = "Work",
 		posts = {}, bag = {}, out = {}, sites = sites, random = Random.new(seed * 17 + depth), home = { x = at.x, z = at.z }, spot = { x = at.x, z = at.z },
 		time = 0, mood = "", humAt = 0, alarmAt = nil, real = 0, poses = {}, nextAt = 0, seen = { x = at.x, z = at.z }, seenAt = 0, walker = nil,
 		hits = 0, sweets = 0, rollAt = 0, alone = crew < 2, far = 0,
@@ -211,7 +224,7 @@ function Rules.new(id: string, sites: any, home: Point, crew: number, depth: num
 	elseif id == "Guard" then
 		add(s, "Post", s.home, 0).on = false
 	elseif id == "Wake" then
-		scatter("Clock", 1.5)
+		scatter("Clock", 1.5 + 0.5 * (tough and tough.more or 0))
 	elseif id == "Swap" then
 		add(s, "Stand", land(sites, 0, 13), 0.5)
 		add(s, "Swap", s.home, 1.5, "Copy")
@@ -427,18 +440,13 @@ local function walk(walker: Walker, pace: number, dt: number)
 	walker.speed = 0
 	while left > 0 and walker.path[1] do
 		local to = walker.path[1]
-		local gap = away(walker, to)
-		if gap > 0.05 then
-			walker.yaw, walker.speed = math.atan2(to.x - walker.x, to.z - walker.z), pace
+		local dx, dz = Grid.between(walker, to)
+		if dx * dx + dz * dz > 0.0025 then
+			walker.yaw, walker.speed = math.atan2(dx, dz), pace
 		end
-		if gap <= left then
-			walker.x, walker.z = to.x, to.z
+		left = Grid.step(walker, to, left)
+		if left > 0 then
 			table.remove(walker.path, 1)
-			left -= gap
-		else
-			walker.x += (to.x - walker.x) * left / gap
-			walker.z += (to.z - walker.z) * left / gap
-			left = 0
 		end
 	end
 end
@@ -464,7 +472,11 @@ local function escort(s: State, walker: Walker, dt: number, now: number, people:
 			wait("ItHides")
 		end
 	elseif walker.mode == "Follow" then
-		if not leader or away(leader, walker) > Rules.Lost then
+		local dx, dz = 0, 0
+		if leader then
+			dx, dz = Grid.between(walker, leader) -- at the other end of the stairs is close
+		end
+		if not leader or math.sqrt(dx * dx + dz * dz) > Rules.Lost then
 			wait("ItLostYou")
 		elseif away(walker, { x = 0, z = 0 }) < 6 then
 			walker.speed, s.have = 0, 1
@@ -627,8 +639,8 @@ function Rules.clock(route: number, fair: number): number
 end
 
 -- How many seconds one person needs for all of it at a walk, there and back, when nothing goes wrong.
-function Rules.measure(id: string, sites: any, home: Point, crew: number, depth: number, seed: number): number
-	local s = Rules.new(id, sites, home, crew, depth, seed)
+function Rules.measure(id: string, sites: any, home: Point, crew: number, depth: number, seed: number, tough: any?): number
+	local s = Rules.new(id, sites, home, crew, depth, seed, tough)
 	local floor, me = sites.floor, "Solo"
 	local function gap(a: Point, b: Point): number
 		local goal = Grid.nearest(floor, b.x, b.z)

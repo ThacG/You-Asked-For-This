@@ -47,6 +47,21 @@ Places.List = {
 	Moon = { only = "Prints", least = 0 },
 } :: { [string]: Place }
 
+-- On how many floors people can walk in a place, see "Floors and time" in docs/GAME_RULES.md. A gallery with stairs counts. Terraces of open land do not, and neither does a roof nobody can reach.
+-- Every new place needs a number that makes sense for it. The clock of a contract grows with it.
+Places.Floors = {
+	School = 2, Hospital = 3, Prison = 3, Mansion = 2, Station = 2, Hotel = 3, Museum = 2, Cavern = 2,
+	Castle = 3, City = 2, Supermarket = 2, -- inside the keep, two houses and over a store room, see Shop/Decks
+	Backrooms = 1, Forest = 1, Beach = 1, Circus = 1, Desert = 1, Graveyard = 1, Farm = 1, Arctic = 1,
+	Candyland = 1, Underwater = 1, Moon = 1, Volcano = 1,
+} :: { [string]: number }
+Places.PerFloor = 0.12 -- so much longer for every floor above the first. The way to the farthest corner is in the seconds of the map already.
+
+-- The clock for a place. seconds: what its generator says for the distances on this map. floors: when a contract leaves some of them out.
+function Places.time(id: string, seconds: number, floors: number?): number
+	return math.ceil(seconds * (1 + Places.PerFloor * ((floors or Places.Floors[id] or 1) - 1)) / 5) * 5
+end
+
 -- How high the sea stands, 0 to 1. since: seconds after it began to rise.
 function Places.tide(row: Place, since: number): number
 	local up, down = since / row.rise, (row.rise * 2 + row.lasts - since) / row.rise

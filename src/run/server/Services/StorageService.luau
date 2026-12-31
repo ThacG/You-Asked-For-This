@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
+local Floor = require(script.Parent.Parent.Floor)
 local Ledger = require(script.Parent.Parent.Ledger)
 local Items = require(ReplicatedStorage.Common.Items)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
@@ -125,6 +126,7 @@ local function title(item: Ledger.Item): string
 end
 
 StorageService.Landed = nil :: ((Vector3, Player) -> ())?
+StorageService.Found = nil :: ((Player, number) -> ())? -- somebody picked up something worth this much, for the leaderboard of finds
 StorageService.Barred = nil :: ((Player) -> string?)? -- why somebody cannot pick anything up right now, as a notice
 StorageService.Dropped = nil :: ((Vector3) -> ())? -- something hit the floor, so somebody may have heard it
 
@@ -342,9 +344,9 @@ end
 function StorageService.Spawn(kind: string, value: number, at: CFrame, scale: boolean?, exact: boolean?): (Ledger.Item, BasePart?)
 	-- Keep later cabinets and job objects off occupied loot spots.
 	if context and not context.open and #context.sites.free > 24 then
-		local atMap = CapsuleService.Threshold:PointToObjectSpace(at.Position)
+		local mapX, mapZ = Floor.map(at.Position)
 		for i, p in context.sites.free do
-			if (p.x + atMap.X) ^ 2 + (p.z - atMap.Z) ^ 2 < 16 then
+			if (p.x - mapX) ^ 2 + (p.z - mapZ) ^ 2 < 16 then
 				table.remove(context.sites.free, i)
 				break
 			end
@@ -434,6 +436,9 @@ function StorageService.Grab(player: Player, id: any): boolean
 			StateService.Tell(mate, "Find", `{player.DisplayName}: {title(item)}`)
 		end
 	end
+	if ok and data and StorageService.Found then
+		StorageService.Found(player, item.value)
+	end
 	if ok and data then
 		local at = floor[id].Position
 		if data.trait == "Loud" then
@@ -496,8 +501,11 @@ function StorageService.ReleaseTools(p: Player, ctx: any)
 			continue
 		end
 		local root = p.Character and p.Character.PrimaryPart
-		local at = if root then CapsuleService.Threshold:PointToObjectSpace(root.Position) else Vector3.zero
-		local site = DepthMap.near(ctx.sites, -at.X, at.Z)
+		local mapX, mapZ = 0, 0
+		if root then
+			mapX, mapZ = Floor.map(root.Position)
+		end
+		local site = DepthMap.near(ctx.sites, mapX, mapZ)
 		if site and Ledger.drop(ledger, p.UserId, item.slot :: number) then
 			floor[item.id] = ctx.map.place(Vector3.new(site.x, 0.5, site.z))
 			show(item)
@@ -586,9 +594,9 @@ function StorageService.Lose(userId: number, at: CFrame, slot: number?): boolean
 				if data.trait == "Roll" and not context then
 					floor[item.id] = rolled(item, floor[item.id], at)
 				elseif data.trait == "Roll" then
-					local pos = CapsuleService.Threshold:PointToObjectSpace(at.Position + at.LookVector * 9)
-					local site = DepthMap.near(context.sites, -pos.X, pos.Z)
-					if site and (site.x + pos.X) ^ 2 + (site.z - pos.Z) ^ 2 < 100 then
+					local mapX, mapZ = Floor.map(at.Position + at.LookVector * 9)
+					local site = DepthMap.near(context.sites, mapX, mapZ)
+					if site and (site.x - mapX) ^ 2 + (site.z - mapZ) ^ 2 < 100 then
 						floor[item.id] = context.map.place(Vector3.new(site.x, 0.65, site.z))
 					end
 				elseif data.catch == "Haunt" or data.trait == "Loud" then

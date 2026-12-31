@@ -84,6 +84,11 @@ local LIFE: { [string]: (BasePart) -> () } = {
 	RangerHut = function(part)
 		chimney(part, V(-3.4, 24, 4))
 	end,
+	SweetFactory = function(part) -- white puffs of sugar out of the three copper chimneys
+		for _, at in { V(-21.6, 38.6, -4), V(9.6, 47, 3), V(18, 37.6, 7) } do
+			steam(spot(part, at), 1.6, { Size = S({ K(0, 2.6), K(0.5, 6), K(1, 9) }), Lifetime = N(4, 6), Speed = N(3, 4.5), SpreadAngle = Vector2.new(8, 8), Color = ColorSequence.new(hex("FFF1EA")), Transparency = S({ K(0, 0.25), K(0.6, 0.5), K(1, 1) }), Acceleration = V(1.2, 0.2, 0) })
+		end
+	end,
 	StoneFountain = function(part)
 		emitter(spot(part, V(0, 9.8, 0)), "FxSpark", 22, { Size = S(0.36, 0.1), Lifetime = N(0.6, 1), Speed = N(6, 10), SpreadAngle = Vector2.new(24, 24), Acceleration = V(0, -26, 0), Color = ColorSequence.new(hex("E8F8FF")) })
 		steam(spot(part, V(0, 3.2, 0)), 1.2, { Size = S({ K(0, 3), K(1, 7) }), Lifetime = N(1.4, 2.2), Speed = N(0.5, 1.5), SpreadAngle = Vector2.new(60, 60), Color = ColorSequence.new(hex("DDF1FA")), Transparency = S({ K(0, 0.8), K(1, 1) }) })

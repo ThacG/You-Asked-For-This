@@ -19,10 +19,7 @@ type Live = { strike: any, part: BasePart, landed: boolean, before: number, burn
 local live: { Live } = {}
 local map: any
 
-local function toMap(position: Vector3): (number, number)
-	local at = CapsuleService.Threshold:PointToObjectSpace(position)
-	return -at.X, at.Z
-end
+local toMap = Floor.map
 
 local function world(x: number, z: number, y: number?): Vector3
 	return map.place(Vector3.new(x, y or 0, z)).Position
@@ -84,6 +81,7 @@ function StrikeService.Drop(kind: string, at: Vector3, radius: number, wait: num
 end
 
 local CLOSE = { Pounce = true, Burst = true, Ambush = true } :: { [string]: boolean }
+local GROUND = { Zap = true, Wrap = true, Gulp = true, Breath = true } :: { [string]: boolean } -- along the ground, never up to the next floor of a house
 local function hurt(one: Live, clock: number)
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
@@ -92,6 +90,9 @@ local function hurt(one: Live, clock: number)
 			local humanoid = Body.humanoid(player)
 			local high = root.Position.Y - Floor.at(root.Position) - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)
 			if CLOSE[one.strike.kind] and CreatureService.Warm(x, z) then -- it does not jump into a fire
+				continue
+			end
+			if GROUND[one.strike.kind] and Floor.up(root.Position) then
 				continue
 			end
 			if Giant.hits(one.strike, x, z, high, one.before, clock) then

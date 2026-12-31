@@ -43,7 +43,7 @@ local function worries(kind: Kind, mind: Mind, world: World, nature: Nature): (B
 		end
 		local far = Brain.away(mind, known)
 		local limit = (kind.Fear[known.gait] * nature.fear * (if mind.mode == "Eat" and Brain.arrived(mind) then 0.65 elseif kind.calm then kind.calm[mind.mode] or 1 else 1) + (mind.nerves[id] or 0) * 1.6)
-			* (if kind.nerve then kind.nerve(known) else 1)
+			* (if kind.nerve then kind.nerve(known) else 1) * (mind.tough or 1) -- a hard one sees you from further, see Toughness
 		if limit - far > scareBy then
 			scare, scareBy = known, limit - far
 		end
@@ -66,6 +66,7 @@ end
 
 -- Somewhere far from everyone it knows about and out of their sight, without running into their arms.
 local function flee(kind: Kind, mind: Mind, world: World, pace: number)
+	pace *= mind.tough or 1
 	local near = dangers(mind, world)
 	local floor = world.hop or world.floor -- a rabbit runs right over the furniture, but it comes down again before it stops
 	if kind.rolls then
@@ -314,7 +315,7 @@ end
 function Prey.move(kind: Kind, mind: Mind, world: World, dt: number)
 	local legs = kind.legs(world.crew)
 	if mind.mode == "Run" then
-		mind.stamina -= dt / legs.stamina
+		mind.stamina -= dt / (legs.stamina * (mind.tough or 1))
 	elseif mind.mode ~= "Tired" then
 		mind.stamina = math.min(1, mind.stamina + dt / 14)
 	end

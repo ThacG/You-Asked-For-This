@@ -3,6 +3,7 @@
 -- A monster chases whoever is close, people go down and leave, and the clock is the real one.
 return function(run: any, server: any, shop: any, maze: any): string
 	local Objectives, Rules, DepthMap, Grid = require(run.Objectives), require(server.Objectives.Rules), require(server.DepthMap), require(server.Creatures.Grid)
+	local Toughness = require(run.Toughness)
 	local Config, Contract, Desk, Blanks, Fit = require(run.RunConfig), require(server.Parent.Parent.shared.Contract), require(server.Desk), require(run.Blanks), require(run.Fit)
 	local Field, Lands, RunText = require(server.Open.Field), require(server.Open.Lands), require(run.RunText)
 	local failed: { string } = {}
@@ -88,11 +89,15 @@ return function(run: any, server: any, shop: any, maze: any): string
 	local worst = ""
 
 	-- trouble: 1 to 4 people, a monster, and from two people on one goes down and one leaves for good.
-	local function play(place: string, sites: any, home: any, mapSeconds: number, id: string, crew: number, depth: number, seed: number, wild: boolean)
+	local function play(place: string, sites: any, home: any, mapSeconds: number, id: string, crew: number, depth: number, seed: number, wild: boolean, tough: any?)
 		local where = `{id} in {place}, crew {crew}, depth {depth}, seed {seed}`
-		local route = Rules.measure(id, sites, home, crew, depth, seed)
+		local route = Rules.measure(id, sites, home, crew, depth, seed, tough)
+		if tough and Objectives.List[id].bag then
+			route /= tough.carry
+		end
+		local slow = if tough then 0.85 else 1 -- puddles, bells to sneak over and dryers to wait for
 		local seconds = math.max(math.floor(mapSeconds * Config.depth(depth).time), Rules.clock(route, Config.FairTime))
-		local s = Rules.new(id, sites, home, crew, depth, seed)
+		local s = Rules.new(id, sites, home, crew, depth, seed, tough)
 		local floor, random = sites.floor, Random.new(seed + crew)
 		for _, post in s.posts do
 			check(sites.reach.cost[Grid.nearest(floor, post.x, post.z)], `{where}: a {post.kind} out of reach`)
@@ -215,7 +220,7 @@ return function(run: any, server: any, shop: any, maze: any): string
 							carrier = one
 						end
 					else
-						go(one, { x = 0, z = 0 }, if carrier == one then 12 else 16)
+						go(one, { x = 0, z = 0 }, (if carrier == one then 12 * (tough and tough.carry or 1) else 16) * slow)
 						delivered = delivered or (carrier == one and one.aboard)
 					end
 					continue
@@ -243,7 +248,7 @@ return function(run: any, server: any, shop: any, maze: any): string
 				local far = away(one, goal)
 				if far > (if id == "Guard" then 10 else 3) then
 					one.holding = 0
-					go(one, goal, if s.row.big and Rules.holds(s, one.id) > 0 then 12 elseif id == "Collect" and far < 18 then 8 else 16)
+					go(one, goal, (if s.row.big and Rules.holds(s, one.id) > 0 then 12 * (tough and tough.carry or 1) elseif id == "Collect" and far < 18 then 8 else 16) * slow)
 				elseif goal.post then
 					one.speed = 0
 					one.holding += DT
@@ -298,6 +303,9 @@ return function(run: any, server: any, shop: any, maze: any): string
 					number += 1
 					play(place, sites, home, plan.seconds, id, 1 + number % 4, if round == 1 then 1 else 2 + number % 14, seed, round == 2)
 					play(place, sites, home, plan.seconds, id, 1, if round == 1 then 1 else 6, seed, false)
+					if round == 1 then -- the hardest thing there could be, alone, at every depth from 1 to 5
+						play(place, sites, home, plan.seconds, id, 1, 1 + number % 5, seed + 3, number % 2 == 0, Toughness.at(10))
+					end
 				end
 			end
 		end

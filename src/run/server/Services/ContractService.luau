@@ -15,6 +15,7 @@ local CurseService = require(script.Parent.CurseService)
 local Deep = require(game:GetService("ReplicatedStorage").Run.Deep)
 local FindService = require(script.Parent.FindService)
 local Fit = require(ReplicatedStorage.Run.Fit)
+local Sizes = require(script.Parent.Parent.Creatures.Sizes)
 local Floor = require(script.Parent.Parent.Floor)
 local Giant = require(script.Parent.Parent.Creatures.Giant)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
@@ -31,6 +32,7 @@ local ObjectiveService = require(script.Parent.ObjectiveService)
 local PlaceService = require(script.Parent.PlaceService)
 local PyramidService = require(script.Parent.PyramidService)
 local ProblemService = require(script.Parent.ProblemService)
+local Places = require(ReplicatedStorage.Run.Places)
 local Problems = require(ReplicatedStorage.Run.Problems)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
@@ -42,6 +44,8 @@ local StrikeService = require(script.Parent.StrikeService)
 local SurpriseService = require(script.Parent.SurpriseService)
 local Threats = require(ReplicatedStorage.Run.Threats)
 local TrickService = require(script.Parent.TrickService)
+local Toughness = require(ReplicatedStorage.Run.Toughness)
+local TrapService = require(script.Parent.TrapService)
 
 local Depth = require(script.Parent.DepthService)
 local ContractService = {}
@@ -52,6 +56,7 @@ local threats: { Threat } = {}
 local hitAt: { [Player]: number } = {}
 local last: { [number]: { at: CFrame, inside: boolean } } = {} -- where each crew member was last seen alive
 local carrier: Player? -- has the caught bird in both arms
+local arms, held = Toughness.arms(), 0 -- how long it has been in them, and when that was last counted
 local delivered = false
 local talkAt = 0
 local normalGravity = workspace.Gravity
@@ -93,10 +98,7 @@ local function lift(player: Player, on: boolean)
 	player:SetAttribute("Balloon", if on then true else nil)
 end
 
-local function toMap(position: Vector3): (number, number)
-	local at = CapsuleService.Threshold:PointToObjectSpace(position)
-	return -at.X, at.Z
-end
+local toMap = Floor.map
 
 -- Animals on four legs are held higher.
 local function long(name: string): boolean
@@ -148,6 +150,7 @@ local function place(player: Player?, at: CFrame?)
 	local body = bird and bird.PrimaryPart
 	if carrier then
 		carrier:SetAttribute("Carrying", nil)
+		carrier:SetAttribute("Heft", nil)
 		StorageService.Refresh(carrier)
 		if habit() == "Lifts" then
 			lift(carrier, false)
@@ -170,6 +173,7 @@ local function place(player: Player?, at: CFrame?)
 	local root = player and Body.root(player)
 	if player and root then
 		player:SetAttribute("Carrying", bird.Name)
+		player:SetAttribute("Heft", Toughness.of(sheet.spec.target).carry)
 		StorageService.Refresh(player)
 		if habit() == "Lifts" then
 			lift(player, true)
@@ -190,7 +194,7 @@ local function place(player: Player?, at: CFrame?)
 	elseif at then
 		local inside = CapsuleService.Contains(at.Position)
 		local _, turn = at:ToOrientation()
-		bird:PivotTo(CFrame.new(at.X, (if inside then CapsuleService.Origin.Y else Floor.at(at.Position)) + 1.5, at.Z) * CFrame.Angles(0, turn, 0))
+		bird:PivotTo(CFrame.new(at.X, (if inside then CapsuleService.Origin.Y elseif Floor.up(at.Position) then CapsuleService.Threshold.Y + (Floor.up(at.Position) :: number) else Floor.at(at.Position)) + 1.5, at.Z) * CFrame.Angles(0, turn, 0))
 	end
 end
 
@@ -252,6 +256,17 @@ function ContractService.PutDown(player: Player, byHand: boolean?): boolean -- b
 	end
 	place(nil, if root then root.CFrame * CFrame.new(0, 0, -1.5) else last[player.UserId].at)
 	return true
+end
+
+-- The thing lies where way() knows better, for example where its house came down.
+function ContractService.Refloat(way: (Vector3) -> CFrame?)
+	local mine = bird
+	if mine and mine.PrimaryPart and mine.PrimaryPart.Anchored and not carrier and not delivered then
+		local to = way(mine:GetPivot().Position)
+		if to then
+			place(nil, to)
+		end
+	end
 end
 
 local function deliver()
@@ -331,9 +346,12 @@ function ContractService.Unload()
 	PyramidService.Unload()
 	FindService.Unload()
 	TrickService.Unload()
+	TrapService.Unload()
+	arms = Toughness.arms()
 	ProblemService.Unload()
 	SurpriseService.Unload()
 	GiantService.Unload()
+	Floor.Deck = nil
 	StrikeService.Unload()
 	CurseService.Unload()
 	CreatureService.Unload()
@@ -498,6 +516,12 @@ local function drive(now: number)
 	local root = leader and Body.root(leader)
 	if root then
 		local tx, tz = toMap(root.Position)
+		if Grid.Storey(tz) ~= Grid.Storey(engine.z) then -- they whistle from another storey: straight at the nearest stairs
+			local exit = ground.exit(engine, { x = tx, z = tz })
+			if exit then
+				tx, tz = exit.x, exit.z
+			end
+		end
 		event = Train.step(engine, ground, tx, tz, dt)
 	else
 		engine.follow = nil -- gone, or lying down
@@ -723,14 +747,18 @@ function ContractService.Load(newSheet: any)
 	end
 	local maps = script.Parent.Parent.Maps
 	local builder = if sheet.spec.location ~= "Supermarket" then maps.Rooms elseif big then maps.BigShop else maps.Supermarket
-	map = (require :: any)(builder).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery"), finds = FindService.Roll(sheet) }, sheet.spec.location)
+	-- Something this strong comes through the ceiling, so its building has the ground floor only.
+	local beast = sheet.monster
+	local tall = workspace:GetAttribute("DevGiant") ~= nil
+		or beast ~= nil and (beast.form == "Outside" or Sizes.power((Fit.Rows.Monsters[beast.id] or {} :: any).power or 2, beast.size) >= 4)
+	map = (require :: any)(builder).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery"), finds = FindService.Roll(sheet), flat = tall }, sheet.spec.location)
 	if not map.seconds and sheet.spec.target ~= "Duck" then -- the first shop only has birds
 		sheet.spec = table.clone(sheet.spec)
 		sheet.spec.target = "Chicken"
 	end
 	if map.seconds then -- a bigger map needs a longer clock, with the same cuts
 		sheet.share = sheet.share or sheet.seconds / RunConfig.ContractTime
-		sheet.seconds, sheet.big, sheet.threats = math.floor(map.seconds * sheet.share + 0.5), true, 1
+		sheet.seconds, sheet.big, sheet.threats = math.floor(Places.time(sheet.spec.location, map.seconds, if tall then 1 else nil) * sheet.share + 0.5), true, 1
 		sheet.spec = table.clone(sheet.spec)
 		sheet.spec.target = if CreatureService.Knows(sheet.spec.target) then sheet.spec.target else "Chicken"
 	end
@@ -769,8 +797,10 @@ function ContractService.Load(newSheet: any)
 			table.insert(spots, spot)
 		end
 	end
-	for _ = 1, Depth.Plan(map, sheet, math.min(math.floor(sheet.loot * (map.lootShare or 1)), #spots)) do
-		local at = table.remove(spots, random:NextInteger(1, #spots)) :: Vector3
+	local high = table.clone(map.upper or {}) -- spots on the upper floors of a house, worth the way up
+	for _ = 1, Depth.Plan(map, sheet, math.min(math.floor(sheet.loot * (map.lootShare or 1)), #spots + #high)) do
+		local pool = if #high > 0 and (#spots == 0 or random:NextNumber() < 0.4) then high else spots
+		local at = table.remove(pool, random:NextInteger(1, #pool)) :: Vector3
 		local roll, pick = random:NextNumber(0, total), kinds[1]
 		for _, kind in kinds do
 			roll -= RunConfig.Loot[kind].odds
@@ -783,6 +813,7 @@ function ContractService.Load(newSheet: any)
 		StorageService.Spawn(pick, math.floor(RunConfig.Loot[pick].value * RunConfig.depth(sheet.depth).reward * (if map.worth then map.worth(at) else 1) + 0.5), map.place(Vector3.new(at.X, math.max(0, at.Y - 1.1) + LootArt.height(pick) / 2 - 0.05, at.Z) + lift) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
 	end
 
+	Floor.Deck = map.deck
 	StrikeService.Load(map)
 	SurpriseService.Load(map, sheet, if #spots > 0 then spots else map.loot)
 	ProblemService.Load(map, sheet, map.loot)
@@ -814,7 +845,13 @@ function ContractService.Load(newSheet: any)
 				if z < 0 then -- between the map and the room there is only the doorway
 					return z > -Capsules.Room.Wall - 2 and math.abs(x) <= Capsules.Room.Door.X / 2 - 1.5
 				end
-				return Grid.open(floor, x, z)
+				return Grid.open(floor, x, z) or Grid.through(floor, x, z) ~= nil
+			end,
+			through = function(x: number, z: number): number?
+				return Grid.through(floor, x, z)
+			end,
+			exit = function(from: Grid.Point, to: Grid.Point): Grid.Point?
+				return Grid.exit(floor, from, to)
 			end,
 			inside = function(x: number, z: number): boolean
 				return CapsuleService.Contains(map.place(Vector3.new(x, 1.5, z)).Position)
@@ -853,6 +890,13 @@ function ContractService.Load(newSheet: any)
 	end
 	if ball or train then -- it has no legs of its own: it is kicked, or it follows
 		CreatureService.Confine()
+	end
+	if map.calm and map.plan then
+		local spots = ObjectiveService.Spots()
+		local around = if Toughness.of(sheet.spec.target).far then table.move(spots, 1, math.min(#spots, 8), 1, {}) else nil
+		local x, z = toMap(body and (body :: BasePart).Position or Vector3.zero)
+		table.insert(spots, { x = x, z = z })
+		TrapService.Load(map, sheet, spots, around)
 	end
 	Depth.Build(bird :: Model, prompt, function()
 		if map.calm and (sheet.task == "Catch" or TrickService.Anytime(sheet.spec.target)) then -- most tricks are all about being caught
@@ -1063,6 +1107,31 @@ local function chatter(crew: { Player }, now: number)
 	end
 end
 
+-- A hard thing wriggles in the same arms, and gets down unless it is handed on or they stand still, see Toughness.
+local function wriggle(now: number)
+	local dt = math.clamp(now - held, 0, 0.3)
+	held = now
+	local mine, holder = bird, carrier
+	local root = holder and Body.root(holder)
+	local own = Toughness.Own[habit() or ""]
+	if not root or own or CapsuleService.Contains(root.Position) then
+		holder = nil
+	end
+	local still = root ~= nil and (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude < Toughness.Still
+	local event = Toughness.hold(arms, Toughness.of(sheet.spec.target), holder, still, dt)
+	if mine then
+		mine:SetAttribute("Wriggle", arms.wriggles or nil)
+	end
+	if event == "Wriggle" then
+		StateService.Tell(holder :: Player, "Wriggling")
+	elseif event == "Settle" then
+		StateService.Tell(holder :: Player, "Settled")
+	elseif event == "Jump" then
+		place(nil, (root :: BasePart).CFrame * CFrame.new(0, 0, -2))
+		StateService.Tell(holder :: Player, "JumpedDown")
+	end
+end
+
 -- Returns "won", "missed" or "wiped" once, when the doors shut.
 function ContractService.Step(crew: { Player }, now: number): string?
 	if not ContractService.IsOpen() then
@@ -1121,6 +1190,8 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	FindService.Step(now)
 	SurpriseService.Step(now, ContractService.Target() ~= "Loose", round.leaveAt ~= nil)
 	GiantService.Step(now)
+	TrapService.Step(now)
+	wriggle(now)
 	ProblemService.Step(now)
 	if not Depth.Locked() then
 		TrickService.Step(now, ContractService.Target(), carrier)
@@ -1205,6 +1276,13 @@ function ContractService.Start()
 	SmashService.Hit = crush
 	ProblemService.Hit = crush
 	TrickService.Hit = trick
+	TrapService.Hit = function(player, damage, why, away)
+		if TrickService.Shades(player, why) then
+			StateService.Tell(player, "Shaded")
+			return false
+		end
+		return trick(player, damage, why, away)
+	end
 	PlaceService.Hit = trick
 	PlaceService.Uphill = function(way)
 		local body = bird

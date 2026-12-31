@@ -96,6 +96,7 @@ local TALL, LOW = 6, 3 -- as in Grid
 local function refresh(state: State, gone: Rect, only: Watched?, removed: Class?)
 	local layout, things = state.layout, state.plan.things
 	local step, side, half = layout.Step, layout.Side, layout.Half
+	local rows = state.plan.rows or side
 	for _, watched in state.watched do
 		local floor, body = watched.floor, watched.body - 0.01
 		if (only and only ~= watched) or (removed and watched.ignore[removed]) then
@@ -117,13 +118,13 @@ local function refresh(state: State, gone: Rect, only: Watched?, removed: Class?
 			end
 		end
 		if wide then
-			local reached = layout.walk({ rooms = state.plan.rooms, walls = state.walls, things = standing }, watched.body)
+			local reached = layout.walk({ rooms = state.plan.rooms, walls = state.walls, things = standing, rows = state.plan.rows, portals = state.plan.portals }, watched.body)
 			for id = 1, #floor.blocked do
 				floor.blocked[id] = reached[id] == nil
 			end
 			for _, pit in state.pits do -- the walk above knows nothing of them
 				if watched.body < (pit.wades or math.huge) then
-					for row = math.max(0, math.ceil((pit.z - pit.d / 2 - 0.5) / step)), math.min(side - 1, math.floor((pit.z + pit.d / 2 + 0.5) / step)) do
+					for row = math.max(0, math.ceil((pit.z - pit.d / 2 - 0.5) / step)), math.min(rows - 1, math.floor((pit.z + pit.d / 2 + 0.5) / step)) do
 						for column = math.max(0, math.ceil((pit.x - pit.w / 2 - 0.5 + half) / step)), math.min(side - 1, math.floor((pit.x + pit.w / 2 + 0.5 + half) / step)) do
 							floor.blocked[row * side + column + 1] = true
 						end
@@ -133,7 +134,7 @@ local function refresh(state: State, gone: Rect, only: Watched?, removed: Class?
 		end
 		for row = math.ceil((gone.z - gone.d / 2 - body) / step), math.floor((gone.z + gone.d / 2 + body) / step) do
 			for column = math.ceil((gone.x - gone.w / 2 - body + half) / step), math.floor((gone.x + gone.w / 2 + body + half) / step) do
-				if row < 0 or column < 0 or row >= side or column >= side then
+				if row < 0 or column < 0 or row >= rows or column >= side then
 					continue
 				end
 				local id, x, z = row * side + column + 1, column * step - half, row * step
@@ -277,7 +278,7 @@ function Smash.breach(state: State, hole: Rect, power: number?): { Breach }
 		local x, z = if alongX then centre else wall.x, if alongX then wall.z else centre
 		local offX, offZ = if alongX then 0 else 2, if alongX then 2 else 0
 		local before, behind = indoors(state, x - offX, z - offZ), indoors(state, x + offX, z + offZ)
-		if to <= from or z < 2 or math.sqrt(x * x + z * z) - (to - from) / 2 < Smash.Keep or not (before or behind) or (before ~= behind and (not all or state.plan.land)) then
+		if to <= from or z < 2 or math.sqrt(x * x + z * z) - (to - from) / 2 < Smash.Keep or not (before or behind) or (before ~= behind and (not all or state.plan.land or z > 390)) then
 			continue
 		end
 		local gone: Rect = { x = x, z = z, w = if alongX then to - from else wall.w, d = if alongX then wall.d else to - from }
@@ -319,8 +320,9 @@ end
 function Smash.ground(state: State, blocked: { boolean }, gone: Rect, body: number): { boolean }
 	local layout = state.layout
 	local step, side, half = layout.Step, layout.Side, layout.Half
+	local rows = state.plan.rows or side
 	local reach = math.max(body, 0.01) -- the ends of the hole count too
-	for row = math.max(0, math.ceil((gone.z - gone.d / 2 - reach) / step)), math.min(side - 1, math.floor((gone.z + gone.d / 2 + reach) / step)) do
+	for row = math.max(0, math.ceil((gone.z - gone.d / 2 - reach) / step)), math.min(rows - 1, math.floor((gone.z + gone.d / 2 + reach) / step)) do
 		for column = math.max(0, math.ceil((gone.x - gone.w / 2 - reach + half) / step)), math.min(side - 1, math.floor((gone.x + gone.w / 2 + reach + half) / step)) do
 			local x, z = column * step - half, row * step
 			local hit = not indoors(state, x, z)

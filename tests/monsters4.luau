@@ -301,7 +301,9 @@ return function(part: string, Layout: any, creatures: any, theatre: any?, Blanks
 		end })
 		here.stand(base .. "Floor.luau", { at = function()
 			return 0
-		end })
+		end, map = function(position)
+		return -position.X, position.Z
+	end })
 		here.stand(base .. "Services/CreatureService.luau", { Map = function(at)
 			return -at.X, at.Z
 		end, Rooms = function(name)

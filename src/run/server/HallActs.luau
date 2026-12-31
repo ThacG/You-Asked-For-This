@@ -20,13 +20,11 @@ type State = {
 	map: any, hall: any, row: any, tools: any, now: number, opened: boolean, pressed: { [Player]: number }, prompts: { ProximityPrompt },
 	readyAt: number, watch: Halls.Watch, spot: BasePart?, beam: BasePart?, lever: ProximityPrompt?, blinded: { [any]: number }, balls: { any }, bellAt: number, ward: any?,
 	wardEnds: number, pulls: { [Player]: any }, house: Halls.Manners, lit: string, knocks: number, pull: ProximityPrompt?, bell: ProximityPrompt?,
+	head: { any }?, neck: Vector3?, -- the lamp of the tower: its parts as they were built, and what they turn around
 }
 local state: State?
 
-local function toMap(position: Vector3): (number, number)
-	local at = CapsuleService.Threshold:PointToObjectSpace(position)
-	return -at.X, at.Z
-end
+local toMap = Floor.map
 
 local function world(now: State, u: number, y: number, v: number): Vector3
 	return now.map.place(now.hall.at(u, y, v)).Position
@@ -136,7 +134,28 @@ rules.Search = {
 		local u, v = Halls.spot(row, now.now)
 		local on = world(now, u, 0.3, v)
 		disc.CFrame = CFrame.new(on) * CFrame.Angles(0, 0, math.pi / 2)
-		local from = world(now, 0, 30, 40)
+		-- the lamp on the roof turns after its own light
+		local from = world(now, 0, 34, 44)
+		if lamp and not now.head then
+			local head: { any } = {}
+			now.head = head
+			local sum, count = Vector3.zero, 0
+			for _, item in lamp.home:GetDescendants() do
+				if item:IsA("BasePart") then
+					table.insert(head, { part = item, home = item.CFrame })
+					sum, count = sum + item.Position, count + 1
+				end
+			end
+			now.neck = if count > 0 then sum / count else from
+		end
+		if now.neck then
+			from = now.neck
+			local out, front = (on - from) * Vector3.new(1, 0, 1), world(now, 0, 0, 60) - world(now, 0, 0, 40)
+			local swing = CFrame.new(from) * CFrame.Angles(0, math.atan2(-out.X, -out.Z) - math.atan2(-front.X, -front.Z), 0) * CFrame.new(-from)
+			for _, item in now.head :: { any } do
+				item.part.CFrame = swing * item.home
+			end
+		end
 		beam.Size = Vector3.new(0.6, 0.6, (on - from).Magnitude)
 		beam.CFrame = CFrame.lookAt((from + on) / 2, on)
 		local people: { [any]: { number } } = {}

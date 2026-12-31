@@ -17,7 +17,7 @@ export type Item = {
 	pass: string?, -- free for as long as somebody has this pass
 }
 export type Pack = { run: string, items: { [string]: number } }
-export type Stats = { depth: number, contracts: number, objectives: number, bestRun: number, runs: number, wins: number }
+export type Stats = { depth: number, contracts: number, objectives: number, bestRun: number, bestFind: number, runs: number, wins: number }
 export type Profile = {
 	v: number,
 	rev: number, -- goes up with every change, so that a late answer can be told from a new one
@@ -168,7 +168,7 @@ function Shop.fill(old: any): Profile
 	else
 		now.pack = nil
 	end
-	for _, key in { "depth", "contracts", "objectives", "bestRun", "runs", "wins" } do
+	for _, key in { "depth", "contracts", "objectives", "bestRun", "bestFind", "runs", "wins" } do
 		now.stats[key] = tonumber(now.stats[key]) or 0
 	end
 	return now

@@ -145,7 +145,7 @@ local function chamber(random: Random, plan: any, layout: any, row: Finds.Find, 
 	-- A dead end first: small, with few doors, and off everybody's way. A hall only when nothing else is left.
 	local rooms = {}
 	for _, room in plan.rooms do
-		local good = room.id ~= 1 and room.kind ~= "Entrance" and room.kind ~= "Corridor" and room.kind ~= "Checkouts" and not (room :: any).locked and not levers[room.id] and not taken[room.id]
+		local good = room.id ~= 1 and room.kind ~= "Entrance" and room.kind ~= "Stairs" and room.kind ~= "Corridor" and room.kind ~= "Checkouts" and not (room :: any).locked and not levers[room.id] and not taken[room.id]
 			and room.box.x ^ 2 + room.box.z ^ 2 >= Secrets.Away ^ 2 and not within(room.box, plan.chicken) and not within(room.box, plan.hunter)
 		for _, thing in if good then plan.things else {} do
 			good = good and not (thing.room == room.id and Gadgets.special(thing.kind))

@@ -11,6 +11,7 @@ local Access = require(script.Parent.Parent.DepthAccess)
 local Body = require(script.Parent.Parent.Body)
 local Candy = require(game:GetService("ReplicatedStorage").Run.Candy)
 local CapsuleService = require(script.Parent.CapsuleService)
+local Floor = require(script.Parent.Parent.Floor)
 local CreatureService = require(script.Parent.CreatureService)
 local Deep = require(ReplicatedStorage.Run.Deep)
 local Finds = require(ReplicatedStorage.Run.Finds)
@@ -213,8 +214,7 @@ function acts.Sneeze(now, item, player)
 		return
 	end
 	local function blown(position: Vector3): (number?, number?)
-		local at = CapsuleService.Threshold:PointToObjectSpace(position)
-		local x, z = -at.X, at.Z
+		local x, z = Floor.map(position)
 		local dx, dz = x - item.at.x, z - item.at.z
 		local along = dx * item.at.outX + dz * item.at.outZ
 		local aside = math.abs(dx * item.at.outZ - dz * item.at.outX)
@@ -358,10 +358,10 @@ local function watchers(): { Moon.Watcher }
 	for _, player in Players:GetPlayers() do
 		local root, humanoid = Body.root(player), Body.humanoid(player)
 		if root and humanoid and humanoid.Health > 0 and not CapsuleService.Contains(root.Position) then
-			local at = CapsuleService.Threshold:PointToObjectSpace(root.Position)
+			local x, z = Floor.map(root.Position)
 			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
 			local long = math.max(0.01, math.sqrt(look.X ^ 2 + look.Z ^ 2))
-			table.insert(list, { id = player.UserId, x = -at.X, z = at.Z, lookX = -look.X / long, lookZ = look.Z / long })
+			table.insert(list, { id = player.UserId, x = x, z = z, lookX = -look.X / long, lookZ = look.Z / long })
 		end
 	end
 	return list
@@ -422,8 +422,8 @@ function acts.Golf(now, item, player)
 	if not golf or golf.since or not root then
 		return
 	end
-	local at = CapsuleService.Threshold:PointToObjectSpace(root.Position)
-	local x, z = Moon.hit(item.at.x, item.at.z, -at.X, at.Z, golf.open)
+	local atX, atZ = Floor.map(root.Position)
+	local x, z = Moon.hit(item.at.x, item.at.z, atX, atZ, golf.open)
 	golf.from, golf.to, golf.since, golf.by = { x = item.at.x, z = item.at.z }, { x = x, z = z }, workspace:GetServerTimeNow(), player
 	did(item)
 	if item.prompt then

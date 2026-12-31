@@ -12,9 +12,9 @@ local Boards = {}
 export type Row = { rank: number, id: number, name: string, score: number }
 type Score = { id: number, score: number }
 
-Boards.Names = { "Depth", "Money", "Contracts" }
+Boards.Names = { "Depth", "Money", "Contracts", "Find" }
 Boards.Show = 25
-Boards.Stores = { Depth = Vault.ranks("TopDepth"), Money = Vault.ranks("TopMoney"), Contracts = Vault.ranks("TopContracts") } :: { [string]: Vault.Ranks }
+Boards.Stores = { Depth = Vault.ranks("TopDepth"), Money = Vault.ranks("TopMoney"), Contracts = Vault.ranks("TopContracts"), Find = Vault.ranks("TopFind") } :: { [string]: Vault.Ranks }
 
 local FRIENDS = 200 -- at most this many friends are looked up, 100 at a time
 local FRESH = 3600 -- seconds a name is remembered
@@ -26,7 +26,7 @@ local function key(userId: number): string
 end
 
 function Boards.scores(stats: { [string]: any }, earned: number): { [string]: number }
-	return { Depth = stats.depth, Money = earned, Contracts = stats.contracts }
+	return { Depth = stats.depth, Money = earned, Contracts = stats.contracts, Find = stats.bestFind or 0 }
 end
 
 -- Writes what is better than the boards know. What does not fit into the budget, or fails, is tried again when the player joins the lobby.

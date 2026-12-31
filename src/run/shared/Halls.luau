@@ -14,9 +14,9 @@ Halls.StairAt = 34.8 -- u of the two stairs
 Halls.Wide = 9 -- their width
 Halls.Reach = 9 -- how close a prompt is used
 Halls.Patience = 0.6 -- between two presses by the same player
--- The double staircase of the mansion, in front of the middle of the gallery: one flight up to a landing, then two on to the gallery.
--- split: v where the flights part, front: v of the lowest step
-Halls.Grand = { wide = 34, middle = 14, landing = 6, split = 22, turn = 18, front = Halls.Front + 26 }
+-- The double staircase of the mansion, in front of the middle of the gallery: two flights swing up to a landing, then one goes on up the middle to the gallery.
+-- split: v where the lower flights meet the landing, turn: where the upper one leaves it, front: v of the lowest step
+Halls.Grand = { wide = 34, middle = 14, lower = 7.5, landing = 6, split = 22, turn = 18, front = Halls.Front + 26 }
 
 -- A piece: { kind, u, v, quarter turns (0 faces the front) }. All of them are placed, none is left to chance.
 local function mirrored(list: { { any } }, kind: string, u: number, v: number, turn: number?)
@@ -44,15 +44,15 @@ local function prison(): { { any } }
 end
 
 local function school(): { { any } }
-	local list = pieces("SchoolBay", "HallStair", true)
+	local list = pieces("SchoolBay", "GymStair", true)
 	table.insert(list, { "GymStage", 0, 9.65, 0 })
 	mirrored(list, "BasketHoop", 35, 48.7, 3)
 	mirrored(list, "ClimbRope", 16, 30)
-	mirrored(list, "SchoolLocker", 11, 24)
+	mirrored(list, "SchoolLocker", 15, 24)
 	table.insert(list, { "BallCart", 0, 42, 0 })
 	table.insert(list, { "GymMat", 0, 51, 0 })
 	table.insert(list, { "VaultingBox", 0, 59, 0 })
-	table.insert(list, { "Bleachers", 0, 24, 0 })
+	table.insert(list, { "GymBleachers", 0, 24, 0 })
 	table.insert(list, { "GymLocker", -33.5, 76, 2 })
 	table.insert(list, { "TrophyCase", 33.5, 76, 2 })
 	mirrored(list, "WallBars", 38.6, 38.2, 3)
@@ -71,7 +71,7 @@ local function station(): { { any } }
 end
 
 local function mansion(): { { any } }
-	local list = pieces("HallBay", "HallStair", false)
+	local list = pieces("HallBay", "ManorStair", false)
 	table.insert(list, { "GrandStair", 0, Halls.Front + 13, 0 })
 	table.insert(list, { "PipeOrgan", 0, 75, 2 })
 	mirrored(list, "BigFireplace", 36.5, 44, 3)
@@ -82,7 +82,7 @@ local function mansion(): { { any } }
 end
 
 local function hospital(): { { any } }
-	local list = pieces("HallBay", "HallStair", false)
+	local list = pieces("HallBay", "WardStair", false)
 	table.insert(list, { "RoundReception", 0, 40, 0 })
 	table.insert(list, { "TubeStation", 0, 66, 0 })
 	table.insert(list, { "FloorSign", 0, 57, 0 })
@@ -99,7 +99,7 @@ export type Hall = { name: string, landmark: string, pieces: { { any } }, models
 Halls.List = {
 	Prison = {
 		name = "CELL BLOCK", landmark = "GuardTower", rule = "Search", pieces = prison(),
-		models = { "GuardTower", "CellFront", "CellInside", "CatwalkRail", "YardStair", "BarWindow", "MessTable", "WeightBench", "VisitBooth", "LaundryCart", "HornLamp", "TowerLever" },
+		models = { "GuardTower", "CellFront", "CellInside", "CatwalkRail", "YardStair", "BarWindow", "MessTable", "WeightBench", "VisitBooth", "LaundryCart", "HornLamp", "TowerLever", "Door", "Lamp" },
 		-- the lamp of the tower comes off its front edge
 		fall = { kind = "TowerLamp", u = 0, v = 53, high = 30, drop = 30, reach = 8, crush = 3, w = 6, d = 6, lever = { 26, 7 }, what = "Lamp cable", action = "Cut it" },
 		-- the spot walks a circle round the tower: once round in period seconds, caught after dwell, a horn that rest seconds cannot repeat
@@ -107,16 +107,16 @@ Halls.List = {
 	},
 	School = {
 		name = "GYM", landmark = "GymStage", rule = "Basket", pieces = school(),
-		models = { "GymStage", "PaperDino", "BasketHoop", "WallBars", "ClimbRope", "Bleachers", "VaultingBox", "GymMat", "ScoreBoard", "TrophyCase", "GymLocker", "BallCart" },
+		models = { "GymStage", "PaperDino", "BasketHoop", "WallBars", "ClimbRope", "GymBleachers", "VaultingBox", "GymMat", "ScoreBoard", "TrophyCase", "GymLocker", "BallCart", "GymStair" },
 		fall = { kind = "PaperDino", u = 0, v = 11, high = 12, drop = 0.5, reach = 10, crush = 0, -- it bursts apart, and its stage stays
 			 w = 18, d = 10, lever = { -26, 6 }, what = "Guy rope", action = "Let go" },
 		balls = { { -10, 36 }, { 9, 45 }, { -18, 52 }, { 20, 33 }, { 4, 64 } }, -- u, v
-		hoops = { { -31, 47 }, { 31, 47 } }, near = 6, far = 34, aim = 0.97, -- cosine of the widest miss
+		hoops = { { -35.6, 48.7 }, { 35.6, 48.7 } }, near = 6, far = 36, aim = 0.97, -- cosine of the widest miss
 		flight = 1.1, settle = 2, bell = 60, gone = 8, ward = 62, hurts = 12,
 	},
 	Station = {
 		name = "OBSERVATION DECK", landmark = "ReactorColumn", rule = "Grip", pieces = station(),
-		models = { "ReactorColumn", "PlanetWindow", "DeckRail", "DeckStair", "HangingSatellite", "HoloTable", "PilotDesk", "GreenShelf", "SleepPod", "SuitLocker", "PipeRun", "GripBar" },
+		models = { "ReactorColumn", "PlanetWindow", "DeckRail", "DeckStair", "HangingSatellite", "HoloTable", "PilotDesk", "GreenShelf", "SleepPod", "SuitLocker", "PipeRun", "GripBar", "RingPlanet", "SpaceRocks" },
 		fall = { kind = "HangingSatellite", u = 0, v = 56, high = 30, drop = 30, reach = 12, crush = 8, w = 24, d = 14, lever = { -26, 6 }, what = "Cable winch", action = "Let go" },
 		-- low bars pull up to the gallery, high bars along the glass pull sideways to the next one
 		bars = { { -24, 9.6, 5 }, { 24, 9.6, 5 }, { -24, 1, 14 }, { -8, 1, 14 }, { 8, 1, 14 }, { 24, 1, 14 } }, -- u, v, y
@@ -124,17 +124,17 @@ Halls.List = {
 	},
 	Hospital = {
 		name = "ATRIUM", landmark = "RoundReception", rule = "Post", pieces = hospital(),
-		models = { "RescueHelicopter", "GlassDome", "HeartModel", "RoundReception", "TubeStation", "WaitingSofa", "RoundPlanter", "WheelBed", "DripStand", "GlassRail", "WardDoor", "FloorSign" },
+		models = { "RescueHelicopter", "GlassDome", "HeartModel", "RoundReception", "TubeStation", "WaitingSofa", "RoundPlanter", "WheelBed", "DripStand", "GlassRail", "WardDoor", "FloorSign", "WardStair" },
 		fall = { kind = "HeartModel", u = 0, v = 40, high = 22, drop = 16, reach = 9, crush = 0, w = 14, d = 11, lever = { 26, 6 }, bounce = true, what = "Ribbon", action = "Untie it" },
 		send = 20, hurts = 8,
 	},
 	Mansion = {
 		name = "ENTRANCE HALL", landmark = "GrandStair", rule = "Manners", pieces = mansion(),
-		models = { "GrandStair", "GrandChandelier", "TallClock", "BigFireplace", "ArmourStand", "EyePortrait", "Eyes", "MirrorFrame", "PipeOrgan", "CandleStand", "MoonWindow", "BellPull", "OldRail" },
+		models = { "GrandStair", "GrandChandelier", "TallClock", "BigFireplace", "ArmourStand", "EyePortrait", "Eyes", "MirrorFrame", "PipeOrgan", "CandleStand", "MoonWindow", "BellPull", "OldRail", "ManorStair", "GrandRug", "OldRib" },
 		-- it hangs over the lowest steps and lands without breaking them
 		fall = { kind = "GrandChandelier", u = 0, v = 42, high = 24, drop = 24, reach = 10, crush = 0, w = 20, d = 20, lever = { 26, 7 }, what = "Chandelier rope", action = "Knock", knocks = 3, stun = 6 },
 		-- the bell pull at u, v: once in wait seconds for everybody. lit: seconds of candles, hunters outside a circle of ward. dark: seconds without
-		bell = { 5, 11.5 }, wait = 60, lit = 20, dark = 20, ward = 62, hurts = 12,
+		bell = { 12, 12.5 }, wait = 60, lit = 20, dark = 20, ward = 62, hurts = 12,
 	},
 } :: { [string]: Hall }
 
@@ -171,6 +171,11 @@ function Halls.from(box: any, back: number, x: number, z: number): (number, numb
 	return if way[1] ~= 0 then -u else u, v
 end
 
+-- How far from the middle a lower flight of the double staircase is on its step with this height. The solids in Furniture and the model follow it.
+function Halls.sway(up: number): number
+	return 10.75 + 2.5 * math.sin(math.pi * (6.5 - up) / 6)
+end
+
 -- How high the floor is at a place in the hall: the gallery, the steps of the two stairs, or the ground.
 function Halls.height(u: number, v: number, id: string?): number
 	local side = math.abs(u)
@@ -180,10 +185,11 @@ function Halls.height(u: number, v: number, id: string?): number
 		return Halls.Gallery
 	elseif id == "Mansion" and side <= Halls.Grand.wide / 2 and v <= Halls.Grand.front then
 		local grand, half = Halls.Grand, Halls.Grand.landing
-		if side <= grand.middle / 2 then
-			return if v <= grand.split then half else math.clamp(math.ceil((grand.front - v) / ((grand.front - grand.split) / half)), 1, half)
+		if v > grand.split then
+			local up = math.clamp(math.ceil((grand.front - v) / ((grand.front - grand.split) / half)), 1, half)
+			return if math.abs(side - Halls.sway(up)) <= grand.lower / 2 then up else 0
 		end
-		return if v > grand.split then 0 elseif v > grand.turn then half else half + math.clamp(math.ceil((grand.turn - v) / ((grand.turn - Halls.Front) / half)), 1, half)
+		return if v > grand.turn or side > grand.middle / 2 then half else half + math.clamp(math.ceil((grand.turn - v) / ((grand.turn - Halls.Front) / half)), 1, half)
 	elseif v <= Halls.Front + Halls.Run and math.abs(side - Halls.StairAt) <= Halls.Wide / 2 then
 		return math.clamp(math.ceil((Halls.Front + Halls.Run - v) / (Halls.Run / Halls.Gallery)), 1, Halls.Gallery)
 	end

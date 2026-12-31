@@ -79,10 +79,7 @@ local function strides(one: { player: Player, root: BasePart }): number
 	return (one.root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
 end
 
-local function toMap(position: Vector3): (number, number)
-	local at = CapsuleService.Threshold:PointToObjectSpace(position)
-	return -at.X, at.Z
-end
+local toMap = Floor.map
 
 local function resize(player: Player, size: number)
 	local character = player.Character

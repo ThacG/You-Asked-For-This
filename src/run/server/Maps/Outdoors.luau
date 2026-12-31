@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Candy = require(ReplicatedStorage.Run.Candy)
 local Bowl = require(script.Parent.Bowl)
 local Cold = require(ReplicatedStorage.Run.Cold)
+local Decks = require(script.Parent.Parent.Shop.Decks)
 local Fair = require(script.Parent.Parent.Open.Fair)
 local Field = require(script.Parent.Parent.Open.Field)
 local Floor = require(script.Parent.Parent.Floor)
@@ -40,7 +41,7 @@ local ROUND = 0.8 -- and this far from its corners, which are never sharp
 local FILMS = { "MONDAY, PART 2", "THE LONG MEETING", "INBOX OF DOOM", "LUNCH: THE MOVIE", "STAPLER: ORIGINS" } -- what the cinema shows
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
 local HOLLOW = { BigIgloo = true } -- round inside, so its square boxes would stand in the room
-local PORCHES = { GingerHouse = 19, BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1, ResearchHut = 17.2, SeaDome = 19.2 } :: { [string]: number } -- safe buildings whose door is further out
+local PORCHES = { GingerHouse = 19, BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1, ResearchHut = 11.9, SeaDome = 19.2 } :: { [string]: number } -- safe buildings whose door is further out
 local ICE, DARK = Color3.fromHex("8FC4DE"), Color3.fromHex("123450")
 local SHELF = Color3.fromHex("E8F0F6")
 
@@ -182,6 +183,7 @@ export type Options = { lamps: number?, sealed: boolean?, slick: boolean?, finds
 function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: string): any
 	local layout = Field.of(id)
 	local plan: Field.Plan = Secrets.add(layout.plan(seed), layout, if options then options.finds else nil, seed)
+	Decks.clear(plan)
 	local land, height = plan.land, plan.height
 	local random = Random.new(seed + 23)
 	ShopDress.Load()
@@ -266,7 +268,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		for i, solid in row.solids or {} do
 			local size = Vector3.new(solid[4], solid[5], solid[6])
 			-- Walls of a building stay visible inside the walls of the model, because the camera only stops at what it can see.
-			local wall = whole and solid[3] <= math.max(PORCH, PORCHES[kind] or 0) + 1 and not HOLLOW[kind]
+			local wall = whole and solid[3] <= math.max(PORCH, PORCHES[kind] or 0) + 1 and not HOLLOW[kind] and Decks.shown(kind, solid)
 			if wall and ready and plan.town then -- thin walls and a floor somebody stands on
 				size -= Vector3.new(math.min(TIDY, size.X * 0.15), math.min(TIDY, size.Y * 0.15), math.min(TIDY, size.Z * 0.15)) * 2
 			elseif wall and ready then
@@ -276,6 +278,15 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			first = first or part
 		end
 		ShopDress.Put(home, kind, at)
+		local upstairs = Decks.Rows[kind]
+		for _, lamp in if upstairs then upstairs.lamps else {} do
+			local bulb = block(home, "Bulb", Vector3.one, at * CFrame.new(lamp[1], lamp[2], lamp[3]), INK, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
+			local light = Instance.new("PointLight")
+			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC98A"), lamp[4], lamp[5], false, bulb
+		end
+		if upstairs then
+			Decks.fall(home, at.Position, math.max(row.w, row.d) * 0.6)
+		end
 		for _, one in row.moving or {} do -- the hands of a clock and the water of a fountain, see OutdoorController
 			ShopDress.Put(home, one[1], at * CFrame.new(one[2], one[3], one[4]) * CFrame.Angles(0, math.rad(one[5]), 0), nil, true)
 		end
@@ -746,13 +757,16 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	-- What lies lower is worth more.
 	local worth = if plan.volcano then function(at: Vector3): number
 		return Volcano.Worth[Volcano.terrace(at.Z)]
-	end else nil
+	end elseif land.walled or plan.town then Decks.worth else nil
 
 	local loot = {}
 	for _, spot in plan.loot do
 		table.insert(loot, Vector3.new(spot.x, 1.1, spot.z))
 	end
 	return {
+		upper = Decks.upper(plan), deck = function(x: number, z: number, y: number): number?
+			return Decks.level(plan, x, z, y)
+		end,
 		folder = folder, place = place, loot = loot, plan = plan, layout = layout, homes = homes, roofs = {}, top = 30, open = true,
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },

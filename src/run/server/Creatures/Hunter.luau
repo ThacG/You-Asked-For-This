@@ -606,7 +606,7 @@ function Hunter.think(mind: Mind, world: World)
 			local old = mind.lost
 			local gone = if old then now - old.at else 0
 			local dx, dz = 0, 0
-			if old and gone > 0.05 and gone < 1 then
+			if old and gone > 0.05 and gone < 1 and Grid.Storey(old.z) == Grid.Storey(target.z) then -- going through to another storey is no leap
 				dx, dz = old.dx * 0.5 + (target.x - old.x) / gone * 0.5, old.dz * 0.5 + (target.z - old.z) / gone * 0.5
 			end
 			mind.target, mind.lost = id, { x = target.x, z = target.z, at = now, dx = dx, dz = dz }
@@ -991,7 +991,7 @@ function Hunter.move(mind: Mind, world: World, dt: number)
 		end
 	end
 	local old = mind.track
-	if prey and old and old.id == prey.id then -- which way they are really going
+	if prey and old and old.id == prey.id and Grid.Storey(old.z) == Grid.Storey(prey.z) then -- which way they are really going
 		mind.vx += (math.clamp((prey.x - old.x) / dt, -30, 30) - mind.vx) * 0.3
 		mind.vz += (math.clamp((prey.z - old.z) / dt, -30, 30) - mind.vz) * 0.3
 	else

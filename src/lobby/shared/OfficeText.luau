@@ -4,9 +4,9 @@ local OfficeText = {}
 
 OfficeText.Sections = { Gear = "GEAR", Supplies = "SUPPLIES", Capsule = "CAPSULE", Style = "STYLE", Passes = "GAME PASSES" }
 OfficeText.Soon = "COMING SOON"
-OfficeText.Boards = { Depth = "DEEPEST DEPTH", Money = "MOST MONEY EARNED", Contracts = "MOST CONTRACTS" }
+OfficeText.Boards = { Depth = "DEEPEST DEPTH", Money = "MOST MONEY EARNED", Contracts = "MOST CONTRACTS", Find = "MOST EXPENSIVE FIND" }
 OfficeText.Circles = { Global = "EVERYBODY", Friends = "FRIENDS" }
-OfficeText.Stats = { depth = "Deepest depth", contracts = "Contracts", objectives = "Objectives", bestRun = "Best run", runs = "Runs", wins = "Safe returns" }
+OfficeText.Stats = { depth = "Deepest depth", contracts = "Contracts", objectives = "Objectives", bestRun = "Best run", bestFind = "Best find", runs = "Runs", wins = "Safe returns" }
 
 -- Why something did not work. In the order of docs/plans/LOBBY_SYSTEM.md.
 OfficeText.Reasons = {

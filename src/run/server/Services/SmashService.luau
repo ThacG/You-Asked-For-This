@@ -9,6 +9,7 @@ local Players = game:GetService("Players")
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local Corn = require(script.Parent.Parent.Open.Corn)
+local Grid = require(script.Parent.Parent.Creatures.Grid)
 local Floor = require(script.Parent.Parent.Floor)
 local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
@@ -42,10 +43,7 @@ local STRIP = 8 -- this much ground lies behind an outer wall
 local CHIPS = 1.5 -- seconds between two bursts of chips from something that never breaks
 local TIDY = 4 -- seconds until the server's copy of a broken thing is gone. By then every client has drawn its own.
 
-local function toMap(position: Vector3): (number, number)
-	local at = CapsuleService.Threshold:PointToObjectSpace(position)
-	return -at.X, at.Z
-end
+local toMap = Floor.map
 
 local function act(now: Scene, fates: { Smash.Fate }, by: any?)
 	local clock = workspace:GetServerTimeNow()
@@ -107,10 +105,11 @@ local function fixtures(now: Scene): { Fixture }
 	local list: { Fixture } = {}
 	local function add(part: BasePart)
 		local at = CapsuleService.Threshold:ToObjectSpace(part.CFrame)
-		local size = part.Size
+		local size, mapX, mapZ = part.Size, Floor.map(part.Position)
 		local r, u, l = at.RightVector * size.X, at.UpVector * size.Y, at.LookVector * size.Z
 		table.insert(list, {
-			part = part, x = -at.X, y = at.Y, z = at.Z, w = math.abs(r.X) + math.abs(u.X) + math.abs(l.X), h = math.abs(r.Y) + math.abs(u.Y) + math.abs(l.Y), d = math.abs(r.Z) + math.abs(u.Z) + math.abs(l.Z),
+			part = part, x = mapX, y = at.Y - Floor.base(mapZ), -- over the floor of its own storey
+			 z = mapZ, w = math.abs(r.X) + math.abs(u.X) + math.abs(l.X), h = math.abs(r.Y) + math.abs(u.Y) + math.abs(l.Y), d = math.abs(r.Z) + math.abs(u.Z) + math.abs(l.Z),
 			wall = WALLISH[part.Name] == true,
 		})
 	end
@@ -704,7 +703,7 @@ function SmashService.Step(clock: number)
 		if root and before and since > 0 and since < 0.5 then
 			local x, z = toMap(root.Position)
 			local wasX, wasZ = toMap(before)
-			local dx, dz = x - wasX, z - wasZ
+			local dx, dz = Grid.between({ x = wasX, z = wasZ }, { x = x, z = z })
 			local velocity = root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)
 			-- What stops you is the thing itself, so the last step or the speed right now may be the fast one.
 			if math.max(math.sqrt(dx * dx + dz * dz) / since, velocity.Magnitude) >= BUMP and player:GetAttribute("Gait") == "Sprint" then

@@ -41,7 +41,7 @@ Soils.List = {
 	FairPath = { slot = 55, base = Enum.Material.WoodPlanks, variant = "FairPath", plain = Enum.Material.WoodPlanks, color = "A87950", tint = "FFFFFF" },
 	Sawdust = { slot = 56, base = Enum.Material.Ground, variant = "Sawdust", plain = Enum.Material.Ground, color = "D0A266", tint = "FFFFFF" },
 	LakeBed = { slot = 53, base = Enum.Material.Rock, variant = "LakeBed", plain = Enum.Material.Rock, color = "24405A", tint = "FFFFFF" },
-	SugarGrass = { slot = 23, base = Enum.Material.Grass, variant = "SugarGrass", plain = Enum.Material.Grass, color = "A8D88C", tint = "FFFFFF" },
+	SugarGrass = { slot = 23, base = Enum.Material.LeafyGrass, variant = "SugarGrass", plain = Enum.Material.LeafyGrass, color = "A8D88C", tint = "FFFFFF" }, -- short, so the chocolate river can be seen from afar
 	BiscuitPath = { slot = 24, base = Enum.Material.Sandstone, variant = "BiscuitPath", plain = Enum.Material.Sandstone, color = "D8A862", tint = "FFFFFF" },
 	Toffee = { slot = 25, base = Enum.Material.Mud, variant = "Toffee", plain = Enum.Material.Ground, color = "C2853A", tint = "FFFFFF" },
 	PinkSugar = { slot = 26, base = Enum.Material.Salt, variant = "PinkSugar", plain = Enum.Material.Sand, color = "F0B4CC", tint = "FFFFFF" },

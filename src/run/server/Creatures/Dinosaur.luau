@@ -332,7 +332,7 @@ function Dinosaur.think(mind: Mind, world: World)
 			local x, z, old = (target :: Brain.Known).x, (target :: Brain.Known).z, mind.lost
 			local gone = if old then now - old.at else 0
 			local dx, dz = 0, 0
-			if old and gone > 0.05 and gone < 1 then
+			if old and gone > 0.05 and gone < 1 and Grid.Storey(old.z) == Grid.Storey(z) then
 				dx, dz = old.dx * 0.5 + (x - old.x) / gone * 0.5, old.dz * 0.5 + (z - old.z) / gone * 0.5
 			end
 			mind.lost = { x = x, z = z, at = now, dx = dx, dz = dz }
@@ -592,7 +592,7 @@ function Dinosaur.move(mind: Mind, world: World, dt: number)
 	end
 	if prey then -- which way they are really going, smoothed over a few steps
 		local old = mind.track
-		if old and old.id == prey.id then
+		if old and old.id == prey.id and Grid.Storey(old.z) == Grid.Storey(prey.z) then
 			mind.vx += (math.clamp((prey.x - old.x) / dt, -30, 30) - mind.vx) * 0.3
 			mind.vz += (math.clamp((prey.z - old.z) / dt, -30, 30) - mind.vz) * 0.3
 		else

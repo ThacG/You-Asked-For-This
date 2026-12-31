@@ -23,6 +23,8 @@ type State = {
 	land: any, clock: any, foot: { [number]: number }, began: number?, crusts: { { rect: any, over: number, part: BasePart } },
 	stones: { { part: BasePart, over: number } }, warned: { [number]: boolean }, gone: { [number]: boolean }, smoked: { [Player]: number },
 	lift: { riders: { Player }, item: number?, since: number, basket: BasePart }?, blown: number, last: number?, looked: number, prey: { x: number, z: number }?,
+	cage: { [BasePart]: CFrame }, -- the model of the cage and where it stands at the bottom
+	off: Vector3, -- how far the model hangs beside the middle of the tower. Riders and the floor go by it
 	parts: { Instance }, cells: { any }, -- the pieces of the streams. SmashService knows a pit by its table, so they are made once
 }
 
@@ -306,12 +308,16 @@ return function(tools: any): { [string]: any }
 		local t = math.clamp((now.now - lift.since) / Volcano.Lift, 0, 1)
 		local x, z = way.x + (way.topX - way.x) * t, way.z + (way.topZ - way.z) * t
 		local up = Volcano.floor(4) * (1 - t) + 0.5
-		lift.basket.CFrame = CFrame.new(level(now, x, z, up))
+		lift.basket.CFrame = CFrame.new(level(now, x, z, up) + state.off)
+		local moved = lift.basket.Position - state.off - ground(now, way.x, way.z, 0.5)
+		for part, home in state.cage do
+			part.CFrame = home + moved
+		end
 		for i, player in lift.riders do
 			local root, humanoid = Body.root(player), Body.humanoid(player)
 			local character = player.Character
 			if root and humanoid and character then
-				character:PivotTo(CFrame.new(level(now, x + (i - 1.5) * 2.4, z, up + humanoid.HipHeight + root.Size.Y / 2 + 0.3)))
+				character:PivotTo(CFrame.new(level(now, x + (i - 1.5) * 2.4, z, up + humanoid.HipHeight + root.Size.Y / 2 + 0.3) + state.off))
 				root.Anchored = t < 1
 				if t >= 1 then
 					put(now, player, x + (i - 1.5) * 4, z + 6)
@@ -319,13 +325,16 @@ return function(tools: any): { [string]: any }
 			end
 		end
 		if lift.item then
-			StorageService.Float(lift.item, level(now, x, z, up))
+			StorageService.Float(lift.item, level(now, x, z, up) + state.off)
 			if t >= 1 then
 				StorageService.Return(lift.item, ground(now, x, z + 6))
 			end
 		end
 		if t >= 1 then
-			lift.basket.CFrame = CFrame.new(ground(now, way.x, way.z, 0.5))
+			lift.basket.CFrame = CFrame.new(ground(now, way.x, way.z, 0.5) + state.off)
+			for part, home in state.cage do
+				part.CFrame = home
+			end
 			state.lift = nil
 		end
 	end
@@ -337,11 +346,12 @@ return function(tools: any): { [string]: any }
 		end
 		local way = state.land.lift
 		local riders, item = { player }, nil :: number?
+		local cx, cz = toMap(ground(now, way.x, way.z) + state.off)
 		for _, other in Players:GetPlayers() do
 			local root, humanoid = Body.root(other), Body.humanoid(other)
 			if other ~= player and #riders < Volcano.Riders and root and humanoid and humanoid.Health > 0 and not busy(other) then
 				local x, z = toMap(root.Position)
-				if (x - way.x) ^ 2 + (z - way.z) ^ 2 < (Volcano.Basket + 4) ^ 2 then
+				if (x - cx) ^ 2 + (z - cz) ^ 2 < (Volcano.Basket + 4) ^ 2 then
 					table.insert(riders, other)
 				end
 			end
@@ -349,13 +359,13 @@ return function(tools: any): { [string]: any }
 		if #riders == 1 then -- alone, a heavy thing fits in beside you
 			for _, lying in StorageService.Lying() do
 				local x, z = toMap(lying.position)
-				if lying.heavy and (x - way.x) ^ 2 + (z - way.z) ^ 2 < (Volcano.Basket + 4) ^ 2 then
+				if lying.heavy and (x - cx) ^ 2 + (z - cz) ^ 2 < (Volcano.Basket + 4) ^ 2 then
 					item = lying.id
 					break
 				end
 			end
 		end
-		local basket = now.map.folder:FindFirstChild("Basket") :: Part
+		local basket = now.map.folder:FindFirstChild("LiftBasket") :: Part
 		state.lift = { riders = riders, item = item, since = now.now, basket = basket }
 		StateService.Tell(player, "Lifted")
 	end
@@ -412,7 +422,7 @@ return function(tools: any): { [string]: any }
 			end
 			now.lava = {
 				land = land, clock = Volcano.clock(300), foot = layout.walk(solid, layout.Body.Player), crusts = {}, stones = {}, warned = {}, gone = {},
-				smoked = {}, blown = 0, looked = 0, parts = {}, cells = Volcano.cells(land),
+				smoked = {}, blown = 0, looked = 0, parts = {}, cage = {}, off = Vector3.new(0, 0, 0), cells = Volcano.cells(land),
 			}
 			local state: State = now.lava
 			for _, cell in state.cells do
@@ -421,8 +431,22 @@ return function(tools: any): { [string]: any }
 			end
 			CreatureService.Reroute()
 			local way = land.lift
-			local basket = make(now, "Basket", Vector3.new(6, 0.5, 6), ground(now, way.x, way.z, 0.5), "6A5A48", Enum.Material.DiamondPlate)
+			local basket = make(now, "LiftBasket", Vector3.new(6, 0.5, 6), ground(now, way.x, way.z, 0.5), "6A5A48", Enum.Material.DiamondPlate)
 			basket.CanCollide = false
+			-- With the model there, its cage is what rides and the plain floor is only the mark it is moved by.
+			local low, high = nil :: Vector3?, nil :: Vector3?
+			for _, item in now.map.folder:GetDescendants() do
+				if item.Name == "LiftCage" and item:IsA("BasePart") then
+					low, high = (low or item.Position):Min(item.Position), (high or item.Position):Max(item.Position)
+					state.cage[item] = item.CFrame
+					basket.Transparency = 1
+				end
+			end
+			if low and high then
+				local middle = (low + high) / 2 - basket.Position
+				state.off = Vector3.new(middle.X, 0, middle.Z)
+				basket.CFrame = CFrame.new(basket.Position + state.off)
+			end
 			for index, spot in now.spots do
 				local prompt = spot.prompt
 				if prompt and spot.at.kind == "Pump" then

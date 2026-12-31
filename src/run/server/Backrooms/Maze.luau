@@ -21,7 +21,7 @@ Maze.Cell, Maze.Grid, Maze.Half, Maze.Wall = CELL, GRID, HALF, Layout.Wall
 Maze.Step, Maze.Side = STEP, SIDE
 Maze.Width, Maze.Niche, Maze.Body, Maze.Safe = Layout.Width, Layout.Niche, Layout.Body, Layout.Safe
 Maze.Speed, Maze.Slack, Maze.Seconds = Layout.Speed, Layout.Slack, Layout.Seconds
-Maze.blocked, Maze.walk = Layout.blocked, Layout.walk
+Maze.blocked, Maze.walk, Maze.portals = Layout.blocked, Layout.walk, Layout.portals
 Maze.MaxTries, Maze.SpareSeed = 32, 7
 
 Maze.Kinds = {
@@ -450,13 +450,14 @@ local function connect(board: Board, random: Random, theme: Themes.Theme?): ({ L
 end
 
 -- Each edge belongs to just one square, including edges facing unused space.
-local function shell(board: Board, links: { Link }): { Rect }
+-- ahead: another storey that far along Z. It has no niche for the capsule.
+local function shell(board: Board, links: { Link }, ahead: number?): { Rect }
 	local walls: { Rect }, gaps: { [number]: number } = {}, {}
 	local function id(x: number, z: number): number
 		return z * 400 + x
 	end
 	for _, link in links do
-		gaps[id(link.x, link.z)] = link.width
+		gaps[id(link.x, link.z - (ahead or 0))] = link.width
 	end
 	local function edge(a: Room?, b: Room?, x: number, z: number, axis: "X" | "Z")
 		if a == b or (x == 0 and z == 0) then
@@ -483,6 +484,12 @@ local function shell(board: Board, links: { Link }): { Rect }
 			end
 		end
 	end
+	if ahead then
+		for _, wall in walls do
+			wall.z += ahead
+		end
+		return walls
+	end
 	local niche = Maze.Niche
 	for _, side in { -1, 1 } do
 		table.insert(walls, along(side * niche.w / 2, -niche.d / 2, "Z", niche.d + 1))
@@ -490,6 +497,7 @@ local function shell(board: Board, links: { Link }): { Rect }
 	table.insert(walls, along(0, -niche.d, "X", niche.w + 1))
 	return walls
 end
+Maze.shell = shell
 
 -- Grow a crooked wall on the 20 stud lattice. Joining only new points leaves a way around every branch.
 local function partitions(random: Random, walls: { Rect }, box: Rect)
@@ -960,6 +968,7 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 	end
 	return things
 end
+Maze.dress = dress
 
 local function point(x: number, z: number): number
 	return z / STEP * SIDE + (x + HALF) / STEP + 1
@@ -990,7 +999,9 @@ local function sheltered(plan: Plan, closed: { [number]: number }): boolean
 	end
 	local here, short = 0, 0
 	for id, solid in blocked do
-		if not solid then
+		if id > SIDE * SIDE then -- only the ground, the other storeys are small
+			break
+		elseif not solid then
 			here += 1
 			if closed[id] and views[id] < 2 then
 				short += 1

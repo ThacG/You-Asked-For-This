@@ -470,14 +470,15 @@ local function pointAt(x: number, z: number): number
 	return math.round(z / STEP) * SIDE + math.round((x + HALF) / STEP) + 1
 end
 
-type Shop = { rooms: { Room }, walls: { Rect }, things: { Thing } }
+type Shop = { rooms: { Room }, walls: { Rect }, things: { Thing }, rows: number?, portals: { any }? } -- rows: more than the usual ones where a building has several storeys, portals: the stairs between them, see Storeys
 
 -- Which points a body of this size cannot stand on. Things lower than `from` are ignored, which gives what blocks a view.
 function Layout.blocked(plan: Shop, body: number, from: number?): { boolean }
-	local blocked = table.create(SIDE * SIDE, true) :: { boolean }
+	local rows = plan.rows or SIDE
+	local blocked = table.create(SIDE * rows, true) :: { boolean }
 	local function paint(x: number, z: number, w: number, d: number, value: boolean)
 		local x1, x2 = math.max(0, math.ceil((x - w / 2 + HALF) / STEP)), math.min(SIDE - 1, math.floor((x + w / 2 + HALF) / STEP))
-		local z1, z2 = math.max(0, math.ceil((z - d / 2) / STEP)), math.min(SIDE - 1, math.floor((z + d / 2) / STEP))
+		local z1, z2 = math.max(0, math.ceil((z - d / 2) / STEP)), math.min(rows - 1, math.floor((z + d / 2) / STEP))
 		for row = z1, z2 do
 			for column = x1, x2 do
 				blocked[row * SIDE + column + 1] = value
@@ -499,6 +500,21 @@ function Layout.blocked(plan: Shop, body: number, from: number?): { boolean }
 	return blocked
 end
 
+-- Where stairs lead: from a point at the end of a stairwell to the one behind the wall, on the next storey, and back.
+function Layout.portals(plan: any, blocked: { boolean }): { [number]: number }?
+	if not plan.portals or #plan.portals == 0 then
+		return nil
+	end
+	local list: { [number]: number } = {}
+	for _, one in plan.portals do
+		local a, b = pointAt(one.ax, one.az), pointAt(one.bx, one.bz)
+		if not blocked[a] and not blocked[b] then
+			list[a], list[b] = b, a
+		end
+	end
+	return list
+end
+
 -- Steps from the capsule door to every point a body of this size can reach, in studs. Unreachable points are missing.
 function Layout.walk(plan: Shop, body: number): { [number]: number }
 	local blocked = Layout.blocked(plan, body)
@@ -508,6 +524,7 @@ function Layout.walk(plan: Shop, body: number): { [number]: number }
 		return steps
 	end
 	steps[first] = 8
+	local portals = Layout.portals(plan, blocked) or {}
 	local queue, head = { first }, 1
 	while head <= #queue do
 		local at = queue[head]
@@ -516,11 +533,16 @@ function Layout.walk(plan: Shop, body: number): { [number]: number }
 		local far = steps[at] + STEP
 		for i = 1, 4 do
 			local to = if i == 1 then at - SIDE elseif i == 2 then at + SIDE elseif i == 3 then at - 1 else at + 1
-			local inside = if i == 3 then column > 0 elseif i == 4 then column < SIDE - 1 else to >= 1 and to <= SIDE * SIDE
+			local inside = if i == 3 then column > 0 elseif i == 4 then column < SIDE - 1 else to >= 1 and to <= #blocked
 			if inside and not blocked[to] and not steps[to] then
 				steps[to] = far
 				table.insert(queue, to)
 			end
+		end
+		local beyond = portals[at]
+		if beyond and not steps[beyond] then
+			steps[beyond] = far + 14
+			table.insert(queue, beyond)
 		end
 	end
 	return steps

@@ -79,6 +79,10 @@ local function set(new: string, hold: boolean?)
 		if ((player:GetAttribute("Fallen") or 0) :: number) > workspace:GetServerTimeNow() then
 			humanoid.WalkSpeed *= Problems.Shake.slow
 		end
+		humanoid.WalkSpeed *= ((player:GetAttribute("Glue") or 1) :: number) * (if player:GetAttribute("Carrying") then (player:GetAttribute("Heft") or 1) :: number else 1)
+		if ((player:GetAttribute("Pinned") or 0) :: number) > workspace:GetServerTimeNow() then
+			humanoid.WalkSpeed = 0
+		end
 		humanoid.WalkSpeed *= math.max(Problems.Golden.least, 1 - Problems.Golden.slower * ((player:GetAttribute("Golden") or 0) :: number))
 	end
 	for name, button in buttons do

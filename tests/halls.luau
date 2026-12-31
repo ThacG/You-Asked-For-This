@@ -19,7 +19,7 @@ return function(maze: any, Halls: any, Furniture: any, Gadgets: any, seeds: numb
 			check(`{id}: {piece[1]} is on the furniture list`, Furniture.List[piece[1]] ~= nil)
 		end
 		check(`{id}: the landmark is one of the pieces`, want[row.landmark] == 1)
-		local stairs = if id == "Prison" then "YardStair" elseif id == "Station" then "DeckStair" else "HallStair"
+		local stairs = if id == "Prison" then "YardStair" elseif id == "Station" then "DeckStair" elseif id == "School" then "GymStair" elseif id == "Mansion" then "ManorStair" else "WardStair"
 		check(`{id}: two ways down`, want[stairs] == 2)
 		local tries = 0
 		for seed = 1, seeds do
@@ -87,7 +87,7 @@ return function(maze: any, Halls: any, Furniture: any, Gadgets: any, seeds: numb
 					check(`{id}: the foot of the left stair can be reached`, reach(-Halls.StairAt, 34))
 					check(`{id}: the foot of the right stair can be reached`, reach(Halls.StairAt, 34))
 					if id == "Mansion" then
-						check("Mansion: the foot of the double staircase can be reached", reach(0, Halls.Grand.front + 3))
+						check("Mansion: the foot of the double staircase can be reached", reach(10.75, Halls.Grand.front + 3))
 					end
 				else
 					check(`{id}: hunters come into the hall`, reach(0, 56) or reach(20, 56) or reach(-20, 56) or reach(20, 26) or reach(-20, 26))
@@ -118,16 +118,16 @@ return function(maze: any, Halls: any, Furniture: any, Gadgets: any, seeds: numb
 		local u, v = solid[1], middle + solid[3]
 		check("the grand stair: its steps are the floor", math.abs(Halls.height(u, v, "Mansion") - solid[5]) < 0.01 and math.abs(solid[2] - solid[5] / 2) < 0.01)
 	end
-	for _, u in { 0, -12, 12 } do
+	for _, u in { 0, -12.5, 12.5 } do
 		local last: number? = nil
-		for v = Halls.Front + 0.1, if u == 0 then Halls.Grand.front + 1 else Halls.Grand.split, 0.5 do
+		for v = Halls.Front + 0.1, Halls.Grand.front + 1, 0.5 do
 			local high = Halls.height(u, v, "Mansion")
-			check("the grand stair goes down one stud at a time", not last or (high <= last and last - high <= 1))
+			check("the grand stair goes down one stud at a time", not last or (high <= last and (last - high <= 1 or (u == 0 and high == 0))))
 			last = high
 		end
-		check("the grand stair goes from the gallery over the landing to the floor", last == (if u == 0 then 0 else Halls.Grand.landing))
+		check("the grand stair goes from the gallery over the landing to the floor", last == 0)
 	end
-	check("the side flights start a step above the landing", Halls.height(8, Halls.Grand.turn - 0.1, "Mansion") - Halls.height(6, Halls.Grand.turn - 0.1, "Mansion") == 1)
+	check("the upper flight starts a step above the landing", Halls.height(6, Halls.Grand.turn - 0.1, "Mansion") - Halls.height(8, Halls.Grand.turn - 0.1, "Mansion") == 1)
 	check("the landing is wide enough in front to turn", Halls.height(12, Halls.Grand.turn + 0.1, "Mansion") == 6 and Halls.height(12, Halls.Grand.split - 0.1, "Mansion") == 6 and Halls.Grand.split - Halls.Grand.turn >= 4)
 	check("the other halls have no grand stair", Halls.height(0, 20, "Hospital") == 0 and Halls.height(0, 20) == 0)
 
@@ -183,6 +183,8 @@ return function(maze: any, Halls: any, Furniture: any, Gadgets: any, seeds: numb
 		end })
 		here.stand(base .. "Floor.luau", { at = function()
 			return 0
+		end, map = function(position)
+			return -position.X, position.Z
 		end })
 		here.stand(base .. "Services/CreatureService.luau", { Wards = wards, Trip = function(_, _, _, seconds)
 			table.insert(trips, seconds)

@@ -61,6 +61,40 @@ return function(run: any, server: any): string
 	end
 	check(Difficulty.word(1) == "EASY" and Difficulty.word(5) == "FAIR" and Difficulty.word(7) == "HARD" and Difficulty.word(9.5) == "BRUTAL", "the words")
 
+	-- What the number of the target does to its job.
+	local Toughness = require(run.Toughness)
+	local last: any = nil
+	for number = 1, 10 do
+		local tough = Toughness.at(number)
+		check(not last or (tough.live >= last.live and tough.carry <= last.carry and tough.more >= last.more), "harder is easier")
+		check(tough.live >= 0.85 and tough.live <= 1.35 and tough.carry >= 0.8 and tough.carry <= 1 and tough.more <= 2, "out of range")
+		last = tough
+	end
+	for _, number in { 4, 5 } do
+		local tough = Toughness.at(number)
+		check(tough.live == 1 and tough.carry == 1 and tough.more == 0 and not tough.slips and not tough.far and not tough.near, "4 and 5 are the usual game")
+	end
+	check(Toughness.at(1).near and Toughness.at(1).live < 1 and Toughness.at(6).slips == 18 and Toughness.at(7).slips == 13, "the steps")
+	check(Toughness.at(6).more == 1 and Toughness.at(8).more == 2 and Toughness.at(10).live == 1.35 and Toughness.at(10).carry == 0.8, "the ends")
+	-- In somebody's arms: it wriggles, then jumps down unless that person stands still or lets go.
+	local function hold(still: boolean, change: boolean): { string }
+		local arms, tough, said = Toughness.arms(), Toughness.at(7), {}
+		for step = 1, 200 do
+			local word = Toughness.hold(arms, tough, if change and step > 120 then "two" else "one", still, 0.1)
+			if word then
+				table.insert(said, `{word}@{step}`)
+				if word == "Jump" then
+					break
+				end
+			end
+		end
+		return said
+	end
+	check(table.concat(hold(false, false), " ") == "Wriggle@130 Jump@150", "moving on lets it jump")
+	check(hold(true, false)[2] == "Settle@150", "standing still calms it")
+	check(#hold(false, true) == 0, "handing over starts afresh")
+	check(Toughness.hold(Toughness.arms(), Toughness.at(5), "one", false, 100) == nil, "easy ones never slip out")
+
 	-- On the paper of real contracts.
 	local desk = Desk.new(Contract, Config, Blanks, Fit)
 	local total, low, high, n = 0, math.huge, 0, 0

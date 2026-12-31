@@ -19,6 +19,9 @@ return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any,
 			check(`{id} short tips`, #tip <= 48)
 		end
 		check(`{id} has a size`, Fit.Rows.Places[id] ~= nil)
+		local floors = Places.Floors[id]
+		check(`{id} says how many floors it has`, type(floors) == "number" and floors >= 1 and floors % 1 == 0)
+		check(`{id} has more time with more floors`, if floors == 1 then Places.time(id, 300) == 300 else Places.time(id, 300) >= 300 * (1 + 0.1 * (floors - 1)))
 	end
 	for kind, row in Furniture.List do
 		check(`{kind} breaks like itself`, Smash.Class[kind] == row.class)

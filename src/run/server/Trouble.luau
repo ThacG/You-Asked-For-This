@@ -47,7 +47,7 @@ function Trouble.gate(layout: any, plan: any, to: any): (any, any)
 	local reach = Grid.search(original, start, math.huge)
 	local options = {}
 	for _, link in plan.links do
-		if link.width and link.x ^ 2 + link.z ^ 2 > (layout.Safe + 12) ^ 2 then
+		if link.width and plan.rooms[link.a].kind ~= "Stairs" and plan.rooms[link.b].kind ~= "Stairs" and link.x ^ 2 + link.z ^ 2 > (layout.Safe + 12) ^ 2 then
 			local gap = math.huge
 			local from = start
 			for _, p in path do

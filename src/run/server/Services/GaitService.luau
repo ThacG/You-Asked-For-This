@@ -57,7 +57,11 @@ local function apply(player: Player, mine: Legs)
 		elseif player:GetAttribute("Sand") then -- the pyramid comes down, see PyramidService
 			speed *= player:GetAttribute("Sand")
 		end
-		if player:GetAttribute("Frozen") then
+		if player:GetAttribute("Carrying") then
+			speed *= player:GetAttribute("Heft") or 1 -- a hard thing is a heavy thing, see Toughness
+		end
+		speed *= player:GetAttribute("Glue") or 1 -- a puddle, see TrapService
+		if player:GetAttribute("Frozen") or (player:GetAttribute("Pinned") or 0) > workspace:GetServerTimeNow() then
 			speed = 0
 		end
 		if humanoid.WalkSpeed ~= speed then

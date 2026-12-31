@@ -145,6 +145,12 @@ local SUITES: { [string]: () -> string } = {
 	great = function()
 		return load("tests/great.luau")(load(maze).of("Museum"), load(`{RUN}/Furniture.luau`), 40)
 	end,
+	traps = function()
+		local Lands = load(`{SERVER}/Open/Lands.luau`)
+		return load("tests/traps.luau")(node(RUN), node(SERVER), function(place: string): any
+			return if Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
+		end)
+	end,
 	tomb = function()
 		return load("tests/tomb.luau")(load(`{RUN}/Tomb.luau`))
 	end,
@@ -172,6 +178,15 @@ local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest",
 for _, id in PLACES do
 	SUITES[`maze-{string.lower(id)}`] = function()
 		return load("tests/maze.luau")(load(maze).of(id), 40, load(`{RUN}/Furniture.luau`).List)
+	end
+end
+
+SUITES.decks = function()
+	return load("tests/decks.luau")(load(`{SERVER}/Shop/Decks.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Open/Field.luau`), load(layout))
+end
+for _, id in { "School", "Hospital", "Prison", "Mansion", "Station", "Hotel", "Museum", "Cavern" } do -- every building with more than one storey
+	SUITES[`storeys-{string.lower(id)}`] = function()
+		return load("tests/storeys.luau")(load(`{SERVER}/Storeys.luau`), load(maze), load(`{SERVER}/Backrooms/Secrets.luau`), load(creatures.Grid), load(creatures.Brain), load(creatures.Stimuli), load(`{RUN}/Places.luau`), id, 12, load(`{SERVER}/Toys.luau`), load(`{SERVER}/Train.luau`), load(`{SERVER}/Rolling.luau`))
 	end
 end
 
@@ -872,6 +887,9 @@ local function later(name: string, how: (any) -> string)
 		end
 	end
 end
+later("trapservice", function(test) -- the server side of the company traps on the pretend server
+	return test(theatre, load(`{RUN}/Traps.luau`))
+end)
 later("party", function(test)
 	return test(load("src/lobby/server/Party.luau"))
 end)

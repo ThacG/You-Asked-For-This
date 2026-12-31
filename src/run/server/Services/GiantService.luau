@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
+local Floor = require(script.Parent.Parent.Floor)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local Giant = require(script.Parent.Parent.Creatures.Giant)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
@@ -70,8 +71,8 @@ local function people(now: Scene, clock: number): { Giant.Person }
 			now.before[player] = nil
 			continue
 		end
-		local at = CapsuleService.Threshold:PointToObjectSpace(root.Position)
-		local x, z, old = -at.X, at.Z, now.before[player]
+		local x, z = Floor.map(root.Position)
+		local old = now.before[player]
 		local vx, vz = 0, 0
 		if old and clock > old.at then
 			local gone = clock - old.at

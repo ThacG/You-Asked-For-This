@@ -9,7 +9,7 @@ local Records = require(script.Parent.Records)
 local Ending = {}
 
 -- What a finished run says about one player. nil when nobody ever flew. A depth counts once its contract is done.
-function Ending.summary(record: Records.Record?, total: number, goods: Bank.Goods?): Profile.Summary?
+function Ending.summary(record: Records.Record?, total: number, goods: Bank.Goods?, userId: number?): Profile.Summary?
 	local run = record and record.run
 	if not record or not run or run.fresh or type(run.depth) ~= "number" then
 		return nil
@@ -21,6 +21,7 @@ function Ending.summary(record: Records.Record?, total: number, goods: Bank.Good
 	end
 	return {
 		depth = math.max(run.done or 0, if won then run.depth else run.depth - 1), contracts = run.done or 0, objectives = run.objectives or run.done or 0, value = value, won = won,
+		find = (run.finds or {})[tostring(userId)] or 0, -- found is found, also when it never got home
 	}
 end
 

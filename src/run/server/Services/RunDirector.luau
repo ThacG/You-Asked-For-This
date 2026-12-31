@@ -331,7 +331,7 @@ local function finish()
 		writes += 1
 		task.spawn(function()
 			-- Statistics, pay and leaderboards, once per run. When this fails the lobby does it later.
-			local paid = pcall(Ending.settle, id, current.id, entry.total, entry.goods, Ending.summary(record, entry.total, entry.goods))
+			local paid = pcall(Ending.settle, id, current.id, entry.total, entry.goods, Ending.summary(record, entry.total, entry.goods, id))
 			writes -= 1
 			if not paid then
 				local player = Players:GetPlayerByUserId(id)
@@ -595,6 +595,11 @@ local function board(new: Run.Run, items: { Ledger.Item })
 	CapsuleService.Build(new.capsule)
 	StorageService.Use(Ledger.load(RunConfig, items))
 	StorageService.Hook()
+	StorageService.Found = function(player, value)
+		if run then
+			Run.found(run, player.UserId, value)
+		end
+	end
 	safe = items
 	local choices = CapsuleService.Parts().choices
 	choices.Return.Triggered:Connect(function(player)

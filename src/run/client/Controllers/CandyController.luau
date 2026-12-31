@@ -66,7 +66,7 @@ local function river(part: BasePart)
 	local long = (part:GetAttribute("Long") :: number?) or 12
 	for i = 1, math.ceil(long / 9) do
 		local side = ((i * 37) % 9) - 4
-		table.insert(streaks, { part = thin(Vector3.new(0.7, 0.08, 2.6), LIGHT, 0.35), river = part, phase = i * 9, side = side })
+		table.insert(streaks, { part = thin(Vector3.new(0.3 + i % 3 * 0.15, 0.08, 4 + i % 4 * 1.6), LIGHT, 0.75), river = part, phase = i * 9, side = side })
 	end
 end
 

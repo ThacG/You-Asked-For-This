@@ -296,6 +296,8 @@ return function(part: string, Layout: any, creatures: any, shared: any, theatre:
 		end })
 		here.stand(base .. "Floor.luau", { at = function()
 			return 0
+		end, map = function(position)
+			return -position.X, position.Z
 		end })
 		here.stand(base .. "Services/CreatureService.luau", { Map = function(at)
 			return -at.X, at.Z
@@ -426,6 +428,8 @@ return function(part: string, Layout: any, creatures: any, shared: any, theatre:
 		end })
 		here.stand(base .. "Floor.luau", { at = function()
 			return 0
+		end, map = function(position)
+			return -position.X, position.Z
 		end })
 		here.stand(base .. "Services/CreatureService.luau", { Hunters = function()
 			return {}
@@ -532,6 +536,8 @@ return function(part: string, Layout: any, creatures: any, shared: any, theatre:
 		end })
 		here.stand(base .. "Floor.luau", { at = function(at)
 			return -at.Z * slope
+		end, map = function(position)
+			return -position.X, position.Z
 		end })
 		local creature
 		creature = { Wards = {}, Look = function()

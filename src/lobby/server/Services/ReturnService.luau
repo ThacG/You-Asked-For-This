@@ -44,7 +44,7 @@ function ReturnService.Check(player: Player)
 		end
 		offer(player)
 		local owed, goods = Records.owed(record, player.UserId)
-		if Ending.settle(player.UserId, runId, owed, goods, Ending.summary(record, owed, goods), true) then
+		if Ending.settle(player.UserId, runId, owed, goods, Ending.summary(record, owed, goods, player.UserId), true) then
 			if owed > 0 then
 				tell(player, "PaidLate", tostring(owed))
 			end

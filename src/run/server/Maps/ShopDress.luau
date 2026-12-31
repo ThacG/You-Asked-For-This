@@ -20,11 +20,14 @@ local HALF_TURN = math.pi
 local pieces: { [string]: { BasePart } } = {}
 function ShopDress.Load(): boolean
 	table.clear(pieces)
-	for _, set in { "ShopPieces", "OfficePieces", "SchoolPieces", "HospitalPieces", "PrisonPieces", "MansionPieces", "StationPieces", "ForestPieces", "BeachPieces", "MuseumPieces", "CircusPieces", "CastlePieces", "DesertPieces", "CavernPieces", "GraveyardPieces", "TownPieces", "FarmPieces", "KeepPieces", "ArcticPieces", "CandyPieces", "FairPieces", "HotelPieces", "FindPieces", "VolcanoPieces", "UnderwaterPieces", "MoonPieces" } do
+	for _, set in { "ShopPieces", "OfficePieces", "SchoolPieces", "HospitalPieces", "PrisonPieces", "MansionPieces", "StationPieces", "ForestPieces", "BeachPieces", "MuseumPieces", "CircusPieces", "CastlePieces", "DesertPieces", "CavernPieces", "GraveyardPieces", "TownPieces", "FarmPieces", "KeepPieces", "ArcticPieces", "CandyPieces", "FairPieces", "HotelPieces", "FindPieces", "VolcanoPieces", "UnderwaterPieces", "MoonPieces", "PrisonHallPieces", "StationHallPieces", "SchoolHallPieces", "HospitalHallPieces", "ManorPieces", "FlightsPieces" } do
 		local folder = ReplicatedStorage:FindFirstChild(set)
+		local seen: { [string]: boolean } = {} -- a later set that has a model of the same name replaces it, never both at once
 		for _, part in if folder then folder:GetChildren() else {} do
 			if part:IsA("BasePart") then
-				pieces[part.Name] = pieces[part.Name] or {}
+				if not seen[part.Name] then
+					seen[part.Name], pieces[part.Name] = true, {}
+				end
 				table.insert(pieces[part.Name], part)
 			end
 		end

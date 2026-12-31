@@ -465,7 +465,10 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 	test("a finished run counts once, for statistics, pay and boards", function()
 		local here = server()
 		local goods = { { k = "Mug", v = 30, m = { "Golden" } } }
-		local summary = here.Ending.summary(record("r1", "Returned", 4, 4), 120, goods)
+		local flown = record("r1", "Returned", 4, 4)
+		flown.run.finds = { ["1"] = 310, ["2"] = 900 }
+		local summary = here.Ending.summary(flown, 120, goods, 1)
+		eq(summary.find, 310); eq(here.Ending.summary(record("r0", "Failed", 1, 2), 9, nil, 1).find, 0)
 		eq(summary.value, 150); eq(summary.depth, 4)
 		here.play(function()
 			eq(here.Ending.settle(1, "r1", 120, goods, summary), true); eq(here.Ending.settle(1, "r1", 120, goods, summary), false)
@@ -475,6 +478,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 		eq(stats.runs, 1); eq(stats.contracts, 4); eq(stats.wins, 1); eq(stats.bestRun, 150)
 		eq(here.stores.Players.User_1.coins, 120); eq(here.stores.Players.User_1.stash[1].m[1], "Golden")
 		eq(here.stores.TopDepth.User_1, 4); eq(here.stores.TopMoney.User_1, 120); eq(here.stores.TopContracts.User_1, 4)
+		eq(stats.bestFind, 310); eq(here.stores.TopFind.User_1, 310)
 	end)
 	test("statistics that cannot be saved keep the pay open for the lobby, which pays in any case", function()
 		local here = server()

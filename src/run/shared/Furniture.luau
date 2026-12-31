@@ -25,7 +25,7 @@ Furniture.List = {
 	FindStarRadar = row(8, 5, 8, "Firm", "Metal", "3E5A8C"),
 	FindTeaLeaves = row(5, 5, 4, "Light", "Wood", "8A4B32"),
 	FindQuietRoom = row(5, 5, 8, "Fixed", "Stone", "B9B4A8"),
-	FindLionLullaby = row(6, 5, 6, "Firm", "Wood", "D9A24A"),
+	FindLionLullaby = row(6, 5, 4.05, "Firm", "Wood", "D9A24A"),
 	FindOfficeParty = row(9, 5, 5, "Firm", "Wood", "C98F5A"),
 	FindCavernHoard = row(12, 8, 6, "Firm", "Wood", "D9A238"),
 	-- The layer cake of Candyland, a find. As big as a house.
@@ -42,6 +42,7 @@ Furniture.List = {
 	Scanner = row(14, 8, 9, "Firm", "Metal", "E4EAEA"), SurgeryTable = row(5, 8, 4, "Firm", "Metal", "7FA9A8"), SurgeryLamp = row(4, 4, 8, "Tall", "Metal", "DDE3E0"),
 	DripStand = row(2.5, 2.5, 6.5, "Light", "Metal", "B9C6CA"), Wheelchair = row(3, 3.5, 3.8, "Light", "Metal", "44606C"), InstrumentCart = row(5, 3, 3.8, "Light", "Metal", "B4C2C4"),
 	ClinicCounter = row(14, 4, 4, "Firm", "Wood", "8FC3BC"), PlantCast = row(3, 3, 5, "Light", "Wood", "5E9A5A"),
+	Loft = row(16, 11, 17.2, "Fixed", "Metal", "7C8796"), LoftStairs = row(12, 6, 8.2, "Fixed", "Metal", "8A93A0"), -- the staff loft of the supermarket, see Shop/Decks
 	-- Prison
 	BunkBed = row(5, 9, 6.5, "Tall", "Metal", "6B7378"), CellToilet = row(3, 3.5, 4, "Firm", "Metal", "A9B0B2"), GuardDesk = row(9, 5, 4, "Firm", "Wood", "5E5648"),
 	PrisonLockers = row(18, 4, 7.5, "Tall", "Metal", "55626B"), PrisonLocker = row(5, 3, 7.5, "Tall", "Metal", "55626B"), MessTable = row(14, 6, 3.2, "Firm", "Metal", "8C9598"),
@@ -123,7 +124,7 @@ Furniture.Glows = {
 	CaneLamp = { "FFC9D8", 26, 1.3, 12 }, GumballMachine = { "FFE0A0", 12, 0.8, 8 }, SweetFactory = { "FFC36A", 40, 1.3, 10, 26 }, CandyCake = { "FFD58A", 30, 1, 20 },
 	PolarStation = { "FFC36A", 40, 1.2, 8, 13 }, ParcelCabin = { "FFC98A", 24, 1, 10, 6 }, CampRing = { "FFA85C", 30, 1.6, 3, 0 }, RadioMast = { "FF6A5A", 14, 0.8, 56, 0 },
 	LandingLamp = { "FFF0C8", 16, 0.9, 4, 0 }, MoonCrystals = { "9FEBFF", 16, 1 }, FreightRocket = { "FFD9A0", 28, 1, 9, 6 }, BaseDome = { "FFD9A0", 30, 1, 10, 0 },
-	WarningLamp = { "FFA040", 14, 0.9, 10, 0 }, CraterDrill = { "FFB060", 40, 1.1, 30, 14 }, ResearchHut = { "FFC98A", 26, 1, 8, 17 },
+	WarningLamp = { "FFA040", 14, 0.9, 10, 0 }, CraterDrill = { "FFB060", 40, 1.1, 18, 10 }, ResearchHut = { "FFC98A", 26, 1, 8, 13 },
 	SeaDome = { "B8F0FF", 28, 1, 10, 17 }, DiverLamp = { "FFE8A0", 18, 1.1, 8 }, DivingBell = { "8FF0CC", 16, 1, 5 },
 } :: { [string]: { any } }
 
@@ -149,7 +150,7 @@ local function stand(kind: string, w: number, d: number, h: number, class: Class
 	Furniture.List[kind] = new
 end
 
-for _, kind in { "YardStair", "DeckStair", "HallStair" } do -- twelve steps up towards the back
+for _, kind in { "YardStair", "DeckStair", "ManorStair", "GymStair", "WardStair" } do -- twelve steps up towards the back
 	local steps = {}
 	for i = 1, 12 do
 		local high = 13 - i
@@ -160,17 +161,25 @@ end
 stand("CellInside", 13, 9, 12, "Firm", "Stone", "9AA0A6")
 stand("HallBay", 13, 9, 12, "Firm", "Metal", "B8BCC0")
 stand("SchoolBay", 17, 9, 12, "Firm", "Wood", "B58A5C")
-stand("GuardTower", 18, 18, 34, "Firm", "Stone", "8C9598", { { 0, 12, 0, 10, 24, 10 }, { 0, 25, 0, 18, 2, 18 }, { 0, 29, 0, 14, 6, 14 }, { 0, 33, 0, 18, 2, 18 } })
+stand("GuardTower", 22, 22, 34, "Firm", "Stone", "8C9598", { { 0, 0.45, 0, 20, 0.9, 20 }, { 0, 9.1, 0, 12, 16.4, 12 }, { 0, 19.65, 0, 20, 4.7, 20 }, { 0, 25.2, 0, 18, 6.4, 18 }, { 0, 29.75, 0, 22, 2.8, 22 } })
 stand("ReactorColumn", 18, 18, 44, "Firm", "Metal", "3FBF78", { { 0, 2, 0, 18, 4, 18 }, { 0, 22, 0, 9, 36, 9 }, { 0, 42, 0, 18, 4, 18 } })
 stand("PilotDesk", 14, 6, 7, "Firm", "Metal", "55616F")
 stand("GreenShelf", 9, 4, 11, "Tall", "Plant", "4F9D5B")
-stand("GymStage", 44, 18, 24, "Firm", "Wood", "8A5C42", { { 0, 6, 0, 44, 12, 18 }, { 0, 18, -8, 44, 12, 2 }, { -20, 18, -6, 4, 12, 2 }, { 20, 18, -6, 4, 12, 2 } })
+stand("GymStage", 44, 18, 32, "Firm", "Wood", "8A5C42", { { 0, 6, 0, 44, 12, 18 }, { 0, 22, -8, 44, 20, 2 }, { -17.25, 22, -6, 9.5, 20, 2 }, { 17.25, 22, -6, 9.5, 20, 2 }, { 0, 31, -6, 25, 2, 2 }, { 0, 6, 9.6, 26, 12, 1.2 } })
 stand("BasketHoop", 8, 8, 16, "Tall", "Metal", "E07B39", { { 0, 8, -3.5, 1, 16, 1 }, { 0, 13.5, -2.7, 8, 5, 0.6 }, { 0, 11, -0.6, 3, 0.4, 3.6 } })
 stand("WallBars", 12, 1.5, 14, "Tall", "Wood", "D9A55C")
 stand("ClimbRope", 4, 4, 24, "Light", "Cloth", "E8D7A8", { { 0, 12, 0, 0.6, 24, 0.6 } })
 stand("VaultingBox", 7, 4, 5, "Firm", "Wood", "C98F5A")
 stand("GymMat", 9, 5, 1, "Light", "Cloth", "3E6FC0")
 stand("GymLocker", 9, 3, 10, "Tall", "Metal", "3E8FA8")
+do -- four rows of seats to climb, the highest at the back
+	local rows = {}
+	for i = 1, 4 do
+		local high = 2.25 * i
+		table.insert(rows, { 0, high / 2, 5 - (i - 0.5) * 2.5, 24, high, 2.5 })
+	end
+	stand("GymBleachers", 24, 10, 9, "Firm", "Wood", "D09A60", rows)
+end
 stand("RoundReception", 26, 26, 6, "Firm", "Wood", "D9B98A", { { 0, 3, 0, 26, 6, 14 }, { 0, 3, 0, 14, 6, 26 } })
 stand("TubeStation", 6, 4, 11, "Firm", "Metal", "77E6B6")
 stand("WaitingSofa", 14, 5, 5, "Firm", "Cloth", "77E6B6", { { 0, 1.25, 0, 14, 2.5, 5 }, { 0, 3.5, -2, 14, 3, 1 } })
@@ -179,13 +188,14 @@ stand("WheelBed", 5, 11, 6, "Firm", "Cloth", "E8EEF0", { { 0, 2.5, 0, 5, 1.5, 11
 stand("FloorSign", 8, 1, 10, "Light", "Wood", "F3EBC8")
 
 do -- the double staircase of the mansion, see Halls.Grand. Its middle lies 22.85 from the back wall.
-	local steps = { { 0, 3, -6.925, 14, 6, 12.15 }, { -12, 3, -2.85, 10, 6, 4 }, { 12, 3, -2.85, 10, 6, 4 } } -- the landing under the clock, wide in front so that people can turn
+	-- the landing, wide in front so that people can turn, and its two wings, where the clock and the bell pull stand
+	local steps = { { 0, 3, -2.85, 34, 6, 4 }, { -12, 3, -8.925, 10, 6, 8.15 }, { 12, 3, -8.925, 10, 6, 8.15 } }
 	for i = 1, 6 do
 		local high, deep, up = 7 - i, 13.85 / 6, 6 + i
-		table.insert(steps, { 0, high / 2, -0.85 + (i - 0.5) * deep, 14, high, deep })
-		for _, x in { -12, 12 } do -- on up to the gallery, one on each side
-			table.insert(steps, { x, up / 2, -4.85 - (i - 0.5) * 8.15 / 6, 10, up, 8.15 / 6 })
+		for _, side in { -1, 1 } do -- up from the floor, one on each side, swinging outwards in the middle, see Halls.sway
+			table.insert(steps, { side * (10.75 + 2.5 * math.sin(math.pi * (i - 0.5) / 6)), high / 2, -0.85 + (i - 0.5) * deep, 7.5, high, deep })
 		end
+		table.insert(steps, { 0, up / 2, -4.85 - (i - 0.5) * 8.15 / 6, 14, up, 8.15 / 6 }) -- on up the middle to the gallery
 	end
 	stand("GrandStair", 34, 26, 14, "Fixed", "Wood", "6B4226", steps) -- Fixed: nothing small that falls on it breaks it
 end

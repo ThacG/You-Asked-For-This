@@ -4,6 +4,7 @@
 local CollectionService = game:GetService("CollectionService")
 
 local Layout = require(script.Parent.Parent.Shop.Layout)
+local Decks = require(script.Parent.Parent.Shop.Decks)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
 
@@ -129,6 +130,81 @@ local function mapBoard(board: BasePart, plan: Layout.Plan)
 	gui.Parent = board
 end
 
+-- The staff loft: an office on top of a locked store, see Shop/Decks. It is made of plain parts and the furniture of the offices.
+type Block = (Instance, string, Vector3, Vector3, Color3, { [string]: any }?) -> Part
+local function loft(one: Decks.Loft, homes: { Folder }, threshold: CFrame, block: Block, dressed: boolean)
+	local at = threshold * CFrame.new(-one.x, -0.1, one.z) * CFrame.Angles(0, math.atan2(-one.intoX, one.intoZ), 0)
+	local top = Decks.Loft.top
+	local function part(home: Instance, name: string, x: number, y: number, z: number, w: number, h: number, d: number, color: Color3, props: { [string]: any }?): Part
+		local item = block(home, name, Vector3.new(w, h, d), Vector3.zero, color, props)
+		item.CFrame = at * CFrame.new(x, y, z)
+		return item
+	end
+	local unseen = { Transparency = 1, CastShadow = false }
+	local loose = { CanCollide = false, CanQuery = false, CanTouch = false }
+	local metal = { CanCollide = false, CanQuery = false, CanTouch = false, Material = Enum.Material.DiamondPlate }
+	local above, below = homes[one.things[1]], homes[one.things[2]]
+	for i, solid in Decks.Loft.solids do -- the store and the walls are seen as they are, the furniture has models over it
+		local furniture, front = i == 7, i == 2
+		local item = part(above, if i == 1 then "Loft" elseif furniture then "Solid" else "LoftWall", solid[1], solid[2], solid[3], solid[4], solid[5], solid[6], if furniture then WOOD else WALLS, if (furniture and dressed) or front then unseen else nil)
+		if i == 1 then
+			local store = Art.known("PlaceSurfaceShopStaff.png")
+			for _, face in { Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right } do
+				if store then
+					local art = Instance.new("Texture")
+					art.Name, art.Texture, art.Face, art.StudsPerTileU, art.StudsPerTileV, art.Parent = "Paint", Art.of("PlaceSurfaceShopStaff.png"), face, 16, HIGH, item
+				else
+					cover(item, "Panel", WALLS, { face })
+				end
+			end
+			item.Color = WET
+			cover(item, "Check", floor(Layout.Kinds.Manager.color), { Enum.NormalId.Top })
+		elseif not furniture and not front then
+			cover(item, "Panel", PAPER, { Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right, Enum.NormalId.Bottom })
+		end
+	end
+	-- The front: a wall up to the desk, a long window to look over the warehouse, a beam.
+	for _, row in { { top + 1.5, 3 }, { top + 7.8, 1.6 } } do
+		cover(part(above, "LoftFront", 6, row[1], 10.8, 16, row[2], 0.4, WALLS, loose), "Panel", PAPER, { Enum.NormalId.Front, Enum.NormalId.Back })
+	end
+	part(above, "LoftPane", 6, top + 5, 10.8, 15.6, 4, 0.1, Color3.fromHex("CFE6F2"), { CanCollide = false, CanQuery = false, CanTouch = false, Transparency = 0.7, CastShadow = false })
+	for x = -2, 14, 4 do
+		part(above, "LoftPost", x, top + 5, 10.8, 0.35, 4, 0.45, DARK, loose)
+	end
+	part(above, "LoftEdge", 6, top - 0.3, 11.05, 16.2, 0.7, 0.3, Color3.fromHex("FFC95C"), loose)
+	sign(part(above, "Name", 4, 6.2, 11.1, 8, 1.8, 0.25, INK, loose), Enum.NormalId.Back, "STAFF LOFT", PAPER, 110)
+	local lamp = part(above, "LoftLamp", 5, 16.6, 5.5, 6, 0.3, 1.2, GLOW.Warehouse, { CanCollide = false, CanQuery = false, CastShadow = false, Material = Enum.Material.Neon })
+	local light = Instance.new("PointLight")
+	light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = GLOW.Warehouse, 18, 1.1, false, lamp
+	if dressed then
+		local ground = at * CFrame.new(0, top, 0)
+		ShopDress.Put(above, "DeskManager", ground * CFrame.new(8.6, 0, 7.7))
+		ShopDress.Put(above, "WallBoard", ground * CFrame.new(4, -1.5, 0.35), nil, true)
+		ShopDress.Put(above, "Cartons", ground * CFrame.new(11.6, 0, 1.8), Vector3.one * 0.9, true)
+	end
+	-- The steps: treads between a steel cheek and the wall, a yellow rail, and the slope people really walk on.
+	for i, solid in Decks.Loft.flight do
+		local item = part(below, if i == 1 then "LoftStairs" elseif i == 2 then "Lid" else "Solid", solid[1], solid[2], solid[3], solid[4], solid[5], solid[6], WALLS, unseen)
+		item.CFrame *= CFrame.Angles(math.rad(solid[7] or 0), 0, math.rad(solid[8] or 0))
+		item.CanQuery = i ~= 2
+	end
+	local from, to, count = Decks.Loft.from, Decks.Loft.to, 8
+	local go, rise = (to - from) / count, top / count
+	for i = 1, count do
+		part(below, "LoftStep", from + (i - 0.5) * go, i * rise / 2, Decks.Loft.lane / 2, go, i * rise, Decks.Loft.lane - 0.3, if i % 2 == 0 then STEEL else STEEL:Lerp(DARK, 0.25), metal)
+	end
+	local yellow = Color3.fromHex("FFC95C")
+	for i = 0, 3 do
+		local x = from + 0.4 + (to - from - 0.8) * i / 3
+		part(below, "LoftRail", x, (x - from) / (to - from) * top + 1.7, 5.9, 0.3, 3.6, 0.3, yellow, loose)
+	end
+	for _, high in { 1.9, 3.4 } do
+		local bar = part(below, "LoftRail", (from + to) / 2, top / 2 + high, 5.9, math.sqrt((to - from) ^ 2 + top ^ 2), 0.3, 0.3, yellow, loose)
+		bar.CFrame *= CFrame.Angles(0, 0, math.atan2(top, to - from))
+	end
+	Decks.fall(above, (at * CFrame.new(6, 0, 5.5)).Position, 12)
+end
+
 -- lamps: share of the usual lamps that still work. sealed: nobody may jump over the walls. slick: freshly mopped.
 export type Options = { lamps: number?, sealed: boolean?, slick: boolean?, finds: { string }? }
 
@@ -136,6 +212,7 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 	local want: Options = options or {}
 	local working = want.lamps or 1
 	local plan: Layout.Plan = Secrets.add(Layout.plan(seed), Layout, want.finds, seed)
+	local upstairs = Decks.loft(plan, Layout, seed) -- nil in the few shops without a free wall
 	local dressed = ShopDress.Load()
 	local folder = Instance.new("Folder")
 	folder.Name = "ContractMap"
@@ -308,7 +385,13 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 	for i, thing in plan.things do
 		local home = Instance.new("Folder")
 		home.Name, home.Parent, homes[i] = "Thing", places[thing.room], home
+		if thing.kind == "Loft" or thing.kind == "LoftStairs" then
+			continue -- built below
+		end
 		block(home, thing.kind, Vector3.new(thing.w, thing.h, thing.d), Vector3.new(thing.x, thing.h / 2 - 0.1, thing.z), CORES[thing.kind], { Transparency = if dressed then 1 else 0, CastShadow = not dressed })
+	end
+	if upstairs then
+		loft(upstairs, homes, threshold, block, dressed)
 	end
 	if dressed then
 		ShopDress.Build({ plan = plan, places = places, homes = homes, shell = shell, threshold = threshold, random = Random.new(seed + 23), roof = ROOF, floor = -0.1 }, exits)
@@ -324,6 +407,9 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		table.insert(loot, Vector3.new(spot.x, 1.1, spot.z))
 	end
 	return {
+		upper = if upstairs then Decks.loftLoot(upstairs) else {}, worth = Decks.worth, deck = function(x: number, z: number, y: number): number?
+			return Decks.level(plan, x, z, y)
+		end,
 		folder = folder, place = place, loot = loot, plan = plan, layout = Layout, homes = homes, roofs = { roof }, top = ROOF,
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },

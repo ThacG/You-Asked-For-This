@@ -9,7 +9,8 @@ Train.Row = { speed = RunConfig.Speed.Walk, short = 4, reach = 12, again = 0.8, 
 
 export type Engine = { x: number, z: number, dx: number, dz: number, follow: number? } -- dx, dz: where it looks
 -- open: may it be here? The doorway of the capsule counts. inside: is this in the capsule?
-export type World = { open: (number, number) -> boolean, inside: (number, number) -> boolean }
+export type World = { open: (number, number) -> boolean, inside: (number, number) -> boolean, through: ((number, number) -> number?)? }
+-- through: in the opening at the end of some stairs, how much further along Z it is from there on, see Grid.through
 
 function Train.new(x: number, z: number): Engine
 	return { x = x, z = z, dx = 0, dz = 1, follow = nil }
@@ -50,6 +51,11 @@ function Train.step(train: Engine, world: World, tx: number, tz: number, dt: num
 			return "Bump"
 		end
 		train.x, train.z = x, z
+		local over = world.through and world.through(x, z) or 0
+		if over ~= 0 then
+			train.z += over -- down the stairs or up, and from there it looks again
+			return nil
+		end
 	end
 	return nil
 end

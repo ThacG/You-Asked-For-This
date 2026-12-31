@@ -19,6 +19,7 @@ local Outdoors = require(script.Parent.Outdoors)
 local Rock = require(script.Parent.Rock)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
+local Storeys = require(script.Parent.Parent.Storeys)
 local Styles = require(script.Parent.Styles)
 local Themes = require(script.Parent.Parent.Backrooms.Themes)
 
@@ -116,7 +117,7 @@ local function wayOut(plan: Maze.Plan): { [number]: any }
 	return exits
 end
 
-export type Options = { lamps: number?, sealed: boolean?, slick: boolean?, finds: { string }? }
+export type Options = { lamps: number?, sealed: boolean?, slick: boolean?, finds: { string }?, flat: boolean? } -- flat: only the ground floor, for something that is too big for a ceiling
 
 function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: string): any
 	if Lands.List[id] then -- no rooms at all
@@ -139,17 +140,66 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	local plain = Halls.List[id] ~= nil and not RunService:IsStudio() and not Halls.ready(ShopDress.Has, id)
 	local layout: any = if theme then Maze.of(id, plain) else Maze
 	theme = if plain then layout.Theme else theme
-	local plan: Maze.Plan = Secrets.add(layout.plan(seed), layout, want.finds, seed)
+	local plan: Maze.Plan = Secrets.add(Storeys.add(layout.plan(seed), layout, id, seed, want.flat), layout, want.finds, seed)
 	local random, lit = Random.new(seed + 23), Random.new(seed + 11)
 	local folder = Instance.new("Folder")
 	folder.Name = "ContractMap"
 	folder:SetAttribute("Seed", plan.seed)
 	folder:SetAttribute("Place", id)
 	folder:SetAttribute("Mood", style.mood) -- clients set the light, see MoodController
+	-- Every storey lies further along Z in map space, see Storeys. Here it goes above or below the others.
+	local levels: { number } = (plan :: any).storeys or { 0 }
+	local UPPER = math.max(LAMPS, if want.sealed then FLOAT else 0) -- the walls of the other storeys
+	local base: { number } = { 0 }
+	for i = 2, #levels do
+		base[i] = if levels[i] < 0 then base[i - 1] - UPPER - (if style.rock then 8 else 2) elseif i == 2 then ROOF + 2 else base[i - 1] + UPPER + 2
+	end
+	local function high(z: number): number
+		return if Storeys.of(z) == 0 then HIGH else UPPER
+	end
+	local stairs: { Storeys.Stair } = (plan :: any).stairs or {}
+	local cells: { { [string]: boolean } } = {} -- where each storey has rooms
+	for _, room in plan.rooms do
+		local k = Storeys.of(room.box.z) + 1
+		cells[k] = cells[k] or {}
+		for c = room.c, if room.kind == "Stairs" then 0 else room.c + room.w - 1 do
+			for r = room.r, room.r + room.h - 1 do
+				cells[k][`{c},{r - (k - 1) * 10}`] = true
+			end
+		end
+	end
+	local function covered(storey: number, x: number, z: number): boolean -- does that storey, 1 for the ground, have a room at this point of the ground plan
+		for _, off in { { 0.6, 0.6 }, { -0.6, 0.6 }, { 0.6, -0.6 }, { -0.6, -0.6 } } do
+			if cells[storey] and cells[storey][`{math.floor((x + off[1] + Maze.Half) / Maze.Cell) + 1},{math.floor((z + off[2]) / Maze.Cell) + 1}`] then
+				return true
+			end
+		end
+		return false
+	end
+	local function well(storey: number, x: number, z: number): boolean -- is there a stairwell that begins on that storey
+		for _, stair in stairs do
+			local halfX, halfZ = if stair.dx ~= 0 then 20 else Storeys.Wide / 2 + 0.5, if stair.dx ~= 0 then Storeys.Wide / 2 + 0.5 else 20
+			if stair.from == storey - 1 and math.abs(x - stair.x) <= halfX and math.abs(z + stair.from * Storeys.Shift - stair.z) <= halfZ then
+				return true
+			end
+		end
+		return false
+	end
+	local function rise(x: number, z: number): number -- how high the ground is there, over the floor of the storey the point is on
+		for _, stair in stairs do
+			local share = if Storeys.of(z) == stair.from then Storeys.rise(stair, x, z) else nil
+			if share then
+				return share * (base[stair.to + 1] - base[stair.from + 1])
+			end
+		end
+		return 0
+	end
 	local function place(at: Vector3): CFrame
-		return threshold * CFrame.new(-at.X, at.Y, at.Z)
+		local k = Storeys.of(at.Z)
+		return threshold * CFrame.new(-at.X, at.Y + base[k + 1], at.Z - k * Storeys.Shift)
 	end
 	folder:SetAttribute("FloorY", place(Vector3.new(0, -0.1, 0)).Y) -- for whatever clients put on the ground
+	folder:SetAttribute("Bases", if #levels > 1 then table.concat(base, " ") else nil) -- how high the storeys are, for water on every floor
 	folder:SetAttribute("Middle", place(Vector3.new(0, 0, Maze.Half)))
 	local function group(name: string): Folder
 		local item = Instance.new("Folder")
@@ -190,6 +240,18 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		local box = room.box
 		local home = group(room.kind)
 		places[room.id] = home
+		if room.kind == "Stairs" then
+			continue
+		end
+		local tall = high(box.z)
+		local ROOF, HIGH = if Storeys.of(box.z) == 0 then ROOF else UPPER, tall
+		-- Lights go through floors, so they stay short where somebody walks underneath.
+		local under = false
+		for k in levels do
+			local x, z = box.x, box.z - Storeys.of(box.z) * Storeys.Shift
+			under = under or (base[k] < base[Storeys.of(box.z) + 1] and covered(k, x, z))
+		end
+		local REACH = if under then LAMPS * 1.35 else LAMPS * 3
 		if not lake or lake.room ~= room.id then -- the bed of a lake is terrain
 			ground(block(home, "Floor", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, -0.6, box.z), if style.soft then TRIM else FLOOR, { Material = if style.soft then Enum.Material.Fabric else Enum.Material.SmoothPlastic }))
 		end
@@ -201,7 +263,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			hall = lobby
 			continue
 		elseif back and Halls.List[id] then
-			hall = HallBuild.Build(home, box, back, HIGH, { place = place, block = block, paper = paper }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING }, id)
+			hall = HallBuild.Build(home, box, back, HIGH, { place = place, block = block, paper = paper, ground = ground }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING }, id)
 			if hall.ceiling then
 				cover(hall.ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
 				table.insert(roofs, hall.ceiling)
@@ -216,7 +278,17 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			ceiling.Transparency, ceiling.CanQuery = 1, false
 		else
 			cover(ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
-			table.insert(roofs, ceiling)
+			local over = Storeys.of(box.z) > 0
+			for k = 2, #levels do
+				for x = box.x - box.w / 2 + 20, box.x + box.w / 2, 40 do
+					for z = box.z - box.d / 2 + 20, box.z + box.d / 2, 40 do
+						over = over or covered(k, x, z)
+					end
+				end
+			end
+			if not over then -- nobody breaks a ceiling with a floor on it
+				table.insert(roofs, ceiling)
+			end
 		end
 		-- Every 40 studs have four lamps in the ceiling, and at most one of them still works. A chair always gets it.
 		for column = 0, room.w - 1 do
@@ -253,7 +325,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 					end
 					if faint then -- glows, but hardly lights the floor
 						local light = Instance.new("SurfaceLight")
-						light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, LAMPS * 2, 130, 0.7, GLOW, false, panel
+						light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, math.min(REACH, LAMPS * 2), 130, 0.7, GLOW, false, panel
 						panel:SetAttribute("Off", if style.off then DEAD else nil)
 						panel:SetAttribute("State", if lit:NextNumber() < 0.2 then "Flicker" else "On")
 						CollectionService:AddTag(panel, "ShopLamp")
@@ -270,7 +342,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 					light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 36, 1.5, Color3.fromHex("FFC387"), false, lamp
 				else
 					local light = Instance.new("SurfaceLight")
-					light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, LAMPS * 3, 140, 1.5, GLOW, false, lamp
+					light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, REACH, 140, if under then 2.2 else 1.5, GLOW, false, lamp
 				end
 				lamp:SetAttribute("State", state)
 				lamp:SetAttribute("Off", if style.off then DEAD else nil)
@@ -282,6 +354,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	-- Walls with a skirting board. Loose walls inside the rooms are the same, so nobody can tell them apart.
 	local function wall(parent: Instance, rect: Maze.Rect, tall: number?): Part
 		local high = tall or HIGH
+		local HIGH, ROOF = if rect.z > 390 then UPPER else HIGH, if rect.z > 390 then UPPER else ROOF
 		local alongX = rect.w >= rect.d
 		local part = block(parent, "Wall", Vector3.new(rect.w, high, rect.d), Vector3.new(rect.x, high / 2 - 0.1, rect.z), EDGE)
 		paper(part, alongX, high)
@@ -297,7 +370,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		return part
 	end
 	for _, rect in plan.walls do
-		wall(shell, rect, if rect.z < 0 then DOCK else HIGH)
+		if not (rect :: any).well then
+			wall(shell, rect, if rect.z < 0 then DOCK else high(rect.z))
+		end
 	end
 	local tops: { any } = {} -- what stands on the walls where there is no roof. Each is a Thing of its own, so it can be knocked off.
 	for _, rect in if style.tops then plan.walls else {} do
@@ -319,7 +394,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	block(shell, "Lid", Vector3.new(Maze.Half * 2 + 2, 1, niche.d + 2), Vector3.new(0, 40, -niche.d / 2), WALL, { Transparency = 1, CanQuery = false, CastShadow = false })
 
 	for _, link in plan.links do
-		local from, alongX = (OPEN :: any)[link.kind], link.along == "X"
+		local from, alongX, HIGH = (OPEN :: any)[link.kind], link.along == "X", high(link.z)
 		paper(block(shell, "Lintel", flat(alongX, link.width, HIGH - from, 1), Vector3.new(link.x, (from + HIGH) / 2 - 0.1, link.z), EDGE), alongX)
 		if HIGH > LAMPS and not style.rock then
 			block(shell, "Beam", flat(alongX, link.width, 0.8, 1.4), Vector3.new(link.x, LAMPS, link.z), TRIM, LOOSE)
@@ -338,13 +413,86 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		end
 	end
 
+	-- The stairwells: two tall walls, a ceiling over the upper end, a ramp to walk on and a flight of stairs over it.
+	for _, stair in stairs do
+		local home, room = places[stair.room], plan.rooms[stair.room]
+		local from, to = base[stair.from + 1], base[stair.to + 1]
+		local z0, alongX = stair.z - stair.from * Storeys.Shift, stair.dx == 0
+		local highFrom, highTo = high(room.box.z), if stair.to == 0 then HIGH else UPPER
+		local low, top = math.min(from, to), math.max(from + highFrom, to + highTo)
+		local WIDE = Storeys.Wide
+		-- along: from the middle towards the end, aside: to one side
+		local function put(name: string, wide: number, tall: number, long: number, aside: number, y: number, along: number, color: Color3, props: { [string]: any }?): Part
+			local part = Instance.new("Part")
+			part.Name, part.Anchored, part.Material, part.Color = name, true, Enum.Material.SmoothPlastic, color
+			part.Size = if alongX then Vector3.new(wide, tall, long) else Vector3.new(long, tall, wide)
+			part.CFrame = threshold * CFrame.new(-(stair.x + stair.dx * along + stair.dz * aside), y, z0 + stair.dz * along + stair.dx * aside)
+			for key, value in props or {} :: { [string]: any } do
+				(part :: any)[key] = value
+			end
+			part.Parent = home
+			return part
+		end
+		for _, side in { -1, 1 } do
+			local part = put("Wall", 1, top - low, 39, side * (WIDE + 1) / 2, (top + low) / 2 - 0.1, 0, EDGE)
+			paper(part, not alongX, top - low)
+			if not style.rock then -- a line that climbs with the steps
+				local long = math.sqrt(32 ^ 2 + (to - from) ^ 2)
+				local rail = put("Rail", 0.3, 0.9, long, side * (WIDE / 2 - 0.1), (from + to) / 2 + 3.4, 0, TRIM, LOOSE)
+				rail.CFrame *= if alongX then CFrame.Angles(-math.atan2(to - from, 32) * stair.dz, 0, 0) else CFrame.Angles(0, 0, -math.atan2(to - from, 32) * stair.dx)
+			end
+		end
+		-- Both ends are walls already where a storey has its room there. What is left over them is closed here.
+		local function fill(along: number, gaps: { { number } })
+			table.sort(gaps, function(a, b)
+				return a[1] < b[1]
+			end)
+			local at = low
+			table.insert(gaps, { top, top })
+			for _, gap in gaps do
+				if gap[1] - at > 0.3 then
+					paper(put("Wall", WIDE, gap[1] - at, 1, 0, (gap[1] + at) / 2 - 0.1, along, EDGE), alongX, gap[1] - at)
+				end
+				at = math.max(at, gap[2])
+			end
+		end
+		fill(-20, { { from, from + highFrom } })
+		fill(20, if stair.solid then { { to, to + highTo } } else { { to, to + highTo }, { from, from + highFrom } })
+		cover(put("Ceiling", WIDE + 2, 1, 40, 0, top + 0.4, 0, CEILING, { CastShadow = false }), style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
+		for _, one in { { -18, from }, { 18, to } } do
+			ground(put("Floor", WIDE, 1, 4, 0, one[2] - 0.6, one[1], FLOOR))
+		end
+		local flight = `Flight{if id == "Cavern" then "Mine" else id}`
+		local ready = ShopDress.Has(flight)
+		local ramp = put("Ramp", WIDE, 1, math.sqrt(32 ^ 2 + (to - from) ^ 2) + 0.6, 0, (from + to) / 2, 0, if ready then EDGE else TRIM, { Transparency = if ready then 1 else 0, CastShadow = not ready })
+		ramp.CFrame *= if alongX then CFrame.Angles(-math.atan2(to - from, 32) * stair.dz, 0, 0) else CFrame.Angles(0, 0, -math.atan2(to - from, 32) * stair.dx)
+		ramp.CFrame *= CFrame.new(0, -0.5 + (if ready then 0.3 else 0), 0)
+		if ready then -- its lowest step looks along +Z
+			local way = if to > from then -1 else 1
+			ShopDress.Put(home, flight, threshold * CFrame.new(-stair.x, low - 0.1, z0) * CFrame.Angles(0, math.atan2(-stair.dx * way, stair.dz * way), 0), Vector3.new(1, math.abs(to - from) / 18, 1))
+		end
+		for _, one in { { -8, from + math.max(0, to - from) * 0.25 + LAMPS * 0.8 }, { 12, to + math.max(0, from - to) * 0.2 + LAMPS * 0.8 } } do
+			local lamp = put("Lamp", 1.2, 0.5, 4, 0, math.min(one[2], top - 0.4), one[1], GLOW, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
+			put("Rod", 0.18, top - lamp.Position.Y + threshold.Y, 0.18, 0, (top + lamp.Position.Y - threshold.Y) / 2, one[1], GONE, LOOSE)
+			local light = Instance.new("PointLight")
+			light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 24, 1.1, GLOW, false, lamp
+			lamp:SetAttribute("State", "On")
+			lamp:SetAttribute("Off", if style.off then DEAD else nil)
+			CollectionService:AddTag(lamp, "ShopLamp")
+		end
+		local plate = put("Exit", 7, 1.5, 0.3, 0, if style.rock then from + 8.6 else from + math.min(OPEN.Wide + 1.1, high(stair.z) - 0.95), if style.rock then -18.4 else -20.8, TRIM, LOOSE) -- rock grows over whatever hangs in front of it
+		for _, face in if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right } do
+			sign(plate, face, if to > from then "UPSTAIRS" else "DOWNSTAIRS", PAPER)
+		end
+	end
+
 	-- Mint over a doorway means this way out, as everywhere. Some signs have been taken down.
 	for id, link in wayOut(plan) do
 		local room = plan.rooms[id]
 		if room.wide and random:NextNumber() > SIGNS then
 			continue
 		end
-		local alongX, from = link.along == "X", (OPEN :: any)[link.kind]
+		local alongX, from, HIGH = link.along == "X", (OPEN :: any)[link.kind], high(link.z)
 		local toRoom = if alongX then Vector3.new(0, 0, math.sign(room.box.z - link.z)) else Vector3.new(math.sign(room.box.x - link.x), 0, 0)
 		local plate = block(places[id], "Exit", flat(alongX, 5, 1.3, 0.3), Vector3.new(link.x, from + math.min(HIGH - from, 2) / 2 - 0.1, link.z) + toRoom * 0.75, INK, LOOSE)
 		keep(Vector3.new(link.x, from + 1, link.z) + toRoom * 3, 4.5)
@@ -359,7 +507,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			local alongX = link.along == "X"
 			for from, to in { [link.a] = link.b, [link.b] = link.a } do
 				local here, there = plan.rooms[from], plan.rooms[to]
-				if there.kind ~= "Corridor" and to ~= 1 then
+				if there.kind ~= "Corridor" and there.kind ~= "Stairs" and here.kind ~= "Stairs" and to ~= 1 then
 					local out = if alongX then Vector3.new(0, 0, math.sign(here.box.z - link.z)) else Vector3.new(math.sign(here.box.x - link.x), 0, 0)
 					if out.Magnitude < 0.5 then -- a long room: ask on which side of the wall it lies
 						continue
@@ -467,7 +615,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 
 	-- Water that nobody mopped up. Only a stain, nobody slips on it.
 	for _, room in plan.rooms do
-		if room.wide and room.id > 1 and random:NextNumber() < (style.puddles or 0) then
+		if room.wide and room.id > 1 and room.kind ~= "Stairs" and random:NextNumber() < (style.puddles or 0) then
 			local x, z = room.box.x + random:NextInteger(-9, 9), room.box.z + random:NextInteger(-9, 9)
 			local clear = true
 			for _, list in { plan.things, plan.walls } :: { { any } } do
@@ -543,7 +691,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 
 	-- A few things on long walls.
 	for _, rect in plan.walls do
-		if rect.z > 1 and math.max(rect.w, rect.d) >= 20 and random:NextNumber() < (style.full or if theme then 0.4 else 0.22) then
+		if rect.z > 1 and not (rect :: any).well and math.max(rect.w, rect.d) >= 20 and random:NextNumber() < (style.full or if theme then 0.4 else 0.22) then
 			local alongX, side = rect.w > rect.d, if random:NextInteger(0, 1) == 1 then 1 else -1
 			local name = style.hang[random:NextInteger(1, #style.hang)]
 			local off = random:NextNumber(-0.3, 0.3) * math.max(rect.w, rect.d)
@@ -583,14 +731,28 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	local cave: Rock.Cave?
 	if style.rock then
 		keep(Vector3.new(20, 6.2, Maze.Cell - 3), 8)
-		local made = Rock.Build(threshold, plan, HIGH, OPEN :: any, clear)
+		local cavern = table.clone(plan) :: any -- the rock is only around the caves, a mine below them has walls
+		for _, name in { "rooms", "walls", "links", "things" } do
+			cavern[name] = {}
+			for i, one in (plan :: any)[name] do
+				local z = if name == "rooms" then one.box.z else one.z
+				if z < 390 and not one.well then
+					cavern[name][if name == "rooms" then i else #cavern[name] + 1] = one
+				end
+			end
+		end
+		local made = Rock.Build(threshold, cavern, HIGH, OPEN :: any, clear)
+		for _, stair in stairs do -- the way down goes through it
+			local deep = base[stair.to + 1]
+			workspace.Terrain:FillBlock(threshold * CFrame.new(-stair.x, (deep + HIGH) / 2, stair.z), Vector3.new(if stair.dx == 0 then 20 else 40, HIGH - deep + 2, if stair.dx == 0 then 40 else 20), Enum.Material.Air)
+		end
 		cave = made
 		folder.Destroying:Once(function()
 			workspace.Terrain:Clear()
 		end)
 		-- Dripstones, the ones of the floor turned over. They hang where the vault is high enough.
-		for _, room in plan.rooms do
-			for x = room.box.x - room.box.w / 2 + 5, room.box.x + room.box.w / 2, 10 do
+		for _, room in cavern.rooms do
+			for x = if room.kind == "Stairs" then math.huge else room.box.x - room.box.w / 2 + 5, room.box.x + room.box.w / 2, 10 do
 				for z = room.box.z - room.box.d / 2 + 5, room.box.z + room.box.d / 2, 10 do
 					local px, pz = x + random:NextNumber(-3.5, 3.5), z + random:NextNumber(-3.5, 3.5)
 					local top, long = made.roof(px, pz), random:NextNumber(0.7, 1.25)
@@ -651,14 +813,30 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	if hall then
 		table.move(hall.loot, 1, #hall.loot, #loot + 1, loot)
 	end
-	Floor.set(if hall then hall.height else nil)
-	if hall then
+	Floor.set(if hall or #levels > 1 then function(x: number, z: number): number
+		local k = Storeys.of(z)
+		return base[k + 1] + rise(x, z) + (if k == 0 and hall and hall.height then hall.height(x, z) else 0)
+	end else nil, if #levels > 1 then function(x: number, z: number, y: number): number
+		local best = nil :: number?
+		for k = 1, #levels do -- the highest floor that is not over somebody's head
+			if y >= base[k] - 0.5 and (k == 1 or covered(k, x, z) or well(k, x, z)) and (not best or base[k] > base[best]) then
+				best = k
+			end
+		end
+		return ((best or 1) - 1) * Storeys.Shift
+	end else nil, if #levels > 1 then function(z: number): number
+		return base[Storeys.of(z) + 1]
+	end else nil)
+	if hall or #levels > 1 then
 		folder.Destroying:Once(function()
 			Floor.set(nil)
 		end)
 	end
 	return {
-		folder = folder, place = place, loot = loot, plan = plan, layout = layout, homes = homes, roofs = roofs, tops = tops, open = style.tops ~= nil, top = HIGH,
+		-- For whoever stands or lies there, so on stairs it follows the steps.
+		folder = folder, place = if #stairs == 0 then place else function(at: Vector3): CFrame
+			return place(at + Vector3.yAxis * rise(at.X, at.Z))
+		end, loot = loot, plan = plan, layout = layout, homes = homes, roofs = roofs, tops = tops, open = style.tops ~= nil, top = HIGH,
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		carve = if cave then cave.carve else nil,

@@ -28,6 +28,7 @@ local RunText = require(game:GetService("ReplicatedStorage").Run.RunText)
 local Sizes = require(script.Parent.Parent.Creatures.Sizes)
 local Smash = require(script.Parent.Parent.Smash)
 local Stimuli = require(script.Parent.Parent.Creatures.Stimuli)
+local Toughness = require(game:GetService("ReplicatedStorage").Run.Toughness)
 local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
@@ -71,10 +72,7 @@ CreatureService.Loot = nil :: ((number) -> ())? -- set by CurseService: a pirate
 CreatureService.Chest = nil :: Grid.Point? -- where he takes it, for as long as there is room
 local looks: { [Player]: { x: number, z: number, at: number } } = {} -- where their cameras point, for whatever stops when it is looked at
 
-local function toMap(position: Vector3): (number, number)
-	local at = CapsuleService.Threshold:PointToObjectSpace(position)
-	return -at.X, at.Z
-end
+local toMap = Floor.map
 
 local function toWorld(x: number, z: number): Vector3 -- a direction
 	return CapsuleService.Threshold:VectorToWorldSpace(Vector3.new(-x, 0, z))
@@ -412,8 +410,9 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	if odd.slick then -- nobody has grip, so they start, stop and turn badly too
 		prey.push, prey.twist = 45, 6
 	end
+	prey.tough = Toughness.of(target).live -- how fast, how sharp and how long, by the number of what was written
 	local home = world(coop)
-	home.hop = hop
+	home.hop, home.sight = hop, (home.sight or 1) * prey.tough
 	local new: Scene = {
 		map = map, now = 0, noises = noises, open = false, caught = false, held = false, cryAt = 8, twists = table.clone(odd),
 		prey = hatch(target, quarry.brain, prey, home, quarry.tall, map, size or 1), hunters = {}, fakes = {}, hunt = Layout.Hunt or { sight = 1, pace = 1 },
@@ -639,6 +638,7 @@ function CreatureService.Fake(count: number): { Model }
 		local old = scene.prey
 		for _ = 1, count do
 			local mind = old.brain.new(old.mind.x, old.mind.z, math.random(1, 1e6), old.mind.nature)
+			mind.tough = old.mind.tough
 			mind.yaw, mind.known, mind.mode, mind.since, mind.fledAt = old.mind.yaw, table.clone(old.mind.known), "Startle", scene.now, scene.now
 			local fake = hatch(old.name, old.brain, mind, table.clone(old.world), old.tall, scene.map, old.scale)
 			fake.model:SetAttribute("Fake", true)
@@ -1041,7 +1041,8 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 			local before = last[player]
 			local speed = 0
 			if before and clock > before.at then
-				local pace = math.sqrt((x - before.x) ^ 2 + (z - before.z) ^ 2) / (clock - before.at)
+				local wentX, wentZ = Grid.between(before, { x = x, z = z })
+				local pace = math.sqrt(wentX ^ 2 + wentZ ^ 2) / (clock - before.at)
 				speed = (before.speed + math.min(pace, 30)) / 2 -- one lag spike is not a sprint
 			end
 			last[player] = { x = x, z = z, at = clock, speed = speed }
@@ -1146,7 +1147,7 @@ local function events(animal: Animal)
 			local root = player and Body.root(player)
 			if player and root and CreatureService.Hit then
 				local x, z = toMap(root.Position)
-				if CreatureService.Warm(x, z) then
+				if (Floor.up(root.Position) or 0) > 7.5 * math.max(1, animal.scale) or CreatureService.Warm(x, z) then -- not through the floor they stand on, and not into a fire
 					if event[3] == "Pawed" then
 						mind.paw = nil
 					end

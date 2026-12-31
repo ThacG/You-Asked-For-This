@@ -122,6 +122,14 @@ RunText.Locks = {
 } :: { [string]: string }
 
 RunText.Notices = {
+	Clipped = { "CLIPPED", "An attention test. A friend can open it.", "warn" },
+	Unclipped = { "FREE", "A colleague opened it.", "good" },
+	BellRung = { "DING", "That was loud. Sneak over bells.", "warn" },
+	HandDried = { "WHOOSH", "Listen for the hum, or jump over it.", "warn" },
+	Delivery = { "DELIVERY", "Signed for with your head. Watch shadows.", "warn" },
+	Wriggling = { "IT WRIGGLES", "Stand still, or hand it to a friend.", "warn" },
+	Settled = { "IT SETTLED", "Keep going.", "good" },
+	JumpedDown = { "IT JUMPED DOWN", "Pick it up again.", "warn" },
 	BigHead = { "BIG HEAD", "Sneak to get through narrow doors.", "warn" },
 	Hiccups = { "HICCUPS", "Stand still for a moment to stop them.", "warn" },
 	Ribbon = { "TIED TOGETHER", "Stay close. The ribbon pulls.", "warn" },

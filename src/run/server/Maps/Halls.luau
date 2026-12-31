@@ -64,24 +64,55 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 		Build.Label(part, name)
 		return part
 	end
-	local function lamp(spot: Vector3, shine: number, range: number)
-		local bulb = block(home, "Lamp", Vector3.new(1.2, 1.6, 1.2), spot, colors.glow, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
+	-- A cell front, and its door, which is a model of its own on the same foot.
+	local function cell(parent: Instance, foot: Vector3, face: Vector3)
+		thing(parent, "CellFront", Vector3.new(13, 12, 2), foot, face, ORANGE)
+		if ShopDress.Has("Door") then
+			ShopDress.Put(parent, "Door", place(foot) * look(face), nil, true)
+		end
+	end
+	-- wall: the way a wall looks that this lamp hangs on. In the mansion it is a candle holder.
+	local function lamp(spot: Vector3, shine: number, range: number, wall: Vector3?)
+		if wall and id ~= "Mansion" then -- a plate on the wall, a frame and the light in it
+			loose(home, "LampPlate", size(2.6, 3.2, 0.4, wall), spot - wall * 0.7, colors.trim)
+			loose(home, "LampCap", size(2.2, 0.4, 1.4, wall), spot + Vector3.yAxis * 1.1 - wall * 0.1, colors.trim)
+			loose(home, "LampCap", size(2.2, 0.4, 1.4, wall), spot - Vector3.yAxis * 1.1 - wall * 0.1, colors.trim)
+		end
+		local bulb = block(home, "Lamp", if wall and id ~= "Mansion" then size(1.6, 1.8, 0.9, wall) else Vector3.new(1.2, 1.6, 1.2), spot, colors.glow, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
 		local light = Instance.new("PointLight")
-		light.Name, light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = "SurfaceLight", range, shine, day, false, bulb
+		light.Name, light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = "SurfaceLight", range, shine * (if id == "Hospital" then 0.65 elseif id == "School" then 0.65 else 1), day, false, bulb
 		bulb:SetAttribute("State", "On")
 		CollectionService:AddTag(bulb, "ShopLamp")
+		if id == "Mansion" and ShopDress.Has("WallCandle") then
+			bulb.Transparency = 1 -- candles and the windows give the light there
+		end
+		if wall and id == "Mansion" and ShopDress.Has("WallCandle") then
+			ShopDress.Put(home, "WallCandle", place(spot - wall * 0.9 - Vector3.yAxis) * look(wall), Vector3.one * 1.8, true)
+		end
 	end
 
 	for i, face in { way, -way, along, -along } do
 		local out = at(0, 0, 40) - face * 40
 		local wall = block(home, "Wall", size(80, TALL - low, 1, face), out + Vector3.yAxis * ((TALL + low) / 2 - 0.1), colors.edge, { CastShadow = false })
 		paper(wall, math.abs(face.Z) > 0.5, TALL - low)
+		if id == "Station" and face == way then -- nothing hangs in front of the glass, and the planet throws its own light
+			local shine = Instance.new("PointLight")
+			shine.Color, shine.Range, shine.Brightness, shine.Shadows = Color3.fromHex("FF9FA8"), 50, 1.2, false
+			local glow = loose(home, "PlanetLight", Vector3.one, at(-20, 28, 9), day)
+			glow.Transparency = 1
+			shine.Parent = glow
+			continue
+		end
 		block(home, "Ledge", size(80, 0.9, 2, face), out + face + Vector3.yAxis * (low - 0.4), colors.trim, LOOSE)
 		local right = if i <= 2 then along else way
 		for _, u in { -26, 26 } do
-			lamp(out + face * 1.4 + right * u + Vector3.yAxis * 24, 1.1, 46)
-			lamp(out + face * 1.4 + right * u * 0.6 + Vector3.yAxis * 38, 0.7, 40)
+			lamp(out + face * 1.4 + right * u + Vector3.yAxis * 24, 1.1, 46, face)
+			lamp(out + face * 1.4 + right * u * 0.6 + Vector3.yAxis * 38, 0.7, 40, if id == "Mansion" then nil else face)
 		end
+	end
+
+	if id ~= "Hospital" and id ~= "Mansion" then
+		lamp(at(0, TALL - 1, 40), 0.9, 60)
 	end
 
 	-- What the mansion's rule lights and puts out, and the eyes of its portraits. See HallActs.
@@ -103,7 +134,12 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 				local one = Instance.new("Folder")
 				one.Name, one.Parent = "Thing", home
 				local spot = at(su, TALL, sv)
-				thing(one, "GlassDome", Vector3.new(40, 16, 40), spot, way, Color3.fromHex("CFEFF7"))
+				if ShopDress.Has("GlassDome") then -- one quarter, turned so that the four make a round dome
+					local quarter = if sv == 20 then (if su < 0 then 0 else 1) else (if su > 0 then 2 else 3)
+					ShopDress.Put(one, "GlassDome", place(spot) * look(way) * CFrame.Angles(0, quarter * math.pi / 2, 0), nil, true)
+				else
+					thing(one, "GlassDome", Vector3.new(40, 16, 40), spot, way, Color3.fromHex("CFEFF7"))
+				end
 				for _, part in one:GetChildren() do
 					if part:IsA("BasePart") and part.Name == "GlassDome" and part:FindFirstChild("StandIn") then
 						part.Transparency, part.Material = 0.82, Enum.Material.Glass
@@ -120,6 +156,9 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 			loose(copter, "Rotor", size(34, 0.4, 2, way), at(0, TALL + 33, 40), STEEL)
 		end
 		thing(copter, "RescueHelicopter", Vector3.new(22, 14, 40), at(0, TALL + 18, 40), way, RED)
+		if ShopDress.Has("RescueHelicopter") and ShopDress.Has("Rotor") then -- the rotor is a model of its own
+			ShopDress.Put(copter, "Rotor", place(at(0, TALL + 18, 40)) * look(way), nil, true)
+		end
 	else
 		ceiling = block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, TALL + 0.4, box.z), colors.ceiling, { CastShadow = false })
 	end
@@ -128,7 +167,7 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 		-- the second and third floor of the cell block, and high barred windows with the morning behind them
 		for _, y in { GALLERY, GALLERY * 2 } do
 			for _, u in { -32.5, -19.5, -6.5, 6.5, 19.5, 32.5 } do
-				thing(home, "CellFront", Vector3.new(13, 12, 2), at(u, y, 1.6), way, ORANGE)
+				cell(home, at(u, y, 1.6), way)
 			end
 			block(home, "Ledge", size(80, 0.6, 4, way), at(0, y, 2.5), colors.trim, LOOSE)
 		end
@@ -136,15 +175,48 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 			for _, v in { 20, 40, 60 } do
 				local spot = at(side * 39.2, 27, v)
 				thing(home, "BarWindow", Vector3.new(14, 12, 2), spot, along * -side, STEEL)
-				loose(home, "Dawn", size(12, 10, 0.2, along * side), spot + Vector3.yAxis * 6 + along * side * 0.6, day).Material = Enum.Material.Neon
+				loose(home, "Dawn", size(12, 10, 0.2, along * side), spot + Vector3.yAxis * 6 + along * side * 0.2, day).Material = Enum.Material.Neon
 			end
 			thing(home, "HornLamp", Vector3.new(3, 4, 3), at(side * 38.4, 20, 72), along * -side, RED)
 		end
 	elseif id == "School" then
 		thing(home, "ScoreBoard", Vector3.new(12, 7, 2), at(0, 20, 79), -way, Color3.fromHex("2F6B4A"))
+		-- a wooden court with its lines instead of the tiles of the corridors
+		local function lay(name: string, wide: number, deep: number, u: number, v: number, lift: number, color: string): BasePart
+			local part = loose(home, name, size(wide, 0.06, deep, way), at(u, lift, v), Color3.fromHex(color))
+			part.Material = if name == "Court" then Enum.Material.WoodPlanks else Enum.Material.SmoothPlastic
+			return part
+		end
+		local function disc(across: number, lift: number, color: string)
+			local part = lay("CourtLine", 1, 1, 0, 50, lift, color) :: Part
+			part.Shape, part.Size = Enum.PartType.Cylinder, Vector3.new(0.06, across, across)
+			part.CFrame = CFrame.new(part.Position) * CFrame.Angles(0, 0, math.pi / 2)
+		end
+		lay("Court", 77, 57, 0, 50, 0.03, "D08A48").Reflectance = 0.04
+		for _, side in { -1, 1 } do
+			lay("CourtLine", 0.5, 48, side * 30, 50, 0.06, "F4EBD8")
+			lay("CourtLine", 60, 0.5, 0, 50 + side * 24, 0.06, "F4EBD8")
+			lay("CourtKey", 13, 14, side * 23.5, 50, 0.05, "2B3A72")
+			lay("CourtLine", 0.5, 14, side * 17, 50, 0.065, "F4EBD8")
+		end
+		disc(15, 0.055, "F4EBD8")
+		disc(14, 0.065, "D08A48")
+		lay("CourtLine", 0.5, 48, 0, 50, 0.08, "F4EBD8")
 		for _, side in { -1, 1 } do
 			for _, v in { 24, 56 } do
-				loose(home, "Window", size(14, 10, 0.3, along), at(side * 39.3, 28, v), day).Material = Enum.Material.Neon
+				-- the sky of a late afternoon, two rows of three panes in a frame
+				local spot, inside = at(side * 39.3, 28, v), along * -side
+				for i, sky in { "E9C99A", "A9C6D6", "7FA8CC" } do
+					local pane = loose(home, "Window", size(14, 10 / 3 + 0.05, 0.3, along), spot + Vector3.yAxis * (i - 2) * 10 / 3, Color3.fromHex(sky))
+					pane.Material, pane.Reflectance = Enum.Material.SmoothPlastic, 0.05
+				end
+				for _, u in { -7, -7 / 3, 7 / 3, 7 } do
+					loose(home, "WindowFrame", size(0.6, 11, 0.8, along), spot + way * u + inside * 0.3, colors.trim)
+				end
+				for _, y in { -5.2, 0, 5.2 } do
+					loose(home, "WindowFrame", size(14.6, 0.6, 0.7, along), spot + Vector3.yAxis * y + inside * 0.3, colors.trim)
+				end
+				loose(home, "WindowSill", size(15.6, 0.6, 1.8, along), spot - Vector3.yAxis * 5.7 + inside * 0.7, colors.trim)
 			end
 		end
 	elseif id == "Station" then
@@ -159,11 +231,16 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 				loose(home, "Frame", size(0.8, 40, 1, way), foot + along * 10 + Vector3.yAxis * 20, STEEL)
 			end
 		end
-		local planet = loose(home, "Planet", Vector3.one * 14, at(-12, 28, 2.4), Color3.fromHex("D89A5B"))
-		planet.Shape, planet.Material = Enum.PartType.Ball, Enum.Material.Neon
-		loose(home, "Ring", size(24, 0.5, 0.5, way), at(-12, 28, 2.8), Color3.fromHex("F3EBC8")).Material = Enum.Material.Neon
-		for _, spot in { { 14, 36 }, { 22, 30 }, { 30, 38 } } do
-			loose(home, "Rock", Vector3.one * 2.2, at(spot[1], spot[2], 2), STEEL).Material = Enum.Material.Slate
+		if ShopDress.Has("RingPlanet") then -- nearly flat: they stand in the wall, between the panes and the frames
+			ShopDress.Put(home, "RingPlanet", place(at(-20, 28, 0.85)) * look(way), nil, true)
+			ShopDress.Put(home, "SpaceRocks", place(at(20, 30, 0.85)) * look(way), nil, true)
+		else
+			local planet = loose(home, "Planet", Vector3.one * 14, at(-12, 28, 2.4), Color3.fromHex("D89A5B"))
+			planet.Shape, planet.Material = Enum.PartType.Ball, Enum.Material.Neon
+			loose(home, "Ring", size(24, 0.5, 0.5, way), at(-12, 28, 2.8), Color3.fromHex("F3EBC8")).Material = Enum.Material.Neon
+			for _, spot in { { 14, 36 }, { 22, 30 }, { 30, 38 } } do
+				loose(home, "Rock", Vector3.one * 2.2, at(spot[1], spot[2], 2), STEEL).Material = Enum.Material.Slate
+			end
 		end
 		for _, side in { -1, 1 } do
 			for _, v in { 30, 56 } do
@@ -184,9 +261,13 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 			end
 			for _, spot in { { 38.8, 16, 26 }, { 38.8, 10, 70 }, { 28, 10, 79 }, { 33, 18, 1.4 } } do
 				candle(home, at(side * spot[1], spot[2], spot[3]), 30)
+				if ShopDress.Has("WallCandle") then
+					local wall = if spot[1] > 38 then along * -side elseif spot[3] > 70 then -way else way
+					ShopDress.Put(home, "WallCandle", place(at(side * spot[1], spot[2] - 1.4, spot[3]) - wall * 0.7) * look(wall), Vector3.one * 1.3, true)
+				end
 			end
-			-- the rail of the gallery, open where the stairs arrive
-			for _, piece in { { 3.5, 7 }, { 23.65, 13.3 } } do
+			-- the rail of the gallery, open where the stair arrives
+			for _, piece in { { 18.65, 23.3 } } do
 				local u = side * piece[1]
 				if ShopDress.Has("OldRail") then
 					ShopDress.Put(home, "OldRail", place(at(u, GALLERY, DEEP + 0.5)) * look(way), Vector3.new(piece[2] / 10, 1, 1), true)
@@ -194,6 +275,15 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 					loose(home, "Rail", size(piece[2], 0.4, 0.4, way), at(u, GALLERY + 3.6, DEEP + 0.5), colors.trim)
 				end
 			end
+		end
+		-- the arched beams of the old roof, between the windows and the portraits, and the round rug under the chandelier
+		for _, v in { 12.5, 38, 51, 71 } do
+			if ShopDress.Has("OldRib") then
+				ShopDress.Put(home, "OldRib", place(at(0, low + 0.2, v)) * look(way), nil, true)
+			end
+		end
+		if ShopDress.Has("GrandRug") then
+			ShopDress.Put(home, "GrandRug", place(at(0, -0.1, 49)) * look(way), nil, true)
 		end
 		-- six portraits, u, y, v and which way they look. Their eyes follow the loot while the candles are lit.
 		for i, spot in { { -39.3, 17, 19, 1 }, { 39.3, 17, 19, -1 }, { -39.3, 18, 44, 1 }, { 39.3, 18, 44, -1 }, { -33, 14, 79.3, 0 }, { 33, 14, 79.3, 0 } } do
@@ -253,12 +343,16 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 		loose(home, "Cable", Vector3.new(0.4, TALL - fall.high - 14, 0.4), at(fall.u, (TALL + fall.high + 14) / 2, fall.v), BRASS)
 	else
 		thing(heap, "HeartModel", Vector3.new(14, 17, 11), hang, way, Color3.fromHex("E05A5A"))
-		loose(home, "Cable", Vector3.new(0.3, TALL - fall.high - 17, 0.3), at(fall.u, (TALL + fall.high + 17) / 2, fall.v), BRASS)
+		loose(home, "Cable", Vector3.new(0.3, TALL + 13.5 - fall.high - 17, 0.3), at(fall.u, (TALL + 13.5 + fall.high + 17) / 2, fall.v), BRASS) -- up to the eye of the dome
 		heap:SetAttribute("Bounce", true)
 	end
 	CollectionService:AddTag(heap, "HangingWhale")
 	local high = if fall.lever[2] <= Halls.Front then GALLERY else 0
 	local lever = block(home, "FallLever", Vector3.new(1.2, 3, 1.2), at(fall.lever[1], high + 1.5, fall.lever[2]), MINT, { CanCollide = false, CanQuery = false, CastShadow = false })
+	if ShopDress.Has("TowerLever") then -- the same red lever on a post in every hall
+		lever.Transparency = 1
+		ShopDress.Put(lever, "TowerLever", place(at(fall.lever[1], high, fall.lever[2])) * look(way), Vector3.one * 0.7, true)
+	end
 
 	local out: any = {
 		candles = candles, eyes = eyes,
@@ -295,6 +389,7 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 			if main and main.Transparency < 1 and bay then
 				main.Color = colors.edge
 				paper(main, math.abs(way.Z) > 0.5, GALLERY)
+				tools.ground(main)
 			end
 			if bay then
 				local wide = if piece.kind == "SchoolBay" then 17 else 13
@@ -302,14 +397,23 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 				if id == "Mansion" then
 					continue -- its rail is built above, around the stairs
 				elseif id == "Prison" then
-					thing(mine, "CellFront", Vector3.new(13, 12, 2), spot + way * (DEEP / 2 - 0.4), way, ORANGE)
+					cell(mine, spot + way * (DEEP / 2 - 0.4), way)
 				end
-				if id ~= "School" and ShopDress.Has(rail) then
-					ShopDress.Put(mine, rail, place(spot + way * (DEEP / 2 - 0.5) + Vector3.yAxis * GALLERY) * look(way), Vector3.new(wide / 10, 1, 1), true)
+				-- it ends where the stair arrives
+				local u = Halls.from(box, back, piece.x, piece.z)
+				local open = Halls.StairAt - Halls.Wide / 2
+				local near, far = math.abs(u) - wide / 2, math.min(math.abs(u) + wide / 2, open)
+				if far - near < 1 then
+					continue
+				end
+				wide = far - near
+				local edge = at(math.sign(u) * (near + far) / 2, 0, DEEP)
+				if ShopDress.Has(rail) then
+					ShopDress.Put(mine, rail, place(edge + Vector3.yAxis * GALLERY) * look(way), Vector3.new(wide / 10, 1, 1), true)
 				else
-					loose(mine, "Rail", size(wide, 0.4, 0.4, way), spot + way * (DEEP / 2 - 0.5) + Vector3.yAxis * (GALLERY + 3.6), colors.trim)
+					loose(mine, "Rail", size(wide, 0.4, 0.4, way), edge + Vector3.yAxis * (GALLERY + 3.6), colors.trim)
 					for _, k in { -1, 0, 1 } do
-						loose(mine, "Rail", Vector3.new(0.4, 3.6, 0.4), spot + way * (DEEP / 2 - 0.5) + along * k * (wide / 2 - 0.3) + Vector3.yAxis * (GALLERY + 1.8), colors.trim)
+						loose(mine, "Rail", Vector3.new(0.4, 3.6, 0.4), edge + along * k * (wide / 2 - 0.3) + Vector3.yAxis * (GALLERY + 1.8), colors.trim)
 					end
 				end
 			elseif piece.kind == "CandleStand" then
@@ -318,14 +422,17 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 					table.insert(candles, { light = light })
 				end
 			elseif piece.kind == "GrandStair" then
-				-- the clock on the landing and, beside it, the bell pull, which HallActs makes: both go when the stair goes
+				-- the clock on one wing of the landing and, across from it, the bell pull, which HallActs makes: both go when the stair goes
 				out.stair = mine
-				thing(mine, "TallClock", Vector3.new(7, 20, 4), at(0, Halls.Grand.landing, row.bell[2]), way, WOOD)
+				thing(mine, "TallClock", Vector3.new(7, 20, 4), at(-row.bell[1], Halls.Grand.landing, row.bell[2]), way, WOOD)
 			elseif piece.kind == "GuardTower" then
 				out.tower = mine
 				local light = mine:FindFirstChild("Lamp", true)
 				if light then
 					light.Parent = heap
+				end
+				if ShopDress.Has("GuardTower") and ShopDress.Has("Lamp") then -- on the tower's own foot, and it falls on its own
+					ShopDress.Put(heap, "Lamp", place(Vector3.new(piece.x, -0.1, piece.z)) * CFrame.Angles(0, piece.turn or 0, 0), nil, true)
 				end
 			end
 		end

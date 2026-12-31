@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
+local Floor = require(script.Parent.Parent.Floor)
 local CreatureService = require(script.Parent.CreatureService)
 local Shifts = require(script.Parent.Parent.Backrooms.Shifts)
 local SmashService = require(script.Parent.SmashService)
@@ -65,8 +66,8 @@ function ShiftService.Step(clock: number, caught: boolean)
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
 		if root then -- no direction: the server does not know where their camera points
-			local at = CapsuleService.Threshold:PointToObjectSpace(root.Position)
-			table.insert(people, { x = -at.X, z = at.Z })
+			local x, z = Floor.map(root.Position)
+			table.insert(people, { x = x, z = z })
 		end
 	end
 	for _, change in Shifts.step(now.state, clock - now.opened, people, CreatureService.Hunters()) do

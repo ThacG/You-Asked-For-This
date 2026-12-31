@@ -4,6 +4,7 @@
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Candy = require(ReplicatedStorage.Run.Candy)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local ShopDress = require(script.Parent.ShopDress)
 
@@ -28,17 +29,23 @@ function Sweets.build(parent: Instance, threshold: CFrame, feet: number, plan: a
 		local from, to = world(a.x, a.z), world(b.x, b.z)
 		local long = (to - from).Magnitude
 		local flow = block(river, "Chocolate", Vector3.new(12, 0.3, long + 12), CFrame.lookAt((from + to) / 2, to), CHOCOLATE, LOOSE)
-		flow.Reflectance = 0.08
+		flow.Material, flow.Color, flow.Reflectance = Enum.Material.Plastic, Color3.fromHex("4E2611"), 0.05 -- shinier, and the low sun turns it white
 		flow.CFrame *= CFrame.new(0, i % 2 * 0.012, 0) -- where two meet, one lies on the other
 		flow:SetAttribute("Long", long)
 		CollectionService:AddTag(flow, "CandyRiver")
+		for along = 8, long - 4, 17 do -- chocolates that lie along the banks, half in the river
+			local side = if (along // 17 + i) % 2 == 0 then -1 else 1
+			local wide = 2.6 + (along * 7 + i * 5) % 5 * 0.5
+			local lump = block(river, "Praline", Vector3.one * wide, flow.CFrame * CFrame.new(side * (Candy.Half - 0.4), wide * 0.08, long / 2 - along), Color3.fromHex("4A2413"), LOOSE)
+			lump.Shape, lump.Reflectance = Enum.PartType.Ball, 0.06
+		end
 	end
 	for _, deck in plan.bridges do
 		local home = folder("Bridge")
 		local row = Furniture.List.WaferBridge
 		local at = threshold * CFrame.new(-deck.x, feet - 0.25, deck.z)
 		for i, solid in row.solids or {} do
-			block(home, if i == 1 then "Deck" else "Rail", Vector3.new(solid[4], solid[5], solid[6]), at * CFrame.new(solid[1], solid[2], solid[3]), Color3.fromHex(row.color), { Transparency = if ShopDress.Has("WaferBridge") then 1 else 0 })
+			block(home, if solid[4] > 4 then "Deck" else "Rail", Vector3.new(solid[4], solid[5], solid[6]), at * CFrame.new(solid[1], solid[2], solid[3]), Color3.fromHex(row.color), { Transparency = if ShopDress.Has("WaferBridge") then 1 else 0 })
 		end
 		ShopDress.Put(home, "WaferBridge", at)
 		CollectionService:AddTag(home, "CandyBridge")
