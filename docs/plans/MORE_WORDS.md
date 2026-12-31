@@ -26,16 +26,16 @@ Picked on 31 December from the word lists of Survive Your Ideas (about 540 words
 
 | New | Blank | Only this one … |
 | --- | --- | --- |
-| Farm, also barn, tractor, field (**rules work in Studio, models follow**) | Place, open | … has a tractor for the whole crew. Tall corn hides you and the monster alike, and the tractor mows it down |
-| Goose, also duck monster | Monster | … steals. It takes the thing out of your hand, honks so that everything hears it, and runs away with it. Corner it and it drops the thing |
-| Teacher, also principal, mom, grandma | Monster | … only chases who runs. Walk past politely and nothing happens. Whoever is caught sits in detention until somebody signs them out |
-| Scarecrow | Monster | … only moves while its crows are in the air. Loud noises send them up |
-| Balloon | Objective | … lifts you. Whoever holds it jumps high and falls slowly, but it pops when something hits it, and the next one floats somewhere else |
-| Football, also ball | Objective | … cannot be carried. It is kicked and rolls to the capsule, down every slope |
-| Magnet | Objective | … pulls every metal thing in the shop towards whoever holds it |
-| Giant heads | Problem | … makes every head grow with each minute, until doors get narrow |
-| Hiccups | Problem | … makes everybody hop and squeak at their own rhythm, and monsters hear it. Standing still for three seconds stops them for a while |
-| Sticky | Problem | … makes everything you touch stay on you, until you shake it off with a jump |
+| Farm, also barn, tractor, field (**done**) | Place, open | … has a tractor for the whole crew. Tall corn hides you and the monster alike, and the tractor mows it down |
+| Goose, also duck monster (**in the game**) | Monster | … steals. It takes the thing out of your hand, honks so that everything hears it, and runs away with it. Corner it and it drops the thing |
+| Teacher, also principal, mom, grandma (**in the game**) | Monster | … only chases who runs. Walk past politely and nothing happens. Whoever is caught sits in detention until somebody signs them out |
+| Scarecrow (**in the game**) | Monster | … only moves while its crows are in the air. Loud noises send them up |
+| Balloon (**in the game**) | Objective | … lifts you. Whoever holds it jumps high and falls slowly, but it pops when something hits it, and the next one floats somewhere else |
+| Football, also ball (**in the game**) | Objective | … cannot be carried. It is kicked and rolls to the capsule, down every slope |
+| Magnet (**in the game**) | Objective | … pulls every metal thing in the shop towards whoever holds it |
+| Giant heads (**in the game**) | Problem | … makes every head grow with each minute, until doors get narrow |
+| Hiccups (**in the game**) | Problem | … makes everybody hop and squeak at their own rhythm, and monsters hear it. Standing still for three seconds stops them for a while |
+| Sticky (**in the game**) | Problem | … makes everything you touch stay on you, until you shake it off with a jump |
 
 ## Wave 3
 
@@ -43,13 +43,13 @@ Picked on 31 December from the word lists of Survive Your Ideas (about 540 words
 | --- | --- | --- |
 | Arctic, also igloo, christmas, north pole | Place, open | … freezes you slowly. Fires and the crew standing close together keep warm. The ice on the lake cracks under running feet |
 | Hotel | Place | … has a lift that stops at a floor nobody pressed. Room keys open rooms, and one of them is occupied |
-| Snowman | Monster | … grows while it rolls after you, melts at a fire, and stands there as a harmless snowman while you look |
-| Capybara | Monster | … does nothing at all. It lies down exactly where you have to go, and other monsters calm down beside it. Food makes it move |
-| Cat as a monster | Monster | … plays with you. It carries you off, puts you down and catches you again, until something shiny distracts it |
-| Pinata | Objective | … has to be hit until it breaks. Its sweets roll everywhere, and all of them count |
-| Rainbow | Objective | … has two ends, and somebody has to stand at each |
-| Love | Problem | … ties two and two together with a ribbon. Alone it ties you to the thing you carry |
-| Tag | Problem | … makes one of you "it". Monsters prefer that one, and a touch passes it on |
+| Snowman (**in the game**) | Monster | … grows while it rolls after you, melts at a fire, and stands there as a harmless snowman while you look |
+| Capybara (**in the game**) | Monster | … does nothing at all. It lies down exactly where you have to go, and other monsters calm down beside it. Food makes it move |
+| Cat as a monster (**in the game**) | Monster | … plays with you. It carries you off, puts you down and catches you again, until something shiny distracts it |
+| Pinata (**in the game**) | Objective | … has to be hit until it breaks. Its sweets roll everywhere, and all of them count |
+| Rainbow (**in the game**) | Objective | … has two ends, and somebody has to stand at each |
+| Love (**in the game**) | Problem | … ties two and two together with a ribbon. Alone it ties you to the thing you carry |
+| Tag (**in the game**) | Problem | … makes one of you "it". Monsters prefer that one, and a touch passes it on |
 
 ## Later
 
@@ -96,3 +96,61 @@ From the [sheet](../../assets/previews/Concept_Farm_Models1.png), rated 9.2. Wid
 | RailFence, RailFenceLantern | 13.8 x 1.6 x 5 | 800 | They fit together end to end |
 | PigTrough | 11 x 7 x 4 | 3,000 | Two friendly pigs |
 | FarmHillA, FarmHillB | 44 x 20 x 18 | 3,000 | For the edge |
+
+## Arctic in detail
+
+**The feeling:** it is beautiful, it is quiet, and it wants you to stop moving. The warm window over there is all you think about.
+
+The [picture](../../assets/previews/Concept_Arctic_A.png) is rated 9.3, the [models](../../assets/previews/Concept_Arctic_Models1.png) are on their own sheet. Typed as arctic, antarctica, north pole, south pole, igloo, christmas, winter, snow, ice or tundra.
+
+**The ground.** Open land of 8 by 8 squares under northern lights. The lake lies in the middle, 3 by 3 squares with a ragged shore, and the shortest way to most things leads over it. The research station on its hill behind the lake is the landmark. The other zones: igloo village with a big campfire, parcel workshop, snowcat yard, fir wood, ice cliffs. The capsule stands at the near shore.
+
+**The cold** is what the place is about. Everybody has warmth from 100 down to 0.
+
+- In the open it lasts 70 seconds. Being wet doubles the loss.
+- Two people closer than 8 studs lose nothing. This is the reason to stay together. Alone, running halves the loss instead.
+- A fire within 12 studs, an igloo, the workshop, the station and the capsule fill it up in 6 seconds.
+- Below 30 the edge of the screen freezes over and the breath gets thick. That is shown by the picture, a sound and a small thermometer.
+- At 0 somebody is a block of ice: they cannot move for 10 seconds, or until a colleague holds E for 1.5 seconds. It costs 15 health, never the last 15, and they come out with 45 warmth. Hunters take no interest in a block of ice.
+
+**Fires** are the stepping stones. Ten iron fire baskets stand along the paths, half of them out. Lighting one takes 1 second and it burns for 60. The campfire of the village never goes out. Wind blows a basket out when the problem is wind.
+
+**The ice** carries whoever walks or sneaks. Running makes it creak and crack, first a white web, 1.2 seconds later a hole of one square of 10 studs. Everybody within 14 studs hears and sees the web. Big monsters break it with every step, small ones only when they charge. Whoever falls in climbs out at the nearest edge, wet and with 25 warmth, and loses no items. A hunter that falls in is out of the game for 6 seconds. Holes freeze over after 45 seconds. Loot that lay there slides to the edge.
+
+**Hot chocolate:** the workshop pours one cup per person and contract. For 40 seconds the cold does nothing.
+
+**The snowcat** stands in its yard. Its horn wakes everything, its lamps are a warm place for as long as somebody holds the horn. It does not drive, the farm already has a vehicle.
+
+**Safe houses:** two of the igloos and the lower room of the station, each with one narrow way in.
+
+**The edge** is a wall of ice cliffs and icebergs.
+
+**Finds:** a mammoth in a block of ice (15%). A lit basket beside it thaws the block within 25 seconds, and the mammoth thanks you with a treasure and walks off. The end of the northern lights (6%), a curtain of light that reaches the ground: whoever stands in it stays warm for the rest of the contract.
+
+**Items:** Perfect snowball (Roll, common), Icebreaker bell (Loud, uncommon), Bottled northern light (Glow, rare), Fish in an ice block (Heavy, epic), Unmelted snowflake (Fragile, legendary), Undelivered present (Treasure, mythic).
+
+### Models
+
+Width, depth and height in studs. Names in the order of the sheet.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| PolarStation | 62 x 44 x 52 | 20,000 | The landmark. The lower room between the stilts is hollow, 20 x 20 inside with one door of 6 x 8.5 |
+| RadioMast | 10 x 10 x 58 | 3,000 | |
+| BigIgloo | 26 x 30 x 15 | 8,000 | Hollow, safe house, tunnel of 6 x 8.5 in front |
+| ParcelCabin | 38 x 32 x 27 | 8,000 | Hollow, open front of 14 x 12 |
+| SnowCat | 11 x 19 x 11 | 8,000 | |
+| IceHut | 9 x 9 x 11 | 3,000 | |
+| IceCliff | 42 x 20 x 36 | 3,000 | The edge of the map |
+| SnowFir, FestiveFir | 14 x 14 x 26, 16 x 16 x 30 | 3,000 | |
+| IceBerg | 26 x 22 x 24 | 3,000 | |
+| IronBrazier | 4 x 4 x 5 | 1,500 | The flame belongs to the game |
+| CampRing | 16 x 14 x 3 | 1,500 | |
+| FurSledge | 6 x 13 x 5 | 1,500 | |
+| ParcelBelt | 5 x 18 x 5 | 1,500 | |
+| StripedPole | 2 x 2 x 14 | 800 | |
+| IceFloe | 9 x 7 x 2 | 500 | |
+| ParcelStack | 6 x 5 x 6 | 1,500 | |
+| RopeFence | 10 x 1.5 x 4 | 800 | |
+| SnowRock | 10 x 8 x 6 | 1,500 | |
+| MammothBlock | 13 x 17 x 15 | 8,000 | The mammoth is a part of its own named Mammoth, the block is one named Ice |

@@ -1451,5 +1451,39 @@
    "clean": 9.4
   },
   "stamp": "61c1828ffbfb"
+ },
+ "Concept_Arctic_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "the station is a big detailed build and the open water at the back needs a wall of ice in front of it"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.4,
+   "build": 8.6,
+   "clean": 9.4
+  },
+  "stamp": "1077291c8e94"
+ },
+ "Concept_Arctic_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the mammoth fills its block, so the ice needs a clear part of its own in the game"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.8,
+   "brief": 9.5,
+   "style": 9.3,
+   "design": 9.4,
+   "build": 9.0,
+   "clean": 9.4
+  },
+  "stamp": "fb8cb402e0e4"
  }
 }
