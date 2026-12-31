@@ -75,6 +75,8 @@ return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any,
 					check("same beams again", Gadgets.beams(plan, seed, row.share)[i].link == beam.link)
 				end
 				check("both kinds", low >= 3 and #beams - low >= 3)
+			elseif row.only == "Tractor" then
+				check("every can can be reached", #list == row.least)
 			elseif row.only == "Ceiling" then
 				check("the ceiling needs no gadgets", #list == 0)
 			elseif row.only == "Weightless" then
