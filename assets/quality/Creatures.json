@@ -2526,6 +2526,122 @@
      "stamp": "b250529a192b"
     }
    ]
+  },
+  "LuckyBlock": {
+   "picture": "Concept_Targets5_A.png",
+   "box": [
+    0.09,
+    0.017,
+    0.209,
+    0.253
+   ],
+   "turn": 0,
+   "height": 8,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "square sharp edges where the picture is rounded, blush redder, gloves white and open"
+     ],
+     "stamp": "fb2d2e007002"
+    }
+   ]
+  },
+  "Umbrella": {
+   "picture": "Concept_Targets5_A.png",
+   "box": [
+    0.066,
+    0.254,
+    0.234,
+    0.508
+   ],
+   "turn": 0,
+   "height": 8,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "face sits in the shadow of the canopy and is hidden from above, canopy a little flatter, cheeks missing"
+     ],
+     "stamp": "417cde2dcee0"
+    }
+   ]
+  },
+  "Star": {
+   "picture": "Concept_Targets5_A.png",
+   "box": [
+    0.082,
+    0.514,
+    0.215,
+    0.736
+   ],
+   "turn": 0,
+   "height": 8,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "burnt tips in three clear bands instead of a soft fade, no halo of its own, the light has to come from the game"
+     ],
+     "stamp": "44f56f22bf49"
+    }
+   ]
+  },
+  "Crown": {
+   "picture": "Concept_Targets5_A.png",
+   "box": [
+    0.074,
+    0.74,
+    0.223,
+    0.989
+   ],
+   "turn": 0,
+   "height": 8,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "blue gems opaque, fewer swirls than in the picture, faceted velvet"
+     ],
+     "stamp": "fbbe3a428f08"
+    }
+   ]
   }
  }
 }
