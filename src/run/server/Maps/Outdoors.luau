@@ -311,7 +311,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	local corners: { [string]: { any } } = {}
 	local seen: { { any } } = {}
 	for i, edge in plan.border do
-		if (plan.shore and edge.x * plan.shore.side > plan.shore.line - 35) or (plan.stream and Field.distance(plan.stream, edge.x, edge.z) < 34) then
+		if (plan.shore and edge.x * plan.shore.side > plan.shore.line - 35) or (plan.stream and Field.distance(plan.stream, edge.x, edge.z) < 34) or (land.walled and edge.z > Field.Ring) then
 			continue
 		end
 		seen[#seen + 1] = { i, math.noise(edge.x / 75, edge.z / 75, plan.seed % 89 + 0.5) }
@@ -320,6 +320,19 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		return a[2] > b[2]
 	end)
 	local rocky: { [number]: boolean } = {}
+	-- The ring wall of a castle goes all around its yard, with a tower on every corner. Fir trees look over it.
+	local function wall(kind: string, x: number, z: number, turn: number)
+		local row = Furniture.List[kind]
+		local at = threshold * CFrame.new(-x, FEET + math.min(0, height(x, z)) - 0.3, z) * CFrame.Angles(0, turn, 0)
+		if ShopDress.Has(kind) then
+			ShopDress.Put(shell, kind, at)
+		else
+			block(shell, kind, Vector3.new(row.w, row.h, row.d), at * CFrame.new(0, row.h / 2, 0), Color3.fromHex(row.color), LOOSE)
+		end
+	end
+	for _, side in if land.walled then { -1, 1 } else {} do
+		wall("CornerTower", side * (layout.Half + 2), land.deep * layout.Cell + 2, 0)
+	end
 	for i = 1, math.round(#seen * land.rocks) do
 		rocky[seen[i][1]] = true
 	end
@@ -340,9 +353,16 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			-- The invisible limit continues into the shallows.
 		elseif plan.stream and Field.distance(plan.stream, edge.x, edge.z) < 34 then
 			-- Keep the source and the outlet clear.
+		elseif land.walled and edge.z > Field.Ring then
+			wall("RingWall", edge.x + edge.outX * 4, edge.z + edge.outZ * 4, -angle)
+			for _ = 1, 4 do
+				local off, out = random:NextNumber(-19, 19), random:NextNumber(17, 46)
+				local x, z = edge.x + edge.outX * out + math.abs(edge.outZ) * off, edge.z + edge.outZ * out + math.abs(edge.outX) * off
+				ShopDress.Put(shell, land.foot[random:NextInteger(1, #land.foot)], threshold * CFrame.new(-x, FEET + rise(plan, x, z, beyond(plan, x, z)) - 0.6, z) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0), Vector3.one * random:NextNumber(0.8, 1.2))
+			end
 		elseif rocky[i] then
 			local at = threshold * CFrame.new(-(edge.x + edge.outX * land.reach / 2), FEET + lowest - 0.3, edge.z + edge.outZ * land.reach / 2) * CFrame.Angles(0, -angle, 0)
-			local kind = if plan.stream and i == seen[1][1] then "CaveMouth" else land.edge[random:NextInteger(1, #land.edge)]
+			local kind = if plan.stream and not land.walled and i == seen[1][1] then "CaveMouth" else land.edge[random:NextInteger(1, #land.edge)]
 			ShopDress.Put(shell, kind, at, Vector3.new(1, random:NextNumber(0.65, 1.3), 1))
 		elseif land.rows then
 			for row = 1, land.rows do
@@ -571,6 +591,10 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		local on: BasePart
 		if one.thing then
 			on = homes[one.thing]:FindFirstChild(plan.things[one.thing].kind) :: BasePart
+		elseif one.kind == "Lever" then
+			local at = place(Vector3.new(one.x, FEET + 4.6, one.z)) * face
+			on = block(places[one.room], "Lever", Vector3.new(1.8, 3.4, 1.4), at * CFrame.new(0, 0, 0.7), MINT, { Transparency = if ShopDress.Has("CellLever") then 1 else 0, CanCollide = false, CanQuery = false })
+			ShopDress.Put(on, "CellLever", at, nil, true)
 		else -- a can of fuel. It has no model yet, so it is put together from three parts
 			on = block(group("Can"), "Can", Vector3.new(1.5, 1.9, 0.8), place(Vector3.new(one.x, FEET + 0.95, one.z)) * CFrame.Angles(0, i * 2, 0), Color3.fromHex("F2B92C"), { CanCollide = false, CanTouch = false, CanQuery = false })
 			for n, more in { { 0.8, 0.25, 0.3, 0, 1.2, "3A3A3A" }, { 0.35, 0.5, 0.35, -0.55, 1.1, "C0392B" } } do
@@ -583,6 +607,40 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		CollectionService:AddTag(on, "PlaceGadget")
 		local zone = land.zones[plan.rooms[one.room].kind] -- the houses are no zones
 		gadgets[i] = { part = on, at = one, stand = place(Vector3.new(one.x, 0, one.z) + out * 3) * face, name = if zone then zone.name else "" }
+	end
+
+	-- The gate of a castle. What stops everybody is one block, the grille is for the eyes, and its spikes show under the arch while it is up.
+	-- Clients let it drop and rise, see PlaceController.
+	local function grille(home: Instance, at: CFrame)
+		if ShopDress.Has("GateGrille") then
+			ShopDress.Put(home, "GateGrille", at, nil, true)
+		else
+			for i = -4, 4 do
+				block(home, "Bar", Vector3.new(0.5, 17, 0.5), at * CFrame.new(i * 1.8, 8.5, 0), Color3.fromHex("3C3A3A"), LOOSE)
+			end
+			for i = 1, 4 do
+				block(home, "Bar", Vector3.new(16, 0.6, 0.6), at * CFrame.new(0, i * 3.8, 0), Color3.fromHex("3C3A3A"), LOOSE)
+			end
+		end
+	end
+	local gate: ((Instance, any) -> Instance)?
+	if land.walled then
+		grille(group("GateRaised"), place(Vector3.new(0, FEET + 13.6, Field.Ring)))
+		gate = function(parent: Instance, rect: any): Instance
+			local home = Instance.new("Folder")
+			home.Name = "Gate"
+			local at = place(Vector3.new(rect.x, FEET, rect.z))
+			block(home, "Stop", Vector3.new(rect.w, 17, rect.d), at * CFrame.new(0, 8.5, 0), INK, { Transparency = 1 })
+			grille(home, at)
+			for _, part in home:GetChildren() do
+				if part.Name ~= "Stop" then
+					part.Name = "Bar"
+				end
+			end
+			CollectionService:AddTag(home, "PlaceGate")
+			home.Parent = parent
+			return home
+		end
 	end
 
 	if land.lamp then -- at night a window is orange, by day the same glass is pale
@@ -602,7 +660,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = 12,
-		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters, flatten = flatten,
+		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters, flatten = flatten, gate = gate,
 	}
 end
 

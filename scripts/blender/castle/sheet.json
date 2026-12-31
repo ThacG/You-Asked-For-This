@@ -253,7 +253,7 @@
    "turn": 30,
    "height": 14
   },
-  "CatapultArm": {
+  "BigCatapultArm": {
    "class": "small",
    "most": 1500,
    "hangs": true,

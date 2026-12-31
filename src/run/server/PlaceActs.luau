@@ -296,49 +296,6 @@ return function(tools: any): { [string]: any }
 		end,
 	}
 
-	-- Castle ------------------------------------------------------------------------------------------------------
-
-	acts.Catapults = {
-		action = "Throw loot home", hold = 0.35,
-		load = function(now: any)
-			now.shots = {}
-		end,
-		use = function(now: any, index: number, player: Player)
-			local row, spot = now.row, now.spots[index]
-			if not player:GetAttribute("Holding") then
-				StateService.Tell(player, "NoAmmo")
-				return
-			end
-			local to = now.map.place(Vector3.new(now.random:NextNumber(-row.wide, row.wide), 3, now.random:NextNumber(row.near, row.far))) * CFrame.Angles(0, now.random:NextNumber(0, 6.28), 0)
-			local item = StorageService.Fling(player, to)
-			if not item then
-				StateService.Tell(player, "NoAmmo")
-				return
-			end
-			tools.rest(now, index, row.rest)
-			local thing = now.map.plan.things[spot.at.thing]
-			local starts = workspace:GetServerTimeNow() + 0.35
-			local mark = Instance.new("Configuration") -- clients draw the way it takes
-			mark.Name = "Shot"
-			mark:SetAttribute("Item", item)
-			mark:SetAttribute("From", now.map.place(Vector3.new(thing.x, 7, thing.z)).Position)
-			mark:SetAttribute("Starts", starts)
-			mark.Parent = now.map.folder
-			task.delay(row.flight + 2, mark.Destroy, mark)
-			spot.part:SetAttribute("Fires", starts)
-			table.insert(now.shots, { lands = now.now + 0.35 + row.flight, at = to.Position })
-			StateService.Tell(player, "Flung")
-		end,
-		step = function(now: any, clock: number)
-			for i = #now.shots, 1, -1 do
-				if clock >= now.shots[i].lands then
-					CreatureService.Noise("Clatter", now.shots[i].at, now.row.loud)
-					table.remove(now.shots, i)
-				end
-			end
-		end,
-	}
-
 	-- Cavern ------------------------------------------------------------------------------------------------------
 
 	local function depth(): number

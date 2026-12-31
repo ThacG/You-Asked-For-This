@@ -15,7 +15,7 @@ FOLDER = "doubleg_run"
 SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": "Window/models", "FilmPieces": "Film/models", "ShopPieces": "Shop/models", "SmashPieces": "Smash/models", "OfficePieces": "Office/models",
         "SchoolPieces": "School/models", "HospitalPieces": "Hospital/models", "PrisonPieces": "Prison/models", "MansionPieces": "Mansion/models", "StationPieces": "Station/models", "ForestPieces": "Forest/models", "CityPieces": "City/models", "BeachPieces": "Beach/models", "MuseumPieces": "Museum/models",
         "CircusPieces": "Circus/models", "CastlePieces": "Castle/models", "DesertPieces": "Desert/models",
-        "TownPieces": "Town/models", "GraveyardPieces": "Graveyard/models", "CavernPieces": "Cavern/models", "FarmPieces": "Farm/models"}
+        "TownPieces": "Town/models", "GraveyardPieces": "Graveyard/models", "CavernPieces": "Cavern/models", "FarmPieces": "Farm/models", "KeepPieces": "Keep/models"}
 NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}}          # the castle has a well of that name, see scripts/open_pieces.py
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
 SHINY = ("Metal", "Glass")                                         # everything else is matt, or the sun makes plastic of it

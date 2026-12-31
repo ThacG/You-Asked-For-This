@@ -98,6 +98,7 @@ Furniture.Glows = {
 	CrystalCluster = { "B79CFF", 14, 0.9 }, CrystalGiant = { "B79CFF", 24, 1.2 }, LakeWater = { "3FD0D0", 16, 0.6 },
 	GraveLantern = { "FFB765", 24, 1.3 }, OfferingStone = { "6FF0C0", 12, 0.9 }, Chapel = { "FFC27A", 30, 1 },
 	RailFenceLantern = { "FFB765", 20, 1.1, 5 }, RedBarn = { "FFC27A", 34, 1.1, 12 }, ChickenCoop = { "FFC98A", 14, 0.7, 4, 5 },
+	FireBasket = { "FF9A4A", 26, 1.4, 7 }, Keep = { "FFC27A", 36, 1.2, 12 }, GateHouse = { "FF9A4A", 30, 1.2, 12, -11 }, BlacksmithHouse = { "FF7A3A", 24, 1.4, 6, 6 }, StableRow = { "FFC27A", 20, 0.9, 9, 9 }, CastleStall = { "FFC98A", 14, 0.7, 7, 2 },
 	LanternPost = { "FFC56B", 12, 0.8 }, MushroomRing = { "7CF5C4", 10, 0.6 },
 	DesertTent = { "FFC98A", 20, 1.1 }, MarketStallDesert = { "FFC98A", 18, 0.9 }, MarketStallBlue = { "FFC98A", 18, 0.9 }, PlaneFront = { "FFB870", 26, 1.2 }, PlaneTail = { "FFB870", 20, 0.9 },
 	GemCaseBlue = { "6FC8FF", 14, 1 }, GemCaseRed = { "FF7F8C", 14, 1 }, GemCluster = { "A56BFF", 16, 1.1 }, RocketExhibit = { "FFD9A0", 12, 0.7 }, RingedGlobe = { "9CC4FF", 12, 0.7 }, GoldCoffin = { "FFC56B", 14, 0.8 },
@@ -106,6 +107,8 @@ Furniture.Glows = {
 
 -- What stands inside a safe building of the open places: piece, to the side, to the back, turned by. All of it along the walls.
 Furniture.Inside = {
+	ChapelSmall = { { "CastleBanner", -11, -15.5, 0 }, { "CastleBanner", 11, -15.5, 0 }, { "FireBasket", -10.5, 14, 0 } },
+	CastleKitchen = { { "StackedBarrels", -12, -14.5, 0 }, { "SupplySacks", 13, -15, 0 }, { "StackedBarrels", 14, 12, 90 } },
 	KeepersShed = { { "KeepersBarrow", -14, -11, 25 }, { "GraveLantern", 15, -15, 0 }, { "StoneUrn", 15, -9, 0 }, { "StoneUrn", 11, -15.5, 0 }, { "LeafHeap", -13, 4, 90 } },
 	Mausoleum = { { "OfferingStone", 0, -14.5, 0 }, { "StoneUrn", -8, -15, 0 }, { "StoneUrn", 8, -15, 0 }, { "GraveFlowers", -14.5, -3, 90 }, { "GraveFlowers", 14.5, -3, -90 } },
 } :: { [string]: { { any } } }

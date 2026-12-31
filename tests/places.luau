@@ -37,7 +37,7 @@ return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any,
 				local x, z = one.x + one.outX * 3, one.z + one.outZ * 3
 				check(`{id} can be reached`, foot[math.round(z / 2) * 181 + math.round((x + 180) / 2) + 1] ~= nil)
 				local box = plan.rooms[one.room].box
-				check(`{id} is in its room`, math.abs(x - box.x) < box.w / 2 and math.abs(z - box.z) < box.d / 2)
+				check(`{id} is in its room{if maze.Land and maze.Land.walled then " " .. one.kind .. " by " .. math.ceil(math.max(math.abs(x - box.x) - box.w / 2, math.abs(z - box.z) - box.d / 2)) else ""}`, math.abs(x - box.x) < box.w / 2 and math.abs(z - box.z) < box.d / 2)
 				if one.pair then
 					local other = list[one.pair]
 					local far = math.sqrt((one.x - other.x) ^ 2 + (one.z - other.z) ^ 2)
@@ -54,7 +54,7 @@ return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any,
 				for i in plan.shifts do
 					check(`a lever on both sides of gate`, levers[i] == 2)
 				end
-			elseif row.only == "Hides" or row.only == "Fires" or row.only == "Traffic" or row.only == "Tide" or row.only == "Cannons" or row.only == "Catapults" or row.only == "Dig" or row.only == "Trades" then
+			elseif row.only == "Hides" or row.only == "Fires" or row.only == "Traffic" or row.only == "Tide" or row.only == "Cannons" or row.only == "Siege" or row.only == "Dig" or row.only == "Trades" then
 				check(`{#list} of {row.least} in {id}`, #list >= row.least)
 				if row.only == "Dig" then
 					local hoards, count = Gadgets.hoards(#list, seed, row), {}

@@ -81,6 +81,23 @@ return function(M: { Ailments: any, Fit: any, Blanks: any, Problems: any, RunTex
 		eq(Ailments.legs(9), Ailments.legs(4)); assert(Ailments.legs(4) >= 0.7 and Ailments.legs(4) < 0.85)
 		assert(Ailments.loud(4) > 1.3 and Ailments.loud(4) < 1.7)
 		assert(Ailments.Sticky.jump > Ailments.Hiccup.hop, "a hiccup is no jump")
+		-- A jump is noticed however late the server looks, climbing a hill or a hiccup is not one.
+		for _, step in { 0.1, 0.15, 0.2, 0.25 } do
+			for late = 0, step - 0.01, 0.02 do
+				local trail, seen = {}, false
+				Ailments.jumped(trail, 0, 0, 0)
+				for at = late, 0.51, step do
+					seen = Ailments.jumped(trail, at, 50 * at - 98.1 * at * at, 50 - 196.2 * at) or seen
+				end
+				assert(seen, `a jump is missed when looked at every {step} s, {late} s late`)
+			end
+			local hill, hop = {}, {}
+			for at = 0, 4, step do
+				assert(not Ailments.jumped(hill, at, 11.5 * at, 11.5), "running up a hill is no jump")
+				local since, up = at % 1, Ailments.Hiccup.hop
+				assert(not Ailments.jumped(hop, at, math.max(0, up * since - 98.1 * since * since), up - 196.2 * since), "a hiccup shakes nothing off")
+			end
+		end
 	end)
 	test("all three are rows everywhere, fit and are found by their words", function()
 		for _, id in { "GiantHeads", "Hiccups", "Sticky" } do

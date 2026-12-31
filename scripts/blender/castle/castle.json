@@ -624,18 +624,7 @@
   "weight": "Fixed",
   "material": "Wood",
   "colour": "8B5E34",
-  "hides": false,
-  "moving": [
-   {
-    "name": "CatapultArm",
-    "at": [
-     0,
-     1.5,
-     6.5
-    ],
-    "turn": 0
-   }
-  ]
+  "hides": false
  },
  "FireBasket": {
   "size": [

@@ -8,6 +8,7 @@
 --   litter    only looks, nobody can touch it, with odds. thick: how many in a square
 --   houses    safe rooms, each a real building of one square with one narrow door
 --   town      streets and blocks instead of zones, see Town
+--   walled    a ring wall with a gate and a moat in front of it. The zone called Bank is what lies outside, the rest is inside
 --   corn      the zones called Corn and Maze grow it, see Corn, and a tractor is parked somewhere
 --   edge      what the land ends in: dunes that rise all around, rocks on some stretches of them, and foot, what lies along the rest.
 --             rocks: how much of the edge they take. reach: how far they go out
@@ -22,7 +23,7 @@ export type Land = {
 	rest: string, -- the zone that takes whatever is left over
 	spread: { { kind: string, count: number, least: number, apart: number, square: boolean? } }, -- what the place is about, evenly over all of it
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
-	rows: number?, stream: boolean?, town: boolean?, corn: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
+	rows: number?, stream: boolean?, walled: boolean?, town: boolean?, corn: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
 	lamp: string?, -- the colour of windows and lanterns, where it is night
 }
@@ -164,6 +165,33 @@ Lands.List = {
 		litter = { DryGrass = 1 }, thick = 4, dense = { 1.5, 1 },
 		edge = { "FarmHillA", "FarmHillB" }, foot = { "AppleTree", "RailFence", "CornBlock", "CornBlock" }, rocks = 0.5, reach = 20,
 		ground = { swell = 2, long = 130, ripple = 0.08, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
+	-- Sunset behind the keep. You got in easily, which should have made you think.
+	Castle = {
+		id = "Castle", walled = true, lamp = "C87028", wide = 9, deep = 8, bites = { 0, 0 }, landmark = "Keep", rest = "Ward",
+		houses = { "ChapelSmall", "CastleKitchen" }, homes = { 3, 4 },
+		spread = { { kind = "BigCatapult", count = 8, least = 6, apart = 54, square = true } },
+		zones = {
+			Entrance = { name = "VISITOR PARKING", w = 3, h = 1, count = { 1, 1 }, fill = 0.4, cover = { MossBoulder = 1 }, clutter = { StackedBarrels = 1, HayWagon = 1 } },
+			Bank = { name = "THE MOAT", w = 1, h = 1, count = { 0, 0 }, cover = { MossBoulder = 3, TallPine = 4 }, clutter = { AxeStump = 1, BerryBush = 2 } },
+			Keep = { name = "THE KEEP", w = 3, h = 2, count = { 1, 1 }, fill = 0.2, sets = { { { "Keep", 0, 0, 0 } } }, cover = { HayWagon = 1 }, clutter = { FireBasket = 1, CastleBanner = 1 } },
+			Market = { name = "MARKET SQUARE", w = 2, h = 2, count = { 1, 1 }, fill = 0.4, sets = {
+				{ { "CourtWell", 0, 0, 0 }, { "CastleStall", -20, -16, 25 }, { "CastleStall", 20, -16, -25 }, { "CastleStall", -20, 18, 155 }, { "CastleStall", 20, 18, 205 } },
+				{ { "CourtWell", 0, 0, 0 }, { "CastleStall", -21, 0, 90 }, { "CastleStall", 21, 0, -90 }, { "CastleStall", 0, 23, 180 }, { "HayWagon", 0, -23, 0 } },
+			}, clutter = { StackedBarrels = 3, SupplySacks = 2 } },
+			Stable = { name = "THE STABLES", w = 2, h = 1, count = { 1, 1 }, fill = 0.4, sets = { { { "StableRow", -6, -2, 0 }, { "WaterTrough", 22, 2, 90 }, { "HayBale", 30, -8, 0 } } }, clutter = { HayBale = 3 } },
+			Forge = { name = "THE BLACKSMITH", w = 1, h = 1, count = { 1, 1 }, fill = 0.4, sets = { { { "BlacksmithHouse", 0, -4, 0 } } }, clutter = { ShieldRack = 1, StackedBarrels = 1 } },
+			Yard = { name = "TRAINING GROUND", w = 2, h = 1, count = { 1, 2 }, fill = 0.5, sets = {
+				{ { "ShieldRack", 0, 0, 0 }, { "StrawDummy", -20, -6, 20 }, { "StrawDummy", -28, 6, -15 }, { "StrawDummy", 20, 6, 170 }, { "StrawDummy", 28, -6, 200 } },
+			}, clutter = { StrawDummy = 2, HayBale = 1, ShieldRack = 1 } },
+			Office = { name = "ROYAL PAPERWORK", w = 1, h = 1, count = { 1, 1 }, fill = 0.4, sets = { { { "MossOffice", 0, 0, 0 } } }, clutter = { FireBasket = 1, StackedBarrels = 1 } },
+			Ward = { name = "THE COURTYARD", w = 1, h = 1, count = { 0, 0 } },
+		},
+		cover = { HayWagon = 4, CastleStall = 3, ShieldRack = 2, CourtWell = 1, MossBoulder = 1 },
+		clutter = { StackedBarrels = 4, FireBasket = 4, CastleBanner = 2, HayBale = 3, StrawDummy = 1, WaterTrough = 1, SupplySacks = 1 },
+		litter = { DryGrass = 3, Pebbles = 1 }, thick = 3, dense = { 1.7, 1.2 },
+		edge = { "ForestCliffA", "ForestCliffB" }, foot = { "TallPine", "TallPine", "GnarledOak" }, rows = 2, rocks = 0.5, reach = 20,
+		ground = { swell = 1.2, long = 110, ripple = 0.06, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
 	-- Dusk in a friendly old town without brakes. Its streets and houses are planned in Town, only the courtyards are filled from here.
 	City = {

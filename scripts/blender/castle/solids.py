@@ -59,11 +59,11 @@ for line in rows.strip().splitlines():
         more["block"] = [0, 0, 12, 30, 20, 24]
     if n == "BigCatapult":
         boxes = [[0, 0, 3.4, 8, 14, 6.8]]
-        more["moving"] = [dict(name="CatapultArm", at=[0, 1.5, 6.5], turn=0)]
     castle[n] = dict(size=[x, y, z], solid=boxes, weight=w, material=m, colour=c, hides=n in ("Keep", "ChapelSmall", "CastleKitchen"), **more)
     kind = "hero" if int(t) == 20000 else "normal" if int(t) == 8000 else "small"
     book[n] = {"class": kind, "most": int(t), "px": list(map(int, crop)), "turn": 30, "height": 14}
-book["CatapultArm"] = {"class": "small", "most": 1500, "hangs": True, "px": [330, 580, 440, 650], "turn": 30, "height": 12}
+# Its axle is the origin, clients swing it at 0, 1.5, 6.5 of the catapult.
+book["BigCatapultArm"] = {"class": "small", "most": 1500, "hangs": True, "px": [330, 580, 440, 650], "turn": 30, "height": 12}
 if __name__ == "__main__":
     for name, data in [("castle", castle), ("sheet", dict(picture="Concept_Castle_Models1.png", models=book))]:
         (HERE / (name + ".json")).write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")

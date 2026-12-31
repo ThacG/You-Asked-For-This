@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
+local CastleActs = require(script.Parent.Parent.CastleActs)
 local CreatureService = require(script.Parent.CreatureService)
 local FarmActs = require(script.Parent.Parent.FarmActs)
 local Floor = require(script.Parent.Parent.Floor)
@@ -195,6 +196,54 @@ local function gate(now: Job, shift: number, closed: boolean)
 	end
 end
 
+-- Opens a gate or drops it, by a lever or by itself. Gives false if somebody stands under it.
+local function pull(now: Job, shift: number, player: Player?): boolean
+	local rect = now.map.plan.shifts[shift].wall
+	local function tell(why: string)
+		if player then
+			StateService.Tell(player, why)
+		end
+	end
+	if not now.gates[shift] then
+		for _, other in Players:GetPlayers() do
+			local root = Body.root(other)
+			if root then
+				local x, z = toMap(root.Position)
+				if math.abs(x - rect.x) < rect.w / 2 + 1.6 and math.abs(z - rect.z) < rect.d / 2 + 1.6 then
+					tell("Blocked")
+					return false
+				end
+			end
+		end
+	end
+	for i, spot in now.spots do
+		if spot.at.shift == shift then
+			rest(now, i, now.row.rest)
+		end
+	end
+	local at = now.map.place(Vector3.new(rect.x, 3, rect.z)).Position
+	CreatureService.Noise("Clatter", at, now.row.loud)
+	if now.gates[shift] then
+		gate(now, shift, false)
+		return true
+	end
+	local long = math.max(rect.w, rect.d) / 2
+	local under = false
+	for _, beast in CreatureService.Hunters() do
+		local along, across = if rect.w > rect.d then beast.x - rect.x else beast.z - rect.z, if rect.w > rect.d then beast.z - rect.z else beast.x - rect.x
+		under = under or (math.abs(along) < long + 2 and math.abs(across) < now.row.stun)
+	end
+	if under then -- it lands on something and stays up
+		CreatureService.Trip(rect.x, rect.z, long + 4)
+		now.map.folder:SetAttribute("Jam", at)
+		now.map.folder:SetAttribute("Jams", (now.map.folder:GetAttribute("Jams") or 0) + 1)
+		tell("Jammed")
+	else
+		gate(now, shift, true)
+	end
+	return true
+end
+
 acts.Gates = {
 	action = "Drop gate", hold = 0.1,
 	load = function(now)
@@ -210,48 +259,9 @@ acts.Gates = {
 		end
 	end,
 	use = function(now, index, player)
-		local shift = now.spots[index].at.shift :: number
-		local rect = now.map.plan.shifts[shift].wall
-		if not now.gates[shift] then
-			for _, other in Players:GetPlayers() do
-				local root = Body.root(other)
-				if root then
-					local x, z = toMap(root.Position)
-					if math.abs(x - rect.x) < rect.w / 2 + 1.6 and math.abs(z - rect.z) < rect.d / 2 + 1.6 then
-						StateService.Tell(player, "Blocked")
-						return
-					end
-				end
-			end
-		end
-		for i, spot in now.spots do
-			if spot.at.shift == shift then
-				rest(now, i, now.row.rest)
-			end
-		end
-		local at = now.map.place(Vector3.new(rect.x, 3, rect.z)).Position
-		CreatureService.Noise("Clatter", at, now.row.loud)
-		if now.gates[shift] then
-			gate(now, shift, false)
-			return
-		end
-		local long = math.max(rect.w, rect.d) / 2
-		local under = false
-		for _, beast in CreatureService.Hunters() do
-			local along, across = if rect.w > rect.d then beast.x - rect.x else beast.z - rect.z, if rect.w > rect.d then beast.z - rect.z else beast.x - rect.x
-			under = under or (math.abs(along) < long + 2 and math.abs(across) < now.row.stun)
-		end
-		if under then -- it lands on something and stays up
-			CreatureService.Trip(rect.x, rect.z, long + 4)
-			now.map.folder:SetAttribute("Jam", at)
-			now.map.folder:SetAttribute("Jams", (now.map.folder:GetAttribute("Jams") or 0) + 1)
-			StateService.Tell(player, "Jammed")
-		else
-			gate(now, shift, true)
-		end
+		pull(now, now.spots[index].at.shift :: number, player)
 	end,
 }
-
 -- Forest ----------------------------------------------------------------------------------------------------------
 
 local function warm(now: Job) -- where nothing that hunts may go
@@ -263,12 +273,39 @@ local function warm(now: Job) -- where nothing that hunts may go
 	CreatureService.Wards = list
 end
 
-acts.Fires = {
-	load = function(now)
-		CreatureService.Drag = function(x: number, z: number): number
-			return if now.map.plan.wading(x, z) then now.row.wade else 1
+-- Water slows whoever is in it, on two legs or on four.
+local function soak(now: Job)
+	CreatureService.Drag = function(x: number, z: number): number
+		return if now.map.plan.wading(x, z) then now.row.wade else 1
+	end
+end
+
+local function wade(now: Job)
+	for _, player in Players:GetPlayers() do
+		local root, humanoid = Body.root(player), Body.humanoid(player)
+		local slow: number? = nil
+		if root and humanoid then
+			local x, z = toMap(root.Position)
+			local feet = root.Position.Y - humanoid.HipHeight - root.Size.Y / 2
+			if now.map.plan.wading(x, z) and feet < CapsuleService.Threshold.Y then
+				slow = now.row.wade
+			end
 		end
-	end,
+		if player:GetAttribute("Wade") ~= slow then
+			player:SetAttribute("Wade", slow)
+		end
+	end
+end
+
+local function dry()
+	CreatureService.Drag = nil
+	for _, player in Players:GetPlayers() do
+		player:SetAttribute("Wade", nil)
+	end
+end
+
+acts.Fires = {
+	load = soak,
 	action = "Light fire", hold = 0.6,
 	use = function(now, index, player)
 		now.fires[index] = now.now + now.row.lasts
@@ -278,20 +315,7 @@ acts.Fires = {
 		StateService.Tell(player, "Lit")
 	end,
 	step = function(now, clock)
-		for _, player in Players:GetPlayers() do
-			local root, humanoid = Body.root(player), Body.humanoid(player)
-			local wade: number? = nil
-			if root and humanoid then
-				local x, z = toMap(root.Position)
-				local feet = root.Position.Y - humanoid.HipHeight - root.Size.Y / 2
-				if now.map.plan.wading(x, z) and feet < CapsuleService.Threshold.Y then
-					wade = now.row.wade
-				end
-			end
-			if player:GetAttribute("Wade") ~= wade then
-				player:SetAttribute("Wade", wade)
-			end
-		end
+		wade(now)
 		for index, over in now.fires do
 			if clock >= over then
 				now.fires[index] = nil
@@ -301,10 +325,7 @@ acts.Fires = {
 	end,
 	unload = function()
 		CreatureService.Wards = {}
-		CreatureService.Drag = nil
-		for _, player in Players:GetPlayers() do
-			player:SetAttribute("Wade", nil)
-		end
+		dry()
 	end,
 }
 
@@ -582,12 +603,12 @@ acts.Offers = {
 -- -----------------------------------------------------------------------------------------------------------------
 
 local tools = {
-	toMap = toMap, everybody = everybody, rest = rest,
+	toMap = toMap, everybody = everybody, rest = rest, pull = pull, soak = soak, wade = wade, dry = dry,
 	hit = function(player: Player, hurts: number, why: string): boolean
 		return PlaceService.Hit ~= nil and PlaceService.Hit(player, hurts, why, nil)
 	end,
 }
-for _, more in { PlaceActs, OpenActs, FarmActs } do
+for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs } do
 	for only, act in more(tools) do
 		acts[only] = act
 	end

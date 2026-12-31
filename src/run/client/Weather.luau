@@ -63,6 +63,14 @@ Weather.Places = {
 		sky = "Harvest", lean = 30, moon = 16,
 		drone = "RoomForest", loud = 0.3, -- until it has a sound of its own
 	},
+	-- Sunset behind the keep: violet above, orange below, and fire in every basket.
+	Castle = {
+		day = look("5C4E62", "8A748C", 2.7, 17.2, 0.25, 1.3, "E0987C", "7A4C6A", 0.3, 0, "FFE4D0", 0.02),
+		dusk = look("40385A", "64527A", 1.7, 17.35, 0.34, 2, "A86C84", "46325A", 0.35, 0, "E0AEB0", 0.05),
+		dark = look("13141F", "1B1B2A", 0.12, 0.2, 0.44, 1.4, "24203A", "0D0B18", 0, 0, "241F34"),
+		sky = "Harvest", lean = 30, moon = 16,
+		drone = "RoomCastle", loud = 0.35,
+	},
 	-- Dusk that never ends: orange behind the hills, violet above, a big moon, and fog around your knees, see OutdoorController.
 	Graveyard = {
 		-- The sun is painted into vfx/EveningSky, so the clock has to stay near 17.2.

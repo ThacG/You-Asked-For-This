@@ -6,8 +6,8 @@
   "kin": [],
   "older": "22226e157416",
   "heard": {
-   "on": "2026-12-31",
-   "stamp": "19234df3ad2e",
+   "on": "2026-12-30",
+   "stamp": "22226e157416",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
@@ -15,25 +15,25 @@
     "clean": 9.5
    },
    "faults": [
-    "sounds like a witch cackling 100%, not like an alien talking"
+    "sounds like a witch cackling 91%, not like an alien talking"
    ]
   },
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "19234df3ad2e",
+   "stamp": "22226e157416",
    "listened": false,
-   "mark": 7.0,
+   "mark": 6.4,
    "marks": {
     "recognise": 6.0,
     "mood": 7.0,
-    "body": 7.0,
-    "shape": 8.0,
-    "clean": 8.0
+    "body": 6.0,
+    "shape": 6.0,
+    "clean": 7.0
    },
-   "good": "The rapid changing pitch contours, staggered syllables and short pauses convey small size and excited vocal activity. The cackling association supports the creepy aspect.",
-   "improve": "Break the laugh-like cadence with two or three clipped consonants and a 100 ms inquisitive upward chirp. Shift selected vowel formants upward by 20–30% and add a quieter irregular throat trill around 10 dB below the main voice.",
-   "redo": "A tiny unsettling alien talking excitedly in an incomprehensible language, rapid irregular chirping syllables, strange shifting nasal vowels, little clicking consonants and vibrating throat trills, eager and creepy with an abrupt questioning squeak, organic creature performance, 1.8 seconds, no human laughter or witch cackle."
+   "good": "The rapid changes in pitch, varied syllable lengths and energetic final phrase support an excited little creature. This has the strongest character of the six.",
+   "improve": "Break up the cackling quality with two or three contrasting consonants and a short breath between phrases. Add a subtly detuned throat resonance 12 dB below the voice for creepiness. Allow 80–120 ms for the final syllable to decay.",
+   "redo": "A tiny unsettling alien speaking excitedly in an invented language, one rapid 1.6-second phrase. High elastic vocal folds, strange shifting vowel resonances, little wet tongue clicks, chirped consonants and an uncanny faint double voice. Expressive conversational inflection with a complete ending. No laughter, duck quacks or recognizable human words."
   }
  },
  "Backrooms": {
@@ -3109,8 +3109,8 @@
   "kin": [],
   "older": "b2580a41beb3",
   "heard": {
-   "on": "2026-12-31",
-   "stamp": "921eddad48cc",
+   "on": "2026-12-30",
+   "stamp": "b2580a41beb3",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
@@ -3118,25 +3118,25 @@
     "clean": 9.5
    },
    "faults": [
-    "sounds like a lion roaring 95%, not like a penguin calling"
+    "sounds like a witch cackling 99%, not like a penguin calling"
    ]
   },
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "921eddad48cc",
+   "stamp": "b2580a41beb3",
    "listened": false,
    "mark": 5.0,
    "marks": {
     "recognise": 4.0,
     "mood": 5.0,
-    "body": 6.0,
-    "shape": 7.0,
+    "body": 4.0,
+    "shape": 5.0,
     "clean": 8.0
    },
-   "good": "The curved harmonics and shorter answering call give it an expressive animal-like contour.",
-   "improve": "Raise the main call by 3–5 semitones and introduce a nasal, brassy resonance around 1.5–2.5 kHz. Reduce the rough growling component by 5 dB and give the second call a more distinct squawk.",
-   "redo": "A real small penguin calling, a bright nasal braying honk followed by a shorter raspy answering squawk, expressive and slightly ridiculous, natural fluttering throat texture, close wildlife recording, 0.8 seconds, isolated, no mammal growl or background ambience."
+   "good": "The curved pitch and little answering note give the call some animal character. The decay looks clean.",
+   "improve": "Remove 280 ms of leading silence. Lower the main call by four semitones, add a rough nasal throat layer 8 dB underneath and give the second note more presence. The smooth harmonics suggest a cartoon cackle.",
+   "redo": "A real penguin giving one short nasal, braying honk followed by a quieter throaty chirrup. Slightly raspy, endearing and unmistakably avian. Immediate onset, natural breath and decay, close wildlife recording, 0.8 seconds, isolated, no background."
   }
  },
  "PhoneRing": {
@@ -3638,34 +3638,35 @@
   ],
   "older": "a4ef1f351eb3",
   "heard": {
-   "on": "2026-12-31",
-   "stamp": "6d537256a320",
+   "on": "2026-12-30",
+   "stamp": "a4ef1f351eb3",
    "marks": {
     "recognise": 3,
-    "loud": 8,
-    "real": 9.5,
+    "loud": 6,
+    "real": 7.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like a piano 98%, not like a quiet office at night"
+    "sounds like a piano 75%, not like a quiet office at night",
+    "too quiet, 0.02 of 1 at its loudest"
    ]
   },
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "6d537256a320",
+   "stamp": "a4ef1f351eb3",
    "listened": false,
-   "mark": 6.0,
+   "mark": 5.6,
    "marks": {
     "recognise": 5.0,
-    "mood": 7.0,
+    "mood": 6.0,
     "body": 6.0,
-    "shape": 8.0,
-    "clean": 8.0
+    "shape": 5.0,
+    "clean": 6.0
    },
-   "good": "The very quiet and exceptionally even level suits a background loop. The subdued high frequencies should leave space for dialogue and gameplay cues.",
-   "improve": "Give the uniform noise a recognisable office identity with a quiet computer fan, distant ventilation and a faint muffled exterior ambience. Keep secondary layers 12–18 dB below the room bed and introduce slow 1–2 dB variations. Check the seam with a 500 ms crossfade.",
-   "redo": "Seamless 20-second stereo room tone of a cosy small office late at night, soft warm computer fan, distant gentle ventilation, very faint city air through closed windows, subtle natural movement, quiet intimate and reassuring, no music, voices, footsteps or conspicuous events, perfectly continuous loop."
+   "good": "The very low level and mostly steady envelope suit unobtrusive nighttime ambience. The subdued high frequencies leave space for gameplay.",
+   "improve": "Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds.",
+   "redo": "Seamless 20-second ambience of a small cosy office late at night, very quiet warm ventilation, distant muted city air through closed windows, faint computer fan and soft enclosed room resonance. Calm and reassuring, consistent level throughout, no foreground events, knocks, music or voices, perfectly continuous loop."
   }
  },
  "RoomBeach": {
@@ -4122,34 +4123,34 @@
   "kin": [],
   "older": "39f4b7753057",
   "heard": {
-   "on": "2026-12-31",
-   "stamp": "cb90b973d49e",
+   "on": "2026-12-30",
+   "stamp": "39f4b7753057",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
-    "real": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like slime squishing 85%, not like many insects skittering"
+    "sounds like a snake hissing 100%, not like many insects skittering"
    ]
   },
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "cb90b973d49e",
+   "stamp": "39f4b7753057",
    "listened": false,
-   "mark": 5.0,
+   "mark": 4.0,
    "marks": {
-    "recognise": 4.0,
-    "mood": 7.0,
-    "body": 6.0,
-    "shape": 7.0,
-    "clean": 8.0
+    "recognise": 3.0,
+    "mood": 5.0,
+    "body": 4.0,
+    "shape": 6.0,
+    "clean": 7.0
    },
-   "good": "The dense irregular bursts and diminishing activity suggest something unpleasant emerging in numbers. The wet texture supports disgust.",
-   "improve": "Reduce the wet squishing layer by 5 dB. Add overlapping groups of tiny hard claw taps lasting 5–20 ms, scattered across 2–8 kHz, with gritty scraping underneath. Let several individuals continue skittering after the main rush.",
-   "redo": "Dozens of scorpions suddenly pouring out of a cramped stone nest, hundreds of irregular tiny hard claw ticks, dry chitin rattles, gritty scratches and a little disgusting moist movement underneath, frantic spreading swarm followed by scattered stragglers, realistic close Foley, two seconds, no plastic crumpling."
+   "good": "The increasing density and diminishing final bursts give the swarm a clear emergence and departure.",
+   "improve": "Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz.",
+   "redo": "Dozens of scorpions suddenly spilling from a narrow nest onto dusty stone, revolting close-up swarm, hundreds of tiny irregular hard claw taps, dry chitin scraping against chitin, small gritty collisions, frantic overlapping movement scattering away over 1.8 seconds. No snake hiss or rhythmic pulsing."
   }
  },
  "SharkBurst": {
@@ -4288,34 +4289,34 @@
   "kin": [],
   "older": "77338f945ab4",
   "heard": {
-   "on": "2026-12-31",
-   "stamp": "683f957a1d6b",
+   "on": "2026-12-30",
+   "stamp": "77338f945ab4",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 8.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like a laser 100%, not like the power of a building failing"
+    "sounds like a cannon 97%, not like the power of a building failing"
    ]
   },
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "683f957a1d6b",
+   "stamp": "77338f945ab4",
    "listened": false,
-   "mark": 5.0,
+   "mark": 3.0,
    "marks": {
-    "recognise": 4.0,
-    "mood": 6.0,
-    "body": 7.0,
-    "shape": 6.0,
+    "recognise": 2.0,
+    "mood": 4.0,
+    "body": 5.0,
+    "shape": 2.0,
     "clean": 7.0
    },
-   "good": "The strong low-frequency foundation gives the event building-scale weight. The staggered transients offer a useful starting point for successive lamps failing.",
-   "improve": "Replace the repeated bright tonal bursts with varied relay clacks and short fluorescent sputters. Drop the electrical hum in discrete 3–5 dB steps as each bank fails, then terminate it completely with the final breaker at about 3.6 seconds. Leave 300 ms of decaying room reflections.",
-   "redo": "Power failing throughout a large shop at night, heavy electrical breaker clunk, fluorescent ceiling lamps sputtering and snapping off in five irregular groups progressively farther away, transformer hum losing strength in steps, final deep contactor thunk and sudden eerie silence, realistic indoor acoustics, four seconds, no lasers or sci-fi effects."
+   "good": "The opening transient has substantial weight and a clear decay. It could supply the main breaker impact.",
+   "improve": "Lower the opening impact by 8 dB and shorten its boom to 200 ms. Add a steady electrical buzz before the failure, then five distinct relay clacks and fluorescent sputters spaced 250–550 ms apart. Remove a layer of hum with each shutdown until the room falls silent.",
+   "redo": "Interior of a large shop suffering a cascading power failure over four seconds. Electrical transformer hum, heavy mechanical breaker clunk, then five separate banks of fluorescent lamps sputtering and switching off successively into the distance. Ventilation motor winds down, final relay snaps into eerie silence. Realistic electrical machinery, no explosion or gunshot."
   }
  },
  "SkeletonRattle": {

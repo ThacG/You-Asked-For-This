@@ -31,7 +31,8 @@ Places.List = {
 	Graveyard = { only = "Trades", least = 6, hold = 0.6, takes = 3, loud = 200 },
 	-- One tractor for the whole crew. The numbers of the drive are in shared/Tractor. least: the cans of fuel.
 	Farm = { only = "Tractor", least = 3, hold = 0.5, loud = 400 },
-	Castle = { only = "Catapults", least = 6, flight = 2.8, high = 46, rest = 3, loud = 60, near = 9, far = 15, wide = 9 },
+	-- Catapults that throw loot to the capsule, and a gate that falls shut. open: seconds until it does. warn: how long it creaks first. stun: studs around it
+	Castle = { only = "Siege", least = 6, open = { 45, 75 }, warn = 3, stun = 6, wade = 0.7, flight = 2.8, high = 46, rest = 3, loud = 60, near = 9, far = 15, wide = 9 },
 } :: { [string]: Place }
 
 -- How high the sea stands, 0 to 1. since: seconds after it began to rise.

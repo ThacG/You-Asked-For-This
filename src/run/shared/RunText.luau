@@ -227,6 +227,7 @@ RunText.Notices = {
 	Fake = { "JUST CRUMBS", "That slice was a fake. Get the others.", "warn" },
 	Stolen = { "HEY! THIEF!", "It took what was in your hand. Catch it or tire it out.", "warn" },
 	Flopped = { "FLOP", "It jumps where you look. Aim at the capsule.", "info" },
+	Popped = { "POP", "The next balloon floats up somewhere else.", "warn" },
 	-- What only one place does, see Places
 	Offer = { "SPECIAL OFFER", "%s pays double. Grab it while it glows!", "good" },
 	Dragged = { "FOUND YOU", "It saw you climb in. Hide before it looks.", "danger" },
@@ -354,6 +355,9 @@ RunText.Pets = {
 	Sock = { Talk = { "Alone again.", "Where's Gary?" }, Yell = { "NOT THE WASHING MACHINE!" }, Carried = { "I'M MISSING GARY!", "THAT'S NOT YOUR SIZE!", "I SMELL FEAR. NO, THAT'S ME." } },
 	Homework = { Talk = { "Remember me?", "Due tomorrow." }, Yell = { "THE DOG ATE ME!" }, Carried = { "YOU CAN'T HIDE FROM ME!", "SHOW YOUR WORKING!", "I'M DUE IN FIVE MINUTES!" } },
 	Fish = { Talk = { "Blub.", "Who are you again?" }, Yell = { "BLUB BLUB BLUB!" }, Carried = { "WATER! WATER!", "BLUB! WHO ARE YOU?!", "WHERE ARE WE GOING? WHERE?" }, Flop = { "I FEEL A JUMP COMING!", "HERE I GO!" } },
+	Balloon = { Talk = { "Up we go.", "Wheee." }, Yell = { "NO PINS!" }, Carried = { "NOT SO HIGH!", "MIND THE CEILING!", "I AM FULL OF HOT AIR!" } },
+	Football = { Talk = { "Kick me. Gently.", "Nil nil." }, Yell = { "FOUL!" }, Carried = { "HANDBALL!" } },
+	Magnet = { Talk = { "Come here.", "You look attractive. Metal?" }, Yell = { "OPPOSITES, HELP!" }, Carried = { "I AM STUCK ON YOU NOW!", "MIND THE FRIDGE!", "PUT ME DOWN, IRON MAN!" } },
 } :: { [string]: { [string]: { string } } }
 -- What loss prevention has to say. One line for every sound it makes.
 RunText.Dinosaur = {
@@ -427,6 +431,9 @@ RunText.TargetTips = {
 	Sock = { "Look away and it is somewhere else.", "One of you keeps eyes on it.", "It hides and says nothing.", "Soon out of breath." },
 	Homework = { "It finds you. Then it slows you down.", "Near it everybody gets tired and slow.", "One carries, the others keep away.", "Stand still and it comes closer." },
 	Fish = { "Every 8 seconds it jumps where you look.", "Look at the capsule and it jumps in.", "Chase it once, then grab it.", "It rests for long. Take your time." },
+	Balloon = { "Holding it, you jump high and fall slowly.", "Anything that hits you pops it.", "Walk before you let go of it.", "A new one floats up far away after a pop." },
+	Football = { "Nobody can carry it. Kick it home.", "Walk into it or press the button.", "Stuck in a corner? Wait, then kick again.", "Monsters hear every kick." },
+	Magnet = { "Metal loot slides towards whoever holds it.", "Metal chairs rattle. That is loud.", "Pick up what it brings you.", "Soon out of breath." },
 } :: { [string]: { string } }
 RunText.MonsterTips = {
 	Dinosaur = { "Nothing that hunts fits a staff door.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Drop what you carry and run." },
@@ -474,7 +481,7 @@ RunText.PlaceTips = {
 	Beach = { "When the horn blows, the sea comes in.", "Take a board when the water reaches the stand.", "The sea leaves presents. Look in the sand.", "Climb on something and your feet stay dry." },
 	Museum = { "Jump over low beams. Wait for tall ones.", "A beam rings the alarm. Everything hears it.", "Yellow fuse boxes switch the beams off.", "The great hall has a whale and a rope." },
 	Circus = { "Climb into a cannon. It fires over the walls.", "Land on a monster and it sees stars.", "Rings on the ground show where you land." },
-	Castle = { "Catapults throw your loot to the capsule.", "It lands loudly. Somebody will come.", "Fire away, then run home without it." },
+	Castle = { "Catapults throw your loot to the capsule.", "It lands loudly. Somebody will come.", "The gate creaks before it drops. Run!", "A lever by the gate opens it, on both sides.", "Gate shut? There is a hole in the wall.", "The moat slows you down. Use the bridge." },
 	Desert = { "Dig where a spade stands. Or do not.", "Digging is loud. Listen while you dig.", "Storm coming? Hide in a safe building.", "A storm uncovers new things to dig up.", "The pyramid has a door. Push the golden hand.", "Crooked stones on a bridge? Step over them." },
 	Cavern = { "The ceiling listens. Sneak, and it sleeps.", "Three bars full? Something comes loose.", "Stones fall on whoever was loudest.", "Dust and a ring on the floor? Step aside.", "A loud hunter gets the stone instead of you." },
 	Graveyard = { "Lay loot on a stone with a mint candle.", "A grave trades once and never gives less.", "The bell after a trade wakes the neighbours.", "Heavy loot does not fit on the stone." },

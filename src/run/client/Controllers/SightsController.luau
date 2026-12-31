@@ -671,9 +671,10 @@ end
 local REST, UP = math.rad(-28), math.rad(62)
 function gadgets.Catapult(part)
 	ready(part, AMBER, 12)
-	local arm = Props.make("CatapultArm", 1, Color3.fromHex("A66B3D"))
+	local big = part.Parent ~= nil and (part.Parent :: Instance).Name == "BigCatapult" or part.Name == "BigCatapult" -- the one of the castle, twice as large
+	local arm = Props.make(if big then "BigCatapultArm" else "CatapultArm", 1, Color3.fromHex("A66B3D"))
 	local ground = part.CFrame * CFrame.new(0, -part.Size.Y / 2, 0)
-	local axle = CFrame.new(0, 4.4, 0.4)
+	local axle = if big then CFrame.new(0, 6.5, -1.5) else CFrame.new(0, 4.4, 0.4)
 	local function set(turn: number)
 		Props.put(arm, ground * axle * CFrame.Angles(turn, 0, 0))
 	end
@@ -819,6 +820,37 @@ local function drops(t: number)
 	end
 end
 
+-- The raised gate of the castle shivers and groans before it comes down by itself.
+local function creak(new: Instance)
+	local falls, raised = new:GetAttribute("GateFalls") :: number?, new:FindFirstChild("GateRaised")
+	if not falls or not raised then
+		return
+	end
+	local bars: { [BasePart]: CFrame } = {}
+	local where: Vector3?
+	for _, item in raised:GetDescendants() do
+		if item:IsA("BasePart") then
+			bars[item], where = item.CFrame, where or item.Position
+		end
+	end
+	if where then
+		Sfx.at(where, "CeilingCreak", 1, 150)
+	end
+	while new == map and new:GetAttribute("GateFalls") == falls and workspace:GetServerTimeNow() < falls do
+		local t = workspace:GetServerTimeNow()
+		local down = 1.2 * math.clamp(1 - (falls - t) / 3, 0, 1) -- the spikes already come lower
+		for part, home in bars do
+			part.CFrame = home + Vector3.new(0, math.sin(t * 34) * 0.08 - down, 0)
+		end
+		task.wait()
+	end
+	for part, home in bars do
+		if part.Parent then
+			part.CFrame = home
+		end
+	end
+end
+
 local function enter(new: Instance)
 	if new.Name == "ContractMap" and new ~= map then
 		drain()
@@ -834,6 +866,9 @@ local function enter(new: Instance)
 			dust(item)
 		end)
 		new.ChildRemoved:Connect(cut)
+		new:GetAttributeChangedSignal("GateFalls"):Connect(function()
+			creak(new)
+		end)
 	end
 end
 

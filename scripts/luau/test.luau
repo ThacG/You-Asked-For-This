@@ -132,6 +132,12 @@ local SUITES: { [string]: () -> string } = {
 			Contract = load("src/shared/Contract.lua"), RunConfig = load(`{RUN}/RunConfig.luau`), Blanks = load(`{RUN}/Blanks.luau`), Unfinished = load(`{RUN}/Unfinished.luau`), Fit = load(`{RUN}/Fit.luau`), Capsules = load("src/common/shared/Capsules.luau"),
 		})
 	end,
+	targets3 = function()
+		return load("tests/targets3.luau")({
+			Lifting = load(`{RUN}/Lifting.luau`), Rolling = load(`{SERVER}/Rolling.luau`), Row = load(`{RUN}/Rolling.luau`), Pulling = load(`{RUN}/Pulling.luau`),
+			Tricks = load(`{RUN}/Tricks.luau`), Pets = load(`{SERVER}/Creatures/Pets.luau`), Layout = load(layout), Grid = load(`{SERVER}/Creatures/Grid.luau`),
+		})
+	end,
 	shop = function()
 		return load("tests/shop.luau")(load(layout), 60)
 	end,

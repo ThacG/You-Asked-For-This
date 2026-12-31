@@ -62,8 +62,8 @@ Finds.List = {
 	find("QuietRoom", "Museum", 15, "Hush", "QUIET ROOM", "Shh. Even the monsters respect the sign.", { main = "LeatherBench", set = { "MarbleBust", "MarbleBust", "PalmPot" } }),
 	find("CrystalBall", "Circus", 20, "Fortune", "MADAME MAYBE", "She sees you. And everybody else.", { main = "TicketBooth", set = { "BalloonStand", "PropTrunk" } }),
 	find("LionLullaby", "Circus", 8, "Hush", "NAP TIME", "Even lions have a break in their contract.", { main = "CarouselHorse", set = { "ElephantStool", "BallPyramid" } }),
-	find("RoyalSavings", "Castle", 5, "Chest", "ROYAL SAVINGS", "The king said for a rainy day.", { main = "SupplySacks", set = { "BannerStand", "BannerStand", "CannonBalls" }, rank = 4, gifts = 3 }),
-	find("SecretStair", "Castle", 8, "Way", "SECRET STAIR", "For guests who hate long goodbyes.", { main = "WeaponRack", set = { "IronBrazier", "BannerStand" } }),
+	find("RoyalSavings", "Castle", 5, "Chest", "ROYAL SAVINGS", "The king said for a rainy day.", { main = "SupplySacks", set = { "CastleBanner", "CastleBanner", "StackedBarrels" }, rank = 4, gifts = 3 }),
+	find("SecretStair", "Castle", 8, "Way", "SECRET STAIR", "For guests who hate long goodbyes.", { main = "ShieldRack", set = { "FireBasket", "CastleBanner" } }),
 	-- Places that come later. Their pieces are stand-ins, see the plan.
 	find("CavernHoard", "Cavern", 20, "Chest", "TREASURE ROOM", "Somebody has been saving up.", { main = "TreasureChest", set = { "TreasureChest", "WarehouseCrates", "LanternPost" }, rank = 4, gifts = 3 }),
 	find("UnderTheOak", "Graveyard", 5, "Dig", "BURIED BOX", "Labelled: do not open until Monday.", { rank = 3, gifts = 2 }),

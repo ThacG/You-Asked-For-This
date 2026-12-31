@@ -11,7 +11,8 @@ Contract.catalog = {
 Contract.places = {"Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City", "Beach", "Museum", "Circus", "Castle", "Desert", "Cavern", "Graveyard", "Farm"}
 Contract.targets = {"Chicken", "Duck", "Cat",
     "Dog", "Pig", "Cow", "Rabbit", "Monkey", "Capybara", "Penguin", "Pizza", "Burger", "Donut", "Banana", "Taco",
-    "Cake", "IceCream", "Cheese", "Coffee", "Phone", "Toilet", "Money", "Diamond", "Sock", "Homework", "Fish"}
+    "Cake", "IceCream", "Cheese", "Coffee", "Phone", "Toilet", "Money", "Diamond", "Sock", "Homework", "Fish",
+    "Balloon", "Football", "Magnet"}
 
 function Contract.roll(seed)
     local out = {}

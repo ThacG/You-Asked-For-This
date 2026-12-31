@@ -11,7 +11,7 @@ return {
 	BarrelCactus = { w = 3.4, d = 3.4, h = 3.3, class = "Light", made = "Plant", color = "5C8A41", solids = { { 0.01, 1.39, -0.01, 2.58, 2.78, 2.57 } } },
 	BeachOffice = { w = 15.4, d = 11.7, h = 11.5, class = "Firm", made = "Wood", color = "A66B3D", solids = { { -0.03, 4.7, -0.56, 11.21, 9.4, 6.75 } } },
 	BerryBush = { w = 8.3, d = 7.3, h = 6.3, class = "Light", made = "Plant", color = "4C7A34", solids = { { 0.08, 2.47, -0.01, 5.46, 4.95, 4.6 } } },
-	BigCatapult = { w = 10, d = 16, h = 13, class = "Fixed", made = "Wood", color = "8B5E34", solids = { { 0, 3.4, 0, 8, 6.8, 14 } }, moving = { { "CatapultArm", 0, 6.5, -1.5, 0 } } },
+	BigCatapult = { w = 10, d = 16, h = 13, class = "Fixed", made = "Wood", color = "8B5E34", solids = { { 0, 3.4, 0, 8, 6.8, 14 } } },
 	BigHayBale = { w = 9, d = 8, h = 8.5, class = "Firm", made = "Wood", color = "DCA24A", solids = { { 0, 3.83, 0, 8.1, 7.65, 7.2 } } },
 	BlacksmithHouse = { w = 30, d = 20, h = 24, class = "Fixed", made = "Stone", color = "857B70", solids = { { 0, 8, -5, 30, 16, 10 }, { 0, 19, 0, 30, 6, 20 }, { -3, 1.7, 4.5, 3.4, 3.4, 2.4 }, { -13.6, 8, 8.6, 2, 16, 2 }, { 13.6, 8, 8.6, 2, 16, 2 } }, block = { 0, 12, 0, 30, 24, 20 } },
 	BoardStand = { w = 11, d = 5.8, h = 10.4, class = "Fixed", made = "Wood", color = "F08A2C", solids = { { 0.03, 4.14, -0.15, 8.36, 8.28, 1.19 } } },

@@ -10,7 +10,7 @@ Ailments.Head = { growth = 0.25, most = 2.2, step = 0.05, door = 1.6, sight = 0.
 -- squeak is heard. hop: upward speed, well below a jump.
 Ailments.Hiccup = { least = 6, most = 11, warn = 0.5, still = 3, rest = 20, moving = 1.5, loud = 60, hop = 22 }
 -- most: pieces on one person. slow, rattle: per piece. again: seconds before a shaken off piece sticks again. jump: upward speed that shakes.
-Ailments.Sticky = { most = 4, reach = 2.4, slow = 0.06, rattle = 0.12, pieces = 40, again = 2.5, jump = 28 }
+Ailments.Sticky = { most = 4, reach = 2.4, slow = 0.06, rattle = 0.12, pieces = 40, again = 2.5, jump = 28, rise = 5, within = 0.4 }
 
 -- How big every head is this many seconds after the doors opened.
 function Ailments.head(since: number): number
@@ -80,6 +80,21 @@ end
 
 function Ailments.loud(count: number?): number -- how much further your steps carry
 	return 1 + pieces(count) * Ailments.Sticky.rattle
+end
+
+-- Did somebody jump? Going up fast says so at once. When the server looked too late for that, the height gained in a moment
+-- does: no hill and no stairs lift anybody that quickly. trail: the heights seen lately, this one is added.
+function Ailments.jumped(trail: { { at: number, y: number } }, clock: number, y: number, up: number): boolean
+	local row = Ailments.Sticky
+	while trail[1] and clock - trail[1].at > row.within + 1e-6 do
+		table.remove(trail, 1)
+	end
+	local lowest = y
+	for _, one in trail do
+		lowest = math.min(lowest, one.y)
+	end
+	table.insert(trail, { at = clock, y = y })
+	return up > row.jump or y - lowest > row.rise
 end
 
 return Ailments

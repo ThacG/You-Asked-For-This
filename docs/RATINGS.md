@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
-| [Sounds](#sounds) | 226 | 8.7 | 219 | 7 | 0 |
+| [Sounds](#sounds) | 226 | 8.7 | 214 | 7 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
 | [Concept art](#concept-art) | 83 | 8.9 | 83 | 0 | 0 |
 
@@ -33,15 +33,15 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak |
 | ---: | --- | --- |
-| **4** | Alien Chatter (sounds) | sounds like a witch cackling 100%, not like an alien talking |
-| **4** | Penguin Honk (sounds) | sounds like a lion roaring 95%, not like a penguin calling |
-| **4** | Room (sounds) | sounds like a piano 98%, not like a quiet office at night |
-| **4** | Room Graveyard (sounds) | sounds like a wolf howling 100%, not like wind in a graveyard at night |
-| **4** | Sand Pour Loop (sounds) | sounds like plastic bag crinkling 70%, not like sand pouring |
-| **4** | Scorpion Nest (sounds) | sounds like slime squishing 85%, not like many insects skittering |
-| **4** | Shop Power Cut (sounds) | sounds like a laser 100%, not like the power of a building failing |
+| **3** | Shop Power Cut (sounds) | Codex: Lower the opening impact by 8 dB and shorten its boom to 200 ms. Add a steady electrical buzz before the failure, then five distinct relay clacks and fluorescent sputters spaced 250–550 ms apart. Remove a layer of hum with each shutdown until the room falls silent. |
+| **4** | Scorpion Nest (sounds) | Codex: Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz. |
+| **5** | Grave Thinks (sounds) | Codex: Reduce the coarse low-mid texture around 150–500 Hz by 6 dB. Introduce three soft, rounded magical pulses at roughly 0.3, 1.3 and 2.4 s with gently rising pitch and a delicate sparkling tail. Leave the final decision to the bell. |
+| **5** | Penguin Honk (sounds) | Codex: Remove 280 ms of leading silence. Lower the main call by four semitones, add a rough nasal throat layer 8 dB underneath and give the second note more presence. The smooth harmonics suggest a cartoon cackle. |
 | **5.5** | City (places) | good skyline and shop fronts, but it is made of square rooms and not of streets, and the towers are boxes |
 | **5.5** | Castle (places) | good stone and torch light, but a castle in name only: square yards, no gate, no keep, no height |
+| **5.6** | Room (sounds) | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. |
+| **5.8** | Room Graveyard (sounds) | Codex: Raise the wind bed by 8 dB and lower the call by 4 dB. Replace the sustained howl-like contour with two rounded owl hoots around 350–500 Hz, separated by 400 ms. Introduce gentle wind movement throughout. |
+| **5.8** | Sand Pour Loop (sounds) | Codex: Reduce the sharp crinkling peaks by 4–6 dB and narrow the level swings to about 3 dB. Add a continuous softer stream of grains striking stone around 500 Hz–3 kHz, occasional individual pebble ticks and a quiet 0.5-second stone-room reflection. Crossfade the loop over 400 ms. |
 
 ## Places
 
@@ -483,25 +483,33 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **4** | Alien Chatter | sounds like a witch cackling 100%, not like an alien talking | computer |
-| **4** | Penguin Honk | sounds like a lion roaring 95%, not like a penguin calling | computer |
-| **4** | Room | sounds like a piano 98%, not like a quiet office at night | computer |
-| **4** | Room Graveyard | sounds like a wolf howling 100%, not like wind in a graveyard at night | computer |
-| **4** | Sand Pour Loop | sounds like plastic bag crinkling 70%, not like sand pouring | computer |
-| **4** | Scorpion Nest | sounds like slime squishing 85%, not like many insects skittering | computer |
-| **4** | Shop Power Cut | sounds like a laser 100%, not like the power of a building failing | computer |
+| **3** | Shop Power Cut | Codex: Lower the opening impact by 8 dB and shorten its boom to 200 ms. Add a steady electrical buzz before the failure, then five distinct relay clacks and fluorescent sputters spaced 250–550 ms apart. Remove a layer of hum with each shutdown until the room falls silent. | Codex |
+| **4** | Scorpion Nest | Codex: Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz. | Codex |
+| **5** | Grave Thinks | Codex: Reduce the coarse low-mid texture around 150–500 Hz by 6 dB. Introduce three soft, rounded magical pulses at roughly 0.3, 1.3 and 2.4 s with gently rising pitch and a delicate sparkling tail. Leave the final decision to the bell. | Codex |
+| **5** | Penguin Honk | Codex: Remove 280 ms of leading silence. Lower the main call by four semitones, add a rough nasal throat layer 8 dB underneath and give the second note more presence. The smooth harmonics suggest a cartoon cackle. | Codex |
+| **5.6** | Room | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. | Codex |
+| **5.8** | Room Graveyard | Codex: Raise the wind bed by 8 dB and lower the call by 4 dB. Replace the sustained howl-like contour with two rounded owl hoots around 350–500 Hz, separated by 400 ms. Introduce gentle wind movement throughout. | Codex |
+| **5.8** | Sand Pour Loop | Codex: Reduce the sharp crinkling peaks by 4–6 dB and narrow the level swings to about 3 dB. Add a continuous softer stream of grains striking stone around 500 Hz–3 kHz, occasional individual pebble ticks and a quiet 0.5-second stone-room reflection. Crossfade the loop over 400 ms. | Codex |
+| **6** | Dust Trickle | Codex: Lower the continuous 6–12 kHz hiss by 5 dB. Add irregular grain impacts around 1–4 kHz and several tiny pebble ticks, keeping the trickle active until 1.65 s before a short fade. | Codex |
+| **6** | Goose Hiss | Codex: Reduce the initial sub-100 Hz thump by 8–10 dB. Add a 15–30 ms hard beak clack and a low, raspy avian throat sound underneath the hiss at about −8 dB relative to it. Give the airflow a more aggressive initial attack and slightly uneven pressure. | Codex |
+| **6** | Goose Honk | Codex: Each group currently has three pronounced pulses. Merge them into two unmistakable sustained honks of roughly 350 and 500 ms with a 180 ms gap. Add a deep throaty resonance around 180–300 Hz, preserve a piercing nasal edge around 1–2 kHz and make the second honk 2 dB louder. | Codex |
+| **6.4** | Alien Chatter | Codex: Break up the cackling quality with two or three contrasting consonants and a short breath between phrases. Add a subtly detuned throat resonance 12 dB below the voice for creepiness. Allow 80–120 ms for the final syllable to decay. | Codex |
+| **6.8** | Room Cavern | Codex: Reduce the prominent burst around 9.7 s by 6 dB. Add distinct water drops with 0.8–1.5 s cavern reflections and a gently moving 100–300 Hz air layer. Crossfade the loop over 500 ms. | Codex |
 
-<details><summary>219 sounds that are good enough</summary>
+<details><summary>214 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **8** | Dinosaur Roar 2 | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
+| **8** | Grave Bell | Codex: The single strong onset, distinct sustained partials and smooth decay provide a clear decision cue with room for pitch variation. | Codex |
 | **8** | Monkey Scream | sounds like a crocodile hissing 86%, not like a monkey screaming | computer |
 | **8** | Problem Whistle | sounds like a monkey screaming 71%, not like a referee whistle | computer |
 | **8** | Surprise Rumble | sounds like metal crashing 88%, not like a building rumbling and shaking | computer |
 | **8** | Zombie Step | sounds like a drum hit 84%, not like a dragging footstep | computer |
+| **8.4** | Ceiling Creak | Codex: Several sharply separated fractures build into a denser burst before fading quickly. The short envelope suits an immediate warning. | Codex |
 | **8.4** | Clown Jingle | too quiet, 0.18 of 1 at its loudest | computer |
 | **8.4** | Snake Hiss | too quiet, 0.19 of 1 at its loudest | computer |
+| **8.4** | Stone Fall | Codex: The concentrated initial impact and progressively separated debris transients give the event convincing weight and a clear aftermath. | Codex |
 | **8.5** | Bear Roar |  | computer |
 | **8.5** | Bees Angry |  | computer |
 | **8.5** | Call Bell |  | computer |
@@ -541,9 +549,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Gate Bonk |  | computer |
 | **8.5** | Gate Slam |  | computer |
 | **8.5** | Globe |  | computer |
-| **8.5** | Goose Hiss |  | computer |
-| **8.5** | Goose Honk |  | computer |
-| **8.5** | Grave Thinks |  | computer |
 | **8.5** | Gravity On |  | computer |
 | **8.5** | Ice Break |  | computer |
 | **8.5** | Invite Knock |  | computer |
@@ -611,12 +616,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Zombie Grab |  | computer |
 | **8.5** | Zombie Groan |  | computer |
 | **8.5** | Zombie Spot |  | computer |
+| **8.6** | Ceiling Rumble | Codex: The strong low-frequency energy, repeated impacts and extended decay convey substantial movement overhead and imminent danger. | Codex |
 | **8.6** | Skeleton Rattle |  | computer |
 | **8.8** | Ghost Boo |  | computer |
 | **8.8** | Room Castle |  | computer |
 | **9** | Dinosaur Grunt |  | computer |
 | **9** | Dinosaur Roar | Thac on 30 December: good, and better than DinosaurRoar2. No number was given | Thac |
-| **9** | Dust Trickle |  | computer |
 | **9** | Find Mythic |  | computer |
 | **9** | Ghost Moan |  | computer |
 | **9** | Office Shift |  | computer |
@@ -636,7 +641,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.4** | Bats Swarm |  | computer |
 | **9.4** | Bees Buzz |  | computer |
 | **9.4** | Catapult Throw |  | computer |
-| **9.4** | Ceiling Rumble |  | computer |
 | **9.4** | Deeper Lift |  | computer |
 | **9.4** | Dinosaur Scream 2 |  | computer |
 | **9.4** | Dinosaur Step |  | computer |
@@ -652,7 +656,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.4** | Ninja Smoke |  | computer |
 | **9.4** | Problem Gust |  | computer |
 | **9.4** | Robot Charge |  | computer |
-| **9.4** | Room Cavern |  | computer |
 | **9.4** | Room Circus |  | computer |
 | **9.4** | Room Desert |  | computer |
 | **9.4** | Room Mansion |  | computer |
@@ -673,7 +676,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.5** | Cannon Fire |  | computer |
 | **9.5** | Cannon Fly |  | computer |
 | **9.5** | Car Pass |  | computer |
-| **9.5** | Ceiling Creak |  | computer |
 | **9.5** | Cow Moo |  | computer |
 | **9.5** | Devil Ring |  | computer |
 | **9.5** | Dinosaur Crash |  | computer |
@@ -687,7 +689,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.5** | Film Launch |  | computer |
 | **9.5** | Film Tear |  | computer |
 | **9.5** | Fire Loop |  | computer |
-| **9.5** | Grave Bell |  | computer |
 | **9.5** | Ice Freeze |  | computer |
 | **9.5** | Kaiju Roar |  | computer |
 | **9.5** | Kaiju Step |  | computer |
@@ -706,7 +707,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.5** | Smash Pots |  | computer |
 | **9.5** | Smash Wall |  | computer |
 | **9.5** | Snack Crunch |  | computer |
-| **9.5** | Stone Fall |  | computer |
 | **9.5** | Surprise Crash |  | computer |
 | **9.5** | Surprise Jam |  | computer |
 | **9.5** | Tide Loop |  | computer |

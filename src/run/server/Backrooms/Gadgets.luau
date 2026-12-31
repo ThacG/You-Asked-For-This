@@ -11,7 +11,7 @@ export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: n
 local STAND = 3 -- how far in front of it people stand
 
 -- Places whose special thing is a piece of furniture, and what it becomes.
-local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "CircusCannon", "Cannon" }, Catapults = { "Catapult", "Catapult" }, Dig = { "DigMound", "Dig" }, Trades = { "OfferingStone", "Trade" }, Traffic = { "CallBox", "Taxi" } } :: { [string]: { string } }
+local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "CircusCannon", "Cannon" }, Siege = { "BigCatapult", "Catapult" }, Dig = { "DigMound", "Dig" }, Trades = { "OfferingStone", "Trade" }, Traffic = { "CallBox", "Taxi" } } :: { [string]: { string } }
 
 -- Is a place about this piece? Then nothing else may take its spot.
 function Gadgets.special(kind: string): boolean
@@ -148,7 +148,7 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 					local x, z = thing.x + outX * thing.w / 2, thing.z + outZ * thing.d / 2
 					local box = plan.rooms[thing.room].box
 					local inside = math.abs(x + outX * STAND - box.x) < box.w / 2 and math.abs(z + outZ * STAND - box.z) < box.d / 2
-					if (inside or (only ~= "Fires" and only ~= "Tide")) and reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
+					if (inside or (only ~= "Fires" and only ~= "Tide" and only ~= "Siege")) and reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
 						table.insert(list, { kind = FURNITURE[only][2], x = x, z = z, outX = outX, outZ = outZ, room = thing.room, thing = i })
 						break
 					end
@@ -161,6 +161,19 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 				local right = (one.x - road.x0) * road.dz - (one.z - road.z0) * road.dx
 				if math.abs(right) < best then
 					best, one.lane, one.last = math.abs(right), i, right < 0
+				end
+			end
+		end
+		if only == "Siege" then -- the levers of the gate, one on each side of the wall
+			for _, side in { -1, 1 } do
+				local x, z = -side * 13, plan.shifts[1].wall.z + side * 10.1
+				if reach(layout, foot, x, z + side * STAND) then
+					table.insert(list, { kind = "Lever", x = x, z = z, outX = 0, outZ = side, room = 1, shift = 1 })
+					for _, room in plan.rooms do
+						if math.abs(x - room.box.x) < room.box.w / 2 and math.abs(z - room.box.z) < room.box.d / 2 then
+							list[#list].room = room.id
+						end
+					end
 				end
 			end
 		end

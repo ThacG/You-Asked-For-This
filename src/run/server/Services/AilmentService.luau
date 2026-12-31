@@ -79,7 +79,7 @@ local function stick(now: Job, player: Player, root: BasePart, piece: Piece)
 	local character = player.Character :: Model
 	local mine = now.worn[player]
 	if not mine then
-		mine = { character = character, pieces = {}, at = root.CFrame }
+		mine = { character = character, pieces = {}, at = root.CFrame, trail = {} }
 		now.worn[player] = mine
 	end
 	table.insert(mine.pieces, piece)
@@ -222,7 +222,9 @@ local function sticky(now: Job, clock: number, crowd: { { player: Player, root: 
 			shake(now, player, clock)
 		else
 			mine.at = root.CFrame
-			if not humanoid.Sit and root.AssemblyLinearVelocity.Y > Ailments.Sticky.jump then
+			if humanoid.Sit then
+				table.clear(mine.trail)
+			elseif Ailments.jumped(mine.trail, clock, root.Position.Y, root.AssemblyLinearVelocity.Y) then
 				shake(now, player, clock)
 			end
 		end

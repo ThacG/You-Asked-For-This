@@ -1,5 +1,6 @@
 --!strict
 -- Checks the open places as a builder would see them. Field: with of(). seeds: how many of each.
+local RING = { RingWall = true, RingWallBroken = true, GateHouse = true, CornerTower = true } :: { [string]: boolean }
 return function(Field: any, Lands: any, Furniture: any, id: string, seeds: number, Places: any, Config: any, Gadgets: any, original: any?): string
 	local failed: { [string]: number }, checks = {}, 0
 	local function check(rule: string, pass: boolean)
@@ -81,9 +82,39 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 			end
 			check("water slows off bridge", plan.wading(stream[2].x, stream[2].z) and Places.List.Forest.wade == 0.8)
 		end
+		if id == "Castle" then
+			local wall = plan.shifts[1].wall
+			check("moat in front of the wall", stream[1].x == -180 and stream[#stream].x == 180 and stream[10].z < wall.z - 15)
+			check("one bridge, to the gate", #plan.crossings == 1 and plan.crossings[1].x == wall.x and not plan.wading(plan.crossings[1].x, plan.crossings[1].z))
+			check("gate and hole are apart", math.abs(plan.breach.x) >= 80 and foot[at(plan.breach.x, wall.z)] ~= nil and hunter[at(plan.breach.x, wall.z)] ~= nil)
+			check("the gate is open", foot[at(0, wall.z)] ~= nil and hunter[at(0, wall.z)] ~= nil)
+			local shut = table.clone(plan)
+			shut.walls = table.clone(plan.walls)
+			table.insert(shut.walls, wall)
+			local round, chase = field.walk(shut, 2), field.walk(shut, 7)
+			check("a shut gate is shut", round[at(0, wall.z)] == nil)
+			local lost, stuck = 0, 0
+			for id, steps in foot do
+				lost += if steps and not round[id] and math.abs((id - 1) // 181 * 2 - wall.z) > 6 then 1 else 0
+			end
+			for id, steps in hunter do
+				stuck += if steps and not chase[id] and math.abs((id - 1) // 181 * 2 - wall.z) > 11 then 1 else 0
+			end
+			check("a shut gate locks nobody in", lost == 0 and stuck == 0)
+			local keep = plan.rooms[2]
+			check("the keep is on its hill and looks at the gate", keep.kind == "Keep" and math.abs(plan.height(keep.box.x, keep.box.z) - 4) < 0.01 and math.abs(math.cos(plan.pieces[#plan.pieces].turn)) <= 1)
+			for _, home in plan.homes do
+				check("no house hides the keep from the gate", math.abs(home.x) >= 30)
+			end
+			local levers = 0
+			for _, one in gadgets do
+				levers += if one.kind == "Lever" then 1 else 0
+			end
+			check("a lever on both sides", levers == 2)
+		end
 		if shore or stream then
 			local paths = Field.paths(plan)
-			local bridge = if stream then plan.crossings[2] else nil
+			local bridge = if stream then plan.crossings[2] or plan.crossings[1] else nil
 			local over = false
 			for _, line in paths do
 				if bridge and math.abs(line[1] - bridge.x) <= bridge.w / 2 and (line[2] - bridge.z) * (line[4] - bridge.z) <= 0 then
@@ -117,7 +148,7 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 			check("nothing in front of the doors", math.abs(thing.x) - thing.w / 2 >= 17 or thing.z - thing.d / 2 >= 32)
 			for j = i + 1, #plan.things do
 				local other = plan.things[j]
-				if thing.kind ~= other.kind then
+				if thing.kind ~= other.kind and not (RING[thing.kind] and RING[other.kind]) then -- a wall grows into its towers
 					check("nothing in each other", math.abs(thing.x - other.x) >= (thing.w + other.w) / 2 or math.abs(thing.z - other.z) >= (thing.d + other.d) / 2)
 				end
 			end
@@ -143,7 +174,7 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 				index[i] = true
 			end
 		end
-		check("stone circle", not stream or (stones >= 5 and stones <= 7))
+		check("stone circle", not stream or land.walled or (stones >= 5 and stones <= 7))
 		check("hut row", not shore or (huts >= 3 and huts <= 4))
 		for _, list in { plan.loot, plan.food, plan.hides, { plan.chicken, plan.hunter } } do
 			for _, spot in list do

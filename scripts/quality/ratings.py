@@ -78,12 +78,15 @@ def everything():
         for name, row in first[kind].items():
             if f"{kind}/{name}" not in made:
                 add(group, name, row["mark"], row["why"], "look")
+    import sounds
     for name, row in load(BOOK / "Sounds.json").items():
         group = "Music" if row["kind"] == "music" else "Sounds"
         if row.get("ear"):
             out.append((group, name, row["ear"]["mark"], row["ear"].get("why", ""), row["ear"]["by"]))
         elif row.get("heard") and group == "Sounds":
-            out.append((group, name, score(row["heard"]["marks"]), "; ".join(row["heard"]["faults"]), "ear"))
+            _, mark, why = sounds.state(name, row)                    # the same mark as the gate, with what Codex or Antigravity said
+            judged = row.get("judge") and row["judge"]["stamp"] == row["heard"]["stamp"]
+            out.append((group, name, mark, why, row["judge"]["by"] if judged else "ear"))
         else:
             out.append((group, name, None, "nobody has judged it yet", "ear"))
     pictures = load(BOOK / "Pictures.json")

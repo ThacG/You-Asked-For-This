@@ -232,7 +232,7 @@ local function enter(new: Instance)
 	end
 	leave()
 	map = new
-	if new:GetAttribute("Place") == "Forest" or new:GetAttribute("Place") == "Farm" then
+	if new:GetAttribute("Place") == "Forest" or new:GetAttribute("Place") == "Farm" or new:GetAttribute("Place") == "Castle" then
 		air = breathe()
 	elseif new:GetAttribute("Place") == "Graveyard" then
 		air = breathe(true)

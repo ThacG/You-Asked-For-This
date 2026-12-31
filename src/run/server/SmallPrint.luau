@@ -12,7 +12,7 @@ function Print.fits(id: string, c: any): boolean
 		return c.grid and c.crew >= 1
 	end
 	if id == "Maintenance" then
-		return c.place ~= "Forest" and c.place ~= "Desert" and c.place ~= "Beach" and c.place ~= "Graveyard" and c.place ~= "City" and c.place ~= "Farm"
+		return c.place ~= "Forest" and c.place ~= "Desert" and c.place ~= "Beach" and c.place ~= "Graveyard" and c.place ~= "City" and c.place ~= "Farm" and c.place ~= "Castle"
 	end
 	if id == "Fragile" then
 		return not c.slippery
