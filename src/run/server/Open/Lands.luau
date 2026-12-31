@@ -11,6 +11,7 @@
 --   walled    a ring wall with a gate and a moat in front of it. The zone called Bank is what lies outside, the rest is inside
 --   fair      a big top in the middle, a gate and a fence in front of it, and rides far from each other, see Fair
 --   lake      a frozen lake in the middle with a village and a station around it, see Frozen
+--   candy     a chocolate river from the factory to the landing, with two bridges, jellies and caramel, see Candy
 --   corn      the zones called Corn and Maze grow it, see Corn, and a tractor is parked somewhere
 --   edge      what the land ends in: dunes that rise all around, rocks on some stretches of them, and foot, what lies along the rest.
 --             rocks: how much of the edge they take. reach: how far they go out
@@ -25,7 +26,7 @@ export type Land = {
 	rest: string, -- the zone that takes whatever is left over
 	spread: { { kind: string, count: number, least: number, apart: number, square: boolean? } }, -- what the place is about, evenly over all of it
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
-	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, fair: boolean?, town: boolean?, corn: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
+	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, candy: boolean?, fair: boolean?, town: boolean?, corn: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
 	lamp: string?, -- the colour of windows and lanterns, where it is night
 }
@@ -273,6 +274,32 @@ Lands.List = {
 		litter = { Pebbles = 1 }, thick = 1, dense = { 1.6, 1.1 },
 		edge = { "IceCliff", "IceBerg" }, foot = { "SnowRock", "SnowFir", "SnowRock" }, rows = 2, rocks = 0.6, reach = 18,
 		ground = { swell = 1, long = 100, ripple = 0.05, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
+	-- A golden evening in a child's dream. Everything is sweet and nothing stands still. See Open/Candy for where the zones and the river go.
+	Candyland = {
+		id = "Candyland", candy = true, lamp = "FFC36A", wide = 9, deep = 8, bites = { 2, 4 }, landmark = "Factory", rest = "Meadow",
+		houses = { "GingerHouse" }, homes = { 2, 2 },
+		spread = {
+			{ kind = "GumballMachine", count = 8, least = 4, apart = 50, square = true }, { kind = "ChocolateFountain", count = 2, least = 1, apart = 90 },
+			{ kind = "CaneLamp", count = 8, least = 4, apart = 44 },
+		},
+		zones = {
+			Entrance = { name = "VISITOR PARKING", w = 3, h = 1, count = { 1, 1 }, fill = 0.4, cover = { CookieRock = 1 }, clutter = { SweetJar = 1, MarshmallowBench = 1 } },
+			Factory = { name = "THE SWEET FACTORY", w = 2, h = 2, count = { 1, 1 }, fill = 0, sets = { { { "SweetFactory", 0, 0, 0 }, { "LiquoriceWheel", 33, 0, 90 } } } },
+			JellyHills = { name = "JELLY HILLS", w = 2, h = 2, count = { 1, 1 }, fill = 0.3, clutter = { SugarCrystal = 1 } },
+			Marsh = { name = "CARAMEL MARSH", w = 2, h = 2, count = { 1, 1 }, fill = 0.5, cover = { CookieRock = 1 }, clutter = { WaferStack = 1 } },
+			Lollipops = { name = "LOLLIPOP WOOD", w = 2, h = 2, count = { 1, 1 }, fill = 1.2, cover = { LollipopTree = 1 } },
+			Cotton = { name = "COTTON CANDY GROVE", w = 2, h = 2, count = { 1, 1 }, cover = { CottonTree = 1 }, clutter = { SugarCrystal = 1 } },
+			Gumballs = { name = "GUMBALL SQUARE", w = 2, h = 2, count = { 1, 1 }, fill = 0.7, cover = { CupcakeStand = 1, LollipopTree = 1 }, clutter = { SweetJar = 3, MarshmallowBench = 2 } },
+			Arches = { name = "DOUGHNUT ARCHES", w = 2, h = 2, count = { 1, 1 }, cover = { DoughnutArch = 3, CookieRock = 1 }, clutter = { CaneFence = 2, SweetJar = 1 } },
+			Market = { name = "CUPCAKE MARKET", w = 2, h = 2, count = { 1, 1 }, cover = { CupcakeStand = 3, WaferStack = 1 }, clutter = { MarshmallowBench = 2, WaferStack = 2, SweetJar = 1 } },
+			Meadow = { name = "SUGAR MEADOW", w = 1, h = 1, count = { 0, 0 } },
+		},
+		cover = { LollipopTree = 4, CottonTree = 2, CookieRock = 3, SugarCrystal = 1, CupcakeStand = 0.5 },
+		clutter = { SweetJar = 2, MarshmallowBench = 2, WaferStack = 2, CaneFence = 2, SugarCrystal = 1 },
+		litter = {}, thick = 0, dense = { 1.6, 1 },
+		edge = { "IceCreamMountain" }, foot = { "CookieRock", "LollipopTree", "CottonTree" }, rows = 2, rocks = 0.6, reach = 22,
+		ground = { swell = 2.2, long = 100, ripple = 0.05, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
 } :: { [string]: Land }
 

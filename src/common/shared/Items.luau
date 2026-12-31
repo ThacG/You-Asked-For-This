@@ -171,6 +171,14 @@ Items.Places = {
 		{ trait = "Fragile", name = "Unmelted snowflake", value = 165, size = Vector3.new(1.6, 1.6, 0.4), color = hex("D6EEFF") },
 		{ trait = "Treasure", name = "Undelivered present", value = 370, size = Vector3.new(1.5, 1.5, 1.5), color = hex("C2362E") },
 	},
+	Candyland = {
+		{ trait = "Roll", name = "Jawbreaker", value = 12, size = Vector3.new(1.3, 1.3, 1.3), color = hex("E8475C") },
+		{ trait = "Loud", name = "Shaken lemonade", value = 26, size = Vector3.new(0.9, 1.8, 0.9), color = hex("F4DA4A") },
+		{ trait = "Glow", name = "Glowing gummy worm", value = 49, size = Vector3.new(0.6, 0.7, 1.9), color = hex("7CF56A") },
+		{ trait = "Heavy", name = "Chocolate anvil", value = 93, size = Vector3.new(2.4, 1.7, 1.3), color = hex("5A3018") },
+		{ trait = "Fragile", name = "Spun sugar swan", value = 170, size = Vector3.new(1, 1.7, 1.5), color = hex("FFF0F6") },
+		{ trait = "Treasure", name = "Rock candy crown", value = 370, size = Vector3.new(1.6, 1.2, 1.6), color = hex("B79CFF") },
+	},
 	Castle = {
 		{ trait = "Roll", name = "Cannonball", value = 13, size = Vector3.new(1.3, 1.3, 1.3), color = hex("3D4247") },
 		{ trait = "Loud", name = "Royal trumpet", value = 28, size = Vector3.new(0.8, 1, 1.7), color = hex("D9A93B") },

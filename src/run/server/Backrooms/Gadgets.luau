@@ -12,7 +12,7 @@ export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: n
 local STAND = 3 -- how far in front of it people stand
 
 -- Places whose special thing is a piece of furniture, and what it becomes.
-local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "StarCannon", "Cannon" }, Siege = { "BigCatapult", "Catapult" }, Cold = { "SnowBrazier", "Brazier" }, Dig = { "DigMound", "Dig" }, Trades = { "OfferingStone", "Trade" }, Traffic = { "CallBox", "Taxi" } } :: { [string]: { string } }
+local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "StarCannon", "Cannon" }, Siege = { "BigCatapult", "Catapult" }, Cold = { "SnowBrazier", "Brazier" }, Sugar = { "GumballMachine", "Gumball" }, Dig = { "DigMound", "Dig" }, Trades = { "OfferingStone", "Trade" }, Traffic = { "CallBox", "Taxi" } } :: { [string]: { string } }
 
 -- Is a place about this piece? Then nothing else may take its spot.
 function Gadgets.special(kind: string): boolean

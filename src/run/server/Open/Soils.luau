@@ -41,6 +41,11 @@ Soils.List = {
 	FairPath = { slot = 55, base = Enum.Material.WoodPlanks, variant = "FairPath", plain = Enum.Material.WoodPlanks, color = "A87950", tint = "FFFFFF" },
 	Sawdust = { slot = 56, base = Enum.Material.Ground, variant = "Sawdust", plain = Enum.Material.Ground, color = "D0A266", tint = "FFFFFF" },
 	LakeBed = { slot = 53, base = Enum.Material.Rock, variant = "LakeBed", plain = Enum.Material.Rock, color = "24405A", tint = "FFFFFF" },
+	SugarGrass = { slot = 23, base = Enum.Material.Grass, variant = "SugarGrass", plain = Enum.Material.Grass, color = "A8D88C", tint = "FFFFFF" },
+	BiscuitPath = { slot = 24, base = Enum.Material.Sandstone, variant = "BiscuitPath", plain = Enum.Material.Sandstone, color = "D8A862", tint = "FFFFFF" },
+	Toffee = { slot = 25, base = Enum.Material.Mud, variant = "Toffee", plain = Enum.Material.Ground, color = "C2853A", tint = "FFFFFF" },
+	PinkSugar = { slot = 26, base = Enum.Material.Salt, variant = "PinkSugar", plain = Enum.Material.Sand, color = "F0B4CC", tint = "FFFFFF" },
+	ChocolateBed = { slot = 27, base = Enum.Material.Ground, variant = "ChocolateBed", plain = Enum.Material.Ground, color = "4A2814", tint = "FFFFFF" },
 } :: { [string]: Soil }
 
 -- Which soil lies where. rest: everywhere else. zones: by the kind of room. path: the worn way from the capsule to the safe buildings.
@@ -51,6 +56,7 @@ Soils.Land = {
 	Desert = { rest = "Dune", zones = { Canyon = "RedSand", Ruins = "Paving", Market = "Paving", Oasis = "Clay", Bones = "Clay", Cacti = "Clay" }, path = "Track", edge = "RedSand" },
 	Graveyard = { rest = "ChurchLawn", bare = true, zones = { Rows = "DryLawn", Family = "DryLawn", Chapel = "GravePath", Plot = "GraveEarth", Angels = "GravePath" }, path = "GravePath", edge = "DryLawn" },
 	Arctic = { rest = "Snowfield", bare = true, zones = { Village = "PackedSnow", Workshop = "PackedSnow", Yard = "PackedSnow", Station = "PackedSnow", Lake = "LakeBed" }, path = "PackedSnow", edge = "Snowfield" },
+	Candyland = { rest = "SugarGrass", bare = true, zones = { Marsh = "Toffee", Cotton = "PinkSugar", Market = "BiscuitPath" }, path = "BiscuitPath", edge = "SugarGrass", water = "ChocolateBed" },
 	Circus = { rest = "FairGrass", bare = true, zones = { Top = "Sawdust", Camp = "Trail", Parking = "Trail" }, path = "FairPath", edge = "FairGrass" },
 	Farm = { rest = "FarmMeadow", bare = true, zones = { Corn = "CornEarth", Maze = "CornEarth", Pigs = "CornEarth", Pumpkins = "CornEarth", Barn = "FarmTrack" }, path = "FarmTrack", edge = "FarmMeadow" },
 	Castle = { rest = "CastleYard", bare = true, zones = { Entrance = "Moss", Bank = "Moss", Keep = "CastlePaving", Market = "CastlePaving", Forge = "CastlePaving" }, path = "CastlePaving", edge = "Moss", water = "Stream" },

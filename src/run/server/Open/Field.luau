@@ -13,12 +13,14 @@ local Lands = require(script.Parent.Lands)
 local Maze = require(script.Parent.Parent.Backrooms.Maze)
 local Fair = require(script.Parent.Fair)
 local Frozen = require(script.Parent.Frozen)
+local Sweets = require(script.Parent.Sweets)
+local Candy = require(game:GetService("ReplicatedStorage").Run.Candy)
 local Town = require(script.Parent.Town)
 
 export type Rect = Maze.Rect
 export type Piece = { kind: string, room: number, x: number, z: number, turn: number, things: { number }, scale: number? }
 export type Tractor = { x: number, z: number, turn: number, cans: { any } } -- where it is parked, and where its fuel lies
-export type Plan = Maze.Plan & { corn: Corn.Corn?, tractor: Tractor?, wading: ((number, number) -> boolean)?, shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }?, town: Town.Town?, breach: { x: number, z: number }?, scenery: { any }?, pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
+export type Plan = Maze.Plan & { river: Candy.Line?, bridges: { Rect }?, jellies: { any }?, caramel: { any }?, corn: Corn.Corn?, tractor: Tractor?, wading: ((number, number) -> boolean)?, shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }?, town: Town.Town?, breach: { x: number, z: number }?, scenery: { any }?, pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
 
 local Field = { distance = Ground.distance, Bank = Ground.Bank } :: any
 local CELL, GRID, HALF, STEP, SIDE = Maze.Cell, Maze.Grid, Maze.Half, Maze.Step, Maze.Side
@@ -96,7 +98,7 @@ end
 
 -- The rooms and the outline -----------------------------------------------------------------------------------
 
-type Board = { face: { [number]: number }?, shore: Ground.Shore?, stream: { Ground.Point }?, town: Town.Town?, crossings: { any }, breach: any?, rooms: { Maze.Room }, at: { [number]: Maze.Room | false }, turned: { [number]: boolean } } -- at: false for land nobody uses yet
+type Board = { river: Candy.Line?, face: { [number]: number }?, shore: Ground.Shore?, stream: { Ground.Point }?, town: Town.Town?, crossings: { any }, breach: any?, rooms: { Maze.Room }, at: { [number]: Maze.Room | false }, turned: { [number]: boolean } } -- at: false for land nobody uses yet
 
 local function outline(random: Random, land: Lands.Land): Board
 	local board: Board = { rooms = {}, at = {}, turned = {}, crossings = {} }
@@ -394,6 +396,10 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 			doors[i] = { x = home.x + home.outX * 21, z = home.z + home.outZ * 21, w = 26, d = 26 }
 		end
 	end
+	if board.river then -- what the river carries home lands here, so nothing stands there
+		local x, z = Candy.landing(board.river, 1)
+		table.insert(doors, { x = x, z = z, w = 10, d = 12 })
+	end
 	local function inside(box: Rect): boolean -- on open land, a step away from its border and from buildings
 		for sx = -1, 1 do
 			for sz = -1, 1 do
@@ -435,6 +441,16 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 			end
 			if land.lake and not Frozen.Stands[kind] and Frozen.wet(box.x, box.z, box.w, box.d) then
 				return false
+			end
+			if board.river and kind ~= "SweetFactory" then
+				if Candy.touches(board.river, box, if kind == "GumballMachine" then 9 else 2.5) then
+					return false
+				end
+				for _, crossing in board.crossings do
+					if not apart(box, crossing, 4) then
+						return false
+					end
+				end
 			end
 			if board.stream then
 				if math.abs(box.z - (if land.walled then Field.Moat else 160)) < 25 + box.d / 2 and Ground.distance(board.stream, box.x, box.z) < Ground.Bank + 3 + math.sqrt(box.w ^ 2 + box.d ^ 2) / 2 then
@@ -769,7 +785,7 @@ function Field.covered(plan: any): number
 	end
 	local all, good = 0, 0
 	for id, solid in walk do
-		if not solid and not (plan.lake and Cold.cell(plan.lake, (id - 1) % SIDE * STEP - HALF, (id - 1) // SIDE * STEP)) then -- the lake is meant to be open
+		if not solid and not (plan.lake and Cold.cell(plan.lake, (id - 1) % SIDE * STEP - HALF, (id - 1) // SIDE * STEP)) and not (plan.river and Candy.wet(plan.river, (id - 1) % SIDE * STEP - HALF, (id - 1) // SIDE * STEP)) then -- the lake is meant to be open
 			all += 1
 			good += if near[id] then 1 else 0
 		end
@@ -903,7 +919,7 @@ end
 function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, string?)
 	local random = Random.new(seed * 64 + try)
 	local board = outline(random, land)
-	local homes = if board.town then Town.lay(random, land, board, put, key) elseif land.lake then Frozen.lay(random, land, board, put, key) elseif land.fair then Fair.lay(random, land, board, put, key) else zones(random, land, board)
+	local homes = if board.town then Town.lay(random, land, board, put, key) elseif land.lake then Frozen.lay(random, land, board, put, key) elseif land.fair then Fair.lay(random, land, board, put, key) elseif land.candy then Sweets.lay(random, land, board, put, key) else zones(random, land, board)
 	if not homes then
 		return nil, "the zones did not fit"
 	end
@@ -916,7 +932,8 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 		seed = seed, tries = try, rooms = board.rooms, links = links, walls = walls, things = yard.things, breach = board.breach,
 		-- The gate counts as a wall that moves. It starts open.
 		shifts = if land.walled then { { wall = { x = 0, z = Field.Ring, w = Field.GateWide, d = 1.4 }, link = 0 } } else {}, loot = {}, food = {}, hides = {},
-		shore = board.shore, stream = board.stream, town = board.town, fair = land.fair, crossings = if board.stream then board.crossings else nil,
+		shore = board.shore, stream = board.stream, town = board.town, fair = land.fair, crossings = if board.stream or board.river then board.crossings else nil,
+		river = board.river, bridges = if board.river then board.crossings else nil,
 		pieces = yard.pieces, border = border, homes = homes, land = land,
 	} :: any
 	if land.corn then
@@ -964,6 +981,12 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 					table.remove(spots, i)
 				end
 			end
+		end
+	end
+	if plan.river then -- nothing anybody needs starts in the chocolate, and every bank is reached over a bridge
+		local why_ = Sweets.settle(random, plan, Field.walk)
+		if why_ then
+			return nil, why_
 		end
 	end
 	if plan.lake then -- nothing anybody needs starts on ice that can give way
@@ -1078,7 +1101,7 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 		end
 		return plan, nil
 	end
-	plan.height = Ground.new(seed + try * 13, land.ground, flats, board.shore, board.stream)
+	plan.height = Ground.new(seed + try * 13, land.ground, flats, board.shore, board.stream or board.river)
 	return plan, nil
 end
 
@@ -1093,6 +1116,11 @@ function Field.paths(plan: Plan): { { number } }
 			local left = if a.x == bridge.x then a.x + bridge.w / 2 else a.x
 			local right = if b.x == bridge.x then b.x - bridge.w / 2 else b.x
 			table.insert(route.walls, { x = (left + right) / 2, z = (a.z + b.z) / 2, w = right - left, d = math.abs(a.z - b.z) + Ground.Bank * 2 })
+		end
+	end
+	if plan.river then -- the biscuit path goes over the bridges
+		for _, wall in Candy.walls(plan.river, plan.bridges :: any) do
+			table.insert(route.walls, wall)
 		end
 	end
 	local foot, paths, used = Maze.walk(route, Maze.Body.Player), {}, {}

@@ -1,6 +1,7 @@
 --!strict
 -- Reserve clear cells on the same connected floor as the doors.
 local Grid = require(script.Parent.Creatures.Grid)
+local Candy = require(game:GetService("ReplicatedStorage").Run.Candy)
 local Cold = require(game:GetService("ReplicatedStorage").Run.Cold)
 local DepthMap = {}
 
@@ -15,7 +16,7 @@ function DepthMap.new(layout: any, plan: any, loot: { Vector3 }, seed: number)
 			return
 		end
 		local p = if floor then Grid.at(floor, id) else { x = x, z = z }
-		if p.x ^ 2 + p.z ^ 2 < (safe + 4) ^ 2 or plan and plan.lake and Cold.cell(plan.lake, p.x, p.z) then -- and nothing to do on thin ice
+		if p.x ^ 2 + p.z ^ 2 < (safe + 4) ^ 2 or plan and plan.lake and Cold.cell(plan.lake, p.x, p.z) or plan and plan.river and (Candy.near(plan.river, p.x, p.z) < Candy.Half + 3 or Candy.caught(plan.caramel, p.x, p.z) or Candy.caught(plan.jellies, p.x, p.z)) then -- and nothing to do on thin ice, in the chocolate, in caramel or in jelly
 			return
 		end
 		for _, other in spots do

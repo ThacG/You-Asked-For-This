@@ -115,6 +115,12 @@ Numbers live in src/common/shared/Items.luau and Mutations.luau. This page expla
 | ArcticGlow | Bottled northern light | Rare | 0.9 × 1.7 × 0.9 | A stoppered glass bottle with a curling ribbon of green light (Glow_mint) and a parcel tag. |
 | ArcticHeavy | Fish in an ice block | Epic | 2.4 × 1.8 × 1.8 | A clear block of blue ice with a surprised fat fish inside and a delivery label frozen on. |
 | ArcticFragile | Unmelted snowflake | Legendary | 1.6 × 1.6 × 0.4 | One hand-sized six-armed crystal on a small black velvet stand, very thin arms. |
+| CandylandRoll | Jawbreaker | Common | 1.3 × 1.3 × 1.3 | A round sweet in rings of red and white, one side a little licked. |
+| CandylandLoud | Shaken lemonade | Uncommon | 0.9 × 1.8 × 0.9 | A yellow bottle with a swelling cork, full of bubbles, tied with red string. |
+| CandylandGlow | Glowing gummy worm | Rare | 0.6 × 0.7 × 1.9 | A green gummy worm with a sleepy face that gives off its own light. |
+| CandylandHeavy | Chocolate anvil | Epic | 2.4 × 1.7 × 1.3 | A blacksmith's anvil of dark chocolate with one bite out of the horn. |
+| CandylandFragile | Spun sugar swan | Legendary | 1.0 × 1.7 × 1.5 | A swan of white spun sugar with very thin wings on a wafer foot. |
+| CandylandTreasure | Rock candy crown | Mythic | 1.6 × 1.2 × 1.6 | A crown of violet and pink sugar crystals on a liquorice band. It fizzes when its carrier stands still. |
 | ArcticTreasure | Undelivered present | Mythic | 1.5 × 1.5 × 1.5 | A red present with a gold bow and a snowed-on label that says RETURN TO SENDER. |
 | CastleRoll | Cannonball | Common | 1.3 × 1.3 × 1.3 | Pitted iron ball with a paper postage stamp and a return address label. |
 | CastleLoud | Royal trumpet | Uncommon | 0.8 × 1 × 1.7 | Brass herald trumpet with a small blue pennant, a crown in relief, a dent in the bell. |
