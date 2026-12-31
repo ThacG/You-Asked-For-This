@@ -17,6 +17,7 @@ local ShopDress = require(script.Parent.Maps.ShopDress)
 local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
+local Tally = require(script.Parent.Tally)
 local Trades = require(ReplicatedStorage.Run.Trades)
 
 local VOXEL = 4
@@ -268,6 +269,7 @@ return function(tools: any): { [string]: any }
 		local kind = Trades.pick(now.dice, rank, "Graveyard", grave.kind, if RunService:IsStudio() then nil else LootArt.ready)
 		local at = now.map.place(Vector3.new(spot.at.x + spot.at.outX * 1.6, LootArt.height(kind) / 2 - 0.05, spot.at.z + spot.at.outZ * 1.6)) * CFrame.Angles(0, now.dice:NextNumber(0, 6.28), 0)
 		StorageService.Trade(item.id, kind, math.floor(RunConfig.Loot[kind].value * now.reward + 0.5), at)
+		Tally.add(grave.owner, "Trade")
 		spot.part:SetAttribute("Trade", nil)
 		spot.part:SetAttribute("Traded", outcome)
 		CreatureService.Noise("Clatter", at.Position, now.row.loud)

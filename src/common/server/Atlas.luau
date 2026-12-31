@@ -4,7 +4,8 @@ local AssetService = game:GetService("AssetService")
 
 local Atlas = {}
 
-Atlas.Run = "Capsule Run" -- exactly this name, see docs/TESTER_RELEASE.md
+Atlas.Run = "Capsule Run" -- exactly these names, see docs/TESTER_RELEASE.md
+Atlas.Tutorial = "Tutorial"
 
 local known: { [string]: number }?
 
@@ -41,13 +42,13 @@ function Atlas.find(name: string): number?
 	return places()[string.lower(name)]
 end
 
--- The lobby, for somebody who did not come from it: the place of that name, or the one that is not this one.
+-- The lobby, for somebody who did not come from it: the place of that name, or the one that is none of the others.
 function Atlas.lobby(): number?
 	local other
 	for name, id in places() do
 		if name == "lobby" then
 			return id
-		elseif id ~= game.PlaceId then
+		elseif id ~= game.PlaceId and name ~= string.lower(Atlas.Run) and name ~= string.lower(Atlas.Tutorial) then
 			other = id
 		end
 	end

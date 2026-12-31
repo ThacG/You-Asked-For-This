@@ -7,13 +7,16 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Bank = require(script.Parent.Bank)
+local Career = require(script.Parent.Career)
 local GiftDesk = require(script.Parent.GiftDesk)
 local PassDesk = require(script.Parent.PassDesk)
 local Profile = require(script.Parent.Profile)
+local Levels = require(ReplicatedStorage.Common.Levels)
 local Passes = require(ReplicatedStorage.Common.Passes)
 local Settings = require(ReplicatedStorage.Common.Settings)
 local Shop = require(ReplicatedStorage.Common.Shop)
 local Vault = require(script.Parent.Vault)
+local Watcher = require(script.Parent.Watcher)
 
 local Perks = {}
 
@@ -21,7 +24,7 @@ type Guest = {
 	userId: number, profile: Shop.Profile, coins: number, loaded: boolean,
 	run: string?, packed: boolean, packing: boolean, -- which run they are on, and whether the bag has been unpacked for it
 	pending: { [string]: any }, dueAt: number, saving: boolean, -- settings that are not saved yet
-	asked: { number },
+	asked: { number }, visit: string, since: number, -- this stay in the lobby, for the time in their profile
 }
 local guests: { [Player]: Guest } = {}
 local where, started = "Lobby", false
@@ -61,7 +64,38 @@ function Perks.view(player: Player): { [string]: any }
 		bag[id] = on and (profile.supplies[id] or 0) > 0
 	end
 	local coins = if guest then guest.coins else 0
-	return { cash = Profile.purse(profile, coins), earned = coins, owned = profile.owned, supplies = profile.supplies, bag = bag, equipped = Shop.worn(profile, passes), passes = passes, stats = profile.stats, credits = profile.credits }
+	return { cash = Profile.purse(profile, coins), earned = Profile.earned(profile, coins), owned = profile.owned, supplies = profile.supplies, bag = bag, equipped = Shop.worn(profile, passes), passes = passes, stats = profile.stats, credits = profile.credits, best = profile.best, daily = profile.daily }
+end
+
+-- Their own way up: level, index, bonuses and what is new. See docs/plans/PROGRESSION.md.
+function Perks.career(player: Player): { [string]: any }
+	return Career.view(Perks.profile(player))
+end
+
+-- As it was last read or written. An empty one until then.
+function Perks.profile(player: Player): Shop.Profile
+	local guest = guests[player]
+	return if guest then guest.profile else Shop.fill(nil)
+end
+
+-- What the Bank has paid them.
+function Perks.coins(player: Player): number
+	local guest = guests[player]
+	return if guest then guest.coins else 0
+end
+
+-- What they have collected, see Index.
+function Perks.book(player: Player): { [string]: { number } }
+	return Perks.profile(player).index
+end
+
+-- What is in their stash, for everybody: how much, and what stands in their office.
+function Perks.stash(player: Player, account: Bank.Account)
+	if player.Parent then
+		player:SetAttribute("Stash", #account.stash)
+		local shown = Bank.shown(account, Career.view(Perks.profile(player)).stands)
+		player:SetAttribute("Shown", if #shown > 0 then HttpService:JSONEncode(shown) else nil)
+	end
 end
 
 local function money(player: Player, guest: Guest)
@@ -159,6 +193,12 @@ local function apply()
 			set(player, "Bag" .. id, if me.pack and (me.pack.items[id] or 0) > 0 then me.pack.items[id] else nil)
 		end
 		set(player, "ProfileReady", guest.loaded or nil)
+		if guest.loaded then
+			local state = Career.state(guest.profile)
+			set(player, "Level", state.level)
+			set(player, "Stars", state.stars)
+			set(player, "Rank", Levels.Ranks[state.rank].id)
+		end
 		dress(player)
 	end
 	if where == "Run" then -- the lowest seat with something for a spot decides
@@ -199,7 +239,11 @@ function Perks.update(player: Player, profile: Shop.Profile?, coins: number?)
 				new.items[id] = math.min(new.items[id] or 0, left)
 			end
 		end
+		local given = profile.extra - guest.profile.extra
 		guest.profile = profile
+		if guest.loaded and given > 0 then
+			Watcher.money(player, given, Profile.purse(profile, math.max(guest.coins, coins or 0)), "Gameplay", "Rewards")
+		end
 		PassDesk.gifted(player, Shop.gifted(profile))
 	end
 	guest.coins = math.max(guest.coins, coins or 0)
@@ -210,6 +254,7 @@ end
 
 function Perks.tell(player: Player)
 	news(player, "View", Perks.view(player))
+	news(player, "Career", Perks.career(player))
 end
 
 -- Reads money and profile again and tells the client. Yields. Returns what the bank holds, or nil when Roblox did not answer.
@@ -250,6 +295,15 @@ local function save(guest: Guest): boolean
 		guest.dueAt = os.clock() + 15
 	end
 	return ok
+end
+
+-- The time of this visit. In a run the run counts it.
+local function stay(guest: Guest)
+	if where == "Lobby" and guest.loaded then
+		writes += 1
+		pcall(Profile.stayed, guest.userId, guest.visit, os.clock() - guest.since)
+		writes -= 1
+	end
 end
 
 local function onSetting(player: Player, id: any, value: any)
@@ -379,7 +433,7 @@ local function arrive(player: Player)
 	if guests[player] then
 		return
 	end
-	local guest: Guest = { userId = player.UserId, profile = Shop.fill(nil), coins = 0, loaded = false, run = nil, packed = false, packing = false, pending = {}, dueAt = 0, saving = false, asked = {} }
+	local guest: Guest = { userId = player.UserId, profile = Shop.fill(nil), coins = 0, loaded = false, run = nil, packed = false, packing = false, pending = {}, dueAt = 0, saving = false, asked = {}, visit = Perks.ticket(), since = os.clock() }
 	guests[player] = guest
 	showSettings(player, guest)
 	apply()
@@ -413,21 +467,19 @@ local function arrive(player: Player)
 		if guests[player] ~= guest then
 			return
 		elseif ok and good then
-			local best = 0 -- until 1 January 2027 only treasures counted as finds, so what lies in the stash makes up for it
-			for _, thing in account.stash do
-				best = math.max(best, thing.v)
+			local kept, better = pcall(Profile.welcome, player.UserId, account.stash, profile) -- levels and the index, for what they had before
+			if guests[player] ~= guest then
+				return
 			end
-			if best > profile.stats.bestFind then
-				local kept, better = pcall(Profile.found, player.UserId, best)
-				if guests[player] ~= guest then
-					return
-				end
-				profile = if kept then better else profile
-			end
-			guest.loaded = true
+			profile = if kept then better else profile
 			Perks.update(player, profile, account.coins)
+			guest.loaded = true
+			apply()
 			showSettings(player, guest)
-			news(player, "View", Perks.view(player))
+			Perks.tell(player)
+			if where == "Lobby" then
+				Perks.stash(player, account)
+			end
 			task.spawn(GiftDesk.greet, player, profile)
 			if Perks.Loaded then
 				task.spawn(Perks.Loaded, player, profile, Profile.purse(profile, account.coins))
@@ -453,6 +505,7 @@ local function leave(player: Player)
 				task.wait(3)
 			end
 		end
+		stay(guest)
 	end
 end
 
@@ -495,6 +548,7 @@ function Perks.start(place: string)
 	game:BindToClose(function()
 		for _, guest in guests do
 			task.spawn(save, guest)
+			task.spawn(stay, guest)
 		end
 		task.wait(0.5)
 		local limit = os.clock() + 20

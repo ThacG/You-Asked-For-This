@@ -4,6 +4,7 @@
 local Bank = require(script.Parent.Bank)
 local Boards = require(script.Parent.Boards)
 local Profile = require(script.Parent.Profile)
+local Levels = require(game:GetService("ReplicatedStorage").Common.Levels)
 local Records = require(script.Parent.Records)
 
 local Ending = {}
@@ -14,22 +15,29 @@ function Ending.summary(record: Records.Record?, total: number, goods: Bank.Good
 	if not record or not run or run.fresh or type(run.depth) ~= "number" then
 		return nil
 	end
-	local won = record.status == "Returned"
-	local value, find = total, (run.finds or {})[tostring(userId)] or 0 -- found is found, also when it never got home
+	local won = record.status == "Returned" and not run.missed
+	local value = total
 	for _, thing in goods or {} do
 		value += thing.v
-		find = math.max(find, thing.v)
+	end
+	local career = record.career and record.career[tostring(userId)]
+	if type(career) ~= "table" then -- from a server that did not count yet: a fair guess
+		local xp = 0
+		for depth = 1, math.min(run.done or 0, 100) do
+			xp += Levels.contract(Levels.Middle, depth, true)
+		end
+		career = { xp = xp, won = run.done or 0 }
 	end
 	return {
 		depth = math.max(run.done or 0, if won then run.depth else run.depth - 1), contracts = run.done or 0, objectives = run.objectives or run.done or 0, value = value, won = won,
-		find = find,
+		career = career,
 	}
 end
 
--- Yields. Returns whether they were paid just now, false when they had been paid before.
+-- Yields. Returns whether they were paid just now, false when they had been paid before, and their profile and coins afterwards.
 -- The statistics go first: as long as the pay is open, the lobby looks at this run again, so nothing is forgotten. When they cannot be
 -- saved this raises an error and the lobby is the second chance. There, anyway = true pays without them, because money comes first.
-function Ending.settle(userId: number, runId: string, total: number, goods: Bank.Goods?, summary: Profile.Summary?, anyway: boolean?): boolean
+function Ending.settle(userId: number, runId: string, total: number, goods: Bank.Goods?, summary: Profile.Summary?, anyway: boolean?): (boolean, any, number?)
 	local profile
 	if summary then
 		local ok, result = pcall(function()
@@ -43,13 +51,18 @@ function Ending.settle(userId: number, runId: string, total: number, goods: Bank
 			error(result, 0)
 		end
 	end
+	local coins: number?
 	local paid = Bank.pay(userId, runId, total, goods)
 	if profile then
+		local ok, account = pcall(Bank.read, userId)
+		coins = if ok then account.coins else nil
 		task.spawn(pcall, function()
-			Boards.post(userId, profile.stats, Profile.purse(profile, Bank.read(userId).coins), profile.posted)
+			if coins then
+				Boards.post(userId, profile, Profile.purse(profile, coins), profile.posted)
+			end
 		end)
 	end
-	return paid
+	return paid, profile, coins
 end
 
 return Ending

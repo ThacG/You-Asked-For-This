@@ -10,6 +10,7 @@ local Floor = require(script.Parent.Parent.Floor)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local Tally = require(script.Parent.Parent.Tally)
 
 local CarryService = {}
 
@@ -185,6 +186,7 @@ function CarryService.Step()
 				lay(one, CapsuleService.Beside(player:GetAttribute("Seat") :: number))
 				StateService.Tell(player, "Saved")
 				StateService.Tell(carrier, "SavedMate")
+				Tally.add(carrier, "Rescue")
 			end
 		end
 	end

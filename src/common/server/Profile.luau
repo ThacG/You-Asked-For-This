@@ -1,18 +1,24 @@
 --!strict
 -- What a player owns, wears, has set and has done. Everything here is one entry per player, and every change reads the newest state and
 -- writes it in one step. So the lobby and a run may take turns in any order, and nothing is ever written back from an old copy.
--- Money: Bank's coins are all somebody ever earned, this profile knows what they spent. The difference is what they have. A purchase
+-- Money: Bank's coins are all somebody ever earned on runs, extra is what they were given in here, for levels and the like, and spent is
+-- what is gone. The rest is what they have. A purchase
 -- changes this entry only, so the money goes and the thing comes together, or nothing happens. Bank's old code never sees any of it.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Awards = require(ReplicatedStorage.Common.Awards)
 local Bank = require(script.Parent.Bank)
+local Daily = require(ReplicatedStorage.Common.Daily)
+local Index = require(ReplicatedStorage.Common.Index)
+local Levels = require(ReplicatedStorage.Common.Levels)
 local Settings = require(ReplicatedStorage.Common.Settings)
 local Shop = require(ReplicatedStorage.Common.Shop)
+local Stats = require(ReplicatedStorage.Common.Stats)
 local Vault = require(script.Parent.Vault)
 
 local Profile = {}
 
-export type Summary = { depth: number, contracts: number, objectives: number, value: number, won: boolean, find: number? } -- one run of one player
+export type Summary = { depth: number, contracts: number, objectives: number, value: number, won: boolean, career: any? } -- one run of one player. career: from Tally, see the run
 
 Profile.Store = Vault.open("Profiles") :: Vault.Store
 
@@ -42,11 +48,15 @@ local function change(userId: number, how: (Shop.Profile) -> boolean): Shop.Prof
 	local now: Shop.Profile
 	Profile.Store.change(key(userId), function(old)
 		now = Shop.fill(old)
+		local before = now.fresh
 		if not how(now) then
 			return nil
 		end
 		sweep(now)
 		now.rev += 1
+		if now.fresh and now.fresh ~= before then
+			now.fresh.rev = now.rev
+		end
 		return now
 	end, { userId })
 	return Shop.fill(now)
@@ -57,7 +67,224 @@ function Profile.read(userId: number): Shop.Profile
 end
 
 function Profile.purse(profile: Shop.Profile, coins: number): number
-	return math.max(0, coins - profile.spent)
+	return math.max(0, coins + profile.extra - profile.spent)
+end
+
+-- All the money they ever got.
+function Profile.earned(profile: Shop.Profile, coins: number): number
+	return coins + profile.extra
+end
+
+local function whole(number: any): number
+	return if type(number) == "number" and number == number then math.clamp(math.floor(number), 0, 1e12) else 0
+end
+
+-- The way up ---------------------------------------------------------------------------------------------------------------------------
+-- Everything below happens inside one change of one profile: the experience, the levels it brings and what they pay are saved together or
+-- not at all. So nobody has to collect a reward, and no reward can come twice.
+
+-- What was not shown to them yet. Screens clear it with Profile.seen.
+local function news(now: Shop.Profile): any
+	local fresh = if type(now.fresh) == "table" then table.clone(now.fresh) else { xp = now.xp or 0, money = 0 }
+	for _, list in { "entries", "items", "awards" } do
+		fresh[list] = if type(fresh[list]) == "table" then table.clone(fresh[list]) else {}
+	end
+	now.fresh = fresh
+	return fresh
+end
+
+local function give(now: Shop.Profile, fresh: any, items: { string }?, supplies: { [string]: number }?, money: number)
+	for _, id in items or {} do
+		money += Shop.give(now, id)
+		table.insert(fresh.items, id)
+	end
+	for id, count in supplies or {} do
+		money += Shop.give(now, id, count)
+	end
+	now.extra += money
+	fresh.money += money
+end
+
+-- Experience, and every level it is enough for.
+local function climb(now: Shop.Profile, xp: number)
+	local fresh = news(now)
+	now.xp = (now.xp or 0) + xp
+	for step = now.rewarded + 1, Levels.steps(now.xp) do
+		local reward = Levels.reward(step)
+		give(now, fresh, reward.items, reward.supplies, reward.money)
+		now.rewarded = step
+	end
+end
+
+-- Somebody who played before there were levels. Returns whether that was new.
+local function wake(now: Shop.Profile): boolean
+	if now.xp then
+		return false
+	end
+	now.xp = 0
+	climb(now, Levels.start(now.stats))
+	now.index = Index.clean(now.index)
+	return true
+end
+
+-- Entries of the index: how many and the best value of each. raise: they may have been counted before.
+local function learn(now: Shop.Profile, entries: { [string]: { number } }, raise: boolean): boolean
+	local fresh, day, xp, new = nil, Index.day(os.time()), 0, false
+	for id, row in entries do
+		local put = if raise then Index.raise else Index.add
+		if type(row) == "table" and put(now.index, id, math.min(whole(row[1]), 1e6), whole(row[2]), day) then
+			fresh = fresh or news(now)
+			local prize = Index.prize(id)
+			xp += prize.xp
+			give(now, fresh, nil, nil, prize.money)
+			table.insert(fresh.entries, id)
+			new = true
+		end
+	end
+	for _, id in Index.earned(now.index) do
+		if (now.owned[id] or 0) == 0 then -- never paid out in money: whoever has it got it here
+			give(now, news(now), { id }, nil, 0)
+			new = true
+		end
+	end
+	if xp > 0 then
+		climb(now, xp)
+	end
+	return new
+end
+
+-- One finished run on the way up. Only called for a run that is not in the receipts.
+local function career(now: Shop.Profile, one: any)
+	local stats = now.stats
+	for what, count in if type(one.n) == "table" then one.n else {} do
+		local id = Stats.Of[what]
+		if id then
+			stats[id] = whole(stats[id]) + math.min(whole(count), 1e7)
+		end
+	end
+	local won, lost = whole(one.won), whole(one.lost)
+	stats.lost = whole(stats.lost) + lost
+	stats.row = whole(stats.row) + won
+	stats.rowBest = math.max(whole(stats.rowBest), stats.row)
+	stats.row = if lost > 0 then 0 else stats.row
+	stats.home = whole(stats.home) + whole(one.home)
+	local places = if type(stats.places) == "table" then table.clone(stats.places) else {}
+	for place, count in if type(one.places) == "table" then one.places else {} do
+		places[place] = whole(places[place]) + whole(count)
+	end
+	stats.places = places
+	local best = one.best
+	if type(best) == "table" and type(best.k) == "string" and whole(best.v) > (if now.best then now.best.v else 0) then
+		now.best = { k = best.k, v = whole(best.v), m = best.m }
+		stats.bestFind = math.max(stats.bestFind, whole(best.v))
+	end
+	local fresh = news(now)
+	for _, id in if type(one.awards) == "table" then one.awards else {} do
+		if Awards.Rows[id] then
+			now.awards[id] = whole(now.awards[id]) + 1
+			stats.awards = whole(stats.awards) + 1
+			table.insert(fresh.awards, id)
+			if #fresh.awards > 40 then
+				table.remove(fresh.awards, 1)
+			end
+		end
+	end
+	local xp, daily = math.min(whole(one.xp), 50000), one.daily
+	if type(daily) == "table" and type(daily.day) == "number" then
+		local state = Daily.clean(now.daily)
+		local reward = Daily.finish(state, whole(daily.day), whole(daily.score))
+		now.daily = state :: any
+		stats.streakBest = math.max(whole(stats.streakBest), state.streak)
+		if reward then
+			give(now, fresh, nil, reward.supplies, reward.money)
+			fresh.daily = { day = state.day, streak = state.streak, money = reward.money, xp = reward.xp }
+			xp += reward.xp
+		end
+	end
+	climb(now, xp)
+	learn(now, if type(one.index) == "table" then one.index else {}, false)
+end
+
+-- What they own already belongs in the index, and whoever played before there were levels gets theirs. Safe to call every time they come:
+-- it only writes when something is new. stash: from the Bank. known: the profile as it was just read.
+function Profile.welcome(userId: number, stash: { Bank.Kept }, known: Shop.Profile): Shop.Profile
+	local seen: { [string]: { number } } = {}
+	for _, thing in stash do
+		local entries = { Index.item(thing.k) or "" }
+		for _, mutation in thing.m or {} do
+			table.insert(entries, "M" .. mutation)
+		end
+		for _, id in entries do
+			if Index.Rows[id] then
+				local row = seen[id] or { 0, 0 }
+				row[1], row[2] = row[1] + 1, math.max(row[2], thing.v)
+				seen[id] = row
+			end
+		end
+	end
+	local any = known.xp == nil and Levels.start(known.stats) > 0 -- somebody new has nothing to catch up on
+	for id in seen do
+		any = any or known.index[id] == nil
+	end
+	if not any then
+		return known
+	end
+	return change(userId, function(now)
+		local new, missing = wake(now), {}
+		for id, row in seen do
+			missing[id] = if now.index[id] then nil else row
+		end
+		return learn(now, missing, true) or new
+	end)
+end
+
+-- They have seen what was new, as it stood at rev. Something that came later stays.
+function Profile.seen(userId: number, rev: number): Shop.Profile
+	return change(userId, function(now)
+		if not now.fresh or now.fresh.rev ~= rev then
+			return false
+		end
+		now.fresh = nil
+		return true
+	end)
+end
+
+-- Seconds in the lobby. visit: new for every visit, seconds: since it began, so writing it twice counts once.
+function Profile.stayed(userId: number, visit: string, seconds: number): Shop.Profile
+	return change(userId, function(now)
+		local old = if type(now.visit) == "table" and now.visit.id == visit then whole(now.visit.s) else 0
+		local more = math.min(whole(seconds), 7 * 86400) - old
+		if more <= 0 then
+			return false
+		end
+		now.visit = { id = visit, s = old + more }
+		now.stats.lobbyTime = whole(now.stats.lobbyTime) + more
+		return true
+	end)
+end
+
+Profile.Lesson = { money = 150, xp = 50 } -- for finishing the tutorial, once
+local LESSONS = { offered = true, begun = true, done = true }
+
+-- The tutorial writes this and nothing else. Returns whether it was new, and pays for "done" the first time.
+function Profile.lesson(userId: number, step: string): (boolean, Shop.Profile)
+	assert(LESSONS[step], "no such step")
+	local new = false
+	local profile = change(userId, function(now)
+		new = now.tutorial[step] ~= true
+		if not new then
+			return false
+		end
+		now.tutorial[step] = true
+		if step == "done" and not now.tutorial.paid then
+			now.tutorial.paid = true
+			wake(now)
+			give(now, news(now), nil, nil, Profile.Lesson.money)
+			climb(now, Profile.Lesson.xp)
+		end
+		return true
+	end)
+	return new, profile
 end
 
 -- Returns why not, or nil when it is theirs now. ticket: new for every press of the button. When Roblox saved the purchase but the answer
@@ -117,10 +344,6 @@ function Profile.settings(userId: number, list: { [string]: any }): Shop.Profile
 	end)
 end
 
-local function whole(number: any): number
-	return if type(number) == "number" and number == number then math.clamp(math.floor(number), 0, 1e12) else 0
-end
-
 -- The statistics of one finished run, once per run. Returns false when it is in there already.
 function Profile.finish(userId: number, runId: string, summary: Summary): (boolean, Shop.Profile)
 	local new = false
@@ -129,14 +352,17 @@ function Profile.finish(userId: number, runId: string, summary: Summary): (boole
 		if not new then
 			return false
 		end
+		wake(now) -- before the new numbers, so that this run does not count twice
 		local stats = now.stats
 		stats.depth = math.max(stats.depth, whole(summary.depth))
 		stats.contracts += whole(summary.contracts)
 		stats.objectives += whole(summary.objectives)
 		stats.bestRun = math.max(stats.bestRun, whole(summary.value))
-		stats.bestFind = math.max(stats.bestFind, whole(summary.find))
 		stats.runs += 1
 		stats.wins += if summary.won then 1 else 0
+		if type(summary.career) == "table" then
+			career(now, summary.career)
+		end
 		table.insert(now.receipts, runId)
 		while #now.receipts > KEPT do
 			table.remove(now.receipts, 1)
@@ -368,17 +594,6 @@ function Profile.unwrap(userId: number, card: string): ({ { pass: string, from: 
 		return any
 	end)
 	return list, profile
-end
-
--- Something they have turned out to be worth more than their best find so far.
-function Profile.found(userId: number, value: number): Shop.Profile
-	return change(userId, function(now)
-		local better = whole(value) > now.stats.bestFind
-		if better then
-			now.stats.bestFind = whole(value)
-		end
-		return better
-	end)
 end
 
 -- What the leaderboards know now.

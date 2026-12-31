@@ -6,11 +6,11 @@ local Run = {}
 
 export type Phase = "Boarding" | "Write" | "Reveal" | "Travel" | "Contract" | "Vote" | "Ended"
 export type Outcome = "Returned" | "Failed" | "Closed"
-export type Mate = { id: any, seat: number, here: boolean, find: number } -- find: what the most expensive thing they ever picked up in this run was worth
+export type Mate = { id: any, seat: number, here: boolean }
 export type Sheet = { depth: number, pay: number, [string]: any }
 -- Who fills which blank, and the job that comes out of the words. Both come from the caller.
-export type Desk = { share: (crew: { any }, turn: number) -> { [string]: any }, compose: (seed: number, depth: number, crew: number, words: { [string]: any }) -> Sheet }
-export type Saved = { id: string, capsule: string, crew: { any }, depth: number, damage: number, done: number, pot: number, seed: number, resume: Phase, sheet: Sheet?, status: string, finds: { [string]: number }? }
+export type Desk = { share: (crew: { any }, turn: number) -> { [string]: any }, compose: (seed: number, depth: number, crew: number, words: { [string]: any }) -> Sheet, daily: ((day: number, crew: number) -> Sheet)? }
+export type Saved = { id: string, capsule: string, crew: { any }, depth: number, damage: number, done: number, pot: number, seed: number, resume: Phase, sheet: Sheet?, status: string, missed: boolean?, daily: number? } -- daily: the day of a contract of the day, see Daily
 export type Run = {
 	rules: any,
 	desk: Desk,
@@ -35,23 +35,24 @@ export type Run = {
 	shown: boolean, -- more than half skipped: the whole contract is on the table at once
 	outcome: Outcome?,
 	missed: boolean,
+	daily: number?, -- the contract of this day: nothing to write, one contract, and home
 }
 
 local function build(rules: any, desk: Desk, saved: Saved, now: number, wait: number): Run
 	local crew = {}
 	for seat, id in saved.crew do
-		crew[seat] = { id = id, seat = seat, here = false, find = (saved.finds or {} :: any)[tostring(id)] or 0 }
+		crew[seat] = { id = id, seat = seat, here = false }
 	end
 	return {
 		rules = rules, desk = desk, id = saved.id, capsule = saved.capsule, crew = crew,
 		depth = saved.depth, damage = saved.damage, done = saved.done, pot = saved.pot, seed = saved.seed,
 		phase = "Boarding", resume = saved.resume, endsAt = now + wait, settleAt = nil, votes = {},
-		asks = {}, words = {}, sent = {}, sheet = saved.sheet, loaded = false, shown = false, outcome = nil, missed = false,
+		asks = {}, words = {}, sent = {}, sheet = saved.sheet, loaded = false, shown = false, outcome = nil, missed = false, daily = saved.daily,
 	}
 end
 
-function Run.new(rules: any, desk: Desk, id: string, capsule: string, crew: { any }, seed: number, now: number): Run
-	local saved: Saved = { id = id, capsule = capsule, crew = crew, depth = 1, damage = 0, done = 0, pot = 0, seed = seed, resume = "Write", sheet = nil, status = "Running" }
+function Run.new(rules: any, desk: Desk, id: string, capsule: string, crew: { any }, seed: number, now: number, daily: number?): Run
+	local saved: Saved = { id = id, capsule = capsule, crew = crew, depth = 1, damage = 0, done = 0, pot = 0, seed = seed, resume = "Write", sheet = nil, status = "Running", daily = daily }
 	return build(rules, desk, saved, now, rules.BoardWait)
 end
 
@@ -71,10 +72,9 @@ end
 
 -- The last safe room. Taken in the middle of a contract, it describes the moment before that contract.
 function Run.save(run: Run): Saved
-	local crew, finds = {}, {}
+	local crew = {}
 	for seat, mate in run.crew do
 		crew[seat] = mate.id
-		finds[tostring(mate.id)] = if mate.find > 0 then mate.find else nil
 	end
 	local resume = run.phase
 	if resume == "Boarding" then
@@ -84,16 +84,8 @@ function Run.save(run: Run): Saved
 	end
 	return {
 		id = run.id, capsule = run.capsule, crew = crew, depth = run.depth, damage = run.damage, done = run.done, pot = run.pot,
-		seed = run.seed, resume = resume, sheet = plain(run.sheet), status = run.outcome or "Running", finds = finds,
+		seed = run.seed, resume = resume, sheet = plain(run.sheet), status = run.outcome or "Running", missed = run.missed or nil, daily = run.daily,
 	}
-end
-
--- Somebody picked something up. Only the best find counts, whether or not it ever gets home.
-function Run.found(run: Run, id: any, value: number)
-	local mate = Run.mate(run, id)
-	if mate and value == value then
-		mate.find = math.max(mate.find, math.floor(value))
-	end
 end
 
 function Run.mate(run: Run, id: any): Mate?
@@ -276,7 +268,11 @@ function Run.settleContract(run: Run, result: string, forced: boolean, now: numb
 	if result == "won" then
 		run.done += 1
 		run.pot += math.floor((run.sheet :: Sheet).pay * (share or 1) + 0.5)
-		enter(run, "Vote", run.rules.VoteTime, now)
+		if run.daily then
+			finish(run, "Returned")
+		else
+			enter(run, "Vote", run.rules.VoteTime, now)
+		end
 	elseif result == "missed" then
 		run.missed = true
 		finish(run, "Returned")
@@ -314,6 +310,11 @@ function Run.tick(run: Run, now: number): string?
 		elseif run.resume == "Vote" then
 			enter(run, "Vote", run.rules.VoteTime, now)
 			return "vote"
+		elseif run.daily and run.desk.daily and not run.sheet then
+			run.sheet = run.desk.daily(run.daily, #run.crew)
+			run.seed = (run.sheet :: any).seed or run.seed
+			enter(run, "Reveal", run.rules.RevealStep * #((run.sheet :: Sheet).lines or {}) + run.rules.RevealRest, now)
+			return "reveal"
 		elseif run.resume == "Write" or not run.sheet then
 			Run.paper(run, now)
 			return "write"

@@ -14,6 +14,9 @@ export type Record = {
 	ifCrashed: Pay?, -- owed when the server dies: everything from the last safe room
 	goods: Goods?, -- goes with pay
 	crashGoods: Goods?, -- goes with ifCrashed
+	tally: any?, -- what everybody did so far, see Tally in the run
+	career: { [string]: any }?, -- what the profiles get, by user ID as text. Goes with pay.
+	crashCareer: { [string]: any }?, -- goes with ifCrashed
 }
 
 Records.Store = Vault.open("Runs") :: Vault.Store
@@ -30,8 +33,9 @@ function Records.read(runId: string): Record?
 end
 
 -- A ticket: which capsule, who sits where, and the number all its contracts are dealt from. The run server makes the run out of it.
-function Records.open(runId: string, capsule: string, crew: { number }, seed: number, now: number)
-	local ticket: Record = { run = { fresh = true, capsule = capsule, crew = crew, seed = seed }, items = {}, status = "Running", at = now }
+-- daily: the day, for a contract of the day. The run server checks it and works the contract out itself.
+function Records.open(runId: string, capsule: string, crew: { number }, seed: number, now: number, daily: number?)
+	local ticket: Record = { run = { fresh = true, capsule = capsule, crew = crew, seed = seed, daily = daily }, items = {}, status = "Running", at = now }
 	Records.Store.change(runId, function(old)
 		return if old then nil else ticket
 	end, crew)
@@ -87,6 +91,21 @@ function Records.owed(record: Record?, userId: number): (number, { { k: string, 
 	return if record and record.pay then record.pay[id] or 0 else 0, if record and record.goods then record.goods[id] or {} else {}
 end
 
+-- The same without what lay in the capsule, for a run whose things are lost.
+local function bare(all: { [string]: any }?): { [string]: any }?
+	local copy = {}
+	for id, career in all or {} do
+		local one, index = table.clone(career), {}
+		for entry, row in if type(career.index) == "table" then career.index else {} do
+			local kind = string.sub(entry, 1, 1)
+			index[entry] = if kind == "I" or kind == "M" or kind == "T" then nil else row
+		end
+		one.index, one.best, one.home = index, nil, 0
+		copy[id] = one
+	end
+	return copy
+end
+
 -- Closes a run nobody can finish any more and says what is owed. Returns the verdict and the record as it is now.
 function Records.settle(runId: string, now: number): (string, Record?)
 	local verdict, record = "gone", nil
@@ -98,9 +117,11 @@ function Records.settle(runId: string, now: number): (string, Record?)
 		verdict = Records.judge(old, now)
 		if verdict == "expired" then
 			old.status, old.pay, old.goods = "Failed", old.ifLost or {}, nil
+			old.career = bare(old.crashCareer)
 			return old
 		elseif verdict == "crashed" then
 			old.status, old.pay, old.goods = "Closed", old.ifCrashed or {}, old.crashGoods
+			old.career = old.crashCareer
 			return old
 		end
 		return nil

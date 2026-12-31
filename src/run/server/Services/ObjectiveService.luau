@@ -26,6 +26,7 @@ local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local Toughness = require(ReplicatedStorage.Run.Toughness)
 local World = require(script.Parent.DepthWorld)
+local Tally = require(script.Parent.Parent.Tally)
 
 local ObjectiveService = {}
 
@@ -291,6 +292,7 @@ local function camera(now: Scene, bird: Model)
 		Rules.photo(now.state, player.UserId, from, { x = look.x, z = look.z, mode = look.mode }, world(now, clock))
 		if now.state.nextAt ~= before then
 			StateService.Tell(player, "Snap")
+			Tally.add(player, "Photo")
 			local flash, light = Instance.new("Part"), Instance.new("PointLight")
 			flash.Name, flash.Size, flash.Transparency = "Flash", Vector3.one * 0.2, 1
 			flash.Anchored, flash.CanCollide, flash.CanTouch, flash.CanQuery = true, false, false, false

@@ -8,7 +8,10 @@ local ServerScriptService = game:GetService("ServerScriptService")
 
 local Bank = require(ServerScriptService.Common.Bank)
 local Perks = require(ServerScriptService.Common.Perks)
+local CareerService = require(script.Parent.CareerService)
+local Index = require(ReplicatedStorage.Common.Index)
 local ReturnService = require(script.Parent.ReturnService)
+local Watcher = require(ServerScriptService.Common.Watcher)
 
 local StallService = {}
 local REACH = 14 -- studs from the mat at which the prompt shows
@@ -29,7 +32,7 @@ end
 -- Returns what they can spend. The coins of an account are everything they ever earned.
 local function show(player: Player, account: Bank.Account): number
 	if player.Parent then
-		player:SetAttribute("Stash", #account.stash)
+		Perks.stash(player, account)
 		Perks.update(player, nil, account.coins)
 		Perks.tell(player)
 	end
@@ -55,37 +58,30 @@ local function once(player: Player, action: () -> ())
 	end
 end
 
+-- The things that came last, in their old order. The whole stash comes page by page, see CareerService.
+local NEWEST = 60
+local function newest(account: Bank.Account): { Bank.Kept }
+	return table.move(account.stash, math.max(1, #account.stash - NEWEST + 1), #account.stash, 1, {})
+end
+
 local function open(player: Player)
 	once(player, function()
 		local account = Bank.read(player.UserId)
-		remote:FireClient(player, "Open", account.stash, show(player, account))
+		remote:FireClient(player, "Open", newest(account), show(player, account), nil, nil, #account.stash)
 	end)
 end
 
--- A short list of whole numbers, or nothing.
-local function clean(list: any): { number }?
-	if type(list) ~= "table" then
-		return nil
-	end
-	local good = {}
-	for i = 1, Bank.Shelf + 1 do
-		local number = list[i]
-		if number == nil then
-			break
-		elseif i > Bank.Shelf or type(number) ~= "number" or number ~= number or number % 1 ~= 0 then
-			return nil
-		end
-		table.insert(good, number)
-	end
-	return if #good > 0 then good else nil
-end
-
 local function onRequest(player: Player, action: any, list: any)
-	local numbers = if action == "Sell" then clean(list) else nil
+	local numbers = if action == "Sell" then CareerService.Numbers(list) else nil
 	if numbers and near(player) then
 		once(player, function()
-			local earned, count, account = Bank.sell(player.UserId, numbers, player:GetAttribute("PerkHaggle"))
-			remote:FireClient(player, "Sold", account.stash, show(player, account), earned, count)
+			local factor = (player:GetAttribute("PerkHaggle") or 1) * (1 + Index.bonus(Perks.book(player)).sell) -- good manners, and full pages of the index
+			local earned, count, account = Bank.sell(player.UserId, numbers, factor)
+			remote:FireClient(player, "Sold", newest(account), show(player, account), earned, count, #account.stash)
+			if count > 0 then
+				Watcher.join(player, "FirstSale")
+				Watcher.money(player, earned, Perks.view(player).cash, "Shop", "Buyer")
+			end
 		end)
 	end
 end
@@ -94,7 +90,7 @@ end
 function StallService.Refresh(player: Player, note: boolean?)
 	local account = Perks.refresh(player)
 	if account and player.Parent then
-		player:SetAttribute("Stash", #account.stash)
+		Perks.stash(player, account)
 		if note and #account.stash > 0 then
 			(ReplicatedStorage:WaitForChild("RoomState"):WaitForChild("Notice") :: RemoteEvent):FireClient(player, "Goods", 0, tostring(#account.stash))
 		end

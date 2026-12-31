@@ -9,6 +9,7 @@ local GiftDesk = require(ServerScriptService.Common.GiftDesk)
 local PassDesk = require(ServerScriptService.Common.PassDesk)
 local Perks = require(ServerScriptService.Common.Perks)
 local Profile = require(ServerScriptService.Common.Profile)
+local Watcher = require(ServerScriptService.Common.Watcher)
 
 local ShopService = {}
 local busy: { [Player]: boolean } = {}
@@ -37,8 +38,12 @@ end
 -- Each returns why not, or nil, and what else belongs in the answer.
 local WISHES: { [string]: (Player, any, any) -> (string?, { [string]: any }?) } = {
 	Buy = function(player, id, have)
+		local before = Perks.profile(player).spent
 		local reason, profile, coins = Profile.buy(player.UserId, id, have, Perks.ticket())
 		Perks.update(player, profile, coins)
+		if not reason then
+			Watcher.money(player, -(profile.spent - before), Perks.view(player).cash, "Shop", if type(id) == "string" then id else "Other")
+		end
 		return reason
 	end,
 	Wear = function(player, slot, id)

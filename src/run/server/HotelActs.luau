@@ -21,6 +21,7 @@ local ShopDress = require(script.Parent.Maps.ShopDress)
 local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
+local Tally = require(script.Parent.Tally)
 
 local BRASS, WOOD, MINT, TEAL = Color3.fromHex("B68A47"), Color3.fromHex("663727"), Color3.fromHex("77E6B6"), Color3.fromHex("2F7F7A")
 local LAMP = Color3.fromHex("3A8C6E") -- neon burns brighter than its colour, so this one is seen as mint
@@ -374,6 +375,7 @@ return function(tools: any): { [string]: any }
 				return
 			end
 			open.Enabled = false
+			Tally.secret(Players:GetPlayers(), "FindThirteenth")
 			for i, gift in Finds.gifts(Finds.Rows.Thirteenth, now.random, if RunService:IsStudio() then nil else LootArt.ready) do
 				local spot = frame * CFrame.new((i - 1) * 2.5, LootArt.height(gift) / 2 - 0.05, -5.5)
 				StorageService.Spawn(gift, math.floor(RunConfig.Loot[gift].value * now.reward + 0.5), spot)

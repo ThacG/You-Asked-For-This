@@ -4,7 +4,7 @@
 local Ledger = {}
 
 export type Place = "World" | "Hand" | "Locker" | "Cargo" | "Banked" | "Lost"
-export type Item = { id: number, kind: string, value: number, place: Place, owner: any?, slot: number?, m: { string }? } -- m: its mutations. The value contains them already.
+export type Item = { id: number, kind: string, value: number, place: Place, owner: any?, slot: number?, m: { string }?, first: any? } -- m: its mutations. The value contains them already. first: who picked it up before anybody else
 export type Rules = { HandSlots: number, LockerSlots: number, CargoSlots: number, Loot: { [string]: any } }
 export type Ledger = { rules: Rules, items: { Item }, hands: { [any]: number }? } -- hands: extra pockets somebody has, from the shop
 export type Goods = { { k: string, v: number, m: { string }? } } -- kind, value and mutations, the way they are saved

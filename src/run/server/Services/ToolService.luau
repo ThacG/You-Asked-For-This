@@ -11,6 +11,7 @@ local Creatures = require(script.Parent.CreatureService)
 local Storage = require(script.Parent.StorageService)
 local World = require(script.Parent.DepthWorld)
 local State = require(script.Parent.StateService)
+local Tally = require(script.Parent.Parent.Tally)
 local Service = {}
 local ctx: any
 local devices: { any } = {}
@@ -236,6 +237,7 @@ function Service.Use(p: Player, id: any, yaw: any)
 			Creatures.Noise("Clatter", at, Tools.Noise)
 		end
 	end
+	Tally.add(p, "Tool")
 	if row.uses > 0 and tool.left == 0 then
 		stock[id] = nil
 		Storage.Discard(item)

@@ -1332,6 +1332,11 @@ function ContractService.Bill(): number
 	return PlaceService.Bill()
 end
 
+-- Seconds until head office shuts the doors itself.
+function ContractService.Left(now: number): number
+	return math.max(0, round.deadline - now)
+end
+
 function ContractService.Ending(): (boolean, string?)
 	return round.forced == true, round.why
 end

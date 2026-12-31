@@ -23,6 +23,9 @@ local Fit = require(ReplicatedStorage.Run.Fit)
 local GaitService = require(script.Parent.GaitService)
 local Guard = require(script.Parent.Parent.Guard)
 local GuessService = require(script.Parent.GuessService)
+local Index = require(ReplicatedStorage.Common.Index)
+local Daily = require(ReplicatedStorage.Common.Daily)
+local Floor = require(script.Parent.Parent.Floor)
 local Ledger = require(script.Parent.Parent.Ledger)
 local Records = require(ServerScriptService.Common.Records)
 local Run = require(script.Parent.Parent.Run)
@@ -30,9 +33,11 @@ local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local ProblemService = require(script.Parent.ProblemService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local Tally = require(script.Parent.Parent.Tally)
 local TravelService = require(script.Parent.TravelService)
 local Underfoot = require(script.Parent.Parent.Underfoot)
 local Vault = require(ServerScriptService.Common.Vault)
+local Watcher = require(ServerScriptService.Common.Watcher)
 local WordService = require(script.Parent.WordService)
 
 local Depth = require(script.Parent.DepthService)
@@ -43,6 +48,9 @@ local safe: { Ledger.Item } = {} -- items as they were in the last safe room
 local downUntil: { [Player]: number } = {}
 local why: string? -- how a failed run ended
 local savedAt = 0
+local openedAt = 0 -- when the doors opened for this contract
+local lookedAt = 0 -- when it was last written down where everybody is
+local score: { [number]: { day: number, score: number } } = {} -- the contract of the day, by user ID
 local writes = 0 -- saves on their way to Roblox
 local watched: { [Player]: boolean } = {} -- has loaded and seen the film
 local holdUntil: number? -- the first contract waits for those who have not
@@ -82,8 +90,10 @@ local function save(status: string, waitUntil: number?)
 	for id, entry in Ledger.bank(Ledger.load(RunConfig, safe), everyone, current.pot) do
 		ifCrashed[tostring(id)], crashGoods[tostring(id)] = entry.total, entry.goods
 	end
-	local record: Records.Record =
-		{ run = Run.save(current), items = safe, status = status, at = now, waitUntil = waitUntil, ifLost = ifLost, ifCrashed = ifCrashed, crashGoods = crashGoods }
+	local record: Records.Record = {
+		run = Run.save(current), items = safe, status = status, at = now, waitUntil = waitUntil, ifLost = ifLost, ifCrashed = ifCrashed, crashGoods = crashGoods,
+		tally = Tally.save(), crashCareer = Tally.close(everyone, safe),
+	}
 	writes += 1
 	task.spawn(function()
 		local ok, problem = pcall(Records.save, current.id, record)
@@ -114,6 +124,7 @@ end
 
 local function down(player: Player)
 	Guard.run("DepthRemove", Depth.Remove, player, true)
+	Tally.add(player, "Down", if ContractService.IsOpen() then 1 else 0)
 	local seen = ContractService.LastSeen(player.UserId)
 	Guard.run("CarryDown", CarryService.PutDown, player)
 	if ContractService.IsOpen() then
@@ -185,7 +196,7 @@ function RunDirector.Arrive(player: Player)
 	greeted[player] = current
 	local mate = Run.mate(current, player.UserId)
 	if not mate and Vault.IsStandIn and #current.crew < RunConfig.MaxCrew then -- practice in Studio: anyone may join
-		mate = { id = player.UserId, seat = #current.crew + 1, here = false, find = 0 }
+		mate = { id = player.UserId, seat = #current.crew + 1, here = false }
 		table.insert(current.crew, mate)
 	end
 	if not mate then
@@ -201,6 +212,9 @@ function RunDirector.Arrive(player: Player)
 		return
 	end
 	met[player.UserId] = true
+	if player:GetAttribute("ProfileReady") and Perks.profile(player).stats.runs >= 1 then
+		Watcher.join(player, "SecondRun")
+	end
 	local late = current.phase ~= "Boarding"
 	Run.arrive(current, player.UserId, clock())
 	if late then
@@ -325,6 +339,17 @@ function finish()
 		table.insert(everyone, mate.id)
 	end
 	local kind = if current.outcome == "Failed" then why or "Abandoned" elseif current.missed then "Missed" else current.outcome
+	local comes = current.outcome ~= "Failed" and not current.missed
+	local career = Guard.run("Career", Tally.close, everyone, if comes then Ledger.save(ledger) else nil, current.seed) or {}
+	for id, result in score do
+		if career[tostring(id)] then
+			local loot = 0
+			for _, item in if comes then ledger.items else {} do
+				loot += if item.owner == id and (item.place == "Hand" or item.place == "Locker") then item.value else 0
+			end
+			career[tostring(id)].daily = { day = result.day, score = if result.score > 0 then Daily.score(true, result.score, loot) else 0 }
+		end
+	end
 	local pay: { [any]: Ledger.Pay }
 	if current.outcome == "Failed" or current.missed then -- a failed contract costs every item. What the contracts before it paid is theirs.
 		Ledger.lose(ledger)
@@ -343,7 +368,7 @@ function finish()
 		shown[tostring(id)] = entry
 	end
 	-- The amounts are written down first. If a payment fails here, the lobby pays the same receipt later.
-	local record: Records.Record = { run = Run.save(current), items = {}, status = current.outcome :: string, at = clock(), pay = totals, goods = goods }
+	local record: Records.Record = { run = Run.save(current), items = {}, status = current.outcome :: string, at = clock(), pay = totals, goods = goods, career = career }
 	writes += 1 -- a closing server waits for this too
 	local kept, problem = pcall(Records.save, current.id, record)
 	if not kept then
@@ -353,19 +378,25 @@ function finish()
 		writes += 1
 		task.spawn(function()
 			-- Statistics, pay and leaderboards, once per run. When this fails the lobby does it later.
-			local paid = pcall(Ending.settle, id, current.id, entry.total, entry.goods, Ending.summary(record, entry.total, entry.goods, id))
+			local paid, _, profile, coins = pcall(Ending.settle, id, current.id, entry.total, entry.goods, Ending.summary(record, entry.total, entry.goods, id))
 			writes -= 1
-			if not paid then
-				local player = Players:GetPlayerByUserId(id)
-				if player then
-					StateService.Tell(player, "SaveFailed")
-				end
+			local player = Players:GetPlayerByUserId(id)
+			if player and not paid then
+				StateService.Tell(player, "SaveFailed")
+			elseif player and profile then
+				Perks.update(player, profile, coins)
+				Watcher.money(player, entry.total, Perks.view(player).cash, "Gameplay", "RunPay")
+				Perks.tell(player) -- levels, new entries and awards for the result screen
 			end
 		end)
 	end
 	writes -= 1
 	-- Pictures last, so nothing on screen can ever stand between a crew and its pay.
-	StateService.SetTable("Ending", { kind = kind, pay = shown, depth = current.depth, done = current.done })
+	local awards = {}
+	for id, one in career do
+		awards[id] = one.awards
+	end
+	StateService.SetTable("Ending", { kind = kind, pay = shown, depth = current.depth, done = current.done, awards = awards, daily = current.daily })
 	StorageService.Use(ledger)
 end
 
@@ -389,6 +420,31 @@ local function gather(player: Player, wiped: boolean)
 	end
 end
 
+-- For the analytics of head office: how this contract went, and how far each of them came.
+local function funnel(current: Run.Run, what: string)
+	for _, player in crew() do
+		Watcher.contract(player, `{current.id}-{current.depth}`, what)
+	end
+end
+
+local function report(current: Run.Run, result: string)
+	local sheet = current.sheet :: any
+	for _, player in if result == "won" then crew() else {} do
+		Watcher.join(player, "ObjectiveDone")
+	end
+	if result == "won" then
+		funnel(current, "ObjectiveDone")
+		funnel(current, "Home")
+	end
+	local first = crew()[1]
+	if first then
+		Watcher.result(first, {
+			place = sheet.spec.location, monster = sheet.monster and sheet.monster.id or "None", objective = sheet.task or "Catch", problem = (sheet.twists or {})[1] or "None",
+			depth = current.depth, difficulty = sheet.hard or 4.5, seconds = math.floor(clock() - openedAt), result = result,
+		})
+	end
+end
+
 -- The doors shut once, so nothing in here may keep the contract from being settled: whatever fails is left out.
 local function close(result: string)
 	local current = run :: Run.Run
@@ -403,6 +459,17 @@ local function close(result: string)
 	Guard.run("Sweep", StorageService.Sweep)
 	local bonus = Guard.run("Bonus", ContractService.Bonus) or 0
 	local before = current.pot
+	Guard.run("Count", function()
+		local here = Run.here(current)
+		Tally.shut()
+		Tally.contract(here, current.sheet, result == "won")
+		report(current, result)
+		if current.daily and Daily.open(current.daily, clock()) then -- played to its end. A win keeps at least a second on the clock.
+			for _, id in here do
+				score[id] = { day = current.daily, score = if result == "won" then math.max(1, ContractService.Left(clock())) else 0 }
+			end
+		end
+	end)
 	Run.settleContract(current, result, forced, clock(), (CarryService.Share(left) + bonus) * (Guard.run("Factor", Depth.Factor) or 1))
 	if result ~= "wiped" then
 		current.pot = math.max(before, current.pot - (Guard.run("Bill", ContractService.Bill) or 0)) -- the minibar is paid out of this pay, never out of older savings
@@ -439,6 +506,11 @@ end
 -- first exactly as planned, then laid out anew, and from the fourth try on without the extras (problems, company, special task).
 local function build(sheet: any)
 	local try = 0
+	local books = {}
+	for _, player in crew() do
+		table.insert(books, Index.bonus(Perks.book(player)))
+	end
+	StorageService.Bonus = Index.crew(books)
 	repeat
 		try += 1
 		if try > 1 then
@@ -453,6 +525,33 @@ local function build(sheet: any)
 			return true
 		end)
 	until built
+end
+
+-- Where everybody is and how they are, for the numbers in their profiles.
+local function look(now: number)
+	local dt = math.min(1, now - lookedAt)
+	lookedAt = now
+	local out = (run :: Run.Run).phase == "Contract" and ContractService.IsOpen()
+	local looks: { [string]: Tally.Look } = {}
+	for _, player in if dt > 0 then crew() else {} do
+		local root, humanoid = Body.root(player), Body.humanoid(player)
+		if not out or not root or not humanoid then
+			Tally.add(player, "Time", dt)
+		else
+			local x, z = Floor.map(root.Position)
+			local held, inside = StorageService.Held(player), CapsuleService.Contains(root.Position)
+			if not inside then
+				Watcher.join(player, "CapsuleLeft") -- told once
+			end
+			looks[tostring(player.UserId)] = {
+				x = x, y = root.Position.Y, z = z, inside = inside, air = humanoid.FloorMaterial == Enum.Material.Air, health = humanoid.Health,
+				heavy = held ~= nil and RunConfig.Loot[held.kind].heavy == true, task = player:GetAttribute("Carrying") ~= nil,
+			}
+		end
+	end
+	if out then
+		Tally.watch(looks, dt)
+	end
 end
 
 local function step()
@@ -473,8 +572,14 @@ local function step()
 		Guard.wait("Save", saveHere)
 		Guard.wait("Open", ContractService.Open, now)
 		CapsuleService.SetDoors(true)
+		Tally.doors()
+		openedAt = now
+		funnel(current, "DoorsOpen")
 	elseif event == "vote" or event == "reveal" then
 		saveHere()
+		if event == "reveal" then
+			funnel(current, "Dealt")
+		end
 	elseif event == "returned" or event == "failed" then
 		finish()
 	end
@@ -491,6 +596,7 @@ local function step()
 			end
 		end
 	end
+	Guard.run("Watch", look, now)
 	if current.phase == "Contract" then
 		Guard.run("Carry", CarryService.Step)
 		local result = Guard.run("Contract", ContractService.Step, crew(), now)
@@ -581,6 +687,7 @@ local function write(player: Player, raw: any)
 			word.by = player.DisplayName
 		end
 		if Run.write(current, id, words, clock()) then
+			Watcher.join(player, "FirstContractWritten")
 			WordService.Count(words)
 		end
 	end
@@ -644,18 +751,14 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 	end
 end
 
-local function board(new: Run.Run, items: { Ledger.Item })
-	why, holdUntil, met = nil, nil, {}
+local function board(new: Run.Run, items: { Ledger.Item }, tally: any)
+	why, holdUntil, met, score = nil, nil, {}, {}
+	Tally.start(tally)
 	CarryService.Reset()
 	ContractService.Unload()
 	CapsuleService.Build(new.capsule)
 	StorageService.Use(Ledger.load(RunConfig, items))
 	StorageService.Hook()
-	StorageService.Found = function(player, value)
-		if run then
-			Run.found(run, player.UserId, value)
-		end
-	end
 	safe = items
 	local choices = CapsuleService.Parts().choices
 	choices.Return.Triggered:Connect(function(player)
@@ -686,8 +789,8 @@ local function resume(id: string): boolean
 		return false
 	end
 	local saved = record.run
-	local new = if saved.fresh then Run.new(RunConfig, desk, id, saved.capsule, saved.crew, saved.seed, clock()) else Run.load(RunConfig, desk, saved, clock())
-	board(new, record.items)
+	local new = if saved.fresh then Run.new(RunConfig, desk, id, saved.capsule, saved.crew, saved.seed, clock(), if Daily.open(saved.daily, clock()) then saved.daily else nil) else Run.load(RunConfig, desk, saved, clock())
+	board(new, record.items, record.tally)
 	save("Running")
 	return true
 end
@@ -704,7 +807,7 @@ local function practice()
 	end
 	local seed = workspace:GetAttribute("DevSeed") or os.time() % 100000
 	local id = `practice-{seed}-{math.floor(clock())}`
-	Records.open(id, workspace:GetAttribute("DevCapsule") or "Stapler", ids, seed, clock())
+	Records.open(id, workspace:GetAttribute("DevCapsule") or "Stapler", ids, seed, clock(), if workspace:GetAttribute("DevDaily") then Daily.day(clock()) else nil)
 	resume(id)
 end
 

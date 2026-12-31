@@ -9,6 +9,7 @@ local Creatures = require(script.Parent.CreatureService)
 local World = require(script.Parent.DepthWorld)
 local State = require(script.Parent.StateService)
 local Tools = require(script.Parent.ToolService)
+local Tally = require(script.Parent.Parent.Tally)
 local Service = {}
 local ctx: any
 local previous: string?
@@ -295,6 +296,7 @@ function Service.Finish(won: boolean, all: boolean, left: number): number
 		return 0
 	end
 	local pay = Print.finish(ctx.jobs, won, all, left)
+	Tally.jobs(game:GetService("Players"):GetPlayers(), ctx.jobs.list)
 	publish()
 	return pay
 end

@@ -27,7 +27,7 @@ end
 
 local function mine(player: Player, board: string): number
 	local view = Perks.view(player)
-	return Boards.scores(view.stats, view.cash)[board] or 0
+	return Boards.scores(view, view.cash)[board] or 0
 end
 
 -- Copies the rows, because everybody sees themselves marked.
@@ -95,7 +95,7 @@ local function hang(board: string)
 		if index > 10 then
 			break
 		end
-		short[index] = { r = row.rank, i = row.id, n = row.name, s = row.score }
+		short[index] = { r = row.rank, i = row.id, n = row.name, s = row.score, item = row.item }
 	end
 	Perks.office():SetAttribute("Board" .. board, HttpService:JSONEncode(short))
 end
@@ -104,12 +104,14 @@ end
 type Wallet = { cash: number, at: number, posted: { [string]: number }, busy: boolean }
 local wallets: { [Player]: Wallet } = {}
 
-local function write(player: Player, wallet: Wallet, stats: { [string]: any }, cash: number)
+local function write(player: Player, wallet: Wallet, profile: { [string]: any }, cash: number)
 	wallet.busy, wallet.at = true, os.clock()
-	for board, score in Boards.post(player.UserId, stats, cash, wallet.posted) do
-		wallet.posted[board] = score
-		if player.Parent and Boards.global(board) then
-			hang(board)
+	for slot, score in Boards.post(player.UserId, profile, cash, wallet.posted) do
+		wallet.posted[slot] = score
+		for _, board in Boards.Names do
+			if (board == slot or Boards.Posted[board] == slot) and player.Parent and Boards.global(board) then
+				hang(board)
+			end
 		end
 	end
 	if (wallet.posted.Money or 0) == cash then
@@ -122,7 +124,7 @@ local function count()
 	for player, wallet in table.clone(wallets) do
 		local cash = Perks.purse(player)
 		if cash and cash ~= wallet.cash and not wallet.busy and os.clock() - wallet.at >= SPENT then
-			task.spawn(write, player, wallet, Perks.view(player).stats, cash)
+			task.spawn(write, player, wallet, Perks.view(player), cash)
 		end
 	end
 end
@@ -135,7 +137,7 @@ function BoardService.Init()
 		if player.Parent then
 			local wallet: Wallet = { cash = -1, at = 0, posted = table.clone(profile.posted), busy = false }
 			wallets[player] = wallet
-			write(player, wallet, profile.stats, cash)
+			write(player, wallet, profile, cash)
 		end
 	end
 end

@@ -8,6 +8,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local Atlas = require(ServerScriptService.Common.Atlas)
 local Bank = require(ServerScriptService.Common.Bank)
 local Capsules = require(ReplicatedStorage.Common.Capsules)
+local Daily = require(ReplicatedStorage.Common.Daily)
 local Flight = require(ServerScriptService.Common.Flight)
 local Perks = require(ServerScriptService.Common.Perks)
 local Records = require(ServerScriptService.Common.Records)
@@ -17,8 +18,8 @@ local TravelService = {}
 TravelService.RunPlace = 0
 TravelService.IsStub = true -- until the run place is found
 
--- Returns the players who are still here afterwards.
-function TravelService.Send(players: { Player }, roomId: number): { Player }
+-- Returns the players who are still here afterwards. daily: for the contract of the day, whose date is taken here and never from a client.
+function TravelService.Send(players: { Player }, roomId: number, daily: boolean?): { Player }
 	if TravelService.IsStub then
 		print(`[TravelService] STAND-IN: {#players} player(s) from room {roomId} would leave for the job now`)
 		return players
@@ -30,7 +31,7 @@ function TravelService.Send(players: { Player }, roomId: number): { Player }
 	for seat, player in players do
 		crew[seat] = player.UserId
 	end
-	local ok, problem = pcall(Records.open, runId, Capsules.List[roomId].id, crew, math.random(1, 99999), workspace:GetServerTimeNow())
+	local ok, problem = pcall(Records.open, runId, Capsules.List[roomId].id, crew, math.random(1, 99999), workspace:GetServerTimeNow(), if daily then Daily.day(workspace:GetServerTimeNow()) else nil)
 	if not ok then
 		warn("[TravelService] the run could not be written down:", problem)
 		return players
