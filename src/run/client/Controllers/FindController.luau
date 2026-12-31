@@ -23,7 +23,7 @@ for id, line in Finds.Notices do -- the usual slip under the clock says them
 end
 
 local GOLD, MINT, BLUE, RED = Color3.fromHex("FFCA38"), Color3.fromHex("4FD6A0"), Color3.fromHex("5CB4FF"), Color3.fromHex("FF5A4D")
-local LIGHT = { Chest = GOLD, Feast = MINT, Way = MINT, Fortune = BLUE, Hush = BLUE, Lift = BLUE } :: { [string]: Color3 }
+local LIGHT = { Chest = GOLD, Feast = MINT, Way = MINT, Fortune = BLUE, Hush = BLUE, Lift = BLUE, Piano = BLUE } :: { [string]: Color3 }
 local GLINT = { every = 3.4, far = 55 } -- seconds between two glints of something buried, and from how far they can be seen
 local me = Players.LocalPlayer
 

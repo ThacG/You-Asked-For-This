@@ -11,7 +11,7 @@ function DepthMap.new(layout: any, plan: any, loot: { Vector3 }, seed: number)
 	local safe = if layout then layout.Safe else 20
 	local function add(x: number, z: number, room: number)
 		local id = floor and Grid.nearest(floor, x, z)
-		if floor and not (id and reach.cost[id]) then
+		if floor and not (id and reach.cost[id]) or plan and plan.rooms[room] and plan.rooms[room].locked then
 			return
 		end
 		local p = if floor then Grid.at(floor, id) else { x = x, z = z }

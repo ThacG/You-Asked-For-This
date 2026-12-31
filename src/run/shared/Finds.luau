@@ -27,6 +27,8 @@ Finds.Acts = {
 	Hush = { action = "Ask for silence", hold = 1, uses = 2, rest = 45, lasts = 20, sight = 0.4, near = 20 }, -- hunters notice only this much
 	Lift = { near = 16, wide = 11, high = 7 }, -- nobody presses anything: whoever stands in it floats a little, see FarmController
 	Landmark = { near = 0 }, -- somebody else runs it
+	Floor13 = { action = "Open the case", hold = 1, uses = 1, near = 12 }, -- on the floor the lift does not have, see HotelActs
+	Piano = { action = "Sit and play", hold = 0.5, uses = 1, lasts = 15, reach = 60, near = 7 }, -- hunters stop and sway while somebody plays
 	Thaw = { near = 20, fire = 18, lasts = 25 }, -- a lit basket beside it melts the ice, see FindService
 	Aurora = { near = 20, reach = 9 }, -- whoever stands in it stays warm for the rest of the contract
 } :: { [string]: { [string]: any } }
@@ -66,6 +68,8 @@ Finds.List = {
 	find("LionLullaby", "Circus", 8, "Hush", "NAP TIME", "Even lions have a break in their contract.", { main = "CarouselHorse", set = { "StarDrum", "JugglingPile" } }),
 	find("RoyalSavings", "Castle", 5, "Chest", "ROYAL SAVINGS", "The king said for a rainy day.", { main = "SupplySacks", set = { "CastleBanner", "CastleBanner", "StackedBarrels" }, rank = 4, gifts = 3 }),
 	find("SecretStair", "Castle", 8, "Way", "SECRET STAIR", "For guests who hate long goodbyes.", { main = "ShieldRack", set = { "FireBasket", "CastleBanner" } }),
+	find("Thirteenth", "Hotel", 12, "Floor13", "FLOOR 13", "One ride ends where no button goes.", { built = true, rank = 5, gifts = 1 }),
+	find("GhostPiano", "Hotel", 8, "Piano", "THE GOOD PIANO", "Play it and even monsters sway.", { main = "HotelPiano", set = { "VelvetChair" } }),
 	-- Places that come later. Their pieces are stand-ins, see the plan.
 	find("CavernHoard", "Cavern", 20, "Chest", "TREASURE ROOM", "Somebody has been saving up.", { main = "TreasureChest", set = { "TreasureChest", "WarehouseCrates", "LanternPost" }, rank = 4, gifts = 3 }),
 	find("UnderTheOak", "Graveyard", 5, "Dig", "BURIED BOX", "Labelled: do not open until Monday.", { rank = 3, gifts = 2 }),

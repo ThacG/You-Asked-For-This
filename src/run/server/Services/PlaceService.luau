@@ -4,6 +4,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local HotelActs = require(script.Parent.Parent.HotelActs)
 local ArcticActs = require(script.Parent.Parent.ArcticActs)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
@@ -29,7 +30,7 @@ type Spot = { part: BasePart, at: Gadgets.Gadget, stand: CFrame, name: string, p
 type Car = { lane: number, long: number, back: boolean, starts: number, nose: number, by: Player?, hit: { [any]: boolean }, crushed: number }
 type Job = {
 	row: Places.Place, reward: number, map: any, seed: number, spots: { Spot }, now: number, opened: number?, nextAt: number, round: number, on: any?,
-	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, lanes: { Roads.Road }, cars: { Car }, random: Random,
+	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, bill: number?, hotel: any?, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, lanes: { Roads.Road }, cars: { Car }, random: Random,
 }
 type Act = { load: ((Job) -> ())?, step: ((Job, number) -> ())?, use: ((Job, number, Player) -> ())?, unload: ((Job) -> ())?, began: ((Job, number, Player) -> ())?, ended: ((Job, number, Player) -> ())?, action: string?, hold: number? }
 local job: Job?
@@ -614,7 +615,7 @@ local tools = {
 		return PlaceService.Hit ~= nil and PlaceService.Hit(player, hurts, why, nil)
 	end,
 }
-for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs } do
+for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs } do
 	for only, act in more(tools) do
 		acts[only] = act
 	end
@@ -698,6 +699,11 @@ function PlaceService.Step(clock: number)
 	if act.step then
 		act.step(now, clock)
 	end
+end
+
+-- Run cash the crew has spent on this map.
+function PlaceService.Bill(): number
+	return if job then job.bill or 0 else 0
 end
 
 function PlaceService.Look(): any -- for tests

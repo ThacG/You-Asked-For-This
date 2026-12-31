@@ -29,7 +29,7 @@ FindService.Target = nil :: (() -> Vector3?)? -- set by ContractService: where t
 
 type Item = {
 	row: Finds.Find, act: { [string]: any }, at: any, part: BasePart, prompt: ProximityPrompt?, home: Instance?, stand: CFrame,
-	used: number, readyAt: number, met: boolean, gone: boolean, had: { [number]: boolean }, warm: number?,
+	used: number, readyAt: number, met: boolean, gone: boolean, had: { [number]: boolean }, warm: number?, player: Player?, playing: number?,
 }
 type Scene = { map: any, ctx: any, reward: number, random: Random, items: { Item }, lookAt: number, seeUntil: number, hushUntil: number, hush: number }
 local scene: Scene?
@@ -161,6 +161,33 @@ function acts.Hush(now, item)
 	everybody("FindHush")
 end
 
+-- Somebody plays the good piano. Hunters who can hear it stop and sway, for as long as the player stays at the keys.
+function acts.Piano(now, item, player)
+	if item.used > 0 or not player then
+		return
+	end
+	item.used, item.player = 1, player
+	item.playing = workspace:GetServerTimeNow() + item.act.lasts
+	did(item)
+	item.part:SetAttribute("Playing", item.playing)
+	if item.prompt then
+		item.prompt.Enabled = false
+	end
+	CreatureService.Lull(item.at.x, item.at.z, item.act.reach, BEAT + 0.6)
+	everybody("PianoOn")
+end
+
+local function play(item: Item)
+	local root = item.player and item.player.Parent and Body.root(item.player)
+	if not root or workspace:GetServerTimeNow() >= (item.playing :: number) or (root.Position - item.part.Position).Magnitude > item.act.near + 2 then
+		item.playing = nil
+		item.part:SetAttribute("Playing", nil)
+		close(item)
+		return
+	end
+	CreatureService.Lull(item.at.x, item.at.z, item.act.reach, BEAT + 0.6)
+end
+
 -- The ice has melted: what the mammoth carried, and it walks off. Clients move the parts called Mammoth.
 function acts.Thaw(now, item)
 	if item.used > 0 then
@@ -249,6 +276,8 @@ function FindService.Load(map: any, sheet: any)
 		end) else nil
 		if prompt and row.act == "Dig" then
 			prompt.ObjectText, prompt.MaxActivationDistance = "Something shiny", 6
+		elseif prompt and row.act == "Piano" then
+			prompt.MaxActivationDistance = act.near + 1 -- the piano is a big thing
 		end
 		item = {
 			row = row, act = act, at = at, part = part, prompt = prompt, home = if at.thing then map.homes[at.thing] else nil,
@@ -274,6 +303,9 @@ function FindService.Step(clock: number)
 	end
 	now.lookAt = clock + BEAT
 	for _, item in now.items do
+		if item.playing and not item.gone then
+			play(item)
+		end
 		if not item.gone and item.home and item.home:GetAttribute("Broken") then -- something ran through it
 			if item.row.act == "Chest" then
 				acts.Chest(now, item) -- and everything rolls out

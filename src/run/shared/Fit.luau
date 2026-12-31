@@ -28,6 +28,7 @@ Fit.Rows = {
 		City = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Forest = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Beach = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
+		Hotel = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Museum = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Circus = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Arctic = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },

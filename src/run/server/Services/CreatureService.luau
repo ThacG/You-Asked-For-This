@@ -520,6 +520,23 @@ function CreatureService.Trip(x: number, z: number, radius: number, seconds: num
 	return any
 end
 
+-- Music: whatever hunts within radius stops where it is, sways and forgets what it was doing. Told again as long as it plays.
+function CreatureService.Lull(x: number, z: number, radius: number, seconds: number)
+	for _, hunter in if scene then scene.hunters else {} do
+		local mind, kind = hunter.mind, hunter.mind.kind
+		if (scene :: Scene).open and mind.mode ~= "Gone" and mind.mode ~= "Air" and mind.mode ~= "Vanish" and Brain.away(mind, { x = x, z = z }) < radius then
+			local still = if kind then "Rest" else "Stunned"
+			if mind.mode ~= still then
+				Brain.stop(mind)
+				mind.tripped = true -- whoever is in its belly gets out
+				letGo(scene :: Scene, hunter)
+				Brain.become(mind, (scene :: Scene).now, still)
+			end
+			mind.until_ = (scene :: Scene).now + seconds
+		end
+	end
+end
+
 -- A soap bubble holds one that Hunters() gave: up it goes, and it does nothing up there.
 function CreatureService.Float(hunter: any, seconds: number, high: number)
 	if scene then

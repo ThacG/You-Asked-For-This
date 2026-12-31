@@ -168,7 +168,7 @@ local SUITES: { [string]: () -> string } = {
 	end,
 }
 
-local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "Beach", "Museum", "Circus", "Castle", "Cavern" }
+local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "Beach", "Museum", "Circus", "Castle", "Cavern", "Hotel" }
 for _, id in PLACES do
 	SUITES[`maze-{string.lower(id)}`] = function()
 		return load("tests/maze.luau")(load(maze).of(id), 40, load(`{RUN}/Furniture.luau`).List)
@@ -192,7 +192,7 @@ for id in load(`{SERVER}/Open/Lands.luau`).List do
 	end
 end
 
-for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" }, ["-e"] = { "Cavern", "Graveyard", "Farm", "Arctic" } } :: { [string]: { string } } do
+for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" }, ["-e"] = { "Cavern", "Graveyard", "Farm", "Arctic", "Hotel" } } :: { [string]: { string } } do
 	SUITES[`places{part}`] = function() -- in parts, so that they can run side by side
 		local function of(id: string): any
 			return if load(`{SERVER}/Open/Lands.luau`).List[id] then load(field).of(id) else load(maze).of(id)
@@ -267,7 +267,7 @@ SUITES["giant-sizes"] = function()
 end
 
 SUITES.hotel = function()
-	return load("tests/hotel.luau")(load("src/run/shared/Lift.luau"), load("src/run/shared/Guests.luau"))
+	return load("tests/hotel.luau")(load("src/run/shared/Lift.luau"), load("src/run/shared/Guests.luau"), load(`{RUN}/Hotel.luau`), load(maze).of("Hotel"), load(`{RUN}/Furniture.luau`).List, load(`{SERVER}/Creatures/Grid.luau`))
 end
 SUITES.goose = function()
 	return load("tests/goose.luau")(load(layout), creatures)
@@ -324,7 +324,7 @@ end
 SUITES.finds = function()
 	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze))
 end
-for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard", "Farm", "Arctic" } do -- the plans with everything rare in them
+for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard", "Farm", "Arctic", "Hotel" } do -- the plans with everything rare in them
 	SUITES[`finds-{string.lower(place)}`] = function()
 		return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { place })
 	end

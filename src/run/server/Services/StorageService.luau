@@ -633,11 +633,11 @@ function StorageService.Lures(all: boolean?): { { id: number, meat: boolean, pos
 end
 
 -- Everything that lies about, for whoever collects it.
-function StorageService.Lying(): { { id: number, position: Vector3 } }
+function StorageService.Lying(): { { id: number, position: Vector3, heavy: boolean } }
 	local list = {}
 	for _, item in ledger.items do
 		if item.place == "World" and floor[item.id] and floor[item.id].Y > -400 then
-			table.insert(list, { id = item.id, position = floor[item.id].Position })
+			table.insert(list, { id = item.id, position = floor[item.id].Position, heavy = RunConfig.Loot[item.kind] ~= nil and RunConfig.Loot[item.kind].heavy == true })
 		end
 	end
 	return list
@@ -720,6 +720,8 @@ local function beats(now: number)
 			noise(root.Position, 120)
 		elseif catch == "Encore" and p:GetAttribute("Gait") == "Sprint" then
 			noise(root.Position, 160)
+		elseif catch == "Jingle" then
+			noise(root.Position, 140)
 		elseif catch == "Pulse" or catch == "Signal" or catch == "Watch" or catch == "Crown" then
 			noise(root.Position, if catch == "Crown" then 900 elseif catch == "Pulse" then 100 else 220)
 		end

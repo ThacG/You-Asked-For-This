@@ -1,0 +1,75 @@
+"""Foot-centred dimensions and collision in studs for the hotel. Generates both manifests together: hotel.json (collision, read by
+scripts/open_pieces.py) and sheet.json (for the modeller). Names, sizes, boxes and moving parts are fixed here: the lift rules and the
+game's code stand on them. Blender axes: front -Y, up +Z. A box is [x, y, z, w, d, h] with x, y, z its middle."""
+import json, math
+from pathlib import Path
+
+BRASS, WOOD, MARBLE, RED, TEAL, LINEN = "B68A47", "663727", "D9CFC0", "A6323A", "2F7F7A", "E8E0CE"
+
+
+def box(x, y, z, w, d, h):
+    return [round(v, 2) for v in (x, y, z, w, d, h)]
+
+
+def stairs():
+    boxes = []
+    for s in (-1, 1):
+        for j in range(12):  # twelve real steps a side, curving out and back
+            boxes.append(box(s * (17 + 5 * math.sin(math.pi * j / 11)), -12.25 + 1.5 * j, (j + 1) / 2, 10, 1.5, j + 1))
+        boxes.append(box(s * 21, 9, 11.5, 18, 8, 1))      # the landing, open underneath
+        boxes.append(box(s * 29, 6, 5.5, 2, 2, 11))       # its post
+        boxes.append(box(s * 29.75, 9, 13, .5, 8, 2))     # rail
+    boxes.append(box(0, 10, 11.5, 24, 6, 1))              # the gallery behind the lift
+    boxes.append(box(0, 7.25, 13, 24, .5, 2))             # its rail
+    return boxes
+
+
+# name: (w, d, h, triangles, material, colour, weight, boxes, hangs, moving)
+MODELS = {
+    # 12 by 12 inside, the gate 8 wide and 9 high in the front
+    "BrassLift": (20, 16, 26, 20000, "Metal", BRASS, "Fixed", [box(-8, 0, 5.5, 4, 16, 11), box(8, 0, 5.5, 4, 16, 11), box(0, 7, 5.5, 12, 2, 11),
+        box(-7, -7, 5.5, 6, 2, 11), box(7, -7, 5.5, 6, 2, 11), box(0, -7, 10, 8, 2, 2), box(0, 0, 11.5, 20, 16, 1), box(0, 0, 19, 16, 12, 14)], False,
+        [("LiftGate", [0, -7, 4.5]), ("LiftHand", [0, -8.1, 14])]),
+    "LiftDoor": (12, 4, 13, 3000, "Metal", BRASS, "Fixed", [box(-5.25, 0, 4.5, 1.5, 4, 9), box(5.25, 0, 4.5, 1.5, 4, 9), box(0, 1.75, 4.5, 9, .5, 9),
+        box(0, 0, 11, 12, 4, 4)], False, [("LiftGate", [0, -1.4, 4.5]), ("LiftHand", [0, -2.1, 11])]),
+    "LiftGate": (8, .4, 9, 1500, "Metal", BRASS, "Light", [], False, []),
+    "LiftHand": (.4, .4, 3, 200, "Metal", WOOD, "Light", [], False, []),
+    "CurvedStairs": (60, 26, 14, 8000, "Stone", RED, "Fixed", stairs(), False, []),
+    "Chandelier": (18, 18, 14, 8000, "Metal", BRASS, "Firm", [], True, [("ChandelierRope", [0, 0, 17])]),
+    "ChandelierRope": (1, 1, 8, 200, "Wood", LINEN, "Light", [], True, []),
+    "ReceptionLong": (22, 7, 6, 3000, "Wood", WOOD, "Firm", [box(0, 0, 2.7, 21, 6, 5.4), box(0, 0, 5.7, 22, 7, .6)], False, []),
+    "KeyWall": (14, 2, 9, 3000, "Wood", WOOD, "Tall", [box(0, 0, 4.5, 14, 2, 9)], False, []),
+    "RevolvingDoor": (14, 14, 13, 3000, "Wood", WOOD, "Firm", [box(0, 0, 4.5, .6, 12, 9), box(0, 0, 4.5, 12, .6, 9), box(0, 0, 12, 14, 14, 2)], False, []),
+    "GuestDoor": (7, 1.5, 10, 1500, "Wood", WOOD, "Firm", [box(-3.25, 0, 4.5, .5, 1.5, 9), box(3.25, 0, 4.5, .5, 1.5, 9), box(0, 0, 9.5, 7, 1.5, 1)], False,
+        [("GuestLeaf", [0, 0, 4.5])]),
+    "GuestLeaf": (6, .5, 9, 500, "Wood", TEAL, "Firm", [], False, []),
+    "QuiltBed": (9, 11, 7, 3000, "Wood", RED, "Firm", [box(0, 0, 3.4, 9, 11, 1.6), box(0, 5.25, 3.5, 9, .5, 7),
+        box(-4.2, -5, 1.3, .6, .6, 2.6), box(4.2, -5, 1.3, .6, .6, 2.6)], False, []),           # 2.6 free under it
+    "NightTable": (4, 3, 6, 1500, "Wood", WOOD, "Light", [box(0, 0, 1.6, 4, 3, 3.2), box(0, 0, 5, 2, 2, 2)], False, []),
+    "TallWardrobe": (8, 4, 11, 1500, "Wood", WOOD, "Tall", [box(0, 0, 5.5, 8, 4, 11)], False, []),
+    "LuggageTrolley": (6, 4, 9, 3000, "Metal", BRASS, "Light", [box(0, 0, 1.2, 6, 4, .8), box(-2.7, 0, 5, .3, .3, 7), box(2.7, 0, 5, .3, .3, 7),
+        box(0, 0, 8.7, 6, .4, .6), box(0, 0, 3, 4, 3, 2.8)], False, []),
+    "SilverTrolley": (7, 4, 5, 3000, "Metal", "B9BEC4", "Light", [box(0, 0, 2.2, 7, 4, 3.6), box(0, 0, 4.5, 3, 3, 1)], False, []),
+    "CleaningCart": (8, 4, 7, 3000, "Metal", TEAL, "Light", [box(0, 0, 2.6, 8, 4, 4.4), box(-3, 0, 5.8, 1, 1, 2.4)], False, []),
+    "HotelPiano": (11, 12, 8, 8000, "Wood", "1E1C1E", "Firm", [box(0, 1.5, 3.8, 11, 9, 2.4), box(-4.5, -2, 1.3, .8, .8, 2.6), box(4.5, -2, 1.3, .8, .8, 2.6),
+        box(0, 5, 1.3, .8, .8, 2.6), box(0, -4.8, 1.1, 5, 2.4, 2.2)], False, []),            # the stool is at the front
+    "VelvetChair": (5, 5, 6, 1500, "Wood", TEAL, "Light", [box(0, -.3, 1.3, 5, 4.4, 2.6), box(0, 2, 3, 5, 1, 6)], False, []),
+    "MarbleHearth": (14, 4, 11, 3000, "Stone", MARBLE, "Tall", [box(0, 0, 3.5, 14, 4, 7), box(0, .5, 9, 9, 3, 4)], False, []),
+    "BrassPalm": (5, 5, 6, 1500, "Metal", "3F7A52", "Light", [box(0, 0, 1.2, 2.4, 2.4, 2.4), box(0, 0, 4.4, 4.4, 4.4, 3)], False, []),
+    "MiniBar": (4, 3, 5, 1500, "Wood", WOOD, "Firm", [box(0, 0, 2.5, 4, 3, 5)], False, []),
+    "FabricLamp": (2.5, 2.5, 6, 1500, "Metal", "D9A441", "Light", [box(0, 0, 2.3, .4, .4, 4.6), box(0, 0, 5.2, 2.5, 2.5, 1.6)], False, []),
+    "SuitcaseStack": (5, 4, 5, 1500, "Wood", "8A5A34", "Light", [box(0, 0, 1.3, 5, 4, 2.6), box(.3, 0, 3.8, 4, 3, 2.4)], False, []),
+}
+
+solids, book = {}, {}
+for name, (w, d, h, tris, material, colour, weight, boxes, hangs, moving) in MODELS.items():
+    solids[name] = dict(size=[w, d, h], solid=boxes, weight=weight, material=material, colour=colour, hides=False)
+    if moving:
+        solids[name]["moving"] = [dict(name=part, at=at, turn=0) for part, at in moving]
+    book[name] = dict(most=tris)
+    book[name]["class"] = "hero" if tris >= 20000 else "normal" if tris >= 3000 else "small"
+    if hangs:
+        book[name]["hangs"] = True
+if __name__ == "__main__":
+    for stem, obj in (("hotel", solids), ("sheet", dict(picture="Concept_Hotel_Models1.png", models=book))):
+        Path(__file__).with_name(stem + ".json").write_text(json.dumps(obj, indent=1) + "\n")

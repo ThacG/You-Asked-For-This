@@ -41,6 +41,7 @@ Maze.Kinds = {
 	Storage = { name = "SUPPLIES", w = 1, h = 1, wide = false, color = "B8ADA0" },
 	Server = { name = "IT", w = 1, h = 1, wide = false, color = "9AA7AC" },
 	Access = { name = "ACCESS", w = 1, h = 1, wide = false, color = "B6B4A9" },
+	Guest = { name = "GUEST", w = 1, h = 1, wide = false, color = "A8B9B4" }, -- the locked rooms of the hotel
 } :: { [string]: Kind }
 
 type Random = any
@@ -73,7 +74,7 @@ local function put(board: Board, kind: string, c: number, r: number, turned: boo
 end
 
 -- Stagger the wings. Two straight runs of doorways are the only reliable landmarks on the way back.
-local function placeRooms(random: Random): Board?
+local function placeRooms(random: Random, extra: { string }?): Board?
 	local board: Board = { rooms = {}, at = {} }
 	put(board, "Entrance", 4, 1)
 	local halls = shuffle(random, { "Hall", "Office", "Waiting" })
@@ -175,7 +176,35 @@ local function placeRooms(random: Random): Board?
 		put(board, kind, spot[1], spot[2])
 		area += 1
 	end
-	return if area <= 52 then board else nil
+	if area > 52 then
+		return nil
+	end
+	-- Rooms a place has on top: each beside a room with a wide way, so that there is a door into it.
+	if extra then
+		local free = {}
+		for c = 1, GRID do
+			for row = 2, GRID do
+				local id = key(c, row)
+				if not board.at[id] then
+					for _, delta in { 1, -1, GRID + 1, -GRID - 1 } do
+						local near = board.at[id + delta]
+						if near and near.wide and near.id > 1 then
+							table.insert(free, { c, row })
+							break
+						end
+					end
+				end
+			end
+		end
+		if #free < #extra then
+			return nil
+		end
+		shuffle(random, free)
+		for i, kind in extra do
+			put(board, kind, free[i][1], free[i][2])
+		end
+	end
+	return board
 end
 
 -- Count neighbours, not openings. A pair of doors in one wall is still only one way out.
@@ -252,7 +281,7 @@ local function along(x: number, z: number, axis: "X" | "Z", length: number): Rec
 end
 
 -- Try closing shared walls in random order. Only redundant openings may move.
-local function connect(board: Board, random: Random): ({ Link }?, { Shift }?)
+local function connect(board: Board, random: Random, theme: Themes.Theme?): ({ Link }?, { Shift }?)
 	local all: { Link } = {}
 	local function touch(a: Room?, b: Room?, x: number, z: number, axis: "X" | "Z")
 		if a and b and a ~= b and (a.wide or b.wide) then
@@ -277,6 +306,75 @@ local function connect(board: Board, random: Random): ({ Link }?, { Shift }?)
 		seen[id] = true
 	end
 	local rooms = board.rooms
+	-- A room that has one door only: the first one towards a passage, else the first one at all.
+	local single = theme and theme.single
+	if single then
+		local keep: { [number]: Link } = {}
+		local best: { [number]: number } = {}
+		for _, link in links do
+			for _, id in { link.a, link.b } do
+				local other = rooms[if link.a == id then link.b else link.a]
+				local rank = if other.kind == "Corridor" then 3 elseif other.wide then 2 else 1
+				if single[rooms[id].kind] and rank > (best[id] or 0) then
+					keep[id], best[id] = link, rank
+				end
+			end
+		end
+		for i = #links, 1, -1 do
+			local link = links[i]
+			for _, id in { link.a, link.b } do
+				if single[rooms[id].kind] and keep[id] ~= link then
+					table.remove(links, i)
+					break
+				end
+			end
+		end
+	end
+	-- A hall that is wide against its back wall may not have an opening there or in the two walls beside it, see "clear" in Themes.
+	for _, room in if theme then rooms else {} do
+		local role = (theme :: Themes.Theme).rooms[room.kind]
+		if not role or not role.clear then
+			continue
+		end
+		local box, found = room.box, false
+		for _, quarter in shuffle(random, { 0, 1, 2, 3 }) do
+			local way = ({ [0] = { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } })[quarter]
+			local shut: { [number]: boolean } = {}
+			for _, at in { { -20, -40 }, { 20, -40 }, { -40, -20 }, { 40, -20 } } do -- u along the back wall, v from the middle
+				local u, v = at[1], at[2]
+				shut[(box.z + way[2] * v + way[1] * u) * 400 + box.x + way[1] * v + way[2] * u] = true
+			end
+			local function free(list: { Link }): { Link }
+				local left = {}
+				for _, link in list do
+					if not shut[link.z * 400 + link.x] then
+						table.insert(left, link)
+					end
+				end
+				return left
+			end
+			local try, others = free(links), free(spare)
+			local have: { [number]: boolean } = {}
+			for _, link in try do
+				have[link.a * 100 + link.b] = true
+			end
+			for i = #others, 1, -1 do -- two rooms that lost their opening may have a second wall
+				local link = others[i]
+				if not have[link.a * 100 + link.b] then
+					have[link.a * 100 + link.b] = true
+					table.insert(try, table.remove(others, i) :: Link)
+				end
+			end
+			if routes(rooms, try) then
+				links, spare, found = try, others, true
+				;(room :: any).great = quarter
+				break
+			end
+		end
+		if not found then
+			return nil, nil
+		end
+	end
 	if not routes(rooms, links) then
 		return nil, nil
 	end
@@ -293,6 +391,43 @@ local function connect(board: Board, random: Random): ({ Link }?, { Shift }?)
 		end
 	end
 
+	-- With rooms that have one door, no single room may be in the way to too many others.
+	if theme and theme.single then
+		local next: { { number } } = {}
+		for i = 1, #rooms do
+			next[i] = {}
+		end
+		for _, link in links do
+			table.insert(next[link.a], link.b)
+			table.insert(next[link.b], link.a)
+		end
+		local wide = 0
+		for _, room in rooms do
+			wide += if room.wide then 1 else 0
+		end
+		for i = 2, #rooms do
+			if not rooms[i].wide or (#next[1] == 1 and next[1][1] == i) then
+				continue
+			end
+			for _, hunter in { false, true } do
+				local seen, stack, reached = { [1] = true }, { 1 }, 0
+				while #stack > 0 do
+					local from = table.remove(stack) :: number
+					reached += 1
+					for _, to in next[from] do
+						if not seen[to] and to ~= i and (not hunter or rooms[to].wide) then
+							seen[to] = true
+							table.insert(stack, to)
+						end
+					end
+				end
+				local total = if hunter then wide else #rooms
+				if total - 1 - reached > total / 4 then
+					return nil, nil
+				end
+			end
+		end
+	end
 	local shifts: { Shift } = {}
 	local want = random:NextInteger(5, 9)
 	for _, link in shuffle(random, spare) do
@@ -612,6 +747,54 @@ end
 -- Puts the furniture of a theme into the rooms. A piece that would block a way, a lever or another piece is left out.
 local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { Rect }, moving: number, theme: Themes.Theme): { Thing }?
 	local things: { Thing } = {}
+	-- Lift doors on corridor walls without an opening, far apart. They come first, so that the furniture makes room.
+	local lifts: { [number]: { { number } } } = {}
+	if theme.lifts then
+		local found: { { number } } = {}
+		local lobby = { x = 0, z = 0 }
+		for _, room in rooms do
+			if room.kind == "Hall" then
+				lobby = room.box
+			end
+		end
+		for _, room in rooms do
+			if room.kind ~= "Corridor" then
+				continue
+			end
+			local box, open = room.box, {}
+			for _, link in links do
+				if link.a == room.id or link.b == room.id then
+					open[link.z * 400 + link.x] = true
+				end
+			end
+			for _, way in { { 0, 1 }, { 0, -1 } } do -- the long walls, the middle of the corridor stays free
+				local ex, ez = box.x - way[1] * box.w / 2, box.z - way[2] * box.d / 2
+				if not open[ez * 400 + ex] and not (ex == 0 and ez == 0) and (ex - lobby.x) ^ 2 + (ez - lobby.z) ^ 2 >= 70 ^ 2 then
+					table.insert(found, { room.id, ex, ez, way[1], way[2] })
+				end
+			end
+		end
+		shuffle(random, found)
+		local picked: { { number } } = {}
+		for _, apart in { 120, 80 } do
+			for _, one in found do
+				local fine = #picked < theme.lifts and not table.find(picked, one)
+				for _, other in picked do
+					fine = fine and (one[2] - other[2]) ^ 2 + (one[3] - other[3]) ^ 2 >= apart ^ 2
+				end
+				if fine then
+					table.insert(picked, one)
+				end
+			end
+		end
+		if #picked < theme.lifts then
+			return nil
+		end
+		for _, one in picked do
+			lifts[one[1]] = lifts[one[1]] or {}
+			table.insert(lifts[one[1]], one)
+		end
+	end
 	for _, room in rooms do
 		local role, box = theme.rooms[room.kind], room.box
 		local corridor = room.kind == "Corridor"
@@ -656,8 +839,15 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 			end
 		end
 		local DIRS = { [0] = { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } }
+		for _, one in lifts[room.id] or {} do
+			local ex, ez, way = one[2], one[3], { one[4], one[5] }
+			local deep = GAP + Furniture.List.LiftDoor.d / 2
+			add("LiftDoor", ex + way[1] * deep, ez + way[2] * deep, way[1], way[2], true)
+			local front = GAP + Furniture.List.LiftDoor.d + 4.3 -- and nothing stands in front of its gate
+			table.insert(solid, { x = ex + way[1] * front, z = ez + way[2] * front, w = if way[1] == 0 then 12 else 8, d = if way[1] == 0 then 8 else 12 })
+		end
 		if role.great then
-			local turns, back = shuffle(random, { 0, 1, 2, 3 }), nil :: number?
+			local turns, back = shuffle(random, { 0, 1, 2, 3 }), (room :: any).great :: number?
 			for _, quarter in turns do
 				local way, free = DIRS[quarter], true
 				for _, u in { -20, 20 } do
@@ -672,6 +862,9 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 			local way = DIRS[back]
 			for _, piece in role.great :: { any } do
 				local u, v, face = piece[2], piece[3] - 40, DIRS[(back + (piece[4] or 0)) % 4]
+				if role.clear and way[1] ~= 0 then
+					u = -u -- so that a piece turned towards the middle stays turned there, whichever wall is the back
+				end
 				add(piece[1], box.x + way[1] * v + way[2] * u, box.z + way[2] * v + way[1] * u, face[1], face[2], not piece[5])
 			end
 		end
@@ -925,11 +1118,11 @@ Maze.populate = populate
 
 function Maze.attempt(seed: number, try: number, theme: Themes.Theme?): (Plan?, string?)
 	local random = Random.new(seed * 64 + try)
-	local board = placeRooms(random)
+	local board = placeRooms(random, if theme then theme.extra else nil)
 	if not board then
 		return nil, "the wings did not fit"
 	end
-	local links, shifts = connect(board, random)
+	local links, shifts = connect(board, random, theme)
 	if not links or not shifts or #shifts < 4 then
 		return nil, "too few ways through"
 	end
@@ -955,6 +1148,20 @@ function Maze.attempt(seed: number, try: number, theme: Themes.Theme?): (Plan?, 
 	end
 	if not sheltered(plan, foot) then
 		return nil, "too many long views"
+	end
+	-- Which openings are locked doors. Added at the end, so the walks above count the rooms behind them.
+	if theme and theme.locked then
+		local locks = {}
+		for _, link in links do
+			for _, id in { link.a, link.b } do
+				if plan.rooms[id].kind == theme.locked then
+					local alongX = link.along == "X"
+					;(plan.rooms[id] :: any).locked = true
+					table.insert(locks, { room = id, x = link.x, z = link.z, along = link.along, w = if alongX then link.width else 1, d = if alongX then 1 else link.width })
+				end
+			end
+		end
+		;(plan :: any).locks = locks
 	end
 	return plan, nil
 end

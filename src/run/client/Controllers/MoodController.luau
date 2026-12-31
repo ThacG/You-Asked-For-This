@@ -48,6 +48,7 @@ local MOODS = {
 	Mansion = { day = light("33262C", "0D070A", 32, 190), dusk = light("1D1519", "070405", 26, 150), drone = "RoomMansion", loud = 0.35 }, -- candles in the dark
 	Station = { day = light("2C3448", "060812", 45, 250), dusk = light("191D2A", "04050B", 32, 180), drone = "RoomStation", loud = 0.3 }, -- blue and clean
 	Beach = { day = light("3A5262", "123044", 70, 330), dusk = light("22333F", "0A1C28", 46, 230), drone = "RoomBeach", loud = 0.35 }, -- a warm night by the sea
+	Hotel = { day = light("5A4A44", "171210", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMansion", loud = 0.3 }, -- warm lamps, long corridors
 	Museum = { day = light("5E564F", "15110F", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMuseum", loud = 0.3 }, -- closed for the night, only the show cases are lit
 	Circus = { day = light("4A3850", "1A0E20", 55, 280), dusk = light("2A2032", "0D0712", 38, 200), drone = "RoomCircus", loud = 0.3 }, -- coloured bulbs and an organ far away
 	Arctic = { day = light("3A4C74", "0C1630", 60, 300), dusk = light("22304E", "080E20", 42, 220), drone = "RoomForest", loud = 0.3 }, -- blue night, warm windows

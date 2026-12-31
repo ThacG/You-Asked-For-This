@@ -1,0 +1,107 @@
+{
+ "picture": "Concept_Hotel_Models1.png",
+ "models": {
+  "BrassLift": {
+   "most": 20000,
+   "class": "hero"
+  },
+  "LiftDoor": {
+   "most": 3000,
+   "class": "normal"
+  },
+  "LiftGate": {
+   "most": 1500,
+   "class": "small"
+  },
+  "LiftHand": {
+   "most": 200,
+   "class": "small"
+  },
+  "CurvedStairs": {
+   "most": 8000,
+   "class": "normal"
+  },
+  "Chandelier": {
+   "most": 8000,
+   "class": "normal",
+   "hangs": true
+  },
+  "ChandelierRope": {
+   "most": 200,
+   "class": "small",
+   "hangs": true
+  },
+  "ReceptionLong": {
+   "most": 3000,
+   "class": "normal"
+  },
+  "KeyWall": {
+   "most": 3000,
+   "class": "normal"
+  },
+  "RevolvingDoor": {
+   "most": 3000,
+   "class": "normal"
+  },
+  "GuestDoor": {
+   "most": 1500,
+   "class": "small"
+  },
+  "GuestLeaf": {
+   "most": 500,
+   "class": "small"
+  },
+  "QuiltBed": {
+   "most": 3000,
+   "class": "normal"
+  },
+  "NightTable": {
+   "most": 1500,
+   "class": "small"
+  },
+  "TallWardrobe": {
+   "most": 1500,
+   "class": "small"
+  },
+  "LuggageTrolley": {
+   "most": 3000,
+   "class": "normal"
+  },
+  "SilverTrolley": {
+   "most": 3000,
+   "class": "normal"
+  },
+  "CleaningCart": {
+   "most": 3000,
+   "class": "normal"
+  },
+  "HotelPiano": {
+   "most": 8000,
+   "class": "normal"
+  },
+  "VelvetChair": {
+   "most": 1500,
+   "class": "small"
+  },
+  "MarbleHearth": {
+   "most": 3000,
+   "class": "normal"
+  },
+  "BrassPalm": {
+   "most": 1500,
+   "class": "small"
+  },
+  "MiniBar": {
+   "most": 1500,
+   "class": "small"
+  },
+  "FabricLamp": {
+   "most": 1500,
+   "class": "small"
+  },
+  "SuitcaseStack": {
+   "most": 1500,
+   "class": "small"
+  }
+ }
+}

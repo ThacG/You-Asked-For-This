@@ -147,6 +147,14 @@ Items.Places = {
 		{ trait = "Glow", name = "Pharaoh bulb", value = 170, size = Vector3.new(1, 1.7, 1), color = hex("F2C75B") },
 		{ trait = "Treasure", name = "Original forgery", value = 360, size = Vector3.new(1.6, 1.4, 0.3), color = hex("C99A2E") },
 	},
+	Hotel = {
+		{ trait = "Roll", name = "Lost collar stud", value = 11, size = Vector3.new(0.7, 0.7, 0.7), color = hex("D9B048") },
+		{ trait = "Loud", name = "Reception bell", value = 24, size = Vector3.new(1.2, 1.1, 1.2), color = hex("B68A47") },
+		{ trait = "Glow", name = "Night porter's lantern", value = 48, size = Vector3.new(1.1, 1.8, 1.1), color = hex("FFC86B") },
+		{ trait = "Heavy", name = "Trunk of somebody famous", value = 90, size = Vector3.new(2.6, 1.7, 1.6), color = hex("7A4A30") },
+		{ trait = "Fragile", name = "Crystal drop", value = 165, size = Vector3.new(1, 1.6, 1), color = hex("CFEFF7") },
+		{ trait = "Treasure", name = "Master key", value = 360, size = Vector3.new(0.6, 1.7, 0.3), color = hex("E5C04A") },
+	},
 	Circus = {
 		{ trait = "Roll", name = "Clown wheel", value = 12, size = Vector3.new(1.4, 1.6, 0.6), color = hex("3F8FD0") },
 		{ trait = "Glow", name = "Glow baton", value = 26, size = Vector3.new(0.5, 1.7, 0.5), color = hex("FF8A3C") },
