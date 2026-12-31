@@ -825,6 +825,29 @@ local function drops(t: number)
 	end
 end
 
+-- The portraits of the mansion's hall: while the server says where the loot is, their eyes slide that way.
+local eyes: { [BasePart]: CFrame } = {}
+local function watching(part: Instance)
+	if part:IsA("BasePart") and not eyes[part] then
+		eyes[part] = part.CFrame
+	end
+end
+local function glance(dt: number)
+	for part, home in eyes do
+		if not part:IsDescendantOf(workspace) then
+			eyes[part] = nil
+			continue
+		end
+		local at, goal = part:GetAttribute("LookAt") :: Vector3?, home.Position
+		if at then -- across the picture only, never out of it or into it. The picture's face is flat in X or Z.
+			local way = (at - home.Position).Unit * 0.45
+			local flat = math.abs(home.LookVector.X) > math.abs(home.LookVector.Z)
+			goal += Vector3.new(if flat then 0 else way.X, way.Y, if flat then way.Z else 0)
+		end
+		part.CFrame = part.CFrame:Lerp(home.Rotation + goal, if calm() then 1 else math.min(1, dt * 4))
+	end
+end
+
 -- The raised gate of the castle shivers and groans before it comes down by itself.
 local function creak(new: Instance)
 	local falls, raised = new:GetAttribute("GateFalls") :: number?, new:FindFirstChild("GateRaised")
@@ -904,6 +927,10 @@ function SightsController.Start()
 			lake = nil
 		end
 	end)
+	CollectionService:GetInstanceAddedSignal("PortraitEyes"):Connect(watching)
+	for _, item in CollectionService:GetTagged("PortraitEyes") do
+		watching(item)
+	end
 	CollectionService:GetInstanceAddedSignal("HangingWhale"):Connect(whale)
 	for _, item in CollectionService:GetTagged("HangingWhale") do
 		whale(item)
@@ -928,6 +955,7 @@ function SightsController.Start()
 		local t = workspace:GetServerTimeNow()
 		tide(t)
 		surf(t, dt)
+		glance(dt)
 		guard(t)
 		fly(t)
 		sail(t)

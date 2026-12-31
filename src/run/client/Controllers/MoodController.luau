@@ -45,7 +45,7 @@ local MOODS = {
 	School = { day = light("3A332C", "0E0B08", 45, 240), dusk = light("211C1A", "080605", 30, 180), drone = "RoomSchool", loud = 0.3 }, -- warm, like an evening class nobody left
 	Hospital = { day = light("384B4A", "071110", 40, 230), dusk = light("182524", "040A0A", 30, 170), drone = "RoomHospital", loud = 0.3 }, -- cold and green
 	Prison = { day = light("40464E", "0A0C10", 35, 210), dusk = light("22252A", "060708", 28, 160), drone = "RoomPrison", loud = 0.35 }, -- grey, with hard pools of light
-	Mansion = { day = light("33262C", "0D070A", 32, 190), dusk = light("1D1519", "070405", 26, 150), drone = "RoomMansion", loud = 0.35 }, -- candles in the dark
+	Mansion = { day = light("483840", "140C10", 45, 230), dusk = light("2A2228", "0A0608", 32, 180), drone = "RoomMansion", loud = 0.35 }, -- candles and moonlight
 	Station = { day = light("2C3448", "060812", 45, 250), dusk = light("191D2A", "04050B", 32, 180), drone = "RoomStation", loud = 0.3 }, -- blue and clean
 	Beach = { day = light("3A5262", "123044", 70, 330), dusk = light("22333F", "0A1C28", 46, 230), drone = "RoomBeach", loud = 0.35 }, -- a warm night by the sea
 	Hotel = { day = light("5A4A44", "171210", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMansion", loud = 0.3 }, -- warm lamps, long corridors

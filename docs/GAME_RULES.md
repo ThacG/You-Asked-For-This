@@ -86,14 +86,15 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 - **Bubbles** (problem): big soap bubbles drift. Step into one and it lifts you up to 12 studs for 5 seconds, along with the wind. Jump to pop it. Loot and monsters go up too. Most come out of three horns that stand on the map. None within 34 studs of the capsule.
 - **Birthday** (problem): a candle on every head with 40 seconds of wax. A colleague within 6 studs refills it. A fire, a lamp or 5 seconds of standing still do too. When it goes out everybody is told, hunters hear it over 130 studs, and it relights after 8 seconds.
 
-## Four tall halls
+## Five tall halls
 
-The prison, the school, the space station and the hospital each have one hall of 80 by 80 studs, 44 high, in every contract there. It has a gallery 12 up along the back wall with two stairs down, a thing that falls when its rope or lever is pulled (or a wall of the hall breaks), and whoever stands under it is hurt and hunters under it are knocked over. Outside Studio a hall stays the old room until all its models are published.
+The prison, the school, the space station, the hospital and the mansion each have one hall of 80 by 80 studs, 44 high, in every contract there. It has a gallery 12 up along the back wall with two stairs down, a thing that falls when its rope or lever is pulled (or a wall of the hall breaks), and whoever stands under it is hurt and hunters under it are knocked over. Outside Studio a hall stays the old room until all its models are published.
 
 - **Prison, searchlight:** it walks a circle round the watch tower. A second in the light sounds the horn, heard 130 studs. The lever at the foot of the tower switches it off for 30 seconds. It goes out for good when its lamp is cut down or the tower falls. A hunter the light passes over is blinded for 2 seconds.
 - **School, break bell:** balls lie in the gym. A ball thrown through a basket rings the bell, and hunters leave the gym for 8 seconds. Once a minute.
 - **Station, grip bars:** the hall loses its gravity every second time. Then the grip bars pull people up to the gallery and along the glass.
 - **Hospital, pneumatic post:** the small thing in your hand, sent through the tube, lies in the cargo rack of the ship. One every 20 seconds for the whole crew.
+- **Mansion, bell pull:** beside the clock on the landing of the double staircase. Once a minute for everybody, all candles are lit for 20 seconds, hunters keep out of the hall and the eyes of the portraits turn to the nearest loot outside the ship. When anything in the hall is broken, the candles go out for 20 seconds instead and the bell does nothing meanwhile. The moonlight stays. The chandelier comes down after three knocks on its rope on the gallery, stuns hunters under it for 6 seconds and leaves the staircase standing.
 
 ## Wave six
 

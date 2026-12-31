@@ -103,7 +103,7 @@ end
 Furniture.Glows = {
 	TikiFlame = { "FF993B", 10, 0.8 }, Lighthouse = { "FFE9BC", 22, 1.1 }, CampfireRing = { "FFA85C", 18, 1.4 },
 	LeanTo = { "FFC56B", 12, 0.7 }, OldBus = { "FFD89B", 14, 0.6 }, HollowTree = { "FFA85C", 16, 1 },
-	Fireplace = { "FF9A4A", 30, 1.6 }, CandleStand = { "FFC26B", 18, 1 }, LongTable = { "FFC26B", 16, 0.8 }, SearchLight = { "FFF0C8", 22, 1.2 }, SurgeryLamp = { "E8FFF8", 20, 1.2 },
+	Fireplace = { "FF9A4A", 30, 1.6 }, BigFireplace = { "FF9A4A", 40, 1.6 }, CandleStand = { "FFC26B", 18, 1 }, LongTable = { "FFC26B", 16, 0.8 }, SearchLight = { "FFF0C8", 22, 1.2 }, SurgeryLamp = { "E8FFF8", 20, 1.2 },
 	OldStreetLamp = { "FFC26E", 26, 1.3, 10.7 }, CallBox = { "FFE0B0", 12, 0.7 }, BusShelter = { "FFE0B0", 16, 0.8 }, PaperKiosk = { "FFD08A", 14, 0.7, 8, 5 }, SubwayStairs = { "FFD08A", 18, 1 }, ClockTower = { "FFDFA0", 40, 1.2, 44, 12 },
 	BakeryHouse = { "FFC98A", 20, 0.9, 7, 9 }, BarberHouse = { "FFC98A", 18, 0.8, 7, 9 }, Cinema = { "FFC98A", 36, 1.4, 12, 17 },
 	TikiTorch = { "FFA85C", 22, 1.2 }, TikiBar = { "FFC56B", 16, 0.7 }, LongCase = { "DDF4FF", 14, 0.8 }, GlassCase = { "DDF4FF", 12, 0.8 }, RingLight = { "FFF0C8", 26, 1.4 }, PopcornCart = { "FFD58A", 14, 0.8 }, TicketBooth = { "FFD58A", 14, 0.7 },
@@ -173,5 +173,20 @@ stand("WaitingSofa", 14, 5, 5, "Firm", "Cloth", "77E6B6", { { 0, 1.25, 0, 14, 2.
 stand("RoundPlanter", 10, 10, 14, "Tall", "Plant", "4F9D5B", { { 0, 2, 0, 10, 4, 10 }, { 0, 9, 0, 6, 10, 6 } })
 stand("WheelBed", 5, 11, 6, "Firm", "Cloth", "E8EEF0", { { 0, 2.5, 0, 5, 1.5, 11 }, { 0, 4, -5, 5, 4, 1 } })
 stand("FloorSign", 8, 1, 10, "Light", "Wood", "F3EBC8")
+
+do -- the double staircase of the mansion, see Halls.Grand. Its middle lies 22.85 from the back wall.
+	local steps = { { 0, 3, -6.925, 14, 6, 12.15 } } -- the landing under the clock
+	for i = 1, 6 do
+		local high, deep, up = 7 - i, 13.85 / 6, 6 + i
+		table.insert(steps, { 0, high / 2, -0.85 + (i - 0.5) * deep, 14, high, deep })
+		for _, x in { -12, 12 } do -- on up to the gallery, one on each side
+			table.insert(steps, { x, up / 2, -0.85 - (i - 0.5) * 2.025, 10, up, 2.025 })
+		end
+	end
+	stand("GrandStair", 34, 26, 14, "Fixed", "Wood", "6B4226", steps) -- Fixed: nothing small that falls on it breaks it
+end
+stand("BigFireplace", 16, 5, 16, "Firm", "Stone", "8D8378")
+stand("ArmourStand", 4, 4, 9, "Tall", "Metal", "9AA2A8")
+stand("PipeOrgan", 18, 8, 20, "Firm", "Wood", "5B3419", { { 0, 3, 0, 18, 6, 8 }, { 0, 13, -2, 18, 14, 4 } })
 
 return Furniture

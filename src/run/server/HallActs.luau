@@ -1,6 +1,6 @@
 --!strict
 -- The small rules of the tall halls: the searchlight of the prison, the baskets of the gym, the grip bars of the station, the post tubes
--- of the hospital, and the thing in each hall that falls. The server alone decides. Numbers and rules are in shared/Halls, the hall is
+-- of the hospital, the bell pull of the mansion, and the thing in each hall that falls. The server alone decides. Numbers and rules are in shared/Halls, the hall is
 -- built by Maps/Halls, and PlaceService runs this beside the rule of the place. Everything it makes lies in the map and goes with it.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -19,7 +19,7 @@ local HallActs = {}
 type State = {
 	map: any, hall: any, row: any, tools: any, now: number, opened: boolean, pressed: { [Player]: number }, prompts: { ProximityPrompt },
 	readyAt: number, watch: Halls.Watch, spot: BasePart?, beam: BasePart?, lever: ProximityPrompt?, blinded: { [any]: number }, balls: { any }, bellAt: number, ward: any?,
-	wardEnds: number, pulls: { [Player]: any },
+	wardEnds: number, pulls: { [Player]: any }, house: Halls.Manners, lit: string, knocks: number, pull: ProximityPrompt?, bell: ProximityPrompt?,
 }
 local state: State?
 
@@ -81,6 +81,14 @@ local function prompt(now: State, on: BasePart, what: string, action: string, ho
 	one.Parent = on
 	table.insert(now.prompts, one)
 	return one
+end
+
+local function unward(now: State)
+	local at = now.ward and table.find(CreatureService.Wards, now.ward)
+	if at then
+		table.remove(CreatureService.Wards, at)
+	end
+	now.ward = nil
 end
 
 -- Prison ----------------------------------------------------------------------------------------------------------
@@ -198,11 +206,7 @@ rules.Basket = {
 	step = function(now)
 		local row = now.row
 		if now.ward and now.now >= now.wardEnds then
-			local at = table.find(CreatureService.Wards, now.ward)
-			if at then
-				table.remove(CreatureService.Wards, at)
-			end
-			now.ward = nil
+			unward(now)
 		end
 		for _, ball in now.balls do
 			local flight = ball.flight
@@ -333,6 +337,93 @@ rules.Post = {
 	end,
 }
 
+-- Mansion ---------------------------------------------------------------------------------------------------------
+
+-- Candles as they were built, brighter, or out. The moonlight stays, so no corner goes black.
+local function burn(now: State, how: string)
+	now.lit = how
+	for _, one in now.hall.candles do
+		if not one.bright then
+			one.bright, one.range = one.light.Brightness, one.light.Range
+		end
+		one.light.Brightness = if how == "Dark" then 0 elseif how == "Lit" then one.bright * 2.2 else one.bright
+		one.light.Range = if how == "Lit" then math.min(60, one.range + 16) else one.range
+		if one.part then
+			one.part.Material = if how == "Dark" then Enum.Material.SmoothPlastic else Enum.Material.Neon
+			one.part.Color = Color3.fromHex(if how == "Dark" then "4A4038" else "FFB55C")
+		end
+	end
+end
+
+-- Each portrait looks at the loot nearest to it that is not in the ship yet.
+local function gaze(now: State)
+	local lying = if now.lit == "Lit" then StorageService.Lying() else {}
+	for _, eye in now.hall.eyes do
+		local best: Vector3?, near = nil, math.huge
+		for _, item in lying do
+			local far = (item.position - eye.Position).Magnitude
+			if far < near and not CapsuleService.Contains(item.position) then
+				best, near = item.position, far
+			end
+		end
+		if eye:GetAttribute("LookAt") ~= best then
+			eye:SetAttribute("LookAt", best)
+		end
+	end
+end
+
+rules.Manners = {
+	load = function(now)
+		local row = now.row
+		local u, v = row.bell[1], row.bell[2]
+		local rope = part(now, "BellPull", Vector3.new(1, 8, 1), world(now, u, Halls.Grand.landing + 6, v), Color3.fromHex("B9343A"))
+		if now.hall.has("BellPull") then
+			rope.Transparency = 1
+			now.hall.put(rope, "BellPull", u, Halls.Grand.landing + 2, v)
+		end
+		now.bell = prompt(now, rope, "Bell pull", "Ring", 0.6, function(player)
+			if may(now, player, rope.Position, Halls.Reach, now.house.ready) and Halls.pull(row, now.house, now.now) then
+				burn(now, "Lit")
+				local x, z = Halls.point(now.hall.box, now.hall.back, 0, 40)
+				local ward = { x = x, z = z, wide = row.ward }
+				now.ward = ward
+				table.insert(CreatureService.Wards, ward)
+				if now.bell then
+					now.bell.Enabled = false
+				end
+				gaze(now)
+				now.tools.everybody("CandlesLit")
+			end
+		end)
+		SmashService.Broke = function(x: number, z: number)
+			if state == now and now.opened and Halls.inside(now.hall.box, x, z) and Halls.broke(row, now.house, now.now) then
+				burn(now, "Dark")
+				unward(now)
+				gaze(now)
+				now.tools.everybody("CandlesOut")
+			end
+		end
+	end,
+	step = function(now)
+		local how = Halls.candles(now.house, now.now)
+		if how ~= now.lit then
+			burn(now, how)
+			if how ~= "Lit" then
+				unward(now)
+			end
+		end
+		gaze(now)
+		local bell, stair = now.bell :: ProximityPrompt, now.hall.stair
+		if stair and stair:GetAttribute("Broken") then -- the stair is gone, and the bell pull with it
+			if bell.Parent then
+				(bell.Parent :: Instance):Destroy()
+			end
+		else
+			bell.Enabled = how ~= "Dark" and now.now >= now.house.ready
+		end
+	end,
+}
+
 -- The thing that falls, in every hall -------------------------------------------------------------------------
 
 local function fall(now: State)
@@ -342,13 +433,25 @@ local function fall(now: State)
 	end
 	local fallen = now.row.fall
 	local pull: ProximityPrompt
-	pull = prompt(now, whale.lever, fallen.what, fallen.action, 1, function(player)
-		if pull.Enabled and may(now, player, whale.lever.Position, Halls.Reach, 0) and SmashService.Whale() then
+	pull = prompt(now, whale.lever, fallen.what, fallen.action, if fallen.knocks then 0.5 else 1, function(player)
+		if not pull.Enabled or not may(now, player, whale.lever.Position, Halls.Reach, 0) then
+			return
+		end
+		if fallen.knocks then
+			local count, last = Halls.knock(now.knocks, fallen.knocks)
+			now.knocks = count
+			if not last then
+				StateService.Tell(player, "Knocked", tostring(fallen.knocks - count))
+				return
+			end
+		end
+		if SmashService.Whale() then
 			pull.Enabled = false
 			whale.lever:SetAttribute("Pulled", true)
 			now.tools.everybody("HallFalls")
 		end
 	end)
+	now.pull = pull
 	SmashService.Landed = function(x: number, z: number, reach: number)
 		if state ~= now then
 			return
@@ -362,7 +465,7 @@ local function fall(now: State)
 				end
 			end
 		end
-		CreatureService.Trip(x, z, reach + 4, 5, "Whale")
+		CreatureService.Trip(x, z, reach + 4, fallen.stun or 5, "Whale")
 	end
 end
 
@@ -375,13 +478,11 @@ function HallActs.unload()
 		return
 	end
 	SmashService.Landed = nil
+	SmashService.Broke = nil
 	for player in table.clone(now.pulls) do
 		let(now, player)
 	end
-	local at = now.ward and table.find(CreatureService.Wards, now.ward)
-	if at then
-		table.remove(CreatureService.Wards, at)
-	end
+	unward(now)
 	for _, one in now.prompts do
 		one:Destroy()
 	end
@@ -396,6 +497,7 @@ function HallActs.load(map: any, tools: any)
 	end
 	local new: State = {
 		map = map, hall = hall, row = hall.row, tools = tools, now = 0, opened = false, pressed = {}, prompts = {}, readyAt = 0,
+		house = Halls.manners(), lit = "Normal", knocks = 0,
 		watch = Halls.watch(), blinded = {}, balls = {}, bellAt = 0, wardEnds = 0, pulls = {},
 	}
 	state = new
@@ -413,6 +515,11 @@ function HallActs.step(now: number)
 	local current = state
 	if current and current.opened then
 		current.now = now
+		-- however it came down, its prompt goes with it
+		local whale = current.map.whale
+		if current.pull and whale and whale.home:GetAttribute("Falls") then
+			current.pull.Enabled = false
+		end
 		local rule = rules[current.row.rule]
 		if rule.step then
 			rule.step(current)
