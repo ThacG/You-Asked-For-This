@@ -657,11 +657,17 @@ function steady.Gold(now, _)
 		local mine = gilded[player] or {}
 		gilded[player] = mine
 		local held = StorageService.Held(player)
-		if held and not mine[held.id] and not (held :: any).golden then
+		local root = Body.root(player)
+		-- Only the first time it is picked up out there. What has been in somebody's hands aboard never turns.
+		if held and root and not (held :: any).golden then
 			(held :: any).golden = true
-			held.value = math.floor(held.value * Problems.Golden.more + 0.5)
-			mine[held.id] = true
-			StateService.Tell(player, "Golden")
+			if not CapsuleService.Contains(root.Position) and not StorageService.Old(held.id) then
+				held.value = math.floor(held.value * Problems.Golden.more + 0.5)
+				mine[held.id] = true
+				StorageService.Publish()
+				StorageService.Refresh(player)
+				StateService.Tell(player, "Golden")
+			end
 		end
 		local count = 0
 		for id in mine do

@@ -32,9 +32,13 @@ local function ignored(mind: any, world: any, id: any)
 	Brain.become(mind, now, "Roam")
 end
 
+function Granny.asking(mind: any): boolean
+	return mind.mode == "Ask"
+end
+
 -- Somebody gives her their arm. True when she takes it.
 function Granny.take(mind: any, id: any, now: number): boolean
-	if mind.mode == "Arm" or mind.mode == "Knit" or now < (mind.full or 0) then
+	if not Granny.asking(mind) or now < (mind.full or 0) then
 		return false
 	end
 	mind.target, mind.walked, mind.last = id, 0, nil

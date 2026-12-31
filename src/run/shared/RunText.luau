@@ -12,7 +12,7 @@ function RunText.clock(seconds: number): string
 end
 
 -- What things are called on screens and paper, when that is not their id.
-RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream" } :: { [string]: string }
+RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car" } :: { [string]: string }
 function RunText.name(id: string): string
 	return RunText.Names[id] or id
 end
@@ -189,7 +189,7 @@ RunText.Notices = {
 	Handbagged = { "THE HANDBAG", "She only wanted some company.", "danger" },
 	OnMyArm = { "SUCH A NICE HELPER", "Walk her to any seat.", "good" },
 	Biscuit = { "A BISCUIT", "She sits and knits. You feel better.", "good" },
-	TooHot = { "TOO HOT", "Throw it sooner, or let it cool.", "warn" },
+	HotPotato = { "TOO HOT", "Throw it sooner, or let it cool.", "warn" },
 	Cracked = { "CRACK", "Three cracks and it is scrambled.", "warn" },
 	Scrambled = { "SCRAMBLED", "The hen laid a new one, far away.", "danger" },
 	Hatched = { "IT HATCHED", "The chick follows you. It is worth more.", "good" },
@@ -260,7 +260,7 @@ RunText.Notices = {
 	Kicked = { "KICKED", "Never from behind. Walk round to the front.", "danger" },
 	Slipped = { "WHOOPS", "Banana peel. Sneak over it, or let a hunter find it.", "danger" },
 	Flushed = { "FLUSHED", "Now it has to fill up. Grab it, quick!", "warn" },
-	TooHot = { "TOO HOT", "Let a teammate hold it, or put it down until your hands cool.", "danger" },
+	HotPotato = { "TOO HOT", "Let a teammate hold it, or put it down until your hands cool.", "danger" },
 	StillHot = { "OW, STILL HOT", "Your hands need a moment.", "info" },
 	Spicy = { "SPICY", "Do not run right behind it.", "danger" },
 	Layer = { "ONLY A LAYER", "You got the outside. Grab the rest.", "warn" },

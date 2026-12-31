@@ -263,6 +263,11 @@ function StorageService.Use(new: Ledger.Ledger)
 	publish()
 end
 
+-- Brought along from an earlier contract, so not found on this map.
+function StorageService.Old(id: number): boolean
+	return context ~= nil and context.old[id] == true
+end
+
 function StorageService.Publish()
 	publish()
 end

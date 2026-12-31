@@ -148,7 +148,10 @@ return function(Layout: any, creatures: any, shared: any): string
 			local helper = ahead(a, 6)
 			local Granny = require(creatures.Granny) :: any
 			play(a, 1)
-			check(`grandma {seed}: she takes an arm`, Granny.take(a.mind, 1, a.world.now))
+			a.mind.mode = "Follow"
+			check(`grandma {seed}: no arm unless she asks`, not Granny.asking(a.mind) and not Granny.take(a.mind, 1, a.world.now))
+			a.mind.mode = "Ask"
+			check(`grandma {seed}: she takes an arm`, Granny.asking(a.mind) and Granny.take(a.mind, 1, a.world.now))
 			play(a, 30, function() -- walking about, always beside her
 				helper.x, helper.z = a.mind.x + math.sin(a.world.now) * 4, a.mind.z + math.cos(a.world.now) * 4
 			end)
@@ -228,6 +231,51 @@ return function(Layout: any, creatures: any, shared: any): string
 		check("a lap over real ground", #Toys.lap(floor, { { x = 0, z = 40 }, { x = 30, z = 90 }, { x = -30, z = 90 } }) > 2)
 	end
 
+	local function home()
+		check("thrown only by the own drop", Toys.throws("Heat", true) and not Toys.throws("Heat", nil) and not Toys.throws("Comfort", true))
+		check("a new body is not the leader", Toys.same("a", "a", 100) and not Toys.same("a", "b", 100) and not Toys.same("a", "a", 0))
+		for seed = 1, 6 do
+			local floor = Hunter.floor(Layout, Layout.plan(seed), 2.5)
+			local far = stage("Grandma", seed).mind
+			local led, walls, inside, at = Toys.led(far.x, far.z), 0, false, ""
+			for i = 1, 1200 do
+				Toys.home(led, floor, { x = 0, z = -14 }, 15, i * DT, DT)
+				walls += if led.z > 4 and not Grid.open(floor, led.x, led.z) then 1 else 0
+				if at == "" and walls > 0 then at = `{i} {led.x},{led.z} {led.step}/{#led.way} from {far.x},{far.z} walls`; end
+				inside = inside or led.z < -3
+			end
+			check(`the way home {seed}: round the walls, not through them {at} {walls}`, walls <= 4) -- a path may clip the rounded edge of a cell, a wall is dozens of steps
+			check(`the way home {seed}: and in through the door`, inside)
+		end
+	end
+
+	-- Every place, open and indoors: the car has a lap worth the name.
+	local function laps()
+		for id, places in shared.Places do
+			for seed = 1, 5 do
+				local plan = places.plan(seed)
+				local floor = Grid.new(places, plan, shared.Rolling.Body)
+				local lap = Toys.route(floor, plan.chicken, plan.loot)
+				local open = true
+				for _, point in lap do
+					open = open and Grid.open(floor, point.x, point.z)
+				end
+				check(`{id} {seed}: a lap of {math.floor(Toys.length(lap))} studs`, open and Toys.length(lap) >= 120)
+				local car = Toys.car(lap)
+				Toys.place(car, plan.chicken.x, plan.chicken.z)
+				local driven = 0
+				for i = 1, 40 do
+					local x, z = car.x, car.z
+					Toys.drive(car, {}, i * DT, DT)
+					driven += Brain.away(car, { x = x, z = z })
+				end
+				check(`{id} {seed}: and it drives`, driven > 30)
+			end
+		end
+		local nest = Toys.furthest({ { x = 1, z = 40 }, { x = -90, z = 200 }, { x = 3, z = 90 } })
+		check("the next egg waits far off", nest and nest.z == 200)
+	end
+
 	local function problems()
 		local function walls(across: boolean): (number, number) -> boolean
 			return function(x: number, z: number): boolean
@@ -255,6 +303,18 @@ return function(Layout: any, creatures: any, shared: any): string
 				check(`{word} is {id}`, shared.Blanks.match(blank, word) == id)
 			end
 		end
+		local monsters = {}
+		for id in shared.Fit.Rows.Monsters do
+			table.insert(monsters, id)
+		end
+		for _, list in { shared.Contract.targets, shared.Contract.places, monsters } do
+			for _, id in list do
+				check(`{id} is shown with a name`, not string.find(id, "%l%u") or shared.RunText.name(id) ~= id)
+			end
+		end
+		for _, id in shared.Contract.twists do
+			check(`{id} is shown with a name`, not string.find(id, "%l%u") or shared.RunText.Twists[id] and shared.RunText.Twists[id].name ~= nil)
+		end
 		for _, id in { "Octopus", "Frog", "Grandma" } do
 			check(`{id} is told how to beat`, shared.RunText.MonsterTips[id] and shared.Fit.Rows.Monsters[id] and Kinds.List[id])
 		end
@@ -266,7 +326,7 @@ return function(Layout: any, creatures: any, shared: any): string
 		end
 	end
 
-	for _, test in { octopus, frog, grandma, potato, egg, others, car, problems, words } do
+	for _, test in { octopus, frog, grandma, potato, egg, others, car, laps, home, problems, words } do
 		test()
 	end
 	return (if #failed > 0 then "FAILED " .. table.concat(failed, "\nFAILED ") .. "\n" else "") .. `{checks - #failed} passed, {#failed} failed`

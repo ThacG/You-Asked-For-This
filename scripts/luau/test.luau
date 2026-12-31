@@ -296,9 +296,18 @@ SUITES.wave4 = function() -- the gingerbread man, gnome, tornado, pumpkin, piano
 end
 
 SUITES.wave5 = function() -- the octopus, frog and grandma, the potato, egg, unicorn, teddy and car, earthquake, gold and dance
+	local places = {} :: { [string]: any }
+	for _, id in PLACES do
+		places[id] = load(maze).of(id)
+	end
+	for id in load(`{SERVER}/Open/Lands.luau`).List do
+		places[id] = load(field).of(id)
+	end
+	places.Shop = load(layout)
 	return load("tests/wave5.luau")(load(maze), creatures, {
 		Toys = load(`{SERVER}/Toys.luau`), Tricks = load(`{RUN}/Tricks.luau`), Problems = load(`{RUN}/Problems.luau`),
 		Blanks = load(`{RUN}/Blanks.luau`), RunText = load(`{RUN}/RunText.luau`), Contract = load("src/shared/Contract.lua"), Fit = load(`{RUN}/Fit.luau`),
+		Places = places, Rolling = load(`{RUN}/Rolling.luau`),
 	})
 end
 

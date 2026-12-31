@@ -38,6 +38,11 @@ function Toys.heat(state: Potato, dt: number, holder: any?, around: { wet: boole
 	return nil
 end
 
+-- Only a potato is ever thrown, and only by whoever chose to let go of it.
+function Toys.throws(habit: string?, byHand: boolean?): boolean
+	return habit == "Heat" and byHand == true
+end
+
 -- The egg ------------------------------------------------------------------------------------------------------------------------------
 export type Egg = { cracks: number, clean: number, rest: number, hatched: boolean } -- clean: seconds carried since the last crack
 
@@ -68,6 +73,18 @@ function Toys.nurse(state: Egg, dt: number, carried: boolean): string?
 		end
 	end
 	return nil
+end
+
+-- Where the hen lays the next one: the spot furthest from the capsule.
+function Toys.furthest(spots: { Grid.Point }): Grid.Point?
+	local best, most = nil, -1
+	for _, spot in spots do
+		local far = spot.x ^ 2 + spot.z ^ 2
+		if far > most then
+			best, most = spot, far
+		end
+	end
+	return best
 end
 
 -- The teddy ----------------------------------------------------------------------------------------------------------------------------
@@ -104,8 +121,8 @@ function Toys.led(x: number, z: number): Led
 end
 
 -- Comes along behind its leader, round every corner.
-function Toys.follow(led: Led, floor: Grid.Floor, to: Grid.Point, pace: number, now: number, dt: number)
-	if math.sqrt((to.x - led.x) ^ 2 + (to.z - led.z) ^ 2) < 4 then
+function Toys.follow(led: Led, floor: Grid.Floor, to: Grid.Point, pace: number, now: number, dt: number, stop: number?)
+	if math.sqrt((to.x - led.x) ^ 2 + (to.z - led.z) ^ 2) < (stop or 4) then
 		return
 	end
 	if now >= led.again or led.step > #led.way then
@@ -125,6 +142,32 @@ function Toys.follow(led: Led, floor: Grid.Floor, to: Grid.Point, pace: number, 
 	end
 end
 
+local function straight(led: Led, x: number, z: number, most: number)
+	local gap = math.sqrt((x - led.x) ^ 2 + (z - led.z) ^ 2)
+	if gap > 0.01 and most > 0 then
+		local go = math.min(most, gap)
+		led.x, led.z = led.x + (x - led.x) / gap * go, led.z + (z - led.z) / gap * go
+	end
+end
+
+-- One step behind the leader. With the leader in the capsule (z below 0) it goes round the walls to the door, and only from there straight in.
+function Toys.home(led: Led, floor: Grid.Floor, to: Grid.Point, pace: number, now: number, dt: number)
+	if to.z >= 0 then
+		Toys.follow(led, floor, to, pace, now, dt)
+	elseif led.z < 0 then
+		straight(led, to.x, to.z, math.min(pace * dt, math.sqrt((to.x - led.x) ^ 2 + (to.z - led.z) ^ 2) - 3))
+	elseif math.abs(led.x) <= 1.5 and led.z <= 4 then
+		straight(led, 0, -4, pace * dt)
+	else
+		Toys.follow(led, floor, { x = 0, z = 2 }, pace, now, dt, 0.5)
+	end
+end
+
+-- Is the leader still who took it along? A new body, after a reset or a knock-out, is not.
+function Toys.same(was: any, body: any, health: number?): boolean
+	return body ~= nil and body == was and (health or 0) > 0
+end
+
 -- The car ------------------------------------------------------------------------------------------------------------------------------
 -- It drives its lap, there and round again. way: 1 or -1. stopped: seconds it stands still, and only then can it be caught.
 export type Car = { x: number, z: number, lap: { Grid.Point }, at: number, way: number, stopped: number, turns: { number }, wound: number, honked: number }
@@ -141,6 +184,54 @@ function Toys.lap(floor: Grid.Floor, spots: { Grid.Point }): { Grid.Point }
 		end
 	end
 	return lap
+end
+
+-- How far once round is.
+function Toys.length(lap: { Grid.Point }): number
+	local long = 0
+	for i, point in lap do
+		local after = lap[i % #lap + 1]
+		long += math.sqrt((after.x - point.x) ^ 2 + (after.z - point.z) ^ 2)
+	end
+	return long
+end
+
+-- A lap for the car, whatever the place looks like: a ring of open spots around where it stands, at least Tricks' lap studs long. spots:
+-- more places to start from, should it stand in a pocket. Never right in front of the capsule.
+function Toys.route(floor: Grid.Floor, from: Grid.Point, spots: { Grid.Point }?): { Grid.Point }
+	local row = Tricks.List.ToyCar
+	local best, long = {} :: { Grid.Point }, 0
+	local starts = { from }
+	for _, spot in spots or {} do
+		table.insert(starts, spot)
+	end
+	for _, start in starts do
+		local id = Grid.nearest(floor, start.x, start.z)
+		if not id then
+			continue
+		end
+		local first = Grid.at(floor, id)
+		for _, radius in { 30, 45, 22, 65 } do
+			local ring = { first }
+			for turn = 0, 3 do
+				local angle = turn * math.pi / 2
+				local at = Grid.nearest(floor, first.x + math.sin(angle) * radius, first.z + math.cos(angle) * radius)
+				local point = if at then Grid.at(floor, at) else nil
+				if point and point.x ^ 2 + point.z ^ 2 > row.home ^ 2 and Grid.path(floor, ring[#ring], point) then
+					table.insert(ring, point)
+				end
+			end
+			local lap = Toys.lap(floor, ring)
+			local length = Toys.length(lap)
+			if #lap > 1 and length > long then
+				best, long = lap, length
+			end
+			if long >= row.lap then
+				return best
+			end
+		end
+	end
+	return best
 end
 
 function Toys.car(lap: { Grid.Point }): Car

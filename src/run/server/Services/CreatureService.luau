@@ -174,6 +174,7 @@ local function offerArm(animal: Animal)
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name, prompt.ActionText, prompt.ObjectText = "Arm", "Give an arm", "Grandma"
 	prompt.MaxActivationDistance, prompt.HoldDuration, prompt.RequiresLineOfSight = 8, 1, false
+	prompt.Enabled = false -- only while she asks, see step
 	prompt.Parent = animal.model.PrimaryPart
 	prompt.Triggered:Connect(function(player: Player)
 		local root, humanoid = Body.root(player), Body.humanoid(player)
@@ -637,6 +638,23 @@ end
 
 function CreatureService.First(): any
 	return scene and scene.hunters[1]
+end
+
+-- Could whoever hunts by this name stand all the way from here to there?
+function CreatureService.Free(name: string, x: number, z: number, toX: number, toZ: number): boolean
+	for _, hunter in if scene then scene.hunters else {} do
+		if hunter.name == name then
+			local far = math.sqrt((toX - x) ^ 2 + (toZ - z) ^ 2)
+			for i = 0, math.ceil(far) do
+				local share = i / math.max(1, math.ceil(far))
+				if not Grid.open(hunter.world.floor, x + (toX - x) * share, z + (toZ - z) * share) then
+					return false
+				end
+			end
+			return true
+		end
+	end
+	return false
 end
 
 -- A spot of the map as a point in the world, while there is one.
@@ -1199,6 +1217,10 @@ local function step(now: Scene)
 			SmashService.Mow(hunter.mind.x, hunter.mind.z, if type(hunter.mind.kind) == "table" then hunter.mind.kind.body else 3)
 		end
 		local helpless = NerveService.Step(hunter, now.now) or now.now < (hunter.mind.pinned or 0)
+		local arm = hunter.mind.kind and hunter.mind.kind.own == "Granny" and hunter.model.PrimaryPart and (hunter.model.PrimaryPart :: BasePart):FindFirstChild("Arm")
+		if arm then
+			(arm :: ProximityPrompt).Enabled = not helpless and Granny.asking(hunter.mind)
+		end
 		if hunter.mind.kind and hunter.mind.kind.sings then -- it only sings while it is after somebody, and stops to catch its breath
 			local sings = not helpless and (hunter.mind.mode == "Chase" or hunter.mind.mode == "Windup")
 			hunter.model:SetAttribute("Song", if sings then hunter.model:GetAttribute("Song") or workspace:GetServerTimeNow() else nil)

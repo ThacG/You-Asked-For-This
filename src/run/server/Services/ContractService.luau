@@ -62,6 +62,7 @@ local rolledAt = 0
 -- The toy car on its lap, and whatever walks along behind somebody: the unicorn by the hand, the chick of a hatched egg.
 local car: Toys.Car?, pace: Grid.Floor?
 local led: Toys.Led?, leader: number?
+local leaderBody: Model? -- the one they had when it went with them
 local marked: { x: number, z: number } = { x = 0, z = 0 } -- where the last spot of rainbow is
 local calls = 0
 local health = 0 -- what whoever holds the balloon had left a moment ago
@@ -234,7 +235,7 @@ end
 local throw: (Player, Vector3, Player?) -> ()
 
 -- Puts the bird, or whatever else the task has them carry, down in front of somebody. False when they carry neither.
-function ContractService.PutDown(player: Player): boolean
+function ContractService.PutDown(player: Player, byHand: boolean?): boolean -- byHand: they asked for it themselves
 	if carrier ~= player then
 		return ObjectiveService.PutDown(player)
 	end
@@ -243,7 +244,7 @@ function ContractService.PutDown(player: Player): boolean
 		pop()
 		return true
 	end
-	local catcher = if habit() == "Heat" and root then catcherFor(player, root) else nil
+	local catcher = if Toys.throws(habit(), byHand) and root then catcherFor(player, root) else nil
 	if catcher then
 		throw(player, (Body.root(catcher) :: BasePart).Position, catcher)
 		return true
@@ -347,7 +348,7 @@ function ContractService.Unload()
 	table.clear(kicked)
 	table.clear(whistled)
 	ball, ground, train = nil, nil, nil
-	car, pace, led, leader = nil, nil, nil, nil
+	car, pace, led, leader, leaderBody = nil, nil, nil, nil, nil
 	map, bird, round, sheet, delivered = nil, nil, nil, nil, false
 	workspace.Gravity = normalGravity
 end
@@ -528,7 +529,7 @@ local function lead(player: Player): boolean
 		return false
 	end
 	took()
-	leader = player.UserId
+	leader, leaderBody = player.UserId, player.Character
 	local x, z = toMap((bird :: Model):GetPivot().Position)
 	led, marked = Toys.led(x, z), { x = x, z = z }
 	CreatureService.Confine()
@@ -542,7 +543,7 @@ function ContractService.Hatch(player: Player)
 	end
 	place(nil, (Body.root(player) :: BasePart).CFrame * CFrame.new(0, 0, 3))
 	local x, z = toMap((bird :: Model):GetPivot().Position)
-	led, leader = Toys.led(x, z), player.UserId
+	led, leader, leaderBody = Toys.led(x, z), player.UserId, player.Character
 	CreatureService.Confine()
 	local prompt = bird.PrimaryPart and bird.PrimaryPart:FindFirstChild("Catch") :: ProximityPrompt?
 	if prompt then
@@ -555,14 +556,8 @@ function ContractService.Relay()
 	if not bird or delivered then
 		return
 	end
-	local best, most = map.objective[1], -1
-	for _, spot in map.objective do
-		local x, z = toMap(map.place(spot).Position)
-		if x * x + z * z > most then
-			best, most = spot, x * x + z * z
-		end
-	end
-	place(nil, map.place(best))
+	local nest = Toys.furthest(map.plan.loot) or map.plan.chicken
+	place(nil, map.place(Vector3.new(nest.x, 0, nest.z)))
 end
 
 local function walk(now: number)
@@ -580,7 +575,8 @@ local function walk(now: number)
 		end
 		CreatureService.Confine()
 		local x, z = toMap(mine:GetPivot().Position)
-		if (x - car.x) ^ 2 + (z - car.z) ^ 2 > 9 then -- it was carried somewhere
+		if (x - car.x) ^ 2 + (z - car.z) ^ 2 > 9 then -- it was carried somewhere, so it takes up a lap from there
+			car.lap = Toys.route(pace :: Grid.Floor, { x = x, z = z }, map.plan.loot)
 			Toys.place(car, x, z)
 		end
 		local blockers = {}
@@ -620,6 +616,10 @@ local function walk(now: number)
 	local row = Tricks.List[sheet.spec.target]
 	local player = leader and Players:GetPlayerByUserId(leader)
 	local root = player and Body.root(player)
+	local humanoid = player and Body.humanoid(player)
+	if player and not Toys.same(leaderBody, player.Character, humanoid and humanoid.Health) then
+		leader, root = nil, nil -- reset or knocked out: a new body in the capsule brings nothing home
+	end
 	-- The unicorn lets go of whoever runs or picks something up. A chick does not mind.
 	if habit() == "Trust" and (not player or not root or player:GetAttribute("Gait") == "Sprint" or player:GetAttribute("Carrying") or StorageService.Held(player) ~= nil) then
 		if player then
@@ -633,7 +633,7 @@ local function walk(now: number)
 		for _, other in Players:GetPlayers() do
 			local near = Body.root(other)
 			if near and (near.Position - body.Position).Magnitude < 10 then
-				leader = other.UserId
+				leader, leaderBody = other.UserId, other.Character
 				break
 			end
 		end
@@ -641,15 +641,7 @@ local function walk(now: number)
 	end
 	local tx, tz = toMap(root.Position)
 	local bx, bz = led.x, led.z
-	if tz < 0 then -- in the doorway and beyond there is only straight on
-		local gap = math.sqrt((tx - led.x) ^ 2 + (tz - led.z) ^ 2)
-		if gap > 3 then
-			local go = math.min(gap - 3, row.pace * dt)
-			led.x, led.z = led.x + (tx - led.x) / gap * go, led.z + (tz - led.z) / gap * go
-		end
-	else
-		Toys.follow(led, pace :: Grid.Floor, { x = tx, z = tz }, row.pace, now, dt)
-	end
+	Toys.home(led, pace :: Grid.Floor, { x = tx, z = tz }, row.pace, now, dt)
 	local dx, dz = led.x - bx, led.z - bz
 	local moved = math.sqrt(dx * dx + dz * dz)
 	local way = if moved > 0.02 then CapsuleService.Threshold:VectorToWorldSpace(Vector3.new(-dx, 0, dz).Unit) else mine:GetPivot().LookVector
@@ -840,17 +832,8 @@ function ContractService.Load(newSheet: any)
 		SmashService.Watch(floor, RollingRow.Body)
 		pace = floor
 		if habit() == "Race" then
-			local spots = {}
-			for _, spot in map.objective do
-				local x, z = toMap(map.place(spot).Position)
-				local id = Grid.nearest(floor, x, z)
-				local at = if id then Grid.at(floor, id) else nil
-				if at and #spots < 5 then
-					table.insert(spots, at)
-				end
-			end
-			car = Toys.car(Toys.lap(floor, spots))
 			local x, z = toMap((bird :: Model):GetPivot().Position)
+			car = Toys.car(Toys.route(floor, { x = x, z = z }, map.plan.loot))
 			Toys.place(car :: Toys.Car, x, z)
 		end
 	end
@@ -985,7 +968,7 @@ local function strike(player: Player, how: string, away: Vector3, share: number?
 		return
 	end
 	local hurts = Kinds.Hurts[how]
-	if hurts[1] > 0 and TrickService.Shield(player) then -- the teddy takes it
+	if hurts[1] > 0 and TrickService.Braces(player) then -- the teddy takes it
 		hitAt[player] = now
 		StateService.Tell(player, "Braver")
 		return
@@ -1000,9 +983,6 @@ local function strike(player: Player, how: string, away: Vector3, share: number?
 	end
 	if hurts[1] > 0 or hurts.slow then
 		popped(player)
-	end
-	if hurts[1] > 0 then
-		TrickService.Struck(player)
 	end
 	if humanoid.Health > 0 then
 		StateService.Tell(player, how, away)
@@ -1136,6 +1116,10 @@ local function crush(player: Player, damage: number, why: string, away: Vector3?
 	local humanoid = Body.humanoid(player)
 	if ContractService.IsOpen() and humanoid and not CurseService.Safe(player) and now - (hitAt[player] or 0) >= RunConfig.HitRest then
 		hitAt[player] = now
+		if damage > 0 and TrickService.Braces(player) then
+			StateService.Tell(player, "Braver")
+			return
+		end
 		Depth.Hurt(player)
 		humanoid:TakeDamage(pain(damage))
 		popped(player)

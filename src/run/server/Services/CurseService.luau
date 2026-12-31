@@ -626,7 +626,8 @@ function CurseService.Struck(player: Player, why: string)
 		local x, z = CreatureService.Map(root.Position)
 		local mind = CreatureService.Closest("Frog", x, z)
 		if mind and not CapsuleService.Home(root.Position) then
-			local back = CreatureService.World(mind.x - math.sin(mind.yaw) * 5, mind.z - math.cos(mind.yaw) * 5)
+			local bx, bz = mind.x - math.sin(mind.yaw) * 5, mind.z - math.cos(mind.yaw) * 5
+			local back = if CreatureService.Free("Frog", mind.x, mind.z, bx, bz) then CreatureService.World(bx, bz) else nil -- or they stay where they are
 			if back then
 				Body.unseat(player.Character :: Model)
 				;(player.Character :: Model):PivotTo(CFrame.new(back.X, root.Position.Y + Floor.at(back) - Floor.at(root.Position), back.Z) * root.CFrame.Rotation)
