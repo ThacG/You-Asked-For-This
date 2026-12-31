@@ -1,0 +1,563 @@
+{
+ "models": {
+  "PinataLlama": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "height": 12,
+   "picture": "Concept_Task_Models2.png",
+   "box": [
+    0.0469,
+    0.0278,
+    0.2031,
+    0.4167
+   ],
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "head smaller and less fluffy than the picture, rope thinner"
+     ],
+     "stamp": "a0bc012f474e"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "head smaller and less fluffy than the picture, rope thinner and plain"
+     ],
+     "stamp": "0d00142123d2"
+    }
+   ]
+  },
+  "PinataOpen": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "height": 12,
+   "picture": "Concept_Task_Models2.png",
+   "box": [
+    0.293,
+    0.0278,
+    0.4766,
+    0.4375
+   ],
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "torn edge is a smooth ring with little curl, fewer sweets and streamers"
+     ],
+     "stamp": "c5b79472fb08"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "torn edge is a smooth ring with little curl, fewer sweets and no hanging streamers"
+     ],
+     "stamp": "1ad397e6ec7d"
+    }
+   ]
+  },
+  "PinataStand": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 20,
+   "height": 16,
+   "picture": "Concept_Task_Models2.png",
+   "box": [
+    0.0,
+    0.0,
+    0.2383,
+    0.4375
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "less chipped paint than the picture, no chain under the ring"
+     ],
+     "stamp": "84db2aa1129a"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "less chipped paint than the picture, no chain under the ring"
+     ],
+     "stamp": "7ed49288e2d5"
+    }
+   ]
+  },
+  "SweetBall": {
+   "class": "small",
+   "most": 500,
+   "turn": 25,
+   "height": 30,
+   "picture": "Concept_Task_Models2.png",
+   "box": [
+    0.5094,
+    0.1389,
+    0.5781,
+    0.2667
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "stripes are clean rings without the worn glaze"
+     ],
+     "stamp": "7ab3513695a6"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "stripes are clean rings without the worn glaze"
+     ],
+     "stamp": "7ab3513695a6"
+    }
+   ]
+  },
+  "SweetTwist": {
+   "class": "small",
+   "most": 500,
+   "turn": 0,
+   "height": 35,
+   "picture": "Concept_Task_Models2.png",
+   "box": [
+    0.5703,
+    0.125,
+    0.6734,
+    0.2986
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "wrapper ends not pleated as deeply, stars smaller"
+     ],
+     "stamp": "141dd360b6e2"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "wrapper ends not pleated as deeply, stars smaller"
+     ],
+     "stamp": "141dd360b6e2"
+    }
+   ]
+  },
+  "SweetLolly": {
+   "class": "small",
+   "most": 500,
+   "turn": 0,
+   "height": 35,
+   "picture": "Concept_Task_Models2.png",
+   "box": [
+    0.6656,
+    0.1278,
+    0.7359,
+    0.3083
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "swirl faceted, colours thinner than the thick rolled rope"
+     ],
+     "stamp": "3c57b4456a4b"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "swirl is flat paint instead of a thick rolled rope"
+     ],
+     "stamp": "93f463518fef"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "swirl is flat paint, not a rolled rope, and the back of the disc is plain violet"
+     ],
+     "stamp": "93f463518fef"
+    }
+   ]
+  },
+  "SweetJelly": {
+   "class": "small",
+   "most": 500,
+   "turn": 25,
+   "height": 30,
+   "picture": "Concept_Task_Models2.png",
+   "box": [
+    0.5195,
+    0.2708,
+    0.6016,
+    0.4
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "solid bands instead of a soft translucent gradient"
+     ],
+     "stamp": "fd21ba3fe980"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "solid bands instead of a soft translucent gradient"
+     ],
+     "stamp": "fd21ba3fe980"
+    }
+   ]
+  },
+  "SweetCoin": {
+   "class": "small",
+   "most": 500,
+   "turn": 0,
+   "height": 55,
+   "picture": "Concept_Task_Models2.png",
+   "box": [
+    0.6055,
+    0.2847,
+    0.6891,
+    0.4
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "rim has scallops instead of fine ridges"
+     ],
+     "stamp": "16d4c82868b0"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "rim has scallops instead of fine ridges"
+     ],
+     "stamp": "16d4c82868b0"
+    }
+   ]
+  },
+  "RainbowMachine": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "height": 16,
+   "picture": "Concept_Task_Models2.png",
+   "box": [
+    0.0078,
+    0.5486,
+    0.2227,
+    0.9722
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "lens barrel smaller, fewer pipe joints and less rust on the cloud"
+     ],
+     "stamp": "1138896bbf9e"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "lens barrel smaller, fewer pipe joints and less rust on the cloud"
+     ],
+     "stamp": "1138896bbf9e"
+    }
+   ]
+  },
+  "RainbowLens": {
+   "class": "small",
+   "most": 1000,
+   "turn": 0,
+   "height": 30,
+   "picture": "Concept_Task_Models2.png",
+   "box": [
+    0.1016,
+    0.5556,
+    0.1992,
+    0.6944
+   ],
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "plain dome without the inner glass rings"
+     ],
+     "stamp": "5aec204c5984"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "plain dome without the inner glass rings"
+     ],
+     "stamp": "2dfc51e7601e"
+    }
+   ]
+  },
+  "HeatLampStand": {
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "height": 14,
+   "picture": "Concept_Task_Models2.png",
+   "box": [
+    0.5297,
+    0.4833,
+    0.7188,
+    0.9722
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "pole thinner and bench ring lighter than the picture"
+     ],
+     "stamp": "70e834e1cf12"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "pole thinner and bench ring lighter than the picture"
+     ],
+     "stamp": "70e834e1cf12"
+    }
+   ]
+  },
+  "HeatLampCoil": {
+   "class": "small",
+   "most": 1000,
+   "turn": 0,
+   "height": 40,
+   "picture": "Concept_Task_Models2.png",
+   "box": [
+    0.5898,
+    0.6181,
+    0.7031,
+    0.6944
+   ],
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "plain rings, the glow comes only from the game"
+     ],
+     "stamp": "b3e5d524ed19"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "plain rings, the glow comes only from the game"
+     ],
+     "stamp": "b3e5d524ed19"
+    }
+   ]
+  }
+ }
+}

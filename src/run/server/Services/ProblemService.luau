@@ -254,6 +254,14 @@ function steady.Friendship(now, clock)
 		now.pact = pact
 	end
 	local with, alone = (pact :: Bonds.Pact).with, (pact :: Bonds.Pact).alone
+	for _, player in Players:GetPlayers() do -- who is down has no ribbon
+		local humanoid = Body.humanoid(player)
+		if not humanoid or humanoid.Health <= 0 or not Body.root(player) then
+			player:SetAttribute("Ribbon", nil)
+			player:SetAttribute("RibbonAt", nil)
+			now.ties[player] = nil
+		end
+	end
 	for _, one in crowd do
 		local player, partner = one.player, with[one.player.UserId]
 		local other = if partner then roots[partner] else nil

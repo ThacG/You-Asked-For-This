@@ -46,7 +46,7 @@ end
 
 function World.part(ctx: any, id: string, site: any, size: Vector3, label: string?, hex: string?): BasePart
 	local part = Pieces.make(id, size, Color3.fromHex(hex or "FFCA38"))
-	part.CFrame = if typeof(site) == "CFrame" then site else ctx.map.place(Vector3.new(site.x, size.Y / 2, site.z))
+	part:PivotTo(if typeof(site) == "CFrame" then site else ctx.map.place(Vector3.new(site.x, size.Y / 2, site.z)))
 	part:SetAttribute("DepthLabel", label)
 	part.Parent = ctx.map.folder
 	table.insert(ctx.parts, part)

@@ -1269,6 +1269,96 @@
      "stamp": "fcb549dde46d"
     }
    ]
+  },
+  "Snowman": {
+   "class": "normal",
+   "picture": "Concept_Monsters4_A.png",
+   "box": [
+    0.0977,
+    0.0,
+    0.2891,
+    0.3444
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "No ring of snow clumps at the base, because the ball rolls",
+      "Scarf is flat stripes without the knit, eyes and brows smaller than in the picture"
+     ],
+     "stamp": "c0f83ad813f6"
+    }
+   ]
+  },
+  "Loafer": {
+   "class": "normal",
+   "picture": "Concept_Monsters4_A.png",
+   "box": [
+    0.2437,
+    0.35,
+    0.4625,
+    0.6556
+   ],
+   "turn": -72,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Paler than the picture and thinner fur clumps on chest and legs",
+      "Towel smoother and brighter, nose pad sits like a separate patch"
+     ],
+     "stamp": "6579291476ed"
+    }
+   ]
+  },
+  "Tiger": {
+   "class": "normal",
+   "picture": "Concept_Monsters4_A.png",
+   "box": [
+    0.2148,
+    0.6667,
+    0.4961,
+    0.9861
+   ],
+   "turn": -72,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Head smaller than the picture and less fluffy at the cheeks, no smile in profile",
+      "Stripes stand a little proud of the fur, eyes bulge slightly from the side"
+     ],
+     "stamp": "dd78deffc005"
+    }
+   ]
   }
  }
 }

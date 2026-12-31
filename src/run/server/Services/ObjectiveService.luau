@@ -71,7 +71,7 @@ local function pivot(thing: Instance, at: CFrame)
 	if thing:IsA("Model") then
 		thing:PivotTo(at)
 	else
-		(thing :: BasePart).CFrame = at
+		(thing :: BasePart):PivotTo(at) -- takes along what is welded to it, also before it is in the world
 	end
 end
 
@@ -151,7 +151,7 @@ local function show(now: Scene, item: Item)
 	elseif post.done then -- eaten, built in, brought aboard or seen through
 		if kind == "Pinata" and DepthPieces.has("TaskPinataOpen") then -- what is left of it stays hanging there
 			local rest = DepthPieces.make("TaskPinataOpen", item.body.Size, item.body.Color)
-			rest.CFrame = item.body.CFrame
+			rest:PivotTo(item.body.CFrame)
 			rest.Parent = now.map.folder
 		end
 		item.thing:Destroy()
@@ -250,7 +250,7 @@ local function build(now: Scene, post: Rules.Post, name: string, size: number)
 		thing.Parent = folder
 		if kind == "Sweet" then -- out of the pinata and across the floor
 			local to = body.CFrame
-			body.CFrame = where(now, now.state.home.x, 3, now.state.home.z)
+			body:PivotTo(where(now, now.state.home.x, 3, now.state.home.z))
 			TweenService:Create(body, TweenInfo.new(Rules.Roll, Enum.EasingStyle.Bounce), { CFrame = to }):Play()
 			item.shown = `{post.on}/{post.done}/{post.by}/0/{post.needs}/false/{math.round(post.x)}/{math.round(post.z)}`
 		end
@@ -360,7 +360,7 @@ function ObjectiveService.Load(bird: Model)
 	local state, row = now.state, now.state.row
 	if not row.live then
 		CreatureService.Confine()
-		bird:PivotTo(where(now, state.home.x, 1.5, state.home.z))
+		bird:PivotTo(where(now, state.home.x, 1.5, state.home.z) * CFrame.new(if state.id == "Pinata" then 5 else 0, 0, 0)) -- a guest stands beside the pinata, not in it
 		bird:SetAttribute("Mode", MODES[state.id] or "Watch")
 		if row.gone then
 			bird.Parent = nil
@@ -498,7 +498,7 @@ function ObjectiveService.Step(clock: number): string?
 			item.thing:Destroy() -- the other fakes fall over too, and the real one takes the place of its double
 		elseif item.own and state.id == "Swap" and item.post.kind == "Stand" then
 			local copy, body = figure(bird.Name, bird:GetAttribute("Scale") or 1, "Loaf") -- it stays where the real one was
-			body.CFrame = where(now, state.home.x, 1.5, state.home.z)
+			body:PivotTo(where(now, state.home.x, 1.5, state.home.z))
 			copy.Parent = now.map.folder
 		end
 	end

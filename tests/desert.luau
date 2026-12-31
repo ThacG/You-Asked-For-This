@@ -15,6 +15,8 @@ end
 return function(before: any, current: any): string
 	for seed = 1, 40 do
 		local a, b = before.plan(seed), current.plan(seed)
+		assert(math.abs(#a.litter - #b.litter) < #a.litter * 0.1, `{seed} has {#b.litter} tufts instead of {#a.litter}`)
+		a.litter, b.litter = nil, nil -- nothing grows inside the huts any more since the graveyard, so every tuft after that lies elsewhere
 		same(a, b, tostring(seed))
 		for x = -180, 180, 4 do
 			for z = 0, 320, 4 do

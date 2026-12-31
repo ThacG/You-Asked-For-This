@@ -22,7 +22,7 @@ THINGS = {"Pizza": (2.85, .2, .9), "Burger": (2.85, 1.38, 1.4), "Donut": (3.47, 
           "Cake": (2.2, .98, 1.1), "IceCream": (3.1, 1.05, 1), "Cheese": (2.22, .78, 1.25), "Coffee": (2.75, .95, 1), "Phone": (2.75, .3, 1.05),
           "Toilet": (3.3, -.3, 1, 2.6, -.7), "Money": (2.65, 1, 1.3), "Diamond": (2.7, 1.4, 1.4, 2.6), "Sock": (2.75, .72, .75), "Homework": (2.7, .52, 1.15), "Fish": (2.85, 1.1, 1.05)}
 PEOPLE = ("Alien", "Bear", "Brainrot", "Devil", "Gorilla", "Mummy", "Ninja", "Werewolf", "Witch", "Wizard", "Yeti", "Zombie")
-OTHER = {"Goose": ("Body", "NeckA", "NeckB", "Head", "Beak", "WingL", "WingR", "LegL", "LegR", "FootL", "FootR"), "Ghost": ("Body", "Hem", "ArmL", "ArmR"), "Shark": ("Body", "Jaw", "Hat", "Tail", "TailTip", "FinL", "FinR"), "Slime": ("Body", "Face", "Bits")}
+OTHER = {"Snowman": ("Ball", "Body", "Head", "ArmL", "ArmR"), "Goose": ("Body", "NeckA", "NeckB", "Head", "Beak", "WingL", "WingR", "LegL", "LegR", "FootL", "FootR"), "Ghost": ("Body", "Hem", "ArmL", "ArmR"), "Shark": ("Body", "Jaw", "Hat", "Tail", "TailTip", "FinL", "FinR"), "Slime": ("Body", "Face", "Bits")}
 
 
 OPEN = {"Dog": (.8, 3.45, 2.3), "Pig": (.5, 3, 2.34), "Rabbit": (.9, 2.94, 2.12), "Monkey": (.7, 3.34, 2.24), "Duck": (.7, 3.62, .86), "Penguin": (.7, 3.9, .86)}      # awake in PetArt

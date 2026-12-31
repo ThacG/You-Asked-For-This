@@ -250,7 +250,7 @@ local function lamps(now: Scene, rooms: { Grid.Point }, seed: number): { any }
 		if DepthPieces.has("HeatLamp") then
 			part.Transparency = 1
 			local lamp = DepthPieces.make("HeatLamp", Vector3.new(1, 1, 1), part.Color)
-			lamp.CFrame = CFrame.new(at.X, floor + 0.5, at.Z)
+			lamp:PivotTo(CFrame.new(at.X, floor + 0.5, at.Z))
 			lamp.Parent = folder
 		end
 	end
@@ -485,7 +485,7 @@ function CreatureService.Trip(x: number, z: number, radius: number, seconds: num
 	for _, hunter in if scene then scene.hunters else {} do
 		local mind = hunter.mind
 		local kind = mind.kind
-		local busy = mind.mode == "Rest" or mind.mode == "Stunned" or mind.mode == "Air" or mind.mode == "Gone" or mind.mode == "Vanish" or mind.mode == "Smoke" or mind.mode == "Pile"
+		local busy = mind.mode == "Rest" or mind.mode == "Stunned" or mind.mode == "Air" or mind.mode == "Gone" or mind.mode == "Vanish" or mind.mode == "Smoke" or mind.mode == "Pile" or mind.mode == "Melted"
 		if (scene :: Scene).open and not busy and not (kind and (kind.walls or kind.under)) and Brain.away(mind, { x = x, z = z }) < radius then
 			if not NerveService.Hit(hunter, (scene :: Scene).now, source, player) then
 				continue
@@ -759,6 +759,9 @@ local function events(animal: Animal)
 			if player and root and CreatureService.Hit then
 				local x, z = toMap(root.Position)
 				if CreatureService.Warm(x, z) then
+					if event[3] == "Pawed" then
+						mind.paw = nil
+					end
 					continue
 				end
 				local away = Vector3.new(x - mind.x, 0, z - mind.z)

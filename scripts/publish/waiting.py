@@ -5,11 +5,13 @@ would be plain blocks. After a yes, take the line out here, upload, and run gate
 import re
 
 # Place, monster or thing to catch, and the set of models in Studio's folder that belongs to it.
-PLACES = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep"}
+PLACES = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic"}
 MONSTERS = ["Teacher", "Scarecrow", "Snowman", "Loafer", "Tiger"]
 OBJECTIVES = ["Pinata", "Rainbow"]
 TARGETS = ["Balloon", "Football", "Magnet"]
 PICTURES = r"Office|Ground|Fx(Foam|Surf|Gleam)|SkyDusk|SkyHarvest|SurfaceCavern|SurfacePainting"
 
-SETS = "|".join(PLACES.values())
-FILES = re.compile(rf"({SETS})Pieces-|Sheet[-_]({SETS}|City)_|{PICTURES}|Pieces-({'|'.join(MONSTERS + TARGETS)})[-_.]")
+SETS = "|".join([*PLACES.values(), "Party"])
+# A character's file is called after it and the piece: SnowmanBall_Body_123.mesh
+WHO = rf"^({'|'.join([*MONSTERS, *TARGETS, 'Crow'])})(Body|Head|Lids|Eyes|Jaw|Ball|Paw|Tail|Arm|Fore|Leg|Shin|Wing)"
+FILES = re.compile(rf"({SETS})Pieces-|Sheet[-_]({SETS}|City)_|{PICTURES}|{WHO}|-Held[.]")
