@@ -201,12 +201,12 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 	end)
 
 	-- On the pretend server ----------------------------------------------------------------------------------------------------------
-	local MODULES = { "Vault", "Bank", "Records", "Profile", "Boards", "Ending", "PassDesk", "Perks" }
+	local MODULES = { "Vault", "Bank", "Records", "Profile", "Boards", "Ending", "PassDesk", "GiftDesk", "Perks" }
 	-- A server. shared: another one that looks at the same data stores.
 	local function server(shared: any?): any
 		local here = theatre(false)
 		if shared then
-			here.stores = shared.stores
+			here.stores, here.bus = shared.stores, shared.bus
 		end
 		for _, name in MODULES do
 			here[name] = here.load(`src/common/server/{name}.luau`)
@@ -665,6 +665,769 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 		here.fail = nil
 		here.run(30)
 		eq(ann:GetAttribute("ProfileReady"), true); eq(ann.leaderstats.Cash.Value, 400); eq(saved(here, 1).owned.Soles, 1)
+	end)
+
+	-- Gifts --------------------------------------------------------------------------------------------------------------------------
+	local COFFEE, LUNCH = Passes.get("CrewCoffee"), Passes.get("PackedLunch")
+	local C, L = Passes.key(COFFEE), Passes.key(LUNCH)
+	local function count(list: any): number
+		local n = 0
+		for _ in list do
+			n += 1
+		end
+		return n
+	end
+	local function receipt(here: any, id: string, product: number?, giver: number?): string -- what Roblox hears back
+		return here.play(function()
+			return here.market.ProcessReceipt({ PurchaseId = id, PlayerId = giver or 1, ProductId = product or COFFEE.gift })
+		end, 300).Name
+	end
+	local function closed(here: any, bought: boolean, product: number?, giver: number?)
+		here.market.PromptProductPurchaseFinished:Fire(giver or 1, product or COFFEE.gift, bought)
+		here.run(1)
+	end
+	local function event(here: any, player: any, what: string): any -- the newest news of this kind since the last look
+		local found
+		for _, letter in here.post(player, "News") do
+			if letter[1] == what then
+				found = letter[2]
+			end
+		end
+		return found
+	end
+	local function pair(): (any, any, any)
+		local here = lobby()
+		here.stores.Profiles = {}
+		local ann, bob = here.join(1, "Ann"), here.join(2, "Bob")
+		here.run(2)
+		here.post(ann, "News"); here.post(bob, "News")
+		return here, ann, bob
+	end
+	local function credited(here: any, userId: number, key: string): number
+		return saved(here, userId).credits[key] or 0
+	end
+
+	test("every pass has its own gift product, and every gift reason has words", function()
+		local seen = {}
+		for _, pass in Passes.List do
+			assert(pass.gift > 0 and not seen[pass.gift] and pass.gift ~= pass.number, pass.id)
+			seen[pass.gift] = true
+			eq(Passes.byGift(pass.gift), pass); eq(tonumber(Passes.key(pass)), pass.number)
+		end
+		eq(Passes.byGift(0), nil); eq(Passes.byGift({}), nil)
+		for _, reason in { "GiftSelf", "GiftHas", "GiftNobody", "GiftAsk", "GiftBusy", "GiftShut", "GiftName", "GiftWait", "GiftMaybe" } do
+			assert(OfficeText.Reasons[reason], reason)
+		end
+	end)
+	test("a gift to somebody here: paid, saved, counted at once, both hear of it", function()
+		local here, ann, bob = pair()
+		eq(here.shop(ann, "Gift", COFFEE.number, 2).ok, true); eq(here.offered, COFFEE.gift)
+		eq(saved(here, 1).giving[C].to, 2) -- before anything was paid
+		eq(bob:GetAttribute("PassCrewCoffee"), nil)
+		eq(receipt(here, "p1"), "PurchaseGranted")
+		closed(here, true)
+		eq(bob:GetAttribute("PassCrewCoffee"), true); near(bob:GetAttribute("PerkRefill"), 1.2); eq(ann:GetAttribute("PassCrewCoffee"), nil)
+		local card = event(here, bob, "Gift")
+		eq(card.pass, COFFEE.number); eq(card.from, "Ann")
+		local thanks = event(here, ann, "Gifted")
+		eq(thanks.pass, COFFEE.number); eq(thanks.to, "Bob")
+		eq(saved(here, 1).orders.p1.state, "sent"); eq(saved(here, 1).orders.p1.to, nil); eq(saved(here, 1).giving[C], nil)
+		eq(saved(here, 2).gifts[C].seen, true); eq(saved(here, 2).gifts[C].from, nil); eq(saved(here, 2).held[C], nil)
+		eq(here.shop(bob, "Pass", "CrewCoffee").reason, "Has"); eq(here.shop(ann, "Gift", COFFEE.number, 2).reason, "GiftHas")
+		eq(here.shop(bob, "Open").view.passes.CrewCoffee, true)
+		here.run(700)
+		eq(bob:GetAttribute("PassCrewCoffee"), true) -- Roblox knows of no pass, and it stays all the same
+		here.quit(bob)
+		bob = here.join(2, "Bob")
+		here.run(3)
+		eq(bob:GetAttribute("PassCrewCoffee"), true); eq(event(here, bob, "Gift"), nil)
+		quiet(here)
+	end)
+	test("nobody gives to themselves, or what somebody has already, and nothing is offered", function()
+		local here, ann, bob = pair()
+		eq(here.shop(ann, "Gift", COFFEE.number, 1).reason, "GiftSelf"); eq(here.shop(ann, "GiftFind", "ann").reason, "GiftSelf"); eq(here.shop(ann, "GiftFind", "1").reason, "GiftSelf")
+		here.passes[`2/{COFFEE.number}`], here.passes[`7/{COFFEE.number}`] = true, true
+		here.stores.Profiles.User_8 = { gifts = { [C] = { ticket = "x", at = 1, seen = true } } }
+		for _, id in { 2, 7, 8 } do
+			eq(here.shop(ann, "Gift", COFFEE.number, id).reason, "GiftHas")
+		end
+		here.run(70)
+		local list = here.shop(ann, "GiftList").people
+		eq(#list, 1); eq(list[1].id, 2); eq(list[1].name, "Bob"); eq(list[1].has[C], true); eq(list[1].has[L], nil)
+		for _, id in { "7", "8" } do
+			local person = here.shop(ann, "GiftFind", id).person
+			eq(person.has[C], true); eq(person.has[L], nil)
+		end
+		eq(here.offered, nil); eq(bob.Parent ~= nil, true); quiet(here)
+	end)
+	test("somebody is found by name, @name and number, and the names come from Roblox", function()
+		local here, ann = pair()
+		here.accounts.some_one = 50
+		for _, text in { "some_one", "@Some_One", "  SOME_ONE ", "50" } do
+			local answer = here.shop(ann, "GiftFind", text)
+			eq(answer.ok, true); eq(answer.person.id, 50); eq(answer.person.name, "User_50"); eq(answer.person.display, "Player 50"); eq(count(answer.person.has), 0)
+		end
+		local near_ = here.shop(ann, "GiftFind", "@bob")
+		eq(near_.person.id, 2); eq(near_.person.display, "Bob")
+		quiet(here)
+	end)
+	test("an unknown name, an outage and nonsense are three different answers", function()
+		local here, ann = pair()
+		here.nobody[999] = true
+		eq(here.shop(ann, "GiftFind", "nobody_here").reason, "GiftNobody"); eq(here.shop(ann, "GiftFind", "999").reason, "GiftNobody")
+		here.down.Names = true
+		eq(here.shop(ann, "GiftFind", "nobody_here").reason, "GiftAsk"); eq(here.shop(ann, "GiftFind", "50").reason, "GiftAsk")
+		here.down.Names, here.down.Passes = false, true
+		eq(here.shop(ann, "GiftFind", "50").reason, "GiftAsk")
+		here.down.Passes = false
+		for _, text in { "", "ab", "a b c", "<b>hello</b>", "0", "99999999999999999999", string.rep("a", 21), string.rep("a", 5000), 5, {}, true, "@", "na%me" } :: { any } do
+			here.run(61)
+			eq(here.shop(ann, "GiftFind", text).reason, "GiftName")
+		end
+		here.run(61)
+		eq(here.shop(ann, "GiftFind").reason, "GiftName")
+		quiet(here)
+	end)
+	test("malformed gifts are refused and leave no trace", function()
+		local here, ann = pair()
+		here.nobody[999] = true
+		for _, case in { { nil, 2, "NoSuchItem" }, { "CrewCoffee", 2, "NoSuchItem" }, { C, 2, "NoSuchItem" }, { 5, 2, "NoSuchItem" }, { {}, 2, "NoSuchItem" }, { 0 / 0, 2, "NoSuchItem" },
+			{ COFFEE.gift, 2, "NoSuchItem" }, { COFFEE.number, nil, "GiftNobody" }, { COFFEE.number, "2", "GiftNobody" }, { COFFEE.number, 2.5, "GiftNobody" }, { COFFEE.number, 0 / 0, "GiftNobody" },
+			{ COFFEE.number, math.huge, "GiftNobody" }, { COFFEE.number, -5, "GiftNobody" }, { COFFEE.number, 0, "GiftNobody" }, { COFFEE.number, {}, "GiftNobody" }, { COFFEE.number, 999, "GiftNobody" } } :: { { any } } do
+			here.run(7)
+			eq(here.shop(ann, "Gift", case[1], case[2]).reason, case[3])
+		end
+		eq(here.offered, nil); eq(here.stores.Profiles.User_999, nil); eq(here.stores.Profiles.User_2, nil); eq(here.stores.Profiles.User_1, nil)
+		quiet(here)
+	end)
+	test("when Roblox does not say who has what, nothing is offered", function()
+		local here, ann = pair()
+		here.down.Passes = true
+		eq(here.shop(ann, "Gift", COFFEE.number, 2).reason, "GiftAsk"); eq(here.shop(ann, "Gift", COFFEE.number, 50).reason, "GiftAsk")
+		here.down.Passes, here.down.Names = false, true
+		eq(here.shop(ann, "Gift", COFFEE.number, 50).reason, "GiftAsk")
+		here.down.Names, here.down.Sale = false, true
+		here.run(60)
+		eq(here.shop(ann, "Gift", COFFEE.number, 50).reason, "GiftAsk")
+		here.down.Sale = false
+		here.fail = function(what, store)
+			assert(what ~= "Update" or store ~= "Profiles", "pretend outage")
+		end
+		eq(here.shop(ann, "Gift", COFFEE.number, 2).reason, "Failed")
+		eq(here.offered, nil)
+		here.fail, here.down.Prompt = nil, true
+		eq(here.shop(ann, "Gift", COFFEE.number, 2).reason, "Failed"); eq(saved(here, 1).giving[C], nil); eq(saved(here, 2).held[C], nil)
+		here.down.Prompt = false
+		eq(here.shop(ann, "Gift", COFFEE.number, 2).ok, true); quiet(here)
+	end)
+	test("a gift that is off sale is refused, and noticed again within a minute when it opens", function()
+		local here, ann = pair()
+		here.shut[COFFEE.gift] = true
+		eq(here.shop(ann, "Gift", COFFEE.number, 2).reason, "GiftShut"); eq(here.offered, nil)
+		here.shut[COFFEE.gift] = nil
+		here.run(60)
+		eq(here.shop(ann, "Gift", COFFEE.number, 2).ok, true); eq(here.offered, COFFEE.gift)
+		quiet(here)
+	end)
+	test("a cancelled window leaves nothing behind, and a receipt after a made-up no is a credit", function()
+		local here, ann = pair()
+		here.shop(ann, "Gift", COFFEE.number, 2)
+		eq(here.shop(ann, "Gift", LUNCH.number, 2).reason, "Busy") -- one window at a time
+		closed(here, false)
+		eq(saved(here, 1).giving[C], nil); eq(saved(here, 2).held[C], nil); eq(count(saved(here, 1).orders), 0)
+		eq(receipt(here, "p1"), "PurchaseGranted")
+		eq(credited(here, 1, C), 1); eq(event(here, ann, "GiftKept").pass, COFFEE.number); eq(here.shop(ann, "Open").view.credits[C], 1)
+		quiet(here)
+	end)
+	test("the same receipt twice gives once, also on two servers at the same moment", function()
+		local here, ann, bob = pair()
+		here.shop(ann, "Gift", COFFEE.number, 2)
+		eq(receipt(here, "p1"), "PurchaseGranted"); eq(receipt(here, "p1"), "PurchaseGranted")
+		eq(credited(here, 1, C), 0); eq(count(saved(here, 1).orders), 1)
+		here.shop(ann, "Gift", LUNCH.number, 2)
+		local other = server(here)
+		other.Perks.start("Run")
+		local answers = {}
+		for index, place in { here, other } do
+			coroutine.wrap(function()
+				answers[index] = place.market.ProcessReceipt({ PurchaseId = "p2", PlayerId = 1, ProductId = LUNCH.gift }).Name
+			end)()
+		end
+		for _ = 1, 200 do
+			here.run(0.01); other.run(0.01)
+		end
+		eq(answers[1], "PurchaseGranted"); eq(answers[2], "PurchaseGranted")
+		eq(saved(here, 1).orders.p2.state, "sent"); eq(credited(here, 1, L), 0); eq(saved(here, 2).gifts[L].ticket, "p2")
+		eq(bob:GetAttribute("PassPackedLunch"), true); quiet(here); quiet(other)
+	end)
+	for steps = 0, 3 do
+		for _, resent in { true, false } do -- without the receipt the open order alone has to be enough, once there is one
+			if resent or steps > 0 then
+				test(`a server that dies after {steps} of the 3 saves loses nothing (receipt again: {resent})`, function()
+					local here, ann = pair()
+					here.shop(ann, "Gift", COFFEE.number, 50)
+					local writes, dead = 0, steps == 0
+					here.after = function(store)
+						writes += if store == "Profiles" then 1 else 0
+						if writes >= steps then
+							dead = true
+							error("the server is gone")
+						end
+					end
+					here.fail = function()
+						assert(not dead, "the server is gone")
+					end
+					local answer
+					coroutine.wrap(function()
+						answer = here.market.ProcessReceipt({ PurchaseId = "p1", PlayerId = 1, ProductId = COFFEE.gift })
+					end)()
+					here.run(5) -- and never again
+					eq(answer, nil); eq(writes, steps)
+					local other = server(here)
+					other.Perks.start(if steps % 2 == 0 then "Lobby" else "Run")
+					other.join(1, "Ann")
+					if resent then
+						eq(receipt(other, "p1"), "PurchaseGranted")
+					end
+					other.run(5)
+					eq(saved(here, 1).orders.p1.state, "sent"); eq(saved(here, 1).orders.p1.to, nil); eq(credited(here, 1, C), 0)
+					eq(saved(here, 50).gifts[C].ticket, "p1")
+					quiet(other)
+				end)
+			end
+		end
+	end
+	test("an outage after paying is answered with not yet, and the gift arrives later without the giver", function()
+		local here, ann = pair()
+		here.shop(ann, "Gift", COFFEE.number, 50)
+		here.down.Passes = true
+		eq(receipt(here, "p1"), "NotProcessedYet"); eq(saved(here, 1).orders.p1.state, "open"); eq(saved(here, 1).orders.p1.to, 50)
+		here.quit(ann)
+		here.down.Passes = false
+		here.run(130)
+		eq(saved(here, 1).orders.p1.state, "sent"); eq(saved(here, 50).gifts[C].ticket, "p1"); eq(receipt(here, "p1"), "PurchaseGranted")
+		quiet(here)
+	end)
+	test("answers that get lost on the way neither repeat nor lose anything", function()
+		local here, ann = pair()
+		here.shop(ann, "Gift", COFFEE.number, 50)
+		local last
+		here.after = function(store, key) -- every save works, and every second one is not confirmed
+			last = not last
+			assert(store ~= "Profiles" or not last, "the answer got lost")
+		end
+		eq(receipt(here, "p1"), "PurchaseGranted")
+		here.after = nil
+		eq(credited(here, 1, C), 0); eq(count(saved(here, 1).orders), 1); eq(saved(here, 50).gifts[C].ticket, "p1"); eq(count(saved(here, 50).turned), 0)
+	end)
+	test("the receiver got it meanwhile: a credit, which goes to somebody else for free, once", function()
+		local here, ann, bob = pair()
+		here.shop(ann, "Gift", COFFEE.number, 2)
+		here.passes[`2/{COFFEE.number}`] = true
+		eq(receipt(here, "p1"), "PurchaseGranted"); eq(receipt(here, "p1"), "PurchaseGranted")
+		eq(credited(here, 1, C), 1); eq(saved(here, 2).gifts[C], nil); eq(event(here, ann, "GiftKept").pass, COFFEE.number); eq(event(here, bob, "Gift"), nil)
+		here.offered = nil
+		here.shut[COFFEE.gift] = true -- a credit is paid already
+		eq(here.shop(ann, "Gift", COFFEE.number, 2).reason, "GiftHas"); eq(credited(here, 1, C), 1)
+		local cid = here.join(3, "Cid")
+		here.run(2)
+		local answer = here.shop(ann, "Gift", COFFEE.number, 3)
+		eq(answer.ok, true); eq(answer.view.credits[C], nil); eq(here.offered, nil)
+		here.run(1)
+		eq(cid:GetAttribute("PassCrewCoffee"), true); eq(event(here, ann, "Gifted").to, "Cid"); eq(event(here, cid, "Gift").from, "Ann")
+		here.run(60)
+		eq(here.shop(ann, "Gift", COFFEE.number, 50).reason, "GiftShut"); eq(saved(here, 50), nil)
+		quiet(here)
+	end)
+	test("a credit whose sending stops halfway is on its way, and one that is not taken comes back", function()
+		local here, ann = pair()
+		here.stores.Profiles.User_1 = { credits = { [C] = 2 } }
+		here.fail = function(what, _, key)
+			assert(what ~= "Update" or key ~= "User_50" or not (saved(here, 1).orders and next(saved(here, 1).orders)), "pretend outage")
+		end
+		local answer = here.shop(ann, "Gift", COFFEE.number, 50)
+		eq(answer.ok, true); eq(answer.view.credits[C], 1); eq(saved(here, 50).gifts and saved(here, 50).gifts[C], nil)
+		here.passes[`50/{COFFEE.number}`] = true -- bought in the meantime
+		here.fail = nil
+		here.run(70)
+		eq(credited(here, 1, C), 2); eq(saved(here, 50).gifts[C], nil); eq(count(saved(here, 1).orders), 1)
+		quiet(here)
+	end)
+	test("two givers at once: the second waits a minute, and if both pay, one keeps a credit", function()
+		local here, ann, bob = pair()
+		local other = server(here)
+		other.Perks.start("Lobby")
+		here.shop(ann, "Gift", COFFEE.number, 50)
+		eq(here.shop(bob, "Gift", COFFEE.number, 50).reason, "GiftBusy"); eq(here.shop(bob, "Gift", LUNCH.number, 50).ok, true)
+		closed(here, false, LUNCH.gift, 2)
+		here.run(61)
+		eq(here.shop(bob, "Gift", COFFEE.number, 50).ok, true)
+		eq(receipt(here, "p2", nil, 2), "PurchaseGranted"); eq(receipt(here, "p1", nil, 1), "PurchaseGranted")
+		eq(saved(here, 50).gifts[C].ticket, "p2"); eq(credited(here, 1, C), 1); eq(credited(here, 2, C), 0)
+		quiet(here); quiet(other)
+	end)
+	test("a server that decided differently about the same receipt changes nothing any more", function()
+		local here = server()
+		here.play(function()
+			local P = here.Profile
+			P.wish(1, C, 2); P.claim(1, "p1", C)
+			eq((P.receive(2, "p1", C, 1, nil)), nil)
+			eq((P.receive(2, "p1", C, 1, true)), false); eq((P.receive(2, "p1", C, 1, false)), false) -- refused once is refused for good
+			eq((P.close(1, "p1", false)), true); eq((P.close(1, "p1", false)), false); eq((P.close(1, "p1", true)), false)
+			P.wish(1, C, 3); P.claim(1, "p2", C)
+			eq((P.receive(3, "p2", C, 1, false)), true); eq((P.receive(3, "p2", C, 1, true)), true)
+		end)
+		eq(credited(here, 1, C), 1); eq(saved(here, 2).gifts[C], nil); eq(saved(here, 3).gifts[C].ticket, "p2")
+	end)
+	test("an unknown product is not granted, an old wish and a receipt without one become credits", function()
+		local here, ann = pair()
+		eq(receipt(here, "x", 12345), "NotProcessedYet"); eq(saved(here, 1), nil)
+		eq(receipt(here, "store"), "PurchaseGranted"); eq(credited(here, 1, C), 1) -- bought on the store page of the game
+		here.shop(ann, "Gift", LUNCH.number, 2)
+		here.run(3700)
+		eq(receipt(here, "late", LUNCH.gift), "PurchaseGranted"); eq(credited(here, 1, L), 1); eq(saved(here, 2).gifts[L], nil)
+		quiet(here)
+	end)
+	test("fifty finished gifts are remembered, open ones always", function()
+		local here = server()
+		here.stores.Profiles = { User_1 = { orders = { old = { pass = C, to = 5, state = "open", at = 1 } } } }
+		here.play(function()
+			for index = 1, 60 do
+				here.Profile.claim(1, `p{index}`, C)
+				here.run(1)
+			end
+		end)
+		local orders = saved(here, 1).orders
+		eq(count(orders), 51); eq(orders.old.to, 5); eq(orders.p10, nil); eq(orders.p60.state, "credit"); eq(credited(here, 1, C), 60)
+	end)
+	test("a receiver in another server hears of it, in a run without a card, which waits for the lobby", function()
+		local here, ann = pair()
+		here.stores.Profiles.User_9 = { supplies = { Biscuit = 1 } }
+		local run = server(here)
+		run.Perks.start("Run")
+		local eve, mate = run.join(9, "Eve"), run.join(10, "Fay")
+		run.play(function()
+			run.Perks.pack(eve, "r1"); run.Perks.pack(mate, "r1")
+		end)
+		run.post(eve, "News")
+		for index, pass in { COFFEE, LUNCH } do
+			eq(here.shop(ann, "Gift", pass.number, 9).ok, true); eq(receipt(here, `p{index}`, pass.gift), "PurchaseGranted")
+			here.run(1); run.run(2)
+		end
+		eq(eve:GetAttribute("PassCrewCoffee"), true); near(eve:GetAttribute("PerkRefill"), 1.2); near(mate:GetAttribute("PerkRefill"), 1.2)
+		eq(eve:GetAttribute("BagBiscuit"), 1); eq(mate:GetAttribute("BagBiscuit"), nil); eq(saved(here, 9).supplies.Biscuit, 1)
+		eve.Character.Humanoid.Health = 20
+		run.run(3)
+		eq(eve:GetAttribute("BagBiscuit"), nil); eq(event(run, eve, "Gift"), nil); eq(saved(here, 9).gifts[C].seen, false)
+		run.play(function()
+			run.Profile.pack(9, "r1", {}) -- asked again: no second lunch
+		end)
+		eq(saved(here, 9).pack.items.Biscuit, 0)
+		here.down.Mail, run.down.Mail = true, true
+		local home = here.join(9, "Eve")
+		here.run(3)
+		local cards = 0
+		for _, letter in here.post(home, "News") do
+			if letter[1] == "Gift" then
+				eq(letter[2].from, "Ann")
+				cards += 1
+			end
+		end
+		eq(cards, 2)
+		quiet(here); quiet(run)
+	end)
+	test("lost messages do not matter: the gift is there at the next visit", function()
+		local here, ann = pair()
+		here.down.Mail = true
+		here.shop(ann, "Gift", COFFEE.number, 50)
+		eq(receipt(here, "p1"), "PurchaseGranted")
+		here.quit(ann)
+		local guest = here.join(50, "Zoe")
+		here.run(3)
+		eq(guest:GetAttribute("PassCrewCoffee"), true); eq(event(here, guest, "Gift").from, "Player 1")
+		quiet(here)
+	end)
+	test("a gift counts in the pack of a run, whoever asks", function()
+		local p = profile({ gifts = { [L] = { ticket = "x", at = 1, seen = true } } })
+		eq(Shop.pack(p, "one", NONE).items.Biscuit, 1); eq(Shop.use(p, "one", "Biscuit"), true); eq(Shop.pack(p, "one", NONE).items.Biscuit, 0); eq(Shop.pack(p, "two", NONE).items.Biscuit, 1)
+	end)
+	test("profiles without the new tables, with broken ones, and old code all get along", function()
+		for _, old in { {}, { giving = 5, orders = { a = 1 }, credits = "x", gifts = { 3 }, held = false, turned = 1 } } :: { any } do
+			local p = profile(old)
+			for _, key in { "giving", "orders", "credits", "gifts", "held", "turned" } do
+				eq(type(p[key]), "table"); eq(next(p[key]), nil)
+			end
+		end
+		local old = { gifts = { [C] = { ticket = "x", at = 1, seen = false } } }
+		local p = profile(old)
+		p.gifts[C].seen = true
+		eq(old.gifts[C].seen, false)
+		local here, ann = pair()
+		here.stores.Profiles.User_1 = { v = 1, rev = 7, spent = 20, owned = { Soles = 1 }, tomorrow = { new = true } }
+		eq(here.shop(ann, "Gift", COFFEE.number, 2).ok, true); receipt(here, "p1")
+		local now = saved(here, 1)
+		eq(now.spent, 20); eq(now.owned.Soles, 1); eq(now.tomorrow.new, true); eq(now.orders.p1.state, "sent")
+	end)
+	test("looking for people and giving have their own limits", function()
+		local here, ann = pair()
+		local free, busy = 0, 0
+		for _ = 1, 9 do
+			here.run(1)
+			local reason = here.shop(ann, "GiftFind", "50").reason
+			free += if reason == nil then 1 else 0
+			busy += if reason == "Busy" then 1 else 0
+		end
+		eq(free, 6); eq(busy, 3)
+		local held = 0
+		for _ = 1, 14 do
+			here.run(1)
+			held += if here.shop(ann, "Gift", COFFEE.number, 1).reason == "Busy" then 1 else 0
+		end
+		eq(held, 4)
+		here.run(61)
+		eq(here.shop(ann, "GiftFind", "50").ok, true); eq(here.shop(ann, "Gift", COFFEE.number, 2).ok, true)
+	end)
+	test("in Studio a gift is a stand-in: nothing is offered, also while it is off sale", function()
+		local here = theatre(true)
+		for _, name in MODULES do
+			here[name] = here.load(`src/common/server/{name}.luau`)
+		end
+		local desk = here.load("src/lobby/server/Services/ShopService.luau")
+		desk.Init(); desk.Start()
+		local ann, bob = here.join(-1, "Player1"), here.join(-2, "Player2")
+		here.run(2)
+		here.shut[COFFEE.gift], here.down.Passes = true, true
+		eq(here.play(function()
+			return here.Perks.office().Shop.OnServerInvoke(ann, "Gift", COFFEE.number, -2)
+		end).ok, true)
+		here.run(2)
+		eq(bob:GetAttribute("PassCrewCoffee"), true); eq(event(here, bob, "Gift").from, "Player1"); eq(here.offered, nil)
+		assert(string.find(table.concat(here.warned, "\n"), "STAND-IN", 1, true))
+		quiet(here)
+	end)
+	test("all five passes: bought in the middle of a visit, they work at once here and later on a run", function()
+		for _, pass in Passes.List do
+			local here, ann = pair()
+			eq(here.shop(ann, "Pass", pass.id).ok, true); eq(here.prompted, pass.number)
+			here.passes[`1/{pass.number}`] = true
+			here.market.PromptGamePassPurchaseFinished:Fire(ann, pass.number, true)
+			here.run(1)
+			eq(ann:GetAttribute("Pass" .. pass.id), true); eq(event(here, ann, "Pass"), pass.id)
+			local run = server(here)
+			run.passes = here.passes
+			run.Perks.start("Run")
+			local there, mate = run.join(1, "Ann"), run.join(2, "Bob")
+			run.play(function()
+				run.Perks.pack(there, "r"); run.Perks.pack(mate, "r")
+			end)
+			eq(there:GetAttribute("Pass" .. pass.id), true)
+			if pass.perk then
+				near(mate:GetAttribute(pass.perk), Shop.Perks[pass.perk].base + pass.by); near(ann:GetAttribute(pass.perk), Shop.Perks[pass.perk].base + pass.by)
+			elseif pass.supply then
+				eq(there:GetAttribute("Bag" .. pass.supply), 1); eq(mate:GetAttribute("Bag" .. pass.supply), nil)
+			else
+				eq(here.shop(ann, "Wear", "Title", "GoldTitle").ok, true); eq(here.shop(ann, "Wear", "Glow", "GlowGold").ok, true); eq(ann:GetAttribute("EquipTitle"), "GoldTitle")
+				local later = server(here)
+				later.passes = here.passes
+				later.Perks.start("Run")
+				eq(later.join(1, "Ann") ~= nil, true)
+				later.run(2)
+				eq(later.Perks.office():GetAttribute("CabinGlow"), "GlowGold")
+			end
+			quiet(here); quiet(run)
+		end
+	end)
+	test("a pass bought elsewhere during a run is seen within a minute, and brings its lunch", function()
+		local run = server()
+		run.Perks.start("Run")
+		local ann = run.join(1, "Ann")
+		run.play(function()
+			run.Perks.pack(ann, "r")
+		end)
+		eq(ann:GetAttribute("BagBiscuit"), nil)
+		run.passes[`1/{LUNCH.number}`], run.passes[`1/{COFFEE.number}`] = true, true
+		run.run(65)
+		eq(ann:GetAttribute("BagBiscuit"), 1); near(ann:GetAttribute("PerkRefill"), 1.2)
+		quiet(run)
+	end)
+	test("nobody can buy a pass before their gifts are known", function()
+		local here = lobby()
+		here.stores.Profiles = { User_1 = { gifts = { [C] = { ticket = "x", at = 1, seen = true } } } }
+		here.fail = function()
+			error("pretend outage")
+		end
+		local ann = here.join(1, "Ann")
+		here.run(3)
+		eq(here.shop(ann, "Pass", "CrewCoffee").reason, "Failed"); eq(here.prompted, nil)
+		here.fail = nil
+		here.run(30)
+		eq(here.shop(ann, "Pass", "CrewCoffee").reason, "Has")
+	end)
+
+	-- Found by the review of 1 January 2027
+	test("nobody pays twice for one person while the first gift is still on its way", function()
+		local here, ann = pair()
+		here.shop(ann, "Gift", COFFEE.number, 50)
+		local down = true
+		here.fail = function(what, _, key)
+			assert(not down or what ~= "Update" or key ~= "User_50", "pretend outage")
+		end
+		coroutine.wrap(function()
+			here.market.ProcessReceipt({ PurchaseId = "p1", PlayerId = 1, ProductId = COFFEE.gift })
+		end)()
+		here.run(16) -- claimed, and the first try at the receiver has failed
+		eq(saved(here, 1).orders.p1.state, "open")
+		down, here.offered = false, nil
+		eq(here.shop(ann, "Gift", COFFEE.number, 50).reason, "Busy"); eq(here.offered, nil)
+		eq(here.shop(ann, "Gift", COFFEE.number, 2).ok, true) -- somebody else is another gift
+		here.run(130)
+		eq(saved(here, 1).orders.p1.state, "sent"); eq(saved(here, 50).gifts[C].ticket, "p1")
+	end)
+	test("a gift whose message got lost is seen before the same pass is sold, and no answer sells nothing", function()
+		local here, _, bob = pair()
+		here.stores.Profiles.User_2 = { rev = 4, gifts = { [C] = { from = 1, ticket = "x", at = 1, seen = false } } }
+		eq(bob:GetAttribute("PassCrewCoffee"), nil)
+		eq(here.shop(bob, "Pass", "CrewCoffee").reason, "Has"); eq(here.prompted, nil); eq(bob:GetAttribute("PassCrewCoffee"), true)
+		here.fail = function(_, store)
+			assert(store ~= "Profiles", "pretend outage")
+		end
+		eq(here.shop(bob, "Pass", "NightShift").reason, "Failed"); eq(here.prompted, nil)
+	end)
+	test("a wish that may be paid is not replaced by one for somebody else, also after coming back", function()
+		local here, ann = pair()
+		here.shop(ann, "Gift", COFFEE.number, 50)
+		here.quit(ann)
+		ann = here.join(1, "Ann")
+		here.run(2)
+		here.offered = nil
+		local answer = here.shop(ann, "Gift", COFFEE.number, 60)
+		eq(answer.reason, "GiftWait"); assert(OfficeText.Reasons.GiftWait); eq(here.offered, nil)
+		eq(saved(here, 1).giving[C].to, 50); eq(saved(here, 60).held[C], nil)
+		eq(here.shop(ann, "Gift", LUNCH.number, 60).ok, true) -- another pass has its own wish
+		closed(here, false, LUNCH.gift)
+		eq(receipt(here, "p1"), "PurchaseGranted"); eq(saved(here, 50).gifts[C].ticket, "p1")
+		eq(here.shop(ann, "Gift", COFFEE.number, 60).ok, true)
+		here.quit(ann)
+		ann = here.join(1, "Ann")
+		here.run(301)
+		eq(here.shop(ann, "Gift", COFFEE.number, 70).ok, true); eq(saved(here, 1).giving[C].to, 70)
+		quiet(here)
+	end)
+	test("a cancelled window only takes back its own wish", function()
+		local here, ann = pair()
+		here.shop(ann, "Gift", COFFEE.number, 50)
+		here.stores.Profiles.User_1.giving[C].to = 60 -- another server has written since
+		closed(here, false)
+		eq(saved(here, 1).giving[C].to, 60)
+		quiet(here)
+	end)
+	test("a message that comes during an outage is read again soon", function()
+		local here, ann = pair()
+		local run = server(here)
+		run.Perks.start("Run")
+		local eve = run.join(9, "Eve")
+		run.run(2)
+		run.fail = function()
+			error("pretend outage")
+		end
+		here.shop(ann, "Gift", COFFEE.number, 9)
+		receipt(here, "p1")
+		here.run(1)
+		run.run(9) -- the first try has failed
+		eq(eve:GetAttribute("PassCrewCoffee"), nil)
+		run.fail = nil
+		run.run(20)
+		eq(eve:GetAttribute("PassCrewCoffee"), true)
+		quiet(run)
+	end)
+	test("a lost message costs a few minutes, and reading again costs little", function()
+		local here, ann = pair()
+		local run = server(here)
+		run.Perks.start("Run")
+		local eve = run.join(9, "Eve")
+		run.run(61)
+		here.down.Mail = true
+		here.shop(ann, "Gift", COFFEE.number, 9)
+		receipt(here, "p1")
+		local reads, writes = 0, 0
+		run.fail = function(what, store)
+			reads += if what == "Get" and store == "Profiles" then 1 else 0
+			writes += if what == "Update" and store == "Profiles" then 1 else 0
+		end
+		run.run(361)
+		eq(eve:GetAttribute("PassCrewCoffee"), true); near(eve:GetAttribute("PerkRefill"), 1.2)
+		run.run(1240)
+		assert(reads >= 4 and reads <= 6, `{reads} reads in 27 minutes`); eq(writes, 0)
+		quiet(run)
+	end)
+	test("one gift is one card, also when Roblox runs the change twice or its answer gets lost", function()
+		local here = server()
+		local first = { gifts = { [C] = { from = 1, ticket = "x", at = 1, seen = false } } }
+		local change = here.Profile.Store.change
+		here.Profile.Store.change = function(key, how, ids)
+			return change(key, function(old)
+				how(first) -- a run that Roblox throws away, because somebody else was faster
+				return how(old)
+			end, ids)
+		end
+		here.stores.Profiles = { User_2 = first }
+		here.play(function()
+			local list = here.Profile.unwrap(2, "a")
+			eq(#list, 1); eq(list[1].from, 1); eq(#here.Profile.unwrap(2, "b"), 0)
+		end)
+		here.stores.Profiles.User_2 = { gifts = { [C] = { ticket = "x", at = 1, seen = true, card = "other" } } } -- the faster one has shown it
+		here.play(function()
+			eq(#here.Profile.unwrap(2, "c"), 0)
+		end)
+		here.Profile.Store.change = change
+		here.stores.Profiles.User_2 = first
+		local lost = false
+		here.after = function()
+			if not lost then
+				lost = true
+				error("the answer got lost")
+			end
+		end
+		here.play(function()
+			local list = here.Profile.unwrap(2, "d")
+			eq(#list, 1); eq(list[1].from, 1)
+		end)
+		eq(saved(here, 2).gifts[C].from, nil)
+	end)
+	test("what has run out goes with the next save, whatever that is about", function()
+		local here = server()
+		local now = here.load("src/common/server/Profile.luau") and os.time()
+		here.stores.Profiles = { User_1 = {
+			giving = { [C] = { to = 5, at = now - 3700 }, [L] = { to = 6, at = now - 600 }, odd = { to = 7 } },
+			held = { [C] = { by = 8, at = now - 100 }, [L] = { by = 9, at = now } },
+		} }
+		here.play(function()
+			here.Profile.settings(1, { Music = 40 })
+		end)
+		local p = saved(here, 1)
+		eq(p.giving[C], nil); eq(p.giving.odd, nil); eq(p.giving[L].to, 6); eq(p.held[C], nil); eq(p.held[L].by, 9)
+	end)
+	test("a credit that was saved without an answer says that it may still arrive, and it does", function()
+		local here, ann = pair()
+		here.stores.Profiles.User_1 = { credits = { [C] = 1 } }
+		local gone = false
+		here.after = function(_, key)
+			if key == "User_1" then
+				gone = true
+				error("the answer got lost")
+			end
+		end
+		here.fail = function(_, store)
+			assert(not gone or store ~= "Profiles", "pretend outage")
+		end
+		local answer = here.shop(ann, "Gift", COFFEE.number, 50)
+		eq(answer.ok, false); eq(answer.reason, "GiftMaybe"); assert(OfficeText.Reasons.GiftMaybe)
+		here.after, here.fail = nil, nil
+		here.run(70)
+		eq(saved(here, 50).gifts[C] ~= nil, true); eq(credited(here, 1, C), 0); eq(here.shop(ann, "Open").view.credits[C], nil)
+		quiet(here)
+	end)
+	test("the window may close as paid before the receipt comes", function()
+		local here, ann, bob = pair()
+		here.shop(ann, "Gift", COFFEE.number, 2)
+		closed(here, true)
+		eq(bob:GetAttribute("PassCrewCoffee"), nil); eq(saved(here, 1).giving[C].to, 2)
+		eq(here.shop(ann, "Gift", COFFEE.number, 2).reason, "Busy"); eq(here.shop(ann, "Gift", LUNCH.number, 2).reason, "Busy")
+		here.run(20)
+		eq(receipt(here, "p1"), "PurchaseGranted")
+		eq(bob:GetAttribute("PassCrewCoffee"), true); eq(credited(here, 1, C), 0); eq(here.shop(ann, "Gift", LUNCH.number, 2).ok, true)
+		quiet(here)
+	end)
+	test("a giver may renew their own hold, and that keeps the others out for another minute", function()
+		local here = server()
+		here.play(function()
+			local P = here.Profile
+			eq(P.hold(2, C, 1), nil)
+			here.run(50)
+			eq(P.hold(2, C, 1), nil); eq(P.hold(2, C, 3), "GiftBusy")
+			here.run(50)
+			eq(P.hold(2, C, 3), "GiftBusy")
+			P.release(2, C, 3); eq(P.hold(2, C, 3), "GiftBusy") -- only their own
+			here.run(15)
+			eq(P.hold(2, C, 3), nil)
+		end)
+	end)
+	test("a slow search does not replace somebody who was picked meanwhile, and nothing is sent before it is clear", function()
+		local here = theatre(false)
+		local presses: { [string]: any } = {}
+		local function thing(): any -- a screen object that accepts everything and remembers what was written
+			local own: { [any]: any } = {}
+			return setmetatable({}, { __index = function(_, key)
+				if key == "GetPropertyChangedSignal" then
+					return function()
+						return { Connect = function() end }
+					end
+				elseif key == "Destroy" or key == "ClearAllChildren" or key == "ReleaseFocus" then
+					return function() end
+				elseif own[key] == nil then
+					own[key] = if key == "Activated" or key == "FocusLost" then { Connect = function(self, act)
+						self.act = act
+					end } else thing()
+				end
+				return own[key]
+			end, __newindex = function(_, key, value)
+				own[key] = value
+			end })
+		end
+		local function make(_: string, props: any): any
+			local item = thing()
+			for key, value in props do
+				item[key] = value
+			end
+			if props.Name then
+				presses[props.Name] = item
+			end
+			return item
+		end
+		local gives: { [string]: any } = {}
+		here.stand("src/lobby/client/Ui.luau", { make = make })
+		here.stand("src/lobby/client/Icons.luau", { sign = thing, pass = function() end })
+		here.stand("src/lobby/client/Kit.luau", {
+			CUT = thing(), box = thing, text = thing, marker = function()
+				return thing(), thing()
+			end, piece = thing, art = thing, halo = thing,
+			press = function(_, words, _, _, _, _, _, _, _, act)
+				local key = { key = thing(), face = thing(), base = thing(), act = act }
+				key.set = function(on)
+					key.on = on
+				end
+				if words == "" then
+					gives.last = key -- the last key without words is GIVE
+				end
+				return key
+			end,
+		})
+		local page = here.load("src/lobby/client/GiftPage.luau")
+		local sent: any
+		local view = page.new(thing(), { find = function() end, back = function() end, again = function() end, send = function(_, person)
+			sent = person.id
+		end })
+		local give = gives.last
+		local function somebody(id: number): any
+			return { id = id, name = `User_{id}`, display = `Player {id}`, has = {} }
+		end
+		view.open("CrewCoffee")
+		view.people({ somebody(1), somebody(2) }, nil)
+		view.finding()
+		presses.Person1.Activated.act()
+		eq(view.chosen().id, 1); eq(give.on, true)
+		view.found(somebody(50), nil)
+		eq(view.chosen().id, 1)
+		view.finding()
+		eq(give.on, false)
+		give.act()
+		eq(sent, nil)
+		view.found(somebody(50), nil)
+		eq(view.chosen().id, 50); eq(give.on, true) -- without a tap the search still chooses
+		give.act()
+		eq(sent, 50)
+		view.finding(); presses.Person2.Activated.act(); view.open("CrewCoffee"); view.finding(); view.found(somebody(60), nil)
+		eq(view.chosen().id, 60)
 	end)
 
 	return `{passed} passed, {#failed} failed\n{table.concat(failed, "\n")}`

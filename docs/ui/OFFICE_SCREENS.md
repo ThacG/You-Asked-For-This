@@ -7,6 +7,7 @@ Shop with game passes, leaderboards, invitation, settings, party panel C and the
 | Screen | View in src/lobby/client | Controller | Picture in assets/previews/ui |
 | --- | --- | --- | --- |
 | Staff shop and passes | ShopView | ShopController | Concept_Shop_A |
+| Gift page and the card for a gift that arrived | GiftPage | ShopController | Concept_Shop_A |
 | Leaderboards, on the screen and on the monitor | BoardView | BoardController | Concept_Boards_B |
 | Invitation | InviteView | InviteController | Concept_Invite_B |
 | Settings, also for a run | SettingsView | SettingsController | Concept_Settings_A |
@@ -34,6 +35,8 @@ require(L.ShopView).example(g, "Gear")
 | Shop | `require(L.ShopView).example(g, "Gear")`, also `"Supplies", "Biscuit"`, `"Capsule"`, `"Style", "TrailRainbow"` |
 | Shop, refused | `require(L.ShopView).example(g, "Style", "DeepEnd", "Locked")` |
 | Passes | `require(L.ShopView).example(g, "Passes", "CrewCoffee")` |
+| Gift page | `require(L.ShopView).example(g, "Passes", "NightShift", nil, "Chosen")`, also `Loading`, `List`, `Alone`, `NoList`, `Finding`, `Found`, `FoundHas`, `NotFound`, `Paid`, `Shut`, `Sending`, `Window`, `Way`, `Sent`, `Refused`, `Kept` |
+| Gift card | `require(L.GiftPage).exampleCard(g, "Gift")` |
 | Boards | `require(L.BoardView).example(g, "Depth")`, `(g, "Money", "Friends")`, `(g, "Depth", "Friends", "Empty")` |
 | Monitor | `require(L.BoardView).exampleWorld(part)` with the part tagged `CrewScreen`, then delete its `Boards` |
 | Invitation | `require(L.InviteView).example(g)`, over: `(g, "Full")` |

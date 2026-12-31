@@ -1,32 +1,41 @@
 --!strict
 -- The counter of the office shop. Every wish is checked here and saved before anybody hears "yes". The rules are in Shop, the saving is in
--- Profile, and Perks turns the result into what the game can see. Robux go through PassDesk and Roblox's own window.
+-- Profile, and Perks turns the result into what the game can see. Robux go through PassDesk, GiftDesk
+-- and Roblox's own window.
 local Players = game:GetService("Players")
 local ServerScriptService = game:GetService("ServerScriptService")
 
+local GiftDesk = require(ServerScriptService.Common.GiftDesk)
 local PassDesk = require(ServerScriptService.Common.PassDesk)
 local Perks = require(ServerScriptService.Common.Perks)
 local Profile = require(ServerScriptService.Common.Profile)
 
 local ShopService = {}
 local busy: { [Player]: boolean } = {}
-local asked: { [Player]: { number } } = {}
+local asked: { [Player]: { [string]: { number } } } = {}
 
--- At most 10 wishes in 5 seconds.
-local function allowed(player: Player): boolean
-	local list, now = asked[player] or {}, os.clock()
-	asked[player] = list
-	while list[1] and now - list[1] > 5 do
+local LIMITS: { [string]: { number } } = { All = { 10, 5 }, GiftFind = { 6, 60 }, Gift = { 10, 60 } } -- how many wishes in how many seconds
+
+local function allowed(player: Player, what: string): boolean
+	local limit, lists = LIMITS[what], asked[player] or {}
+	if not limit then
+		return true
+	end
+	asked[player] = lists
+	local list, now = lists[what] or {}, os.clock()
+	lists[what] = list
+	while list[1] and now - list[1] > limit[2] do
 		table.remove(list, 1)
 	end
-	if #list >= 10 then
+	if #list >= limit[1] then
 		return false
 	end
 	table.insert(list, now)
 	return true
 end
 
-local WISHES: { [string]: (Player, any, any) -> string? } = {
+-- Each returns why not, or nil, and what else belongs in the answer.
+local WISHES: { [string]: (Player, any, any) -> (string?, { [string]: any }?) } = {
 	Buy = function(player, id, have)
 		local reason, profile, coins = Profile.buy(player.UserId, id, have, Perks.ticket())
 		Perks.update(player, profile, coins)
@@ -43,7 +52,18 @@ local WISHES: { [string]: (Player, any, any) -> string? } = {
 		return reason
 	end,
 	Pass = function(player, id)
+		Perks.update(player, Profile.look(player.UserId)) -- a gift may have come without a word. No answer, no window.
 		return PassDesk.prompt(player, id)
+	end,
+	GiftList = function(player)
+		return nil, { people = GiftDesk.people(player) }
+	end,
+	GiftFind = function(player, text)
+		local reason, person = GiftDesk.find(player, text)
+		return reason, { person = person }
+	end,
+	Gift = function(player, number, userId)
+		return GiftDesk.give(player, number, userId)
 	end,
 }
 
@@ -53,20 +73,24 @@ local function onRequest(player: Player, action: any, first: any, second: any): 
 		return { ok = true, view = Perks.view(player) }
 	elseif not wish then
 		return { ok = false, reason = "NoSuchItem", view = Perks.view(player) }
-	elseif busy[player] or not allowed(player) then
+	elseif busy[player] or not allowed(player, "All") or not allowed(player, action) then
 		return { ok = false, reason = "Busy", view = Perks.view(player) }
 	end
 	busy[player] = true
-	local ok, reason = pcall(wish, player, first, second)
+	local ok, reason, more = pcall(wish, player, first, second)
 	busy[player] = nil
 	if not player.Parent then
 		asked[player] = nil
 	end
 	if not ok then
 		warn("[ShopService]", action, "failed:", reason)
-		reason = "Failed"
+		reason, more = "Failed", nil
 	end
-	return { ok = reason == nil, reason = reason, view = Perks.view(player) }
+	local answer: { [string]: any } = { ok = reason == nil, reason = reason, view = Perks.view(player) }
+	for key, value in more or {} do
+		answer[key] = value
+	end
+	return answer
 end
 
 function ShopService.Init()

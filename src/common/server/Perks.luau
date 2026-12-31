@@ -7,8 +7,10 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Bank = require(script.Parent.Bank)
+local GiftDesk = require(script.Parent.GiftDesk)
 local PassDesk = require(script.Parent.PassDesk)
 local Profile = require(script.Parent.Profile)
+local Passes = require(ReplicatedStorage.Common.Passes)
 local Settings = require(ReplicatedStorage.Common.Settings)
 local Shop = require(ReplicatedStorage.Common.Shop)
 local Vault = require(script.Parent.Vault)
@@ -17,7 +19,7 @@ local Perks = {}
 
 type Guest = {
 	userId: number, profile: Shop.Profile, coins: number, loaded: boolean,
-	run: string?, packed: boolean, -- which run they are on, and whether the bag has been unpacked for it
+	run: string?, packed: boolean, packing: boolean, -- which run they are on, and whether the bag has been unpacked for it
 	pending: { [string]: any }, dueAt: number, saving: boolean, -- settings that are not saved yet
 	asked: { number },
 }
@@ -59,7 +61,7 @@ function Perks.view(player: Player): { [string]: any }
 		bag[id] = on and (profile.supplies[id] or 0) > 0
 	end
 	local coins = if guest then guest.coins else 0
-	return { cash = Profile.purse(profile, coins), earned = coins, owned = profile.owned, supplies = profile.supplies, bag = bag, equipped = Shop.worn(profile, passes), passes = passes, stats = profile.stats }
+	return { cash = Profile.purse(profile, coins), earned = coins, owned = profile.owned, supplies = profile.supplies, bag = bag, equipped = Shop.worn(profile, passes), passes = passes, stats = profile.stats, credits = profile.credits }
 end
 
 local function money(player: Player, guest: Guest)
@@ -181,6 +183,8 @@ local function showSettings(player: Player, guest: Guest)
 	end
 end
 
+local lunch: (Player, Guest) -> ()
+
 -- A newer state of somebody's profile, right after it was saved. A slower answer must not bring back the past, nor a supply that was
 -- used a moment ago.
 function Perks.update(player: Player, profile: Shop.Profile?, coins: number?)
@@ -196,10 +200,12 @@ function Perks.update(player: Player, profile: Shop.Profile?, coins: number?)
 			end
 		end
 		guest.profile = profile
+		PassDesk.gifted(player, Shop.gifted(profile))
 	end
 	guest.coins = math.max(guest.coins, coins or 0)
 	money(player, guest)
 	apply()
+	lunch(player, guest)
 end
 
 function Perks.tell(player: Player)
@@ -289,6 +295,35 @@ end
 
 -- Supplies ---------------------------------------------------------------------------------------------------------------------------
 
+local function fetch(player: Player, guest: Guest, runId: string)
+	guest.packing = true
+	for try = 1, 3 do
+		local ok, result = pcall(Profile.pack, player.UserId, runId, PassDesk.owned(player))
+		if guests[player] ~= guest or guest.run ~= runId then
+			break
+		elseif ok then
+			guest.packed = true
+			Perks.update(player, result)
+			news(player, "View", Perks.view(player))
+			break
+		end
+		warn("[Perks] the bag could not be packed:", result)
+		task.wait(try * 10)
+	end
+	guest.packing = false
+end
+
+-- A pass that arrives in the middle of a run brings its supply along at once.
+function lunch(player: Player, guest: Guest)
+	local pack, passes = guest.profile.pack, PassDesk.owned(player)
+	for _, pass in if guest.run and guest.packed and not guest.packing and pack then Passes.List else {} do
+		if pass.supply and passes[pass.id] and pack.items[pass.supply] == nil then
+			task.spawn(fetch, player, guest, guest.run)
+			return
+		end
+	end
+end
+
 -- The player is aboard this run: their bag comes along. Yields. Asking again for the same run changes nothing.
 function Perks.pack(player: Player, runId: string)
 	while started and player.Parent and not (guests[player] and PassDesk.known(player)) do -- a packed lunch comes with a pass
@@ -299,19 +334,7 @@ function Perks.pack(player: Player, runId: string)
 		return
 	end
 	guest.run, guest.packed = runId, false
-	for try = 1, 3 do
-		local ok, result = pcall(Profile.pack, player.UserId, runId, PassDesk.owned(player))
-		if guests[player] ~= guest or guest.run ~= runId then
-			return
-		elseif ok then
-			guest.packed = true
-			Perks.update(player, result)
-			news(player, "View", Perks.view(player))
-			return
-		end
-		warn("[Perks] the bag could not be packed:", result)
-		task.wait(try * 10)
-	end
+	fetch(player, guest, runId)
 end
 
 -- Uses up one supply. True only once. Does not yield: the save follows, and if it is lost the player keeps a snack, which hurts nobody.
@@ -350,7 +373,7 @@ local function arrive(player: Player)
 	if guests[player] then
 		return
 	end
-	local guest: Guest = { userId = player.UserId, profile = Shop.fill(nil), coins = 0, loaded = false, run = nil, packed = false, pending = {}, dueAt = 0, saving = false, asked = {} }
+	local guest: Guest = { userId = player.UserId, profile = Shop.fill(nil), coins = 0, loaded = false, run = nil, packed = false, packing = false, pending = {}, dueAt = 0, saving = false, asked = {} }
 	guests[player] = guest
 	showSettings(player, guest)
 	apply()
@@ -370,6 +393,7 @@ local function arrive(player: Player)
 	task.spawn(function()
 		if PassDesk.check(player) then
 			apply()
+			lunch(player, guest)
 			news(player, "View", Perks.view(player))
 		end
 	end)
@@ -387,6 +411,7 @@ local function arrive(player: Player)
 			Perks.update(player, profile, account.coins)
 			showSettings(player, guest)
 			news(player, "View", Perks.view(player))
+			task.spawn(GiftDesk.greet, player, profile)
 			if Perks.Loaded then
 				task.spawn(Perks.Loaded, player, profile, account.coins)
 			end
@@ -421,8 +446,15 @@ function Perks.start(place: string)
 	end
 	started, where = true, place;
 	(Perks.office():FindFirstChild("Settings") :: RemoteEvent).OnServerEvent:Connect(onSetting)
+	GiftDesk.start(place, function(player, profile) -- a gift came, went or was kept
+		Perks.update(player, profile)
+		Perks.tell(player)
+	end, news)
 	PassDesk.start(function(player, bought)
 		apply()
+		if guests[player] then
+			lunch(player, guests[player])
+		end
 		news(player, "View", Perks.view(player))
 		if bought then
 			news(player, "Pass", bought)

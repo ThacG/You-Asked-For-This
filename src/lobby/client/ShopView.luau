@@ -1,15 +1,18 @@
 --!strict
 -- The staff shop as an open catalogue: the goods on the left page, the one that is looked at on the right with its coupon. The last tab holds
--- the game passes. After assets/previews/ui/Concept_Shop_A.png. It only draws and reports presses, the server sells.
+-- the game passes, and a gift key beside each that turns the pages to GiftPage. After assets/previews/ui/Concept_Shop_A.png. It only draws and reports presses, the server sells.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 
 local Common = ReplicatedStorage:WaitForChild("Common")
 local Passes = require(Common:WaitForChild("Passes"))
 local Shop = require(Common:WaitForChild("Shop"))
 local OfficeText = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("OfficeText"))
 local Client = script.Parent
+local GiftPage = require(Client:WaitForChild("GiftPage"))
 local Icons = require(Client:WaitForChild("Icons"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -23,10 +26,14 @@ export type Seen = { cash: number, owned: { [string]: number }, supplies: { [str
 export type Act = {
 	buy: (id: string, have: number) -> (), wear: (slot: string, id: string | false) -> (), bag: (id: string, on: boolean) -> (),
 	pass: (id: string) -> (), close: () -> (),
+	passes: () -> (), -- the page with the passes was opened
+	people: (id: string) -> (), -- the gift page of this pass was opened, or wants its list once more
+	find: (text: string) -> (), give: (id: string, person: GiftPage.Person) -> (),
 }
 export type View = {
 	panel: Frame, show: (boolean) -> (), draw: (Seen) -> (), prices: ({ [string]: number }) -> (),
 	pick: (section: string, id: string?) -> (), say: (words: string, good: boolean) -> (), busy: (boolean) -> (),
+	openGift: () -> (), gift: GiftPage.View, giftPrice: (id: string, robux: number) -> (), -- 0: the gift is not on sale
 }
 type Card = { id: string, key: TextButton, edge: Frame, face: Frame, sticker: TextLabel, strip: ImageLabel }
 
@@ -39,10 +46,11 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 	local desk = Kit.desk(gui, "Shop")
 	local panel = desk.panel
 	local seen: Seen? = nil
-	local robux: { [string]: number } = {}
+	local robux: { [string]: number }, gifts: { [string]: number } = {}, {}
 	local section, chosen, waiting = "Gear", "", false
 	local cards: { Card } = {}
 	local pick: (string, string?) -> ()
+	local openGift: () -> ()
 
 	-- From the back to the front: covers, reader and tabs, the pages, the scissors.
 	Kit.piece(panel, "Scrap", 26, 74, 676, 364, CUT.Mustard, 0.6, 0, 7)
@@ -71,9 +79,11 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 	local dots = make("Frame", { Name = "Levels", Position = UDim2.fromOffset(X, 292), Size = UDim2.fromOffset(W, 18), BackgroundTransparency = 1 }, panel)
 	local fact = Kit.text(panel, "", X, 314, W, 22, 16, CUT.Pine, CENTER, Kit.COMIC)
 	Kit.coupon(panel, X - 2, 340, W + 4, 86)
-	Kit.art(panel, "Scissors", 408, 388, 66, 61)
+	local scissors = Kit.art(panel, "Scissors", 408, 388, 66, 61)
 	local main: Kit.Press
 	local side: Kit.Press
+	local present: Kit.Press
+	local gift: GiftPage.View
 	local note = Kit.piece(panel, "Strip", X - 6, 308, W + 12, 34, CUT.Red, -1, 0, 3)
 	local noteText = Kit.text(note.face, "", 10, 0, W - 8, 34, 15, CUT.White, CENTER, Kit.PLAIN)
 	noteText.TextWrapped, note.base.Visible, note.base.ZIndex = true, false, 5
@@ -138,16 +148,31 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		end
 	end, nil, 1)
 	side.key.Name = "Bag"
+	present = Kit.press(panel, "", X + 149, 351, 60, 60, CUT.Sun, CUT.Ink, 17, function()
+		if not waiting then
+			openGift()
+		end
+	end, nil, 2)
+	present.key.Name = "GiftOpen"
+	Icons.sign(present.face, "Gift", UDim2.fromScale(0.5, 0.5), 38, CUT.Ink, CUT.Sun)
+	-- How many gifts of this pass are paid for and wait for somebody.
+	local badge = Kit.box(present.base, 40, -13, 30, 30, CUT.Coral, 15)
+	badge.Name = "Badge"
+	make("UIStroke", { Color = CUT.White, Thickness = 3 }, badge)
+	local waits = Kit.text(badge, "", 0, 0, 30, 30, 20, CUT.White, CENTER, Kit.COMIC)
 
 	local function drawPage()
 		local now = seen
-		if not now then
+		if not now or gift.pass() then
 			return
 		end
 		stage:ClearAllChildren()
 		dots:ClearAllChildren()
+		local paid = if section == "Passes" then GiftPage.count(now.credits, chosen) else 0
 		side.base.Visible = section == "Supplies"
-		main.base.Size = UDim2.fromOffset(if section == "Supplies" then 100 else W - 18, 60)
+		present.base.Visible = section == "Passes" and (paid > 0 or (gifts[chosen] or 0) > 0 or RunService:IsStudio())
+		badge.Visible, waits.Text = paid > 0, if paid > 9 then "9+" else tostring(paid)
+		main.base.Size = UDim2.fromOffset(if section == "Supplies" then 100 elseif present.base.Visible then 130 else W - 18, 60)
 		-- The paper of a button is made for one width, so all of its layers follow.
 		for _, layer in main.base:GetDescendants() do
 			if layer:IsA("ImageLabel") then
@@ -163,7 +188,7 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			local has = now.passes[chosen] == true
 			local soon = pass.number == 0 or robux[chosen] == 0
 			main.set(not has and not soon and not waiting, if has then "YOU HAVE IT" elseif soon then OfficeText.Soon else `GET {ROBUX}{robux[chosen] or pass.robux}`)
-			main.key.TextSize = if has or soon then 22 else 27
+			main.key.TextSize = if has or soon then 22 elseif present.base.Visible then 25 else 27
 			return
 		end
 		local what = item()
@@ -285,7 +310,72 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		roll.CanvasSize, roll.CanvasPosition = UDim2.fromOffset(0, math.ceil(#ids / across) * (h + 8) + 8), Vector2.zero
 	end
 
+	-- Turns both pages to the people and back. What belongs to the shop only waits underneath, nothing is covered.
+	local shop = { roll, stage, name.Parent :: GuiObject, text, dots, fact, main.base, scissors } :: { GuiObject }
+	local function turn(id: string?)
+		local selected = GuiService.SelectedObject
+		local inside = selected ~= nil and selected:IsDescendantOf(panel)
+		if id then
+			gift.open(id)
+		else
+			gift.close()
+		end
+		note.base.Visible = false
+		if inside then
+			GuiService.SelectedObject = if id then gift.first() else present.key
+		end
+		for _, item in shop do
+			item.Visible = id == nil
+		end
+		if id then
+			side.base.Visible, present.base.Visible = false, false
+			act.people(id)
+		else
+			drawPage()
+		end
+	end
+	function openGift()
+		if section == "Passes" and not gift.pass() then
+			turn(chosen)
+		end
+	end
+	local function goBack() -- one step
+		if not gift.pass() then
+			act.close()
+		elseif gift.typing():IsFocused() then
+			gift.typing():ReleaseFocus()
+		else
+			turn(nil)
+		end
+	end
+	gift = GiftPage.new(panel, {
+		find = act.find, send = act.give, back = goBack,
+		again = function()
+			act.people(gift.pass() or chosen)
+		end,
+	})
+	-- A keyboard on the screen covers the lower half, so the catalogue moves up until the box can be seen.
+	local lifted = 0
+	local function dodge()
+		local up, box = 0, gift.typing()
+		if UserInputService.OnScreenKeyboardVisible and box:IsFocused() then
+			up = math.max(0, box.AbsolutePosition.Y + box.AbsoluteSize.Y + lifted + 12 - UserInputService.OnScreenKeyboardPosition.Y)
+		end
+		if up ~= lifted then
+			lifted = up
+			panel.Position = UDim2.new(0.5, 0, 0.5, -up)
+		end
+	end
+	for _, what in { "OnScreenKeyboardVisible", "OnScreenKeyboardPosition" } do
+		UserInputService:GetPropertyChangedSignal(what):Connect(dodge)
+	end
+	gift.typing().Focused:Connect(dodge)
+	gift.typing().FocusLost:Connect(dodge)
+
 	function pick(where, id)
+		if gift.pass() then
+			turn(nil)
+		end
 		local selected = GuiService.SelectedObject
 		local inside = selected ~= nil and selected:IsDescendantOf(panel)
 		section = where
@@ -297,9 +387,12 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		if inside then
 			GuiService.SelectedObject = tabs.keys[where]
 		end
+		if where == "Passes" then
+			act.passes()
+		end
 	end
 	Kit.keys(gui, panel, {
-		[Enum.KeyCode.ButtonB] = act.close,
+		[Enum.KeyCode.ButtonB] = goBack,
 		[Enum.KeyCode.ButtonL1] = function()
 			tabs.step(-1)
 		end,
@@ -310,15 +403,27 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 	pick("Gear")
 	if Players.LocalPlayer then
 		Ui.focus(panel, function()
-			return cards[1].key
+			return if gift.pass() then gift.first() else cards[1].key
 		end)
 	end
 
 	local said = 0
 	return {
-		panel = panel, show = desk.show, pick = pick,
+		panel = panel, pick = pick, openGift = openGift, gift = gift,
+		show = function(on)
+			if not on and gift.pass() then
+				turn(nil)
+			end
+			desk.show(on)
+		end,
+		giftPrice = function(id, price)
+			gifts[id] = price
+			gift.price(id, price)
+			drawPage()
+		end,
 		draw = function(now)
 			seen = now
+			gift.credits(now.credits or {})
 			cash.Text, cash.TextSize = Kit.money(now.cash), if now.cash >= 1e6 then 16 else 22
 			drawCards()
 			drawPage()
@@ -333,6 +438,10 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			drawPage()
 		end,
 		say = function(words, good)
+			if gift.pass() then
+				gift.say(words, good)
+				return
+			end
 			said += 1
 			local mineNow = said
 			noteText.Text = words
@@ -350,13 +459,96 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 end
 
 -- To look at it without a server: ShopView.example(gui, "Style", "DeepEnd"). say shows a refusal on top.
-function ShopView.example(gui: ScreenGui, section: string?, id: string?, say: string?): View
-	local view = ShopView.new(gui, { buy = function() end, wear = function() end, bag = function() end, pass = function() end, close = function() end })
+-- giving opens the gift page of that pass in one of the states of STATES, such as ShopView.example(gui, "Passes", "NightShift", nil, "Chosen").
+type Look = (View, GiftPage.Person) -> ()
+local STATES: { [string]: Look } = {
+	Loading = function(view)
+		view.gift.people(nil, nil)
+	end,
+	List = function() end,
+	Chosen = function(view)
+		view.gift.choose(11)
+	end,
+	Alone = function(view)
+		view.gift.people({}, nil)
+	end,
+	NoList = function(view)
+		view.gift.people(nil, nil)
+		view.gift.people(nil, OfficeText.Reasons.Failed)
+	end,
+	Finding = function(view)
+		view.gift.finding()
+	end,
+	Found = function(view, person)
+		view.gift.found(person)
+	end,
+	FoundHas = function(view, person)
+		for _, pass in Passes.List do
+			person.has[tostring(pass.number)] = true
+		end
+		view.gift.found(person)
+	end,
+	NotFound = function(view)
+		view.gift.found(nil, OfficeText.Reasons.GiftNobody or OfficeText.Reasons.Failed)
+	end,
+	Paid = function(view)
+		view.gift.credits({ [tostring((Passes.get(view.gift.pass()) :: Passes.Pass).number)] = 1 })
+		view.gift.choose(11)
+	end,
+	Shut = function(view)
+		view.giftPrice(view.gift.pass() :: string, 0)
+	end,
+	Sending = function(view)
+		view.gift.choose(11)
+		view.gift.stage("sending")
+	end,
+	Window = function(view)
+		view.gift.choose(11)
+		view.gift.stage("window")
+	end,
+	Way = function(view)
+		view.gift.choose(11)
+		view.gift.stage("way")
+	end,
+	Sent = function(view, person)
+		view.gift.found(person)
+		view.gift.stage("sent")
+	end,
+	Refused = function(view)
+		view.gift.choose(11)
+		view.gift.say(OfficeText.Reasons.GiftAsk or OfficeText.Reasons.Failed, false)
+	end,
+	Kept = function(view)
+		view.gift.credits({ [tostring((Passes.get(view.gift.pass()) :: Passes.Pass).number)] = 1 })
+		view.gift.choose(11)
+		view.gift.say(OfficeText.Gift.Kept, true)
+	end,
+}
+function ShopView.example(gui: ScreenGui, section: string?, id: string?, say: string?, giving: string?): View
+	local view = ShopView.new(gui, {
+		buy = function() end, wear = function() end, bag = function() end, pass = function() end, close = function() end,
+		passes = function() end, people = function() end, find = function() end, give = function() end,
+	})
+	local coffee = tostring((Passes.get("CrewCoffee") :: Passes.Pass).number)
 	view.draw({
 		cash = 1240, owned = { Trainers = 2, AlarmClock = 3, GlowMint = 1, Coffee = 1, TrailMint = 1 }, supplies = { Biscuit = 3, EnergyBar = 1 }, bag = { Biscuit = true },
 		equipped = { Glow = "GlowMint", Title = "Coffee" }, passes = { NightShift = true }, stats = { depth = 3, contracts = 14, objectives = 9, bestRun = 420, runs = 11, wins = 6 },
+		credits = { [coffee] = 1 },
 	})
 	view.pick(section or "Gear", id)
+	if giving then
+		local pass = Passes.get(id) or Passes.List[2]
+		view.pick("Passes", pass.id)
+		view.giftPrice(pass.id, pass.robux)
+		view.openGift()
+		view.gift.credits({})
+		view.gift.people({
+			{ id = 11, name = "pickle_in_a_jar", display = "Pickle", has = {} }, { id = 12, name = "LongestNamePossible1", display = "WWWMMMWWWMMMWWWMMMWW", has = {} },
+			{ id = 13, name = "sockpuppet", display = "Sock", has = { [tostring(pass.number)] = true } }, { id = 14, name = "mintcondition", display = "Mint Condition", has = {} },
+			{ id = 15, name = "Pim_1999", display = "Pim", has = {} },
+		}, nil);
+		(STATES[giving] or STATES.List)(view, { id = 99, name = "SomebodyFarAway", display = "Somebody Far Away", has = {} })
+	end
 	if say then
 		view.say(OfficeText.Reasons[say] or say, OfficeText.Reasons[say] == nil)
 	end

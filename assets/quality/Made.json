@@ -504,5 +504,28 @@
    8.1,
    8.1
   ]
+ },
+ "screen/GiftPage": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Shop_A.png",
+  "faults": [
+   "the left page is empty below a single result"
+  ],
+  "shots": [
+   "assets/previews/ui/Screen_Gift_Desktop.jpg",
+   "assets/previews/ui/Screen_Gift_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 8.0,
+   "readable": 9.0,
+   "devices": 8.0,
+   "touch": 9.0,
+   "clean": 8.0
+  },
+  "before": [
+   8.4
+  ]
  }
 }

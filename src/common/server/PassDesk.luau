@@ -1,6 +1,7 @@
 --!strict
 -- Who has which gamepass right now. Nothing is saved: a free trial or a refund ends by itself, because Roblox is asked again every
 -- minute (it remembers the answers, so that costs little). When Roblox does not answer, the last answer of this visit counts.
+-- Passes that were a gift stand in the profile instead. Perks brings them here, and from then on they count like any other.
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 
@@ -9,7 +10,7 @@ local Vault = require(script.Parent.Vault)
 
 local PassDesk = {}
 
-type Desk = { owns: { [string]: boolean }, bought: { [string]: number }, asking: { [string]: boolean }, checked: boolean }
+type Desk = { owns: { [string]: boolean }, bought: { [string]: number }, asking: { [string]: boolean }, checked: boolean, gifts: { [string]: boolean }? }
 local desks: { [Player]: Desk } = {}
 local GRACE = 180 -- after a purchase Roblox may go on answering "no" for a while
 
@@ -58,12 +59,26 @@ function PassDesk.check(player: Player): boolean
 	return changed
 end
 
+-- Every pass with true or false. Empty for somebody who is not here.
 function PassDesk.owned(player: Player): { [string]: boolean }
-	return table.clone(of(player).owns)
+	local desk, list = desks[player], {}
+	for _, pass in if desk then Passes.List else {} do
+		list[pass.id] = desk.owns[pass.id] == true or (desk.gifts ~= nil and desk.gifts[pass.id] == true)
+	end
+	return list
 end
 
+-- Whether Roblox and the profile have both been asked.
 function PassDesk.known(player: Player): boolean
-	return of(player).checked
+	local desk = desks[player]
+	return desk ~= nil and desk.checked and desk.gifts ~= nil
+end
+
+-- Which passes somebody has as a gift, out of their profile.
+function PassDesk.gifted(player: Player, gifts: { [string]: boolean })
+	if player.Parent then
+		of(player).gifts = gifts
+	end
 end
 
 -- Opens Roblox's own window. Returns why not, or nil.
@@ -73,8 +88,10 @@ function PassDesk.prompt(player: Player, id: any): string?
 		return "NoSuchItem"
 	elseif pass.number == 0 then
 		return "Soon"
-	elseif of(player).owns[pass.id] then
+	elseif PassDesk.owned(player)[pass.id] then
 		return "Has"
+	elseif not PassDesk.known(player) then -- nobody pays for something that may be waiting in their profile
+		return "Busy"
 	end
 	local ok = pcall(MarketplaceService.PromptGamePassPurchase, MarketplaceService, player, pass.number)
 	return if ok then nil else "Failed"

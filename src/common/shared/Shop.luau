@@ -17,6 +17,8 @@ export type Item = {
 	pass: string?, -- free for as long as somebody has this pass
 }
 export type Pack = { run: string, items: { [string]: number } }
+export type Order = { pass: string, to: number?, state: string, at: number } -- a paid gift: "open", "sent", or "credit" when it was kept
+export type Gift = { from: number?, ticket: string, at: number, seen: boolean, card: string? } -- card: which look at it has shown it
 export type Stats = { depth: number, contracts: number, objectives: number, bestRun: number, bestFind: number, runs: number, wins: number }
 export type Profile = {
 	v: number,
@@ -32,6 +34,13 @@ export type Profile = {
 	posted: { [string]: number }, -- what the leaderboards know already
 	receipts: { string }, -- runs that are in the statistics
 	last: string?, -- ticket of the last purchase
+	-- Gifts, by the number of the pass as text. GiftDesk uses them.
+	giving: { [string]: { to: number, at: number } }, -- who the gift is for while Roblox's window is open
+	orders: { [string]: Order }, -- by receipt
+	credits: { [string]: number }, -- paid gifts that nobody has got yet
+	gifts: { [string]: Gift }, -- what somebody else has given
+	held: { [string]: { by: number, at: number } }, -- who is about to give this to them
+	turned: { string }, -- tickets of gifts that came when they had the pass already
 	[string]: any,
 }
 -- The part of a profile that is enough to look at prices. What a client gets is one of these.
@@ -161,6 +170,18 @@ function Shop.fill(old: any): Profile
 	now.rev = tonumber(now.rev) or 0
 	now.spent = math.max(0, tonumber(now.spent) or 0)
 	for _, key in { "owned", "equipped", "supplies", "bag", "settings", "stats", "posted", "receipts" } do
+		now[key] = if type(now[key]) == "table" then table.clone(now[key]) else {}
+	end
+	for _, key in { "giving", "orders", "gifts", "held" } do
+		local list = {}
+		for id, entry in if type(now[key]) == "table" then now[key] else {} do
+			if type(entry) == "table" then
+				list[id] = table.clone(entry)
+			end
+		end
+		now[key] = list
+	end
+	for _, key in { "credits", "turned" } do
 		now[key] = if type(now[key]) == "table" then table.clone(now[key]) else {}
 	end
 	if type(now.pack) == "table" and type(now.pack.items) == "table" then
@@ -297,18 +318,30 @@ function Shop.worn(profile: Profile, passes: { [string]: boolean }): { [string]:
 	return list
 end
 
--- Takes one of each bagged supply along on this run. Asking again for the same run gives the same pack, whatever happened in between.
--- A supply that comes with a pass is not taken from home.
-function Shop.pack(profile: Profile, runId: string, passes: { [string]: boolean }): Pack
-	local now = profile.pack
-	if now and now.run == runId then
-		return now
-	end
-	local pack: Pack = { run = runId, items = {} }
+-- Which passes they have as a gift, by our name.
+function Shop.gifted(profile: Profile): { [string]: boolean }
+	local list = {}
 	for _, pass in Passes.List do
-		if pass.supply and passes[pass.id] then
+		if profile.gifts[Passes.key(pass)] then
+			list[pass.id] = true
+		end
+	end
+	return list
+end
+
+-- Takes one of each bagged supply along on this run. Asking again for the same run gives the same pack, whatever happened in between.
+-- Only a pass that is new since then still adds its supply. A supply that comes with a pass is not taken from home.
+function Shop.pack(profile: Profile, runId: string, passes: { [string]: boolean }): Pack
+	local now, gifts = profile.pack, Shop.gifted(profile)
+	local same = now ~= nil and now.run == runId
+	local pack: Pack = if now and same then now else { run = runId, items = {} }
+	for _, pass in Passes.List do
+		if pass.supply and (passes[pass.id] or gifts[pass.id]) and pack.items[pass.supply] == nil then
 			pack.items[pass.supply] = 1
 		end
+	end
+	if same then
+		return pack
 	end
 	local kinds = 0
 	for _, item in Shop.List do -- in the order of the list, so it is the same everywhere

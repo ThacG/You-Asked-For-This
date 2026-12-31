@@ -70,7 +70,11 @@ local function node(path: string): any
 	if not nodes[path] then
 		nodes[path] = setmetatable({ path = path }, {
 			__index = function(_, name: string)
-				if name == "Parent" then
+				if name == "WaitForChild" then
+					return function(self: any, child: string)
+						return self[child]
+					end
+				elseif name == "Parent" then
 					return node((string.gsub(path, "/[^/]+$", "")))
 				end
 				for _, tail in { "", ".luau", ".lua" } do
@@ -410,6 +414,7 @@ end
 -- A pretend Roblox server for scripts with players, remotes and data stores. Its time is pretend too, so a minute of waiting costs nothing.
 -- studio = true gives the stand-ins of Vault. false gives data stores that copy everything, as the real ones do, and can be told to fail.
 local serde = require("@lune/serde")
+local START = os.time()
 local function theatre(studio: boolean): any
 	local here: any = { now = 0, errors = {}, mail = {}, stores = {}, sorted = {}, asked = 0, warned = {}, budget = 100 }
 
@@ -571,7 +576,7 @@ local function theatre(studio: boolean): any
 		return child(self, "Name", name)
 	end
 	function methods:WaitForChild(name: string): any
-		return child(self, "Name", name)
+		return child(self, "Name", name) or raw(self).values[name]
 	end
 	function methods:FindFirstChildOfClass(class: string): any
 		return child(self, "ClassName", class)
@@ -738,13 +743,30 @@ local function theatre(studio: boolean): any
 	function methods:PromptGamePassPurchase(player: any, number: number)
 		here.prompted = number
 	end
+	function methods:PromptProductPurchase(player: any, product: number)
+		assert(not here.down.Prompt, "pretend outage")
+		here.offered = product
+	end
+	function methods:GetProductInfoAsync(product: number): any -- here.shut: product -> true when it is off sale
+		clock.wait(0.05)
+		assert(not here.down.Sale, "pretend outage")
+		return { IsForSale = not here.shut[product] }
+	end
+	function methods:GetUserIdFromNameAsync(name: string): number -- here.accounts: name in small letters -> ID
+		clock.wait(0.05)
+		here.asked += 1
+		assert(not here.down.Names, "HTTP 429 (Too Many Requests)")
+		return here.accounts[string.lower(name)] or error("Players:GetUserIdFromNameAsync() failed: Unknown user")
+	end
+	here.shut, here.accounts, here.nobody = {}, {}, {}
+	here.bus = {} -- who listens to which topic. Servers that share it hear each other. here.down.Mail: messages get lost
 	here.down, here.friends, here.played, here.passes = {}, {}, {}, {}
 	local tagged: { any }, tickets = {}, 0
 	for name, path in { Common = "src/common/shared", Lobby = "src/lobby/shared", Run = "src/run/shared" } do
 		raw(replicated).values[name] = node(path)
 	end
 	local services: { [string]: any } = {
-		Players = players, ReplicatedStorage = replicated, ServerScriptService = { Common = node("src/common/server") }, MarketplaceService = make("MarketplaceService"), TeleportService = make("TeleportService"), AssetService = make("AssetService"),
+		Players = players, ReplicatedStorage = replicated, ServerScriptService = { Common = node("src/common/server") }, MarketplaceService = make("MarketplaceService"), TeleportService = make("TeleportService"), AssetService = make("AssetService"), GuiService = make("GuiService"), UserInputService = make("UserInputService"),
 		RunService = {
 			Heartbeat = signal(),
 			IsStudio = function()
@@ -794,13 +816,30 @@ local function theatre(studio: boolean): any
 				raw(item).tags[tag] = nil
 			end,
 		},
+		MessagingService = {
+			SubscribeAsync = function(_, topic, act)
+				table.insert(here.bus, { topic = topic, hear = function(data)
+					clock.spawn(act, { Data = data })
+				end })
+			end,
+			PublishAsync = function(_, topic, data)
+				assert(not here.down.Mail, "pretend outage")
+				for _, listener in here.bus do
+					if listener.topic == topic then
+						listener.hear(data)
+					end
+				end
+			end,
+		},
 		UserService = {
-			GetUserInfosByUserIdsAsync = function(_, ids)
+			GetUserInfosByUserIdsAsync = function(_, ids) -- here.nobody: ID -> true when there is no such account
 				here.asked += 1
 				assert(not here.down.Names, "pretend outage")
 				local list = {}
 				for _, id in ids do
-					table.insert(list, { Id = id, DisplayName = `Player {id}` })
+					if id > 0 and not here.nobody[id] then
+						table.insert(list, { Id = id, Username = `User_{id}`, DisplayName = `Player {id}` })
+					end
 				end
 				return list
 			end,
@@ -853,7 +892,9 @@ local function theatre(studio: boolean): any
 			clock = function()
 				return here.now
 			end,
-			time = os.time,
+			time = function() -- goes on with the pretend time
+				return START + math.floor(here.now)
+			end,
 		},
 		warn = function(...)
 			table.insert(here.warned, tostring((...)))

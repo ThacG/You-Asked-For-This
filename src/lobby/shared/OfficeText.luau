@@ -24,6 +24,15 @@ OfficeText.Reasons = {
 	Failed = "The register is stuck. Nothing was taken. Please try again.",
 	Has = "You have this pass already.",
 	Empty = "Nobody is on this list yet.",
+	GiftSelf = "That is you. Gifts are for somebody else.",
+	GiftHas = "They have this pass already.",
+	GiftNobody = "Nobody works here under that name.",
+	GiftAsk = "Roblox did not answer. Nothing was charged. Please try again.",
+	GiftBusy = "Somebody is giving them this right now.",
+	GiftWait = "Your last gift may still be on its way. Please try again in five minutes.",
+	GiftMaybe = "Roblox did not answer. Your gift may still arrive, so please wait a minute.",
+	GiftShut = "This gift is not for sale yet.",
+	GiftName = "Type a username or a user ID.",
 } :: { [string]: string }
 
 -- To the host, about somebody they asked. %s is the guest.
@@ -55,5 +64,43 @@ OfficeText.Closed = {
 } :: { [string]: string }
 
 OfficeText.Ask = { title = "YOU ARE INVITED", line = "%s saved you a seat on %r.", yes = "JOIN", no = "NOT NOW" }
+
+-- Giving a game pass to somebody. The reasons why something did not work are in Reasons.
+OfficeText.Gift = {
+	Title = "WHO IS IT FOR?",
+	Box = "Username or user ID",
+	Find = "FIND",
+	Finding = "Looking through the files...",
+	Loading = "Looking around the office...",
+	Alone = "It is just you in here right now. Type a name in the box up there!",
+	Here = "IN THIS SERVER",
+	Again = "TRY AGAIN",
+	Has = "HAS IT",
+	Nobody = "NOBODY YET",
+	Pick = "Choose somebody.",
+	Already = "They have this pass already.",
+	Ready = "They get it right away.",
+	Paid = "Already paid. Just send it!",
+	Give = "GIVE",
+	Send = "SEND",
+	Sending = "SENDING...",
+	SendingLine = "Tying the bow...",
+	Window = "ONE MOMENT",
+	WindowLine = "Roblox is asking you now.",
+	WayLine = "Thank you! Paid and on its way.",
+	Sent = "SENT!",
+	SentLine = "They have it now. Kind of you!",
+	Another = "GIVE ANOTHER",
+	Kept = "They have it already. Your gift is kept. Send it to somebody else!",
+	Ok = "OK",
+	CardFrom = "A gift from",
+	CardYours = "All yours now!",
+	CardSent = "Your gift is with",
+	CardSentLine = "Kind of you!",
+	CardKept = "Not sent yet",
+	CardKeptName = "KEPT FOR YOU",
+	CardKeptLine = "Send it in the shop.",
+	Somebody = "Somebody kind",
+}
 
 return OfficeText

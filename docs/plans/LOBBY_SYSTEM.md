@@ -41,6 +41,7 @@ type View = {
 	bag: { [string]: boolean },         -- supplies that come along on the next run, 3 kinds at most
 	equipped: { [string]: string },     -- slot -> item ID, only what is really worn
 	passes: { [string]: boolean },      -- pass ID (our name) -> has it now
+	credits: { [string]: number },      -- pass number as text -> paid gifts that could not be delivered and may go to somebody else for free
 	stats: { depth: number, contracts: number, objectives: number, bestRun: number, runs: number, wins: number },
 }
 ```
@@ -54,10 +55,13 @@ type View = {
 | `InvokeServer("Wear", slot, itemId or false)` | `{ ok, reason?, view }`. `false` takes it off. |
 | `InvokeServer("Bag", supplyId, true or false)` | `{ ok, reason?, view }` |
 | `InvokeServer("Pass", passId)` | `{ ok, reason? }`. The server opens Roblox's own purchase window. The result comes as News. |
+| `InvokeServer("GiftList")` | `{ ok, reason?, view, people }`. Everybody else in this server, each `{ id, name, display, has }` |
+| `InvokeServer("GiftFind", text)` | `{ ok, reason?, view, person }`. A user name or a user ID, also of somebody who is not in the game. At most 6 a minute. |
+| `InvokeServer("Gift", passNumber, userId)` | `{ ok, reason?, view }`. Uses a credit if there is one, otherwise opens Roblox's purchase window. At most 10 a minute. |
 
 `have` is what the screen shows before the press: the level or count, `view.owned[id] or 0` for gear and looks, `view.supplies[id] or 0` for supplies. If it no longer fits, the answer is `Changed` with a fresh view, so a double press buys once. After a refusal simply draw the new view.
 
-Reasons: `Money`, `Owned` (highest level), `Full` (9 of a supply), `Locked` (a record is missing, see `item.needs`), `Soon` (not for sale yet), `PassOnly`, `Changed`, `NotYours`, `BagFull`, `NoSuchItem`, `Busy` (the last request still runs, or too many), `Failed` (Roblox did not answer, nothing was taken), `Has` (pass is owned already).
+Reasons: `Money`, `Owned` (highest level), `Full` (9 of a supply), `Locked` (a record is missing, see `item.needs`), `Soon` (not for sale yet), `PassOnly`, `Changed`, `NotYours`, `BagFull`, `NoSuchItem`, `Busy` (the last request still runs, or too many), `Failed` (Roblox did not answer, nothing was taken), `Has` (pass is owned already). For gifts: `GiftSelf`, `GiftHas`, `GiftNobody`, `GiftName` (nothing usable typed), `GiftAsk` (Roblox did not answer, so nothing was charged), `GiftBusy` (somebody is giving them this pass right now), `GiftShut` (not for sale yet), `GiftWait` (the last gift of this pass was for somebody else and is less than 5 minutes old, its receipt may still come), `GiftMaybe` (a credit was sent but Roblox gave no answer, it may still arrive).
 
 Useful for drawing, all pure: `Shop.List`, `Shop.Sections` (the tabs `Gear`, `Supplies`, `Capsule`, `Style`), `Shop.get(id)`, `Shop.Waiting[id]` (draw as COMING SOON), and with the view `Shop.next(view, id)` for the price of the next level (nil when finished) and `Shop.refuse(view, view.cash, id, have)` for the reason a button is grey.
 
@@ -86,6 +90,19 @@ Money can also be read at `player.leaderstats.Cash.Value`. It is what can be spe
 | `"View"` | `View`. After a sale at the buyer, a finished run, a bought pass. |
 | `"Pass"` | pass ID. Bought or trial started: celebrate. |
 | `"Used"` | supply ID. In a run: the biscuit was eaten, the wake-up call rang. |
+| `"Gift"` | `{ pass, from }`, to the receiver. The lobby shows the card. Away or in a run, it waits for the next lobby visit. |
+| `"Gifted"` | `{ pass, to }`, to the giver: it arrived. |
+| `"GiftKept"` | `{ pass }`, to the giver: paid, but not deliverable. It is a credit now. |
+
+### Gifts
+
+Roblox cannot sell a pass to somebody else, so every pass has a developer product at the same price (`gift` in `Passes.luau`). `GiftDesk` keeps the promise that no paid gift is lost and none counts twice:
+
+1. The choice is saved with the buyer **before** the purchase window opens.
+2. The receipt claims it by its `PurchaseId`, puts the pass into the receiver's profile and only then tells Roblox that it is done. A receipt that comes twice changes nothing.
+3. If the receiver got the pass in the meantime, the gift becomes a credit for somebody else.
+
+Whether somebody has a pass is asked at Roblox and in their profile. Without an answer the gift is refused, never guessed. Roblox may remember "does not have it" for some minutes, so a pass that was bought directly just before can slip through the check. Everybody present is read again every 5 minutes, so a lost message does not keep a gift away. Known limit: a receipt more than 5 minutes late can reach a newer receiver of the same pass, because Roblox does not say who a receipt was for. The second payment is then a credit. A server without this code cannot deliver a gift, so **both places have to be live and the old servers closed before the products go on sale**. Keep the products off the store page: bought there, nobody was chosen, and they become a credit.
 
 ### Office.Settings
 
@@ -231,7 +248,7 @@ Take an ID out of `Shop.Waiting` once it can be seen or felt. Nothing in that li
 
 ## For Thac on the Creator page
 
-1. **Gamepasses:** Monetization, Passes, Create. Names, texts and prices are in `src/common/shared/Passes.luau`. Icons are 512 x 512 and are cut to a circle. **The five passes exist since 31 December**, their numbers are in `number`. They go on sale once the new version is live, until then the tab says COMING SOON.
+1. **Gamepasses:** Monetization, Passes, Create. Names, texts and prices are in `src/common/shared/Passes.luau`. Icons are 512 x 512 and are cut to a circle. **The five passes exist since 31 December**, their numbers are in `number`. **On sale since 1 January 2027.** Their five gift products exist but are off sale until both places are live with the gift code, see [gifts](#gifts).
 2. **Leaderboard in Roblox's own player list:** Leaderboard, Create, ordered data store `TopDepth`, key `User_{UserId}`, then make it active. Only one can be active.
 3. **Deleting data on request:** Data Stores Manager, RTBF Deletion, template `User_{UserId}`, scope global. It covers `Players`, `Profiles`, `TopDepth`, `TopMoney`, `TopContracts`, `TopFind`. **Done by Thac on 31 December.**
 4. **Questionnaire:** purchases change from no to yes. There are no paid random items. **Done by Thac on 31 December.**
