@@ -249,15 +249,13 @@
   "kin": [],
   "heard": {
    "on": "2026-12-31",
-   "stamp": "0afdfc61293d",
+   "stamp": "26b489a87aaa",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "9 of our other tracks fit 'a silly nonsense song with accordion and hand claps' better"
-   ]
+   "faults": []
   },
   "judge": {
    "by": "Codex",
@@ -1507,7 +1505,7 @@
   ],
   "heard": {
    "on": "2026-12-31",
-   "stamp": "b974c7c68dd5",
+   "stamp": "4426ad3e4a81",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -1616,44 +1614,6 @@
     "clean": 9.5
    },
    "faults": []
-  }
- },
- "DustTrickle": {
-  "kind": "sound",
-  "brief": "dust trickles down where a stone is about to fall, 1.8 s of warning",
-  "words": "dust and grit trickling",
-  "kin": [
-   "digging in sand"
-  ],
-  "heard": {
-   "on": "2026-12-31",
-   "stamp": "584d80d8d9c4",
-   "marks": {
-    "recognise": 3,
-    "loud": 9.5,
-    "real": 9.5,
-    "clean": 9.5
-   },
-   "faults": [
-    "sounds like rocks falling 92%, not like dust and grit trickling"
-   ]
-  },
-  "judge": {
-   "by": "Codex",
-   "on": "2026-12-31",
-   "stamp": "584d80d8d9c4",
-   "listened": false,
-   "mark": 7.0,
-   "marks": {
-    "recognise": 6.0,
-    "mood": 8.0,
-    "body": 6.0,
-    "shape": 8.0,
-    "clean": 8.0
-   },
-   "good": "The increasing density over 1.82 seconds creates a clear warning progression. The scattered impacts suggest loose material coming away overhead.",
-   "improve": "Reduce the heavier rock impacts by 6 dB and emphasize fine grit around 2–6 kHz. Start with a few isolated grains, build through the last 0.7 seconds, and reserve the heavy stone impact for the separate collapse cue.",
-   "redo": "Exactly 1.8 seconds of warning before a ceiling stone falls, sparse fine dust and tiny grit descending onto a stone floor, increasingly dense dry granular patter, a few miniature pebble ticks near the end, tense and clearly audible, no large falling rocks or collapse impact."
   }
  },
  "FilmArrive": {
@@ -3497,7 +3457,7 @@
   "older": "fde80a5a82d6",
   "heard": {
    "on": "2026-12-31",
-   "stamp": "5b786c106986",
+   "stamp": "61756e3c26e4",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -3818,7 +3778,7 @@
   ],
   "older": "a4ef1f351eb3",
   "heard": {
-   "on": "2026-12-30",
+   "on": "2026-12-31",
    "stamp": "a4ef1f351eb3",
    "marks": {
     "recognise": 3,
@@ -4021,7 +3981,7 @@
   ],
   "heard": {
    "on": "2026-12-31",
-   "stamp": "0cc80385e415",
+   "stamp": "551b8efa2e44",
    "marks": {
     "recognise": 8,
     "loud": 9.5,
@@ -4197,42 +4157,6 @@
    "faults": []
   }
  },
- "SandPourLoop": {
-  "kind": "loop",
-  "brief": "sand pouring from the ceiling of the tomb, a loop. Tells: time is running",
-  "words": "sand pouring",
-  "kin": [
-   "digging in sand"
-  ],
-  "heard": {
-   "on": "2026-12-31",
-   "stamp": "af1e64168ea5",
-   "marks": {
-    "recognise": 9,
-    "loud": 8.5,
-    "real": 7.5,
-    "clean": 9.5
-   },
-   "faults": []
-  },
-  "judge": {
-   "by": "Codex",
-   "on": "2026-12-31",
-   "stamp": "af1e64168ea5",
-   "listened": false,
-   "mark": 6.0,
-   "marks": {
-    "recognise": 7.0,
-    "mood": 5.0,
-    "body": 6.0,
-    "shape": 5.0,
-    "clean": 7.0
-   },
-   "good": "The broadband grain texture strongly suggests sand. The changing density gives the material some movement.",
-   "improve": "Fill the repeated troughs with a continuous granular stream about 5 dB below the current peaks. Reduce individual scraping attacks by 4 dB, add tiny stone impacts, and overlap the loop boundaries by 150 ms.",
-   "redo": "Seamless 6.6-second stream of dry sand pouring continuously from a tomb ceiling onto stone, thousands of fine grains with occasional tiny pebble ticks, ominous hourglass urgency, subtle stone-room reflections, steady density without rhythmic scraping or gaps."
-  }
- },
  "SaucerBeam": {
   "kind": "sound",
   "brief": "a flying saucer tractor beam pulling somebody up",
@@ -4294,43 +4218,6 @@
    "mark": 8.0,
    "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
    "stamp": "70e7d9d61eae"
-  }
- },
- "ScorpionNest": {
-  "kind": "sound",
-  "brief": "many scorpions skittering out of their nest, disgusting",
-  "words": "many insects skittering",
-  "kin": [],
-  "older": "39f4b7753057",
-  "heard": {
-   "on": "2026-12-30",
-   "stamp": "39f4b7753057",
-   "marks": {
-    "recognise": 3,
-    "loud": 9.5,
-    "real": 7.5,
-    "clean": 9.5
-   },
-   "faults": [
-    "sounds like a snake hissing 100%, not like many insects skittering"
-   ]
-  },
-  "judge": {
-   "by": "Codex",
-   "on": "2026-12-31",
-   "stamp": "39f4b7753057",
-   "listened": false,
-   "mark": 4.0,
-   "marks": {
-    "recognise": 3.0,
-    "mood": 5.0,
-    "body": 4.0,
-    "shape": 6.0,
-    "clean": 7.0
-   },
-   "good": "The increasing density and diminishing final bursts give the swarm a clear emergence and departure.",
-   "improve": "Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz.",
-   "redo": "Dozens of scorpions suddenly spilling from a narrow nest onto dusty stone, revolting close-up swarm, hundreds of tiny irregular hard claw taps, dry chitin scraping against chitin, small gritty collisions, frantic overlapping movement scattering away over 1.8 seconds. No snake hiss or rhythmic pulsing."
   }
  },
  "SharkBurst": {
@@ -4470,16 +4357,14 @@
   "older": "77338f945ab4",
   "heard": {
    "on": "2026-12-31",
-   "stamp": "46add0872426",
+   "stamp": "f065a786ed1a",
    "marks": {
-    "recognise": 3,
+    "recognise": 8,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a cannon 99%, not like the power of a building failing"
-   ]
+   "faults": []
   },
   "judge": {
    "by": "Codex",

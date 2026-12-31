@@ -182,8 +182,8 @@ function RunDirector.Arrive(player: Player)
 	greeted[player] = current
 	local mate = Run.mate(current, player.UserId)
 	if not mate and Vault.IsStandIn and #current.crew < RunConfig.MaxCrew then -- practice in Studio: anyone may join
-		mate = { id = player.UserId, seat = #current.crew + 1, here = false }
-		table.insert(current.crew, mate :: Run.Mate)
+		mate = { id = player.UserId, seat = #current.crew + 1, here = false, find = 0 }
+		table.insert(current.crew, mate)
 	end
 	if not mate then
 		player:Kick("This capsule belongs to another crew.")

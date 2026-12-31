@@ -23,8 +23,8 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 231 | 8.7 | 220 | 3 | 0 |
-| [Music](#music) | 26 | 7.9 | 23 | 0 | 1 |
+| [Sounds](#sounds) | 228 | 8.8 | 223 | 1 | 0 |
+| [Music](#music) | 26 | 8.0 | 23 | 0 | 3 |
 | [Concept art](#concept-art) | 114 | 8.9 | 114 | 0 | 0 |
 
 ## Make these again first
@@ -33,8 +33,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak |
 | ---: | --- | --- |
-| **4** | Scorpion Nest (sounds) | Codex: Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz. |
-| **5.5** | Shop Power Cut (sounds) | Codex: Reduce the explosive transients by 8 dB and shorten them to 30–70 ms. Establish a 50 Hz electrical hum with 100 Hz harmonics before the first switch, then remove successive lamp buzz layers every 350–500 ms. Let the final breaker kill the hum within 100 ms, leaving a short room decay. |
 | **5.6** | Room (sounds) | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. |
 
 ## Places
@@ -668,19 +666,13 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **4** | Scorpion Nest | Codex: Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz. | Codex |
-| **5.5** | Shop Power Cut | Codex: Reduce the explosive transients by 8 dB and shorten them to 30–70 ms. Establish a 50 Hz electrical hum with 100 Hz harmonics before the first switch, then remove successive lamp buzz layers every 350–500 ms. Let the final breaker kill the hum within 100 ms, leaving a short room decay. | Codex |
 | **5.6** | Room | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. | Codex |
-| **6** | Double Giggle | Codex: Make the first 0.9 seconds warmer and more conversational. Reserve the unnatural quality for the last two chuckles by raising their pitch 2 semitones and adding a duplicate delayed 35 ms at −15 dB. Keep the ending playful and avoid a sinister cackle. | Codex |
 | **6** | Goose Hiss | Codex: Reduce the initial sub-100 Hz thump by 8–10 dB. Add a 15–30 ms hard beak clack and a low, raspy avian throat sound underneath the hiss at about −8 dB relative to it. Give the airflow a more aggressive initial attack and slightly uneven pressure. | Codex |
 | **6** | Goose Honk | Codex: Each group currently has three pronounced pulses. Merge them into two unmistakable sustained honks of roughly 350 and 500 ms with a 180 ms gap. Add a deep throaty resonance around 180–300 Hz, preserve a piercing nasal edge around 1–2 kHz and make the second honk 2 dB louder. | Codex |
 | **6** | Penguin Honk | Codex: Replace the duck-like attack and sustained brass-like tone with a rough, double-voiced penguin bray. Add irregular 6–9 Hz throat pulses and a falling pitch over the final 200 ms. | Codex |
-| **6** | Sand Pour Loop | Codex: Fill the repeated troughs with a continuous granular stream about 5 dB below the current peaks. Reduce individual scraping attacks by 4 dB, add tiny stone impacts, and overlap the loop boundaries by 150 ms. | Codex |
 | **6.4** | Alien Chatter | Codex: Break up the cackling quality with two or three contrasting consonants and a short breath between phrases. Add a subtly detuned throat resonance 12 dB below the voice for creepiness. Allow 80–120 ms for the final syllable to decay. | Codex |
-| **7** | Dust Trickle | Codex: Reduce the heavier rock impacts by 6 dB and emphasize fine grit around 2–6 kHz. Start with a few isolated grains, build through the last 0.7 seconds, and reserve the heavy stone impact for the separate collapse cue. | Codex |
-| **7.8** | Room Graveyard | Codex: Make the distant owl identifiable with a paired rounded hoot around 350–500 Hz, the second note 2–3 semitones lower. Reduce the strongest wind swell by 2 dB and vary the spacing of the three broad gusts to avoid a surf-like rhythm. Smooth the first 15 ms with a wraparound crossfade. | Codex |
 
-<details><summary>220 sounds that are good enough</summary>
+<details><summary>223 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -726,6 +718,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Dinosaur Snap 2 |  | computer |
 | **8.5** | Dog Bark |  | computer |
 | **8.5** | Dog Whine |  | computer |
+| **8.5** | Double Giggle |  | computer |
 | **8.5** | Double Tag |  | computer |
 | **8.5** | Dragon Roar |  | computer |
 | **8.5** | Duck Quack |  | computer |
@@ -779,6 +772,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Saucer Beam |  | computer |
 | **8.5** | Saucer Hum |  | computer |
 | **8.5** | Shop Closing |  | computer |
+| **8.5** | Shop Power Cut |  | computer |
 | **8.5** | Skeleton Spot |  | computer |
 | **8.5** | Slime Blorp | too quiet, 0.16 of 1 at its loudest | computer |
 | **8.5** | Slime Splat |  | computer |
@@ -818,6 +812,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9** | Robot Zap |  | computer |
 | **9** | Room Beach |  | computer |
 | **9** | Room Forest |  | computer |
+| **9** | Room Graveyard |  | computer |
 | **9** | Room Prison |  | computer |
 | **9** | Room School |  | computer |
 | **9.1** | Storm Siren |  | computer |
@@ -911,8 +906,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **6** | Brainrot Song | Codex: Make the nasal male syllables more distinctly human and bring the accordion forward by 4 dB. Give every beat an identical dry hand clap with a 60–90 ms tail, approximately 3 dB above the accompanying instruments. Preserve the existing 600 ms spacing. | Codex |
-| **7** | Problem Music | Codex: Lower the dominant brass-like lead by 3 dB and add a rounded bass layer around 80–120 Hz. Check the flagged endpoint against the opening downbeat and eliminate any discontinuity with a short phase-aligned crossfade. | Codex |
 | **8** | Backrooms | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Beach | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Capsule | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
@@ -936,7 +929,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Supermarket | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Win | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8.1** | Music | Codex: The steady instrumental arrangement and consistent loudness suit a waiting-room loop. There is no obvious gap at the loop boundary. | Codex |
+| **–** | Brainrot Song | judge.py or a person has to say whether it is good | computer |
 | **–** | Film 1 | nobody has judged it yet | computer |
+| **–** | Problem Music | judge.py or a person has to say whether it is good | computer |
 
 ## Concept art
 

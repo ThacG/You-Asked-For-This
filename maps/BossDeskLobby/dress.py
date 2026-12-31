@@ -23,7 +23,7 @@ FOLDER = "doubleg_bossdesk"
 FX = ("FxStaple", "FxSandwich", "FxBell", "FxRoll", "FxSnowman", "FxGears")   # kept in ReplicatedStorage for the effects
 BAKED = ROOT / "assets/.local/CapsuleRun/Lobby/baked"      # models with a picture of their own, see scripts/materials/bake.py
 LOOT = ROOT / "assets/.local/CapsuleRun/Loot/models"        # what a crew brings home, for the shelf at the buyer
-RUN_CLIENT = {"src/lobby/client": ("Hardware", "Sfx"), "src/lobby/client/Controllers": ("Controllers/PromptController",)}   # shared with the run
+RUN_CLIENT = {"src/lobby/client": ("Hardware", "Sfx", "Shared/PromptController")}   # shared with the run, in the same places as in lobby.project.json
 STAND = (35, -6, -84)                                       # the buyer on the plaza: x, z and yaw, facing the middle
 EFFECTS = ("DeskLife", "CapsuleLaunch")
 SUN = "40, 9.5"                              # latitude and clock time whose sun shines from the lamp side
@@ -204,9 +204,9 @@ def item(name, kind="ModuleScript", text=None, inside=""):
     return f'<Item class="{kind}" referent="{name}"><Properties><string name="Name">{name}</string>{source}</Properties>{inside}</Item>'
 
 
-def code(folder, name):
+def code(folder, name, more=""):
     """A source folder as Studio scripts, using the same file names Rojo does."""
-    inside, own = "", None
+    inside, own = more, None
     for f in sorted(folder.iterdir()):
         if f.is_dir():
             inside += code(f, f.name)
@@ -215,7 +215,8 @@ def code(folder, name):
         else:
             inside += item(f.stem, text=f.read_text(encoding="utf-8"))
     for n in RUN_CLIENT.get(folder.relative_to(ROOT).as_posix(), ()):
-        inside += item(n.split("/")[-1], text=(ROOT / f"src/run/client/{n}.luau").read_text(encoding="utf-8"))
+        one = item(n.split("/")[-1], text=(ROOT / f"src/run/client/{n.replace('Shared', 'Controllers')}.luau").read_text(encoding="utf-8"))
+        inside += item("Shared", "Folder", inside=one) if "/" in n else one
     return item(name, *(own or ("Folder", None)), inside)
 
 
@@ -223,8 +224,9 @@ def scripts():
     """src/lobby and src/common as one folder per service."""
     homes = {"ReplicatedFirst": "first", "ReplicatedStorage": "shared", "ServerScriptService": "server", "StarterPlayerScripts": "client"}
     parts = (("Lobby", ROOT / "src/lobby"), ("Common", ROOT / "src/common"))
+    looks = code(ROOT / "src/common/client", "Client")                           # scripts of both sides ask for it as ReplicatedStorage.Common.Client
     more = {"ReplicatedStorage": code(ROOT / "src/run/shared", "Run")}          # names, prices and pictures of the loot
-    return item("Code", "Folder", inside="".join(item(service, "Folder", inside="".join(code(src / side, name) for name, src in parts if (src / side).is_dir()) + more.get(service, "")) for service, side in homes.items()))
+    return item("Code", "Folder", inside="".join(item(service, "Folder", inside="".join(code(src / side, name, looks if (name, side) == ("Common", "shared") else "") for name, src in parts if (src / side).is_dir() and (name, side) != ("Common", "client")) + more.get(service, "")) for service, side in homes.items()))
 
 
 def party_art(dst):                       # placeholder pictures for party look B, never uploaded

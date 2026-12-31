@@ -596,7 +596,7 @@ local function dust(zone: Instance)
 	grains.Speed, grains.Acceleration, grains.SpreadAngle = NumberRange.new(5, 8), Vector3.new(0, -9, 0), Vector2.new(6, 6)
 	grains.Color, grains.Transparency = ColorSequence.new(Color3.fromHex("D8C6AA")), NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.35), NumberSequenceKeypoint.new(1, 1) })
 	grains.Parent = from
-	Sfx.at(zone.Position + Vector3.yAxis * 8, "DustTrickle", 0.7, 60)
+	Sfx.at(zone.Position + Vector3.yAxis * 8, "CeilingCreak", 0.35, 60)
 	task.delay(left, function()
 		grains.Enabled = false
 		if zone.Parent then

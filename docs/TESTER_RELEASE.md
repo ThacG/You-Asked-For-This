@@ -32,7 +32,11 @@ Done already: the content questionnaire, data deletion and the leaderboard templ
 | Difficulty | Hard words mean more traps, stronger monsters and targets that are harder to fetch, and they pay more |
 | Lobby | Shop, passes, four leaderboards, invitations, settings |
 
-**Try with two people first,** because everything here was only tested with one: an invitation, a contract with a two-person objective, carrying somebody up a staircase, leaving and coming back.
+**Checked before the handover:** both files were opened and played in Studio with uploaded files only. All 950 pictures load. The lobby opens its shop, passes and leaderboards, and the run goes from the film to the contract. Two simulated players finished contracts together on the same code.
+
+**Try with two real people first:** an invitation, the trip from the lobby to the run and back, carrying somebody up a staircase, leaving and coming back. Studio cannot test the trip.
+
+Warnings such as “No asset content representation found” in the Output are harmless. Roblox asks for a newer format first and then loads the picture.
 
 The files before this are in `assets/.local/Release/old/1231b`.
 
