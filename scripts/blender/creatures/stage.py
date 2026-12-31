@@ -58,7 +58,8 @@ def main():
     data, sheets, trial = [], {}, "--trial" in sys.argv
     files, ready = {f.stem: f for f in sorted((LOCAL / "models").glob("*.json"))}, []
     for n in sorted(whole.wholes()):
-        files.pop(n, None)                                       # the whole character is only for the gate
+        if n not in whole.SINGLE:
+            files.pop(n, None)                                   # the whole character is only for the gate
         good, _, why, _ = gate.state("Creatures", n)
         pieces = [p for p, *_ in whole.parts(n)]
         if good == "PASS" or trial:

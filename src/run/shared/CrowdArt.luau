@@ -16,7 +16,13 @@ local PERSON = { -- the same numbers as in scripts/blender/creatures/people.py
 	ShinL = { parent = "LegL", at = V(0.56, 1.22, 0) },
 	ShinR = { parent = "LegR", at = V(-0.56, 1.22, 0) },
 }
+local COOKIE = table.clone(PERSON) :: any -- its elbows and knees sit further out, and it can lie there in pieces
+COOKIE.ForeL, COOKIE.ForeR = { parent = "ArmL", at = V(1.96, 3.23, 0) }, { parent = "ArmR", at = V(-1.96, 3.23, 0) }
+COOKIE.ShinL, COOKIE.ShinR = { parent = "LegL", at = V(0.94, 1.19, 0) }, { parent = "LegR", at = V(-0.94, 1.19, 0) }
+COOKIE.Pieces = { at = V(0, 0, 0) }
 local LIMBS = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR", "ShinL", "ShinR" }
+local CRUMBS = table.clone(LIMBS)
+table.insert(CRUMBS, "Pieces")
 
 local function figure(skin: string, shirt: string, trousers: string): any
 	local function box(x: number, y: number, w: number, h: number, d: number, color: string, z: number?)
@@ -27,6 +33,10 @@ local function figure(skin: string, shirt: string, trousers: string): any
 		ArmL = box(1.2, 3.3, 0.6, 1.1, 0.6, shirt), ArmR = box(-1.2, 3.3, 0.6, 1.1, 0.6, shirt), ForeL = box(1.33, 2.2, 0.5, 1.3, 0.5, skin), ForeR = box(-1.33, 2.2, 0.5, 1.3, 0.5, skin),
 		LegL = box(0.52, 1.75, 0.7, 1.1, 0.7, trousers), LegR = box(-0.52, 1.75, 0.7, 1.1, 0.7, trousers), ShinL = box(0.56, 0.6, 0.6, 1.2, 1.1, trousers, 0.15), ShinR = box(-0.56, 0.6, 0.6, 1.2, 1.1, trousers, 0.15),
 	}
+end
+local function crumbs(plain: any): any -- without the models it only falls into its own limbs
+	plain.Pieces = {}
+	return plain
 end
 
 local function one(x: number, y: number, z: number, w: number, h: number, d: number, color: string)
@@ -179,12 +189,12 @@ return {
 		style = { warn = 0.6, arms = -1.3, bend = -0.2, hunch = 0.05, loll = 0.35, limp = 0.3, lunge = 1, stride = 0.6 },
 		sounds = { Caw = { "GooseHonk", 0.8, 120, 2 }, Spot = { "GooseHonk", 0.6, 110, 2 }, Attack = { "BoneThrow", 0.7, 90 }, Step = { "ZombieStep", 0.2, 34 } },
 	},
-	Gingerbread = { -- stand-in until it has a model. The line it draws and its crumbs are drawn by CreatureController.
-		rig = "Person", pace = 1.2, joints = PERSON, order = LIMBS, plain = figure("C07A3A", "B86E30", "C07A3A"),
+	Gingerbread = { -- The line it draws and its crumbs are drawn by CreatureController.
+		rig = "Person", pace = 1.2, joints = COOKIE, order = CRUMBS, plain = crumbs(figure("C07A3A", "B86E30", "C07A3A")),
 		style = { warn = 1.2, arms = -0.4, bend = -0.2, hunch = 0.15, loll = 0.05, limp = 0, lunge = 1, stride = 0.8 },
 		sounds = { Attack = { "ClownHorn", 0.8, 130 }, Crumble = { "FurnitureCrash", 0.6, 100 }, Whole = { "SlimeSquish", 0.5, 60 }, Step = { "ZombieStep", 0.25, 45 }, Idle = { "WizardMumble", 0.2, 45 } },
 	},
-	Gnome = { -- stand-in until it has a model. Knee high, and silent until it is seen.
+	Gnome = { -- Knee high, and silent until it is seen.
 		rig = "Person", pace = 0.9, order = { "Body", "Head", "LegL", "LegR" },
 		joints = { Body = { at = V(0, 0.6, 0) }, Head = { parent = "Body", at = V(0, 1.5, 0) }, LegL = { at = V(0.25, 0.6, 0) }, LegR = { at = V(-0.25, 0.6, 0) } },
 		plain = {
@@ -195,13 +205,14 @@ return {
 		style = { warn = 0.6, arms = 0, bend = 0, hunch = 0.1, loll = 0, limp = 0, lunge = 0.6, stride = 0.4 },
 		sounds = { Giggle = { "DoubleGiggle", 0.7, 70 }, Rustle = { "SlimeSquish", 0.25, 30 } },
 	},
-	Tornado = { -- stand-in until it has a model. CreatureController spins it.
-		rig = "Person", pace = 1, order = { "Body", "Mid", "Top" },
-		joints = { Body = { at = V(0, 1, 0) }, Mid = { parent = "Body", at = V(0, 3.5, 0) }, Top = { parent = "Mid", at = V(0, 6, 0) } },
+	Tornado = { -- Three bands that CreatureController spins, and a face that looks ahead.
+		rig = "Person", pace = 1, order = { "Body", "Mid", "Top", "Face" },
+		joints = { Body = { at = V(0, 1, 0) }, Mid = { at = V(0, 3.5, 0) }, Top = { at = V(0, 6, 0) }, Face = { at = V(0, 4.4, 0) } },
 		plain = {
 			Body = { one(0, 0.6, 0, 1.4, 1.2, 1.4, "B8C4CC"), one(0.3, 1.8, 0, 2.2, 1.2, 2.2, "C9D3DA") },
 			Mid = { one(-0.3, 3.2, 0, 3.2, 1.4, 3.2, "B8C4CC"), one(0.3, 4.8, 0, 4.2, 1.6, 4.2, "C9D3DA") },
 			Top = { one(-0.2, 6.6, 0, 5, 1.8, 5, "B8C4CC"), one(2.6, 6, 0, 0.7, 0.4, 0.9, "7A4B2A") },
+			Face = { one(0.7, 6, 2.9, 0.9, 1, 0.4, "F4F9FF"), one(-0.7, 6, 2.9, 0.9, 1, 0.4, "F4F9FF") },
 		},
 		style = { warn = 1, arms = 0, bend = 0, hunch = 0, loll = 0, limp = 0, lunge = 1, stride = 0 },
 		sounds = { Idle = { "GhostWail", 0.3, 90 } },

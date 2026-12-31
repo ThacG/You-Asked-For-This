@@ -24,7 +24,7 @@ ProblemService.Hit = nil :: ((Player, number, string) -> ())? -- set by Contract
 
 -- A bubble, in map space. Somebody or something may be in it.
 type Bubble = { part: BasePart, x: number, z: number, dx: number, dz: number, over: number, high: number, player: Player?, loot: number?, floor: number }
-type Job = { bubbles: { Bubble }, popped: { [any]: number }, floor: Grid.Floor?, candles: { [Player]: Candles.Candle }, at: number?, waxAt: number?, twists: { string }, seed: number, spots: { Vector3 }, random: Random, openAt: number?, done: { [string]: number }, caught: { [Player]: boolean }, tag: Bonds.Tag?, pact: Bonds.Pact?, loose: { [number]: boolean }, ties: { [Player]: Bonds.Tie } }
+type Job = { bubbles: { Bubble }, horns: { Vector3 }?, popped: { [any]: number }, floor: Grid.Floor?, candles: { [Player]: Candles.Candle }, at: number?, waxAt: number?, twists: { string }, seed: number, spots: { Vector3 }, random: Random, openAt: number?, done: { [string]: number }, caught: { [Player]: boolean }, tag: Bonds.Tag?, pact: Bonds.Pact?, loose: { [number]: boolean }, ties: { [Player]: Bonds.Tie } }
 local job: Job?
 
 -- Sheltered: in the tomb of the desert, far away from everything that happens on the map.
@@ -376,7 +376,22 @@ local function blow(now: Job, clock: number)
 	if #now.bubbles >= rules.most or #now.spots == 0 then
 		return
 	end
-	local spot = now.spots[now.random:NextInteger(1, #now.spots)]
+	local horns = now.horns
+	if not horns then -- three old music boxes blow most of them, so that people see where they come from
+		local found: { Vector3 }, words = {}, {}
+		for i = 1, #now.spots do
+			local spot = now.spots[(i * 7 + now.seed) % #now.spots + 1]
+			if #found < 3 and not table.find(found, spot) and inMap(now, spot.X, spot.Z) then
+				local at = now.map.place(Vector3.new(spot.X, 0, spot.Z)).Position
+				table.insert(found, spot)
+				table.insert(words, string.format("%.1f,%.1f,%.1f", at.X, Floor.at(at + Vector3.yAxis * 3), at.Z))
+			end
+		end
+		horns, now.horns = found, found
+		now.map.folder:SetAttribute("BubbleHorns", table.concat(words, ";"))
+	end
+	local from = if #horns > 0 and now.random:NextNumber() < 0.6 then horns else now.spots
+	local spot = from[now.random:NextInteger(1, #from)]
 	if not inMap(now, spot.X, spot.Z) then
 		return
 	end

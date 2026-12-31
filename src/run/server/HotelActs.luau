@@ -24,7 +24,7 @@ local BRASS, WOOD, MINT, TEAL = Color3.fromHex("B68A47"), Color3.fromHex("663727
 local PATIENCE = 0.6 -- seconds between two presses of anything by the same player
 
 type Key = { mark: string, part: BasePart, wall: CFrame, home: boolean }
-type Door = { index: number, rect: any, leaf: BasePart, out: Vector3, shut: boolean }
+type Door = { index: number, rect: any, leaf: BasePart, out: Vector3, shut: boolean, buttons: { ProximityPrompt } }
 type State = {
 	rules: Lift.Rules, house: Guests.House, doors: { Hotel.Door }, frames: { [number]: CFrame }, gates: { BasePart }, sign: Folder, from: number,
 	keys: { [string]: Key }, locks: { Door }, held: { [Player]: Vector3 }, last: number?, pressed: { [Player]: number }, hunters: { any },
@@ -459,6 +459,9 @@ return function(tools: any): { [string]: any }
 			pockets(state, player)
 			lock.leaf.CanCollide, lock.leaf.CanQuery = false, false
 			lock.leaf:SetAttribute("Open", true)
+			for _, button in lock.buttons do
+				button.Enabled = false
+			end
 			unlock(now, lock)
 			local box = now.map.plan.rooms[now.map.plan.locks[lock.index].room].box
 			local rect = lock.rect
@@ -487,12 +490,13 @@ return function(tools: any): { [string]: any }
 			leaf:SetAttribute("Out", now.map.place(out).Position - now.map.place(Vector3.zero).Position)
 			CollectionService:AddTag(leaf, "HotelLeaf")
 			local world = leaf:GetAttribute("Out") :: Vector3
-			local one: Door = { index = i, rect = lock, leaf = leaf, out = world, shut = true }
+			local one: Door = { index = i, rect = lock, leaf = leaf, out = world, shut = true, buttons = {} }
 			table.insert(state.locks, one)
 			SmashService.Wall(lock, true)
 			local front = leaf.Position + world * 1.2
 			local knock, knockAt = prompt(leaf, front, "Guest room", "Knock", Guests.Knock, 8)
 			local unlockIt, unlockAt = prompt(leaf, front + Vector3.yAxis * 0.1, "Guest room", "Unlock", 0.4, 8, Enum.KeyCode.F)
+			one.buttons = { knock, unlockIt }
 			for button, open in { [knock] = false, [unlockIt] = true } do
 				button.Triggered:Connect(function(player)
 					if now.hotel == state then

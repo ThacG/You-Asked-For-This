@@ -85,7 +85,7 @@ for i, full in enumerate(names):
         me.uv_layers.new(name="UV").data.foreach_set("uv", np.stack([z[s][:, 6], 1-z[s][:, 7]], 1).astype("f").ravel())
         me.polygons.foreach_set("use_smooth", [True]*len(me.polygons))
         me.normals_split_custom_set(k.tolist())
-        me.materials.append(mat(s, e.get("sheet")))
+        me.materials.append(mat(s.split("@")[0], e["parts"][s].get("sheet") or e.get("sheet")))
         o = bpy.data.objects.new(n+s, me)
         o.location = shift
         sc.collection.objects.link(o)

@@ -10,7 +10,7 @@ local Hotel = {}
 -- ends behind and at the front, and past is how far the gate reaches. front: where somebody stands who calls it from outside.
 export type Cabin = { half: number, back: number, gate: number, past: number, front: number }
 Hotel.Cabins = {
-	Hall = { half = Lift.Reach, back = -Lift.Reach, gate = Lift.Reach, past = Lift.Reach + 2.6, front = 14 }, -- the brass lift, 12 by 12 inside
+	Hall = { half = 6, back = -6, gate = 6.4, past = 8.4, front = 14 }, -- the brass lift, 12 by 12 inside, its gate at 7
 	Door = { half = 4.5, back = -1.5, gate = 1.2, past = 3, front = 6 }, -- its small sisters
 } :: { [string]: Cabin }
 

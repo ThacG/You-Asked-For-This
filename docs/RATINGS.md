@@ -18,8 +18,8 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 22 | 7.5 | 11 | 2 | 0 |
-| [Characters](#characters) | 63 | 8.3 | 62 | 0 | 0 |
-| [Models](#models) | 929 | 7.5 | 433 | 80 | 37 |
+| [Characters](#characters) | 73 | 8.3 | 72 | 0 | 0 |
+| [Models](#models) | 954 | 7.5 | 452 | 80 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -76,13 +76,17 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **7.7** | Tiger | Flush stripes still break into angular islands on the legs and tail, and the brows still look tense. | gate |
+| **8** | Bubble Horn | Bubbles are opaque pearls and few | gate |
 | **8** | Cat | Thac's pick, moves like a cat | first look |
 | **8** | Chicken | the first character, a face you remember | first look |
 | **8** | Clown | colourful and creepy | first look |
 | **8** | Dinosaur | scary now, helmet and armour. Thac liked it. | first look |
 | **8** | Dragon | wings, tie and glasses | first look |
+| **8** | Gingerbread | Back and sides lack the mottled crust, limb slabs overlap at the shoulder | gate |
+| **8** | Gingerbread Pieces | Fractures are straight walls | gate |
 | **8** | Gorilla | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. The tools on the belt can hardly be seen and the chest is flatter. | gate |
 | **8** | Mummy | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Mouth is nearly covered, head is upright and there are fewer loose ends. | gate |
+| **8** | Party Gift | Dots are ten-sided, ribbon has no stitched edge, few dots | gate |
 | **8** | Pirate | full of detail | first look |
 | **8** | Robot | good parts, the sad screen | first look |
 | **8** | Skeleton | good bones and face | first look |
@@ -96,6 +100,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.2** | Alien | The suit is slimmer and shows less quilting than in the picture | gate |
 | **8.2** | Balloon | The shared half-open eyes lose the peaceful closed-eye expression. | gate |
 | **8.2** | Rabbit | The body has no single hairs and the ears have straight edges | gate |
+| **8.2** | Tornado | Ends of loose strands are cut sharply, and the top is a flat lid from above | gate |
 | **8.2** | Yeti | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fur locks are coarse and the scarf has no knitted stitches. | gate |
 | **8.2** | Zombie | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is spiky and the shirt is cleaner than in the picture. | gate |
 | **8.3** | Bear | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. The bib has no folds. | gate |
@@ -104,16 +109,19 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.3** | Diamond | The facets are plain colours without the glassy depth of the picture | gate |
 | **8.3** | Duck | The chest feathers end in points and the wings are smaller than in the picture | gate |
 | **8.3** | Ghost | The folds are shallow and the arms hang straighter than in the picture | gate |
+| **8.3** | Gnome | Hat has less wear than the picture | gate |
 | **8.3** | Loafer | The fur reads shorter and curlier than the long brushed coat in the picture. | gate |
 | **8.3** | Ninja | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. No quilting on the jacket. | gate |
 | **8.3** | Penguin | The tailcoat only shows from the side and the back | gate |
 | **8.3** | Pig | The coat shows no single hairs and the ears are more open than in the picture | gate |
+| **8.3** | Pumpkin | Rind has little speckling | gate |
 | **8.3** | Slime | The curl on top is smaller, and the drips and bubbles hardly show | gate |
 | **8.3** | Taco | The meat is hidden by the lettuce and the cheese shreds are few | gate |
 | **8.3** | Toilet | The bath mat is knobbly instead of shaggy and the bubbles are not clear | gate |
 | **8.3** | Werewolf | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Stands upright instead of hunched. | gate |
 | **8.4** | Banana | The bend is hidden from the front, the peel tips are blunter than drawn | gate |
 | **8.4** | Bees | The wings are plain white and not clear like glass | gate |
+| **8.4** | Birthday Hat | Drips are short | gate |
 | **8.4** | Cake | The jam is thinner and the sponge smoother than drawn, and the eyes sit lower because their joint is fixed | gate |
 | **8.4** | Capybara | The fur lies in coarse locks and the muzzle is rounder than in the picture | gate |
 | **8.4** | Coffee | Steam is solid, the splash is stubbier than drawn and the cup has no dents | gate |
@@ -125,8 +133,10 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.4** | Magnet | The lower screws are hard to distinguish among the attached objects. | gate |
 | **8.4** | Pizza | The drips are thicker and the browning of the cheese is weaker than drawn | gate |
 | **8.4** | Snake | The coils are wider and less even than the neat ring in the picture | gate |
+| **8.4** | Train | Smoke is one lump and the face is dark wood | gate |
 | **8.5** | Cheese | The bite at the thin end is seen from the side more than from the front, and the rind is straighter than in the picture | gate |
 | **8.5** | Kaiju | Thac's pick, strong outline and crystals | first look |
+| **8.5** | Piano | Pale grain is broader than the worn paint of the picture | gate |
 | **8.5** | Shark | The snout is wider than in the picture and the collar is thin | gate |
 | **8.6** | Brainrot | The flakes on the crust are few and a little regular | gate |
 | **8.6** | Dog | The tail is slimmer than in the picture and the locks are coarse | gate |
@@ -297,6 +307,19 @@ Average 7.8
 | **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure |
 | **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud |
 | **8.4** | Circus Treasure |
+
+### Hotel
+
+Average 8.0
+
+| Mark | Models |
+| ---: | --- |
+| **7** | Chandelier Rope, Fabric Lamp |
+| **7.6** | Lift Hand, Revolving Door, Brass Palm |
+| **7.8** | Curved Stairs |
+| **8** | Brass Lift, Lift Door, Chandelier, Reception Long, Guest Leaf, Quilt Bed, Tall Wardrobe, Silver Trolley, Velvet Chair, Marble Hearth, Mini Bar |
+| **8.4** | Lift Gate, Key Wall, Guest Door, Luggage Trolley, Cleaning Cart, Hotel Piano, Suitcase Stack |
+| **8.6** | Night Table |
 
 ### Arctic
 

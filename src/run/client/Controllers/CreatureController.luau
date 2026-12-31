@@ -56,6 +56,11 @@ local function dress(kind: string, scale: number): ({ Piece }, any)
 	return pieces, look
 end
 
+-- Is there a model of it lying there in pieces?
+local function broken(animal: any): boolean
+	return animal.kind == "Gingerbread" and animal.pieces[#animal.pieces].joint == "Pieces"
+end
+
 -- The torch on its helmet shows where it looks. Warm while it searches, red once it is after somebody.
 local WARM, ANGRY = Color3.fromHex("FFE2A0"), Color3.fromHex("FF3B2A")
 local ATTACKS = { Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Rest = true, Won = true } :: { [string]: boolean }
@@ -762,7 +767,7 @@ local function draw(animal: Animal, dt: number)
 			end
 		end
 		if mode == "Melted" or mode == "Crumbs" then -- a puddle with a hat in it, or a heap of crumbs
-			goals.tall = 0.22
+			goals.tall = if broken(animal) then 1 else 0.22
 		end
 		for key, value in goals do
 			local now = pose[key] or value
@@ -781,11 +786,19 @@ local function draw(animal: Animal, dt: number)
 		bend.Ball = CFrame.Angles(animal.phase, 0, 0)
 	elseif animal.kind == "Tornado" then -- every ring turns at its own pace, slowly with reduced effects
 		local spin = animal.clock * (if Ui.calm() then 1.5 else 6)
-		bend.Body, bend.Mid, bend.Top = CFrame.Angles(0, spin, 0), CFrame.Angles(0, -spin * 0.4, 0), CFrame.Angles(0, -spin * 0.25, 0)
+		bend.Body, bend.Mid, bend.Top = CFrame.Angles(0, spin, 0), CFrame.Angles(0, spin * 0.6, 0), CFrame.Angles(0, spin * 0.35, 0)
+		bend.Face = CFrame.Angles(if ATTACKS[mode] then 0.16 else 0.04 * math.sin(animal.clock * 1.7), 0.06 * math.sin(animal.clock * 1.1), 0)
 	elseif animal.kind == "Gingerbread" and mode == "Crumbs" then -- in pieces, which creep back together
-		local apart = math.clamp((12 - (animal.clock - animal.since)) / 10, 0, 1) * 2.5
+		local apart = math.clamp((12 - (animal.clock - animal.since)) / (if broken(animal) then 2 else 10), 0, 1) * 2.5
 		for i, joint in { "Head", "ArmL", "ArmR", "LegL", "LegR" } do
 			bend[joint] = CFrame.new(math.sin(i * 2.4) * apart, 0, math.cos(i * 2.4) * apart)
+		end
+	end
+	if animal.kind == "Gingerbread" then
+		local lies = mode == "Crumbs" and broken(animal) and animal.clock - animal.since < 10
+		hidden = hidden or {}
+		for _, joint in animal.art.order do
+			hidden[joint] = (joint == "Pieces") ~= lies
 		end
 	end
 	local placed = CreatureArt.solve(animal.kind, bend)

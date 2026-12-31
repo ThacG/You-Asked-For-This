@@ -14,6 +14,7 @@ local Candles = require(game:GetService("ReplicatedStorage"):WaitForChild("Run")
 local Fx = require(Client:WaitForChild("Fx"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Props = require(Client:WaitForChild("Props"))
 local Problems = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Problems"))
 local RunText = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunText"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -177,9 +178,41 @@ local function candleFor(head: BasePart, lit: boolean): Model
 		part.Parent = model
 		return part
 	end
-	piece(Vector3.new(0.25, 0.9, 0.25), 0.45, "FF6FA5", Enum.Material.SmoothPlastic)
-	if lit then
-		local flame = piece(Vector3.new(0.2, 0.4, 0.2), 1.15, "FFC933", Enum.Material.Neon)
+	-- The hat: a hoop over the ears with a candle on top. Its flame is a part of its own.
+	-- It goes around the hair as well, within reason, so that the candle always stands on top.
+	local wide, top = head.Size.X, head.Size.Y / 2
+	for _, worn in (head.Parent :: Instance):GetChildren() do
+		local handle = worn:IsA("Accessory") and worn:FindFirstChild("Handle") :: BasePart?
+		local hangs = handle and handle:FindFirstChild("HairAttachment")
+		if handle and hangs then
+			local at = head.CFrame:ToObjectSpace(handle.CFrame)
+			wide = math.max(wide, math.min(handle.Size.X * 0.92, head.Size.X * 1.7))
+			top = math.max(top, math.min(at.Y + handle.Size.Y / 2, head.Size.Y * 1.05))
+		end
+	end
+	local hat = Props.make("BirthdayHat", math.clamp(wide / 1.62, 0.5, 3), Color3.fromHex("FF6FA5"))
+	local flame: BasePart?
+	if #hat.pieces > 1 then
+		Props.put(hat, head.CFrame * CFrame.new(0, top - 1.62 * hat.scale, 0) * CFrame.Angles(0, math.pi, 0))
+		for _, one in hat.pieces do
+			local part = one.part
+			local glows = string.find((part:GetAttribute("Surface") or "") :: string, "^Glow") ~= nil
+			if glows and not lit then
+				part:Destroy()
+				continue
+			end
+			part.Anchored, part.Massless = false, true
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0, weld.Part1, weld.Parent = head, part, part
+			part.Parent = model
+			flame = if glows then part else flame
+		end
+	else -- stand-in when the models are not in the place
+		Props.drop(hat)
+		piece(Vector3.new(0.25, 0.9, 0.25), 0.45, "FF6FA5", Enum.Material.SmoothPlastic)
+		flame = if lit then piece(Vector3.new(0.2, 0.4, 0.2), 1.15, "FFC933", Enum.Material.Neon) else nil
+	end
+	if flame then
 		local light = Instance.new("PointLight")
 		light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC933"), 7, 0.7, false, flame
 	end
@@ -208,6 +241,30 @@ local function birthday()
 		if not who.Parent then
 			model:Destroy()
 			candles[who], burning[who] = nil, nil
+		end
+	end
+end
+
+-- The old music boxes that blow the bubbles. The server says where they stand.
+local horns: { Props.Prop } = {}
+local hornsOf: Instance?
+local function boxes(folder: Instance?)
+	local places = folder and folder:GetAttribute("BubbleHorns") :: string?
+	if hornsOf == folder or (folder and not places) then
+		return
+	end
+	for _, horn in horns do
+		Props.drop(horn)
+	end
+	table.clear(horns)
+	hornsOf = folder
+	for _, words in if places then string.split(places, ";") else {} do
+		local at = string.split(words, ",")
+		local x, y, z = tonumber(at[1]), tonumber(at[2]), tonumber(at[3])
+		if x and y and z then
+			local horn = Props.make("BubbleHorn", 1, Color3.fromHex("8CC7A6"))
+			Props.put(horn, CFrame.new(x, y, z) * CFrame.Angles(0, x + z, 0))
+			table.insert(horns, horn)
 		end
 	end
 end
@@ -405,6 +462,7 @@ local function draw(dt: number)
 	local folder = map()
 	bonds()
 	birthday()
+	boxes(folder)
 	show(folder)
 	flood(folder, dt)
 	gust(folder)

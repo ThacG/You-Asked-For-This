@@ -263,6 +263,24 @@ return function(Lift: any, Guests: any, Hotel: any, maze: any, Furniture: any, G
 			end
 		end
 	end
+	-- Wherever you can stand in a cabin, you ride along.
+	for kind, model in { Hall = "BrassLift", Door = "LiftDoor" } do
+		local cabin, body = Hotel.Cabins[kind], 0.9
+		local left: string?
+		for x = 1 - Furniture[model].w / 2, Furniture[model].w / 2 - 1, 0.25 do
+			for z = cabin.back - 1, cabin.gate, 0.25 do
+				local free = true
+				for _, solid in Furniture[model].solids do
+					local low = solid[2] - solid[5] / 2
+					free = free and (low > 5 or math.abs(x - solid[1]) >= solid[4] / 2 + body or math.abs(z - solid[3]) >= solid[6] / 2 + body)
+				end
+				if free and Hotel.where(kind, x, z) ~= "Cabin" then
+					left = `{x}, {z}`
+				end
+			end
+		end
+		check(`{model} takes everybody along, not at {left}`, left == nil)
+	end
 	for name, row in Furniture do
 		if name == "LiftDoor" or name == "CurvedStairs" then
 			check(`{name} is there for good`, row.class == "Fixed")

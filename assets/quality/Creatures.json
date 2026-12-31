@@ -1569,6 +1569,479 @@
     }
    ],
    "most": 8000
+  },
+  "Gingerbread": {
+   "picture": "Concept_Monsters5_A.png",
+   "box": [
+    0.115,
+    0,
+    0.28,
+    0.305
+   ],
+   "turn": 15,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Back and sides lack the mottled baked crust. Shoulder seams show in stride."
+     ],
+     "stamp": "c0e0ce15767e"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Back and sides lack the mottled crust, limb slabs overlap at the shoulder"
+     ],
+     "stamp": "956f790bf02d"
+    }
+   ]
+  },
+  "Gingerbread_Pieces": {
+   "picture": "Concept_Targets3_A.png",
+   "box": [
+    0.844,
+    0.63,
+    1,
+    0.92
+   ],
+   "turn": 15,
+   "height": 12,
+   "class": "small",
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Fractures have straight walls and regular flecks instead of a porous centre."
+     ],
+     "stamp": "1bd620633a26"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Fractures are straight walls"
+     ],
+     "stamp": "d1ff98786fdd"
+    }
+   ]
+  },
+  "Gnome": {
+   "picture": "Concept_Monsters5_A.png",
+   "box": [
+    0.12,
+    0.31,
+    0.27,
+    0.636
+   ],
+   "turn": 15,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Beard tips still look pointed and the hat and boots have less wear than the picture."
+     ],
+     "stamp": "c3602290decd"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Hat has less wear than the picture"
+     ],
+     "stamp": "2b18eae012d4"
+    }
+   ]
+  },
+  "Tornado": {
+   "picture": "Concept_Monsters5_A.png",
+   "box": [
+    0.023,
+    0.64,
+    0.27,
+    1
+   ],
+   "turn": 15,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "Wind bands look rigid. Mailbox flap may graze the cloud pad at some spin angles."
+     ],
+     "stamp": "fa036ed9c981"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Ends of loose strands are cut sharply, and the top is a flat lid from above"
+     ],
+     "stamp": "9a196aa326d3"
+    }
+   ]
+  },
+  "Pumpkin": {
+   "picture": "Concept_Targets3_A.png",
+   "box": [
+    0,
+    0.1,
+    0.17,
+    0.45
+   ],
+   "turn": 15,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Rind has very little speckling and the glow narrows at oblique angles."
+     ],
+     "stamp": "3247fba64b6b"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Rind has little speckling"
+     ],
+     "stamp": "0adb5374dd87"
+    }
+   ]
+  },
+  "Piano": {
+   "picture": "Concept_Targets3_A.png",
+   "box": [
+    0.31,
+    0.1,
+    0.5,
+    0.45
+   ],
+   "turn": 15,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Broad pale grain overwhelms the subtle worn paint. Wheels read thin from the front."
+     ],
+     "stamp": "b26b63efa828"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Pale grain is broader than the worn paint of the picture"
+     ],
+     "stamp": "904f0852d11d"
+    }
+   ]
+  },
+  "Train": {
+   "picture": "Concept_Targets3_A.png",
+   "box": [
+    0.66,
+    0.015,
+    0.84,
+    0.46
+   ],
+   "turn": 15,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Smoke clumps blend together and the face grain is strong at game scale."
+     ],
+     "stamp": "12e3c0f765b0"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Smoke is one lump and the face is dark wood"
+     ],
+     "stamp": "94b878e85d13"
+    }
+   ]
+  },
+  "BirthdayHat": {
+   "picture": "Concept_Targets3_A.png",
+   "box": [
+    0.55,
+    0.57,
+    0.68,
+    0.92
+   ],
+   "turn": 15,
+   "height": 12,
+   "class": "small",
+   "most": 1500,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Drips are short and the rear hoop lacks the front trim."
+     ],
+     "stamp": "97f2bee4be8a"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Drips are short"
+     ],
+     "stamp": "44fd4eb2dbaa"
+    }
+   ]
+  },
+  "BubbleHorn": {
+   "picture": "Concept_Targets3_A.png",
+   "box": [
+    0.37,
+    0.52,
+    0.55,
+    0.94
+   ],
+   "turn": 15,
+   "height": 12,
+   "class": "small",
+   "most": 1500,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "The bubbles look metallic and the back panel is plain."
+     ],
+     "stamp": "54fec9024a8f"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Bubbles are opaque pearls"
+     ],
+     "stamp": "8e6ee959523c"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Bubbles are opaque pearls and few"
+     ],
+     "stamp": "813fb5d58b93"
+    }
+   ]
+  },
+  "PartyGift": {
+   "picture": "Concept_Targets3_A.png",
+   "box": [
+    0.68,
+    0.61,
+    0.84,
+    0.92
+   ],
+   "turn": 15,
+   "height": 12,
+   "class": "small",
+   "most": 1500,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Clean paper lacks the scuffs and small stitched edges of the reference ribbon."
+     ],
+     "stamp": "4ec98c5629a9"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Ribbon has no stitched edge"
+     ],
+     "stamp": "b9f686039dcc"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Dots are ten-sided, ribbon has no stitched edge, few dots"
+     ],
+     "stamp": "529db4ccfee7"
+    }
+   ]
   }
  }
 }

@@ -32,6 +32,14 @@ OPEN = {"Dog": (.8, 3.45, 2.3), "Pig": (.5, 3, 2.34), "Rabbit": (.9, 2.94, 2.12)
 def parts(name):
     """[(piece, matrix, offset)] in studs, Z up, front -Y."""
     I = np.eye(3)
+    if name in SINGLE:
+        return [(name, I, (0, 0, 0))]
+    wave = {"Gingerbread": PERSON, "Gnome": ("Body", "Head", "LegL", "LegR"),
+            "Tornado": ("Body", "Mid", "Top", "Face")}
+    if name in wave:
+        return [(name+"_"+k, I, (0, 0, 0)) for k in wave[name]]
+    if name in ("Pumpkin", "Piano", "Train"):
+        return [(name+"_"+k, I, (0, 0, 0)) for k in ("Body", "Eyes", "Lids", "WingL", "WingR", "LegL", "LegR")]
     if name in ("Teacher", "Scarecrow", "Crow"):
         return [(name+"_"+k, I, (0, 0, 0)) for k in (("Body", "WingL", "WingR") if name == "Crow" else PERSON)]
     if name in THINGS:
@@ -81,14 +89,14 @@ def save(name, baked):
             a = a.copy()
             a[:, :3] = (a[:, :3]+np.array(head["parts"][slot]["centre"], "f")) @ M.T + np.array([move[0], move[2], -move[1]], "f")
             a[:, 3:6] = a[:, 3:6] @ M.T
-            rows.setdefault(slot, []).append(a)
+            rows.setdefault(f"{slot}@{head['sheet']}" if baked and head.get("sheet") else slot, []).append(a)      # its pieces can lie on different sheets
     ent, blob = {"parts": {}, "whole": True}, {}
     for slot, r in rows.items():
         a = np.concatenate(r)
         lo, hi = a[:, :3].min(0), a[:, :3].max(0)
         a[:, :3] -= (lo+hi)/2
         blob[slot] = a
-        ent["parts"][slot] = {"tris": len(a)//3, "centre": [round(float(v), 4) for v in (lo+hi)/2], "size": [round(float(v), 4) for v in hi-lo]}
+        ent["parts"][slot] = {**({"sheet": slot.split("@")[1]} if "@" in slot else {}), "tris": len(a)//3, "centre": [round(float(v), 4) for v in (lo+hi)/2], "size": [round(float(v), 4) for v in hi-lo]}
         tris += len(a)//3
     c = np.array([p["centre"] for p in ent["parts"].values()])
     z = np.array([p["size"] for p in ent["parts"].values()])
@@ -100,8 +108,13 @@ def save(name, baked):
     return tris, ent["size"]
 
 
+SINGLE = {"BirthdayHat", "BubbleHorn", "PartyGift", "Gingerbread_Pieces"}
+
+
 def write(names):
     for n in names:
+        if n in SINGLE:  # Never overwrite a standalone export with a composite.
+            continue
         tris, size = save(n, False)
         need = [p for p, *_ in parts(n)]
         ready = [p for p in need if (LOCAL / f"baked/models/{p}.json").exists()]

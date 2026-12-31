@@ -104,7 +104,7 @@ end
 local function key(part: Instance)
 	if part:IsA("BasePart") and map and part:IsDescendantOf(map) then
 		keys[part] = { at = part.CFrame, gui = painted(part, part:GetAttribute("Mark") :: string, 0.5) }
-		follow(part:GetPropertyChangedSignal("Position"), function()
+		follow(part:GetPropertyChangedSignal("CFrame"), function()
 			local one = keys[part]
 			if one and (part.Position - one.at.Position).Magnitude > 0.5 then
 				one.at = part.CFrame -- it was dropped somewhere else
