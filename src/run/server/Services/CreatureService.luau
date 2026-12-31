@@ -47,7 +47,10 @@ local CLATTER = 70 -- how far a dropped item is heard
 type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, stolen: number?, arms: { number }?, sack: { { id: number, at: number } }?, struck: boolean? } -- sack: Santa's. arms: what an octopus holds. stolen: what a goose has in its beak
 type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean?, pace: number?, sight: number?, loud: number? } -- the last three are factors, see Problems
 type Size = Sizes.Size -- from Fit and Sizes
-type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, lamps: Folder?, twists: Twists, hunt: { sight: number, pace: number }, haze: number? } -- hunt: from Lands, for open ground. haze: see Haze
+-- What a place without air does to whatever lives there, see MoonActs. hush: no noise from here carries. track: where somebody's trail leads
+-- a monster that has nothing better to do. bound: how high one is after having come this far.
+type Moon = { hush: (number, number) -> boolean, track: (Brain.Mind) -> Grid.Point?, bound: (number) -> number }
+type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, lamps: Folder?, twists: Twists, hunt: { sight: number, pace: number }, haze: number?, moon: Moon? } -- hunt: from Lands, for open ground. haze: see Haze
 local scene: Scene?
 -- Every monster that can hunt, and everything that can be caught: its brain, how high its bubble floats. Sizes are in Fit.
 local TARGETS = { Chicken = { brain = Chicken, tall = 4.4 }, Cat = { brain = Cat, tall = 5.2 } } :: { [string]: { brain: any, tall: number } }
@@ -79,7 +82,13 @@ end
 
 local function show(now: Scene, animal: Animal)
 	local mind = animal.mind
-	local at = now.map.place(Vector3.new(mind.x, HEIGHT + (mind.high or 0) + (mind.over or 0), mind.z))
+	local hop = 0
+	if now.moon then
+		mind.far = (mind.far or 0) + math.min(4, math.sqrt((mind.x - (mind.wasX or mind.x)) ^ 2 + (mind.z - (mind.wasZ or mind.z)) ^ 2))
+		mind.wasX, mind.wasZ = mind.x, mind.z
+		hop = now.moon.bound(mind.far)
+	end
+	local at = now.map.place(Vector3.new(mind.x, HEIGHT + (mind.high or 0) + (mind.over or 0) + hop, mind.z))
 	local root = animal.model.PrimaryPart :: BasePart
 	root.CFrame = CFrame.lookAlong(at.Position, toWorld(math.sin(mind.yaw), math.cos(mind.yaw)))
 end
@@ -907,7 +916,7 @@ end
 
 -- A noise somewhere in the shop. Every creature in earshot hears it.
 function CreatureService.Noise(kind: string, position: Vector3, loud: number, by: any?)
-	if CreatureService.Alert then
+	if CreatureService.Alert and not (scene and scene.moon and scene.moon.hush(toMap(position))) then
 		CreatureService.Alert(loud)
 	end
 	if scene then
@@ -916,6 +925,13 @@ function CreatureService.Noise(kind: string, position: Vector3, loud: number, by
 			CreatureService.Trip(x, z, 5, 1, "Laser")
 		end
 		Stimuli.add(scene.noises, scene.now, kind, x, z, loud, by)
+	end
+end
+
+-- A place without air. It lasts as long as the scene does.
+function CreatureService.Airless(moon: Moon)
+	if scene then
+		scene.moon, scene.noises.hush = moon, moon.hush
 	end
 end
 
@@ -1248,6 +1264,15 @@ local function think(now: Scene, animal: Animal)
 		world.toys = animal.brain.toys(now.map.plan, Smash.Class, SmashService.Broken())
 	end
 	animal.brain.think(mind, world)
+	-- With nothing better to do, a hunter goes where the footprints lead.
+	if now.moon and animal ~= now.prey and not lies and not (mind.kind and mind.kind.own) and (mind.mode == "Roam" or mind.mode == "Wander" or mind.mode == "Search") then
+		local to = now.moon.track(mind)
+		if to and (mind.trail ~= to or mind.way ~= mind.trailWay or Brain.arrived(mind)) then
+			local pace = if mind.kind then (mind.kind.roam + mind.kind.run) / 2 else Dinosaur.legs(world.crew, world.depth or 1) * 0.75
+			Brain.follow(mind, Grid.path(world.floor, mind, to), pace)
+			mind.trail, mind.trailWay = to, mind.way
+		end
+	end
 	animal.model:SetAttribute("Mode", if mind.mode == "Eat" and not Brain.arrived(mind) then "Wander" else mind.mode)
 end
 

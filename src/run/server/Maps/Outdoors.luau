@@ -333,6 +333,16 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		Bowl.Build(shell, threshold, FEET, plan.volcano, block)
 	end
 
+	-- The walk plates of the moon. No print stays on them, see Open/Lunar.
+	for _, plate in if plan.moon then plan.moon.plates else {} do
+		local at = threshold * CFrame.new(-plate.x, FEET + math.max(0, plan.height(plate.x, plate.z)), plate.z)
+		if ShopDress.Has("WalkPlate") then
+			ShopDress.Put(shell, "WalkPlate", at, nil, true)
+		else
+			block(shell, "Plate", Vector3.new(plate.w - 0.4, 0.3, plate.d - 0.4), at * CFrame.new(0, 0.1, 0), Color3.fromHex("70747E"), { Material = Enum.Material.DiamondPlate, CanCollide = false, CanQuery = false })
+		end
+	end
+
 	-- The chocolate river, its bridges, the jellies and the caramel. CandyActs works them, CandyController draws them.
 	local sweets = if plan.river then SweetsBuild.build(group("Candy"), threshold, FEET, plan, place, block) else nil
 

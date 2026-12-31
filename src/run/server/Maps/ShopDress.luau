@@ -20,7 +20,7 @@ local HALF_TURN = math.pi
 local pieces: { [string]: { BasePart } } = {}
 function ShopDress.Load(): boolean
 	table.clear(pieces)
-	for _, set in { "ShopPieces", "OfficePieces", "SchoolPieces", "HospitalPieces", "PrisonPieces", "MansionPieces", "StationPieces", "ForestPieces", "BeachPieces", "MuseumPieces", "CircusPieces", "CastlePieces", "DesertPieces", "CavernPieces", "GraveyardPieces", "TownPieces", "FarmPieces", "KeepPieces", "ArcticPieces", "CandyPieces", "FairPieces", "HotelPieces", "FindPieces", "VolcanoPieces", "UnderwaterPieces" } do
+	for _, set in { "ShopPieces", "OfficePieces", "SchoolPieces", "HospitalPieces", "PrisonPieces", "MansionPieces", "StationPieces", "ForestPieces", "BeachPieces", "MuseumPieces", "CircusPieces", "CastlePieces", "DesertPieces", "CavernPieces", "GraveyardPieces", "TownPieces", "FarmPieces", "KeepPieces", "ArcticPieces", "CandyPieces", "FairPieces", "HotelPieces", "FindPieces", "VolcanoPieces", "UnderwaterPieces", "MoonPieces" } do
 		local folder = ReplicatedStorage:FindFirstChild(set)
 		for _, part in if folder then folder:GetChildren() else {} do
 			if part:IsA("BasePart") then

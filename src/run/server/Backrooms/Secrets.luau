@@ -420,7 +420,7 @@ local function bury(random: Random, plan: any, layout: any, row: Finds.Find, bef
 		local room = plan.rooms[random:NextInteger(1, #plan.rooms)]
 		local box = room.box
 		local x, z = box.x + random:NextInteger(-box.w / 4 + 2, box.w / 4 - 2) * layout.Step, box.z + random:NextInteger(-box.d / 4 + 2, box.d / 4 - 2) * layout.Step
-		if room.id ~= 1 and room.wide and not taken[room.id] and x * x + z * z >= Secrets.Away ^ 2 and before.foot[point(layout, x, z)] and free(lists, { x = x, z = z, w = 5, d = 5 }, 0) and dry(plan, x, z, 3) and (row.act ~= "Nest" or Volcano.terrace(z) == 4) then
+		if room.id ~= 1 and room.wide and not taken[room.id] and x * x + z * z >= Secrets.Away ^ 2 and before.foot[point(layout, x, z)] and free(lists, { x = x, z = z, w = 5, d = 5 }, 0) and dry(plan, x, z, 3) and (row.act ~= "Nest" or Volcano.terrace(z) == 4) and (row.act ~= "Golf" or x * x + z * z >= 150 ^ 2) then
 			local secret: Secret = { id = row.id, x = x, z = z, outX = 0, outZ = 1, room = room.id }
 			if before.foot[point(layout, x, z + STAND)] then
 				plan.loot = loot(plan, secret, {})
@@ -477,7 +477,7 @@ function Secrets.add(plan: any, layout: any, finds: { string }?, seed: number): 
 			continue
 		end
 		local random, before = Finds.dice(id .. "Place", seed), examine(plan, layout)
-		local secret = if row.act == "Dig" or row.act == "Aurora" or row.act == "Geyser" or row.act == "Nest" or row.act == "Whale" then bury(random, plan, layout, row, before, taken)
+		local secret = if row.act == "Dig" or row.act == "Aurora" or row.act == "Geyser" or row.act == "Nest" or row.act == "Whale" or row.act == "Shy" or row.act == "Golf" then bury(random, plan, layout, row, before, taken)
 			elseif row.act == "Lift" then press(random, plan, layout, row, before, taken)
 			elseif plan.pieces then zone(random, plan, layout, row, before, taken)
 			else chamber(random, plan, layout, row, before, taken)

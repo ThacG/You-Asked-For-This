@@ -6,7 +6,7 @@ local Grid = require(script.Parent.Creatures.Grid)
 local DepthMap = require(script.Parent.DepthMap)
 local Lock = {}
 Lock.Order = { "Keycards", "Generators", "Code", "Weight", "Bait" }
-local wild = { Beach = true, Desert = true, Forest = true, Graveyard = true, Farm = true, Castle = true, Arctic = true, Circus = true, Candyland = true, Volcano = true, Underwater = true } :: { [string]: boolean }
+local wild = { Beach = true, Desert = true, Forest = true, Graveyard = true, Farm = true, Castle = true, Arctic = true, Circus = true, Candyland = true, Volcano = true, Underwater = true, Moon = true } :: { [string]: boolean }
 
 function Lock.choose(seed: number, place: string, target: string, outside: boolean, force: string?): string?
 	if force == "Off" then

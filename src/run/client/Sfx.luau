@@ -16,6 +16,8 @@ end
 
 -- One fader per slider in front of the speakers, so that a sound that changes its own volume still obeys.
 local faders: { [string]: AudioFader } = {}
+local levels: { () -> () } = {}
+local muffle = 1 -- how much of the world is heard, see Sfx.quiet
 local function fader(channel: string): AudioFader
 	local known = faders[channel]
 	if known then
@@ -32,12 +34,23 @@ local function fader(channel: string): AudioFader
 	new.Parent = SoundService
 	local me = game:GetService("Players").LocalPlayer
 	local function level()
-		new.Volume = if channel == "Music" then 1 else Sfx.share(channel) -- the music is turned down where it is played
+		new.Volume = if channel == "Music" then 1 else Sfx.share(channel) * muffle -- the music is turned down where it is played
 	end
 	me:GetAttributeChangedSignal("Set" .. channel):Connect(level)
 	level()
+	table.insert(levels, level)
 	faders[channel] = new
 	return new
+end
+
+-- Everything but the music is heard only this much, where there is no air to carry it. 1 is normal.
+function Sfx.quiet(share: number)
+	if share ~= muffle then
+		muffle = share
+		for _, level in levels do
+			level()
+		end
+	end
 end
 
 -- channel: "Effects" (when left out), "Creatures" or "Music".
@@ -67,7 +80,7 @@ function Sfx.at(at: Vector3, file: string, volume: number, far: number, speed: n
 	voice:SetDistanceAttenuation({ [0] = 1, [far * 0.2] = 0.75, [far] = 0 })
 	voice.Parent = stand
 	local player, wire = Instance.new("AudioPlayer"), Instance.new("Wire")
-	player.Volume, player.PlaybackSpeed = volume * Sfx.share(channel), speed or 1
+	player.Volume, player.PlaybackSpeed = volume * Sfx.share(channel) * muffle, speed or 1
 	Art.hear(player, file)
 	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, voice, player
 	player.Parent = stand

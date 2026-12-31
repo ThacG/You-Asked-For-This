@@ -122,6 +122,7 @@ Furniture.Glows = {
 	NightTable = { "FFD9A0", 14, 0.8, 5 }, MarbleHearth = { "FF9A4A", 28, 1.4, 3, 3 }, ReceptionLong = { "FFDDA6", 20, 0.9, 7.5 },
 	CaneLamp = { "FFC9D8", 26, 1.3, 12 }, GumballMachine = { "FFE0A0", 12, 0.8, 8 }, SweetFactory = { "FFC36A", 40, 1.3, 10, 26 }, CandyCake = { "FFD58A", 30, 1, 20 },
 	PolarStation = { "FFC36A", 40, 1.2, 8, 13 }, ParcelCabin = { "FFC98A", 24, 1, 10, 6 }, CampRing = { "FFA85C", 30, 1.6, 3, 0 }, RadioMast = { "FF6A5A", 14, 0.8, 56, 0 },
+	LandingLamp = { "FFF0C8", 16, 0.9, 4, 0 }, MoonCrystals = { "9FEBFF", 16, 1 }, FreightRocket = { "FFD9A0", 28, 1, 9, 6 }, BaseDome = { "FFD9A0", 30, 1, 10, 0 },
 	WarningLamp = { "FFA040", 14, 0.9, 10, 0 }, CraterDrill = { "FFB060", 40, 1.1, 30, 14 }, ResearchHut = { "FFC98A", 26, 1, 8, 17 },
 	SeaDome = { "B8F0FF", 28, 1, 10, 17 }, DiverLamp = { "FFE8A0", 18, 1.1, 8 }, DivingBell = { "8FF0CC", 16, 1, 5 },
 } :: { [string]: { any } }
@@ -133,6 +134,7 @@ Furniture.Inside = {
 	KeepersShed = { { "KeepersBarrow", -14, -11, 25 }, { "GraveLantern", 15, -15, 0 }, { "StoneUrn", 15, -9, 0 }, { "StoneUrn", 11, -15.5, 0 }, { "LeafHeap", -13, 4, 90 } },
 	CaravanRed = { { "StarDrum", -8, -2.4, 0 }, { "JugglingPile", 8, -3, 0 } },
 	CaravanGreen = { { "StarDrum", 8, -2.4, 0 }, { "BalloonCrate", -8.6, -3.4, 0 } },
+	BaseDome = { { "OxygenTank", -12, -11.5, 0 }, { "StrapCrate", 12, -11.5, 0 } },
 	GingerHouse = { { "MarshmallowBench", -11, -15, 0 }, { "SweetJar", 14, -14, 0 }, { "WaferStack", 14, 10, 90 } },
 	BigIgloo = { { "FurSledge", -7.5, -4, 0 }, { "ParcelStack", 7, -9, 0 } },
 	SeaDome = { { "TreasureCrate", -14, -14, 0 }, { "DiverLamp", 15, -15, 0 }, { "TreasureCrate", 14, 8, 90 } },

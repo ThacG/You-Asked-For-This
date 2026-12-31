@@ -43,6 +43,8 @@ Places.List = {
 	-- Air is what it is about. The numbers are in shared/Deep. least: diving bells.
 	Underwater = { only = "Air", least = 6, rest = 1 },
 	Volcano = { only = "Lava", least = 6, rest = 1, loud = 260, hold = 4 },
+	-- Low gravity, silence outside, footprints, a rover and meteors. The numbers are in shared/Moon.
+	Moon = { only = "Prints", least = 0 },
 } :: { [string]: Place }
 
 -- How high the sea stands, 0 to 1. since: seconds after it began to rise.

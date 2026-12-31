@@ -3,7 +3,7 @@
 local Stimuli = {}
 
 export type Noise = { x: number, z: number, loud: number, kind: string, by: any?, at: number, id: number, sprint: boolean? }
-export type List = { noises: { Noise }, count: number, echo: number? } -- echo: every noise carries this many times as far
+export type List = { noises: { Noise }, count: number, echo: number?, hush: ((number, number) -> boolean)? } -- echo: every noise carries this many times as far. hush: here nothing carries
 
 local KEEP = 3
 
@@ -12,6 +12,9 @@ function Stimuli.new(): List
 end
 
 function Stimuli.add(list: List, now: number, kind: string, x: number, z: number, loud: number, by: any?, sprint: boolean?)
+	if list.hush and list.hush(x, z) then
+		return
+	end
 	while list.noises[1] and now - list.noises[1].at > KEEP do
 		table.remove(list.noises, 1)
 	end

@@ -16,6 +16,7 @@ local Deep = require(ReplicatedStorage.Run.Deep)
 local Finds = require(ReplicatedStorage.Run.Finds)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
+local Moon = require(ReplicatedStorage.Run.Moon)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local ShopDress = require(script.Parent.Parent.Maps.ShopDress)
 local StateService = require(script.Parent.StateService)
@@ -31,9 +32,11 @@ local FindService = {}
 
 FindService.Target = nil :: (() -> Vector3?)? -- set by ContractService: where the objective is
 
+type Shy = { body: Model, x: number, z: number, way: number, trust: { [any]: number }, last: number?, open: (number, number) -> boolean }
+type Golf = { ball: BasePart, open: (number, number) -> boolean, from: { x: number, z: number }?, to: { x: number, z: number }?, since: number?, by: Player? }
 type Item = {
 	row: Finds.Find, act: { [string]: any }, at: any, part: BasePart, prompt: ProximityPrompt?, home: Instance?, stand: CFrame,
-	used: number, readyAt: number, met: boolean, gone: boolean, had: { [number]: boolean }, warm: number?, cake: Candy.Cake?, candles: { BasePart }?, lifted: { [Player]: number }?, player: Player?, playing: number?, passes: number?, passAt: number?,
+	used: number, readyAt: number, met: boolean, shy: Shy?, golf: Golf?, gone: boolean, had: { [number]: boolean }, warm: number?, cake: Candy.Cake?, candles: { BasePart }?, lifted: { [Player]: number }?, player: Player?, playing: number?, passes: number?, passAt: number?,
 }
 type Scene = { map: any, ctx: any, reward: number, random: Random, items: { Item }, lookAt: number, seeUntil: number, hushUntil: number, hush: number }
 local scene: Scene?
@@ -293,6 +296,167 @@ local function nest(now: Scene, at: any)
 	StorageService.Spawn("WarmEgg", math.floor(look.value * now.reward + 0.5), spot * CFrame.new(0, look.size.Y / 2, 0))
 end
 
+-- The moon ------------------------------------------------------------------------------------------------------
+
+-- On the land, clear of everything that stands there and not by the capsule.
+local function openOn(plan: any): (number, number) -> boolean
+	return function(x: number, z: number): boolean
+		return x * x + z * z > 30 ^ 2 and Moon.within(plan.boxes, x, z, -4) and not Moon.within(plan.things, x, z, 1.5) and not Moon.within(plan.walls, x, z, 1.5)
+	end
+end
+
+local function ground(now: Scene, x: number, z: number, up: number): CFrame
+	return now.map.place(Vector3.new(x, up - 0.1, z))
+end
+
+-- A small green somebody with a big head. The model replaces it once it is there.
+local function alien(now: Scene, item: Item)
+	local body = Instance.new("Model")
+	body.Name = "ShyAlien"
+	local function ball(name: string, size: Vector3, at: CFrame, color: string): Part
+		local part = Instance.new("Part")
+		part.Name, part.Shape, part.Size, part.CFrame, part.Color, part.Material = name, Enum.PartType.Ball, size, at, Color3.fromHex(color), Enum.Material.SmoothPlastic
+		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.Parent = true, false, false, false, body
+		return part
+	end
+	local middle = ball("Middle", Vector3.one * 1.6, CFrame.new(0, 0.8, 0), "7ED37A")
+	body.PrimaryPart = middle
+	if ShopDress.Has("ShyAlien") then
+		middle.Transparency = 1
+		ShopDress.Put(body, "ShyAlien", CFrame.new(), nil, true)
+	else
+		ball("Head", Vector3.one * 2.2, CFrame.new(0, 2.3, 0), "8FE08A")
+		for _, side in { -0.45, 0.45 } do
+			ball("Eye", Vector3.one * 0.7, CFrame.new(side, 2.5, -0.85), "1C1C28")
+		end
+	end
+	body.Parent = now.map.folder
+	local plan = now.map.plan
+	local boxes = {}
+	for _, room in plan.rooms do
+		table.insert(boxes, room.box)
+	end
+	local open = openOn({ boxes = boxes, things = plan.things, walls = plan.walls })
+	-- It starts behind a stone, away from the capsule.
+	local x, z = item.at.x, item.at.z
+	local stones = {}
+	for _, thing in plan.things do
+		if string.sub(thing.kind, 1, 8) == "MoonRock" and thing.x ^ 2 + thing.z ^ 2 > 90 ^ 2 and open(thing.x, thing.z + thing.d / 2 + 2) then
+			table.insert(stones, thing)
+		end
+	end
+	if #stones > 0 then
+		local stone = stones[now.random:NextInteger(1, #stones)]
+		x, z = stone.x, stone.z + stone.d / 2 + 2
+	end
+	item.shy = { body = body, x = x, z = z, way = math.pi, trust = {}, open = open }
+	body:PivotTo(ground(now, x, z, 0.8))
+end
+
+local function watchers(): { Moon.Watcher }
+	local list = {}
+	for _, player in Players:GetPlayers() do
+		local root, humanoid = Body.root(player), Body.humanoid(player)
+		if root and humanoid and humanoid.Health > 0 and not CapsuleService.Contains(root.Position) then
+			local at = CapsuleService.Threshold:PointToObjectSpace(root.Position)
+			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
+			local long = math.max(0.01, math.sqrt(look.X ^ 2 + look.Z ^ 2))
+			table.insert(list, { id = player.UserId, x = -at.X, z = at.Z, lookX = -look.X / long, lookZ = look.Z / long })
+		end
+	end
+	return list
+end
+
+local function peek(now: Scene, item: Item, clock: number)
+	local shy = item.shy :: Shy
+	local dt = math.clamp(clock - (shy.last or clock), 0, 0.2)
+	shy.last = clock
+	local list = watchers()
+	local seen = Moon.watched(shy.x, shy.z, list)
+	if seen then
+		local away = math.atan2(shy.x - seen.x, shy.z - seen.z)
+		for _, turn in { 0, 0.7, -0.7, 1.4, -1.4, 2.2, -2.2 } do
+			local x, z = shy.x + math.sin(away + turn) * Moon.Alien.run * dt, shy.z + math.cos(away + turn) * Moon.Alien.run * dt
+			if shy.open(x, z) then
+				shy.x, shy.z, shy.way = x, z, away + turn
+				break
+			end
+		end
+	end
+	local friend = Moon.trust(shy.trust, shy.x, shy.z, list, dt)
+	shy.body:PivotTo(ground(now, shy.x, shy.z, 0.8 + (if seen then math.abs(math.sin(clock * 8)) else 0)) * CFrame.Angles(0, -shy.way, 0))
+	item.part.CFrame = ground(now, shy.x, shy.z, 1.5)
+	if friend then
+		local player = Players:GetPlayerByUserId(friend)
+		local way = Vector3.new(0, 0, 1)
+		for _, one in list do
+			if one.id == friend then
+				way = Vector3.new(one.x - shy.x, 0, one.z - shy.z).Unit
+			end
+		end
+		item.at.x, item.at.z, item.at.outX, item.at.outZ = shy.x, shy.z, way.X, way.Z -- the present lands between them
+		acts.Chest(now, item, player)
+		shy.body:Destroy()
+		item.shy = nil
+	end
+end
+
+local function golfball(now: Scene, item: Item)
+	local ball = Instance.new("Part")
+	ball.Name, ball.Shape, ball.Size, ball.Color, ball.Material = "GoldenBall", Enum.PartType.Ball, Vector3.one * 1.1, Color3.fromHex("FFCA38"), Enum.Material.Neon
+	ball.Anchored, ball.CanCollide, ball.CanTouch, ball.CanQuery = true, false, false, false
+	ball.CFrame = ground(now, item.at.x, item.at.z, 0.6)
+	ball.Parent = now.map.folder
+	local plan = now.map.plan
+	local boxes = {}
+	for _, room in plan.rooms do
+		table.insert(boxes, room.box)
+	end
+	item.golf = { ball = ball, open = openOn({ boxes = boxes, things = plan.things, walls = plan.walls }) }
+	item.part.CFrame = ball.CFrame
+end
+
+function acts.Golf(now, item, player)
+	local golf = item.golf
+	local root = player and Body.root(player)
+	if not golf or golf.since or not root then
+		return
+	end
+	local at = CapsuleService.Threshold:PointToObjectSpace(root.Position)
+	local x, z = Moon.hit(item.at.x, item.at.z, -at.X, at.Z, golf.open)
+	golf.from, golf.to, golf.since, golf.by = { x = item.at.x, z = item.at.z }, { x = x, z = z }, workspace:GetServerTimeNow(), player
+	did(item)
+	if item.prompt then
+		item.prompt.Enabled = false
+	end
+end
+
+local function fly(now: Scene, item: Item)
+	local golf = item.golf :: Golf
+	if not golf.since then
+		return
+	end
+	local from, to = golf.from :: any, golf.to :: any
+	local share = math.clamp((workspace:GetServerTimeNow() - golf.since) / Moon.Ball.seconds, 0, 1)
+	local x, z = from.x + (to.x - from.x) * share, from.z + (to.z - from.z) * share
+	golf.ball.CFrame = ground(now, x, z, 0.6 + math.sin(share * math.pi) * Moon.Ball.high)
+	item.part.CFrame = golf.ball.CFrame
+	if share < 1 then
+		return
+	end
+	golf.since, item.at.x, item.at.z = nil, to.x, to.z
+	local flag = now.map.plan.moon and now.map.plan.moon.flag
+	if flag and (to.x - flag.x) ^ 2 + (to.z - flag.z) ^ 2 <= Moon.Ball.hole ^ 2 then
+		item.at.outX, item.at.outZ = 0, -1
+		golf.ball:Destroy()
+		item.golf = nil
+		acts.Chest(now, item, golf.by)
+		everybody("FindHoleInOne")
+	elseif item.prompt and not item.gone then
+		item.prompt.Enabled = true
+	end
+end
+
 local function laden(player: Player): boolean
 	return player:GetAttribute("Carrying") ~= nil or (player:GetAttribute("TaskBag") or 0) > 0
 end
@@ -482,6 +646,10 @@ function FindService.Load(map: any, sheet: any)
 		end
 		if row.act == "Nest" then
 			nest(now, at)
+		elseif row.act == "Shy" then
+			alien(now, item)
+		elseif row.act == "Golf" then
+			golfball(now, item)
 		end
 		if row.act == "Whale" then -- it is told about when it comes, not when somebody walks over the spot
 			item.met, item.passes = true, now.random:NextNumber(40, 100)
@@ -502,6 +670,10 @@ function FindService.Step(clock: number)
 		for _, item in now.items do
 			if item.row.act == "Geyser" then -- often, or somebody runs across it unnoticed
 				spring(item, clock)
+			elseif item.shy and not item.gone then
+				peek(now, item, clock)
+			elseif item.golf then
+				fly(now, item)
 			elseif item.cake and not item.gone and Candy.relight(item.cake, clock) then
 				relit(item)
 				everybody("CakeRelit")

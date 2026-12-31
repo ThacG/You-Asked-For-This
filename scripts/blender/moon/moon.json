@@ -1,0 +1,670 @@
+{
+ "FreightRocket": {
+  "size": [
+   26.0,
+   26.0,
+   60.0
+  ],
+  "solid": [
+   [
+    -9.5,
+    0,
+    6,
+    7,
+    20,
+    12
+   ],
+   [
+    9.5,
+    0,
+    6,
+    7,
+    20,
+    12
+   ],
+   [
+    0,
+    7.5,
+    6,
+    12,
+    5,
+    12
+   ],
+   [
+    0,
+    0,
+    24,
+    20,
+    20,
+    24
+   ],
+   [
+    0,
+    0,
+    48,
+    12,
+    12,
+    24
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "C9CCD6",
+  "limit": 20000,
+  "hides": false
+ },
+ "BaseDome": {
+  "size": [
+   42.0,
+   42.0,
+   22.0
+  ],
+  "solid": [
+   [
+    -17,
+    0,
+    6,
+    2,
+    34,
+    12
+   ],
+   [
+    17,
+    0,
+    6,
+    2,
+    34,
+    12
+   ],
+   [
+    0,
+    16,
+    6,
+    32,
+    2,
+    12
+   ],
+   [
+    -10,
+    -16,
+    6,
+    14,
+    2,
+    12
+   ],
+   [
+    10,
+    -16,
+    6,
+    14,
+    2,
+    12
+   ],
+   [
+    0,
+    -16,
+    10.25,
+    6,
+    2,
+    3.5
+   ],
+   [
+    0,
+    0,
+    13,
+    40,
+    40,
+    2
+   ],
+   [
+    0,
+    0,
+    18,
+    28,
+    28,
+    8
+   ],
+   [
+    0,
+    0,
+    -0.1,
+    32,
+    30,
+    0.2
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "DDE0E8",
+  "limit": 8000,
+  "hides": true,
+  "square": true
+ },
+ "GlassTunnel": {
+  "size": [
+   10.0,
+   24.0,
+   10.0
+  ],
+  "solid": [
+   [
+    -4.6,
+    0,
+    4.25,
+    0.8,
+    24,
+    8.5
+   ],
+   [
+    4.6,
+    0,
+    4.25,
+    0.8,
+    24,
+    8.5
+   ],
+   [
+    0,
+    0,
+    9.4,
+    10,
+    24,
+    1.2
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Metal",
+  "colour": "AFC4D2",
+  "limit": 3000,
+  "hides": false
+ },
+ "AirLock": {
+  "size": [
+   12.0,
+   8.0,
+   11.0
+  ],
+  "solid": [
+   [
+    -5,
+    0,
+    4.5,
+    2,
+    8,
+    9
+   ],
+   [
+    5,
+    0,
+    4.5,
+    2,
+    8,
+    9
+   ],
+   [
+    0,
+    0,
+    10,
+    12,
+    8,
+    2
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Metal",
+  "colour": "8E96A4",
+  "limit": 3000,
+  "hides": false
+ },
+ "MoonRover": {
+  "size": [
+   9.0,
+   13.0,
+   7.0
+  ],
+  "solid": [],
+  "weight": "Firm",
+  "material": "Metal",
+  "colour": "E8C04A",
+  "limit": 8000,
+  "hides": false,
+  "moving": [
+   {
+    "name": "Wheels",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "SolarPanel": {
+  "size": [
+   12.0,
+   6.0,
+   9.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4,
+    1,
+    1,
+    8
+   ],
+   [
+    0,
+    0,
+    8.6,
+    12,
+    6,
+    0.8
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Glass",
+  "colour": "2E4A8C",
+  "limit": 1500,
+  "hides": false
+ },
+ "RadarDish": {
+  "size": [
+   24.0,
+   24.0,
+   26.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    7,
+    7,
+    7,
+    14
+   ],
+   [
+    0,
+    0,
+    20,
+    24,
+    24,
+    4
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "D6D8DE",
+  "limit": 8000,
+  "hides": false,
+  "moving": [
+   {
+    "name": "Dish",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "CraterRim": {
+  "size": [
+   24.0,
+   8.0,
+   6.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1,
+    24,
+    8,
+    2
+   ],
+   [
+    0,
+    0,
+    3,
+    24,
+    5,
+    2
+   ],
+   [
+    0,
+    0,
+    5,
+    24,
+    2,
+    2
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Rock",
+  "colour": "8C8A90",
+  "limit": 1500,
+  "hides": false
+ },
+ "MoonRockA": {
+  "size": [
+   16.0,
+   14.0,
+   12.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    6,
+    16,
+    14,
+    12
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Rock",
+  "colour": "7E7C84",
+  "limit": 1500,
+  "hides": false
+ },
+ "MoonRockB": {
+  "size": [
+   7.0,
+   6.0,
+   5.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.5,
+    7,
+    6,
+    5
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Rock",
+  "colour": "92909A",
+  "limit": 800,
+  "hides": false
+ },
+ "CrystalCluster": {
+  "size": [
+   7.0,
+   7.0,
+   8.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.5,
+    5,
+    5,
+    5
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Glass",
+  "colour": "8FE0F0",
+  "limit": 1500,
+  "hides": false
+ },
+ "MoonDrill": {
+  "size": [
+   14.0,
+   14.0,
+   26.0
+  ],
+  "solid": [
+   [
+    -5.5,
+    -5.5,
+    9,
+    2,
+    2,
+    18
+   ],
+   [
+    -5.5,
+    5.5,
+    9,
+    2,
+    2,
+    18
+   ],
+   [
+    5.5,
+    -5.5,
+    9,
+    2,
+    2,
+    18
+   ],
+   [
+    5.5,
+    5.5,
+    9,
+    2,
+    2,
+    18
+   ],
+   [
+    0,
+    0,
+    22,
+    9,
+    9,
+    8
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "C8702A",
+  "limit": 8000,
+  "hides": false
+ },
+ "BlankFlag": {
+  "size": [
+   5.0,
+   1.0,
+   9.0
+  ],
+  "solid": [
+   [
+    -2.2,
+    0,
+    4.5,
+    0.6,
+    0.6,
+    9
+   ]
+  ],
+  "weight": "Light",
+  "material": "Cloth",
+  "colour": "F4F4F0",
+  "limit": 800,
+  "hides": false
+ },
+ "OxygenTank": {
+  "size": [
+   6.0,
+   4.0,
+   7.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    3.5,
+    6,
+    4,
+    7
+   ]
+  ],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "4F8FB0",
+  "limit": 800,
+  "hides": false
+ },
+ "LandingLamp": {
+  "size": [
+   3.0,
+   3.0,
+   4.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2,
+    1.6,
+    1.6,
+    4
+   ]
+  ],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "6A6E78",
+  "limit": 800,
+  "hides": false
+ },
+ "StrapCrate": {
+  "size": [
+   6.0,
+   5.0,
+   5.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.5,
+    6,
+    5,
+    5
+   ]
+  ],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "B98E5C",
+  "limit": 800,
+  "hides": false
+ },
+ "LunarLander": {
+  "size": [
+   18.0,
+   18.0,
+   18.0
+  ],
+  "solid": [
+   [
+    -7.5,
+    -7.5,
+    3,
+    1.5,
+    1.5,
+    6
+   ],
+   [
+    -7.5,
+    7.5,
+    3,
+    1.5,
+    1.5,
+    6
+   ],
+   [
+    7.5,
+    -7.5,
+    3,
+    1.5,
+    1.5,
+    6
+   ],
+   [
+    7.5,
+    7.5,
+    3,
+    1.5,
+    1.5,
+    6
+   ],
+   [
+    0,
+    0,
+    11,
+    12,
+    12,
+    14
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "C9A24A",
+  "limit": 8000,
+  "hides": false
+ },
+ "Telescope": {
+  "size": [
+   8.0,
+   8.0,
+   10.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    3,
+    3,
+    3,
+    6
+   ],
+   [
+    0,
+    0,
+    8,
+    6,
+    6,
+    4
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Metal",
+  "colour": "6E7C9A",
+  "limit": 1500,
+  "hides": false
+ },
+ "WalkPlate": {
+  "size": [
+   8.0,
+   8.0,
+   0.4
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "70747E",
+  "limit": 300,
+  "hides": false
+ },
+ "ShyAlien": {
+  "size": [
+   2.6,
+   2.6,
+   3.4
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Plastic",
+  "colour": "8BE08A",
+  "limit": 3000,
+  "hides": false
+ }
+}

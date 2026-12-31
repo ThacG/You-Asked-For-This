@@ -9,6 +9,7 @@ local Cold = require(game:GetService("ReplicatedStorage").Run.Cold)
 local Volcano = require(game:GetService("ReplicatedStorage").Run.Volcano)
 local Deep = require(game:GetService("ReplicatedStorage").Run.Deep)
 local Crater = require(script.Parent.Crater)
+local Lunar = require(script.Parent.Lunar)
 local Places = require(game:GetService("ReplicatedStorage").Run.Places)
 local Corn = require(script.Parent.Corn)
 local Ground = require(script.Parent.Ground)
@@ -23,7 +24,7 @@ local Town = require(script.Parent.Town)
 export type Rect = Maze.Rect
 export type Piece = { kind: string, room: number, x: number, z: number, turn: number, things: { number }, scale: number? }
 export type Tractor = { x: number, z: number, turn: number, cans: { any } } -- where it is parked, and where its fuel lies
-export type Plan = Maze.Plan & { river: Candy.Line?, bridges: { Rect }?, jellies: { any }?, caramel: { any }?, corn: Corn.Corn?, tractor: Tractor?, wading: ((number, number) -> boolean)?, shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }?, town: Town.Town?, breach: { x: number, z: number }?, scenery: { any }?, volcano: any?, pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
+export type Plan = Maze.Plan & { river: Candy.Line?, bridges: { Rect }?, jellies: { any }?, caramel: { any }?, corn: Corn.Corn?, tractor: Tractor?, wading: ((number, number) -> boolean)?, shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }?, town: Town.Town?, breach: { x: number, z: number }?, scenery: { any }?, volcano: any?, moon: Lunar.Ground?, pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
 
 local Field = { distance = Ground.distance, Bank = Ground.Bank } :: any
 local CELL, GRID, HALF, STEP, SIDE = Maze.Cell, Maze.Grid, Maze.Half, Maze.Step, Maze.Side
@@ -1157,6 +1158,9 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 			return Town.height(town, x, z)
 		end
 		return plan, nil
+	end
+	if land.moon then
+		Lunar.finish(plan)
 	end
 	plan.height = Ground.new(seed + try * 13, land.ground, flats, board.shore, board.stream or board.river)
 	return plan, nil
