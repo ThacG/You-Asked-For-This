@@ -6,8 +6,8 @@
   "kin": [],
   "older": "22226e157416",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "22226e157416",
+   "on": "2026-12-31",
+   "stamp": "19234df3ad2e",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
@@ -15,7 +15,7 @@
     "clean": 9.5
    },
    "faults": [
-    "sounds like a witch cackling 91%, not like an alien talking"
+    "sounds like a witch cackling 100%, not like an alien talking"
    ]
   },
   "judge": {
@@ -554,7 +554,18 @@
   "kin": [
    "rocks falling",
    "wood breaking"
-  ]
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "c0f500695a0d",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "CeilingRumble": {
   "kind": "sound",
@@ -563,7 +574,18 @@
   "kin": [
    "rocks falling",
    "a building collapsing"
-  ]
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "5a31e8e1ffa8",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "Chase": {
   "kind": "music",
@@ -1500,7 +1522,18 @@
   "words": "dust and grit trickling",
   "kin": [
    "digging in sand"
-  ]
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "609da20f3c38",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "FilmArrive": {
   "kind": "sound",
@@ -2034,16 +2067,14 @@
   ],
   "heard": {
    "on": "2026-12-31",
-   "stamp": "c240fe62d035",
+   "stamp": "a27ce5d4c266",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like steam hissing 100%, not like a goose hissing"
-   ]
+   "faults": []
   },
   "judge": {
    "by": "Codex",
@@ -2072,9 +2103,9 @@
   ],
   "heard": {
    "on": "2026-12-31",
-   "stamp": "30897f1b57c0",
+   "stamp": "75a5636fcaf9",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
@@ -2126,7 +2157,18 @@
   "kin": [
    "a bell ringing",
    "a gong"
-  ]
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "00284a7d04c1",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "GraveThinks": {
   "kind": "sound",
@@ -2136,7 +2178,18 @@
    "a ghost wailing",
    "a synthesizer chord",
    "fire crackling"
-  ]
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "dd904f6e594e",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "GravityOff": {
   "kind": "sound",
@@ -2971,8 +3024,8 @@
   "kin": [],
   "older": "b2580a41beb3",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "b2580a41beb3",
+   "on": "2026-12-31",
+   "stamp": "921eddad48cc",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
@@ -2980,7 +3033,7 @@
     "clean": 9.5
    },
    "faults": [
-    "sounds like a witch cackling 99%, not like a penguin calling"
+    "sounds like a lion roaring 95%, not like a penguin calling"
    ]
   },
   "judge": {
@@ -3500,17 +3553,16 @@
   ],
   "older": "a4ef1f351eb3",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "a4ef1f351eb3",
+   "on": "2026-12-31",
+   "stamp": "6d537256a320",
    "marks": {
     "recognise": 3,
-    "loud": 6,
-    "real": 7.5,
+    "loud": 8,
+    "real": 9.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like a piano 75%, not like a quiet office at night",
-    "too quiet, 0.02 of 1 at its loudest"
+    "sounds like a piano 98%, not like a quiet office at night"
    ]
   },
   "judge": {
@@ -3579,7 +3631,18 @@
   "kin": [
    "water dripping",
    "wind blowing"
-  ]
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "ca8b3bdcd9be",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "RoomCircus": {
   "kind": "room",
@@ -3672,7 +3735,20 @@
   "kin": [
    "wind blowing",
    "crickets"
-  ]
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "bedf4e7b40de",
+   "marks": {
+    "recognise": 3,
+    "loud": 8,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a wolf howling 100%, not like wind in a graveyard at night"
+   ]
+  }
  },
  "RoomHospital": {
   "kind": "room",
@@ -3828,15 +3904,15 @@
   ],
   "heard": {
    "on": "2026-12-31",
-   "stamp": "a5ae222e6ec5",
+   "stamp": "6c36f5abffef",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like plastic bag crinkling 67%, not like sand pouring"
+    "sounds like plastic bag crinkling 70%, not like sand pouring"
    ]
   },
   "judge": {
@@ -3927,16 +4003,16 @@
   "kin": [],
   "older": "39f4b7753057",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "39f4b7753057",
+   "on": "2026-12-31",
+   "stamp": "cb90b973d49e",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like a snake hissing 100%, not like many insects skittering"
+    "sounds like slime squishing 85%, not like many insects skittering"
    ]
   },
   "judge": {
@@ -4093,16 +4169,16 @@
   "kin": [],
   "older": "77338f945ab4",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "77338f945ab4",
+   "on": "2026-12-31",
+   "stamp": "683f957a1d6b",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
-    "real": 8.5,
+    "real": 7.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like a cannon 97%, not like the power of a building failing"
+    "sounds like a laser 100%, not like the power of a building failing"
    ]
   },
   "judge": {
@@ -4586,7 +4662,18 @@
   "kin": [
    "rocks falling",
    "a building collapsing"
-  ]
+  ],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "252c9c814f37",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "StoneGateOpen": {
   "kind": "sound",

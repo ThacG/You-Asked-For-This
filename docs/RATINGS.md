@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
-| [Sounds](#sounds) | 226 | 8.7 | 211 | 7 | 8 |
+| [Sounds](#sounds) | 226 | 8.7 | 219 | 7 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
 | [Concept art](#concept-art) | 79 | 8.9 | 79 | 0 | 0 |
 
@@ -33,13 +33,13 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak |
 | ---: | --- | --- |
-| **4** | Alien Chatter (sounds) | sounds like a witch cackling 91%, not like an alien talking |
-| **4** | Goose Hiss (sounds) | sounds like steam hissing 100%, not like a goose hissing |
-| **4** | Penguin Honk (sounds) | sounds like a witch cackling 99%, not like a penguin calling |
-| **4** | Room (sounds) | sounds like a piano 75%, not like a quiet office at night; too quiet, 0.02 of 1 at its loudest |
-| **4** | Sand Pour Loop (sounds) | sounds like plastic bag crinkling 67%, not like sand pouring |
-| **4** | Scorpion Nest (sounds) | sounds like a snake hissing 100%, not like many insects skittering |
-| **4** | Shop Power Cut (sounds) | sounds like a cannon 97%, not like the power of a building failing |
+| **4** | Alien Chatter (sounds) | sounds like a witch cackling 100%, not like an alien talking |
+| **4** | Penguin Honk (sounds) | sounds like a lion roaring 95%, not like a penguin calling |
+| **4** | Room (sounds) | sounds like a piano 98%, not like a quiet office at night |
+| **4** | Room Graveyard (sounds) | sounds like a wolf howling 100%, not like wind in a graveyard at night |
+| **4** | Sand Pour Loop (sounds) | sounds like plastic bag crinkling 70%, not like sand pouring |
+| **4** | Scorpion Nest (sounds) | sounds like slime squishing 85%, not like many insects skittering |
+| **4** | Shop Power Cut (sounds) | sounds like a laser 100%, not like the power of a building failing |
 | **5.5** | City (places) | good skyline and shop fronts, but it is made of square rooms and not of streets, and the towers are boxes |
 | **5.5** | Castle (places) | good stone and torch light, but a castle in name only: square yards, no gate, no keep, no height |
 
@@ -475,23 +475,15 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **4** | Alien Chatter | sounds like a witch cackling 91%, not like an alien talking | computer |
-| **4** | Goose Hiss | sounds like steam hissing 100%, not like a goose hissing | computer |
-| **4** | Penguin Honk | sounds like a witch cackling 99%, not like a penguin calling | computer |
-| **4** | Room | sounds like a piano 75%, not like a quiet office at night; too quiet, 0.02 of 1 at its loudest | computer |
-| **4** | Sand Pour Loop | sounds like plastic bag crinkling 67%, not like sand pouring | computer |
-| **4** | Scorpion Nest | sounds like a snake hissing 100%, not like many insects skittering | computer |
-| **4** | Shop Power Cut | sounds like a cannon 97%, not like the power of a building failing | computer |
-| **–** | Ceiling Creak | nobody has judged it yet | computer |
-| **–** | Ceiling Rumble | nobody has judged it yet | computer |
-| **–** | Dust Trickle | nobody has judged it yet | computer |
-| **–** | Grave Bell | nobody has judged it yet | computer |
-| **–** | Grave Thinks | nobody has judged it yet | computer |
-| **–** | Room Cavern | nobody has judged it yet | computer |
-| **–** | Room Graveyard | nobody has judged it yet | computer |
-| **–** | Stone Fall | nobody has judged it yet | computer |
+| **4** | Alien Chatter | sounds like a witch cackling 100%, not like an alien talking | computer |
+| **4** | Penguin Honk | sounds like a lion roaring 95%, not like a penguin calling | computer |
+| **4** | Room | sounds like a piano 98%, not like a quiet office at night | computer |
+| **4** | Room Graveyard | sounds like a wolf howling 100%, not like wind in a graveyard at night | computer |
+| **4** | Sand Pour Loop | sounds like plastic bag crinkling 70%, not like sand pouring | computer |
+| **4** | Scorpion Nest | sounds like slime squishing 85%, not like many insects skittering | computer |
+| **4** | Shop Power Cut | sounds like a laser 100%, not like the power of a building failing | computer |
 
-<details><summary>211 sounds that are good enough</summary>
+<details><summary>219 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -541,7 +533,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Gate Bonk |  | computer |
 | **8.5** | Gate Slam |  | computer |
 | **8.5** | Globe |  | computer |
+| **8.5** | Goose Hiss |  | computer |
 | **8.5** | Goose Honk |  | computer |
+| **8.5** | Grave Thinks |  | computer |
 | **8.5** | Gravity On |  | computer |
 | **8.5** | Ice Break |  | computer |
 | **8.5** | Invite Knock |  | computer |
@@ -614,6 +608,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.8** | Room Castle |  | computer |
 | **9** | Dinosaur Grunt |  | computer |
 | **9** | Dinosaur Roar | Thac on 30 December: good, and better than DinosaurRoar2. No number was given | Thac |
+| **9** | Dust Trickle |  | computer |
 | **9** | Find Mythic |  | computer |
 | **9** | Ghost Moan |  | computer |
 | **9** | Office Shift |  | computer |
@@ -633,6 +628,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.4** | Bats Swarm |  | computer |
 | **9.4** | Bees Buzz |  | computer |
 | **9.4** | Catapult Throw |  | computer |
+| **9.4** | Ceiling Rumble |  | computer |
 | **9.4** | Deeper Lift |  | computer |
 | **9.4** | Dinosaur Scream 2 |  | computer |
 | **9.4** | Dinosaur Step |  | computer |
@@ -648,6 +644,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.4** | Ninja Smoke |  | computer |
 | **9.4** | Problem Gust |  | computer |
 | **9.4** | Robot Charge |  | computer |
+| **9.4** | Room Cavern |  | computer |
 | **9.4** | Room Circus |  | computer |
 | **9.4** | Room Desert |  | computer |
 | **9.4** | Room Mansion |  | computer |
@@ -668,6 +665,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.5** | Cannon Fire |  | computer |
 | **9.5** | Cannon Fly |  | computer |
 | **9.5** | Car Pass |  | computer |
+| **9.5** | Ceiling Creak |  | computer |
 | **9.5** | Cow Moo |  | computer |
 | **9.5** | Devil Ring |  | computer |
 | **9.5** | Dinosaur Crash |  | computer |
@@ -681,6 +679,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.5** | Film Launch |  | computer |
 | **9.5** | Film Tear |  | computer |
 | **9.5** | Fire Loop |  | computer |
+| **9.5** | Grave Bell |  | computer |
 | **9.5** | Ice Freeze |  | computer |
 | **9.5** | Kaiju Roar |  | computer |
 | **9.5** | Kaiju Step |  | computer |
@@ -699,6 +698,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.5** | Smash Pots |  | computer |
 | **9.5** | Smash Wall |  | computer |
 | **9.5** | Snack Crunch |  | computer |
+| **9.5** | Stone Fall |  | computer |
 | **9.5** | Surprise Crash |  | computer |
 | **9.5** | Surprise Jam |  | computer |
 | **9.5** | Tide Loop |  | computer |
