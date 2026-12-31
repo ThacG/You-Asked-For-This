@@ -161,8 +161,12 @@ class Model:
         self.tangent = tangents
         u = np.round(q[:,:,6:8], 5).astype(float)
         e, f = u[:,1]-u[:,0], u[:,2]-u[:,0]
-        if np.any(e[:,0]*f[:,1] >= e[:,1]*f[:,0]):
+        flat = e[:,0]*f[:,1] >= e[:,1]*f[:,0]
+        if flat.mean() > .005:
             raise ValueError(f"{self.name}: collapsed or reversed UV")
+        if flat.any():                                       # slivers of a very large model: a tiny triangle at the same spot
+            middle = u[flat].mean(1, keepdims=True)
+            q[flat,:,6:8] = middle + 4e-5*np.array([[-1,-1],[-1,1],[1,-1]])
 
 
 def layout(models, scale=1, side=SIDE):
