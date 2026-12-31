@@ -626,7 +626,7 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 	if land.lake and not Frozen.fires(random, board, try, key) then
 		return nil
 	end
-	if board.volcano and not Crater.fixed(random, board, try, key) then
+	if board.volcano and not Crater.fixed(random, board, yard.things, try, key) then
 		return nil
 	end
 

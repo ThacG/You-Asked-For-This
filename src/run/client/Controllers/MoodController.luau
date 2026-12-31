@@ -51,6 +51,7 @@ local MOODS = {
 	Hotel = { day = light("5A4A44", "171210", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMansion", loud = 0.3 }, -- warm lamps, long corridors
 	Museum = { day = light("5E564F", "15110F", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMuseum", loud = 0.3 }, -- closed for the night, only the show cases are lit
 	Circus = { day = light("4A3850", "1A0E20", 55, 280), dusk = light("2A2032", "0D0712", 38, 200), drone = "RoomCircus", loud = 0.3 }, -- coloured bulbs and an organ far away
+	Volcano = { day = light("5A3A36", "2A120C", 60, 320), dusk = light("3A2424", "1A0A08", 40, 230), drone = "RoomDesert", loud = 0.35 }, -- ash and a red glow
 	Arctic = { day = light("3A4C74", "0C1630", 60, 300), dusk = light("22304E", "080E20", 42, 220), drone = "RoomForest", loud = 0.3 }, -- blue night, warm windows
 	Castle = { day = light("364056", "0E1424", 55, 280), dusk = light("20273A", "080C16", 38, 200), drone = "RoomCastle", loud = 0.35 }, -- blue stone and orange fire
 	Forest = { day = light("33454C", "0C171B", 50, 260), dusk = light("1C272D", "060C0F", 34, 190), drone = "RoomForest", loud = 0.35 }, -- moonlight and paper lanterns

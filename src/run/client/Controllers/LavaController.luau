@@ -1,0 +1,131 @@
+--!strict
+-- What the volcano looks like: the lava as one glowing sheet, the glow of a terrace before it goes, the horn, the smoking trousers and
+-- the steam of the vents. Only looks: where the lava is and whom it catches is the server's.
+local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Client = script.Parent.Parent
+local Props = require(Client:WaitForChild("Props"))
+local Sfx = require(Client:WaitForChild("Sfx"))
+local Ui = require(Client:WaitForChild("Ui"))
+local Volcano = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Volcano"))
+
+local LAVA, GLOW = Color3.fromHex("FF6A12"), Color3.fromHex("FF9A2E")
+local WIDE = 420 -- the sheet lies under the whole crater
+local NEAR = 140 -- smoke and steam are only made this close to the camera
+
+local LavaController = {}
+
+local map: Instance?
+local sheet: Part?
+local band: Part?
+local shown, warned, smoke, steam = Volcano.Low, 0, 0, 0
+
+local function flat(name: string, color: Color3, clear: number): Part
+	local part = Props.plain(Vector3.new(1, 0.4, 1), color)
+	part.Name, part.Material, part.Transparency = name, Enum.Material.Neon, clear
+	part.CanCollide, part.CanQuery, part.CanTouch, part.CastShadow = false, false, false, false
+	part.Parent = workspace
+	return part
+end
+
+local function leave()
+	for _, part in { sheet, band } do
+		if part then
+			part:Destroy()
+		end
+	end
+	map, sheet, band = nil, nil, nil
+end
+
+local function enter(new: Instance)
+	if new.Name ~= "ContractMap" then
+		return
+	end
+	task.defer(function()
+		if new.Parent ~= workspace or new:GetAttribute("Place") ~= "Volcano" then
+			return
+		end
+		leave()
+		map, shown, warned = new, new:GetAttribute("Lava") or Volcano.Low, 0
+		sheet = flat("LavaSheet", LAVA, 0.05)
+		band = flat("LavaGlow", GLOW, 1)
+	end)
+end
+
+local function near(at: Vector3): boolean
+	local camera = workspace.CurrentCamera
+	return camera ~= nil and (camera.CFrame.Position - at).Magnitude < NEAR
+end
+
+local function frame(dt: number)
+	local folder, lava, glow = map, sheet, band
+	if not folder or not lava or not glow then
+		return
+	end
+	local middle = folder:GetAttribute("Middle") :: CFrame?
+	local floor = folder:GetAttribute("FloorY") :: number?
+	if not middle or not floor then
+		return
+	end
+	local calm, t = Ui.calm(), os.clock()
+	-- The level follows what the server says, so somebody who joins late sees the same.
+	shown += ((folder:GetAttribute("Lava") or Volcano.Low) - shown) * math.min(1, dt * 4)
+	lava.Size = Vector3.new(WIDE, 0.4, WIDE)
+	lava.CFrame = middle + Vector3.yAxis * (floor + shown - 0.2 - middle.Y + (if calm then 0 else math.sin(t * 1.3) * 0.08))
+
+	local k = folder:GetAttribute("Warn") :: number?
+	if k then
+		local from, to = Volcano.Rims[k - 1], Volcano.Rims[k] or Volcano.Back
+		glow.Size = Vector3.new(360, 0.2, to - from)
+		glow.CFrame = middle * CFrame.new(0, floor + Volcano.floor(k) + 0.25 - middle.Y, (from + to) / 2 - 180) -- Middle is half way down the land
+		glow.Transparency = if calm then 0.7 else 0.65 + 0.2 * math.sin(t * 7)
+		if warned ~= k then
+			warned = k
+			Sfx.at(glow.Position, "TaxiHorn", 0.9, 500, 0.45) -- the old horn of the mine
+			Sfx.at(glow.Position, "CeilingCreak", 0.8, 300, 0.7)
+		end
+	else
+		glow.Transparency = 1
+	end
+
+	local now = workspace:GetServerTimeNow()
+	smoke -= dt
+	if smoke <= 0 then
+		smoke = if calm then 0.6 else 0.2
+		for _, player in Players:GetPlayers() do
+			local root = player.Character and (player.Character :: Model):FindFirstChild("HumanoidRootPart") :: BasePart?
+			if root and (player:GetAttribute("Smoke") or 0) > now and near(root.Position) then
+				Props.puffs(root.Position - Vector3.yAxis, if calm then 1 else 2, 1)
+			end
+		end
+	end
+	steam -= dt
+	local blow = folder:GetAttribute("Blow") :: number?
+	if blow and steam <= 0 and blow - now < 1.5 then
+		steam = if calm then 0.7 else 0.25
+		for _, vent in CollectionService:GetTagged("LavaVent") do
+			if vent:IsA("BasePart") and vent:IsDescendantOf(folder) and near(vent.Position) then
+				Props.puffs(vent.Position + Vector3.yAxis, if calm then 1 else 3, if blow - now < 0.3 then 3 else 1.2)
+			end
+		end
+	end
+end
+
+function LavaController.Start()
+	local there = workspace:FindFirstChild("ContractMap")
+	if there then
+		enter(there)
+	end
+	workspace.ChildAdded:Connect(enter)
+	workspace.ChildRemoved:Connect(function(old)
+		if old == map then
+			leave()
+		end
+	end)
+	RunService.RenderStepped:Connect(frame)
+end
+
+return LavaController

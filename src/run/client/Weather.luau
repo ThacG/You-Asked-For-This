@@ -71,6 +71,14 @@ Weather.Places = {
 		sky = "Moon", lean = 60,
 		drone = "RoomCircus", loud = 0.35,
 	},
+	-- Dusk inside an old crater: ash in the air and the glow of the lake from below. The sky of the desert until it has its own.
+	Volcano = {
+		day = look("5A3A36", "8A5A48", 2.2, 17.4, 0.34, 2.2, "D8704A", "4A2830", 0.3, 0, "FFD8C0", 0.02),
+		dusk = look("482C2E", "6E443C", 1.5, 17.55, 0.4, 2.6, "B0583E", "32202A", 0.35, 0, "F0B098", 0.04),
+		dark = look("17120F", "241A18", 0.12, 0.2, 0.46, 1.6, "3A2420", "120C0A", 0, 0, "3A241C"),
+		sky = "Desert", lean = 60,
+		drone = "RoomDesert", loud = 0.4,
+	},
 	-- A clear polar night: deep blue, a big moon on the snow. Moon and northern lights are painted in vfx/PolarSky, and the clock puts the sun where that moon is.
 	Arctic = {
 		day = look("46567E", "6E8CC4", 1.1, 15.7, 0.26, 1.2, "3E5E92", "182A4C", 0, 0, "3C5478", 0),

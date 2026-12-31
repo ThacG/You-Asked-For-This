@@ -31,6 +31,8 @@ Finds.Acts = {
 	Piano = { action = "Sit and play", hold = 0.5, uses = 1, lasts = 15, reach = 60, near = 7 }, -- hunters stop and sway while somebody plays
 	Thaw = { near = 20, fire = 18, lasts = 25 }, -- a lit basket beside it melts the ice, see FindService
 	Aurora = { near = 20, reach = 9 }, -- whoever stands in it stays warm for the rest of the contract
+	Sneeze = { action = "Tickle", hold = 2, uses = 1, near = 16, reach = 24 }, -- everything loose in front flies a terrace up, see FindService
+	Nest = { near = 16 }, -- the warm egg lies in it from the start
 } :: { [string]: { [string]: any } }
 
 local function find(id: string, place: string, percent: number, act: string, name: string, tip: string, more: { [string]: any }?): Find
@@ -78,6 +80,8 @@ Finds.List = {
 	find("FirstPayslip", "Graveyard", 1, "Dig", "FIRST WAGES", "Buried by our very first employee.", { rank = 5, gifts = 3 }),
 	find("MammothIce", "Arctic", 15, "Thaw", "MAMMOTH ON ICE", "Somebody forgot to defrost a delivery.", { main = "MammothBlock", set = { "SnowBrazier" }, rank = 5, gifts = 1 }),
 	find("AuroraEnd", "Arctic", 6, "Aurora", "END OF THE LIGHTS", "Stand in it and the cold looks away."),
+	find("TickleHead", "Volcano", 12, "Sneeze", "TICKLISH HEAD", "There is a tickle under that nose.", { main = "TickleHead", rank = 4, gifts = 1 }),
+	find("WarmNest", "Volcano", 6, "Nest", "WARM NEST", "Somebody left an egg on the heating."),
 } :: { Find }
 
 -- Finds that have a model of their own. Until it is there they use the piece named in their row. The server says which ones are there.
@@ -108,6 +112,7 @@ Finds.Notices = {
 	FindWayUsed = { "ONE WAY, ONE TIME", "You have been through here already.", "info" },
 	FindSeen = { "ALL IS REVEALED", "Yellow: the objective. Red: whatever hunts.", "info" },
 	FindHush = { "SHHH", "Hunters notice much less for 20 seconds.", "good" },
+	FindSneeze = { "BLESS YOU", "Everything went one step up the hill.", "good" },
 } :: { [string]: { string } }
 
 Finds.Rows = {} :: { [string]: Find }

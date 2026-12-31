@@ -33,6 +33,7 @@ local Trades = require(game:GetService("ReplicatedStorage").Run.Trades)
 
 local NerveService = require(script.Parent.NerveService)
 local Ailments = require(game:GetService("ReplicatedStorage").Run.Ailments)
+local Volcano = require(game:GetService("ReplicatedStorage").Run.Volcano)
 local DepthPieces = require(game:GetService("ReplicatedStorage").Run.DepthPieces)
 local CreatureService = {}
 CreatureService.Trouble = 0
@@ -868,7 +869,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 				speed = (before.speed + math.min(pace, 30)) / 2 -- one lag spike is not a sprint
 			end
 			last[player] = { x = x, z = z, at = clock, speed = speed }
-			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?), big = Ailments.seen(player:GetAttribute("HeadSize") or 1), lookX = lookX, lookZ = lookZ, high = high(player, root), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil,
+			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?), big = Ailments.seen(player:GetAttribute("HeadSize") or 1) * (if player:GetAttribute("EggGlow") then Volcano.Egg else 1), lookX = lookX, lookZ = lookZ, high = high(player, root), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil,
 				holds = player:GetAttribute("Carrying") ~= nil or StorageService.Held(player) ~= nil or nil })
 		else
 			last[player] = nil

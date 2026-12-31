@@ -70,6 +70,12 @@ function Bowl.Build(shell: Instance, threshold: CFrame, feet: number, land: any,
 	end
 
 	for i, vent in land.vents do
+		local floor = Volcano.floor(Volcano.terrace(vent.z))
+		if ShopDress.Has("SteamVent") then
+			ShopDress.Put(shell, "SteamVent", at(vent.x, floor, vent.z), nil, true)
+		else
+			block(shell, "SteamVent", Vector3.new(8, 0.3, 8), at(vent.x, floor + 0.15, vent.z), Color3.fromHex("7A6A62"), { Material = Enum.Material.Rock })
+		end
 		local mark = block(shell, "Vent", Vector3.new(Volcano.VentWide * 2, 0.2, Volcano.VentWide * 2), at(vent.x, Volcano.floor(Volcano.terrace(vent.z)) + 0.1, vent.z), ASH, { Transparency = 1, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false })
 		mark:SetAttribute("Vent", i)
 		CollectionService:AddTag(mark, "LavaVent") -- clients puff, see LavaController

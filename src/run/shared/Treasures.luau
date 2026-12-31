@@ -31,6 +31,7 @@ Treasures.Catches = {
 	Museum = { "Alarm", "Sets off the gallery alarm" },
 	Circus = { "Encore", "Laughs whenever you run" },
 	Castle = { "Crown", "Hunters always see the wearer" },
+	Volcano = { "Heat", "Stop to cool it every ten seconds" },
 	Arctic = { "Melt", "Loses value in warm hands" },
 	Desert = { "Heat", "Stop to cool it every ten seconds" },
 	Farm = { "Crack", "Cracks a little when you sprint" },

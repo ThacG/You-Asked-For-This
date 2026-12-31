@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local HotelActs = require(script.Parent.Parent.HotelActs)
 local ArcticActs = require(script.Parent.Parent.ArcticActs)
+local VolcanoActs = require(script.Parent.Parent.VolcanoActs)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CastleActs = require(script.Parent.Parent.CastleActs)
@@ -25,11 +26,12 @@ local StorageService = require(script.Parent.StorageService)
 local PlaceService = {}
 
 PlaceService.Hit = nil :: ((Player, number, string, Vector3?) -> boolean)? -- set by ContractService, never deadly
+PlaceService.Uphill = nil :: (((number, number) -> (number?, number?)) -> ())? -- set by ContractService: moves the thing to catch
 
 type Spot = { part: BasePart, at: Gadgets.Gadget, stand: CFrame, name: string, prompt: ProximityPrompt?, readyAt: number }
 type Car = { lane: number, long: number, back: boolean, starts: number, nose: number, by: Player?, hit: { [any]: boolean }, crushed: number }
 type Job = {
-	row: Places.Place, reward: number, map: any, seed: number, spots: { Spot }, now: number, opened: number?, nextAt: number, round: number, on: any?,
+	row: Places.Place, reward: number, map: any, seed: number, spots: { Spot }, now: number, opened: number?, lasts: number?, lava: any?, nextAt: number, round: number, on: any?,
 	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, bill: number?, hotel: any?, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, lanes: { Roads.Road }, cars: { Car }, random: Random,
 }
 type Act = { load: ((Job) -> ())?, step: ((Job, number) -> ())?, use: ((Job, number, Player) -> ())?, unload: ((Job) -> ())?, began: ((Job, number, Player) -> ())?, ended: ((Job, number, Player) -> ())?, action: string?, hold: number? }
@@ -614,8 +616,13 @@ local tools = {
 	hit = function(player: Player, hurts: number, why: string): boolean
 		return PlaceService.Hit ~= nil and PlaceService.Hit(player, hurts, why, nil)
 	end,
+	uphill = function(way: (number, number) -> (number?, number?))
+		if PlaceService.Uphill then
+			PlaceService.Uphill(way)
+		end
+	end,
 }
-for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs } do
+for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, VolcanoActs } do
 	for only, act in more(tools) do
 		acts[only] = act
 	end
@@ -678,9 +685,9 @@ function PlaceService.Load(map: any, id: string, seed: number, reward: number)
 	end
 end
 
-function PlaceService.Open(now: number)
+function PlaceService.Open(now: number, lasts: number?)
 	if job then
-		job.now, job.opened = now, now
+		job.now, job.opened, job.lasts = now, now, lasts
 	end
 end
 

@@ -24,7 +24,7 @@ Volcano.Lift = 6 -- seconds from the bottom to the top
 Volcano.Riders = 2
 Volcano.Basket = 6 -- studs around the basket that count as inside
 Volcano.Stream = 10 -- wide
-Volcano.Ramp = { w = 18, long = 20 }
+Volcano.Ramp = { w = 24, long = 20 }
 Volcano.Deck = { w = 18, d = 7 } -- the walking part of a rope bridge
 Volcano.Egg = 1.6 -- times as far a hunter sees whoever carries the warm egg
 Volcano.Worth = { 1, 1.15, 1.35, 1.6 } :: { number } -- loot is worth more the lower it lies

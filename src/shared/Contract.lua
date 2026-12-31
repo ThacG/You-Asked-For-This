@@ -8,7 +8,7 @@ Contract.catalog = {
     modifier = {"Normal", "Overtime"},
 }
 -- Only capsule runs go here, because the dice below would send the first prototype there too.
-Contract.places = {"Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City", "Beach", "Museum", "Circus", "Castle", "Desert", "Cavern", "Graveyard", "Farm", "Arctic", "Hotel"}
+Contract.places = {"Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "City", "Beach", "Museum", "Circus", "Castle", "Desert", "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Volcano"}
 Contract.targets = {"Chicken", "Duck", "Cat",
     "Dog", "Pig", "Cow", "Rabbit", "Monkey", "Capybara", "Penguin", "Pizza", "Burger", "Donut", "Banana", "Taco",
     "Cake", "IceCream", "Cheese", "Coffee", "Phone", "Toilet", "Money", "Diamond", "Sock", "Homework", "Fish",

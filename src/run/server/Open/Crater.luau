@@ -31,8 +31,9 @@ function Crater.lay(random: any, land: any, board: any, put: (...any) -> (), key
 	end
 	local left = (first - 1) * CELL - HALF
 	local spread = random:NextInteger(76, 84)
+	local mid = left + land.wide * CELL / 2 -- the streams keep the middle of the land, so no stretch gets too narrow
 	local v: any = {
-		left = left, right = left + land.wide * CELL, streams = { { x = -spread, z0 = 80 }, { x = spread, z0 = 80 } },
+		left = left, right = left + land.wide * CELL, streams = { { x = mid - spread, z0 = 80 }, { x = mid + spread, z0 = 80 } },
 		ramps = {}, bridges = {}, vents = {}, pumps = {}, barrels = {}, lift = nil,
 	}
 	board.volcano = v
@@ -54,13 +55,13 @@ function Crater.lay(random: any, land: any, board: any, put: (...any) -> (), key
 	end
 	local hut = if side == 0 then first + land.wide - 1 else first
 	home(hut, 2, if side == 0 then -1 else 1)
-	local shed = if random:NextInteger(0, 1) == 0 then 4 else 6
-	home(shed, 4, if shed == 4 then 1 else -1) -- the tool shed, one below
+	local shed = first + 3 + random:NextInteger(0, 1)
+	home(shed, 4, if shed == first + 3 then 1 else -1) -- the tool shed, one below
 
-	-- Every stretch of every rim has a ramp, clear of the buildings above and beside it.
+	-- Every stretch of every rim has a ramp, clear of the buildings above and beside it. (Else a stream would shut it in.)
 	for i, rim in Volcano.Rims do
-		for s, strip in strips(v) do
-			local low, high = strip[1] + 11, strip[2] - 11
+		for _, strip in strips(v) do
+			local low, high = strip[1] + 13, strip[2] - 13
 			if high < low then
 				return nil
 			end
@@ -70,7 +71,7 @@ function Crater.lay(random: any, land: any, board: any, put: (...any) -> (), key
 				local free = true
 				for _, one in homes do
 					local row = one.r * CELL
-					if (math.abs(row - rim) < 1 or math.abs(row - CELL - rim) < 1 or (i == 1 and one.r == 2)) and math.abs(at - one.x) < 32 then
+					if (math.abs(row - rim) < 1 or math.abs(row - CELL - rim) < 1 or (i == 1 and one.r == 2)) and math.abs(at - one.x) < 31 then
 						free = false
 					end
 				end
@@ -79,11 +80,10 @@ function Crater.lay(random: any, land: any, board: any, put: (...any) -> (), key
 					break
 				end
 			end
-			if x then
-				table.insert(v.ramps, { rim = rim, x = x })
-			elseif s == 2 then
-				return nil -- there is always a way down the middle
+			if not x then
+				return nil -- every stretch has its own way down, or the streams shut it in
 			end
+			table.insert(v.ramps, { rim = rim, x = x })
 		end
 	end
 
@@ -161,21 +161,21 @@ end
 -- May a thing stand here? Never on a ramp or its way up, a rim, a stream or what a vent and a bridge need.
 function Crater.clear(land: any, box: any, loose: boolean?): boolean
 	local hw, hd = box.w / 2, box.d / 2
-	if box.x - hw < land.left + 2 or box.x + hw > land.right - 2 or box.z + hd > Volcano.Back - 2 then
+	if box.x - hw < land.left + 5 or box.x + hw > land.right - 5 or box.z + hd > Volcano.Back - 2 then
 		return false
 	end
 	for _, rim in Volcano.Rims do
-		if math.abs(box.z - rim) < hd + 3 then
+		if math.abs(box.z - rim) < hd + 6 then
 			return false
 		end
 	end
 	for _, ramp in land.ramps do
-		if math.abs(box.x - ramp.x) < hw + Volcano.Ramp.w / 2 + 4 and box.z + hd > ramp.rim - 16 and box.z - hd < ramp.rim + Volcano.Ramp.long + 12 then
+		if math.abs(box.x - ramp.x) < hw + Volcano.Ramp.w / 2 + (if loose then 2 else 7) and box.z + hd > ramp.rim - 18 and box.z - hd < ramp.rim + Volcano.Ramp.long + (if loose then 8 else 24) then
 			return false
 		end
 	end
 	for _, stream in land.streams do
-		if box.z + hd > stream.z0 - 4 and math.abs(box.x - stream.x) < hw + Volcano.Stream / 2 + (if loose then 1 else 3) then
+		if box.z + hd > stream.z0 - 4 and math.abs(box.x - stream.x) < hw + Volcano.Stream / 2 + (if loose then 1 else 5) then
 			return false
 		end
 	end
@@ -203,12 +203,7 @@ function Crater.clear(land: any, box: any, loose: boolean?): boolean
 end
 
 -- What the place cannot do without: the lift, three pumps, the barrels, the vents. try: as in Field.
-local function why(s: string): boolean
-	print("crater: " .. s)
-	return false
-end
-
-function Crater.fixed(random: any, board: any, try: (...any) -> boolean, key: (number, number) -> number): boolean
+function Crater.fixed(random: any, board: any, things: { any }, try: (...any) -> boolean, key: (number, number) -> number): boolean
 	local v = board.volcano
 	local function room(x: number, z: number): number?
 		local there = board.at[key(math.floor((x + HALF) / CELL) + 1, math.floor(z / CELL) + 1)]
@@ -237,7 +232,11 @@ function Crater.fixed(random: any, board: any, try: (...any) -> boolean, key: (n
 				free = free and (other.x - x) ^ 2 + (other.z - z) ^ 2 > 26 ^ 2
 			end
 			local id = room(x, z)
-			if free and id and try("SteamVent", x, z, 0, id, nil, nil, 4.6) then
+			-- A vent is flat and walked over, so it is no thing. Nothing may stand on it already, and Crater.clear keeps it free later.
+			for _, thing in if free then things else {} do
+				free = free and (math.abs(thing.x - x) >= thing.w / 2 + 5 or math.abs(thing.z - z) >= thing.d / 2 + 5)
+			end
+			if free and id then
 				table.insert(v.vents, { x = x, z = z })
 				made += 1
 				if made == 2 then
@@ -246,7 +245,7 @@ function Crater.fixed(random: any, board: any, try: (...any) -> boolean, key: (n
 			end
 		end
 		if made == 0 then
-			return why("vent")
+			return false
 		end
 	end
 
@@ -264,7 +263,7 @@ function Crater.fixed(random: any, board: any, try: (...any) -> boolean, key: (n
 		end
 	end
 	if not v.lift then
-		return why("lift")
+		return false
 	end
 
 	-- Three pumps on the second and third terrace.
@@ -275,7 +274,7 @@ function Crater.fixed(random: any, board: any, try: (...any) -> boolean, key: (n
 			x, z = somewhere(list[2], Volcano.Rims[k - 1] + 10, Volcano.Rims[k] - 10, "LavaPump", 0, 8)
 		end
 		if not x then
-			return why("pump")
+			return false
 		end
 		table.insert(v.pumps, { x = x :: number, z = z :: number })
 	end
@@ -293,7 +292,7 @@ function Crater.fixed(random: any, board: any, try: (...any) -> boolean, key: (n
 		random:Shuffle(open)
 		local made = 0
 		for _, cell in open do
-			local x = stream.x + inner * 11
+			local x = stream.x + inner * 13
 			local id = room(x, cell.z)
 			local free = id ~= nil
 			for _, other in v.barrels do
@@ -308,7 +307,7 @@ function Crater.fixed(random: any, board: any, try: (...any) -> boolean, key: (n
 			end
 		end
 		if made == 0 then
-			return why("barrel")
+			return false
 		end
 	end
 

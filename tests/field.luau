@@ -232,7 +232,9 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 			for z = 8, 312, 16 do
 				local slope = math.max(math.abs(plan.height(x + 2, z) - plan.height(x - 2, z)), math.abs(plan.height(x, z + 2) - plan.height(x, z - 2))) / 4
 				longest = math.max(longest, slope)
-				if slope >= 0.5 and original then
+				if Lands.List[id].volcano then -- four terraces with faces between them
+					check("no step higher than a terrace", slope <= 7 / 4 + 0.01)
+				elseif slope >= 0.5 and original then
 					old = old or original.plan(seed)
 					local before = math.max(math.abs(old.height(x + 2, z) - old.height(x - 2, z)), math.abs(old.height(x, z + 2) - old.height(x, z - 2))) / 4
 					check("only pre-existing desert slopes", slope == before)
