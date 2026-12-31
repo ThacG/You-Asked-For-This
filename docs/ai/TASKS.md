@@ -22,7 +22,7 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
 | 1 | Fixes after the third playtest and watching teammates while down | Tested | One player and stand-ins. Waits for Thac to publish the Capsule Run file and play it with somebody. |
-| 1 | Fixes of 1 January, second list: maps, roofs, carrying, mutations, pads, hosting form, boards | Tested | One player. Waits for Thac to publish **both** files. |
+| 1 | Fixes of 1 January, second list: maps, roofs, carrying, mutations, pads, hosting form, boards | Tested | One player. Published on 1 January 2027 at 05:45. |
 | 1 | A closing sound of its own for all 20 places besides the supermarket | In progress | Astra makes and rates them. Until each one passes and pack 9 is uploaded, CUES in MoodController uses fitting sounds that exist. |
 | 1 | Sounds at 8 or more by ear | In progress | Astra makes and rates them through Codex. The new ones then need sound pack 9, which Thac uploads by hand. |
 | 1 | The 12 changes after the first playtest | Tested | One player. See the [handover](HANDOVER.md). Waits for Thac to publish and play. |

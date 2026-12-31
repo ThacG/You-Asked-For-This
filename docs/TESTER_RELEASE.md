@@ -12,7 +12,7 @@ How the game gets from this repository to testers. The lobby and the capsule run
 
 Step 3 decides what people get when they press Play. An agent never does it without a yes from Thac.
 
-## Waiting to be published, 1 January 2027, 05:40
+## Published by Thac on 1 January 2027 at 05:45, old servers restarted
 
 **Both places changed.** Publish both, one right after the other.
 

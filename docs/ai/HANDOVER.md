@@ -15,7 +15,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 1 January 2027, 05:45 · Claude Code
 
-**Thac's second list while playing live with Aki. Both release files are ready, waiting for Thac to publish both**, see the [tester release](../TESTER_RELEASE.md).
+**Thac's second list while playing live with Aki. Published by Thac at 05:45, both places, old servers restarted**, see the [tester release](../TESTER_RELEASE.md).
 
 | Point | State |
 | --- | --- |
