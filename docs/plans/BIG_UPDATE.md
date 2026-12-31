@@ -1,0 +1,253 @@
+# The big update
+
+Thac's list of 1 January 2027, put together from the ideas Thac picked (1 to 8) and Thac's own list of points. **State: waiting for Thac's review. Nothing here has been started.**
+
+After Thac's yes it is worked through around the clock, with at most 5 helpers at once, until Thac says stop. Everything keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate of 8, all ages, the server decides, tests before a release. Numbers below are proposals and can be changed in one place later.
+
+## The whole list
+
+| | Task | From | State |
+| --- | --- | --- | --- |
+| **Release 1** | **Repairs and quick wins** | | |
+| 1 | [Being teleported away from the capsule](#1-being-teleported-away) | Point 2 | Planned |
+| 2 | [See your own title](#2-your-own-title) | Point 4 | Planned |
+| 3 | [A real tornado](#3-a-real-tornado) | Point 1 | Planned |
+| 4 | [Tools that belong to the objective](#4-tools-for-every-objective) | Point 3 | Planned |
+| 5 | [Best finds: the item, and only for who picked it up first](#5-best-finds) | Point 6 | Planned |
+| 6 | [See where players quit](#6-see-where-players-quit) | Idea 3 | Planned |
+| **Release 2** | **Owning and growing** | | |
+| 7 | [Inventory without a limit](#7-inventory) | Point 4b | Planned |
+| 8 | [Index](#8-index) | Idea 5, point 5 | Planned |
+| 9 | [Levels, ranks and rewards](#9-levels-and-ranks) | Idea 6 | Planned |
+| 10 | [Player profile](#10-player-profile) | Point 7 | Planned |
+| 11 | [Funny crew awards](#11-crew-awards) | Idea 7 | Planned |
+| **Release 3** | **The lobby comes alive** | | |
+| 12 | [Tutorial with the boss](#12-tutorial-with-the-boss) | Idea 2 | Planned |
+| 13 | [16 offices to show your items](#13-sixteen-offices) | Idea 8 | Planned |
+| 14 | [Contract of the day](#14-contract-of-the-day) | Idea 4 | Planned |
+| **Release 4** | **More to do in a contract** | | |
+| 15 | [Side jobs, locks, tools and trophies](#15-side-jobs-and-locks) | Idea 1 | Planned |
+| **Then** | **Without an end, until Thac says stop** | | |
+| 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | Planned |
+
+Left out, as Thac said: something to do while down (idea 9) and the weekly event (idea 10).
+
+## What each task means
+
+### 1. Being teleported away
+
+It is the problem SWAP. Alone there is nobody to trade places with, so the game picks a spot far from you and far from the capsule. That is why a heavy item near the capsule becomes impossible.
+
+- Alone it is a short hop of at most 25 studs, and never further from the capsule than you were.
+- Nobody is moved while carrying the objective or a heavy item, or within 45 studs of the capsule.
+- Everything else that moves players (tornado, lag, monsters that carry you off) is checked for the same fault.
+- **Done when** a player alone gets a heavy item home with SWAP active, in every place, by test.
+
+### 2. Your own title
+
+The game leaves out your own title on purpose. It will stand above your own head in the lobby, and your profile shows it too. In a run you play in the first person, so there you see it in the menus.
+
+### 3. A real tornado
+
+Today it is about 9 studs high and only drops things somewhere else.
+
+- **Size:** outdoors 60 to 90 studs high, seen from everywhere. Indoors it fills the room and tears through the ceiling.
+- **Pull:** you feel wind first, then it drags players, loot, monsters and furniture towards it. Running straight away or holding on behind something solid saves you.
+- **Inside:** what it caught circles around it, visibly, and is then flung out in an arc.
+- **Damage:** it breaks walls, roofs, trees, stalls and cars on its way and leaves a trail of rubble.
+- **Fair:** a dark sky and a siren announce it. It never comes to the capsule and never throws the objective further from home. A landing hurts but does not take you out from full health.
+- **Done when** it is played indoors and outdoors in Studio, at 60 frames a second, and its effect passes the gate.
+
+### 4. Tools for every objective
+
+They stand ready in the capsule when the contract starts. You take them in your hand, and they really work.
+
+| Objective | What you get |
+| --- | --- |
+| Photograph | A camera with a viewfinder, zoom and flash. It prints the picture you really took, and the best one hangs in the capsule afterwards |
+| Replace | The cardboard copy |
+| Catch | A net that slows it down for a moment |
+| Rescue | A whistle that calls it back to you |
+| Feed | A lunchbox that holds three snacks |
+| Round up | A basket for the small ones |
+| Assemble | A wrench that makes building faster |
+| Deliver | The parcel, with a cover that keeps it quiet for a while |
+| Guard | An air horn that drives a monster back |
+| Wake up | A master key that winds the alarm clocks |
+| Find the real | A detector that beeps faster near the real one |
+| Pinata, rainbow and the other special ones | A stick, a prism, and so on, one each |
+
+If a tool is lost, the capsule has another one after a while, so no contract gets stuck. Tools do not use up one of your four slots, unless you want them in your pocket.
+
+### 5. Best finds
+
+- The board shows the item itself: name in the colour of its rarity, its mutations, its picture and its price.
+- It counts only for **the player who picked it up first**. Handing it over, the crew cargo and somebody else's locker do not change that.
+- It counts when it comes home, whoever carries it. If the run fails, it does not.
+- Finds saved until now know neither the item nor who was first. So **the board starts new**, and the old numbers stay saved but are not shown.
+
+### 6. See where players quit
+
+Roblox's own analytics, shown in Creator Hub. No names and nothing personal.
+
+- **Steps of a new player:** joined, tutorial begun, tutorial done, first contract written, capsule left, objective done, first sale, second run.
+- **Contracts:** place, monster, objective, problem, depth, difficulty, how it ended and how long it took.
+- **Money:** where it comes from and what it is spent on.
+- A short weekly page, "where players stop", with what to change.
+
+### 7. Inventory
+
+- A button in the lobby opens everything you own. New rows appear as you own more, and you scroll.
+- **No limit.** Today the oldest things are sold by themselves above 60. That stops.
+- Sort by price, rarity, newest or name. Search and filter by place, rarity or mutation.
+- Selling uses the same scrolling list, with "select all common ones" and a lock, so favourites cannot be sold by accident.
+- Works with a mouse, touch and a controller, and stays smooth with 1,000 things.
+
+### 8. Index
+
+| Page | What is on it |
+| --- | --- |
+| General | All 24 general items |
+| Places | One page for each place with its six items |
+| Mutations | All 32 |
+| Monsters | Everyone you met, with a tip and its trophy |
+| Objectives, problems, special finds | What you have done, survived and discovered |
+
+- **Unknown until unlocked:** a dark outline and "???". You unlock an item by bringing it home. Then you see its picture, rarity, price range, chance, joke, how many you found and your best one.
+- Whatever already lies in your storage counts from the first day.
+- **What it is good for** (after looking at how other collecting games do it):
+
+| Reward | For |
+| --- | --- |
+| Money and experience at once | Every new entry, more for rarer ones |
+| +2% on every sale, up to +30% | Every full page |
+| +10% better finds in that place | The full page of a place |
+| Slightly more mutations, up to +25% | 25, 50, 75 and 100% of all mutations |
+| A title, a capsule look and an office decoration | 25, 50, 75 and 100% of the whole index |
+
+### 9. Levels and ranks
+
+Experience comes from finished contracts (more for difficult and deep ones), side jobs, new index entries and the contract of the day. A failed contract still gives a third.
+
+| Level | Rank |
+| --- | --- |
+| 1, 10, 20, 30, 40 | Intern, Trainee, Junior, Employee, Senior |
+| 50, 60, 70, 80, 90 | Team leader, Manager, Director, Vice president, Partner |
+| 100 | The Boss, and from there golden stars without an end |
+
+- **Every level:** money. **Every 5:** supplies or a decoration. **Every 10:** the new rank with a title, a capsule look and more shelves in your office.
+- A bar shows your progress in the lobby and after every run, with a small celebration for a new level.
+- Your level stands beside your name in the lobby and in the crew list.
+- No level can be bought with Robux, and nobody is shut out of any place or word.
+- What players have done already counts, so nobody starts at zero.
+
+### 10. Player profile
+
+Opens from the lobby menu, or by looking at another player there. One setting hides it from others.
+
+**Shown:** avatar, title, level, playtime, runs, contracts won and failed, deepest depth, longest streak, objectives by kind, money earned, spent and owned, items brought home, best find with its picture, rarest mutation, index progress, times down, colleagues rescued, monsters met and most dangerous monster, favourite place, distance walked, things broken, photos taken, awards.
+
+Depth, contracts, objectives, runs, wins and best run exist already. **Everything new, playtime too, starts counting on the day of the release.** Nothing older was saved.
+
+### 11. Crew awards
+
+After every run each player gets at least one, on the way home. About 30 to begin with, such as "Most times eaten", "Dropped the most", "Ran away first", "Best photo", "Broke half the building", "Did nothing, looked good". Always friendly, never mean. The profile counts them.
+
+### 12. Tutorial with the boss
+
+- **The boss** is a character of our own, with a portrait, moving mouth and expressions. Words appear letter by letter with a mumbling sound that changes with the mood. You can click ahead and skip everything.
+- **It is a real run, not a text.** Alone, in a small and safe version of the supermarket:
+
+| Step | You learn |
+| --- | --- |
+| 1 | The boss hires you on the plaza and sends you to a capsule |
+| 2 | Writing a contract. The blanks are filled in, one is yours |
+| 3 | Picking up, dropping and storing |
+| 4 | A slow monster, how to hide and get away |
+| 5 | Finding and catching the objective |
+| 6 | Getting back in time, and choosing between home and deeper |
+| 7 | Selling, the shop, your office and the index |
+
+- New players are asked once. It gives a first reward, and it can be repeated from the settings.
+- Works with a mouse, touch and a controller, and the hints show the right buttons.
+
+### 13. Sixteen offices
+
+- The workshop in the desk drawer says "opening soon" today. Its door will lead to a **corridor with 16 real offices**, one for each of the 16 players of a server. It is a place of its own, so the plaza does not get slower.
+- Your office is yours as soon as you join, with your name, rank and level at the door. A button brings you there.
+- **Stands and shelves:** 6 to begin with, up to 24 with your rank. What stands there keeps its mutation, glow and size, with a sign for name and price.
+- What is shown cannot be sold until you take it down. Nobody else can take or move it.
+- Visitors can look at everything and leave a like, one a day. Desk, wallpaper, floor and lamps can be bought with game money.
+- **Done when** 16 full offices run smoothly on a weak phone setting.
+
+### 14. Contract of the day
+
+- One strange contract for everybody, new every day at the same time all over the world. The same place, monster, objective, problem and map.
+- Three tries a day, the best one counts. A board of its own for today and yesterday.
+- **Playing several days in a row:** a growing reward up to day 7, then it stays there. One missed day does not take everything away.
+- It is chosen from the capsule form with one button, alone or with a crew.
+
+### 15. Side jobs and locks
+
+The rules are built and switched off, see [the plan](GAMEPLAY_DEPTH.md). Missing: about [150 models](DEPTH_MODELS.md), screens, sounds, and the repair of tools that cannot be taken out of a cabinet.
+
+- The target is locked away: keycards, generators, a code, a scale or bait
+- Three side jobs per contract with a bonus
+- Hunters can be worn down and drop a trophy, which also goes into the index and your office
+- Six tools, from the paper net to the squeaky duck. Together with task 4 they become one system
+- It is switched on in steps, as soon as the models of one part pass
+
+### 16. More of everything
+
+First what is half done, then new words. Everything gets a difficulty, something only it can do, a picture, a model, a sound, six own items for a place, its page in the index and tests.
+
+| Order | What |
+| --- | --- |
+| First | **Finish 17 held back words.** Monsters: octopus, frog, grandma, crocodile, Santa, rat. Things: potato, nest egg, unicorn, teddy, toy car, lucky block, umbrella, star, crown. Places: underwater and the moon |
+| Places | Airport, jungle, zoo, swimming pool, stadium, theme park, cruise ship, western town, library, cinema, toy shop, subway, skyscraper, restaurant |
+| Monsters | Baby, elephant, wolf, lion, troll, giant crab, mermaid, bat, cyclops, scorpion, nutcracker, noob |
+| Objectives (what to do) | Clean up, repair, cook, race, hide and seek, build a tower, put on a show |
+| Things to catch | Car, robot dog, trophy, birthday present, treasure map, turtle, panda, guitar |
+| Problems | Snow, confetti, small doors, nobody may jump, everything is loud, upside down, tied hands, heavy pockets |
+
+Words that real players typed and the game did not know come before this list, as soon as that count is switched on.
+
+## Order and why
+
+- **The repairs come first,** because they spoil rounds today. The counting of task 6 goes with them, so we can compare before and after.
+- **7 to 10 share the same saved data,** so they are built together and published together.
+- **The offices need the inventory and the ranks,** and the tutorial shows all of it, so both come after.
+- **16 already starts beside the others** wherever a helper has nothing else to do, with the 15 characters that have a picture.
+
+## What slows it down
+
+| What | Until when | What happens meanwhile |
+| --- | --- | --- |
+| **Astra** (makes and rates sounds) has 3% left this week | 6 January, 12:29 | The boss's mumble and all other sounds are described and connected, then made on that day |
+| **New pictures:** Google's allowance is used up, ElevenLabs has no credits | About 6 January, ElevenLabs about 12 January | Rules, saving and tests first. Screens use picture families that have passed. Models only where a picture exists |
+| **Claude's own limit** | Resets by itself | The work stops and goes on afterwards |
+| **This computer** | Always | It has to stay on, with VS Code open. Only one agent at a time can use Studio |
+
+So releases 1 and 2 come first in any case. The boss's figure, the offices and the 150 models need new pictures.
+
+## What needs Thac
+
+| When | What |
+| --- | --- |
+| Now | A yes to this list, or changes |
+| After each release | Publish both places, one right after the other. I prepare the files and say which clicks |
+| From 6 January | Choose the boss from three pictures. Upload the sound pack by hand |
+| Any time | A round on a real phone, and one with two real players |
+
+**Four choices I made.** They stay like this unless Thac changes them:
+
+1. The board of best finds starts new.
+2. The offices are behind the workshop in the desk drawer.
+3. The contract of the day has three tries, and the best one counts.
+4. The tutorial is offered to new players, never forced.
+
+## Log
+
+| When | What |
+| --- | --- |
+| 1 January 2027 | List written, waiting for review |

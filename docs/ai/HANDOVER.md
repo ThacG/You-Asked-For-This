@@ -15,6 +15,8 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 1 January 2027, 05:45 · Claude Code
 
+**Next: the [big update](../plans/BIG_UPDATE.md), 16 tasks picked by Thac. It waits for Thac's review. Start nothing from it before Thac says yes.**
+
 **Thac's second list while playing live with Aki. Published by Thac at 05:45, both places, old servers restarted**, see the [tester release](../TESTER_RELEASE.md).
 
 | Point | State |
