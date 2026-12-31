@@ -244,3 +244,112 @@ Width, depth and height in studs. Names in the order of the sheet.
 | VelvetChair | 5 x 5 x 6 | 1,500 | |
 | MarbleHearth | 14 x 4 x 11 | 3,000 | |
 | BrassPalm, MiniBar, FabricLamp, SuitcaseStack | 2 to 6 | 1,500 | |
+
+## Candyland in detail
+
+**The feeling:** a child's dream in which everything is sweet, nothing stands still and the floor has its own opinion. Typed as candyland, candy, sweets, chocolate, dessert, cake or sugar.
+
+**The ground.** Open land of 8 by 8 squares at golden hour: sugar grass, biscuit paths, soft hills. The gingerbread factory with its turning liquorice wheel is the landmark and stands at the far end. The other zones: jelly hills, lollipop wood, cotton candy grove, gumball square, doughnut arches, caramel marsh, cupcake market.
+
+**The chocolate river** is what the place is about. It runs from the factory in three or four bends to the landing beside the capsule, 12 studs wide, at 9 studs a second.
+
+- Whatever falls into it swims down to the landing and lies there: loot, people, monsters. This is how heavy loot gets home, and also how a hunter gets to your capsule.
+- People can swim in it and cannot hold anything heavy there. Whoever climbs out is covered in chocolate and 20% slower for 5 seconds.
+- Two wafer bridges cross it. Each breaks under a third person or a big monster, and grows back after 40 seconds.
+
+**Jelly** throws up whoever lands on it or runs over it, about 24 studs high and on in the direction they were going. No fall in Candyland costs health. Loot and small monsters bounce as well, big monsters squash a jelly flat for 10 seconds.
+
+**Caramel** holds: whoever walks in it moves at a third of the speed and cannot jump. Somebody at the edge pulls them out by holding E for 1 second. Monsters stick for 3 seconds.
+
+**Sugar rush.** Every gumball machine gives one sweet per person and minute: 8 seconds of sprinting without getting tired, then 4 seconds in which only walking works. It makes the pocket rattle, so running is heard twice as far.
+
+**Safe houses:** two gingerbread houses of one square with one door.
+
+**The edge** is ice cream mountains.
+
+**Finds:** a layer cake as big as a house (12%). Its eight candles want to be blown out within 12 seconds, then it opens and there is a treasure inside. A lemonade spring (6%) that lifts whoever steps into it 30 studs and lets them glide where they look.
+
+**Items:** Jawbreaker (Roll, common), Shaken lemonade (Loud, uncommon), Glowing gummy worm (Glow, rare), Chocolate anvil (Heavy, epic), Spun sugar swan (Fragile, legendary), Rock candy crown (Treasure, mythic).
+
+### Models
+
+Width, depth and height in studs. Names in the order of the sheet.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| SweetFactory | 60 x 46 x 50 | 20,000 | The landmark. Hollow, gate of 14 x 14 in front |
+| LiquoriceWheel | 26 x 5 x 26 | 3,000 | A part of its own that turns, on the side of the factory |
+| WaferBridge | 9 x 18 x 5 | 3,000 | |
+| JellyHill | 22 x 22 x 11 | 1,500 | The game makes it wobble |
+| JellyCube | 7 x 7 x 6 | 500 | |
+| LollipopTree | 9 x 3 x 20 | 1,500 | |
+| CottonTree | 14 x 14 x 20 | 3,000 | |
+| IceCreamMountain | 44 x 22 x 34 | 3,000 | The edge of the map |
+| GingerHouse | 38 x 38 x 27 | 8,000 | Hollow safe house, door of 6 x 8.5 |
+| CookieRock | 10 x 9 x 7 | 1,500 | |
+| CaneFence | 10 x 1.5 x 5 | 800 | They fit together end to end |
+| CaneLamp | 4 x 4 x 13 | 1,500 | |
+| ChocolateFountain | 13 x 13 x 14 | 3,000 | The falling chocolate belongs to the game |
+| SweetJar | 6 x 6 x 8 | 1,500 | |
+| DoughnutArch | 20 x 6 x 18 | 3,000 | Opening of 12 |
+| WaferStack | 7 x 5 x 5 | 800 | |
+| GumballMachine | 5 x 5 x 10 | 3,000 | |
+| MarshmallowBench | 9 x 4 x 4 | 800 | |
+| SugarCrystal | 6 x 6 x 9 | 800 | |
+| CupcakeStand | 11 x 8 x 11 | 3,000 | |
+
+## Volcano in detail
+
+**The feeling:** the best things are at the bottom, and the bottom is getting smaller. Typed as volcano, lava, magma, crater or eruption.
+
+**The ground.** Open land of 8 by 8 squares inside an old crater at dusk. The capsule stands on the highest of four terraces, each 7 studs lower than the one before, with ramps between them. The lava lake lies behind the lowest one. The crater drill on the edge is the landmark. The other zones: research hut, basalt steps, ash wood, rail yard, stone heads, steam field, pumping station.
+
+**The lava** is what the place is about. It climbs with the clock of the contract: the lowest terrace is gone after 35% of the time, the second after 60%, the third after 85%. The top always stays dry.
+
+- The ground glows and crackles 10 seconds before the lava comes, and the mine's horn blows once for each terrace.
+- Most loot lies low, and the lower it lies, the better it is. What the lava reaches sinks and is gone.
+- Whoever touches the lava jumps up with smoking trousers, lands uphill and loses 20 health, never the last 15. Nothing worse happens.
+- Somebody who is down is carried by a black slab to the new shore, so nobody becomes impossible to rescue.
+- The target of the contract always walks uphill ahead of the lava. It can never be lost.
+- Monsters avoid it. One that is caught by it stands as black stone for 8 seconds and shakes it off. Those bigger than a house wade through.
+
+**Pumps.** Three lava pumps stand on the second and third terrace. Turning one for 4 seconds stops the climb for 25 seconds. It is loud, and each works once.
+
+**Two streams** run down from the edge to the lake, 10 studs wide, with a rope bridge each. Pushing one of the cooling barrels into a stream makes a black crust that holds for 30 seconds.
+
+**Ways up:** steam vents blow every 12 seconds and lift whoever stands on them one terrace higher, monsters too. The mine lift carries two people or one heavy thing from the lowest terrace to the top in 6 seconds, until the lava has its foot.
+
+**Safe houses:** the research hut on the top terrace and the tool shed on the one below it.
+
+**The edge** is the wall of the crater, basalt columns in front of black rock.
+
+**Finds:** a stone head that is ticklish (12%). Hold E for 2 seconds under its nose and it sneezes: everything loose in front of it flies one terrace uphill, and out comes a treasure. A nest with a warm stone egg (6%) on the lowest terrace, worth as much as a mythic item, and it glows through the bag so that monsters see its carrier from further away.
+
+**Items:** Hopping lava stone (Roll, common), Quake bell (Loud, uncommon), Ember in a jar (Glow, rare), Basalt block (Heavy, epic), Obsidian mirror (Fragile, legendary), Fire opal (Treasure, mythic).
+
+### Models
+
+Width, depth and height in studs. Names in the order of the sheet.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| CraterDrill | 40 x 40 x 60 | 20,000 | The landmark. The drill bit is a part of its own named Bit |
+| ResearchHut | 38 x 38 x 28 | 8,000 | Hollow safe house on short stilts, door of 6 x 8.5 with a ramp |
+| RopeBridge | 7 x 18 x 5 | 3,000 | |
+| MineLift | 10 x 10 x 34 | 8,000 | The basket is a part of its own named Basket |
+| LavaPump | 9 x 9 x 11 | 3,000 | The hand wheel is a part of its own named Wheel |
+| BasaltColumns | 40 x 18 x 34 | 3,000 | The edge of the map |
+| BlackBoulder | 11 x 10 x 8 | 1,500 | |
+| ObsidianSpike | 6 x 6 x 13 | 800 | |
+| AshTree | 13 x 13 x 20 | 3,000 | |
+| VolcanoFern | 6 x 6 x 4 | 800 | |
+| SteamVent | 8 x 8 x 3 | 1,500 | |
+| WarningLamp | 3 x 3 x 11 | 1,500 | |
+| CoolingBarrel | 5 x 5 x 6 | 800 | |
+| SensorMast | 6 x 6 x 24 | 1,500 | |
+| SupplyCrate | 5 x 5 x 5 | 800 | |
+| OreCart | 7 x 10 x 7 | 3,000 | |
+| RailPiece | 6 x 10 x 1 | 500 | They fit together end to end |
+| StoneHead | 13 x 13 x 20 | 3,000 | |
+| RockLadder | 4 x 1.5 x 14 | 500 | |
+| HeatShield | 10 x 3 x 9 | 800 | |
