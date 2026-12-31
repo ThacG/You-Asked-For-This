@@ -560,6 +560,8 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 		Depth.Use(player, first, second)
 	elseif action == "Wriggle" then
 		CurseService.Wriggle(player)
+	elseif action == "Pop" then
+		ProblemService.Pop(player)
 	elseif action == "Vote" then
 		vote(player, first)
 	elseif action == "Write" then

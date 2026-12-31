@@ -35,6 +35,9 @@ Tricks.List = {
 	Balloon = { trick = "Lifts" }, -- higher jumps and slow falling until it pops, see Lifting
 	Football = { trick = "Ball" }, -- nobody can carry it, so kick it home, see Rolling
 	Magnet = { trick = "Pulls" }, -- metal comes to whoever holds it, see Pulling
+	Pumpkin = { trick = "Candle", wide = 7 }, -- its light keeps hunters out while the candle burns, see Candles
+	Piano = { trick = "Notes", step = 3.5, soft = 8, loud = 120, quiet = 12, roll = 10, most = 6 }, -- a note with every step, and wheels
+	Train = { trick = "Follow" }, -- comes after whoever whistled, see Train
 } :: { [string]: Trick }
 
 -- Does somebody at x, z stand behind a body that looks along yaw?
@@ -46,6 +49,21 @@ end
 -- How big something is that melts, after this many seconds of running.
 function Tricks.melted(row: Trick, ran: number): number
 	return 1 - (1 - row.least) * math.clamp(ran / row.over, 0, 1)
+end
+
+-- Which way is down from here, and only where there is a real slope. height: of the ground at a spot, in studs.
+function Tricks.downhill(height: (number, number) -> number, x: number, z: number): (number?, number?)
+	local here, most = height(x, z), 0.35 -- less than this in three studs is flat
+	local bx: number?, bz: number? = nil, nil
+	for i = 0, 7 do
+		local turn = i * math.pi / 4
+		local dx, dz = math.sin(turn), math.cos(turn)
+		local drop = here - height(x + dx * 3, z + dz * 3)
+		if drop > most then
+			bx, bz, most = dx, dz, drop
+		end
+	end
+	return bx, bz
 end
 
 return Tricks

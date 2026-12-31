@@ -12,7 +12,7 @@ Contract.places = {"Supermarket", "Backrooms", "School", "Hospital", "Prison", "
 Contract.targets = {"Chicken", "Duck", "Cat",
     "Dog", "Pig", "Cow", "Rabbit", "Monkey", "Capybara", "Penguin", "Pizza", "Burger", "Donut", "Banana", "Taco",
     "Cake", "IceCream", "Cheese", "Coffee", "Phone", "Toilet", "Money", "Diamond", "Sock", "Homework", "Fish",
-    "Balloon", "Football", "Magnet"}
+    "Balloon", "Football", "Magnet", "Pumpkin", "Piano", "Train"}
 
 function Contract.roll(seed)
     local out = {}
@@ -52,7 +52,7 @@ end
 -- Capsule runs. config is RunConfig, crew is {alive=, aboard=} as counted by the server.
 Contract.twists = {"LowGravity","Slippery","Blackout","Overtime","Echoes","Rage","Double",
     "Fog","Flood","Lava","Meteors","Tiny","Speed","Sleepy","Backwards","Wind","Invisible","Freeze","Swap",
-    "GiantHeads","Hiccups","Sticky","Friendship","Tag"}
+    "GiantHeads","Hiccups","Sticky","Friendship","Tag","Bubbles","Birthday"}
 
 -- One job as shown on the contract board. Everything in it can be saved and sent.
 -- written: what the crew asked for, {target=, location=, twist=}. Deeper down head office adds twists of its own.

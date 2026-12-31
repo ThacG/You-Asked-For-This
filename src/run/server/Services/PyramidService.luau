@@ -54,7 +54,7 @@ local function tell(now: Job, why: string, detail: any?)
 end
 
 local function busy(player: Player): boolean
-	return (player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") or player:GetAttribute("Flight")) and true or false
+	return (player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") or player:GetAttribute("Flight") or player:GetAttribute("Whirled")) and true or false
 end
 
 local function hurt(player: Player, damage: number, why: string)

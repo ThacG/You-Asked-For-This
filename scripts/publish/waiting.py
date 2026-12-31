@@ -6,9 +6,9 @@ import re
 
 # Place, monster or thing to catch, and the set of models in Studio's folder that belongs to it.
 PLACES = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic"}
-MONSTERS = ["Teacher", "Scarecrow", "Snowman", "Loafer", "Tiger"]
+MONSTERS = ["Teacher", "Scarecrow", "Snowman", "Loafer", "Tiger", "Gingerbread", "Gnome", "Tornado"]
 OBJECTIVES = ["Pinata", "Rainbow"]
-TARGETS = ["Balloon", "Football", "Magnet"]
+TARGETS = ["Balloon", "Football", "Magnet", "Pumpkin", "Piano", "Train"]
 PICTURES = r"Office|Ground|Fx(Foam|Surf|Gleam)|SkyDusk|SkyHarvest|SurfaceCavern|SurfacePainting"
 
 SETS = "|".join([*PLACES.values(), "Party"])

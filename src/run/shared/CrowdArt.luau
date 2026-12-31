@@ -171,6 +171,33 @@ return {
 		style = { warn = 0.6, arms = -1.3, bend = -0.2, hunch = 0.05, loll = 0.35, limp = 0.3, lunge = 1, stride = 0.6 },
 		sounds = { Caw = { "GooseHonk", 0.8, 120, 2 }, Spot = { "GooseHonk", 0.6, 110, 2 }, Attack = { "BoneThrow", 0.7, 90 }, Step = { "ZombieStep", 0.2, 34 } },
 	},
+	Gingerbread = { -- stand-in until it has a model. The line it draws and its crumbs are drawn by CreatureController.
+		rig = "Person", pace = 1.2, joints = PERSON, order = LIMBS, plain = figure("C07A3A", "B86E30", "C07A3A"),
+		style = { warn = 1.2, arms = -0.4, bend = -0.2, hunch = 0.15, loll = 0.05, limp = 0, lunge = 1, stride = 0.8 },
+		sounds = { Attack = { "ClownHorn", 0.8, 130 }, Crumble = { "FurnitureCrash", 0.6, 100 }, Whole = { "SlimeSquish", 0.5, 60 }, Step = { "ZombieStep", 0.25, 45 }, Idle = { "WizardMumble", 0.2, 45 } },
+	},
+	Gnome = { -- stand-in until it has a model. Knee high, and silent until it is seen.
+		rig = "Person", pace = 0.9, order = { "Body", "Head", "LegL", "LegR" },
+		joints = { Body = { at = V(0, 0.6, 0) }, Head = { parent = "Body", at = V(0, 1.5, 0) }, LegL = { at = V(0.25, 0.6, 0) }, LegR = { at = V(-0.25, 0.6, 0) } },
+		plain = {
+			Body = { one(0, 1.05, 0, 1, 0.9, 0.7, "3D7BD9"), one(0, 1.25, 0.4, 0.8, 0.6, 0.2, "F4F9FF") },
+			Head = { one(0, 1.85, 0, 0.8, 0.7, 0.7, "E3A982"), one(0, 2.35, 0, 0.9, 0.3, 0.9, "E03A30"), one(0, 2.65, 0, 0.5, 0.35, 0.5, "E03A30") },
+			LegL = { one(0.25, 0.3, 0.05, 0.3, 0.6, 0.5, "2A313B") }, LegR = { one(-0.25, 0.3, 0.05, 0.3, 0.6, 0.5, "2A313B") },
+		},
+		style = { warn = 0.6, arms = 0, bend = 0, hunch = 0.1, loll = 0, limp = 0, lunge = 0.6, stride = 0.4 },
+		sounds = { Giggle = { "DoubleGiggle", 0.7, 70 }, Rustle = { "SlimeSquish", 0.25, 30 } },
+	},
+	Tornado = { -- stand-in until it has a model. CreatureController spins it.
+		rig = "Person", pace = 1, order = { "Body", "Mid", "Top" },
+		joints = { Body = { at = V(0, 1, 0) }, Mid = { parent = "Body", at = V(0, 3.5, 0) }, Top = { parent = "Mid", at = V(0, 6, 0) } },
+		plain = {
+			Body = { one(0, 0.6, 0, 1.4, 1.2, 1.4, "B8C4CC"), one(0.3, 1.8, 0, 2.2, 1.2, 2.2, "C9D3DA") },
+			Mid = { one(-0.3, 3.2, 0, 3.2, 1.4, 3.2, "B8C4CC"), one(0.3, 4.8, 0, 4.2, 1.6, 4.2, "C9D3DA") },
+			Top = { one(-0.2, 6.6, 0, 5, 1.8, 5, "B8C4CC"), one(2.6, 6, 0, 0.7, 0.4, 0.9, "7A4B2A") },
+		},
+		style = { warn = 1, arms = 0, bend = 0, hunch = 0, loll = 0, limp = 0, lunge = 1, stride = 0 },
+		sounds = { Idle = { "GhostWail", 0.3, 90 } },
+	},
 	Snowman = { -- stand-in until it has a model. Three balls of snow, the bottom one rolls, see CreatureController.
 		rig = "Person", pace = 0.45, shy = true, order = { "Ball", "Body", "Head", "ArmL", "ArmR" },
 		joints = {

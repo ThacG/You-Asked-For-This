@@ -6,7 +6,7 @@ local Stimuli = require(script.Parent.Stimuli)
 
 local Brain = {}
 
-export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, sprints: boolean?, quiet: number?, big: number?, it: boolean?, lookX: number?, lookZ: number? } -- speed is measured, not claimed. big: a huge head shows further, unless they duck. unlit: no torch, in the dark. quiet: how far their steps carry, 1 or less
+export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, sprints: boolean?, quiet: number?, big: number?, it: boolean?, laced: boolean?, high: number?, lookX: number?, lookZ: number? } -- speed is measured, not claimed. big: a huge head shows further, unless they duck. unlit: no torch, in the dark. quiet: how far their steps carry, 1 or less
 export type Known = { id: any, x: number, z: number, at: number, seen: boolean, gait: string, look: number? } -- the last thing noticed about someone. look: 1 when they look straight at it, -1 with their back to it
 export type World = {
 	floor: Grid.Floor, now: number, people: { Person }, noises: Stimuli.List, crew: number,

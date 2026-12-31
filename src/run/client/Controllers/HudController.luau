@@ -175,7 +175,10 @@ local function goalText(phase: string, sheet: any): (string, string)
 			local target, where = RunText.name(sheet.spec.target):upper(), State.get("Target")
 			local news = surpriseText(math.floor(workspace:GetServerTimeNow() / 8))
 			local rolls = Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Ball" -- nobody can carry it
-			if where == "Floor" and rolls then
+			local follows = Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Follow"
+			if where == "Floor" and follows then
+				return `BRING THE {target} HOME`, if news then news else "Whistle, and it follows you. Mind the corners."
+			elseif where == "Floor" and rolls then
 				return `KICK THE {target} HOME`, if news then news else "All the way into the capsule. Kicks are loud."
 			elseif where == "Floor" then
 				return `PICK UP THE {target}`, `It is on the floor. No {RunText.name(sheet.spec.target):lower()}, no pay.`
@@ -187,7 +190,9 @@ local function goalText(phase: string, sheet: any): (string, string)
 			return "BACK TO THE CAPSULE", if news then news elseif me and me.aboard then leaving() else "Grab more loot, or go inside"
 		end
 		local row, task = Objectives.row(sheet.task), State.list("Task")
-		if task and task.stage == "Carry" and Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Ball" then
+		if task and task.stage == "Carry" and Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Follow" then
+			return `BRING THE {RunText.name(sheet.spec.target):upper()} HOME`, "The marker shows where. Whistle, and lead it."
+		elseif task and task.stage == "Carry" and Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Ball" then
 			return `KICK THE {RunText.name(sheet.spec.target):upper()} HOME`, "The marker shows where. Walk into it."
 		elseif task and task.stage == "Carry" then
 			return `PICK UP THE {RunText.name(sheet.spec.target):upper()}`, "The marker shows where. Use both arms."
@@ -620,7 +625,8 @@ local function taskNews(reason: string, id: any): { string }?
 	elseif reason == "TaskDone" then
 		local trick = Tricks.List[sheet.spec.target]
 		local kicked = trick ~= nil and trick.trick == "Ball" -- nobody can carry that one
-		return { row.title, if kicked then (row.body:gsub("Carry it[^.]*%.", "Kick it to the capsule.")) else row.body, "good" }
+		local follows = trick ~= nil and trick.trick == "Follow"
+		return { row.title, if kicked then (row.body:gsub("Carry it[^.]*%.", "Kick it to the capsule.")) elseif follows then (row.body:gsub("Carry it[^.]*%.", "Whistle, and it follows you.")) else row.body, "good" }
 	end
 	return { Objectives.title(id, RunText.name(sheet.spec.target):upper()), row.line, "info" }
 end

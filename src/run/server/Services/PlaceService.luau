@@ -653,7 +653,7 @@ function PlaceService.Load(map: any, id: string, seed: number, reward: number)
 			prompt.Triggered:Connect(function(player)
 				local now = job
 				local mine = now and now.hidden[player]
-				if player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") or player:GetAttribute("Flight") then
+				if player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") or player:GetAttribute("Flight") or player:GetAttribute("Whirled") then
 					return -- no hands free
 				end
 				if now == new and new.opened and (mine or (new.now >= spot.readyAt and Body.near(player, one.part.Position, 12))) then

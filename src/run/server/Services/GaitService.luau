@@ -72,6 +72,7 @@ function GaitService.Ask(player: Player, want: any)
 		return
 	end
 	mine.want = want
+	player:SetAttribute("Hurry", want == "Sprint" or nil) -- asking to run, even with full arms: it blows out a candle
 	apply(player, mine)
 end
 

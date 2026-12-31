@@ -17,6 +17,9 @@ local StorageService = require(script.Parent.StorageService)
 local StrikeService = require(script.Parent.StrikeService)
 local Town = require(script.Parent.Parent.Open.Town)
 
+local Brain = require(script.Parent.Parent.Creatures.Brain)
+local Whirl = require(script.Parent.Parent.Creatures.Whirl)
+local RunService = game:GetService("RunService")
 local CurseService = {}
 
 type Chest = { part: BasePart, x: number, z: number, count: number }
@@ -35,6 +38,211 @@ type Pupil = { kept: Detention.Kept, at: CFrame, part: BasePart, jump: number }
 local pupils: { [Player]: Pupil } = {} -- who sits in detention
 
 CurseService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of the target or a colleague
+
+-- Tied shoelaces, and whoever the tornado carries.
+type Knot = { since: number, part: Attachment, alone: number } -- alone: seconds with nobody there to help
+type Ride = { over: number, from: CFrame, to: CFrame, eye: Model }
+local knots: { [Player]: Knot } = {}
+local rides: { [Player]: Ride } = {}
+local dropped: { [any]: number } = {} -- by player, thing or monster: when the tornado may take it again
+local turned = 0 -- when the tornado last looked for something to take
+
+-- Who of the crew could kneel down here?
+local function hands(laced: Player): number
+	local count = 0
+	for _, other in Players:GetPlayers() do
+		local humanoid = Body.humanoid(other)
+		if other ~= laced and not knots[other] and not rides[other] and Body.root(other) and humanoid and humanoid.Health > 0 then
+			count += 1
+		end
+	end
+	return count
+end
+
+local function untie(player: Player, why: string?)
+	local knot = knots[player]
+	if not knot then
+		return
+	end
+	knots[player] = nil
+	knot.part:Destroy()
+	player:SetAttribute("Laced", nil)
+	if why then
+		StateService.Tell(player, why)
+	end
+end
+
+local function near(player: Player): boolean -- the capsule
+	local root = Body.root(player)
+	return root ~= nil and (CapsuleService.Home(root.Position) or (root.Position - CapsuleService.Threshold.Position).Magnitude < Kinds.Lace.door)
+end
+
+local function lace(player: Player)
+	local root = Body.root(player)
+	if not root or knots[player] or rides[player] or CurseService.Safe(player) or near(player) then
+		return
+	end
+	local part = Instance.new("Attachment")
+	part.Name = "Laces"
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name, prompt.ActionText, prompt.ObjectText = "Untie", "Untie", player.DisplayName
+	prompt.MaxActivationDistance, prompt.HoldDuration, prompt.RequiresLineOfSight = Kinds.Lace.reach, Kinds.Lace.help, false
+	prompt.Parent = part
+	part.Position = Vector3.new(0, -1, 0)
+	part.Parent = root
+	knots[player] = { since = workspace:GetServerTimeNow(), part = part, alone = 0 }
+	player:SetAttribute("Laced", true)
+	prompt.Triggered:Connect(function(helper: Player)
+		local from, at, humanoid = Body.root(helper), Body.root(player), Body.humanoid(helper)
+		if knots[player] and knots[player].part == part and helper ~= player and from and at and humanoid and humanoid.Health > 0
+			and not knots[helper] and not CurseService.Safe(helper) and (from.Position - at.Position).Magnitude <= Kinds.Lace.reach + 2 then
+			untie(player, "Untied")
+		end
+	end)
+end
+
+local function knotted(now: number, dt: number)
+	for player, knot in knots do
+		local root, humanoid = Body.root(player), Body.humanoid(player)
+		knot.alone = if hands(player) == 0 then knot.alone + dt else 0
+		if not root or not humanoid or humanoid.Health <= 0 or knot.part.Parent ~= root or near(player) then
+			untie(player)
+		elseif knot.alone >= Kinds.Lace.alone or now - knot.since >= Kinds.Lace.most then
+			untie(player, "Untied")
+		end
+	end
+end
+
+-- Down again, at the far end of the flight. early: it ends where they are.
+local function land(player: Player, why: string?, early: boolean?)
+	local ride = rides[player]
+	if not ride then
+		return
+	end
+	rides[player] = nil
+	dropped[player] = workspace:GetServerTimeNow() + Kinds.Whirl.safe
+	player:SetAttribute("Whirled", nil)
+	local root = Body.root(player)
+	if root then
+		if not early then
+			(player.Character :: Model):PivotTo(ride.to)
+		end
+		root.Anchored = false
+		root.AssemblyLinearVelocity = Vector3.zero
+		if why then
+			StateService.Tell(player, why)
+		end
+	end
+end
+
+-- Every frame, only for those in the air: a turn or two around the funnel, then over to where they are put down.
+local function fly()
+	local now = workspace:GetServerTimeNow()
+	for player, ride in rides do
+		local root, humanoid, eye = Body.root(player), Body.humanoid(player), ride.eye.PrimaryPart
+		if not root or not humanoid or humanoid.Health <= 0 then
+			land(player, nil, true)
+			continue
+		end
+		local part = math.clamp(1 - (ride.over - now) / Kinds.Whirl.flies, 0, 1)
+		if part >= 1 then
+			land(player, "Landed")
+			continue
+		end
+		local turn = part * math.pi * 6
+		local center = if eye then eye.Position else ride.from.Position
+		local round = center + Vector3.new(math.sin(turn) * 3, Kinds.Whirl.high * math.min(1, part * 3), math.cos(turn) * 3)
+		local at = ride.from.Position:Lerp(round, math.min(1, part * 4))
+		if part > 0.6 then -- the way down ends softly
+			local way = (part - 0.6) / 0.4
+			at = round:Lerp(ride.to.Position, way * way * (3 - 2 * way))
+		end
+		(player.Character :: Model):PivotTo(CFrame.new(at) * ride.from.Rotation * CFrame.Angles(0, turn, 0))
+	end
+end
+
+-- Everything loose that the funnel passes over goes somewhere else.
+local function whirl(now: number)
+	if now - turned < 0.2 or not map then
+		return
+	end
+	turned = now
+	for _, one in CreatureService.Hunters() do
+		local mind = one.hunter.mind
+		if not (mind.kind and mind.kind.own == "Whirl") then
+			continue
+		end
+		local eye = one.hunter.model :: Model
+		local reach = if mind.small then Kinds.Whirl.small else Kinds.Whirl.reach
+		local rooms: { any } = CreatureService.Rooms("Tornado")
+		local function under(x: number, z: number): boolean
+			return (x - mind.x) ^ 2 + (z - mind.z) ^ 2 < reach ^ 2 and Whirl.takes({ x = x, z = z })
+		end
+		local function at(spot: any): Vector3
+			local world = map.place(Vector3.new(spot.x, 0, spot.z)).Position
+			return Vector3.new(world.X, Floor.at(world + Vector3.yAxis * 3), world.Z)
+		end
+		for _, lying in StorageService.Lying() do -- loot, heavy things too: that is what the taxi is for
+			local x, z = CreatureService.Map(lying.position)
+			if under(x, z) and now >= (dropped[lying.id] or 0) then
+				local spot = Whirl.spot(rooms, mind, mind.random)
+				if spot then
+					dropped[lying.id] = now + Kinds.Whirl.safe
+					StorageService.Return(lying.id, at(spot))
+				end
+			end
+		end
+		if mind.small then
+			continue
+		end
+		for _, player in Players:GetPlayers() do
+			local root, humanoid = Body.root(player), Body.humanoid(player)
+			if not root or not humanoid or humanoid.Health <= 0 or rides[player] or now < (dropped[player] or 0) or CurseService.Safe(player)
+				or player:GetAttribute("Sheltered") or player:GetAttribute("Passage") or player:GetAttribute("Flight") or player:GetAttribute("Hidden")
+				or player:GetAttribute("Bubble") or humanoid.Sit or root:FindFirstChild("Carried") or CapsuleService.Home(root.Position) then
+				continue
+			end
+			local x, z = CreatureService.Map(root.Position)
+			local spot = if under(x, z) then Whirl.spot(rooms, mind, mind.random) else nil
+			if spot then
+				Body.unseat(player.Character :: Model)
+				local to = at(spot) + Vector3.yAxis * (humanoid.HipHeight + root.Size.Y / 2)
+				rides[player] = { over = now + Kinds.Whirl.flies, from = root.CFrame, to = CFrame.new(to) * root.CFrame.Rotation, eye = eye }
+				root.Anchored = true
+				player:SetAttribute("Whirled", now + Kinds.Whirl.flies)
+				StateService.Tell(player, "Whirled")
+			end
+		end
+		for _, other in CreatureService.Hunters() do -- monsters go along
+			local beast = other.hunter.mind
+			if beast ~= mind and not other.walls and not (beast.kind and beast.kind.own == "Whirl") and now >= (dropped[beast] or 0) and under(beast.x, beast.z) then
+				local spot = Whirl.spot(rooms, mind, mind.random)
+				if spot then
+					dropped[beast] = now + Kinds.Whirl.safe
+					CreatureService.Dunk(other.hunter, spot.x, spot.z, Kinds.Whirl.flies)
+				end
+			end
+		end
+		local x, z = CreatureService.Loose() -- the thing to catch, never far further from home
+		if x and z and under(x, z) and now >= (dropped.prey or 0) then
+			local from = { x = x, z = z }
+			local spot = Whirl.spot(rooms, from, mind.random, function(to)
+				return Whirl.fine(from, to)
+			end)
+			if spot and CreatureService.Move(spot.x, spot.z) then
+				dropped.prey = now + Kinds.Whirl.safe
+			end
+		end
+		local broken, looked = 0, SmashService.Look()
+		for _, thing in SmashService.Near(mind.x, mind.z, reach) do -- loose furniture, a little of it
+			local plan = looked and looked.state.plan.things[thing.index]
+			if broken < 2 and plan and SmashService.Light(plan.kind) and Brain.away(thing, { x = 0, z = 0 }) >= Kinds.Whirl.home then
+				broken += 1
+				SmashService.Knock(thing.index, mind.random:NextNumber() - 0.5, mind.random:NextNumber() - 0.5, mind)
+			end
+		end
+	end
+end
 
 -- When the doors shut, as every clock shows it.
 local function closing(): number?
@@ -235,7 +443,7 @@ end
 
 -- Nothing else hurts somebody who is inside a snake or a block of ice.
 function CurseService.Safe(player: Player): boolean
-	return bellies[player] ~= nil or iced[player] ~= nil or pupils[player] ~= nil or toys[player] ~= nil
+	return bellies[player] ~= nil or iced[player] ~= nil or pupils[player] ~= nil or toys[player] ~= nil or rides[player] ~= nil
 end
 
 -- One kick against the inside of a snake.
@@ -316,6 +524,14 @@ function CurseService.Unload()
 	for player in table.clone(iced) do
 		thaw(player)
 	end
+	for player in table.clone(knots) do
+		untie(player)
+	end
+	for player in table.clone(rides) do
+		land(player)
+	end
+	table.clear(dropped)
+	turned = 0
 	table.clear(fires)
 	table.clear(lit)
 	CreatureService.Chest = nil
@@ -398,6 +614,8 @@ function CurseService.Struck(player: Player, why: string)
 			player:SetAttribute("Swallowed", model.Name)
 			model:SetAttribute("Full", true)
 		end
+	elseif why == "Laced" then
+		lace(player)
 	elseif why == "Detained" then
 		detain(player)
 	elseif why == "Pawed" then
@@ -454,6 +672,8 @@ function CurseService.Step(now: number)
 			thaw(player, if help then "Thawed" else nil)
 		end
 	end
+	knotted(now, dt)
+	whirl(now)
 	burn(now)
 	sit(now)
 	play(closing(), now)
@@ -474,13 +694,19 @@ end
 function CurseService.Start()
 	CreatureService.Loot = loot
 	StrikeService.Passed = passed
+	RunService.Heartbeat:Connect(function() -- at most the crew, and only while somebody is in the air
+		if next(rides) then
+			fly()
+		end
+	end)
 	Players.PlayerRemoving:Connect(function(player)
 		if bellies[player] then
 			bellies[player].mind.full = nil
 			bellies[player].model:SetAttribute("Full", nil)
 		end
 		release(player)
-		bellies[player], iced[player], thawed[player], toys[player] = nil, nil, nil, nil
+		untie(player)
+		bellies[player], iced[player], thawed[player], toys[player], rides[player], dropped[player] = nil, nil, nil, nil, nil, nil
 	end)
 	StorageService.Barred = function(player)
 		return if player:GetAttribute("Frog") then "FrogHands" elseif CurseService.Safe(player) then "NoHands" else nil
