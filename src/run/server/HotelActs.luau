@@ -454,6 +454,25 @@ return function(tools: any): { [string]: any }
 		end
 	end
 
+	-- The door swings open, and there is something behind it.
+	local function swing(now: any, state: State, lock: Door)
+		local room = state.house.rooms[lock.index]
+		lock.leaf.CanCollide, lock.leaf.CanQuery = false, false
+		lock.leaf:SetAttribute("Open", true)
+		for _, button in lock.buttons do
+			button.Enabled = false
+		end
+		unlock(now, lock)
+		local box = now.map.plan.rooms[now.map.plan.locks[lock.index].room].box
+		local rect = lock.rect
+		local inward = Vector3.new(math.sign(box.x - rect.x), 0, math.sign(box.z - rect.z))
+		local side = if rect.w > rect.d then Vector3.new(0, 0, inward.Z) else Vector3.new(inward.X, 0, 0)
+		for _, gift in Finds.gifts({ place = "Hotel", rank = room.rank, gifts = 1 } :: any, now.random, if RunService:IsStudio() then nil else LootArt.ready) do
+			local spot = Vector3.new(rect.x, LootArt.height(gift) / 2 - 0.05, rect.z) + side * 5
+			StorageService.Spawn(gift, math.floor(RunConfig.Loot[gift].value * now.reward + 0.5), now.map.place(spot))
+		end
+	end
+
 	local function knockOrOpen(now: any, state: State, lock: Door, player: Player, hook: Attachment, open: boolean)
 		local root = Body.root(player)
 		if not root or not may(now, player, hook.WorldPosition, 9) or (root.Position - lock.leaf.Position):Dot(lock.out) < 0 or not lock.shut then
@@ -467,7 +486,6 @@ return function(tools: any): { [string]: any }
 			end
 			return
 		end
-		local room = state.house.rooms[lock.index]
 		local result = Guests.open(state.house, lock.index, player.UserId)
 		if result == "Locked" then
 			tell(player, "NoKey")
@@ -486,20 +504,7 @@ return function(tools: any): { [string]: any }
 			end)
 		elseif result == "Open" then
 			pockets(state, player)
-			lock.leaf.CanCollide, lock.leaf.CanQuery = false, false
-			lock.leaf:SetAttribute("Open", true)
-			for _, button in lock.buttons do
-				button.Enabled = false
-			end
-			unlock(now, lock)
-			local box = now.map.plan.rooms[now.map.plan.locks[lock.index].room].box
-			local rect = lock.rect
-			local inward = Vector3.new(math.sign(box.x - rect.x), 0, math.sign(box.z - rect.z))
-			local side = if rect.w > rect.d then Vector3.new(0, 0, inward.Z) else Vector3.new(inward.X, 0, 0)
-			for _, gift in Finds.gifts({ place = "Hotel", rank = room.rank, gifts = 1 } :: any, now.random, if RunService:IsStudio() then nil else LootArt.ready) do
-				local spot = Vector3.new(rect.x, LootArt.height(gift) / 2 - 0.05, rect.z) + side * 5
-				StorageService.Spawn(gift, math.floor(RunConfig.Loot[gift].value * now.reward + 0.5), now.map.place(spot))
-			end
+			swing(now, state, lock)
 		end
 	end
 
@@ -654,6 +659,15 @@ return function(tools: any): { [string]: any }
 				for _, lock in state.locks do
 					if lock.shut and (not lock.leaf:IsDescendantOf(workspace) or not lock.leaf.CanCollide) then
 						unlock(now, lock) -- something went through it
+					end
+					if lock.shut then
+						for _, player in Players:GetPlayers() do
+							local root = Body.root(player)
+							if player:GetAttribute("King") and root and (root.Position - lock.leaf.Position).Magnitude <= 7 then
+								swing(now, state, lock) -- doors open for a king, and nobody hits him with a pillow
+								break
+							end
+						end
 					end
 				end
 			end,

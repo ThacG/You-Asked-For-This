@@ -49,6 +49,15 @@ Tricks.List = {
 	-- speed: faster than anybody sprints. stops: a blocker this close ahead turns it. dizzy turns within that many seconds, and it spins.
 	-- winds: seconds until its spring runs down. drive: how much faster it makes whoever holds it, turn: how far round in a second.
 	ToyCar = { trick = "Race", speed = 26, sees = 8, stops = 5, honks = 8, dizzy = 3, within = 25, spins = 4, winds = 40, rest = 5, drive = 1.5, turn = 1.8, lap = 120, home = 30 },
+	-- every: seconds between two surprises. reach: who gets the sweets. light: seconds of low weight. slow: seconds of glue.
+	LuckyBlock = { trick = "Lucky", every = 25, reach = 14, heals = 15, light = 8, slow = 3, loud = 400, breach = 14, gap = 8 },
+	-- wait: seconds between two clicks. draught: seconds between two gusts. stuck: share of the pace in a doorway while open.
+	Umbrella = { trick = "Brolly", wait = 0.6, draught = 11, stuck = 0.08 },
+	-- every: a new one falls. glows: seconds on the ground until it goes out. light: studs it lights.
+	Star = { trick = "Falls", every = 60, glows = 40, light = 40, far = 40 },
+	-- reigns: seconds on one head. rest: before a lone wearer may again. bow: how close a small one bows, for bows seconds, once in again
+	-- seconds. wants: how far a big one notices the king.
+	Crown = { trick = "Reign", reigns = 30, rest = 6, bow = 12, bows = 4, again = 14, wants = 90 },
 } :: { [string]: Trick }
 
 -- Does somebody at x, z stand behind a body that looks along yaw?

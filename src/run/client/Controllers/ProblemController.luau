@@ -26,8 +26,8 @@ local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
 local ProblemController = {}
 
 local FLAT = Vector3.new(1, 0, 1)
-local WAVES = { "Backwards", "Wind", "Freeze", "Swap", "Earthquake", "Dance" }
-local CUES = { Backwards = { "Warn", "ProblemFlip" }, Wind = { "Warn", "ProblemGust" }, Freeze = { "On", "ProblemWhistle" }, Swap = { "On", "ProblemSwap" }, Earthquake = { "Warn", "SurpriseRumble" }, Dance = { "On", "ProblemMusic" } } :: { [string]: { string } }
+local WAVES = { "Backwards", "Wind", "Freeze", "Swap", "Earthquake", "Dance", "Lag", "TrafficLight" }
+local CUES = { Backwards = { "Warn", "ProblemFlip" }, Wind = { "Warn", "ProblemGust" }, Freeze = { "On", "ProblemWhistle" }, Swap = { "On", "ProblemSwap" }, Earthquake = { "Warn", "SurpriseRumble" }, Dance = { "On", "ProblemMusic" }, Lag = { "Warn", "ProblemSwap" }, TrafficLight = { "On", "ProblemWhistle" } } :: { [string]: { string } }
 local DEEP = 1.7 -- how high the water stands
 
 local player = Players.LocalPlayer
@@ -491,10 +491,38 @@ local function party(folder: Instance?)
 	end
 end
 
+-- The picture stutters: a few bars jump across it. With reduced motion they stand still and are faint.
+local bars: ScreenGui?
+local function stutter(folder: Instance?)
+	local lag = folder and wave(folder, "Lag")
+	local on = lag ~= nil and lag.step == "Warn" and not player:GetAttribute("Sheltered")
+	if on and not bars then
+		local screen = Instance.new("ScreenGui")
+		screen.Name, screen.IgnoreGuiInset, screen.DisplayOrder, screen.ResetOnSpawn = "Stutter", true, 4, false
+		for i = 1, 6 do
+			local strip = Instance.new("Frame")
+			strip.Name, strip.BorderSizePixel, strip.BackgroundColor3 = `Bar{i}`, 0, if i % 2 == 0 then Kit.YELLOW else Kit.WHITE
+			strip.Size, strip.Position = UDim2.fromScale(1, 0.02), UDim2.fromScale(0, i / 7)
+			strip.BackgroundTransparency, strip.Parent = 0.75, screen
+		end
+		screen.Parent = player:WaitForChild("PlayerGui")
+		bars = screen
+	elseif not on and bars then
+		(bars :: ScreenGui):Destroy()
+		bars = nil
+	end
+	if bars and not Ui.calm() then
+		for _, strip in bars:GetChildren() do
+			(strip :: Frame).Position = UDim2.fromScale((math.random() - 0.5) * 0.06, math.random())
+		end
+	end
+end
+
 local function draw(dt: number)
 	local folder = map()
 	bonds()
 	birthday()
+	stutter(folder)
 	boxes(folder)
 	party(folder)
 	show(folder)

@@ -82,6 +82,9 @@ Fit.Rows = {
 		Octopus = { high = 5.5, wide = 5, least = 0.6, needs = "Ground", power = 1 },
 		Frog = { high = 4, wide = 4, least = 0.6, needs = "Ground", power = 1 },
 		Grandma = { high = 5.5, wide = 3, least = 0.6, needs = "Ground", power = 0 },
+		Crocodile = { high = 2.5, wide = 4, least = 0.6, needs = "Ground", power = 1 },
+		Santa = { high = 7, wide = 4, least = 0.6, needs = "Ground", power = 1 },
+		Rat = { high = 1.5, wide = 1.5, least = 0.6, needs = "Ground", power = 0 },
 	},
 	Targets = {
 		Chicken = { high = 4.4, wide = 3, least = 0.6, needs = "Ground" },
@@ -121,6 +124,10 @@ Fit.Rows = {
 		Unicorn = { high = 5, wide = 3.6, least = 0.6, needs = "Ground" },
 		Teddy = { high = 3.6, wide = 2.8, least = 0.6, needs = "Ground" },
 		ToyCar = { high = 3, wide = 3.4, least = 0.6, needs = "Ground" },
+		LuckyBlock = { high = 3, wide = 3, least = 0.6, needs = "Ground" },
+		Umbrella = { high = 4, wide = 3.6, least = 0.6, needs = "Ground" },
+		Star = { high = 2.6, wide = 2.6, least = 0.6, needs = "Ground" },
+		Crown = { high = 2.4, wide = 2.6, least = 0.6, needs = "Ground" },
 	},
 	Problems = {
 		LowGravity = {},
@@ -152,6 +159,9 @@ Fit.Rows = {
 		Earthquake = { needs = "Ground" },
 		Gold = {},
 		Dance = { clash = { "Freeze" } },
+		Lag = { clash = { "Swap" } },
+		TrafficLight = { clash = { "Freeze", "Dance" } }, -- one of them says stop at a time
+		Sneeze = {},
 	},
 } :: Rows
 
@@ -198,7 +208,7 @@ function Fit.monster(place: string, id: string, rows: Rows?): Result
 end
 
 -- Who else comes along, deeper down. Only what fits as it is, nobody twice, and no packs: one of those is enough for anybody.
-Fit.Packs = { Zombie = true, Skeleton = true, Bees = true } :: { [string]: boolean }
+Fit.Packs = { Zombie = true, Skeleton = true, Bees = true, Rat = true } :: { [string]: boolean }
 function Fit.company(place: string, monster: string, count: number, seed: number, rows: Rows?): { string }
 	local all = rows or Fit.Rows
 	local pool, list, random = {}, {}, Random.new(seed * 13 + 5)

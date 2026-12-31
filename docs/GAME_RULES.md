@@ -95,6 +95,19 @@ The prison, the school, the space station and the hospital each have one hall of
 - **Station, grip bars:** the hall loses its gravity every second time. Then the grip bars pull people up to the gallery and along the glass.
 - **Hospital, pneumatic post:** the small thing in your hand, sent through the tube, lies in the cargo rack of the ship. One every 20 seconds for the whole crew.
 
+## Wave six
+
+- **Crocodile** (monster): lies still on a dry floor or in water and never moves while everybody stays 6 studs away. Closer than that it snaps after a short warning (28 health, slow). On land it is quick for 3 seconds and then lies down for 6. Jumping over it is safe.
+- **Santa** (monster): walks to whoever carries the most, looks into their bags for 1.5 seconds and puts one of their things into his sack. Bought things and things of a lock are never taken, and never the thing of the contract. Empty hands get one present a contract: something from the sack, or else a little money. The sack bursts when something is dropped or thrown within 8 studs, when a tool or anything else hits him and when he is tripped. Each thing also falls out by itself after 75 seconds.
+- **Rats** (monster): twelve small ones that never hurt. They drag loot that lies on the floor, one piece each, to one nest far from the capsule, where it stays and can be picked up. Heavy things and whatever lies near the capsule are left alone. Running steps, loud noises and, in the dark, a torch scatter them, and they let go.
+- **Lucky block**: costs nothing and is never sold. After the first pick-up it does something every 25 seconds, half of it good: sweets heal, everybody near gets light, a wall breaks open, it hops out of the arms, it calls the monsters, or it glues the feet for 3 seconds. At the capsule it opens and adds 5, 10 or 15% to the pay. It never takes anything.
+- **Umbrella**: F opens and closes it. Open, its holder falls slowly and nothing from above (meteors, falling rubble, shelves) hurts them, but every 11 seconds a draught pushes them, and in a doorway indoors they can hardly move until it is closed.
+- **Star**: lies glowing and goes out 40 seconds after the last touch. Every 60 seconds it falls anew, far away, with a beam everybody sees. While somebody holds it, it lights the room and nothing happens to it.
+- **Crown**: it stays 30 seconds on one head, then falls off, and somebody else has to wear it. Alone, a rest of 6 seconds does. Small monsters within 12 studs of the king bow for 4 seconds, once in 14. Big ones notice him from 90 studs. Locked hotel doors open for him.
+- **Lag** (problem): every 35 seconds, after a stutter of 1 second, everybody and every monster stands where they were 4 seconds before. Whatever is carried stays in the arms, and nothing on the floor moves. Nobody in the capsule, sitting, held or hidden is moved, and nobody is moved into a wall or the capsule.
+- **Traffic light** (problem): green for 12 to 20 seconds, yellow for 2, red for 4. Monsters stop in red. Whoever moves in red is honked at, heard 130 studs, and slips.
+- **Sneeze** (problem): everybody in turn, every 28 to 40 seconds, sooner beside a plant, after a tickle of 2 seconds. Loose loot in front flies 6 studs (never into a wall or towards the capsule), small monsters in front tumble, colleagues in front are blown back, and the sneezer slides backwards.
+
 ## Items
 
 | Rarity | Colour of the name | Out of 100 general finds | Worth on level 1 |

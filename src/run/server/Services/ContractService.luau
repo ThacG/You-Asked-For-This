@@ -942,6 +942,25 @@ function ContractService.LastSeen(userId: number): { at: CFrame, inside: boolean
 	return last[userId]
 end
 
+-- The lucky block takes some of somebody's weight for a while.
+local function light(player: Player, on: boolean)
+	if player ~= carrier or habit() ~= "Lifts" then
+		lift(player, on)
+	end
+end
+
+-- The next star.
+local function fell(spot: { x: number, z: number })
+	if delivered or carrier or not bird then
+		return
+	end
+	bird:PivotTo(map.place(Vector3.new(spot.x, 1.5, spot.z)))
+	local look = CreatureService.Look()
+	if look then
+		look.mind.x, look.mind.z = spot.x, spot.z
+	end
+end
+
 local function hit(player: Player, now: number)
 	hitAt[player] = now
 	local root, humanoid = Body.root(player), Body.humanoid(player)
@@ -1117,6 +1136,10 @@ local function crush(player: Player, damage: number, why: string, away: Vector3?
 	local humanoid = Body.humanoid(player)
 	if ContractService.IsOpen() and humanoid and not CurseService.Safe(player) and now - (hitAt[player] or 0) >= RunConfig.HitRest then
 		hitAt[player] = now
+		if TrickService.Shades(player, why) then
+			StateService.Tell(player, "Shaded")
+			return
+		end
 		if damage > 0 and TrickService.Braces(player) then
 			StateService.Tell(player, "Braver")
 			return
@@ -1203,6 +1226,8 @@ function ContractService.Start()
 	end
 	TrickService.Throw = throw
 	TrickService.Hatch = ContractService.Hatch
+	TrickService.Light = light
+	TrickService.Fall = fell
 	TrickService.Relay = ContractService.Relay
 	TrickService.Drop = function(player)
 		ContractService.PutDown(player)

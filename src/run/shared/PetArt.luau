@@ -125,4 +125,9 @@ thing("Unicorn", "F4F9FF", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.3, trail = "FF8F
 thing("Teddy", "A8703F", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.2 }) -- stand-in until it has a model
 thing("ToyCar", "E03A30", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.4, trail = "B8C4CC" }) -- stand-in until it has a model
 
+thing("LuckyBlock", "FFC933", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.3 }) -- stand-in until it has a model
+thing("Umbrella", "D93A8A", { 2.75, 0.86 }, { 1.2 }, { pitch = 1 }) -- stand-in until it has a model
+thing("Star", "FFE9A0", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.5, trail = "FFF4D3", glow = "FFE9A0" }) -- stand-in until it has a model
+thing("Crown", "F2B630", { 2.75, 0.86 }, { 1.2 }, { pitch = 0.9 }) -- stand-in until it has a model
+
 return Art

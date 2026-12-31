@@ -6,7 +6,7 @@
 -- Pure rules, the caller supplies the clock.
 local Problems = {}
 
-export type Wave = { first: number, every: number, warn: number, lasts: number, shaky: number } -- seconds. shaky: how much later it may come, so nobody can count along
+export type Wave = { first: number, every: number, warn: number, lasts: number, shaky: number, calm: { number }? } -- seconds. shaky: how much later it may come, so nobody can count along. calm: the quiet before each one lasts somewhere between these, in place of every
 export type Kind = { legs: number?, beasts: number?, sight: number?, loud: number?, size: number?, wave: Wave? }
 export type Now = { step: "Calm" | "Warn" | "On", index: number, left: number } -- left: seconds until the next step
 
@@ -33,6 +33,10 @@ Problems.Kinds = {
 	Earthquake = { wave = { first = 20, every = 45, warn = 3, lasts = 5, shaky = 3 } },
 	Gold = {}, -- what you touch turns to gold
 	Dance = { wave = { first = 14, every = 40, warn = 2, lasts = 9, shaky = 4 } },
+	Lag = { wave = { first = 20, every = 35, warn = 1, lasts = 0.3, shaky = 0 } }, -- warn is the stutter, then everybody is back
+	-- A traffic light: calm is green, warn is yellow, on is red.
+	TrafficLight = { wave = { first = 0, every = 26, warn = 2, lasts = 4, shaky = 0, calm = { 12, 20 } } },
+	Sneeze = {}, -- everybody in turn, see Problems.Sneeze
 } :: { [string]: Kind }
 
 -- Soap bubbles. most: how many float about. lives: seconds until an empty one bursts by itself. reach: how close counts as stepping in.
@@ -51,6 +55,44 @@ end
 Problems.Shake = { falls = 1.8, up = 3, slow = 0.1, door = 5, slide = 4, home = 30, topples = 40 }
 Problems.Golden = { more = 1.5, slower = 0.07, least = 0.6, statue = 4 } -- value and pace for every golden thing somebody carries
 Problems.Song = { still = 1, holds = 1, loud = 2000 } -- the last second, and the speed that counts as standing still
+
+-- back: how far everybody is put. keep: how long places are remembered. step: how often.
+Problems.Lag = { back = 4, keep = 6, step = 0.2 }
+-- grace: nobody stops at once. honk: how far it is heard.
+Problems.Red = { grace = 0.6, honk = 130 }
+-- first: the first sneeze. least, most: seconds between two. gap: from one person to the next. tickle: the warning. fast: how much sooner beside
+-- a plant, within near studs. reach, side: what stands this far in front, and how wide (cosine). fling: studs loot flies. tumble: seconds a
+-- small monster lies. home: loot this close to the capsule stays.
+Problems.Sneeze = { first = 20, least = 28, most = 40, gap = 2.5, tickle = 2, fast = 2, near = 8, reach = 11, side = 0.6, fling = 6, tumble = 2.5, home = 30 }
+Problems.Dusty = { "Plant", "Palm", "Fern", "Bush", "Flower", "Tree", "Shrub", "Pot" }
+
+-- Remembers where something was, and forgets what is older than keep.
+function Problems.remember(list: { any }, at: number, what: any)
+	if #list > 0 and at - list[#list].at < Problems.Lag.step then
+		return
+	end
+	table.insert(list, { at = at, what = what })
+	while list[1] and at - list[1].at > Problems.Lag.keep do
+		table.remove(list, 1)
+	end
+end
+
+-- What was true then. Nil: nobody remembers that far back.
+function Problems.recall(list: { any }, at: number): any
+	for i = #list, 1, -1 do
+		if list[i].at <= at then
+			return list[i].what
+		end
+	end
+	return nil
+end
+
+-- Is the spot px, pz in the cone of somebody at x, z who looks along dx, dz?
+function Problems.ahead(x: number, z: number, dx: number, dz: number, px: number, pz: number): boolean
+	local ax, az = px - x, pz - z
+	local far = math.sqrt(ax * ax + az * az)
+	return far > 0.1 and far <= Problems.Sneeze.reach and (ax * dx + az * dz) / far >= Problems.Sneeze.side
+end
 
 -- A doorway: walls close by on both sides, and a way through along the other direction.
 function Problems.doorway(open: (number, number) -> boolean, x: number, z: number): boolean
@@ -93,9 +135,13 @@ function Problems.wave(id: string, seed: number, since: number): Now
 	if not wave then
 		return { step = "Calm", index = 0, left = math.huge }
 	end
-	local index = math.max(0, math.floor((since - wave.first) / wave.every))
+	local calm = wave.calm
+	local index, ended = 0, wave.first
+	if not calm then
+		index = math.max(0, math.floor((since - wave.first) / wave.every))
+	end
 	while true do
-		local warn = wave.first + index * wave.every + late(id, seed, index, wave.shaky)
+		local warn = if calm then ended + calm[1] + late(id, seed, index, calm[2] - calm[1]) else wave.first + index * wave.every + late(id, seed, index, wave.shaky)
 		if since < warn then
 			return { step = "Calm", index = index, left = warn - since }
 		elseif since < warn + wave.warn then
@@ -103,6 +149,7 @@ function Problems.wave(id: string, seed: number, since: number): Now
 		elseif since < warn + wave.warn + wave.lasts then
 			return { step = "On", index = index, left = warn + wave.warn + wave.lasts - since }
 		end
+		ended = warn + wave.warn + wave.lasts
 		index += 1
 	end
 end

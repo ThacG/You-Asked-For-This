@@ -225,7 +225,7 @@ end
 for id in load(`{SERVER}/Open/Lands.luau`).List do
 	local land = load(field).of(id)
 	local prefix = if id == "Desert" then "open-" else "open-" .. string.lower(id) .. "-"
-	for _, name in { "Zombie", "Dragon", "Snake", "Bees", "Ninja", "Yeti", "Goose", "Octopus", "Frog", "Grandma" } do
+	for _, name in { "Zombie", "Dragon", "Snake", "Bees", "Ninja", "Yeti", "Goose", "Octopus", "Frog", "Grandma", "Crocodile", "Santa", "Rat" } do
 		for tail, part in { [""] = "usual", ["-endless"] = "endless" } do
 			SUITES[`{prefix}hunter-{string.lower(name)}{tail}`] = function()
 				return load("tests/hunters.luau")(land, creatures, load(`{SERVER}/Smash.luau`), name, part)
@@ -263,7 +263,7 @@ for _, part in { "solo, careful", "two, careful", "four, careful", "brave", "rag
 	end
 end
 
-for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot", "Slime", "Skeleton", "Vampire", "Alien", "Werewolf", "Mummy", "Witch", "Pirate", "Ninja", "Dragon", "Bear", "Gorilla", "Snake", "Bees", "Wizard", "Devil", "Yeti", "Doppelganger", "Brainrot", "Goose", "Snowman", "Octopus", "Frog", "Grandma" } do
+for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot", "Slime", "Skeleton", "Vampire", "Alien", "Werewolf", "Mummy", "Witch", "Pirate", "Ninja", "Dragon", "Bear", "Gorilla", "Snake", "Bees", "Wizard", "Devil", "Yeti", "Doppelganger", "Brainrot", "Goose", "Snowman", "Octopus", "Frog", "Grandma", "Crocodile", "Santa", "Rat" } do
 	for where, map in { [""] = layout, ["maze-"] = maze } do
 		SUITES[`{where}hunter-{string.lower(name)}`] = function()
 			return load("tests/hunters.luau")(load(map), creatures, load(`{SERVER}/Smash.luau`), name)
@@ -324,6 +324,13 @@ SUITES.wave5 = function() -- the octopus, frog and grandma, the potato, egg, uni
 		Toys = load(`{SERVER}/Toys.luau`), Tricks = load(`{RUN}/Tricks.luau`), Problems = load(`{RUN}/Problems.luau`),
 		Blanks = load(`{RUN}/Blanks.luau`), RunText = load(`{RUN}/RunText.luau`), Contract = load("src/shared/Contract.lua"), Fit = load(`{RUN}/Fit.luau`),
 		Places = places, Rolling = load(`{RUN}/Rolling.luau`),
+	})
+end
+
+SUITES.wave6 = function() -- the crocodile, Santa and the rats, and the four things and three problems
+	return load("tests/wave6.luau")(load(maze), creatures, {
+		Blanks = load(`{RUN}/Blanks.luau`), RunText = load(`{RUN}/RunText.luau`), Fit = load(`{RUN}/Fit.luau`), Contract = load("src/shared/Contract.lua"),
+		Toys = load(`{SERVER}/Toys.luau`), Tricks = load(`{RUN}/Tricks.luau`), Problems = load(`{RUN}/Problems.luau`),
 	})
 end
 
@@ -596,7 +603,8 @@ local function theatre(studio: boolean): any
 		table.insert(here.mail, { to = player, from = self.Name, ... })
 	end
 	function methods:GetPivot(): any
-		return self.CFrame
+		local root = self:FindFirstChild("HumanoidRootPart")
+		return (root or self).CFrame
 	end
 	function methods:PivotTo(at: any)
 		local root = self:FindFirstChild("HumanoidRootPart") or self
@@ -879,6 +887,9 @@ SUITES.travel = function() -- with pretend time, so the waiting between two tele
 end
 SUITES["wave4-server"] = function() -- laces and the tornado, with pretend time
 	return load("tests/wave4.luau")("server", load(maze), creatures, {}, theatre)
+end
+SUITES["wave6-server"] = function() -- the lucky block, umbrella and crown and the three problems, with pretend time
+	return load("tests/wave6-server.luau")(theatre)
 end
 SUITES["wave5-server"] = function() -- the things in somebody's arms and the three problems, with pretend time
 	return load("tests/wave5-server.luau")(theatre)

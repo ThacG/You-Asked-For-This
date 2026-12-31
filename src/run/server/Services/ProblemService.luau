@@ -25,7 +25,7 @@ ProblemService.Hit = nil :: ((Player, number, string) -> ())? -- set by Contract
 
 -- A bubble, in map space. Somebody or something may be in it.
 type Bubble = { part: BasePart, x: number, z: number, dx: number, dz: number, over: number, high: number, player: Player?, loot: number?, floor: number }
-type Job = { bubbles: { Bubble }, horns: { Vector3 }?, popped: { [any]: number }, floor: Grid.Floor?, candles: { [Player]: Candles.Candle }, at: number?, waxAt: number?, twists: { string }, seed: number, spots: { Vector3 }, random: Random, openAt: number?, done: { [string]: number }, caught: { [Player]: boolean }, tag: Bonds.Tag?, pact: Bonds.Pact?, loose: { [number]: boolean }, ties: { [Player]: Bonds.Tie } }
+type Job = { bubbles: { Bubble }, horns: { Vector3 }?, popped: { [any]: number }, floor: Grid.Floor?, candles: { [Player]: Candles.Candle }, at: number?, waxAt: number?, sneezeAt: number?, twists: { string }, seed: number, spots: { Vector3 }, random: Random, openAt: number?, done: { [string]: number }, caught: { [Player]: boolean }, tag: Bonds.Tag?, pact: Bonds.Pact?, loose: { [number]: boolean }, ties: { [Player]: Bonds.Tie } }
 local job: Job?
 
 -- The shaking: when somebody is down, and since when they may fall again. Gold: the things each of them turned, and who has used up the statue.
@@ -33,6 +33,11 @@ local fallen: { [Player]: number } = {}
 local gilded: { [Player]: { [number]: boolean } } = {}
 local statues: { [Player]: boolean } = {}
 local sheet: any -- the map as a grid, for the doorways
+-- Lag: where everybody and everything was. Sneeze: how long until each one's next. Red: who was honked at in this red.
+local past: { [any]: { any } } = {}
+local noses: { [Player]: { left: number, tickled: boolean } } = {}
+local honked: { [Player]: number } = {}
+local sneezed = 0
 
 -- Sheltered: in the tomb of the desert, far away from everything that happens on the map.
 local function outside(): { { player: Player, root: BasePart } }
@@ -82,6 +87,13 @@ function ProblemService.Unload()
 	table.clear(fallen)
 	table.clear(gilded)
 	table.clear(statues)
+	for _, player in Players:GetPlayers() do
+		player:SetAttribute("Tickle", nil)
+	end
+	table.clear(past)
+	table.clear(noses)
+	table.clear(honked)
+	sneezed = 0
 	job, sheet = nil, nil
 end
 
@@ -710,6 +722,169 @@ function acts.Dance(now, clock, index, first)
 			one.player:SetAttribute("Spotlit", clock + 3)
 			StateService.Tell(one.player, "Spotlit")
 			CreatureService.Noise("Song", one.root.Position, Problems.Song.loud)
+		end
+	end
+end
+
+-- Whoever is held, carried, sitting or hidden stays where they are.
+local STUCK = { "Swallowed", "Frozen", "Flight", "Detention", "Pawed", "Whirled", "Bubble", "Hidden", "Sheltered", "Pillowed", "Ride" }
+local function loose(player: Player): (Model?, BasePart?)
+	local root, humanoid = Body.root(player), Body.humanoid(player)
+	if not root or not humanoid or humanoid.Health <= 0 or humanoid.Sit == true or root.Anchored then
+		return nil, nil
+	end
+	for _, name in STUCK do
+		if player:GetAttribute(name) then
+			return nil, nil
+		end
+	end
+	return player.Character, root
+end
+
+function steady.Lag(_, clock)
+	for _, player in Players:GetPlayers() do
+		local character, root = loose(player)
+		local list = past[player] or {}
+		past[player] = list
+		if character and root and not CapsuleService.Contains(root.Position) then
+			Problems.remember(list, clock, { character = character, at = character:GetPivot() })
+		else
+			table.clear(list) -- nobody is taken back to before this
+		end
+	end
+	for _, one in CreatureService.Hunters() do
+		local mind = one.hunter.mind
+		local list = past[mind] or {}
+		past[mind] = list
+		Problems.remember(list, clock, { x = mind.x, z = mind.z })
+	end
+end
+
+-- Everybody, monsters too, stands where they were. Nothing anybody holds or anything on the floor changes.
+function acts.Lag(now, clock, _, first)
+	if not first then
+		return
+	end
+	local floor, back = grid(now), clock - Problems.Lag.back
+	for _, player in Players:GetPlayers() do
+		local character, root = loose(player)
+		local was = past[player] and Problems.recall(past[player], back)
+		if character and root and was and was.character == character and not CapsuleService.Contains(root.Position) and not CapsuleService.Contains(was.at.Position) then
+			local x, z = toMap(was.at.Position)
+			if not floor or Grid.open(floor, x, z) then
+				character:PivotTo(was.at)
+				root.AssemblyLinearVelocity = Vector3.zero
+				StateService.Tell(player, "Lagged")
+			end
+		end
+	end
+	for _, one in CreatureService.Hunters() do
+		local mind = one.hunter.mind
+		local was = past[mind] and Problems.recall(past[mind], back)
+		local world = one.hunter.world
+		if was and mind.mode ~= "Air" and mind.mode ~= "Gone" and mind.mode ~= "Vanish" and (not world or Grid.open(world.floor, was.x, was.z)) then
+			mind.x, mind.z, mind.way, mind.step = was.x, was.z, {}, 1
+		end
+	end
+	table.clear(past)
+end
+
+-- Red: monsters stop, and whoever moves is honked at and slips, once in each red.
+function acts.TrafficLight(now, clock, index, first)
+	local wave = Problems.wave("TrafficLight", now.seed, clock - (now.openAt :: number))
+	if first then
+		CreatureService.Pin(wave.left)
+		table.clear(honked)
+	end
+	if ((Problems.Kinds.TrafficLight.wave :: any).lasts :: number) - wave.left < Problems.Red.grace then
+		return
+	end
+	for _, one in outside() do
+		local velocity = one.root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)
+		if honked[one.player] ~= index and velocity.Magnitude > Problems.Move and not one.player:GetAttribute("Ride") then
+			honked[one.player] = index
+			CreatureService.Noise("Song", one.root.Position, Problems.Red.honk)
+			StateService.Tell(one.player, "Slipped", velocity.Unit)
+			StateService.Tell(one.player, "RedHonk")
+		end
+	end
+end
+
+local function dusty(now: Job, x: number, z: number): boolean
+	for _, thing in (now.map.plan and now.map.plan.things) or {} do
+		local near = (thing.x - x) ^ 2 + (thing.z - z) ^ 2 < Problems.Sneeze.near ^ 2
+		for _, word in Problems.Dusty do
+			if near and string.find(thing.kind, word) then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+-- Loose things in front fly, small monsters tumble, colleagues are blown back and so is the sneezer.
+local function sneeze(now: Job, player: Player, root: BasePart)
+	local rules = Problems.Sneeze
+	local x, z = toMap(root.Position)
+	local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector * Vector3.new(1, 0, 1))
+	if look.Magnitude < 0.1 then
+		return
+	end
+	local dx, dz = -look.Unit.X, look.Unit.Z
+	local way = (root.CFrame.LookVector * Vector3.new(1, 0, 1)).Unit
+	local floor = grid(now)
+	for _, lying in StorageService.Lying() do
+		local lx, lz = toMap(lying.position)
+		if not lying.heavy and not CapsuleService.Contains(lying.position) and Problems.ahead(x, z, dx, dz, lx, lz) then
+			local to = lying.position + way * rules.fling
+			local tx, tz = toMap(to)
+			if (not floor or Grid.open(floor, tx, tz)) and tx * tx + tz * tz > rules.home ^ 2 and not CapsuleService.Contains(to) then
+				StorageService.Return(lying.id, Vector3.new(to.X, Floor.at(to), to.Z))
+			end
+		end
+	end
+	CreatureService.Tumble(function(px: number, pz: number): boolean
+		return Problems.ahead(x, z, dx, dz, px, pz)
+	end, rules.tumble)
+	for _, one in outside() do
+		local ox, oz = toMap(one.root.Position)
+		if one.player ~= player and Problems.ahead(x, z, dx, dz, ox, oz) then
+			StateService.Tell(one.player, "Blown", way)
+		end
+	end
+	CreatureService.Noise("Clatter", root.Position, 60)
+	StateService.Tell(player, "Sneezed", -way)
+end
+
+function steady.Sneeze(now, clock)
+	local rules = Problems.Sneeze
+	local dt = math.clamp(clock - (now.sneezeAt or clock), 0, 0.3)
+	now.sneezeAt = clock
+	for _, one in outside() do
+		local player, root = one.player, one.root
+		local nose = noses[player]
+		if not nose then
+			nose = { left = rules.first + sneezed * rules.gap, tickled = false }
+			noses[player], sneezed = nose, sneezed + 1
+		end
+		local x, z = toMap(root.Position)
+		nose.left -= dt * (if dusty(now, x, z) then rules.fast else 1)
+		if nose.left <= rules.tickle and not nose.tickled then
+			nose.tickled = true
+			player:SetAttribute("Tickle", true)
+			StateService.Tell(player, "Tickle")
+		end
+		if nose.left <= 0 then
+			nose.left, nose.tickled = now.random:NextNumber(rules.least, rules.most), false
+			player:SetAttribute("Tickle", nil)
+			if loose(player) then
+				sneeze(now, player, root)
+			end
+		end
+	end
+	for player in noses do
+		if not player.Parent then
+			noses[player] = nil
 		end
 	end
 end

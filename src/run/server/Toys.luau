@@ -320,4 +320,89 @@ function Toys.drive(car: Car, blockers: { Grid.Point }, now: number, dt: number)
 	return nil
 end
 
+-- The lucky block ------------------------------------------------------------------------------------------------------------------------
+Toys.Good, Toys.Bad = { "Sweets", "Light", "Door" }, { "Hop", "Call", "Glue" }
+
+-- One round of six, three good and three bad, so nobody has bad luck for long.
+function Toys.bag(random: any): { string }
+	local bag = table.clone(Toys.Good)
+	for _, one in Toys.Bad do
+		table.insert(bag, one)
+	end
+	for i = #bag, 2, -1 do
+		local j = random:NextInteger(1, i)
+		bag[i], bag[j] = bag[j], bag[i]
+	end
+	return bag
+end
+
+-- The umbrella ---------------------------------------------------------------------------------------------------------------------------
+export type Brolly = { open: boolean, ready: number }
+
+function Toys.brolly(): Brolly
+	return { open = false, ready = 0 }
+end
+
+function Toys.toggle(state: Brolly, clock: number): boolean
+	if clock < state.ready then
+		return false
+	end
+	state.open, state.ready = not state.open, clock + Tricks.List.Umbrella.wait
+	return true
+end
+
+-- The star -------------------------------------------------------------------------------------------------------------------------------
+export type Star = { age: number, dark: number, out: boolean }
+
+function Toys.star(): Star
+	return { age = 0, dark = 0, out = false }
+end
+
+-- "Out": nobody has touched it for too long. "Fall": the next one comes down. Never while somebody holds it.
+function Toys.shine(state: Star, dt: number, held: boolean): string?
+	local row = Tricks.List.Star
+	if held then
+		state.dark = 0
+		return nil
+	end
+	state.age += dt
+	state.dark += dt
+	if state.age >= row.every then
+		state.age, state.dark, state.out = 0, 0, false
+		return "Fall"
+	elseif not state.out and state.dark >= row.glows then
+		state.out = true
+		return "Out"
+	end
+	return nil
+end
+
+-- The crown ------------------------------------------------------------------------------------------------------------------------------
+export type Crown = { king: any?, held: number, last: any?, again: number }
+
+function Toys.crown(): Crown
+	return { king = nil, held = 0, last = nil, again = 0 }
+end
+
+-- "Fall": it has sat on this head long enough.
+function Toys.reign(state: Crown, dt: number, holder: any?, clock: number): string?
+	if holder ~= state.king then
+		state.king, state.held = holder, 0
+	end
+	if not holder then
+		return nil
+	end
+	state.held += dt
+	if state.held >= Tricks.List.Crown.reigns then
+		state.last, state.again, state.king, state.held = holder, clock + Tricks.List.Crown.rest, nil, 0
+		return "Fall"
+	end
+	return nil
+end
+
+-- May this head wear it? The last one has to let somebody else have it first. Alone, a short rest does.
+function Toys.crowns(state: Crown, who: any, others: number, clock: number): boolean
+	return state.last ~= who or others == 0 and clock >= state.again
+end
+
 return Toys

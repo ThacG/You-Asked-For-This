@@ -13,7 +13,8 @@ Contract.targets = {"Chicken", "Duck", "Cat",
     "Dog", "Pig", "Cow", "Rabbit", "Monkey", "Capybara", "Penguin", "Pizza", "Burger", "Donut", "Banana", "Taco",
     "Cake", "IceCream", "Cheese", "Coffee", "Phone", "Toilet", "Money", "Diamond", "Sock", "Homework", "Fish",
     "Balloon", "Football", "Magnet", "Pumpkin", "Piano", "Train",
-    "Potato", "NestEgg", "Unicorn", "Teddy", "ToyCar"}
+    "Potato", "NestEgg", "Unicorn", "Teddy", "ToyCar",
+    "LuckyBlock", "Umbrella", "Star", "Crown"}
 
 function Contract.roll(seed)
     local out = {}
@@ -54,7 +55,8 @@ end
 Contract.twists = {"LowGravity","Slippery","Blackout","Overtime","Echoes","Rage","Double",
     "Fog","Flood","Lava","Meteors","Tiny","Speed","Sleepy","Backwards","Wind","Invisible","Freeze","Swap",
     "GiantHeads","Hiccups","Sticky","Friendship","Tag","Bubbles","Birthday",
-    "Earthquake","Gold","Dance"}
+    "Earthquake","Gold","Dance",
+    "Lag","TrafficLight","Sneeze"}
 
 -- One job as shown on the contract board. Everything in it can be saved and sent.
 -- written: what the crew asked for, {target=, location=, twist=}. Deeper down head office adds twists of its own.
@@ -65,7 +67,7 @@ function Contract.sheet(config, seed, depth, crew, written)
     local row = config.depth(depth)
     spec.objective, spec.target, spec.location = "Catch", written.target, written.location
     local twists = {written.twist}
-    local pick = seed * 31 + depth -- a prime above the number of problems, so that every one of them comes up
+    local pick = seed * 37 + depth -- a prime above the number of problems, so that every one of them comes up
     for _ = 1, row.twists do
         local left = {}
         for _, twist in ipairs(Contract.twists) do
