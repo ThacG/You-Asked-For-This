@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 16 | 6.9 | 4 | 2 | 0 |
 | [Characters](#characters) | 54 | 8.3 | 54 | 0 | 0 |
-| [Models](#models) | 801 | 7.3 | 294 | 89 | 37 |
+| [Models](#models) | 825 | 7.3 | 309 | 89 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 218 | 8.7 | 211 | 7 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
-| [Concept art](#concept-art) | 78 | 8.9 | 78 | 0 | 0 |
+| [Concept art](#concept-art) | 79 | 8.9 | 79 | 0 | 0 |
 
 ## Make these again first
 
@@ -296,6 +296,24 @@ Average 7.8
 | **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure |
 | **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud |
 | **8.4** | Circus Treasure |
+
+### Farm
+
+Average 8.0
+
+| Mark | Models |
+| ---: | --- |
+| **6.9** | Apple Tree |
+| **7** | Feed Store, Corn Stubble, Pumpkin Patch |
+| **7.4** | Farm Hill A, Farm Hill B |
+| **7.5** | Corn Block, Farm House |
+| **7.8** | Big Hay Bale |
+| **8** | Wheel Front, Rail Fence, Pig Trough |
+| **8.4** | Farm Trailer, Stone Well, Rail Fence Lantern, Straw Scarecrow |
+| **8.5** | Farm Tractor |
+| **8.6** | Wheel Back, Chicken Coop, Water Tank, Fan |
+| **8.8** | Grain Silo, Wind Mill |
+| **9.1** | Red Barn |
 
 ### Cavern
 
@@ -767,6 +785,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Desert Models 1](../assets/previews/Concept_Desert_Models1.png) | The plane shows its nose and its opening at once, which a straight plane cannot | gate |
 | **9** | [Desert Models 2](../assets/previews/Concept_Desert_Models2.png) | The ruin wall is only seen beside the stairs | gate |
 | **9** | [Desert Models 3](../assets/previews/Concept_Desert_Models3.png) | Only one cliff, although two are needed | gate |
+| **9** | [Farm Feed Store](../assets/previews/Concept_Farm_FeedStore.png) | the shop is drawn smaller than the 36 studs it needs inside | gate |
 | **9** | [Finds Models](../assets/previews/Concept_Finds_Models.png) | The lace cloth and the vines need simple cards or a cut-out picture, or they cost too many triangles. | gate |
 | **9** | [Forest A](../assets/previews/Concept_Forest_A.png) | tiny garbled sign on the front of the bus, leave it blank in the model | gate |
 | **9** | [Forest Models 1](../assets/previews/Concept_Forest_Models1.png) | the leaf crowns have far more leaves than our triangle limit allows, build them as clumps | gate |

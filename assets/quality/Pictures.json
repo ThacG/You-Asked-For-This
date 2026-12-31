@@ -1366,5 +1366,22 @@
    "clean": 9.0
   },
   "stamp": "e95978aa10ca"
+ },
+ "Concept_Farm_FeedStore.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the shop is drawn smaller than the 36 studs it needs inside"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "5e2226f44872"
  }
 }

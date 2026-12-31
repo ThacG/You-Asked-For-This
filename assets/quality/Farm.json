@@ -1,0 +1,830 @@
+{
+ "models": {
+  "RedBarn": {
+   "class": "hero",
+   "most": 20000,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.02422,
+    0.0,
+    0.28594,
+    0.27083
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The slate courses are more regular than the painted roof repairs in the reference."
+     ],
+     "stamp": "883403173a43"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the roof tiles are a little too colourful"
+     ],
+     "stamp": "883403173a43"
+    }
+   ]
+  },
+  "CornBlock": {
+   "class": "small",
+   "most": 1500,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.03047,
+    0.53889,
+    0.2375,
+    0.7625
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The angular leaves leave gaps between stalks at ground level."
+     ],
+     "stamp": "eb9e934404fa"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "angular leaves, thin seen from the side"
+     ],
+     "stamp": "eb9e934404fa"
+    }
+   ]
+  },
+  "FarmTractor": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.0375,
+    0.27917,
+    0.25312,
+    0.53056
+   ],
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The engine cylinders are more regular than the exposed plumbing in the painting."
+     ],
+     "stamp": "b265c43bb1c8"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the lugs stick out of the tyre at the sides, and the wear is round spots"
+     ],
+     "stamp": "b265c43bb1c8"
+    }
+   ]
+  },
+  "WheelFront": {
+   "class": "small",
+   "hangs": true,
+   "turn": 55,
+   "height": 12,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.10547,
+    0.425,
+    0.15937,
+    0.53194
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The inner face has little variation around the axle."
+     ],
+     "stamp": "7b20285de544"
+    }
+   ]
+  },
+  "WheelBack": {
+   "class": "small",
+   "hangs": true,
+   "turn": 55,
+   "height": 12,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.17109,
+    0.35556,
+    0.25312,
+    0.52917
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The tire lugs have sharper corners than the worn reference."
+     ],
+     "stamp": "3fb07f4ae892"
+    }
+   ]
+  },
+  "FarmHouse": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.50234,
+    0.0,
+    0.73906,
+    0.27083
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The porch is shallow and the chimney has less relief than the concept."
+     ],
+     "stamp": "6c19f17e49f9"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 6.5,
+      "detail": 7.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the picture has a wide gable in front, a deep porch with warm lamps, a round-stone chimney and bushes. The model is a plain box with a tiny dormer and a thin chimney"
+     ],
+     "stamp": "6c19f17e49f9"
+    }
+   ]
+  },
+  "FeedStore": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.80469,
+    0.01111,
+    0.97188,
+    0.275
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The broad side walls could use more variation in the siding."
+     ],
+     "stamp": "9f6fd11e8a1a"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 6.5,
+      "match": 6.0,
+      "detail": 7.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "its picture is the chicken coop, so nothing says shop. It needs its own picture"
+     ],
+     "stamp": "9f6fd11e8a1a"
+    }
+   ]
+  },
+  "ChickenCoop": {
+   "class": "small",
+   "most": 3000,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.80469,
+    0.01111,
+    0.97188,
+    0.275
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Side bars simplify the wire mesh in the drawing."
+     ],
+     "stamp": "39bda30cde7f"
+    }
+   ]
+  },
+  "GrainSilo": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 16,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.33203,
+    0.0,
+    0.46094,
+    0.275
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Rust is concentrated at seams and the sheet has stronger vertical streaks."
+     ],
+     "stamp": "f94c51a47fec"
+    }
+   ]
+  },
+  "FarmTrailer": {
+   "class": "small",
+   "most": 3000,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.28984,
+    0.31111,
+    0.48125,
+    0.53194
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The tow eye looks small next to the heavy drawbar."
+     ],
+     "stamp": "9bf1be083cb3"
+    }
+   ]
+  },
+  "WindMill": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 16,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.57266,
+    0.27083,
+    0.68516,
+    0.53333
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The tail is foreshortened to stay inside the footprint."
+     ],
+     "stamp": "a7febfada1d5"
+    }
+   ]
+  },
+  "WaterTank": {
+   "class": "small",
+   "most": 3000,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.80937,
+    0.27083,
+    0.92578,
+    0.53056
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The pipe elbow has a more angular bend than in the drawing."
+     ],
+     "stamp": "780afaa01b3e"
+    }
+   ]
+  },
+  "StoneWell": {
+   "class": "small",
+   "most": 3000,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.53828,
+    0.53333,
+    0.68281,
+    0.76806
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The masonry courses are more even than the rough fieldstone reference."
+     ],
+     "stamp": "f5c840088620"
+    }
+   ]
+  },
+  "BigHayBale": {
+   "class": "small",
+   "most": 1500,
+   "turn": 16,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.28672,
+    0.54167,
+    0.46875,
+    0.76667
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The spiral reads as a single strand at close range."
+     ],
+     "stamp": "a77abd71a974"
+    }
+   ]
+  },
+  "RailFence": {
+   "class": "small",
+   "most": 800,
+   "turn": 16,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.47891,
+    0.78333,
+    0.67188,
+    0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Rail ends are much cleaner than the chipped boards in the sheet."
+     ],
+     "stamp": "837877605639"
+    }
+   ]
+  },
+  "RailFenceLantern": {
+   "class": "small",
+   "most": 800,
+   "turn": 16,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.47891,
+    0.77083,
+    0.70703,
+    0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The lantern cage has fewer crossbars than the reference."
+     ],
+     "stamp": "0734641e2a32"
+    }
+   ]
+  },
+  "CornStubble": {
+   "class": "small",
+   "most": 400,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.03047,
+    0.70833,
+    0.2375,
+    0.7625
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 6.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The cut stems are sparse from above and the broken leaves are short."
+     ],
+     "stamp": "77d33b34e187"
+    }
+   ]
+  },
+  "Fan": {
+   "class": "small",
+   "hangs": true,
+   "turn": 18,
+   "height": 12,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.57891,
+    0.27083,
+    0.65156,
+    0.39583
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The blade patina is lighter than the tail."
+     ],
+     "stamp": "ff46f37237e2"
+    }
+   ]
+  },
+  "AppleTree": {
+   "class": "small",
+   "most": 3000,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.76875,
+    0.53611,
+    0.95859,
+    0.77222
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Large leaf clusters simplify the individual leaves in the reference."
+     ],
+     "stamp": "432b1ce28038"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 6.0,
+      "detail": 6.5,
+      "surface": 6.5,
+      "clean": 7.5
+     },
+     "faults": [
+      "the crown is a pile of green lumps without leaves, the apples are pointed eggs"
+     ],
+     "stamp": "432b1ce28038"
+    }
+   ]
+  },
+  "PumpkinPatch": {
+   "class": "small",
+   "most": 1500,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.26094,
+    0.78056,
+    0.45156,
+    0.99722
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The lobes have angular ridges and the vines lack fine tendrils."
+     ],
+     "stamp": "b7fef30c644b"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 6.5,
+      "detail": 6.5,
+      "surface": 6.0,
+      "clean": 7.5
+     },
+     "faults": [
+      "hard facets instead of round ribs, flat colour, vines like bent pipes"
+     ],
+     "stamp": "b7fef30c644b"
+    }
+   ]
+  },
+  "StrawScarecrow": {
+   "class": "small",
+   "most": 3000,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.05234,
+    0.76111,
+    0.20938,
+    1.0
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Straw at the hem forms too even a fringe."
+     ],
+     "stamp": "3c9f1dce8f73"
+    }
+   ]
+  },
+  "PigTrough": {
+   "class": "small",
+   "most": 3000,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.75781,
+    0.78472,
+    0.975,
+    1.0
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The pigs are cleaner than the muddy pair and the ears have sharp tips."
+     ],
+     "stamp": "0779a40afb50"
+    }
+   ]
+  },
+  "FarmHillA": {
+   "class": "small",
+   "most": 3000,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_A.png",
+   "box": [
+    0.16406,
+    0.09722,
+    0.34609,
+    0.21111
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Simplified orchard crowns and fewer trees than the distant ridge."
+     ],
+     "stamp": "98e60e6e68e4"
+    }
+   ]
+  },
+  "FarmHillB": {
+   "class": "small",
+   "most": 3000,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_A.png",
+   "box": [
+    0.78359,
+    0.10694,
+    0.99922,
+    0.28889
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The corn stands in short groups with bare grass between them."
+     ],
+     "stamp": "23c10caa0cbd"
+    }
+   ]
+  }
+ }
+}

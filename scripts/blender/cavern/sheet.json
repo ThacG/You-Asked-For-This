@@ -27,7 +27,7 @@
 "CaveBoulder": {"file": "rock", "class": "normal", "size": [7, 6, 5], "px": [660, 488, 902, 702], "turn": 0, "height": 14, "picture": "Concept_Cavern_Models2.png", "moss": 1.0},
 "BatRow": {"file": "mine", "class": "small", "size": [6, 1.4, 2.4], "px": [924, 502, 1270, 676], "turn": 0, "height": 8, "picture": "Concept_Cavern_Models2.png", "way": "wall", "hangs": true},
 "RockLedge": {"file": "rock", "class": "small", "size": [6, 1.6, 2], "px": [20, 60, 215, 190], "turn": 0, "height": 14, "picture": "Concept_Cavern_A.png", "way": "wall", "hangs": true, "moss": 1.0},
-"HangingRoots": {"file": "rock", "class": "small", "size": [5, 1.2, 5], "px": [250, 15, 380, 110], "turn": 0, "height": 10, "picture": "Concept_Cavern_A.png", "way": "wall", "hangs": true},
-"CaveMapBoard": {"file": "visit", "class": "small", "size": [6, 0.4, 4], "px": [886, 500, 970, 620], "turn": 0, "height": 8, "picture": "Concept_Cavern_A.png", "way": "wall", "hangs": true},
+"HangingRoots": {"file": "rock", "class": "small", "size": [5, 1.2, 5], "px": [615, 95, 915, 640], "turn": 0, "height": 10, "picture": "Concept_Graveyard_Cavern_Extra.png", "way": "wall", "hangs": true},
+"CaveMapBoard": {"file": "visit", "class": "small", "size": [6, 0.4, 4], "px": [880, 130, 1270, 640], "turn": 0, "height": 8, "picture": "Concept_Graveyard_Cavern_Extra.png", "way": "wall", "hangs": true},
 "LakeWater": {"file": "rock", "class": "small", "size": [18, 12, 0.8], "px": [400, 250, 760, 480], "turn": 0, "height": 34, "picture": "Concept_Cavern_A.png", "moss": 0.9}
 }}

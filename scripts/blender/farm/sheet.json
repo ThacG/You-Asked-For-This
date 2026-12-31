@@ -1,0 +1,297 @@
+{
+ "picture": "Concept_Farm_Models1.png",
+ "models": {
+  "RedBarn": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    31,
+    0,
+    366,
+    195
+   ],
+   "turn": 32,
+   "height": 14
+  },
+  "GrainSilo": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    425,
+    0,
+    590,
+    198
+   ],
+   "turn": 16,
+   "height": 14
+  },
+  "FarmHouse": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    643,
+    0,
+    946,
+    195
+   ],
+   "turn": 32,
+   "height": 14
+  },
+  "FeedStore": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    0,
+    60,
+    690,
+    655
+   ],
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_FeedStore.png"
+  },
+  "ChickenCoop": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    1030,
+    8,
+    1244,
+    198
+   ],
+   "turn": 32,
+   "height": 14
+  },
+  "FarmTractor": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    48,
+    201,
+    324,
+    382
+   ],
+   "turn": 32,
+   "height": 14,
+   "hangs": true
+  },
+  "FarmTrailer": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    371,
+    224,
+    616,
+    383
+   ],
+   "turn": 32,
+   "height": 14
+  },
+  "WindMill": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    733,
+    195,
+    877,
+    384
+   ],
+   "turn": 16,
+   "height": 14
+  },
+  "WaterTank": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    1036,
+    195,
+    1185,
+    382
+   ],
+   "turn": 32,
+   "height": 14
+  },
+  "CornBlock": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    39,
+    388,
+    304,
+    549
+   ],
+   "turn": 32,
+   "height": 14
+  },
+  "CornStubble": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    39,
+    510,
+    304,
+    549
+   ],
+   "turn": 32,
+   "height": 14
+  },
+  "BigHayBale": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    367,
+    390,
+    600,
+    552
+   ],
+   "turn": 16,
+   "height": 14
+  },
+  "StoneWell": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    689,
+    384,
+    874,
+    553
+   ],
+   "turn": 32,
+   "height": 14
+  },
+  "AppleTree": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    984,
+    386,
+    1227,
+    556
+   ],
+   "turn": 32,
+   "height": 14
+  },
+  "StrawScarecrow": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    67,
+    548,
+    268,
+    720
+   ],
+   "turn": 32,
+   "height": 14
+  },
+  "PumpkinPatch": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    334,
+    562,
+    578,
+    718
+   ],
+   "turn": 32,
+   "height": 14
+  },
+  "RailFence": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    613,
+    564,
+    860,
+    710
+   ],
+   "turn": 16,
+   "height": 14
+  },
+  "RailFenceLantern": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    613,
+    555,
+    905,
+    710
+   ],
+   "turn": 16,
+   "height": 14
+  },
+  "PigTrough": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    970,
+    565,
+    1248,
+    720
+   ],
+   "turn": 32,
+   "height": 14
+  },
+  "FarmHillA": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    210,
+    70,
+    443,
+    152
+   ],
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_A.png"
+  },
+  "FarmHillB": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    1003,
+    77,
+    1279,
+    208
+   ],
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_A.png"
+  },
+  "WheelFront": {
+   "class": "small",
+   "hangs": true,
+   "px": [
+    135,
+    306,
+    204,
+    383
+   ],
+   "turn": 55,
+   "height": 12
+  },
+  "WheelBack": {
+   "class": "small",
+   "hangs": true,
+   "px": [
+    219,
+    256,
+    324,
+    381
+   ],
+   "turn": 55,
+   "height": 12
+  },
+  "Fan": {
+   "class": "small",
+   "hangs": true,
+   "px": [
+    741,
+    195,
+    834,
+    285
+   ],
+   "turn": 18,
+   "height": 12
+  }
+ }
+}
