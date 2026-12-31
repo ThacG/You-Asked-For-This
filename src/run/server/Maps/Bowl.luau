@@ -53,7 +53,7 @@ function Bowl.Build(shell: Instance, threshold: CFrame, feet: number, land: any,
 	local wet = { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false }
 	for _, cell in Volcano.cells(land) do
 		local y = Volcano.floor(Volcano.terrace(cell.z))
-		block(shell, "LavaStream", Vector3.new(cell.w, 0.3, cell.d), at(cell.x, y + 0.05, cell.z), GLOW, wet)
+		block(shell, "LavaStream", Vector3.new(cell.w, 0.8, cell.d), at(cell.x, y + 0.1, cell.z), GLOW, wet) -- high enough for the rough ground far away
 	end
 	for _, stream in land.streams do
 		for _, rim in Volcano.Rims do

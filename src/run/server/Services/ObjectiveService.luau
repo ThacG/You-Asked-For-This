@@ -331,7 +331,7 @@ function ObjectiveService.Plan(map: any, sheet: any)
 	end
 	local crew = math.clamp(#Players:GetPlayers(), 1, RunConfig.MaxCrew)
 	local sites = DepthMap.new(map.layout, map.plan, map.loot, sheet.seed)
-	local home = map.plan.chicken
+	local home = if Objectives.List[sheet.task].live then map.plan.chicken else DepthMap.home(sites, map.plan) -- what walks finds its own way uphill
 	sheet.seconds = math.max(sheet.seconds, Rules.clock(Rules.measure(sheet.task, sites, home, crew, sheet.depth, sheet.seed), RunConfig.FairTime))
 	local state = Rules.new(sheet.task, sites, home, crew, sheet.depth, sheet.seed)
 	scene = {

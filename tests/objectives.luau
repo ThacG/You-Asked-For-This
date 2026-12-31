@@ -222,7 +222,7 @@ return function(run: any, server: any, shop: any, maze: any): string
 					continue
 				end
 				if id == "Photo" then
-					go(one, thing, if away(one, thing) < 34 then 8 else 16)
+					go(one, thing, if away(one, thing) < 26 then 8 else 16)
 					Rules.photo(s, one.id, one, thing, world)
 					continue
 				end
@@ -291,7 +291,8 @@ return function(run: any, server: any, shop: any, maze: any): string
 			local seed = 40 + round * 7 + number
 			local plan = layout.plan(seed)
 			local sites = DepthMap.new(layout, plan, {}, seed)
-			local home = DepthMap.near(sites, plan.chicken.x, plan.chicken.z)
+			local spot = DepthMap.home(sites, plan)
+			local home = DepthMap.near(sites, spot.x, spot.z)
 			check(#sites.spots >= 10, `{place} has only {#sites.spots} spots`)
 			for _, id in Objectives.Order do
 				if id ~= "Catch" then

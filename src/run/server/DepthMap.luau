@@ -90,4 +90,12 @@ function DepthMap.near(s: any, x: number, z: number): any
 	end
 	return best
 end
+
+-- Where the thing of a task waits. In a volcano on the highest terrace, because the lava takes the others.
+function DepthMap.home(s: any, plan: any): any
+	if not plan.volcano or plan.chicken.z <= 74 then
+		return plan.chicken
+	end
+	return DepthMap.near({ spots = s.spots }, plan.chicken.x, 60)
+end
 return DepthMap
