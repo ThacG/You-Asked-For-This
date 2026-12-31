@@ -139,6 +139,165 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	local blows, wait = Volcano.blows(25)
 	check("vents every twelve seconds", blows == 2 and near(wait, 11))
 
+	-- The server's part, with pretend players ----------------------------------------------------------------
+	local Places = here.load("src/run/shared/Places.luau")
+	local V, CF = Vector3, CFrame
+	local told, pits, dunked, noises = {}, {}, {} :: { any }, 0
+	local beasts, lying, gone, returned, kinds = {} :: { any }, {} :: { any }, {}, {}, {} :: { any }
+	here.load(base .. "Body.luau")
+	here.stand(base .. "Services/CarryService.luau", { Refloat = function() end })
+	here.stand(base .. "Services/CreatureService.luau", {
+		Hunters = function()
+			return beasts
+		end,
+		Dunk = function(hunter, x, z, seconds)
+			table.insert(dunked, { x = x, z = z, seconds = seconds })
+		end,
+		Noise = function()
+			noises += 1
+		end,
+		Reroute = function() end,
+	})
+	here.stand(base .. "Services/SmashService.luau", { Pit = function(rect, open)
+		pits[rect] = if open then true else nil
+	end })
+	here.stand(base .. "Services/StateService.luau", { Tell = function(player, why)
+		table.insert(told, why)
+	end })
+	here.stand(base .. "Services/StorageService.luau", {
+		Lying = function()
+			return lying
+		end,
+		Ledger = function()
+			return { items = kinds }
+		end,
+		Return = function(id, at)
+			returned[id] = at
+		end,
+		Eat = function(id)
+			gone[id] = true
+		end,
+		Float = function() end,
+	})
+	local plan = field.plan(7)
+	local land = plan.volcano
+	local function place(at: any): any
+		return CF.new(-at.X, at.Y + Volcano.height(land, at.X, at.Z), at.Z)
+	end
+	local folder = here.make("Folder", "ContractMap")
+	folder:SetAttribute("FloorY", -0.1)
+	local spots, rests = {}, {}
+	for _, one in Gadgets.place("Volcano", plan, field, 7) do
+		local part = here.make("Part", "Gadget")
+		part.Position = V.new(-one.x, 1, one.z)
+		table.insert(spots, { part = part, at = one, prompt = here.make("ProximityPrompt", "Gadget"), readyAt = 0 })
+	end
+	local hurt, walk = {}, nil :: any
+	local acts = here.load(base .. "VolcanoActs.luau")({
+		toMap = function(position)
+			return -position.X, position.Z
+		end,
+		everybody = function(why)
+			table.insert(told, why)
+		end,
+		rest = function(_, index, seconds)
+			rests[index] = seconds
+		end,
+		hit = function(player, damage)
+			table.insert(hurt, damage)
+			player.Character:FindFirstChildOfClass("Humanoid").Health -= damage
+			return true
+		end,
+		uphill = function(way)
+			walk = way
+		end,
+	})
+	local act = acts.Lava
+	local now: any = { row = Places.List.Volcano, map = { plan = plan, folder = folder, place = place, layout = field }, spots = spots, random = Random.new(1), now = 0, lasts = 100 }
+	act.load(now)
+	check("starts low", folder:GetAttribute("Lava") == Volcano.Low)
+	local function crew(id: number, x: number, z: number): any
+		local player = here.join(id, `p{id}`, V.new(-x, Volcano.height(land, x, z) + 2.9, z))
+		local root = player.Character:FindFirstChild("HumanoidRootPart")
+		root.Size, root.AssemblyLinearVelocity = V.new(2, 2, 1), V.zero
+		player.Character:FindFirstChildOfClass("Humanoid").HipHeight = 2
+		return player
+	end
+	local function where(player: any): (number, number)
+		local at = player.Character:FindFirstChild("HumanoidRootPart").Position
+		return -at.X, at.Z
+	end
+	local clock = 0
+	local function pass(seconds: number)
+		for _ = 1, math.floor(seconds * 10 + 0.5) do
+			clock += 0.1
+			here.now, now.now = clock, clock
+			act.step(now, clock)
+		end
+	end
+	local low, top = crew(1, 0, 290), crew(2, 0, 30)
+	lying = { { id = 1, position = V.new(0, -20, 290), heavy = false }, { id = 2, position = V.new(0, -20, 290), heavy = false } }
+	kinds = { { kind = "Stapler" }, { kind = "Parcel" } }
+	pass(27)
+	check("warned before the first terrace goes", folder:GetAttribute("Warn") == 4 and table.find(told, "LavaWarn") ~= nil)
+	check("nobody caught yet", #hurt == 0 and not gone[1])
+	check("the thing to catch is given a way up", walk ~= nil and select(2, walk(0, 290)) < 290)
+	pass(10)
+	check("the lowest terrace is gone", Volcano.flooded(4, 0.36) and folder:GetAttribute("Lava") > Volcano.floor(4))
+	check("caught once, for twenty", #hurt == 1 and hurt[1] == 20 and low:GetAttribute("Smoke") ~= nil)
+	local x, z = where(low)
+	check("and lands dry", not Volcano.burns(land, 0.37, x, z))
+	check("the top one is left alone", select(2, where(top)) == 30)
+	check("loot sinks, the parcel does not", gone[1] == true and not gone[2] and returned[2] ~= nil)
+	lying = {}
+	table.insert(beasts, { x = 0, z = 290, body = 3, hunter = {} })
+	pass(0.2)
+	check("a hunter in the lava stands as stone", #dunked >= 1 and dunked[1].seconds == 8 and dunked[1].z < 240)
+	table.clear(beasts)
+	local pump, barrel, ride = nil :: number?, nil :: number?, nil :: number?
+	for index, spot in spots do
+		if spot.at.kind == "Pump" and not pump then
+			pump = index
+		elseif spot.at.kind == "Barrel" and not barrel and Volcano.terrace(spot.at.z) <= 3 then
+			barrel = index
+		elseif spot.at.kind == "Lift" then
+			ride = index
+		end
+	end
+	local before = folder:GetAttribute("Lava")
+	act.use(now, pump, top)
+	pass(20)
+	check("a pump holds it, and is loud", folder:GetAttribute("Lava") == before and noises == 1 and rests[pump :: number] == math.huge)
+	if barrel then
+		local count = 0
+		for _ in pits do
+			count += 1
+		end
+		act.use(now, barrel, top)
+		local after = 0
+		for _ in pits do
+			after += 1
+		end
+		check("a barrel makes a crust", after == count - 1 and folder:FindFirstChild("Crust") ~= nil)
+		pass(31)
+		check("that melts", folder:FindFirstChild("Crust") == nil)
+	end
+	act.unload(now)
+	check("cleaned up", low:GetAttribute("Smoke") == nil and folder:FindFirstChild("Basket") == nil)
+
+	-- The next round starts fresh, and the lift carries somebody up.
+	clock += 1
+	act.load(now)
+	check("the second round starts low", folder:GetAttribute("Lava") == Volcano.Low)
+	now.now = clock
+	pass(1)
+	local way = land.lift
+	local rider = crew(3, way.x, way.z - 8)
+	act.use(now, ride, rider)
+	pass(7)
+	check("the lift ends at the top", select(2, where(rider)) < 80 and not rider.Character:FindFirstChild("HumanoidRootPart").Anchored)
+	act.unload(now)
+
 	return `volcano: {checks} checks, {if next(failed) then "" else "0 failed"}{(function()
 		local bad = {}
 		for rule, n in failed do

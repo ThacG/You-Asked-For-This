@@ -23,7 +23,7 @@ type State = {
 	land: any, clock: any, foot: { [number]: number }, began: number?, crusts: { { rect: any, over: number, part: BasePart } },
 	stones: { { part: BasePart, over: number } }, warned: { [number]: boolean }, gone: { [number]: boolean }, smoked: { [Player]: number },
 	lift: { riders: { Player }, item: number?, since: number, basket: BasePart }?, blown: number, last: number?, looked: number, prey: { x: number, z: number }?,
-	parts: { Instance },
+	parts: { Instance }, cells: { any }, -- the pieces of the streams. SmashService knows a pit by its table, so they are made once
 }
 
 return function(tools: any): { [string]: any }
@@ -363,7 +363,7 @@ return function(tools: any): { [string]: any }
 		local state: State = now.lava
 		local at = now.spots[index].at
 		local best: any, far = nil, math.huge
-		for _, cell in Volcano.cells(state.land) do
+		for _, cell in state.cells do
 			local off = (cell.x - at.x) ^ 2 + (cell.z - at.z) ^ 2
 			if off < far then
 				best, far = cell, off
@@ -411,10 +411,10 @@ return function(tools: any): { [string]: any }
 			end
 			now.lava = {
 				land = land, clock = Volcano.clock(300), foot = layout.walk(solid, layout.Body.Player), crusts = {}, stones = {}, warned = {}, gone = {},
-				smoked = {}, blown = 0, looked = 0, parts = {},
+				smoked = {}, blown = 0, looked = 0, parts = {}, cells = Volcano.cells(land),
 			}
 			local state: State = now.lava
-			for _, cell in Volcano.cells(land) do
+			for _, cell in state.cells do
 				SmashService.Pit(cell, true)
 			end
 			CreatureService.Reroute()
