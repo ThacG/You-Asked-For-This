@@ -33,6 +33,16 @@ function Props.plain(size: Vector3, color: Color3, shape: Enum.PartType?): Part
 	return part
 end
 
+function Props.has(name: string): boolean
+	for _, set in SETS do
+		local folder = ReplicatedStorage:FindFirstChild(set)
+		if folder and folder:FindFirstChild(name) then
+			return true
+		end
+	end
+	return false
+end
+
 -- One of the loose models, or a ball that stands in for it.
 function Props.make(name: string, scale: number, color: Color3): Prop
 	local pieces: { Piece } = {}

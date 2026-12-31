@@ -1342,6 +1342,21 @@
       "The fur reads shorter and curlier than the long brushed coat in the picture."
      ],
      "stamp": "e18a22497280"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "fur is a short rough skin instead of long strands; back a little flat"
+     ],
+     "stamp": "c36bccf6a42a"
     }
    ]
   },
@@ -1387,6 +1402,21 @@
       "Flush stripes still break into angular islands on the legs and tail, and the brows still look tense."
      ],
      "stamp": "6e306e0b4069"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "stripes are square blotches; face tense"
+     ],
+     "stamp": "2ca14d4d7f10"
     }
    ]
   },
@@ -1416,6 +1446,21 @@
       "The overlapping skirt stays closed but the centre pleat looks stiff during a long stride."
      ],
      "stamp": "9e106b0c9371"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "shorter and stouter than the picture; hands stiff"
+     ],
+     "stamp": "d4052d8dd71e"
     }
    ],
    "most": 8000
@@ -1446,6 +1491,21 @@
       "The hat brim needs a deeper tear and a rougher cloth edge."
      ],
      "stamp": "d4ba46ea6c61"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "no crossbar, and only little straw at the hat"
+     ],
+     "stamp": "b4cfdd06e0e5"
     }
    ],
    "most": 8000
@@ -1506,6 +1566,21 @@
       "The shared half-open eyes lose the peaceful closed-eye expression."
      ],
      "stamp": "3625bc9fc269"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "heavy grey eyelids where the picture smiles with closed eyes; string replaced by legs"
+     ],
+     "stamp": "ea7e95134cc1"
     }
    ],
    "most": 8000
@@ -1536,6 +1611,21 @@
       "The leather has little of the grass wear in the drawing."
      ],
      "stamp": "2c4b75200253"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "cleaner than the picture, no grass stain"
+     ],
+     "stamp": "323c29a00137"
     }
    ],
    "most": 8000
@@ -1566,6 +1656,21 @@
       "The lower screws are hard to distinguish among the attached objects."
      ],
      "stamp": "8e868479d30f"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.0,
+      "match": 6.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 7.0
+     },
+     "faults": [
+      "reads as a dome: the gap between the poles is too narrow and short; the mouth is a patchwork of white and pink"
+     ],
+     "stamp": "4a3e1d3a4588"
     }
    ],
    "most": 8000

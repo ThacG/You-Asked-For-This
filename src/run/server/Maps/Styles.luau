@@ -75,9 +75,9 @@ Styles.List = {
 	},
 	Hotel = {
 		mood = "Hotel", high = 17, open = { Wide = 13, Door = 9 }, names = true,
-		wall = { art = "PlaceSurfaceMuseumWall", wide = 17, color = "2F6F6B" }, floor = { art = "PlaceSurfaceMuseumFloor", wide = 16, high = 16, color = "D9CFC0" }, ceiling = { art = "PlaceSurfaceMansionCeiling", wide = 20, high = 20, color = "8C8474" },
-		edge = "E8E0CE", trim = "B68A47", glow = "FFDDA6", lamp = Vector3.new(3, 0.5, 3), brass = true, full = 0.8, exit = "CHECK OUT", map = "PLEASE PAY AT THE DESK",
-		hang = { "PaintingLarge", "BrassWallLamp", "PaintingSmall", "BrassWallLamp", "PaintingLarge" }, at = { PaintingLarge = 5.6, PaintingSmall = 6, BrassWallLamp = 8.4 },
+		wall = { art = "PlaceSurfaceHotelWall", wide = 17, color = "24605A" }, floor = { art = "PlaceSurfaceMuseumFloor", wide = 16, high = 16, color = "D9CFC0" }, ceiling = { art = "PlaceSurfaceHotelCeiling", wide = 20, high = 20, color = "8A6A4A" },
+		edge = "6E3F28", trim = "B68A47", glow = "FFCF92", lamp = Vector3.new(3, 0.5, 3), brass = true, full = 0.8, exit = "CHECK OUT", map = "PLEASE PAY AT THE DESK",
+		hang = { "PaintingLarge", "FabricLamp", "PaintingSmall", "FabricLamp", "PaintingLarge" }, at = { PaintingLarge = 5.6, PaintingSmall = 6, FabricLamp = 5.9 },
 	},
 	Circus = {
 		mood = "Circus", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.2, tops = { "BigTop", "FlagTop", "WheelTop" },

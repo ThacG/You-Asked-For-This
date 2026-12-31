@@ -3,105 +3,277 @@
  "models": {
   "BrassLift": {
    "most": 20000,
-   "class": "hero"
+   "class": "hero",
+   "px": [
+    45,
+    0,
+    235,
+    185
+   ]
   },
   "LiftDoor": {
    "most": 3000,
-   "class": "normal"
+   "class": "normal",
+   "px": [
+    45,
+    0,
+    235,
+    185
+   ]
   },
   "LiftGate": {
    "most": 1500,
-   "class": "small"
+   "class": "small",
+   "px": [
+    120,
+    62,
+    180,
+    182
+   ]
   },
   "LiftHand": {
    "most": 200,
-   "class": "small"
+   "class": "small",
+   "px": [
+    138,
+    10,
+    178,
+    52
+   ]
   },
   "CurvedStairs": {
    "most": 8000,
-   "class": "normal"
+   "class": "normal",
+   "px": [
+    280,
+    5,
+    525,
+    175
+   ]
   },
   "Chandelier": {
    "most": 8000,
    "class": "normal",
-   "hangs": true
+   "hangs": true,
+   "px": [
+    560,
+    0,
+    730,
+    190
+   ]
   },
   "ChandelierRope": {
    "most": 200,
    "class": "small",
-   "hangs": true
+   "hangs": true,
+   "px": [
+    610,
+    0,
+    680,
+    60
+   ]
   },
   "ReceptionLong": {
    "most": 3000,
-   "class": "normal"
+   "class": "normal",
+   "px": [
+    768,
+    50,
+    1022,
+    185
+   ]
   },
   "KeyWall": {
    "most": 3000,
-   "class": "normal"
+   "class": "normal",
+   "px": [
+    1052,
+    15,
+    1255,
+    185
+   ]
   },
   "RevolvingDoor": {
    "most": 3000,
-   "class": "normal"
+   "class": "normal",
+   "px": [
+    55,
+    195,
+    225,
+    368
+   ]
   },
   "GuestDoor": {
    "most": 1500,
-   "class": "small"
+   "class": "small",
+   "px": [
+    330,
+    198,
+    462,
+    368
+   ]
   },
   "GuestLeaf": {
    "most": 500,
-   "class": "small"
+   "class": "small",
+   "px": [
+    345,
+    215,
+    440,
+    365
+   ]
   },
   "QuiltBed": {
    "most": 3000,
-   "class": "normal"
+   "class": "normal",
+   "px": [
+    552,
+    195,
+    778,
+    368
+   ]
   },
   "NightTable": {
    "most": 1500,
-   "class": "small"
+   "class": "small",
+   "px": [
+    848,
+    195,
+    955,
+    360
+   ]
   },
   "TallWardrobe": {
    "most": 1500,
-   "class": "small"
+   "class": "small",
+   "px": [
+    1078,
+    200,
+    1218,
+    370
+   ]
   },
   "LuggageTrolley": {
    "most": 3000,
-   "class": "normal"
+   "class": "normal",
+   "px": [
+    52,
+    368,
+    215,
+    548
+   ]
   },
   "SilverTrolley": {
    "most": 3000,
-   "class": "normal"
+   "class": "normal",
+   "px": [
+    290,
+    388,
+    485,
+    545
+   ]
   },
   "CleaningCart": {
    "most": 3000,
-   "class": "normal"
+   "class": "normal",
+   "px": [
+    290,
+    545,
+    478,
+    700
+   ]
   },
   "HotelPiano": {
    "most": 8000,
-   "class": "normal"
+   "class": "normal",
+   "px": [
+    540,
+    368,
+    748,
+    545
+   ]
   },
   "VelvetChair": {
    "most": 1500,
-   "class": "small"
+   "class": "small",
+   "px": [
+    838,
+    382,
+    982,
+    548
+   ]
   },
   "MarbleHearth": {
    "most": 3000,
-   "class": "normal"
+   "class": "normal",
+   "px": [
+    1052,
+    378,
+    1260,
+    542
+   ]
   },
   "BrassPalm": {
    "most": 1500,
-   "class": "small"
+   "class": "small",
+   "px": [
+    32,
+    545,
+    222,
+    715
+   ]
   },
   "MiniBar": {
    "most": 1500,
-   "class": "small"
+   "class": "small",
+   "px": [
+    553,
+    552,
+    758,
+    715
+   ]
   },
   "FabricLamp": {
    "most": 1500,
-   "class": "small"
+   "class": "small",
+   "px": [
+    828,
+    558,
+    975,
+    685
+   ]
   },
   "SuitcaseStack": {
    "most": 1500,
-   "class": "small"
+   "class": "small",
+   "px": [
+    1045,
+    565,
+    1245,
+    712
+   ]
+  },
+  "GalleryRail": {
+   "most": 1600,
+   "class": "normal",
+   "px": [
+    915,
+    158,
+    1090,
+    216
+   ],
+   "picture": "Concept_Hotel_A.png"
+  },
+  "HallColumn": {
+   "most": 1200,
+   "class": "normal",
+   "px": [
+    312,
+    30,
+    352,
+    168
+   ],
+   "picture": "Concept_Hotel_A.png"
   }
  }
 }

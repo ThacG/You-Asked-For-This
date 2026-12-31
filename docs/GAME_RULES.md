@@ -70,7 +70,7 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 - **Pumpkin:** while its candle burns, hunters stay out of a circle 14 studs wide. Sprinting with it blows it out. A fire, a warm lamp or 4 seconds of standing still lights it.
 - **Piano:** a note with every few steps, which monsters hear. With two of the crew within 8 studs it plays softly. Put down on a slope it rolls downhill.
 - **Toy train:** nobody carries it. Whistle and it drives after you at walking speed, in a straight line. It bumps into walls and waits for the next whistle. It counts once it is in the capsule.
-- **Bubbles** (problem): big soap bubbles drift. Step into one and it lifts you up to 12 studs for 5 seconds, along with the wind. Jump to pop it. Loot and monsters go up too. None within 34 studs of the capsule.
+- **Bubbles** (problem): big soap bubbles drift. Step into one and it lifts you up to 12 studs for 5 seconds, along with the wind. Jump to pop it. Loot and monsters go up too. Most come out of three horns that stand on the map. None within 34 studs of the capsule.
 - **Birthday** (problem): a candle on every head with 40 seconds of wax. A colleague within 6 studs refills it. A fire, a lamp or 5 seconds of standing still do too. When it goes out everybody is told, hunters hear it over 130 studs, and it relights after 8 seconds.
 
 ## Items

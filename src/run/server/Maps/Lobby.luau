@@ -47,12 +47,33 @@ function Lobby.Build(home: Instance, box: any, back: number, low: number, tools:
 		local out = middle - face * 40
 		local wall = block(home, "Wall", side * 80 + thick + Vector3.yAxis * (TALL - low), out + Vector3.yAxis * ((TALL + low) / 2 - 0.1), colors.edge, { CastShadow = false })
 		paper(wall, side.X > 0.5, TALL - low)
-		block(home, "Ledge", side * 80 + Vector3.yAxis * 0.9 + thick * 2.2, out + face * 1.1 + Vector3.yAxis * (low - 0.5), colors.trim, { CastShadow = false })
+		local dressed = ShopDress.Has("GalleryRail") and ShopDress.Has("GuestLeaf")
+		local behind = face == way -- the real gallery runs along this wall, so nothing hangs over its floor
+		local deep = if not dressed then 2.2 elseif behind then 0.8 else 4.2
+		block(home, "Ledge", side * 80 + Vector3.yAxis * 0.9 + thick * deep, out + face * deep / 2 + Vector3.yAxis * (low - 0.5), colors.trim, { CastShadow = false })
+		if dressed then -- a floor upstairs that nobody reaches: a balustrade, and doors that stay shut
+			local along, look = if face == way or face == -way then across else way, CFrame.Angles(0, math.atan2(-face.X, face.Z), 0)
+			for i = -2.5, if behind then -3 else 2.5 do
+				ShopDress.Put(home, "GalleryRail", place(out + face * 3.5 + along * i * 12.2 + Vector3.yAxis * (low - 0.05)) * look, Vector3.new(12.2 / 13, 1, 1), true)
+			end
+			for i = -1, 1 do
+				local foot = out + face * 0.6 + along * i * 13 + Vector3.yAxis * (if behind then Hotel.Gallery else low - 0.05)
+				ShopDress.Put(home, "GuestDoor", place(foot) * look, nil, true)
+				ShopDress.Put(home, "GuestLeaf", place(foot + Vector3.yAxis * 4.5) * look, nil, true)
+			end
+			for _, u in { -35, 35 } do -- beside the openings, they carry the floor
+				Lobby.Stand(home, "HallColumn", place(out + face * 1.5 + along * u - Vector3.yAxis * 0.1) * look)
+			end
+		end
 		for _, u in { -26, 26 } do
 			local spot = out + face * 1.2 + (if face == way or face == -way then across else way) * u + Vector3.yAxis * 20
-			local lamp = block(home, "Lamp", Vector3.new(1.2, 1.8, 1.2), spot, colors.glow, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
+			local fabric = ShopDress.Has("FabricLamp")
+			if fabric then
+				ShopDress.Put(home, "FabricLamp", place(spot + face * 0.6 + Vector3.yAxis * 1.4) * CFrame.Angles(0, math.atan2(-face.X, face.Z), 0), Vector3.one * 1.4, true)
+			end
+			local lamp = block(home, "Lamp", Vector3.new(1.2, 1.8, 1.2), if fabric then spot + face * 4 + Vector3.yAxis * 3 else spot, colors.glow, { Material = Enum.Material.Neon, Transparency = if fabric then 1 else 0, CanCollide = false, CanQuery = false, CastShadow = false })
 			local light = Instance.new("PointLight")
-			light.Name, light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = "SurfaceLight", 46, 1.2, colors.glow, false, lamp
+			light.Name, light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = "SurfaceLight", 46, if fabric then 0.6 else 1.2, colors.glow, false, lamp
 			lamp:SetAttribute("State", "On")
 			CollectionService:AddTag(lamp, "ShopLamp")
 		end
@@ -64,6 +85,16 @@ function Lobby.Build(home: Instance, box: any, back: number, low: number, tools:
 	lift.Name, lift.Parent = "Lift", home
 	local centre = at(0, 0, Hotel.Forward + 13.65 - 40)
 	Lobby.Stand(lift, "BrassLift", place(Vector3.new(centre.X, -0.1, centre.Z)) * turn)
+
+	local cabin = block(lift, "CabinLamp", Vector3.one * 0.6, at(0, 9.6, Hotel.Forward + 13.65 - 40), colors.glow, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
+	local warm = Instance.new("PointLight")
+	warm.Range, warm.Brightness, warm.Color, warm.Shadows, warm.Parent = 15, 1.1, colors.glow, false, cabin
+
+	-- A red runner from the lift to the front.
+	block(home, "Carpet", across:Abs() * 12 + way:Abs() * 48 + Vector3.yAxis * 0.08, at(0, -0.06, 11.8), Color3.fromHex("74212A"), { Material = Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false })
+	for _, u in { -5, 5 } do
+		block(home, "Carpet", across:Abs() * 0.5 + way:Abs() * 48 + Vector3.yAxis * 0.1, at(u, -0.06, 11.8), Color3.fromHex("9C7A3C"), { Material = Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false })
+	end
 
 	-- The chandelier, and the rope that holds it, tied to the rail of the gallery.
 	local crystal = Instance.new("Folder")
@@ -83,7 +114,7 @@ function Lobby.Build(home: Instance, box: any, back: number, low: number, tools:
 		block(crystal, "Chandelier", Vector3.new(3, 3, 3), hang + Vector3.yAxis * 2, Color3.fromHex("CFEFF7"), LOOSE)
 	end
 	local light = Instance.new("PointLight")
-	light.Range, light.Brightness, light.Color, light.Shadows = 44, 1.4, colors.glow, false
+	light.Range, light.Brightness, light.Color, light.Shadows = 44, 0.7, colors.glow, false
 	light.Parent = crystal:FindFirstChildWhichIsA("BasePart", true)
 	CollectionService:AddTag(crystal, "HangingWhale") -- clients let it drop the way the museum's whale does, see SightsController
 
@@ -94,6 +125,10 @@ function Lobby.Build(home: Instance, box: any, back: number, low: number, tools:
 	local tie = at(10, Hotel.Gallery, 4 - 40)
 	block(rope, "Rope", Vector3.new(0.25, TALL - Hotel.Gallery, 0.25), tie + Vector3.yAxis * (TALL - Hotel.Gallery) / 2, ROPE, LOOSE)
 	local lever = block(home, "RopeKnot", Vector3.new(1.4, 1.4, 1.4), tie + Vector3.yAxis * 3, ROPE, { CanCollide = false, CanQuery = false })
+	if ShopDress.Has("ChandelierRope") then
+		lever.Transparency = 1
+		ShopDress.Put(rope, "ChandelierRope", place(tie + Vector3.yAxis * 4) * turn)
+	end
 
 	return {
 		bays = {}, ceiling = ceiling,

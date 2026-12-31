@@ -117,6 +117,7 @@ Furniture.Glows = {
 	StationConsole = { "5FD0FF", 14, 0.8 }, HoloTable = { "5FD0FF", 18, 1 }, Reactor = { "6FFFC8", 28, 1.6 }, PlantRack = { "B07CFF", 18, 1 }, CryoPod = { "A8ECFF", 12, 0.7 },
 	CircusTent = { "FFD08A", 52, 1.5, 21 }, Carousel = { "FFD08A", 34, 1.4, 14 }, FerrisWheel = { "FFD08A", 40, 1.2, 28, 6 }, MirrorHall = { "C9B2FF", 26, 1.1, 9 }, CircusGate = { "FFD08A", 26, 1.2, 15, 3 }, CanStall = { "FFD08A", 16, 0.9, 7, 3 }, BearStall = { "FFD08A", 16, 0.9, 7, 3 },
 	PopcornWagon = { "FFD58A", 14, 0.9, 7, 0 }, CandyFlossCart = { "FFC0D8", 14, 0.8, 7, 0 }, LightPost = { "FFD08A", 22, 1.1, 11 }, CircusLantern = { "FFB765", 20, 1.1, 9 }, StrengthTower = { "FFD08A", 16, 0.9, 12, 3 }, CaravanBlue = { "FFC27A", 16, 0.8, 8, 7 },
+	NightTable = { "FFD9A0", 14, 0.8, 5 }, MarbleHearth = { "FF9A4A", 28, 1.4, 3, 3 }, ReceptionLong = { "FFDDA6", 20, 0.9, 7.5 },
 	PolarStation = { "FFC36A", 40, 1.2, 8, 13 }, ParcelCabin = { "FFC98A", 24, 1, 10, 6 }, CampRing = { "FFA85C", 30, 1.6, 3, 0 }, RadioMast = { "FF6A5A", 14, 0.8, 56, 0 },
 } :: { [string]: { any } }
 

@@ -70,6 +70,24 @@ Pictures: [monsters](../../assets/previews/Concept_Monsters5_A.png) and [things]
 | Candyland, also candy, sweets, chocolate, dessert | Place, open | … sticks and bounces. Jelly throws you high, caramel holds you, and the chocolate river carries everything that falls into it down to the capsule |
 | Volcano, also lava, magma | Place, open | … rises. The lava climbs a little every minute, the low half of the map goes first, and the good things lie at the bottom |
 
+## Wave 5
+
+Words that children, parents and grandparents all type. Nothing in it is only another skin of something that exists.
+
+| Word | Kind | What is its own: it … |
+| --- | --- | --- |
+| Octopus, also squid, kraken, tentacle | Monster | … steals with its arms. It sits in the middle of a big room and reaches 26 studs, around corners too. It wants what you carry, never you: it juggles up to six things. Every thing it holds takes one arm away, so with six it only watches. A loud noise beside it makes it drop everything. Then it changes the room |
+| Frog, also toad, tadpole | Monster | … shoots its tongue. It hops from spot to spot, puffs up its cheeks for a second and then the tongue flies 24 studs in a straight line. Stand behind furniture and it takes the furniture instead, which breaks. Whoever is caught is spat out behind it, sticky and slow for a moment. In water it is twice as fast |
+| Grandma, also granny, nana, old lady, grandpa | Monster | … only wants some company. She shuffles after somebody and asks for an arm. Hold E for a second, walk her to any seat, and she knits there for 60 seconds, gives a biscuit that heals 25 and hands back one thing somebody lost. Ignore her three times and her handbag sends you flying. Running past her counts as ignoring |
+| Potato, also chips, fries, spud | Objective | … is hot. Nobody can hold it longer than 7 seconds: throw it to somebody, or put it down until it has cooled for 4. Whoever holds it too long drops it with a yelp that everything hears. In water it cools at once, near fire it stays hot |
+| Egg, also easter egg, omelette | Objective | … breaks. It has three cracks. Running into something, jumping down and being hit cost one each. Walking and sneaking are safe. With the third crack it is scrambled, and the hen lays a new one in the furthest nest. Carry it for 90 seconds without a crack and it hatches: a chick that follows by itself and is worth more |
+| Unicorn, also pony, magical horse | Objective | … trusts empty hands. It flees from everybody who carries something and from everybody who runs. Put everything down, walk up and it lets itself be led. Its trail is a rainbow that shines in the dark for 20 seconds, so everybody finds the way, monsters too |
+| Teddy, also teddy bear, plushie, doll, stuffed animal | Objective | … is afraid of the dark. In somebody's arms it is quiet, on the ground it cries after 5 seconds, heard 90 studs away. Whoever carries it is braver: the first hit of a monster takes the teddy out of their arms and not their health |
+| Car, also toy car, vehicle, truck, race | Objective | … races. It drives laps through the same rooms, faster than anybody runs, and honks before each corner. Stand in its way and it turns around, two people at both ends of a corridor have it. Alone: put something heavy across its lap. When caught it drives the one who holds it, 1.5 times as fast, but only turns wide |
+| Earthquake, also quake, shaking | Problem | … shakes the floor every 45 seconds, 5 seconds long, after 3 seconds of rumbling. Whoever stands in a doorway or crouches stays on their feet, everybody else falls down. Loose things slide, one tall piece of furniture topples over and one wall cracks open: a way that was not there before |
+| Gold, also golden, midas, treasure touch | Problem | … turns what you touch to gold. Loot picked up becomes worth half more and twice as heavy, each piece makes you slower. A monster that touches you stands as a golden statue for 4 seconds, once for each player |
+| Dance, also disco, party music, dancing | Problem | … plays a song of 9 seconds about every 40. As long as it plays everybody dances, monsters too, and nobody can hunt. Whoever stands still in the last second is cheered at with a spotlight, and every monster knows where that is. Keep moving and nothing happens |
+
 ## Later
 
 Airport, zoo, aquarium, stadium, western town, underwater and the moon as places. Lucky block and umbrella as objectives.

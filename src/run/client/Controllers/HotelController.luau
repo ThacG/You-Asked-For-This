@@ -10,6 +10,7 @@ local TweenService = game:GetService("TweenService")
 local Client = script.Parent.Parent
 local Hotel = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Hotel"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
 
@@ -20,9 +21,10 @@ local HotelController = {}
 local map: Instance?
 local made: { Instance } = {} -- everything of this map that is only on this client
 local links: { RBXScriptConnection } = {}
-local gates: { [number]: { part: BasePart, shut: CFrame, up: number } } = {}
-local hands: { { hand: BasePart, pivot: CFrame, angle: number } } = {}
+local gates: { [number]: { part: BasePart, shut: CFrame, up: number, look: Props.Prop? } } = {}
+local hands: { { hand: BasePart?, look: Props.Prop?, pivot: CFrame, angle: number } } = {}
 local keys: { [BasePart]: { at: CFrame, gui: { SurfaceGui } } } = {}
+local looks: { Props.Prop } = {} -- the models of the doors, they are no Instances
 local lift: Instance?
 local mode, hum, note = "Open", 0, 0
 local held: ScreenGui?
@@ -30,6 +32,15 @@ local held: ScreenGui?
 local function keep<T>(item: T): T
 	table.insert(made, item :: any)
 	return item
+end
+
+local function model(name: string): Props.Prop?
+	if not Props.has(name) then
+		return nil
+	end
+	local made = Props.make(name, 1, BRASS)
+	table.insert(looks, made)
+	return made
 end
 
 local function follow(signal: RBXScriptSignal, act: (...any) -> ())
@@ -58,12 +69,12 @@ local function square(parent: Instance, size: UDim2, at: UDim2): Frame
 	return plate
 end
 
-local function painted(part: BasePart, mark: string, high: number): { SurfaceGui }
+local function painted(part: BasePart, mark: string, high: number, wide: number?): { SurfaceGui }
 	local list = {}
 	for _, face in if part.Size.X >= part.Size.Z then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right } do
 		local gui = keep(Instance.new("SurfaceGui"))
 		gui.Face, gui.SizingMode, gui.PixelsPerStud, gui.LightInfluence, gui.Adornee = face, Enum.SurfaceGuiSizingMode.PixelsPerStud, 60, 0.4, part
-		picture(square(gui, UDim2.fromScale(0.9, 0.9), UDim2.fromScale(0.5, high)), mark)
+		picture(square(gui, UDim2.fromScale(wide or 0.9, wide or 0.9), UDim2.fromScale(0.5, high)), mark)
 		gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 		table.insert(list, gui)
 	end
@@ -72,7 +83,7 @@ end
 
 local function gate(part: Instance)
 	if part:IsA("BasePart") and map and part:IsDescendantOf(map) then
-		gates[part:GetAttribute("Door") :: number] = { part = part, shut = part.CFrame, up = 0 }
+		gates[part:GetAttribute("Door") :: number] = { part = part, shut = part.CFrame, up = 0, look = model("LiftGate") }
 	end
 end
 
@@ -85,14 +96,19 @@ local function dial(part: Instance)
 	if not (part:IsA("BasePart") and map and part:IsDescendantOf(map)) then
 		return
 	end
-	local pivot = part.CFrame * CFrame.new(0, -0.9, 0.25)
+	local look = model("LiftHand") -- the fan of the real lift is wider
+	local pivot, reach = if look then part.CFrame else part.CFrame * CFrame.new(0, -0.9, 0.25), if look then 2.9 else 2
 	for door = 1, 4 do
 		for dot = 1, door do
 			local one = keep(Instance.new("Part"))
-			one.Size, one.Color, one.Material, one.Anchored, one.CanCollide, one.CanQuery, one.CastShadow = Vector3.new(0.16, 0.16, 0.1), GOLD, Enum.Material.Neon, true, false, false, false
-			one.CFrame = pivot * CFrame.Angles(0, 0, angle(door) - (dot - (door + 1) / 2) * 0.09) * CFrame.new(0, 2, 0)
+			one.Size, one.Color, one.Material, one.Anchored, one.CanCollide, one.CanQuery, one.CastShadow = Vector3.new(0.16, 0.16, 0.1), if look then INK else GOLD, if look then Enum.Material.SmoothPlastic else Enum.Material.Neon, true, false, false, false
+			one.CFrame = pivot * CFrame.Angles(0, 0, angle(door) - (dot - (door + 1) / 2) * 0.09) * CFrame.new(0, reach, 0)
 			one.Parent = workspace
 		end
+	end
+	if look then
+		table.insert(hands, { look = look, pivot = pivot, angle = angle(1) })
+		return
 	end
 	local hand = keep(Instance.new("Part"))
 	hand.Size, hand.Color, hand.Material, hand.Anchored, hand.CanCollide, hand.CanQuery, hand.CastShadow = Vector3.new(0.18, 1.8, 0.12), BRASS, Enum.Material.Metal, true, false, false, false
@@ -118,7 +134,20 @@ local function leaf(part: Instance)
 		return
 	end
 	local shut = part.CFrame
-	painted(part, part:GetAttribute("Mark") :: string, 0.35)
+	local look = model("GuestLeaf")
+	painted(part, part:GetAttribute("Mark") :: string, if look then 0.3 else 0.35, if look then 0.42 else nil)
+	if look then
+		local way = shut:ToObjectSpace(CFrame.lookAlong(shut.Position, -(part:GetAttribute("Out") :: Vector3)))
+		Props.put(look, shut * way)
+		follow(part:GetPropertyChangedSignal("CFrame"), function()
+			Props.put(look, part.CFrame * way)
+		end)
+		follow(part.AncestryChanged, function()
+			if not part:IsDescendantOf(workspace) then -- something broke the door
+				Props.put(look, nil)
+			end
+		end)
+	end
 	follow(part:GetAttributeChangedSignal("Open"), function()
 		local wide = math.max(part.Size.X, part.Size.Z)
 		local along = if part.Size.X >= part.Size.Z then Vector3.xAxis else Vector3.zAxis
@@ -143,7 +172,9 @@ local function leaf(part: Instance)
 	follow(part:GetAttributeChangedSignal("Pillow"), function()
 		local out = part:GetAttribute("Out") :: Vector3
 		local pillow = keep(Instance.new("Part"))
-		pillow.Size, pillow.Color, pillow.Material, pillow.Anchored, pillow.CanCollide, pillow.CanQuery = Vector3.new(2.6, 1.8, 0.9), Color3.new(1, 1, 1), Enum.Material.Fabric, true, false, false
+		pillow.Size, pillow.Color, pillow.Material, pillow.Anchored, pillow.CanCollide, pillow.CanQuery = Vector3.new(2.6, 1.8, 0.9), Color3.fromHex("F4EFE2"), Enum.Material.SmoothPlastic, true, false, false
+		local round = Instance.new("SpecialMesh")
+		round.MeshType, round.Scale, round.Parent = Enum.MeshType.Sphere, Vector3.new(1.2, 1.2, 1), pillow
 		pillow.CFrame = CFrame.lookAlong(shut.Position, out)
 		pillow.Parent = workspace
 		TweenService:Create(pillow, TweenInfo.new(0.25), { CFrame = pillow.CFrame + out * 4 }):Play()
@@ -208,6 +239,10 @@ local function leave()
 	for _, item in made do
 		item:Destroy()
 	end
+	for _, look in looks do
+		Props.drop(look)
+	end
+	table.clear(looks)
 	table.clear(links)
 	table.clear(made)
 	table.clear(gates)
@@ -249,11 +284,18 @@ local function frame(dt: number)
 	local shown = angle(if goal and goal >= 0 then goal else at or 1)
 	for _, one in hands do
 		one.angle += (shown - one.angle) * math.min(1, dt * (if calm then 20 else 1.6))
-		one.hand.CFrame = one.pivot * CFrame.Angles(0, 0, one.angle) * CFrame.new(0, 0.9, 0)
+		if one.look then
+			Props.put(one.look, one.pivot * CFrame.Angles(0, 0, one.angle - math.pi / 2)) -- its hand lies on its side
+		elseif one.hand then
+			one.hand.CFrame = one.pivot * CFrame.Angles(0, 0, one.angle) * CFrame.new(0, 0.9, 0)
+		end
 	end
 	for _, one in gates do
 		one.up += ((if one.part:GetAttribute("Open") then 8.6 else 0) - one.up) * math.min(1, dt * 5)
 		one.part.CFrame = one.shut + Vector3.yAxis * one.up
+		if one.look then
+			Props.put(one.look, one.part.CFrame)
+		end
 	end
 	local t = os.clock()
 	for part, one in keys do

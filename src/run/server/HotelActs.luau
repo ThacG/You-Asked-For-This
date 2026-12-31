@@ -7,6 +7,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local Art = require(ReplicatedStorage.Common.Art)
 local Body = require(script.Parent.Body)
 local CreatureService = require(script.Parent.Services.CreatureService)
 local Finds = require(ReplicatedStorage.Run.Finds)
@@ -16,11 +17,13 @@ local Hotel = require(ReplicatedStorage.Run.Hotel)
 local Lift = require(ReplicatedStorage.Run.Lift)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
+local ShopDress = require(script.Parent.Maps.ShopDress)
 local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
 
 local BRASS, WOOD, MINT, TEAL = Color3.fromHex("B68A47"), Color3.fromHex("663727"), Color3.fromHex("77E6B6"), Color3.fromHex("2F7F7A")
+local LAMP = Color3.fromHex("3A8C6E") -- neon burns brighter than its colour, so this one is seen as mint
 local PATIENCE = 0.6 -- seconds between two presses of anything by the same player
 
 type Key = { mark: string, part: BasePart, wall: CFrame, home: boolean }
@@ -293,19 +296,23 @@ return function(tools: any): { [string]: any }
 			state.frames[i] = frame
 			local front = if door.kind == "Hall" then 7 else 1.4
 			local gate = part(home, "LiftGate", Vector3.new(8, 9, 0.4), frame * CFrame.new(0, 4.5, front), BRASS, true)
-			gate.Transparency = 0.25
+			local modelled = ShopDress.Has("LiftGate") and ShopDress.Has("LiftHand") -- then clients draw them, see HotelController
+			gate.Transparency = if modelled then 1 else 0.25
 			gate:SetAttribute("Door", i)
 			CollectionService:AddTag(gate, "HotelGate")
 			state.gates[i] = gate
 			local high = if door.kind == "Hall" then 13 else 11
-			local dial = part(home, "LiftDial", Vector3.new(6, 2.6, 0.3), frame * CFrame.new(0, high, front + 0.9), WOOD)
+			local dial = part(home, "LiftDial", Vector3.new(6, 2.6, 0.3), if modelled then frame * CFrame.new(0, high - 1.45 + (if door.kind == "Hall" then 0.9 else 0), front + (if door.kind == "Hall" then 1.2 else 0.8)) else frame * CFrame.new(0, high, front + 0.9), WOOD)
+			dial.Transparency = if modelled then 1 else 0
 			dial:SetAttribute("Door", i)
 			CollectionService:AddTag(dial, "HotelDial")
 			for dot = 1, i do -- the door's number in dots, the dial shows the same
-				part(home, "DoorDot", Vector3.new(0.5, 0.5, 0.3), frame * CFrame.new((dot - (i + 1) / 2) * 0.9, high - 1.9, front + 0.9), MINT).Material = Enum.Material.Neon
+				part(home, "DoorDot", Vector3.new(0.5, 0.5, 0.3), frame * CFrame.new((dot - (i + 1) / 2) * 0.9, high - 1.9, front + 0.9), LAMP).Material = Enum.Material.Neon
 			end
 			for _, side in { -5, 5 } do -- lit mint, so a door is found from far away
-				local lamp = part(home, "LiftLamp", Vector3.new(0.6, 1.6, 0.6), frame * CFrame.new(side, 7, front + 0.8), MINT)
+				local lamp = part(home, "LiftLamp", Vector3.new(0.6, 1.6, 0.6), frame * CFrame.new(side, 7, front + 0.8), LAMP)
+				local round = Instance.new("SpecialMesh")
+				round.MeshType, round.Parent = Enum.MeshType.Sphere, lamp
 				lamp.Material = Enum.Material.Neon
 				local light = Instance.new("PointLight")
 				light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = MINT, 18, 1.2, false, lamp
@@ -328,17 +335,39 @@ return function(tools: any): { [string]: any }
 		state.frames[0] = frame
 		local room = folder(now.map.folder, "Lift")
 		state.floor = room
+		local dressed = ShopDress.Has("SuitcaseStack") and ShopDress.Has("LiftDoor")
+		local function paper(on: BasePart, art: string, face: Enum.NormalId, wide: number, high: number)
+			local skin = Instance.new("Texture")
+			skin.Name, skin.Texture, skin.Face, skin.StudsPerTileU, skin.StudsPerTileV, skin.Parent = "Surface", Art.of(`{art}.png`), face, wide, high, on
+		end
 		part(room, "Floor", Vector3.new(28, 1, 28), frame * CFrame.new(0, -0.6, 0), Color3.fromHex("7A2230"), true)
-		part(room, "Ceiling", Vector3.new(28, 1, 28), frame * CFrame.new(0, 14.5, 0), TEAL, true)
+		paper(part(room, "Ceiling", Vector3.new(28, 1, 28), frame * CFrame.new(0, 14.5, 0), TEAL, true), "PlaceSurfaceHotelCeiling", Enum.NormalId.Bottom, 14, 14)
 		for i = 0, 3 do
 			local turn = frame * CFrame.Angles(0, i * math.pi / 2, 0)
-			part(room, "Wall", Vector3.new(28, 14, 1), turn * CFrame.new(0, 7, 13.5), TEAL, true)
-			local lamp = part(room, "Glow", Vector3.new(1, 1.4, 1), turn * CFrame.new(8, 9, 12.4), Color3.fromHex("FFDDA6"))
+			paper(part(room, "Wall", Vector3.new(28, 14, 1), turn * CFrame.new(0, 7, 13.5), TEAL, true), "PlaceSurfaceHotelWall", Enum.NormalId.Front, 14, 14)
+			local lamp = part(room, "Glow", Vector3.new(1, 1.4, 1), turn * CFrame.new(8, 9, if dressed then 10 else 12.4), Color3.fromHex("FFCF92"))
 			lamp.Material = Enum.Material.Neon
+			if dressed then
+				lamp.Transparency = 1
+				ShopDress.Put(room, "FabricLamp", turn * CFrame.new(8, 6.5, 11.7) * CFrame.Angles(0, math.pi, 0), nil, true)
+				if i > 0 then -- every door says 13 and none of them opens
+					ShopDress.Put(room, "GuestDoor", turn * CFrame.new(-3, -0.1, 12.9) * CFrame.Angles(0, math.pi, 0), nil, true)
+					ShopDress.Put(room, "GuestLeaf", turn * CFrame.new(-3, 4.4, 12.9) * CFrame.Angles(0, math.pi, 0), nil, true)
+				end
+			end
 			local light = Instance.new("PointLight")
-			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = lamp.Color, 30, 1, false, lamp
+			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = lamp.Color, 26, 0.7, false, lamp
 		end
 		local case = part(room, "Case", Vector3.new(4, 2.4, 2.4), frame * CFrame.new(0, 1.2, -9), Color3.fromHex("7A4A30"), true)
+		if dressed then
+			case.Transparency = 1
+			ShopDress.Put(room, "SuitcaseStack", frame * CFrame.new(0, -0.1, -9))
+			ShopDress.Put(room, "BrassPalm", frame * CFrame.new(10.5, -0.1, -10.5))
+			ShopDress.Put(room, "BrassPalm", frame * CFrame.new(-10.5, -0.1, -10.5))
+			ShopDress.Put(room, "LiftDoor", frame * CFrame.new(0, -0.1, 11) * CFrame.Angles(0, math.pi, 0))
+			ShopDress.Put(room, "LiftGate", frame * CFrame.new(0, 4.4, 9.6) * CFrame.Angles(0, math.pi, 0))
+			part(room, "Shaft", Vector3.new(8, 9, 0.5), frame * CFrame.new(0, 4.5, 11), Color3.fromHex("1A1410"), true)
+		end
 		local open = prompt(case, (frame * CFrame.new(0, 3, -8)).Position, Finds.Rows.Thirteenth.name, Finds.Acts.Floor13.action, Finds.Acts.Floor13.hold, 10)
 		open.Triggered:Connect(function(player)
 			if now.hotel ~= state or not open.Enabled or not may(now, player, case.Position, 10) then
@@ -350,8 +379,8 @@ return function(tools: any): { [string]: any }
 				StorageService.Spawn(gift, math.floor(RunConfig.Loot[gift].value * now.reward + 0.5), spot)
 			end
 		end)
-		local button, hook = prompt(case, (frame * CFrame.new(0, 4, 6)).Position, "The lift", "Press the button", 0, 12)
-		part(room, "Button", Vector3.new(1.4, 1.4, 1.4), frame * CFrame.new(0, 3.5, 6), BRASS)
+		local button, hook = prompt(case, (frame * CFrame.new(0, 4, if dressed then 8.6 else 6)).Position, "The lift", "Press the button", 0, 12)
+		part(room, "Button", Vector3.new(1.4, 1.4, 1.4), frame * CFrame.new(0, 3.5, 6), BRASS).Transparency = if dressed then 1 else 0
 		button.Triggered:Connect(function(player)
 			if now.hotel == state then
 				press(now, player, 0, hook)
@@ -482,14 +511,19 @@ return function(tools: any): { [string]: any }
 				break
 			end
 			local box = now.map.plan.rooms[lock.room].box
-			local alongX = lock.w > lock.d
+			local alongX, modelled = lock.w > lock.d, ShopDress.Has("GuestLeaf")
 			local out = if alongX then Vector3.new(0, 0, math.sign(lock.z - box.z)) else Vector3.new(math.sign(lock.x - box.x), 0, 0)
-			local size = if alongX then Vector3.new(lock.w, 9, 0.6) else Vector3.new(0.6, 9, lock.d)
+			local thick = if modelled then 1 else 0.6
+			local size = if alongX then Vector3.new(lock.w, 9, thick) else Vector3.new(thick, 9, lock.d)
 			local leaf = part(home, "GuestLeaf", size, now.map.place(Vector3.new(lock.x, 4.4, lock.z)), TEAL, true)
 			leaf:SetAttribute("Mark", room.mark)
 			leaf:SetAttribute("Out", now.map.place(out).Position - now.map.place(Vector3.zero).Position)
 			CollectionService:AddTag(leaf, "HotelLeaf")
 			local world = leaf:GetAttribute("Out") :: Vector3
+			if modelled then -- clients draw the leaf, it swings
+				leaf.Transparency = 1
+				ShopDress.Put(home, "GuestDoor", CFrame.lookAlong(leaf.Position - Vector3.yAxis * 4.5, -world))
+			end
 			local one: Door = { index = i, rect = lock, leaf = leaf, out = world, shut = true, buttons = {} }
 			table.insert(state.locks, one)
 			SmashService.Wall(lock, true)

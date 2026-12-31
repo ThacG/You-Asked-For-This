@@ -297,7 +297,11 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		if HIGH > LAMPS and not style.rock then
 			block(shell, "Beam", flat(alongX, link.width, 0.8, 1.4), Vector3.new(link.x, LAMPS, link.z), TRIM, LOOSE)
 		end
-		if link.kind == "Door" then -- too narrow for anything that hunts
+		local shut = false -- the frame of a guest room is a model, see HotelActs
+		for _, lock in if ShopDress.Has("GuestDoor") then (plan :: any).locks or {} else {} do
+			shut = shut or (lock.x == link.x and lock.z == link.z)
+		end
+		if link.kind == "Door" and not shut then -- too narrow for anything that hunts
 			local glow = { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false }
 			for _, side in { -1, 1 } do
 				local off = side * (link.width / 2 - 0.12)
@@ -530,6 +534,11 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				local bulb = block(shell, "Bulb", Vector3.new(0.9, 1.2, 0.9), at + into * 1.5 + Vector3.yAxis * 1.4, GLOW, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
 				local light = Instance.new("PointLight")
 				light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 22, 0.8, GLOW, false, bulb
+			elseif name == "FabricLamp" then
+				ShopDress.Put(shell, name, face * CFrame.new(0, 0, 1.28), nil, true)
+				local bulb = block(shell, "Bulb", Vector3.one * 0.4, at + into * 1.3 + Vector3.yAxis * 2, GLOW, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
+				local light = Instance.new("PointLight")
+				light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 24, 0.9, GLOW, false, bulb
 			else
 				ShopDress.Put(shell, name, face, nil, true)
 			end

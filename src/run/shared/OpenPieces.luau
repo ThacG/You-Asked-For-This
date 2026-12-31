@@ -125,6 +125,7 @@ return {
 	GraveRound = { w = 5, d = 2.6, h = 6.2, class = "Firm", made = "Stone", color = "A5A39C", solids = { { 0, 2.98, 0, 4.4, 5.95, 2.18 } } },
 	GuestDoor = { w = 7, d = 1.5, h = 10, class = "Firm", made = "Wood", color = "663727", solids = { { -3.25, 4.5, 0, 0.5, 9, 1.5 }, { 3.25, 4.5, 0, 0.5, 9, 1.5 }, { 0, 9.5, 0, 7, 1, 1.5 } }, moving = { { "GuestLeaf", 0, 4.5, 0, 0 } } },
 	GuestLeaf = { w = 6, d = 0.5, h = 9, class = "Firm", made = "Wood", color = "2F7F7A", solids = {  } },
+	HallColumn = { w = 3, d = 2, h = 17, class = "Fixed", made = "Stone", color = "D9CFC0", solids = { { 0, 8.5, 0, 3, 17, 2 } } },
 	HallRoof = { w = 80, d = 20, h = 16, class = "Fixed", made = "Metal", color = "B68A47", solids = { { 0, 15, 0, 80, 2, 20 } } },
 	HangingWhale = { w = 22, d = 38, h = 13, class = "Fixed", made = "Metal", color = "B68A47", solids = { { 0, 5, 4, 9, 8, 28 } }, moving = { { "Ropes", 0, 10.15, 0.5, 0 } } },
 	HayWagon = { w = 14, d = 7, h = 8.5, class = "Firm", made = "Wood", color = "C99A48", solids = { { 0, 3.83, 0, 12.6, 7.65, 6.3 } } },
