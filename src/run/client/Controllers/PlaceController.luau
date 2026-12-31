@@ -217,6 +217,20 @@ function gadgets.Painting(part)
 	end)
 end
 
+-- A can of fuel: a yellow glint in the grass until somebody takes it.
+function gadgets.Can(part)
+	local light = lamp(part, Color3.fromHex("FFCA38"), 11, 0.9)
+	local function look()
+		local taken = part:GetAttribute("Taken") == true
+		light.Enabled = not taken
+		if taken then
+			Sfx.at(part.Position, "LootThud", 0.5, 50, 1.3)
+		end
+	end
+	changed(part, "Taken", look)
+	look()
+end
+
 -- A taxi button: mint while a taxi can come.
 function gadgets.Taxi(part)
 	local light, again = lamp(part, MINT, 10, 0.9), 0

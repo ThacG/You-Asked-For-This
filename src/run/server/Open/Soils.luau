@@ -30,6 +30,9 @@ Soils.List = {
 	TownSquare = { slot = 43, base = Enum.Material.Pavement, variant = "TownSquare", plain = Enum.Material.Pavement, color = "8A817C", tint = "FFFFFF" },
 	CaveRock = { slot = 44, base = Enum.Material.Rock, variant = "CaveRock", plain = Enum.Material.Rock, color = "8C6C56", tint = "FFFFFF" },
 	Flowstone = { slot = 45, base = Enum.Material.Rock, variant = "Flowstone", plain = Enum.Material.Rock, color = "B8895F", tint = "FFFFFF" },
+	FarmMeadow = { slot = 46, base = Enum.Material.Grass, variant = "FarmMeadow", plain = Enum.Material.Grass, color = "8C9A4A", tint = "FFFFFF" },
+	CornEarth = { slot = 47, base = Enum.Material.Ground, variant = "CornEarth", plain = Enum.Material.Ground, color = "8A6A42", tint = "FFFFFF" },
+	FarmTrack = { slot = 48, base = Enum.Material.Mud, variant = "FarmTrack", plain = Enum.Material.Ground, color = "A8814F", tint = "FFFFFF" },
 } :: { [string]: Soil }
 
 -- Which soil lies where. rest: everywhere else. zones: by the kind of room. path: the worn way from the capsule to the safe buildings.
@@ -39,6 +42,7 @@ Soils.Land = {
 	Forest = { rest = "ForestFloor", bare = true, zones = { Grove = "Moss", Hollow = "Moss", Stones = "Moss", Birches = "Leaves", Camp = "Leaves" }, path = "Trail", edge = "Rock", water = "Stream" },
 	Desert = { rest = "Dune", zones = { Canyon = "RedSand", Ruins = "Paving", Market = "Paving", Oasis = "Clay", Bones = "Clay", Cacti = "Clay" }, path = "Track", edge = "RedSand" },
 	Graveyard = { rest = "ChurchLawn", bare = true, zones = { Rows = "DryLawn", Family = "DryLawn", Chapel = "GravePath", Plot = "GraveEarth", Angels = "GravePath" }, path = "GravePath", edge = "DryLawn" },
+	Farm = { rest = "FarmMeadow", bare = true, zones = { Corn = "CornEarth", Maze = "CornEarth", Pigs = "CornEarth", Pumpkins = "CornEarth", Barn = "FarmTrack" }, path = "FarmTrack", edge = "FarmMeadow" },
 	City = { rest = "Courtyard", zones = { Entrance = "TownSquare", Fountain = "TownSquare", Cinema = "TownSquare" }, path = "TownSquare", edge = "Courtyard" }, -- the streets are parts, see Maps/Streets
 	Cavern = { rest = "CaveRock", zones = { Flow = "Flowstone" }, path = "Stream", edge = "CaveRock" }, -- walls and roof, see Maps/Rock
 } :: { [string]: { rest: string, zones: { [string]: string }, path: string, edge: string, water: string?, bare: boolean? } }

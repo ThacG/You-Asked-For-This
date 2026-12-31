@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
+local FarmActs = require(script.Parent.Parent.FarmActs)
 local Floor = require(script.Parent.Parent.Floor)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
 local OpenActs = require(script.Parent.Parent.OpenActs)
@@ -586,7 +587,7 @@ local tools = {
 		return PlaceService.Hit ~= nil and PlaceService.Hit(player, hurts, why, nil)
 	end,
 }
-for _, more in { PlaceActs, OpenActs } do
+for _, more in { PlaceActs, OpenActs, FarmActs } do
 	for only, act in more(tools) do
 		acts[only] = act
 	end

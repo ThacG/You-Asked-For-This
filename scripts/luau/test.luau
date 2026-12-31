@@ -185,7 +185,7 @@ for id in load(`{SERVER}/Open/Lands.luau`).List do
 	end
 end
 
-for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" }, ["-e"] = { "Cavern", "Graveyard" } } :: { [string]: { string } } do
+for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" }, ["-e"] = { "Cavern", "Graveyard", "Farm" } } :: { [string]: { string } } do
 	SUITES[`places{part}`] = function() -- in parts, so that they can run side by side
 		local function of(id: string): any
 			return if load(`{SERVER}/Open/Lands.luau`).List[id] then load(field).of(id) else load(maze).of(id)
@@ -282,7 +282,7 @@ end
 SUITES.finds = function()
 	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze))
 end
-for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard" } do -- the plans with everything rare in them
+for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard", "Farm" } do -- the plans with everything rare in them
 	SUITES[`finds-{string.lower(place)}`] = function()
 		return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { place })
 	end
@@ -381,7 +381,7 @@ local function theatre(studio: boolean): any
 		end
 		return item
 	end
-	local KINDS = { Part = { "BasePart", "PVInstance" }, Model = { "PVInstance" } } :: { [string]: { string } }
+	local KINDS = { Part = { "BasePart", "PVInstance" }, Seat = { "BasePart", "PVInstance" }, Model = { "PVInstance" } } :: { [string]: { string } }
 	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$" }
 	local methods, meta = {}, {}
 	local function raw(item: any): any
@@ -416,6 +416,9 @@ local function theatre(studio: boolean): any
 			table.remove(raw(before).children, table.find(raw(before).children, item) :: number)
 		end
 		own.values[name] = value
+		if name == "CFrame" then
+			own.values.Position = value.Position
+		end
 		if name == "Parent" and value then
 			table.insert(raw(value).children, item)
 		elseif name == "Health" and before and before ~= value then
@@ -431,7 +434,7 @@ local function theatre(studio: boolean): any
 		return raw(self).attributes[name]
 	end
 	function methods:SetAttribute(name: string, value: any)
-		assert(value == nil or type(value) == "string" or type(value) == "number" or type(value) == "boolean", `attribute {name} cannot hold a {type(value)}`)
+		assert(value == nil or type(value) == "string" or type(value) == "number" or type(value) == "boolean" or type(value) == "userdata", `attribute {name} cannot hold a {type(value)}`)
 		if raw(self).attributes[name] ~= value then
 			raw(self).attributes[name] = value
 			if raw(self).watch[name] then
@@ -468,6 +471,38 @@ local function theatre(studio: boolean): any
 	end
 	function methods:Destroy()
 		self.Parent = nil
+		if raw(self).sitter then -- the weld of a seat
+			raw(self).sitter.SeatPart = nil
+		end
+	end
+	function methods:Sit(humanoid: any)
+		local weld = make("Weld", "SeatWeld", self)
+		raw(weld).sitter, humanoid.SeatPart = humanoid, self
+		local root = humanoid.Parent:FindFirstChild("HumanoidRootPart")
+		root.CFrame = self.CFrame
+	end
+	function methods:Clone(): any
+		local copy = make(self.ClassName, self.Name)
+		for name, value in raw(self).values do
+			if name ~= "Parent" then
+				raw(copy).values[name] = value
+			end
+		end
+		for name, value in raw(self).attributes do
+			raw(copy).attributes[name] = value
+		end
+		for _, one in raw(self).children do
+			one:Clone().Parent = copy
+		end
+		return copy
+	end
+	function methods:GetDescendants(): { any }
+		local list = {}
+		for _, one in raw(self).children do
+			table.insert(list, one)
+			table.move(one:GetDescendants(), 1, #one:GetDescendants(), #list + 1, list)
+		end
+		return list
 	end
 	function methods:AddTag(tag: string)
 		raw(self).tags[tag] = true
@@ -597,6 +632,7 @@ local function theatre(studio: boolean): any
 	local services: { [string]: any } = {
 		Players = players, ReplicatedStorage = replicated, ServerScriptService = { Common = node("src/common/server") }, MarketplaceService = make("MarketplaceService"), TeleportService = make("TeleportService"), AssetService = make("AssetService"),
 		RunService = {
+			Heartbeat = signal(),
 			IsStudio = function()
 				return studio
 			end,
@@ -639,6 +675,9 @@ local function theatre(studio: boolean): any
 			end,
 			AddTag = function(_, item, tag)
 				item:AddTag(tag)
+			end,
+			RemoveTag = function(_, item, tag)
+				raw(item).tags[tag] = nil
 			end,
 		},
 		UserService = {
@@ -683,6 +722,7 @@ local function theatre(studio: boolean): any
 		return list
 	end
 	here.make, here.players, here.replicated, here.workspace, here.market = make, players, replicated, world, services.MarketplaceService
+	here.heartbeat = services.RunService.Heartbeat
 	here.Vector3, here.CFrame = roblox.Vector3, roblox.CFrame
 
 	local env = {
@@ -758,6 +798,9 @@ SUITES.travel = function() -- with pretend time, so the waiting between two tele
 end
 later("city", function(test)
 	return test(node(RUN), node(SERVER), load(field))
+end)
+later("farm", function(test)
+	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
 later("trades", function(test)
 	return test(node(RUN), theatre, node("src/common/shared").Items)

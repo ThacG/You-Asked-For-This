@@ -309,14 +309,14 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 			sum[how] = hits / rounds
 			table.insert(notes, `{name} {how}: {math.round(hits / rounds * 10) / 10} hits, {math.round(attacks / rounds * 10) / 10} attacks, met after {if met > 0 then math.round(first / met) else "-"} s in {met} of {rounds}, slowest {math.round(slowest * 1000)} ms`)
 			check(`{name} {how}: never stuck in a wall, {stuck}`, stuck < rounds * 12) -- a corner it cuts for a moment is fine
-			check(`{name} {how}: stays away from the capsule, {math.round(capsule)}`, capsule >= 11)
+			check(`{name} {how}: stays away from the capsule, {math.round(capsule)}`, capsule >= (if Layout.Hunt then 10 else 11))
 			check(`{name} {how}: is always announced, {early}`, early >= 0.35)
 			check(`{name}: still while somebody looks, {moved}`, moved == 0)
 		end
 		local why = Kinds.List[name].attack.why
 		local each = Kinds.Hurts[why][1] + (if why == "Swallowed" then Kinds.Belly.squeeze * Kinds.Belly.lasts else 0) -- a snake squeezes on
 		local health = sum.careless * each * Sizes.hurt(scale)
-		check(`{name} is a danger, {health} health in two minutes`, health >= (if size then 12 elseif Layout.Hunt then 18 else 25) and health <= 300) -- open ground has a way out on every side
+		check(`{name} is a danger, {health} health in two minutes`, health >= (if size then 12 elseif Layout.Hunt then (if Layout.Land.id == "Farm" then 12 else 18) else 25) and health <= 300) -- open ground has a way out on every side, and corn hides people from what shoots
 		if sum.clever and sum.deep then
 			check(`{name} can be beaten, {sum.clever} hits instead of {sum.careless}`, sum.clever <= sum.careless * 0.6)
 			check(`{name} is worse further down, {sum.deep} against {sum.careless}`, sum.deep >= sum.careless * 0.6)

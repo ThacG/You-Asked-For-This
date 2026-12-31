@@ -5,6 +5,7 @@
 local Run = game:GetService("ReplicatedStorage").Run
 local Finds = require(Run.Finds)
 local Furniture = require(Run.Furniture)
+local Corn = require(script.Parent.Parent.Open.Corn)
 local Field = require(script.Parent.Parent.Open.Field)
 local Gadgets = require(script.Parent.Gadgets)
 
@@ -248,6 +249,15 @@ local function shut(plan: any): { Box }
 			table.insert(list, { x = piece.x + outX * 50, z = piece.z + outZ * 50, w = if outX ~= 0 then 24 else 12, d = if outZ ~= 0 then 24 else 12 })
 		end
 	end
+	local rig = plan.tractor
+	if rig then
+		local x, z = rig.x - math.sin(rig.turn) * 7.5, rig.z - math.cos(rig.turn) * 7.5
+		local across = math.abs(math.sin(rig.turn)) > 0.5
+		table.insert(list, { x = x, z = z, w = if across then Field.Rig.d else Field.Rig.w, d = if across then Field.Rig.w else Field.Rig.d })
+		for _, can in rig.cans do
+			table.insert(list, { x = can.x, z = can.z, w = 9, d = 9 })
+		end
+	end
 	for _, crossing in plan.crossings or {} do
 		table.insert(list, { x = crossing.x, z = crossing.z, w = crossing.w + 8, d = crossing.d + 8 })
 	end
@@ -347,6 +357,9 @@ local function zone(random: Random, plan: any, layout: any, row: Finds.Find, bef
 					end
 				end
 				plan.things, plan.pieces, plan.loot, plan.litter, room.name = things, pieces, try.loot, litter, row.name
+				if plan.corn then
+					plan.corn = Corn.without(plan.corn, table.move(mine, 1, #mine, 2, { front :: Box }), 1)
+				end
 				return secret
 			end
 		end
@@ -372,6 +385,42 @@ local function bury(random: Random, plan: any, layout: any, row: Finds.Find, bef
 	return nil
 end
 
+-- A circle that somebody pressed into the corn. Nothing stands in it, and whatever was there before made room.
+Secrets.Circle = 15
+local function press(random: Random, plan: any, layout: any, row: Finds.Find, before: Health, taken: { [number]: boolean }): Secret?
+	local rooms = {}
+	for _, room in if plan.corn then plan.rooms else {} do
+		if (room.kind == "Corn" or room.kind == "Maze") and not taken[room.id] and room.box.x ^ 2 + room.box.z ^ 2 >= Secrets.Away ^ 2 then
+			table.insert(rooms, room)
+		end
+	end
+	random:Shuffle(rooms)
+	local lists = { keep(plan), plan.things, shut(plan) }
+	for _, free_ in { 9, 5 } do -- the wider the better
+		for _, room in rooms do
+			for _, at in { { 0, 0 }, { 6, 0 }, { -6, 0 }, { 0, 6 }, { 0, -6 } } do
+				local x, z = room.box.x + at[1], room.box.z + at[2]
+				if before.foot[point(layout, x, z)] and before.foot[point(layout, x, z + STAND)] and free(lists, { x = x, z = z, w = free_ * 2, d = free_ * 2 }, 0) then
+					local corn, lost, stands = Corn.circle(plan.corn, x, z, Secrets.Circle), 0, 0
+					for i, block in corn.blocks do
+						local near = (block.x - x) ^ 2 + (block.z - z) ^ 2
+						lost += if corn.down[i] and near < Secrets.Circle ^ 2 then 1 else 0
+						stands += if not corn.down[i] and near < 30 ^ 2 then 1 else 0
+					end
+					local secret: Secret = { id = row.id, x = x, z = z, outX = 0, outZ = 1, room = room.id }
+					local try = table.clone(plan)
+					try.corn, try.loot = corn, loot(plan, secret, {})
+					if lost >= 4 and stands >= 2 and Field.covered(try) >= 0.8 then
+						plan.corn, plan.loot = corn, try.loot
+						return secret
+					end
+				end
+			end
+		end
+	end
+	return nil
+end
+
 -- finds: what Finds.roll said. The plan gets a list called finds, and stays exactly as it was when there are none.
 function Secrets.add(plan: any, layout: any, finds: { string }?, seed: number): any
 	local taken: { [number]: boolean } = {}
@@ -383,6 +432,7 @@ function Secrets.add(plan: any, layout: any, finds: { string }?, seed: number): 
 		end
 		local random, before = Finds.dice(id .. "Place", seed), examine(plan, layout)
 		local secret = if row.act == "Dig" then bury(random, plan, layout, row, before, taken)
+			elseif row.act == "Lift" then press(random, plan, layout, row, before, taken)
 			elseif plan.pieces then zone(random, plan, layout, row, before, taken)
 			else chamber(random, plan, layout, row, before, taken)
 		if secret then

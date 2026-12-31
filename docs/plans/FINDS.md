@@ -24,6 +24,7 @@ Some maps have something that others do not. A row in `src/run/shared/Finds.luau
 | Castle | RoyalSavings, SecretStair | 5%, 8% | Chest, way home |
 | Cavern, later | CavernHoard | 20% | Chest |
 | Graveyard, later | UnderTheOak, FirstPayslip | 5%, 1% | Buried |
+| Farm, later | GoldenEgg, CropCircle | 15%, 8% | Chest, lifts you above the corn |
 
 City and School have none on purpose.
 

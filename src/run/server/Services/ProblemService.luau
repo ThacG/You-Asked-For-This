@@ -41,6 +41,9 @@ end
 local function resize(player: Player, size: number)
 	local character = player.Character
 	if character and math.abs(character:GetScale() - size) > 0.01 then
+		if player:GetAttribute("Ride") then
+			Body.unseat(character)
+		end
 		local root = character.PrimaryPart
 		local feet = if root then root.Position.Y - root.Size.Y / 2 else 0
 		character:ScaleTo(size)
@@ -183,7 +186,8 @@ function acts.Swap(now, _, _, first)
 			local spot = elsewhere(now, one.root.Position)
 			to = if spot then CFrame.new(spot.X, one.root.Position.Y + Floor.at(spot) - Floor.at(one.root.Position), spot.Z) * one.root.CFrame.Rotation else to
 		end
-		(one.player.Character :: Model):PivotTo(to)
+		Body.unseat(one.player.Character :: Model)
+		;(one.player.Character :: Model):PivotTo(to)
 		one.root.AssemblyLinearVelocity = Vector3.zero
 		StateService.Tell(one.player, "Swapped")
 	end

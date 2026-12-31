@@ -478,6 +478,7 @@ local function hit(player: Player, now: number)
 	if humanoid.Health > 0 then
 		local back = if round.phase == "search" then map.setback.near else map.setback.far
 		local character = player.Character :: Model
+		Body.unseat(character)
 		character:PivotTo(map.place(back))
 		StateService.Tell(player, if dropped then "HitDropped" else "Hit")
 	end

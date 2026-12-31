@@ -844,7 +844,7 @@ local function populate(plan: Plan, random: Random, foot: { [number]: number }):
 				for _ = 1, 24 do
 					local x, z = left + random:NextInteger(2, 18) * STEP, top + random:NextInteger(2, 18) * STEP
 					local walk = foot[point(x, z)]
-					if not walk then
+					if not walk or (plan.corn and plan.corn.at(x, z)) then -- nobody would find it in there
 						continue
 					end
 					local spot = { x = x, z = z, room = room.id, walk = walk }

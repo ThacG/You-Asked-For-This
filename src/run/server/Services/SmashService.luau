@@ -8,6 +8,7 @@ local Players = game:GetService("Players")
 
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
+local Corn = require(script.Parent.Parent.Open.Corn)
 local Floor = require(script.Parent.Parent.Floor)
 local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
@@ -109,7 +110,7 @@ local function fixtures(now: Scene): { Fixture }
 	end
 	local function look(folder: Instance)
 		for _, item in folder:GetChildren() do
-			if item:IsA("Folder") and item.Name ~= "Thing" then
+			if item:IsA("Folder") and item.Name ~= "Thing" and item.Name ~= "Corn" and item.Name ~= "Can" then
 				look(item)
 			elseif item:IsA("BasePart") and item.Name ~= "Floor" and item.Name ~= "Roof" and item.Name ~= "Ceiling" and item.Name ~= "Lid" and item.Name ~= "MapBoard" and item.Name ~= "Food" then
 				for _, inner in item:GetChildren() do -- a skirting board stays when only the next piece of its wall goes
@@ -123,7 +124,7 @@ local function fixtures(now: Scene): { Fixture }
 		end
 	end
 	for _, item in now.map.folder:GetChildren() do
-		if item:IsA("Folder") then
+		if item:IsA("Folder") and item.Name ~= "Corn" and item.Name ~= "Can" then
 			look(item)
 		end
 	end
@@ -564,6 +565,28 @@ function SmashService.Stands(home: number): boolean
 	return scene == nil or not scene.fallen[home]
 end
 
+-- Does standing corn hide what is here?
+function SmashService.Covered(x: number, z: number): boolean
+	local corn = scene and scene.map.plan.corn
+	return corn ~= nil and corn.at(x, z) ~= nil
+end
+
+-- Presses the corn down that this circle touches. It stays down until the next contract. How many blocks fell.
+function SmashService.Mow(x: number, z: number, radius: number): number
+	local now = scene
+	local corn = now and now.map.plan.corn
+	if not now or not corn then
+		return 0
+	end
+	local fell = Corn.mow(corn, x, z, radius)
+	for _, index in fell do
+		if now.map.flatten then
+			now.map.flatten(index)
+		end
+	end
+	return #fell
+end
+
 -- Whole things within this distance of a spot, and what they are. Nothing right at the capsule.
 function SmashService.Near(x: number, z: number, reach: number): { { index: number, x: number, z: number, w: number, d: number, h: number } }
 	local list = {}
@@ -589,6 +612,9 @@ function SmashService.Crush(x: number, z: number, radius: number, mighty: (boole
 	end
 	local fates, chips = Smash.crush(now.state, x, z, radius, mighty)
 	act(now, fates)
+	if mighty == true or (type(mighty) == "number" and mighty >= 3) then
+		SmashService.Mow(x, z, radius)
+	end
 	if #chips > 0 and os.clock() > now.chipped then -- the pyramid stands, but it loses blocks
 		now.chipped = os.clock() + CHIPS
 		local thing = now.state.plan.things[chips[1]]
@@ -625,7 +651,7 @@ function SmashService.Step(clock: number)
 			table.remove(now.falling, i)
 			for _, player in Players:GetPlayers() do
 				local root = Body.root(player)
-				if root and SmashService.Hit and root.Position.Y - Floor.at(root.Position) < 7 then
+				if root and SmashService.Hit and not player:GetAttribute("Ride") and root.Position.Y - Floor.at(root.Position) < 7 then
 					local x, z = toMap(root.Position)
 					if Smash.under(one.fate, x, z) then
 						SmashService.Hit(player, RunConfig.Shelf, "Shelf")

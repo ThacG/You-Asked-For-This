@@ -29,6 +29,8 @@ Places.List = {
 	Cavern = { only = "Ceiling", stun = 3, ward = 11, scared = 3.5 }, -- stun: hunters under a stone. scared, ward: for how long they stay away from it, and how far
 	-- Lay something on the stone and get something else. The odds are in shared/Trades. loud: how far the bell carries that rings afterwards.
 	Graveyard = { only = "Trades", least = 6, hold = 0.6, takes = 3, loud = 200 },
+	-- One tractor for the whole crew. The numbers of the drive are in shared/Tractor. least: the cans of fuel.
+	Farm = { only = "Tractor", least = 3, hold = 0.5, loud = 400 },
 	Castle = { only = "Catapults", least = 6, flight = 2.8, high = 46, rest = 3, loud = 60, near = 9, far = 15, wide = 9 },
 } :: { [string]: Place }
 

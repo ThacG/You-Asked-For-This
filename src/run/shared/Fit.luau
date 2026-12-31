@@ -35,6 +35,7 @@ Fit.Rows = {
 		-- Under the open sky. The lamp is the sun, and what is too big for a building walks about at full size.
 		Desert = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Graveyard = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
+		Farm = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 	},
 	Monsters = {
 		Dinosaur = { high = 12, wide = 6, least = 0.6, needs = "Ground", power = 2 },

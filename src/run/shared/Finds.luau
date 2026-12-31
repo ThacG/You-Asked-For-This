@@ -25,6 +25,7 @@ Finds.Acts = {
 	Way = { action = "Go through", hold = 1, each = true, near = 20 }, -- one way, to the capsule, and never with the objective
 	Fortune = { action = "Take a look", hold = 1, uses = 2, rest = 45, lasts = 20, near = 20 }, -- where the objective and the hunters are
 	Hush = { action = "Ask for silence", hold = 1, uses = 2, rest = 45, lasts = 20, sight = 0.4, near = 20 }, -- hunters notice only this much
+	Lift = { near = 16, wide = 11, high = 7 }, -- nobody presses anything: whoever stands in it floats a little, see FarmController
 	Landmark = { near = 0 }, -- somebody else runs it
 } :: { [string]: { [string]: any } }
 
@@ -66,6 +67,8 @@ Finds.List = {
 	-- Places that come later. Their pieces are stand-ins, see the plan.
 	find("CavernHoard", "Cavern", 20, "Chest", "TREASURE ROOM", "Somebody has been saving up.", { main = "TreasureChest", set = { "TreasureChest", "WarehouseCrates", "LanternPost" }, rank = 4, gifts = 3 }),
 	find("UnderTheOak", "Graveyard", 5, "Dig", "BURIED BOX", "Labelled: do not open until Monday.", { rank = 3, gifts = 2 }),
+	find("GoldenEgg", "Farm", 15, "Chest", "THE GOLDEN EGG", "The hen has asked for a pay rise.", { main = "ChickenCoop", set = { "HayBale", "SupplySacks", "HayBale" }, rank = 4, gifts = 2 }),
+	find("CropCircle", "Farm", 8, "Lift", "CROP CIRCLE", "It hums. Stand in it and look over the corn."),
 	find("FirstPayslip", "Graveyard", 1, "Dig", "FIRST WAGES", "Buried by our very first employee.", { rank = 5, gifts = 3 }),
 } :: { Find }
 

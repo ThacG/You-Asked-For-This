@@ -880,6 +880,9 @@ local function step(now: Scene)
 		if hunter.mind.big then
 			barge(now, hunter)
 		end
+		if (hunter.mind.power or 0) >= 3 then -- too heavy for corn
+			SmashService.Mow(hunter.mind.x, hunter.mind.z, if type(hunter.mind.kind) == "table" then hunter.mind.kind.body else 3)
+		end
 		local helpless = NerveService.Step(hunter, now.now) or now.now < (hunter.mind.pinned or 0)
 		if hunter.mind.kind and hunter.mind.kind.sings then -- it only sings while it is after somebody, and stops to catch its breath
 			local sings = not helpless and (hunter.mind.mode == "Chase" or hunter.mind.mode == "Windup")

@@ -26,7 +26,7 @@ Picked on 31 December from the word lists of Survive Your Ideas (about 540 words
 
 | New | Blank | Only this one … |
 | --- | --- | --- |
-| Farm, also barn, tractor, field | Place, open | … has a tractor for the whole crew. Tall corn hides you and the monster alike, and the tractor mows it down |
+| Farm, also barn, tractor, field (**rules work in Studio, models follow**) | Place, open | … has a tractor for the whole crew. Tall corn hides you and the monster alike, and the tractor mows it down |
 | Goose, also duck monster | Monster | … steals. It takes the thing out of your hand, honks so that everything hears it, and runs away with it. Corner it and it drops the thing |
 | Teacher, also principal, mom, grandma | Monster | … only chases who runs. Walk past politely and nothing happens. Whoever is caught sits in detention until somebody signs them out |
 | Scarecrow | Monster | … only moves while its crows are in the air. Loud noises send them up |
