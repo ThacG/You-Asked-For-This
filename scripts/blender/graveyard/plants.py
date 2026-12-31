@@ -5,6 +5,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bits import *
+import bmesh
 
 BARK, BARKL = "gbark:mossbark", "gbarkL:mossbark"
 CYP = ("gcypL:foliage", "gcyp:foliage", "gcypD:foliage")
@@ -172,24 +173,64 @@ def cart():
         maple((x, y, z), (u(-14, 14), u(-14, 14), u(0, 360)), .42, rnd.choice(AUTUMN))
 
 
+def leaf(at_, rot, long, wide, m, ivy=False):
+    """A leaf with a fold, seen from both sides."""
+    with at(at_, rot):
+        rim = [(0, 0), (.2, .55), (.02, .7), (.3, .55), (.34, 1), (.55, .5), (1, 0)] if ivy else [(0, 0), (.3, .8), (.62, .85), (1, 0)]
+        rim = rim+[(x, -y) for x, y in rim[-2:0:-1]]
+        for face in (1, -1):
+            bm = bmesh.new()
+            mid = bm.verts.new((long*.45, 0, .02*face))
+            vs = [bm.verts.new((x*long, y*wide/2, abs(y)*wide*.16)) for x, y in rim]
+            for p, q in zip(vs, vs[1:]+vs[:1]):
+                bm.faces.new((mid, p, q) if face > 0 else (mid, q, p))
+            emit(bm, m, 60)
+
+
+def bell(at_, rot, s, m, inner):
+    """A drooping bell of five pointed petals."""
+    with at(at_, rot, s):
+        for layer, mat, out in ((1., m, True), (.9, inner, False)):
+            bm = bmesh.new()
+            rows = [[bm.verts.new((r*layer*cos(i*pi/5), r*layer*sin(i*pi/5), z-(.2 if k == 3 and i % 2 == 0 else 0))) for i in range(10)]
+                    for k, (r, z) in enumerate(((.07, 0), (.3, -.12), (.33, -.42), (.47, -.62)))]
+            for p, q in zip(rows, rows[1:]):
+                for i in range(10):
+                    f = (p[i], q[i], q[(i+1) % 10], p[(i+1) % 10])
+                    bm.faces.new(f if out else f[::-1])
+            emit(bm, mat, 70)
+
+
 def flowers():
     """From everyone in accounting."""
     rnd.seed(35)
-    lathe([(0,0),(.89,0),(.9,.13),(.63,.22),(1.14,.43),(1.31,.8),(1.25,1.02),(.77,1.32),(.89,1.43),(.86,1.55),(0,1.55)],TOMB,n=16,angle=48)
-    ribbon="gheathL:leaf"
+    lathe([(0, 0), (.74, 0), (.77, .13), (.52, .24), (.55, .31), (.97, .55), (1.12, .9), (1.03, 1.22), (.66, 1.45), (.68, 1.53), (.84, 1.58), (.83, 1.7), (.62, 1.72), (0, 1.62)],
+          [TOMBD]*3+[TOMB]*3+["gurn:tomb"]*3+["gurnL:tomb"]*3+["gearthD:clod"]*2, n=16, angle=45)
+    # the ribbon: a band round the neck, a big bow and two long tails
+    lathe([(.69, 1.34), (.8, 1.38), (.79, 1.5), (.68, 1.54)], "gribbon:leaf", n=16)
+    flat = [(-1, -.3), (1, -.3), (1, .3), (-1, .3)]
     for side in sides2:
-        sweep(curve([(0,-.92,1.37),(.62*side,-.87,1.61),(.73*side,-.87,1.46),(.51*side,-.9,1.3),(0,-.95,1.37)],3),.09,ribbon,5)
-        sweep([(0,-.94,1.4),(.31*side,-1.2,1.12),(.36*side,-1.25,.72),(.56*side,-1.09,.43)],[.14,.16,.16,.1],ribbon,5)
-    ico((0,-.97,1.35),.2,ribbon,2)
-    for i in range(9):
-        a=i*2.4
-        x,y,z=(.79+.09*i)*cos(a),(.68+.06*i)*sin(a),3.26-.12*i
-        sweep([(0,0,1.43),(x*.57,y*.57,z-.18),(.87*x,.87*y,z+.13),(x,y,z)],.042,"gwood:leaf",5)
-        with at((x,y,z),(0,22*cos(a),i*47)):
-            for j in range(5):
-                with at(rot=(0,0,j*72)):
-                    ico((.15,0,-.14),(.12,.145,.26),"gwhite:leaf" if i%3==0 else "gheath:leaf",1,rot=(0,-36,0))
-        ico((x*.62,y*.62,z-.29),(.32,.13,.1),GREENS[i%3],1,rot=(0,27,degrees(a)))
+        sweep(curve([(0, -.86, 1.42), (.34*side, -1.02, 1.74), (.82*side, -.95, 1.7), (.86*side, -1.0, 1.38), (.45*side, -1.02, 1.3), (.05*side, -.95, 1.38)], 3), .17, "gribbon:leaf", section=flat)
+        line = [(.08*side, -.98, 1.36), (.3*side, -1.2, 1.05), (.38*side, -1.24, .66), (.62*side, -1.14, .24)]
+        sweep(curve(line, 3), .19, "gribbon:leaf", section=flat)
+    ico((0, -1.0, 1.4), (.22, .2, .2), "gribbon:leaf", 1)
+    # stems that rise, bend over and hang their heads
+    blooms = [(-1.45, -.35, 2.3, "w"), (-.55, -.75, 2.95, "w"), (.25, -.5, 3.2, "v"), (.85, -.85, 2.55, "v"), (1.45, -.2, 2.4, "v"), (-1.0, .55, 2.75, "v"), (.2, .9, 2.9, "w"), (1.05, .75, 3.0, "v"), (-1.55, .2, 1.95, "w"), (.5, -1.2, 2.2, "v")]
+    for i, (x, y, z, c) in enumerate(blooms):
+        line = [(x*.12, y*.12, 1.55), (x*.35, y*.35, z-.45), (x*.66, y*.66, z+.12), (x, y, z)]
+        sweep(curve(line, 3), .045, "golived:leaf", 3)
+        turn = degrees(math.atan2(y, x))
+        bell((x, y, z+.03), (0, -24, turn), .76 if c == "w" else .7, "gpetal:leaf" if c == "w" else ("gviolet:leaf", "gvioletD:leaf")[i % 2], "gvioletD:leaf" if c == "v" else "gsere:leaf")
+        for k, t in enumerate((.42, .66)):
+            p = curve(line, 3)[int(t*9)]
+            leaf(tuple(p), (0, -28+40*k, turn+(70 if (i+k) % 2 else -70)), u(.95, 1.25), .42, ("gleafG:leaf", "golive:leaf", "gsere:leaf", "gsere:leaf")[(i+k) % 4])
+    for i in range(6):
+        a = i*2.4
+        leaf((.45*cos(a), .45*sin(a), 1.62), (0, u(-38, -8), degrees(a)), u(1.0, 1.35), .48, ("gleafG:leaf", "golive:leaf", "gsere:leaf")[i % 3])
+    # two petals that have fallen
+    for x, y in ((-1.3, -1.25), (1.35, -.95)):
+        leaf((x, y, .05), (0, 0, u(0, 360)), .4, .26, "gviolet:leaf")
+
 
 def heap():
     """Raked together with care. Something in it breathes, probably the wind."""
@@ -215,23 +256,40 @@ def heap():
 def urn():
     """Holds rainwater, one coin and a very small frog."""
     rnd.seed(37)
-    box((0, 0, .3), (2.5, 2.5, .75), TOMBD, .12, seg=1), box((0, 0, .8), (2, 2, .35), TOMBL, .1, seg=1)
-    lathe([(0, .9), (.86, .92), (.84, 1.08), (.5, 1.24), (.38, 1.5), (.42, 1.68), (.62, 1.74), (.6, 1.86), (.86, 2.05), (1.28, 2.5), (1.44, 3.05), (1.38, 3.52), (1.08, 3.86), (1.06, 4), (1.42, 4.18), (1.46, 4.36), (1.18, 4.4), (1.04, 4.2), (0, 4.12)],
-          [TOMB]*5+[TOMBL]*2+[TOMB]*5+[TOMBL]*4+["gearthD:clod"]*2, n=20, angle=40)
-    for i in range(10):                                                              # a wreath of flat ribs around the belly
-        a = i*pi/5
-        sweep([(r*cos(a), r*sin(a), z) for r, z in ((.8, 1.98), (1.27, 2.42), (1.45, 2.9))], [.13, .17, .06], TOMBL, 4, angle=50)
-    for s in sides2:
-        sweep(curve([(s*1.3, 0, 2.7), (s*1.62, 0, 3.1), (s*1.5, 0, 3.7), (s*1.05, 0, 3.8)], 3), .13, TOMBL, 6)
-    for j in range(8):
-        ico((.53*cos(j*.785),.53*sin(j*.785),4.26),(.46,.28,.18),GREENS[j%3],1,rot=(0,21,j*45))
-    box((0,0,.62),(2.12,2.12,1.36),TOMB,.11,seg=1)
-    box((0,0,1.27),(2.48,2.48,.22),TOMBL,.06,seg=1)
-    for j in range(3):
-        line=[(.32+j*.19,-.5,4.17),(.63+j*.21,-.97,4.61),(.75+j*.21,-1.16,4.33),(.89+j*.18,-1.14,3.59),(1.03+j*.13,-1.05,2.84+j*.35)]
-        sweep(line,.044,GREENS[0],4)
-        for i,q in enumerate(curve(line,3)):
-            ico(q,(.245,.12,.21),GREENS[(i+j)%3],1,rot=(0,(-1)**i*39,0))
+    box((0, 0, .17), (2.25, 2.25, .36), "gurn:tomb", .08, seg=1)
+    box((0, 0, 1.0), (1.72, 1.72, 1.36), TOMB, .06, seg=1)
+    for k in range(4):                                                   # a raised frame on each side of the block
+        with at((0, 0, 0), (0, 0, 90*k)):
+            for x, z, w, h in ((0, 1.47, 1.34, .14), (0, .53, 1.34, .14), (-.6, 1.0, .14, .8), (.6, 1.0, .14, .8)):
+                box((x, -.87, z), (w, .1, h), "gurnL:tomb", 0, seg=1)
+    box((0, 0, 1.78), (2.15, 2.15, .24), "gurnL:tomb", .07, seg=1)
+    lathe([(0, 1.9), (.72, 1.9), (.72, 2.02), (.36, 2.2), (.33, 2.36), (.54, 2.44), (.54, 2.52), (0, 2.52)], "gurn:tomb", n=14, angle=40)
+    rings = []                                                           # the fluted belly
+    for r, z, depth in ((.52, 2.5, .04), (.9, 2.68, .11), (1.12, 2.98, .13), (1.14, 3.28, .1)):
+        rings.append([(r*(1+depth*(abs(cos(i*pi/4*1))-.6))*cos(i*pi/16), r*(1+depth*(abs(cos(i*pi/4))-.6))*sin(i*pi/16), z) for i in range(32)])
+    loft(rings, "gurn:tomb", 30)
+    for i in range(12):                                                  # gadroons, proud of the belly
+        a = i*pi/6+pi/12
+        ico((1.03*cos(a), 1.03*sin(a), 2.93), (.17, .2, .48), "gurnL:tomb", 1, rot=(0, 24, degrees(a)))
+    lathe([(0, 3.26), (1.16, 3.26), (1.18, 3.38), (.98, 3.44), (.85, 3.7), (.86, 4.12), (1.02, 4.42), (1.28, 4.56), (1.29, 4.74), (1.08, 4.8), (.96, 4.66), (0, 4.62)],
+          ["gurnL:tomb"]*3+[TOMB]*4+["gurnL:tomb"]*3+["gearthD:clod"], n=16, angle=40)
+    for s in sides2:                                                     # curled handles
+        sweep(curve([(s*1.0, 0, 3.22), (s*1.38, 0, 3.28), (s*1.62, 0, 3.6), (s*1.45, 0, 3.92), (s*1.38, 0, 4.22), (s*1.58, 0, 4.4), (s*1.44, 0, 4.58), (s*1.12, 0, 4.5)], 3), .13, "gurnL:tomb", 6)
+        ico((s*1.6, 0, 3.6), (.18, .16, .18), "gurnL:tomb", 1)
+    ivy = ("gleafG:leaf", "golive:leaf", "gleafG:leaf", "ggreen:leaf")
+    for i in range(8):                                                   # the bush that fills the bowl
+        a, r = i*2.4, .9*((i+.5)/8)**.5
+        leaf((r*cos(a), r*sin(a), 4.68+u(0, .22)), (u(-20, 20), u(-30, 0), degrees(a)), u(.6, .8), u(.55, .7), ivy[i % 4], True)
+    for line in ([(.3, -.5, 4.7), (.62, -1.22, 4.72), (.78, -1.36, 4.1), (.9, -1.28, 3.3), (.78, -1.18, 2.5), (1.02, -1.15, 1.85)],
+                 [(.0, -.6, 4.7), (.12, -1.28, 4.66), (.3, -1.36, 4.0), (.42, -1.3, 3.5)],
+                 [(.6, -.3, 4.7), (1.2, -.62, 4.62), (1.3, -.8, 4.0), (1.22, -.82, 3.2)]):
+        pts = curve(line, 3)
+        sweep(pts, .035, "golived:leaf", 3)
+        for i, q in enumerate(pts[2:]):
+            side = 1 if i % 2 else -1
+            turn = -90+side*(42+u(-18, 18))
+            leaf((q[0], q[1]-.05, q[2]), (u(52, 72), u(10, 50), turn+90), u(.46, .64), u(.44, .56), ivy[i % 4], True)
+
 
 def patch():
     """Heather. Purple all year, by contract."""

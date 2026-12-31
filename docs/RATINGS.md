@@ -18,14 +18,14 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 20 | 7.3 | 9 | 2 | 0 |
-| [Characters](#characters) | 54 | 8.3 | 54 | 0 | 0 |
-| [Models](#models) | 854 | 7.4 | 368 | 80 | 37 |
+| [Characters](#characters) | 57 | 8.3 | 57 | 0 | 0 |
+| [Models](#models) | 854 | 7.4 | 369 | 80 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 226 | 8.7 | 214 | 7 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
-| [Concept art](#concept-art) | 87 | 9.0 | 87 | 0 | 0 |
+| [Concept art](#concept-art) | 91 | 9.0 | 91 | 0 | 0 |
 
 ## Make these again first
 
@@ -104,6 +104,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.3** | Pig | The coat shows no single hairs and the ears are more open than in the picture | gate |
 | **8.3** | Slime | The curl on top is smaller, and the drips and bubbles hardly show | gate |
 | **8.3** | Taco | The meat is hidden by the lettuce and the cheese shreds are few | gate |
+| **8.3** | Tiger | Head smaller than the picture and less fluffy at the cheeks, no smile in profile; Stripes stand a little proud of the fur, eyes bulge slightly from the side | gate |
 | **8.3** | Toilet | The bath mat is knobbly instead of shaggy and the bubbles are not clear | gate |
 | **8.3** | Werewolf | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Stands upright instead of hunched. | gate |
 | **8.4** | Banana | The bend is hidden from the front, the peel tips are blunter than drawn | gate |
@@ -123,8 +124,10 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.6** | Brainrot | The flakes on the crust are few and a little regular | gate |
 | **8.6** | Dog | The tail is slimmer than in the picture and the locks are coarse | gate |
 | **8.6** | Goose | Tail feathers look like stacked plates from behind; Body sides bare under spread wings | gate |
+| **8.6** | Loafer | Paler than the picture and thinner fur clumps on chest and legs; Towel smoother and brighter, nose pad sits like a separate patch | gate |
 | **8.6** | Money | Sack weave is softer than drawn, one bow end comes close to the left eye | gate |
 | **8.6** | Monkey | The ears show no hollow and the arms are straighter than in the picture | gate |
+| **8.6** | Snowman | No ring of snow clumps at the base, because the ball rolls; Scarf is flat stripes without the knit, eyes and brows smaller than in the picture | gate |
 | **8.7** | Phone | The bumper corners are rounder than drawn and the back is plain | gate |
 | **8.7** | Sock | The smile sits half behind the eyes and the knit is finer than drawn | gate |
 | **8.9** | Homework | Worn edges are only at two corners | gate |
@@ -301,25 +304,41 @@ Average 8.2
 | **8.2** | Stalagmite Group, Cave Work Lamp, Cave Signpost, Mine Cart, Mint Mushrooms, Giant Mushroom, Crystal Cluster, Cave Boulder |
 | **8.3** | Cave Ticket Hut, Lake Jetty, Mine Frame, Pick Rack, Hanging Roots |
 | **8.4** | Lake Boat, Powder Crates, Bat Row |
-| **8.5** | Drip Column, Cave Helmet Rack, Cave Rope Fence, Mine Lift, Flowstone Shelf |
-| **8.7** | Cave Map Board |
+| **8.5** | Drip Column, Cave Helmet Rack, Cave Rope Fence, Mine Lift, Cave Map Board, Flowstone Shelf |
 
 ### Farm
 
-Average 8.3
+Average 8.2
 
 | Mark | Models |
 | ---: | --- |
 | **7** | Corn Stubble |
 | **7.4** | Farm Hill A, Farm Hill B, Corn Far |
-| **7.8** | Big Hay Bale |
 | **7.9** | Corn Block |
 | **8** | Wheel Front, Rail Fence, Pig Trough |
-| **8.4** | Farm House, Feed Store, Chicken Coop, Farm Trailer, Stone Well, Pumpkin Patch, Straw Scarecrow |
+| **8.2** | Big Hay Bale |
+| **8.3** | Feed Store |
+| **8.4** | Farm House, Chicken Coop, Grain Silo, Farm Trailer, Stone Well, Pumpkin Patch, Straw Scarecrow |
 | **8.5** | Rail Fence Lantern |
 | **8.6** | Wheel Back, Water Tank, Fan |
-| **8.8** | Farm Tractor, Grain Silo, Wind Mill, Apple Tree |
+| **8.8** | Farm Tractor, Wind Mill, Apple Tree |
 | **9.1** | Red Barn |
+
+### Graveyard
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Grave Broken, Stone Urn |
+| **8.1** | Leaf Heap, Fallen Leaves |
+| **8.2** | Dug Hole, Heather Patch, Grave Hill A, Grave Hill B |
+| **8.3** | Stone Angel Statue, Keepers Barrow, Grave Flowers |
+| **8.4** | Keepers Shed |
+| **8.5** | Offering Stone, Mausoleum, Bare Tree |
+| **8.6** | Grave Leaning, Grave Double, Grave Obelisk, Cypress Tree |
+| **8.7** | Grave Round, Grave Fence, Grave Lantern |
+| **9** | Chapel |
 
 ### Museum
 
@@ -340,21 +359,6 @@ Average 8.4 · [picture](../assets/previews/sheets/Museum.jpg)
 | **8.9** | Gold Coffin, Rocket Exhibit |
 | **9** | Marble Bust |
 | **9.1** | Rex Skeleton |
-
-### Graveyard
-
-Average 8.4
-
-| Mark | Models |
-| ---: | --- |
-| **8.1** | Leaf Heap, Fallen Leaves |
-| **8.2** | Dug Hole, Heather Patch, Grave Hill A, Grave Hill B |
-| **8.3** | Stone Angel Statue, Keepers Barrow, Stone Urn |
-| **8.4** | Grave Broken, Keepers Shed, Grave Flowers |
-| **8.5** | Offering Stone, Mausoleum, Bare Tree |
-| **8.6** | Grave Leaning, Grave Double, Grave Obelisk, Cypress Tree |
-| **8.7** | Grave Round, Grave Fence, Grave Lantern |
-| **9** | Chapel |
 
 ### Forest
 
@@ -849,8 +853,12 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [Task Models 2](../assets/previews/Concept_Task_Models2.png) | the pinata seems to hang from its neck, so the model hangs from a ring in the middle of its back | gate |
 | **9.3** | [Arctic A](../assets/previews/Concept_Arctic_A.png) | the station is a big detailed build and the open water at the back needs a wall of ice in front of it | gate |
 | **9.3** | [Beach Models 2](../assets/previews/Concept_Beach_Models2.png) |  | gate |
+| **9.3** | [Hotel A](../assets/previews/Concept_Hotel_A.png) | The revolving door is seen from above and hides how it is entered. Take the door from the model sheet. The dial's marks must stay without digits | gate |
+| **9.3** | [Hotel Models 1](../assets/previews/Concept_Hotel_Models1.png) | The quilt hangs to the floor, so nobody sees that there is room under the bed. Lift it on both long sides | gate |
 | **9.3** | [Loading Shop](../assets/previews/Concept_Loading_Shop.jpg) |  | gate |
+| **9.3** | [Monsters 5 A](../assets/previews/Concept_Monsters5_A.png) | The wind of the tornado cannot be built as thin see-through rings. Six solid rings that turn at different speeds, and Flare for the dust. The gnome holds the laces in his fist, so the model has them in his left hand | gate |
 | **9.4** | [Arctic Models 1](../assets/previews/Concept_Arctic_Models1.png) | the mammoth fills its block, so the ice needs a clear part of its own in the game | gate |
 | **9.4** | [Circus A](../assets/previews/Concept_Circus_A.png) | The tent is one big landmark, its cloth needs a baked picture and not single folds | gate |
 | **9.4** | [Loading Desert](../assets/previews/Concept_Loading_Desert.jpg) |  | gate |
 | **9.4** | [Monsters 4 A](../assets/previews/Concept_Monsters4_A.png) | long fur of capybara and tiger has to become painted colour and a few clumps, and the snowman's brows look a little fierce | gate |
+| **9.4** | [Targets 3 A](../assets/previews/Concept_Targets3_A.png) | The piano has both wheels and feet. It keeps the wheels and loses its shoes | gate |

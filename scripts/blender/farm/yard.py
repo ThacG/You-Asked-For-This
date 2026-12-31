@@ -69,37 +69,6 @@ def house(home):
                 for s in (-1,1):
                     block(s*4.14,-.21,20.96,2.31,.39,6.34,'tgreen:paintwood')
                     for j in range(6): block(s*4.14,-.43,18.55+j*.96,2.26,.16,.24,'tbin:paintwood')
-    else:
-        for x,w,h in [(0,23,26),(-15,7,21),(15,7,21)]:
-            block(x,-19.45,(h+12)/2,w,.84,h-12,R)
-            block(x,-19.5,h-.39,w+.43,1.11,.79,W,.06)
-            for t in (-1,1): block(x+t*(w/2-.43),-19.83,(h+12)/2,.83,.5,h-12,W)
-        ico((0,-20.04,19.55),(6.6,.62,3.61),D,2)
-        for j in range(3):
-            for i in range(9):
-                ico(((i-4)*.94,-20.59,18.55+j+.25*(i-4)),(.53,.44,.55),Y,1)
-        for s in (-1,1):
-            ico((-1,-20.82,18.66+s*1.42),(4.47,.46,.78),'tbin:leaf',2,rot=(0,-14-s*15,0))
-        for i in range(4):
-            x=-6.25-2.91*i
-            ico((x,-20.34,2.45),(1.84,1.21,2.1),H,2)
-            cyl((x,-20.34,4.41),.39,.65,H,n=6,b=0,r2=.74)
-        for x in (7,13):
-            block(x,-20.28,2.11,4.74,2.3,2.85,D)
-            for j in range(3): block(x,-21.47,1.14+j*.94,4.8,.22,.81,W)
-        cyl((13,-20.53,4.95),1.28,1.35,O,(90,0,0),0,14)
-        cyl((13,-21.19,4.95),1.1,.14,C,(90,0,0),0,14)
-        bar((13,-21.28,4.95),(13.47,-21.28,5.63),.1,B)
-        lathe([(0,0),(.72,0),(1.64,.8),(0,.8)],M,(13,-20.53,5.95),n=10,scale=(1,.63,1))
-        cyl((9,6,22.85),.69,5,M,n=10,b=.08)
-        cyl((9,6,25.51),1.12,.62,M,n=10,b=0,r2=.14)
-        block(0,19.14,15,8,.56,7,D)
-        for t in (-1,1):
-            block(t*4,19.23,15,.58,.55,7.5,W)
-            bar((0,19.32,20),(t*3.54,19.32,11.7),.14,H)
-        block(0,19.16,11.69,8,.51,.48,O)
-        block(0,19.09,21,.63,.61,.64,W)
-        torus((0,19.35,20.23),.73,.18,M,(90,0,0),12,4)
 
 def coop():
     for s in (-1,1):
@@ -137,25 +106,46 @@ def coop():
     for j in range(5): block(j*.44-.88,-3.26,6.8,.095,.12,1.1,W)
 
 def silo():
-    skin='tchrome:metal'
-    lathe([(0,0),(8.65,0),(8.65,39),(8.29,40.6),(7.38,42.34),(5.88,44.18),(3.65,45.45),(1.55,46.1),(0,46.12)],skin,n=32)
-    cyl((0,0,1),9,2,STONE,b=.21,n=32)
-    for k in range(5):
-        h=2.5+9*k
-        cyl((0,0,h),8.85,.36,M,b=0,n=32)
-        for i in range(16):
-            with at(rot=(0,0,i*22.5)):
-                ico((8.85,0,h),.27,IRONL,1)
-    for i in range(12):
-        with at(rot=(0,0,i*30)):
-            sweep([(8.65,0,1),(8.65,0,39),(8.3,0,40.6),(7.4,0,42.34),(5.91,0,44.2),(3.7,0,45.51),(1.4,0,46.2)],.115,M,5)
-    cyl((0,0,46.52),1.45,1.23,IRON,b=.1,n=16)
-    cyl((0,0,47.42),2.11,.87,IRONL,b=.18,n=16,r2=1.32)
+    steel=['silo:metal','silo:metal','siloL:metal','siloD:metal']
+    seam='siloband:metal'
+    lathe([(0,2),(8.55,2),(8.55,38.6),(8.2,40.6),(7.3,42.34),(5.8,44.18),(3.6,45.45),(1.5,46.1),(0,46.12)],['silo:metal']+['siloL:metal']*7,n=24)
+    cyl((0,0,1),9.05,2,STONE,b=.2,n=24)
+    levels=[2.2,9.5,16.8,24.1,31.4,38.6]
+    def arc(a,b,z0,z1,r,m):
+        loft([[(q*cos(t),q*sin(t),z) for q,z in [(8.45,z0),(r,z0),(r,z1),(8.45,z1)]] for t in np.linspace(a,b,3)],m,40)
+    for k,(low,high) in enumerate(zip(levels,levels[1:])):
+        for i in range(12):
+            a=(i+k*.5)*pi/6
+            arc(a+.008,a+pi/6-.008,low,high,8.68+(i%2)*.04,pick(steel))
+            for z in (low+1.8,high-1.8):
+                block(8.82*cos(a),8.82*sin(a),z,.3,.3,.3,seam,0,(0,0,degrees(a)))
+        # rust that has run down from the band above
+        for i in range(9):
+            a=i*2*pi/9+k*.71+u(-.2,.2)
+            w,long=u(.35,1.1),u(1.6,5.6)
+            with at((8.74*cos(a),8.74*sin(a),high-.2),(0,0,degrees(a))):
+                loft([[(0,-w/2,0),(.06,-w/2,0),(.06,w/2,0),(0,w/2,0)],
+                      [(0,-w*.36,-long),(.05,-w*.36,-long),(.05,w*.1,-long),(0,w*.1,-long)]],pick(['trust:rust','trust:rust','tbrick:rust']),30)
+    for z in levels:
+        lathe([(8.6,z-.34),(9.0,z-.24),(9.0,z+.24),(8.6,z+.34),(8.6,z-.34)],seam,n=24)
+        for i in range(24):
+            a=(i+.5)*pi/12
+            block(9.04*cos(a),9.04*sin(a),z,.24,.3,.3,'siloL:metal' if i%3 else 'trust:rust',0,(0,0,degrees(a)))
+    for i in range(10):
+        with at(rot=(0,0,i*36+9)):
+            sweep([(8.6,0,38.9),(8.3,0,40.7),(7.4,0,42.45),(5.9,0,44.3),(3.7,0,45.6),(1.4,0,46.25)],.2,seam,4)
+    cyl((0,0,46.52),1.6,1.23,IRON,b=.1,n=12)
+    cyl((0,0,47.42),2.25,.87,IRONL,b=.18,n=12,r2=1.3)
     with at(rot=(0,0,42)):
         for s in (-1,1):
-            sweep([(s*1.42,-9.4,.1),(s*1.42,-9.4,43),(s*1.42,-9,44.2),(s*1.42,-7.9,44.6),(s*1.42,-7,44),(s*1.42,-6.5,42.3)],.19,IRONL,8)
-            for j in range(5):block(s*1.42,-8.81,2.5+j*9,.34,1.51,.42,M)
-        for i in range(21):bar((-1.48,-9.4,1+i*2),(1.48,-9.4,1+i*2),.23,CHROME)
+            sweep([(s*1.6,-9.55,.1),(s*1.6,-9.55,39),(s*1.6,-9.55,43.4),(s*1.6,-9.1,44.8),(s*1.6,-8,45.2),(s*1.6,-7,44.5),(s*1.6,-6.3,43)],.33,IRON,6)
+            for z in (9.5,24.1,38.6): block(s*1.6,-9.05,z,.4,1.1,.45,IRON)
+        for i in range(17): block(0,-9.55,1.6+i*2.5,3.1,.34,.3,IRONL)
+    for i in range(14):
+        a=i*2*pi/14+u(-.1,.1)
+        x,y=8.95*cos(a),8.95*sin(a)
+        for j in range(3):
+            sweep([(x+u(-.5,.5),y+u(-.5,.5),.02),(x+u(-.8,.8),y+u(-.8,.8),u(.8,2))],[.16,.02],pick(LEAF),3)
 
 def trailer():
     for i in range(9): block(i-4,1,2.97,.989,12,.46,pick(wood),.055)
@@ -179,7 +169,7 @@ def trailer():
     torus((0,-6.69,2),.41,.16,M,n=10,k=4)
     cyl((0,-6.26,1.01),.17,2.05,IRON,b=0,n=6)
 
-models.update(FarmHouse=lambda:house(True),FeedStore=lambda:house(False),ChickenCoop=coop,GrainSilo=silo,FarmTrailer=trailer)
+models.update(FarmHouse=lambda:house(True),ChickenCoop=coop,GrainSilo=silo,FarmTrailer=trailer)
 
 def tower(mill):
     high=22 if mill else 11
@@ -256,18 +246,51 @@ def well():
         with at(rot=(0,0,j*45)):ico((3.96,0,.38),(.57,.66,.43),'tleafD:moss',1)
     with at(rot=(0,0,90)):pitch([(0,11),(3.34,8.36)],9.5,5,[3],W)
 
+def straw(a,b,w,m):
+    """One stalk: four faces, thick at a and pointed at b."""
+    import bmesh
+    a,b=Vector(a),Vector(b)
+    d=(b-a).normalized()
+    s=d.orthogonal().normalized()
+    t=d.cross(s)
+    bm=bmesh.new()
+    v=[bm.verts.new(p) for p in (a+s*w,a-s*w*.5+t*w*.87,a-s*w*.5-t*w*.87,b)]
+    for f in ((0,2,1),(0,1,3),(1,2,3),(2,0,3)): bm.faces.new([v[i] for i in f])
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    kit.emit(bm,m,20)
+
 def bale():
-    with at((0,0,4.22),(90,0,-31)):
-        lathe([(0,-3.71),(3.72,-3.71),(4.06,-3.42),(4.15,3.42),(3.89,3.7),(0,3.7)],'tbread:hay',n=20)
+    """Lying on its side: rings of packed straw on the ends, two twines, loose stalks everywhere."""
+    light=['straw:hay','strawL:straw','straw:hay','strawD:hay','strawL:straw','strawD:hay']
+    with at((0,0,4.05),(90,0,-31)):
+        rings=[(0,-3.82),(.55,-3.68),(1.1,-3.86),(1.65,-3.68),(2.2,-3.86),(2.75,-3.68),(3.3,-3.86),(3.75,-3.66)]
+        lathe(rings+[(4.05,-3.15),(4.05,3.15)]+[(r,-z) for r,z in rings[::-1]],
+              ['strawD:hay','straw:hay','strawD:hay','straw:hay','strawD:hay','straw:hay','strawD:hay','straw:hay','straw:hay','straw:hay','straw:hay','straw:hay','strawD:hay','straw:hay','strawD:hay','straw:hay','strawD:hay'],n=14)
+        for s in (-1,1): torus((0,0,s*1.55),4.14,.17,'twine:straw',n=14,k=4)
+        # stalks round the roll, crossing each other
+        for i in range(92):
+            a=i*2.39996
+            z=u(-3.5,3.5)
+            turn=u(.22,.34)*(1 if i%3 else -1)
+            r=4.12
+            straw((r*cos(a),r*sin(a),z),((r+u(.1,.45))*cos(a+turn),(r+u(.1,.45))*sin(a+turn),z+u(-1.3,1.3)),.17,pick(light))
         for s in (-1,1):
-            cyl((0,0,s*1.8),4.23,.25,'tcream:straw',b=0,n=20)
-            sweep([((.13+t*.131+u(-.085,.085))*cos(t),(.13+t*.131+u(-.085,.085))*sin(t),s*3.71) for t in np.linspace(0,28,53)],.088,'twarmL:straw',3)
-        for j in range(18):
-            with at(rot=(0,0,j*20)):
-                sweep([(3.75,0,3.51),(4.21,u(-.81,.81),u(3.59,4.14))],[.125,.04],H,3)
-        for i in range(32):
-            with at(rot=(0,0,i*11.25)):
-                bar((4.01,0,-3.49),(4.11,u(-.37,.37),3.61),u(.08,.19),pick([H,Y]))
+            for i in range(22):
+                a=i*2.39996
+                r=u(.8,3.5)
+                turn=u(1.1,2)/max(r,1.4)
+                straw((r*cos(a),r*sin(a),s*3.93),(r*cos(a+turn),r*sin(a+turn),s*u(3.98,4.22)),.15,pick(light))
+            for i in range(14):
+                a=i*2*pi/14+u(-.15,.15)
+                straw((3.95*cos(a),3.95*sin(a),s*3.3),(4.35*cos(a+.15),4.35*sin(a+.15),s*u(3.7,4.3)),.12,pick(light))
+    for p,*_ in kit.TRIS:                      # stalks that reach under the floor are pressed flat on it
+        for v in p: v.z=max(v.z,0)
+    # what has fallen off, flat on the ground
+    for i in range(30):
+        a=i*2.39996
+        x,y=3.9*cos(a)*u(.7,1.1),3.4*sin(a)*u(.7,1.15)
+        t=u(0,2*pi)
+        straw((x,y,.1),(x+1.3*cos(t),y+1.3*sin(t),u(.06,.4)),.13,pick(light))
 
 def fence(lamp):
     for s in (-1,1):

@@ -236,6 +236,7 @@ def tractor():
 models=dict(RedBarn=barn,CornBlock=corn,CornFar=cornfar,FarmTractor=tractor,WheelFront=lambda:wheel(False),WheelBack=lambda:wheel(True))
 if (HERE/'yard.py').exists():
     exec((HERE/'yard.py').read_text())
+    exec((HERE/'feed.py').read_text())
 
 def fit(name,fn):
     rnd.seed(name)

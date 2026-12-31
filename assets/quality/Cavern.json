@@ -790,6 +790,21 @@
       "Hangs without legs, because it is mounted on the wall."
      ],
      "stamp": "c7d7588d8261"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "wider and flatter than the picture (size and wall mount are fixed), ink drawing is simpler, parchment hardly torn, wood smoother"
+     ],
+     "stamp": "b05fc80316a3"
     }
    ]
   },

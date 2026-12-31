@@ -12,7 +12,8 @@ WANTED = {           # name: what it should look like, and the field of the plai
     "gwood": ("7E4B2C", "woodM"), "gwoodD": ("55331F", "woodD"), "gwoodL": ("A4693C", "woodL"), "giron": ("3D3231", "charcoal"), "gironL": ("7A5C4C", "gunmetal"), "gbronze": ("8E6231", "crust"), "gbronzeG": ("5E7A56", "leafA"),
     "gbark": ("6E4A38", "woodM"), "gbarkL": ("85604A", "woodM"), "gcyp": ("3B4B2C", "leafC"), "gcypL": ("566636", "leafA"), "gcypD": ("26331F", "darkgreen"), "gheath": ("D070BC", "violet"), "gheathL": ("EBA0D8", "lilac"), "gheathD": ("A3529C", "leather"),
     "ggrass": ("E8AC4A", "crust"), "ggrassD": ("A8752F", "copper"), "ggreen": ("7A7F2C", "moss"), "gleaf": ("D9692A", "orange"), "gleafD": ("A8431F", "brick"), "gleafY": ("E39A35", "yellow"), "gearth": ("6A4632", "bark"), "gearthD": ("442C20", "soil"), "gturf": ("8E7A38", "crust"), "gturfD": ("6E6230", "moss"),
-    "gred": ("C03F2A", "red"), "gzinc": ("9BA0A3", "steel"), "gpot": ("B96A42", "brick"), "gwax": ("8FE0B4", "mint"), "gmoss": ("7E7F28", "moss"), "gwhite": ("F1E8DA", "ceramic"), "gflowerY": ("F0C04A", "yellow")}
+    "gred": ("C03F2A", "red"), "gzinc": ("9BA0A3", "steel"), "gpot": ("B96A42", "brick"), "gwax": ("8FE0B4", "mint"), "gmoss": ("7E7F28", "moss"), "gwhite": ("F1E8DA", "ceramic"), "gflowerY": ("F0C04A", "yellow"),
+    "gviolet": ("8660AE", "violet"), "gvioletD": ("6A4690", "leather"), "gpetal": ("EFE4CC", "ceramic"), "gribbon": ("93709A", "lilac"), "golive": ("69752F", "moss"), "golived": ("505E2A", "darkgreen"), "gsere": ("B28E42", "crust"), "gleafG": ("8C9A3E", "moss"), "gurn": ("9C9282", "stone"), "gurnL": ("B7AC98", "tan")}
 F = looks.Finish
 FINISHES = {
     #              photo              tile  tint  rough       metal wear under    relief

@@ -224,39 +224,83 @@ def wall_lantern():
 
 
 def map_board():
-    """The way out is not on it."""
+    """The way out is not on it. A notice board on two posts, with a shingle roof, hung flat against the rock."""
     rnd.seed(8)
-    def bolt(x,y,z,r,m=BRASS):
-        lathe([(0,-.045),(r,-.045),(r,0),(r*.8,r*.45),(0,r*.62)],m,(x,y,z),(90,0,0),n=7,angle=80)
-    for i in range(13):
-        box(((i-6)*.51,-.39,2.15),(.505,.93,.15),WOOD if i%4 else WOODD,.035,(28,0,0),seg=1)
-    timber((0,-.23,2.04),(5.94,.36,.39),WOODD,.04)
-    timber((0,-.1,2.39),(6.77,.21,.18),WOODD,.04)
-    timber((3.34,-.2,1.87),(1.18,.3,.19),WOOD,.035)
-    lantern(3.63,-.34,1.84,.53,hook=.18,closed=True)
-    box((0,-.052,0),(5.6,.104,3.7),WOODD,0)
-    boards(-2.75, 2.75, -1.8, 1.8, -.14, (WOOD, WOODD), 4, .14, up=False)
-    for s in sides2:
-        timber((0, -.2, s*1.82), (5.9, .3, .36), WOOD, .06), timber((s*2.82, -.21, 0), (.36, .32, 4), WOOD, .06)
-        for z in (-1.82, 1.82):
-            bolt(s*2.82, -.37, z, .09)
-    P = [(x+u(-.05, .05), z+u(-.05, .05)) for x, z in [(-2.4, -1.4), (-1.2, -1.45), (0, -1.38), (1.2, -1.45), (2.4, -1.4), (2.42, -.5), (2.36, .5), (2.42, 1.4), (1.2, 1.42), (0, 1.36), (-1.2, 1.44), (-2.4, 1.4), (-2.36, .5), (-2.42, -.5)]]
-    plate(P, .112, "cmap:paper", (0, -.084, 0), (90, 0, 0), 0)
-    flat = lambda pts, m, y=-.2: plate(pts, .04, m, (0, y+.026, 0), (90, 0, 0), 0)
-    blob = lambda x, z, rx, rz, n=14, s=0: [(x+rx*cos(2*pi*i/n)*(1+.13*sin(i*2.3+s)), z+rz*sin(2*pi*i/n)*(1+.13*sin(i*1.7+s))) for i in range(n)]
-    for i, (x, z, rx, rz) in enumerate([(-1.6, -.7, .55, .42), (-.7, .75, .7, .4), (.75, -.55, .85, .5), (1.7, .7, .5, .45)]):
-        flat(blob(x, z, rx+.07, rz+.07, s=i), "cwoodD:paper"), flat(blob(x, z, rx, rz, s=i), "cmapD:paper", -.215)
-    way = curve([(-1.6, 0, -.7), (-1.3, 0, .2), (-.7, 0, .7), (.2, 0, .5), (.35, 0, -.2), (.9, 0, .15), (1.7, 0, .7)], 5)
-    for i in range(0, len(way)-1, 2):                        # a dotted line from the start to the cross
-        a, b = way[i], way[i+1]
-        box(((a[0]+b[0])/2, -.235, (a[2]+b[2])/2), (((b[0]-a[0])**2+(b[2]-a[2])**2)**.5, .09, .07), "cred:paper", 0, (0, -degrees(math.atan2(b[2]-a[2], b[0]-a[0])), 0), seg=1)
-    for t in (45, -45):
-        box((1.7, -.24, .7), (.42, .09, .1), "cred:paper", 0, (0, t, 0), seg=1)
-    cyl((-1.6, -.25, -.7), .13, .1, "cred:plastic", (90, 0, 0), .03, 8)
-    for x, z in ((-2.25, 1.25), (2.25, 1.25), (-2.25, -1.25), (2.25, -1.25)):
-        bolt(x, -.2, z, .09, BRASS)
-    for x, z in ((-.2, -1.0), (0, -1.0), (-.1, -.85), (1.0, 1.05), (1.18, 1.05)):       # stalagmites, drawn small
-        flat([(x-.08, z-.12), (x+.08, z-.12), (x, z+.17)], "cwoodD:paper")
+    ink, paper, stain = "cwoodD:paper", "cmap:paper", "cmapD:paper"
+    old = "cwoodN:timbers"
+    def bolt(x, z, y=-.375, r=.085, m="cironL:metal"):
+        lathe([(0, -.02), (r, -.02), (r*.75, r*.6), (0, r*.8)], m, (x, y, z), (90, 0, 0), n=6, angle=80)
+    mid = -.3
+    # planks behind the parchment
+    for i, (z0, z1) in enumerate([(-1.12, -.55), (-.53, .06), (.08, .66), (.68, 1.3)]):
+        timber((mid, -.1, (z0+z1)/2), (4.1, .2, z1-z0), (old, WOODD)[i % 2], 0, cuts=1)
+    timber((mid, -.16, -1.12), (4.4, .3, .26), old, 0, cuts=1), timber((mid, -.16, 1.3), (4.4, .3, .24), old, 0, cuts=1)
+    # two posts that stand on stones, with braces and iron corners
+    for s in (-1, 1):
+        x = mid+s*2.18
+        timber((x, -.19, -.12), (.52, .36, 3.6), old, .08, cuts=1)
+        beam((x, -.2, -1.82), (x-s*.8, -.2, -1.2), .26, .26, old, 0)
+        for z in (-1.1, 1.18):
+            box((x, -.385, z), (.62, .05, .38), "ciron:metal", 0, seg=1)
+            bolt(x, z, -.41, .11)
+        for dx, dz, w, h in ((-.22, -1.82, .5, .36), (.2, -1.86, .42, .28), (0, -1.66, .34, .26)):
+            ico((x+dx, -.2, dz), (w*.62, .18, h*.6), "cgrit:stone", 1, .2, seed=int(10+x*3+dx*9))
+    # the roof: a sloping row of shingles, two courses, higher on the lantern side
+    with at((mid, 0, 1.62), (0, -4, 0)):
+        for i in range(12):
+            x = (i-5.5)*.48
+            box((x, -.2, .1+u(-.03, .03)), (.46, .26, .62+u(-.06, .06)), (old, old, WOODD, old)[i % 4], 0, (24, 0, 0), seg=1)
+        for i in range(11):
+            x = (i-5)*.5
+            box((x, -.11, .38), (.47, .22, .36+u(-.04, .04)), (old, old, WOODD)[i % 3], 0, (20, 0, 0), seg=1)
+        timber((0, -.12, .6), (5.9, .24, .14), old, 0, cuts=1)
+        timber((0, -.14, -.3), (5.5, .28, .2), old, 0, cuts=1)
+        for x in (-2.5, 1.7):
+            bolt(x, .02, -.36, .06)
+    # the lantern on its iron hook, right of the post
+    bar_ = [(mid+2.3, -.3, .98), (mid+2.75, -.3, 1.2), (mid+3.08, -.3, 1.08), (mid+3.08, -.3, .86)]
+    sweep(curve(bar_, 3), .065, "ciron:metal", 5)
+    lantern(mid+3.08, -.29, .72, .5, "ciron:metal", hook=.14, closed=True)
+    # the parchment, torn at the edges
+    def torn(w, h, n, wob):
+        pts = [(-w/2+w*i/n, -h/2+u(-wob, wob)) for i in range(n)]+[(w/2+u(-wob, wob), -h/2+h*i/5) for i in range(5)]
+        pts += [(w/2-w*i/n, h/2+u(-wob, wob)) for i in range(n)]+[(-w/2+u(-wob, wob), h/2-h*i/5) for i in range(5)]
+        return pts
+    plate(torn(3.72, 2.18, 11, .055), .06, stain, (mid, -.2, .1), (90, 0, 0), 0)
+    plate(torn(3.52, 2.0, 9, .035), .04, paper, (mid, -.255, .1), (90, 0, 0), 0)
+
+    def line(pts, w=.05, n=2):
+        way = curve([(x+mid, 0, z+.1) for x, z in pts], n)
+        for p, q in zip(way, way[1:]):
+            d = (q[0]-p[0], q[2]-p[2])
+            box(((p[0]+q[0])/2, -.3, (p[2]+q[2])/2), ((d[0]**2+d[1]**2)**.5+w*.6, .02, w), ink, 0, (0, -degrees(math.atan2(d[1], d[0])), 0), seg=1)
+
+    def fang(x, z, w, h):
+        plate([(x+mid-w/2, z+.1), (x+mid, z+.1-h), (x+mid+w/2, z+.1)], .02, ink, (0, -.3, 0), (90, 0, 0), 0)
+    # the winding way: two banks, with a cave at the top left and one in the middle
+    line([(-1.55, .5), (-1.2, .82), (-.62, .78), (-.3, .42), (-.55, .1), (-.95, -.1), (-.8, -.36), (-.3, -.3), (.1, -.05), (.55, -.1), (.8, -.3)])
+    line([(-1.55, .5), (-1.3, .18), (-.85, .28), (-.72, .14), (-1.18, -.2), (-1.02, -.6), (-.5, -.55), (.12, -.34), (.5, -.4), (.8, -.5)])
+    for x, z, h in ((-1.32, .7, .28), (-1.1, .76, .4), (-.9, .75, .24), (-.72, .7, .34), (-.45, .53, .2)):
+        fang(x, z, .15, h)
+    line([(.02, .5), (.35, .84), (.95, .8), (1.3, .52), (1.6, .3)], .04)
+    line([(.02, .5), (.4, .3), (.75, .42), (1.0, .2)], .035)
+    for x, z, h in ((.3, .76, .22), (.5, .8, .34), (.72, .8, .2), (.94, .76, .3), (1.14, .62, .18)):
+        fang(x, z, .14, h)
+    # crystals in the lower left
+    for x, w, h in ((-1.42, .2, .34), (-1.22, .24, .52), (-1.0, .2, .3)):
+        line([(x-w/2, -.8), (x, -.8+h)], .035, 1), line([(x, -.8+h), (x+w/2, -.8)], .035, 1)
+    line([(-1.6, -.82), (-.82, -.8)], .04, 1)
+    # the mine entrance on the right, and its track
+    for a, b in (((.92, -.5), (.92, .02)), ((1.46, -.5), (1.46, .02))):
+        line([a, b], .09, 1)
+    line([(.82, .06), (1.56, .06)], .11, 1)
+    plate([(mid+.99, -.4), (mid+1.39, -.4), (mid+1.39, .1), (mid+.99, .1)], .02, ink, (0, -.295, 0), (90, 0, 0), 0)
+    line([(1.05, -.55), (.7, -.88)], .04, 1), line([(1.34, -.55), (1.12, -.9)], .04, 1)
+    for k in range(4):
+        t = k/3.4+.08
+        line([(1.0-.36*t, -.55-.34*t), (1.38-.22*t, -.55-.34*t)], .035, 1)
+    for x, z in ((-1.62, .98), (1.62, .98), (-1.62, -.78), (1.62, -.78)):
+        bolt(x+mid, z+.1, -.3, .075)
 
 
 MODELS = {"CaveTicketHut": hut, "CaveHelmetRack": rack, "CaveRopeFence": fence, "CaveWorkLamp": work_lamp, "CaveSignpost": signpost, "LakeJetty": jetty, "LakeBoat": lake_boat, "CaveLantern": wall_lantern, "CaveMapBoard": map_board}

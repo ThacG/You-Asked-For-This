@@ -8,7 +8,7 @@ import palette
 VERSION = 13          # goes up when the painting below changes, so that everything is baked again
 WANTED = {           # name: what it should look like, and the field of the plain palette it borrows
     "cdrip": ("BE7A4A", "tan"), "cdripD": ("94634A", "tan"), "cdripL": ("C9966A", "tan"), "crock": ("866750", "stone"), "crockD": ("6C5344", "stone"), "crockL": ("9C7A62", "tan"), "cpale": ("C4A184", "tan"), "cpaleD": ("9C826F", "tan"),
-    "cgrit": ("7E7B80", "stoneD"), "cgritD": ("605E66", "stoneD"), "cdust": ("C4A07A", "tan"), "cwood": ("965630", "woodM"), "cwoodD": ("7C4224", "woodD"), "cwoodL": ("C98346", "woodL"), "cwoodR": ("8C402C", "brick"), "cboard": ("E6AE6C", "crust"),
+    "cgrit": ("7E7B80", "stoneD"), "cgritD": ("605E66", "stoneD"), "cdust": ("C4A07A", "tan"), "cwood": ("965630", "woodM"), "cwoodD": ("7C4224", "woodD"), "cwoodL": ("C98346", "woodL"), "cwoodR": ("8C402C", "brick"), "cwoodN": ("4C2818", "woodD"), "cboard": ("E6AE6C", "crust"),
     "ciron": ("4A4342", "charcoal"), "cironL": ("80685C", "gunmetal"), "csteel": ("9A9A9E", "steel"), "cbrass": ("AE6C34", "brass"), "cbrassD": ("84502A", "copper"), "cgold": ("DDA63E", "yellow"), "cgalv": ("9AA6AC", "steel"), "cgalvD": ("77848B", "gunmetal"),
     "cred": ("A8352C", "red"), "ccream": ("F0D3A4", "cream"), "cyellow": ("FFB60E", "yellow"), "cyellowD": ("D08A14", "orange"), "crope": ("E0AE68", "tan"), "cblack": ("29262A", "ink"), "cwhite": ("F6EFE2", "ceramic"), "cstraw": ("E0B250", "yellow"),
     "cpurple": ("7E4A86", "violet"), "cviolet": ("8E5AD6", "violet"), "cvioletL": ("B98AF0", "lilac"), "cmint": ("35C9A0", "teal"), "cmintL": ("A8F2D6", "mint"), "cmintD": ("178F78", "darkgreen"), "cmoss": ("7C7D28", "moss"),

@@ -1,7 +1,7 @@
 {"picture": "Concept_Graveyard_Models1.png", "models": {
 "GraveRound": {"file": "stones", "class": "normal", "px": [66, 268, 280, 450], "turn": 16, "height": 12, "front": [1.98, 4.46, 1.85], "cracks": [[[-2.3, 4.9, 0.04], [-1.6, 4.75, 0.03], [-1.25, 4.4, 0.01]]], "lichen": [[-1.45, 5.1, 0.5], [2, 4, 0.34]]},
 "GraveLeaning": {"file": "stones", "class": "normal", "px": [376, 268, 570, 450], "turn": 16, "height": 12, "front": [1.92, 4.32, 1.85], "cracks": [[[1.23, 4.41, 0.06], [1.03, 3.45, 0.05], [0.44, 2.93, 0.045], [-0.17, 2.09, 0.045], [-0.94, 1.54, 0.04], [-1.87, 0.83, 0.03]]], "lichen": [[-1.7, 4.9, 0.4], [1.2, 1.2, 0.3]]},
-"GraveBroken": {"file": "stones", "class": "normal", "px": [376, 268, 570, 450], "turn": 16, "height": 12, "front": [1.28, 2.88, 1.85], "cracks": [[[0.2, 3.7, 0.06], [0.6, 3, 0.05], [0.42, 2.5, 0.04], [0.85, 1.9, 0.03], [0.75, 1.2, 0.01]]], "lichen": [[-1.7, 3.3, 0.42]]},
+"GraveBroken": {"file": "stones", "class": "normal", "px": [376, 268, 570, 450], "turn": 14, "height": 12, "front": [1.28, 2.88, 1.85], "lichen": [[-1.6, 3.4, 0.4], [1.9, 0.8, 0.3]], "note": "No picture shows a broken stone. Built after the leaning one with a snapped top, needs a picture of its own."},
 "GraveDouble": {"file": "stones", "class": "normal", "px": [632, 284, 942, 448], "turn": 16, "height": 12, "front": [2.05, 4.61, 3.33], "cracks": [[[3.9, 2.4, 0.04], [3.2, 2.1, 0.035], [2.6, 1.4, 0.025], [2.5, 0.8, 0.01]]], "lichen": [[-2.9, 5.4, 0.5], [3.8, 4.3, 0.4]]},
 "GraveObelisk": {"file": "stones", "class": "normal", "px": [0, 50, 245, 645], "turn": 24, "height": 12, "front": [4.8, 10.8, 1.85], "picture": "Concept_Graveyard_Cavern_Extra.png"},
 "OfferingStone": {"file": "stones", "class": "normal", "px": [992, 286, 1246, 452], "turn": 0, "height": 16, "grow": [0.45, 1, 0.6]},
@@ -17,7 +17,7 @@
 "KeepersBarrow": {"file": "plants", "class": "small", "px": [678, 180, 770, 246], "turn": 60, "height": 14},
 "GraveFlowers": {"file": "plants", "class": "small", "px": [455, 335, 665, 640], "turn": 0, "height": 16, "picture": "Concept_Graveyard_Cavern_Extra.png"},
 "LeafHeap": {"file": "plants", "class": "small", "px": [250, 540, 470, 705], "turn": 0, "height": 18, "picture": "Concept_Graveyard_A.png"},
-"StoneUrn": {"file": "plants", "class": "small", "px": [225, 205, 480, 640], "turn": -14, "height": 12, "picture": "Concept_Graveyard_Cavern_Extra.png"},
+"StoneUrn": {"lichen": [[-0.7, 3.0, 0.4], [-0.3, 4.1, 0.32], [-0.5, 0.9, 0.42], [0.8, 3.1, 0.25]], "file": "plants", "class": "small", "px": [225, 205, 480, 640], "turn": -14, "height": 12, "picture": "Concept_Graveyard_Cavern_Extra.png"},
 "HeatherPatch": {"file": "plants", "class": "small", "px": [728, 382, 796, 442], "turn": 0, "height": 18},
 "FallenLeaves": {"file": "plants", "class": "small", "px": [340, 560, 470, 705], "turn": 0, "height": 40, "picture": "Concept_Graveyard_A.png"},
 "GraveHillA": {"file": "hills", "class": "normal", "px": [470, 190, 700, 300], "turn": 0, "height": 12, "picture": "Concept_Graveyard_A.png"},

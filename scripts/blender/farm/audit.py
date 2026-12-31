@@ -18,6 +18,9 @@ def clear(name,tri):
     zones=[]
     if name in ('FarmHouse','FeedStore'):
         zones=[((-3,-22,0),(3,-17,8.5)),((-18,-18,0),(18,18,17))]
+    if name=='FeedStore':
+        # Deck boards and threshold, under .6 high, are walked over. Check from just above them.
+        zones[0]=((-3,-22,.62),(3,-17,8.5))
     if name=='RedBarn':
         # Straw lies on the threshold. Check from just above it to the header.
         zones=[((-7,-22,.07),(7,-17,14)),((-4.5,17,0),(4.5,22,14))]

@@ -630,6 +630,23 @@
       "side walls are plain"
      ],
      "stamp": "daa8379e0469"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "wider and lower than the picture, hoist and porch steps are shallow",
+      "inside stays bare (hollow safe house), no jars or shelves behind the open door",
+      "deck and steps have no collider, feet dip about half a stud into them"
+     ],
+     "stamp": "4a0081006d6a"
     }
    ]
   },
@@ -705,6 +722,21 @@
       "Rust is concentrated at seams and the sheet has stronger vertical streaks."
      ],
      "stamp": "f94c51a47fec"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "slimmer than the picture (size is fixed), rust sits as separate pointed streaks instead of mottled patches, dome has no shine"
+     ],
+     "stamp": "8684a8321e05"
     }
    ]
   },
@@ -855,6 +887,21 @@
       "The spiral reads as a single strand at close range."
      ],
      "stamp": "a77abd71a974"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "stalks are sparser than the dense fuzz of the picture, the end rings read a little like a target, ropes look flat"
+     ],
+     "stamp": "c0184e9cb485"
     }
    ]
   },

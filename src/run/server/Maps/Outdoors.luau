@@ -436,7 +436,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		if Trades.Stones[one.kind] then
 			local row = Furniture.List[one.kind]
 			stones += 1
-			carve(home, front * CFrame.new(0, row.h * 0.52, row.d / 2 + 0.06), row.w * (if one.kind == "GraveObelisk" then 0.54 else 0.74), row.h * 0.4, { words[(stones - 1) % #words + 1] }, INK)
+			carve(home, front * CFrame.new(0, row.h * 0.52, row.d / 2 + 0.06), row.w * (if one.kind == "GraveObelisk" then 0.54 elseif one.kind == "GraveBroken" then 0.5 else 0.74), row.h * 0.4, { words[(stones - 1) % #words + 1] }, INK)
 		elseif one.kind == "OfferingStone" then
 			carve(home, front * CFrame.new(0, 1.75, 2.02), 6.2, 2.5, Trades.Sign, MINT, INK)
 		elseif one.kind == "Cinema" then

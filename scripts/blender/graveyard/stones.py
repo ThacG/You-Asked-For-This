@@ -44,19 +44,24 @@ def leaning():
 
 
 def broken():
-    """Its upper half lies behind it."""
+    """A narrow stone that leans, split right across, its snapped top lying beside it."""
     rnd.seed(5)
-    top = [(2.12, 2.95), (1.7, 3.2), (1.3, 3.02), (.8, 3.42), (.35, 3.38), (-.1, 3.8), (-.8, 3.7), (-1.2, 4), (-1.75, 3.94), (-2.12, 3.75)]
-    pts = [(-2.2, -.4), (2.2, -.4)]+top
+    turn = rad(11)
+    def lean(pts, dx=0.):
+        return [(x*cos(turn)-z*sin(turn)-.45+dx, x*sin(turn)+z*cos(turn)) for x, z in pts]
+    # two pieces with a gap between them that runs from upper right to lower left, the upper one has slid
+    foot = lean([(-1.26, -.7), (1.3, -.7), (1.24, .8), (1.3, 2.14), (.3, 1.76), (-.4, 1.52), (-1.27, 1.14)])
+    head = lean([(-1.27, 1.19), (-.4, 1.56), (.3, 1.8), (1.3, 2.17), (1.27, 2.95), (.55, 3.18), (.15, 3.12), (-.45, 3.55), (-.8, 3.5), (-1.28, 3.85)], .08)
     front = -1.66
-    stone(pts, front, -.25, 1300, 6, 5, foot=.95)
-    with at((.25, .8, .42), (76, 0, 10), .8):                                      # the head, lying against its back
-        head = [(-1.9, -.7), (-1.2, -.9), (-.6, -.6), (.1, -.95), (.9, -.7), (1.7, -.9)]+[(1.8*abs(cos(t))**.72*(1 if cos(t) > 0 else -1), .2+1.1*sin(t)) for t in np.linspace(0, pi, 9)]
-        S.sculpt(slab_of(head, -.4, .45, foot=-9, seed=8), (-2.3, -.8, -1.4), (2.3, .9, 1.7), TOMBD, 620, 90)
+    stone(foot, front, -.55, 750, 6, 3, foot=.6, rim=0)
+    stone(head, front, -.6, 850, 9, 2, foot=.6, rim=0)
+    with at((1.55, -1.15, .92), (-16, 108, -8)):                                 # the snapped top, fallen on its side against the foot
+        top = [(-1.15, -.55), (-.7, -.95), (-.3, -.5), (.2, -.9), (.6, -.42), (1.15, -.75)]+[(1.15*abs(cos(t))**.72*(1 if cos(t) > 0 else -1), .15+.95*sin(t)) for t in np.linspace(0, pi, 10)]
+        S.sculpt(S.cut(slab_of(top, -.32, .32, foot=-9, seed=8, rim=.2), *chips(top, -.32, .32, 4, 12, low=-1), k=.05), (-1.6, -.7, -1.2), (1.6, .7, 1.4), TOMB, 900, 120)
     with plants():
-        rock(-1.4, -1.7, .62), rock(2, .4, .45)
-        heather(1.1, -1.95, 1.45, 17, 1), grass(-2.15, -.5, 1.9, 12, .5), grass(2.2, -.7, 2, 12, .5), grass(-1.9, 1.1, 1.3, 8, .4), grass(-.2, -1.8, .55, 7, .5, GREENS)
-        fallen_leaves(((-.4, -2), (2.2, 1.2), (2.2, -1.95)), .42)
+        rock(-1.75, -1.55, .6), rock(.25, -1.85, .5), rock(1.75, .75, .45)
+        heather(-.55, -1.95, 1.0, 9, .6), grass(-1.9, -.7, 1.9, 12, .5), grass(.9, .1, 1.8, 10, .5), grass(-1.6, .4, 1.3, 8, .4), grass(.9, -1.85, .55, 7, .5, GREENS)
+        fallen_leaves(((-1.1, -2.1), (1.9, -1.7), (2.0, .1)), .42)
 
 
 def double():

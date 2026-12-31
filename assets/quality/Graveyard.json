@@ -60,7 +60,7 @@
   },
   "GraveBroken": {
    "class": "normal",
-   "turn": 16,
+   "turn": 14,
    "height": 12,
    "picture": "Concept_Graveyard_Models1.png",
    "box": [
@@ -84,6 +84,22 @@
       "not on the sheet, built in its style; the fallen half reads as a flat slab"
      ],
      "stamp": "cf8ddf1e721a"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "no picture shows a broken stone, needs its own picture",
+      "the snapped edge stands up in points and the groove is wider than the crack in the leaning picture"
+     ],
+     "stamp": "7ffd5377b23f"
     }
    ]
   },
@@ -551,6 +567,21 @@
       "The pot is flat and wide, the flowers are pinker."
      ],
      "stamp": "dc02d4980c46"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "flowers hang as plain faceted bells, ribbon is smooth and even, no veins or pattern"
+     ],
+     "stamp": "00d7664eb893"
     }
    ],
    "hangs": false
@@ -640,6 +671,21 @@
       "The plinth is lower and the ivy is lumpy."
      ],
      "stamp": "674517c1d5ad"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "handles are thinner than the picture, flutes read as separate lumps, ivy leaves are flat and dark, hardly any orange lichen"
+     ],
+     "stamp": "18fbbfa65827"
     }
    ],
    "hangs": false
