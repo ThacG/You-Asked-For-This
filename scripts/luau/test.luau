@@ -324,6 +324,9 @@ SUITES.wave5 = function() -- the octopus, frog and grandma, the potato, egg, uni
 	})
 end
 
+SUITES.shy = function() -- monsters leave a safe circle by foot, in the halls of the mansion and the school
+	return load("tests/shy.luau")(load(maze), load(`{RUN}/Halls.luau`), load(creatures.Grid), load(`{SERVER}/Creatures/Shy.luau`))
+end
 SUITES.wave6 = function() -- the crocodile, Santa and the rats, and the four things and three problems
 	return load("tests/wave6.luau")(load(maze), creatures, {
 		Blanks = load(`{RUN}/Blanks.luau`), RunText = load(`{RUN}/RunText.luau`), Fit = load(`{RUN}/Fit.luau`), Contract = load("src/shared/Contract.lua"),

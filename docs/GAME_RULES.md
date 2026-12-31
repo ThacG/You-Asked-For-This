@@ -94,7 +94,7 @@ The prison, the school, the space station, the hospital and the mansion each hav
 - **School, break bell:** balls lie in the gym. A ball thrown through a basket rings the bell, and hunters leave the gym for 8 seconds. Once a minute.
 - **Station, grip bars:** the hall loses its gravity every second time. Then the grip bars pull people up to the gallery and along the glass.
 - **Hospital, pneumatic post:** the small thing in your hand, sent through the tube, lies in the cargo rack of the ship. One every 20 seconds for the whole crew.
-- **Mansion, bell pull:** beside the clock on the landing of the double staircase. Once a minute for everybody, all candles are lit for 20 seconds, hunters keep out of the hall and the eyes of the portraits turn to the nearest loot outside the ship. When anything in the hall is broken, the candles go out for 20 seconds instead and the bell does nothing meanwhile. The moonlight stays. The chandelier comes down after three knocks on its rope on the gallery, stuns hunters under it for 6 seconds and leaves the staircase standing.
+- **Mansion, bell pull:** beside the clock on the landing of the double staircase. Once a minute for everybody, all candles are lit for 20 seconds, hunters walk out of the hall by the nearest way and stay out (for them it counts as a fire) and the eyes of the portraits turn to the nearest loot outside the ship. When anything in the hall is broken, the candles go out for 20 seconds instead and the bell does nothing meanwhile. The moonlight stays. The chandelier comes down after three knocks on its rope on the gallery, stuns hunters under it for 6 seconds and leaves the staircase standing.
 
 ## Wave six
 

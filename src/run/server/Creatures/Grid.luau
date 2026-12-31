@@ -115,8 +115,8 @@ function Grid.sees(floor: Floor, a: Point, b: Point, crouched: boolean?): boolea
 	return line(floor, map, 0.5, from.x, from.z, to.x, to.z)
 end
 
--- Spreads out from a point, cheapest first, until it reaches the goal or has gone as far as the limit.
-function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, dangers: { Danger }?): Search
+-- Spreads out from a point, cheapest first, until it reaches the goal, enough says yes, or it has gone as far as the limit.
+function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, dangers: { Danger }?, enough: ((number, number) -> boolean)?): Search
 	local first = Grid.nearest(floor, start.x, start.z)
 	local target = if goal then Grid.nearest(floor, goal.x, goal.z) else nil
 	local cost: { [number]: number }, from: { [number]: number }, reached: { number } = {}, {}, {}
@@ -154,6 +154,9 @@ function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, da
 			break
 		end
 		local base, column = cost[id], (id - 1) % side
+		if enough and enough(column * step - floor.half, (id - 1) // side * step) then
+			break
+		end
 		for dx = -1, 1 do
 			for dz = -1, 1 do
 				if (dx == 0 and dz == 0) or column + dx < 0 or column + dx >= side then

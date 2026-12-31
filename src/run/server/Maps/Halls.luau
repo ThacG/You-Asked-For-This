@@ -209,6 +209,7 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 				for _, k in { -1, 1 } do
 					local one = loose(frame, "Eyes", Vector3.one * 0.8, foot + face * 0.8 + right * k * 1.1 + Vector3.yAxis * 5.6, Color3.fromHex("FFD76A"))
 					one.Shape = Enum.PartType.Ball
+					one.CFrame = CFrame.lookAlong(one.Position, face) -- they slide sideways, whichever wall this is
 				end
 			end
 			for _, one in frame:GetChildren() do

@@ -130,7 +130,7 @@ Halls.List = {
 	},
 	Mansion = {
 		name = "ENTRANCE HALL", landmark = "GrandStair", rule = "Manners", pieces = mansion(),
-		models = { "GrandStair", "GrandChandelier", "TallClock", "BigFireplace", "ArmourStand", "EyePortrait", "MirrorFrame", "PipeOrgan", "CandleStand", "MoonWindow", "BellPull", "OldRail" },
+		models = { "GrandStair", "GrandChandelier", "TallClock", "BigFireplace", "ArmourStand", "EyePortrait", "Eyes", "MirrorFrame", "PipeOrgan", "CandleStand", "MoonWindow", "BellPull", "OldRail" },
 		-- it hangs over the lowest steps and lands without breaking them
 		fall = { kind = "GrandChandelier", u = 0, v = 42, high = 24, drop = 24, reach = 10, crush = 0, w = 20, d = 20, lever = { 26, 7 }, what = "Chandelier rope", action = "Knock", knocks = 3, stun = 6 },
 		-- the bell pull at u, v: once in wait seconds for everybody. lit: seconds of candles, hunters outside a circle of ward. dark: seconds without

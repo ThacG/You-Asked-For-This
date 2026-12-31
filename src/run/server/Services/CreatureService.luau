@@ -22,6 +22,7 @@ local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local Loaf = require(script.Parent.Parent.Creatures.Loaf)
 local Pets = require(script.Parent.Parent.Creatures.Pets)
 local Shifts = require(script.Parent.Parent.Backrooms.Shifts)
+local Shy = require(script.Parent.Parent.Creatures.Shy)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
 local RunText = require(game:GetService("ReplicatedStorage").Run.RunText)
 local Sizes = require(script.Parent.Parent.Creatures.Sizes)
@@ -997,25 +998,6 @@ function CreatureService.Warm(x: number, z: number): boolean
 	return false
 end
 
--- Back to where it is dark. Whoever is already inside when it is lit walks out.
-local function shy(mind: any, floor: Grid.Floor)
-	for _, ward in wards() do
-		local dx, dz = mind.x - ward.x, mind.z - ward.z
-		local gap = math.max(0.1, math.sqrt(dx * dx + dz * dz))
-		if gap < ward.wide then
-			local out = if gap > ward.wide - 2.5 then ward.wide else gap + 34 * STEP
-			for _, turn in { 0, 0.4, -0.4, 0.9, -0.9 } do -- around whatever stands in the way
-				local way = math.atan2(dx, dz) + turn
-				local x, z = ward.x + math.sin(way) * out, ward.z + math.cos(way) * out
-				if Grid.open(floor, x, z) then
-					mind.x, mind.z = x, z
-					break
-				end
-			end
-		end
-	end
-end
-
 local function high(player: Player, root: BasePart): number -- how far their feet are above the floor
 	local humanoid = Body.humanoid(player)
 	return root.Position.Y - Floor.at(root.Position) - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)
@@ -1462,7 +1444,9 @@ local function step(now: Scene)
 		local mind = hunter.mind
 		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
 		if #wards() > 0 and not (mind.kind and mind.kind.rolls) then -- a snowman walks right up to a fire, and regrets it
-			shy(mind, hunter.world.floor)
+			for _, ward in wards() do
+				Shy.step(mind, ward, hunter.world.floor, STEP, now.now)
+			end
 		end
 		if NerveService.Down(hunter) then
 			letGo(now, hunter)
