@@ -300,6 +300,20 @@ def refused(place):
 HALLS = {"Prison": "PrisonHall", "School": "SchoolHall", "Station": "StationHall", "Hospital": "HospitalHall", "Mansion": "Manor"}
 
 
+def bare():
+    """Every item without an uploaded model. LootArt never lets one appear, so the index must not ask for it either."""
+    rows = (ROOT/"src/common/shared/Items.luau").read_text(encoding="utf-8")
+    ready = (ROOT/"assets/published.json").read_text(encoding="utf-8")
+    general, places = rows.split("Items.Places = {")
+    kinds, place = re.findall(r"^\t([A-Z]\w+) = \{ name", general, re.M), ""
+    for line in places.splitlines():
+        if head := re.match(r"\t([A-Z]\w+) = \{$", line):
+            place = head.group(1)
+        elif own := re.search(r'trait = "(\w+)"', line):
+            kinds.append(place + own.group(1))
+    return [k for k in kinds if not re.search(rf'"{k}[ "]', ready)]
+
+
 def hold():
     """Writes down which places nobody can be sent to yet."""
     places = re.search(r"Contract\.places = \{(.+?)\}", (ROOT/"src/shared/Contract.lua").read_text(encoding="utf-8")).group(1)
@@ -310,7 +324,7 @@ def hold():
         name = waiting.BOOKS.get(p) or HALLS.get(p, p)             # the book of a place has the name of its models
         if (p not in OLDER or book(name)) and (not book(name) or state(name, "map")[0] != "PASS"):
             out.append(p)
-    kinds = {"Place": sorted({*out, *waiting.PLACES}), "Monster": waiting.MONSTERS, "Target": waiting.TARGETS, "Objective": waiting.OBJECTIVES}
+    kinds = {"Place": sorted({*out, *waiting.PLACES}), "Monster": waiting.MONSTERS, "Target": waiting.TARGETS, "Objective": waiting.OBJECTIVES, "Item": bare()}
     rows = ", ".join(f"{k} = {{ " + ", ".join(f'"{n}"' for n in v) + " }" for k, v in kinds.items())
     text = "--!strict\n-- Written by scripts/quality/gate.py, never by hand. These have not passed the quality gate or are not uploaded yet, so only Studio offers them.\nreturn { " + rows + " } :: { [string]: { string } }\n"
     if not HELD.exists() or HELD.read_text(encoding="utf-8") != text:
