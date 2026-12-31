@@ -42,7 +42,7 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | 1 | Beach and forest as open ground | Tested | 8.6 and 8.7, one player. City, castle, circus, museum, desert and arctic followed the same way. |
 | 1 | The weak sounds | In progress | All characters pass. 103 of 254 sounds and tunes are below 8 by ear. Astra makes new ones, see the [handover](HANDOVER.md). |
 | 1 | Upload of sound pack 8 | Tested | Thac uploaded it by hand. Later packs go the same way. |
-| 1 | Passes and gifts | Implemented | Needs both files online, then a real purchase and a real gift with two accounts. |
+| 1 | Passes and gifts | Implemented | Online and on sale. Needs a real purchase and a real gift with two accounts. |
 | 1 | The words people are most likely to type | Stopped by Thac | Everything offered has its models. Underwater, the moon, 6 characters and 9 targets have only rules, see scripts/publish/waiting.py and [more words](../plans/MORE_WORDS.md). |
 | 2 | Depths without an end | Tested | One player. After depth 5 every level comes from a formula. |
 | 1 | Rerun the two-player and old-shop checks | Tested | All pass. Keep about 8 GB of memory free for them. |

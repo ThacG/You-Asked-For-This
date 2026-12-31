@@ -14,12 +14,12 @@ Step 3 decides what people get when they press Play. An agent never does it with
 
 ## Newest files, 1 January 2027
 
-Publish **both**, one right after the other. They hold everything of the holiday run too, so the files of 31 December are not needed any more.
+**Published on 1 January 2027 at 03:15**, lobby version 18 and capsule run version 8. The steps, for the next time: publish both, one right after the other.
 
 1. Open `assets/.local/Release/New/Capsule Run.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the place `Capsule Run` → overwrite.
 2. Open `assets/.local/Release/New/Lobby.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the start place → overwrite.
 3. Creator Hub → the experience → shut down all servers, so that nobody stays on the old version.
-4. Tell the agent. It then puts the five gift products on sale. They stay off the store page, because a gift bought there has nobody to go to.
+4. The agent can restart the old servers itself (POST /cloud/v2/universes/{id}:restartServers), so step 3 is only a fallback. The five gift products are on sale. They stay off the store page, because a gift bought there has nobody to go to.
 
 The five passes have been on sale since 1 January.
 
@@ -35,7 +35,7 @@ The files before this are in `assets/.local/Release/old/0101`, the same version 
 
 ## Files of 31 December 2026, the holiday run
 
-Never published. The files of 1 January replace them.
+Published on 1 January 2027 at 00:03. The files of 03:15 replace them.
 
 Done already: the content questionnaire, data deletion and the leaderboard template `TopFind`.
 

@@ -15,7 +15,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 1 January 2027 · Claude Code
 
-**Thac's list after the second playtest.** Release files with all of it are in assets/.local/Release/New. Thac publishes them.
+**Thac's list after the second playtest. Published by Thac on 1 January 2027 at 03:15**, checked in the online places: lobby version 18, capsule run version 8. Old servers were restarted and the five gift products are on sale.
 
 | Point | State |
 | --- | --- |
@@ -23,7 +23,7 @@ Update the section below before stopping and after each milestone, since a limit
 | Lobby screens cover only what they need, nothing behind them gets dark | Looked at in Studio, in the release file |
 | Music in the lobby | Pack 7 had no right to play in our experience. It has it now. Plays in Studio, **not heard in the published game** |
 | An empty run is over for good, no free second try | Rule suites. The real trip needs the published game |
-| Passes on sale, gifts to people here or away by name or number | Passes are on sale. Gifts: 90 checks and a try with stand-ins in Studio. **No real purchase yet.** The five gift products are off sale until the new files are online |
+| Passes on sale, gifts to people here or away by name or number | Passes and gifts are on sale, and the game sees the gifts as on sale. 90 checks and a try with stand-ins in Studio. **No real purchase or gift yet**, that needs two accounts. An account with Roblox Plus sees every price 20% lower |
 | Every sound at 8 or more by ear | **Not done.** 151 of 254 sounds and tunes pass, 103 are below. Astra makes and rates them, see below |
 
 **Sounds, how to go on:** ElevenLabs has no credits until about 12 January. Astra makes them through Codex and hears them with scripts/quality/astra.py. Work is in assets/.local/SoundRound_2027-01-01: `sh loop.sh w1` runs the jobs without a .done file (7 to 15 are open) and stops at 28% of the five hours. Then rate the best with `hearing.py rate 3`, install with `hearing.py put`, and run `sounds.py hear`.
@@ -36,7 +36,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 **The holiday run is finished and stopped, on Thac's word.** Do not go on with new words or places unless Thac says so. The [holiday run](../plans/HOLIDAY_RUN.md) has the list, the state of each point and the log. Everything is on the branch feature/doubleg-development-pipeline.
 
-**Waiting for Thac:** publish both new files in assets/.local/Release/New one right after the other. The clicks are in the [tester release](../TESTER_RELEASE.md).
+**Waiting for Thac:** a real purchase and a real gift with two accounts, and a round in the published game with music in the lobby.
 
 | What the run added | Where |
 | --- | --- |
