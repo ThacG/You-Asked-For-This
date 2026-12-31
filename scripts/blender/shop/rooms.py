@@ -5,8 +5,9 @@ Everything faces -Y and stands on z = 0. Uses the Boss's Desk kit: 1 unit is 1 s
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk"))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk")]
 from kit import *  # noqa: F403
+from stock import *  # noqa: F403
 
 UP = (90, 0, 0)
 
@@ -212,22 +213,45 @@ def wet_sign():
 
 
 def mop():
-    rbox((0, 0, .3), (2, 1.5, 1.4), "yellow", .3, .06, seg=1, bseg=1), box((0, 0, 1.66), (1.7, 1.2, .04), "glaze", 0), box((.6, 0, 1.95), (.7, 1.3, .6), "gunmetal", 0)
-    for x in (-.8, .8):
-        for y in (-.6, .6):
-            ball((x, y, .18), .2, "rubber", n=6)
-    with at((.4, 0, 1.6), (12, 14, 0)):
-        cyl((0, 0, 2.6), .1, 5.2, "woodL", b=0, n=6), cyl((0, 0, 0), .4, .4, "cream", b=0, n=8, r2=.2)
-        for a in range(8):
-            sweep([(.2 * cos(a * .8), .2 * sin(a * .8), 0), (.45 * cos(a * .8), .45 * sin(a * .8), -.5)], .1, "cream", 4)
+    """Bucket on wheels with a wringer, and the mop still in it."""
+    line = ((1.5, 1.1, .3), (1.66, 1.24, .42), (1.92, 1.48, 1.5), (2.08, 1.62, 1.54), (2.08, 1.62, 1.68), (1.86, 1.4, 1.68), (1.8, 1.34, 1.36))
+    rings = [[(sx * (w / 2 - .28) + .28 * cos(rad(a)), sy * (d / 2 - .28) + .28 * sin(rad(a)), z) for sx, sy, b in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for a in (b, b + 45, b + 90)] for w, d, z in line]
+    bands(rings, ["yellow", "glazeL"], lambda k, i: 0, 50, False)
+    plate([(p[0], p[1]) for p in rings[0]], .04, "yellow", (0, 0, .28), b=0), plate([(p[0], p[1]) for p in rings[-1]], .03, "glaze", (0, 0, 1.36), b=0)
+    for x in (-.62, .62):
+        for y in (-.44, .44):
+            cyl((x, y, .15), .15, .1, "rubber", UP, .02, 9), box((x, y, .27), (.16, .2, .14), "gunmetal", 0)
+    with at((0, -.72, .98), (84, 0, 0)):                                                  # drop of water as a sign on the front
+        plate([(-.26, -.12), (-.14, -.28), (.14, -.28), (.26, -.12), (.18, .08), (0, .36), (-.18, .08)], .05, "blue", b=0)
+    box((.62, 0, 1.76), (.66, 1.5, .18), "gunmetal", .04, seg=1), box((.62, 0, 1.52), (.5, 1.1, .5), "charcoal", .04, seg=1)
+    for k in range(5):
+        box((.36 + k * .13, 0, 1.87), (.05, 1.24, .05), "steel", 0)
+    sweep([(.95, .5, 1.8), (1.12, .5, 2.2), (1.06, .5, 2.85)], .055, "gunmetal", 6), ball((1.06, .5, 2.9), .12, "red", n=8)
+    sweep([(-.9, -.7, 1.62), (-1.12, -.5, 2.0), (-1.18, 0, 2.12), (-1.12, .5, 2.0), (-.9, .7, 1.62)], .045, "steel", 5)
+    with at((-.35, 0, 1.4), (10, 13, 0)):
+        cyl((0, 0, 2.75), .085, 5, "woodL", b=.02, n=8), cyl((0, 0, 5.22), .1, .3, "red", b=.03, n=8)
+        cyl((0, 0, .5), .2, .36, "blue", b=.03, n=8, r2=.12)
+        for a in range(11):
+            t = a * 2 * pi / 11
+            sweep([(.1 * cos(t), .1 * sin(t), .4), (.27 * cos(t), .27 * sin(t), .28), (.38 * cos(t + .2), .38 * sin(t + .2), .02), (.44 * cos(t - .1), .44 * sin(t - .1), -.14)], [.06, .085, .09, .07], "cream" if a % 3 else "snow", 5)
 
 
 def litter():
-    for i in range(9):
-        a, d = rnd.uniform(0, 6.28), rnd.uniform(.3, 2.4)
-        box((d * cos(a), d * sin(a), .03 + i * .002), (rnd.uniform(.4, .9), rnd.uniform(.3, .8), .02), rnd.choice(("paper", "white", "noteY", "red")), 0, (0, 0, rnd.uniform(0, 180)))
-    for x, y, m in ((1.2, -.6, "red"), (-1, 1, "blue")):
-        cyl((x, y, .2), .2, .55, m, UP, 0, 8), ico((x - .9, y + .4, .2), .22, "paper", 1, .5, flat=True)
+    """Flyers, a paper cup, a crushed can and what missed the bin."""
+    for x, y, w, d, m, turn, mark in ((-1.35, .75, .85, 1.1, "paper", 24, "red"), (-.2, 1.5, .8, 1.05, "white", -38, "blue"), (.95, .55, .9, 1.15, "paper", 71, "orange"), (-.75, -.95, .8, 1.05, "noteY", 10, "red"), (1.75, -.65, .55, .7, "white", -20, "teal")):
+        sheet((x, y, .005), w, d, m, turn, 4, mark)
+    for k, (x, y, s) in enumerate(((.15, .1, .24), (-1.95, -.35, .2), (.75, -1.55, .27), (2.0, 1.15, .18))):
+        crumpled((x, y, s * .8), s, ("paper", "white", "noteB", "paper")[k], k + 1)
+    with at((.25, -.75, .27), (0, 96, 32)):                                               # cup with lid and straw
+        lathe([(0, -.4), (.2, -.4), (.23, -.2), (.255, .15), (.27, .4)], ["red", "red", "cream", "red"], n=10), lathe([(.3, .38), (.3, .46), (.22, .5), (0, .5)], "white", n=10)
+        sweep([(.05, 0, .45), (.05, 0, .8), (.18, 0, 1.0)], .035, "red", 5)
+    with at((-1.15, -1.75, .18), (90, 0, 62)):
+        lathe([(0, -.3), (.17, -.3), (.2, -.22), (.12, .02), (.2, .24), (.17, .3), (0, .3)], ["steel", "steel", "blue", "blue", "steel", "steel"], n=9)
+    with at((1.35, -1.6, 0), (0, 0, 40)):                                                 # banana skin
+        for a in (0, 118, 236):
+            with at((0, 0, 0), (0, 0, a)):
+                sweep([(0, 0, .36), (.16, 0, .3), (.4, 0, .1), (.68, 0, .04)], [.07, .12, .13, .03], "yellow", 5)
+        cyl((0, 0, .46), .05, .2, "woodD", b=0, n=6)
     return {"grad": 0}
 
 
@@ -283,11 +307,30 @@ def bags():
 
 
 def footprint():
-    """What walks here at night has three toes. Lies flat on the floor."""
-    ball((0, 0, 0), (.8, 1, .05), "ink", n=10)
-    for a in (-32, 0, 32):
-        with at((0, 0, 0), (0, 0, a)):
-            ball((0, -1.4, 0), (.34, .9, .05), "ink", n=8), plate([(-.14, -2.2), (.14, -2.2), (0, -2.8)], .04, "ink", b=0)
+    """What walks here at night has three toes. A muddy print, flat on the floor."""
+    def pad(pts, z, m):
+        plate(pts, z, m, b=min(.03, z * .4), seg=1)
+
+    def blob(cx, cy, w, d, n=14, wob=.07, turn=0, seed=1):
+        r = random.Random(seed)
+        out = []
+        for i in range(n):
+            a = 2 * pi * i / n
+            k = 1 + r.uniform(-wob, wob)
+            x, y = w * k * cos(a), d * k * sin(a)
+            out.append((cx + x * cos(rad(turn)) - y * sin(rad(turn)), cy + x * sin(rad(turn)) + y * cos(rad(turn))))
+        return out
+    pad(blob(0, .12, .98, 1.08, 18, .08, seed=2), .035, "soil"), pad(blob(0, .16, .72, .8, 14, .03, seed=3), .075, "ink")
+    for k, a in enumerate((-34, 0, 34)):
+        far = 1.55 if a else 1.75
+        x, y = sin(rad(a)) * far, -cos(rad(a)) * far
+        pad(blob(x * .93, y * .93, .5, .92, 14, .1, a, 5 + k), .035, "soil"), pad(blob(x * .72, y * .72, .27, .3, 10, .03, a, 8 + k), .075, "ink"), pad(blob(x * 1.13, y * 1.13, .3, .38, 10, .03, a, 11 + k), .075, "ink")
+        with at((x * 1.42, y * 1.42, 0), (0, 0, a)):
+            plate([(-.15, .06), (.15, .06), (.05, -.42), (-.03, -.46)], .075, "ink", b=0)
+    r = random.Random(9)
+    for k in range(9):
+        a, d = r.uniform(0, 6.28), r.uniform(1.5, 2.3)
+        pad(blob(cos(a) * d * .8, sin(a) * d - .5, .1, .08, 6, .2, seed=k), .03, "soil")
     return {"grad": 0, "reach": .1}
 
 

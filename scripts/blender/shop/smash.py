@@ -4,8 +4,9 @@ BOSSDESK=assets/.local/Smash sh scripts/blender/boss_desk/make.sh build ../shop/
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk"))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk")]
 from kit import *  # noqa: F403
+from stock import *  # noqa: F403
 
 UP = (90, 0, 0)
 
@@ -30,11 +31,7 @@ def piece(build, flying=False):
 # are closed and there's no second can or bottle hidden under the wrapper.
 
 def cereal(c, mark):
-    h = 1.85
-    box((0, 0, h / 2), (.78, 1.5, h), c, .035, seg=1)
-    box((0, -.76, h * .62), (.62, .03, h * .36), "cream", 0)
-    cyl((0, -.77, h * .34), .2, .05, mark, UP, 0, 8)
-    box((0, -.765, h * .12), (.62, .04, .12), "ink", 0)
+    carton(c, mark)
 
 
 def can(c):
@@ -63,10 +60,7 @@ def milk():
 
 
 def bag():
-    lathe([(0, 0), (.1, 0), (.62, .25), (.68, .9), (.6, 1.55), (.1, 1.85), (0, 1.85)],
-          "red", n=8, scale=(.78, .42, 1))
-    box((0, 0, 1.86), (.92, .05, .16), "red", 0)
-    ball((0, -.24, .9), (.3, .1, .3), "yellow", n=7)
+    crisps()
 
 
 def roll():
@@ -97,18 +91,16 @@ def bread():
 
 
 def apple(c="red"):
-    ico((0, 0, 0), (.4, .4, .368), c, 1)
-    box((0, 0, .36), (.05, .05, .14), "woodD", 0)
+    crisp_apple(c)
 
 
 def cabbage():
-    ico((0, 0, 0), (.5, .5, .42), "lettuce", 2, .3, 1.1, seed=1)
+    head()
 
 
 def fish():
-    ball((0, 0, 0), (.42, 1, .24), "glazeL", n=8)
-    plate([(0, 0), (.45, .5), (-.45, .5)], .08, "glaze", (0, .8, 0), b=0)
-    ball((.3, -.7, .1), .1, "snow", n=6)
+    with at((0, 0, 0), (90, 0, 90)):
+        trout()
 
 
 # Broken rails have a continuous cross section through the bend.

@@ -6,8 +6,9 @@ Uses the Boss's Desk kit: 1 unit is 1 stud, Z up, front -Y.
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk"))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk")]
 from kit import *  # noqa: F403
+from stock import *  # noqa: F403
 
 UP = (90, 0, 0)
 LEVELS = (.7, 3.35, 6.0)       # where a board ends and goods begin, the generator uses the same numbers
@@ -172,18 +173,38 @@ def breads():
 
 def gap():
     """Sold out, apart from what nobody wanted."""
-    box((1.2, .2, .5), (.8, 1.2, 1.0), "tan", 0, (0, 0, 12))
-    lathe([(.33, 0), (.33, .94), (0, .94)], ["steel", "chrome"], (-1.6, -.2, .33), (0, 90, 25), 8), lathe([(.345, .16), (.345, .78)], "violet", (-1.6, -.2, .33), (0, 90, 25), 8)
-    box((-.2, -.5, .02), (.9, .6, .03), "paper", 0, (0, 0, 20))
+    with at((1.75, .15, 0), (0, 0, 14)):                                                  # a crushed box
+        rings = [[(x * w, y * d, z + (x * .12 if k == 2 else 0)) for x, y in ((-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5))] for k, (w, d, z) in enumerate(((.8, 1.2, 0), (.9, 1.3, .3), (.72, 1.12, .62), (.84, 1.24, .86)))]
+        loft(rings, "tan", 20)
+        plate([(-.4, -.6), (.4, -.6), (.3, -1.02), (-.36, -.98)], .03, "tan", (0, 0, .8), (-24, 0, 0), b=0)
+        box((0, -.63, .36), (.5, .03, .2), "paper", 0, (4, 0, 0))
+    with at((-1.95, -.25, .34), (0, 90, 25)):                                             # a dented can that rolled over
+        lathe([(0, 0), (.33, 0), (.33, .1), (.345, .14), (.29, .45), (.345, .78), (.33, .84), (.33, .94), (0, .94)],
+              ["chrome", "steel", "violet", "violet", "violet", "violet", "steel", "chrome"], n=10)
+    with at((-.05, -.1, 0), (0, 0, -6)):                                                  # the card
+        for s in (-1, 1):
+            plate([(-.78, 0), (.78, 0), (.78, .92), (-.78, .92)], .04, "cream", (0, s * .24 + .02, 0), (90 + s * 14, 0, 0), b=0)
+        with at((0, -.235, .02), (76, 0, 0)):
+            box((0, .76, .035), (1.56, .3, .03), "red", 0)
+            text("SOLD", (0, .47, .05), .32, "ink", (0, 0, 0), .015, fine=1), text("OUT", (0, .18, .05), .3, "red", (0, 0, 0), .015, fine=1)
+    sheet((.9, -.62, 0), .62, .36, "paper", 18, 2, "yellow", .06)
+    for x, y, w in ((-1.1, .45, .7), (.8, .5, .9), (-.75, .52, .4)):                       # where goods stood, the dust is missing
+        box((x, y, .006), (w, .5, .012), "stone", 0)
 
 
 def mess():
     """Somebody large went past."""
-    for i in range(5):
-        c = rnd.choice(("red", "teal", "yellow", "blue"))
-        with at((-2.1 + i * 1.05, rnd.uniform(-.3, .3), .39), (rnd.choice((90, 90, 74)), 0, rnd.uniform(-40, 40))):
-            box((0, 0, 0), (.78, .74, 1.5), c, 0), box((0, -.38, .2), (.6, .03, .5), "cream", 0)
-    box((.4, .3, 1.05), (.8, 1.4, .6), "orange", 0, (12, 9, 30))
+    for x, turn, c, mark in ((-1.75, 6, "red", "yellow"), (.3, -9, "teal", "orange")):    # two on their backs
+        with at((x, 0, .4), (0, 0, turn)), at((-.75, 0, 0), (0, 90, 0)):
+            carton(c, mark, 1.5)
+    with at((-.72, .1, 1.02), (0, 14, -24)), at((-.75, 0, 0), (0, 90, 0)):                # one slid on top
+        carton("yellow", "red", 1.5)
+    with at((2.05, .1, 0), (0, 0, 24)):
+        carton("blue", "yellow", 1.6)
+    r = random.Random(4)
+    for k in range(18):                                                                   # and the flakes
+        x = r.uniform(1.1, 2.6) if k < 11 else r.uniform(-.95, -.45)
+        cyl((x, r.uniform(-.8, -.35 if k < 11 else .4), .035 + .05 * (k % 3)), .085, .05, ("yellow", "orange", "crust")[k % 3], (r.uniform(-30, 30), r.uniform(-30, 30), 0), 0, 6)
 
 
 MODELS = {

@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 20 | 7.9 | 15 | 0 | 0 |
 | [Characters](#characters) | 73 | 8.2 | 71 | 0 | 0 |
-| [Models](#models) | 868 | 7.8 | 556 | 50 | 37 |
+| [Models](#models) | 868 | 7.9 | 556 | 0 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -149,37 +149,35 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 
 One table for each place. Models with the same mark share a row.
 
-### Smash
-
-Average 5.4 · [picture](../assets/previews/sheets/Smash.jpg). Loose goods and wrecks, angular on purpose because hundreds of them can lie around
-
-| Mark | Models |
-| ---: | --- |
-| **4** | One Apple, One Bag, One Cabbage, One Fish |
-| **5.5** | Chunk Beam, Chunk Board, Chunk Box, Chunk Crate, Chunk Glass, Chunk Panel, Chunk Plank, Chunk Post, Chunk Screen, Chunk Sheet, Chunk Tile, Chunk Wall A, Chunk Wall B, Chunk Wall C, One Bottle, One Bread, One Can, One Can 2, One Cereal, One Cereal 2, One Duck, One Jar, One Milk, One Roll, One Soap, Wreck Counter, Wreck Crate, Wreck Desk, Wreck Display, Wreck Freezer, Wreck Fridge, Wreck Locker, Wreck Pallet, Wreck Rack, Wreck Rubble, Wreck Shelf, Wreck Shelf Low, Wreck Till |
-| **7** | One Chair, One Trolley |
-
 ### Shop
 
-Average 6.5 · [picture](../assets/previews/sheets/Shop.jpg). Full shelves look good from a distance, simple from close by
+Average 6.7 · [picture](../assets/previews/sheets/Shop.jpg). Full shelves look good from a distance, simple from close by
 
 | Mark | Models |
 | ---: | --- |
-| **4** | Footprint |
-| **5** | Bones, Feed, Goods Gap, Goods Mess, Litter, Mop |
 | **6.5** | Arrow, Banner Fresh, Banner Run, Banner Sale, Basket, Baskets, Bin, Bunting, Can Spill, Cartons, Cold Rack, Cone, Cooler, Counter Bread, Counter Fish, Cubicle, Desk Manager, Display Boxes, Dock Gate, Drain, Duct, Edge Roof, Edge Wall, Exit Door, Exit Wide, Filing, Floor Line, Frame Door, Frame Wide, Freezer Peas, Freezer Pizza, Fridge Drinks, Fridge Meat, Glass Bits, Goods Bags A, Goods Bags B, Goods Bottles A, Goods Bottles B, Goods Bottles C, Goods Bread, Goods Cereal C, Goods Ducks, Goods Jars A, Goods Jars B, Goods Milk B, Goods Rolls, Goods Soap A, Goods Soap B, Hang Meat, High Window, Icon Aisles, Icon Bakery, Icon Butcher, Icon Checkouts, Icon Dock, Icon Freezers, Icon Produce, Icon Warehouse, Lamp Case, Lane Open, Lane Shut, Load Boxes, Load Crates, Load Drums, Load Sacks, Load Wrap, Lockers, Oven, Pallet Boxes, Pallet Jack, Pallet Wrap, Pillar, Rack, Server Rack, Shelf Broken, Shelf Low, Sign Frame, Sinks, Siren |
-| **7.5** | Desk Security, Display Bin, Display Cans, Generator, Goods Cans A, Goods Cans B, Goods Cereal A, Goods Cereal B, Goods Milk A, Lost Trolley, Safe, Shelf |
+| **7** | Footprint, Litter |
+| **7.5** | Bones, Desk Security, Display Bin, Display Cans, Feed, Generator, Goods Cans A, Goods Cans B, Goods Cereal A, Goods Cereal B, Goods Gap, Goods Mess, Goods Milk A, Lost Trolley, Mop, Safe, Shelf |
 | **–** | Spill, Staff Fridge, Stand Apples, Stand Bananas, Stand Cabbages, Stand Carrots, Stand Oranges, Stand Pumpkins, Switchgear, Table Break, Till, Trash Bags, Tray, Trolleys, Truss, Vending, Wall Board, Wall Bread, Wall Camera, Wall Clock, Wall Crates, Wall Days, Wall Extinguisher, Wall Fuses, Wall Grille, Wall Hose, Wall Knives, Wall Phone, Wall Pipes, Wall Poster Quiet, Wall Poster Sale, Wall Poster Staff, Wall Sweets, Wall Thermo, Wall Tools, Wall Trim, Wet Sign |
+
+### Smash
+
+Average 7.0 · [picture](../assets/previews/sheets/Smash.jpg). Loose goods and wrecks with worn surfaces, looked at in Studio; the outline stays simple because hundreds of them can lie around
+
+| Mark | Models |
+| ---: | --- |
+| **7** | Chunk Beam, Chunk Board, Chunk Box, Chunk Crate, Chunk Glass, Chunk Panel, Chunk Plank, Chunk Post, Chunk Screen, Chunk Sheet, Chunk Tile, Chunk Wall A, Chunk Wall B, Chunk Wall C, One Bottle, One Bread, One Cabbage, One Can, One Can 2, One Chair, One Duck, One Fish, One Jar, One Milk, One Roll, One Soap, One Trolley, Wreck Counter, Wreck Crate, Wreck Desk, Wreck Display, Wreck Freezer, Wreck Fridge, Wreck Locker, Wreck Pallet, Wreck Rack, Wreck Rubble, Wreck Shelf, Wreck Shelf Low, Wreck Till |
+| **7.5** | One Apple, One Bag, One Cereal, One Cereal 2 |
 
 ### Loot
 
-Average 7.1 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
+Average 7.3 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
 
 | Mark | Models |
 | ---: | --- |
-| **5** | Fish |
 | **6** | Meat, Pizza |
 | **7** | Beans, Cat Idol, Cheese, Egg, Mug |
+| **7.5** | Fish |
 | **8** | Briefcase, Cash, Parcel, Pineapple, Plush, Register |
 
 ### Capsule

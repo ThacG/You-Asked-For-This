@@ -2,8 +2,9 @@
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk"))
+sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "../shop"), os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk")]
 from kit import *  # noqa: F403
+from stock import *  # noqa: F403
 
 
 def beans():
@@ -24,14 +25,7 @@ def mug():
 
 
 def fish():
-    lathe([(0, -.95), (.12, -.85), (.26, -.5), (.33, 0), (.3, .4), (.18, .75), (.06, .9), (0, .92)], "glazeL", (0, 0, 0), (0, 90, 0), 12, scale=(1, .62, 1))
-    lathe([(0, -.86), (.12, -.75), (.22, -.45), (.26, 0), (.2, .4), (0, .7)], "snow", (0, 0, -.1), (0, 90, 0), 10, scale=(1, .6, 1))
-    for s in (-1, 1):
-        plate([(0, 0), (.42, .36 * s), (.34, .02 * s)], .07, "glaze", (.78, .035, 0), (90, 0, 0), b=.02, seg=1)
-        ball((-.6, s * .15, .1), (.12, .05, .12), "snow", n=10), ball((-.62, s * .195, .1), (.055, .03, .055), "ink", n=8)
-        box((-.56, s * .2, .24), (.22, .04, .05), "ink", 0, (0, 14, 0))                  # suspicious eyebrows
-        plate([(0, 0), (.3, -.12), (.26, .1)], .04, "glaze", (-.18, s * .2 + .02, -.05), (90, 0, 0), b=0)
-    plate([(-.35, 0), (.35, 0), (.2, .24), (-.1, .28)], .07, "glaze", (0, .035, .27), (90, 0, 0), b=.02, seg=1)
+    trout(brows=True)                                                                     # suspicious eyebrows
 
 
 def pizza():

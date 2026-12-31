@@ -418,13 +418,13 @@
    "mark": 6.5,
    "why": "full shelves look good from a distance, simple from close by",
    "but": {
-    "Footprint": 4.0,
-    "Bones": 5.0,
-    "Feed": 5.0,
-    "Litter": 5.0,
-    "GoodsGap": 5.0,
-    "GoodsMess": 5.0,
-    "Mop": 5.0,
+    "Footprint": 7.0,
+    "Bones": 7.5,
+    "Feed": 7.5,
+    "Litter": 7.0,
+    "GoodsGap": 7.5,
+    "GoodsMess": 7.5,
+    "Mop": 7.5,
     "Shelf": 7.5,
     "GoodsCansA": 7.5,
     "GoodsCansB": 7.5,
@@ -443,7 +443,7 @@
    "mark": 7,
    "why": "clear at a glance",
    "but": {
-    "Fish": 5.0,
+    "Fish": 7.5,
     "Pizza": 6.0,
     "Meat": 6.0,
     "Register": 8.0,
@@ -455,15 +455,17 @@
    }
   },
   "Smash": {
-   "mark": 5.5,
-   "why": "loose goods and wrecks, angular on purpose because hundreds of them can lie around",
+   "mark": 7.0,
+   "why": "loose goods and wrecks with worn surfaces, looked at in Studio; the outline stays simple because hundreds of them can lie around",
    "but": {
-    "OneApple": 4.0,
-    "OneCabbage": 4.0,
-    "OneFish": 4.0,
-    "OneBag": 4.0,
+    "OneApple": 7.5,
+    "OneCabbage": 7.0,
+    "OneFish": 7.0,
+    "OneBag": 7.5,
     "OneTrolley": 7.0,
-    "OneChair": 7.0
+    "OneChair": 7.0,
+    "OneCereal": 7.5,
+    "OneCereal2": 7.5
    }
   },
   "Capsule": {

@@ -5,8 +5,9 @@ Wall pieces have their back at y = 0, stay thinner than 1.4 and face -Y. Hanging
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk"))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "../boss_desk")]
 from kit import *  # noqa: F403
+from stock import *  # noqa: F403
 
 UP = (90, 0, 0)
 WALL = {"ground": 0, "reach": 2}
@@ -192,26 +193,54 @@ def wall_thermo():
 # --- on the floor -----------------------------------------------------------------------------------
 
 def feed():
-    """What the chicken comes for: a torn sack and a heap of corn. Marks a feeding place."""
-    lathe([(1.5, 0), (1.2, .12), (.7, .34), (0, .5)], "yellow", n=11)
-    with at((.75, .75, .5), (0, 0, 35)):
-        rbox((0, .5, -.45), (1.5, 1.9, .8), "tan", .3, .2, seg=2, bseg=1), box((0, .4, .36), (.9, .9, .04), "red", 0), plate([(-.7, 0), (.7, 0), (.4, .7), (0, .35), (-.5, .8)], .06, "cream", (0, -.6, -.1), (70, 0, 0), b=0)
-    for k in range(16):
-        a, r = k * 2.4, 1.3 + (k * 29 % 10) * .1
-        ball((cos(a) * r, sin(a) * r, .06), (.12, .09, .07), "yellow" if k % 3 else "orange", n=5)
+    """What the chicken comes for: a sack that fell over and a heap of corn. Marks a feeding place."""
+    with at((-.35, -.5, 0), (0, 0, 20)):
+        lathe([(1.55, 0), (1.35, .1), (.95, .3), (.5, .5), (0, .6)], "yellow", n=13, angle=70, scale=(1, .85, 1))
+    with at((.95, 1.05, .52), (0, 0, -38)):                                                # mouth of the sack towards -X
+        line = ((-1.15, .5, .44), (-1.02, .56, .48), (-.7, .47, .4), (-.2, .66, .5), (.5, .74, .52), (1.05, .62, .44), (1.25, .3, .2), (1.42, .34, .1))
+        rings = [[(x, w * cos(rad(30 * i)), h * sin(rad(30 * i)) * (.9 if sin(rad(30 * i)) < 0 else 1.05)) for i in range(12)] for x, w, h in line]
+        bands(rings, ["tan", "cream"], lambda k, i: 1 if k == 0 else 0, 60)
+        lathe([(0, 0), (.42, 0)], "ink", (-1.165, 0, 0), (0, -90, 0), 10), lathe([(.4, 0), (.3, .1), (0, .16)], "yellow", (-1.12, 0, -.08), (0, -90, 0), 10)
+        torus((-.7, 0, 0), .46, .05, "red", (0, 90, 0), 12, 5)
+        with at((.32, 0, .53), (4, 0, 90)):                                                # the label: a cob between two leaves
+            rbox((0, 0, 0), (1.06, .96, .05), "cream", .12, .015, seg=2, bseg=1)
+            ball((0, .05, .07), (.15, .32, .07), "yellow", n=8)
+            for s in (-1, 1):
+                plate([(0, -.34), (s * .3, -.08), (s * .22, .2), (s * .06, -.04)], .05, "leafB", (0, 0, .05), b=0)
+    r = random.Random(5)
+    for k in range(26):
+        a, d = r.uniform(0, 6.28), r.uniform(1.0, 2.05)
+        ico((-.35 + cos(a) * d, -.5 + sin(a) * d * .85, .06), (.11, .085, .07), "yellow" if k % 4 else "orange", 1, rot=(0, 0, r.uniform(0, 180)))
+    for k in range(14):
+        a, d = r.uniform(0, 6.28), r.uniform(.2, 1.0)
+        ico((-.35 + cos(a) * d, -.5 + sin(a) * d * .85, .57 - .36 * d), (.1, .08, .07), "orange" if k % 3 else "yellow", 1, rot=(0, 0, r.uniform(0, 180)))
 
 
 def bones():
-    """Somebody large had a roast, and even used a plate."""
-    for x, y, t, s in ((0, 0, 20, 1.1), (.6, .9, 80, .9), (-.9, .7, 140, .8)):
-        with at((x, y, .18), (0, 0, t), s):
-            cyl((0, 0, 0), .13, 1.7, "cream", (0, 90, 0), 0, 6)
-            for e in (-.9, .9):
-                for w in (-.14, .14):
-                    ball((e, w, 0), .2, "cream", n=6)
-    for k in range(4):
-        sweep([(-1.5 + k * .42, -1.4, .05), (-1.6 + k * .42, -1.1, .7 - k * .08), (-1.5 + k * .42, -.6, .85 - k * .1)], .07, "cream", 5)
-    lathe([(0, .06), (.7, .08), (1.05, .24), (1.05, .16), (.7, 0)], "ceramic", (1.6, -.8, .02), n=12)
+    """Somebody large had a roast, and even used a plate and a napkin."""
+    with at((-1.05, .75, .2), (0, 0, 24)):
+        bone(1.9, .16)
+    with at((-.75, 1.0, .5), (0, 8, -38)):
+        bone(1.5, .13)
+    with at((-1, -.95, 0), (0, 0, 8)):                                                    # half a rib cage, lying on its open side
+        sweep([(-1, 0, 1.02), (-.3, 0, 1.12), (.45, 0, 1.08), (1.05, 0, .92)], [.09, .11, .11, .07], "cream", 6)
+        for k in range(5):
+            x, w = -.85 + k * .42, (.62, .74, .78, .7, .54)[k]
+            box((x, 0, 1.2), (.14, .12, .2), "cream", .03, seg=1)
+            for s in (-1, 1):
+                sweep([(x, 0, 1.06), (x + .03, s * w * .7, .98), (x + .06, s * w, .5), (x + .02, s * w * .78, .07)], [.085, .075, .07, .05], "cream", 5)
+    with at((1.35, .1, 0)):
+        lathe([(0, .05), (.62, .06), (.72, .1), (1.12, .24), (1.16, .22), (1.1, .15), (.7, 0), (0, 0)], ["ceramic", "ceramic", "blue", "ceramic", "ceramic", "ceramic", "ceramic"], n=18)
+        ball((.05, .05, .09), (.42, .34, .035), "woodM", n=10)                             # what is left of the gravy
+        with at((-.05, .12, .24), (0, -6, 55)):                                           # a leg with one bite still on it
+            bone(1.15, .1), ball((.3, 0, .06), (.4, .27, .24), "crust", n=10), ball((.12, .12, .16), (.16, .12, .12), "woodL", n=7)
+    with at((1.5, -1.45, .03), (0, 0, -14)):                                              # napkin and fork
+        box((0, 0, .02), (1.1, .8, .05), "red", .015, (0, 0, 0), 1)
+        for k in range(3):
+            box((-.33 + k * .33, 0, .05), (.07, .8, .012), "cream", 0)
+        sweep([(-.62, .05, .12), (.2, .05, .1)], .045, "steel", 5), box((.32, .05, .1), (.26, .24, .05), "steel", .015, seg=1)
+        for y in (-.09, 0, .09):
+            box((.56, .05 + y, .11), (.28, .045, .04), "steel", 0)
     return {"ground": 0, "reach": 1}
 
 
