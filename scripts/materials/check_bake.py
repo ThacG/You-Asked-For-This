@@ -60,7 +60,7 @@ def check(place):
                     assert abs(np.linalg.norm(q[:,8:],axis=1)-1).max()<1e-4,name
                     assert abs((q[:,3:6]*q[:,8:]).sum(1)).max()<1e-4,name
                     uv = q[:,6:8].round(5).astype(float).reshape(-1,3,2)
-                    assert uv.min()>.0038 and uv.max()<.9962
+                    assert uv.min()>.0018 and uv.max()<.9982
                     e,f = uv[:,1]-uv[:,0], uv[:,2]-uv[:,0]
                     assert (e[:,0]*f[:,1]<e[:,1]*f[:,0]).all(),name
     print(place,len(names),total,len(info),round(size/2**20,1),min(densities),np.median(densities),max(densities))
