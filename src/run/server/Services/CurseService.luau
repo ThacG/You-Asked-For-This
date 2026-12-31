@@ -9,6 +9,7 @@ local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
 local Detention = require(script.Parent.Parent.Creatures.Detention)
 local Floor = require(script.Parent.Parent.Floor)
+local Homeward = require(script.Parent.Parent.Homeward)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local ProblemService = require(script.Parent.ProblemService)
 local SmashService = require(script.Parent.SmashService)
@@ -589,11 +590,23 @@ local function loot(id: number)
 	end
 end
 
+-- Monsters that put somebody down elsewhere let go of whoever is close to the capsule, and some of whoever has their arms full. The bite
+-- still hurts. See Homeward.
+local AWAY = { Abducted = Homeward.moves, Detained = Homeward.moves, Pawed = Homeward.grabs, Swallowed = Homeward.grabs, Tongued = Homeward.grabs } :: { [string]: (Homeward.Who) -> boolean }
+function CurseService.Spares(player: Player, why: string): boolean
+	local may, root = AWAY[why], Body.root(player)
+	if not may or not root then
+		return false
+	end
+	local x, z = CreatureService.Map(root.Position)
+	return not may(Homeward.of(player, root, x, z))
+end
+
 -- Somebody was hit, and survived it.
 function CurseService.Struck(player: Player, why: string)
 	local now = workspace:GetServerTimeNow()
 	local root = Body.root(player)
-	if not map or not root then
+	if not map or not root or CurseService.Spares(player, why) then
 		return
 	elseif why == "Frogged" then
 		player:SetAttribute("Frog", now + Kinds.Frog.lasts)
@@ -602,7 +615,7 @@ function CurseService.Struck(player: Player, why: string)
 		CreatureService.Feed()
 	elseif why == "Abducted" then
 		local spot = ProblemService.Elsewhere(root.Position)
-		if spot and not CapsuleService.Home(root.Position) then
+		if spot then
 			Body.unseat(player.Character :: Model)
 			;(player.Character :: Model):PivotTo(CFrame.new(spot.X, root.Position.Y + 0.2 + Floor.at(spot) - Floor.at(root.Position), spot.Z) * root.CFrame.Rotation)
 			root.AssemblyLinearVelocity = Vector3.zero
@@ -625,7 +638,7 @@ function CurseService.Struck(player: Player, why: string)
 	elseif why == "Tongued" then -- spat out behind the frog
 		local x, z = CreatureService.Map(root.Position)
 		local mind = CreatureService.Closest("Frog", x, z)
-		if mind and not CapsuleService.Home(root.Position) then
+		if mind then
 			local bx, bz = mind.x - math.sin(mind.yaw) * 5, mind.z - math.cos(mind.yaw) * 5
 			local back = if CreatureService.Free("Frog", mind.x, mind.z, bx, bz) then CreatureService.World(bx, bz) else nil -- or they stay where they are
 			if back then

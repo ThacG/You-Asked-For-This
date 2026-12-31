@@ -1055,7 +1055,7 @@ local function strike(player: Player, how: string, away: Vector3, share: number?
 		popped(player)
 	end
 	if humanoid.Health > 0 then
-		StateService.Tell(player, how, away)
+		StateService.Tell(player, if CurseService.Spares(player, how) then "LetGo" else how, away)
 		CurseService.Struck(player, how)
 	end
 end
@@ -1237,7 +1237,7 @@ local function crush(player: Player, damage: number, why: string, away: Vector3?
 			player:SetAttribute("SlowUntil", now + hurts.slow)
 		end
 		if humanoid.Health > 0 then
-			StateService.Tell(player, why, away)
+			StateService.Tell(player, if CurseService.Spares(player, why) then "LetGo" else why, away)
 			CurseService.Struck(player, why)
 		end
 	end

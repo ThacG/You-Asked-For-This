@@ -1010,6 +1010,12 @@ end)
 later("listens", function(test)
 	return test(load(maze), theatre)
 end)
+later("homeward", function(test) -- who may be moved by a problem or a monster, and somebody alone with SWAP on their way home
+	local Lands = load(`{SERVER}/Open/Lands.luau`)
+	return test(load(`{SERVER}/Homeward.luau`), load(`{SERVER}/Creatures/Grid.luau`), load(`{RUN}/Problems.luau`), load(`{RUN}/RunConfig.luau`), load(`{RUN}/Places.luau`), function(place: string): any
+		return if place == "Supermarket" then load(layout) elseif Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
+	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic" }, theatre)
+end)
 later("difficulty", function(test)
 	return test(node(RUN), node(SERVER))
 end)

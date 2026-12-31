@@ -8,6 +8,7 @@ local AilmentService = require(script.Parent.AilmentService)
 local Bonds = require(game:GetService("ReplicatedStorage").Run.Bonds)
 local Candles = require(game:GetService("ReplicatedStorage").Run.Candles)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
+local Homeward = require(script.Parent.Parent.Homeward)
 local StorageService = require(script.Parent.StorageService)
 local Ledger = require(script.Parent.Parent.Ledger)
 local SmashService = require(script.Parent.SmashService)
@@ -33,6 +34,7 @@ local fallen: { [Player]: number } = {}
 local gilded: { [Player]: { [number]: boolean } } = {}
 local statues: { [Player]: boolean } = {}
 local sheet: any -- the map as a grid, for the doorways
+local home: { [number]: number }? -- how far it is on foot to the capsule, for the swap of a single player
 -- Lag: where everybody and everything was. Sneeze: how long until each one's next. Red: who was honked at in this red.
 local past: { [any]: { any } } = {}
 local noses: { [Player]: { left: number, tickled: boolean } } = {}
@@ -119,7 +121,7 @@ function ProblemService.Unload()
 	table.clear(noses)
 	table.clear(honked)
 	sneezed = 0
-	job, sheet = nil, nil
+	job, sheet, home = nil, nil, nil
 end
 
 -- spots: free places on the floor, in map space.
@@ -211,7 +213,7 @@ function acts.Freeze(now, _, _, first)
 	end
 end
 
--- A free place far away from whatever hunts, from the capsule and from here.
+-- A free place far away from whatever hunts, from the capsule and from here. Ask Homeward.moves before anybody is put there.
 local function elsewhere(now: Job, from: Vector3): Vector3?
 	local best, most = nil, -math.huge
 	local hunters = CreatureService.Hunters()
@@ -232,33 +234,6 @@ end
 
 function ProblemService.Elsewhere(from: Vector3): Vector3?
 	return if job then elsewhere(job, from) else nil
-end
-
-function acts.Swap(now, _, _, first)
-	if not first then
-		return
-	end
-	local list, places = {}, {}
-	for _, one in outside() do
-		if not CapsuleService.Home(one.root.Position) and not one.player:GetAttribute("Passage") then -- nobody is taken from the capsule or its door
-			table.insert(list, one)
-		end
-	end
-	for i, one in list do
-		places[i] = (one.player.Character :: Model):GetPivot()
-	end
-	local order = Problems.swap(#list)
-	for i, one in list do
-		local to = places[order[i]]
-		if #list == 1 then
-			local spot = elsewhere(now, one.root.Position)
-			to = if spot then CFrame.new(spot.X, one.root.Position.Y + Floor.at(spot) - Floor.at(one.root.Position), spot.Z) * one.root.CFrame.Rotation else to
-		end
-		Body.unseat(one.player.Character :: Model)
-		;(one.player.Character :: Model):PivotTo(to)
-		one.root.AssemblyLinearVelocity = Vector3.zero
-		StateService.Tell(one.player, "Swapped")
-	end
 end
 
 -- A gust takes whatever is light with it.
@@ -628,6 +603,47 @@ local function grid(now: Job): Grid.Floor?
 	return sheet
 end
 
+-- May this player suddenly stand somewhere else? See Homeward.
+local function movable(player: Player, root: BasePart): boolean
+	local x, z = toMap(root.Position)
+	return Homeward.moves(Homeward.of(player, root, x, z))
+end
+
+-- Whoever may be moved trades places with the others. The last one left only gets a short hop, never away from the capsule.
+function acts.Swap(now, _, _, first)
+	if not first then
+		return
+	end
+	local list, places = {}, {}
+	for _, one in outside() do
+		local character = loose(one.player)
+		if character and movable(one.player, one.root) and not one.player:GetAttribute("Passage") then
+			table.insert(list, one)
+			table.insert(places, character:GetPivot())
+		end
+	end
+	local order = Problems.swap(#list)
+	for i, one in list do
+		local to = places[order[i]]
+		if #list == 1 then
+			local floor = grid(now)
+			local x, z = toMap(one.root.Position)
+			home = home or floor and Homeward.map(floor)
+			local spot = if floor and home and not Floor.up(one.root.Position) then Homeward.hop(floor, home, { x = x, z = z }, now.random, CreatureService.Hunters()) else nil
+			if not spot then
+				return
+			end
+			local at = now.map.place(Vector3.new(spot.x, 0, spot.z)).Position
+			local up = Floor.at(at + Vector3.yAxis * 3) - Floor.at(one.root.Position)
+			to = CFrame.new(at.X, one.root.Position.Y + up + 0.2, at.Z) * one.root.CFrame.Rotation
+		end
+		Body.unseat(one.player.Character :: Model)
+		;(one.player.Character :: Model):PivotTo(to)
+		one.root.AssemblyLinearVelocity = Vector3.zero
+		StateService.Tell(one.player, "Swapped")
+	end
+end
+
 local function stays(now: Job, player: Player, root: BasePart): boolean -- in a doorway, or crouched
 	if player:GetAttribute("Gait") == "Sneak" then
 		return true
@@ -770,7 +786,8 @@ function steady.Lag(_, clock)
 	end
 end
 
--- Everybody, monsters too, stands where they were. Nothing anybody holds or anything on the floor changes.
+-- Everybody, monsters too, stands where they were. Nothing on the floor changes. Whoever is close to the capsule or has their arms full
+-- keeps the way they have made.
 function acts.Lag(now, clock, _, first)
 	if not first then
 		return
@@ -779,7 +796,7 @@ function acts.Lag(now, clock, _, first)
 	for _, player in Players:GetPlayers() do
 		local character, root = loose(player)
 		local was = past[player] and Problems.recall(past[player], back)
-		if character and root and was and was.character == character and not CapsuleService.Contains(root.Position) and not CapsuleService.Contains(was.at.Position) then
+		if character and root and was and was.character == character and movable(player, root) and not CapsuleService.Contains(root.Position) and not CapsuleService.Contains(was.at.Position) then
 			local x, z = toMap(was.at.Position)
 			if not floor or Grid.open(floor, x, z) then
 				character:PivotTo(was.at)
