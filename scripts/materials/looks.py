@@ -144,6 +144,8 @@ RULES = [
     ("Shop", "LoadSacks", "cream tan", "sack"),
     ("Shop", "Bunting|Banner.*", "@paint", "canvas"),
     ("Shop", "LoadBoxes|PalletBoxes|GoodsCereal.*|Cartons|DisplayBoxes", "tan cream crust @paint", "paper"),
+    ("Shop", ".*", "@stone", "paint"),
+    ("Shop", "Lockers|Filing|GoodsGap", "tan", "paper"),
     ("Shop", "EdgeWall|DockGate", "@stone", "concrete"),
     ("Smash", "ChunkWall.*|ChunkTile|WreckRubble", "@stone", "concrete"),
     ("Smash", "OneBread|OneCabbage|OneApple|OneFish", "@paint @leaf crust", "food"),

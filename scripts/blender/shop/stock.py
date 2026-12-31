@@ -113,10 +113,12 @@ def head(seed=3):
     cyl((0, 0, -.42), .13, .12, "cream", b=0, n=7)
 
 
-def crisps(c="red", mark="yellow"):
-    """A blown-up bag of crisps with crimped ends."""
+def crisps(c="red", mark="yellow", shelf=False):
+    """A blown-up bag of crisps with crimped ends. shelf: only ever seen from the front, so it costs a third."""
     line = ((.1, .52, .025), (.24, .53, .12), (.55, .5, .23), (.95, .49, .27), (1.35, .5, .22), (1.64, .53, .11), (1.78, .52, .025))
-    n = 14
+    n = 10 if shelf else 14
+    if shelf:
+        line = line[:1] + line[2:5] + line[6:]
     rings = []
     for k, (z, w, d) in enumerate(line):
         ring = []
@@ -125,15 +127,18 @@ def crisps(c="red", mark="yellow"):
             x, y = cos(a), sin(a)
             ring.append((w * math.copysign(abs(x) ** .8, x), d * math.copysign(abs(y) ** .9, y) * (1 + .1 * ((i + k) % 2) * (d < .2)), z))
         rings.append(ring)
-    bands(rings, [c, mark], lambda k, i: 1 if k in (2,) else 0, 50)
+    bands(rings, [c, mark], lambda k, i: 1 if k == (1 if shelf else 2) else 0, 50)
     for z, s in ((.05, -1), (1.84, 1)):
-        for k in range(8):                                                                # the crimp
+        for k in range(0 if shelf else 8):                                                # the crimp
             box((-.455 + k * .13, 0, z), (.13, .05 if k % 2 else .085, .14), "steel" if k % 2 else "chrome", 0)
-    for s in (-1, 1):
+        if shelf:
+            box((0, 0, z), (1.04, .07, .14), "chrome", 0)
+    for s in (-1,) if shelf else (-1, 1):
         with at((0, s * .235, 1.18), (80, 0, 0 if s < 0 else 180)):
-            star = [(cos(rad(a * 18)) * (.33 if a % 2 else .4), sin(rad(a * 18)) * (.25 if a % 2 else .31)) for a in range(20)]
+            m = 7 if shelf else 10
+            star = [(cos(rad(a * 180 / m)) * (.33 if a % 2 else .4), sin(rad(a * 180 / m)) * (.25 if a % 2 else .31)) for a in range(2 * m)]
             plate(star, .05, "cream", b=0)
-            sweep([(-.2, -.02, .06), (-.08, .05, .1), (.07, -.02, .07), (.2, .06, .1)], .075, mark, 6)          # one golden crisp
+            sweep([(-.2, -.02, .06), (-.08, .05, .1), (.07, -.02, .07), (.2, .06, .1)], .075, "crust" if shelf else mark, 5 if shelf else 6)          # one golden crisp
         with at((0, s * .27, .74), (90, 0, 0 if s < 0 else 180)):
             for k, w in enumerate((.15, .1, .17)):
                 box((-.2 + k * .2, 0, 0), (w, .14, .03), "ink", 0)

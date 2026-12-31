@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 20 | 7.9 | 15 | 0 | 0 |
 | [Characters](#characters) | 73 | 8.2 | 71 | 0 | 0 |
-| [Models](#models) | 868 | 7.9 | 556 | 0 | 37 |
+| [Models](#models) | 868 | 8.1 | 570 | 0 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -149,17 +149,6 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 
 One table for each place. Models with the same mark share a row.
 
-### Shop
-
-Average 6.7 · [picture](../assets/previews/sheets/Shop.jpg). Full shelves look good from a distance, simple from close by
-
-| Mark | Models |
-| ---: | --- |
-| **6.5** | Arrow, Banner Fresh, Banner Run, Banner Sale, Basket, Baskets, Bin, Bunting, Can Spill, Cartons, Cold Rack, Cone, Cooler, Counter Bread, Counter Fish, Cubicle, Desk Manager, Display Boxes, Dock Gate, Drain, Duct, Edge Roof, Edge Wall, Exit Door, Exit Wide, Filing, Floor Line, Frame Door, Frame Wide, Freezer Peas, Freezer Pizza, Fridge Drinks, Fridge Meat, Glass Bits, Goods Bags A, Goods Bags B, Goods Bottles A, Goods Bottles B, Goods Bottles C, Goods Bread, Goods Cereal C, Goods Ducks, Goods Jars A, Goods Jars B, Goods Milk B, Goods Rolls, Goods Soap A, Goods Soap B, Hang Meat, High Window, Icon Aisles, Icon Bakery, Icon Butcher, Icon Checkouts, Icon Dock, Icon Freezers, Icon Produce, Icon Warehouse, Lamp Case, Lane Open, Lane Shut, Load Boxes, Load Crates, Load Drums, Load Sacks, Load Wrap, Lockers, Oven, Pallet Boxes, Pallet Jack, Pallet Wrap, Pillar, Rack, Server Rack, Shelf Broken, Shelf Low, Sign Frame, Sinks, Siren |
-| **7** | Footprint, Litter |
-| **7.5** | Bones, Desk Security, Display Bin, Display Cans, Feed, Generator, Goods Cans A, Goods Cans B, Goods Cereal A, Goods Cereal B, Goods Gap, Goods Mess, Goods Milk A, Lost Trolley, Mop, Safe, Shelf |
-| **–** | Spill, Staff Fridge, Stand Apples, Stand Bananas, Stand Cabbages, Stand Carrots, Stand Oranges, Stand Pumpkins, Switchgear, Table Break, Till, Trash Bags, Tray, Trolleys, Truss, Vending, Wall Board, Wall Bread, Wall Camera, Wall Clock, Wall Crates, Wall Days, Wall Extinguisher, Wall Fuses, Wall Grille, Wall Hose, Wall Knives, Wall Phone, Wall Pipes, Wall Poster Quiet, Wall Poster Sale, Wall Poster Staff, Wall Sweets, Wall Thermo, Wall Tools, Wall Trim, Wet Sign |
-
 ### Smash
 
 Average 7.0 · [picture](../assets/previews/sheets/Smash.jpg). Loose goods and wrecks with worn surfaces, looked at in Studio; the outline stays simple because hundreds of them can lie around
@@ -169,43 +158,27 @@ Average 7.0 · [picture](../assets/previews/sheets/Smash.jpg). Loose goods and w
 | **7** | Chunk Beam, Chunk Board, Chunk Box, Chunk Crate, Chunk Glass, Chunk Panel, Chunk Plank, Chunk Post, Chunk Screen, Chunk Sheet, Chunk Tile, Chunk Wall A, Chunk Wall B, Chunk Wall C, One Bottle, One Bread, One Cabbage, One Can, One Can 2, One Chair, One Duck, One Fish, One Jar, One Milk, One Roll, One Soap, One Trolley, Wreck Counter, Wreck Crate, Wreck Desk, Wreck Display, Wreck Freezer, Wreck Fridge, Wreck Locker, Wreck Pallet, Wreck Rack, Wreck Rubble, Wreck Shelf, Wreck Shelf Low, Wreck Till |
 | **7.5** | One Apple, One Bag, One Cereal, One Cereal 2 |
 
+### Shop
+
+Average 7.4 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on 31 December with worn surfaces: every shelf and fitting is clear at a glance, the goods stay simple from close by
+
+| Mark | Models |
+| ---: | --- |
+| **7** | Drain, Edge Roof, Edge Wall, Floor Line, Footprint, Litter, Sign Frame |
+| **7.4** | Arrow, Banner Fresh, Banner Run, Banner Sale, Basket, Baskets, Bin, Bunting, Can Spill, Cartons, Cold Rack, Cone, Cooler, Counter Bread, Counter Fish, Cubicle, Desk Manager, Display Boxes, Dock Gate, Duct, Exit Door, Exit Wide, Frame Door, Frame Wide, Freezer Peas, Freezer Pizza, Fridge Drinks, Fridge Meat, Goods Bottles A, Goods Bottles B, Goods Bottles C, Goods Bread, Goods Ducks, Goods Jars A, Goods Jars B, Goods Milk B, Goods Rolls, Goods Soap A, Goods Soap B, Hang Meat, High Window, Icon Aisles, Icon Bakery, Icon Butcher, Icon Checkouts, Icon Dock, Icon Freezers, Icon Produce, Icon Warehouse, Lamp Case, Lane Open, Lane Shut, Load Boxes, Load Crates, Load Drums, Load Sacks, Load Wrap, Oven, Pallet Boxes, Pallet Jack, Pallet Wrap, Pillar, Rack, Server Rack, Shelf Broken, Shelf Low, Sinks, Siren |
+| **7.5** | Bones, Desk Security, Display Bin, Display Cans, Feed, Generator, Goods Cans A, Goods Cans B, Goods Gap, Goods Mess, Goods Milk A, Lost Trolley, Mop, Safe, Shelf |
+| **7.7** | Filing, Glass Bits, Goods Bags A, Goods Bags B, Goods Cereal A, Goods Cereal B, Goods Cereal C, Lockers |
+| **–** | Spill, Staff Fridge, Stand Apples, Stand Bananas, Stand Cabbages, Stand Carrots, Stand Oranges, Stand Pumpkins, Switchgear, Table Break, Till, Trash Bags, Tray, Trolleys, Truss, Vending, Wall Board, Wall Bread, Wall Camera, Wall Clock, Wall Crates, Wall Days, Wall Extinguisher, Wall Fuses, Wall Grille, Wall Hose, Wall Knives, Wall Phone, Wall Pipes, Wall Poster Quiet, Wall Poster Sale, Wall Poster Staff, Wall Sweets, Wall Thermo, Wall Tools, Wall Trim, Wet Sign |
+
 ### Loot
 
-Average 7.3 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
+Average 7.5 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
 
 | Mark | Models |
 | ---: | --- |
-| **6** | Meat, Pizza |
-| **7** | Beans, Cat Idol, Cheese, Egg, Mug |
+| **7** | Beans, Cat Idol, Cheese, Egg, Meat, Mug, Pizza |
 | **7.5** | Fish |
 | **8** | Briefcase, Cash, Parcel, Pineapple, Plush, Register |
-
-### Capsule
-
-Average 7.4 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and metal since 31 December, inside and outside
-
-| Mark | Models |
-| ---: | --- |
-| **6** | Cap Ceiling, Cap Floor, Hull Clock, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape |
-| **8** | Cap Back, Cap Cargo, Cap Console, Cap Door, Cap Front, Cap Locker, Cap Seat, Cap Side L, Cap Side R, Hull Door, Top Clock, Top Globe, Top Lunchbox, Top Stapler, Top Tape |
-
-### Hospital
-
-Average 7.5 · [picture](../assets/previews/sheets/Hospital.jpg). Clean and friendly, soft wear, everything belongs together. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **6** | Clinic Poster, Eye Chart, Glove Boxes, Soap Box, Wall Monitor |
-| **8** | Call Button, Clinic Counter, Clinic Desk, Drip Stand, Instrument Cart, Med Cabinet, Med Shelf, Plant Cast, Scanner, Surgery Lamp, Surgery Table, Waiting Bench, Ward Bed, Ward Curtain, Wheelchair |
-
-### Station
-
-Average 7.6 · [picture](../assets/previews/sheets/Station.jpg). One style, scuffed panels. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **6** | Station Screen, Station Sign, Station Vent |
-| **8** | Cargo Crate, Cryo Pod, Galley Unit, Holo Table, Lab Tank, Pipe Bank, Plant Rack, Reactor, Sleep Pod, Station Console, Station Kit, Station Port, Station Stool, Suit Locker |
 
 ### Office
 
@@ -215,6 +188,16 @@ Average 7.7 · [picture](../assets/previews/sheets/Office.jpg). Wood, worn metal
 | ---: | --- |
 | **7** | Copier, Office Chair, Office Desk, One Binder, One Folder, One Paper, Water Cooler, Wreck Office Counter, Wreck Office Desk, Wreck Table |
 | **8** | Cubicle Wall, File Boxes, Filing Cabinet, Filing Row, Meeting Table, Office Counter, Office Desk Bare, Office Plant, Office Rack, One Keyboard, One Mug, One Stapler, Waiting Chair, Wall Clock, Wall Notice, Wall Phone, Wall Socket, Wall Vent, Wet Spot Sign, Wreck Boxes, Wreck Cabinet, Wreck Copier, Wreck Cubicle, Wreck Filing, Wreck Rack IT |
+
+### Capsule
+
+Average 7.8 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and metal since 31 December, inside and outside
+
+| Mark | Models |
+| ---: | --- |
+| **7.3** | Hull Clock, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape |
+| **7.5** | Cap Ceiling, Cap Floor |
+| **8** | Cap Back, Cap Cargo, Cap Console, Cap Door, Cap Front, Cap Locker, Cap Seat, Cap Side L, Cap Side R, Hull Door, Top Clock, Top Globe, Top Lunchbox, Top Stapler, Top Tape |
 
 ### Items
 
@@ -230,25 +213,21 @@ Average 7.8
 | **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud |
 | **8.4** | Circus Treasure |
 
-### School
+### Hospital
 
-Average 7.8 · [picture](../assets/previews/sheets/School.jpg). Wood grain, scuffed lockers, clear and friendly. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **6** | Coat Hooks, Hall Poster, School Clock |
-| **8** | School Lockers, Skeleton, Trophy Case |
-| **8.2** | Ball Cart, Book Shelf, Canteen Counter, Canteen Table, Chalk Board, Fire Alarm, Globe, Lab Table, Paper Stars, Pupil Desk, School Bell, School Chair, School Locker, Teacher Desk |
-
-### Prison
-
-Average 7.9 · [picture](../assets/previews/sheets/Prison.jpg). Worn steel, wooden crates, good small jokes. Looked at again on 31 December with worn surfaces
+Average 8.0 · [picture](../assets/previews/sheets/Hospital.jpg). Clean and friendly, soft wear, everything belongs together. Looked at again on 31 December with worn surfaces
 
 | Mark | Models |
 | ---: | --- |
-| **6** | Height Chart, Rules Board, Tally Marks |
-| **8** | Cell Toilet, Laundry Machine, Weight Bench |
-| **8.3** | Barrier, Bunk Bed, Cell Lever, Guard Desk, Laundry Cart, Mess Counter, Mess Table, Prison Locker, Prison Lockers, Search Light, Siren Light, Stool Bolted, Visit Booth, Wall Camera, Warehouse Crates |
+| **8** | Call Button, Clinic Counter, Clinic Desk, Clinic Poster, Drip Stand, Eye Chart, Glove Boxes, Instrument Cart, Med Cabinet, Med Shelf, Plant Cast, Scanner, Soap Box, Surgery Lamp, Surgery Table, Waiting Bench, Wall Monitor, Ward Bed, Ward Curtain, Wheelchair |
+
+### Station
+
+Average 8.0 · [picture](../assets/previews/sheets/Station.jpg). One style, scuffed panels. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Cargo Crate, Cryo Pod, Galley Unit, Holo Table, Lab Tank, Pipe Bank, Plant Rack, Reactor, Sleep Pod, Station Console, Station Kit, Station Port, Station Screen, Station Sign, Station Stool, Station Vent, Suit Locker |
 
 ### Finds
 
@@ -265,6 +244,15 @@ Average 8.1
 | **8.3** | Find Laundry Chute, Find Actual Exit, Find Tea Leaves, Find Office Party, Task Clock |
 | **8.5** | Find Star Radar |
 | **8.9** | Task Bench |
+
+### School
+
+Average 8.1 · [picture](../assets/previews/sheets/School.jpg). Wood grain, scuffed lockers, clear and friendly. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Coat Hooks, Hall Poster, School Clock, School Lockers, Skeleton, Trophy Case |
+| **8.2** | Ball Cart, Book Shelf, Canteen Counter, Canteen Table, Chalk Board, Fire Alarm, Globe, Lab Table, Paper Stars, Pupil Desk, School Bell, School Chair, School Locker, Teacher Desk |
 
 ### Arctic
 
@@ -312,6 +300,15 @@ Average 8.2
 | **8.5** | Pinata Stand |
 | **8.6** | Pinata Llama, Heat Lamp Stand |
 | **8.7** | Rainbow Machine |
+
+### Prison
+
+Average 8.2 · [picture](../assets/previews/sheets/Prison.jpg). Worn steel, wooden crates, good small jokes. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Cell Toilet, Height Chart, Laundry Machine, Rules Board, Tally Marks, Weight Bench |
+| **8.3** | Barrier, Bunk Bed, Cell Lever, Guard Desk, Laundry Cart, Mess Counter, Mess Table, Prison Locker, Prison Lockers, Search Light, Siren Light, Stool Bolted, Visit Booth, Wall Camera, Warehouse Crates |
 
 ### Cavern
 

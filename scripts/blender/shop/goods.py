@@ -72,9 +72,15 @@ def cereal(colours, mark):
                 continue
             h, c = rnd.uniform(1.6, 2.05), colours[i // 3 % len(colours)]
             with at((-2.25 + i * .9, rnd.uniform(-.06, .06), 0), (0, 0, rnd.uniform(-4, 4))):
-                box((0, 0, h / 2), (.78, 1.5, h), c, 0)
-                box((0, -.76, h * .62), (.62, .03, h * .36), "cream", 0), cyl((0, -.78, h * .34), .2, .03, mark, UP, 0, 8)
-                box((0, -.77, h * .12), (.62, .03, .12), "ink", 0)
+                box((0, 0, h / 2), (.78, 1.5, h), c, .03, seg=1)
+                with at((0, -.75, 0), UP):                                             # a bowl of something round under a name
+                    plate([(-.36, .12), (.36, .12), (.36, h * .5), (.12, h * .58), (-.14, h * .5), (-.36, h * .57)], .014, "cream", b=0)
+                    box((0, h * .78, .01), (.62, h * .17, .03), mark, 0, (0, 0, 5))
+                    for k, w in enumerate((.13, .08, .15)):
+                        box((-.17 + k * .17, h * .78 - .015 + k * .015, .03), (w, .1, .02), "cream", 0, (0, 0, 5))
+                    plate([(-.27, h * .33), (-.17, .24), (.17, .24), (.27, h * .33)], .04, "white" if c == "blue" else "blue", b=0)
+                    for x, y in ((-.17, .37), (.01, .41), (.18, .365)):
+                        cyl((x, h * y, .035), .085, .05, mark, b=0, n=6)
     return make
 
 
@@ -117,8 +123,7 @@ def bags(colours):
         for i in range(5):
             c = colours[i % len(colours)]
             with at((-2.2 + i * 1.1, rnd.uniform(-.2, .1), 0), (rnd.uniform(-10, -3), rnd.uniform(-7, 7), 0)):
-                lathe([(.1, 0), (.62, .25), (.68, .9), (.6, 1.55), (.1, 1.85)], c, n=8, scale=(.78, .42, 1))
-                box((0, 0, 1.86), (.92, .05, .16), c, 0), ball((0, -.24, .9), (.3, .1, .3), "yellow", n=8)
+                crisps(c, "yellow" if c != "yellow" else "red", True)
     return make
 
 

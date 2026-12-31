@@ -259,12 +259,21 @@ def can_spill():
 
 
 def glass_bits():
-    """A broken bottle in its own puddle."""
-    plate([(cos(a * .6) * (1.4 + .3 * sin(a * 2.3)), sin(a * .6) * (1.2 + .3 * cos(a * 1.7))) for a in range(10)], .03, "violet", (0, 0, .02), b=0)
+    """A jar of pickles that did not make it, in its own puddle."""
+    plate([(cos(a * .6) * (1.4 + .3 * sin(a * 2.3)), sin(a * .6) * (1.2 + .3 * cos(a * 1.7))) for a in range(10)], .04, "lettuce", (0, 0, .01), b=.015, seg=1)
     for k in range(9):
         a = k * 2.4
-        plate([(0, 0), (.34, .06), (.12, .3)], .05, "green", (cos(a) * k * .16, sin(a) * k * .16, .06), (rnd.uniform(-20, 20), 0, k * 70), b=0)
-    lathe([(0, 0), (.32, 0), (.32, .5), (.28, .62)], "green", (.5, .3, .05), n=9)
+        plate([(0, 0), (.36, .05), (.3, .2), (.1, .32)], .04, "glazeL", (cos(a) * k * .17, sin(a) * k * .17, .06), (rnd.uniform(-20, 20), 0, k * 70), b=0)
+    with at((.45, .25, .05)):                                                              # the bottom half, broken in points
+        n, r = 12, .46
+        rings = [[(r * s * cos(rad(30 * i)), r * s * sin(rad(30 * i)), z + (tip * (.12, .34, .2, .05)[i % 4])) for i in range(n)] for s, z, tip in ((.9, 0, 0), (1, .08, 0), (1, .34, 1), (.9, .34, 1), (.88, .12, 0))]
+        bands(rings, ["glazeL"], lambda k, i: 0, 40)
+        box((0, -.47, .24), (.4, .03, .22), "cream", 0)
+    with at((-.75, -.5, .2), (90, 0, 25)):                                                 # the lid, still on its neck
+        lathe([(0, .16), (.42, .16), (.44, .1), (.44, -.08), (.38, -.1)], "red", n=12), lathe([(.37, -.1), (.36, -.24), (.3, -.2)], "glazeL", n=12)
+    for x, y, t in ((-.35, .55, 20), (.1, -.65, 100), (1.05, -.25, 64)):                     # gherkins
+        with at((x, y, .13), (0, 0, t)):
+            sweep([(-.3, 0, 0), (-.16, .03, .02), (.14, .02, .02), (.3, -.04, 0)], [.05, .11, .11, .05], "leafA", 7)
     return {"ground": 0, "reach": .5}
 
 
