@@ -753,6 +753,13 @@ function StorageService.Return(id: number, at: Vector3)
 	end
 end
 
+-- Something slides it across the floor and has moved its model already.
+function StorageService.Moved(id: number, at: CFrame)
+	if floor[id] then
+		floor[id] = at
+	end
+end
+
 function StorageService.Eat(id: number)
 	local item = Ledger.ruin(ledger, id)
 	if item then

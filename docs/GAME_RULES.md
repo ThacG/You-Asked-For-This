@@ -52,7 +52,7 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 
 ## Things to fetch that are different
 
-- **Balloon:** whoever holds it jumps higher and falls slowly. A hit, a knock-down or letting go while running pops it loudly, and the next one floats up far away.
+- **Balloon:** whoever holds it jumps higher and falls slowly. A hit or a knock-down pops it loudly, and the next one floats up far away.
 - **Football:** nobody can carry it. Kick it with the button or by walking into it, all the way into the capsule. Monsters hear the kicks, and a ball with no way home returns to its start.
 - **Magnet:** loose metal loot slides towards whoever holds it, and light metal furniture rattles. Nobody is ever pushed or trapped.
 

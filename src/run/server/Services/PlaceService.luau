@@ -205,6 +205,11 @@ local function pull(now: Job, shift: number, player: Player?): boolean
 		end
 	end
 	if not now.gates[shift] then
+		local pet = CreatureService.Look() -- the thing to catch would be stuck in it
+		if pet and math.abs(pet.x - rect.x) < rect.w / 2 + 2 and math.abs(pet.z - rect.z) < rect.d / 2 + 2 then
+			tell("Blocked")
+			return false
+		end
 		for _, other in Players:GetPlayers() do
 			local root = Body.root(other)
 			if root then

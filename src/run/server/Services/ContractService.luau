@@ -213,8 +213,8 @@ function ContractService.PutDown(player: Player): boolean
 		return ObjectiveService.PutDown(player)
 	end
 	local root = Body.root(player)
-	if habit() == "Lifts" and (not root or (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude > Lifting.Run) then
-		pop() -- dropped from a run
+	if habit() == "Lifts" and not root then
+		pop()
 		return true
 	end
 	place(nil, if root then root.CFrame * CFrame.new(0, 0, -1.5) else last[player.UserId].at)
@@ -327,7 +327,7 @@ local function took()
 		CreatureService.Caught()
 		CreatureService.Held(false)
 		for _, other in if ObjectiveService.Id() == "Catch" then Players:GetPlayers() else {} do
-			StateService.Tell(other, "JobDone")
+			StateService.Tell(other, "KickedOff")
 		end
 	end
 end
@@ -387,10 +387,13 @@ local function roll(crew: { Player }, now: number)
 	local dt = math.clamp(now - rolledAt, 0, 0.2)
 	rolledAt = now
 	local body = bird and bird.PrimaryPart
+	local prompt = if body then body:FindFirstChild("Catch") :: ProximityPrompt? else nil
 	if not kickable() or not body then
+		if prompt and prompt.ActionText == "Kick" then -- nothing left to kick it for
+			prompt.Enabled = false
+		end
 		return
 	end
-	local prompt = body:FindFirstChild("Catch") :: ProximityPrompt?
 	if prompt then
 		prompt.Enabled, prompt.ActionText, prompt.HoldDuration = true, "Kick", 0
 	end
@@ -847,7 +850,7 @@ end
 -- The target itself did something to somebody.
 local function trick(player: Player, damage: number, why: string, away: Vector3?): boolean
 	local now, humanoid = workspace:GetServerTimeNow(), Body.humanoid(player)
-	if not ContractService.IsOpen() or not humanoid or humanoid.Health <= 0 then
+	if not ContractService.IsOpen() or not humanoid or humanoid.Health <= 0 or CurseService.Safe(player) then
 		return false
 	end
 	if now - (hitAt[player] or 0) >= RunConfig.HitRest then

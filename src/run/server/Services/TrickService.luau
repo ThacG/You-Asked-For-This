@@ -506,6 +506,7 @@ function carried.Pulls(now, clock, _, root, dt)
 			local to = part.Position + (world(now, nx, nz) - world(now, x, z)) * Vector3.new(1, 0, 1)
 			local rise = Floor.at(to) - Floor.at(part.Position) -- hills
 			part.CFrame = part.CFrame.Rotation + to + Vector3.yAxis * rise
+			StorageService.Moved(one.id, part.CFrame) -- it can be picked up on the way
 			now.pulled[one.id] = held or { part = part }
 			moving = true
 		elseif held then

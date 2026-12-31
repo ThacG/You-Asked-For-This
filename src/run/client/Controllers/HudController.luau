@@ -17,6 +17,7 @@ local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
 local Objectives = require(ReplicatedStorage.Run:WaitForChild("Objectives"))
 local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
+local Tricks = require(ReplicatedStorage.Run:WaitForChild("Tricks"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
 
@@ -173,17 +174,22 @@ local function goalText(phase: string, sheet: any): (string, string)
 			local me = State.me()
 			local target, where = RunText.name(sheet.spec.target):upper(), State.get("Target")
 			local news = surpriseText(math.floor(workspace:GetServerTimeNow() / 8))
-			if where == "Floor" then
+			local rolls = Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Ball" -- nobody can carry it
+			if where == "Floor" and rolls then
+				return `KICK THE {target} HOME`, if news then news else "All the way into the capsule. Kicks are loud."
+			elseif where == "Floor" then
 				return `PICK UP THE {target}`, `It is on the floor. No {RunText.name(sheet.spec.target):lower()}, no pay.`
 			elseif where == "Carried" then
-				return `{target} TO THE CAPSULE`, if news then news elseif Players.LocalPlayer:GetAttribute("Carrying") == sheet.spec.target then "It is heavy, and everything can hear it." else "Cover whoever carries it."
+				return `{target} TO THE CAPSULE`, if news then news elseif Players.LocalPlayer:GetAttribute("Carrying") == sheet.spec.target then (if sheet.spec.target == "Balloon" then "Jump high, fall slowly, and let nothing hit you." else "It is heavy, and everything can hear it.") else "Cover whoever carries it."
 			elseif State.get("Soon") then
 				return "DOORS CLOSING", if me and me.aboard then "You are aboard" else "Run to the capsule!"
 			end
 			return "BACK TO THE CAPSULE", if news then news elseif me and me.aboard then leaving() else "Grab more loot, or go inside"
 		end
 		local row, task = Objectives.row(sheet.task), State.list("Task")
-		if task and task.stage == "Carry" then
+		if task and task.stage == "Carry" and Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Ball" then
+			return `KICK THE {RunText.name(sheet.spec.target):upper()} HOME`, "The marker shows where. Walk into it."
+		elseif task and task.stage == "Carry" then
 			return `PICK UP THE {RunText.name(sheet.spec.target):upper()}`, "The marker shows where. Use both arms."
 		end
 		local turn = math.floor(workspace:GetServerTimeNow() / 8) -- today's problems and ordinary tips take turns

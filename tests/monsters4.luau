@@ -137,6 +137,15 @@ return function(part: string, Layout: any, creatures: any, theatre: any?, Blanks
 			end
 			check(`map {seed}: the circle is far from the capsule`, spot and Brain.away(spot, { x = 0, z = 0 }) >= math.min(Detention.Safe, furthest * 0.7))
 		end
+		local road = Detention.spot({ { x = 0, z = 100 }, { x = 0, z = 140 } }, { x = 0, z = 90 }, function(_, z)
+			return z == 100
+		end)
+		check("nobody sits on a road", road ~= nil and road.z == 140)
+		check("a road is better than nothing", Detention.spot({ { x = 0, z = 100 } }, { x = 0, z = 90 }, function()
+			return true
+		end) ~= nil)
+		local home = Detention.home({ { x = 0, z = 10 }, { x = 0, z = 60 }, { x = 0, z = 300 } })
+		check("let out late, they stand close to the capsule", home ~= nil and home.z == 60)
 		check("no rooms, no detention", Detention.spot({}, { x = 0, z = 0 }) == nil)
 	end
 
@@ -331,8 +340,8 @@ return function(part: string, Layout: any, creatures: any, theatre: any?, Blanks
 			return player.Character.PrimaryPart, humanoid
 		end
 		for _, player in { ann, bob } do
-			local _, humanoid = body(player)
-			humanoid.JumpHeight = 7
+			local root, humanoid = body(player)
+			humanoid.JumpHeight, humanoid.HipHeight, root.Size = 7, 2, V.new(2, 2, 1)
 		end
 		local function detain(player)
 			Curse.Struck(player, "Detained")

@@ -85,7 +85,10 @@ return function(tools: any): { [string]: any }
 					tools.pull(now, 1)
 				end
 				now.map.folder:SetAttribute("GateFalls", nil)
-				now.map.folder:SetAttribute("GateGone", true)
+				local raised = now.map.folder:FindFirstChild("GateRaised") -- nothing holds it up there any more
+				if raised then
+					raised:Destroy()
+				end
 				for i, spot in now.spots do
 					if spot.at.kind == "Lever" then
 						tools.rest(now, i, math.huge)
@@ -97,8 +100,9 @@ return function(tools: any): { [string]: any }
 			now.falls = now.falls or later(now)
 			if now.gates[1] then
 				return
-			elseif clock >= now.falls and tools.pull(now, 1) then
-				now.falls, now.warned = later(now), false
+			elseif clock >= now.falls then
+				-- With somebody right under it, it holds once more. It never comes down without having creaked.
+				now.falls, now.warned = if tools.pull(now, 1) then later(now) else clock + now.row.warn, false
 				now.map.folder:SetAttribute("GateFalls", nil)
 			elseif not now.warned and clock >= now.falls - now.row.warn then
 				now.warned = true

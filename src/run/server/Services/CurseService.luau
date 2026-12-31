@@ -15,6 +15,7 @@ local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local StrikeService = require(script.Parent.StrikeService)
+local Town = require(script.Parent.Parent.Open.Town)
 
 local CurseService = {}
 
@@ -80,7 +81,10 @@ local function detain(player: Player)
 		return
 	end
 	local x, z = CreatureService.Map(root.Position)
-	local spot = Detention.spot(CreatureService.Rooms("Teacher"), { x = x, z = z })
+	local town = map.plan and map.plan.town
+	local spot = Detention.spot(CreatureService.Rooms("Teacher"), { x = x, z = z }, if town then function(roomX, roomZ)
+		return Town.road(town, roomX, roomZ)
+	end else nil)
 	if not spot then
 		return
 	end
@@ -89,7 +93,7 @@ local function detain(player: Player)
 	end
 	local ground = map.place(Vector3.new(spot.x, 0, spot.z)).Position
 	local floor = Floor.at(ground + Vector3.yAxis * 3)
-	local at = CFrame.new(ground.X, floor + root.Position.Y - Floor.at(root.Position), ground.Z) * root.CFrame.Rotation
+	local at = CFrame.new(ground.X, floor + humanoid.HipHeight + root.Size.Y / 2, ground.Z) * root.CFrame.Rotation
 	Body.unseat(player.Character :: Model)
 	;(player.Character :: Model):PivotTo(at)
 	root.AssemblyLinearVelocity = Vector3.zero
@@ -126,7 +130,14 @@ local function sit(now: number)
 		if not root then
 			release(player)
 		elseif Detention.over(pupil.kept, now, helpers(player), shuts) then
+			local late = shuts and shuts - now < Detention.Spare - 2 -- somebody pressed the green button
+			local near = if late then Detention.home(CreatureService.Rooms("Teacher")) else nil
 			release(player, "Released")
+			if near then
+				local ground = map.place(Vector3.new(near.x, 0, near.z)).Position
+				local humanoid = Body.humanoid(player)
+				;(player.Character :: Model):PivotTo(CFrame.new(ground.X, Floor.at(ground + Vector3.yAxis * 3) + (if humanoid then humanoid.HipHeight else 2) + root.Size.Y / 2, ground.Z) * root.CFrame.Rotation)
+			end
 		else
 			player:SetAttribute("Detention", pupil.kept.over)
 			if (root.Position - pupil.at.Position).Magnitude > 2 then -- something moved them. Detention is here

@@ -5,7 +5,6 @@ local Lifting = {}
 
 Lifting.Jump = 13 -- studs, against 7.2 without it
 Lifting.Fall = 12 -- the fastest its holder comes down, in studs per second
-Lifting.Run = 18 -- letting go of it faster than this is dropping it from a run, and that pops it
 Lifting.Away = 60 -- the next one floats up at least this far from the pop, if the map allows it
 Lifting.Loud = 130 -- a pop is heard by everything
 

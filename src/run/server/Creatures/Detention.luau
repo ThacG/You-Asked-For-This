@@ -8,6 +8,7 @@ local Detention = {}
 Detention.Long, Detention.Alone = 25, 12 -- seconds with somebody who can come, and with nobody
 Detention.Reach = 10 -- how close whoever signs has to stand
 Detention.Spare = 20 -- seconds before closing at which everybody is let out
+Detention.Near = 50 -- how far from the capsule somebody is put down who gets out in the last moment
 Detention.Safe = 70 -- the chalk circle is at least this far from the capsule, where there is room for that
 
 export type Kept = { at: number, over: number }
@@ -39,8 +40,18 @@ function Detention.signs(helper: any, pupil: any, gap: number, helperKept: boole
 end
 
 -- Where the chalk circle goes: a room well away from the capsule, and of those the one closest to where it happened, so that a friend can
--- get there. rooms: places somebody can stand, in map space. Nothing if there are no rooms.
-function Detention.spot(rooms: { { x: number, z: number } }, from: { x: number, z: number }): { x: number, z: number }?
+-- get there. rooms: places somebody can stand, in map space. bad: where nobody may sit, such as in the middle of a road. Nothing if there
+-- are no rooms.
+function Detention.spot(all: { { x: number, z: number } }, from: { x: number, z: number }, bad: ((number, number) -> boolean)?): { x: number, z: number }?
+	local rooms = {}
+	for _, room in all do
+		if not bad or not bad(room.x, room.z) then
+			table.insert(rooms, room)
+		end
+	end
+	if #rooms == 0 then
+		rooms = all
+	end
 	local furthest = 0
 	for _, room in rooms do
 		furthest = math.max(furthest, Brain.away(room, { x = 0, z = 0 }))
@@ -54,6 +65,18 @@ function Detention.spot(rooms: { { x: number, z: number } }, from: { x: number, 
 		end
 	end
 	return best or rooms[1]
+end
+
+-- Somebody opened the way home early and the doors shut in a moment. Whoever is let out now stands where the capsule can still be reached.
+function Detention.home(rooms: { { x: number, z: number } }): { x: number, z: number }?
+	local best, close = nil, math.huge
+	for _, room in rooms do
+		local gap = math.abs(Brain.away(room, { x = 0, z = 0 }) - Detention.Near)
+		if gap < close then
+			best, close = room, gap
+		end
+	end
+	return best
 end
 
 return Detention

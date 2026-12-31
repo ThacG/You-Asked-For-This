@@ -149,6 +149,7 @@ RunText.Notices = {
 	LeftOutside = { "LEFT OUTSIDE", "You woke up in your seat, empty-handed.", "warn" },
 	JobDone = { "CAUGHT", "Carry it to the capsule. It will not shut up.", "warn" },
 	TargetDown = { "IT IS ON THE FLOOR", "Somebody pick it up. It is worth your pay.", "warn" },
+	KickedOff = { "IT ROLLS", "Now kick it all the way into the capsule.", "warn" },
 	Delivered = { "JOB DONE", "It is aboard. Leave with the green button, or get more loot.", "good" },
 	TaskStep = { "WELL DONE", "That makes %s. Head office ticks a box.", "good" },
 	BringFirst = { "EMPTY HANDS", "Bring something. The marker shows where.", "info" },
@@ -431,7 +432,7 @@ RunText.TargetTips = {
 	Sock = { "Look away and it is somewhere else.", "One of you keeps eyes on it.", "It hides and says nothing.", "Soon out of breath." },
 	Homework = { "It finds you. Then it slows you down.", "Near it everybody gets tired and slow.", "One carries, the others keep away.", "Stand still and it comes closer." },
 	Fish = { "Every 8 seconds it jumps where you look.", "Look at the capsule and it jumps in.", "Chase it once, then grab it.", "It rests for long. Take your time." },
-	Balloon = { "Holding it, you jump high and fall slowly.", "Anything that hits you pops it.", "Walk before you let go of it.", "A new one floats up far away after a pop." },
+	Balloon = { "Holding it, you jump high and fall slowly.", "Anything that hits you pops it.", "Let go of it and it waits for you.", "A new one floats up far away after a pop." },
 	Football = { "Nobody can carry it. Kick it home.", "Walk into it or press the button.", "Stuck in a corner? Wait, then kick again.", "Monsters hear every kick." },
 	Magnet = { "Metal loot slides towards whoever holds it.", "Metal chairs rattle. That is loud.", "Pick up what it brings you.", "Soon out of breath." },
 } :: { [string]: { string } }

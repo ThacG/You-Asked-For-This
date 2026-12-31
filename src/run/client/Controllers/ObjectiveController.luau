@@ -12,6 +12,7 @@ local Client = script.Parent.Parent
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Objectives = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Objectives"))
+local Tricks = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Tricks"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -73,7 +74,7 @@ local function burden(list: { Goal })
 		for _, item in if map then map:GetChildren() else {} do
 			if item:IsA("Model") and item.Name == sheet.spec.target and item:GetAttribute("Creature") and not item:GetAttribute("Fake") and item.PrimaryPart then
 				local at = item.PrimaryPart.Position
-				table.insert(list, { x = at.X, y = at.Y + 2, z = at.Z, l = "Target" })
+				table.insert(list, { x = at.X, y = at.Y + 2, z = at.Z, l = if Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Ball" then "Ball" else "Target" })
 				return
 			end
 		end
