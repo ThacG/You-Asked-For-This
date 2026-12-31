@@ -9,7 +9,6 @@ import re
 import sys
 
 from upload import FOLDERS, ROOT, book, sha, staged
-from waiting import REMADE
 from studio_folder import textures
 
 SWAP = """local A, Http = game:GetService("AssetService"), game:GetService("HttpService")
@@ -87,10 +86,6 @@ def main():
             if kind == "Image" and f.parent.name != "doubleg_loading":          # those are in Loading/Art.luau, which comes first
                 where = f.parent.relative_to(textures(FOLDERS[0]).parent).as_posix()
                 pictures[f.name if where == FOLDERS[0] else f"{where}/{f.name}"] = row["id"]
-    old = ROOT / "src/common/shared/Published.luau"
-    for name, number in re.findall(r'\["([^"]+)"\] = (\d+),', old.read_text(encoding="utf-8") if old.exists() else ""):
-        if re.search(REMADE, name):                                                       # made again, the new one is not allowed yet
-            pictures.setdefault(name, int(number))
     packed = ROOT / "assets/published_sounds.json"
     packs = json.loads(packed.read_text(encoding="utf-8")) if packed.exists() else {"packs": {}, "sounds": {}}
     heard = {n: (packs["packs"][s["pack"]], s["from"], s["to"]) for n, s in packs["sounds"].items() if packs["packs"].get(s["pack"])}

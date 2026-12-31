@@ -297,12 +297,19 @@ def refused(place):
     return {n: w for n in sorted(names) for s, _, w, _ in [state(place, n)] if s != "PASS"}
 
 
+HALLS = {"Prison": "PrisonHall", "School": "SchoolHall", "Station": "StationHall", "Hospital": "HospitalHall", "Mansion": "Manor"}
+
+
 def hold():
     """Writes down which places nobody can be sent to yet."""
     places = re.search(r"Contract\.places = \{(.+?)\}", (ROOT/"src/shared/Contract.lua").read_text(encoding="utf-8")).group(1)
-    out = [p for p in re.findall(r'"(\w+)"', places) if (p not in OLDER or book(p)) and (not book(p) or state(p, "map")[0] != "PASS")]
     sys.path.insert(0, str(ROOT/"scripts/publish"))
     import waiting                                                  # passed or not, their models are not on Roblox yet
+    out = []
+    for p in re.findall(r'"(\w+)"', places):
+        name = waiting.BOOKS.get(p) or HALLS.get(p, p)             # the book of a place has the name of its models
+        if (p not in OLDER or book(name)) and (not book(name) or state(name, "map")[0] != "PASS"):
+            out.append(p)
     kinds = {"Place": sorted({*out, *waiting.PLACES}), "Monster": waiting.MONSTERS, "Target": waiting.TARGETS, "Objective": waiting.OBJECTIVES}
     rows = ", ".join(f"{k} = {{ " + ", ".join(f'"{n}"' for n in v) + " }" for k, v in kinds.items())
     text = "--!strict\n-- Written by scripts/quality/gate.py, never by hand. These have not passed the quality gate or are not uploaded yet, so only Studio offers them.\nreturn { " + rows + " } :: { [string]: { string } }\n"
@@ -339,7 +346,8 @@ def check(place=None):
         bad += sounds.check()
     held = hold()
     print("Kept out of the game:", ", ".join(held) or "nothing")
-    print("Never rated, older than the gate:", ", ".join(sorted(p for p in OLDER if not book(p))))
+    import waiting
+    print("Never rated, older than the gate:", ", ".join(sorted(p for p in OLDER if not book(waiting.BOOKS.get(p) or HALLS.get(p, p)))) or "nothing")
     return bad
 
 

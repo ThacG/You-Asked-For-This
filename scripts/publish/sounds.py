@@ -40,14 +40,17 @@ def files():
         found = sorted((LOCAL / where).glob("*.mp3"))
         bad = sounds.refused(found) if not prefix else {}
         for f in found:
-            if f.stem not in bad:
-                yield prefix + f.stem, f, where
+            yield prefix + f.stem, f, where, f.stem in bad
 
 
 def pack():
     b, todo = book(), []
     now = {}
-    for name, f, where in files():
+    for name, f, where, bad in files():
+        if bad:                                                      # never sent up, but an older version that is online stays instead of silence
+            if name in b["sounds"]:
+                now[name] = b["sounds"][name]["sha"]
+            continue
         s = hashlib.sha1(f.read_bytes()).hexdigest()[:16]
         now[name] = s
         if b["sounds"].get(name, {}).get("sha") != s:
