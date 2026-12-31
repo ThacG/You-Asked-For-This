@@ -125,9 +125,10 @@ return function(maze: any, Halls: any, Furniture: any, Gadgets: any, seeds: numb
 			check("the grand stair goes down one stud at a time", not last or (high <= last and last - high <= 1))
 			last = high
 		end
-		check("the grand stair goes from the gallery over the landing to the floor", last == (if u == 0 then 0 else Halls.Grand.landing + 1))
+		check("the grand stair goes from the gallery over the landing to the floor", last == (if u == 0 then 0 else Halls.Grand.landing))
 	end
-	check("the side flights start a step above the landing", Halls.height(8, Halls.Grand.split - 0.1, "Mansion") - Halls.height(6, Halls.Grand.split - 0.1, "Mansion") == 1)
+	check("the side flights start a step above the landing", Halls.height(8, Halls.Grand.turn - 0.1, "Mansion") - Halls.height(6, Halls.Grand.turn - 0.1, "Mansion") == 1)
+	check("the landing is wide enough in front to turn", Halls.height(12, Halls.Grand.turn + 0.1, "Mansion") == 6 and Halls.height(12, Halls.Grand.split - 0.1, "Mansion") == 6 and Halls.Grand.split - Halls.Grand.turn >= 4)
 	check("the other halls have no grand stair", Halls.height(0, 20, "Hospital") == 0 and Halls.height(0, 20) == 0)
 
 	-- The chandelier lands over the stair and breaks nothing of it

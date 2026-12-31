@@ -175,12 +175,12 @@ stand("WheelBed", 5, 11, 6, "Firm", "Cloth", "E8EEF0", { { 0, 2.5, 0, 5, 1.5, 11
 stand("FloorSign", 8, 1, 10, "Light", "Wood", "F3EBC8")
 
 do -- the double staircase of the mansion, see Halls.Grand. Its middle lies 22.85 from the back wall.
-	local steps = { { 0, 3, -6.925, 14, 6, 12.15 } } -- the landing under the clock
+	local steps = { { 0, 3, -6.925, 14, 6, 12.15 }, { -12, 3, -2.85, 10, 6, 4 }, { 12, 3, -2.85, 10, 6, 4 } } -- the landing under the clock, wide in front so that people can turn
 	for i = 1, 6 do
 		local high, deep, up = 7 - i, 13.85 / 6, 6 + i
 		table.insert(steps, { 0, high / 2, -0.85 + (i - 0.5) * deep, 14, high, deep })
 		for _, x in { -12, 12 } do -- on up to the gallery, one on each side
-			table.insert(steps, { x, up / 2, -0.85 - (i - 0.5) * 2.025, 10, up, 2.025 })
+			table.insert(steps, { x, up / 2, -4.85 - (i - 0.5) * 8.15 / 6, 10, up, 8.15 / 6 })
 		end
 	end
 	stand("GrandStair", 34, 26, 14, "Fixed", "Wood", "6B4226", steps) -- Fixed: nothing small that falls on it breaks it

@@ -16,7 +16,7 @@ Halls.Reach = 9 -- how close a prompt is used
 Halls.Patience = 0.6 -- between two presses by the same player
 -- The double staircase of the mansion, in front of the middle of the gallery: one flight up to a landing, then two on to the gallery.
 -- split: v where the flights part, front: v of the lowest step
-Halls.Grand = { wide = 34, middle = 14, landing = 6, split = 22, front = Halls.Front + 26 }
+Halls.Grand = { wide = 34, middle = 14, landing = 6, split = 22, turn = 18, front = Halls.Front + 26 }
 
 -- A piece: { kind, u, v, quarter turns (0 faces the front) }. All of them are placed, none is left to chance.
 local function mirrored(list: { { any } }, kind: string, u: number, v: number, turn: number?)
@@ -183,7 +183,7 @@ function Halls.height(u: number, v: number, id: string?): number
 		if side <= grand.middle / 2 then
 			return if v <= grand.split then half else math.clamp(math.ceil((grand.front - v) / ((grand.front - grand.split) / half)), 1, half)
 		end
-		return if v <= grand.split then half + math.clamp(math.ceil((grand.split - v) / ((grand.split - Halls.Front) / half)), 1, half) else 0
+		return if v > grand.split then 0 elseif v > grand.turn then half else half + math.clamp(math.ceil((grand.turn - v) / ((grand.turn - Halls.Front) / half)), 1, half)
 	elseif v <= Halls.Front + Halls.Run and math.abs(side - Halls.StairAt) <= Halls.Wide / 2 then
 		return math.clamp(math.ceil((Halls.Front + Halls.Run - v) / (Halls.Run / Halls.Gallery)), 1, Halls.Gallery)
 	end
