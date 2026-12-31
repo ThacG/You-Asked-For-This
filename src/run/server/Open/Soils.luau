@@ -37,6 +37,9 @@ Soils.List = {
 	FarmTrack = { slot = 48, base = Enum.Material.Mud, variant = "FarmTrack", plain = Enum.Material.Ground, color = "A8814F", tint = "FFFFFF" },
 	Snowfield = { slot = 51, base = Enum.Material.Snow, variant = "Snowfield", plain = Enum.Material.Snow, color = "DCE9F4", tint = "FFFFFF" },
 	PackedSnow = { slot = 52, base = Enum.Material.Glacier, variant = "PackedSnow", plain = Enum.Material.Snow, color = "B8CBDD", tint = "FFFFFF" },
+	FairGrass = { slot = 54, base = Enum.Material.LeafyGrass, variant = "FairGrass", plain = Enum.Material.LeafyGrass, color = "7C9A4E", tint = "FFFFFF" }, -- mown, so nothing stands up in it
+	FairPath = { slot = 55, base = Enum.Material.WoodPlanks, variant = "FairPath", plain = Enum.Material.WoodPlanks, color = "A87950", tint = "FFFFFF" },
+	Sawdust = { slot = 56, base = Enum.Material.Ground, variant = "Sawdust", plain = Enum.Material.Ground, color = "D0A266", tint = "FFFFFF" },
 	LakeBed = { slot = 53, base = Enum.Material.Rock, variant = "LakeBed", plain = Enum.Material.Rock, color = "24405A", tint = "FFFFFF" },
 } :: { [string]: Soil }
 
@@ -48,7 +51,7 @@ Soils.Land = {
 	Desert = { rest = "Dune", zones = { Canyon = "RedSand", Ruins = "Paving", Market = "Paving", Oasis = "Clay", Bones = "Clay", Cacti = "Clay" }, path = "Track", edge = "RedSand" },
 	Graveyard = { rest = "ChurchLawn", bare = true, zones = { Rows = "DryLawn", Family = "DryLawn", Chapel = "GravePath", Plot = "GraveEarth", Angels = "GravePath" }, path = "GravePath", edge = "DryLawn" },
 	Arctic = { rest = "Snowfield", bare = true, zones = { Village = "PackedSnow", Workshop = "PackedSnow", Yard = "PackedSnow", Station = "PackedSnow", Lake = "LakeBed" }, path = "PackedSnow", edge = "Snowfield" },
-	Circus = { rest = "FarmMeadow", bare = true, zones = { Top = "BeachSand", Midway = "Boardwalk", Camp = "Trail", Parking = "Trail" }, path = "Boardwalk", edge = "FarmMeadow" },
+	Circus = { rest = "FairGrass", bare = true, zones = { Top = "Sawdust", Camp = "Trail", Parking = "Trail" }, path = "FairPath", edge = "FairGrass" },
 	Farm = { rest = "FarmMeadow", bare = true, zones = { Corn = "CornEarth", Maze = "CornEarth", Pigs = "CornEarth", Pumpkins = "CornEarth", Barn = "FarmTrack" }, path = "FarmTrack", edge = "FarmMeadow" },
 	Castle = { rest = "CastleYard", bare = true, zones = { Entrance = "Moss", Bank = "Moss", Keep = "CastlePaving", Market = "CastlePaving", Forge = "CastlePaving" }, path = "CastlePaving", edge = "Moss", water = "Stream" },
 	City = { rest = "Courtyard", zones = { Entrance = "TownSquare", Fountain = "TownSquare", Cinema = "TownSquare" }, path = "TownSquare", edge = "Courtyard" }, -- the streets are parts, see Maps/Streets

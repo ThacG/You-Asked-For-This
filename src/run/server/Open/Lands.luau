@@ -244,7 +244,7 @@ Lands.List = {
 		},
 		cover = { StripedFence = 4, SpottedCar = 1, PopcornWagon = 2, CandyFlossCart = 1, TallPine = 2 },
 		clutter = { BalloonCrate = 3, StarDrum = 3, JugglingPile = 3, BerryBush = 1 },
-		litter = { DryGrass = 2 }, thick = 3, dense = { 1.6, 1.1 },
+		litter = { FernPatch = 1 }, thick = 2, dense = { 1.6, 1.1 },
 		edge = { "ForestCliffA", "ForestCliffB" }, foot = { "TallPine", "StripedFence", "TallPine" }, rows = 2, rocks = 0.25, reach = 18,
 		ground = { swell = 1, long = 110, ripple = 0.05, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},

@@ -18,7 +18,8 @@ FOUR = ("Body", "Head", "Lids", "Tail", "TailTip", "PawFL", "PawFR", "PawBL", "P
 BIRD = ("Body", "Head", "Jaw", "Lids", "WingL", "WingR", "LegL", "LegR")
 PERSON = ("Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR", "ShinL", "ShinR")
 # Where the shared eyes and arms go on each thing: eye height and front, arm side, height and front. The numbers of PetArt.luau.
-THINGS = {"Pizza": (2.85, .2, .9), "Burger": (2.85, 1.38, 1.4), "Donut": (3.47, .55, 1.4, 2.5), "Banana": (2.75, .86, .62), "Taco": (2.3, .6, 1.3, 1.9),
+THINGS = {"Balloon": (2.75, .86, 1.2), "Football": (2.75, .86, 1.2), "Magnet": (2.87, .8, 1.2),
+          "Pizza": (2.85, .2, .9), "Burger": (2.85, 1.38, 1.4), "Donut": (3.47, .55, 1.4, 2.5), "Banana": (2.75, .86, .62), "Taco": (2.3, .6, 1.3, 1.9),
           "Cake": (2.2, .98, 1.1), "IceCream": (3.1, 1.05, 1), "Cheese": (2.22, .78, 1.25), "Coffee": (2.75, .95, 1), "Phone": (2.75, .3, 1.05),
           "Toilet": (3.3, -.3, 1, 2.6, -.7), "Money": (2.65, 1, 1.3), "Diamond": (2.7, 1.4, 1.4, 2.6), "Sock": (2.75, .72, .75), "Homework": (2.7, .52, 1.15), "Fish": (2.85, 1.1, 1.05)}
 PEOPLE = ("Alien", "Bear", "Brainrot", "Devil", "Gorilla", "Mummy", "Ninja", "Werewolf", "Witch", "Wizard", "Yeti", "Zombie")
@@ -31,6 +32,8 @@ OPEN = {"Dog": (.8, 3.45, 2.3), "Pig": (.5, 3, 2.34), "Rabbit": (.9, 2.94, 2.12)
 def parts(name):
     """[(piece, matrix, offset)] in studs, Z up, front -Y."""
     I = np.eye(3)
+    if name in ("Teacher", "Scarecrow", "Crow"):
+        return [(name+"_"+k, I, (0, 0, 0)) for k in (("Body", "WingL", "WingR") if name == "Crow" else PERSON)]
     if name in THINGS:
         eye, front, side, high, ahead = (*THINGS[name], 2.3, 0)[:5] if len(THINGS[name]) == 3 else (*THINGS[name], 0)[:5]
         look = (0, 1-front, eye-2.6)

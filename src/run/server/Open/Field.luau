@@ -703,7 +703,7 @@ local function litter(random: Random, land: Lands.Land, board: Board, yard: Yard
 		table.insert(roofs, { x = home.x, z = home.z, w = 40, d = 40 })
 	end
 	for _, piece in yard.pieces do
-		if piece.kind == "Chapel" or piece.kind == "Keep" then
+		if piece.kind == "Chapel" or piece.kind == "Keep" or piece.kind == "CircusTent" then
 			local row = Furniture.List[piece.kind]
 			local turned = math.abs(math.sin(piece.turn)) > 0.5
 			table.insert(roofs, { x = piece.x, z = piece.z, w = if turned then row.d else row.w, d = if turned then row.w else row.d })

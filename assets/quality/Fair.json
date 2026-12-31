@@ -1,0 +1,817 @@
+{
+ "models": {
+  "CircusTent": {
+   "class": "hero",
+   "most": 20000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.0,
+    0.0,
+    0.38281,
+    0.43056
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "rounded rectangle instead of a round tent; entrance is a plain rectangle under a gold arch with small curtains; guy ropes hang steeply with small pegs; 75 deep instead of 72"
+     ],
+     "stamp": "fd15975eb89e"
+    }
+   ]
+  },
+  "FerrisWheel": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.36328,
+    0.01389,
+    0.56641,
+    0.43056
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "gondolas look small and sit between two rims, busier than the picture; foot blocks and step plainer"
+     ],
+     "stamp": "ed1f2e91c2ae"
+    }
+   ]
+  },
+  "BigWheelRim": {
+   "class": "small",
+   "most": 5000,
+   "hangs": true,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.375,
+    0.02083,
+    0.5625,
+    0.33333
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "two rims instead of one, joint blocks plain"
+     ],
+     "stamp": "573703a63f94"
+    }
+   ]
+  },
+  "WheelGondola": {
+   "class": "small",
+   "most": 800,
+   "hangs": true,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.39062,
+    0.07639,
+    0.43359,
+    0.16667
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "open posts without windows or door panel, roof flatter than the picture"
+     ],
+     "stamp": "ce28c00462c9"
+    }
+   ]
+  },
+  "Carousel": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.58203,
+    0.03472,
+    0.78906,
+    0.43056
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "crown boards are zigzag without the gold scrolls; low floor instead of the raised drum, as required"
+     ],
+     "stamp": "695d6e84ab14"
+    }
+   ]
+  },
+  "CarouselRide": {
+   "class": "small",
+   "most": 6000,
+   "hangs": true,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.58594,
+    0.24306,
+    0.78516,
+    0.43056
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "horses are faceted, legs thin"
+     ],
+     "stamp": "158f77774bbf"
+    }
+   ]
+  },
+  "CaravanRed": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.15234,
+    0.45139,
+    0.27344,
+    0.70139
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "longer and lower than the picture (collider); no stairs, half wheels, scrolls simpler, no smoke"
+     ],
+     "stamp": "48c8f838d5d6"
+    }
+   ]
+  },
+  "CaravanGreen": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.27344,
+    0.51389,
+    0.37891,
+    0.70139
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "longer and lower than the picture (collider); no stairs, half wheels, scrolls simpler"
+     ],
+     "stamp": "34e773948752"
+    }
+   ]
+  },
+  "CaravanBlue": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.37891,
+    0.51389,
+    0.48438,
+    0.70139
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "side with door faces front where the picture shows it at the end; no scroll with star"
+     ],
+     "stamp": "f17a2cac7911"
+    }
+   ]
+  },
+  "CircusGate": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.00391,
+    0.46528,
+    0.14844,
+    0.70139
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "arch flatter and crest simpler than the picture; gates stand straight instead of angled"
+     ],
+     "stamp": "c99b00cdd323"
+    }
+   ]
+  },
+  "CanStall": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.48438,
+    0.47222,
+    0.57812,
+    0.6875
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "roof lean-to without the rounded drapes of the picture; lamps are diamonds"
+     ],
+     "stamp": "65fadff1c120"
+    }
+   ]
+  },
+  "BearStall": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.57812,
+    0.47222,
+    0.66797,
+    0.6875
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "bears faceted; roof simpler than the picture"
+     ],
+     "stamp": "403e08b47737"
+    }
+   ]
+  },
+  "PopcornWagon": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.00391,
+    0.74306,
+    0.10547,
+    0.97917
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "popcorn kernels coarse; four wheels instead of two"
+     ],
+     "stamp": "663e81d158ed"
+    }
+   ]
+  },
+  "CandyFlossCart": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.10938,
+    0.75694,
+    0.20312,
+    0.97917
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "four wheels instead of two; floss partly hidden by the roof"
+     ],
+     "stamp": "d2785c9ed226"
+    }
+   ]
+  },
+  "CircusRing": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.66016,
+    0.59722,
+    0.75391,
+    0.69444
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.0,
+      "match": 6.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "ring is a rounded square with four gaps because of the colliders; flat strip across the gaps"
+     ],
+     "stamp": "6c0f4cfef79a"
+    }
+   ]
+  },
+  "StandSection": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.75391,
+    0.5,
+    0.875,
+    0.69444
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "drapes pointed instead of round swags; side rails thinner"
+     ],
+     "stamp": "558e6e784317"
+    }
+   ]
+  },
+  "TrapezeTower": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.87109,
+    0.43056,
+    0.99609,
+    0.70833
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "ladder thinner, no ladder frame tower as in the picture"
+     ],
+     "stamp": "4b1547f9c028"
+    }
+   ]
+  },
+  "StarCannon": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.20703,
+    0.77083,
+    0.31641,
+    0.97917
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "barrel fatter and shorter, muzzle points more up than in the picture"
+     ],
+     "stamp": "eee5ffa7b631"
+    }
+   ]
+  },
+  "SpottedCar": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.3125,
+    0.76389,
+    0.43359,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "flatter body and smaller headlights than the picture, nose hides the face from the side"
+     ],
+     "stamp": "8c5466f7838c"
+    }
+   ]
+  },
+  "BalloonCrate": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.42969,
+    0.73611,
+    0.5,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "balloons faceted"
+     ],
+     "stamp": "f70f1c51089c"
+    }
+   ]
+  },
+  "LightPost": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.5,
+    0.76389,
+    0.59766,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "string hangs on its own crossbar instead of running to the next post; lamps small"
+     ],
+     "stamp": "3756bba7ba60"
+    }
+   ]
+  },
+  "StripedFence": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.57812,
+    0.84028,
+    0.69141,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "no rope knot on top, posts plainer"
+     ],
+     "stamp": "cb05ee39fe99"
+    }
+   ]
+  },
+  "StrengthTower": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.69531,
+    0.72917,
+    0.76172,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "no arched bell frame, scale in colours instead of brass"
+     ],
+     "stamp": "b06afd05aed3"
+    }
+   ]
+  },
+  "CircusLantern": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.76172,
+    0.76389,
+    0.82031,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "bracket simpler"
+     ],
+     "stamp": "b49fea3ed0d7"
+    }
+   ]
+  },
+  "JugglingPile": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.81641,
+    0.81944,
+    0.90625,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "balls faceted, clubs fatter than pins"
+     ],
+     "stamp": "99b0d29bfe5a"
+    }
+   ]
+  },
+  "StarDrum": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.90234,
+    0.84722,
+    1.0,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "sides straighter than the picture"
+     ],
+     "stamp": "ddd4e6a63496"
+    }
+   ]
+  },
+  "MirrorHall": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Circus_Models1.png",
+   "box": [
+    0.80078,
+    0.09028,
+    0.99609,
+    0.43056
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "middle arch is the open way instead of a third mirror; hip roof lower and squarer than the round tent roof; mirrors flat stripes without glow"
+     ],
+     "stamp": "2e4afa6d0d9e"
+    }
+   ]
+  }
+ }
+}

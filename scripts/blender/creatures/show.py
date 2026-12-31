@@ -3,6 +3,7 @@
     python show.py <out name> [--turns 28,-60,180] [--plain] <Name[:turn]>...
 One row per character: the picture, then the model from each side. --plain shows the palette without the baked surfaces.
 Writes shots/<out name>.jpg in the Creatures folder. Runs its own Blender in the background."""
+import os
 import json
 import math
 import pathlib
@@ -14,11 +15,21 @@ sys.path.insert(0, str(HERE))
 W, H = 5.6, 5.6                                                       # studs of paper for one view
 
 
+def configure(whole):
+    """A prop has one file with body and optional luminous surfaces."""
+    place = os.environ.get("PROP_BOOK")
+    if place:
+        whole.LOCAL = whole.ROOT / "assets/.local/CapsuleRun" / place
+        whole.BOOK = whole.ROOT / "assets/quality" / (place + ".json")
+        whole.parts = lambda name: [(name, whole.np.eye(3), (0, 0, 0))]
+
+
 def inside(jobfile):
     import bpy
     import numpy as np
     from mathutils import Vector
     import whole
+    configure(whole)
     job = json.loads(pathlib.Path(jobfile).read_text())
     base = str(whole.LOCAL)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -121,6 +132,7 @@ def main():
     import cv2
     import numpy as np
     import whole
+    configure(whole)
     name, *rest = sys.argv[1:]
     turns, plain, px, names = [None, -65, 180], False, 420, []
     while rest:

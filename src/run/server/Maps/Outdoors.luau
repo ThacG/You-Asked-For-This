@@ -596,10 +596,21 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 
 	-- Mint arrows, always the straight way home. And a light over the capsule that can be seen from everywhere.
 	local foot = layout.walk(plan, layout.Body.Player)
+	local posts: { Vector3 } = {}
+	-- Never two side by side, and none on ice that can break under it.
+	local function lonely(x: number, z: number): boolean
+		for _, post in posts do
+			if (post - Vector3.new(x, 0, z)).Magnitude < 28 then
+				return false
+			end
+		end
+		return not (plan.lake and Cold.cell(plan.lake, x, z))
+	end
 	for _, room in plan.rooms do
 		for _ = 1, if room.wide and room.id > 1 then room.w * room.h else 0 do
 			local x, z = room.box.x + random:NextNumber(-0.42, 0.42) * room.box.w, room.box.z + random:NextNumber(-0.42, 0.42) * room.box.d
-			if (not plan.stream or Field.distance(plan.stream, x, z) > Field.Bank + 5) and not (plan.town and Town.road(plan.town, x, z)) and random:NextNumber() < 0.42 and foot[math.round(z / layout.Step) * layout.Side + math.round((x + layout.Half) / layout.Step) + 1] then
+			if (not plan.stream or Field.distance(plan.stream, x, z) > Field.Bank + 5) and not (plan.town and Town.road(plan.town, x, z)) and random:NextNumber() < 0.42 and foot[math.round(z / layout.Step) * layout.Side + math.round((x + layout.Half) / layout.Step) + 1] and lonely(x, z) then
+				table.insert(posts, Vector3.new(x, 0, z))
 				local at = place(Vector3.new(x, FEET, z)) * CFrame.Angles(0, -math.atan2(-x, -z) + math.pi / 2, random:NextNumber(-0.05, 0.05)) -- its right hand points home
 				block(places[room.id], "SignPost", Vector3.new(0.45, 5.2, 0.45), at * CFrame.new(0, 2.35, 0), POLE, { CanCollide = false, CanQuery = false, Material = Enum.Material.Wood })
 				local board = block(places[room.id], "Exit", Vector3.new(4.6, 1.4, 0.3), at * CFrame.new(1.2, 5.6, 0), BOARD, { CanCollide = false, CanQuery = false, Material = Enum.Material.WoodPlanks })

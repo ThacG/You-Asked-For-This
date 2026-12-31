@@ -2,7 +2,7 @@
  "models": {
   "PinataLlama": {
    "class": "normal",
-   "most": 3000,
+   "most": 8000,
    "turn": 0,
    "height": 12,
    "picture": "Concept_Task_Models2.png",
@@ -43,12 +43,27 @@
       "head smaller and less fluffy than the picture, rope thinner and plain"
      ],
      "stamp": "0d00142123d2"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The pink shoulder rows stand out too horizontally beside the sloping reference."
+     ],
+     "stamp": "c634123c4b1f"
     }
    ]
   },
   "PinataOpen": {
    "class": "normal",
-   "most": 3000,
+   "most": 8000,
    "turn": 0,
    "height": 12,
    "picture": "Concept_Task_Models2.png",
@@ -89,6 +104,21 @@
       "torn edge is a smooth ring with little curl, fewer sweets and no hanging streamers"
      ],
      "stamp": "1ad397e6ec7d"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 7.5
+     },
+     "faults": [
+      "The sweets crowd the bottom lip and hide some of the torn card."
+     ],
+     "stamp": "e0405da587b3"
     }
    ]
   },

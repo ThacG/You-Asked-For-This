@@ -113,7 +113,7 @@ def main():
         sounds.stage(where, dst)
     for f in (ROOT / "vfx/SpaceSky/baked").glob("*.png"):           # six faces per sky, Ft has a second one for when the crew is parked
         shutil.copyfile(f, dst / f"{f.stem if f.stem.startswith('Planet') else 'Sky' + f.stem}.png")
-    for f in [*(ROOT / "vfx/DesertSky/baked").glob("*.png"), *(ROOT / "vfx/EveningSky/baked").glob("*.png"), *(ROOT / "vfx/PolarSky/baked").glob("*.png")]:
+    for f in [*(ROOT / "vfx/DesertSky/baked").glob("*.png"), *(ROOT / "vfx/EveningSky/baked").glob("*.png"), *(ROOT / "vfx/PolarSky/baked").glob("*.png"), *(ROOT / "vfx/MoonSky/baked").glob("*.png")]:
         shutil.copyfile(f, dst / f"Sky{f.name}")
     for f in (ROOT / "vfx/DesertStorm/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"Sand{f.name}")

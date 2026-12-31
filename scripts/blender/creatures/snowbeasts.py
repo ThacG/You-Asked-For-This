@@ -195,7 +195,7 @@ def snow_arm(s):
 
 # ---------------------------------------------------------------- the big capybara: this is its spot
 
-HIDE, HIDE3, DARK, NOSE = "autumn:fur", "woodM:fur", "trunkD:skin", "woodD:skin"
+HIDE, DARK = "autumn:fur", "trunkD:skin"
 CAPY = S.join(B((0, 1.35, 2.55), (2.4, 2.35, 2.0)), B((0, -.45, 2.6), (2.28, 2.0, 2.0)), B((0, -1.25, 3.1), (1.65, 1.35, 1.5)), k=.75)
 EYE_C = (.86, -2.77, 4.46)
 
@@ -213,9 +213,12 @@ def locks(form, c, r, n, long, wide, mats, skip=None, lie=70, bend=.34, seed=1, 
 
 
 def capy_body():
-    solid(CAPY, HIDE, 700, fine=60)
-    under_towel = lambda x, y, z: .35 < y < 2.0 and z > 3.9 and abs(x) < 1.5
-    locks(CAPY, (0, .5, 2.55), (2.4, 3.1, 2.0), 330, 1.0, .24, lambda x, y, z: (HIDE3 if (x * 5 - y * 3 + z * 2) % 3 < .85 else HIDE), lambda x, y, z: under_towel(x, y, z) or z < .85 or y < -2.3 and z > 2.6, lie=76, bend=.3, seed=4)
+    folds = []
+    for side in SIDES:
+        for y, z in ((-1.25, 2.4), (-.95, 2.15), (1.85, 2.35), (2.25, 2.2)):
+            x = S.touch(CAPY, (side * 4, y, z), (-side, 0, 0), 4)[0]
+            folds.append(B((x - side * .18, y, z), (.25, .34, .55), (18, 0, 0)))
+    solid(S.join(CAPY, *folds, k=.16), HIDE, 1750, fine=82)
     # the towel, straight from the hot spring
     fold = S.join(CAPY, B((0, 1.35, 2.55), (2.48, 2.35, 2.07)), k=.3)
     ys = [.25, .45, .57, .9, 1.25, 1.55, 1.67, 1.9]
@@ -238,22 +241,20 @@ def capy_body():
 def capy_head():
     skull = S.join(B((0, -2.05, 4.0), (1.3, 1.15, 1.1)), B((0, -2.55, 3.62), (1.2, 1.0, .9)), k=.4)
     snout = S.block((0, -3.44, 3.72), (1.72, 1.55, 1.64), .66)
-    form = S.join(skull, snout, k=.35)
+    form = S.join(skull, snout, k=.76)
     nose = S.join(B((0, -3.98, 4.2), (.8, .42, .33)), B((0, -4.05, 3.6), (.26, .34, .52)), k=.2)
-    form = S.join(form, nose, k=.12)
+    form = S.join(form, nose, k=.36)
     seam = R((0, -4.36, 3.12), (0, -4.42, 3.72), .03)
     lip = P([(-.62, -4.05, 3.22), (-.3, -4.28, 3.08), (0, -4.32, 3.13), (.3, -4.28, 3.08), (.62, -4.05, 3.22)], [.032] * 5, .02)
     form = S.cut(form, lip, seam, k=.025)
-    pad = B((0, -4.05, 4.2), (.82, .55, .34))
-    solid(form, HIDE, 1000, (pad, NOSE), fine=96)
-    locks(form, (0, -2.3, 3.9), (1.3, 1.45, 1.15), 130, .55, .19, [HIDE, HIDE, HIDE3], lambda x, y, z: y < -3.35 or (abs(x) > .5 and z > 4.05 and y < -2.2) or (z > 4.9 and abs(x) < .5), seed=8)
+    solid(form, HIDE, 1550, fine=96)
     for s in SIDES:
         y = front(form, s * .34, 4.24) or -4.3
         ball((s * .34, y, 4.24), (.13, .08, .085), "ink:skin", (0, s * -30, 0), n=9)
         with at((s * .98, -1.75, 4.98), (8, s * 24, s * 18)):
             ball((0, 0, 0), (.34, .19, .37), "trunk:fur", n=11), ball((0, -.14, 0), (.21, .09, .25), "patch:skin", n=9)
-        ball((s * EYE_C[0], EYE_C[1], EYE_C[2]), (.19, .17, .19), "ink:eye", (0, 0, s * 30), 11)
-        ball((s * (EYE_C[0] + .03), EYE_C[1] - .17, EYE_C[2] - .01), (.04, .03, .04), "snow:eye", n=6)
+        ball((s * EYE_C[0], EYE_C[1], EYE_C[2]), (.205, .225, .204), "ink:eye", (0, 0, s * 30), 11)
+        ball((s * (EYE_C[0] + .03), EYE_C[1] - .22, EYE_C[2] - .01), (.045, .033, .045), "snow:eye", n=6)
         for k in range(3):
             whisker((s * .7, -4.02, 3.62 - k * .14), (s * (1.5 + .08 * k), -3.95, 3.72 - k * .3))
     # a mandarin, the way it is done
@@ -271,14 +272,13 @@ def whisker(a, b):
 def capy_lids():
     for s in SIDES:                                                             # half shut, as always
         with at((s * EYE_C[0], EYE_C[1], EYE_C[2]), (0, 0, s * 30)):
-            with at((0, 0, 0), (-6, 0, 0), (.235, .22, .24)):
+            with at((0, 0, 0), (-12, 0, 0), (.235, .26, .24)):
                 lathe([(.97, .02), (1.06, -.02), (1.1, .08), (.9, .5), (.55, .86), (0, 1.0)], HIDE, n=10, angle=80)
 
 
 def capy_tail():
     form = B((0, 3.55, 3.0), (.34, .34, .34))
     ball((0, 3.55, 3.0), (.34, .34, .34), HIDE, n=10)
-    locks(form, (0, 3.55, 3.0), (.3, .3, .3), 12, .4, .14, [HIDE3, HIDE], lambda x, y, z: y < 3.45, seed=2)
 
 
 def capy_paw(s, front_):
@@ -290,8 +290,7 @@ def capy_paw(s, front_):
         shape = S.join(shape, B((x, y - .2, .34), (.62, .62, .36)), S.join(*toes, k=.02), k=.09)
         shape = inter(shape, plane((0, 0, 0), (0, 0, -1)), k=.05)
         edge = plane((0, 0, .62), (0, 0, 1))
-        solid(shape, HIDE, 270, (edge, DARK), fine=56)
-        locks(shape, (x, y, 1.3), (.6, .6, .8), 18, .55, .2, [HIDE, HIDE3], lambda px, py, pz: pz < .75 or pz > 1.9, seed=6)
+        solid(shape, HIDE, 395, (edge, DARK), fine=56)
     return build
 
 
@@ -312,39 +311,46 @@ def bands(rows, keep=None):
     return f
 
 
-def onto_form(form, q, lift):
-    """The point of the skin next to q, a little above it, and the way out."""
-    q = Vector(q)
-    for _ in range(14):
-        n = normal(form, q)
-        d = one(form, q)
-        q -= n * max(-.25, min(.25, d * .8))
-    n = normal(form, q)
-    return q + n * lift, n
-
-
-def stripes(form, rows, m=STRIPE, lift=.028, parts=3):
-    """Painted stripes as thin ribbons on the skin, so that their edges stay clean."""
+def painted(form, rows):
+    """Project stripe centres onto the hide before cutting the colour boundaries."""
+    paths = []
     for pts, radii in rows:
-        line_ = [Vector(p) for p in curve([tuple(p) for p in pts], parts)]
-        wide = np.interp(np.linspace(0, 1, len(line_)), np.linspace(0, 1, len(radii)), radii)
-        bm, made, ups = bmesh.new(), [], []
-        for i, p in enumerate(line_):
-            p, n = onto_form(form, p, 0)
-            t = (line_[min(i + 1, len(line_) - 1)] - line_[max(i - 1, 0)]).normalized()
-            across = n.cross(t).normalized()
-            row = []
-            for u in (-1, 0, 1):
-                v, k = onto_form(form, p + across * u * wide[i], lift)
-                row.append(bm.verts.new(v))
-            made.append(row), ups.append(n)
-        for a, b in zip(made, made[1:]):
-            for j in range(2):
-                bm.faces.new((a[j], a[j + 1], b[j + 1], b[j]))
-        bm.normal_update()
-        if sum(fa.normal.dot(ups[len(ups) // 2]) for fa in bm.faces) < 0:
-            bmesh.ops.reverse_faces(bm, faces=bm.faces)
-        emit(bm, m, 70)
+        path = []
+        for v in curve(pts, 3):
+            p = Vector(v)
+            for _ in range(5):
+                p -= normal(form, p) * one(form, p)
+            path.append(tuple(p))
+        paths.append((path, np.interp(np.linspace(0, 1, len(path)), np.linspace(0, 1, len(radii)), radii)))
+    return bands(paths)
+
+
+def striped_hide(shape, budget, paint, *zones, fine=90):
+    """Cut each crossing triangle on the skin, interpolating both position and normal."""
+    start = len(TRIS)
+    solid(shape, ORANGE, budget, *zones, fine=fine)
+    skin = TRIS[start:]
+    del TRIS[start:]
+    inv = S.kit.STACK[-1].inverted()
+    field = paint(np.array([inv @ p for pts, *_ in skin for p in pts], np.float32)).reshape(-1, 3)
+    for tri, values in zip(skin, field):
+        pts, normals, mat, grain = tri
+        if mat != ORANGE or min(values) >= 0:
+            TRIS.append(tri)
+            continue
+        polygons = [[], []]
+        for i, value in enumerate(values):
+            polygons[int(value < 0)].append((pts[i], normals[i]))
+            j = (i + 1) % 3
+            if (value < 0) != (values[j] < 0):
+                t = max(.12, min(.88, float(value / (value - values[j]))))
+                cut = pts[i].lerp(pts[j], t), normals[i].lerp(normals[j], t).normalized()
+                for poly in polygons:
+                    poly.append(cut)
+        for poly, colour in zip(polygons, (ORANGE, STRIPE)):
+            for j in range(1, len(poly) - 1):
+                vs, ns = zip(poly[0], poly[j], poly[j + 1])
+                TRIS.append((list(vs), list(ns), colour, grain))
 
 
 def hoop_(y, z_low, half, z_top, lean=.25, w=.25, over=False):
@@ -363,10 +369,9 @@ def tiger_body():
     belly = S.join(B((0, -2.3, 2.75), (1.05, 1.0, 1.35)), B((0, .2, 1.05), (1.15, 2.4, .72)), k=.5)
     rows = []
     for y, zl, half, zt, lean, w in ((-.75, 2.2, 1.85, 4.55, .35, .26), (.1, 1.85, 1.6, 4.05, .42, .29), (.95, 2.0, 1.6, 4.05, .42, .29), (1.8, 2.1, 1.66, 4.2, .4, .3), (2.55, 2.5, 1.2, 4.0, .3, .22)):
-        rows += hoop_(y, zl, half, zt, lean, w * 1.3)
-    paint = bands(rows)
-    solid(TIGER, ORANGE, 1200, (belly, CREAM), fine=100)
-    stripes(TIGER, rows)
+        rows += hoop_(y, zl, half, zt, lean, w * 1.12)
+    paint = painted(TIGER, rows)
+    striped_hide(TIGER, 1040, paint, (belly, CREAM))
     locks(TIGER, (0, -1.3, 2.9), (1.6, 1.3, 1.5), 90, .62, .2, [CREAM], lambda x, y, z: y > -1.75 or z > 3.7 or z < 1.7 or abs(x) > 1.0, lie=62, seed=3)
     locks(TIGER, (0, .4, 2.7), (1.6, 2.4, 1.45), 80, .42, .15, lambda x, y, z: STRIPE if one(paint, (x, y, z)) < .02 else CREAM if one(belly, (x, y, z)) < .05 else ORANGE,
           lambda x, y, z: z > 2.3 and y < 2.2, lie=72, seed=5)
@@ -405,9 +410,8 @@ def tiger_face():
             rows.append(([(s * 1.55, -2.55, z + .1), (s * 1.38, -3.2, z), (s * x1, -3.85, z - .12)], [w * .7, w, .02]))
         rows.append(([(s * 1.2, -2.3, 5.5), (s * .7, -1.7, 5.4), (s * .2, -1.6, 5.55)], [.04, .17, .04]))
         rows.append(([(s * 1.35, -2.1, 4.7), (s * .8, -1.55, 4.55), (s * .2, -1.45, 4.7)], [.04, .17, .04]))
-    paint = bands(rows)
-    solid(form, ORANGE, 1220, (light, CREAM), fine=110)
-    stripes(form, rows, parts=3)
+    paint = painted(form, rows)
+    striped_hide(form, 1150, paint, (light, CREAM))
     y = front(form, 0, 4.5) - .03
     with at((0, y, 4.47), (-12, 0, 0)):
         nose = [(-.27, .12), (-.2, .19), (0, .16), (.2, .19), (.27, .12), (.1, -.1), (0, -.15), (-.1, -.1)]
@@ -429,10 +433,10 @@ def tiger_face():
         with at((s * EYE_T[0], EYE_T[1], EYE_T[2]), (0, 0, s * 12)):
             ball((0, 0, 0), (.38, .21, .43), "snow:eye", n=14)
             ball((-s * .045, -.165, -.02), (.235, .07, .27), "leafB:eye", n=12)
-            ball((-s * .05, -.225, -.02), (.135, .035, .165), "ink:eye", n=10)
+            ball((-s * .05, -.225, -.02), (.173, .042, .205), "ink:eye", n=10)
             ball((-s * .05 - .08, -.26, .09), (.06, .02, .06), "snow:eye", n=6)
             sweep([(q * .4, -.2 + .08 * q * q, .38 - .16 * q * q) for q in (-1, -.5, 0, .5, 1)], [.02, .035, .045, .035, .02], "trunkD:skin", 4)
-        pts = [(s * x, (front(form, s * x, z) or -3.8) - .02, z) for x, z in ((.3, 5.6), (.55, 5.72), (.85, 5.6))]
+        pts = [(s * x, (front(form, s * x, z) or -3.8) - .02, z) for x, z in ((.29, 5.62), (.53, 5.77 + s * .055), (.87, 5.54))]
         sweep(pts, [.03, .05, .03], "trunkD:fur", 5)
 
 
@@ -440,7 +444,7 @@ def tiger_lids():
     with grown_head():
         for s in SIDES:                                                         # wide open, they close when it dozes
             with at((s * EYE_T[0], EYE_T[1], EYE_T[2]), (0, 0, s * 12)):
-                with at((0, 0, 0), (-54, 0, 0), (.4, .235, .45)):
+                with at((0, 0, 0), (-76, 0, 0), (.4, .235, .45)):
                     lathe([(.95, .02), (1.04, -.01), (1.07, .08), (.88, .52), (.54, .86), (0, 1.0)], ORANGE, n=10, angle=80)
 
 
@@ -455,8 +459,7 @@ def ringed(pts, radii, m, at_, wide, tris, tip=None):
         u = d.orthogonal().normalized()
         v = d.cross(u)
         rows.append(([c + (u * cos(rad(q)) + v * sin(rad(q))) * .46 for q in range(0, 361, 45)], [wide] * 9))
-    solid(form, m, tris, *([(tip, CREAM)] if tip is not None else []), fine=80)
-    stripes(form, rows, STRIPE, .035, 2)
+    striped_hide(form, tris, painted(form, rows), *([(tip, CREAM)] if tip is not None else []), fine=80)
     return form
 
 
@@ -491,8 +494,7 @@ def tiger_paw(s, front_):
         foot = S.join(B((x, y - .25, .44), (.84, .78, .46)), S.join(*toes, k=.01), k=.1)
         shape = inter(S.join(shape, foot, k=.2), plane((0, 0, 0), (0, 0, -1)), k=.05)
         white = plane((0, 0, .72), (0, -.12, 1))
-        solid(shape, ORANGE, 420, (white, CREAM), fine=88)
-        stripes(shape, rows)
+        striped_hide(shape, 325, painted(shape, rows), (white, CREAM))
     return build
 
 

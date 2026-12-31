@@ -63,12 +63,12 @@ Weather.Places = {
 		sky = "Harvest", lean = 30, moon = 16,
 		drone = "RoomForest", loud = 0.3, -- until it has a sound of its own
 	},
-	-- Night over the fair: warm bulbs below, dark blue above and a big moon.
+	-- Night over the fair: warm bulbs below, dark blue above. The moon is painted in vfx/MoonSky, and the clock puts the sun where it is.
 	Circus = {
-		day = look("4C4860", "7E7698", 2.9, 0.8, 0.27, 1.4, "5A4A72", "241E3E", 0.2, 0, "4A4264", 0.12),
-		dusk = look("3C3850", "605A7C", 2.1, 1.2, 0.34, 1.8, "44385E", "1A1630", 0.22, 0, "3A3454", 0.08),
+		day = look("4A4C74", "6A74AC", 0.8, 15.7, 0.25, 1.2, "3E4A80", "1C2348", 0, 0, "4A4264", 0.05),
+		dusk = look("3A3A5C", "535888", 0.5, 15.8, 0.32, 1.6, "303A68", "161B3A", 0, 0, "3A3454", 0.02),
 		dark = look("12111C", "191726", 0.12, 0.2, 0.42, 1.4, "221C36", "0A0814", 0, 0, "1C182C"),
-		lean = 48, moon = 18,
+		sky = "Moon", lean = 60,
 		drone = "RoomCircus", loud = 0.35,
 	},
 	-- A clear polar night: deep blue, a big moon on the snow. Moon and northern lights are painted in vfx/PolarSky, and the clock puts the sun where that moon is.

@@ -51,7 +51,7 @@ HEAD_ = B((-1.02, -.1, 3.7), (.66, .62, .6))
 HOLE = Vector((.78, -.72, 2.25))
 
 
-def flap(form, hit, long, wide, m, out=.13):
+def flap(form, hit, long, wide, m, out=.065):
     """One tongue of fringe paper, one quad: it starts on the skin and hangs down, its tip stands off a little."""
     n = normal(form, hit)
     p = Vector(hit)
@@ -60,8 +60,8 @@ def flap(form, hit, long, wide, m, out=.13):
         d = Vector((n.x, n.y, -.2))
     d.normalize()
     side = d.cross(n).normalized()
-    a, t = p + n * .03, p + d * long + n * out
-    f = [a - side * wide / 2, a + side * wide / 2, t + side * wide * .34, t - side * wide * .34]
+    a, t = p - n * .036, p + d * long + n * out
+    f = [a - side * wide / 2, a + side * wide / 2, t + side * wide * .43, t - side * wide * .43 - d * .025]
     if (f[1] - f[0]).cross(f[2] - f[0]).dot(n) < 0:
         f = f[::-1]
     mesh([f], m, 70)
@@ -89,14 +89,13 @@ def llama_hide(open_):
     else:
         clay(skin_, (-1.9, -1.1, 1.3), (1.6, 1.1, 4.45), PINK, 340, None, (), 60)
     gone = (lambda p: (p - HOLE).length < 1.08) if open_ else None
-    axis = lambda a: (max(-.5, min(.55, sin(a) * 1.3)), 0)
     for k, (z, m) in enumerate(BANDS):
-        fringe(BARREL, lambda a, z=z: (*axis(a), z), z, 26 if 0 < k < 5 else 21, .34, .3, m, gone, k, .5 * (k % 2))
+        fringe(BARREL, lambda a, z=z: (-.03, 0, z), z, 55 if 0 < k < 5 else 44, .36, .205, m, gone, k, .5 * (k % 2))
     for k, (z, n) in enumerate(((2.93, 34), (3.06, 30), (3.18, 26), (3.28, 18))):                                                  # the back
-        fringe(BARREL, lambda a, z=z: (*axis(a), z), z, n, .42, .42, PINK, lambda p: p.x < -.55 or (gone and gone(p)), 9 + k, .5 * (k % 2))
-    for k, (z, n) in enumerate(((2.9, 16), (3.08, 15), (3.26, 15), (3.44, 14), (3.62, 12))):                                                  # the neck
+        fringe(BARREL, lambda a, z=z: (-.03, 0, z), z, n * 2, .34, .21, PINK, lambda p: (gone and gone(p)), 9 + k, .5 * (k % 2))
+    for k, (z, n) in enumerate(((2.9, 16), (3.08, 15), (3.26, 15), (3.44, 14), (3.62, 14), (3.79, 14), (3.96, 13), (4.12, 11), (4.24, 8))):                                                  # the neck
         cx = -.72 - .23 * min(1, (z - 2.6) / .9)
-        fringe(S.join(NECK_, HEAD_, k=.14), lambda a, z=z, cx=cx: (cx, -.05, z), z, n, .4, .34, PINK, lambda p: p.x < -1.38 and p.z > 3.2, 20 + k, .5 * (k % 2))
+        fringe(S.join(BARREL, NECK_, HEAD_, k=.14), lambda a, z=z, cx=cx: (cx, -.05, z), z, n * 2, .29, .19, PINK, lambda p: (p.x < -1.36 and 3.2 < p.z < 3.85) or (p.x < -.93 and 3.72 < p.z < 4.1 and abs(p.y + .1) > .39), 20 + k, .5 * (k % 2))
     for x, y in ((-.95, -.1), (-.72, -.35), (-.72, .15), (-.55, -.12), (-1.2, -.3), (-1.2, .1)):                     # the top of the head
         hit = S.touch(HEAD_, (x, y, 6), (0, 0, -1), 4)
         if hit:
@@ -133,8 +132,8 @@ def llama_legs():
         lathe([(0, 1.02), (.26, 1.02), (.3, 1.45), (.34, 1.9), (0, 1.9)], PINK, (x, y, 0), n=9, angle=50)
         lathe([(0, .82), (.27, .82), (.29, .9), (.27, 1.08), (0, 1.08)], HOOF, (x, y, 0), n=9, angle=50)
         for z, m, turn in ((1.52, VIOLET, 0), (1.3, PINK, .5)):
-            for i in range(7):
-                a = 2 * pi * (i + turn) / 7
+            for i in range(12):
+                a = 2 * pi * (i + turn) / 12
                 d = Vector((cos(a), sin(a), 0))
                 p = Vector((x, y, z)) + d * .3
                 t = Vector((-d.y, d.x, 0)) * .13
@@ -171,16 +170,40 @@ def llama_open():
         with at(tuple(-RING)):
             llama_hide(True), llama_face(), llama_legs(), llama_tail()
             rr = random.Random(5)
-            for i in range(13):                                                                                      # the sweets inside
-                c = HOLE + Vector((rr.uniform(-.42, .38), rr.uniform(.0, .35), -.52 + .27 * (i // 6) + rr.uniform(-.06, .08)))
-                ball(tuple(c), (.28, .22, .2), SWEET_COLOURS[i % 6], (rr.uniform(-40, 40), rr.uniform(-40, 40), rr.uniform(0, 180)), 6)
-            def rim(i, out):
-                a = 2 * pi * (i % 18) / 18
-                k = 1.0 if out else (.8, .68, .76, .63)[i % 4]
-                hit = S.touch(BARREL, tuple(HOLE + Vector((cos(a) * .95 * k, -1.6, sin(a) * .85 * k))), (0, 1, 0), 3)
-                return Vector(hit) + Vector((0, -.09, 0)) if hit else HOLE + Vector((cos(a) * .9 * k, -.1, sin(a) * .8 * k))
-            for i in range(18):                                                                                      # the torn edge of the card
-                mesh([[rim(i, True), rim(i + 1, True), rim(i + 1, False), rim(i, False)][::-1]], "tan:canvas" if i % 3 else CREAM)
+            for i in range(24):                                                                                      # the sweets inside
+                c = HOLE + Vector((rr.uniform(-.42, .38), rr.uniform(.06, .36), -.52 + .26 * (i // 6) + rr.uniform(-.06, .08)))
+                ball(tuple(c), (.24, .18, .145), SWEET_COLOURS[i % 6], (rr.uniform(-40, 40), rr.uniform(-40, 40), rr.uniform(0, 180)), 6)
+            # Split kraft lining, ragged white core, curling dyed outer paper.
+            outward = normal(BARREL, HOLE)
+            u = Vector((0, 0, 1)).cross(outward).normalized()
+            v = outward.cross(u)
+            def edge(i, radius, depth):
+                a = 2 * pi * (i % 32) / 32
+                along = u * cos(a) + v * sin(a)
+                # Find the actual seam of the ellipsoidal cut with the round shell.
+                low, high = -.15, 1.4
+                for _ in range(10):
+                    t = (low + high) / 2
+                    d = along * cos(t) - outward * sin(t)
+                    q = HOLE + Vector((.95 * d.x, .85 * d.y, .85 * d.z))
+                    if one(BARREL, q) > 0:
+                        low = t
+                    else:
+                        high = t
+                return q + along * (radius - 1) * .72 - outward * (depth + .055)
+
+            for i in range(32):
+                k = rr.uniform(.63, .8) if i % 2 else rr.uniform(.87, .99)
+                j = i + 1
+                for layer, material in enumerate(("woodM:paper", ROPE, CREAM)):
+                    h = -.035 - .043 * layer
+                    mesh([[edge(i, 1.13, .14), edge(j, 1.13, .14), edge(j, .92, h - .03),
+                           edge(i + .45, k + layer * .05, h - .12), edge(i, .92, h - .03)]], material)
+                if i in (1, 4, 9, 15, 18, 21, 26, 30):
+                    colour = BANDS[min(5, max(0, int((edge(i, 1, 0).z - 1.56) / .22)))][1]
+                    row = [[edge(t, r, y) for t in (i, i + 1.35)] for r, y in
+                           ((1.15, .14), (.98, -.15), (.94, -.26), (1.04, -.33), (1.11, -.29))]
+                    sheet(row, .018, colour, ROPE)
     for i, (x, y) in enumerate(((.6, -.95), (1.05, -.75), (1.3, -1.05))):                                            # some have fallen out
         ball((x, y, .16), (.24, .18, .16), SWEET_COLOURS[(i * 2) % 6], (0, 0, 40 * i), 6)
     hanger((0, 0, 5.82))

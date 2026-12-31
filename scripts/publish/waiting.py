@@ -9,7 +9,7 @@ PLACES = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": 
 MONSTERS = ["Teacher", "Scarecrow", "Snowman", "Loafer", "Tiger", "Gingerbread", "Gnome", "Tornado"]
 OBJECTIVES = ["Pinata", "Rainbow"]
 TARGETS = ["Balloon", "Football", "Magnet", "Pumpkin", "Piano", "Train"]
-PICTURES = r"Office|Ground|Fx(Foam|Surf|Gleam)|SkyDusk|SkyHarvest|SkyAurora|SurfaceCavern|SurfacePainting|SurfaceArcticIce"
+PICTURES = r"Office|Ground|Fx(Foam|Surf|Gleam)|SkyDusk|SkyHarvest|SkyAurora|SkyMoon|SurfaceCavern|SurfacePainting|SurfaceArcticIce"
 
 SETS = "|".join([*PLACES.values(), "Party"])
 # A character's file is called after it and the piece: SnowmanBall_Body_123.mesh

@@ -1327,6 +1327,21 @@
       "Towel smoother and brighter, nose pad sits like a separate patch"
      ],
      "stamp": "6579291476ed"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "The fur reads shorter and curlier than the long brushed coat in the picture."
+     ],
+     "stamp": "e18a22497280"
     }
    ]
   },
@@ -1357,8 +1372,203 @@
       "Stripes stand a little proud of the fur, eyes bulge slightly from the side"
      ],
      "stamp": "dd78deffc005"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.5
+     },
+     "faults": [
+      "Flush stripes still break into angular islands on the legs and tail, and the brows still look tense."
+     ],
+     "stamp": "6e306e0b4069"
     }
    ]
+  },
+  "Teacher": {
+   "class": "normal",
+   "picture": "Concept_Monsters3_A.png",
+   "box": [
+    0.167,
+    0,
+    0.284,
+    0.46
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 7.5
+     },
+     "faults": [
+      "The overlapping skirt stays closed but the centre pleat looks stiff during a long stride."
+     ],
+     "stamp": "9e106b0c9371"
+    }
+   ],
+   "most": 8000
+  },
+  "Scarecrow": {
+   "class": "normal",
+   "picture": "Concept_Monsters3_A.png",
+   "box": [
+    0.042,
+    0.5,
+    0.267,
+    0.97
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "The hat brim needs a deeper tear and a rougher cloth edge."
+     ],
+     "stamp": "d4ba46ea6c61"
+    }
+   ],
+   "most": 8000
+  },
+  "Crow": {
+   "class": "normal",
+   "picture": "Concept_Monsters3_A.png",
+   "box": [
+    0.7,
+    0.475,
+    0.775,
+    0.61
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The outer feather tips are angular at close range."
+     ],
+     "stamp": "ca63fd8ac001"
+    }
+   ],
+   "most": 700
+  },
+  "Balloon": {
+   "class": "normal",
+   "picture": "Concept_Targets2_A.png",
+   "box": [
+    0.175,
+    0,
+    0.38,
+    0.48
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "The shared half-open eyes lose the peaceful closed-eye expression."
+     ],
+     "stamp": "3625bc9fc269"
+    }
+   ],
+   "most": 8000
+  },
+  "Football": {
+   "class": "normal",
+   "picture": "Concept_Targets2_A.png",
+   "box": [
+    0.409,
+    0.054,
+    0.635,
+    0.47
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The leather has little of the grass wear in the drawing."
+     ],
+     "stamp": "2c4b75200253"
+    }
+   ],
+   "most": 8000
+  },
+  "Magnet": {
+   "class": "normal",
+   "picture": "Concept_Targets2_A.png",
+   "box": [
+    0.67,
+    0.006,
+    0.989,
+    0.48
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The lower screws are hard to distinguish among the attached objects."
+     ],
+     "stamp": "8e868479d30f"
+    }
+   ],
+   "most": 8000
   }
  }
 }
