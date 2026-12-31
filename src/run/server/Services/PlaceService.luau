@@ -4,6 +4,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local HallActs = require(script.Parent.Parent.HallActs)
 local HotelActs = require(script.Parent.Parent.HotelActs)
 local ArcticActs = require(script.Parent.Parent.ArcticActs)
 local Body = require(script.Parent.Parent.Body)
@@ -622,6 +623,7 @@ for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelAct
 end
 
 function PlaceService.Unload()
+	HallActs.unload()
 	local now = job
 	job = nil
 	if now then
@@ -676,9 +678,11 @@ function PlaceService.Load(map: any, id: string, seed: number, reward: number)
 	if act.load then
 		act.load(new)
 	end
+	HallActs.load(map, tools) -- a tall hall has a rule of its own on top
 end
 
 function PlaceService.Open(now: number)
+	HallActs.open(now)
 	if job then
 		job.now, job.opened = now, now
 	end
@@ -690,6 +694,7 @@ function PlaceService.Step(clock: number)
 		return
 	end
 	now.now = clock
+	HallActs.step(clock)
 	for _, spot in now.spots do
 		if spot.prompt and not spot.prompt.Enabled and clock >= spot.readyAt then
 			spot.prompt.Enabled = true
@@ -717,6 +722,7 @@ end
 
 function PlaceService.Start()
 	Players.PlayerRemoving:Connect(function(player)
+		HallActs.remove(player)
 		if job and job.hidden[player] then
 			come(job, player)
 		end

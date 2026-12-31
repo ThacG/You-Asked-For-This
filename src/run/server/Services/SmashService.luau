@@ -347,8 +347,19 @@ function SmashService.Whale(landed: ((x: number, z: number, reach: number) -> ()
 		if scene ~= now then
 			return
 		end
-		shatter(now, { home = whale.home, kind = whale.kind or "HangingWhale", x = whale.x, z = whale.z, w = whale.w or 22, d = whale.d or 38 })
-		SmashService.Crush(whale.x, whale.z, 13, 3)
+		if whale.bounce then -- once it has stopped hopping, everybody who comes later sees it down there too
+			task.delay(2, function()
+				for _, part in whale.home:GetChildren() do
+					if part:IsA("BasePart") then
+						part.CanCollide, part.CanQuery = false, false
+						part.CFrame += Vector3.yAxis * -whale.high
+					end
+				end
+			end)
+		else -- the giant heart alone stays in one piece
+			shatter(now, { home = whale.home, kind = whale.kind or "HangingWhale", x = whale.x, z = whale.z, w = whale.w or 22, d = whale.d or 38 })
+		end
+		SmashService.Crush(whale.x, whale.z, whale.crush or 13, 3)
 		if SmashService.Noise then
 			SmashService.Noise(now.map.place(Vector3.new(whale.x, 1, whale.z)).Position, 150)
 		end

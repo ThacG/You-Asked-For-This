@@ -949,7 +949,7 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 			for i, watch in guards do
 				fine = fine and (careful or watch.fine())
 			end
-			if fine then
+			if fine or role.fixed then -- a tall hall keeps its plan as drawn, the suite "halls" walks it
 				table.move(mine, 1, #mine, #things + 1, things)
 				break
 			end
@@ -1179,8 +1179,9 @@ function Maze.plan(seed: number, theme: Themes.Theme?): Plan
 end
 
 -- The same generator for one place, wherever only a seed is passed on.
-function Maze.of(id: string): any
-	local theme = Themes.List[id]
+-- plain: with the old room where the place has a tall hall, see Themes.plain.
+function Maze.of(id: string, plain: boolean?): any
+	local theme = if plain then Themes.plain(id) else Themes.List[id]
 	return setmetatable({ Theme = theme, plan = function(seed: number): Plan
 		return Maze.plan(seed, theme)
 	end }, { __index = Maze })

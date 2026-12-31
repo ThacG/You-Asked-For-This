@@ -9,9 +9,12 @@ local Floor = require(script.Parent.Parent.Floor)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
 local Great = require(script.Parent.Great)
+local HallBuild = require(script.Parent.Halls)
+local Halls = require(ReplicatedStorage.Run.Halls)
 local Lobby = require(script.Parent.Lobby)
 local Lands = require(script.Parent.Parent.Open.Lands)
 local Maze = require(script.Parent.Parent.Backrooms.Maze)
+local RunService = game:GetService("RunService")
 local Outdoors = require(script.Parent.Outdoors)
 local Rock = require(script.Parent.Rock)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
@@ -131,10 +134,13 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	local DEAD = if style.off then Color3.fromHex(style.off) else GONE
 	local FLOOR, CEILING = Color3.fromHex(style.floor.color), Color3.fromHex(style.ceiling.color)
 	local UP = style.wall.high or LAMPS
-	local layout: any = if theme then Maze.of(id) else Maze
+	ShopDress.Load()
+	-- Outside Studio a tall hall whose models are not all there stays the old room.
+	local plain = Halls.List[id] ~= nil and not RunService:IsStudio() and not Halls.ready(ShopDress.Has, id)
+	local layout: any = if theme then Maze.of(id, plain) else Maze
+	theme = if plain then layout.Theme else theme
 	local plan: Maze.Plan = Secrets.add(layout.plan(seed), layout, want.finds, seed)
 	local random, lit = Random.new(seed + 23), Random.new(seed + 11)
-	ShopDress.Load()
 	local folder = Instance.new("Folder")
 	folder.Name = "ContractMap"
 	folder:SetAttribute("Seed", plan.seed)
@@ -179,7 +185,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 
 	local shell = group("Shell")
 	local places: { Folder }, roofs: { Part } = {}, {}
-	local hall: any = nil -- only the museum and the hotel have one
+	local hall: any = nil -- the museum, the hotel and the places in shared/Halls have one
 	for _, room in plan.rooms do
 		local box = room.box
 		local home = group(room.kind)
@@ -193,6 +199,13 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			cover(lobby.ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
 			table.insert(roofs, lobby.ceiling)
 			hall = lobby
+			continue
+		elseif back and Halls.List[id] then
+			hall = HallBuild.Build(home, box, back, HIGH, { place = place, block = block, paper = paper }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING }, id)
+			if hall.ceiling then
+				cover(hall.ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
+				table.insert(roofs, hall.ceiling)
+			end
 			continue
 		elseif back then
 			hall = Great.Build(home, box, back, HIGH, { place = place, block = block, paper = paper }, Random.new(seed + 31), { edge = EDGE, trim = TRIM, glow = GLOW })
@@ -393,13 +406,16 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				Great.Paint(home, "PaintingLarge", place(Vector3.new(thing.x, 2.6, thing.z) + out) * CFrame.Angles(0, math.atan2(-out.X, out.Z), 0), random)
 			end
 			continue
-		elseif row and row.solids and #row.solids > 0 and thing.turn and (ready or (theme :: any).standIn) then -- several boxes, so that people can climb it or walk under it
+		elseif row and row.solids and #row.solids > 0 and thing.turn and (ready or (theme :: any).standIn or row.stand) then -- several boxes, so that people can climb it or walk under it
 			local at = place(Vector3.new(thing.x, -0.1, thing.z)) * CFrame.Angles(0, thing.turn, 0)
 			local first: Part? = nil
 			for i, solid in row.solids do
 				local box = block(home, if i == 1 then thing.kind else "Solid", Vector3.new(solid[4], solid[5], solid[6]), Vector3.zero, if ready then EDGE else Color3.fromHex(row.color), { Transparency = if ready then 1 else 0, CastShadow = not ready })
 				box.CFrame = at * CFrame.new(solid[1], solid[2], solid[3])
 				first = first or box
+			end
+			if row.stand and not ready and first then
+				HallBuild.Label(first, thing.kind)
 			end
 			ShopDress.Put(home, thing.kind, at)
 			local glow = Furniture.Glows[thing.kind]
@@ -430,6 +446,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			end
 			ShopDress.Put(home, if thing.kind == "Chair" and room.kind == "Waiting" then "WaitingChair" else model :: string, place(Vector3.new(thing.x, -0.1, thing.z)) * CFrame.Angles(0, turn, 0))
 		end
+	end
+	if hall and hall.dress then
+		hall.dress(homes, plan)
 	end
 	local function shut(room: number): boolean -- behind a locked door, where nothing hunts, loot and feed are not wanted
 		return (plan.rooms[room] :: any).locked == true
@@ -646,7 +665,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = HIGH - 3,
 		wall = if theme then nil else wall, -- only the offices move their walls
 		bays = if hall then hall.bays else nil, whale = if hall then hall.whale else nil,
-		id = id, gadgets = gadgets, gate = gate, rooms = places, finds = want.finds,
+		id = id, gadgets = gadgets, gate = gate, rooms = places, hall = if hall and hall.row then hall else nil, finds = want.finds,
 	}
 end
 

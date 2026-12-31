@@ -835,6 +835,23 @@ function StorageService.Move(player: Player, id: any, place: any, slot: any?): b
 	return after(player, item, ok, why)
 end
 
+-- The pneumatic post of the hospital: what they hold goes to the first free place in the capsule's cargo. Small things only. Gives false
+-- and why when nothing went.
+function StorageService.Post(player: Player): (boolean, string?)
+	local item = StorageService.Held(player)
+	if not item or tool(item) then
+		return false, "NothingToPost"
+	elseif RunConfig.Loot[item.kind].heavy then
+		return false, "TooBig"
+	end
+	local ok, why = Ledger.move(ledger, player.UserId, item.id, "Cargo")
+	if ok then
+		show(item)
+		publish()
+	end
+	return ok, why
+end
+
 -- Everything in their pockets onto one shelf.
 function StorageService.StoreAll(player: Player, place: any)
 	if (place ~= "Locker" and place ~= "Cargo") or not shelfInReach(player, place) then
