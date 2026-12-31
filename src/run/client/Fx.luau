@@ -46,6 +46,32 @@ local function emit(on: Instance, art: string, count: number, props: { [string]:
 	item:Emit(math.ceil((if Ui.calm() then count / 2 else count) * Obey.look().particles))
 end
 
+-- The wet floor is see-through for its reflections (MirrorController), and Roblox draws a see-through floor over every cloud on it.
+-- So it dries for as long as something lies on it, then the reflections fade back in.
+local dry: { [BasePart]: { till: number } } = {}
+local wet: { [BasePart]: number } = setmetatable({}, { __mode = "k" }) :: any -- how clear each floor was before
+local function matt(at: Vector3, seconds: number)
+	for _, floor in workspace:GetPartBoundsInBox(CFrame.new(at), V(26, 3, 26)) do
+		local till = os.clock() + seconds
+		local now = dry[floor]
+		if now then
+			now.till = math.max(now.till, till)
+		elseif floor.Name == "Floor" and floor.Transparency > 0 and floor.Transparency < 1 then
+			local entry = { till = till }
+			wet[floor] = wet[floor] or floor.Transparency
+			dry[floor] = entry
+			TweenService:Create(floor, TweenInfo.new(0.1), { Transparency = 0 }):Play()
+			task.spawn(function()
+				while os.clock() < entry.till do
+					task.wait(entry.till - os.clock())
+				end
+				dry[floor] = nil
+				TweenService:Create(floor, TweenInfo.new(0.5), { Transparency = wet[floor] }):Play()
+			end)
+		end
+	end
+end
+
 -- One painted cloud that swells and thins out. Its picture fills about two thirds of each frame.
 local function gas(on: Instance, art: string, count: number, size: number, life: number, props: { [string]: any }?)
 	local all: { [string]: any } = {
@@ -146,6 +172,7 @@ function Fx.Crash(nose: CFrame, ground: number)
 		return
 	end
 	local part = stand(nose, 2.4)
+	matt(V(at.X, ground, at.Z), 1.7)
 	if not Ui.calm() and not Settings.of(Players.LocalPlayer, "NoFlash") then
 		emit(part, "Flash", 1, { Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 9), NumberSequenceKeypoint.new(1, 13) }), Lifetime = N(0.09), Speed = N(0), Rotation = N(0, 360), LightEmission = 1, LightInfluence = 0, Brightness = 2, Color = ColorSequence.new(Color3.fromHex("FFE9B8")) })
 	end
@@ -154,27 +181,33 @@ function Fx.Crash(nose: CFrame, ground: number)
 		emit(part, "Impact", 1, { Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 4), NumberSequenceKeypoint.new(0.25, 13), NumberSequenceKeypoint.new(1, 14) }), Lifetime = N(0.26), Speed = N(0), Rotation = N(-14, 14), LightInfluence = if soft then 0.6 else 0, Brightness = if soft then 1 else 1.4, ZOffset = 3,
 			Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, if soft then 0.35 else 0), NumberSequenceKeypoint.new(0.7, if soft then 0.35 else 0), NumberSequenceKeypoint.new(1, 1) }) })
 	end
-	gas(part, "DustBurst", 1, 13, 1.3, { Transparency = S(0.05) })
 	sparks(part, 18, 48, { EmissionDirection = Enum.NormalId.Back })
-	for i, size in { 8, 6 } do
-		task.delay(0.06 * i, function()
-			if part.Parent then
-				local spot = Instance.new("Attachment")
-				spot.Parent = part
-				spot.WorldPosition = V(at.X, ground + 2, at.Z) + nose.RightVector * (if i == 1 then -5 else 6.5) - nose.LookVector * (1 + i)
-				gas(spot, "DustBurst", 1, size, 1.1)
+	-- Several clouds that roll away over the floor, to both sides and back. They stay low, so the star, the face and the rubble can be seen.
+	local rolls = Art.known("FxDustRoll.png")
+	local few = Ui.calm() or Obey.look().particles < 0.6
+	local function roll(side: number, along: number, size: number, life: number, clear: number)
+		if part.Parent then
+			local spot = Instance.new("Attachment")
+			spot.Parent = part
+			local place = V(at.X, ground + size * 0.42, at.Z) + nose.RightVector * side - nose.LookVector * along
+			spot.WorldCFrame = CFrame.lookAlong(place, nose.RightVector * math.sign(side) - nose.LookVector * 0.45)
+			gas(spot, if rolls then "DustRoll" else "DustBurst", 1, size, life, {
+				FlipbookLayout = if rolls then Enum.ParticleFlipbookLayout.Grid4x4 else Enum.ParticleFlipbookLayout.Grid8x8, EmissionDirection = Enum.NormalId.Front,
+				Speed = N(11, 17), Drag = 4.5, SpreadAngle = Vector2.new(6, 4), Rotation = N(-10, 10), Transparency = S(clear), ZOffset = 0,
+			})
+		end
+	end
+	for i, c in { { 3.6, 2.5, 2.2, 0 }, { 5.4, 6.5, 2.9, 0.04 }, { 3.4, 11, 3.9, 0.09 }, { 7.6, 9.5, 2.6, 0.15 } } do -- side, back from the wall, size, start
+		if not (few and i > 2) then
+			for side = -1, 1, 2 do
+				task.delay(c[4] + (if side == 1 then 0.03 else 0), roll, side * c[1] * random:NextNumber(0.85, 1.15), c[2] + (if side == 1 then 0.8 else 0), c[3] * random:NextNumber(0.88, 1.12), 1.25, 0.12)
 			end
-		end)
+		end
 	end
 	Fx.Chips(at - nose.LookVector * 1.2, -nose.LookVector, 5)
-	task.delay(0.4, function() -- what went up comes down and creeps over the floor
-		if part.Parent then
-			for i = 1, 3 do
-				local spot = Instance.new("Attachment")
-				spot.Parent = part
-				spot.WorldPosition = V(at.X, ground + 1, at.Z) - nose.LookVector * (3 + 2 * i) + nose.RightVector * ((i - 2) * 6)
-				gas(spot, "DustPuff", 1, 5 + i, 1.8, { Transparency = S(0.4), Speed = N(2, 5) })
-			end
+	task.delay(0.45, function() -- what is left creeps on over the floor
+		for i = 1, if few then 1 else 3 do
+			roll((i - 2) * 5 + 1.5, 5 + 2.5 * i, 2.6 + 0.5 * i, 1.7, 0.45)
 		end
 	end)
 	local crack = Instance.new("Part")
@@ -296,32 +329,60 @@ function Fx.Lamp(lamp: BasePart)
 	if (workspace.CurrentCamera.CFrame.Position - at.Position).Magnitude > FAR then
 		return
 	end
-	local part = stand(at, 3.2)
+	local part = stand(at, 3.6)
 	local glow = Instance.new("PointLight")
 	glow.Color, glow.Range, glow.Brightness, glow.Shadows, glow.Parent = Color3.fromHex("FFB45A"), 16, 0, false, part
 	local floor = workspace:Raycast(at.Position, Vector3.yAxis * -30)
 	local drop = if floor then at.Position.Y - floor.Position.Y else 0
-	for i, burst in { { 0, 26 }, { 0.42, 14 }, { 0.95, 6 } } do -- a big spill, then two that get weaker
+	local art = if Art.known("FxEmber.png") then "Ember" else "Streak"
+	local function embers(on: Instance, props: { [string]: any }): ParticleEmitter
+		local item = Instance.new("ParticleEmitter") :: any
+		item.Texture, item.Enabled, item.Rate = Art.of(`Fx{art}.png`), false, 0
+		item.Orientation, item.LightInfluence, item.LightEmission, item.Brightness = Enum.ParticleOrientation.VelocityParallel, 0, 0.35, 1.7
+		item.Color = ColorSequence.new(Color3.new(1, 1, 1), if art == "Ember" then Color3.fromHex("FFB27A") else Color3.fromHex("FF8A2A"))
+		for key, value in props do
+			item[key] = value
+		end
+		item.Parent = on
+		return item
+	end
+	local less = (if Ui.calm() then 0.5 else 1) * Obey.look().particles
+	local fall = math.sqrt(math.max(drop, 1) / 21) -- how long they need to the floor
+	local pour = embers(part, { EmissionDirection = Enum.NormalId.Bottom, Speed = N(4, 13), SpreadAngle = Vector2.new(68, 68), Acceleration = V(0, -42, 0), Lifetime = N(fall * 0.72, fall), Squash = S(-1.1),
+		Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1.15, 0.45), NumberSequenceKeypoint.new(0.8, 0.8, 0.3), NumberSequenceKeypoint.new(1, 0.2) }) })
+	local hop
+	if floor then
+		matt(floor.Position, 2.4)
+		local field = Instance.new("Part") -- they land all over a circle below the lamp, not on one point
+		field.Name, field.Size, field.Transparency, field.Shape = "Fx", V(0.2, 6.5, 6.5), 1, Enum.PartType.Cylinder
+		field.CFrame = CFrame.new(floor.Position + Vector3.yAxis * 0.25) * CFrame.Angles(0, 0, math.pi / 2)
+		field.Anchored, field.CanCollide, field.CanTouch, field.CanQuery, field.CastShadow = true, false, false, false, false
+		field.Parent = part
+		hop = embers(field, { EmissionDirection = Enum.NormalId.Right, Speed = N(7, 19), SpreadAngle = Vector2.new(78, 78), Acceleration = V(0, -46, 0), Lifetime = N(0.3, 0.75), Squash = S(-0.9),
+			Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.85, 0.35), NumberSequenceKeypoint.new(1, 0.1) }) })
+	end
+	for i, burst in { { 0, 130, 0.55 }, { 0.8, 80, 0.3 }, { 1.4, 50, 0.15 } } do -- a big spill, then two that get weaker: start, sparks a second, how long
 		task.delay(burst[1], function()
 			if not part.Parent then
 				return
 			end
-			sparks(part, burst[2], 9, { EmissionDirection = Enum.NormalId.Bottom, Lifetime = N(0.7, 1.05), SpreadAngle = Vector2.new(48, 48), Acceleration = V(0, -38, 0), Drag = 0 })
+			pour.Rate, pour.Enabled = burst[2] * less, true
 			if not Settings.of(Players.LocalPlayer, "NoFlash") then
 				glow.Brightness = 2.6 / i
 				TweenService:Create(glow, TweenInfo.new(0.5), { Brightness = 0 }):Play()
 			end
-			if floor and i < 3 then
-				task.delay(math.sqrt(math.max(drop, 1) / 24), function() -- they hop once where they land
-					if part.Parent then
-						local spot = Instance.new("Attachment")
-						spot.Parent = part
-						spot.WorldPosition = (floor :: RaycastResult).Position + Vector3.yAxis * 0.2
-						sparks(spot, burst[2], 15, { EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(78, 78), Lifetime = N(0.2, 0.6) })
-					end
-				end)
-			end
+			task.wait(burst[3])
+			pour.Enabled = false
 		end)
+		if hop then
+			task.delay(burst[1] + fall * 0.85, function() -- and a spray hops across the floor where they land
+				if part.Parent then
+					hop.Rate, hop.Enabled = burst[2] * 0.8 * less, true
+					task.wait(burst[3])
+					hop.Enabled = false
+				end
+			end)
+		end
 	end
 	if not Ui.calm() and not Settings.of(Players.LocalPlayer, "NoFlash") then
 		emit(part, "Flash", 1, { Size = S(4), Lifetime = N(0.08), Speed = N(0), Rotation = N(0, 360), LightEmission = 1, LightInfluence = 0, Color = ColorSequence.new(Color3.fromHex("CFE6FF")) })
@@ -368,6 +429,7 @@ end
 export type Stars = { turn: (CFrame, number) -> (), done: () -> () }
 function Fx.Stars(): Stars
 	local list: { { part: Part, size: number, pace: number, lift: number } } = {}
+	local trails: { Trail }, turns = {}, 0
 	for i, size in { 2, 1.2, 1.65, 1, 1.4 } do
 		local part = Instance.new("Part")
 		part.Name, part.Size, part.Transparency = "FxStar", V(0.1, 0.1, 0.1), 1
@@ -381,11 +443,19 @@ function Fx.Stars(): Stars
 			a.Position, b.Position, a.Parent, b.Parent = V(0, 0.16, 0), V(0, -0.16, 0), part, part
 			trail.Attachment0, trail.Attachment1, trail.Lifetime, trail.FaceCamera, trail.LightInfluence, trail.LightEmission = a, b, 0.34, true, 0, 0.3
 			trail.Color, trail.Transparency, trail.WidthScale, trail.Parent = ColorSequence.new(WARM), NumberSequence.new(0.15, 1), NumberSequence.new(1, 0), part
+			trail.Enabled = false -- until the star has reached the head, or it draws the way there
+			table.insert(trails, trail)
 		end
 		list[i] = { part = part, size = size, pace = i * 1.31, lift = (i % 3 - 1) * 0.35 }
 	end
 	return {
 		turn = function(head: CFrame, clock: number)
+			turns += 1
+			if turns == 3 then
+				for _, trail in trails do
+					trail.Enabled = true
+				end
+			end
 			for i, star in list do
 				local angle = clock * 4.2 + star.pace
 				star.part.CFrame = CFrame.new(head.Position + V(math.cos(angle) * 2.4, 2.1 + star.lift + math.sin(clock * 6 + i) * 0.2, math.sin(angle) * 2.4))

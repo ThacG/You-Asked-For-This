@@ -4,6 +4,7 @@
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Hotel = require(ReplicatedStorage.Run.Hotel)
 local ShopDress = require(script.Parent.ShopDress)
@@ -12,6 +13,7 @@ local Lobby = {}
 
 local TALL = 30    -- the brass lift and its dial are 26 high
 local CRYSTAL = 15 -- where the foot of the chandelier hangs
+local DESK = 5.95    -- the top of the reception
 local ROPE = Color3.fromHex("E8E0CE")
 
 -- The boxes of a piece, shown while there is no model. See Furniture for their layout.
@@ -91,9 +93,21 @@ function Lobby.Build(home: Instance, box: any, back: number, low: number, tools:
 	warm.Range, warm.Brightness, warm.Color, warm.Shadows, warm.Parent = 15, 1.1, colors.glow, false, cabin
 
 	-- A red runner from the lift to the front.
-	block(home, "Carpet", across:Abs() * 12 + way:Abs() * 48 + Vector3.yAxis * 0.08, at(0, -0.06, 11.8), Color3.fromHex("74212A"), { Material = Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false })
-	for _, u in { -5, 5 } do
-		block(home, "Carpet", across:Abs() * 0.5 + way:Abs() * 48 + Vector3.yAxis * 0.1, at(u, -0.06, 11.8), Color3.fromHex("9C7A3C"), { Material = Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false })
+	local function carpet(wide: number, long: number, spot: Vector3, thick: number) -- one picture across, repeated along its length
+		local mat = block(home, "Carpet", Vector3.new(wide, thick, long), spot, Color3.fromHex("74212A"), { Material = Enum.Material.Fabric, CanCollide = false, CanQuery = false, CastShadow = false })
+		mat.CFrame = place(spot) * turn
+		local art = Instance.new("Texture")
+		art.Texture, art.Face, art.StudsPerTileU, art.StudsPerTileV, art.Parent = Art.of("PlaceSurfaceHotelRug.png"), Enum.NormalId.Top, wide, wide, mat
+	end
+	carpet(12, 48, at(0, -0.06, 11.8), 0.08)
+	for _, side in { -1, 1 } do -- where people sit and where the piano stands
+		carpet(16, 20, at(side * 26, -0.07, 27), 0.07)
+	end
+	carpet(14, 14, at(27, -0.07, 6), 0.07)
+	if ShopDress.Has("FlowerVase") then
+		for _, v in { -3.5, 13.5 } do
+			ShopDress.Put(home, "FlowerVase", place(at(-28.5, DESK, v)), nil, true)
+		end
 	end
 
 	-- The chandelier, and the rope that holds it, tied to the rail of the gallery.

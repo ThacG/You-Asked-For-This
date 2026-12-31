@@ -89,6 +89,36 @@
       "three floors inside now; flat rugs, no raised stair at the front, less ivy than the picture"
      ],
      "stamp": "070db687bdd2"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "no raised stair at the front and less ivy than the picture; the stones outside are twelve pictures that repeat; iron and shields are plain up close"
+     ],
+     "stamp": "a7aac49046d3"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "no raised stair at the front and less ivy than the picture; stones outside are twelve pictures that repeat; shields, chests and iron plain up close"
+     ],
+     "stamp": "5d01559ba380"
     }
    ]
   },

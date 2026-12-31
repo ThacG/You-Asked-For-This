@@ -15,7 +15,7 @@
 | Boarding pads | Mint and knee high with plus signs: free. Yellow and waist high: boarding. Red, over your head and quick: closing. One blue flash, then dark until the new capsule stands there. | The next free pad |
 | Snow globe | Fine snow and a few big flakes drifting inside the glass | Room 5 |
 | Bonsai | Fireflies, falling leaves. Every 7 to 12 s one leaf comes down over the pond, the water answers twice and the leaf floats for a while. | West |
-| Workshop | Welding in bursts of three, small, smaller, big. Two gears of light with broken arcs turning around them. | East |
+| Workshop | Welding in bursts of three, small, smaller, big. Two cogs of light mesh and turn against each other, the big one blue, the small one amber, always towards the player. Broken arcs turn around them. | East |
 | Lamp | Slow dust in the light | Whole plaza |
 
 **Colour jobs:** brown and amber coffee, warm white steam. Mint, yellow, red and blue on the pads mean what they mean in the whole game.

@@ -74,7 +74,7 @@ local function look(item: Instance)
 	end
 	if item.Name == "Floor" then
 		surface, item.Transparency = item.Position.Y + item.Size.Y / 2, CLEAR
-	elseif item:HasTag("ShopGlow") or item:HasTag("ShopLamp") then
+	elseif (item:HasTag("ShopGlow") or item:HasTag("ShopLamp")) and item.Transparency < 1 then
 		flip(item, false)
 	elseif item:IsA("Part") and item.CanCollide and item.Size.Y > TALL and item.Name ~= "Lid" then
 		flip(item, true)

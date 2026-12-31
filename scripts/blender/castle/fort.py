@@ -30,7 +30,6 @@ def corbels(r, z, n, cx=0, cy=0, out=1.2, a0=0, a1=360):
 
 
 # ---------------------------------------------------------------- the keep
-# ---------------------------------------------------------------- the keep
 LANE = (16.9, 22.4)                                         # a flight is this far from the middle, on the right first and then on the left
 FLIGHTS = ((1, 0, 18, -11.5, 12), (-1, 18, 34, -11.5, 9.5))  # side, foot, top, where it starts and where it ends. solids.py has the same numbers
 HOLES = ((1, .5, 12), (-1, -2, 9.5))                        # what is open in the floor above each flight
@@ -42,13 +41,17 @@ def flight(side, z0, z1, y0, y1, n=16):
     rise, go = (z1 - z0) / n, (y1 - y0) / n
     for i in range(n):
         y, z = y0 + i * go, z0 + i * rise
-        quadface([(a, y, z), (b, y, z), (b, y, z + rise), (a, y, z + rise)], "kstoneB:sett")
-        quadface([(a, y, z + rise), (b, y, z + rise), (b, y + go, z + rise), (a, y + go, z + rise)], "kstoneC:sett")
+        sharp([(a, y, z), (b, y, z), (b, y, z + rise), (a, y, z + rise)], [(1, 1), (0, 1), (0, 0), (1, 0)], "p_step")
+        sharp([(a, y, z + rise), (b, y, z + rise), (b, y + go, z + rise), (a, y + go, z + rise)], WHOLE, "p_step")
     x = a if side > 0 else b                                # the flank that looks into the room, one strip under every step
     for i in range(n):
         y, z = y0 + i * go, z0 + (i + 1) * rise
-        pts = [(x, y + go, z0), (x, y, z0), (x, y, z), (x, y + go, z)]
-        quadface(pts if side > 0 else pts[::-1], "kstoneB:sett")
+        with at((x, 0, 0), (0, 0, -90 * side)):
+            l, r = sorted((-side * y, -side * (y + go)))
+            tiled(l, r, z0, z, "p_wall")
+            sharp([(l, -.05, z - .3), (r, -.05, z - .3), (r, -.05, z), (l, -.05, z)], [(0, 0), (.4, 0), (.4, .2), (0, .2)], "p_step")       # a pale edge, so the way up reads from the room
+            k = r - .22 if side > 0 else l                  # and down its front
+            sharp([(k, -.05, z - rise), (k + .22, -.05, z - rise), (k + .22, -.05, z - .3), (k, -.05, z - .3)], [(.5, 0), (.6, 0), (.6, .2), (.5, .2)], "p_step")
     quadface([(b, y1, z0), (a, y1, z0), (a, y1, z1 - 1), (b, y1, z1 - 1)], "kstoneB:sett")
     s = -side * .2                                          # a wooden rail along the open side
     for t in (0, 1 / 3, 2 / 3, 1):
@@ -61,8 +64,12 @@ def storeys():
     for (side, y0, y1), z in zip(HOLES, (18, 34)):
         inner = side * LANE[0]
         slabs = [(-side * 22.6, inner, -15.6, 19.6), (inner, side * 22.6, -15.6, y0), (inner, side * 22.6, y1, 19.6)]
-        for a, b, c, d in slabs:
-            block((a + b) / 2, (c + d) / 2, z - .5, abs(b - a), d - c, 1, "kwoodD:planks")
+        for a, b, c, d in slabs:                            # boards above and below, and a beam around the opening
+            tiled(min(a, b), max(a, b), c, d, "p_board", z, way="floor")
+            tiled(min(a, b), max(a, b), c, d, "p_board", z - 1, way="ceil")
+        block(inner - side * .1, (y0 + y1) / 2, z - .52, .3, y1 - y0, 1, WOOD)
+        for y in (y0 - .1, y1 + .1):
+            block((inner + side * 22.5) / 2, y, z - .52, 22.5 - LANE[0], .3, 1, WOOD)
         for y in (-10, -2, 6, 14):
             whole = not y0 - .8 < y < y1 + .8
             a, b = -side * 22.6, side * 22.6 if whole else inner
@@ -73,29 +80,50 @@ def storeys():
         bar((inner - side * .2, y0 - .2, z + 1.7), (inner - side * .2, y1 - 1.8, z + 1.7), .3, WOODD)
         bar((inner - side * .2, y0 - .2, z + 3.3), (side * 22.5, y0 - .2, z + 3.3), .4, WOODD)
         bar((inner - side * .2, y0 - .2, z + 1.7), (side * 22.5, y0 - .2, z + 1.7), .3, WOODD)
-    block(0, 2, 47.4, 45.6, 35.6, .8, "kwoodD:planks")
+    tiled(-22.6, 22.6, -15.6, 19.6, "p_board", 47, way="ceil")
     for y in (-8, 2, 12):
         block(0, y, 46.6, 45.4, 1.2, .9, WOOD)
     for (side, z0, z1, y0, y1) in FLIGHTS:
         flight(side, z0, z1, y0, y1)
-    # the hall: torches and banners on the side without steps, and one over the flight
+    # the walls of all three rooms, with niches for the windows
+    front = [(6, 27.4), (-6, 27.4), (-8, 36.6), (0, 36.6), (8, 36.6)]
+    sides = {1: [(-6, 25.6), (10, 25.6), (-7, 37.2), (2, 37.2), (11, 37.2)], -1: [(-7, 37.2), (2, 37.2)]}
+    hole = lambda x, z: (x - 1.3, x + 1.3, z, z + 5)
+    with at((0, -15.5, 0), (0, 0, 180)):
+        tiled(-22.6, 22.6, 0, 47, "p_wall", holes=[(-7, 7, 0, 14.5)] + [hole(-x, z) for x, z in front])
+        for x, z in front:
+            niche(-x, z, deep=1.6)
+    with at((0, 19.5, 0)):
+        tiled(-22.6, 22.6, 0, 47, "p_wall", holes=[(-4.5, 4.5, 0, 9.6)])
+    for s, rows in sides.items():
+        with at((s * 22.5, 0, 0), (0, 0, -90 * s)):         # its right hand is at -y on the right wall and at +y on the left one
+            tiled(-19.6 if s > 0 else -15.6, 15.6 if s > 0 else 19.6, 0, 47, "p_wall", holes=[hole(-s * y, z) for y, z in rows])
+            for y, z in rows:
+                niche(-s * y, z, deep=.9)
+    for z in (0, 18, 34):                                   # a course of boards where the walls meet the floor
+        for s in (-1, 1):
+            if z == 34 or s < 0 and z == 0:
+                block(s * 22.4, 2, z + .4, .3, 35, .8, WOODD)
+        if z:
+            block(0, -15.4, z + .4, 45, .3, .8, WOODD)
+    # the hall: torches, a banner and the arms of the guard on the side without steps, a banner on both sides of the back door
     for y in (-12, -3, 6, 15):
         block(-22.2, y, 8.4, .7, 1.3, 16.8, WOOD)
     for y in (-7.5, 10.5):
-        block(-22.35, y, 6, .4, .7, 1.2, IRON)
-        brazier_bowl(-21.7, y, 6.3, .5)
-    with at((-22.3, 1.5, 0), (0, 0, 90)):
-        banner(0, 14.5, 4, 9, 0)
+        block(-22.35, y, 9, .4, .7, 1.2, IRON)
+        brazier_bowl(-21.7, y, 9.3, .5, 7)
+    with at((-22.4, 1.5, 0), (0, 0, 90)):
+        hanging(0, 15.6, 3.8, 11.5)
     for s in (-1, 1):
-        with at((s * 10, 19.3, 0)):
-            banner(0, 14.5, 4.6, 9.5, 0)
-    # daylight of the windows upstairs
-    for z, xs in ((28, (-6, 6)), (37, (-8, 0, 8))):
-        for x in xs:
-            quadface([(x + 1.1, -15.44, z), (x - 1.1, -15.44, z), (x - 1.1, -15.44, z + 4), (x + 1.1, -15.44, z + 4)], FIRE)
-    # the chamber: a long table with two benches, a hearth and a carpet
+        with at((s * 11, 19.4, 0)):
+            hanging(0, 15.6, 4.6, 12)
+    with at((-22.4, -7.5, 0), (0, 0, 90)):
+        rack(0, 0)
+    with at((-22.4, 10.5, 0), (0, 0, 90)):
+        rack(0, 1)
+    # the chamber: a long table with two benches and the chart of the land, a hearth, a rug, a tapestry
     z = 18
-    plate([(-9, -9), (9, -9), (9, 7), (-9, 7)], .08, "kblue:cloth", (0, 0, z), b=0)
+    sharp([(-9, -9, z + .1), (9, -9, z + .1), (9, 7, z + .1), (-9, 7, z + .1)], WHOLE, "p_rugblue")
     block(0, -1, z + 3, 13, 4.4, .5, WOODL, .1)
     for x in (-5, 5):
         block(x, -1, z + 1.4, .9, 3.2, 2.8, WOODD)
@@ -103,35 +131,129 @@ def storeys():
         block(0, y, z + 1.6, 12, 1.4, .4, WOODL)
         for x in (-4.6, 4.6):
             block(x, y, z + .7, .6, 1.1, 1.4, WOODD)
+    sharp([(-3.2, -2.7, z + 3.3), (3.2, -2.9, z + 3.3), (3.3, .6, z + 3.3), (-3.1, .8, z + 3.3)], WHOLE, "p_map")
+    cyl((-3.3, -.95, z + 3.42), .17, 3.7, "kwoodL:beam", (90, 3, 0), b=0, n=6)      # its ends are rolled up
+    cyl((3.35, -1.15, z + 3.42), .17, 3.7, "kwoodL:beam", (90, 3, 0), b=0, n=6)
+    for x, y in ((-5, -.2), (4.9, -1.9)):
+        lathe([(.55, 0), (.5, .16), (.14, .24), (.14, .75), (.3, .85), (.3, .95), (0, .95)], "kgold:coat", (x, y, z + 3.25), n=8)
+        cyl((x, y, z + 4.55), .17, .75, "tcream:coat", b=0, n=6)
+        lathe([(0, 0), (.11, .14), (0, .5)], FIRE, (x, y, z + 4.9), n=5)
+    lathe([(.3, 0), (.12, .1), (.1, .4), (.36, .62), (.4, 1.05), (.3, 1.05), (.28, .7), (0, .6)], "kgold:coat", (5.1, .3, z + 3.25), n=9)
     for s in (-1, 1):
-        block(s * 3.6, 18.6, z + 3, 1.6, 1.9, 6, "kstoneC:sett", .2)
-    block(0, 18.5, z + 6.7, 10, 2.2, 1.5, "kstone:sett", .2)
-    block(0, 19, z + 10.6, 6.4, 1.4, 6.6, "kstoneB:sett", .2)
+        block(s * 3.6, 18.6, z + 3, 1.6, 1.9, 6, "kstoneC:sett")
+    block(0, 18.5, z + 6.7, 10, 2.2, 1.5, "kstone:sett")
+    block(0, 19, z + 10.6, 6.4, 1.4, 6.6, "kstoneB:sett")
+    block(0, 19.3, z + 3, 5.8, .5, 6, "ksoot:coat")
     block(0, 18.8, z + .3, 5.6, 1.6, .6, "ksoot:coat")
-    flame(0, 18.6, z + .6, 1.7)
-    # the treasury: two chests, sacks of coins on a carpet, shields on the wall
+    for y, t in ((18.3, 8), (18.9, -10)):
+        cyl((0, y, z + .85), .32, 4, WOOD, (0, 90, t), b=0, n=6)
+    flame(0, 18.6, z + 1, 1.7)
+    with at((0, 18.25, z + 10.6)):                          # two swords behind a shield over the hearth
+        for s in (-1, 1):
+            with at((0, 0, 0), (0, s * 42, 0)):
+                sword(0, 0, -2.6)
+        shield(0, -.12, 0, 1.25, BLUE)
+    for x, turn in ((-12.6, 0), (12.6, 0)):
+        with at((x, 19.4, 0), (0, 0, turn)):
+            sheet = [(-3.8 + 7.6 * i / 6, -.22 - .13 * math.cos(i * pi)) for i in range(7)]
+            for i, (p, q) in enumerate(zip(sheet, sheet[1:])):
+                sharp([(p[0], p[1], z + 4), (q[0], q[1], z + 4), (q[0], q[1], z + 11.6), (p[0], p[1], z + 11.6)], [(i / 6, 0), ((i + 1) / 6, 0), ((i + 1) / 6, 1), (i / 6, 1)], "p_weave")
+            bar((-4.3, -.28, z + 11.7), (4.3, -.28, z + 11.7), .34, WOODD)
+    # the treasury: a closed chest and an open one, heaps of coins on a rug, shields on the wall
     z = 34
-    plate([(-7, -10), (11, -10), (11, 10), (-7, 10)], .08, "kred:cloth", (0, 0, z), b=0)
-    for x, y in ((-3, 17), (6, 17)):
+    sharp([(-7, -10, z + .1), (11, -10, z + .1), (11, 6, z + .1), (-7, 6, z + .1)], WHOLE, "p_rugred")
+    for x, full in ((-3, False), (6, True)):
+        y = 17
         block(x, y, z + 1.2, 4.6, 2.8, 2.4, WOOD, .1)
-        block(x, y, z + 2.8, 4.8, 3, .8, WOODD, .25)
         for k in (-1.5, 1.5):
-            block(x + k, y, z + 1.7, .45, 3.1, 3.2, "kgold:coat")
+            block(x + k, y, z + 1.22, .45, 3.0, 2.46, "kgold:coat")
+        block(x, y - 1.46, z + 1.9, .8, .2, .9, "kgold:coat")
+        with at((x, y + 1.3, z + 2.4), (-68 if full else 0, 0, 0)):       # the lid turns on its back edge
+            for a, b, c in ((-2.8, .0, .55), (-2.45, .55, .35)):
+                block(0, a / 2 - .05 if a == -2.8 else -1.4, b + c / 2, 4.8, -a if a == -2.8 else 2.0, c, WOODD)
+            for k in (-1.5, 1.5):
+                block(k, -1.4, .48, .45, 2.95, .98, "kgold:coat")
+        if full:
+            heap(x, y, z + 2.2, 2, 1.18, 1.05)
+            for i in range(7):
+                coin(x + u(-1.6, 1.6), y + u(-.8, .5), z + 2.95 + u(-.1, .3))
+        else:                                               # a crown on a cushion
+            block(x, y - .1, z + 3.65, 2, 1.8, .55, "kred:cloth", .2)
+            lathe([(.72, 0), (.78, .5), (.62, .5), (.58, 0)], "kgold:coat", (x, y - .1, z + 3.9), n=10)
+            for i in range(5):
+                a = i * 2 * pi / 5
+                lathe([(0, 0), (.2, 0), (0, .55)], "kgold:coat", (x + .7 * cos(a), y - .1 + .7 * sin(a), z + 4.35), n=4)
+                knob(x + .7 * cos(a), y - .1 + .7 * sin(a), z + 4.85, .11, "kred:paintwood")
     for x, y, r in ((13.5, 14.5, 2.4), (17.6, 11.6, 1.7)):
-        lathe([(r, 0), (r * .7, r * .3), (r * .3, r * .52), (0, r * .6)], "kgold:coat", (x, y, z), n=10)
+        heap(x, y, z, r, r, r * .6)
+        for i in range(6):
+            a, k = u(0, 6.3), u(.15, 1.25)
+            coin(x + r * k * cos(a), y + r * k * sin(a), z + max(.06, r * .6 * (1 - k) + .1))
     for x in (-10, 10):
-        brazier_bowl(x, 18.6, z + 6.6, .6)
+        brazier_bowl(x, 18.6, z + 6.6, .6, 7)
         block(x, 19.2, z + 6.4, .5, .9, 1.4, IRON)
+    for x, m in ((-5, "kred:paintwood"), (5, BLUE)):
+        shield(x, 19.52, z + 8, 1.7, m)
+
+
+def heap(x, y, z, rx, ry, h, n=10):
+    """A heap of coins. The picture lies on it from above."""
+    rings = [[(k * cos(i * 2 * pi / n), k * sin(i * 2 * pi / n), t) for i in range(n)] for k, t in ((1, 0), (.72, .5), (.34, .88))]
+    show = lambda q: sharp([(x + a * rx, y + b * ry, z + c * h) for a, b, c in q], [(.5 + a * .49, .5 + b * .49) for a, b, c in q], "p_coins")
+    for low, high in zip(rings, rings[1:]):
+        for i in range(n):
+            j = (i + 1) % n
+            show([low[i], low[j], high[j], high[i]])
+    for i in range(0, n, 2):
+        show([rings[2][i], rings[2][i + 1], rings[2][(i + 2) % n], (0, 0, 1)])
+
+
+def coin(x, y, z):
+    lathe([(.27, -.04), (.27, .04), (0, .04)], "kgold:coat", (x, y, z), (u(-35, 35), u(-35, 35), 0), n=5)
+
+
+def shield(x, y, z, r, m):
+    """A round shield on a wall that looks to -Y."""
+    lathe([(0, .5), (r * .2, .42), (r * .26, .22), (r * .84, .14), (r * .86, .24), (r, .2), (r, 0)][::-1], [IRONL, IRONL, IRONL, m, IRON, IRONL], (x, y, z), (90, 0, 0), n=12)
+
+
+def sword(x, y, z):
+    """Point up from z, 5 long."""
+    prism([(x - .2, z + 1.3), (x + .2, z + 1.3), (x + .14, z + 4.6), (x - .14, z + 4.6)], y - .1, IRONL, .05, y + .02)
+    block(x, y - .08, z + 1.2, 1.3, .2, .24, "kgold:coat")
+    block(x, y - .08, z + .65, .24, .18, .9, "kwoodD:beam")
+    knob(x, y - .08, z, .2)
+
+
+def rack(x, kind):
+    """Two rails on the wall with the arms of the guard: spears and halberds, or swords and shields."""
+    for z in (2.2, 6.6):
+        block(x, -.4, z, 6.6, .6, .4, WOODL.replace("planks", "beam"))
+        for s in (-1, 1):
+            block(x + s * 2.9, -.2, z, .5, .5, .9, IRON)
+    if kind:
+        for i in (-2.3, -.7):
+            sword(x + i, -.72, 2.4)
+        shield(x + 1.6, -.7, 4.5, 1.45, "kred:paintwood")
+        return
+    for i in range(4):
+        a = x - 2.4 + i * 1.6
+        bar((a, -.95, .2), (a, -.8, 8.6), .22, WOOD)
+        prism([(a - .28, 8.7), (a + .28, 8.7), (a + .04, 10.1), (a - .04, 10.1)], -.92, IRONL, .02, -.76)
+        block(a, -.84, 8.55, .34, .34, .4, IRON)
+        if i % 2:                                           # the blade of a halberd
+            prism([(a + .1, 7.5), (a + 1., 7.2), (a + 1.05, 8.5), (a + .1, 8.2)], -.9, IRONL, .05, -.78)
 
 
 def keep():
+    FINE[0] = True
     W, D, CY = 47., 39., 2.
     front = [(-7, 7, 0, 14.5), (-6, 6, 14.5, 17.4), (-4, 4, 17.4, 19.4)]
     back = [(-4.5, 4.5, 0, 9.5), (-3, 3, 9.5, 11.5)]
-    for side, holes, core in ((0, front, 2.0), (1, (), 1.0), (2, back, 2.0), (3, (), 1.0)):
+    for side, holes in ((0, front), (1, ()), (2, back), (3, ())):
         w = W if side % 2 == 0 else D
         with face(side, W, D, CY):
-            courses(-w / 2, w / 2, 0, 53, 3.3, 7.4, holes, core)
+            courses(-w / 2, w / 2, 0, 53, 3.3, 8.8 if side else 7.4, holes, skin=True)
             # plinth and a course that runs all around
             for l, r in ((-w / 2, -7.2), (7.2, w / 2)) if side == 0 else (((-w / 2, -4.7), (4.7, w / 2)) if side == 2 else ((-w / 2, w / 2),)):
                 if side == 0:
@@ -147,7 +269,7 @@ def keep():
             y = CY + sy * D / 2
             d = 4.3 if sy < 0 else .3
             for z, h, w, t in ((0, 4.2, 6.6, 1.0), (4.2, 3.9, 5.7, .76), (8.1, 3.7, 4.8, .53), (11.8, 3.4, 3.9, .32)):
-                block(sx * (25 - w / 2), y + sy * (d * t / 2 - .5), z + h / 2, w, d * t + 1.0, h - .12, pick(STONES), .45)
+                block(sx * (25 - w / 2), y + sy * (d * t / 2 - .5), z + h / 2, w, d * t + 1.0, h - .12, pick(STONES), .45 if sy < 0 else 0)
                 block(sx * (25 - w / 2), y + sy * (d * t / 2 - .5), z + h - .05, w + .02, d * t + 1.1, .4, "kstoneC:sett")
                 if sy < 0:
                     moss(sx * (24.9 - w / 2), y - d * t - .2, z + h + .15, w * .8, .7, 7)
@@ -157,12 +279,12 @@ def keep():
         with face(side, W, D, CY):
             for z, xs in rows:
                 for x in xs:
-                    window(x, z, 2.4, 4.6, bars=False, sill=side == 0, dim=True)
+                    window(x, z, 2.4, 4.6, bars=False, sill=side == 0, leaded=True)
             if side % 2:
-                banner(-15.5 if side == 1 else 15.5, 46, 4.4, 17, -.8)
+                hanging(-15.5 if side == 1 else 15.5, 46, 4.4, 17, -.45)
     with face(0, W, D, CY):
         for s in (-1, 1):
-            banner(s * 15.5, 49, 6.4, 23, -.85)
+            hanging(s * 15.5, 46.9, 6.4, 23, -.5)
             slit(s * 17.5, 12, 4)
         # the arched doorway: a wooden head in the arch, the two leaves stand open against the wall
         plate([(-7, 13.2)] + [(7 * cos(pi * i / 10), 13.2 + 6.6 * sin(pi * i / 10)) for i in range(11)] , .6, WOODD, (0, 1.2, 0), (90, 0, 0), 0)
@@ -201,27 +323,31 @@ def keep():
             block(s * 9.6, -18.4 - i * 1.3, h / 2, 2.8, 1.34, h, pick(STONES), .2)
             block(s * 9.6, -18.4 - i * 1.3, h + .15, 3.1, 1.3, .45, "kstoneC:sett")
         cyl((s * 9.6, -18.6, 7.0), .35, 1.4, IRON, b=0, n=6)
-        brazier_bowl(s * 9.6, -18.6, 7.5, 1.15)
+        brazier_bowl(s * 9.6, -18.6, 7.5, 1.15, 9)
     # the hall: floor, beams, panelling, torches
-    block(0, 2, .03, 45.4, 35.4, .06, MORTAR)
-    for i in range(6):
-        for j in range(5):
-            quadface([(-22.4 + i * 7.5 + a * 7.3, -15.4 + j * 7 + b * 6.8, .13) for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))], DARK)
-    plate([(-4, -12), (4, -12), (4, 16), (-4, 16)], .08, "kred:cloth", (0, 0, .12), b=0)
+    tiled(-22.6, 22.6, -15.6, 19.6, "p_flag", .13, way="floor")
+    tiled(-7, 7, -17.9, -15.6, "p_flag", .13, way="floor"), tiled(-4.5, 4.5, 19.6, 21.6, "p_flag", .13, way="floor")
+    tiled(-4, 4, -12, 16, "p_runner", .22, way="floor")
+    for s in (-1, 1):                                       # the sides of both doorways, and a beam over each inside
+        for w_, y, h_ in ((7, -16.5, 14.5), (4.5, 20.5, 9.6)):
+            with at((s * w_, y, 0), (0, 0, -90 * s)):
+                tiled(-1.05, 1.05, 0, h_, "p_wall")
+    block(0, -15.6, 14.2, 16.5, 1.1, 1.5, WOOD), block(0, 19.7, 10.3, 11, 1.0, 1.5, WOOD)
     storeys()
     # the top: corbels, parapet, merlons, four little turrets
-    block(0, .95, 53.9, 48.4, 40.6, .7, "kstoneB:sett")
+    tiled(-24.2, 24.2, -19.35, 21.25, "p_flag", 54.25, way="floor")
     for side in range(4):
         with face(side, W, D, CY):
             block(0, -.25, 50.6, (W if side % 2 == 0 else D) - 8, .3, 1.2, "kmortar:sett")
     for side in range(4):
         with face(side, 49.2, 41.4, .95):
             w = 49.2 if side % 2 == 0 else 41.4
+            sharp([(-w / 2, 3.4, 53.68), (w / 2, 3.4, 53.68), (w / 2, 0, 53.68), (-w / 2, 0, 53.68)], WHOLE, "p_mortar")    # closes the ledge from below, between the corbels
             n = round((w - 12) / 3.5)
             for i in range(n):
                 x = -(w - 14) / 2 + i * (w - 14) / (n - 1)
-                block(x, 1.3, 51.3, 1.4, 1.6, 1.9, "kstoneB:sett")
-                block(x, .7, 53.0, 1.6, 2.4, 1.6, "kstoneC:sett")
+                bracket(x, 1.3, 51.3, 1.4, 1.6, 1.9, "kstoneB:sett")
+                bracket(x, .7, 53.0, 1.6, 2.4, 1.6, "kstoneC:sett")
             courses(-w / 2 + 5, w / 2 - 5, 53.7, 58, 2.15, 6, (), 1.6)
             block(0, .8, 58.2, w - 10, 1.9, .5, "kstoneC:sett", .14)
             n = 4
@@ -231,7 +357,7 @@ def keep():
         for sy in (-1, 1):
             x, y = sx * 19.8, (-15.4 if sy < 0 else 16.7)
             for i in range(3):
-                block(x + sx * (i * .4 - .8), y + sy * (i * .4 - .8), 47.6 + i * 1.3, 7.6, 7.6, 1.34, pick(STONES))
+                block(x + sx * (i * .4 - .8), y + sy * (i * .4 - .8), 47.75 + i * 1.3, 7.6, 7.6, 1.34, pick(STONES))
             block(x, y, 55.6, 8.2, 8.2, 9.2, MORTAR)
             with at((x, y, 0)):
                 for side in range(4):
@@ -249,16 +375,17 @@ def keep():
     for x in range(-21, 23, 6):
         if abs(x) > 11:
             tuft(x, -20.3 if abs(x) < 17 else -21.3, 1.0)
-    ivy(-9.5, 1, 9, CY - D / 2 - .25, 14, 1.2, 1.2)
-    ivy(10.5, 1, 12, CY - D / 2 - .25, 18, 1.4, 1.2)
+    ivy(-9.5, 2, 9, CY - D / 2 - .25, 14, 1.2, 1.2)
+    ivy(10.5, 2, 12, CY - D / 2 - .25, 18, 1.4, 1.2)
     ivy(-13, 16, 30, CY - D / 2 - .2, 10, 2.0, 1.7)
     ivy(17, 14, 27, CY - D / 2 - .2, 12, 1.8, 1.6)
-    ivy(-19.5, 1, 33, CY - D / 2 - .2, 26, 2.8, 1.7)
-    ivy(20.5, 1, 17, CY - D / 2 - .2, 16, 2.0, 1.3)
+    ivy(-19.5, 2, 33, CY - D / 2 - .2, 26, 2.8, 1.7)
+    ivy(20.5, 2, 17, CY - D / 2 - .2, 16, 2.0, 1.3)
     with face(3, W, D, CY):
         ivy(9, 2, 24, 0, 16, 2.2, 1.4)
     for x, y in ((-21, -20.6), (-14, -18.6), (15, -18.5), (21.5, -20.5), (8, 22)):
-        tuft(max(-23.8, min(23.8, x)), max(-20.8, min(20.9, y)), 1.6)
+        tuft(max(-23.8, min(23.8, x)), max(-20.8, min(20.798, y)), 1.6)
+    FINE[0] = False
 
 
 # ---------------------------------------------------------------- the gatehouse

@@ -2,6 +2,8 @@
 
 Item 11 of the [holiday run](HOLIDAY_RUN.md): add what people of all ages type, without an end. How an entry is added is in [adding content](../ADDING_CONTENT.md). Everything needs something only it does, a picture first and a mark of 8.
 
+**State on the night of 31 December 2026:** Thac stopped item 11 after Candyland and the volcano. Both are finished with models, sounds and rules. **Held back** by `Unfinished.luau`, because they still have stand-in shapes: underwater, the moon, octopus, frog, grandma, crocodile, Santa, rat, potato, nest egg, unicorn, teddy, toy car, lucky block, umbrella, star and crown. Their rules and tests exist, so what is missing is a rated picture, a model and the look in Studio. `python scripts/publish/waiting.py` writes the list again.
+
 Checked on 31 December with 420 common words. "Nothing" means the contract does not know the word, "nearest" that it takes something similar.
 
 | Blank | Known | Nearest thing | Nothing |

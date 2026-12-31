@@ -19,12 +19,12 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 22 | 8.5 | 22 | 0 | 0 |
 | [Characters](#characters) | 73 | 8.3 | 73 | 0 | 0 |
-| [Models](#models) | 991 | 8.1 | 749 | 0 | 0 |
+| [Models](#models) | 996 | 8.1 | 752 | 0 | 0 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 231 | 8.7 | 219 | 4 | 0 |
-| [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
+| [Sounds](#sounds) | 231 | 8.7 | 220 | 3 | 0 |
+| [Music](#music) | 26 | 7.9 | 23 | 0 | 1 |
 | [Concept art](#concept-art) | 114 | 8.9 | 114 | 0 | 0 |
 
 ## Make these again first
@@ -36,28 +36,27 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **4** | Scorpion Nest (sounds) | Codex: Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz. |
 | **5.5** | Shop Power Cut (sounds) | Codex: Reduce the explosive transients by 8 dB and shorten them to 30–70 ms. Establish a 50 Hz electrical hum with 100 Hz harmonics before the first switch, then remove successive lamp buzz layers every 350–500 ms. Let the final breaker kill the hum within 100 ms, leaving a short room decay. |
 | **5.6** | Room (sounds) | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. |
-| **5.8** | Sand Pour Loop (sounds) | Codex: Reduce the sharp crinkling peaks by 4–6 dB and narrow the level swings to about 3 dB. Add a continuous softer stream of grains striking stone around 500 Hz–3 kHz, occasional individual pebble ticks and a quiet 0.5-second stone-room reflection. Crossfade the loop over 400 ms. |
 
 ## Places
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
+| **8.1** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | low ceiling without the depth of the picture | gate |
+| **8.1** | [Volcano](../assets/previews/Volcano_Play1.jpg) | the lava lip stands above the ground as a square block; broad flat terraces, the picture climbs to a crater; flat crimson band between sea and hills | gate |
 | **8.2** | Prison Hall | no yellow lines on the floor, upper cells only on the end wall | gate |
 | **8.3** | [Backrooms](../assets/previews/Backrooms_Play1.jpg) | the lamps burn white where the picture has them pale yellow; carpet stains repeat every 20 studs | gate |
 | **8.3** | [Capsule](../assets/previews/Capsule_Docked.jpg) | looked at again on 31 December: scuffed metal, chipped paint and leather seats, full of jokes. The yellow back of the shelves is still flat. | first look |
 | **8.3** | Hospital Hall | walls between the lamps are plain, the scanner of the picture stands in a side room | gate |
+| **8.3** | [Hotel](../assets/previews/Hotel_Play1.jpg) | light even everywhere, little small clutter | gate |
+| **8.3** | [Museum](../assets/previews/Place_Museum.jpg) | doors cut into arches and paintings lie across their edges | gate |
 | **8.3** | Station Hall | the glow of the reactor is one flat green, no plants on the gallery | gate |
+| **8.4** | Candy | river narrow next to the pool in the picture, only jelly cubes; bitten corner of the gingerbread house looks bare from the side | gate |
 | **8.4** | Keep | walls inside the keep are a little blurred close up | gate |
 | **8.4** | School Hall | no lockers up on the galleries as in the picture, ceiling without beams | gate |
-| **8.4** | [Volcano](../assets/previews/Volcano_Play1.jpg) | terraces look flatter than the picture, no sea around | gate |
-| **8.5** | Candy | the river is narrower than in the picture and the jellies are all red | gate |
-| **8.5** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | the loft can only be found from the warehouse | gate |
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
 | **8.6** | Fair | the picture is fuller and warmer: lamp strings run along every fence and the stalls stand closer together | gate |
 | **8.6** | [Farm](../assets/previews/Farm_Play1.jpg) | No pond, the pig pen has no pigs, and the air to the west is a flat red. | gate |
-| **8.6** | [Hotel](../assets/previews/Hotel_Play1.jpg) | wide rooms upstairs have an empty middle | gate |
 | **8.6** | Manor | the knight stands in a corner, the hall is brighter than the picture | gate |
-| **8.6** | [Museum](../assets/previews/Place_Museum.jpg) | the ceiling of the low rooms is plain | gate |
 | **8.7** | [Cavern](../assets/previews/Cavern_Play1.jpg) | The hole over the lake shows a plain bright disc instead of trees. No stairs and no upper paths as in the picture. Beside doors the wall is flat. | gate |
 | **8.7** | [Desert](../assets/previews/Desert_Play1.jpg) | far dunes have a white sheen against the sun; the back of the trading post is a plain wall; played by one player only | gate |
 | **8.7** | [Forest](../assets/previews/Place_Forest.jpg) | leaves of the big pines are large flat faces when you stand right under them | gate |
@@ -216,16 +215,17 @@ Average 7.9
 
 | Mark | Models |
 | ---: | --- |
-| **7** | Jelly Hill, Jelly Cube, Marshmallow Bench |
+| **7** | Marshmallow Bench |
 | **7.4** | Cotton Tree, Chocolate Fountain |
+| **7.5** | Jelly Cube, Jelly Cube Green, Jelly Cube Yellow, Jelly Cube Purple |
 | **7.6** | Lollipop Tree |
-| **7.8** | Sweet Jar |
+| **7.8** | Jelly Hill, Sweet Jar |
 | **8** | Wafer Bridge, Cane Lamp, Doughnut Arch, Gumball Machine, Sugar Crystal, Cupcake Stand |
 | **8.1** | Cookie Rock |
 | **8.2** | Cane Fence, Wafer Stack |
 | **8.3** | Liquorice Wheel, Ice Cream Mountain |
 | **8.4** | Ginger House |
-| **9.1** | Sweet Factory |
+| **9** | Sweet Factory |
 
 ### Capsule
 
@@ -252,23 +252,6 @@ Average 8.0 · [picture](../assets/previews/sheets/Station.jpg). One style, scuf
 | ---: | --- |
 | **8** | Cargo Crate, Cryo Pod, Galley Unit, Holo Table, Lab Tank, Pipe Bank, Plant Rack, Reactor, Sleep Pod, Station Console, Station Kit, Station Port, Station Screen, Station Sign, Station Stool, Station Vent, Suit Locker |
 
-### Volcano
-
-Average 8.1
-
-| Mark | Models |
-| ---: | --- |
-| **7.2** | Volcano Fern, Steam Vent |
-| **7.4** | Obsidian Spike, Ash Tree, Heat Shield |
-| **7.6** | Basalt Columns, Black Boulder |
-| **7.8** | Sensor Mast, Ore Cart |
-| **8** | Rock Ladder |
-| **8.2** | Lava Pump, Cooling Barrel, Stone Head, Lift Cage |
-| **8.4** | Research Hut, Rail Piece |
-| **8.6** | Rope Bridge, Mine Lift, Warning Lamp, Supply Crate, Pump Wheel |
-| **8.8** | Drill Bit |
-| **9.1** | Crater Drill |
-
 ### School
 
 Average 8.1 · [picture](../assets/previews/sheets/School.jpg). Wood grain, scuffed lockers, clear and friendly. Looked at again on 31 December with worn surfaces
@@ -277,6 +260,23 @@ Average 8.1 · [picture](../assets/previews/sheets/School.jpg). Wood grain, scuf
 | ---: | --- |
 | **8** | Coat Hooks, Hall Poster, School Clock, School Lockers, Skeleton, Trophy Case |
 | **8.2** | Ball Cart, Book Shelf, Canteen Counter, Canteen Table, Chalk Board, Fire Alarm, Globe, Lab Table, Paper Stars, Pupil Desk, School Bell, School Chair, School Locker, Teacher Desk |
+
+### Volcano
+
+Average 8.1
+
+| Mark | Models |
+| ---: | --- |
+| **7.2** | Volcano Fern, Steam Vent |
+| **7.4** | Obsidian Spike, Ash Tree |
+| **7.6** | Basalt Columns, Black Boulder |
+| **7.8** | Sensor Mast, Ore Cart |
+| **8** | Rock Ladder |
+| **8.2** | Lava Pump, Cooling Barrel, Lift Cage |
+| **8.4** | Research Hut, Rail Piece, Stone Head |
+| **8.6** | Rope Bridge, Mine Lift, Warning Lamp, Supply Crate, Heat Shield, Pump Wheel |
+| **8.8** | Drill Bit |
+| **9.1** | Crater Drill |
 
 ### Arctic
 
@@ -310,15 +310,6 @@ Average 8.2
 | **8.6** | Pinata Llama, Heat Lamp Stand |
 | **8.7** | Rainbow Machine |
 
-### Prison
-
-Average 8.2 · [picture](../assets/previews/sheets/Prison.jpg). Worn steel, wooden crates, good small jokes. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **8** | Cell Toilet, Height Chart, Laundry Machine, Rules Board, Tally Marks, Weight Bench |
-| **8.3** | Barrier, Bunk Bed, Cell Lever, Guard Desk, Laundry Cart, Mess Counter, Mess Table, Prison Locker, Prison Lockers, Search Light, Siren Light, Stool Bolted, Visit Booth, Wall Camera, Warehouse Crates |
-
 ### Hotel
 
 Average 8.2
@@ -327,13 +318,23 @@ Average 8.2
 | ---: | --- |
 | **7** | Chandelier Rope |
 | **7.8** | Brass Palm |
-| **8** | Lift Hand, Reception Long, Guest Leaf, Quilt Bed, Tall Wardrobe, Silver Trolley, Velvet Chair, Marble Hearth, Mini Bar |
+| **8** | Lift Hand, Reception Long, Guest Leaf, Quilt Bed, Tall Wardrobe, Silver Trolley, Velvet Chair, Marble Hearth, Mini Bar, Flower Tub |
+| **8.1** | Flower Vase |
 | **8.2** | Revolving Door |
 | **8.3** | Chandelier |
 | **8.4** | Lift Gate, Lift Door, Curved Stairs, Key Wall, Guest Door, Luggage Trolley, Cleaning Cart, Hotel Piano, Suitcase Stack, Gallery Rail, Hall Column |
 | **8.6** | Fabric Lamp |
 | **8.7** | Night Table |
 | **9** | Brass Lift |
+
+### Prison
+
+Average 8.2 · [picture](../assets/previews/sheets/Prison.jpg). Worn steel, wooden crates, good small jokes. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Cell Toilet, Height Chart, Laundry Machine, Rules Board, Tally Marks, Weight Bench |
+| **8.3** | Barrier, Bunk Bed, Cell Lever, Guard Desk, Laundry Cart, Mess Counter, Mess Table, Prison Locker, Prison Lockers, Search Light, Siren Light, Stool Bolted, Visit Booth, Wall Camera, Warehouse Crates |
 
 ### Cavern
 
@@ -650,8 +651,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Office Surfaces | only the ceiling is still used, a metal grid with punched tiles and an old water stain. The office itself has its own painted set. | first look |
 | **8** | Shop Surfaces | wet floor and metal walls carry the shop, the walls of each department are painted now, the concrete has cracks, sawn joints and broken corners | first look |
 | **8** | Space Sky | planets and nebulae, strong in the window and in the film | first look |
-| **8.1** | Capsule Run | the lamp spills a few short streaks, not the fountain of the picture | gate |
-| **8.1** | Desk Life | the two gears of light are closed shapes without a hole, so they melt together edge-on; the coffee lands in a teal pool, only a brown patch around it fits the picture; yellow pad curtain is hard to see from across the plaza | gate |
+| **8.2** | Capsule Run | from the side the dust still covers the feet and some rubble for half a second; the wet floor loses its reflections for two seconds under dust or sparks; shown on a posed dinosaur, not in a real charge | gate |
+| **8.2** | Desk Life | the coffee lands in a teal pool, only the brown patch around it fits the picture; yellow pad curtain is hard to see from across the plaza; big flakes sometimes overlap in the globe | gate |
 | **8.2** | Place Surfaces | walls and floors of the older places sculpted again: bevelled joints, rails that throw a shadow, padded panels with bolts, carved wood, chipped tiles. Seen in a corridor in Studio. City, circus and castle still have the older walls. | first look |
 | **8.3** | Capsule Launch | the stapler is one mesh, so its whole body rears up instead of only the lid; the smoke trail leans but hardly shows the S of the picture; low smoke covers the pad next door for about a second | gate |
 | **8.4** | Desert Sky | the cloud wall stands still until the storm itself comes; far mesas have flat outlines | gate |
@@ -670,17 +671,16 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **4** | Scorpion Nest | Codex: Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz. | Codex |
 | **5.5** | Shop Power Cut | Codex: Reduce the explosive transients by 8 dB and shorten them to 30–70 ms. Establish a 50 Hz electrical hum with 100 Hz harmonics before the first switch, then remove successive lamp buzz layers every 350–500 ms. Let the final breaker kill the hum within 100 ms, leaving a short room decay. | Codex |
 | **5.6** | Room | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. | Codex |
-| **5.8** | Sand Pour Loop | Codex: Reduce the sharp crinkling peaks by 4–6 dB and narrow the level swings to about 3 dB. Add a continuous softer stream of grains striking stone around 500 Hz–3 kHz, occasional individual pebble ticks and a quiet 0.5-second stone-room reflection. Crossfade the loop over 400 ms. | Codex |
 | **6** | Double Giggle | Codex: Make the first 0.9 seconds warmer and more conversational. Reserve the unnatural quality for the last two chuckles by raising their pitch 2 semitones and adding a duplicate delayed 35 ms at −15 dB. Keep the ending playful and avoid a sinister cackle. | Codex |
 | **6** | Goose Hiss | Codex: Reduce the initial sub-100 Hz thump by 8–10 dB. Add a 15–30 ms hard beak clack and a low, raspy avian throat sound underneath the hiss at about −8 dB relative to it. Give the airflow a more aggressive initial attack and slightly uneven pressure. | Codex |
 | **6** | Goose Honk | Codex: Each group currently has three pronounced pulses. Merge them into two unmistakable sustained honks of roughly 350 and 500 ms with a 180 ms gap. Add a deep throaty resonance around 180–300 Hz, preserve a piercing nasal edge around 1–2 kHz and make the second honk 2 dB louder. | Codex |
 | **6** | Penguin Honk | Codex: Replace the duck-like attack and sustained brass-like tone with a rough, double-voiced penguin bray. Add irregular 6–9 Hz throat pulses and a falling pitch over the final 200 ms. | Codex |
+| **6** | Sand Pour Loop | Codex: Fill the repeated troughs with a continuous granular stream about 5 dB below the current peaks. Reduce individual scraping attacks by 4 dB, add tiny stone impacts, and overlap the loop boundaries by 150 ms. | Codex |
 | **6.4** | Alien Chatter | Codex: Break up the cackling quality with two or three contrasting consonants and a short breath between phrases. Add a subtly detuned throat resonance 12 dB below the voice for creepiness. Allow 80–120 ms for the final syllable to decay. | Codex |
-| **6.5** | Dust Trickle | Codex: Lower the continuous hiss by 5 dB. Add distinct dry grit impacts lasting 15–40 ms and three small stone ticks around 500–1500 Hz during the final 700 ms. Preserve the accelerating build. | Codex |
-| **7.3** | Room Cavern | Codex: Clarify the water drops with short 2–4 kHz impact details and 1.5–2.5 second diffuse reflections. Reduce any cough-like midrange bursts by 3 dB. Apply a 100 ms wraparound crossfade to smooth the measured onset dip while retaining the continuous air bed. | Codex |
+| **7** | Dust Trickle | Codex: Reduce the heavier rock impacts by 6 dB and emphasize fine grit around 2–6 kHz. Start with a few isolated grains, build through the last 0.7 seconds, and reserve the heavy stone impact for the separate collapse cue. | Codex |
 | **7.8** | Room Graveyard | Codex: Make the distant owl identifiable with a paired rounded hoot around 350–500 Hz, the second note 2–3 semitones lower. Reduce the strongest wind swell by 2 dB and vary the spacing of the three broad gusts to avoid a surf-like rhythm. Smooth the first 15 ms with a wraparound crossfade. | Codex |
 
-<details><summary>219 sounds that are good enough</summary>
+<details><summary>220 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -695,6 +695,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Teacher Whistle | Codex: The concentrated 3.02 kHz tone, rapid amplitude fluctuations and decisive stop fit a short authoritative sports whistle. The duration is well suited to a teacher getting attention. | Codex |
 | **8** | Zombie Step | sounds like a drum hit 84%, not like a dragging footstep | computer |
 | **8.2** | Guest Cough | Codex: The two uneven cough gestures and restricted upper frequencies strongly support a person behind a closed door. The low-frequency emphasis helps establish the obstruction. | Codex |
+| **8.2** | Room Cavern | Codex: The continuous low air bed and scattered resonant droplets support a spacious, quiet cave. The level remains consistent across the loop. | Codex |
 | **8.4** | Ceiling Creak | Codex: Several sharply separated fractures build into a denser burst before fading quickly. The short envelope suits an immediate warning. | Codex |
 | **8.4** | Clown Jingle | too quiet, 0.18 of 1 at its loudest | computer |
 | **8.4** | Door Knock | Codex: Two distinct impacts roughly 280 ms apart create a convincing polite knocking rhythm. Both have a substantial hollow body and a natural-looking decay. | Codex |
@@ -910,6 +911,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
+| **6** | Brainrot Song | Codex: Make the nasal male syllables more distinctly human and bring the accordion forward by 4 dB. Give every beat an identical dry hand clap with a 60–90 ms tail, approximately 3 dB above the accompanying instruments. Preserve the existing 600 ms spacing. | Codex |
+| **7** | Problem Music | Codex: Lower the dominant brass-like lead by 3 dB and add a rounded bass layer around 80–120 Hz. Check the flagged endpoint against the opening downbeat and eliminate any discontinuity with a short phase-aligned crossfade. | Codex |
 | **8** | Backrooms | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Beach | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Capsule | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
@@ -932,10 +935,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Station | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Supermarket | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Win | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
-| **–** | Brainrot Song | nobody has judged it yet | computer |
+| **8.1** | Music | Codex: The steady instrumental arrangement and consistent loudness suit a waiting-room loop. There is no obvious gap at the loop boundary. | Codex |
 | **–** | Film 1 | nobody has judged it yet | computer |
-| **–** | Music | nobody has judged it yet | computer |
-| **–** | Problem Music | nobody has judged it yet | computer |
 
 ## Concept art
 

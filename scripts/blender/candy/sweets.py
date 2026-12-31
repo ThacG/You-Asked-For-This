@@ -42,24 +42,145 @@ def LiquoriceWheel():
         cyl((0, side * 3.2, 13), 1.15, .55, COPPER, (90, 0, 0), .2, 14)
 
 
+def decal(spot, pts, m, lift=.05):
+    """A flat shape laid on a surface given by spot(a, b) -> (point, outward normal), lifted a little."""
+    got = [spot(a, b) for a, b in pts]
+    q = [p + n * lift for p, n in got]
+    n = sum((n for _, n in got), Vector())
+    c = sum(q, Vector()) / len(q) + n.normalized() * .03
+    for i in range(len(q)):
+        tri = [c, q[i], q[(i + 1) % len(q)]]
+        face(tri if (tri[1] - tri[0]).cross(tri[2] - tri[0]).dot(n) > 0 else tri[::-1], m)
+
+
+def blob(a, b, ra, rb, k, turn=0., rough=0.):
+    return [(a + ra * cos(2 * pi * i / k + turn) * (1 + rough * sin(i * 2.7 + turn * 5)), b + rb * sin(2 * pi * i / k + turn) * (1 + rough * cos(i * 1.9 + turn * 3))) for i in range(k)]
+
+
 def JellyHill():
-    cols = 50
-    levels = [(0, 10.3, .6), (.35, 11.0, .85), (2, 10.6, 1), (4.5, 10.0, 1), (6.8, 9.3, 1), (8.6, 8.3, 1), (9.8, 6.9, .85), (10.4, 5.2, .5), (9.9, 3.7, .1), (10.75, 2.8, .25), (11, .01, 0)]
-    rows = []
-    for z, r, f in levels:
-        row = []
-        for j in range(cols):
-            th = 2 * pi * j / cols
-            wave = (abs(sin(th * 5)) ** .45 - .72) * .27 * f
-            row.append((cos(th) * r * (1 + wave) * .97, sin(th) * r * (1 + wave) * .97, z + (wave * 4 if z > 8 else 0)))
-        rows.append(row)
-    grid(rows, lambda i, j: "cjellyGD:ceramic" if j % 5 in (4, 0) and i < 8 else "cjellyGL:ceramic" if j % 5 == 2 and 1 <= i <= 5 else "cjellyG:ceramic", 75, closed=True)
+    cols = 70
+    levels = [(0, 10.3), (.25, 10.95), (.8, 11.1), (1.7, 10.75), (3.0, 10.35), (4.5, 10.0), (5.9, 9.65), (7.2, 9.1), (8.5, 8.35), (9.4, 7.45), (10.1, 6.3), (10.45, 5.1), (10.2, 4.0), (10.05, 3.3), (10.6, 2.6), (10.95, 1.4), (11.0, .01)]
+
+    def at_(th, z, r):
+        f = 1 if .5 < z < 9 else .5
+        wave = (abs(sin(th * 5)) ** .6 - .7) * .26 * f
+        sag = 1 + .02 * sin(th * 3 + 1)
+        return Vector((cos(th) * r * (1 + wave) * sag * .96, sin(th) * r * (1 + wave) * sag * .96, z + (wave * 3 if 8 < z < 10.5 else 0)))
+
+    def radius(z):
+        for (z0, r0), (z1, r1) in zip(levels[:10], levels[1:11]):
+            if z <= z1:
+                return r0 + (r1 - r0) * (z - z0) / (z1 - z0)
+        return levels[10][1]
+
+    def spot(th, z):
+        p = at_(th, z, radius(z))
+        u, v = at_(th + .03, z, radius(z)) - p, at_(th, z + .25, radius(z + .25)) - p
+        return p, u.cross(v).normalized()
+
+    def shade(i, j):
+        th = 2 * pi * (j + .5) / cols
+        ridge = abs(sin(th * 5))
+        z = levels[i][0]
+        if i < 9:
+            k = 1.0 + 7.4 * max(0, ridge - .2) * max(0, 1 - ((z - 3.6) / 7.5) ** 2) + (i > 0) * .8
+        else:
+            k = 2.5 + 4.0 * max(0, ridge - .25) - 2.0 * (i in (12, 13)) + 2.0 * (i >= 15)
+        return "cjG%d:ceramic" % max(0, min(8, round(k if i else 0)))
+
+    grid([[at_(2 * pi * j / cols, z, r) for j in range(cols)] for z, r in levels], shade, 75, closed=True)
+    ridge = lambda k: pi / 10 + k * pi / 5
+    for k in range(10):                                         # fruit set in the jelly, and bubbles
+        th, z = ridge(k) + .03, 2.4 + 2.8 * ((k * .618) % 1)
+        decal(spot, blob(th, z, .085, .85, 7, k, .3), "cjY2:ceramic" if k % 2 else "cjR6:ceramic")
+        decal(spot, blob(th - .02, z, .035, .36, 5, k * 2, .2), "cjY6:ceramic" if k % 2 else "cjR8:ceramic", .12)
+        for i in range(3):
+            t, h = th + .14 * sin(k * 3.1 + i * 2.2), 1.4 + 6.4 * ((k * .414 + i * .33) % 1)
+            decal(spot, blob(t, h, .018 + .006 * i, .18 + .06 * i, 6), "cjG8:ceramic", .13)
+        decal(spot, [(th - .11, 4.6), (th - .075, 4.6), (th - .06, 7.4), (th - .085, 8.3), (th - .115, 7.2)], "cwhite:ceramic", .1)     # the wet shine on every ridge
+        decal(spot, blob(th - .09, 3.7, .022, .24, 6), "cwhite:ceramic", .1)
+
+
+def jellycube(hue):
+    """A sagging cube of jelly: light inside, dark at the rim, fruit and bubbles in it, wet shine."""
+    tone = lambda k: "cj%s%d:ceramic" % (hue, k)
+    faces = {"front": ((1, 0, 0), (0, 0, 1), (0, -1, 0)), "back": ((-1, 0, 0), (0, 0, 1), (0, 1, 0)), "right": ((0, 1, 0), (0, 0, 1), (1, 0, 0)),
+             "left": ((0, -1, 0), (0, 0, 1), (-1, 0, 0)), "top": ((1, 0, 0), (0, 1, 0), (0, 0, 1))}
+
+    def point(name, u, v):
+        a, b, n = (Vector(t) for t in faces[name])
+        p = a * u + b * v + n
+        r = .42
+        core = Vector((max(-1 + r, min(1 - r, p.x)), max(-1 + r, min(1 - r, p.y)), max(-1, min(1 - r, p.z))))
+        d = p - core
+        if d.length > 1e-6:
+            p = core + d.normalized() * r
+        z = (p.z + 1) / 2
+        k = .99 + .13 * (1 - z) ** 2.5 + .035 * sin(pi * z)
+        dip = .42 * max(0, 1 - (p.x * p.x + p.y * p.y) * 1.3) * (z > .9)
+        return Vector((p.x * 3.42 * k, p.y * 3.42 * k, z * 6.0 - dip - .12 * p.x * z * z))
+
+    def spot(name):
+        def f(u, v):
+            p = point(name, u, v)
+            n = (point(name, u + .02, v) - p).cross(point(name, u, v + .02) - p).normalized()
+            return p, n if n.dot(p - Vector((0, 0, 3))) > 0 else -n
+        return f
+
+    cuts = (-1, -.94, -.86, -.74, -.59, -.42, -.25, -.08, .08, .25, .42, .59, .74, .86, .94, 1)
+    for name in faces:
+        a, b, n = (Vector(t) for t in faces[name])
+        flip = a.cross(b).dot(n) < 0
+
+        def shade(i, j, name=name):
+            u, v = (cuts[j] + cuts[j + 1]) / 2, (cuts[i] + cuts[i + 1]) / 2
+            edge = max(0, (u ** 6 + v ** 6) ** (1 / 6))
+            glow = .72 - .42 * v if name != "top" else .66 - .2 * (u * u + v * v)        # the light gathers low down
+            k = glow - .75 * edge ** 4 + .09 * noise.noise(Vector((u * 2.6, v * 2.6, len(name))))
+            return tone(max(0, min(8, round(k * 9))))
+
+        rows = [[point(name, u, v) for u in cuts] for v in cuts]
+        if flip:
+            grid([row[::-1] for row in rows], lambda i, j, s=shade: s(i, len(cuts) - 2 - j), 75)
+        else:
+            grid(rows, shade, 75)
+    for k, name in enumerate(("front", "right", "back", "left", "top")):
+        f = spot(name)
+        for i, (cu, cv, size) in enumerate(((-.28, -.3, .23), (.34, .1, .18), (-.05, .36, .14))):
+            cu, cv = cu * (1 if k % 2 else -1), cv + .06 * sin(k * 2 + i)
+            if name == "top" and i == 2:
+                continue
+            decal(f, blob(cu, cv, size, size * .82, 7, k + i * 2, .25), tone(2 if i != 1 else 4), .04)          # a piece of fruit
+            decal(f, blob(cu - .03, cv + .03, size * .45, size * .36, 5, k * 3 + i, .15), tone(5), .08)
+        for i in range(5):                                          # bubbles with a bright rim
+            cu, cv = .62 * sin(k * 2.9 + i * 2.1), .6 * sin(k * 1.3 + i * 4.3)
+            size = .04 + .014 * (i % 3)
+            decal(f, blob(cu, cv, size, size, 6), tone(7), .1)
+            decal(f, blob(cu + size * .2, cv - size * .2, size * .5, size * .5, 5), tone(4), .14)
+    for name in ("front", "right", "back", "left"):
+        f = spot(name)
+        decal(f, [(-.66, .2), (-.56, .2), (-.53, .5), (-.57, .66), (-.68, .7), (-.7, .46)], "cwhite:ceramic", .09)
+        decal(f, blob(-.63, 0, .055, .07, 6), "cwhite:ceramic", .09)
+    f = spot("top")
+    decal(f, [(-.66, -.5), (-.55, -.62), (-.2, -.66), (.05, -.62), (-.2, -.55), (-.48, -.52), (-.57, -.36), (-.66, -.3)], "cwhite:ceramic", .09)
+    decal(f, blob(.28, -.6, .07, .055, 6), "cwhite:ceramic", .09)
+    decal(f, blob(.55, .5, .1, .06, 6, .8), "cwhite:ceramic", .09)
 
 
 def JellyCube():
-    emit(rbox_bm((7, 7, 6), 1.5, 1.35, 4, 3), "cjellyR:ceramic", 75)
-    with at((-.9, -.9, 6.0)):          # the shine on top
-        emit(rbox_bm((3.2, 3.2, .06), 1.2, 0, 3, 0), "cjellyRL:ceramic", 40)
+    jellycube("R")
+
+
+def JellyCubeGreen():
+    jellycube("G")
+
+
+def JellyCubeYellow():
+    jellycube("Y")
+
+
+def JellyCubePurple():
+    jellycube("P")
 
 
 def LollipopTree():
@@ -536,5 +657,5 @@ def WaferBridge():
                 face(quad, "cbiscuitL:food")
 
 
-THINGS = {f.__name__: f for f in (LiquoriceWheel, WaferBridge, JellyHill, JellyCube, LollipopTree, CottonTree, IceCreamMountain, CookieRock, CaneFence, CaneLamp,
+THINGS = {f.__name__: f for f in (LiquoriceWheel, WaferBridge, JellyHill, JellyCube, JellyCubeGreen, JellyCubeYellow, JellyCubePurple, LollipopTree, CottonTree, IceCreamMountain, CookieRock, CaneFence, CaneLamp,
                                   ChocolateFountain, SweetJar, DoughnutArch, WaferStack, GumballMachine, MarshmallowBench, SugarCrystal, CupcakeStand)}

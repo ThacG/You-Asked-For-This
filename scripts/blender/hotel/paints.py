@@ -9,6 +9,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("hred", "A32C34", "red"), ("hredD", "6C1C26", "darkred"),
     ("hmarble", "DCD2C2", "cream"), ("hmarbleD", "776E68", "stoneD"), ("hmarbleP", "C4A48E", "tan"),
     ("hcream", "EBDDBB", "cream"), ("hlinen", "F1ECE0", "white"), ("hsand", "CBB58E", "tan"),
+    ("hpink", "E078A8", "pink"), ("hpinkL", "F6B0D0", "pink"), ("hlil", "9E7CCE", "lilac"), ("hlilL", "CBB2EA", "lilac"), ("hbloom", "6E4670", "lilac"), ("hpinkD", "C25E90", "pink"), ("hlilD", "8262B0", "lilac"), ("hdelft", "3E5A96", "glazeL"),
     ("hgreen", "3F7A42", "leafA"), ("hgreenL", "669C45", "leafB"), ("hblack", "232023", "ink"), ("hivory", "F2EAD6", "white"),
     ("hsilver", "BFC3C8", "steel"), ("hpat", "34533F", "darkgreen"), ("hpatD", "22382C", "darkgreen"), ("hpatL", "4A6B50", "darkgreen"), ("hbrassP", "8E6628", "brass"),
     ("hsteel", "8A8578", "gunmetal"), ("hsteelD", "5A564E", "charcoal"), ("hcrystal", "F4E8CC", "steel"),

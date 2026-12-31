@@ -74,3 +74,72 @@ def drill(colour, pos, family, cells):
     hot = np.clip((9.5 - z) / 7.0, 0, 1) * (r < 6)
     mix(colour, (236, 84, 20), hot ** 1.3 * .85)
     mix(colour, (255, 206, 90), np.clip((4.6 - z) / 3.0, 0, 1) * (r < 6))
+
+
+tones.WANTED.update({"vfoil": ("C4844E", "copper"), "vidol": ("76625A", "stone"), "vidolD": ("33282A", "stoneD"), "vidolL": ("93807A", "tan"),
+                     "vmouth": ("2A1418", "ink")})
+tones.FINISHES.update({
+    "vplate": (looks.Finish("metal_plate_02", 3.5, .93, (.22, .46), .45, .6, "FFDFB0", .35), (0, 0, 5, -1, None, "shield 2")),
+    "vface": (looks.Finish("rock_face_03", 8, .93, (.6, .92), 0, .35, "C0AC98", .5), (0, 0, 5, -1, None, "idol 2"))})
+tones.add()
+
+
+def shield(colour, pos, normal, cells):
+    """A heat shield that glows in the middle: courses of bent plates, creases, soot below and heat tint at the rim."""
+    x, z = pos[:, 0], pos[:, 1]
+    front = normal[:, 2] > 0
+    slow = (np.sin(x * 1.3 + 1.4 * np.sin(z * .9)) + np.sin(z * 2.1 + x * .7) + np.sin(x * 3.1 - z * 1.7)) / 3
+    wide = np.abs(x) / 4.1 + .06 * slow
+    colour[:] = ramp(wide, [(0, 255, 238, 180), (.1, 250, 196, 112), (.32, 212, 134, 70), (.62, 172, 98, 58), (.85, 196, 122, 74), (1.1, 116, 66, 48)])
+    if not front.any():
+        pass
+    colour[~front] *= np.array([.55, .5, .5], "f")
+    one, two, who = cells(pos * np.array([1, 1, .2], "f") + np.column_stack([np.sin(z * 3.1) * .25, np.sin(x * 2.7) * .25, x * 0]).astype("f"), 1.7, 31)
+    colour *= (.95 + .1 * who + .05 * np.sin(x * 5 + 2 * np.sin(z * 4)) * np.sin(z * 6 + x))[:, None]                                            # creases: every dent takes the light differently
+    mix(colour, (255, 232, 196), np.clip(1 - (two - one) / .06, 0, 1) * (who > .7) * .22)
+    mix(colour, (128, 112, 164), np.clip((z - 6.2) / 1.6, 0, 1) * np.clip(np.abs(x) / 3 + slow * .8 - .25, 0, 1) * .75)   # heat tint in clouds
+    mix(colour, (96, 134, 170), np.clip((z - 7.0) / 1.0, 0, 1) * np.clip(slow * 1.6, 0, 1) * np.clip(np.abs(x) / 2 - .5, 0, 1) * .55)
+    mix(colour, (232, 150, 60), np.clip((z - 5.6) / 1.2, 0, 1) * np.clip(1 - np.abs(z - 6.6 - slow) / .7, 0, 1) * .35)
+    course = np.floor((z - 1.2) / 2.3)
+    seam = np.abs((z - 1.2) - np.round((z - 1.2) / 2.3) * 2.3)
+    joint = np.abs(np.mod(x + course * 1.25, 2.5) - 1.25)
+    line = np.maximum(np.clip(1 - seam / .09, 0, 1), np.clip(1 - (1.25 - joint) / .08, 0, 1)) * front
+    lip = np.maximum(np.clip(1 - np.abs(seam - .17) / .08, 0, 1), np.clip(1 - np.abs(1.25 - joint - .16) / .07, 0, 1)) * front
+    mix(colour, (255, 230, 184), lip * .5)
+    mix(colour, (74, 40, 30), line * .75)
+    soot = np.clip((3.6 - z) / 2.4, 0, 1) * np.clip(.55 + slow, 0, 1)
+    mix(colour, (50, 34, 30), soot * .8)
+
+
+def idol(colour, pos, normal, cells):
+    """The carved face: warm light from above, soot and shade in every cut, cracks, moss that grew over the top."""
+    x, z, y = pos[:, 0], pos[:, 1], pos[:, 2]
+    up = normal[:, 1]
+    slow = (np.sin(x * .9 + 1.3 * np.sin(z * .8)) + np.sin(z * 1.4 + y * .9) + np.sin(y * 1.2 + x * .6)) / 3
+    colour *= (.93 + .2 * np.clip((z - 5) / 11, 0, 1))[:, None]
+    mix(colour, (232, 212, 184), np.clip(up - .25, 0, 1) * .55)                     # the light catches every upper side
+    mix(colour, (48, 36, 36), np.clip(-up - .05, 0, 1) * .75)                       # and every lower side lies in shade
+    front = y > 2.6
+    for cx, cz, rx, rz, how in ((-2.3, 10.4, 1.9, 1.3, .55), (2.3, 10.4, 1.9, 1.3, .55), (0, 6.6, 4.3, 2.1, .35), (-.95, 9.6, .5, 1.5, .5), (.95, 9.6, .5, 1.5, .5)):
+        d = np.hypot((x - cx) / rx, (z - cz) / rz)
+        mix(colour, (50, 36, 34), np.clip(1.5 - d, 0, 1) * how * front)
+    for s in (-1, 1):                                                               # a warm blush, painted
+        d = np.hypot((x - s * 3.4) / 1.2, (z - 8.5) / .65)
+        mix(colour, (214, 108, 62), np.clip(1.3 - d, 0, 1) * .8 * front)
+    mix(colour, (46, 34, 34), np.clip(1 - np.abs(z - 12.9) / .5, 0, 1) * (y > 0) * .55)   # under the headband
+    bend = np.column_stack([np.sin(z * 2.1 + x), np.sin(x * 1.7 + y), np.sin(y * 2.3 + z)]).astype("f") * .3
+    one, two, who = cells(pos + bend, 3.6, 41)
+    keep = np.clip(np.sin(x * .8 + 2) + np.sin(z * .7 + who * 7) + .2, 0, 1)
+    crack = np.clip(1 - (two - one) / .14, 0, 1) * keep
+    lit = np.clip(1 - np.abs(two - one - .24) / .1, 0, 1) * keep
+    mix(colour, (226, 206, 180), lit * .45)
+    mix(colour, (36, 26, 28), crack * .9)
+    mix(colour, (52, 44, 40), np.clip((6.5 - z) / 3, 0, 1) * np.clip(.4 + slow, 0, 1) * .6)     # soot from below
+    one, two, who = cells(pos + bend * 1.5, .9, 42)
+    grow = np.clip((z - 14.2) / 1.6 + slow * 1.5 + (who - .5) * .25, 0, 1) * np.clip(up + .75, 0, 1)
+    drip = np.clip(np.sin(x * 2.3) * np.sin(x * 1.1 + 2) * 2 - .5, 0, 1) * np.clip((z - 12.0) / 2, 0, 1) * (y > 0)
+    moss = np.clip(np.maximum(grow, drip) * 2.2 - .5, 0, 1)
+    mix(colour, (106, 112, 38), moss * .9)
+    mix(colour, (148, 140, 40), moss * np.clip(slow * 2 + up - .4, 0, 1) * .8)
+    mix(colour, (190, 168, 52), moss * np.clip(who * 3 - 2, 0, 1) * np.clip(up + .2, 0, 1))
+    mix(colour, (70, 84, 30), moss * np.clip(.5 - who, 0, 1))

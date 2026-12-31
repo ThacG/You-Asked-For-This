@@ -30,6 +30,21 @@ function Bowl.Build(shell: Instance, threshold: CFrame, feet: number, land: any,
 			local k = table.find(Volcano.Rims, wall.z) :: number
 			local low = Volcano.floor(k + 1)
 			block(shell, "Rim", Vector3.new(wall.w, drop + LIP, 4), at(wall.x, low + (drop + LIP) / 2, wall.z + 1), ROCK, rock)
+			-- Broken columns in front of it, so that it reads as a cliff. Only to look at.
+			if ShopDress.Has("BasaltColumns") then
+				local n = math.max(1, math.floor(wall.w / 13 + 0.5))
+				for i = 1, n do
+					local x = wall.x - wall.w / 2 + (i - 0.5) * wall.w / n
+					local fall = false
+					for _, stream in land.streams do
+						fall = fall or math.abs(stream.x - x) < Volcano.Stream / 2 + wall.w / n / 2 - 1
+					end
+					if not fall then
+						local odd = (i * 7 + k * 5) % 4
+						ShopDress.Put(shell, "BasaltColumns", at(x, low - 1.4, wall.z + 3.1 + odd * 0.25) * CFrame.Angles(0, if odd % 2 == 0 then math.pi else 0, 0), Vector3.new(wall.w / n / 38, (drop + 1.7 + odd * 0.35) / 34, 0.2), true)
+					end
+				end
+			end
 		end
 	end
 	for _, ramp in land.ramps do
@@ -59,7 +74,41 @@ function Bowl.Build(shell: Instance, threshold: CFrame, feet: number, land: any,
 		for _, rim in Volcano.Rims do
 			if rim >= stream.z0 then
 				local k = table.find(Volcano.Rims, rim) :: number
-				block(shell, "LavaFall", Vector3.new(Volcano.Stream - 2, drop + LIP, 0.4), at(stream.x, Volcano.floor(k + 1) + (drop + LIP) / 2, rim + 3.3), GLOW, wet)
+				local low = Volcano.floor(k + 1)
+				-- It runs over the lip, bends down and lands in a pool.
+				block(shell, "LavaStream", Vector3.new(Volcano.Stream - 1, 0.5, 4.6), at(stream.x, low + drop + LIP, rim + 1), GLOW, wet)
+				local bend = block(shell, "LavaBend", Vector3.new(Volcano.Stream - 1, 1.6, 1.6), at(stream.x, low + drop + LIP - 0.55, rim + 3.3), GLOW, wet)
+				bend.Shape = Enum.PartType.Cylinder
+				block(shell, "LavaFall", Vector3.new(Volcano.Stream - 1, drop + LIP - 0.4, 0.9), at(stream.x, low + (drop + LIP - 0.4) / 2, rim + 3.6), GLOW, wet)
+				local pool = block(shell, "LavaPool", Vector3.new(0.6, 13, 13), at(stream.x, low + 0.24, rim + 6) * CFrame.Angles(0, 0, math.pi / 2), GLOW, wet)
+				pool.Shape = Enum.PartType.Cylinder
+				for _, side in if ShopDress.Has("BasaltColumns") then { -1, 1 } else {} do -- the cheeks of the fall
+					ShopDress.Put(shell, "BasaltColumns", at(stream.x + side * (Volcano.Stream / 2 + 1.6), low - 1, rim + 3.8), Vector3.new(0.11, (drop + 3.2) / 34, 0.27), true)
+				end
+			end
+		end
+	end
+	-- Stones along both banks, some with a foot in the lava. They hide where it lies on the ground.
+	if ShopDress.Has("BlackBoulder") then
+		for i, stream in land.streams do
+			for _, side in { -1, 1 } do
+				local z, n = stream.z0 + 6, i * 11 + side
+				while z < Volcano.Back - 3 do
+					n += 1
+					local size = 0.3 + n * 7 % 5 * 0.055
+					local terrace = Volcano.terrace(z)
+					local free = true
+					for _, one in land.bridges do
+						free = free and not (one.x == stream.x and math.abs(one.z - z) < one.d / 2 + 2.5)
+					end
+					for _, rim in Volcano.Rims do
+						free = free and not (z > rim - 2 and z < rim + 5.5)
+					end
+					if free then
+						ShopDress.Put(shell, "BlackBoulder", at(stream.x + side * (Volcano.Stream / 2 + 0.7 + n % 3 * 0.35), Volcano.floor(terrace) - size * 2.6, z) * CFrame.Angles(0, n * 1.9, 0), Vector3.one * size, true)
+					end
+					z += size * 8.6
+				end
 			end
 		end
 	end

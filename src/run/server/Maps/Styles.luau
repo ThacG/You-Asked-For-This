@@ -14,6 +14,7 @@ export type Style = {
 	puddles: number?, soft: boolean?, wobble: boolean?, -- soft: carpet. wobble: shift the pictures, so nobody sees the same stain in every room
 	panels: number?, off: string?, -- panels: how many of the lamps beside the one that counts still glow, as light on the ceiling only. off: the colour of a dead one
 	brass: boolean?, full: number?, -- brass: one small lamp in a brass ring instead of four panels. full: the share of long walls with something on them
+	stone: string?, matt: boolean?, -- stone: posts and a cornice round wide openings, in this colour. matt: walls that lamps leave no white spots on
 	rock: boolean?, -- a cave: terrain grows over the walls, see Rock
 	tops: { string }?, -- outdoors: no ceiling, the lamps hang on wires, and these models stand on the walls
 	hang: { string }, at: { [string]: number }, -- what hangs on long walls, and how high
@@ -70,12 +71,14 @@ Styles.List = {
 	},
 	Museum = {
 		mood = "Museum", high = 17, open = { Wide = 13, Door = 9 }, names = true,
-		wall = { art = "PlaceSurfaceMuseumWall", wide = 17, color = "3E5F5A" }, floor = { art = "PlaceSurfaceMuseumFloor", wide = 16, high = 16, color = "C9BFAE" }, ceiling = { art = "PlaceSurfaceMansionCeiling", wide = 20, high = 20, color = "8C8474" },
+		stone = "D8CDBC", matt = true,
+		wall = { art = "PlaceSurfaceMuseumStone", wide = 17, color = "B9AC9A" }, floor = { art = "PlaceSurfaceMuseumFloor", wide = 16, high = 16, color = "C9BFAE" }, ceiling = { art = "PlaceSurfaceMansionCeiling", wide = 20, high = 20, color = "8C8474" },
 		edge = "C8BCA4", trim = "B08D45", glow = "FFE2B0", lamp = Vector3.new(3, 0.5, 3), brass = true, full = 0.9, exit = "GIFT SHOP", map = "PLEASE DO NOT TOUCH",
 		hang = { "PaintingLarge", "BrassWallLamp", "PaintingSmall", "BrassWallLamp", "PaintingLarge" }, at = { PaintingLarge = 5.6, PaintingSmall = 6, BrassWallLamp = 8.4 },
 	},
 	Hotel = {
 		mood = "Hotel", high = 17, open = { Wide = 13, Door = 9 }, names = true,
+		stone = "6E3F28", matt = true,
 		wall = { art = "PlaceSurfaceHotelWall", wide = 17, color = "24605A" }, floor = { art = "PlaceSurfaceMuseumFloor", wide = 16, high = 16, color = "D9CFC0" }, ceiling = { art = "PlaceSurfaceHotelCeiling", wide = 20, high = 20, color = "8A6A4A" },
 		edge = "6E3F28", trim = "B68A47", glow = "FFCF92", lamp = Vector3.new(3, 0.5, 3), brass = true, full = 0.8, exit = "CHECK OUT", map = "PLEASE PAY AT THE DESK",
 		hang = { "PaintingLarge", "FabricLamp", "PaintingSmall", "FabricLamp", "PaintingLarge" }, at = { PaintingLarge = 5.6, PaintingSmall = 6, FabricLamp = 5.9 },

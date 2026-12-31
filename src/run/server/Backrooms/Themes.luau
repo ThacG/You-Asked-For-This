@@ -253,7 +253,7 @@ Themes.List = {
 		Corridor = { name = "CORRIDOR", sides = { { { "BrassPalm", -12 }, { "NightTable", -4 }, { "CleaningCart", 8 } }, { { "SilverTrolley", -9 }, { "BrassPalm", 10 } }, { { "LuggageTrolley", -10 }, { "VelvetChair", 0 }, { "NightTable", 8 } } } },
 		Hall = { name = "THE LOBBY", clear = true, great = {
 			{ "CurvedStairs", 0, 13.65 }, { "KeyWall", -38.35, 45, 1 }, { "ReceptionLong", -28.5, 45, 1 }, { "HotelPiano", 28, 46, 3, true }, { "MarbleHearth", 37, 68, 3, true },
-			{ "VelvetChair", 27, 64, 1, true }, { "VelvetChair", 27, 73, 1, true }, { "BrassPalm", -36, 76, 0, true }, { "BrassPalm", 36, 77, 0, true }, { "BrassPalm", -36, 30, 0, true }, { "BrassPalm", 36, 30, 0, true },
+			{ "VelvetChair", 27, 64, 1, true }, { "VelvetChair", 27, 73, 1, true }, { "BrassPalm", -36, 76, 0, true }, { "BrassPalm", 36, 77, 0, true }, { "FlowerTub", -36, 30, 0, true }, { "FlowerTub", 36, 30, 0, true },
 			{ "LuggageTrolley", -28, 70, 1, true }, { "SuitcaseStack", -37, 66, 0, true }, { "SilverTrolley", -30, 57, 0, true }, { "NightTable", -34, 33.5, 0, true },
 		} },
 		Waiting = { name = "LOUNGE", sets = { { { "VelvetChair", -6, -5, 0 }, { "VelvetChair", 6, -5, 0 }, { "VelvetChair", -6, 6, 2 }, { "VelvetChair", 6, 6, 2 }, { "SilverTrolley", 0, 0, 0 }, { "MarbleHearth", 0, -33, 0 }, { "HotelPiano", 0, 30, 2 } } }, sides = { { { "BrassPalm", -6 }, { "NightTable", 4 } }, { { "MiniBar", -5 }, { "VelvetChair", 3 } } }, corners = { "BrassPalm", "SuitcaseStack" }, chance = 0.8 },

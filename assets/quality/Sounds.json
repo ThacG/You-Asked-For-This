@@ -258,6 +258,23 @@
    "faults": [
     "9 of our other tracks fit 'a silly nonsense song with accordion and hand claps' better"
    ]
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "0afdfc61293d",
+   "listened": false,
+   "mark": 6.0,
+   "marks": {
+    "recognise": 5.0,
+    "mood": 7.0,
+    "body": 5.0,
+    "shape": 8.0,
+    "clean": 8.0
+   },
+   "good": "The 9.6-second duration matches exactly 16 beats at 100 BPM. Regular attacks and distinct quiet gaps support the freeze mechanic, and the duck-like character suggests comedy.",
+   "improve": "Make the nasal male syllables more distinctly human and bring the accordion forward by 4 dB. Give every beat an identical dry hand clap with a 60–90 ms tail, approximately 3 dB above the accompanying instruments. Preserve the existing 600 ms spacing.",
+   "redo": "Original ridiculous nonsense chant, exactly 100 BPM, exactly 16 beats and 9.6 seconds, goofy nasal adult male singing clearly articulated invented syllables, unmistakable wheezing accordion chords, one loud dry human hand clap precisely every 600 milliseconds starting at zero, short staccato phrases with quiet freeze gaps, seamless loop, no animal sounds."
   }
  },
  "CallBell": {
@@ -1498,6 +1515,23 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "b974c7c68dd5",
+   "listened": false,
+   "mark": 6.0,
+   "marks": {
+    "recognise": 7.0,
+    "mood": 5.0,
+    "body": 6.0,
+    "shape": 7.0,
+    "clean": 9.0
+   },
+   "good": "The distinct chuckle pulses and diminishing final breath give the laugh a readable shape. Its short duration suits a gameplay clue.",
+   "improve": "Make the first 0.9 seconds warmer and more conversational. Reserve the unnatural quality for the last two chuckles by raising their pitch 2 semitones and adding a duplicate delayed 35 ms at −15 dB. Keep the ending playful and avoid a sinister cackle.",
+   "redo": "A close, dry, friendly human chuckle lasting 1.4 seconds, spontaneous and warm for the first second, then the final two little laughs repeat with slightly unnatural matching timing and a small upward pitch shift, amusingly suspicious doppelganger reveal, subtle and funny, no evil witch cackle, no horror effects, natural breath tail."
   }
  },
  "DoubleTag": {
@@ -1593,31 +1627,33 @@
   ],
   "heard": {
    "on": "2026-12-31",
-   "stamp": "609da20f3c38",
+   "stamp": "584d80d8d9c4",
    "marks": {
-    "recognise": 8,
+    "recognise": 3,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like rocks falling 92%, not like dust and grit trickling"
+   ]
   },
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "609da20f3c38",
+   "stamp": "584d80d8d9c4",
    "listened": false,
-   "mark": 6.0,
+   "mark": 7.0,
    "marks": {
-    "recognise": 5.0,
-    "mood": 6.0,
+    "recognise": 6.0,
+    "mood": 8.0,
     "body": 6.0,
-    "shape": 6.0,
+    "shape": 8.0,
     "clean": 8.0
    },
-   "good": "The fine high-frequency texture and gradual swell fit a lightweight falling material. The overall duration is close to the brief.",
-   "improve": "Lower the continuous 6–12 kHz hiss by 5 dB. Add irregular grain impacts around 1–4 kHz and several tiny pebble ticks, keeping the trickle active until 1.65 s before a short fade.",
-   "redo": "Exactly 1.8 seconds of fine dry limestone dust and gritty sand trickling from a cracked cave ceiling, individual grains pattering onto stone, gradually increasing density with a few tiny distinct pebble clicks near the end, subtle urgent warning, no steam, snake hiss or large impact."
+   "good": "The increasing density over 1.82 seconds creates a clear warning progression. The scattered impacts suggest loose material coming away overhead.",
+   "improve": "Reduce the heavier rock impacts by 6 dB and emphasize fine grit around 2–6 kHz. Start with a few isolated grains, build through the last 0.7 seconds, and reserve the heavy stone impact for the separate collapse cue.",
+   "redo": "Exactly 1.8 seconds of warning before a ceiling stone falls, sparse fine dust and tiny grit descending onto a stone floor, increasingly dense dry granular patter, a few miniature pebble ticks near the end, tense and clearly audible, no large falling rocks or collapse impact."
   }
  },
  "FilmArrive": {
@@ -2966,19 +3002,40 @@
  },
  "Music": {
   "kind": "music",
-  "brief": "friendly relaxed waiting-room music for the lobby on the desk of a giant boss, a loop",
+  "brief": "friendly relaxed waiting-room music for the lobby on the desk of a giant boss, a loop The file is exactly one round of the loop, so full level at its end is right.",
   "words": "friendly relaxed waiting room music",
   "kin": [],
   "older": "8c1d38027cd0",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "8c1d38027cd0",
+   "on": "2026-12-31",
+   "stamp": "e94990e2e70f",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
     "clean": 9.5
    },
    "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "e94990e2e70f",
+   "listened": false,
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 7.5,
+    "body": 8.0,
+    "shape": 9.0,
+    "clean": 8.0
+   },
+   "good": "The steady instrumental arrangement and consistent loudness suit a waiting-room loop. There is no obvious gap at the loop boundary.",
+   "improve": "Soften the electric guitar presence by 2 dB around 2–4 kHz and bring out warm, playful keyboard accents. Keep the current loop length and continuous ending. Mood remains uncertain without playback.",
+   "redo": "",
+   "rounds": [
+    8.2,
+    8.0
+   ]
   }
  },
  "MutationSparkle": {
@@ -3211,8 +3268,8 @@
   "kin": [],
   "older": "b2580a41beb3",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "b2580a41beb3",
+   "on": "2026-12-31",
+   "stamp": "706f828b4234",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
@@ -3220,25 +3277,29 @@
     "clean": 9.5
    },
    "faults": [
-    "sounds like a witch cackling 99%, not like a penguin calling"
+    "sounds like a duck quacking 56%, not like a penguin calling"
    ]
   },
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "b2580a41beb3",
+   "stamp": "706f828b4234",
    "listened": false,
-   "mark": 5.0,
+   "mark": 6.0,
    "marks": {
-    "recognise": 4.0,
-    "mood": 5.0,
-    "body": 4.0,
-    "shape": 5.0,
+    "recognise": 5.0,
+    "mood": 6.5,
+    "body": 5.5,
+    "shape": 7.5,
     "clean": 8.0
    },
-   "good": "The curved pitch and little answering note give the call some animal character. The decay looks clean.",
-   "improve": "Remove 280 ms of leading silence. Lower the main call by four semitones, add a rough nasal throat layer 8 dB underneath and give the second note more presence. The smooth harmonics suggest a cartoon cackle.",
-   "redo": "A real penguin giving one short nasal, braying honk followed by a quieter throaty chirrup. Slightly raspy, endearing and unmistakably avian. Immediate onset, natural breath and decay, close wildlife recording, 0.8 seconds, isolated, no background."
+   "good": "The two short introductory calls followed by a sustained honk give the animal a distinct vocal gesture.",
+   "improve": "Replace the duck-like attack and sustained brass-like tone with a rough, double-voiced penguin bray. Add irregular 6–9 Hz throat pulses and a falling pitch over the final 200 ms.",
+   "redo": "A single real penguin calling up close, two short breathy throat grunts followed by a raspy, double-voiced nasal bray with irregular flutter and a falling finish. Slightly comical, natural wildlife recording, 1.4 seconds, dry and isolated, no duck quack or brass instrument.",
+   "rounds": [
+    7.0,
+    5.0
+   ]
   }
  },
  "PhoneRing": {
@@ -3435,14 +3496,31 @@
   "kin": [],
   "older": "fde80a5a82d6",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "a2ac720de936",
+   "on": "2026-12-31",
+   "stamp": "5b786c106986",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
     "clean": 9.5
    },
    "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "5b786c106986",
+   "listened": false,
+   "mark": 7.0,
+   "marks": {
+    "recognise": 7.0,
+    "mood": 8.0,
+    "body": 6.0,
+    "shape": 7.0,
+    "clean": 7.0
+   },
+   "good": "The strong regular pulse and repeating phrases suit freeze dance. The changing pitched layers suggest playful movement.",
+   "improve": "Lower the dominant brass-like lead by 3 dB and add a rounded bass layer around 80–120 Hz. Check the flagged endpoint against the opening downbeat and eliminate any discontinuity with a short phase-aligned crossfade.",
+   "redo": "Original cheerful 30-second freeze-dance party instrumental, bouncy melodic hooks, playful brass accents, rounded bass, crisp hand percussion and a clear steady dance beat, polished balanced production, seamless beat-aligned loop without an ending flourish."
   }
  },
  "ProblemSplash": {
@@ -3814,7 +3892,7 @@
  },
  "RoomCavern": {
   "kind": "room",
-  "brief": "a deep cave, water drips and slow air, a quiet loop",
+  "brief": "a deep cave, water drips and slow air, a quiet loop The file is exactly one round of the loop, so full level at its end is right.",
   "words": "water dripping in a cave",
   "kin": [
    "water dripping",
@@ -3822,7 +3900,7 @@
   ],
   "heard": {
    "on": "2026-12-31",
-   "stamp": "ca8b3bdcd9be",
+   "stamp": "330c5aff2343",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -3834,19 +3912,19 @@
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "ca8b3bdcd9be",
+   "stamp": "330c5aff2343",
    "listened": false,
-   "mark": 6.8,
+   "mark": 8.2,
    "marks": {
-    "recognise": 6.0,
-    "mood": 7.0,
-    "body": 7.0,
-    "shape": 7.0,
-    "clean": 7.0
+    "recognise": 8.0,
+    "mood": 8.0,
+    "body": 8.0,
+    "shape": 9.0,
+    "clean": 8.0
    },
-   "good": "The continuous background and scattered transients suggest a spacious environment with enough variation to sustain a loop.",
-   "improve": "Reduce the prominent burst around 9.7 s by 6 dB. Add distinct water drops with 0.8–1.5 s cavern reflections and a gently moving 100–300 Hz air layer. Crossfade the loop over 500 ms.",
-   "redo": "Quiet deep limestone cavern ambience, slow hollow air moving through distant passages, sparse individual water droplets hitting shallow pools with long natural stone echoes, subtle low resonance, peaceful and mysterious, seamless 20-second loop, no voices or coughing."
+   "good": "The continuous low air bed and scattered resonant droplets support a spacious, quiet cave. The level remains consistent across the loop.",
+   "improve": "Reduce the two strongest drip attacks around 3.4 and 13.5 seconds by 3 dB. Give individual droplets slightly different pitches and reflection times.",
+   "redo": ""
   }
  },
  "RoomCircus": {
@@ -3935,7 +4013,7 @@
  },
  "RoomGraveyard": {
   "kind": "room",
-  "brief": "an old graveyard at night, wind and a far owl, calm and a little mysterious, a loop",
+  "brief": "an old graveyard at night, wind and a far owl, calm and a little mysterious, a loop The file is exactly one round of the loop, so full level at its end is right.",
   "words": "wind in a graveyard at night",
   "kin": [
    "wind blowing",
@@ -3943,33 +4021,35 @@
   ],
   "heard": {
    "on": "2026-12-31",
-   "stamp": "bedf4e7b40de",
+   "stamp": "0cc80385e415",
    "marks": {
-    "recognise": 3,
-    "loud": 8,
+    "recognise": 8,
+    "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a wolf howling 100%, not like wind in a graveyard at night"
-   ]
+   "faults": []
   },
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "bedf4e7b40de",
+   "stamp": "0cc80385e415",
    "listened": false,
-   "mark": 5.8,
+   "mark": 7.8,
    "marks": {
-    "recognise": 5.0,
-    "mood": 6.0,
-    "body": 5.0,
-    "shape": 5.0,
-    "clean": 8.0
+    "recognise": 7.0,
+    "mood": 8.0,
+    "body": 7.5,
+    "shape": 8.0,
+    "clean": 8.5
    },
-   "good": "The restrained background and isolated distant call leave plenty of space for gameplay.",
-   "improve": "Raise the wind bed by 8 dB and lower the call by 4 dB. Replace the sustained howl-like contour with two rounded owl hoots around 350–500 Hz, separated by 400 ms. Introduce gentle wind movement throughout.",
-   "redo": "Old rural graveyard at midnight, continuous gentle wind through sparse trees and weathered gravestones, distant soft two-part owl hoot, faint rustling leaves, calm and slightly mysterious, seamless 20-second environmental loop, no wolves or threatening cries."
+   "good": "The slow wind swells and isolated tonal events suit a calm, mysterious nighttime setting. The restrained level leaves room for gameplay sounds.",
+   "improve": "Make the distant owl identifiable with a paired rounded hoot around 350–500 Hz, the second note 2–3 semitones lower. Reduce the strongest wind swell by 2 dB and vary the spacing of the three broad gusts to avoid a surf-like rhythm. Smooth the first 15 ms with a wraparound crossfade.",
+   "redo": "Seamless 24-second old graveyard at night, gentle irregular wind moving through sparse trees and weathered gravestones, one distant owl giving two soft rounded descending hoots, faint dry leaves, calm and slightly mysterious, spacious natural outdoor ambience, no wolves, ocean surf or horror stingers.",
+   "rounds": [
+    7.8,
+    7.8
+   ]
   }
  },
  "RoomHospital": {
@@ -4126,33 +4206,31 @@
   ],
   "heard": {
    "on": "2026-12-31",
-   "stamp": "6c36f5abffef",
+   "stamp": "af1e64168ea5",
    "marks": {
-    "recognise": 3,
-    "loud": 9.5,
-    "real": 9.5,
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like plastic bag crinkling 70%, not like sand pouring"
-   ]
+   "faults": []
   },
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "6c36f5abffef",
+   "stamp": "af1e64168ea5",
    "listened": false,
-   "mark": 5.8,
+   "mark": 6.0,
    "marks": {
-    "recognise": 5.0,
+    "recognise": 7.0,
     "mood": 5.0,
     "body": 6.0,
-    "shape": 6.0,
+    "shape": 5.0,
     "clean": 7.0
    },
-   "good": "The continuous fine-grained high-frequency activity provides a plausible starting texture for falling particles. There is enough variation to avoid a completely static noise bed.",
-   "improve": "Reduce the sharp crinkling peaks by 4–6 dB and narrow the level swings to about 3 dB. Add a continuous softer stream of grains striking stone around 500 Hz–3 kHz, occasional individual pebble ticks and a quiet 0.5-second stone-room reflection. Crossfade the loop over 400 ms.",
-   "redo": "Seamless eight-second loop of dry fine sand steadily pouring from a crack in an ancient tomb ceiling onto sandstone, countless tiny granular impacts, soft continuous sandy cascade, occasional heavier grains bouncing, subtle hollow stone chamber reflections, ominous hourglass urgency, stable uninterrupted flow, no paper, plastic, wind or music."
+   "good": "The broadband grain texture strongly suggests sand. The changing density gives the material some movement.",
+   "improve": "Fill the repeated troughs with a continuous granular stream about 5 dB below the current peaks. Reduce individual scraping attacks by 4 dB, add tiny stone impacts, and overlap the loop boundaries by 150 ms.",
+   "redo": "Seamless 6.6-second stream of dry sand pouring continuously from a tomb ceiling onto stone, thousands of fine grains with occasional tiny pebble ticks, ominous hourglass urgency, subtle stone-room reflections, steady density without rhythmic scraping or gaps."
   }
  },
  "SaucerBeam": {
@@ -4391,34 +4469,38 @@
   "kin": [],
   "older": "77338f945ab4",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "77338f945ab4",
+   "on": "2026-12-31",
+   "stamp": "46add0872426",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
-    "real": 8.5,
+    "real": 7.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like a cannon 97%, not like the power of a building failing"
+    "sounds like a cannon 99%, not like the power of a building failing"
    ]
   },
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "77338f945ab4",
+   "stamp": "46add0872426",
    "listened": false,
-   "mark": 3.0,
+   "mark": 5.5,
    "marks": {
-    "recognise": 2.0,
-    "mood": 4.0,
-    "body": 5.0,
-    "shape": 2.0,
-    "clean": 7.0
+    "recognise": 4.5,
+    "mood": 6.5,
+    "body": 6.0,
+    "shape": 6.5,
+    "clean": 8.0
    },
-   "good": "The opening transient has substantial weight and a clear decay. It could supply the main breaker impact.",
-   "improve": "Lower the opening impact by 8 dB and shorten its boom to 200 ms. Add a steady electrical buzz before the failure, then five distinct relay clacks and fluorescent sputters spaced 250–550 ms apart. Remove a layer of hum with each shutdown until the room falls silent.",
-   "redo": "Interior of a large shop suffering a cascading power failure over four seconds. Electrical transformer hum, heavy mechanical breaker clunk, then five separate banks of fluorescent lamps sputtering and switching off successively into the distance. Ventilation motor winds down, final relay snaps into eerie silence. Realistic electrical machinery, no explosion or gunshot."
+   "good": "Five staggered transients establish a sequence of failures, with a stronger final event and a decaying electrical-looking tonal layer.",
+   "improve": "Reduce the explosive transients by 8 dB and shorten them to 30–70 ms. Establish a 50 Hz electrical hum with 100 Hz harmonics before the first switch, then remove successive lamp buzz layers every 350–500 ms. Let the final breaker kill the hum within 100 ms, leaving a short room decay.",
+   "redo": "Inside a large shop during a building-wide electrical failure. Start with fluorescent lamp buzz and low mains hum, then five rows of lights switch off in succession across the room, each with a small dry relay click and a disappearing buzz layer. Finish with one heavy breaker clack, a brief descending motor whine and sudden eerie quiet. Four seconds, spacious realistic interior, no explosions or gunshots.",
+   "rounds": [
+    7.0,
+    4.0
+   ]
   }
  },
  "SkeletonRattle": {

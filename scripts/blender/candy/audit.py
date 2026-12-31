@@ -35,7 +35,7 @@ for n in sys.argv[1:] or book['models']:
     wrong = int(((face * r[:, :3].reshape(-1, 3, 3).sum(1)).sum(1) < 0).sum())
     pts = tri.reshape(-1, 3)
     lo, hi = pts.min(0), pts.max(0)
-    size = table[n]['size']
+    size = table['JellyCube' if n.startswith('JellyCube') else n]['size']
     over = [round(float(v), 2) for v in (max(-lo[0], hi[0]) - size[0] / 2, max(-lo[1], hi[1]) - size[1] / 2, hi[2] - size[2])]
     bad = []
     if len(tri) > book['models'][n]['most']:

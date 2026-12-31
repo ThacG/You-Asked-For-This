@@ -28,6 +28,20 @@ def blender(tmp, review=False, cpu=False):
 
 
 bake.blender = blender
+plain = bake.surface.weather
+
+
+def weather(colour, pos, family):
+    """Plate armour gets its polish painted on; it needs the direction every point looks, which the painter has at hand."""
+    if family == 'mnplate':
+        paints.shine(colour, pos, sys._getframe(1).f_locals['normal'])
+    else:
+        plain(colour, pos, family)
+
+
+bake.surface.weather = weather
+looks_ = __import__('looks')
+looks_.WEAR['mnplate'] = (0, 0, 5, -1, None, 'shine 1')
 
 
 def enter(names):

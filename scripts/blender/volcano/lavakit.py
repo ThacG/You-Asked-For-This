@@ -6,7 +6,7 @@ import paints  # noqa: F401
 import bmesh
 from mathutils import Matrix, Vector
 
-kit.FAMILIES += tuple(k for k in ("vpaint", "vscrew", "vlava", "vglow") if k not in kit.FAMILIES)
+kit.FAMILIES += tuple(k for k in ("vpaint", "vscrew", "vlava", "vglow", "vplate", "vface") if k not in kit.FAMILIES)
 SQ = [(1, 1), (-1, 1), (-1, -1), (1, -1)]
 IRON, RUST, RUSTD = "vsteelD:ironwork", "vrust:rustpaint", "vrustD:rustpaint"
 YEL, YELD = "vyel:coat", "vyelD:coat"

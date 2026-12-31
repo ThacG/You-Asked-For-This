@@ -274,6 +274,8 @@
     168
    ],
    "picture": "Concept_Hotel_A.png"
-  }
+  },
+  "FlowerVase": {"most": 3000, "class": "small", "picture": "Concept_Hotel_A.png", "px": [8, 345, 98, 448]},
+  "FlowerTub": {"most": 3000, "class": "small", "picture": "Concept_Hotel_A.png", "px": [402, 615, 492, 708]}
  }
 }

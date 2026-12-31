@@ -10,6 +10,7 @@ import bake, gate, tones  # noqa: E401,E402
 sys.path.insert(0, str(HERE))
 import paints  # noqa: E402,F401
 sys.path.insert(1, str(HERE.parent / 'farm'))
+paints.patches.install()
 bake.looks.OUTSIDE.add('Keep')
 bake.atlas.BLURRED = 15
 gate.KNOWN = OUT / 'checks'

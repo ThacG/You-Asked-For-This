@@ -12,9 +12,33 @@ How the game gets from this repository to testers. The lobby and the capsule run
 
 Step 3 decides what people get when they press Play. An agent never does it without a yes from Thac.
 
-## Newest files, 31 December 2026, first person
+## Newest files, night of 31 December 2026, the holiday run
 
-These replace the ones described below. Publish both the same way.
+Publish **both** files, one right after the other. They share new saved data, so one without the other does not fit.
+
+1. Open `assets/.local/Release/Capsule Run.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the place `Capsule Run` → overwrite.
+2. Open `assets/.local/Release/Lobby.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the start place → overwrite.
+3. Creator Hub → the experience → Passes: put the five passes on sale. They do nothing in the version that is online now, so do this last.
+
+Done already: the content questionnaire, data deletion and the leaderboard template `TopFind`.
+
+**What is new for testers**
+
+| Area | New |
+| --- | --- |
+| Places | Cavern, graveyard, farm, arctic, hotel, Candyland and volcano. City, castle, circus and museum made again. Tall halls in school, hospital, prison, station and mansion |
+| Floors | School, mansion, museum, station, city and supermarket 2, hospital, prison, hotel and the castle keep 3, the cavern has a second one below |
+| Jobs | Ten objectives besides catching, items with rarities and mutations, special finds, depths without an end |
+| Difficulty | Hard words mean more traps, stronger monsters and targets that are harder to fetch, and they pay more |
+| Lobby | Shop, passes, four leaderboards, invitations, settings |
+
+**Try with two people first,** because everything here was only tested with one: an invitation, a contract with a two-person objective, carrying somebody up a staircase, leaving and coming back.
+
+The files before this are in `assets/.local/Release/old/1231b`.
+
+## Earlier files, 31 December 2026, first person
+
+These are the ones online now.
 
 - The mouse is free whenever a screen is open, in the run and in the lobby.
 - You see your own arms, and things lie in your hands. A carried teammate lies lower, so you can see where you walk.
@@ -55,7 +79,7 @@ Nothing in them may point to this computer. Pictures and models are uploaded one
 
 | Step | Command |
 | --- | --- |
-| What still has to be uploaded | `python scripts/publish/upload.py plan`, then the printed line in Studio with the place of the experience open. A file that is only on this computer has no right to upload. |
+| What still has to be uploaded | `python scripts/publish/upload.py plan`, then the printed line in Edit in the Studio window of the **published** lobby. A file that is only on this computer has no right to upload. |
 | Take the numbers over | `python scripts/publish/upload.py take <answer.json>` |
 | Sounds into packs | `python scripts/publish/sounds.py pack`, afterwards `sounds.py done Pack1 <number>` for each |
 | Numbers into the code | `python scripts/publish/book.py` writes src/common/shared/Published.luau |

@@ -85,7 +85,7 @@ def render(parts, turn, elev, size=640, want=None):
 def crop(name, size=640):
     row = BOOK['models'][name]
     x, y, X, Y = row['px']
-    ref = cv2.imread(str(ROOT / 'assets/previews' / BOOK['picture']))[y:Y, x:X]
+    ref = cv2.imread(str(ROOT / 'assets/previews' / row.get('picture', BOOK['picture'])))[y:Y, x:X]
     k = .93 * size / max(ref.shape[:2])
     ref = cv2.resize(ref, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
     card = np.full((size, size, 3), 205, np.uint8)

@@ -642,6 +642,36 @@
       "smoother dome than the sheet, moss as small flat flecks, few rocks beside the ears"
      ],
      "stamp": "2e2fc3cb7cef"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "brows and lip read as bent tubes, painted moss is blotchy, rocks simpler and no mossed rocks in front as large as drawn"
+     ],
+     "stamp": "adfd0df352ca"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "brows and lip read as bent tubes, painted moss is blotchy, rocks simpler than drawn"
+     ],
+     "stamp": "80b133b68176"
     }
    ]
   },
@@ -702,6 +732,21 @@
       "flat colour bands, no warm glow across the plate"
      ],
      "stamp": "c8a4adb262ed"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plate pattern coarser than the sheet, faceted rivets, no side braces with feet bolts"
+     ],
+     "stamp": "8d7e612af2a3"
     }
    ]
   },
@@ -845,6 +890,29 @@
     },
     "faults": [
      "terraces look flatter than the picture, no sea around"
+    ],
+    "shots": [
+     "assets/previews/Volcano_Play1.jpg",
+     "assets/previews/Volcano_Play2.jpg",
+     "assets/previews/Volcano_Play3.jpg"
+    ]
+   },
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code, independent review",
+    "marks": {
+     "recognise": 9.0,
+     "match": 7.5,
+     "landmarks": 8.5,
+     "life": 8.0,
+     "light": 8.0,
+     "ground": 7.5,
+     "play": 8.0
+    },
+    "faults": [
+     "the lava lip stands above the ground as a square block",
+     "broad flat terraces, the picture climbs to a crater",
+     "flat crimson band between sea and hills"
     ],
     "shots": [
      "assets/previews/Volcano_Play1.jpg",

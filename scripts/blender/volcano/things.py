@@ -145,33 +145,52 @@ def rockladder():
         cylb((-1.55, .1, 1.5 + i * 1.66), (1.55, .1, 1.5 + i * 1.66), .24, "vwood:beam", 6, 0)
 
 
+def rivet(x, y, z, r=.27, m="vbrass:shiny"):
+    """A domed head that looks to the front: five triangles."""
+    bm = bmesh.new()
+    ring = [bm.verts.new((x + cos(i * 2 * pi / 5 + 1.57) * r, y, z + sin(i * 2 * pi / 5 + 1.57) * r)) for i in range(5)]
+    tip = bm.verts.new((x, y - r * .75, z))
+    for i in range(5):
+        bm.faces.new((ring[i], ring[(i + 1) % 5], tip))
+    emit(bm, m, 80)
+
+
 def heatshield():
-    # a bent wall of plates that looks forward, hollow side to the front
-    n = 8
+    # a bent wall of dented plates that looks forward, hollow side to the front
+    n, rows = 10, 8
     y = lambda x: .75 - 1.2 * (x / 4.1) ** 2
-    cols = [-4.1 + 8.2 * i / n for i in range(n + 1)]
-    zs = (1.2, 3.4, 5.9, 8.1)
-    for k, (a, b) in enumerate(zip(zs, zs[1:])):
+    r = kit.random.Random(7)
+    bm = bmesh.new()
+    grid = []
+    for k in range(rows + 1):
+        z = 1.2 + 6.9 * k / rows
+        row = []
+        for i in range(n + 1):
+            x = -4.1 + 8.2 * i / n
+            dent = r.uniform(-.13, .13) if 0 < i < n and 0 < k < rows else 0
+            row.append(bm.verts.new((x, y(x) - .22 + dent, z)))
+        grid.append(row)
+    for k in range(rows):
         for i in range(n):
-            x0, x1 = cols[i], cols[i + 1]
-            c = abs((x0 + x1) / 2)
-            m = "vshL:shiny" if c < 1.2 else "vshV:shiny" if (k == 2 and c > 2) else "vsh:shiny"
-            face([(x0, y(x0) - .22, a), (x1, y(x1) - .22, a), (x1, y(x1) - .22, b), (x0, y(x0) - .22, b)], m)
-            face([(x0, y(x0) + .22, a), (x0, y(x0) + .22, b), (x1, y(x1) + .22, b), (x1, y(x1) + .22, a)], "vrustD:coat")
-    sweep([(0, y(0) - .26, 1.7), (0, y(0) - .26, 7.9)], .16, WARM, 4)
+            bm.faces.new((grid[k][i], grid[k][i + 1], grid[k + 1][i + 1], grid[k + 1][i]))
+    emit(bm, "vfoil:vplate", 32)
+    cols = [-4.1 + 8.2 * i / 6 for i in range(7)]
+    for a, b in zip(cols, cols[1:]):
+        face([(a, y(a) + .22, 1.2), (a, y(a) + .22, 8.1), (b, y(b) + .22, 8.1), (b, y(b) + .22, 1.2)], "vfoil:vplate")
     for z in (1.2, 8.35):
-        sweep([(x, y(x), z) for x in cols], .42, "vrust:coat", section=SQ, angle=30)
-        for x in cols[2:-1:3]:
-            bulb((x, y(x) - .46, z), .2, BRASS)
+        sweep([(x, y(x), z) for x in cols], .46, "vrustD:coat", section=SQ, angle=30)
+        for i in range(7 if z > 4 else 5):
+            x = -3.3 + 6.6 * i / (6 if z > 4 else 4)
+            rivet(x, y(x) - .47, z)
     for s in S:
         x = s * 4.45
-        box((x, -.5, 4.5), (1.1, 1.2, 9.0), "vrust:rustpaint", .2, seg=1)
+        box((x, -.5, 4.5), (1.1, 1.2, 9.0), "vrustD:rustpaint", .2, seg=1)
         box((x, -.45, .45), (1.4, 2.6, .9), "vrustD:coat", .2, seg=1)
-        chunk((x, -1.45, .7), (x, -.8, 4.2), .6, "vrust:coat", .12)
-        chunk((x, 1.0, .7), (x, -.1, 4.2), .6, "vrust:coat", .12)
+        chunk((x, -1.45, .7), (x, -.8, 4.2), .6, "vrustD:coat", .12)
+        chunk((x, 1.0, .7), (x, -.1, 4.2), .6, "vrustD:coat", .12)
         box((x, -.5, 9.05), (1.3, 1.4, .3), "vrustD:coat", .1, seg=1)
         for z in (2.2, 7.8):
-            bulb((x, -1.2, z), .26, BRASS)
+            rivet(x, -1.12, z, .34)
 
 
 THINGS = {"WarningLamp": warninglamp, "CoolingBarrel": coolingbarrel, "SensorMast": sensormast, "SupplyCrate": supplycrate, "OreCart": orecart,

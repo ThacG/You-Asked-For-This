@@ -193,6 +193,21 @@
       "steel duller and browner than drawn, visor is a plain slotted box, curled crest partly hidden behind the duster"
      ],
      "stamp": "5ab00594f8e3"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "cooler and more banded than the warm steel of the sheet, visor is a box with slits, no round eye holes, feather duster angular"
+     ],
+     "stamp": "27eaa88ab72d"
     }
    ]
   },

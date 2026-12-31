@@ -967,6 +967,62 @@
      "stamp": "c103b6ba8e55"
     }
    ]
+  },
+  "FlowerVase": {
+   "most": 3000,
+   "class": "small",
+   "picture": "Concept_Hotel_A.png",
+   "box": [
+    0.00625,
+    0.47917,
+    0.07656,
+    0.62222
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Leaves few and flat, petals matte, blue pattern simpler than drawn"
+     ],
+     "stamp": "109798316fe5"
+    }
+   ]
+  },
+  "FlowerTub": {
+   "most": 3000,
+   "class": "small",
+   "picture": "Concept_Hotel_A.png",
+   "box": [
+    0.31406,
+    0.85417,
+    0.38438,
+    0.98333
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Pale stone urn where the picture has a dark glazed pot, green heart shows as a smooth mass"
+     ],
+     "stamp": "00d1143eac44"
+    }
+   ]
   }
  },
  "map": {
@@ -1049,6 +1105,27 @@
     },
     "faults": [
      "wide rooms upstairs have an empty middle"
+    ],
+    "shots": [
+     "assets/previews/Hotel_Play1.jpg",
+     "assets/previews/Hotel_Play2.jpg",
+     "assets/previews/Hotel_Play3.jpg"
+    ]
+   },
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code, independent review",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.0,
+     "landmarks": 9.0,
+     "life": 7.5,
+     "light": 7.5,
+     "ground": 8.5,
+     "play": 8.5
+    },
+    "faults": [
+     "light even everywhere, little small clutter"
     ],
     "shots": [
      "assets/previews/Hotel_Play1.jpg",

@@ -447,52 +447,62 @@
   "by": "Claude Code",
   "picture": "Concept_FX_DeskLife_A.png",
   "faults": [
-   "the two gears of light are closed shapes without a hole, so they melt together edge-on",
-   "the coffee lands in a teal pool, only a brown patch around it fits the picture",
-   "yellow pad curtain is hard to see from across the plaza"
+   "the coffee lands in a teal pool, only the brown patch around it fits the picture",
+   "yellow pad curtain is hard to see from across the plaza",
+   "big flakes sometimes overlap in the globe"
   ],
   "shots": [
-   "assets/previews/FX_DeskLife_Coffee.jpg",
+   "vfx/DeskLife/captures/Coffee.jpg",
+   "vfx/DeskLife/captures/Gears.jpg",
+   "vfx/DeskLife/captures/GearsBehind.jpg",
+   "vfx/DeskLife/captures/Globe.jpg",
    "assets/previews/FX_DeskLife_Heart.jpg",
    "assets/previews/FX_DeskLife_Pads.jpg",
-   "assets/previews/FX_DeskLife_Pond.jpg",
-   "assets/previews/FX_DeskLife_Weld.jpg"
+   "assets/previews/FX_DeskLife_Pond.jpg"
   ],
   "on": "2026-12-31",
   "marks": {
    "match": 8.0,
    "story": 8.5,
    "timing": 8.0,
-   "readable": 8.0,
+   "readable": 8.5,
    "clean": 8.0
   },
-  "before": []
+  "before": [
+   8.1
+  ]
  },
  "effect/CapsuleRun": {
   "kind": "effect",
   "by": "Claude Code",
   "picture": "Concept_FX_CapsuleRun_A.png",
   "faults": [
-   "the lamp spills a few short streaks, not the fountain of the picture"
+   "from the side the dust still covers the feet and some rubble for half a second",
+   "the wet floor loses its reflections for two seconds under dust or sparks",
+   "shown on a posed dinosaur, not in a real charge"
   ],
   "shots": [
-   "assets/previews/FX_CapsuleRun_Dust.jpg",
-   "assets/previews/FX_CapsuleRun_Hit.jpg",
-   "assets/previews/FX_CapsuleRun_Crash.jpg",
+   "vfx/CapsuleRun/captures/Crash.jpg",
+   "vfx/CapsuleRun/captures/Dust.jpg",
+   "vfx/CapsuleRun/captures/CrashBeats.jpg",
+   "vfx/CapsuleRun/captures/Lamp.jpg",
+   "vfx/CapsuleRun/captures/Steps.jpg",
    "assets/previews/FX_CapsuleRun_Dizzy.jpg",
-   "assets/previews/FX_CapsuleRun_Steps.jpg",
-   "assets/previews/FX_CapsuleRun_Lamp.jpg"
+   "assets/previews/FX_CapsuleRun_Snort.jpg",
+   "assets/previews/FX_CapsuleRun_Feathers.jpg"
   ],
   "on": "2026-12-31",
   "marks": {
    "match": 8.0,
-   "story": 8.0,
+   "story": 8.5,
    "timing": 8.5,
    "readable": 8.0,
    "clean": 8.0
   },
   "before": [
-   7.9
+   7.9,
+   8.1,
+   8.1
   ]
  }
 }

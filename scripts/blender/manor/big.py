@@ -140,39 +140,45 @@ def bigfireplace():
                 n += 1
 
 
-def limb(a, b, r0, r1, m=STEEL, n=8):
+def limb(a, b, r0, r1, m="mnarm:mnplate", n=8):
     sweep([a, b], [r0, r1], m, n, angle=50)
 
 
 def armourstand():
     """4 x 4 x 9: a round little knight on a plinth, one hand on his hip, the other holding a pink duster high."""
+    GOLD = GOLDL = GOLDD = "mnarmG:mnplate"
     span(-1.95, 1.95, -1.7, 1.7, 0, .45, WOODD, .1)
     span(-1.75, 1.75, -1.5, 1.5, .45, .75, WOOD, .08)
     for s in (-1, 1):
-        ico((s * .72, -.35, 1.05), (.55, .85, .4), "mnarm:mnbrass", 2, angle=50)                  # feet
-        limb((s * .7, 0, 1.1), (s * .66, 0, 2.2), .34, .48, "mnarm:mnbrass")
-        ico((s * .66, -.1, 2.3), (.46, .5, .38), "mnarmD:mnbrass", 1, angle=50)                  # knees
-        limb((s * .66, 0, 2.3), (s * .55, 0, 3.4), .42, .55, "mnarm:mnbrass")
-    lathe([(0, 3.0), (.95, 3.1), (1.25, 3.55), (1.05, 3.9), (0, 3.9)], "mnarmD:mnbrass", n=10, angle=30)
+        ico((s * .72, -.35, 1.05), (.55, .85, .4), "mnarm:mnplate", 2, angle=50)                  # feet
+        limb((s * .7, 0, 1.1), (s * .66, 0, 2.2), .34, .48, "mnarm:mnplate")
+        ico((s * .66, -.1, 2.3), (.46, .5, .38), "mnarmD:mnplate", 1, angle=50)                  # knees
+        limb((s * .66, 0, 2.3), (s * .55, 0, 3.4), .42, .55, "mnarm:mnplate")
+    lathe([(0, 3.0), (.95, 3.1), (1.25, 3.55), (1.05, 3.9), (0, 3.9)], "mnarmD:mnplate", n=10, angle=30)
     torus((0, 0, 3.85), 1.02, .17, "mncanvas:leather", n=12, k=4)
     B((0, -1.15, 3.85), (.5, .16, .4), GOLD, .05)
-    lathe([(0, 3.9), (.95, 3.95), (1.3, 4.6), (1.38, 5.2), (1.1, 5.75), (.6, 5.95), (0, 6.0)], "mnarm:mnbrass", n=14, angle=50)
-    sweep([(0, -1.12, 4.1), (0, -1.38, 4.9), (0, -1.2, 5.6)], .09, "mnarmD:mnbrass", 4)
+    lathe([(0, 3.9), (.95, 3.95), (1.3, 4.6), (1.38, 5.2), (1.1, 5.75), (.6, 5.95), (0, 6.0)], "mnarm:mnplate", n=14, angle=50)
+    sweep([(0, -1.12, 4.1), (0, -1.38, 4.9), (0, -1.2, 5.6)], .06, GOLD, 4)
     for x, z in ((-.75, 4.55), (.75, 4.55), (-.85, 5.3), (.85, 5.3)):
         ball_((x, -1.12, z), .11, GOLDL)
     torus((0, 0, 5.85), .66, .14, GOLD, n=10, k=4)
     # head: a helmet with a visor, slits and a knob
-    lathe([(0, 5.9), (.62, 5.95), (.92, 6.4), (.95, 6.95), (.72, 7.45), (.35, 7.72), (0, 7.8)], "mnarm:mnbrass", n=12, angle=50)
-    xz([(-.8, 6.25), (0, 6.05), (.8, 6.25), (.88, 6.95), (0, 7.1), (-.88, 6.95)], -.62, .45, "mnarm:mnbrass", .14)
-    for z, w in ((6.82, .62), (6.55, .5)):
-        B((0, -1.08, z), (w * 2, .05, .09), BLACK, 0)
-    for x in (-.3, 0, .3):
-        B((x, -1.08, 6.3), (.1, .05, .16), BLACK, 0)
+    lathe([(0, 5.9), (.62, 5.95), (.92, 6.4), (.95, 6.95), (.72, 7.45), (.35, 7.72), (0, 7.8)], "mnarm:mnplate", n=12, angle=50)
+    xz([(-.8, 6.25), (0, 6.05), (.8, 6.25), (.88, 6.95), (0, 7.1), (-.88, 6.95)], -.62, .45, "mnarm:mnplate", .14)
+    B((0, -1.13, 6.78), (1.38, .1, .24), "mnblack:cloth", 0)                        # the visor slit
+    for x in (-.27, .27):
+        B((x, -1.13, 6.47), (.17, .1, .32), "mnblack:cloth", 0)
+    for z in (6.96, 6.6):                                                           # engraved rims round the slit
+        rod((-.82, -1.15, z), (.82, -1.15, z), .045, GOLD, 4)
+    for s in (-1, 1):                                                               # leather straps that hold the plates
+        torus((s * .57, 0, 2.95), .53, .09, "mncanvas:leather", n=10, k=3)
+        torus((s * .69, 0, 1.8), .44, .09, "mncanvas:leather", n=10, k=3)
+    torus((0, 0, 4.55), 1.28, .07, GOLD, n=14, k=3)
     for s in (-1, 1):
         disc(s * .92, 6.75, -.1, .17, .17, GOLD, .2, 8)
     # the crest: a thick plume of steel that rises and curls over to the back, edged with gold
     crest = [(0, -.45, 7.55), (0, -.3, 8.2), (0, .15, 8.62), (0, .72, 8.55), (0, 1.02, 8.12), (0, .86, 7.74), (0, .52, 7.76), (0, .5, 8.04)]
-    sweep(crest, [.2, .27, .3, .28, .24, .19, .14, .09], "mnarm:mnbrass", 8, angle=60)
+    sweep(crest, [.2, .27, .3, .28, .24, .19, .14, .09], "mnarm:mnplate", 8, angle=60)
     sweep([(x, y, z + w) for (x, y, z), w in zip(crest[:5], (.2, .27, .3, .27, .1))], .08, GOLD, 4)
     torus((0, 0, 6.55), .97, .08, GOLD, n=12, k=3)
     # gold edges at the knees and the wrists
@@ -183,16 +189,16 @@ def armourstand():
     torus((1.42, -.45, 4.1), .34, .09, GOLD, (0, 60, 30), n=10, k=3)
     # shoulders and arms: left hand on the hip, right one up with the duster
     for s in (-1, 1):
-        ico((s * 1.38, 0, 5.5), (.68, .72, .55), "mnarm:mnbrass", 2, angle=50)
+        ico((s * 1.38, 0, 5.5), (.68, .72, .55), "mnarm:mnplate", 2, angle=50)
         torus((s * 1.45, 0, 5.2), .5, .1, GOLDD, (0, s * 28, 0), n=10, k=3)
-    limb((1.5, 0, 5.3), (1.92, -.1, 4.5), .3, .36, "mnarm:mnbrass")
-    ico((1.93, -.1, 4.45), .35, "mnarmD:mnbrass", 1, angle=50)
-    limb((1.9, -.12, 4.45), (1.25, -.55, 3.95), .34, .27, "mnarm:mnbrass")
-    ico((1.18, -.6, 3.95), (.34, .36, .32), "mnarm:mnbrass", 1, angle=50)
-    limb((-1.45, 0, 5.5), (-2.0, -.2, 6.05), .34, .32, "mnarm:mnbrass")
-    ico((-2.0, -.22, 6.1), .36, "mnarmD:mnbrass", 1, angle=50)
-    limb((-2.0, -.25, 6.1), (-1.8, -.5, 7.1), .3, .34, "mnarm:mnbrass")
-    ico((-1.78, -.52, 7.25), (.38, .38, .34), "mnarm:mnbrass", 1, angle=50)
+    limb((1.5, 0, 5.3), (1.92, -.1, 4.5), .3, .36, "mnarm:mnplate")
+    ico((1.93, -.1, 4.45), .35, "mnarmD:mnplate", 1, angle=50)
+    limb((1.9, -.12, 4.45), (1.25, -.55, 3.95), .34, .27, "mnarm:mnplate")
+    ico((1.18, -.6, 3.95), (.34, .36, .32), "mnarm:mnplate", 1, angle=50)
+    limb((-1.45, 0, 5.5), (-2.0, -.2, 6.05), .34, .32, "mnarm:mnplate")
+    ico((-2.0, -.22, 6.1), .36, "mnarmD:mnplate", 1, angle=50)
+    limb((-2.0, -.25, 6.1), (-1.8, -.5, 7.1), .3, .34, "mnarm:mnplate")
+    ico((-1.78, -.52, 7.25), (.38, .38, .34), "mnarm:mnplate", 1, angle=50)
     limb((-2.0, -.58, 6.85), (-1.2, -.5, 8.3), .12, .12, "mnwood:beam", 6)
     ball_((-1.2, -.5, 8.3), .21, GOLD)
     # the feathers

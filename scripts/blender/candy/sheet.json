@@ -33,7 +33,7 @@
   },
   "JellyHill": {
    "class": "small",
-   "most": 1500,
+   "most": 3000,
    "px": [
     1082,
     35,
@@ -43,7 +43,37 @@
   },
   "JellyCube": {
    "class": "small",
-   "most": 500,
+   "most": 3000,
+   "px": [
+    1402,
+    55,
+    1612,
+    240
+   ]
+  },
+  "JellyCubeGreen": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    1402,
+    55,
+    1612,
+    240
+   ]
+  },
+  "JellyCubeYellow": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    1402,
+    55,
+    1612,
+    240
+   ]
+  },
+  "JellyCubePurple": {
+   "class": "small",
+   "most": 3000,
    "px": [
     1402,
     55,

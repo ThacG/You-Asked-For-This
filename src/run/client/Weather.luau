@@ -87,12 +87,12 @@ Weather.Places = {
 		sky = "Desert", lean = 40,
 		drone = "RoomForest", loud = 0.3, -- until it has a sound of its own
 	},
-	-- Dusk inside an old crater: ash in the air and the glow of the lake from below. The sky of the desert until it has its own.
+	-- Dusk inside an old crater: a violet evening over it, some ash in the air and the glow of the lake from below.
 	Volcano = {
-		day = look("5A3A36", "8A5A48", 2.2, 17.4, 0.34, 2.2, "D8704A", "4A2830", 0.3, 0, "FFD8C0", 0.02),
-		dusk = look("482C2E", "6E443C", 1.5, 17.55, 0.4, 2.6, "B0583E", "32202A", 0.35, 0, "F0B098", 0.04),
+		day = look("6E4A58", "98687A", 2.6, 17, 0.26, 1.3, "D88A90", "7A4878", 0.3, 0, "FFE0D0", 0.03),
+		dusk = look("54384A", "7E5464", 1.8, 17.3, 0.33, 1.9, "B06A74", "56345C", 0.35, 0, "F0B8A8", 0.05),
 		dark = look("17120F", "241A18", 0.12, 0.2, 0.46, 1.6, "3A2420", "120C0A", 0, 0, "3A241C"),
-		sky = "Desert", lean = 60,
+		sky = "Harvest", lean = 34,
 		drone = "RoomDesert", loud = 0.4,
 	},
 	-- Black sky and a hard white sun: no air, so no haze and no clouds. The big blue planet is drawn by MoonController.

@@ -34,6 +34,9 @@ plain = bake.surface.weather
 
 def weather(colour, pos, family):
     """The finishes of the drill are painted by place, the rest as everywhere."""
+    if family in ('vplate', 'vface'):
+        (paints.shield if family == 'vplate' else paints.idol)(colour, pos, sys._getframe(1).f_locals['normal'], bake.surface.cells)
+        return
     if family == 'vglow':
         plain(colour, pos, family)
     if family in ('vpaint', 'vscrew', 'vlava', 'vglow'):

@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Client = script.Parent.Parent
+local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
 local Candy = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Candy"))
 local Drift = require(Client:WaitForChild("Drift"))
 local Kit = require(Client:WaitForChild("Kit"))
@@ -16,7 +17,7 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
 
 local NEAR = 150 -- studs. nothing further away is moved
-local CHOCOLATE, LIGHT = Color3.fromHex("5A2F1C"), Color3.fromHex("9A6038")
+local CHOCOLATE = Color3.fromHex("5A2F1C")
 local FLAME = Color3.fromHex("FFB347")
 
 local CandyController = {}
@@ -24,7 +25,7 @@ local CandyController = {}
 local player = Players.LocalPlayer
 local map: Instance?
 local made: { Instance } = {} -- everything of this map that is only on this client
-local streaks: { { part: Part, river: BasePart, phase: number, side: number } } = {}
+local flows: { { layer: Texture, from: number, speed: number } } = {}
 local drips: { { part: Part, at: Vector3, phase: number } } = {}
 local jellies: { [Instance]: { { part: BasePart, at: CFrame, size: Vector3 } } } = {}
 local wheel: { core: CFrame, parts: { { part: BasePart, at: CFrame } } }? = nil
@@ -51,7 +52,7 @@ local function leave()
 		end
 	end
 	table.clear(made)
-	table.clear(streaks)
+	table.clear(flows)
 	table.clear(drips)
 	table.clear(jellies)
 	table.clear(flames)
@@ -63,17 +64,23 @@ local function leave()
 end
 
 local function river(part: BasePart)
-	local long = (part:GetAttribute("Long") :: number?) or 12
-	for i = 1, math.ceil(long / 9) do
-		local side = ((i * 37) % 9) - 4
-		table.insert(streaks, { part = thin(Vector3.new(0.3 + i % 3 * 0.15, 0.08, 4 + i % 4 * 1.6), LIGHT, 0.75), river = part, phase = i * 9, side = side })
+	if part:FindFirstChildOfClass("Texture") then -- it streamed out and came back
+		return
 	end
+	local layer = Instance.new("Texture")
+	local pool = (part :: Part).Shape == Enum.PartType.Cylinder -- it lies on its side and does not run anywhere
+	layer.Texture, layer.Face, layer.StudsPerTileU, layer.StudsPerTileV, layer.Parent = Art.of("PlaceSurfaceChocolate.png"), if pool then Enum.NormalId.Right else Enum.NormalId.Top, 36, 36, part
+	table.insert(made, layer)
+	if pool then
+		return
+	end
+	table.insert(flows, { layer = layer, from = part.Size.Z / 2, speed = Candy.Speed / 2 })
 end
 
 local function fountain(core: BasePart)
 	for i = 1, 6 do
 		local turn = i / 6 * math.pi * 2
-		table.insert(drips, { part = thin(Vector3.new(0.6, 2.2, 0.6), CHOCOLATE, 0.1), at = core.Position + Vector3.new(math.sin(turn) * 3.6, 10, math.cos(turn) * 3.6), phase = i / 6 })
+		table.insert(drips, { part = thin(Vector3.new(0.45, 0.7, 0.45), CHOCOLATE, 0.1), at = core.Position + Vector3.new(math.sin(turn) * 3.1, 7, math.cos(turn) * 3.1), phase = i / 6 })
 	end
 end
 
@@ -235,17 +242,12 @@ local function frame(_: number)
 	end
 	local calm = Ui.calm()
 	local eye = workspace.CurrentCamera.CFrame.Position
-	for _, one in streaks do
-		local long = (one.river:GetAttribute("Long") :: number?) or 12
-		local near = (one.river.Position - eye).Magnitude < NEAR + long / 2
-		if near then
-			local along = (one.phase + (if calm then 0 else t * Candy.Speed)) % long
-			one.part.CFrame = one.river.CFrame * CFrame.new(one.side, 0.2, long / 2 - along)
-		end
+	for _, one in if calm then {} else flows do
+		one.layer.OffsetStudsV = (one.from + t * one.speed) % one.layer.StudsPerTileV
 	end
 	for _, one in drips do
 		local share = if calm then 0.5 else (t * 0.9 + one.phase) % 1
-		one.part.CFrame = CFrame.new(one.at - Vector3.yAxis * share * 7)
+		one.part.CFrame = CFrame.new(one.at - Vector3.yAxis * share * 5)
 		one.part.Transparency = if calm then 0.3 else share * 0.7
 	end
 	for home, list in jellies do

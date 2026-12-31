@@ -193,50 +193,43 @@ def stonehead():
 
 def idolhead(head):
     # one rounded mass, wider at the jaw, so that it reads as a carved boulder and not as stacked blocks
+    head, light, dark = "vidol:vface", "vidolL:vface", "vidolD:vface"
     with at((0, .2, 0), scale=(1, .82, 1)):
         lathe([(0, 4.6), (4.4, 4.6), (5.45, 5.8), (5.55, 7.6), (5.05, 9.4), (5.05, 11.6), (4.8, 13.6), (4.3, 15.2), (3.2, 16.6), (1.6, 17.3), (0, 17.45)], head, n=20, angle=50)
-        lathe([(5.0, 13.1), (5.4, 13.3), (5.1, 15.0), (4.55, 15.2)], "vblockD:carved", n=20, angle=30)
-    box((0, -4.3, 5.6), (5.4, 1.5, 1.8), head, .75, seg=2)                  # chin
+        lathe([(4.95, 12.9), (5.6, 13.25), (5.35, 14.9), (4.1, 15.25)], light, n=20, angle=30)
     front = -4.15
-    for s in S:                                          # one heavy brow ledge in two halves, eyes shut with joy, cheeks
-        chunk((s * .25, front - .65, 12.3), (s * 4.3, front + .35, 11.7), 1.4, head, .5)
-        sweep(curve([(s * 3.6, front - .05, 9.9), (s * 2.3, front - .5, 11.1), (s * .9, front - .1, 9.9)], 4), .46, "vheadD:coat", 6)
-        ico((s * 3.1, front + .05, 8.8), (1.25, .8, .85), "vorange:coat", 1)
-    box((0, front - .25, 10.2), (1.4, 1.3, 2.6), head, .6, seg=2)           # nose
-    ico((0, front - .65, 9.2), (1.3, 1.0, .85), head, 2)
+    for s in S:                                          # a deep brow, eyes squeezed shut with joy
+        sweep(curve([(s * .35, front - .55, 11.9), (s * 2.3, front - .85, 12.7), (s * 4.5, front + .2, 11.3)], 5), .72, head, 5)
+        sweep(curve([(s * 3.8, front - .2, 9.7), (s * 2.3, front - .75, 11.2), (s * .9, front - .3, 9.7)], 5), .5, dark, 6)
+    sweep(curve([(0, front - .3, 11.8), (0, front - .9, 10.0), (0, front - 1.0, 9.2)], 4), .6, head, 7)   # nose
+    ico((0, front - .75, 9.0), (1.55, 1.1, .9), head, 1)
     low = front - .75
-    mouth = [(-3.5, 8.0), (0, 8.2), (3.5, 8.0), (2.8, 6.6), (1.4, 5.9), (0, 5.7), (-1.4, 5.9), (-2.8, 6.6)]
-    face([(x, low + .15, z) for x, z in mouth], "vheadD:coat")
-    sweep([(x, low, z) for x, z in mouth + mouth[:1]], .5, head, 5)
-    ico((0, low + .15, 6.3), (1.6, .35, .55), "vshV:coat", 1)
-    box((0, low + .05, 7.8), (4.6, .35, .55), "vblock:carved", .08, seg=1)
+    mouth = [(-3.7, 8.3), (-1.8, 7.8), (0, 7.7), (1.8, 7.8), (3.7, 8.3), (3.0, 6.6), (1.6, 5.6), (0, 5.3), (-1.6, 5.6), (-3.0, 6.6)]
+    face([(x, low + .12, z) for x, z in mouth][::-1], "vmouth:coat")
+    face([(x, low + .06, z) for x, z in ((-2.7, 8.0), (0, 7.55), (2.7, 8.0), (2.5, 7.4), (0, 6.95), (-2.5, 7.4))][::-1], light)     # teeth
+    ico((0, low + .2, 5.95), (1.8, .4, .6), "vshV:coat", 1)
+    sweep([(x, low, z) for x, z in mouth[:5]], .34, head, 5)                               # upper lip
+    sweep(curve([(x, low - .1, z) for x, z in (mouth[4:] + mouth[:1])], 3), .6, head, 5)  # a full lower lip
     for s in S:                                          # square ears that stand out from the sides
         x = s * 5.75
-        box((x, -.6, 9.0), (2.5, 3.4, 5.4), head, .8, seg=2)
-        line = [(x - .7 * s, 7.4), (x + .6 * s, 7.4), (x + .6 * s, 10.6), (x - .5 * s, 10.6), (x - .5 * s, 8.6), (x + .1 * s, 8.6)]
+        box((x, -.6, 9.0), (2.6, 3.4, 5.6), head, .95, seg=1)
+        line = [(x - .7 * s, 7.4), (x + .65 * s, 7.4), (x + .65 * s, 10.7), (x - .55 * s, 10.7), (x - .55 * s, 8.6), (x + .15 * s, 8.6)]
         for a, b in zip(line, line[1:]):
-            beam((a[0], -2.4, a[1]), (b[0], -2.4, b[1]), .4, "vheadD:coat")
-    box((0, -4.25, 14.1), (2.6, .9, 2.6), head, .4, seg=1)
-    box((0, -4.75, 14.1), (1.2, .2, 1.4), "vheadD:coat", 0)
+            beam((a[0], -2.4, a[1]), (b[0], -2.4, b[1]), .48, dark)
+    box((0, -4.3, 14.1), (2.6, 1.0, 2.8), light, .45, seg=1)
+    box((0, -4.82, 14.1), (1.2, .2, 1.4), dark, 0)
     for x in (-3.0, 3.0):
-        box((x, -3.85, 14.1), (1.3, .7, 1.3), head, .25, seg=1)
-    # moss in many small soft clumps over the crown, and some that hangs down
-    for i in range(22):
-        a = i * 2.39996
-        q = ((i + .5) / 22) ** .5
-        x, y = cos(a) * q * 3.9, sin(a) * q * 3.1 + .2
-        crag((x, y, 17.45 - 2.1 * q * q), (2.0 - .6 * q, 1.8 - .5 * q, 1.0), "vmoss:moss", 9, 100 + i, 0)
-    for i, (x, y, z, h) in enumerate(((-4.4, -2.0, 14.6, 2.6), (-2.2, -4.15, 15.3, 1.4), (4.3, -2.4, 14.6, 1.8))):
-        twoface([(x - .8, y, z), (x + .8, y, z), (x + .3, y - .25, z - h * .55), (x, y - .3, z - h), (x - .4, y - .25, z - h * .6)], "vmoss:moss")
+        box((x, -3.95, 14.1), (1.3, .7, 1.3), head, .3, seg=1)
 
 
 def idolheap():
-    for i, (x, y, z, w, d, h) in enumerate(((-4.1, -3.2, 2.4, 4.8, 4.6, 5.2), (.2, -4.4, 1.8, 5.4, 3.6, 3.8), (4.3, -3.0, 2.2, 4.6, 4.8, 4.8), (-4.4, 1.4, 2.2, 4.4, 6.0, 4.6), (4.5, 1.6, 2.1, 4.2, 6.0, 4.4), (0, 2.6, 3.0, 9.4, 7.0, 6.2))):
-        crag((x, y, z), (w, d, h), ROCK if i % 2 else ROCKL, 10, 90 + i, .25, .05)
-    for i, (x, y, z, s) in enumerate(((-4.3, -3.6, 4.2, 3.0), (4.5, -3.4, 3.8, 2.4), (.6, -4.6, 3.1, 2.2))):
-        crag((x, y, z), (s, s * .8, .8), "vmoss:moss", 8, 110 + i, 0)
-    flower((-3.6, -5.4, 2.0), 1.5)
-    flower((4.3, -5.2, 2.2), 1.3)
+    # rocks that hug the chin and climb to the ears, mossed on top, and two flowers
+    for i, (x, y, z, w, d, h) in enumerate(((-4.3, -3.2, 2.5, 5.0, 4.6, 5.4), (0, -4.3, 1.9, 5.2, 3.6, 4.0), (4.4, -3.0, 2.3, 4.8, 4.8, 5.0), (-4.7, 1.3, 2.5, 4.6, 6.0, 5.4), (4.8, 1.5, 2.3, 4.4, 6.0, 5.0), (0, 2.6, 3.0, 9.4, 7.0, 6.2))):
+        crag((x, y, z), (w, d, h), "vidol:vface" if i % 3 else "vidolL:vface", 12, 90 + i, .28, .05)
+    for i, (x, y, z, s) in enumerate(((-4.4, -3.4, 5.1, 3.4), (4.5, -3.3, 4.7, 2.8), (.3, -4.5, 3.8, 3.0))):
+        crag((x, y, z), (s, s * .8, 1.0), "vmoss:moss", 10, 110 + i, .15)
+    flower((-3.7, -5.6, 2.2), 1.8)
+    flower((4.3, -5.4, 2.4), 1.6)
 
 
 ROCKS = {"BasaltColumns": basaltcolumns, "BlackBoulder": blackboulder, "ObsidianSpike": obsidianspike, "AshTree": ashtree, "VolcanoFern": volcanofern, "SteamVent": steamvent, "StoneHead": stonehead}

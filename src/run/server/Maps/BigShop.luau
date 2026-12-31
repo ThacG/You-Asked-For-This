@@ -21,7 +21,7 @@ local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWei
 
 -- The colour of the light tells you where you are.
 local WHITE = Color3.fromHex("DDEBFF")
-local GLOW = { Freezers = Color3.fromHex("8FD8FF"), WalkIn = Color3.fromHex("8FD8FF"), Bakery = Color3.fromHex("FFB45E"), Butcher = Color3.fromHex("FFA79C"), Produce = Color3.fromHex("DDF6B8"), Warehouse = Color3.fromHex("FFD59A"), Dock = Color3.fromHex("FFD59A") } :: { [string]: Color3 }
+local GLOW = { Freezers = Color3.fromHex("4FB4FF"), WalkIn = Color3.fromHex("4FB4FF"), Bakery = Color3.fromHex("FF9A3D"), Butcher = Color3.fromHex("FF8A80"), Produce = Color3.fromHex("C4EE8A"), Warehouse = Color3.fromHex("FFD59A"), Dock = Color3.fromHex("FFD59A") } :: { [string]: Color3 }
 
 -- Floors keep a hint of the department colour, but stay dark enough for the lamps to shape the room.
 local WET = Color3.fromHex("10131A")
@@ -260,14 +260,22 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 	local lit = Random.new(seed + 11)
 	for _, room in plan.rooms do
 		local color = GLOW[room.kind] or WHITE
+		local rich = GLOW[room.kind] ~= nil -- a department you should know by its light
+		if rich and working > 0 then -- a glow at the height of the counters. It dies with the lamps.
+			local glow = block(places[room.id], "Glow", Vector3.one, Vector3.new(room.box.x, 7, room.box.z), color, { Transparency = 1, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false })
+			local shine = Instance.new("PointLight")
+			shine.Range, shine.Brightness, shine.Color, shine.Shadows, shine.Parent = math.min(56, math.max(room.box.w, room.box.d) * 0.75), 1.5 * math.min(1, working), color, false, glow
+			glow:SetAttribute("State", "On")
+			CollectionService:AddTag(glow, "ShopLamp")
+		end
 		for column = 0, room.w - 1 do
 			for row = 0, room.h - 1 do
 				local x, z = room.box.x - room.box.w / 2 + (column + 0.5) * Layout.Cell, room.box.z - room.box.d / 2 + (row + 0.5) * Layout.Cell
 				local roll = lit:NextNumber()
-				local state = if room.kind == "Entrance" then "Exit" elseif roll < 0.5 * working or (room.kind == "Checkouts" and column == 1) then "On" elseif roll < 0.68 * working then "Flicker" else "Dead"
+				local state = if room.kind == "Entrance" then "Exit" elseif roll < 0.5 * working or (room.kind == "Checkouts" and column == 1) or (rich and working >= 1 and column == 0 and row == 0) then "On" elseif roll < 0.68 * working then "Flicker" else "Dead"
 				local lamp = block(places[room.id], "Lamp", Vector3.new(9, 0.5, 2.2), Vector3.new(x, 18.6, z), color, { Material = Enum.Material.Neon, CanCollide = false, CastShadow = false })
 				local light = Instance.new("SurfaceLight")
-				light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows = Enum.NormalId.Bottom, 42, 160, if state == "Exit" then 1 else 1.5, lamp.Color, false
+				light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows = Enum.NormalId.Bottom, 42, 160, if state == "Exit" then 1 elseif rich then 2.2 else 1.5, lamp.Color, false
 				light.Parent = lamp
 				lamp:SetAttribute("State", state)
 				CollectionService:AddTag(lamp, "ShopLamp")
@@ -341,7 +349,7 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		local from, alongX = (OPEN :: any)[link.kind], link.along == "X"
 		local high, wide, faces = HIGH - from, link.width - 1, if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right }
 		local lintel = block(shell, "Lintel", if alongX then Vector3.new(wide, high, 1.2) else Vector3.new(1.2, high, wide), Vector3.new(link.x, from + high / 2 - 0.1, link.z), WALLS)
-		local far, tall = if link.kind == "Wide" then 3.62 else 1.9, if link.kind == "Wide" then 2.4 else 1.3 -- the board sits on the shutter box, or on the door frame
+		local far, tall = if link.kind == "Wide" then 4.1 else 1.9, if link.kind == "Wide" then 2.4 else 1.3 -- the board sits on the shutter box, or on the door frame
 		local plate = block(shell, "Name", if alongX then Vector3.new(if link.kind == "Wide" then wide - 2 else 5.4, tall, far) else Vector3.new(far, tall, if link.kind == "Wide" then wide - 2 else 5.4), Vector3.new(link.x, if link.kind == "Wide" then 14.2 else 10.2, link.z), INK, { CanCollide = false, CanQuery = false, CastShadow = false, Transparency = if dressed and link.kind == "Wide" then 1 else 0 })
 		-- Each side names the room behind it. Links run from a to b along +X or +Z only when a comes first, so look at the boxes.
 		local a, b = plan.rooms[link.a], plan.rooms[link.b]

@@ -11,12 +11,35 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from flare.bake import output_dir
+from flare.synth import shader
 
 out = output_dir()
-billow = runpy.run_path(str(pathlib.Path(__file__).resolve().parents[1] / "PodLaunch/billow.py"))["billow"]
+cloud = runpy.run_path(str(pathlib.Path(__file__).resolve().parents[1] / "PodLaunch/billow.py"))
+billow = cloud["billow"]
 DUST = dict(grid=8, dark=(0.36, 0.28, 0.25), middle=(0.68, 0.57, 0.46), light=(0.95, 0.85, 0.72), melt=60.0, edge=0.034, crease=0.0, seamless=1.0)
 billow(out / "DustPuff.png", seed=11.0, count=24, **DUST)
 billow(out / "DustBurst.png", seed=7.0, count=34, spread=0.62, **DUST)
+
+
+def roll(name, seed, count):
+    """Dust that rolls low over the floor, for the hit on the wall: large frames, 4 by 4. Every pixel is looked at nine times, so no lump has steps in its edge."""
+    code = cloud["CODE"]
+    for word, value in (("COUNT", str(count)), ("SPREAD", "0.58"), ("DARK", "vec3f(0.44, 0.35, 0.31)"), ("MIDDLE", "vec3f(0.72, 0.61, 0.50)"), ("LIGHT", "vec3f(0.97, 0.88, 0.76)"),
+                        ("MELT", "38.0"), ("EDGE", "0.026"), ("CREASE", "0.0"), ("SEAMLESS", "1.0")):
+        code = code.replace(word, value)
+    code = code.replace("fn shade(", "fn one(") + """
+fn shade(uv: vec2f, t: f32, frame: f32, u: U) -> vec4f {
+    var sum = vec4f(0.0);                                       // nine looks at every pixel
+    for (var i = 0; i < 9; i++) {
+        let c = one(uv + (vec2f(f32(i % 3), f32(i / 3)) - 1.0) * 0.0017, t, frame, u);
+        sum += vec4f(c.rgb * c.a, c.a);                         // colour weighted, or the edge gets dark
+    }
+    return vec4f(sum.rgb / max(sum.a, 0.0001), sum.a / 9.0);
+}"""
+    shader.bake_flipbook(code, out / f"{name}.png", size=1024, grid=4, seed=seed)
+
+
+roll("DustRoll", 7.0, 38)
 billow(out / "Steam.png", seed=9.0, grid=8, count=24, dark=(0.56, 0.58, 0.68), middle=(0.84, 0.86, 0.90), light=(1.0, 0.99, 0.96), melt=48.0, edge=0.034, crease=0.0, seamless=1.0)
 
 
@@ -33,6 +56,12 @@ r, a = np.hypot(x, y), np.arctan2(y, x)
 # Spark: a hot thin needle, wider at its head.
 w = .02 + .07 * np.clip((y + 1) / 2, 0, 1) ** 2
 save("Spark", np.clip(np.exp(-(x / w) ** 2) * np.clip(1 - np.abs(y) ** 3, 0, 1) * 1.3, 0, 1))
+# Ember: a falling spark with its colours painted in, white and hot in the middle, orange towards both ends. It lies along x, like Streak.
+long = np.clip(1 - np.abs(x) ** 1.6, 0, 1)
+hot = np.clip(np.exp(-(y / .075) ** 2) * np.clip(1 - (np.abs(x) / .55) ** 2, 0, 1) * 1.8, 0, 1)
+tail = np.clip(np.exp(-(y / (.05 + .13 * long)) ** 4) * np.clip(long * 2.2, 0, 1), 0, 1)
+rgb = np.array([255, 116, 20]) * (1 - hot[..., None]) + np.array([255, 250, 226]) * hot[..., None]
+Image.fromarray(np.uint8(np.dstack([rgb, np.maximum(hot, tail) * 255])), "RGBA").save(out / "Ember.png")
 # Flash: a torn star with uneven arms.
 rng = np.random.default_rng(4)
 arms = sum(g * np.exp(-((np.angle(np.exp(1j * (a - t)))) / s) ** 2) for t, g, s in zip(rng.uniform(-3.1, 3.1, 13), rng.uniform(.35, 1, 13), rng.uniform(.03, .13, 13)))
@@ -131,7 +160,6 @@ rgb = np.uint8(np.array([176, 164, 178]) * (1 - tone) + np.array([255, 252, 244]
 Image.fromarray(np.dstack([rgb, np.uint8(m * 255)]), "RGBA").save(out / "Curl.png")
 
 # The rift between the office and space: a ragged slit. Through it you still see the violet office, its edges are bare light.
-from flare.synth import shader
 
 shader.bake_shader("""
 fn shade(uv: vec2f, u: U) -> vec4f {

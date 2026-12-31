@@ -18,11 +18,11 @@ Ten places were built before there was a quality gate. They got 5.5 to 7 because
 | 2 | Castle, done | 8.6 | [A](../../assets/previews/Concept_Castle_A.png), 9.2 | Open land inside a ring wall with gatehouse, moat and corner towers. The keep is the landmark, its ground floor can be entered |
 | 3 | Circus, done | 8.6 | [A](../../assets/previews/Concept_Circus_A.png), 9.4 | Open fairground around one big top with a ring inside, carousel, ferris wheel and caravans |
 | 4 | Museum, done | 8.3 | [A](../../assets/previews/Concept_Museum_A.png), 9.3 | Rooms stay. A great hall with a glass roof, the dinosaur, a whale and a gallery to look at |
-| 5 | Prison | 6 | Older picture | See [four halls](#four-halls-prison-station-school-hospital) |
-| 6 | Station | 6.5 | Older picture | See four halls |
-| 7 | Mansion | 6.5 | Older picture | Rooms stay, brighter. An entrance hall with a double staircase and a chandelier |
-| 8 | School | 6 | Older picture | See four halls |
-| 9 | Hospital | 6 | Older picture | See four halls |
+| 5 | Prison, done | 8.2 | [Hall](../../assets/previews/Concept_PrisonHall_A.png) | See [four halls](#four-halls-prison-station-school-hospital) |
+| 6 | Station, done | 8.3 | [Hall](../../assets/previews/Concept_StationHall_A.png) | See four halls |
+| 7 | Mansion, done | 8.6 | [A](../../assets/previews/Concept_Mansion_A.png) | Rooms stay, brighter. An entrance hall with a double staircase and a chandelier |
+| 8 | School, done | 8.4 | [Hall](../../assets/previews/Concept_SchoolHall_A.png) | See four halls |
+| 9 | Hospital, done | 8.3 | [Hall](../../assets/previews/Concept_HospitalHall_A.png) | See four halls |
 | 10 | Backrooms | **8.3, done** | Concept_Backrooms_D | New wallpaper, carpet tiles and ceiling, rows of glowing panels. The live game keeps the old surfaces until the new ones are uploaded |
 | 11 | Supermarket, done | 8.2 | Concept_Shop_C | Every department has painted walls with its goods and tiles below. The live game keeps the steel walls until the pictures are uploaded |
 | 12 | Capsule, done | 8.3 | Older pictures | Scuffed metal, chipped paint and leather seats, inside and outside. Same shapes. The live game keeps the plain colours until the upload |

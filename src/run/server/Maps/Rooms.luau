@@ -222,6 +222,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	end
 
 	local function paper(part: BasePart, alongX: boolean, tall: number?)
+		if style.matt then -- plaster and paper do not shine, so lamps leave no white spots on the walls
+			part.Material = Enum.Material.Plaster
+		end
 		cover(part, style.wall, UP, if style.rock then { Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right, Enum.NormalId.Bottom } elseif alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right }, tall or HIGH, style.wobble)
 	end
 	local lake = if style.rock then Rock.lake(plan) else nil
@@ -398,6 +401,18 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		paper(block(shell, "Lintel", flat(alongX, link.width, HIGH - from, 1), Vector3.new(link.x, (from + HIGH) / 2 - 0.1, link.z), EDGE), alongX)
 		if HIGH > LAMPS and not style.rock then
 			block(shell, "Beam", flat(alongX, link.width, 0.8, 1.4), Vector3.new(link.x, LAMPS, link.z), TRIM, LOOSE)
+		end
+		if style.stone and link.kind == "Wide" then -- posts, a cornice and a keystone round every wide opening
+			local tone = Color3.fromHex(style.stone)
+			for _, side in { -1, 1 } do
+				local off = side * (link.width / 2 - 0.35)
+				local spot = Vector3.new(link.x + (if alongX then off else 0), 0, link.z + (if alongX then 0 else off))
+				block(shell, "Post", flat(alongX, 0.9, from, 1.7), spot + Vector3.yAxis * (from / 2 - 0.1), tone, LOOSE)
+				block(shell, "Post", flat(alongX, 1.3, 0.7, 2.1), spot + Vector3.yAxis * 0.25, TRIM, LOOSE)
+				block(shell, "Post", flat(alongX, 1.3, 0.6, 2.1), spot + Vector3.yAxis * (from - 1), TRIM, LOOSE)
+			end
+			block(shell, "Post", flat(alongX, link.width + 0.6, 0.8, 1.9), Vector3.new(link.x, from + 0.1, link.z), tone, LOOSE)
+			block(shell, "Post", flat(alongX, 1.6, 1.5, 2.2), Vector3.new(link.x, from + 0.25, link.z), TRIM, LOOSE)
 		end
 		local shut = false -- the frame of a guest room is a model, see HotelActs
 		for _, lock in if ShopDress.Has("GuestDoor") then (plan :: any).locks or {} else {} do

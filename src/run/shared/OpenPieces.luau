@@ -118,6 +118,7 @@ return {
 	FireBasket = { w = 3.6, d = 3.6, h = 8.5, class = "Light", made = "Metal", color = "3A3634", solids = { { 0, 3.83, 0, 3.24, 7.65, 3.24 } } },
 	FireEscapeHouse = { w = 36, d = 15.7, h = 55.8, class = "Fixed", made = "Stone", color = "A6482F", solids = { { 0, 22, -1, 34.8, 44, 12.4 }, { 7, 49, -1.6, 6, 10, 6 } }, block = { 0, 27, -1, 34.8, 54, 12.4 } },
 	FishingGear = { w = 9.1, d = 5.8, h = 6.6, class = "Light", made = "Wood", color = "A66B3D", solids = { { -0.14, 2.89, -0.08, 7.52, 5.79, 4.24 } } },
+	FlowerTub = { w = 4, d = 4, h = 5.5, class = "Firm", made = "Stone", color = "B294DA", solids = { { 0, 1.2, 0, 3.6, 2.4, 3.6 }, { 0, 3.7, 0, 3.4, 2.8, 3.4 } } },
 	FootBridge = { w = 11.2, d = 21, h = 6.9, class = "Fixed", made = "Wood", color = "7A5236", solids = { { 0, 2.1, 0, 9, 0.8, 20 }, { -4.35, 4, 0, 0.5, 3, 20 }, { 4.35, 4, 0, 0.5, 3, 20 } } },
 	ForestCliffA = { w = 50.8, d = 21.7, h = 28.8, class = "Fixed", made = "Stone", color = "6B6B66", solids = { { 0, 12, 1, 46, 24, 13 } } },
 	ForestCliffB = { w = 50, d = 21.8, h = 26.9, class = "Fixed", made = "Stone", color = "6B6B66", solids = { { 0, 12, 1, 46, 24, 13 } } },

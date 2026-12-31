@@ -83,7 +83,7 @@ def everything():
         group = "Music" if row["kind"] == "music" else "Sounds"
         if row.get("ear"):
             out.append((group, name, row["ear"]["mark"], row["ear"].get("why", ""), row["ear"]["by"]))
-        elif row.get("heard") and group == "Sounds":
+        elif row.get("heard") and (group == "Sounds" or row.get("judge")):
             _, mark, why = sounds.state(name, row)                    # the same mark as the gate, with what Codex or Antigravity said
             judged = row.get("judge") and row["judge"]["stamp"] == row["heard"]["stamp"]
             out.append((group, name, mark, why, row["judge"]["by"] if judged else "ear"))

@@ -14,6 +14,7 @@ local Ui = require(Client:WaitForChild("Ui"))
 local Volcano = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Volcano"))
 
 local LAVA, GLOW = Color3.fromHex("FF6A12"), Color3.fromHex("FF9A2E")
+local SEA = Color3.fromHex("2C5C86")
 local WIDE = 420 -- the sheet lies under the whole crater
 local NEAR = 140 -- smoke and steam are only made this close to the camera
 
@@ -22,6 +23,7 @@ local LavaController = {}
 local map: Instance?
 local sheet: Part?
 local band: Part?
+local sea: Part?
 local coming: RBXScriptConnection?
 local skins: { { layer: Texture, speed: number, from: number } } = {}
 local shown, warned, smoke, steam = Volcano.Low, 0, 0, 0
@@ -35,12 +37,12 @@ local function flat(name: string, color: Color3, clear: number): Part
 end
 
 local function leave()
-	for _, part in { sheet, band } do
+	for _, part in { sheet, band, sea } do
 		if part then
 			part:Destroy()
 		end
 	end
-	map, sheet, band = nil, nil, nil
+	map, sheet, band, sea = nil, nil, nil, nil
 	table.clear(skins)
 	if coming then
 		coming:Disconnect()
@@ -50,6 +52,11 @@ end
 
 -- A red skin with dark crust drifts over the glow. Only a stream that a cold crust covers has none, because that lies above it.
 local function skin(part: BasePart, face: Enum.NormalId, wide: number, speed: number)
+	for _, old in part:GetChildren() do -- it streamed out and came back
+		if old:IsA("Texture") and old.Face == face then
+			return
+		end
+	end
 	local layer = Instance.new("Texture")
 	layer.Texture, layer.Face, layer.StudsPerTileU, layer.StudsPerTileV = Art.of("PlaceSurfaceLava.png"), face, wide, wide
 	local from = if part.Name == "LavaStream" then part.Size.Z / 2 - part.Position.Z else 0 -- so the pieces of a stream join without a seam
@@ -60,6 +67,12 @@ end
 local function dress(part: Instance)
 	if part:IsA("BasePart") and part.Name == "LavaStream" then
 		skin(part, Enum.NormalId.Top, 26, 2.2)
+	elseif part:IsA("BasePart") and part.Name == "LavaPool" then
+		skin(part, Enum.NormalId.Right, 26, 0.8)
+	elseif part:IsA("BasePart") and part.Name == "LavaBend" then
+		for _, face in { Enum.NormalId.Top, Enum.NormalId.Front, Enum.NormalId.Back } do
+			skin(part, face, 14, 6)
+		end
 	elseif part:IsA("BasePart") and part.Name == "LavaFall" then
 		skin(part, Enum.NormalId.Front, 14, 6)
 		skin(part, Enum.NormalId.Back, 14, 6)
@@ -101,6 +114,12 @@ local function frame(dt: number)
 	local floor = folder:GetAttribute("FloorY") :: number?
 	if not middle or not floor then
 		return
+	end
+	if not sea then -- the volcano is an island: open sea all around it, below the lake
+		local water = flat("Sea", SEA, 0)
+		water.Material, water.Reflectance = Enum.Material.SmoothPlastic, 0.12
+		water.Size, water.Position = Vector3.new(2048, 1, 2048), Vector3.new(middle.X, floor + Volcano.floor(4) - 12, middle.Z)
+		sea = water
 	end
 	local calm, t = Ui.calm(), os.clock()
 	-- The level follows what the server says, so somebody who joins late sees the same.

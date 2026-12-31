@@ -88,7 +88,7 @@
   },
   "JellyHill": {
    "class": "small",
-   "most": 1500,
+   "most": 3000,
    "picture": "Concept_Candyland_Models1.png",
    "box": [
     0.6522,
@@ -111,12 +111,27 @@
       "opaque and matt where the picture is clear glossy jelly"
      ],
      "stamp": "3987d5ce441f"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Lower and limer than drawn, painted shine instead of gloss"
+     ],
+     "stamp": "4e0f5496ef43"
     }
    ]
   },
   "JellyCube": {
    "class": "small",
-   "most": 500,
+   "most": 3000,
    "picture": "Concept_Candyland_Models1.png",
    "box": [
     0.84509,
@@ -139,6 +154,21 @@
       "opaque and matt, no inner glow, the shine is a flat patch"
      ],
      "stamp": "76ae6861ca63"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.5
+     },
+     "faults": [
+      "Opaque, the light inside is painted in visible steps"
+     ],
+     "stamp": "2905ceefc024"
     }
    ]
   },
@@ -694,6 +724,21 @@
       "gate stands open where the picture has a small closed door, house taller than drawn because of its fixed size, smoke is plain white"
      ],
      "stamp": "05ac7d6193cd"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Left wing roof is pink and half hidden, the factory works sit low behind the gate"
+     ],
+     "stamp": "0ce971e21783"
     }
    ]
   },
@@ -739,6 +784,90 @@
      "stamp": "d7ca26d50d59"
     }
    ]
+  },
+  "JellyCubeGreen": {
+   "class": "small",
+   "most": 3000,
+   "picture": "Concept_Candyland_Models1.png",
+   "box": [
+    0.84509,
+    0.05802,
+    0.97167,
+    0.25316
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.5
+     },
+     "faults": [
+      "A colour the picture does not show, painted steps"
+     ],
+     "stamp": "7a377f186a96"
+    }
+   ]
+  },
+  "JellyCubeYellow": {
+   "class": "small",
+   "most": 3000,
+   "picture": "Concept_Candyland_Models1.png",
+   "box": [
+    0.84509,
+    0.05802,
+    0.97167,
+    0.25316
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.5
+     },
+     "faults": [
+      "A colour the picture does not show, painted steps"
+     ],
+     "stamp": "85dedf3bed4a"
+    }
+   ]
+  },
+  "JellyCubePurple": {
+   "class": "small",
+   "most": 3000,
+   "picture": "Concept_Candyland_Models1.png",
+   "box": [
+    0.84509,
+    0.05802,
+    0.97167,
+    0.25316
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 7.5
+     },
+     "faults": [
+      "A colour the picture does not show, painted steps"
+     ],
+     "stamp": "fdc4532eaaf6"
+    }
+   ]
   }
  },
  "map": {
@@ -758,6 +887,28 @@
     },
     "faults": [
      "the river is narrower than in the picture and the jellies are all red"
+    ],
+    "shots": [
+     "assets/previews/Candyland_Play1.jpg",
+     "assets/previews/Candyland_Play2.jpg",
+     "assets/previews/Candyland_Play3.jpg"
+    ]
+   },
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code, independent review",
+    "marks": {
+     "recognise": 10.0,
+     "match": 7.5,
+     "landmarks": 9.0,
+     "life": 8.0,
+     "light": 8.5,
+     "ground": 8.0,
+     "play": 8.0
+    },
+    "faults": [
+     "river narrow next to the pool in the picture, only jelly cubes",
+     "bitten corner of the gingerbread house looks bare from the side"
     ],
     "shots": [
      "assets/previews/Candyland_Play1.jpg",

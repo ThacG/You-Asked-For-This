@@ -15,14 +15,144 @@ GREEN = ["tleaf:foliage", "tleafD:foliage", "tleaf:foliage", "tleafL:foliage"]
 pick = rnd.choice
 
 
+FINE = [False]                                              # True while a model takes its stones and beams from the patches
+
+
+def cell(m):
+    """The part of a patch for one stone or one beam of this colour: patch, left, foot, width, height."""
+    colour, _, kind = m.partition(":")
+    P = paints.patches
+    if kind == "sett":
+        i = pick(P.STONE[colour])
+        return "p_stones", i % 4 / 4, i // 4 / 3, 1 / 4, 1 / 3
+    return "p_beam", 0, P.BEAM[colour] / 3, 1, 1 / 3
+
+
+def dress(pts, m, uvs=None, spot=None):
+    """Four corners that show a dressed stone or a beam. Grain and courses follow the longer side."""
+    name, u0, v0, w, h = spot or cell(m)
+    a, b = (Vector(pts[1]) - Vector(pts[0])).length, (Vector(pts[2]) - Vector(pts[1])).length
+    if not uvs:
+        uvs = WHOLE if a >= b else [(0, 1), (0, 0), (1, 0), (1, 1)]
+        if name == "p_beam":                                # as much of the beam as this one is long
+            part = min(1, max(a, b) / 22.6)
+            at_ = u(0, 1 - part)
+            uvs = [(at_ + k * part, v) for k, v in uvs]
+    sharp(pts, [(u0 + k * w, v0 + v * h) for k, v in uvs], name)
+
+
+def patched(m, *sizes):
+    colour, _, kind = m.partition(":")
+    return FINE[0] and (kind == "sett" and colour in paints.patches.STONE and max(sizes) < 11 or kind in ("beam", "planks") and colour in paints.patches.BEAM)
+
+
 def block(x, y, z, w, d, h, m, b=0, rot=(0, 0, 0)):
+    if not (b and min(w, d, h) > .72) and patched(m, w, d, h):
+        with at((x, y, z), rot):
+            X, Y, Z = w / 2, d / 2, h / 2
+            for pts in ([(-X, -Y, -Z), (X, -Y, -Z), (X, -Y, Z), (-X, -Y, Z)], [(X, -Y, -Z), (X, Y, -Z), (X, Y, Z), (X, -Y, Z)], [(X, Y, -Z), (-X, Y, -Z), (-X, Y, Z), (X, Y, Z)],
+                        [(-X, Y, -Z), (-X, -Y, -Z), (-X, -Y, Z), (-X, Y, Z)], [(-X, -Y, Z), (X, -Y, Z), (X, Y, Z), (-X, Y, Z)], [(-X, Y, -Z), (X, Y, -Z), (X, -Y, -Z), (-X, -Y, -Z)]):
+                dress(pts, m)
+        return
     box((x, y, z), (w, d, h), m, b if min(w, d, h) > .72 else 0, rot, seg=1)     # a thin bevel is never seen
 
 
+def bracket(x, y, z, w, d, h, m):
+    """A block under a ledge and against a wall: no top and no back."""
+    a, b, f, r, lo, hi = x - w / 2, x + w / 2, y - d / 2, y + d / 2, z - h / 2, z + h / 2
+    for pts in ([(a, f, lo), (b, f, lo), (b, f, hi), (a, f, hi)], [(b, f, lo), (b, r, lo), (b, r, hi), (b, f, hi)], [(a, r, lo), (a, f, lo), (a, f, hi), (a, r, hi)],
+                [(a, r, lo), (b, r, lo), (b, f, lo), (a, f, lo)]):
+        quadface(pts, m)
+
+
 def quadface(pts, m):
+    if patched(m, 0) and len(pts) == 4:
+        return dress(pts, m)
     bm = bmesh.new()
     bm.faces.new([bm.verts.new(p) for p in pts])
     emit(bm, m, 30, flat=True)
+
+
+SHOWN = []                                                  # every face that shows a painted patch: its name, its corners and what they show
+
+
+def sharp(pts, uvs, name):
+    """Four corners, counter-clockwise from the side one sees, that show this part of a patch. uvs run from 0 to 1, right and up."""
+    M = STACK[-1]
+    SHOWN.append((name, [[p.x, p.z, -p.y] for p in (M @ Vector(q) for q in pts)], [list(map(float, c)) for c in uvs]))
+    quadface(pts, "kstone:" + name)
+
+
+WHOLE = [(0, 0), (1, 0), (1, 1), (0, 1)]
+
+
+def tiled(x0, x1, z0, z1, name, y=0., holes=(), way="wall", back=False):
+    """A plane that repeats a patch. wall: x and z at depth y, looks to -Y. floor: x and y at height y, looks up. ceil: the same, looks down."""
+    _, _, w, h = paints.patches.SHEET[name]
+    if back:                                                # boards that run along the other axis
+        w, h = h, w
+
+    def cuts(a, b, step, more=()):
+        lines = [a, b] + [k * step for k in range(math.floor(a / step), math.ceil(b / step) + 1)] + list(more)
+        return sorted({round(v, 4) for v in lines if a <= v <= b})
+    zs = cuts(z0, z1, h, [v for H in holes for v in H[2:]])
+    for a, b in zip(zs, zs[1:]):
+        spans = [(x0, x1)]
+        for l, r, lo, hi in holes:
+            if lo < b - .001 and hi > a + .001:
+                spans = [s for p, q in spans for s in ((p, min(q, l)), (max(p, r), q)) if s[1] - s[0] > .001]
+        for l, r in spans:
+            xs = cuts(l, r, w)
+            for p, q in zip(xs, xs[1:]):
+                u0, v0 = math.floor((p + q) / 2 / w) * w, math.floor((a + b) / 2 / h) * h
+                corner = [(p, a), (q, a), (q, b), (p, b)]
+                uv = [((x - u0) / w, (z - v0) / h) for x, z in corner]
+                if back:
+                    uv = [(v, 1 - k) for k, v in uv]
+                pts = [(x, y, z) if way == "wall" else (x, z, y) for x, z in corner]
+                if way == "ceil":
+                    pts, uv = pts[::-1], uv[::-1]
+                    uv = [(1 - k, v) for k, v in uv]
+                sharp(pts, uv, name)
+
+
+def knob(x, y, z, r, m="kgold:coat"):
+    """A cut knob for the end of a pole, a sword or a crown. z is its foot."""
+    lathe([(0, 0), (r, r), (0, 2 * r)], m, (x, y, z), n=6)
+
+
+def hanging(x, z, w, h, y=0., n=6, pole=True, deep=.3):
+    """A banner of cloth in folds, on the wall plane y. The painted one is 6.4 wide and 23 high, with a tail that is cut in."""
+    fold = lambda t: y - deep * (.55 + .45 * math.sin(t * pi * 6))
+    top = lambda t: fold(t) if deep else y
+    xs = [i / (n * 2) for i in range(n * 2 + 1)]
+    foot = lambda t: max(0, (6.6 - abs(t - .5) * 6.4 * 2.06) / 23)
+    for a, b in zip(xs, xs[1:]):
+        uv = [(a, foot(a)), (b, foot(b)), (b, 1), (a, 1)]
+        sharp([(x + (u_ - .5) * w, (top if v == 1 else fold)(u_), z - h + v * h) for u_, v in uv], uv, "p_banner")
+    if pole:
+        bar((x - w * .6, y - .25, z), (x + w * .6, y - .25, z), .35, WOODD)
+        for s in (-1, 1):
+            knob(x + s * w * .62, y - .25, z - .36, .36)
+            block(x + s * w * .55, y - .05, z, .3, .6, .3, IRON)
+
+
+def niche(x, z, w=2.6, h=5., deep=1., slope=.5):
+    """A window seen from inside the room: leaded glass at the back of a deep niche with a slanting sill and arch stones around it. The
+    wall plane is y=0 and looks to -Y. The wall needs a hole of w x h for it."""
+    a, b = w / 2, w / 2 - .12
+    lo, hi = z + slope, z + h
+    front = [(x - a, 0, z), (x + a, 0, z), (x + a, 0, hi), (x - a, 0, hi)]
+    rear = [(x - b, deep, lo), (x + b, deep, lo), (x + b, deep, hi - .1), (x - b, deep, hi - .1)]
+    sharp(rear, WHOLE, "p_pane")
+    for i in range(4):
+        j = (i + 1) % 4
+        sharp([front[i], front[j], rear[j], rear[i]], [(1, 1), (0, 1), (0, 0), (1, 0)], "p_reveal")
+    with at((x, 0, 0)):
+        voussoirs(w, hi - w / 2, w / 2, .62, .55, 5)
+        for s in (-1, 1):
+            dressed(s * (w / 2 + .32), 0, z + (h - w / 2) / 2, .66, h - w / 2 - .06, .32)
+        block(0, -.28, z - .22, w + 1.7, .9, .44, "kstoneC:sett")
 
 
 def stone(x0, x1, z0, z1, m=None, out=.3, ch=.24, gap=.1, back=.1):
@@ -35,6 +165,9 @@ def stone(x0, x1, z0, z1, m=None, out=.3, ch=.24, gap=.1, back=.1):
     y = -out + u(-.05, .05)
     a = [(x0, back, z0), (x1, back, z0), (x1, back, z1), (x0, back, z1)]
     f = [(x0 + c, y, z0 + c), (x1 - c, y, z0 + c), (x1 - c, y, z1 - c), (x0 + c, y, z1 - c)]
+    if patched(m, 0):
+        raised(a, f, m)
+        return
     bm = bmesh.new()
     A, F = [bm.verts.new(p) for p in a], [bm.verts.new(p) for p in f]
     bm.faces.new(F)
@@ -44,12 +177,29 @@ def stone(x0, x1, z0, z1, m=None, out=.3, ch=.24, gap=.1, back=.1):
     emit(bm, m, 20, flat=True)
 
 
+def raised(a, f, m):
+    """A stone with slanting edges, from its foot a to its face f."""
+    spot = cell(m)
+    turned = (Vector(f[1]) - Vector(f[0])).length < (Vector(f[2]) - Vector(f[1])).length
+    out, mid = [(0, 0), (1, 0), (1, 1), (0, 1)], [(.045, .1), (.955, .1), (.955, .9), (.045, .9)]
+    if turned:
+        out, mid = out[1:] + out[:1], mid[1:] + mid[:1]
+    dress(f, m, mid, spot)
+    for i in range(4):
+        j = (i + 1) % 4
+        dress([a[i], a[j], f[j], f[i]], m, [out[i], out[j], mid[j], mid[i]], spot)
+
+
 def prism(pts, y, m, ch=.14, back=.2):
     """A four-cornered stone standing out of the wall plane: pts in XZ counter-clockwise, front at y. Ten triangles."""
     cx, cz = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+    foot, face_ = [(x, back, z) for x, z in pts], [(x + (ch if x < cx else -ch), y, z + (ch if z < cz else -ch)) for x, z in pts]
+    if m.endswith(":sett") and patched(m, 0):
+        raised(foot, face_, m)
+        return
     bm = bmesh.new()
-    A = [bm.verts.new((x, back, z)) for x, z in pts]
-    F = [bm.verts.new((x + (ch if x < cx else -ch), y, z + (ch if z < cz else -ch))) for x, z in pts]
+    A = [bm.verts.new(p) for p in foot]
+    F = [bm.verts.new(p) for p in face_]
     bm.faces.new(F)
     for i in range(len(pts)):
         j = (i + 1) % len(pts)
@@ -63,8 +213,8 @@ def dressed(x, y, z, w, h, out=.4, m="kstoneC:sett", ch=.14):
     prism([(x - w / 2, z - h / 2), (x + w / 2, z - h / 2), (x + w / 2, z + h / 2), (x - w / 2, z + h / 2)], y - out, m, ch, y + .2)
 
 
-def courses(x0, x1, z0, z1, h=2.6, w=4.6, holes=(), core=1.0, coreM=MORTAR, out=.3, stones=STONES, top=None):
-    """A wall face at y=0: a core behind it and rows of stones on it. holes are (x0, x1, z0, z1). top(x) may cap the height."""
+def courses(x0, x1, z0, z1, h=2.6, w=4.6, holes=(), core=1.0, coreM=MORTAR, out=.3, stones=STONES, top=None, skin=False):
+    """A wall face at y=0: a core behind it, or only a skin of mortar, and rows of stones on it. holes are (x0, x1, z0, z1). top(x) may cap the height."""
     zs = sorted({z0, z1, *[v for H in holes for v in H[2:] if z0 < v < z1]})
     rows = []
     for a, b in zip(zs, zs[1:]):
@@ -76,7 +226,9 @@ def courses(x0, x1, z0, z1, h=2.6, w=4.6, holes=(), core=1.0, coreM=MORTAR, out=
             if hz0 < b - .01 and hz1 > a + .01:
                 spans = [s for l, r in spans for s in ((l, min(r, hx0)), (max(l, hx1), r)) if s[1] - s[0] > .05]
         for l, r in spans:
-            if core and not top:
+            if skin:
+                sharp([(l, 0, a), (r, 0, a), (r, 0, b), (l, 0, b)], WHOLE, "p_mortar")
+            elif core and not top:
                 block((l + r) / 2, core / 2, (a + b) / 2, r - l, core, b - a, coreM)
             x = l
             first = w * (.5 if i % 2 else 1) * u(.8, 1.15)
@@ -146,10 +298,12 @@ def voussoirs(w, spring, rise, t=1.4, d=.9, n=9, y=0.):
         prism(pts, y + .2 - d, "kstoneC:sett" if i % 2 else "kstone:sett", .12, y + .25)
 
 
-def window(x, z, w=2.2, h=4.2, trim="kstoneC:sett", y=0., sill=True, bars=True, dim=False):
+def window(x, z, w=2.2, h=4.2, trim="kstoneC:sett", y=0., sill=True, bars=True, dim=False, leaded=False):
     """An arched window that glows, on the wall plane y."""
     with at((x, y, 0)):
-        if dim:
+        if leaded:
+            sharp([(-w / 2, -.38, z), (w / 2, -.38, z), (w / 2, -.38, z + h), (-w / 2, -.38, z + h)], WHOLE, "p_pane")
+        elif dim:
             plate(arch_pts(w, z, z + h - w / 2, w / 2, 6), .12, "ksoot:coat", (0, -.37, 0), (90, 0, 0), 0)
             plate(arch_pts(w * .5, z + .25, z + h * .46, w * .25, 4), .1, FIRE, (0, -.48, 0), (90, 0, 0), 0)
         else:
@@ -277,8 +431,8 @@ def flame(x, y, z, s=1.):
         lathe([(0, 0), (r * s, .35 * h * s), (r * .6 * s, .65 * h * s), (0, h * s)], FIRE, (x + dx * s, y, z + dz * s), n=6)
 
 
-def brazier_bowl(x, y, z, s=1.):
-    lathe([(0, 0), (.45, .05), (1.0, .8), (1.15, 1.25), (.9, 1.25), (0, .9)], IRON, (x, y, z), n=10, scale=s)
+def brazier_bowl(x, y, z, s=1., n=10):
+    lathe([(0, 0), (.45, .05), (1.0, .8), (1.15, 1.25), (.9, 1.25), (0, .9)], IRON, (x, y, z), n=n, scale=s)
     flame(x, y, z + 1.0 * s, s)
 
 

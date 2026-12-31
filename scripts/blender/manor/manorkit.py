@@ -3,7 +3,7 @@ from town import *  # noqa: F403
 import kit
 import paints  # noqa: F401
 
-kit.FAMILIES += tuple(k for k in ("mnbrass", "mnwalnut", "velvet") if k not in kit.FAMILIES)
+kit.FAMILIES += tuple(k for k in ("mnbrass", "mnwalnut", "velvet", "mnplate") if k not in kit.FAMILIES)
 
 WOOD, WOODD, WOODL = "mnwood:mnwalnut", "mnwoodD:mnwalnut", "mnwoodL:mnwalnut"
 GOLD, GOLDD, GOLDL = "mngold:mnbrass", "mngoldD:mnbrass", "mngoldL:mnbrass"

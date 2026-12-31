@@ -194,3 +194,36 @@ def flake(d, n):
 
 
 picture("flake", flake)
+
+
+def gear(name, teeth, light, body, shade):
+    """A flat cog of light: clear teeth, a real hole, open windows between the spokes and a dark line around it. One tooth points right."""
+    n, mid = 1536, 768
+    pitch = n * .40                                                             # where the teeth of two cogs meet. effect.luau counts on .40
+    deep = 2 * math.pi * pitch / teeth * .25
+    def cog(grow):
+        pts = []
+        for i in range(teeth):
+            for at, r in ((-.31, -1.15), (-.16, 1), (.16, 1), (.31, -1.15)):     # root, tip, tip, root
+                a = 2 * math.pi * (i + at) / teeth
+                side = grow / pitch * (1 if at > 0 else -1)
+                pts.append((mid + (pitch + r * deep + grow) * math.cos(a + side), mid + (pitch + r * deep + grow) * math.sin(a + side)))
+        return pts
+    ring = lambda r: (mid - r, mid - r, mid + r, mid + r)
+    im = Image.new("RGBA", (n, n), shade + (0,))
+    d = ImageDraw.Draw(im)
+    root = pitch - 1.15 * deep
+    d.polygon(cog(16), fill=shade + (235,))
+    d.polygon(cog(0), fill=light + (255,))
+    d.polygon(cog(-20), fill=body + (255,))
+    d.ellipse(ring(root * .86), fill=light + (255,)), d.ellipse(ring(root * .81), fill=shade + (235,)), d.ellipse(ring(root * .76), fill=shade + (70,))
+    for i in range(4):                                                          # spokes
+        a = math.pi / 2 * i + math.pi / 4
+        end = (mid + root * .87 * math.cos(a), mid + root * .87 * math.sin(a))
+        d.line([(mid, mid), end], fill=shade + (235,), width=int(root * .30)), d.line([(mid, mid), end], fill=body + (255,), width=int(root * .22))
+    d.ellipse(ring(root * .42), fill=light + (255,)), d.ellipse(ring(root * .37), fill=body + (255,)), d.ellipse(ring(root * .22), fill=shade + (235,)), d.ellipse(ring(root * .17), fill=shade + (0,))
+    im.resize((512, 512), Image.LANCZOS).save(out / f"{name}.png")
+
+
+gear("cogbig", 12, (222, 250, 255), (52, 178, 232), (12, 24, 58))
+gear("cogsmall", 8, (255, 240, 196), (255, 164, 44), (58, 24, 12))

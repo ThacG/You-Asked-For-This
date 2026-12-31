@@ -7,7 +7,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / 'city')]
 from hotelkit import *  # noqa: F403,E402
 
 MODELS = {}
-for group, table in (('lift', 'LIFT'), ('hall', 'HALL'), ('guest', 'ROOMS'), ('things', 'THINGS'), ('gallery', 'GALLERY')):
+for group, table in (('lift', 'LIFT'), ('hall', 'HALL'), ('guest', 'ROOMS'), ('things', 'THINGS'), ('gallery', 'GALLERY'), ('flowers', 'FLOWERS')):
     if (HERE / (group + '.py')).exists():
         MODELS.update(getattr(__import__(group), table))
 

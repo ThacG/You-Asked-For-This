@@ -12,10 +12,11 @@ local POUR, RIPPLE, STEAM, HEART, CURTAIN = "flare://pour", "flare://ripple", "f
 local PLUS, UP, ALERT = "flare://plus", "flare://up", "flare://alert"
 local SPECK, DROP, SPARK, LEAVES = "flare://speck", "flare://drop", "flare://spark", "flare://leaves"
 local CROWN, FLAKE, STAIN = "flare://crown", "flare://flake", "flare://stain"
+local COG_BIG, COG_SMALL = "flare://cogbig", "flare://cogsmall"
 
 task.spawn(function()
 	local holders = {}
-	for _, id in { POUR, RIPPLE, STEAM, HEART, CURTAIN, PLUS, UP, ALERT, SPECK, DROP, SPARK, LEAVES, CROWN, FLAKE, STAIN } do
+	for _, id in { POUR, RIPPLE, STEAM, HEART, CURTAIN, PLUS, UP, ALERT, SPECK, DROP, SPARK, LEAVES, CROWN, FLAKE, STAIN, COG_BIG, COG_SMALL } do
 		local image = Instance.new("ImageLabel")
 		image.Image = id
 		table.insert(holders, image)
@@ -240,12 +241,12 @@ lives.Pad = function(attach, home, reduced)
 end
 
 lives.Globe = function(attach, home)
-	local air = holder(attach.folder, home * CFrame.new(0, 14.5, -1), Vector3.new(11, 6, 9))
+	local air = holder(attach.folder, home * CFrame.new(0, 19, -1), Vector3.new(12, 4, 11))
 	local snow = emitter(air, SPECK, {
-		Rate = 14, Lifetime = NumberRange.new(2.2, 3.4), Speed = NumberRange.new(0.6, 1.5), SpreadAngle = Vector2.new(50, 50), EmissionDirection = Enum.NormalId.Bottom, Size = curve({ 0, 0 }, { 0.15, 0.34, 0.12 }, { 0.8, 0.3, 0.1 }, { 1, 0 }), LightEmission = 0.5, Brightness = 1.4,
+		Rate = 22, Lifetime = NumberRange.new(3.2, 4.4), Speed = NumberRange.new(1.2, 2.2), SpreadAngle = Vector2.new(34, 34), EmissionDirection = Enum.NormalId.Bottom, Size = curve({ 0, 0 }, { 0.15, 0.34, 0.12 }, { 0.8, 0.3, 0.1 }, { 1, 0 }), LightEmission = 0.5, Brightness = 1.4,
 	})
 	local big = emitter(air, FLAKE, {
-		Rate = 5, Lifetime = NumberRange.new(2.6, 4), Speed = NumberRange.new(0.5, 1.2), SpreadAngle = Vector2.new(50, 50), EmissionDirection = Enum.NormalId.Bottom, Size = curve({ 0, 0 }, { 0.15, 1, 0.35 }, { 0.8, 0.9, 0.3 }, { 1, 0 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-60, 60), LightEmission = 0.2, Brightness = 1.2,
+		Rate = 5, Lifetime = NumberRange.new(3.4, 4.8), Speed = NumberRange.new(1.1, 1.9), SpreadAngle = Vector2.new(34, 34), EmissionDirection = Enum.NormalId.Bottom, Size = curve({ 0, 0 }, { 0.15, 1, 0.35 }, { 0.8, 0.9, 0.3 }, { 1, 0 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-60, 60), LightEmission = 0.2, Brightness = 1.2,
 	})
 	local states = ReplicatedStorage:WaitForChild("RoomState", 20)
 	local value = states and states:WaitForChild("Room5", 5)
@@ -300,30 +301,31 @@ lives.Weld = function(attach, home, reduced)
 	local cone = Instance.new("Beam")
 	cone.Attachment0, cone.Attachment1, cone.FaceCamera, cone.Width0, cone.Width1 = c0, c1, true, 3.6, 7
 	cone.Color, cone.LightEmission, cone.LightInfluence, cone.Transparency, cone.Parent = ColorSequence.new(Color3.fromRGB(90, 214, 255)), 1, 0, NumberSequence.new(0.72, 1), conePart
-	local pieces = ReplicatedStorage:FindFirstChild("BossDeskPieces")
-	local prefab = pieces and pieces:FindFirstChild("FxGears")
-	local holo: Model? = if prefab and prefab:IsA("Model") then prefab:Clone() else nil
-	if holo then
-		for _, p in holo:GetDescendants() do
-			if p:IsA("SurfaceAppearance") then
-				p:Destroy()
-			elseif p:IsA("MeshPart") then
-				p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow = true, false, false, false, false
-				p.Material, p.Color, p.Transparency, p.TextureID = Enum.Material.Neon, Color3.fromRGB(62, 122, 154), 0.35, ""
-			end
-		end
-		holo:ScaleTo(0.95)
-		holo.Parent = folder
+	-- Two cogs of light that turn against each other. They always face the player, so nobody sees them edge-on as one blob.
+	local floatPart = holder(folder, table_ * CFrame.new(0, 3.8, 0))
+	local gui = Instance.new("BillboardGui")
+	gui.Name, gui.Size, gui.LightInfluence, gui.MaxDistance, gui.Adornee, gui.Active = "Cogs", UDim2.fromScale(8, 8), 0, 160, floatPart, false
+	local cogs: { ImageLabel } = {}
+	for i, c in { { COG_BIG, 2, -1.24, 0.62 }, { COG_SMALL, 1.333, 1.76, -1.1 } } :: { { any } } do -- picture, pitch radius, right, up
+		local image = Instance.new("ImageLabel")
+		image.BackgroundTransparency, image.Image, image.AnchorPoint = 1, c[1], Vector2.one * 0.5
+		image.Size, image.Position = UDim2.fromScale(c[2] / 0.4 / 8, c[2] / 0.4 / 8), UDim2.fromScale(0.5 + c[3] / 8, 0.5 - c[4] / 8) -- the pitch circle is .40 of the picture
+		image.Parent = gui
+		cogs[i] = image
 	end
+	gui.Parent = floatPart
+	local LINE = math.deg(math.atan2(1.72, 3)) -- the way from the big cog to the small one, clockwise from the right
 	local _, middle = holder(folder, table_ * CFrame.new(0, 3.8, 0))
 	emitter(middle, RIPPLE, { Rate = 0.8, Orientation = Enum.ParticleOrientation.FacingCameraWorldUp, Speed = NumberRange.new(0), Lifetime = NumberRange.new(2.4, 3), Size = curve({ 0, 7.4 }, { 1, 8.4 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(if reduced then 0 else 40, if reduced then 0 else 70), Color = ColorSequence.new(Color3.fromRGB(110, 220, 255)), LightEmission = 1, Transparency = curve({ 0, 1 }, { 0.25, 0.35 }, { 0.75, 0.35 }, { 1, 1 }) })
 	local rng = Random.new(attach.seed)
 	local queue: { { at: number, n: number } } = {}
 	local due = 2
 	return function(t, dt)
-		if holo then
-			holo:PivotTo(table_ * CFrame.new(0, 3.8 + 0.25 * math.sin(t * 1.3), 0) * CFrame.Angles(0, if reduced then 0.4 else t * 0.8, 0))
-		end
+		-- Teeth 12 and 8: the small one runs half as fast again, the other way, and starts with a gap where the big one has a tooth.
+		local turn = if reduced then 0 else t * 26
+		cogs[1].Rotation = LINE + turn
+		cogs[2].Rotation = LINE + 180 + 22.5 - turn * 1.5
+		floatPart.CFrame = table_ * CFrame.new(0, 3.8 + 0.25 * math.sin(t * 1.3), 0)
 		if t > due and not reduced then
 			due = t + rng:NextNumber(3, 7)
 			local at = t

@@ -4,6 +4,8 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-31 | Whoever builds something no longer gives it its last mark alone. Somebody who did not build it looks at new captures beside the picture before it counts as passed. | An independent review found marks of maps that had gone up without a visible change. They were taken back and the places repaired |
+| 2026-12-31 | Floors: a real place gets the floors it has in real life, up or down. Which one has how many stands in [game rules](../GAME_RULES.md#floors-and-time). | Thac's rule |
 | 2026-12-31 | A map can have two or more floors. How many is decided in its brief, by what makes sense for the real place, and entered in `Places.Floors`. The time of a contract follows how complex the map is. | Thac's rule |
 | 2026-12-31 | The difficulty number is true in play: hard places are full of traps and hard to move in, hard things are hard to fetch. | Thac's rule |
 | 2026-12-31 | Codex's rating decides for sounds and music. Nobody is asked to listen and mark any more, a mark by Thac or Mint still counts more when it comes. | Thac's rule, repeated |

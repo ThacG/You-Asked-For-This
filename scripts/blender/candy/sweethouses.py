@@ -109,11 +109,11 @@ def chimney(x, y, z0, z1, r):
     h = z1 - z0
     a, b = z0 + h * .5, z0 + h * .8
     prof = [(r, z0), (r, a - .7), (r, a), (r, b - .7), (r, b), (r, z1 - .9), (r, z1)]
-    drum(x, y, prof, 15, dark=(1, 3, 5))
+    drum(x, y, prof, 12, dark=(1, 3, 5))
     for z in (a + .2, b + .2):
-        drum(x, y, [(r, z - .35), (r * 1.17, z - .1), (r * 1.17, z + .35), (r, z + .55)], 15)
-    drum(x, y, [(r, z1 - .1), (r * 1.3, z1 + .1), (r * 1.3, z1 + .9), (r * 1.08, z1 + 1.1), (r * .82, z1 + .7)], 15)
-    lathe([(0, z1 + .7), (r * .82, z1 + .7)], "cliq:ceramic", (x, y, 0), n=15)
+        drum(x, y, [(r, z - .35), (r * 1.17, z - .1), (r * 1.17, z + .35), (r, z + .55)], 12)
+    drum(x, y, [(r, z1 - .1), (r * 1.3, z1 + .1), (r * 1.3, z1 + .9), (r * 1.08, z1 + 1.1), (r * .82, z1 + .7)], 12)
+    lathe([(0, z1 + .7), (r * .82, z1 + .7)], "cliq:ceramic", (x, y, 0), n=12)
 
 
 def rivet(p, r=.28, m=GOLD):
@@ -246,6 +246,73 @@ def works():
     torus((-23.3, -21.3, 2.6), .6, .13, "cred:ceramic", (90, 0, 0), n=9, k=4)
 
 
+def inside():
+    """The works behind the gate: tiled walls and floor, a sweet line under a hopper, shelves of jars, copper pipes, signs and lamps."""
+    for i in range(19):                                          # white and pink tiles on the back wall
+        for k in range(4):
+            x, z = -28.5 + i * 3.0, .3 + k * 3.0
+            if (i + k) % 2 == 0:
+                face([(x, 20.93, z), (x + 3, 20.93, z), (x + 3, 20.93, z + 3), (x, 20.93, z + 3)], "cicing:ceramic" if i % 4 < 2 else "cpink:ceramic")
+    box((0, 20.8, 12.6), (56, .4, .6), ICING, 0)
+    for s, x in ((-1, -27.93), (1, 27.93)):                      # and on the outer walls of the wings
+        for i in range(8):
+            for k in range(3):
+                y, z = -8 + i * 3.4, .3 + k * 3.4
+                if (i + k) % 2 == 0:
+                    q = [(x, y, z), (x, y + 3.4, z), (x, y + 3.4, z + 3.4), (x, y, z + 3.4)]
+                    face(q[::-1] if s > 0 else q, "cicing:ceramic")
+    for i in range(8):                                           # a chequered floor
+        for k in range(10):
+            if (i + k) % 2 == 0:
+                x, y = -13 + i * 3.25, -20 + k * 4.0
+                face([(x, y, .19), (x + 3.25, y, .19), (x + 3.25, y + 4, .19), (x, y + 4, .19)], "cicing:food")
+    # the sweet line
+    box((0, 13.5, 3.0), (25, 3.4, .5), "cliq:ceramic", 0)
+    for y in (11.7, 15.3):
+        box((0, y, 3.15), (25.4, .35, 1.0), "ccopperD:shiny", 0)
+    for x in (-12.5, 12.5):
+        cyl((x, 13.5, 2.9), .85, 3.8, GOLD, (90, 0, 0), 0, 8)
+    for x in (-10.5, -3.5, 3.5, 10.5):
+        for y in (12.1, 14.9):
+            box((x, y, 1.35), (.5, .5, 2.7), "ccopperE:shiny", 0)
+    for i in range(8):
+        x = -10.2 + i * 2.9
+        if i % 2:
+            wrapped((x, 13.5, 3.95), .95, ("cred:ceramic", "corange:ceramic", "cpink:ceramic")[i % 3], "cicing:ceramic", (0, 0, 70 + i * 13), seg=6)
+        else:
+            drop((x, 13.3, 3.3), .8, ("cred:food", "cyellow:food", "cpink:food")[i % 3])
+    drum(0, 13.5, [(.7, 6.4), (.8, 7.2), (2.6, 9.6), (2.6, 10.8), (2.9, 11.0), (2.9, 11.4), (.02, 11.9)], n=12, dark=(0, 4))          # the hopper over it
+    sweep([(0, 13.5, 11.6), (0, 14.5, 18), (0, 17.5, 21.6), (-8, 19.5, 21.6), (-19, 16, 19), (-21, 14, 12)], .65, "ccopper:shiny", 6, angle=60)
+    sweep([(0, 17.5, 21.6), (8, 19.5, 21.6), (19, 16, 19), (21, 14, 12)], .65, "ccopper:shiny", 6, angle=60)
+    for x, y, z in ((-8, 19.5, 21.6), (8, 19.5, 21.6), (-19, 16, 19), (19, 16, 19)):
+        ico((x, y, z), 1.0, GOLD, 1)
+    for s in (-1, 1):
+        tank(s * 21, 14, 0, 4.0, 11, 1)
+        cyl((s * 21 - s * 1.0, 9.9, 6.5), 1.1, .5, GOLD, (90, 0, 0), 0, 10)
+        cyl((s * 21 - s * 1.0, 9.6, 6.5), .8, .1, "cicing:ceramic", (90, 0, 0), 0, 10)
+    # shelves of sweet jars on the back wall
+    for s in (-1, 1):
+        for row, z in enumerate((6.2, 10.0)):
+            box((s * 10.6, 19.8, z), (11.6, 2.2, .45), "cchocM:food", 0)
+            for i in range(3):
+                x = s * (7.0 + i * 3.6)
+                m = ("cred:ceramic", "corange:ceramic", "cyellow:ceramic", "cpink:ceramic", "cgreen:ceramic", "cblue:ceramic")[(i + row * 2 + (s > 0) * 3) % 6]
+                lathe([(.9, .2), (1.05, .7), (1.05, 1.6), (.6, 2.15)], m, (x, 19.7, z), n=7, angle=60)
+                lathe([(.7, 2.1), (0, 2.75)], ICING, (x, 19.7, z), n=7, angle=60)
+    # the signs: a great lolly over the line, an arrow and a striped board
+    cyl((0, 20.6, 17.0), 3.6, .5, "cbiscuitL:food", (90, 0, 0), 0, 14)
+    coil((0, 20.1, 17.0), .2, 3.0, .5, RED, 2.4, 0, 4, 8)
+    for s in (-1, 1):
+        box((s * 11.0, 20.7, 16.4), (7.0, .4, 3.4), "cicing:ceramic", 0)
+        flat([(-2.6, -.5), (.6, -.5), (.6, -1.2), (2.6, 0), (.6, 1.2), (.6, .5), (-2.6, .5)] if s < 0 else [(-2.6, 0), (-.6, -1.2), (-.6, -.5), (2.6, -.5), (2.6, .5), (-.6, .5), (-.6, 1.2)],
+             (s * 11.0, 20.45, 16.4), "cred:ceramic", "-y", .1)
+    # hanging lamps
+    for x, y in ((-7, 3), (7, 3), (-7, -12), (7, -12)):
+        box((x, y, 21.8), (.25, .25, 4.4), CHOC, 0)
+        lathe([(1.7, 18.6), (1.5, 19.2), (.45, 19.9), (.01, 20.1)], "ccopper:shiny", (x, y, 0), n=9, angle=50)
+        face([(x + 1.6 * cos(-2 * pi * i / 8), y + 1.6 * sin(-2 * pi * i / 8), 18.65) for i in range(8)], "g_yellow")
+
+
 def SweetFactory():
     """A stepped, winged house: the tall gabled middle, a gabled wing on the right, a low wing turned sideways on the left with the copper works in its yard."""
     candykit.GLOW = "g_yellow"
@@ -282,9 +349,9 @@ def SweetFactory():
     gable(mid, 32.4, -22.6, -1)
     gable(mid, 32.4, 22.6, 1)
     roof(mid, -23.3, 23.2, under=False)
-    waffle(mid, -23.0, 23.0, 5.8, 5.2)
+    waffle(mid, -23.0, 23.0, 9.2, 6.6)
     frost([(x, -23.15, z) for x, z in mid], (0, -1, 0), 3.0, .75, .9, .85)
-    frost([(x, 23.1, z) for x, z in mid], (0, 1, 0), 2.4, .85, .8, 1.9)
+    frost([(x, 23.1, z) for x, z in mid], (0, 1, 0), 2.4, .85, .8, 2.5)
     for s in (-1, 1):
         frost([(s * 16.4, -23.2, 32.6), (s * 16.4, 23.1, 32.6)], (s, 0, 0), 2.2, .8, .6, 2.0)
     sweep([(0, -23.0, 43.9), (0, 23.0, 43.9)], .9, ICING, 6, angle=80)
@@ -302,9 +369,9 @@ def SweetFactory():
     gable(prof, 22, -16.7, -1)
     gable(prof, 22, 22.8, 1)
     roof(prof, -18.2, 23.3, under=False)
-    waffle(prof, -18.0, 23.0, 6.6, 4.8)
+    waffle(prof, -18.0, 23.0, 8.2, 5.6)
     frost([(x, -18.05, z) for x, z in prof], (0, -1, 0), 2.6, .85, .75, .85)
-    frost([(x, 23.1, z) for x, z in prof], (0, 1, 0), 2.0, .75, .6, 1.9)
+    frost([(x, 23.1, z) for x, z in prof], (0, 1, 0), 2.0, .75, .6, 2.6)
     frost([(cx + 7.7, -18.0, 21.8), (cx + 7.7, 23.2, 21.8)], (1, 0, 0), 2.2, .7, .55, 1.6)
     sweep([(cx, -18.0, 31.8), (cx, 23.0, 31.8)], .8, ICING, 6, angle=80)
     drop((cx, -17.3, 32.1), 1.6)
@@ -395,12 +462,13 @@ def SweetFactory():
         ico((x, 23.4, 4.6), .4, GOLD, 1)
     awning(0, 23.0, 12.0, -10.4, -1.0, 1.4)
     for x in (-20, -9, 9, 20):
-        window((x, 22.9, 3.2), 3.6, 6.2, "+y")
+        window((x, 22.9, 3.2), 3.6, 6.2, "+y", bars=False)
+        box((x, 23.02, 5.6), (3.4, .1, .3), GINGERD, 0)
     for x in (-20, -6, 6, 20):
-        window((x, 22.9, 11.0 if abs(x) > 15 else 17.0), 3.4, 5.6 if abs(x) < 15 else 4.4, "+y")
-    frost([(-14.8, 22.9, 26.4), (14.8, 22.9, 26.4)], (0, 1, 0), 2.2, .8, .5, 1.6)
-    frost([(15.0, 22.9, 21.0), (28.6, 22.9, 21.0)], (0, 1, 0), 1.8, .8, .5, 1.6)
-    frost([(-28.6, 22.9, 16.0), (-15.0, 22.9, 16.0)], (0, 1, 0), 1.8, .8, .5, 1.6)
+        window((x, 22.9, 11.0 if abs(x) > 15 else 17.0), 3.4, 5.6 if abs(x) < 15 else 4.4, "+y", bars=False)
+    frost([(-14.8, 22.9, 26.4), (14.8, 22.9, 26.4)], (0, 1, 0), 2.2, .8, .5, 2.4)
+    frost([(15.0, 22.9, 21.0), (28.6, 22.9, 21.0)], (0, 1, 0), 1.8, .8, .5, 2.4)
+    frost([(-28.6, 22.9, 16.0), (-15.0, 22.9, 16.0)], (0, 1, 0), 1.8, .8, .5, 2.4)
     cyl((0, 22.95, 33.6), 2.9, .5, "cbiscuitL:food", (90, 0, 0), .12, 14)
     coil((0, 23.4, 33.6), .25, 2.5, .42, ICING, 2.0, 0, 4, 9)
     for x in (-12, 12):
@@ -411,13 +479,13 @@ def SweetFactory():
         masonry(-14.0, -9.4, 14.8, 31, [], 2.3, 4.0, .65)
         masonry(9.4, 14.0, 14.8, 31, [], 2.3, 4.0, .65)
     with at((0, -17, 0)):
-        masonry(15.4, 28.4, 11.8, 20.6, [(x - 2.4, x + 2.4, 12.8, 21) for x in (18.8, 25.6)], 2.3, 4.6, .8)
-        masonry(15.4, 28.4, 1.4, 9.4, [(x - 2.4, x + 2.4, 0, 12) for x in (18.8, 25.6)], 2.3, 4.6, .8)
+        masonry(15.4, 28.4, 11.8, 20.6, [(x - 2.4, x + 2.4, 12.8, 21) for x in (18.8, 25.6)], 2.3, 4.6, .55)
+        masonry(15.4, 28.4, 1.4, 9.4, [(x - 2.4, x + 2.4, 0, 12) for x in (18.8, 25.6)], 2.3, 4.6, .55)
     upper = {180: [(u - 2.6, u + 2.6, z - .8, z + 6.6) for u, z in ((-20, 11.0), (20, 11.0), (-6, 17.0), (6, 17.0))],       # windows of the upper floor stay free
              90: [(u - 2.6, u + 2.6, 11.6, 20.0) for u in (-11, 1)]}
     for turn, x, y, half in ((90, 29.8, 3, 18), (-90, -29.8, -5.5 + 11, 15), (180, 0, 22.9, 27)):
         with at((x, y, 0), (0, 0, turn)):
-            masonry(-half, half, 2.6, 15.4 if turn == -90 else 20.6, [(u - 2.4, u + 2.4, z - .8, z + 7.6) for u in range(-21, 22, 6) for z in (3.2,)] + upper.get(turn, []), 2.3, 5.2, .34)
+            masonry(-half, half, 2.6, 15.4 if turn == -90 else 20.6, [(u - 2.4, u + 2.4, z - .8, z + 7.6) for u in range(-21, 22, 6) for z in (3.2,)] + upper.get(turn, []), 2.3, 5.2, .24)
     def plinth(a, b, turn, x, y):
         n = max(1, round((b - a) / 4.4))
         with at((x, y, 0), (0, 0, turn)):
@@ -443,17 +511,9 @@ def SweetFactory():
     chimney(9.6, -3, 35, 46.5, 2.8)
     chimney(18.0, -7, 24, 37.0, 2.1)
     drum(-16.6, -6, [(1.1, 20), (1.1, 27.4), (1.45, 27.6), (1.45, 28.6), (1.15, 29.2), (.6, 29.8), (.02, 30)], n=10, dark=(1,))
-    for x, y, z, k in ((-21.4, 4, 39.6, 2.0), (-19.8, 4, 41.4, 2.3), (-17.0, 4.2, 42.8, 2.6),
-                       (9.8, -3, 47.4, 1.9), (11.8, -3, 48.4, 2.1), (14.6, -2.8, 48.5, 2.3), (18.3, -7, 38.4, 1.4), (19.8, -7, 39.4, 1.5)):
-        puff(x, y, z, k)
     mark("chimneys")
-    # inside: what a player sees through the gate
-    for s in (-1, 1):
-        tank(s * 21, 14, 0, 4.0, 11, 1)
-        tank(s * 10, 17, 0, 2.8, 9, 1)
-    box((0, 8, 23.8), (7, 7, .3), GLOW, 0)
-    for i in range(3):
-        cane([(-4.3 + i * 4.3, 20.9, 0), (-4.3 + i * 4.3, 20.9, 24)], .55, 6, twist=.85, step=3, w=1, cap=False)
+    inside()
+    mark("inside")
 
 
 def scallop(a, b, n, y0, y1, m, lip=.28):
