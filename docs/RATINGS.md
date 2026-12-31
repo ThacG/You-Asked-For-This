@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 20 | 7.9 | 15 | 0 | 0 |
 | [Characters](#characters) | 73 | 8.2 | 71 | 0 | 0 |
-| [Models](#models) | 868 | 8.1 | 570 | 0 | 37 |
+| [Models](#models) | 868 | 8.0 | 591 | 0 | 0 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -158,18 +158,6 @@ Average 7.0 · [picture](../assets/previews/sheets/Smash.jpg). Loose goods and w
 | **7** | Chunk Beam, Chunk Board, Chunk Box, Chunk Crate, Chunk Glass, Chunk Panel, Chunk Plank, Chunk Post, Chunk Screen, Chunk Sheet, Chunk Tile, Chunk Wall A, Chunk Wall B, Chunk Wall C, One Bottle, One Bread, One Cabbage, One Can, One Can 2, One Chair, One Duck, One Fish, One Jar, One Milk, One Roll, One Soap, One Trolley, Wreck Counter, Wreck Crate, Wreck Desk, Wreck Display, Wreck Freezer, Wreck Fridge, Wreck Locker, Wreck Pallet, Wreck Rack, Wreck Rubble, Wreck Shelf, Wreck Shelf Low, Wreck Till |
 | **7.5** | One Apple, One Bag, One Cereal, One Cereal 2 |
 
-### Shop
-
-Average 7.4 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on 31 December with worn surfaces: every shelf and fitting is clear at a glance, the goods stay simple from close by
-
-| Mark | Models |
-| ---: | --- |
-| **7** | Drain, Edge Roof, Edge Wall, Floor Line, Footprint, Litter, Sign Frame |
-| **7.4** | Arrow, Banner Fresh, Banner Run, Banner Sale, Basket, Baskets, Bin, Bunting, Can Spill, Cartons, Cold Rack, Cone, Cooler, Counter Bread, Counter Fish, Cubicle, Desk Manager, Display Boxes, Dock Gate, Duct, Exit Door, Exit Wide, Frame Door, Frame Wide, Freezer Peas, Freezer Pizza, Fridge Drinks, Fridge Meat, Goods Bottles A, Goods Bottles B, Goods Bottles C, Goods Bread, Goods Ducks, Goods Jars A, Goods Jars B, Goods Milk B, Goods Rolls, Goods Soap A, Goods Soap B, Hang Meat, High Window, Icon Aisles, Icon Bakery, Icon Butcher, Icon Checkouts, Icon Dock, Icon Freezers, Icon Produce, Icon Warehouse, Lamp Case, Lane Open, Lane Shut, Load Boxes, Load Crates, Load Drums, Load Sacks, Load Wrap, Oven, Pallet Boxes, Pallet Jack, Pallet Wrap, Pillar, Rack, Server Rack, Shelf Broken, Shelf Low, Sinks, Siren |
-| **7.5** | Bones, Desk Security, Display Bin, Display Cans, Feed, Generator, Goods Cans A, Goods Cans B, Goods Gap, Goods Mess, Goods Milk A, Lost Trolley, Mop, Safe, Shelf |
-| **7.7** | Filing, Glass Bits, Goods Bags A, Goods Bags B, Goods Cereal A, Goods Cereal B, Goods Cereal C, Lockers |
-| **–** | Spill, Staff Fridge, Stand Apples, Stand Bananas, Stand Cabbages, Stand Carrots, Stand Oranges, Stand Pumpkins, Switchgear, Table Break, Till, Trash Bags, Tray, Trolleys, Truss, Vending, Wall Board, Wall Bread, Wall Camera, Wall Clock, Wall Crates, Wall Days, Wall Extinguisher, Wall Fuses, Wall Grille, Wall Hose, Wall Knives, Wall Phone, Wall Pipes, Wall Poster Quiet, Wall Poster Sale, Wall Poster Staff, Wall Sweets, Wall Thermo, Wall Tools, Wall Trim, Wet Sign |
-
 ### Loot
 
 Average 7.5 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
@@ -179,6 +167,18 @@ Average 7.5 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
 | **7** | Beans, Cat Idol, Cheese, Egg, Meat, Mug, Pizza |
 | **7.5** | Fish |
 | **8** | Briefcase, Cash, Parcel, Pineapple, Plush, Register |
+
+### Shop
+
+Average 7.5 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on 31 December with worn surfaces: every shelf and fitting is clear at a glance, the goods stay simple from close by
+
+| Mark | Models |
+| ---: | --- |
+| **7** | Drain, Edge Roof, Edge Wall, Floor Line, Footprint, Litter, Sign Frame, Trash Bags, Tray, Truss, Wall Grille, Wall Trim |
+| **7.4** | Arrow, Banner Fresh, Banner Run, Banner Sale, Basket, Baskets, Bin, Bunting, Can Spill, Cartons, Cold Rack, Cone, Cooler, Counter Bread, Counter Fish, Cubicle, Desk Manager, Display Boxes, Dock Gate, Duct, Exit Door, Exit Wide, Frame Door, Frame Wide, Freezer Peas, Freezer Pizza, Fridge Drinks, Fridge Meat, Goods Bottles A, Goods Bottles B, Goods Bottles C, Goods Bread, Goods Ducks, Goods Jars A, Goods Jars B, Goods Milk B, Goods Rolls, Goods Soap A, Goods Soap B, Hang Meat, High Window, Icon Aisles, Icon Bakery, Icon Butcher, Icon Checkouts, Icon Dock, Icon Freezers, Icon Produce, Icon Warehouse, Lamp Case, Lane Open, Lane Shut, Load Boxes, Load Crates, Load Drums, Load Sacks, Load Wrap, Oven, Pallet Boxes, Pallet Jack, Pallet Wrap, Pillar, Rack, Server Rack, Shelf Broken, Shelf Low, Sinks, Siren, Switchgear, Wall Camera, Wall Clock, Wall Extinguisher, Wall Fuses, Wall Hose, Wall Pipes, Wall Thermo, Wall Tools, Wet Sign |
+| **7.5** | Bones, Desk Security, Display Bin, Display Cans, Feed, Generator, Goods Cans A, Goods Cans B, Goods Gap, Goods Mess, Goods Milk A, Lost Trolley, Mop, Safe, Shelf |
+| **7.7** | Filing, Glass Bits, Goods Bags A, Goods Bags B, Goods Cereal A, Goods Cereal B, Goods Cereal C, Lockers, Spill |
+| **8** | Staff Fridge, Stand Apples, Stand Bananas, Stand Cabbages, Stand Carrots, Stand Oranges, Stand Pumpkins, Table Break, Till, Trolleys, Vending, Wall Board, Wall Bread, Wall Crates, Wall Days, Wall Knives, Wall Phone, Wall Poster Quiet, Wall Poster Sale, Wall Poster Staff, Wall Sweets |
 
 ### Office
 
