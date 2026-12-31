@@ -51,6 +51,7 @@ def parts(name):
             "Tornado": ("Body", "Mid", "Top", "Face"),
             "Octopus": ("Body", "Head", "ForeL", "ForeR", "ArmL", "ArmR", "CurlL", "CurlR"),
             "Frog": ("Body", "Head", "Jaw", "ArmL", "ArmR", "LegL", "LegR"), "Grandma": PERSON,
+            "Crocodile": ("Body", "Head", "Jaw", "LegL", "LegR"), "Santa": ("Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR"), "Rat": ("Body", "Head", "LegL", "LegR"),
             "Potato": RUNNER, "NestEgg": [k for k in RUNNER if k != "Lids"], "Teddy": [k for k in RUNNER if k != "Lids"],
             "Unicorn": [k for k in FOUR if k != "TailTip"], "ToyCar": ("Body", "PawFL", "PawFR", "PawBL", "PawBR")}
     if name in wave:

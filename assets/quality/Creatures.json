@@ -2439,6 +2439,93 @@
      "stamp": "ec3675724079"
     }
    ]
+  },
+  "Crocodile": {
+   "picture": "Concept_Monsters7_A.png",
+   "box": [
+    0.297,
+    0.062,
+    0.535,
+    0.264
+   ],
+   "turn": -90,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "moss sits in whole tiles instead of growing over the bark, teeth more even than in the picture, plain belly"
+     ],
+     "stamp": "5fbc4357f5b5"
+    }
+   ]
+  },
+  "Santa": {
+   "picture": "Concept_Monsters7_A.png",
+   "box": [
+    0.033,
+    0.278,
+    0.248,
+    0.642
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "beard in strips instead of one wavy mass, trim faceted and flat, sack ends as a strap over the shoulder"
+     ],
+     "stamp": "459c8a20bb50"
+    }
+   ]
+  },
+  "Rat": {
+   "picture": "Concept_Monsters7_A.png",
+   "box": [
+    0.047,
+    0.681,
+    0.227,
+    0.975
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "no fur, only a soft surface, hard edge around the belly, whiskers short, sterner look than the picture"
+     ],
+     "stamp": "b250529a192b"
+    }
+   ]
   }
  }
 }
