@@ -133,6 +133,21 @@
       "the lugs stick out of the tyre at the sides, and the wear is round spots"
      ],
      "stamp": "b265c43bb1c8"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The front axle is plain and hood wear is restrained."
+     ],
+     "stamp": "dc53dd97ad73"
     }
    ]
   },
@@ -193,6 +208,21 @@
       "The tire lugs have sharper corners than the worn reference."
      ],
      "stamp": "3fb07f4ae892"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The chevrons have square ends."
+     ],
+     "stamp": "f45275b86d90"
     }
    ]
   },
@@ -238,6 +268,36 @@
       "the picture has a wide gable in front, a deep porch with warm lamps, a round-stone chimney and bushes. The model is a plain box with a tiny dormer and a thin chimney"
      ],
      "stamp": "6c19f17e49f9"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The porch is shallow within the fixed footprint and the bushes are small."
+     ],
+     "stamp": "1ea7d8575c8e"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Porch depth and stair rise are constrained by the existing entrance. Bushes are small."
+     ],
+     "stamp": "229a4f189fc4"
     }
    ]
   },
@@ -246,12 +306,12 @@
    "most": 8000,
    "turn": 32,
    "height": 14,
-   "picture": "Concept_Farm_Models1.png",
+   "picture": "Concept_Farm_FeedStore.png",
    "box": [
-    0.80469,
-    0.01111,
-    0.97188,
-    0.275
+    0.0,
+    0.08333,
+    0.53906,
+    0.90972
    ],
    "rounds": [
     {
@@ -283,6 +343,51 @@
       "its picture is the chicken coop, so nothing says shop. It needs its own picture"
      ],
      "stamp": "9f6fd11e8a1a"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The sacks are round and the hatch is shallower than the sheet."
+     ],
+     "stamp": "09b3d3a4734e"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The shallow pan now fits but the sacks need stronger folds."
+     ],
+     "stamp": "cdbb63369056"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The corn is easy to read. Sacks have few fabric folds and the rear hatch is shallow."
+     ],
+     "stamp": "8909810d53aa"
     }
    ]
   },
@@ -658,12 +763,42 @@
       "the crown is a pile of green lumps without leaves, the apples are pointed eggs"
      ],
      "stamp": "432b1ce28038"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Crown top is still broad and fruit spacing is regular."
+     ],
+     "stamp": "097efcae107a"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Leaf clumps now break up the top but individual leaves remain sparse."
+     ],
+     "stamp": "2829b9cea878"
     }
    ]
   },
   "PumpkinPatch": {
    "class": "small",
-   "most": 1500,
+   "most": 3000,
    "turn": 32,
    "height": 14,
    "picture": "Concept_Farm_Models1.png",
@@ -703,6 +838,21 @@
       "hard facets instead of round ribs, flat colour, vines like bent pipes"
      ],
      "stamp": "b7fef30c644b"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Tendrils turn too uniformly and the rind needs more speckling."
+     ],
+     "stamp": "8ed404a8e138"
     }
    ]
   },

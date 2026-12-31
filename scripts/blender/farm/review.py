@@ -11,7 +11,7 @@ def compare(names,out,book,farm,root,quick=False):
     directory.mkdir(exist_ok=True)
     for n in names:
         row=book['models'][n]
-        im=cv2.imread(str(root/'assets/previews'/row.get('picture',book['picture'])))
+        im=cv2.imread(str(root/'assets/previews'/row.get('picture',book.get('picture'))))
         x,y,X,Y=row['px']
         ref=im[y:Y,x:X]
         parts=[]

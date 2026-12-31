@@ -7,7 +7,7 @@ rows = """
 RedBarn 58 44 46 20000 Fixed Wood A63427 31 0 366 195
 GrainSilo 18 18 48 8000 Fixed Metal 968982 425 0 590 198
 FarmHouse 44 42 30 8000 Fixed Wood DCC6A6 643 0 946 195
-FeedStore 42 41 26 8000 Fixed Wood A83522 1030 8 1244 198
+FeedStore 42 41 26 8000 Fixed Wood A83522 0 60 690 655
 ChickenCoop 11 9 9 3000 Firm Wood A84627 1030 8 1244 198
 FarmTractor 9 15 11 8000 Firm Metal 547339 48 201 324 382
 FarmTrailer 9 14 6 3000 Firm Wood A16B38 371 224 616 383
@@ -19,7 +19,7 @@ BigHayBale 9 8 8.5 1500 Firm Wood DCA24A 367 390 600 552
 StoneWell 9 9 11 3000 Fixed Stone 988977 689 384 874 553
 AppleTree 16 16 19 3000 Fixed Wood 667A2C 984 386 1227 556
 StrawScarecrow 8 3 11 3000 Tall Wood 796350 67 548 268 720
-PumpkinPatch 7 6 3.4 1500 Light Wood D8751A 334 562 578 718
+PumpkinPatch 7 6 3.4 3000 Light Wood D8751A 334 562 578 718
 RailFence 13.8 1.6 5 800 Tall Wood 926336 613 564 860 710
 RailFenceLantern 13.8 1.6 5 800 Tall Wood 926336 613 555 905 710
 PigTrough 11 7 4 3000 Firm Wood B37D55 970 565 1248 720
@@ -42,7 +42,7 @@ for line in rows.strip().splitlines():
         if barn:
             boxes.extend([[-12.5,-11,3.4,10,8,6.8]]+[[s*25.5,0,10,1,38,20] for s in (-1,1)])
         else:
-            boxes.extend([[s*x,-20,5.4,.8,.85,10.8] for x in (10,17) for s in (-1,1)])
+            boxes.extend([[s*x,-21.19,5.84,.72,.74,10.6] for x in ((7,17) if n=="FarmHouse" else (17,)) for s in (-1,1)])
         for sign,g in ((-1,14 if barn else 6),(1,9 if barn else 0)):
             cy = sign*(b+.5)
             if not g:
@@ -62,6 +62,7 @@ for line in rows.strip().splitlines():
     if n.startswith('FarmHill'): book[n]['picture']='Concept_Farm_A.png'
     if n in ('RailFence','RailFenceLantern','BigHayBale','WindMill','GrainSilo'): book[n]['turn']=16
 # The chassis is carried by four separate wheel instances. audit.py checks the full assembly.
+book['FeedStore']['picture']='Concept_Farm_FeedStore.png'
 book['FarmTractor']['hangs']=True
 farm['FarmTractor']['moving']=[dict(name=n,at=[s*x,y,r],turn=0 if s==1 else 180)
     for n,x,y,r in [('WheelFront',3.35,-5.2,1.95),('WheelBack',3.38,4.1,3.4)] for s in (-1,1)]
@@ -70,4 +71,4 @@ for n,crop in [('WheelFront',[135,306,204,383]),('WheelBack',[219,256,324,381]),
     book[n]={'class':'small','hangs':True,'px':crop,'turn':55 if n!='Fan' else 18,'height':12}
 if __name__=='__main__':
     for name, data in [('farm',farm),('sheet',dict(picture='Concept_Farm_Models1.png',models=book))]:
-        (HERE/(name+'.json')).write_text(json.dumps(data,indent=2)+'\n')
+        (HERE/(name+'.json')).write_text(json.dumps(data,indent=2 if name=="farm" else 1)+'\n')

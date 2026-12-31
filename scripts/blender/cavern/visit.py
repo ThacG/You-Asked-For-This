@@ -226,23 +226,32 @@ def wall_lantern():
 def map_board():
     """The way out is not on it."""
     rnd.seed(8)
+    def bolt(x,y,z,r,m=BRASS):
+        lathe([(0,-.045),(r,-.045),(r,0),(r*.8,r*.45),(0,r*.62)],m,(x,y,z),(90,0,0),n=7,angle=80)
+    for i in range(13):
+        box(((i-6)*.51,-.39,2.15),(.505,.93,.15),WOOD if i%4 else WOODD,.035,(28,0,0),seg=1)
+    timber((0,-.23,2.04),(5.94,.36,.39),WOODD,.04)
+    timber((0,-.1,2.39),(6.77,.21,.18),WOODD,.04)
+    timber((3.34,-.2,1.87),(1.18,.3,.19),WOOD,.035)
+    lantern(3.63,-.34,1.84,.53,hook=.18,closed=True)
+    box((0,-.052,0),(5.6,.104,3.7),WOODD,0)
     boards(-2.75, 2.75, -1.8, 1.8, -.14, (WOOD, WOODD), 4, .14, up=False)
     for s in sides2:
         timber((0, -.2, s*1.82), (5.9, .3, .36), WOOD, .06), timber((s*2.82, -.21, 0), (.36, .32, 4), WOOD, .06)
         for z in (-1.82, 1.82):
             bolt(s*2.82, -.37, z, .09)
     P = [(x+u(-.05, .05), z+u(-.05, .05)) for x, z in [(-2.4, -1.4), (-1.2, -1.45), (0, -1.38), (1.2, -1.45), (2.4, -1.4), (2.42, -.5), (2.36, .5), (2.42, 1.4), (1.2, 1.42), (0, 1.36), (-1.2, 1.44), (-2.4, 1.4), (-2.36, .5), (-2.42, -.5)]]
-    plate(P, .03, "cmap:paper", (0, -.16, 0), (90, 0, 0), 0)
-    flat = lambda pts, m, y=-.2: plate(pts, .012, m, (0, y, 0), (90, 0, 0), 0)
-    blob = lambda x, z, rx, rz, n=20, s=0: [(x+rx*cos(2*pi*i/n)*(1+.13*sin(i*2.3+s)), z+rz*sin(2*pi*i/n)*(1+.13*sin(i*1.7+s))) for i in range(n)]
+    plate(P, .112, "cmap:paper", (0, -.084, 0), (90, 0, 0), 0)
+    flat = lambda pts, m, y=-.2: plate(pts, .04, m, (0, y+.026, 0), (90, 0, 0), 0)
+    blob = lambda x, z, rx, rz, n=14, s=0: [(x+rx*cos(2*pi*i/n)*(1+.13*sin(i*2.3+s)), z+rz*sin(2*pi*i/n)*(1+.13*sin(i*1.7+s))) for i in range(n)]
     for i, (x, z, rx, rz) in enumerate([(-1.6, -.7, .55, .42), (-.7, .75, .7, .4), (.75, -.55, .85, .5), (1.7, .7, .5, .45)]):
-        flat(blob(x, z, rx+.07, rz+.07, s=i), "cwoodD:paper"), flat(blob(x, z, rx, rz, s=i), "cmapB:paper" if i == 2 else "cmapD:paper", -.215)
+        flat(blob(x, z, rx+.07, rz+.07, s=i), "cwoodD:paper"), flat(blob(x, z, rx, rz, s=i), "cmapD:paper", -.215)
     way = curve([(-1.6, 0, -.7), (-1.3, 0, .2), (-.7, 0, .7), (.2, 0, .5), (.35, 0, -.2), (.9, 0, .15), (1.7, 0, .7)], 5)
     for i in range(0, len(way)-1, 2):                        # a dotted line from the start to the cross
         a, b = way[i], way[i+1]
-        box(((a[0]+b[0])/2, -.235, (a[2]+b[2])/2), (((b[0]-a[0])**2+(b[2]-a[2])**2)**.5, .02, .07), "cred:paper", 0, (0, -degrees(math.atan2(b[2]-a[2], b[0]-a[0])), 0), seg=1)
+        box(((a[0]+b[0])/2, -.235, (a[2]+b[2])/2), (((b[0]-a[0])**2+(b[2]-a[2])**2)**.5, .09, .07), "cred:paper", 0, (0, -degrees(math.atan2(b[2]-a[2], b[0]-a[0])), 0), seg=1)
     for t in (45, -45):
-        box((1.7, -.24, .7), (.42, .02, .1), "cred:paper", 0, (0, t, 0), seg=1)
+        box((1.7, -.24, .7), (.42, .09, .1), "cred:paper", 0, (0, t, 0), seg=1)
     cyl((-1.6, -.25, -.7), .13, .1, "cred:plastic", (90, 0, 0), .03, 8)
     for x, z in ((-2.25, 1.25), (2.25, 1.25), (-2.25, -1.25), (2.25, -1.25)):
         bolt(x, -.2, z, .09, BRASS)

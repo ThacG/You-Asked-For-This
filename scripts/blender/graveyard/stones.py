@@ -86,18 +86,16 @@ def obelisk():
             return np.maximum(d, np.maximum(p[:, 2]-z[-1], z[0]-p[:, 2])).astype(np.float32)
         return f
     bite = [S.boulder((s*u(1.4, 2), y*u(1.4, 2), z), (.7, .7, .8), 7, .04, .4, (u(0, 90), u(0, 90), 0)) for s, y, z in ((1, -1, 2.9), (-1, -1, 9.6), (-1, 1, 3.4), (1, -1, 12.3))]
-    S.sculpt(S.rough(S.cut(square([(2.2, 2.12), (3.4, 2.08), (12, 1.72), (12.3, 1.68), (15, .05)]), *bite, k=.05), .02, 1.3, 2), (-2.3, -2.3, 2.1), (2.3, 2.3, 15.1), TOMB, 1500, 170)
+    S.sculpt(S.rough(S.cut(square([(2.2, 1.68), (3.4, 1.63), (13.38, .86), (13.64, .61), (14, .71), (15, .05)]), *bite, k=.05), .02, 1.3, 2), (-2.3, -2.3, 2.1), (2.3, 2.3, 15.1), TOMB, 2700, 185)
     for z, w, h in ((.55, 4.7, 1.5), (1.75, 4.3, 1)):
         hewn((0, 0, z), (w, w, h), TOMBD if z < 1 else TOMB, 420, 80, 0, .12, 1, chips=5, cracks=1, seed=int(w*9))
     hewn((0, 0, 2.5), (4.55, 4.55, .5), TOMBL, 300, 80, 0, .12, 1, chips=3, seed=4)
-    # A tablet for the words stands out of the front, level with the foot
-    tab = [(-1.86, 4.3), (1.86, 4.3)]+[(1.86*abs(cos(t))**.8*(1 if cos(t) > 0 else -1), 10.4+.95*sin(t)) for t in np.linspace(0, pi, 9)]
-    S.sculpt(S.cut(slab_of(tab, -2.42, -1.2, .1, .2, .05, -9, 3, .02), *chips(tab, -2.42, -1.3, 4, 4, 4, (.1, .2)), k=.04), (-2.2, -2.7, 3.8), (2.2, -1, 12), TOMBL, 900, 130)
-    hewn((0, -2.05, 4), (3.4, .7, .7), TOMB, 160, 50, 0, .1, 1, chips=1, low=False)
-    with plants():
-        rock(-1.7, -2.4, .62), rock(2.1, 1.9, .6), rock(2.3, -2.2, .4)
-        heather(1.1, -2.7, 1.8, 18, 1), grass(-2.4, -.9, 2, 12, .5), grass(2.45, -.6, 2.1, 12, .5), grass(-1.4, 2.4, 1.6, 9, .5), grass(-.4, -2.6, .6, 8, .6, GREENS)
-        fallen_leaves(((-.5, -2.8), (2.3, .9), (.5, -2.75)), .4)
+    for z,w,h in [(3,3.69,.45),(13.94,1.62,.21)]:
+        box((0,0,z),(w,w,h),TOMBL,.07,seg=1)
+    for x,y in [(-1.66,-1.83),(1.94,1.85),(-1.8,1.35)]:
+        ico((x,y,1.23),(.34,.33,.23),GREENS[1],1)
+    for i in range(12):
+        ico((-1.68+u(-.36,.36),-1.8+u(-.19,.18),1.31),(.29,.24,.13),GREENS[i%3],1)
 
 
 def offering():

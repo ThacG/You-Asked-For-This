@@ -1,0 +1,953 @@
+{
+ "models": {
+  "RexSkeleton": {
+   "turn": 23,
+   "height": 12,
+   "most": 20000,
+   "class": "hero",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.0,
+    0.03472,
+    0.20703,
+    0.375
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Base rocks form a grid and the toes disappear into the stone. Skull needs stronger cheek arches."
+     ],
+     "stamp": "39958a445772"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 10.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Tail curls higher than the sheet and bones are pale. Skull openings, separated teeth, tendon ridges, gait and mounted rail hold up from both sides."
+     ],
+     "stamp": "864a9593c5fc"
+    }
+   ]
+  },
+  "HangingWhale": {
+   "turn": 55,
+   "height": 12,
+   "most": 8000,
+   "class": "normal",
+   "hangs": true,
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.20312,
+    0.01667,
+    0.44766,
+    0.34722
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Back lacks the mottled highlights of the painting."
+     ],
+     "stamp": "4be7a12ffed3"
+    }
+   ]
+  },
+  "Ropes": {
+   "turn": 55,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "hangs": true,
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.23438,
+    0.01667,
+    0.37188,
+    0.18194
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Cylindrical strands do not show the full twist of hemp."
+     ],
+     "stamp": "7d55ee202e4b"
+    }
+   ]
+  },
+  "GrandStairs": {
+   "turn": 12,
+   "height": 12,
+   "most": 8000,
+   "class": "normal",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.41563,
+    0.075,
+    0.67578,
+    0.36806
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Passage lacks the curved stone surround."
+     ],
+     "stamp": "e53db8fc07ce"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Arch is flatter to preserve ten studs of headroom. Outer walls follow the treads in segments."
+     ],
+     "stamp": "8beff265f2a1"
+    }
+   ]
+  },
+  "HallRoof": {
+   "turn": 52,
+   "height": -17,
+   "most": 8000,
+   "class": "normal",
+   "hangs": true,
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.76328,
+    0.03611,
+    0.99844,
+    0.35139
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The wide bay makes the ribs look shallow and the side windows lack the gold glow."
+     ],
+     "stamp": "64b8647082c9"
+    }
+   ]
+  },
+  "MarbleColumn": {
+   "turn": 15,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.6875,
+    0.01944,
+    0.75703,
+    0.36111
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Scrolls are squat and the shaft has fewer veins."
+     ],
+     "stamp": "3f597fffd73e"
+    }
+   ]
+  },
+  "PillarTall": {
+   "turn": 15,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.6875,
+    0.01944,
+    0.75703,
+    0.36111
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The 44 stud shaft makes the capital small at hall distance."
+     ],
+     "stamp": "72cca3f02627"
+    }
+   ]
+  },
+  "GalleryRail": {
+   "turn": 12,
+   "height": 12,
+   "most": 500,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.48125,
+    0.07917,
+    0.58359,
+    0.15833
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Balusters have simpler profiles than the stair reference."
+     ],
+     "stamp": "40c28a725afd"
+    }
+   ]
+  },
+  "ReceptionDesk": {
+   "turn": 14,
+   "height": 12,
+   "most": 3000,
+   "class": "normal",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.00156,
+    0.43472,
+    0.18516,
+    0.67917
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The backrest looks squared and the wood trim is narrow."
+     ],
+     "stamp": "b89d51718b5c"
+    }
+   ]
+  },
+  "GoldCoffin": {
+   "turn": 22,
+   "height": 12,
+   "most": 3000,
+   "class": "normal",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.18828,
+    0.39306,
+    0.26016,
+    0.68333
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The gold headdress has fewer stripes than the sheet."
+     ],
+     "stamp": "874b51168275"
+    }
+   ]
+  },
+  "JackalStatue": {
+   "turn": -35,
+   "height": 12,
+   "most": 3000,
+   "class": "normal",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.2625,
+    0.4,
+    0.35313,
+    0.68611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The black stone has strong pale streaks on the front legs."
+     ],
+     "stamp": "a353b6e59c96"
+    }
+   ]
+  },
+  "PlateKnight": {
+   "turn": 22,
+   "height": 12,
+   "most": 3000,
+   "class": "normal",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.36797,
+    0.38194,
+    0.44922,
+    0.68472
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 6.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Cape and visor read flat in the initial geometry proof."
+     ],
+     "stamp": "56ae5c65e915"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The visor has a lighter finish than the illustrated steel."
+     ],
+     "stamp": "60ef5777c392"
+    }
+   ]
+  },
+  "RocketExhibit": {
+   "turn": 15,
+   "height": 12,
+   "most": 3000,
+   "class": "normal",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.4625,
+    0.39028,
+    0.55312,
+    0.68194
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Tail fins are narrow in a straight view."
+     ],
+     "stamp": "8210340dd599"
+    }
+   ]
+  },
+  "GemCluster": {
+   "turn": 20,
+   "height": 12,
+   "most": 3000,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.56016,
+    0.43611,
+    0.66484,
+    0.675
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Opaque crystal tips lack internal glow."
+     ],
+     "stamp": "aca29855c351"
+    }
+   ]
+  },
+  "RingedGlobe": {
+   "turn": 13,
+   "height": 12,
+   "most": 3000,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.86797,
+    0.40972,
+    0.99922,
+    0.68056
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Latitude bands are straight compared with the swirling atmosphere."
+     ],
+     "stamp": "6576fc7233d7"
+    }
+   ]
+  },
+  "GiantAmmonite": {
+   "turn": 25,
+   "height": 12,
+   "most": 3000,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.69297,
+    0.75833,
+    0.76172,
+    0.95417
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Ribs meet at a sharper angle than the fossil reference."
+     ],
+     "stamp": "e4dc7cb26fd9"
+    }
+   ]
+  },
+  "TuskStand": {
+   "turn": 20,
+   "height": 12,
+   "most": 3000,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.76484,
+    0.76528,
+    0.84062,
+    0.94861
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Brass supports are narrow and the base plaque is blank."
+     ],
+     "stamp": "284ce76cbd97"
+    }
+   ]
+  },
+  "GemCaseBlue": {
+   "turn": 24,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.67266,
+    0.45972,
+    0.76875,
+    0.68333
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Lower facets are darker than the concept."
+     ],
+     "stamp": "93c0610fafec"
+    }
+   ]
+  },
+  "GemCaseRed": {
+   "turn": 24,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.77109,
+    0.45972,
+    0.86797,
+    0.68333
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Ruby needs stronger reflected highlights at the point."
+     ],
+     "stamp": "b762271ac6a2"
+    }
+   ]
+  },
+  "PaintingLarge": {
+   "turn": 15,
+   "height": 12,
+   "most": 800,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.00391,
+    0.74583,
+    0.11641,
+    0.94583
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Mountain silhouettes are simple and the lake has little reflection detail."
+     ],
+     "stamp": "b0da9ad07dc0"
+    }
+   ]
+  },
+  "PaintingSmall": {
+   "turn": 16,
+   "height": 12,
+   "most": 800,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.11875,
+    0.78333,
+    0.17891,
+    0.92778
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Original pear still life replaces the lighthouse subject. Corner carvings are simple."
+     ],
+     "stamp": "6b6b4a65c739"
+    }
+   ]
+  },
+  "LeatherBench": {
+   "turn": 26,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.17891,
+    0.83472,
+    0.26719,
+    0.93889
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Cushion seams are broad near the corners."
+     ],
+     "stamp": "6a6bb938804d"
+    }
+   ]
+  },
+  "RopeBarrier": {
+   "turn": 14,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.26406,
+    0.80972,
+    0.33906,
+    0.9375
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Cord is smooth rather than braided."
+     ],
+     "stamp": "3551e6d8d443"
+    }
+   ]
+  },
+  "PalmPot": {
+   "turn": 18,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.31641,
+    0.73194,
+    0.40391,
+    0.94444
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Broad pointed leaves lack fine palm divisions."
+     ],
+     "stamp": "23c78fabd6a6"
+    }
+   ]
+  },
+  "BrassWallLamp": {
+   "turn": 48,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "hangs": true,
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.39609,
+    0.77778,
+    0.44688,
+    0.89028
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Shade has a brass rim but little light contrast."
+     ],
+     "stamp": "13a783248866"
+    }
+   ]
+  },
+  "CoatRack": {
+   "turn": 16,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.44766,
+    0.75139,
+    0.52734,
+    0.95
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Coat shoulders are angular with little visible lapel detail."
+     ],
+     "stamp": "5e53a11f3bc4"
+    }
+   ]
+  },
+  "PostcardRack": {
+   "turn": 18,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.53281,
+    0.72778,
+    0.58359,
+    0.95
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Cards repeat a small mountain silhouette."
+     ],
+     "stamp": "6cbb52656c08"
+    }
+   ]
+  },
+  "ToyShelf": {
+   "turn": 20,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.58828,
+    0.725,
+    0.69453,
+    0.95556
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Fossil souvenirs and dinosaur are simplified."
+     ],
+     "stamp": "e74f529992e4"
+    }
+   ]
+  },
+  "MarbleBust": {
+   "turn": 23,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.84375,
+    0.73611,
+    0.8875,
+    0.95
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Face is small with angular curls and a strong stone vein."
+     ],
+     "stamp": "2b10baf1dbde"
+    }
+   ]
+  },
+  "LaserFrame": {
+   "turn": 14,
+   "height": 12,
+   "most": 3000,
+   "class": "normal",
+   "picture": "Concept_Museum_Models1.png",
+   "box": [
+    0.89219,
+    0.72222,
+    0.99922,
+    0.95556
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Red sockets are small from the front. Beams left for gameplay."
+     ],
+     "stamp": "85444e2f72af"
+    }
+   ]
+  }
+ }
+}

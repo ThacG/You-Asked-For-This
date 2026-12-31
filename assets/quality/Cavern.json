@@ -617,13 +617,13 @@
    "class": "small",
    "turn": 0,
    "height": 10,
-   "picture": "Concept_Cavern_A.png",
+   "picture": "Concept_Graveyard_Cavern_Extra.png",
    "hangs": true,
    "box": [
-    0.1953,
-    0.0208,
-    0.2969,
-    0.1528
+    0.48046875,
+    0.13194444444444445,
+    0.71484375,
+    0.8888888888888888
    ],
    "rounds": [
     {
@@ -640,6 +640,51 @@
       "no picture of its own, roots end bluntly"
      ],
      "stamp": "10d2f58a4984"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Roots spread more evenly than the twisted central bundle."
+     ],
+     "stamp": "845d04e9b0cd"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The main roots spread evenly instead of twisting close together."
+     ],
+     "stamp": "9e91dbafd99f"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The main roots divide more evenly than in the sheet."
+     ],
+     "stamp": "1e989b882625"
     }
    ]
   },
@@ -647,13 +692,13 @@
    "class": "small",
    "turn": 0,
    "height": 8,
-   "picture": "Concept_Cavern_A.png",
+   "picture": "Concept_Graveyard_Cavern_Extra.png",
    "hangs": true,
    "box": [
-    0.6922,
-    0.6944,
-    0.7578,
-    0.8611
+    0.6875,
+    0.18055555555555555,
+    0.9921875,
+    0.8888888888888888
    ],
    "rounds": [
     {
@@ -670,6 +715,51 @@
       "no picture of its own, colours of the map flat, back only plain boards"
      ],
      "stamp": "5e7b7171a89d"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The map has simple islands and the shallow roof is foreshortened."
+     ],
+     "stamp": "c72bd9a1049c"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "A shallow roof fits the wall mount. The hand drawn islands have little interior detail."
+     ],
+     "stamp": "14862f73e42f"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The shallow eave reads best from above. Wall-mounted version omits posts."
+     ],
+     "stamp": "c7d7588d8261"
     }
    ]
   },
