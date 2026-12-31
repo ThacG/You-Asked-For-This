@@ -85,7 +85,7 @@ function Lobby.Build(home: Instance, box: any, back: number, low: number, tools:
 	local light = Instance.new("PointLight")
 	light.Range, light.Brightness, light.Color, light.Shadows = 44, 1.4, colors.glow, false
 	light.Parent = crystal:FindFirstChildWhichIsA("BasePart", true)
-	CollectionService:AddTag(crystal, "HotelChandelier") -- clients let it fall, see HotelController
+	CollectionService:AddTag(crystal, "HangingWhale") -- clients let it drop the way the museum's whale does, see SightsController
 
 	local rope = Instance.new("Folder")
 	rope.Name, rope.Parent = "Thing", home
