@@ -126,13 +126,14 @@ def judge(names, first="codex"):
         else:
             sys.exit("Nobody could rate it now. Try again after the reset (codex_usage.py), or listen yourself with sounds.py ear.")
     rows = sounds.book()
+    told = []
     for name, one in zip(names, got[1]):
         given = {m: float(one[m]) for m in MARKS}
         rows[name]["judge"] = {"by": got[0], "on": str(datetime.date.today()), "stamp": sounds.print_of(sounds.find(name)), "listened": bool(one["listened"]) and got[0] != "Codex", "mark": sounds.score(given),
                                "marks": given, **{k: one[k] for k in ("good", "improve", "redo")}}
-        print(f"\n{name}: {rows[name]['judge']['mark']} from {got[0]}{'' if rows[name]['judge']['listened'] else ', from the picture and the measurements'}  {given}\n  good     {one['good']}\n  improve  {one['improve']}" + (f"\n  redo     {one['redo']}" if one["redo"] else ""))
+        told.append(f"\n{name}: {rows[name]['judge']['mark']} from {got[0]}{'' if rows[name]['judge']['listened'] else ', from the picture and the measurements'}  {given}\n  good     {one['good']}\n  improve  {one['improve']}" + (f"\n  redo     {one['redo']}" if one["redo"] else ""))
     sounds.save(rows)
-    print()
+    print("\n".join(told) + "\n")
     sounds.check(names)
 
 
@@ -150,6 +151,7 @@ if __name__ == "__main__":
     ap.add_argument("names", nargs="+")
     ap.add_argument("--by", choices=("codex", "antigravity"), default="codex")
     args = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
     if len(args.names) > 8:
         sys.exit("At most 8 at once.")
     judge(args.names, args.by)

@@ -565,6 +565,23 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "c0f500695a0d",
+   "listened": false,
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.0,
+    "body": 8.0,
+    "shape": 9.0,
+    "clean": 9.0
+   },
+   "good": "Several sharply separated fractures build into a denser burst before fading quickly. The short envelope suits an immediate warning.",
+   "improve": "Emphasize the first brittle fracture around 2–4 kHz by 2 dB and reduce the subsequent loose-stone layer by 2 dB to distinguish this warning from the larger collapse.",
+   "redo": ""
   }
  },
  "CeilingRumble": {
@@ -585,6 +602,23 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "5a31e8e1ffa8",
+   "listened": false,
+   "mark": 8.6,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 9.0,
+    "body": 9.0,
+    "shape": 8.0,
+    "clean": 9.0
+   },
+   "good": "The strong low-frequency energy, repeated impacts and extended decay convey substantial movement overhead and imminent danger.",
+   "improve": "Add two crisp stone fractures around 1.5–3.5 kHz within the first 350 ms. Reduce energy below 60 Hz by 2 dB if it masks the individual rocks.",
+   "redo": ""
   }
  },
  "Chase": {
@@ -1533,6 +1567,23 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "609da20f3c38",
+   "listened": false,
+   "mark": 6.0,
+   "marks": {
+    "recognise": 5.0,
+    "mood": 6.0,
+    "body": 6.0,
+    "shape": 6.0,
+    "clean": 8.0
+   },
+   "good": "The fine high-frequency texture and gradual swell fit a lightweight falling material. The overall duration is close to the brief.",
+   "improve": "Lower the continuous 6–12 kHz hiss by 5 dB. Add irregular grain impacts around 1–4 kHz and several tiny pebble ticks, keeping the trickle active until 1.65 s before a short fade.",
+   "redo": "Exactly 1.8 seconds of fine dry limestone dust and gritty sand trickling from a cracked cave ceiling, individual grains pattering onto stone, gradually increasing density with a few tiny distinct pebble clicks near the end, subtle urgent warning, no steam, snake hiss or large impact."
   }
  },
  "FilmArrive": {
@@ -2168,6 +2219,23 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "00284a7d04c1",
+   "listened": false,
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.0,
+    "mood": 8.0,
+    "body": 8.0,
+    "shape": 9.0,
+    "clean": 9.0
+   },
+   "good": "The single strong onset, distinct sustained partials and smooth decay provide a clear decision cue with room for pitch variation.",
+   "improve": "Make the clapper contact more distinct with a 20–40 ms metallic attack around 2–5 kHz. Reduce the broad lower resonance by 3 dB to improve separation from a gong. Check both trade variants at plus and minus four semitones.",
+   "redo": "One isolated strike of a small weathered bronze chapel bell, clear clapper contact, distinct pitched bell resonance with delicate irregular metallic overtones, warm slightly mysterious character, natural three-second decay, clean and suitable for pitching up or down, no gong swell or additional strikes."
   }
  },
  "GraveThinks": {
@@ -2189,6 +2257,23 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "dd904f6e594e",
+   "listened": false,
+   "mark": 5.0,
+   "marks": {
+    "recognise": 4.0,
+    "mood": 4.0,
+    "body": 6.0,
+    "shape": 7.0,
+    "clean": 7.0
+   },
+   "good": "The three-second duration and successive swells provide a useful framework for a thinking cue.",
+   "improve": "Reduce the coarse low-mid texture around 150–500 Hz by 6 dB. Introduce three soft, rounded magical pulses at roughly 0.3, 1.3 and 2.4 s with gently rising pitch and a delicate sparkling tail. Leave the final decision to the bell.",
+   "redo": "Three-second friendly magical thinking sound for a whimsical enchanted gravestone considering a trade, warm rounded hollow resonance, three curious gently rising glassy pulses with thoughtful pauses, subtle fairy dust shimmer, playful suspense and an unresolved soft ending, no growling, electrical buzzing or horror textures."
   }
  },
  "GravityOff": {
@@ -3642,6 +3727,23 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "ca8b3bdcd9be",
+   "listened": false,
+   "mark": 6.8,
+   "marks": {
+    "recognise": 6.0,
+    "mood": 7.0,
+    "body": 7.0,
+    "shape": 7.0,
+    "clean": 7.0
+   },
+   "good": "The continuous background and scattered transients suggest a spacious environment with enough variation to sustain a loop.",
+   "improve": "Reduce the prominent burst around 9.7 s by 6 dB. Add distinct water drops with 0.8–1.5 s cavern reflections and a gently moving 100–300 Hz air layer. Crossfade the loop over 500 ms.",
+   "redo": "Quiet deep limestone cavern ambience, slow hollow air moving through distant passages, sparse individual water droplets hitting shallow pools with long natural stone echoes, subtle low resonance, peaceful and mysterious, seamless 20-second loop, no voices or coughing."
   }
  },
  "RoomCircus": {
@@ -3748,6 +3850,23 @@
    "faults": [
     "sounds like a wolf howling 100%, not like wind in a graveyard at night"
    ]
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "bedf4e7b40de",
+   "listened": false,
+   "mark": 5.8,
+   "marks": {
+    "recognise": 5.0,
+    "mood": 6.0,
+    "body": 5.0,
+    "shape": 5.0,
+    "clean": 8.0
+   },
+   "good": "The restrained background and isolated distant call leave plenty of space for gameplay.",
+   "improve": "Raise the wind bed by 8 dB and lower the call by 4 dB. Replace the sustained howl-like contour with two rounded owl hoots around 350–500 Hz, separated by 400 ms. Introduce gentle wind movement throughout.",
+   "redo": "Old rural graveyard at midnight, continuous gentle wind through sparse trees and weathered gravestones, distant soft two-part owl hoot, faint rustling leaves, calm and slightly mysterious, seamless 20-second environmental loop, no wolves or threatening cries."
   }
  },
  "RoomHospital": {
@@ -4673,6 +4792,23 @@
     "clean": 9.5
    },
    "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "252c9c814f37",
+   "listened": false,
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 9.0,
+    "body": 9.0,
+    "shape": 8.0,
+    "clean": 8.0
+   },
+   "good": "The concentrated initial impact and progressively separated debris transients give the event convincing weight and a clear aftermath.",
+   "improve": "Reduce the secondary rubble layer by 3 dB so the single main stone remains dominant. Move the final isolated tick 120 ms earlier and allow its reflection to decay before the file ends.",
+   "redo": ""
   }
  },
  "StoneGateOpen": {

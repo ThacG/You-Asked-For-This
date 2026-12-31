@@ -17,15 +17,15 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 18 | 7.1 | 6 | 2 | 0 |
+| [Places](#places) | 17 | 7.1 | 6 | 2 | 0 |
 | [Characters](#characters) | 54 | 8.3 | 54 | 0 | 0 |
-| [Models](#models) | 825 | 7.3 | 309 | 89 | 37 |
+| [Models](#models) | 827 | 7.4 | 335 | 80 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 226 | 8.7 | 219 | 7 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
-| [Concept art](#concept-art) | 79 | 8.9 | 79 | 0 | 0 |
+| [Concept art](#concept-art) | 81 | 8.9 | 81 | 0 | 0 |
 
 ## Make these again first
 
@@ -55,7 +55,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **6** | [School](../assets/previews/Place_School.jpg) | clear and tidy, but bare. Few things in each room, and all lockers look new. | first look |
 | **6.5** | [Backrooms](../assets/previews/BackOffice_Hunter.jpg) | the yellow light and the emptiness work. The surfaces are flat from close by. | first look |
 | **6.5** | [Mansion](../assets/previews/Place_Mansion.jpg) | good wood and wallpaper, too dark to enjoy, no staircase as a landmark | first look |
-| **6.5** | [Museum](../assets/previews/Place_Museum.jpg) | beautiful floor, rooms with a theme. Too few exhibits, no great hall with one big thing in it. | first look |
 | **6.5** | [Station](../assets/previews/Place_Station.jpg) | clean and readable, but no view of space, which is the whole point of a space station | first look |
 | **7** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | the best of the older places: wet floor, red emergency light, full shelves. The outer walls are plain. | first look |
 | **7.5** | [Capsule](../assets/previews/Capsule_Docked.jpg) | full of detail and jokes, and you know it is yours. Metal and paint have no wear yet. | first look |
@@ -163,19 +162,6 @@ Average 5.9 · [picture](../assets/previews/sheets/Office.jpg). Right proportion
 | **5** | One Binder, One Folder, One Paper, Wreck Office Counter, Wreck Office Desk, Wreck Table |
 | **6** | Cubicle Wall, File Boxes, Filing Cabinet, Filing Row, Meeting Table, Office Counter, Office Desk Bare, Office Plant, Office Rack, One Keyboard, One Mug, One Stapler, Waiting Chair, Wall Clock, Wall Notice, Wall Phone, Wall Socket, Wall Vent, Wet Spot Sign, Wreck Boxes, Wreck Cabinet, Wreck Copier, Wreck Cubicle, Wreck Filing, Wreck Rack IT |
 | **7** | Copier, Office Chair, Office Desk, Water Cooler |
-
-### Museum
-
-Average 6.0 · [picture](../assets/previews/sheets/Museum.jpg). Clear shapes, exhibits are too simple to be looked at
-
-| Mark | Models |
-| ---: | --- |
-| **3.5** | Tribal Mask |
-| **4.5** | Alarm Horn, Fossil Slab, Meteor Stand |
-| **5** | Bust Plinth, Gold Frame A, Gold Frame B, Mammoth Model, Stone Idol |
-| **6** | Fuse Box, Info Stand, Laser Post, Laser Post Low, Museum Banner, Museum Bench, Sarcophagus, Totem Pole |
-| **7** | Art Crates, Gift Shelf, Glass Case, Great Globe, Long Case, Picture Wall, Rocket Model, Ticket Desk, Vase Stand, Velvet Rope |
-| **7.5** | Dino Bones |
 
 ### City
 
@@ -299,21 +285,34 @@ Average 7.8
 | **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud |
 | **8.4** | Circus Treasure |
 
-### Farm
+### Museum
 
-Average 8.0
+Average 8.0 · [picture](../assets/previews/sheets/Museum.jpg)
 
 | Mark | Models |
 | ---: | --- |
-| **6.9** | Apple Tree |
-| **7** | Feed Store, Corn Stubble, Pumpkin Patch |
-| **7.4** | Farm Hill A, Farm Hill B |
-| **7.5** | Corn Block, Farm House |
+| **7.4** | Palm Pot, Marble Bust |
+| **7.6** | Ropes, Painting Large, Painting Small |
+| **7.8** | Giant Ammonite, Postcard Rack |
+| **8** | Hanging Whale, Hall Roof, Pillar Tall, Gallery Rail, Jackal Statue, Plate Knight, Gem Cluster, Ringed Globe, Tusk Stand, Gem Case Blue, Gem Case Red, Brass Wall Lamp, Coat Rack, Toy Shelf |
+| **8.2** | Reception Desk, Gold Coffin |
+| **8.4** | Grand Stairs, Marble Column, Rocket Exhibit, Leather Bench, Rope Barrier, Laser Frame |
+| **9** | Rex Skeleton |
+
+### Farm
+
+Average 8.1
+
+| Mark | Models |
+| ---: | --- |
+| **7** | Corn Stubble |
+| **7.4** | Apple Tree, Farm Hill A, Farm Hill B |
+| **7.5** | Corn Block |
 | **7.8** | Big Hay Bale |
-| **8** | Wheel Front, Rail Fence, Pig Trough |
-| **8.4** | Farm Trailer, Stone Well, Rail Fence Lantern, Straw Scarecrow |
-| **8.5** | Farm Tractor |
-| **8.6** | Wheel Back, Chicken Coop, Water Tank, Fan |
+| **8** | Wheel Front, Farm House, Rail Fence, Pumpkin Patch, Pig Trough |
+| **8.2** | Farm Tractor, Feed Store |
+| **8.4** | Wheel Back, Farm Trailer, Stone Well, Rail Fence Lantern, Straw Scarecrow |
+| **8.6** | Chicken Coop, Water Tank, Fan |
 | **8.8** | Grain Silo, Wind Mill |
 | **9.1** | Red Barn |
 
@@ -323,9 +322,9 @@ Average 8.2
 
 | Mark | Models |
 | ---: | --- |
-| **7.8** | Hanging Roots, Stalagmite Tall |
+| **7.8** | Stalagmite Tall |
 | **7.9** | Lake Water, Stone Rubble |
-| **8** | Cave Lantern, Cave Souvenirs, Rock Ledge, Cave Map Board |
+| **8** | Cave Lantern, Cave Souvenirs, Rock Ledge, Hanging Roots, Cave Map Board |
 | **8.1** | Mine Rails, Cave Dripstone, Crystal Giant |
 | **8.2** | Stalagmite Group, Cave Work Lamp, Cave Signpost, Mine Cart, Mint Mushrooms, Giant Mushroom, Crystal Cluster, Cave Boulder |
 | **8.3** | Cave Ticket Hut, Lake Jetty, Mine Frame, Pick Rack |
@@ -338,11 +337,13 @@ Average 8.4
 
 | Mark | Models |
 | ---: | --- |
+| **7.6** | Grave Flowers |
+| **8** | Stone Urn |
 | **8.1** | Leaf Heap, Fallen Leaves |
-| **8.2** | Dug Hole, Heather Patch, Grave Hill A, Grave Hill B |
+| **8.2** | Grave Obelisk, Dug Hole, Heather Patch, Grave Hill A, Grave Hill B |
 | **8.3** | Stone Angel Statue, Keepers Barrow |
-| **8.4** | Grave Broken, Grave Obelisk, Keepers Shed, Grave Flowers |
-| **8.5** | Offering Stone, Mausoleum, Bare Tree, Stone Urn |
+| **8.4** | Grave Broken, Keepers Shed |
+| **8.5** | Offering Stone, Mausoleum, Bare Tree |
 | **8.6** | Grave Leaning, Grave Double, Cypress Tree |
 | **8.7** | Grave Round, Grave Fence, Grave Lantern |
 | **9** | Chapel |
@@ -806,7 +807,9 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
 | **9.1** | [Castle Models 1](../assets/previews/Concept_Castle_Models1.png) | Stones and ivy are very fine, so the stones belong on a texture and the ivy in a few clumps | gate |
 | **9.1** | [Circus Models 1](../assets/previews/Concept_Circus_Models1.png) | the grin of the clown car is a little creepy, so it gets a plain friendly smile | gate |
+| **9.1** | [Monsters 3 A](../assets/previews/Concept_Monsters3_A.png) | The fingers of the teacher are finer than our people can have. The scarecrow stands on air beside its pole. | gate |
 | **9.1** | [Museum Models 1](../assets/previews/Concept_Museum_Models1.png) | the brass plates would be too small to read, so they stay blank | gate |
+| **9.1** | [Targets 2 A](../assets/previews/Concept_Targets2_A.png) | The shoes of the football have three stripes like a brand, so the model gets plain shoes. The string of the balloon is too thin to build. | gate |
 | **9.2** | [Castle A](../assets/previews/Concept_Castle_A.png) | The keep and the ring wall need reusable stone modules, or the triangles run away | gate |
 | **9.2** | [Cavern Models 1](../assets/previews/Concept_Cavern_Models1.png) | crates stand beside the booth, build them as loose props | gate |
 | **9.2** | [Cavern Models 2](../assets/previews/Concept_Cavern_Models2.png) | The front rail of the lift is missing on one side only | gate |

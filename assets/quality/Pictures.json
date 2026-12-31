@@ -1383,5 +1383,39 @@
    "clean": 9.0
   },
   "stamp": "5e2226f44872"
+ },
+ "Concept_Monsters3_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "The fingers of the teacher are finer than our people can have. The scarecrow stands on air beside its pole."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.2,
+   "style": 9.0,
+   "design": 9.2,
+   "build": 8.8,
+   "clean": 9.0
+  },
+  "stamp": "dde097ceeb31"
+ },
+ "Concept_Targets2_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "The shoes of the football have three stripes like a brand, so the model gets plain shoes. The string of the balloon is too thin to build."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.6,
+   "brief": 9.0,
+   "style": 9.2,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "10fa452dfecf"
  }
 }
