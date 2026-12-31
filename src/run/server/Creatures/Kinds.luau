@@ -98,7 +98,7 @@ Kinds.List = {
 	},
 	Vampire = {
 		body = 3, sight = 70, crouched = 34, view = 95, close = 8, roam = 8, run = 15.6, notice = 0.6, patience = 24, peace = 7, push = 90, twist = 7,
-		attack = { way = "Dash", reach = 24, near = 0, warn = 0.8, jaw = 3.2, rest = 2.6, why = "Drained" },
+		attack = { way = "Dash", reach = 24, near = 0, warn = 0.8, jaw = 3.2, rest = 3.1, why = "Drained" },
 	},
 	Alien = {
 		body = 3, sight = 74, crouched = 46, view = 110, close = 8, roam = 9, run = 13, notice = 0.6, patience = 26, peace = 7, twist = 6,

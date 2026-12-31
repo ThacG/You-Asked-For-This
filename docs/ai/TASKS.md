@@ -37,21 +37,21 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | 1 | Custom prompts and slots, empty hands | Tested | One player in Studio as desktop, phone and PS5. [Picture](../../assets/previews/Concept_Prompt_Slots_A.jpg). |
 | 1 | Rework every screen after a rated picture | Tested | All pass the gate, the loading screen too. Storage, selling and the return card are new since 31 December. CREW UP keeps its older look until Thac picks one. |
 | 1 | Music for mood, situation, place and the film | Tested | Thac likes it. Three tracks are not judged yet. |
-| 1 | Tester version | Blocked | Two files are ready. Waits for Thac: allow the upload folder for the sounds, publish both files, word key. [Steps](../TESTER_RELEASE.md). Then test teleports, saves, text filter and word count live, and set the server size to 4. |
+| 1 | Live checks after publishing | Planned | Teleports between the places, saves, text filter, invitations, word count, buying a pass. Nothing of this can be tested in Studio. |
 | 1 | Finish the deeper gameplay | Merged, switched off | Rules and 6 suites pass. Open: taking a tool from a cabinet, a rated picture for its screens, 150 models, sounds. See [the plan](../plans/GAMEPLAY_DEPTH.md). |
-| 1 | Beach and forest as open ground | Paused | Thac says when to continue. Weakest places on the [ratings page](../RATINGS.md). Same way as the desert: rated picture, models, map. Then city, castle, circus and museum. |
-| 1 | The 14 weak sounds and the weakest characters | Planned | Cheese, fish, phone, money, banana first. See the [ratings page](../RATINGS.md). |
-| 1 | The words people are most likely to type | In progress | 26 targets, 26 monsters, 19 problems and 13 places work with one player. Next: a two-player test of the newest monsters and places after the Studio update, then more places. |
-| 2 | Depths 4 and 5 | Planned | Designed in the [plan](../plans/SUPERMARKET_SLICE.md) |
+| 1 | Beach and forest as open ground | Tested | 8.6 and 8.7, one player. City, castle, circus, museum, desert and arctic followed the same way. |
+| 1 | The weak sounds and characters | In progress | All characters pass. Ten sounds are below 8, see [current state](CURRENT_STATE.md). Needs new recordings, so credits. |
+| 1 | The words people are most likely to type | Stopped by Thac | Everything offered has its models. Underwater, the moon, 6 characters and 9 targets have only rules, see scripts/publish/waiting.py and [more words](../plans/MORE_WORDS.md). |
+| 2 | Depths without an end | Tested | One player. After depth 5 every level comes from a formula. |
 | 1 | Rerun the two-player and old-shop checks | Tested | All pass. Keep about 8 GB of memory free for them. |
 | 1 | Capsule interior, window views, four slots, heavy items, Flare effects | Tested | [Results](../plans/SUPERMARKET_SLICE.md). Passed Thac's second playtest. |
 | 2 | Capsule outside in the run | Tested | One airlock for all, with tanks and a top for each of the five capsules |
-| 1 | Upload models, pictures and sounds | Blocked | The mesh pieces of the capsule, shop, back office and animals, their pictures and 34 sounds. Count the pieces again before asking. Needs Thac's approval. |
+| 1 | Upload models, pictures and sounds | Tested | Approved by Thac. 3,910 models and pictures are online, each once by its content. New ones go up with scripts/publish/upload.py. |
 | 1 | Capsule run, steps 1 to 5 | Tested | Thac's verdict: the map is too small and the threats too predictable. The rest stays. |
 | 1 | Supermarket phase 1, the generated shop | Tested | 200 shops pass every rule. [Results](../plans/SUPERMARKET_SLICE.md). Size approved by Thac. Not tried on a real phone. |
 | 1 | Supermarket phase 2, the chicken | Tested | 38 rule checks and played in Studio. [Results](../plans/SUPERMARKET_SLICE.md) |
 | 1 | Supermarket phase 3, the dinosaur and rescues | Tested | Made scarier after Thac's playtest. 45 rule checks now, and rescue checks with two simulated players. Passed the second playtest. |
-| 1 | Published private test of the capsule run | Blocked | Needs Thac's approval to create a run place. Then fill in RunPlace and LobbyPlace in the two TravelService files. |
+| 1 | Publish the files of the holiday run | Blocked | Thac publishes both places, then puts the five passes on sale. [Clicks](../TESTER_RELEASE.md). |
 | 2 | Clean up old run records | Planned | Finished runs stay saved forever for now |
 | 1 | Loading screen and film | Tested | Follows Thac's reference. Film rebuilt with six sounds and effects, 11.4 seconds. [Plan and checks](../plans/LOADING_SEQUENCE.md) |
 | 1 | Room rules | Tested | Host, player limit, friends only, private, invites, leave, start now. 20 rule tests pass in Studio. Tested with two simulated players. |

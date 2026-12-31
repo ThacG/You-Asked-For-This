@@ -260,19 +260,19 @@
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "0afdfc61293d",
+   "stamp": "26b489a87aaa",
    "listened": false,
    "mark": 6.0,
    "marks": {
     "recognise": 5.0,
     "mood": 7.0,
     "body": 5.0,
-    "shape": 8.0,
+    "shape": 9.0,
     "clean": 8.0
    },
-   "good": "The 9.6-second duration matches exactly 16 beats at 100 BPM. Regular attacks and distinct quiet gaps support the freeze mechanic, and the duck-like character suggests comedy.",
-   "improve": "Make the nasal male syllables more distinctly human and bring the accordion forward by 4 dB. Give every beat an identical dry hand clap with a 60–90 ms tail, approximately 3 dB above the accompanying instruments. Preserve the existing 600 ms spacing.",
-   "redo": "Original ridiculous nonsense chant, exactly 100 BPM, exactly 16 beats and 9.6 seconds, goofy nasal adult male singing clearly articulated invented syllables, unmistakable wheezing accordion chords, one loud dry human hand clap precisely every 600 milliseconds starting at zero, short staccato phrases with quiet freeze gaps, seamless loop, no animal sounds."
+   "good": "The sixteen evenly spaced attacks and clear gaps match the 100 BPM freeze mechanic exceptionally well. The exaggerated tonal bursts suggest comic potential.",
+   "improve": "The main risk is that the voice and accordion resemble a single honking instrument. Bring a clearly articulated nasal male vocal 4 dB above the accordion. Add a distinct 60–90 ms handclap on every 600 ms beat, with its transient 3 dB above the accompaniment. Keep the final 150 ms of each beat quiet.",
+   "redo": "Original ridiculous nonsense song with an unmistakably human goofy nasal male singer articulating absurd syllables, wheezy acoustic accordion accompaniment and a crisp individual handclap exactly on every beat. Strict 100 BPM, sixteen beats, exactly 9.6 seconds. Short staccato phrases with obvious quiet gaps for freezing, playful comic delivery, seamless loop, no duck calls or synthetic horn lead."
   }
  },
  "CallBell": {
@@ -1517,19 +1517,19 @@
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "b974c7c68dd5",
+   "stamp": "4426ad3e4a81",
    "listened": false,
    "mark": 6.0,
    "marks": {
     "recognise": 7.0,
     "mood": 5.0,
     "body": 6.0,
-    "shape": 7.0,
+    "shape": 8.0,
     "clean": 9.0
    },
-   "good": "The distinct chuckle pulses and diminishing final breath give the laugh a readable shape. Its short duration suits a gameplay clue.",
-   "improve": "Make the first 0.9 seconds warmer and more conversational. Reserve the unnatural quality for the last two chuckles by raising their pitch 2 semitones and adding a duplicate delayed 35 ms at −15 dB. Keep the ending playful and avoid a sinister cackle.",
-   "redo": "A close, dry, friendly human chuckle lasting 1.4 seconds, spontaneous and warm for the first second, then the final two little laughs repeat with slightly unnatural matching timing and a small upward pitch shift, amusingly suspicious doppelganger reveal, subtle and funny, no evil witch cackle, no horror effects, natural breath tail."
+   "good": "The short, unevenly accented laugh pulses and weakening final syllables give the cue a readable chuckle rhythm and a natural place for the reveal.",
+   "improve": "The evil-laugh and witch classifications suggest the sinister character is too prominent. Keep the first 1.05 seconds entirely natural and friendly. Duplicate only the penultimate chuckle at minus 10 dB, delayed 35 ms and pitched down 1.5 semitones. End with a quiet human breath.",
+   "redo": "A friendly human teammate giving a spontaneous warm amused chuckle, genuinely funny and relaxed for the first second. Only the final little chuckle develops a subtly mistimed lower-pitched double voice, revealing a clumsy impersonator. Cute uncanny comedy, close natural human recording, 1.5 seconds, soft breath at the end, no villain laugh, witch cackle or horror effects."
   }
  },
  "DoubleTag": {
@@ -3457,7 +3457,7 @@
   "older": "fde80a5a82d6",
   "heard": {
    "on": "2026-12-31",
-   "stamp": "61756e3c26e4",
+   "stamp": "dbe715529716",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -3468,19 +3468,19 @@
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "5b786c106986",
+   "stamp": "dbe715529716",
    "listened": false,
-   "mark": 7.0,
+   "mark": 7.2,
    "marks": {
     "recognise": 7.0,
     "mood": 8.0,
-    "body": 6.0,
+    "body": 7.0,
     "shape": 7.0,
     "clean": 7.0
    },
-   "good": "The strong regular pulse and repeating phrases suit freeze dance. The changing pitched layers suggest playful movement.",
-   "improve": "Lower the dominant brass-like lead by 3 dB and add a rounded bass layer around 80–120 Hz. Check the flagged endpoint against the opening downbeat and eliminate any discontinuity with a short phase-aligned crossfade.",
-   "redo": "Original cheerful 30-second freeze-dance party instrumental, bouncy melodic hooks, playful brass accents, rounded bass, crisp hand percussion and a clear steady dance beat, polished balanced production, seamless beat-aligned loop without an ending flourish."
+   "good": "The steady rhythmic activity, bright harmonics and repeating phrases support an energetic party atmosphere. There are no substantial gaps in the dance rhythm.",
+   "improve": "Bring the kick and snare forward 2–3 dB against the brass-like lead. Reduce the jingling highs by 2 dB around 7–10 kHz. Check the flagged ending against the opening downbeat and wrap any remaining instrument tails across the loop boundary.",
+   "redo": "Original cheerful freeze-dance party instrumental, seamless 30-second loop at 128 BPM, 16 bars. Bouncy bass, punchy kick, crisp claps, playful short brass accents and bright keyboard melody. Clear dance pulse, balanced percussion, uninterrupted groove and a sample-accurate loop with wrapped tails."
   }
  },
  "ProblemSplash": {
@@ -3981,7 +3981,7 @@
   ],
   "heard": {
    "on": "2026-12-31",
-   "stamp": "551b8efa2e44",
+   "stamp": "0cc80385e415",
    "marks": {
     "recognise": 8,
     "loud": 9.5,
@@ -4369,23 +4369,19 @@
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "46add0872426",
+   "stamp": "f065a786ed1a",
    "listened": false,
-   "mark": 5.5,
+   "mark": 7.6,
    "marks": {
-    "recognise": 4.5,
-    "mood": 6.5,
-    "body": 6.0,
-    "shape": 6.5,
-    "clean": 8.0
+    "recognise": 7.0,
+    "mood": 7.0,
+    "body": 7.0,
+    "shape": 8.0,
+    "clean": 9.0
    },
-   "good": "Five staggered transients establish a sequence of failures, with a stronger final event and a decaying electrical-looking tonal layer.",
-   "improve": "Reduce the explosive transients by 8 dB and shorten them to 30–70 ms. Establish a 50 Hz electrical hum with 100 Hz harmonics before the first switch, then remove successive lamp buzz layers every 350–500 ms. Let the final breaker kill the hum within 100 ms, leaving a short room decay.",
-   "redo": "Inside a large shop during a building-wide electrical failure. Start with fluorescent lamp buzz and low mains hum, then five rows of lights switch off in succession across the room, each with a small dry relay click and a disappearing buzz layer. Finish with one heavy breaker clack, a brief descending motor whine and sudden eerie quiet. Four seconds, spacious realistic interior, no explosions or gunshots.",
-   "rounds": [
-    7.0,
-    4.0
-   ]
+   "good": "The descending electrical harmonics, staggered interruptions and final shutdown give the failure a convincing sequence.",
+   "improve": "Reduce the sustained electrical buzz by 4 dB. Add five distinct fluorescent lamp ticks spaced 300–500 ms apart, with progressively quieter room reflections. Finish with a heavy 65 Hz breaker thump and a 300 ms decay.",
+   "redo": "A whole supermarket losing electrical power, deep transformer hum slowing down, fluorescent lamps sputtering and snapping off individually across a large room, increasingly distant relay clicks, final heavy mechanical breaker clunk followed by silence. Realistic cinematic indoor acoustics, four seconds, no sci-fi laser sounds."
   }
  },
  "SkeletonRattle": {

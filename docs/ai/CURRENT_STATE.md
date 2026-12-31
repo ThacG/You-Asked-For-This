@@ -4,13 +4,19 @@
 
 One server-built supermarket, one capture mechanic and 16 deterministic combinations of objective label, bird, hazard and timer. Extraction by one player can complete the contract for the group. The design backlog is future work. The Boss's Desk lobby is built in a private local place and is not part of the game yet. The Scrapyard Launchpad lobby was dropped by Thac.
 
-The **capsule run** is the new direction and lives in its own local place: launch, contract, storage, vote and three depths. The default Rojo project and the cloud place do not contain it.
+The **capsule run** is the new direction: launch, contract, storage, vote and depths without an end. Since 30 December 2026 the lobby and the run are published as two places of one experience. The version online is older than this repository, see the [tester release](../TESTER_RELEASE.md). The default Rojo project does not contain them.
 
 | Area | Status |
 | --- | --- |
 | Contract catalogue and round rules | Tested outside Roblox, 16 configurations |
 | Server round loop, prompts, hazard and extraction | Implemented and synced to the cloud place. One client tested catching, extraction, reset, respawning and falling. No multiplayer test. |
 | HUD | Implemented as one status label. Touch layout untested. |
+| **The holiday run of 31 December** | Finished and stopped. The [list](../plans/HOLIDAY_RUN.md) has the state of each point. Release files are ready, Thac publishes them. |
+| Quality gate | All concept pictures, models, characters, items, places, screens and effects pass. Ten sounds are below 8 after several rounds of mixing and Codex's marks: graveyard night 7.8, power cut 7.6, party music 7.2, alien 6.4, goose honk, goose hiss, penguin, brainrot song and the double's giggle 6.0, lobby room 5.6. The game keeps them out: where an older recording is online it goes on playing (power cut, party music, alien, penguin, lobby room), the other five are silent (graveyard night, both goose sounds, brainrot song, giggle). The brainrot's beat is shown on a sign, so it can be played without its song. The [ratings](../RATINGS.md) list every mark. |
+| Places | 21 offered: the older ones, and new cavern, graveyard, farm, arctic, hotel, Candyland and volcano. Underwater and the moon exist with stand-in shapes and are held back outside Studio. Looked at in Studio with one player. |
+| Floors | School, mansion, museum, station, city and supermarket 2, hospital, prison, hotel and castle keep 3, the cavern has a second one below. All walked in Studio with one player. |
+| Difficulty that is felt | Hard contracts get more and worse traps, stronger monsters and targets that are harder to fetch. Rule suites `traps`, `trapservice`, `difficulty`, `objectives` and hunts with one player. |
+| Two players on the newest code | Two simulated players in Studio on the newest code: seat for a late joiner, catching, carrying a downed teammate home, both votes, going deeper, loot into the cargo and full pay. No server errors, 60 fps on both. The old test scripts still expect earlier rules, and each of their failures was explained by one. Not tested: two real accounts, a real phone, a real controller, the trip between the published places. |
 | Capsule run, steps 1 to 5 | Runtime tested on 29 December 2026 with one player and two simulated players, in plain parts. Real teleports, saves, phones and controllers are unproven. See the [test page](../testing/CAPSULE_RUN_TEST.md). |
 | Loading screen and cinematic | Runtime tested with one player, on desktop and phone sizes. The screen follows Thac's reference. The rebuilt 11.4 second film has sound and effects and ran at 60 fps. It is in the run lab only. Skip, respawning and reduced shaking work with it too. See the [plan](../plans/LOADING_SEQUENCE.md). |
 | Generated supermarket | Phases 1 to 3 runtime tested, Studio only: the shop, the chicken, a scarier dinosaur, four item slots, heavy items, and carrying downed teammates with two simulated players. The shop is now dressed with 190 modelled parts and both animals are restyled, tested with one player and with two simulated players. Thac's second playtest passed. See the [plan](../plans/SUPERMARKET_SLICE.md). |
@@ -60,4 +66,4 @@ A single client triggered the real prompt. A distant request failed, one of two 
 
 ## Next milestone
 
-Thac plays the contract writing, the surprises, the back office, the kaiju and the cat. After that come the next monster, place and thing to catch, with pictures for Thac to choose from first. See the [plan](../plans/SUPERMARKET_SLICE.md). A published private test for real teleports, saves and phones follows later. Open Cloud is configured for Asset Studio exports, and the only recorded uploads are the toolbox, the DoubleG icon and five interface pictures. The game has not been published. Private mesh URLs are version-specific and need restaging after Studio updates. Draft is still installed under Downloads, so preserve its folder until a planned relocation. See [handoff](HANDOVER.md) for the current step.
+Thac publishes both files and plays with two people and on a phone. After that: new recordings for the sounds that do not pass, then models for underwater, the moon and the newest characters, if Thac wants to go on with more words.

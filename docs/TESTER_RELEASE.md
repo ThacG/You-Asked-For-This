@@ -14,10 +14,10 @@ Step 3 decides what people get when they press Play. An agent never does it with
 
 ## Newest files, night of 31 December 2026, the holiday run
 
-Publish **both** files, one right after the other. They share new saved data, so one without the other does not fit.
+Publish **both** files, one right after the other. They share new saved data, so one without the other does not fit. They are in the folder `New`, because the older lobby file beside it was still open in Studio. Close that window without saving.
 
-1. Open `assets/.local/Release/Capsule Run.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the place `Capsule Run` → overwrite.
-2. Open `assets/.local/Release/Lobby.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the start place → overwrite.
+1. Open `assets/.local/Release/New/Capsule Run.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the place `Capsule Run` → overwrite.
+2. Open `assets/.local/Release/New/Lobby.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the start place → overwrite.
 3. Creator Hub → the experience → Passes: put the five passes on sale. They do nothing in the version that is online now, so do this last.
 
 Done already: the content questionnaire, data deletion and the leaderboard template `TopFind`.

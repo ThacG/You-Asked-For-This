@@ -15,22 +15,29 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 31 December 2026 · Claude Code
 
-**A run around the clock is going on.** Thac started it with `/studio auto` and works through eleven points until Thac says stop. The [holiday run](../plans/HOLIDAY_RUN.md) has the list, the state of each point, what waits for Thac and the log. Everything is on the branch feature/doubleg-development-pipeline, one commit per finished piece.
+**The holiday run is finished and stopped, on Thac's word.** Do not go on with new words or places unless Thac says so. The [holiday run](../plans/HOLIDAY_RUN.md) has the list, the state of each point and the log. Everything is on the branch feature/doubleg-development-pipeline.
 
-| New since the last published files | Where |
+**Waiting for Thac:** publish both files in assets/.local/Release/New one right after the other, then put the five passes on sale. The clicks are in the [tester release](../TESTER_RELEASE.md). A yes for new recordings of the ten sounds below 8, which are listed in [current state](CURRENT_STATE.md).
+
+| What the run added | Where |
 | --- | --- |
-| Shop, passes, leaderboards, invitations, settings and saved profiles | [lobby system](../plans/LOBBY_SYSTEM.md), src/lobby, src/common |
+| Shop, passes, four leaderboards, invitations, settings and saved profiles | [lobby system](../plans/LOBBY_SYSTEM.md), src/lobby, src/common |
 | Ten objectives besides catching | src/run/shared/Objectives.luau, ContractService |
-| Endless depths, rarities, unique items, mutations | RunConfig, Treasures and the mutations in src/run/shared |
+| Endless depths, rarities, unique items, mutations | RunConfig, Treasures and the mutations in src/common/shared |
 | The tomb of the pyramid as its own room | PyramidService, PyramidController, Maps/Tomb.luau |
-| Beach and forest as open land | Backrooms and Open in src/run/server, Maps/Outdoors.luau |
+| Eight more places on open ground or in corridors, 21 offered in all | Backrooms and Open in src/run/server, Maps |
+| Floors and halls, with the time of a contract measured from the map | Places.Floors, [game rules](../GAME_RULES.md#floors-and-time) |
+| Difficulty that is felt: traps, tougher monsters, harder targets | Difficulty, Toughness and Traps in src/run/shared |
 | Everything breaks, monsters from small to 96 studs | Smash.luau, Creatures/Sizes.luau, Giant.luau |
-| Doppelganger and brainrot | Creatures/Moves.luau, on the client Doubles.luau and Songs.luau |
 | Special finds with their own chance | [finds](../plans/FINDS.md), Finds.luau, Secrets.luau, FindService |
 
-All of it was tried with one player only. In Studio, force things with the Workspace attributes DevPlace, DevTarget, DevMonster, DevSize, DevDepth, DevSeed, DevObjective, DevItem, DevMutations, DevFind and DevSurprise. The release files in assets/.local/Release are older than all this. New models, pictures and sounds are not uploaded and must stay out of them until Thac says yes.
+**Held back outside Studio:** underwater, the moon and the newest characters and targets. They have rules but only stand-in shapes, see [more words](../plans/MORE_WORDS.md) and src/run/shared/Unfinished.luau.
 
-**Thac's list of 12 changes after the first playtest is done.** Everything is committed. Both files in assets/.local/Release are new and wait for Thac to publish them, see the [tester release](../TESTER_RELEASE.md).
+**Known and open:** the hotel's own actions have no test outside Studio. Nobody has decided whether a teammate may be carried into the tomb. Two real accounts, a real phone and a real controller are untested.
+
+In Studio, force things with the Workspace attributes DevPlace, DevTarget, DevMonster, DevSize, DevDepth, DevSeed, DevObjective, DevItem, DevMutations, DevFind and DevSurprise. Late joiners in Studio practice get a seat too.
+
+**Thac's list of 12 changes after the first playtest is done.** It is part of the version that is online.
 
 | Point | State |
 | --- | --- |

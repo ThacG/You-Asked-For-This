@@ -1,6 +1,6 @@
 """The round after the averages: each sound follows the last advice of its judge, from the best take there was.
 
-    assets/.local/Tools/ears/venv/Scripts/python.exe scripts/audio/last.py <folder> [names]
+    assets/.local/Tools/ears/venv/Scripts/python.exe scripts/audio/last.py <folder> [names] [again]
 
 Nothing in use is touched."""
 import pathlib
@@ -298,15 +298,65 @@ def scorpion_nest(rng, rustle=-10., scrape=-10.):
     return ends(level(np.tanh(out / rms(out) * .16), .72), .004, .2)
 
 
+def power_cut_lamps(rng, lamp=.35, thump=.8, buzz_=-3.):
+    """The take in use once more: the buzz lower, five lamps that click off one after another and further away, and a breaker of 65 Hz at the end."""
+    x = one(take("t100/ShopPowerCut"))
+    size = len(x) / RATE
+    x = x - band(x, 90, 1400) * (1 - db(buzz_))
+    out = np.pad(x, (0, n(.35)))
+    far = np.zeros(len(out))
+    for i, at in enumerate((.42, .86, 1.21, 1.68, 2.05)):                                 # a dry click without a pitch. One that rings is a laser
+        w = n(.03)
+        c = band(rng.standard_normal(w + 300), 900, 5200)[:w] * np.exp(-np.arange(w) / RATE / .004)
+        c = c / np.abs(c).max()
+        put(out, c, at, lamp * db(-2 * i)), put(out, c, at + .03, .4 * lamp * db(-2 * i)), put(far, c, at, lamp)
+    out = out + .5 * hall(rng, far, .9, 400, 4000, .8)[:len(out)]
+    t = time(.6)
+    blow = np.sin(2 * PI * np.cumsum(65 + 40 * np.exp(-t / .02)) / RATE) * np.exp(-t / .1) + .3 * band(rng.standard_normal(len(t)), 200, 1500) * np.exp(-t / .015)
+    put(out, blow / np.abs(blow).max(), size - .75, thump)
+    return ends(level(np.tanh(1.1 * out), .88), .003, .3)
+
+
+def giggle_friend(rng, second=-10.):
+    """The friendly chuckle left alone. Only the last breath but one gets a lower double, 35 ms late."""
+    x = take("t78/before/DoubleGiggle")
+    x = shelf(x, [(70, -6), (130, 0), (300, 3), (900, 2), (2000, 0), (5000, -4)])
+    e = np.sqrt(smooth(x ** 2, .02))
+    on = np.diff(np.r_[0, (e > .12 * e.max()).astype(int), 0])
+    parts = [(a, b) for a, b in zip(np.where(on > 0)[0], np.where(on < 0)[0]) if b - a > n(.03)]
+    a, b = parts[-2]
+    out = np.pad(x, (0, n(.35)))
+    put(out, ends(bend(x[a:b], [(0, -1.5), (1, -1.5)]), .006, .02), a / RATE + .035, db(second) * 1.4)
+    t = time(.28)
+    air = band(rng.standard_normal(len(t)), 500, 3500) * np.sin(PI * t / .28) ** 1.5
+    put(out, air / rms(air) * rms(x) * .16, len(x) / RATE + .02)
+    return ends(level(out, .75), .003, .06)
+
+
+def song_voice(rng):
+    return brainrot_song(rng, loud=2.3, box_=.6, clap_=1.6, lead=.7)
+
+
+def party_lead(rng):
+    x = rework.problem_music(rng, lead=4., claps=1.4, deep=-2.)
+    return x - band(x, 80, 120) * (1 - db(-3))
+
+
+def graveyard_plain(rng):
+    """Without the moan of the branches, which was taken for a wolf. Only wind and two soft hoots."""
+    return room_graveyard(rng, moan=-60., owl=-30., deep=.6)
+
+
 LIKE = {"BrainrotSong": -19., "ProblemMusic": -17., "SandPourLoop": -25., "Room": -37., "RoomCavern": -31.5, "RoomGraveyard": -31.5}      # near the loudness of the files in use, which the game is mixed for
 MAKE = {"RoomGraveyard": room_graveyard, "RoomCavern": room_cavern, "ProblemMusic": problem_music, "SandPourLoop": sand_pour_loop, "AlienChatter": alien_chatter, "BrainrotSong": brainrot_song, "GooseHonk": goose_honk, "GooseHiss": goose_hiss,
         "DoubleGiggle": double_giggle, "DustTrickle": dust_trickle, "PenguinHonk": penguin_honk, "ShopPowerCut": shop_power_cut, "Room": room, "ScorpionNest": scorpion_nest}
+AGAIN = {"ShopPowerCut": power_cut_lamps, "DoubleGiggle": giggle_friend, "BrainrotSong": song_voice, "ProblemMusic": party_lead, "RoomGraveyard": graveyard_plain}      # the last round on 31 December
 
 
-def main(to, names):
+def main(to, names, again=False):
     to.mkdir(parents=True, exist_ok=True)
-    for name in names or MAKE:
-        x = np.asarray(MAKE[name](np.random.default_rng(11)), float)
+    for name in names or (AGAIN if again else MAKE):
+        x = np.asarray((AGAIN if again else MAKE)[name](np.random.default_rng(11)), float)
         if name in LIKE:
             x = x / rms(x) * db(LIKE[name])
         if name in LOOPS:
@@ -319,4 +369,4 @@ def main(to, names):
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
-    main(pathlib.Path(sys.argv[1]), sys.argv[2:])
+    main(pathlib.Path(sys.argv[1]), [a for a in sys.argv[2:] if a != "again"], "again" in sys.argv)

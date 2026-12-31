@@ -23,8 +23,8 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 228 | 8.8 | 223 | 1 | 0 |
-| [Music](#music) | 26 | 8.0 | 23 | 0 | 3 |
+| [Sounds](#sounds) | 228 | 8.8 | 220 | 1 | 0 |
+| [Music](#music) | 26 | 7.9 | 23 | 0 | 1 |
 | [Concept art](#concept-art) | 114 | 8.9 | 114 | 0 | 0 |
 
 ## Make these again first
@@ -667,12 +667,15 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **5.6** | Room | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. | Codex |
+| **6** | Double Giggle | Codex: The evil-laugh and witch classifications suggest the sinister character is too prominent. Keep the first 1.05 seconds entirely natural and friendly. Duplicate only the penultimate chuckle at minus 10 dB, delayed 35 ms and pitched down 1.5 semitones. End with a quiet human breath. | Codex |
 | **6** | Goose Hiss | Codex: Reduce the initial sub-100 Hz thump by 8–10 dB. Add a 15–30 ms hard beak clack and a low, raspy avian throat sound underneath the hiss at about −8 dB relative to it. Give the airflow a more aggressive initial attack and slightly uneven pressure. | Codex |
 | **6** | Goose Honk | Codex: Each group currently has three pronounced pulses. Merge them into two unmistakable sustained honks of roughly 350 and 500 ms with a 180 ms gap. Add a deep throaty resonance around 180–300 Hz, preserve a piercing nasal edge around 1–2 kHz and make the second honk 2 dB louder. | Codex |
 | **6** | Penguin Honk | Codex: Replace the duck-like attack and sustained brass-like tone with a rough, double-voiced penguin bray. Add irregular 6–9 Hz throat pulses and a falling pitch over the final 200 ms. | Codex |
 | **6.4** | Alien Chatter | Codex: Break up the cackling quality with two or three contrasting consonants and a short breath between phrases. Add a subtly detuned throat resonance 12 dB below the voice for creepiness. Allow 80–120 ms for the final syllable to decay. | Codex |
+| **7.6** | Shop Power Cut | Codex: Reduce the sustained electrical buzz by 4 dB. Add five distinct fluorescent lamp ticks spaced 300–500 ms apart, with progressively quieter room reflections. Finish with a heavy 65 Hz breaker thump and a 300 ms decay. | Codex |
+| **7.8** | Room Graveyard | Codex: Make the distant owl identifiable with a paired rounded hoot around 350–500 Hz, the second note 2–3 semitones lower. Reduce the strongest wind swell by 2 dB and vary the spacing of the three broad gusts to avoid a surf-like rhythm. Smooth the first 15 ms with a wraparound crossfade. | Codex |
 
-<details><summary>223 sounds that are good enough</summary>
+<details><summary>220 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -718,7 +721,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Dinosaur Snap 2 |  | computer |
 | **8.5** | Dog Bark |  | computer |
 | **8.5** | Dog Whine |  | computer |
-| **8.5** | Double Giggle |  | computer |
 | **8.5** | Double Tag |  | computer |
 | **8.5** | Dragon Roar |  | computer |
 | **8.5** | Duck Quack |  | computer |
@@ -772,7 +774,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Saucer Beam |  | computer |
 | **8.5** | Saucer Hum |  | computer |
 | **8.5** | Shop Closing |  | computer |
-| **8.5** | Shop Power Cut |  | computer |
 | **8.5** | Skeleton Spot |  | computer |
 | **8.5** | Slime Blorp | too quiet, 0.16 of 1 at its loudest | computer |
 | **8.5** | Slime Splat |  | computer |
@@ -812,7 +813,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9** | Robot Zap |  | computer |
 | **9** | Room Beach |  | computer |
 | **9** | Room Forest |  | computer |
-| **9** | Room Graveyard |  | computer |
 | **9** | Room Prison |  | computer |
 | **9** | Room School |  | computer |
 | **9.1** | Storm Siren |  | computer |
@@ -906,6 +906,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
+| **6** | Brainrot Song | Codex: The main risk is that the voice and accordion resemble a single honking instrument. Bring a clearly articulated nasal male vocal 4 dB above the accordion. Add a distinct 60–90 ms handclap on every 600 ms beat, with its transient 3 dB above the accompaniment. Keep the final 150 ms of each beat quiet. | Codex |
+| **7.2** | Problem Music | Codex: Bring the kick and snare forward 2–3 dB against the brass-like lead. Reduce the jingling highs by 2 dB around 7–10 kHz. Check the flagged ending against the opening downbeat and wrap any remaining instrument tails across the loop boundary. | Codex |
 | **8** | Backrooms | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Beach | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Capsule | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
@@ -929,9 +931,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Supermarket | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Win | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8.1** | Music | Codex: The steady instrumental arrangement and consistent loudness suit a waiting-room loop. There is no obvious gap at the loop boundary. | Codex |
-| **–** | Brainrot Song | judge.py or a person has to say whether it is good | computer |
 | **–** | Film 1 | nobody has judged it yet | computer |
-| **–** | Problem Music | judge.py or a person has to say whether it is good | computer |
 
 ## Concept art
 
