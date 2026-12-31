@@ -26,6 +26,8 @@ Problems.Kinds = {
 	GiantHeads = {}, -- these three are in Ailments
 	Hiccups = {},
 	Sticky = {},
+	Friendship = {}, -- these two are in Bonds
+	Tag = {},
 } :: { [string]: Kind }
 
 Problems.Lava = { warn = 1.7, lasts = 11, hurts = 18, least = 3.5, most = 6.5, high = 1.1 } -- high: whoever stands or jumps higher than this is safe

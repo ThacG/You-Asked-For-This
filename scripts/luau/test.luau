@@ -284,6 +284,10 @@ SUITES.wave3 = function() -- the monster snowman, the big capybara and the tiger
 	return load("tests/wave3.luau")(load(layout), creatures, load(`{RUN}/Blanks.luau`))
 end
 
+SUITES.bonds = function() -- the friendship ribbon and tag
+	return load("tests/bonds.luau")(load(`{RUN}/Bonds.luau`), load(`{RUN}/Problems.luau`), load("src/shared/Contract.lua"), load(`{RUN}/Fit.luau`), load(`{RUN}/Blanks.luau`), load(`{RUN}/RunText.luau`))
+end
+
 SUITES.ages = function()
 	local texts = {}
 	for path in known do

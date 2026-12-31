@@ -52,6 +52,8 @@ RunText.Twists = { -- short is for the line under the clock, which holds about 3
 	GiantHeads = { name = "GIANT HEADS", tip = "Heads grow. Later, sneak through narrow doors.", short = "Duck in narrow doors." },
 	Hiccups = { name = "HICCUPS", tip = "You hop and squeak. Stand still to stop it.", short = "Stand still to stop them." },
 	Sticky = { name = "STICKY", tip = "Litter sticks to you. Jump to shake it off.", short = "Jump to shake it off." },
+	Friendship = { name = "FRIENDSHIP", tip = "A ribbon ties you to a friend. Stay close.", short = "Stay close to your friend." },
+	Tag = { name = "TAG", tip = "One of you is it. Monsters like it. Touch!", short = "Touch a friend to pass it on." },
 }
 
 -- The sign while something happens to your own body.
@@ -110,6 +112,9 @@ RunText.Locks = {
 RunText.Notices = {
 	BigHead = { "BIG HEAD", "Sneak to get through narrow doors.", "warn" },
 	Hiccups = { "HICCUPS", "Stand still for a moment to stop them.", "warn" },
+	Ribbon = { "TIED TOGETHER", "Stay close. The ribbon pulls.", "warn" },
+	YouAreIt = { "YOU ARE IT", "Monsters like you best. Touch a friend.", "danger" },
+	NotIt = { "NOT IT ANY MORE", "Somebody else has that job now.", "good" },
 	HiccupsGone = { "BETTER", "No hiccups for a while.", "good" },
 	Clung = { "STUCK TO YOU", "Jump to shake it off.", "info" },
 	Reinforcements = { "EXTRA STAFF", "%s has clocked in. Mind the new shift.", "danger" },

@@ -127,6 +127,8 @@ Fit.Rows = {
 		GiantHeads = { clash = { "Tiny" } },
 		Hiccups = {},
 		Sticky = { needs = "Ground", clash = { "Slippery", "Flood" } },
+		Friendship = { clash = { "Freeze", "Slippery", "Swap" } },
+		Tag = { clash = { "Freeze" } },
 	},
 } :: Rows
 
