@@ -1,6 +1,6 @@
 # Lobby system
 
-Shop, gamepasses, leaderboards, invites, settings and the saved profile. This page is the interface between the rules (server, shared data) and whoever draws the screens or reads an effect.
+Levels, index, stash, profiles and the contract of the day have [their own page](PROGRESSION.md). Shop, gamepasses, leaderboards, invites, settings and the saved profile. This page is the interface between the rules (server, shared data) and whoever draws the screens or reads an effect.
 
 **Status:** rules, screens and the link to the run are built and tried in Studio with one player. Real purchases, gifts and invitations need the published game.
 
@@ -122,7 +122,7 @@ type Setting = {
 
 ### Office.Boards
 
-`InvokeServer(board, circle)` with board `"Depth"`, `"Money"`, `"Contracts"` or `"Find"` (the most expensive single thing somebody ever picked up). `"Money"` is what somebody can spend now and also goes down. It is written when a run ends, when they join the lobby, at most every 15 seconds while they shop and once more when they leave. The other three only go up and circle `"Global"` or `"Friends"`:
+`InvokeServer(board, circle)` with board `"Depth"`, `"Money"`, `"Contracts"` or `"Find"` (the most expensive single thing somebody was the first to pick up and that came home, its rows have `item = { k, v, m? }`), and `"Daily"` or `"DailyBefore"`, the contract of the day for today and yesterday. `"Money"` is what somebody can spend now and also goes down. It is written when a run ends, when they join the lobby, at most every 15 seconds while they shop and once more when they leave. The other three only go up and circle `"Global"` or `"Friends"`:
 
 ```lua
 { ok = true, at = 1735600000, me = 1234,   -- when it was read, and my own score
@@ -188,8 +188,8 @@ Boards.post(userId, stats)                   -- used by Ending and on joining th
 
 Two stores, one key per player (`User_<id>`), so Roblox can delete a player's data by the template `User_{UserId}`.
 
-- **`Players`** belongs to Bank and has not changed: coins, receipts, stash. Coins only ever go up, so this is all the money somebody ever earned.
-- **`Profiles`** is new: `spent`, things, settings, statistics. **Money to spend = coins minus spent.** Buying changes one key only, so the money and the thing are saved together or not at all. An old server that knows nothing of the shop can go on paying and never wipes a purchase. Going back to an older version loses nothing: the profile waits.
+- **`Players`** belongs to Bank: coins, receipts, stash. Coins only ever go up, so this is all the money somebody ever earned.
+- **`Profiles`** is new: `spent`, things, settings, statistics. **Money to spend = coins plus extra minus spent.** `extra` is what levels, the index and the contract of the day gave. Buying changes one key only, so the money and the thing are saved together or not at all. An old server that knows nothing of the shop can go on paying and never wipes a purchase. Going back to an older version loses nothing: the profile waits.
 - Every change reads the newest state and writes it in one step (UpdateAsync). Lobby and run can take turns in any order. Nothing is kept in memory and written back later, except settings, which are written after 4 seconds, on leaving and before a teleport.
 - A purchase carries a ticket. If Roblox saved it but the answer got lost, the next try sees the ticket and does not charge again.
 - Statistics carry the run ID as a receipt, like the pay.
