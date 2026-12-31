@@ -359,7 +359,9 @@ function SmashService.Whale(landed: ((x: number, z: number, reach: number) -> ()
 		else -- the giant heart alone stays in one piece
 			shatter(now, { home = whale.home, kind = whale.kind or "HangingWhale", x = whale.x, z = whale.z, w = whale.w or 22, d = whale.d or 38 })
 		end
-		SmashService.Crush(whale.x, whale.z, whale.crush or 13, 3)
+		if whale.crush ~= 0 then
+			SmashService.Crush(whale.x, whale.z, whale.crush or 13, 3)
+		end
 		if SmashService.Noise then
 			SmashService.Noise(now.map.place(Vector3.new(whale.x, 1, whale.z)).Position, 150)
 		end

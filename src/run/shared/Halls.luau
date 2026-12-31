@@ -94,7 +94,7 @@ Halls.List = {
 	School = {
 		name = "GYM", landmark = "GymStage", rule = "Basket", pieces = school(),
 		models = { "GymStage", "PaperDino", "BasketHoop", "WallBars", "ClimbRope", "Bleachers", "VaultingBox", "GymMat", "ScoreBoard", "TrophyCase", "GymLocker", "BallCart" },
-		fall = { kind = "PaperDino", u = 0, v = 11, high = 12, drop = 0.5, reach = 10, crush = 3, -- it bursts apart on its stage
+		fall = { kind = "PaperDino", u = 0, v = 11, high = 12, drop = 0.5, reach = 10, crush = 0, -- it bursts apart, and its stage stays
 			 w = 18, d = 10, lever = { -26, 6 }, what = "Guy rope", action = "Let go" },
 		balls = { { -10, 36 }, { 9, 45 }, { -18, 52 }, { 20, 33 }, { 4, 64 } }, -- u, v
 		hoops = { { -31, 47 }, { 31, 47 } }, near = 6, far = 34, aim = 0.97, -- cosine of the widest miss
@@ -111,7 +111,7 @@ Halls.List = {
 	Hospital = {
 		name = "ATRIUM", landmark = "RoundReception", rule = "Post", pieces = hospital(),
 		models = { "RescueHelicopter", "GlassDome", "HeartModel", "RoundReception", "TubeStation", "WaitingSofa", "RoundPlanter", "WheelBed", "DripStand", "GlassRail", "WardDoor", "FloorSign" },
-		fall = { kind = "HeartModel", u = 0, v = 40, high = 22, drop = 16, reach = 9, crush = 3, w = 14, d = 11, lever = { 26, 6 }, bounce = true, what = "Ribbon", action = "Untie it" },
+		fall = { kind = "HeartModel", u = 0, v = 40, high = 22, drop = 16, reach = 9, crush = 0, w = 14, d = 11, lever = { 26, 6 }, bounce = true, what = "Ribbon", action = "Untie it" },
 		send = 20, hurts = 8,
 	},
 } :: { [string]: Hall }
