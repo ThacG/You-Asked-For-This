@@ -1621,5 +1621,143 @@
    "clean": 9.0
   },
   "stamp": "724497af9ed5"
+ },
+ "Concept_Monsters6_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "The far tools are hidden behind the head in profile, so use the front view for arm spacing."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "46a19739308d"
+ },
+ "Concept_Targets4_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "The potato steam fades at the top edge and the seated bear leaves little clearance above the winding key."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 9.0,
+   "clean": 8.0
+  },
+  "stamp": "41c245127242"
+ },
+ "Concept_Candyland_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "The jelly wobble is subtle beyond the tilted hill on the left."
+  ],
+  "after": "Concept_Candyland_Try1.png",
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 8.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "afe1a2ab1a91"
+ },
+ "Concept_Candyland_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The ice cream mountain reads more like a sundae at small scale."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "d8369e889551"
+ },
+ "Concept_Volcano_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "The drill and lift have little sky clearance and the crater rim is mostly hidden by the rig."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "de7c28f4fa41"
+ },
+ "Concept_Volcano_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The sensor mast has a short stem and could read as a portable instrument."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "bcb35c224eb7"
+ },
+ "Concept_Mansion_B.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "The matched stair flights are quite orderly for a crooked house. Moonlight comes from one multi-pane window."
+  ],
+  "after": "Concept_Mansion_B_Try1.png",
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 8.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "c9877acbcae2"
+ },
+ "Concept_Mansion_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The canopy hides the far bedpost and the secret door and organ have very little vertical separation."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "8828217903bc"
  }
 }
