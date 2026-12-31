@@ -2312,6 +2312,40 @@
    "faults": []
   }
  },
+ "GuestCough": {
+  "kind": "sound",
+  "words": "a person coughing",
+  "brief": "somebody coughs behind a hotel door",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "d4031c7af494",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "d4031c7af494",
+   "listened": false,
+   "mark": 8.2,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.0,
+    "body": 8.0,
+    "shape": 8.0,
+    "clean": 8.0
+   },
+   "good": "The two uneven cough gestures and restricted upper frequencies strongly support a person behind a closed door. The low-frequency emphasis helps establish the obstruction.",
+   "improve": "Gently reduce energy below 80 Hz by 3 dB to prevent excessive rumble on larger speakers. Preserve the muffled upper range and natural pause between coughs.",
+   "redo": ""
+  }
+ },
  "Hospital": {
   "kind": "music",
   "brief": "cold, sterile, uneasy music in an abandoned hospital, a loop",
@@ -2572,6 +2606,40 @@
     "clean": 9.5
    },
    "faults": []
+  }
+ },
+ "LiftBell": {
+  "kind": "sound",
+  "words": "a single bell ding",
+  "brief": "one elegant hotel lift bell ding",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "03dccce42176",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "03dccce42176",
+   "listened": false,
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 7.0,
+    "body": 7.0,
+    "shape": 9.0,
+    "clean": 9.0
+   },
+   "good": "The distinct strike and two-second shimmering decay suit a hotel lift. The sustained metallic partials give it a convincing bell structure.",
+   "improve": "Reduce the secondary strike around 120 ms by 6 dB. Soften the 6–10 kHz attack by 3 dB and retain the clear ringing tail for a more elegant arrival.",
+   "redo": "One elegant luxury hotel elevator arrival ding, a single gentle felt hammer striking a small polished brass bell, warm clear fundamental, delicate sparkling overtones, natural two-second decay, quiet refined character, isolated recording, no second strike or metallic scrape."
   }
  },
  "LightLock": {

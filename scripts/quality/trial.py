@@ -15,6 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import sounds  # noqa: E402
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     folder, what, names = pathlib.Path(sys.argv[1]).resolve(), sys.argv[2], sys.argv[3:]

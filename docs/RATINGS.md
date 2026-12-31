@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
-| [Sounds](#sounds) | 226 | 8.9 | 214 | 0 | 12 |
+| [Sounds](#sounds) | 228 | 8.9 | 216 | 0 | 12 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
 | [Concept art](#concept-art) | 91 | 9.0 | 91 | 0 | 0 |
 
@@ -521,16 +521,18 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Scorpion Nest | not heard yet | Codex |
 | **–** | Shop Power Cut | not heard yet | Codex |
 
-<details><summary>214 sounds that are good enough</summary>
+<details><summary>216 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **8** | Dinosaur Roar 2 | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Grave Bell | Codex: The single strong onset, distinct sustained partials and smooth decay provide a clear decision cue with room for pitch variation. | Codex |
+| **8** | Lift Bell | Codex: The distinct strike and two-second shimmering decay suit a hotel lift. The sustained metallic partials give it a convincing bell structure. | Codex |
 | **8** | Monkey Scream | sounds like a crocodile hissing 86%, not like a monkey screaming | computer |
 | **8** | Problem Whistle | sounds like a monkey screaming 71%, not like a referee whistle | computer |
 | **8** | Surprise Rumble | sounds like metal crashing 88%, not like a building rumbling and shaking | computer |
 | **8** | Zombie Step | sounds like a drum hit 84%, not like a dragging footstep | computer |
+| **8.2** | Guest Cough | Codex: The two uneven cough gestures and restricted upper frequencies strongly support a person behind a closed door. The low-frequency emphasis helps establish the obstruction. | Codex |
 | **8.4** | Ceiling Creak | Codex: Several sharply separated fractures build into a denser burst before fading quickly. The short envelope suits an immediate warning. | Codex |
 | **8.4** | Clown Jingle | too quiet, 0.18 of 1 at its loudest | computer |
 | **8.4** | Snake Hiss | too quiet, 0.19 of 1 at its loudest | computer |
