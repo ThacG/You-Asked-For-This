@@ -340,8 +340,8 @@ def fabriclamp():
     lathe([(0, 1.05), (.2, 1.08), (.42, 1.3), (.45, 1.38), (0, 1.38)], BRASSL, (0, -.15, 0), n=12)
     cyl((0, -.15, 1.65), .16, .6, BRASS, b=0, n=8)
     shade(0, -.1, 1.75, 3.15, 1.15, .68, 16)
-    for i in range(15):                                      # the fringe
-        a = 2 * pi * i / 15
+    for i in range(13):                                      # the fringe
+        a = 2 * pi * i / 13
         ico((1.1 * cos(a), -.1 + 1.1 * sin(a), 1.68), .11, "hbrassL:cloth", 0)
 
 

@@ -218,7 +218,7 @@ def parcel_cabin():
     zs = [R * .92 + i * 1.98 for i in range(8)]
     for i, z in enumerate(zs):
         for s in (-1, 1):
-            front_ = not (s > 0 and 2 <= i < 6)                  # the right side of the front is a wide hatch over a counter
+            front_ = not 2 <= i < 6                              # both sides of the front are wide open over a counter
             log((s * 17.9, -15.9, z), (s * 17.9, 15.9, z), R, pick(LOGS), n=6)
             if front_:
                 log((s * 7.0, -14.4, z + .5 if i < 7 else z), (s * 18.95, -14.4, z + .5 if i < 7 else z), R, pick(LOGS), n=7)
@@ -227,12 +227,9 @@ def parcel_cabin():
     block(0, 13.9, 8, 34.0, .2, 16, "awoodW:planks", 0)          # pale boards inside, so the room reads as warm
     for s in (-1, 1):
         block(s * 17.9, 0, 8, .9, 30, 16, WOODD)
-        if s < 0:
-            block(s * 12.4, -14.4, 8, 10.6, .9, 16, WOODD)
-        else:
-            block(12.4, -14.4, 2.0, 10.6, .9, 4.0, WOODD)
-            block(12.4, -14.4, 14.6, 10.6, .9, 2.8, WOODD)
-            block(12.4, -14.6, 4.2, 10.4, 2.0, .5, "awoodL:beam", .1)
+        block(s * 12.4, -14.4, 2.0, 10.6, .9, 4.0, WOODD)
+        block(s * 12.4, -14.4, 14.6, 10.6, .9, 2.8, WOODD)
+        block(s * 12.4, -14.6, 4.2, 10.4, 2.0, .5, "awoodL:beam", .1)
         block(s * 16.7, -.2, 8, .2, 28.2, 16, "awoodW:planks", 0)
         # the timber frame of the open front
         block(s * 7.55, -14.7, 6.0, 1.3, 2.2, 12.0, "awoodL:beam", .2)
@@ -265,23 +262,27 @@ def parcel_cabin():
             block(10.5 + dx * 1.3 + u(-.08, .08), 4.5 + dy * 1.3 + u(-.08, .08), z, 2.3, 2.3, 1.24, pick([ROCK, ROCKD, "astone:sett"]), 0, (0, 0, u(-5, 5)))
     block(10.5, 4.5, 26.6, 5.4, 5.4, .45, "astoneD:sett", .12)
     pad(10.5, 4.5, 26.6, 5.2, 5.2, .5, 70, 3, sag=False)
-    window(-12.4, 4.6, 4.6, 4.8, "awoodL:beam", -15.4, sill=False)
-    block(-12.4, -15.5, 4.1, 5.8, .6, .35, "awoodL:beam")
-    pad(-12.4, -15.5, 4.25, 5.4, .6, .4, 40, 2, sag=False)
+    for s in (-1, 1):                                        # a lit window in each side wall
+        with at((s * 18.6, -3.0, 0), (0, 0, s * 90)):
+            window(0, 6.4, 6.4, 6.0, "awoodL:beam", 0, sill=False)
+            block(0, -.1, 5.6, 7.6, .9, .45, "awoodL:beam")
+            pad(0, -.1, 5.8, 7.2, .9, .45, 30, 2, sag=False)
+    for x, z, w, h in ((-13.6, 4.45, 3.0, 2.6), (-10.2, 4.45, 2.4, 1.9)):
+        parcel(x, -13.7, z, w, 2.4, h, pick(["akraft:paper", "akraftD:paper"]), pick(["aribR:cloth", "aribG:cloth"]), u(-9, 9))
     for x, y, z, w, h in ((10.0, -13.6, 4.4, 2.8, 2.6), (13.6, -13.7, 4.4, 3.4, 3.0), (13.4, -13.7, 7.4, 2.4, 2.2)):          # parcels waiting on the counter
         parcel(x, y, z, w, 2.4, h, pick(["akraft:paper", "akraftD:paper"]), pick(["aribR:cloth", "aribG:cloth"]), u(-9, 9))
     cabin_inside()
     for i in range(15):                                      # a string of little lamps along the front beam
         x = -16.1 + i * 2.3
         lathe([(0, -.42), (.4, 0), (0, .42)], "g_warm", (x, -16.0, 11.95 - .25 * (i % 2)), n=4)
-    for y_, z_ in ((-12.6, 9.4),):                             # a lamp in the hatch
-        beam((12.4, y_, 13.4), (12.4, y_, z_ + 1.2), .14, IRON)
-        lathe([(1.4, 0), (.5, .8), (0, 1.2)], IRON, (12.4, y_, z_), n=8)
-        ico((12.4, y_, z_ - .1), (.85, .85, .7), "g_warm", 1)
+    for x_ in (-12.4, 12.4):                                   # a lamp in each hatch
+        beam((x_, -13.8, 16.4), (x_, -13.8, 10.6), .14, IRON)
+        lathe([(1.4, 0), (.5, .8), (0, 1.2)], IRON, (x_, -13.8, 9.4), n=8)
+        ico((x_, -13.8, 9.3), (.85, .85, .7), "g_warm", 1)
     for w, z in ((24.0, 17.3), (15.0, 19.9), (7.0, 22.3)):          # pale boards at the back of the open gable
         block(0, 14.3, z, w, .2, 2.5, "awoodW:planks", 0)
     for i, (x, y, w, d, h) in enumerate(((-13, -14.6, 8, 2.6, 1.6), (13.5, -14.6, 8, 2.6, 1.5), (-16.5, -4, 3.6, 10, 1.5), (16.5, 5, 3.6, 11, 1.6), (-16.5, 11, 3.6, 8, 1.8), (-6, 14.6, 13, 2.6, 1.6), (9, 14.6, 12, 2.6, 1.5))):
-        drift(x, y, w, d, h, 90, 60 + i)
+        drift(x, y, w, d, h, 56, 60 + i)
 
 
 def plankfill(x0, x1, z0, z1, y, d, step, top):

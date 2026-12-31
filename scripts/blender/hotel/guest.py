@@ -131,6 +131,7 @@ def shade(x, y, z0, z1, r0, r1, n=14):
     for a, b in zip(ring(r0, z0, .91), ring(r0, z0, .91)[1:]):
         pass
     sheet_grid([ring(r0, z0, .91), ring(r1, z1, .91)], "hcream:cloth")
+    lathe([(r0 * .955, z0 + .05), (r1 * .955, z1 - .05)], SOFT, (x, y, 0), n=n, angle=20)    # lit through, between the pleats
     lathe([(r0 * .86, z0 + .04), (r1 * .86, z1 - .04)], GLOW, (x, y, 0), n=n, inside=True)
     torus((x, y, z0), r0 * .95, .06, BRASSL, n=n, k=3)
     torus((x, y, z1), r1 * .95, .05, BRASSL, n=n, k=3)

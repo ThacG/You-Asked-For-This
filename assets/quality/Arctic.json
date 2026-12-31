@@ -57,6 +57,66 @@
       "stilts and stairs lighter than the picture, panels less worn"
      ],
      "stamp": "3cda35fd2255"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "front stair narrower and less snowy than the picture, side rooms and dome stand flatter, the lower room between the legs is not in the picture"
+     ],
+     "stamp": "5c38d122f3cc"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "dome smaller than the picture, side-room relief is subtle, rust and braces read busy, lower room between the legs is not in the picture"
+     ],
+     "stamp": "07c193f9592b"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "dome smaller than the picture, side-room relief is subtle, rust and braces read busy, lower room between the legs is not in the picture"
+     ],
+     "stamp": "19147a5c73af"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 9.1,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.8
+     },
+     "faults": [
+      "the lower room between the legs is not in the picture, relief of the side rooms is subtle"
+     ],
+     "stamp": "56b647dc9373"
     }
    ]
   },
@@ -192,6 +252,36 @@
       "left front is still a log wall and the doorway reads dim without game lights"
      ],
      "stamp": "3b37dceb012e"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "front is two counter hatches and a doorway, not fully open; baked glow is flat and washes the inside; no table in front"
+     ],
+     "stamp": "f3f19fa38a0b"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "front is two counter hatches and a doorway, not fully open; baked glow is flat and washes the inside; no table in front"
+     ],
+     "stamp": "dba6c5d0fca8"
     }
    ]
   },

@@ -42,6 +42,7 @@ for line in rows.strip().splitlines():
     if n == "PolarStation":          # a lower room of 20 x 20 between the stilts, one door of 6 x 8.5; the station above it is out of reach
         boxes = [[s * 11, 0, 6, 2, 24, 12] for s in S] + [[0, 11, 6, 20, 2, 12]] + [[s * 7, -11, 6, 8, 2, 12] for s in S] + [[0, -11, 10.25, 6, 2, 3.5]]
         boxes += [[0, 0, 12.4, 24, 24, .8], [0, 0, -.1, 20, 20, .2]] + [[s * 26, u * 17, 11, 3, 3, 22] for s in S for u in S]
+        boxes += [[s * 14, u * 17, 11, 3, 3, 22] for s in S for u in S]        # the middle legs
         boxes += [[0, 0, 29, 62, 44, 14], [0, 0, 44, 36, 28, 16]]
         more["square"] = True
     if n == "BigIgloo":              # a room of 22 x 20 behind a tunnel that is 6 wide and 8.5 high

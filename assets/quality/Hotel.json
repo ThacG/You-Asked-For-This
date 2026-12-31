@@ -241,6 +241,21 @@
       "crystals are opaque faceted spikes and do not sparkle; hangs from a cord where the picture has a chain and ceiling rose"
      ],
      "stamp": "148f7a3cc374"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "crystals are opaque spikes without sparkle; a cord where the picture has a chain and ceiling rose"
+     ],
+     "stamp": "91ee65257a06"
     }
    ]
   },
@@ -496,6 +511,21 @@
       "lamp shade has no fringe and does not look lit"
      ],
      "stamp": "2aded09f641d"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "shade glows in even stripes; no fringe"
+     ],
+     "stamp": "00b1db8fa8f8"
     }
    ]
   },
@@ -806,6 +836,21 @@
       "plain oval plate without the scrolls, short arm, fringe of chunky beads, shade does not look lit"
      ],
      "stamp": "23bb174e702b"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "shade glows in even stripes, not softly graded; plain oval plate, short arm, chunky bead fringe"
+     ],
+     "stamp": "c74d44a00e83"
     }
    ]
   },

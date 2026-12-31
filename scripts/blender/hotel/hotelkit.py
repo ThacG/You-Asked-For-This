@@ -16,6 +16,7 @@ BLACK, IVORY = "hblack:ceramic", "hivory:ceramic"
 SILVER, CRYSTAL = "hsilver:shiny", "hcrystal:shiny"
 MARBL, MARBDK = MARB, MARBD
 GLOW, FIRE = "g_warm", "g_fire"
+SOFT = "g_yellow"      # a darker neon, for wide lit cloth
 
 
 def B(c, size, m, b=.08, rot=(0, 0, 0)):

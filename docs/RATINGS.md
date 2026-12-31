@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 23 | 7.5 | 12 | 2 | 0 |
 | [Characters](#characters) | 73 | 8.2 | 71 | 0 | 0 |
-| [Models](#models) | 956 | 7.5 | 458 | 80 | 37 |
+| [Models](#models) | 956 | 7.5 | 459 | 80 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -318,13 +318,13 @@ Average 8.1
 | **7.3** | Ice Floe |
 | **7.5** | Ice Cliff |
 | **7.7** | Camp Ring |
-| **7.9** | Parcel Cabin |
 | **8** | Radio Mast, Festive Fir, Mammoth Block, Iron Brazier, Parcel Stack |
 | **8.1** | Ice Berg, Snow Cat, Fur Sledge |
 | **8.2** | Snow Fir |
 | **8.3** | Big Igloo, Mammoth, Rope Fence |
-| **8.4** | Ice Hut, Parcel Belt |
-| **8.5** | Polar Station, Snow Rock, Striped Pole |
+| **8.4** | Parcel Cabin, Ice Hut, Parcel Belt |
+| **8.5** | Snow Rock, Striped Pole |
+| **9** | Polar Station |
 
 ### Party
 
@@ -350,10 +350,12 @@ Average 8.2
 | ---: | --- |
 | **7** | Chandelier Rope |
 | **7.8** | Brass Palm |
-| **8** | Lift Hand, Chandelier, Reception Long, Guest Leaf, Quilt Bed, Tall Wardrobe, Silver Trolley, Velvet Chair, Marble Hearth, Mini Bar |
+| **8** | Lift Hand, Reception Long, Guest Leaf, Quilt Bed, Tall Wardrobe, Silver Trolley, Velvet Chair, Marble Hearth, Mini Bar |
 | **8.2** | Revolving Door |
-| **8.4** | Lift Gate, Lift Door, Curved Stairs, Key Wall, Guest Door, Luggage Trolley, Cleaning Cart, Hotel Piano, Fabric Lamp, Suitcase Stack, Gallery Rail, Hall Column |
-| **8.6** | Brass Lift, Night Table |
+| **8.3** | Chandelier |
+| **8.4** | Lift Gate, Lift Door, Curved Stairs, Key Wall, Guest Door, Luggage Trolley, Cleaning Cart, Hotel Piano, Suitcase Stack, Gallery Rail, Hall Column |
+| **8.6** | Brass Lift, Fabric Lamp |
+| **8.7** | Night Table |
 
 ### Cavern
 

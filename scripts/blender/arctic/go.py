@@ -11,6 +11,18 @@ import paints  # noqa: E402,F401
 sys.path.append(str(HERE.parent / 'farm'))
 bake.looks.OUTSIDE.add('Arctic')
 bake.atlas.BLURRED = 15
+import warm  # noqa: E402
+save_sheet = bake.surface.save
+
+
+def save_lit(batch, path, dest, sheet):
+    save_sheet(batch, path, dest, sheet)
+    for model in batch:
+        if model.name in warm.ROOMS:
+            warm.light(model, dest / f'{sheet}_color.png')
+
+
+bake.surface.save = save_lit
 gate.KNOWN = OUT / 'checks'
 gate.HELD = OUT / 'Unfinished.luau'
 exe = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
