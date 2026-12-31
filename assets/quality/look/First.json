@@ -341,23 +341,12 @@
    }
   },
   "Mansion": {
-   "mark": 7.5,
-   "why": "rich shapes and good colours, no wood grain",
-   "but": {
-    "Antlers": 5.5,
-    "LongTable": 6.0,
-    "SideTable": 6.0,
-    "PianoGrand": 8.0,
-    "VelvetSofa": 8.0,
-    "Fireplace": 8.0,
-    "Armchair": 8.0,
-    "Coffer": 8.0,
-    "Armour": 8.0
-   }
+   "mark": 8.4,
+   "why": "rich shapes, wood grain, velvet and leather. Looked at again on 31 December with worn surfaces"
   },
   "Hospital": {
-   "mark": 7.5,
-   "why": "clean and friendly, everything belongs together",
+   "mark": 8.0,
+   "why": "clean and friendly, soft wear, everything belongs together. Looked at again on 31 December with worn surfaces",
    "but": {
     "ClinicPoster": 6.0,
     "EyeChart": 6.0,
@@ -371,8 +360,8 @@
    }
   },
   "Prison": {
-   "mark": 7.5,
-   "why": "clear, good small jokes",
+   "mark": 8.3,
+   "why": "worn steel, wooden crates, good small jokes. Looked at again on 31 December with worn surfaces",
    "but": {
     "HeightChart": 6.0,
     "TallyMarks": 6.0,
@@ -383,8 +372,8 @@
    }
   },
   "School": {
-   "mark": 7.5,
-   "why": "clear and friendly",
+   "mark": 8.2,
+   "why": "wood grain, scuffed lockers, clear and friendly. Looked at again on 31 December with worn surfaces",
    "but": {
     "CoatHooks": 6.0,
     "HallPoster": 6.0,
@@ -395,8 +384,8 @@
    }
   },
   "Station": {
-   "mark": 7.5,
-   "why": "the best set of the older places, one style",
+   "mark": 8.0,
+   "why": "one style, scuffed panels. Looked at again on 31 December with worn surfaces",
    "but": {
     "StationSign": 6.0,
     "StationScreen": 6.0,
@@ -409,15 +398,15 @@
    }
   },
   "Office": {
-   "mark": 6,
-   "why": "right proportions, one plain colour each. The colours come from the place.",
+   "mark": 8.0,
+   "why": "wood, worn metal and paper, right proportions. Looked at again on 31 December with worn surfaces",
    "but": {
-    "OnePaper": 5.0,
-    "OneFolder": 5.0,
-    "OneBinder": 5.0,
-    "WreckTable": 5.0,
-    "WreckOfficeDesk": 5.0,
-    "WreckOfficeCounter": 5.0,
+    "OnePaper": 7.0,
+    "OneFolder": 7.0,
+    "OneBinder": 7.0,
+    "WreckTable": 7.0,
+    "WreckOfficeDesk": 7.0,
+    "WreckOfficeCounter": 7.0,
     "OfficeChair": 7.0,
     "WaterCooler": 7.0,
     "Copier": 7.0,
