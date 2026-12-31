@@ -30,6 +30,9 @@ Problems.Kinds = {
 	Tag = {},
 	Bubbles = {}, -- soap bubbles that carry you off
 	Birthday = {}, -- a candle on every head, see Candles
+	Earthquake = { wave = { first = 20, every = 45, warn = 3, lasts = 5, shaky = 3 } },
+	Gold = {}, -- what you touch turns to gold
+	Dance = { wave = { first = 14, every = 40, warn = 2, lasts = 9, shaky = 4 } },
 } :: { [string]: Kind }
 
 -- Soap bubbles. most: how many float about. lives: seconds until an empty one bursts by itself. reach: how close counts as stepping in.
@@ -41,6 +44,24 @@ Problems.Bubble = { most = 5, lives = 30, reach = 3.5, lifts = 5, high = 12, dri
 function Problems.rise(room: number): number?
 	local high = math.min(Problems.Bubble.high, room - 4)
 	return if high >= 3 then high else nil
+end
+
+-- falls: seconds on the floor, up: seconds before the same person falls again. slow: share of the usual pace while down. door: studs
+-- to either side that make a doorway. home: never this close to the capsule.
+Problems.Shake = { falls = 1.8, up = 3, slow = 0.1, door = 5, slide = 4, home = 30, topples = 40 }
+Problems.Golden = { more = 1.5, slower = 0.07, least = 0.6, statue = 4 } -- value and pace for every golden thing somebody carries
+Problems.Song = { still = 1, holds = 1, loud = 2000 } -- the last second, and the speed that counts as standing still
+
+-- A doorway: walls close by on both sides, and a way through along the other direction.
+function Problems.doorway(open: (number, number) -> boolean, x: number, z: number): boolean
+	local far = Problems.Shake.door
+	for _, side in { { 1, 0 }, { 0, 1 } } do
+		local dx, dz = side[1], side[2]
+		if not open(x + dx * far, z + dz * far) and not open(x - dx * far, z - dz * far) and open(x + dz * far, z + dx * far) and open(x - dz * far, z - dx * far) then
+			return true
+		end
+	end
+	return false
 end
 
 Problems.Lava = { warn = 1.7, lasts = 11, hurts = 18, least = 3.5, most = 6.5, high = 1.1 } -- high: whoever stands or jumps higher than this is safe

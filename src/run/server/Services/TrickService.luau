@@ -22,6 +22,7 @@ local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local StrikeService = require(script.Parent.StrikeService)
 local Tricks = require(ReplicatedStorage.Run.Tricks)
+local Toys = require(script.Parent.Parent.Toys)
 
 local TrickService = {}
 
@@ -29,6 +30,8 @@ local TrickService = {}
 TrickService.Hit = nil :: ((Player, number, string, Vector3?) -> boolean)?
 TrickService.Drop = nil :: ((Player) -> ())? -- lets go of it
 TrickService.Throw = nil :: ((Player, Vector3) -> ())? -- lets go of it, and it lands over there
+TrickService.Hatch = nil :: ((Player) -> ())? -- the egg in these arms becomes a chick
+TrickService.Relay = nil :: (() -> ())? -- the egg is scrambled, a new one waits far away
 
 type Mess = { part: BasePart, kind: string, x: number, z: number, radius: number, over: number }
 type Job = {
@@ -37,6 +40,7 @@ type Job = {
 	count: number, ran: number, held: { [Player]: number }, warned: boolean, loot: number?, last: number,
 	floor: Grid.Floor?, pulled: { [number]: { part: BasePart } }, creeping: { [Instance]: boolean }, -- the magnet
 	carrier: Player?, candle: Candles.Candle?, was: Vector3?, wheels: { x: number, z: number, dx: number, dz: number, over: number }?, heldBefore: boolean, -- the pumpkin and the piano
+	potato: Toys.Potato?, egg: Toys.Egg?, teddy: Toys.Teddy?, fall: number?, rush: number, shieldAt: { [Player]: number },
 }
 type Near = { player: Player, root: BasePart, x: number, z: number, far: number }
 local job: Job?
@@ -98,7 +102,8 @@ end
 -- Some tricks work whatever the task is, because they are about holding it and not about catching it.
 function TrickService.Anytime(target: string): boolean
 	local row = Tricks.List[target]
-	return row ~= nil and (row.trick == "Pulls" or row.trick == "Candle" or row.trick == "Notes")
+	return row ~= nil and (row.trick == "Pulls" or row.trick == "Candle" or row.trick == "Notes"
+		or row.trick == "Heat" or row.trick == "Shell" or row.trick == "Comfort")
 end
 
 function TrickService.Unload()
@@ -119,7 +124,7 @@ function TrickService.Load(map: any, target: string, model: Model, seed: number,
 	local row = Tricks.List[target]
 	job = {
 		row = row, name = target, map = map, model = model, worth = RunConfig.depth(depth).reward, messes = {}, random = Random.new(seed + 71), mode = "", at = { x = 0, z = 0 }, readyAt = 0, busy = {},
-		heldBefore = false, count = 0, ran = 0, held = {}, warned = false, loot = nil, last = workspace:GetServerTimeNow(), pulled = {}, creeping = {},
+		heldBefore = false, count = 0, ran = 0, held = {}, warned = false, loot = nil, last = workspace:GetServerTimeNow(), pulled = {}, creeping = {}, rush = 0, shieldAt = {},
 	}
 	CreatureService.Greedy = row.trick == "Eats"
 	CreatureService.Peace = if row.trick == "Calm" then row.near else 0
@@ -663,6 +668,135 @@ function always.Notes(now, clock, inHand)
 	end
 end
 
+local function wet(now: Job, x: number, z: number): boolean
+	local wading = now.map.plan and now.map.plan.wading
+	return now.map.folder:GetAttribute("Flood") == true or wading ~= nil and wading(x, z)
+end
+
+-- The hot potato. Seven seconds in one pair of hands, and then it has to cool.
+function always.Heat(now, clock)
+	local dt = math.clamp(clock - now.last, 0, 0.3)
+	local state = now.potato or Toys.potato()
+	now.potato = state
+	local holder = now.carrier
+	local at = (now.model.PrimaryPart :: BasePart).Position
+	local x, z = toMap(at)
+	local mine = state :: Toys.Potato
+	if Toys.heat(mine, dt, holder, { wet = wet(now, x, z), warm = warmed(now, x, z, at) }) == "Drop" and holder then
+		if TrickService.Drop then
+			TrickService.Drop(holder)
+		end
+		StateService.Tell(holder, "TooHot")
+		CreatureService.Noise("Clatter", at, 90)
+	end
+	now.model:SetAttribute("Heat", mine.held / now.row.holds)
+	now.model:SetAttribute("Cooling", holder == nil and mine.cool > 0)
+end
+
+local function knock(now: Job, player: Player)
+	local result = now.egg and Toys.knock(now.egg :: Toys.Egg)
+	if not result then
+		return
+	end
+	now.model:SetAttribute("Cracks", (now.egg :: Toys.Egg).cracks)
+	CreatureService.Noise("Clatter", (now.model.PrimaryPart :: BasePart).Position, 40)
+	StateService.Tell(player, if result == "Scrambled" then "Scrambled" else "Cracked")
+	if result == "Scrambled" then
+		if TrickService.Drop then
+			TrickService.Drop(player)
+		end
+		if TrickService.Relay then
+			TrickService.Relay()
+		end
+	end
+end
+
+-- The egg: walls at a run, and jumping down, crack it.
+function always.Shell(now, clock)
+	local dt = math.clamp(clock - now.last, 0, 0.3)
+	local egg = now.egg or Toys.egg()
+	now.egg = egg
+	local holder = now.carrier
+	local root = holder and Body.root(holder)
+	if Toys.nurse(egg :: Toys.Egg, dt, holder ~= nil) == "Hatched" and holder then
+		now.model:SetAttribute("Hatched", true)
+		StateService.Tell(holder, "Hatched")
+		if TrickService.Hatch then
+			TrickService.Hatch(holder)
+		end
+		return
+	end
+	if not holder or not root or (egg :: Toys.Egg).hatched then
+		now.fall, now.rush = nil, 0
+		return
+	end
+	local row = now.row
+	local velocity = root.AssemblyLinearVelocity
+	local flat = velocity * Vector3.new(1, 0, 1)
+	local height = root.Position.Y - Floor.at(root.Position)
+	if math.abs(velocity.Y) > 2 then
+		now.fall = math.max(now.fall or height, height)
+	else
+		if now.fall and now.fall - height >= row.drop then
+			knock(now, holder)
+		end
+		now.fall = nil
+	end
+	if now.rush > row.bumps and flat.Magnitude < row.bumps / 3 then -- stopped dead: was it something in the way?
+		local look = root.CFrame.LookVector * Vector3.new(1, 0, 1)
+		local rules = RaycastParams.new()
+		rules.FilterDescendantsInstances, rules.FilterType = { holder.Character :: Instance, now.model }, Enum.RaycastFilterType.Exclude
+		rules.RespectCanCollide = true
+		if look.Magnitude > 0.1 and workspace:Raycast(root.Position, look.Unit * 3, rules) then
+			knock(now, holder)
+		end
+	end
+	now.rush = flat.Magnitude
+end
+
+-- The teddy cries in the dark when nobody holds it.
+function always.Comfort(now, clock)
+	local teddy = now.teddy or Toys.teddy()
+	now.teddy = teddy
+	if Toys.cry(teddy :: Toys.Teddy, math.clamp(clock - now.last, 0, 0.3), now.carrier ~= nil) then
+		now.model:SetAttribute("Cries", (now.model:GetAttribute("Cries") or 0) + 1)
+		CreatureService.Noise("Clatter", (now.model.PrimaryPart :: BasePart).Position, now.row.loud)
+	end
+end
+
+-- A monster got them. With the teddy in their arms the teddy falls instead.
+function TrickService.Shield(player: Player): boolean
+	local now, clock = job, workspace:GetServerTimeNow()
+	if not now or now.row.trick ~= "Comfort" or now.carrier ~= player or clock < (now.shieldAt[player] or 0) then
+		return false
+	end
+	now.shieldAt[player], now.carrier = clock + now.row.shield, nil
+	if TrickService.Drop then
+		TrickService.Drop(player)
+	end
+	return true
+end
+
+-- Whoever carries the egg and is hit, cracks it.
+function TrickService.Struck(player: Player)
+	local now = job
+	if now and now.row.trick == "Shell" and now.carrier == player then
+		knock(now, player)
+	end
+end
+
+-- One spot of the unicorn's rainbow.
+function TrickService.Trail(x: number, z: number)
+	if job then
+		mess(job, "Rainbow", x, z, 2, job.row.lasts)
+	end
+end
+
+-- A chick is worth more than an egg.
+function TrickService.Bonus(): number
+	return if job and job.egg and job.egg.hatched then job.row.chick else 0
+end
+
 local function pace(now: Job, inHand: Player?)
 	local x, z = toMap((now.model.PrimaryPart :: BasePart).Position) -- some are good or bad company
 	local row = now.row
@@ -672,7 +806,7 @@ local function pace(now: Job, inHand: Player?)
 		end
 	end
 	for _, near in outside(x, z) do
-		local speed = 1
+		local speed = if row.drive and inHand == near.player then row.drive else 1
 		if row.pace and near.far < (row.near or 0) then
 			speed = if row.trick == "Calm" and inHand ~= near.player then 1 elseif row.held and inHand == near.player then row.held else row.pace
 		end
@@ -724,7 +858,7 @@ end
 
 -- The same for picking it up again.
 function TrickService.Lift(player: Player): boolean
-	return not job or (job.busy[player] or 0) <= workspace:GetServerTimeNow()
+	return not job or (job.busy[player] or 0) <= workspace:GetServerTimeNow() and (not job.potato or job.potato.cool <= 0)
 end
 
 -- Ten times a second. state is ContractService.Target().

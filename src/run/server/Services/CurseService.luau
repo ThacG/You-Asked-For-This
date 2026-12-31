@@ -622,6 +622,17 @@ function CurseService.Struck(player: Player, why: string)
 			player:SetAttribute("Swallowed", model.Name)
 			model:SetAttribute("Full", true)
 		end
+	elseif why == "Tongued" then -- spat out behind the frog
+		local x, z = CreatureService.Map(root.Position)
+		local mind = CreatureService.Closest("Frog", x, z)
+		if mind and not CapsuleService.Home(root.Position) then
+			local back = CreatureService.World(mind.x - math.sin(mind.yaw) * 5, mind.z - math.cos(mind.yaw) * 5)
+			if back then
+				Body.unseat(player.Character :: Model)
+				;(player.Character :: Model):PivotTo(CFrame.new(back.X, root.Position.Y + Floor.at(back) - Floor.at(root.Position), back.Z) * root.CFrame.Rotation)
+				root.AssemblyLinearVelocity = Vector3.zero
+			end
+		end
 	elseif why == "Laced" then
 		lace(player)
 	elseif why == "Detained" then

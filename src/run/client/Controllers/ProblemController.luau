@@ -14,6 +14,7 @@ local Candles = require(game:GetService("ReplicatedStorage"):WaitForChild("Run")
 local Fx = require(Client:WaitForChild("Fx"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Poses = require(Client:WaitForChild("Poses"))
 local Props = require(Client:WaitForChild("Props"))
 local Problems = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Problems"))
 local RunText = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunText"))
@@ -25,8 +26,8 @@ local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
 local ProblemController = {}
 
 local FLAT = Vector3.new(1, 0, 1)
-local WAVES = { "Backwards", "Wind", "Freeze", "Swap" }
-local CUES = { Backwards = { "Warn", "ProblemFlip" }, Wind = { "Warn", "ProblemGust" }, Freeze = { "On", "ProblemWhistle" }, Swap = { "On", "ProblemSwap" } } :: { [string]: { string } }
+local WAVES = { "Backwards", "Wind", "Freeze", "Swap", "Earthquake", "Dance" }
+local CUES = { Backwards = { "Warn", "ProblemFlip" }, Wind = { "Warn", "ProblemGust" }, Freeze = { "On", "ProblemWhistle" }, Swap = { "On", "ProblemSwap" }, Earthquake = { "Warn", "SurpriseRumble" }, Dance = { "On", "ProblemMusic" } } :: { [string]: { string } }
 local DEEP = 1.7 -- how high the water stands
 
 local player = Players.LocalPlayer
@@ -458,11 +459,44 @@ local function show(folder: Instance?)
 	end
 end
 
+-- The floor shakes, whoever fell sits on it, and everybody dances. The server has decided all of it, these screens only show it.
+local lamp: SpotLight?
+local function party(folder: Instance?)
+	local clock = workspace:GetServerTimeNow()
+	local camera = workspace.CurrentCamera
+	local quake = folder and wave(folder, "Earthquake")
+	if quake and quake.step ~= "Calm" and not Ui.calm() and camera then
+		local by = if quake.step == "On" then 0.35 else 0.1
+		camera.CFrame *= CFrame.new((math.random() - 0.5) * by, (math.random() - 0.5) * by, 0)
+	end
+	for _, who in Players:GetPlayers() do
+		local character = who.Character
+		if not character then
+			continue
+		end
+		if ((who:GetAttribute("Fallen") or 0) :: number) > clock then
+			Poses.apply(character, Poses.Ball, 0.8)
+		elseif ((who:GetAttribute("Dancing") or 0) :: number) > clock then
+			Poses.apply(character, Poses.Hero, 0.5 + 0.5 * math.sin(clock * 7), Poses.Surf)
+		end
+		local head = character:FindFirstChild("Head") :: BasePart?
+		local shine = head and head:FindFirstChild("Spotlight") :: SpotLight?
+		local lit = ((who:GetAttribute("Spotlit") or 0) :: number) > clock
+		if head and lit and not shine then
+			local new = Instance.new("SpotLight")
+			new.Name, new.Face, new.Range, new.Angle, new.Brightness, new.Parent = "Spotlight", Enum.NormalId.Top, 16, 60, 3, head
+		elseif shine and not lit then
+			shine:Destroy()
+		end
+	end
+end
+
 local function draw(dt: number)
 	local folder = map()
 	bonds()
 	birthday()
 	boxes(folder)
+	party(folder)
 	show(folder)
 	flood(folder, dt)
 	gust(folder)

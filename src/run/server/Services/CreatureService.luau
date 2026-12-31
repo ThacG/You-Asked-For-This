@@ -11,6 +11,8 @@ local CapsuleService = require(script.Parent.CapsuleService)
 local Cat = require(script.Parent.Parent.Creatures.Cat)
 local Chicken = require(script.Parent.Parent.Creatures.Chicken)
 local Dinosaur = require(script.Parent.Parent.Creatures.Dinosaur)
+local Granny = require(script.Parent.Parent.Creatures.Granny)
+local Octopus = require(script.Parent.Parent.Creatures.Octopus)
 local Fit = require(game:GetService("ReplicatedStorage").Run.Fit)
 local Floor = require(script.Parent.Parent.Floor)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
@@ -39,7 +41,7 @@ CreatureService.Alert = nil :: ((number) -> ())?
 local STEP, THINK = 1 / 20, 0.2
 local HEIGHT = 1.5 -- from the floor to the middle of the body
 local CLATTER = 70 -- how far a dropped item is heard
-type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, stolen: number? } -- stolen: what a goose has in its beak
+type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, stolen: number?, arms: { number }? } -- arms: what an octopus holds. stolen: what a goose has in its beak
 type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean?, pace: number?, sight: number?, loud: number? } -- the last three are factors, see Problems
 type Size = Sizes.Size -- from Fit and Sizes
 type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, lamps: Folder?, twists: Twists, hunt: { sight: number, pace: number }, haze: number? } -- hunt: from Lands, for open ground. haze: see Haze
@@ -55,6 +57,8 @@ local BREAKS = { Light = true, Firm = true, Tall = true }
 local last: { [Player]: { x: number, z: number, at: number, speed: number } } = {}
 
 CreatureService.Hit = nil :: ((Player, string, Vector3, number?) -> ())? -- set by ContractService: who, the row in Kinds.Hurts, which way it pushes, and how much of the usual damage, see Sizes.hurt
+CreatureService.Golden = nil :: ((Player) -> boolean)? -- set by ContractService: does this monster turn to gold at their touch?
+CreatureService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of what the contract has them carry
 CreatureService.Strike = nil :: ((Hunter.Strike, number) -> ())? -- set by ContractService: an attack that is marked on the floor, and how strong it is
 CreatureService.Landed = nil :: ((Vector3, Player?) -> ())? -- set by PyramidService: something thrown came down here
 CreatureService.Loot = nil :: ((number) -> ())? -- set by CurseService: a pirate found this
@@ -160,6 +164,52 @@ local function hatch(name: string, brain: any, mind: Brain.Mind, world: Brain.Wo
 	local animal: Animal = { name = name, tall = tall, scale = scale, brain = brain, mind = mind, world = world, model = model, bubble = bubble, thinkAt = 0 }
 	show({ map = map } :: any, animal)
 	return animal
+end
+
+local SEATS = { "Chair", "Bench", "Sofa", "Stool", "Couch", "Throne", "Bed" }
+local gifted: { [Instance]: boolean } = setmetatable({}, { __mode = "k" }) :: any -- who has handed back a lost thing already
+
+-- Grandma asks for an arm. Holding E is the answer, and she only takes it from somebody who is there.
+local function offerArm(animal: Animal)
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name, prompt.ActionText, prompt.ObjectText = "Arm", "Give an arm", "Grandma"
+	prompt.MaxActivationDistance, prompt.HoldDuration, prompt.RequiresLineOfSight = 8, 1, false
+	prompt.Parent = animal.model.PrimaryPart
+	prompt.Triggered:Connect(function(player: Player)
+		local root, humanoid = Body.root(player), Body.humanoid(player)
+		if scene and scene.open and animal.model.Parent and root and humanoid and humanoid.Health > 0 and not CapsuleService.Contains(root.Position)
+			and Body.near(player, (animal.model.PrimaryPart :: BasePart).Position, 10) then
+			if Granny.take(animal.mind, player.UserId, scene.now) then
+				StateService.Tell(player, "OnMyArm")
+			end
+		end
+	end)
+end
+
+-- She sits and knits: a biscuit for whoever walked her there, and once a contract something that somebody lost.
+local function seated(animal: Animal, userId: number)
+	local player = Players:GetPlayerByUserId(userId)
+	local humanoid = player and Body.humanoid(player)
+	if not player or not humanoid or humanoid.Health <= 0 then
+		return
+	end
+	humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + Kinds.Granny.heals)
+	StateService.Tell(player, "Biscuit")
+	if not gifted[animal.model] then
+		gifted[animal.model] = true
+		local at = (animal.model.PrimaryPart :: BasePart).CFrame * CFrame.new(0, 0, -3)
+		StorageService.Spawn("Cash", math.floor(30 * RunConfig.depth(animal.world.depth).reward + 0.5), CFrame.new(at.X, Floor.at(at.Position) + 0.6, at.Z))
+	end
+end
+
+-- Everything that hunts stands still for this long: a song, or gold.
+function CreatureService.Pin(seconds: number, hunter: any?)
+	if not scene then
+		return
+	end
+	for _, one in if hunter then { hunter } else scene.hunters do
+		one.mind.pinned = math.max(one.mind.pinned or 0, scene.now + seconds)
+	end
 end
 
 -- Builds the target and whatever hunts, and returns the model of the one that has to be caught. No hunter walks in here when the
@@ -362,6 +412,19 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 		animal.model:SetAttribute("Size", want.size)
 		animal.model:SetAttribute("Build", want.build)
 		animal.model:SetAttribute("Rage", odd.rage == true)
+		if row and row.own == "Granny" then
+			local seats = {}
+			for _, thing in plan.things or {} do
+				for _, word in SEATS do
+					if string.find(thing.kind, word) then
+						table.insert(seats, { x = thing.x, z = thing.z })
+						break
+					end
+				end
+			end
+			;(animal.world :: any).seats = seats
+			offerArm(animal)
+		end
 		animal.thinkAt = THINK * i / (count + 1) -- they take turns thinking
 		animal.model.Parent = map.folder
 		table.insert(new.hunters, animal)
@@ -576,6 +639,11 @@ function CreatureService.First(): any
 	return scene and scene.hunters[1]
 end
 
+-- A spot of the map as a point in the world, while there is one.
+function CreatureService.World(x: number, z: number): Vector3?
+	return if scene then scene.map.place(Vector3.new(x, 0, z)).Position else nil
+end
+
 function CreatureService.Confine()
 	if scene then
 		scene.prey.mind.lockedAway = true
@@ -782,7 +850,8 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 				speed = (before.speed + math.min(pace, 30)) / 2 -- one lag spike is not a sprint
 			end
 			last[player] = { x = x, z = z, at = clock, speed = speed }
-			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?), big = Ailments.seen(player:GetAttribute("HeadSize") or 1), lookX = lookX, lookZ = lookZ, high = high(player, root), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil })
+			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?), big = Ailments.seen(player:GetAttribute("HeadSize") or 1), lookX = lookX, lookZ = lookZ, high = high(player, root), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil,
+				holds = player:GetAttribute("Carrying") ~= nil or StorageService.Held(player) ~= nil or nil })
 		else
 			last[player] = nil
 		end
@@ -814,6 +883,17 @@ local function split(now: Scene, animal: Animal)
 	voice(other, "Split")
 end
 
+-- An octopus lets go of everything, around itself.
+local function dropArms(animal: Animal)
+	for i, id in animal.arms or {} do
+		local at = (animal.model.PrimaryPart :: BasePart).Position
+		StorageService.Return(id, Vector3.new(at.X + math.cos(i) * 4, Floor.at(at), at.Z + math.sin(i) * 4))
+	end
+	animal.arms = nil
+	animal.mind.arms = 0
+	animal.model:SetAttribute("Arms", 0)
+end
+
 local function events(animal: Animal)
 	local mind = animal.mind
 	for _, event in mind.events :: { any } do
@@ -822,6 +902,27 @@ local function events(animal: Animal)
 		elseif event[1] == "Knock" then -- a paw, and something falls
 			SmashService.Knock(event[2], math.sin(mind.yaw), math.cos(mind.yaw), mind)
 			voice(animal, "Knock")
+		elseif event[1] == "Steal" then
+			local player = Players:GetPlayerByUserId(event[2])
+			if player and Body.root(player) then
+				local id = StorageService.Steal(player)
+				if id then
+					animal.arms = animal.arms or {}
+					table.insert(animal.arms :: { number }, id)
+					Octopus.holds(mind)
+					animal.model:SetAttribute("Arms", mind.arms)
+					StateService.Tell(player, "Tentacled")
+				elseif player:GetAttribute("Carrying") and CreatureService.Drop then
+					CreatureService.Drop(player) -- the thing of the contract it only knocks out of their arms
+					StateService.Tell(player, "Tentacled")
+				end
+			end
+		elseif event[1] == "DropAll" then
+			dropArms(animal)
+		elseif event[1] == "Seated" then
+			seated(animal, event[2])
+		elseif event[1] == "Tongue" then
+			SmashService.Bump(event[2], event[3], 2, event[4], event[5], mind)
 		elseif event[1] == "Drop" then
 			if scene then
 				letGo(scene, animal)
@@ -843,6 +944,11 @@ local function events(animal: Animal)
 					if event[3] == "Pawed" then
 						mind.paw = nil
 					end
+					continue
+				end
+				if CreatureService.Golden and CreatureService.Golden(player) then -- it turns to gold, once for each of them
+					CreatureService.Pin(4, animal)
+					animal.model:SetAttribute("Gilded", workspace:GetServerTimeNow() + 4)
 					continue
 				end
 				local away = Vector3.new(x - mind.x, 0, z - mind.z)
@@ -1109,7 +1215,7 @@ local function step(now: Scene)
 				hunter.mind.floats, hunter.mind.over = nil, 0
 			end
 		end
-		if hunter.mind.kind and hunter.mind.kind.own == "Ginger" then -- every screen draws his line
+		if hunter.mind.kind and (hunter.mind.kind.own == "Ginger" or hunter.mind.kind.own == "Frog") then -- every screen draws his line, and the tongue
 			local mind = hunter.mind
 			local line = if (mind.mode == "Windup" or mind.mode == "Charge") and mind.to then now.map.place(Vector3.new(mind.to.x, 0, mind.to.z)).Position else nil
 			hunter.model:SetAttribute("Line", line)
@@ -1136,6 +1242,7 @@ local function step(now: Scene)
 		end
 		if NerveService.Down(hunter) then
 			letGo(now, hunter)
+			dropArms(hunter) -- beaten, so it hands everything back
 			continue
 		end
 		if mind.kind then

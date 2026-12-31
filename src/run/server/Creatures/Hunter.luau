@@ -10,7 +10,8 @@ local Moves = require(script.Parent.Moves)
 local Loaf = require(script.Parent.Loaf)
 local Snow = require(script.Parent.Snow)
 local Tease = require(script.Parent.Tease)
-local OWN = { Ginger = require(script.Parent.Ginger), Gnome = require(script.Parent.Gnome), Whirl = require(script.Parent.Whirl) } :: { [string]: any }
+local OWN = { Ginger = require(script.Parent.Ginger), Gnome = require(script.Parent.Gnome), Whirl = require(script.Parent.Whirl),
+	Octopus = require(script.Parent.Octopus), Frog = require(script.Parent.Frog), Granny = require(script.Parent.Granny) } :: { [string]: any }
 
 local Hunter = {}
 

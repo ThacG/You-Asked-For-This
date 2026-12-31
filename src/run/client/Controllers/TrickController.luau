@@ -64,6 +64,14 @@ function looks.Goo(zone, radius)
 	disc(zone, at + Vector3.new(radius * 0.2, 0, -radius * 0.15), radius * 0.4, 0.17, Color3.fromHex("FFE3EA"))
 end
 
+function looks.Rainbow(zone, radius) -- the unicorn's trail, which shines in the dark
+	local at = zone.Position
+	for i, colour in { "F0455A", "F5882A", "FFC933", "6FD97A", "3D7BD9", "7A4BC0" } do
+		local stripe = plain(zone, Vector3.new(0.3, 0.05, radius * 1.6), CFrame.new(at + Vector3.new((i - 3.5) * 0.3, 0.08, 0)), Color3.fromHex(colour))
+		stripe.Material = Enum.Material.Neon
+	end
+end
+
 function looks.Peel(zone)
 	local at = CFrame.new(zone.Position) * CFrame.Angles(0, zone.Position.X * 7, 0)
 	for i = 1, 4 do -- four flaps and the stalk
@@ -239,6 +247,11 @@ local function follow(model: Model)
 		Sfx.at(body.Position, "SmashCans", 0.6, 90, 0.8)
 		Fx.Step(body.Position, 0.5)
 	end)
+	for name, sound in { Honks = { "ClownHorn", 0.7, 90, 1.5 }, Cries = { "GooseHonk", 0.5, 90, 1.7 }, Cracks = { "SlimeSquish", 0.7, 60, 1.6 } } do
+		model:GetAttributeChangedSignal(name):Connect(function()
+			Sfx.at(body.Position, sound[1] :: string, sound[2] :: number, sound[3] :: number, sound[4] :: number)
+		end)
+	end
 	local steam = 0
 	model:GetAttributeChangedSignal("Heat"):Connect(function()
 		local heat = model:GetAttribute("Heat") :: number?
@@ -295,6 +308,32 @@ local function creep(home: Instance)
 end
 
 -- Whoever holds the balloon comes down slowly. Everybody owns their own character, so their own screen does it.
+-- Whoever has the toy car in their arms is driven by it: fast, and only wide turns. Their own screen steers, as with the balloon.
+local heading: Vector3? = nil
+local function steer(dt: number)
+	local player = Players.LocalPlayer
+	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if not humanoid or player:GetAttribute("Carrying") ~= "ToyCar" then
+		heading = nil
+		return
+	end
+	local want = humanoid.MoveDirection
+	if want.Magnitude < 0.1 then
+		heading = nil
+		return
+	end
+	local from = heading or want.Unit
+	local turn = math.acos(math.clamp(from:Dot(want.Unit), -1, 1))
+	local most = Tricks.List.ToyCar.turn * dt
+	if turn > most then
+		local side = if from:Cross(want).Y >= 0 then 1 else -1
+		want = CFrame.Angles(0, side * most, 0):VectorToWorldSpace(from)
+	end
+	heading = want.Unit
+	player:Move(heading :: Vector3, false)
+end
+RunService:BindToRenderStep("ToyCarSteer", Enum.RenderPriority.Input.Value + 1, steer)
+
 local function float()
 	local player = Players.LocalPlayer
 	local root = player.Character and player.Character.PrimaryPart

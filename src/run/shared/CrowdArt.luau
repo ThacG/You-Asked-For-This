@@ -217,6 +217,34 @@ return {
 		style = { warn = 1, arms = 0, bend = 0, hunch = 0, loll = 0, limp = 0, lunge = 1, stride = 0 },
 		sounds = { Idle = { "GhostWail", 0.3, 90 } },
 	},
+	Octopus = { -- stand-in until it has a model
+		rig = "Person", pace = 0.6, order = { "Body", "Head", "ArmL", "ArmR", "LegL", "LegR" },
+		joints = { Body = { at = V(0, 1.2, 0) }, Head = { parent = "Body", at = V(0, 2.4, 0) }, ArmL = { at = V(1.4, 1.4, 0) }, ArmR = { at = V(-1.4, 1.4, 0) }, LegL = { at = V(0.8, 1, 0) }, LegR = { at = V(-0.8, 1, 0) } },
+		plain = {
+			Body = { one(0, 1.6, 0, 2.6, 1.6, 2.6, "B0439B") },
+			Head = { one(0, 3.6, 0, 3, 2.4, 3, "B0439B"), one(0.6, 3.6, 1.5, 0.6, 0.6, 0.2, "F4F9FF"), one(-0.6, 3.6, 1.5, 0.6, 0.6, 0.2, "F4F9FF") },
+			ArmL = { one(2.2, 1.1, 0.6, 2.6, 0.6, 0.6, "B0439B") }, ArmR = { one(-2.2, 1.1, 0.6, 2.6, 0.6, 0.6, "B0439B") },
+			LegL = { one(1.4, 0.4, -0.8, 0.7, 0.8, 2.4, "8A347A") }, LegR = { one(-1.4, 0.4, -0.8, 0.7, 0.8, 2.4, "8A347A") },
+		},
+		style = { warn = 0.9, arms = -1.2, bend = 0, hunch = 0, loll = 0.2, limp = 0, lunge = 1, stride = 0.3 },
+		sounds = { Attack = { "SlimeSquish", 0.7, 90 }, Startle = { "DoubleGiggle", 0.6, 80 }, Idle = { "WizardMumble", 0.2, 45 } },
+	},
+	Frog = { -- stand-in until it has a model. CreatureController draws the line of its tongue.
+		rig = "Person", pace = 1, order = { "Body", "Head", "LegL", "LegR" },
+		joints = { Body = { at = V(0, 1, 0) }, Head = { parent = "Body", at = V(0, 2, 0) }, LegL = { at = V(1.2, 0.8, 0) }, LegR = { at = V(-1.2, 0.8, 0) } },
+		plain = {
+			Body = { one(0, 1.3, 0, 2.6, 1.8, 2.8, "4FA64F"), one(0, 1, 1.45, 1.8, 1, 0.2, "D9E88A") },
+			Head = { one(0, 2.7, 0.4, 2.6, 1.2, 2, "4FA64F"), one(0.8, 3.5, 0.6, 0.7, 0.7, 0.7, "F4F9FF"), one(-0.8, 3.5, 0.6, 0.7, 0.7, 0.7, "F4F9FF") },
+			LegL = { one(1.6, 0.4, -0.2, 0.9, 0.8, 2.4, "3D853D") }, LegR = { one(-1.6, 0.4, -0.2, 0.9, 0.8, 2.4, "3D853D") },
+		},
+		style = { warn = 1, arms = 0, bend = -0.3, hunch = 0.2, loll = 0, limp = 0, lunge = 0.8, stride = 0.8 },
+		sounds = { Attack = { "SlimeSquish", 0.8, 100 }, Idle = { "GooseHonk", 0.2, 45 } },
+	},
+	Grandma = { -- stand-in until it has a model
+		rig = "Person", pace = 0.55, joints = PERSON, order = LIMBS, plain = figure("7A4BC0", "E3A982", "5A5A6A"),
+		style = { warn = 1, arms = -0.3, bend = 0.1, hunch = 0.35, loll = 0.1, limp = 0.1, lunge = 0.8, stride = 0.3 },
+		sounds = { Ask = { "WizardMumble", 0.5, 60 }, Tut = { "WizardMumble", 0.4, 50 }, Attack = { "FurnitureCrash", 0.6, 80 }, Idle = { "WizardMumble", 0.2, 40 } },
+	},
 	Snowman = { -- stand-in until it has a model. Three balls of snow, the bottom one rolls, see CreatureController.
 		rig = "Person", pace = 0.45, shy = true, order = { "Ball", "Body", "Head", "ArmL", "ArmR" },
 		joints = {

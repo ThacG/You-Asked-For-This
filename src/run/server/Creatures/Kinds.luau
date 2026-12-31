@@ -212,6 +212,18 @@ Kinds.List = {
 		body = 4, sight = 30, crouched = 20, view = 180, close = 6, roam = 10, run = 10, notice = 1, patience = 1, peace = 1, push = 40, twist = 3,
 		own = "Whirl", deaf = true, attack = { way = "Whirl", reach = 1, warn = 1, jaw = 1, rest = 1, why = "Whirled" },
 	},
+	Octopus = {
+		body = 4, sight = 40, crouched = 26, view = 180, close = 8, roam = 7, run = 9, notice = 0, patience = 1, peace = 1, push = 40, twist = 3,
+		own = "Octopus", attack = { way = "Reach", reach = 26, warn = 0.9, jaw = 1, rest = 2, why = "Tentacled" },
+	},
+	Frog = {
+		body = 3, sight = 60, crouched = 34, view = 130, close = 8, roam = 9, run = 17, notice = 0, patience = 1, peace = 1, push = 120, twist = 9,
+		own = "Frog", attack = { way = "Tongue", reach = 24, warn = 1, jaw = 2.2, rest = 3.5, why = "Tongued" },
+	},
+	Grandma = {
+		body = 3, sight = 50, crouched = 30, view = 180, close = 8, roam = 5, run = 8.5, notice = 1, patience = 1, peace = 1, push = 30, twist = 3,
+		own = "Granny", deaf = true, attack = { way = "Handbag", reach = 7, warn = 1, jaw = 4, rest = 2, why = "Handbagged" },
+	},
 } :: { [string]: Kind }
 
 -- What a hit costs. slow: seconds in which you are slower.
@@ -223,6 +235,7 @@ Kinds.Hurts = {
 	Detained = { 0 }, Pecked = { 22, slow = 1.5 }, -- detention costs time, not health
 	Snowballed = { 24, slow = 1.5 }, Loafed = { 0 }, Pawed = { 8 },
 	Crumbed = { 30 }, Laced = { 0 }, Whirled = { 0 }, -- laces cost time, not health
+	Tentacled = { 0 }, Tongued = { 10, slow = 2.5 }, Handbagged = { 6 },
 } :: { [string]: { [any]: number } }
 Kinds.Slow = 0.6 -- of your usual speed
 Kinds.Frog = { lasts = 7, size = 0.5, legs = 0.9 } -- what a flask turns you into
@@ -254,6 +267,14 @@ Kinds.Lace = { help = 2, reach = 7, alone = 6, most = 30, door = 30 }
 -- The tornado. reach, small: how close, outside and indoors. flies: seconds in the air. safe: seconds in which nothing is taken twice.
 -- home: never around the capsule. extra: how much further from it the thing to catch may land. apart: it moves things at least this far.
 Kinds.Whirl = { reach = 7, small = 3.5, flies = 3, safe = 12, home = 40, extra = 60, apart = 25, high = 9, indoors = 0.45 }
+-- The octopus. arms: things it can hold. loud, startle: a noise this loud, this close, makes it drop everything. again: seconds until the same
+-- person is robbed again. door: nothing is taken this close to the capsule.
+Kinds.Octopus = { arms = 6, loud = 50, startle = 18, sulk = 8, rest = 2, again = 6, door = 34 }
+-- The frog's tongue and hops. beat: seconds from hop to hop, air: share of it in the air. wet: how much faster in water.
+Kinds.Tongue = { beat = 1.1, air = 0.5, high = 3, wet = 2, door = 34 }
+-- Grandma. asking: how close she asks, far: how far away counts as walking off, running: studs a second that count as running past.
+-- arm: her pace on an arm. seat: how close to a seat. stool: after this many studs she unfolds her own. patience: times she is ignored.
+Kinds.Granny = { asking = 7, asks = 5, far = 13, running = 18, lost = 22, arm = 10, seat = 5, stool = 60, knits = 60, heals = 25, patience = 3, sulk = 5, door = 34 }
 Kinds.Still = 4 -- slower than this, and bees think you are a flower
 Kinds.Orb = { pace = 14.6, deeper = 0.5, turn = 1.5, lasts = 5.5, daze = 5 } -- the wizard's ball of magic. daze: how long he is out when it comes back to him
 Kinds.Cage = { half = 0.6, closes = 2.3, room = 5 } -- half: of the gap in the ring, as an angle. room: how much free ground has to be behind the gap
