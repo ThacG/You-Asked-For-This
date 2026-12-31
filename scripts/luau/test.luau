@@ -593,7 +593,8 @@ local function theatre(studio: boolean): any
 		table.insert(here.mail, { to = player, from = self.Name, ... })
 	end
 	function methods:GetPivot(): any
-		return self.CFrame
+		local root = self:FindFirstChild("HumanoidRootPart")
+		return (root or self).CFrame
 	end
 	function methods:PivotTo(at: any)
 		local root = self:FindFirstChild("HumanoidRootPart") or self

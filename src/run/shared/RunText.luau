@@ -59,6 +59,9 @@ RunText.Twists = { -- short is for the line under the clock, which holds about 3
 	Earthquake = { name = "EARTHQUAKE", tip = "Rumbling? Crouch or stand in a doorway.", short = "Crouch when it rumbles." },
 	Gold = { name = "GOLD TOUCH", tip = "Gold is worth more. And it is heavy.", short = "Gold loot slows you down." },
 	Dance = { name = "DANCE", tip = "When the song plays, keep on moving.", short = "Do not stop dancing." },
+	Lag = { name = "LAG", tip = "A stutter puts you 4 seconds back.", short = "Lag takes you back." },
+	TrafficLight = { name = "TRAFFIC LIGHT", tip = "Red means stand still. Yellow warns.", short = "Red means stop." },
+	Sneeze = { name = "SNEEZE", tip = "Feel a tickle? Turn away from the crew.", short = "Turn away to sneeze." },
 }
 
 -- The sign while something happens to your own body.
@@ -72,6 +75,8 @@ RunText.Signals = {
 	Swap = { Warn = "TRADING PLACES", On = "SWAP" },
 	Earthquake = { Warn = "IT RUMBLES. CROUCH.", On = "EARTHQUAKE" },
 	Dance = { Warn = "A SONG IS COMING", On = "KEEP MOVING" },
+	Lag = { Warn = "IT STUTTERS", On = "LAG" },
+	TrafficLight = { Warn = "YELLOW. SLOW DOWN.", On = "RED. STAND STILL." },
 } :: { [string]: { [string]: string } }
 
 -- When something had to be made to fit the place. Outside keeps its full size.
@@ -202,6 +207,11 @@ RunText.Notices = {
 	LuckyCall = { "IT CALLS", "Everything heard that.", "danger" },
 	LuckyGlue = { "STICKY", "Your feet are glued for a moment.", "warn" },
 	LuckyOpen = { "IT OPENS", "A little something on top.", "good" },
+	Lagged = { "LAG", "Where were you just now?", "warn" },
+	RedHonk = { "HONK", "That was a red light.", "danger" },
+	Tickle = { "AH... AH...", "Turn away from the crew.", "warn" },
+	Sneezed = { "CHOO", "Bless you.", "info" },
+	Blown = { "SNEEZED AT", "Right in front of it.", "info" },
 	Stuck = { "IT WILL NOT FIT", "Close the umbrella at the door.", "warn" },
 	Draught = { "A DRAUGHT", "The umbrella pulls.", "info" },
 	Shaded = { "BOINK", "The umbrella took it.", "good" },

@@ -12,6 +12,9 @@ return function(theatre: any): string
 	local base = "src/run/server/"
 	local V, CF = here.Vector3, here.CFrame
 	local told, noises, bows, wants = {} :: { any }, {} :: { any }, 0, 0
+	local pins, moves, tumbles = {} :: { number }, {} :: { any }, 0
+	local hunters: { any } = {}
+	local lying: { any } = {}
 	here.stand(base .. "Services/CapsuleService.luau", { Threshold = CF.new(0, 0, 0), Contains = function(at)
 		return at.Z < 0
 	end, Home = function(at)
@@ -21,7 +24,11 @@ return function(theatre: any): string
 		return 0
 	end })
 	here.stand(base .. "Services/CreatureService.luau", { Wards = {}, Hunters = function()
-		return {}
+		return hunters
+	end, Tumble = function()
+		tumbles += 1
+	end, Pin = function(seconds)
+		table.insert(pins, seconds)
 	end, Look = function()
 		return nil
 	end, Confine = function() end, Noise = function(_, _, loud)
@@ -35,12 +42,19 @@ return function(theatre: any): string
 	end })
 	here.stand(base .. "Services/StorageService.luau", { Held = function()
 		return nil
+	end, Lying = function()
+		return lying
+	end, Return = function(id, at)
+		table.insert(moves, { id = id, at = at })
 	end })
+	here.stand(base .. "Ledger.luau", {})
 	here.stand(base .. "Services/StateService.luau", { Tell = function(player, why)
 		table.insert(told, `{player.Name} {why}`)
 	end })
-	for _, name in { "StrikeService", "SmashService" } do
-		here.stand(base .. `Services/{name}.luau`, { Load = function() end, Unload = function() end, Step = function() end, Watch = function() end, Breach = function() end })
+	for _, name in { "StrikeService", "SmashService", "AilmentService" } do
+		here.stand(base .. `Services/{name}.luau`, { Load = function() end, Unload = function() end, Step = function() end, Watch = function() end, Breach = function() end, Legs = function()
+			return 1
+		end })
 	end
 	local ann = here.join(1, "Ann", V.new(0, 3, 60))
 	local ben = here.join(2, "Ben", V.new(6, 3, 60))
@@ -128,6 +142,86 @@ return function(theatre: any): string
 	check("and then the first may again", Tricks.Lift(ann) == false and ben:GetAttribute("King") == true)
 	Tricks.Unload()
 	check("nothing of it is left behind", not ben:GetAttribute("King") and not ann:GetAttribute("Glide"))
+
+	-- The three problems.
+	local state = here.make("Configuration", "RunState", here.replicated)
+	for _, who in { ann, ben } do
+		who.Character.GetScale = function()
+			return 1
+		end
+	end
+	local Trouble = here.load(base .. "Services/ProblemService.luau")
+	local root = ann.Character.PrimaryPart
+	local function put(who: any, x: number, z: number)
+		who.Character:PivotTo(CF.new(x, 3, z))
+		who.Character.PrimaryPart.CFrame = CF.new(x, 3, z)
+	end
+	local time_ = 1000
+	local function pass(seconds: number, each: (() -> ())?)
+		for _ = 1, math.round(seconds * 10) do
+			time_ += 0.1
+			here.run(0.1)
+			if each then
+				each()
+			end
+			Trouble.Step(time_)
+		end
+	end
+	local function start(twist: string)
+		Trouble.Load(map, { twists = { twist }, seed = 3 }, {})
+		Trouble.Open(time_)
+		table.clear(told)
+	end
+
+	local hunter = { mind = { x = 10, z = 50, mode = "Chase", way = {}, step = 1 } }
+	hunters = { { hunter = hunter } }
+	put(ann, 0, 40)
+	put(ben, 5, 40)
+	start("Lag")
+	pass(17)
+	put(ann, 0, 90)
+	put(ben, 5, -5) -- aboard
+	hunter.mind.x = 30
+	pass(6)
+	check("lag takes back the last moment", said("Ann Lagged") == 1 and ann.Character:GetPivot().Position.Z == 40)
+	check("monsters too", hunter.mind.x == 10)
+	check("but never anybody out of the capsule", said("Ben Lagged") == 0 and ben.Character:GetPivot().Position.Z == -5)
+	ann:SetAttribute("Swallowed", true)
+	put(ann, 0, 40)
+	pass(30)
+	put(ann, 0, 90)
+	pass(8)
+	check("whoever is held stays", ann.Character:GetPivot().Position.Z == 90)
+	ann:SetAttribute("Swallowed", nil)
+	Trouble.Unload()
+
+	hunters = {}
+	put(ann, 0, 40)
+	put(ben, 5, 40)
+	ann.Character.PrimaryPart.AssemblyLinearVelocity = V.new(10, 0, 0)
+	start("TrafficLight")
+	pass(45)
+	local reds = said("Ann RedHonk")
+	check("moving in red is honked at, once in each red", reds >= 1 and reds <= 3 and #pins == reds)
+	check("standing still is not", said("Ben RedHonk") == 0)
+	ann.Character.PrimaryPart.AssemblyLinearVelocity = V.zero
+	Trouble.Unload()
+
+	put(ben, 0, 46)
+	ann.Character.PrimaryPart.CFrame = CF.lookAt(V.new(0, 3, 40), V.new(0, 3, 50))
+	ann.Character:PivotTo(ann.Character.PrimaryPart.CFrame)
+	lying = { { id = 4, position = V.new(0, 1, 44), heavy = false }, { id = 5, position = V.new(0, 1, 30), heavy = false } }
+	start("Sneeze")
+	pass(17)
+	check("nobody sneezes at once", said("Tickle") == 0)
+	pass(2)
+	check("first a tickle", said("Ann Tickle") == 1 and said("Ann Sneezed") == 0)
+	pass(2)
+	check("then a sneeze, one after the other", said("Ann Sneezed") == 1 and said("Ben Sneezed") == 0)
+	check("what lies in front flies, what lies behind stays", #moves >= 1 and moves[1].id == 4 and #moves == 1)
+	check("and small monsters tumble", tumbles == 1)
+	Trouble.Unload()
+	check("no tickle left", not ann:GetAttribute("Tickle"))
 
 	return (if #failed > 0 then "FAILED " .. table.concat(failed, "\nFAILED ") .. "\n" else "") .. `{checks - #failed} passed, {#failed} failed`
 end

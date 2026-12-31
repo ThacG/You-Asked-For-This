@@ -334,6 +334,18 @@ function CreatureService.Want(id: number, x: number, z: number, far: number)
 	end
 end
 
+-- A sneeze: whatever small stands where hit says so tumbles over and lies there.
+function CreatureService.Tumble(hit: (number, number) -> boolean, seconds: number)
+	for _, one in if scene then scene.hunters else {} do
+		local mind = one.mind
+		if (mind.power or 0) <= 1 and not mind.big and hit(mind.x, mind.z) then
+			mind.pinned = math.max(mind.pinned or 0, (scene :: Scene).now + seconds)
+			Brain.stop(mind)
+			voice(one, "Startle")
+		end
+	end
+end
+
 -- Everything that hunts stands still for this long: a song, or gold.
 function CreatureService.Pin(seconds: number, hunter: any?)
 	if not scene then

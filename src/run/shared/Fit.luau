@@ -158,6 +158,9 @@ Fit.Rows = {
 		Earthquake = { needs = "Ground" },
 		Gold = {},
 		Dance = { clash = { "Freeze" } },
+		Lag = { clash = { "Swap" } },
+		TrafficLight = { clash = { "Freeze", "Dance" } }, -- one of them says stop at a time
+		Sneeze = {},
 	},
 } :: Rows
 

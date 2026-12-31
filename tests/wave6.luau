@@ -237,7 +237,50 @@ return function(Layout: any, creatures: any, shared: any): string
 		end
 	end
 
-	for _, test in { crocodile, santa, rats, things, words } do
+	local function problems()
+		local Problems = shared.Problems
+		local lag = Problems.Kinds.Lag.wave
+		check("every 35 seconds, 4 seconds back", lag.every == 35 and Problems.Lag.back == 4 and lag.warn == 1)
+		local list: { any } = {}
+		for i = 0, 100 do
+			Problems.remember(list, i / 10, i / 10)
+		end
+		local then_ = Problems.recall(list, 10 - 4)
+		check("where it was four seconds ago", then_ and then_ <= 6 and then_ > 5.6)
+		check("nothing older is kept", #list <= 32 and Problems.recall(list, 1) == nil)
+		for seed = 1, 4 do
+			local greens, step, since, last = {} :: { number }, "Calm", 0, 0
+			while since < 200 do
+				since += 0.1
+				local now = Problems.wave("TrafficLight", seed, since)
+				if now.step ~= step then
+					if step == "Calm" then
+						table.insert(greens, since - last)
+					elseif step == "Warn" then
+						check(`light {seed}: red after yellow`, now.step == "On")
+					else
+						last = since
+					end
+					step = now.step
+				end
+			end
+			local fine = #greens > 5
+			for _, long in greens do
+				fine = fine and long > 11.8 and long < 20.3
+			end
+			check(`light {seed}: green for 12 to 20 seconds`, fine)
+		end
+		check("yellow for 2, red for 4", Problems.Kinds.TrafficLight.wave.warn == 2 and Problems.Kinds.TrafficLight.wave.lasts == 4)
+		check("in front only", Problems.ahead(0, 0, 0, 1, 0, 6) and not Problems.ahead(0, 0, 0, 1, 0, -6) and not Problems.ahead(0, 0, 0, 1, 0, 30))
+		for word, id in { lag = "Lag", glitch = "Lag", wifi = "Lag", loading = "Lag", trafficlight = "TrafficLight", redlight = "TrafficLight", greenlight = "TrafficLight", stop = "TrafficLight", sneeze = "Sneeze", flu = "Sneeze", cold = "Sneeze", allergy = "Sneeze", pepper = "Sneeze" } do
+			check(`{word} is {id}`, shared.Blanks.match("Twist", word) == id)
+		end
+		for _, id in { "Lag", "TrafficLight", "Sneeze" } do
+			check(`{id} is a problem`, table.find(shared.Contract.twists, id) and shared.RunText.Twists[id] and Problems.Kinds[id] and shared.Fit.Rows.Problems[id])
+		end
+	end
+
+	for _, test in { crocodile, santa, rats, things, problems, words } do
 		test()
 	end
 	return (if #failed > 0 then "FAILED " .. table.concat(failed, "\nFAILED ") .. "\n" else "") .. `{checks - #failed} passed, {#failed} failed`
