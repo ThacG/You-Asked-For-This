@@ -28,9 +28,9 @@ Soils.List = {
 	GraveEarth = { slot = 41, base = Enum.Material.Mud, variant = "GraveEarth", plain = Enum.Material.Ground, color = "6A5240", tint = "FFFFFF" },
 	Courtyard = { slot = 42, base = Enum.Material.Cobblestone, variant = "Courtyard", plain = Enum.Material.Cobblestone, color = "7C746E", tint = "FFFFFF" },
 	TownSquare = { slot = 43, base = Enum.Material.Pavement, variant = "TownSquare", plain = Enum.Material.Pavement, color = "8A817C", tint = "FFFFFF" },
-	FarmMeadow = { slot = 44, base = Enum.Material.Grass, variant = "FarmMeadow", plain = Enum.Material.Grass, color = "8C9A4A", tint = "FFFFFF" },
-	CornEarth = { slot = 45, base = Enum.Material.Ground, variant = "CornEarth", plain = Enum.Material.Ground, color = "8A6A42", tint = "FFFFFF" },
-	FarmTrack = { slot = 46, base = Enum.Material.Mud, variant = "FarmTrack", plain = Enum.Material.Ground, color = "A8814F", tint = "FFFFFF" },
+	FarmMeadow = { slot = 46, base = Enum.Material.Grass, variant = "FarmMeadow", plain = Enum.Material.Grass, color = "8C9A4A", tint = "FFFFFF" },
+	CornEarth = { slot = 47, base = Enum.Material.Ground, variant = "CornEarth", plain = Enum.Material.Ground, color = "8A6A42", tint = "FFFFFF" },
+	FarmTrack = { slot = 48, base = Enum.Material.Mud, variant = "FarmTrack", plain = Enum.Material.Ground, color = "A8814F", tint = "FFFFFF" },
 } :: { [string]: Soil }
 
 -- Which soil lies where. rest: everywhere else. zones: by the kind of room. path: the worn way from the capsule to the safe buildings.
