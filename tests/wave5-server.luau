@@ -92,7 +92,7 @@ return function(theatre: any): string
 	go(6.8, ann)
 	check("six seconds are fine", drops == 0)
 	go(0.5, ann)
-	check("after seven it has to go", drops == 1 and table.find(told, "Ann TooHot"))
+	check("after seven it has to go", drops == 1 and table.find(told, "Ann HotPotato"))
 	check("nobody takes it while it cools", not Tricks.Lift(ann))
 	go(4.2, nil)
 	check("cool again", Tricks.Lift(ann))
