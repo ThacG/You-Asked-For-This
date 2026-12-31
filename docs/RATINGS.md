@@ -23,9 +23,9 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 234 | 7.7 | 128 | 21 | 4 |
+| [Sounds](#sounds) | 234 | 7.7 | 131 | 18 | 4 |
 | [Music](#music) | 26 | 8.0 | 25 | 0 | 0 |
-| [Concept art](#concept-art) | 114 | 8.9 | 114 | 0 | 0 |
+| [Concept art](#concept-art) | 129 | 8.9 | 129 | 0 | 0 |
 
 ## Make these again first
 
@@ -34,7 +34,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | Mark | What | What is weak |
 | ---: | --- | --- |
 | **4.2** | Room Museum (sounds) | Astra: remove regular pulses, establish cavernous reverberation |
-| **4.5** | Gate Slam (sounds) | Astra: precede massive ground impact with descending chains and grinding iron |
 | **4.6** | Spider Land (sounds) | Astra: precede with falling rush, follow with staggered leg impacts |
 | **4.8** | Passage Whoosh (sounds) | Astra: add sustained stone grinding, grit and dusty exhalation |
 | **4.8** | Room (sounds) | Astra: add indoor reflections, computer fans and occasional desk ticks |
@@ -51,9 +50,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **5.8** | Snow Roll (sounds) | Astra: build accelerating snowy compression and growing mass |
 | **5.8** | Stapler (sounds) | Astra: enlarge spring tension and housing resonance |
 | **5.9** | Bear Roar (sounds) | Astra: build into an explosive, deeper open-mouth roar |
-| **5.9** | Cannon Fire (sounds) | Astra: add a cheeky cork-like launch pop and brighter report |
 | **5.9** | Orb Hum (sounds) | Astra: animate the hum with beating harmonics and airborne shimmer |
-| **5.9** | Zombie Spot (sounds) | Astra: turn the rounded groan into a piercing alarm scream |
 
 ## Places
 
@@ -689,7 +686,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **4.2** | Room Museum | Astra: remove regular pulses, establish cavernous reverberation | Astra |
-| **4.5** | Gate Slam | Astra: precede massive ground impact with descending chains and grinding iron | Astra |
 | **4.6** | Spider Land | Astra: precede with falling rush, follow with staggered leg impacts | Astra |
 | **4.8** | Passage Whoosh | Astra: add sustained stone grinding, grit and dusty exhalation | Astra |
 | **4.8** | Room | Astra: add indoor reflections, computer fans and occasional desk ticks | Astra |
@@ -706,9 +702,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **5.8** | Snow Roll | Astra: build accelerating snowy compression and growing mass | Astra |
 | **5.8** | Stapler | Astra: enlarge spring tension and housing resonance | Astra |
 | **5.9** | Bear Roar | Astra: build into an explosive, deeper open-mouth roar | Astra |
-| **5.9** | Cannon Fire | Astra: add a cheeky cork-like launch pop and brighter report | Astra |
 | **5.9** | Orb Hum | Astra: animate the hum with beating harmonics and airborne shimmer | Astra |
-| **5.9** | Zombie Spot | Astra: turn the rounded groan into a piercing alarm scream | Astra |
 | **6** | Problem Lava | Astra: thicken bubbling, add sustained sizzling and subterranean rumble | Astra |
 | **6.1** | Smash Pots | Astra: replace bright ringing with chunky ceramic impacts | Astra |
 | **6.2** | Penguin Honk | Astra: introduce penguin braying resonance and less human laughter cadence | Astra |
@@ -795,7 +789,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Closing Prison | nobody has judged it yet | computer |
 | **–** | Closing Station | nobody has judged it yet | computer |
 
-<details><summary>128 sounds that are good enough</summary>
+<details><summary>131 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -837,12 +831,14 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Storm Siren | Astra: convincing vintage rising wail | Astra |
 | **8.1** | Vampire Hiss | Astra: menacing throat texture | Astra |
 | **8.1** | Wizard Cast | Astra: forceful rushing discharge | Astra |
+| **8.1** | Zombie Spot | Astra: expressive rising howl and ragged release | Astra |
 | **8.2** | Cat Caught | Astra: expressive nasal complaint | Astra |
 | **8.2** | Closing Candyland | Astra: charming deceleration | Astra |
 | **8.2** | Dinosaur Breath | Astra: immense rumble and saliva detail | Astra |
 | **8.2** | Dinosaur Grunt 2 | Astra: excellent descending guttural resonance | Astra |
 | **8.2** | Dinosaur Munch | Astra: convincing wet resistance and vocal weight | Astra |
 | **8.2** | Double Giggle | Astra: funny low-register twist | Astra |
+| **8.2** | Gate Slam | Astra: convincing scrape, crash and chain resonance | Astra |
 | **8.2** | Kaiju Roar | Astra: cavernous growl and distant decay | Astra |
 | **8.2** | Machine Wake | Astra: charming mechanical sequence | Astra |
 | **8.2** | Pig Oink | Astra: distinct nasal texture and relaxed spacing | Astra |
@@ -881,6 +877,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Bees Buzz | Astra: convincing overlapping wing pitches | Astra |
 | **8.5** | Call Bell | Astra: bright unmistakable resonance | Astra |
 | **8.5** | Camera Shutter | Astra: crisp paired mechanical transients | Astra |
+| **8.5** | Cannon Fire | Astra: excellent comic whistle | Astra |
 | **8.5** | Cat Purr | Astra: believable breathing cycles and chest vibration | Astra |
 | **8.5** | Chicken Pant | Astra: hilarious exhausted finish | Astra |
 | **8.5** | Closing School | Astra: convincing rapid metallic strikes | Astra |
@@ -1047,12 +1044,18 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Graveyard A](../assets/previews/Concept_Graveyard_A.png) | the workers hold burning torches, the crew has electric ones | gate |
 | **9** | [Graveyard Models 1](../assets/previews/Concept_Graveyard_Models1.png) | grass and leaves grow round every model, keep those as separate small pieces | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
+| **9** | [Monsters 7 A](../assets/previews/Concept_Monsters7_A.png) | fur of the rat and trim of Santa have to become chunky tufts | gate |
+| **9** | [Offices A](../assets/previews/Concept_Offices_A.png) | violet is stronger than in the lobby; two storeys need a wide stair for the camera | gate |
+| **9** | [Underwater A](../assets/previews/Concept_Underwater_A.png) | very many corals, build few kinds and repeat them; light on the sand by texture | gate |
+| **9.1** | [Boss B](../assets/previews/Concept_Boss_B.png) | an angry moustached manager is the more common idea | gate |
+| **9.1** | [Boss C](../assets/previews/Concept_Boss_C.png) | more realistic wood than the rest of the lobby | gate |
 | **9.1** | [Castle Models 1](../assets/previews/Concept_Castle_Models1.png) | Stones and ivy are very fine, so the stones belong on a texture and the ivy in a few clumps | gate |
 | **9.1** | [Circus Models 1](../assets/previews/Concept_Circus_Models1.png) | the grin of the clown car is a little creepy, so it gets a plain friendly smile | gate |
 | **9.1** | [Monsters 3 A](../assets/previews/Concept_Monsters3_A.png) | The fingers of the teacher are finer than our people can have. The scarecrow stands on air beside its pole. | gate |
 | **9.1** | [Museum Models 1](../assets/previews/Concept_Museum_Models1.png) | the brass plates would be too small to read, so they stay blank | gate |
 | **9.1** | [Targets 2 A](../assets/previews/Concept_Targets2_A.png) | The shoes of the football have three stripes like a brand, so the model gets plain shoes. The string of the balloon is too thin to build. | gate |
 | **9.1** | [Traps Models 1](../assets/previews/Concept_Traps_Models1.png) | the clip is half open and not flat | gate |
+| **9.2** | [Boss A](../assets/previews/Concept_Boss_A.png) | the phone receiver changes sides between the views; soft fuzz has to become clean tufts | gate |
 | **9.2** | [Castle A](../assets/previews/Concept_Castle_A.png) | The keep and the ring wall need reusable stone modules, or the triangles run away | gate |
 | **9.2** | [Cavern Models 1](../assets/previews/Concept_Cavern_Models1.png) | crates stand beside the booth, build them as loose props | gate |
 | **9.2** | [Cavern Models 2](../assets/previews/Concept_Cavern_Models2.png) | The front rail of the lift is missing on one side only | gate |
@@ -1063,19 +1066,28 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [Loading Lobby](../assets/previews/Concept_Loading_Lobby.jpg) | the lunchbox looks smaller than the crew needs | gate |
 | **9.2** | [Monster Brainrot](../assets/previews/Concept_Monster_Brainrot.png) | The flakes of the moustache are finer than 8,000 triangles allow, so make them five or six chunky ones | gate |
 | **9.2** | [Monster Goose](../assets/previews/Concept_Monster_Goose.png) | many small feathers, so they become three thick rows on the body | gate |
+| **9.2** | [Moon A](../assets/previews/Concept_Moon_A.png) | middle of the ground is even, craters have to carry the route | gate |
 | **9.2** | [Museum A](../assets/previews/Concept_Museum_A.png) | Upper floors cannot be walked on in the room system, so the gallery is only for looking at | gate |
 | **9.2** | [Paintings A](../assets/previews/Concept_Paintings_A.png) | Six flat paintings, so nothing to build but frames. | gate |
 | **9.2** | [Panels A](../assets/previews/Concept_Panels_A.jpg) | domes and curled paper need many frames in the game, so they are built flatter; the tall sheet has to be split into three separate screens | gate |
 | **9.2** | [Paper A](../assets/previews/Concept_Paper_A.jpg) | tall sheet, so on a phone it has to become wide; TODAYS without an apostrophe, the game writes TODAY'S | gate |
 | **9.2** | [Props Extra](../assets/previews/Concept_Props_Extra.png) | the straw between the crates is finer than the models can be | gate |
+| **9.2** | [Targets 5 A](../assets/previews/Concept_Targets5_A.png) | the umbrella has no legs, it hops on its hook | gate |
 | **9.2** | [Task Models](../assets/previews/Concept_Task_Models.png) | The jackal lies instead of sitting, which suits the guard posts better. The tools on the board stay flat shapes. | gate |
 | **9.2** | [Task Models 2](../assets/previews/Concept_Task_Models2.png) | the pinata seems to hang from its neck, so the model hangs from a ring in the middle of its back | gate |
+| **9.2** | [Tools A](../assets/previews/Concept_Tools_A.png) | the prism needs its brass frame to read from far | gate |
+| **9.2** | [Tutorial A](../assets/previews/Concept_Tutorial_A.png) | rooms are narrow in the picture, make them wide enough for the camera | gate |
+| **9.2** | [ui/Boss Talk A](../assets/previews/ui/Concept_BossTalk_A.png) | the room behind is a stage instead of the shop corner, only the paper counts | gate |
+| **9.2** | [ui/Index A](../assets/previews/ui/Concept_Index_A.png) | the big die-cut stickers need a white outline the game cannot draw around a model, so a paper card goes behind | gate |
+| **9.2** | [ui/Profile A](../assets/previews/ui/Concept_Profile_A.png) | only one column, so more scrolling | gate |
+| **9.2** | [ui/Stuff A](../assets/previews/ui/Concept_Stuff_A.png) | rarity word shows pink for legendary, the game's legendary is orange; search field has little use on a phone, so it stays small | gate |
 | **9.3** | [Arctic A](../assets/previews/Concept_Arctic_A.png) | the station is a big detailed build and the open water at the back needs a wall of ice in front of it | gate |
 | **9.3** | [Beach Models 2](../assets/previews/Concept_Beach_Models2.png) |  | gate |
 | **9.3** | [Hotel A](../assets/previews/Concept_Hotel_A.png) | The revolving door is seen from above and hides how it is entered. Take the door from the model sheet. The dial's marks must stay without digits | gate |
 | **9.3** | [Hotel Models 1](../assets/previews/Concept_Hotel_Models1.png) | The quilt hangs to the floor, so nobody sees that there is room under the bed. Lift it on both long sides | gate |
 | **9.3** | [Loading Shop](../assets/previews/Concept_Loading_Shop.jpg) |  | gate |
 | **9.3** | [Monsters 5 A](../assets/previews/Concept_Monsters5_A.png) | The wind of the tornado cannot be built as thin see-through rings. Six solid rings that turn at different speeds, and Flare for the dust. The gnome holds the laces in his fist, so the model has them in his left hand | gate |
+| **9.3** | [ui/Awards A](../assets/previews/ui/Concept_Awards_A.png) | four certificates side by side are narrow on a phone | gate |
 | **9.4** | [Arctic Models 1](../assets/previews/Concept_Arctic_Models1.png) | the mammoth fills its block, so the ice needs a clear part of its own in the game | gate |
 | **9.4** | [Circus A](../assets/previews/Concept_Circus_A.png) | The tent is one big landmark, its cloth needs a baked picture and not single folds | gate |
 | **9.4** | [Loading Desert](../assets/previews/Concept_Loading_Desert.jpg) |  | gate |
