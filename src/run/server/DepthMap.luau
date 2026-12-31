@@ -32,6 +32,19 @@ function DepthMap.new(layout: any, plan: any, loot: { Vector3 }, seed: number)
 		for i, r in plan.rooms do
 			add(r.box.x, r.box.z, i)
 		end
+		-- A volcano keeps its tasks on the top terrace, so it needs more places up there than the loot gives.
+		if plan.volcano then
+			for x = -150, 150, 25 do
+				for z = 20, 70, 25 do
+					for i, r in plan.rooms do
+						if math.abs(x - r.box.x) < r.box.w / 2 and math.abs(z - r.box.z) < r.box.d / 2 then
+							add(x, z, i)
+							break
+						end
+					end
+				end
+			end
+		end
 	else
 		for i, p in loot do
 			add(p.X, p.Z, i)

@@ -12,7 +12,7 @@ Treasures.Hints = { Fragile = "Pick up gently", Loud = "Pick up, loudly", Heavy 
 Treasures.Noise = 115
 Treasures.Alarm = 300 -- how far the alarm of the museum carries
 Treasures.Hold = { Checkout = 3, Exam = 5, Roots = 4, Dig = 6, Alarm = 1 } :: { [string]: number }
-Treasures.Beats = { Echo = 2, Pulse = 5, Signal = 8, Encore = 3, Jingle = 6, Heat = 10, Melt = 7, Crack = 2, Watch = 4, Crown = 1 } :: { [string]: number }
+Treasures.Beats = { Echo = 2, Pulse = 5, Signal = 8, Encore = 3, Jingle = 6, Heat = 10, Melt = 7, Crack = 2, Watch = 4, Crown = 1, Spark = 8 } :: { [string]: number }
 Treasures.Broken = 0.4 -- what is left of the value of something fragile
 
 -- What happens to whoever takes the treasure of a place, and what the label says.
@@ -31,7 +31,7 @@ Treasures.Catches = {
 	Museum = { "Alarm", "Sets off the gallery alarm" },
 	Circus = { "Encore", "Laughs whenever you run" },
 	Castle = { "Crown", "Hunters always see the wearer" },
-	Volcano = { "Heat", "Stop to cool it every ten seconds" },
+	Volcano = { "Spark", "It pops like a firework now and then" },
 	Arctic = { "Melt", "Loses value in warm hands" },
 	Desert = { "Heat", "Stop to cool it every ten seconds" },
 	Farm = { "Crack", "Cracks a little when you sprint" },
