@@ -1604,5 +1604,22 @@
    "clean": 9.0
   },
   "stamp": "419540d8d462"
+ },
+ "Concept_Shop_C.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "shelves are four storeys high, the game keeps its low ceiling"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 8.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "724497af9ed5"
  }
 }

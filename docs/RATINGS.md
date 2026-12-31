@@ -17,7 +17,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 20 | 7.8 | 13 | 0 | 0 |
+| [Places](#places) | 20 | 7.9 | 14 | 0 | 0 |
 | [Characters](#characters) | 73 | 8.2 | 71 | 0 | 0 |
 | [Models](#models) | 868 | 7.7 | 455 | 57 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 231 | 8.7 | 220 | 6 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
-| [Concept art](#concept-art) | 92 | 9.0 | 92 | 0 | 0 |
+| [Concept art](#concept-art) | 93 | 9.0 | 93 | 0 | 0 |
 
 ## Make these again first
 
@@ -49,9 +49,9 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **6** | [School](../assets/previews/Place_School.jpg) | clear and tidy, but bare. Few things in each room, and all lockers look new. | first look |
 | **6.5** | [Mansion](../assets/previews/Place_Mansion.jpg) | good wood and wallpaper, too dark to enjoy, no staircase as a landmark | first look |
 | **6.5** | [Station](../assets/previews/Place_Station.jpg) | clean and readable, but no view of space, which is the whole point of a space station | first look |
-| **7** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | the best of the older places: wet floor, red emergency light, full shelves. The outer walls are plain. | first look |
 | **7.5** | [Capsule](../assets/previews/Capsule_Docked.jpg) | full of detail and jokes, and you know it is yours. Metal and paint have no wear yet. | first look |
 | **8** | Hotel | marks of the independent review: flowers, rugs, papers and people of the picture are missing; lift corners square; lamp shades do not glow by themselves | gate |
+| **8.2** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | lower and darker than the picture, the light of the alcoves is weaker | gate |
 | **8.3** | [Backrooms](../assets/previews/Backrooms_Play1.jpg) | the lamps burn white where the picture has them pale yellow; carpet stains repeat every 20 studs | gate |
 | **8.3** | [Museum](../assets/previews/Place_Museum.jpg) | Green wallpaper instead of pale stone with arches, and the openings to the side rooms are plain rectangles without any trim. | gate |
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
@@ -872,6 +872,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Party B Seats](../assets/previews/Concept_Party_B_Seats.jpg) | the door has to be drawn three times, and the cabin once for every kind of capsule | gate |
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
+| **8.8** | [Shop C](../assets/previews/Concept_Shop_C.png) | shelves are four storeys high, the game keeps its low ceiling | gate |
 | **8.8** | [Storage A](../assets/previews/Concept_Storage_A.png) | empty locker slots show a hand, a shelf outline would fit better | gate |
 | **8.8** | [ui/Party C2 Avatars](../assets/previews/ui/Concept_Party_C2_Avatars.png) | person 3 stands closer than the others | gate |
 | **8.9** | [Backrooms D](../assets/previews/Concept_Backrooms_D.png) | no furniture in it, which the game has from the older pictures | gate |

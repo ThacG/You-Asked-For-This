@@ -24,7 +24,8 @@ Ten places were built before there was a quality gate. They got 5.5 to 7 because
 | 8 | School | 6 | Older picture | See four halls |
 | 9 | Hospital | 6 | Older picture | See four halls |
 | 10 | Backrooms | **8.3, done** | Concept_Backrooms_D | New wallpaper, carpet tiles and ceiling, rows of glowing panels. The live game keeps the old surfaces until the new ones are uploaded |
-| 11 | Supermarket, capsule | 7, 7.5 | Older pictures | Outer walls of the shop, wear on metal and paint in the capsule |
+| 11 | Supermarket, done | 8.2 | Concept_Shop_C | Every department has painted walls with its goods and tiles below. The live game keeps the steel walls until the pictures are uploaded |
+| 12 | Capsule | 7.5 | Older pictures | Wear on metal and paint |
 
 ## City in detail
 

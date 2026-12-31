@@ -57,6 +57,18 @@ local function cover(on: BasePart, surface: string, color: Color3, faces: { Enum
 	end
 end
 
+-- One wall per department: steel, a painted band with its goods, tiles. Until those pictures are uploaded the live game keeps the bare steel.
+local PAINTED = { Entrance = "Front", Checkouts = "Front", Aisles = "Front", Produce = "Produce", Freezers = "Cold", WalkIn = "Cold", Bakery = "Bakery", Butcher = "Meat", Warehouse = "Store", Dock = "Store" } :: { [string]: string }
+local function paint(on: BasePart, room: Layout.Room?, face: Enum.NormalId)
+	local file = room and `PlaceSurfaceShop{PAINTED[room.kind] or "Staff"}.png`
+	if not file or not Art.known(file) then
+		cover(on, "Panel", WALLS, { face })
+		return
+	end
+	local art = Instance.new("Texture")
+	art.Name, art.Texture, art.Face, art.StudsPerTileU, art.StudsPerTileV, art.Parent = "Paint", Art.of(file), face, 16, HIGH, on
+end
+
 local function title(room: Layout.Room): string -- a find brings its own name. The map on the wall does not know about it.
 	return (room :: any).name or Layout.Kinds[room.kind].name
 end
@@ -178,7 +190,7 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 				local state = if room.kind == "Entrance" then "Exit" elseif roll < 0.5 * working or (room.kind == "Checkouts" and column == 1) then "On" elseif roll < 0.68 * working then "Flicker" else "Dead"
 				local lamp = block(places[room.id], "Lamp", Vector3.new(9, 0.5, 2.2), Vector3.new(x, 18.6, z), color, { Material = Enum.Material.Neon, CanCollide = false, CastShadow = false })
 				local light = Instance.new("SurfaceLight")
-				light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows = Enum.NormalId.Bottom, 34, 125, if state == "Exit" then 1 else 1.5, lamp.Color, false
+				light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows = Enum.NormalId.Bottom, 42, 160, if state == "Exit" then 1 else 1.5, lamp.Color, false
 				light.Parent = lamp
 				lamp:SetAttribute("State", state)
 				CollectionService:AddTag(lamp, "ShopLamp")
@@ -208,9 +220,42 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		block(shell, "Beacon", Vector3.new(3, 240, 3), Vector3.new(0, 140, -niche.d / 2), MINT, { Material = Enum.Material.Neon, Transparency = 0.35, CanCollide = false, CanQuery = false, CastShadow = false })
 	end
 
-	for _, wall in plan.walls do
+	local function roomBy(x: number, z: number): Layout.Room?
+		for _, room in plan.rooms do
+			if math.abs(x - room.box.x) < room.box.w / 2 and math.abs(z - room.box.z) < room.box.d / 2 then
+				return room
+			end
+		end
+		return nil
+	end
+	for _, wall in plan.walls do -- cut where a new room begins on either side, so every side shows its own department
 		local alongX = wall.w > wall.d
-		cover(block(shell, "Wall", Vector3.new(wall.w, HIGH, wall.d), Vector3.new(wall.x, HIGH / 2 - 0.1, wall.z), WALLS), "Panel", WALLS, if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right })
+		local middle, long = if alongX then wall.x else wall.z, math.max(wall.w, wall.d)
+		local low, high = middle - long / 2, middle + long / 2
+		local function sides(at: number): (Layout.Room?, Layout.Room?)
+			if alongX then
+				return roomBy(at, wall.z - 3), roomBy(at, wall.z + 3)
+			end
+			return roomBy(wall.x - 3, at), roomBy(wall.x + 3, at)
+		end
+		local base, from = if alongX then -Layout.Half else 0, low
+		while from < high - 0.01 do
+			local first, second = sides(math.min(from + 3, high - 0.5))
+			local to = base + (math.floor((from + 3 - base) / Layout.Cell) + 1) * Layout.Cell
+			while to < high - 3 do
+				local a, b = sides(to + 3)
+				if a ~= first or b ~= second then
+					break
+				end
+				to += Layout.Cell
+			end
+			to = if to < high - 3 then to else high
+			local at = (from + to) / 2
+			local part = block(shell, "Wall", if alongX then Vector3.new(to - from, HIGH, wall.d) else Vector3.new(wall.w, HIGH, to - from), if alongX then Vector3.new(at, HIGH / 2 - 0.1, wall.z) else Vector3.new(wall.x, HIGH / 2 - 0.1, at), WALLS)
+			paint(part, first, if alongX then Enum.NormalId.Front else Enum.NormalId.Right) -- mirrored along X, as with the boards
+			paint(part, second, if alongX then Enum.NormalId.Back else Enum.NormalId.Left)
+			from = to
+		end
 	end
 	for _, link in plan.links do
 		if link.kind == "Open" then
@@ -219,13 +264,14 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		local from, alongX = (OPEN :: any)[link.kind], link.along == "X"
 		local high, wide, faces = HIGH - from, link.width - 1, if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right }
 		local lintel = block(shell, "Lintel", if alongX then Vector3.new(wide, high, 1.2) else Vector3.new(1.2, high, wide), Vector3.new(link.x, from + high / 2 - 0.1, link.z), WALLS)
-		cover(lintel, "Panel", WALLS, faces)
 		local far, tall = if link.kind == "Wide" then 3.62 else 1.9, if link.kind == "Wide" then 2.4 else 1.3 -- the board sits on the shutter box, or on the door frame
 		local plate = block(shell, "Name", if alongX then Vector3.new(if link.kind == "Wide" then wide - 2 else 5.4, tall, far) else Vector3.new(far, tall, if link.kind == "Wide" then wide - 2 else 5.4), Vector3.new(link.x, if link.kind == "Wide" then 14.2 else 10.2, link.z), INK, { CanCollide = false, CanQuery = false, CastShadow = false, Transparency = if dressed and link.kind == "Wide" then 1 else 0 })
 		-- Each side names the room behind it. Links run from a to b along +X or +Z only when a comes first, so look at the boxes.
 		local a, b = plan.rooms[link.a], plan.rooms[link.b]
 		local aFirst = if alongX then a.box.z < b.box.z and link.z > a.box.z else a.box.x < b.box.x and link.x > a.box.x
 		local near, ahead = if aFirst then a else b, if aFirst then b else a
+		paint(lintel, near, faces[if alongX then 1 else 2])
+		paint(lintel, ahead, faces[if alongX then 2 else 1])
 		-- The map runs mirrored along X, so the side with the smaller X looks towards +X in the world.
 		sign(plate, if alongX then Enum.NormalId.Front else Enum.NormalId.Right, title(ahead), PAPER, 110)
 		sign(plate, if alongX then Enum.NormalId.Back else Enum.NormalId.Left, title(near), PAPER, 110)
