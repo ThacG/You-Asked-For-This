@@ -794,6 +794,12 @@ function StorageService.Return(id: number, at: Vector3)
 	end
 end
 
+-- How high its model stands, for whoever lets it sink.
+function StorageService.High(id: number): number
+	local item = Ledger.get(ledger, id)
+	return if item then high(item) else 0
+end
+
 -- Something carries it through the air. Its model stays the same one, so whoever is picking it up can finish.
 function StorageService.Float(id: number, at: Vector3)
 	local item, body = Ledger.get(ledger, id), bodies[id]

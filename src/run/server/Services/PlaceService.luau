@@ -9,6 +9,7 @@ local HotelActs = require(script.Parent.Parent.HotelActs)
 local ArcticActs = require(script.Parent.Parent.ArcticActs)
 local CandyActs = require(script.Parent.Parent.CandyActs)
 local VolcanoActs = require(script.Parent.Parent.VolcanoActs)
+local MoonActs = require(script.Parent.Parent.MoonActs)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CastleActs = require(script.Parent.Parent.CastleActs)
@@ -33,7 +34,7 @@ PlaceService.Uphill = nil :: (((number, number) -> (number?, number?)) -> ())? -
 type Spot = { part: BasePart, at: Gadgets.Gadget, stand: CFrame, name: string, prompt: ProximityPrompt?, readyAt: number }
 type Car = { lane: number, long: number, back: boolean, starts: number, nose: number, by: Player?, hit: { [any]: boolean }, crushed: number }
 type Job = {
-	row: Places.Place, reward: number, map: any, seed: number, spots: { Spot }, now: number, opened: number?, lasts: number?, lava: any?, nextAt: number, round: number, on: any?,
+	row: Places.Place, reward: number, map: any, seed: number, spots: { Spot }, now: number, opened: number?, lasts: number?, lava: any?, moon: any?, nextAt: number, round: number, on: any?,
 	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, bill: number?, hotel: any?, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, lanes: { Roads.Road }, cars: { Car }, random: Random,
 }
 type Act = { load: ((Job) -> ())?, step: ((Job, number) -> ())?, use: ((Job, number, Player) -> ())?, unload: ((Job) -> ())?, began: ((Job, number, Player) -> ())?, ended: ((Job, number, Player) -> ())?, action: string?, hold: number? }
@@ -624,7 +625,7 @@ local tools = {
 		end
 	end,
 }
-for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, CandyActs, VolcanoActs } do
+for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, CandyActs, VolcanoActs, MoonActs } do
 	for only, act in more(tools) do
 		acts[only] = act
 	end

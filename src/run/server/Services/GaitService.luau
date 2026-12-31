@@ -29,7 +29,7 @@ local function gait(player: Player, mine: Legs): string
 	if (player:GetAttribute("Crash") or 0) > clock and (player:GetAttribute("Rush") or 0) <= clock then
 		return "Walk" -- after a gumball, see CandyActs
 	end
-	return if mine.want == "Sprint" and (mine.spent or player:GetAttribute("Carrying") or player:GetAttribute("Frog")) then "Walk" else mine.want
+	return if mine.want == "Sprint" and (mine.spent or (player:GetAttribute("Carrying") and not player:GetAttribute("Light")) or player:GetAttribute("Frog")) then "Walk" else mine.want
 end
 
 local function apply(player: Player, mine: Legs)
@@ -40,7 +40,7 @@ local function apply(player: Player, mine: Legs)
 	player:SetAttribute("Spent", mine.spent)
 	if humanoid then
 		local speed = (RunConfig.Speed :: any)[now]
-		if player:GetAttribute("Carrying") then
+		if player:GetAttribute("Carrying") and not player:GetAttribute("Light") then
 			speed = math.min(speed, RunConfig.Speed.Carry * (player:GetAttribute("PerkCarry") or 1)) -- Perk…: from the office shop, see Perks
 		end
 		speed *= ProblemService.Legs(player) * (player:GetAttribute("Pace") or 1) -- Pace: from the target nearby, see TrickService
