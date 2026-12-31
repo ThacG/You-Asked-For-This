@@ -205,7 +205,7 @@ local function under(on: boolean)
 end
 
 -- Before physics: the river carries you, and after the lemonade you glide where you look.
-local function move(_: number, dt: number)
+local function move(dt: number)
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
