@@ -17,7 +17,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 19 | 7.3 | 8 | 2 | 0 |
+| [Places](#places) | 20 | 7.3 | 9 | 2 | 0 |
 | [Characters](#characters) | 54 | 8.3 | 54 | 0 | 0 |
 | [Models](#models) | 854 | 7.4 | 368 | 80 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
@@ -61,6 +61,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **8.3** | [Museum](../assets/previews/Place_Museum.jpg) | Green wallpaper instead of pale stone with arches, and the openings to the side rooms are plain rectangles without any trim. | gate |
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
 | **8.6** | [Farm](../assets/previews/Farm_Play1.jpg) | No pond, the pig pen has no pigs, and the air to the west is a flat red. | gate |
+| **8.6** | Keep | the yard is a little even, without the puddles and wheel tracks of the picture, and flames in the baskets are small | gate |
 | **8.7** | [Cavern](../assets/previews/Cavern_Play1.jpg) | The hole over the lake shows a plain bright disc instead of trees. No stairs and no upper paths as in the picture. Beside doors the wall is flat. | gate |
 | **8.7** | [Desert](../assets/previews/Desert_Play1.jpg) | far dunes have a white sheen against the sun; the back of the trading post is a plain wall; played by one player only | gate |
 | **8.7** | [Forest](../assets/previews/Place_Forest.jpg) | leaves of the big pines are large flat faces when you stand right under them | gate |

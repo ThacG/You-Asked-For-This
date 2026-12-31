@@ -1,4 +1,30 @@
 {
+ "map": {
+  "picture": "Concept_Castle_A.png",
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.6,
+     "match": 8.6,
+     "landmarks": 9.1,
+     "life": 8.1,
+     "light": 8.8,
+     "ground": 8.0,
+     "play": 8.2
+    },
+    "faults": [
+     "the yard is a little even, without the puddles and wheel tracks of the picture, and flames in the baskets are small"
+    ],
+    "shots": [
+     "assets/previews/Castle_Play1.jpg",
+     "assets/previews/Castle_Play2.jpg",
+     "assets/previews/Castle_Play3.jpg"
+    ]
+   }
+  ]
+ },
  "models": {
   "Keep": {
    "class": "hero",
