@@ -46,6 +46,9 @@
           "$className": "Folder",
           "PromptController": {
             "$path": "../../src/run/client/Controllers/PromptController.luau"
+          },
+          "ClickController": {
+            "$path": "../../src/run/client/Controllers/ClickController.luau"
           }
         }
       }

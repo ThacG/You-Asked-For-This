@@ -426,6 +426,15 @@ local function onRequest(player: Player, action: any, max: any, access: any, dai
 		return
 	end
 	local room = roomOf(player)
+	if action == "Daily" and not room then -- from the screen of the day: onto the first capsule nobody uses. Standing there makes them the host
+		for _, free in rooms do
+			if free.party.phase == "Open" and not free.flying and not free.freeAt and next(free.visits) == nil and bring(free, player) then
+				return
+			end
+		end
+		tell(player, "AllBusy", rooms[1])
+		return
+	end
 	if not room then
 		return
 	end

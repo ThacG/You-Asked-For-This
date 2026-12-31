@@ -20,7 +20,7 @@ local states: Instance
 local view: Ui.View?
 local screen: ScreenGui?
 local invited: { [number]: { state: string, again: number? } } = {} -- what the server said about those we asked, again: server time
-local form = { room = 0, max = RoomConfig.MaxPlayers, access = "Public" }
+local form = { room = 0, max = RoomConfig.MaxPlayers, access = "Public", daily = false }
 local shown, wait = "", 0
 
 local function myRoom(): (number?, Instance?)
@@ -36,7 +36,7 @@ end
 local function read(): Ui.Model
 	local id, value = myRoom()
 	if not id or not value then
-		return { kind = "none", roomName = "", phase = "Open", isHost = false, max = 0, access = "Public", members = {}, guests = {}, seconds = 0 }
+		return { kind = "none", roomName = "", phase = "Open", isHost = false, max = 0, access = "Public", daily = false, members = {}, guests = {}, seconds = 0 }
 	end
 	local phase, hostId = value:GetAttribute("State"), value:GetAttribute("HostId")
 	local members: { Ui.Member } = {}
@@ -46,7 +46,8 @@ local function read(): Ui.Model
 		table.insert(members, { id = userId, name = if player then player.DisplayName else "…", host = userId == hostId, you = userId == me.UserId })
 	end
 	if form.room ~= id then
-		form = { room = id, max = RoomConfig.MaxPlayers, access = "Public" }
+		form = { room = id, max = RoomConfig.MaxPlayers, access = "Public", daily = me:GetAttribute("WantDaily") == true } -- they came from the screen of the day
+		me:SetAttribute("WantDaily", nil)
 		invited = {}
 	end
 	local guests: { Ui.Guest } = {}
@@ -78,6 +79,7 @@ local function read(): Ui.Model
 		isHost = hostId == me.UserId,
 		max = if isForm then form.max else value:GetAttribute("Max"),
 		access = if isForm then form.access else value:GetAttribute("Access"),
+		daily = if isForm then form.daily else value:GetAttribute("Daily") == true,
 		members = members,
 		guests = guests,
 		seconds = math.max(0, math.ceil((value:GetAttribute("EndsAt") or 0) - workspace:GetServerTimeNow())),
@@ -95,7 +97,8 @@ local function refresh()
 	view.render(model)
 	if model.kind ~= shown then
 		shown = model.kind
-		me:SetAttribute("PartyForm", if shown == "form" then true else nil) -- the tags at the top step aside
+		me:SetAttribute("PartyForm", if shown == "form" then true else nil) -- the menu steps aside
+		me:SetAttribute("Party", if shown == "none" then nil else shown)
 		if shown == "form" then
 			Kit.open(nil)
 		end
@@ -125,8 +128,12 @@ local actions: Ui.Actions = {
 		form.access = access
 		refresh()
 	end,
+	pickDaily = function()
+		form.daily = not form.daily
+		refresh()
+	end,
 	create = function()
-		send("Create", form.max, form.access)
+		send("Create", form.max, form.access, form.daily)
 	end,
 	start = function()
 		send("Start")

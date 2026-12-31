@@ -5,6 +5,8 @@ local PartyText = {
 	CrewSize = "Dear Boss, how many of us are going?",
 	WhoCanJoin = "Who may join?",
 	Create = "CREATE PARTY  »",
+	Daily = "CONTRACT OF THE DAY", -- the note on the side of the form
+	DailyChip = "DAILY",
 	Back = "Leave",
 	Leave = "LEAVE",
 	Start = "START NOW",
@@ -47,6 +49,7 @@ PartyText.Notices = {
 	Leaving = { title = "ALREADY LEAVING", line = "The door is shut. Please wave politely.", tone = "Refused" },
 	CheckFailed = { title = "LIST NOT FOUND", line = "The friend list is out to lunch. Trying again.", tone = "Refused" },
 	Setup = { title = "HOLD ON", line = "%s is still filling in the form.", tone = "Info" },
+	AllBusy = { title = "ALL CAPSULES BUSY", line = "Every capsule has a crew right now. Try again in a moment.", tone = "Refused" },
 	Expired = { title = "FORM EXPIRED", line = "Paperwork waits for no one. Walk up to the pad to try again.", tone = "Info" },
 	TripMissing = { title = "TEST LAUNCH DONE", line = "The trip to the job is not built yet.", tone = "Info" },
 	TripFailed = { title = "ENGINE TROUBLE", line = "The capsule would not leave. Nothing was lost. Try again.", tone = "Refused" },

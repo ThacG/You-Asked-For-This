@@ -324,6 +324,26 @@ function Kit.desk(gui: ScreenGui, name: string): Desk
 	}
 end
 
+-- A strip of paper that says something for three seconds, green when it went well and red when not.
+function Kit.note(parent: Instance, x: number, y: number, w: number): (words: string, good: boolean) -> ()
+	local note = Kit.piece(parent, "Strip", x, y, w, 36, CUT.Red, -0.6, 0, 3)
+	local label = Kit.text(note.face, "", 12, 0, w - 24, 36, 17, CUT.White, Enum.TextXAlignment.Center, Kit.PLAIN)
+	note.base.Name, note.base.Visible, note.base.ZIndex = "Note", false, 8
+	local said = 0
+	return function(words, good)
+		said += 1
+		local mine = said
+		label.Text, label.TextSize = words, Kit.size(words, w - 24, 17)
+		note.face.ImageColor3 = if good then CUT.Pine else CUT.Red
+		note.face.BackgroundColor3, note.base.Visible = note.face.ImageColor3, true
+		task.delay(3, function()
+			if said == mine then
+				note.base.Visible = false
+			end
+		end)
+	end
+end
+
 -- The round button that closes a screen.
 function Kit.close(parent: Instance, x: number, y: number, act: () -> ()): TextButton
 	local key = make("TextButton", { Name = "Close", Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(58, 58), BackgroundTransparency = 1, AutoButtonColor = false, Text = "", SelectionImageObject = Kit.halo() }, parent)

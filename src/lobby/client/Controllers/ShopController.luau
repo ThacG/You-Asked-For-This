@@ -3,7 +3,6 @@
 local CollectionService = game:GetService("CollectionService")
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
-local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
@@ -11,7 +10,6 @@ local Passes = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Pa
 local OfficeText = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("OfficeText"))
 local Client = script.Parent.Parent
 local GiftPage = require(Client:WaitForChild("GiftPage"))
-local HudView = require(Client:WaitForChild("HudView"))
 local Kit = require(Client:WaitForChild("Kit"))
 local ShopView = require(Client:WaitForChild("ShopView"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -119,28 +117,6 @@ local function startCards(): (kind: string, pass: string, name: any) -> ()
 end
 
 function ShopController.Start()
-	local hud = HudView.new(Kit.gui("TagsUI", 3), Kit.open :: any)
-	local function tags()
-		local open = me:GetAttribute("OfficeScreen")
-		hud.show(open == nil and not me:GetAttribute("PartyForm"))
-		me:SetAttribute("TagsWide", hud.wide())
-	end
-	me:GetAttributeChangedSignal("PartyForm"):Connect(tags)
-	me:GetAttributeChangedSignal("OfficeScreen"):Connect(function()
-		ProximityPromptService.Enabled = me:GetAttribute("OfficeScreen") == nil -- nothing to press behind a screen
-		tags()
-	end)
-	tags()
-	task.spawn(function()
-		local cash = me:WaitForChild("leaderstats"):WaitForChild("Cash") :: IntValue
-		local function count()
-			hud.money(cash.Value)
-			tags()
-		end
-		cash.Changed:Connect(count)
-		count()
-	end)
-
 	local office = ReplicatedStorage:WaitForChild("Office")
 	local remote = office:WaitForChild("Shop") :: RemoteFunction
 	local view: ShopView.View

@@ -70,6 +70,43 @@ OfficeText.Closed = {
 
 OfficeText.Ask = { title = "YOU ARE INVITED", line = "%s saved you a seat on %r.", yes = "JOIN", no = "NOT NOW" }
 
+-- The names on the buttons around the edges of the lobby.
+OfficeText.Hud = { Shop = "SHOP", Stuff = "ITEMS", Index = "INDEX", File = "PROFILE", Clock = "TIME CLOCK", Daily = "DAILY", Invite = "INVITE", Ready = "READY!" } :: { [string]: string }
+
+-- The time clock: a stamp a day, and parcels for the time played today.
+OfficeText.Clock = {
+	Title = "TIME CLOCK",
+	Day = "DAY %d",
+	Punch = "PUNCH IN",
+	Done = "SEE YOU TOMORROW",
+	Again = "NEW DAY IN %s",
+	Heading = "OVERTIME",
+	Today = "TODAY %s",
+	Minutes = "%d MIN",
+	Open = "OPEN",
+	Next = "NEXT PARCEL IN %s",
+	All = "That was every parcel for today. Thank you!",
+	Ready = "A parcel is waiting for you.",
+	Punched = "Stamped! %s",
+	Opened = "Inside: %s",
+	Loading = "Looking for your card...",
+}
+
+-- The contract of the day.
+OfficeText.Daily = {
+	Title = "CONTRACT OF THE DAY",
+	Everybody = "The same one for everybody. Try as often as you like.",
+	Rows = { Place = "PLACE", Monster = "MONSTER", Task = "JOB", Twist = "PROBLEM" },
+	Reward = "TODAY'S FIRST TRY",
+	Done = "DONE FOR TODAY",
+	Streak = "DAYS IN A ROW",
+	Best = "YOUR BEST TODAY",
+	Tries = "TRIES",
+	Left = "NEW ONE IN %s",
+	Play = "PLAY IT",
+	Walk = "Step on any capsule and choose DAILY.",
+}
+
 -- Everything one owns, and selling it at the buyer.
 OfficeText.Stuff = {
 	Title = "MY STUFF",
