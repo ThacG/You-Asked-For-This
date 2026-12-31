@@ -313,6 +313,12 @@ return function(tools: any): { [string]: any }
 		end
 	end
 
+	-- Where hands reach it. The part of a big thing can be its far side.
+	local function reached(spot: any): Vector3
+		local hook = spot.prompt and spot.prompt.Parent
+		return if hook and hook:IsA("Attachment") then hook.WorldPosition else spot.part.Position
+	end
+
 	local function honk(now: any)
 		local state: Arctic = now.cold
 		local horn = state.horn
@@ -320,7 +326,7 @@ return function(tools: any): { [string]: any }
 			return
 		end
 		local spot = now.spots[horn.index]
-		if not spot or not Body.near(horn.player, spot.part.Position, 14) or horn.player:GetAttribute("Frozen") or busy(horn.player) then
+		if not spot or not Body.near(horn.player, reached(spot), 14) or horn.player:GetAttribute("Frozen") or busy(horn.player) then
 			state.horn = nil
 			now.map.folder:SetAttribute("Horn", nil)
 		elseif now.now >= state.honked then
@@ -391,7 +397,7 @@ return function(tools: any): { [string]: any }
 		end,
 		began = function(now: any, index: number, player: Player)
 			local spot = now.spots[index]
-			if spot.at.kind == "Horn" and now.opened and not now.cold.horn and Body.near(player, spot.part.Position, 12) and not player:GetAttribute("Frozen") and not busy(player) then
+			if spot.at.kind == "Horn" and now.opened and not now.cold.horn and Body.near(player, reached(spot), 12) and not player:GetAttribute("Frozen") and not busy(player) then
 				now.cold.horn = { player = player, index = index }
 				now.cold.honked = 0
 				now.map.folder:SetAttribute("Horn", spot.part.Position)

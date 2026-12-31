@@ -656,7 +656,7 @@ function PlaceService.Load(map: any, id: string, seed: number, reward: number)
 				if player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") or player:GetAttribute("Flight") then
 					return -- no hands free
 				end
-				if now == new and new.opened and (mine or (new.now >= spot.readyAt and Body.near(player, one.part.Position, 12))) then
+				if now == new and new.opened and (mine or (new.now >= spot.readyAt and Body.near(player, hook.WorldPosition, 12))) then
 					use(new, i, player)
 				end
 			end)
