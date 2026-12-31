@@ -178,10 +178,9 @@ local function goalText(phase: string, sheet: any): (string, string)
 			local follows = Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Follow"
 			local map = workspace:FindFirstChild("ContractMap")
 			local body = map and map:FindFirstChild(sheet.spec.target)
-			if where == "Floor" and body and body:GetAttribute("Led") then -- it walks along by itself
-				if body:GetAttribute("Hatched") then
-					return "BRING THE CHICK HOME", if news then news else "It follows you. It is worth more than the egg."
-				end
+			if where == "Floor" and body and body:GetAttribute("Hatched") then
+				return "BRING THE CHICK HOME", if not body:GetAttribute("Led") then "It is waiting. Walk up to it." elseif news then news else "It follows you. It is worth more than the egg."
+			elseif where == "Floor" and body and body:GetAttribute("Led") then -- it walks along by itself
 				return `BRING THE {target} HOME`, if news then news else "It follows you. Do not run, and pick nothing up."
 			elseif where == "Floor" and follows then
 				return `BRING THE {target} HOME`, if news then news else "Whistle, and it follows you. Mind the corners."

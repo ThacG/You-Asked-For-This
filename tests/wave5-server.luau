@@ -126,7 +126,8 @@ return function(theatre: any): string
 		return {}
 	end)
 	local function bump(gait: string, speed: number)
-		ann:SetAttribute("Gait", gait)
+		ann:SetAttribute("Gait", if gait == "Sprint" then "Walk" else gait) -- nobody sprints with full arms, but they may try
+		ann:SetAttribute("Hurry", gait == "Sprint" or nil)
 		root.AssemblyLinearVelocity = V.new(0, 0, speed)
 		go(1.6, ann)
 		root.AssemblyLinearVelocity = V.zero

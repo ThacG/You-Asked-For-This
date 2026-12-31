@@ -629,7 +629,8 @@ local function walk(now: number)
 		mine:SetAttribute("Led", nil)
 		CreatureService.Unconfine()
 		return
-	elseif not player or not root then -- the chick waits for somebody to whistle it up again
+	elseif not player or not root then -- the chick waits until somebody comes close
+		mine:SetAttribute("Led", nil)
 		for _, other in Players:GetPlayers() do
 			local near = Body.root(other)
 			if near and (near.Position - body.Position).Magnitude < 10 then

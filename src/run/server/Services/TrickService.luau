@@ -753,7 +753,7 @@ function always.Shell(now, clock)
 			knock(now, holder)
 		end
 	end
-	now.rush = if holder:GetAttribute("Gait") == "Sprint" then flat.Magnitude else 0
+	now.rush = if holder:GetAttribute("Hurry") then flat.Magnitude else 0
 end
 
 -- The teddy cries in the dark when nobody holds it.
