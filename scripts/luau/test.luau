@@ -94,7 +94,9 @@ local game = {
 	GetService = function(_, name: string)
 		return if name == "ReplicatedStorage" then setmetatable({}, {
 			__index = function(_, key: string)
-				return node(SHARED[key])
+				return if key == "WaitForChild" then function(_, child: string)
+					return node(SHARED[child])
+				end else node(SHARED[key])
 			end,
 		}) else {}
 	end,
@@ -142,6 +144,9 @@ local SUITES: { [string]: () -> string } = {
 			Lifting = load(`{RUN}/Lifting.luau`), Rolling = load(`{SERVER}/Rolling.luau`), Row = load(`{RUN}/Rolling.luau`), Pulling = load(`{RUN}/Pulling.luau`),
 			Tricks = load(`{RUN}/Tricks.luau`), Pets = load(`{SERVER}/Creatures/Pets.luau`), Layout = load(layout), Grid = load(`{SERVER}/Creatures/Grid.luau`),
 		})
+	end,
+	pile = function()
+		return load("tests/pile.luau")(load("src/lobby/shared/Pile.luau"), load("src/common/shared/Items.luau"), load("src/common/shared/Mutations.luau"))
 	end,
 	shop = function()
 		return load("tests/shop.luau")(load(layout), 60)

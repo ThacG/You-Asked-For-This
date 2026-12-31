@@ -65,6 +65,33 @@ OfficeText.Closed = {
 
 OfficeText.Ask = { title = "YOU ARE INVITED", line = "%s saved you a seat on %r.", yes = "JOIN", no = "NOT NOW" }
 
+-- Everything one owns, and selling it at the buyer.
+OfficeText.Stuff = {
+	Title = "MY STUFF",
+	SellTitle = "SELL STUFF",
+	Things = "THINGS",
+	Search = "mug, epic, golden",
+	Orders = { Price = "PRICE", Rarity = "RARITY", New = "NEW", Name = "A-Z" },
+	Empty = "Nothing in here yet.\nBring something home!",
+	None = "Nothing like that\nin this box.",
+	Loading = "Looking through the box...",
+	Lock = "LOCK",
+	Unlock = "UNLOCK",
+	Show = "SHOW IN OFFICE",
+	Hide = "TAKE IT DOWN",
+	Locked = "Locked. Unlock it in MY STUFF first.",
+	Shown = "It stands in your office. Take it down first.",
+	Common = "ALL COMMON",
+	All = "ALL",
+	Clear = "NONE",
+	Sell = "SELL",
+	Busy = "COUNTING...",
+	Pick = "Pick what goes.",
+	Sold = "Sold! The raccoon is happy.",
+	Failed = "That did not work. Nothing is lost. Please try again.",
+	Old = "Something old",
+}
+
 -- Giving a game pass to somebody. The reasons why something did not work are in Reasons.
 OfficeText.Gift = {
 	Title = "WHO IS IT FOR?",
