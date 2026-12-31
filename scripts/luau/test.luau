@@ -145,9 +145,6 @@ local SUITES: { [string]: () -> string } = {
 	great = function()
 		return load("tests/great.luau")(load(maze).of("Museum"), load(`{RUN}/Furniture.luau`), 40)
 	end,
-	halls = function()
-		return load("tests/halls.luau")(load(maze), load(`{RUN}/Halls.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Backrooms/Gadgets.luau`), 40)
-	end,
 	tomb = function()
 		return load("tests/tomb.luau")(load(`{RUN}/Tomb.luau`))
 	end,
@@ -887,6 +884,9 @@ SUITES.travel = function() -- with pretend time, so the waiting between two tele
 end
 SUITES["wave4-server"] = function() -- laces and the tornado, with pretend time
 	return load("tests/wave4.luau")("server", load(maze), creatures, {}, theatre)
+end
+SUITES.halls = function() -- the five tall halls, and the mansion's rule on the pretend server
+	return load("tests/halls.luau")(load(maze), load(`{RUN}/Halls.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Backrooms/Gadgets.luau`), 40, theatre)
 end
 SUITES["wave6-server"] = function() -- the lucky block, umbrella and crown and the three problems, with pretend time
 	return load("tests/wave6-server.luau")(theatre)

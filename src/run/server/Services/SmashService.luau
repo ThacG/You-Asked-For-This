@@ -30,6 +30,9 @@ local scene: Scene?
 SmashService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractService: who, how much health, and the notice
 SmashService.Noise = nil :: ((Vector3, number, any?) -> ())? -- set by CreatureService: where, how loud, and which creature made it
 
+-- set by whoever minds what breaks, in map space: a piece of furniture, a piece of wall or something hanging
+SmashService.Broke = nil :: ((number, number) -> ())?
+
 local LOUD = { Light = 45, Firm = 80, Tall = 95 } :: { [string]: number }
 local BUMP = 18 -- running into small things at this speed knocks them over
 local TILE = 10 -- the roof breaks in squares of this size
@@ -51,6 +54,9 @@ local function act(now: Scene, fates: { Smash.Fate }, by: any?)
 		local thing = now.state.plan.things[fate.index]
 		local piece = thing.piece and now.state.plan.pieces[thing.piece] -- in open places a model can stand at any angle and be several boxes
 		local row = piece and Furniture.List[thing.kind]
+		if SmashService.Broke then
+			SmashService.Broke(thing.x, thing.z)
+		end
 		local start = clock + fate.wait
 		task.delay(fate.wait, function()
 			for _, core in home:GetChildren() do -- open at once, so nobody is held up by a shelf that is already leaning
@@ -255,6 +261,9 @@ local function breach(now: Scene, breaches: { Smash.Breach }, x: number, z: numb
 			strip(now, one)
 		end
 		local gone = one.gone
+		if SmashService.Broke then
+			SmashService.Broke(gone.x, gone.z)
+		end
 		local alongX = one.wall.w >= one.wall.d
 		local from, to = if alongX then gone.x - gone.w / 2 else gone.z - gone.d / 2, if alongX then gone.x + gone.w / 2 else gone.z + gone.d / 2
 		local tall = 12
@@ -317,6 +326,9 @@ end
 -- Breaks something that hangs up there. Clients act it out like a piece of furniture.
 local function shatter(now: Scene, one: any)
 	local at = now.map.place(Vector3.new(one.x, 0, one.z)).Position
+	if SmashService.Broke then
+		SmashService.Broke(one.x, one.z)
+	end
 	for _, part in one.home:GetChildren() do
 		if part:IsA("BasePart") then
 			part.CanCollide, part.CanQuery = false, false

@@ -1,7 +1,7 @@
 --!strict
--- The tall halls of the prison, school, station and hospital: is each in every seed with all its pieces, can it be walked, and do the
+-- The tall halls of the prison, school, station, hospital and mansion: is each in every seed with all its pieces, can it be walked, and do the
 -- small rules do what the plan says?
-return function(maze: any, Halls: any, Furniture: any, Gadgets: any, seeds: number): string
+return function(maze: any, Halls: any, Furniture: any, Gadgets: any, seeds: number, theatre: any): string
 	local failed: { string }, seen, checks = {}, {} :: { [string]: boolean }, 0
 	local function check(rule: string, pass: boolean)
 		checks += 1
@@ -11,7 +11,7 @@ return function(maze: any, Halls: any, Furniture: any, Gadgets: any, seeds: numb
 		end
 	end
 	local notes = {}
-	for _, id in { "Prison", "School", "Station", "Hospital" } do
+	for _, id in { "Prison", "School", "Station", "Hospital", "Mansion" } do
 		local row, layout = Halls.List[id], maze.of(id)
 		local want: { [string]: number } = {}
 		for _, piece in row.pieces do
@@ -86,6 +86,9 @@ return function(maze: any, Halls: any, Furniture: any, Gadgets: any, seeds: numb
 				if name == "people" then
 					check(`{id}: the foot of the left stair can be reached`, reach(-Halls.StairAt, 34))
 					check(`{id}: the foot of the right stair can be reached`, reach(Halls.StairAt, 34))
+					if id == "Mansion" then
+						check("Mansion: the foot of the double staircase can be reached", reach(0, Halls.Grand.front + 3))
+					end
 				else
 					check(`{id}: hunters come into the hall`, reach(0, 56) or reach(20, 56) or reach(-20, 56) or reach(20, 26) or reach(-20, 26))
 				end
@@ -105,6 +108,186 @@ return function(maze: any, Halls: any, Furniture: any, Gadgets: any, seeds: numb
 		end))
 		local fall = row.fall
 		check(`{id}: the thing that falls has a lever in the hall`, math.abs(fall.lever[1]) < 39 and fall.lever[2] < 78 and fall.u == 0 and fall.drop <= fall.high)
+	end
+
+	-- The double staircase of the mansion: the solids people climb are where the rules say the floor is
+	local grand = Furniture.List.GrandStair
+	check("the grand stair is 34 wide and 26 deep", grand.w == 34 and grand.d == 26)
+	local middle = Halls.Front + 13
+	for _, solid in grand.solids do
+		local u, v = solid[1], middle + solid[3]
+		check("the grand stair: its steps are the floor", math.abs(Halls.height(u, v, "Mansion") - solid[5]) < 0.01 and math.abs(solid[2] - solid[5] / 2) < 0.01)
+	end
+	for _, u in { 0, -12, 12 } do
+		local last: number? = nil
+		for v = Halls.Front + 0.1, if u == 0 then Halls.Grand.front + 1 else Halls.Grand.split, 0.5 do
+			local high = Halls.height(u, v, "Mansion")
+			check("the grand stair goes down one stud at a time", not last or (high <= last and last - high <= 1))
+			last = high
+		end
+		check("the grand stair goes from the gallery over the landing to the floor", last == (if u == 0 then 0 else Halls.Grand.landing + 1))
+	end
+	check("the side flights start a step above the landing", Halls.height(8, Halls.Grand.split - 0.1, "Mansion") - Halls.height(6, Halls.Grand.split - 0.1, "Mansion") == 1)
+	check("the other halls have no grand stair", Halls.height(0, 20, "Hospital") == 0 and Halls.height(0, 20) == 0)
+
+	-- The chandelier lands over the stair and breaks nothing of it
+	local mansion = Halls.List.Mansion
+	local chandelier = mansion.fall
+	check("the chandelier is 20 wide", chandelier.w == 20 and chandelier.d == 20)
+	local overlaps = chandelier.v - chandelier.d / 2 < Halls.Grand.front and math.abs(chandelier.u) < Halls.Grand.wide / 2 + chandelier.w / 2
+	check("it hangs over the stair, so it crushes nothing", overlaps and chandelier.crush == 0)
+	check("nothing small that falls breaks the stair", grand.class == "Fixed")
+	check("three knocks, six seconds", chandelier.knocks == 3 and chandelier.stun == 6 and chandelier.lever[2] <= Halls.Front)
+	local count, last = 0, false
+	for knock = 1, 3 do
+		count, last = Halls.knock(count, chandelier.knocks)
+		check("only the third knock brings it down", last == (knock == 3))
+	end
+
+	-- The manners of the house
+	check("once a minute, 20 seconds lit, 20 dark, the ward covers the hall", mansion.wait == 60 and mansion.lit == 20 and mansion.dark == 20 and mansion.ward >= math.sqrt(2) * Halls.Size / 2)
+	local house = Halls.manners()
+	check("the candles burn as usual", Halls.candles(house, 10) == "Normal")
+	check("the bell lights them", Halls.pull(mansion, house, 10) and Halls.candles(house, 10) == "Lit" and Halls.candles(house, 29.9) == "Lit")
+	check("for 20 seconds", Halls.candles(house, 30) == "Normal")
+	check("the bell rests for everybody", not Halls.pull(mansion, house, 69.9))
+	check("after a minute it rings again", Halls.pull(mansion, house, 70))
+	check("breaking puts them out", Halls.broke(mansion, house, 75) and Halls.candles(house, 75) == "Dark" and Halls.candles(house, 94.9) == "Dark")
+	check("said once while it is dark", not Halls.broke(mansion, house, 80) and Halls.candles(house, 99) == "Dark")
+	check("then they burn as usual, not lit", Halls.candles(house, 100) == "Normal")
+	house = Halls.manners()
+	Halls.broke(mansion, house, 0)
+	check("the bell does nothing while they are out", not Halls.pull(mansion, house, 10) and Halls.candles(house, 10) == "Dark" and house.ready == 0)
+	check("and works again after", Halls.pull(mansion, house, 20))
+	local box = { x = 40, z = 120, w = 80, d = 80 }
+	check("its walls belong to the hall", Halls.inside(box, 40, 120) and Halls.inside(box, 80, 160) and not Halls.inside(box, 83, 120) and not Halls.inside(box, 40, 70))
+
+	-- The mansion's rule on a pretend server
+	do
+		local here = theatre(true)
+		local base = "src/run/server/"
+		local V, CF = here.Vector3, here.CFrame
+		local told, trips = {} :: { string }, {} :: { number }
+		local wards: { any }, lying: { any }, falls = {}, {}, 0
+		local folder = here.make("Folder", "ContractMap", here.workspace)
+		local heap = here.make("Folder", "Thing", folder)
+		local smash: any = {}
+		smash.Whale = function()
+			falls += 1
+			heap:SetAttribute("Falls", 1)
+			return falls == 1
+		end
+		here.stand(base .. "Services/CapsuleService.luau", { Threshold = CF.new(0, 0, 0), Contains = function(at)
+			return at.Y < -50
+		end })
+		here.stand(base .. "Floor.luau", { at = function()
+			return 0
+		end })
+		here.stand(base .. "Services/CreatureService.luau", { Wards = wards, Trip = function(_, _, _, seconds)
+			table.insert(trips, seconds)
+		end })
+		here.stand(base .. "Services/SmashService.luau", smash)
+		here.stand(base .. "Services/StateService.luau", { Tell = function(_, why)
+			table.insert(told, why)
+		end })
+		here.stand(base .. "Services/StorageService.luau", { Lying = function()
+			return lying
+		end })
+		local Acts = here.load(base .. "HallActs.luau")
+		local light = here.make("PointLight", "PointLight")
+		light.Brightness, light.Range = 1, 30
+		local eye = here.make("Part", "Eyes", folder)
+		eye.Position = V.new(30, 12, 10)
+		local stair = here.make("Folder", "Thing", folder)
+		local lever = here.make("Part", "FallLever", folder)
+		lever.Position = V.new(26, 13, 7)
+		local hall = {
+			row = mansion, box = { x = 0, z = 40, w = 80, d = 80 }, back = 0, room = 2, stair = stair, candles = { { light = light } }, eyes = { eye },
+			has = function()
+				return false
+			end,
+			at = function(u, y, v)
+				return V.new(u, y, v)
+			end,
+		}
+		local map = { folder = folder, hall = hall, place = function(at)
+			return CF.new(at.X, at.Y, at.Z)
+		end, whale = { home = heap, lever = lever } }
+		local tools = { everybody = function(why)
+			table.insert(told, why)
+		end, hit = function() end }
+		local function times(why: string): number
+			local n = 0
+			for _, one in told do
+				n += if one == why then 1 else 0
+			end
+			return n
+		end
+		local player = here.join(1, "Ann", V.new(5, 9, 12))
+		local root = player.Character.PrimaryPart
+		root.Size = V.new(2, 2, 1)
+		Acts.load(map, tools)
+		Acts.open(100)
+		local bell = folder:FindFirstChild("BellPull"):GetChildren()[1]
+		local rope = lever:GetChildren()[1]
+		check("the rope can be knocked", rope.HoldDuration == 0.5)
+		rope.Enabled = true -- a real prompt starts that way
+		local function at(t: number)
+			Acts.step(t)
+		end
+		lying = { { id = 1, position = V.new(20, 1, 30) }, { id = 2, position = V.new(-30, 1, 70) }, { id = 3, position = V.new(30, -60, 10) } }
+		at(100)
+		check("the portraits look nowhere before the bell", eye:GetAttribute("LookAt") == nil)
+		bell.Triggered:Fire(player)
+		check("the bell lights the candles", light.Brightness > 1 and times("CandlesLit") == 1)
+		check("and keeps hunters out", #wards == 1 and wards[1].wide == mansion.ward and wards[1].z == 40)
+		check("the eyes look at the nearest loot outside the ship", eye:GetAttribute("LookAt") == lying[1].position)
+		check("the bell rests", bell.Enabled == false)
+		at(121)
+		check("after 20 seconds all is as before", light.Brightness == 1 and #wards == 0 and eye:GetAttribute("LookAt") == nil and bell.Enabled == false)
+		at(161)
+		check("after a minute the bell is ready", bell.Enabled == true)
+		bell.Triggered:Fire(player)
+		smash.Broke(200, 200)
+		check("breaking elsewhere changes nothing", light.Brightness > 1 and #wards == 1)
+		smash.Broke(10, 50)
+		smash.Broke(12, 50)
+		check("breaking in the hall puts the candles out, told once", light.Brightness == 0 and #wards == 0 and times("CandlesOut") == 1 and bell.Enabled == false)
+		at(230) -- the bell itself is rested again here, but the candles are still out
+		smash.Broke(10, 50)
+		at(240)
+		check("the bell does nothing while they are out", bell.Enabled == false and light.Brightness == 0)
+		bell.Triggered:Fire(player)
+		check("not even when somebody presses it", light.Brightness == 0 and times("CandlesLit") == 2)
+		at(260)
+		check("then the candles burn again", light.Brightness == 1 and bell.Enabled == true)
+
+		root.CFrame = CF.new(26, 13, 7)
+		for knock = 1, 3 do
+			at(260 + knock)
+			check("it still hangs", falls == 0)
+			rope.Triggered:Fire(player)
+		end
+		check("the third knock brings the chandelier down, said once", falls == 1 and times("HallFalls") == 1 and times("Knocked") == 2 and rope.Enabled == false)
+		at(270)
+		rope.Triggered:Fire(player)
+		check("it falls only once", falls == 1)
+		smash.Landed(0, 42, 10)
+		check("it stuns for 6 seconds", trips[1] == 6)
+		stair:SetAttribute("Broken", 1)
+		at(280)
+		check("the bell goes with the stair", bell.Parent == nil or bell.Parent.Parent == nil)
+		stair:SetAttribute("Broken", nil)
+		root.CFrame = CF.new(5, 9, 12)
+		Acts.unload()
+		Acts.load(map, tools)
+		Acts.open(300)
+		at(300)
+		folder:FindFirstChild("BellPull"):GetChildren()[1].Triggered:Fire(player)
+		check("a new round starts with a bell that works", #wards == 1)
+		Acts.unload()
+		check("unload leaves nothing behind", #wards == 0 and smash.Broke == nil and smash.Landed == nil)
+		check(`no errors: {here.errors[1]}`, #here.errors == 0)
 	end
 
 	-- The floor of the hall

@@ -1,5 +1,5 @@
 --!strict
--- The tall halls of the prison, school, station and hospital: what stands where, the numbers of their small rules and the rules
+-- The tall halls of the prison, school, station, hospital and mansion: what stands where, the numbers of their small rules and the rules
 -- themselves. No parts and no players in here, so the suite "halls" tests it without Studio. Server: Maps/Halls and HallActs.
 -- Coordinates of a hall: u runs along the back wall (0 is the middle), v from the back wall to the front (0 to 80).
 local Halls = {}
@@ -14,6 +14,9 @@ Halls.StairAt = 34.8 -- u of the two stairs
 Halls.Wide = 9 -- their width
 Halls.Reach = 9 -- how close a prompt is used
 Halls.Patience = 0.6 -- between two presses by the same player
+-- The double staircase of the mansion, in front of the middle of the gallery: one flight up to a landing, then two on to the gallery.
+-- split: v where the flights part, front: v of the lowest step
+Halls.Grand = { wide = 34, middle = 14, landing = 6, split = 22, front = Halls.Front + 26 }
 
 -- A piece: { kind, u, v, quarter turns (0 faces the front) }. All of them are placed, none is left to chance.
 local function mirrored(list: { { any } }, kind: string, u: number, v: number, turn: number?)
@@ -67,6 +70,17 @@ local function station(): { { any } }
 	return list
 end
 
+local function mansion(): { { any } }
+	local list = pieces("HallBay", "HallStair", false)
+	table.insert(list, { "GrandStair", 0, Halls.Front + 13, 0 })
+	table.insert(list, { "PipeOrgan", 0, 75, 2 })
+	mirrored(list, "BigFireplace", 36.5, 44, 3)
+	mirrored(list, "ArmourStand", 31, 76, 2)
+	mirrored(list, "CandleStand", 22, 40)
+	mirrored(list, "CandleStand", 8, 62)
+	return list
+end
+
 local function hospital(): { { any } }
 	local list = pieces("HallBay", "HallStair", false)
 	table.insert(list, { "RoundReception", 0, 40, 0 })
@@ -79,7 +93,7 @@ local function hospital(): { { any } }
 	return list
 end
 
-export type Fall = { kind: string, u: number, v: number, high: number, drop: number, reach: number, crush: number, w: number, d: number, lever: { number }, bounce: boolean?, what: string, action: string }
+export type Fall = { kind: string, u: number, v: number, high: number, drop: number, reach: number, crush: number, w: number, d: number, lever: { number }, bounce: boolean?, what: string, action: string, knocks: number?, stun: number? }
 export type Hall = { name: string, landmark: string, pieces: { { any } }, models: { string }, fall: Fall, rule: string, [string]: any }
 
 Halls.List = {
@@ -113,6 +127,14 @@ Halls.List = {
 		models = { "RescueHelicopter", "GlassDome", "HeartModel", "RoundReception", "TubeStation", "WaitingSofa", "RoundPlanter", "WheelBed", "DripStand", "GlassRail", "WardDoor", "FloorSign" },
 		fall = { kind = "HeartModel", u = 0, v = 40, high = 22, drop = 16, reach = 9, crush = 0, w = 14, d = 11, lever = { 26, 6 }, bounce = true, what = "Ribbon", action = "Untie it" },
 		send = 20, hurts = 8,
+	},
+	Mansion = {
+		name = "ENTRANCE HALL", landmark = "GrandStair", rule = "Manners", pieces = mansion(),
+		models = { "GrandStair", "GrandChandelier", "TallClock", "BigFireplace", "ArmourStand", "EyePortrait", "MirrorFrame", "PipeOrgan", "CandleStand", "MoonWindow", "BellPull", "OldRail" },
+		-- it hangs over the lowest steps and lands without breaking them
+		fall = { kind = "GrandChandelier", u = 0, v = 42, high = 24, drop = 24, reach = 10, crush = 0, w = 20, d = 20, lever = { 26, 7 }, what = "Chandelier rope", action = "Knock", knocks = 3, stun = 6 },
+		-- the bell pull at u, v: once in wait seconds for everybody. lit: seconds of candles, hunters outside a circle of ward. dark: seconds without
+		bell = { 5, 11.5 }, wait = 60, lit = 20, dark = 20, ward = 62, hurts = 12,
 	},
 } :: { [string]: Hall }
 
@@ -156,6 +178,12 @@ function Halls.height(u: number, v: number, id: string?): number
 		return 0
 	elseif v <= Halls.Front or (id == "School" and side <= 22 and v <= 18.65) then -- the stage is deeper than the gallery
 		return Halls.Gallery
+	elseif id == "Mansion" and side <= Halls.Grand.wide / 2 and v <= Halls.Grand.front then
+		local grand, half = Halls.Grand, Halls.Grand.landing
+		if side <= grand.middle / 2 then
+			return if v <= grand.split then half else math.clamp(math.ceil((grand.front - v) / ((grand.front - grand.split) / half)), 1, half)
+		end
+		return if v <= grand.split then half + math.clamp(math.ceil((grand.split - v) / ((grand.split - Halls.Front) / half)), 1, half) else 0
 	elseif v <= Halls.Front + Halls.Run and math.abs(side - Halls.StairAt) <= Halls.Wide / 2 then
 		return math.clamp(math.ceil((Halls.Front + Halls.Run - v) / (Halls.Run / Halls.Gallery)), 1, Halls.Gallery)
 	end
@@ -165,6 +193,43 @@ end
 -- May this press count? Every prompt of a hall asks here.
 function Halls.may(person: { alive: boolean, busy: boolean, distance: number }, reach: number, now: number, readyAt: number): boolean
 	return person.alive and not person.busy and person.distance <= reach + 3 and now >= readyAt
+end
+
+-- The manners of the mansion ---------------------------------------------------------------------------------------
+
+export type Manners = { ready: number, lit: number, dark: number } -- the times until which
+function Halls.manners(): Manners
+	return { ready = 0, lit = 0, dark = 0 }
+end
+
+-- May the bell be pulled now? If so the candles are lit, and the bell rests for everybody.
+function Halls.pull(row: any, house: Manners, now: number): boolean
+	if now < house.ready or now < house.dark then
+		return false
+	end
+	house.ready, house.lit = now + row.wait, now + row.lit
+	return true
+end
+
+-- Something in the hall broke. True if the candles were not out already.
+function Halls.broke(row: any, house: Manners, now: number): boolean
+	local fresh = now >= house.dark
+	house.dark, house.lit = now + row.dark, 0
+	return fresh
+end
+
+function Halls.candles(house: Manners, now: number): "Lit" | "Dark" | "Normal"
+	return if now < house.dark then "Dark" elseif now < house.lit then "Lit" else "Normal"
+end
+
+-- One more knock on a rope: how many there have been, and whether that was the last one it needed.
+function Halls.knock(count: number, need: number): (number, boolean)
+	return count + 1, count + 1 >= need
+end
+
+-- Is this spot of the map in the hall, its walls included?
+function Halls.inside(box: any, x: number, z: number): boolean
+	return math.abs(x - box.x) <= box.w / 2 + 1 and math.abs(z - box.z) <= box.d / 2 + 1
 end
 
 -- The searchlight ---------------------------------------------------------------------------------------------------
