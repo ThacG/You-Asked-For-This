@@ -28,7 +28,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Sounds, how to go on:** ElevenLabs has no credits until about 12 January. Astra makes them through Codex and hears them with scripts/quality/astra.py. Work is in assets/.local/SoundRound_2027-01-01: `sh loop.sh w1` runs the jobs without a .done file (7 to 15 are open) and stops at 28% of the five hours. Then rate the best with `hearing.py rate 3`, install with `hearing.py put`, and run `sounds.py hear`.
 
-**Sound pack 8 is not uploaded.** Studio refuses C:/Users/thacg/Downloads/DoubleG Upload/Pack8.ogg although Downloads is on its list. Do not try other folders. published_with_pack8.json in the same round's folder holds its cut marks. Copy it to assets/published_sounds.json once the pack has a number, enter the number with `sounds.py done`, then run `book.py` and give the right to the experience. If a sound has changed since then, pack again.
+**Sound pack 8 is online** (Thac uploaded it by hand, since Studio refuses the folder to the agent), has the right to play in our experience and is in the release files. Ten of its sounds were played from there. The next pack has to go the same way.
 
 **Trap:** the loading screen is called Common in ReplicatedFirst in both places. A pack that calls it something else runs both.
 

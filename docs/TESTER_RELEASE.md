@@ -29,9 +29,9 @@ The five passes have been on sale since 1 January.
 
 **Try with two real accounts first:** buy a pass, give a pass to somebody here and to somebody away, the trip to the run and back, and leaving a run until it is empty.
 
-**Not in these files:** the newest sounds of 1 January, which wait for the upload of pack 8.
+**Sounds:** the 70 newest are in, from pack 8. Three are too weak and stay silent: the brainrot song, the goose hiss and the graveyard air.
 
-The files before this are in `assets/.local/Release/old/0101`.
+The files before this are in `assets/.local/Release/old/0101`, the same version without pack 8 in `old/0101b`.
 
 ## Files of 31 December 2026, the holiday run
 

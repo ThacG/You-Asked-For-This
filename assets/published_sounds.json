@@ -6,7 +6,8 @@
   "Pack4": 114445140416370,
   "Pack5": 135518198340133,
   "Pack6": 111628033251335,
-  "Pack7": 93682751536100
+  "Pack7": 93682751536100,
+  "Pack8": 115070469705938
  },
  "sounds": {
   "AlienChatter": {
@@ -122,16 +123,16 @@
    "to": 31.0705
   },
   "CatHiss": {
-   "from": 31.4205,
-   "pack": "Pack1",
-   "sha": "1fa48ae8eb2e9baf",
-   "to": 32.9356
+   "from": 0.35,
+   "pack": "Pack8",
+   "sha": "85d3d02ccc831276",
+   "to": 1.886
   },
   "CatMeow": {
-   "from": 33.2856,
-   "pack": "Pack1",
-   "sha": "820758c0cb7ac9a0",
-   "to": 34.2856
+   "from": 2.236,
+   "pack": "Pack8",
+   "sha": "0ddd02ee2aea67f6",
+   "to": 3.2449
   },
   "CatPurr": {
    "from": 34.6356,
@@ -177,28 +178,28 @@
    "to": 43.4332
   },
   "ChickenCaught": {
-   "from": 43.7832,
-   "pack": "Pack1",
-   "sha": "c21547c3b1ad2dbe",
-   "to": 45.2983
+   "from": 3.5948,
+   "pack": "Pack8",
+   "sha": "f096a8b6f71b16a6",
+   "to": 5.5801
   },
   "ChickenCluck": {
-   "from": 45.6483,
-   "pack": "Pack1",
-   "sha": "2970749035de9cba",
-   "to": 46.8483
+   "from": 5.9301,
+   "pack": "Pack8",
+   "sha": "1bc952517bd43637",
+   "to": 7.2021
   },
   "ChickenPant": {
-   "from": 47.1983,
-   "pack": "Pack1",
-   "sha": "04438668a05986b8",
-   "to": 49.2358
+   "from": 7.5521,
+   "pack": "Pack8",
+   "sha": "45ab57e22df31800",
+   "to": 9.6161
   },
   "ChickenSquawk": {
-   "from": 49.5858,
-   "pack": "Pack1",
-   "sha": "871e5631f0a1faaf",
-   "to": 51.3458
+   "from": 9.9661,
+   "pack": "Pack8",
+   "sha": "c1275879dbc87979",
+   "to": 11.6941
   },
   "ChickenStartle": {
    "from": 51.6958,
@@ -227,10 +228,10 @@
    "to": 55.7562
   },
   "ClownHonk": {
-   "from": 56.1062,
-   "pack": "Pack1",
-   "sha": "d450c7fae5314894",
-   "to": 57.1511
+   "from": 12.0441,
+   "pack": "Pack8",
+   "sha": "f81c79cc8d5d185b",
+   "to": 12.7881
   },
   "ClownJingle": {
    "from": 57.5011,
@@ -245,10 +246,10 @@
    "to": 61.167
   },
   "ClownStep": {
-   "from": 61.5169,
-   "pack": "Pack1",
-   "sha": "c5674029630070c9",
-   "to": 62.1439
+   "from": 13.1381,
+   "pack": "Pack8",
+   "sha": "221d334c3defa8d3",
+   "to": 13.7861
   },
   "CoinJingle": {
    "from": 62.4939,
@@ -269,10 +270,10 @@
    "to": 65.6438
   },
   "DeeperLift": {
-   "from": 7.8199,
-   "pack": "Pack7",
-   "sha": "7862dbe19142d2bf",
-   "to": 11.9733
+   "from": 14.1361,
+   "pack": "Pack8",
+   "sha": "d4467beadd50e478",
+   "to": 18.6961
   },
   "Desert": {
    "from": 169.7371,
@@ -294,34 +295,34 @@
    "to": 75.0148
   },
   "DinosaurBreath": {
-   "from": 75.3648,
-   "pack": "Pack1",
-   "sha": "e1df044b9559d21c",
-   "to": 84.377
+   "from": 19.046,
+   "pack": "Pack8",
+   "sha": "3a9586a6dc238e2a",
+   "to": 26.102
   },
   "DinosaurCrash": {
-   "from": 84.727,
-   "pack": "Pack1",
-   "sha": "555848ada9cfd2f0",
-   "to": 89.3507
+   "from": 26.452,
+   "pack": "Pack8",
+   "sha": "532a09aa8a57a3c4",
+   "to": 30.796
   },
   "DinosaurGrunt": {
-   "from": 89.7007,
-   "pack": "Pack1",
-   "sha": "0624d5143d13c4c9",
-   "to": 93.2272
+   "from": 31.146,
+   "pack": "Pack8",
+   "sha": "5361a694a064185d",
+   "to": 34.722
   },
   "DinosaurGrunt2": {
-   "from": 93.5772,
-   "pack": "Pack1",
-   "sha": "da991832166b20f6",
-   "to": 97.1037
+   "from": 35.072,
+   "pack": "Pack8",
+   "sha": "35ea97a95e3c2c4a",
+   "to": 38.5202
   },
   "DinosaurMunch": {
-   "from": 97.4537,
-   "pack": "Pack1",
-   "sha": "f9e1cc4f1937e807",
-   "to": 100.8496
+   "from": 38.8701,
+   "pack": "Pack8",
+   "sha": "0566a16d28590c3e",
+   "to": 42.1822
   },
   "DinosaurMunch2": {
    "from": 101.1996,
@@ -342,16 +343,16 @@
    "to": 119.7934
   },
   "DinosaurScream": {
-   "from": 120.1434,
-   "pack": "Pack1",
-   "sha": "739fe3b4066fd546",
-   "to": 125.3679
+   "from": 42.5321,
+   "pack": "Pack8",
+   "sha": "758e5668304d6953",
+   "to": 44.8361
   },
   "DinosaurScream2": {
-   "from": 125.7178,
-   "pack": "Pack1",
-   "sha": "72f2ddc256ff3d94",
-   "to": 131.6476
+   "from": 45.1861,
+   "pack": "Pack8",
+   "sha": "bb4923879560773d",
+   "to": 50.6101
   },
   "DinosaurSnap": {
    "from": 131.9976,
@@ -360,16 +361,16 @@
    "to": 133.3299
   },
   "DinosaurSnap2": {
-   "from": 133.6798,
-   "pack": "Pack1",
-   "sha": "1db07b400e52cc47",
-   "to": 134.9076
+   "from": 50.9601,
+   "pack": "Pack8",
+   "sha": "a6e236c4f2bcbde7",
+   "to": 51.9921
   },
   "DinosaurStep": {
-   "from": 135.2576,
-   "pack": "Pack1",
-   "sha": "d4ba169a11a699d9",
-   "to": 136.7988
+   "from": 52.3421,
+   "pack": "Pack8",
+   "sha": "2e1d491e27516dac",
+   "to": 54.3101
   },
   "DinosaurStep2": {
    "from": 137.1488,
@@ -384,16 +385,22 @@
    "to": 140.04
   },
   "DogWhine": {
-   "from": 140.39,
-   "pack": "Pack1",
-   "sha": "6e5154116de14ed4",
-   "to": 141.4349
+   "from": 54.6601,
+   "pack": "Pack8",
+   "sha": "77cd477f13c95ca4",
+   "to": 56.3401
   },
   "DoorKnock": {
    "from": 12.3233,
    "pack": "Pack7",
    "sha": "0f1e335b6420b10c",
    "to": 13.0286
+  },
+  "DoubleGiggle": {
+   "from": 56.6901,
+   "pack": "Pack8",
+   "sha": "4426ad3e4a812919",
+   "to": 58.2261
   },
   "DoubleTag": {
    "from": 13.3786,
@@ -408,10 +415,10 @@
    "to": 143.7848
   },
   "DragonRoar": {
-   "from": 144.1348,
-   "pack": "Pack1",
-   "sha": "ef5ed03fce73b814",
-   "to": 146.3348
+   "from": 58.5761,
+   "pack": "Pack8",
+   "sha": "65e2d321cc93939b",
+   "to": 61.7369
   },
   "DuckQuack": {
    "from": 146.6848,
@@ -420,10 +427,10 @@
    "to": 147.5648
   },
   "FilmArrive": {
-   "from": 147.9148,
-   "pack": "Pack1",
-   "sha": "23598b30299aa782",
-   "to": 150.945
+   "from": 62.0868,
+   "pack": "Pack8",
+   "sha": "9d625eab58e2d38a",
+   "to": 65.4229
   },
   "FilmDrift": {
    "from": 151.2949,
@@ -462,10 +469,10 @@
    "to": 184.133
   },
   "Film_1": {
-   "from": 226.736,
-   "pack": "Pack4",
-   "sha": "d9eb4056c81d6b62",
-   "to": 238.7785
+   "from": 264.2577,
+   "pack": "Pack8",
+   "sha": "f5cd8fdab799508b",
+   "to": 276.3537
   },
   "Film_2": {
    "from": 239.1284,
@@ -486,16 +493,16 @@
    "to": 18.65
   },
   "FindMythic": {
-   "from": 19.0,
-   "pack": "Pack7",
-   "sha": "dfcce7bc520ae645",
-   "to": 22.631
+   "from": 65.7728,
+   "pack": "Pack8",
+   "sha": "bef61c76ac43278b",
+   "to": 68.8208
   },
   "FireLight": {
-   "from": 184.483,
-   "pack": "Pack1",
-   "sha": "9a12b40fdd9aebfb",
-   "to": 186.483
+   "from": 69.1708,
+   "pack": "Pack8",
+   "sha": "b65ca10dd8bc28bc",
+   "to": 72.1488
   },
   "FireLoop": {
    "from": 186.9529,
@@ -505,10 +512,10 @@
    "to": 194.9529
   },
   "FlaskSmash": {
-   "from": 195.4229,
-   "pack": "Pack1",
-   "sha": "531a8f489497f5be",
-   "to": 196.9029
+   "from": 72.4988,
+   "pack": "Pack8",
+   "sha": "a0b741afb97dcbba",
+   "to": 74.7192
   },
   "Forest": {
    "from": 251.6409,
@@ -518,10 +525,10 @@
    "to": 311.6702
   },
   "FrogRibbit": {
-   "from": 197.2529,
-   "pack": "Pack1",
-   "sha": "03da980f5dce3a62",
-   "to": 198.2978
+   "from": 75.0691,
+   "pack": "Pack8",
+   "sha": "c3033d5b1811a5e4",
+   "to": 76.1732
   },
   "FuseHiss": {
    "from": 198.6478,
@@ -530,10 +537,10 @@
    "to": 200.6853
   },
   "GateBonk": {
-   "from": 201.0353,
-   "pack": "Pack1",
-   "sha": "2a140b9784abb92f",
-   "to": 202.4459
+   "from": 76.5231,
+   "pack": "Pack8",
+   "sha": "81ee752671cb260d",
+   "to": 77.5311
   },
   "GateSlam": {
    "from": 202.7959,
@@ -554,10 +561,10 @@
    "to": 211.6526
   },
   "GhostWail": {
-   "from": 212.0026,
-   "pack": "Pack1",
-   "sha": "d807c8fa4fc84c60",
-   "to": 215.0328
+   "from": 77.8811,
+   "pack": "Pack8",
+   "sha": "0b680ecbe3884d89",
+   "to": 80.4251
   },
   "Giant": {
    "from": 312.2602,
@@ -566,11 +573,17 @@
    "sha": "d8dfb3b61f0cd180",
    "to": 360.2994
   },
+  "GooseHonk": {
+   "from": 80.7751,
+   "pack": "Pack8",
+   "sha": "96c178dbef86ae54",
+   "to": 82.3831
+  },
   "GorillaRoar": {
-   "from": 215.3827,
-   "pack": "Pack1",
-   "sha": "002e8a8b7a4683a2",
-   "to": 220.3983
+   "from": 82.7331,
+   "pack": "Pack8",
+   "sha": "f9f9c5c197c0fd3d",
+   "to": 87.7011
   },
   "GraveBell": {
    "from": 22.981,
@@ -579,10 +592,10 @@
    "to": 25.9589
   },
   "GraveThinks": {
-   "from": 26.3089,
-   "pack": "Pack7",
-   "sha": "165df2c80b11cebe",
-   "to": 30.1489
+   "from": 88.0511,
+   "pack": "Pack8",
+   "sha": "fb95e65f401b40e4",
+   "to": 91.8911
   },
   "GravityOff": {
    "from": 220.7482,
@@ -628,10 +641,10 @@
    "to": 36.2666
   },
   "KaijuBeam": {
-   "from": 228.5857,
-   "pack": "Pack1",
-   "sha": "f69569c38322a5a6",
-   "to": 232.5857
+   "from": 92.241,
+   "pack": "Pack8",
+   "sha": "88c56c4f3341b66f",
+   "to": 96.2731
   },
   "KaijuBite": {
    "from": 232.9357,
@@ -652,10 +665,10 @@
    "to": 247.5083
   },
   "KaijuTail": {
-   "from": 247.8583,
-   "pack": "Pack1",
-   "sha": "93a7cc7be0485ef7",
-   "to": 250.3383
+   "from": 96.623,
+   "pack": "Pack8",
+   "sha": "e9a8b7f8485ab9b1",
+   "to": 100.0551
   },
   "LaserAlarm": {
    "from": 250.6882,
@@ -670,10 +683,10 @@
    "to": 255.0611
   },
   "LeverPull": {
-   "from": 255.411,
-   "pack": "Pack1",
-   "sha": "82492b2600bea826",
-   "to": 256.4559
+   "from": 100.405,
+   "pack": "Pack8",
+   "sha": "91c95691a7948388",
+   "to": 101.773
   },
   "LiftBell": {
    "from": 36.6166,
@@ -726,22 +739,22 @@
    "to": 47.8959
   },
   "MonkeyChatter": {
-   "from": 48.3659,
-   "pack": "Pack7",
-   "sha": "531d7aff7fe6da85",
-   "to": 49.7765
+   "from": 102.123,
+   "pack": "Pack8",
+   "sha": "821d442d382edbc5",
+   "to": 104.1606
   },
   "MonkeyScream": {
-   "from": 261.0918,
-   "pack": "Pack1",
-   "sha": "466d02a80cd990d5",
-   "to": 262.3718
+   "from": 104.5105,
+   "pack": "Pack8",
+   "sha": "1e092bb7bf96d97b",
+   "to": 105.9985
   },
   "MummyGroan": {
-   "from": 262.7217,
-   "pack": "Pack1",
-   "sha": "6f4276a714c1d34c",
-   "to": 265.752
+   "from": 106.3485,
+   "pack": "Pack8",
+   "sha": "cc6d943fbea71436",
+   "to": 109.2765
   },
   "MummyWrap": {
    "from": 266.1019,
@@ -781,10 +794,10 @@
    "to": 272.009
   },
   "OfferChime": {
-   "from": 272.359,
-   "pack": "Pack1",
-   "sha": "229455bd41c42e88",
-   "to": 274.3965
+   "from": 109.6265,
+   "pack": "Pack8",
+   "sha": "1a0d77273ff76992",
+   "to": 111.2983
   },
   "OfficeHum": {
    "from": 274.8665,
@@ -825,10 +838,10 @@
    "to": 294.547
   },
   "PhoneRing": {
-   "from": 294.897,
-   "pack": "Pack1",
-   "sha": "81eef06246436cad",
-   "to": 296.897
+   "from": 111.6483,
+   "pack": "Pack8",
+   "sha": "126c170186a4cf5b",
+   "to": 114.2606
   },
   "PigOink": {
    "from": 297.247,
@@ -837,10 +850,10 @@
    "to": 298.247
   },
   "PigSqueal": {
-   "from": 298.5969,
-   "pack": "Pack1",
-   "sha": "b3e0ab00035e6548",
-   "to": 299.8769
+   "from": 114.6105,
+   "pack": "Pack8",
+   "sha": "7b48c451d1d7934f",
+   "to": 116.1518
   },
   "PirateArr": {
    "from": 300.2269,
@@ -862,10 +875,10 @@
    "to": 303.7393
   },
   "ProblemGust": {
-   "from": 304.0893,
-   "pack": "Pack1",
-   "sha": "9edb70e7d830f9ac",
-   "to": 309.0893
+   "from": 116.5017,
+   "pack": "Pack8",
+   "sha": "c24a6bda48704264",
+   "to": 120.6662
   },
   "ProblemLava": {
    "from": 309.4393,
@@ -874,17 +887,17 @@
    "to": 313.4883
   },
   "ProblemMeteor": {
-   "from": 313.8383,
-   "pack": "Pack1",
-   "sha": "0cf7651ace6a812d",
-   "to": 316.3183
+   "from": 121.0162,
+   "pack": "Pack8",
+   "sha": "58c05c3b540f8b32",
+   "to": 125.4831
   },
   "ProblemMusic": {
-   "from": 316.7882,
+   "from": 125.9531,
    "loop": true,
-   "pack": "Pack1",
-   "sha": "a2ac720de93681ca",
-   "to": 346.829
+   "pack": "Pack8",
+   "sha": "dbe71552971629c0",
+   "to": 155.9531
   },
   "ProblemSplash": {
    "from": 347.299,
@@ -905,10 +918,10 @@
    "to": 60.2939
   },
   "ProblemYawn": {
-   "from": 352.1449,
-   "pack": "Pack1",
-   "sha": "125129b05ea18791",
-   "to": 354.6249
+   "from": 156.4231,
+   "pack": "Pack8",
+   "sha": "7e27898a88b1c518",
+   "to": 159.2443
   },
   "PurchaseDenied": {
    "from": 60.6439,
@@ -948,10 +961,10 @@
    "to": 359.4375
   },
   "RobotCharge": {
-   "from": 359.7875,
-   "pack": "Pack1",
-   "sha": "28ec3d3feb435bea",
-   "to": 361.5899
+   "from": 159.5943,
+   "pack": "Pack8",
+   "sha": "4aa463b2320be479",
+   "to": 161.5943
   },
   "RobotRoll": {
    "from": 361.9399,
@@ -1000,11 +1013,11 @@
    "to": 25.1057
   },
   "RoomCity": {
-   "from": 25.6956,
+   "from": 162.0642,
    "loop": true,
-   "pack": "Pack2",
-   "sha": "af9ed45eb0fd71af",
-   "to": 35.7267
+   "pack": "Pack8",
+   "sha": "9597513f19939c66",
+   "to": 171.4483
   },
   "RoomDesert": {
    "from": 36.3166,
@@ -1042,11 +1055,11 @@
    "to": 93.8733
   },
   "RoomPrison": {
-   "from": 94.4633,
+   "from": 172.0382,
    "loop": true,
-   "pack": "Pack2",
-   "sha": "fb5e0d0d5930c802",
-   "to": 106.4633
+   "pack": "Pack8",
+   "sha": "7900fa49fc04b759",
+   "to": 190.0382
   },
   "RoomSchool": {
    "from": 107.0532,
@@ -1069,17 +1082,17 @@
    "to": 132.3867
   },
   "SaucerBeam": {
-   "from": 87.1653,
-   "pack": "Pack7",
-   "sha": "55277e3de21c64ca",
-   "to": 88.8894
+   "from": 190.5082,
+   "pack": "Pack8",
+   "sha": "3ea06fc60e733c4f",
+   "to": 192.8331
   },
   "SaucerHum": {
-   "from": 134.8066,
+   "from": 193.3031,
    "loop": true,
-   "pack": "Pack2",
-   "sha": "4689ce02630cdf58",
-   "to": 139.8483
+   "pack": "Pack8",
+   "sha": "2f76ab7413f28554",
+   "to": 198.1031
   },
   "School": {
    "from": 307.5217,
@@ -1095,10 +1108,10 @@
    "to": 146.8168
   },
   "SharkRumble": {
-   "from": 147.1668,
-   "pack": "Pack2",
-   "sha": "834513ace24ba0cf",
-   "to": 150.197
+   "from": 198.5731,
+   "pack": "Pack8",
+   "sha": "3483939ae2438487",
+   "to": 201.4051
   },
   "SharkSpot": {
    "from": 150.5469,
@@ -1113,10 +1126,10 @@
    "to": 155.0047
   },
   "ShopClosing": {
-   "from": 155.3546,
-   "pack": "Pack2",
-   "sha": "e9468207b8517f22",
-   "to": 159.4036
+   "from": 201.7551,
+   "pack": "Pack8",
+   "sha": "278badac715d5d55",
+   "to": 207.7551
   },
   "ShopHeartbeat": {
    "from": 159.8736,
@@ -1126,10 +1139,10 @@
    "to": 174.8736
   },
   "ShopPowerCut": {
-   "from": 175.3436,
-   "pack": "Pack2",
-   "sha": "77338f945ab4a8f9",
-   "to": 179.3436
+   "from": 208.105,
+   "pack": "Pack8",
+   "sha": "fc64f906bd54c1c9",
+   "to": 212.329
   },
   "SkeletonRattle": {
    "from": 179.6936,
@@ -1150,10 +1163,10 @@
    "to": 184.3535
   },
   "SlimeSplat": {
-   "from": 184.7035,
-   "pack": "Pack2",
-   "sha": "4f7928727d77ce39",
-   "to": 185.9312
+   "from": 212.679,
+   "pack": "Pack8",
+   "sha": "eed7760959a5129a",
+   "to": 213.855
   },
   "SlimeSquish": {
    "from": 186.2812,
@@ -1168,16 +1181,16 @@
    "to": 189.2696
   },
   "SmashCans": {
-   "from": 189.6195,
-   "pack": "Pack2",
-   "sha": "fc141b8559fd3f67",
-   "to": 192.0995
+   "from": 214.205,
+   "pack": "Pack8",
+   "sha": "e9dbdbb47f83efd7",
+   "to": 216.3209
   },
   "SmashGlass": {
-   "from": 192.4495,
-   "pack": "Pack2",
-   "sha": "65bb0192cb4c782b",
-   "to": 194.4495
+   "from": 216.6709,
+   "pack": "Pack8",
+   "sha": "4bf921ed6ab5f110",
+   "to": 218.6629
   },
   "SmashPots": {
    "from": 194.7995,
@@ -1186,16 +1199,16 @@
    "to": 197.046
   },
   "SmashShelf": {
-   "from": 197.396,
-   "pack": "Pack2",
-   "sha": "84c6942e6ca4532c",
-   "to": 199.876
+   "from": 219.0129,
+   "pack": "Pack8",
+   "sha": "c6fd7dc24c2817be",
+   "to": 221.2689
   },
   "SmashWall": {
-   "from": 200.226,
-   "pack": "Pack2",
-   "sha": "aa6ec4d1821b70d6",
-   "to": 202.706
+   "from": 221.6189,
+   "pack": "Pack8",
+   "sha": "02be2dc4a9c0e1b3",
+   "to": 224.1789
   },
   "SmashWood": {
    "from": 203.056,
@@ -1291,10 +1304,10 @@
    "to": 120.8314
   },
   "SurpriseBeep": {
-   "from": 237.4929,
-   "pack": "Pack2",
-   "sha": "65a4c7fc25182227",
-   "to": 238.4929
+   "from": 224.5289,
+   "pack": "Pack8",
+   "sha": "1f14a3bc3d4898d3",
+   "to": 225.417
   },
   "SurpriseChime": {
    "from": 238.8429,
@@ -1303,10 +1316,10 @@
    "to": 240.8429
   },
   "SurpriseCrash": {
-   "from": 241.1928,
-   "pack": "Pack2",
-   "sha": "be505053ce2409e5",
-   "to": 244.223
+   "from": 225.767,
+   "pack": "Pack8",
+   "sha": "6d49e4ec5eb5e8de",
+   "to": 228.9801
   },
   "SurpriseJam": {
    "from": 244.573,
@@ -1315,10 +1328,10 @@
    "to": 247.053
   },
   "SurpriseRumble": {
-   "from": 247.403,
-   "pack": "Pack2",
-   "sha": "22b986d06cb34fb6",
-   "to": 256.4414
+   "from": 229.33,
+   "pack": "Pack8",
+   "sha": "7f228fa98db77643",
+   "to": 238.0027
   },
   "TagYou": {
    "from": 98.1886,
@@ -1339,10 +1352,10 @@
    "to": 100.1321
   },
   "ThingCaught": {
-   "from": 258.6213,
-   "pack": "Pack2",
-   "sha": "12ed1da9859a640b",
-   "to": 259.8491
+   "from": 238.3527,
+   "pack": "Pack8",
+   "sha": "b01bf482effbff00",
+   "to": 239.9847
   },
   "ThingGasp": {
    "from": 260.199,
@@ -1357,16 +1370,16 @@
    "to": 262.9515
   },
   "ThingPant": {
-   "from": 263.3015,
-   "pack": "Pack2",
-   "sha": "6095a52d38338010",
-   "to": 265.339
+   "from": 240.3347,
+   "pack": "Pack8",
+   "sha": "fa23fa00d0b3c6bc",
+   "to": 242.8947
   },
   "ThingScream": {
-   "from": 265.689,
-   "pack": "Pack2",
-   "sha": "271ce15a4923b184",
-   "to": 267.169
+   "from": 243.2446,
+   "pack": "Pack8",
+   "sha": "f4fa71717887f9ab",
+   "to": 245.2038
   },
   "TideHorn": {
    "from": 267.519,
@@ -1388,10 +1401,10 @@
    "to": 286.0189
   },
   "ToiletFlush": {
-   "from": 286.3689,
-   "pack": "Pack2",
-   "sha": "11c5fcb03a3254ff",
-   "to": 288.3689
+   "from": 245.5538,
+   "pack": "Pack8",
+   "sha": "e67acf77958919e4",
+   "to": 248.6498
   },
   "TombDoorBoom": {
    "from": 100.4821,
@@ -1418,16 +1431,16 @@
    "to": 129.3471
   },
   "WitchCackle": {
-   "from": 292.1366,
-   "pack": "Pack2",
-   "sha": "97cdcc0f02900f58",
-   "to": 293.8966
+   "from": 248.9998,
+   "pack": "Pack8",
+   "sha": "6b2cbd4be1f9aa2f",
+   "to": 251.3278
   },
   "WizardCast": {
-   "from": 294.2466,
-   "pack": "Pack2",
-   "sha": "eb5f100579deaebe",
-   "to": 295.6066
+   "from": 251.6778,
+   "pack": "Pack8",
+   "sha": "e7ab6d22ac7ac6de",
+   "to": 253.6458
   },
   "WizardMumble": {
    "from": 295.9566,
@@ -1442,10 +1455,10 @@
    "to": 299.6666
   },
   "WolfHowl": {
-   "from": 300.0165,
-   "pack": "Pack2",
-   "sha": "ca5d3b3d2e21c06b",
-   "to": 302.5765
+   "from": 253.9958,
+   "pack": "Pack8",
+   "sha": "ddf27ff684e72356",
+   "to": 257.2838
   },
   "WolfSniff": {
    "from": 302.9265,
@@ -1454,10 +1467,10 @@
    "to": 304.4065
   },
   "YetiRoar": {
-   "from": 304.7565,
-   "pack": "Pack2",
-   "sha": "f8c8fce5d97f058b",
-   "to": 309.772
+   "from": 257.6337,
+   "pack": "Pack8",
+   "sha": "efca13122a1a5353",
+   "to": 262.5778
   },
   "ZombieGrab": {
    "from": 310.122,
@@ -1515,10 +1528,10 @@
    "to": 208.4126
   },
   "doubleg_bossdesk/PadStep": {
-   "from": 110.94,
-   "pack": "Pack3",
-   "sha": "2afcff5911d18d42",
-   "to": 111.7759
+   "from": 262.9277,
+   "pack": "Pack8",
+   "sha": "71a50022b4263d58",
+   "to": 263.9077
   },
   "doubleg_bossdesk/Room": {
    "from": 112.2459,
