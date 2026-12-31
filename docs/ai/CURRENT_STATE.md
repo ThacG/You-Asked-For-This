@@ -1,4 +1,4 @@
-# Current state · 31 December 2026
+# Current state · 1 January 2027
 
 ## Current playable
 
@@ -11,8 +11,10 @@ The **capsule run** is the new direction: launch, contract, storage, vote and de
 | Contract catalogue and round rules | Tested outside Roblox, 16 configurations |
 | Server round loop, prompts, hazard and extraction | Implemented and synced to the cloud place. One client tested catching, extraction, reset, respawning and falling. No multiplayer test. |
 | HUD | Implemented as one status label. Touch layout untested. |
-| **The holiday run of 31 December** | Finished and stopped. The [list](../plans/HOLIDAY_RUN.md) has the state of each point. Release files are ready, Thac publishes them. |
-| Quality gate | All concept pictures, models, characters, items, places, screens and effects pass. Ten sounds are below 8 after several rounds of mixing and Codex's marks: graveyard night 7.8, power cut 7.6, party music 7.2, alien 6.4, goose honk, goose hiss, penguin, brainrot song and the double's giggle 6.0, lobby room 5.6. The game keeps them out: where an older recording is online it goes on playing (power cut, party music, alien, penguin, lobby room), the other five are silent (graveyard night, both goose sounds, brainrot song, giggle). The brainrot's beat is shown on a sign, so it can be played without its song. The [ratings](../RATINGS.md) list every mark. |
+| **The holiday run of 31 December** | Finished and stopped. The [list](../plans/HOLIDAY_RUN.md) has the state of each point. It is part of the release files of 1 January 2027, which Thac publishes. |
+| Quality gate | All concept pictures, characters, items, places, screens and effects pass. **Sounds do not:** heard three times each by Astra, 151 of 254 sounds and tunes are at 8 or more and 103 below, the weakest being the museum room, the gate and the spider landing. Astra goes on making new ones. The [ratings](../RATINGS.md) list every mark. |
+| Passes and gifts | Five passes are on sale since 1 January 2027. Gifts to people here or away, by name or number, are implemented, with 90 checks and a try with stand-ins in Studio. No real purchase or gift has been made. The gift products are off sale until the new files are online. |
+| Fixes after the second playtest | Skipping the loading screen, lobby screens without a dark room, lobby music and a run that ends when it is empty. In the release files of 1 January, runtime tested with one player. The end of an empty run only by rule suites. |
 | Places | 21 offered: the older ones, and new cavern, graveyard, farm, arctic, hotel, Candyland and volcano. Underwater and the moon exist with stand-in shapes and are held back outside Studio. Looked at in Studio with one player. |
 | Floors | School, mansion, museum, station, city and supermarket 2, hospital, prison, hotel and castle keep 3, the cavern has a second one below. All walked in Studio with one player. |
 | Difficulty that is felt | Hard contracts get more and worse traps, stronger monsters and targets that are harder to fetch. Rule suites `traps`, `trapservice`, `difficulty`, `objectives` and hunts with one player. |

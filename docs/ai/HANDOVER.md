@@ -13,11 +13,30 @@ Codex and Claude Code alternate on this repository. When one reaches its usage l
 
 Update the section below before stopping and after each milestone, since a limit can arrive without warning. Record what is verified, what is only assumed, the next step, anything waiting on Thac or Mint, and local files outside Git. Leave uncommitted work described here. Name the agent in the commit trailer. Never record keys, tokens or session IDs.
 
-## Latest session · 31 December 2026 · Claude Code
+## Latest session · 1 January 2027 · Claude Code
+
+**Thac's list after the second playtest.** Release files with all of it are in assets/.local/Release/New. Thac publishes them.
+
+| Point | State |
+| --- | --- |
+| Loading screen can be skipped, mouse is free | Clicked in Studio, in the release file |
+| Lobby screens cover only what they need, nothing behind them gets dark | Looked at in Studio, in the release file |
+| Music in the lobby | Pack 7 had no right to play in our experience. It has it now. Plays in Studio, **not heard in the published game** |
+| An empty run is over for good, no free second try | Rule suites. The real trip needs the published game |
+| Passes on sale, gifts to people here or away by name or number | Passes are on sale. Gifts: 90 checks and a try with stand-ins in Studio. **No real purchase yet.** The five gift products are off sale until the new files are online |
+| Every sound at 8 or more by ear | **Not done.** 151 of 254 sounds and tunes pass, 103 are below. Astra makes and rates them, see below |
+
+**Sounds, how to go on:** ElevenLabs has no credits until about 12 January. Astra makes them through Codex and hears them with scripts/quality/astra.py. Work is in assets/.local/SoundRound_2027-01-01: `sh loop.sh w1` runs the jobs without a .done file (7 to 15 are open) and stops at 28% of the five hours. Then rate the best with `hearing.py rate 3`, install with `hearing.py put`, and run `sounds.py hear`.
+
+**Sound pack 8 is not uploaded.** Studio refuses C:/Users/thacg/Downloads/DoubleG Upload/Pack8.ogg although Downloads is on its list. Do not try other folders. published_with_pack8.json in the same round's folder holds its cut marks. Copy it to assets/published_sounds.json once the pack has a number, enter the number with `sounds.py done`, then run `book.py` and give the right to the experience. If a sound has changed since then, pack again.
+
+**Trap:** the loading screen is called Common in ReplicatedFirst in both places. A pack that calls it something else runs both.
+
+## Before that · 31 December 2026 · Claude Code
 
 **The holiday run is finished and stopped, on Thac's word.** Do not go on with new words or places unless Thac says so. The [holiday run](../plans/HOLIDAY_RUN.md) has the list, the state of each point and the log. Everything is on the branch feature/doubleg-development-pipeline.
 
-**Waiting for Thac:** publish both files in assets/.local/Release/New one right after the other, then put the five passes on sale. The clicks are in the [tester release](../TESTER_RELEASE.md). A yes for new recordings of the ten sounds below 8, which are listed in [current state](CURRENT_STATE.md).
+**Waiting for Thac:** publish both new files in assets/.local/Release/New one right after the other. The clicks are in the [tester release](../TESTER_RELEASE.md).
 
 | What the run added | Where |
 | --- | --- |

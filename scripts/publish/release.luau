@@ -20,8 +20,12 @@ return function()
 		end
 	end
 	local starter = game:GetService("StarterPlayer").StarterPlayerScripts
-	if starter:FindFirstChild("BossDeskSkin") then
-		starter.BossDeskSkin:Destroy()
+	for _, name in { "BossDeskSkin", "AutoTask" } do -- AutoTask holds prompts by itself, for tests
+		local old = starter:FindFirstChild(name)
+		if old then
+			old:Destroy()
+			table.insert(log, "removed " .. name)
+		end
 	end
 
 	-- Roblox merges the maps of a SurfaceAppearance or a MaterialVariant into a texture pack. For our uploaded pictures it did not find these

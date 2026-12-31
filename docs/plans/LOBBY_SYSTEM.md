@@ -2,7 +2,7 @@
 
 Shop, gamepasses, leaderboards, invites, settings and the saved profile. This page is the interface between the rules (server, shared data) and whoever draws the screens or reads an effect.
 
-**Status:** rules, data and server side are written and tested outside Studio. No screen exists yet, and nothing in a run reads the perks yet, see [what has to be connected](#what-has-to-be-connected).
+**Status:** rules, screens and the link to the run are built and tried in Studio with one player. Real purchases, gifts and invitations need the published game.
 
 | What | Where |
 | --- | --- |

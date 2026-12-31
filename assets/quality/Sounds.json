@@ -724,33 +724,35 @@
   ],
   "older": "1d7e97df4a84",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "1fa48ae8eb2e",
+   "on": "2027-01-01",
+   "stamp": "85d3d02ccc83",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 3,
     "loud": 9.5,
-    "real": 8.5,
+    "real": 7.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a bear growling 96%, not like a cat hissing"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "1fa48ae8eb2e",
    "listened": true,
-   "mark": 7.1,
+   "redo": "",
+   "stamp": "85d3d02ccc83",
+   "mark": 8.3,
    "marks": {
-    "recognise": 7.0,
-    "mood": 7.5,
-    "body": 6.7,
-    "shape": 7.0,
-    "clean": 7.4
+    "recognise": 8.5,
+    "mood": 8.57,
+    "body": 7.93,
+    "shape": 8.4,
+    "clean": 8.2
    },
-   "heard": "forceful breathy hiss",
-   "good": "sustained hostility",
-   "improve": "add feline throat rasp and a sharper spit onset",
-   "redo": ""
+   "heard": "cat hissing",
+   "good": "convincing initial spit and rasp",
+   "improve": "retain more feline throat texture"
   }
  },
  "CatMeow": {
@@ -1784,33 +1786,35 @@
   "older": "fed2dd885f96",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "c0686d27b7db",
+   "stamp": "3a9586a6dc23",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 3,
     "loud": 8.5,
     "real": 9.5,
     "clean": 9.5,
     "scary": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a huge dinosaur roaring 95%, not like a huge monster growling and breathing"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "c0686d27b7db",
    "listened": true,
-   "mark": 6.3,
+   "redo": "",
+   "stamp": "3a9586a6dc23",
+   "mark": 8.2,
    "marks": {
-    "recognise": 5.27,
-    "mood": 7.93,
-    "body": 7.13,
-    "shape": 6.33,
-    "clean": 7.07
+    "recognise": 8.17,
+    "mood": 8.67,
+    "body": 8.6,
+    "shape": 7.97,
+    "clean": 7.8
    },
-   "heard": "cavernous mechanical drone with animal groaning",
-   "good": "ominous sustained rumble",
-   "improve": "distinct intimate inhalations, wet exhalations and throat movement",
-   "redo": ""
+   "heard": "cavernous creature breathing",
+   "good": "immense rumble and saliva detail",
+   "improve": "bring breaths closer, reduce cavernous wash"
   }
  },
  "DinosaurCrash": {
@@ -1866,10 +1870,10 @@
   "scary": true,
   "older": "922810dd3e70",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "0624d5143d13",
+   "on": "2027-01-01",
+   "stamp": "5361a694a064",
    "marks": {
-    "recognise": 8,
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5,
@@ -1880,20 +1884,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "0624d5143d13",
    "listened": true,
-   "mark": 6.4,
+   "redo": "",
+   "stamp": "5361a694a064",
+   "mark": 8.6,
    "marks": {
-    "recognise": 5.5,
-    "mood": 7.1,
-    "body": 6.9,
-    "shape": 6.0,
-    "clean": 6.7
+    "recognise": 8.97,
+    "mood": 8.53,
+    "body": 8.57,
+    "shape": 8.8,
+    "clean": 8.17
    },
-   "heard": "a distant growling creature with a rattling onset",
-   "good": "ominous low resonance",
-   "improve": "articulate nasal sniffs and explosive snorting",
-   "redo": ""
+   "heard": "large beast sniffing and growling",
+   "good": "expressive nostrils and guttural vibration",
+   "improve": "smooth transition into pitched growl"
   }
  },
  "DinosaurGrunt2": {
@@ -1945,9 +1949,9 @@
   "older": "d9b11373ec4e",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "7eca44a5bba0",
+   "stamp": "0566a16d2859",
    "marks": {
-    "recognise": 8,
+    "recognise": 9,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
@@ -1957,20 +1961,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "7eca44a5bba0",
    "listened": true,
-   "mark": 7.6,
+   "redo": "",
+   "stamp": "0566a16d2859",
+   "mark": 8.2,
    "marks": {
-    "recognise": 7.83,
-    "mood": 7.4,
-    "body": 7.5,
-    "shape": 7.57,
-    "clean": 7.83
+    "recognise": 8.57,
+    "mood": 8.33,
+    "body": 8.4,
+    "shape": 8.03,
+    "clean": 7.9
    },
-   "heard": "animal grunting while crunching food",
-   "good": "convincing wet crunches",
-   "improve": "heavier jaw closures and longer fibrous tearing",
-   "redo": ""
+   "heard": "growling beast chewing flesh",
+   "good": "convincing wet resistance and vocal weight",
+   "improve": "distinguish one sustained tearing pull"
   }
  },
  "DinosaurMunch2": {
@@ -2093,47 +2097,7 @@
   "older": "a4ffa37936d9",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "52902fc0cb7f",
-   "marks": {
-    "recognise": 3,
-    "loud": 9.5,
-    "real": 9.5,
-    "clean": 9.5,
-    "scary": 9.5
-   },
-   "faults": [
-    "sounds like a dragon roaring 53%, not like a huge dinosaur roaring"
-   ]
-  },
-  "judge": {
-   "by": "Astra",
-   "on": "2027-01-01",
-   "stamp": "52902fc0cb7f",
-   "listened": true,
-   "mark": 7.4,
-   "marks": {
-    "recognise": 7.47,
-    "mood": 8.3,
-    "body": 6.4,
-    "shape": 7.9,
-    "clean": 7.4
-   },
-   "heard": "shrill monster scream in a tunnel",
-   "good": "startling attack",
-   "improve": "add substantial chest roar underneath, shorten echo",
-   "redo": ""
-  }
- },
- "DinosaurScream2": {
-  "kind": "sound",
-  "words": "a huge dinosaur roaring",
-  "scary": true,
-  "kin": [
-   "a huge dinosaur roaring"
-  ],
-  "heard": {
-   "on": "2026-12-30",
-   "stamp": "72f2ddc256ff",
+   "stamp": "758e5668304d",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -2146,20 +2110,58 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "72f2ddc256ff",
    "listened": true,
-   "mark": 7.8,
+   "redo": "",
+   "stamp": "758e5668304d",
+   "mark": 8.1,
    "marks": {
-    "recognise": 8.2,
-    "mood": 7.8,
-    "body": 8.1,
-    "shape": 7.5,
-    "clean": 7.4
+    "recognise": 8.33,
+    "mood": 8.23,
+    "body": 7.7,
+    "shape": 8.47,
+    "clean": 7.63
    },
-   "heard": "enormous creature roaring then rattling",
-   "good": "convincing throat resonance",
-   "improve": "integrate the oddly electronic final trill",
-   "redo": ""
+   "heard": "monster screech trailing into a growl",
+   "good": "startling onset",
+   "improve": "reinforce chest resonance beneath the scream"
+  }
+ },
+ "DinosaurScream2": {
+  "kind": "sound",
+  "words": "a huge dinosaur roaring",
+  "scary": true,
+  "kin": [
+   "a huge dinosaur roaring"
+  ],
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "bb4923879560",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5,
+    "scary": 9.5
+   },
+   "faults": []
+  },
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "bb4923879560",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 9.1,
+    "mood": 8.77,
+    "body": 8.63,
+    "shape": 8.67,
+    "clean": 7.93
+   },
+   "heard": "enormous dinosaur roaring",
+   "good": "impressive rising bellow and decay",
+   "improve": "reduce hollow reverberation, expose throat detail"
   }
  },
  "DinosaurSnap": {
@@ -2208,34 +2210,32 @@
   ],
   "heard": {
    "on": "2027-01-01",
-   "stamp": "97f2c5117a06",
+   "stamp": "a6e236c4f2bc",
    "marks": {
-    "recognise": 3,
+    "recognise": 8,
     "loud": 9.5,
-    "real": 9.5,
+    "real": 8.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a bear growling 76%, not like a huge animal biting"
-   ]
+   "faults": []
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "97f2c5117a06",
    "listened": true,
-   "mark": 7.9,
+   "redo": "",
+   "stamp": "a6e236c4f2bc",
+   "mark": 8.1,
    "marks": {
-    "recognise": 8.33,
-    "mood": 8.03,
-    "body": 7.13,
-    "shape": 8.23,
-    "clean": 7.8
+    "recognise": 8.4,
+    "mood": 8.27,
+    "body": 7.6,
+    "shape": 8.4,
+    "clean": 8.03
    },
-   "heard": "snarling animal snapping its jaws",
-   "good": "aggressive compact delivery",
-   "improve": "heavier tooth impact and fleshy compression",
-   "redo": ""
+   "heard": "snarling animal crunching something",
+   "good": "immediate aggressive bite",
+   "improve": "give jaw closure greater mass"
   }
  },
  "DinosaurStep": {
@@ -2251,9 +2251,9 @@
   "older": "b8c813bd6a82",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "4af45aacc3ec",
+   "stamp": "2e1d491e2751",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 9,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5,
@@ -2264,20 +2264,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "4af45aacc3ec",
    "listened": true,
-   "mark": 6.1,
+   "redo": "",
+   "stamp": "2e1d491e2751",
+   "mark": 8.3,
    "marks": {
-    "recognise": 5.1,
-    "mood": 7.37,
-    "body": 7.57,
-    "shape": 6.83,
-    "clean": 7.83
+    "recognise": 8.0,
+    "mood": 8.17,
+    "body": 8.4,
+    "shape": 8.37,
+    "clean": 8.43
    },
-   "heard": "distant explosion with falling debris",
-   "good": "substantial initial concussion",
-   "improve": "replace explosive crack with ground compression and sustained seismic decay",
-   "redo": ""
+   "heard": "massive footfall cracking ground",
+   "good": "deep impact and settling debris",
+   "improve": "add subtle ground compression before impact"
   }
  },
  "DinosaurStep2": {
@@ -3437,35 +3437,35 @@
   "older": "0c493b1a9ad6",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "5010540170e7",
+   "stamp": "0b680ecbe388",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5,
     "scary": 8.5
    },
    "faults": [
-    "sounds like a wolf howling 50%, not like a ghost wailing"
+    "sounds like a dragon roaring 96%, not like a ghost wailing"
    ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "5010540170e7",
    "listened": true,
-   "mark": 7.9,
+   "redo": "",
+   "stamp": "0b680ecbe388",
+   "mark": 8.4,
    "marks": {
-    "recognise": 8.5,
-    "mood": 8.17,
-    "body": 7.07,
-    "shape": 7.7,
-    "clean": 8.13
+    "recognise": 8.93,
+    "mood": 8.37,
+    "body": 7.93,
+    "shape": 8.73,
+    "clean": 8.07
    },
-   "heard": "distant ghostly howl",
-   "good": "haunting pitch contour",
-   "improve": "stronger close passing movement and breathy contact",
-   "redo": ""
+   "heard": "spooky ghost swooping past",
+   "good": "expressive pitch sweep and spectral decay",
+   "improve": "sharpen the passing sensation"
   }
  },
  "Giant": {
@@ -3576,33 +3576,35 @@
    "a duck quacking"
   ],
   "heard": {
-   "on": "2026-12-31",
-   "stamp": "75a5636fcaf9",
+   "on": "2027-01-01",
+   "stamp": "96c178dbef86",
    "marks": {
-    "recognise": 9,
+    "recognise": 3,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a cannon 61%, not like a goose honking"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "75a5636fcaf9",
    "listened": true,
-   "mark": 5.7,
+   "redo": "",
+   "stamp": "96c178dbef86",
+   "mark": 8.3,
    "marks": {
-    "recognise": 5.3,
-    "mood": 8.0,
-    "body": 4.7,
-    "shape": 5.6,
-    "clean": 7.0
+    "recognise": 8.47,
+    "mood": 8.9,
+    "body": 7.83,
+    "shape": 8.43,
+    "clean": 8.0
    },
-   "heard": "two identical clusters of duck quacks",
-   "good": "comic indignation",
-   "improve": "use two substantial, differently inflected, deeper goose honks",
-   "redo": ""
+   "heard": "two distant raspy honks",
+   "good": "comic indignation and distance",
+   "improve": "vary the second honk's pitch and duration"
   }
  },
  "GorillaRoar": {
@@ -3613,34 +3615,34 @@
   "scary": true,
   "older": "4fa3084ffc85",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "002e8a8b7a46",
+   "on": "2027-01-01",
+   "stamp": "f9f9c5c197c0",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5,
-    "scary": 9.5
+    "scary": 8.5
    },
    "faults": []
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "002e8a8b7a46",
    "listened": true,
-   "mark": 7.0,
+   "redo": "",
+   "stamp": "f9f9c5c197c0",
+   "mark": 8.0,
    "marks": {
-    "recognise": 7.3,
-    "mood": 7.4,
-    "body": 6.2,
-    "shape": 6.7,
-    "clean": 7.6
+    "recognise": 8.57,
+    "mood": 8.37,
+    "body": 7.5,
+    "shape": 8.27,
+    "clean": 7.53
    },
-   "heard": "ape grunting then pounding a drum",
-   "good": "recognisable chestbeat rhythm",
-   "improve": "extend roar and overlap heavier, fleshier pounding",
-   "redo": ""
+   "heard": "ape roaring around hollow drumbeats",
+   "good": "clear performance and comic timing",
+   "improve": "replace wooden knocks with resonant chest slaps"
   }
  },
  "GraveBell": {
@@ -3691,33 +3693,35 @@
    "fire crackling"
   ],
   "heard": {
-   "on": "2026-12-31",
-   "stamp": "165df2c80b11",
+   "on": "2027-01-01",
+   "stamp": "fb95e65f401b",
    "marks": {
-    "recognise": 9.5,
-    "loud": 9.5,
-    "real": 9.5,
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a robot beeping 83%, not like a mysterious magic shimmer"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "165df2c80b11",
    "listened": true,
-   "mark": 6.6,
+   "redo": "",
+   "stamp": "fb95e65f401b",
+   "mark": 8.3,
    "marks": {
-    "recognise": 5.6,
-    "mood": 7.4,
-    "body": 6.8,
-    "shape": 6.4,
-    "clean": 7.5
+    "recognise": 7.73,
+    "mood": 8.7,
+    "body": 8.0,
+    "shape": 8.3,
+    "clean": 8.83
    },
-   "heard": "whimsical rising magical whistles",
-   "good": "playful enchanted timbre",
-   "improve": "build three seconds of unresolved anticipation rather than repeated flourishes",
-   "redo": ""
+   "heard": "whimsical magical thinking jingle",
+   "good": "playful questioning phrases",
+   "improve": "build suspense through increasingly hesitant pauses"
   }
  },
  "GravityOff": {
@@ -3982,34 +3986,36 @@
   "scary": true,
   "older": "f69569c38322",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "f69569c38322",
+   "on": "2027-01-01",
+   "stamp": "88c56c4f3341",
    "marks": {
-    "recognise": 9,
+    "recognise": 3,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5,
     "scary": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a huge dinosaur roaring 71%, not like a giant laser beam"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "f69569c38322",
    "listened": true,
-   "mark": 6.8,
+   "redo": "",
+   "stamp": "88c56c4f3341",
+   "mark": 8.3,
    "marks": {
-    "recognise": 6.4,
-    "mood": 7.1,
-    "body": 6.9,
-    "shape": 6.6,
-    "clean": 7.0
+    "recognise": 8.33,
+    "mood": 8.43,
+    "body": 8.37,
+    "shape": 8.47,
+    "clean": 7.73
    },
-   "heard": "roaring energy discharge fading into static",
-   "good": "forceful sustained blast",
-   "improve": "add monster vocalisation, atomic charge and destructive building impact",
-   "redo": ""
+   "heard": "science-fiction weapon blasting through rubble",
+   "good": "distinct charge, discharge and collapse",
+   "improve": "sustain a clearer beam tone through destruction"
   }
  },
  "KaijuBite": {
@@ -4147,7 +4153,7 @@
   "older": "93a7cc7be048",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "21b181eaceb6",
+   "stamp": "e9a8b7f8485a",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
@@ -4156,26 +4162,26 @@
     "scary": 9.5
    },
    "faults": [
-    "sounds like a flamethrower 96%, not like a huge tail sweeping through a building"
+    "sounds like an explosion 60%, not like a huge tail sweeping through a building"
    ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "21b181eaceb6",
    "listened": true,
-   "mark": 7.8,
+   "redo": "",
+   "stamp": "e9a8b7f8485a",
+   "mark": 8.3,
    "marks": {
-    "recognise": 6.93,
-    "mood": 7.47,
-    "body": 8.4,
-    "shape": 8.07,
-    "clean": 7.9
+    "recognise": 7.9,
+    "mood": 8.43,
+    "body": 8.57,
+    "shape": 8.6,
+    "clean": 8.1
    },
-   "heard": "explosive demolition with falling masonry",
-   "good": "convincing destruction scale",
-   "improve": "carry a lateral whipping sound through successive impacts",
-   "redo": ""
+   "heard": "rushing impact demolishing a structure",
+   "good": "powerful sweep and detailed wreckage",
+   "improve": "stagger impacts across the swing"
   }
  },
  "LaserAlarm": {
@@ -4694,10 +4700,10 @@
   "scary": true,
   "older": "60f9980f7c8d",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "6f4276a714c1",
+   "on": "2027-01-01",
+   "stamp": "cc6d943fbea7",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 8,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5,
@@ -4708,20 +4714,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "6f4276a714c1",
    "listened": true,
-   "mark": 7.4,
+   "redo": "",
+   "stamp": "cc6d943fbea7",
+   "mark": 8.0,
    "marks": {
-    "recognise": 6.7,
-    "mood": 7.5,
-    "body": 7.4,
-    "shape": 7.3,
-    "clean": 8.0
+    "recognise": 8.03,
+    "mood": 8.23,
+    "body": 7.83,
+    "shape": 8.13,
+    "clean": 7.83
    },
-   "heard": "deep male zombie groaning",
-   "good": "convincing strained vocal resonance",
-   "improve": "add desiccated throat crackle and unsettling breath",
-   "redo": ""
+   "heard": "undead creature groaning and exhaling",
+   "good": "strained, decaying voice",
+   "improve": "add dry throat crackle and brittle linen movement"
   }
  },
  "MummyWrap": {
@@ -9063,7 +9069,7 @@
   "older": "97cdcc0f0290",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "ab1d7b6b31cc",
+   "stamp": "6b2cbd4be1f9",
    "marks": {
     "recognise": 9.5,
     "loud": 9.5,
@@ -9075,20 +9081,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "ab1d7b6b31cc",
    "listened": true,
-   "mark": 7.8,
+   "redo": "",
+   "stamp": "6b2cbd4be1f9",
+   "mark": 8.7,
    "marks": {
-    "recognise": 7.83,
-    "mood": 8.23,
-    "body": 7.3,
-    "shape": 8.03,
-    "clean": 7.77
+    "recognise": 9.4,
+    "mood": 9.03,
+    "body": 8.0,
+    "shape": 8.77,
+    "clean": 8.27
    },
-   "heard": "mischievous cartoon villain chuckling",
-   "good": "playful change into giggling",
-   "improve": "add rasp, breath and a more wicked rising cackle",
-   "redo": ""
+   "heard": "mischievous old witch laughing",
+   "good": "excellent transition into sly giggles",
+   "improve": "roughen the final chuckle slightly"
   }
  },
  "WizardCast": {
@@ -9218,33 +9224,33 @@
   "older": "ca5d3b3d2e21",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "3b21738b55d1",
+   "stamp": "ddf27ff684e7",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 9,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5,
-    "scary": 8.5
+    "scary": 9.5
    },
    "faults": []
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "3b21738b55d1",
    "listened": true,
-   "mark": 7.5,
+   "redo": "",
+   "stamp": "ddf27ff684e7",
+   "mark": 8.3,
    "marks": {
-    "recognise": 7.87,
-    "mood": 7.0,
-    "body": 6.53,
-    "shape": 8.2,
-    "clean": 8.27
+    "recognise": 8.87,
+    "mood": 8.13,
+    "body": 7.43,
+    "shape": 8.67,
+    "clean": 8.53
    },
-   "heard": "lonely wolf howling in the distance",
-   "good": "convincing mournful pitch arc",
-   "improve": "add monstrous throat resonance and a threatening growled onset",
-   "redo": ""
+   "heard": "distant wolf howling",
+   "good": "haunting pitch descent",
+   "improve": "sustain more guttural werewolf texture beneath the howl"
   }
  },
  "WolfSniff": {
@@ -9294,34 +9300,36 @@
   "scary": true,
   "older": "6de467aef97b",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "f8c8fce5d97f",
+   "on": "2027-01-01",
+   "stamp": "efca13122a1a",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 3,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5,
     "scary": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a huge dinosaur roaring 99%, not like a huge yeti roaring"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "f8c8fce5d97f",
    "listened": true,
-   "mark": 7.6,
+   "redo": "",
+   "stamp": "efca13122a1a",
+   "mark": 8.0,
    "marks": {
-    "recognise": 7.7,
-    "mood": 8.0,
-    "body": 8.4,
-    "shape": 7.1,
-    "clean": 7.0
+    "recognise": 7.63,
+    "mood": 8.47,
+    "body": 8.37,
+    "shape": 7.87,
+    "clean": 7.53
    },
-   "heard": "enormous processed monster growling",
-   "good": "deep sustained vibration",
-   "improve": "develop a fiercer roar peak and icy breath tail",
-   "redo": ""
+   "heard": "enormous monster roaring into a cavern",
+   "good": "imposing scale and atmospheric decay",
+   "improve": "add icy breath and animalistic pitch breaks"
   }
  },
  "ZombieGrab": {

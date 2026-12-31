@@ -12,13 +12,30 @@ How the game gets from this repository to testers. The lobby and the capsule run
 
 Step 3 decides what people get when they press Play. An agent never does it without a yes from Thac.
 
-## Newest files, night of 31 December 2026, the holiday run
+## Newest files, 1 January 2027
 
-Publish **both** files, one right after the other. They share new saved data, so one without the other does not fit. They are in the folder `New`, because the older lobby file beside it was still open in Studio. Close that window without saving.
+Publish **both**, one right after the other. They hold everything of the holiday run too, so the files of 31 December are not needed any more.
 
 1. Open `assets/.local/Release/New/Capsule Run.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the place `Capsule Run` → overwrite.
 2. Open `assets/.local/Release/New/Lobby.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the start place → overwrite.
-3. Creator Hub → the experience → Passes: put the five passes on sale. They do nothing in the version that is online now, so do this last.
+3. Creator Hub → the experience → shut down all servers, so that nobody stays on the old version.
+4. Tell the agent. It then puts the five gift products on sale. They stay off the store page, because a gift bought there has nobody to go to.
+
+The five passes have been on sale since 1 January.
+
+**New:** the loading screen can be skipped, lobby screens no longer darken the room, music in the lobby, an empty run is over, and passes can be given to anybody by name or number.
+
+**Checked:** both files played in Studio with one player. The skip buttons, the shop, the passes and the start of a contract work without script errors. The capsule run file of 31 December still had a test helper in it, AutoTask. It is gone, and release.luau removes it from now on.
+
+**Try with two real accounts first:** buy a pass, give a pass to somebody here and to somebody away, the trip to the run and back, and leaving a run until it is empty.
+
+**Not in these files:** the newest sounds of 1 January, which wait for the upload of pack 8.
+
+The files before this are in `assets/.local/Release/old/0101`.
+
+## Files of 31 December 2026, the holiday run
+
+Never published. The files of 1 January replace them.
 
 Done already: the content questionnaire, data deletion and the leaderboard template `TopFind`.
 
