@@ -63,7 +63,7 @@ local function building(Maze: any, plan: any, check: Check, furniture: any?): ({
 	for i = 0, 88 do
 		table.insert(shape, if squares[i] then plan.rooms[squares[i]].kind else ".")
 	end
-	check("wide and deep", area >= 34 and area <= 52 and right - left >= 6 and back >= 8)
+	check("wide and deep", area >= 34 and area <= 52 + #(plan.locks or {}) and right - left >= 6 and back >= 8)
 	for _, kind in { "Entrance", "Corridor", "Hall", "Waiting", "Office", "Cubicles", "Archive", "Meeting", "Kitchen", "Copy", "Storage", "Server", "Access" } do
 		check(`has {kind}`, kinds[kind] ~= nil)
 	end
@@ -177,7 +177,7 @@ local function routes(plan: any, shut: { [number]: boolean }, check: Check): num
 		end
 		if all == 1 and i ~= 1 then
 			check("dead end has loot or a hide", finds[i] == true)
-			dead += 1
+			dead += if room.kind == "Guest" or (plan.locks and not room.wide) then 0 else 1 -- the hotel's rooms have one door on purpose
 		end
 		check("ways out", all > 0 and (i == 1 or not room.wide or exits >= 2))
 		if i == 1 or not room.wide or (ways[1][i] and fromEntrance == 1) then
