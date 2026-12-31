@@ -29,7 +29,6 @@ OfficeText.Reasons = {
 	Failed = "The register is stuck. Nothing was taken. Please try again.",
 	Has = "You have this pass already.",
 	Empty = "Nobody is on this list yet.",
-	Private = "This file is locked away.",
 	GiftSelf = "That is you. Gifts are for somebody else.",
 	GiftHas = "They have this pass already.",
 	GiftNobody = "Nobody works here under that name.",

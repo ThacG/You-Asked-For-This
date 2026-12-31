@@ -258,30 +258,36 @@ return {
 		style = { warn = 1, arms = -0.1, bend = 0.1, hunch = 0.15, loll = 0.1, limp = 0.1, lunge = 0.8, stride = 0.3 },
 		sounds = { Ask = { "WizardMumble", 0.5, 60 }, Tut = { "WizardMumble", 0.4, 50 }, Attack = { "FurnitureCrash", 0.6, 80 }, Idle = { "WizardMumble", 0.2, 40 } },
 	},
-	Crocodile = { -- stand-in until it has a model: a long low log with eyes and teeth
-		rig = "Person", pace = 0.8, order = { "Body", "Head", "Jaw" },
-		joints = { Body = { at = V(0, 0.6, 0) }, Head = { parent = "Body", at = V(0, 0.8, 2.6) }, Jaw = { parent = "Head", at = V(0, 0.5, 2.6) } },
+	Crocodile = { -- a long low log with eyes and teeth. Its back legs belong to the log.
+		rig = "Person", pace = 0.8, order = { "Body", "Head", "Jaw", "LegL", "LegR" },
+		joints = { Body = { at = V(0, 0.6, 0) }, Head = { parent = "Body", at = V(0, 1, 2) }, Jaw = { parent = "Head", at = V(0, 0.8, 2.2) }, LegL = { at = V(1.4, 0.8, 1.25) }, LegR = { at = V(-1.4, 0.8, 1.25) } },
 		plain = {
 			Body = { one(0, 0.6, -0.4, 3, 1.1, 5.4, "4C6B33"), one(0, 1.25, -1, 1.2, 0.3, 3.4, "3A5226"), one(0, 0.4, -4.2, 1.2, 0.6, 2.4, "4C6B33") },
 			Head = { one(0, 0.9, 3.8, 2.2, 0.7, 2.8, "4C6B33"), one(0.6, 1.5, 2.9, 0.5, 0.5, 0.5, "F4E27A"), one(-0.6, 1.5, 2.9, 0.5, 0.5, 0.5, "F4E27A") },
+			LegL = { one(1.6, 0.4, 1.4, 0.8, 0.8, 1.2, "4C6B33") }, LegR = { one(-1.6, 0.4, 1.4, 0.8, 0.8, 1.2, "4C6B33") },
 			Jaw = { one(0, 0.4, 3.8, 2, 0.35, 2.8, "8FA36A"), one(0, 0.65, 5.1, 1.8, 0.2, 0.2, "F4F9FF") },
 		},
-		style = { warn = 0.45, arms = 0, bend = 0, hunch = 0, loll = 0, limp = 0, lunge = 1, stride = 0.2 },
+		style = { warn = 0.45, arms = 0, bend = 0, hunch = 0, loll = 0, limp = 0, low = -0.04, lunge = 1, stride = 0.45 },
 		sounds = { Attack = { "FurnitureCrash", 0.6, 90 }, Idle = { "WizardMumble", 0.12, 30 } },
 	},
-	Santa = { -- stand-in until it has a model
-		rig = "Person", pace = 0.7, joints = PERSON, order = LIMBS, plain = figure("C4332B", "E3A982", "C4332B"),
-		style = { warn = 1.5, arms = -0.4, bend = 0.1, hunch = 0.1, loll = 0, limp = 0, lunge = 0.5, stride = 0.6 },
+	Santa = { -- the sack on his back, the clipboard in his left hand. His jaw is the beard, which wags while he counts.
+		rig = "Person", pace = 0.7, order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" }, plain = figure("C4332B", "E3A982", "C4332B"),
+		joints = {
+			Body = { at = V(0, 1.9, 0) }, Head = { parent = "Body", at = V(0, 4, 0) }, Jaw = { parent = "Head", at = V(0, 4.4, 1) }, LegL = { at = V(0.98, 1.4, 0) }, LegR = { at = V(-0.98, 1.4, 0) },
+			ArmL = { parent = "Body", at = V(1.3, 3.6, -0.05) }, ArmR = { parent = "Body", at = V(-1.3, 3.6, -0.05) }, ForeL = { parent = "ArmL", at = V(2.05, 2.88, 0.1) }, ForeR = { parent = "ArmR", at = V(-2.05, 2.88, 0.1) },
+		},
+		style = { warn = 1.5, arms = -0.1, bend = 0.1, hunch = 0.1, loll = 0, limp = 0, low = -0.04, lunge = 0.5, stride = 0.6 },
 		sounds = { Attack = { "WizardMumble", 0.6, 70 }, Idle = { "DoubleGiggle", 0.2, 50 } },
 	},
-	Rat = { -- stand-in until it has a model
-		rig = "Person", pace = 1.6, order = { "Body", "Head" },
-		joints = { Body = { at = V(0, 0.4, 0) }, Head = { parent = "Body", at = V(0, 0.55, 0.6) } },
+	Rat = { -- on its hind legs, both hands on its hips
+		rig = "Person", pace = 1.6, order = { "Body", "Head", "LegL", "LegR" },
+		joints = { Body = { at = V(0, 0.4, 0) }, Head = { parent = "Body", at = V(0, 0.8, 0) }, LegL = { at = V(0.2, 0.3, 0) }, LegR = { at = V(-0.2, 0.3, 0) } },
 		plain = {
 			Body = { one(0, 0.45, -0.1, 0.8, 0.7, 1.3, "6E6478"), one(0, 0.35, -1.2, 0.15, 0.15, 1, "E3A0A0") },
+			LegL = { one(0.2, 0.08, 0.15, 0.2, 0.16, 0.4, "E3A0A0") }, LegR = { one(-0.2, 0.08, 0.15, 0.2, 0.16, 0.4, "E3A0A0") },
 			Head = { one(0, 0.6, 0.85, 0.6, 0.55, 0.7, "6E6478"), one(0.25, 1, 0.7, 0.3, 0.3, 0.1, "E3A0A0"), one(-0.25, 1, 0.7, 0.3, 0.3, 0.1, "E3A0A0") },
 		},
-		style = { warn = 1, arms = 0, bend = 0, hunch = 0, loll = 0, limp = 0, lunge = 0.3, stride = 1 },
+		style = { warn = 1, arms = 0, bend = 0, hunch = 0, loll = 0, limp = 0, low = -0.04, lunge = 0.3, stride = 1 },
 		sounds = { Idle = { "DoubleGiggle", 0.08, 30 } },
 	},
 	Snowman = { -- stand-in until it has a model. Three balls of snow, the bottom one rolls, see CreatureController.
