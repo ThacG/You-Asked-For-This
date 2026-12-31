@@ -103,7 +103,7 @@ return function(part: string, Layout: any, creatures: any, theatre: any?, Blanks
 	-- Words, the clock of detention and the chalk circle
 	local function words()
 		local want = {
-			Teacher = { "teacher", "principal", "headmaster", "mom", "mum", "grandma", "granny", "nanny", "lunch lady", "lunchlady", "Teachers", "grandmother" },
+			Teacher = { "teacher", "principal", "headmaster", "mom", "mum", "nanny", "lunch lady", "lunchlady", "Teachers" },
 			Scarecrow = { "scarecrow", "straw man", "strawman", "crow", "crows", "raven", "Scarecrows" },
 		}
 		for id, list in want do

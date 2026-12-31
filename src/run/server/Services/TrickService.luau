@@ -686,7 +686,7 @@ function always.Heat(now, clock)
 		if TrickService.Drop then
 			TrickService.Drop(holder)
 		end
-		StateService.Tell(holder, "TooHot")
+		StateService.Tell(holder, "HotPotato")
 		CreatureService.Noise("Clatter", at, 90)
 	end
 	now.model:SetAttribute("Heat", mine.held / now.row.holds)
