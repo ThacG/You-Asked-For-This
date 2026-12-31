@@ -219,8 +219,15 @@ function Shop.fill(old: any): Profile
 	now.extra = math.max(0, tonumber(now.extra) or 0)
 	now.rewarded = math.max(1, tonumber(now.rewarded) or 1)
 	now.xp = tonumber(now.xp)
+	now.best = if type(now.best) == "table" and type(now.best.k) == "string" and type(now.best.v) == "number" then now.best else nil
+	now.fresh = if type(now.fresh) == "table" then now.fresh else nil
 	for _, key in { "owned", "equipped", "supplies", "bag", "settings", "stats", "posted", "receipts", "index", "awards", "daily", "tutorial" } do
 		now[key] = if type(now[key]) == "table" then table.clone(now[key]) else {}
+	end
+	for id, row in table.clone(now.index) do
+		if type(row) ~= "table" or type(row[1]) ~= "number" then
+			now.index[id] = nil
+		end
 	end
 	for _, key in { "giving", "orders", "gifts", "held" } do
 		local list = {}
@@ -242,6 +249,7 @@ function Shop.fill(old: any): Profile
 	for _, key in { "depth", "contracts", "objectives", "bestRun", "bestFind", "runs", "wins" } do
 		now.stats[key] = tonumber(now.stats[key]) or 0
 	end
+	now.stats.places = if type(now.stats.places) == "table" then now.stats.places else nil
 	return now
 end
 
