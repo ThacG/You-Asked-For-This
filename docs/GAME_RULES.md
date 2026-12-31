@@ -17,7 +17,21 @@ Whoever is down watches the others. The bar at the bottom shows whose eyes they 
 
 Every pad in the lobby has invisible walls. Whoever touches them from outside joins and is put inside, whoever is not let in stays outside. Walking or jumping out does not work: only LEAVE lets somebody go. The host picks how many are going with − and +, and who may join with three keys: anyone, friends or invite only.
 
-The money board shows what everybody owns right now, so spending moves you down. Best find is the most expensive single thing somebody ever picked up, mutations included, treasure or not.
+The money board shows what everybody owns right now, so spending moves you down. Best find is the most expensive single thing that came home, mutations included, and it shows what it was. It belongs to whoever picked it up first, no matter who carried it, or whether it lay in the crew cargo or in somebody's locker. Tools and trophies are no finds.
+
+What somebody brought home stays in their stash until they sell it, without a limit. A thing can be locked or put on a stand in their office, and then it cannot be sold.
+
+## Getting better
+
+Nothing in here can be bought. The numbers are in [progression](plans/PROGRESSION.md).
+
+- **Experience** comes from contracts, more for harder and deeper ones. A failed one still brings a third. Side jobs, new entries of the index and the contract of the day bring some, too.
+- **100 levels**, from Intern to The Boss, and golden stars after that. Every level pays money. Some bring supplies, titles, lamps, decorations and more stands for the office. Rewards come by themselves.
+- **Index:** items, mutations, monsters, objectives, problems and secrets. An entry stays hidden until they brought it home, met it or did it, and then it pays once. A thing counts for whoever has it in their hands or locker at the end, out of the cargo for whoever picked it up first.
+- **Full pages help:** each one makes everything sell for 2% more, up to 30%. A full page of a place makes better finds there likelier. Collecting mutations makes mutations likelier. Of a crew, the best bonus counts for everybody.
+- **Crew awards:** after a run everybody gets one or more friendly titles for what they did.
+
+**Contract of the day:** the same for everybody in the world, new at midnight UTC. One contract on the first level, then the capsule goes home. As many tries as they like, and the best one counts for the board. The first one that is played to its end gives a reward, done or missed. Coming back day after day makes the reward grow for seven days, and a missed day costs only one step.
 
 ## Going deeper
 
