@@ -16,7 +16,7 @@ local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local SmashController = {}
 
 -- wreck: what stays. size: how big that model is. bits: what jumps out of it, on top of the goods that stood there.
-type Look = { wreck: string?, size: Vector3?, bits: { string }, sound: string, lies: boolean?, flat: boolean? } -- lies: once it has fallen, it stays there. flat: it is stamped into the ground
+type Look = { wreck: string?, size: Vector3?, bits: { string }, sound: string, lies: boolean?, flat: boolean?, rain: number? } -- lies: once it has fallen, it stays there. flat: it is stamped into the ground
 local METAL, WOOD = { "ChunkPanel", "ChunkPost", "ChunkBoard" }, { "ChunkPlank", "ChunkPlank", "ChunkCrate" }
 local LOOKS = {
 	Shelf = { wreck = "WreckShelf", size = Vector3.new(18, 1, 8), bits = { "ChunkBoard", "ChunkPost", "ChunkBoard" }, sound = "SmashShelf" },
@@ -59,7 +59,12 @@ local OFFICE = {
 local LEAVES: Look = { bits = { "ChunkPlank", "ChunkPlank", "ChunkPlank", "ChunkPlank" }, sound = "SmashWood" }
 local STONES: Look = { wreck = "WreckRubble", size = Vector3.new(12, 1, 7), bits = { "ChunkWallA", "ChunkWallB", "ChunkWallC", "ChunkWallB", "ChunkWallA", "ChunkWallC" }, sound = "SmashWall" }
 local TENT: Look = { bits = { "ChunkPlank", "ChunkPost", "ChunkPlank", "ChunkPost" }, sound = "SmashWood" }
+local PANES = {}
+for i = 1, 20 do
+	PANES[i] = if i % 4 == 0 then "ChunkPost" else "ChunkGlass"
+end
 local TOPS = {
+	HallRoof = { bits = PANES, sound = "SmashGlass", rain = 44 }, -- the glass over the great hall comes down in panes
 	TreeTop = LEAVES, PineTop = LEAVES, PalmTop = LEAVES, DuneTop = LEAVES, TowerA = STONES, TowerB = STONES, TowerC = STONES, Battlement = STONES, TurretTop = STONES,
 	BigTop = TENT, FlagTop = TENT, WheelTop = { bits = { "ChunkPanel", "ChunkPost", "ChunkPost", "ChunkPanel" }, sound = "SmashShelf" },
 } :: { [string]: Look }
@@ -233,7 +238,7 @@ local function land(job: Job, late: boolean)
 	job.done = true
 	local look, floor = job.look, job.land.Y
 	local lies = look.lies and job.how == "Topple"
-	local flat = look.flat and not lies
+	local flat = look.flat and not lies and not look.rain
 	local press = math.clamp(1.8 / job.size.Y, 0.08, 0.4)
 	local lean = CFrame.new(job.land) * CFrame.Angles(random:NextNumber(-0.04, 0.04), random:NextNumber(-0.05, 0.05), random:NextNumber(-0.04, 0.04))
 	for _, piece in job.pieces do
@@ -274,7 +279,12 @@ local function land(job: Job, late: boolean)
 	end
 	local count = math.min(#list, if calm or TOUCH or far > 110 then 8 else 20)
 	local speed = if job.how == "Topple" then 15 elseif job.how == "Throw" then 13 else 18
-	for i = 1, count do
+	for i = 1, if look.rain then count else 0 do
+		local across, deep = random:NextNumber(-0.45, 0.45) * job.size.X, random:NextNumber(-0.45, 0.45) * job.size.Z
+		local over = if job.alongX then Vector3.new(across, look.rain :: number, deep) else Vector3.new(deep, look.rain :: number, across)
+		toss(list[i], job.land + over, Vector3.new(random:NextNumber(-4, 4), random:NextNumber(-12, 0), random:NextNumber(-4, 4)), floor)
+	end
+	for i = 1, if look.rain then 0 else count do
 		local along = if job.how == "Topple" then random:NextNumber(-0.45, 0.45) * job.size.X else random:NextNumber(-0.3, 0.3) * job.size.X
 		local up = random:NextNumber(0.5, if job.how == "Topple" then 2.5 else math.max(1, job.size.Y * 0.7))
 		local push = job.way * random:NextNumber(0.2, 1.3) + side * random:NextNumber(-0.7, 0.7)
@@ -357,11 +367,11 @@ local function broken(home: Instance)
 	end)
 	local row = Furniture.List[kind]
 	local look: Look = TOPS[kind] or OPEN[kind] or (office and OFFICE[kind]) or (row and kind ~= "Pillar" and MADE[row.made]) or LOOKS[kind] or PLAIN
-	if row and kind ~= "Pillar" and ((row.solids and row.class == "Tall") or row.class == "Fixed") then -- a tree or a cactus lies where it fell
+	if row and kind ~= "Pillar" and not look.rain and ((row.solids and row.class == "Tall") or row.class == "Fixed") then -- a tree or a cactus lies where it fell
 		look = table.clone(look)
 		look.lies = true
 	end
-	if row and row.solids and row.class == "Fixed" and row.made ~= "Stone" then
+	if row and row.solids and row.class == "Fixed" and row.made ~= "Stone" and not look.rain then
 		look = table.clone(look)
 		look.flat = true
 	end
