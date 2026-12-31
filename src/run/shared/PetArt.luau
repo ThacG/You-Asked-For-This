@@ -112,5 +112,8 @@ thing("Diamond", "7FE6FF", { 2.7, 1.4 }, { 1.4, 2.6 }, { pitch = 1.25, sounds = 
 thing("Sock", "E03A30", { 2.75, 0.72 }, { 0.75 }, { pitch = 1.15, trail = "FFFFFF" })
 thing("Homework", "F1ECE0", { 2.7, 0.52 }, { 1.15 }, { pitch = 0.9 })
 thing("Fish", "F5772A", { 2.85, 1.1 }, { 1.05 }, { pitch = 1.2, trail = "7FC8F2" })
+thing("Balloon", "F0455A", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.4, trail = "FFFFFF" })
+thing("Football", "F4F6F8", { 2.75, 0.86 }, { 1.2 }, { pitch = 0.95, rolls = 1.3 })
+thing("Magnet", "D93A3A", { 2.75, 0.86 }, { 1.2 }, { pitch = 0.8, trail = "B8C4CC" })
 
 return Art
