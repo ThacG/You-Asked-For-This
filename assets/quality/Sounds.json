@@ -488,33 +488,35 @@
   ],
   "older": "0cadf15ccf97",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "8f93a77870d6",
+   "on": "2027-01-01",
+   "stamp": "a541c4474a50",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 3,
     "loud": 9.5,
-    "real": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a rocket launch 98%, not like a cannon firing"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "8f93a77870d6",
    "listened": true,
-   "mark": 5.9,
+   "redo": "",
+   "stamp": "a541c4474a50",
+   "mark": 8.5,
    "marks": {
-    "recognise": 6.4,
-    "mood": 4.9,
-    "body": 7.6,
-    "shape": 7.5,
-    "clean": 7.8
+    "recognise": 9.03,
+    "mood": 9.07,
+    "body": 8.0,
+    "shape": 8.33,
+    "clean": 8.17
    },
-   "heard": "distant heavy explosion",
-   "good": "rolling bass decay",
-   "improve": "add a cheeky cork-like launch pop and brighter report",
-   "redo": ""
+   "heard": "a cannon launching something that whistles away / a fuse, cannon blast and cartoon whistle / fuse, cannon blast and cartoon whistle",
+   "good": "excellent comic whistle",
+   "improve": "connect the whistle more closely to launch // connect whistle more smoothly to blast // connect whistle more closely to projectile launch"
   }
  },
  "CannonFly": {
@@ -3431,12 +3433,12 @@
   ],
   "older": "3dc2331b9fc6",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "3dc2331b9fc6",
+   "on": "2027-01-01",
+   "stamp": "aa0bcfc8388d",
    "marks": {
-    "recognise": 9,
-    "loud": 9.5,
-    "real": 7.5,
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 8.5,
     "clean": 9.5
    },
    "faults": []
@@ -3444,20 +3446,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "3dc2331b9fc6",
    "listened": true,
-   "mark": 4.5,
+   "redo": "",
+   "stamp": "aa0bcfc8388d",
+   "mark": 8.2,
    "marks": {
-    "recognise": 3.8,
-    "mood": 5.0,
-    "body": 3.5,
-    "shape": 4.6,
-    "clean": 7.3
+    "recognise": 8.5,
+    "mood": 8.07,
+    "body": 8.13,
+    "shape": 8.4,
+    "clean": 8.0
    },
-   "heard": "metal latch snapping shut",
-   "good": "sharp mechanical contact",
-   "improve": "precede massive ground impact with descending chains and grinding iron",
-   "redo": ""
+   "heard": "a large metal gate crashing shut / a heavy metal gate dropping and rattling / heavy mechanical gate crashing shut",
+   "good": "convincing scrape, crash and chain resonance",
+   "improve": "slightly shorten the bright ringing // slightly tame bright ringing // temper bright ringing, reinforce stone contact"
   }
  },
  "GhostBoo": {
@@ -9537,11 +9539,11 @@
   "scary": true,
   "older": "4910188ecd7f",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "4910188ecd7f",
+   "on": "2027-01-01",
+   "stamp": "f18af8f25add",
    "marks": {
     "recognise": 9.5,
-    "loud": 8.5,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5,
     "scary": 8.5
@@ -9551,20 +9553,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "4910188ecd7f",
    "listened": true,
-   "mark": 5.9,
+   "redo": "",
+   "stamp": "f18af8f25add",
+   "mark": 8.1,
    "marks": {
-    "recognise": 4.9,
-    "mood": 5.6,
-    "body": 6.2,
-    "shape": 5.8,
-    "clean": 7.4
+    "recognise": 8.33,
+    "mood": 7.93,
+    "body": 7.93,
+    "shape": 8.57,
+    "clean": 7.93
    },
-   "heard": "creature grunting in exertion",
-   "good": "rising vocal tension",
-   "improve": "turn the rounded groan into a piercing alarm scream",
-   "redo": ""
+   "heard": "angry creature roaring / startled creature yelling / angry creature yelling",
+   "good": "expressive rising howl and ragged release",
+   "improve": "sharpen initial recognition cue // give the opening gasp more undead texture // sharpen initial discovery reaction"
   }
  },
  "ZombieStep": {
