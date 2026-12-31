@@ -114,6 +114,56 @@ A lucky block is a thing in the game and costs nothing. It is never sold, and no
 
 Zoo, stadium, western town, jungle and a swimming pool without end as places. A baby, an elephant and a mermaid as characters.
 
+## Underwater in detail
+
+**The feeling:** a walk on the sea floor in blue light, always with one eye on the next bubble. Friendly, never frightening. Nobody drowns here, and no text says so.
+
+**The ground.** Open land of 8 by 8 squares: pale sand in ripples, reefs, a slope down to a dark edge. The sunken ship is the landmark, broken in two, and people walk through both halves. The other zones: kelp forest, coral garden, field of giant clams, lost temple, diver camp with crates and lamps, vent field, whale bones, branch office behind a round glass front.
+
+**Air** is what the place is about. Everybody has 60 seconds, drawn as six bubbles. These fill it up:
+
+- eight diving bells, within 7 studs, full in 4 seconds
+- the two domes, which are the safe houses, and the capsule
+- vents that blow a column of bubbles every 15 seconds, good for 15 seconds of air
+- a friend: within 8 studs the one with more air gives 5 a second to the one with less
+
+At nothing a sea turtle comes, takes them to the nearest bell in 3 seconds and sets them down with 30 seconds of air. What they held in their hand stays where they were. It costs no health. A bell never breaks. Low air (15 seconds) makes the bubbles blink and gives a soft sound, with a text for those who play without sound.
+
+**Moving.** Walking is a fifth slower. A jump goes twice as high and comes down slowly, 12 studs a second. Two currents, bands 14 wide with drifting bubbles, run between the far zones and the capsule and push 12 studs a second. Their direction turns every 40 seconds, 5 seconds after a warning. Monsters are a fifth slower as well, except those that live in water (crocodile, octopus, frog).
+
+**Sound** carries twice as far. **Kelp** hides like the corn of the farm: nobody in it is seen from more than 12 studs away, and it sways where somebody moves. Nothing flattens it.
+
+**Finds:** a giant clam with a pearl (12%). It opens for 4 seconds every 10, and whoever reaches in too late is held for 3 seconds while it giggles. A passing whale (6%): its song fills everybody's air, and loot on the ground within 60 studs of its shadow drifts 40 studs towards the capsule.
+
+**Treasure catch:** it floats. Dropped or thrown, it rises to 8 studs for 6 seconds and drifts with the current before it comes down.
+
+### Models
+
+Width, depth and height in studs.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| SunkenShip | 34 x 64 x 40 | 20,000 | The landmark, the front half. Hollow, holes of 12 x 12 in both sides, mast leaning |
+| ShipStern | 34 x 34 x 32 | 8,000 | The other half, open towards the front |
+| SeaDome | 42 x 42 x 24 | 8,000 | Safe house, inside like the other open houses, door of 6 x 8.5 with a brass frame |
+| DivingBell | 9 x 9 x 14 | 3,000 | Brass, hangs from a chain that goes up out of sight |
+| KelpBlock | 10 x 10 x 14 | 1,500 | Up to 120 of them |
+| CoralFan | 12 x 4 x 11 | 1,500 | |
+| CoralTubes | 9 x 9 x 10 | 1,500 | |
+| CoralArch | 26 x 8 x 20 | 8,000 | People walk through |
+| GiantClam | 12 x 9 x 8 | 3,000 | The upper shell is a part of its own named Lid |
+| TempleGate | 30 x 14 x 26 | 8,000 | Columns with shells, half in the sand |
+| TempleColumn | 6 x 6 x 18 | 1,500 | |
+| BubbleVent | 8 x 8 x 5 | 1,500 | |
+| WhaleBones | 40 x 18 x 18 | 8,000 | Clean ribs like an arch, friendly, no skull |
+| Anchor | 12 x 4 x 15 | 1,500 | |
+| TreasureCrate | 6 x 5 x 5 | 800 | |
+| DiverLamp | 3 x 3 x 10 | 800 | Glass is a part named Glow |
+| SeaRock | 16 x 14 x 12 | 1,500 | |
+| ReefShelf | 24 x 16 x 10 | 3,000 | |
+| SeaTurtle | 9 x 10 x 4 | 3,000 | Flippers are parts of their own |
+| FindWhale | 60 x 18 x 16 | 8,000 | Far above, only seen from below |
+
 ## Farm in detail
 
 **The feeling:** a warm evening on a farm where something walks through the corn next to you, and you can hear it as badly as it can see you.
