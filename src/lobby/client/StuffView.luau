@@ -25,7 +25,7 @@ local COLUMNS, WIDE, HIGH = 6, 76, 88
 
 export type Act = { tab: (string) -> (), close: () -> (), lock: (i: number, on: boolean) -> (), show: ((i: number, on: boolean) -> ())?, sell: (list: { number }) -> () }
 export type View = {
-	panel: Frame, show: (boolean) -> (), selling: (boolean) -> (),
+	panel: Frame, show: (boolean) -> (), selling: (boolean) -> (), rate: (factor: number) -> (), -- rate: what the buyer pays on top, 1 is nothing
 	draw: (list: { Pile.Thing }?) -> (), -- nil while they are still being fetched
 	busy: (boolean) -> (), say: (words: string, good: boolean) -> (), clear: () -> (),
 }
@@ -37,6 +37,7 @@ function StuffView.new(gui: ScreenGui, act: Act): View
 	local seen: { Pile.Thing } = {}
 	local picked: { [number]: boolean } = {}
 	local order, chosen, sell, waiting = "Price", 0, false, false
+	local factor = 1
 
 	-- From the back to the front: the boss, the tabs, the box, its papers.
 	Kit.art(panel, "CrewMonster", 474, -20, 112, 77)
@@ -181,8 +182,10 @@ function StuffView.new(gui: ScreenGui, act: Act): View
 		shown.set(not waiting, if one and one.s then WORDS.Hide else WORDS.Show, if one and one.s then CUT.Sky else CUT.Leaf)
 		if sell then
 			local money, numbers = Pile.sum(all or {}, picked)
-			sum.Text = if #numbers > 0 then `{#numbers} {WORDS.Things}` else WORDS.Pick
-			trade.set(#numbers > 0 and not waiting, if waiting then WORDS.Busy elseif #numbers > 0 then `{WORDS.Sell} {Kit.money(money)}` else WORDS.Sell)
+			local more = math.floor((factor - 1) * 100 + 0.5)
+			sum.Text = if #numbers == 0 then WORDS.Pick elseif more > 0 then `{#numbers} {WORDS.Things} +{more}%` else `{#numbers} {WORDS.Things}`
+			sum.TextSize = Kit.size(sum.Text, W - 22, 19)
+			trade.set(#numbers > 0 and not waiting, if waiting then WORDS.Busy elseif #numbers > 0 then `{WORDS.Sell} {Kit.money(math.floor(money * factor + 0.5))}` else WORDS.Sell)
 			trade.key.TextSize = Kit.size(trade.key.Text, W - 34, 27)
 		end
 	end
@@ -289,6 +292,10 @@ function StuffView.new(gui: ScreenGui, act: Act): View
 				key.Visible = not on
 			end
 			place(true)
+		end,
+		rate = function(new)
+			factor = math.clamp(new, 1, 2) -- as Bank.sell does
+			drawPage()
 		end,
 		draw = function(list)
 			all = list

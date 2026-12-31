@@ -127,9 +127,10 @@ beast("Unicorn", "F4F9FF", { eye = { 3.2, 2.06 }, head = { 2, 1.1 }, tail = { 2,
 thing("Teddy", "A8703F", { 2.98, 1.05 }, { 0.95, 2.05 }, { own = true, pitch = 1.2 }) -- buttons do not blink
 beast("ToyCar", "E03A30", { eye = { 1.45, 1.98 }, head = { 1.5, 1 }, tail = { 1.5, -1.9 }, without = { "Head", "Lids", "Tail", "TailTip" }, legs = { 0.52, 1.4, 1.05, 1.4, -1.19 }, pitch = 1.4, sounds = own("ThingMumble") }) -- four wheels on their axles
 
-thing("LuckyBlock", "FFC933", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.3 }) -- stand-in until it has a model
-thing("Umbrella", "D93A8A", { 2.75, 0.86 }, { 1.2 }, { pitch = 1 }) -- stand-in until it has a model
-thing("Star", "FFE9A0", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.5, trail = "FFF4D3", glow = "FFE9A0" }) -- stand-in until it has a model
-thing("Crown", "F2B630", { 2.75, 0.86 }, { 1.2 }, { pitch = 0.9 }) -- stand-in until it has a model
+thing("LuckyBlock", "FFC933", { 2.84, 1.08 }, { 1.5, 2 }, { own = true, pitch = 1.3 })
+thing("Umbrella", "3E9C96", { 2.5, 0.44 }, { 0.22, 1.75 }, { own = true, pitch = 1 })
+Art.Umbrella.order = { "Body", "Eyes", "Lids", "WingL", "WingR" } -- its hook is all it stands on
+thing("Star", "FFC933", { 2.5, 0.88 }, { 1.18, 1.85 }, { own = true, pitch = 1.5, trail = "FFF4D3", glow = "FFE9A0" })
+thing("Crown", "F2B630", { 2.16, 1.3 }, { 1.4, 1.85 }, { own = true, pitch = 0.9 })
 
 return Art

@@ -114,6 +114,14 @@ function StallController.Start()
 		end,
 	})
 	view.selling(true)
+	local function rate() -- the same sum as in StallService: good manners, and full pages of the index
+		local mine = Career.now()
+		local manners = Players.LocalPlayer:GetAttribute("PerkHaggle")
+		view.rate((if type(manners) == "number" then manners else 1) * (1 + (if mine and mine.bonus then mine.bonus.sell or 0 else 0)))
+	end
+	rate()
+	Career.follow(rate)
+	Players.LocalPlayer:GetAttributeChangedSignal("PerkHaggle"):Connect(rate)
 	Kit.follow("Sell", function(on)
 		view.show(on)
 		if on then

@@ -32,7 +32,9 @@ OPEN = {"Dog": (.8, 3.45, 2.3), "Pig": (.5, 3, 2.34), "Rabbit": (.9, 2.94, 2.12)
 RUNNER = ("Body", "Eyes", "Lids", "WingL", "WingR", "LegL", "LegR")
 # How the game holds a piece while it is awake or runs: axis, radians, and the joint it turns around, in Blender's axes.
 BENT = {"Potato": {"Lids": ("x", -1.05, (0, -1.12, 2.55)), "WingL": ("y", -2.5, (1.45, 0, 2.15)), "WingR": ("y", 2.5, (-1.45, 0, 2.15))},
-        "Unicorn": {"Lids": ("x", -1.05, (0, -2.06, 3.2))}}
+        "Unicorn": {"Lids": ("x", -1.05, (0, -2.06, 3.2))},
+        "LuckyBlock": {"Lids": ("x", -1.05, (0, -1.08, 2.84))}, "Umbrella": {"Lids": ("x", -1.05, (0, -.44, 2.5))},
+        "Star": {"Lids": ("x", -1.05, (0, -.88, 2.5))}, "Crown": {"Lids": ("x", -1.05, (0, -1.3, 2.16))}}
 
 
 def turned(axis, a, pivot):
@@ -53,7 +55,8 @@ def parts(name):
             "Frog": ("Body", "Head", "Jaw", "ArmL", "ArmR", "LegL", "LegR"), "Grandma": PERSON,
             "Crocodile": ("Body", "Head", "Jaw", "LegL", "LegR"), "Santa": ("Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR"), "Rat": ("Body", "Head", "LegL", "LegR"),
             "Potato": RUNNER, "NestEgg": [k for k in RUNNER if k != "Lids"], "Teddy": [k for k in RUNNER if k != "Lids"],
-            "Unicorn": [k for k in FOUR if k != "TailTip"], "ToyCar": ("Body", "PawFL", "PawFR", "PawBL", "PawBR")}
+            "Unicorn": [k for k in FOUR if k != "TailTip"], "ToyCar": ("Body", "PawFL", "PawFR", "PawBL", "PawBR"),
+            "LuckyBlock": RUNNER, "Umbrella": RUNNER[:5], "Star": RUNNER, "Crown": RUNNER}
     if name in wave:
         bent = BENT.get(name, {})
         return [(name+"_"+k, *(turned(*bent[k]) if k in bent else (I, (0, 0, 0)))) for k in wave[name]]

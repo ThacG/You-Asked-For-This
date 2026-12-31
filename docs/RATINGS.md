@@ -18,7 +18,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 22 | 8.5 | 22 | 0 | 0 |
-| [Characters](#characters) | 84 | 8.3 | 84 | 0 | 0 |
+| [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
 | [Models](#models) | 996 | 8.1 | 752 | 0 | 0 |
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
@@ -104,6 +104,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.2** | Rabbit | The body has no single hairs and the ears have straight edges | gate |
 | **8.2** | Rat | no fur, only a soft surface, hard edge around the belly, whiskers short, sterner look than the picture | gate |
 | **8.2** | Scarecrow | no crossbar, and only little straw at the hat | gate |
+| **8.2** | Star | burnt tips in three clear bands instead of a soft fade, no halo of its own, the light has to come from the game | gate |
 | **8.2** | Tornado | Ends of loose strands are cut sharply, and the top is a flat lid from above | gate |
 | **8.2** | Yeti | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fur locks are coarse and the scarf has no knitted stitches. | gate |
 | **8.2** | Zombie | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is spiky and the shirt is cleaner than in the picture. | gate |
@@ -138,17 +139,20 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.4** | Football | cleaner than the picture, no grass stain | gate |
 | **8.4** | Frog | Heavier brows and smaller eyes than the picture, and warts on the back are coarse | gate |
 | **8.4** | Ice Cream | The strawberry scoop drips less and the smile is small | gate |
+| **8.4** | Lucky Block | square sharp edges where the picture is rounded, blush redder, gloves white and open | gate |
 | **8.4** | Pizza | The drips are thicker and the browning of the cheese is weaker than drawn | gate |
 | **8.4** | Potato | Skin is smoother than the crusty peel of the picture, steam is two solid white ribbons | gate |
 | **8.4** | Santa | beard in strips instead of one wavy mass, trim faceted and flat, sack ends as a strap over the shoulder | gate |
 | **8.4** | Snake | The coils are wider and less even than the neat ring in the picture | gate |
 | **8.4** | Train | Smoke is one lump and the face is dark wood | gate |
+| **8.4** | Umbrella | face sits in the shadow of the canopy and is hidden from above, canopy a little flatter, cheeks missing | gate |
 | **8.5** | Cheese | The bite at the thin end is seen from the side more than from the front, and the rind is straighter than in the picture | gate |
 | **8.5** | Kaiju | Thac's pick, strong outline and crystals | first look |
 | **8.5** | Octopus | Skin is one even violet without the brushed darker patches of the picture, and suckers of the curled arms bunch together | gate |
 | **8.5** | Piano | Pale grain is broader than the worn paint of the picture | gate |
 | **8.5** | Shark | The snout is wider than in the picture and the collar is thin | gate |
 | **8.6** | Brainrot | The flakes on the crust are few and a little regular | gate |
+| **8.6** | Crown | blue gems opaque, fewer swirls than in the picture, faceted velvet | gate |
 | **8.6** | Dog | The tail is slimmer than in the picture and the locks are coarse | gate |
 | **8.6** | Goose | Tail feathers look like stacked plates from behind; Body sides bare under spread wings | gate |
 | **8.6** | Money | Sack weave is softer than drawn, one bow end comes close to the left eye | gate |
