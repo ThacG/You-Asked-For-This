@@ -1,0 +1,939 @@
+{
+ "models": {
+  "FrontLowA": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.02,
+    0.44,
+    0.26,
+    0.85
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "wider opening than drawn, so that a phone camera fits through; flat board between the posts"
+     ],
+     "stamp": "c42f84957c80"
+    }
+   ]
+  },
+  "FrontLowB": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.76,
+    0.45,
+    0.98,
+    0.83
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "wider opening than drawn, so that a phone camera fits through; flat board between the posts"
+     ],
+     "stamp": "c42f84957c80"
+    }
+   ]
+  },
+  "FrontUpA": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.01,
+    0.0,
+    0.25,
+    0.42
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "wider than drawn, the tabs are a little smaller"
+     ],
+     "stamp": "8a108cf93925"
+    }
+   ]
+  },
+  "FrontUpB": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.74,
+    0.0,
+    0.99,
+    0.41
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "wider than drawn, the tabs are a little smaller"
+     ],
+     "stamp": "398a5098d208"
+    }
+   ]
+  },
+  "FrontUpC": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.65,
+    0.17,
+    0.77,
+    0.42
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "wider than drawn, the tabs are a little smaller"
+     ],
+     "stamp": "94139760d93b"
+    }
+   ]
+  },
+  "Nameplate": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.12,
+    0.44,
+    0.21,
+    0.51
+   ],
+   "turn": 25,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "deeper frame than drawn"
+     ],
+     "stamp": "22d7215be572"
+    }
+   ]
+  },
+  "RoomTrim": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.79,
+    0.5,
+    0.95,
+    0.81
+   ],
+   "turn": 25,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "only the frame of a room, the picture shows a hanging lamp in the empty one"
+     ],
+     "stamp": "6623dbef0181"
+    }
+   ]
+  },
+  "Plinth": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.07,
+    0.62,
+    0.17,
+    0.77
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain sides, few triangles because there are 224 of them"
+     ],
+     "stamp": "12e26fbaae74"
+    }
+   ]
+  },
+  "PlinthHigh": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.13,
+    0.27,
+    0.2,
+    0.33
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain sides, few triangles because there are 224 of them"
+     ],
+     "stamp": "727d2c829d9a"
+    }
+   ]
+  },
+  "Shelf": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.17,
+    0.57,
+    0.23,
+    0.62
+   ],
+   "turn": 25,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "brackets thicker than drawn"
+     ],
+     "stamp": "2ac5f5191512"
+    }
+   ]
+  },
+  "OfficeDesk": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.08,
+    0.72,
+    0.23,
+    0.88
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "darker wood than in the lamp light of the picture"
+     ],
+     "stamp": "e9db5ed1b5f3"
+    }
+   ]
+  },
+  "DeskBits": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.13,
+    0.7,
+    0.19,
+    0.79
+   ],
+   "turn": 25,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "fewer pencils than drawn"
+     ],
+     "stamp": "d1e726d66f0e"
+    }
+   ]
+  },
+  "OfficeChair": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.16,
+    0.73,
+    0.225,
+    0.87
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "arm rests that the picture does not have"
+     ],
+     "stamp": "26be49ddee77"
+    }
+   ]
+  },
+  "OfficeLamp": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.1,
+    0.67,
+    0.16,
+    0.79
+   ],
+   "turn": 25,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "shade wider than drawn"
+     ],
+     "stamp": "e9de8d3a141c"
+    }
+   ]
+  },
+  "Planter": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.24,
+    0.66,
+    0.3,
+    0.8
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "leaves show some corners from close by"
+     ],
+     "stamp": "4a4957247f4e"
+    }
+   ]
+  },
+  "LikeStamp": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.44,
+    0.63,
+    0.53,
+    0.77
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "not in the picture, made from its colours and shapes"
+     ],
+     "stamp": "0d0ab33a3d6e"
+    }
+   ]
+  },
+  "VacantNote": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.87,
+    0.56,
+    0.94,
+    0.65
+   ],
+   "turn": 25,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "straighter paper than drawn"
+     ],
+     "stamp": "85fa5425ebe7"
+    }
+   ]
+  },
+  "RulerEdge": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.0,
+    0.36,
+    0.42,
+    0.49
+   ],
+   "turn": 25,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "numbers repeat with every office"
+     ],
+     "stamp": "7049936932c7"
+    }
+   ]
+  },
+  "ClipRail": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.03,
+    0.29,
+    0.17,
+    0.4
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "bends with visible steps from close by"
+     ],
+     "stamp": "a3afe04e8bac"
+    }
+   ]
+  },
+  "Carpet": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.24,
+    0.55,
+    0.77,
+    1.0
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "felt is a tiled picture, no fluffy edge"
+     ],
+     "stamp": "66ae53dd2acb"
+    }
+   ]
+  },
+  "FoldStairs": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.41,
+    0.43,
+    0.48,
+    0.59
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "wider and less steep than drawn, for camera and thumbs"
+     ],
+     "stamp": "2dc547f558ce"
+    }
+   ]
+  },
+  "DrawerHandle": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.44,
+    0.41,
+    0.55,
+    0.48
+   ],
+   "turn": 25,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "sits higher and has a thicker frame than drawn"
+     ],
+     "stamp": "5b7f58760326"
+    }
+   ]
+  },
+  "PencilLamp": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.38,
+    0.0,
+    0.6,
+    0.33
+   ],
+   "turn": 25,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "body plainer than drawn, pipes simpler"
+     ],
+     "stamp": "f084d9f989f1"
+    }
+   ]
+  },
+  "ArchiveBox": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.0,
+    0.73,
+    0.16,
+    1.0
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "brushed rather than smooth board"
+     ],
+     "stamp": "d2902b54fd93"
+    }
+   ]
+  },
+  "ArchiveBoxB": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.84,
+    0.75,
+    1.0,
+    1.0
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "brushed rather than smooth board, blue instead of violet"
+     ],
+     "stamp": "7fc2b0cf3bbb"
+    }
+   ]
+  },
+  "NoteBlock": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.88,
+    0.75,
+    0.99,
+    0.84
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "only three layers"
+     ],
+     "stamp": "b77af5d33bcb"
+    }
+   ]
+  },
+  "LiftCar": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.84,
+    0.75,
+    1.0,
+    1.0
+   ],
+   "turn": 25,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "not in the picture, made from its colours and shapes"
+     ],
+     "stamp": "5d64f10e84c8"
+    }
+   ]
+  },
+  "LiftFrame": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.38,
+    0.0,
+    0.6,
+    0.33
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "not in the picture, thin posts so that it does not hide the first office"
+     ],
+     "stamp": "1e1a8a2bc2a3"
+    }
+   ]
+  },
+  "LiftBell": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.63,
+    0.7,
+    0.7,
+    0.8
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "not in the picture, made after the bell on a helmet in it"
+     ],
+     "stamp": "95d1c45247af"
+    }
+   ]
+  },
+  "ExitDoor": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.76,
+    0.45,
+    0.98,
+    0.83
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "not in the picture, made like the fronts of the offices"
+     ],
+     "stamp": "893e7be655a2"
+    }
+   ]
+  },
+  "Yonder": {
+   "class": "normal",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.0,
+    0.73,
+    0.16,
+    1.0
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "not in the picture, only seen through windows"
+     ],
+     "stamp": "dfc94a18dcd3"
+    }
+   ]
+  },
+  "RoomWall": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.79,
+    0.5,
+    0.95,
+    0.81
+   ],
+   "turn": 25,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "paper clip pattern that the picture does not have"
+     ],
+     "stamp": "8d04b867b4ed"
+    }
+   ]
+  },
+  "RoomFloor": {
+   "class": "small",
+   "picture": "Concept_Offices_A.png",
+   "box": [
+    0.3,
+    0.7,
+    0.35,
+    0.8
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "only a flat floor, its picture is chosen by the player"
+     ],
+     "stamp": "6a0e74c2f581"
+    }
+   ]
+  }
+ }
+}
