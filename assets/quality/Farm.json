@@ -1,4 +1,51 @@
 {
+ "map": {
+  "picture": "Concept_Farm_A.png",
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.4,
+     "match": 8.4,
+     "landmarks": 8.9,
+     "life": 8.1,
+     "light": 9.0,
+     "ground": 8.3,
+     "play": 8.3
+    },
+    "faults": [
+     "No pond, pig pen has no pigs, and the wall behind the hills shows as a red haze to the west."
+    ],
+    "shots": [
+     "assets/previews/Farm_Play1.jpg",
+     "assets/previews/Farm_Play2.jpg",
+     "assets/previews/Farm_Play3.jpg"
+    ]
+   },
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.4,
+     "match": 8.4,
+     "landmarks": 8.9,
+     "life": 8.1,
+     "light": 9.0,
+     "ground": 8.3,
+     "play": 8.3
+    },
+    "faults": [
+     "No pond, the pig pen has no pigs, and the air to the west is a flat red."
+    ],
+    "shots": [
+     "assets/previews/Farm_Play1.jpg",
+     "assets/previews/Farm_Play2.jpg",
+     "assets/previews/Farm_Play3.jpg"
+    ]
+   }
+  ]
+ },
  "models": {
   "RedBarn": {
    "class": "hero",
@@ -57,6 +104,36 @@
       "the roof tiles are a little too colourful"
      ],
      "stamp": "883403173a43"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.7,
+      "detail": 8.6,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "no vines and no side lean-to as in the picture"
+     ],
+     "stamp": "630a55e85b98"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.6,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "doors slide on a track, in the picture they swing; no grass tufts at the foot"
+     ],
+     "stamp": "09d192d39fca"
     }
    ]
   },
@@ -117,6 +194,36 @@
       "angular leaves, thin seen from the side"
      ],
      "stamp": "eb9e934404fa"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.6,
+      "surface": 7.8,
+      "clean": 8.0
+     },
+     "faults": [
+      "leaves are angular close up, stalks show gaps from the side"
+     ],
+     "stamp": "dd376981f729"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 7.6,
+      "detail": 7.4,
+      "surface": 7.6,
+      "clean": 8.0
+     },
+     "faults": [
+      "fewer and more angular leaves than in the picture, gaps near the ground"
+     ],
+     "stamp": "e2d1e1c29453"
     }
    ]
   },
@@ -388,6 +495,21 @@
       "Longer and lower than in the picture, the porch is shallow."
      ],
      "stamp": "229a4f189fc4"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.3,
+      "surface": 8.2,
+      "clean": 8.2
+     },
+     "faults": [
+      "chimney stones are round lumps, no flowers at the windows"
+     ],
+     "stamp": "a4e5a676abc3"
     }
    ]
   },
@@ -493,6 +615,21 @@
       "Compared with the coop, because it has no picture of its own. Reads as a barn shop."
      ],
      "stamp": "8909810d53aa"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.3,
+      "detail": 8.2,
+      "surface": 8.2,
+      "clean": 8.3
+     },
+     "faults": [
+      "side walls are plain"
+     ],
+     "stamp": "daa8379e0469"
     }
    ]
   },
@@ -523,6 +660,21 @@
       "Side bars simplify the wire mesh in the drawing."
      ],
      "stamp": "39bda30cde7f"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.3,
+      "detail": 8.2,
+      "surface": 8.2,
+      "clean": 8.4
+     },
+     "faults": [
+      "wire run is simpler than in the picture"
+     ],
+     "stamp": "9130bd21b124"
     }
    ]
   },
@@ -763,6 +915,21 @@
       "The lantern cage has fewer crossbars than the reference."
      ],
      "stamp": "0734641e2a32"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.2,
+      "surface": 8.3,
+      "clean": 8.5
+     },
+     "faults": [
+      "the lantern hangs lower than in the picture"
+     ],
+     "stamp": "f33f24e50e93"
     }
    ]
   },
@@ -1108,6 +1275,36 @@
       "The corn stands in short groups with bare grass between them."
      ],
      "stamp": "23c10caa0cbd"
+    }
+   ]
+  },
+  "CornFar": {
+   "class": "small",
+   "most": 400,
+   "turn": 32,
+   "height": 14,
+   "picture": "Concept_Farm_Models1.png",
+   "box": [
+    0.03047,
+    0.53889,
+    0.2375,
+    0.7625
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.6,
+      "match": 7.2,
+      "detail": 7.0,
+      "surface": 7.2,
+      "clean": 8.2
+     },
+     "faults": [
+      "only for far away: no single leaves"
+     ],
+     "stamp": "5e0e91d25d0c"
     }
    ]
   }

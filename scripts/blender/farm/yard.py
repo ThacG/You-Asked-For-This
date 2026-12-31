@@ -3,7 +3,7 @@ def house(home):
     tiles=["tironL:slate"]*7+["tslateD:slate"]
     peak=29.27 if home else 25.55
     half=20.72 if home else 20.68
-    light='twarm:shiny'
+    light='g_warm'  # its own Neon part, so that the windows are lit in the evening
     for side in range(4):
         with wall(side,38,38):
             for x,w,z,h in ([(-11,16,0,17),(11,16,0,17),(0,6,8.5,8.5)] if side==0 else [(0,38,0,17)]):
@@ -109,7 +109,7 @@ def coop():
             bar((4*s,t*2.6,.68),(3*s,t*2.6,1.98),.36,W)
         block(4.63*s,0,4.02,.45,6,4.35,R)
         with at((4.86*s,0,0),(0,0,90*s)):
-            sash(0,4,4.3,2.83)
+            sash(0,4,4.3,2.83,'g_warm')
             for j in range(7): block(-1.8+j*.6,-.35,4,.085,.15,2.8,IRON)
         block(s*3.12,-2.83,4,3.42,.45,4.2,R)
         for j in range(4): block(s*(1.93+j*.81),-3.11,4,.78,.21,4.13,pick(reds))
@@ -129,7 +129,7 @@ def coop():
     block(0,0,2.25,4,5,.43,Y,.18)
     for i in range(9):
         block(i-4,3.11,4.1,.965,.19,4,pick(reds))
-    with at((0,3.22,0),(0,0,180)): sash(0,4.3,2.4,2)
+    with at((0,3.22,0),(0,0,180)): sash(0,4.3,2.4,2,'g_warm')
     for s in (-1,1):
         block(s*1.3,-3.17,6.81,.23,.3,1.13,C)
         block(0,-3.17,6.81+s*.6,2.81,.3,.19,C)
@@ -280,7 +280,7 @@ def fence(lamp):
     if lamp:
         sweep([(5.2,0,4),(5.49,0,4.78),(5.9,0,5),(6.29,0,4.89),(6.29,0,4.61)],.101,M,5)
         lathe([(0,3.29),(.56,3.29),(.57,3.49),(.47,3.53),(.49,4.3),(.61,4.3),(.29,4.63),(0,4.63)],
-              [IRON,M,M,'twarmL:ceramic',M,IRON,IRON],(6.29,0,0),n=8)
+              [IRON,M,M,'g_warm',M,IRON,IRON],(6.29,0,0),n=8)
         for s in (-1,1):block(6.29+s*.39,-.29,3.91,.091,.12,.91,M)
     else:
         for s in (-1,1): block(s*4.89,0,4.64,1.09,1.24,.21,M)

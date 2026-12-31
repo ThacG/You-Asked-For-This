@@ -56,10 +56,11 @@ Weather.Places = {
 	},
 	-- A warm evening at harvest time: a low sun over the corn, long shadows, gold in the air.
 	Farm = {
-		day = look("74605C", "A08A80", 2.7, 17.1, 0.27, 1.4, "FFD9A0", "C98A5A", 0.3, 0.45, "FFE9CC", 0),
-		dusk = look("5E4C5C", "84707C", 1.8, 17.95, 0.33, 2, "F0A070", "8A5468", 0.35, 0.4, "F0B490", 0.04),
+		-- The sun is painted into the evening sky here too, so the clock stays near 17.2.
+		day = look("6E5458", "A08078", 3, 17.2, 0.25, 1.3, "F0B080", "9A5A60", 0.3, 0, "FFE9CC", 0.02),
+		dusk = look("4C3E58", "705C78", 1.8, 17.35, 0.34, 2, "B87888", "553A62", 0.35, 0, "F0B490", 0.05),
 		dark = look("14141E", "1C1B28", 0.12, 0.2, 0.44, 1.4, "28243A", "0E0C18", 0, 0, "262234"),
-		moon = 16,
+		sky = "Harvest", lean = 30, moon = 16,
 		drone = "RoomForest", loud = 0.3, -- until it has a sound of its own
 	},
 	-- Dusk that never ends: orange behind the hills, violet above, a big moon, and fog around your knees, see OutdoorController.

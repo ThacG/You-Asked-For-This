@@ -237,7 +237,7 @@ return function(tools: any): { [string]: any }
 		StateService.Tell(player, "TractorCan")
 	end
 
-	-- One prompt for everything: with a can you fill it up, with free hands you drive, and when somebody drives you hop on.
+	-- One prompt for everything: with a can you fill it up if there is room in the tank. Otherwise you drive, and when somebody drives you hop on.
 	local function press(now: any, player: Player, trailer: boolean)
 		local farm: Farm = now.farm
 		local target = if trailer then farm.bed else farm.body
@@ -245,11 +245,7 @@ return function(tools: any): { [string]: any }
 			return
 		end
 		local index = holds(farm, player)
-		if index then
-			if farm.rig.fuel > Tractor.Fuel - 5 then
-				StateService.Tell(player, "TractorSpill")
-				return
-			end
+		if index and farm.rig.fuel <= Tractor.Room then
 			drop(now, index, true)
 			farm.rig.fuel = math.max(0, farm.rig.fuel) + Tractor.Can
 			StateService.Tell(player, "TractorFull")

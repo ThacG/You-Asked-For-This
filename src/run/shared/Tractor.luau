@@ -17,6 +17,7 @@ export type Done = "Drive" | "Bump" | "Back" | "Brake" | "Empty"
 
 Tractor.Speed, Tractor.Reverse, Tractor.Gain, Tractor.Turn = 20, 9, 14, 2 -- studs and radians in a second
 Tractor.Fuel, Tractor.Can, Tractor.Cans = 40, 40, 3 -- seconds in the tank at the start, in a can, and how many cans there are
+Tractor.Room = 35 -- a can only goes in when there is no more than this in the tank
 Tractor.Half, Tractor.Long = 4, 7 -- half of its width and length, as far as it counts for walls
 Tractor.Tracks = 60 -- it remembers its way for so many studs
 Tractor.Bed = 6 -- half of the trailer's length

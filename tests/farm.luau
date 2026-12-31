@@ -349,7 +349,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		act.use(now, 2, crew[4])
 		to(4, now.farm.body)
 		climb(4)
-		check("not into a full tank", heard(crew[4], "TractorSpill") and crew[4]:GetAttribute("FuelCan"))
+		check("with a full tank a can stays on the back and its carrier climbs on", crew[4]:GetAttribute("FuelCan") and crew[4]:GetAttribute("Ride") ~= nil)
 		here.quit(crew[4])
 		check("a can comes back when its carrier leaves", now.farm.cans[2].by == nil and not now.farm.cans[2].used and now.spots[2].part.Transparency == 0)
 		-- Hands and curses

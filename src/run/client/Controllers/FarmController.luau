@@ -25,8 +25,9 @@ local FLAT = Vector3.new(1, 0, 1)
 local GLIDE = 11 -- how quickly the drawing follows the server
 local SEND = 1 / 15 -- seconds between two messages of the driver
 local SHAKE = { near = 7, walk = 0.055, run = 0.11, calm = 0.5, fades = 0.7, slow = 1.5, fast = 18 } -- running shakes it twice as far
-local FIELD = { near = 150, touch = 80, slack = 12, high = 8.2, every = 0.25 } -- from here on a block is only a box
-local CORN = Color3.fromHex(Furniture.List.CornBlock.color)
+local FIELD = { near = 150, touch = 80, slack = 12, high = 8.2, every = 0.25 } -- from here on a block is drawn plainly
+local FAR = "CornFar"
+local CORN = Color3.fromHex("A8913E") -- what the block looks like from far away: green leaves under gold
 
 -- Tractor ---------------------------------------------------------------------------------------------------------
 
@@ -59,8 +60,8 @@ local function words(one: Rig) -- the prompts say what they would do for you
 	for _, on in { one.body, one.bed } do
 		local prompt = on:FindFirstChildOfClass("ProximityPrompt")
 		if prompt then
-			prompt.Enabled = can or not rides
-			prompt.ActionText = if can then "Fill it up" elseif on == one.bed or driven then "Hop on" else "Drive"
+			prompt.Enabled = not rides or (can and fuel <= Tractor.Room)
+			prompt.ActionText = if can and fuel <= Tractor.Room then "Fill it up" elseif on == one.bed or driven then "Hop on" else "Drive"
 			prompt.ObjectText = if on == one.bed then "Trailer" else `Tractor, {fuel} s of fuel`
 		end
 	end
@@ -192,7 +193,7 @@ end
 
 -- Corn ------------------------------------------------------------------------------------------------------------
 
-type Row = { folder: Instance, at: Vector3, parts: { { part: BasePart, home: CFrame } }, shake: number, soundAt: number, box: Part?, far: boolean, stirred: boolean }
+type Row = { folder: Instance, at: Vector3, parts: { { part: BasePart, home: CFrame } }, shake: number, soundAt: number, plain: { BasePart }, box: Part?, far: boolean, stirred: boolean }
 local rows: { [Instance]: Row } = {}
 local creatures: { [Instance]: boolean } = {}
 local paces: { [Instance]: { at: Vector3, speed: number } } = {}
@@ -211,8 +212,11 @@ local function hide(row: Row, far: boolean)
 	for _, item in row.parts do
 		item.part.LocalTransparencyModifier = if far then 1 else 0
 	end
+	for _, part in row.plain do
+		part.LocalTransparencyModifier = if far then 0 else 1
+	end
 	local box = row.box
-	if far and not box then
+	if far and not box and #row.plain == 0 then
 		box = Instance.new("Part")
 		local new = box :: Part
 		new.Name, new.Size, new.Color, new.Material = "FarCorn", Vector3.new(9.8, FIELD.high, 9.8), CORN, Enum.Material.Grass
@@ -230,16 +234,23 @@ local function sow(folder: Instance)
 	if not at or rows[folder] or not folder:IsDescendantOf(workspace) then
 		return
 	end
-	local row: Row = { folder = folder, at = at, parts = {}, shake = 0, soundAt = 0, far = false, stirred = false }
+	local row: Row = { folder = folder, at = at, parts = {}, shake = 0, soundAt = 0, plain = {}, far = false, stirred = false }
 	rows[folder] = row
 	local function add(item: Instance)
-		if item:IsA("BasePart") then
+		if item:IsA("BasePart") and item.Name == FAR then
+			table.insert(row.plain, item)
+			item.LocalTransparencyModifier = if row.far then 0 else 1
+		elseif item:IsA("BasePart") then
 			table.insert(row.parts, { part = item, home = item.CFrame })
 			item.LocalTransparencyModifier = if row.far then 1 else 0
 		end
 	end
 	folder.ChildAdded:Connect(add)
 	folder.ChildRemoved:Connect(function(item)
+		local plain = table.find(row.plain, item :: any)
+		if plain then
+			table.remove(row.plain, plain)
+		end
 		for i = #row.parts, 1, -1 do
 			if row.parts[i].part == item then
 				table.remove(row.parts, i)
@@ -259,7 +270,7 @@ local function sow(folder: Instance)
 	end)
 end
 
--- Near ones are plants, far ones are boxes. Both hide the same.
+-- Near ones are plants, far ones are only cones, or a box while the model is missing. Both hide the same.
 local function sort()
 	local eye = workspace.CurrentCamera.CFrame.Position
 	local limit = if UserInputService.PreferredInput == Enum.PreferredInput.Touch or not Obey.look().extras then FIELD.touch else FIELD.near

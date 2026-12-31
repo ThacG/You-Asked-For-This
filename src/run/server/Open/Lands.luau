@@ -143,7 +143,7 @@ Lands.List = {
 	},
 	-- A warm evening. Half of it is corn, and something walks through the corn next to you.
 	Farm = {
-		id = "Farm", corn = true, lamp = "F0A24A", wide = 8, deep = 8, bites = { 3, 5 }, landmark = "Barn", rest = "Corn",
+		id = "Farm", corn = true, lamp = "C0762A", wide = 8, deep = 8, bites = { 3, 5 }, landmark = "Barn", rest = "Corn",
 		houses = { "FarmHouse", "FeedStore" }, homes = { 3, 4 }, spread = {},
 		zones = {
 			Entrance = { name = "FARM GATE", w = 3, h = 1, count = { 1, 1 }, fill = 0.4, clutter = { HayBale = 1, WoodCart = 1 } },

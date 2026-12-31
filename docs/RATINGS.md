@@ -17,9 +17,9 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 17 | 7.1 | 6 | 2 | 0 |
+| [Places](#places) | 18 | 7.2 | 7 | 2 | 0 |
 | [Characters](#characters) | 54 | 8.3 | 54 | 0 | 0 |
-| [Models](#models) | 827 | 7.4 | 342 | 80 | 37 |
+| [Models](#models) | 828 | 7.4 | 342 | 80 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -59,6 +59,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **7** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | the best of the older places: wet floor, red emergency light, full shelves. The outer walls are plain. | first look |
 | **7.5** | [Capsule](../assets/previews/Capsule_Docked.jpg) | full of detail and jokes, and you know it is yours. Metal and paint have no wear yet. | first look |
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
+| **8.6** | [Farm](../assets/previews/Farm_Play1.jpg) | No pond, the pig pen has no pigs, and the air to the west is a flat red. | gate |
 | **8.7** | [Cavern](../assets/previews/Cavern_Play1.jpg) | The hole over the lake shows a plain bright disc instead of trees. No stairs and no upper paths as in the picture. Beside doors the wall is flat. | gate |
 | **8.7** | [Desert](../assets/previews/Desert_Play1.jpg) | far dunes have a white sheen against the sun; the back of the trading post is a plain wall; played by one player only | gate |
 | **8.7** | [Forest](../assets/previews/Place_Forest.jpg) | leaves of the big pines are large flat faces when you stand right under them | gate |
@@ -308,13 +309,13 @@ Average 8.3
 | Mark | Models |
 | ---: | --- |
 | **7** | Corn Stubble |
-| **7.4** | Farm Hill A, Farm Hill B |
-| **7.5** | Corn Block |
+| **7.4** | Farm Hill A, Farm Hill B, Corn Far |
 | **7.8** | Big Hay Bale |
+| **7.9** | Corn Block |
 | **8** | Wheel Front, Rail Fence, Pig Trough |
-| **8.2** | Feed Store |
-| **8.4** | Farm House, Farm Trailer, Stone Well, Rail Fence Lantern, Pumpkin Patch, Straw Scarecrow |
-| **8.6** | Wheel Back, Chicken Coop, Water Tank, Fan |
+| **8.4** | Farm House, Feed Store, Chicken Coop, Farm Trailer, Stone Well, Pumpkin Patch, Straw Scarecrow |
+| **8.5** | Rail Fence Lantern |
+| **8.6** | Wheel Back, Water Tank, Fan |
 | **8.8** | Farm Tractor, Grain Silo, Wind Mill, Apple Tree |
 | **9.1** | Red Barn |
 

@@ -29,6 +29,7 @@ return {
 	CoatRack = { w = 7, d = 2, h = 8, class = "Light", made = "Wood", color = "663727", solids = { { 0, 3.68, 0, 6.02, 7.36, 1.68 } } },
 	CoolBox = { w = 7.8, d = 5.3, h = 5, class = "Light", made = "Metal", color = "D9503F", solids = { { 0.68, 2.03, -0.2, 5.02, 4.05, 3.59 } } },
 	CornBlock = { w = 10, d = 10, h = 9, class = "Light", made = "Wood", color = "819136", solids = {  } },
+	CornFar = { w = 10, d = 10, h = 9, class = "Light", made = "Wood", color = "819136", solids = {  } },
 	CornStubble = { w = 10, d = 10, h = 1, class = "Light", made = "Wood", color = "A18F46", solids = {  } },
 	CowSkullPost = { w = 4.8, d = 3, h = 7.2, class = "Firm", made = "Wood", color = "F0E4CB", solids = { { -0.12, 3.08, -0.02, 1.45, 6.16, 1.68 } } },
 	CypressTree = { w = 8, d = 8, h = 25, class = "Fixed", made = "Wood", color = "2F4A3C", solids = { { 0, 9, 0, 4.4, 18, 4.4 } } },

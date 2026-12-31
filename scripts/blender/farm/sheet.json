@@ -123,6 +123,18 @@
    "turn": 32,
    "height": 14
   },
+  "CornFar": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    39,
+    388,
+    304,
+    549
+   ],
+   "turn": 32,
+   "height": 14
+  },
   "CornStubble": {
    "class": "small",
    "most": 400,

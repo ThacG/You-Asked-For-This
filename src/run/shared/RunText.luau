@@ -272,7 +272,6 @@ RunText.Notices = {
 	TractorCan = { "SMELLS LIKE WORK", "Take the can to the tractor.", "info" },
 	TractorOneCan = { "ONE CAN EACH", "Head office counts your arms.", "info" },
 	TractorArms = { "BOTH ARMS FULL", "The driver needs two hands. Take the trailer.", "info" },
-	TractorSpill = { "STILL FULL", "Drive a little first, then fill it up.", "info" },
 	TractorLost = { "ON FOOT AGAIN", "The can is back where it was.", "info" },
 	Rang = { "IT RINGS FAR AWAY", "In %s. Whatever listens goes there now.", "good" },
 	Blocked = { "SOMEBODY IS IN THE WAY", "Head office cares about fingers.", "info" },

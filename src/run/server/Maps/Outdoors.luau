@@ -461,6 +461,9 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			local at = place(Vector3.new(one.x, FEET - 0.35, one.z)) * CFrame.Angles(0, index % 4 * math.pi / 2, 0)
 			if ShopDress.Has(kind) then
 				ShopDress.Put(row, kind, at, nil, true)
+				if kind == "CornBlock" then
+					ShopDress.Put(row, "CornFar", at, nil, true) -- FarmController shows one of the two
+				end
 				for _, part in row:GetChildren() do
 					if part:IsA("BasePart") then
 						part.CanCollide, part.CanTouch, part.CanQuery = false, false, false
@@ -578,7 +581,8 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		end
 		on:SetAttribute("Gadget", one.kind) -- clients light it, see PlaceController
 		CollectionService:AddTag(on, "PlaceGadget")
-		gadgets[i] = { part = on, at = one, stand = place(Vector3.new(one.x, 0, one.z) + out * 3) * face, name = land.zones[plan.rooms[one.room].kind].name }
+		local zone = land.zones[plan.rooms[one.room].kind] -- the houses are no zones
+		gadgets[i] = { part = on, at = one, stand = place(Vector3.new(one.x, 0, one.z) + out * 3) * face, name = if zone then zone.name else "" }
 	end
 
 	if land.lamp then -- at night a window is orange, by day the same glass is pale

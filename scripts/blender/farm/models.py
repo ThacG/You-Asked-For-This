@@ -30,7 +30,8 @@ pick=rnd.choice
 def block(x,y,z,w,d,h,m,b=0,rot=(0,0,0)):
     box((x,y,z),(w,d,h),m,b,rot,seg=1)
 
-def pitch(points,depth,cols,rows,trim=C,tiles=None):
+def pitch(points,depth,cols,rows,trim=C,tiles=None,odd=.065,patches=()):
+    # patches: wide boards nailed over a hole. side, which slope, along it -.5 to .5, y, length, width, turn
     for s in (-1,1):
         for ((x,z),(xx,zz)),count in zip(zip(points,points[1:]),rows):
             length=math.hypot(xx-x,zz-z)
@@ -41,7 +42,13 @@ def pitch(points,depth,cols,rows,trim=C,tiles=None):
                     step=depth/div
                     for i in range(div):
                         block(s*((j+.5)/count-.5)*length,(i+.5-div/2)*step,.08+u(-.03,.03),
-                              length/count+.19,step-.045,.21,pick(tiles or (roof if rnd.random()>.065 else wood)),0,(0,s*4,0))
+                              length/count+.19,step-.045,.21,pick(tiles or (roof if rnd.random()>odd else wood)),0,(0,s*4,0))
+                for side,slope,along,y,long,wide,turn in patches:
+                    if side==s and points[slope]==(x,z):
+                        with at((s*along*length,y,.33),(0,s*4,turn)):
+                            for i in range(3):
+                                block(s*u(-.25,.25),(i-1)*wide/3,u(0,.06),long,wide/3-.06,.3,wood[i%2],0)
+                                for t in (-1,1): block(t*(long/2-.5),(i-1)*wide/3,.2,.24,.24,.12,IRON)
                 for t in (-1,1):
                     block(0,t*(depth/2-.09),-.22,length+.38,.29,.7,trim,.055)
     block(0,0,points[0][1]+.18,.88,depth,.52,IRONL,.1)
@@ -63,7 +70,7 @@ def barn():
         for y in (-17,-8,1,10,17):
             block(s*25.35,y,10,.83,1.44,20,W,.08)
     pts=[(0,41),(15,34.5),(28.75,19.6)]
-    pitch(pts,44,13,[5,6])
+    pitch(pts,44,13,[5,6],odd=.02,patches=[(1,1,-.28,-9,8.4,5.4,0),(1,0,.1,-14.5,6.6,5,4),(1,0,.2,6,5.6,3.6,-5),(-1,1,-.1,9,7.4,5,0),(-1,0,.15,-6,6.4,4.4,5)])
     for side in range(4):
         with wall(side,54,40):
             g=[7,0,4.5,0][side]
@@ -84,7 +91,7 @@ def barn():
                         block(s*(g+step*(j+.5)),-.1,.78+1.56*i,step-.025,.84,1.56,pick(S),.18 if i==0 or g else 0)
                 block(s*(width-.5),-.13,11.85,1,.55,17.6,C,.07)
                 for v in ([20.9] if g else [6,15]):
-                    sash(v*s,9.2,3.45,4.95)
+                    sash(v*s,9.2,3.45,4.95,'g_warm',side==0)
                 if g:
                     # Doors parked on their tracks, two heavy diagonal braces per leaf.
                     for i in range(6):
@@ -106,6 +113,7 @@ def barn():
                         cyl((s*(2*g-.51),-1.28,z),.23,.88,M,b=0,n=6)
                     block(s*(g+.45),-1.26,6,.19,.29,1.43,IRON)
                 block(0,-.5,15.68,4*g+2,.72,.28,IRON)
+                if side==0: gooseneck(0,18.2,2.3)
                 block(0,-.2,24,9,.51,9,'tredD:paintwood')
                 for s in (-1,1):
                     block(4.56*s,-.5,24,.78,.62,9.6,C,.06)
@@ -148,6 +156,7 @@ def blade(x,y,z,a,l,h,w,m):
               [(0,.08,0),(.38*l,w,.71*h),(.77*l,w*.74,.65*h),(l,.024,-.063*h)]],m,65)
 
 def corn(stub=False):
+    ripe=(LEAF[1],LEAF[1],LEAF[0],LEAF[1],LEAF[0],"twarmL:straw")  # harvest time: light green, some leaves already dry
     for i in range(4):
         for j in range(4):
             x,y=(i-1.5)*2.25+u(-.28,.28),(j-1.5)*2.25+u(-.28,.28)
@@ -158,10 +167,20 @@ def corn(stub=False):
                 continue
             a=u(0,360)
             for k in range(3):
-                blade(x,y,1.16+k*2.09,a+k*151,2.42,3.04,.66,pick(LEAF))
+                blade(x,y,1.16+k*2.09,a+k*151,2.42,3.04,.66,pick(ripe))
             if (i+j)%2==0:
-                ico((x,y-.26,h*.72),(.37,.38,1.08),Y,1,rot=(15,0,0))
-            sweep([(x,y,h-.2),(x+.12,y,h+1.16)], [.16,.02],H,3)
+                with at((x,y-.3,h*.56),(15,0,0)): lathe([(0,0),(.47,.95),(0,2.5)],Y,(0,0,0),n=6)
+            for s in ((-1,1) if i+j else (1,)): sweep([(x,y,h-.2),(x+.36*s,y+.2*s,h+1.05+.12*s)], [.22,.04],Y if s>0 else H,3)
+
+def cornfar():
+    """What a block looks like from far away: sixteen plants, each a pointed bundle of leaves with a golden tip."""
+    for i in range(4):
+        for j in range(4):
+            x,y=(i-1.5)*2.45+u(-.3,.3),(j-1.5)*2.45+u(-.3,.3)
+            h=u(6.7,7.9)
+            lean=(u(-5,5),u(-5,5),u(0,90))
+            with at((x,y,0),lean):
+                lathe([(0,0),(.45,0),(1.45,h*.55),(.5,h*.93),(0,h+1.15)],[pick(LEAF),pick(LEAF),pick((LEAF[1],LEAF[0])),pick((Y,H))],(0,0,0),n=4)
 
 def wheel(back):
     r,w=(3.4,1.94) if back else (1.95,1.15)
@@ -214,7 +233,7 @@ def tractor():
         for i in range(3): bar((0,0,0),(1.2*cos(i*2*pi/3),1.2*sin(i*2*pi/3),0),.1,IRON)
     block(0,6.69,2.12,1.11,1.4,.58,M,.1)
 
-models=dict(RedBarn=barn,CornBlock=corn,FarmTractor=tractor,WheelFront=lambda:wheel(False),WheelBack=lambda:wheel(True))
+models=dict(RedBarn=barn,CornBlock=corn,CornFar=cornfar,FarmTractor=tractor,WheelFront=lambda:wheel(False),WheelBack=lambda:wheel(True))
 if (HERE/'yard.py').exists():
     exec((HERE/'yard.py').read_text())
 
