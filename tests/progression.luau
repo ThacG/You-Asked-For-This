@@ -3,6 +3,7 @@
 return function(run: any, common: any): string
 	local Levels, Index, Stats, Awards, Daily = require(common.shared.Levels), require(common.shared.Index), require(common.shared.Stats), require(common.shared.Awards), require(common.shared.Daily)
 	local Items, Mutations, Shop = require(common.shared.Items), require(common.shared.Mutations), require(common.shared.Shop)
+	local TimeCard = require(common.shared.TimeCard)
 	local Difficulty, Fit, Unfinished, Blanks = require(run.Difficulty), require(run.Fit), require(run.Unfinished), require(run.Blanks)
 	local passed = 0
 	local function eq(got: any, want: any, what: string)
@@ -82,6 +83,7 @@ return function(run: any, common: any): string
 			for _, step in Index.Milestones do
 				found = found or table.find(step.items, item.id) ~= nil
 			end
+			found = found or table.find(TimeCard.Gifts, item.id) ~= nil
 			ok(found, `{item.id} can be earned`)
 		end
 	end

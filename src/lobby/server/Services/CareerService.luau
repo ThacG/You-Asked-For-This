@@ -14,6 +14,7 @@ local Index = require(ReplicatedStorage.Common.Index)
 local PassDesk = require(ServerScriptService.Common.PassDesk)
 local Perks = require(ServerScriptService.Common.Perks)
 local Profile = require(ServerScriptService.Common.Profile)
+local TimeCard = require(ReplicatedStorage.Common.TimeCard)
 local Watcher = require(ServerScriptService.Common.Watcher)
 
 local CareerService = {}
@@ -24,7 +25,7 @@ local memory: { [Player]: Memory } = {}
 local away: { [number]: { view: any, at: number } } = {}
 
 local LIMITS = { All = { 12, 5 }, Change = { 8, 4 }, Stash = { 90, 30 }, Away = { 8, 60 } } :: { [string]: { number } } -- how many in how many seconds
-local GROUP = { Lock = "Change", Show = "Change", Seen = "Change", Stash = "Stash" } :: { [string]: string }
+local GROUP = { Punch = "Change", Parcel = "Change", Lock = "Change", Show = "Change", Seen = "Change", Stash = "Stash" } :: { [string]: string }
 
 local function of(player: Player): Memory
 	local mine = memory[player]
@@ -86,10 +87,31 @@ local function friends(player: Player, userId: number): boolean
 	return ok and yes
 end
 
+local function take(player: Player, what: number?): (string?, { [string]: any }?)
+	local reward, why, instead = Perks.take(player, what)
+	if not reward then
+		return why or "Failed", { clock = Perks.clock(player) }
+	end
+	Perks.tell(player)
+	return nil, { reward = reward, instead = if instead > 0 then instead else nil, clock = Perks.clock(player) }
+end
+
 -- Each returns why not, or nil, and what belongs in the answer. All of them may yield.
 local ACTIONS: { [string]: (Player, any, any) -> (string?, { [string]: any }?) } = {
 	Mine = function(player)
 		return nil, { career = Perks.career(player) }
+	end,
+	Clock = function(player)
+		return nil, Perks.clock(player)
+	end,
+	Punch = function(player)
+		return take(player, nil)
+	end,
+	Parcel = function(player, number)
+		if not isWhole(number) or not TimeCard.Parcels[number] then
+			return "Failed"
+		end
+		return take(player, number)
 	end,
 	Seen = function(player, rev)
 		if not isWhole(rev) then
@@ -193,6 +215,9 @@ local function onRequest(player: Player, action: any, first: any, second: any): 
 	local alone = group ~= "All" -- whatever reads or changes the store, one after the other
 	if (alone and mine.busy) or not allowed(player, group) then
 		return { ok = false, reason = "Busy" }
+	end
+	if action ~= "Mine" and action ~= "Clock" and action ~= "Daily" then -- a screen may ask for these by itself
+		Perks.press(player)
 	end
 	mine.busy = mine.busy or alone
 	local ok, reason, more = pcall(act, player, first, second)

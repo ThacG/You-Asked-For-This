@@ -41,6 +41,8 @@ Nothing in here can be bought. The numbers are in [progression](plans/PROGRESSIO
 - **Full pages help:** each one makes everything sell for 2% more, up to 30%. A full page of a place makes better finds there likelier. Collecting mutations makes mutations likelier. Of a crew, the best bonus counts for everybody.
 - **Crew awards:** after a run everybody gets one or more friendly titles for what they did.
 
+**Time clock:** one stamp a day for coming to the lobby, and every seventh one brings something special. A missed day costs nothing. On top there are eight parcels for the time played that day, after 5 minutes to 2 hours, in the lobby and on runs. Time only counts while somebody does something. Parcels nobody opened are handed over on the next day they play. A day begins at midnight UTC.
+
 **Contract of the day:** the same for everybody in the world, new at midnight UTC. One contract on the first level, then the capsule goes home. As many tries as they like, and the best one counts for the board. The first one that is played to its end gives a reward, done or missed. Coming back day after day makes the reward grow for seven days, and a missed day costs only one step.
 
 ## Going deeper

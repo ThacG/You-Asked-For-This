@@ -17,7 +17,7 @@ export type State = { people: { [string]: Person } } -- by user ID as text, beca
 -- What one run is for one player, see Profile.finish. index: entry -> how many and the best value.
 export type Career = {
 	n: { [string]: number }, xp: number, won: number, lost: number, places: { [string]: number },
-	index: { [string]: { number } }, home: number, best: Thing?, awards: { string }?, daily: { day: number, score: number }?,
+	index: { [string]: { number } }, home: number, best: Thing?, awards: { string }?, daily: { day: number, score: number }?, clock: { [string]: number }?, -- clock: seconds they were busy, by UTC day
 }
 
 local Tally = {}
@@ -81,6 +81,11 @@ end
 
 function Tally.of(who: any, what: string): number
 	return person(who).n[what] or 0
+end
+
+-- Seconds they were busy on this UTC day, for the time clock.
+function Tally.busy(who: any, day: number, seconds: number)
+	Tally.add(who, "Day" .. day, seconds)
 end
 
 -- Somebody met or did something that is in the index.
@@ -153,13 +158,19 @@ function Tally.close(crew: { number }, items: { any }?, seed: number?): { [strin
 	for _, who in crew do
 		local one = person(who)
 		local n, index = {}, {} :: { [string]: { number } }
+		local clock = {}
 		for name, value in one.n do
-			n[name] = math.floor(value + 0.5)
+			local day = string.match(name, "^Day(%d+)$")
+			if day then
+				clock[day] = math.floor(value)
+			else
+				n[name] = math.floor(value + 0.5)
+			end
 		end
 		for entry, count in one.open do
 			index[entry] = { count, 0 }
 		end
-		out[id(who)] = { n = n, xp = one.xp, won = one.won, lost = one.lost, places = table.clone(one.places), index = index, home = 0 }
+		out[id(who)] = { n = n, xp = one.xp, won = one.won, lost = one.lost, places = table.clone(one.places), index = index, home = 0, clock = clock }
 	end
 	for _, item in items or {} do
 		if not ABOARD[item.place] or string.sub(item.kind, 1, 4) == "Tool" then

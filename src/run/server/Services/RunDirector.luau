@@ -24,6 +24,7 @@ local GaitService = require(script.Parent.GaitService)
 local Guard = require(script.Parent.Parent.Guard)
 local GuessService = require(script.Parent.GuessService)
 local Index = require(ReplicatedStorage.Common.Index)
+local Clock = require(ServerScriptService.Common.Clock)
 local Daily = require(ReplicatedStorage.Common.Daily)
 local Floor = require(script.Parent.Parent.Floor)
 local Ledger = require(script.Parent.Parent.Ledger)
@@ -536,6 +537,9 @@ local function look(now: number)
 	local looks: { [string]: Tally.Look } = {}
 	for _, player in if dt > 0 then crew() else {} do
 		local root, humanoid = Body.root(player), Body.humanoid(player)
+		if Perks.awake(player) then
+			Tally.busy(player, Clock.day(), dt)
+		end
 		if not out or not root or not humanoid then
 			Tally.add(player, "Time", dt)
 		else
@@ -706,6 +710,7 @@ local function leave(player: Player)
 end
 
 local function onRequest(player: Player, action: any, first: any, second: any, third: any)
+	Perks.press(player)
 	if action == "Gait" then -- many small presses, with its own limit
 		GaitService.Ask(player, first)
 		return

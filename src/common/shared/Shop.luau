@@ -15,7 +15,7 @@ export type Item = {
 	color: string?, color2: string?, words: string?, -- looks: hex colours, and what a title says
 	needs: { stat: string, at: number }?, -- a record that has to be reached first
 	pass: string?, -- free for as long as somebody has this pass
-	earned: string?, -- never for sale: it comes with a level ("Level") or with the index ("Index"). Show it only to those who own it.
+	earned: string?, -- never for sale: it comes with a level ("Level"), with the index ("Index") or with the time clock ("Clock"). Show it only to those who own it.
 }
 export type Pack = { run: string, items: { [string]: number } }
 export type Order = { pass: string, to: number?, state: string, at: number } -- a paid gift: "open", "sent", or "credit" when it was kept
@@ -43,7 +43,8 @@ export type Profile = {
 	held: { [string]: { by: number, at: number } }, -- who is about to give this to them
 	turned: { string }, -- tickets of gifts that came when they had the pass already
 	-- The way up, see docs/plans/PROGRESSION.md. Older servers do not know these fields and hand them on as they are.
-	extra: number, -- money that was given in here and not by the Bank: for levels, the index, the contract of the day
+	clock: any, -- the time clock, see TimeCard.State
+	extra: number, -- money that was given in here and not by the Bank: for levels, the index, the contract of the day, the time clock
 	xp: number?, -- nil: never counted yet
 	rewarded: number, -- every level and star up to this one has been paid
 	index: { [string]: { number } }, -- see Index
@@ -198,6 +199,13 @@ Shop.List = {
 	prize("Index", "Desk", "FilingCabinet", "Tiny filing cabinet", "Everything is in there. It is just very small."),
 	prize("Index", "Title", "IndexAll", "Knows Everything", "And brings it up at lunch.", "FFD24A"),
 	prize("Index", "Trail", "TrailPaper", "Paper trail", "Every step in three copies.", "FFFFFF", "C9D6E2"),
+
+	-- With the time clock, see TimeCard
+	prize("Clock", "Glow", "GlowClock", "Morning lamps", "The office before anybody else is there.", "FFE9C4"),
+	prize("Clock", "Title", "ClockTitle", "Clocked In", "The clock says so.", "F2C98A"),
+	prize("Clock", "Torch", "LampLunch", "Lunch break light", "A headlamp the colour of soup.", "FFD9A0"),
+	prize("Clock", "Trail", "TrailStamp", "Ink stamp trail", "Approved, approved, approved.", "FF8A7A", "7A3FC8"),
+	prize("Clock", "Title", "ClockLegend", "Part of the Furniture", "The chairs say hello.", "D9A066"),
 } :: { Item }
 
 local byId: { [string]: Item } = {}
@@ -221,7 +229,7 @@ function Shop.fill(old: any): Profile
 	now.xp = tonumber(now.xp)
 	now.best = if type(now.best) == "table" and type(now.best.k) == "string" and type(now.best.v) == "number" then now.best else nil
 	now.fresh = if type(now.fresh) == "table" then now.fresh else nil
-	for _, key in { "owned", "equipped", "supplies", "bag", "settings", "stats", "posted", "receipts", "index", "awards", "daily", "tutorial" } do
+	for _, key in { "owned", "equipped", "supplies", "bag", "settings", "stats", "posted", "receipts", "index", "awards", "daily", "tutorial", "clock" } do
 		now[key] = if type(now[key]) == "table" then table.clone(now[key]) else {}
 	end
 	for id, row in table.clone(now.index) do
