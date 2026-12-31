@@ -1,0 +1,258 @@
+{
+ "picture": "Concept_Arctic_Models1.png",
+ "models": {
+  "PolarStation": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    10,
+    0,
+    245,
+    195
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "RadioMast": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    340,
+    0,
+    445,
+    195
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "BigIgloo": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    505,
+    0,
+    750,
+    195
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "ParcelCabin": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    765,
+    0,
+    1025,
+    195
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "SnowCat": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    1030,
+    0,
+    1270,
+    195
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "IceHut": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    35,
+    200,
+    240,
+    390
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "IceCliff": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    255,
+    200,
+    530,
+    390
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "SnowFir": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    575,
+    200,
+    715,
+    390
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "FestiveFir": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    820,
+    200,
+    965,
+    390
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "IceBerg": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    1045,
+    200,
+    1245,
+    390
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "IronBrazier": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    40,
+    410,
+    165,
+    545
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "CampRing": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    240,
+    410,
+    480,
+    545
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "FurSledge": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    515,
+    410,
+    740,
+    545
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "ParcelBelt": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    785,
+    410,
+    1035,
+    545
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "StripedPole": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1130,
+    410,
+    1195,
+    545
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "IceFloe": {
+   "class": "small",
+   "most": 500,
+   "px": [
+    5,
+    540,
+    200,
+    710
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "ParcelStack": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    320,
+    540,
+    465,
+    710
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "RopeFence": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    505,
+    540,
+    755,
+    710
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "SnowRock": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    800,
+    540,
+    975,
+    710
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "MammothBlock": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    1035,
+    540,
+    1260,
+    710
+   ],
+   "turn": 30,
+   "height": 14
+  },
+  "Mammoth": {
+   "class": "normal",
+   "most": 8000,
+   "hangs": true,
+   "px": [
+    1055,
+    560,
+    1240,
+    690
+   ],
+   "turn": 30,
+   "height": 14
+  }
+ }
+}
