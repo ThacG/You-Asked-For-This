@@ -53,7 +53,8 @@ local function pick(): string?
 	elseif State.get("Job") == "returning" then
 		return "Return"
 	end
-	return if RunConfig.SoloTime[sheet.spec.location] then sheet.spec.location else nil
+	local place = sheet.spec.location
+	return if RunConfig.SoloTime[place] then RunConfig.BorrowedSong[place] or place else nil
 end
 
 local function start(name: string, fade: number)

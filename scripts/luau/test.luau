@@ -201,6 +201,19 @@ for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison
 	end
 end
 
+-- Every place has music: its own song, or one it borrows.
+SUITES.songs = function()
+	local config, marks = load(`{RUN}/RunConfig.luau`), require("@lune/serde").decode("json", fs.readFile("assets/quality/Sounds.json"))
+	local silent = {}
+	for place in config.SoloTime do
+		local song = marks[config.BorrowedSong[place] or place]
+		if not song or song.kind ~= "music" then
+			table.insert(silent, place)
+		end
+	end
+	return if #silent == 0 then "PASS every place has music" else `FAILED no music for {table.concat(silent, ", ")}`
+end
+
 -- Hunters and targets on open ground, a few that move in different ways.
 SUITES["desert-baseline"] = function()
 	return load("tests/desert.luau")(originalDesert(), load(field).of("Desert"))

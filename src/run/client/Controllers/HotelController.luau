@@ -161,11 +161,11 @@ local function leaf(part: Instance)
 		Sfx.at(shut.Position, "LockerDoor", 0.8, 60, 0.8)
 	end)
 	follow(part:GetAttributeChangedSignal("Knocked"), function()
-		Sfx.at(shut.Position, "SmashWood", 0.3, 40, 1.6)
+		Sfx.at(shut.Position, "DoorKnock", 0.8, 40)
 		local cough = part:GetAttribute("Knocked") == "KnockCough"
 		if cough then
 			task.delay(0.6, function()
-				Sfx.at(shut.Position, "ProblemYawn", 0.8, 45, 1.5)
+				Sfx.at(shut.Position, "GuestCough", 0.8, 45)
 			end)
 		end
 	end)
@@ -225,7 +225,7 @@ local function changed()
 		if one and now == "Shutting" then
 			Sfx.at(one.shut.Position, "LockerDoor", 0.7, 60, 0.6)
 		elseif one and now == "Open" and mode == "Riding" then
-			Sfx.at(one.shut.Position, "CallBell", 1, 90, 1.5)
+			Sfx.at(one.shut.Position, "LiftBell", 0.8, 90)
 		end
 		mode = now
 	end
