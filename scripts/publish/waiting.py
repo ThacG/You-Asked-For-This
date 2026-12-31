@@ -8,7 +8,7 @@ import re
 PLACES = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel", "Candyland": "Candy"}
 MONSTERS = ["Teacher", "Scarecrow", "Snowman", "Loafer", "Tiger", "Gingerbread", "Gnome", "Tornado", "Octopus", "Frog", "Grandma", "Crocodile", "Santa", "Rat"]
 OBJECTIVES = ["Pinata", "Rainbow"]
-TARGETS = ["Balloon", "Football", "Magnet", "Pumpkin", "Piano", "Train", "Potato", "NestEgg", "Unicorn", "Teddy", "ToyCar"]
+TARGETS = ["Balloon", "Football", "Magnet", "Pumpkin", "Piano", "Train", "Potato", "NestEgg", "Unicorn", "Teddy", "ToyCar", "LuckyBlock", "Umbrella", "Star", "Crown"]
 PICTURES = r"Office|Ground|Fx(Foam|Surf|Gleam)|SkyDusk|SkyHarvest|SkyAurora|SkyMoon|SurfaceCavern|SurfacePainting|SurfaceArcticIce|SurfaceHotel|SurfaceShop"
 
 SETS = "|".join([*PLACES.values(), "Party", "Finds"])

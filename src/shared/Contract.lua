@@ -13,7 +13,8 @@ Contract.targets = {"Chicken", "Duck", "Cat",
     "Dog", "Pig", "Cow", "Rabbit", "Monkey", "Capybara", "Penguin", "Pizza", "Burger", "Donut", "Banana", "Taco",
     "Cake", "IceCream", "Cheese", "Coffee", "Phone", "Toilet", "Money", "Diamond", "Sock", "Homework", "Fish",
     "Balloon", "Football", "Magnet", "Pumpkin", "Piano", "Train",
-    "Potato", "NestEgg", "Unicorn", "Teddy", "ToyCar"}
+    "Potato", "NestEgg", "Unicorn", "Teddy", "ToyCar",
+    "LuckyBlock", "Umbrella", "Star", "Crown"}
 
 function Contract.roll(seed)
     local out = {}

@@ -12,7 +12,7 @@ function RunText.clock(seconds: number): string
 end
 
 -- What things are called on screens and paper, when that is not their id.
-RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car" } :: { [string]: string }
+RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light" } :: { [string]: string }
 function RunText.name(id: string): string
 	return RunText.Names[id] or id
 end
@@ -195,6 +195,19 @@ RunText.Notices = {
 	Handbagged = { "THE HANDBAG", "She only wanted some company.", "danger" },
 	OnMyArm = { "SUCH A NICE HELPER", "Walk her to any seat.", "good" },
 	Biscuit = { "A BISCUIT", "She sits and knits. You feel better.", "good" },
+	LuckySweets = { "SWEETS", "It rains. You feel better.", "good" },
+	LuckyLight = { "LIGHT AS AIR", "Jump.", "good" },
+	LuckyDoor = { "A NEW DOOR", "Something broke open nearby.", "good" },
+	LuckyHop = { "IT HOPPED", "Right out of your arms.", "warn" },
+	LuckyCall = { "IT CALLS", "Everything heard that.", "danger" },
+	LuckyGlue = { "STICKY", "Your feet are glued for a moment.", "warn" },
+	LuckyOpen = { "IT OPENS", "A little something on top.", "good" },
+	Stuck = { "IT WILL NOT FIT", "Close the umbrella at the door.", "warn" },
+	Draught = { "A DRAUGHT", "The umbrella pulls.", "info" },
+	Shaded = { "BOINK", "The umbrella took it.", "good" },
+	StarOut = { "IT WENT OUT", "Watch for the next one.", "warn" },
+	StarFell = { "A STAR FELL", "Look for the beam.", "info" },
+	CrownFell = { "IT SLIPPED OFF", "Somebody else has a go.", "warn" },
 	HotPotato = { "TOO HOT", "Throw it sooner, or let it cool.", "warn" },
 	Cracked = { "CRACK", "Three cracks and it is scrambled.", "warn" },
 	Scrambled = { "SCRAMBLED", "The hen laid a new one, far away.", "danger" },
@@ -411,6 +424,10 @@ RunText.Cat = {
 } :: { [string]: { string } }
 -- Everybody else. Any: for whoever has nothing of their own to say about it. The sounds are the same for all, see PetArt.
 RunText.Pets = {
+	LuckyBlock = { Talk = { "Something is in here.", "Shake me?" }, Yell = { "NOT YET!" }, Carried = { "SURPRISE SOON!" } },
+	Umbrella = { Talk = { "Looks like rain.", "Open me." }, Yell = { "TOO WINDY!" }, Carried = { "MIND THE DOOR!", "UP WE GO!" } },
+	Star = { Talk = { "Make a wish.", "Twinkle." }, Yell = { "I FELL!" }, Carried = { "I AM SHINING!" } },
+	Crown = { Talk = { "Kneel.", "Who is next?" }, Yell = { "UNHAND ME!" }, Carried = { "LONG LIVE YOU!", "BOW, PLEASE!" } },
 	Any = {
 		Talk = { "Hm-hm-hm.", "La la la.", "Nobody saw me." }, Gasp = { "!!!", "EEK!" }, Yell = { "AAAAH!", "NOPE NOPE NOPE!" }, Peep = { "...", "shhh." },
 		Pant = { "*huff* *huff*", "*wheeze*" }, Caught = { "OH COME ON!" }, Carried = { "PUT ME DOWN!", "THIS IS A KIDNAPPING!", "I HAVE A LAWYER!" }, Knock = { "Oops.", "Was like that already." }, Bonk = { "Bonk." },
@@ -509,6 +526,10 @@ RunText.Ninja = { Attack = { "..." }, Land = { "Behind you.", "HYA!" }, Idle = {
 
 -- Tips for whatever has to be caught, and for what is after the crew. The clock takes them in turns.
 RunText.TargetTips = {
+	LuckyBlock = { "Every 25 seconds it does something.", "Half of what it does is good.", "Put it down to lose the glue.", "At the capsule it opens." },
+	Umbrella = { "F opens it. Then you fall slowly.", "Open, it stops meteors and rubble.", "Close it for narrow doors.", "Draughts pull whoever holds it." },
+	Star = { "Follow the beam of light.", "On the floor it goes out after 40 seconds.", "A new one falls every minute.", "Held, it lights the whole room." },
+	Crown = { "Small monsters bow to the king.", "Big ones want the crown.", "It stays 30 seconds on one head.", "Then somebody else wears it." },
 	Chicken = { "Every scare costs it an egg. Eggs sell.", "Listen for clucks, follow feathers.", "Sneak up behind it, slowly.", "Drop food near it and wait." },
 	Cat = { "Do not stare at it. Turn your back.", "Ignore the cat and it comes to you.", "Something fell over? Cat.", "It is fast, but soon out of breath.", "A napping cat hears less." },
 	Dog = { "It growls when a hunter is near.", "Walk away from it. It follows.", "It is an alarm. Keep it close.", "Drop food near it and wait." },

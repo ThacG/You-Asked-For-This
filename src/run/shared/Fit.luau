@@ -123,6 +123,10 @@ Fit.Rows = {
 		Unicorn = { high = 5, wide = 3.6, least = 0.6, needs = "Ground" },
 		Teddy = { high = 3.6, wide = 2.8, least = 0.6, needs = "Ground" },
 		ToyCar = { high = 3, wide = 3.4, least = 0.6, needs = "Ground" },
+		LuckyBlock = { high = 3, wide = 3, least = 0.6, needs = "Ground" },
+		Umbrella = { high = 4, wide = 3.6, least = 0.6, needs = "Ground" },
+		Star = { high = 2.6, wide = 2.6, least = 0.6, needs = "Ground" },
+		Crown = { high = 2.4, wide = 2.6, least = 0.6, needs = "Ground" },
 	},
 	Problems = {
 		LowGravity = {},

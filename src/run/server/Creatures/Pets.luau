@@ -128,6 +128,10 @@ return {
 	Unicorn = make({ like = Cat, run = 25, stamina = 9, rest = 3, fear = 1.1, walk = 5, loud = 50, nature = { nap = 0.3, toys = 0.3 }, nerve = function(known: any): number
 		return if known.holds or known.gait == "Sprint" then 1.8 else 0.2 -- it trusts empty hands
 	end }),
+	LuckyBlock = make({ like = Chicken, run = 17, stamina = 5, rest = 4, fear = 0.8, walk = 4, loud = 60 }),
+	Umbrella = make({ like = Chicken, run = 18, stamina = 9, rest = 3.2, fear = 0.85, loud = 45, floats = true }),
+	Star = make({ like = Chicken, run = 20, stamina = 5, rest = 3, fear = 1 }), -- in a contract it never flees: it falls and glows
+	Crown = make({ like = Cat, run = 22, stamina = 7, rest = 3.2, fear = 1.1, loud = 70 }),
 	Teddy = make({ like = Chicken, run = 14, stamina = 5, rest = 4, fear = 0.7, walk = 3.5, loud = 50, nature = { hide = 1.3, visit = true } }),
 	ToyCar = make({ like = Chicken, run = 26, stamina = 8, rest = 3, fear = 1 }), -- in a contract it never flees: it drives its lap
 	Train = make({ like = Chicken, run = 16, stamina = 6, rest = 3, fear = 1 }), -- in a contract it never flees: ContractService drives it after whoever whistled

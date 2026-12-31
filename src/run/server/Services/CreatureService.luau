@@ -312,6 +312,28 @@ local function seated(animal: Animal, userId: number)
 	end
 end
 
+-- Small ones bow to a crown, once in a while: they stand and do nothing. Big ones do not care.
+function CreatureService.Bow(x: number, z: number, radius: number, seconds: number, again: number)
+	for _, one in if scene then scene.hunters else {} do
+		local mind, now = one.mind, (scene :: Scene).now
+		if (mind.power or 0) <= 1 and not mind.big and now >= (mind.bowed or 0) and Brain.away(mind, { x = x, z = z }) <= radius then
+			mind.bowed, mind.pinned = now + again, math.max(mind.pinned or 0, now + seconds)
+			Brain.stop(mind)
+			voice(one, "Idle")
+		end
+	end
+end
+
+-- And the big ones want it: they know where the king is.
+function CreatureService.Want(id: number, x: number, z: number, far: number)
+	for _, one in if scene then scene.hunters else {} do
+		local mind = one.mind
+		if mind.known and ((mind.power or 0) >= 2 or mind.big) and Brain.away(mind, { x = x, z = z }) <= far then
+			mind.known[id] = { id = id, x = x, z = z, at = (scene :: Scene).now, seen = true, gait = "Walk" }
+		end
+	end
+end
+
 -- Everything that hunts stands still for this long: a song, or gold.
 function CreatureService.Pin(seconds: number, hunter: any?)
 	if not scene then

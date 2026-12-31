@@ -877,6 +877,9 @@ end
 SUITES["wave4-server"] = function() -- laces and the tornado, with pretend time
 	return load("tests/wave4.luau")("server", load(maze), creatures, {}, theatre)
 end
+SUITES["wave6-server"] = function() -- the lucky block, umbrella and crown and the three problems, with pretend time
+	return load("tests/wave6-server.luau")(theatre)
+end
 SUITES["wave5-server"] = function() -- the things in somebody's arms and the three problems, with pretend time
 	return load("tests/wave5-server.luau")(theatre)
 end

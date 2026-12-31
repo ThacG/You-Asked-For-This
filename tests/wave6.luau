@@ -189,7 +189,55 @@ return function(Layout: any, creatures: any, shared: any): string
 		end
 	end
 
-	for _, test in { crocodile, santa, rats, words } do
+	local function things()
+		local Toys, Tricks = shared.Toys, shared.Tricks
+		local random = Random.new(4)
+		for round = 1, 5 do
+			local bag, good = Toys.bag(random), 0
+			for _, effect in bag do
+				good += if table.find(Toys.Good, effect) then 1 else 0
+			end
+			check(`lucky {round}: six surprises, half of them good`, #bag == 6 and good == 3)
+		end
+		check("every 25 seconds", Tricks.List.LuckyBlock.every == 25)
+		local brolly = Toys.brolly()
+		check("it opens", Toys.toggle(brolly, 1) and brolly.open)
+		check("not twice at once", not Toys.toggle(brolly, 1.1) and brolly.open)
+		check("and closes", Toys.toggle(brolly, 2) and not brolly.open)
+		local star, outs, falls = Toys.star(), {} :: { number }, {} :: { number }
+		for i = 1, 1200 do
+			local what = Toys.shine(star, 0.1, false)
+			if what then
+				table.insert(if what == "Out" then outs else falls, i / 10)
+			end
+		end
+		check("a star goes out after 40 seconds", math.abs(outs[1] - 40) < 0.5)
+		check("and a new one falls every 60", math.abs(falls[1] - 60) < 0.5 and math.abs(falls[2] - 120) < 0.5)
+		local held = Toys.star()
+		local odd = false
+		for _ = 1, 2000 do
+			odd = odd or Toys.shine(held, 0.1, true) ~= nil
+		end
+		check("held, it neither goes out nor moves", not odd and not held.out)
+		local crown = Toys.crown()
+		local fell: number?
+		for i = 1, 400 do
+			if not fell and Toys.reign(crown, 0.1, "Ann", i / 10) == "Fall" then
+				fell = i / 10
+			end
+		end
+		check("30 seconds on one head", fell and math.abs(fell - 30) < 0.5)
+		check("then another head", not Toys.crowns(crown, "Ann", 3, fell :: number + 60) and Toys.crowns(crown, "Ben", 3, fell :: number))
+		check("alone after a rest", not Toys.crowns(crown, "Ann", 0, fell :: number + 1) and Toys.crowns(crown, "Ann", 0, fell :: number + 7))
+		for word, id in { luckyblock = "LuckyBlock", mysterybox = "LuckyBlock", surprise = "LuckyBlock", umbrella = "Umbrella", parasol = "Umbrella", parachute = "Umbrella", star = "Star", shootingstar = "Star", wish = "Star", sun = "Star", crown = "Crown", king = "Crown", queen = "Crown", princess = "Crown" } do
+			check(`{word} is {id}`, shared.Blanks.match("Target", word) == id)
+		end
+		for _, id in { "LuckyBlock", "Umbrella", "Star", "Crown" } do
+			check(`{id} is a whole thing`, table.find(shared.Contract.targets, id) and Tricks.List[id] and shared.RunText.TargetTips[id] and shared.Fit.Rows.Targets[id] and require(creatures.Pets)[id])
+		end
+	end
+
+	for _, test in { crocodile, santa, rats, things, words } do
 		test()
 	end
 	return (if #failed > 0 then "FAILED " .. table.concat(failed, "\nFAILED ") .. "\n" else "") .. `{checks - #failed} passed, {#failed} failed`
