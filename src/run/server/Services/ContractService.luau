@@ -86,7 +86,7 @@ end
 local function lift(player: Player, on: boolean)
 	local humanoid = Body.humanoid(player)
 	if humanoid then
-		humanoid.JumpHeight = if on then Lifting.jump(jump(), map and map.float) else jump()
+		Body.jump(humanoid, if on then Lifting.jump(jump(), map and map.float) else jump())
 		health = humanoid.Health
 	end
 	player:SetAttribute("Balloon", if on then true else nil)
@@ -876,7 +876,7 @@ function ContractService.Prepare(player: Player)
 	local humanoid = Body.humanoid(player)
 	if humanoid then
 		humanoid.UseJumpPower = false
-		humanoid.JumpHeight = if round and has("LowGravity") then RunConfig.LowGravityJump else 7.2
+		Body.jump(humanoid, if round and has("LowGravity") then RunConfig.LowGravityJump else 7.2)
 	end
 	ProblemService.Prepare(player)
 end

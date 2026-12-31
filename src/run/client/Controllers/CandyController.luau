@@ -187,6 +187,22 @@ local function mine()
 	end)
 end
 
+-- Who swims goes underneath the bridges. Only for this player: whoever crosses above still stands on them.
+local passing = false
+local function under(on: boolean)
+	if not on and not passing then
+		return
+	end
+	passing = on
+	for _, home in CollectionService:GetTagged("CandyBridge") do
+		for _, part in home:GetDescendants() do
+			if part:IsA("BasePart") and (part.Name == "Deck" or part.Name == "Rail") then
+				part.CanCollide = not on and not home:GetAttribute("Broken")
+			end
+		end
+	end
+end
+
 -- Before physics: the river carries you, and after the lemonade you glide where you look.
 local function move()
 	local character = player.Character
@@ -196,6 +212,7 @@ local function move()
 		return
 	end
 	local current = player:GetAttribute("Current") :: Vector3?
+	under(current ~= nil)
 	if current then
 		local own = humanoid.MoveDirection * humanoid.WalkSpeed
 		root.AssemblyLinearVelocity = Vector3.new(current.X + own.X, root.AssemblyLinearVelocity.Y, current.Z + own.Z)

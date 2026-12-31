@@ -332,6 +332,52 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	check("and lies at the landing", returned[1] and not Candy.wet(river, -returned[1].X, returned[1].Z))
 	lying = {}
 
+	-- All the way down, underneath both bridges. Loot, a hunter and the thing to catch.
+	do
+		local id, home = 9, nil
+		lying = { { id = id, position = V.new(-sx, -1, sz) } }
+		beasts = { { x = sx, z = sz, body = 3, hunter = "long" } }
+		loose = { x = sx, z = sz }
+		for _ = 1, 900 do
+			pass(0.1)
+			if returned[id] then
+				lying, home = {}, returned[id]
+			elseif floats[id] then
+				lying = { { id = id, position = floats[id] } }
+			end
+			if carried.long then
+				beasts[1].x, beasts[1].z = carried.long.x, carried.long.z
+			end
+			if #moved > 0 then
+				loose = table.clone(moved[#moved])
+			end
+		end
+		local lx, lz = Candy.landing(river, 1)
+		check("loot comes all the way down", home and math.abs(home.X + lx) + math.abs(home.Z - lz) < 25)
+		check("a hunter too", math.abs(beasts[1].x - lx) + math.abs(beasts[1].z - lz) < 1)
+		check("and the thing to catch", loose and not Candy.wet(river, loose.x, loose.z))
+		lying, floats, returned, carried, moved = {}, {}, {}, {}, {}
+		position(one, plan.bridges[1].x, plan.bridges[1].z, -1.5)
+		pass(0.2)
+		check("a swimmer goes on under a bridge", one:GetAttribute("Current") ~= nil)
+		position(one, 0, 14)
+		pass(6)
+	end
+
+	-- Caught by caramel and by ice, in any order, and they still jump afterwards.
+	do
+		local Body, legs = here.load(base .. "Body.luau"), one.Character:FindFirstChildOfClass("Humanoid")
+		Body.hold(legs, "Caramel")
+		Body.hold(legs, "Ice")
+		Body.free(legs, "Caramel")
+		check("still frozen", legs.JumpHeight == 0)
+		Body.jump(legs, 12)
+		check("not before the last one lets go", legs.JumpHeight == 0)
+		Body.free(legs, "Ice")
+		check("then as high as said last", legs.JumpHeight == 12)
+		Body.jump(legs, 7.2)
+	end
+
 	-- Monsters and the thing to catch
 	beasts = { { x = sx, z = sz, body = 3, hunter = "small" }, { x = blob.x, z = blob.z, body = 5, hunter = "big" }, { x = patch.x, z = patch.z, body = 3, hunter = "walker" } }
 	loose = { x = sx, z = sz }

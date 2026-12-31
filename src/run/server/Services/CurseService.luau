@@ -28,13 +28,13 @@ type Fire = { index: number, x: number, z: number, w: number, d: number, over: n
 local map: any
 local chest: Chest?
 local bellies: { [Player]: Meal } = {}
-local iced: { [Player]: { over: number, jump: number, hard: boolean? } } = {} -- hard: the cold itself, a touch is not enough
+local iced: { [Player]: { over: number, hard: boolean? } } = {} -- hard: the cold itself, a touch is not enough
 local toys: { [Player]: { mind: any, model: Model } } = {} -- in a tiger's mouth
 local thawed: { [Player]: number } = {}
 local fires: { [number]: Fire } = {} -- by the furniture that burns
 local lit: { [number]: number } = {} -- how many things each blaze has reached
 local blaze, floorAt = 0, 0
-type Pupil = { kept: Detention.Kept, at: CFrame, part: BasePart, jump: number }
+type Pupil = { kept: Detention.Kept, at: CFrame, part: BasePart }
 local pupils: { [Player]: Pupil } = {} -- who sits in detention
 
 CurseService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of the target or a colleague
@@ -268,7 +268,7 @@ local function release(player: Player, why: string?)
 		root.Anchored = false
 	end
 	if humanoid then
-		humanoid.JumpHeight = pupil.jump
+		Body.free(humanoid, "Detention")
 	end
 	if why and root then
 		StateService.Tell(player, why)
@@ -323,8 +323,8 @@ local function detain(player: Player)
 
 	local now = workspace:GetServerTimeNow()
 	local kept = Detention.new(now, helpers(player), closing())
-	pupils[player] = { kept = kept, at = at, part = part, jump = humanoid.JumpHeight }
-	humanoid.JumpHeight = 0
+	pupils[player] = { kept = kept, at = at, part = part }
+	Body.hold(humanoid, "Detention")
 	player:SetAttribute("Detention", kept.over)
 	player:SetAttribute("DetentionAt", Vector3.new(ground.X, floor, ground.Z))
 	prompt.Triggered:Connect(function(helper: Player)
@@ -417,7 +417,7 @@ local function thaw(player: Player, why: string?)
 	thawed[player] = workspace:GetServerTimeNow()
 	local humanoid = Body.humanoid(player)
 	if ice and humanoid then
-		humanoid.JumpHeight = ice.jump
+		Body.free(humanoid, "Ice")
 	end
 	if why then
 		StateService.Tell(player, why)
@@ -431,8 +431,8 @@ function CurseService.Freeze(player: Player, seconds: number): boolean
 		return false
 	end
 	local now = workspace:GetServerTimeNow()
-	iced[player] = { over = now + seconds, jump = humanoid.JumpHeight, hard = true }
-	humanoid.JumpHeight = 0
+	iced[player] = { over = now + seconds, hard = true }
+	Body.hold(humanoid, "Ice")
 	Body.unseat(player.Character :: Model)
 	player:SetAttribute("Frozen", now + seconds)
 	return true
@@ -657,8 +657,8 @@ function CurseService.Struck(player: Player, why: string)
 	elseif why == "Frozen" then
 		local humanoid = Body.humanoid(player)
 		if humanoid and not iced[player] and now - (thawed[player] or 0) > Kinds.Ice.after then
-			iced[player] = { over = now + Kinds.Ice.lasts, jump = humanoid.JumpHeight }
-			humanoid.JumpHeight = 0
+			iced[player] = { over = now + Kinds.Ice.lasts }
+			Body.hold(humanoid, "Ice")
 			Body.unseat(player.Character :: Model)
 			player:SetAttribute("Frozen", now + Kinds.Ice.lasts)
 		end

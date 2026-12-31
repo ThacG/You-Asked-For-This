@@ -34,4 +34,36 @@ function Body.unseat(character: Model)
 	end
 end
 
+-- Several things can keep somebody from jumping at once: caramel, ice, detention. Each has a name, and only when the last one lets go
+-- do they jump again, as high as Body.jump said last.
+local held: { [Humanoid]: { high: number, why: { [string]: boolean } } } = setmetatable({}, { __mode = "k" }) :: any
+
+function Body.hold(humanoid: Humanoid, why: string)
+	local row = held[humanoid] or { high = humanoid.JumpHeight, why = {} }
+	held[humanoid] = row
+	row.why[why] = true
+	humanoid.JumpHeight = 0
+end
+
+function Body.free(humanoid: Humanoid, why: string)
+	local row = held[humanoid]
+	if not row then
+		return
+	end
+	row.why[why] = nil
+	if next(row.why) == nil then
+		held[humanoid] = nil
+		humanoid.JumpHeight = row.high
+	end
+end
+
+function Body.jump(humanoid: Humanoid, high: number)
+	local row = held[humanoid]
+	if row then
+		row.high = high
+	else
+		humanoid.JumpHeight = high
+	end
+end
+
 return Body

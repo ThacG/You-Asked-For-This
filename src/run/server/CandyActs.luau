@@ -15,11 +15,11 @@ local StorageService = require(script.Parent.Services.StorageService)
 
 local ATTRIBUTES = { "Current", "Bounce", "BounceWay", "BounceHigh", "Rush", "Crash", "Choco", "Wade" }
 
-type Stuck = { patch: number, jump: number, hook: Instance }
+type Stuck = { patch: number, hook: Instance }
 type One = { swims: boolean, choco: number, bounced: number, free: number, bounces: number, given: { [number]: number }, stuck: Stuck? }
 type Sweet = {
-	who: { [Player]: One }, bridges: { Candy.Bridge }, arcs: { [number]: { from: Vector3, to: Vector3, since: number } }, landed: number,
-	beasts: { [any]: { bounce: number, stick: number } }, last: number?,
+	who: { [Player]: One }, bridges: { Candy.Bridge }, arcs: { [number]: { from: Vector3, to: Vector3, since: number } }, landed: number, afloat: { [number]: boolean }, prey: boolean?,
+	beasts: { [any]: { bounce: number, stick: number, swims: boolean? } }, last: number?,
 }
 
 return function(tools: any): { [string]: any }
@@ -56,8 +56,9 @@ return function(tools: any): { [string]: any }
 		return nil
 	end
 
-	local function swimming(now: any, x: number, z: number): boolean
-		return Candy.wet(now.map.plan.river, x, z) and not deck(now, x, z)
+	-- In the chocolate. A bridge only keeps those dry who are on it: whatever the river has already goes on underneath.
+	local function swimming(now: any, x: number, z: number, already: boolean?): boolean
+		return Candy.wet(now.map.plan.river, x, z) and (already or not deck(now, x, z))
 	end
 
 	-- Caramel ---------------------------------------------------------------------------------------------------
@@ -72,7 +73,7 @@ return function(tools: any): { [string]: any }
 		stuck.hook:Destroy()
 		local humanoid = Body.humanoid(player)
 		if humanoid then
-			humanoid.JumpHeight = stuck.jump
+			Body.free(humanoid, "Caramel")
 		end
 	end
 
@@ -104,8 +105,8 @@ return function(tools: any): { [string]: any }
 			character:PivotTo(now.map.place(Vector3.new(x, -0.1, z)) * CFrame.new(0, stand.HipHeight + target.Size.Y / 2 + 0.2, 0))
 			StateService.Tell(player, "CandyPulled")
 		end)
-		one(state, player).stuck = { patch = patch, jump = humanoid.JumpHeight, hook = hook }
-		humanoid.JumpHeight = 0
+		one(state, player).stuck = { patch = patch, hook = hook }
+		Body.hold(humanoid, "Caramel")
 		StateService.Tell(player, "CandyStuck")
 	end
 
@@ -127,7 +128,7 @@ return function(tools: any): { [string]: any }
 		local feet = root.Position.Y - humanoid.HipHeight - root.Size.Y / 2
 		local floor = now.map.folder:GetAttribute("FloorY") :: number
 
-		local swims = feet < floor + 0.4 and swimming(now, x, z)
+		local swims = feet < floor + 0.4 and swimming(now, x, z, feet < floor - 0.4)
 		if swims then
 			local held = StorageService.Held(player)
 			local row = held and RunConfig.Loot[held.kind]
@@ -178,6 +179,8 @@ return function(tools: any): { [string]: any }
 			seen[item.id] = true
 			local x, z = toMap(item.position)
 			local arc = state.arcs[item.id]
+			local floats = not arc and item.position.Y < floor + 4 and swimming(now, x, z, state.afloat[item.id])
+			state.afloat[item.id] = floats or nil
 			if arc then -- through the air, off a jelly
 				local t = (now.now - arc.since) / 1.6
 				if t >= 1 then
@@ -186,7 +189,7 @@ return function(tools: any): { [string]: any }
 				else
 					StorageService.Float(item.id, arc.from:Lerp(arc.to, t) + Vector3.yAxis * Candy.High * 0.7 * 4 * t * (1 - t))
 				end
-			elseif swimming(now, x, z) and item.position.Y < floor + 4 then
+			elseif floats then
 				local nx, nz, done = Candy.drift(now.map.plan.river, x, z, dt)
 				if done then
 					state.landed += 1
@@ -209,6 +212,11 @@ return function(tools: any): { [string]: any }
 				end
 			end
 		end
+		for id in state.afloat do
+			if not seen[id] then
+				state.afloat[id] = nil
+			end
+		end
 		for id in state.arcs do
 			if not seen[id] then
 				state.arcs[id] = nil -- somebody took it out of the air
@@ -227,7 +235,8 @@ return function(tools: any): { [string]: any }
 			end
 			local mine = state.beasts[beast.hunter] or { bounce = 0, stick = 0 }
 			state.beasts[beast.hunter] = mine
-			if swimming(now, beast.x, beast.z) then
+			mine.swims = swimming(now, beast.x, beast.z, mine.swims)
+			if mine.swims then
 				local x, z, done = Candy.drift(plan.river, beast.x, beast.z, dt)
 				if done then
 					x, z = Candy.landing(plan.river, 1)
@@ -251,7 +260,8 @@ return function(tools: any): { [string]: any }
 			end
 		end
 		local x, z = CreatureService.Loose()
-		if x and z and swimming(now, x, z) then
+		state.prey = x ~= nil and z ~= nil and swimming(now, x, z, state.prey)
+		if x and z and state.prey then
 			local nx, nz, done = Candy.drift(plan.river, x, z, dt)
 			if done then
 				nx, nz = Candy.landing(plan.river, 2)
@@ -322,7 +332,7 @@ return function(tools: any): { [string]: any }
 	return { Sugar = {
 		action = "Take a sweet", hold = 0.4,
 		load = function(now: any)
-			now.candy = { who = {}, bridges = { {}, {} }, arcs = {}, landed = 0, beasts = {} } :: Sweet
+			now.candy = { who = {}, bridges = { {}, {} }, arcs = {}, afloat = {}, landed = 0, beasts = {} } :: Sweet
 		end,
 		use = sweet,
 		step = function(now: any, clock: number)
