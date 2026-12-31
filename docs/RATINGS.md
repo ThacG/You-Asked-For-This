@@ -22,7 +22,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Models](#models) | 868 | 8.0 | 591 | 0 | 0 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.8 | 6 | 0 | 0 |
-| [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
+| [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 231 | 8.7 | 220 | 6 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
 | [Concept art](#concept-art) | 93 | 9.0 | 93 | 0 | 0 |
@@ -538,7 +538,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **7** | Opening film | good shots and now with music. The paper stacks in front are plain boxes, and Thac has not judged it with the music yet. | first look |
+| **8** | Opening film | good shots and music. The supermarket on the moon has full shelves in lit windows, bricks, bulbs round its sign and real cars in front, and the desk has note blocks instead of boxes. Thac has not judged it with the music yet. | first look |
 
 ## Sounds
 

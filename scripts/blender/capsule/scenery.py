@@ -15,22 +15,51 @@ def lamp():
 
 
 def car(paint, box_back):
-    """A family car from about 1990, 15 studs long, driving towards -Y."""
+    """A family car from about 1990, 15 studs long, driving towards -Y. With `box_back` it is an estate with luggage on the roof."""
     def build():
-        side = [(-7.4, 1.5), (-7.2, 3.0), (-3.6, 3.5), (-1.5, 5.6), (3.6, 5.8), (5.2, 3.9) if not box_back else (6.6, 5.6), (7.3, 3.7), (7.4, 1.5)]
-        with at((-3, 0, 0), (90, 0, 90)):
-            emit(plate_bm([(y, z) for y, z in side], 6, .35, 2), paint)
-        glass = [(-3.1, 3.7), (-1.35, 5.3), (3.4, 5.45), (4.6, 3.95) if not box_back else (6.2, 5.3), (4.6, 3.8) if not box_back else (6.6, 3.9)]
-        with at((-3.04, 0, 0), (90, 0, 90)):
-            emit(plate_bm(glass, 6.08, 0), "ink")
-        with at((0, -2.47, 4.62), (-49, 0, 0)):
-            box((0, 0, 0), (5.1, 2.4, .1), "ink", 0)
-        for s in (-1, 1):
-            box((s * 3.02, .9, 4.6), (.14, .25, 1.9), paint, 0)
-            for y in (-4.7, 4.6):
-                cyl((s * 2.75, y, 1.15), 1.15, .8, "rubber", (0, 90, 0), .12, 14), cyl((s * 3.1, y, 1.15), .62, .2, "chrome", (0, 90, 0), .05, 10)
-            box((s * 2.2, -7.42, 2.5), (1.2, .1, .5), "ceramic", .04, seg=1), box((s * 2.3, 7.42, 2.7), (1.1, .1, .5), "g_red", 0)
-        box((0, -7.45, 1.5), (6, .4, .5), "gunmetal", .1, seg=1), box((0, 7.45, 1.5), (6, .4, .5), "gunmetal", .1, seg=1)
+        roof = 6.9 if box_back else 4.0                                  # where the roof ends
+        belly = [(-7.35, 1.25), (-7.5, 2.0), (-7.3, 2.9), (-3.5, 3.55), (5.4 if not box_back else 7.0, 3.75), (7.35, 3.5), (7.5, 2.2), (7.3, 1.25)]
+        with at((-3.05, 0, 0), (90, 0, 90)):
+            emit(plate_bm(belly, 6.1, .3, 2), paint)
+        top = [(-3.4, 3.45), (-1.5, 5.75), (roof - .4, 5.85), (roof + (1.3 if not box_back else .35), 3.7)]
+        with at((-2.72, 0, 0), (90, 0, 90)):                              # the cabin is a little narrower than the body
+            emit(plate_bm(top, 5.44, .28, 2), paint)
+        for s in (-1, 1):                                               # side windows between pillars, a line and door gaps, handles
+            for y0, y1, lean0, lean1 in ((-2.75, .55, 1.28, 0), (.85, 3.5 if not box_back else 3.7, 0, .0 if box_back else .55)) + (((4.0, 6.35, 0, -.15),) if box_back else ()):
+                with at((s * 2.74 - .05, 0, 0), (90, 0, 90)):
+                    emit(plate_bm([(y0, 3.95), (y0 + lean0, 5.42), (y1 - lean1, 5.42), (y1, 3.95)], .1, .04, 1), "ink")
+            for y in (-2.9, .7, 3.9):
+                box((s * 3.06, y, 2.55), (.04, .07, 2.0), "ink", 0)
+            for y in (.15, 3.3):
+                box((s * 3.1, y, 3.15), (.12, .6, .16), "chrome", .04, seg=1)
+            box((s * 3.08, 0, 2.2), (.12, 10.8, .26), "charcoal", .05, seg=1)
+            box((s * 3.35, -2.35, 4.05), (.6, .3, .45), paint, .1, seg=2)
+            for y in (-4.7, 4.6):                                        # wheel arch, tyre, rim with holes
+                cyl((s * 2.72, y, 1.3), 1.46, .74, "ink", (0, 90, 0), .05, 18)
+                cyl((s * 2.72, y, 1.15), 1.15, .86, "rubber", (0, 90, 0), .16, 20), cyl((s * 3.12, y, 1.15), .68, .16, "chrome", (0, 90, 0), .06, 14)
+                for k in range(5):
+                    cyl((s * 3.2, y + .4 * cos(k * 1.257), 1.15 + .4 * sin(k * 1.257)), .11, .06, "ink", (0, 90, 0), 0, 6)
+            box((s * 2.2, -7.5, 2.45), (1.3, .16, .62), "ceramic", .06, seg=1), box((s * 2.95, -7.36, 2.45), (.3, .3, .5), "orange", .06, seg=1)
+            box((s * 2.35, 7.45, 2.75), (1.15, .16, .8), "g_red", .04, seg=1), box((s * 1.6, 7.45, 2.75), (.32, .14, .7), "ceramic", .03, seg=1)
+        with at((0, -2.47, 4.6), (50.4, 0, 0)):                            # windscreen with wipers, rear window
+            box((0, .05, .02), (4.8, 2.3, .12), "ink", .04, seg=1)
+            for x in (-1.2, .9):
+                box((x, -.95, .12), (1.9, .07, .07), "charcoal", 0, (0, 0, 12))
+        if box_back:
+            box((0, 7.1, 4.8), (4.7, .12, 1.5), "ink", .04, (8, 0, 0), 1)
+            for x in (-2.1, 2.1):
+                box((x, 2.6, 6.05), (.14, 7.2, .14), "chrome", .04, seg=1)
+            box((-.6, 1.6, 6.6), (2.6, 3.4, 1.0), "woodD", .16, seg=2), box((1.2, 4.0, 6.45), (1.6, 2.2, .8), "red", .16, seg=2), box((-.6, 1.6, 7.14), (2.7, .24, .1), "tan", 0), box((-.6, .5, 6.62), (2.7, .2, 1.08), "tan", .03, seg=1), box((-.6, 2.7, 6.62), (2.7, .2, 1.08), "tan", .03, seg=1)
+        else:
+            with at((0, 4.45, 4.78), (-51.7, 0, 0)):
+                box((0, .05, .02), (4.6, 2.1, .12), "ink", .04, seg=1)
+        for y, w in ((-7.6, 6.3), (7.6, 6.3)):                             # bumpers, plates, a grille and an exhaust
+            box((0, y, 1.55), (w, .5, .7), "charcoal", .16, seg=2)
+        box((0, -7.5, 2.45), (2.7, .14, .5), "ink", .04, seg=1), box((0, 7.9, 1.6), (1.7, .06, .42), "cream", 0), box((0, -7.9, 1.6), (1.7, .06, .42), "cream", 0)
+        for z in (2.3, 2.45, 2.6):
+            box((0, -7.6, z), (2.6, .06, .05), "chrome", 0)
+        cyl((-1.9, 7.6, 1.1), .16, .7, "steel", (90, 0, 0), .02, 8)
+        sweep([(2.1, -2.7, 3.6), (2.3, -2.3, 6.6)], .04, "steel", 5)
         return {"ground": 0}
     return build
 

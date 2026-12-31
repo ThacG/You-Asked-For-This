@@ -19,7 +19,7 @@ SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": 
         "PartyPieces": "Party/models", "FindPieces": "Finds/models"}
 NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}, "ArcticPieces": {"IronBrazier": "SnowBrazier"}, "VolcanoPieces": {"StoneHead": "TickleHead"}}  # names other places have, see scripts/open_pieces.py
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
-WORN = {f"{n}Pieces" for n in ("Capsule", "Loot", "Shop", "Smash", "Office", "School", "Hospital", "Prison", "Mansion", "Station")}  # their worn surfaces wait for a yes, so the live game keeps the plain colours
+WORN = {f"{n}Pieces" for n in ("Capsule", "Film", "Window", "Loot", "Shop", "Smash", "Office", "School", "Hospital", "Prison", "Mansion", "Station")}  # their worn surfaces wait for a yes, so the live game keeps the plain colours
 SHINY = ("Metal", "Glass")                                         # everything else is matt, or the sun makes plastic of it
 sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality")]
 import gate

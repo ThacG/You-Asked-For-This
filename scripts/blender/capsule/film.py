@@ -27,30 +27,49 @@ def shutter():
     text("MIND THE UNIVERSE", (0, -.27, 6.9), .25, "yellow", depth=.02)
 
 
+def goods(x, z, wide):
+    """One lit shelf full of groceries, seen through the window."""
+    left, tones = x - wide / 2, ["red", "yellow", "teal", "orange", "ceramic", "blue", "green", "pink"]
+    while left < x + wide / 2 - .5:
+        w, h, tone = rnd.uniform(.8, 1.4), rnd.uniform(.8, 1.75), rnd.choice(tones)
+        if rnd.random() < .4:
+            cyl((left + w / 2, -.55, z + h / 2), w / 2, h, tone, n=8)
+        else:
+            box((left + w / 2, -.55, z + h / 2), (w, .5, h), tone, 0, (0, rnd.uniform(-4, 4), 0), 1), box((left + w / 2, -.82, z + h * .55), (w * .6, .04, h * .34), "ceramic" if tone != "ceramic" else "red", 0)
+        left += w + rnd.uniform(.06, .3)
+
+
 def shop():
     """The big shop, 116 wide, front at y = 0, standing on z = 0."""
     W, H, D = 116, 24, 54
     box((0, D / 2, H / 2), (W, D, H), "navy", .5, seg=1)
     box((0, D / 2, H + .6), (W + 2, D + 2, 1.6), "charcoal", .3, seg=1), box((0, -.7, H - 1.4), (W + 2, 1.2, .5), "g_mint", 0)
-    box((0, -.5, 1.1), (W + .6, 1.2, 2.2), "gunmetal", .2, seg=1)
+    for x in range(-57, 58, 3):                                         # folded sheet metal above the windows, where there is no sign
+        if abs(x) > 38:
+            box((x, -.12, 18.6), (.5, .4, 7.0), "navy", .1, seg=1)
+    for side in (-1, 1):                                                # a base of bricks on both sides of the door
+        for row in range(3):
+            for k in range(11):
+                box((side * (12.4 + k * 4.2 + (row % 2) * 1.4), -.55, .5 + row * .82), (4.05, 1.2, .74), "brick", 0)
+        box((side * 34, -.7, 2.95), (48, 1.6, .5), "steel", .12, seg=1)
     for k in range(-6, 7):                                             # ribs, so the wall is not a flat box
         if abs(k) > 1:
-            box((k * 8.9, -.5, 12), (1.1, 1.3, 21), "charcoal", .2, seg=1)
-    # Shop windows with the lights still on, and shelves behind them.
-    for k in (-5.5, -4.5, -3.5, -2.5, 2.5, 3.5, 4.5, 5.5):
+            box((k * 8.9, -.5, 13.2), (1.1, 1.3, 20), "charcoal", .2, seg=1), box((k * 8.9, -.7, 3.4), (1.7, 1.6, .8), "charcoal", .2, seg=1)
+    # Shop windows with the lights still on, full shelves behind them.
+    for i, k in enumerate((-5.5, -4.5, -3.5, -2.5, 2.5, 3.5, 4.5, 5.5)):
         x = k * 8.9
-        box((x, -.12, 7.4), (7.2, .3, 8.6), "g_warm", 0)
-        for z in (4.6, 7.2, 9.8):
-            box((x, -.36, z), (7.2, .2, .22), "ink", 0)
-            for j in range(5):
-                w, h = rnd.uniform(.5, 1.1), rnd.uniform(.8, 1.7)
-                box((x - 2.8 + j * 1.35 + rnd.uniform(-.2, .2), -.36, z + .1 + h / 2), (w, .2, h), "ink", 0)
+        box((x, -.12, 7.6), (7.2, .3, 8.4), "g_warm", 0)
+        for z in (3.5, 6.3, 9.1):
+            box((x, -.55, z), (7.2, .7, .2), "steel", .04, seg=1), goods(x, z + .1, 6.8)
         for s in (-1, 1):
-            box((x + s * 3.7, -.5, 7.4), (.3, .6, 9.2), "steel", .06, seg=1)
-        box((x, -.5, 11.9), (7.7, .7, .4), "steel", .06, seg=1), box((x, -.6, 2.9), (7.9, 1, .4), "steel", .06, seg=1)
-        with at((x, -.7, 13.4), (18, 0, 0)):                               # striped awnings
+            box((x + s * 3.7, -.6, 7.6), (.34, 1.2, 9.0), "steel", .08, seg=1)
+        box((x, -.6, 11.9), (7.8, 1.2, .45), "steel", .08, seg=1), box((x, -.75, 3.2), (8, 1.5, .4), "steel", .08, seg=1)
+        with at((x, -.7, 13.4), (18, 0, 0)):                               # striped awnings with a scalloped edge
             for j in range(6):
-                box((-3.2 + j * 1.28, -1, 0), (1.28, 3, .16), "red" if j % 2 else "ceramic", 0)
+                tone = "red" if j % 2 else "ceramic"
+                box((-3.2 + j * 1.28, -1, 0), (1.26, 3, .2), tone, 0), cyl((-3.2 + j * 1.28, -2.5, -.25), .63, .16, tone, UP, 0, 12)
+        if i in (1, 6):                                                  # an offer stuck to the glass
+            box((x + 1.6, -1.0, 6.2), (2.6, .06, 3.2), "yellow", 0, (0, 5, 0)), text("2 FOR 3", (x + 1.6, -1.05, 6.5), .7, "red", depth=.03), box((x + 1.6, -1.04, 5.4), (1.8, .04, .16), "ink", 0, (0, 5, 0))
     # The way in.
     box((0, -2.2, 6.6), (19, 4.4, 13.2), "charcoal", .4, seg=1), box((0, -4.5, 5.4), (13.4, .4, 9.6), "g_warm", 0)
     for x in (-6.9, -.1, .1, 6.9):
@@ -63,11 +82,13 @@ def shop():
             emit(rbox_, "ink")
         for s in (-1, 1):
             box((0, -.86, s * 4.1), (71, .14, .22), "g_mint", 0)
+            for k in range(29):                                          # bulbs, one in nine has given up
+                cyl((-35 + k * 2.5, -.95, s * 3.5), .3, .3, "g_warm" if (k + s) % 9 else "charcoal", UP, 0, 6)
         text("SUPERMARKET", (0, -.75, .1), 7.2, "g_warm", depth=.3)
     # On the roof: the reason for tonight's contract.
     with at((38, 12, H + 1.3), (0, 0, -18)):
         box((0, 0, 2), (9, 7, 4), "gunmetal", .3, seg=1)
-        ball((0, 0, 9.2), (5.4, 6.4, 5.6), "ceramic", n=16), ball((0, -4.6, 15), (3, 3, 3.8), "ceramic", n=14)
+        ball((0, 0, 9.2), (5.4, 6.4, 5.6), "ceramic", n=12), ball((0, -4.6, 15), (3, 3, 3.8), "ceramic", n=11)
         plate([(0, 0), (2.4, .6), (0, 1.4)], 1, "orange", (-.5, -7.2, 14.6), (90, 0, -90), b=.1, seg=1)
         for a, r in ((-4.9, 1.1), (-3.6, 1.5), (-2.2, 1.2)):
             ball((0, a, 18.9 + r * .4), (.6, r, r * 1.2), "red", n=8)
@@ -80,6 +101,10 @@ def shop():
     for x, y in ((-40, 20), (-26, 34), (8, 30), (-8, 16)):
         slab((x, y, H + 1.4), (8, 6, 4), "steel", .3, seg=1), cyl((x, y, H + 5.6), 2.2, .5, "charcoal", n=12)
     sweep([(-40, 20, H + 3), (-33, 20, H + 3), (-33, 34, H + 3), (-26, 34, H + 3)], .8, "steel", 8)
+    for s in (-1, 1):                                                   # wall lamps, gutter pipes, a bin, a cash machine
+        sweep([(s * 57, -.9, H - 2), (s * 57, -.9, 3), (s * 57, -1.8, .6)], .32, "steel", 8)
+    slab((13.6, -2.2, 0), (2.4, 2.2, 4.2), "teal", .25, seg=2), box((13.6, -3.34, 3.3), (1.6, .1, .7), "ink", .04, seg=1), cyl((13.6, -2.2, 4.4), 1.0, .4, "charcoal", b=.1, n=14)
+    slab((-13.8, -1.6, 0), (3.6, 2.4, 7.4), "blue", .25, seg=2), box((-13.8, -2.86, 5.0), (2.4, .12, 1.7), "g_cyan", .05, seg=1), box((-13.8, -2.95, 3.4), (2.0, .3, .5), "steel", .06, seg=1), text("CASH, MAYBE", (-13.8, -2.86, 6.5), .4, "ceramic", depth=.04)
     sweep([(-52, 6, H), (-52, 6, H + 15)], [.4, .15], "gunmetal", 6), ball((-52, 6, H + 15.5), .7, "g_red", n=8)
     return {"reach": 5}
 
