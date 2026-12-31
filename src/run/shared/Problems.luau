@@ -28,7 +28,20 @@ Problems.Kinds = {
 	Sticky = {},
 	Friendship = {}, -- these two are in Bonds
 	Tag = {},
+	Bubbles = {}, -- soap bubbles that carry you off
+	Birthday = {}, -- a candle on every head, see Candles
 } :: { [string]: Kind }
+
+-- Soap bubbles. most: how many float about. lives: seconds until an empty one bursts by itself. reach: how close counts as stepping in.
+-- lifts: seconds in one. high: studs up, or as far as the ceiling allows. drift: studs a second. rest: seconds until the same one is
+-- taken again. home: never this close to the capsule.
+Problems.Bubble = { most = 5, lives = 30, reach = 3.5, lifts = 5, high = 12, drift = 5, rest = 3, home = 34 }
+
+-- How high a bubble takes somebody with this much room over their head. Nil: not worth it.
+function Problems.rise(room: number): number?
+	local high = math.min(Problems.Bubble.high, room - 4)
+	return if high >= 3 then high else nil
+end
 
 Problems.Lava = { warn = 1.7, lasts = 11, hurts = 18, least = 3.5, most = 6.5, high = 1.1 } -- high: whoever stands or jumps higher than this is safe
 Problems.Meteor = { warn = 2.1, radius = 6.5, hurts = 40 }

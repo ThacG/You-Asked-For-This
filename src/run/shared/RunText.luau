@@ -54,6 +54,8 @@ RunText.Twists = { -- short is for the line under the clock, which holds about 3
 	Sticky = { name = "STICKY", tip = "Litter sticks to you. Jump to shake it off.", short = "Jump to shake it off." },
 	Friendship = { name = "FRIENDSHIP", tip = "A ribbon ties you to a friend. Stay close.", short = "Stay close to your friend." },
 	Tag = { name = "TAG", tip = "One of you is it. Monsters like it. Touch!", short = "Touch a friend to pass it on." },
+	Bubbles = { name = "BUBBLES", tip = "Bubbles carry you up. Jump to pop one.", short = "Jump to pop your bubble." },
+	Birthday = { name = "BIRTHDAY", tip = "Keep your candle lit. Friends relight it.", short = "Stay near a friend or a fire." },
 }
 
 -- The sign while something happens to your own body.
@@ -171,6 +173,12 @@ RunText.Notices = {
 	TheyNoticed = { "THE ALARM GOES OFF", "They found the cardboard. Run.", "danger" },
 	Cardboard = { "THAT ONE WAS FAKE", "The real one is about %s steps from there.", "info" },
 	PinataBroke = { "IT BURST", "Sweets everywhere. Walk over every one.", "good" },
+	Crumbed = { "RUN OVER BY A BISCUIT", "It only runs straight. Step aside.", "danger" },
+	Laced = { "TIED TOGETHER", "You can only hop. A friend holds E to untie you.", "warn" },
+	Untied = { "UNTIED", "Both shoes are your own again.", "good" },
+	Whirled = { "WHEEE", "It puts you down gently. Get your bearings.", "warn" },
+	SetDown = { "DOWN AGAIN", "It will not take you again for a while.", "info" },
+	HappyBirthday = { "HAPPY BIRTHDAY", "Somebody sings for %s. Monsters hear it.", "warn" },
 	TaskDropped = { "SOMETHING FELL DOWN", "A teammate dropped it. The marker shows where.", "warn" },
 	Rubble = { "MIND YOUR HEAD", "A shadow on the floor means something is falling.", "danger" },
 	Shelf = { "TIMBER", "Shelves fall over when something runs into them.", "danger" },
@@ -377,6 +385,9 @@ RunText.Pets = {
 	Fish = { Talk = { "Blub.", "Who are you again?" }, Yell = { "BLUB BLUB BLUB!" }, Carried = { "WATER! WATER!", "BLUB! WHO ARE YOU?!", "WHERE ARE WE GOING? WHERE?" }, Flop = { "I FEEL A JUMP COMING!", "HERE I GO!" } },
 	Balloon = { Talk = { "Up we go.", "Wheee." }, Yell = { "NO PINS!" }, Carried = { "NOT SO HIGH!", "MIND THE CEILING!", "I AM FULL OF HOT AIR!" } },
 	Football = { Talk = { "Kick me. Gently.", "Nil nil." }, Yell = { "FOUL!" }, Carried = { "HANDBALL!" } },
+	Pumpkin = { Talk = { "Keep my candle lit.", "Glow, glow." }, Yell = { "NOT THE SOUP!" }, Carried = { "DO NOT RUN, IT BLOWS OUT!", "MIND MY STALK!" } },
+	Piano = { Talk = { "Plink.", "Plonk." }, Yell = { "WRONG NOTE!" }, Carried = { "LIFT WITH YOUR KNEES!", "I AM GRAND!" } },
+	Train = { Talk = { "Toot.", "All aboard." }, Yell = { "DERAILED!" }, Carried = { "I RUN ON TIME!" } },
 	Magnet = { Talk = { "Come here.", "You look attractive. Metal?" }, Yell = { "OPPOSITES, HELP!" }, Carried = { "I AM STUCK ON YOU NOW!", "MIND THE FRIDGE!", "PUT ME DOWN, IRON MAN!" } },
 } :: { [string]: { [string]: { string } } }
 -- What loss prevention has to say. One line for every sound it makes.
@@ -421,6 +432,9 @@ RunText.Goose = { Spot = { "HONK.", "MINE. ALL OF IT." }, Attack = { "GIVE.", "H
 RunText.Doppelganger = { Spot = { "I AM YOU NOW.", "NICE FACE. MINE." }, Attack = { "TAG!", "SAME HERE!" }, Idle = { "Hello, fellow colleague.", "I also enjoy work.", "I have the usual number of legs.", "What a normal day.", "We are all people here." } }
 RunText.Teacher = { Spot = { "NO RUNNING!", "WALK, PLEASE!" }, Attack = { "DETENTION!" }, Idle = { "Inside voices.", "Lovely walking, everyone.", "I can wait.", "Did you all sign in?" }, Sniff = { "Who was that?" } }
 RunText.Scarecrow = { Spot = { "WHO MADE THAT RACKET?" }, Attack = { "STRAW HUG!" }, Caw = { "CAW! CAW!" }, Idle = { "Howdy.", "Only standing here.", "Nice field." } }
+RunText.Gingerbread = { Attack = { "CATCH ME!" }, Crumble = { "Oh, crumbs." }, Whole = { "Good as baked." }, Idle = { "Run, run.", "Freshly baked." } }
+RunText.Gnome = { Giggle = { "Hee hee!" }, Rustle = { "rustle..." } }
+RunText.Tornado = { Idle = { "Whoooo." } }
 RunText.Snowman = { Spot = { "SNOW TIME!" }, Attack = { "SNOWBALL!" }, Melt = { "Oh. Puddle." }, Idle = { "Just a snowman.", "Lovely and cold.", "Nothing to see here." } }
 RunText.Loafer = { Idle = { "Mm.", "This is my spot.", "No rush." }, Sniff = { "Snack?" }, Munch = { "Munch. Munch." } }
 RunText.Tiger = { Spot = { "PLAYTIME!" }, Attack = { "GOT YOU!" }, Purr = { "Purrr. Run along!", "Ooh, shiny!" }, Idle = { "Who wants to play?", "Mrrrow." }, Sniff = { "Hide and seek!" } }
@@ -457,6 +471,9 @@ RunText.TargetTips = {
 	Balloon = { "Holding it, you jump high and fall slowly.", "Anything that hits you pops it.", "Let go of it and it waits for you.", "A new one floats up far away after a pop." },
 	Football = { "Nobody can carry it. Kick it home.", "Walk into it or press the button.", "Stuck in a corner? Wait, then kick again.", "Monsters hear every kick." },
 	Magnet = { "Metal loot slides towards whoever holds it.", "Metal chairs rattle. That is loud.", "Pick up what it brings you.", "Soon out of breath." },
+	Pumpkin = { "Its light keeps hunters out. Stay inside.", "Sprinting blows the candle out.", "Stand still 4 seconds and it lights again.", "A fire or a warm lamp lights it at once." },
+	Piano = { "Every step plays a note. Monsters listen.", "Two of you close by make it play softly.", "Put it down on a slope and it rolls.", "Carry it on its way. It wants to practise." },
+	Train = { "Blow its whistle and it follows you.", "It does not turn corners by itself.", "Stuck on a wall? Whistle from the side.", "Lead it into the capsule." },
 } :: { [string]: { string } }
 RunText.MonsterTips = {
 	Dinosaur = { "Nothing that hunts fits a staff door.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Drop what you carry and run." },
@@ -489,6 +506,9 @@ RunText.MonsterTips = {
 	Doppelganger = { "No name above its head? Not a colleague.", "It only attacks when you come close.", "It copies a jump, half a second late.", "Two circles? Step sideways." },
 	Teacher = { "Walk or sneak past. Never run.", "No racket. Nothing breaks, nothing drops.", "Detention? A friend can sign you out.", "Ran already? Keep your distance, walk." },
 	Snowman = { "Look at it. It is only a snowman.", "Lead it under a warm lamp. It melts.", "It grows while it rolls. Stop it early.", "Small snow hits a small spot." },
+	Gingerbread = { "A line on the floor? Step off it sideways.", "It cannot turn while it runs.", "Make it hit a wall. It falls to crumbs.", "Wet floor makes it slow." },
+	Gnome = { "Turn round. It runs when you look at it.", "It goes for your shoelaces from behind.", "A friend holds E to untie you.", "Alone, you are free after 6 seconds." },
+	Tornado = { "It hunts nobody. Walk round it.", "Caught? It sets you down softly.", "It never comes near the capsule.", "After a ride it leaves you alone." },
 	Loafer = { "It does nothing. It is just in the way.", "Food gets it up. Drop some far from here.", "Hop over it, or go round.", "Other monsters calm down beside it." },
 	Tiger = { "Drop something shiny. It plays with that.", "Caught? Wait. It puts you down.", "Run when it lets go. It counts to three.", "After three catches it gets bored." },
 	Scarecrow = { "Quiet? It cannot move at all.", "A noise sends the crows up. Then it moves.", "Crows landing? It stops where it stands.", "Walk past. Running close wakes it." },

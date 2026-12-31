@@ -6,6 +6,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local AilmentService = require(script.Parent.AilmentService)
 local Bonds = require(game:GetService("ReplicatedStorage").Run.Bonds)
+local Candles = require(game:GetService("ReplicatedStorage").Run.Candles)
+local Grid = require(script.Parent.Parent.Creatures.Grid)
+local StorageService = require(script.Parent.StorageService)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
@@ -19,7 +22,9 @@ local ProblemService = {}
 
 ProblemService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractService: who, how much health, and the notice
 
-type Job = { map: any, twists: { string }, seed: number, spots: { Vector3 }, random: Random, openAt: number?, done: { [string]: number }, caught: { [Player]: boolean }, tag: Bonds.Tag?, pact: Bonds.Pact?, loose: { [number]: boolean }, ties: { [Player]: Bonds.Tie } }
+-- A bubble, in map space. Somebody or something may be in it.
+type Bubble = { part: BasePart, x: number, z: number, dx: number, dz: number, over: number, high: number, player: Player?, loot: number?, floor: number }
+type Job = { bubbles: { Bubble }, popped: { [any]: number }, floor: Grid.Floor?, candles: { [Player]: Candles.Candle }, at: number?, waxAt: number?, twists: { string }, seed: number, spots: { Vector3 }, random: Random, openAt: number?, done: { [string]: number }, caught: { [Player]: boolean }, tag: Bonds.Tag?, pact: Bonds.Pact?, loose: { [number]: boolean }, ties: { [Player]: Bonds.Tie } }
 local job: Job?
 
 -- Sheltered: in the tomb of the desert, far away from everything that happens on the map.
@@ -59,9 +64,12 @@ function ProblemService.Unload()
 	if job then
 		for _, player in Players:GetPlayers() do
 			resize(player, 1)
-			for _, name in { "Ribbon", "RibbonAt", "It" } do
+			for _, name in { "Ribbon", "RibbonAt", "It", "Bubble", "BubbleHigh", "BubbleWay", "Candle", "Wax" } do
 				player:SetAttribute(name, nil)
 			end
+		end
+		for _, bubble in job.bubbles do
+			bubble.part:Destroy()
 		end
 	end
 	job = nil
@@ -70,7 +78,7 @@ end
 -- spots: free places on the floor, in map space.
 function ProblemService.Load(map: any, sheet: any, spots: { Vector3 })
 	ProblemService.Unload()
-	job = { map = map, twists = sheet.twists, seed = sheet.seed, spots = spots, random = Random.new(sheet.seed + 59), openAt = nil, done = {}, caught = {}, tag = nil, pact = nil, loose = {}, ties = {} }
+	job = { bubbles = {}, popped = {}, candles = {}, map = map, twists = sheet.twists, seed = sheet.seed, spots = spots, random = Random.new(sheet.seed + 59), openAt = nil, done = {}, caught = {}, tag = nil, pact = nil, loose = {}, ties = {} }
 	for _, id in sheet.twists do
 		if Problems.Kinds[id] then
 			map.folder:SetAttribute(id, true)
@@ -315,6 +323,228 @@ function steady.Tag(now, clock)
 			StateService.Tell(player, "YouAreIt")
 		elseif player.UserId == before then
 			StateService.Tell(player, "NotIt")
+		end
+	end
+end
+
+-- Over the head of whoever stands there, up to 20 studs.
+local function headroom(player: Player, root: BasePart): number
+	local rules = RaycastParams.new()
+	rules.FilterDescendantsInstances, rules.FilterType, rules.RespectCanCollide = { player.Character :: Instance }, Enum.RaycastFilterType.Exclude, true
+	local hit = workspace:Raycast(root.Position, Vector3.yAxis * 20, rules)
+	return if hit then hit.Distance else 20
+end
+
+local function inMap(now: Job, x: number, z: number): boolean
+	return x * x + z * z >= Problems.Bubble.home ^ 2 and (now.floor == nil or Grid.open(now.floor, x, z))
+end
+
+-- Out of the bubble, whatever is in it.
+local function burst(now: Job, index: number, clock: number)
+	local bubble = table.remove(now.bubbles, index) :: Bubble
+	local player = bubble.player
+	if player then
+		now.popped[player] = clock + Problems.Bubble.rest
+		for _, name in { "Bubble", "BubbleHigh", "BubbleWay" } do
+			player:SetAttribute(name, nil)
+		end
+	elseif bubble.loot then
+		now.popped[bubble.loot] = clock + Problems.Bubble.rest
+		for _, lying in StorageService.Lying() do
+			if lying.id == bubble.loot then -- still in there, so down it comes
+				local at = now.map.place(Vector3.new(bubble.x, 0, bubble.z)).Position
+				StorageService.Return(bubble.loot, Vector3.new(at.X, bubble.floor, at.Z))
+			end
+		end
+	end
+	bubble.part:Destroy()
+end
+
+-- A jump pops the bubble. The client asks, and only its own.
+function ProblemService.Pop(player: Player)
+	local now = job
+	for i, bubble in if now then now.bubbles else {} do
+		if bubble.player == player then
+			burst(now :: Job, i, workspace:GetServerTimeNow())
+			return
+		end
+	end
+end
+
+local function blow(now: Job, clock: number)
+	local rules = Problems.Bubble
+	if #now.bubbles >= rules.most or #now.spots == 0 then
+		return
+	end
+	local spot = now.spots[now.random:NextInteger(1, #now.spots)]
+	if not inMap(now, spot.X, spot.Z) then
+		return
+	end
+	local turn = Problems.gust(now.seed, now.random:NextInteger(1, 1000))
+	local part = Instance.new("Part")
+	part.Name, part.Shape, part.Size = "Bubble", Enum.PartType.Ball, Vector3.one * 6
+	part.Color, part.Material, part.Transparency = Color3.fromHex("BFE9FF"), Enum.Material.Glass, 0.65
+	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, false
+	local ground = now.map.place(Vector3.new(spot.X, 0, spot.Z)).Position
+	local floor = Floor.at(ground + Vector3.yAxis * 3)
+	part.Position = Vector3.new(ground.X, floor + 3, ground.Z)
+	part.Parent = now.map.folder
+	table.insert(now.bubbles, { part = part, x = spot.X, z = spot.Z, dx = math.sin(turn), dz = math.cos(turn), over = clock + rules.lives, high = 0, floor = floor })
+end
+
+-- Is there somebody or something to take in?
+local function catch(now: Job, bubble: Bubble, clock: number)
+	local rules = Problems.Bubble
+	local function close(x: number, z: number): boolean
+		return (x - bubble.x) ^ 2 + (z - bubble.z) ^ 2 < rules.reach ^ 2
+	end
+	for _, one in standing() do
+		local player, root = one.player, one.root
+		local x, z = toMap(root.Position)
+		local humanoid = Body.humanoid(player) :: Humanoid
+		if not close(x, z) or math.abs(root.Position.Y - bubble.floor - 3) > 4 or clock < (now.popped[player] or 0) or humanoid.SeatPart
+			or CapsuleService.Home(root.Position) or root:FindFirstChild("Carried") or player:GetAttribute("Carrying") or root.Anchored then
+			continue
+		end
+		local high = Problems.rise(headroom(player, root))
+		if high then
+			bubble.player, bubble.over, bubble.high = player, clock + rules.lifts, high
+			local way = now.map.place(Vector3.new(bubble.x + bubble.dx, 0, bubble.z + bubble.dz)).Position - now.map.place(Vector3.new(bubble.x, 0, bubble.z)).Position
+			player:SetAttribute("BubbleHigh", root.Position.Y + high)
+			player:SetAttribute("BubbleWay", way * rules.drift)
+			player:SetAttribute("Bubble", bubble.over)
+			return
+		end
+	end
+	for _, lying in StorageService.Lying() do
+		local x, z = toMap(lying.position)
+		if close(x, z) and clock >= (now.popped[lying.id] or 0) then
+			bubble.loot, bubble.over, bubble.high = lying.id, clock + rules.lifts, 8
+			return
+		end
+	end
+	for _, one in CreatureService.Hunters() do
+		if close(one.x, one.z) and not one.walls and not one.under and clock >= (now.popped[one.hunter] or 0) and one.hunter.mind.kind and one.hunter.mind.kind.own ~= "Whirl" then
+			now.popped[one.hunter] = clock + rules.lifts + rules.rest
+			CreatureService.Float(one.hunter, rules.lifts, 8)
+			bubble.over = clock + 0.4 -- it goes along without the picture
+			return
+		end
+	end
+end
+
+function steady.Bubbles(now, clock)
+	local rules = Problems.Bubble
+	local dt = math.clamp(clock - (now.at or clock), 0, 0.3)
+	now.at = clock
+	if not now.floor and now.map.plan and now.map.layout then
+		now.floor = Grid.new(now.map.layout, now.map.plan, 1)
+	end
+	blow(now, clock)
+	for i = #now.bubbles, 1, -1 do
+		local bubble = now.bubbles[i]
+		local player = bubble.player
+		if player then
+			local root, humanoid = Body.root(player), Body.humanoid(player)
+			if not root or not humanoid or humanoid.Health <= 0 or root.Anchored or clock >= bubble.over then
+				burst(now, i, clock)
+				continue
+			end
+			local x, z = toMap(root.Position)
+			if not inMap(now, x, z) then -- never over the edge, and never to the capsule
+				burst(now, i, clock)
+				continue
+			end
+			bubble.x, bubble.z = x, z
+			bubble.part.Position = root.Position
+		elseif clock >= bubble.over then
+			burst(now, i, clock)
+		else
+			local x, z = bubble.x + bubble.dx * rules.drift * dt, bubble.z + bubble.dz * rules.drift * dt
+			if inMap(now, x, z) then
+				bubble.x, bubble.z = x, z
+			else
+				bubble.dx, bubble.dz = -bubble.dx, -bubble.dz
+			end
+			local at = now.map.place(Vector3.new(bubble.x, 0, bubble.z)).Position
+			if bubble.loot then
+				local there = false
+				for _, lying in StorageService.Lying() do
+					there = there or lying.id == bubble.loot
+				end
+				if not there then -- somebody picked it out of the air
+					bubble.loot = nil
+					burst(now, i, clock)
+					continue
+				end
+				local high = bubble.high * math.clamp((bubble.over - clock) * 2, 0, 1) * math.clamp((rules.lifts - (bubble.over - clock)) / 1.2, 0, 1)
+				StorageService.Return(bubble.loot, Vector3.new(at.X, bubble.floor + high, at.Z))
+				bubble.part.Position = Vector3.new(at.X, bubble.floor + high + 1, at.Z)
+			else
+				bubble.floor = Floor.at(Vector3.new(at.X, bubble.floor + 4, at.Z))
+				bubble.part.Position = Vector3.new(at.X, bubble.floor + 3, at.Z)
+				catch(now, bubble, clock)
+			end
+		end
+	end
+end
+
+-- Beside a fire or a warm lamp.
+local function warm(now: Job, position: Vector3): boolean
+	local x, z = toMap(position)
+	if CreatureService.Warm(x, z) then
+		return true
+	end
+	local lamps = now.map.folder:FindFirstChild("HeatLamps")
+	for _, lamp in if lamps then lamps:GetChildren() else {} do
+		if lamp.Name == "HeatLamp" and ((lamp :: BasePart).Position - position).Magnitude < 12 then
+			return true
+		end
+	end
+	return false
+end
+
+function steady.Birthday(now, clock)
+	local crowd = standing()
+	local dt = math.clamp(clock - (now.waxAt or clock), 0, 0.5)
+	now.waxAt = clock
+	local seen: { [Player]: boolean } = {}
+	for _, one in crowd do
+		local player, root = one.player, one.root
+		seen[player] = true
+		local candle = now.candles[player]
+		if not candle then
+			candle = Candles.new()
+			now.candles[player] = candle
+			player:SetAttribute("Candle", true)
+		end
+		local mine = candle :: Candles.Candle
+		if not CapsuleService.Contains(root.Position) then -- it does not burn down in the capsule
+			local friend = false
+			for _, other in crowd do
+				friend = friend or other.player ~= player and (other.root.Position - root.Position).Magnitude <= Candles.Birthday.friend
+			end
+			local still = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude < Candles.Birthday.holds
+			local what = Candles.birthday(mine, dt, { friend = friend, still = still, warm = warm(now, root.Position) })
+			if what == "Out" then
+				player:SetAttribute("Candle", false)
+				for _, other in Players:GetPlayers() do
+					StateService.Tell(other, "HappyBirthday", player.DisplayName)
+				end
+				if not player:GetAttribute("Sheltered") then
+					CreatureService.Noise("Song", root.Position, Candles.Birthday.song)
+				end
+			elseif what == "Lit" then
+				player:SetAttribute("Candle", true)
+			end
+		end
+		player:SetAttribute("Wax", math.ceil(mine.left))
+	end
+	for player in now.candles do
+		if not seen[player] then
+			now.candles[player] = nil
+			player:SetAttribute("Candle", nil)
+			player:SetAttribute("Wax", nil)
 		end
 	end
 end

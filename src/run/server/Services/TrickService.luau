@@ -10,6 +10,7 @@ local CreatureService = require(script.Parent.CreatureService)
 local Floor = require(script.Parent.Parent.Floor)
 local Giant = require(script.Parent.Parent.Creatures.Giant)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
+local Candles = require(ReplicatedStorage.Run.Candles)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Pulling = require(ReplicatedStorage.Run.Pulling)
 local Smash = require(script.Parent.Parent.Smash)
@@ -35,6 +36,7 @@ type Job = {
 	at: { x: number, z: number }, readyAt: number, busy: { [Player]: number }, -- readyAt: when it can do it again. busy: who cannot grab it yet
 	count: number, ran: number, held: { [Player]: number }, warned: boolean, loot: number?, last: number,
 	floor: Grid.Floor?, pulled: { [number]: { part: BasePart } }, creeping: { [Instance]: boolean }, -- the magnet
+	carrier: Player?, candle: Candles.Candle?, was: Vector3?, wheels: { x: number, z: number, dx: number, dz: number, over: number }?, heldBefore: boolean, -- the pumpkin and the piano
 }
 type Near = { player: Player, root: BasePart, x: number, z: number, far: number }
 local job: Job?
@@ -96,7 +98,7 @@ end
 -- Some tricks work whatever the task is, because they are about holding it and not about catching it.
 function TrickService.Anytime(target: string): boolean
 	local row = Tricks.List[target]
-	return row ~= nil and row.trick == "Pulls"
+	return row ~= nil and (row.trick == "Pulls" or row.trick == "Candle" or row.trick == "Notes")
 end
 
 function TrickService.Unload()
@@ -108,7 +110,7 @@ function TrickService.Unload()
 	for _, player in Players:GetPlayers() do
 		player:SetAttribute("Pace", nil)
 	end
-	CreatureService.Peace, CreatureService.Greedy, CreatureService.Hush = 0, false, nil
+	CreatureService.Peace, CreatureService.Greedy, CreatureService.Hush, CreatureService.Glow = 0, false, nil, nil
 	job = nil
 end
 
@@ -117,7 +119,7 @@ function TrickService.Load(map: any, target: string, model: Model, seed: number,
 	local row = Tricks.List[target]
 	job = {
 		row = row, name = target, map = map, model = model, worth = RunConfig.depth(depth).reward, messes = {}, random = Random.new(seed + 71), mode = "", at = { x = 0, z = 0 }, readyAt = 0, busy = {},
-		count = 0, ran = 0, held = {}, warned = false, loot = nil, last = workspace:GetServerTimeNow(), pulled = {}, creeping = {},
+		heldBefore = false, count = 0, ran = 0, held = {}, warned = false, loot = nil, last = workspace:GetServerTimeNow(), pulled = {}, creeping = {},
 	}
 	CreatureService.Greedy = row.trick == "Eats"
 	CreatureService.Peace = if row.trick == "Calm" then row.near else 0
@@ -548,6 +550,119 @@ function always.Pulls(now, _, inHand)
 	end
 end
 
+-- How far it moved since the last time, across the floor, and where it is.
+local function moved(now: Job): (number, Vector3)
+	local at = (now.model.PrimaryPart :: BasePart).Position
+	local was = now.was or at
+	now.was = at
+	return ((at - was) * Vector3.new(1, 0, 1)).Magnitude, at
+end
+
+-- The pumpkin. Its light is a safe circle for as long as the candle burns.
+local function warmed(now: Job, x: number, z: number, at: Vector3): boolean
+	for _, ward in CreatureService.Wards do
+		if (ward.x - x) ^ 2 + (ward.z - z) ^ 2 < ward.wide ^ 2 then
+			return true
+		end
+	end
+	local lamps = now.map.folder:FindFirstChild("HeatLamps")
+	for _, lamp in if lamps then lamps:GetChildren() else {} do
+		if lamp.Name == "HeatLamp" and ((lamp :: BasePart).Position - at).Magnitude < 12 then
+			return true
+		end
+	end
+	return false
+end
+
+function always.Candle(now, clock)
+	local dt = math.clamp(clock - now.last, 0, 0.3)
+	local far, at = moved(now)
+	local candle = now.candle or Candles.new()
+	now.candle = candle
+	local mine = candle :: Candles.Candle
+	local speed = if dt > 0 then far / dt else 0
+	local holder = now.carrier
+	local x, z = toMap(at)
+	local rules = Candles.Pumpkin
+	local blown = speed > rules.run or (holder ~= nil and holder:GetAttribute("Hurry") == true and speed > rules.holds)
+	Candles.pumpkin(mine, dt, { blown = blown, still = speed < rules.holds, warm = warmed(now, x, z, at) })
+	now.model:SetAttribute("Lit", mine.lit)
+	CreatureService.Glow = if mine.lit and z >= 0 then { x = x, z = z, wide = now.row.wide } else nil
+end
+
+-- The piano. A note with every step, softly with two of the crew beside it, and it rolls away downhill when it is put down.
+local function sheetOf(now: Job): Grid.Floor?
+	if not now.floor and now.map.plan and now.map.layout then
+		now.floor = Grid.new(now.map.layout, now.map.plan, 1)
+		SmashService.Watch(now.floor :: Grid.Floor, 1)
+	end
+	return now.floor
+end
+
+local function stopRolling(now: Job)
+	if now.wheels then
+		now.wheels = nil
+		CreatureService.Unconfine()
+	end
+end
+
+local function ground(now: Job): (number, number) -> number
+	return function(x: number, z: number): number
+		return Floor.at(world(now, x, z))
+	end
+end
+
+function always.Notes(now, clock, inHand)
+	local dt = math.clamp(clock - now.last, 0, 0.3)
+	local far, at = moved(now)
+	local x, z = toMap(at)
+	now.ran += far
+	if now.ran >= now.row.step then
+		now.ran = 0
+		local near = 0
+		for _, player in Players:GetPlayers() do
+			local root = Body.root(player)
+			if root and (root.Position - at).Magnitude < now.row.soft then
+				near += 1
+			end
+		end
+		now.count += 1
+		now.model:SetAttribute("Soft", near >= 2)
+		now.model:SetAttribute("Note", now.count)
+		CreatureService.Noise("Clatter", at, if near >= 2 then now.row.quiet else now.row.loud)
+	end
+	if inHand then
+		now.heldBefore = true
+		stopRolling(now)
+		return
+	end
+	if now.heldBefore then -- just put down
+		now.heldBefore = false
+		local dx, dz = Tricks.downhill(ground(now), x, z)
+		if dx and dz then
+			now.wheels = { x = x, z = z, dx = dx, dz = dz, over = clock + now.row.most }
+			CreatureService.Confine()
+		end
+	end
+	local wheels = now.wheels
+	if not wheels then
+		return
+	end
+	local dx, dz = Tricks.downhill(ground(now), wheels.x, wheels.z)
+	local floor = sheetOf(now)
+	local nx, nz = wheels.x + (dx or 0) * now.row.roll * dt, wheels.z + (dz or 0) * now.row.roll * dt
+	if not dx or clock >= wheels.over or nz < 0 or (floor and not Grid.open(floor, nx, nz)) then
+		stopRolling(now)
+		return
+	end
+	now.model:PivotTo(now.model:GetPivot() + (world(now, nx, nz) - world(now, wheels.x, wheels.z))) -- it is confined, so nothing else does
+	wheels.x, wheels.z = nx, nz
+	local look = CreatureService.Look()
+	if look then
+		look.mind.x, look.mind.z = nx, nz
+	end
+end
+
 local function pace(now: Job, inHand: Player?)
 	local x, z = toMap((now.model.PrimaryPart :: BasePart).Position) -- some are good or bad company
 	local row = now.row
@@ -637,6 +752,11 @@ function TrickService.Step(clock: number, state: string, carrier: Player?)
 		if root then
 			carried[trick](now, clock, carrier, root, clock - now.last)
 		end
+	end
+	now.carrier = carrier
+	if state == "Aboard" then
+		CreatureService.Glow = nil
+		stopRolling(now)
 	end
 	if always[trick] and (state ~= "Aboard" or trick == "Pulls") then
 		always[trick](now, clock, carrier ~= nil)

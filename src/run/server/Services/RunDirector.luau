@@ -26,6 +26,7 @@ local Ledger = require(script.Parent.Parent.Ledger)
 local Records = require(ServerScriptService.Common.Records)
 local Run = require(script.Parent.Parent.Run)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
+local ProblemService = require(script.Parent.ProblemService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local TravelService = require(script.Parent.TravelService)
@@ -560,6 +561,8 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 		Depth.Use(player, first, second)
 	elseif action == "Wriggle" then
 		CurseService.Wriggle(player)
+	elseif action == "Pop" then
+		ProblemService.Pop(player)
 	elseif action == "Vote" then
 		vote(player, first)
 	elseif action == "Write" then

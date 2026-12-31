@@ -692,6 +692,34 @@ local function haul(animal: Animal, world: (CFrame) -> CFrame, placed: { [string
 	end
 end
 
+-- Where the gingerbread man is about to run, drawn on the floor from its feet to where the run ends.
+local function runLine(animal: Animal, feet: CFrame)
+	local to = animal.model:GetAttribute("Line") :: Vector3?
+	local strip = animal.model:FindFirstChild("RunLine") :: BasePart?
+	if not to then
+		if strip then
+			strip:Destroy()
+		end
+		return
+	end
+	local from = feet.Position
+	local flat = Vector3.new(to.X - from.X, 0, to.Z - from.Z)
+	if flat.Magnitude < 0.5 then
+		return
+	end
+	if not strip then
+		local part = Instance.new("Part")
+		part.Name, part.Color, part.Material, part.Transparency = "RunLine", Color3.fromHex("E03A30"), Enum.Material.Neon, 0.45
+		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, false
+		part.Parent, strip = animal.model, part
+	end
+	local high = from.Y + 0.15
+	local start = Vector3.new(from.X, high, from.Z)
+	local line = strip :: BasePart
+	line.Size = Vector3.new(2.4, 0.08, flat.Magnitude)
+	line.CFrame = CFrame.lookAt(start + flat / 2, start + flat)
+end
+
 local function draw(animal: Animal, dt: number)
 	local last = animal.mode
 	local mode = animal.model:GetAttribute("Mode") :: string
@@ -737,7 +765,7 @@ local function draw(animal: Animal, dt: number)
 				goals[key] = value
 			end
 		end
-		if mode == "Melted" then -- a puddle with a hat in it
+		if mode == "Melted" or mode == "Crumbs" then -- a puddle with a hat in it, or a heap of crumbs
 			goals.tall = 0.22
 		end
 		for key, value in goals do
@@ -755,6 +783,14 @@ local function draw(animal: Animal, dt: number)
 	end
 	if animal.kind == "Snowman" then
 		bend.Ball = CFrame.Angles(animal.phase, 0, 0)
+	elseif animal.kind == "Tornado" then -- every ring turns at its own pace, slowly with reduced effects
+		local spin = animal.clock * (if Ui.calm() then 1.5 else 6)
+		bend.Body, bend.Mid, bend.Top = CFrame.Angles(0, spin, 0), CFrame.Angles(0, -spin * 0.4, 0), CFrame.Angles(0, -spin * 0.25, 0)
+	elseif animal.kind == "Gingerbread" and mode == "Crumbs" then -- in pieces, which creep back together
+		local apart = math.clamp((12 - (animal.clock - animal.since)) / 10, 0, 1) * 2.5
+		for i, joint in { "Head", "ArmL", "ArmR", "LegL", "LegR" } do
+			bend[joint] = CFrame.new(math.sin(i * 2.4) * apart, 0, math.cos(i * 2.4) * apart)
+		end
 	end
 	local placed = CreatureArt.solve(animal.kind, bend)
 	local scale = (animal.model:GetAttribute("Scale") or 1) :: number -- it is posed at its full size and shrinks afterwards
@@ -802,6 +838,9 @@ local function draw(animal: Animal, dt: number)
 	end
 	if animal.art.beak then
 		haul(animal, world, placed)
+	end
+	if animal.kind == "Gingerbread" then
+		runLine(animal, feet)
 	end
 	if animal.kind == "Scarecrow" then
 		birds(animal, feet * CFrame.Angles(0, math.pi, 0), scale, dt)

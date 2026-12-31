@@ -40,6 +40,7 @@ export type Kind = {
 	rolls: boolean?, -- grows while it rolls and melts in the warm, see Snow
 	lies: boolean?, -- does nothing but lie in the way, see Loaf
 	toyed: boolean?, -- plays with whoever it catches, see Tease
+	own: string?, -- has rules of its own in place of hunting: Ginger, Gnome or Whirl
 }
 
 Kinds.List = {
@@ -199,6 +200,18 @@ Kinds.List = {
 		body = 4, sight = 66, crouched = 32, view = 115, close = 8, roam = 9, run = 17.4, notice = 0.9, patience = 26, peace = 10, push = 90, twist = 7,
 		toyed = true, attack = { way = "Paw", reach = 6.5, warn = 0.7, jaw = 6.5, rest = 1.2, why = "Pawed", step = 14 },
 	},
+	Gingerbread = {
+		body = 3, sight = 66, crouched = 34, view = 110, close = 8, roam = 8, run = 34, notice = 0, patience = 1, peace = 4, push = 200, twist = 6,
+		own = "Ginger", attack = { way = "Sprint", reach = 90, warn = 1.2, jaw = 3, rest = 2, why = "Crumbed" },
+	},
+	Gnome = {
+		body = 2, sight = 60, crouched = 34, view = 180, close = 8, roam = 9, run = 19, notice = 0, patience = 1, peace = 18, push = 120, twist = 12,
+		own = "Gnome", deaf = true, attack = { way = "Laces", reach = 4, warn = 0.9, jaw = 4, rest = 2, why = "Laced" },
+	},
+	Tornado = { -- it never attacks: the row's attack is there because every monster has one
+		body = 4, sight = 30, crouched = 20, view = 180, close = 6, roam = 10, run = 10, notice = 1, patience = 1, peace = 1, push = 40, twist = 3,
+		own = "Whirl", deaf = true, attack = { way = "Whirl", reach = 1, warn = 1, jaw = 1, rest = 1, why = "Whirled" },
+	},
 } :: { [string]: Kind }
 
 -- What a hit costs. slow: seconds in which you are slower.
@@ -209,6 +222,7 @@ Kinds.Hurts = {
 	Torched = { 28 }, Scorched = { 8 }, Quaked = { 28, slow = 1 }, Hurled = { 30 }, Swallowed = { 12 }, Stung = { 9 }, Orbed = { 26 }, Caged = { 30 }, Frozen = { 14 }, Copied = { 42 }, Stomped = { 16 }, Nipped = { 14 },
 	Detained = { 0 }, Pecked = { 22, slow = 1.5 }, -- detention costs time, not health
 	Snowballed = { 24, slow = 1.5 }, Loafed = { 0 }, Pawed = { 8 },
+	Crumbed = { 30 }, Laced = { 0 }, Whirled = { 0 }, -- laces cost time, not health
 } :: { [string]: { [any]: number } }
 Kinds.Slow = 0.6 -- of your usual speed
 Kinds.Frog = { lasts = 7, size = 0.5, legs = 0.9 } -- what a flask turns you into
@@ -229,6 +243,17 @@ Kinds.Loaf = { walk = 7, smells = 60, takes = 4, full = 30, stays = 25, short = 
 -- notices loot somebody dropped, and plays: seconds with it.
 Kinds.Toy = { carries = 4.5, head = 2.6, catches = 3, bored = 25, pace = 11, home = 30, shiny = 40, plays = 9 }
 Kinds.It = { sight = 1.4, draw = 0.35 } -- the problem Tag: whoever is "it" shows further, and counts as this much closer
+-- The gingerbread man. warn: the same whatever his size, so a step aside is always possible. wet: of his speed in water. stop: never closer
+-- to the capsule. door: where he does not wander. crumbs: seconds until he is whole again, at most 15.
+Kinds.Ginger = { warn = 1.2, speed = 34, wet = 0.35, crumbs = 12, longest = 240, near = 6, far = 90, stop = 15, door = 34 }
+-- The gnome. look: cosine of how straight somebody has to look at it. behind: where it wants to stand. tie: seconds for the knot.
+Kinds.Gnome = { look = math.cos(math.rad(22)), seen = 40, behind = 3, reach = 4, tie = 0.9, flee = 6, creep = 11, door = 34 }
+-- Tied shoelaces. help: seconds a colleague holds E. alone: seconds until the knot gives way with nobody else there. most: at the latest.
+-- door: this close to the capsule they come undone, so they never keep anybody out.
+Kinds.Lace = { help = 2, reach = 7, alone = 6, most = 30, door = 30 }
+-- The tornado. reach, small: how close, outside and indoors. flies: seconds in the air. safe: seconds in which nothing is taken twice.
+-- home: never around the capsule. extra: how much further from it the thing to catch may land. apart: it moves things at least this far.
+Kinds.Whirl = { reach = 7, small = 3.5, flies = 3, safe = 12, home = 40, extra = 60, apart = 25, high = 9, indoors = 0.45 }
 Kinds.Still = 4 -- slower than this, and bees think you are a flower
 Kinds.Orb = { pace = 14.6, deeper = 0.5, turn = 1.5, lasts = 5.5, daze = 5 } -- the wizard's ball of magic. daze: how long he is out when it comes back to him
 Kinds.Cage = { half = 0.6, closes = 2.3, room = 5 } -- half: of the gap in the ring, as an angle. room: how much free ground has to be behind the gap

@@ -19,6 +19,7 @@ local Giant = require(script.Parent.Parent.Creatures.Giant)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local Lifting = require(ReplicatedStorage.Run.Lifting)
 local Rolling = require(script.Parent.Parent.Rolling)
+local Train = require(script.Parent.Parent.Train)
 local RollingRow = require(ReplicatedStorage.Run.Rolling)
 local Tricks = require(ReplicatedStorage.Run.Tricks)
 local GiantService = require(script.Parent.GiantService)
@@ -53,6 +54,8 @@ local delivered = false
 local talkAt = 0
 local normalGravity = workspace.Gravity
 local ball: Rolling.Ball?, ground: any -- the football, and what it rolls over
+local train: Train.Engine? -- the toy train, on the same ground
+local whistled: { [Player]: number } = {}
 local kicked: { [Player]: number } = {}
 local rolledAt = 0
 local health = 0 -- what whoever holds the balloon had left a moment ago
@@ -310,7 +313,8 @@ function ContractService.Unload()
 	end
 	table.clear(threats)
 	table.clear(kicked)
-	ball, ground = nil, nil
+	table.clear(whistled)
+	ball, ground, train = nil, nil, nil
 	map, bird, round, sheet, delivered = nil, nil, nil, nil, false
 	workspace.Gravity = normalGravity
 end
@@ -417,8 +421,71 @@ local function roll(crew: { Player }, now: number)
 	end
 end
 
+-- Somebody pulls the whistle of the train. It comes after them until it bumps into something.
+function ContractService.Whistle(player: Player): boolean
+	local now = workspace:GetServerTimeNow()
+	local root, body = Body.root(player), bird and bird.PrimaryPart
+	if not train or Depth.Locked() or delivered or not ObjectiveService.Catchable() or not ContractService.IsOpen() or now >= round.deadline
+		or not root or not body or not Body.near(player, body.Position, Train.Row.reach) or now - (whistled[player] or 0) < Train.Row.again then
+		return false
+	end
+	whistled[player] = now
+	took()
+	Train.whistle(train :: Train.Engine, player.UserId)
+	local sign = bird :: Model
+	sign:SetAttribute("Whistle", (sign:GetAttribute("Whistle") or 0) + 1)
+	CreatureService.Noise("Clatter", body.Position, Train.Row.loud)
+	return true
+end
+
+local function drive(now: number)
+	local dt = math.clamp(now - rolledAt, 0, 0.2)
+	rolledAt = now
+	local body = bird and bird.PrimaryPart
+	if not body or delivered then
+		return
+	end
+	local mine = bird :: Model
+	local prompt = body:FindFirstChild("Catch") :: ProximityPrompt?
+	if not ObjectiveService.Catchable() then
+		return
+	end
+	if prompt then
+		prompt.Enabled, prompt.ActionText, prompt.HoldDuration = true, "Whistle", 0
+	end
+	local engine = train :: Train.Engine
+	local x, z = toMap(mine:GetPivot().Position)
+	if (x - engine.x) ^ 2 + (z - engine.z) ^ 2 > 16 then -- something else moved it
+		engine.x, engine.z, engine.follow = x, z, nil
+	end
+	local event: string? = nil
+	local leader = engine.follow and Players:GetPlayerByUserId(engine.follow)
+	local root = leader and Body.root(leader)
+	if root then
+		local tx, tz = toMap(root.Position)
+		event = Train.step(engine, ground, tx, tz, dt)
+	else
+		engine.follow = nil -- gone, or lying down
+	end
+	local look = CreatureService.Look()
+	if look then
+		look.mind.x, look.mind.z, look.mind.high = engine.x, engine.z, 0
+	end
+	local way = CapsuleService.Threshold:VectorToWorldSpace(Vector3.new(-engine.dx, 0, engine.dz))
+	mine:PivotTo(CFrame.lookAlong(map.place(Vector3.new(engine.x, 1.5, engine.z)).Position, way))
+	mine:SetAttribute("Mode", if engine.follow then "Run" else "Tired")
+	if event == "Bump" then
+		mine:SetAttribute("Bump", (mine:GetAttribute("Bump") or 0) + 1)
+		CreatureService.Noise("Clatter", body.Position, Train.Row.bump)
+	elseif event == "Inside" then
+		deliver()
+	end
+end
+
 function ContractService.Catch(player: Player): boolean
-	if ball then
+	if train then
+		return ContractService.Whistle(player)
+	elseif ball then
 		return ContractService.Kick(player)
 	end
 	local now = workspace:GetServerTimeNow()
@@ -542,7 +609,7 @@ function ContractService.Load(newSheet: any)
 	else
 		bird = makeBird(map.place(map.objective[random:NextInteger(1, #map.objective)]))
 	end
-	if habit() == "Ball" and map.calm then
+	if (habit() == "Ball" or habit() == "Follow") and map.calm then
 		local floor = Grid.new(map.layout, map.plan, RollingRow.Body)
 		SmashService.Watch(floor, RollingRow.Body)
 		ground = {
@@ -561,7 +628,11 @@ function ContractService.Load(newSheet: any)
 				return Grid.path(floor, { x = x, z = z }, { x = 0, z = 2 }) ~= nil
 			end,
 		}
-		ball = Rolling.new(0, -1000) -- nowhere yet, so that the first kick takes it from where it lies
+		if habit() == "Follow" then
+			train = Train.new(0, -1000) -- nowhere yet, like the ball
+		else
+			ball = Rolling.new(0, -1000) -- nowhere yet, so that the first kick takes it from where it lies
+		end
 	end
 	local body = (bird :: Model).PrimaryPart
 	local prompt = Instance.new("ProximityPrompt")
@@ -575,7 +646,7 @@ function ContractService.Load(newSheet: any)
 		prompt.Enabled, prompt.ActionText = false, "Pick up"
 		ObjectiveService.Load(bird :: Model)
 	end
-	if ball then -- it has no legs of its own: it moves when somebody kicks it
+	if ball or train then -- it has no legs of its own: it is kicked, or it follows
 		CreatureService.Confine()
 	end
 	Depth.Build(bird :: Model, prompt, function()
@@ -791,6 +862,8 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	end
 	if ball then
 		roll(crew, now)
+	elseif train then
+		drive(now)
 	end
 	if has("Echoes") and not map.calm then
 		chatter(crew, now)

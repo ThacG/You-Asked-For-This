@@ -115,5 +115,8 @@ thing("Fish", "F5772A", { 2.85, 1.1 }, { 1.05 }, { pitch = 1.2, trail = "7FC8F2"
 thing("Balloon", "F0455A", { 2.75, 0.86 }, { 1.2 }, { pitch = 1.4, trail = "FFFFFF" })
 thing("Football", "F4F6F8", { 2.75, 0.86 }, { 1.2 }, { pitch = 0.95, rolls = 1.3 })
 thing("Magnet", "D93A3A", { 2.75, 0.86 }, { 1.2 }, { pitch = 0.8, trail = "B8C4CC" })
+thing("Pumpkin", "F5882A", { 2.75, 0.86 }, { 1.2 }, { pitch = 0.95, glow = "FFC933" }) -- stand-in until it has a model
+thing("Piano", "2B2440", { 2.75, 0.86 }, { 1.2 }, { pitch = 0.7, trail = "F4F9FF" }) -- stand-in until it has a model
+thing("Train", "C4332B", { 2.75, 0.86 }, { 1.2 }, { pitch = 0.75, trail = "B8C4CC" }) -- stand-in until it has a model
 
 return Art

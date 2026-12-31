@@ -306,6 +306,8 @@ return function(part: string, Layout: any, creatures: any, theatre: any?, Blanks
 			return -at.X, at.Z
 		end, Rooms = function(name)
 			return if name == "Teacher" then rooms else {}
+		end, Hunters = function()
+			return {}
 		end })
 		for _, name in { "ProblemService", "SmashService", "StorageService", "StrikeService" } do
 			here.stand(base .. `Services/{name}.luau`, {})

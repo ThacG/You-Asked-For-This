@@ -10,6 +10,7 @@ local Moves = require(script.Parent.Moves)
 local Loaf = require(script.Parent.Loaf)
 local Snow = require(script.Parent.Snow)
 local Tease = require(script.Parent.Tease)
+local OWN = { Ginger = require(script.Parent.Ginger), Gnome = require(script.Parent.Gnome), Whirl = require(script.Parent.Whirl) } :: { [string]: any }
 
 local Hunter = {}
 
@@ -414,6 +415,9 @@ function Hunter.think(mind: Mind, world: World)
 	local now, row = world.now, kind(mind)
 	if row.lies then -- nothing to hunt, and nothing to hear
 		Loaf.think(mind, world)
+		return
+	elseif row.own then
+		OWN[row.own].think(mind, world)
 		return
 	elseif mind.mode == "Melted" then
 		return
@@ -974,6 +978,10 @@ end
 -- Called in every step.
 function Hunter.move(mind: Mind, world: World, dt: number)
 	local row = kind(mind)
+	if row.own then
+		OWN[row.own].move(mind, world, dt)
+		return
+	end
 	local prey: any = nil
 	for _, person in world.people do
 		if person.id == mind.target then

@@ -120,4 +120,7 @@ return {
 	Balloon = make({ like = Chicken, run = 13, stamina = 12, rest = 3.8, fear = 0.75, walk = 3.5, loud = 40, wait = { 7, 11 }, yell = 55, startle = 0.6, nature = { hide = 0.4 }, floats = true }), -- drifts, and is slow to get away
 	Football = make({ like = Chicken, run = 20, stamina = 7, rest = 3, fear = 1 }), -- in a contract it never runs: ContractService holds it, and it only rolls
 	Magnet = make({ like = Chicken, run = 19, stamina = 8, rest = 3.2, fear = 0.9, loud = 60, nature = { hide = 0.8 } }),
+	Pumpkin = make({ like = Chicken, run = 19, stamina = 6, rest = 3.6, fear = 0.8, loud = 45, nature = { hide = 0.8 } }),
+	Piano = make({ like = Chicken, run = 17, stamina = 6, rest = 4, fear = 0.8, walk = 4.5, loud = 120, nature = { hide = 0.4 } }),
+	Train = make({ like = Chicken, run = 16, stamina = 6, rest = 3, fear = 1 }), -- in a contract it never flees: ContractService drives it after whoever whistled
 } :: { [string]: any }

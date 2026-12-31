@@ -53,6 +53,8 @@ Picked on 31 December from the word lists of Survive Your Ideas (about 540 words
 
 ## Wave 4
 
+Rules built and tested without Studio, except Candyland and Volcano: the monsters, objectives and problems below have stand-in shapes and are held back in `Unfinished.luau` until they have models (bubbles and birthday need none). Not tried in Studio.
+
 Pictures: [monsters](../../assets/previews/Concept_Monsters5_A.png) and [things](../../assets/previews/Concept_Targets3_A.png).
 
 | New | Blank | Only this one … |

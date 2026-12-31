@@ -292,6 +292,10 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 		same.rooms = rooms
 		same.floor, same.people, same.lures, same.hop = wide, {}, {}, nil
 		same.sight = (odd.sight or 1) * new.hunt.sight
+		;(same :: any).wet = function(x: number, z: number): boolean -- for whatever minds water
+			local wading = map.plan.wading
+			return map.folder ~= nil and map.folder:GetAttribute("Flood") == true or wading ~= nil and wading(x, z)
+		end
 		return same
 	end
 	local wanted = workspace:GetAttribute("DevDinosaur") :: any
@@ -331,6 +335,11 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 		end
 		local mind = if row then Hunter.new(want.id, at.x, at.z, seed + (i - 1) * 101) else kind.brain.new(at.x, at.z, seed + (i - 1) * 101, if i == 1 and kind.brain.Natures[wanted] then wanted else nil)
 		local scale = want.scale * (if count > 1 and not row then RunConfig.Twin elseif row and row.horde then 0.94 + 0.12 * mind.random:NextNumber() else 1)
+		if row and row.own == "Whirl" then -- under a roof it shrinks, and only takes small things
+			local place = map.id and Fit.Rows.Places[map.id]
+			mind.small = not (place and place.has.Sky)
+			scale *= if mind.small then Kinds.Whirl.indoors else 1
+		end
 		if row and row ~= usual then
 			mind.kind, mind.push, mind.twist = row, (row.push or 60) * want.scale ^ -0.3, (row.twist or 6) * want.scale ^ -0.4
 		end
@@ -411,6 +420,17 @@ end
 -- How well feet grip at this spot: 1 is normal. Set while some rooms have no gravity, see PlaceService.
 CreatureService.Drag = nil :: ((number, number) -> number)?
 CreatureService.Wards = {} :: { { x: number, z: number, wide: number } } -- fires that keep hunters away
+CreatureService.Glow = nil :: { x: number, z: number, wide: number }? -- the candle of the pumpkin, which moves
+
+-- Every safe circle there is right now.
+local function wards(): { { x: number, z: number, wide: number } }
+	if not CreatureService.Glow then
+		return CreatureService.Wards
+	end
+	local list = table.clone(CreatureService.Wards)
+	table.insert(list, CreatureService.Glow)
+	return list
+end
 
 -- Is something close after this player right now?
 function CreatureService.Chased(id: number, x: number, z: number, near: number): boolean
@@ -485,8 +505,8 @@ function CreatureService.Trip(x: number, z: number, radius: number, seconds: num
 	for _, hunter in if scene then scene.hunters else {} do
 		local mind = hunter.mind
 		local kind = mind.kind
-		local busy = mind.mode == "Rest" or mind.mode == "Stunned" or mind.mode == "Air" or mind.mode == "Gone" or mind.mode == "Vanish" or mind.mode == "Smoke" or mind.mode == "Pile" or mind.mode == "Melted"
-		if (scene :: Scene).open and not busy and not (kind and (kind.walls or kind.under)) and Brain.away(mind, { x = x, z = z }) < radius then
+		local busy = mind.mode == "Crumbs" or mind.mode == "Rest" or mind.mode == "Stunned" or mind.mode == "Air" or mind.mode == "Gone" or mind.mode == "Vanish" or mind.mode == "Smoke" or mind.mode == "Pile" or mind.mode == "Melted"
+		if (scene :: Scene).open and not busy and not (kind and (kind.walls or kind.under or kind.own == "Whirl")) and Brain.away(mind, { x = x, z = z }) < radius then
 			if not NerveService.Hit(hunter, (scene :: Scene).now, source, player) then
 				continue
 			end
@@ -498,6 +518,15 @@ function CreatureService.Trip(x: number, z: number, radius: number, seconds: num
 		end
 	end
 	return any
+end
+
+-- A soap bubble holds one that Hunters() gave: up it goes, and it does nothing up there.
+function CreatureService.Float(hunter: any, seconds: number, high: number)
+	if scene then
+		hunter.mind.pinned = math.max(hunter.mind.pinned or 0, scene.now + seconds)
+		hunter.mind.floats, hunter.mind.floatHigh = scene.now + seconds, high
+		Brain.stop(hunter.mind)
+	end
 end
 
 -- One that Hunters() gave lands somewhere else, and lies there for a while: out of the lake and onto the snow.
@@ -533,6 +562,12 @@ end
 function CreatureService.Confine()
 	if scene then
 		scene.prey.mind.lockedAway = true
+	end
+end
+
+function CreatureService.Unconfine()
+	if scene then
+		scene.prey.mind.lockedAway = nil
 	end
 end
 
@@ -679,7 +714,7 @@ end
 
 -- Is this next to a fire?
 function CreatureService.Warm(x: number, z: number): boolean
-	for _, ward in CreatureService.Wards do
+	for _, ward in wards() do
 		if (ward.x - x) ^ 2 + (ward.z - z) ^ 2 < (ward.wide - 1) ^ 2 then
 			return true
 		end
@@ -689,7 +724,7 @@ end
 
 -- Back to where it is dark. Whoever is already inside when it is lit walks out.
 local function shy(mind: any, floor: Grid.Floor)
-	for _, ward in CreatureService.Wards do
+	for _, ward in wards() do
 		local dx, dz = mind.x - ward.x, mind.z - ward.z
 		local gap = math.max(0.1, math.sqrt(dx * dx + dz * dz))
 		if gap < ward.wide then
@@ -716,7 +751,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") then
+		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") and not player:GetAttribute("Whirled") and not player:GetAttribute("Bubble") then
 			local x, z = toMap(root.Position)
 			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
 			local lookX, lookZ, seen = -look.X, look.Z, looks[player]
@@ -730,7 +765,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 				speed = (before.speed + math.min(pace, 30)) / 2 -- one lag spike is not a sprint
 			end
 			last[player] = { x = x, z = z, at = clock, speed = speed }
-			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?), big = Ailments.seen(player:GetAttribute("HeadSize") or 1), lookX = lookX, lookZ = lookZ, high = high(player, root), it = player:GetAttribute("It") == true or nil })
+			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?), big = Ailments.seen(player:GetAttribute("HeadSize") or 1), lookX = lookX, lookZ = lookZ, high = high(player, root), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil })
 		else
 			last[player] = nil
 		end
@@ -876,7 +911,7 @@ local function think(now: Scene, animal: Animal)
 		local mine = (world :: any).warmth or (world :: any).heat or {}
 		;(world :: any).warmth = mine
 		local all = table.clone(mine)
-		for _, ward in CreatureService.Wards do
+		for _, ward in wards() do
 			table.insert(all, ward)
 		end
 		;(world :: any).heat = all
@@ -1049,6 +1084,19 @@ local function step(now: Scene)
 			hunter.model:SetAttribute("Crows", not helpless and now.now < hunter.mind.upUntil)
 		end
 		local grown = hunter.mind.grown
+		if hunter.mind.floats then -- in a bubble, and then softly down again
+			local up = if now.now < hunter.mind.floats then hunter.mind.floatHigh else 0
+			hunter.mind.over = (hunter.mind.over or 0) + (up - (hunter.mind.over or 0)) * 0.08
+			show(now, hunter)
+			if up == 0 and hunter.mind.over < 0.1 then
+				hunter.mind.floats, hunter.mind.over = nil, 0
+			end
+		end
+		if hunter.mind.kind and hunter.mind.kind.own == "Ginger" then -- every screen draws his line
+			local mind = hunter.mind
+			local line = if (mind.mode == "Windup" or mind.mode == "Charge") and mind.to then now.map.place(Vector3.new(mind.to.x, 0, mind.to.z)).Position else nil
+			hunter.model:SetAttribute("Line", line)
+		end
 		if grown and hunter.mind.kind and hunter.mind.kind.rolls and math.abs((hunter.model:GetAttribute("Scale") :: number) - hunter.scale * grown) > 0.02 then
 			hunter.model:SetAttribute("Scale", hunter.scale * grown)
 		end
@@ -1066,7 +1114,7 @@ local function step(now: Scene)
 		end
 		local mind = hunter.mind
 		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
-		if #CreatureService.Wards > 0 and not (mind.kind and mind.kind.rolls) then -- a snowman walks right up to a fire, and regrets it
+		if #wards() > 0 and not (mind.kind and mind.kind.rolls) then -- a snowman walks right up to a fire, and regrets it
 			shy(mind, hunter.world.floor)
 		end
 		if NerveService.Down(hunter) then

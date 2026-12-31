@@ -35,7 +35,7 @@ return function(tools: any): { [string]: any }
 	local toMap = tools.toMap
 
 	local function busy(player: Player): boolean -- no hands free, or no hands
-		return (player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") or player:GetAttribute("Flight") or player:GetAttribute("Hidden")) and true or false
+		return (player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") or player:GetAttribute("Flight") or player:GetAttribute("Whirled") or player:GetAttribute("Hidden")) and true or false
 	end
 
 	local function sits(farm: Farm, player: Player): number?

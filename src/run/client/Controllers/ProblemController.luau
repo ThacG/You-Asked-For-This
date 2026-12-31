@@ -5,10 +5,12 @@ local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
 local Ailments = require(Client:WaitForChild("Ailments"))
 local Bonds = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("Bonds"))
+local Candles = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("Candles"))
 local Fx = require(Client:WaitForChild("Fx"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
@@ -158,6 +160,80 @@ local function bonds()
 	end
 end
 
+-- A candle on every head. It is only made and destroyed when that changes, and it remembers who was lit for the song.
+local candles: { [Player]: Model } = {}
+local burning: { [Player]: boolean } = {}
+local function candleFor(head: BasePart, lit: boolean): Model
+	local model = Instance.new("Model")
+	model.Name = "BirthdayCandle"
+	local function piece(size: Vector3, high: number, color: string, material: Enum.Material): Part
+		local part = Instance.new("Part")
+		part.Size, part.Color, part.Material = size, Color3.fromHex(color), material
+		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow, part.Massless = false, false, false, false, false, true
+		part.CFrame = head.CFrame * CFrame.new(0, head.Size.Y / 2 + high, 0)
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0, weld.Part1, weld.Parent = head, part, part
+		part.Parent = model
+		return part
+	end
+	piece(Vector3.new(0.25, 0.9, 0.25), 0.45, "FF6FA5", Enum.Material.SmoothPlastic)
+	if lit then
+		local flame = piece(Vector3.new(0.2, 0.4, 0.2), 1.15, "FFC933", Enum.Material.Neon)
+		local light = Instance.new("PointLight")
+		light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC933"), 7, 0.7, false, flame
+	end
+	model.Parent = head.Parent
+	return model
+end
+
+local function birthday()
+	for _, who in Players:GetPlayers() do
+		local head = who.Character and who.Character:FindFirstChild("Head") :: BasePart?
+		local lit = who:GetAttribute("Candle") :: boolean?
+		local old = candles[who]
+		if old and (lit == nil or not head or old.Parent ~= head.Parent or burning[who] ~= lit) then
+			old:Destroy()
+			candles[who], old = nil, nil
+		end
+		if head and lit ~= nil and not old then
+			if burning[who] and not lit then
+				Sfx.at(head.Position, "CallBell", 0.9, 130, 1.4) -- everybody gets to hear it
+			end
+			candles[who] = candleFor(head, lit)
+		end
+		burning[who] = lit
+	end
+	for who, model in candles do
+		if not who.Parent then
+			model:Destroy()
+			candles[who], burning[who] = nil, nil
+		end
+	end
+end
+
+-- A bubble carries you: up to where it says, along with the wind, and softly down again once it has burst.
+local soft = 0
+local function float()
+	local root, humanoid = body()
+	if not root or not humanoid then
+		return
+	end
+	local high = player:GetAttribute("BubbleHigh") :: number?
+	if player:GetAttribute("Bubble") and high then
+		local way = (player:GetAttribute("BubbleWay") or Vector3.zero) :: Vector3
+		root.AssemblyLinearVelocity = Vector3.new(way.X, math.clamp((high - root.Position.Y) * 3, -6, 10), way.Z)
+		soft = os.clock() + 4
+	elseif os.clock() < soft then
+		local speed = root.AssemblyLinearVelocity
+		if speed.Y < -14 then
+			root.AssemblyLinearVelocity = Vector3.new(speed.X, -14, speed.Z)
+		end
+		if humanoid.FloorMaterial ~= Enum.Material.Air then
+			soft = 0
+		end
+	end
+end
+
 -- Runs right after the controls, in the same way as SlipController.
 local function legs()
 	local folder = map()
@@ -184,6 +260,15 @@ local function legs()
 		local strong = Bonds.pull(way.Magnitude)
 		if strong > 0 then
 			move = (move or wish(humanoid)) + way.Unit * strong
+		end
+	end
+	if player:GetAttribute("Laced") then -- shoes tied together: hops are all there is
+		local want = move or wish(humanoid)
+		if want.Magnitude > 0.1 and humanoid.FloorMaterial ~= Enum.Material.Air then
+			humanoid.Jump = true
+			move = Vector3.zero
+		else
+			move = want * 0.7
 		end
 	end
 	if move then
@@ -296,6 +381,18 @@ local function show(folder: Instance?)
 		text, color, share = ailing, Kit.YELLOW, left
 	end
 	local root = body()
+	local wax = player:GetAttribute("Wax") :: number?
+	if not text then -- the quieter things, when nothing louder is going on
+		if player:GetAttribute("Laced") then
+			text, color = "SHOES TIED: HOP", Kit.YELLOW
+		elseif player:GetAttribute("Bubble") then
+			text, color = "JUMP TO POP", Kit.YELLOW
+		elseif player:GetAttribute("Candle") == false then
+			text, color, share = "CANDLE OUT", Kit.RED, 0
+		elseif player:GetAttribute("Candle") and wax and wax <= 20 then
+			text, color, share = "CANDLE LOW", Kit.YELLOW, math.clamp(wax / Candles.Birthday.wax, 0, 1)
+		end
+	end
 	sign.Visible = text ~= nil and root ~= nil and not inTomb
 	if text then
 		words.Text, bar.Size, bar.BackgroundColor3 = text, UDim2.new(share, -16, 0, 7), color
@@ -306,6 +403,7 @@ end
 local function draw(dt: number)
 	local folder = map()
 	bonds()
+	birthday()
 	show(folder)
 	flood(folder, dt)
 	gust(folder)
@@ -336,6 +434,12 @@ function ProblemController.Start()
 	scale:GetPropertyChangedSignal("Scale"):Connect(below)
 	below()
 	RunService:BindToRenderStep("Problem", Enum.RenderPriority.Input.Value + 4, legs)
+	RunService.PreSimulation:Connect(float)
+	UserInputService.JumpRequest:Connect(function() -- a jump pops your own bubble, and the server decides
+		if player:GetAttribute("Bubble") then
+			State.ask("Pop")
+		end
+	end)
 	RunService.PreRender:Connect(draw)
 end
 

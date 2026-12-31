@@ -25,7 +25,7 @@ return function(tools: any): { [string]: any }
 	local toMap = tools.toMap
 
 	local function busy(player: Player): boolean -- in a belly, in the air, or in the hand of somebody
-		return (player:GetAttribute("Swallowed") or player:GetAttribute("Flight") or player:GetAttribute("Detention") or player:GetAttribute("Pawed")) and true or false
+		return (player:GetAttribute("Swallowed") or player:GetAttribute("Flight") or player:GetAttribute("Whirled") or player:GetAttribute("Detention") or player:GetAttribute("Pawed")) and true or false
 	end
 
 	local function one(state: Arctic, player: Player): One

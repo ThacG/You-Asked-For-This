@@ -205,6 +205,40 @@ local function follow(model: Model)
 		Fx.Step(body.Position - Vector3.yAxis * body.Size.Y / 2, 0.5)
 		Sfx.at(body.Position, "SmashCans", 0.45, 80, 0.7)
 	end)
+	local glow: Part?
+	model:GetAttributeChangedSignal("Lit"):Connect(function() -- the candle of the pumpkin, and how far its light keeps them out
+		if glow then
+			glow:Destroy()
+			glow = nil
+			Fx.Step(body.Position, 0.4)
+		end
+		if model:GetAttribute("Lit") then
+			local ring = disc(model, body.Position, Tricks.List.Pumpkin.wide, 0.06, Color3.fromHex("FFB03A"), 0.72)
+			local lamp = Instance.new("PointLight")
+			lamp.Color, lamp.Range, lamp.Brightness, lamp.Shadows, lamp.Parent = Color3.fromHex("FFC933"), Tricks.List.Pumpkin.wide * 1.6, 1.6, false, ring
+			glow = ring
+			task.spawn(function()
+				while ring.Parent and body.Parent do
+					ring.CFrame = CFrame.new(body.Position - Vector3.yAxis * (body.Size.Y / 2 - 0.15)) * ring.CFrame.Rotation
+					RunService.PreRender:Wait()
+				end
+				ring:Destroy()
+			end)
+		end
+	end)
+	model:GetAttributeChangedSignal("Note"):Connect(function()
+		local note = (model:GetAttribute("Note") or 0) :: number
+		Sfx.at(body.Position, "CoinJingle", if model:GetAttribute("Soft") then 0.2 else 0.85, if model:GetAttribute("Soft") then 40 else 130, ({ 1, 1.12, 1.26, 1.5, 1.33 })[note % 5 + 1])
+		Fx.Step(body.Position + Vector3.yAxis * body.Size.Y / 2, 0.25)
+	end)
+	model:GetAttributeChangedSignal("Whistle"):Connect(function()
+		Sfx.at(body.Position, "ProblemWhistle", 0.9, 130, 1.5)
+		Fx.Step(body.Position + Vector3.yAxis * body.Size.Y / 2, 0.6)
+	end)
+	model:GetAttributeChangedSignal("Bump"):Connect(function()
+		Sfx.at(body.Position, "SmashCans", 0.6, 90, 0.8)
+		Fx.Step(body.Position, 0.5)
+	end)
 	local steam = 0
 	model:GetAttributeChangedSignal("Heat"):Connect(function()
 		local heat = model:GetAttribute("Heat") :: number?
