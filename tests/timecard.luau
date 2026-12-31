@@ -41,21 +41,27 @@ return function(theatre: any, run: any, server: any, common: any): string
 			eq(select(2, TimeCard.punch(state, day)), "Stamped"); eq(select(2, TimeCard.punch(state, day - 1)), "Stamped")
 		end
 		local view = TimeCard.view(state, day)
-		eq(view.card.at, 7); eq(view.card.full, 1); eq(view.card.stamped, true); eq(view.rewards[1].money, 40) -- still the old card
+		eq(view.card.at, 7); eq(view.card.full, 1); eq(view.card.stamped, true); eq(view.rewards[1].money, 50) -- still the old card
 		view = TimeCard.view(state, day + 1)
-		eq(view.card.at, 0); eq(view.rewards[1].money, 44)
-		eq(TimeCard.punch(state, day + 1).money, 44); eq(state.at, 1); eq(state.full, 1)
-		eq(TimeCard.stamp(1, 5).money, 60); eq(TimeCard.stamp(1, 500).money, 60)
+		eq(view.card.at, 0); eq(view.rewards[1].money, 55)
+		eq(TimeCard.punch(state, day + 1).money, 55); eq(state.at, 1); eq(state.full, 1)
+		eq(TimeCard.stamp(1, 5).money, 75); eq(TimeCard.stamp(1, 500).money, 75)
 	end)
 	test("rewards grow, exist, work in the game already and are never sold", function()
 		local last = 0
 		for number = 1, 7 do
 			local reward = TimeCard.stamp(number, 0)
-			ok(reward.money > last, "it grows"); last = reward.money
+			ok(worth(reward) > last, "it grows"); last = worth(reward)
+			local pictures = (if reward.money > 0 then 1 else 0) + (if reward.item then 1 else 0)
+			for id in reward.supplies or {} do
+				ok((Shop.get(id) :: any).section == "Supplies" and not Shop.Waiting[id], id); pictures += 1
+			end
+			eq(pictures, if number == 7 then 2 else 1)
 		end
 		last = 0
 		for _, parcel in TimeCard.Parcels do
-			ok(parcel.reward.money > last and parcel.need <= 120); last = parcel.reward.money
+			ok(worth(parcel.reward) > last and parcel.need <= 120); last = worth(parcel.reward)
+			ok((parcel.reward.money > 0) ~= (parcel.reward.supplies ~= nil), "one picture")
 			for id in parcel.reward.supplies or {} do
 				ok((Shop.get(id) :: any).section == "Supplies" and not Shop.Waiting[id], id)
 			end
@@ -63,10 +69,10 @@ return function(theatre: any, run: any, server: any, common: any): string
 		eq(#TimeCard.Parcels, 8)
 		for full, id in TimeCard.Gifts do
 			local item: any = Shop.get(id)
-			eq(item.earned, "Clock"); ok(not Shop.Waiting[id], id); eq(TimeCard.stamp(7, full - 1).items[1], id)
+			eq(item.earned, "Clock"); ok(not Shop.Waiting[id], id); eq(TimeCard.stamp(7, full - 1).item, id)
 			eq(Shop.refuse(Shop.fill({}) :: any, 1e9, id, 0), "Earned")
 		end
-		eq(TimeCard.stamp(7, #TimeCard.Gifts).items, nil); eq(TimeCard.stamp(7, #TimeCard.Gifts).supplies.Doughnuts, 2)
+		eq(TimeCard.stamp(7, #TimeCard.Gifts).item, nil); eq(TimeCard.stamp(7, #TimeCard.Gifts).supplies.Doughnuts, 2)
 	end)
 	test("half an hour a day is about a fifth of the money", function()
 		local card = 0
@@ -109,7 +115,7 @@ return function(theatre: any, run: any, server: any, common: any): string
 	test("a parcel opens at its minute, once, and unopened ones come by themselves", function()
 		local state = TimeCard.clean(nil)
 		TimeCard.put(state, 5, "a", 299.9); eq(select(2, TimeCard.parcel(state, 5, 1)), "TooSoon")
-		TimeCard.put(state, 5, "a", 1200); eq(TimeCard.parcel(state, 5, 1).money, 15); eq(select(2, TimeCard.parcel(state, 5, 1)), "Opened"); eq(TimeCard.parcel(state, 5, 3).money, 30)
+		TimeCard.put(state, 5, "a", 1200); eq(TimeCard.parcel(state, 5, 1).money, 15); eq(select(2, TimeCard.parcel(state, 5, 1)), "Opened"); eq(TimeCard.parcel(state, 5, 3).supplies.Batteries, 1)
 		for _, bad in { 0, 9, 1.5, "1", 0 / 0 } :: { any } do
 			eq(select(2, TimeCard.parcel(state, 5, bad)), "Failed")
 		end
@@ -119,7 +125,7 @@ return function(theatre: any, run: any, server: any, common: any): string
 		eq(view.parcels[1].state, "open"); eq(view.parcels[2].state, "ready"); eq(view.parcels[4].state, "wait"); eq(view.parcels[4].need, 1800); eq(view.played, 1200)
 		eq(select(2, TimeCard.parcel(state, 6, 2)), "TooSoon")
 		local _, late = TimeCard.put(state, 6, "a", 1)
-		eq(#late, 1); eq(late[1].money, 20); eq(#state.open, 0); eq(TimeCard.view(state, 6).parcels[1].state, "wait")
+		eq(#late, 1); eq(late[1].money, 25); eq(#state.open, 0); eq(TimeCard.view(state, 6).parcels[1].state, "wait")
 	end)
 	test("nonsense in a save becomes an empty card", function()
 		for _, bad in { 5, "x", { at = "x", full = 0 / 0, time = 3, open = { 1, 1, 99, "x" }, ticket = {} }, { at = 99, time = { a = -5 } } } :: { any } do
@@ -186,11 +192,11 @@ return function(theatre: any, run: any, server: any, common: any): string
 	test("the button knows at once: a stamp, then every parcel at its minute", function()
 		local here = open(3600)
 		local ann = here.join(1, "Ann"); here.run(3)
-		eq(ann:GetAttribute("ClockReady"), 1)
+		eq(ann:GetAttribute("ClockReady"), 1); eq(ann:GetAttribute("ClockPunch"), true)
 		local next = ann:GetAttribute("ClockNext")
 		ok(math.abs(next - here.workspace:GetServerTimeNow() - 297) < 3, `{next}`)
 		local answer = here.ask(ann, "Punch")
-		eq(answer.ok, true); eq(answer.reward.money, 40); eq(answer.clock.card.at, 1); eq(answer.clock.card.stamped, true); eq(ann:GetAttribute("ClockReady"), 0)
+		eq(answer.ok, true); eq(answer.reward.money, 50); eq(ann:GetAttribute("ClockPunch"), nil); eq(answer.clock.card.at, 1); eq(answer.clock.card.stamped, true); eq(ann:GetAttribute("ClockReady"), 0)
 		eq(here.ask(ann, "Punch").reason, "Stamped"); eq(here.ask(ann, "Parcel", 1).reason, "TooSoon")
 		here.walk(ann, 280)
 		eq(ann:GetAttribute("ClockReady"), 0); ok(math.abs(ann:GetAttribute("ClockNext") - next) < 3, "the countdown stays")
@@ -199,8 +205,8 @@ return function(theatre: any, run: any, server: any, common: any): string
 		eq(saved(here).clock.time ~= nil, true) -- saved because something got ready
 		answer = here.ask(ann, "Parcel", 1)
 		eq(answer.ok, true); eq(answer.reward.money, 15); eq(answer.clock.parcels[1].state, "open"); eq(here.ask(ann, "Parcel", 1).reason, "Opened")
-		eq(ann:GetAttribute("ClockReady"), 0); eq(saved(here).stats.stamps, 1); eq(saved(here).stats.parcels, 1); eq(saved(here).extra, 55); eq(saved(here).xp, 30)
-		eq(here.Perks.view(ann).cash, 55); eq(#here.errors, 0)
+		eq(ann:GetAttribute("ClockReady"), 0); eq(saved(here).stats.stamps, 1); eq(saved(here).stats.parcels, 1); eq(saved(here).extra, 65); eq(saved(here).xp, 30)
+		eq(here.Perks.view(ann).cash, 65); eq(#here.errors, 0)
 		eq(saved(here).fresh, nil) -- the clock shows it itself
 		local names = {}
 		for _, event in here.events do
@@ -232,7 +238,7 @@ return function(theatre: any, run: any, server: any, common: any): string
 			local answer = here.ask(ann, table.unpack(ask))
 			eq(lost, true); eq(answer.ok, true); ok(answer.reward.money > 0)
 		end
-		eq(saved(here).extra, 55); eq(saved(here).stats.stamps, 1); eq(saved(here).stats.parcels, 1)
+		eq(saved(here).extra, 65); eq(saved(here).stats.stamps, 1); eq(saved(here).stats.parcels, 1)
 	end)
 	test("nothing is given when the store is down", function()
 		local here = open(3600)
@@ -256,14 +262,14 @@ return function(theatre: any, run: any, server: any, common: any): string
 		local b = two.join(1, "Ann"); two.walk(b, 20)
 		eq(one.ask(a, "Punch").ok, true); eq(two.ask(b, "Punch").reason, "Stamped"); eq(one.ask(a, "Parcel", 1).ok, true)
 		two.run(3)
-		eq(two.ask(b, "Parcel", 1).reason, "Opened"); eq(saved(one).extra, 55)
+		eq(two.ask(b, "Parcel", 1).reason, "Opened"); eq(saved(one).extra, 65)
 	end)
 	test("somebody asleep stands still until they do something", function()
 		local here = open(3600)
 		local ann = here.join(1, "Ann"); here.walk(ann, 60)
 		here.run(3000)
 		local answer = here.ask(ann, "Clock")
-		ok(answer.played >= 350 and answer.played <= 370, `{answer.played}`); eq(ann:GetAttribute("ClockNext"), nil); eq(answer.left > 0, true)
+		ok(answer.played >= 350 and answer.played <= 370, `{answer.played}`); ok(math.abs(ann:GetAttribute("ClockNext") - here.workspace:GetServerTimeNow() - (600 - answer.played)) <= 4, "the countdown stands still"); eq(answer.left > 0, true)
 		here.ask(ann, "Clock"); here.run(60)
 		ok(here.ask(ann, "Clock").played <= 370, "a screen that asks is no press")
 		here.ask(ann, "Page", "General"); here.run(60)
@@ -296,8 +302,8 @@ return function(theatre: any, run: any, server: any, common: any): string
 		here.walk(ann, 100)
 		local clock = here.ask(ann, "Clock")
 		ok(clock.played >= 60 and clock.played <= 100, `{clock.played}`); eq(clock.card.stamped, false); eq(clock.card.at, 1)
-		eq(saved(here).extra, 55); eq(saved(here).stats.parcels, 1); eq(saved(here).fresh.money, 15) -- the stamp, and the parcel nobody opened
-		eq(ann:GetAttribute("ClockReady"), 1); eq(here.ask(ann, "Punch").reward.money, 50); eq(saved(here).supplies.Batteries, 1)
+		eq(saved(here).extra, 65); eq(saved(here).stats.parcels, 1); eq(saved(here).fresh.money, 15) -- the stamp, and the parcel nobody opened
+		eq(ann:GetAttribute("ClockReady"), 1); eq(ann:GetAttribute("ClockPunch"), true); eq(here.ask(ann, "Punch").reward.supplies.Batteries, 2); eq(saved(here).supplies.Batteries, 2)
 	end)
 	test("a run over midnight brings both days", function()
 		local here = open(3600)
@@ -306,22 +312,22 @@ return function(theatre: any, run: any, server: any, common: any): string
 			here.Profile.finish(1, "r", { depth = 1, contracts = 1, objectives = 1, value = 0, won = true, career = { xp = 0, clock = { [tostring(day)] = 60, [tostring(day - 1)] = 650 } } })
 			here.Profile.finish(1, "q", { depth = 1, contracts = 1, objectives = 1, value = 0, won = true, career = { xp = 0, clock = { [tostring(day - 1)] = 9000, x = 5 } } }) -- too late
 		end)
-		eq(saved(here).extra, 35); eq(TimeCard.played(TimeCard.clean(saved(here).clock), day), 60)
+		eq(saved(here).extra, 40); eq(TimeCard.played(TimeCard.clean(saved(here).clock), day), 60)
 	end)
 	test("a full shelf pays money, a new level is news, and seven days fill the card", function()
 		local here = open(3600)
-		here.stores.Profiles = { User_1 = { xp = 40, supplies = { Batteries = 9 }, clock = { at = 1, day = 5, full = 0 } } }
+		here.stores.Profiles = { User_1 = { xp = 40, supplies = { Batteries = 8 }, clock = { at = 1, day = 5, full = 0 } } }
 		local ann = here.join(1, "Ann"); here.run(3)
 		local answer = here.ask(ann, "Punch")
-		eq(answer.reward.money, 50); eq(answer.instead, 30); eq(saved(here).rewarded, 2); eq(saved(here).fresh.xp, 40); eq(saved(here).fresh.money, Levels.reward(2).money)
-		eq(saved(here).extra, 80 + Levels.reward(2).money)
+		eq(answer.reward.money, 0); eq(answer.instead, 30); eq(saved(here).supplies.Batteries, 9); eq(saved(here).rewarded, 2); eq(saved(here).fresh.xp, 40); eq(saved(here).fresh.money, Levels.reward(2).money)
+		eq(saved(here).extra, 30 + Levels.reward(2).money)
 		here.stores.Profiles.User_1.clock.at, here.stores.Profiles.User_1.clock.day = 6, 5
 		here.play(function()
 			here.Perks.refresh(ann)
 		end)
 		here.run(5)
 		answer = here.ask(ann, "Punch")
-		eq(answer.reward.items[1], "GlowClock"); eq(saved(here).owned.GlowClock, 1); eq(answer.clock.card.full, 1); eq(answer.clock.card.at, 7)
+		eq(answer.reward.item, "GlowClock"); eq(saved(here).owned.GlowClock, 1); eq(answer.clock.card.full, 1); eq(answer.clock.card.at, 7)
 	end)
 	test("the server falls over: at most ten minutes are lost", function()
 		local here = open(3600)
@@ -331,7 +337,7 @@ return function(theatre: any, run: any, server: any, common: any): string
 	end)
 	test("the card may be switched off", function()
 		local Settings = require(common.shared.Settings)
-		eq(Settings.all({}).Clock, true); eq(Settings.clean("Clock", false), false)
+		eq(Settings.all({}).ClockCard, true); eq(Settings.clean("ClockCard", false), false)
 	end)
 
 	return if #failed == 0 then `{passed} passed, 0 failed` else `{passed} passed, {#failed} failed\n` .. table.concat(failed, "\n")

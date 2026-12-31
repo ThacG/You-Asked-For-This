@@ -4,7 +4,7 @@
 -- Nothing is random and nothing can be bought. All balance is here, docs/plans/PROGRESSION.md explains it. Pure rules, no player, no clock.
 local TimeCard = {}
 
-export type Reward = { money: number, xp: number, supplies: { [string]: number }?, items: { string }? }
+export type Reward = { money: number, xp: number, supplies: { [string]: number }?, item: string? }
 -- Saved in the profile. at: stamps on this card. full: cards that were filled. day: of the last stamp. on: the day that the rest is about.
 -- time: seconds played on that day, by visit or run, so that the same message can come twice. open: parcels that were opened.
 -- ticket: the last press of a button, so that a lost answer does not give anything twice.
@@ -13,28 +13,28 @@ export type State = { at: number, full: number, day: number, on: number, time: {
 TimeCard.Size = 7
 TimeCard.Idle = 300 -- seconds without a step or a press after which time stands still
 TimeCard.Bonus, TimeCard.MostBonus = 0.1, 0.5 -- more money on the card for each full one before it, and the most
-TimeCard.Card = {
-	{ money = 40, xp = 20 },
-	{ money = 50, xp = 25, supplies = { Batteries = 1 } },
-	{ money = 60, xp = 30 },
-	{ money = 80, xp = 35, supplies = { EnergyBar = 1 } },
-	{ money = 100, xp = 40 },
-	{ money = 130, xp = 50, supplies = { Biscuit = 1 } },
+TimeCard.Card = { -- one picture for each day: money or a supply. Only the last one has two.
+	{ money = 50, xp = 20 },
+	{ money = 0, xp = 25, supplies = { Batteries = 2 } },
+	{ money = 80, xp = 30 },
+	{ money = 0, xp = 35, supplies = { EnergyBar = 3 } },
+	{ money = 130, xp = 40 },
+	{ money = 0, xp = 50, supplies = { Biscuit = 3 } },
 	{ money = 200, xp = 80 }, -- and one of Gifts
 } :: { Reward }
 TimeCard.Gifts = { "GlowClock", "ClockTitle", "LampLunch", "TrailStamp", "ClockLegend" } -- day 7 of the first cards. After those:
-TimeCard.After = { Doughnuts = 2, WakeCall = 1 }
+TimeCard.After = { Doughnuts = 2 }
 
 export type Parcel = { need: number, reward: Reward } -- need: minutes
 TimeCard.Parcels = {
 	{ need = 5, reward = { money = 15, xp = 10 } },
-	{ need = 10, reward = { money = 20, xp = 10 } },
-	{ need = 20, reward = { money = 30, xp = 15, supplies = { Batteries = 1 } } },
-	{ need = 30, reward = { money = 40, xp = 20 } },
-	{ need = 45, reward = { money = 50, xp = 25, supplies = { EnergyBar = 1 } } },
-	{ need = 60, reward = { money = 60, xp = 30 } },
-	{ need = 90, reward = { money = 80, xp = 40, supplies = { Biscuit = 1 } } },
-	{ need = 120, reward = { money = 100, xp = 50, supplies = { Doughnuts = 1 } } },
+	{ need = 10, reward = { money = 25, xp = 10 } },
+	{ need = 20, reward = { money = 0, xp = 15, supplies = { Batteries = 1 } } },
+	{ need = 30, reward = { money = 50, xp = 20 } },
+	{ need = 45, reward = { money = 0, xp = 25, supplies = { EnergyBar = 2 } } },
+	{ need = 60, reward = { money = 80, xp = 30 } },
+	{ need = 90, reward = { money = 0, xp = 40, supplies = { Biscuit = 2 } } },
+	{ need = 120, reward = { money = 120, xp = 50 } },
 } :: { Parcel }
 
 local DAY, VISITS = 86400, 40
@@ -77,7 +77,7 @@ function TimeCard.stamp(number: number, full: number): Reward
 	if number == TimeCard.Size then
 		local gift = TimeCard.Gifts[full + 1]
 		if gift then
-			reward.items = { gift }
+			reward.item = gift
 		else
 			reward.supplies = TimeCard.After
 		end

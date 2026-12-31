@@ -42,7 +42,7 @@ Settings.List = {
 	switch("NoFlash", "Comfort", "Fewer flashes", "Lamps, lightning and cameras stop flashing.", false, "Both"),
 	percent("Shake", "Comfort", "Camera shake", "When something heavy walks by.", "Run"),
 	switch("Bob", "Comfort", "Head bob", "The view moves with every step.", true, "Run"),
-	switch("Clock", "Comfort", "Time clock", "Your card shows by itself once a day.", true, "Lobby"),
+	switch("ClockCard", "Comfort", "Time clock", "Your card shows by itself once a day.", true, "Lobby"),
 	choice("Text", "Comfort", "Text size", "Makes the panels and their words larger.", "Both", { { "Normal", "Normal" }, { "Large", "Large" }, { "Largest", "Largest" } }),
 	switch("Hints", "Comfort", "Tips", "Advice from head office while you work.", true, "Run"),
 

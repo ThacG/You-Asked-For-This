@@ -242,14 +242,16 @@ function Perks.awake(player: Player): boolean
 	return guests[player] ~= nil and Clock.awake(guests[player].watch)
 end
 
--- ClockReady and ClockNext, for the button in the lobby. Returns how many things wait.
+-- ClockReady, ClockNext and ClockPunch, for the button in the lobby. Returns how many things wait.
 local function chime(player: Player, guest: Guest): number
 	if where ~= "Lobby" or not guest.loaded then
 		return 0
 	end
-	local count, left = TimeCard.waiting(Clock.live(guest.profile.clock, guest.visit, guest.watch), Clock.day())
+	local state, today = Clock.live(guest.profile.clock, guest.visit, guest.watch), Clock.day()
+	local count, left = TimeCard.waiting(state, today)
+	set(player, "ClockPunch", if today > state.day then true else nil)
 	set(player, "ClockReady", count)
-	local at = if left and Clock.awake(guest.watch) then workspace:GetServerTimeNow() + left else nil -- it stands still while they are asleep
+	local at = if left then workspace:GetServerTimeNow() + left else nil -- moves on with the time while they are asleep
 	local old = player:GetAttribute("ClockNext")
 	if (at == nil) ~= (old == nil) or (at and old and math.abs(at - old) > 2) then
 		player:SetAttribute("ClockNext", at)

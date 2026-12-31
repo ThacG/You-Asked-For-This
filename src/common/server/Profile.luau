@@ -164,7 +164,7 @@ local function earn(now: Shop.Profile, reward: TimeCard.Reward): number
 		wake(now)
 	end
 	local before = now.extra
-	give(now, { items = {}, money = 0 }, reward.items, reward.supplies, reward.money)
+	give(now, { items = {}, money = 0 }, if reward.item then { reward.item } else nil, reward.supplies, reward.money)
 	local instead = now.extra - before - reward.money
 	local xp = (now.xp or 0) + reward.xp
 	if Levels.steps(xp) > now.rewarded then

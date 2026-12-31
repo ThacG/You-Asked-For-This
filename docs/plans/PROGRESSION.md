@@ -76,25 +76,23 @@ Place, monster, objective, thing, problem and seed follow from the date in UTC, 
 
 | Stamp | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Money | $40 | $50 | $60 | $80 | $100 | $130 | $200 |
+| Reward | $50 | 2 batteries | $80 | 3 energy bars | $130 | 3 biscuits | $200 and a gift |
 | Experience | 20 | 25 | 30 | 35 | 40 | 50 | 80 |
-| With it | | Batteries | | Energy bar | | Biscuit | A gift |
 
 - Each full card adds 10% money to the stamps after it, up to 50%.
-- Gifts of the first five cards: morning lamps, title Clocked In, lunch break light, ink stamp trail, title Part of the Furniture. After that two boxes of doughnuts and a wake-up call. They only come from here.
+- Gifts of the first five cards: morning lamps, title Clocked In, lunch break light, ink stamp trail, title Part of the Furniture. After that two boxes of doughnuts. They only come from here.
 
 **Overtime:** eight parcels for the time played on this day, lobby and runs together.
 
 | Minutes | 5 | 10 | 20 | 30 | 45 | 60 | 90 | 120 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Money | $15 | $20 | $30 | $40 | $50 | $60 | $80 | $100 |
+| Reward | $15 | $25 | Batteries | $50 | 2 energy bars | $80 | 2 biscuits | $120 |
 | Experience | 10 | 10 | 15 | 20 | 25 | 30 | 40 | 50 |
-| With it | | | Batteries | | Energy bar | | Biscuit | Doughnuts |
 
 - Time stands still after five minutes without a step or a press. Asking for `Clock`, `Mine` or `Daily` is no press, because a screen may do that by itself.
 - The time of a run counts when the run is over, each part for the day it was played on.
 - A parcel that was ready and not opened is handed over on the next day they play, with the first stamp or save, so nobody has to hurry. It then stands in `career.fresh`.
-- Half an hour a day brings about $245 with supplies at shop price, an estimated 21% of everything somebody gets in a day. The other $890 are a guess from the pay table: $600 from runs, the contract of the day, levels and the index. Measure it with real players.
+- Half an hour a day brings about $228 with supplies at shop price, an estimated 20% of everything somebody gets in a day. The other $890 are a guess from the pay table: $600 from runs, the contract of the day, levels and the index. Measure it with real players.
 
 **Saving:** `profile.clock`, one change for each press together with the reward. Time is kept by visit and by run, so a second delivery counts nothing. It is saved when a parcel gets ready, when a day ends, every ten minutes and on leaving.
 
@@ -126,9 +124,9 @@ Place, monster, objective, thing, problem and seed follow from the date in UTC, 
 
 - `ReplicatedStorage.Office.News` also sends `"Career", career` whenever something changed.
 - Player attributes in both places: `Level`, `Stars`, `Rank` (id in Levels.Ranks). In the lobby also `Shown`, a JSON list of `{ s, k, v, m? }`: what stands in their office, for everybody to see.
-- For the button of the time clock, in the lobby only: `ClockReady`, how many stamps and parcels can be taken now, and `ClockNext`, the server time (`workspace:GetServerTimeNow()`) at which the next parcel is ready. It is nil after the last one, and while they are asleep.
-- `reward = { money, xp, supplies = { [id] = count }?, items = { id }? }`. `instead`: money that came on top because a supply had no room on the shelf. `clock`: the same as the answer of `"Clock"`, also when it was refused.
-- Setting `Clock`, attribute `SetClock`: whether the card shows by itself once a day.
+- For the button of the time clock, in the lobby only: `ClockReady`, how many stamps and parcels can be taken now, and `ClockNext`, the server time (`workspace:GetServerTimeNow()`) at which the next parcel is ready. It is nil after the last one, and moves on with the time while they are asleep. `ClockPunch` is true while the stamp of today waits.
+- `reward = { money, xp, supplies = { [id] = count }?, item = id? }`, one picture each: money is 0 when it is a supply, and only stamp 7 has two. `instead`: money that came on top because a supply had no room on the shelf. `clock`: the same as the answer of `"Clock"`, also when it was refused.
+- Setting `ClockCard`, attribute `SetClockCard`: whether the card shows by itself once a day.
 - Selling stays on `ReplicatedStorage.Stall`: `"Sell", numbers`, now up to 5,000. `"Open"` and `"Sold"` send only the 60 newest things and as a last argument how many there are.
 - `Office.Boards`: rows of `Find` have `item = { k, v, m? }`. New boards: `Daily` (today) and `DailyBefore` (yesterday).
 - Hosting a contract of the day: a fourth argument, `RoomState.Request:FireServer("Create", max, access, true)`. The state of the pad then has the attribute `Daily`. The server takes the date itself.
