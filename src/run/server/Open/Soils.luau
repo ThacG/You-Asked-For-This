@@ -46,6 +46,9 @@ Soils.List = {
 	Toffee = { slot = 25, base = Enum.Material.Mud, variant = "Toffee", plain = Enum.Material.Ground, color = "C2853A", tint = "FFFFFF" },
 	PinkSugar = { slot = 26, base = Enum.Material.Salt, variant = "PinkSugar", plain = Enum.Material.Sand, color = "F0B4CC", tint = "FFFFFF" },
 	ChocolateBed = { slot = 27, base = Enum.Material.Ground, variant = "ChocolateBed", plain = Enum.Material.Ground, color = "4A2814", tint = "FFFFFF" },
+	SeaSand = { slot = 57, base = Enum.Material.Sand, variant = "SeaSand", plain = Enum.Material.Sand, color = "C9C4A0", tint = "FFFFFF" },
+	ReefRock = { slot = 58, base = Enum.Material.Rock, variant = "ReefRock", plain = Enum.Material.Rock, color = "6E7E86", tint = "FFFFFF" },
+	SeaDeep = { slot = 59, base = Enum.Material.Mud, variant = "SeaDeep", plain = Enum.Material.Mud, color = "1E3A4A", tint = "FFFFFF" },
 	AshGround = { slot = 60, base = Enum.Material.Basalt, variant = "AshGround", plain = Enum.Material.Basalt, color = "5A4C4A", tint = "FFFFFF" },
 	BasaltStep = { slot = 61, base = Enum.Material.Slate, variant = "BasaltStep", plain = Enum.Material.Slate, color = "7A6A66", tint = "FFFFFF" },
 	CinderTrack = { slot = 62, base = Enum.Material.Pebble, variant = "CinderTrack", plain = Enum.Material.Ground, color = "8A6450", tint = "FFFFFF" },
@@ -65,6 +68,7 @@ Soils.Land = {
 	Castle = { rest = "CastleYard", bare = true, zones = { Entrance = "Moss", Bank = "Moss", Keep = "CastlePaving", Market = "CastlePaving", Forge = "CastlePaving" }, path = "CastlePaving", edge = "Moss", water = "Stream" },
 	City = { rest = "Courtyard", zones = { Entrance = "TownSquare", Fountain = "TownSquare", Cinema = "TownSquare" }, path = "TownSquare", edge = "Courtyard" }, -- the streets are parts, see Maps/Streets
 	Cavern = { rest = "CaveRock", zones = { Flow = "Flowstone" }, path = "Stream", edge = "CaveRock" }, -- walls and roof, see Maps/Rock
+	Underwater = { rest = "SeaSand", bare = true, zones = { Coral = "ReefRock", Temple = "ReefRock", Office = "ReefRock", Clams = "SeaSand" }, path = "ReefRock", edge = "SeaDeep" },
 	Volcano = { rest = "AshGround", zones = { Steps = "BasaltStep", Heads = "BasaltStep", Pumps = "CinderTrack", Rails = "CinderTrack", Entrance = "CinderTrack" }, path = "CinderTrack", edge = "AshGround", bare = true },
 } :: { [string]: { rest: string, zones: { [string]: string }, path: string, edge: string, water: string?, bare: boolean? } }
 

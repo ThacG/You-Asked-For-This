@@ -312,6 +312,10 @@ RunText.Notices = {
 	CakeLit = { "BLOW!", "All eight, before they light again.", "info" },
 	CakeOpen = { "MAKE A WISH", "The cake opens.", "good" },
 	CakeRelit = { "THEY ARE BACK", "Those candles are stubborn.", "info" },
+	-- Under water, see DeepActs
+	DeepTurtle = { "TURTLE TAXI", "Off to the nearest bell. Your hand is empty.", "info" },
+	DeepLow = { "AIR IS LOW", "Find a bell, a vent, a dome or a friend.", "danger" },
+	DeepSong = { "WHALE SONG", "Everybody is full of air again.", "good" },
 	-- The volcano, see VolcanoActs
 	LavaWarn = { "THE GROUND GLOWS", "The lava is coming. Get one step up.", "danger" },
 	LavaHop = { "HOT FEET", "Your trousers are smoking.", "danger" },
@@ -661,6 +665,7 @@ RunText.PlaceTips = {
 	Circus = { "Climb into a cannon. It fires you far away.", "Land on a monster and it sees stars.", "Rings on the ground show where you land.", "The carousel turns whoever is on it.", "Two caravans have a mint door. Safe inside." },
 	Castle = { "Catapults throw your loot to the capsule.", "It lands loudly. Somebody will come.", "The gate creaks before it drops. Run!", "A lever by the gate opens it, on both sides.", "Gate shut? There is a hole in the wall.", "The moat slows you down. Use the bridge." },
 	Candyland = { "The chocolate carries all of it home.", "Jelly throws you high. Nobody gets hurt.", "Stuck in caramel? A friend can pull: E.", "A gumball: eight seconds of running.", "Two on a wafer bridge. Never three." },
+	Underwater = { "Keep one eye on your bubbles.", "Diving bells and both domes give air.", "Stand close to share your air.", "Nobody sees you deep in the kelp.", "Vents blow a column of air. Stand in it." },
 	Volcano = { "The lava climbs with the clock.", "The best things lie at the bottom.", "Turn a pump: the lava waits a while.", "Tip a barrel into a stream to cross it.", "Steam vents lift you one step up.", "The lift takes two, or one heavy thing." },
 	Arctic = { "Stand still and you freeze. Find a fire.", "Two close together stay warm.", "Below 30 warmth, the screen ices over.", "Walk on the lake. Running cracks it.", "Break a friend out of the ice: hold E.", "Cocoa at the workshop. One cup each." },
 	Desert = { "Dig where a spade stands. Or do not.", "Digging is loud. Listen while you dig.", "Storm coming? Hide in a safe building.", "A storm uncovers new things to dig up.", "The pyramid has a door. Push the golden hand.", "Crooked stones on a bridge? Step over them." },

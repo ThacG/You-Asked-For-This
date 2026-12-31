@@ -147,6 +147,13 @@ function Corn.maze(random: Random): { { boolean } }
 	return grid
 end
 
+-- No more than this many of the kelp.
+function Corn.cut(list: { Block }, most: number)
+	while #list > most do
+		table.remove(list)
+	end
+end
+
 -- Fills the zones that grow it. rooms: with kind and box. closed: where none may stand, as rectangles, things: what stands there already.
 function Corn.lay(random: Random, rooms: { any }, things: { any }, closed: { Rect }): Corn
 	local list: { Block } = {}
@@ -188,6 +195,20 @@ function Corn.lay(random: Random, rooms: { any }, things: { any }, closed: { Rec
 			end
 		end
 	end
+	for _, room in rooms do -- a kelp forest: six to a square, with lanes between them
+		if room.kind == "Kelp" then
+			for sx = -(room.w - 1) / 2, (room.w - 1) / 2 do
+				for sz = -(room.h - 1) / 2, (room.h - 1) / 2 do
+					for _, x in { -10, 10 } do
+						for _, z in { -13.3, 0, 13.3 } do
+							add(room.box.x + sx * 40 + x, room.box.z + sz * 40 + z, room.id)
+						end
+					end
+				end
+			end
+		end
+	end
+	Corn.cut(list, 120)
 	return Corn.new(list)
 end
 

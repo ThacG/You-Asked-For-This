@@ -13,7 +13,7 @@ export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: n
 local STAND = 3 -- how far in front of it people stand
 
 -- Places whose special thing is a piece of furniture, and what it becomes.
-local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "StarCannon", "Cannon" }, Siege = { "BigCatapult", "Catapult" }, Cold = { "SnowBrazier", "Brazier" }, Sugar = { "GumballMachine", "Gumball" }, Dig = { "DigMound", "Dig" }, Trades = { "OfferingStone", "Trade" }, Traffic = { "CallBox", "Taxi" }, Lava = { "LavaPump", "Pump" } } :: { [string]: { string } }
+local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "StarCannon", "Cannon" }, Siege = { "BigCatapult", "Catapult" }, Cold = { "SnowBrazier", "Brazier" }, Sugar = { "GumballMachine", "Gumball" }, Dig = { "DigMound", "Dig" }, Trades = { "OfferingStone", "Trade" }, Traffic = { "CallBox", "Taxi" }, Lava = { "LavaPump", "Pump" }, Air = { "DivingBell", "Bell" } } :: { [string]: { string } }
 
 -- Is a place about this piece? Then nothing else may take its spot.
 function Gadgets.special(kind: string): boolean
@@ -132,7 +132,7 @@ local function side(plan: any, layout: any, foot: { [number]: number }, thing: a
 		local x, z = thing.x + outX * thing.w / 2, thing.z + outZ * thing.d / 2
 		local box = plan.rooms[thing.room].box
 		local inside = math.abs(x + outX * STAND - box.x) < box.w / 2 and math.abs(z + outZ * STAND - box.z) < box.d / 2
-		if (inside or (only ~= "Fires" and only ~= "Tide" and only ~= "Siege" and only ~= "Cold" and only ~= "Cannons" and only ~= "Lava")) and reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
+		if (inside or (only ~= "Fires" and only ~= "Tide" and only ~= "Siege" and only ~= "Cold" and only ~= "Cannons" and only ~= "Lava" and only ~= "Air")) and reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
 			return { x = x, z = z, outX = outX, outZ = outZ }
 		end
 	end

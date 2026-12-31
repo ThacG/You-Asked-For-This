@@ -1,0 +1,663 @@
+{
+ "SunkenShip": {
+  "size": [
+   34.0,
+   64.0,
+   40.0
+  ],
+  "solid": [
+   [
+    -16,
+    -17,
+    9,
+    2,
+    30,
+    18
+   ],
+   [
+    16,
+    -17,
+    9,
+    2,
+    30,
+    18
+   ],
+   [
+    -16,
+    25,
+    9,
+    2,
+    14,
+    18
+   ],
+   [
+    16,
+    25,
+    9,
+    2,
+    14,
+    18
+   ],
+   [
+    -16,
+    8,
+    15,
+    2,
+    20,
+    6
+   ],
+   [
+    16,
+    8,
+    15,
+    2,
+    20,
+    6
+   ],
+   [
+    0,
+    -31,
+    9,
+    30,
+    2,
+    18
+   ],
+   [
+    0,
+    0,
+    -0.1,
+    30,
+    60,
+    0.2
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "5E5248",
+  "limit": 20000,
+  "hides": false
+ },
+ "ShipStern": {
+  "size": [
+   34.0,
+   34.0,
+   32.0
+  ],
+  "solid": [
+   [
+    -16,
+    0,
+    9,
+    2,
+    34,
+    18
+   ],
+   [
+    16,
+    0,
+    9,
+    2,
+    34,
+    18
+   ],
+   [
+    0,
+    16,
+    9,
+    30,
+    2,
+    18
+   ],
+   [
+    0,
+    0,
+    -0.1,
+    30,
+    30,
+    0.2
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "6A5A4C",
+  "limit": 8000,
+  "hides": false
+ },
+ "SeaDome": {
+  "size": [
+   42.0,
+   42.0,
+   24.0
+  ],
+  "solid": [
+   [
+    -19,
+    0,
+    9,
+    2,
+    38,
+    18
+   ],
+   [
+    19,
+    0,
+    9,
+    2,
+    38,
+    18
+   ],
+   [
+    0,
+    18,
+    9,
+    36,
+    2,
+    18
+   ],
+   [
+    -11,
+    -18,
+    9,
+    16,
+    2,
+    18
+   ],
+   [
+    11,
+    -18,
+    9,
+    16,
+    2,
+    18
+   ],
+   [
+    0,
+    -18,
+    13.25,
+    6,
+    2,
+    9.5
+   ],
+   [
+    0,
+    0,
+    19,
+    42,
+    42,
+    2
+   ],
+   [
+    0,
+    0,
+    22,
+    30,
+    30,
+    4
+   ],
+   [
+    0,
+    0,
+    -0.1,
+    36,
+    34,
+    0.2
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "7FA8B8",
+  "limit": 8000,
+  "hides": true,
+  "square": true
+ },
+ "DivingBell": {
+  "size": [
+   9.0,
+   9.0,
+   14.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    6,
+    7,
+    7,
+    6
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "C89A48",
+  "limit": 3000,
+  "hides": false
+ },
+ "KelpBlock": {
+  "size": [
+   10.0,
+   10.0,
+   14.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Plant",
+  "colour": "3E8A5A",
+  "limit": 1500,
+  "hides": false
+ },
+ "CoralFan": {
+  "size": [
+   12.0,
+   4.0,
+   11.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    5.5,
+    10,
+    1.6,
+    11
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Plastic",
+  "colour": "E86A8C",
+  "limit": 1500,
+  "hides": false
+ },
+ "CoralTubes": {
+  "size": [
+   9.0,
+   9.0,
+   10.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    5,
+    7,
+    7,
+    10
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Plastic",
+  "colour": "F29A4A",
+  "limit": 1500,
+  "hides": false
+ },
+ "CoralArch": {
+  "size": [
+   26.0,
+   8.0,
+   20.0
+  ],
+  "solid": [
+   [
+    -10,
+    0,
+    7,
+    6,
+    8,
+    14
+   ],
+   [
+    10,
+    0,
+    7,
+    6,
+    8,
+    14
+   ],
+   [
+    0,
+    0,
+    17,
+    26,
+    8,
+    6
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Rock",
+  "colour": "C86AA8",
+  "limit": 8000,
+  "hides": false
+ },
+ "GiantClam": {
+  "size": [
+   12.0,
+   9.0,
+   8.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.5,
+    10,
+    8,
+    5
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Rock",
+  "colour": "B8C8D8",
+  "limit": 3000,
+  "hides": false,
+  "moving": [
+   {
+    "name": "Lid",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "TempleGate": {
+  "size": [
+   30.0,
+   14.0,
+   26.0
+  ],
+  "solid": [
+   [
+    -11,
+    0,
+    9,
+    8,
+    10,
+    18
+   ],
+   [
+    11,
+    0,
+    9,
+    8,
+    10,
+    18
+   ],
+   [
+    0,
+    0,
+    22,
+    30,
+    12,
+    8
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "9AB0A0",
+  "limit": 8000,
+  "hides": false
+ },
+ "TempleColumn": {
+  "size": [
+   6.0,
+   6.0,
+   18.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    9,
+    4.5,
+    4.5,
+    18
+   ]
+  ],
+  "weight": "Tall",
+  "material": "Stone",
+  "colour": "A8BCAC",
+  "limit": 1500,
+  "hides": false
+ },
+ "BubbleVent": {
+  "size": [
+   8.0,
+   8.0,
+   5.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    0.6,
+    3,
+    3,
+    1.2
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Rock",
+  "colour": "6A7A78",
+  "limit": 1500,
+  "hides": false
+ },
+ "WhaleBones": {
+  "size": [
+   40.0,
+   18.0,
+   18.0
+  ],
+  "solid": [
+   [
+    -16,
+    -6,
+    6,
+    3,
+    3,
+    12
+   ],
+   [
+    -16,
+    6,
+    6,
+    3,
+    3,
+    12
+   ],
+   [
+    16,
+    -6,
+    6,
+    3,
+    3,
+    12
+   ],
+   [
+    16,
+    6,
+    6,
+    3,
+    3,
+    12
+   ],
+   [
+    0,
+    0,
+    16,
+    34,
+    16,
+    3
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "E8E0C8",
+  "limit": 8000,
+  "hides": false
+ },
+ "Anchor": {
+  "size": [
+   12.0,
+   4.0,
+   15.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2,
+    12,
+    3,
+    4
+   ],
+   [
+    0,
+    0,
+    9,
+    2,
+    2,
+    11
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Metal",
+  "colour": "4A5258",
+  "limit": 1500,
+  "hides": false
+ },
+ "TreasureCrate": {
+  "size": [
+   6.0,
+   5.0,
+   5.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.5,
+    6,
+    5,
+    5
+   ]
+  ],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "A87A48",
+  "limit": 800,
+  "hides": false
+ },
+ "DiverLamp": {
+  "size": [
+   3.0,
+   3.0,
+   10.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    5,
+    1.6,
+    1.6,
+    10
+   ]
+  ],
+  "weight": "Tall",
+  "material": "Metal",
+  "colour": "E8B030",
+  "limit": 800,
+  "hides": false
+ },
+ "SeaRock": {
+  "size": [
+   16.0,
+   14.0,
+   12.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    6,
+    14,
+    12,
+    12
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Rock",
+  "colour": "5A6A70",
+  "limit": 1500,
+  "hides": false
+ },
+ "ReefShelf": {
+  "size": [
+   24.0,
+   16.0,
+   10.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    5,
+    22,
+    14,
+    10
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Rock",
+  "colour": "7A6A78",
+  "limit": 3000,
+  "hides": false
+ },
+ "SeaTurtle": {
+  "size": [
+   9.0,
+   10.0,
+   4.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Plastic",
+  "colour": "4E9A6A",
+  "limit": 3000,
+  "hides": false,
+  "moving": [
+   {
+    "name": "FlipperL",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "turn": 0
+   },
+   {
+    "name": "FlipperR",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "FindWhale": {
+  "size": [
+   60.0,
+   18.0,
+   16.0
+  ],
+  "solid": [],
+  "weight": "Fixed",
+  "material": "Plastic",
+  "colour": "4A6A8A",
+  "limit": 8000,
+  "hides": false
+ }
+}

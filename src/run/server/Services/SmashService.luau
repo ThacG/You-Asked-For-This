@@ -612,7 +612,7 @@ end
 function SmashService.Mow(x: number, z: number, radius: number): number
 	local now = scene
 	local corn = now and now.map.plan.corn
-	if not now or not corn then
+	if not now or not corn or now.map.plan.land and now.map.plan.land.kelp then -- kelp stands up again behind anybody
 		return 0
 	end
 	local fell = Corn.mow(corn, x, z, radius)

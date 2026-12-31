@@ -12,6 +12,7 @@ local Body = require(script.Parent.Parent.Body)
 local Candy = require(game:GetService("ReplicatedStorage").Run.Candy)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
+local Deep = require(ReplicatedStorage.Run.Deep)
 local Finds = require(ReplicatedStorage.Run.Finds)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
@@ -32,7 +33,7 @@ FindService.Target = nil :: (() -> Vector3?)? -- set by ContractService: where t
 
 type Item = {
 	row: Finds.Find, act: { [string]: any }, at: any, part: BasePart, prompt: ProximityPrompt?, home: Instance?, stand: CFrame,
-	used: number, readyAt: number, met: boolean, gone: boolean, had: { [number]: boolean }, warm: number?, cake: Candy.Cake?, candles: { BasePart }?, lifted: { [Player]: number }?, player: Player?, playing: number?,
+	used: number, readyAt: number, met: boolean, gone: boolean, had: { [number]: boolean }, warm: number?, cake: Candy.Cake?, candles: { BasePart }?, lifted: { [Player]: number }?, player: Player?, playing: number?, passes: number?, passAt: number?,
 }
 type Scene = { map: any, ctx: any, reward: number, random: Random, items: { Item }, lookAt: number, seeUntil: number, hushUntil: number, hush: number }
 local scene: Scene?
@@ -247,6 +248,36 @@ function acts.Sneeze(now, item, player)
 	everybody("FindSneeze")
 end
 
+-- The clam of the deep: a hand in time gets the pearl, a late one is held for a moment. DeepActs holds them.
+function acts.Clam(now, item, player)
+	if not player then
+		return
+	end
+	local clock = workspace:GetServerTimeNow()
+	local what = Deep.clam(clock)
+	if what == "Pearl" then
+		acts.Chest(now, item, player)
+	elseif what == "Caught" then
+		item.readyAt = clock + Deep.ClamHeld
+		player:SetAttribute("Clammed", clock + Deep.ClamHeld)
+		did(item)
+		StateService.Tell(player, "FindClamHeld")
+	else
+		item.readyAt = clock + 1
+		StateService.Tell(player, "FindClamShut")
+	end
+end
+
+-- The whale: it passes once. DeepActs fills the air and moves what lies under its shadow.
+function acts.Whale(now, item)
+	now.map.folder:SetAttribute("SongX", item.at.x)
+	now.map.folder:SetAttribute("SongZ", item.at.z)
+	now.map.folder:SetAttribute("SongAt", now.map.place(Vector3.new(item.at.x, 0, item.at.z)).Position) -- where screens draw it
+	now.map.folder:SetAttribute("Song", workspace:GetServerTimeNow())
+	close(item)
+	everybody("Find" .. item.row.id)
+end
+
 -- The nest: a warm egg and a ring of twigs around it.
 local function nest(now: Scene, at: any)
 	local spot = now.map.place(Vector3.new(at.x, -0.1, at.z))
@@ -452,6 +483,9 @@ function FindService.Load(map: any, sheet: any)
 		if row.act == "Nest" then
 			nest(now, at)
 		end
+		if row.act == "Whale" then -- it is told about when it comes, not when somebody walks over the spot
+			item.met, item.passes = true, now.random:NextNumber(40, 100)
+		end
 	end
 	scene = now
 end
@@ -479,6 +513,12 @@ function FindService.Step(clock: number)
 	end
 	now.lookAt = clock + BEAT
 	for _, item in now.items do
+		if item.passes and not item.gone then
+			item.passAt = item.passAt or clock + item.passes
+			if clock >= item.passAt then
+				acts.Whale(now, item)
+			end
+		end
 		if item.playing and not item.gone then
 			play(item)
 		end

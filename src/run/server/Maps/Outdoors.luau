@@ -40,7 +40,7 @@ local ROUND = 0.8 -- and this far from its corners, which are never sharp
 local FILMS = { "MONDAY, PART 2", "THE LONG MEETING", "INBOX OF DOOM", "LUNCH: THE MOVIE", "STAPLER: ORIGINS" } -- what the cinema shows
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
 local HOLLOW = { BigIgloo = true } -- round inside, so its square boxes would stand in the room
-local PORCHES = { GingerHouse = 19, BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1, ResearchHut = 17.2 } :: { [string]: number } -- safe buildings whose door is further out
+local PORCHES = { GingerHouse = 19, BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1, ResearchHut = 17.2, SeaDome = 19.2 } :: { [string]: number } -- safe buildings whose door is further out
 local ICE, DARK = Color3.fromHex("8FC4DE"), Color3.fromHex("123450")
 local SHELF = Color3.fromHex("E8F0F6")
 
@@ -70,6 +70,9 @@ end
 local function rise(plan: Field.Plan, x: number, z: number, out: number): number
 	if (plan.shore and x * plan.shore.side >= plan.shore.line - 20) or (plan.volcano and z > Volcano.Back) then
 		return plan.height(x, z)
+	end
+	if plan.land.tide and z > plan.land.deep * 40 then -- the sea floor slopes down to a dark edge
+		return plan.height(x, z) - ease((z - plan.land.deep * 40) / 40) * (DEEP - 3)
 	end
 	return plan.height(x, z) * (1 - ease(out / 30)) + ease((out - 1) / 46) * (17 + math.noise(x / 52, z / 52, plan.seed % 97) * 20)
 end
@@ -543,7 +546,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		local rows, field = {} :: { Folder }, group("Corn")
 		local function grow(index: number)
 			local one, row = plan.corn.blocks[index], rows[index]
-			local kind = if plan.corn.down[index] then "CornStubble" else "CornBlock"
+			local kind = if plan.land.kelp then "KelpBlock" elseif plan.corn.down[index] then "CornStubble" else "CornBlock"
 			local at = place(Vector3.new(one.x, FEET - 0.35, one.z)) * CFrame.Angles(0, index % 4 * math.pi / 2, 0)
 			if ShopDress.Has(kind) then
 				ShopDress.Put(row, kind, at, nil, true)
@@ -565,6 +568,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			row.Name = "Row"
 			row:SetAttribute("At", place(Vector3.new(one.x, FEET, one.z)).Position)
 			row:SetAttribute("Flat", plan.corn.down[i] == true)
+			row:SetAttribute("Kelp", plan.land.kelp) -- swaying weed, never drawn as far corn
 			row.Parent = field
 			CollectionService:AddTag(row, "CornRow") -- clients shake it, see FarmController
 			rows[i] = row

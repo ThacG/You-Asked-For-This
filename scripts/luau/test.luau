@@ -363,7 +363,7 @@ end
 SUITES.finds = function()
 	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze))
 end
-for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland" } do -- the plans with everything rare in them
+for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland", "Underwater" } do -- the plans with everything rare in them
 	SUITES[`finds-{string.lower(place)}`] = function()
 		return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { place })
 	end
@@ -371,6 +371,9 @@ end
 
 SUITES["finds-volcano"] = function()
 	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { "Volcano" })
+end
+SUITES["places-underwater"] = function()
+	return load("tests/places.luau")({ "Underwater" }, load(field).of, load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
 end
 SUITES["places-volcano"] = function()
 	return load("tests/places.luau")({ "Volcano" }, load(field).of, load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
@@ -907,6 +910,9 @@ later("candyland", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
 later("volcano", function(test)
+	return test(node(RUN), node(SERVER), load(field), theatre)
+end)
+later("underwater", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
 later("city", function(test)

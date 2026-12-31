@@ -40,6 +40,8 @@ Places.List = {
 	-- It wants you to stop moving. The numbers of the cold and the ice are in shared/Cold. least: fire baskets. loud: the horn of the snowcat
 	Arctic = { only = "Cold", least = 10, rest = 1, loud = 260, hold = 600 },
 	-- The lava climbs with the clock. The numbers are in shared/Volcano. least: pumps, barrels and the lift together.
+	-- Air is what it is about. The numbers are in shared/Deep. least: diving bells.
+	Underwater = { only = "Air", least = 6, rest = 1 },
 	Volcano = { only = "Lava", least = 6, rest = 1, loud = 260, hold = 4 },
 } :: { [string]: Place }
 
