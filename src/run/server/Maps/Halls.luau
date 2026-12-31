@@ -243,6 +243,7 @@ function Build.Build(home: Instance, box: any, back: number, low: number, tools:
 					end
 				end
 			elseif piece.kind == "GuardTower" then
+				out.tower = mine
 				local light = mine:FindFirstChild("Lamp", true)
 				if light then
 					light.Parent = heap

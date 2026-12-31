@@ -87,7 +87,7 @@ Halls.List = {
 		name = "CELL BLOCK", landmark = "GuardTower", rule = "Search", pieces = prison(),
 		models = { "GuardTower", "CellFront", "CellInside", "CatwalkRail", "YardStair", "BarWindow", "MessTable", "WeightBench", "VisitBooth", "LaundryCart", "HornLamp", "TowerLever" },
 		-- the lamp of the tower comes off its front edge
-		fall = { kind = "TowerLamp", u = 0, v = 51, high = 30, drop = 30, reach = 8, crush = 3, w = 6, d = 6, lever = { 26, 7 }, what = "Lamp cable", action = "Cut it" },
+		fall = { kind = "TowerLamp", u = 0, v = 53, high = 30, drop = 30, reach = 8, crush = 3, w = 6, d = 6, lever = { 26, 7 }, what = "Lamp cable", action = "Cut it" },
 		-- the spot walks a circle round the tower: once round in period seconds, caught after dwell, a horn that rest seconds cannot repeat
 		round = 25, period = 16, radius = 7, dwell = 1, loud = 130, rest = 6, off = 30, blind = 2, again = 8, hurts = 12,
 	},

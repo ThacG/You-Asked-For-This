@@ -18,7 +18,7 @@ local HallActs = {}
 
 type State = {
 	map: any, hall: any, row: any, tools: any, now: number, opened: boolean, pressed: { [Player]: number }, prompts: { ProximityPrompt },
-	readyAt: number, watch: Halls.Watch, spot: BasePart?, beam: BasePart?, blinded: { [any]: number }, balls: { any }, bellAt: number, ward: any?,
+	readyAt: number, watch: Halls.Watch, spot: BasePart?, beam: BasePart?, lever: ProximityPrompt?, blinded: { [any]: number }, balls: { any }, bellAt: number, ward: any?,
 	wardEnds: number, pulls: { [Player]: any },
 }
 local state: State?
@@ -101,7 +101,7 @@ rules.Search = {
 			lever.Transparency = 1
 			now.hall.put(lever, "TowerLever", 0, 0, 50)
 		end
-		prompt(now, lever, "Searchlight", "Switch off", 0.6, function(player)
+		now.lever = prompt(now, lever, "Searchlight", "Switch off", 0.6, function(player)
 			if may(now, player, lever.Position, Halls.Reach, now.watch.off) then
 				now.watch.off = now.now + now.row.off
 				table.clear(now.watch.inside)
@@ -111,6 +111,14 @@ rules.Search = {
 	end,
 	step = function(now)
 		local row, disc, beam = now.row, now.spot :: BasePart, now.beam :: BasePart
+		-- It is out for good once its lamp hangs no more or the tower is down.
+		local tower, lamp = now.hall.tower, now.map.whale
+		if (tower and tower:GetAttribute("Broken")) or (lamp and lamp.home:GetAttribute("Falls")) then
+			now.watch.off = math.huge
+			if now.lever then
+				now.lever.Enabled = false
+			end
+		end
 		local lit = now.now >= now.watch.off and disc.Parent ~= nil
 		disc.Transparency, beam.Transparency = if lit then 0.6 else 1, if lit then 0.75 else 1
 		if not lit then

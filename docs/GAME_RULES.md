@@ -89,7 +89,7 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 
 The prison, the school, the space station and the hospital each have one hall of 80 by 80 studs, 44 high, in every contract there. It has a gallery 12 up along the back wall with two stairs down, a thing that falls when its rope or lever is pulled (or a wall of the hall breaks), and whoever stands under it is hurt and hunters under it are knocked over. Outside Studio a hall stays the old room until all its models are published.
 
-- **Prison, searchlight:** it walks a circle round the watch tower. A second in the light sounds the horn, heard 130 studs. The lever at the foot of the tower switches it off for 30 seconds. A hunter the light passes over is blinded for 2 seconds.
+- **Prison, searchlight:** it walks a circle round the watch tower. A second in the light sounds the horn, heard 130 studs. The lever at the foot of the tower switches it off for 30 seconds. It goes out for good when its lamp is cut down or the tower falls. A hunter the light passes over is blinded for 2 seconds.
 - **School, break bell:** balls lie in the gym. A ball thrown through a basket rings the bell, and hunters leave the gym for 8 seconds. Once a minute.
 - **Station, grip bars:** the hall loses its gravity every second time. Then the grip bars pull people up to the gallery and along the glass.
 - **Hospital, pneumatic post:** the small thing in your hand, sent through the tube, lies in the cargo rack of the ship. One every 20 seconds for the whole crew.
