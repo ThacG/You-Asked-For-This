@@ -82,6 +82,7 @@ return function(): string
 	local function spot(v: { number }): CFrame
 		return home * CFrame.new(v[1], v[2], v[3]) * CFrame.Angles(0, math.rad(v[4] or 0), 0)
 	end
+	local AROUND = CFrame.Angles(0, math.pi, 0) -- our models look along +Z, a character along -Z
 	local function mark(name: string, size: Vector3, cf: CFrame, parent: Instance): Part -- a place for the code, nobody sees or touches it
 		local part = Instance.new("Part")
 		part.Name, part.Size, part.CFrame, part.Transparency = name, size, cf, 1
@@ -123,8 +124,8 @@ return function(): string
 		if string.sub(name, 1, 6) == "Office" then
 			local office = groups[name]
 			mark("Door", Vector3.new(19, 10.8, 1), spot(a.Door), office)
-			mark("Spawn", Vector3.new(4, 0.2, 4), spot(a.Spawn), office)
-			mark("Inside", Vector3.new(4, 0.2, 4), spot(a.Inside), office)
+			mark("Spawn", Vector3.new(4, 0.2, 4), spot(a.Spawn) * AROUND, office)
+			mark("Inside", Vector3.new(4, 0.2, 4), spot(a.Inside) * AROUND, office)
 			for k, v in { Number = tonumber(string.sub(name, 7)), Floor = a.floor, Side = if a.side < 0 then "Left" else "Right" } :: { [string]: any } do
 				office:SetAttribute(k, v)
 			end
@@ -135,7 +136,7 @@ return function(): string
 				vacant.Transparency = 1 -- the code shows it while the office belongs to nobody
 			end
 		elseif name == "Hall" then
-			mark("Arrive", Vector3.new(16, 0.2, 8), spot(a.Arrive), groups.Hall)
+			mark("Arrive", Vector3.new(16, 0.2, 8), spot(a.Arrive) * AROUND, groups.Hall)
 			mark("Exit", Vector3.new(9, 10, 1.5), spot(a.Exit), groups.Hall)
 		else
 			local lift = folder(name, root)

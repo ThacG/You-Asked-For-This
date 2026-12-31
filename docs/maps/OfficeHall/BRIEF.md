@@ -43,7 +43,7 @@ Studs, Y up. The hall stands at (3000, 0, 0), about 2,000 away from the edge of 
 
 ## Names for the code
 
-Everything is in `Workspace.OfficeHall`. Marks are invisible parts that nobody touches. Their front (-Z) is the way a player looks.
+Everything is in `Workspace.OfficeHall`. Marks are invisible parts that nobody touches. The front (-Z) of `Arrive`, `Spawn` and `Inside` is the way the player should look, so their CFrame can be used as it is.
 
 | In `Office1` to `Office16` | What it is |
 | --- | --- |
@@ -61,7 +61,7 @@ Everything is in `Workspace.OfficeHall`. Marks are invisible parts that nobody t
 | Elsewhere | What it is |
 | --- | --- |
 | `Hall.Arrive`, `Hall.Exit` | Where visitors land, and the door back to the plaza |
-| `LiftL`, `LiftR` | `Car` is the platform, `Low` and `High` are where it stops, `BellLow` and `BellHigh` the two bells |
+| `LiftL`, `LiftR` | `Car` is the platform, `Low` and `High` are the positions where it stops (keep the turn of `Car`), `BellLow` and `BellHigh` the two bells |
 | `Collision` | Floors, walls, rails and the ramps of the stairs |
 
 The stands are in the order in which they should appear. The first 6 are the ones a visitor sees first, so an intern's office does not look empty. Hide the others until the rank has them. A `SurfaceGui` on a model of the hall uses the face `Back`.

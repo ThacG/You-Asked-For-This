@@ -59,8 +59,10 @@ for i = 1, 16 do
 	end
 	free(office.Spawn.CFrame, `Office{i}.Spawn`)
 	free(office.Inside.CFrame, `Office{i}.Inside`)
+	need((office.Floor.CFrame.Position - office.Spawn.CFrame.Position).Unit:Dot(office.Spawn.CFrame.LookVector) > 0.8, `Office{i}.Spawn that looks into the office`)
 end
 free(hall.Hall.Arrive.CFrame, "Arrive")
+need(hall.Hall.Arrive.CFrame.LookVector.Z < -0.99, "Arrive that looks down the hall")
 for _, name in { "LiftL", "LiftR" } do
 	for _, k in { "Low", "High", "BellLow", "BellHigh", "Car" } do
 		need(hall:FindFirstChild(name):FindFirstChild(k), name .. "." .. k)
