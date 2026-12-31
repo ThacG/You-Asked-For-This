@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 226 | 8.7 | 214 | 7 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
-| [Concept art](#concept-art) | 85 | 9.0 | 85 | 0 | 0 |
+| [Concept art](#concept-art) | 87 | 9.0 | 87 | 0 | 0 |
 
 ## Make these again first
 
@@ -846,9 +846,11 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [Paper A](../assets/previews/Concept_Paper_A.jpg) | tall sheet, so on a phone it has to become wide; TODAYS without an apostrophe, the game writes TODAY'S | gate |
 | **9.2** | [Props Extra](../assets/previews/Concept_Props_Extra.png) | the straw between the crates is finer than the models can be | gate |
 | **9.2** | [Task Models](../assets/previews/Concept_Task_Models.png) | The jackal lies instead of sitting, which suits the guard posts better. The tools on the board stay flat shapes. | gate |
+| **9.2** | [Task Models 2](../assets/previews/Concept_Task_Models2.png) | the pinata seems to hang from its neck, so the model hangs from a ring in the middle of its back | gate |
 | **9.3** | [Arctic A](../assets/previews/Concept_Arctic_A.png) | the station is a big detailed build and the open water at the back needs a wall of ice in front of it | gate |
 | **9.3** | [Beach Models 2](../assets/previews/Concept_Beach_Models2.png) |  | gate |
 | **9.3** | [Loading Shop](../assets/previews/Concept_Loading_Shop.jpg) |  | gate |
 | **9.4** | [Arctic Models 1](../assets/previews/Concept_Arctic_Models1.png) | the mammoth fills its block, so the ice needs a clear part of its own in the game | gate |
 | **9.4** | [Circus A](../assets/previews/Concept_Circus_A.png) | The tent is one big landmark, its cloth needs a baked picture and not single folds | gate |
 | **9.4** | [Loading Desert](../assets/previews/Concept_Loading_Desert.jpg) |  | gate |
+| **9.4** | [Monsters 4 A](../assets/previews/Concept_Monsters4_A.png) | long fur of capybara and tiger has to become painted colour and a few clumps, and the snowman's brows look a little fierce | gate |

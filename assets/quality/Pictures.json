@@ -1485,5 +1485,39 @@
    "clean": 9.4
   },
   "stamp": "fb8cb402e0e4"
+ },
+ "Concept_Monsters4_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "long fur of capybara and tiger has to become painted colour and a few clumps, and the snowman's brows look a little fierce"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.6,
+   "style": 9.0,
+   "design": 9.6,
+   "build": 8.6,
+   "clean": 9.4
+  },
+  "stamp": "37aea3828678"
+ },
+ "Concept_Task_Models2.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the pinata seems to hang from its neck, so the model hangs from a ring in the middle of its back"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.4,
+   "brief": 9.0,
+   "style": 9.4,
+   "design": 9.4,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "3eac90059f33"
  }
 }
