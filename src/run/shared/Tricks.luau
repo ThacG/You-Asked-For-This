@@ -38,6 +38,17 @@ Tricks.List = {
 	Pumpkin = { trick = "Candle", wide = 7 }, -- its light keeps hunters out while the candle burns, see Candles
 	Piano = { trick = "Notes", step = 3.5, soft = 8, loud = 120, quiet = 12, roll = 10, most = 6 }, -- a note with every step, and wheels
 	Train = { trick = "Follow" }, -- comes after whoever whistled, see Train
+	-- holds: seconds in one pair of hands. cools: seconds on the floor afterwards. throw: how far it flies to a colleague.
+	Potato = { trick = "Heat", holds = 7, cools = 4, throw = 30 },
+	-- cracks: knocks until it is scrambled. hatches: seconds carried without one. bumps: studs a second that hurt it at a wall, drop: studs fallen.
+	NestEgg = { trick = "Shell", cracks = 3, hatches = 90, rest = 1.5, bumps = 17, drop = 4.5, chick = 0.25, pace = 17 },
+	-- after: seconds on the floor until it cries, again: between two cries. shield: seconds until it can take another hit for you.
+	Teddy = { trick = "Comfort", after = 5, again = 4, loud = 90, shield = 30 },
+	-- pace: led by the hand. trail: studs between two rainbow spots, lasts: seconds they shine. calls: seconds between what monsters hear of it.
+	Unicorn = { trick = "Trust", pace = 15, trail = 4, lasts = 20, calls = 3, loud = 45, reach = 10 },
+	-- speed: faster than anybody sprints. stops: a blocker this close ahead turns it. dizzy turns within that many seconds, and it spins.
+	-- winds: seconds until its spring runs down. drive: how much faster it makes whoever holds it, turn: how far round in a second.
+	ToyCar = { trick = "Race", speed = 26, sees = 8, stops = 5, honks = 8, dizzy = 3, within = 25, spins = 4, winds = 40, rest = 5, drive = 1.5, turn = 1.8 },
 } :: { [string]: Trick }
 
 -- Does somebody at x, z stand behind a body that looks along yaw?

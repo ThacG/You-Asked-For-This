@@ -10,7 +10,7 @@ local Prey = require(script.Parent.Prey)
 -- run: studs per second, for one player. stamina, rest: seconds. fear: how much earlier it gets scared. nature: factors for all natures.
 -- loud, wait: how far its calls carry and how often they come. fears: distances of its own.
 type Pet = { like: any, run: number, stamina: number, rest: number, fear: number, nature: { [string]: any }?, loud: number?, wait: { number }?, yell: number?, fears: { [string]: number }?, walk: number?, startle: number?, follows: boolean?,
-	hops: boolean?, rolls: boolean?, cry: number?, floats: boolean? } -- hops, rolls: how it runs. cry: how far it is heard in somebody's arms, 100 is normal
+	hops: boolean?, rolls: boolean?, cry: number?, floats: boolean?, nerve: ((any) -> number)? } -- hops, rolls: how it runs. cry: how far it is heard in somebody's arms, 100 is normal
 -- floats: it hangs in the air.
 
 -- Something round goes where it looks: straight on, as far as it can, until it hits something. Then the world keeps turning for a while.
@@ -67,6 +67,7 @@ local function make(pet: Pet): any
 		mind.follows = pet.follows
 		return mind
 	end
+	kind.nerve = pet.nerve or base.nerve
 	kind.hops, kind.rolls, kind.cry = pet.hops, if pet.rolls then roll else nil, pet.cry
 	function kind.think(mind: any, world: any)
 		if mind.rolling and Brain.arrived(mind) then
@@ -122,5 +123,12 @@ return {
 	Magnet = make({ like = Chicken, run = 19, stamina = 8, rest = 3.2, fear = 0.9, loud = 60, nature = { hide = 0.8 } }),
 	Pumpkin = make({ like = Chicken, run = 19, stamina = 6, rest = 3.6, fear = 0.8, loud = 45, nature = { hide = 0.8 } }),
 	Piano = make({ like = Chicken, run = 17, stamina = 6, rest = 4, fear = 0.8, walk = 4.5, loud = 120, nature = { hide = 0.4 } }),
+	Potato = make({ like = Chicken, run = 21, stamina = 6, rest = 3, fear = 1 }),
+	NestEgg = make({ like = Chicken, run = 13, stamina = 4, rest = 4, fear = 0.6, walk = 3, loud = 30, nature = { hide = 1.4 } }),
+	Unicorn = make({ like = Cat, run = 25, stamina = 9, rest = 3, fear = 1.1, walk = 5, loud = 50, nature = { nap = 0.3, toys = 0.3 }, nerve = function(known: any): number
+		return if known.holds or known.gait == "Sprint" then 1.8 else 0.2 -- it trusts empty hands
+	end }),
+	Teddy = make({ like = Chicken, run = 14, stamina = 5, rest = 4, fear = 0.7, walk = 3.5, loud = 50, nature = { hide = 1.3, visit = true } }),
+	ToyCar = make({ like = Chicken, run = 26, stamina = 8, rest = 3, fear = 1 }), -- in a contract it never flees: it drives its lap
 	Train = make({ like = Chicken, run = 16, stamina = 6, rest = 3, fear = 1 }), -- in a contract it never flees: ContractService drives it after whoever whistled
 } :: { [string]: any }

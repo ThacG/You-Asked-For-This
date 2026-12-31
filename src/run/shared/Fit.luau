@@ -77,6 +77,9 @@ Fit.Rows = {
 		Gingerbread = { high = 7, wide = 4, least = 0.6, needs = "Ground", power = 1 },
 		Gnome = { high = 2.8, wide = 2, least = 0.6, needs = "Ground", power = 0 },
 		Tornado = { high = 9, wide = 6, least = 0.6, power = 0 },
+		Octopus = { high = 5.5, wide = 5, least = 0.6, needs = "Ground", power = 1 },
+		Frog = { high = 4, wide = 4, least = 0.6, needs = "Ground", power = 1 },
+		Grandma = { high = 5.5, wide = 3, least = 0.6, needs = "Ground", power = 0 },
 	},
 	Targets = {
 		Chicken = { high = 4.4, wide = 3, least = 0.6, needs = "Ground" },
@@ -111,6 +114,11 @@ Fit.Rows = {
 		Pumpkin = { high = 3.6, wide = 3.2, least = 0.6, needs = "Ground" },
 		Piano = { high = 4.4, wide = 3.6, least = 0.6, needs = "Ground" },
 		Train = { high = 3.6, wide = 3, least = 0.6, needs = "Ground" },
+		Potato = { high = 3, wide = 2.6, least = 0.6, needs = "Ground" },
+		NestEgg = { high = 3, wide = 2.4, least = 0.6, needs = "Ground" },
+		Unicorn = { high = 5, wide = 3.6, least = 0.6, needs = "Ground" },
+		Teddy = { high = 3.6, wide = 2.8, least = 0.6, needs = "Ground" },
+		ToyCar = { high = 3, wide = 3.4, least = 0.6, needs = "Ground" },
 	},
 	Problems = {
 		LowGravity = {},
@@ -139,6 +147,9 @@ Fit.Rows = {
 		Tag = { clash = { "Freeze" } },
 		Bubbles = { needs = "Ground", clash = { "Freeze", "Slippery" } },
 		Birthday = {},
+		Earthquake = { needs = "Ground" },
+		Gold = {},
+		Dance = { clash = { "Freeze" } },
 	},
 } :: Rows
 

@@ -6,8 +6,8 @@ local Stimuli = require(script.Parent.Stimuli)
 
 local Brain = {}
 
-export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, sprints: boolean?, quiet: number?, big: number?, it: boolean?, laced: boolean?, high: number?, lookX: number?, lookZ: number? } -- speed is measured, not claimed. big: a huge head shows further, unless they duck. unlit: no torch, in the dark. quiet: how far their steps carry, 1 or less
-export type Known = { id: any, x: number, z: number, at: number, seen: boolean, gait: string, look: number? } -- the last thing noticed about someone. look: 1 when they look straight at it, -1 with their back to it
+export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, sprints: boolean?, quiet: number?, big: number?, it: boolean?, laced: boolean?, high: number?, lookX: number?, lookZ: number?, holds: boolean? } -- speed is measured, not claimed. big: a huge head shows further, unless they duck. unlit: no torch, in the dark. quiet: how far their steps carry, 1 or less
+export type Known = { id: any, x: number, z: number, at: number, seen: boolean, gait: string, look: number?, holds: boolean? } -- the last thing noticed about someone. look: 1 when they look straight at it, -1 with their back to it
 export type World = {
 	floor: Grid.Floor, now: number, people: { Person }, noises: Stimuli.List, crew: number,
 	food: { Grid.Point }, hides: { Grid.Point }, spots: { Grid.Point },
@@ -106,7 +106,7 @@ function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise 
 		end
 		local inView = hot or far < 0.1 or (dx * lookX + dz * lookZ) / far >= senses.view
 		if (inView and Grid.sees(world.floor, mind, person, ducked)) or (far <= senses.close and not Grid.hidden(world.floor, mind, person)) then
-			mind.known[person.id] = { id = person.id, x = person.x, z = person.z, at = world.now, seen = true, gait = Brain.gait(person), look = if person.lookX and person.lookZ then -(dx * person.lookX + dz * person.lookZ) / math.max(far, 0.1) else nil }
+			mind.known[person.id] = { id = person.id, x = person.x, z = person.z, at = world.now, seen = true, gait = Brain.gait(person), holds = person.holds, look = if person.lookX and person.lookZ then -(dx * person.lookX + dz * person.lookZ) / math.max(far, 0.1) else nil }
 		end
 	end
 	return others

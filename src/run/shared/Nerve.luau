@@ -62,6 +62,9 @@ Nerve.List = {
 	Gingerbread = row(70, "Furniture", "Fire", "Gumdrop button", 144, "Slightly chewed. Not by us.", "You cannot bake me twice."),
 	Gnome = row(62, "Flash", "Fire", "Very long shoelace", 145, "It is tied to nothing. Probably.", "Look down. Too late."),
 	Tornado = row(90, "Cannon", "Fire", "Jar of wind", 146, "Do not open indoors.", "I am just passing through."),
+	Octopus = row(84, "Net", "Flash", "Spare sucker", 147, "Still grips the desk.", "Eight arms and nothing in them."),
+	Frog = row(66, "Slip", "Fire", "Lily pad coaster", 148, "Damp. Signed for anyway.", "Ribbit. I mean it."),
+	Grandma = row(75, "Furniture", "Net", "Half a scarf", 149, "The other half is on order.", "Nobody ever visits."),
 	Doppelganger = row(68, "Flash", "Slip", "Badge with your photo", 136, "Nobody at the front desk noticed.", "I was about to do that myself."),
 } :: { [string]: typeof(row(0, "", "", "", 0, "", "")) }
 
