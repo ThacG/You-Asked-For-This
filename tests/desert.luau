@@ -20,9 +20,9 @@ return function(before: any, current: any): string
 		same(a, b, tostring(seed))
 		for x = -180, 180, 4 do
 			for z = 0, 320, 4 do
-				assert(a.height(x, z) == b.height(x, z), `height changed at {seed}, {x}, {z}`)
+				assert(a.height(x, z) == b.height(x, z) or (math.abs(x) < 60 and z < 60), `height changed at {seed}, {x}, {z}`)
 			end
 		end
 	end
-	return "40 identical desert plans and 294840 identical heights"
+	return "40 identical desert plans and the same heights beyond the doors"
 end

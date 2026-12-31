@@ -7,57 +7,56 @@ local Items = require(script.Parent.Items)
 local Mutations = {}
 local hex = Color3.fromHex
 
--- chance: out of 1. times: what it does to the value. size: what it does to the size. skin: it replaces the whole surface, and only the
+-- chance: out of 1. times: what it does to the value, below 1 for the bad ones. size: what it does to the size. skin: it replaces the whole surface, and only the
 -- rarest skin shows. tag: something out there makes it more likely, see Causes. joke: one line for the catalogue.
 export type Mutation = { id: string, name: string, rarity: string, chance: number, times: number, color: Color3, size: number?, skin: boolean?, tag: string?, joke: string }
 
 -- The order is the order in names, and the order of the rolls. New ones go to the end of their rarity.
 Mutations.List = {
-	{ id = "Tiny", name = "Tiny", rarity = "Common", chance = 0.03, times = 1.3, color = hex("A9C7D9"), size = 0.6, joke = "Travel size. It has never travelled." },
-	{ id = "Big", name = "Big", rarity = "Common", chance = 0.04, times = 1.4, color = hex("D9B38C"), size = 1.3, joke = "Same item, more of it." },
-	{ id = "Huge", name = "Huge", rarity = "Rare", chance = 0.008, times = 2.2, color = hex("F08A4B"), size = 1.65, joke = "Purchasing confused inches with feet." },
-	{ id = "Colossal", name = "Colossal", rarity = "Legendary", chance = 0.001, times = 5, color = hex("FF6A3D"), size = 2.2, joke = "Has its own postcode." },
+	{ id = "Tiny", name = "Tiny", rarity = "Common", chance = 0.03, times = 1.5, color = hex("A9C7D9"), size = 0.6, joke = "Travel size. It has never travelled." },
+	{ id = "Big", name = "Big", rarity = "Common", chance = 0.04, times = 1.5, color = hex("D9B38C"), size = 1.3, joke = "Same item, more of it." },
+	{ id = "Huge", name = "Huge", rarity = "Rare", chance = 0.008, times = 3, color = hex("F08A4B"), size = 1.65, joke = "Purchasing confused inches with feet." },
+	{ id = "Colossal", name = "Colossal", rarity = "Legendary", chance = 0.001, times = 10, color = hex("FF6A3D"), size = 2.2, joke = "Has its own postcode." },
 
-	{ id = "Wet", name = "Wet", rarity = "Common", chance = 0.025, times = 1.2, color = hex("5AA9E6"), tag = "Water", joke = "Do not ask what it is wet with. It is water." },
-	{ id = "Rusty", name = "Rusty", rarity = "Common", chance = 0.025, times = 1.2, color = hex("C2703D"), skin = true, joke = "Vintage, says the catalogue." },
+	{ id = "Wet", name = "Wet", rarity = "Common", chance = 0.025, times = 0.75, color = hex("5AA9E6"), tag = "Water", joke = "Do not ask what it is wet with. It is water." },
+	{ id = "Rusty", name = "Rusty", rarity = "Common", chance = 0.025, times = 0.5, color = hex("C2703D"), skin = true, joke = "Vintage, says the catalogue." },
 
-	{ id = "Golden", name = "Golden", rarity = "Uncommon", chance = 0.012, times = 2, color = hex("FFC93A"), skin = true, joke = "Paid for with somebody's bonus." },
-	{ id = "Paper", name = "Paper", rarity = "Uncommon", chance = 0.012, times = 1.5, color = hex("F2EDE0"), skin = true, joke = "Printed on both sides to save paper." },
-	{ id = "Bubbly", name = "Bubbly", rarity = "Uncommon", chance = 0.012, times = 1.5, color = hex("9BE3F5"), joke = "Very positive. HR is looking into it." },
-	{ id = "Frozen", name = "Frozen", rarity = "Uncommon", chance = 0.01, times = 1.7, color = hex("9ADCF7"), skin = true, tag = "Cold", joke = "Like the pay rise." },
-	{ id = "Overdue", name = "Overdue", rarity = "Uncommon", chance = 0.012, times = 1.6, color = hex("E0574C"), joke = "Final reminder number eleven." },
-	{ id = "Cuddly", name = "Cuddly", rarity = "Uncommon", chance = 0.01, times = 1.6, color = hex("F0A8C0"), skin = true, joke = "Stuffed with old job applications." },
+	{ id = "Golden", name = "Golden", rarity = "Uncommon", chance = 0.012, times = 3, color = hex("FFC93A"), skin = true, joke = "Paid for with somebody's bonus." },
+	{ id = "Paper", name = "Paper", rarity = "Uncommon", chance = 0.012, times = 2, color = hex("F2EDE0"), skin = true, joke = "Printed on both sides to save paper." },
+	{ id = "Bubbly", name = "Bubbly", rarity = "Uncommon", chance = 0.012, times = 2, color = hex("9BE3F5"), joke = "Very positive. HR is looking into it." },
+	{ id = "Frozen", name = "Frozen", rarity = "Uncommon", chance = 0.01, times = 2.5, color = hex("9ADCF7"), skin = true, tag = "Cold", joke = "Like the pay rise." },
+	{ id = "Overdue", name = "Overdue", rarity = "Uncommon", chance = 0.012, times = 0.5, color = hex("E0574C"), joke = "Final reminder number eleven." },
+	{ id = "Cuddly", name = "Cuddly", rarity = "Uncommon", chance = 0.01, times = 2, color = hex("F0A8C0"), skin = true, joke = "Stuffed with old job applications." },
 
-	{ id = "Chrome", name = "Chrome", rarity = "Rare", chance = 0.006, times = 2.5, color = hex("C8D4DE"), skin = true, joke = "You can see yourself working late in it." },
-	{ id = "Chocolate", name = "Chocolate", rarity = "Rare", chance = 0.006, times = 2.3, color = hex("A5673F"), skin = true, joke = "Edible, according to the intern." },
-	{ id = "Slimy", name = "Slimy", rarity = "Rare", chance = 0.006, times = 2.2, color = hex("86D94A"), skin = true, tag = "Slime", joke = "It left a mark on the shelf, and on us." },
-	{ id = "Toasted", name = "Toasted", rarity = "Rare", chance = 0.006, times = 2.1, color = hex("D98A4E"), tag = "Fire", joke = "Well done. That is not a compliment." },
-	{ id = "Neon", name = "Neon", rarity = "Rare", chance = 0.005, times = 2.6, color = hex("FF5FD2"), skin = true, joke = "Open all night." },
-	{ id = "Weightless", name = "Weightless", rarity = "Rare", chance = 0.005, times = 2.4, color = hex("B6B4FF"), tag = "Space", joke = "Upside down, and proud of it." },
-	{ id = "Marble", name = "Marble", rarity = "Rare", chance = 0.005, times = 2.3, color = hex("DAD6CC"), skin = true, joke = "Carved by a colleague with too much time." },
+	{ id = "Chrome", name = "Chrome", rarity = "Rare", chance = 0.006, times = 4, color = hex("C8D4DE"), skin = true, joke = "You can see yourself working late in it." },
+	{ id = "Chocolate", name = "Chocolate", rarity = "Rare", chance = 0.006, times = 3.5, color = hex("A5673F"), skin = true, joke = "Edible, according to the intern." },
+	{ id = "Slimy", name = "Slimy", rarity = "Rare", chance = 0.006, times = 3, color = hex("86D94A"), skin = true, tag = "Slime", joke = "It left a mark on the shelf, and on us." },
+	{ id = "Toasted", name = "Toasted", rarity = "Rare", chance = 0.006, times = 3, color = hex("D98A4E"), tag = "Fire", joke = "Well done. That is not a compliment." },
+	{ id = "Neon", name = "Neon", rarity = "Rare", chance = 0.005, times = 4, color = hex("FF5FD2"), skin = true, joke = "Open all night." },
+	{ id = "Weightless", name = "Weightless", rarity = "Rare", chance = 0.005, times = 4, color = hex("B6B4FF"), tag = "Space", joke = "Upside down, and proud of it." },
+	{ id = "Marble", name = "Marble", rarity = "Rare", chance = 0.005, times = 3.5, color = hex("DAD6CC"), skin = true, joke = "Carved by a colleague with too much time." },
 
-	{ id = "Electric", name = "Electric", rarity = "Epic", chance = 0.0025, times = 3.5, color = hex("FFE75A"), tag = "Power", joke = "Charged to the company account." },
-	{ id = "Glass", name = "Glass", rarity = "Epic", chance = 0.0025, times = 3.5, color = hex("BDE9F2"), skin = true, joke = "Complete transparency, for once." },
-	{ id = "Ghostly", name = "Ghostly", rarity = "Epic", chance = 0.0025, times = 3.6, color = hex("B9D6E8"), skin = true, tag = "Spooky", joke = "Left the company in 1987. Still comes in." },
-	{ id = "Radioactive", name = "Radioactive", rarity = "Epic", chance = 0.002, times = 4, color = hex("A6F03C"), skin = true, joke = "Saves on lamps." },
-	{ id = "Confetti", name = "Confetti", rarity = "Epic", chance = 0.002, times = 3.6, color = hex("FF8FA8"), tag = "Party", joke = "Celebrates everything, also Mondays." },
-	{ id = "Shadow", name = "Shadow", rarity = "Epic", chance = 0.002, times = 4, color = hex("8D86A8"), skin = true, tag = "Dark", joke = "Works the night shift." },
+	{ id = "Electric", name = "Electric", rarity = "Epic", chance = 0.0025, times = 6, color = hex("FFE75A"), tag = "Power", joke = "Charged to the company account." },
+	{ id = "Glass", name = "Glass", rarity = "Epic", chance = 0.0025, times = 6, color = hex("BDE9F2"), skin = true, joke = "Complete transparency, for once." },
+	{ id = "Ghostly", name = "Ghostly", rarity = "Epic", chance = 0.0025, times = 6, color = hex("B9D6E8"), skin = true, tag = "Spooky", joke = "Left the company in 1987. Still comes in." },
+	{ id = "Radioactive", name = "Radioactive", rarity = "Epic", chance = 0.002, times = 7, color = hex("A6F03C"), skin = true, joke = "Saves on lamps." },
+	{ id = "Confetti", name = "Confetti", rarity = "Epic", chance = 0.002, times = 6, color = hex("FF8FA8"), tag = "Party", joke = "Celebrates everything, also Mondays." },
+	{ id = "Shadow", name = "Shadow", rarity = "Epic", chance = 0.002, times = 7, color = hex("8D86A8"), skin = true, tag = "Dark", joke = "Works the night shift." },
 
-	{ id = "Employee", name = "Employee of the Month", rarity = "Legendary", chance = 0.001, times = 6, color = hex("F5B83D"), joke = "It beat the whole department." },
-	{ id = "Lava", name = "Lava", rarity = "Legendary", chance = 0.0008, times = 6.5, color = hex("FF7A2E"), skin = true, tag = "Fire", joke = "Handle with somebody else's care." },
-	{ id = "Disco", name = "Disco", rarity = "Legendary", chance = 0.0008, times = 6, color = hex("E59CFF"), skin = true, tag = "Party", joke = "The office party never found an end." },
-	{ id = "Diamond", name = "Diamond", rarity = "Legendary", chance = 0.001, times = 7, color = hex("A8F0FF"), skin = true, joke = "Cut from the budget." },
+	{ id = "Employee", name = "Employee of the Month", rarity = "Legendary", chance = 0.001, times = 10, color = hex("F5B83D"), joke = "It beat the whole department." },
+	{ id = "Lava", name = "Lava", rarity = "Legendary", chance = 0.0008, times = 12, color = hex("FF7A2E"), skin = true, tag = "Fire", joke = "Handle with somebody else's care." },
+	{ id = "Disco", name = "Disco", rarity = "Legendary", chance = 0.0008, times = 10, color = hex("E59CFF"), skin = true, tag = "Party", joke = "The office party never found an end." },
+	{ id = "Diamond", name = "Diamond", rarity = "Legendary", chance = 0.001, times = 15, color = hex("A8F0FF"), skin = true, joke = "Cut from the budget." },
 
-	{ id = "Galaxy", name = "Galaxy", rarity = "Mythic", chance = 0.0003, times = 14, color = hex("9A7BFF"), skin = true, tag = "Space", joke = "Contains everything, also the missing invoice." },
-	{ id = "Rainbow", name = "Rainbow", rarity = "Mythic", chance = 0.0002, times = 18, color = hex("FF6FB0"), skin = true, joke = "Every colour the printer is out of." },
-	{ id = "Boss", name = "Boss's Own", rarity = "Mythic", chance = 0.00015, times = 22, color = hex("D9A2FF"), joke = "You never saw it. Neither did the boss." },
+	{ id = "Galaxy", name = "Galaxy", rarity = "Mythic", chance = 0.0003, times = 20, color = hex("9A7BFF"), skin = true, tag = "Space", joke = "Contains everything, also the missing invoice." },
+	{ id = "Rainbow", name = "Rainbow", rarity = "Mythic", chance = 0.0002, times = 25, color = hex("FF6FB0"), skin = true, joke = "Every colour the printer is out of." },
+	{ id = "Boss", name = "Boss's Own", rarity = "Mythic", chance = 0.00015, times = 40, color = hex("D9A2FF"), joke = "You never saw it. Neither did the boss." },
 } :: { Mutation }
 
 Mutations.Boost = 5 -- how much more likely something becomes when its tag is about
 Mutations.Most = 0.35 -- no chance ever rises above this
 Mutations.Deeper = { step = 0.05, most = 1.5 } -- every chance grows by this share for each depth after the first
-Mutations.Full = 3 -- this many count in full, the strongest first. Every further one counts its square root.
-Mutations.Cap = 60 -- and together they never multiply the value by more
+Mutations.Cap = 1e6 -- all of them multiply each other in full (Thac, 1 January 2027). This only keeps the numbers readable.
 Mutations.Sizes = { least = 0.55, most = 2.4, longest = 4.2 } -- all size changes together, and the longest side in studs, so that nothing sticks through a wall
 Mutations.Shout = 4 -- from this rank on (Epic) a mutation is news for the whole crew
 
@@ -147,18 +146,11 @@ function Mutations.clean(list: any): { string }
 	return out
 end
 
--- How many times its price something is worth.
+-- How many times its price something is worth: x10 and x20 on one item are x200.
 function Mutations.factor(list: { string }?): number
-	local all = {}
-	for _, id in list or {} do
-		table.insert(all, Mutations.Rows[id].times)
-	end
-	table.sort(all, function(a, b)
-		return a > b
-	end)
 	local factor = 1
-	for i, times in all do
-		factor *= if i <= Mutations.Full then times else math.sqrt(times)
+	for _, id in list or {} do
+		factor *= Mutations.Rows[id].times
 	end
 	return math.min(factor, Mutations.Cap)
 end

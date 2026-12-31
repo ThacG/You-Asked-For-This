@@ -9,6 +9,7 @@ local Boards = require(ServerScriptService.Common.Boards)
 local Perks = require(ServerScriptService.Common.Perks)
 
 local BoardService = {}
+local SPENT = 15 -- seconds between two times the money of one player is written
 local EVERY, AGAIN = 180, 45 -- seconds between two looks, and after one that failed
 local FRIENDS, WHO = 120, 600 -- how long a list among friends and the friends themselves are remembered
 
@@ -26,7 +27,7 @@ end
 
 local function mine(player: Player, board: string): number
 	local view = Perks.view(player)
-	return Boards.scores(view.stats, view.earned)[board] or 0
+	return Boards.scores(view.stats, view.cash)[board] or 0
 end
 
 -- Copies the rows, because everybody sees themselves marked.
@@ -99,18 +100,61 @@ local function hang(board: string)
 	Perks.office():SetAttribute("Board" .. board, HttpService:JSONEncode(short))
 end
 
+-- Money changes while somebody shops and sells, so it is looked at now and then and once more when they go.
+type Wallet = { cash: number, at: number, posted: { [string]: number }, busy: boolean }
+local wallets: { [Player]: Wallet } = {}
+
+local function write(player: Player, wallet: Wallet, stats: { [string]: any }, cash: number)
+	wallet.busy, wallet.at = true, os.clock()
+	for board, score in Boards.post(player.UserId, stats, cash, wallet.posted) do
+		wallet.posted[board] = score
+		if player.Parent and Boards.global(board) then
+			hang(board)
+		end
+	end
+	if (wallet.posted.Money or 0) == cash then
+		wallet.cash = cash
+	end
+	wallet.busy = false
+end
+
+local function count()
+	for player, wallet in table.clone(wallets) do
+		local cash = Perks.purse(player)
+		if cash and cash ~= wallet.cash and not wallet.busy and os.clock() - wallet.at >= SPENT then
+			task.spawn(write, player, wallet, Perks.view(player).stats, cash)
+		end
+	end
+end
+
 function BoardService.Init()
 	local remote = Instance.new("RemoteFunction")
 	remote.Name, remote.Parent = "Boards", Perks.office()
 	remote.OnServerInvoke = onRequest
-	Perks.Loaded = function(player, profile, earned) -- catches up on whatever a run could not write
-		Boards.post(player.UserId, profile.stats, earned, profile.posted)
+	Perks.Loaded = function(player, profile, cash) -- catches up on whatever a run could not write
+		if player.Parent then
+			local wallet: Wallet = { cash = -1, at = 0, posted = table.clone(profile.posted), busy = false }
+			wallets[player] = wallet
+			write(player, wallet, profile.stats, cash)
+		end
 	end
 end
 
 function BoardService.Start()
 	Players.PlayerRemoving:Connect(function(player)
 		memory[player] = nil
+		local wallet, stats = wallets[player], player:FindFirstChild("leaderstats")
+		local cash = stats and stats:FindFirstChild("Cash") :: IntValue?
+		wallets[player] = nil
+		if wallet and cash and cash.Value ~= wallet.cash then
+			write(player, wallet, {}, cash.Value)
+		end
+	end)
+	task.spawn(function()
+		while true do
+			task.wait(3)
+			count()
+		end
 	end)
 	local due: { [string]: number } = {}
 	while true do

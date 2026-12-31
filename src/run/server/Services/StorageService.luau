@@ -437,7 +437,7 @@ function StorageService.Grab(player: Player, id: any): boolean
 			StateService.Tell(mate, "Find", `{player.DisplayName}: {title(item)}`)
 		end
 	end
-	if ok and data and StorageService.Found then
+	if ok and StorageService.Found and not StorageService.Weight(id) then -- all loot counts, also what is no treasure
 		StorageService.Found(player, item.value)
 	end
 	if ok and data then

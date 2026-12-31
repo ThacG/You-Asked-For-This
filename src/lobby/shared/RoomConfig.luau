@@ -3,7 +3,7 @@
 local RoomConfig = {
 	Names = { "STAPLE EXPRESS", "LATE AGAIN", "PACKED LUNCH", "STICKY SITUATION", "SNOW DAY" },
 	MaxPlayers = 4, -- the largest party in the whole game
-	DeckReach = 9, -- studs above the deck that still count as standing on it
+	DeckReach = 16, -- studs above the deck that still count as standing on it, and how high its invisible walls are
 	SetupTime = 30, -- the host's time to fill in the form
 	BoardTime = 30, -- countdown after the form is done
 	FullTime = 8, -- a full capsule waits no longer than this

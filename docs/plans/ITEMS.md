@@ -184,7 +184,7 @@ Everything that puts loot down calls `StorageService.Spawn(kind, value, at)` wit
 3. A kind without a model, or one that needs both arms where there is only room for one hand, gives way to the next lower one.
 4. Mutations are rolled. One that would stick in a wall loses what makes it larger.
 
-An average find is worth about 23 before local items and mutations and about 32 with them. Parcel, CatIdol, Egg and Cash never change.
+An average find is worth about 23 before local items and mutations and about 36 with them. Parcel, CatIdol, Egg and Cash never change.
 
 ## Mutations
 
@@ -192,40 +192,40 @@ Each one has its own roll, so two meet as often as their chances multiplied: Tin
 
 | Id | Name | Rarity | Chance | Value | Look | More likely with |
 | --- | --- | --- | --- | --- | --- | --- |
-| Tiny | Tiny | Common | 3% | × 1.3 | size × 0.6 |  |
-| Big | Big | Common | 4% | × 1.4 | size × 1.3 |  |
-| Huge | Huge | Rare | 0.8% | × 2.2 | size × 1.65 |  |
-| Colossal | Colossal | Legendary | 0.1% | × 5 | size × 2.2 |  |
-| Wet | Wet | Common | 2.5% | × 1.2 | effect or extra | Water |
-| Rusty | Rusty | Common | 2.5% | × 1.2 | surface |  |
-| Golden | Golden | Uncommon | 1.2% | × 2 | surface |  |
-| Paper | Paper | Uncommon | 1.2% | × 1.5 | surface |  |
-| Bubbly | Bubbly | Uncommon | 1.2% | × 1.5 | effect or extra |  |
-| Frozen | Frozen | Uncommon | 1% | × 1.7 | surface | Cold |
-| Overdue | Overdue | Uncommon | 1.2% | × 1.6 | effect or extra |  |
-| Cuddly | Cuddly | Uncommon | 1% | × 1.6 | surface |  |
-| Chrome | Chrome | Rare | 0.6% | × 2.5 | surface |  |
-| Chocolate | Chocolate | Rare | 0.6% | × 2.3 | surface |  |
-| Slimy | Slimy | Rare | 0.6% | × 2.2 | surface | Slime |
-| Toasted | Toasted | Rare | 0.6% | × 2.1 | effect or extra | Fire |
-| Neon | Neon | Rare | 0.5% | × 2.6 | surface |  |
-| Weightless | Weightless | Rare | 0.5% | × 2.4 | effect or extra | Space |
-| Marble | Marble | Rare | 0.5% | × 2.3 | surface |  |
-| Electric | Electric | Epic | 0.25% | × 3.5 | effect or extra | Power |
-| Glass | Glass | Epic | 0.25% | × 3.5 | surface |  |
-| Ghostly | Ghostly | Epic | 0.25% | × 3.6 | surface | Spooky |
-| Radioactive | Radioactive | Epic | 0.2% | × 4 | surface |  |
-| Confetti | Confetti | Epic | 0.2% | × 3.6 | effect or extra | Party |
-| Shadow | Shadow | Epic | 0.2% | × 4 | surface | Dark |
-| Employee | Employee of the Month | Legendary | 0.1% | × 6 | effect or extra |  |
-| Lava | Lava | Legendary | 0.08% | × 6.5 | surface | Fire |
-| Disco | Disco | Legendary | 0.08% | × 6 | surface | Party |
-| Diamond | Diamond | Legendary | 0.1% | × 7 | surface |  |
-| Galaxy | Galaxy | Mythic | 0.03% | × 14 | surface | Space |
-| Rainbow | Rainbow | Mythic | 0.02% | × 18 | surface |  |
-| Boss | Boss's Own | Mythic | 0.015% | × 22 | effect or extra |  |
+| Tiny | Tiny | Common | 3% | × 1.5 | size × 0.6 |  |
+| Big | Big | Common | 4% | × 1.5 | size × 1.3 |  |
+| Huge | Huge | Rare | 0.8% | × 3 | size × 1.65 |  |
+| Colossal | Colossal | Legendary | 0.1% | × 10 | size × 2.2 |  |
+| Wet | Wet | Common | 2.5% | × 0.75 | effect or extra | Water |
+| Rusty | Rusty | Common | 2.5% | × 0.5 | surface |  |
+| Golden | Golden | Uncommon | 1.2% | × 3 | surface |  |
+| Paper | Paper | Uncommon | 1.2% | × 2 | surface |  |
+| Bubbly | Bubbly | Uncommon | 1.2% | × 2 | effect or extra |  |
+| Frozen | Frozen | Uncommon | 1% | × 2.5 | surface | Cold |
+| Overdue | Overdue | Uncommon | 1.2% | × 0.5 | effect or extra |  |
+| Cuddly | Cuddly | Uncommon | 1% | × 2 | surface |  |
+| Chrome | Chrome | Rare | 0.6% | × 4 | surface |  |
+| Chocolate | Chocolate | Rare | 0.6% | × 3.5 | surface |  |
+| Slimy | Slimy | Rare | 0.6% | × 3 | surface | Slime |
+| Toasted | Toasted | Rare | 0.6% | × 3 | effect or extra | Fire |
+| Neon | Neon | Rare | 0.5% | × 4 | surface |  |
+| Weightless | Weightless | Rare | 0.5% | × 4 | effect or extra | Space |
+| Marble | Marble | Rare | 0.5% | × 3.5 | surface |  |
+| Electric | Electric | Epic | 0.25% | × 6 | effect or extra | Power |
+| Glass | Glass | Epic | 0.25% | × 6 | surface |  |
+| Ghostly | Ghostly | Epic | 0.25% | × 6 | surface | Spooky |
+| Radioactive | Radioactive | Epic | 0.2% | × 7 | surface |  |
+| Confetti | Confetti | Epic | 0.2% | × 6 | effect or extra | Party |
+| Shadow | Shadow | Epic | 0.2% | × 7 | surface | Dark |
+| Employee | Employee of the Month | Legendary | 0.1% | × 10 | effect or extra |  |
+| Lava | Lava | Legendary | 0.08% | × 12 | surface | Fire |
+| Disco | Disco | Legendary | 0.08% | × 10 | surface | Party |
+| Diamond | Diamond | Legendary | 0.1% | × 15 | surface |  |
+| Galaxy | Galaxy | Mythic | 0.03% | × 20 | surface | Space |
+| Rainbow | Rainbow | Mythic | 0.02% | × 25 | surface |  |
+| Boss | Boss's Own | Mythic | 0.015% | × 40 | effect or extra |  |
 
-- **Value:** the factors multiply. The three strongest count in full, every further one only its square root, and together never more than × 60. The value in a save contains them already.
+- **Value:** all factors multiply each other in full, so × 10 and × 20 on one item are × 200. Wet, Rusty and Overdue are bad ones and make it cheaper. Rare ones are never bad. The limit is × 1,000,000. The value in a save contains them already.
 - **Size:** sizes are independent like everything else, so a tiny huge mug exists. Together they stay between × 0.55 and × 2.4, and nothing grows beyond 4.2 studs.
 - **Look:** only the rarest surface shows. Sizes and effects add up, at most three effects on one item.
 - **Depth:** every chance grows by 5% of itself for each depth, up to half as much again.

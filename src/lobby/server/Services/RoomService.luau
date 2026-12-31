@@ -1,5 +1,7 @@
 --!strict
 -- Owns the five rooms: who stands on each deck, the party rules, player requests and the launch.
+-- Every deck has invisible walls. Whoever touches them from outside joins and is put inside, whoever is not let in stays outside, and
+-- the only way out is the LEAVE button (Thac, 1 January 2027).
 -- Clients only see the attributes under ReplicatedStorage.RoomState. The rules themselves are in Party.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -21,7 +23,10 @@ local rooms: { Room } = {}
 local folder: Folder
 local request: RemoteEvent, notice: RemoteEvent, cards: RemoteEvent
 local book = Invites.new()
-local EDGE = 1 -- studs a member may lean over the edge before counting as gone
+local EDGE = 1 -- studs a member may lean over the edge before counting as outside
+local WALL = 1 -- how thick the invisible walls are
+local TOUCH = WALL + 1.6 -- the middle of a body that touches a wall from outside is this close to the deck
+local SETTLE = 1 -- seconds until the computer of somebody who was moved has surely caught up
 
 local function roomOfId(id: number): Room
 	for _, room in rooms do
@@ -41,17 +46,36 @@ local function find(id: number, tag: string): Instance?
 	return nil
 end
 
-local function onDeck(room: Room, player: Player): boolean
+local function alive(player: Player): BasePart?
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not (root and root:IsA("BasePart") and humanoid and humanoid.Health > 0) then
+	return if root and root:IsA("BasePart") and humanoid and humanoid.Health > 0 then root else nil
+end
+
+local function within(room: Room, player: Player, slack: number): boolean
+	local root = alive(player)
+	if not root then
 		return false
 	end
-	local at = room.deck.CFrame:PointToObjectSpace(root.Position)
-	local slack = if Party.has(room.party, player) then EDGE else 0
-	local half = room.deck.Size / 2
+	local at, half = room.deck.CFrame:PointToObjectSpace(root.Position), room.deck.Size / 2
 	return math.abs(at.X) <= half.X + slack and math.abs(at.Z) <= half.Z + slack and at.Y > 0 and at.Y < RoomConfig.DeckReach
+end
+
+local function onDeck(room: Room, player: Player): boolean
+	return within(room, player, if Party.has(room.party, player) then EDGE else 0)
+end
+
+local function fence(deck: BasePart)
+	local high, half = RoomConfig.DeckReach, deck.Size / 2
+	for _, way in { Vector3.xAxis, -Vector3.xAxis, Vector3.zAxis, -Vector3.zAxis } do
+		local wall = Instance.new("Part")
+		wall.Name, wall.Anchored, wall.Transparency = "DeckWall", true, 1
+		wall.CanQuery, wall.CanTouch, wall.CastShadow = false, false, false
+		wall.Size = if way.X ~= 0 then Vector3.new(WALL, high, deck.Size.Z + WALL * 2) else Vector3.new(deck.Size.X + WALL * 2, high, WALL)
+		wall.CFrame = deck.CFrame * CFrame.new(way * (half + Vector3.one * WALL / 2) + Vector3.yAxis * (half.Y + high / 2))
+		wall.Parent = deck
+	end
 end
 
 -- Friend answers. Roblox needs a moment to reply, so a missing answer means "ask again on the next pass".
@@ -101,12 +125,10 @@ local function tell(player: Player, reason: string, room: Room)
 	notice:FireClient(player, reason, room.id, if host then host.DisplayName else nil)
 end
 
--- Puts a player beside the deck, on the side away from the capsule. They must step off before joining again.
+-- Puts a player beside the deck, on the side away from the capsule. They must walk up to it again before they can join again.
 local function stepOff(room: Room, player: Player)
-	local visit = room.visits[player]
-	if visit then
-		visit.mustLeave = true
-	end
+	local now = workspace:GetServerTimeNow()
+	room.visits[player] = { since = now, mustLeave = true, told = nil, settling = now + SETTLE }
 	local character = player.Character
 	if not character or not onDeck(room, player) then
 		return
@@ -238,8 +260,8 @@ local function invite(room: Room, host: Player, guest: Player)
 	})
 end
 
--- Onto the free half of the deck, where the normal rule of standing on it holds.
-local function bring(room: Room, player: Player): boolean
+-- Onto the free half of the deck, where the normal rule of standing on it holds. near: just through the wall they touched instead.
+local function bring(room: Room, player: Player, near: boolean?): boolean
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -257,6 +279,12 @@ local function bring(room: Room, player: Player): boolean
 	local deck, place = room.deck, #room.party.members -- everybody a little further round the middle
 	local reach = math.min(deck.Size.X, deck.Size.Z) * 0.28
 	local at = deck.CFrame * Vector3.new(math.cos(place * 1.9) * reach, deck.Size.Y / 2 + 3.2, math.sin(place * 1.9) * reach)
+	if near then
+		local from, half = deck.CFrame:PointToObjectSpace(root.Position), deck.Size / 2
+		local inside = Vector3.new(math.clamp(from.X, 1.6 - half.X, half.X - 1.6), math.max(from.Y, half.Y + 3), math.clamp(from.Z, 1.6 - half.Z, half.Z - 1.6))
+		character:PivotTo(character:GetPivot() + (deck.CFrame * inside - root.Position))
+		return onDeck(room, player)
+	end
 	local face = (room.capsule:GetPivot().Position - deck.Position) * Vector3.new(1, 0, 1)
 	character:PivotTo(CFrame.lookAlong(at, if face.Magnitude > 0.1 then face.Unit else Vector3.zAxis))
 	return onDeck(room, player)
@@ -290,7 +318,7 @@ local function answer(player: Player, id: any, yes: any)
 		for _, other in rooms do
 			other.visits[player] = nil
 		end
-		room.visits[player] = { since = now, mustLeave = false, told = nil, settling = now + 1 }
+		room.visits[player] = { since = now, mustLeave = false, told = nil, settling = now + SETTLE }
 		close(card, now, "Joined")
 		publish(room)
 	else -- cannot happen after the look above, but nobody may end up on a deck without a reason
@@ -316,7 +344,8 @@ local function welcome(room: Room, player: Player, visit: Visit, now: number)
 	end
 	local joined, reason = Party.enter(party, player, now, friend)
 	if joined then
-		visit.told = nil
+		visit.told, visit.settling = nil, now + SETTLE
+		bring(room, player, true)
 	elseif reason ~= visit.told then -- say it once, and again only if the reason changes
 		visit.told = reason
 		tell(player, reason :: string, room)
@@ -325,12 +354,21 @@ end
 
 local function step(room: Room, now: number)
 	local party = room.party
-	for player in room.visits do
-		if not onDeck(room, player) and now >= (room.visits[player].settling or 0) then
+	for player, visit in table.clone(room.visits) do
+		if not Party.has(party, player) and now >= (visit.settling or 0) and not within(room, player, TOUCH) then
 			room.visits[player] = nil
-			if party.phase ~= "Launching" then
-				Party.leave(party, player)
-			end
+		end
+	end
+	for _, player in if party.phase == "Launching" then {} else table.clone(party.members) do
+		local visit = room.visits[player]
+		if onDeck(room, player) or (visit and now < (visit.settling or 0) and alive(player)) then
+			continue
+		elseif alive(player) then -- thrown out by something: only the button lets you go
+			room.visits[player] = { since = if visit then visit.since else now, mustLeave = false, told = nil, settling = now + SETTLE }
+			bring(room, player)
+		else
+			room.visits[player] = nil
+			Party.leave(party, player)
 		end
 	end
 	local host = party.host
@@ -345,7 +383,7 @@ local function step(room: Room, now: number)
 	end
 	local queue = {}
 	for _, player in Players:GetPlayers() do
-		if onDeck(room, player) then
+		if within(room, player, TOUCH) then
 			room.visits[player] = room.visits[player] or { since = now, mustLeave = false, told = nil }
 			table.insert(queue, player)
 		end
@@ -356,7 +394,11 @@ local function step(room: Room, now: number)
 	end)
 	for _, player in queue do
 		if not Party.has(party, player) then
-			welcome(room, player, room.visits[player], now)
+			local visit = room.visits[player]
+			welcome(room, player, visit, now)
+			if not Party.has(party, player) and onDeck(room, player) and now >= (visit.settling or 0) then
+				stepOff(room, player) -- nobody is shut in without a seat
+			end
 		end
 	end
 	publish(room)
@@ -420,6 +462,7 @@ function RoomService.Init()
 			value.Name = RoomConfig.tag(id)
 			value.Parent = folder
 			local room: Room = { id = id, deck = deck, capsule = capsule, value = value, party = Party.new(RoomConfig), visits = {}, freeAt = nil, flying = false }
+			fence(deck)
 			publish(room)
 			table.insert(rooms, room)
 		else

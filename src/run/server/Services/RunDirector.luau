@@ -435,29 +435,24 @@ local function close(result: string)
 	end
 end
 
--- Builds the map. The crew sits in a shut capsule until it stands, so this never gives up: the same map again, then another one of the
--- same place, and in the end the plain shop.
+-- Builds the map. The crew sits in a shut capsule until it stands, so this never gives up. It is always the place the crew asked for:
+-- first exactly as planned, then laid out anew, and from the fourth try on without the extras (problems, company, special task).
 local function build(sheet: any)
-	for try = 1, 5 do
-		if try == 2 or try == 3 then
+	local try = 0
+	repeat
+		try += 1
+		if try > 1 then
 			sheet.seed += 1009
-		elseif try > 3 then
-			sheet.seed += 1009
-			sheet.spec = table.clone(sheet.spec)
-			sheet.spec.location, sheet.spec.target, sheet.task = "Supermarket", "Chicken", "Catch"
-			local fit = Fit.monster("Supermarket", "Dinosaur")
-			sheet.monster = { id = fit.id, size = "Usual", form = fit.form, scale = fit.scale, build = 1 }
-			sheet.twists, sheet.company = {}, {}
+			task.wait(math.min(try / 10, 2)) -- a new slice of time, in case the server was too slow
+		end
+		if try > 3 then
+			sheet.twists, sheet.company, sheet.task = {}, {}, "Catch"
 		end
 		local built = Guard.wait(`Map {sheet.spec.location}`, function()
 			ContractService.Load(sheet)
 			return true
 		end)
-		if built then
-			return
-		end
-		task.wait() -- a new slice of time, in case the server was too slow
-	end
+	until built
 end
 
 local function step()

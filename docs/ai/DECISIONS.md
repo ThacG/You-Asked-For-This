@@ -4,6 +4,11 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2027-01-01 | Mutations multiply the value of an item in full, also with each other: × 10 and × 20 are × 200. Bad ones make it cheaper, × 0.5. | Thac: crazy scaling is wanted |
+| 2027-01-01 | The game always loads the place that was asked for. There is no stand-in map. A map that fails is built again with another seed. | Thac refused a supermarket instead of the mansion |
+| 2027-01-01 | Pads in the lobby are left with LEAVE only, touching them joins | Requested by Thac |
+| 2027-01-01 | The money board shows the money somebody owns now, not all they ever earned. Every item counts for best find. | Requested by Thac |
+| 2027-01-01 | Every place gets a closing sound of its own, made and rated by Astra while ElevenLabs has no credits | Requested by Thac |
 | 2027-01-01 | The capsule gets no marker on the screen | Thac: finding the way back should be harder. The column of light and the HOME signs outdoors stay until Thac says otherwise. |
 | 2027-01-01 | Whoever is down watches a teammate and can switch, with `< NAME >` at the bottom | Thac: being down should not be boring |
 | 2027-01-01 | A failing rule never stops the round. It is reported once and skipped. | In the published game the clock stood at 0 and LEAVE did nothing. One error in one rule used to end the loop for everybody. |

@@ -204,6 +204,16 @@ local function addAlarm(part: Instance)
 	end
 end
 
+-- What says that time is running out, in every place something of its own: a sound, how often, and how many seconds lie between.
+local CUES = {
+	School = { "CallBell", 3, 0.8 }, Hospital = { "OfferChime", 2, 1.6 }, Prison = { "StormSiren", 1, 0 }, Mansion = { "GraveBell", 3, 1.9 },
+	Station = { "StormSiren", 1, 0 }, Hotel = { "LiftBell", 3, 1.1 }, Museum = { "OfferChime", 2, 1.8 }, Backrooms = { "PhoneRing", 1, 0 },
+	Beach = { "ProblemWhistle", 3, 0.9 }, Circus = { "ProblemWhistle", 2, 1 }, Castle = { "TideHorn", 1, 0 }, Cavern = { "CallBell", 4, 0.7 },
+	Forest = { "TideHorn", 1, 0 }, Desert = { "CallBell", 4, 0.6 }, Graveyard = { "GraveBell", 4, 1.9 }, Farm = { "CallBell", 5, 0.45 },
+	City = { "StormSiren", 1, 0 }, Arctic = { "TideHorn", 1, 0 }, Candyland = { "OfferChime", 3, 1.3 }, Underwater = { "TideHorn", 1, 0 },
+	Volcano = { "StormSiren", 1, 0 }, Moon = { "StormSiren", 1, 0 },
+} :: { [string]: { any } }
+
 -- The rows die one after another, from the far end towards the way out. The entrance keeps its light.
 local function close()
 	closedAt = os.clock()
@@ -214,12 +224,19 @@ local function close()
 	for _, lamp in lamps do
 		lamp.diesAt = if lamp.state == "Exit" then math.huge else os.clock() + 0.5 + 2.8 * (1 - lamp.at.Z / far)
 	end
-	if not dark then -- it has been off all along
+	local place = shop and shop:GetAttribute("Place") :: string?
+	local cue = if place then CUES[place] else nil
+	if not dark and not (shop and shop:GetAttribute("Open")) then -- off all along, or there is no power out here
 		Sfx.play("ShopPowerCut", 0.8)
 	end
-	task.delay(3.6, function()
-		if closedAt then
-			Sfx.play("ShopClosing", 0.6)
+	local mine = closedAt
+	task.delay(if shop and shop:GetAttribute("Open") then 0.3 else 3.6, function()
+		for _ = 1, if cue then cue[2] else 1 do
+			if closedAt ~= mine then -- the next contract has begun
+				return
+			end
+			Sfx.play(if cue then cue[1] else "ShopClosing", 0.6) -- only the supermarket has a loudspeaker that talks about a shop
+			task.wait(if cue then cue[3] else 0)
 		end
 	end)
 end

@@ -1,6 +1,6 @@
 --!strict
--- The leaderboards. One number per player and board in Roblox's ordered data stores, which only ever goes up, so a repeated or late
--- message does no harm. Reading is rare and shared by the whole server. When Roblox has no budget left, the old list stays.
+-- The leaderboards. One number per player and board in Roblox's ordered data stores. It only ever goes up, so a repeated or late message
+-- does no harm. Only Money goes down as well: it is what somebody owns right now, written again whenever it changed (Thac, 1 January 2027). Reading is rare and shared by the whole server. When Roblox has no budget left, the old list stays.
 local Players = game:GetService("Players")
 local UserService = game:GetService("UserService")
 
@@ -25,20 +25,23 @@ local function key(userId: number): string
 	return `User_{userId}`
 end
 
-function Boards.scores(stats: { [string]: any }, earned: number): { [string]: number }
-	return { Depth = stats.depth, Money = earned, Contracts = stats.contracts, Find = stats.bestFind or 0 }
+-- cash: what they can spend now.
+function Boards.scores(stats: { [string]: any }, cash: number): { [string]: number }
+	return { Depth = stats.depth, Money = cash, Contracts = stats.contracts, Find = stats.bestFind or 0 }
 end
 
 -- Writes what is better than the boards know. What does not fit into the budget, or fails, is tried again when the player joins the lobby.
 -- Yields. Returns the scores the boards have now.
-function Boards.post(userId: number, stats: { [string]: any }, earned: number, posted: { [string]: number }): { [string]: number }
+function Boards.post(userId: number, stats: { [string]: any }, cash: number, posted: { [string]: number }): { [string]: number }
 	local done: { [string]: number } = {}
-	for board, score in Boards.scores(stats, earned) do
-		local store = Boards.Stores[board]
-		if score > 0 and score > (posted[board] or 0) and store.room("Write") and store.room("Read") then
-			local ok, problem = pcall(store.raise, key(userId), score)
+	for board, score in Boards.scores(stats, cash) do
+		local store, before = Boards.Stores[board], posted[board] or 0
+		local new = if board == "Money" then score ~= before else score > before
+		if new and store.room("Write") and store.room("Read") then
+			local ok, problem = pcall(if board == "Money" then store.set else store.raise, key(userId), score)
 			if ok then
 				done[board] = score
+				Boards.note(board, userId, score)
 			else
 				warn("[Boards]", board, "could not be written:", problem)
 			end
@@ -102,12 +105,30 @@ function Boards.refresh(board: string, now: number): boolean
 	local list = {}
 	for _, entry in found do
 		local id = tonumber(string.match(entry.key, "^User_(%-?%d+)$"))
-		if id then
+		if id and entry.value > 0 then
 			table.insert(list, { id = id, score = entry.value })
 		end
 	end
 	lists[board] = { rows = name(Boards.order(list, Boards.Show)), at = now }
 	return true
+end
+
+-- Puts a new score into the list this server has already, so nobody waits minutes for their own.
+function Boards.note(board: string, userId: number, score: number)
+	local known = lists[board]
+	if not known then
+		return
+	end
+	local list: { Score } = {}
+	for _, row in known.rows do
+		if row.id ~= userId then
+			table.insert(list, { id = row.id, score = row.score })
+		end
+	end
+	if score > 0 then
+		table.insert(list, { id = userId, score = score })
+	end
+	known.rows = name(Boards.order(list, Boards.Show))
 end
 
 function Boards.global(board: string): ({ Row }?, number?)

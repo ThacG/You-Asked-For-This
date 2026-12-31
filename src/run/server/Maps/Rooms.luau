@@ -17,6 +17,7 @@ local Maze = require(script.Parent.Parent.Backrooms.Maze)
 local RunService = game:GetService("RunService")
 local Outdoors = require(script.Parent.Outdoors)
 local Rock = require(script.Parent.Rock)
+local MapBoard = require(script.Parent.MapBoard)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
 local Storeys = require(script.Parent.Parent.Storeys)
@@ -72,26 +73,33 @@ local function sign(on: BasePart, face: Enum.NormalId, words: string, color: Col
 	label.Text, label.TextColor3, label.TextScaled, label.FontFace, label.Parent = words, color, true, FONT, gui
 end
 
--- The plan of the building on the wall opposite the capsule. Head office considers it complete.
-local function mapBoard(board: BasePart, random: Random, title: string, back: Color3)
-	local gui = Instance.new("SurfaceGui")
-	gui.Name, gui.Face, gui.PixelsPerStud, gui.SizingMode, gui.LightInfluence, gui.MaxDistance = "Map", Enum.NormalId.Front, 40, Enum.SurfaceGuiSizingMode.PixelsPerStud, 0.2, 90
-	local function text(words: string, x: number, y: number, w: number, h: number, color: Color3, back: Color3?)
-		local label = Instance.new("TextLabel")
-		label.Position, label.Size, label.BorderSizePixel = UDim2.fromScale(x, y), UDim2.fromScale(w, h), 0
-		label.BackgroundColor3, label.BackgroundTransparency = back or PAPER, if back then 0 else 1
-		label.Text, label.TextColor3, label.TextScaled, label.FontFace, label.Parent = words, color, true, FONT, gui
-	end
-	text(title, 0.05, 0.03, 0.9, 0.12, PAPER)
-	for c = 0, 5 do
-		for r = 0, 4 do
-			text("", 0.05 + c * 0.152, 0.18 + r * 0.152, 0.14, 0.14, INK, back:Lerp(INK, random:NextNumber(0, 0.12)))
+-- The plan of the ground floor on the wall opposite the capsule, and below it what the other floors have.
+local function mapBoard(board: BasePart, plan: Maze.Plan, theme: any, title: string, back: Color3)
+	local areas: { MapBoard.Area }, stairs, floors = {}, {}, {} :: { [number]: { string } }
+	for _, room in plan.rooms do
+		local name, storey = (room :: any).name or (if theme then theme.rooms else Maze.Kinds)[room.kind].name, Storeys.of(room.box.z)
+		if room.kind == "Stairs" then
+			continue
+		elseif storey == 0 then
+			table.insert(areas, { x = room.box.x, z = room.box.z, w = room.box.w, d = room.box.d, name = name, color = MapBoard.tone(back, room.kind) })
+		else
+			floors[storey] = floors[storey] or {}
+			if #floors[storey] < 5 and not table.find(floors[storey], name) then
+				table.insert(floors[storey], name)
+			end
 		end
 	end
-	for _, at in { { 0, 3 }, { 2, 1 }, { 4, 4 }, { 4, 0 } } do
-		text("YOU ARE HERE", 0.05 + at[1] * 0.152, 0.2 + at[2] * 0.152, 0.29, 0.1, INK, MINT)
+	local levels, foot = (plan :: any).storeys or { 0 }, {}
+	for storey, names in floors do
+		local level = levels[storey + 1] or storey
+		table.insert(foot, `{if level < 0 then "BELOW" else `FLOOR {level + 1}`}: {table.concat(names, ", ")}`)
 	end
-	gui.Parent = board
+	for _, stair in plan.stairs or {} do
+		if stair.from == 0 then
+			table.insert(stairs, { x = stair.x, z = stair.z, up = (levels[stair.to + 1] or 1) >= 0 })
+		end
+	end
+	MapBoard.draw(board, areas, { title = title, stairs = stairs, foot = foot })
 end
 
 -- For every room the doorway that leads back towards the capsule, by the doorways that never move.
@@ -137,7 +145,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	local UP = style.wall.high or LAMPS
 	ShopDress.Load()
 	-- Outside Studio a tall hall whose models are not all there stays the old room.
-	local plain = Halls.List[id] ~= nil and not RunService:IsStudio() and not Halls.ready(ShopDress.Has, id)
+	local plain = Halls.List[id] ~= nil and not RunService:IsStudio() and not Halls.ready(id, ShopDress.Has)
 	local layout: any = if theme then Maze.of(id, plain) else Maze
 	theme = if plain then layout.Theme else theme
 	local plan: Maze.Plan = Secrets.add(Storeys.add(layout.plan(seed), layout, id, seed, want.flat), layout, want.finds, seed)
@@ -238,6 +246,21 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 
 	local shell = group("Shell")
 	local places: { Folder }, roofs: { Part } = {}, {}
+	local roofAt: { [Part]: any } = {} -- where in map space such a ceiling lies, because its height alone could mean the next storey
+	-- Which storey lies highest over this point of the map. The same point when there is only the roof, nothing deep in the ground.
+	local function over(x: number, z: number): number?
+		local k = Storeys.of(z)
+		local plain, best = z - k * Storeys.Shift, k + 1
+		if base[best] < 0 then
+			return nil
+		end
+		for i in levels do
+			if base[i] > base[best] and covered(i, x, plain) then
+				best = i
+			end
+		end
+		return plain + (best - 1) * Storeys.Shift
+	end
 	local hall: any = nil -- the museum, the hotel and the places in shared/Halls have one
 	for _, room in plan.rooms do
 		local box = room.box
@@ -281,16 +304,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			ceiling.Transparency, ceiling.CanQuery = 1, false
 		else
 			cover(ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
-			local over = Storeys.of(box.z) > 0
-			for k = 2, #levels do
-				for x = box.x - box.w / 2 + 20, box.x + box.w / 2, 40 do
-					for z = box.z - box.d / 2 + 20, box.z + box.d / 2, 40 do
-						over = over or covered(k, x, z)
-					end
-				end
-			end
-			if not over then -- nobody breaks a ceiling with a floor on it
+			if base[Storeys.of(box.z) + 1] >= 0 then -- on every storey. Where a floor lies on top it stays whole, see over.
 				table.insert(roofs, ceiling)
+				roofAt[ceiling] = { x = box.x, z = box.z, w = box.w, d = box.d }
 			end
 		end
 		-- Every 40 studs have four lamps in the ceiling, and at most one of them still works. A chair always gets it.
@@ -741,7 +757,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			keep(at + into * 2.4, 5)
 		end
 	end
-	mapBoard(block(shell, "MapBoard", Vector3.new(10.4, 9, 0.3), Vector3.new(20, 6.2, Maze.Cell - 0.75), INK), random, style.map, WALL)
+	mapBoard(block(shell, "MapBoard", Vector3.new(11.6, 9.4, 0.3), Vector3.new(20, 6.2, Maze.Cell - 0.75), INK), plan, theme, style.map, WALL)
 
 	local cave: Rock.Cave?
 	if style.rock then
@@ -851,7 +867,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		-- For whoever stands or lies there, so on stairs it follows the steps.
 		folder = folder, place = if #stairs == 0 then place else function(at: Vector3): CFrame
 			return place(at + Vector3.yAxis * rise(at.X, at.Z))
-		end, loot = loot, plan = plan, layout = layout, homes = homes, roofs = roofs, tops = tops, open = style.tops ~= nil, top = HIGH,
+		end, loot = loot, plan = plan, layout = layout, homes = homes, roofs = roofs, roofAt = roofAt, over = if #levels > 1 then over else nil, high = high, tops = tops, open = style.tops ~= nil, top = HIGH,
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		carve = if cave then cave.carve else nil,

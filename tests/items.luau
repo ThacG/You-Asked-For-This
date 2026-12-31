@@ -73,7 +73,7 @@ return function(run: any, server: any, common: any)
 	-- Mutations: the table
 	local ids, ranks = {}, {}
 	for _, row in Mutations.List do
-		assert(not ids[row.id] and row.times > 1 and row.chance > 0 and row.chance < 0.05 and row.joke ~= "" and Mutations.rank(row.id) > 0, row.id)
+		assert(not ids[row.id] and row.times > 0 and row.times ~= 1 and row.chance > 0 and row.chance < 0.05 and row.joke ~= "" and Mutations.rank(row.id) > 0, row.id)
 		assert(not row.tag or Mutations.Causes[row.tag], row.id)
 		ids[row.id], ranks[row.rarity] = true, true
 	end
@@ -118,14 +118,21 @@ return function(run: any, server: any, common: any)
 	-- Worth, size, names
 	local all = {}
 	for _, row in Mutations.List do
-		assert(Mutations.factor({ row.id }) == row.times and Mutations.value(100, { row.id }) > 100)
+		assert(Mutations.factor({ row.id }) == row.times and Mutations.value(100, { row.id }) == 100 * row.times)
+		assert(row.times > 1 or Mutations.rank(row.id) <= 2, "a rare one is never bad")
 		local more = table.clone(all)
 		table.insert(more, row.id)
-		assert(Mutations.factor(more) >= Mutations.factor(all), row.id)
+		near(Mutations.factor(more), math.min(Mutations.Cap, Mutations.factor(all) * row.times), 1e-9, row.id)
 		all = more
 	end
 	assert(Mutations.factor(all) == Mutations.Cap and Mutations.value(10, nil) == 10 and Mutations.value(10, {}) == 10)
-	near(Mutations.factor({ "Golden", "Huge" }), 4.4, 1e-9, "Golden and Huge")
+	near(Mutations.factor({ "Golden", "Huge" }), 9, 1e-9, "Golden and Huge")
+	assert(Mutations.value(50, { "Rusty" }) == 25 and Mutations.value(25, { "Colossal", "Galaxy" }) == 5000 and Mutations.value(1, { "Rusty", "Overdue" }) == 1)
+	local mean = 1
+	for _, row in Mutations.List do
+		mean *= 1 + row.chance * (row.times - 1)
+	end
+	assert(mean > 1.1 and mean < 1.6, `an average find is worth x{mean}`)
 	for kind, row in Items.Rows do
 		local side = math.max(row.size.X, row.size.Y, row.size.Z)
 		assert(side * Mutations.scale(all, side) <= math.max(side, Mutations.Sizes.longest) + 1e-6, kind)
@@ -141,11 +148,11 @@ return function(run: any, server: any, common: any)
 	local ledger = Ledger.new(Config)
 	local odd = Ledger.add(ledger, "Mug", Mutations.value(10, { "Huge", "Golden" }), { "Huge", "Golden" })
 	local plain = Ledger.add(ledger, "Mug", 10)
-	assert(plain.m == nil and odd.value == 44 and Ledger.grab(ledger, odd.id, 1, 1) and Ledger.grab(ledger, plain.id, 1, 2))
+	assert(plain.m == nil and odd.value == 90 and Ledger.grab(ledger, odd.id, 1, 1) and Ledger.grab(ledger, plain.id, 1, 2))
 	local again = Ledger.load(Config, Ledger.save(ledger))
-	assert(table.concat(again.items[1].m, ",") == "Huge,Golden" and again.items[2].m == nil and again.items[1].value == 44)
+	assert(table.concat(again.items[1].m, ",") == "Huge,Golden" and again.items[2].m == nil and again.items[1].value == 90)
 	local goods = Ledger.bank(again, { 1 }, 0)[1].goods
-	assert(#goods == 2 and goods[1].v == 44 and goods[1].m[2] == "Golden" and goods[2].m == nil)
+	assert(#goods == 2 and goods[1].v == 90 and goods[1].m[2] == "Golden" and goods[2].m == nil)
 	local old = Ledger.load(Config, { { id = 1, kind = "Mug", value = 9, place = "Hand", owner = 1, slot = 1 } })
 	assert(old.items[1].m == nil and Ledger.bank(old, { 1 }, 0)[1].goods[1].v == 9)
 	return `{kinds} kinds, {places} places with one of each rarity, {#Mutations.List} mutations, {rolls} rolls`

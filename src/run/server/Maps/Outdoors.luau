@@ -13,6 +13,7 @@ local Field = require(script.Parent.Parent.Open.Field)
 local Floor = require(script.Parent.Parent.Floor)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
+local MapBoard = require(script.Parent.MapBoard)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
 local Soils = require(script.Parent.Parent.Open.Soils)
@@ -166,6 +167,9 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 				name = "Stream"
 			elseif plan.river and Candy.near(plan.river, x, z) <= Candy.Half + 1 then
 				name = soil.water
+			end
+			if Field.bare(x, z) and z > -34 then
+				name = soil.path
 			end
 			local slot = slots[name]
 			for j = 1, tall do
@@ -673,6 +677,26 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 				end
 			end
 		end
+	end
+	-- The map of the land, on two posts beside the way out of the capsule.
+	do
+		local side = if plan.river and Candy.near(plan.river, 14, 16) < Candy.near(plan.river, -14, 16) then -1 else 1
+		local at = place(Vector3.new(side * 14, FEET, 16)) * CFrame.Angles(0, side * 0.5, 0)
+		for _, x in { -4.6, 4.6 } do
+			block(shell, "MapPost", Vector3.new(0.5, 11, 0.5), at * CFrame.new(x, 5, 0.35), POLE, { Material = Enum.Material.Wood, CanQuery = false })
+		end
+		block(shell, "MapFrame", Vector3.new(10.4, 8.4, 0.3), at * CFrame.new(0, 6.7, 0.12), POLE, { Material = Enum.Material.WoodPlanks, CanQuery = false })
+		local board = block(shell, "MapBoard", Vector3.new(9.8, 7.8, 0.3), at * CFrame.new(0, 6.7, -0.06), INK, { CanCollide = false, CanQuery = false })
+		local areas: { MapBoard.Area } = {}
+		for _, room in plan.rooms do
+			local zone, ground = (land.zones :: any)[room.kind], room.kind == land.rest
+			table.insert(areas, {
+				x = room.box.x, z = room.box.z, w = room.box.w, d = room.box.d,
+				name = if room.kind == "Home" then "SAFE" elseif ground or not zone then nil else zone.name,
+				color = if room.kind == "Home" then MINT else MapBoard.tone(Color3.fromHex("C9B27A"), room.kind),
+			})
+		end
+		MapBoard.draw(board, areas, { title = `{string.upper(id)} · VISITOR MAP` })
 	end
 	local beacon = block(shell, "Beacon", Vector3.new(150, 1.6, 1.6), threshold * CFrame.new(0, 88, -10) * CFrame.Angles(0, 0, math.pi / 2), FRAME, { Shape = Enum.PartType.Cylinder, Material = Enum.Material.Neon, Transparency = 0.45, CanCollide = false, CanQuery = false, CastShadow = false })
 	beacon:SetAttribute("Home", true)

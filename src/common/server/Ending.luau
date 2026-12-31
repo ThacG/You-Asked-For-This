@@ -15,13 +15,14 @@ function Ending.summary(record: Records.Record?, total: number, goods: Bank.Good
 		return nil
 	end
 	local won = record.status == "Returned"
-	local value = total
+	local value, find = total, (run.finds or {})[tostring(userId)] or 0 -- found is found, also when it never got home
 	for _, thing in goods or {} do
 		value += thing.v
+		find = math.max(find, thing.v)
 	end
 	return {
 		depth = math.max(run.done or 0, if won then run.depth else run.depth - 1), contracts = run.done or 0, objectives = run.objectives or run.done or 0, value = value, won = won,
-		find = (run.finds or {})[tostring(userId)] or 0, -- found is found, also when it never got home
+		find = find,
 	}
 end
 
@@ -45,7 +46,7 @@ function Ending.settle(userId: number, runId: string, total: number, goods: Bank
 	local paid = Bank.pay(userId, runId, total, goods)
 	if profile then
 		task.spawn(pcall, function()
-			Boards.post(userId, profile.stats, Bank.read(userId).coins, profile.posted)
+			Boards.post(userId, profile.stats, Profile.purse(profile, Bank.read(userId).coins), profile.posted)
 		end)
 	end
 	return paid

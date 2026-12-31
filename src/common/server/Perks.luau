@@ -367,7 +367,13 @@ end
 
 -- Coming and going -------------------------------------------------------------------------------------------------------------------
 
-Perks.Loaded = nil :: ((Player, Shop.Profile, number) -> ())? -- called once per player, when their profile has been read
+Perks.Loaded = nil :: ((Player, Shop.Profile, number) -> ())? -- called once per player with what they own, when their profile has been read
+
+-- What somebody can spend now. nil until their profile has been read.
+function Perks.purse(player: Player): number?
+	local guest = guests[player]
+	return if guest and guest.loaded then Profile.purse(guest.profile, guest.coins) else nil
+end
 
 local function arrive(player: Player)
 	if guests[player] then
@@ -407,13 +413,24 @@ local function arrive(player: Player)
 		if guests[player] ~= guest then
 			return
 		elseif ok and good then
+			local best = 0 -- until 1 January 2027 only treasures counted as finds, so what lies in the stash makes up for it
+			for _, thing in account.stash do
+				best = math.max(best, thing.v)
+			end
+			if best > profile.stats.bestFind then
+				local kept, better = pcall(Profile.found, player.UserId, best)
+				if guests[player] ~= guest then
+					return
+				end
+				profile = if kept then better else profile
+			end
 			guest.loaded = true
 			Perks.update(player, profile, account.coins)
 			showSettings(player, guest)
 			news(player, "View", Perks.view(player))
 			task.spawn(GiftDesk.greet, player, profile)
 			if Perks.Loaded then
-				task.spawn(Perks.Loaded, player, profile, account.coins)
+				task.spawn(Perks.Loaded, player, profile, Profile.purse(profile, account.coins))
 			end
 			return
 		end

@@ -13,7 +13,23 @@ Codex and Claude Code alternate on this repository. When one reaches its usage l
 
 Update the section below before stopping and after each milestone, since a limit can arrive without warning. Record what is verified, what is only assumed, the next step, anything waiting on Thac or Mint, and local files outside Git. Leave uncommitted work described here. Name the agent in the commit trailer. Never record keys, tokens or session IDs.
 
-## Latest session · 1 January 2027, early morning · Claude Code
+## Latest session · 1 January 2027, 05:45 · Claude Code
+
+**Thac's second list while playing live with Aki. Both release files are ready, waiting for Thac to publish both**, see the [tester release](../TESTER_RELEASE.md).
+
+| Point | State |
+| --- | --- |
+| Depth 2 stuck, bar at 97% | **Exact cause found:** the arguments of `Halls.ready` in Maps/Rooms.luau were swapped, which only runs outside Studio, so every place with halls failed there. No stand-in map any more. 84 loads in all 21 places on the final code, before that 490 |
+| Roofs on every floor, things in hand, river, grass in the capsule | Fixed, looked at in Studio. The clear way before the doors is `Field.Lane`, bare ground is `Field.bare` |
+| Mutations multiply in full | `times` in Mutations.luau |
+| Contract sheet, a map outside in every place | ScreenController, Maps/MapBoard.luau |
+| Closing sound per place | `CUES` in MoodController, with sounds that exist. **Astra makes own ones**, work in assets/.local/SoundRound_2027-01-01/closing |
+| Lobby pads, hosting form | RoomService `fence`, PartyView. Walked, jumped and clicked with one player |
+| Money board, best find | Only treasures had counted as finds, now everything does. Money is written up and down. Rule suites, money also in Studio |
+
+Codex has very little left this week, reset 6 January 12:29. The next sounds have to wait for it.
+
+## Before that · 1 January 2027, early morning · Claude Code
 
 **Thac's list after the third playtest, played live with Aki. Done and in the release file, waiting for Thac to publish the capsule run.** The lobby did not change.
 

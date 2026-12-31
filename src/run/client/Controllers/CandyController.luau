@@ -74,7 +74,7 @@ local function river(part: BasePart)
 	if pool then
 		return
 	end
-	table.insert(flows, { layer = layer, from = part.Size.Z / 2, speed = Candy.Speed / 2 })
+	table.insert(flows, { layer = layer, from = part.Size.Z / 2, speed = Candy.Speed }) -- as fast as it carries you. Its front points down the river, and a larger offset moves the picture to the back.
 end
 
 local function fountain(core: BasePart)
@@ -243,7 +243,7 @@ local function frame(_: number)
 	local calm = Ui.calm()
 	local eye = workspace.CurrentCamera.CFrame.Position
 	for _, one in if calm then {} else flows do
-		one.layer.OffsetStudsV = (one.from + t * one.speed) % one.layer.StudsPerTileV
+		one.layer.OffsetStudsV = (one.from - t * one.speed) % one.layer.StudsPerTileV
 	end
 	for _, one in drips do
 		local share = if calm then 0.5 else (t * 0.9 + one.phase) % 1

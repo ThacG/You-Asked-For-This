@@ -27,39 +27,50 @@ local function board(part: BasePart): () -> ()
 	Hardware.steel(gui, 3, 3, W - 6, H - 12)
 	local paper = Hardware.paper(gui, 20, 34, W - 40, H - 62, 11)
 	Hardware.clip(gui, W / 2, 38, 76)
-	local lines = {}
-	for i, at in { { 14, 58, 25 }, { 78, 24, 19 }, { 110, 24, 18 }, { 134, 24, 18 }, { 168, 26, 17 }, { 196, 26, 17 } } do
-		local line = text(paper, "", 12, at[1] + 6, W - 64, at[2], at[3], if i > 4 then RED else Hardware.INK)
+	-- Every word of the contract, also those that head office or the dice picked: a small heading and what it is.
+	local function put(x: number, y: number, w: number, h: number, size: number, color: Color3): TextLabel
+		local line = text(paper, "", x, y, w, h, size, color)
 		line.TextWrapped, line.TextScaled, line.ZIndex = true, true, 5
-		Ui.make("UITextSizeConstraint", { MaxTextSize = at[3] }, line)
-		lines[i] = line
+		Ui.make("UITextSizeConstraint", { MaxTextSize = size }, line)
+		return line
 	end
-	local rule = box(paper, 12, 109, W - 64, 2, Hardware.INK)
+	local title = put(12, 18, W - 64, 42, 23, Hardware.INK)
+	local rows = {}
+	for i, at in { { "WHERE", 62, 20, 17, Hardware.INK }, { "MONSTER", 84, 36, 17, RED }, { "PROBLEM", 122, 52, 17, RED }, { "PAY", 182, 20, 17, Hardware.INK }, { "TIME", 203, 20, 17, Hardware.INK } } do
+		local head = put(12, at[2] + 2, 50, 16, 11, Kit.SLATE)
+		rows[i] = { head = head, words = at[1], value = put(64, at[2], W - 116, at[3], at[4], at[5]) }
+		rows[i].value.TextYAlignment = Enum.TextYAlignment.Top
+	end
+	local rule = box(paper, 12, 177, W - 64, 2, Hardware.INK)
 	rule.ZIndex = 5
 	return function()
 		local sheet = State.list("Sheet")
-		rule.Visible = sheet ~= nil
-		if not sheet or State.get("Phase") == "Reveal" then -- the paper comes first
-			rule.Visible = false
-			for i, line in lines do
-				line.Text = if i == 1 then "NOT WRITTEN YET" elseif i == 2 then "That is your job." else ""
-			end
+		local ready = sheet ~= nil and State.get("Phase") ~= "Reveal" -- the paper comes first
+		rule.Visible = ready
+		for _, row in rows do
+			row.head.Text, row.value.Text = if ready then row.words else "", ""
+		end
+		if not ready then
+			title.Text = "NOT WRITTEN YET. That is your job."
 			return
 		end
-		lines[1].Text = Objectives.title(sheet.task, RunText.name(sheet.spec.target):upper())
-		lines[2].Text = RunText.name(sheet.spec.location)
-		lines[3].Text = `Pay {RunText.money(sheet.pay)}`
-		lines[4].Text = `Time {RunText.clock(sheet.seconds)}`
-		local worries = {}
-		for _, twist in sheet.twists do
-			table.insert(worries, RunText.Twists[twist].name)
+		title.Text = Objectives.title(sheet.task, RunText.name(sheet.spec.target):upper())
+		local monsters, problems = {}, {}
+		if sheet.monster then
+			local size = sheet.monster.size
+			table.insert(monsters, `{if size and size ~= "Usual" then size .. " " else ""}{RunText.name(sheet.monster.id)}`)
 		end
 		for _, id in sheet.company or {} do
-			table.insert(worries, `{RunText.name(id):upper()} TOO`)
+			table.insert(monsters, RunText.name(id))
 		end
-		for i = 1, 2 do -- there is room for two
-			lines[4 + i].Text = if i == 2 and #worries > 2 then `! AND {#worries - 1} MORE` elseif worries[i] then `! {worries[i]}` else ""
+		for _, twist in sheet.twists do
+			table.insert(problems, RunText.Twists[twist].name)
 		end
+		rows[1].value.Text = RunText.name(sheet.spec.location)
+		rows[2].value.Text = if #monsters > 0 then table.concat(monsters, " + "):upper() else "Nobody. Suspicious."
+		rows[3].value.Text = if #problems > 0 then table.concat(problems, " + ") else "None"
+		rows[4].value.Text = RunText.money(sheet.pay)
+		rows[5].value.Text = RunText.clock(sheet.seconds)
 	end
 end
 

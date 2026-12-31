@@ -12,7 +12,22 @@ How the game gets from this repository to testers. The lobby and the capsule run
 
 Step 3 decides what people get when they press Play. An agent never does it without a yes from Thac.
 
-## Waiting to be published, 1 January 2027, 04:15
+## Waiting to be published, 1 January 2027, 05:40
+
+**Both places changed.** Publish both, one right after the other.
+
+1. Close the Studio window that still shows the old Capsule Run, without saving.
+2. Open `assets/.local/Release/New/Capsule Run.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the place `Capsule Run` → overwrite.
+3. Open `assets/.local/Release/New/Lobby.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the start place → overwrite.
+4. Tell the agent, or shut down all servers in Creator Hub.
+
+**Capsule run:** the asked place always loads, roofs break on every floor, whatever is carried is seen in front, mutations multiply, the chocolate river carries downstream, bare ground around the capsule, a sheet with every monster and problem, a map outside in every place, a closing sound per place, every item counts as a find.
+
+**Lobby:** pads with invisible walls that only LEAVE opens, a hosting form with − and + and three clear keys, the money board shows what is owned now, best find works.
+
+**Checked:** 84 loads of 21 places in the way the published game runs, both files started in Studio with one player without errors or warnings, the pads walked and jumped against, the form with a real mouse. **Not tested:** two real players, a real phone or controller, and both boards in the published game. The version before is in `assets/.local/Release/old/0101e`.
+
+## The capsule run of 1 January 2027, 04:15
 
 Only the capsule run changed. The lobby that is online stays.
 

@@ -41,6 +41,7 @@ local arms: { Arm } = {}
 local worn: { [Instance]: boolean } = {} -- what the copies were made from
 local item: Item?
 local load: { size: Vector3, body: number, at: number }? -- a caught animal, drawn by CreatureController
+local bag: { [BasePart]: Item } = {} -- what a task made you pick up, except animals: food, boxes, parcels
 local frame = CFrame.identity
 local rise, step, stride, sway, last = 0, 0, 0, Vector2.zero, CFrame.identity
 local showing = ""
@@ -69,6 +70,7 @@ local function clear()
 		rig:Destroy()
 	end
 	rig, item = nil, nil
+	table.clear(bag)
 	table.clear(arms)
 	table.clear(worn)
 end
@@ -179,9 +181,13 @@ local function hide(arm: Arm)
 end
 
 -- Both arms around something this large: where its middle goes. It stays under the middle of the screen.
-local FLOOR, FRONT = -1.72, -1.85
+-- Something low is held higher, or the bar with your pockets would hide it.
+local FLOOR, FRONT, SEEN = -1.72, -1.85, -0.5
+local function lift(high: number): number
+	return math.max(FLOOR + high / 2, SEEN - high / 2)
+end
 local function middle(size: Vector3): Vector3
-	return V(0, FLOOR + size.Y / 2, FRONT - size.Z / 2)
+	return V(0, lift(size.Y), FRONT - size.Z / 2)
 end
 
 local function hug(at: Vector3, wide: number, high: number)
@@ -195,13 +201,31 @@ local function fit(size: Vector3): number
 	return math.min(1, WIDE / size.X, HIGH / size.Y, DEEP / size.Z)
 end
 
+-- Several small things of a task lie side by side in your arms, further left and smaller when the right hand holds something else.
+local ROOM, ASIDE = { 2.3, 1.25, 0.88 }, { { 0 }, { 0.66, -0.66 }, { 0, -0.92, 0.92 } }
+local function bagged(): number
+	return math.clamp((player:GetAttribute("TaskBag") or 0) :: number, 0, 3)
+end
+local function slot(size: Vector3, place: number): (Vector3, number)
+	local count, busy = math.max(bagged(), math.min(place, 3)), item ~= nil and not item.big
+	local small = if busy then 0.6 else 1
+	local scale = math.min(1, ROOM[count] * small / size.X, HIGH * small / size.Y, DEEP * small / size.Z)
+	local x = (ASIDE[count][math.min(place, count)] or 0) * small - (if busy then 0.95 else 0)
+	return V(x, lift(size.Y * scale), FRONT - 0.25 - size.Z * scale / 2), scale
+end
+
 -- For CreatureController: is the view showing arms, and where does an animal of this size stand in them. Gives the ground under its feet
 -- and how much smaller it is drawn. body: how wide its trunk is, because tails and wings do not count for the hands.
 function HandsController.On(): boolean
 	return own and rig ~= nil
 end
 
-function HandsController.Cradle(size: Vector3, body: number): (CFrame, number)
+-- place: one of several small ones, see slot.
+function HandsController.Cradle(size: Vector3, body: number, place: number?): (CFrame, number)
+	if place then
+		local at, scale = slot(size, place)
+		return frame * CFrame.new((at - V(0, size.Y * scale / 2, 0)) * NEAR), scale * NEAR
+	end
 	load = { size = size, body = body, at = os.clock() }
 	local scale = fit(size)
 	local at = middle(size * scale)
@@ -273,6 +297,40 @@ local function take(body: BasePart?, model: Model)
 	end
 end
 
+-- Copies of the food, boxes and parcels you carry. The real ones are only for the others.
+local function load2(model: Model)
+	local mine: { [BasePart]: boolean } = {}
+	for _, body in CollectionService:GetTagged("InArms") do
+		if body:IsA("BasePart") and body:GetAttribute("By") == player.UserId and not body:GetAttribute("Beast") and body:IsDescendantOf(workspace) then
+			mine[body] = true
+			conceal(body)
+			if not bag[body] then
+				local copy = whole(body)
+				copy.Transparency = body.Transparency
+				local extras = {}
+				for _, part in copy:GetDescendants() do
+					if part:IsA("BasePart") then
+						table.insert(extras, { part = part, at = copy.CFrame:ToObjectSpace(part.CFrame), size = part.Size })
+					end
+				end
+				copy.Parent = model
+				bag[body] = { kind = body.Name, from = body, body = copy, size = body.Size, big = false, odd = {}, room = 1, pose = CFrame.identity, extras = extras, count = 0, dressed = true }
+			end
+		end
+	end
+	for body, thing in bag do
+		if not mine[body] then
+			thing.body:Destroy()
+			bag[body] = nil
+			for _, part in if body.Parent then { body, table.unpack(body:GetDescendants()) } else {} :: { any } do
+				if part:IsA("BasePart") then
+					part.LocalTransparencyModifier = 0
+				end
+			end
+		end
+	end
+end
+
 local function draw(dt: number)
 	local character, camera = player.Character, workspace.CurrentCamera
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -295,6 +353,7 @@ local function draw(dt: number)
 	local model = rig :: Model
 	local body = held(character)
 	take(body, model)
+	load2(model)
 	for _, part in character:GetChildren() do
 		if part:IsA("BasePart") and worn[part] then
 			part.LocalTransparencyModifier = 1
@@ -304,7 +363,7 @@ local function draw(dt: number)
 	if load and os.clock() - load.at > 0.2 then
 		load = nil
 	end
-	local what = if item then item.kind elseif carrying then "Arms" else ""
+	local what = if item then item.kind elseif carrying then "Arms" elseif bagged() > 0 then "Bag" else ""
 	if what ~= showing then
 		showing, rise = what, 0
 	end
@@ -329,7 +388,13 @@ local function draw(dt: number)
 	frame = camera.CFrame * CFrame.new(shift * NEAR) * CFrame.Angles(0, 0, sway.X * -0.25)
 	if what == "" then
 		return
-	elseif item and item.big then
+	end
+	for from, thing in bag do
+		local at, scale = slot(thing.size, (from:GetAttribute("Place") or 1) :: number)
+		show(thing, CFrame.new(at) * CFrame.Angles(0.12, 0, 0), scale)
+	end
+	local full = bagged() > 0
+	if item and item.big then
 		local scale = fit(item.size)
 		local size = item.size * scale
 		local at = middle(size)
@@ -350,7 +415,13 @@ local function draw(dt: number)
 			show(item, CFrame.new(at + V(0, size.Y / 2, 0)) * CFrame.Angles(0.1, 0, 0) * turn, scale)
 			reach(right, at + V(size.X * 0.06, 0, size.Z * 0.16), V(-0.42, 0.34, -0.84), V(1, 0, 0.4))
 		end
-		hide(arms[2])
+		if full then -- the other arm keeps the things of the task
+			reach(arms[2], V(-1.65, -1.45, -2.1), V(0.2, 0.36, -0.9), Vector3.yAxis)
+		else
+			hide(arms[2])
+		end
+	elseif full then
+		hug(V(0, -1.1, -2.2), if bagged() == 1 then 1.7 else 2.6, 1)
 	elseif load then
 		local scale = fit(load.size)
 		local size = load.size * scale

@@ -2,10 +2,10 @@
 -- Every word of the capsule party UI and the capsule signs.
 local PartyText = {
 	Title = "CREW UP!",
-	CrewSize = "CREW SIZE",
-	WhoCanJoin = "WHO CAN JOIN?",
+	CrewSize = "Dear Boss, how many of us are going?",
+	WhoCanJoin = "Who may join?",
 	Create = "CREATE PARTY  »",
-	Back = "Back",
+	Back = "Leave",
 	Leave = "LEAVE",
 	Start = "START NOW",
 	Host = "HOST",
@@ -14,9 +14,9 @@ local PartyText = {
 	Invite = { seat = "Invite", title = "INVITE", send = "INVITE", sent = "INVITED", none = "Nobody else is free right now." },
 	GuestHint = "The host can start early.",
 	Access = {
-		Public = { title = "PUBLIC", line = "Anyone on the desk" },
-		Friends = { title = "FRIENDS ONLY", line = "Friends of the host" },
-		Private = { title = "PRIVATE", line = "Invite only" },
+		Public = { title = "PUBLIC", line = "Anybody can walk in" },
+		Friends = { title = "FRIENDS ONLY", line = "Only your friends can walk in" },
+		Private = { title = "PRIVATE", line = "Only people you invite" },
 	},
 	-- shown above the clock, and instead of it once the doors move
 	Phase = {
@@ -43,11 +43,11 @@ PartyText.Notices = {
 	Full = { title = "FULL UP", line = "Every seat is taken. Breathing in will not help.", tone = "Refused" },
 	Friends = { title = "FRIENDS ONLY", line = "%s has a list. You are not on it yet.", tone = "Refused" },
 	Private = { title = "INVITE ONLY", line = "Ask %s nicely. Snacks help.", tone = "Refused" },
-	Invited = { title = "YOU ARE INVITED", line = "%s saved you a seat on %r. Step on its pad.", tone = "Info" },
+	Invited = { title = "YOU ARE INVITED", line = "%s saved you a seat on %r. Walk up to its pad.", tone = "Info" },
 	Leaving = { title = "ALREADY LEAVING", line = "The door is shut. Please wave politely.", tone = "Refused" },
 	CheckFailed = { title = "LIST NOT FOUND", line = "The friend list is out to lunch. Trying again.", tone = "Refused" },
 	Setup = { title = "HOLD ON", line = "%s is still filling in the form.", tone = "Info" },
-	Expired = { title = "FORM EXPIRED", line = "Paperwork waits for no one. Step off, then try again.", tone = "Info" },
+	Expired = { title = "FORM EXPIRED", line = "Paperwork waits for no one. Walk up to the pad to try again.", tone = "Info" },
 	TripMissing = { title = "TEST LAUNCH DONE", line = "The trip to the job is not built yet.", tone = "Info" },
 	TripFailed = { title = "ENGINE TROUBLE", line = "The capsule would not leave. Nothing was lost. Try again.", tone = "Refused" },
 	Goods = { title = "HOME SAFE", line = "%s things of yours wait at the buyer on the plaza.", tone = "Info" },

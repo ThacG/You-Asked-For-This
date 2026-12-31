@@ -649,9 +649,9 @@ local function measure(animal: Animal, turn: CFrame): Reach -- how large it is w
 end
 
 local function inMyArms(animal: Animal, scale: number): (CFrame?, number)
-	local hold = animal.body:FindFirstChild("Hold")
+	local hold = (animal.body:FindFirstChild("Hold") or animal.body:FindFirstChild("Ride")) :: WeldConstraint?
 	local character = Players.LocalPlayer.Character
-	if not hold or not character or (hold :: WeldConstraint).Part0 ~= character.PrimaryPart or not HandsController.On() then
+	if not hold or not character or not hold.Part0 or not hold.Part0:IsDescendantOf(character) or not HandsController.On() then
 		if animal.reach then
 			animal.reach = nil
 			whisper(animal, false)
@@ -668,7 +668,7 @@ local function inMyArms(animal: Animal, scale: number): (CFrame?, number)
 		whisper(animal, true)
 	end
 	local size = reach.size
-	local ground, small = HandsController.Cradle(size * scale, math.min(reach.trunk, size.X) * scale)
+	local ground, small = HandsController.Cradle(size * scale, math.min(reach.trunk, size.X) * scale, if hold.Name == "Ride" then animal.body:GetAttribute("Place") :: number? else nil)
 	local middle = reach.low + size / 2
 	return ground * CFrame.new(-Vector3.new(middle.X, reach.low.Y, middle.Z) * scale * small) * reach.turn, small
 end
@@ -728,6 +728,7 @@ local function draw(animal: Animal, dt: number)
 	local rig = animal.rig
 	animal.clock += dt
 	local goal, before = animal.body.CFrame, animal.at
+	local riding = animal.body:FindFirstChild("Ride") ~= nil -- one of several small ones in somebody's arms
 	local still = false
 	if animal.art.shy then
 		if mode ~= "Won" and seen(animal) then
@@ -750,13 +751,13 @@ local function draw(animal: Animal, dt: number)
 		animal.mode, animal.since = mode, animal.clock
 	end
 	-- The body arrives about 20 times a second, so glide after it. In somebody's arms it moves with them.
-	if mode == "Carried" or (goal.Position - before.Position).Magnitude > 15 then
+	if mode == "Carried" or riding or (goal.Position - before.Position).Magnitude > 15 then
 		animal.at = goal
 	else
 		animal.at = before:Lerp(goal, 1 - math.exp(-14 * dt))
 	end
 	local gone = animal.at.Position - before.Position
-	local speed = if mode == "Carried" then 0 else (if rig then Vector3.new(gone.X, 0, gone.Z) else gone).Magnitude / math.max(dt, 1e-3)
+	local speed = if mode == "Carried" or riding then 0 else (if rig then Vector3.new(gone.X, 0, gone.Z) else gone).Magnitude / math.max(dt, 1e-3)
 	animal.phase += if mode == "Carried" then dt * 13 else speed * dt * animal.art.pace / (if animal.model:GetAttribute("Size") then animal.scale else 1) -- long legs take slow steps
 	local pose = animal.pose
 	local ease = 1 - math.exp(-(if mode == "Startle" or mode == "Snap" then 40 elseif rig and (mode == "Windup" or mode == "Air" or mode == "Pop") then 26 else 16) * dt)
@@ -807,7 +808,7 @@ local function draw(animal: Animal, dt: number)
 	end
 	local placed = CreatureArt.solve(animal.kind, bend)
 	local scale = (animal.model:GetAttribute("Scale") or 1) :: number -- it is posed at its full size and shrinks afterwards
-	if mode == "Carried" then
+	if mode == "Carried" or riding then
 		local mine, small = inMyArms(animal, scale)
 		feet, scale = mine or feet, scale * small
 	elseif animal.reach then

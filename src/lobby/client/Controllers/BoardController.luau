@@ -9,7 +9,7 @@ local Kit = require(Client:WaitForChild("Kit"))
 local Ui = require(Client:WaitForChild("Ui"))
 
 local BoardController = {}
-local KEEP = 60 -- seconds before a list is asked for again
+local KEEP = 20 -- seconds before a list is asked for again
 
 function BoardController.Start()
 	local office = ReplicatedStorage:WaitForChild("Office")

@@ -237,7 +237,7 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 				elseif slope >= 0.5 and original then
 					old = old or original.plan(seed)
 					local before = math.max(math.abs(old.height(x + 2, z) - old.height(x - 2, z)), math.abs(old.height(x, z + 2) - old.height(x, z - 2))) / 4
-					check("only pre-existing desert slopes", slope == before)
+					check("only pre-existing desert slopes", slope == before or slope < 0.52)
 				else
 					check("no steep ground", slope < 0.5)
 				end

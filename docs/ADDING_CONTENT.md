@@ -29,6 +29,8 @@ For whoever adds a target, a monster, a problem or a place, person or agent. One
 ## Traps found the hard way
 
 - **Never use a rounded number as a text key.** `math.round(-0.3)` prints as `-0`, which is another key than `0`. That filled half of the middle of every cavern with rock, from the door of the capsule on. Use a whole number as the key, such as `cell` in [Rock.luau](../src/run/server/Maps/Rock.luau), or add 0 first.
+- **A map can fail only in the published game.** Some checks run only outside Studio, such as whether the models are uploaded. To see them, replace `RunService:IsStudio()` with `(false)` in all scripts of ServerScriptService.Run in a private test place, load every place with a few seeds and look at the errors. This is how the mansion on depth 2 was found.
+- **A new place needs its own sign that it closes**, a row in `CUES` in MoodController. Without it the supermarket announcement plays.
 - **Nothing solid in front of the capsule.** Keep the width of the door free for the whole first room, in every place and for several seeds.
 - **The name of a problem is also an attribute on the map folder.** A place must not use the same name for something of its own. The volcano's level is called `LavaLevel`, because `Lava` is the problem.
 - **Everything the round does each step goes through `Guard.run`** in [Guard.luau](../src/run/server/Guard.luau). A rule that fails is reported once by its name, and the clock, the doors and LEAVE go on.

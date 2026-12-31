@@ -90,7 +90,7 @@ function SmashService.Load(map: any, seed: number)
 	local roofs = {}
 	for _, part in map.roofs or {} do
 		local x, z = toMap(part.Position)
-		table.insert(roofs, { part = part, rect = { x = x, z = z, w = part.Size.X, d = part.Size.Z } })
+		table.insert(roofs, { part = part, rect = map.roofAt and map.roofAt[part] or { x = x, z = z, w = part.Size.X, d = part.Size.Z } })
 	end
 	scene = { map = map, state = Smash.new(map.plan, map.layout, seed + 77), falling = {}, before = {}, clock = 0, tops = table.clone(map.tops or {}), roofs = roofs, open = {}, edges = {}, skies = {}, fallen = {}, chipped = 0, bays = table.clone(map.bays or {}), whale = map.whale }
 end
@@ -423,11 +423,16 @@ function SmashService.Roof(x: number, z: number, size: number)
 	if not now or #now.roofs == 0 then
 		return
 	end
+	local over = now.map.over -- in a building with several storeys
+	local highest = if over then over(x, z) else nil
+	if highest and math.abs(highest - z) > 1 then -- somebody's floor is on top of this ceiling, so it is the roof up there that breaks
+		SmashService.Roof(x, highest, size)
+	end
 	local new, middle = {}, Vector3.zero
 	for column = math.floor((x - size / 2) / TILE + 0.5), math.floor((x + size / 2) / TILE - 0.5) do
 		for row = math.floor((z - size / 2) / TILE + 0.5), math.floor((z + size / 2) / TILE - 0.5) do
 			local key, cx, cz = `{column},{row}`, (column + 0.5) * TILE, (row + 0.5) * TILE
-			if not now.open[key] and cz > 0 and math.sqrt(cx * cx + cz * cz) > Smash.Keep + 5 then
+			if not now.open[key] and cz > 0 and (not over or over(cx, cz) == cz) and math.sqrt(cx * cx + cz * cz) > Smash.Keep + 5 then
 				local hole, hit = { x = cx, z = cz, w = TILE, d = TILE }, false
 				for i = #now.roofs, 1, -1 do
 					local roof = now.roofs[i]
@@ -437,8 +442,8 @@ function SmashService.Roof(x: number, z: number, size: number)
 						table.remove(now.roofs, i)
 						for _, rect in left do
 							local part = roof.part:Clone()
-							local y = CapsuleService.Threshold:PointToObjectSpace(roof.part.Position).Y
-							part.Size, part.CFrame = Vector3.new(rect.w, roof.part.Size.Y, rect.d), now.map.place(Vector3.new(rect.x, y, rect.z))
+							part.Size = Vector3.new(rect.w, roof.part.Size.Y, rect.d)
+							part.CFrame = roof.part.CFrame + CapsuleService.Threshold:VectorToWorldSpace(Vector3.new(roof.rect.x - rect.x, 0, rect.z - roof.rect.z)) -- the map runs mirrored along X
 							for _, art in part:GetChildren() do
 								if art:IsA("Texture") then -- the pattern stays where it was
 									art.OffsetStudsU += (rect.x - rect.w / 2) - (roof.rect.x - roof.rect.w / 2)
@@ -463,7 +468,7 @@ function SmashService.Roof(x: number, z: number, size: number)
 		return
 	end
 	local list = fixtures(now)
-	local top = now.map.top
+	local top = if now.map.high then now.map.high(new[1].z) else now.map.top
 	for _, tile in new do
 		if now.map.carve then
 			now.map.carve({ x = tile.x, z = tile.z, w = TILE, d = TILE }, true)

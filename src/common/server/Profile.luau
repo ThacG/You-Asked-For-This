@@ -370,12 +370,24 @@ function Profile.unwrap(userId: number, card: string): ({ { pass: string, from: 
 	return list, profile
 end
 
+-- Something they have turned out to be worth more than their best find so far.
+function Profile.found(userId: number, value: number): Shop.Profile
+	return change(userId, function(now)
+		local better = whole(value) > now.stats.bestFind
+		if better then
+			now.stats.bestFind = whole(value)
+		end
+		return better
+	end)
+end
+
 -- What the leaderboards know now.
 function Profile.posted(userId: number, scores: { [string]: number }): Shop.Profile
 	return change(userId, function(now)
 		local any = false
 		for board, score in scores do
-			if (now.posted[board] or -1) < score then
+			local before = now.posted[board] or -1
+			if before < score or (board == "Money" and before ~= score) then
 				now.posted[board], any = score, true
 			end
 		end

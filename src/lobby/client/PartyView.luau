@@ -1,6 +1,6 @@
 --!strict
 -- The party screens, version C that Thac chose (docs/ui/PARTY_CONCEPTS.md), with the real avatars of the crew as cut-out stickers.
--- The form is a letter to the boss: how many are going, who may join. Then a strip of paper with the crew, the list of people to invite and
+-- The form is a letter to the boss with two questions and big keys below them: how many are going, who may join. Then a strip of paper with the crew, the list of people to invite and
 -- small notes. After assets/previews/ui/Concept_Party_C2_Avatars.png.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -16,10 +16,11 @@ local PartyView = {}
 local make, CUT = Ui.make, Kit.CUT
 local CENTER = Enum.TextXAlignment.Center
 local MOST = RoomConfig.MaxPlayers
+local PALE = Color3.fromHex("E9E1D2") -- a way in that is not chosen
 local ACCESS = {
-	{ id = "Public", name = "PUBLIC", color = CUT.Leaf, says = "ANYBODY" },
-	{ id = "Friends", name = "FRIENDS", color = CUT.Sun, says = "ONLY FRIENDS", gap = 10 },
-	{ id = "Private", name = "PRIVATE", color = CUT.Lilac, says = "INVITED PEOPLE", gap = 10 },
+	{ id = "Public", name = "ANYONE", color = CUT.Leaf },
+	{ id = "Friends", name = "FRIENDS", color = CUT.Sun },
+	{ id = "Private", name = "INVITE ONLY", color = CUT.Lilac },
 }
 -- What the button beside a guest says, and whether it can be pressed.
 local STATES = {
@@ -65,7 +66,6 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 	Kit.piece(form, "Scrap", 84, 84, 634, 350, CUT.Mustard, 1, 0, 6)
 	Kit.piece(form, "Scrap", 74, 92, 622, 350, CUT.Coral, -0.6, 0, 5)
 	Kit.art(form, "CrewMonster", 500, 6, 172, 119)
-	local tabs = Kit.tabs(form, 672, 146, ACCESS :: any, act.pickAccess)
 	local sheet = Kit.art(form, "CrewPaper", 58, 96, 618, 348)
 	sheet.BackgroundTransparency, sheet.BackgroundColor3 = if sheet.Image == "" then 0 else 1, Color3.fromHex("F4E6CB")
 	Kit.scraps(form, PartyText.Title, 128, 40, 64)
@@ -74,21 +74,36 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 	due.TextWrapped, due.TextTruncate, due.LineHeight = true, Enum.TextTruncate.None, 0.9
 	local formClock = Kit.text(bill.face, "", 0, 38, 100, 36, 34, CUT.Red, CENTER, Kit.COMIC)
 
-	Kit.text(form, "Dear Boss, I am going out with", 128, 146, 440, 30, 23, CUT.Ink, nil, Kit.HAND)
+	Kit.text(form, PartyText.CrewSize, 122, 140, 470, 30, 24, CUT.Ink, nil, Kit.HAND)
 	local dolls = {}
+	local most = MOST -- what the form says now
 	for k = 1, MOST do
-		dolls[k] = seat(form, k, 132 + (k - 1) * 78, 178, 74, 122, function()
+		dolls[k] = seat(form, k, 122 + (k - 1) * 74, 170, 70, 108, function()
 			act.pickMax(k)
 		end)
 		dolls[k].key.Name = `Size{k}`
 	end
-	local many = Kit.text(form, "", 448, 184, 66, 100, 92, CUT.Red, CENTER, Kit.COMIC)
-	local who = Kit.text(form, "", 518, 212, 146, 48, 26, CUT.Ink, nil, Kit.HAND)
-	who.Rotation = -2
-	Kit.text(form, "and we let in", 150, 314, 160, 40, 23, CUT.Ink, nil, Kit.HAND)
-	local lets, stroke = Kit.marker(form, "", 312, 308, 262, 46, 27)
-	local rule = Kit.text(form, "", 312, 354, 262, 20, 15, CUT.Teal, CENTER, Kit.PLAIN)
-	local back = Kit.press(form, PartyText.Back:upper(), 190, 384, 120, 52, CUT.Grey, CUT.Ink, 22, act.leave, nil, 1)
+	local less = Kit.press(form, "–", 428, 192, 58, 58, CUT.Sun, CUT.Ink, 40, function()
+		act.pickMax(math.max(1, most - 1))
+	end, nil, -1)
+	local many = Kit.text(form, "", 488, 184, 70, 80, 72, CUT.Red, CENTER, Kit.COMIC)
+	local more = Kit.press(form, "+", 560, 192, 58, 58, CUT.Sun, CUT.Ink, 40, function()
+		act.pickMax(math.min(MOST, most + 1))
+	end, nil, 1)
+	less.key.Name, more.key.Name = "Less", "More"
+	Kit.text(form, PartyText.WhoCanJoin, 122, 280, 300, 28, 24, CUT.Ink, nil, Kit.HAND)
+	local rule = Kit.text(form, "", 330, 284, 290, 22, 15, CUT.Teal, Enum.TextXAlignment.Right, Kit.PLAIN)
+	local ways: { [string]: { press: Kit.Press, tick: Kit.Piece } } = {}
+	for i, way in ACCESS do
+		local press = Kit.press(form, way.name, 122 + (i - 1) * 168, 312, 160, 48, way.color, CUT.Ink, 22, function()
+			act.pickAccess(way.id)
+		end)
+		press.key.Name = way.id
+		local tick = Kit.piece(press.base, "Scrap", 138, -10, 30, 30, CUT.Red, 6, 2, 2)
+		Kit.text(tick.face, "✓", 0, 0, 30, 30, 22, CUT.White, CENTER, Kit.PLAIN)
+		ways[way.id] = { press = press, tick = tick }
+	end
+	local back = Kit.press(form, PartyText.Back:upper(), 190, 384, 120, 50, CUT.Grey, CUT.Ink, 22, act.leave, nil, 1)
 	back.key.Name = "Back"
 	local create = Kit.press(form, "CREATE PARTY", 334, 378, 250, 60, CUT.Coral, CUT.White, 32, act.create, nil, -1.5)
 	create.key.Name = "Create"
@@ -198,19 +213,20 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 
 	local function drawForm(model: Ui.Model)
 		formClock.Text = PartyText.clock(model.seconds)
-		tabs.set(model.access)
+		most = model.max
 		for k, doll in dolls do
 			local member = model.members[k]
 			doll.set(if member then member.id else nil, if member then "Person" elseif k <= model.max then "Free" else "None", if member then member.name elseif k <= model.max then "SEAT " .. k else nil, if member then CUT.White else CUT.Sun)
 		end
-		many.Text, who.Text = tostring(model.max), if model.max == 1 then "WEIRDO (ME)" else "WEIRDOS"
-		who.TextSize = if model.max == 1 then 20 else 26
+		many.Text = tostring(model.max)
+		less.set(model.max > math.max(1, #model.members))
+		more.set(model.max < MOST)
 		for _, way in ACCESS do
-			if way.id == model.access then
-				lets.Text, stroke.ImageColor3, stroke.BackgroundColor3 = way.says, way.color, way.color
-				rule.Text = (PartyText.Access :: any)[way.id].line
-			end
+			local on, key = way.id == model.access, ways[way.id]
+			key.press.set(true, nil, if on then way.color else PALE)
+			key.tick.base.Visible = on
 		end
+		rule.Text = (PartyText.Access :: any)[model.access].line
 	end
 
 	local function drawParty(model: Ui.Model)

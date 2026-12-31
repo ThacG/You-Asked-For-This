@@ -7,10 +7,17 @@ What is true in the game today, on one page. The numbers come from the code, and
 1. One to four players board a capsule. The mouse stays locked until everybody is ready.
 2. The crew fills in a contract in 20 seconds: a thing, a place, a monster and a problem. Words the game does not know become the closest thing it has.
 3. Head office picks a random task for the thing: catch, photograph, rescue, feed, round up, assemble, deliver, guard, wake up, replace, find the real one, throw a party or make a rainbow. The pinata of a party has to be bonked until it bursts, and then every sweet that rolled out counts, picked up by walking over it. A rainbow has two ends far apart, and both have to be lit at once: an end stays lit while somebody stands there and a little longer, for one person alone long enough to run to the other.
-4. Finish the task and be back in the capsule before the doors shut. Nothing on the screen points to the capsule: finding the way back is part of the job. Outdoors its column of light and the HOME signs still help.
-5. Vote: go home with everything, or go deeper.
+4. The sheet in the capsule names the place, every monster and every problem, also the ones head office adds. Right outside, every place has a map of itself with its rooms, its safe houses and what lies on the other floors. One minute before the end each place gives its own sign, only the supermarket has its closing announcement.
+5. Finish the task and be back in the capsule before the doors shut. Nothing on the screen points to the capsule: finding the way back is part of the job. Outdoors its column of light and the HOME signs still help.
+6. Vote: go home with everything, or go deeper.
 
 Whoever is down watches the others. The bar at the bottom shows whose eyes they follow, and its arrows (or A and D, or the shoulder buttons) switch to somebody else. When the one they watch goes down too, it moves on by itself. Carried home, they get their own view back.
+
+## Getting a crew together
+
+Every pad in the lobby has invisible walls. Whoever touches them from outside joins and is put inside, whoever is not let in stays outside. Walking or jumping out does not work: only LEAVE lets somebody go. The host picks how many are going with − and +, and who may join with three keys: anyone, friends or invite only.
+
+The money board shows what everybody owns right now, so spending moves you down. Best find is the most expensive single thing somebody ever picked up, mutations included, treasure or not.
 
 ## Going deeper
 
@@ -208,7 +215,7 @@ The prison, the school, the space station, the hospital and the mansion each hav
 
 - General items appear everywhere and have several of each rarity. Every place has six of its own, one of each rarity. About one find in five belongs to the place.
 - Each level after the first adds 3% to the chance that a find is one rarity better, up to 30%.
-- **Mutations** roll on their own, so 5% and 10% together are 0.5%. They change the size, the surface or both and multiply the value, from Wet (2.5%, × 1.2) to Boss's Own (0.015%, × 22). Some are five times as likely where they fit, such as Frozen with a yeti.
+- **Mutations** roll on their own, so 5% and 10% together are 0.5%. They change the size, the surface or both and multiply the value. A bad one makes it cheaper, such as Rusty (2.5%, × 0.5), the rarest is Boss's Own (0.015%, × 40). Several on one item multiply each other in full, so × 10 and × 20 are × 200. Some are five times as likely where they fit, such as Frozen with a yeti.
 
 ## Money
 

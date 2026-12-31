@@ -122,7 +122,7 @@ type Setting = {
 
 ### Office.Boards
 
-`InvokeServer(board, circle)` with board `"Depth"`, `"Money"`, `"Contracts"` or `"Find"` (the most expensive single find somebody brought back) and circle `"Global"` or `"Friends"`:
+`InvokeServer(board, circle)` with board `"Depth"`, `"Money"`, `"Contracts"` or `"Find"` (the most expensive single thing somebody ever picked up). `"Money"` is what somebody can spend now and also goes down. It is written when a run ends, when they join the lobby, at most every 15 seconds while they shop and once more when they leave. The other three only go up and circle `"Global"` or `"Friends"`:
 
 ```lua
 { ok = true, at = 1735600000, me = 1234,   -- when it was read, and my own score
@@ -145,7 +145,7 @@ The host still asks with `RoomState.Request:FireServer("Invite", userId)`. Every
 | To the host: `"State", guestId, "Refused", reason` | Nothing was sent. `Off` (takes no invites), `FriendsOnly`, `Cooling`, `Open` (still thinking), `Aboard`, `TooMany`, `Full`, `CheckFailed`, `NotNow` |
 | Guest to server: `FireServer("Answer", id, true or false)` | Accept brings the character onto the deck. If that is impossible, `"Close"` or `"Sorry", id, "NoCharacter"` comes back and the card stays. |
 
-A guest who simply walks onto the pad while the card is open has accepted. The old notice `Invited` is no longer sent. Server time is `workspace:GetServerTimeNow()`.
+A guest who simply touches the pad while the card is open has accepted. The pads have invisible walls: touching joins, only the request `"Leave"` lets somebody out, see `fence` in RoomService. The old notice `Invited` is no longer sent. Server time is `workspace:GetServerTimeNow()`.
 
 ## Attributes
 

@@ -6,10 +6,10 @@ local RunService = game:GetService("RunService")
 
 local Vault = {}
 
--- A list of numbers that can be read from the highest down. raise only ever makes a number larger. room says whether Roblox still has
+-- A list of numbers that can be read from the highest down. raise only ever makes a number larger, set writes any number. room says whether Roblox still has
 -- budget for one more request of that kind: "Read", "Write" or "List".
 export type Ranks = {
-	raise: (key: string, value: number) -> (), top: (count: number) -> { { key: string, value: number } }, many: (keys: { string }) -> { [string]: number }, room: (kind: string) -> boolean,
+	raise: (key: string, value: number) -> (), set: (key: string, value: number) -> (), top: (count: number) -> { { key: string, value: number } }, many: (keys: { string }) -> { [string]: number }, room: (kind: string) -> boolean,
 }
 export type Store = { read: (key: string) -> any, change: (key: string, how: (any) -> any?, userIds: { number }?) -> any }
 
@@ -73,6 +73,9 @@ function Vault.memoryRanks(): Ranks
 		raise = function(key, value)
 			data[key] = math.max(data[key] or value, value)
 		end,
+		set = function(key, value)
+			data[key] = value
+		end,
 		top = function(count)
 			local list = {}
 			for key, value in data do
@@ -106,6 +109,11 @@ function Vault.ranks(name: string): Ranks
 		raise = function(key, value)
 			store:UpdateAsync(key, function(old)
 				return if type(old) == "number" and old >= value then nil else value
+			end)
+		end,
+		set = function(key, value)
+			store:UpdateAsync(key, function(old)
+				return if old == value then nil else value
 			end)
 		end,
 		top = function(count)

@@ -235,7 +235,13 @@ end
 
 -- Hunters and targets on open ground, a few that move in different ways.
 SUITES["desert-baseline"] = function()
-	return load("tests/desert.luau")(originalDesert(), load(field).of("Desert"))
+	-- The clear way up to the capsule is new since then and moves what stood there. Without it every plan has to be the old one.
+	local rules = load(field)
+	local lane = rules.Lane
+	rules.Lane = { w = 1, d = 1 }
+	local result = load("tests/desert.luau")(originalDesert(), rules.of("Desert"))
+	rules.Lane = lane
+	return result
 end
 
 for id in load(`{SERVER}/Open/Lands.luau`).List do

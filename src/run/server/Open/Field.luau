@@ -33,6 +33,7 @@ Field.Pass = 4.6 -- and a person along the border and past buildings
 Field.Hug = 1.8 -- small things lean against big ones, so that they never close a way
 Field.Overhead = 8 -- whatever hangs this high is in nobody's way
 Field.Clear = { w = 34, d = 32 } -- nothing stands right in front of the doors
+Field.Lane = { w = 20, d = 60 } -- nor in the way that leads up to them, so they are seen from afar
 Field.Cover = 26 -- from nearly everywhere there is something to hide behind within this many studs
 Field.MaxTries = 48
 Field.SpareSeed = 7
@@ -400,6 +401,9 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 			doors[i] = { x = home.x + home.outX * 21, z = home.z + home.outZ * 21, w = 26, d = 26 }
 		end
 	end
+	if not board.town then -- its streets have a plan of their own
+		table.insert(doors, { x = 0, z = Field.Lane.d / 2, w = Field.Lane.w, d = Field.Lane.d })
+	end
 	if board.river then -- what the river carries home lands here, so nothing stands there
 		local x, z = Candy.landing(board.river, 1)
 		table.insert(doors, { x = x, z = z, w = 10, d = 12 })
@@ -605,7 +609,7 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 					angle = math.round(angle / (math.pi / 2)) * math.pi / 2
 				end
 				local fine = try(one[1], room.box.x + u + random:NextNumber(-1.5, 1.5), room.box.z + v + random:NextNumber(-1.5, 1.5), angle, room.id, mark)
-				if not fine and i > 1 and (land.shore or land.stream or land.tide) then -- the wreck has two halves, always
+				if not fine and i > 1 and (land.shore or land.stream or land.tide or land.moon) then -- the wreck has two halves and the lander its flag, always
 					-- Move a companion within its own zone before giving up the arrangement.
 					for _, offset in { { 0, 0 }, { 4, 0 }, { -4, 0 }, { 0, 4 }, { 0, -4 }, { 6, 6 }, { -6, -6 }, { 6, -6 }, { -6, 6 }, { 0, 10 }, { 0, -10 } } do
 						local dx, dz = u + offset[1], v + offset[2]
@@ -725,6 +729,11 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 	return yard
 end
 
+-- Under the capsule, a few steps around it and before its doors. Nothing grows here, or grass would come up through its floor.
+function Field.bare(x: number, z: number): boolean
+	return (z < 8 and math.abs(x) < 28) or (z < 36 and math.abs(x) < 11)
+end
+
 -- roofs: what stands hollow on the ground, where nothing grows.
 local function litter(random: Random, land: Lands.Land, board: Board, yard: Yard, homes: { any }): { any }
 	local list, roofs = {}, {}
@@ -754,7 +763,7 @@ local function litter(random: Random, land: Lands.Land, board: Board, yard: Yard
 					if board.volcano and not Crater.clear(board.volcano, { x = px, z = pz, w = 2, d = 2 }, true) then
 						continue
 					end
-					local clear = math.abs(px) > 9 or pz > 20
+					local clear = not Field.bare(px, pz)
 					for _, i in yard.nearby[key(math.floor(px / CELL), math.floor(pz / CELL))] or {} do
 						local thing = yard.things[i]
 						clear = clear and not (math.abs(thing.x - px) < thing.w / 2 + 0.6 and math.abs(thing.z - pz) < thing.d / 2 + 0.6)
@@ -1033,6 +1042,23 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 		if #plan.hides < 6 or #plan.food < 4 then
 			return nil, "too few hiding places or meals"
 		end
+		local dry = table.clone(plan)
+		dry.walls = table.clone(plan.walls)
+		for index in lake.mask do
+			local x, z = Cold.centre(lake, index)
+			table.insert(dry.walls, { x = x, z = z, w = Cold.Cell, d = Cold.Cell })
+		end
+		local whole, round = walk(Maze.blocked(plan, Maze.Body.Player)), walk(Maze.blocked(dry, Maze.Body.Player))
+		local lost, all = 0, 0
+		for id in whole do
+			if not Cold.cell(lake, (id - 1) % 181 * 2 - 180, (id - 1) // 181 * 2) then
+				all += 1
+				lost += if round[id] then 0 else 1
+			end
+		end
+		if lost > all * 0.009 and try <= Field.MaxTries - 8 then -- some lakes always cut off a little corner
+			return nil, "a corner behind the ice"
+		end
 	end
 	if land.fair then -- and nothing lies on it
 		for _, spots in { plan.loot, plan.hides, plan.food } do
@@ -1132,7 +1158,7 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 			table.insert(flats, { x = piece.x, z = piece.z, w = wide, d = wide, soft = 12 })
 		end
 	end
-	if land.tide or land.moon then -- a reef shelf or a crater rim may lie close to the capsule, and the ground in front of the door stays level
+	if land.tide or land.moon or not (land.corn or land.walled or land.lake or land.fair or board.shore or board.stream or board.river) then -- a reef shelf, a crater rim or a long rock may lie close to the capsule, and the ground in front of the door stays level
 		table.insert(flats, flats[1])
 	end
 	if land.corn or land.walled then -- whatever stands on the slope of the barn's or the keep's hill is level with that slope

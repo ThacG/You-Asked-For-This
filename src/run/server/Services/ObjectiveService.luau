@@ -5,6 +5,7 @@
 local Debris = game:GetService("Debris")
 local HttpService = game:GetService("HttpService")
 local TweenService = game:GetService("TweenService")
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -113,7 +114,11 @@ local function let(item: Item)
 		end
 	end
 	item.body.Anchored = true
+	CollectionService:RemoveTag(item.body, "InArms")
 end
+
+-- Up to three small things lie side by side in front of the chest: the middle, left, right.
+local ASIDE = { 0, -1.15, 1.15 }
 
 -- Brings one post into the state the rules say it is in.
 local function show(now: Scene, item: Item)
@@ -182,14 +187,19 @@ local function show(now: Scene, item: Item)
 		local big = now.state.row.big
 		if item.thing:IsA("Model") then
 			item.thing:SetAttribute("Mode", if big then "Carried" else "Loaf")
-			pivot(item.thing, root.CFrame * (if big then CFrame.new(0, -0.45, -2) * CFrame.Angles(0, math.rad(65), 0) else CFrame.new(0, 2.4 + 1.5 + (place - 1) * 1.7, 0)))
+			pivot(item.thing, root.CFrame * (if big then CFrame.new(0, -0.45, -2) * CFrame.Angles(0, math.rad(65), 0) else CFrame.new(ASIDE[place] or 0, -0.3, -1.8) * CFrame.Angles(0, math.rad(65), 0)))
 		else
 			item.body:SetAttribute("DepthLabel", nil)
-			pivot(item.thing, root.CFrame * (if big then CFrame.new(0, -0.5, -1.4 - item.body.Size.Z / 2) else CFrame.new(0, 2.9 + (place - 1) * 1.3, 0)))
+			pivot(item.thing, root.CFrame * (if big then CFrame.new(0, -0.5, -1.4 - item.body.Size.Z / 2) else CFrame.new(ASIDE[place] or 0, -0.4, -1.3 - item.body.Size.Z / 2)))
 		end
 		local weld = Instance.new("WeldConstraint")
 		weld.Name, weld.Part0, weld.Part1, weld.Parent = if big then "Hold" else "Ride", root, item.body, item.body
 		item.body.Anchored = false
+		-- For the arms of whoever carries it, see HandsController.
+		item.body:SetAttribute("By", post.by)
+		item.body:SetAttribute("Place", place)
+		item.body:SetAttribute("Beast", item.thing:IsA("Model") or nil)
+		CollectionService:AddTag(item.body, "InArms")
 	else
 		if item.thing:IsA("Model") then
 			item.thing:SetAttribute("Mode", item.look)
