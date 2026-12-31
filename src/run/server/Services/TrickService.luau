@@ -288,7 +288,7 @@ function carried.Hot(now, clock, player, _, dt)
 	elseif heat >= now.row.holds then
 		now.busy[player] = clock + now.row.rest
 		if TrickService.Hit then
-			TrickService.Hit(player, now.row.hurts, "TooHot")
+			TrickService.Hit(player, now.row.hurts, "HotPotato")
 		end
 		if TrickService.Drop then
 			TrickService.Drop(player)
@@ -742,7 +742,9 @@ function always.Shell(now, clock)
 		end
 		now.fall = nil
 	end
-	if now.rush > row.bumps and flat.Magnitude < row.bumps / 3 then -- stopped dead: was it something in the way?
+	-- Both arms are full, so a sprint is no faster than a walk: what counts is that they meant to run.
+	local bumps = row.bumps * RunConfig.Speed.Carry * ((holder:GetAttribute("PerkCarry") or 1) :: number)
+	if now.rush > bumps and flat.Magnitude < bumps / 2 then -- stopped dead: was it something in the way?
 		local look = root.CFrame.LookVector * Vector3.new(1, 0, 1)
 		local rules = RaycastParams.new()
 		rules.FilterDescendantsInstances, rules.FilterType = { holder.Character :: Instance, now.model }, Enum.RaycastFilterType.Exclude
@@ -751,7 +753,7 @@ function always.Shell(now, clock)
 			knock(now, holder)
 		end
 	end
-	now.rush = flat.Magnitude
+	now.rush = if holder:GetAttribute("Gait") == "Sprint" then flat.Magnitude else 0
 end
 
 -- The teddy cries in the dark when nobody holds it.
@@ -783,6 +785,15 @@ function TrickService.Struck(player: Player)
 	if now and now.row.trick == "Shell" and now.carrier == player then
 		knock(now, player)
 	end
+end
+
+-- A monster's attack is about to hurt. True when the teddy takes it, and otherwise the egg cracks.
+function TrickService.Braces(player: Player): boolean
+	if TrickService.Shield(player) then
+		return true
+	end
+	TrickService.Struck(player)
+	return false
 end
 
 -- One spot of the unicorn's rainbow.

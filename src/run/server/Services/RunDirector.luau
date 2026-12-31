@@ -581,9 +581,9 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 		StorageService.StoreAll(player, first)
 	elseif action == "Drop" then
 		-- What fills both arms first, then what the screen shows in the hand, and small things for the task last.
-		local done = CarryService.PutDown(player) or (player:GetAttribute("Carrying") ~= nil and ContractService.PutDown(player)) or StorageService.Drop(player, first)
+		local done = CarryService.PutDown(player) or (player:GetAttribute("Carrying") ~= nil and ContractService.PutDown(player, true)) or StorageService.Drop(player, first)
 		if not done then
-			ContractService.PutDown(player)
+			ContractService.PutDown(player, true)
 		end
 	end
 end
