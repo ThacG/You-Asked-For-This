@@ -94,7 +94,7 @@ def main():
         for slot, p in head["parts"].items():
             name = f"{f.stem}_{slot}_{tag}.mesh"
             (dst / name).write_bytes(mesh_bytes(np.load(npz)[slot]))
-            data.append([*p["centre"], *p["size"], name, f.stem, slot, *([sheets[sheet]] if sheet and slot == "Body" else [])])
+            data.append([*p["centre"], *p["size"], name, f.stem.replace("_", ""), slot, *([sheets[sheet]] if sheet and slot == "Body" else [])])
     colours = LOCAL / "textures/Palette.png"
     palette = f"CreaturePalette{int(colours.stat().st_mtime) % 10 ** 7}.png"       # also remembered by name
     for stale in dst.glob("CreaturePalette[0-9]*.png"):

@@ -54,6 +54,10 @@ return function(run: any, server: any, shop: any, maze: any, part: { string }?):
 				end) == row.gifts, `{row.id}: without models nothing is in it`)
 			end
 		end
+		for id, kind in Finds.Art do
+			check(Finds.Rows[id] and Finds.Rows[id].main, `there is no find called {id}`)
+			check(Furniture.List[kind] and Smash.Class[kind], `no piece called {kind}`)
+		end
 		for place, number in count do
 			check(number <= 3, `{place} has too many`)
 		end
@@ -137,6 +141,9 @@ return function(run: any, server: any, shop: any, maze: any, part: { string }?):
 		end
 		local missing = {}
 		for seed = 1, 40 do
+			Finds.Ready = function() -- half of the maps with the models of the finds, half with what stands in for them
+				return seed % 2 == 0
+			end
 			local plain = layout.plan(seed)
 			local before = shape(plain)
 			local tight = table.clone(plain)
@@ -215,12 +222,12 @@ return function(run: any, server: any, shop: any, maze: any, part: { string }?):
 						check(one.thing == nil and foot[at(one.x, one.z)], `{what}: something stands on it`)
 					else
 						local thing = plan.things[one.thing]
-						check(thing and thing.kind == row.main and thing.room == one.room and plan.rooms[one.room].name == row.name, `{what}: not the right piece`)
+						check(thing and thing.kind == Finds.main(row) and thing.room == one.room and plan.rooms[one.room].name == row.name, `{what}: not the right piece`)
 						check(thing and math.abs(one.x - thing.x) <= thing.w / 2 + 0.1 and math.abs(one.z - thing.z) <= thing.d / 2 + 0.1, `{what}: not at its front`)
 						if row.act == "Thaw" then
 							local near = false
 							for _, basket in plan.things do
-								near = near or (basket.kind == "SnowBrazier" and (basket.x - one.x) ^ 2 + (basket.z - one.z) ^ 2 <= (Finds.Acts.Thaw.fire - 1.6) ^ 2)
+								near = near or (basket.kind == "SnowBrazier" and Gadgets.lights(plan, layout, basket) and (basket.x - one.x) ^ 2 + (basket.z - one.z) ^ 2 <= (Finds.Acts.Thaw.fire - 1.6) ^ 2)
 							end
 							check(near, `{what}: no fire basket close enough to melt the ice`)
 						end

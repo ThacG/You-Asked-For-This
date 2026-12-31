@@ -636,7 +636,7 @@ function CreatureService.Noise(kind: string, position: Vector3, loud: number, by
 	end
 	if scene then
 		local x, z = toMap(position)
-		if NerveService.Place() == "Museum" and loud == 130 then
+		if NerveService.Place() == "Museum" and loud == 130 and kind ~= "Song" then
 			CreatureService.Trip(x, z, 5, 1, "Laser")
 		end
 		Stimuli.add(scene.noises, scene.now, kind, x, z, loud, by)

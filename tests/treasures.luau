@@ -29,7 +29,7 @@ return function(run: any)
 			end
 		end
 	end
-	assert(n == 102)
+	assert(n == 108)
 	local Pay = require(run.Parent.server.DepthPay)
 	local Ledger = require(run.Parent.server.Ledger)
 	for depth = 1, 3 do
@@ -52,5 +52,5 @@ return function(run: any)
 		assert(saved.value == 10 and actual == report.Loot + report.Treasure + report.Trophies + report.Target + report.Jobs)
 		assert(actual / base > 2.35 and actual / base < 2.65, tostring(actual / base))
 	end
-	return "102 items of their own, 17 unique catches, 2400 rolls"
+	return "108 items of their own, 18 unique catches, 2700 rolls"
 end

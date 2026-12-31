@@ -161,12 +161,20 @@ return {
 			Sniff = { "GooseHiss", 0.35, 50 }, Step = { "SlimeSquish", 0.12, 34 },
 		},
 	},
-	Teacher = { -- stand-in until it has a model
+	Crow = { -- three of them belong to the scarecrow
+		pace = 1, sounds = {}, order = { "Body", "WingL", "WingR" },
+		joints = { Body = { at = V(0, 0.29, 0) }, WingL = { parent = "Body", at = V(0.13, 0.29, 0) }, WingR = { parent = "Body", at = V(-0.13, 0.29, 0) } },
+		plain = {
+			Body = { { size = V(0.45, 0.4, 0.9), at = V(0, 0.29, 0), color = "1C1D26" }, { size = V(0.16, 0.16, 0.3), at = V(0, 0.32, 0.55), color = "F5A62A" } },
+			WingL = { { size = V(0.8, 0.08, 0.4), at = V(0.52, 0.3, 0), color = "1C1D26" } }, WingR = { { size = V(0.8, 0.08, 0.4), at = V(-0.52, 0.3, 0), color = "1C1D26" } },
+		},
+	},
+	Teacher = {
 		rig = "Person", pace = 1.1, joints = PERSON, order = LIMBS, plain = figure("E3A982", "6D4FD6", "2A313B"),
 		style = { warn = 0.7, arms = -0.2, bend = -0.4, hunch = 0.04, loll = 0.04, limp = 0, lunge = 1, stride = 0.6, cast = "Point" },
 		sounds = { Spot = { "WizardMumble", 0.7, 90 }, Attack = { "TeacherWhistle", 0.8, 130 }, Idle = { "WizardMumble", 0.25, 50 }, Step = { "ClownStep", 0.14, 34 } },
 	},
-	Scarecrow = { -- stand-in until it has a model. The crows are drawn by CreatureController.
+	Scarecrow = { -- The crows are drawn by CreatureController.
 		rig = "Person", pace = 0.9, joints = PERSON, order = LIMBS, plain = figure("C8A15A", "7A4B2A", "22346B"),
 		style = { warn = 0.6, arms = -1.3, bend = -0.2, hunch = 0.05, loll = 0.35, limp = 0.3, lunge = 1, stride = 0.6 },
 		sounds = { Caw = { "GooseHonk", 0.8, 120, 2 }, Spot = { "GooseHonk", 0.6, 110, 2 }, Attack = { "BoneThrow", 0.7, 90 }, Step = { "ZombieStep", 0.2, 34 } },

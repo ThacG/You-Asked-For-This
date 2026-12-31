@@ -495,6 +495,9 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 		for _, x in Fair.Fence do
 			add("StripedFence", x, Fair.Gate, 0, room)
 		end
+		for _, lamp in Fair.Lamps do
+			add("LightPost", lamp[1], lamp[2], 0, room)
+		end
 		for _, way in Fair.Ways do
 			table.insert(doors, way)
 		end
@@ -913,7 +916,7 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 		seed = seed, tries = try, rooms = board.rooms, links = links, walls = walls, things = yard.things, breach = board.breach,
 		-- The gate counts as a wall that moves. It starts open.
 		shifts = if land.walled then { { wall = { x = 0, z = Field.Ring, w = Field.GateWide, d = 1.4 }, link = 0 } } else {}, loot = {}, food = {}, hides = {},
-		shore = board.shore, stream = board.stream, town = board.town, crossings = if board.stream then board.crossings else nil,
+		shore = board.shore, stream = board.stream, town = board.town, fair = land.fair, crossings = if board.stream then board.crossings else nil,
 		pieces = yard.pieces, border = border, homes = homes, land = land,
 	} :: any
 	if land.corn then

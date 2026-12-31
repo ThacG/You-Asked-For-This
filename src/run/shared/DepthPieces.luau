@@ -2,19 +2,23 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Pieces = {}
 
--- Which models of PartyPieces make up one thing. They stand on the floor in its middle. Several lists: one of them each time.
+-- Which models of PartyPieces and FindPieces make up one thing. They stand on the floor in its middle. Several lists: one of them each time.
 local ART = {
 	TaskPinata = { { "PinataStand", "PinataLlama" } }, TaskPinataOpen = { { "PinataStand", "PinataOpen" } }, TaskEnd = { { "RainbowMachine", "RainbowLens" } },
 	TaskSweet = { { "SweetBall" }, { "SweetTwist" }, { "SweetLolly" }, { "SweetJelly" }, { "SweetCoin" } }, HeatLamp = { { "HeatLampStand", "HeatLampCoil" } },
+	TaskBox = { { "TaskBox" } }, TaskParcel = { { "TaskParcel" } }, TaskBench = { { "TaskBench" } }, TaskClock = { { "TaskClock" } },
 } :: { [string]: { { string } } }
 
 local function ready(names: { string }): { BasePart }?
-	local folder, list = ReplicatedStorage:FindFirstChild("PartyPieces"), {}
+	local list = {}
 	for _, name in names do
 		local before = #list
-		for _, part in if folder then folder:GetChildren() else {} do
-			if part.Name == name and part:IsA("BasePart") then
-				table.insert(list, part)
+		for _, set in { "PartyPieces", "FindPieces" } do
+			local folder = ReplicatedStorage:FindFirstChild(set)
+			for _, part in if folder then folder:GetChildren() else {} do
+				if part.Name == name and part:IsA("BasePart") then
+					table.insert(list, part)
+				end
 			end
 		end
 		if #list == before then

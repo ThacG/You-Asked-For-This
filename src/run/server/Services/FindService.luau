@@ -19,6 +19,10 @@ local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local World = require(script.Parent.DepthWorld)
 
+Finds.Ready = function(kind: string): boolean
+	return ShopDress.Load() and ShopDress.Has(kind)
+end
+
 local FindService = {}
 
 FindService.Target = nil :: (() -> Vector3?)? -- set by ContractService: where the objective is

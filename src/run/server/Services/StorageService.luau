@@ -713,6 +713,9 @@ local function beats(now: number)
 		elseif catch == "Melt" then
 			item.value = math.max(1, item.value - 2)
 			publish()
+		elseif catch == "Crack" and p:GetAttribute("Gait") == "Sprint" then
+			item.value = math.max(1, item.value - 3)
+			publish()
 		elseif catch == "Echo" and root.AssemblyLinearVelocity.Magnitude > 2 then
 			noise(root.Position, 120)
 		elseif catch == "Encore" and p:GetAttribute("Gait") == "Sprint" then
@@ -750,6 +753,15 @@ function StorageService.Return(id: number, at: Vector3)
 	if item and item.place == "World" then
 		floor[id] = CFrame.new(at + Vector3.yAxis * (high(item) / 2))
 		show(item)
+	end
+end
+
+-- Something carries it through the air. Its model stays the same one, so whoever is picking it up can finish.
+function StorageService.Float(id: number, at: Vector3)
+	local item, body = Ledger.get(ledger, id), bodies[id]
+	if item and body and item.place == "World" then
+		floor[id] = CFrame.new(at + Vector3.yAxis * (high(item) / 2)) * floor[id].Rotation
+		body:PivotTo(floor[id])
 	end
 end
 

@@ -11,7 +11,7 @@ OBJECTIVES = ["Pinata", "Rainbow"]
 TARGETS = ["Balloon", "Football", "Magnet", "Pumpkin", "Piano", "Train"]
 PICTURES = r"Office|Ground|Fx(Foam|Surf|Gleam)|SkyDusk|SkyHarvest|SkyAurora|SkyMoon|SurfaceCavern|SurfacePainting|SurfaceArcticIce"
 
-SETS = "|".join([*PLACES.values(), "Party"])
+SETS = "|".join([*PLACES.values(), "Party", "Finds"])
 # A character's file is called after it and the piece: SnowmanBall_Body_123.mesh
-WHO = rf"^({'|'.join([*MONSTERS, *TARGETS, 'Crow'])})(Body|Head|Lids|Eyes|Jaw|Ball|Paw|Tail|Arm|Fore|Leg|Shin|Wing)"
+WHO = rf"^({'|'.join([*MONSTERS, *TARGETS, 'Crow'])})_?(Body|Head|Lids|Eyes|Jaw|Ball|Paw|Tail|Arm|Fore|Leg|Shin|Wing)"
 FILES = re.compile(rf"({SETS})Pieces-|Sheet[-_]({SETS}|City)_|{PICTURES}|{WHO}|-Held[.]")

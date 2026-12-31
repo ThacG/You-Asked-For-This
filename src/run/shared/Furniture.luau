@@ -16,6 +16,18 @@ end
 
 Furniture.List = {
 	Pillar = row(4, 4, 12, "Fixed", "Metal", "B8B4A8"),
+	-- Special finds with a model of their own, in every kind of place. See Finds.
+	FindCrystalBall = row(8, 6, 9, "Firm", "Wood", "6A3FA0"),
+	FindLaundryChute = row(5, 3, 7.5, "Fixed", "Metal", "B8C4C8"),
+	FindSpoonTunnel = row(5, 3, 7, "Fixed", "Stone", "8A8580"),
+	FindActualExit = row(6, 2, 8, "Fixed", "Metal", "5E8C6A"),
+	FindSecretStair = row(7, 4, 8, "Fixed", "Stone", "7E8590"),
+	FindStarRadar = row(8, 5, 8, "Firm", "Metal", "3E5A8C"),
+	FindTeaLeaves = row(5, 5, 4, "Light", "Wood", "8A4B32"),
+	FindQuietRoom = row(5, 5, 8, "Fixed", "Stone", "B9B4A8"),
+	FindLionLullaby = row(6, 5, 6, "Firm", "Wood", "D9A24A"),
+	FindOfficeParty = row(9, 5, 5, "Firm", "Wood", "C98F5A"),
+	FindCavernHoard = row(12, 8, 6, "Firm", "Wood", "D9A238"),
 	-- School
 	SchoolLockers = row(18, 4, 7.5, "Tall", "Metal", "3E8FA8"), SchoolLocker = row(5, 3, 7.5, "Tall", "Metal", "E0A63A"),
 	PupilDesk = row(4, 5, 3, "Light", "Wood", "D9A55C"), TeacherDesk = row(9, 5, 3.4, "Firm", "Wood", "A8693A"), ChalkBoard = row(10, 1.5, 7, "Tall", "Wood", "2F6B4A"),

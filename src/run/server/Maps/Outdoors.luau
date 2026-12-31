@@ -5,6 +5,7 @@ local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Cold = require(ReplicatedStorage.Run.Cold)
+local Fair = require(script.Parent.Parent.Open.Fair)
 local Field = require(script.Parent.Parent.Open.Field)
 local Floor = require(script.Parent.Parent.Floor)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
@@ -95,6 +96,8 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 	end
 	if plan.town then
 		paths = {}
+	elseif plan.fair then
+		paths = Fair.paths(plan.rooms, plan.homes)
 	elseif plan.shore or plan.stream then
 		paths = Field.paths(plan)
 	end

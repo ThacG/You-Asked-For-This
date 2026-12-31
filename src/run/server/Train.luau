@@ -25,12 +25,13 @@ function Train.step(train: Engine, world: World, tx: number, tz: number, dt: num
 		return nil
 	end
 	-- Somebody calls from inside: the only way in is through the doors.
-	if tz < 0 and train.z > 2 and math.abs(train.x) > 1.5 then
-		tx, tz = 0, 2
+	local round = tz < 0 and train.z > 2 and math.abs(train.x) > 1.5
+	if round then
+		tx, tz = 0, 5
 	end
 	local dx, dz = tx - train.x, tz - train.z
 	local far = math.sqrt(dx * dx + dz * dz)
-	local goal = if tz < 0 then 0.2 else Train.Row.short -- all the way in, but never onto somebody's feet
+	local goal = if tz < 0 or round then 0.2 else Train.Row.short -- all the way in, but never onto somebody's feet
 	if far <= goal then
 		return nil
 	end

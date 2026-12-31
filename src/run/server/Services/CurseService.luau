@@ -205,6 +205,9 @@ local function whirl(now: number)
 			local x, z = CreatureService.Map(root.Position)
 			local spot = if under(x, z) then Whirl.spot(rooms, mind, mind.random) else nil
 			if spot then
+				if CurseService.Drop then -- nobody flies with the thing to catch, it may only move a little at a time
+					CurseService.Drop(player)
+				end
 				Body.unseat(player.Character :: Model)
 				local to = at(spot) + Vector3.yAxis * (humanoid.HipHeight + root.Size.Y / 2)
 				rides[player] = { over = now + Kinds.Whirl.flies, from = root.CFrame, to = CFrame.new(to) * root.CFrame.Rotation, eye = eye }
@@ -510,6 +513,11 @@ local function passed(_: string, x: number, z: number, radius: number)
 	end
 end
 
+-- The doors are shut and they are about to be sat down: the flight ends here.
+function CurseService.Settle(player: Player)
+	land(player, nil, true)
+end
+
 function CurseService.Unload()
 	for player in table.clone(pupils) do
 		release(player)
@@ -528,7 +536,7 @@ function CurseService.Unload()
 		untie(player)
 	end
 	for player in table.clone(rides) do
-		land(player)
+		land(player, nil, true) -- the map they would come down on is about to go
 	end
 	table.clear(dropped)
 	turned = 0

@@ -255,6 +255,16 @@ return function(part: string, Layout: any, creatures: any, shared: any, theatre:
 			event = event or Train.step(home, world, 0, -5, 0.1)
 		end
 		check("led into the capsule it counts", event == "Inside")
+		for _, start in { { 3, 5 }, { -40, 12 }, { 30, 3 }, { 12, 40 }, { -5, 6 } } do
+			local far = Train.new(start[1], start[2])
+			local doors = { open = function(x: number, z: number) return z > 1 or math.abs(x) < 4 end, inside = function(x: number, z: number) return z < 0 end }
+			Train.whistle(far, 1)
+			event = nil
+			for _ = 1, 120 do
+				event = event or Train.step(far, doors, 5, -6, 0.1)
+			end
+			check(`called from inside it finds the doors from {start[1]}, {start[2]}`, event == "Inside")
+		end
 	end
 
 	local function words()

@@ -62,8 +62,8 @@ Finds.List = {
 	find("BeachPicnic", "Beach", 20, "Feast", "BEACH LUNCH", "Contains sand. All of it does.", { main = "CoolBox", set = { "LoungeSet", "SandBucket", "LifeRing" } }),
 	find("NewArrivals", "Museum", 10, "Chest", "NEW ARRIVALS", "Not insured yet. Please open carefully.", { main = "ArtCrates", set = { "RopeBarrier", "RopeBarrier", "ArtCrates" }, rank = 4, gifts = 2 }),
 	find("QuietRoom", "Museum", 15, "Hush", "QUIET ROOM", "Shh. Even the monsters respect the sign.", { main = "LeatherBench", set = { "MarbleBust", "MarbleBust", "PalmPot" } }),
-	find("CrystalBall", "Circus", 20, "Fortune", "MADAME MAYBE", "She sees you. And everybody else.", { main = "TicketBooth", set = { "BalloonStand", "PropTrunk" } }),
-	find("LionLullaby", "Circus", 8, "Hush", "NAP TIME", "Even lions have a break in their contract.", { main = "CarouselHorse", set = { "ElephantStool", "BallPyramid" } }),
+	find("CrystalBall", "Circus", 20, "Fortune", "MADAME MAYBE", "She sees you. And everybody else.", { main = "TicketBooth", set = { "BalloonCrate", "StarDrum" } }),
+	find("LionLullaby", "Circus", 8, "Hush", "NAP TIME", "Even lions have a break in their contract.", { main = "CarouselHorse", set = { "StarDrum", "JugglingPile" } }),
 	find("RoyalSavings", "Castle", 5, "Chest", "ROYAL SAVINGS", "The king said for a rainy day.", { main = "SupplySacks", set = { "CastleBanner", "CastleBanner", "StackedBarrels" }, rank = 4, gifts = 3 }),
 	find("SecretStair", "Castle", 8, "Way", "SECRET STAIR", "For guests who hate long goodbyes.", { main = "ShieldRack", set = { "FireBasket", "CastleBanner" } }),
 	-- Places that come later. Their pieces are stand-ins, see the plan.
@@ -75,6 +75,19 @@ Finds.List = {
 	find("MammothIce", "Arctic", 15, "Thaw", "MAMMOTH ON ICE", "Somebody forgot to defrost a delivery.", { main = "MammothBlock", set = { "SnowBrazier" }, rank = 5, gifts = 1 }),
 	find("AuroraEnd", "Arctic", 6, "Aurora", "END OF THE LIGHTS", "Stand in it and the cold looks away."),
 } :: { Find }
+
+-- Finds that have a model of their own. Until it is there they use the piece named in their row. The server says which ones are there.
+Finds.Art = {} :: { [string]: string }
+for _, id in { "CrystalBall", "LaundryChute", "SpoonTunnel", "ActualExit", "SecretStair", "StarRadar", "TeaLeaves", "QuietRoom", "LionLullaby", "OfficeParty", "CavernHoard" } do
+	Finds.Art[id] = `Find{id}`
+end
+function Finds.Ready(_kind: string): boolean
+	return false
+end
+function Finds.main(row: Find): string
+	local own = Finds.Art[row.id]
+	return if own and Finds.Ready(own) then own else row.main :: string
+end
 
 -- What is not in Furniture: the pieces of the shop and of the offices, as wide, deep and high as there.
 Finds.Sizes = {

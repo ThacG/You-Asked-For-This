@@ -478,7 +478,7 @@ function steady.Bubbles(now, clock)
 					continue
 				end
 				local high = bubble.high * math.clamp((bubble.over - clock) * 2, 0, 1) * math.clamp((rules.lifts - (bubble.over - clock)) / 1.2, 0, 1)
-				StorageService.Return(bubble.loot, Vector3.new(at.X, bubble.floor + high, at.Z))
+				StorageService.Float(bubble.loot, Vector3.new(at.X, bubble.floor + high, at.Z))
 				bubble.part.Position = Vector3.new(at.X, bubble.floor + high + 1, at.Z)
 			else
 				bubble.floor = Floor.at(Vector3.new(at.X, bubble.floor + 4, at.Z))

@@ -100,6 +100,7 @@ local function sit(player: Player)
 	local seat = CapsuleService.Parts().seats[player:GetAttribute("Seat") :: number]
 	local character, humanoid = player.Character, Body.humanoid(player)
 	if character and humanoid then
+		CurseService.Settle(player)
 		Body.unseat(character)
 		character:PivotTo(CapsuleService.Beside(player:GetAttribute("Seat") :: number))
 		if not seat.Occupant then

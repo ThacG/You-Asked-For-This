@@ -16,7 +16,7 @@ SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": 
         "SchoolPieces": "School/models", "HospitalPieces": "Hospital/models", "PrisonPieces": "Prison/models", "MansionPieces": "Mansion/models", "StationPieces": "Station/models", "ForestPieces": "Forest/models", "CityPieces": "City/models", "BeachPieces": "Beach/models", "MuseumPieces": "Museum/models",
         "CircusPieces": "Circus/models", "CastlePieces": "Castle/models", "DesertPieces": "Desert/models",
         "TownPieces": "Town/models", "GraveyardPieces": "Graveyard/models", "CavernPieces": "Cavern/models", "FarmPieces": "Farm/models", "KeepPieces": "Keep/models", "ArcticPieces": "Arctic/models", "FairPieces": "Fair/models",
-        "PartyPieces": "Party/models"}
+        "PartyPieces": "Party/models", "FindPieces": "Finds/models"}
 NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}, "ArcticPieces": {"IronBrazier": "SnowBrazier"}}  # names other places have, see scripts/open_pieces.py
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
 SHINY = ("Metal", "Glass")                                         # everything else is matt, or the sun makes plastic of it
@@ -45,7 +45,7 @@ return function()
 			part.Name, part.Size = v.name, Vector3.new(unpack(v.size))
 			local glow = string.match(v.surface, "^Glow_(.+)")
 			if glow then
-				part.Material, part.Color, part.CastShadow = Enum.Material.Neon, Color3.fromHex(GLOW[glow]), false
+				part.Material, part.Color, part.CastShadow = Enum.Material.Neon, Color3.fromHex(GLOW[glow] or GLOW.warm), false
 			elseif v.surface == "Glass" then
 				part.Material, part.Color, part.Transparency = Enum.Material.Glass, Color3.fromHex("CFEFFF"), 0.7
 			elseif v.surface == "Ice" then

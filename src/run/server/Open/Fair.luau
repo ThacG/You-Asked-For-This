@@ -9,6 +9,7 @@ local HALF = 180
 Fair.Gate = 47 -- where the gate stands, and the fence beside it
 Fair.Fence = { -44.6, -32.4, -20.2, 20.2, 32.4, 44.6 }
 Fair.Ways = { { x = 0, z = 47, w = 15, d = 44 }, { x = 0, z = 94, w = 15, d = 50 } } -- from the capsule to the big top nothing is in the way
+Fair.Lamps = { { -10.5, 57 }, { 10.5, 57 }, { -10.5, 106 }, { 10.5, 106 } } -- on both sides of the planks to the big top
 Fair.Deck = 37 -- the square around the floor of the carousel
 Fair.Round = 17 -- and how far out that floor goes
 
@@ -107,6 +108,28 @@ function Fair.lay(random: any, land: any, board: any, put: (...any) -> (), key: 
 		end
 	end
 	return homes
+end
+
+-- The planks: from the capsule through the gate to the big top, and from there to the carousel and the mirrors.
+function Fair.paths(rooms: { any }, homes: { any }): { { number } }
+	local list = { { 0, 4, 0, 118 } }
+	for i, home in homes do -- around the big top to the caravans
+		local side = if home.x < 0 then -66 else 66
+		local x, z = home.x + home.outX * 22, home.z + home.outZ * 22
+		if i == 1 then
+			table.insert(list, { 0, 66, side, 112 })
+			table.insert(list, { side, 112, side, 200 })
+			table.insert(list, { side, 200, x, z })
+		else
+			table.insert(list, { homes[1].x + homes[1].outX * 22, homes[1].z + homes[1].outZ * 22, x, z })
+		end
+	end
+	for _, room in rooms do
+		if room.kind == "Carousel" or room.kind == "Mirrors" then
+			table.insert(list, { 0, 66, room.box.x, room.box.z })
+		end
+	end
+	return list
 end
 
 -- Whether somebody there would stand on the floor of the carousel.

@@ -204,7 +204,7 @@ local function chamber(random: Random, plan: any, layout: any, row: Finds.Find, 
 		end
 		for s = 1, math.min(#slots, 6) do
 			local slot = slots[s]
-			local main = put(row.main :: string, slot)
+			local main = put(Finds.main(row), slot)
 			local secret: Secret = { id = row.id, x = main.x + slot.outX * (if slot.outX == 0 then 0 else main.w / 2), z = main.z + slot.outZ * (if slot.outZ == 0 then 0 else main.d / 2), outX = slot.outX, outZ = slot.outZ, room = room.id }
 			local front = { x = secret.x + slot.outX * STAND, z = secret.z + slot.outZ * STAND, w = 6.5, d = 6.5 }
 			if not inside(main) or not free({ plan.walls, others, lanes, spots }, main, 0.1) or not free({ plan.walls, others }, { x = front.x, z = front.z, w = 4, d = 4 }, 0) then
@@ -331,7 +331,7 @@ local function zone(random: Random, plan: any, layout: any, row: Finds.Find, bef
 			for _ = 1, 24 do
 				local way = WAYS[random:NextInteger(1, 4)]
 				local x, z = room.box.x + random:NextNumber(-8, 8), room.box.z + random:NextNumber(-8, 8)
-				if put(row.main :: string, x, z, math.atan2(way[1], way[2])) then
+				if put(Finds.main(row), x, z, math.atan2(way[1], way[2])) then
 					local first = mine[1]
 					local new: Secret = { id = row.id, x = first.x + way[1] * first.w / 2, z = first.z + way[2] * first.d / 2, outX = way[1], outZ = way[2], room = room.id, thing = pieces[count + 1].things[1] }
 					front = { x = new.x + way[1] * STAND, z = new.z + way[2] * STAND, w = 6.5, d = 6.5 }
@@ -364,7 +364,11 @@ local function zone(random: Random, plan: any, layout: any, row: Finds.Find, bef
 			end
 			local try = table.clone(plan)
 			try.things, try.pieces, try.loot = things, pieces, loot(plan, secret, mine)
-			if fine(try, layout, before, secret) then
+			local lit = row.act ~= "Thaw"
+			for _, thing in mine do
+				lit = lit or thing.kind == "SnowBrazier" and Gadgets.lights(try, layout, thing)
+			end
+			if lit and fine(try, layout, before, secret) then
 				local litter = {}
 				for _, one in plan.litter do
 					if free({ mine }, { x = one.x, z = one.z, w = 1, d = 1 }, 1) then
@@ -454,7 +458,7 @@ function Secrets.add(plan: any, layout: any, finds: { string }?, seed: number): 
 			for _, other in list do -- the things have been counted again, and its own piece is the first one there
 				if other.thing then
 					for i, thing in plan.things do
-						if thing.kind == Finds.Rows[other.id].main and thing.room == other.room then
+						if thing.kind == Finds.main(Finds.Rows[other.id]) and thing.room == other.room then
 							other.thing = i
 							break
 						end

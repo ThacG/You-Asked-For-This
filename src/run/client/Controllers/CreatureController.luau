@@ -34,7 +34,8 @@ type Animal = {
 	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
 	haul: BasePart?, hauls: string?, -- what it stole
-	crows: { BasePart }?, -- the birds of a scarecrow
+	flock: { CFrame }, -- where they are right now
+	crows: { { Piece } }?, -- the birds of a scarecrow
 	reach: Reach?, -- how much room it takes in your own arms
 }
 local animals: { [Model]: Animal } = {}
@@ -192,31 +193,24 @@ local function birds(animal: Animal, feet: CFrame, scale: number, dt: number)
 	if not mine then
 		mine = {}
 		for i = 1, #PERCHES do
-			for part, size in { Vector3.new(0.55, 0.5, 0.9), Vector3.new(1.7, 0.1, 0.45), Vector3.new(0.16, 0.16, 0.35) } do -- body, wings, beak
-				local bird = Instance.new("Part")
-				bird.Name, bird.Size, bird.Material = "Crow", size, Enum.Material.SmoothPlastic
-				bird.Color = if part == 3 then Color3.fromHex("F5A62A") else Color3.fromHex("1C1D26")
-				bird.Anchored, bird.CanCollide, bird.CanTouch, bird.CanQuery, bird.CastShadow = true, false, false, false, false
-				bird.Parent = art
-				table.insert(mine, bird)
-			end
+			mine[i] = dress("Crow", 1)
 		end
 		animal.crows = mine
 	end
 	local up = animal.model:GetAttribute("Crows") == true
 	for i, perch in PERCHES do
-		local body, wings, beak = mine[i * 3 - 2], mine[i * 3 - 1], mine[i * 3]
 		local turn = animal.clock * (2.4 + i * 0.3) + i * 2.1
 		local goal = if up
 			then CFrame.new((feet * CFrame.new(math.cos(turn) * 3.4 * scale, (9 + i * 0.7 + math.sin(turn * 2) * 0.4) * scale, math.sin(turn) * 3.4 * scale)).Position) * CFrame.Angles(0, -turn + math.pi, 0)
 			else feet * CFrame.new(perch * scale)
-		local at = body.CFrame:Lerp(goal, 1 - math.exp(-(if up then 7 else 4) * dt))
-		if (at.Position - goal.Position).Magnitude > 30 then
-			at = goal
+		local was = animal.flock[i] or goal
+		local at = if (was.Position - goal.Position).Magnitude > 30 then goal else was:Lerp(goal, 1 - math.exp(-(if up then 7 else 4) * dt))
+		animal.flock[i] = at
+		local beat = if up then math.sin(animal.clock * 18 + i) * 0.75 + 0.15 else -1.25 -- folded down along the body while it sits
+		local placed = CreatureArt.solve("Crow", { WingL = CFrame.Angles(0, 0, beat), WingR = CFrame.Angles(0, 0, -beat) })
+		for _, piece in mine[i] do
+			piece.part.CFrame = at * CFrame.new(0, -0.29, 0) * CFrame.Angles(0, math.pi, 0) * placed[piece.joint] * piece.offset
 		end
-		body.CFrame = at
-		wings.CFrame = at * CFrame.Angles(0, 0, if up then math.sin(animal.clock * 18 + i) * 0.5 else 0)
-		beak.CFrame = at * CFrame.new(0, 0.05, -0.6)
 	end
 end
 
@@ -231,7 +225,7 @@ local function add(model: Model)
 	local voice = Instance.new("AudioEmitter")
 	voice.Parent = body
 	local animal: Animal = {
-		scale = scale, echo = (model.Parent :: Instance):GetAttribute("Echoes") == true, rage = model:GetAttribute("Rage") == true, model = model, body = body, kind = kind, art = look, shimmer = nil, warning = nil, torch = torch(pieces, look.lamp), stars = nil, steps = 0, breath = 0, pieces = pieces, at = body.CFrame, phase = 0, clock = 0, since = 0, mode = "", say = -9, feather = body.Position, voice = voice,
+		flock = {}, scale = scale, echo = (model.Parent :: Instance):GetAttribute("Echoes") == true, rage = model:GetAttribute("Rage") == true, model = model, body = body, kind = kind, art = look, shimmer = nil, warning = nil, torch = torch(pieces, look.lamp), stars = nil, steps = 0, breath = 0, pieces = pieces, at = body.CFrame, phase = 0, clock = 0, since = 0, mode = "", say = -9, feather = body.Position, voice = voice,
 		pose = {}, seed = random:NextNumber(0, 60), near = 999, freeze = 0, heldAt = 0, rig = if look.rig then Rigs.All[look.rig] else nil, tall = if model:GetAttribute("Build") then 0 else 1, first = scale, fade = 0,
 	}
 	animals[model] = animal
@@ -266,7 +260,9 @@ local function remove(model: Model)
 			animal.haul:Destroy()
 		end
 		for _, bird in animal.crows or {} do
-			bird:Destroy()
+			for _, piece in bird do
+				piece.part:Destroy()
+			end
 		end
 		for _, piece in animal.pieces do
 			piece.part:Destroy()

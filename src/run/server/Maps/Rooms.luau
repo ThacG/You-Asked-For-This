@@ -352,7 +352,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	-- Furniture. Everything that belongs to one piece sits in one folder, so it can be smashed, see SmashService.
 	local homes: { Folder } = {}
 	for i, thing in plan.things do
-		local home, look = Instance.new("Folder"), if theme and thing.kind ~= "Pillar" then { color = Furniture.List[thing.kind].color, models = { thing.kind } } else LOOKS[thing.kind]
+		local home, look = Instance.new("Folder"), if thing.kind ~= "Pillar" and (theme or string.sub(thing.kind, 1, 4) == "Find") then { color = Furniture.List[thing.kind].color, models = { thing.kind } } else LOOKS[thing.kind]
 		home.Name, home.Parent, homes[i] = "Thing", places[thing.room], home
 		local model = if #look.models > 0 then look.models[random:NextInteger(1, #look.models)] else nil
 		local ready = model ~= nil and ShopDress.Has(model)
