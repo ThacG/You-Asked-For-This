@@ -13,12 +13,15 @@ function StateService.Init()
 	StateService.Request.Name, StateService.Request.Parent = "Request", folder
 	StateService.Look = Instance.new("UnreliableRemoteEvent") -- only used while something hunts that stops when it is looked at
 	StateService.Look.Name, StateService.Look.Parent = "Look", folder
+	StateService.Steer = Instance.new("UnreliableRemoteEvent") -- the driver of the tractor: -1 left to 1 right, or "Off", see FarmActs
+	StateService.Steer.Name, StateService.Steer.Parent = "Steer", folder
 	notice = Instance.new("RemoteEvent")
 	notice.Name, notice.Parent = "Notice", folder
 	folder.Parent = ReplicatedStorage
 end
 
 StateService.Look = nil :: any
+StateService.Steer = nil :: any
 StateService.Request = nil :: any -- set in Init, listened to by RunDirector
 
 function StateService.Set(name: string, value: any)

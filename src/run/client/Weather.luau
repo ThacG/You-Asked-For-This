@@ -54,6 +54,14 @@ Weather.Places = {
 		moon = 14,
 		drone = "RoomCity", loud = 0.35,
 	},
+	-- A warm evening at harvest time: a low sun over the corn, long shadows, gold in the air.
+	Farm = {
+		day = look("74605C", "A08A80", 2.7, 17.1, 0.27, 1.4, "FFD9A0", "C98A5A", 0.3, 0.45, "FFE9CC", 0),
+		dusk = look("5E4C5C", "84707C", 1.8, 17.95, 0.33, 2, "F0A070", "8A5468", 0.35, 0.4, "F0B490", 0.04),
+		dark = look("14141E", "1C1B28", 0.12, 0.2, 0.44, 1.4, "28243A", "0E0C18", 0, 0, "262234"),
+		moon = 16,
+		drone = "RoomForest", loud = 0.3, -- until it has a sound of its own
+	},
 	-- Dusk that never ends: orange behind the hills, violet above, a big moon, and fog around your knees, see OutdoorController.
 	Graveyard = {
 		day = look("6A5A70", "8E7A98", 2.5, 17.75, 0.36, 2.2, "E0A080", "6E4E78", 0.3, 0.35, "D89AA0", 0.04),

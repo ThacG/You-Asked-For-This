@@ -445,6 +445,45 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		ShopDress.Put(clutter, one.kind, place(Vector3.new(one.x, FEET - 0.05, one.z)) * CFrame.Angles(0, one.turn, 0), Vector3.one * one.scale, true)
 	end
 
+	-- Corn. Nobody bumps into it. What lies down is replaced by stubble and stays that way, see SmashService.Mow.
+	local flatten: ((number) -> ())?
+	if plan.corn then
+		local rows, field = {} :: { Folder }, group("Corn")
+		local function grow(index: number)
+			local one, row = plan.corn.blocks[index], rows[index]
+			local kind = if plan.corn.down[index] then "CornStubble" else "CornBlock"
+			local at = place(Vector3.new(one.x, FEET - 0.35, one.z)) * CFrame.Angles(0, index % 4 * math.pi / 2, 0)
+			if ShopDress.Has(kind) then
+				ShopDress.Put(row, kind, at, nil, true)
+				for _, part in row:GetChildren() do
+					if part:IsA("BasePart") then
+						part.CanCollide, part.CanTouch, part.CanQuery = false, false, false
+					end
+				end
+			else
+				local like = Furniture.List[kind]
+				block(row, kind, Vector3.new(like.w, like.h, like.d), at * CFrame.new(0, like.h / 2, 0), Color3.fromHex(like.color), { CanCollide = false, CanTouch = false, CanQuery = false, CastShadow = false })
+			end
+		end
+		for i, one in plan.corn.blocks do
+			local row = Instance.new("Folder")
+			row.Name = "Row"
+			row:SetAttribute("At", place(Vector3.new(one.x, FEET, one.z)).Position)
+			row:SetAttribute("Flat", plan.corn.down[i] == true)
+			row.Parent = field
+			CollectionService:AddTag(row, "CornRow") -- clients shake it, see FarmController
+			rows[i] = row
+			grow(i)
+		end
+		flatten = function(index: number)
+			if rows[index].Parent then
+				rows[index]:ClearAllChildren()
+				rows[index]:SetAttribute("Flat", true)
+				grow(index)
+			end
+		end
+	end
+
 	-- Safe buildings: too narrow a door for anything that hunts, and a mint frame that says so.
 	local glow = { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false }
 	local shelters: { Folder } = {} -- in the order of the plan. The strongest can bring one down, see SmashService.
@@ -510,7 +549,17 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	for i, one in Gadgets.place(id, plan, layout, plan.seed) do
 		local out = Vector3.new(one.outX, 0, one.outZ)
 		local face = CFrame.Angles(0, math.atan2(-one.outX, one.outZ), 0)
-		local on = homes[one.thing :: number]:FindFirstChild(plan.things[one.thing :: number].kind) :: BasePart
+		local on: BasePart
+		if one.thing then
+			on = homes[one.thing]:FindFirstChild(plan.things[one.thing].kind) :: BasePart
+		else -- a can of fuel. It has no model yet, so it is put together from three parts
+			on = block(group("Can"), "Can", Vector3.new(1.5, 1.9, 0.8), place(Vector3.new(one.x, FEET + 0.95, one.z)) * CFrame.Angles(0, i * 2, 0), Color3.fromHex("F2B92C"), { CanCollide = false, CanTouch = false, CanQuery = false })
+			for n, more in { { 0.8, 0.25, 0.3, 0, 1.2, "3A3A3A" }, { 0.35, 0.5, 0.35, -0.55, 1.1, "C0392B" } } do
+				local bit = block(on, `Grip{n}`, Vector3.new(more[1], more[2], more[3]), on.CFrame * CFrame.new(more[4], more[5], 0), Color3.fromHex(more[6]), { CanCollide = false, CanTouch = false, CanQuery = false })
+				local weld = Instance.new("WeldConstraint")
+				weld.Part0, weld.Part1, weld.Parent = on, bit, bit
+			end
+		end
 		on:SetAttribute("Gadget", one.kind) -- clients light it, see PlaceController
 		CollectionService:AddTag(on, "PlaceGadget")
 		gadgets[i] = { part = on, at = one, stand = place(Vector3.new(one.x, 0, one.z) + out * 3) * face, name = land.zones[plan.rooms[one.room].kind].name }
@@ -533,7 +582,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = 12,
-		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters,
+		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters, flatten = flatten,
 	}
 end
 

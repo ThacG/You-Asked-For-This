@@ -110,7 +110,7 @@ local function fixtures(now: Scene): { Fixture }
 	end
 	local function look(folder: Instance)
 		for _, item in folder:GetChildren() do
-			if item:IsA("Folder") and item.Name ~= "Thing" then
+			if item:IsA("Folder") and item.Name ~= "Thing" and item.Name ~= "Corn" and item.Name ~= "Can" then
 				look(item)
 			elseif item:IsA("BasePart") and item.Name ~= "Floor" and item.Name ~= "Roof" and item.Name ~= "Ceiling" and item.Name ~= "Lid" and item.Name ~= "MapBoard" and item.Name ~= "Food" then
 				for _, inner in item:GetChildren() do -- a skirting board stays when only the next piece of its wall goes
@@ -124,7 +124,7 @@ local function fixtures(now: Scene): { Fixture }
 		end
 	end
 	for _, item in now.map.folder:GetChildren() do
-		if item:IsA("Folder") then
+		if item:IsA("Folder") and item.Name ~= "Corn" and item.Name ~= "Can" then
 			look(item)
 		end
 	end
