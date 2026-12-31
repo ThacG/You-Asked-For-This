@@ -883,6 +883,17 @@ local function split(now: Scene, animal: Animal)
 	voice(other, "Split")
 end
 
+-- An octopus lets go of everything, around itself.
+local function dropArms(animal: Animal)
+	for i, id in animal.arms or {} do
+		local at = (animal.model.PrimaryPart :: BasePart).Position
+		StorageService.Return(id, Vector3.new(at.X + math.cos(i) * 4, Floor.at(at), at.Z + math.sin(i) * 4))
+	end
+	animal.arms = nil
+	animal.mind.arms = 0
+	animal.model:SetAttribute("Arms", 0)
+end
+
 local function events(animal: Animal)
 	local mind = animal.mind
 	for _, event in mind.events :: { any } do
@@ -907,12 +918,7 @@ local function events(animal: Animal)
 				end
 			end
 		elseif event[1] == "DropAll" then
-			for i, id in animal.arms or {} do
-				local at = (animal.model.PrimaryPart :: BasePart).Position
-				StorageService.Return(id, Vector3.new(at.X + math.cos(i) * 4, Floor.at(at), at.Z + math.sin(i) * 4))
-			end
-			animal.arms = nil
-			animal.model:SetAttribute("Arms", 0)
+			dropArms(animal)
 		elseif event[1] == "Seated" then
 			seated(animal, event[2])
 		elseif event[1] == "Tongue" then
@@ -1236,6 +1242,7 @@ local function step(now: Scene)
 		end
 		if NerveService.Down(hunter) then
 			letGo(now, hunter)
+			dropArms(hunter) -- beaten, so it hands everything back
 			continue
 		end
 		if mind.kind then
