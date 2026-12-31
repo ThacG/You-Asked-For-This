@@ -8,6 +8,11 @@ return function(maps: { [string]: any }, creatures: any, Smash: any, Fit: any, h
 		table.insert(names, name)
 	end
 	table.sort(names)
+	-- The newest stand at the end, so that everybody else stays in the group and on the map they were tried on
+	for _, new in { "Loafer", "Snowman", "Tiger" } do
+		table.remove(names, table.find(names, new))
+		table.insert(names, new)
+	end
 	if part then
 		local size, letter = string.match(part, "^(%a+) (%a)$")
 		local group, share = {}, (string.byte(letter :: string) - 97)

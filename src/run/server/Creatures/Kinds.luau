@@ -193,7 +193,7 @@ Kinds.List = {
 	},
 	Loafer = { -- the big capybara. It never attacks: the row's attack is there because every monster has one
 		body = 4, sight = 40, crouched = 20, view = 90, close = 6, roam = 6, run = 7, notice = 1, patience = 1, peace = 1, push = 30, twist = 3,
-		lies = true, deaf = true, attack = { way = "Nap", reach = 0, warn = 1, jaw = 0, rest = 1, why = "Loafed" },
+		lies = true, deaf = true, attack = { way = "Nap", reach = 1, warn = 1, jaw = 1, rest = 1, why = "Loafed" },
 	},
 	Tiger = {
 		body = 4, sight = 66, crouched = 32, view = 115, close = 8, roam = 9, run = 17.4, notice = 0.9, patience = 26, peace = 10, push = 90, twist = 7,
