@@ -21,7 +21,12 @@ return function(Bonds: any, Problems: any, Contract: any, Fit: any, Blanks: any,
 		end
 		check(`{count}: two and two, one left over at most`, tied == count - count % 2 and (alone ~= nil) == (count % 2 == 1))
 	end
-	check("slack at first, full at the end", Bonds.pull(5) == 0 and Bonds.pull(Bonds.Long) == 0 and Bonds.pull(Bonds.Long + 5) > 0 and Bonds.pull(200) == 1)
+	check("slack at first, full at the end", Bonds.pull(5) == 0 and Bonds.pull(Bonds.Long) == 0 and Bonds.pull(Bonds.Long + 5) > 0 and Bonds.pull(Bonds.Long + Bonds.Full) == Bonds.Strong)
+	check("never stronger than your own legs", Bonds.Strong < 1)
+	check("far beyond its end it has let go", Bonds.pull(Bonds.Snap + 1) == 0 and not Bonds.holds(false, Bonds.Snap + 1))
+	check("and holds again only once they are close", not Bonds.holds(true, Bonds.Long + 1) and Bonds.holds(true, Bonds.Long) and Bonds.holds(false, Bonds.Snap))
+	local pact = Bonds.pact({ 4, 1, 3 })
+	check("the pact is settled for the round", pact.with[1] == 3 and pact.with[3] == 1 and pact.alone == 4 and pact.with[4] == nil)
 	local tie = Bonds.tie(nil, nil, 0)
 	check("empty hands, no ribbon", tie == nil)
 	tie = Bonds.tie(nil, { x = 1, y = 2, z = 3 }, 0)

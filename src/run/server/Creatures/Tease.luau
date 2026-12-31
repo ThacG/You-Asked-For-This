@@ -21,19 +21,30 @@ local function putDown(mind: any)
 	table.insert(mind.events, { "PutDown" })
 end
 
--- Somewhere to carry you: not far, and not towards home.
-local function corner(mind: any, world: any): Grid.Point?
-	local best, most = nil, -math.huge
+-- The way to where it carries you: not far, and never closer to home than here, also not on the way, because it may put you down before
+-- it gets there. Nil: it puts you down on the spot.
+local function corner(mind: any, world: any): { Grid.Point }?
+	local spots, here = {}, Brain.away(mind, CAPSULE)
 	for _, spot in world.rooms do
-		local far = Brain.away(spot, mind)
-		if far > 8 and Brain.away(spot, CAPSULE) > Kinds.Toy.home then
-			local score = -math.abs(far - 30) + mind.random:NextNumber(0, 20) + 0.2 * Brain.away(spot, CAPSULE)
-			if score > most then
-				best, most = spot, score
-			end
+		local far, home = Brain.away(spot, mind), Brain.away(spot, CAPSULE)
+		if far > 8 and home > math.max(Kinds.Toy.home, here) then
+			table.insert(spots, { at = spot, score = -math.abs(far - 30) + mind.random:NextNumber(0, 20) + 0.2 * home })
 		end
 	end
-	return best
+	table.sort(spots, function(a, b)
+		return a.score > b.score
+	end)
+	for i = 1, math.min(#spots, 6) do
+		local way = Grid.path(world.floor, mind, spots[i].at)
+		local fine = way ~= nil and #way > 0
+		for _, step in way or {} do
+			fine = fine and Brain.away(step, CAPSULE) >= here - 2
+		end
+		if fine then
+			return way
+		end
+	end
+	return nil
 end
 
 -- The first thing on the floor that glitters and that it has not tired of.
@@ -102,8 +113,7 @@ function Tease.think(mind: any, world: any, leave: (number?) -> ()): boolean
 				end
 			end
 			Brain.become(mind, now, "Carry")
-			local spot = corner(mind, world)
-			Brain.follow(mind, if spot then Grid.path(world.floor, mind, spot) else nil, rules.pace)
+			Brain.follow(mind, corner(mind, world), rules.pace)
 		elseif now >= paw.until_ or Brain.arrived(mind) and now - mind.since > 1.5 then
 			putDown(mind)
 			paw.phase, paw.until_ = "Head", now + rules.head

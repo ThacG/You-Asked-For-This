@@ -19,7 +19,7 @@ local ProblemService = {}
 
 ProblemService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractService: who, how much health, and the notice
 
-type Job = { map: any, twists: { string }, seed: number, spots: { Vector3 }, random: Random, openAt: number?, done: { [string]: number }, caught: { [Player]: boolean }, tag: Bonds.Tag?, ties: { [Player]: Bonds.Tie } }
+type Job = { map: any, twists: { string }, seed: number, spots: { Vector3 }, random: Random, openAt: number?, done: { [string]: number }, caught: { [Player]: boolean }, tag: Bonds.Tag?, pact: Bonds.Pact?, loose: { [number]: boolean }, ties: { [Player]: Bonds.Tie } }
 local job: Job?
 
 -- Sheltered: in the tomb of the desert, far away from everything that happens on the map.
@@ -70,7 +70,7 @@ end
 -- spots: free places on the floor, in map space.
 function ProblemService.Load(map: any, sheet: any, spots: { Vector3 })
 	ProblemService.Unload()
-	job = { map = map, twists = sheet.twists, seed = sheet.seed, spots = spots, random = Random.new(sheet.seed + 59), openAt = nil, done = {}, caught = {}, tag = nil, ties = {} }
+	job = { map = map, twists = sheet.twists, seed = sheet.seed, spots = spots, random = Random.new(sheet.seed + 59), openAt = nil, done = {}, caught = {}, tag = nil, pact = nil, loose = {}, ties = {} }
 	for _, id in sheet.twists do
 		if Problems.Kinds[id] then
 			map.folder:SetAttribute(id, true)
@@ -238,17 +238,32 @@ local steady: { [string]: (Job, number) -> () } = {}
 
 -- Nobody is pulled out of the capsule, and nobody is tied to somebody who is in it.
 function steady.Friendship(now, clock)
-	local crowd, ids, roots = standing(), {}, {}
+	local crowd, roots = standing(), {}
 	for _, one in crowd do
-		table.insert(ids, one.player.UserId)
-		roots[one.player.UserId] = one.root
+		if not CapsuleService.Contains(one.root.Position) and not one.player:GetAttribute("Sheltered") then
+			roots[one.player.UserId] = one.root
+		end
 	end
-	local with, alone = Bonds.pairs(ids)
+	local pact = now.pact
+	if not pact then
+		local ids = {}
+		for _, player in Players:GetPlayers() do
+			table.insert(ids, player.UserId)
+		end
+		pact = Bonds.pact(ids)
+		now.pact = pact
+	end
+	local with, alone = (pact :: Bonds.Pact).with, (pact :: Bonds.Pact).alone
 	for _, one in crowd do
 		local player, partner = one.player, with[one.player.UserId]
 		local other = if partner then roots[partner] else nil
-		local free = not CapsuleService.Contains(one.root.Position) and not player:GetAttribute("Sheltered")
-		local tied = if free and other and not CapsuleService.Contains(other.Position) then partner else nil
+		local free = roots[player.UserId] ~= nil
+		local tied: number? = nil
+		if free and partner and other then
+			local pair = math.min(player.UserId, partner)
+			now.loose[pair] = not Bonds.holds(now.loose[pair] == true, ((other.Position - one.root.Position) * Vector3.new(1, 0, 1)).Magnitude)
+			tied = if now.loose[pair] then nil else partner
+		end
 		local at: Vector3? = nil
 		if player.UserId == alone then
 			local holds = player:GetAttribute("Carrying") or player:GetAttribute("Holding")

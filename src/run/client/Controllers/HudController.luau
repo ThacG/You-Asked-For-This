@@ -618,7 +618,9 @@ local function taskNews(reason: string, id: any): { string }?
 	if not row or not sheet then
 		return nil
 	elseif reason == "TaskDone" then
-		return { row.title, row.body, "good" }
+		local trick = Tricks.List[sheet.spec.target]
+		local kicked = trick ~= nil and trick.trick == "Ball" -- nobody can carry that one
+		return { row.title, if kicked then (row.body:gsub("Carry it[^.]*%.", "Kick it to the capsule.")) else row.body, "good" }
 	end
 	return { Objectives.title(id, RunText.name(sheet.spec.target):upper()), row.line, "info" }
 end

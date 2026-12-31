@@ -78,7 +78,7 @@ end
 -- A teacher caught them running. They sit in a chalk circle far from the capsule until a colleague signs, or the time is up.
 local function detain(player: Player)
 	local root, humanoid = Body.root(player), Body.humanoid(player)
-	if pupils[player] or not root or not humanoid then
+	if pupils[player] or not root or not humanoid or Detention.late(workspace:GetServerTimeNow(), closing()) then
 		return
 	end
 	local x, z = CreatureService.Map(root.Position)

@@ -183,7 +183,7 @@ local function legs()
 		local way = (tied - root.Position) * FLAT
 		local strong = Bonds.pull(way.Magnitude)
 		if strong > 0 then
-			move = (move or wish(humanoid)) + way.Unit * strong * 1.4
+			move = (move or wish(humanoid)) + way.Unit * strong
 		end
 	end
 	if move then

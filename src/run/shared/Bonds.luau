@@ -4,7 +4,9 @@
 local Bonds = {}
 
 Bonds.Long = 20 -- studs of ribbon before it pulls
-Bonds.Full = 10 -- this much further and it pulls as hard as your own legs
+Bonds.Full = 10 -- this much further and it pulls with all it has
+Bonds.Strong = 0.85 -- of your own legs. Never more, or two people with a wall between them could not get round it
+Bonds.Snap = 60 -- further than this and it lets go, until they are close again. Only a tiger or a teacher gets anybody that far
 Bonds.Stays = 10 -- seconds a thing that was put down still holds its ribbon
 Bonds.Touch = 5 -- this close passes "it" on
 Bonds.Safe = 3 -- seconds before whoever got it may pass it on, so that nobody gets it straight back
@@ -21,9 +23,22 @@ function Bonds.pairs(ids: { number }): ({ [number]: number }, number?)
 	return with, if #order % 2 == 1 then order[#order] else nil
 end
 
--- How hard the ribbon pulls at this distance: 0 while it is slack, 1 at its end.
+export type Pact = { with: { [number]: number }, alone: number? }
+
+-- Who is tied to whom is settled once and stays. Whoever loses their partner walks alone.
+function Bonds.pact(ids: { number }): Pact
+	local with, alone = Bonds.pairs(ids)
+	return { with = with, alone = alone }
+end
+
+-- How hard the ribbon pulls at this distance, next to your own legs: nothing while it is slack, and nothing once it has let go.
 function Bonds.pull(gap: number): number
-	return math.clamp((gap - Bonds.Long) / Bonds.Full, 0, 1)
+	return if gap > Bonds.Snap then 0 else math.clamp((gap - Bonds.Long) / Bonds.Full, 0, 1) * Bonds.Strong
+end
+
+-- Does it hold? loose: it had let go before.
+function Bonds.holds(loose: boolean, gap: number): boolean
+	return gap <= (if loose then Bonds.Long else Bonds.Snap)
 end
 
 export type Tie = { x: number, y: number, z: number, held: boolean, until_: number }

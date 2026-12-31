@@ -119,6 +119,7 @@ return function(part: string, Layout: any, creatures: any, theatre: any?, Blanks
 		local left = Detention.new(100, 1)
 		check("the others are gone after 3 s: still 12 s", not Detention.over(left, 103, 0) and not Detention.over(left, 111, 0) and Detention.over(left, 112, 0))
 		local late = Detention.new(100, 0)
+		check("nobody is kept in the last moment", Detention.late(181, 200) and not Detention.late(179, 200) and not Detention.late(181, nil))
 		check("alone from the start", not Detention.over(late, 111.9, 0) and Detention.over(late, 112, 0))
 		check("out well before the doors shut", Detention.new(100, 2, 130).over == 110 and Detention.over(Detention.new(100, 2), 110, 2, 130))
 		check("nobody signs for themselves", not Detention.signs("ann", "ann", 1, false))

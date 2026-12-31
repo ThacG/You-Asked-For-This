@@ -34,6 +34,11 @@ function Detention.over(kept: Kept, now: number, helpers: number, closing: numbe
 	return now >= kept.over or (closing ~= nil and now >= closing - Detention.Spare)
 end
 
+-- Too late to keep anybody: whoever is caught now would be let out at once, and closer to home than before.
+function Detention.late(now: number, closing: number?): boolean
+	return closing ~= nil and now >= closing - Detention.Spare
+end
+
 -- May this one sign? Never yourself, never from detention, and only from close by.
 function Detention.signs(helper: any, pupil: any, gap: number, helperKept: boolean): boolean
 	return helper ~= pupil and not helperKept and gap <= Detention.Reach

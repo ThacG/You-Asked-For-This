@@ -183,15 +183,19 @@ return function(Layout: any, creatures: any, Blanks: any?): string
 	-- Tiger ----------------------------------------------------------------------------------------------------
 	for seed = 1, 4 do
 		local s, person = chasing("Tiger", seed * 70)
-		local catches, puts, was = 0, 0, nil
+		local catches, puts, was, from = 0, 0, nil, 0
 		play(s, 75, function()
 			local paw = s.mind.paw
 			if paw and paw.phase == "Carry" then
 				person.x, person.z = s.mind.x, s.mind.z -- in its mouth
 				if was ~= paw then
-					catches, was = catches + 1, paw
+					catches, was, from = catches + 1, paw, Brain.away(s.mind, CAPSULE)
 					check(`tiger {seed}: never carries you home`, Brain.away(s.mind, CAPSULE) >= 14)
 				end
+			elseif paw and paw.phase == "Head" and was == paw then
+				was = nil
+				local now = Brain.away(s.mind, CAPSULE)
+				check(`tiger {seed}: puts you down no closer to home, {math.floor(from)} to {math.floor(now)}`, now >= from - 3)
 			end
 		end)
 		for _, event in s.events do
