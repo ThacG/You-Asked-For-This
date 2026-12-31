@@ -4,22 +4,26 @@
 
 **Purpose:** the desk should feel awake at first glance, and a boarding pad should explain itself without text.
 
-**Story:** the office is closed but the mug is still warm. It pours coffee in uneven glugs, breathes steam and now and then sends up a heart. The pads invite, count, warn and shut.
+**Picture:** the storyboard [Concept_FX_DeskLife_A](../../assets/previews/Concept_FX_DeskLife_A.png).
 
-| Object | What it does | Where the eye goes |
+**Story:** the office is closed but the mug is still warm. It pours coffee in uneven glugs, breathes steam, and when nobody asks for anything its steam draws a heart. The pads invite, count, warn, flash and go dark.
+
+| Object | Beats | Where the eye goes |
 | --- | --- | --- |
-| Mug tap and pool | Coffee falls in glugs. Each glug swells down the stream, lands, throws drops and starts one broken ripple | Behind the spawn point |
-| Mug rim | Slow steam. A heart about every 16 seconds | Up |
-| Boarding pads | A low light curtain with plus signs. Yellow and taller while boarding, tall red bars while sealing, a blue flash at launch, dark until the new capsule lands | The next free pad |
-| Snow globe | Flakes drifting inside the glass | Room 5 |
-| Bonsai | Fireflies, falling leaves, pond ripples | West |
-| Workshop | Welding sparks in short uneven bursts and a hologram of two turning gears | East |
+| Mug tap and pool | A thick glossy rope of coffee swells with each glug. 0.36 s later it lands: a crown jumps up, bends outwards and falls apart, one broken ripple runs out. The coffee stays a dark patch with a foamy edge until the pool has taken it. | Behind the spawn point |
+| Mug rim | Slow steam. About every 16 s a wisp climbs, splits, meets again as a heart, holds for 2 s and frays away. | Up |
+| Boarding pads | Mint and knee high with plus signs: free. Yellow and waist high: boarding. Red, over your head and quick: closing. One blue flash, then dark until the new capsule stands there. | The next free pad |
+| Snow globe | Fine snow and a few big flakes drifting inside the glass | Room 5 |
+| Bonsai | Fireflies, falling leaves. Every 7 to 12 s one leaf comes down over the pond, the water answers twice and the leaf floats for a while. | West |
+| Workshop | Welding in bursts of three, small, smaller, big. Two gears of light with broken arcs turning around them. | East |
 | Lamp | Slow dust in the light | Whole plaza |
+
+**Colour jobs:** brown and amber coffee, warm white steam. Mint, yellow, red and blue on the pads mean what they mean in the whole game.
 
 **Scale:** small and calm. Nothing is larger than the object it belongs to, except the steam. The launch must stay the loudest thing in the room.
 
 **Budget:** about 25 emitters in total, at low rates. No shaking, no camera, no full-screen changes.
 
-**Reduced effects:** with Reduce Motion on, the glugs, heart, sparks and curtain pulses stop. Colours and pad heights still change.
+**Reduced effects:** with "Less motion" or Roblox's own setting the glugs, heart, sparks and curtain pulses stop. Colours and pad heights still change.
 
 **How to trigger:** always on. Pads follow the room state set by the server.

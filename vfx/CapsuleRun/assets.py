@@ -1,20 +1,23 @@
 """Textures of the capsule run's effects, baked with Flare. Run `flare bake vfx/CapsuleRun`.
 
-DustBurst, DustPuff and Steam are filmed gas in 8 by 8 frames. The rest are small painted sprites.
+DustBurst, DustPuff and Steam are painted clouds in 8 by 8 frames. The rest are small painted sprites.
 """
 import math
+import pathlib
 import random
+import runpy
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from flare.bake import output_dir
-from flare.synth import gasfire as gf
 
 out = output_dir()
-gf.bake("fireball", out / "DustBurst.png", seed=5, soot_colors=((0.22, 0.19, 0.17), (0.72, 0.64, 0.54)), ramp=gf.heat("#4a4038", "#8f7f6c", "#c9b79c", "#f1e4cc"))
-gf.bake("roll", out / "DustPuff.png", seed=3, soot_colors=((0.22, 0.19, 0.17), (0.72, 0.64, 0.54)), ramp=gf.heat("#5a5148", "#94887a", "#c4b8a6", "#e6dccb"))
-gf.bake("gush", out / "Steam.png", seed=9, soot_colors=((0.5, 0.56, 0.6), (0.92, 0.96, 1.0)), ramp=gf.heat("#8fa3b0", "#c6d4dc", "#eef6fa", "#ffffff"))
+billow = runpy.run_path(str(pathlib.Path(__file__).resolve().parents[1] / "PodLaunch/billow.py"))["billow"]
+DUST = dict(grid=8, dark=(0.36, 0.28, 0.25), middle=(0.68, 0.57, 0.46), light=(0.95, 0.85, 0.72), melt=60.0, edge=0.034, crease=0.0, seamless=1.0)
+billow(out / "DustPuff.png", seed=11.0, count=24, **DUST)
+billow(out / "DustBurst.png", seed=7.0, count=34, spread=0.62, **DUST)
+billow(out / "Steam.png", seed=9.0, grid=8, count=24, dark=(0.56, 0.58, 0.68), middle=(0.84, 0.86, 0.90), light=(1.0, 0.99, 0.96), melt=48.0, edge=0.034, crease=0.0, seamless=1.0)
 
 
 def save(name, mask, colour=(255, 255, 255)):
@@ -65,7 +68,11 @@ def feather(d, n):
     d.line([(n * (.5 + .16 * math.sin(t * 2.4)), n * (.1 + .86 * t)) for t in np.linspace(0, 1, 20)], fill=255, width=n // 60)
 
 
-save("Feather", draw(feather))
+# White with a cool shadow along one side, so a feather still reads in front of a pale wall.
+m = draw(feather)
+side = np.clip((np.linspace(0, 1, S * 2)[None, :] - .42 - .16 * np.sin(np.linspace(0, 1, S * 2) * 2.4)[:, None]) * 9, 0, 1)[..., None]
+rgb = np.uint8(np.array([255, 253, 246]) * (1 - side) + np.array([176, 190, 222]) * side)
+Image.fromarray(np.dstack([rgb, np.uint8(np.clip(m * 1.12, 0, 1) * 255)]), "RGBA").save(out / "Feather.png")
 
 
 def cracks(d, n):
@@ -85,6 +92,43 @@ def cracks(d, n):
 
 
 save("Cracks", draw(cracks), (18, 16, 20))
+
+# The hit itself: a comic star with teeth of very different length. White hot, then yellow, then amber at the rim.
+rng = np.random.default_rng(12)
+teeth, turn = [], -math.pi
+while turn < math.pi - .16:
+    teeth += [(turn, rng.choice((.62, .74, .97), p=(.35, .35, .3)) * rng.uniform(.92, 1.0)), (turn + rng.uniform(.13, .20), rng.uniform(.34, .46))]
+    turn += rng.uniform(.34, .50)
+
+
+def burst(scale):
+    im = Image.new("L", (1024, 1024))
+    ImageDraw.Draw(im).polygon([(512 + 500 * scale * q * math.cos(t), 512 + 500 * scale * q * math.sin(t)) for t, q in teeth], fill=255)
+    return np.asarray(im.resize((S * 2, S * 2), Image.LANCZOS))[..., None] / 255
+
+
+c = np.ones((S * 2, S * 2, 1)) * np.array([240, 138, 24])
+for scale, colour in ((.88, (255, 200, 40)), (.66, (255, 236, 128)), (.42, (255, 255, 240))):
+    k = burst(scale)
+    c = c * (1 - k) + np.array(colour) * k
+Image.fromarray(np.dstack([np.uint8(c), np.uint8(burst(1)[..., 0] * 255)]), "RGBA").save(out / "Impact.png")
+
+# Angry breath: one curl of steam that rolls in on itself.
+im = Image.new("L", (1024, 1024))
+d = ImageDraw.Draw(im)
+for i in range(420):
+    k = i / 419
+    a, far = 1.35 - k * 7.4, 330 * (1 - k) ** .72 + 34
+    px, py = 600 + far * math.cos(a) * 1.05, 470 + far * math.sin(a) * .86
+    if k < .001:
+        first = (px, py)
+    w = 8 + 74 * math.sin(math.pi * min(1, k * .86 + .06)) ** .8
+    d.ellipse([px - w, py - w, px + w, py + w], fill=255)
+m = np.asarray(im.filter(ImageFilter.GaussianBlur(3)).resize((S * 2, S * 2), Image.LANCZOS)) / 255
+low = np.asarray(im.filter(ImageFilter.GaussianBlur(26)).resize((S * 2, S * 2), Image.LANCZOS)) / 255
+tone = np.clip(low * 1.5 - .35 - (np.linspace(-.2, .28, S * 2)[:, None]), 0, 1)[..., None]
+rgb = np.uint8(np.array([176, 164, 178]) * (1 - tone) + np.array([255, 252, 244]) * tone)
+Image.fromarray(np.dstack([rgb, np.uint8(m * 255)]), "RGBA").save(out / "Curl.png")
 
 # The rift between the office and space: a ragged slit. Through it you still see the violet office, its edges are bare light.
 from flare.synth import shader

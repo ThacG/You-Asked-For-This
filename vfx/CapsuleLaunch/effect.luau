@@ -5,21 +5,23 @@
 local CollectionService = game:GetService("CollectionService")
 local ContentProvider = game:GetService("ContentProvider")
 local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local Acts = require(script.Acts)
 
 local JET, IGNITE, SMOKE, TORN, GLINT = "flare://jet", "flare://ignite", "flare://smoke", "flare://torn", "flare://glint"
+local SCORCH, STRAIN, PAPERS = "flare://scorch", "flare://strain", "flare://papers"
 local ART = {
 	staples = "flare://staples", numbers = "flare://numbers", food = "flare://food", flakes = "flare://flakes", curls = "flare://curls",
-	ring = "flare://ring", ribbon = "flare://ribbon", smoke = SMOKE, glint = GLINT,
+	ring = "flare://ring", ribbon = "flare://ribbon", splinters = "flare://splinters", smoke = SMOKE, glint = GLINT,
 }
 local CREAM, DUST = Color3.fromRGB(255, 232, 208), Color3.fromRGB(196, 150, 130)
-local IGNITION, LIFT, VANISH, DROP, LAND, SETTLED = 2.7, 2.85, 6.2, 9.6, 10.5, 11.4
+local HOLD, IGNITION, LIFT, VANISH, DROP, LAND, SETTLED = 2.3, 2.7, 2.85, 6.2, 9.6, 10.5, 11.4 -- between HOLD and IGNITION nothing moves at all
 
 task.spawn(function()
 	local holders = {}
-	local wanted = { JET, IGNITE, TORN }
+	local wanted = { JET, IGNITE, TORN, SCORCH, STRAIN, PAPERS }
 	for _, id in ART do
 		table.insert(wanted, id)
 	end
@@ -83,8 +85,9 @@ end
 
 return function(cast)
 	local folder, rng = cast.folder, Random.new(cast.seed)
-	local reduced = GuiService.ReducedMotionEnabled
-	local density = if reduced then 0.5 else 1
+	local me = Players.LocalPlayer -- its settings are attributes, see src/common/shared/Settings.luau
+	local reduced = GuiService.ReducedMotionEnabled or me:GetAttribute("SetCalm") == true
+	local density = (if reduced then 0.5 else 1) * (if me:GetAttribute("SetGraphics") == "Low" then 0.5 else 1)
 	local source = nearestCapsule(cast.casterCFrame.Position)
 	if not source then
 		return
@@ -184,16 +187,16 @@ return function(cast)
 	local smokeAt, smokePoint = anchor(folder, base)
 	local column = emitter(smokePoint, SMOKE, {
 		Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 176, 104)), ColorSequenceKeypoint.new(0.18, CREAM), ColorSequenceKeypoint.new(1, Color3.fromRGB(236, 190, 176)) }),
-		Lifetime = NumberRange.new(2.6, 4.6), Speed = NumberRange.new(2, 7), SpreadAngle = Vector2.new(180, 180), Drag = 2, Acceleration = Vector3.new(1.2, 0.8, -0.5),
-		Size = curve({ 0, 5, 1.5 }, { 0.3, 10, 3 }, { 1, 16, 4 }), Rotation = NumberRange.new(-40, 40), RotSpeed = NumberRange.new(-14, 14), Transparency = curve({ 0, 0.1 }, { 0.5, 0.35 }, { 1, 1 }),
+		Lifetime = NumberRange.new(3.4, 5.4), Speed = NumberRange.new(0.5, 2.6), SpreadAngle = Vector2.new(180, 180), Drag = 1.5, Acceleration = Vector3.new(1.2, 0.8, -0.5),
+		Size = curve({ 0, 6, 1.5 }, { 0.25, 11, 3 }, { 1, 15, 3 }), Rotation = NumberRange.new(-28, 28), RotSpeed = NumberRange.new(-7, 7), Transparency = curve({ 0, 0 }, { 0.6, 0.08 }, { 1, 0.7 }),
 	})
 	-- Five unequal lobes. The longest runs past one side of the deck, so waiting players stay visible.
 	local lobes = {}
 	for i, l in { { 38, 26, 13 }, { -66, 19, 10 }, { 78, 22, 11 }, { 152, 14, 7 }, { -138, 16, 8 } } do
 		local at = anchor(folder, base * CFrame.Angles(0, math.rad(l[1] + rng:NextNumber(-6, 6)), 0) * CFrame.new(0, 1.6, 6) * CFrame.Angles(math.rad(-5), 0, 0))
 		lobes[i] = { count = l[3], e = emitter(at, SMOKE, {
-			Color = ColorSequence.new(Color3.fromRGB(255, 205, 160), CREAM), Lifetime = NumberRange.new(0.9, 1.9), Speed = NumberRange.new(l[2] * 0.7, l[2] * 2.5), SpreadAngle = Vector2.new(5, 15), Drag = 2.6,
-			EmissionDirection = Enum.NormalId.Back, Size = curve({ 0, 1.8, 0.6 }, { 0.3, 3.9, 1.1 }, { 1, 5, 1.2 }), Rotation = NumberRange.new(-50, 50), RotSpeed = NumberRange.new(-20, 20), Transparency = curve({ 0, 0.05 }, { 0.35, 0.3 }, { 0.7, 0.75 }, { 1, 1 }),
+			Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 170, 92)), ColorSequenceKeypoint.new(0.22, Color3.fromRGB(255, 214, 172)), ColorSequenceKeypoint.new(1, CREAM) }), Lifetime = NumberRange.new(1.5, 3.2), Speed = NumberRange.new(l[2] * 0.5, l[2] * 2.7), SpreadAngle = Vector2.new(5, 19), Drag = 3,
+			EmissionDirection = Enum.NormalId.Back, Size = curve({ 0, 3, 0.8 }, { 0.2, 7.5, 1.8 }, { 1, 10.5, 2 }), Rotation = NumberRange.new(-24, 24), RotSpeed = NumberRange.new(-9, 9), Transparency = curve({ 0, 0 }, { 0.6, 0.06 }, { 1, 0.6 }),
 		}) }
 	end
 	local burst = emitter(smokePoint, IGNITE, { Lifetime = NumberRange.new(0.55, 0.85), Speed = NumberRange.new(3, 14), SpreadAngle = Vector2.new(70, 30), Size = curve({ 0, 9, 2 }, { 0.4, 19, 5 }, { 1, 23, 5 }), Rotation = NumberRange.new(0, 360), LightEmission = 0.2, Brightness = 1.3, Transparency = curve({ 0, 0 }, { 0.6, 0.15 }, { 1, 1 }) })
@@ -203,7 +206,7 @@ return function(cast)
 		local at = anchor(folder, base * CFrame.Angles(0, math.rad(g[1]), 0) * CFrame.new(0, 0.8, g[2]))
 		gather[i] = { from = g[3], done = false, e = emitter(at, SMOKE, {
 			Color = ColorSequence.new(DUST), Lifetime = NumberRange.new(0.6, 0.95), Speed = NumberRange.new(13, 20), SpreadAngle = Vector2.new(6, 22), EmissionDirection = Enum.NormalId.Front,
-			Size = curve({ 0, 1.2 }, { 0.5, 3.4, 1 }, { 1, 1 }), Rotation = NumberRange.new(-90, 90), Transparency = curve({ 0, 1 }, { 0.3, 0.5 }, { 1, 1 }),
+			Size = curve({ 0, 1.6 }, { 0.5, 4.2, 1 }, { 1, 1.4 }), Rotation = NumberRange.new(-40, 40), Transparency = curve({ 0, 1 }, { 0.3, 0.25 }, { 1, 1 }),
 		}) }
 	end
 
@@ -222,9 +225,26 @@ return function(cast)
 		local at = anchor(folder, base * CFrame.Angles(0, math.rad(l[1]), 0) * CFrame.new(0, 0.6, 7))
 		thud[i] = { count = l[2], e = emitter(at, SMOKE, {
 			Color = ColorSequence.new(DUST, CREAM), Lifetime = NumberRange.new(0.8, 1.6), Speed = NumberRange.new(14, 34), SpreadAngle = Vector2.new(3, 38), Drag = 4, EmissionDirection = Enum.NormalId.Back,
-			Size = curve({ 0, 1.5 }, { 0.4, 4.4, 1 }, { 1, 5.5 }), Rotation = NumberRange.new(-60, 60), Transparency = curve({ 0, 0.2 }, { 0.5, 0.5 }, { 1, 1 }),
+			Size = curve({ 0, 2 }, { 0.4, 6, 1.4 }, { 1, 7.5 }), Rotation = NumberRange.new(-30, 30), Transparency = curve({ 0, 0 }, { 0.5, 0.15 }, { 1, 0.8 }),
 		}) }
 	end
+
+	-- What the fire does to the desk: loose paper takes off, and the pad keeps a burnt patch until the replacement stands on it.
+	local papers = {}
+	for i, a in { 64, -58, 128 } do
+		local at = anchor(folder, base * CFrame.Angles(0, math.rad(a), 0) * CFrame.new(0, 1, 11) * CFrame.Angles(math.rad(-48), 0, 0))
+		papers[i] = emitter(at, PAPERS, {
+			FlipbookLayout = Enum.ParticleFlipbookLayout.Grid2x2, FlipbookMode = Enum.ParticleFlipbookMode.Loop, FlipbookStartRandom = true, FlipbookFramerate = NumberRange.new(0),
+			Lifetime = NumberRange.new(2.2, 3.6), Speed = NumberRange.new(20, 46), SpreadAngle = Vector2.new(26, 26), Drag = 2, EmissionDirection = Enum.NormalId.Back, Acceleration = Vector3.new(0, -9, 0),
+			Size = curve({ 0, 1.2 }, { 0.1, 3.1, 0.7 }, { 0.9, 2.8, 0.6 }, { 1, 0 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-150, 150), LightInfluence = 0.35,
+		})
+	end
+	local burnt = anchor(folder, base * CFrame.new(0, 0.12, 0))
+	burnt.Size = Vector3.new(span.X * 0.86, 0.05, span.X * 0.86)
+	local mark = Instance.new("Decal")
+	mark.Texture, mark.Face, mark.Transparency, mark.Parent = SCORCH, Enum.NormalId.Top, 1, burnt
+	local _, crown = anchor(folder, base * CFrame.new(0, span.Y * 0.86 + 3.4, 1))
+	local strain = emitter(crown, STRAIN, { Lifetime = NumberRange.new(0.38), Speed = NumberRange.new(0), Size = curve({ 0, 5 }, { 0.25, 9 }, { 1, 9.5 }), Transparency = curve({ 0, 0 }, { 0.75, 0 }, { 1, 1 }), ZOffset = 3 })
 
 	local fired: { [string]: boolean } = {}
 	local function once(name: string, at: number, t: number, fn: () -> ())
@@ -250,9 +270,9 @@ return function(cast)
 		end
 		local cf, squash = base, 0
 		if t < IGNITION then
-			local move, squeeze = stage.act(t)
-			local u = math.clamp((t - 1.45) / (IGNITION - 1.45), 0, 1)
-			local shake = if reduced then 0 else 0.2 * u * u
+			local move, squeeze = stage.act(math.min(t, HOLD)) -- it holds its breath
+			local u = math.clamp((t - 1.45) / (HOLD - 1.45), 0, 1)
+			local shake = if reduced or t >= HOLD then 0 else 0.24 * u * u
 			cf *= move * CFrame.new(shake * math.sin(t * 71), 0, shake * math.sin(t * 57 + 1)) * CFrame.Angles(0, 0, shake * 0.03 * math.sin(t * 63))
 			squash = squeeze
 		elseif t < VANISH then
@@ -260,7 +280,8 @@ return function(cast)
 			local h, twist = stage.climb(u, VANISH - LIFT)
 			squash = -0.07 * math.clamp((t - IGNITION) / 0.2, 0, 1) * math.clamp(1.2 - u, 0, 1)
 			local sway = math.rad(5) * math.min(u, 1)
-			cf *= CFrame.new(2.6 * math.sin(u * 2.1), h, 2 * u) * CFrame.Angles(sway * 0.6 * math.sin(u * 3.1), if reduced then 0 else twist, -sway * math.cos(u * 2.4))
+			cf *= CFrame.new((2 + 2.6 * u) * math.sin(u * 3.4), h, 2 * u) -- a crooked path, and the smoke keeps it
+				 * CFrame.Angles(sway * 0.6 * math.sin(u * 3.1), if reduced then 0 else twist, -sway * math.cos(u * 2.4))
 		elseif t < DROP then
 			cf *= CFrame.new(0, 600, 0)
 		elseif t < LAND then
@@ -278,7 +299,7 @@ return function(cast)
 			end)
 		end
 
-		local pilot = math.clamp((t - 1.6) / 1.1, 0, 1)
+		local pilot = math.clamp((t - 1.5) / 0.7, 0, 1) * (if t > HOLD and t < IGNITION then 0.35 else 1)
 		for _, f in flames do
 			local jet, begin = f.jet, IGNITION + f.jet.delay
 			local power = if t >= begin and t < VANISH then math.clamp((t - begin) / 0.12, 0, 1) else 0
@@ -308,7 +329,7 @@ return function(cast)
 		stage.step(t, dt, cf)
 
 		for i, g in gather do
-			if t >= g.from and t < 2.55 then
+			if t >= g.from and t < HOLD - 0.35 then
 				g.e.Enabled, g.e.Rate = true, (9 + i * 2) * density
 			else
 				g.e.Enabled = false
@@ -334,6 +355,15 @@ return function(cast)
 			end
 		end)
 		starAt.CFrame = cf
+		once("strain", HOLD, t, function()
+			strain:Emit(1)
+		end)
+		once("papers", IGNITION + 0.06, t, function()
+			for i, e in papers do
+				e:Emit(count(5 - i))
+			end
+		end)
+		mark.Transparency = if t < IGNITION then 1 else math.clamp((t - DROP) / 1.6, 0.05, 1)
 		once("star", VANISH - 0.08, t, function()
 			star:Emit(1)
 		end)

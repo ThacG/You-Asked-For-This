@@ -1,36 +1,22 @@
 """Painted fire, smoke and light for the pod launch. Run with: flare bake vfx/PodLaunch"""
+import math
+import pathlib
+import runpy
+
 from flare.bake import output_dir
 from flare.synth import gasfire as gf
 from flare.synth import shader
+from PIL import Image, ImageDraw
+
+billow = runpy.run_path(str(pathlib.Path(__file__).with_name("billow.py")))["billow"]
 
 out = output_dir()
 FIRE = gf.heat("#7A1E12", "#F2541B", "#FFB52E", "#FFF3B8")
 gf.bake("gush", out / "jet.png", seed=4, ramp=FIRE)
 gf.bake("fireball", out / "ignite.png", seed=9, ramp=FIRE)
 
-# Thick painted puff: uneven lobes swell, then holes open from the edge inwards. White, so emitters can tint it.
-shader.bake_flipbook("""
-fn puff(p: vec2f, t: f32, seed: f32) -> vec2f {
-    var h = 0.0; var a = 0.0;
-    for (var i = 0; i < 9; i++) {
-        let k = f32(i); let r = hash22(vec2f(k * 3.1 + seed, k * 1.7 + 2.0));
-        let ang = k * 2.4 + r.x * 1.3; let far = select(0.10 + 0.17 * r.y, 0.0, i == 0) * (0.55 + 0.6 * t);
-        let rad = select(0.085 + 0.075 * r.x, 0.19, i == 0) * (0.72 + 0.42 * sqrt(t + 0.02));
-        let c = vec2f(cos(ang), sin(ang) * 0.86) * far; let d = length(p - c) / rad;
-        if (d < 1.0) { let z = sqrt(1.0 - d * d) * rad + 0.05 * r.y; if (z > h) { h = z; a = 1.0; } }
-    }
-    return vec2f(h, a);
-}
-fn shade(uv: vec2f, t: f32, frame: f32, u: U) -> vec4f {
-    let warp = vec2f(fbm2(uv * 5.0 + u.seed + t * 0.5, 4), fbm2(uv * 5.0 + 9.0 - t * 0.4, 4)) - 0.5;
-    let p = uv - 0.5 + warp * (0.05 + 0.10 * t); let e = 0.006;
-    let m = puff(p, t, u.seed); let dx = puff(p + vec2f(e, 0.0), t, u.seed).x - m.x; let dy = puff(p + vec2f(0.0, e), t, u.seed).x - m.x;
-    let n = normalize(vec3f(-dx / e, -dy / e, 1.15)); let l = clamp(dot(n, normalize(vec3f(0.45, -0.75, 0.55))), 0.0, 1.0);
-    let tone = 0.60 + 0.22 * smoothstep(0.18, 0.30, l) + 0.18 * smoothstep(0.58, 0.72, l);
-    let holes = fbm2(uv * 6.5 + u.seed * 2.0, 4) + m.x * 0.9; let gone = smoothstep(0.35, 1.0, t) * 0.95;
-    let alpha = smoothstep(0.0, 0.035, m.x) * smoothstep(gone - 0.10, gone + 0.03, holes);
-    return vec4f(mix(vec3f(0.80, 0.70, 0.78), vec3f(1.0), smoothstep(0.55, 0.9, tone)) * (0.35 + 0.65 * tone), alpha);
-}""", out / "smoke.png", size=1024, grid=4, seed=4.0)
+# Thick smoke: many round heaps that swell and thin out. White, so emitters can tint it.
+billow(out / "smoke.png", seed=4.0)
 
 # A torn flame body. Flow runs down the image, which a Beam lays along its length.
 shader.bake_shader("""
@@ -59,3 +45,60 @@ fn shade(uv: vec2f, u: U) -> vec4f {
     let k = clamp(a + g, 0.0, 1.0);
     return vec4f(mix(vec3f(1.0, 0.72, 0.28), vec3f(1.0, 0.98, 0.86), k), k);
 }""", out / "glint.png", size=(256, 256), seed=1.0)
+
+
+def sheet(name, cells, S=256, K=4):
+    """Four drawings on one sheet. The empty pixels carry the colour of the nearest edge, so there is no dark halo."""
+    im = Image.new("RGBA", (S * 2, S * 2))
+    for i, draw in enumerate(cells):
+        c = Image.new("RGBA", (S * K, S * K), (232, 214, 184, 0))
+        draw(ImageDraw.Draw(c), S * K)
+        im.paste(c.resize((S, S), Image.LANCZOS), (S * (i % 2), S * (i // 2)))
+    im.save(out / f"{name}.png")
+
+
+def turned(pts, a, n):
+    a = math.radians(a)
+    return [(n / 2 + (x * math.cos(a) - y * math.sin(a)) * n * .46, n / 2 + (x * math.sin(a) + y * math.cos(a)) * n * .46) for x, y in pts]
+
+
+def paper(bend, a, lines):
+    """A sheet caught by the wind, its lower half in shadow."""
+    def draw(d, n):
+        u = [i / 20 for i in range(21)]
+        top = [(-.80 + 1.5 * k, -.50 + bend * math.sin(k * 3.1)) for k in u]
+        low = [(x + .16, y + .92 - bend * .7 * math.sin(k * 3.1 + .6)) for (x, y), k in zip(top, u)]
+        mix = lambda v: [(p[0] + (q[0] - p[0]) * v, p[1] + (q[1] - p[1]) * v) for p, q in zip(top, low)]
+        d.polygon(turned(top + low[::-1], a, n), fill=(255, 250, 236, 255))
+        d.polygon(turned(mix(.66) + low[::-1], a, n), fill=(226, 206, 200, 255))
+        for v in lines:
+            d.line(turned(mix(v)[3:17], a, n), fill=(120, 150, 190, 255), width=n // 46)
+    return draw
+
+
+def pencil(d, n):
+    for pts, c in (([(-.82, -.12), (.52, -.12), (.52, .12), (-.82, .12)], (250, 184, 48, 255)), ([(-.82, .02), (.52, .02), (.52, .12), (-.82, .12)], (222, 138, 34, 255)), ([(-.98, -.12), (-.82, -.12), (-.82, .12), (-.98, .12)], (240, 116, 124, 255)),
+                   ([(.52, -.12), (.94, 0), (.52, .12)], (248, 214, 168, 255)), ([(.80, -.04), (.94, 0), (.80, .04)], (44, 36, 52, 255))):
+        d.polygon(turned(pts, -28, n), fill=c)
+
+
+sheet("papers", [paper(.16, -14, (.2, .34, .48)), paper(-.22, 24, (.24, .4)), paper(.30, 62, (.2, .36, .52)), pencil])
+
+# Where the flame stood: a burnt patch with a pale middle and licks of soot that all reach a different distance.
+shader.bake_shader("""
+fn shade(uv: vec2f, u: U) -> vec4f {
+    let p = (uv - 0.5) * 2.0; let r = length(p); let a = atan2(p.y, p.x); let d = vec2f(cos(a), sin(a));
+    let reach = 0.40 + 0.42 * fbm2(d * 2.6 + u.seed, 4) + 0.30 * pow(ridged_fbm2(d * 6.0 + u.seed, 3), 3.0);
+    let soot = 1.0 - smoothstep(reach * 0.45, reach, r + 0.12 * (fbm2(p * 6.0, 4) - 0.5));
+    let bare = (1.0 - smoothstep(0.04, 0.26, r)) * 0.45;
+    return vec4f(mix(vec3f(0.09, 0.05, 0.07), vec3f(0.30, 0.16, 0.10), smoothstep(0.35, 0.8, r / reach)), clamp(soot * (0.90 - bare), 0.0, 1.0) * smoothstep(1.0, 0.9, r));
+}""", out / "scorch.png", size=(256, 256), seed=3.0)
+
+# Three short dashes over something that is about to burst.
+im = Image.new("RGBA", (1024, 1024), (255, 240, 176, 0))
+d = ImageDraw.Draw(im)
+for a, near, far, w in ((-34, .40, .74, .062), (-3, .44, .92, .072), (29, .40, .68, .056)):
+    t = math.radians(a)
+    p = lambda r, s: (512 + 512 * (r * math.sin(t) + s * math.cos(t)), 1000 - 900 * (r * math.cos(t) - s * math.sin(t)))
+    d.polygon([p(near, -w * .22), p(far, -w), p(far + .03, 0), p(far, w), p(near, w * .22)], fill=(255, 240, 176, 255))
+im.resize((256, 256), Image.LANCZOS).save(out / "strain.png")

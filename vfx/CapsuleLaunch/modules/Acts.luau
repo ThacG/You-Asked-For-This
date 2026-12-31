@@ -13,7 +13,7 @@ export type Kit = {
 type Stage = { act: (number) -> (CFrame, number), climb: (number, number) -> (number, number), step: (number, number, CFrame) -> () }
 
 local Acts = {}
-local IGNITION, LIFT, VANISH, DROP, LAND = 2.7, 2.85, 6.2, 9.6, 10.5
+local HOLD, IGNITION, LIFT, VANISH, DROP, LAND = 2.3, 2.7, 2.85, 6.2, 9.6, 10.5
 local WHITE = Color3.new(1, 1, 1)
 local CLEAR = Color3.fromRGB(206, 200, 188) -- tape is milky, not a lamp
 
@@ -22,7 +22,7 @@ local function rise(u: number, full: number): (number, number)
 end
 
 local function crouch(t: number, from: number, deep: number): number
-	return deep * math.clamp((t - from) / (IGNITION - from), 0, 1) ^ 1.4
+	return deep * math.clamp((t - from) / (HOLD - from), 0, 1) ^ 1.4
 end
 
 function Acts.new(cast: any, source: Instance, kit: Kit): Stage
@@ -42,7 +42,7 @@ function Acts.new(cast: any, source: Instance, kit: Kit): Stage
 	end
 
 	-- A solid thrown piece that follows a planned arc with two bounces, rests and shrinks away.
-	type Toss = { model: Model, size: number, from: Vector3, to: Vector3, start: number, air: number, peak: number, spin: Vector3, gone: number, floor: number }
+	type Toss = { model: Model, size: number, from: Vector3, to: Vector3, start: number, air: number, peak: number, spin: Vector3, gone: number, floor: number, stick: boolean? }
 	local tosses: { Toss } = {}
 	local function toss(name: string, scale: number, from: Vector3, to: Vector3, start: number, air: number, peak: number, gone: number): Toss?
 		local prefab = pieces and pieces:FindFirstChild(name)
@@ -75,7 +75,11 @@ function Acts.new(cast: any, source: Instance, kit: Kit): Stage
 			local at = s.from:Lerp(s.to, a) + Vector3.yAxis * (s.peak * 4 * a * (1 - a))
 			local out = (s.to - s.from) * Vector3.new(1, 0, 1)
 			local turn = CFrame.Angles(s.spin.X * u, s.spin.Y * u, s.spin.Z * u)
-			if a >= 1 then
+			if s.stick then -- comes down upright, bites into the desk and rings
+				local v = math.max(u - s.air, 0)
+				local ring = 0.16 * math.exp(-v * 5) * math.sin(v * 38) * (if a >= 1 then 1 else 0)
+				turn = CFrame.Angles(s.spin.X * 1.3 * (1 - a), s.spin.Y * 0.4, s.spin.Z * (1 - a) + ring)
+			elseif a >= 1 then
 				local v = u - s.air
 				local skid = 1 - math.exp(-v * 4)
 				local hop = if v < 0.34 then 1.8 * 4 * (v / 0.34) * (1 - v / 0.34) elseif v < 0.54 then 0.5 * 4 * ((v - 0.34) / 0.2) * (1 - (v - 0.34) / 0.2) else 0
@@ -124,14 +128,30 @@ function Acts.new(cast: any, source: Instance, kit: Kit): Stage
 		end,
 	}
 
-	if room == 1 then -- the stapler chomps faster and faster, then springs
+	if room == 1 then -- the stapler chomps faster and faster, then springs. Its hinge is on the right, so the left side opens.
 		local bites = { 0.22, 0.62, 0.94, 1.18, 1.36, 1.5 }
 		local spray = {}
 		for i, at in bites do
-			local side = if i % 2 == 0 then -1 else 1
-			local reach = 9 + i * 1.7
-			toss("FxStaple", if i % 3 == 0 then 1.35 else 0.95, Vector3.new(side * 8, 5.5, 5), Vector3.new(side * (11 + (i % 3) * 3), 0, 7 + reach * 0.5), at, 0.55 + 0.05 * (i % 3), 4 + (i % 4) * 1.6, 9.2 + i * 0.12)
-			spray[i] = puff(CFrame.new(side * 7, 1.4, 6) * CFrame.Angles(0, math.rad(side * 35), 0), Color3.fromRGB(226, 214, 222), 2.6, 15)
+			toss("FxStaple", if i % 3 == 0 then 1.1 else 0.8, Vector3.new(-11, 4.5, 4), Vector3.new(-(14 + (i % 3) * 4.6), 0, 1 + i * 3), at, 0.55 + 0.05 * (i % 3), 4 + (i % 4) * 1.6, 3.9 + i * 0.1) -- the smoke takes these away, so that only the three big ones are left
+			spray[i] = puff(CFrame.new(-11, 1.4, 5) * CFrame.Angles(0, math.rad(-60), 0), Color3.fromRGB(250, 236, 224), 4, 17)
+		end
+		-- Three big ones come down again and stay stuck in the desk. That is what the launch leaves behind.
+		local params = RaycastParams.new()
+		params.FilterType, params.FilterDescendantsInstances = Enum.RaycastFilterType.Exclude, { folder, source }
+		local stuck = {}
+		for i, s in { { -17, 8, 4.35, 2.3 }, { 16, 14, 4.75, 1.8 }, { -11.5, 20, 5.1, 1.6 } } do
+			local above = (base * CFrame.new(s[1], 14, s[2])).Position
+			local ground = workspace:Raycast(above, -Vector3.yAxis * 24, params)
+			local y = if ground then base:PointToObjectSpace(ground.Position).Y else 0
+			local item = toss("FxStaple", s[4], Vector3.new(s[1] * 0.4, 62, s[2] * 0.3), Vector3.new(s[1], y, s[2]), s[3] - 0.95, 0.95, 5, 9.3 + i * 0.1)
+			if item then
+				item.stick, item.floor = true, 0.85 * s[4]
+			end
+			local _, point = kit.anchor(folder, base * CFrame.new(s[1], y + 0.5, s[2]))
+			stuck[i] = { at = s[3], dust = puff(CFrame.new(s[1], y + 0.6, s[2]), Color3.fromRGB(240, 206, 170), 2.4 * s[4], 9), chips = bits(point, art.splinters, {
+				Lifetime = NumberRange.new(0.7, 1.3), Speed = NumberRange.new(12, 30), SpreadAngle = Vector2.new(52, 52), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, -62, 0),
+				Size = curve({ 0, 1, 0.3 }, { 0.8, 1.7, 0.7 }, { 1, 0 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-380, 380), LightInfluence = 0.3, Brightness = 1.15,
+			}) }
 		end
 		local shedAt, shedPoint = kit.anchor(folder, base)
 		local shed = bits(shedPoint, art.staples, {
@@ -139,18 +159,19 @@ function Acts.new(cast: any, source: Instance, kit: Kit): Stage
 			Size = curve({ 0, 1.5, 0.5 }, { 0.85, 1.4, 0.4 }, { 1, 0 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-420, 420), LightInfluence = 0.4, Brightness = 1.2,
 		})
 		stage.act = function(t)
-			local hit, lean = 0, 0
+			local hit, open = 0, 0
 			for i, at in bites do
 				local u = t - at
-				if u >= -0.09 and u < 0 then
-					hit = -0.07 * (1 + u / 0.09)
+				local wait = math.min(0.2, if i == 1 then 0.2 else (at - bites[i - 1]) * 0.7)
+				if u >= -wait and u < 0 then -- rears up on its hinge, a little higher every time, and snaps shut
+					local v = 1 + u / wait
+					open = math.rad(11 + 1.4 * i) * math.sin(math.min(v * 1.5, 1) * math.pi * 0.5) * (1 - math.max(0, v - 0.8) * 5)
 				elseif u >= 0 and u < 0.34 then
 					hit += 0.17 * math.exp(-u * 15)
-					lean = (if i % 2 == 0 then -1 else 1) * 0.05 * math.exp(-u * 9)
 				end
 			end
-			local hop = math.max(0, -hit) * 9
-			return CFrame.new(0, hop, 0) * CFrame.Angles(0, 0, lean * calm), hit + crouch(t, 1.75, 0.22)
+			local hinge = 11
+			return CFrame.new(hinge, 0, 0) * CFrame.Angles(0, 0, -open * (if kit.reduced then 0.4 else 1)) * CFrame.new(-hinge, 0, 0), hit + crouch(t, 1.6, 0.26)
 		end
 		stage.climb = function(u, full)
 			local h, twist = rise(u, full)
@@ -161,6 +182,12 @@ function Acts.new(cast: any, source: Instance, kit: Kit): Stage
 			for i, at in bites do
 				once("bite" .. i, at, t, function()
 					spray[i]:Emit(count(4))
+				end)
+			end
+			for i, s in stuck do
+				once("stuck" .. i, s.at, t, function()
+					s.dust:Emit(count(4))
+					s.chips:Emit(count(9))
 				end)
 			end
 			shedAt.CFrame = cf * CFrame.new(0, 2, 0)

@@ -46,13 +46,13 @@ local function emit(on: Instance, art: string, count: number, props: { [string]:
 	item:Emit(math.ceil((if Ui.calm() then count / 2 else count) * Obey.look().particles))
 end
 
--- One film of rolling gas. Its picture fills about half of each frame, so the size is twice what you see.
+-- One painted cloud that swells and thins out. Its picture fills about two thirds of each frame.
 local function gas(on: Instance, art: string, count: number, size: number, life: number, props: { [string]: any }?)
 	local all: { [string]: any } = {
 		FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8, FlipbookMode = Enum.ParticleFlipbookMode.OneShot,
-		Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, size * 1.1), NumberSequenceKeypoint.new(1, size * 2.2, size * 0.3) }),
+		Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, size * 0.8), NumberSequenceKeypoint.new(0.3, size * 1.4, size * 0.2), NumberSequenceKeypoint.new(1, size * 1.85, size * 0.3) }),
 		Lifetime = N(life * 0.8, life), Speed = N(0.5, 2), SpreadAngle = Vector2.new(30, 30), Rotation = N(-25, 25), RotSpeed = N(-14, 14),
-		LightInfluence = 0.55, Drag = 2, Transparency = S(0.12), ZOffset = 1.5, -- in front of the floor it rolls over
+		LightInfluence = 0.4, Drag = 2, Transparency = S(0.05), ZOffset = 1.5, -- in front of the floor it rolls over
 	}
 	for key, value in props or {} :: { [string]: any } do
 		all[key] = value
@@ -78,9 +78,11 @@ function Fx.Step(at: Vector3, strength: number, claws: boolean?)
 		return
 	end
 	local part = stand(CFrame.new(at + Vector3.yAxis * (0.6 + 1.6 * strength)), 1.6)
-	gas(part, "DustPuff", 1, 2 + 5 * strength, 0.6 + 0.6 * strength, { Transparency = S(0.75 - 0.5 * strength) })
-	if claws then
-		sparks(part, random:NextInteger(5, 9), 26, { EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(60, 60) })
+	gas(part, "DustPuff", if strength > 0.55 then 2 else 1, 1.4 + 2.6 * strength, 0.5 + 0.5 * strength, { Transparency = S(math.max(0.2, 0.6 - 0.45 * strength)), Speed = N(0.5, 2 + 3 * strength), SpreadAngle = Vector2.new(70, 70) })
+	if claws then -- low and wide, like steel over a stone floor
+		local low = Instance.new("Attachment")
+		low.Position, low.Parent = V(0, -0.4 - 1.5 * strength, 0), part
+		sparks(low, random:NextInteger(9, 14), 30, { EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(82, 82), Acceleration = V(0, -36, 0) })
 	end
 end
 
@@ -90,6 +92,14 @@ function Fx.Roar(mouth: CFrame, ground: number)
 		return
 	end
 	local part = stand(mouth, 2)
+	if Art.known("FxCurl.png") then -- a snort first: one curl from each nostril
+		for i, turn in { -26, 30 } do
+			local hole = Instance.new("Attachment")
+			hole.CFrame, hole.Parent = CFrame.new(turn / 34, 0.5, 0) * CFrame.Angles(math.rad(-8), math.rad(-turn), 0), part
+			emit(hole, "Curl", 1, { EmissionDirection = Enum.NormalId.Front, Speed = N(6 + i), Drag = 3.5, SpreadAngle = Vector2.zero, Lifetime = N(0.8 + 0.12 * i), Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.7), NumberSequenceKeypoint.new(0.35, 2.6 + 0.5 * i), NumberSequenceKeypoint.new(1, 3.4 + 0.5 * i) }),
+				Rotation = N(turn), RotSpeed = N(-turn * 1.4), LightInfluence = 0.3, ZOffset = 1.5, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(0.6, 0.2), NumberSequenceKeypoint.new(1, 1) }) })
+		end
+	end
 	for i, size in { 4.5, 2.6, 3.4 } do
 		task.delay((i - 1) * 0.12, function()
 			if part.Parent then
@@ -106,21 +116,25 @@ function Fx.Roar(mouth: CFrame, ground: number)
 	end
 end
 
--- Pieces that break off and jump away.
-function Fx.Chips(at: Vector3, back: Vector3)
+-- Pieces that break off and jump away. lumps: how many of them are real lumps of wall.
+function Fx.Chips(at: Vector3, back: Vector3, lumps: number?)
 	local folder = Instance.new("Folder")
 	folder.Name, folder.Parent = "FxChips", workspace
 	Debris:AddItem(folder, 3.5)
-	for _ = 1, if Ui.calm() then 7 else 16 do
+	for i = 1, if Ui.calm() then 7 else 16 do
 		local chip = Instance.new("Part")
-		local size = random:NextNumber(0.3, 1.1)
+		local lump = i <= (lumps or 0)
+		local size = if lump then random:NextNumber(1.3, 2.3) else random:NextNumber(0.3, 1.1)
+		if i % 3 ~= 0 then
+			chip.Shape = if i % 3 == 1 then Enum.PartType.CornerWedge else Enum.PartType.Wedge
+		end
 		chip.Size, chip.Color, chip.Material = V(size, size * random:NextNumber(0.3, 0.8), size * random:NextNumber(0.5, 1)), Color3.fromHex("C9D0D2"):Lerp(Color3.fromHex("7C8286"), random:NextNumber()), Enum.Material.Concrete
 		chip.CFrame = CFrame.new(at + random:NextUnitVector() * 1.5) * CFrame.Angles(random:NextNumber(0, 6), random:NextNumber(0, 6), 0)
 		chip.CanTouch, chip.CanQuery, chip.CastShadow, chip.CollisionGroup = false, false, false, "Default"
 		chip.CustomPhysicalProperties = PhysicalProperties.new(0.2, 0.6, 0.25)
 		chip.Parent = folder
 		local way = (back + random:NextUnitVector() * 0.7 + Vector3.yAxis * 0.35).Unit
-		chip.AssemblyLinearVelocity, chip.AssemblyAngularVelocity = way * random:NextNumber(24, 52), random:NextUnitVector() * 14
+		chip.AssemblyLinearVelocity, chip.AssemblyAngularVelocity = way * (if lump then random:NextNumber(14, 26) else random:NextNumber(24, 52)), random:NextUnitVector() * 14
 		TweenService:Create(chip, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, random:NextNumber(1.8, 2.8)), { Size = V(0.05, 0.05, 0.05) }):Play()
 	end
 end
@@ -135,7 +149,12 @@ function Fx.Crash(nose: CFrame, ground: number)
 	if not Ui.calm() and not Settings.of(Players.LocalPlayer, "NoFlash") then
 		emit(part, "Flash", 1, { Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 9), NumberSequenceKeypoint.new(1, 13) }), Lifetime = N(0.09), Speed = N(0), Rotation = N(0, 360), LightEmission = 1, LightInfluence = 0, Brightness = 2, Color = ColorSequence.new(Color3.fromHex("FFE9B8")) })
 	end
-	gas(part, "DustBurst", 1, 13, 1.2, { Transparency = S(0.05) })
+	if Art.known("FxImpact.png") then -- the hit you can read from across the shop. Softer for whoever wants fewer flashes.
+		local soft = Ui.calm() or Settings.of(Players.LocalPlayer, "NoFlash")
+		emit(part, "Impact", 1, { Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 4), NumberSequenceKeypoint.new(0.25, 13), NumberSequenceKeypoint.new(1, 14) }), Lifetime = N(0.26), Speed = N(0), Rotation = N(-14, 14), LightInfluence = if soft then 0.6 else 0, Brightness = if soft then 1 else 1.4, ZOffset = 3,
+			Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, if soft then 0.35 else 0), NumberSequenceKeypoint.new(0.7, if soft then 0.35 else 0), NumberSequenceKeypoint.new(1, 1) }) })
+	end
+	gas(part, "DustBurst", 1, 13, 1.3, { Transparency = S(0.05) })
 	sparks(part, 18, 48, { EmissionDirection = Enum.NormalId.Back })
 	for i, size in { 8, 6 } do
 		task.delay(0.06 * i, function()
@@ -147,24 +166,62 @@ function Fx.Crash(nose: CFrame, ground: number)
 			end
 		end)
 	end
-	Fx.Chips(at - nose.LookVector * 1.2, -nose.LookVector)
+	Fx.Chips(at - nose.LookVector * 1.2, -nose.LookVector, 5)
+	task.delay(0.4, function() -- what went up comes down and creeps over the floor
+		if part.Parent then
+			for i = 1, 3 do
+				local spot = Instance.new("Attachment")
+				spot.Parent = part
+				spot.WorldPosition = V(at.X, ground + 1, at.Z) - nose.LookVector * (3 + 2 * i) + nose.RightVector * ((i - 2) * 6)
+				gas(spot, "DustPuff", 1, 5 + i, 1.8, { Transparency = S(0.4), Speed = N(2, 5) })
+			end
+		end
+	end)
 	local crack = Instance.new("Part")
 	crack.Name, crack.Size, crack.Transparency = "Fx", V(15, 0.05, 15), 1
 	crack.CFrame = CFrame.new(at.X, ground + 0.06, at.Z) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0)
 	crack.Anchored, crack.CanCollide, crack.CanTouch, crack.CanQuery, crack.CastShadow = true, false, false, false, false
 	local picture = Instance.new("Decal")
 	picture.Texture, picture.Face, picture.Transparency, picture.Parent = Art.of("FxCracks.png"), Enum.NormalId.Top, 0.1, crack
-	crack.Parent = workspace
-	Debris:AddItem(crack, 7.6)
-	TweenService:Create(picture, TweenInfo.new(1.5, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, 0, false, 6), { Transparency = 1 }):Play()
+	local plates = { crack }
+	local wall = workspace:Raycast(at - nose.LookVector * 4, nose.LookVector * 12)
+	if wall and wall.Instance.Anchored and wall.Normal:Dot(nose.LookVector) < -0.7 then -- and the wall remembers the head
+		local other = crack:Clone()
+		other.Size, other.CFrame = V(11, 0.05, 11), CFrame.fromMatrix(wall.Position + wall.Normal * 0.06, wall.Normal:Cross(Vector3.yAxis).Unit, wall.Normal) * CFrame.Angles(0, 2.4, 0)
+		table.insert(plates, other)
+	end
+	for _, plate in plates do
+		plate.Parent = workspace
+		Debris:AddItem(plate, 7.6)
+		TweenService:Create(plate:FindFirstChildOfClass("Decal") :: any, TweenInfo.new(1.5, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, 0, false, 6), { Transparency = 1 }):Play()
+	end
 end
 
 -- Feathers burst out, brake in the air and sink.
 function Fx.Feathers(at: Vector3, count: number)
 	if seen(at) then
-		emit(stand(CFrame.new(at), 4), "Feather", count, {
-			Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1, 0.4), NumberSequenceKeypoint.new(1, 0.8, 0.3) }), Lifetime = N(1.4, 3), Speed = N(9, 26), SpreadAngle = Vector2.new(180, 180), Drag = 6,
-			Acceleration = V(0, -13, 0), Rotation = N(0, 360), RotSpeed = N(-150, 150), LightInfluence = 0.7, Color = ColorSequence.new(Color3.fromHex("FFFBF0")),
+		local part = stand(CFrame.new(at), 7.5)
+		local floor = workspace:Raycast(at, Vector3.yAxis * -14)
+		if floor then -- it kicks off the floor, and a few feathers stay lying there
+			local spot = Instance.new("Attachment")
+			spot.Parent = part
+			spot.WorldPosition = floor.Position + Vector3.yAxis * 0.7
+			gas(spot, "DustPuff", 1, 2.6, 0.8, { Transparency = S(0.25) })
+			task.delay(1.7, function()
+				if part.Parent then
+					for _ = 1, 3 do
+						local rest = Instance.new("Attachment")
+						rest.Parent = part
+						rest.WorldPosition = floor.Position + V(random:NextNumber(-4, 4), 0.08, random:NextNumber(-4, 4))
+						emit(rest, "Feather", 1, { Orientation = Enum.ParticleOrientation.VelocityPerpendicular, EmissionDirection = Enum.NormalId.Top, Speed = N(0.01), SpreadAngle = Vector2.zero, Lifetime = N(4, 5.4), Size = S(1.3), Rotation = N(0, 360), LightInfluence = 0.6,
+							Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.08, 0), NumberSequenceKeypoint.new(0.85, 0), NumberSequenceKeypoint.new(1, 1) }) })
+					end
+				end
+			end)
+		end
+		emit(part, "Feather", count, {
+			Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1.5, 0.5), NumberSequenceKeypoint.new(1, 1.2, 0.4) }), Lifetime = N(1.4, 3), Speed = N(9, 26), SpreadAngle = Vector2.new(180, 180), Drag = 6,
+			Acceleration = V(0, -13, 0), Rotation = N(0, 360), RotSpeed = N(-150, 150), LightInfluence = 0.25, ZOffset = 0.5,
 			Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.75, 0), NumberSequenceKeypoint.new(1, 1) }),
 		})
 	end
@@ -239,9 +296,34 @@ function Fx.Lamp(lamp: BasePart)
 	if (workspace.CurrentCamera.CFrame.Position - at.Position).Magnitude > FAR then
 		return
 	end
-	local part = stand(at, 1.8)
-	sparks(part, random:NextInteger(10, 18), 20, { EmissionDirection = Enum.NormalId.Bottom, Lifetime = N(0.4, 1.1), SpreadAngle = Vector2.new(88, 88) })
-	if not Ui.calm() then
+	local part = stand(at, 3.2)
+	local glow = Instance.new("PointLight")
+	glow.Color, glow.Range, glow.Brightness, glow.Shadows, glow.Parent = Color3.fromHex("FFB45A"), 16, 0, false, part
+	local floor = workspace:Raycast(at.Position, Vector3.yAxis * -30)
+	local drop = if floor then at.Position.Y - floor.Position.Y else 0
+	for i, burst in { { 0, 26 }, { 0.42, 14 }, { 0.95, 6 } } do -- a big spill, then two that get weaker
+		task.delay(burst[1], function()
+			if not part.Parent then
+				return
+			end
+			sparks(part, burst[2], 9, { EmissionDirection = Enum.NormalId.Bottom, Lifetime = N(0.7, 1.05), SpreadAngle = Vector2.new(48, 48), Acceleration = V(0, -38, 0), Drag = 0 })
+			if not Settings.of(Players.LocalPlayer, "NoFlash") then
+				glow.Brightness = 2.6 / i
+				TweenService:Create(glow, TweenInfo.new(0.5), { Brightness = 0 }):Play()
+			end
+			if floor and i < 3 then
+				task.delay(math.sqrt(math.max(drop, 1) / 24), function() -- they hop once where they land
+					if part.Parent then
+						local spot = Instance.new("Attachment")
+						spot.Parent = part
+						spot.WorldPosition = (floor :: RaycastResult).Position + Vector3.yAxis * 0.2
+						sparks(spot, burst[2], 15, { EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(78, 78), Lifetime = N(0.2, 0.6) })
+					end
+				end)
+			end
+		end)
+	end
+	if not Ui.calm() and not Settings.of(Players.LocalPlayer, "NoFlash") then
 		emit(part, "Flash", 1, { Size = S(4), Lifetime = N(0.08), Speed = N(0), Rotation = N(0, 360), LightEmission = 1, LightInfluence = 0, Color = ColorSequence.new(Color3.fromHex("CFE6FF")) })
 	end
 end
@@ -252,13 +334,13 @@ function Fx.Doors(frame: CFrame, half: number, high: number)
 		return
 	end
 	local part = stand(frame, 2.6)
-	for i, spot in { { -1, 0.6, 4.6 }, { 1, 0.8, 4 }, { 1, high - 0.8, 2.6 }, { -1, high - 0.6, 2.2 } } do
+	for i, spot in { { -1, high * 0.34, 5 }, { 1, high * 0.42, 4.4 }, { 1, 0.8, 3.6 }, { -1, 0.6, 3.2 } } do
 		task.delay((i - 1) * 0.08, function()
 			if part.Parent then
 				local jet = Instance.new("Attachment")
-				jet.CFrame = CFrame.lookAt(V(spot[1] * half, spot[2], -0.6), V(spot[1] * half * 0.4, spot[2] + 0.6, -5))
+				jet.CFrame = CFrame.lookAt(V(spot[1] * half, spot[2], -0.6), V(spot[1] * half * 1.45, spot[2] + 0.8, -5))
 				jet.Parent = part
-				gas(jet, "Steam", 2, spot[3], 1.1, { EmissionDirection = Enum.NormalId.Front, Speed = N(5, 12), SpreadAngle = Vector2.new(14, 14), Transparency = S(0.35), Acceleration = V(0, 3, 0) })
+				gas(jet, "Steam", 3, spot[3], 1.4, { EmissionDirection = Enum.NormalId.Front, Speed = N(4, 15), SpreadAngle = Vector2.new(13, 13), Transparency = S(0.1), Acceleration = V(0, 3, 0), Drag = 2.6 })
 			end
 		end)
 	end
@@ -286,7 +368,7 @@ end
 export type Stars = { turn: (CFrame, number) -> (), done: () -> () }
 function Fx.Stars(): Stars
 	local list: { { part: Part, size: number, pace: number, lift: number } } = {}
-	for i, size in { 1.7, 1, 1.35, 0.85, 1.2 } do
+	for i, size in { 2, 1.2, 1.65, 1, 1.4 } do
 		local part = Instance.new("Part")
 		part.Name, part.Size, part.Transparency = "FxStar", V(0.1, 0.1, 0.1), 1
 		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, false
@@ -294,6 +376,12 @@ function Fx.Stars(): Stars
 		gui.Size, gui.LightInfluence, gui.MaxDistance = UDim2.fromScale(size, size), 0, FAR
 		picture.Size, picture.BackgroundTransparency, picture.Image, picture.ImageColor3 = UDim2.fromScale(1, 1), 1, Art.of("FxStar.png"), if i == 4 then WARM else Color3.new(1, 1, 1)
 		picture.Parent, gui.Parent, part.Parent = gui, part, workspace
+		if i % 2 == 1 and i < 5 and not Ui.calm() then -- two of them draw their orbit
+			local a, b, trail = Instance.new("Attachment"), Instance.new("Attachment"), Instance.new("Trail")
+			a.Position, b.Position, a.Parent, b.Parent = V(0, 0.16, 0), V(0, -0.16, 0), part, part
+			trail.Attachment0, trail.Attachment1, trail.Lifetime, trail.FaceCamera, trail.LightInfluence, trail.LightEmission = a, b, 0.34, true, 0, 0.3
+			trail.Color, trail.Transparency, trail.WidthScale, trail.Parent = ColorSequence.new(WARM), NumberSequence.new(0.15, 1), NumberSequence.new(1, 0), part
+		end
 		list[i] = { part = part, size = size, pace = i * 1.31, lift = (i % 3 - 1) * 0.35 }
 	end
 	return {

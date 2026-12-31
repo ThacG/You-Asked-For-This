@@ -8,7 +8,7 @@ from flare.bake import output_dir
 from flare.synth import shader
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-# fire, smoke, torn flame and glint are shared with the first launch effect
+# fire, smoke, torn flame, glint, papers and the burnt patch are shared with the first launch effect
 runpy.run_path(str(pathlib.Path(__file__).resolve().parents[1] / "PodLaunch/assets.py"))
 out = output_dir()
 S, K = 256, 4                                  # cell size and supersampling
@@ -104,6 +104,18 @@ sheet("food", [
 ])
 sheet("flakes", [flake(6, ((.4, .24), (.62, .18)), 8), flake(6, ((.34, .34),), 20), flake(6, ((.3, .14), (.5, .2), (.7, .12)), 0), flake(5, ((.45, .28),), 14)])
 sheet("curls", [curl(10, 1.5, .24), curl(80, .8, .3), curl(200, 1.1, .2), curl(300, .55, .34)])
+
+
+
+def splinter(a, w, bite):
+    def draw(d, c):
+        pts = [(-.86, .04), (-.5, -w), (.1, -w * .8), (.5, -w * .5 - bite), (.92, -.02), (.42, w * .5), (.2, w * .3), (-.1, w), (-.6, w * .7)]
+        d.polygon(spin(pts, a, c * .92, c), fill=(186, 112, 58, 255)), d.polygon(spin([(x, y * .55 - w * .30) for x, y in pts], a, c * .92, c), fill=(238, 178, 108, 255))
+        d.line(spin([(-.6, w * .25), (.5, w * .05)], a, c * .92, c), fill=(140, 76, 40, 255), width=int(c * .025))
+    return cell(draw)
+
+
+sheet("splinters", [splinter(20, .16, .1), splinter(-55, .10, .04), splinter(95, .22, .02), splinter(-15, .13, .16)])
 
 # A torn sound arc: three broken strokes of different weight, open at the ends.
 shader.bake_shader("""

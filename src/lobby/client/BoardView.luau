@@ -20,10 +20,10 @@ export type Row = { rank: number, id: number, name: string, score: number, you: 
 export type Act = { pick: (board: string, circle: string) -> (), close: () -> () }
 export type View = { panel: Frame, show: (boolean) -> (), set: (board: string, circle: string) -> (), draw: (rows: { Row }, me: number) -> (), say: (string) -> () }
 
-local TABS = { { id = "Depth", name = "DEPTH", color = CUT.Sun }, { id = "Money", name = "MONEY", color = CUT.Leaf }, { id = "Contracts", name = "CONTRACTS", color = CUT.Lilac } }
+local TABS = { { id = "Depth", name = "DEPTH", color = CUT.Sun }, { id = "Money", name = "MONEY", color = CUT.Leaf }, { id = "Contracts", name = "CONTRACTS", color = CUT.Lilac }, { id = "Find", name = "BEST FIND", color = CUT.Sky } }
 
 local function points(board: string, score: number): string
-	if board ~= "Money" then
+	if board ~= "Money" and board ~= "Find" then
 		return tostring(score)
 	end
 	return if score >= 1e6 then string.format("$%.1fM", score / 1e6) elseif score >= 1e5 then `${score // 1000}K` else Kit.money(score)
@@ -221,6 +221,7 @@ function BoardView.world(part: BasePart, read: (board: string) -> string?, densi
 			return true
 		end },
 		{ OfficeText.Boards.Contracts, list("Contracts") },
+		{ OfficeText.Boards.Find, list("Find") },
 		{ "STAFF NOTICE", function(): boolean
 			label(page, "YOU HAVE NOT\nBEEN SHRUNK.", 0, 0.02, 1, 0.5, CREAM)
 			label(page, "THE FURNITURE HAS\nBEEN PROMOTED.", 0, 0.54, 1, 0.4, YELLOW)
@@ -263,9 +264,9 @@ function BoardView.example(gui: ScreenGui, board: string?, circle: string?, prob
 	else
 		local rows = {}
 		for i, name in NAMES do
-			rows[i] = { rank = i, id = i, name = name, score = (if board == "Money" then 9100 else 1) * (16 - i), you = false }
+			rows[i] = { rank = i, id = i, name = name, score = (if board == "Money" then 9100 elseif board == "Find" then 235 else 1) * (16 - i), you = false }
 		end
-		view.draw(rows, if board == "Money" then 3120 else 3)
+		view.draw(rows, if board == "Money" then 3120 elseif board == "Find" then 410 else 3)
 	end
 	view.show(true)
 	return view

@@ -4,16 +4,18 @@
 local CollectionService = game:GetService("CollectionService")
 local ContentProvider = game:GetService("ContentProvider")
 local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local POUR, RIPPLE, STEAM, HEART, CURTAIN = "flare://pour", "flare://ripple", "flare://steam", "flare://heart", "flare://curtain"
 local PLUS, UP, ALERT = "flare://plus", "flare://up", "flare://alert"
 local SPECK, DROP, SPARK, LEAVES = "flare://speck", "flare://drop", "flare://spark", "flare://leaves"
+local CROWN, FLAKE, STAIN = "flare://crown", "flare://flake", "flare://stain"
 
 task.spawn(function()
 	local holders = {}
-	for _, id in { POUR, RIPPLE, STEAM, HEART, CURTAIN, PLUS, UP, ALERT, SPECK, DROP, SPARK, LEAVES } do
+	for _, id in { POUR, RIPPLE, STEAM, HEART, CURTAIN, PLUS, UP, ALERT, SPECK, DROP, SPARK, LEAVES, CROWN, FLAKE, STAIN } do
 		local image = Instance.new("ImageLabel")
 		image.Image = id
 		table.insert(holders, image)
@@ -45,7 +47,7 @@ end
 local function emitter(parent: Instance, image: string, props: { [string]: any }): ParticleEmitter
 	local e = Instance.new("ParticleEmitter")
 	e.Rate, e.Texture, e.LightInfluence = 0, image, 0
-	if image == STEAM or image == HEART then
+	if image == STEAM or image == HEART or image == CROWN then
 		e.FlipbookLayout, e.FlipbookMode = Enum.ParticleFlipbookLayout.Grid4x4, Enum.ParticleFlipbookMode.OneShot
 	elseif image == LEAVES then
 		e.FlipbookLayout, e.FlipbookMode, e.FlipbookStartRandom, e.FlipbookFramerate = Enum.ParticleFlipbookLayout.Grid2x2, Enum.ParticleFlipbookMode.Loop, true, NumberRange.new(0)
@@ -68,30 +70,38 @@ lives.Brew = function(attach, home, reduced)
 	local top, a0 = holder(folder, tap * down)
 	local _, a1 = holder(folder, pool * down)
 	local streams = {}
-	for k, v in { { 1, 1.7, 2.5, 3.4 }, { 1.35, 1.1, 1.6, 4.6 } } do
+	do
 		local b = Instance.new("Beam")
-		b.Texture, b.TextureMode, b.TextureLength, b.TextureSpeed = POUR, Enum.TextureMode.Wrap, 9 * v[1], v[4]
+		b.Texture, b.TextureMode, b.TextureLength, b.TextureSpeed = POUR, Enum.TextureMode.Wrap, 13, 1.5
 		b.Attachment0, b.Attachment1, b.FaceCamera, b.Segments = a0, a1, true, 6
 		b.CurveSize0, b.CurveSize1 = 2, 3
-		b.LightEmission, b.LightInfluence, b.Brightness = if k == 1 then 0 else 0.25, 0.25, 1.05
-		b.Transparency, b.ZOffset, b.Parent = NumberSequence.new(if k == 1 then 0 else 0.35), k * 0.2, top
-		streams[k] = { beam = b, w0 = v[2], w1 = v[3] }
+		b.LightEmission, b.LightInfluence, b.Brightness = 0, 0.3, 0.9
+		b.Transparency, b.Parent = NumberSequence.new(0), top
+		streams[1] = { beam = b, w0 = 3, w1 = 3.7 }
 	end
+	local patch = holder(folder, pool * CFrame.new(0, 0.02, 0) * CFrame.Angles(0, 0.7, 0), Vector3.new(11, 0.05, 9))
+	local stain = Instance.new("Decal")
+	stain.Texture, stain.Face, stain.Parent = STAIN, Enum.NormalId.Top, patch
 	local _, splash = holder(folder, pool)
 	local rings = emitter(splash, RIPPLE, {
 		Orientation = Enum.ParticleOrientation.VelocityPerpendicular, EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(0.02), SpreadAngle = Vector2.zero, Lifetime = NumberRange.new(1.5, 2.1),
-		Size = curve({ 0, 1.6 }, { 0.4, 5.6, 0.6 }, { 1, 9 }), Rotation = NumberRange.new(0, 360), Color = ColorSequence.new(Color3.fromRGB(255, 214, 150), Color3.fromRGB(140, 240, 226)), LightEmission = 0.4, Transparency = curve({ 0, 0.15 }, { 0.5, 0.55 }, { 1, 1 }),
+		Size = curve({ 0, 2.4 }, { 0.4, 7.4, 0.6 }, { 1, 11.5 }), Rotation = NumberRange.new(0, 360), Color = ColorSequence.new(Color3.fromRGB(255, 208, 138), Color3.fromRGB(214, 140, 84)), LightEmission = 0.4, Transparency = curve({ 0, 0.15 }, { 0.5, 0.55 }, { 1, 1 }),
+	})
+	-- Every glug throws up a crown. It stands on the pool, so it keeps upright and faces the player.
+	local _, foot = holder(folder, pool * CFrame.new(0, 3.2, 0))
+	local crown = emitter(foot, CROWN, {
+		Orientation = Enum.ParticleOrientation.FacingCameraWorldUp, Speed = NumberRange.new(0), Lifetime = NumberRange.new(0.62, 0.74), Size = NumberSequence.new(7.2, 8.4), LightInfluence = 0.3, Brightness = 1.1, ZOffset = 1.4,
 	})
 	local drops = emitter(splash, DROP, {
 		Lifetime = NumberRange.new(0.45, 0.75), Speed = NumberRange.new(8, 14), SpreadAngle = Vector2.new(34, 34), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, -44, 0),
-		Orientation = Enum.ParticleOrientation.VelocityParallel, Size = curve({ 0, 0.55, 0.2 }, { 1, 0.3 }), Brightness = 1.4,
+		Orientation = Enum.ParticleOrientation.VelocityParallel, Size = curve({ 0, 0.8, 0.3 }, { 1, 0.4 }), Brightness = 1.3,
 	})
 	emitter(splash, STEAM, { Rate = if reduced then 0.6 else 1.4, Lifetime = NumberRange.new(2.2, 3.4), Speed = NumberRange.new(1.2, 2.4), SpreadAngle = Vector2.new(20, 20), Size = curve({ 0, 2 }, { 1, 5 }), Rotation = NumberRange.new(-20, 20), Transparency = NumberSequence.new(0.62) })
 	local glow = Instance.new("PointLight")
 	glow.Color, glow.Range, glow.Brightness, glow.Parent = Color3.fromRGB(255, 176, 92), 13, 1.1, top
 	-- crema islands turning slowly on the pool
 	local _, middle = holder(folder, home * CFrame.new(-2, 0.62, 18.6))
-	emitter(middle, RIPPLE, { Rate = 0.35, Orientation = Enum.ParticleOrientation.VelocityPerpendicular, Speed = NumberRange.new(0.02), SpreadAngle = Vector2.zero, Lifetime = NumberRange.new(5, 7), Size = curve({ 0, 2 }, { 1, 5 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-10, 10), Color = ColorSequence.new(Color3.fromRGB(150, 246, 232)), Transparency = curve({ 0, 1 }, { 0.3, 0.6 }, { 1, 1 }) })
+	emitter(middle, RIPPLE, { Rate = 0.35, Orientation = Enum.ParticleOrientation.VelocityPerpendicular, Speed = NumberRange.new(0.02), SpreadAngle = Vector2.zero, Lifetime = NumberRange.new(5, 7), Size = curve({ 0, 2 }, { 1, 5 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-10, 10), Color = ColorSequence.new(Color3.fromRGB(230, 168, 104)), Transparency = curve({ 0, 1 }, { 0.3, 0.6 }, { 1, 1 }) })
 
 	local rhythm, falls = { 0.46, 0.31, 0.62, 0.38, 0.9 }, {}
 	local step, nextGlug, swell = 0, 0, -9
@@ -107,9 +117,13 @@ lives.Brew = function(attach, home, reduced)
 			local fall = table.remove(falls, 1) :: any
 			rings:Emit(1)
 			drops:Emit(math.floor(2 + fall.power * 5))
+			if fall.power > 0.35 then -- not the thinnest ones
+				crown:Emit(1)
+			end
 			glow.Brightness = 1.7
 		end
 		glow.Brightness += (1.0 - glow.Brightness) * 0.08
+		patch.Size = Vector3.new(11 + 0.5 * math.sin(t * 1.7), 0.05, 9 + 0.5 * math.sin(t * 1.3 + 1))
 		local bulge = if reduced then 0 else math.clamp(1 - (t - swell) / 0.24, 0, 1)
 		local foot = if reduced then 0 else math.clamp(1 - math.abs(t - swell - 0.34) / 0.16, 0, 1)
 		for _, s in streams do
@@ -125,8 +139,8 @@ lives.Steam = function(attach, home, reduced)
 		Rate = if reduced then 0.7 else 1.7, Lifetime = NumberRange.new(4.5, 7), Speed = NumberRange.new(2.4, 4.2), SpreadAngle = Vector2.new(8, 8), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0.35, 0.1, -0.15),
 		Size = curve({ 0, 5, 1 }, { 0.5, 10, 2 }, { 1, 13, 2 }), Rotation = NumberRange.new(-14, 14), RotSpeed = NumberRange.new(-5, 5), Color = ColorSequence.new(Color3.fromRGB(255, 226, 196), Color3.fromRGB(202, 188, 240)), Transparency = curve({ 0, 0.5 }, { 0.5, 0.45 }, { 1, 0.9 }),
 	})
-	local _, chest = holder(attach.folder, home * CFrame.new(0, 38, 2))
-	local heart = emitter(chest, HEART, { Lifetime = NumberRange.new(4.4), Speed = NumberRange.new(2.6), SpreadAngle = Vector2.zero, Size = curve({ 0, 4 }, { 0.25, 9 }, { 1, 12 }), Rotation = NumberRange.new(-8, 8), LightEmission = 0.15, Transparency = NumberSequence.new(0.12) })
+	local _, chest = holder(attach.folder, home * CFrame.new(3, 51, 0))
+	local heart = emitter(chest, HEART, { Orientation = Enum.ParticleOrientation.FacingCameraWorldUp, Lifetime = NumberRange.new(5.4), Speed = NumberRange.new(0.9), SpreadAngle = Vector2.zero, Size = curve({ 0, 15 }, { 1, 18 }), Rotation = NumberRange.new(-5, 5), LightEmission = 0.1, Transparency = NumberSequence.new(0.05), ZOffset = 4 })
 	local rng, due = Random.new(attach.seed), 6
 	return function(t)
 		if t > due then
@@ -140,10 +154,10 @@ end
 
 -- Boarding pad: invites, counts, warns, shuts.
 local LOOKS: { [string]: { color: Color3, high: number, rate: number, sign: string? } } = {
-	Open = { color = Color3.fromRGB(74, 245, 178), high = 1.3, rate = 0.9, sign = PLUS },
-	Setup = { color = Color3.fromRGB(122, 172, 255), high = 2.2, rate = 2, sign = UP },
-	Filling = { color = Color3.fromRGB(255, 196, 72), high = 2.9, rate = 3, sign = UP },
-	Sealing = { color = Color3.fromRGB(255, 84, 70), high = 7.5, rate = 7, sign = ALERT },
+	Open = { color = Color3.fromRGB(74, 245, 178), high = 2.8, rate = 2.2, sign = PLUS },
+	Setup = { color = Color3.fromRGB(122, 172, 255), high = 3.4, rate = 2.4, sign = UP },
+	Filling = { color = Color3.fromRGB(255, 196, 72), high = 4.6, rate = 3.4, sign = UP },
+	Sealing = { color = Color3.fromRGB(255, 84, 70), high = 9, rate = 7, sign = ALERT },
 	Launching = { color = Color3.fromRGB(96, 206, 255), high = 0, rate = 0 },
 }
 lives.Pad = function(attach, home, reduced)
@@ -177,7 +191,7 @@ lives.Pad = function(attach, home, reduced)
 		if look.sign then
 			signs[state] = emitter(area, look.sign, {
 				Lifetime = NumberRange.new(1.3, 2.1), Speed = NumberRange.new(1.6, if state == "Sealing" then 6 else 3), SpreadAngle = Vector2.zero, EmissionDirection = Enum.NormalId.Top, LockedToPart = true,
-				Size = curve({ 0, 0.2 }, { 0.2, 0.9, 0.3 }, { 0.8, 0.8, 0.2 }, { 1, 0 }), Color = ColorSequence.new(look.color), LightEmission = 0.5, Brightness = 1.3, Transparency = curve({ 0, 0.1 }, { 0.6, 0.25 }, { 1, 1 }),
+				Size = curve({ 0, 0.3 }, { 0.2, 1.5, 0.6 }, { 0.8, 1.3, 0.4 }, { 1, 0 }), Color = ColorSequence.new(look.color), LightEmission = 0.5, Brightness = 1.3, Transparency = curve({ 0, 0.1 }, { 0.6, 0.25 }, { 1, 1 }),
 			})
 		end
 	end
@@ -195,7 +209,8 @@ lives.Pad = function(attach, home, reduced)
 	end)
 	local changed = value:GetAttributeChangedSignal("State"):Connect(function()
 		if value:GetAttribute("State") == "Launching" then
-			pulse.Color = ColorSequence.new(LOOKS.Launching.color)
+			color, high = LOOKS.Launching.color, 7 -- one blue flash, then dark until the replacement stands there
+			pulse.Color = ColorSequence.new(color)
 			pulse:Emit(2)
 		end
 	end)
@@ -206,7 +221,7 @@ lives.Pad = function(attach, home, reduced)
 	return function(t, dt)
 		local state = value:GetAttribute("State") or "Open"
 		local look = LOOKS[state]
-		local ease = 1 - math.exp(-dt * (if state == "Sealing" then 11 else 5))
+		local ease = 1 - math.exp(-dt * (if state == "Sealing" then 11 elseif state == "Launching" then 2.6 else 5))
 		color, high = color:Lerp(look.color, ease), high + (look.high - high) * ease
 		kick *= math.exp(-dt * 4)
 		local breathe = if reduced then 0 elseif state == "Sealing" then 0.10 * math.sin(t * 19) else 0.09 * math.sin(t * 1.7)
@@ -227,12 +242,17 @@ end
 lives.Globe = function(attach, home)
 	local air = holder(attach.folder, home * CFrame.new(0, 14.5, -1), Vector3.new(11, 6, 9))
 	local snow = emitter(air, SPECK, {
-		Rate = 16, Lifetime = NumberRange.new(2.2, 3.4), Speed = NumberRange.new(0.6, 1.5), SpreadAngle = Vector2.new(50, 50), EmissionDirection = Enum.NormalId.Bottom, Size = curve({ 0, 0 }, { 0.15, 0.34, 0.12 }, { 0.8, 0.3, 0.1 }, { 1, 0 }), LightEmission = 0.5, Brightness = 1.4,
+		Rate = 14, Lifetime = NumberRange.new(2.2, 3.4), Speed = NumberRange.new(0.6, 1.5), SpreadAngle = Vector2.new(50, 50), EmissionDirection = Enum.NormalId.Bottom, Size = curve({ 0, 0 }, { 0.15, 0.34, 0.12 }, { 0.8, 0.3, 0.1 }, { 1, 0 }), LightEmission = 0.5, Brightness = 1.4,
+	})
+	local big = emitter(air, FLAKE, {
+		Rate = 5, Lifetime = NumberRange.new(2.6, 4), Speed = NumberRange.new(0.5, 1.2), SpreadAngle = Vector2.new(50, 50), EmissionDirection = Enum.NormalId.Bottom, Size = curve({ 0, 0 }, { 0.15, 1, 0.35 }, { 0.8, 0.9, 0.3 }, { 1, 0 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-60, 60), LightEmission = 0.2, Brightness = 1.2,
 	})
 	local states = ReplicatedStorage:WaitForChild("RoomState", 20)
 	local value = states and states:WaitForChild("Room5", 5)
 	return function(t)
 		snow.Acceleration = Vector3.new(0.9 * math.sin(t * 0.7), 0, 0.9 * math.cos(t * 0.53))
+		big.Acceleration = snow.Acceleration
+		big.Enabled = not (value and value:GetAttribute("State") == "Launching")
 		snow.Enabled = not (value and value:GetAttribute("State") == "Launching")
 	end
 end
@@ -240,15 +260,28 @@ end
 lives.Park = function(attach, home, reduced)
 	local folder = attach.folder
 	local lawn = holder(folder, home * CFrame.new(2, 20, 0), Vector3.new(38, 6, 38))
-	emitter(lawn, SPECK, { Rate = if reduced then 2 else 5, Lifetime = NumberRange.new(3, 5), Speed = NumberRange.new(0.5, 1.6), SpreadAngle = Vector2.new(180, 180), Size = curve({ 0, 0 }, { 0.2, 0.55, 0.15 }, { 0.45, 0.1 }, { 0.65, 0.6, 0.1 }, { 1, 0 }), Color = ColorSequence.new(Color3.fromRGB(226, 255, 128), Color3.fromRGB(255, 214, 110)), LightEmission = 1, Brightness = 2.2 })
+	emitter(lawn, SPECK, { Rate = if reduced then 2 else 5, Lifetime = NumberRange.new(3, 5), Speed = NumberRange.new(0.5, 1.6), SpreadAngle = Vector2.new(180, 180), Size = curve({ 0, 0 }, { 0.2, 1, 0.25 }, { 0.45, 0.2 }, { 0.65, 1.1, 0.2 }, { 1, 0 }), Color = ColorSequence.new(Color3.fromRGB(226, 255, 128), Color3.fromRGB(255, 214, 110)), LightEmission = 1, Brightness = 2.2 })
 	local crown = holder(folder, home * CFrame.new(-7, 36, 0), Vector3.new(30, 2, 26))
-	emitter(crown, LEAVES, { Rate = if reduced then 0.3 else 0.9, Lifetime = NumberRange.new(6, 8), Speed = NumberRange.new(2.2, 3), SpreadAngle = Vector2.new(22, 22), EmissionDirection = Enum.NormalId.Bottom, Acceleration = Vector3.new(0.6, 0, 0.25), Size = curve({ 0, 0 }, { 0.08, 1.05, 0.25 }, { 0.9, 1, 0.2 }, { 1, 0 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-70, 70), LightInfluence = 0.5 })
+	emitter(crown, LEAVES, { Rate = if reduced then 0.3 else 0.9, Lifetime = NumberRange.new(6, 8), Speed = NumberRange.new(2.2, 3), SpreadAngle = Vector2.new(22, 22), EmissionDirection = Enum.NormalId.Bottom, Acceleration = Vector3.new(0.6, 0, 0.25), Size = curve({ 0, 0 }, { 0.08, 1.7, 0.4 }, { 0.9, 1.6, 0.3 }, { 1, 0 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-70, 70), LightInfluence = 0.5 })
 	local _, pond = holder(folder, home * CFrame.new(15, 16.34, 11))
-	local rings = emitter(pond, RIPPLE, { Orientation = Enum.ParticleOrientation.VelocityPerpendicular, EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(0.02), SpreadAngle = Vector2.zero, Lifetime = NumberRange.new(1.8, 2.4), Size = curve({ 0, 0.5 }, { 1, 5 }), Rotation = NumberRange.new(0, 360), LightEmission = 0.4, Transparency = curve({ 0, 0.3 }, { 1, 1 }) })
-	local rng, due = Random.new(attach.seed), 1
+	local rings = emitter(pond, RIPPLE, { Orientation = Enum.ParticleOrientation.VelocityPerpendicular, EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(0.02), SpreadAngle = Vector2.zero, Lifetime = NumberRange.new(1.8, 2.4), Size = curve({ 0, 0.8 }, { 1, 7.5 }), Rotation = NumberRange.new(0, 360), LightEmission = 0.4, Transparency = curve({ 0, 0.3 }, { 1, 1 }) })
+	-- Now and then one leaf comes down over the pond. The water answers when it touches, and it floats for a while.
+	local FALL = 3.4
+	local _, high = holder(folder, home * CFrame.new(15, 16.6 + 2.6 * FALL, 11))
+	local falling = emitter(high, LEAVES, { Lifetime = NumberRange.new(FALL), Speed = NumberRange.new(2.6), SpreadAngle = Vector2.zero, EmissionDirection = Enum.NormalId.Bottom, Size = curve({ 0, 0 }, { 0.1, 2.2 }, { 1, 2.2 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(50, 80), LightInfluence = 0.4, Brightness = 1.2 })
+	local floating = emitter(pond, LEAVES, { Orientation = Enum.ParticleOrientation.VelocityPerpendicular, EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(0.02), SpreadAngle = Vector2.zero, Lifetime = NumberRange.new(5), Size = curve({ 0, 2.2 }, { 0.8, 2.2 }, { 1, 0 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-14, 14), LightInfluence = 0.4, Brightness = 1.2, ZOffset = 0.2 })
+	local rng, due, touch, again = Random.new(attach.seed), 1, math.huge, math.huge
 	return function(t)
 		if t > due then
-			due = t + rng:NextNumber(1.6, 6)
+			due, touch = t + rng:NextNumber(7, 12), t + FALL - 0.1
+			falling:Emit(1)
+		end
+		if t > touch then
+			touch, again = math.huge, t + 0.45
+			rings:Emit(1)
+			floating:Emit(1)
+		elseif t > again then
+			again = math.huge
 			rings:Emit(1)
 		end
 	end
@@ -258,7 +291,7 @@ end
 lives.Weld = function(attach, home, reduced)
 	local folder = attach.folder
 	local tipPart, tip = holder(folder, home * CFrame.new(8.9, 10.2, -7))
-	local sparks = emitter(tip, SPARK, { Lifetime = NumberRange.new(0.3, 0.7), Speed = NumberRange.new(8, 20), SpreadAngle = Vector2.new(65, 65), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, -46, 0), Orientation = Enum.ParticleOrientation.VelocityParallel, Size = curve({ 0, 0.75, 0.25 }, { 1, 0.15 }), LightEmission = 1, Brightness = 3 })
+	local sparks = emitter(tip, SPARK, { Lifetime = NumberRange.new(0.35, 0.95), Speed = NumberRange.new(9, 26), SpreadAngle = Vector2.new(72, 72), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, -46, 0), Orientation = Enum.ParticleOrientation.VelocityParallel, Size = curve({ 0, 1.3, 0.5 }, { 1, 0.2 }), LightEmission = 1, Brightness = 3 })
 	local flash = Instance.new("PointLight")
 	flash.Color, flash.Range, flash.Brightness, flash.Parent = Color3.fromRGB(190, 224, 255), 14, 0, tipPart
 	local table_ = home * CFrame.new(-3, 7.7, -1)
@@ -282,6 +315,8 @@ lives.Weld = function(attach, home, reduced)
 		holo:ScaleTo(0.95)
 		holo.Parent = folder
 	end
+	local _, middle = holder(folder, table_ * CFrame.new(0, 3.8, 0))
+	emitter(middle, RIPPLE, { Rate = 0.8, Orientation = Enum.ParticleOrientation.FacingCameraWorldUp, Speed = NumberRange.new(0), Lifetime = NumberRange.new(2.4, 3), Size = curve({ 0, 7.4 }, { 1, 8.4 }), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(if reduced then 0 else 40, if reduced then 0 else 70), Color = ColorSequence.new(Color3.fromRGB(110, 220, 255)), LightEmission = 1, Transparency = curve({ 0, 1 }, { 0.25, 0.35 }, { 0.75, 0.35 }, { 1, 1 }) })
 	local rng = Random.new(attach.seed)
 	local queue: { { at: number, n: number } } = {}
 	local due = 2
@@ -290,9 +325,9 @@ lives.Weld = function(attach, home, reduced)
 			holo:PivotTo(table_ * CFrame.new(0, 3.8 + 0.25 * math.sin(t * 1.3), 0) * CFrame.Angles(0, if reduced then 0.4 else t * 0.8, 0))
 		end
 		if t > due and not reduced then
-			due = t + rng:NextNumber(4, 9)
+			due = t + rng:NextNumber(3, 7)
 			local at = t
-			for _, n in { 9, 4, 14 } do
+			for _, n in { 12, 6, 24 } do
 				table.insert(queue, { at = at, n = n })
 				at += rng:NextNumber(0.09, 0.3)
 			end
@@ -314,7 +349,8 @@ end
 return function(attach)
 	local target = attach.target
 	local home = if target:IsA("PVInstance") then target:GetPivot() else attach.part.CFrame
-	local reduced = GuiService.ReducedMotionEnabled
+	local me = Players.LocalPlayer -- its settings are attributes, see src/common/shared/Settings.luau
+	local reduced = GuiService.ReducedMotionEnabled or me:GetAttribute("SetCalm") == true
 	for tag, life in lives do
 		if CollectionService:HasTag(target, "Life" .. tag) then
 			local step = life(attach, home, reduced)
