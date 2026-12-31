@@ -174,3 +174,16 @@ Width, depth and height in studs. Each hall gets its own picture and its own she
 
 **Hospital:** RescueHelicopter (22 x 40 x 14, 20,000, rotors as a part named Rotor), GlassDome (80 x 80 x 16 in four quarters, 3,000 each), HeartModel (14 x 11 x 17, 8,000), RoundReception (26 x 26 x 6, 8,000), TubeStation (6 x 4 x 11, 3,000), WaitingSofa (14 x 5 x 5, 1,500), RoundPlanter (10 x 10 x 14, 3,000), WheelBed (5 x 11 x 6, 3,000), DripStand (3 x 3 x 9, 800), GlassRail (10 x 1 x 4, 500), WardDoor (12 x 2 x 12, 1,500), FloorSign (8 x 1 x 10, 800, pictures instead of words).
 
+## Mansion in detail
+
+The rooms, the maze and the special rule stay. The entrance hall of 80 by 80 studs, 44 high, joins them like the four halls, with the same gallery and stairs from the shared module.
+
+**Landmark:** a double staircase, 34 wide, that splits in the middle under a clock taller than a person. A chandelier 20 wide hangs above it.
+
+**Its own small rule: the house likes manners.** A bell pull hangs beside the clock. Whoever pulls it (once a minute, for everybody) has all candles lit for 20 seconds: monsters keep out of the hall and the portraits point with their eyes to the nearest piece of loot. Break something in the hall and the candles go out for 20 seconds instead.
+
+**What falls:** the chandelier. Three knocks against its rope on the gallery bring it down, and it stuns whatever stands under it for 6 seconds.
+
+**Light:** brighter than today. Moonlight through tall windows, warm candles, and no corner that is black.
+
+Models: GrandStair (34 x 26 x 14, 20,000), GrandChandelier (20 x 20 x 14, 8,000), TallClock (7 x 4 x 20, 3,000), BigFireplace (16 x 5 x 16, 3,000), ArmourStand (4 x 4 x 9, 3,000), EyePortrait (7 x 1 x 9, 1,500, eyes as a part named Eyes), MirrorFrame (7 x 1 x 11, 1,500), PipeOrgan (18 x 8 x 20, 8,000), CandleStand (3 x 3 x 9, 800), MoonWindow (12 x 2 x 22, 3,000), BellPull (1 x 1 x 8, 500), OldRail (10 x 1 x 4, 500).

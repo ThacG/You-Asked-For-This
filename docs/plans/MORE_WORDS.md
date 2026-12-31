@@ -88,9 +88,31 @@ Words that children, parents and grandparents all type. Nothing in it is only an
 | Gold, also golden, midas, treasure touch | Problem | … turns what you touch to gold. Loot picked up becomes worth half more and twice as heavy, each piece makes you slower. A monster that touches you stands as a golden statue for 4 seconds, once for each player |
 | Dance, also disco, party music, dancing | Problem | … plays a song of 9 seconds about every 40. As long as it plays everybody dances, monsters too, and nobody can hunt. Whoever stands still in the last second is cheered at with a spotlight, and every monster knows where that is. Keep moving and nothing happens |
 
+## Wave 6
+
+Words that today lead to something that only resembles them: airport to the prison, underwater to the beach, crocodile to the dinosaur.
+
+| Word | Kind | What is its own: it … |
+| --- | --- | --- |
+| Underwater, also ocean floor, atlantis, submarine, aquarium | Place, open | … counts your breath. Everybody has 60 seconds of air, shown as bubbles. Diving bells, domes and vents in the ground fill it up, and two people close together share it. Walking is slow, a jump is a long float. Whoever runs out is carried to the nearest bell by a turtle and loses what they held. Sound travels twice as far |
+| Moon, also crater, astronaut, mars | Place, open | … has no sound and remembers feet. Nothing hears anything here, you do not either. But every step leaves a print for 90 seconds, and monsters follow prints. The rover wipes them out, stones have none, and a jump of 25 studs leaves long gaps |
+| Airport, also airplane, terminal, runway | Place, rooms | … moves everything on belts. Belts carry loot, people and monsters through the walls to the baggage hall. The gate rings, 130 studs, when somebody walks through it with more than one thing. The gate on the board changes every minute and only the called one is open |
+| Crocodile, also alligator, caiman | Monster | … is a log. It floats in puddles, pools and rivers, or lies on dry floors with only its back to be seen. Step on it and it snaps, stay 6 studs away and it never moves. On land it is quick for 3 seconds and then has to lie down |
+| Santa, also santa claus, christmas elf | Monster | … keeps a list. He looks into bags: whoever carries the most is naughty, and he puts one of their things into his sack. Whoever has nothing gets a present from it. Hit his sack with something thrown and everything rolls out |
+| Rat, also mouse, mice | Monster | … comes in a crowd. Twelve small ones that run along the walls and carry off loot that lies on the ground, piece by piece, to one nest. Light and loud steps scatter them. The nest holds everything they took |
+| Lucky block, also mystery box, surprise | Objective | … answers. Nobody knows what is in it: every 25 seconds it does something, half of it good. It hops, rains sweets, calls a monster, makes everybody light, opens a door. At the capsule it opens |
+| Umbrella, also parasol, parachute | Objective | … catches the wind. Open it falls slowly and glides far, and it stops things that fall from above. But every draught pulls whoever holds it, and indoors it does not fit through a door until it is closed |
+| Star, also shooting star, wish, sun | Objective | … falls from the sky. A new one falls every 60 seconds with a trail that everybody sees, lies glowing for 40 seconds and then goes out. Whoever holds it lights up the room, and it stays lit as long as somebody touches it |
+| Crown, also king, queen, princess | Objective | … makes a king. Whoever wears it is obeyed: doors open, small monsters bow and step aside. Big monsters want it. Every 30 seconds it has to go to another head, or it falls off |
+| Lag, also glitch, wifi, loading | Problem | … takes back the last moment. Every 35 seconds the picture stutters for a second, then everybody, monsters too, stands where they were 4 seconds ago. What you picked up you keep |
+| Traffic light, also red light, green light, stop | Problem | … says when. Green for 12 to 20 seconds, yellow for 2, red for 4. Whoever moves in red is honked at, 130 studs, and slips. Monsters have to stop as well |
+| Sneeze, also flu, cold, allergy, pepper | Problem | … blows things over. After two seconds of tickling everybody sneezes, one after the other: loot in front flies, small monsters tumble, and the sneezer slides back. A plant or dust nearby makes it come sooner. Turn away from the crew |
+
+A lucky block is a thing in the game and costs nothing. It is never sold, and nothing in it depends on money.
+
 ## Later
 
-Airport, zoo, aquarium, stadium, western town, underwater and the moon as places. Lucky block and umbrella as objectives.
+Zoo, stadium, western town, jungle and a swimming pool without end as places. A baby, an elephant and a mermaid as characters.
 
 ## Farm in detail
 

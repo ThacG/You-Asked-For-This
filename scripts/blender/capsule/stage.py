@@ -19,6 +19,7 @@ SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": 
         "PartyPieces": "Party/models", "FindPieces": "Finds/models"}
 NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}, "ArcticPieces": {"IronBrazier": "SnowBrazier"}}  # names other places have, see scripts/open_pieces.py
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
+WORN = {f"{n}Pieces" for n in ("Capsule", "Loot", "Shop", "Smash", "Office", "School", "Hospital", "Prison", "Mansion", "Station")}  # their worn surfaces wait for a yes, so the live game keeps the plain colours
 SHINY = ("Metal", "Glass")                                         # everything else is matt, or the sun makes plastic of it
 sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality")]
 import gate
@@ -87,8 +88,8 @@ def main():
         for f in sorted((LOCAL / where).glob("*.json")) + ([ROOT / f"assets/.local/BossDesk/models/{n}.json" for n in LOBBY] if name == "FilmPieces" else []):
             if f.stem in refused and not trial:
                 continue
-            worn = name == "CapsulePieces"                          # the capsule's worn paint waits for a yes, so the live game keeps the plain colours
-            baked = f.parents[1] / ("Capsule" if worn else "") / "baked/models" / f.name  # has the same form, but coordinates for its own picture
+            worn = name in WORN
+            baked = f.parents[1] / ("Capsule" if name == "CapsulePieces" else "") / "baked/models" / f.name  # has the same form, but coordinates for its own picture
             held = ""
             if baked.exists() and (trial or not worn):
                 held = "-Held" if worn else ""
