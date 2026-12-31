@@ -91,7 +91,7 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			local pass = Passes.get(id) :: Passes.Pass
 			if now.passes[id] then
 				return "YOURS", CUT.Leaf
-			elseif pass.number == 0 then
+			elseif pass.number == 0 or robux[id] == 0 then
 				return "SOON", CUT.Grey
 			end
 			return `{ROBUX}{robux[id] or pass.robux}`, CUT.Sun
@@ -161,7 +161,7 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			Icons.pass(stage, chosen, middle, 112)
 			name.Text, text.Text, text.Size = pass.name:upper(), pass.text, UDim2.fromOffset(W - 8, 98)
 			local has = now.passes[chosen] == true
-			local soon = pass.number == 0
+			local soon = pass.number == 0 or robux[chosen] == 0
 			main.set(not has and not soon and not waiting, if has then "YOU HAVE IT" elseif soon then OfficeText.Soon else `GET {ROBUX}{robux[chosen] or pass.robux}`)
 			main.key.TextSize = if has or soon then 22 else 27
 			return

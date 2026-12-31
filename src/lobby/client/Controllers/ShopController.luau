@@ -17,14 +17,14 @@ local Ui = require(Client:WaitForChild("Ui"))
 local ShopController = {}
 local me = Players.LocalPlayer
 
--- The price Roblox gives this player, asked once.
+-- The price Roblox gives this player, asked once. 0 is a pass that is not for sale yet.
 local function askPrices(view: ShopView.View)
 	local list = {}
 	for _, pass in Passes.List do
 		if pass.number ~= 0 then
 			local ok, info = pcall(MarketplaceService.GetProductInfo, MarketplaceService, pass.number, Enum.InfoType.GamePass)
-			if ok and type(info) == "table" and info.PriceInRobux then
-				list[pass.id] = info.PriceInRobux
+			if ok and type(info) == "table" then
+				list[pass.id] = if info.IsForSale == false then 0 else info.PriceInRobux
 			end
 		end
 	end

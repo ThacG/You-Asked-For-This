@@ -613,6 +613,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 	-- Game passes
 	test("a pass without a number is on its way and asks nobody", function()
 		local here = lobby()
+		here.load("src/common/shared/Passes.luau").get("CrewCoffee").number = 0
 		local ann = here.join(1, "Ann")
 		here.run(2)
 		eq(here.shop(ann, "Pass", "CrewCoffee").reason, "Soon"); eq(here.prompted, nil); eq(ann:GetAttribute("PassCrewCoffee"), nil)
