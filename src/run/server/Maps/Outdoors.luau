@@ -4,6 +4,7 @@
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Candy = require(ReplicatedStorage.Run.Candy)
 local Cold = require(ReplicatedStorage.Run.Cold)
 local Fair = require(script.Parent.Parent.Open.Fair)
 local Field = require(script.Parent.Parent.Open.Field)
@@ -15,6 +16,7 @@ local ShopDress = require(script.Parent.ShopDress)
 local Soils = require(script.Parent.Parent.Open.Soils)
 local Streets = require(script.Parent.Streets)
 local Tomb = require(script.Parent.Tomb)
+local SweetsBuild = require(script.Parent.Sweets)
 local Town = require(script.Parent.Parent.Open.Town)
 local TombPlan = require(ReplicatedStorage.Run.Tomb)
 local Trades = require(ReplicatedStorage.Run.Trades)
@@ -35,7 +37,7 @@ local ROUND = 0.8 -- and this far from its corners, which are never sharp
 local FILMS = { "MONDAY, PART 2", "THE LONG MEETING", "INBOX OF DOOM", "LUNCH: THE MOVIE", "STAPLER: ORIGINS" } -- what the cinema shows
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
 local HOLLOW = { BigIgloo = true } -- round inside, so its square boxes would stand in the room
-local PORCHES = { BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1 } :: { [string]: number } -- safe buildings whose door is further out
+local PORCHES = { GingerHouse = 19, BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1 } :: { [string]: number } -- safe buildings whose door is further out
 local ICE, DARK = Color3.fromHex("8FC4DE"), Color3.fromHex("123450")
 local SHELF = Color3.fromHex("E8F0F6")
 
@@ -98,7 +100,7 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 		paths = {}
 	elseif plan.fair then
 		paths = Fair.paths(plan.rooms, plan.homes)
-	elseif plan.shore or plan.stream then
+	elseif plan.shore or plan.stream or plan.river then
 		paths = Field.paths(plan)
 	end
 	local solid, kind = table.create(wide), table.create(wide)
@@ -155,6 +157,8 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 				name = "WetSand"
 			elseif plan.stream and Field.distance(plan.stream, x, z) <= Field.Bank + 1 then
 				name = "Stream"
+			elseif plan.river and Candy.near(plan.river, x, z) <= Candy.Half + 1 then
+				name = soil.water
 			end
 			local slot = slots[name]
 			for j = 1, tall do
@@ -319,6 +323,9 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	if plan.town then
 		Streets.Build(shell, threshold, FEET, plan.town, random, block)
 	end
+
+	-- The chocolate river, its bridges, the jellies and the caramel. CandyActs works them, CandyController draws them.
+	local sweets = if plan.river then SweetsBuild.build(group("Candy"), threshold, FEET, plan, place, block) else nil
 
 	-- The ice of the lake, one slab for every square that can give way, and the dark water under it. ArcticActs opens and closes them.
 	local ice: { [number]: BasePart } = {}
@@ -607,7 +614,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 				return false
 			end
 		end
-		return not (plan.lake and Cold.cell(plan.lake, x, z))
+		return not (plan.lake and Cold.cell(plan.lake, x, z)) and not (plan.river and Candy.near(plan.river, x, z) < Candy.Half + 5)
 	end
 	for _, room in plan.rooms do
 		for _ = 1, if room.wide and room.id > 1 then room.w * room.h else 0 do
@@ -719,7 +726,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = 12,
-		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters, flatten = flatten, gate = gate, ice = ice,
+		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters, flatten = flatten, gate = gate, ice = ice, candy = sweets,
 	}
 end
 

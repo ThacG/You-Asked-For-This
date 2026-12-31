@@ -1,0 +1,85 @@
+{
+ "picture": "Concept_Candyland_Models.png",
+ "models": {
+  "SweetFactory": {
+   "class": "hero",
+   "most": 20000
+  },
+  "LiquoriceWheel": {
+   "class": "small",
+   "most": 3000
+  },
+  "WaferBridge": {
+   "class": "small",
+   "most": 3000
+  },
+  "JellyHill": {
+   "class": "small",
+   "most": 1500
+  },
+  "JellyCube": {
+   "class": "small",
+   "most": 500
+  },
+  "LollipopTree": {
+   "class": "small",
+   "most": 1500
+  },
+  "CottonTree": {
+   "class": "small",
+   "most": 3000
+  },
+  "IceCreamMountain": {
+   "class": "small",
+   "most": 3000
+  },
+  "GingerHouse": {
+   "class": "normal",
+   "most": 8000
+  },
+  "CookieRock": {
+   "class": "small",
+   "most": 1500
+  },
+  "CaneFence": {
+   "class": "small",
+   "most": 800
+  },
+  "CaneLamp": {
+   "class": "small",
+   "most": 1500
+  },
+  "ChocolateFountain": {
+   "class": "small",
+   "most": 3000
+  },
+  "SweetJar": {
+   "class": "small",
+   "most": 1500
+  },
+  "DoughnutArch": {
+   "class": "small",
+   "most": 3000
+  },
+  "WaferStack": {
+   "class": "small",
+   "most": 800
+  },
+  "GumballMachine": {
+   "class": "small",
+   "most": 3000
+  },
+  "MarshmallowBench": {
+   "class": "small",
+   "most": 800
+  },
+  "SugarCrystal": {
+   "class": "small",
+   "most": 800
+  },
+  "CupcakeStand": {
+   "class": "small",
+   "most": 3000
+  }
+ }
+}

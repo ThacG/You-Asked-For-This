@@ -71,6 +71,14 @@ Weather.Places = {
 		sky = "Moon", lean = 60,
 		drone = "RoomCircus", loud = 0.35,
 	},
+	-- A golden evening over sweets: warm sun low on one side, pink on the horizon.
+	Candyland = {
+		day = look("8A6A78", "C89AA8", 2.8, 16.9, 0.24, 1.2, "F0B8A8", "B07898", 0.3, 0, "FFE8D8", 0.03),
+		dusk = look("6A4A68", "A87890", 2, 17.2, 0.3, 1.8, "D8909A", "7A5080", 0.35, 0, "F0C0B8", 0.05),
+		dark = look("14121C", "1E1A28", 0.12, 0.2, 0.42, 1.4, "261E34", "0C0814", 0, 0, "201828"),
+		sky = "Harvest", lean = 34,
+		drone = "RoomCircus", loud = 0.25, -- until it has a sound of its own
+	},
 	-- A clear polar night: deep blue, a big moon on the snow. Moon and northern lights are painted in vfx/PolarSky, and the clock puts the sun where that moon is.
 	Arctic = {
 		day = look("46567E", "6E8CC4", 1.1, 15.7, 0.26, 1.2, "3E5E92", "182A4C", 0, 0, "3C5478", 0),

@@ -30,6 +30,8 @@ Finds.Acts = {
 	Floor13 = { action = "Open the case", hold = 1, uses = 1, near = 12 }, -- on the floor the lift does not have, see HotelActs
 	Piano = { action = "Sit and play", hold = 0.5, uses = 1, lasts = 15, reach = 60, near = 7 }, -- hunters stop and sway while somebody plays
 	Thaw = { near = 20, fire = 18, lasts = 25 }, -- a lit basket beside it melts the ice, see FindService
+	Cake = { near = 26 }, -- eight candles blown out in time, and it opens, see Candy and FindService
+	Geyser = { near = 16 }, -- whoever steps in is lifted, see FindService
 	Aurora = { near = 20, reach = 9 }, -- whoever stands in it stays warm for the rest of the contract
 } :: { [string]: { [string]: any } }
 
@@ -78,6 +80,8 @@ Finds.List = {
 	find("FirstPayslip", "Graveyard", 1, "Dig", "FIRST WAGES", "Buried by our very first employee.", { rank = 5, gifts = 3 }),
 	find("MammothIce", "Arctic", 15, "Thaw", "MAMMOTH ON ICE", "Somebody forgot to defrost a delivery.", { main = "MammothBlock", set = { "SnowBrazier" }, rank = 5, gifts = 1 }),
 	find("AuroraEnd", "Arctic", 6, "Aurora", "END OF THE LIGHTS", "Stand in it and the cold looks away."),
+	find("LayerCake", "Candyland", 12, "Cake", "HAPPY SOMEBODY", "Eight candles. Twelve seconds. Big breath.", { main = "CandyCake", rank = 5, gifts = 1 }),
+	find("LemonadeSpring", "Candyland", 6, "Geyser", "LEMONADE SPRING", "Step in. Land somewhere you like."),
 } :: { Find }
 
 -- Finds that have a model of their own. Until it is there they use the piece named in their row. The server says which ones are there.

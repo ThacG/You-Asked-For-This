@@ -28,6 +28,8 @@ Furniture.List = {
 	FindLionLullaby = row(6, 5, 6, "Firm", "Wood", "D9A24A"),
 	FindOfficeParty = row(9, 5, 5, "Firm", "Wood", "C98F5A"),
 	FindCavernHoard = row(12, 8, 6, "Firm", "Wood", "D9A238"),
+	-- The layer cake of Candyland, a find. As big as a house.
+	CandyCake = row(20, 20, 18, "Fixed", "Food", "E88FB0"),
 	-- School
 	SchoolLockers = row(18, 4, 7.5, "Tall", "Metal", "3E8FA8"), SchoolLocker = row(5, 3, 7.5, "Tall", "Metal", "E0A63A"),
 	PupilDesk = row(4, 5, 3, "Light", "Wood", "D9A55C"), TeacherDesk = row(9, 5, 3.4, "Firm", "Wood", "A8693A"), ChalkBoard = row(10, 1.5, 7, "Tall", "Wood", "2F6B4A"),
@@ -118,6 +120,7 @@ Furniture.Glows = {
 	CircusTent = { "FFD08A", 52, 1.5, 21 }, Carousel = { "FFD08A", 34, 1.4, 14 }, FerrisWheel = { "FFD08A", 40, 1.2, 28, 6 }, MirrorHall = { "C9B2FF", 26, 1.1, 9 }, CircusGate = { "FFD08A", 26, 1.2, 15, 3 }, CanStall = { "FFD08A", 16, 0.9, 7, 3 }, BearStall = { "FFD08A", 16, 0.9, 7, 3 },
 	PopcornWagon = { "FFD58A", 14, 0.9, 7, 0 }, CandyFlossCart = { "FFC0D8", 14, 0.8, 7, 0 }, LightPost = { "FFD08A", 22, 1.1, 11 }, CircusLantern = { "FFB765", 20, 1.1, 9 }, StrengthTower = { "FFD08A", 16, 0.9, 12, 3 }, CaravanBlue = { "FFC27A", 16, 0.8, 8, 7 },
 	NightTable = { "FFD9A0", 14, 0.8, 5 }, MarbleHearth = { "FF9A4A", 28, 1.4, 3, 3 }, ReceptionLong = { "FFDDA6", 20, 0.9, 7.5 },
+	CaneLamp = { "FFC9D8", 26, 1.3, 12 }, GumballMachine = { "FFE0A0", 12, 0.8, 8 }, SweetFactory = { "FFC36A", 40, 1.3, 10, 26 }, CandyCake = { "FFD58A", 30, 1, 20 },
 	PolarStation = { "FFC36A", 40, 1.2, 8, 13 }, ParcelCabin = { "FFC98A", 24, 1, 10, 6 }, CampRing = { "FFA85C", 30, 1.6, 3, 0 }, RadioMast = { "FF6A5A", 14, 0.8, 56, 0 },
 } :: { [string]: { any } }
 
@@ -128,6 +131,7 @@ Furniture.Inside = {
 	KeepersShed = { { "KeepersBarrow", -14, -11, 25 }, { "GraveLantern", 15, -15, 0 }, { "StoneUrn", 15, -9, 0 }, { "StoneUrn", 11, -15.5, 0 }, { "LeafHeap", -13, 4, 90 } },
 	CaravanRed = { { "StarDrum", -8, -2.4, 0 }, { "JugglingPile", 8, -3, 0 } },
 	CaravanGreen = { { "StarDrum", 8, -2.4, 0 }, { "BalloonCrate", -8.6, -3.4, 0 } },
+	GingerHouse = { { "MarshmallowBench", -11, -15, 0 }, { "SweetJar", 14, -14, 0 }, { "WaferStack", 14, 10, 90 } },
 	BigIgloo = { { "FurSledge", -7.5, -4, 0 }, { "ParcelStack", 7, -9, 0 } },
 	Mausoleum = { { "OfferingStone", 0, -14.5, 0 }, { "StoneUrn", -8, -15, 0 }, { "StoneUrn", 8, -15, 0 }, { "GraveFlowers", -14.5, -3, 90 }, { "GraveFlowers", 14.5, -3, -90 } },
 } :: { [string]: { { any } } }

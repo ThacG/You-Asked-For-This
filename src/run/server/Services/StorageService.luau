@@ -725,7 +725,7 @@ local function beats(now: number)
 			noise(root.Position, 120)
 		elseif catch == "Encore" and p:GetAttribute("Gait") == "Sprint" then
 			noise(root.Position, 160)
-		elseif catch == "Jingle" then
+		elseif catch == "Jingle" or (catch == "Fizz" and root.AssemblyLinearVelocity.Magnitude < 2) then
 			noise(root.Position, 140)
 		elseif catch == "Pulse" or catch == "Signal" or catch == "Watch" or catch == "Crown" then
 			noise(root.Position, if catch == "Crown" then 900 elseif catch == "Pulse" then 100 else 220)

@@ -8,6 +8,7 @@ local Furniture = require(Run.Furniture)
 local Corn = require(script.Parent.Parent.Open.Corn)
 local Field = require(script.Parent.Parent.Open.Field)
 local Frozen = require(script.Parent.Parent.Open.Frozen)
+local Candy = require(Run.Candy)
 local Gadgets = require(script.Parent.Gadgets)
 
 local Secrets = {}
@@ -270,6 +271,15 @@ local function dry(plan: any, x: number, z: number, wide: number): boolean
 		return Field.distance(plan.stream, x, z) >= Field.Bank + 3 + wide
 	elseif plan.shore then
 		return plan.shore.line - x * plan.shore.side > plan.shore.sand + 6 + wide
+	elseif plan.river then
+		for _, list in { plan.jellies, plan.caramel } do
+			for _, one in list do
+				if (x - one.x) ^ 2 + (z - one.z) ^ 2 < (one.r + wide + 1) ^ 2 then
+					return false
+				end
+			end
+		end
+		return not Candy.touches(plan.river, { x = x, z = z, w = wide * 2, d = wide * 2 }, 1)
 	elseif plan.lake then -- nothing is hidden under the ice
 		return not Frozen.wet(x, z, wide * 2, wide * 2)
 	end
@@ -368,6 +378,19 @@ local function zone(random: Random, plan: any, layout: any, row: Finds.Find, bef
 			for _, thing in mine do
 				lit = lit or thing.kind == "SnowBrazier" and Gadgets.lights(try, layout, thing)
 			end
+			if row.act == "Cake" then -- somebody gets to every candle
+				local foot, wide = examine(try, layout).foot, Furniture.List[Finds.main(row)].w
+				for i = 1, Candy.Candles do
+					local x, z = Candy.candle(secret.x - secret.outX * wide / 2, secret.z - secret.outZ * wide / 2, wide, i)
+					local near = false
+					for dx = -6, 6, 2 do
+						for dz = -6, 6, 2 do
+							near = near or foot[point(layout, x + dx, z + dz)] ~= nil
+						end
+					end
+					lit = lit and near
+				end
+			end
 			if lit and fine(try, layout, before, secret) then
 				local litter = {}
 				for _, one in plan.litter do
@@ -450,7 +473,7 @@ function Secrets.add(plan: any, layout: any, finds: { string }?, seed: number): 
 			continue
 		end
 		local random, before = Finds.dice(id .. "Place", seed), examine(plan, layout)
-		local secret = if row.act == "Dig" or row.act == "Aurora" then bury(random, plan, layout, row, before, taken)
+		local secret = if row.act == "Dig" or row.act == "Aurora" or row.act == "Geyser" then bury(random, plan, layout, row, before, taken)
 			elseif row.act == "Lift" then press(random, plan, layout, row, before, taken)
 			elseif plan.pieces then zone(random, plan, layout, row, before, taken)
 			else chamber(random, plan, layout, row, before, taken)

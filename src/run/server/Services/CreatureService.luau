@@ -628,6 +628,25 @@ function CreatureService.Dunk(hunter: any, x: number, z: number, seconds: number
 	Brain.become(mind, scene.now, if mind.kind then "Rest" else "Stunned")
 end
 
+-- One that Hunters() gave is carried along by a river: it goes where the water takes it and does nothing meanwhile.
+function CreatureService.Carry(hunter: any, x: number, z: number)
+	if not scene then
+		return
+	end
+	local mind = hunter.mind
+	Brain.stop(mind)
+	mind.x, mind.z = x, z
+	mind.pinned = math.max(mind.pinned or 0, scene.now + 0.3)
+end
+
+-- One that Hunters() gave is stuck where it stands, such as in caramel.
+function CreatureService.Stick(hunter: any, seconds: number)
+	if scene then
+		hunter.mind.pinned = math.max(hunter.mind.pinned or 0, scene.now + seconds)
+		Brain.stop(hunter.mind)
+	end
+end
+
 -- Where the thing to catch is, while nobody has it.
 function CreatureService.Loose(): (number?, number?)
 	if scene and not scene.caught then
@@ -868,7 +887,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 				speed = (before.speed + math.min(pace, 30)) / 2 -- one lag spike is not a sprint
 			end
 			last[player] = { x = x, z = z, at = clock, speed = speed }
-			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?), big = Ailments.seen(player:GetAttribute("HeadSize") or 1), lookX = lookX, lookZ = lookZ, high = high(player, root), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil,
+			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?) * (if (player:GetAttribute("Rush") or 0) > workspace:GetServerTimeNow() then 2 else 1), big = Ailments.seen(player:GetAttribute("HeadSize") or 1), lookX = lookX, lookZ = lookZ, high = high(player, root), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil,
 				holds = player:GetAttribute("Carrying") ~= nil or StorageService.Held(player) ~= nil or nil })
 		else
 			last[player] = nil

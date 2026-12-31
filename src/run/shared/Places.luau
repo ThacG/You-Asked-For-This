@@ -21,6 +21,8 @@ Places.List = {
 	Museum = { only = "Lasers", count = 6, apart = 44, share = 0.6, low = 1.7, blink = 3.2, on = 1.7, reach = 0.7, hurts = 8, loud = 130, again = 4, off = 16, rest = 34, whale = 30, flat = 7 }, -- whale: what it does to whoever stands under it. flat: how long a hunter stays down
 	-- Four doors and one lift that never goes where it is told. The numbers of the lift and the rooms are in shared/Lift and shared/Guests.
 	Hotel = { only = "Lift" },
+	-- Sticky and bouncy. The numbers of the river, jelly, caramel and sweets are in shared/Candy. least: gumball machines
+	Candyland = { only = "Sugar", least = 4, rest = 1 },
 	-- Get in, and it fires you over the walls to another one. high: the top of the way. squash: whoever stands this close to where you land is stunned.
 	Circus = { only = "Cannons", least = 6, apart = 40, fuse = 1.2, flight = 2.3, high = 40, rest = 9, squash = 7, stun = 5, loud = 70, spin = 0.32 },
 	-- Throws what you hold to the capsule doors. It lands loudly.

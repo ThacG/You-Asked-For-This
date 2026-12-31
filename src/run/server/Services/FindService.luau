@@ -9,9 +9,11 @@ local RunService = game:GetService("RunService")
 
 local Access = require(script.Parent.Parent.DepthAccess)
 local Body = require(script.Parent.Parent.Body)
+local Candy = require(game:GetService("ReplicatedStorage").Run.Candy)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
 local Finds = require(ReplicatedStorage.Run.Finds)
+local Furniture = require(ReplicatedStorage.Run.Furniture)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local ShopDress = require(script.Parent.Parent.Maps.ShopDress)
@@ -29,7 +31,7 @@ FindService.Target = nil :: (() -> Vector3?)? -- set by ContractService: where t
 
 type Item = {
 	row: Finds.Find, act: { [string]: any }, at: any, part: BasePart, prompt: ProximityPrompt?, home: Instance?, stand: CFrame,
-	used: number, readyAt: number, met: boolean, gone: boolean, had: { [number]: boolean }, warm: number?, player: Player?, playing: number?,
+	used: number, readyAt: number, met: boolean, gone: boolean, had: { [number]: boolean }, warm: number?, cake: Candy.Cake?, candles: { BasePart }?, lifted: { [Player]: number }?, player: Player?, playing: number?,
 }
 type Scene = { map: any, ctx: any, reward: number, random: Random, items: { Item }, lookAt: number, seeUntil: number, hushUntil: number, hush: number }
 local scene: Scene?
@@ -48,6 +50,12 @@ local function close(item: Item)
 		item.prompt.Enabled = false
 	end
 	item.part:SetAttribute("Gone", true)
+	for _, candle in item.candles or {} do
+		local prompt = candle:FindFirstChildOfClass("ProximityPrompt")
+		if prompt then
+			prompt.Enabled = false
+		end
+	end
 end
 
 local function did(item: Item) -- clients show it once for every count
@@ -98,6 +106,88 @@ function acts.Feast(_, item, player)
 		did(item)
 	elseif player then
 		StateService.Tell(player, "FindFull")
+	end
+end
+
+-- Eight candles around the cake, each with a prompt of its own. All of them out within the time, and it opens.
+local function relit(item: Item)
+	for _, candle in item.candles :: { BasePart } do
+		candle:SetAttribute("Out", nil)
+		local prompt = candle:FindFirstChildOfClass("ProximityPrompt")
+		if prompt then
+			prompt.Enabled = true
+		end
+	end
+end
+
+function acts.Candle(now, item, player)
+	local cake = item.cake :: Candy.Cake
+	if item.gone or not player then
+		return
+	end
+	local root, which, near = Body.root(player), nil :: number?, math.huge
+	for i, candle in item.candles :: { BasePart } do -- the one they stand at
+		local far = if root then (root.Position - candle.Position).Magnitude else math.huge
+		if far < near and not cake.out[i] then
+			which, near = i, far
+		end
+	end
+	if not which or near > 12 then
+		return
+	end
+	if Candy.relight(cake, workspace:GetServerTimeNow()) then
+		relit(item)
+	end
+	local first = cake.since == nil
+	local done = Candy.blow(cake, which, workspace:GetServerTimeNow())
+	local candle = (item.candles :: { BasePart })[which]
+	candle:SetAttribute("Out", true)
+	local prompt = candle:FindFirstChildOfClass("ProximityPrompt")
+	if prompt then
+		prompt.Enabled = false
+	end
+	if done then
+		item.part:SetAttribute("Open", true)
+		StateService.Tell(player, "CakeOpen")
+		acts.Chest(now, item)
+	elseif first then
+		StateService.Tell(player, "CakeLit")
+	end
+end
+
+local function candles(now: Scene, item: Item)
+	local row = Furniture.List[item.row.main :: string]
+	item.cake, item.candles = Candy.cake(), {}
+	for i = 1, Candy.Candles do
+		local candle = Instance.new("Part")
+		candle.Name, candle.Size, candle.Color = "Candle", Vector3.new(0.8, 2.4, 0.8), Color3.fromHex("FFF3D0")
+		candle.Anchored, candle.CanCollide, candle.CanTouch, candle.CanQuery = true, false, false, false
+		local cx, cz = item.at.x - item.at.outX * row.w / 2, item.at.z - item.at.outZ * row.d / 2 -- the middle of the cake
+		local px, pz = Candy.candle(cx, cz, row.w, i)
+		candle.CFrame = now.map.place(Vector3.new(px, 3, pz))
+		CollectionService:AddTag(candle, "CandyCandle") -- clients give it its flame
+		candle.Parent = now.map.folder
+		local prompt = World.prompt(now.ctx, candle, "Candle", "Blow", 0.3, function(player)
+			if scene == now then
+				acts.Candle(now, item, player)
+			end
+		end)
+		prompt.MaxActivationDistance, prompt.RequiresLineOfSight = 9, false
+		table.insert(item.candles :: { BasePart }, candle)
+	end
+end
+
+-- Whoever stands in the lemonade goes up. Their client throws them, and lets them glide.
+local function spring(item: Item, clock: number)
+	local lifted = item.lifted or {}
+	item.lifted = lifted
+	for _, player in Players:GetPlayers() do
+		local root = Body.root(player)
+		if root and clock >= (lifted[player] or 0) and Vector3.new(root.Position.X - item.part.Position.X, 0, root.Position.Z - item.part.Position.Z).Magnitude <= Candy.Spring.reach and math.abs(root.Position.Y - item.part.Position.Y) < 8 then
+			lifted[player] = clock + Candy.Spring.rest
+			player:SetAttribute("Geyser", clock)
+			did(item)
+		end
 	end
 end
 
@@ -286,6 +376,9 @@ function FindService.Load(map: any, sheet: any)
 		CollectionService:AddTag(part, "Find")
 		part.Parent = map.folder
 		table.insert(now.items, item)
+		if row.act == "Cake" then
+			candles(now, item)
+		end
 	end
 	scene = now
 end
@@ -298,6 +391,16 @@ end
 
 function FindService.Step(clock: number)
 	local now = scene
+	if now and now.ctx.open then
+		for _, item in now.items do
+			if item.row.act == "Geyser" then -- often, or somebody runs across it unnoticed
+				spring(item, clock)
+			elseif item.cake and not item.gone and Candy.relight(item.cake, clock) then
+				relit(item)
+				everybody("CakeRelit")
+			end
+		end
+	end
 	if not now or not now.ctx.open or clock < now.lookAt then
 		return
 	end
