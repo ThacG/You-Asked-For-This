@@ -31,6 +31,7 @@ local Trades = require(game:GetService("ReplicatedStorage").Run.Trades)
 
 local NerveService = require(script.Parent.NerveService)
 local Ailments = require(game:GetService("ReplicatedStorage").Run.Ailments)
+local DepthPieces = require(game:GetService("ReplicatedStorage").Run.DepthPieces)
 local CreatureService = {}
 CreatureService.Trouble = 0
 CreatureService.Alert = nil :: ((number) -> ())?
@@ -210,7 +211,7 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	return new.prey.model
 end
 
--- Warm lamps come with a snowman, in rooms well apart and away from the capsule. A stand-in until it has a model. They go with the map.
+-- Warm lamps come with a snowman, in rooms well apart and away from the capsule. They go with the map.
 local function lamps(now: Scene, rooms: { Grid.Point }, seed: number): { any }
 	local folder = Instance.new("Folder")
 	folder.Name = "HeatLamps"
@@ -246,6 +247,12 @@ local function lamps(now: Scene, rooms: { Grid.Point }, seed: number): { any }
 		ring.Anchored, ring.CanCollide, ring.CanTouch, ring.CanQuery = true, false, false, false
 		ring.CFrame = CFrame.new(at.X, floor + 0.08, at.Z) * CFrame.Angles(0, 0, math.pi / 2)
 		part.Parent, ring.Parent = folder, folder
+		if DepthPieces.has("HeatLamp") then
+			part.Transparency = 1
+			local lamp = DepthPieces.make("HeatLamp", Vector3.new(1, 1, 1), part.Color)
+			lamp.CFrame = CFrame.new(at.X, floor + 0.5, at.Z)
+			lamp.Parent = folder
+		end
 	end
 	folder.Parent = now.map.folder
 	now.lamps = folder

@@ -149,12 +149,21 @@ local function show(now: Scene, item: Item)
 		end
 		return
 	elseif post.done then -- eaten, built in, brought aboard or seen through
+		if kind == "Pinata" and DepthPieces.has("TaskPinataOpen") then -- what is left of it stays hanging there
+			local rest = DepthPieces.make("TaskPinataOpen", item.body.Size, item.body.Color)
+			rest.CFrame = item.body.CFrame
+			rest.Parent = now.map.folder
+		end
 		item.thing:Destroy()
 		return
 	end
 	if post.kind == "End" then -- a column of light stands on a lit end
 		local column = item.body:FindFirstChild("Column")
 		item.body.Color = Color3.fromHex(if post.lit then "65F5BE" else "8B93A3")
+		local lens = item.body:FindFirstChild("RainbowLens") :: BasePart?
+		if lens then
+			lens.Material, lens.Color = if post.lit then Enum.Material.Neon else Enum.Material.Glass, item.body.Color
+		end
 		if post.lit and not column then
 			local light = Instance.new("Part")
 			light.Name, light.Size = "Column", Vector3.new(1.6, 16, 1.6)
@@ -229,7 +238,7 @@ local function build(now: Scene, post: Rules.Post, name: string, size: number)
 		thing, own, high = body, true, LootArt.height(snack) / 2
 	elseif PIECES[kind] then
 		local row = PIECES[kind]
-		body = DepthPieces.make("Task" .. kind, row[1], Color3.fromHex(row[2]))
+		body = DepthPieces.make("Task" .. kind, row[1], Color3.fromHex(row[2]), post.id)
 		thing, own, high = body, true, row[1].Y / 2
 	end
 	local item: Item = { post = post, thing = thing, body = body, prompt = nil, own = own, high = high, look = look, shown = "" }
