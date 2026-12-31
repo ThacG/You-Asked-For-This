@@ -164,7 +164,7 @@ return {
 	Teacher = { -- stand-in until it has a model
 		rig = "Person", pace = 1.1, joints = PERSON, order = LIMBS, plain = figure("E3A982", "6D4FD6", "2A313B"),
 		style = { warn = 0.7, arms = -0.2, bend = -0.4, hunch = 0.04, loll = 0.04, limp = 0, lunge = 1, stride = 0.6, cast = "Point" },
-		sounds = { Spot = { "ProblemWhistle", 0.7, 130 }, Attack = { "CallBell", 0.8, 110 }, Idle = { "WizardMumble", 0.25, 50 }, Step = { "ClownStep", 0.14, 34 } },
+		sounds = { Spot = { "WizardMumble", 0.7, 90 }, Attack = { "TeacherWhistle", 0.8, 130 }, Idle = { "WizardMumble", 0.25, 50 }, Step = { "ClownStep", 0.14, 34 } },
 	},
 	Scarecrow = { -- stand-in until it has a model. The crows are drawn by CreatureController.
 		rig = "Person", pace = 0.9, joints = PERSON, order = LIMBS, plain = figure("C8A15A", "7A4B2A", "22346B"),

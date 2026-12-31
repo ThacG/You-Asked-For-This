@@ -138,6 +138,7 @@ local function bonds()
 				if sign then
 					sign:Destroy()
 				end
+				Sfx.at(root.Position, "TagYou", 0.8, 60)
 				local gui = Instance.new("BillboardGui")
 				gui.Name, gui.Size, gui.StudsOffset, gui.LightInfluence = "ItSign", UDim2.fromScale(3, 1.4), Vector3.new(0, 4.6, 0), 0
 				local label = Instance.new("TextLabel")

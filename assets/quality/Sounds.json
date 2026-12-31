@@ -1447,6 +1447,40 @@
    "faults": []
   }
  },
+ "DoorKnock": {
+  "kind": "sound",
+  "words": "knocking on a door",
+  "brief": "two polite knocks on a door",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "0f1e335b6420",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "0f1e335b6420",
+   "listened": false,
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.0,
+    "body": 8.0,
+    "shape": 9.0,
+    "clean": 9.0
+   },
+   "good": "Two distinct impacts roughly 280 ms apart create a convincing polite knocking rhythm. Both have a substantial hollow body and a natural-looking decay.",
+   "improve": "Soften the initial transient by 2 dB and make the second knock 1.5 dB quieter with a slightly different resonance. This should help distinguish knuckles on wood from heavier impacts.",
+   "redo": ""
+  }
+ },
  "DoubleGiggle": {
   "kind": "sound",
   "brief": "the doppelganger gives itself away: a friendly human chuckle that turns slightly wrong at the end, funny and not scary. Tells: this is not your friend",
@@ -2249,11 +2283,11 @@
   ],
   "heard": {
    "on": "2026-12-31",
-   "stamp": "dd904f6e594e",
+   "stamp": "165df2c80b11",
    "marks": {
-    "recognise": 8,
+    "recognise": 9.5,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5
    },
    "faults": []
@@ -2261,19 +2295,19 @@
   "judge": {
    "by": "Codex",
    "on": "2026-12-31",
-   "stamp": "dd904f6e594e",
+   "stamp": "165df2c80b11",
    "listened": false,
-   "mark": 5.0,
+   "mark": 8.0,
    "marks": {
-    "recognise": 4.0,
-    "mood": 4.0,
-    "body": 6.0,
-    "shape": 7.0,
-    "clean": 7.0
+    "recognise": 7.0,
+    "mood": 8.0,
+    "body": 8.0,
+    "shape": 8.0,
+    "clean": 9.0
    },
-   "good": "The three-second duration and successive swells provide a useful framework for a thinking cue.",
-   "improve": "Reduce the coarse low-mid texture around 150–500 Hz by 6 dB. Introduce three soft, rounded magical pulses at roughly 0.3, 1.3 and 2.4 s with gently rising pitch and a delicate sparkling tail. Leave the final decision to the bell.",
-   "redo": "Three-second friendly magical thinking sound for a whimsical enchanted gravestone considering a trade, warm rounded hollow resonance, three curious gently rising glassy pulses with thoughtful pauses, subtle fairy dust shimmer, playful suspense and an unresolved soft ending, no growling, electrical buzzing or horror textures."
+   "good": "Three progressively rising magical pulses establish a clear countdown. The sustained harmonic layers connect the pulses and build anticipation.",
+   "improve": "Shorten the release so the whole cue finishes around 3.2 seconds. Add a quiet hollow stone resonance at 160–240 Hz beneath each pulse, 10 dB below the main chord, and a delicate glass shimmer on the third pulse.",
+   "redo": "A friendly enchanted gravestone considering a trade for three seconds, three gently ascending magical pulses one second apart, hollow stone resonance, warm mysterious harmonics, delicate suspended glass sparkles, playful uncertainty building toward a decision, short clean fading tail."
   }
  },
  "GravityOff": {
@@ -5073,6 +5107,40 @@
    ]
   }
  },
+ "TagYou": {
+  "kind": "sound",
+  "words": "a short happy jingle",
+  "brief": "a cheeky three-note jingle, you are tagged",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "f7fde3c13647",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "f7fde3c13647",
+   "listened": false,
+   "mark": 8.0,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.0,
+    "body": 7.0,
+    "shape": 9.0,
+    "clean": 9.0
+   },
+   "good": "The three clearly separated pitches and upward turn on the last note give this a readable, cheeky notification shape. The final note has room to ring out.",
+   "improve": "Add a quiet 25 ms wooden or rubbery attack to each note, about 12 dB below the whistle. Give the final note a slightly stronger pitch scoop to emphasize the teasing gesture.",
+   "redo": ""
+  }
+ },
  "Tape": {
   "kind": "sound",
   "brief": "a strip of sticky tape pulled from a dispenser",
@@ -5109,6 +5177,42 @@
     "clean": 9.5
    },
    "faults": []
+  }
+ },
+ "TeacherWhistle": {
+  "kind": "sound",
+  "words": "a referee whistle",
+  "brief": "a short strict sports whistle",
+  "kin": [],
+  "heard": {
+   "on": "2026-12-31",
+   "stamp": "3c21722da1be",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 80%, not like a referee whistle"
+   ]
+  },
+  "judge": {
+   "by": "Codex",
+   "on": "2026-12-31",
+   "stamp": "3c21722da1be",
+   "listened": false,
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.0,
+    "body": 7.0,
+    "shape": 9.0,
+    "clean": 9.0
+   },
+   "good": "The concentrated 3.02 kHz tone, rapid amplitude fluctuations and decisive stop fit a short authoritative sports whistle. The duration is well suited to a teacher getting attention.",
+   "improve": "For extra realism, add a faint secondary whistle resonance around 3.3–3.6 kHz at 12 dB below the main tone and a brief breath attack. Preserve the abrupt release and existing duration.",
+   "redo": ""
   }
  },
  "ThingCaught": {

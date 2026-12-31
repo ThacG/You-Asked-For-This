@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
-| [Sounds](#sounds) | 228 | 8.7 | 216 | 7 | 0 |
+| [Sounds](#sounds) | 231 | 8.9 | 220 | 0 | 11 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
 | [Concept art](#concept-art) | 91 | 9.0 | 91 | 0 | 0 |
 
@@ -33,15 +33,8 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak |
 | ---: | --- | --- |
-| **3** | Shop Power Cut (sounds) | Codex: Lower the opening impact by 8 dB and shorten its boom to 200 ms. Add a steady electrical buzz before the failure, then five distinct relay clacks and fluorescent sputters spaced 250–550 ms apart. Remove a layer of hum with each shutdown until the room falls silent. |
-| **4** | Scorpion Nest (sounds) | Codex: Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz. |
-| **5** | Grave Thinks (sounds) | Codex: Reduce the coarse low-mid texture around 150–500 Hz by 6 dB. Introduce three soft, rounded magical pulses at roughly 0.3, 1.3 and 2.4 s with gently rising pitch and a delicate sparkling tail. Leave the final decision to the bell. |
-| **5** | Penguin Honk (sounds) | Codex: Remove 280 ms of leading silence. Lower the main call by four semitones, add a rough nasal throat layer 8 dB underneath and give the second note more presence. The smooth harmonics suggest a cartoon cackle. |
 | **5.5** | City (places) | good skyline and shop fronts, but it is made of square rooms and not of streets, and the towers are boxes |
 | **5.5** | Castle (places) | good stone and torch light, but a castle in name only: square yards, no gate, no keep, no height |
-| **5.6** | Room (sounds) | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. |
-| **5.8** | Room Graveyard (sounds) | Codex: Raise the wind bed by 8 dB and lower the call by 4 dB. Replace the sustained howl-like contour with two rounded owl hoots around 350–500 Hz, separated by 400 ms. Introduce gentle wind movement throughout. |
-| **5.8** | Sand Pour Loop (sounds) | Codex: Reduce the sharp crinkling peaks by 4–6 dB and narrow the level swings to about 3 dB. Add a continuous softer stream of grains striking stone around 500 Hz–3 kHz, occasional individual pebble ticks and a quiet 0.5-second stone-room reflection. Crossfade the loop over 400 ms. |
 
 ## Places
 
@@ -550,33 +543,36 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **3** | Shop Power Cut | Codex: Lower the opening impact by 8 dB and shorten its boom to 200 ms. Add a steady electrical buzz before the failure, then five distinct relay clacks and fluorescent sputters spaced 250–550 ms apart. Remove a layer of hum with each shutdown until the room falls silent. | Codex |
-| **4** | Scorpion Nest | Codex: Reduce the sustained hiss by 8 dB. Replace the regular pulses with several overlapping streams of irregular 10–40 ms claw taps, brittle shell clicks and gritty scrapes. Add quieter shell collisions around 700–1500 Hz. | Codex |
-| **5** | Grave Thinks | Codex: Reduce the coarse low-mid texture around 150–500 Hz by 6 dB. Introduce three soft, rounded magical pulses at roughly 0.3, 1.3 and 2.4 s with gently rising pitch and a delicate sparkling tail. Leave the final decision to the bell. | Codex |
-| **5** | Penguin Honk | Codex: Remove 280 ms of leading silence. Lower the main call by four semitones, add a rough nasal throat layer 8 dB underneath and give the second note more presence. The smooth harmonics suggest a cartoon cackle. | Codex |
-| **5.6** | Room | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. | Codex |
-| **5.8** | Room Graveyard | Codex: Raise the wind bed by 8 dB and lower the call by 4 dB. Replace the sustained howl-like contour with two rounded owl hoots around 350–500 Hz, separated by 400 ms. Introduce gentle wind movement throughout. | Codex |
-| **5.8** | Sand Pour Loop | Codex: Reduce the sharp crinkling peaks by 4–6 dB and narrow the level swings to about 3 dB. Add a continuous softer stream of grains striking stone around 500 Hz–3 kHz, occasional individual pebble ticks and a quiet 0.5-second stone-room reflection. Crossfade the loop over 400 ms. | Codex |
-| **6** | Dust Trickle | Codex: Lower the continuous 6–12 kHz hiss by 5 dB. Add irregular grain impacts around 1–4 kHz and several tiny pebble ticks, keeping the trickle active until 1.65 s before a short fade. | Codex |
-| **6** | Goose Hiss | Codex: Reduce the initial sub-100 Hz thump by 8–10 dB. Add a 15–30 ms hard beak clack and a low, raspy avian throat sound underneath the hiss at about −8 dB relative to it. Give the airflow a more aggressive initial attack and slightly uneven pressure. | Codex |
-| **6** | Goose Honk | Codex: Each group currently has three pronounced pulses. Merge them into two unmistakable sustained honks of roughly 350 and 500 ms with a 180 ms gap. Add a deep throaty resonance around 180–300 Hz, preserve a piercing nasal edge around 1–2 kHz and make the second honk 2 dB louder. | Codex |
-| **6.4** | Alien Chatter | Codex: Break up the cackling quality with two or three contrasting consonants and a short breath between phrases. Add a subtly detuned throat resonance 12 dB below the voice for creepiness. Allow 80–120 ms for the final syllable to decay. | Codex |
-| **6.8** | Room Cavern | Codex: Reduce the prominent burst around 9.7 s by 6 dB. Add distinct water drops with 0.8–1.5 s cavern reflections and a gently moving 100–300 Hz air layer. Crossfade the loop over 500 ms. | Codex |
+| **–** | Alien Chatter | not heard yet | Codex |
+| **–** | Dust Trickle | not heard yet | Codex |
+| **–** | Goose Hiss | not heard yet | Codex |
+| **–** | Goose Honk | not heard yet | Codex |
+| **–** | Penguin Honk | not heard yet | Codex |
+| **–** | Room | not heard yet | Codex |
+| **–** | Room Cavern | not heard yet | Codex |
+| **–** | Room Graveyard | not heard yet | Codex |
+| **–** | Sand Pour Loop | not heard yet | Codex |
+| **–** | Scorpion Nest | not heard yet | Codex |
+| **–** | Shop Power Cut | not heard yet | Codex |
 
-<details><summary>216 sounds that are good enough</summary>
+<details><summary>220 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **8** | Dinosaur Roar 2 | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Grave Bell | Codex: The single strong onset, distinct sustained partials and smooth decay provide a clear decision cue with room for pitch variation. | Codex |
+| **8** | Grave Thinks | Codex: Three progressively rising magical pulses establish a clear countdown. The sustained harmonic layers connect the pulses and build anticipation. | Codex |
 | **8** | Lift Bell | Codex: The distinct strike and two-second shimmering decay suit a hotel lift. The sustained metallic partials give it a convincing bell structure. | Codex |
 | **8** | Monkey Scream | sounds like a crocodile hissing 86%, not like a monkey screaming | computer |
 | **8** | Problem Whistle | sounds like a monkey screaming 71%, not like a referee whistle | computer |
 | **8** | Surprise Rumble | sounds like metal crashing 88%, not like a building rumbling and shaking | computer |
+| **8** | Tag You | Codex: The three clearly separated pitches and upward turn on the last note give this a readable, cheeky notification shape. The final note has room to ring out. | Codex |
+| **8** | Teacher Whistle | Codex: The concentrated 3.02 kHz tone, rapid amplitude fluctuations and decisive stop fit a short authoritative sports whistle. The duration is well suited to a teacher getting attention. | Codex |
 | **8** | Zombie Step | sounds like a drum hit 84%, not like a dragging footstep | computer |
 | **8.2** | Guest Cough | Codex: The two uneven cough gestures and restricted upper frequencies strongly support a person behind a closed door. The low-frequency emphasis helps establish the obstruction. | Codex |
 | **8.4** | Ceiling Creak | Codex: Several sharply separated fractures build into a denser burst before fading quickly. The short envelope suits an immediate warning. | Codex |
 | **8.4** | Clown Jingle | too quiet, 0.18 of 1 at its loudest | computer |
+| **8.4** | Door Knock | Codex: Two distinct impacts roughly 280 ms apart create a convincing polite knocking rhythm. Both have a substantial hollow body and a natural-looking decay. | Codex |
 | **8.4** | Snake Hiss | too quiet, 0.19 of 1 at its loudest | computer |
 | **8.4** | Stone Fall | Codex: The concentrated initial impact and progressively separated debris transients give the event convincing weight and a clear aftermath. | Codex |
 | **8.5** | Bear Roar |  | computer |
