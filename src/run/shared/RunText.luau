@@ -290,6 +290,7 @@ RunText.Notices = {
 	Slipped = { "WHOOPS", "Banana peel. Sneak over it, or let a hunter find it.", "danger" },
 	Flushed = { "FLUSHED", "Now it has to fill up. Grab it, quick!", "warn" },
 	TooHot = { "TOO HOT", "Let a teammate hold it, or put it down until your hands cool.", "danger" },
+	CrownTurn = { "NOT YOU AGAIN", "Somebody else has to wear the crown first. Alone, wait a moment.", "info" },
 	StillHot = { "OW, STILL HOT", "Your hands need a moment.", "info" },
 	Spicy = { "SPICY", "Do not run right behind it.", "danger" },
 	Layer = { "ONLY A LAYER", "You got the outside. Grab the rest.", "warn" },

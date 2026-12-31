@@ -30,7 +30,7 @@ local CreatureController = {}
 type Piece = { part: BasePart, joint: string, offset: CFrame, size: Vector3 }
 type Pose = { [string]: number } -- angles in radians, distances in studs
 type Reach = { low: Vector3, size: Vector3, trunk: number, turn: CFrame }
-type Animal = { gold: { [BasePart]: Color3 }?,
+type Animal = { gold: { [BasePart]: Color3 }?, dim: boolean?, wide: number?,
 	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
 	haul: BasePart?, hauls: string?, -- what it stole
@@ -815,7 +815,8 @@ local function draw(animal: Animal, dt: number)
 	local function world(at: CFrame): CFrame
 		return feet * (at.Rotation + at.Position * Vector3.new(wide, tall, wide) * scale)
 	end
-	local resize = math.abs(tall - animal.tall) > 0.004 or scale ~= animal.scale
+	local resize = math.abs(tall - animal.tall) > 0.004 or scale ~= animal.scale or wide ~= (animal.wide or wide)
+	animal.wide = wide
 	if resize then
 		for _, piece in animal.pieces do
 			piece.part.Size = piece.size * Vector3.new(wide, tall, wide) * scale / animal.first
@@ -832,9 +833,15 @@ local function draw(animal: Animal, dt: number)
 			Fx.Step(feet.Position, 0.35)
 		end
 	end
+	local dim = animal.model:GetAttribute("Dim") == true -- a star that went out
+	if dim then
+		fade = 1
+	end
+	local fades = rig ~= nil or unseen or dim or animal.dim == true
+	animal.dim = dim
 	for _, piece in animal.pieces do
 		piece.part.CFrame = world(placed[piece.joint] * piece.offset)
-		if rig or unseen then
+		if fades then
 			local clear = if hidden and hidden[piece.joint] then 1 else fade
 			if piece.part.LocalTransparencyModifier ~= clear then
 				piece.part.LocalTransparencyModifier = clear

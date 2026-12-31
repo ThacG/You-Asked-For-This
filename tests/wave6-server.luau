@@ -109,9 +109,10 @@ return function(theatre: any): string
 	go(24, ann)
 	check("nothing for 25 seconds", said("Lucky") == 0)
 	go(2, ann)
-	check("then the whole crew is told one surprise", said("Ann Lucky") == 1 and said("Ben Lucky") == 1)
+	check("then there is one surprise", said("Ann Lucky") == 1)
 	go(128, ann)
 	check("six surprises, half good", said("Ann Lucky") == 6 and said("Ann LuckySweets") == 1 and said("Ann LuckyHop") == 1 and said("Ann LuckyGlue") == 1)
+	check("whoever nothing happened to is not told", said("Ben LuckyHop") == 0 and said("Ben LuckyGlue") == 0 and said("Ben LuckyCall") == 1)
 	go(1, nil, "Aboard")
 	check("it opens once at the capsule", said("Ann LuckyOpen") == 1 and Tricks.Bonus() > 0 and Tricks.Bonus() <= 0.15)
 	carry("LuckyBlock")
@@ -120,9 +121,11 @@ return function(theatre: any): string
 	carry("Umbrella")
 	check("nobody but the carrier opens it", not Tricks.Toggle(ann))
 	go(0.2, ann)
+	check("closed it is slim", model:GetAttribute("Build") < 0.5)
 	check("closed, a meteor gets through", not Tricks.Shades(ann, "Meteor"))
 	check("the carrier opens it", Tricks.Toggle(ann) and not Tricks.Toggle(ben))
 	go(0.2, ann)
+	check("open it is wide", model:GetAttribute("Build") == 1)
 	check("open: slow fall", ann:GetAttribute("Glide") == true and not ben:GetAttribute("Glide"))
 	check("and nothing from above gets through", Tricks.Shades(ann, "Meteor") and Tricks.Shades(ann, "Rubble") and not Tricks.Shades(ann, "Grabbed") and not Tricks.Shades(ben, "Meteor"))
 	go(12, ann)
@@ -138,10 +141,26 @@ return function(theatre: any): string
 	go(0.2, nil)
 	check("no king on the floor", not ann:GetAttribute("King"))
 	check("the other one takes it", Tricks.Lift(ben) and not Tricks.Lift(ann))
+	check("and is told why", Tricks.Why(ann) == "CrownTurn" and Tricks.Why(ben) == "StillHot")
+	local mate = ben.Character:FindFirstChildOfClass("Humanoid")
+	local well = mate.Health
+	mate.Health = 0
+	go(7, nil)
+	check("with the mate down, the last king may again", Tricks.Lift(ann))
+	mate.Health = well
 	go(1, ben)
 	check("and then the first may again", Tricks.Lift(ann) == false and ben:GetAttribute("King") == true)
 	Tricks.Unload()
 	check("nothing of it is left behind", not ben:GetAttribute("King") and not ann:GetAttribute("Glide"))
+
+	local plain = map.plan
+	map.plan = { loot = { { x = 0, z = 60 }, { x = 90, z = 60 } } } :: any
+	carry("Star")
+	go(400, nil)
+	check("a star that goes out is dark on every screen", said("Ann StarOut") >= 1 and said("Ann StarFell") >= 1)
+	check("and its body on the server never shows", model.PrimaryPart.Transparency ~= 0 or model.PrimaryPart.Transparency == nil)
+	Tricks.Unload()
+	map.plan = plain
 
 	-- The three problems.
 	local state = here.make("Configuration", "RunState", here.replicated)
@@ -204,6 +223,11 @@ return function(theatre: any): string
 	local reds = said("Ann RedHonk")
 	check("moving in red is honked at, once in each red", reds >= 1 and reds <= 3 and #pins == reds)
 	check("standing still is not", said("Ben RedHonk") == 0)
+	table.clear(told)
+	ann:SetAttribute("Current", V.new(1, 0, 0))
+	pass(45)
+	check("nor whoever a river carries", said("Ann RedHonk") == 0)
+	ann:SetAttribute("Current", nil)
 	ann.Character.PrimaryPart.AssemblyLinearVelocity = V.zero
 	Trouble.Unload()
 

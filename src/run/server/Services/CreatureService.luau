@@ -1243,7 +1243,7 @@ local function think(now: Scene, animal: Animal)
 	if mind.kind and mind.kind.own == "Rat" then
 		local prizes = {}
 		for _, one in StorageService.Lying() do
-			if not CapsuleService.Contains(one.position) then
+			if not CapsuleService.Contains(one.position) and not StorageService.Weight(one.id) then -- the weights of a lock stay
 				local x, z = toMap(one.position)
 				table.insert(prizes, { id = one.id, x = x, z = z, heavy = one.heavy })
 			end
@@ -1439,10 +1439,6 @@ local function step(now: Scene)
 		if grown and hunter.mind.kind and hunter.mind.kind.rolls and math.abs((hunter.model:GetAttribute("Scale") :: number) - hunter.scale * grown) > 0.02 then
 			hunter.model:SetAttribute("Scale", hunter.scale * grown)
 		end
-		if helpless then
-			hunter.mind.paw = nil
-			continue
-		end
 		if hunter.sack then
 			if NerveService.Down(hunter) or hunter.struck then
 				empty(now, hunter)
@@ -1451,6 +1447,10 @@ local function step(now: Scene)
 			end
 		end
 		hunter.struck = nil
+		if helpless then
+			hunter.mind.paw = nil
+			continue
+		end
 		local before = hunter.mind.mode
 		if now.now >= hunter.thinkAt then
 			hunter.thinkAt = now.now + THINK

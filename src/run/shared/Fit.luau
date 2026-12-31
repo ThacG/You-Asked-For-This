@@ -160,7 +160,7 @@ Fit.Rows = {
 		Gold = {},
 		Dance = { clash = { "Freeze" } },
 		Lag = { clash = { "Swap" } },
-		TrafficLight = { clash = { "Freeze", "Dance" } }, -- one of them says stop at a time
+		TrafficLight = { clash = { "Freeze", "Dance", "Slippery", "Wind", "Lava", "Meteors", "Backwards" } }, -- one of them says stop at a time, and standing still has to be possible
 		Sneeze = {},
 	},
 } :: Rows

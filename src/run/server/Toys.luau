@@ -386,11 +386,11 @@ end
 
 -- "Fall": it has sat on this head long enough.
 function Toys.reign(state: Crown, dt: number, holder: any?, clock: number): string?
-	if holder ~= state.king then
-		state.king, state.held = holder, 0
-	end
-	if not holder then
+	if not holder then -- a short pause on the floor does not start the time again
+		state.held = math.max(0, state.held - dt)
 		return nil
+	elseif holder ~= state.king then
+		state.king, state.held = holder, 0
 	end
 	state.held += dt
 	if state.held >= Tricks.List.Crown.reigns then

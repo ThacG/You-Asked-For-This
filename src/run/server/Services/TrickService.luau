@@ -129,6 +129,12 @@ function TrickService.Unload()
 	job = nil
 end
 
+-- An umbrella is slim until it is open. Clients draw the width from Build.
+local function spread(model: Model, open_: boolean)
+	model:SetAttribute("Open", open_)
+	model:SetAttribute("Build", if open_ then 1 else 0.35)
+end
+
 function TrickService.Load(map: any, target: string, model: Model, seed: number, depth: number)
 	TrickService.Unload()
 	local row = Tricks.List[target]
@@ -139,6 +145,7 @@ function TrickService.Load(map: any, target: string, model: Model, seed: number,
 	CreatureService.Greedy = row.trick == "Eats"
 	CreatureService.Peace = if row.trick == "Calm" then row.near else 0
 	if row.trick == "Brolly" then
+		spread(model, false)
 		local prompt = Instance.new("ProximityPrompt")
 		prompt.Name, prompt.ActionText, prompt.ObjectText, prompt.KeyboardKeyCode = "Brolly", "Open or close", "Umbrella", Enum.KeyCode.F
 		prompt.GamepadKeyCode, prompt.RequiresLineOfSight, prompt.Enabled = Enum.KeyCode.ButtonY, false, false
@@ -160,7 +167,7 @@ function TrickService.Toggle(player: Player): boolean
 	if not Toys.toggle(state :: Toys.Brolly, workspace:GetServerTimeNow()) then
 		return false
 	end
-	now.model:SetAttribute("Open", (state :: Toys.Brolly).open)
+	spread(now.model, (state :: Toys.Brolly).open)
 	return true
 end
 
@@ -178,7 +185,17 @@ function TrickService.Allowed(player: Player): boolean
 	elseif now.star and now.star.out then
 		return false
 	end
-	return not now.crown or Toys.crowns(now.crown, player, #Players:GetPlayers() - 1, workspace:GetServerTimeNow())
+	local others = 0
+	for _, other in Players:GetPlayers() do -- a teammate who is down cannot take a turn
+		local humanoid = if other ~= player then Body.humanoid(other) else nil
+		others += if humanoid and humanoid.Health > 0 then 1 else 0
+	end
+	return not now.crown or Toys.crowns(now.crown, player, others, workspace:GetServerTimeNow())
+end
+
+-- What to say to whoever may not lift it again yet.
+function TrickService.Why(player: Player): string
+	return if job and job.crown and not TrickService.Allowed(player) then "CrownTurn" else "StillHot"
 end
 
 -- What it does while it is free. at: where it is. began: this is the first moment of a new mood.
@@ -823,24 +840,31 @@ local function mine(now: Job, player: Player?, why: string)
 	end
 end
 
-local lucky: { [string]: (Job, number, Player?, Vector3) -> () } = {}
+-- Each one gives back whom it happened to. Nothing means everybody noticed it.
+local lucky: { [string]: (Job, number, Player?, Vector3) -> { Player }? } = {}
 function lucky.Sweets(now, _, _, at)
 	local x, z = toMap(at)
+	local felt = {}
 	for _, near in outside(x, z) do
 		local humanoid = Body.humanoid(near.player)
 		if humanoid and humanoid.Health > 0 and near.far <= now.row.reach then
 			humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + now.row.heals)
+			table.insert(felt, near.player)
 		end
 	end
+	return felt
 end
 function lucky.Light(now, clock, _, at)
 	local x, z = toMap(at)
+	local felt = {}
 	for _, near in outside(x, z) do
 		if near.far <= now.row.reach * 2 and TrickService.Light then
 			now.lit[near.player] = clock + now.row.light
 			TrickService.Light(near.player, true)
+			table.insert(felt, near.player)
 		end
 	end
+	return felt
 end
 function lucky.Door(now, _, _, at)
 	local x, z = toMap(at)
@@ -849,19 +873,23 @@ function lucky.Door(now, _, _, at)
 	if Giant.safe(wx, wz, now.row.breach) then
 		SmashService.Breach(wx, wz, now.row.breach)
 	end
+	return nil
 end
 function lucky.Hop(_, _, holder, _)
 	if holder and TrickService.Drop then
 		TrickService.Drop(holder)
 	end
+	return { holder :: Player }
 end
 function lucky.Call(now, _, _, at)
 	CreatureService.Noise("Clatter", at, now.row.loud)
+	return nil
 end
 function lucky.Glue(now, clock, holder, _)
 	if holder then
 		holder:SetAttribute("SlowUntil", clock + now.row.slow)
 	end
+	return { holder :: Player }
 end
 
 -- The lucky block answers once it has been picked up for the first time, in arms or on the floor.
@@ -884,8 +912,9 @@ function always.Lucky(now, clock)
 	end
 	local effect = table.remove(mine_.bag) :: string
 	now.model:SetAttribute("Lucky", effect)
-	lucky[effect](now, clock, holder, (now.model.PrimaryPart :: BasePart).Position)
-	mine(now, nil, "Lucky" .. effect)
+	for _, one in lucky[effect](now, clock, holder, (now.model.PrimaryPart :: BasePart).Position) or Players:GetPlayers() do
+		StateService.Tell(one, "Lucky" .. effect)
+	end
 end
 
 -- At the capsule it opens. Only ever a little on top of the pay, never anything taken away.
@@ -905,7 +934,7 @@ function always.Brolly(now, clock)
 	local holder = now.carrier
 	if not holder then
 		(state :: Toys.Brolly).open = false
-		now.model:SetAttribute("Open", false)
+		spread(now.model, false)
 	end
 	local open_ = holder ~= nil and (state :: Toys.Brolly).open
 	for _, player in Players:GetPlayers() do
@@ -942,11 +971,7 @@ function always.Brolly(now, clock)
 end
 
 local function shows(now: Job, seen: boolean)
-	for _, part in now.model:GetDescendants() do
-		if part:IsA("BasePart") then
-			part.Transparency = if seen then 0 else 1
-		end
-	end
+	now.model:SetAttribute("Dim", if seen then nil else true) -- the server only has an unseen body, clients draw the star
 	local prompt = (now.model.PrimaryPart :: BasePart):FindFirstChild("Catch") :: ProximityPrompt?
 	if prompt then
 		prompt.Enabled = seen

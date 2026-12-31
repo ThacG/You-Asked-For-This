@@ -699,7 +699,7 @@ function ContractService.Catch(player: Player): boolean
 			StateService.Tell(other, "JobDone")
 		end
 	elseif not TrickService.Lift(player) then
-		StateService.Tell(player, "StillHot")
+		StateService.Tell(player, TrickService.Why(player))
 		return false
 	end
 	place(player)

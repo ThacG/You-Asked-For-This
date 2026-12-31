@@ -51,6 +51,34 @@ local function outside(): { { player: Player, root: BasePart } }
 	return list
 end
 
+local CARRIED = { "Current", "Surf" }
+local STUCK = { "Swallowed", "Frozen", "Flight", "Detention", "Pawed", "Whirled", "Bubble", "Hidden", "Sheltered", "Pillowed", "Ride" }
+local function loose(player: Player): (Model?, BasePart?)
+	local root, humanoid = Body.root(player), Body.humanoid(player)
+	if not root or not humanoid or humanoid.Health <= 0 or humanoid.Sit == true or root.Anchored then
+		return nil, nil
+	end
+	for _, name in STUCK do
+		if player:GetAttribute(name) then
+			return nil, nil
+		end
+	end
+	return player.Character, root
+end
+
+-- How fast somebody walks on their own account. Currents, surfboards, bubbles and whatever carries them do not count.
+local function strides(one: { player: Player, root: BasePart }): number
+	if not loose(one.player) then
+		return 0
+	end
+	for _, name in CARRIED do
+		if one.player:GetAttribute(name) then
+			return 0
+		end
+	end
+	return (one.root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
+end
+
 local function toMap(position: Vector3): (number, number)
 	local at = CapsuleService.Threshold:PointToObjectSpace(position)
 	return -at.X, at.Z
@@ -176,8 +204,7 @@ function acts.Freeze(now, _, _, first)
 		table.clear(now.caught)
 	end
 	for _, one in outside() do
-		local pace = (one.root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
-		if pace > Problems.Move and not now.caught[one.player] and not (Body.humanoid(one.player) :: Humanoid).Sit then
+		if strides(one) > Problems.Move and not now.caught[one.player] then
 			now.caught[one.player] = true
 			CreatureService.Noise("Clatter", one.root.Position, Problems.Shout)
 			if ProblemService.Hit then
@@ -727,20 +754,6 @@ function acts.Dance(now, clock, index, first)
 end
 
 -- Whoever is held, carried, sitting or hidden stays where they are.
-local STUCK = { "Swallowed", "Frozen", "Flight", "Detention", "Pawed", "Whirled", "Bubble", "Hidden", "Sheltered", "Pillowed", "Ride" }
-local function loose(player: Player): (Model?, BasePart?)
-	local root, humanoid = Body.root(player), Body.humanoid(player)
-	if not root or not humanoid or humanoid.Health <= 0 or humanoid.Sit == true or root.Anchored then
-		return nil, nil
-	end
-	for _, name in STUCK do
-		if player:GetAttribute(name) then
-			return nil, nil
-		end
-	end
-	return player.Character, root
-end
-
 function steady.Lag(_, clock)
 	for _, player in Players:GetPlayers() do
 		local character, root = loose(player)
@@ -801,7 +814,7 @@ function acts.TrafficLight(now, clock, index, first)
 	end
 	for _, one in outside() do
 		local velocity = one.root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)
-		if honked[one.player] ~= index and velocity.Magnitude > Problems.Move and not one.player:GetAttribute("Ride") then
+		if honked[one.player] ~= index and strides(one) > Problems.Move then
 			honked[one.player] = index
 			CreatureService.Noise("Song", one.root.Position, Problems.Red.honk)
 			StateService.Tell(one.player, "Slipped", velocity.Unit)

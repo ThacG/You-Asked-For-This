@@ -227,6 +227,11 @@ return function(Layout: any, creatures: any, shared: any): string
 			end
 		end
 		check("30 seconds on one head", fell and math.abs(fell - 30) < 0.5)
+		local sly, falls_ = Toys.crown(), 0
+		for i = 1, 3000 do -- 29 seconds on the head, one on the floor
+			falls_ += if Toys.reign(sly, 0.1, if i % 300 < 290 then "Ann" else nil, i / 10) == "Fall" then 1 else 0
+		end
+		check("a short pause on the floor does not cheat it", falls_ >= 8)
 		check("then another head", not Toys.crowns(crown, "Ann", 3, fell :: number + 60) and Toys.crowns(crown, "Ben", 3, fell :: number))
 		check("alone after a rest", not Toys.crowns(crown, "Ann", 0, fell :: number + 1) and Toys.crowns(crown, "Ann", 0, fell :: number + 7))
 		for word, id in { luckyblock = "LuckyBlock", mysterybox = "LuckyBlock", surprise = "LuckyBlock", umbrella = "Umbrella", parasol = "Umbrella", parachute = "Umbrella", star = "Star", shootingstar = "Star", wish = "Star", sun = "Star", crown = "Crown", king = "Crown", queen = "Crown", princess = "Crown" } do
