@@ -6,6 +6,7 @@ Nerve.Loss = {
 	Trip = 18,
 	Furniture = 24,
 	Taxi = 38,
+	Tractor = 38,
 	Gate = 22,
 	Cannon = 36,
 	Catapult = 32,

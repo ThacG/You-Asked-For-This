@@ -12,6 +12,8 @@ here = os.path.dirname(os.path.abspath(__file__))
 PLACES = ("desert", "beach", "farm", "graveyard", "forest")
 TOWN = os.path.join(here, "blender", "city", "town.json")
 HOMES = ("Diner", "LaunderetteHouse")                       # people walk in, so the planner has to see their walls
+NAMES = {"farm": {"StoneWell": "FarmWell"}}                 # the castle has a well of that name, and pieces are found by name. stage.py uses this too
+SQUARE = ("RedBarn",)
 
 
 def town(name, row):
@@ -33,7 +35,8 @@ for path in [f for p in PLACES for f in (os.path.join(here, "blender", "shop", p
     if os.path.exists(path):
         for name, row in json.load(open(path, encoding="utf-8")).items():
             if not name.startswith("_"):
-                rows.setdefault(name, town(name, row) if path == TOWN else row)
+                name = NAMES.get(os.path.basename(path)[:-5], {}).get(name, name)
+                rows.setdefault(name, town(name, row) if path == TOWN else {**row, "square": True} if name in SQUARE else row)
 
 number = lambda v: ("%.2f" % v).rstrip("0").rstrip(".").replace("-0", "-0") or "0"
 lines = []

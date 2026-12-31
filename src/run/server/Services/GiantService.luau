@@ -83,7 +83,7 @@ local function people(now: Scene, clock: number): { Giant.Person }
 		if player:GetAttribute("Carrying") == now.sheet.spec.target then
 			loud = math.max(loud, CRYING)
 		end
-		table.insert(list, { id = player.UserId, x = x, z = z, vx = vx, vz = vz, loud = loud * echo, open = SmashService.Open(x, z) })
+		table.insert(list, { id = player.UserId, x = x, z = z, vx = vx, vz = vz, loud = loud * echo, open = SmashService.Open(x, z) and not SmashService.Covered(x, z) })
 	end
 	return list
 end

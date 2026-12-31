@@ -1,9 +1,10 @@
 --!strict
 -- The floor of a generated shop as points 2 studs apart: where a body can stand, what blocks a view, and how to get somewhere.
 -- Pure rules in map space, so a chase can be played out in a test without parts or players.
+local Corn = require(script.Parent.Parent.Open.Corn)
 local Grid = {}
 
-export type Floor = { blocked: { boolean }, tall: { boolean }, low: { boolean }, step: number, side: number, half: number }
+export type Floor = { corn: Corn.Corn?, blocked: { boolean }, tall: { boolean }, low: { boolean }, step: number, side: number, half: number }
 export type Point = { x: number, z: number }
 export type Danger = { x: number, z: number, near: number } -- paths go around it, within this many studs
 export type Search = { cost: { [number]: number }, from: { [number]: number }, reached: { number } }
@@ -14,7 +15,7 @@ local TALL, LOW = 6, 3 -- a shelf this high hides someone standing, a counter th
 function Grid.new(Layout: any, plan: any, body: number): Floor
 	return {
 		blocked = Layout.blocked(plan, body), tall = Layout.blocked(plan, 0, TALL), low = Layout.blocked(plan, 0, LOW),
-		step = Layout.Step, side = Layout.Side, half = Layout.Half,
+		step = Layout.Step, side = Layout.Side, half = Layout.Half, corn = plan.corn, -- the same one for everybody, so what is flat is flat for all
 	}
 end
 
@@ -99,8 +100,16 @@ local function beside(floor: Floor, map: { boolean }, at: Point): Point
 	return best
 end
 
+-- Corn between two points, or around one of them. Close by it hides nobody, see Corn.
+function Grid.hidden(floor: Floor, a: Point, b: Point): boolean
+	return floor.corn ~= nil and Corn.hides(floor.corn, a.x, a.z, b.x, b.z)
+end
+
 -- Is there a line of sight from a to b? Someone who crouches is hidden by lower things too.
 function Grid.sees(floor: Floor, a: Point, b: Point, crouched: boolean?): boolean
+	if Grid.hidden(floor, a, b) then
+		return false
+	end
 	local map = if crouched then floor.low else floor.tall
 	local from, to = beside(floor, map, a), beside(floor, map, b)
 	return line(floor, map, 0.5, from.x, from.z, to.x, to.z)

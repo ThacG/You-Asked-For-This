@@ -15,7 +15,7 @@ local Giant = require(script.Parent.Parent.Creatures.Giant)
 local shots: { any } = {}
 local states: { [Model]: Nerve.State } = {}
 local ctx: any
-local causes = { City = "Taxi", Prison = "Gate", Circus = "Cannon", Castle = "Catapult", Museum = "Laser", Forest = "Fire" } :: { [string]: string }
+local causes = { City = "Taxi", Prison = "Gate", Circus = "Cannon", Castle = "Catapult", Museum = "Laser", Forest = "Fire", Farm = "Tractor" } :: { [string]: string }
 
 function Service.Load(context: any)
 	ctx = context

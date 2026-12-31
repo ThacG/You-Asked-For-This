@@ -181,6 +181,17 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 			end
 		end
 		return picked
+	elseif only == "Tractor" then -- cans of fuel. They lie on the ground and belong to no thing
+		local list, foot = {}, layout.walk(plan, layout.Body.Player)
+		for _, spot in plan.tractor.cans do
+			for _, way in { { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } } do
+				if reach(layout, foot, spot.x + way[1] * STAND, spot.z + way[2] * STAND) then
+					table.insert(list, { kind = "Can", x = spot.x, z = spot.z, outX = way[1], outZ = way[2], room = spot.room })
+					break
+				end
+			end
+		end
+		return list
 	elseif only == "Lasers" then
 		return spread(walls(plan, layout, layout.walk(plan, layout.Body.Player), "Fuse"), random, row.count, row.apart)
 	elseif only == "Calls" or only == "Passages" then

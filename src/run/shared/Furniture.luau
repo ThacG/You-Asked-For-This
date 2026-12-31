@@ -97,6 +97,7 @@ Furniture.Glows = {
 	CaveTicketHut = { "FFC98A", 20, 1 }, CaveWorkLamp = { "FFD9A0", 26, 1.4 }, CaveSignpost = { "FFC98A", 14, 0.8 }, MintMushrooms = { "5FFFC4", 16, 1 }, GiantMushroom = { "5FFFC4", 24, 1.3 },
 	CrystalCluster = { "B79CFF", 14, 0.9 }, CrystalGiant = { "B79CFF", 24, 1.2 }, LakeWater = { "3FD0D0", 16, 0.6 },
 	GraveLantern = { "FFB765", 24, 1.3 }, OfferingStone = { "6FF0C0", 12, 0.9 }, Chapel = { "FFC27A", 30, 1 },
+	RailFenceLantern = { "FFB765", 20, 1.1, 5 }, RedBarn = { "FFC27A", 34, 1.1, 12 }, ChickenCoop = { "FFC98A", 14, 0.7, 4, 5 },
 	LanternPost = { "FFC56B", 12, 0.8 }, MushroomRing = { "7CF5C4", 10, 0.6 },
 	DesertTent = { "FFC98A", 20, 1.1 }, MarketStallDesert = { "FFC98A", 18, 0.9 }, MarketStallBlue = { "FFC98A", 18, 0.9 }, PlaneFront = { "FFB870", 26, 1.2 }, PlaneTail = { "FFB870", 20, 0.9 },
 	StationConsole = { "5FD0FF", 14, 0.8 }, HoloTable = { "5FD0FF", 18, 1 }, Reactor = { "6FFFC8", 28, 1.6 }, PlantRack = { "B07CFF", 18, 1 }, CryoPod = { "A8ECFF", 12, 0.7 },

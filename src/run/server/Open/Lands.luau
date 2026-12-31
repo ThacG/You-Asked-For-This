@@ -8,6 +8,7 @@
 --   litter    only looks, nobody can touch it, with odds. thick: how many in a square
 --   houses    safe rooms, each a real building of one square with one narrow door
 --   town      streets and blocks instead of zones, see Town
+--   corn      the zones called Corn and Maze grow it, see Corn, and a tractor is parked somewhere
 --   edge      what the land ends in: dunes that rise all around, rocks on some stretches of them, and foot, what lies along the rest.
 --             rocks: how much of the edge they take. reach: how far they go out
 local Lands = {}
@@ -21,7 +22,7 @@ export type Land = {
 	rest: string, -- the zone that takes whatever is left over
 	spread: { { kind: string, count: number, least: number, apart: number, square: boolean? } }, -- what the place is about, evenly over all of it
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
-	rows: number?, stream: boolean?, town: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
+	rows: number?, stream: boolean?, town: boolean?, corn: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
 	lamp: string?, -- the colour of windows and lanterns, where it is night
 }
@@ -139,6 +140,30 @@ Lands.List = {
 		litter = { HeatherPatch = 3, FallenLeaves = 4, DryGrass = 3 }, thick = 6, dense = { 1.7, 1.2 },
 		edge = { "GraveHillA", "GraveHillB" }, foot = { "CypressTree", "BareTree", "GraveFence", "CypressTree", "GraveObelisk" }, rocks = 0.34, reach = 20,
 		ground = { swell = 2.4, long = 115, ripple = 0.1, wave = 8 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
+	-- A warm evening. Half of it is corn, and something walks through the corn next to you.
+	Farm = {
+		id = "Farm", corn = true, lamp = "F0A24A", wide = 8, deep = 8, bites = { 3, 5 }, landmark = "Barn", rest = "Corn",
+		houses = { "FarmHouse", "FeedStore" }, homes = { 3, 4 }, spread = {},
+		zones = {
+			Entrance = { name = "FARM GATE", w = 3, h = 1, count = { 1, 1 }, fill = 0.4, clutter = { HayBale = 1, WoodCart = 1 } },
+			Barn = { name = "THE RED BARN", w = 2, h = 2, count = { 1, 1 }, fill = 0, sets = { { { "RedBarn", 0, 6, 0 }, { "GrainSilo", -20, -27, 0 } } } },
+			Maze = { name = "CORN MAZE", w = 2, h = 2, count = { 2, 3 }, fill = 0 },
+			Orchard = { name = "THE ORCHARD", w = 2, h = 1, count = { 1, 1 }, fill = 0.2, sets = { { { "AppleTree", -20, 0, 0 }, { "AppleTree", 14, 0, 0 } } } },
+			Pumpkins = { name = "PUMPKIN PATCH", w = 2, h = 1, count = { 1, 1 }, fill = 0.7, sets = { { { "StrawScarecrow", 0, 0, 0 }, { "PumpkinPatch", -11, 0, 0 }, { "PumpkinPatch", 11, 0, 90 }, { "PumpkinPatch", -28, 3, 0 }, { "PumpkinPatch", 28, -3, 90 } } }, clutter = { PumpkinPatch = 1 } },
+			Hay = { name = "THE HAY FIELD", w = 2, h = 1, count = { 1, 1 }, fill = 0.8, sets = { { { "BigHayBale", -13, 0, 0 }, { "BigHayBale", 13, 0, 90 } } }, cover = { BigHayBale = 1 }, clutter = { HayBale = 3, WoodCart = 1 } },
+			Pigs = { name = "THE PIG PEN", w = 1, h = 1, count = { 1, 1 }, fill = 0.4, sets = { { { "PigTrough", 0, 0, 0 }, { "RailFence", 0, -9, 0 }, { "RailFence", 0, 9, 0 }, { "RailFenceLantern", 12, 0, 90 } } }, clutter = { SupplySacks = 1 } },
+			Coops = { name = "THE CHICKEN YARD", w = 1, h = 1, count = { 1, 1 }, fill = 0.3, sets = { { { "ChickenCoop", -4, -7, 0 }, { "FarmWell", 6, 9, 0 } } }, clutter = { SupplySacks = 1 } },
+			Pump = { name = "THE WIND PUMP", w = 1, h = 1, count = { 1, 1 }, fill = 0.2, sets = { { { "WindMill", -9, -2, 0 }, { "WaterTank", 5, 3, 0 } } } },
+			Office = { name = "FIELD OFFICE", w = 1, h = 1, count = { 1, 1 }, fill = 0.4, sets = { { { "MossOffice", 0, 0, 0 } } }, cover = { BigHayBale = 1 }, clutter = { HayBale = 1 } },
+			Meadow = { name = "THE MEADOW", w = 1, h = 1, count = { 5, 7 } },
+			Corn = { name = "THE CORN", w = 1, h = 1, count = { 0, 0 }, fill = 0.25, cover = { StrawScarecrow = 2, RailFence = 1 }, clutter = { PumpkinPatch = 1, SupplySacks = 1 } },
+		},
+		cover = { AppleTree = 3, BigHayBale = 3, RailFence = 2, RailFenceLantern = 1, StrawScarecrow = 1 },
+		clutter = { HayBale = 4, PumpkinPatch = 3, SupplySacks = 2, WoodCart = 1 },
+		litter = { DryGrass = 1 }, thick = 4, dense = { 1.5, 1 },
+		edge = { "FarmHillA", "FarmHillB" }, foot = { "AppleTree", "RailFence", "CornBlock", "CornBlock" }, rocks = 0.5, reach = 20,
+		ground = { swell = 2, long = 130, ripple = 0.08, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
 	-- Dusk in a friendly old town without brakes. Its streets and houses are planned in Town, only the courtyards are filled from here.
 	City = {

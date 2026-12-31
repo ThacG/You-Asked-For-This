@@ -182,7 +182,7 @@ for id in load(`{SERVER}/Open/Lands.luau`).List do
 	end
 end
 
-for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" }, ["-e"] = { "Cavern", "Graveyard" } } :: { [string]: { string } } do
+for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" }, ["-e"] = { "Cavern", "Graveyard", "Farm" } } :: { [string]: { string } } do
 	SUITES[`places{part}`] = function() -- in parts, so that they can run side by side
 		local function of(id: string): any
 			return if load(`{SERVER}/Open/Lands.luau`).List[id] then load(field).of(id) else load(maze).of(id)
@@ -273,7 +273,7 @@ end
 SUITES.finds = function()
 	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze))
 end
-for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard" } do -- the plans with everything rare in them
+for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard", "Farm" } do -- the plans with everything rare in them
 	SUITES[`finds-{string.lower(place)}`] = function()
 		return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { place })
 	end
@@ -749,6 +749,9 @@ SUITES.travel = function() -- with pretend time, so the waiting between two tele
 end
 later("city", function(test)
 	return test(node(RUN), node(SERVER), load(field))
+end)
+later("farm", function(test)
+	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
 later("trades", function(test)
 	return test(node(RUN), theatre, node("src/common/shared").Items)

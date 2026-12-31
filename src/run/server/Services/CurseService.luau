@@ -203,7 +203,8 @@ function CurseService.Struck(player: Player, why: string)
 	elseif why == "Abducted" then
 		local spot = ProblemService.Elsewhere(root.Position)
 		if spot and not CapsuleService.Home(root.Position) then
-			(player.Character :: Model):PivotTo(CFrame.new(spot.X, root.Position.Y + 0.2 + Floor.at(spot) - Floor.at(root.Position), spot.Z) * root.CFrame.Rotation)
+			Body.unseat(player.Character :: Model)
+			;(player.Character :: Model):PivotTo(CFrame.new(spot.X, root.Position.Y + 0.2 + Floor.at(spot) - Floor.at(root.Position), spot.Z) * root.CFrame.Rotation)
 			root.AssemblyLinearVelocity = Vector3.zero
 		end
 	elseif why == "Swallowed" then
@@ -214,6 +215,7 @@ function CurseService.Struck(player: Player, why: string)
 				CurseService.Drop(player)
 			end
 			mind.full = true
+			Body.unseat(player.Character :: Model)
 			bellies[player] = { mind = mind, model = model, over = now + Kinds.Belly.lasts, wriggles = 0, at = 0 }
 			root.Anchored = true
 			player:SetAttribute("Wriggles", 0)
@@ -228,6 +230,7 @@ function CurseService.Struck(player: Player, why: string)
 		if humanoid and not iced[player] and now - (thawed[player] or 0) > Kinds.Ice.after then
 			iced[player] = { over = now + Kinds.Ice.lasts, jump = humanoid.JumpHeight }
 			humanoid.JumpHeight = 0
+			Body.unseat(player.Character :: Model)
 			player:SetAttribute("Frozen", now + Kinds.Ice.lasts)
 		end
 	end

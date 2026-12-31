@@ -24,7 +24,7 @@ local FindService = {}
 FindService.Target = nil :: (() -> Vector3?)? -- set by ContractService: where the objective is
 
 type Item = {
-	row: Finds.Find, act: { [string]: any }, at: any, part: BasePart, prompt: ProximityPrompt, home: Instance?, stand: CFrame,
+	row: Finds.Find, act: { [string]: any }, at: any, part: BasePart, prompt: ProximityPrompt?, home: Instance?, stand: CFrame,
 	used: number, readyAt: number, met: boolean, gone: boolean, had: { [number]: boolean },
 }
 type Scene = { map: any, ctx: any, reward: number, random: Random, items: { Item }, lookAt: number, seeUntil: number, hushUntil: number, hush: number }
@@ -39,7 +39,10 @@ local function everybody(reason: string)
 end
 
 local function close(item: Item)
-	item.gone, item.prompt.Enabled = true, false
+	item.gone = true
+	if item.prompt then
+		item.prompt.Enabled = false
+	end
 	item.part:SetAttribute("Gone", true)
 end
 
@@ -132,7 +135,10 @@ local function pause(item: Item, clock: number)
 	if item.used >= item.act.uses then
 		close(item)
 	else
-		item.readyAt, item.prompt.Enabled = clock + item.act.rest, false
+		item.readyAt = clock + item.act.rest
+		if item.prompt then
+			item.prompt.Enabled = false
+		end
 		item.part:SetAttribute("Rest", item.readyAt)
 	end
 end
@@ -206,12 +212,12 @@ function FindService.Load(map: any, sheet: any)
 		part.CFrame = map.place(Vector3.new(at.x + at.outX * 0.6, if at.thing then 3 else 0.4, at.z + at.outZ * 0.6))
 		part:SetAttribute("Find", at.id)
 		local item: Item
-		local prompt = World.prompt(now.ctx, part, row.name, act.action, act.hold, function(player)
+		local prompt = if act.action then World.prompt(now.ctx, part, row.name, act.action, act.hold, function(player)
 			if scene == now and not item.gone and workspace:GetServerTimeNow() >= item.readyAt then
 				acts[row.act](now, item, player)
 			end
-		end)
-		if row.act == "Dig" then
+		end) else nil
+		if prompt and row.act == "Dig" then
 			prompt.ObjectText, prompt.MaxActivationDistance = "Something shiny", 6
 		end
 		item = {
@@ -245,7 +251,7 @@ function FindService.Step(clock: number)
 				close(item)
 			end
 		end
-		if not item.gone and not item.prompt.Enabled and clock >= item.readyAt then
+		if not item.gone and item.prompt and not item.prompt.Enabled and clock >= item.readyAt then
 			item.prompt.Enabled = true
 			item.part:SetAttribute("Rest", nil)
 		end

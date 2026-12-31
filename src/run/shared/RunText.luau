@@ -254,6 +254,14 @@ RunText.Notices = {
 	TradeUp = { "GOOD DEAL", "%s. One rarity better.", "good" },
 	TradeSame = { "FAIR ENOUGH", "%s. Just as good as yours.", "info" },
 	Fare = { "DIRECT HIT", "It did not look left and right.", "good" },
+	TractorDrive = { "KEEP ROLLING", "It drives by itself. You only steer.", "info" },
+	TractorEmpty = { "OUT OF FUEL", "Look for a yellow can. It holds 40 seconds.", "warn" },
+	TractorFull = { "FILLED UP", "40 more seconds of very loud driving.", "good" },
+	TractorCan = { "SMELLS LIKE WORK", "Take the can to the tractor.", "info" },
+	TractorOneCan = { "ONE CAN EACH", "Head office counts your arms.", "info" },
+	TractorArms = { "BOTH ARMS FULL", "The driver needs two hands. Take the trailer.", "info" },
+	TractorSpill = { "STILL FULL", "Drive a little first, then fill it up.", "info" },
+	TractorLost = { "ON FOOT AGAIN", "The can is back where it was.", "info" },
 	Rang = { "IT RINGS FAR AWAY", "In %s. Whatever listens goes there now.", "good" },
 	Blocked = { "SOMEBODY IS IN THE WAY", "Head office cares about fingers.", "info" },
 	Jammed = { "RIGHT ON THE HEAD", "It is stunned, and the gate is jammed.", "good" },
@@ -451,6 +459,7 @@ RunText.PlaceTips = {
 	Desert = { "Dig where a spade stands. Or do not.", "Digging is loud. Listen while you dig.", "Storm coming? Hide in a safe building.", "A storm uncovers new things to dig up.", "The pyramid has a door. Push the golden hand.", "Crooked stones on a bridge? Step over them." },
 	Cavern = { "The ceiling listens. Sneak, and it sleeps.", "Three bars full? Something comes loose.", "Stones fall on whoever was loudest.", "Dust and a ring on the floor? Step aside.", "A loud hunter gets the stone instead of you." },
 	Graveyard = { "Lay loot on a stone with a mint candle.", "A grave trades once and never gives less.", "The bell after a trade wakes the neighbours.", "Heavy loot does not fit on the stone." },
+	Farm = { "Corn hides you. It hides them just as well.", "The tractor seats four. Everything hears it.", "Out of fuel? Three yellow cans lie about.", "Tractors do not brake for monsters.", "Flat corn stays flat. Mow with care." },
 	Forest = { "Light a campfire. Hunters stay away from it.", "A fire burns for 20 seconds. Stay close to it.", "Fire does not stop what they throw.", "Take the bridge. The stream slows you down." },
 } :: { [string]: { string } }
 

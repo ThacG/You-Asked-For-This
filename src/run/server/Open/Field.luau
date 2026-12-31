@@ -6,6 +6,7 @@
 --   litter   only looks. border: what stands around the land. homes: the safe buildings
 local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
 local Places = require(game:GetService("ReplicatedStorage").Run.Places)
+local Corn = require(script.Parent.Corn)
 local Ground = require(script.Parent.Ground)
 local Lands = require(script.Parent.Lands)
 local Maze = require(script.Parent.Parent.Backrooms.Maze)
@@ -13,7 +14,8 @@ local Town = require(script.Parent.Town)
 
 export type Rect = Maze.Rect
 export type Piece = { kind: string, room: number, x: number, z: number, turn: number, things: { number }, scale: number? }
-export type Plan = Maze.Plan & { wading: ((number, number) -> boolean)?, shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }?, town: Town.Town?, scenery: { any }?, pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
+export type Tractor = { x: number, z: number, turn: number, cans: { any } } -- where it is parked, and where its fuel lies
+export type Plan = Maze.Plan & { corn: Corn.Corn?, tractor: Tractor?, wading: ((number, number) -> boolean)?, shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }?, town: Town.Town?, scenery: { any }?, pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
 
 local Field = { distance = Ground.distance, Bank = Ground.Bank } :: any
 local CELL, GRID, HALF, STEP, SIDE = Maze.Cell, Maze.Grid, Maze.Half, Maze.Step, Maze.Side
@@ -70,7 +72,7 @@ function Field.boxes(kind: string, x: number, z: number, angle: number): { Box }
 	local list: { Box } = {}
 	for _, solid in if row.block then { row.block } else row.solids or { { 0, row.h / 2, 0, row.w, row.h, row.d } } do
 		local sx, sy, sz, w, h, d = solid[1], solid[2], solid[3], solid[4], solid[5], solid[6]
-		if sy - h / 2 >= Field.Overhead then
+		if sy - h / 2 >= Field.Overhead or sy + h / 2 < 0.3 then -- and a floor is there to be walked on
 			continue
 		end
 		local across, along = if straight then 1 else math.max(1, math.ceil(w / 5)), if straight then 1 else math.max(1, math.ceil(d / 5))
@@ -250,6 +252,10 @@ local function zones(random: Random, land: Lands.Land, board: Board): { any }?
 		for _, home in homes do
 			apart = apart and math.max(math.abs(home.c - c), math.abs(home.r - r)) >= 3
 		end
+		local barn = board.rooms[2]
+		if land.corn and c >= barn.c - 1 and c <= barn.c + barn.w and r >= barn.r - 1 and r <= barn.r + barn.h then
+			continue -- its hill comes down there
+		end
 		local ways = {}
 		for _, way in { { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } } do
 			if board.at[key(c + way[1], r + way[2])] ~= nil then
@@ -337,7 +343,7 @@ local function apart(a: Rect, b: Rect, gap: number): boolean
 	return math.abs(a.x - b.x) >= (a.w + b.w) / 2 + gap or math.abs(a.z - b.z) >= (a.d + b.d) / 2 + gap
 end
 
-type Yard = { nearby: { [number]: { number } }, things: { Maze.Thing }, pieces: { Piece }, host: { [number]: number } } -- host: the thing it leans against, or itself
+type Yard = { doors: { Rect }, nearby: { [number]: { number } }, things: { Maze.Thing }, pieces: { Piece }, host: { [number]: number } } -- host: the thing it leans against, or itself
 
 -- Index the clearance around each solid once. A proposed box only visits the cells it touches.
 local function span(x: number, w: number): (number, number)
@@ -345,9 +351,9 @@ local function span(x: number, w: number): (number, number)
 end
 
 local function furnish(random: Random, land: Lands.Land, board: Board, homes: { any }, walls: { Rect }): Yard?
-	local yard: Yard = { nearby = {}, things = {}, pieces = {}, host = {} }
-	local start: Rect = { x = 0, z = Field.Clear.d / 2, w = Field.Clear.w, d = Field.Clear.d }
 	local doors: { Rect } = {}
+	local yard: Yard = { doors = doors, nearby = {}, things = {}, pieces = {}, host = {} }
+	local start: Rect = { x = 0, z = Field.Clear.d / 2, w = Field.Clear.w, d = Field.Clear.d }
 	for _, home in homes do
 		table.insert(doors, { x = home.x + home.outX * 28, z = home.z + home.outZ * 28, w = if home.outX ~= 0 then 20 else 9, d = if home.outZ ~= 0 then 20 else 9 })
 	end
@@ -475,10 +481,16 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 					local there = board.at[key(math.floor((x + HALF) / CELL) + 1, math.floor(z / CELL) + 1)]
 					free = free and there ~= nil and there ~= false and there.wide
 				end
-				if free and try(spec.sets[1][1][1], room.box.x, room.box.z, turn * math.pi / 2, room.id) then
+				local mark, fits = #yard.things + 1, free
+				for _, one in spec.sets[1] do -- what belongs to it turns with it. u: along its front, v: out of its door
+					fits = fits and try(one[1], room.box.x + one[2] * outZ + one[3] * outX, room.box.z - one[2] * outX + one[3] * outZ, turn * math.pi / 2 + math.rad(one[4]), room.id, mark)
+				end
+				if fits then
 					table.insert(doors, { x = room.box.x + outX * 50, z = room.box.z + outZ * 50, w = if outX ~= 0 then 24 else 12, d = if outZ ~= 0 then 24 else 12 })
 					done = true
 					break
+				elseif #yard.things >= mark then
+					return nil -- half of it stands already
 				end
 			end
 		end
@@ -650,6 +662,16 @@ function Field.covered(plan: any): number
 			end
 		end
 	end
+	for i, block in if plan.corn then plan.corn.blocks else {} do
+		if not plan.corn.down[i] then
+			local reach = Field.Cover + Corn.Size / 2
+			for row = math.max(0, math.ceil((block.z - reach) / STEP)), math.min(SIDE - 1, math.floor((block.z + reach) / STEP)) do
+				for column = math.max(0, math.ceil((block.x - reach + HALF) / STEP)), math.min(SIDE - 1, math.floor((block.x + reach + HALF) / STEP)) do
+					near[row * SIDE + column + 1] = true
+				end
+			end
+		end
+	end
 	local all, good = 0, 0
 	for id, solid in walk do
 		if not solid then
@@ -705,6 +727,84 @@ function Field.onDeck(crossings: { any }, x: number, z: number): boolean
 	return false
 end
 
+-- Where the tractor waits: straight, on open ground, as close to the door of its barn as there is room for it and its trailer.
+Field.Rig = { w = 13, d = 38 }
+local function park(plan: any): Tractor?
+	local best: Tractor?, near = nil, math.huge
+	local start: Rect = { x = 0, z = 26, w = 60, d = 52 }
+	local barn = plan.rooms[2].box
+	for x = -HALF + 20, HALF - 20, 8 do
+		for z = 60, HALF * 2 - 20, 8 do
+			local far = math.sqrt((x - barn.x) ^ 2 + (z - barn.z) ^ 2)
+			if far >= near then
+				continue
+			end
+			for quarter = 0, 3 do
+				local box: Rect = if quarter % 2 == 0 then { x = x, z = z, w = Field.Rig.w, d = Field.Rig.d } else { x = x, z = z, w = Field.Rig.d, d = Field.Rig.w }
+				local clear = apart(box, start, 0)
+				for _, corner in { { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 }, { 0, 0 } } do
+					local cx, cz, inside = x + corner[1] * (box.w / 2 + 3), z + corner[2] * (box.d / 2 + 3), false
+					for _, room in plan.rooms do
+						inside = inside or (room.wide and math.abs(cx - room.box.x) <= room.box.w / 2 and math.abs(cz - room.box.z) <= room.box.d / 2)
+					end
+					clear = clear and inside
+				end
+				for _, list in if clear then { plan.things, plan.walls } else {} do
+					for _, other in list do
+						clear = clear and apart(box, other, 1.5)
+					end
+				end
+				for _, block in if clear then plan.corn.blocks else {} do
+					clear = clear and apart(box, { x = block.x, z = block.z, w = Corn.Size, d = Corn.Size }, 0)
+				end
+				-- And it can get away from there: nothing that stops it for a while ahead. Fences and corn do not.
+				local outX, outZ = math.round(math.sin(quarter * math.pi / 2)), math.round(math.cos(quarter * math.pi / 2))
+				local ahead: Rect = { x = x + outX * 44, z = z + outZ * 44, w = if outX ~= 0 then 52 else 12, d = if outZ ~= 0 then 52 else 12 }
+				clear = clear and apart(ahead, start, -12)
+				for _, wall in if clear then plan.walls else {} do
+					clear = clear and apart(ahead, wall, 0)
+				end
+				for _, thing in if clear then plan.things else {} do
+					clear = clear and (Furniture.List[thing.kind].class ~= "Fixed" or apart(ahead, thing, 0))
+				end
+				if clear then
+					best, near = { x = x, z = z, turn = quarter * math.pi / 2, cans = {} }, far
+					break
+				end
+			end
+		end
+	end
+	if best then -- the middle of the tractor is in front of the middle of the two
+		best.x, best.z = best.x + math.sin(best.turn) * 7.5, best.z + math.cos(best.turn) * 7.5
+	end
+	return best
+end
+
+-- Three of the places where loot would lie, far from the tractor and from each other.
+local function cans(plan: any, rig: Tractor): boolean
+	for _, apart_ in { 90, 70, 50 } do
+		local picked = { { x = rig.x, z = rig.z } } :: { any }
+		for _, spot in plan.loot do
+			local fine = #picked < 4
+			for _, other in picked do
+				fine = fine and (spot.x - other.x) ^ 2 + (spot.z - other.z) ^ 2 >= apart_ * apart_
+			end
+			if fine then
+				table.insert(picked, spot)
+			end
+		end
+		if #picked == 4 then
+			table.remove(picked, 1)
+			for _, spot in picked do
+				table.remove(plan.loot, table.find(plan.loot, spot))
+			end
+			rig.cans = picked
+			return true
+		end
+	end
+	return false
+end
+
 function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, string?)
 	local random = Random.new(seed * 64 + try)
 	local board = outline(random, land)
@@ -722,10 +822,30 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 		shore = board.shore, stream = board.stream, town = board.town, crossings = if board.stream then board.crossings else nil,
 		pieces = yard.pieces, border = border, homes = homes, land = land,
 	} :: any
+	if land.corn then
+		plan.corn = Corn.lay(random, board.rooms, yard.things, table.move(yard.doors, 1, #yard.doors, 2, { { x = 0, z = 26, w = 44, d = 52 } }))
+	end
 	local foot = walk(Maze.blocked(plan, Maze.Body.Player))
 	local why = Maze.populate(plan, random, foot)
 	if why then
 		return nil, why
+	end
+	if land.corn then
+		local rig = park(plan)
+		if not rig then
+			return nil, "nowhere to park"
+		end
+		plan.tractor = rig
+		for _, spots in { plan.loot, plan.hides, plan.food } do -- nothing lies under it
+			for i = #spots, 1, -1 do
+				if math.abs(spots[i].x - rig.x) < 21 and math.abs(spots[i].z - rig.z) < 21 then
+					table.remove(spots, i)
+				end
+			end
+		end
+		if #plan.hides < 6 or #plan.food < 4 or not cans(plan, rig) then
+			return nil, "no room for the fuel"
+		end
 	end
 	if board.stream or board.shore then
 		local function unsafe(spot: any): boolean
@@ -771,7 +891,13 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 	end
 	for _, piece in yard.pieces do
 		local row = Furniture.List[piece.kind]
-		if row.square then
+		if land.corn and math.max(row.w, row.d) >= 14 then
+			if piece.kind == "RedBarn" then -- on the highest hill, with the silo behind it. It comes first, see below
+				table.insert(flats, 2, { x = piece.x, z = piece.z, w = 66, d = 66, level = 6, soft = 38 })
+			elseif row.class == "Firm" then
+				table.insert(flats, { x = piece.x, z = piece.z, w = 14, d = 14, soft = 12 })
+			end
+		elseif row.square then
 			table.insert(flats, { x = piece.x, z = piece.z, w = 80, d = 80, soft = 16 })
 		elseif piece.kind == "RangerTower" then
 			table.insert(flats, { x = piece.x, z = piece.z, w = row.w, d = row.d, level = 6, soft = 31 })
@@ -783,6 +909,12 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 		elseif not board.shore and not board.stream and math.max(row.w, row.d) >= 14 then -- long things would hang in the air on a hill
 			local wide = math.max(row.w, row.d) * 0.8
 			table.insert(flats, { x = piece.x, z = piece.z, w = wide, d = wide, soft = 12 })
+		end
+	end
+	if land.corn then -- whatever stands on the slope of the barn's hill is level with that slope
+		local slope = Ground.new(seed + try * 13, land.ground, { flats[1], flats[2] })
+		for i = 3, #flats do
+			flats[i].level = slope(flats[i].x, flats[i].z)
 		end
 	end
 	if board.shore then

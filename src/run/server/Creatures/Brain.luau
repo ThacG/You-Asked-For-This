@@ -95,7 +95,7 @@ function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise 
 			continue
 		end
 		local inView = hot or far < 0.1 or (dx * lookX + dz * lookZ) / far >= senses.view
-		if (inView and Grid.sees(world.floor, mind, person, ducked)) or far <= senses.close then
+		if (inView and Grid.sees(world.floor, mind, person, ducked)) or (far <= senses.close and not Grid.hidden(world.floor, mind, person)) then
 			mind.known[person.id] = { id = person.id, x = person.x, z = person.z, at = world.now, seen = true, gait = Brain.gait(person), look = if person.lookX and person.lookZ then -(dx * person.lookX + dz * person.lookZ) / math.max(far, 0.1) else nil }
 		end
 	end
