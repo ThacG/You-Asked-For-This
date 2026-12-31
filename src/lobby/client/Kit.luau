@@ -113,6 +113,7 @@ local SLICES: { [string]: { center: Rect, scale: number } } = {
 	Scrap = { center = Rect.new(26, 26, 230, 230), scale = 0.32 },
 	Tab = { center = Rect.new(30, 52, 344, 118), scale = 0.42 },
 	Strip = { center = Rect.new(44, 24, 468, 72), scale = 0.4 },
+	Box = { center = Rect.new(200, 90, 800, 560), scale = 0.62 },
 }
 
 -- A picture of scripts/art/lobby_parts.py. Until it is uploaded, players outside Studio see a plain shape in its colour, never a hole.
@@ -363,6 +364,14 @@ function Kit.follow(name: string, set: (boolean) -> ())
 	me:GetAttributeChangedSignal("OfficeScreen"):Connect(function()
 		set(me:GetAttribute("OfficeScreen") == name)
 	end)
+end
+
+-- The three office screens about yourself. They share their tabs, so one leads to the other.
+Kit.Own = { { id = "Stuff", name = "ITEMS", color = CUT.Sun }, { id = "Index", name = "INDEX", color = CUT.Leaf }, { id = "File", name = "PROFILE", color = CUT.Sky } }
+
+-- A size at which these words fit into so many lines of this width. Counted here, since a limit on scaled text would not grow with the screen.
+function Kit.size(words: string, room: number, most: number, lines: number?): number
+	return math.clamp(room * (lines or 1) * (if (lines or 1) > 1 then 0.82 else 1) / (math.max(1, utf8.len(words) or #words) * 0.62), 11, most)
 end
 
 -- The dashed line around a coupon.

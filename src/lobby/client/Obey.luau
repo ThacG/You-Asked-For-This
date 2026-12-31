@@ -1,6 +1,6 @@
 --!strict
 -- Obeys the settings that belong to no screen, in the lobby and in runs: brightness, mouse speed, bloom, trails of others. It also writes the
--- titles from the shop over the heads of others. Works when an attribute, a head or an effect is missing. Start it once: Obey.start("Run").
+-- titles from the shop over the heads. Works when an attribute, a head or an effect is missing. Start it once: Obey.start("Run").
 -- For everything else: Obey.look().particles, and Obey.follow({ "Graphics" }, update).
 local CollectionService = game:GetService("CollectionService")
 local Lighting = game:GetService("Lighting")
@@ -110,8 +110,8 @@ local function trails()
 	end)
 end
 
--- Not over your own head, and never through a wall.
-local function titles()
+-- Never through a wall. Your own only in the lobby (Thac, 1 January 2027): in a run it would float in front of your own eyes.
+local function titles(own: boolean)
 	local function put(player: Player)
 		local head = player.Character and player.Character:FindFirstChild("Head")
 		if not head then
@@ -130,7 +130,7 @@ local function titles()
 		Ui.make("UIStroke", { Color = Color3.fromHex("14181C"), Thickness = 2 }, words)
 	end
 	local function meet(player: Player)
-		if player == me then
+		if player == me and not own then
 			return
 		end
 		local function body(character: Model)
@@ -164,7 +164,7 @@ function Obey.start(place: "Lobby" | "Run")
 	brightness()
 	effects()
 	trails()
-	titles()
+	titles(place == "Lobby")
 	Obey.follow({ "Mouse" }, function()
 		UserInputService.MouseDeltaSensitivity = Settings.of(me, "Mouse") / 100
 	end)

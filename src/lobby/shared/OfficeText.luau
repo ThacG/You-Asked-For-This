@@ -70,6 +70,72 @@ OfficeText.Closed = {
 
 OfficeText.Ask = { title = "YOU ARE INVITED", line = "%s saved you a seat on %r.", yes = "JOIN", no = "NOT NOW" }
 
+-- Everything one owns, and selling it at the buyer.
+OfficeText.Stuff = {
+	Title = "MY STUFF",
+	SellTitle = "SELL STUFF",
+	Things = "THINGS",
+	Search = "mug, epic, golden",
+	Orders = { Price = "PRICE", Rarity = "RARITY", New = "NEW", Name = "A-Z" },
+	Empty = "Nothing in here yet.\nBring something home!",
+	None = "Nothing like that\nin this box.",
+	Loading = "Looking through the box...",
+	Lock = "LOCK",
+	Unlock = "UNLOCK",
+	Show = "SHOW IN OFFICE",
+	Hide = "TAKE IT DOWN",
+	Locked = "Locked. Unlock it in MY STUFF first.",
+	Shown = "It stands in your office. Take it down first.",
+	Common = "ALL COMMON",
+	All = "ALL",
+	Clear = "NONE",
+	Sell = "SELL",
+	Busy = "COUNTING...",
+	Pick = "Pick what goes.",
+	Sold = "%d sold for %s. The raccoon is happy.",
+	NoStand = "All %d stands of your office are taken.",
+	Up = "It stands in your office now.",
+	Down = "Back in the box.",
+	Failed = "That did not work. Nothing is lost. Please try again.",
+	Old = "Something old",
+}
+
+-- The index. Count: what is counted on the right page, by the letter of an entry in Index.
+OfficeText.Index = {
+	Title = "INDEX",
+	Unknown = "???",
+	Rarity = "RARITY",
+	Price = "PRICE",
+	Best = "BEST",
+	Worth = "VALUE",
+	Chance = "CHANCE",
+	Prize = "PRIZE",
+	Count = { I = "FOUND", T = "FOUND", M = "FOUND", B = "MET", O = "DONE", P = "SURVIVED", F = "SEEN" },
+	How = {
+		I = "Bring it home to find out.", T = "Bring it home to find out.", M = "Bring home something odd like this.", B = "Meet it on a contract.",
+		O = "Do a contract with it.", P = "Survive a contract with it.", F = "Look closer out there.",
+	},
+	Sales = "FULL PAGE\n%s SALES",
+	Full = "PAGE FULL!\n%s SALES",
+	Bonus = "YOUR BONUS: %s",
+	NoBonus = "Fill a page for a better price on everything.",
+	Loading = "Turning the page...",
+}
+
+-- The staff file: the numbers of one player.
+OfficeText.File = {
+	Title = "STAFF FILE",
+	Read = "Staff file", -- on the prompt beside a colleague
+	Numbers = "NUMBERS",
+	Awards = "AWARDS",
+	NoAwards = "No awards yet.\nEvery run brings one.",
+	Private = "This file is locked away.",
+	Loading = "Opening the drawer...",
+	Level = "LEVEL",
+	None = "None yet",
+	Star = "GOLDEN STARS",
+}
+
 -- Giving a game pass to somebody. The reasons why something did not work are in Reasons.
 OfficeText.Gift = {
 	Title = "WHO IS IT FOR?",

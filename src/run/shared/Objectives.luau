@@ -28,55 +28,55 @@ export type Row = {
 Objectives.Order = { "Catch", "Photo", "Escort", "Feed", "Collect", "Assemble", "Deliver", "Guard", "Wake", "Swap", "Find", "Pinata", "Rainbow" }
 Objectives.List = {
 	Catch = {
-		lead = "CATCH", some = true, verb = "CATCH THE", line = "Tire it out, then grab it.", title = "CAUGHT", body = "Carry it to the capsule. It will not shut up.",
+		lead = "CATCH", some = true, verb = "CATCH THE", line = "Net it, tire it out, then grab it.", title = "CAUGHT", body = "Carry it to the capsule. It will not shut up.",
 		ends = "Carry", need = { 1, 0, 99, 1 }, live = true, quiet = true,
 	},
 	Photo = {
-		lead = "PHOTOGRAPH", some = true, verb = "PHOTOGRAPH THE", line = "Not scared, and a new pose each time.", title = "LOVELY PICTURES", body = "Marketing is happy. Back to the capsule.",
+		lead = "PHOTOGRAPH", some = true, verb = "PHOTOGRAPH THE", line = "Camera in hand. A new pose each time.", title = "LOVELY PICTURES", body = "Marketing is happy. Back to the capsule.",
 		ends = "Home", need = { 3, 0, 4, 5 }, live = true,
 	},
 	Escort = {
-		lead = "RESCUE", some = true, verb = "RESCUE THE", line = "Call it. It follows you for a while.", title = "SAFE AND SOUND", body = "It is aboard and already complaining.",
+		lead = "RESCUE", some = true, verb = "RESCUE THE", line = "Whistle and it follows. For a while.", title = "SAFE AND SOUND", body = "It is aboard and already complaining.",
 		ends = "Home", need = { 1, 0, 99, 1 },
 	},
 	Feed = {
-		lead = "FEED", some = true, verb = "FEED THE", line = "Bring its favourite snacks.", hint = "Bring it over. Everybody smells it.", title = "FULL AND HAPPY", body = "It burped. That counts. Back to the capsule.",
+		lead = "FEED", some = true, verb = "FEED THE", line = "Its snacks! The lunchbox holds three.", hint = "Bring it over. Everybody smells it.", title = "FULL AND HAPPY", body = "It burped. That counts. Back to the capsule.",
 		ends = "Home", need = { 3, 1, 4, 5 }, bag = "Snack", room = 2,
 	},
 	Collect = {
-		lead = "ROUND UP EVERY", verb = "ROUND UP EVERY", line = "It multiplied. Sneak up on them.", hint = "Bring the small ones aboard.", title = "ALL ACCOUNTED FOR", body = "Nobody ask how this happened.",
+		lead = "ROUND UP EVERY", verb = "ROUND UP EVERY", line = "It multiplied. Sneak, basket ready.", hint = "Bring the small ones aboard.", title = "ALL ACCOUNTED FOR", body = "Nobody ask how this happened.",
 		ends = "Home", need = { 4, 2, 3, 9 }, bag = "Copy", room = 3, gone = true,
 	},
 	Assemble = {
-		lead = "ASSEMBLE", some = true, verb = "ASSEMBLE THE", line = "Carry every box to the workbench.", hint = "Bring it to the workbench.", last = "Now build it. That will be loud.", title = "SOME PARTS LEFT OVER", body = "Probably fine. Carry it to the capsule.",
+		lead = "ASSEMBLE", some = true, verb = "ASSEMBLE THE", line = "Carry every box to the workbench.", hint = "Bring it to the workbench.", last = "Build it. Loud, but the wrench helps.", title = "SOME PARTS LEFT OVER", body = "Probably fine. Carry it to the capsule.",
 		ends = "Carry", need = { 3, 1, 4, 5 }, bag = "Box", room = 1, big = true, gone = true,
 	},
 	Deliver = {
-		lead = "DELIVER TO", some = true, verb = "DELIVER TO THE", line = "Fetch the parcel at the capsule.", hint = "Get it signed. It hums on the way.", title = "SIGNED", body = "Nobody asks what was in it. Back to the capsule.",
+		lead = "DELIVER TO", some = true, verb = "DELIVER TO THE", line = "Fetch the parcel in the capsule.", hint = "It hums. The cosy keeps it quiet.", title = "SIGNED", body = "Nobody asks what was in it. Back to the capsule.",
 		ends = "Home", need = { 1, 1, 4, 3 }, bag = "Parcel", room = 1, big = true,
 	},
 	Guard = {
-		lead = "GUARD", some = true, verb = "GUARD THE", line = "Stay close. Lure away what comes.", title = "SHIFT COMPLETE", body = "It finished its work. That makes one of us.",
+		lead = "GUARD", some = true, verb = "GUARD THE", line = "Stay close. Honk at whatever comes.", title = "SHIFT COMPLETE", body = "It finished its work. That makes one of us.",
 		ends = "Home", need = { 40, 0, 1, 70 }, unit = "s",
 	},
 	Wake = {
-		lead = "WAKE UP", some = true, verb = "WAKE UP THE", line = "Ring the alarm clocks. All are loud.", title = "GOOD MORNING", body = "It is awake and grumpy. Carry it home.",
+		lead = "WAKE UP", some = true, verb = "WAKE UP THE", line = "Wind the alarm clocks. All are loud.", title = "GOOD MORNING", body = "It is awake and grumpy. Carry it home.",
 		ends = "Carry", need = { 3, 0, 5, 4 },
 	},
 	Swap = {
-		lead = "REPLACE", some = true, verb = "REPLACE THE", line = "Fetch the cardboard at the capsule.", hint = "Swap them while no monster looks.", title = "PERFECT COPY", body = "Carry the real one home before they notice.",
+		lead = "REPLACE", some = true, verb = "REPLACE THE", line = "Fetch the cardboard in the capsule.", hint = "Swap them while no monster looks.", title = "PERFECT COPY", body = "Carry the real one home before they notice.",
 		ends = "Carry", need = { 1, 0, 99, 1 }, bag = "Copy", room = 1, big = true,
 	},
 	Find = {
-		lead = "FIND THE REAL", verb = "FIND THE REAL", line = "A fake tells how far off you are.", title = "THE REAL ONE", body = "It has the receipt. Carry it to the capsule.",
+		lead = "FIND THE REAL", verb = "FIND THE REAL", line = "The detector beeps near the real one.", title = "THE REAL ONE", body = "It has the receipt. Carry it to the capsule.",
 		ends = "Carry", need = { 4, 0, 2, 7 }, gone = true,
 	},
 	Pinata = {
-		lead = "THROW A PARTY FOR", some = true, verb = "PARTY FOR THE", line = "Bonk the pinata. Grab every sweet.", title = "SWEET VICTORY", body = "Every sweet counted. Back to the capsule.",
+		lead = "THROW A PARTY FOR", some = true, verb = "PARTY FOR THE", line = "Stick, bonk, sweets. In that order.", title = "SWEET VICTORY", body = "Every sweet counted. Back to the capsule.",
 		ends = "Home", need = { 8, 4, 4, 14 },
 	},
 	Rainbow = {
-		lead = "MAKE A RAINBOW FOR", some = true, verb = "RAINBOW FOR THE", line = "Light both ends at the same time.", title = "LOVELY COLOURS", body = "Head office has a new logo. Go home.",
+		lead = "MAKE A RAINBOW FOR", some = true, verb = "RAINBOW FOR THE", line = "Light both ends at once. Bring glass.", title = "LOVELY COLOURS", body = "Head office has a new logo. Go home.",
 		ends = "Home", need = { 1, 0, 5, 2 },
 	},
 } :: { [string]: Row }

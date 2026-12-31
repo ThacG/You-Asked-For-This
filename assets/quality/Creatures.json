@@ -2207,6 +2207,325 @@
      "stamp": "529db4ccfee7"
     }
    ]
+  },
+  "Octopus": {
+   "picture": "Concept_Monsters6_A.png",
+   "box": [
+    0.108,
+    0,
+    0.389,
+    0.33
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Skin is one even violet without the brushed darker patches of the picture, and suckers of the curled arms bunch together"
+     ],
+     "stamp": "46cf784b5433"
+    }
+   ]
+  },
+  "Frog": {
+   "picture": "Concept_Monsters6_A.png",
+   "box": [
+    0.057,
+    0.349,
+    0.233,
+    0.585
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Heavier brows and smaller eyes than the picture, and warts on the back are coarse"
+     ],
+     "stamp": "802702de9c06"
+    }
+   ]
+  },
+  "Grandma": {
+   "picture": "Concept_Monsters6_A.png",
+   "box": [
+    0.069,
+    0.6,
+    0.233,
+    0.988
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Slimmer body and smaller head than the picture, cheeks are round dots instead of a blush, hair locks look a little carved"
+     ],
+     "stamp": "fbaac450bddb"
+    }
+   ]
+  },
+  "Potato": {
+   "picture": "Concept_Targets4_A.png",
+   "box": [
+    0.078,
+    0.0,
+    0.218,
+    0.216
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Skin is smoother than the crusty peel of the picture, steam is two solid white ribbons"
+     ],
+     "stamp": "c14507fe9d0d"
+    }
+   ]
+  },
+  "NestEgg": {
+   "picture": "Concept_Targets4_A.png",
+   "box": [
+    0.09,
+    0.218,
+    0.203,
+    0.404
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Dots are darker than the pastel ones of the picture and arms end in open hands instead of fists"
+     ],
+     "stamp": "cd6a8bc7d442"
+    }
+   ]
+  },
+  "Unicorn": {
+   "picture": "Concept_Targets4_A.png",
+   "box": [
+    0.084,
+    0.407,
+    0.193,
+    0.595
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Mane is stiff locks without the curls of the picture, colours are stronger, coat is bare of fur"
+     ],
+     "stamp": "f86eea5aea5b"
+    }
+   ]
+  },
+  "Teddy": {
+   "picture": "Concept_Targets4_A.png",
+   "box": [
+    0.099,
+    0.6,
+    0.196,
+    0.794
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Fur is a surface and not tufts, bare forehead seam is short"
+     ],
+     "stamp": "6bf5afdc4c37"
+    }
+   ]
+  },
+  "ToyCar": {
+   "picture": "Concept_Targets4_A.png",
+   "box": [
+    0.099,
+    0.799,
+    0.203,
+    0.99
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Lamps stand out in cones behind and the mouth is narrower than in the picture"
+     ],
+     "stamp": "ec3675724079"
+    }
+   ]
+  },
+  "Crocodile": {
+   "picture": "Concept_Monsters7_A.png",
+   "box": [
+    0.297,
+    0.062,
+    0.535,
+    0.264
+   ],
+   "turn": -90,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "moss sits in whole tiles instead of growing over the bark, teeth more even than in the picture, plain belly"
+     ],
+     "stamp": "5fbc4357f5b5"
+    }
+   ]
+  },
+  "Santa": {
+   "picture": "Concept_Monsters7_A.png",
+   "box": [
+    0.033,
+    0.278,
+    0.248,
+    0.642
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "beard in strips instead of one wavy mass, trim faceted and flat, sack ends as a strap over the shoulder"
+     ],
+     "stamp": "459c8a20bb50"
+    }
+   ]
+  },
+  "Rat": {
+   "picture": "Concept_Monsters7_A.png",
+   "box": [
+    0.047,
+    0.681,
+    0.227,
+    0.975
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "no fur, only a soft surface, hard edge around the belly, whiskers short, sterner look than the picture"
+     ],
+     "stamp": "b250529a192b"
+    }
+   ]
   }
  }
 }

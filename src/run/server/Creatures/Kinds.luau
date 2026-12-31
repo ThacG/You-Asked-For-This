@@ -283,9 +283,17 @@ Kinds.Gnome = { look = math.cos(math.rad(22)), seen = 40, behind = 3, reach = 4,
 -- Tied shoelaces. help: seconds a colleague holds E. alone: seconds until the knot gives way with nobody else there. most: at the latest.
 -- door: this close to the capsule they come undone, so they never keep anybody out.
 Kinds.Lace = { help = 2, reach = 7, alone = 6, most = 30, door = 30 }
--- The tornado. reach, small: how close, outside and indoors. flies: seconds in the air. safe: seconds in which nothing is taken twice.
--- home: never around the capsule. extra: how much further from it the thing to catch may land. apart: it moves things at least this far.
-Kinds.Whirl = { reach = 7, small = 3.5, flies = 3, safe = 12, home = 40, extra = 60, apart = 25, high = 9, indoors = 0.45 }
+-- The tornado, see Whirl and StormService.
+-- home: nothing around the capsule is touched. keeps: its middle stays this far away. extra: how much further from the capsule anything may
+-- land. safe: seconds until it takes the same one again. pull and core: how far it draws things in, and from where it has them. throws: how
+-- far they fly. In: under a roof. hurts, most and least: what a landing costs, the most it ever does, and the health that always stays.
+-- dizzy: how long a monster lies there. rips: seconds between two things it breaks. things and beasts: how many of them fly at once.
+Kinds.Whirl = {
+	home = 45, keeps = 57, extra = 30, safe = 12, first = 3, -- first: seconds from the doors to the siren
+	pull = 45, core = 7, throws = { 26, 52 },
+	pullIn = 22, coreIn = 4.5, throwsIn = { 11, 28 },
+	hurts = 18, most = 35, least = 10, dizzy = 2, rips = 0.4, things = 6, beasts = 2,
+}
 -- The octopus. arms: things it can hold. loud, startle: a noise this loud, this close, makes it drop everything. again: seconds until the same
 -- person is robbed again. door: nothing is taken this close to the capsule.
 Kinds.Octopus = { arms = 6, loud = 50, startle = 18, sulk = 8, rest = 2, again = 6, door = 34 }

@@ -29,6 +29,7 @@ local Floor = require(script.Parent.Parent.Floor)
 local Ledger = require(script.Parent.Parent.Ledger)
 local Records = require(ServerScriptService.Common.Records)
 local Run = require(script.Parent.Parent.Run)
+local RackService = require(script.Parent.RackService)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local ProblemService = require(script.Parent.ProblemService)
 local StateService = require(script.Parent.StateService)
@@ -721,7 +722,7 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 	if not allowed(player) or not mate or not mate.here or (run :: Run.Run).phase == "Ended" then
 		return
 	elseif action == "UseTool" and (run :: Run.Run).phase == "Contract" and ContractService.IsOpen() then
-		Depth.Use(player, first, second)
+		Depth.Use(player, first, second, third)
 	elseif action == "Wriggle" then
 		CurseService.Wriggle(player)
 	elseif action == "Pop" then
@@ -743,10 +744,12 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 	elseif action == "StoreAll" then
 		StorageService.StoreAll(player, first)
 	elseif action == "Drop" then
-		-- What fills both arms first, then what the screen shows in the hand, and small things for the task last.
-		local done = CarryService.PutDown(player) or (player:GetAttribute("Carrying") ~= nil and ContractService.PutDown(player, true)) or StorageService.Drop(player, first)
-		if not done then
-			ContractService.PutDown(player, true)
+		-- What fills both arms first, then what the screen shows in the hand, small things for the task, and a borrowed tool last.
+		StorageService.Select(player, first) -- the screen may be a moment ahead
+		local tool = player:GetAttribute("Kit") ~= nil and StorageService.Held(player) == nil
+		local done = CarryService.PutDown(player) or (player:GetAttribute("Carrying") ~= nil and ContractService.PutDown(player, true)) or (not tool and StorageService.Drop(player, first))
+		if not done and not ContractService.PutDown(player, true) then
+			RackService.PutDown(player)
 		end
 	end
 end

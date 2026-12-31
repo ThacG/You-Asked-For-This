@@ -1,0 +1,63 @@
+{
+  "name": "RunCode",
+  "tree": {
+    "$className": "Folder",
+    "RF": {
+      "$className": "Folder",
+      "Common": {
+        "$path": "../../src/common/first"
+      },
+      "Run": {
+        "$path": "../../src/run/first"
+      }
+    },
+    "RS": {
+      "$className": "Folder",
+      "Contracts": {
+        "$path": "../../src/shared"
+      },
+      "Run": {
+        "$path": "../../src/run/shared",
+        "Loader": {
+          "$path": "../../src/lobby/shared/Loader.luau"
+        }
+      },
+      "Common": {
+        "$path": "../../src/common/shared",
+        "Client": {
+          "$path": "../../src/common/client"
+        }
+      }
+    },
+    "SSS": {
+      "$className": "Folder",
+      "Run": {
+        "$path": "../../src/run/server"
+      },
+      "Common": {
+        "$path": "../../src/common/server"
+      }
+    },
+    "SPS": {
+      "$className": "Folder",
+      "Run": {
+        "$path": "../../src/run/client",
+        "Ui": {
+          "$path": "../../src/lobby/client/Ui.luau"
+        },
+        "Kit": {
+          "$path": "../../src/lobby/client/Kit.luau"
+        },
+        "Icons": {
+          "$path": "../../src/lobby/client/Icons.luau"
+        },
+        "SettingsView": {
+          "$path": "../../src/lobby/client/SettingsView.luau"
+        },
+        "Obey": {
+          "$path": "../../src/lobby/client/Obey.luau"
+        }
+      }
+    }
+  }
+}

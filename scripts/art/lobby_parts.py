@@ -5,6 +5,7 @@
 
 White pieces get their colour in Studio. Paper, cork and stripes are made here. Goods, passes and props were drawn with Sunburst 2.6 on
 31 December 2026 after assets/previews/ui/Concept_*.png, as whole sheets in the art folder (parts/raw_goods, raw_passes, raw_props).
+Icons, loose pieces, the box and the faces of the boss came on 1 January 2027 (raw_icons, raw_loose, raw_box, raw_boss).
 Sizes and cells of the sheets are repeated in src/lobby/client/Icons.luau."""
 import pathlib
 import shutil
@@ -158,6 +159,27 @@ def goods():
     return fit(solid(cv2.imread(str(ART / "parts/raw_goods.png"), -1)), 1020, 680)
 
 
+def sheet_of(file, size=170):
+    """Six icons in a row of 170 pixels each, or three faces of the boss in a row of 340. What a neighbour lets hang into a cell is wiped out."""
+    sheet = fit(solid(cv2.imread(str(ART / f"parts/{file}.png"), -1)), 1020, 680)
+    for y in range(0, 680, size):
+        for x in range(0, 1020, size):
+            cell = sheet[y:y + size, x:x + size]
+            _, marks, stats, _ = cv2.connectedComponentsWithStats((cell[..., 3] > 8).astype("u1"))
+            for i, (left, top, w, h, area) in enumerate(stats):
+                edge = left == 0 or top == 0 or left + w == size or top + h == size
+                if i and edge and area < 0.05 * size * size:
+                    cell[marks == i] = 0
+    return sheet
+
+
+def box():
+    """The open cardboard box of MY STUFF, cut to its edges."""
+    image = solid(cv2.imread(str(ART / "parts/raw_box.png"), -1))
+    ys, xs = np.where(image[..., 3] > 128)
+    return fit(image[ys.min():ys.max() + 1, xs.min():xs.max() + 1], 1024, 640)
+
+
 def badge(sheet, i):
     """One round pass icon, 512 wide. The circle is found by its white edge and cut out clean."""
     cell = sheet[i // 3 * 512:i // 3 * 512 + 512, i % 3 * 512:i % 3 * 512 + 512].copy()
@@ -181,12 +203,15 @@ def passes():
 PROPS = ("Clip", "Paperclip", "Scissors", "Grip", "Reader", "Listener", "Peeker", "Photo", "Gold", "Silver", "Bronze", "Pin")
 
 
-def props():
+LOOSE = ("Peg", "RosetteRed", "RosetteBlue", "RosettePurple", "RosetteGold", "Ring", "Burst", "Fragile", "Padlock", "Magnifier", "Ink", "Arrow")
+
+
+def props(file="raw_props", names=PROPS, size=384):
     """One file per piece, cut to its size, because their shapes differ too much for a sheet. Returns name and picture."""
-    sheet = solid(cv2.imread(str(ART / "parts/raw_props.png"), -1))
-    for i, name in enumerate(PROPS):
-        y, x = i // 4 * 384, i % 4 * 384
-        cell = sheet[y:y + 384, x:x + 384].copy()
+    sheet = solid(cv2.imread(str(ART / f"parts/{file}.png"), -1))
+    for i, name in enumerate(names):
+        y, x = i // 4 * size, i % 4 * size
+        cell = sheet[y:y + size, x:x + size].copy()
         _, marks, stats, _ = cv2.connectedComponentsWithStats((cell[..., 3] > 60).astype("u1"))
         big = [k for k in range(1, len(stats)) if stats[k, 4] > 300]               # crumbs of the neighbours go away
         left, top = (min(stats[k, a] for k in big) for a in (0, 1))
@@ -198,7 +223,7 @@ def props():
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     made = {"Paper": paper(), "Scrap": scrap(), "Tab": tab(), "Strip": strip(), "Stamp": stamp(), "Airmail": airmail(), "Cork": cork(),
-            "Goods": goods(), "Passes": passes()} | dict(props())
+            "Goods": goods(), "Passes": passes(), "Icons": sheet_of("raw_icons"), "Boss": sheet_of("raw_boss", 340), "Box": box()} | dict(props()) | dict(props("raw_loose", LOOSE, 256))
     for name in CREW:
         made["Crew" + name] = cv2.imread(str(ART / f"export/crew/Crew{name}.png"), -1)
     stage = textures()

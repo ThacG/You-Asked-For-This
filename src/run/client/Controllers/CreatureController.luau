@@ -226,6 +226,9 @@ local function add(model: Model)
 		return
 	end
 	local kind = model:GetAttribute("Creature") :: string
+	if kind == "Tornado" then -- StormController draws it
+		return
+	end
 	local scale = model:GetAttribute("Scale") or 1
 	local pieces, look = dress(kind, scale)
 	local voice = Instance.new("AudioEmitter")
@@ -789,10 +792,6 @@ local function draw(animal: Animal, dt: number)
 	end
 	if animal.kind == "Snowman" then
 		bend.Ball = CFrame.Angles(animal.phase, 0, 0)
-	elseif animal.kind == "Tornado" then -- every ring turns at its own pace, slowly with reduced effects
-		local spin = animal.clock * (if Ui.calm() then 1.5 else 6)
-		bend.Body, bend.Mid, bend.Top = CFrame.Angles(0, spin, 0), CFrame.Angles(0, spin * 0.6, 0), CFrame.Angles(0, spin * 0.35, 0)
-		bend.Face = CFrame.Angles(if ATTACKS[mode] then 0.16 else 0.04 * math.sin(animal.clock * 1.7), 0.06 * math.sin(animal.clock * 1.1), 0)
 	elseif animal.kind == "Gingerbread" and mode == "Crumbs" then -- in pieces, which creep back together
 		local apart = math.clamp((12 - (animal.clock - animal.since)) / (if broken(animal) then 2 else 10), 0, 1) * 2.5
 		for i, joint in { "Head", "ArmL", "ArmR", "LegL", "LegR" } do

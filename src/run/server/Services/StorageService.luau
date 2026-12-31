@@ -134,7 +134,7 @@ StorageService.Dropped = nil :: ((Vector3) -> ())? -- something hit the floor, s
 local SHELF = 1.7 -- studs from one slot of the cargo shelf to the next. Nothing huge looks larger than that there.
 local REACH = 11 -- a little more than the prompts, to forgive lag
 local bodies: { [number]: BasePart } = {} -- on the floor and on cargo shelves
-local hands: { [Player]: { id: number, character: Model, body: BasePart } } = {} -- the one thing each player shows
+local hands: { [Player]: { id: any, character: Model, body: BasePart } } = {} -- the one thing each player shows
 local heavy: { [Player]: boolean } = {} -- whose arms are full because of loot
 local floor: { [number]: CFrame } = {} -- where loose items lie
 local dropped: { [number]: boolean } = {} -- loose items that somebody put down
@@ -158,19 +158,22 @@ local function hold(player: Player)
 	if item and not big and player:GetAttribute("Carrying") then -- a teammate or the chicken is in the way
 		item = nil
 	end
-	player:SetAttribute("Holding", if item then item.kind else nil)
+	-- A borrowed tool has no pocket: it is in the hand whenever nothing else is, and hangs from the belt otherwise, see RackService.
+	local kit = if not item and not player:GetAttribute("Carrying") then player:GetAttribute("Kit") else nil
+	local kind: string?, id: any = if item then item.kind elseif kit then "Tool" .. kit else nil, if item then item.id else kit
+	player:SetAttribute("Holding", kind)
 	local root, character = Body.root(player), player.Character
 	local now = hands[player]
-	if now and item and now.id == item.id and now.character == character and now.body.Parent then
+	if now and kind and now.id == id and now.character == character and now.body.Parent then
 		return
 	elseif now then
 		now.body:Destroy()
 		hands[player] = nil
 	end
-	if not item or not root or not character then
+	if not kind or not root or not character then
 		return
 	end
-	local body = make(item)
+	local body = if item then make(item) else LootArt.make(kind)
 	local hand = character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm")
 	local weld = Instance.new("Weld")
 	if big or not hand then
@@ -181,7 +184,7 @@ local function hold(player: Player)
 	weld.Part1, weld.Parent = body, body
 	body.Anchored = false
 	body.Parent = character
-	hands[player] = { id = item.id, character = character, body = body }
+	hands[player] = { id = id, character = character, body = body }
 end
 
 local function show(item: Ledger.Item)

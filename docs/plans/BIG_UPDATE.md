@@ -168,7 +168,8 @@ After every run each player gets at least one, on the way home. About 30 to begi
 ### 12. Tutorial with the boss
 
 - **The boss** is a character of our own, with a portrait, moving mouth and expressions. Words appear letter by letter with a mumbling sound that changes with the mood. You can click ahead and skip everything.
-- **It is a real run, not a text.** Alone, in a small and safe version of the supermarket:
+- **It is a place of its own called "Tutorial"** (Thac), next to the lobby and the capsule run. Players are taken there and come back to the lobby afterwards.
+- **It is a real run, not a text.** Alone, with a small lobby corner, a training capsule and a small, safe supermarket:
 
 | Step | You learn |
 | --- | --- |
@@ -195,7 +196,7 @@ After every run each player gets at least one, on the way home. About 30 to begi
 ### 14. Contract of the day
 
 - One strange contract for everybody, new every day at the same time all over the world. The same place, monster, objective, problem and map.
-- Three tries a day, the best one counts. A board of its own for today and yesterday.
+- **As many tries as you like** (Thac), the best one counts. A board of its own for today and yesterday.
 - **Playing several days in a row:** a growing reward up to day 7, then it stays there. One missed day does not take everything away.
 - It is chosen from the capsule form with one button, alone or with a crew.
 
@@ -243,16 +244,16 @@ Words that real players typed and the game did not know come before this list, a
 | When | What |
 | --- | --- |
 | Now | A yes to this list, or changes |
-| After each release | Publish both places, one right after the other. I prepare the files and say which clicks |
+| Before release 3 | Create the third place "Tutorial" in the experience. I say which clicks |
+| After each release | Publish the places, one right after the other. I prepare the files and say which clicks |
 | When they are ready | Choose the boss from three pictures. Upload the sound pack by hand |
 | Any time | A round on a real phone, and one with two real players |
 
-**Four choices I made.** They stay like this unless Thac changes them:
+**Three choices I made.** They stay like this unless Thac changes them:
 
 1. The board of best finds starts new.
 2. The offices are behind the workshop in the desk drawer.
-3. The contract of the day has three tries, and the best one counts.
-4. The tutorial is offered to new players, never forced.
+3. The tutorial is offered to new players, never forced.
 
 ## Log
 

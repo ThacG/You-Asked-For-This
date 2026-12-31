@@ -94,7 +94,9 @@ local game = {
 	GetService = function(_, name: string)
 		return if name == "ReplicatedStorage" then setmetatable({}, {
 			__index = function(_, key: string)
-				return node(SHARED[key])
+				return if key == "WaitForChild" then function(_, child: string)
+					return node(SHARED[child])
+				end else node(SHARED[key])
 			end,
 		}) else {}
 	end,
@@ -142,6 +144,9 @@ local SUITES: { [string]: () -> string } = {
 			Lifting = load(`{RUN}/Lifting.luau`), Rolling = load(`{SERVER}/Rolling.luau`), Row = load(`{RUN}/Rolling.luau`), Pulling = load(`{RUN}/Pulling.luau`),
 			Tricks = load(`{RUN}/Tricks.luau`), Pets = load(`{SERVER}/Creatures/Pets.luau`), Layout = load(layout), Grid = load(`{SERVER}/Creatures/Grid.luau`),
 		})
+	end,
+	pile = function()
+		return load("tests/pile.luau")(load("src/lobby/shared/Pile.luau"), load("src/common/shared/Items.luau"), load("src/common/shared/Mutations.luau"))
 	end,
 	shop = function()
 		return load("tests/shop.luau")(load(layout), 60)
@@ -1027,6 +1032,21 @@ later("trades", function(test)
 end)
 later("listens", function(test)
 	return test(load(maze), theatre)
+end)
+later("homeward", function(test) -- who may be moved by a problem or a monster, and somebody alone with SWAP on their way home
+	local Lands = load(`{SERVER}/Open/Lands.luau`)
+	return test(load(`{SERVER}/Homeward.luau`), load(`{SERVER}/Creatures/Grid.luau`), load(`{RUN}/Problems.luau`), load(`{RUN}/RunConfig.luau`), load(`{RUN}/Places.luau`), function(place: string): any
+		return if place == "Supermarket" then load(layout) elseif Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
+	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic" }, theatre)
+end)
+later("storm", function(test) -- the tornado: its rules on real maps, and what it does on the pretend server
+	local Lands = load(`{SERVER}/Open/Lands.luau`)
+	return test({
+		Whirl = load(`{SERVER}/Creatures/Whirl.luau`), Whirling = load(`{RUN}/Whirling.luau`), Kinds = load(`{SERVER}/Creatures/Kinds.luau`), Grid = load(`{SERVER}/Creatures/Grid.luau`),
+		Brain = load(`{SERVER}/Creatures/Brain.luau`), Homeward = load(`{SERVER}/Homeward.luau`), Smash = load(`{SERVER}/Smash.luau`), Fit = load(`{RUN}/Fit.luau`), RunConfig = load(`{RUN}/RunConfig.luau`),
+	}, function(place: string): any
+		return if Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
+	end, theatre)
 end)
 later("difficulty", function(test)
 	return test(node(RUN), node(SERVER))

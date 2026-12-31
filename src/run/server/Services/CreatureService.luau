@@ -28,6 +28,7 @@ local RunText = require(game:GetService("ReplicatedStorage").Run.RunText)
 local Sizes = require(script.Parent.Parent.Creatures.Sizes)
 local Smash = require(script.Parent.Parent.Smash)
 local Stimuli = require(script.Parent.Parent.Creatures.Stimuli)
+local Tools = require(game:GetService("ReplicatedStorage").Run.Tools)
 local Toughness = require(game:GetService("ReplicatedStorage").Run.Toughness)
 local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
@@ -524,7 +525,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 	local heat: { any } = if count > 0 and row and row.rolls then lamps(new, rooms, seed) else {}
 	local rough, hard
 	if count > 0 and row then
-		SmashService.Watch(wide, row.body, if row.climbs then BREAKS else nil, true)
+		SmashService.Watch(wide, row.body, if row.climbs then BREAKS else nil, row.own ~= "Whirl") -- the tornado breaks so much that this alone would cost too much
 	elseif count > 0 then -- nobody else needs to know where a big body can go
 		local small = { Light = true }
 		rough, hard = Dinosaur.floor(Layout, Smash.without(plan, small)), Dinosaur.floor(Layout, Smash.without(plan, BREAKS))
@@ -550,17 +551,18 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 		end
 		local mind = if row then Hunter.new(want.id, at.x, at.z, seed + (i - 1) * 101) else kind.brain.new(at.x, at.z, seed + (i - 1) * 101, if i == 1 and kind.brain.Natures[wanted] then wanted else nil)
 		local scale = want.scale * (if count > 1 and not row then RunConfig.Twin elseif row and row.horde then 0.94 + 0.12 * mind.random:NextNumber() else 1)
-		if row and row.own == "Whirl" then -- under a roof it shrinks, and only takes small things
+		if row and row.own == "Whirl" then -- under a roof it is smaller, see Whirl
 			local place = map.id and Fit.Rows.Places[map.id]
 			mind.small = not (place and place.has.Sky)
-			scale *= if mind.small then Kinds.Whirl.indoors else 1
+			mind.lands = math.huge -- until StormService has sounded the siren
+			mind.bare = Grid.new(Layout, Smash.without(plan, BREAKS), 0)
 		end
 		if row and row ~= usual then
 			mind.kind, mind.push, mind.twist = row, (row.push or 60) * want.scale ^ -0.3, (row.twist or 6) * want.scale ^ -0.4
 		end
 		mind.size, mind.power = scale, math.min(4, Sizes.power(Fit.Rows.Monsters[want.id].power or 2, want.size) + (if odd.rage then 1 else 0)) -- an angry one goes through walls
 		mind.share = Sizes.hurt(want.scale)
-		mind.big = want.size == "Big" and row ~= nil and not row.walls and not row.under
+		mind.big = want.size == "Big" and row ~= nil and not row.walls and not row.under and row.own ~= "Whirl"
 		if odd.slick then
 			mind.push, mind.twist, mind.slick = math.min(24, mind.push), math.min(2.8, mind.twist), true
 		end
@@ -809,6 +811,30 @@ function CreatureService.Carry(hunter: any, x: number, z: number)
 	mind.pinned = math.max(mind.pinned or 0, scene.now + 0.3)
 end
 
+-- The thing to catch with everything that belongs to it, while it is loose and may go where it likes.
+function CreatureService.Prey(): any
+	return if scene and not scene.caught and not scene.prey.mind.lockedAway then scene.prey else nil
+end
+
+-- The tornado has this one, a hunter or the thing to catch: it is where the wind says, this high over the floor, and does nothing meanwhile.
+function CreatureService.Lift(animal: any, x: number, z: number, high: number)
+	if scene then
+		local mind = animal.mind
+		Brain.stop(mind)
+		mind.x, mind.z, mind.over = x, z, high
+		mind.pinned = math.max(mind.pinned or 0, scene.now + 0.3)
+		show(scene, animal)
+	end
+end
+
+-- The wind pushes one of them a little, but never into anything.
+function CreatureService.Drift(animal: any, dx: number, dz: number)
+	local mind = animal.mind
+	if Grid.open(animal.world.floor, mind.x + dx, mind.z + dz) then
+		mind.x, mind.z = mind.x + dx, mind.z + dz
+	end
+end
+
 -- One that Hunters() gave is stuck where it stands, such as in caramel.
 function CreatureService.Stick(hunter: any, seconds: number)
 	if scene then
@@ -878,6 +904,15 @@ end
 
 function CreatureService.Apply(a: any, p: Player, cause: string, seconds: number, aim: Vector3)
 	NerveService.Apply(scene, show, a, p, cause, seconds, aim)
+end
+
+-- A net on the target: for a moment it only gets on slowly. Gives its model, or nothing when there is none to slow down.
+function CreatureService.Slow(seconds: number): Model?
+	if not scene or not scene.open or scene.caught or scene.prey.mind.lockedAway or not scene.prey.model.Parent then
+		return nil
+	end
+	(scene.prey.mind :: any).netted = scene.now + seconds
+	return scene.prey.model
 end
 
 CreatureService.Map = toMap
@@ -1400,7 +1435,7 @@ local function step(now: Scene)
 		events(fake)
 	end
 	if not now.caught and not prey.mind.lockedAway and now.now >= (prey.mind.pinned or 0) then
-		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1) * (if CreatureService.Drag then CreatureService.Drag(prey.mind.x, prey.mind.z) else 1))
+		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1) * (if CreatureService.Drag then CreatureService.Drag(prey.mind.x, prey.mind.z) else 1) * (if now.now < ((prey.mind :: any).netted or 0) then Tools.Slow else 1))
 		if prey.world.hop then
 			local over = if prey.mind.mode == "Run" then SmashService.Top(prey.mind.x, prey.mind.z) else 0
 			prey.mind.over = (prey.mind.over or 0) + (over - (prey.mind.over or 0)) * 0.4

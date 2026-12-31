@@ -1,12 +1,18 @@
 --!strict
+-- The tool in your hand: its button, what it shows and what everybody hears. Works for both kinds, the ones out of a cabinet that lie in
+-- a pocket and the ones borrowed from the rack in the capsule, see shared/Tools. The server decides what a press does.
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 local Input = game:GetService("UserInputService")
 local Run = game:GetService("ReplicatedStorage"):WaitForChild("Run")
 local Tools = require(Run:WaitForChild("Tools"))
+local PhotoController = require(script.Parent:WaitForChild("PhotoController"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
 local Sfx = require(script.Parent.Parent:WaitForChild("Sfx"))
 local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local Controller = {}
 
 -- What the price tag of a bay says instead of a price. Nil leaves the price.
@@ -17,51 +23,189 @@ function Controller.Caption(item: any): string?
 	return if item.points then `{item.value} pt` else nil
 end
 local me = Players.LocalPlayer
-local use: TextButton
+local use: TextButton, second: TextButton, third: TextButton
 local aim: TextLabel
+local dial: Frame, needle: Frame, warm: TextLabel
+local beepAt = 0
+local ACTS = { Camera = "AIM", Net = "THROW", Whistle = "WHISTLE", Horn = "HONK" } :: { [string]: string }
+-- What everybody around hears when a borrowed one is used, how loud and how far. Silent until the sound is there.
+local SOUNDS = { Camera = { "CameraShutter", 0.7, 50 }, Net = { "NetThrow", 0.7, 60 }, Whistle = { "Whistle", 0.7, 90 }, Horn = { "AirHorn", 0.8, 120 }, Cover = { "BasketDrop", 0.4, 30 } } :: { [string]: { any } }
+local WORK = { Wrench = "WrenchTurn", Key = "KeyWind" } :: { [string]: string }
 
-local function held(): any
-	if State.get("Phase") ~= "Contract" or not me:GetAttribute("ToolReady") or me:GetAttribute("Carrying") then
+type Held = { name: string, borrowed: boolean, id: any }
+
+-- What was borrowed, and whether it is in the hand or on the belt.
+function Controller.Kit(): (string?, boolean)
+	local name = me:GetAttribute("Kit") :: string?
+	return name, name ~= nil and me:GetAttribute("Holding") == "Tool" .. name
+end
+
+local function held(): Held?
+	if State.get("Phase") ~= "Contract" or not me:GetAttribute("ToolReady") or me:GetAttribute("Watching") then
+		return nil
+	end
+	local kit, out = Controller.Kit()
+	if kit then
+		return if Tools.active(kit, true) and (out or (kit == "Cover" and me:GetAttribute("Carrying"))) then { name = kit, borrowed = true, id = "Kit" } else nil
+	elseif me:GetAttribute("Carrying") then
 		return nil
 	end
 	for _, item in State.items("Hand") do
 		if item.slot == (me:GetAttribute("Slot") or 0) and item.kind == me:GetAttribute("Holding") and item.kind:sub(1, 4) == "Tool" then
-			return item
+			return { name = item.kind:sub(5), borrowed = false, id = item.id }
 		end
 	end
 	return nil
 end
 
+local function camera(tool: Held?): boolean
+	return tool ~= nil and tool.borrowed and tool.name == "Camera"
+end
+
+local function waits(): number
+	return (me:GetAttribute("ToolReady") or 0) - workspace:GetServerTimeNow()
+end
+
 local function fire()
-	local item, camera = held(), workspace.CurrentCamera
-	if item and camera then
-		local look = camera.CFrame.LookVector
-		State.ask("UseTool", item.id, math.atan2(look.X, look.Z))
+	local tool, view = held(), workspace.CurrentCamera
+	if not tool or not view then
+		return
+	end
+	local look = view.CFrame.LookVector
+	local yaw, field = math.atan2(look.X, look.Z), nil :: number?
+	if camera(tool) then
+		if not PhotoController.Raised() then
+			PhotoController.Toggle()
+			return
+		elseif waits() > 0 then
+			return
+		end
+		field = PhotoController.Shutter()
+	end
+	State.ask("UseTool", tool.id, yaw, field)
+end
+
+-- The button on the screen also takes a tool from the belt.
+local function press()
+	local kit, out = Controller.Kit()
+	if kit and not out and not me:GetAttribute("Carrying") then
+		me:SetAttribute("Slot", 0) -- at once, the server follows
+		State.ask("Slot", 0)
+	else
+		fire()
+	end
+end
+
+-- Some tools make a hold shorter. Everybody has their own ring, the server counts the same time.
+local function shorten()
+	local kit = me:GetAttribute("Kit") :: string?
+	local row = kit and Tools.row(kit, true)
+	for _, prompt in CollectionService:GetTagged("Task") do
+		local full = prompt:GetAttribute("Full")
+		if prompt:IsA("ProximityPrompt") and type(full) == "number" then
+			local want = full * (if row and row.quick and row.on == prompt:GetAttribute("Work") then row.quick else 1)
+			if math.abs(prompt.HoldDuration - want) > 0.01 then
+				prompt.HoldDuration = want
+			end
+		end
+	end
+end
+
+local function beep()
+	local signal = me:GetAttribute("Signal") :: number?
+	dial.Visible = signal ~= nil and State.get("Phase") == "Contract"
+	if not signal or not dial.Visible then
+		return
+	end
+	needle.Rotation = -70 + 140 * signal
+	warm.Text = if signal > 0.85 then "HOT" elseif signal > 0.55 then "WARM" elseif signal > 0 then "COLD" else "NOTHING"
+	local every, now = Tools.beep(signal), os.clock()
+	if every and now >= beepAt then
+		beepAt = now + every
+		Sfx.play("DetectorBeep", 0.35, 0.9 + signal * 0.5)
 	end
 end
 
 function Controller.Draw()
-	local item = held()
-	local row = item and Tools.List[item.kind:sub(5)]
-	local left = math.ceil((me:GetAttribute("ToolReady") or 0) - workspace:GetServerTimeNow())
+	local tool = held()
+	local row = tool and Tools.row(tool.name, tool.borrowed)
+	local left = math.ceil(waits())
 	local uses = me:GetAttribute("ToolUses") or 0
-	local pad = Input.PreferredInput == Enum.PreferredInput.Gamepad
+	local with = Input.PreferredInput
+	local pad, mouse = with == Enum.PreferredInput.Gamepad, with == Enum.PreferredInput.KeyboardAndMouse
+	local kit, out = Controller.Kit()
+	local belt = kit ~= nil and not out and not me:GetAttribute("Carrying") and not me:GetAttribute("Watching") and State.get("Phase") == "Contract"
 	local base = use.Parent :: Frame
-	base.Visible = row ~= nil
-	aim.Visible = row ~= nil and row.source == "Net"
-	if row then
-		use.Text = if left > 0 then `Wait {left}s` else (if pad then "RT " else "USE ") .. (if uses > 0 then `×{uses}` else "FLASH")
+	base.Visible = row ~= nil or belt
+	aim.Visible = row ~= nil and (row.source == "Net" or row.source == "Slow" or row.source == "Horn")
+	aim.Text = if tool and tool.borrowed then "+" else "+\nAIM NET"
+	local raised = camera(tool) and PhotoController.Raised()
+	for _, extra in { second, third } do
+		(extra.Parent :: Frame).Visible = camera(tool) and (raised or extra == second)
 	end
+	if tool and row then
+		local key = if pad then "RT " elseif tool.borrowed and mouse then "CLICK: " else ""
+		if tool.name == "Cover" then
+			use.Text = key .. (if me:GetAttribute("ToolOn") then `OFF {uses}s` elseif uses > 0 then `COVER {uses}s` else "WORN OUT")
+		elseif left > 0 and (tool.name ~= "Camera" or raised or not tool.borrowed) then
+			use.Text = `Wait {left}s`
+		elseif tool.borrowed then
+			use.Text = key .. (if raised then "SNAP" else ACTS[tool.name] or "USE") .. (if row.uses > 0 then (if uses > 0 then ` ×{uses}` else " EMPTY") else "")
+		else
+			use.Text = (if pad then "RT " else "USE ") .. (if uses > 0 then `×{uses}` else "FLASH")
+		end
+		if camera(tool) then
+			second.Text = (if pad then "LT " elseif mouse then "RIGHT: " else "") .. (if raised then "LOWER" else "RAISE")
+			third.Text = (if pad then "R3 " elseif mouse then "WHEEL: " else "") .. "ZOOM"
+		end
+	elseif belt then
+		use.Text = if mouse then `KEY {me:GetAttribute("Slot") or 0}: TOOL` elseif pad then "RB: TOOL" else "TAKE TOOL"
+	end
+	shorten()
+	beep()
+end
+
+local function buildDial(gui: ScreenGui)
+	dial = Ui.make("Frame", { Name = "Detector", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.55, 0), Size = UDim2.fromOffset(116, 78), BackgroundColor3 = Kit.CHARCOAL, Visible = false, ClipsDescendants = true }, gui)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0, 10) }, dial)
+	Ui.make("UIStroke", { Color = Kit.IVORY, Thickness = 2.5 }, dial)
+	for i, colour in { Kit.BLUE, Kit.YELLOW, Kit.MINT } do
+		Kit.box(dial, 10 + (i - 1) * 33, 8, 30, 6, colour, 3)
+	end
+	needle = Ui.make("Frame", { Name = "Needle", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(58, 56), Size = UDim2.fromOffset(4, 72), BackgroundTransparency = 1, Rotation = -70 }, dial) -- turns around its middle, and only the upper half is there
+	Kit.box(needle, 0, 0, 4, 36, Kit.RED, 2)
+	warm = Kit.text(dial, "", 0, 56, 116, 20, 15, Kit.IVORY, Enum.TextXAlignment.Center)
+	warm.ZIndex = 3
+end
+
+-- Everybody nearby hears what somebody does with theirs.
+local function listen(player: Player)
+	player:GetAttributeChangedSignal("ToolUsed"):Connect(function()
+		local text = player:GetAttribute("ToolUsed")
+		local sound = type(text) == "string" and SOUNDS[text:match("^%a+") or ""]
+		local root = player.Character and player.Character.PrimaryPart
+		if sound and root then
+			Sfx.at(root.Position, sound[1], sound[2], sound[3])
+		end
+	end)
 end
 
 function Controller.Attach(gui: ScreenGui)
-	use = Kit.button(gui, "USE", 0, 0, 116, 52, Kit.YELLOW, Kit.CHARCOAL, 17, fire)
-	local base = use.Parent :: Frame
-	base.AnchorPoint, base.Position = Vector2.new(1, 0.5), UDim2.new(1, -12, 0.55, 0)
+	local function key(words: string, y: number, act: () -> ()): TextButton
+		local button = Kit.button(gui, words, 0, 0, 124, 52, Kit.YELLOW, Kit.CHARCOAL, 16, act)
+		local base = button.Parent :: Frame
+		base.AnchorPoint, base.Position, base.Visible = Vector2.new(1, 0.5), UDim2.new(1, -12, 0.55, y), false
+		return button
+	end
+	use = key("USE", 0, press)
+	second, third = key("RAISE", -60, PhotoController.Toggle), key("ZOOM", -120, function()
+		PhotoController.Zoom()
+	end)
 	aim = Kit.text(gui, "+\nAIM NET", 0, 0, 92, 48, 18, Kit.IVORY, Enum.TextXAlignment.Center)
 	aim.AnchorPoint, aim.Position = Vector2.new(0.5, 0.25), UDim2.fromScale(0.5, 0.5)
 	local stroke = Instance.new("UIStroke")
 	stroke.Color, stroke.Thickness, stroke.Parent = Kit.CHARCOAL, 2, aim
+	buildDial(gui)
 	Controller.Draw()
 	task.spawn(function()
 		while gui.Parent do
@@ -70,16 +214,42 @@ function Controller.Attach(gui: ScreenGui)
 		end
 	end)
 	Input.InputBegan:Connect(function(input, processed)
-		if not processed and (input.UserInputType == Enum.UserInputType.MouseButton1 or input.KeyCode == Enum.KeyCode.ButtonR2) then
+		if processed or me:GetAttribute("SettingsOpen") then
+			return
+		elseif input.UserInputType == Enum.UserInputType.MouseButton1 or input.KeyCode == Enum.KeyCode.ButtonR2 then
 			fire()
+		elseif camera(held()) and (input.UserInputType == Enum.UserInputType.MouseButton2 or input.KeyCode == Enum.KeyCode.ButtonL2) then
+			PhotoController.Toggle()
+		elseif input.KeyCode == Enum.KeyCode.ButtonR3 then
+			PhotoController.Zoom()
 		end
 	end)
+	Input.InputChanged:Connect(function(input, processed)
+		if not processed and input.UserInputType == Enum.UserInputType.MouseWheel then
+			PhotoController.Zoom(if input.Position.Z > 0 then 1 else -1)
+		end
+	end)
+	ProximityPromptService.PromptButtonHoldBegan:Connect(function(prompt, player)
+		local kit = me:GetAttribute("Kit") :: string?
+		if player == me and kit and WORK[kit] and Tools.row(kit, true).on == prompt:GetAttribute("Work") then
+			Sfx.play(WORK[kit], 0.6)
+		end
+	end)
+	State.Notice.OnClientEvent:Connect(function(reason: string)
+		if reason == "TaskStep" and me:GetAttribute("Kit") == "Basket" then
+			Sfx.play("BasketDrop", 0.5)
+		end
+	end)
+	Players.PlayerAdded:Connect(listen)
+	for _, player in Players:GetPlayers() do
+		listen(player)
+	end
 	me:GetAttributeChangedSignal("ToolReady"):Connect(function()
-		local item = held()
+		local tool = held()
 		local root = me.Character and me.Character.PrimaryPart
-		if root and item and (me:GetAttribute("ToolReady") or 0) > workspace:GetServerTimeNow() then
-			local loud = item.kind == "ToolCrackers"
-			if loud or item.kind == "ToolCamera" then
+		if root and tool and not tool.borrowed and waits() > 0 then
+			local loud = tool.name == "Crackers"
+			if loud or tool.name == "Camera" then
 				Fx.Sparkle(root.Position + root.CFrame.LookVector * 3)
 			end
 			Sfx.at(root.Position, if loud then "SmashCans" else "ProblemSwap", 0.55, 60)

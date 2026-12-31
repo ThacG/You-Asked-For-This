@@ -122,7 +122,7 @@ end
 
 local Tools = require(script.Parent.Tools)
 for id, row in Tools.List do
-	RunConfig.Loot["Tool" .. id] = { name = row.name, value = 0, odds = 0, shape = "Block", size = Vector3.new(1.1, 0.85, 1.45), color = Color3.fromHex("FFCA38") }
+	RunConfig.Loot["Tool" .. id] = { name = row.name, value = 0, odds = 0, shape = "Block", size = row.size or Vector3.new(1.1, 0.85, 1.45), color = Color3.fromHex(row.color or "FFCA38") }
 end
 
 local Nerve = require(script.Parent.Nerve)

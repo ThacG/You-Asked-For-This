@@ -22,6 +22,7 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
 local State = require(Client:WaitForChild("State"))
 local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
+local StormController = require(script.Parent:WaitForChild("StormController"))
 
 local ProblemController = {}
 
@@ -312,6 +313,10 @@ local function legs()
 	end
 	if player:GetAttribute("HeadSize") then -- a big head does not pass a narrow door upright
 		move = Ailments.walk(root, move or wish(humanoid)) or move
+	end
+	local drawn = StormController.Pull(root, humanoid.WalkSpeed)
+	if drawn then
+		move = (move or wish(humanoid)) + drawn
 	end
 	local tied = anchor(player)
 	if tied then

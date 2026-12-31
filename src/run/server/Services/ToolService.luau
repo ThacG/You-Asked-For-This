@@ -2,6 +2,7 @@
 local Players = game:GetService("Players")
 local Run = game:GetService("ReplicatedStorage").Run
 local Tools = require(Run.Tools)
+local RackService = require(script.Parent.RackService)
 local Jobs = require(Run.Jobs)
 local Body = require(script.Parent.Parent.Body)
 local DepthMap = require(script.Parent.Parent.DepthMap)
@@ -12,6 +13,8 @@ local Storage = require(script.Parent.StorageService)
 local World = require(script.Parent.DepthWorld)
 local State = require(script.Parent.StateService)
 local Tally = require(script.Parent.Parent.Tally)
+-- The tools of the depths: out of cabinets, into a pocket. Those of the tasks stand on a rack and belong to RackService. Both share the
+-- list, the waiting, the aiming, the remote and the button.
 local Service = {}
 local ctx: any
 local devices: { any } = {}
@@ -38,6 +41,8 @@ function Service.Load(context: any)
 	local forced = World.dev("Tool")
 	if forced == "Off" then
 		return
+	elseif forced and not table.find(Tools.Order, forced) then
+		forced = nil
 	end
 	local picks = Tools.cabinets(ctx.sheet.seed, forced)
 	ctx.cameras = not (forced and Tools.List[forced] and forced ~= "Camera")
@@ -187,7 +192,12 @@ local function affect(p: Player, name: string, at: Vector3, aim: Vector3): boole
 	return best ~= nil
 end
 
-function Service.Use(p: Player, id: any, yaw: any)
+-- id: of the item in the pocket, or "Kit" for what was borrowed from the rack.
+function Service.Use(p: Player, id: any, yaw: any, extra: any)
+	if id == "Kit" then
+		RackService.Use(p, yaw, extra)
+		return
+	end
 	if not ctx or not World.ready(ctx, p) or type(yaw) ~= "number" or not (math.abs(yaw) <= math.pi) then
 		return
 	end

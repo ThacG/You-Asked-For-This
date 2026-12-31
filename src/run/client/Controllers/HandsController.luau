@@ -23,7 +23,7 @@ local NEAR = 0.36
 local THICK = 0.56 -- how thick a wrist looks, whatever body somebody wears
 
 -- One hand: how each thing is held. Palm: it lies in the open hand. Side: the hand is around its right edge.
-local GRIPS = { Mug = "Side", Beans = "Side", Briefcase = "Side" } :: { [string]: string }
+local GRIPS = { Mug = "Side", Beans = "Side", Briefcase = "Side", ToolNet = "Side", ToolStick = "Side", ToolWrench = "Side", ToolHorn = "Side", ToolLunchbox = "Side", ToolBasket = "Side" } :: { [string]: string }
 local TURN = { Mug = -8, Beans = 12, Briefcase = 10, Fish = 24, Pizza = 20, Cheese = 40, Cash = 30 } :: { [string]: number }
 
 type Bone = { part: BasePart, size: Vector3, top: CFrame, bottom: CFrame }
@@ -202,16 +202,16 @@ local function fit(size: Vector3): number
 end
 
 -- Several small things of a task lie side by side in your arms, further left and smaller when the right hand holds something else.
-local ROOM, ASIDE = { 2.3, 1.25, 0.88 }, { { 0 }, { 0.66, -0.66 }, { 0, -0.92, 0.92 } }
+local ROOM, ASIDE = { 2.3, 1.25, 0.88, 0.88 }, { { 0 }, { 0.66, -0.66 }, { 0, -0.92, 0.92 }, { 0, -0.92, 0.92, 0 } } -- a fourth one sits on top of the first
 local function bagged(): number
-	return math.clamp((player:GetAttribute("TaskBag") or 0) :: number, 0, 3)
+	return math.clamp((player:GetAttribute("TaskBag") or 0) :: number, 0, 4)
 end
 local function slot(size: Vector3, place: number): (Vector3, number)
-	local count, busy = math.max(bagged(), math.min(place, 3)), item ~= nil and not item.big
+	local count, busy = math.max(bagged(), math.min(place, 4)), item ~= nil and not item.big
 	local small = if busy then 0.6 else 1
 	local scale = math.min(1, ROOM[count] * small / size.X, HIGH * small / size.Y, DEEP * small / size.Z)
 	local x = (ASIDE[count][math.min(place, count)] or 0) * small - (if busy then 0.95 else 0)
-	return V(x, lift(size.Y * scale), FRONT - 0.25 - size.Z * scale / 2), scale
+	return V(x, lift(size.Y * scale) + (if place >= 4 then size.Y * scale * 0.9 else 0), FRONT - 0.25 - size.Z * scale / 2), scale
 end
 
 -- For CreatureController: is the view showing arms, and where does an animal of this size stand in them. Gives the ground under its feet
@@ -334,7 +334,7 @@ end
 local function draw(dt: number)
 	local character, camera = player.Character, workspace.CurrentCamera
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not own or not character or not humanoid or camera.CameraType == Enum.CameraType.Scriptable then
+	if not own or not character or not humanoid or camera.CameraType == Enum.CameraType.Scriptable or player:GetAttribute("Zoom") then -- behind a raised camera there is nothing to see of them
 		if rig then
 			rig.Parent = nil
 		end

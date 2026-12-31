@@ -35,12 +35,15 @@ local PyramidService = require(script.Parent.PyramidService)
 local ProblemService = require(script.Parent.ProblemService)
 local Places = require(ReplicatedStorage.Run.Places)
 local Problems = require(ReplicatedStorage.Run.Problems)
+local RackService = require(script.Parent.RackService)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
 local ShiftService = require(script.Parent.ShiftService)
 local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local StormService = require(script.Parent.StormService)
+local Whirl = require(script.Parent.Parent.Creatures.Whirl)
 local StrikeService = require(script.Parent.StrikeService)
 local SurpriseService = require(script.Parent.SurpriseService)
 local Threats = require(ReplicatedStorage.Run.Threats)
@@ -340,6 +343,7 @@ end
 -- Every part ends by itself. One that fails must not keep the next map from being built.
 function ContractService.Unload()
 	Guard.run("End Depth.Reset", Depth.Reset)
+	Guard.run("End RackService.Unload", RackService.Unload)
 	Guard.run("End ObjectiveService.Unload", ObjectiveService.Unload)
 	if carrier then
 		Guard.run("End carrying", place, nil)
@@ -900,6 +904,7 @@ function ContractService.Load(newSheet: any)
 		table.insert(spots, { x = x, z = z })
 		TrapService.Load(map, sheet, spots, around)
 	end
+	Guard.run("Rack", RackService.Load, sheet.task) -- a contract without its tools can still be done
 	Depth.Build(bird :: Model, prompt, function()
 		if map.calm and (sheet.task == "Catch" or TrickService.Anytime(sheet.spec.target)) then -- most tricks are all about being caught
 			TrickService.Load(map, sheet.spec.target, bird :: Model, sheet.seed, sheet.depth)
@@ -1052,7 +1057,7 @@ local function strike(player: Player, how: string, away: Vector3, share: number?
 		popped(player)
 	end
 	if humanoid.Health > 0 then
-		StateService.Tell(player, how, away)
+		StateService.Tell(player, if CurseService.Spares(player, how) then "LetGo" else how, away)
 		CurseService.Struck(player, how)
 	end
 end
@@ -1191,6 +1196,7 @@ function ContractService.Step(crew: { Player }, now: number): string?
 			prompt.Enabled = true
 		end
 	end
+	Guard.run("Rack", RackService.Step, now)
 	Guard.run("Depth", Depth.Step, now, ContractService.Target() ~= "Loose", bird :: Model)
 	Guard.run("Smash", SmashService.Step, now)
 	Guard.run("Shift", ShiftService.Step, now, ContractService.Target() ~= "Loose")
@@ -1233,7 +1239,7 @@ local function crush(player: Player, damage: number, why: string, away: Vector3?
 			player:SetAttribute("SlowUntil", now + hurts.slow)
 		end
 		if humanoid.Health > 0 then
-			StateService.Tell(player, why, away)
+			StateService.Tell(player, if CurseService.Spares(player, why) then "LetGo" else why, away)
 			CurseService.Struck(player, why)
 		end
 	end
@@ -1275,6 +1281,16 @@ function ContractService.Start()
 	CurseService.Drop = function(player)
 		if not CarryService.PutDown(player) then
 			ContractService.PutDown(player)
+		end
+	end
+	StormService.Drop = CurseService.Drop
+	StormService.Hurt = function(player, hurts) -- a hard landing, which nobody dies from
+		local humanoid = Body.humanoid(player)
+		if ContractService.IsOpen() and humanoid then
+			hitAt[player] = workspace:GetServerTimeNow()
+			Depth.Hurt(player)
+			humanoid:TakeDamage(Whirl.hurt(humanoid.Health, pain(hurts)))
+			popped(player)
 		end
 	end
 	StrikeService.Hit = function(player, damage, why, away)

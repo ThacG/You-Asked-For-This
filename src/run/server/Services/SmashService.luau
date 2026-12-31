@@ -304,11 +304,13 @@ local function breach(now: Scene, breaches: { Smash.Breach }, x: number, z: numb
 end
 
 -- Breaks the walls in this square of the map. power: 4 when nothing is said, which also opens outer walls and brings houses down.
-function SmashService.Breach(x: number, z: number, size: number, power: number?)
+function SmashService.Breach(x: number, z: number, size: number, power: number?): number -- how many
 	local now = scene
+	local breaches = if now then Smash.breach(now.state, { x = x, z = z, w = size, d = size }, power) else {}
 	if now then
-		breach(now, Smash.breach(now.state, { x = x, z = z, w = size, d = size }, power), x, z)
+		breach(now, breaches, x, z)
 	end
+	return #breaches
 end
 
 -- Sweeps away what hangs and stands around that is nobody's furniture: door frames, pillars, litter.

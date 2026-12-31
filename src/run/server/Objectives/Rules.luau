@@ -5,6 +5,7 @@
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local DepthMap = require(script.Parent.Parent.DepthMap)
 local Objectives = require(game:GetService("ReplicatedStorage").Run.Objectives)
+local Tools = require(game:GetService("ReplicatedStorage").Run.Tools)
 
 local Rules = {}
 
@@ -15,15 +16,18 @@ export type Post = {
 	on: boolean, -- it can be used, unless needs says you have to bring something
 	lit: number?, holder: any?, -- an end of a rainbow: until when it is lit, and who lit it
 	needs: string?, by: any?, done: boolean, hops: number, hopAt: number,
+	home: Point?, left: number?, -- waits in the capsule and goes back there: since when nobody was near it
 }
 export type Event = { kind: string, x: number?, z: number?, loud: number?, who: any?, reason: string?, detail: any? } -- Noise, Tell or Say
 export type World = { now: number, hunters: { Point }, sees: (Point, Point) -> boolean }
-export type Walker = { x: number, z: number, yaw: number, speed: number, mode: string, leader: any?, path: { Point }, planAt: number, since: number, until_: number, calm: number }
+export type Walker = { x: number, z: number, yaw: number, speed: number, mode: string, leader: any?, path: { Point }, planAt: number, since: number, until_: number, calm: number, called: number? }
 export type State = {
 	id: string, row: Objectives.Row, crew: number, depth: number, have: number, need: number, stage: string, -- Work, then Carry or Home
 	posts: { Post }, bag: { [any]: { Post } }, out: { Event }, sites: any, random: Random, home: Point, spot: Point,
 	time: number, mood: string, humAt: number, alarmAt: number?, real: number, poses: { { mode: string, x: number, z: number } }, nextAt: number, seen: Point, seenAt: number, walker: Walker?,
 	hits: number, sweets: number, rollAt: number, alone: boolean, far: number, -- the pinata and the rainbow
+	kit: { [any]: string }, quiet: { [any]: boolean }, -- who has which tool of the rack, and whose parcel lies under its cover
+	shot: string?, -- what became of the last picture: Good, NoView, Blurred or SamePose
 }
 
 Rules.Lens = 22 -- how close a camera has to be
@@ -41,6 +45,9 @@ Rules.Reach = 4.5 -- walking this close picks a sweet up
 Rules.Roll = 1.2 -- seconds until the sweets of a broken pinata lie still
 Rules.Stand = 6.5 -- this close keeps an end of the rainbow lit
 Rules.Together = 6 -- seconds an end stays lit for a crew
+Rules.Aboard = -11 -- where things wait in the capsule, behind the threshold in map space
+Rules.Near = 40 -- what belongs into the capsule stays where it lies as long as somebody is this close
+Rules.Prism = 1.5 -- so much longer an end stays lit for the prism
 Rules.Spare = 9 -- alone it stays lit as long as the way to the other end takes, and this much more
 local SCARED = { Run = true, Startle = true, Carried = true } :: { [string]: boolean }
 
@@ -111,8 +118,8 @@ local function ends(s: State)
 	s.far = walk(s, a, b)
 end
 
-local function lasts(s: State): number
-	return if s.alone then s.far / Rules.Walk + Rules.Spare else Rules.Together
+local function lasts(s: State, who: any): number
+	return (if s.alone then s.far / Rules.Walk + Rules.Spare else Rules.Together) * (if s.kit[who] == "Prism" then Rules.Prism else 1)
 end
 
 -- Both at once: there it is.
@@ -193,9 +200,14 @@ function Rules.new(id: string, sites: any, home: Point, crew: number, depth: num
 		posts = {}, bag = {}, out = {}, sites = sites, random = Random.new(seed * 17 + depth), home = { x = at.x, z = at.z }, spot = { x = at.x, z = at.z },
 		time = 0, mood = "", humAt = 0, alarmAt = nil, real = 0, poses = {}, nextAt = 0, seen = { x = at.x, z = at.z }, seenAt = 0, walker = nil,
 		hits = 0, sweets = 0, rollAt = 0, alone = crew < 2, far = 0,
+		kit = {}, quiet = {}, shot = nil,
 	}
 	local function free(): Point
 		return DepthMap.take(sites) or sites.spots[s.random:NextInteger(1, #sites.spots)]
+	end
+	local function aboard(kind: string, number: number) -- in the capsule, one behind the other on the right side
+		local at = { x = -4.4, z = Rules.Aboard + (number - 1) * 2.6 }
+		add(s, kind, at, 0.5).home = at
 	end
 	local function scatter(kind: string, hold: number)
 		for _ = 1, s.need do
@@ -218,7 +230,7 @@ function Rules.new(id: string, sites: any, home: Point, crew: number, depth: num
 		scatter("Box", 0.5)
 	elseif id == "Deliver" then
 		for i = 1, s.need do
-			add(s, "Parcel", land(sites, (i - (s.need + 1) / 2) * 5, 13), 0.5)
+			aboard("Parcel", i)
 			add(s, "Desk", if i == 1 then s.home else free(), 1.5, "Parcel")
 		end
 	elseif id == "Guard" then
@@ -226,7 +238,7 @@ function Rules.new(id: string, sites: any, home: Point, crew: number, depth: num
 	elseif id == "Wake" then
 		scatter("Clock", 1.5 + 0.5 * (tough and tough.more or 0))
 	elseif id == "Swap" then
-		add(s, "Stand", land(sites, 0, 13), 0.5)
+		aboard("Stand", 1)
 		add(s, "Swap", s.home, 1.5, "Copy")
 	elseif id == "Find" then
 		scatter("Look", 1)
@@ -249,6 +261,18 @@ function Rules.holds(s: State, who: any): number
 	return if s.bag[who] then #s.bag[who] else 0
 end
 
+-- How many things for the task fit into somebody's arms.
+function Rules.room(s: State, who: any): number
+	local tool = s.kit[who] and Tools.row(s.kit[who], true)
+	return (s.row.room or 1) + (if tool and tool.room and not s.row.big then tool.room else 0)
+end
+
+-- How long somebody has to hold E there.
+function Rules.hold(s: State, who: any, post: Post): number
+	local tool = s.kit[who] and Tools.row(s.kit[who], true)
+	return post.hold * (if tool and tool.quick and tool.on == post.kind and not post.needs then tool.quick else 1)
+end
+
 -- What somebody can do at a post right now. Nil: nothing.
 function Rules.can(s: State, who: any, post: Post): boolean
 	if s.stage ~= "Work" or not post or not post.on or post.done or post.by ~= nil then
@@ -260,7 +284,7 @@ function Rules.can(s: State, who: any, post: Post): boolean
 	elseif post.needs then
 		return count > 0
 	elseif s.row.bag and post.kind ~= "Bench" then
-		return count < (s.row.room or 1)
+		return count < Rules.room(s, who)
 	end
 	return count == 0
 end
@@ -343,7 +367,7 @@ function Rules.use(s: State, who: any, number: number, world: World): boolean
 		tell(s, "Cardboard", nil, math.max(1, math.round(away(post, real) / 3)))
 		return true
 	elseif kind == "Pinata" then
-		s.hits += 1
+		s.hits = math.min(s.need, s.hits + (if s.kit[who] == "Stick" then 2 else 1))
 		s.have = s.hits
 		if s.hits >= s.need then
 			burst(s, post, world.now)
@@ -358,7 +382,7 @@ function Rules.use(s: State, who: any, number: number, world: World): boolean
 		sweet(s, post)
 		return true
 	elseif kind == "End" then
-		post.lit, post.holder = world.now + lasts(s), who
+		post.lit, post.holder = world.now + lasts(s, who), who
 		shine(s, world.now)
 		return true
 	elseif kind == "Walker" and s.walker then
@@ -371,24 +395,24 @@ function Rules.use(s: State, who: any, number: number, world: World): boolean
 	return false
 end
 
--- A picture of the living thing. mode: its mood, from its brain. Tells the photographer what was wrong with a bad one.
+-- A picture of the living thing. mode: its mood, from its brain. s.shot says what was wrong with a bad one, the printed card shows it.
 function Rules.photo(s: State, who: any, from: Person, thing: { x: number, z: number, mode: string }, world: World): boolean
 	if s.id ~= "Photo" or s.stage ~= "Work" or world.now < s.nextAt or from.aboard or away(from, thing) > Rules.Lens then
 		return false
 	end
-	s.nextAt = world.now + 1.5
+	s.nextAt, s.shot = world.now + 1.5, "Good"
 	if not world.sees(from, thing) then
-		tell(s, "NoView", who)
+		s.shot = "NoView"
 		return false
 	end
 	noise(s, from, 40) -- the flash
 	if SCARED[thing.mode] then
-		tell(s, "Blurred", who)
+		s.shot = "Blurred"
 		return false
 	end
 	for _, pose in s.poses do
 		if pose.mode == thing.mode and away(pose, thing) < Rules.Apart then
-			tell(s, "SamePose", who)
+			s.shot = "SamePose"
 			return false
 		end
 	end
@@ -410,10 +434,55 @@ function Rules.drop(s: State, who: any, x: number, z: number): boolean
 	end
 	s.bag[who] = nil
 	for i, post in bag do
-		local at = land(s.sites, x + (i - 1) * 3, math.max(z, 2))
-		post.on, post.by, post.x, post.z = true, nil, at.x, at.z
+		local at = if post.home and z < 2 then post.home else land(s.sites, x + (i - 1) * 3, math.max(z, 2))
+		post.on, post.by, post.x, post.z, post.left = true, nil, at.x, at.z, nil
 	end
 	return true
+end
+
+-- What the capsule keeps is there again once it was left lying for a while.
+local function returns(s: State, now: number, people: { Person })
+	for _, post in s.posts do
+		local home = post.home
+		if not home or post.by ~= nil or post.done or post.z < 0 then
+			continue
+		end
+		local close = post.left == nil
+		for _, person in people do
+			close = close or away(person, post) < Rules.Near
+		end
+		if close then
+			post.left = now
+		elseif now - (post.left :: number) >= Tools.Back then
+			post.x, post.z, post.left = home.x, home.z, nil
+			tell(s, "CopyBack")
+		end
+	end
+end
+
+-- The whistle: it comes back to whoever blows it. True when it heard and comes.
+function Rules.whistle(s: State, who: any, from: Point, now: number): boolean
+	local walker = s.walker
+	if not walker or s.stage ~= "Work" then
+		return false
+	end
+	noise(s, from, Tools.WhistleNoise)
+	local gap = away(from, walker)
+	if gap > Tools.List.Whistle.reach or walker.mode == "Panic" then
+		tell(s, if walker.mode == "Panic" then "WhistlePanic" else "WhistleFar", who)
+		return false
+	end
+	walker.mode, walker.leader, walker.since, walker.planAt, walker.path = "Follow", who, now, 0, {}
+	walker.called = now + gap / Rules.Walk * 1.6 + 3 -- time to catch up with whoever is further away than it usually follows
+	s.posts[1].on = false
+	table.insert(s.out, { kind = "Say", reason = "Visit" })
+	return true
+end
+
+-- The detector: how near the real one is, 0 to 1.
+function Rules.signal(s: State, from: Point): number
+	local real = s.posts[s.real]
+	return if s.id == "Find" and s.stage == "Work" and real then Tools.signal(away(from, real)) else 0
 end
 
 local function hop(s: State, post: Post, from: Person, now: number)
@@ -476,7 +545,7 @@ local function escort(s: State, walker: Walker, dt: number, now: number, people:
 		if leader then
 			dx, dz = Grid.between(walker, leader) -- at the other end of the stairs is close
 		end
-		if not leader or math.sqrt(dx * dx + dz * dz) > Rules.Lost then
+		if not leader or (math.sqrt(dx * dx + dz * dz) > Rules.Lost and now >= (walker.called or 0)) then
 			wait("ItLostYou")
 		elseif away(walker, { x = 0, z = 0 }) < 6 then
 			walker.speed, s.have = 0, 1
@@ -525,6 +594,9 @@ function Rules.step(s: State, dt: number, now: number, people: { Person }, hunte
 	if s.stage ~= "Work" then
 		return
 	end
+	if s.id == "Swap" or s.id == "Deliver" then
+		returns(s, now, people)
+	end
 	if s.id == "Pinata" and s.hits >= 1 and now >= s.rollAt then
 		for _, post in s.posts do
 			if s.stage == "Work" and post.kind == "Sweet" and not post.done then
@@ -544,7 +616,7 @@ function Rules.step(s: State, dt: number, now: number, people: { Person }, hunte
 			end
 			for _, person in if post.lit then people else {} do
 				if away(person, post) < Rules.Stand then -- it stays lit while somebody stands there
-					post.lit = now + lasts(s)
+					post.lit = now + lasts(s, person.id)
 					break
 				end
 			end
@@ -601,7 +673,7 @@ function Rules.step(s: State, dt: number, now: number, people: { Person }, hunte
 		if now >= s.humAt then
 			s.humAt = now + 8
 			for _, person in people do
-				if s.bag[person.id] and not person.aboard then
+				if s.bag[person.id] and not person.aboard and not s.quiet[person.id] then
 					noise(s, person, if s.id == "Feed" then Rules.Smell else Rules.Hum)
 				end
 			end
@@ -643,6 +715,7 @@ function Rules.measure(id: string, sites: any, home: Point, crew: number, depth:
 	local s = Rules.new(id, sites, home, crew, depth, seed, tough)
 	local floor, me = sites.floor, "Solo"
 	local function gap(a: Point, b: Point): number
+		a, b = if a.z < 0 then { x = 0, z = 0 } else a, if b.z < 0 then { x = 0, z = 0 } else b -- the capsule is behind the threshold
 		local goal = Grid.nearest(floor, b.x, b.z)
 		return if goal then Grid.search(floor, a, math.huge, b).cost[goal] or 0 else 0
 	end

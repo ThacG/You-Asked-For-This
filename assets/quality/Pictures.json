@@ -2137,5 +2137,261 @@
    "clean": 8.0
   },
   "stamp": "90bdfcba912e"
+ },
+ "ui/Concept_Stuff_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "rarity word shows pink for legendary, the game's legendary is orange",
+   "search field has little use on a phone, so it stays small"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "ccccfc6aec05"
+ },
+ "ui/Concept_Index_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "the big die-cut stickers need a white outline the game cannot draw around a model, so a paper card goes behind"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "6506523c27c3"
+ },
+ "ui/Concept_Profile_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "only one column, so more scrolling"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 8.5,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "783ed07da453"
+ },
+ "ui/Concept_Awards_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "four certificates side by side are narrow on a phone"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.5,
+   "style": 9.5,
+   "design": 9.5,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "391f61e0cb16"
+ },
+ "Concept_Offices_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "violet is stronger than in the lobby; two storeys need a wide stair for the camera"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "48d629b02481"
+ },
+ "Concept_Boss_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "the phone receiver changes sides between the views; soft fuzz has to become clean tufts"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 10.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "68da8bf3c6d5"
+ },
+ "Concept_Boss_B.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "an angry moustached manager is the more common idea"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.5,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "1629b569a836"
+ },
+ "Concept_Boss_C.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "more realistic wood than the rest of the lobby"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.5,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "b87f98e819fd"
+ },
+ "Concept_Monsters7_A.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "fur of the rat and trim of Santa have to become chunky tufts"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "0dd330214b77"
+ },
+ "Concept_Targets5_A.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the umbrella has no legs, it hops on its hook"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.5
+  },
+  "stamp": "219c2a6d3460"
+ },
+ "Concept_Tools_A.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the prism needs its brass frame to read from far"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.5,
+   "build": 9.5,
+   "clean": 9.5
+  },
+  "stamp": "0ff24e0a7098"
+ },
+ "Concept_Underwater_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "very many corals, build few kinds and repeat them; light on the sand by texture"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "1b616c67d074"
+ },
+ "Concept_Moon_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "middle of the ground is even, craters have to carry the route"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "52cdaf3a1477"
+ },
+ "Concept_Tutorial_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "rooms are narrow in the picture, make them wide enough for the camera"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.5,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "8dd6b3761e12"
+ },
+ "ui/Concept_BossTalk_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "the room behind is a stage instead of the shop corner, only the paper counts"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 8.5,
+   "style": 9.0,
+   "design": 9.5,
+   "build": 9.0,
+   "clean": 9.5
+  },
+  "stamp": "09bf6f5a8792"
  }
 }

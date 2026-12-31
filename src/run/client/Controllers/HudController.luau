@@ -23,6 +23,7 @@ local Ui = require(Client:WaitForChild("Ui"))
 
 local DepthReport = require(script.Parent:WaitForChild("DepthReport"))
 local JobController = require(script.Parent:WaitForChild("JobController"))
+local Tools = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Tools"))
 local ToolController = require(script.Parent:WaitForChild("ToolController"))
 local Nerve = require(ReplicatedStorage.Run:WaitForChild("Nerve"))
 local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
@@ -423,11 +424,13 @@ local function drawCarry(phase: string)
 	local now = items[slotNow]
 	local loose = now ~= nil and phase == "Contract" and not (me and me.aboard)
 	local key = if keys == Enum.PreferredInput.KeyboardAndMouse then `   G drops it, {slotNow} puts it away` elseif keys == Enum.PreferredInput.Gamepad then "   ▼ drops it" else "   Tap it to put it away"
-	held.Visible = now ~= nil and not both.Visible and phase == "Contract"
-	held.Text = if now then Mutations.rich(RunConfig.Loot[now.kind].name, now.kind, now.m) .. (if loose then key else "") else ""
+	local kit, out = ToolController.Kit() -- borrowed from the rack. It is in the hand when no pocket is in use
+	local tool = if out and kit then Tools.row(kit, true) else nil
+	held.Visible = (now ~= nil or tool ~= nil) and not both.Visible and phase == "Contract"
+	held.Text = if now then Mutations.rich(RunConfig.Loot[now.kind].name, now.kind, now.m) .. (if loose then key else "") elseif tool then tool.name .. ": " .. string.lower(tool.tip or "") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then "   G puts it down" else "") else ""
 	bothName.Text = if burden then RunText.name(burden) else ""
 	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then "DROP G" elseif keys == Enum.PreferredInput.Gamepad then "DROP ▼" else "DROP"
-	dropTouch.base.Visible = loose and not watching and not HudController.ShelfOpen and not both.Visible and keys == Enum.PreferredInput.Touch
+	dropTouch.base.Visible = (loose or tool ~= nil) and not watching and not HudController.ShelfOpen and not both.Visible and keys == Enum.PreferredInput.Touch
 end
 
 -- Bottom: the control desk with RETURN and GO DEEPER. A lamp over each button for everyone who chose it.
@@ -772,7 +775,7 @@ function HudController.Start()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) -- it listens to the same keys
 	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
-	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching" } do
+	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
 	end
 	State.Notice.OnClientEvent:Connect(notify)
