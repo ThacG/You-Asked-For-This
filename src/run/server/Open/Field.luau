@@ -1132,7 +1132,7 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 			table.insert(flats, { x = piece.x, z = piece.z, w = wide, d = wide, soft = 12 })
 		end
 	end
-	if land.tide then -- a reef shelf may lie close to the capsule, and the ground in front of the door stays level
+	if land.tide or land.moon then -- a reef shelf or a crater rim may lie close to the capsule, and the ground in front of the door stays level
 		table.insert(flats, flats[1])
 	end
 	if land.corn or land.walled then -- whatever stands on the slope of the barn's or the keep's hill is level with that slope

@@ -15,6 +15,7 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
 
 local NEAR = 140 -- studs. nothing further away is moved
+local HINGE = CFrame.new(0, 3, 4) -- where the shell of the clam turns, from its foot. Its mouth looks along -Z
 local BUBBLE = Color3.fromHex("9ADCFF") -- blue is information
 local PER_VENT, PER_LANE = 6, 24
 
@@ -27,6 +28,7 @@ local vents: { { at: Vector3, bubbles: { Part } } } = {}
 local lanes: { { from: Vector3, to: Vector3, bubbles: { Part } } } = {}
 local turtles: { [Player]: { { part: BasePart, at: CFrame } } } = {}
 local pearls: { [BasePart]: Part } = {}
+local lids: { [BasePart]: { part: BasePart, foot: CFrame, centre: CFrame, up: number } } = {} -- the upper shells, once the clam has its model
 local whale: { { part: BasePart, at: CFrame } }? = nil
 local sung = 0
 local meter: { gui: ScreenGui, word: TextLabel, rounds: { Frame } }?
@@ -190,6 +192,12 @@ local function creatures(time: number)
 			turtles[who] = nil
 		end
 	end
+	for who, list in turtles do -- of somebody who left the game in the middle of a ride
+		if not who.Parent then
+			destroy(list)
+			turtles[who] = nil
+		end
+	end
 	local folder = map
 	local song = folder and folder:GetAttribute("Song") :: number?
 	local at = folder and folder:GetAttribute("SongAt") :: Vector3?
@@ -212,6 +220,14 @@ local function creatures(time: number)
 		pearl.Size = Vector3.one * (if what == "Pearl" then 2 else 1.2)
 		pearl.Color = if what == "Pearl" then Color3.fromHex("FFF4D0") else Color3.fromHex("FF7060")
 		pearl.CFrame = CFrame.new(part.Position + Vector3.yAxis * 3.2)
+		local lid = lids[part]
+		if lid then
+			local up = lid.up + ((if what == "Shut" then 0 else 0.75) - lid.up) * 0.12
+			if math.abs(up - lid.up) > 0.0005 then
+				lid.up = up
+				lid.part.CFrame = lid.foot * HINGE * CFrame.Angles(up, 0, 0) * HINGE:Inverse() * lid.centre
+			end
+		end
 	end
 end
 
@@ -220,6 +236,12 @@ local function find(item: Instance)
 		local pearl = bubble(2, Color3.fromHex("FFF4D0"))
 		pearl.Material = Enum.Material.Neon
 		pearls[item] = pearl
+		for _, near in workspace:GetPartBoundsInRadius(item.Position, 14) do
+			local centre = near:GetAttribute("Centre") :: Vector3?
+			if near.Name == "Lid" and centre then
+				lids[item] = { part = near, foot = near.CFrame * CFrame.new(-centre), centre = CFrame.new(centre), up = 0 }
+			end
+		end
 	end
 end
 
@@ -262,6 +284,7 @@ local function leave()
 	table.clear(lanes)
 	table.clear(turtles)
 	table.clear(pearls)
+	table.clear(lids)
 	if meter then
 		meter.gui.Enabled = false
 	end

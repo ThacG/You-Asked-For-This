@@ -2,7 +2,7 @@
 
     assets/.local/Tools/ears/venv/Scripts/python.exe scripts/audio/workshop.py <folder> [names]
 
-Reads the versions in use from assets/.local/Creatures/audio and writes mp3 files into <folder>. Then rate them with scripts/quality/trial.py.
+Reads the versions in use and writes mp3 files into <folder>. Then rate them with scripts/quality/trial.py.
 Anything noisy is shaped in the frequency domain, so a loop has no seam by itself."""
 import pathlib
 import sys
@@ -12,12 +12,13 @@ import miniaudio
 import numpy as np
 
 ROOT, RATE = pathlib.Path(__file__).resolve().parents[2], 48000
-HOME = ROOT / "assets/.local/Creatures/audio"
+HOMES = [ROOT / "assets/.local/Creatures/audio", ROOT / "assets/.local/BossDesk/audio"]
 PI = np.pi
 
 
 def read(name):
-    d = miniaudio.decode_file(str(HOME / f"{name}.mp3"), output_format=miniaudio.SampleFormat.FLOAT32, nchannels=1, sample_rate=RATE)
+    at = next(h / f"{name}.mp3" for h in HOMES if (h / f"{name}.mp3").exists())
+    d = miniaudio.decode_file(str(at), output_format=miniaudio.SampleFormat.FLOAT32, nchannels=1, sample_rate=RATE)
     return np.array(d.samples, float)
 
 

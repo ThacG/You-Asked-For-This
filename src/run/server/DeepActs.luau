@@ -10,6 +10,7 @@ local CapsuleService = require(script.Parent.Services.CapsuleService)
 local CarryService = require(script.Parent.Services.CarryService)
 local CurseService = require(script.Parent.Services.CurseService)
 local Deep = require(ReplicatedStorage.Run.Deep)
+local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
 local Treasures = require(ReplicatedStorage.Run.Treasures)
@@ -74,8 +75,8 @@ return function(tools: any): { [string]: any }
 			return true
 		end
 		local x, z = toMap(position)
-		for _, home in now.map.plan.homes do
-			if math.abs(x - home.x) <= DOME and math.abs(z - home.z) <= DOME then
+		for i, home in now.map.plan.homes do
+			if SmashService.Stands(i) and math.abs(x - home.x) <= DOME and math.abs(z - home.z) <= DOME then
 				return true
 			end
 		end
@@ -112,8 +113,9 @@ return function(tools: any): { [string]: any }
 		local bell = state.bells[Deep.nearest(state.bells, x, z) or 0]
 		local at = if bell then bell.stand else ground(now, 0, 12, 0)
 		local held = StorageService.Held(player)
-		if held then -- what they held stays where they were
-			StorageService.Lose(player.UserId, root.CFrame, held.slot)
+		if held then -- what they held lies on the ground below them, where somebody can pick it up
+			local floor = ground(now, x, z, 0).Y + humanoid.HipHeight + root.Size.Y / 2
+			StorageService.Lose(player.UserId, CFrame.new(root.Position.X, math.min(root.Position.Y, floor), root.Position.Z) * root.CFrame.Rotation, held.slot)
 		end
 		if CurseService.Drop then -- and nobody rides with a colleague or the thing to catch
 			CurseService.Drop(player)

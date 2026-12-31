@@ -89,6 +89,9 @@ local function show(item: Instance)
 		end
 		return
 	end
+	if row.act == "Whale" then -- it swims by, and nothing is here
+		return
+	end
 	local lamp = Props.lamp(part, LIGHT[row.act] or MINT, 13, 0.9)
 	local function light()
 		lamp.Enabled = not part:GetAttribute("Gone") and not part:GetAttribute("Rest")

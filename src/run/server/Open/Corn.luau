@@ -11,6 +11,7 @@ export type Corn = { blocks: { Block }, down: { [number]: boolean }, at: (number
 Corn.Size = 10
 Corn.High = 9
 Corn.Near = 12 -- closer than this, everybody sees everybody
+Corn.Kelp = 120 -- and this many blocks of kelp
 Corn.Most = 200
 local HALF_BLOCK = Corn.Size / 2
 local SLOT = 5 -- the lookup is this fine
@@ -147,16 +148,10 @@ function Corn.maze(random: Random): { { boolean } }
 	return grid
 end
 
--- No more than this many of the kelp.
-function Corn.cut(list: { Block }, most: number)
-	while #list > most do
-		table.remove(list)
-	end
-end
-
 -- Fills the zones that grow it. rooms: with kind and box. closed: where none may stand, as rectangles, things: what stands there already.
 function Corn.lay(random: Random, rooms: { any }, things: { any }, closed: { Rect }): Corn
 	local list: { Block } = {}
+	local most = Corn.Most
 	local function add(x: number, z: number, room: number)
 		local block = { x = x, z = z, room = room }
 		for _, box in things do
@@ -169,7 +164,7 @@ function Corn.lay(random: Random, rooms: { any }, things: { any }, closed: { Rec
 				return
 			end
 		end
-		if #list < Corn.Most then
+		if #list < most then
 			table.insert(list, block)
 		end
 	end
@@ -195,6 +190,7 @@ function Corn.lay(random: Random, rooms: { any }, things: { any }, closed: { Rec
 			end
 		end
 	end
+	most = math.min(Corn.Most, #list + Corn.Kelp) -- the farm keeps every block of its corn
 	for _, room in rooms do -- a kelp forest: six to a square, with lanes between them
 		if room.kind == "Kelp" then
 			for sx = -(room.w - 1) / 2, (room.w - 1) / 2 do
@@ -208,7 +204,6 @@ function Corn.lay(random: Random, rooms: { any }, things: { any }, closed: { Rec
 			end
 		end
 	end
-	Corn.cut(list, 120)
 	return Corn.new(list)
 end
 

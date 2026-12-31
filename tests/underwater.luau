@@ -145,6 +145,12 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		table.insert(gadgets, { part = part, at = one, stand = place(V.new(one.x + one.outX * 3, 0, one.z + one.outZ * 3)), name = "" })
 	end
 	local hurt = 0
+	local fell: { [number]: boolean } = {}
+	here.stand(base .. "Services/SmashService.luau", {
+		Stands = function(home)
+			return not fell[home]
+		end,
+	})
 	local act = here.load(base .. "DeepActs.luau")({
 		toMap = function(position)
 			return -position.X, position.Z
@@ -241,6 +247,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	pass(14.5)
 	check("the turtle comes at nothing", diver:GetAttribute("Turtle") ~= nil and heard(diver, "DeepTurtle") == 1 and anchored(diver))
 	check("what was in the hand stays there", #dropped == 1 and dropped[1].slot == 2 and near(-dropped[1].at.X, ax, 1) and near(dropped[1].at.Z, az, 1))
+	check("and it lies on the ground, not in the water above", dropped[1].at.Y <= 3.3)
 	check("and it lets go of the others", drops == 1)
 	held[diver] = nil
 	pass(3.2)
@@ -269,6 +276,11 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	move(diver, home.x, home.z)
 	pass(4.2)
 	check("a dome fills too", diver:GetAttribute("Air") == 60)
+	fell[1] = true
+	local left = diver:GetAttribute("Air")
+	pass(5)
+	check("a dome that fell down gives none", diver:GetAttribute("Air") <= left - 4)
+	fell[1] = nil
 	move(diver, ax, az)
 	pass(20)
 	move(diver, 0, 2)

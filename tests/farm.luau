@@ -73,6 +73,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		least, most = math.min(least, #plan.corn.blocks), math.max(most, #plan.corn.blocks)
 		blocks += #plan.corn.blocks
 		check("never too many blocks", #plan.corn.blocks <= Corn.Most)
+		check("a farm is full of corn", #plan.corn.blocks >= 150)
 		check("about half of it is corn", grown / land > 0.38 and grown / land < 0.62)
 		for i, block in plan.corn.blocks do
 			local room = plan.rooms[block.room]
