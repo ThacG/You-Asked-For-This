@@ -737,6 +737,9 @@ local function draw(animal: Animal, dt: number)
 				goals[key] = value
 			end
 		end
+		if mode == "Melted" then -- a puddle with a hat in it
+			goals.tall = 0.22
+		end
 		for key, value in goals do
 			local now = pose[key] or value
 			pose[key] = if animal.art.shy then value else now + (value - now) * ease
@@ -749,6 +752,9 @@ local function draw(animal: Animal, dt: number)
 		bend, hidden = rig.turns(animal, pose)
 	else
 		bend = turns[animal.art.moves or animal.kind](animal, pose)
+	end
+	if animal.kind == "Snowman" then
+		bend.Ball = CFrame.Angles(animal.phase, 0, 0)
 	end
 	local placed = CreatureArt.solve(animal.kind, bend)
 	local scale = (animal.model:GetAttribute("Scale") or 1) :: number -- it is posed at its full size and shrinks afterwards

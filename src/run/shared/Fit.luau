@@ -69,6 +69,9 @@ Fit.Rows = {
 		Doppelganger = { high = 6, wide = 3, least = 0.6, needs = "Ground", power = 1 },
 		Teacher = { high = 6.8, wide = 3, least = 0.6, needs = "Ground", power = 1 },
 		Scarecrow = { high = 7.4, wide = 4, least = 0.6, needs = "Ground", power = 1 },
+		Snowman = { high = 7.4, wide = 4.6, least = 0.6, needs = "Ground", power = 2 },
+		Loafer = { high = 5.4, wide = 5, least = 0.6, needs = "Ground", power = 1 },
+		Tiger = { high = 6, wide = 5, least = 0.6, needs = "Ground", power = 2 },
 	},
 	Targets = {
 		Chicken = { high = 4.4, wide = 3, least = 0.6, needs = "Ground" },
@@ -124,6 +127,8 @@ Fit.Rows = {
 		GiantHeads = { clash = { "Tiny" } },
 		Hiccups = {},
 		Sticky = { needs = "Ground", clash = { "Slippery", "Flood" } },
+		Friendship = { clash = { "Freeze", "Slippery", "Swap" } },
+		Tag = { clash = { "Freeze" } },
 	},
 } :: Rows
 

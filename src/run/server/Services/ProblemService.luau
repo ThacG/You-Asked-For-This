@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local AilmentService = require(script.Parent.AilmentService)
+local Bonds = require(game:GetService("ReplicatedStorage").Run.Bonds)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
@@ -18,7 +19,7 @@ local ProblemService = {}
 
 ProblemService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractService: who, how much health, and the notice
 
-type Job = { map: any, twists: { string }, seed: number, spots: { Vector3 }, random: Random, openAt: number?, done: { [string]: number }, caught: { [Player]: boolean } }
+type Job = { map: any, twists: { string }, seed: number, spots: { Vector3 }, random: Random, openAt: number?, done: { [string]: number }, caught: { [Player]: boolean }, tag: Bonds.Tag?, ties: { [Player]: Bonds.Tie } }
 local job: Job?
 
 -- Sheltered: in the tomb of the desert, far away from everything that happens on the map.
@@ -58,6 +59,9 @@ function ProblemService.Unload()
 	if job then
 		for _, player in Players:GetPlayers() do
 			resize(player, 1)
+			for _, name in { "Ribbon", "RibbonAt", "It" } do
+				player:SetAttribute(name, nil)
+			end
 		end
 	end
 	job = nil
@@ -66,7 +70,7 @@ end
 -- spots: free places on the floor, in map space.
 function ProblemService.Load(map: any, sheet: any, spots: { Vector3 })
 	ProblemService.Unload()
-	job = { map = map, twists = sheet.twists, seed = sheet.seed, spots = spots, random = Random.new(sheet.seed + 59), openAt = nil, done = {}, caught = {} }
+	job = { map = map, twists = sheet.twists, seed = sheet.seed, spots = spots, random = Random.new(sheet.seed + 59), openAt = nil, done = {}, caught = {}, tag = nil, ties = {} }
 	for _, id in sheet.twists do
 		if Problems.Kinds[id] then
 			map.folder:SetAttribute(id, true)
@@ -217,6 +221,78 @@ function acts.Wind(now, _, index, first)
 	end
 end
 
+-- Who is up and about, in the capsule or not.
+local function standing(): { { player: Player, root: BasePart } }
+	local list = {}
+	for _, player in Players:GetPlayers() do
+		local root, humanoid = Body.root(player), Body.humanoid(player)
+		if root and humanoid and humanoid.Health > 0 then
+			table.insert(list, { player = player, root = root })
+		end
+	end
+	return list
+end
+
+-- What goes on all the time, without waves.
+local steady: { [string]: (Job, number) -> () } = {}
+
+-- Nobody is pulled out of the capsule, and nobody is tied to somebody who is in it.
+function steady.Friendship(now, clock)
+	local crowd, ids, roots = standing(), {}, {}
+	for _, one in crowd do
+		table.insert(ids, one.player.UserId)
+		roots[one.player.UserId] = one.root
+	end
+	local with, alone = Bonds.pairs(ids)
+	for _, one in crowd do
+		local player, partner = one.player, with[one.player.UserId]
+		local other = if partner then roots[partner] else nil
+		local free = not CapsuleService.Contains(one.root.Position) and not player:GetAttribute("Sheltered")
+		local tied = if free and other and not CapsuleService.Contains(other.Position) then partner else nil
+		local at: Vector3? = nil
+		if player.UserId == alone then
+			local holds = player:GetAttribute("Carrying") or player:GetAttribute("Holding")
+			local tie = Bonds.tie(now.ties[player], if holds then one.root.Position else nil, clock)
+			now.ties[player] = tie :: Bonds.Tie
+			at = if free and tie and not tie.held then Vector3.new(tie.x, tie.y, tie.z) else nil
+		else
+			now.ties[player] = nil
+		end
+		if (tied or at) and not player:GetAttribute("Ribbon") and not player:GetAttribute("RibbonAt") then
+			StateService.Tell(player, "Ribbon")
+		end
+		player:SetAttribute("Ribbon", tied)
+		player:SetAttribute("RibbonAt", at)
+	end
+end
+
+function steady.Tag(now, clock)
+	local crowd, places = standing(), {}
+	for _, one in crowd do
+		local at = one.root.Position
+		if not CapsuleService.Contains(at) and not one.player:GetAttribute("Sheltered") then
+			table.insert(places, { id = one.player.UserId, x = at.X, y = at.Y, z = at.Z })
+		end
+	end
+	local tag = now.tag or Bonds.tag(clock)
+	now.tag = tag
+	local before = tag.it
+	if not Bonds.step(tag, clock, places, function(count)
+		return now.random:NextInteger(1, count)
+	end) then
+		return
+	end
+	for _, player in Players:GetPlayers() do
+		local it = player.UserId == tag.it
+		player:SetAttribute("It", if it then true else nil)
+		if it then
+			StateService.Tell(player, "YouAreIt")
+		elseif player.UserId == before then
+			StateService.Tell(player, "NotIt")
+		end
+	end
+end
+
 function ProblemService.Step(clock: number)
 	local now = job
 	if not now or not now.openAt then
@@ -224,6 +300,9 @@ function ProblemService.Step(clock: number)
 	end
 	AilmentService.Step(clock, now.openAt, outside)
 	for _, id in now.twists do
+		if steady[id] then
+			steady[id](now, clock)
+		end
 		if acts[id] then
 			local since = clock - now.openAt
 			local wave = Problems.wave(id, now.seed, since)

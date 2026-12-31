@@ -7,6 +7,9 @@ local Brain = require(script.Parent.Brain)
 local Grid = require(script.Parent.Grid)
 local Kinds = require(script.Parent.Kinds)
 local Moves = require(script.Parent.Moves)
+local Loaf = require(script.Parent.Loaf)
+local Snow = require(script.Parent.Snow)
+local Tease = require(script.Parent.Tease)
 
 local Hunter = {}
 
@@ -38,7 +41,7 @@ end
 -- How fast it runs after somebody. Deeper down and when it is angry a little faster.
 function Hunter.pace(mind: Mind, world: World): number
 	local more = 1 + 0.035 * deep(world) + (if world.rage then 0.14 else 0) + (if world.alarm then 0.03 else 0)
-	return mind.kind.run * more * (if world.now < (mind.fed or 0) then Kinds.Fed.legs else 1)
+	return mind.kind.run * more * (if world.now < (mind.fed or 0) then Kinds.Fed.legs else 1) * (1 + 0.35 * ((mind.grown or 1) - 1))
 end
 
 function Hunter.new(name: string, x: number, z: number, seed: number): Mind
@@ -57,6 +60,7 @@ function Hunter.new(name: string, x: number, z: number, seed: number): Mind
 		mind.mode = "Perch"
 	end
 	mind.naughty, mind.upUntil = {}, 0
+	mind.grown, mind.catches, mind.played, mind.moveAt = 1, {}, {}, 0
 	return mind
 end
 
@@ -202,6 +206,7 @@ local function leave(mind: Mind, world: World, short: number?)
 	Brain.become(mind, world.now, "Leave")
 	local peace = mind.kind.peace * (short or 1) * (1 - 0.12 * deep(world)) * (if world.rage then 0.6 else 1) * (world.ease or 1)
 	mind.until_, mind.quiet, mind.near, mind.hunger, mind.target = world.now + peace, world.now + peace, 0, 0, nil
+	Snow.reset(mind)
 	roam(mind, world, true)
 end
 
@@ -338,7 +343,7 @@ local function notice(mind: Mind, world: World): (any, number)
 		elseif not row.under and not known.seen and not row.strict and not row.crows and not (mind.mode == "Chase" and mind.target == person.id and known.gait == "Sprint") then
 			continue
 		end
-		local score = gap * (if person.id == mind.target then 0.7 else 1)
+		local score = gap * (if person.id == mind.target then 0.7 else 1) * (if person.it then Kinds.It.draw else 1)
 		if score < near then
 			target, near = known, score
 		end
@@ -401,6 +406,12 @@ end
 -- Called about 5 times a second.
 function Hunter.think(mind: Mind, world: World)
 	local now, row = world.now, kind(mind)
+	if row.lies then -- nothing to hunt, and nothing to hear
+		Loaf.think(mind, world)
+		return
+	elseif mind.mode == "Melted" then
+		return
+	end
 	local noises = Brain.sense(mind, world, { sight = row.sight, crouched = row.crouched, view = math.cos(math.rad(math.min(row.view, 179.9))), close = row.close })
 	if row.strict then
 		tattle(mind, world, noises)
@@ -414,6 +425,11 @@ function Hunter.think(mind: Mind, world: World)
 		end
 	end
 	if busy(mind, now) then
+		return
+	end
+	if row.toyed and Tease.think(mind, world, function(short: number?)
+		leave(mind, world, short)
+	end) then
 		return
 	end
 	local mode = mind.mode
@@ -982,6 +998,8 @@ function Hunter.move(mind: Mind, world: World, dt: number)
 	end
 
 	if perched(mind, world) then -- also in the middle of an attack
+		return
+	elseif row.rolls and Snow.step(mind, world, dt) then
 		return
 	end
 

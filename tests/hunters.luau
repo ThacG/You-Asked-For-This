@@ -288,8 +288,9 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 	end
 
 	for name in Kinds.List do
-		-- The teacher and the scarecrow leave quiet people alone, which these two bots mostly are. They are tried in monsters4
-		if (only and only ~= name) or (group and not table.find(group, name)) or Kinds.List[name].strict or Kinds.List[name].crows then
+		-- The teacher and the scarecrow leave quiet people alone, which these two bots mostly are, the big capybara never attacks and the
+		-- tiger plays. They are tried in monsters4 and wave3
+		if (only and only ~= name) or (group and not table.find(group, name)) or Kinds.List[name].strict or Kinds.List[name].crows or Kinds.List[name].lies or Kinds.List[name].toyed then
 			continue
 		end
 		local sum = {}

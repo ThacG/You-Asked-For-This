@@ -325,6 +325,61 @@ return function(run: any, server: any, shop: any, maze: any): string
 			check(post.x == c.posts[i].x and post.z == c.posts[i].z and post.by == nil and not post.done, `{id}: post {i} remembers`)
 		end
 	end
+	-- The pinata: hit until it breaks, then every sweet counts
+	for crew = 1, 4 do
+		local party = fresh("Pinata", crew)
+		local hits = party.need
+		blind.now = 10
+		for i = 1, hits - 1 do
+			check(Rules.use(party, 1 + i % crew, 1, blind), "a hit does not count")
+		end
+		check(#party.posts == 1 and party.stage == "Work" and party.have == hits - 1, "it broke early")
+		Rules.use(party, 1, 1, blind)
+		check(#party.posts == 1 + party.sweets and party.have == 0 and party.need == party.sweets, `no sweets for {crew}`)
+		check(not Rules.use(party, 1, 1, blind), "a broken pinata is hit again")
+		local at = party.posts[2]
+		local me = { { id = 1, x = at.x, z = at.z, speed = 8, aboard = false } }
+		Rules.step(party, 0.1, 10.2, me, {})
+		check(party.have == 0, "picked up while it still rolls")
+		for i = 2, #party.posts do
+			local post = party.posts[i]
+			check(sites.reach.cost[Grid.nearest(sites.floor, post.x, post.z)], "a sweet out of reach")
+			check(post.done or party.stage == "Work", "done before the last sweet")
+			Rules.step(party, 0.1, 12 + i, { { id = 1, x = post.x, z = post.z, speed = 8, aboard = false } }, {})
+		end
+		check(party.stage == "Home" and party.have == party.need, `sweets left over for {crew}`)
+	end
+	-- The rainbow: both ends at once, also alone
+	for crew = 1, 2 do
+		local bow = fresh("Rainbow", crew)
+		local a, b = bow.posts[1], bow.posts[2]
+		check(away(a, b) > 30, "the two ends are side by side")
+		blind.now = 100
+		check(Rules.use(bow, 1, 1, blind) and bow.stage == "Work" and a.lit, "the first end does not light")
+		local soon = if crew == 1 then away(a, b) / 14 else 3
+		Rules.step(bow, 0.1, 100 + soon, {}, {})
+		check(a.lit, `alone or not ({crew}), it went out too soon`)
+		blind.now = 100 + soon
+		check(Rules.use(bow, crew, 2, blind) and bow.stage == "Home", `no rainbow for {crew}`)
+		local late = fresh("Rainbow", crew)
+		blind.now = 100
+		Rules.use(late, 1, 1, blind)
+		Rules.step(late, 0.1, 400, {}, {})
+		check(not late.posts[1].lit, "it stays lit for ever")
+		blind.now = 400
+		Rules.use(late, 1, 2, blind)
+		check(late.stage == "Work", "one end was enough")
+		local stood = fresh("Rainbow", 2)
+		local e = stood.posts[1]
+		blind.now = 100
+		Rules.use(stood, 1, 1, blind)
+		local two = { { id = 1, x = e.x, z = e.z, speed = 0, aboard = false }, { id = 2, x = 0, z = 0, speed = 0, aboard = true } }
+		for t = 1, 40 do
+			Rules.step(stood, 1, 100 + t, two, {})
+		end
+		check(e.lit, "it goes out under somebody's feet")
+		blind.now = 0
+	end
 	local swap = fresh("Swap")
 	check(not Rules.use(swap, 1, 2, blind), "swapped with empty hands")
 	check(Rules.use(swap, 1, 1, blind) and not Rules.use(swap, 2, 1, blind), "two people hold one copy")

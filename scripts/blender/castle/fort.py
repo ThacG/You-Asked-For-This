@@ -225,8 +225,6 @@ def gatehouse():
     for s in (-1, 1):
         with at((s * 8.32, 0, 0), (0, 0, -90 * s)):
             courses(-6.2, 6.2, 0, 16.2, 3.2, 6, (), 1.2)
-        block(s * 7.6, 0, 9, .3, .5, 1.2, IRON)
-        brazier_bowl(s * 7.3, 0, 9.4, .55)
 
 
 def gategrille():

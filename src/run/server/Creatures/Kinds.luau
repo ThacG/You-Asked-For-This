@@ -37,6 +37,9 @@ export type Kind = {
 	calm: boolean?, -- has no interest in anybody who stands still
 	strict: boolean?, -- only minds whoever runs or makes a racket, see Kinds.Strict
 	crows: boolean?, -- moves only while its crows are in the air, see Kinds.Crows
+	rolls: boolean?, -- grows while it rolls and melts in the warm, see Snow
+	lies: boolean?, -- does nothing but lie in the way, see Loaf
+	toyed: boolean?, -- plays with whoever it catches, see Tease
 }
 
 Kinds.List = {
@@ -184,6 +187,18 @@ Kinds.List = {
 		end,
 		attack = { way = "Flap", reach = 5.5, warn = 0.6, jaw = 6, rest = 2.4, why = "Pecked", step = 9 },
 	},
+	Snowman = {
+		body = 4, sight = 68, crouched = 38, view = 180, close = 8, roam = 8, run = 14.6, notice = 0.5, patience = 30, peace = 7, push = 60, twist = 5,
+		shy = true, rolls = true, attack = { way = "Tumble", reach = 6, warn = 0.65, jaw = 5.5, rest = 2.4, why = "Snowballed", step = 11 },
+	},
+	Loafer = { -- the big capybara. It never attacks: the row's attack is there because every monster has one
+		body = 4, sight = 40, crouched = 20, view = 90, close = 6, roam = 6, run = 7, notice = 1, patience = 1, peace = 1, push = 30, twist = 3,
+		lies = true, deaf = true, attack = { way = "Nap", reach = 1, warn = 1, jaw = 1, rest = 1, why = "Loafed" },
+	},
+	Tiger = {
+		body = 4, sight = 66, crouched = 32, view = 115, close = 8, roam = 9, run = 17.4, notice = 0.9, patience = 26, peace = 10, push = 90, twist = 7,
+		toyed = true, attack = { way = "Paw", reach = 6.5, warn = 0.7, jaw = 6.5, rest = 1.2, why = "Pawed", step = 14 },
+	},
 } :: { [string]: Kind }
 
 -- What a hit costs. slow: seconds in which you are slower.
@@ -193,6 +208,7 @@ Kinds.Hurts = {
 	Boned = { 20 }, Drained = { 24 }, Abducted = { 18 }, Howled = { 0, slow = 1.6 }, Clawed = { 30 }, Lassoed = { 16, slow = 1.2 }, Frogged = { 12 }, Cannon = { 32 }, Shadowed = { 28 }, Starred = { 14 },
 	Torched = { 28 }, Scorched = { 8 }, Quaked = { 28, slow = 1 }, Hurled = { 30 }, Swallowed = { 12 }, Stung = { 9 }, Orbed = { 26 }, Caged = { 30 }, Frozen = { 14 }, Copied = { 42 }, Stomped = { 16 }, Nipped = { 14 },
 	Detained = { 0 }, Pecked = { 22, slow = 1.5 }, -- detention costs time, not health
+	Snowballed = { 24, slow = 1.5 }, Loafed = { 0 }, Pawed = { 8 },
 } :: { [string]: { [any]: number } }
 Kinds.Slow = 0.6 -- of your usual speed
 Kinds.Frog = { lasts = 7, size = 0.5, legs = 0.9 } -- what a flask turns you into
@@ -203,6 +219,16 @@ Kinds.Meal = { near = 48, takes = 4.5 } -- how far a bear smells loot on the flo
 -- forgiven. blame: how close to a racket somebody has to be to get the blame for it.
 Kinds.Strict = { running = 26, grudge = 6, blame = 10 }
 Kinds.Crows = { lasts = 7, near = 40 } -- seconds in the air after a noise, and how close running has to be to scare them up
+-- A snowman. most: how big it gets, as a share. grows, melts: of that share a second. puddle: this small, and it is water for gone seconds.
+-- lamps: how many warm lamps come with it, warm: how far each one reaches.
+Kinds.Snow = { most = 1.7, grows = 0.07, melts = 0.3, puddle = 0.55, gone = 14, lamps = 3, warm = 9 }
+-- The big capybara. smells: food this close gets it up. short: how far before your goal it lies down. home: never closer to the capsule.
+-- calm: nothing gets excited this close to it. watched: it does not get up with somebody this close.
+Kinds.Loaf = { walk = 7, smells = 60, takes = 4, full = 30, stays = 25, short = 12, home = 30, calm = 15, watched = 22 }
+-- A tiger's game. carries, head: seconds in its mouth and seconds of head start. catches: goes before it is bored. shiny: how far off it
+-- notices loot somebody dropped, and plays: seconds with it.
+Kinds.Toy = { carries = 4.5, head = 2.6, catches = 3, bored = 25, pace = 11, home = 30, shiny = 40, plays = 9 }
+Kinds.It = { sight = 1.4, draw = 0.35 } -- the problem Tag: whoever is "it" shows further, and counts as this much closer
 Kinds.Still = 4 -- slower than this, and bees think you are a flower
 Kinds.Orb = { pace = 14.6, deeper = 0.5, turn = 1.5, lasts = 5.5, daze = 5 } -- the wizard's ball of magic. daze: how long he is out when it comes back to him
 Kinds.Cage = { half = 0.6, closes = 2.3, room = 5 } -- half: of the gap in the ring, as an angle. room: how much free ground has to be behind the gap

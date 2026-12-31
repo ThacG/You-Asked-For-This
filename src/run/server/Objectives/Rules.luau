@@ -13,6 +13,7 @@ export type Person = { id: any, x: number, z: number, speed: number, aboard: boo
 export type Post = {
 	id: number, kind: string, x: number, z: number, hold: number,
 	on: boolean, -- it can be used, unless needs says you have to bring something
+	lit: number?, holder: any?, -- an end of a rainbow: until when it is lit, and who lit it
 	needs: string?, by: any?, done: boolean, hops: number, hopAt: number,
 }
 export type Event = { kind: string, x: number?, z: number?, loud: number?, who: any?, reason: string?, detail: any? } -- Noise, Tell or Say
@@ -22,6 +23,7 @@ export type State = {
 	id: string, row: Objectives.Row, crew: number, depth: number, have: number, need: number, stage: string, -- Work, then Carry or Home
 	posts: { Post }, bag: { [any]: { Post } }, out: { Event }, sites: any, random: Random, home: Point, spot: Point,
 	time: number, mood: string, humAt: number, alarmAt: number?, real: number, poses: { { mode: string, x: number, z: number } }, nextAt: number, seen: Point, seenAt: number, walker: Walker?,
+	hits: number, sweets: number, rollAt: number, alone: boolean, far: number, -- the pinata and the rainbow
 }
 
 Rules.Lens = 22 -- how close a camera has to be
@@ -35,6 +37,11 @@ Rules.Startle = 12 -- small ones hop away from anybody this close who is louder 
 Rules.Sneak = 10
 Rules.Walk, Rules.Flee = 12.5, 14 -- how fast it follows, and how fast it panics
 Rules.Smell, Rules.Hum = 50, 55 -- how far a snack and a parcel give you away
+Rules.Reach = 4.5 -- walking this close picks a sweet up
+Rules.Roll = 1.2 -- seconds until the sweets of a broken pinata lie still
+Rules.Stand = 6.5 -- this close keeps an end of the rainbow lit
+Rules.Together = 6 -- seconds an end stays lit for a crew
+Rules.Spare = 9 -- alone it stays lit as long as the way to the other end takes, and this much more
 local SCARED = { Run = true, Startle = true, Carried = true } :: { [string]: boolean }
 
 local function away(a: Point, b: Point): number
@@ -80,6 +87,80 @@ local function finish(s: State, at: Point)
 	tell(s, "TaskDone", nil, s.id)
 end
 
+-- How far it is to walk from one place to another.
+local function walk(s: State, a: Point, b: Point): number
+	local goal = Grid.nearest(s.sites.floor, b.x, b.z)
+	return if goal then Grid.search(s.sites.floor, a, math.huge, b).cost[goal] or away(a, b) else away(a, b)
+end
+
+-- Two ends of a rainbow, well apart, but not so far that one person could never run it.
+local function ends(s: State)
+	local spots = s.sites.spots
+	local best, a, b = -math.huge, spots[1], spots[#spots]
+	for _ = 1, 40 do
+		local one, two = spots[s.random:NextInteger(1, #spots)], spots[s.random:NextInteger(1, #spots)]
+		local score = -math.abs(away(one, two) - 70)
+		if score > best then
+			best, a, b = score, one, two
+		end
+	end
+	for i, at in { a, b } do
+		local post = s.posts[i]
+		post.x, post.z, post.lit, post.holder = at.x, at.z, nil, nil
+	end
+	s.far = walk(s, a, b)
+end
+
+local function lasts(s: State): number
+	return if s.alone then s.far / Rules.Walk + Rules.Spare else Rules.Together
+end
+
+-- Both at once: there it is.
+local function shine(s: State, now: number): boolean
+	local a, b = s.posts[1], s.posts[2]
+	if not (a.lit and b.lit and a.lit > now - 0.01 and b.lit > now - 0.01) then
+		return false
+	end
+	s.have += 1
+	noise(s, a, 60)
+	noise(s, b, 60)
+	if s.have >= s.need then
+		a.done, b.done = true, true
+		finish(s, s.home)
+	else
+		ends(s)
+		tell(s, "TaskStep", nil, `{s.have}/{s.need}`)
+	end
+	return true
+end
+
+-- The pinata is open. Its sweets roll everywhere, and all of them count.
+local function burst(s: State, pinata: Post, now: number)
+	pinata.on, pinata.done = false, true
+	s.have, s.need, s.rollAt = 0, s.sweets, now + Rules.Roll
+	noise(s, pinata, 100)
+	local near = {}
+	for _, spot in s.sites.spots do
+		local gap = away(spot, pinata)
+		if gap > 6 and gap < 36 then
+			table.insert(near, spot)
+		end
+	end
+	for i = 1, s.sweets do
+		local at = if #near > 0 then table.remove(near, s.random:NextInteger(1, #near)) :: any else land(s.sites, pinata.x + math.sin(i * 2.4) * (7 + i), pinata.z + math.cos(i * 2.4) * (7 + i))
+		add(s, "Sweet", at, 0)
+	end
+	tell(s, "PinataBroke")
+end
+
+local function sweet(s: State, post: Post)
+	post.on, post.done = false, true
+	s.have += 1
+	if s.have >= s.need then
+		finish(s, s.home)
+	end
+end
+
 -- sites: from DepthMap.new for this map. home: where the thing starts.
 function Rules.new(id: string, sites: any, home: Point, crew: number, depth: number, seed: number): State
 	local row = Objectives.row(id)
@@ -98,6 +179,7 @@ function Rules.new(id: string, sites: any, home: Point, crew: number, depth: num
 		id = id, row = row, crew = crew, depth = depth, have = 0, need = Objectives.need(id, crew, depth), stage = "Work",
 		posts = {}, bag = {}, out = {}, sites = sites, random = Random.new(seed * 17 + depth), home = { x = at.x, z = at.z }, spot = { x = at.x, z = at.z },
 		time = 0, mood = "", humAt = 0, alarmAt = nil, real = 0, poses = {}, nextAt = 0, seen = { x = at.x, z = at.z }, seenAt = 0, walker = nil,
+		hits = 0, sweets = 0, rollAt = 0, alone = crew < 2, far = 0,
 	}
 	local function free(): Point
 		return DepthMap.take(sites) or sites.spots[s.random:NextInteger(1, #sites.spots)]
@@ -136,6 +218,13 @@ function Rules.new(id: string, sites: any, home: Point, crew: number, depth: num
 	elseif id == "Find" then
 		scatter("Look", 1)
 		s.real = s.random:NextInteger(1, s.need)
+	elseif id == "Pinata" then
+		add(s, "Pinata", s.home, 0.35)
+		s.sweets = 5 + crew + math.min(4, (depth - 1) // 3)
+	elseif id == "Rainbow" then
+		add(s, "End", s.home, 0.6)
+		add(s, "End", s.home, 0.6)
+		ends(s)
 	elseif id == "Escort" then
 		add(s, "Walker", s.home, 0.4)
 		s.walker = { x = s.home.x, z = s.home.z, yaw = 0, speed = 0, mode = "Wait", leader = nil, path = {}, planAt = 0, since = 0, until_ = 0, calm = 0 }
@@ -153,7 +242,9 @@ function Rules.can(s: State, who: any, post: Post): boolean
 		return false
 	end
 	local count = Rules.holds(s, who)
-	if post.needs then
+	if post.kind == "Sweet" or post.kind == "End" then
+		return true
+	elseif post.needs then
 		return count > 0
 	elseif s.row.bag and post.kind ~= "Bench" then
 		return count < (s.row.room or 1)
@@ -237,6 +328,25 @@ function Rules.use(s: State, who: any, number: number, world: World): boolean
 		s.have += 1
 		noise(s, post, 75)
 		tell(s, "Cardboard", nil, math.max(1, math.round(away(post, real) / 3)))
+		return true
+	elseif kind == "Pinata" then
+		s.hits += 1
+		s.have = s.hits
+		if s.hits >= s.need then
+			burst(s, post, world.now)
+		else
+			noise(s, post, 55)
+		end
+		return true
+	elseif kind == "Sweet" then
+		if world.now < s.rollAt - 0.01 and world.now > 0 then
+			return false
+		end
+		sweet(s, post)
+		return true
+	elseif kind == "End" then
+		post.lit, post.holder = world.now + lasts(s), who
+		shine(s, world.now)
 		return true
 	elseif kind == "Walker" and s.walker then
 		local walker = s.walker
@@ -403,7 +513,32 @@ function Rules.step(s: State, dt: number, now: number, people: { Person }, hunte
 	if s.stage ~= "Work" then
 		return
 	end
-	if s.id == "Photo" and thing and now >= s.seenAt then
+	if s.id == "Pinata" and s.hits >= 1 and now >= s.rollAt then
+		for _, post in s.posts do
+			if s.stage == "Work" and post.kind == "Sweet" and not post.done then
+				for _, person in people do
+					if not person.aboard and away(person, post) < Rules.Reach then
+						sweet(s, post)
+						break
+					end
+				end
+			end
+		end
+	elseif s.id == "Rainbow" then
+		s.alone = #people < 2
+		for _, post in s.posts do
+			if post.lit and post.lit <= now then
+				post.lit, post.holder = nil, nil
+			end
+			for _, person in if post.lit then people else {} do
+				if away(person, post) < Rules.Stand then -- it stays lit while somebody stands there
+					post.lit = now + lasts(s)
+					break
+				end
+			end
+		end
+		shine(s, now)
+	elseif s.id == "Photo" and thing and now >= s.seenAt then
 		s.seen, s.seenAt = { x = thing.x, z = thing.z }, now + 8
 	elseif s.id == "Escort" and s.walker then
 		escort(s, s.walker, dt, now, people, hunters)
@@ -476,7 +611,7 @@ function Rules.goals(s: State, who: any): { { x: number, z: number, label: strin
 		return { { x = s.home.x, z = s.home.z, label = "Post", post = nil } }
 	end
 	for _, post in s.posts do
-		if Rules.can(s, who, post) then
+		if Rules.can(s, who, post) and (post.kind ~= "End" or not post.lit or (not s.alone and post.holder == who)) then
 			table.insert(list, { x = post.x, z = post.z, label = if post.kind == "Swap" then "Look" else post.kind, post = post.id })
 		end
 	end
@@ -510,12 +645,15 @@ function Rules.measure(id: string, sites: any, home: Point, crew: number, depth:
 		return math.ceil(out / 16 + slow * 1.15 + (slow // math.max(16, 32 - depth * 1.5) + 2) * 5)
 	elseif id == "Guard" then
 		return math.ceil(2 * out / 16 + s.need * 1.4)
+	elseif id == "Rainbow" then -- to one end, across to the other, home, and one failed try
+		local a, b = s.posts[1], s.posts[2]
+		return math.ceil((gap(at, a) + 3 * s.far + gap(b, at)) / 14 * s.need + 25)
 	end
 	local seconds = 0
 	local world: World = { now = 0, hunters = {}, sees = function()
 		return false
 	end }
-	for _ = 1, 60 do
+	for _ = 1, 90 do
 		if s.stage ~= "Work" then
 			break
 		end

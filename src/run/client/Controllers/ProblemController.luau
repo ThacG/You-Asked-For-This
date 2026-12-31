@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 
 local Client = script.Parent.Parent
 local Ailments = require(Client:WaitForChild("Ailments"))
+local Bonds = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("Bonds"))
 local Fx = require(Client:WaitForChild("Fx"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
@@ -96,6 +97,67 @@ local function sheltered(root: BasePart, way: Vector3): boolean
 	return workspace:Raycast(root.Position, -way * Problems.Shelter, rules) ~= nil
 end
 
+-- Where the ribbon of this player goes: to a friend, or to where they put something down.
+local function anchor(who: Player): Vector3?
+	local partner = who:GetAttribute("Ribbon") :: number?
+	if partner then
+		local other = Players:GetPlayerByUserId(partner)
+		local root = other and other.Character and other.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		return if root then root.Position else nil
+	end
+	return who:GetAttribute("RibbonAt") :: Vector3?
+end
+
+-- Ribbons for everybody who is tied, and a sign over whoever is it. Only made and destroyed when that changes.
+local ribbons: { [Player]: BasePart } = {}
+local signs: { [Player]: BillboardGui } = {}
+local function bonds()
+	for _, who in Players:GetPlayers() do
+		local root = who.Character and who.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		local to = if root then anchor(who) else nil
+		local ribbon = ribbons[who]
+		if root and to and (to - root.Position).Magnitude > 1 then
+			if not ribbon then
+				local part = Instance.new("Part")
+				part.Name, part.Color, part.Material = "Ribbon", Color3.fromHex("FF6FA5"), Enum.Material.Neon
+				part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, false
+				part.Parent, ribbons[who], ribbon = workspace, part, part
+			end
+			local gap = (to - root.Position).Magnitude
+			ribbon.Size = Vector3.new(0.18, if Bonds.pull(gap) > 0 then 0.18 else 0.5, gap)
+			ribbon.CFrame = CFrame.lookAt((root.Position + to) / 2, to)
+		elseif ribbon then
+			ribbon:Destroy()
+			ribbons[who] = nil
+		end
+		local sign = signs[who]
+		if who:GetAttribute("It") and root then
+			if not sign or sign.Parent ~= root then
+				if sign then
+					sign:Destroy()
+				end
+				local gui = Instance.new("BillboardGui")
+				gui.Name, gui.Size, gui.StudsOffset, gui.LightInfluence = "ItSign", UDim2.fromScale(3, 1.4), Vector3.new(0, 4.6, 0), 0
+				local label = Instance.new("TextLabel")
+				label.Size, label.TextScaled, label.Text = UDim2.fromScale(1, 1), true, "IT!"
+				label.BackgroundColor3, label.TextColor3, label.FontFace = Kit.YELLOW, Hardware.INK, Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
+				label.Parent, gui.Parent, signs[who] = gui, root, gui
+			end
+		elseif sign then
+			sign:Destroy()
+			signs[who] = nil
+		end
+	end
+	for _, list in { ribbons :: any, signs :: any } do
+		for who, thing in list do
+			if not who.Parent then
+				thing:Destroy()
+				list[who] = nil
+			end
+		end
+	end
+end
+
 -- Runs right after the controls, in the same way as SlipController.
 local function legs()
 	local folder = map()
@@ -115,6 +177,14 @@ local function legs()
 	end
 	if player:GetAttribute("HeadSize") then -- a big head does not pass a narrow door upright
 		move = Ailments.walk(root, move or wish(humanoid)) or move
+	end
+	local tied = anchor(player)
+	if tied then
+		local way = (tied - root.Position) * FLAT
+		local strong = Bonds.pull(way.Magnitude)
+		if strong > 0 then
+			move = (move or wish(humanoid)) + way.Unit * strong * 1.4
+		end
 	end
 	if move then
 		humanoid:Move(move, false)
@@ -235,6 +305,7 @@ end
 
 local function draw(dt: number)
 	local folder = map()
+	bonds()
 	show(folder)
 	flood(folder, dt)
 	gust(folder)

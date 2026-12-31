@@ -23,7 +23,7 @@ export type Row = {
 	unit: string?, -- after the number
 }
 
-Objectives.Order = { "Catch", "Photo", "Escort", "Feed", "Collect", "Assemble", "Deliver", "Guard", "Wake", "Swap", "Find" }
+Objectives.Order = { "Catch", "Photo", "Escort", "Feed", "Collect", "Assemble", "Deliver", "Guard", "Wake", "Swap", "Find", "Pinata", "Rainbow" }
 Objectives.List = {
 	Catch = {
 		lead = "CATCH", some = true, verb = "CATCH THE", line = "Tire it out, then grab it.", title = "CAUGHT", body = "Carry it to the capsule. It will not shut up.",
@@ -69,12 +69,20 @@ Objectives.List = {
 		lead = "FIND THE REAL", verb = "FIND THE REAL", line = "A fake tells how far off you are.", title = "THE REAL ONE", body = "It has the receipt. Carry it to the capsule.",
 		ends = "Carry", pay = 1.15, need = { 4, 0, 2, 7 }, gone = true,
 	},
+	Pinata = {
+		lead = "THROW A PARTY FOR", some = true, verb = "PARTY FOR THE", line = "Bonk the pinata. Grab every sweet.", title = "SWEET VICTORY", body = "Every sweet counted. Back to the capsule.",
+		ends = "Home", pay = 1.1, need = { 8, 4, 4, 14 },
+	},
+	Rainbow = {
+		lead = "MAKE A RAINBOW FOR", some = true, verb = "RAINBOW FOR THE", line = "Light both ends at the same time.", title = "LOVELY COLOURS", body = "Head office has a new logo. Go home.",
+		ends = "Home", pay = 1.15, need = { 1, 0, 5, 2 },
+	},
 } :: { [string]: Row }
 
 -- Names on the labels of what stands around for a task.
-Objectives.Labels = { Snack = "FAVOURITE SNACK", Copy = "SMALL ONE", Box = "BOX", Bench = "WORKBENCH", Parcel = "PARCEL", Desk = "SIGN HERE", Clock = "ALARM CLOCK", Stand = "CARDBOARD COPY", Look = "REAL OR FAKE?", Walker = "SAY HELLO", Mouth = "HUNGRY", Post = "AT WORK", Home = "CAPSULE", Target = "PICK IT UP", Ball = "KICK IT HOME", Model = "SEEN HERE" } :: { [string]: string }
+Objectives.Labels = { Snack = "FAVOURITE SNACK", Copy = "SMALL ONE", Box = "BOX", Bench = "WORKBENCH", Parcel = "PARCEL", Desk = "SIGN HERE", Clock = "ALARM CLOCK", Stand = "CARDBOARD COPY", Look = "REAL OR FAKE?", Walker = "SAY HELLO", Mouth = "HUNGRY", Post = "AT WORK", Home = "CAPSULE", Target = "PICK IT UP", Ball = "KICK IT HOME", Model = "SEEN HERE", Pinata = "PINATA", Sweet = "SWEET", End = "RAINBOW END" } :: { [string]: string }
 -- What a prompt says you do.
-Objectives.Acts = { Snack = "Take", Copy = "Scoop up", Box = "Lift", Bench = "Build", Parcel = "Lift", Desk = "Get a signature", Clock = "Ring", Stand = "Lift", Look = "Check", Walker = "Come along!", Mouth = "Feed", Swap = "Swap" } :: { [string]: string }
+Objectives.Acts = { Snack = "Take", Copy = "Scoop up", Box = "Lift", Bench = "Build", Parcel = "Lift", Desk = "Get a signature", Clock = "Ring", Stand = "Lift", Look = "Check", Walker = "Come along!", Mouth = "Feed", Swap = "Swap", Pinata = "Bonk", Sweet = "Pick up", End = "Light it" } :: { [string]: string }
 
 function Objectives.row(id: string?): Row
 	return Objectives.List[id or "Catch"] or Objectives.List.Catch
