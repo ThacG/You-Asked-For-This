@@ -1,6 +1,7 @@
 --!strict
 -- Puts creatures into a contract map. The brains live in Creatures and only see what this file tells them.
 -- The server moves invisible bodies. Every client draws the animals on top of them, see CreatureController.
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
@@ -15,6 +16,7 @@ local Floor = require(script.Parent.Parent.Floor)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local Hunter = require(script.Parent.Parent.Creatures.Hunter)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
+local Loaf = require(script.Parent.Parent.Creatures.Loaf)
 local Pets = require(script.Parent.Parent.Creatures.Pets)
 local Shifts = require(script.Parent.Parent.Backrooms.Shifts)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
@@ -39,7 +41,7 @@ local CLATTER = 70 -- how far a dropped item is heard
 type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, stolen: number? } -- stolen: what a goose has in its beak
 type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean?, pace: number?, sight: number?, loud: number? } -- the last three are factors, see Problems
 type Size = Sizes.Size -- from Fit and Sizes
-type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, twists: Twists, hunt: { sight: number, pace: number }, haze: number? } -- hunt: from Lands, for open ground. haze: see Haze
+type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, lamps: Folder?, twists: Twists, hunt: { sight: number, pace: number }, haze: number? } -- hunt: from Lands, for open ground. haze: see Haze
 local scene: Scene?
 -- Every monster that can hunt, and everything that can be caught: its brain, how high its bubble floats. Sizes are in Fit.
 local TARGETS = { Chicken = { brain = Chicken, tall = 4.4 }, Cat = { brain = Cat, tall = 5.2 } } :: { [string]: { brain: any, tall: number } }
@@ -47,7 +49,7 @@ for name, brain in Pets do
 	TARGETS[name] = { brain = brain, tall = 5 }
 end
 local HUNTERS = { Dinosaur = { brain = Dinosaur, tall = 13 } } :: { [string]: { brain: any, tall: number } } -- all others are rows in Kinds, played by Hunter
-local BUSY = { Stalk = true, Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Proud = true, Air = true, Pop = true, Rest = true, Won = true, Smoke = true, Track = true } :: { [string]: boolean }
+local BUSY = { Stalk = true, Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Proud = true, Air = true, Pop = true, Rest = true, Won = true, Smoke = true, Track = true, Carry = true } :: { [string]: boolean }
 local BREAKS = { Light = true, Firm = true, Tall = true }
 local last: { [Player]: { x: number, z: number, at: number, speed: number } } = {}
 
@@ -208,6 +210,48 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	return new.prey.model
 end
 
+-- Warm lamps come with a snowman, in rooms well apart and away from the capsule. A stand-in until it has a model. They go with the map.
+local function lamps(now: Scene, rooms: { Grid.Point }, seed: number): { any }
+	local folder = Instance.new("Folder")
+	folder.Name = "HeatLamps"
+	local random, list = Random.new(seed + 71), {} :: { any }
+	for _ = 1, Kinds.Snow.lamps do
+		local best, most = nil, -math.huge
+		for _, room in rooms do
+			local near = math.min(70, Brain.away(room, { x = 0, z = 0 }))
+			for _, lamp in list do
+				near = math.min(near, Brain.away(room, lamp))
+			end
+			local score = near + random:NextNumber(0, 12)
+			if score > most and Brain.away(room, { x = 0, z = 0 }) > 30 then
+				best, most = room, score
+			end
+		end
+		if not best then
+			break
+		end
+		table.insert(list, { x = best.x, z = best.z, wide = Kinds.Snow.warm })
+		local at = now.map.place(Vector3.new(best.x, 0, best.z)).Position
+		local floor = Floor.at(at + Vector3.yAxis * 3)
+		local part = Instance.new("Part")
+		part.Name, part.Shape, part.Size = "HeatLamp", Enum.PartType.Ball, Vector3.one * 2.2
+		part.Color, part.Material = Color3.fromHex("FF9A3C"), Enum.Material.Neon
+		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
+		part.Position = Vector3.new(at.X, floor + 7, at.Z)
+		local light = Instance.new("PointLight")
+		light.Color, light.Range, light.Shadows, light.Parent = part.Color, Kinds.Snow.warm + 5, false, part
+		local ring = Instance.new("Part")
+		ring.Name, ring.Shape, ring.Size = "Warm", Enum.PartType.Cylinder, Vector3.new(0.1, Kinds.Snow.warm * 2, Kinds.Snow.warm * 2)
+		ring.Color, ring.Material, ring.Transparency = part.Color, Enum.Material.Neon, 0.82
+		ring.Anchored, ring.CanCollide, ring.CanTouch, ring.CanQuery = true, false, false, false
+		ring.CFrame = CFrame.new(at.X, floor + 0.08, at.Z) * CFrame.Angles(0, 0, math.pi / 2)
+		part.Parent, ring.Parent = folder, folder
+	end
+	folder.Parent = now.map.folder
+	now.lamps = folder
+	return list
+end
+
 -- Lets whatever hunts into the loaded map, instead of what was there.
 function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 	local new = scene :: Scene
@@ -216,6 +260,10 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 			old.model:Destroy()
 		end
 		table.clear(new.hunters)
+		if new.lamps then
+			new.lamps:Destroy()
+			new.lamps = nil
+		end
 	end
 	local map, odd, crew, depth = new.map, new.twists, new.prey.world.crew :: number, new.prey.world.depth :: number
 	local plan, Layout, rooms = map.plan, map.layout, new.prey.world.rooms :: { Grid.Point }
@@ -247,6 +295,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 	if extra then
 		count = 1
 	end
+	local heat: { any } = if count > 0 and row and row.rolls then lamps(new, rooms, seed) else {}
 	local rough, hard
 	if count > 0 and row then
 		SmashService.Watch(wide, row.body, if row.climbs then BREAKS else nil, true)
@@ -286,6 +335,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 		end
 		local animal = hatch(want.id, if row then Hunter else kind.brain, mind, world(), if row then Fit.Rows.Monsters[want.id].high + 1.5 else kind.tall, map, scale)
 		animal.world.rage, animal.world.rough, animal.world.hard = odd.rage == true, rough, hard
+		;(animal.world :: any).heat = heat
 		animal.world.smash = function(who: Brain.Mind, x: number, z: number): boolean
 			return SmashService.Ram(who, wide, x, z, Dinosaur.Body)
 		end
@@ -630,7 +680,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") then
+		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") then
 			local x, z = toMap(root.Position)
 			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
 			local lookX, lookZ, seen = -look.X, look.Z, looks[player]
@@ -644,7 +694,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 				speed = (before.speed + math.min(pace, 30)) / 2 -- one lag spike is not a sprint
 			end
 			last[player] = { x = x, z = z, at = clock, speed = speed }
-			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?), big = Ailments.seen(player:GetAttribute("HeadSize") or 1), lookX = lookX, lookZ = lookZ, high = high(player, root) })
+			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?), big = Ailments.seen(player:GetAttribute("HeadSize") or 1), lookX = lookX, lookZ = lookZ, high = high(player, root), it = player:GetAttribute("It") == true or nil })
 		else
 			last[player] = nil
 		end
@@ -707,6 +757,9 @@ local function events(animal: Animal)
 				local away = Vector3.new(x - mind.x, 0, z - mind.z)
 				local side = if away.Magnitude > 0.5 then away.Unit else Vector3.new(math.sin(mind.yaw), 0, math.cos(mind.yaw))
 				CreatureService.Hit(player, event[3], toWorld(side.X, side.Z), mind.share)
+				if event[3] == "Pawed" and not player:GetAttribute("Pawed") then
+					mind.paw = nil -- it came to nothing
+				end
 				if scene and mind.kind and mind.kind.snatches and not animal.stolen then
 					snatch(scene, animal, player)
 				end
@@ -729,11 +782,66 @@ local function lures(meat: boolean, all: boolean?): { any }
 	return list
 end
 
+-- Where the crew has to get to, for whatever likes to lie in the way: the thing, the markers of the task, or the way home.
+local function goals(now: Scene): { Grid.Point }
+	local list: { Grid.Point } = {}
+	if now.caught then
+		table.insert(list, { x = 0, z = Kinds.Loaf.home + 4 })
+	elseif now.prey.model.Parent then
+		table.insert(list, { x = now.prey.mind.x, z = now.prey.mind.z })
+	end
+	for _, player in Players:GetPlayers() do
+		local json = player:GetAttribute("TaskGoals")
+		if type(json) == "string" then
+			for _, goal in HttpService:JSONDecode(json) do
+				local x, z = toMap(Vector3.new(goal.x, goal.y, goal.z))
+				table.insert(list, { x = x, z = z })
+			end
+			break
+		end
+	end
+	return list
+end
+
+-- Solid while it lies there, so that it really is in the way. Low enough to hop over, and never around somebody.
+local function lie(now: Scene, hunter: Animal)
+	local body = hunter.model.PrimaryPart :: BasePart
+	local down = hunter.mind.mode == "Lie"
+	if down and not body.CanCollide then
+		for _, person in hunter.world.people do
+			if Brain.away(person, hunter.mind) < 5 then
+				return
+			end
+		end
+		body.Size, body.CanCollide = Vector3.new(4.6, 2.8, 4.6) * hunter.scale, true
+	elseif not down and body.CanCollide then
+		body.Size, body.CanCollide = Vector3.new(3, HEIGHT * 2, 3), false
+	end
+	for _, other in now.hunters do
+		if down and other ~= hunter and other.mind.kind and not other.mind.kind.lies and Loaf.calms(hunter.mind, other.mind) then
+			Loaf.calm(other.mind, now.now)
+		end
+	end
+end
+
 local function think(now: Scene, animal: Animal)
 	local world, mind = animal.world, animal.mind
 	world.crew = math.max(1, #Players:GetPlayers())
 	local eats = mind.kind ~= nil and mind.kind.eats == true
-	world.lures = lures(animal ~= now.prey and not eats, eats or (animal == now.prey and CreatureService.Greedy))
+	local toyed, lies = mind.kind ~= nil and mind.kind.toyed == true, mind.kind ~= nil and mind.kind.lies == true
+	world.lures = lures(animal ~= now.prey and not eats and not toyed and not lies, eats or toyed or (animal == now.prey and CreatureService.Greedy))
+	if lies then
+		(world :: any).goals = goals(now)
+	end
+	if mind.kind and mind.kind.rolls then -- campfires melt it just as well as its own lamps
+		local mine = (world :: any).warmth or (world :: any).heat or {}
+		;(world :: any).warmth = mine
+		local all = table.clone(mine)
+		for _, ward in CreatureService.Wards do
+			table.insert(all, ward)
+		end
+		;(world :: any).heat = all
+	end
 	local chest = CreatureService.Chest
 	if mind.kind and mind.kind.loots then
 		local prizes = {}
@@ -901,7 +1009,12 @@ local function step(now: Scene)
 		if hunter.mind.kind and hunter.mind.kind.crows then -- every screen draws the birds
 			hunter.model:SetAttribute("Crows", not helpless and now.now < hunter.mind.upUntil)
 		end
+		local grown = hunter.mind.grown
+		if grown and hunter.mind.kind and hunter.mind.kind.rolls and math.abs((hunter.model:GetAttribute("Scale") :: number) - hunter.scale * grown) > 0.02 then
+			hunter.model:SetAttribute("Scale", hunter.scale * grown)
+		end
 		if helpless then
+			hunter.mind.paw = nil
 			continue
 		end
 		local before = hunter.mind.mode
@@ -914,7 +1027,7 @@ local function step(now: Scene)
 		end
 		local mind = hunter.mind
 		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
-		if #CreatureService.Wards > 0 then
+		if #CreatureService.Wards > 0 and not (mind.kind and mind.kind.rolls) then -- a snowman walks right up to a fire, and regrets it
 			shy(mind, hunter.world.floor)
 		end
 		if NerveService.Down(hunter) then
@@ -951,6 +1064,9 @@ local function step(now: Scene)
 		end
 		show(now, hunter)
 		events(hunter)
+		if mind.kind and mind.kind.lies then
+			lie(now, hunter)
+		end
 	end
 end
 

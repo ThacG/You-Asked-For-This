@@ -54,8 +54,11 @@ Nerve.List = {
 	Yeti = row(103, "Fire", "Slip", "Defrosted lunchbox", 135, "Tuesday finally thawed out.", "I commute on ice."),
 	Brainrot = row(78, "Net", "Slip", "Left shoe of a croissant", 137, "It still hums at night.", "Butter makes me faster."),
 	Goose = row(66, "Glove", "Slip", "Stolen name tag", 138, "It reads: GOOSE, HEAD OF EVERYTHING.", "I was born on a wet floor."),
-	Teacher = row(74, "Crackers", "Flash", "Unused detention slip", 139, "Your name is already on it.", "I saw that."),
+	Teacher = row(74, "Crackers", "Tractor", "Unused detention slip", 139, "Your name is already on it.", "I saw that."),
 	Scarecrow = row(70, "Fire", "Net", "Retirement hat", 140, "A crow signed the card.", "Nothing in here but straw."),
+	Snowman = row(80, "Fire", "Furniture", "Frozen carrot", 141, "Best kept in the staff freezer.", "Snow problem at all."),
+	Loafer = row(120, "Furniture", "Laser", "Executive cushion", 142, "Still warm from the last nap.", "I was not doing anything."),
+	Tiger = row(92, "Net", "Furniture", "Ball of company string", 143, "Nobody has found the other end.", "Again! Again!"),
 	Doppelganger = row(68, "Flash", "Slip", "Badge with your photo", 136, "Nobody at the front desk noticed.", "I was about to do that myself."),
 } :: { [string]: typeof(row(0, "", "", "", 0, "", "")) }
 

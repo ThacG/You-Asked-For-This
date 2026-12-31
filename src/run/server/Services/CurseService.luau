@@ -25,6 +25,7 @@ local map: any
 local chest: Chest?
 local bellies: { [Player]: Meal } = {}
 local iced: { [Player]: { over: number, jump: number } } = {}
+local toys: { [Player]: { mind: any, model: Model } } = {} -- in a tiger's mouth
 local thawed: { [Player]: number } = {}
 local fires: { [number]: Fire } = {} -- by the furniture that burns
 local lit: { [number]: number } = {} -- how many things each blaze has reached
@@ -136,6 +137,38 @@ local function sit(now: number)
 	end
 end
 
+-- A tiger puts you down, wherever the two of you are right now.
+local function drop(player: Player, why: string?)
+	local toy = toys[player]
+	if not toy then
+		return
+	end
+	toys[player] = nil
+	player:SetAttribute("Pawed", nil)
+	local root = Body.root(player)
+	if root then
+		root.Anchored = false
+		root.AssemblyLinearVelocity = Vector3.zero
+		if why then
+			StateService.Tell(player, why)
+		end
+	end
+end
+
+local function play(shuts: number?, now: number)
+	for player, toy in toys do
+		local root, humanoid, body = Body.root(player), Body.humanoid(player), toy.model.PrimaryPart
+		local paw = toy.mind.paw
+		if not root or not humanoid or humanoid.Health <= 0 or not body or not toy.model.Parent then
+			drop(player)
+		elseif not paw or paw.id ~= player.UserId or paw.phase ~= "Carry" or toy.mind.tripped and toy.mind.mode == "Rest" or toy.mind.mode == "Stunned" or (shuts and now >= shuts - Detention.Spare) then
+			drop(player, "PutDown")
+		else -- dangling in front of its nose
+			(player.Character :: Model):PivotTo(body.CFrame * CFrame.new(0, 1, -3.5))
+		end
+	end
+end
+
 -- Out it goes, wherever the snake is right now.
 local function spit(player: Player, why: string)
 	local meal = bellies[player]
@@ -171,7 +204,7 @@ end
 
 -- Nothing else hurts somebody who is inside a snake or a block of ice.
 function CurseService.Safe(player: Player): boolean
-	return bellies[player] ~= nil or iced[player] ~= nil or pupils[player] ~= nil
+	return bellies[player] ~= nil or iced[player] ~= nil or pupils[player] ~= nil or toys[player] ~= nil
 end
 
 -- One kick against the inside of a snake.
@@ -243,6 +276,9 @@ function CurseService.Unload()
 		release(player)
 	end
 	map, chest = nil, nil
+	for player in table.clone(toys) do
+		drop(player)
+	end
 	for player in table.clone(bellies) do
 		spit(player, "SpatOut")
 	end
@@ -333,6 +369,19 @@ function CurseService.Struck(player: Player, why: string)
 		end
 	elseif why == "Detained" then
 		detain(player)
+	elseif why == "Pawed" then
+		local x, z = CreatureService.Map(root.Position)
+		local mind, model = CreatureService.Closest("Tiger", x, z)
+		if mind and model and not CurseService.Safe(player) and mind.paw and mind.paw.id == player.UserId then
+			if CurseService.Drop then
+				CurseService.Drop(player)
+			end
+			Body.unseat(player.Character :: Model)
+			toys[player] = { mind = mind, model = model }
+			root.Anchored = true
+			mind.tripped = nil
+			player:SetAttribute("Pawed", model.Name)
+		end
 	elseif why == "Copied" then
 		player:SetAttribute("Copied", now + Kinds.Fake.blank)
 		CreatureService.Wear(player)
@@ -376,6 +425,7 @@ function CurseService.Step(now: number)
 	end
 	burn(now)
 	sit(now)
+	play(closing(), now)
 	for _, player in Players:GetPlayers() do
 		local over = player:GetAttribute("Frog")
 		if over and now >= over then
@@ -399,7 +449,7 @@ function CurseService.Start()
 			bellies[player].model:SetAttribute("Full", nil)
 		end
 		release(player)
-		bellies[player], iced[player], thawed[player] = nil, nil, nil
+		bellies[player], iced[player], thawed[player], toys[player] = nil, nil, nil, nil
 	end)
 	StorageService.Barred = function(player)
 		return if player:GetAttribute("Frog") then "FrogHands" elseif CurseService.Safe(player) then "NoHands" else nil

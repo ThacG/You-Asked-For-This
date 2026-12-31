@@ -246,7 +246,7 @@ for _, part in { "solo, careful", "two, careful", "four, careful", "brave", "rag
 	end
 end
 
-for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot", "Slime", "Skeleton", "Vampire", "Alien", "Werewolf", "Mummy", "Witch", "Pirate", "Ninja", "Dragon", "Bear", "Gorilla", "Snake", "Bees", "Wizard", "Devil", "Yeti", "Doppelganger", "Brainrot", "Goose" } do
+for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot", "Slime", "Skeleton", "Vampire", "Alien", "Werewolf", "Mummy", "Witch", "Pirate", "Ninja", "Dragon", "Bear", "Gorilla", "Snake", "Bees", "Wizard", "Devil", "Yeti", "Doppelganger", "Brainrot", "Goose", "Snowman" } do
 	for where, map in { [""] = layout, ["maze-"] = maze } do
 		SUITES[`{where}hunter-{string.lower(name)}`] = function()
 			return load("tests/hunters.luau")(load(map), creatures, load(`{SERVER}/Smash.luau`), name)
@@ -278,6 +278,10 @@ for suite, id in { ["monsters4-open"] = "Desert", ["monsters4-shop"] = "" } :: {
 	SUITES[suite] = function()
 		return load("tests/monsters4.luau")("map", if id == "" then load(layout) else load(field).of(id), creatures)
 	end
+end
+
+SUITES.wave3 = function() -- the monster snowman, the big capybara and the tiger
+	return load("tests/wave3.luau")(load(layout), creatures, load(`{RUN}/Blanks.luau`))
 end
 
 SUITES.ages = function()

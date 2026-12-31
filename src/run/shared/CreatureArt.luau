@@ -5,7 +5,7 @@
 local V = Vector3.new
 
 export type Joint = { parent: string?, at: Vector3 }
-export type Plain = { size: Vector3, at: Vector3, color: string }
+export type Plain = { size: Vector3, at: Vector3, color: string, ball: boolean? }
 export type Shape = { part: BasePart, at: CFrame }
 export type Art = { joints: { [string]: Joint }, order: { string }, sounds: { [string]: { any } }, plain: { [string]: { Plain } }, pace: number, rig: string?, style: any, clear: number?, glow: string?, shy: boolean?, boxed: boolean?, heap: boolean?, lamp: { range: number, angle: number }?,
 	moves: string?, pitch: number?, trail: string?, hop: boolean?, wag: boolean?, awake: number?, borrow: { from: string, at: { [string]: Vector3 } }? } -- the last ones: see CrowdArt and PetArt
@@ -165,6 +165,35 @@ for _, more in { require(script.Parent:WaitForChild("CrowdArt")) :: any, require
 	end
 end
 
+-- A monster that is a much bigger animal: the same joints and poses, another colour and other voices. Stand-ins until they have models.
+-- Its name has no modelled pieces, so it is always built from the plain ones.
+local function huge(of: string, times: number, paint: { [string]: string }, sounds: { [string]: { any } }): any
+	local from = Art[of]
+	local joints, plain = {}, {}
+	for name, joint in from.joints do
+		joints[name] = { parent = joint.parent, at = joint.at * times }
+	end
+	for name, shapes in from.plain do
+		plain[name] = {}
+		for _, shape in shapes do
+			table.insert(plain[name], { size = shape.size * times, at = shape.at * times, color = paint[shape.color] or shape.color })
+		end
+	end
+	return { moves = "Cat", pace = from.pace / times, order = from.order, joints = joints, plain = plain, sounds = sounds }
+end
+Art.Tiger = huge("Cat", 1.6, { ["7B7499"] = "E8862A", ["373248"] = "2B2440" }, {
+	Spot = { "CatHiss", 1, 150 }, Attack = { "CatYowl", 0.9, 130 }, Purr = { "CatPurr", 1, 90 }, Idle = { "CatMeow", 0.8, 110 }, Sniff = { "CatPurr", 0.5, 60 },
+})
+for name, shapes in { Body = { -0.9, 0.3 }, Tail = { -2.8 } } :: { [string]: { number } } do -- stripes
+	for _, z in shapes do
+		local high = if name == "Tail" then 3.9 else 2
+		table.insert(Art.Tiger.plain[name], { size = (if name == "Tail" then V(0.98, 0.4, 0.98) else V(3.06, 2.66, 0.45)) * 1.6, at = V(0, high, z) * 1.6, color = "2B2440" })
+	end
+end
+Art.Loafer = huge("Capybara", 1.35, {}, {
+	Idle = { "RabbitSqueak", 0.7, 70 }, Sniff = { "PigOink", 0.6, 70 }, Munch = { "PigOink", 0.8, 80 }, Spot = { "RabbitSqueak", 0.5, 60 }, Attack = { "RabbitSqueak", 0.5, 60 },
+})
+
 -- Clones the pieces of one joint, or its stand-in, at full size. at: where each one goes in the shared space. For CreatureController and
 -- everything else that shows part of an animal.
 local folder: Folder?
@@ -185,6 +214,9 @@ local function pieces(kind: string, joint: string): { Shape }
 		for _, shape in Art[kind].plain[joint] do
 			local part = Instance.new("Part")
 			part.Size, part.Color, part.Material = shape.size, Color3.fromHex(shape.color), Enum.Material.SmoothPlastic
+			if shape.ball then
+				part.Shape = Enum.PartType.Ball
+			end
 			table.insert(parts, { part = part :: BasePart, at = CFrame.new(shape.at + shift) })
 		end
 	end

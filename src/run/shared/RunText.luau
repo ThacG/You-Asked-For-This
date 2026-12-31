@@ -207,6 +207,10 @@ RunText.Notices = {
 	SignedOut = { "SIGNED OUT", "Off you go. Walking.", "good" },
 	Released = { "DETENTION IS OVER", "Off you go. Walking.", "good" },
 	Pecked = { "FULL OF STRAW", "Stay quiet and it cannot move.", "danger" },
+	Snowballed = { "SNOW ALL OVER", "Warm lamps melt it. Looking stops it.", "danger" },
+	Loafed = { "IT DID NOTHING", "As usual.", "warn" },
+	Pawed = { "CAUGHT TO PLAY WITH", "Drop something shiny. Or wait.", "danger" },
+	PutDown = { "PUT DOWN", "You have a head start. Go!", "good" },
 	Copied = { "COPIED", "It wears your face now. Yours comes back soon.", "danger" },
 	Thawed = { "ICE BROKEN", "Thank your colleague.", "good" },
 	NoHands = { "NO HANDS FREE", "Not right now.", "warn" },
@@ -401,6 +405,9 @@ RunText.Goose = { Spot = { "HONK.", "MINE. ALL OF IT." }, Attack = { "GIVE.", "H
 RunText.Doppelganger = { Spot = { "I AM YOU NOW.", "NICE FACE. MINE." }, Attack = { "TAG!", "SAME HERE!" }, Idle = { "Hello, fellow colleague.", "I also enjoy work.", "I have the usual number of legs.", "What a normal day.", "We are all people here." } }
 RunText.Teacher = { Spot = { "NO RUNNING!", "WALK, PLEASE!" }, Attack = { "DETENTION!" }, Idle = { "Inside voices.", "Lovely walking, everyone.", "I can wait.", "Did you all sign in?" }, Sniff = { "Who was that?" } }
 RunText.Scarecrow = { Spot = { "WHO MADE THAT RACKET?" }, Attack = { "STRAW HUG!" }, Caw = { "CAW! CAW!" }, Idle = { "Howdy.", "Only standing here.", "Nice field." } }
+RunText.Snowman = { Spot = { "SNOW TIME!" }, Attack = { "SNOWBALL!" }, Melt = { "Oh. Puddle." }, Idle = { "Just a snowman.", "Lovely and cold.", "Nothing to see here." } }
+RunText.Loafer = { Idle = { "Mm.", "This is my spot.", "No rush." }, Sniff = { "Snack?" }, Munch = { "Munch. Munch." } }
+RunText.Tiger = { Spot = { "PLAYTIME!" }, Attack = { "GOT YOU!" }, Purr = { "Purrr. Run along!", "Ooh, shiny!" }, Idle = { "Who wants to play?", "Mrrrow." }, Sniff = { "Hide and seek!" } }
 RunText.Ninja = { Attack = { "..." }, Land = { "Behind you.", "HYA!" }, Idle = { "You did not see me." } }
 
 -- Tips for whatever has to be caught, and for what is after the crew. The clock takes them in turns.
@@ -465,6 +472,9 @@ RunText.MonsterTips = {
 	Goose = { "It takes what you hold in your hand.", "Pockets are safe. Put things away.", "Corner it, and it lets go.", "Follow the honking. Monsters do, too." },
 	Doppelganger = { "No name above its head? Not a colleague.", "It only attacks when you come close.", "It copies a jump, half a second late.", "Two circles? Step sideways." },
 	Teacher = { "Walk or sneak past. Never run.", "No racket. Nothing breaks, nothing drops.", "Detention? A friend can sign you out.", "Ran already? Keep your distance, walk." },
+	Snowman = { "Look at it. It is only a snowman.", "Lead it under a warm lamp. It melts.", "It grows while it rolls. Stop it early.", "Small snow hits a small spot." },
+	Loafer = { "It does nothing. It is just in the way.", "Food gets it up. Drop some far from here.", "Hop over it, or go round.", "Other monsters calm down beside it." },
+	Tiger = { "Drop something shiny. It plays with that.", "Caught? Wait. It puts you down.", "Run when it lets go. It counts to three.", "After three catches it gets bored." },
 	Scarecrow = { "Quiet? It cannot move at all.", "A noise sends the crows up. Then it moves.", "Crows landing? It stops where it stands.", "Walk past. Running close wakes it." },
 	Slime = { "It is slow, but it never stops.", "Each jump can split it.", "Leave the red circle, then pass it.", "Do not get stuck between them." },
 } :: { [string]: { string } }

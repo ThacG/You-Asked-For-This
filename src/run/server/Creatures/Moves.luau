@@ -5,6 +5,7 @@
 local Brain = require(script.Parent.Brain)
 local Grid = require(script.Parent.Grid)
 local Kinds = require(script.Parent.Kinds)
+local Tease = require(script.Parent.Tease)
 
 type Mind = Brain.Mind
 type World = Brain.World
@@ -448,6 +449,53 @@ return function(tools: any): { [string]: Play }
 		end
 		steer(mind, mind.locked, 7 * dt)
 		if since >= attack.warn + 0.4 then
+			done(mind, world)
+		end
+	end
+
+	-- Snowman: it winds up into a ball and tumbles over whoever is in front of it. Bigger snow reaches further, and it bursts small.
+	function moves.Tumble(mind, world, prey, dt)
+		local attack, since = mind.kind.attack, world.now - mind.since
+		if prey then
+			steer(mind, prey, 6 * dt)
+			if Brain.away(mind, prey) > 3 then
+				creep(mind, world, attack.step or 0, dt)
+			end
+		end
+		if since >= attack.warn then
+			for _, person in world.people do
+				if Brain.away(mind, person) <= attack.jaw * (mind.grown or 1) and Grid.sees(world.floor, mind, person) then
+					table.insert(mind.events, { "Hit", person.id, attack.why } :: any)
+					mind.hit, mind.grown = true, 1
+					mind.bored[person.id] = world.now + 6
+				end
+			end
+			done(mind, world)
+		end
+	end
+
+	-- The big capybara never gets this far. It lies down again if something ever asks it to.
+	function moves.Nap(mind, world, _, _)
+		done(mind, world)
+	end
+
+	-- Tiger: it crouches, wiggles, and one paw comes down on the one it was after. Then the game starts, see Tease.
+	function moves.Paw(mind, world, prey, dt)
+		local attack, since = mind.kind.attack, world.now - mind.since
+		if prey then
+			steer(mind, prey, 8 * dt)
+			if Brain.away(mind, prey) > 3 then
+				creep(mind, world, attack.step or 0, dt)
+			end
+		end
+		if since >= attack.warn then
+			for _, person in world.people do
+				if not mind.hit and person.id == mind.target and Brain.away(mind, person) <= attack.jaw and Grid.sees(world.floor, mind, person) then
+					table.insert(mind.events, { "Hit", person.id, attack.why } :: any)
+					mind.hit = true
+					Tease.catch(mind, person.id, world.now)
+				end
+			end
 			done(mind, world)
 		end
 	end

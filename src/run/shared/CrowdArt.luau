@@ -171,6 +171,21 @@ return {
 		style = { warn = 0.6, arms = -1.3, bend = -0.2, hunch = 0.05, loll = 0.35, limp = 0.3, lunge = 1, stride = 0.6 },
 		sounds = { Caw = { "GooseHonk", 0.8, 120, 2 }, Spot = { "GooseHonk", 0.6, 110, 2 }, Attack = { "BoneThrow", 0.7, 90 }, Step = { "ZombieStep", 0.2, 34 } },
 	},
+	Snowman = { -- stand-in until it has a model. Three balls of snow, the bottom one rolls, see CreatureController.
+		rig = "Person", pace = 0.45, shy = true, order = { "Ball", "Body", "Head", "ArmL", "ArmR" },
+		joints = {
+			Ball = { at = V(0, 1.7, 0) }, Body = { at = V(0, 3.1, 0) }, Head = { parent = "Body", at = V(0, 5.2, 0) },
+			ArmL = { parent = "Body", at = V(1.2, 4.2, 0) }, ArmR = { parent = "Body", at = V(-1.2, 4.2, 0) },
+		},
+		plain = {
+			Ball = { { size = V(3.6, 3.6, 3.6), at = V(0, 1.8, 0), color = "F4F9FF", ball = true }, one(0, 2.3, 1.7, 0.4, 0.4, 0.3, "2B2440"), one(0, 1, -1.7, 0.6, 0.5, 0.3, "C9D8EA") },
+			Body = { { size = V(2.7, 2.7, 2.7), at = V(0, 4.1, 0), color = "F4F9FF", ball = true }, one(0, 4.6, 1.3, 0.3, 0.3, 0.2, "2B2440"), one(0, 3.9, 1.35, 0.3, 0.3, 0.2, "2B2440") },
+			Head = { { size = V(1.9, 1.9, 1.9), at = V(0, 6.1, 0), color = "F4F9FF", ball = true }, one(0.38, 6.45, 0.85, 0.28, 0.28, 0.2, "2B2440"), one(-0.38, 6.45, 0.85, 0.28, 0.28, 0.2, "2B2440"), one(0, 6, 1.3, 0.3, 0.3, 1, "F5772A"), one(0, 7.15, 0, 1.3, 0.5, 1.3, "E03A30") },
+			ArmL = { one(2, 4.5, 0, 1.8, 0.22, 0.22, "7A4B2A") }, ArmR = { one(-2, 4.5, 0, 1.8, 0.22, 0.22, "7A4B2A") },
+		},
+		style = { warn = 0.65, arms = -1.2, bend = -0.2, hunch = 0, loll = 0.15, limp = 0, lunge = 1, stride = 0.5 },
+		sounds = { Spot = { "YetiRoar", 0.6, 120 }, Attack = { "SlimeSquish", 1, 100 }, Melt = { "SlimeSquish", 0.8, 80 }, Idle = { "WizardMumble", 0.2, 45 }, Step = { "SlimeSquish", 0.14, 40 } },
+	},
 	Doppelganger = { -- wears somebody's avatar, see the client's Doubles. The figure is only there while no avatar has loaded.
 		rig = "Person", pace = 1, joints = PERSON, order = LIMBS, plain = figure("B9BDC6", "8B93A3", "5C6474"), double = true,
 		style = { warn = 0.8, arms = -0.3, bend = -0.3, hunch = 0, loll = 0, limp = 0, lunge = 1, stride = 0.6 },

@@ -6,7 +6,7 @@ local Stimuli = require(script.Parent.Stimuli)
 
 local Brain = {}
 
-export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, sprints: boolean?, quiet: number?, big: number?, lookX: number?, lookZ: number? } -- speed is measured, not claimed. big: a huge head shows further, unless they duck. unlit: no torch, in the dark. quiet: how far their steps carry, 1 or less
+export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, sprints: boolean?, quiet: number?, big: number?, it: boolean?, lookX: number?, lookZ: number? } -- speed is measured, not claimed. big: a huge head shows further, unless they duck. unlit: no torch, in the dark. quiet: how far their steps carry, 1 or less
 export type Known = { id: any, x: number, z: number, at: number, seen: boolean, gait: string, look: number? } -- the last thing noticed about someone. look: 1 when they look straight at it, -1 with their back to it
 export type World = {
 	floor: Grid.Floor, now: number, people: { Person }, noises: Stimuli.List, crew: number,
@@ -37,6 +37,7 @@ function Brain.deep(depth: number?): number
 end
 
 Brain.Forget = 20 -- seconds
+Brain.It = 1.4 -- the problem Tag: whoever is "it" is noticed from this much further, see Kinds.It
 Brain.Unlit = 0.42 -- in a blackout they see this much less far when your torch is off
 Brain.Loud = { Sprint = 48, Walk = 26 } -- how far footsteps carry
 
@@ -99,7 +100,7 @@ function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise 
 		-- Something that is after you and this close does not lose you because you duck or it turns its head.
 		local hot = mind.mode == "Chase" and mind.target == person.id and far < 14
 		local ducked = person.crouched and not hot
-		local reach = (if ducked then senses.crouched else senses.sight * (person.big or 1)) * (world.sight or 1)
+		local reach = (if ducked then senses.crouched else senses.sight * (person.big or 1)) * (world.sight or 1) * (if person.it then Brain.It else 1)
 		if far > (if person.unlit and not hot then reach * Brain.Unlit else reach) then
 			continue
 		end
