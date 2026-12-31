@@ -396,6 +396,118 @@
    "redo": ""
   }
  },
+ "BossAngry1": {
+  "kind": "sound",
+  "words": "an angry man grunting",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a cartoon boss who is angry, rough and falling. Many run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossAngry2": {
+  "kind": "sound",
+  "words": "an angry man grunting",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a cartoon boss who is angry, rough and falling. Many run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossAngry3": {
+  "kind": "sound",
+  "words": "an angry man grunting",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a cartoon boss who is angry, rough and falling. Many run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossAngry4": {
+  "kind": "sound",
+  "words": "an angry man grunting",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a cartoon boss who is angry, rough and falling. Many run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossHappy1": {
+  "kind": "sound",
+  "words": "a cheerful man saying one syllable",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a cartoon boss who is pleased, brighter and rising. Many run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossHappy2": {
+  "kind": "sound",
+  "words": "a cheerful man saying one syllable",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a cartoon boss who is pleased, brighter and rising. Many run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossHappy3": {
+  "kind": "sound",
+  "words": "a cheerful man saying one syllable",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a cartoon boss who is pleased, brighter and rising. Many run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossHappy4": {
+  "kind": "sound",
+  "words": "a cheerful man saying one syllable",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a cartoon boss who is pleased, brighter and rising. Many run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossMumble1": {
+  "kind": "sound",
+  "words": "a man mumbling one syllable",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossMumble2": {
+  "kind": "sound",
+  "words": "a man mumbling one syllable",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossMumble3": {
+  "kind": "sound",
+  "words": "a man mumbling one syllable",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossMumble4": {
+  "kind": "sound",
+  "words": "a man mumbling one syllable",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossMumble5": {
+  "kind": "sound",
+  "words": "a man mumbling one syllable",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossMumble6": {
+  "kind": "sound",
+  "words": "a man mumbling one syllable",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossMumble7": {
+  "kind": "sound",
+  "words": "a man mumbling one syllable",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossMumble8": {
+  "kind": "sound",
+  "words": "a man mumbling one syllable",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
+  "kin": []
+ },
  "BossPage": {
   "kind": "sound",
   "words": "flicking a page of paper",
@@ -404,6 +516,27 @@
   "kin": [
    "rustling paper"
   ]
+ },
+ "BossSurprised1": {
+  "kind": "sound",
+  "words": "a surprised man saying huh",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a cartoon boss who is startled, the voice jumps up. Many run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossSurprised2": {
+  "kind": "sound",
+  "words": "a surprised man saying huh",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a cartoon boss who is startled, the voice jumps up. Many run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BossSurprised3": {
+  "kind": "sound",
+  "words": "a surprised man saying huh",
+  "like": "ThingMumble",
+  "brief": "one tiny syllable of a cartoon boss who is startled, the voice jumps up. Many run in a row while his text types, like a talking blip",
+  "kin": []
  },
  "BrainrotSong": {
   "kind": "music",
@@ -1053,10 +1186,10 @@
   ],
   "older": "6fddfc08897d",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "6fddfc08897d",
+   "on": "2027-01-01",
+   "stamp": "f6ddeeade835",
    "marks": {
-    "recognise": 8,
+    "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
@@ -1066,20 +1199,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "6fddfc08897d",
    "listened": true,
-   "mark": 6.7,
+   "redo": "",
+   "stamp": "f6ddeeade835",
+   "mark": 8.1,
    "marks": {
-    "recognise": 6.2,
-    "mood": 5.9,
-    "body": 7.0,
-    "shape": 6.8,
-    "clean": 7.4
+    "recognise": 8.3,
+    "mood": 8.0,
+    "body": 7.87,
+    "shape": 8.23,
+    "clean": 8.03
    },
-   "heard": "wooden latch and drawer clunking open",
-   "good": "tangible mechanical knocks",
-   "improve": "separate hinge creak from unmistakable bright coin jingles",
-   "redo": ""
+   "heard": "Wooden latch opening into rattling metal treasure / wooden latch opening and keys jangling / wooden latch opening and treasure rattling",
+   "good": "satisfying material contrast",
+   "improve": "distinguish individual coin rings // add hinge squeak and richer coin cascade // add a longer strained hinge movement"
   }
  },
  "ChickenCaught": {
@@ -1856,10 +1989,10 @@
   "words": "a rubber stamp hitting a desk",
   "kin": [],
   "heard": {
-   "on": "2026-12-31",
-   "stamp": "74ed4509b29c",
+   "on": "2027-01-01",
+   "stamp": "9f58df7edac8",
    "marks": {
-    "recognise": 9,
+    "recognise": 8,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
@@ -1869,20 +2002,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "74ed4509b29c",
    "listened": true,
-   "mark": 6.8,
+   "redo": "",
+   "stamp": "9f58df7edac8",
+   "mark": 8.0,
    "marks": {
-    "recognise": 5.8,
-    "mood": 6.8,
-    "body": 6.7,
-    "shape": 7.5,
-    "clean": 8.5
+    "recognise": 8.27,
+    "mood": 7.57,
+    "body": 7.6,
+    "shape": 8.37,
+    "clean": 8.33
    },
-   "heard": "a muted wooden thunk",
-   "good": "compact solid attack",
-   "improve": "add rubber contact, paper movement and stamp recoil",
-   "redo": ""
+   "heard": "Mechanical stamp clicking down / spring-loaded stamp clicking down / office stamp pressed and lifted",
+   "good": "decisive double action",
+   "improve": "add subtle paper compression and rubber contact // add subtle paper compression // add subtle paper compression and rubber suction"
   }
  },
  "CowMoo": {
@@ -4605,7 +4738,36 @@
   "brief": "the player reaches a new level, a short happy rising jingle",
   "kin": [
    "a bell ringing"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "bb9a842ea31f",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.33,
+    "mood": 8.53,
+    "body": 7.33,
+    "shape": 8.2,
+    "clean": 8.6
+   },
+   "heard": "Cheerful rising electronic notification / cheerful ascending notification chime / cheerful ascending marimba notification",
+   "good": "immediately readable melodic ascent",
+   "improve": "strengthen final reward note // reinforce final note with celebratory harmony // give the final note richer celebratory harmony"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "bb9a842ea31f",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "LeverPull": {
   "kind": "sound",
@@ -8096,36 +8258,34 @@
   "scary": true,
   "older": "9c5c443800b0",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "9c5c443800b0",
+   "on": "2027-01-01",
+   "stamp": "b21d36dbffc5",
    "marks": {
-    "recognise": 9,
-    "loud": 7.5,
-    "real": 7.5,
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 9.5,
     "clean": 9.5,
-    "scary": 8.5
+    "scary": 9.5
    },
-   "faults": [
-    "too quiet, 0.19 of 1 at its loudest"
-   ]
+   "faults": []
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "9c5c443800b0",
    "listened": true,
-   "mark": 7.8,
+   "redo": "",
+   "stamp": "b21d36dbffc5",
+   "mark": 8.4,
    "marks": {
-    "recognise": 7.4,
-    "mood": 8.1,
-    "body": 7.5,
-    "shape": 8.0,
-    "clean": 7.8
+    "recognise": 8.77,
+    "mood": 8.5,
+    "body": 7.97,
+    "shape": 8.33,
+    "clean": 8.33
    },
-   "heard": "angry animal exhaling",
-   "good": "aggressive breathy attack",
-   "improve": "sustain more distinctly serpentine sibilance",
-   "redo": ""
+   "heard": "large reptile hissing menacingly / large reptile hissing / large creature exhaling a raspy hiss",
+   "good": "convincing throaty onset and breath decay",
+   "improve": "add subtle throat movement // introduce deeper throat vibration // sustain sharper serpentine sibilance"
   }
  },
  "SnowRoll": {
@@ -8398,32 +8558,34 @@
   ],
   "heard": {
    "on": "2027-01-01",
-   "stamp": "27b331d8a272",
+   "stamp": "dc38ef037fd1",
    "marks": {
-    "recognise": 9,
+    "recognise": 3,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a cannon 100%, not like a boulder falling on stone"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "27b331d8a272",
    "listened": true,
-   "mark": 7.9,
+   "redo": "",
+   "stamp": "dc38ef037fd1",
+   "mark": 8.0,
    "marks": {
-    "recognise": 7.73,
-    "mood": 7.43,
-    "body": 7.57,
-    "shape": 8.1,
-    "clean": 8.43
+    "recognise": 7.37,
+    "mood": 8.27,
+    "body": 8.43,
+    "shape": 8.07,
+    "clean": 8.07
    },
-   "heard": "solid thump followed by loose gravel",
-   "good": "compact impact and scatter",
-   "improve": "extend the cave reflections and deepen stone resonance",
-   "redo": ""
+   "heard": "explosive rockfall in a cavern / underground explosion with falling rubble / explosive rockfall in a cavern",
+   "good": "massive impact and convincing reflections",
+   "improve": "distinguish single rock contact from explosive debris // sharpen solid impact, reduce explosive boom // distinguish one solid stone landing"
   }
  },
  "StoneGateOpen": {
@@ -9310,7 +9472,36 @@
   "brief": "a tornado flings somebody far away, wind-up and one big slingshot whoosh",
   "kin": [
    "a whoosh"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "fd4ef95ec66c",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 7.33,
+    "mood": 8.4,
+    "body": 7.8,
+    "shape": 8.5,
+    "clean": 8.27
+   },
+   "heard": "cartoon projectile launching with a whistle / cartoon projectile launching with a whistle / cartoon projectile launching with a ricochet",
+   "good": "excellent comic release and retreat",
+   "improve": "establish swirling wind before launch // introduce swirling wind before launch // introduce swirling air before launch"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "fd4ef95ec66c",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "TornadoLift": {
   "kind": "sound",
@@ -9335,7 +9526,36 @@
   "brief": "a small town tornado siren winds up and wails. A warning: a tornado is coming",
   "kin": [
    "a siren"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "4e5c5452cf4b",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.93,
+    "mood": 8.67,
+    "body": 8.03,
+    "shape": 8.5,
+    "clean": 7.9
+   },
+   "heard": "outdoor civil defence siren / outdoor civil defence siren / outdoor civil defence warning siren",
+   "good": "convincing pitch climb and ominous carry",
+   "improve": "strengthen rotating mechanical texture beneath whistle // strengthen rotating horn modulation // reduce background rumble slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "4e5c5452cf4b",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "VampireHiss": {
   "kind": "sound",
