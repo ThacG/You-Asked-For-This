@@ -199,7 +199,7 @@ local function whirl(now: number)
 			local root, humanoid = Body.root(player), Body.humanoid(player)
 			if not root or not humanoid or humanoid.Health <= 0 or rides[player] or now < (dropped[player] or 0) or CurseService.Safe(player)
 				or player:GetAttribute("Sheltered") or player:GetAttribute("Passage") or player:GetAttribute("Flight") or player:GetAttribute("Hidden")
-				or player:GetAttribute("Bubble") or humanoid.Sit or root:FindFirstChild("Carried") or CapsuleService.Home(root.Position) then
+				or player:GetAttribute("Bubble") or humanoid.SeatPart or root:FindFirstChild("Carried") or CapsuleService.Home(root.Position) then
 				continue
 			end
 			local x, z = CreatureService.Map(root.Position)

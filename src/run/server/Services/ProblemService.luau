@@ -402,7 +402,7 @@ local function catch(now: Job, bubble: Bubble, clock: number)
 		local player, root = one.player, one.root
 		local x, z = toMap(root.Position)
 		local humanoid = Body.humanoid(player) :: Humanoid
-		if not close(x, z) or math.abs(root.Position.Y - bubble.floor - 3) > 4 or clock < (now.popped[player] or 0) or humanoid.Sit
+		if not close(x, z) or math.abs(root.Position.Y - bubble.floor - 3) > 4 or clock < (now.popped[player] or 0) or humanoid.SeatPart
 			or CapsuleService.Home(root.Position) or root:FindFirstChild("Carried") or player:GetAttribute("Carrying") or root.Anchored then
 			continue
 		end

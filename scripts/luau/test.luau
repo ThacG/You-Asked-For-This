@@ -288,6 +288,13 @@ SUITES.wave3 = function() -- the monster snowman, the big capybara and the tiger
 	return load("tests/wave3.luau")(load(layout), creatures, load(`{RUN}/Blanks.luau`))
 end
 
+SUITES.wave4 = function() -- the gingerbread man, gnome, tornado, pumpkin, piano, train, bubbles and birthday
+	return load("tests/wave4.luau")("rules", load(maze), creatures, {
+		Candles = load(`{RUN}/Candles.luau`), Problems = load(`{RUN}/Problems.luau`), Tricks = load(`{RUN}/Tricks.luau`), Train = load(`{SERVER}/Train.luau`),
+		Blanks = load(`{RUN}/Blanks.luau`), RunText = load(`{RUN}/RunText.luau`),
+	})
+end
+
 SUITES.bonds = function() -- the friendship ribbon and tag
 	return load("tests/bonds.luau")(load(`{RUN}/Bonds.luau`), load(`{RUN}/Problems.luau`), load("src/shared/Contract.lua"), load(`{RUN}/Fit.luau`), load(`{RUN}/Blanks.luau`), load(`{RUN}/RunText.luau`))
 end
@@ -830,6 +837,9 @@ SUITES.travel = function() -- with pretend time, so the waiting between two tele
 	return here.play(function()
 		return test(modules)
 	end, 600)
+end
+SUITES["wave4-server"] = function() -- laces and the tornado, with pretend time
+	return load("tests/wave4.luau")("server", load(maze), creatures, {}, theatre)
 end
 SUITES["monsters4-server"] = function() -- detention, with pretend time
 	return load("tests/monsters4.luau")("server", load(maze), creatures, theatre)
