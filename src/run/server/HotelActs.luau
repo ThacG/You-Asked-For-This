@@ -310,7 +310,9 @@ return function(tools: any): { [string]: any }
 				local light = Instance.new("PointLight")
 				light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = MINT, 18, 1.2, false, lamp
 			end
-			local button, hook = prompt(gate, (frame * CFrame.new(0, 4, front)).Position, "The lift", "Press the button", 0, 10)
+			local knob = part(home, "LiftButton", Vector3.one, frame * CFrame.new(0, 4, front), BRASS) -- not on the gate, that one goes up
+			knob.Transparency = 1
+			local button, hook = prompt(knob, knob.Position, "The lift", "Press the button", 0, 10)
 			button.Triggered:Connect(function(player)
 				if now.hotel == state then
 					press(now, player, i, hook)

@@ -65,6 +65,7 @@ for i = 1, 20 do
 end
 local TOPS = {
 	HallRoof = { bits = PANES, sound = "SmashGlass", rain = 44 }, -- the glass over the great hall comes down in panes
+	Chandelier = { bits = PANES, sound = "SmashGlass" }, -- crystal and a few brass arms
 	TreeTop = LEAVES, PineTop = LEAVES, PalmTop = LEAVES, DuneTop = LEAVES, TowerA = STONES, TowerB = STONES, TowerC = STONES, Battlement = STONES, TurretTop = STONES,
 	BigTop = TENT, FlagTop = TENT, WheelTop = { bits = { "ChunkPanel", "ChunkPost", "ChunkPost", "ChunkPanel" }, sound = "SmashShelf" },
 } :: { [string]: Look }

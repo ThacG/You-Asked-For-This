@@ -259,7 +259,7 @@ Themes.List = {
 		Cubicles = { name = "DINING ROOM", sets = { { { "SilverTrolley", -13, 0, 0, true }, { "VelvetChair", -4, -4, 0, true }, { "VelvetChair", 4, -4, 0, true }, { "SilverTrolley", 13, 0, 0, true } } }, sides = { { { "NightTable", -4 }, { "BrassPalm", 5 } }, { { "FabricLamp", 0 } } }, corners = { "BrassPalm", "FabricLamp" }, chance = 0.7 },
 		Archive = { name = "LOST PROPERTY", sets = { double("SuitcaseStack", 5, -15, -8, 8, 15) }, corners = { "SuitcaseStack", "TallWardrobe" }, chance = 0.7 },
 		Meeting = { name = "BALLROOM", sets = { { { "HotelPiano", 0, -8, 0, true }, { "VelvetChair", -10, 8, 0 }, { "VelvetChair", 10, 8, 0 } } }, sides = { { { "VelvetChair", -5 }, { "VelvetChair", 5 } }, { { "BrassPalm", -6 }, { "FabricLamp", 0 }, { "BrassPalm", 6 } } }, corners = { "BrassPalm", "FabricLamp" }, chance = 0.8 },
-		Kitchen = { name = "KITCHEN", sets = { { { "SilverTrolley", -5, 0, 0, true }, { "SilverTrolley", 5, 0, 0, true } } }, sides = { { { "MiniBar", -5 }, { "MiniBar", 5 } } }, corners = { "CleaningCart" }, chance = 0.8 },
+		Kitchen = { name = "KITCHEN", sets = { { { "SilverTrolley", -5, 0, 0, true }, { "SilverTrolley", 5, 0, 0, true } } }, sides = { { { "MiniBar", -5 }, { "TallWardrobe", 5 } }, { { "TallWardrobe", -4 }, { "TallWardrobe", 5 } }, { { "SilverTrolley", 0 } } }, corners = { "CleaningCart" }, chance = 0.8 },
 		Copy = { name = "LAUNDRY", sets = { { { "CleaningCart", -7, 0, 0, true }, { "CleaningCart", 7, 0, 2, true } } }, sides = { { { "TallWardrobe", 0 } } }, corners = { "SuitcaseStack" }, chance = 0.8 },
 		Payroll = { name = "THE MANAGER", sets = { { { "ReceptionLong", 0, 0, 0, true } } }, sides = { { { "KeyWall", 0 } }, { { "MarbleHearth", 0 } } }, corners = { "BrassPalm", "FabricLamp" }, chance = 0.9 },
 		Annex = { name = "BREAKFAST", inner = "Stub", sides = { { { "SilverTrolley", -5 }, { "VelvetChair", 3 } } }, corners = { "BrassPalm", "NightTable" }, chance = 0.9 },
@@ -267,7 +267,7 @@ Themes.List = {
 		Storage = { name = "LINEN ROOM", sides = { { { "CleaningCart", -7 }, { "TallWardrobe", 3 } } }, corners = { "SuitcaseStack" }, chance = 1 },
 		Server = { name = "LUGGAGE ROOM", sides = { { { "LuggageTrolley", -6 }, { "SuitcaseStack", 4 } } }, corners = { "SuitcaseStack" }, chance = 1 },
 		Access = { name = "STAFF STAIRS", inner = "Blank", corners = { "CleaningCart" }, chance = 0.4 },
-		Guest = { name = "GUEST ROOM", sets = { { { "QuiltBed", 0, 0, 0, true }, { "NightTable", 8, -4, 0 } } }, sides = { { { "MiniBar", -6 }, { "TallWardrobe", 5 } }, { { "TallWardrobe", -5 }, { "MiniBar", 6 } } }, corners = { "FabricLamp", "SuitcaseStack" }, chance = 1 },
+		Guest = { name = "GUEST ROOM", sets = { { { "QuiltBed", 0, 0, 0, true }, { "NightTable", 8, -4, 0 }, { "MiniBar", -8, -4, 0 } } }, sides = { { { "VelvetChair", -6 }, { "TallWardrobe", 5 } }, { { "TallWardrobe", -5 }, { "FabricLamp", 6 } } }, corners = { "FabricLamp", "SuitcaseStack" }, chance = 1 },
 	} },
 } :: { [string]: Theme }
 
