@@ -831,6 +831,9 @@ end
 SUITES["monsters4-server"] = function() -- detention, with pretend time
 	return load("tests/monsters4.luau")("server", load(maze), creatures, theatre)
 end
+later("arctic", function(test)
+	return test(node(RUN), node(SERVER), load(field), theatre)
+end)
 later("city", function(test)
 	return test(node(RUN), node(SERVER), load(field))
 end)

@@ -1,6 +1,7 @@
 --!strict
 -- Where the special things of a place go: lockers to hide in, call buttons, levers and secret paintings. Everybody can reach them, nothing
 -- stands in front of them. Pure rules in map space.
+local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
 local Places = require(game:GetService("ReplicatedStorage").Run.Places)
 
 local Gadgets = {}
@@ -185,15 +186,15 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 					if reach(layout, foot, x, z) then
 						table.insert(list, { kind = "Cocoa", x = x, z = z, outX = outX, outZ = outZ, room = piece.room, thing = piece.things[1] })
 					end
-				elseif piece.kind == "SnowCat" then
-					local i = piece.things[1]
-					local thing = plan.things[i]
-					local turn = math.round(thing.turn / (math.pi / 2))
+				elseif piece.kind == "SnowCat" then -- it stands a little askew, so go by the whole of it and not by one of its boxes
+					local row = Furniture.List[piece.kind]
+					local turn = math.round(piece.turn / (math.pi / 2))
+					local w, d = if turn % 2 == 0 then row.w else row.d, if turn % 2 == 0 then row.d else row.w
 					for _, way in { turn, turn + 2, turn + 1, turn + 3 } do
 						local outX, outZ = -math.round(math.sin(way * math.pi / 2)), math.round(math.cos(way * math.pi / 2))
-						local x, z = thing.x + outX * thing.w / 2, thing.z + outZ * thing.d / 2
+						local x, z = piece.x + outX * (w / 2 + 0.6), piece.z + outZ * (d / 2 + 0.6)
 						if reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
-							table.insert(list, { kind = "Horn", x = x, z = z, outX = outX, outZ = outZ, room = thing.room, thing = i })
+							table.insert(list, { kind = "Horn", x = x, z = z, outX = outX, outZ = outZ, room = piece.room, thing = piece.things[1] })
 							break
 						end
 					end

@@ -650,7 +650,7 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 							if not big and random:NextNumber() < 0.75 then
 								local near = {}
 								for i, thing in yard.things do
-									if yard.host[i] == i and math.abs(thing.x - x) < 22 and math.abs(thing.z - z) < 22 then
+									if yard.host[i] == i and thing.kind ~= "SnowBrazier" and math.abs(thing.x - x) < 22 and math.abs(thing.z - z) < 22 then
 										table.insert(near, i)
 									end
 								end

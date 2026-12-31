@@ -104,7 +104,7 @@ function Frozen.fires(random: any, board: any, try: (...any) -> boolean, key: (n
 		for _, off in { { 0, 0 }, { 0, 6 }, { 0, -6 }, { 4, 0 }, { -4, 0 }, { 6, 10 }, { -6, -10 }, { 10, 4 }, { -10, -4 }, { 0, 14 }, { 0, -14 } } do
 			local x, z = spot[1] + off[1] + random:NextNumber(-1, 1), spot[2] + off[2] + random:NextNumber(-1, 1)
 			local room = board.at[key(math.floor((x + HALF) / CELL) + 1, math.floor(z / CELL) + 1)]
-			if room and room.wide and try("SnowBrazier", x, z, 0, room.id, nil, nil, 4.6) then
+			if room and room.wide and try("SnowBrazier", x, z, 0, room.id, nil, nil, 6) then
 				set += 1
 				break
 			end

@@ -37,6 +37,11 @@ return function(tools: any): { [string]: any }
 		return now.map.plan.things[now.spots[index].at.thing]
 	end
 
+	-- The middle of the snowcat, whose first box may be only a slice of it.
+	local function cat(now: any, index: number): any
+		return now.map.plan.pieces[thingAt(now, index).piece]
+	end
+
 	local function douse(now: any, index: number)
 		local state: Arctic = now.cold
 		state.fires[index] = nil
@@ -76,7 +81,7 @@ return function(tools: any): { [string]: any }
 		end
 		local horn = state.horn
 		if horn then
-			local thing = thingAt(now, horn.index)
+			local thing = cat(now, horn.index)
 			if (thing.x - x) ^ 2 + (thing.z - z) ^ 2 < Cold.Horn ^ 2 then
 				return true
 			end
