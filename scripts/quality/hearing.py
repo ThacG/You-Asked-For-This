@@ -1,11 +1,14 @@
-"""A model that really hears rates our sounds: gpt-6.3-astra through ElevenLabs. The Codex program only takes pictures, but the same model hears the sound of a video.
+"""A model that really hears rates our sounds: gpt-6.3-astra, through Codex (astra.py) or, with credits, through ElevenLabs.
 
     python scripts/quality/hearing.py tape OUT [names]        packs sounds into black videos with pauses. Without names: everything nobody has heard yet.
+    python scripts/quality/hearing.py rate [3] OUT/tape1      sends a tape to Astra through Codex and writes OUT/tape1.answer.txt. Costs no credits.
+                                                              3: listens three times and takes the average, for everything that goes into the game. Then save or read it.
     python scripts/quality/hearing.py save OUT/tape1 answer   writes the marks of an answer (a text file) into assets/quality/Sounds.json
     python scripts/quality/hearing.py try OUT DIR [names]     the same for new takes that are not in the game yet: files called Name_1.mp3, Name_b.mp3 ... in DIR
     python scripts/quality/hearing.py read OUT/tape1 answer   shows the marks of takes, best first for every name, and writes OUT/tape1.marks.json. Changes nothing else.
+    python scripts/quality/hearing.py put OUT/tape1 OLD      puts the takes of 8 and more into the game, with their marks. The files they replace go to the folder OLD. Then sounds.py hear.
 
-For every tape: creative_create_asset_upload (video/mp4), PUT the file, creative_finalize_asset_upload with a flow, then creative_generate_in_flow with node_type llm,
+Through ElevenLabs, for every tape: creative_create_asset_upload (video/mp4), PUT the file, creative_finalize_asset_upload with a flow, then creative_generate_in_flow with node_type llm,
 model gpt-6.3-astra-llm, connect_from the node, the text of tapeN.ask.txt as the prompt and max_output_tokens as printed. Without max_output_tokens it reserves 13,000
 credits. A short sound costs about 5 credits, a room or a piece of music about 25."""
 import datetime
@@ -15,6 +18,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import wave
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -89,6 +93,28 @@ def pack(jobs):
     print(json.dumps(out))
 
 
+def rate(at, times=1):
+    """times: how often it listens. One hearing is off by up to half a mark, so what goes into the game is heard three times and gets the average."""
+    import astra
+    answers = []
+    with tempfile.TemporaryDirectory() as room:
+        clip = pathlib.Path(room) / "clips.wav"
+        subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", str(at.with_suffix(".mp4")), "-vn", "-ac", "1", "-ar", "24000", str(clip)], check=True)
+        text = at.with_suffix(".ask.txt").read_text(encoding="utf-8").replace("The video is black, only its AUDIO matters. It holds", "The attached audio holds")
+        for _ in range(times):
+            answers.append(astra.ask(text + "\nDo not run any command or tool, only listen.", [clip], wait=280))
+    if times > 1:
+        given = {}
+        for answer in answers:
+            for line in answer.splitlines():
+                if got := re.match(r"\s*(\d+) \| heard: (.*?) \| (.*?) \| (good: .*)", line):
+                    given.setdefault(got[1], []).append((dict(re.findall(r"(\w+) (\d+(?:\.\d+)?)", got[3])), got[2], got[4]))
+        answers = ["\n".join(f"{k} | heard: {v[0][1]} | " + " ".join(f"{m} {sum(float(x[0][m]) for x in v) / len(v):.2f}" for m in MARKS) + f" | {v[0][2]}" for k, v in given.items()
+                             if len(v) == times and all(set(x[0]) == set(MARKS) for x in v))]
+    at.with_suffix(".answer.txt").write_text(answers[0], encoding="utf-8")
+    print(at.name, len(list(lines(at, answers[0]))), "of", len(json.loads(at.with_suffix(".json").read_text(encoding="utf-8"))), "clips rated", flush=True)
+
+
 def lines(at, answer):
     key = json.loads(at.with_suffix(".json").read_text(encoding="utf-8"))
     for line in answer.splitlines():
@@ -119,6 +145,25 @@ def save(at, answer):
     sounds.check(seen)
 
 
+def put(at, old, least):
+    """Takes that passed after three hearings go into the game with the mark of exactly that file. The file they replace is kept in old."""
+    old.mkdir(parents=True, exist_ok=True)
+    jobs = {pathlib.Path(p).stem: pathlib.Path(p) for job in json.loads((at.parent / "jobs.json").read_text(encoding="utf-8")) for _, p, _ in job["clips"]}
+    rows, done = sounds.book(), []
+    for r in json.loads(at.with_suffix(".marks.json").read_text(encoding="utf-8")):
+        now, judge = sounds.find(r["name"]), rows[r["name"]].get("judge") or {}
+        better = r["mark"] > judge.get("mark", 0) or judge.get("stamp") != sounds.print_of(now)
+        if r["mark"] < least or not better or sounds.print_of(jobs[r["take"]]) != r["stamp"]:
+            continue
+        if not (old / now.name).exists():
+            shutil.copy2(now, old / now.name)
+        shutil.copyfile(jobs[r["take"]], now)
+        rows[r["name"]]["judge"] = {"by": "Astra", "on": str(datetime.date.today()), "listened": True, "redo": "", **{k: r[k] for k in ("stamp", "mark", "marks", "heard", "good", "improve")}}
+        done.append(r["name"])
+    sounds.save(rows)
+    print(len(done), "put in:", " ".join(done))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     todo, *rest = sys.argv[1:] or [""]
@@ -128,8 +173,14 @@ if __name__ == "__main__":
         tape(pathlib.Path(rest[0]).resolve(), rest[1:])
     elif todo == "try" and len(rest) > 1:
         tape(pathlib.Path(rest[0]).resolve(), rest[2:], pathlib.Path(rest[1]).resolve())
+    elif todo == "rate" and rest:
+        often = int(rest.pop(0)) if rest[0].isdigit() else 1
+        for tape_at in rest:
+            rate(pathlib.Path(tape_at), often)
     elif todo == "read" and len(rest) == 2:
         read(pathlib.Path(rest[0]), pathlib.Path(rest[1]).read_text(encoding="utf-8"))
+    elif todo == "put" and len(rest) > 1:
+        put(pathlib.Path(rest[0]), pathlib.Path(rest[1]), float(rest[2]) if len(rest) > 2 else sounds.TARGET)
     elif todo == "save" and len(rest) == 2:
         save(pathlib.Path(rest[0]), pathlib.Path(rest[1]).read_text(encoding="utf-8"))
     else:

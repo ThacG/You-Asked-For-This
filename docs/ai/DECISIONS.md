@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2027-01-01 | Astra makes and rates sounds through Codex when ElevenLabs has no credits left. The mark is the average of three hearings by a listener that did not make the sound. | Requested by Thac. A maker marks its own work too kindly, and single marks are off by up to half a point. |
 | 2027-01-01 | A sound passes only when Astra has heard it: scripts/quality/hearing.py sends it through ElevenLabs as the sound of a black video. Marks from a picture of a sound no longer pass anything. | Thac pointed out that Astra can listen. Many marks from pictures were wrong. |
 | 2027-01-01 | A run is over when its last player leaves. No way back, no second try, it counts as failed. | Requested by Thac |
 | 2027-01-01 | Lobby panels have no wash behind them. Only the paper takes clicks, and the room stays bright. | Requested by Thac |

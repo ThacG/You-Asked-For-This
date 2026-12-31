@@ -59,11 +59,11 @@ local Art: { [string]: any } = {
 		},
 		order = { "Body", "Head", "Lids", "Tail", "TailTip", "PawFL", "PawFR", "PawBL", "PawBR" },
 		sounds = {
-			Meow = { "CatMeow", 0.8, 90 },
+			Meow = { "CatMeow", 0.45, 90 },
 			Purr = { "CatPurr", 0.9, 60 },
 			Hiss = { "CatHiss", 0.9, 110 },
 			Yowl = { "CatYowl", 0.9, 150 },
-			Peep = { "CatMeow", 0.3, 45 },
+			Peep = { "CatMeow", 0.15, 45 },
 			Pant = { "CatPurr", 0.4, 60 },
 			Caught = { "CatCaught", 1, 150 },
 			Carried = { "CatCaught", 0.75, 150 },
@@ -182,7 +182,7 @@ local function huge(of: string, times: number, paint: { [string]: string }, soun
 	return { moves = "Cat", pace = from.pace / times, order = from.order, joints = joints, plain = plain, sounds = sounds }
 end
 Art.Tiger = huge("Cat", 1.6, { ["7B7499"] = "E8862A", ["373248"] = "2B2440" }, {
-	Spot = { "CatHiss", 1, 150 }, Attack = { "CatYowl", 0.9, 130 }, Purr = { "CatPurr", 1, 90 }, Idle = { "CatMeow", 0.8, 110 }, Sniff = { "CatPurr", 0.5, 60 },
+	Spot = { "CatHiss", 1, 150 }, Attack = { "CatYowl", 0.9, 130 }, Purr = { "CatPurr", 1, 90 }, Idle = { "CatMeow", 0.45, 110 }, Sniff = { "CatPurr", 0.5, 60 },
 })
 Art.Tiger.joints.Tail.at, Art.Tiger.joints.TailTip.at = V(0, 3.35, -2.7), V(0, 5.8, -4.8) -- where its own model bends
 for name, shapes in { Body = { -0.9, 0.3 }, Tail = { -2.8 } } :: { [string]: { number } } do -- stripes
