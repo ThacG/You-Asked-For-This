@@ -19,6 +19,7 @@ local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local ShopDress = require(script.Parent.Parent.Maps.ShopDress)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local Volcano = require(ReplicatedStorage.Run.Volcano)
 local World = require(script.Parent.DepthWorld)
 
 Finds.Ready = function(kind: string): boolean
@@ -192,6 +193,75 @@ local function spring(item: Item, clock: number)
 end
 
 -- With the objective, a teammate or a bag of the task nobody fits through, so it never replaces the way home.
+-- One terrace up, or two where the lava has the next one already.
+local function uphill(now: Scene, x: number, z: number): (number?, number?)
+	local land, level = now.map.plan.volcano, now.map.folder:GetAttribute("Lava") or Volcano.Low
+	local ux, uz = Volcano.up(land, x, z)
+	while ux and uz and Volcano.floor(Volcano.terrace(uz)) <= level do
+		ux, uz = Volcano.up(land, ux, uz)
+	end
+	return ux, uz
+end
+
+-- The head sneezes: whatever is loose in front of it flies uphill, and so does whoever stands there.
+function acts.Sneeze(now, item, player)
+	if item.used > 0 then
+		return
+	end
+	local function blown(position: Vector3): (number?, number?)
+		local at = CapsuleService.Threshold:PointToObjectSpace(position)
+		local x, z = -at.X, at.Z
+		local dx, dz = x - item.at.x, z - item.at.z
+		local along = dx * item.at.outX + dz * item.at.outZ
+		local aside = math.abs(dx * item.at.outZ - dz * item.at.outX)
+		if along < -2 or along > item.act.reach or aside > 4 + along * 0.6 then
+			return nil, nil
+		end
+		return uphill(now, x, z)
+	end
+	for _, lying in StorageService.Lying() do
+		local x, z = blown(lying.position)
+		if x and z then
+			StorageService.Return(lying.id, now.map.place(Vector3.new(x, -0.1, z)).Position)
+		end
+	end
+	for _, other in Players:GetPlayers() do
+		local character, root, humanoid = other.Character, Body.root(other), Body.humanoid(other)
+		local x, z = nil :: number?, nil :: number?
+		if character and root and humanoid and humanoid.Health > 0 then
+			x, z = blown(root.Position)
+		end
+		if x and z then
+			Body.unseat(character :: Model)
+			local at = now.map.place(Vector3.new(x, -0.1, z));
+			(character :: Model):PivotTo(at * CFrame.new(0, (humanoid :: Humanoid).HipHeight + (root :: BasePart).Size.Y / 2 + 0.3, 0))
+		end
+	end
+	for _, beast in CreatureService.Hunters() do
+		local x, z = blown(now.map.place(Vector3.new(beast.x, 0, beast.z)).Position)
+		if x and z and not beast.walls and not beast.under and (beast.body or 3) < Volcano.Big then
+			CreatureService.Dunk(beast.hunter, x, z, 2)
+		end
+	end
+	acts.Chest(now, item) -- out comes a treasure
+	everybody("FindSneeze")
+end
+
+-- The nest: a warm egg and a ring of twigs around it.
+local function nest(now: Scene, at: any)
+	local spot = now.map.place(Vector3.new(at.x, -0.1, at.z))
+	for i = 1, 10 do
+		local turn = i / 10 * math.pi * 2
+		local twig = Instance.new("Part")
+		twig.Name, twig.Size, twig.Color, twig.Material = "Twig", Vector3.new(1.6, 0.6, 0.5), Color3.fromHex("6E5238"), Enum.Material.Wood
+		twig.Anchored, twig.CanCollide, twig.CanTouch, twig.CanQuery = true, false, false, false
+		twig.CFrame = spot * CFrame.new(math.cos(turn) * 1.7, 0.3, math.sin(turn) * 1.7) * CFrame.Angles(0, -turn + math.pi / 2, 0)
+		twig.Parent = now.map.folder
+	end
+	local look = RunConfig.Loot.WarmEgg
+	StorageService.Spawn("WarmEgg", math.floor(look.value * now.reward + 0.5), spot * CFrame.new(0, look.size.Y / 2, 0))
+end
+
 local function laden(player: Player): boolean
 	return player:GetAttribute("Carrying") ~= nil or (player:GetAttribute("TaskBag") or 0) > 0
 end
@@ -378,6 +448,9 @@ function FindService.Load(map: any, sheet: any)
 		table.insert(now.items, item)
 		if row.act == "Cake" then
 			candles(now, item)
+		end
+		if row.act == "Nest" then
+			nest(now, at)
 		end
 	end
 	scene = now

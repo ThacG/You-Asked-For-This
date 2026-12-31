@@ -122,6 +122,7 @@ Furniture.Glows = {
 	NightTable = { "FFD9A0", 14, 0.8, 5 }, MarbleHearth = { "FF9A4A", 28, 1.4, 3, 3 }, ReceptionLong = { "FFDDA6", 20, 0.9, 7.5 },
 	CaneLamp = { "FFC9D8", 26, 1.3, 12 }, GumballMachine = { "FFE0A0", 12, 0.8, 8 }, SweetFactory = { "FFC36A", 40, 1.3, 10, 26 }, CandyCake = { "FFD58A", 30, 1, 20 },
 	PolarStation = { "FFC36A", 40, 1.2, 8, 13 }, ParcelCabin = { "FFC98A", 24, 1, 10, 6 }, CampRing = { "FFA85C", 30, 1.6, 3, 0 }, RadioMast = { "FF6A5A", 14, 0.8, 56, 0 },
+	WarningLamp = { "FFA040", 14, 0.9, 10, 0 }, CraterDrill = { "FFB060", 40, 1.1, 30, 14 }, ResearchHut = { "FFC98A", 26, 1, 8, 17 },
 } :: { [string]: { any } }
 
 -- What stands inside a safe building of the open places: piece, to the side, to the back, turned by. All of it along the walls.

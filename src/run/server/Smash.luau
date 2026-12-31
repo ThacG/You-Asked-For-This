@@ -20,7 +20,7 @@ export type State = {
 	plan: any, layout: any, broken: { [number]: boolean }, watched: { Watched }, random: Random,
 	walls: { Rect }, fixed: number, -- the first of them, this many, never move. The others are doors of the back office, see Shifts.
 	sight: { boolean }?, breached: boolean,
-	pits: { Rect }, -- holes in the ice: nothing walks over them, everything sees across
+	pits: { Rect & { wades: number? } }, -- holes in the ice, lava: nothing walks over them, everything sees across. wades: from this size on they do
 }
 
 -- Light things fly at a touch. Firm ones only give way to something heavy. Tall ones tip over. Fixed ones only give way to the strongest.
@@ -39,6 +39,7 @@ Smash.Rock = {
 	DesertRock = 2, DesertSlab = 2, MossBoulder = 2, BeachRock = 2, SeaweedRock = 2, TidePool = 2,
 	Hoodoo = 3, RockArch = 3, StoneHead = 3, DesertWell = 3, SmileStone = 3,
 	RedBarn = 4, GrainSilo = 4,
+	CraterDrill = 4, TickleHead = 3,
 	Keep = 4, GateHouse = 4, CornerTower = 4, RingWall = 4, RingWallBroken = 3, StableRow = 3, BlacksmithHouse = 3, -- only a giant gets through the wall
 	ClockTower = 4, BakeryHouse = 4, BarberHouse = 4, FireEscapeHouse = 4, BrownstoneHouse = 4, Cinema = 4, -- what a town is made of
 	Lighthouse = 4, ShipWreck = 4, OldBus = 4, Pyramid = math.huge, DigMound = math.huge,
@@ -119,6 +120,15 @@ local function refresh(state: State, gone: Rect, only: Watched?, removed: Class?
 			for id = 1, #floor.blocked do
 				floor.blocked[id] = reached[id] == nil
 			end
+			for _, pit in state.pits do -- the walk above knows nothing of them
+				if watched.body < (pit.wades or math.huge) then
+					for row = math.max(0, math.ceil((pit.z - pit.d / 2 - 0.5) / step)), math.min(side - 1, math.floor((pit.z + pit.d / 2 + 0.5) / step)) do
+						for column = math.max(0, math.ceil((pit.x - pit.w / 2 - 0.5 + half) / step)), math.min(side - 1, math.floor((pit.x + pit.w / 2 + 0.5 + half) / step)) do
+							floor.blocked[row * side + column + 1] = true
+						end
+					end
+				end
+			end
 		end
 		for row = math.ceil((gone.z - gone.d / 2 - body) / step), math.floor((gone.z + gone.d / 2 + body) / step) do
 			for column = math.ceil((gone.x - gone.w / 2 - body + half) / step), math.floor((gone.x + gone.w / 2 + body + half) / step) do
@@ -133,7 +143,7 @@ local function refresh(state: State, gone: Rect, only: Watched?, removed: Class?
 					cover = cover or covers(wall, -0.01, x, z)
 				end
 				for _, pit in state.pits do
-					blocked = blocked or covers(pit, 0.5, x, z) -- right up to the edge
+					blocked = blocked or (watched.body < (pit.wades or math.huge) and covers(pit, 0.5, x, z)) -- right up to the edge
 				end
 				local tall, low = cover, cover
 				for _, thing in near do

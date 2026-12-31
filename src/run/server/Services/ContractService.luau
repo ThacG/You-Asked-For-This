@@ -779,7 +779,7 @@ function ContractService.Load(newSheet: any)
 			end
 		end
 		local lift = if has("LowGravity") then Vector3.yAxis * math.min(RunConfig.FloatHeight, map.float or math.huge) else Vector3.zero
-		StorageService.Spawn(pick, math.floor(RunConfig.Loot[pick].value * RunConfig.depth(sheet.depth).reward + 0.5), map.place(Vector3.new(at.X, math.max(0, at.Y - 1.1) + LootArt.height(pick) / 2 - 0.05, at.Z) + lift) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
+		StorageService.Spawn(pick, math.floor(RunConfig.Loot[pick].value * RunConfig.depth(sheet.depth).reward * (if map.worth then map.worth(at) else 1) + 0.5), map.place(Vector3.new(at.X, math.max(0, at.Y - 1.1) + LootArt.height(pick) / 2 - 0.05, at.Z) + lift) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
 	end
 
 	StrikeService.Load(map)
@@ -890,7 +890,7 @@ function ContractService.Open(now: number)
 	ObjectiveService.Open(round.deadline)
 	CreatureService.Open()
 	ShiftService.Open(now)
-	PlaceService.Open(now)
+	PlaceService.Open(now, round.deadline - now)
 	PyramidService.Open(now)
 	FindService.Open(round.deadline)
 	SurpriseService.Open(now, sheet.seconds)
@@ -1182,6 +1182,20 @@ function ContractService.Start()
 	ProblemService.Hit = crush
 	TrickService.Hit = trick
 	PlaceService.Hit = trick
+	PlaceService.Uphill = function(way)
+		local body = bird
+		if not body or not body.Parent or carrier or delivered or not map then
+			return
+		end
+		local x, z = way(toMap(body:GetPivot().Position))
+		if x and z then
+			CreatureService.Move(x, z)
+			body:PivotTo(map.place(Vector3.new(x, 1.5, z)))
+			if car then
+				Toys.place(car, x, z)
+			end
+		end
+	end
 	PyramidService.Hit = trick
 	FindService.Target = function(): Vector3?
 		local body = bird and bird.Parent and bird.PrimaryPart

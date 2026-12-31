@@ -44,7 +44,7 @@ local function where(now: State, player: Player): (number?, number, number)
 end
 
 local function busy(player: Player): boolean
-	for _, name in { "Swallowed", "Frozen", "Flight", "Whirled", "Pillowed", "Hidden" } do
+	for _, name in { "Swallowed", "Frozen", "Flight", "Whirled", "Pillowed", "Hidden", "Detention", "Pawed" } do
 		if player:GetAttribute(name) then
 			return true
 		end
@@ -246,7 +246,7 @@ local function let(now: State, player: Player)
 	local pull = now.pulls[player]
 	now.pulls[player] = nil
 	local root = Body.root(player)
-	if pull and root then
+	if pull and root and not (player:GetAttribute("Swallowed") or player:GetAttribute("Flight") or player:GetAttribute("Detention") or player:GetAttribute("Pawed")) then -- those hold them now
 		root.Anchored = false
 		root.AssemblyLinearVelocity = Vector3.zero
 	end

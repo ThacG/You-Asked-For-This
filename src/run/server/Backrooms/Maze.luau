@@ -1059,7 +1059,7 @@ local function populate(plan: Plan, random: Random, foot: { [number]: number }):
 				end
 			end
 		end
-		if entered ~= room.wide and not room.full then
+		if entered ~= room.wide and not room.full and not (plan :: any).volcano then -- its terraces cut corners off, Field checks the share
 			return `wrong hunter access to {room.kind}`
 		end
 	end

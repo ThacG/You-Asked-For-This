@@ -16,7 +16,7 @@ function DepthMap.new(layout: any, plan: any, loot: { Vector3 }, seed: number)
 			return
 		end
 		local p = if floor then Grid.at(floor, id) else { x = x, z = z }
-		if p.x ^ 2 + p.z ^ 2 < (safe + 4) ^ 2 or plan and plan.lake and Cold.cell(plan.lake, p.x, p.z) or plan and plan.river and (Candy.near(plan.river, p.x, p.z) < Candy.Half + 3 or Candy.caught(plan.caramel, p.x, p.z) or Candy.caught(plan.jellies, p.x, p.z)) then -- and nothing to do on thin ice, in the chocolate, in caramel or in jelly
+		if p.x ^ 2 + p.z ^ 2 < (safe + 4) ^ 2 or plan and plan.lake and Cold.cell(plan.lake, p.x, p.z) or plan and plan.river and (Candy.near(plan.river, p.x, p.z) < Candy.Half + 3 or Candy.caught(plan.caramel, p.x, p.z) or Candy.caught(plan.jellies, p.x, p.z)) or plan and plan.volcano and p.z > 74 then -- nothing to do on thin ice, in the chocolate, in caramel or in jelly, nor where the lava comes
 			return
 		end
 		for _, other in spots do
@@ -32,6 +32,19 @@ function DepthMap.new(layout: any, plan: any, loot: { Vector3 }, seed: number)
 		end
 		for i, r in plan.rooms do
 			add(r.box.x, r.box.z, i)
+		end
+		-- A volcano keeps its tasks on the top terrace, so it needs more places up there than the loot gives.
+		if plan.volcano then
+			for x = -150, 150, 25 do
+				for z = 20, 70, 25 do
+					for i, r in plan.rooms do
+						if math.abs(x - r.box.x) < r.box.w / 2 and math.abs(z - r.box.z) < r.box.d / 2 then
+							add(x, z, i)
+							break
+						end
+					end
+				end
+			end
 		end
 	else
 		for i, p in loot do

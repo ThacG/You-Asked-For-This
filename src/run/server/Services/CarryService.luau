@@ -154,6 +154,18 @@ function CarryService.Left(): number
 	return count
 end
 
+-- Whoever lies where way() knows better is laid there instead. The volcano floats them to the new shore.
+function CarryService.Refloat(way: (Vector3) -> CFrame?)
+	for _, one in fallen do
+		if not one.carrier and not one.saved and one.character.Parent and one.root.Parent then
+			local to = way(one.root.Position)
+			if to then
+				lay(one, to)
+			end
+		end
+	end
+end
+
 -- A few times a second: carried far enough, dropped by accident, or gone.
 function CarryService.Step()
 	for player, one in fallen do

@@ -13,6 +13,7 @@
 --   lake      a frozen lake in the middle with a village and a station around it, see Frozen
 --   candy     a chocolate river from the factory to the landing, with two bridges, jellies and caramel, see Candy
 --   corn      the zones called Corn and Maze grow it, see Corn, and a tractor is parked somewhere
+--   volcano   four terraces down to a lake of lava, with streams and ramps, see Crater and shared/Volcano
 --   edge      what the land ends in: dunes that rise all around, rocks on some stretches of them, and foot, what lies along the rest.
 --             rocks: how much of the edge they take. reach: how far they go out
 local Lands = {}
@@ -26,7 +27,7 @@ export type Land = {
 	rest: string, -- the zone that takes whatever is left over
 	spread: { { kind: string, count: number, least: number, apart: number, square: boolean? } }, -- what the place is about, evenly over all of it
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
-	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, candy: boolean?, fair: boolean?, town: boolean?, corn: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
+	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, candy: boolean?, fair: boolean?, town: boolean?, corn: boolean?, volcano: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
 	lamp: string?, -- the colour of windows and lanterns, where it is night
 }
@@ -300,6 +301,27 @@ Lands.List = {
 		litter = {}, thick = 0, dense = { 1.6, 1 },
 		edge = { "IceCreamMountain" }, foot = { "CookieRock", "LollipopTree", "CottonTree" }, rows = 2, rocks = 0.6, reach = 22,
 		ground = { swell = 2.2, long = 100, ripple = 0.05, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
+	-- Dusk inside an old crater, and the bottom of it is filling up. See Crater for where the zones go.
+	Volcano = {
+		id = "Volcano", volcano = true, lamp = "FFA85C", wide = 8, deep = 8, bites = { 0, 0 }, landmark = "Drill", rest = "Slope",
+		houses = { "ResearchHut" }, homes = { 2, 2 }, spread = {},
+		zones = {
+			Entrance = { name = "LANDING LEDGE", w = 3, h = 1, count = { 1, 1 }, fill = 0.4, clutter = { SupplyCrate = 1 } },
+			Drill = { name = "THE CRATER DRILL", w = 2, h = 2, count = { 1, 1 }, fill = 0.2, sets = { { { "CraterDrill", 0, 0, 0 } } }, clutter = { SupplyCrate = 1 } },
+			Pumps = { name = "PUMPING STATION", w = 2, h = 1, count = { 1, 1 }, fill = 0.8, cover = { HeatShield = 1, SensorMast = 1 }, clutter = { SupplyCrate = 2, CoolingBarrel = 1 } },
+			Rails = { name = "RAIL YARD", w = 2, h = 1, count = { 1, 1 }, fill = 0.8, cover = { OreCart = 3, HeatShield = 1 }, clutter = { SupplyCrate = 1 } },
+			Ash = { name = "ASH WOOD", w = 2, h = 2, count = { 1, 1 }, fill = 1.3, cover = { AshTree = 1 }, clutter = { ObsidianSpike = 1 } },
+			Heads = { name = "STONE HEADS", w = 2, h = 1, count = { 1, 1 }, fill = 0.7, cover = { TickleHead = 1 }, clutter = { ObsidianSpike = 1 } },
+			Steps = { name = "BASALT STEPS", w = 2, h = 1, count = { 1, 1 }, cover = { BlackBoulder = 2, ObsidianSpike = 1 }, clutter = { ObsidianSpike = 1 } },
+			Steam = { name = "STEAM FIELD", w = 2, h = 1, count = { 1, 1 }, cover = { BlackBoulder = 1 }, clutter = { CoolingBarrel = 1 } },
+			Slope = { name = "THE SLOPE", w = 1, h = 1, count = { 0, 0 } },
+		},
+		cover = { BlackBoulder = 5, ObsidianSpike = 3, AshTree = 3, HeatShield = 1, OreCart = 1 },
+		clutter = { SupplyCrate = 2, ObsidianSpike = 1, WarningLamp = 1 },
+		litter = { Pebbles = 3, VolcanoFern = 1 }, thick = 3, dense = { 1.9, 1.1 },
+		edge = { "BasaltColumns" }, foot = { "BlackBoulder", "ObsidianSpike", "AshTree" }, rocks = 0.8, reach = 18,
+		ground = { swell = 0, long = 100, ripple = 0, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
 } :: { [string]: Land }
 

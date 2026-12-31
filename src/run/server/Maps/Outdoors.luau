@@ -5,6 +5,7 @@ local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Candy = require(ReplicatedStorage.Run.Candy)
+local Bowl = require(script.Parent.Bowl)
 local Cold = require(ReplicatedStorage.Run.Cold)
 local Fair = require(script.Parent.Parent.Open.Fair)
 local Field = require(script.Parent.Parent.Open.Field)
@@ -20,6 +21,7 @@ local SweetsBuild = require(script.Parent.Sweets)
 local Town = require(script.Parent.Parent.Open.Town)
 local TombPlan = require(ReplicatedStorage.Run.Tomb)
 local Trades = require(ReplicatedStorage.Run.Trades)
+local Volcano = require(ReplicatedStorage.Run.Volcano)
 
 local Outdoors = {}
 
@@ -29,6 +31,7 @@ local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWei
 local FEET = -0.1 -- where things stand, a hair below zero, as in every building
 local MARGIN = 72 -- how far the ground goes on behind the border
 local DEEP = 12 -- and how thick it is
+local STEPS = 36 -- the volcano steps far down
 local VOXEL = 4
 local PORCH = 13.5 -- the door of a safe building, from its middle
 local DOOR = 8.6
@@ -37,7 +40,7 @@ local ROUND = 0.8 -- and this far from its corners, which are never sharp
 local FILMS = { "MONDAY, PART 2", "THE LONG MEETING", "INBOX OF DOOM", "LUNCH: THE MOVIE", "STAPLER: ORIGINS" } -- what the cinema shows
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
 local HOLLOW = { BigIgloo = true } -- round inside, so its square boxes would stand in the room
-local PORCHES = { GingerHouse = 19, BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1 } :: { [string]: number } -- safe buildings whose door is further out
+local PORCHES = { GingerHouse = 19, BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1, ResearchHut = 17.2 } :: { [string]: number } -- safe buildings whose door is further out
 local ICE, DARK = Color3.fromHex("8FC4DE"), Color3.fromHex("123450")
 local SHELF = Color3.fromHex("E8F0F6")
 
@@ -65,7 +68,7 @@ end
 
 -- The land rises behind its border, so dunes hide where the world ends.
 local function rise(plan: Field.Plan, x: number, z: number, out: number): number
-	if plan.shore and x * plan.shore.side >= plan.shore.line - 20 then
+	if (plan.shore and x * plan.shore.side >= plan.shore.line - 20) or (plan.volcano and z > Volcano.Back) then
 		return plan.height(x, z)
 	end
 	return plan.height(x, z) * (1 - ease(out / 30)) + ease((out - 1) / 46) * (17 + math.noise(x / 52, z / 52, plan.seed % 97) * 20)
@@ -84,7 +87,7 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 		x1, x2, z2 = math.min(x1, room.box.x - room.box.w / 2), math.max(x2, room.box.x + room.box.w / 2), math.max(z2, room.box.z + room.box.d / 2)
 	end
 	local a, b = threshold * Vector3.new(-x2 - MARGIN, 0, -24 - MARGIN), threshold * Vector3.new(-x1 + MARGIN, 0, z2 + MARGIN)
-	local low = Vector3.new(math.min(a.X, b.X), threshold.Y - DEEP, math.min(a.Z, b.Z))
+	local low = Vector3.new(math.min(a.X, b.X), threshold.Y - (if plan.volcano then STEPS else DEEP), math.min(a.Z, b.Z))
 	local high = Vector3.new(math.max(a.X, b.X), threshold.Y + 44, math.max(a.Z, b.Z))
 	local region = Region3.new(low, high):ExpandToGrid(VOXEL)
 	local size = region.Size / VOXEL
@@ -260,7 +263,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		for i, solid in row.solids or {} do
 			local size = Vector3.new(solid[4], solid[5], solid[6])
 			-- Walls of a building stay visible inside the walls of the model, because the camera only stops at what it can see.
-			local wall = whole and solid[3] <= PORCH + 1 and not HOLLOW[kind]
+			local wall = whole and solid[3] <= math.max(PORCH, PORCHES[kind] or 0) + 1 and not HOLLOW[kind]
 			if wall and ready and plan.town then -- thin walls and a floor somebody stands on
 				size -= Vector3.new(math.min(TIDY, size.X * 0.15), math.min(TIDY, size.Y * 0.15), math.min(TIDY, size.Z * 0.15)) * 2
 			elseif wall and ready then
@@ -323,6 +326,9 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	if plan.town then
 		Streets.Build(shell, threshold, FEET, plan.town, random, block)
 	end
+	if plan.volcano then
+		Bowl.Build(shell, threshold, FEET, plan.volcano, block)
+	end
 
 	-- The chocolate river, its bridges, the jellies and the caramel. CandyActs works them, CandyController draws them.
 	local sweets = if plan.river then SweetsBuild.build(group("Candy"), threshold, FEET, plan, place, block) else nil
@@ -359,7 +365,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	local corners: { [string]: { any } } = {}
 	local seen: { { any } } = {}
 	for i, edge in plan.border do
-		if (plan.shore and edge.x * plan.shore.side > plan.shore.line - 35) or (plan.stream and Field.distance(plan.stream, edge.x, edge.z) < 34) or (land.walled and edge.z > Field.Ring) then
+		if (plan.volcano and edge.outZ == 1) or (plan.shore and edge.x * plan.shore.side > plan.shore.line - 35) or (plan.stream and Field.distance(plan.stream, edge.x, edge.z) < 34) or (land.walled and edge.z > Field.Ring) then
 			continue
 		end
 		seen[#seen + 1] = { i, math.noise(edge.x / 75, edge.z / 75, plan.seed % 89 + 0.5) }
@@ -399,6 +405,8 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		end
 		if plan.shore and edge.x * plan.shore.side > plan.shore.line - 35 then
 			-- The invisible limit continues into the shallows.
+		elseif plan.volcano and edge.outZ == 1 then
+			-- The lake of lava lies open behind.
 		elseif plan.stream and Field.distance(plan.stream, edge.x, edge.z) < 34 then
 			-- Keep the source and the outlet clear.
 		elseif land.walled and edge.z > Field.Ring then
@@ -433,7 +441,11 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 				end
 			end
 		end
-		block(shell, "Border", Vector3.new(if edge.outX == 0 then 41 else 1, 60, if edge.outX == 0 then 1 else 41), threshold * CFrame.new(-edge.x, 26, edge.z), INK, { Transparency = 1, CanQuery = false, CastShadow = false })
+		local tall, mid = 60, 26
+		if plan.volcano then -- all the way down to the lowest terrace
+			tall, mid = 90, 11
+		end
+		block(shell, "Border", Vector3.new(if edge.outX == 0 then 41 else 1, tall, if edge.outX == 0 then 1 else 41), threshold * CFrame.new(-edge.x, mid, edge.z), INK, { Transparency = 1, CanQuery = false, CastShadow = false })
 		for _, side in { -1, 1 } do
 			local x, z = edge.x + math.abs(edge.outZ) * side * 20, edge.z + math.abs(edge.outX) * side * 20
 			local key = `{x},{z}`
@@ -614,7 +626,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 				return false
 			end
 		end
-		return not (plan.lake and Cold.cell(plan.lake, x, z)) and not (plan.river and Candy.near(plan.river, x, z) < Candy.Half + 5)
+		return not (plan.lake and Cold.cell(plan.lake, x, z)) and not (plan.river and Candy.near(plan.river, x, z) < Candy.Half + 5) and not (plan.volcano and (Volcano.stream(plan.volcano, x, z) or z > Volcano.Back - 10))
 	end
 	for _, room in plan.rooms do
 		for _ = 1, if room.wide and room.id > 1 then room.w * room.h else 0 do
@@ -717,6 +729,11 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		end
 	end
 
+	-- What lies lower is worth more.
+	local worth = if plan.volcano then function(at: Vector3): number
+		return Volcano.Worth[Volcano.terrace(at.Z)]
+	end else nil
+
 	local loot = {}
 	for _, spot in plan.loot do
 		table.insert(loot, Vector3.new(spot.x, 1.1, spot.z))
@@ -726,7 +743,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = 12,
-		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters, flatten = flatten, gate = gate, ice = ice, candy = sweets,
+		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters, flatten = flatten, gate = gate, ice = ice, candy = sweets, worth = worth,
 	}
 end
 

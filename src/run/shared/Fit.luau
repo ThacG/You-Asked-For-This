@@ -32,6 +32,7 @@ Fit.Rows = {
 		Museum = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Circus = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Candyland = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
+		Volcano = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Arctic = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Castle = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Cavern = { high = 14, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },

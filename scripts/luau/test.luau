@@ -362,6 +362,13 @@ for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "
 	end
 end
 
+SUITES["finds-volcano"] = function()
+	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { "Volcano" })
+end
+SUITES["places-volcano"] = function()
+	return load("tests/places.luau")({ "Volcano" }, load(field).of, load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
+end
+
 for _, name in { "ceiling", "jobs", "lock", "nerve", "tools", "treasures", "trouble" } do
 	SUITES[name] = function()
 		return load(`tests/{name}.luau`)(node(RUN), node(SERVER), load(layout), load(maze))
@@ -883,6 +890,9 @@ later("arctic", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
 later("candyland", function(test)
+	return test(node(RUN), node(SERVER), load(field), theatre)
+end)
+later("volcano", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
 later("city", function(test)

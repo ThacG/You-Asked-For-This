@@ -54,6 +54,7 @@ Items.Special = {
 	Parcel = { name = "Special delivery", rarity = "Epic", value = 110, shape = "Block", size = Vector3.new(2.2, 1.8, 2.2), color = hex("C08A4E"), heavy = true, alone = true }, -- never on a shelf, see Surprises
 	CatIdol = { name = "Golden cat", rarity = "Legendary", value = 190, shape = "Block", size = Vector3.new(2, 3.2, 2.3), color = hex("E8A81E"), heavy = true, alone = true }, -- only in the pyramid, see Tomb
 	Egg = { name = "Stress egg", rarity = "Common", value = 14, shape = "Ball", size = Vector3.new(0.9, 1.1, 0.9), color = hex("FFF1D6"), food = true, alone = true }, -- only from a frightened chicken
+	WarmEgg = { name = "Warm stone egg", rarity = "Mythic", value = 320, shape = "Ball", size = Vector3.new(1.4, 1.8, 1.4), color = hex("FFB46A"), alone = true }, -- only from the warm nest of the volcano
 	Cash = { name = "Runaway cash", rarity = "Common", value = 7, shape = "Block", size = Vector3.new(1.3, 0.5, 0.8), color = hex("4E9A57"), alone = true }, -- only from money on the run
 } :: { [string]: Item }
 
@@ -162,6 +163,14 @@ Items.Places = {
 		{ trait = "Loud", name = "Applause machine", value = 90, size = Vector3.new(1.5, 1.6, 1.2), color = hex("D9B048") },
 		{ trait = "Fragile", name = "Crystal nose", value = 170, size = Vector3.new(1.1, 1.1, 1.1), color = hex("E8364A") },
 		{ trait = "Treasure", name = "Last laugh", value = 355, size = Vector3.new(1.4, 1.5, 1.2), color = hex("7A4FB0") },
+	},
+	Volcano = {
+		{ trait = "Roll", name = "Hopping lava stone", value = 12, size = Vector3.new(1.2, 1.2, 1.2), color = hex("E8602C") },
+		{ trait = "Loud", name = "Quake bell", value = 27, size = Vector3.new(1.3, 1.5, 1.3), color = hex("B07A3A") },
+		{ trait = "Glow", name = "Ember in a jar", value = 48, size = Vector3.new(1, 1.6, 1), color = hex("FF9A32") },
+		{ trait = "Heavy", name = "Basalt block", value = 92, size = Vector3.new(2.4, 1.8, 1.8), color = hex("45404A") },
+		{ trait = "Fragile", name = "Obsidian mirror", value = 168, size = Vector3.new(1.5, 1.7, 0.4), color = hex("241E30") },
+		{ trait = "Treasure", name = "Fire opal", value = 375, size = Vector3.new(1.3, 1.2, 1.3), color = hex("FF5E6E") },
 	},
 	Arctic = {
 		{ trait = "Roll", name = "Perfect snowball", value = 12, size = Vector3.new(1.3, 1.3, 1.3), color = hex("EAF4FA") },

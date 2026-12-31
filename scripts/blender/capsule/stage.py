@@ -15,9 +15,9 @@ FOLDER = "doubleg_run"
 SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": "Window/models", "FilmPieces": "Film/models", "ShopPieces": "Shop/models", "SmashPieces": "Smash/models", "OfficePieces": "Office/models",
         "SchoolPieces": "School/models", "HospitalPieces": "Hospital/models", "PrisonPieces": "Prison/models", "MansionPieces": "Mansion/models", "StationPieces": "Station/models", "ForestPieces": "Forest/models", "CityPieces": "City/models", "BeachPieces": "Beach/models", "MuseumPieces": "Museum/models",
         "CircusPieces": "Circus/models", "CastlePieces": "Castle/models", "DesertPieces": "Desert/models",
-        "TownPieces": "Town/models", "GraveyardPieces": "Graveyard/models", "CavernPieces": "Cavern/models", "FarmPieces": "Farm/models", "KeepPieces": "Keep/models", "ArcticPieces": "Arctic/models", "CandyPieces": "Candy/models", "FairPieces": "Fair/models", "HotelPieces": "Hotel/models",
+        "TownPieces": "Town/models", "GraveyardPieces": "Graveyard/models", "CavernPieces": "Cavern/models", "FarmPieces": "Farm/models", "KeepPieces": "Keep/models", "ArcticPieces": "Arctic/models", "CandyPieces": "Candy/models", "VolcanoPieces": "Volcano/models", "FairPieces": "Fair/models", "HotelPieces": "Hotel/models",
         "PartyPieces": "Party/models", "FindPieces": "Finds/models"}
-NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}, "ArcticPieces": {"IronBrazier": "SnowBrazier"}}  # names other places have, see scripts/open_pieces.py
+NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}, "ArcticPieces": {"IronBrazier": "SnowBrazier"}, "VolcanoPieces": {"StoneHead": "TickleHead"}}  # names other places have, see scripts/open_pieces.py
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
 WORN = {f"{n}Pieces" for n in ("Capsule", "Loot", "Shop", "Smash", "Office", "School", "Hospital", "Prison", "Mansion", "Station")}  # their worn surfaces wait for a yes, so the live game keeps the plain colours
 SHINY = ("Metal", "Glass")                                         # everything else is matt, or the sun makes plastic of it

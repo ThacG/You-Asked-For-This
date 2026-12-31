@@ -639,7 +639,7 @@ function Rules.measure(id: string, sites: any, home: Point, crew: number, depth:
 	if id == "Catch" then
 		return 0 -- the map's own clock is made for this
 	elseif id == "Photo" then
-		return math.ceil(2 * out / 16 + s.need * 14)
+		return math.ceil(2 * out / 16 + s.need * 18) -- it changes its pose every nine seconds, and one in four is a blur
 	elseif id == "Escort" then
 		local slow = out / Rules.Walk
 		return math.ceil(out / 16 + slow * 1.15 + (slow // math.max(16, 32 - depth * 1.5) + 2) * 5)
