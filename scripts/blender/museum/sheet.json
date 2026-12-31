@@ -353,6 +353,59 @@
    "most": 3000,
    "class": "small"
   },
+  "ArtCrates": {
+   "px": [
+    12,
+    400,
+    312,
+    692
+   ],
+   "turn": -28,
+   "height": 12,
+   "most": 3000,
+   "class": "small",
+   "picture": "Concept_Props_Extra.png"
+  },
+  "LaserPost": {
+   "px": [
+    360,
+    335,
+    474,
+    694
+   ],
+   "turn": -28,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Props_Extra.png"
+  },
+  "LaserPostLow": {
+   "px": [
+    524,
+    484,
+    646,
+    694
+   ],
+   "turn": -28,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Props_Extra.png"
+  },
+  "FuseBox": {
+   "px": [
+    696,
+    380,
+    986,
+    680
+   ],
+   "turn": -24,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "hangs": true,
+   "picture": "Concept_Props_Extra.png"
+  },
   "LaserFrame": {
    "px": [
     1142,

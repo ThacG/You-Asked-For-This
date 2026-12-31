@@ -1413,6 +1413,154 @@
      "stamp": "85444e2f72af"
     }
    ]
+  },
+  "ArtCrates": {
+   "turn": -28,
+   "height": 12,
+   "most": 3000,
+   "class": "small",
+   "picture": "Concept_Props_Extra.png",
+   "box": [
+    0.00937,
+    0.55556,
+    0.24375,
+    0.96111
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.0,
+      "detail": 7.8,
+      "surface": 7.8,
+      "clean": 8.2
+     },
+     "faults": [
+      "The bust has a plain face, and the steel corners have no bolts."
+     ],
+     "stamp": "bd757a0c9b70"
+    }
+   ]
+  },
+  "LaserPost": {
+   "turn": -28,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Props_Extra.png",
+   "box": [
+    0.28125,
+    0.46528,
+    0.37031,
+    0.96389
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.0,
+      "detail": 7.8,
+      "surface": 7.4,
+      "clean": 8.4
+     },
+     "faults": [
+      "The lens rings stand out further than in the picture, and the rust on the edges is grey."
+     ],
+     "stamp": "e7c8190e1ed3"
+    }
+   ]
+  },
+  "LaserPostLow": {
+   "turn": -28,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "picture": "Concept_Props_Extra.png",
+   "box": [
+    0.40937,
+    0.67222,
+    0.50469,
+    0.96389
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.2,
+      "detail": 8.0,
+      "surface": 7.4,
+      "clean": 8.4
+     },
+     "faults": [
+      "The rust on the edges is grey instead of brown."
+     ],
+     "stamp": "377374994113"
+    }
+   ]
+  },
+  "FuseBox": {
+   "turn": -24,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "hangs": true,
+   "picture": "Concept_Props_Extra.png",
+   "box": [
+    0.54375,
+    0.52778,
+    0.77031,
+    0.94444
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.4,
+      "clean": 8.0
+     },
+     "faults": [
+      "The yellow paint is hardly chipped, and the bend of the cables is angular."
+     ],
+     "stamp": "c6f2cfbc133a"
+    }
+   ]
   }
+ },
+ "map": {
+  "picture": "Concept_Museum_A.png",
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 7.3,
+     "landmarks": 9.3,
+     "life": 7.8,
+     "light": 7.8,
+     "ground": 8.6,
+     "play": 8.4
+    },
+    "faults": [
+     "Green wallpaper instead of pale stone with arches, and the openings to the side rooms are plain rectangles without any trim."
+    ],
+    "shots": [
+     "assets/previews/Museum_Play1.jpg",
+     "assets/previews/Museum_Play2.jpg",
+     "assets/previews/Museum_Play3.jpg",
+     "assets/previews/Museum_Play4.jpg"
+    ]
+   }
+  ]
  }
 }

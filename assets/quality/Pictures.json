@@ -1417,5 +1417,39 @@
    "clean": 9.0
   },
   "stamp": "10fa452dfecf"
+ },
+ "Concept_Props_Extra.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the straw between the crates is finer than the models can be"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.4,
+   "brief": 9.2,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.2,
+   "clean": 9.2
+  },
+  "stamp": "0937306915ce"
+ },
+ "Concept_Paintings_A.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "Six flat paintings, so nothing to build but frames."
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.4,
+   "brief": 9.2,
+   "style": 9.0,
+   "design": 9.4,
+   "build": 9.0,
+   "clean": 9.4
+  },
+  "stamp": "61c1828ffbfb"
  }
 }

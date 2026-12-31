@@ -3,6 +3,7 @@
 -- the boxes that stop people as { x, y, z, w, h, d, tilt around X, tilt around Z } around the middle of its foot, looking along +Z.
 return {
 	AppleTree = { w = 19, d = 19, h = 16, class = "Fixed", made = "Wood", color = "667A2C", solids = { { 0, 4.5, 0, 3, 9, 3 }, { 0, 11.5, 0, 15, 6, 15 } } },
+	ArtCrates = { w = 6, d = 5, h = 6, class = "Light", made = "Wood", color = "663727", solids = { { 0, 2.76, 0, 5.16, 5.52, 4.2 } } },
 	AxeStump = { w = 10.5, d = 8.7, h = 8, class = "Firm", made = "Wood", color = "6E5238", solids = { { 0.02, 3.02, 0.11, 7.17, 6.03, 6.11 } } },
 	BakeryHouse = { w = 36, d = 15.9, h = 47, class = "Fixed", made = "Stone", color = "A6482F", solids = { { 0, 21, -1, 34.8, 42, 12.4 } }, block = { 0, 21, -1, 34.8, 42, 12.4 } },
 	BarberHouse = { w = 36, d = 16.5, h = 42.9, class = "Fixed", made = "Stone", color = "EFDDCB", solids = { { 0, 16.5, -1, 34.8, 33, 12.4 }, { 0, 35, -1, 34.8, 5, 6 } }, block = { 0, 18.75, -1, 34.8, 37.5, 12.4 } },
@@ -64,6 +65,7 @@ return {
 	ForestCliffA = { w = 50.8, d = 21.7, h = 28.8, class = "Fixed", made = "Stone", color = "6B6B66", solids = { { 0, 12, 1, 46, 24, 13 } } },
 	ForestCliffB = { w = 50, d = 21.8, h = 26.9, class = "Fixed", made = "Stone", color = "6B6B66", solids = { { 0, 12, 1, 46, 24, 13 } } },
 	ForestLitter = { w = 4.9, d = 4, h = 0.6, class = "Light", made = "Paper", color = "6E5A3A", solids = {  } },
+	FuseBox = { w = 3.3, d = 2.4, h = 3.3, class = "Firm", made = "Metal", color = "B68A47", solids = {  } },
 	GalleryRail = { w = 10, d = 1, h = 4, class = "Firm", made = "Metal", color = "B68A47", solids = { { 0, 1.84, 0, 8.6, 3.68, 0.84 } } },
 	GemCaseBlue = { w = 5, d = 4, h = 7, class = "Tall", made = "Metal", color = "B68A47", solids = { { 0, 3.22, 0, 4.3, 6.44, 3.36 } } },
 	GemCaseRed = { w = 5, d = 4, h = 7, class = "Tall", made = "Metal", color = "B68A47", solids = { { 0, 3.22, 0, 4.3, 6.44, 3.36 } } },
@@ -97,6 +99,8 @@ return {
 	KeepersShed = { w = 42, d = 41, h = 27, class = "Fixed", made = "Wood", color = "7A6048", solids = { { 0, -0.15, 0, 38, 0.5, 38 }, { 0, 8.5, -18.5, 38, 17, 1 }, { 0, 17.3, 0, 38, 0.6, 38 }, { -18.5, 8.5, -2.5, 1, 17, 31 }, { 18.5, 8.5, -2.5, 1, 17, 31 }, { -11, 8.5, 13.5, 16, 17, 1 }, { 11, 8.5, 13.5, 16, 17, 1 }, { 0, 12.8, 13.5, 6, 8.4, 1 }, { -12, 2, 16.4, 8, 4, 4 } } },
 	LanternPost = { w = 7, d = 3.7, h = 10, class = "Tall", made = "Wood", color = "7A5236", solids = { { 0.32, 4.61, 0.21, 2, 9.23, 1.88 } } },
 	LaserFrame = { w = 14, d = 3, h = 13, class = "Firm", made = "Metal", color = "B68A47", solids = { { -6.4, 6, 0, 1.2, 12, 3 }, { 6.4, 6, 0, 1.2, 12, 3 }, { 0, 12.4, 0, 14, 1.2, 3 } } },
+	LaserPost = { w = 1.3, d = 1.2, h = 9.3, class = "Firm", made = "Metal", color = "B68A47", solids = {  } },
+	LaserPostLow = { w = 1.3, d = 1.2, h = 2.7, class = "Firm", made = "Metal", color = "B68A47", solids = {  } },
 	LaunderetteHouse = { w = 35.4, d = 24.4, h = 43.9, class = "Fixed", made = "Stone", color = "EFDDCB", solids = { { 0, 0.2, -1.7, 34.4, 0.4, 19 }, { 0, 6.8, -10.8, 34.4, 13.2, 0.8 }, { -16.8, 6.8, -1.7, 0.8, 13.2, 19 }, { 16.8, 6.8, -1.7, 0.8, 13.2, 19 }, { -9.9, 6.8, 7.4, 14.4, 13.2, 0.9 }, { 9.9, 6.8, 7.4, 14.4, 13.2, 0.9 }, { 0, 11.3, 7.4, 5.6, 4.2, 0.9 }, { 0, 26.4, -1.7, 34.8, 26, 19.2 }, { -8.7, 5, 4, 12, 9.6, 3.8 }, { -1.5, 2.8, -8.7, 26, 4.8, 3.2 } } },
 	LeafHeap = { w = 7, d = 6, h = 2.8, class = "Light", made = "Plant", color = "C8763A", solids = { { 0, 1.34, 0, 6.16, 2.69, 5.04 } } },
 	LeanTo = { w = 17.3, d = 10.5, h = 11, class = "Firm", made = "Cloth", color = "C4A982", solids = { { 0, 4.52, -0.44, 13.92, 9.05, 9.46 } } },

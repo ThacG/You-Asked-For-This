@@ -1,6 +1,6 @@
 """Foot-centred dimensions and collision in studs. Generate both manifests together."""
 import json, math
-LIGHT=('RopeBarrier','PalmPot','CoatRack','PostcardRack','MarbleBust')                  # a bump knocks them over
+LIGHT=('RopeBarrier','PalmPot','CoatRack','PostcardRack','MarbleBust','ArtCrates')      # a bump knocks them over
 TALL=('GoldCoffin','PlateKnight','RocketExhibit','ToyShelf','GemCaseBlue','GemCaseRed')
 from pathlib import Path
 rows="""
@@ -33,6 +33,10 @@ CoatRack 7 2 8 1500 573 541 675 684 16
 PostcardRack 3 3 7 1500 682 524 747 684 18
 ToyShelf 7 3 9 1500 753 522 889 688 20
 MarbleBust 3 2.6 7.4 3000 1080 530 1136 684 23
+ArtCrates 6 5 6 3000 12 400 312 692 -28
+LaserPost 1.3 1.2 9.3 1500 360 335 474 694 -28
+LaserPostLow 1.3 1.2 2.7 1500 524 484 646 694 -28
+FuseBox 3.3 2.4 3.3 1500 696 380 986 680 -24
 LaserFrame 14 3 13 3000 1142 520 1279 688 14
 """
 def steps():
@@ -51,14 +55,15 @@ for line in rows.strip().splitlines():
     if n=='LaserFrame': boxes=[[s*6.4,0,6,1.2,3,12] for s in (-1,1)]+[[0,0,12.4,14,3,1.2]]
     if n=='HallRoof': boxes=[[0,0,15,80,20,2]]
     if n=='RexSkeleton': boxes=[[0,0,1.35,33,13,2.7],[0,0,10,7,6,16]]
-    if n in ('Ropes','BrassWallLamp'): boxes=[]
+    if n in ('Ropes','BrassWallLamp','LaserPost','LaserPostLow','FuseBox'): boxes=[]
     if n=='HangingWhale': boxes=[[0,-4,5,9,28,8]]
     stone=n in 'GrandStairs MarbleColumn PillarTall MarbleBust RexSkeleton GemCluster GiantAmmonite'.split()
-    wood=n in 'ReceptionDesk CoatRack ToyShelf PaintingLarge PaintingSmall LeatherBench'.split()
+    wood=n in 'ReceptionDesk CoatRack ToyShelf PaintingLarge PaintingSmall LeatherBench ArtCrates'.split()
     museum[n]=dict(size=[x,y,z],solid=boxes,weight='Fixed' if t>=8000 or 'Column' in n or n=='PillarTall' else 'Light' if n in LIGHT else 'Tall' if n in TALL else 'Firm',material='Stone' if stone else 'Wood' if wood else 'Metal',colour='DCCAB2' if stone else '663727' if wood else 'B68A47',hides=False)
     book[n]=dict(px=list(map(int,px)),turn=int(turn),height=12,most=t)
     book[n]['class']='hero' if t==20000 else 'normal' if t>=8000 or n in ('GoldCoffin','JackalStatue','PlateKnight','RocketExhibit','ReceptionDesk','LaserFrame') else 'small'
-    if n in ('Ropes','HangingWhale','HallRoof','BrassWallLamp'): book[n]['hangs']=True
+    if n in ('Ropes','HangingWhale','HallRoof','BrassWallLamp','FuseBox'): book[n]['hangs']=True
+    if n in ('ArtCrates','LaserPost','LaserPostLow','FuseBox'): book[n]['picture']='Concept_Props_Extra.png'
 book['HallRoof']['height']=-17
 museum['HangingWhale']['moving']=[dict(name='Ropes',at=[0,-.5,10.15],turn=0)]
 if __name__=='__main__':

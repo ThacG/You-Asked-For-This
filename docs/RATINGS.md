@@ -17,15 +17,15 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 18 | 7.2 | 7 | 2 | 0 |
+| [Places](#places) | 19 | 7.3 | 8 | 2 | 0 |
 | [Characters](#characters) | 54 | 8.3 | 54 | 0 | 0 |
-| [Models](#models) | 828 | 7.4 | 342 | 80 | 37 |
+| [Models](#models) | 832 | 7.4 | 346 | 80 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
 | [Sounds](#sounds) | 226 | 8.7 | 219 | 7 | 0 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
-| [Concept art](#concept-art) | 81 | 8.9 | 81 | 0 | 0 |
+| [Concept art](#concept-art) | 83 | 8.9 | 83 | 0 | 0 |
 
 ## Make these again first
 
@@ -58,6 +58,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **6.5** | [Station](../assets/previews/Place_Station.jpg) | clean and readable, but no view of space, which is the whole point of a space station | first look |
 | **7** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | the best of the older places: wet floor, red emergency light, full shelves. The outer walls are plain. | first look |
 | **7.5** | [Capsule](../assets/previews/Capsule_Docked.jpg) | full of detail and jokes, and you know it is yours. Metal and paint have no wear yet. | first look |
+| **8.3** | [Museum](../assets/previews/Place_Museum.jpg) | Green wallpaper instead of pale stone with arches, and the openings to the side rooms are plain rectangles without any trim. | gate |
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
 | **8.6** | [Farm](../assets/previews/Farm_Play1.jpg) | No pond, the pig pen has no pigs, and the air to the west is a flat red. | gate |
 | **8.7** | [Cavern](../assets/previews/Cavern_Play1.jpg) | The hole over the lake shows a plain bright disc instead of trees. No stairs and no upper paths as in the picture. Beside doors the wall is flat. | gate |
@@ -319,6 +320,26 @@ Average 8.3
 | **8.8** | Farm Tractor, Grain Silo, Wind Mill, Apple Tree |
 | **9.1** | Red Barn |
 
+### Museum
+
+Average 8.4 · [picture](../assets/previews/sheets/Museum.jpg)
+
+| Mark | Models |
+| ---: | --- |
+| **7.8** | Ropes, Leather Bench |
+| **8** | Gallery Rail, Laser Post |
+| **8.1** | Art Crates, Laser Post Low, Fuse Box |
+| **8.2** | Hall Roof, Gem Cluster, Postcard Rack |
+| **8.3** | Giant Ammonite, Gem Case Blue, Gem Case Red, Coat Rack, Laser Frame |
+| **8.4** | Marble Column, Ringed Globe, Toy Shelf |
+| **8.5** | Pillar Tall, Reception Desk, Plate Knight, Tusk Stand, Rope Barrier |
+| **8.6** | Hanging Whale, Painting Large, Painting Small, Palm Pot, Brass Wall Lamp |
+| **8.7** | Grand Stairs |
+| **8.8** | Jackal Statue |
+| **8.9** | Gold Coffin, Rocket Exhibit |
+| **9** | Marble Bust |
+| **9.1** | Rex Skeleton |
+
 ### Graveyard
 
 Average 8.4
@@ -333,25 +354,6 @@ Average 8.4
 | **8.6** | Grave Leaning, Grave Double, Grave Obelisk, Cypress Tree |
 | **8.7** | Grave Round, Grave Fence, Grave Lantern |
 | **9** | Chapel |
-
-### Museum
-
-Average 8.5 · [picture](../assets/previews/sheets/Museum.jpg)
-
-| Mark | Models |
-| ---: | --- |
-| **7.8** | Ropes, Leather Bench |
-| **8** | Gallery Rail |
-| **8.2** | Hall Roof, Gem Cluster, Postcard Rack |
-| **8.3** | Giant Ammonite, Gem Case Blue, Gem Case Red, Coat Rack, Laser Frame |
-| **8.4** | Marble Column, Ringed Globe, Toy Shelf |
-| **8.5** | Pillar Tall, Reception Desk, Plate Knight, Tusk Stand, Rope Barrier |
-| **8.6** | Hanging Whale, Painting Large, Painting Small, Palm Pot, Brass Wall Lamp |
-| **8.7** | Grand Stairs |
-| **8.8** | Jackal Statue |
-| **8.9** | Gold Coffin, Rocket Exhibit |
-| **9** | Marble Bust |
-| **9.1** | Rex Skeleton |
 
 ### Forest
 
@@ -826,8 +828,10 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [Monster Brainrot](../assets/previews/Concept_Monster_Brainrot.png) | The flakes of the moustache are finer than 8,000 triangles allow, so make them five or six chunky ones | gate |
 | **9.2** | [Monster Goose](../assets/previews/Concept_Monster_Goose.png) | many small feathers, so they become three thick rows on the body | gate |
 | **9.2** | [Museum A](../assets/previews/Concept_Museum_A.png) | Upper floors cannot be walked on in the room system, so the gallery is only for looking at | gate |
+| **9.2** | [Paintings A](../assets/previews/Concept_Paintings_A.png) | Six flat paintings, so nothing to build but frames. | gate |
 | **9.2** | [Panels A](../assets/previews/Concept_Panels_A.jpg) | domes and curled paper need many frames in the game, so they are built flatter; the tall sheet has to be split into three separate screens | gate |
 | **9.2** | [Paper A](../assets/previews/Concept_Paper_A.jpg) | tall sheet, so on a phone it has to become wide; TODAYS without an apostrophe, the game writes TODAY'S | gate |
+| **9.2** | [Props Extra](../assets/previews/Concept_Props_Extra.png) | the straw between the crates is finer than the models can be | gate |
 | **9.2** | [Task Models](../assets/previews/Concept_Task_Models.png) | The jackal lies instead of sitting, which suits the guard posts better. The tools on the board stay flat shapes. | gate |
 | **9.3** | [Beach Models 2](../assets/previews/Concept_Beach_Models2.png) |  | gate |
 | **9.3** | [Loading Shop](../assets/previews/Concept_Loading_Shop.jpg) |  | gate |

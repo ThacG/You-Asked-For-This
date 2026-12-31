@@ -43,7 +43,7 @@ def build(name):
     origin=(lo+hi)*.5
     origin[2]=lo[2]
     scale=np.array(museum[name]['size'])/(hi-lo)
-    if name=='GrandStairs':
+    if name in ('GrandStairs','LaserPost','LaserPostLow','FuseBox'):   # the code counts on their own origin
         origin[:]=0
         scale[:]=1
     for p,ns,*_ in kit.TRIS:
@@ -52,7 +52,7 @@ def build(name):
             ns[j]=Vector(np.array(ns[j])/scale).normalized()
     kit.export(name,sys.argv[sys.argv.index('--')+1])
 models={}
-for file in ['landmarks','whale','hall','exhibits','fittings','gallery']:
+for file in ['landmarks','whale','hall','exhibits','fittings','gallery','service']:
     path=HERE/(file+'.py')
     if path.exists(): exec(compile(path.read_text(),str(path),'exec'))
 kit.shade=lambda tris,ground,reach:[(*t,[1,1,1]) for t in tris]
