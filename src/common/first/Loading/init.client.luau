@@ -15,6 +15,7 @@ local MIN = 1 -- a screen that only flashes by looks like a fault
 local NEEDED_LIMIT, LIMIT = 12, 30 -- nobody waits longer than this. What is missing then goes on loading during the game, and the bar does not claim 100%.
 local NEEDED_SHARE, FILES_SHARE = 0.2, 0.98 -- where on the bar the needed part ends and the files end. The film is the rest.
 local PICTURE_FIRST = 3 -- seconds in which the picture of this screen has the line almost for itself, so nobody looks at an empty screen
+local ALMOST, STALL = 0.95, 1 -- with this share there, nobody waits longer than so many seconds for a file that does not answer
 local LANES, BATCH = 8, 12 -- how many batches are requested side by side, and how many things are in one
 local me = Players.LocalPlayer
 local start = os.clock()
@@ -120,11 +121,12 @@ for _, root in { workspace, SoundService, ReplicatedStorage } :: { Instance } do
 	end
 end
 
-local loaded, lanes, taken = 0, 0, 0
+local loaded, lanes, taken, countedAt = 0, 0, 0, os.clock()
 local function count(id: string)
-	if known[id] then
+	if known[id] and loaded < total then
 		known[id] = false
 		loaded += 1
+		countedAt = os.clock()
 		screen.files(loaded, total)
 		screen.progress(NEEDED_SHARE + (FILES_SHARE - NEEDED_SHARE) * loaded / total)
 	end
@@ -151,8 +153,15 @@ for lane = 1, LANES do
 		lanes -= 1
 	end)
 end
-while lanes > 0 and not skipped and os.clock() - start < LIMIT do
+local stalled = false
+while lanes > 0 and not skipped and not stalled and os.clock() - start < LIMIT do
 	task.wait()
+	stalled = loaded >= total * ALMOST and os.clock() - countedAt > STALL
+end
+if stalled then -- the last few never answer. They go on in the background and are no longer part of what is counted.
+	total = loaded
+	screen.files(loaded, total)
+	screen.progress(FILES_SHARE)
 end
 me:SetAttribute("LoadingTook", math.floor((os.clock() - start) * 10) / 10) -- for tests
 me:SetAttribute("LoadingFiles", `{loaded}/{total}`)
@@ -167,7 +176,7 @@ end
 while not skipped and os.clock() - start < MIN do
 	task.wait()
 end
-if lanes == 0 and not skipped then
+if (lanes == 0 or stalled) and not skipped then
 	screen.full()
 end
 screen.close(if ok then play else nil)

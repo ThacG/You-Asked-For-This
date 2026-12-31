@@ -337,27 +337,28 @@ local function addThreat(kind: string, path: { [string]: any })
 	table.insert(threats, { path = full, part = part, reach = look.reach })
 end
 
+-- Every part ends by itself. One that fails must not keep the next map from being built.
 function ContractService.Unload()
-	Depth.Reset()
-	ObjectiveService.Unload()
+	Guard.run("End Depth.Reset", Depth.Reset)
+	Guard.run("End ObjectiveService.Unload", ObjectiveService.Unload)
 	if carrier then
-		place(nil)
+		Guard.run("End carrying", place, nil)
 	end
-	PlaceService.Unload()
-	PyramidService.Unload()
-	FindService.Unload()
-	TrickService.Unload()
-	TrapService.Unload()
+	Guard.run("End PlaceService.Unload", PlaceService.Unload)
+	Guard.run("End PyramidService.Unload", PyramidService.Unload)
+	Guard.run("End FindService.Unload", FindService.Unload)
+	Guard.run("End TrickService.Unload", TrickService.Unload)
+	Guard.run("End TrapService.Unload", TrapService.Unload)
 	arms = Toughness.arms()
-	ProblemService.Unload()
-	SurpriseService.Unload()
-	GiantService.Unload()
+	Guard.run("End ProblemService.Unload", ProblemService.Unload)
+	Guard.run("End SurpriseService.Unload", SurpriseService.Unload)
+	Guard.run("End GiantService.Unload", GiantService.Unload)
 	Floor.Deck = nil
-	StrikeService.Unload()
-	CurseService.Unload()
-	CreatureService.Unload()
-	SmashService.Unload()
-	ShiftService.Unload()
+	Guard.run("End StrikeService.Unload", StrikeService.Unload)
+	Guard.run("End CurseService.Unload", CurseService.Unload)
+	Guard.run("End CreatureService.Unload", CreatureService.Unload)
+	Guard.run("End SmashService.Unload", SmashService.Unload)
+	Guard.run("End ShiftService.Unload", ShiftService.Unload)
 	if bird then
 		bird:Destroy()
 	end
@@ -932,23 +933,23 @@ function ContractService.Open(now: number)
 	if map then
 		map.folder:SetAttribute("Lasts", sheet.seconds) -- the tower clock of the city goes once around in this time
 	end
-	Depth.Open(now, round.deadline)
-	ObjectiveService.Open(round.deadline)
-	CreatureService.Open()
-	ShiftService.Open(now)
-	PlaceService.Open(now, round.deadline - now)
-	PyramidService.Open(now)
-	FindService.Open(round.deadline)
-	SurpriseService.Open(now, sheet.seconds)
-	GiantService.Open(now)
-	ProblemService.Open(now)
+	Guard.run("Start Depth", Depth.Open, now, round.deadline)
+	Guard.run("Start ObjectiveService", ObjectiveService.Open, round.deadline)
+	Guard.run("Start CreatureService", CreatureService.Open)
+	Guard.run("Start ShiftService", ShiftService.Open, now)
+	Guard.run("Start PlaceService", PlaceService.Open, now, round.deadline - now)
+	Guard.run("Start PyramidService", PyramidService.Open, now)
+	Guard.run("Start FindService", FindService.Open, round.deadline)
+	Guard.run("Start SurpriseService", SurpriseService.Open, now, sheet.seconds)
+	Guard.run("Start GiantService", GiantService.Open, now)
+	Guard.run("Start ProblemService", ProblemService.Open, now)
 	talkAt, rolledAt = now + 4, now
 	table.clear(hitAt)
 	if has("LowGravity") then
 		workspace.Gravity = RunConfig.LowGravity
 	end
 	for _, player in Players:GetPlayers() do
-		ContractService.Prepare(player)
+		Guard.run("Prepare", ContractService.Prepare, player)
 	end
 end
 

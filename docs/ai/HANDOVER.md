@@ -24,6 +24,7 @@ Update the section below before stopping and after each milestone, since a limit
 | No marker for the capsule | Done. The column of light and the HOME signs outdoors are still there |
 | Watching a teammate while down | SpectateController on the client, Watch.luau for the rules, `watch` in RunDirector. Rated 8.4. Tried with stand-ins on desktop and phone size, **not with two real players** |
 | Dropping an item on a full slot | Fixed in Drag.luau, Hardware.luau and ShelfController. Pockets, cargo and locker tried with a real mouse |
+| Stuck on the way to depth 2, loading bar stuck at 97% | A map that failed to build was never tried again. RunDirector now builds it up to five times and ends with the plain shop, and each part of the clean-up runs through Guard. The loading screen stops waiting after 1 second without an answer once 95% are there. **Compiled only, not played, on Thac's word. The error behind it is unknown.** The lobby file still has the old loading screen |
 | Sounds at 8 or more | Astra goes on by itself, see `loop.sh` below |
 
 A two-player test needs `ExecuteMultiplayerTestAsync(1, "none")`, the second argument is required now. With Thac's own Studio open only 3.1 GB stayed free after the first player, so it was stopped.

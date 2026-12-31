@@ -435,12 +435,37 @@ local function close(result: string)
 	end
 end
 
+-- Builds the map. The crew sits in a shut capsule until it stands, so this never gives up: the same map again, then another one of the
+-- same place, and in the end the plain shop.
+local function build(sheet: any)
+	for try = 1, 5 do
+		if try == 2 or try == 3 then
+			sheet.seed += 1009
+		elseif try > 3 then
+			sheet.seed += 1009
+			sheet.spec = table.clone(sheet.spec)
+			sheet.spec.location, sheet.spec.target, sheet.task = "Supermarket", "Chicken", "Catch"
+			local fit = Fit.monster("Supermarket", "Dinosaur")
+			sheet.monster = { id = fit.id, size = "Usual", form = fit.form, scale = fit.scale, build = 1 }
+			sheet.twists, sheet.company = {}, {}
+		end
+		local built = Guard.wait(`Map {sheet.spec.location}`, function()
+			ContractService.Load(sheet)
+			return true
+		end)
+		if built then
+			return
+		end
+		task.wait() -- a new slice of time, in case the server was too slow
+	end
+end
+
 local function step()
 	local current, now = run :: Run.Run, clock()
 	local event = Run.tick(current, now)
 	if event == "travel" then
-		saveHere()
-		ContractService.Load(current.sheet)
+		Guard.wait("Save", saveHere)
+		build(current.sheet)
 		if current.depth == 1 then
 			holdUntil = now + RunConfig.LoadWait
 		else
@@ -450,8 +475,8 @@ local function step()
 		saveHere()
 		holdUntil = now + (if current.depth == 1 then RunConfig.LoadWait else 10) -- deeper down only somebody who just came back is still loading
 	elseif event == "open" then
-		saveHere()
-		ContractService.Open(now)
+		Guard.wait("Save", saveHere)
+		Guard.wait("Open", ContractService.Open, now)
 		CapsuleService.SetDoors(true)
 	elseif event == "vote" or event == "reveal" then
 		saveHere()
