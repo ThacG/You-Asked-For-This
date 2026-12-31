@@ -1520,7 +1520,7 @@
   },
   "stamp": "3eac90059f33"
  },
- "../../assets/previews/Concept_Hotel_A.png": {
+ "Concept_Hotel_A.png": {
   "kind": "map",
   "by": "Claude Code",
   "faults": [
@@ -1537,7 +1537,7 @@
   },
   "stamp": "42127f775805"
  },
- "../../assets/previews/Concept_Hotel_Models1.png": {
+ "Concept_Hotel_Models1.png": {
   "kind": "models",
   "by": "Claude Code",
   "faults": [
@@ -1553,5 +1553,39 @@
    "clean": 9.4
   },
   "stamp": "1ba562eade14"
+ },
+ "Concept_Monsters5_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "The wind of the tornado cannot be built as thin see-through rings. Six solid rings that turn at different speeds, and Flare for the dust. The gnome holds the laces in his fist, so the model has them in his left hand"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.7,
+   "brief": 9.4,
+   "style": 9.3,
+   "design": 9.4,
+   "build": 8.8,
+   "clean": 9.4
+  },
+  "stamp": "829d5337cf07"
+ },
+ "Concept_Targets3_A.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The piano has both wheels and feet. It keeps the wheels and loses its shoes"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.6,
+   "brief": 9.4,
+   "style": 9.4,
+   "design": 9.3,
+   "build": 9.2,
+   "clean": 9.3
+  },
+  "stamp": "0b7a4071bcfa"
  }
 }

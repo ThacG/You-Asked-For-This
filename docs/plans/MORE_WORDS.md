@@ -41,8 +41,8 @@ Picked on 31 December from the word lists of Survive Your Ideas (about 540 words
 
 | New | Blank | Only this one … |
 | --- | --- | --- |
-| Arctic, also igloo, christmas, north pole | Place, open | … freezes you slowly. Fires and the crew standing close together keep warm. The ice on the lake cracks under running feet |
-| Hotel | Place | … has a lift that stops at a floor nobody pressed. Room keys open rooms, and one of them is occupied |
+| Arctic, also igloo, christmas, north pole (in work) | Place, open | … freezes you slowly. Fires and the crew standing close together keep warm. The ice on the lake cracks under running feet |
+| Hotel, also motel, elevator (rules begun) | Place, rooms | … has a lift that stops at a floor nobody pressed. Room keys open rooms, and one of them is occupied |
 | Snowman (**in the game**) | Monster | … grows while it rolls after you, melts at a fire, and stands there as a harmless snowman while you look |
 | Capybara (**in the game**) | Monster | … does nothing at all. It lies down exactly where you have to go, and other monsters calm down beside it. Food makes it move |
 | Cat as a monster (**in the game**) | Monster | … plays with you. It carries you off, puts you down and catches you again, until something shiny distracts it |
@@ -51,9 +51,26 @@ Picked on 31 December from the word lists of Survive Your Ideas (about 540 words
 | Love (**in the game**) | Problem | … ties two and two together with a ribbon. Alone it ties you to the thing you carry |
 | Tag (**in the game**) | Problem | … makes one of you "it". Monsters prefer that one, and a touch passes it on |
 
+## Wave 4
+
+Pictures: [monsters](../../assets/previews/Concept_Monsters5_A.png) and [things](../../assets/previews/Concept_Targets3_A.png).
+
+| New | Blank | Only this one … |
+| --- | --- | --- |
+| Gingerbread man, also cookie, biscuit | Monster | … is faster than anybody and cannot turn. He draws a line on the ground first, then runs along it until something stops him. Step aside at the last moment and he breaks on the wall. The crumbs crawl together again within 15 seconds. Water makes him soft and slow |
+| Gnome, also dwarf, elf, leprechaun | Monster | … ties your shoelaces together. It comes from behind, knee high and silent, and does no harm. From then on you can only hop, until somebody else kneels down and unties you (hold for 2 seconds). Alone it takes you 6 seconds. It giggles when somebody looks straight at it, and runs |
+| Tornado, also hurricane, storm, twister | Monster | … hunts nobody. It wanders over the map, picks up everything loose, monsters too, and drops it somewhere else. Whoever is caught flies for 3 seconds and lands softly. The ones who know use it as a taxi for heavy loot. Indoors it shrinks and only takes hats and small things |
+| Pumpkin, also halloween, jack o lantern | Objective | … shines. Monsters do not come into its light, about 14 studs wide. Running blows the candle out, and only a fire, a lamp or 4 seconds of standing still lights it again |
+| Piano, also keyboard, music, instrument | Objective | … plays a note with every step, and everything hears it. Two who walk beside it play softly. It has wheels, so it rolls away downhill |
+| Train, also toy, locomotive | Objective | … drives by itself and follows whoever pulled its whistle last. It never stops at a corner, so somebody has to walk ahead |
+| Bubbles, also soap, foam | Problem | … lets big bubbles drift through the map. Step into one and it lifts you 12 studs and carries you with the wind for 5 seconds. A jump pops it. Loot and monsters go up as well |
+| Birthday, also party, confetti, cake | Problem | … puts a burning candle on everybody's head. Each has 40 seconds of wax. Another crew member who comes close lights it again. When yours goes out, everybody sings for you, and that is heard 130 studs away |
+| Candyland, also candy, sweets, chocolate, dessert | Place, open | … sticks and bounces. Jelly throws you high, caramel holds you, and the chocolate river carries everything that falls into it down to the capsule |
+| Volcano, also lava, magma | Place, open | … rises. The lava climbs a little every minute, the low half of the map goes first, and the good things lie at the bottom |
+
 ## Later
 
-Candyland, volcano, airport, zoo, aquarium, stadium, western town, underwater and the moon as places. Gingerbread man, gnome, toilet monster and tornado as monsters. Piano, pumpkin, umbrella, lucky block, train and toy as objectives. Confetti, birthday and bubbles as problems.
+Airport, zoo, aquarium, stadium, western town, underwater and the moon as places. Lucky block and umbrella as objectives.
 
 ## Farm in detail
 
