@@ -175,25 +175,21 @@ def cart():
 def flowers():
     """From everyone in accounting."""
     rnd.seed(35)
-    lathe([(0, 0), (.85, 0), (.95, .1), (1.2, 1), (1.32, 1.05), (1.32, 1.3), (1.12, 1.3), (1.05, 1.12), (0, 1.1)], "gpot:ceramic", n=14)
-    heads = ("gwhite:leaf", "gheath:leaf", "gflowerY:leaf", "gheathL:leaf")
-    spots = [(0, 0, 2.62)]+[(.68*cos(i*1.257+.2), .62*sin(i*1.257+.2), 2.34) for i in range(5)]+[(1.22*cos(i*.785), 1.1*sin(i*.785), 1.84) for i in range(8)]
-    for i, (x, y, z) in enumerate(spots):
-        sweep([(x*.4, y*.4, 1.05), (x*.85, y*.85, z-.2)], .045, "ggreen:leaf", 3, caps=False)
-        with at((x, y, z), (-y*34, x*34, u(0, 70)), .44 if i else .5):
-            m = heads[i % 4]
-            for j in range(7):
-                with at(rot=(0, 0, j*360/7)):
-                    both([[(.08, -.12, .04), (.08, .12, .04)], [(.6, -.27, .2), (.6, .27, .2)], [(1, -.12, .1), (1, .12, .1)]], m, 60, .015)
-            ico((0, 0, .12), (.3, .3, .2), "gflowerY:leaf" if i % 4 != 2 else "gwood:leaf", 1)
-    for i in range(11):
-        a = i*2.4
-        with at((.55*cos(a), .5*sin(a), 1.1), (0, 0, degrees(a))):
-            both([[(0, -.04, 0), (0, .04, 0)], [(.5, -.24, .45), (.5, .24, .45)], [(1.05, -.02, .3+.3*(i % 2)), (1.05, .02, .3+.3*(i % 2))]], GREENS[i % 3], 60, .012)
-    with plants():
-        grass(-1.2, .8, 1.3, 7, .5), grass(1.3, .6, 1.2, 6, .5)
-        fallen_leaves(((-1.2, -1.2), (1.1, -1.3)), .38)
-
+    lathe([(0,0),(.89,0),(.9,.13),(.63,.22),(1.14,.43),(1.31,.8),(1.25,1.02),(.77,1.32),(.89,1.43),(.86,1.55),(0,1.55)],TOMB,n=16,angle=48)
+    ribbon="gheathL:leaf"
+    for side in sides2:
+        sweep(curve([(0,-.92,1.37),(.62*side,-.87,1.61),(.73*side,-.87,1.46),(.51*side,-.9,1.3),(0,-.95,1.37)],3),.09,ribbon,5)
+        sweep([(0,-.94,1.4),(.31*side,-1.2,1.12),(.36*side,-1.25,.72),(.56*side,-1.09,.43)],[.14,.16,.16,.1],ribbon,5)
+    ico((0,-.97,1.35),.2,ribbon,2)
+    for i in range(9):
+        a=i*2.4
+        x,y,z=(.79+.09*i)*cos(a),(.68+.06*i)*sin(a),3.26-.12*i
+        sweep([(0,0,1.43),(x*.57,y*.57,z-.18),(.87*x,.87*y,z+.13),(x,y,z)],.042,"gwood:leaf",5)
+        with at((x,y,z),(0,22*cos(a),i*47)):
+            for j in range(5):
+                with at(rot=(0,0,j*72)):
+                    ico((.15,0,-.14),(.12,.145,.26),"gwhite:leaf" if i%3==0 else "gheath:leaf",1,rot=(0,-36,0))
+        ico((x*.62,y*.62,z-.29),(.32,.13,.1),GREENS[i%3],1,rot=(0,27,degrees(a)))
 
 def heap():
     """Raked together with care. Something in it breathes, probably the wind."""
@@ -227,18 +223,15 @@ def urn():
         sweep([(r*cos(a), r*sin(a), z) for r, z in ((.8, 1.98), (1.27, 2.42), (1.45, 2.9))], [.13, .17, .06], TOMBL, 4, angle=50)
     for s in sides2:
         sweep(curve([(s*1.3, 0, 2.7), (s*1.62, 0, 3.1), (s*1.5, 0, 3.7), (s*1.05, 0, 3.8)], 3), .13, TOMBL, 6)
-    with at((0, 0, 4.1)):
-        for i in range(9):                                                           # what grows in it
-            a = i*2.4
-            q = .25+.6*((i+.5)/9)**.6
-            with at((q*cos(a), q*sin(a), 0), (0, 0, degrees(a))):
-                both([[(0, -.05, 0), (0, .05, 0)], [(.3, -.2, .45), (.3, .2, .45)], [(.72, -.02, .18), (.72, .02, .18)]], GREENS[i % 3], 60, .01)
-        heather(0, 0, .9, 9, .9, k=.85)
-    with plants():
-        grass(-1.4, .5, 1.6, 7, .4), grass(1.4, .3, 1.5, 7, .4), heather(-1, -1.35, 1.2, 8, .5, k=.75)
-        fallen_leaves(((.5, -1.5), (1.4, -1.1)), .38)
-    rock(.95, -1.3, .32, tris=40)
-
+    for j in range(8):
+        ico((.53*cos(j*.785),.53*sin(j*.785),4.26),(.46,.28,.18),GREENS[j%3],1,rot=(0,21,j*45))
+    box((0,0,.62),(2.12,2.12,1.36),TOMB,.11,seg=1)
+    box((0,0,1.27),(2.48,2.48,.22),TOMBL,.06,seg=1)
+    for j in range(3):
+        line=[(.32+j*.19,-.5,4.17),(.63+j*.21,-.97,4.61),(.75+j*.21,-1.16,4.33),(.89+j*.18,-1.14,3.59),(1.03+j*.13,-1.05,2.84+j*.35)]
+        sweep(line,.044,GREENS[0],4)
+        for i,q in enumerate(curve(line,3)):
+            ico(q,(.245,.12,.21),GREENS[(i+j)%3],1,rot=(0,(-1)**i*39,0))
 
 def patch():
     """Heather. Purple all year, by contract."""

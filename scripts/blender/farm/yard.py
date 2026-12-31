@@ -1,8 +1,9 @@
 """Loaded by models.py with the same timber, roofing and hardware tools."""
 def house(home):
-    peak=29.55 if home else 25.55
+    tiles=["tironL:slate"]*7+["tslateD:slate"]
+    peak=29.27 if home else 25.55
     half=20.72 if home else 20.68
-    light='twarmL:ceramic'
+    light='twarm:shiny'
     for side in range(4):
         with wall(side,38,38):
             for x,w,z,h in ([(-11,16,0,17),(11,16,0,17),(0,6,8.5,8.5)] if side==0 else [(0,38,0,17)]):
@@ -18,49 +19,87 @@ def house(home):
                 block(s*18.6,-.17,9.3,.86,.62,15.5,C)
                 x=s*10.6
                 with at((x,-.17,0)):
-                    sash(0,7.2,4.7,6.4,light if home or side==0 else K)
+                    sash(0,7.2,4.7,6.4,light if home or side==0 else K,False)
                     if home:
                         for sign in (-1,1): block(sign*3.49,-.26,7.2,1.72,.32,6.6,'tgreen:paintwood')
             if side%2==int(home):
                 plate([(-19,17),(19,17),(0,peak-.43)],1,C if home else R,(0,1,0),(90,0,0),0)
-                with at((0,-.12,0)): sash(0,19.85,3.5,3.45,light)
+                with at((0,.055,0)): sash(0,19.85,3.5,3.45,light)
     block(0,0,17.53,38,38,1.06,'twoodD:planks')
     block(0,0,-.05,36,36,.1,'twoodL:planks')
+    # Keep the entry flush. The stair treads descend outside the threshold.
+    for i in range(3):
+        block(0,-19.52-i*(.9 if home else .62),-.14-i*.069,8.8,1 if home else .76,.28,W,.045)
     for s in (-1,1):
-        block(3.39*s,-19.22,4.28,.78,.76,8.56,C,.07)
-        block(10*s,-20,5.4,.76,.85,10.8,W,.09)
-        block(17*s,-20,5.4,.76,.85,10.8,W,.09)
-        for i in range(6): block(s*(10.8+i*1.08),-20,1.7,.33,.4,3.4,C)
-        block(s*13.5,-20,3.5,7,.62,.45,C,.07)
+        block(s*3.39,-19.29,4.28,.78,.69,8.56,C,.06)
+        block(s*11.18,-20.32,.37,13.4,2.4,.74,W,.08)
+        for x in ([7,17] if home else [17]):
+            block(s*x,-21.19,5.84,.72,.74,10.6,C if home else W,.065)
+            bar((s*x,-21.19,8.25),(s*(x-2.28),-21.19,10.9),.48,W)
+        block(s*4.6,-20.18,11.27,.24,.27,1.33,M)
+        for z,r,h,m in [(9.88,.15,2.4,M),(8.93,.55,1.18,light),(9.61,.83,.3,M),(8.3,.61,.18,M)]:
+            cyl((s*4.6,-20.18,z),r,h,m,n=8,b=0)
     block(0,-19.22,8.96,7.8,.91,.92,C,.08)
-    block(0,-19.82,10.93,36,1.93,.76,O,.08)
-    for i in range(12):
-        block(i*3-16.5,-19.77,11.6,3,1.92,.49,pick(roof),0,(16,0,0))
-    with at(rot=(0,0,90 if home else 0)):
-        pitch([(0,peak),(half,16.76)],44 if home else 40.6,9,[5])
-
+    block(0,-21.12,11.09,36,.89,.68,W,.07)
+    for i in range(20):
+        x=(i-9.5)*1.85
+        m=pick(tiles) if home else ('tbin:cloth' if i%2 else 'tcream:cloth')
+        block(x,-20.26 if home else -20.09,12.14,1.85,3.56 if home else 3.22,.34,m,0,(25,0,0))
+        if not home: block(x,-21.52,11.03,1.85,.32,1.15,m,.035)
+    with at((0,.51 if home else 0,0),rot=(0,0,90 if home else 0)):
+        pitch([(0,peak),(19.69 if home else half,17.4)],44 if home else 38.84,7,[4],tiles=tiles)
     if home:
         for s in (-1,1):
-            cyl((s*7,-20,1.08),1.03,2.16,'tclay:ceramic',b=.11,n=9,r2=1.21)
-            for j in range(4):
-                a=j*pi/2
-                ico((s*7+.64*cos(a),-20+.64*sin(a),2.29),(.77,.69,.71),'tleaf:foliage',1)
-                ico((s*7+.65*cos(a),-20+.65*sin(a),2.89),.31,'tpink:leaf',1)
-        for j in range(14):
-            block(19.99,2,1+j*2,3.34+(j%2)*.35,4,2,pick(S),.12)
-        block(20,2,28.48,4,4.56,1.04,STONED,.14)
-        with at((-6,-12.9,0)):
-            block(0,0,20.25,9,7,5.8,C)
-            plate([(-4.5,23),(4.5,23),(0,26.7)],6,C,(0,2.5,0),(90,0,0),0)
-            pitch([(0,26.78),(5.2,22.83)],8,4,[2])
-            with at((0,-3.52,0)): sash(0,21,3.8,4.2,light)
+            for i in range(8):
+                block(s*(7.7+i*1.21),-21.29,2.33,.32,.42,3.27,C)
+            block(s*12,-21.29,4.04,10,.64,.45,C,.06)
+            for i in range(10):
+                ico((s*u(14.3,20.23),u(-20.73,-19.47),u(1.72,2.21)),(1.83,1.22,1.78),pick(['tleaf:foliage','tleafD:foliage']),1,.2,seed=i)
+        block(19.82,-10,14,3.18,3.42,28,STONED)
+        for j in range(15):
+            for x,y in [(20.64,-11.77),(21.15,-10),(20.64,-8.23)]:
+                ico((x,y,.94+j*1.84),(1.16,1.27,1.18),pick(S),1,.14,seed=j)
+        block(20,-10,28.48,4,4.56,1.04,STONED,.14)
+        with at((-3,-13.43,0)):
+            block(0,0,19.71,21,13,5.1,C)
+            plate([(-10.5,22),(10.5,22),(0,29.31)],13,C,(0,6.5,0),(90,0,0),0)
+            pitch([(0,29.24),(11.4,21.85)],15,4,[3],tiles=tiles)
+            with at((0,-6.5,0)):
+                sash(0,20.96,5.4,6,light)
+                for s in (-1,1):
+                    block(s*4.14,-.21,20.96,2.31,.39,6.34,'tgreen:paintwood')
+                    for j in range(6): block(s*4.14,-.43,18.55+j*.96,2.26,.16,.24,'tbin:paintwood')
     else:
-        for i in range(6):
-            block(0,-19.2,22+i*.35,4.3-.3*i,.5,.22,D)
+        for x,w,h in [(0,23,26),(-15,7,21),(15,7,21)]:
+            block(x,-19.45,(h+12)/2,w,.84,h-12,R)
+            block(x,-19.5,h-.39,w+.43,1.11,.79,W,.06)
+            for t in (-1,1): block(x+t*(w/2-.43),-19.83,(h+12)/2,.83,.5,h-12,W)
+        ico((0,-20.04,19.55),(6.6,.62,3.61),D,2)
+        for j in range(3):
+            for i in range(9):
+                ico(((i-4)*.94,-20.59,18.55+j+.25*(i-4)),(.53,.44,.55),Y,1)
         for s in (-1,1):
-            bar((s*17,-20,7.5),(s*13.8,-20,10.8),.52,W)
-            block(s*6,-19.57,1.54,4,1.8,3,Y,.23)
-            for t in (-1,1): block(s*6+t,-19.57,1.54,.18,1.89,3.12,O)
+            ico((-1,-20.82,18.66+s*1.42),(4.47,.46,.78),'tbin:leaf',2,rot=(0,-14-s*15,0))
+        for i in range(4):
+            x=-6.25-2.91*i
+            ico((x,-20.34,2.45),(1.84,1.21,2.1),H,2)
+            cyl((x,-20.34,4.41),.39,.65,H,n=6,b=0,r2=.74)
+        for x in (7,13):
+            block(x,-20.28,2.11,4.74,2.3,2.85,D)
+            for j in range(3): block(x,-21.47,1.14+j*.94,4.8,.22,.81,W)
+        cyl((13,-20.53,4.95),1.28,1.35,O,(90,0,0),0,14)
+        cyl((13,-21.19,4.95),1.1,.14,C,(90,0,0),0,14)
+        bar((13,-21.28,4.95),(13.47,-21.28,5.63),.1,B)
+        lathe([(0,0),(.72,0),(1.64,.8),(0,.8)],M,(13,-20.53,5.95),n=10,scale=(1,.63,1))
+        cyl((9,6,22.85),.69,5,M,n=10,b=.08)
+        cyl((9,6,25.51),1.12,.62,M,n=10,b=0,r2=.14)
+        block(0,19.14,15,8,.56,7,D)
+        for t in (-1,1):
+            block(t*4,19.23,15,.58,.55,7.5,W)
+            bar((0,19.32,20),(t*3.54,19.32,11.7),.14,H)
+        block(0,19.16,11.69,8,.51,.48,O)
+        block(0,19.09,21,.63,.61,.64,W)
+        torus((0,19.35,20.23),.73,.18,M,(90,0,0),12,4)
 
 def coop():
     for s in (-1,1):
@@ -254,36 +293,41 @@ models.update(WindMill=lambda:tower(True),Fan=fan,WaterTank=lambda:tower(False),
 
 def apple():
     bark='tbark:oldbark'
-    sweep([(0,0,0),(.19,0,1.85),(-.51,.4,5.8),(.46,0,10.4),(1,0,14.5)],[2,1.41,1.05,.94,.45],bark,9)
+    sweep([(0,0,0),(.19,0,1.85),(-.51,.4,5.8),(.46,0,10.4),(1,0,14.5)],[2,1.68,1.34,1.07,.45],bark,9)
     for i in range(8):
         with at(rot=(0,0,i*45)):
             sweep([(0,0,2.5),(1.55,0,.87),(3.74,.45,.13)],[.91,.74,.14],bark,5)
             z=u(10,13)
             sweep([(0,0,5.5),(3.72,0,8.1),(5.31,0,z)],[.84,.62,.26],bark,6)
             sweep([(3.1,0,7.78),(3.78,1.41,10.04),(3.2,2.21,12)],[.55,.35,.17],bark,5)
-            ico((5.12,0,z),(3.49,3.31,2.91),pick(['tleafD:foliage','tbin:foliage']),2,.18,seed=i)
-            for j in range(4):
+            ico((5.12,0,z),(3.35,3.16,2.75),pick(['tleafD:foliage','tbin:foliage']),1,.23,seed=i)
+            for j in range(2):
                 ico((u(5.7,7.13),u(-1.68,1.68),z+u(-1,1.85)),(1.86,1.54,1.49),pick(['tleaf:foliage','tleafD:foliage']),1,.13,seed=i+j)
-            for y in (-1.23,1.23):
-                ico((8.03,y,z+u(-1.11,.29)),(.83,.81,.92),'tred:food',1)
-    for j in range(11):
-        with at(rot=(0,0,j*360/11)):
-            ico((6.25,0,14.05),(.96,1.12,.82),'tleafL:foliage',1,.14,seed=j)
+            for j in range(7):
+                a=j*2*pi/7
+                ico((6.72,2.04*cos(a),z+2.16*sin(a)),(1.41,.62,.5),pick(['pasture:leaf','tleaf:leaf','tleafL:leaf']),1,rot=(0,u(-47,47),u(-41,41)))
+            lathe([(0,-.68),(.62,-.5),(.82,.11),(.65,.64),(0,.7)],'tred:food',(7.93,0,z-.76),n=7,angle=89)
+    for j in range(10):
+        with at(rot=(0,0,j*36)):
+            ico((4.19,0,15.21+.34*sin(j)),(1.48,.89,.76),'tleafL:leaf',1,rot=(0,33,j*11))
     for j in range(5):
         with at(rot=(0,0,j*72)):
-            ico((2.93,0,14.04),(4.16,3.74,2.87),'tleaf:foliage',2,.19,seed=j)
+            ico((2.93,0,13.38),(4.16,3.74,2.87),'tleaf:foliage',1,.23,seed=j)
 
 def pumpkins():
     for x,y,r in [(0,.69,1.59),(-1.86,-1.24,1.11),(1.93,-1.22,.94)]:
         with at((x,y,r*.88),scale=r):
             rings=[]
             for radius,z in [(.28,-.85),(.77,-.79),(1,-.46),(1.06,.07),(.92,.55),(.64,.82),(.25,.74)]:
-                rings.append([(radius*(1 if j%2 else 1.16)*cos(j*pi/10),radius*(1 if j%2 else 1.16)*sin(j*pi/10),z) for j in range(20)])
-            loft(rings,'pumpkinD:food' if x>0 else 'pumpkin:food',47)
+                rings.append([(radius*(1-.071*cos(8*a))*cos(a),radius*(1-.071*cos(8*a))*sin(a),z) for a in np.arange(40)*pi/20])
+            loft(rings,'pumpkinD:food' if x>0 else 'pumpkin:food' if x==0 else 'tamber:food',85)
             sweep([(0,0,.48),(0,0,1),(.22,.04,1.24),(.35,.13,1.25)],[.22,.17,.13,.09],'tbin:leaf',6)
             for s in (-1,1):
                 sweep([(0,0,.76),(.73*s,.34,.91),(1.12*s,.44,.55),(1.55*s,.51,.32)],.059,'tleafD:leaf',4)
-                ico((1.51*s,.48,.35),(.53,.37,.15),'tleaf:leaf',1,rot=(0,25*s,0))
+                for j in range(5):
+                    a=j*1.257
+                    ico((1.51*s+.33*cos(a),.48+.33*sin(a),.35),(.47,.24,.093),'pasture:leaf',1,rot=(0,16,degrees(a)))
+            sweep([(.31+.32*sin(a),.13,1.56-.32*cos(a)) for a in np.linspace(0,5.63,12)],.045,'tbin:leaf',4)
     for s in (-1,1):
         sweep([(0,0,.18),(s*1.45,.4,.17),(s*2.87,.61,.23),(s*3,-.64,.46)],.105,'tbin:leaf',5)
 

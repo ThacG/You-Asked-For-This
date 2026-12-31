@@ -95,8 +95,19 @@ def fit(fn, name, skirt=.25, front=.6, side=.6):
     """Builds it and brings the solid part to the size the game expects. Plants bend back where they would stand out more than front or side."""
     def build():
         GREEN.clear()
+        kit.shade = (lambda tris,ground,reach:[(*t,[1,1,1]) for t in tris]) if name in ('GraveObelisk', 'StoneUrn', 'GraveFlowers') else shade
         fn()
         want, faces = np.array(SIZES[name], float), kit.TRIS
+        if name in ("GraveObelisk","GraveFlowers","StoneUrn"):
+            pts=np.array([tuple(v) for p,*_ in faces for v in p])
+            scale=want/np.ptp(pts,axis=0)
+            origin=(pts.min(0)+pts.max(0))/2
+            origin[2]=pts[:,2].min()
+            for p,n,*_ in faces:
+                for i in range(3):
+                    p[i]=Vector((np.array(p[i])-origin)*scale)
+                    n[i]=Vector(np.array(n[i])/scale).normalized()
+            return dict(ground=0)
         soft = np.zeros(len(faces), bool)
         for i, j in GREEN:
             soft[i:j] = True

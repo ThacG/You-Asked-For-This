@@ -120,12 +120,12 @@
    "class": "normal",
    "turn": 24,
    "height": 12,
-   "picture": "Concept_Graveyard_Models1.png",
+   "picture": "Concept_Graveyard_Cavern_Extra.png",
    "box": [
-    0.8016,
-    0.0194,
-    0.9812,
-    0.3583
+    0.0,
+    0.06944444444444445,
+    0.19140625,
+    0.8958333333333334
    ],
    "rounds": [
     {
@@ -142,8 +142,24 @@
       "not on the sheet; plain sides, the tablet looks added"
      ],
      "stamp": "72a20dbba665"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Shaft has less diagonal fracture than the reference."
+     ],
+     "stamp": "9f41b6f2775e"
     }
-   ]
+   ],
+   "hangs": false
   },
   "OfferingStone": {
    "class": "normal",
@@ -468,12 +484,12 @@
    "class": "small",
    "turn": 0,
    "height": 16,
-   "picture": "Concept_Graveyard_Models1.png",
+   "picture": "Concept_Graveyard_Cavern_Extra.png",
    "box": [
-    0.1344,
-    0.5417,
-    0.1875,
-    0.6222
+    0.35546875,
+    0.4652777777777778,
+    0.51953125,
+    0.8888888888888888
    ],
    "rounds": [
     {
@@ -490,8 +506,24 @@
       "not on the sheet as a pot; petals are flat"
      ],
      "stamp": "48edce26df80"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Stems radiate too evenly and the stone belly is broad."
+     ],
+     "stamp": "dc02d4980c46"
     }
-   ]
+   ],
+   "hangs": false
   },
   "LeafHeap": {
    "class": "small",
@@ -526,12 +558,12 @@
    "class": "small",
    "turn": -14,
    "height": 12,
-   "picture": "Concept_Graveyard_Models1.png",
+   "picture": "Concept_Graveyard_Cavern_Extra.png",
    "box": [
-    0.3,
-    0.6528,
-    0.4391,
-    0.9778
+    0.17578125,
+    0.2847222222222222,
+    0.375,
+    0.8888888888888888
    ],
    "rounds": [
     {
@@ -548,8 +580,24 @@
       "not on the sheet, ribs are coarse"
      ],
      "stamp": "46ee9756963f"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Codex",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Ivy reads as berries at distance and handles are narrow."
+     ],
+     "stamp": "674517c1d5ad"
     }
-   ]
+   ],
+   "hangs": false
   },
   "HeatherPatch": {
    "class": "small",

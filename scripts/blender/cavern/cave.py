@@ -39,6 +39,7 @@ def fit(fn, name, skirt=.12):
     size, way = BOOK[name]["size"], BOOK[name].get("way", "ground")
     def build():
         [l.clear() for l in (TIPS, CRACKS, ROPES, GLOWS, CAPS)]
+        kit.shade = (lambda tris,ground,reach:[(*t,[1,1,1]) for t in tris]) if name in ('HangingRoots', 'CaveMapBoard') else seen
         fn()
         pts = np.array([[tuple(v) for v in p] for p, *_ in kit.TRIS])
         lo, hi = pts.min((0, 1)), pts.max((0, 1))
@@ -46,6 +47,9 @@ def fit(fn, name, skirt=.12):
             lo[2] = 0
         k = np.array(size)/(hi-lo)
         to = np.array([-size[0]/2, -size[1]/2 if way != "wall" else -size[1], {"ground": 0, "wall": -size[2]/2, "ceiling": -size[2]}[way]])
+        if name in ("HangingRoots", "CaveMapBoard"):
+            # Flat wall backs at +depth/2, pivot under the centre of the mesh.
+            to[1:] = (-size[1]/2, 0)
         print("SCALED", name, k.round(2))
         go = lambda v: (np.array(v)-lo)*k+to
         for p, n, *_ in kit.TRIS:
@@ -223,21 +227,21 @@ def sag(a, b, drop, n=12):
     return [a+(b-a)*(i/n)-Vector((0, 0, drop*4*(i/n)*(1-i/n))) for i in range(n+1)]
 
 
-def lantern(x, y, z, k=1., m=BRASSD, hook=0.):
+def lantern(x, y, z, k=1., m=BRASSD, hook=0., closed=False):
     """An old lantern that hangs from z. Its light is a body of its own."""
     with at((x, y, z), scale=k):
         if hook:
             sweep([(0, 0, hook), (0, 0, -.1)], .05, m, 4)
         torus((0, 0, -.2), .2, .05, m, (90, 0, 0), n=8, k=4)
-        lathe([(.14, -.36), (.3, -.5), (.68, -.78), (.7, -.9), (.5, -.9)], m, n=6, angle=30)
+        lathe(([(0,-.36)] if closed else [])+[(.14, -.36), (.3, -.5), (.68, -.78), (.7, -.9), (.5, -.9)]+([(0,-.9)] if closed else []), m, n=6, angle=30)
         GLOWS.append([*world((0, 0, -1.4)), 3.1*k])
-        lathe([(.42, -.88), (.36, -2.02)], GLOW, n=6, inside=False)
+        lathe(([(0,-.88)] if closed else [])+[(.42, -.88), (.36, -2.02)]+([(0,-2.02)] if closed else []), GLOW, n=6, inside=False)
         for i in range(6):
             a = rad(i*60)
             beam((.52*cos(a), .52*sin(a), -.86), (.45*cos(a), .45*sin(a), -2.04), .1, .1, m, 0)
         for zz, rr in ((-1.44, .5),):
             torus((0, 0, zz), rr, .045, m, n=6, k=4)
-        lathe([(0, -2.3), (.42, -2.3), (.6, -2.16), (.6, -2.0), (.4, -2.0)], m, n=6, angle=30)
+        lathe([(0, -2.3), (.42, -2.3), (.6, -2.16), (.6, -2.0), (.4, -2.0)]+([(0,-2)] if closed else []), m, n=6, angle=30)
 
 
 def strap(x, y, z, size=.62, m=IRON, side=1, front=-1):

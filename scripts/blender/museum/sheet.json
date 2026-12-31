@@ -1,0 +1,369 @@
+{
+ "picture": "Concept_Museum_Models1.png",
+ "models": {
+  "RexSkeleton": {
+   "px": [
+    0,
+    25,
+    265,
+    270
+   ],
+   "turn": 23,
+   "height": 12,
+   "most": 20000,
+   "class": "hero"
+  },
+  "HangingWhale": {
+   "px": [
+    260,
+    12,
+    573,
+    250
+   ],
+   "turn": 55,
+   "height": 12,
+   "most": 8000,
+   "class": "normal",
+   "hangs": true
+  },
+  "Ropes": {
+   "px": [
+    300,
+    12,
+    476,
+    131
+   ],
+   "turn": 55,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "hangs": true
+  },
+  "GrandStairs": {
+   "px": [
+    532,
+    54,
+    865,
+    265
+   ],
+   "turn": 12,
+   "height": 12,
+   "most": 8000,
+   "class": "normal"
+  },
+  "HallRoof": {
+   "px": [
+    977,
+    26,
+    1278,
+    253
+   ],
+   "turn": 52,
+   "height": -17,
+   "most": 8000,
+   "class": "normal",
+   "hangs": true
+  },
+  "MarbleColumn": {
+   "px": [
+    880,
+    14,
+    969,
+    260
+   ],
+   "turn": 15,
+   "height": 12,
+   "most": 1500,
+   "class": "small"
+  },
+  "PillarTall": {
+   "px": [
+    880,
+    14,
+    969,
+    260
+   ],
+   "turn": 15,
+   "height": 12,
+   "most": 1500,
+   "class": "small"
+  },
+  "GalleryRail": {
+   "px": [
+    616,
+    57,
+    747,
+    114
+   ],
+   "turn": 12,
+   "height": 12,
+   "most": 500,
+   "class": "small"
+  },
+  "ReceptionDesk": {
+   "px": [
+    2,
+    313,
+    237,
+    489
+   ],
+   "turn": 14,
+   "height": 12,
+   "most": 3000,
+   "class": "normal"
+  },
+  "GoldCoffin": {
+   "px": [
+    241,
+    283,
+    333,
+    492
+   ],
+   "turn": 22,
+   "height": 12,
+   "most": 3000,
+   "class": "normal"
+  },
+  "JackalStatue": {
+   "px": [
+    336,
+    288,
+    452,
+    494
+   ],
+   "turn": -35,
+   "height": 12,
+   "most": 3000,
+   "class": "normal"
+  },
+  "PlateKnight": {
+   "px": [
+    471,
+    275,
+    575,
+    493
+   ],
+   "turn": 22,
+   "height": 12,
+   "most": 3000,
+   "class": "normal"
+  },
+  "RocketExhibit": {
+   "px": [
+    592,
+    281,
+    708,
+    491
+   ],
+   "turn": 15,
+   "height": 12,
+   "most": 3000,
+   "class": "normal"
+  },
+  "GemCluster": {
+   "px": [
+    717,
+    314,
+    851,
+    486
+   ],
+   "turn": 20,
+   "height": 12,
+   "most": 3000,
+   "class": "small"
+  },
+  "RingedGlobe": {
+   "px": [
+    1111,
+    295,
+    1279,
+    490
+   ],
+   "turn": 13,
+   "height": 12,
+   "most": 3000,
+   "class": "small"
+  },
+  "GiantAmmonite": {
+   "px": [
+    887,
+    546,
+    975,
+    687
+   ],
+   "turn": 25,
+   "height": 12,
+   "most": 3000,
+   "class": "small"
+  },
+  "TuskStand": {
+   "px": [
+    979,
+    551,
+    1076,
+    683
+   ],
+   "turn": 20,
+   "height": 12,
+   "most": 3000,
+   "class": "small"
+  },
+  "GemCaseBlue": {
+   "px": [
+    861,
+    331,
+    984,
+    492
+   ],
+   "turn": 24,
+   "height": 12,
+   "most": 1500,
+   "class": "small"
+  },
+  "GemCaseRed": {
+   "px": [
+    987,
+    331,
+    1111,
+    492
+   ],
+   "turn": 24,
+   "height": 12,
+   "most": 1500,
+   "class": "small"
+  },
+  "PaintingLarge": {
+   "px": [
+    5,
+    537,
+    149,
+    681
+   ],
+   "turn": 15,
+   "height": 12,
+   "most": 800,
+   "class": "small"
+  },
+  "PaintingSmall": {
+   "px": [
+    152,
+    564,
+    229,
+    668
+   ],
+   "turn": 16,
+   "height": 12,
+   "most": 800,
+   "class": "small"
+  },
+  "LeatherBench": {
+   "px": [
+    229,
+    601,
+    342,
+    676
+   ],
+   "turn": 26,
+   "height": 12,
+   "most": 1500,
+   "class": "small"
+  },
+  "RopeBarrier": {
+   "px": [
+    338,
+    583,
+    434,
+    675
+   ],
+   "turn": 14,
+   "height": 12,
+   "most": 1500,
+   "class": "small"
+  },
+  "PalmPot": {
+   "px": [
+    405,
+    527,
+    517,
+    680
+   ],
+   "turn": 18,
+   "height": 12,
+   "most": 1500,
+   "class": "small"
+  },
+  "BrassWallLamp": {
+   "px": [
+    507,
+    560,
+    572,
+    641
+   ],
+   "turn": 48,
+   "height": 12,
+   "most": 1500,
+   "class": "small",
+   "hangs": true
+  },
+  "CoatRack": {
+   "px": [
+    573,
+    541,
+    675,
+    684
+   ],
+   "turn": 16,
+   "height": 12,
+   "most": 1500,
+   "class": "small"
+  },
+  "PostcardRack": {
+   "px": [
+    682,
+    524,
+    747,
+    684
+   ],
+   "turn": 18,
+   "height": 12,
+   "most": 1500,
+   "class": "small"
+  },
+  "ToyShelf": {
+   "px": [
+    753,
+    522,
+    889,
+    688
+   ],
+   "turn": 20,
+   "height": 12,
+   "most": 1500,
+   "class": "small"
+  },
+  "MarbleBust": {
+   "px": [
+    1080,
+    530,
+    1136,
+    684
+   ],
+   "turn": 23,
+   "height": 12,
+   "most": 1500,
+   "class": "small"
+  },
+  "LaserFrame": {
+   "px": [
+    1142,
+    520,
+    1279,
+    688
+   ],
+   "turn": 14,
+   "height": 12,
+   "most": 3000,
+   "class": "normal"
+  }
+ }
+}

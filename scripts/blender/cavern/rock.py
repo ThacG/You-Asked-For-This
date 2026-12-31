@@ -171,22 +171,22 @@ def ledge():
 def hanging_roots():
     """Belong to a tree that nobody has found."""
     rnd.seed(7)
-    for i in range(11):
-        x, l, r = -1.9+i*.38, u(2.6, 5), u(.1, .24)
-        y = u(-.75, -.22)
-        pts = [(x*.7, y*.5, 2.5)]
-        for k in range(1, 6):
-            t = k/5
-            pts.append((x*(.7+.5*t)+u(-.22, .22), min(-r, y+u(-.12, .12)), 2.5-l*t))
-        sweep(curve(pts, 2), list(np.interp(np.linspace(0, 1, 11), [0, .5, 1], [r, r*.7, .02])), ("croot:rooted", "crootD:rooted")[i % 2], 5)
-        for k in (2, 3, 4):
-            if rnd.random() < .7:
-                a, s = pts[k], rnd.choice(sides2)
-                sweep([a, (a[0]+s*u(.15, .35), a[1]-.05, a[2]-u(.3, .5)), (a[0]+s*u(.2, .55), a[1]-.02, a[2]-u(.7, 1.2))], [r*.45, r*.3, .015], "croot:rooted", 3)
+    box((0,-.02,2.34),(3.9,.38,.53),ROCK,.045,seg=1)
+    for i in range(7):
+        x=(i-3)*.62
+        line=[]
+        for j in range(14):
+            t=j/13
+            line.append((x*(.35+.75*t)+.31*sin(t*8+i*.42)+.12*sin(t*17+i),-.55+.22*cos(t*9+i*2),2.46-(5-abs(i-2)*.49)*t))
+        sweep(line,[.32*(1-j/13)**1.24+.017 for j in range(14)],("croot:rooted","crootD:rooted")[i%2],7)
+        for k in (4,7,10):
+            a,b,c=line[k]
+            d=rnd.choice(sides2)
+            sweep([(a,b,c),(a+.26*d,b-.08,c-.28),(a+.34*d,b,c-.5),(a+.27*d,b,c-.82)],[.092,.064,.041,.009],"croot:rooted",4)
     for i, (x, w) in enumerate([(-1.5, 1.4), (-.35, 1.5), (.75, 1.3), (1.7, 1.1)]):
         hewn((x, -.5, 2.3+u(-.06, .06)), (w, 1.0, .8), (ROCK, ROCKL)[i % 2], 130, 30, 10, .04, .5, (0, u(-9, 9), 0), 2, 0, (), .06, False, seed=i)
-    S.sculpt(S.rough(S.join(*[S.ball((x, -.48, 2.62), (w, .5, .22)) for x, w in ((-1.5, .7), (-.3, .85), (.9, .65), (1.7, .5))], *[S.rod((x, -.95, 2.6), (x+.03, -1.0, 2.6-l), .15, .05) for x, l in ((-1.7, .5), (-1.1, .3), (-.3, .6), (.2, .35), (1.0, .5), (1.7, .4))], k=.2), .05, .5, 3), (-2.4, -1.2, 1.9), (2.4, 0, 3), "cmoss:moss", 420, 70)
-
+    for i in range(9):
+        ico((-1.9+i*.46,-.8,u(2.04,2.37)),(.45,.38,.4),ROCKL if i%3 else ROCK,1,.25,seed=i)
 
 def lake():
     """Ankle deep. The sign said bottomless, the sign was from marketing."""

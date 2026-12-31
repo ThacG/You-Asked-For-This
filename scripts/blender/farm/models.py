@@ -19,7 +19,7 @@ H='tbread:straw'
 Y='ttaxi:hay'
 M='trust:rust'
 B='tblack:rubber'
-G='tbin:rustpaint'
+G='tbin:paint'
 A='tamber:food'
 K='tglass:ceramic'
 S=[STONE,STONED,STONEB,STONEC]
@@ -30,7 +30,7 @@ pick=rnd.choice
 def block(x,y,z,w,d,h,m,b=0,rot=(0,0,0)):
     box((x,y,z),(w,d,h),m,b,rot,seg=1)
 
-def pitch(points,depth,cols,rows,trim=C):
+def pitch(points,depth,cols,rows,trim=C,tiles=None):
     for s in (-1,1):
         for ((x,z),(xx,zz)),count in zip(zip(points,points[1:]),rows):
             length=math.hypot(xx-x,zz-z)
@@ -41,16 +41,16 @@ def pitch(points,depth,cols,rows,trim=C):
                     step=depth/div
                     for i in range(div):
                         block(s*((j+.5)/count-.5)*length,(i+.5-div/2)*step,.08+u(-.03,.03),
-                              length/count+.19,step-.045,.21,pick(roof if rnd.random()>.065 else wood),0,(0,s*4,0))
+                              length/count+.19,step-.045,.21,pick(tiles or (roof if rnd.random()>.065 else wood)),0,(0,s*4,0))
                 for t in (-1,1):
                     block(0,t*(depth/2-.09),-.22,length+.38,.29,.7,trim,.055)
     block(0,0,points[0][1]+.18,.88,depth,.52,IRONL,.1)
 
-def sash(x,z,w,h,light=K):
+def sash(x,z,w,h,light=K,bevel=True):
     block(x,-.12,z,w,.26,h,light)
     for s in (-1,1):
-        block(x+s*w/2,-.25,z,.33,.42,h+.45,C,.05)
-        block(x,-.29,z+s*h/2,w+.84,.6,.37,C,.05)
+        block(x+s*w/2,-.25,z,.33,.42,h+.45,C,.05 if bevel else 0)
+        block(x,-.29,z+s*h/2,w+.84,.6,.37,C,.05 if bevel else 0)
     block(x,-.31,z,.15,.23,h,C)
     block(x,-.33,z+.3,w,.24,.17,C)
 
@@ -170,7 +170,7 @@ def wheel(back):
         for i in range(16 if back else 0):
             with at(rot=(0,0,i*22.5)):
                 for s in (-1,1):
-                    block(r*.954,0,s*w*.23,.092*r,.12*r,w*.58,'tcorn:rubber',0,(s*28,0,0))
+                    block(r*.954,0,s*w*.166,.089*r,.088*r,w*.365,'tcorn:rubber',0,(s*23,0,0))
         if not back:
             for s in (-1,1):
                 torus((0,0,s*.2),1.83,.12,'tcorn:rubber',n=20,k=4)
@@ -188,6 +188,8 @@ def tractor():
     block(0,-7.42,5.34,2.94,.16,3.2,B,.07)
     for j in range(7): block(0,-7.52,4+j*.45,3.08,.21,.145,'tbronze:ironwork',.05)
     for s in (-1,1):
+        for j in range(4):
+            block(s*1.787,-5.95+j*1.51,7.535,.064,u(.39,1.23),.048,pick([M,IRONL]),0,(0,s*44,0))
         x=s*2.12
         cyl((x,-6.57,6.08),.66,1.22,G,(90,0,0),.15,16)
         cyl((x,-7.2,6.08),.55,.21,'twarmL:shiny',(90,0,0),.065,16)

@@ -46,7 +46,8 @@ if __name__=='__main__':
         subprocess.run([exe,'-b','--factory-startup','-t','5','--python-exit-code','1','-P',str(HERE/'models.py'),'--',str(OUT/'models'),*names],check=True)
         enter(names)
     if not flags or '--bake' in flags:
-        bake.run('Farm',names)
+        from local import inherited
+        with inherited(OUT): bake.run('Farm',names)
     if not flags or flags.intersection(('--look','--quick')):
         from review import compare
         compare(names,OUT,book,farm,ROOT,'--quick' in flags)
