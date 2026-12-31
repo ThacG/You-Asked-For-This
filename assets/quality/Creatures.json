@@ -2207,6 +2207,93 @@
      "stamp": "529db4ccfee7"
     }
    ]
+  },
+  "Octopus": {
+   "picture": "Concept_Monsters6_A.png",
+   "box": [
+    0.108,
+    0,
+    0.389,
+    0.33
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "Skin is one even violet without the brushed darker patches of the picture, and suckers of the curled arms bunch together"
+     ],
+     "stamp": "46cf784b5433"
+    }
+   ]
+  },
+  "Frog": {
+   "picture": "Concept_Monsters6_A.png",
+   "box": [
+    0.057,
+    0.349,
+    0.233,
+    0.585
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Heavier brows and smaller eyes than the picture, and warts on the back are coarse"
+     ],
+     "stamp": "802702de9c06"
+    }
+   ]
+  },
+  "Grandma": {
+   "picture": "Concept_Monsters6_A.png",
+   "box": [
+    0.069,
+    0.6,
+    0.233,
+    0.988
+   ],
+   "turn": 0,
+   "height": 12,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Slimmer body and smaller head than the picture, cheeks are round dots instead of a blush, hair locks look a little carved"
+     ],
+     "stamp": "fbaac450bddb"
+    }
+   ]
   }
  }
 }

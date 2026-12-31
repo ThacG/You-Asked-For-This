@@ -35,7 +35,9 @@ def parts(name):
     if name in SINGLE:
         return [(name, I, (0, 0, 0))]
     wave = {"Gingerbread": PERSON, "Gnome": ("Body", "Head", "LegL", "LegR"),
-            "Tornado": ("Body", "Mid", "Top", "Face")}
+            "Tornado": ("Body", "Mid", "Top", "Face"),
+            "Octopus": ("Body", "Head", "ForeL", "ForeR", "ArmL", "ArmR", "CurlL", "CurlR"),
+            "Frog": ("Body", "Head", "Jaw", "ArmL", "ArmR", "LegL", "LegR"), "Grandma": PERSON}
     if name in wave:
         return [(name+"_"+k, I, (0, 0, 0)) for k in wave[name]]
     if name in ("Pumpkin", "Piano", "Train"):
