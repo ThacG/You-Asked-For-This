@@ -9,12 +9,13 @@ local Bonds = require(game:GetService("ReplicatedStorage").Run.Bonds)
 local Candles = require(game:GetService("ReplicatedStorage").Run.Candles)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local StorageService = require(script.Parent.StorageService)
+local Ledger = require(script.Parent.Parent.Ledger)
+local SmashService = require(script.Parent.SmashService)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
 local Floor = require(script.Parent.Parent.Floor)
 local Problems = require(ReplicatedStorage.Run.Problems)
-local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local StrikeService = require(script.Parent.StrikeService)
 
@@ -26,6 +27,12 @@ ProblemService.Hit = nil :: ((Player, number, string) -> ())? -- set by Contract
 type Bubble = { part: BasePart, x: number, z: number, dx: number, dz: number, over: number, high: number, player: Player?, loot: number?, floor: number }
 type Job = { bubbles: { Bubble }, horns: { Vector3 }?, popped: { [any]: number }, floor: Grid.Floor?, candles: { [Player]: Candles.Candle }, at: number?, waxAt: number?, twists: { string }, seed: number, spots: { Vector3 }, random: Random, openAt: number?, done: { [string]: number }, caught: { [Player]: boolean }, tag: Bonds.Tag?, pact: Bonds.Pact?, loose: { [number]: boolean }, ties: { [Player]: Bonds.Tie } }
 local job: Job?
+
+-- The shaking: when somebody is down, and since when they may fall again. Gold: the things each of them turned, and who has used up the statue.
+local fallen: { [Player]: number } = {}
+local gilded: { [Player]: { [number]: boolean } } = {}
+local statues: { [Player]: boolean } = {}
+local sheet: any -- the map as a grid, for the doorways
 
 -- Sheltered: in the tomb of the desert, far away from everything that happens on the map.
 local function outside(): { { player: Player, root: BasePart } }
@@ -64,7 +71,7 @@ function ProblemService.Unload()
 	if job then
 		for _, player in Players:GetPlayers() do
 			resize(player, 1)
-			for _, name in { "Ribbon", "RibbonAt", "It", "Bubble", "BubbleHigh", "BubbleWay", "Candle", "Wax" } do
+			for _, name in { "Ribbon", "RibbonAt", "It", "Bubble", "BubbleHigh", "BubbleWay", "Candle", "Wax", "Fallen", "Golden", "Dancing", "Spotlit" } do
 				player:SetAttribute(name, nil)
 			end
 		end
@@ -72,7 +79,10 @@ function ProblemService.Unload()
 			bubble.part:Destroy()
 		end
 	end
-	job = nil
+	table.clear(fallen)
+	table.clear(gilded)
+	table.clear(statues)
+	job, sheet = nil, nil
 end
 
 -- spots: free places on the floor, in map space.
@@ -109,7 +119,17 @@ end
 
 -- How fast everybody walks today.
 function ProblemService.Legs(player: Player?): number
-	return if job and job.openAt then Problems.factor(job.twists, "legs") * AilmentService.Legs(player) else 1
+	if not job or not job.openAt then
+		return 1
+	end
+	local share = Problems.factor(job.twists, "legs") * AilmentService.Legs(player)
+	if player then
+		if (fallen[player] or 0) > workspace:GetServerTimeNow() then
+			share *= Problems.Shake.slow
+		end
+		share *= math.max(Problems.Golden.least, 1 - Problems.Golden.slower * ((player:GetAttribute("Golden") or 0) :: number))
+	end
+	return share
 end
 
 local acts: { [string]: (Job, number, number, boolean) -> () } = {} -- job, clock, which wave, and is this its first moment
@@ -560,6 +580,130 @@ function steady.Birthday(now, clock)
 			now.candles[player] = nil
 			player:SetAttribute("Candle", nil)
 			player:SetAttribute("Wax", nil)
+		end
+	end
+end
+
+local function grid(now: Job): Grid.Floor?
+	if not sheet and now.map.plan and now.map.layout then
+		sheet = Grid.new(now.map.layout, now.map.plan, 1)
+		SmashService.Watch(sheet, 1)
+	end
+	return sheet
+end
+
+local function stays(now: Job, player: Player, root: BasePart): boolean -- in a doorway, or crouched
+	if player:GetAttribute("Gait") == "Sneak" then
+		return true
+	end
+	local floor = grid(now)
+	local x, z = toMap(root.Position)
+	return floor ~= nil and Problems.doorway(function(ax: number, az: number): boolean
+		return Grid.open(floor :: Grid.Floor, ax, az)
+	end, x, z)
+end
+
+-- Loose things slide, one tall thing topples over and, the first time, a wall cracks open.
+local function havoc(now: Job, index: number)
+	local rules, floor = Problems.Shake, grid(now)
+	for _, lying in StorageService.Lying() do
+		local turn = now.random:NextNumber(0, math.pi * 2)
+		local to = lying.position + Vector3.new(math.cos(turn), 0, math.sin(turn)) * rules.slide
+		local x, z = toMap(to)
+		if floor and Grid.open(floor, x, z) and math.sqrt(x * x + z * z) > rules.home then
+			StorageService.Return(lying.id, Vector3.new(to.X, Floor.at(to), to.Z))
+		end
+	end
+	local crew = outside()
+	if #crew == 0 then
+		return
+	end
+	local one = crew[now.random:NextInteger(1, #crew)]
+	local x, z = toMap(one.root.Position)
+	local tallest: any = nil
+	for _, thing in SmashService.Near(x, z, rules.topples) do
+		if not tallest or thing.h > tallest.h then
+			tallest = thing
+		end
+	end
+	if tallest then
+		SmashService.Knock(tallest.index, tallest.x, tallest.z + 1)
+	end
+	if index == 0 and #now.spots > 0 then
+		local wx, wz = toMap(now.spots[now.random:NextInteger(1, #now.spots)])
+		if math.sqrt(wx * wx + wz * wz) > rules.home then
+			SmashService.Breach(wx, wz, 14)
+		end
+	end
+end
+
+function acts.Earthquake(now, clock, index, first)
+	if first then
+		havoc(now, index)
+	end
+	for _, one in outside() do
+		local player = one.player
+		if clock >= (fallen[player] or 0) + Problems.Shake.up and not stays(now, player, one.root) then
+			fallen[player] = clock + Problems.Shake.falls
+			player:SetAttribute("Fallen", clock + Problems.Shake.falls)
+			Body.unseat(player.Character :: Model)
+			StateService.Tell(player, "Shaken")
+		end
+	end
+end
+
+function steady.Gold(now, _)
+	for _, player in Players:GetPlayers() do
+		local mine = gilded[player] or {}
+		gilded[player] = mine
+		local held = StorageService.Held(player)
+		if held and not mine[held.id] and not (held :: any).golden then
+			(held :: any).golden = true
+			held.value = math.floor(held.value * Problems.Golden.more + 0.5)
+			mine[held.id] = true
+			StateService.Tell(player, "Golden")
+		end
+		local count = 0
+		for id in mine do
+			local item = Ledger.get(StorageService.Ledger(), id)
+			if item and item.owner == player.UserId then
+				count += 1
+			end
+		end
+		if (player:GetAttribute("Golden") or 0) ~= count then
+			player:SetAttribute("Golden", count)
+		end
+	end
+end
+
+-- A monster touches somebody while everything turns to gold. True once for each of them.
+function ProblemService.Golden(player: Player): boolean
+	if not job or not job.openAt or not table.find(job.twists, "Gold") or statues[player] then
+		return false
+	end
+	statues[player] = true
+	StateService.Tell(player, "Statued")
+	return true
+end
+
+-- The song: everybody dances and nobody hunts. Whoever stands still in the last second gets the spotlight.
+function acts.Dance(now, clock, index, first)
+	local wave = Problems.wave("Dance", now.seed, clock - (now.openAt :: number))
+	if first then
+		CreatureService.Pin(wave.left)
+		for _, one in outside() do
+			one.player:SetAttribute("Dancing", clock + wave.left)
+			one.player:SetAttribute("Spotlit", nil)
+		end
+	end
+	if wave.left > Problems.Song.still then
+		return
+	end
+	for _, one in outside() do
+		if not one.player:GetAttribute("Spotlit") and (one.root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude < Problems.Song.holds then
+			one.player:SetAttribute("Spotlit", clock + 3)
+			StateService.Tell(one.player, "Spotlit")
+			CreatureService.Noise("Song", one.root.Position, Problems.Song.loud)
 		end
 	end
 end

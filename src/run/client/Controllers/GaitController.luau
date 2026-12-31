@@ -75,6 +75,11 @@ local function set(new: string, hold: boolean?)
 		local speed = (RunConfig.Speed :: any)[new] -- at once, without waiting for the server
 		local sheet = State.list("Sheet")
 		humanoid.WalkSpeed = (if player:GetAttribute("Carrying") then math.min(speed, RunConfig.Speed.Carry * (player:GetAttribute("PerkCarry") or 1)) else speed) * (if sheet and State.get("Phase") == "Contract" then Problems.factor(sheet.twists, "legs") else 1) * (player:GetAttribute("Pace") or 1) * Ailments.legs(player:GetAttribute("Clung") :: number?)
+		-- shaken off their feet, or weighed down with gold, as the server says
+		if ((player:GetAttribute("Fallen") or 0) :: number) > workspace:GetServerTimeNow() then
+			humanoid.WalkSpeed *= Problems.Shake.slow
+		end
+		humanoid.WalkSpeed *= math.max(Problems.Golden.least, 1 - Problems.Golden.slower * ((player:GetAttribute("Golden") or 0) :: number))
 	end
 	for name, button in buttons do
 		button.set(name == want)

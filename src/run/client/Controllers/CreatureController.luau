@@ -30,7 +30,7 @@ local CreatureController = {}
 type Piece = { part: BasePart, joint: string, offset: CFrame, size: Vector3 }
 type Pose = { [string]: number } -- angles in radians, distances in studs
 type Reach = { low: Vector3, size: Vector3, trunk: number, turn: CFrame }
-type Animal = {
+type Animal = { gold: { [BasePart]: Color3 }?,
 	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
 	haul: BasePart?, hauls: string?, -- what it stole
@@ -848,8 +848,24 @@ local function draw(animal: Animal, dt: number)
 	if animal.art.beak then
 		haul(animal, world, placed)
 	end
-	if animal.kind == "Gingerbread" then
+	if animal.kind == "Gingerbread" or animal.kind == "Frog" then
 		runLine(animal, feet)
+	end
+	local gold = ((animal.model:GetAttribute("Gilded") or 0) :: number) > workspace:GetServerTimeNow()
+	if gold ~= (animal.gold ~= nil) then -- a golden statue for a moment
+		if gold then
+			local was = {}
+			for _, piece in animal.pieces do
+				was[piece.part] = piece.part.Color
+				piece.part.Color = Color3.fromHex("FFC933")
+			end
+			animal.gold = was
+		else
+			for part, colour in animal.gold :: { [BasePart]: Color3 } do
+				part.Color = colour
+			end
+			animal.gold = nil
+		end
 	end
 	if animal.kind == "Scarecrow" then
 		birds(animal, feet * CFrame.Angles(0, math.pi, 0), scale, dt)
@@ -901,7 +917,7 @@ local function draw(animal: Animal, dt: number)
 end
 
 -- A charge throws you. The server took the health already, the push is only for the feeling.
-local THROWS = { Charge = 1, Kicked = 1, Flushed = 0.95, Slipped = 0.6, RunOver = 1.35, Quaked = 0.7, Hurled = 0.8 } :: { [string]: number }
+local THROWS = { Charge = 1, Kicked = 1, Flushed = 0.95, Slipped = 0.6, RunOver = 1.35, Quaked = 0.7, Hurled = 0.8, Handbagged = 1.3 } :: { [string]: number }
 local function thrown(away: Vector3, force: number)
 	local character = Players.LocalPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
