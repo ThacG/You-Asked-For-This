@@ -245,7 +245,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	local act = acts.Lava
 	local now: any = { row = Places.List.Volcano, map = { plan = plan, folder = folder, place = place, layout = field }, spots = spots, random = Random.new(1), now = 0, lasts = 100 }
 	act.load(now)
-	check("starts low", folder:GetAttribute("Lava") == Volcano.Low)
+	check("starts low", folder:GetAttribute("LavaLevel") == Volcano.Low)
 	local function crew(id: number, x: number, z: number): any
 		local player = here.join(id, `p{id}`, V.new(-x, Volcano.height(land, x, z) + 2.9, z))
 		local root = player.Character:FindFirstChild("HumanoidRootPart")
@@ -273,7 +273,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	check("nobody caught yet", #hurt == 0 and not gone[1])
 	check("the thing to catch is given a way up", walk ~= nil and select(2, walk(0, 290)) < 290)
 	pass(10)
-	check("the lowest terrace is gone", Volcano.flooded(4, 0.36) and folder:GetAttribute("Lava") > Volcano.floor(4))
+	check("the lowest terrace is gone", Volcano.flooded(4, 0.36) and folder:GetAttribute("LavaLevel") > Volcano.floor(4))
 	check("caught once, for twenty", #hurt == 1 and hurt[1] == 20 and low:GetAttribute("Smoke") ~= nil)
 	local x, z = where(low)
 	check("and lands dry", not Volcano.burns(land, 0.37, x, z))
@@ -294,10 +294,10 @@ return function(run: any, server: any, Field: any, theatre: any): string
 			ride = index
 		end
 	end
-	local before = folder:GetAttribute("Lava")
+	local before = folder:GetAttribute("LavaLevel")
 	act.use(now, pump, top)
 	pass(20)
-	check("a pump holds it, and is loud", folder:GetAttribute("Lava") == before and noises == 1 and rests[pump :: number] == math.huge)
+	check("a pump holds it, and is loud", folder:GetAttribute("LavaLevel") == before and noises == 1 and rests[pump :: number] == math.huge)
 	if barrel then
 		local count = 0
 		for _ in pits do
@@ -318,7 +318,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	-- The next round starts fresh, and the lift carries somebody up.
 	clock += 1
 	act.load(now)
-	check("the second round starts low", folder:GetAttribute("Lava") == Volcano.Low)
+	check("the second round starts low", folder:GetAttribute("LavaLevel") == Volcano.Low)
 	now.now = clock
 	pass(1)
 	local way = land.lift

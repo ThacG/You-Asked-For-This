@@ -8,7 +8,7 @@ The crew still writes a thing. Head office adds what has to be done with it: "RE
 - It works with every thing, in every place, alone or with four. The old first shop has no floor plan and always says catch.
 - It ends aboard. Either the thing itself is carried home as before (**carry**), or the work is done out there and the crew only has to get back (**home**).
 - Whoever goes down or leaves drops what they carry where they were last seen. Nothing is ever lost, and nobody has to be alive for somebody else to go on.
-- A yellow marker with the distance shows the next stop. Only catching and finding keep their secret.
+- A yellow marker with the distance shows the next stop. Catching and finding keep their secret, and the capsule never gets a marker (Thac, 1 January 2027).
 - The clock is never shorter than 1.5 times what one person needs to walk the whole task alone, plus 20 seconds.
 - Deeper down there is a little more to do. Every number stops growing at some point.
 

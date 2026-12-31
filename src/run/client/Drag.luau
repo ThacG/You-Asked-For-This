@@ -12,6 +12,18 @@ export type Cell = { bay: any, place: string, slot: number }
 
 local START = 9 -- pixels before a press becomes a drag
 
+-- The locker and the cargo lie in the same place on the screen, and only one of them is there to see.
+local function seen(object: GuiObject): boolean
+	local at: Instance? = object
+	while at and at:IsA("GuiObject") do
+		if not at.Visible then
+			return false
+		end
+		at = at.Parent
+	end
+	return true
+end
+
 -- can: whether something lies in that cell to pull out. drop: from the first cell onto the second one.
 -- Returns whether a drag is going on, so that its release does not count as a tap, and a way to let go at once.
 function Drag.watch(gui: ScreenGui, cells: { Cell }, can: (Cell) -> boolean, drop: (Cell, Cell) -> ()): (() -> boolean, () -> ())
@@ -23,7 +35,7 @@ function Drag.watch(gui: ScreenGui, cells: { Cell }, can: (Cell) -> boolean, dro
 		for _, cell in cells do
 			local base = cell.bay.base :: GuiObject
 			local from, size = base.AbsolutePosition, base.AbsoluteSize
-			if base.Visible and at.X >= from.X and at.Y >= from.Y and at.X <= from.X + size.X and at.Y <= from.Y + size.Y then
+			if at.X >= from.X and at.Y >= from.Y and at.X <= from.X + size.X and at.Y <= from.Y + size.Y and seen(base) then
 				return cell
 			end
 		end

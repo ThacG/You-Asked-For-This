@@ -88,7 +88,7 @@ local function enter(new: Instance)
 			return
 		end
 		leave()
-		map, shown, warned = new, new:GetAttribute("Lava") or Volcano.Low, 0
+		map, shown, warned = new, new:GetAttribute("LavaLevel") or Volcano.Low, 0
 		local lake = flat("LavaSheet", LAVA, 0)
 		skin(lake, Enum.NormalId.Top, 60, 1.1)
 		sheet = lake
@@ -123,7 +123,7 @@ local function frame(dt: number)
 	end
 	local calm, t = Ui.calm(), os.clock()
 	-- The level follows what the server says, so somebody who joins late sees the same.
-	shown += ((folder:GetAttribute("Lava") or Volcano.Low) - shown) * math.min(1, dt * 4)
+	shown += ((folder:GetAttribute("LavaLevel") or Volcano.Low) - shown) * math.min(1, dt * 4)
 	lava.Size = Vector3.new(WIDE, 0.4, WIDE)
 	lava.CFrame = middle + Vector3.yAxis * (floor + shown - 0.2 - middle.Y + (if calm then 0 else math.sin(t * 1.3) * 0.08))
 

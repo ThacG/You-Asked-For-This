@@ -18,6 +18,7 @@ local Fit = require(ReplicatedStorage.Run.Fit)
 local Sizes = require(script.Parent.Parent.Creatures.Sizes)
 local Floor = require(script.Parent.Parent.Floor)
 local Giant = require(script.Parent.Parent.Creatures.Giant)
+local Guard = require(script.Parent.Parent.Guard)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local Lifting = require(ReplicatedStorage.Run.Lifting)
 local Rolling = require(script.Parent.Parent.Rolling)
@@ -1132,12 +1133,8 @@ local function wriggle(now: number)
 	end
 end
 
--- Returns "won", "missed" or "wiped" once, when the doors shut.
-function ContractService.Step(crew: { Player }, now: number): string?
-	if not ContractService.IsOpen() then
-		return nil
-	end
-	dangers(crew, now)
+-- Whoever carries it is down, gone or aboard.
+local function bring(crew: { Player })
 	if carrier then
 		local root, humanoid = Body.root(carrier), Body.humanoid(carrier)
 		if not root then -- down or gone: it stays where they were
@@ -1158,23 +1155,34 @@ function ContractService.Step(crew: { Player }, now: number): string?
 			health = humanoid.Health
 		end
 	end
+end
+
+-- Returns "won", "missed" or "wiped" once, when the doors shut.
+function ContractService.Step(crew: { Player }, now: number): string?
+	if not ContractService.IsOpen() then
+		return nil
+	end
+	Guard.run("Dangers", dangers, crew, now)
+	Guard.run("Bring", bring, crew)
 	if ball then
-		roll(crew, now)
+		Guard.run("Ball", roll, crew, now)
 	elseif train then
-		drive(now)
+		Guard.run("Train", drive, now)
 	elseif pace then
-		walk(now)
+		Guard.run("Pace", walk, now)
 	end
 	if has("Echoes") and not map.calm then
-		chatter(crew, now)
+		Guard.run("Echoes", chatter, crew, now)
 	end
-	local ended = ObjectiveService.Step(now)
+	local ended = Guard.run("Objective", ObjectiveService.Step, now)
 	if ended == "Home" then -- done out there, and nothing has to be carried
 		Contract.step(round, now, "catch", true)
 		delivered = true
 		if ObjectiveService.Id() == "Escort" then -- it came aboard on its own feet
-			CreatureService.Caught()
-			place(nil)
+			Guard.run("Escort", function()
+				CreatureService.Caught()
+				place(nil)
+			end)
 		end
 	elseif ended == "Carry" then
 		local prompt = bird and bird.PrimaryPart and bird.PrimaryPart:FindFirstChild("Catch") :: ProximityPrompt?
@@ -1182,22 +1190,22 @@ function ContractService.Step(crew: { Player }, now: number): string?
 			prompt.Enabled = true
 		end
 	end
-	Depth.Step(now, ContractService.Target() ~= "Loose", bird :: Model)
-	SmashService.Step(now)
-	ShiftService.Step(now, ContractService.Target() ~= "Loose")
-	PlaceService.Step(now)
-	PyramidService.Step(now)
-	FindService.Step(now)
-	SurpriseService.Step(now, ContractService.Target() ~= "Loose", round.leaveAt ~= nil)
-	GiantService.Step(now)
-	TrapService.Step(now)
-	wriggle(now)
-	ProblemService.Step(now)
+	Guard.run("Depth", Depth.Step, now, ContractService.Target() ~= "Loose", bird :: Model)
+	Guard.run("Smash", SmashService.Step, now)
+	Guard.run("Shift", ShiftService.Step, now, ContractService.Target() ~= "Loose")
+	Guard.run("Place", PlaceService.Step, now)
+	Guard.run("Pyramid", PyramidService.Step, now)
+	Guard.run("Find", FindService.Step, now)
+	Guard.run("Surprise", SurpriseService.Step, now, ContractService.Target() ~= "Loose", round.leaveAt ~= nil)
+	Guard.run("Giant", GiantService.Step, now)
+	Guard.run("Trap", TrapService.Step, now)
+	Guard.run("Wriggle", wriggle, now)
+	Guard.run("Problem", ProblemService.Step, now)
 	if not Depth.Locked() then
-		TrickService.Step(now, ContractService.Target(), carrier)
+		Guard.run("Trick", TrickService.Step, now, ContractService.Target(), carrier)
 	end
-	StrikeService.Step(now)
-	CurseService.Step(now)
+	Guard.run("Strike", StrikeService.Step, now)
+	Guard.run("Curse", CurseService.Step, now)
 	local result = Contract.watch(round, now, count(crew))
 	return if result == "search" or result == "returning" then nil else result
 end

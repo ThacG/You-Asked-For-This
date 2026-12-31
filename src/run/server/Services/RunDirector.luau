@@ -21,6 +21,7 @@ local CurseService = require(script.Parent.CurseService)
 local Desk = require(script.Parent.Parent.Desk)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local GaitService = require(script.Parent.GaitService)
+local Guard = require(script.Parent.Parent.Guard)
 local GuessService = require(script.Parent.GuessService)
 local Ledger = require(script.Parent.Parent.Ledger)
 local Records = require(ServerScriptService.Common.Records)
@@ -112,12 +113,12 @@ local function sit(player: Player)
 end
 
 local function down(player: Player)
-	Depth.Remove(player, true)
+	Guard.run("DepthRemove", Depth.Remove, player, true)
 	local seen = ContractService.LastSeen(player.UserId)
-	CarryService.PutDown(player)
+	Guard.run("CarryDown", CarryService.PutDown, player)
 	if ContractService.IsOpen() then
 		if seen and not seen.inside then
-			StorageService.Lose(player.UserId, seen.at)
+			Guard.run("Lose", StorageService.Lose, player.UserId, seen.at)
 		end
 		if ContractService.Rescues() and seen then
 			CarryService.Down(player, seen.at)
@@ -137,7 +138,7 @@ end
 
 -- A new character, in the player's own seat.
 local function wake(player: Player)
-	downUntil[player] = nil
+	downUntil[player], player.ReplicationFocus = nil, nil
 	CarryService.Clear(player)
 	player:LoadCharacterAsync()
 	task.wait() -- Roblox places the character once more after loading
@@ -158,7 +159,7 @@ local function wake(player: Player)
 	end)
 	humanoid.BreakJointsOnDeath = false -- teammates may have to carry the body
 	humanoid.Died:Once(function()
-		down(player)
+		Guard.run("Down", down, player)
 		if downUntil[player] and ContractService.IsOpen() then -- the alarm clock and the wake-up call from the shop
 			local others = false -- with nobody left standing the contract is over at once, so the call would be wasted
 			for _, other in crew() do
@@ -368,40 +369,44 @@ function finish()
 	StorageService.Use(ledger)
 end
 
+-- Where everybody ends up when the doors shut.
+local function gather(player: Player, wiped: boolean)
+	if wiped then
+		if not Body.root(player) then
+			downUntil[player] = math.min(downUntil[player] or math.huge, clock() + 3)
+		end
+		return
+	end
+	CarryService.PutDown(player)
+	ContractService.PutDown(player)
+	local root = Body.root(player)
+	if not root then
+		task.spawn(wake, player)
+	elseif not CapsuleService.Contains(root.Position) then
+		StorageService.Lose(player.UserId, root.CFrame)
+		sit(player)
+		StateService.Tell(player, "LeftOutside")
+	end
+end
+
+-- The doors shut once, so nothing in here may keep the contract from being settled: whatever fails is left out.
 local function close(result: string)
 	local current = run :: Run.Run
 	local forced, reason = ContractService.Ending()
 	why = reason
-	CapsuleService.SetDoors(false)
-	local left = CarryService.Left()
-	Depth.Finish(result == "won", crew(), clock())
-	if result == "wiped" then
-		for _, player in crew() do
-			if not Body.root(player) then
-				downUntil[player] = math.min(downUntil[player] or math.huge, clock() + 3)
-			end
-		end
-	else
-		for _, player in crew() do
-			CarryService.PutDown(player)
-			ContractService.PutDown(player)
-			local root = Body.root(player)
-			if not root then
-				task.spawn(wake, player)
-			elseif not CapsuleService.Contains(root.Position) then
-				StorageService.Lose(player.UserId, root.CFrame)
-				sit(player)
-				StateService.Tell(player, "LeftOutside")
-			end
-		end
+	Guard.run("Doors", CapsuleService.SetDoors, false)
+	local left = Guard.run("Left", CarryService.Left) or 0
+	Guard.run("DepthEnds", Depth.Finish, result == "won", crew(), clock())
+	for _, player in crew() do
+		Guard.run("Gather", gather, player, result == "wiped")
 	end
-	StorageService.Sweep()
-	local bonus = ContractService.Bonus()
+	Guard.run("Sweep", StorageService.Sweep)
+	local bonus = Guard.run("Bonus", ContractService.Bonus) or 0
 	local before = current.pot
-	Run.settleContract(current, result, forced, clock(), (CarryService.Share(left) + bonus) * Depth.Factor())
+	Run.settleContract(current, result, forced, clock(), (CarryService.Share(left) + bonus) * (Guard.run("Factor", Depth.Factor) or 1))
 	if result ~= "wiped" then
-		current.pot = math.max(before, current.pot - ContractService.Bill()) -- the minibar is paid out of this pay, never out of older savings
-		current.pot += Depth.Settle(current.pot - before)
+		current.pot = math.max(before, current.pot - (Guard.run("Bill", ContractService.Bill) or 0)) -- the minibar is paid out of this pay, never out of older savings
+		current.pot += Guard.run("Settle", Depth.Settle, current.pot - before) or 0
 	end
 	if result == "won" and bonus > 0 then
 		for _, player in crew() do
@@ -467,8 +472,8 @@ local function step()
 		end
 	end
 	if current.phase == "Contract" then
-		CarryService.Step()
-		local result = ContractService.Step(crew(), now)
+		Guard.run("Carry", CarryService.Step)
+		local result = Guard.run("Contract", ContractService.Step, crew(), now)
 		if result then
 			close(result)
 		end
@@ -482,7 +487,14 @@ local function step()
 		savedAt = now
 		task.spawn(pcall, Records.beat, current.id, now)
 	end
-	publish()
+end
+
+-- Somebody who is down looks at a teammate. The map is only there around whoever it is sent for, so it is sent around that teammate.
+local function watch(player: Player, id: any)
+	local other = if type(id) == "number" then Players:GetPlayerByUserId(id) else nil
+	local mate = if other and run then Run.mate(run, other.UserId) else nil
+	local root = if mate and mate.here and other ~= player and not Body.root(player) then Body.root(other :: Player) else nil
+	player.ReplicationFocus = root
 end
 
 -- Requests: at most 8 in any 2 seconds. Anything else, or anything malformed, is ignored.
@@ -597,6 +609,8 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 		end
 	elseif action == "Leave" then
 		leave(player)
+	elseif action == "Watch" then
+		watch(player, first)
 	elseif action == "Move" then
 		StorageService.Move(player, first, second, third)
 	elseif action == "StoreAll" then
@@ -737,7 +751,8 @@ function RunDirector.Start()
 	end)
 	begin()
 	while run do
-		step()
+		Guard.wait("Step", step)
+		Guard.run("Publish", publish)
 		if (run :: Run.Run).phase == "Ended" then
 			task.wait(RunConfig.ResultTime)
 			if not TravelService.ToLobby(Players:GetPlayers()) then

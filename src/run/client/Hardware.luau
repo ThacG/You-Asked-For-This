@@ -127,6 +127,8 @@ local ICONS = {
 	Drop = { { 0.5, 0.26, 0.2, 0.44, 0, 0.2 }, { 0.37, 0.44, 0.38, 0.18, 45, 0.3 }, { 0.63, 0.44, 0.38, 0.18, -45, 0.3 }, { 0.5, 0.88, 0.96, 0.16, 0, 0.3 }, { 0.09, 0.76, 0.14, 0.32, 0, 0.3 }, { 0.91, 0.76, 0.14, 0.32, 0, 0.3 } },
 	Bang = { { 0.5, 0.36, 0.22, 0.6, 0, 0.4 }, { 0.5, 0.85, 0.24, 0.24, 0, 0.5 } },
 	Info = { { 0.5, 0.64, 0.22, 0.6, 0, 0.4 }, { 0.5, 0.16, 0.24, 0.24, 0, 0.5 } },
+	Before = { { 0.46, 0.33, 0.62, 0.21, -45, 0.4 }, { 0.46, 0.67, 0.62, 0.21, 45, 0.4 } },
+	After = { { 0.54, 0.33, 0.62, 0.21, 45, 0.4 }, { 0.54, 0.67, 0.62, 0.21, -45, 0.4 } },
 	Cross = { { 0.5, 0.5, 0.95, 0.2, 45, 0.5 }, { 0.5, 0.5, 0.95, 0.2, -45, 0.5 } },
 	House = { { 0.5, 0.45, 0.62, 0.62, 45, 0.08 }, { 0.5, 0.72, 0.6, 0.46, 0, 0.06 }, { 0.78, 0.24, 0.13, 0.32, 0, 0 } },
 	Person = { { 0.5, 0.3, 0.42, 0.42, 0, 0.5 }, { 0.5, 0.78, 0.78, 0.4, 0, 0.45 } },
@@ -377,17 +379,21 @@ function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (
 	tag.Visible = false
 	face.Activated:Connect(act)
 	local shown: string? = nil
+	local lifted = false -- its item is being dragged, and stays out of here however often the screen is drawn meanwhile
+	local function fill()
+		local there = shown ~= nil and not lifted
+		view.Visible, tag.Visible, hand.Visible, marks.Visible = there, there, not there, there
+	end
 	return {
 		base = base, face = face, view = view,
 		mark = function(on: boolean)
 			edge.Color, edge.Thickness = if on then Kit.YELLOW else Hardware.INK, if on then 4 else 1.5
 		end,
 		lift = function(on: boolean)
-			view.Visible, tag.Visible, hand.Visible = not on, not on and shown ~= nil, on or shown == nil
-			marks.Visible = not on
+			lifted = on
+			fill()
 		end,
 		set = function(kind: string?, value: number?, caption: string?, mutations: { string }?)
-			hand.Visible, tag.Visible = kind == nil, kind ~= nil
 			price.Text = caption or (if value then RunText.money(value) else "")
 			local odd = mutations or {}
 			local key = if kind then `{kind} {table.concat(odd, ",")}` else nil
@@ -395,6 +401,7 @@ function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (
 				return
 			end
 			shown = key
+			fill()
 			view:ClearAllChildren()
 			marks:ClearAllChildren()
 			local rarity = if kind then Items.rarity(kind) else nil

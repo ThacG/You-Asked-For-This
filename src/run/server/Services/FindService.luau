@@ -200,7 +200,7 @@ end
 -- With the objective, a teammate or a bag of the task nobody fits through, so it never replaces the way home.
 -- One terrace up, or two where the lava has the next one already.
 local function uphill(now: Scene, x: number, z: number): (number?, number?)
-	local land, level = now.map.plan.volcano, now.map.folder:GetAttribute("Lava") or Volcano.Low
+	local land, level = now.map.plan.volcano, now.map.folder:GetAttribute("LavaLevel") or Volcano.Low
 	local ux, uz = Volcano.up(land, x, z)
 	while ux and uz and Volcano.floor(Volcano.terrace(uz)) <= level do
 		ux, uz = Volcano.up(land, ux, uz)

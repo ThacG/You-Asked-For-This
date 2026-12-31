@@ -113,7 +113,7 @@ return function(tools: any): { [string]: any }
 		local state: State = now.lava
 		local folder = now.map.folder
 		Volcano.tick(state.clock, now.now)
-		folder:SetAttribute("Lava", Volcano.level(share(state)))
+		folder:SetAttribute("LavaLevel", Volcano.level(share(state)))
 		local k, seconds = Volcano.warning(state.clock, now.now)
 		if k and seconds then
 			folder:SetAttribute("Warn", k)
@@ -457,7 +457,7 @@ return function(tools: any): { [string]: any }
 					prompt.ActionText, prompt.HoldDuration = "Ride up", 0.5
 				end
 			end
-			now.map.folder:SetAttribute("Lava", Volcano.Low)
+			now.map.folder:SetAttribute("LavaLevel", Volcano.Low)
 		end,
 		use = function(now: any, index: number, player: Player)
 			local state: State = now.lava

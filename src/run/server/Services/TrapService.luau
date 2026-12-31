@@ -354,7 +354,7 @@ function TrapService.Step(clock: number)
 	end
 	local list = people()
 	local glued: { [Player]: boolean } = {}
-	local lava = now.map.folder:GetAttribute("Lava") -- the volcano swallows what it reaches
+	local lava = now.map.folder:GetAttribute("LavaLevel") -- the volcano swallows what it reaches
 	for _, trap in now.traps do
 		if trap.state == "Broken" then
 			continue

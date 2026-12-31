@@ -21,6 +21,8 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
+| 1 | Fixes after the third playtest and watching teammates while down | Tested | One player and stand-ins. Waits for Thac to publish the Capsule Run file and play it with somebody. |
+| 1 | Sounds at 8 or more by ear | In progress | Astra makes and rates them through Codex. The new ones then need sound pack 9, which Thac uploads by hand. |
 | 1 | The 12 changes after the first playtest | Tested | One player. See the [handover](HANDOVER.md). Waits for Thac to publish and play. |
 | 1 | Pick a party panel | Blocked | [A, B or C](../ui/PARTY_CONCEPTS.md), Thac chooses |
 | 1 | New lobby concept images | Implemented | Thac chose v4A, the Boss's Desk |

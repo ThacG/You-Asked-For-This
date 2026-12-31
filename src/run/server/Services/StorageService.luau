@@ -188,10 +188,11 @@ local function show(item: Ledger.Item)
 		bodies[item.id]:Destroy()
 		bodies[item.id] = nil
 	end
-	if item.place == "World" then
+	local spot = floor[item.id]
+	if item.place == "World" and spot then
 		local body = make(item)
 		body:SetAttribute("Item", item.id)
-		body:PivotTo(floor[item.id])
+		body:PivotTo(spot)
 		local prompt = Instance.new("ProximityPrompt")
 		prompt.ObjectText, prompt.ActionText =
 			`{title(item)} · {if context and not context.old[item.id] then tostring(item.value) .. " pts" else RunText.money(item.value)}`, if RunConfig.Loot[item.kind].heavy then "Lift" else "Pick up"

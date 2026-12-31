@@ -386,7 +386,7 @@ end
 SmashService.Landed = nil :: ((number, number, number) -> ())? -- set by whoever knows what is under it
 
 function SmashService.Open(x: number, z: number): boolean -- is there a hole in the roof up here?
-	return scene ~= nil and (scene.map.open or scene.open[`{x // TILE},{z // TILE}`] == true)
+	return scene ~= nil and (scene.map.open or scene.open[`{(x + 0) // TILE},{(z + 0) // TILE}`] == true)
 end
 
 -- Opens the roof around this spot, in whole tiles. The sky shines in from now on.

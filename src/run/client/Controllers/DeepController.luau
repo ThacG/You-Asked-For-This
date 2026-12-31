@@ -44,7 +44,7 @@ end
 
 local function hang()
 	local gui = Kit.gui("RunAir", 3)
-	local base = Ui.make("Frame", { Name = "Air", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.57, 0), Size = UDim2.fromOffset(168, 54), BackgroundTransparency = 1 }, gui)
+	local base = Ui.make("Frame", { Name = "Air", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.63, 0), Size = UDim2.fromOffset(168, 54), BackgroundTransparency = 1 }, gui)
 	Kit.fit(gui, base)
 	local plate = Kit.box(base, 0, 0, 168, 54, Kit.WELL, 8)
 	local word = Kit.text(plate, "AIR", 10, 3, 148, 22, 18, Kit.IVORY)

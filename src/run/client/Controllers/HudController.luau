@@ -400,8 +400,9 @@ local function drawCarry(phase: string)
 		items[item.slot] = item
 		any = true
 	end
-	GaitController.Cover(HudController.ShelfOpen)
-	hands.Visible = not HudController.ShelfOpen and (phase == "Contract" or (any and phase == "Vote"))
+	local watching = player:GetAttribute("Watching") ~= nil -- < NAME > lies there then, see SpectateController
+	GaitController.Cover(HudController.ShelfOpen or watching)
+	hands.Visible = not HudController.ShelfOpen and not watching and (phase == "Contract" or (any and phase == "Vote"))
 	hands.Position = UDim2.new(0.5, 0, 1, if phase == "Contract" then -4 else -4 - 163 * (hands:FindFirstChildOfClass("UIScale") or { Scale = 1 } :: any).Scale)
 	local keys = UserInputService.PreferredInput
 	both.Visible = burden ~= nil and phase == "Contract"
@@ -426,7 +427,7 @@ local function drawCarry(phase: string)
 	held.Text = if now then Mutations.rich(RunConfig.Loot[now.kind].name, now.kind, now.m) .. (if loose then key else "") else ""
 	bothName.Text = if burden then RunText.name(burden) else ""
 	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then "DROP G" elseif keys == Enum.PreferredInput.Gamepad then "DROP ▼" else "DROP"
-	dropTouch.base.Visible = loose and not HudController.ShelfOpen and not both.Visible and keys == Enum.PreferredInput.Touch
+	dropTouch.base.Visible = loose and not watching and not HudController.ShelfOpen and not both.Visible and keys == Enum.PreferredInput.Touch
 end
 
 -- Bottom: the control desk with RETURN and GO DEEPER. A lamp over each button for everyone who chose it.
@@ -771,7 +772,7 @@ function HudController.Start()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) -- it listens to the same keys
 	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
-	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands" } do
+	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
 	end
 	State.Notice.OnClientEvent:Connect(notify)

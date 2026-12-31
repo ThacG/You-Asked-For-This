@@ -527,5 +527,26 @@
   "before": [
    8.4
   ]
+ },
+ "screen/Watch": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Prompt_Slots_A.jpg",
+  "faults": [
+   "Tried with stand-ins only, not with two real players, a real phone or a real controller"
+  ],
+  "shots": [
+   "assets/previews/Screen_Watch_Desktop.jpg",
+   "assets/previews/Screen_Watch_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 8.0,
+   "readable": 9.0,
+   "devices": 8.0,
+   "touch": 8.0,
+   "clean": 9.0
+  },
+  "before": []
  }
 }

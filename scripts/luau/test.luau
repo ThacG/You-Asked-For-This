@@ -999,6 +999,18 @@ end)
 later("difficulty", function(test)
 	return test(node(RUN), node(SERVER))
 end)
+later("watch", function(test) -- whom somebody who is down may watch, and that a broken rule never stops the clock
+	stage = { task = {
+		spawn = function(act: any, ...: any): thread
+			local thread = if type(act) == "thread" then act else coroutine.create(act)
+			coroutine.resume(thread, ...)
+			return thread
+		end,
+	} }
+	local guard = load(`{SERVER}/Guard.luau`)
+	stage = nil
+	return test(load(`{RUN}/Watch.luau`), guard)
+end)
 later("objectives", function(test)
 	return test(node(RUN), node(SERVER), load(layout), load(maze))
 end)

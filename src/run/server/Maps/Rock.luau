@@ -12,6 +12,9 @@ local NARROW = 4.6 -- this much stays free on each side of the middle of a passa
 Rock.Water = -0.5 -- its surface, a slab whose edge the shore hides
 local LAKE = { wide = 25, deep = 1.8, shore = 8 } -- ankle deep, and the shore is flat
 local HOLE = 7.5 -- half the width of the hole over the lake
+-- In front of the capsule nothing grows: its whole front has to be seen, and nobody may have to look for the door. The capsule is 37 wide
+-- and 25 high, and its opening in the building is one cell.
+Rock.Front = { x = 0, z = 7, w = 52, d = 14, high = 27 }
 
 type Rect = { x: number, z: number, w: number, d: number }
 export type Clear = { x: number, y: number, z: number, r: number }
@@ -25,6 +28,12 @@ end
 local function smooth(a: number, b: number, x: number): number
 	local t = math.clamp((x - a) / (b - a), 0, 1)
 	return t * t * (3 - 2 * t)
+end
+
+-- Which square of the floor. A number and no text: rounding -0.3 gives "-0", which is not "0", and that once filled half of the middle
+-- column with rock, right in front of the capsule.
+local function cell(x: number, z: number): number
+	return math.round(x / CELL) * 1000 + math.floor(z / CELL)
 end
 
 local function join(a: number, b: number, soft: number): number -- the nearer of two surfaces, with a round corner between them
@@ -46,13 +55,13 @@ end
 function Rock.Build(threshold: CFrame, plan: any, high: number, open: { [string]: number }, clear: { Clear }): Cave
 	Soils.Load("Cavern")
 	local seed = plan.seed % 997 + 0.5
-	local inside: { [string]: boolean } = {}
+	local inside: { [number]: boolean } = {}
 	local x1, x2, z2 = 0, 0, 0
 	for _, room in plan.rooms do
 		local box = room.box
 		for cx = box.x - box.w / 2 + CELL / 2, box.x + box.w / 2, CELL do
 			for cz = box.z - box.d / 2 + CELL / 2, box.z + box.d / 2, CELL do
-				inside[`{math.round(cx / CELL)},{math.floor(cz / CELL)}`] = true
+				inside[cell(cx, cz)] = true
 			end
 		end
 		x1, x2, z2 = math.min(x1, box.x - box.w / 2), math.max(x2, box.x + box.w / 2), math.max(z2, box.z + box.d / 2)
@@ -90,7 +99,8 @@ function Rock.Build(threshold: CFrame, plan: any, high: number, open: { [string]
 		return best
 	end
 	local function roof(x: number, z: number): number
-		return math.clamp(19 + 8 * smooth(3, 19, side(x, z)) + math.noise(x / 17, z / 17, seed) * 5, 18.5, high - 2.4)
+		local usual = math.clamp(19 + 8 * smooth(3, 19, side(x, z)) + math.noise(x / 17, z / 17, seed) * 5, 18.5, high - 2.4)
+		return usual + math.max(0, math.min(Rock.Front.high, high - 2.4) - usual) * (1 - smooth(0, 14, gap(Rock.Front, x, z)))
 	end
 
 	local free = table.create(wide)
@@ -110,7 +120,7 @@ function Rock.Build(threshold: CFrame, plan: any, high: number, open: { [string]
 		end
 		for k = 1, deep do
 			local x, z = at(i, k)
-			local within = inside[`{math.round(x / CELL)},{math.floor(z / CELL)}`]
+			local within = inside[cell(x, z)]
 			local near, room = free[i][k], 0
 			for di = math.max(1, i - 3), math.min(wide, i + 3) do
 				for dk = math.max(1, k - 3), math.min(deep, k + 3) do
@@ -119,7 +129,7 @@ function Rock.Build(threshold: CFrame, plan: any, high: number, open: { [string]
 			end
 			-- How far the rock comes out of the wall: not at all beside a door and in front of the capsule.
 			local most = math.min(6, room - NARROW)
-			local bare = smooth(13, 24, math.sqrt(x * x + z * z))
+			local bare = smooth(1, 13, gap(Rock.Front, x, z))
 			for _, door in doors do
 				bare = math.min(bare, smooth(4, 8.5, math.sqrt((x - door.x) ^ 2 + (z - door.z) ^ 2)))
 			end
@@ -159,7 +169,7 @@ function Rock.Build(threshold: CFrame, plan: any, high: number, open: { [string]
 			for j = 1, tall do
 				local y = from.Y + (j - 0.5) * VOXEL - threshold.Y
 				local out = -8
-				if z < 0.5 and y < 22 then
+				if z < 0.5 and (y < 22 or math.abs(x) < 26) then
 					out = 8
 				elseif within or z < 0.5 then
 					local lump = math.noise(x / 12, y / 10 + seed, z / 12)

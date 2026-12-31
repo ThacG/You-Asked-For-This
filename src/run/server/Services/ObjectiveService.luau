@@ -422,6 +422,9 @@ function ObjectiveService.Sync()
 		burden(now, player)
 		local goals = {}
 		for _, goal in Rules.goals(state, player.UserId) do
+			if goal.label == "Home" then -- nobody is shown the way back
+				continue
+			end
 			local at = where(now, goal.x, if goal.label == "Bench" then 4 else 3, goal.z).Position
 			table.insert(goals, { x = math.round(at.X), y = math.round(at.Y), z = math.round(at.Z), l = goal.label })
 		end

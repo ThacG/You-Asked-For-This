@@ -503,7 +503,7 @@ local TONES = { Kit.MINT, Kit.YELLOW, Color3.fromHex("FF6A5A") }
 
 local function hang(): Meter
 	local gui = Kit.gui("RunCeiling", 4)
-	local base = Ui.make("Frame", { Name = "Ceiling", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.57, 0), Size = UDim2.fromOffset(168, 62), BackgroundTransparency = 1 }, gui)
+	local base = Ui.make("Frame", { Name = "Ceiling", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.63, 0), Size = UDim2.fromOffset(168, 62), BackgroundTransparency = 1 }, gui)
 	Kit.fit(gui, base)
 	local plate = Kit.box(base, 0, 0, 168, 62, Kit.WELL, 8)
 	local edge = Ui.make("UIStroke", { Color = Kit.MINT, Thickness = 2.5 }, plate)

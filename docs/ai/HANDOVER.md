@@ -13,7 +13,22 @@ Codex and Claude Code alternate on this repository. When one reaches its usage l
 
 Update the section below before stopping and after each milestone, since a limit can arrive without warning. Record what is verified, what is only assumed, the next step, anything waiting on Thac or Mint, and local files outside Git. Leave uncommitted work described here. Name the agent in the commit trailer. Never record keys, tokens or session IDs.
 
-## Latest session · 1 January 2027 · Claude Code
+## Latest session · 1 January 2027, early morning · Claude Code
+
+**Thac's list after the third playtest, played live with Aki. Done and in the release file, waiting for Thac to publish the capsule run.** The lobby did not change.
+
+| Point | State |
+| --- | --- |
+| Rock or walls in front of the capsule | Fixed in Maps/Rock.luau. The text key `-0` filled half of the middle of every cavern. All 21 places checked with several seeds, no door blocked |
+| LEAVE did nothing, the clock stood at 0 | Each rule now runs through src/run/server/Guard.luau, so one error cannot stop the round. Played: LEAVE, going deeper, time out aboard and outside. **The exact error was never found.** If it comes back, the server log names the rule, so look there first |
+| No marker for the capsule | Done. The column of light and the HOME signs outdoors are still there |
+| Watching a teammate while down | SpectateController on the client, Watch.luau for the rules, `watch` in RunDirector. Rated 8.4. Tried with stand-ins on desktop and phone size, **not with two real players** |
+| Dropping an item on a full slot | Fixed in Drag.luau, Hardware.luau and ShelfController. Pockets, cargo and locker tried with a real mouse |
+| Sounds at 8 or more | Astra goes on by itself, see `loop.sh` below |
+
+A two-player test needs `ExecuteMultiplayerTestAsync(1, "none")`, the second argument is required now. With Thac's own Studio open only 3.1 GB stayed free after the first player, so it was stopped.
+
+## Before that · 1 January 2027 · Claude Code
 
 **Thac's list after the second playtest. Published by Thac on 1 January 2027 at 03:15**, checked in the online places: lobby version 18, capsule run version 8. Old servers were restarted and the five gift products are on sale.
 
@@ -32,7 +47,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Trap:** the loading screen is called Common in ReplicatedFirst in both places. A pack that calls it something else runs both.
 
-## Before that · 31 December 2026 · Claude Code
+## The holiday run · 31 December 2026 · Claude Code
 
 **The holiday run is finished and stopped, on Thac's word.** Do not go on with new words or places unless Thac says so. The [holiday run](../plans/HOLIDAY_RUN.md) has the list, the state of each point and the log. Everything is on the branch feature/doubleg-development-pipeline.
 

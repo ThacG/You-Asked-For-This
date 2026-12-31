@@ -55,7 +55,7 @@ The `claude` command is not on PATH. The VS Code extension bundles it. After a p
 - Local `rbxasset://` meshes and images live in a version-specific Studio folder and show only on this computer.
 - Closing a place gives that Studio a new ID. Save first to avoid a prompt.
 - Several Studios, Blender and a video recording can exhaust memory. If a tool reports an allocation failure, close what you started before retrying.
-- **Multiplayer tests:** each simulated player needs about 2 GB of RAM and so does the server. Thac's page file now grows by itself. Judge by free RAM, because free virtual memory looks nearly empty while the page file grows. A test with 2 players left 6 GB of RAM free. Start tests with `StudioTestService:ExecuteMultiplayerTestAsync(1)` and add players one at a time.
+- **Multiplayer tests:** each simulated player needs about 2 GB of RAM and so does the server. Thac's page file now grows by itself. Judge by free RAM, because free virtual memory looks nearly empty while the page file grows. A test with 2 players left 6 GB of RAM free. Start tests with `StudioTestService:ExecuteMultiplayerTestAsync(1, "none")` and add players one at a time.
 - Several places can be open together. List instances and pass the studio ID on every call. The ID changes a few seconds after a place closes.
 - With a phone simulated, a click by instance path misses. Click the middle of the button plus the safe area on the left and top, and check with InputBegan where it landed.
 - To test the camera in a small room, ask the Popper module inside PlayerModule where it would put the camera. Setting the camera from a script fights the player camera and gives false results.

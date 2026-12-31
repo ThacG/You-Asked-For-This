@@ -25,3 +25,10 @@ For whoever adds a target, a monster, a problem or a place, person or agent. One
 - Pair every danger with a warning people can see and hear. Flashes fade softly and are weaker with reduced motion.
 - Names of characters and brands that belong to somebody else may be understood as a word (`meant` in Blanks), but they are never printed and never copied.
 - Test with `sh scripts/luau/test.sh`, then look at it in Studio beside a player.
+
+## Traps found the hard way
+
+- **Never use a rounded number as a text key.** `math.round(-0.3)` prints as `-0`, which is another key than `0`. That filled half of the middle of every cavern with rock, from the door of the capsule on. Use a whole number as the key, such as `cell` in [Rock.luau](../src/run/server/Maps/Rock.luau), or add 0 first.
+- **Nothing solid in front of the capsule.** Keep the width of the door free for the whole first room, in every place and for several seeds.
+- **The name of a problem is also an attribute on the map folder.** A place must not use the same name for something of its own. The volcano's level is called `LavaLevel`, because `Lava` is the problem.
+- **Everything the round does each step goes through `Guard.run`** in [Guard.luau](../src/run/server/Guard.luau). A rule that fails is reported once by its name, and the clock, the doors and LEAVE go on.

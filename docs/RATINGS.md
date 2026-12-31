@@ -20,7 +20,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Places](#places) | 22 | 8.5 | 22 | 0 | 0 |
 | [Characters](#characters) | 73 | 8.3 | 73 | 0 | 0 |
 | [Models](#models) | 996 | 8.1 | 752 | 0 | 0 |
-| [Screens](#screens) | 19 | 8.8 | 19 | 0 | 0 |
+| [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 228 | 7.7 | 126 | 21 | 0 |
@@ -645,6 +645,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | ---: | --- | --- | --- |
 | **8** | Crew Up | clear and funny, in the old green frame. Drawn before the new screens. | first look |
 | **8.4** | Gift Page | the left page is empty below a single result | gate |
+| **8.4** | Watch | Tried with stand-ins only, not with two real players, a real phone or a real controller | gate |
 | **8.6** | Invite | touches the top edge on a flat window, controller only checked in code | gate |
 | **8.6** | Party | tabs without the small line below the word, controller only checked in code | gate |
 | **8.7** | Boards | a cut row under the list shows it scrolls, controller only checked in code | gate |

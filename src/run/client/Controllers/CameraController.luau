@@ -19,6 +19,7 @@ local Ui = require(Client:WaitForChild("Ui"))
 local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
 
 local CameraController = {}
+CameraController.Watched = nil :: Model? -- the teammate somebody who is down looks at, set by SpectateController
 local VIEW = RunConfig.View
 
 -- Is there something to press on the screen? The form only counts once everybody is here and until your own words are handed in, so
@@ -137,7 +138,7 @@ end
 local LOW, HIGH = Vector3.new(-9.9, 0.7, -6), Vector3.new(9.9, 9.4, 6.4)
 
 local function stayInside()
-	local character = Players.LocalPlayer.Character
+	local character = CameraController.Watched or Players.LocalPlayer.Character
 	local head = character and character:FindFirstChild("Head") :: BasePart?
 	local capsule = workspace:FindFirstChild("Capsule")
 	local floor = capsule and capsule:FindFirstChild("Room") and capsule.Room:FindFirstChild("Floor") :: BasePart?
@@ -168,22 +169,28 @@ end
 -- So this looks for such a block between the head and the camera and stays in front of it. In at once, out again slowly.
 local THIN = 0.35 -- how thick the look is, so that the edge of a locker counts too
 local pulled = 0 -- how far the camera is moved in right now
-local faded = false
+local faded: Model? = nil -- whose body is see-through because the camera is so close
 local ray = RaycastParams.new()
 ray.FilterType, ray.IgnoreWater = Enum.RaycastFilterType.Include, true
 
 local function fade(character: Model, clear: number)
+	if faded and faded ~= character then -- the camera has gone on to somebody else
+		for _, part in faded:QueryDescendants("BasePart") do
+			(part :: BasePart).LocalTransparencyModifier = 0
+		end
+		faded = nil
+	end
 	if clear == 0 and not faded then
 		return
 	end
-	faded = clear > 0
+	faded = if clear > 0 then character else nil
 	for _, part in character:QueryDescendants("BasePart") do
 		(part :: BasePart).LocalTransparencyModifier = clear
 	end
 end
 
 local function clearView(dt: number)
-	local character, camera = Players.LocalPlayer.Character, workspace.CurrentCamera
+	local character, camera = CameraController.Watched or Players.LocalPlayer.Character, workspace.CurrentCamera
 	local head = character and character:FindFirstChild("Head") :: BasePart?
 	local map = workspace:FindFirstChild("ContractMap")
 	if not character or not head or not map or Players.LocalPlayer:GetAttribute("InCinematic") then

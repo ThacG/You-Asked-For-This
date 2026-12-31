@@ -12,6 +12,19 @@ How the game gets from this repository to testers. The lobby and the capsule run
 
 Step 3 decides what people get when they press Play. An agent never does it without a yes from Thac.
 
+## Waiting to be published, 1 January 2027, 04:15
+
+Only the capsule run changed. The lobby that is online stays.
+
+1. Open `assets/.local/Release/New/Capsule Run.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the place `Capsule Run` → overwrite.
+2. Tell the agent. It checks the version and restarts the old servers.
+
+**New:** no rock in front of the capsule, the round always ends when the clock does, LEAVE works after every task, no marker for the capsule, items can be dropped on full slots, and whoever is down watches a teammate.
+
+**Checked in this very file, one player:** the cavern with feeding and the kaiju, LEAVE with the E key, the vote, going deeper, the clock running out aboard and outside. No script errors in the game's own code. The version before is in `assets/.local/Release/old/0101c`.
+
+**Try first, with two people:** go down and watch the other one, switch with the arrows, get carried home.
+
 ## Newest files, 1 January 2027
 
 **Published on 1 January 2027 at 03:15**, lobby version 18 and capsule run version 8. The steps, for the next time: publish both, one right after the other.

@@ -30,6 +30,7 @@ local held: { [Drag.Cell]: any } = {} -- the item in each compartment
 local open: string?
 local pointed: Drag.Cell? -- the compartment under the mouse, or the one a controller stands on
 local openedAt = Vector3.zero
+local moving: { id: number, place: string, slot: number, till: number }? -- just dropped, shown in its new place until the server has answered
 local dragging: () -> boolean, letGo: () -> ()
 local context = Instance.new("InputContext")
 
@@ -58,10 +59,19 @@ local function draw()
 		return
 	end
 	local found: { [string]: any } = {}
+	local dropped = if moving and os.clock() < moving.till then moving else nil
 	for _, place in { "Hand", open } do
 		for _, item in State.items(place) do
-			found[`{place}{item.slot}`] = item
+			local key = `{place}{item.slot}`
+			found[key] = item
+			if dropped and item.id == dropped.id then
+				dropped = { from = key, to = `{dropped.place}{dropped.slot}` } :: any
+			end
 		end
+	end
+	local swap = dropped :: any
+	if swap and swap.from then
+		found[swap.from], found[swap.to] = found[swap.to], found[swap.from]
 	end
 	for _, cell in cells do
 		if cell.place == "Hand" or cell.place == open then
@@ -177,7 +187,16 @@ function ShelfController.Start()
 	end, function(from, to)
 		local item = held[from]
 		if item and open then
+			local mine = { id = item.id, place = to.place, slot = to.slot, till = os.clock() + 0.7 }
+			moving = mine
 			State.ask("Move", item.id, to.place, to.slot)
+			draw()
+			task.delay(0.75, function() -- refused, so it goes back
+				if moving == mine then
+					moving = nil
+					draw()
+				end
+			end)
 		end
 	end)
 
@@ -202,7 +221,10 @@ function ShelfController.Start()
 			set(if open == place then nil else place)
 		end
 	end)
-	State.on({ "Items" }, draw)
+	State.on({ "Items" }, function()
+		moving = nil
+		draw()
+	end)
 	State.on({ "Phase" }, function()
 		local phase = State.get("Phase")
 		if open and (phase == "Ended" or phase == "Write" or phase == "Reveal") then -- something else needs the whole screen

@@ -47,7 +47,7 @@ local function build(i: number): Mark
 	return { base = base, gem = gem, arrow = arrow, words = words, at = nil, text = "" }
 end
 
--- What the server says, and once the thing itself has to come home, where that is.
+-- What the server says. The capsule never gets a marker: finding the way back is part of the job (Thac, 1 January 2027).
 local function read()
 	table.clear(goals)
 	if State.get("Phase") ~= "Contract" then
@@ -61,7 +61,7 @@ local function read()
 	end
 end
 
--- The thing lies somewhere, or somebody has to bring it home. Its model is always there, so its place needs no message.
+-- The thing lies somewhere. Its model is always there, so its place needs no message.
 local function burden(list: { Goal })
 	local sheet, task = State.list("Sheet"), State.list("Task")
 	local target = State.get("Target")
@@ -69,7 +69,6 @@ local function burden(list: { Goal })
 		return
 	end
 	local map = workspace:FindFirstChild("ContractMap")
-	local home = map and map:GetAttribute("Turn")
 	if target == "Floor" or (task and task.stage == "Carry" and target == "Loose") then
 		for _, item in if map then map:GetChildren() else {} do
 			if item:IsA("Model") and item.Name == sheet.spec.target and item:GetAttribute("Creature") and not item:GetAttribute("Fake") and item.PrimaryPart then
@@ -77,11 +76,6 @@ local function burden(list: { Goal })
 				table.insert(list, { x = at.X, y = at.Y + 2, z = at.Z, l = if Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Ball" then "Ball" else "Target" })
 				return
 			end
-		end
-	elseif typeof(home) == "CFrame" and ((target == "Carried" and me:GetAttribute("Carrying") == sheet.spec.target) or target == "Aboard") then
-		local mate = State.me()
-		if not (mate and mate.aboard) then
-			table.insert(list, { x = home.X, y = home.Y + 4, z = home.Z, l = "Home" })
 		end
 	end
 end
@@ -92,7 +86,7 @@ local function draw(dt: number)
 	local root = character and character.PrimaryPart
 	local list = table.clone(goals)
 	burden(list)
-	local hidden = not root or camera.CameraType == Enum.CameraType.Scriptable or me:GetAttribute("Sheltered") == true
+	local hidden = not root or camera.CameraType == Enum.CameraType.Scriptable or me:GetAttribute("Sheltered") == true or me:GetAttribute("Watching") ~= nil
 	if hidden then
 		table.clear(list)
 	end

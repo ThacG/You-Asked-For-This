@@ -7,8 +7,10 @@ What is true in the game today, on one page. The numbers come from the code, and
 1. One to four players board a capsule. The mouse stays locked until everybody is ready.
 2. The crew fills in a contract in 20 seconds: a thing, a place, a monster and a problem. Words the game does not know become the closest thing it has.
 3. Head office picks a random task for the thing: catch, photograph, rescue, feed, round up, assemble, deliver, guard, wake up, replace, find the real one, throw a party or make a rainbow. The pinata of a party has to be bonked until it bursts, and then every sweet that rolled out counts, picked up by walking over it. A rainbow has two ends far apart, and both have to be lit at once: an end stays lit while somebody stands there and a little longer, for one person alone long enough to run to the other.
-4. Finish the task and be back in the capsule before the doors shut.
+4. Finish the task and be back in the capsule before the doors shut. Nothing on the screen points to the capsule: finding the way back is part of the job. Outdoors its column of light and the HOME signs still help.
 5. Vote: go home with everything, or go deeper.
+
+Whoever is down watches the others. The bar at the bottom shows whose eyes they follow, and its arrows (or A and D, or the shoulder buttons) switch to somebody else. When the one they watch goes down too, it moves on by itself. Carried home, they get their own view back.
 
 ## Going deeper
 

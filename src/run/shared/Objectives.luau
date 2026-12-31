@@ -82,7 +82,7 @@ Objectives.List = {
 } :: { [string]: Row }
 
 -- Names on the labels of what stands around for a task.
-Objectives.Labels = { Snack = "FAVOURITE SNACK", Copy = "SMALL ONE", Box = "BOX", Bench = "WORKBENCH", Parcel = "PARCEL", Desk = "SIGN HERE", Clock = "ALARM CLOCK", Stand = "CARDBOARD COPY", Look = "REAL OR FAKE?", Walker = "SAY HELLO", Mouth = "HUNGRY", Post = "AT WORK", Home = "CAPSULE", Target = "PICK IT UP", Ball = "KICK IT HOME", Model = "SEEN HERE", Pinata = "PINATA", Sweet = "SWEET", End = "RAINBOW END" } :: { [string]: string }
+Objectives.Labels = { Snack = "FAVOURITE SNACK", Copy = "SMALL ONE", Box = "BOX", Bench = "WORKBENCH", Parcel = "PARCEL", Desk = "SIGN HERE", Clock = "ALARM CLOCK", Stand = "CARDBOARD COPY", Look = "REAL OR FAKE?", Walker = "SAY HELLO", Mouth = "HUNGRY", Post = "AT WORK", Target = "PICK IT UP", Ball = "KICK IT HOME", Model = "SEEN HERE", Pinata = "PINATA", Sweet = "SWEET", End = "RAINBOW END" } :: { [string]: string }
 -- What a prompt says you do.
 Objectives.Acts = { Snack = "Take", Copy = "Scoop up", Box = "Lift", Bench = "Build", Parcel = "Lift", Desk = "Get a signature", Clock = "Ring", Stand = "Lift", Look = "Check", Walker = "Come along!", Mouth = "Feed", Swap = "Swap", Pinata = "Bonk", Sweet = "Pick up", End = "Light it" } :: { [string]: string }
 

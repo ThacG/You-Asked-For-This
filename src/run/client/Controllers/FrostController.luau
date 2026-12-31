@@ -196,7 +196,7 @@ local function hang(): Screen
 		Ui.make("UIGradient", { Rotation = side[5], Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(1, 1) }) }, frame)
 		rim[i] = frame
 	end
-	local base = Ui.make("Frame", { Name = "Warmth", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.57, 0), Size = UDim2.fromOffset(168, 54), BackgroundTransparency = 1 }, gui)
+	local base = Ui.make("Frame", { Name = "Warmth", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.63, 0), Size = UDim2.fromOffset(168, 54), BackgroundTransparency = 1 }, gui)
 	Kit.fit(gui, base)
 	local plate = Kit.box(base, 0, 0, 168, 54, Kit.WELL, 8)
 	local edge = Ui.make("UIStroke", { Color = Kit.MINT, Thickness = 2.5 }, plate)
