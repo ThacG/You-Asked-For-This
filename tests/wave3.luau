@@ -119,6 +119,14 @@ return function(Layout: any, creatures: any, Blanks: any?): string
 		check("snowman: it catches whoever just stands there with their back to it", #s.hits > 0 and s.hits[1].why == "Snowballed")
 	end
 
+	for seed = 1, 6 do -- a lamp is a shelter, whatever size it has grown to
+		local s, person = chasing("Snowman", seed * 31)
+		s.world.heat = { { x = person.x, z = person.z, wide = Kinds.Snow.warm } }
+		s.mind.grown = Kinds.Snow.most
+		play(s, 20)
+		check(`snowman {seed}: nobody under a lamp is hit`, #s.hits == 0)
+	end
+
 	-- Big capybara ---------------------------------------------------------------------------------------------
 	local lay = 0
 	for seed = 1, 8 do

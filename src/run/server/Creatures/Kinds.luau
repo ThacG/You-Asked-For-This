@@ -221,7 +221,7 @@ Kinds.Strict = { running = 26, grudge = 6, blame = 10 }
 Kinds.Crows = { lasts = 7, near = 40 } -- seconds in the air after a noise, and how close running has to be to scare them up
 -- A snowman. most: how big it gets, as a share. grows, melts: of that share a second. puddle: this small, and it is water for gone seconds.
 -- lamps: how many warm lamps come with it, warm: how far each one reaches.
-Kinds.Snow = { most = 1.7, grows = 0.07, melts = 0.3, puddle = 0.55, gone = 14, lamps = 3, warm = 9 }
+Kinds.Snow = { most = 1.7, grows = 0.07, melts = 1.5, puddle = 0.55, gone = 14, lamps = 3, warm = 9 }
 -- The big capybara. smells: food this close gets it up. short: how far before your goal it lies down. home: never closer to the capsule.
 -- calm: nothing gets excited this close to it. watched: it does not get up with somebody this close.
 Kinds.Loaf = { walk = 7, smells = 60, takes = 4, full = 30, stays = 25, short = 12, home = 30, calm = 15, watched = 22 }

@@ -180,7 +180,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 			elseif where == "Floor" then
 				return `PICK UP THE {target}`, `It is on the floor. No {RunText.name(sheet.spec.target):lower()}, no pay.`
 			elseif where == "Carried" then
-				return `{target} TO THE CAPSULE`, if news then news elseif Players.LocalPlayer:GetAttribute("Carrying") == sheet.spec.target then (if sheet.spec.target == "Balloon" then "Jump high, fall slowly, and let nothing hit you." else "It is heavy, and everything can hear it.") else "Cover whoever carries it."
+				return `{target} TO THE CAPSULE`, if news then news elseif Players.LocalPlayer:GetAttribute("Carrying") == sheet.spec.target then (if sheet.spec.target == "Balloon" then "Jump high, fall slowly. One hit pops it." else "It is heavy, and everything can hear it.") else "Cover whoever carries it."
 			elseif State.get("Soon") then
 				return "DOORS CLOSING", if me and me.aboard then "You are aboard" else "Run to the capsule!"
 			end
