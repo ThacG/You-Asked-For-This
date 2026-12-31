@@ -376,6 +376,13 @@ SUITES["places-volcano"] = function()
 	return load("tests/places.luau")({ "Volcano" }, load(field).of, load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
 end
 
+SUITES["finds-moon"] = function()
+	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { "Moon" })
+end
+SUITES["places-moon"] = function()
+	return load("tests/places.luau")({ "Moon" }, load(field).of, load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
+end
+
 for _, name in { "ceiling", "jobs", "lock", "nerve", "tools", "treasures", "trouble" } do
 	SUITES[name] = function()
 		return load(`tests/{name}.luau`)(node(RUN), node(SERVER), load(layout), load(maze))

@@ -13,6 +13,7 @@
 --   lake      a frozen lake in the middle with a village and a station around it, see Frozen
 --   candy     a chocolate river from the factory to the landing, with two bridges, jellies and caramel, see Candy
 --   corn      the zones called Corn and Maze grow it, see Corn, and a tractor is parked somewhere
+--   moon      low gravity, silence and footprints, see Lunar and shared/Moon
 --   volcano   four terraces down to a lake of lava, with streams and ramps, see Crater and shared/Volcano
 --   edge      what the land ends in: dunes that rise all around, rocks on some stretches of them, and foot, what lies along the rest.
 --             rocks: how much of the edge they take. reach: how far they go out
@@ -27,7 +28,7 @@ export type Land = {
 	rest: string, -- the zone that takes whatever is left over
 	spread: { { kind: string, count: number, least: number, apart: number, square: boolean? } }, -- what the place is about, evenly over all of it
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
-	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, candy: boolean?, fair: boolean?, town: boolean?, corn: boolean?, volcano: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
+	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, candy: boolean?, fair: boolean?, town: boolean?, corn: boolean?, volcano: boolean?, moon: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
 	lamp: string?, -- the colour of windows and lanterns, where it is night
 }
@@ -322,6 +323,29 @@ Lands.List = {
 		litter = { Pebbles = 3, VolcanoFern = 1 }, thick = 3, dense = { 1.9, 1.1 },
 		edge = { "BasaltColumns" }, foot = { "BlackBoulder", "ObsidianSpike", "AshTree" }, rocks = 0.8, reach = 18,
 		ground = { swell = 0, long = 100, ripple = 0, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
+	-- Grey dust that remembers feet, and a rocket that has not left yet.
+	Moon = {
+		id = "Moon", moon = true, lamp = "FFD9A0", wide = 8, deep = 8, bites = { 3, 6 }, landmark = "Rocket", rest = "Plain",
+		houses = { "BaseDome" }, homes = { 2, 2 }, spread = {},
+		zones = {
+			Entrance = { name = "LANDING PAD", w = 3, h = 1, count = { 1, 1 }, fill = 0.3, clutter = { StrapCrate = 1, LandingLamp = 1 } },
+			Rocket = { name = "THE FREIGHT ROCKET", w = 2, h = 2, count = { 1, 1 }, fill = 0.2, sets = { { { "FreightRocket", 0, 0, 180 } } }, clutter = { StrapCrate = 1 } },
+			Base = { name = "MOON BASE", w = 2, h = 2, count = { 1, 1 }, fill = 0.4, sets = { { { "GlassTunnel", 0, 0, 0 }, { "AirLock", 0, -19, 0 }, { "StrapCrate", 20, 6, 0 }, { "OxygenTank", -20, 8, 0 } } }, clutter = { LandingLamp = 1, OxygenTank = 1 } },
+			Solar = { name = "SOLAR FIELD", w = 2, h = 1, count = { 1, 1 }, fill = 0, sets = { { { "SolarPanel", -27, 0, 0 }, { "SolarPanel", -9, 0, 0 }, { "SolarPanel", 9, 0, 0 }, { "SolarPanel", 27, 0, 0 } } } },
+			Radar = { name = "RADAR DISH", w = 1, h = 1, count = { 1, 1 }, fill = 0, sets = { { { "RadarDish", 0, 0, 0 } } } },
+			Drill = { name = "DRILL SITE", w = 1, h = 1, count = { 1, 1 }, fill = 0, sets = { { { "MoonDrill", 0, 0, 0 }, { "StrapCrate", 13, 8, 0 }, { "OxygenTank", -13, -8, 0 } } } },
+			Crystal = { name = "CRYSTAL CRATER", w = 2, h = 2, count = { 1, 1 }, fill = 0.3, sets = { { { "CraterRim", 0, 22, 180 }, { "CraterRim", 0, -22, 0 }, { "MoonCrystals", 0, 0, 0 } } }, clutter = { MoonCrystals = 1 } },
+			Lander = { name = "THE FIRST VISITOR", w = 2, h = 1, count = { 1, 1 }, fill = 0.4, sets = { { { "LunarLander", -16, 0, 0 }, { "BlankFlag", 16, -4, 0 } } } },
+			Garage = { name = "ROVER GARAGE", w = 1, h = 1, count = { 1, 1 }, fill = 0 },
+			Office = { name = "BRANCH OFFICE", w = 2, h = 2, count = { 1, 1 }, fill = 0.2, sets = { { { "BaseDome", 0, 0, 0 } } }, clutter = { StrapCrate = 1, LandingLamp = 1 } },
+			Plain = { name = "DARK PLAIN", w = 1, h = 1, count = { 0, 0 } },
+		},
+		cover = { MoonRockA = 3, MoonRockB = 4, CraterRim = 3 },
+		clutter = { MoonRockB = 2, OxygenTank = 1, StrapCrate = 2, LandingLamp = 1, MoonCrystals = 0.5 },
+		litter = { Pebbles = 1 }, thick = 4, dense = { 2, 1.1 },
+		edge = { "MoonRockA" }, foot = { "MoonRockB", "MoonRockB", "MoonCrystals" }, rocks = 0.6, reach = 20,
+		ground = { swell = 1.2, long = 90, ripple = 0.03, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
 } :: { [string]: Land }
 

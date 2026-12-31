@@ -87,6 +87,14 @@ Weather.Places = {
 		sky = "Desert", lean = 60,
 		drone = "RoomDesert", loud = 0.4,
 	},
+	-- Black sky and a hard white sun: no air, so no haze and no clouds. The big blue planet is drawn by MoonController.
+	Moon = {
+		day = look("50546E", "7C809C", 2.4, 14.5, 0, 0, "101018", "08080E", 0, 0, "FFFFFF"),
+		dusk = look("3A3E58", "585C7A", 1.5, 16.4, 0, 0, "101018", "08080E", 0, 0, "FFFFFF"),
+		dark = look("12131E", "1A1C2A", 0.12, 0.2, 0, 0, "08080E", "040408", 0, 0, "101018"),
+		sky = "", lean = 40,
+		drone = "RoomStation", loud = 0.25,
+	},
 	-- A clear polar night: deep blue, a big moon on the snow. Moon and northern lights are painted in vfx/PolarSky, and the clock puts the sun where that moon is.
 	Arctic = {
 		day = look("46567E", "6E8CC4", 1.1, 15.7, 0.26, 1.2, "3E5E92", "182A4C", 0, 0, "3C5478", 0),

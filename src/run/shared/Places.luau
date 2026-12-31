@@ -41,6 +41,8 @@ Places.List = {
 	Arctic = { only = "Cold", least = 10, rest = 1, loud = 260, hold = 600 },
 	-- The lava climbs with the clock. The numbers are in shared/Volcano. least: pumps, barrels and the lift together.
 	Volcano = { only = "Lava", least = 6, rest = 1, loud = 260, hold = 4 },
+	-- Low gravity, silence outside, footprints, a rover and meteors. The numbers are in shared/Moon.
+	Moon = { only = "Prints", least = 0 },
 } :: { [string]: Place }
 
 -- How high the sea stands, 0 to 1. since: seconds after it began to rise.

@@ -53,6 +53,7 @@ local MOODS = {
 	Circus = { day = light("4A3850", "1A0E20", 55, 280), dusk = light("2A2032", "0D0712", 38, 200), drone = "RoomCircus", loud = 0.3 }, -- coloured bulbs and an organ far away
 	Candyland = { day = light("9A7A78", "E0A890", 90, 520), dusk = light("6A4A62", "A86C78", 60, 320), drone = "RoomCircus", loud = 0.25 }, -- a golden evening
 	Volcano = { day = light("5A3A36", "2A120C", 60, 320), dusk = light("3A2424", "1A0A08", 40, 230), drone = "RoomDesert", loud = 0.35 }, -- ash and a red glow
+	Moon = { day = light("3C4056", "05060C", 90, 480), dusk = light("262A3E", "030408", 55, 300), drone = "RoomStation", loud = 0.2 }, -- grey under a black sky
 	Arctic = { day = light("3A4C74", "0C1630", 60, 300), dusk = light("22304E", "080E20", 42, 220), drone = "RoomForest", loud = 0.3 }, -- blue night, warm windows
 	Castle = { day = light("364056", "0E1424", 55, 280), dusk = light("20273A", "080C16", 38, 200), drone = "RoomCastle", loud = 0.35 }, -- blue stone and orange fire
 	Forest = { day = light("33454C", "0C171B", 50, 260), dusk = light("1C272D", "060C0F", 34, 190), drone = "RoomForest", loud = 0.35 }, -- moonlight and paper lanterns

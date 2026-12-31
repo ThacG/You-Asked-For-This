@@ -49,6 +49,9 @@ Soils.List = {
 	AshGround = { slot = 60, base = Enum.Material.Basalt, variant = "AshGround", plain = Enum.Material.Basalt, color = "5A4C4A", tint = "FFFFFF" },
 	BasaltStep = { slot = 61, base = Enum.Material.Slate, variant = "BasaltStep", plain = Enum.Material.Slate, color = "7A6A66", tint = "FFFFFF" },
 	CinderTrack = { slot = 62, base = Enum.Material.Pebble, variant = "CinderTrack", plain = Enum.Material.Ground, color = "8A6450", tint = "FFFFFF" },
+	MoonDust = { slot = 28, base = Enum.Material.Sand, variant = "MoonDust", plain = Enum.Material.Sand, color = "B6B5BC", tint = "FFFFFF" },
+	MoonDark = { slot = 29, base = Enum.Material.Ground, variant = "MoonDark", plain = Enum.Material.Ground, color = "6E6D77", tint = "FFFFFF" },
+	MoonTrack = { slot = 30, base = Enum.Material.Pebble, variant = "MoonTrack", plain = Enum.Material.Ground, color = "9A99A3", tint = "FFFFFF" },
 } :: { [string]: Soil }
 
 -- Which soil lies where. rest: everywhere else. zones: by the kind of room. path: the worn way from the capsule to the safe buildings.
@@ -66,6 +69,7 @@ Soils.Land = {
 	City = { rest = "Courtyard", zones = { Entrance = "TownSquare", Fountain = "TownSquare", Cinema = "TownSquare" }, path = "TownSquare", edge = "Courtyard" }, -- the streets are parts, see Maps/Streets
 	Cavern = { rest = "CaveRock", zones = { Flow = "Flowstone" }, path = "Stream", edge = "CaveRock" }, -- walls and roof, see Maps/Rock
 	Volcano = { rest = "AshGround", zones = { Steps = "BasaltStep", Heads = "BasaltStep", Pumps = "CinderTrack", Rails = "CinderTrack", Entrance = "CinderTrack" }, path = "CinderTrack", edge = "AshGround", bare = true },
+	Moon = { rest = "MoonDust", zones = { Plain = "MoonDark", Crystal = "MoonDark", Garage = "MoonTrack", Entrance = "MoonTrack" }, path = "MoonTrack", edge = "MoonDark", bare = true },
 } :: { [string]: { rest: string, zones: { [string]: string }, path: string, edge: string, water: string?, bare: boolean? } }
 
 function Soils.Load(land: string)
