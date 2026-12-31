@@ -266,6 +266,9 @@ SUITES["giant-sizes"] = function()
 	return load("tests/giant.luau")(load(layout), load(maze), load(creatures.Giant), "sizes")
 end
 
+SUITES.hotel = function()
+	return load("tests/hotel.luau")(load("src/run/shared/Lift.luau"), load("src/run/shared/Guests.luau"))
+end
 SUITES.goose = function()
 	return load("tests/goose.luau")(load(layout), creatures)
 end
