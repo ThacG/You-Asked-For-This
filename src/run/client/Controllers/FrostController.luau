@@ -116,7 +116,7 @@ local function basket(part: Instance)
 	look()
 end
 
--- Northern lights: soft upright curtains between two points high up, or reaching down to the ground for the end of them.
+-- A soft upright curtain of light. The ones in the sky are painted, see vfx/PolarSky.
 local function curtain(from: Vector3, to: Vector3, wide: number, color: Color3, clear: number, parent: Instance)
 	local low, high = Instance.new("Attachment"), Instance.new("Attachment")
 	low.Parent, high.Parent = workspace.Terrain, workspace.Terrain
@@ -131,15 +131,6 @@ local function curtain(from: Vector3, to: Vector3, wide: number, color: Color3, 
 	keep(high)
 	keep(beam)
 	table.insert(lights, { beam = beam, phase = #lights * 1.7 })
-end
-
-local function sky(folder: Instance)
-	local middle = folder:GetAttribute("Middle") :: CFrame
-	for i = 1, if Obey.look().particles < 1 then 5 else 9 do
-		local along = (i - 5) * 62
-		local from = middle * Vector3.new(along, 150 + i % 3 * 18, 230 - math.abs(i - 5) * 16)
-		curtain(from, from + Vector3.new(i % 2 * 30 - 15, 110, 0), 56, if i % 3 == 0 then VIOLET else GREEN, 0.86, workspace)
-	end
 end
 
 -- The end of the northern lights comes down to the ground.
@@ -235,7 +226,6 @@ local function enter(new: Instance)
 	end
 	leave()
 	map, last = new, 100
-	sky(new)
 	for tag, meet in { ArcticIce = ice, PlaceGadget = basket, Find = find } :: { [string]: (Instance) -> () } do
 		table.insert(links, CollectionService:GetInstanceAddedSignal(tag):Connect(meet))
 		for _, item in CollectionService:GetTagged(tag) do

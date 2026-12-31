@@ -33,8 +33,10 @@ local TIDY = 0.34 -- solid cores stay this far inside the walls of a model, deep
 local ROUND = 0.8 -- and this far from its corners, which are never sharp
 local FILMS = { "MONDAY, PART 2", "THE LONG MEETING", "INBOX OF DOOM", "LUNCH: THE MOVIE", "STAPLER: ORIGINS" } -- what the cinema shows
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
+local HOLLOW = { BigIgloo = true } -- round inside, so its square boxes would stand in the room
 local PORCHES = { BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1 } :: { [string]: number } -- safe buildings whose door is further out
 local ICE, DARK = Color3.fromHex("BFE3F2"), Color3.fromHex("123450")
+local SHELF = Color3.fromHex("E8F0F6")
 
 local function ease(share: number): number
 	local t = math.clamp(share, 0, 1)
@@ -250,7 +252,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		for i, solid in row.solids or {} do
 			local size = Vector3.new(solid[4], solid[5], solid[6])
 			-- Walls of a building stay visible inside the walls of the model, because the camera only stops at what it can see.
-			local wall = whole and solid[3] <= PORCH + 1
+			local wall = whole and solid[3] <= PORCH + 1 and not HOLLOW[kind]
 			if wall and ready and plan.town then -- thin walls and a floor somebody stands on
 				size -= Vector3.new(math.min(TIDY, size.X * 0.15), math.min(TIDY, size.Y * 0.15), math.min(TIDY, size.Z * 0.15)) * 2
 			elseif wall and ready then
@@ -326,6 +328,19 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			slab:SetAttribute("Cell", index)
 			CollectionService:AddTag(slab, "ArcticIce") -- clients draw the web and the hole, see FrostController
 			ice[index] = slab
+		end
+		-- The ground sinks a little before it reaches the water, so a shelf of snow lies under the whole shore.
+		for j = -1, lake.n do
+			for i = -1, lake.n do
+				local x, z = lake.x + (i + 0.5) * lake.cell, lake.z + (j + 0.5) * lake.cell
+				local wet = false
+				for step = 0, 8 do
+					wet = wet or Cold.cell(lake, x + (step % 3 - 1) * lake.cell, z + (step // 3 - 1) * lake.cell) ~= nil
+				end
+				if wet and not Cold.cell(lake, x, z) then
+					block(shell, "Shore", Vector3.new(lake.cell, 2.4, lake.cell), threshold * CFrame.new(-x, FEET - 1.32, z), SHELF, { Material = Enum.Material.Snow, CastShadow = false })
+				end
+			end
 		end
 	end
 
