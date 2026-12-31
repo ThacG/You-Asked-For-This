@@ -601,6 +601,7 @@ function ContractService.Load(newSheet: any)
 		end
 		CurseService.Load(map, sheet.monster, Random.new(sheet.seed + 77))
 		ShiftService.Load(map, sheet.seed)
+		map.depth = sheet.depth
 		PlaceService.Load(map, sheet.spec.location, sheet.seed, RunConfig.depth(sheet.depth).reward)
 		PyramidService.Load(map, sheet.seed, RunConfig.depth(sheet.depth).reward)
 		FindService.Load(map, sheet)
@@ -975,6 +976,11 @@ end
 -- What the crew earned on top of the pay, as a share of it. Ask before the map is gone.
 function ContractService.Bonus(): number
 	return SurpriseService.Bonus()
+end
+
+-- What the crew owes, taken out of the pay: the hotel's minibar. Ask before the map is gone.
+function ContractService.Bill(): number
+	return PlaceService.Bill()
 end
 
 function ContractService.Ending(): (boolean, string?)

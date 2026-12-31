@@ -57,6 +57,9 @@ function Smash.new(plan: any, layout: any, seed: number): State
 	return { plan = plan, layout = layout, broken = {}, watched = {}, random = Random.new(seed), walls = table.clone(plan.walls), fixed = #plan.walls, breached = false, pits = {} }
 end
 
+-- Never breaks, whatever hits it: the hotel's lift.
+Smash.Never = { LiftDoor = true } :: { [string]: boolean }
+
 function Smash.class(state: State, index: number): Class
 	return Smash.Class[state.plan.things[index].kind] or "Firm"
 end
@@ -399,7 +402,7 @@ function Smash.hit(state: State, index: number, dx: number, dz: number, charge: 
 
 	local function hurt(i: number, wayX: number, wayZ: number, wait: number, link: number)
 		local thing, class = state.plan.things[i], Smash.class(state, i)
-		if state.broken[i] or (class == "Fixed" and strong < Smash.need(thing.kind)) then
+		if state.broken[i] or Smash.Never[thing.kind] or (class == "Fixed" and strong < Smash.need(thing.kind)) then
 			return
 		end
 		gone(state, i, class)
@@ -455,7 +458,7 @@ function Smash.grab(state: State, mind: any, toX: number, toZ: number, reach: nu
 	local best, close = nil :: number?, reach
 	for i, thing in state.plan.things do
 		local gap = math.sqrt(math.max(0, math.abs(mind.x - thing.x) - thing.w / 2) ^ 2 + math.max(0, math.abs(mind.z - thing.z) - thing.d / 2) ^ 2)
-		if gap < close and not state.broken[i] and Smash.class(state, i) ~= "Fixed" and math.max(thing.w, thing.d) <= 12 and math.sqrt(thing.x ^ 2 + thing.z ^ 2) > Smash.Keep then
+		if gap < close and not state.broken[i] and Smash.class(state, i) ~= "Fixed" and not Smash.Never[thing.kind] and math.max(thing.w, thing.d) <= 12 and math.sqrt(thing.x ^ 2 + thing.z ^ 2) > Smash.Keep then
 			best, close = i, gap
 		end
 	end
@@ -483,7 +486,7 @@ function Smash.ram(state: State, mind: any, floor: any, x: number, z: number, bo
 	for _, index in Smash.touching(state, cellX, cellZ, body) do
 		local class = Smash.class(state, index)
 		local weight = Smash.Weight[class]
-		if state.broken[index] or (weight > 0 and (not charge or power < 2)) or (class == "Fixed" and power < Smash.need(state.plan.things[index].kind)) then
+		if state.broken[index] or Smash.Never[state.plan.things[index].kind] or (weight > 0 and (not charge or power < 2)) or (class == "Fixed" and power < Smash.need(state.plan.things[index].kind)) then
 			continue
 		elseif class == "Fixed" and power == 2 then -- a small rock takes all it has
 			spend(1)

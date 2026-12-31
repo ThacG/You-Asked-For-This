@@ -110,7 +110,7 @@ local function fixtures(now: Scene): { Fixture }
 	end
 	local function look(folder: Instance)
 		for _, item in folder:GetChildren() do
-			if item:IsA("Folder") and item.Name ~= "Thing" and item.Name ~= "Corn" and item.Name ~= "Can" then
+			if item:IsA("Folder") and item.Name ~= "Thing" and item.Name ~= "Corn" and item.Name ~= "Can" and item.Name ~= "Lift" then
 				look(item)
 			elseif item:IsA("BasePart") and item.Name ~= "Floor" and item.Name ~= "Roof" and item.Name ~= "Ceiling" and item.Name ~= "Lid" and item.Name ~= "MapBoard" and item.Name ~= "Food" then
 				for _, inner in item:GetChildren() do -- a skirting board stays when only the next piece of its wall goes
@@ -124,7 +124,7 @@ local function fixtures(now: Scene): { Fixture }
 		end
 	end
 	for _, item in now.map.folder:GetChildren() do
-		if item:IsA("Folder") and item.Name ~= "Corn" and item.Name ~= "Can" then
+		if item:IsA("Folder") and item.Name ~= "Corn" and item.Name ~= "Can" and item.Name ~= "Lift" then
 			look(item)
 		end
 	end
@@ -242,6 +242,11 @@ end
 
 local function breach(now: Scene, breaches: { Smash.Breach }, x: number, z: number)
 	local list = if #breaches > 0 then fixtures(now) else {}
+	-- The hotel's chandelier: something broke a wall of the room it hangs in.
+	local hall = now.whale and now.whale.hall
+	if hall and #breaches > 0 and math.abs(x - hall.x) < hall.w / 2 + 6 and math.abs(z - hall.z) < hall.d / 2 + 6 then
+		task.defer(SmashService.Whale)
+	end
 	for _, one in breaches do
 		if one.home then
 			collapse(now, one.home, x, z)
@@ -342,7 +347,7 @@ function SmashService.Whale(landed: ((x: number, z: number, reach: number) -> ()
 		if scene ~= now then
 			return
 		end
-		shatter(now, { home = whale.home, kind = "HangingWhale", x = whale.x, z = whale.z, w = 22, d = 38 })
+		shatter(now, { home = whale.home, kind = whale.kind or "HangingWhale", x = whale.x, z = whale.z, w = whale.w or 22, d = whale.d or 38 })
 		SmashService.Crush(whale.x, whale.z, 13, 3)
 		if SmashService.Noise then
 			SmashService.Noise(now.map.place(Vector3.new(whale.x, 1, whale.z)).Position, 150)

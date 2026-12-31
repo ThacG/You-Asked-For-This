@@ -633,11 +633,11 @@ function StorageService.Lures(all: boolean?): { { id: number, meat: boolean, pos
 end
 
 -- Everything that lies about, for whoever collects it.
-function StorageService.Lying(): { { id: number, position: Vector3 } }
+function StorageService.Lying(): { { id: number, position: Vector3, heavy: boolean } }
 	local list = {}
 	for _, item in ledger.items do
 		if item.place == "World" and floor[item.id] and floor[item.id].Y > -400 then
-			table.insert(list, { id = item.id, position = floor[item.id].Position })
+			table.insert(list, { id = item.id, position = floor[item.id].Position, heavy = RunConfig.Loot[item.kind] ~= nil and RunConfig.Loot[item.kind].heavy == true })
 		end
 	end
 	return list

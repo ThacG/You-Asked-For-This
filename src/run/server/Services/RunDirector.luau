@@ -377,6 +377,7 @@ local function close(result: string)
 	local before = current.pot
 	Run.settleContract(current, result, forced, clock(), (CarryService.Share(left) + bonus) * Depth.Factor())
 	if result ~= "wiped" then
+		current.pot = math.max(before, current.pot - ContractService.Bill()) -- the minibar is paid out of this pay, never out of older savings
 		current.pot += Depth.Settle(current.pot - before)
 	end
 	if result == "won" and bonus > 0 then

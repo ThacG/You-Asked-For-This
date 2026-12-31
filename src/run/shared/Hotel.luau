@@ -15,7 +15,7 @@ Hotel.Cabins = {
 } :: { [string]: Cabin }
 
 Hotel.Forward = 5 -- the brass lift stands this far in front of the middle of the stairs
-Hotel.Ahead = 6.5 -- a hunter this far in front of the gate has its nose in the lift and rides along
+Hotel.Ahead = 10 -- a hunter this far in front of the gate has its nose in the lift and rides along
 Hotel.Fits = 3.5 -- the widest hunter (to each side) that gets in at all
 Hotel.Gallery = 12 -- how high the gallery is
 Hotel.Rest = 2 -- seconds between two presses of the same button
