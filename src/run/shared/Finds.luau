@@ -27,6 +27,8 @@ Finds.Acts = {
 	Hush = { action = "Ask for silence", hold = 1, uses = 2, rest = 45, lasts = 20, sight = 0.4, near = 20 }, -- hunters notice only this much
 	Lift = { near = 16, wide = 11, high = 7 }, -- nobody presses anything: whoever stands in it floats a little, see FarmController
 	Landmark = { near = 0 }, -- somebody else runs it
+	Thaw = { near = 20, fire = 18, lasts = 25 }, -- a lit basket beside it melts the ice, see FindService
+	Aurora = { near = 20, reach = 9 }, -- whoever stands in it stays warm for the rest of the contract
 } :: { [string]: { [string]: any } }
 
 local function find(id: string, place: string, percent: number, act: string, name: string, tip: string, more: { [string]: any }?): Find
@@ -70,6 +72,8 @@ Finds.List = {
 	find("GoldenEgg", "Farm", 15, "Chest", "THE GOLDEN EGG", "The hen has asked for a pay rise.", { main = "ChickenCoop", set = { "HayBale", "SupplySacks", "HayBale" }, rank = 4, gifts = 2 }),
 	find("CropCircle", "Farm", 8, "Lift", "CROP CIRCLE", "It hums. Stand in it and look over the corn."),
 	find("FirstPayslip", "Graveyard", 1, "Dig", "FIRST WAGES", "Buried by our very first employee.", { rank = 5, gifts = 3 }),
+	find("MammothIce", "Arctic", 15, "Thaw", "MAMMOTH ON ICE", "Somebody forgot to defrost a delivery.", { main = "MammothBlock", set = { "SnowBrazier" }, rank = 5, gifts = 1 }),
+	find("AuroraEnd", "Arctic", 6, "Aurora", "END OF THE LIGHTS", "Stand in it and the cold looks away."),
 } :: { Find }
 
 -- What is not in Furniture: the pieces of the shop and of the offices, as wide, deep and high as there.

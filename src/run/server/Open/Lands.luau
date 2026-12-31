@@ -9,6 +9,7 @@
 --   houses    safe rooms, each a real building of one square with one narrow door
 --   town      streets and blocks instead of zones, see Town
 --   walled    a ring wall with a gate and a moat in front of it. The zone called Bank is what lies outside, the rest is inside
+--   lake      a frozen lake in the middle with a village and a station around it, see Frozen
 --   corn      the zones called Corn and Maze grow it, see Corn, and a tractor is parked somewhere
 --   edge      what the land ends in: dunes that rise all around, rocks on some stretches of them, and foot, what lies along the rest.
 --             rocks: how much of the edge they take. reach: how far they go out
@@ -23,7 +24,7 @@ export type Land = {
 	rest: string, -- the zone that takes whatever is left over
 	spread: { { kind: string, count: number, least: number, apart: number, square: boolean? } }, -- what the place is about, evenly over all of it
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
-	rows: number?, stream: boolean?, walled: boolean?, town: boolean?, corn: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
+	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, town: boolean?, corn: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
 	lamp: string?, -- the colour of windows and lanterns, where it is night
 }
@@ -212,6 +213,32 @@ Lands.List = {
 		litter = {}, thick = 0, dense = { 1.4, 0.6 },
 		edge = { "TownEdgeA", "TownEdgeB" }, foot = {}, rocks = 1, reach = 17,
 		ground = { swell = 0, long = 110, ripple = 0, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
+	-- A quiet night under northern lights. It wants you to stop moving. See Frozen for where the zones go.
+	Arctic = {
+		id = "Arctic", lake = true, lamp = "FFC36A", wide = 9, deep = 8, bites = { 3, 5 }, landmark = "Station", rest = "Snowfield",
+		houses = { "BigIgloo" }, homes = { 2, 2 },
+		spread = {
+			{ kind = "StripedPole", count = 8, least = 4, apart = 50 }, { kind = "RopeFence", count = 8, least = 4, apart = 34 },
+			{ kind = "IceBerg", count = 3, least = 1, apart = 80 }, { kind = "RadioMast", count = 1, least = 1, apart = 60 },
+		},
+		zones = {
+			Entrance = { name = "BASE CAMP PARKING", w = 3, h = 1, count = { 1, 1 }, fill = 0.4, cover = { SnowRock = 1 }, clutter = { ParcelStack = 1, FurSledge = 1 } },
+			Lake = { name = "THE FROZEN LAKE", w = 3, h = 3, count = { 1, 1 }, fill = 0, sets = { { { "IceHut", -28, -28, 0 }, { "IceFloe", 28, 30, 20 }, { "IceFloe", 30, -22, -35 } } } },
+			Village = { name = "IGLOO VILLAGE", w = 1, h = 2, count = { 1, 1 }, fill = 0.2, sets = { { { "CampRing", 0, 0, 0 }, { "FurSledge", 0, -32, 0 }, { "StripedPole", 4, 33, 0 } } }, clutter = { SnowRock = 1, FurSledge = 1 } },
+			Station = { name = "RESEARCH STATION", w = 2, h = 2, count = { 1, 1 }, fill = 0.2, sets = { { { "PolarStation", 0, 0, 0 } } }, cover = { SnowRock = 1 }, clutter = { ParcelStack = 1, StripedPole = 1 } },
+			Workshop = { name = "PARCEL WORKSHOP", w = 2, h = 2, count = { 1, 1 }, fill = 0.3, sets = { { { "ParcelCabin", 0, 0, 0 }, { "ParcelBelt", 29, 8, 0 }, { "ParcelStack", -29, 10, 0 }, { "StripedPole", -27, -20, 0 } } }, clutter = { ParcelStack = 1 } },
+			Yard = { name = "SNOWCAT YARD", w = 2, h = 1, count = { 1, 1 }, fill = 0.4, sets = { { { "SnowCat", 0, 0, 90 }, { "ParcelStack", 22, 6, 0 }, { "FurSledge", -22, -4, 90 } } }, clutter = { ParcelStack = 1 } },
+			Wood = { name = "THE FIR WOOD", w = 2, h = 2, count = { 1, 1 }, fill = 1.3, cover = { SnowFir = 5, FestiveFir = 1 }, clutter = { SnowRock = 1 } },
+			Cliffs = { name = "ICE CLIFFS", w = 2, h = 1, count = { 0, 1 }, fill = 0.6, sets = { { { "IceCliff", 0, 0, 0 } } }, cover = { SnowRock = 1, IceBerg = 1 }, clutter = { SnowRock = 1 } },
+			Grove = { name = "SNOWY GROVE", w = 1, h = 1, count = { 2, 3 }, cover = { SnowFir = 1 }, clutter = { SnowRock = 1 } },
+			Snowfield = { name = "SNOWFIELD", w = 1, h = 1, count = { 0, 0 } },
+		},
+		cover = { SnowRock = 4, SnowFir = 4, ParcelStack = 1 },
+		clutter = { SnowRock = 2, ParcelStack = 2, RopeFence = 1, FurSledge = 1, StripedPole = 1 },
+		litter = { Pebbles = 1 }, thick = 1, dense = { 1.6, 1.1 },
+		edge = { "IceCliff", "IceBerg" }, foot = { "SnowRock", "SnowFir", "SnowRock" }, rows = 2, rocks = 0.6, reach = 18,
+		ground = { swell = 1, long = 100, ripple = 0.05, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
 } :: { [string]: Land }
 

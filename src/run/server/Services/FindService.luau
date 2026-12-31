@@ -25,7 +25,7 @@ FindService.Target = nil :: (() -> Vector3?)? -- set by ContractService: where t
 
 type Item = {
 	row: Finds.Find, act: { [string]: any }, at: any, part: BasePart, prompt: ProximityPrompt?, home: Instance?, stand: CFrame,
-	used: number, readyAt: number, met: boolean, gone: boolean, had: { [number]: boolean },
+	used: number, readyAt: number, met: boolean, gone: boolean, had: { [number]: boolean }, warm: number?,
 }
 type Scene = { map: any, ctx: any, reward: number, random: Random, items: { Item }, lookAt: number, seeUntil: number, hushUntil: number, hush: number }
 local scene: Scene?
@@ -157,6 +157,32 @@ function acts.Hush(now, item)
 	everybody("FindHush")
 end
 
+-- The ice has melted: what the mammoth carried, and it walks off. Clients move the parts called Mammoth.
+function acts.Thaw(now, item)
+	if item.used > 0 then
+		return
+	end
+	item.part:SetAttribute("Thawed", workspace:GetServerTimeNow())
+	for _, part in if item.home then item.home:GetDescendants() else {} do
+		if part:IsA("BasePart") and part.Name ~= "Mammoth" then
+			part.Transparency, part.CanCollide, part.CanQuery, part.CastShadow = 1, false, false, false
+		end
+	end
+	acts.Chest(now, item)
+	everybody("MammothThawed")
+end
+
+-- Whether a lit fire basket burns close enough.
+local function thawing(item: Item): boolean
+	local clock = workspace:GetServerTimeNow()
+	for _, part in CollectionService:GetTagged("PlaceGadget") do
+		if part:IsA("BasePart") and (part:GetAttribute("Burns") or 0) > clock and (part.Position - item.part.Position).Magnitude <= item.act.fire then
+			return true
+		end
+	end
+	return false
+end
+
 -- Where everything is, for as long as it lasts. Sent, because far away models do not exist on every client.
 local function reveal(now: Scene)
 	local list = {}
@@ -249,6 +275,22 @@ function FindService.Step(clock: number)
 				acts.Chest(now, item) -- and everything rolls out
 			else
 				close(item)
+			end
+		end
+		if not item.gone and item.row.act == "Thaw" and thawing(item) then
+			item.warm = (item.warm or 0) + BEAT
+			item.part:SetAttribute("Thawing", item.warm / item.act.lasts)
+			if item.warm >= item.act.lasts then
+				acts.Thaw(now, item)
+			end
+		end
+		if item.row.act == "Aurora" then
+			for _, player in Players:GetPlayers() do
+				local root = Body.root(player)
+				if root and not player:GetAttribute("Warmed") and Vector3.new(root.Position.X - item.part.Position.X, 0, root.Position.Z - item.part.Position.Z).Magnitude <= item.act.reach then
+					player:SetAttribute("Warmed", true)
+					StateService.Tell(player, "AuroraWarm")
+				end
 			end
 		end
 		if not item.gone and item.prompt and not item.prompt.Enabled and clock >= item.readyAt then

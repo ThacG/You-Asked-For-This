@@ -29,7 +29,7 @@ return function(run: any, server: any, shop: any, maze: any, part: { string }?):
 			check(Finds.Acts[row.act], `{row.id} does nothing`)
 			check(row.chance == 1 or (row.chance >= 0.01 and row.chance <= 0.25), `{row.id} has an odd chance`)
 			check(Finds.chance(row, 1) == row.chance and Finds.chance(row, 999) == row.most and row.most <= math.max(0.4, row.chance), `{row.id} grows too much`)
-			check(row.built or row.act == "Dig" or row.act == "Lift" or row.main, `{row.id} has no piece`)
+			check(row.built or row.act == "Dig" or row.act == "Lift" or row.act == "Aurora" or row.main, `{row.id} has no piece`)
 			check(row.act ~= "Hush" or Places.List[row.place].only ~= "Dig", `{row.id}: a storm already changes what hunters see`)
 			local open = Lands.List[row.place] ~= nil
 			for _, kind in { row.main or "Pillar", table.unpack(row.set or {}) } do
@@ -68,7 +68,7 @@ return function(run: any, server: any, shop: any, maze: any, part: { string }?):
 		for _, depth in { 1, 6 } do
 			local seen, both = {}, 0
 			for seed = 1, SEEDS do
-				for _, place in { "Desert", "Mansion", "Beach", "Station", "Graveyard", "Castle", "Supermarket", "Backrooms", "Hospital", "Prison", "Forest", "Museum", "Circus", "Cavern", "Farm" } do
+				for _, place in { "Desert", "Mansion", "Beach", "Station", "Graveyard", "Castle", "Supermarket", "Backrooms", "Hospital", "Prison", "Forest", "Museum", "Circus", "Cavern", "Farm", "Arctic" } do
 					local list = Finds.roll(place, depth, seed)
 					for _, id in list do
 						seen[id] = (seen[id] or 0) + 1
@@ -211,7 +211,7 @@ return function(run: any, server: any, shop: any, maze: any, part: { string }?):
 							stands += if not plan.corn.down[b] and gap < 15 ^ 2 then 1 else 0
 						end
 						check(one.thing == nil and foot[at(one.x, one.z)] and lies >= 4 and stands == 0, `{what}: no circle`)
-					elseif row.act == "Dig" then
+					elseif row.act == "Dig" or row.act == "Aurora" then
 						check(one.thing == nil and foot[at(one.x, one.z)], `{what}: something stands on it`)
 					else
 						local thing = plan.things[one.thing]

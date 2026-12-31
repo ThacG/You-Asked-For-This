@@ -50,6 +50,7 @@ local MOODS = {
 	Beach = { day = light("3A5262", "123044", 70, 330), dusk = light("22333F", "0A1C28", 46, 230), drone = "RoomBeach", loud = 0.35 }, -- a warm night by the sea
 	Museum = { day = light("5E564F", "15110F", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMuseum", loud = 0.3 }, -- closed for the night, only the show cases are lit
 	Circus = { day = light("4A3850", "1A0E20", 55, 280), dusk = light("2A2032", "0D0712", 38, 200), drone = "RoomCircus", loud = 0.3 }, -- coloured bulbs and an organ far away
+	Arctic = { day = light("3A4C74", "0C1630", 60, 300), dusk = light("22304E", "080E20", 42, 220), drone = "RoomForest", loud = 0.3 }, -- blue night, warm windows
 	Castle = { day = light("364056", "0E1424", 55, 280), dusk = light("20273A", "080C16", 38, 200), drone = "RoomCastle", loud = 0.35 }, -- blue stone and orange fire
 	Forest = { day = light("33454C", "0C171B", 50, 260), dusk = light("1C272D", "060C0F", 34, 190), drone = "RoomForest", loud = 0.35 }, -- moonlight and paper lanterns
 	Cavern = { day = light("5A4A42", "1A1210", 60, 330), dusk = light("342A2E", "0C0908", 40, 230), drone = "RoomCavern", loud = 0.35 }, -- lamps on brown stone, and mint where the mushrooms grow

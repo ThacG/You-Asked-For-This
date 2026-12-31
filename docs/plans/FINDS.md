@@ -22,6 +22,7 @@ Some maps have something that others do not. A row in `src/run/shared/Finds.luau
 | Museum | NewArrivals, QuietRoom | 10%, 15% | Chest, hunters notice less |
 | Circus | CrystalBall, LionLullaby | 20%, 8% | Shows everything, hunters notice less |
 | Castle | RoyalSavings, SecretStair | 5%, 8% | Chest, way home |
+| Arctic | MammothIce, AuroraEnd | 15%, 6% | A lit fire basket thaws the mammoth and it leaves a treasure, stay warm all job |
 | Cavern, later | CavernHoard | 20% | Chest |
 | Graveyard, later | UnderTheOak, FirstPayslip | 5%, 1% | Buried |
 | Farm, later | GoldenEgg, CropCircle | 15%, 8% | Chest, lifts you above the corn |

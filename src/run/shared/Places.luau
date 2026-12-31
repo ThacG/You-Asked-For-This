@@ -33,6 +33,8 @@ Places.List = {
 	Farm = { only = "Tractor", least = 3, hold = 0.5, loud = 400 },
 	-- Catapults that throw loot to the capsule, and a gate that falls shut. open: seconds until it does. warn: how long it creaks first. stun: studs around it
 	Castle = { only = "Siege", least = 6, open = { 45, 75 }, warn = 3, stun = 6, wade = 0.7, flight = 2.8, high = 46, rest = 3, loud = 60, near = 9, far = 15, wide = 9 },
+	-- It wants you to stop moving. The numbers of the cold and the ice are in shared/Cold. least: fire baskets. loud: the horn of the snowcat
+	Arctic = { only = "Cold", least = 10, rest = 1, loud = 260, hold = 600 },
 } :: { [string]: Place }
 
 -- How high the sea stands, 0 to 1. since: seconds after it began to rise.

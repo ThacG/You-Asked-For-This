@@ -16,7 +16,7 @@ Pulling.Loot = {
 	SupermarketLoud = true, SupermarketHeavy = true, SupermarketTreasure = true, BackroomsLoud = true, BackroomsHeavy = true, BackroomsTreasure = true,
 	PrisonLoud = true, PrisonTreasure = true, MansionLoud = true, StationRoll = true, StationHeavy = true, SchoolTreasure = true, HospitalTreasure = true,
 	LavaLamp = true, Suggestions = true, SupermarketGlow = true, CityRoll = true, CityLoud = true, CityHeavy = true, CircusLoud = true, DesertLoud = true,
-	CastleRoll = true, CastleLoud = true, CastleHeavy = true, CastleGlow = true, CastleTreasure = true, FarmLoud = true, GraveyardLoud = true,
+	CastleRoll = true, CastleLoud = true, CastleHeavy = true, CastleGlow = true, CastleTreasure = true, ArcticLoud = true, FarmLoud = true, GraveyardLoud = true,
 } :: { [string]: boolean }
 
 -- Light furniture of the plain shop, which is not in the Furniture list.

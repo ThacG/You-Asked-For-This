@@ -14,7 +14,7 @@ local Props = {}
 export type Piece = { part: BasePart, at: CFrame }
 export type Prop = { pieces: { Piece }, scale: number }
 
-local SETS = { "CreaturePieces", "BeachPieces", "MuseumPieces", "CastlePieces", "CavernPieces", "GraveyardPieces", "FarmPieces", "KeepPieces" } -- where loose models may be
+local SETS = { "CreaturePieces", "BeachPieces", "MuseumPieces", "CastlePieces", "CavernPieces", "GraveyardPieces", "FarmPieces", "KeepPieces", "ArcticPieces" } -- where loose models may be
 local folder: Folder?
 local function home(): Folder
 	local art = folder or Instance.new("Folder")

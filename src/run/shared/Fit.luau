@@ -30,6 +30,7 @@ Fit.Rows = {
 		Beach = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Museum = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Circus = { high = 12, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
+		Arctic = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Castle = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Cavern = { high = 14, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		-- Under the open sky. The lamp is the sun, and what is too big for a building walks about at full size.

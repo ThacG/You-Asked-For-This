@@ -63,6 +63,14 @@ Weather.Places = {
 		sky = "Harvest", lean = 30, moon = 16,
 		drone = "RoomForest", loud = 0.3, -- until it has a sound of its own
 	},
+	-- A clear polar night: deep blue, a big moon on the snow. The northern lights are drawn by FrostController.
+	Arctic = {
+		day = look("4A5A80", "7C96C8", 3.2, 1.6, 0.28, 1.4, "3E5E92", "182A4C", 0.15, 0, "3C5478", 0.2),
+		dusk = look("3A4A70", "5C78AC", 2.4, 1.9, 0.34, 1.8, "2E4C7E", "122040", 0.2, 0, "2E4468", 0.1),
+		dark = look("10141F", "161E30", 0.12, 0.2, 0.42, 1.4, "1A2640", "080C18", 0, 0, "18203A"),
+		lean = 62, moon = 18,
+		drone = "RoomForest", loud = 0.3, -- until it has a sound of its own
+	},
 	-- Sunset behind the keep: violet above, orange below, and fire in every basket.
 	Castle = {
 		day = look("5C4E62", "8A748C", 2.7, 17.2, 0.25, 1.3, "E0987C", "7A4C6A", 0.3, 0, "FFE4D0", 0.02),

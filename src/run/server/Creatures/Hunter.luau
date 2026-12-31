@@ -108,6 +108,12 @@ end
 
 local function go(mind: Mind, world: World, to: Grid.Point, pace: number)
 	local path: { Grid.Point } = if free(mind) then { outside(to) } else Grid.path(world.floor, mind, outside(to)) or {}
+	for i = 1, #path - 1 do -- a corner of the way may not lie at the door either
+		local aside = outside(path[i])
+		if aside ~= path[i] and Grid.open(world.floor, aside.x, aside.z) then
+			path[i] = aside
+		end
+	end
 	local before: Grid.Point = mind
 	for i = 1, #path do -- round the capsule, never past its door
 		local next = path[i]

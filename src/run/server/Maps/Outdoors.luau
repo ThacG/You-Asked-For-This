@@ -4,6 +4,7 @@
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Cold = require(ReplicatedStorage.Run.Cold)
 local Field = require(script.Parent.Parent.Open.Field)
 local Floor = require(script.Parent.Parent.Floor)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
@@ -32,6 +33,8 @@ local TIDY = 0.34 -- solid cores stay this far inside the walls of a model, deep
 local ROUND = 0.8 -- and this far from its corners, which are never sharp
 local FILMS = { "MONDAY, PART 2", "THE LONG MEETING", "INBOX OF DOOM", "LUNCH: THE MOVIE", "STAPLER: ORIGINS" } -- what the cinema shows
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
+local PORCHES = { BigIgloo = 15 } :: { [string]: number } -- safe buildings whose door is further out
+local ICE, DARK = Color3.fromHex("BFE3F2"), Color3.fromHex("123450")
 
 local function ease(share: number): number
 	local t = math.clamp(share, 0, 1)
@@ -109,6 +112,10 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 				if math.abs(under.X) < 6 and under.Z > 0 and under.Z < 41 then
 					top = math.min(top, tomb.Y - 0.6) -- the floor in front of the pyramid's door lies on this
 				end
+			end
+			local lake = plan.lake
+			if lake and Cold.cell(lake, x - 2, z - 2) and Cold.cell(lake, x + 2, z - 2) and Cold.cell(lake, x - 2, z + 2) and Cold.cell(lake, x + 2, z + 2) then
+				top -= 5 -- the water under the ice
 			end
 			local name = soil.rest
 			local wobble = math.noise(x / 17, z / 17, 3.5) * 5
@@ -307,6 +314,21 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		Streets.Build(shell, threshold, FEET, plan.town, random, block)
 	end
 
+	-- The ice of the lake, one slab for every square that can give way, and the dark water under it. ArcticActs opens and closes them.
+	local ice: { [number]: BasePart } = {}
+	local lake = plan.lake
+	if lake then
+		local slabs = group("Ice")
+		block(shell, "Deep", Vector3.new(lake.n * lake.cell, 0.4, lake.n * lake.cell), threshold * CFrame.new(-(lake.x + lake.n * lake.cell / 2), FEET - 2.6, lake.z + lake.n * lake.cell / 2), DARK, { CanCollide = false, CanQuery = false, CastShadow = false, Reflectance = 0.1 })
+		for index in lake.mask do
+			local x, z = Cold.centre(lake, index)
+			local slab = block(slabs, "IceSlab", Vector3.new(lake.cell, 1, lake.cell), threshold * CFrame.new(-x, FEET - 0.46, z), ICE, { Material = Enum.Material.Ice, Transparency = 0.12, CastShadow = false })
+			slab:SetAttribute("Cell", index)
+			CollectionService:AddTag(slab, "ArcticIce") -- clients draw the web and the hole, see FrostController
+			ice[index] = slab
+		end
+	end
+
 	-- The border. Rocks on some stretches of it, small things along the others, and the dunes behind them. Nobody gets past it.
 	local corners: { [string]: { any } } = {}
 	local seen: { { any } } = {}
@@ -447,6 +469,12 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		if tomb and one.kind == "Pyramid" then
 			room = Tomb.Build(home, tomb, below, plan.seed)
 		end
+		if one.kind == "PolarStation" then -- the warm room between its stilts says so, as every safe door does
+			for _, side in { -1, 1 } do
+				block(home, "Frame", Vector3.new(0.3, DOOR, 1.3), front * CFrame.new(side * 2.86, DOOR / 2, 12.2), FRAME, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
+			end
+			block(home, "Frame", Vector3.new(6, 0.3, 1.3), front * CFrame.new(0, DOOR - 0.15, 12.2), FRAME, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
+		end
 		local glow = Furniture.Glows[one.kind]
 		if glow and one.kind ~= "CampfireRing" then
 			local shine = Instance.new("PointLight")
@@ -539,7 +567,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			continue
 		end
 		local door = Town.Doors[one.kind]
-		local slide, porch = if door then door.side else 0, if door then door.out else PORCH
+		local slide, porch = if door then door.side else 0, if door then door.out else PORCHES[one.kind] or PORCH
 		for _, side in { -1, 1 } do
 			block(home, "Frame", Vector3.new(0.3, DOOR, 1.3), at * CFrame.new(slide + side * 2.86, DOOR / 2, porch), FRAME, glow)
 			local bulb = block(home, "Bulb", Vector3.new(0.8, 0.8, 0.8), at * CFrame.new(side * 9, 9.4, -2), Color3.fromHex("FFD08A"), { Material = Enum.Material.Neon, Shape = Enum.PartType.Ball, Transparency = if door then 1 else 0, CanCollide = false, CanQuery = false, CastShadow = false }) -- the houses of the town have lamps of their own
@@ -660,7 +688,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = 12,
-		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters, flatten = flatten, gate = gate,
+		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters, flatten = flatten, gate = gate, ice = ice,
 	}
 end
 

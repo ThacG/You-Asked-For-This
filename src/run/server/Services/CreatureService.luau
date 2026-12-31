@@ -500,6 +500,32 @@ function CreatureService.Trip(x: number, z: number, radius: number, seconds: num
 	return any
 end
 
+-- One that Hunters() gave lands somewhere else, and lies there for a while: out of the lake and onto the snow.
+function CreatureService.Dunk(hunter: any, x: number, z: number, seconds: number)
+	if not scene then
+		return
+	end
+	local mind, floor = hunter.mind, hunter.world.floor
+	local id = Grid.nearest(floor, x, z)
+	if not id then
+		return
+	end
+	local at = Grid.at(floor, id)
+	Brain.stop(mind)
+	mind.tripped = true -- whoever is in its belly gets out
+	letGo(scene, hunter)
+	mind.x, mind.z, mind.until_ = at.x, at.z, scene.now + seconds
+	Brain.become(mind, scene.now, if mind.kind then "Rest" else "Stunned")
+end
+
+-- Where the thing to catch is, while nobody has it.
+function CreatureService.Loose(): (number?, number?)
+	if scene and not scene.caught then
+		return scene.prey.mind.x, scene.prey.mind.z
+	end
+	return nil, nil
+end
+
 function CreatureService.First(): any
 	return scene and scene.hunters[1]
 end
@@ -602,7 +628,10 @@ function CreatureService.Hunters(): { any }
 	local list = {}
 	for _, hunter in if scene then scene.hunters else {} do
 		local row = hunter.mind.kind
-		table.insert(list, { x = hunter.mind.x, z = hunter.mind.z, body = if type(row) == "table" then row.body else Dinosaur.Body })
+		local kind = if type(row) == "table" then row else { body = Dinosaur.Body }
+		local mode = hunter.mind.mode
+		table.insert(list, { x = hunter.mind.x, z = hunter.mind.z, body = kind.body, walls = kind.walls, under = kind.under,
+			power = hunter.mind.power or 2, charging = mode == "Chase" or mode == "Charge", hunter = hunter })
 	end
 	return list
 end

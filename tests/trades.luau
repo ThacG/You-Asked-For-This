@@ -142,6 +142,11 @@ return function(run: any, theatre: any, items: any): string
 	here.make("Configuration", "RunState", here.replicated):SetAttribute("Sheet", '{"depth":6,"spec":{"location":"Graveyard","target":"Ghost"},"twists":[]}')
 	Storage.Depth(nil)
 	local some = light[1]
+	for kind in Items.General do -- what belongs to one place stays what it is, so take one of the general ones
+		if Items.rank(kind) == 1 and not Items.Rows[kind].heavy and not T.refuses(kind) then
+			some = kind
+		end
+	end
 	local kept, changed = 0, 0
 	for _ = 1, 400 do
 		local item = Storage.Spawn(some, 10, CF.new(0, 1, 0), nil, true)
