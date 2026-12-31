@@ -288,6 +288,12 @@ SUITES.bonds = function() -- the friendship ribbon and tag
 	return load("tests/bonds.luau")(load(`{RUN}/Bonds.luau`), load(`{RUN}/Problems.luau`), load("src/shared/Contract.lua"), load(`{RUN}/Fit.luau`), load(`{RUN}/Blanks.luau`), load(`{RUN}/RunText.luau`))
 end
 
+for suite, id in { ["wave3-maze"] = "", ["wave3-open"] = "Desert" } :: { [string]: string } do
+	SUITES[suite] = function()
+		return load("tests/wave3.luau")(if id == "" then load(maze) else load(field).of(id), creatures, nil)
+	end
+end
+
 SUITES.ages = function()
 	local texts = {}
 	for path in known do
