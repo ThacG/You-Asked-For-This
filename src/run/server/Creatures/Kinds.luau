@@ -224,6 +224,24 @@ Kinds.List = {
 		body = 3, sight = 50, crouched = 30, view = 180, close = 8, roam = 5, run = 8.5, notice = 1, patience = 1, peace = 1, push = 30, twist = 3,
 		own = "Granny", deaf = true, attack = { way = "Handbag", reach = 7, warn = 1, jaw = 4, rest = 2, why = "Handbagged" },
 	},
+	Crocodile = { -- a log until somebody comes close, see Croc
+		body = 3, sight = 30, crouched = 20, view = 180, close = 6, roam = 4, run = 22, notice = 0, patience = 3, peace = 8, push = 160, twist = 8,
+		count = function(crew, depth)
+			return if crew >= 3 or depth >= 4 then 2 else 1
+		end,
+		own = "Croc", deaf = true, attack = { way = "Snap", reach = 6, warn = 0.45, jaw = 5.5, rest = 1.6, why = "Snapped" },
+	},
+	Santa = {
+		body = 3, sight = 70, crouched = 40, view = 180, close = 8, roam = 9, run = 14, notice = 0.6, patience = 30, peace = 6, push = 90, twist = 6,
+		own = "Santa", deaf = true, attack = { way = "List", reach = 7, warn = 1.5, jaw = 5, rest = 3, why = "Listed" },
+	},
+	Rat = { -- twelve of them, and none of them bites
+		body = 2, sight = 40, crouched = 20, view = 180, close = 6, roam = 11, run = 19, notice = 0.3, patience = 10, peace = 4, push = 140, twist = 14,
+		climbs = true, count = function(_, _)
+			return 12
+		end,
+		own = "Rat", attack = { way = "Nibble", reach = 1, warn = 1, jaw = 1, rest = 1, why = "Nibbled" },
+	},
 } :: { [string]: Kind }
 
 -- What a hit costs. slow: seconds in which you are slower.
@@ -236,6 +254,7 @@ Kinds.Hurts = {
 	Snowballed = { 24, slow = 1.5 }, Loafed = { 0 }, Pawed = { 8 },
 	Crumbed = { 30 }, Laced = { 0 }, Whirled = { 0 }, -- laces cost time, not health
 	Tentacled = { 0 }, Tongued = { 10, slow = 2.5 }, Handbagged = { 6 },
+	Snapped = { 28, slow = 1.5 }, Listed = { 0 }, Nibbled = { 0 },
 } :: { [string]: { [any]: number } }
 Kinds.Slow = 0.6 -- of your usual speed
 Kinds.Frog = { lasts = 7, size = 0.5, legs = 0.9 } -- what a flask turns you into
@@ -275,6 +294,14 @@ Kinds.Tongue = { beat = 1.1, air = 0.5, high = 3, wet = 2, door = 34 }
 -- Grandma. asking: how close she asks, far: how far away counts as walking off, running: studs a second that count as running past.
 -- arm: her pace on an arm. seat: how close to a seat. stool: after this many studs she unfolds her own. patience: times she is ignored.
 Kinds.Granny = { asking = 7, asks = 5, far = 13, running = 18, lost = 22, arm = 10, seat = 5, stool = 60, knits = 60, heals = 25, patience = 3, sulk = 5, door = 34 }
+-- The crocodile. near: closer than this it snaps. quick: seconds on land, then it lies for lies seconds. over: feet higher than this jump over it.
+Kinds.Croc = { near = 6, quick = 3, lies = 6, chases = 24, over = 1.5, door = 34 }
+-- Santa. again: seconds until the same person is looked at again. sack: a thing dropped or thrown this close empties it. keeps: seconds until
+-- a thing falls out by itself, so nothing is gone for good. present: what an empty-handed person gets when the sack is empty.
+Kinds.Santa = { again = 25, sack = 8, keeps = 75, present = 30, door = 34 }
+-- The rats. scatter, loud: a noise this loud or running steps this close send one off. grabs, stash: reach of a paw. pile: what lies this close
+-- to the nest stays. door: nothing is taken this close to the capsule.
+Kinds.Rats = { scatter = 12, loud = 60, running = 18, flees = 20, hides = 4, grabs = 3, stash = 3.5, pile = 7, door = 34, far = 70 }
 Kinds.Still = 4 -- slower than this, and bees think you are a flower
 Kinds.Orb = { pace = 14.6, deeper = 0.5, turn = 1.5, lasts = 5.5, daze = 5 } -- the wizard's ball of magic. daze: how long he is out when it comes back to him
 Kinds.Cage = { half = 0.6, closes = 2.3, room = 5 } -- half: of the gap in the ring, as an angle. room: how much free ground has to be behind the gap

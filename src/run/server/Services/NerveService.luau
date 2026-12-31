@@ -34,6 +34,7 @@ local function state(animal: any): Nerve.State
 end
 
 function Service.Hit(a: any, now: number, source: string?, player: Player?): boolean
+	a.struck = true -- something hit it, whatever it was, see Santa's sack
 	if not ctx or not ctx.live or not ctx.open then
 		return true
 	end

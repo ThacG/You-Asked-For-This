@@ -743,6 +743,37 @@ function StorageService.High(kind: string): number
 	return LootArt.height(kind)
 end
 
+-- What somebody has in their pockets that ok allows, the one in their hand first.
+function StorageService.Pockets(userId: number, ok: (Ledger.Item) -> boolean): { Ledger.Item }
+	local list, player = {}, Players:GetPlayerByUserId(userId)
+	local mine = player and slotOf(player)
+	for number = 1, Ledger.hands(ledger, userId) do
+		local item = Ledger.at(ledger, "Hand", userId, number)
+		if item and ok(item) then
+			table.insert(list, if number == mine then 1 else #list + 1, item)
+		end
+	end
+	return list
+end
+
+-- Like Steal, from any pocket.
+function StorageService.Pick(player: Player, slot: number): (number?, string?)
+	local item = Ledger.drop(ledger, player.UserId, slot)
+	if not item then
+		return nil
+	end
+	floor[item.id] = CFrame.new(0, -500, 0)
+	show(item)
+	publish()
+	return item.id, item.kind
+end
+
+-- Where something lies on the floor. Nil: it is in somebody's hands, or gone.
+function StorageService.At(id: number): Vector3?
+	local item = Ledger.get(ledger, id)
+	return if item and item.place == "World" and floor[id] and floor[id].Y > -400 then floor[id].Position else nil
+end
+
 -- Takes the thing out of somebody's hand. It is nowhere until Return puts it down.
 function StorageService.Steal(player: Player): (number?, string?)
 	local item = Ledger.drop(ledger, player.UserId, slotOf(player))

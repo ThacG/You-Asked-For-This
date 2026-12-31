@@ -81,6 +81,9 @@ Fit.Rows = {
 		Octopus = { high = 5.5, wide = 5, least = 0.6, needs = "Ground", power = 1 },
 		Frog = { high = 4, wide = 4, least = 0.6, needs = "Ground", power = 1 },
 		Grandma = { high = 5.5, wide = 3, least = 0.6, needs = "Ground", power = 0 },
+		Crocodile = { high = 2.5, wide = 4, least = 0.6, needs = "Ground", power = 1 },
+		Santa = { high = 7, wide = 4, least = 0.6, needs = "Ground", power = 1 },
+		Rat = { high = 1.5, wide = 1.5, least = 0.6, needs = "Ground", power = 0 },
 	},
 	Targets = {
 		Chicken = { high = 4.4, wide = 3, least = 0.6, needs = "Ground" },
@@ -197,7 +200,7 @@ function Fit.monster(place: string, id: string, rows: Rows?): Result
 end
 
 -- Who else comes along, deeper down. Only what fits as it is, nobody twice, and no packs: one of those is enough for anybody.
-Fit.Packs = { Zombie = true, Skeleton = true, Bees = true } :: { [string]: boolean }
+Fit.Packs = { Zombie = true, Skeleton = true, Bees = true, Rat = true } :: { [string]: boolean }
 function Fit.company(place: string, monster: string, count: number, seed: number, rows: Rows?): { string }
 	local all = rows or Fit.Rows
 	local pool, list, random = {}, {}, Random.new(seed * 13 + 5)

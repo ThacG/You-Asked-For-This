@@ -186,6 +186,12 @@ RunText.Notices = {
 	HappyBirthday = { "HAPPY BIRTHDAY", "Somebody sings for %s. Monsters hear it.", "warn" },
 	Tentacled = { "IT TOOK IT", "A loud noise beside it gets it back.", "warn" },
 	Tongued = { "SLURP", "Furniture between you stops the tongue.", "danger" },
+	Snapped = { "SNAP", "That was not a log.", "danger" },
+	Listed = { "ON THE LIST", "He is checking it twice.", "info" },
+	Nibbled = { "NIBBLED", "Something ran over your shoe.", "info" },
+	Naughty = { "NAUGHTY LIST", "Santa took it. Hit his sack.", "warn" },
+	Present = { "A PRESENT", "Empty hands are nice hands.", "good" },
+	SackOpen = { "THE SACK BURST", "Everything rolled out.", "good" },
 	Handbagged = { "THE HANDBAG", "She only wanted some company.", "danger" },
 	OnMyArm = { "SUCH A NICE HELPER", "Walk her to any seat.", "good" },
 	Biscuit = { "A BISCUIT", "She sits and knits. You feel better.", "good" },
@@ -492,6 +498,9 @@ RunText.Gnome = { Giggle = { "Hee hee!" }, Rustle = { "rustle..." } }
 RunText.Tornado = { Idle = { "Whoooo." } }
 RunText.Octopus = { Attack = { "YOINK!" }, Startle = { "Too loud!" }, Idle = { "Blub.", "What is in your pocket?" } }
 RunText.Frog = { Attack = { "RIBBIT!" }, Idle = { "Croak.", "Hop." } }
+RunText.Crocodile = { Attack = { "SNAP!" }, Idle = { "...", "Just a log." } }
+RunText.Santa = { Attack = { "Let me look in your bags." }, Idle = { "Ho ho ho.", "Who has been naughty?" } }
+RunText.Rat = { Idle = { "Squeak." } }
 RunText.Grandma = { Ask = { "Give me your arm, dear?" }, Tut = { "Tut. Young people." }, Attack = { "MIND YOUR MANNERS!" }, Idle = { "Lovely weather.", "Where did I put my glasses?" } }
 RunText.Snowman = { Spot = { "SNOW TIME!" }, Attack = { "SNOWBALL!" }, Melt = { "Oh. Puddle." }, Idle = { "Just a snowman.", "Lovely and cold.", "Nothing to see here." } }
 RunText.Loafer = { Idle = { "Mm.", "This is my spot.", "No rush." }, Sniff = { "Snack?" }, Munch = { "Munch. Munch." } }
@@ -571,6 +580,9 @@ RunText.MonsterTips = {
 	Snowman = { "Look at it. It is only a snowman.", "Lead it under a warm lamp. It melts.", "It grows while it rolls. Stop it early.", "Small snow hits a small spot." },
 	Octopus = { "It wants your things, not you.", "A loud noise makes it drop all of them.", "With six things it only watches.", "Walls do not stop its arms." },
 	Frog = { "Puffed cheeks mean the tongue comes.", "Hide behind furniture.", "Step off the line.", "It is twice as fast in water." },
+	Crocodile = { "A log with eyes is no log.", "Stay six steps away.", "Jump over it.", "On land it soon lies down." },
+	Santa = { "He takes from the fullest bags.", "Empty hands get a present.", "Drop something beside his sack.", "A tool hit empties it too." },
+	Rat = { "They carry loot to their nest.", "Run, and they scatter.", "Follow one to find the pile.", "A torch scares them in the dark." },
 	Grandma = { "Hold E and give her your arm.", "Walk her to a seat. She pays in biscuits.", "Do not run past her.", "Three times ignored: the handbag." },
 	Gingerbread = { "A line on the floor? Step off it sideways.", "It cannot turn while it runs.", "Make it hit a wall. It falls to crumbs.", "Wet floor makes it slow." },
 	Gnome = { "Turn round. It runs when you look at it.", "It goes for your shoelaces from behind.", "A friend holds E to untie you.", "Alone, you are free after 6 seconds." },

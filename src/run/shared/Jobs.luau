@@ -55,6 +55,9 @@ Jobs.Snacks = {
 	Octopus = "Fish cracker",
 	Frog = "Gummy fly",
 	Grandma = "Ball of wool",
+	Crocodile = "Rubber duck",
+	Santa = "Mince pie",
+	Rat = "Cheese rind",
 } :: { [string]: string }
 function Jobs.count(id: string, crew: number): number
 	if id == "Inventory" then
