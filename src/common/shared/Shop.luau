@@ -15,6 +15,7 @@ export type Item = {
 	color: string?, color2: string?, words: string?, -- looks: hex colours, and what a title says
 	needs: { stat: string, at: number }?, -- a record that has to be reached first
 	pass: string?, -- free for as long as somebody has this pass
+	earned: string?, -- never for sale: it comes with a level ("Level") or with the index ("Index"). Show it only to those who own it.
 }
 export type Pack = { run: string, items: { [string]: number } }
 export type Order = { pass: string, to: number?, state: string, at: number } -- a paid gift: "open", "sent", or "credit" when it was kept
@@ -72,7 +73,7 @@ Shop.Perks = {
 Shop.Waiting = {
 	Compass = true, -- needs an arrow on the screen
 	SpareTool = true, -- the tools are switched off, see DepthOn in RunConfig
-	MugBoss = true, MugDuck = true, BobbleBoss = true, BobbleDuck = true, LavaLamp = true, DeskPlant = true, PosterDuck = true, PosterCalm = true, CuckooClock = true, -- need a model
+	MugBoss = true, MugDuck = true, BobbleBoss = true, BobbleDuck = true, LavaLamp = true, DeskPlant = true, PosterDuck = true, PosterCalm = true, CuckooClock = true, FilingCabinet = true, -- need a model
 } :: { [string]: boolean }
 
 local function gear(id: string, name: string, text: string, perk: string, price: { number }, by: { number }, levels: { string }): Item
@@ -86,6 +87,12 @@ local function title(id: string, words: string, text: string, price: number, col
 end
 local function look(section: string, slot: string, id: string, name: string, text: string, price: number, color: string?, color2: string?): Item
 	return { id = id, section = section, name = name, text = text, price = { price }, slot = slot, color = color, color2 = color2 }
+end
+local function prize(from: string, slot: string, id: string, name: string, text: string, color: string?, color2: string?): Item
+	return {
+		id = id, section = if table.find(Shop.Cabin, slot) then "Capsule" else "Style", name = name, words = if slot == "Title" then name else nil,
+		text = text, price = {}, slot = slot, color = color, color2 = color2, earned = from,
+	}
 end
 
 Shop.List = {
@@ -151,6 +158,36 @@ Shop.List = {
 	{ id = "GoldTitle", section = "Style", name = "Golden Employee", words = "Golden Employee", text = "Comes with the golden badge.", price = {}, slot = "Title", color = "FFD24A", pass = "GoldBadge" },
 	{ id = "GoldTrail", section = "Style", name = "Golden trail", text = "Comes with the golden badge.", price = {}, slot = "Trail", color = "FFE58A", color2 = "E8A81E", pass = "GoldBadge" },
 	{ id = "GlowGold", section = "Capsule", name = "Golden lamps", text = "Comes with the golden badge.", price = {}, slot = "Glow", color = "FFD98A", pass = "GoldBadge" },
+
+	-- With a level, see Levels
+	prize("Level", "Title", "RankTrainee", "Trainee", "Knows where the coffee is.", "B8E6C8"),
+	prize("Level", "Title", "RankJunior", "Junior", "Has a chair now. It squeaks.", "8BD65C"),
+	prize("Level", "Title", "RankEmployee", "Employee", "It says so on the badge.", "65F5BE"),
+	prize("Level", "Title", "RankSenior", "Senior", "Sighs in a very experienced way.", "5CB4FF"),
+	prize("Level", "Title", "RankLeader", "Team leader", "Points at things. Things happen.", "8FA8FF"),
+	prize("Level", "Title", "RankManager", "Manager", "Schedules meetings about meetings.", "C795FF"),
+	prize("Level", "Title", "RankDirector", "Director", "Nobody is sure what this one does.", "FF9AD8"),
+	prize("Level", "Title", "RankVice", "Vice president", "The big chair is one floor up.", "FFA04A"),
+	prize("Level", "Title", "RankPartner", "Partner", "Owns a small piece of the ceiling.", "FF7A5C"),
+	prize("Level", "Title", "RankBoss", "The Boss", "Please knock.", "FFD24A"),
+	prize("Level", "Glow", "GlowTrainee", "Trainee lamps", "The first lamps with your name on them.", "C6F0D4"),
+	prize("Level", "Glow", "GlowJunior", "Junior lamps", "Fresh green. Smells of new carpet.", "A8E886"),
+	prize("Level", "Glow", "GlowEmployee", "Employee lamps", "Full time light.", "7FF5CB"),
+	prize("Level", "Glow", "GlowSenior", "Senior lamps", "Has seen darker places.", "7CC4FF"),
+	prize("Level", "Glow", "GlowLeader", "Team lamps", "Shines on everybody the same.", "A4B8FF"),
+	prize("Level", "Glow", "GlowManager", "Manager lamps", "Approved in three meetings.", "D4B0FF"),
+	prize("Level", "Glow", "GlowDirector", "Director lamps", "Soft light for hard decisions.", "FFB4E2"),
+	prize("Level", "Glow", "GlowVice", "Vice lamps", "Nearly the good ones.", "FFBA7A"),
+	prize("Level", "Glow", "GlowPartner", "Partner lamps", "Half of them are yours.", "FF9C84"),
+	prize("Level", "Glow", "GlowBoss", "The boss's lamps", "He wants them back on Monday.", "FFE08A"),
+
+	-- With the index, see Index
+	prize("Index", "Title", "IndexCurious", "Curious Colleague", "Opens every drawer.", "BFE4FF"),
+	prize("Index", "Title", "IndexWalking", "Walking Catalogue", "Ask for page 32.", "8FE0D0"),
+	prize("Index", "Glow", "GlowArchive", "Archive lamps", "Warm light for old paper.", "FFE2B0"),
+	prize("Index", "Desk", "FilingCabinet", "Tiny filing cabinet", "Everything is in there. It is just very small."),
+	prize("Index", "Title", "IndexAll", "Knows Everything", "And brings it up at lunch.", "FFD24A"),
+	prize("Index", "Trail", "TrailPaper", "Paper trail", "Every step in three copies.", "FFFFFF", "C9D6E2"),
 } :: { Item }
 
 local byId: { [string]: Item } = {}
@@ -220,6 +257,8 @@ function Shop.refuse(seen: Seen, purse: number, id: any, have: any): string?
 		return "Soon"
 	elseif item.pass then
 		return "PassOnly"
+	elseif item.earned then
+		return "Earned"
 	end
 	local count, price = Shop.has(seen, item.id), Shop.next(seen, item.id)
 	if have ~= count then
@@ -364,6 +403,29 @@ function Shop.use(profile: Profile, runId: string, id: string): boolean
 	end
 	pack.items[id] = 0 -- not nil, so that it can still be seen that it came along
 	return true
+end
+
+-- What an item was worth in the shop, for a prize that somebody bought before.
+function Shop.worth(id: string): number
+	local item = byId[id]
+	return if item and item.section ~= "Supplies" then item.price[1] or 0 else 0
+end
+
+-- Hands over something that is not bought. Returns the money that comes instead, when they own it already or have no room for it.
+function Shop.give(profile: Profile, id: string, count: number?): number
+	local item = byId[id]
+	if not item then
+		return 0
+	elseif item.section == "Supplies" then
+		local had = profile.supplies[id] or 0
+		local fits = math.clamp(Shop.Stack - had, 0, count or 1)
+		profile.supplies[id] = had + fits
+		return ((count or 1) - fits) * item.price[1]
+	elseif (profile.owned[id] or 0) > 0 then
+		return Shop.worth(id)
+	end
+	profile.owned[id] = 1
+	return 0
 end
 
 -- One player as a source of help. pack: only in a run.

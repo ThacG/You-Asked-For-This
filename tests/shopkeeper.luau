@@ -34,7 +34,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 			seen[item.id] = true
 			assert(table.find(Shop.Sections, item.section), item.id .. " has no section")
 			assert(#item.name > 0 and #item.name <= 26 and #item.text > 0 and #item.text <= 70, item.id .. " has odd words")
-			assert(item.pass and Passes.get(item.pass) and #item.price == 0 or not item.pass and #item.price > 0, item.id .. " has no price")
+			assert(item.pass and Passes.get(item.pass) and #item.price == 0 or item.earned and #item.price == 0 or not item.pass and not item.earned and #item.price > 0, item.id .. " has no price")
 			for level, price in item.price do
 				assert(price > 0 and price % 1 == 0 and price > (item.price[level - 1] or 0), item.id .. " has an odd price")
 			end

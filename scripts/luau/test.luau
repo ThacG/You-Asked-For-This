@@ -949,6 +949,9 @@ end)
 later("items", function(test)
 	return test(node(RUN), node(SERVER), node("src/common"))
 end)
+later("progression", function(test) -- levels, index, numbers, awards and the contract of the day
+	return test(node(RUN), node("src/common"))
+end)
 SUITES.travel = function() -- with pretend time, so the waiting between two teleports costs nothing
 	local here = theatre(true)
 	local modules = {}
