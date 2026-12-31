@@ -145,7 +145,7 @@ return function(tools: any): { [string]: any }
 		if slab then
 			slab:SetAttribute("State", what) -- clients draw the web and the edge of the hole
 			slab.CanCollide, slab.CanQuery = what ~= "Hole", what ~= "Hole"
-			slab.Transparency = if what == "Hole" then 1 else 0.12
+			slab.Transparency = if what == "Hole" then 1 else 0
 		end
 	end
 

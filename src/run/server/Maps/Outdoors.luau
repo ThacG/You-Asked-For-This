@@ -35,7 +35,7 @@ local FILMS = { "MONDAY, PART 2", "THE LONG MEETING", "INBOX OF DOOM", "LUNCH: T
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
 local HOLLOW = { BigIgloo = true } -- round inside, so its square boxes would stand in the room
 local PORCHES = { BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1 } :: { [string]: number } -- safe buildings whose door is further out
-local ICE, DARK = Color3.fromHex("BFE3F2"), Color3.fromHex("123450")
+local ICE, DARK = Color3.fromHex("8FC4DE"), Color3.fromHex("123450")
 local SHELF = Color3.fromHex("E8F0F6")
 
 local function ease(share: number): number
@@ -115,9 +115,10 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 					top = math.min(top, tomb.Y - 0.6) -- the floor in front of the pyramid's door lies on this
 				end
 			end
-			local lake = plan.lake
+			local lake, sunk = plan.lake, false
 			if lake and Cold.cell(lake, x - 2, z - 2) and Cold.cell(lake, x + 2, z - 2) and Cold.cell(lake, x - 2, z + 2) and Cold.cell(lake, x + 2, z + 2) then
 				top -= 5 -- the water under the ice
+				sunk = true
 			end
 			local name = soil.rest
 			local wobble = math.noise(x / 17, z / 17, 3.5) * 5
@@ -138,7 +139,7 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 					end
 				end
 			end
-			if out > 14 then
+			if out > 14 or (name == "LakeBed" and not sunk) then
 				name = soil.rest
 			end
 			for _, home in if soil.bare then plan.homes else {} do
@@ -324,7 +325,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		block(shell, "Deep", Vector3.new(lake.n * lake.cell, 0.4, lake.n * lake.cell), threshold * CFrame.new(-(lake.x + lake.n * lake.cell / 2), FEET - 2.6, lake.z + lake.n * lake.cell / 2), DARK, { CanCollide = false, CanQuery = false, CastShadow = false, Reflectance = 0.1 })
 		for index in lake.mask do
 			local x, z = Cold.centre(lake, index)
-			local slab = block(slabs, "IceSlab", Vector3.new(lake.cell, 1, lake.cell), threshold * CFrame.new(-x, FEET - 0.46, z), ICE, { Material = Enum.Material.Ice, Transparency = 0.12, CastShadow = false })
+			local slab = block(slabs, "IceSlab", Vector3.new(lake.cell, 1, lake.cell), threshold * CFrame.new(-x, FEET - 0.46, z), ICE, { Material = Enum.Material.Ice, CastShadow = false })
 			slab:SetAttribute("Cell", index)
 			CollectionService:AddTag(slab, "ArcticIce") -- clients draw the web and the hole, see FrostController
 			ice[index] = slab
@@ -582,12 +583,13 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			continue
 		end
 		local door = Town.Doors[one.kind]
+		local own = door ~= nil or HOLLOW[one.kind] == true -- the houses of the town and the igloos have lamps of their own
 		local slide, porch = if door then door.side else 0, if door then door.out else PORCHES[one.kind] or PORCH
 		for _, side in { -1, 1 } do
 			block(home, "Frame", Vector3.new(0.3, DOOR, 1.3), at * CFrame.new(slide + side * 2.86, DOOR / 2, porch), FRAME, glow)
-			local bulb = block(home, "Bulb", Vector3.new(0.8, 0.8, 0.8), at * CFrame.new(side * 9, 9.4, -2), Color3.fromHex("FFD08A"), { Material = Enum.Material.Neon, Shape = Enum.PartType.Ball, Transparency = if door then 1 else 0, CanCollide = false, CanQuery = false, CastShadow = false }) -- the houses of the town have lamps of their own
+			local bulb = block(home, "Bulb", Vector3.new(0.8, 0.8, 0.8), at * CFrame.new(side * 9, 9.4, -2), Color3.fromHex("FFD08A"), { Material = Enum.Material.Neon, Shape = Enum.PartType.Ball, Transparency = if own then 1 else 0, CanCollide = false, CanQuery = false, CastShadow = false })
 			local light = Instance.new("PointLight")
-			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC98A"), 26, if door then 0.7 else 1.3, false, bulb
+			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC98A"), 26, if HOLLOW[one.kind] then 0.4 elseif door then 0.7 else 1.3, false, bulb
 		end
 		block(home, "Frame", Vector3.new(6, 0.3, 1.3), at * CFrame.new(slide, DOOR - 0.15, porch), FRAME, glow)
 	end

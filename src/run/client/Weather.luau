@@ -71,12 +71,12 @@ Weather.Places = {
 		lean = 48, moon = 18,
 		drone = "RoomCircus", loud = 0.35,
 	},
-	-- A clear polar night: deep blue, a big moon on the snow. The northern lights are drawn by FrostController.
+	-- A clear polar night: deep blue, a big moon on the snow. Moon and northern lights are painted in vfx/PolarSky, and the clock puts the sun where that moon is.
 	Arctic = {
-		day = look("4A5A80", "7C96C8", 3.2, 1.6, 0.28, 1.4, "3E5E92", "182A4C", 0.15, 0, "3C5478", 0.2),
-		dusk = look("3A4A70", "5C78AC", 2.4, 1.9, 0.34, 1.8, "2E4C7E", "122040", 0.2, 0, "2E4468", 0.1),
+		day = look("46567E", "6E8CC4", 1.1, 15.7, 0.26, 1.2, "3E5E92", "182A4C", 0, 0, "3C5478", 0),
+		dusk = look("364468", "546E9E", 0.7, 15.8, 0.32, 1.6, "2E4C7E", "122040", 0, 0, "2E4468", -0.05),
 		dark = look("10141F", "161E30", 0.12, 0.2, 0.42, 1.4, "1A2640", "080C18", 0, 0, "18203A"),
-		sky = "Aurora", lean = 62, moon = 18,
+		sky = "Aurora", lean = 60, moon = 18,
 		drone = "RoomForest", loud = 0.3, -- until it has a sound of its own
 	},
 	-- Sunset behind the keep: violet above, orange below, and fire in every basket.

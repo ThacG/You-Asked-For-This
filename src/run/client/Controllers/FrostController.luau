@@ -7,14 +7,15 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Client = script.Parent.Parent
+local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
 local Cold = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Cold"))
 local Kit = require(Client:WaitForChild("Kit"))
-local Obey = require(Client:WaitForChild("Obey"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
 
 local WHITE, DARK = Color3.fromHex("F2FBFF"), Color3.fromHex("0E2C46")
+local TILE = 40 -- studs of the lake that one picture covers
 local GREEN, VIOLET = Color3.fromHex("6FFFC0"), Color3.fromHex("9A8CFF")
 
 local FrostController = {}
@@ -48,6 +49,10 @@ local function crack(slab: BasePart)
 		marks[slab] = nil
 	end
 	local state = slab:GetAttribute("State")
+	local picture = slab:FindFirstChildOfClass("Texture")
+	if picture then
+		picture.Transparency = if state and state ~= "Web" then 1 else 0
+	end
 	if not state then
 		return
 	end
@@ -56,6 +61,7 @@ local function crack(slab: BasePart)
 	local top = slab.CFrame * CFrame.new(0, slab.Size.Y / 2 + 0.05, 0)
 	local random = Random.new(((slab:GetAttribute("Cell") :: number?) or 0) + 5)
 	if state == "Web" then
+		thin(Vector3.new(slab.Size.X - 0.2, 0.04, slab.Size.Z - 0.2), top, WHITE, 0.55).Parent = folder -- the ice turns pale before it gives way
 		for i = 1, 9 do
 			local turn, long = i * 0.7 + random:NextNumber(0, 0.4), random:NextNumber(2.5, 5)
 			thin(Vector3.new(0.16, 0.06, long), top * CFrame.Angles(0, turn, 0) * CFrame.new(0, 0, -long / 2), WHITE, 0.1).Parent = folder
@@ -77,6 +83,12 @@ end
 
 local function ice(slab: Instance)
 	if slab:IsA("BasePart") then
+		-- One picture over four squares, so the cracks run on from slab to slab.
+		local index = ((slab:GetAttribute("Cell") :: number?) or 1) - 1
+		local picture = Instance.new("Texture")
+		picture.Texture, picture.Face, picture.StudsPerTileU, picture.StudsPerTileV = Art.of("PlaceSurfaceArcticIce.png"), Enum.NormalId.Top, TILE, TILE
+		picture.OffsetStudsU, picture.OffsetStudsV, picture.Parent = index % Cold.Cells * Cold.Cell % TILE, -(index // Cold.Cells * Cold.Cell) % TILE, slab
+		keep(picture)
 		table.insert(links, slab:GetAttributeChangedSignal("State"):Connect(function()
 			crack(slab)
 		end))

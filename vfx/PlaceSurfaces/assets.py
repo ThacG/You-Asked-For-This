@@ -181,6 +181,14 @@ SURFACES = dict(
     CastleFloor=f"""
     let c = cells(p, 13.0, 3.0); let d = smoothstep(0.03, 0.2, c.y); let own = fract(c.z * 7.31); let rough = tile_fbm2(p, vec2f(40.0), 5, 9.0); let mud = smoothstep(0.52, 0.62, tile_fbm2(p, vec2f(4.0), 5, 23.0)); let grass = tile_fbm2(p, vec2f(6.0), 5, 41.0);
     s.color = mix({rgb('6A7283')}, {rgb('9A9FA8')}, own) * (0.74 + 0.5 * rough); s.color = mix(mix({rgb('4A3D36')}, {rgb('54713E')}, smoothstep(0.42, 0.55, grass)) * (0.8 + 0.4 * rough), s.color, d); s.color = mix(s.color, {rgb('5A4A3E')} * (0.8 + 0.4 * rough), 0.8 * mud); s.high = 1.3 * d * (1.0 - 0.75 * mud) + 0.25 * rough;""",
+    # The frozen lake: dark water under the ice, long white cracks with finer ones between them, trapped air and a little blown snow.
+    ArcticIce=f"""
+    let bend = vec2f(tile_fbm2(p, vec2f(5.0), 5, 5.0), tile_fbm2(p, vec2f(5.0), 5, 15.0)) - 0.5; let q = fract(p + bend * 0.10 + 1.0); let deep = tile_fbm2(p, vec2f(3.0), 6, 3.0); let fine = tile_fbm2(p, vec2f(36.0), 5, 9.0);
+    let big = cells(q, 4.0, 3.0); let small = cells(fract(p - bend * 0.07 + 1.0), 11.0, 8.0); let wide = 0.010 + 0.026 * tile_fbm2(p, vec2f(9.0), 4, 21.0);
+    let line = 1.0 - smoothstep(0.35 * wide, wide, big.y); let halo = 1.0 - smoothstep(0.0, 0.20, big.y); let hair = (1.0 - smoothstep(0.0, 0.028, small.y)) * smoothstep(0.46, 0.60, tile_fbm2(p, vec2f(4.0), 5, 33.0));
+    let air = smoothstep(0.74, 0.80, tile_noise2(p, vec2f(64.0), 6.0)) * smoothstep(0.50, 0.62, tile_fbm2(p, vec2f(5.0), 4, 51.0)); let snow = smoothstep(0.56, 0.72, tile_fbm2(p, vec2f(4.0, 6.0), 6, 71.0) + 0.16 * (fine - 0.5));
+    s.color = mix({rgb('0F3459')}, {rgb('2B6E9C')}, smoothstep(0.28, 0.72, deep)); s.color = mix(s.color, {rgb('5FA6C8')}, 0.42 * halo * (0.5 + 0.8 * fine)); s.color = mix(s.color, {rgb('D8EEF7')}, max(0.92 * line, max(0.55 * hair, 0.5 * air)));
+    s.color = mix(s.color, {rgb('C9DDEC')}, 0.55 * snow); s.high = 0.25 * line + 0.12 * hair + 0.10 * snow;""",
 )
 SIZE = 1024
 
