@@ -176,7 +176,14 @@ local function goalText(phase: string, sheet: any): (string, string)
 			local news = surpriseText(math.floor(workspace:GetServerTimeNow() / 8))
 			local rolls = Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Ball" -- nobody can carry it
 			local follows = Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Follow"
-			if where == "Floor" and follows then
+			local map = workspace:FindFirstChild("ContractMap")
+			local body = map and map:FindFirstChild(sheet.spec.target)
+			if where == "Floor" and body and body:GetAttribute("Led") then -- it walks along by itself
+				if body:GetAttribute("Hatched") then
+					return "BRING THE CHICK HOME", if news then news else "It follows you. It is worth more than the egg."
+				end
+				return `BRING THE {target} HOME`, if news then news else "It follows you. Do not run, and pick nothing up."
+			elseif where == "Floor" and follows then
 				return `BRING THE {target} HOME`, if news then news else "Whistle, and it follows you. Mind the corners."
 			elseif where == "Floor" and rolls then
 				return `KICK THE {target} HOME`, if news then news else "All the way into the capsule. Kicks are loud."
