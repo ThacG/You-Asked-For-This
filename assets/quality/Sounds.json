@@ -1,4 +1,13 @@
 {
+ "AirHorn": {
+  "kind": "sound",
+  "words": "an air horn",
+  "like": "TaxiHorn",
+  "brief": "a hand-held air horn, a loud silly blast that scares monsters",
+  "kin": [
+   "a car horn"
+  ]
+ },
  "AlienChatter": {
   "kind": "sound",
   "brief": "a small alien talking excitedly, strange and creepy",
@@ -21,21 +30,28 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "0500ed6b0119",
    "listened": true,
-   "mark": 7.4,
+   "redo": "",
+   "stamp": "c2f983fee5c4",
+   "mark": 8.1,
    "marks": {
-    "recognise": 8.03,
-    "mood": 6.73,
-    "body": 7.13,
-    "shape": 8.13,
-    "clean": 7.07
+    "recognise": 8.6,
+    "mood": 8.13,
+    "body": 7.73,
+    "shape": 8.27,
+    "clean": 7.53
    },
-   "heard": "hyperactive cartoon goblin babbling",
-   "good": "expressive rapid syllables",
-   "improve": "add unsettling throat clicks and stranger pitch changes",
-   "redo": ""
+   "heard": "squeaky gremlin arguing / squeaky creature arguing in nonsense / squeaky little monster arguing",
+   "good": "animated inflection and convincing final grunt",
+   "improve": "add breath between syllables, reduce abrasive processing // vary consonants, make the ending less mechanically growly // soften the scratchy processing"
   }
+ },
+ "AwardReveal": {
+  "kind": "sound",
+  "words": "a drum roll and a triumphant chord",
+  "like": "FindEpic",
+  "brief": "an award is unveiled, a short drum roll and a ta-da",
+  "kin": []
  },
  "Backrooms": {
   "kind": "music",
@@ -77,6 +93,13 @@
    "redo": ""
   }
  },
+ "BasketDrop": {
+  "kind": "sound",
+  "words": "something dropped in a basket",
+  "like": "LootThud",
+  "brief": "an item is dropped into a wire shopping basket, a soft thud and a wire rattle",
+  "kin": []
+ },
  "BatsSwarm": {
   "kind": "sound",
   "brief": "a swarm of bats flapping and squeaking around the head",
@@ -97,20 +120,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "780ac5e6b940",
    "listened": true,
-   "mark": 7.2,
+   "redo": "",
+   "stamp": "3e79dcb0e855",
+   "mark": 8.1,
    "marks": {
-    "recognise": 6.8,
-    "mood": 6.9,
-    "body": 7.5,
-    "shape": 7.6,
-    "clean": 7.4
+    "recognise": 7.83,
+    "mood": 7.8,
+    "body": 8.17,
+    "shape": 8.57,
+    "clean": 8.17
    },
-   "heard": "birds taking flight amid squeaky chirps",
-   "good": "detailed flutter",
-   "improve": "add circling passes and sharper ultrasonic-like squeaks",
-   "redo": ""
+   "heard": "flock of small birds fluttering past / squeaking flock fluttering past / flock of small birds fluttering past",
+   "good": "layered wings and distinct squeaks",
+   "improve": "sharper ultrasonic-style chirps, more circling movement // scatter more individual squeaks through the closest pass // sharpen bat squeals and circling movement"
   }
  },
  "Beach": {
@@ -243,20 +266,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "dfc13d851330",
    "listened": true,
-   "mark": 7.1,
+   "redo": "",
+   "stamp": "d6dca5b0ec83",
+   "mark": 8.0,
    "marks": {
-    "recognise": 7.27,
-    "mood": 6.53,
-    "body": 6.8,
-    "shape": 7.1,
-    "clean": 7.6
+    "recognise": 8.57,
+    "mood": 7.57,
+    "body": 8.1,
+    "shape": 7.77,
+    "clean": 8.23
    },
-   "heard": "several flies buzzing past",
-   "good": "convincing wing vibration",
-   "improve": "denser swarm, more aggressive overlapping approaches",
-   "redo": ""
+   "heard": "mass of buzzing bees flying past / several large insects buzzing nearby / several large flies buzzing nearby",
+   "good": "convincing layered insect pitches",
+   "improve": "add aggressive close dives and sharper buzzing accents // add aggressive close dives rather than leisurely hovering // add sharper, more aggressive close dives"
   }
  },
  "BeesBuzz": {
@@ -319,20 +342,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "cb378dab1568",
    "listened": true,
-   "mark": 7.5,
+   "redo": "",
+   "stamp": "6b1dcf9a9e62",
+   "mark": 8.2,
    "marks": {
-    "recognise": 8.4,
-    "mood": 7.6,
-    "body": 6.5,
-    "shape": 8.6,
-    "clean": 8.1
+    "recognise": 7.8,
+    "mood": 8.07,
+    "body": 7.93,
+    "shape": 8.63,
+    "clean": 8.4
    },
-   "heard": "futuristic spacecraft powering up and blasting off",
-   "good": "convincing acceleration",
-   "improve": "shorten cavernous exhaust and suggest smaller machinery",
-   "redo": ""
+   "heard": "large rocket blasting into the distance / sci-fi rocket blasting off / rocket blasting off into the distance",
+   "good": "powerful ignition and receding exhaust",
+   "improve": "reduce apparent scale, add pad release mechanism // downsize blast and add a mechanical pad release // add mechanical pad release"
   }
  },
  "BoneThrow": {
@@ -373,6 +396,15 @@
    "redo": ""
   }
  },
+ "BossPage": {
+  "kind": "sound",
+  "words": "flicking a page of paper",
+  "like": "ContractStamp",
+  "brief": "the next line of the boss, one quick flick of a sheet of paper",
+  "kin": [
+   "rustling paper"
+  ]
+ },
  "BrainrotSong": {
   "kind": "music",
   "brief": "a silly nonsense song, 100 beats a minute, 16 beats, goofy nasal male voice, accordion, a hand clap exactly on every beat. Players freeze between the beats. A loop",
@@ -391,20 +423,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "26b489a87aaa",
    "listened": true,
-   "mark": 7.4,
+   "redo": "",
+   "stamp": "10abb66f2ba3",
+   "mark": 8.0,
    "marks": {
-    "recognise": 7.6,
-    "mood": 8.5,
-    "body": 6.8,
-    "shape": 7.2,
-    "clean": 6.7
+    "recognise": 8.13,
+    "mood": 8.63,
+    "body": 7.87,
+    "shape": 7.4,
+    "clean": 7.77
    },
-   "heard": "chopped cartoon scat over squeezebox chords",
-   "good": "infectious stop-start rhythm",
-   "improve": "distinguish handclaps clearly; smooth vocal edits",
-   "redo": ""
+   "heard": "goofy bass singer scatting over accordion chops / deep comic nonsense singing with accordion punches / rubbery bass singer doing comic accordion scat",
+   "good": "distinct rhythmic punctuation",
+   "improve": "more nasal delivery, clearer consistent claps // make claps unambiguous on all sixteen beats // clap every beat, not just alternating accents"
   }
  },
  "CallBell": {
@@ -1329,6 +1361,29 @@
    "redo": ""
   }
  },
+ "ClosingArctic": {
+  "kind": "sound",
+  "words": "an icebreaker ship horn",
+  "like": "TideHorn",
+  "brief": "the Arctic closes: an icebreaker ship blows its deep horn twice over cracking ice",
+  "kin": []
+ },
+ "ClosingBackrooms": {
+  "kind": "sound",
+  "words": "a broken distorted alarm",
+  "like": "PhoneRing",
+  "brief": "the endless offices close: a warped old alarm bends out of tune in the lamp buzz, wrong and uneasy",
+  "kin": []
+ },
+ "ClosingBeach": {
+  "kind": "sound",
+  "words": "a lifeguard whistle",
+  "like": "ProblemWhistle",
+  "brief": "the beach closes: a lifeguard blows the whistle hard, twice, and a megaphone horn honks over the waves",
+  "kin": [
+   "a whistle"
+  ]
+ },
  "ClosingCandyland": {
   "kind": "sound",
   "words": "a music box",
@@ -1367,6 +1422,24 @@
    "faults": []
   }
  },
+ "ClosingCastle": {
+  "kind": "sound",
+  "words": "a medieval war horn",
+  "like": "TideHorn",
+  "brief": "a castle closes: a war horn is blown from the tower and the drawbridge chains start to rattle",
+  "kin": [
+   "a chain rattling"
+  ]
+ },
+ "ClosingCavern": {
+  "kind": "sound",
+  "words": "a mine warning bell",
+  "like": "CallBell",
+  "brief": "a cave closes: a miner rings the hand bell fast while the rock rumbles, echoing",
+  "kin": [
+   "a bell ringing"
+  ]
+ },
  "ClosingCircus": {
   "kind": "sound",
   "words": "a circus organ fanfare",
@@ -1381,6 +1454,85 @@
   "words": "a big clock tower bell",
   "like": "GraveBell",
   "brief": "a big city clock tower striking three times over distant streets",
+  "kin": [
+   "a bell ringing"
+  ]
+ },
+ "ClosingDesert": {
+  "kind": "sound",
+  "words": "an iron triangle being rung",
+  "like": "CallBell",
+  "brief": "the desert closes: a dinner triangle is rung wildly at a camp while the sandstorm comes",
+  "kin": [
+   "a bell ringing"
+  ]
+ },
+ "ClosingFarm": {
+  "kind": "sound",
+  "words": "a rooster crowing and a dinner bell",
+  "like": "CallBell",
+  "brief": "the farm closes: a rooster crows in panic and the farm bell is rung fast",
+  "kin": [
+   "a rooster crowing"
+  ]
+ },
+ "ClosingForest": {
+  "kind": "sound",
+  "words": "a hunting horn in a forest",
+  "like": "TideHorn",
+  "brief": "the forest closes: a ranger blows a hunting horn, birds flutter up",
+  "kin": []
+ },
+ "ClosingGraveyard": {
+  "kind": "sound",
+  "words": "a church bell tolling",
+  "like": "GraveBell",
+  "brief": "the graveyard closes: an old cracked church bell tolls fast and a crow caws",
+  "kin": [
+   "a bell ringing"
+  ]
+ },
+ "ClosingHospital": {
+  "kind": "sound",
+  "words": "a hospital alarm",
+  "like": "OfferChime",
+  "brief": "a hospital closes: a heart monitor races and a two-tone hospital alarm calls everybody out, urgent",
+  "kin": [
+   "a robot beeping"
+  ]
+ },
+ "ClosingHotel": {
+  "kind": "sound",
+  "words": "a hotel reception bell",
+  "like": "LiftBell",
+  "brief": "a hotel closes: somebody hammers the brass reception bell again and again, impatient and funny",
+  "kin": [
+   "a bell ringing"
+  ]
+ },
+ "ClosingMansion": {
+  "kind": "sound",
+  "words": "a grandfather clock striking",
+  "like": "GraveBell",
+  "brief": "a haunted mansion closes: the grandfather clock whirrs and strikes fast and heavy, with a spooky organ chord",
+  "kin": [
+   "a bell ringing"
+  ]
+ },
+ "ClosingMoon": {
+  "kind": "sound",
+  "words": "a spaceship alarm",
+  "like": "StormSiren",
+  "brief": "the moon base closes: a spaceship red alert whoops three times, clean and electronic",
+  "kin": [
+   "a siren"
+  ]
+ },
+ "ClosingMuseum": {
+  "kind": "sound",
+  "words": "a museum burglar alarm",
+  "like": "LaserAlarm",
+  "brief": "a museum closes: a burglar alarm bell rings through the marble hall and metal shutters come down",
   "kin": [
    "a bell ringing"
   ]
@@ -1442,6 +1594,24 @@
   "brief": "a railway station announcement chime from loudspeakers in a wide hall",
   "kin": [
    "a bell ringing"
+  ]
+ },
+ "ClosingUnderwater": {
+  "kind": "sound",
+  "words": "a submarine dive alarm",
+  "like": "StormSiren",
+  "brief": "the sea bed closes: the submarine dive alarm goes ah-oo-gah, ah-oo-gah, muffled under water",
+  "kin": [
+   "a car horn"
+  ]
+ },
+ "ClosingVolcano": {
+  "kind": "sound",
+  "words": "an evacuation siren",
+  "like": "StormSiren",
+  "brief": "the volcano closes: an evacuation siren wails over a deep rumbling mountain",
+  "kin": [
+   "a siren"
   ]
  },
  "ClownGiggle": {
@@ -1753,6 +1923,13 @@
    "redo": ""
   }
  },
+ "DailyStamp": {
+  "kind": "sound",
+  "words": "a rubber stamp",
+  "like": "ContractStamp",
+  "brief": "the calendar of the day is stamped, one happy springy stamp on paper with a tiny ding",
+  "kin": []
+ },
  "DeeperLift": {
   "kind": "sound",
   "brief": "the capsule goes one level deeper, a lift rumbles down and a bell rings on arrival",
@@ -1817,6 +1994,15 @@
    "stamp": "0315281a11b1"
   }
  },
+ "DetectorBeep": {
+  "kind": "sound",
+  "words": "an electronic beep",
+  "like": "SurpriseBeep",
+  "brief": "a treasure detector has found something, one friendly electronic blip with a little buzz",
+  "kin": [
+   "a robot beeping"
+  ]
+ },
  "DevilLaugh": {
   "kind": "sound",
   "brief": "a deep evil laugh of a devil, demonic and frightening",
@@ -1841,20 +2027,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "0b4dfdb6dcef",
    "listened": true,
-   "mark": 7.5,
+   "redo": "",
+   "stamp": "9c7e8e85f83f",
+   "mark": 8.3,
    "marks": {
-    "recognise": 8.37,
-    "mood": 6.7,
-    "body": 7.2,
-    "shape": 8.13,
-    "clean": 7.27
+    "recognise": 8.83,
+    "mood": 8.0,
+    "body": 8.2,
+    "shape": 8.43,
+    "clean": 7.97
    },
-   "heard": "cartoon villain laughing",
-   "good": "strong theatrical cadence",
-   "improve": "deepen chest resonance, add sinister vocal roughness",
-   "redo": ""
+   "heard": "booming monster laughing triumphantly / booming evil wizard cackle / booming cartoon supervillain laugh",
+   "good": "commanding onset and sinister vocal texture",
+   "improve": "vary chuckle spacing and add a menacing breath // break repetitive laughter rhythm with a demonic undertone // introduce a more unsettling vocal texture"
   }
  },
  "DevilRing": {
@@ -2118,20 +2304,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "e47a414c100b",
    "listened": true,
-   "mark": 7.8,
+   "redo": "",
+   "stamp": "7982fa6c2c62",
+   "mark": 8.4,
    "marks": {
-    "recognise": 8.2,
-    "mood": 7.7,
-    "body": 7.4,
-    "shape": 7.8,
-    "clean": 8.1
+    "recognise": 8.77,
+    "mood": 8.43,
+    "body": 8.53,
+    "shape": 8.3,
+    "clean": 8.07
    },
-   "heard": "an animal crunching and chewing something wet",
-   "good": "convincing irregular mastication",
-   "improve": "add predatory breathing and a swallowing finish",
-   "redo": ""
+   "heard": "beast crunching and chewing flesh / large beast gnawing and gulping / beast tearing through something fleshy",
+   "good": "convincing wet bites and guttural exertion",
+   "improve": "vary bite cadence and add a swallow // vary chew spacing and add fibrous tearing // vary the repeated chewing cadence"
   }
  },
  "DinosaurRoar": {
@@ -2988,20 +3174,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "f24ccfb26850",
    "listened": true,
-   "mark": 7.2,
+   "redo": "",
+   "stamp": "12583c2602d8",
+   "mark": 8.2,
    "marks": {
-    "recognise": 6.2,
-    "mood": 7.47,
-    "body": 7.23,
-    "shape": 7.5,
-    "clean": 7.67
+    "recognise": 7.63,
+    "mood": 8.37,
+    "body": 7.73,
+    "shape": 8.43,
+    "clean": 8.6
    },
-   "heard": "pressurized air rushing through a pipe",
-   "good": "forceful expanding rush",
-   "improve": "add spatial distortion, tearing transients and an otherworldly resonance",
-   "redo": ""
+   "heard": "sci-fi suction zap with a rippling echo / sci-fi gun firing into a vacuum / sci-fi swoosh with a springy electrical rip",
+   "good": "elastic pitch sweep",
+   "improve": "add sustained spatial rupture // add fabric-like tearing // deepen the initial rupture"
   }
  },
  "Film_1": {
@@ -3374,20 +3560,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "3335ca223453",
    "listened": true,
-   "mark": 7.9,
+   "redo": "",
+   "stamp": "17254be0b11c",
+   "mark": 8.3,
    "marks": {
-    "recognise": 8.57,
-    "mood": 8.03,
-    "body": 7.8,
-    "shape": 7.83,
-    "clean": 7.5
+    "recognise": 8.7,
+    "mood": 8.17,
+    "body": 8.2,
+    "shape": 8.37,
+    "clean": 8.0
    },
-   "heard": "firework fuse sputtering",
-   "good": "energetic granular combustion",
-   "improve": "finer continuous hiss beneath less repetitive crackles",
-   "redo": ""
+   "heard": "firework fuse catching and crackling / firecracker fuse catching / firecracker fuse catching and fizzing",
+   "good": "convincing continuous burn",
+   "improve": "vary the repetitive crackle // soften the coarse rattling texture // vary the unusually regular crackle"
   }
  },
  "GateBonk": {
@@ -3869,20 +4055,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "16736d69c37c",
    "listened": true,
-   "mark": 7.2,
+   "redo": "",
+   "stamp": "82c471623e0b",
+   "mark": 8.2,
    "marks": {
-    "recognise": 6.23,
-    "mood": 7.33,
-    "body": 7.67,
-    "shape": 7.4,
-    "clean": 8.07
+    "recognise": 7.73,
+    "mood": 7.5,
+    "body": 8.67,
+    "shape": 8.4,
+    "clean": 8.47
    },
-   "heard": "machinery shutting down with a science-fiction chime",
-   "good": "effective mechanical transition",
-   "improve": "longer downward motor glide into weightless drifting harmonics",
-   "redo": ""
+   "heard": "ominous spaceship machinery powering down / huge spaceship powering down / enormous turbine powering down",
+   "good": "layered descending resonance",
+   "improve": "replace ominous finish with weightless suspension // lighten the ominous ending // separate floating tones from the mechanical descent"
   }
  },
  "GravityOn": {
@@ -3942,20 +4128,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "089e7b38d2bb",
    "listened": true,
-   "mark": 7.7,
+   "redo": "",
+   "stamp": "af02538f46ed",
+   "mark": 8.1,
    "marks": {
-    "recognise": 8.4,
-    "mood": 7.67,
-    "body": 7.27,
-    "shape": 7.67,
-    "clean": 7.63
+    "recognise": 7.8,
+    "mood": 7.8,
+    "body": 8.1,
+    "shape": 8.23,
+    "clean": 8.33
    },
-   "heard": "muffled cough and knocking",
-   "good": "convincing obstruction",
-   "improve": "soften the suspiciously percussive final knocks",
-   "redo": ""
+   "heard": "muffled man coughing and clearing his throat / man coughing hard nearby / man coughing in a reverberant room",
+   "good": "believable enclosed distance",
+   "improve": "slightly soften direct throat detail // filter direct sound through a door // increase door occlusion rather than room echo"
   }
  },
  "Hospital": {
@@ -3980,6 +4166,15 @@
    "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
    "stamp": "4ae462d1ce35"
   }
+ },
+ "HouseTear": {
+  "kind": "sound",
+  "words": "a wooden house being ripped apart",
+  "like": "SmashWall",
+  "brief": "a building is ripped apart by a tornado, beams crack and the roof tears off",
+  "kin": [
+   "wood breaking"
+  ]
  },
  "IceBreak": {
   "kind": "sound",
@@ -4060,6 +4255,15 @@
    "improve": "add expanding ice fractures beneath the hiss",
    "redo": ""
   }
+ },
+ "IndexNew": {
+  "kind": "sound",
+  "words": "a stamp and a magical chime",
+  "like": "FindEpic",
+  "brief": "something new is entered in the index, a stamp on paper and a sparkle",
+  "kin": [
+   "a bell ringing"
+  ]
  },
  "InviteKnock": {
   "kind": "sound",
@@ -4307,6 +4511,15 @@
    "improve": "stagger impacts across the swing"
   }
  },
+ "KeyWind": {
+  "kind": "sound",
+  "words": "winding up a toy with a key",
+  "like": "Lunchbox",
+  "brief": "a big wind-up key is turned, clockwork ratchet clicks getting tighter",
+  "kin": [
+   "a small metal click"
+  ]
+ },
  "LaserAlarm": {
   "kind": "sound",
   "brief": "an alarm in a museum after touching a laser",
@@ -4384,6 +4597,15 @@
    "improve": "layer distinct beam activations and sustained hum",
    "redo": ""
   }
+ },
+ "LevelUp": {
+  "kind": "sound",
+  "words": "a cheerful level up jingle",
+  "like": "FindEpic",
+  "brief": "the player reaches a new level, a short happy rising jingle",
+  "kin": [
+   "a bell ringing"
+  ]
  },
  "LeverPull": {
   "kind": "sound",
@@ -4622,20 +4844,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "25b353b230c3",
    "listened": true,
-   "mark": 7.2,
+   "redo": "",
+   "stamp": "7cc84d0333e3",
+   "mark": 8.2,
    "marks": {
-    "recognise": 6.8,
-    "mood": 7.3,
-    "body": 6.6,
-    "shape": 7.5,
-    "clean": 7.8
+    "recognise": 8.2,
+    "mood": 8.27,
+    "body": 7.77,
+    "shape": 8.37,
+    "clean": 8.23
    },
-   "heard": "small mechanical clasp being fastened",
-   "good": "articulated closing clicks",
-   "improve": "add hollow tin resonance and lid contact",
-   "redo": ""
+   "heard": "creaking metal lid snapping closed / squeaky container snapping shut / small creaking box snapping closed",
+   "good": "satisfying metallic closure",
+   "improve": "tighten exaggerated hinge movement // strengthen metallic lid vibration // give the latch a brief metallic rebound"
   }
  },
  "MachineWake": {
@@ -4970,21 +5192,30 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "a1e1655b4504",
    "listened": true,
-   "mark": 7.1,
+   "redo": "",
+   "stamp": "ddf9b0b33315",
+   "mark": 8.7,
    "marks": {
-    "recognise": 6.13,
-    "mood": 8.03,
-    "body": 7.17,
-    "shape": 7.77,
-    "clean": 8.7
+    "recognise": 8.67,
+    "mood": 9.03,
+    "body": 8.4,
+    "shape": 8.7,
+    "clean": 8.47
    },
-   "heard": "magical reward notification",
-   "good": "lovely glass resonance",
-   "improve": "introduce an uncanny pitch bend suggesting transformation",
-   "redo": ""
+   "heard": "cartoon magical transformation with ringing bells / cartoon transformation with sparkling bells / cartoon transformation swoop with ringing bells",
+   "good": "funny pitch distortion and sparkle",
+   "improve": "retain more delicate glass detail // refine glass decay // retain more individual glass notes"
   }
+ },
+ "NetThrow": {
+  "kind": "sound",
+  "words": "a net being thrown",
+  "like": "CannonFly",
+  "brief": "a catching net is thrown, a soft rope whoosh and it drops over something",
+  "kin": [
+   "a whoosh"
+  ]
  },
  "NinjaHiya": {
   "kind": "sound",
@@ -5242,20 +5473,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "95a596a8d9b3",
    "listened": true,
-   "mark": 5.9,
+   "redo": "",
+   "stamp": "92a0d8a3372c",
+   "mark": 8.3,
    "marks": {
-    "recognise": 4.9,
-    "mood": 6.7,
-    "body": 5.6,
-    "shape": 5.1,
-    "clean": 8.4
+    "recognise": 8.53,
+    "mood": 8.63,
+    "body": 7.77,
+    "shape": 7.9,
+    "clean": 8.43
    },
-   "heard": "sustained electronic organ chord",
-   "good": "stable luminous harmony",
-   "improve": "animate the hum with beating harmonics and airborne shimmer",
-   "redo": ""
+   "heard": "electronic singing bowl with sparkling chimes / resonant electronic hum with sparkling bell tones / shimmering electronic drone with little glassy chimes",
+   "good": "luminous harmonic shimmer",
+   "improve": "soften conspicuous pitch changes for continuous hovering // gently vary the rigid fundamental // soften the conspicuous repeated bell accents"
   }
  },
  "OrbPop": {
@@ -5280,20 +5511,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "adf03cc14cae",
    "listened": true,
-   "mark": 7.7,
+   "redo": "",
+   "stamp": "587f1e6d3d9c",
+   "mark": 8.1,
    "marks": {
-    "recognise": 7.5,
-    "mood": 8.0,
-    "body": 6.8,
-    "shape": 7.8,
-    "clean": 8.3
+    "recognise": 8.17,
+    "mood": 8.17,
+    "body": 7.9,
+    "shape": 8.27,
+    "clean": 8.2
    },
-   "heard": "cork pop with sparkling fizz",
-   "good": "playful glittering decay",
-   "improve": "add magical pitch dispersion and fuller burst",
-   "redo": ""
+   "heard": "explosive bubble pop with glittering fizz / punchy bubble explosion with fizzy debris / a bubble exploding with fairy dust",
+   "good": "satisfying rupture and sparkle",
+   "improve": "soften the explosive undertone // give sparkle a melodic contour // soften the initial crack"
   }
  },
  "PadStep": {
@@ -5447,6 +5678,13 @@
    "improve": "add faint mechanical chatter between strikes",
    "redo": ""
   }
+ },
+ "PhotoPrint": {
+  "kind": "sound",
+  "words": "an instant camera printing a photo",
+  "like": "CameraShutter",
+  "brief": "an instant camera pushes out the printed photo, motor whirr and a small click",
+  "kin": []
  },
  "PigOink": {
   "kind": "sound",
@@ -5800,20 +6038,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "479ca40b6223",
    "listened": true,
-   "mark": 7.7,
+   "redo": "",
+   "stamp": "a8e7c6cc0c92",
+   "mark": 8.3,
    "marks": {
-    "recognise": 7.7,
-    "mood": 7.5,
-    "body": 7.6,
-    "shape": 7.8,
-    "clean": 7.7
+    "recognise": 8.37,
+    "mood": 8.53,
+    "body": 7.9,
+    "shape": 8.3,
+    "clean": 8.2
    },
-   "heard": "sharp slap into water",
-   "good": "distinct splash and scattered droplets",
-   "improve": "soften initial crack and articulate sole contact",
-   "redo": ""
+   "heard": "cartoon puddle stomp with a bubbling plop / wet slap followed by a water plop / a boot splashing through a puddle",
+   "good": "delightful trailing droplet",
+   "improve": "add slightly more sole contact // integrate detached final plop // soften the slightly brittle attack"
   }
  },
  "ProblemSwap": {
@@ -5839,20 +6077,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "c918b400678e",
    "listened": true,
-   "mark": 7.3,
+   "redo": "",
+   "stamp": "90626d4e0673",
+   "mark": 8.1,
    "marks": {
-    "recognise": 6.3,
-    "mood": 8.7,
-    "body": 7.0,
-    "shape": 8.0,
-    "clean": 7.97
+    "recognise": 7.63,
+    "mood": 8.77,
+    "body": 7.33,
+    "shape": 8.4,
+    "clean": 8.47
    },
-   "heard": "cartoon laser ricocheting into static",
-   "good": "playful elastic zap",
-   "improve": "create two opposing pitch movements suggesting exchanged positions",
-   "redo": ""
+   "heard": "rubbery rising and falling space whistle / springy sci-fi warp whistle / a rubbery sci-fi teleport swoop",
+   "good": "comical pitch reversal",
+   "improve": "punctuate both ends with teleport pops // add electrical snap and paired arrival // distinguish two crossing travellers"
   }
  },
  "ProblemWhistle": {
@@ -5956,20 +6194,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "55e63f854cd9",
    "listened": true,
-   "mark": 7.8,
+   "redo": "",
+   "stamp": "40d183ed7b0a",
+   "mark": 8.4,
    "marks": {
-    "recognise": 8.57,
-    "mood": 8.37,
-    "body": 6.83,
-    "shape": 7.87,
-    "clean": 8.97
+    "recognise": 8.53,
+    "mood": 8.83,
+    "body": 7.4,
+    "shape": 8.5,
+    "clean": 8.63
    },
-   "heard": "two low electronic rejection tones",
-   "good": "gentle unmistakable refusal",
-   "improve": "add soft buzzy harmonics and a slight downward step",
-   "redo": ""
+   "heard": "two low, gently descending synth honks / tiny two-note comic refusal / two low comic synth toots",
+   "good": "friendly unmistakable denial",
+   "improve": "add a little buzzy texture // add slightly richer buzzy harmonics // add subtle buzzy harmonics"
   }
  },
  "PurchaseDone": {
@@ -6045,6 +6283,13 @@
    "improve": "replace rubbery chirps with breathier, softer animal vocalisation",
    "redo": ""
   }
+ },
+ "RankUp": {
+  "kind": "sound",
+  "words": "a brass fanfare",
+  "like": "FindEpic",
+  "brief": "a promotion to a new rank, a proud and slightly silly office fanfare",
+  "kin": []
  },
  "Return": {
   "kind": "music",
@@ -6639,20 +6884,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "ba1614f11c4b",
    "listened": true,
-   "mark": 7.2,
+   "redo": "",
+   "stamp": "3c9c14fef4a6",
+   "mark": 8.3,
    "marks": {
-    "recognise": 6.83,
-    "mood": 7.47,
-    "body": 6.83,
-    "shape": 7.13,
-    "clean": 7.57
+    "recognise": 8.4,
+    "mood": 8.57,
+    "body": 7.97,
+    "shape": 8.23,
+    "clean": 8.17
    },
-   "heard": "windy woodland with a hooting owl",
-   "good": "convincing nocturnal stillness",
-   "improve": "distance the owl, vary calls, add rustling foliage",
-   "redo": ""
+   "heard": "breezy nocturnal woodland with hooting owl / nocturnal woodland breeze with a hooting owl / breezy nighttime woodland with insects and a hooting owl",
+   "good": "peaceful mystery and convincing owl",
+   "improve": "place owl farther away // push owl farther into the distance // give the owl more distance"
   }
  },
  "RoomHospital": {
@@ -7253,20 +7498,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "e75cde2a36b2",
    "listened": true,
-   "mark": 7.8,
+   "redo": "",
+   "stamp": "30d4c0b763a8",
+   "mark": 8.1,
    "marks": {
-    "recognise": 9.0,
-    "mood": 7.0,
-    "body": 6.8,
-    "shape": 7.5,
-    "clean": 8.5
+    "recognise": 9.2,
+    "mood": 7.57,
+    "body": 7.1,
+    "shape": 8.07,
+    "clean": 8.7
    },
-   "heard": "slow muffled heartbeat",
-   "good": "unmistakable paired thumps",
-   "improve": "accelerate slightly, differentiate valve impacts",
-   "redo": ""
+   "heard": "slow, muffled double heartbeat / isolated heartbeat with paired bass thumps / slow double heartbeat",
+   "good": "unmistakable paired pulses",
+   "improve": "add organic valve texture and slightly quicker tense pacing // add organic valve texture and slight timing variation // add organic chest resonance and slight timing variation"
   }
  },
  "ShopPowerCut": {
@@ -7325,20 +7570,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "67a69f2abbb9",
    "listened": true,
-   "mark": 7.3,
+   "redo": "",
+   "stamp": "c956d3c87165",
+   "mark": 8.0,
    "marks": {
-    "recognise": 6.7,
-    "mood": 7.8,
-    "body": 6.3,
-    "shape": 7.6,
-    "clean": 7.9
+    "recognise": 7.77,
+    "mood": 8.2,
+    "body": 7.5,
+    "shape": 8.1,
+    "clean": 8.53
    },
-   "heard": "handful of hard plastic pieces rattling",
-   "good": "lively irregular clatter",
-   "improve": "add hollow joint knocks and movement rhythm",
-   "redo": ""
+   "heard": "wooden pieces clattering together / small wooden pieces clattering together / loose wooden pieces clattering",
+   "good": "playful irregular articulation",
+   "improve": "add hollow joint knocks for skeletal character // introduce larger hollow joint knocks // add hollow lower bone knocks"
   }
  },
  "SkeletonSpot": {
@@ -7480,20 +7725,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "681b4d9d6c30",
    "listened": true,
-   "mark": 7.5,
+   "redo": "",
+   "stamp": "610fbba83879",
+   "mark": 8.4,
    "marks": {
-    "recognise": 6.9,
-    "mood": 8.1,
-    "body": 7.0,
-    "shape": 7.4,
-    "clean": 8.0
+    "recognise": 8.4,
+    "mood": 8.63,
+    "body": 8.0,
+    "shape": 8.5,
+    "clean": 8.33
    },
-   "heard": "wet suction cup popping free",
-   "good": "compact rubbery squelch",
-   "improve": "distinguish springy takeoff from soft landing",
-   "redo": ""
+   "heard": "cartoon suction pop and squelch / quick cartoon squelch and pop / quick rubbery squelch and plop",
+   "good": "compact elastic gesture",
+   "improve": "slightly emphasise the landing weight // slightly round out landing // add a tiny suction sound before landing"
   }
  },
  "SmashCactus": {
@@ -7943,20 +8188,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "86879a4c1a05",
    "listened": true,
-   "mark": 6.6,
+   "redo": "",
+   "stamp": "f2113c257e31",
+   "mark": 8.0,
    "marks": {
-    "recognise": 6.3,
-    "mood": 7.17,
-    "body": 5.6,
-    "shape": 7.13,
-    "clean": 7.73
+    "recognise": 7.63,
+    "mood": 8.47,
+    "body": 7.97,
+    "shape": 8.23,
+    "clean": 7.87
    },
-   "heard": "pressurized steam with insect chirring",
-   "good": "unsettling chitter texture",
-   "improve": "add guttural breath, mandible clicks and aggressive phrasing",
-   "redo": ""
+   "heard": "rasping monster hiss / snarling creature exhaling through rattling teeth / angry insect screeching through a hiss",
+   "good": "threatening textured growl beneath hiss",
+   "improve": "add distinctive chittering mandibles // add distinct chitinous mandible clicks // add deeper mandible resonance for scale"
   }
  },
  "SpiderLand": {
@@ -8293,6 +8538,15 @@
    "improve": "extend mechanical wind-down and introduce crank fluctuations",
    "redo": ""
   }
+ },
+ "StreakReward": {
+  "kind": "sound",
+  "words": "a reward chime with coins",
+  "like": "FindEpic",
+  "brief": "the reward for playing several days in a row, rising dings and coins",
+  "kin": [
+   "a bell ringing"
+  ]
  },
  "Supermarket": {
   "kind": "music",
@@ -9049,6 +9303,40 @@
    "redo": ""
   }
  },
+ "TornadoFling": {
+  "kind": "sound",
+  "words": "a whirlwind throwing something away",
+  "like": "CannonFly",
+  "brief": "a tornado flings somebody far away, wind-up and one big slingshot whoosh",
+  "kin": [
+   "a whoosh"
+  ]
+ },
+ "TornadoLift": {
+  "kind": "sound",
+  "words": "a person being sucked up by wind",
+  "like": "CannonFly",
+  "brief": "a tornado sucks somebody up, suction and a spiralling whoosh that rises, comic",
+  "kin": [
+   "a whoosh"
+  ]
+ },
+ "TornadoLoop": {
+  "kind": "loop",
+  "words": "a tornado roaring",
+  "like": "StormLoop",
+  "brief": "standing close to a giant tornado, a deep roaring wind with things rattling in it, a loop",
+  "kin": []
+ },
+ "TornadoSiren": {
+  "kind": "sound",
+  "words": "a tornado warning siren",
+  "like": "StormSiren",
+  "brief": "a small town tornado siren winds up and wails. A warning: a tornado is coming",
+  "kin": [
+   "a siren"
+  ]
+ },
  "VampireHiss": {
   "kind": "sound",
   "brief": "a vampire hissing with bared teeth, frightening",
@@ -9149,21 +9437,30 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "9255ea236a81",
    "listened": true,
-   "mark": 7.6,
+   "redo": "",
+   "stamp": "d85e6d236a7f",
+   "mark": 8.0,
    "marks": {
-    "recognise": 7.0,
-    "mood": 7.5,
-    "body": 7.2,
-    "shape": 8.0,
-    "clean": 8.5
+    "recognise": 7.77,
+    "mood": 7.9,
+    "body": 7.9,
+    "shape": 8.2,
+    "clean": 8.07
    },
-   "heard": "water pouring into a container",
-   "good": "detailed bubbling and splashing",
-   "improve": "broaden cascade, add ceramic resonance",
-   "redo": ""
+   "heard": "bubbling stream pouring into a pool / steady water pouring into a pool / steady stream pouring into water",
+   "good": "sustained cascade with lively gurgles",
+   "improve": "soften hollow glugs slightly // add broader waterfall wash beneath individual splashes // broaden the cascade and soften hollow glugs"
   }
+ },
+ "Whistle": {
+  "kind": "sound",
+  "words": "a person blowing a whistle",
+  "like": "TeacherWhistle",
+  "brief": "a player blows a referee whistle to lure or warn, one sharp comic blast",
+  "kin": [
+   "a whistle"
+  ]
  },
  "Win": {
   "kind": "music",
@@ -9417,6 +9714,15 @@
    "good": "purposeful sniff groups and final breath",
    "improve": "add subtle low canine throat vibration // add subtle throat rumble for wolfish menace // add subtle low muzzle rumble for wolf size"
   }
+ },
+ "WrenchTurn": {
+  "kind": "sound",
+  "words": "a wrench turning a bolt",
+  "like": "LeverPull",
+  "brief": "a wrench tightens a big bolt, a ratchet and a metal creak",
+  "kin": [
+   "a small metal click"
+  ]
  },
  "YetiRoar": {
   "kind": "sound",

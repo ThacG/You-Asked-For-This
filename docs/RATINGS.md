@@ -18,13 +18,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 22 | 8.5 | 22 | 0 | 0 |
-| [Characters](#characters) | 73 | 8.3 | 73 | 0 | 0 |
+| [Characters](#characters) | 76 | 8.3 | 76 | 0 | 0 |
 | [Models](#models) | 996 | 8.1 | 752 | 0 | 0 |
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 234 | 7.9 | 151 | 10 | 4 |
-| [Music](#music) | 26 | 8.0 | 25 | 0 | 0 |
+| [Sounds](#sounds) | 270 | 7.9 | 151 | 9 | 63 |
+| [Music](#music) | 26 | 8.1 | 25 | 0 | 1 |
 | [Concept art](#concept-art) | 129 | 8.9 | 129 | 0 | 0 |
 
 ## Make these again first
@@ -42,7 +42,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **5.8** | Rabbit Squeak (sounds) | Astra: replace rubbery chirps with breathier, softer animal vocalisation |
 | **5.8** | Snow Roll (sounds) | Astra: build accelerating snowy compression and growing mass |
 | **5.8** | Stapler (sounds) | Astra: enlarge spring tension and housing resonance |
-| **5.9** | Orb Hum (sounds) | Astra: animate the hum with beating harmonics and airborne shimmer |
 
 ## Places
 
@@ -113,6 +112,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.3** | Duck | The chest feathers end in points and the wings are smaller than in the picture | gate |
 | **8.3** | Ghost | The folds are shallow and the arms hang straighter than in the picture | gate |
 | **8.3** | Gnome | Hat has less wear than the picture | gate |
+| **8.3** | Grandma | Slimmer body and smaller head than the picture, cheeks are round dots instead of a blush, hair locks look a little carved | gate |
 | **8.3** | Magnet | sleepy lids, paint less chipped than in the picture | gate |
 | **8.3** | Ninja | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. No quilting on the jacket. | gate |
 | **8.3** | Penguin | The tailcoat only shows from the side and the back | gate |
@@ -132,12 +132,14 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.4** | Donut | The sprinkles sit in a more even pattern than in the picture and the left rim shows little dough | gate |
 | **8.4** | Fish | The bowl is solid because the game has no clear glass for it, and the fins are stiffer than the veils in the picture | gate |
 | **8.4** | Football | cleaner than the picture, no grass stain | gate |
+| **8.4** | Frog | Heavier brows and smaller eyes than the picture, and warts on the back are coarse | gate |
 | **8.4** | Ice Cream | The strawberry scoop drips less and the smile is small | gate |
 | **8.4** | Pizza | The drips are thicker and the browning of the cheese is weaker than drawn | gate |
 | **8.4** | Snake | The coils are wider and less even than the neat ring in the picture | gate |
 | **8.4** | Train | Smoke is one lump and the face is dark wood | gate |
 | **8.5** | Cheese | The bite at the thin end is seen from the side more than from the front, and the rind is straighter than in the picture | gate |
 | **8.5** | Kaiju | Thac's pick, strong outline and crystals | first look |
+| **8.5** | Octopus | Skin is one even violet without the brushed darker patches of the picture, and suckers of the curled arms bunch together | gate |
 | **8.5** | Piano | Pale grain is broader than the worn paint of the picture | gate |
 | **8.5** | Shark | The snout is wider than in the picture and the collar is thin | gate |
 | **8.6** | Brainrot | The flakes on the crust are few and a little regular | gate |
@@ -686,7 +688,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **5.8** | Rabbit Squeak | Astra: replace rubbery chirps with breathier, softer animal vocalisation | Astra |
 | **5.8** | Snow Roll | Astra: build accelerating snowy compression and growing mass | Astra |
 | **5.8** | Stapler | Astra: enlarge spring tension and housing resonance | Astra |
-| **5.9** | Orb Hum | Astra: animate the hum with beating harmonics and airborne shimmer | Astra |
 | **6** | Problem Lava | Astra: thicken bubbling, add sustained sizzling and subterranean rumble | Astra |
 | **6.1** | Smash Pots | Astra: replace bright ringing with chunky ceramic impacts | Astra |
 | **6.2** | Room Castle | Astra: establish stone reflections, torch crackle and longer timber creaks | Astra |
@@ -694,7 +695,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.3** | Spider Step | Astra: layer overlapping claw patterns and heavier foot contacts | Astra |
 | **6.5** | Statue Scrape | Astra: replace motorlike pitching with gritty stone friction | Astra |
 | **6.6** | Robot Roll | Astra: isolate electric whine and rubber contact | Astra |
-| **6.6** | Spider Hiss | Astra: add guttural breath, mandible clicks and aggressive phrasing | Astra |
 | **6.7** | Chest Loot | Astra: separate hinge creak from unmistakable bright coin jingles | Astra |
 | **6.7** | Mirror Turn Loop | Astra: replace metallic squeals with granular stone friction | Astra |
 | **6.7** | Shark Burst | Astra: reverse the movement impression with an ascending surge and jaw snap | Astra |
@@ -705,31 +705,18 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.9** | Zombie Step | Astra: extend the dragging scrape and emphasize uneven weight transfer | Astra |
 | **7** | Bone Throw | Astra: heavier air displacement, faster initial throw | Astra |
 | **7** | Catapult Throw | Astra: precede release with tension creak and extend projectile whoosh | Astra |
-| **7.1** | Bees Angry | Astra: denser swarm, more aggressive overlapping approaches | Astra |
-| **7.1** | Mutation Sparkle | Astra: introduce an uncanny pitch bend suggesting transformation | Astra |
 | **7.1** | Room Hospital | Astra: give beeps clinical timbre, corridor echoes and intermittent dropouts | Astra |
 | **7.1** | Storm Loop | Astra: add abrasive sand impacts and turbulent bass | Astra |
-| **7.2** | Bats Swarm | Astra: add circling passes and sharper ultrasonic-like squeaks | Astra |
 | **7.2** | Cannon Fly | Astra: sustain turbulent wind to convey prolonged airborne travel | Astra |
-| **7.2** | Film Tear | Astra: add spatial distortion, tearing transients and an otherworldly resonance | Astra |
-| **7.2** | Gravity Off | Astra: longer downward motor glide into weightless drifting harmonics | Astra |
-| **7.2** | Lunchbox | Astra: add hollow tin resonance and lid contact | Astra |
-| **7.2** | Room Graveyard | Astra: distance the owl, vary calls, add rustling foliage | Astra |
 | **7.3** | Gravity On | Astra: add staggered falling objects and floor resonance | Astra |
 | **7.3** | Kaiju Bite | Astra: distinguish jaw closure from structural collapse | Astra |
-| **7.3** | Problem Swap | Astra: create two opposing pitch movements suggesting exchanged positions | Astra |
 | **7.3** | Robot Zap | Astra: replace explosive onset with branching electrical crackles | Astra |
-| **7.3** | Skeleton Rattle | Astra: add hollow joint knocks and movement rhythm | Astra |
 | **7.3** | Wizard Mumble | Astra: give syllables a deliberate ritual cadence | Astra |
-| **7.4** | Alien Chatter | Astra: add unsettling throat clicks and stranger pitch changes | Astra |
 | **7.4** | Film Drift | Astra: add subtle capsule ventilation and interior resonance | Astra |
 | **7.4** | Shark Swim | Astra: sustain slicing wake instead of splash | Astra |
 | **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
 | **7.4** | Zombie Groan | Astra: introduce decaying breath and irregular throat rattles | Astra |
-| **7.5** | Blast | Astra: shorten cavernous exhaust and suggest smaller machinery | Astra |
-| **7.5** | Devil Laugh | Astra: deepen chest resonance, add sinister vocal roughness | Astra |
 | **7.5** | Room Mansion | Astra: sustain clock ticking, lengthen timber groans | Astra |
-| **7.5** | Slime Squish | Astra: distinguish springy takeoff from soft landing | Astra |
 | **7.6** | Ceiling Creak | Astra: lead with stressed stone fractures before smaller fragments fall | Astra |
 | **7.6** | Coin Jingle | Astra: more distinct overlapping coin rings | Astra |
 | **7.6** | Dinosaur Snap | Astra: heavier jaw collision, more displaced air | Astra |
@@ -739,27 +726,78 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.6** | Room Station | Astra: introduce distinctive futuristic machinery textures | Astra |
 | **7.6** | Skeleton Spot | Astra: separate bone chatter from vocal rasp | Astra |
 | **7.6** | Slime Blorp | Astra: slow the rebounds, give each landing more mass | Astra |
-| **7.6** | Waterfall | Astra: broaden cascade, add ceramic resonance | Astra |
-| **7.7** | Guest Cough | Astra: soften the suspiciously percussive final knocks | Astra |
 | **7.7** | Laser On | Astra: layer distinct beam activations and sustained hum | Astra |
-| **7.7** | Orb Pop | Astra: add magical pitch dispersion and fuller burst | Astra |
 | **7.7** | Pad Step | Astra: add yielding metal movement beneath the footfall | Astra |
-| **7.7** | Problem Splash | Astra: soften initial crack and articulate sole contact | Astra |
 | **7.7** | Robot Scan | Astra: add pulsing beam texture and reduce siren character | Astra |
 | **7.7** | Wade Step | Astra: add submerged resistance and a heavier trailing slosh | Astra |
-| **7.8** | Dinosaur Munch 2 | Astra: add predatory breathing and a swallowing finish | Astra |
-| **7.8** | Purchase Denied | Astra: add soft buzzy harmonics and a slight downward step | Astra |
 | **7.8** | Robot Beep | Astra: add deliberate scanning pulses and subtle mechanical movement | Astra |
-| **7.8** | Shop Heartbeat | Astra: accelerate slightly, differentiate valve impacts | Astra |
 | **7.8** | Snake Hiss | Astra: sustain more distinctly serpentine sibilance | Astra |
 | **7.8** | Tape | Astra: distinguish dispenser blade snap from peeling | Astra |
-| **7.9** | Fuse Hiss | Astra: finer continuous hiss beneath less repetitive crackles | Astra |
 | **7.9** | Stone Fall | Astra: extend the cave reflections and deepen stone resonance | Astra |
 | **7.9** | Surprise Jam | Astra: add brief motor strain and buckling to communicate jamming | Astra |
+| **–** | Air Horn | nobody has judged it yet | computer |
+| **–** | Alien Chatter | not heard yet | computer |
+| **–** | Award Reveal | nobody has judged it yet | computer |
+| **–** | Basket Drop | nobody has judged it yet | computer |
+| **–** | Bats Swarm | not heard yet | computer |
+| **–** | Bees Angry | not heard yet | computer |
+| **–** | Blast | not heard yet | computer |
+| **–** | Boss Page | nobody has judged it yet | computer |
+| **–** | Closing Arctic | nobody has judged it yet | computer |
+| **–** | Closing Backrooms | nobody has judged it yet | computer |
+| **–** | Closing Beach | nobody has judged it yet | computer |
+| **–** | Closing Castle | nobody has judged it yet | computer |
+| **–** | Closing Cavern | nobody has judged it yet | computer |
 | **–** | Closing Circus | nobody has judged it yet | computer |
 | **–** | Closing City | nobody has judged it yet | computer |
+| **–** | Closing Desert | nobody has judged it yet | computer |
+| **–** | Closing Farm | nobody has judged it yet | computer |
+| **–** | Closing Forest | nobody has judged it yet | computer |
+| **–** | Closing Graveyard | nobody has judged it yet | computer |
+| **–** | Closing Hospital | nobody has judged it yet | computer |
+| **–** | Closing Hotel | nobody has judged it yet | computer |
+| **–** | Closing Mansion | nobody has judged it yet | computer |
+| **–** | Closing Moon | nobody has judged it yet | computer |
+| **–** | Closing Museum | nobody has judged it yet | computer |
 | **–** | Closing Prison | nobody has judged it yet | computer |
 | **–** | Closing Station | nobody has judged it yet | computer |
+| **–** | Closing Underwater | nobody has judged it yet | computer |
+| **–** | Closing Volcano | nobody has judged it yet | computer |
+| **–** | Daily Stamp | nobody has judged it yet | computer |
+| **–** | Detector Beep | nobody has judged it yet | computer |
+| **–** | Devil Laugh | not heard yet | computer |
+| **–** | Dinosaur Munch 2 | not heard yet | computer |
+| **–** | Film Tear | not heard yet | computer |
+| **–** | Fuse Hiss | not heard yet | computer |
+| **–** | Gravity Off | not heard yet | computer |
+| **–** | Guest Cough | not heard yet | computer |
+| **–** | House Tear | nobody has judged it yet | computer |
+| **–** | Index New | nobody has judged it yet | computer |
+| **–** | Key Wind | nobody has judged it yet | computer |
+| **–** | Level Up | nobody has judged it yet | computer |
+| **–** | Lunchbox | not heard yet | computer |
+| **–** | Mutation Sparkle | not heard yet | computer |
+| **–** | Net Throw | nobody has judged it yet | computer |
+| **–** | Orb Hum | not heard yet | computer |
+| **–** | Orb Pop | not heard yet | computer |
+| **–** | Photo Print | nobody has judged it yet | computer |
+| **–** | Problem Splash | not heard yet | computer |
+| **–** | Problem Swap | not heard yet | computer |
+| **–** | Purchase Denied | not heard yet | computer |
+| **–** | Rank Up | nobody has judged it yet | computer |
+| **–** | Room Graveyard | not heard yet | computer |
+| **–** | Shop Heartbeat | not heard yet | computer |
+| **–** | Skeleton Rattle | not heard yet | computer |
+| **–** | Slime Squish | not heard yet | computer |
+| **–** | Spider Hiss | not heard yet | computer |
+| **–** | Streak Reward | nobody has judged it yet | computer |
+| **–** | Tornado Fling | nobody has judged it yet | computer |
+| **–** | Tornado Lift | nobody has judged it yet | computer |
+| **–** | Tornado Loop | nobody has judged it yet | computer |
+| **–** | Tornado Siren | nobody has judged it yet | computer |
+| **–** | Waterfall | not heard yet | computer |
+| **–** | Whistle | nobody has judged it yet | computer |
+| **–** | Wrench Turn | nobody has judged it yet | computer |
 
 <details><summary>151 sounds that are good enough</summary>
 
@@ -923,7 +961,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **7.4** | Brainrot Song | Astra: distinguish handclaps clearly; smooth vocal edits | Astra |
 | **8** | Backrooms | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Beach | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Capsule | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
@@ -949,6 +986,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Film 1 | Astra: comic timing | Astra |
 | **8.4** | Music | Astra: relaxed syncopation and warm chords | Astra |
 | **8.8** | Problem Music | Astra: infectious syncopation and playful melody | Astra |
+| **–** | Brainrot Song | not heard yet | computer |
 
 ## Concept art
 
