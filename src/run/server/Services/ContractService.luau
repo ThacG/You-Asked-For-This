@@ -12,6 +12,7 @@ local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local CreatureArt = require(ReplicatedStorage.Run.CreatureArt)
 local CreatureService = require(script.Parent.CreatureService)
 local CurseService = require(script.Parent.CurseService)
+local Deep = require(game:GetService("ReplicatedStorage").Run.Deep)
 local FindService = require(script.Parent.FindService)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local Floor = require(script.Parent.Parent.Floor)
@@ -79,7 +80,7 @@ local function habit(): string?
 end
 
 local function jump(): number
-	return if has("LowGravity") then RunConfig.LowGravityJump else 7.2
+	return (if has("LowGravity") then RunConfig.LowGravityJump else 7.2) * (if map and map.id == "Underwater" then Deep.Jump else 1) -- the water carries
 end
 
 -- The balloon lifts whoever holds it.
@@ -876,7 +877,7 @@ function ContractService.Prepare(player: Player)
 	local humanoid = Body.humanoid(player)
 	if humanoid then
 		humanoid.UseJumpPower = false
-		Body.jump(humanoid, if round and has("LowGravity") then RunConfig.LowGravityJump else 7.2)
+		Body.jump(humanoid, if round then jump() else 7.2)
 	end
 	ProblemService.Prepare(player)
 end

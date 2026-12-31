@@ -9,6 +9,7 @@ local HotelActs = require(script.Parent.Parent.HotelActs)
 local ArcticActs = require(script.Parent.Parent.ArcticActs)
 local CandyActs = require(script.Parent.Parent.CandyActs)
 local VolcanoActs = require(script.Parent.Parent.VolcanoActs)
+local DeepActs = require(script.Parent.Parent.DeepActs)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CastleActs = require(script.Parent.Parent.CastleActs)
@@ -624,7 +625,7 @@ local tools = {
 		end
 	end,
 }
-for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, CandyActs, VolcanoActs } do
+for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, CandyActs, VolcanoActs, DeepActs } do
 	for only, act in more(tools) do
 		acts[only] = act
 	end
@@ -664,7 +665,7 @@ function PlaceService.Load(map: any, id: string, seed: number, reward: number)
 			prompt.Triggered:Connect(function(player)
 				local now = job
 				local mine = now and now.hidden[player]
-				if player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") or player:GetAttribute("Flight") or player:GetAttribute("Whirled") then
+				if player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") or player:GetAttribute("Flight") or player:GetAttribute("Whirled") or player:GetAttribute("Turtle") then
 					return -- no hands free
 				end
 				if now == new and new.opened and (mine or (new.now >= spot.readyAt and Body.near(player, hook.WorldPosition, 12))) then

@@ -276,7 +276,7 @@ local function sort()
 	local limit = if UserInputService.PreferredInput == Enum.PreferredInput.Touch or not Obey.look().extras then FIELD.touch else FIELD.near
 	for _, row in rows do
 		local away = ((row.at - eye) * FLAT).Magnitude
-		local far = not row.folder:GetAttribute("Flat") and away > (if row.far then limit - FIELD.slack else limit)
+		local far = not row.folder:GetAttribute("Flat") and not row.folder:GetAttribute("Kelp") and away > (if row.far then limit - FIELD.slack else limit)
 		if far ~= row.far then
 			hide(row, far)
 		end
@@ -402,7 +402,7 @@ local function spot(item: Instance)
 end
 
 local function enter(map: Instance)
-	if map.Name ~= "ContractMap" or map:GetAttribute("Place") ~= "Farm" then
+	if map.Name ~= "ContractMap" or (map:GetAttribute("Place") ~= "Farm" and map:GetAttribute("Place") ~= "Underwater") then -- the kelp sways like corn
 		return
 	end
 	local function look(item: Instance)

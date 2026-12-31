@@ -391,7 +391,7 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	local nature = workspace:GetAttribute("DevNature") :: any
 	local prey = quarry.brain.new(plan.chicken.x, plan.chicken.z, seed, if quarry.brain.Natures[nature] then nature else nil)
 	local odd: Twists = twists or {}
-	noises.echo = (if odd.echo then RunConfig.Echo else 1) * (odd.loud or 1)
+	noises.echo = (if odd.echo then RunConfig.Echo else 1) * (odd.loud or 1) * (Layout.Hunt and Layout.Hunt.echo or 1) -- under water it carries further
 	if odd.slick then -- nobody has grip, so they start, stop and turn badly too
 		prey.push, prey.twist = 45, 6
 	end
@@ -1026,7 +1026,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") and not player:GetAttribute("Whirled") and not player:GetAttribute("Bubble") then
+		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") and not player:GetAttribute("Whirled") and not player:GetAttribute("Bubble") and not player:GetAttribute("Turtle") then
 			local x, z = toMap(root.Position)
 			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
 			local lookX, lookZ, seen = -look.X, look.Z, looks[player]

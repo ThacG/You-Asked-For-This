@@ -33,6 +33,7 @@ Treasures.Catches = {
 	Castle = { "Crown", "Hunters always see the wearer" },
 	Candyland = { "Fizz", "Fizzes loudly when you stand still" },
 	Volcano = { "Spark", "It pops like a firework now and then" },
+	Underwater = { "Float", "It floats away when you let go" },
 	Arctic = { "Melt", "Loses value in warm hands" },
 	Desert = { "Heat", "Stop to cool it every ten seconds" },
 	Farm = { "Crack", "Cracks a little when you sprint" },

@@ -35,6 +35,8 @@ Finds.Acts = {
 	Aurora = { near = 20, reach = 9 }, -- whoever stands in it stays warm for the rest of the contract
 	Sneeze = { action = "Tickle", hold = 2, uses = 1, near = 16, reach = 24 }, -- everything loose in front flies a terrace up, see FindService
 	Nest = { near = 16 }, -- the warm egg lies in it from the start
+	Clam = { action = "Reach in", hold = 0.3, near = 16 }, -- open now and then, see shared/Deep and FindService
+	Whale = { near = 0 }, -- nobody presses anything: it passes once, after a while
 } :: { [string]: { [string]: any } }
 
 local function find(id: string, place: string, percent: number, act: string, name: string, tip: string, more: { [string]: any }?): Find
@@ -86,6 +88,8 @@ Finds.List = {
 	find("LemonadeSpring", "Candyland", 6, "Geyser", "LEMONADE SPRING", "Step in. Land somewhere you like."),
 	find("TickleHead", "Volcano", 12, "Sneeze", "TICKLISH HEAD", "There is a tickle under that nose.", { main = "TickleHead", rank = 4, gifts = 1 }),
 	find("WarmNest", "Volcano", 6, "Nest", "WARM NEST", "Somebody left an egg on the heating."),
+	find("BigPearl", "Underwater", 12, "Clam", "THE BIG PEARL", "It opens for a moment. Do not dawdle.", { main = "GiantClam", rank = 4, gifts = 1 }),
+	find("PassingWhale", "Underwater", 6, "Whale", "PASSING WHALE", "It sings, and everybody breathes again."),
 } :: { Find }
 
 -- Finds that have a model of their own. Until it is there they use the piece named in their row. The server says which ones are there.
@@ -117,6 +121,8 @@ Finds.Notices = {
 	FindSeen = { "ALL IS REVEALED", "Yellow: the objective. Red: whatever hunts.", "info" },
 	FindHush = { "SHHH", "Hunters notice much less for 20 seconds.", "good" },
 	FindSneeze = { "BLESS YOU", "Everything went one step up the hill.", "good" },
+	FindClamShut = { "CLOSED FOR LUNCH", "Wait until the clam opens.", "info" },
+	FindClamHeld = { "GOTCHA", "The clam holds your hand and giggles.", "info" },
 } :: { [string]: { string } }
 
 Finds.Rows = {} :: { [string]: Find }

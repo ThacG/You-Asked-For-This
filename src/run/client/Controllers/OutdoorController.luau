@@ -234,6 +234,11 @@ local function enter(new: Instance)
 	map = new
 	if new:GetAttribute("Place") == "Forest" or new:GetAttribute("Place") == "Farm" or new:GetAttribute("Place") == "Castle" or new:GetAttribute("Place") == "Arctic" or new:GetAttribute("Place") == "Circus" or new:GetAttribute("Place") == "Candyland" or new:GetAttribute("Place") == "Volcano" then
 		air = breathe()
+	elseif new:GetAttribute("Place") == "Underwater" then
+		air = breathe()
+		-- What drifts here is pale specks in blue water, not fireflies.
+		local sea = air :: any
+		sea.flies.Color, sea.mist.Color = ColorSequence.new(Color3.fromHex("BEE8F4")), ColorSequence.new(Color3.fromHex("3A8AB0"))
 	elseif new:GetAttribute("Place") == "Graveyard" then
 		air = breathe(true)
 	elseif new:GetAttribute("Place") == "City" then

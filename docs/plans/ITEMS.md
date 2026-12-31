@@ -128,6 +128,12 @@ Numbers live in src/common/shared/Items.luau and Mutations.luau. This page expla
 | VolcanoHeavy | Basalt block | Epic | 2.4 x 1.8 x 1.8 | A six-sided block of basalt with a delivery label. |
 | VolcanoFragile | Obsidian mirror | Legendary | 1.5 x 1.7 x 0.4 | A polished black mirror in a thin brass ring. |
 | VolcanoTreasure | Fire opal | Mythic | 1.3 x 1.2 x 1.3 | An opal with red and orange fire in it, on a small cushion. |
+| UnderwaterRoll | Rolling sea urchin | Common | 1.2 x 1.1 x 1.2 | A round purple urchin with soft blunt spines. |
+| UnderwaterLoud | Ship's horn | Uncommon | 1.6 x 1.2 x 1 | A brass horn with a rubber bulb and one barnacle. |
+| UnderwaterGlow | Lamp fish jar | Rare | 1 x 1.6 x 1 | A jar with a small friendly glowing fish. |
+| UnderwaterHeavy | Barnacled safe | Epic | 2.2 x 2.2 x 2 | A small iron safe crusted with shells. |
+| UnderwaterFragile | Glass conch | Legendary | 1.5 x 1.2 x 1.1 | A clear blue shell of thin glass. |
+| UnderwaterTreasure | Bubble crown | Mythic | 1.4 x 1.2 x 1.4 | A crown of pearls that would rather float. |
 | WarmEgg | Warm stone egg | Mythic, nest only | 1.4 x 1.8 x 1.4 | A speckled stone egg that glows from inside. |
 | CastleRoll | Cannonball | Common | 1.3 × 1.3 × 1.3 | Pitted iron ball with a paper postage stamp and a return address label. |
 | CastleLoud | Royal trumpet | Uncommon | 0.8 × 1 × 1.7 | Brass herald trumpet with a small blue pennant, a crown in relief, a dent in the bell. |

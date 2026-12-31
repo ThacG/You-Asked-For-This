@@ -123,7 +123,7 @@ local function find(name: string): { BasePart }
 	local ready = pieces
 	if not ready then
 		local list: { [string]: { BasePart } } = {}
-		for _, set in { "SmashPieces", "OfficePieces", "DesertPieces", "CavernPieces", "GraveyardPieces", "TownPieces", "FarmPieces", "KeepPieces", "ArcticPieces", "CandyPieces", "FairPieces", "HotelPieces", "VolcanoPieces" } do -- wrecks, chunks and single goods
+		for _, set in { "SmashPieces", "OfficePieces", "DesertPieces", "CavernPieces", "GraveyardPieces", "TownPieces", "FarmPieces", "KeepPieces", "ArcticPieces", "CandyPieces", "FairPieces", "HotelPieces", "VolcanoPieces", "UnderwaterPieces" } do -- wrecks, chunks and single goods
 			local folder = ReplicatedStorage:FindFirstChild(set)
 			for _, part in if folder then folder:GetChildren() else {} do
 				if part:IsA("BasePart") then

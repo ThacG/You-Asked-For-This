@@ -172,6 +172,14 @@ Items.Places = {
 		{ trait = "Fragile", name = "Obsidian mirror", value = 168, size = Vector3.new(1.5, 1.7, 0.4), color = hex("241E30") },
 		{ trait = "Treasure", name = "Fire opal", value = 375, size = Vector3.new(1.3, 1.2, 1.3), color = hex("FF5E6E") },
 	},
+	Underwater = {
+		{ trait = "Roll", name = "Rolling sea urchin", value = 12, size = Vector3.new(1.2, 1.1, 1.2), color = hex("5A3A6A") },
+		{ trait = "Loud", name = "Ship's horn", value = 27, size = Vector3.new(1.6, 1.2, 1), color = hex("B07A3A") },
+		{ trait = "Glow", name = "Lamp fish jar", value = 48, size = Vector3.new(1, 1.6, 1), color = hex("7CF0D8") },
+		{ trait = "Heavy", name = "Barnacled safe", value = 92, size = Vector3.new(2.2, 2.2, 2), color = hex("4A5A60") },
+		{ trait = "Fragile", name = "Glass conch", value = 168, size = Vector3.new(1.5, 1.2, 1.1), color = hex("BEE8F4") },
+		{ trait = "Treasure", name = "Bubble crown", value = 375, size = Vector3.new(1.4, 1.2, 1.4), color = hex("8FD8FF") },
+	},
 	Arctic = {
 		{ trait = "Roll", name = "Perfect snowball", value = 12, size = Vector3.new(1.3, 1.3, 1.3), color = hex("EAF4FA") },
 		{ trait = "Loud", name = "Icebreaker bell", value = 27, size = Vector3.new(1.2, 1.5, 1.2), color = hex("B8893C") },

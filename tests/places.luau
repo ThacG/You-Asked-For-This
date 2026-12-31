@@ -54,7 +54,7 @@ return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any,
 				for i in plan.shifts do
 					check(`a lever on both sides of gate`, levers[i] == 2)
 				end
-			elseif row.only == "Hides" or row.only == "Fires" or row.only == "Traffic" or row.only == "Tide" or row.only == "Cannons" or row.only == "Siege" or row.only == "Dig" or row.only == "Trades" or row.only == "Cold" or row.only == "Sugar" or row.only == "Lava" then
+			elseif row.only == "Hides" or row.only == "Fires" or row.only == "Traffic" or row.only == "Tide" or row.only == "Cannons" or row.only == "Siege" or row.only == "Dig" or row.only == "Trades" or row.only == "Cold" or row.only == "Sugar" or row.only == "Lava" or row.only == "Air" then
 				check(`{#list} of {row.least} in {id}`, #list >= row.least)
 				if row.only == "Dig" then
 					local hoards, count = Gadgets.hoards(#list, seed, row), {}

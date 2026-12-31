@@ -477,7 +477,7 @@ function Secrets.add(plan: any, layout: any, finds: { string }?, seed: number): 
 			continue
 		end
 		local random, before = Finds.dice(id .. "Place", seed), examine(plan, layout)
-		local secret = if row.act == "Dig" or row.act == "Aurora" or row.act == "Geyser" or row.act == "Nest" then bury(random, plan, layout, row, before, taken)
+		local secret = if row.act == "Dig" or row.act == "Aurora" or row.act == "Geyser" or row.act == "Nest" or row.act == "Whale" then bury(random, plan, layout, row, before, taken)
 			elseif row.act == "Lift" then press(random, plan, layout, row, before, taken)
 			elseif plan.pieces then zone(random, plan, layout, row, before, taken)
 			else chamber(random, plan, layout, row, before, taken)

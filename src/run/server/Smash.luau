@@ -40,6 +40,7 @@ Smash.Rock = {
 	Hoodoo = 3, RockArch = 3, StoneHead = 3, DesertWell = 3, SmileStone = 3,
 	RedBarn = 4, GrainSilo = 4,
 	CraterDrill = 4, TickleHead = 3,
+	DivingBell = math.huge, SeaDome = 4, SunkenShip = 4, ShipStern = 4, TempleGate = 3, WhaleBones = 3, CoralArch = 3, -- a bell never breaks
 	Keep = 4, GateHouse = 4, CornerTower = 4, RingWall = 4, RingWallBroken = 3, StableRow = 3, BlacksmithHouse = 3, -- only a giant gets through the wall
 	ClockTower = 4, BakeryHouse = 4, BarberHouse = 4, FireEscapeHouse = 4, BrownstoneHouse = 4, Cinema = 4, -- what a town is made of
 	Lighthouse = 4, ShipWreck = 4, OldBus = 4, Pyramid = math.huge, DigMound = math.huge,

@@ -79,6 +79,14 @@ Weather.Places = {
 		sky = "Harvest", lean = 34,
 		drone = "RoomCircus", loud = 0.25, -- until it has a sound of its own
 	},
+	-- Blue light on pale sand. Its own sky comes later, the one of the beach hides in the blue.
+	Underwater = {
+		day = look("3A6A88", "4A8AA8", 2.2, 13.5, 0.42, 2.6, "2A6E94", "0E3450", 0, 0, "C8F0FF", 0),
+		dusk = look("2C5470", "386E8C", 1.5, 14, 0.46, 3, "205876", "0A2A42", 0, 0, "B0E0F4", -0.02),
+		dark = look("0C1C2A", "122838", 0.12, 14, 0.5, 2.4, "0E2E44", "04101C", 0, 0, "18344A"),
+		sky = "Desert", lean = 40,
+		drone = "RoomForest", loud = 0.3, -- until it has a sound of its own
+	},
 	-- Dusk inside an old crater: ash in the air and the glow of the lake from below. The sky of the desert until it has its own.
 	Volcano = {
 		day = look("5A3A36", "8A5A48", 2.2, 17.4, 0.34, 2.2, "D8704A", "4A2830", 0.3, 0, "FFD8C0", 0.02),

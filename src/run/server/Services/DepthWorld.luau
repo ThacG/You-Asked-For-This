@@ -61,7 +61,7 @@ function World.ready(ctx: any, p: Player): boolean
 		and p.Parent == Players
 		and World.Member(p)
 		and Body.root(p) ~= nil
-		and not (p:GetAttribute("Swallowed") or p:GetAttribute("Frozen") or p:GetAttribute("Hidden") or p:GetAttribute("Flight") or p:GetAttribute("Whirled"))
+		and not (p:GetAttribute("Swallowed") or p:GetAttribute("Frozen") or p:GetAttribute("Hidden") or p:GetAttribute("Flight") or p:GetAttribute("Whirled") or p:GetAttribute("Turtle"))
 end
 
 function World.guard(ctx: any, part: BasePart, prompt: ProximityPrompt, act: (Player) -> (), before: boolean?)

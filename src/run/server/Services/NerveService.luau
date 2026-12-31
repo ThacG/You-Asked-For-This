@@ -1,5 +1,6 @@
 --!strict
 local Run = game:GetService("ReplicatedStorage").Run
+local Deep = require(game:GetService("ReplicatedStorage").Run.Deep)
 local Nerve = require(Run.Nerve)
 local Config = require(Run.RunConfig)
 local DepthMap = require(script.Parent.Parent.DepthMap)
@@ -197,6 +198,7 @@ function Service.Move(hunter: any, now: any, dt: number, before: string, level: 
 			* (if mind.angry and not mind.kind then Nerve.Pace else 1)
 			* (now.twists.pace or 1)
 			* now.hunt.pace
+			* (if now.map.id == "Underwater" and not (mind.kind and Deep.Water[mind.kind.own]) then Deep.Monster else 1)
 			* (if drag then drag(mind.x, mind.z) else 1)
 	)
 	if not ctx or not ctx.live then

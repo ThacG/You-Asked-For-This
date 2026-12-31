@@ -14,6 +14,8 @@
 --   candy     a chocolate river from the factory to the landing, with two bridges, jellies and caramel, see Candy
 --   corn      the zones called Corn and Maze grow it, see Corn, and a tractor is parked somewhere
 --   volcano   four terraces down to a lake of lava, with streams and ramps, see Crater and shared/Volcano
+--   kelp      the zones called Kelp grow it: blocks like corn that nothing flattens, see Corn
+--   tide      two currents between the far corners and the capsule, see shared/Deep
 --   edge      what the land ends in: dunes that rise all around, rocks on some stretches of them, and foot, what lies along the rest.
 --             rocks: how much of the edge they take. reach: how far they go out
 local Lands = {}
@@ -27,14 +29,15 @@ export type Land = {
 	rest: string, -- the zone that takes whatever is left over
 	spread: { { kind: string, count: number, least: number, apart: number, square: boolean? } }, -- what the place is about, evenly over all of it
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
-	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, candy: boolean?, fair: boolean?, town: boolean?, corn: boolean?, volcano: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
+	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, candy: boolean?, fair: boolean?, town: boolean?, corn: boolean?, volcano: boolean?, kelp: boolean?, tide: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
 	lamp: string?, -- the colour of windows and lanterns, where it is night
 }
 -- swell: how high the hills are. long: how far from one to the next. ripple: small unevenness, seen but not felt
 export type Ground = { swell: number, long: number, ripple: number, wave: number }
 -- With so much room to run, hunters see further and move faster than in a building, or nobody would ever be caught.
-export type Hunt = { sight: number, pace: number }
+-- echo: sounds carry this many times as far
+export type Hunt = { sight: number, pace: number, echo: number? }
 -- One side of the land is the sea. fall: how much lower the water's edge is than the land. sand: how many studs of slope
 export type Shore = { fall: number, sand: number }
 
@@ -301,6 +304,30 @@ Lands.List = {
 		litter = {}, thick = 0, dense = { 1.6, 1 },
 		edge = { "IceCreamMountain" }, foot = { "CookieRock", "LollipopTree", "CottonTree" }, rows = 2, rocks = 0.6, reach = 22,
 		ground = { swell = 2.2, long = 100, ripple = 0.05, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
+	-- The floor of the sea. Pale sand, a wreck in two halves, and air is what it is about, see shared/Deep and DeepActs.
+	Underwater = {
+		id = "Underwater", kelp = true, tide = true, wide = 8, deep = 8, bites = { 2, 4 }, landmark = "Ship", rest = "Sand",
+		houses = { "SeaDome" }, homes = { 2, 2 },
+		spread = { { kind = "DivingBell", count = 8, least = 8, apart = 46, square = true }, { kind = "BubbleVent", count = 4, least = 3, apart = 60 } },
+		zones = {
+			Entrance = zone("THE ANCHORAGE", 3, 1),
+			Ship = zone("THE SUNKEN SHIP", 3, 2, { { "SunkenShip", -22, 0, 90 }, { "ShipStern", 34, 0, -90 } }),
+			Kelp = { name = "KELP FOREST", w = 2, h = 2, count = { 2, 3 }, fill = 0.3, cover = { SeaRock = 1 } },
+			Coral = { name = "CORAL GARDEN", w = 2, h = 2, count = { 1, 2 }, sets = { { { "CoralArch", 0, 0, 0 } } }, cover = { CoralTubes = 3, CoralFan = 3 }, clutter = { CoralFan = 1, CoralTubes = 1 } },
+			Clams = zone("CLAM BEDS", 2, 1, { { "GiantClam", -22, 0, 20 }, { "GiantClam", 2, 9, -30 }, { "GiantClam", 24, -7, 60 } }),
+			Temple = zone("LOST TEMPLE", 2, 2, { { "TempleGate", 0, -14, 0 }, { "TempleColumn", -18, 8, 0 }, { "TempleColumn", 18, 8, 0 }, { "TempleColumn", -18, 26, 0 }, { "TempleColumn", 18, 26, 0 } }),
+			Camp = zone("DIVER CAMP", 2, 1, { { "TreasureCrate", -12, 0, 0 }, { "DiverLamp", -2, 8, 0 }, { "TreasureCrate", 4, -6, 90 }, { "DiverLamp", 16, 6, 0 }, { "Anchor", 24, -8, 0 } }),
+			Vents = zone("VENT FIELD", 2, 1, { { "BubbleVent", -20, 0, 0 }, { "BubbleVent", 2, 8, 0 }, { "BubbleVent", 22, -5, 0 } }),
+			Bones = zone("WHALE BONES", 2, 1, { { "WhaleBones", 0, 0, 0 } }),
+			Office = zone("SUNKEN OFFICE", 1, 1, { { "BeachOffice", 0, 0, 0 } }, 2),
+			Sand = zone("SAND FLATS", 1, 1),
+		},
+		cover = { SeaRock = 5, ReefShelf = 3, CoralFan = 4, CoralTubes = 4 },
+		clutter = { TreasureCrate = 2, CoralFan = 2, DiverLamp = 1, Anchor = 1 },
+		litter = {}, thick = 0, dense = { 1.6, 1 },
+		edge = { "ReefShelf" }, foot = { "SeaRock", "CoralTubes", "KelpBlock" }, rocks = 0.5, reach = 22,
+		ground = { swell = 1.6, long = 110, ripple = 0.1, wave = 8 }, hunt = { sight = 1.5, pace = 1.15, echo = 2 },
 	},
 	-- Dusk inside an old crater, and the bottom of it is filling up. See Crater for where the zones go.
 	Volcano = {

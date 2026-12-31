@@ -7,6 +7,7 @@
 local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
 local Cold = require(game:GetService("ReplicatedStorage").Run.Cold)
 local Volcano = require(game:GetService("ReplicatedStorage").Run.Volcano)
+local Deep = require(game:GetService("ReplicatedStorage").Run.Deep)
 local Crater = require(script.Parent.Crater)
 local Places = require(game:GetService("ReplicatedStorage").Run.Places)
 local Corn = require(script.Parent.Corn)
@@ -603,7 +604,7 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 					angle = math.round(angle / (math.pi / 2)) * math.pi / 2
 				end
 				local fine = try(one[1], room.box.x + u + random:NextNumber(-1.5, 1.5), room.box.z + v + random:NextNumber(-1.5, 1.5), angle, room.id, mark)
-				if not fine and i > 1 and (land.shore or land.stream) then
+				if not fine and i > 1 and (land.shore or land.stream or land.tide) then -- the wreck has two halves, always
 					-- Move a companion within its own zone before giving up the arrangement.
 					for _, offset in { { 0, 0 }, { 4, 0 }, { -4, 0 }, { 0, 4 }, { 0, -4 }, { 6, 6 }, { -6, -6 }, { 6, -6 }, { -6, 6 }, { 0, 10 }, { 0, -10 } } do
 						local dx, dz = u + offset[1], v + offset[2]
@@ -953,6 +954,12 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 	if land.corn then
 		plan.corn = Corn.lay(random, board.rooms, yard.things, table.move(yard.doors, 1, #yard.doors, 2, { { x = 0, z = 26, w = 44, d = 52 } }))
 	end
+	if land.kelp then -- it hides like corn, and lies nowhere near the capsule
+		plan.corn = Corn.lay(random, board.rooms, yard.things, table.move(yard.doors, 1, #yard.doors, 2, { { x = 0, z = 26, w = 44, d = 52 } }))
+	end
+	if land.tide then
+		plan.tide = Deep.lanes(random)
+	end
 	if land.lake then
 		plan.lake = Frozen.lake(seed, yard.things)
 	end
@@ -1123,6 +1130,9 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 			local wide = math.max(row.w, row.d) * 0.8
 			table.insert(flats, { x = piece.x, z = piece.z, w = wide, d = wide, soft = 12 })
 		end
+	end
+	if land.tide then -- a reef shelf may lie close to the capsule, and the ground in front of the door stays level
+		table.insert(flats, flats[1])
 	end
 	if land.corn or land.walled then -- whatever stands on the slope of the barn's or the keep's hill is level with that slope
 		local slope = Ground.new(seed + try * 13, land.ground, { flats[1], flats[2] })
