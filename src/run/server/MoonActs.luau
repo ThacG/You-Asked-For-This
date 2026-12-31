@@ -9,7 +9,7 @@ local Body = require(script.Parent.Body)
 local CapsuleService = require(script.Parent.Services.CapsuleService)
 local CreatureService = require(script.Parent.Services.CreatureService)
 local Grid = require(script.Parent.Creatures.Grid)
-local Ledger = require(ReplicatedStorage.Run.Ledger)
+local Ledger = require(script.Parent.Ledger)
 local Moon = require(ReplicatedStorage.Run.Moon)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local ShopDress = require(script.Parent.Maps.ShopDress)
@@ -57,7 +57,7 @@ return function(tools: any): { [string]: any }
 		local rover = state.rover
 		local at = ground(now, rover.x, rover.z, 0)
 		local ahead = ground(now, rover.x + math.sin(rover.yaw), rover.z + math.cos(rover.yaw), 0)
-		local way = (ahead - at) * Vector3.new(1, 0, 1)
+		local way = Vector3.new(ahead.X - at.X, 0, ahead.Z - at.Z)
 		state.model:PivotTo(CFrame.lookAt(at + Vector3.yAxis * 2.5, at + Vector3.yAxis * 2.5 + way))
 	end
 
@@ -115,7 +115,7 @@ return function(tools: any): { [string]: any }
 	end
 
 	-- What a client sends: "Off", or steering and gas. Only the driver's counts, and only so many a second.
-	local function steer(now: any, player: Player, value: any)
+	local function steer(now: any, player: Player, value: any, ahead: any)
 		local state: State = now.moon
 		local index = sits(state, player)
 		if not index then
@@ -134,8 +134,8 @@ return function(tools: any): { [string]: any }
 			if now.now - state.riders[index].since > 0.5 then -- the same press that let them climb on
 				off(now, index)
 			end
-		elseif index == 1 and typeof(value) == "Vector2" then
-			local way, gas = Moon.input(value.X), Moon.input(value.Y)
+		elseif index == 1 then
+			local way, gas = Moon.input(value), Moon.input(ahead)
 			if way and gas then
 				state.steer, state.gas, state.steerAt = way, gas, now.now
 			end
@@ -424,9 +424,9 @@ return function(tools: any): { [string]: any }
 						press(now, player)
 					end
 				end))
-				table.insert(state.links, StateService.Steer.OnServerEvent:Connect(function(player, value)
+				table.insert(state.links, StateService.Steer.OnServerEvent:Connect(function(player, value, ahead)
 					if now.moon == state then
-						steer(now, player, value)
+						steer(now, player, value, ahead)
 					end
 				end))
 			end,

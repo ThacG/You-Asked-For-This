@@ -237,7 +237,8 @@ local function frame()
 	Sfx.quiet(if LocalPlayer:GetAttribute("Airless") then Moon.Muffle else 1)
 	if LocalPlayer:GetAttribute("Ride") == "RoverDrive" and steer and now - sentAt > SEND then
 		sentAt = now
-		steer:FireServer(wish())
+		local way = wish()
+		steer:FireServer(way.X, way.Y)
 	end
 	if now - checked > 1 then
 		checked = now

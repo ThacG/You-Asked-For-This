@@ -336,7 +336,7 @@ Lands.List = {
 			Radar = { name = "RADAR DISH", w = 1, h = 1, count = { 1, 1 }, fill = 0, sets = { { { "RadarDish", 0, 0, 0 } } } },
 			Drill = { name = "DRILL SITE", w = 1, h = 1, count = { 1, 1 }, fill = 0, sets = { { { "MoonDrill", 0, 0, 0 }, { "StrapCrate", 13, 8, 0 }, { "OxygenTank", -13, -8, 0 } } } },
 			Crystal = { name = "CRYSTAL CRATER", w = 2, h = 2, count = { 1, 1 }, fill = 0.3, sets = { { { "CraterRim", 0, 22, 180 }, { "CraterRim", 0, -22, 0 }, { "MoonCrystals", 0, 0, 0 } } }, clutter = { MoonCrystals = 1 } },
-			Lander = { name = "THE FIRST VISITOR", w = 2, h = 1, count = { 1, 1 }, fill = 0.4, sets = { { { "LunarLander", -16, 0, 0 }, { "BlankFlag", 16, -4, 0 } } } },
+			Lander = { name = "THE FIRST VISITOR", w = 2, h = 1, count = { 1, 1 }, fill = 0.4, sets = { { { "LunarLander", -8, 0, 0 }, { "BlankFlag", 10, 0, 0 } } } },
 			Garage = { name = "ROVER GARAGE", w = 1, h = 1, count = { 1, 1 }, fill = 0 },
 			Office = { name = "BRANCH OFFICE", w = 2, h = 2, count = { 1, 1 }, fill = 0.2, sets = { { { "BaseDome", 0, 0, 0 } } }, clutter = { StrapCrate = 1, LandingLamp = 1 } },
 			Plain = { name = "DARK PLAIN", w = 1, h = 1, count = { 0, 0 } },
