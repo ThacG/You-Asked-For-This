@@ -154,3 +154,56 @@ Width, depth and height in studs. Names in the order of the sheet.
 | RopeFence | 10 x 1.5 x 4 | 800 | |
 | SnowRock | 10 x 8 x 6 | 1,500 | |
 | MammothBlock | 13 x 17 x 15 | 8,000 | The mammoth is a part of its own named Mammoth, the block is one named Ice |
+
+## Hotel in detail
+
+**The feeling:** a grand old house that still has excellent manners, and a lift with a mind of its own.
+
+The [picture](../../assets/previews/Concept_Hotel_A.png) and the [models](../../assets/previews/Concept_Hotel_Models1.png) come first. Typed as hotel, motel, resort, hostel, inn, elevator, lift or vacation.
+
+**The rooms.** A building from the maze, like the museum. The hall of 80 by 80 studs is the lobby: the brass lift in the middle of the back wall is the landmark, two stairs curve up beside it to a gallery that leads down again on the other side. Corridors with teal wallpaper lead to the guest rooms.
+
+**The lift** is what the place is about. It has four doors: one in the lobby and three far apart in the corridors, always lit in mint, so that everybody finds one.
+
+- Whoever is inside when somebody presses the button goes along. It takes 5 seconds, with terrible music.
+- It never goes where you pressed. It picks one of the other three doors, and the dial above the gate shows which one after it has closed.
+- The bell of its arrival is heard 60 studs away, by hunters too. A hunter that stands inside rides along and is dizzy for 3 seconds when the gate opens.
+- With the target or heavy loot aboard it is slower, 8 seconds.
+- Big monsters do not fit in. After a ride it rests for 10 seconds.
+
+**Room keys.** Six guest rooms are locked. Their keys hang behind the reception and lie around the house. Each has the picture of its room on it (bird, fish, moon, star, tree, crown), so nobody has to read. A key opens its room once and stays in the door.
+
+- Every guest room holds one good thing, epic or better one time out of three, and a bed to hide under.
+- One of them is occupied. Knock first, which takes one second: silence means empty, a cough means that somebody lives there. Whoever opens the occupied one anyway gets a pillow in the face, falls over for 2 seconds, and the guest shouts for 130 studs.
+
+**The minibar** heals 30, and the price is taken from the pay of the whole crew. It says so before you open it.
+
+**Safe houses:** the linen room and the luggage room, each with one narrow door.
+
+**Breaking:** the chandelier falls when something big hits the wall below it or when its rope is cut in the gallery, and whatever stands under it is out of business for a while.
+
+**Finds:** the thirteenth floor (12%): one ride of the lift ends in a floor that is not on the dial, with a treasure, and the lift comes back after 25 seconds. The piano that plays by itself (8%): as long as somebody sits at it and plays along, hunters within 60 studs sway and forget what they wanted, for 15 seconds, once.
+
+**Items:** Lost collar stud (Roll, common), Reception bell (Loud, uncommon), Night porter's lantern (Glow, rare), Trunk of somebody famous (Heavy, epic), Crystal drop (Fragile, legendary), Master key (Treasure, mythic).
+
+### Models
+
+Width, depth and height in studs. Names in the order of the sheet.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| BrassLift | 20 x 16 x 26 | 20,000 | The landmark. Hollow, 12 x 12 inside, gate of 8 x 9 in front. LiftGate and LiftHand (the hand of the dial) are pieces of their own |
+| LiftDoor | 12 x 4 x 13 | 3,000 | Its small sister in the corridors, made of the same parts |
+| CurvedStairs | 60 x 26 x 14 | 8,000 | Real steps for walking, a way through under the landing |
+| Chandelier | 18 x 18 x 14 | 8,000 | Its rope is a piece of its own |
+| ReceptionLong | 22 x 7 x 6 | 3,000 | |
+| KeyWall | 14 x 2 x 9 | 3,000 | |
+| RevolvingDoor | 14 x 14 x 13 | 3,000 | |
+| GuestDoor | 7 x 1.5 x 10 | 1,500 | The leaf is a piece of its own |
+| QuiltBed | 9 x 11 x 7 | 3,000 | 2.6 free under it |
+| NightTable, TallWardrobe | 4 x 3 x 6, 8 x 4 x 11 | 1,500 | |
+| LuggageTrolley, SilverTrolley, CleaningCart | 6 to 9 long | 3,000 | |
+| HotelPiano | 11 x 12 x 8 | 3,000 | |
+| VelvetChair | 5 x 5 x 6 | 1,500 | |
+| MarbleHearth | 14 x 4 x 11 | 3,000 | |
+| BrassPalm, MiniBar, FabricLamp, SuitcaseStack | 2 to 6 | 1,500 | |

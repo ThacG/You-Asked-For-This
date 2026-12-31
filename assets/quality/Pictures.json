@@ -1519,5 +1519,39 @@
    "clean": 9.0
   },
   "stamp": "3eac90059f33"
+ },
+ "../../assets/previews/Concept_Hotel_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "The revolving door is seen from above and hides how it is entered. Take the door from the model sheet. The dial's marks must stay without digits"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.7,
+   "brief": 9.4,
+   "style": 9.3,
+   "design": 9.4,
+   "build": 8.9,
+   "clean": 9.3
+  },
+  "stamp": "42127f775805"
+ },
+ "../../assets/previews/Concept_Hotel_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The quilt hangs to the floor, so nobody sees that there is room under the bed. Lift it on both long sides"
+  ],
+  "on": "2026-12-31",
+  "marks": {
+   "recognise": 9.6,
+   "brief": 9.4,
+   "style": 9.3,
+   "design": 9.2,
+   "build": 9.1,
+   "clean": 9.4
+  },
+  "stamp": "1ba562eade14"
  }
 }
