@@ -8,7 +8,7 @@ local Furniture = {}
 
 export type Class = "Light" | "Firm" | "Tall" | "Fixed"
 export type Made = "Metal" | "Wood" | "Glass" | "Cloth" | "Paper" | "Food" | "Stone" | "Plant"
-export type Row = { w: number, d: number, h: number, class: Class, made: Made, color: string, solids: { { number } }?, block: { number }?, square: boolean?, moving: { { any } }? } -- the last four only in the open places: what stops people, one box for the planner if they can walk in, only quarter turns, and parts that clients turn
+export type Row = { w: number, d: number, h: number, class: Class, made: Made, color: string, solids: { { number } }?, block: { number }?, square: boolean?, moving: { { any } }?, stand: boolean? } -- stand: the stand-in of a tall hall is drawn from its solids. The four before it only in the open places: what stops people, one box for the planner if they can walk in, only quarter turns, and parts that clients turn
 
 local function row(w: number, d: number, h: number, class: Class, made: Made, color: string): Row
 	return { w = w, d = d, h = h, class = class, made = made, color = color }
@@ -135,5 +135,42 @@ Furniture.Inside = {
 	BigIgloo = { { "FurSledge", -7.5, -4, 0 }, { "ParcelStack", 7, -9, 0 } },
 	Mausoleum = { { "OfferingStone", 0, -14.5, 0 }, { "StoneUrn", -8, -15, 0 }, { "StoneUrn", 8, -15, 0 }, { "GraveFlowers", -14.5, -3, 90 }, { "GraveFlowers", 14.5, -3, -90 } },
 } :: { [string]: { { any } } }
+
+-- The pieces of the tall halls that no other place has, see shared/Halls: width, depth, height. Their stand-ins are drawn from the solids,
+-- x, y, z, size. The front of a piece is +Z.
+local function stand(kind: string, w: number, d: number, h: number, class: Class, made: Made, color: string, solids: { { number } }?)
+	local new = row(w, d, h, class, made, color)
+	new.solids, new.stand = solids or { { 0, h / 2, 0, w, h, d } }, true
+	Furniture.List[kind] = new
+end
+
+for _, kind in { "YardStair", "DeckStair", "HallStair" } do -- twelve steps up towards the back
+	local steps = {}
+	for i = 1, 12 do
+		local high = 13 - i
+		table.insert(steps, { 0, high / 2, -11 + (i - 0.5) * 22 / 12, 9, high, 22 / 12 })
+	end
+	stand(kind, 9, 22, 12, "Firm", "Metal", "7C8894", steps)
+end
+stand("CellInside", 13, 9, 12, "Firm", "Stone", "9AA0A6")
+stand("HallBay", 13, 9, 12, "Firm", "Metal", "B8BCC0")
+stand("SchoolBay", 17, 9, 12, "Firm", "Wood", "B58A5C")
+stand("GuardTower", 18, 18, 34, "Firm", "Stone", "8C9598", { { 0, 12, 0, 10, 24, 10 }, { 0, 25, 0, 18, 2, 18 }, { 0, 29, 0, 14, 6, 14 }, { 0, 33, 0, 18, 2, 18 } })
+stand("ReactorColumn", 18, 18, 44, "Firm", "Metal", "3FBF78", { { 0, 2, 0, 18, 4, 18 }, { 0, 22, 0, 9, 36, 9 }, { 0, 42, 0, 18, 4, 18 } })
+stand("PilotDesk", 14, 6, 7, "Firm", "Metal", "55616F")
+stand("GreenShelf", 9, 4, 11, "Tall", "Plant", "4F9D5B")
+stand("GymStage", 44, 18, 24, "Firm", "Wood", "8A5C42", { { 0, 6, 0, 44, 12, 18 }, { 0, 18, -8, 44, 12, 2 }, { -20, 18, -6, 4, 12, 2 }, { 20, 18, -6, 4, 12, 2 } })
+stand("BasketHoop", 8, 8, 16, "Tall", "Metal", "E07B39", { { 0, 8, -3.5, 1, 16, 1 }, { 0, 13.5, -2.7, 8, 5, 0.6 }, { 0, 11, -0.6, 3, 0.4, 3.6 } })
+stand("WallBars", 12, 1.5, 14, "Tall", "Wood", "D9A55C")
+stand("ClimbRope", 4, 4, 24, "Light", "Cloth", "E8D7A8", { { 0, 12, 0, 0.6, 24, 0.6 } })
+stand("VaultingBox", 7, 4, 5, "Firm", "Wood", "C98F5A")
+stand("GymMat", 9, 5, 1, "Light", "Cloth", "3E6FC0")
+stand("GymLocker", 9, 3, 10, "Tall", "Metal", "3E8FA8")
+stand("RoundReception", 26, 26, 6, "Firm", "Wood", "D9B98A", { { 0, 3, 0, 26, 6, 14 }, { 0, 3, 0, 14, 6, 26 } })
+stand("TubeStation", 6, 4, 11, "Firm", "Metal", "77E6B6")
+stand("WaitingSofa", 14, 5, 5, "Firm", "Cloth", "77E6B6", { { 0, 1.25, 0, 14, 2.5, 5 }, { 0, 3.5, -2, 14, 3, 1 } })
+stand("RoundPlanter", 10, 10, 14, "Tall", "Plant", "4F9D5B", { { 0, 2, 0, 10, 4, 10 }, { 0, 9, 0, 6, 10, 6 } })
+stand("WheelBed", 5, 11, 6, "Firm", "Cloth", "E8EEF0", { { 0, 2.5, 0, 5, 1.5, 11 }, { 0, 4, -5, 5, 4, 1 } })
+stand("FloorSign", 8, 1, 10, "Light", "Wood", "F3EBC8")
 
 return Furniture

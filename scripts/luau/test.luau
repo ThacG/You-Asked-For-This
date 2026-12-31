@@ -145,6 +145,9 @@ local SUITES: { [string]: () -> string } = {
 	great = function()
 		return load("tests/great.luau")(load(maze).of("Museum"), load(`{RUN}/Furniture.luau`), 40)
 	end,
+	halls = function()
+		return load("tests/halls.luau")(load(maze), load(`{RUN}/Halls.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Backrooms/Gadgets.luau`), 40)
+	end,
 	tomb = function()
 		return load("tests/tomb.luau")(load(`{RUN}/Tomb.luau`))
 	end,

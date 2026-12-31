@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 20 | 7.9 | 15 | 0 | 0 |
 | [Characters](#characters) | 73 | 8.2 | 71 | 0 | 0 |
-| [Models](#models) | 868 | 7.7 | 466 | 57 | 37 |
+| [Models](#models) | 868 | 7.8 | 556 | 50 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
@@ -159,16 +159,6 @@ Average 5.4 · [picture](../assets/previews/sheets/Smash.jpg). Loose goods and w
 | **5.5** | Chunk Beam, Chunk Board, Chunk Box, Chunk Crate, Chunk Glass, Chunk Panel, Chunk Plank, Chunk Post, Chunk Screen, Chunk Sheet, Chunk Tile, Chunk Wall A, Chunk Wall B, Chunk Wall C, One Bottle, One Bread, One Can, One Can 2, One Cereal, One Cereal 2, One Duck, One Jar, One Milk, One Roll, One Soap, Wreck Counter, Wreck Crate, Wreck Desk, Wreck Display, Wreck Freezer, Wreck Fridge, Wreck Locker, Wreck Pallet, Wreck Rack, Wreck Rubble, Wreck Shelf, Wreck Shelf Low, Wreck Till |
 | **7** | One Chair, One Trolley |
 
-### Office
-
-Average 5.9 · [picture](../assets/previews/sheets/Office.jpg). Right proportions, one plain colour each. The colours come from the place.
-
-| Mark | Models |
-| ---: | --- |
-| **5** | One Binder, One Folder, One Paper, Wreck Office Counter, Wreck Office Desk, Wreck Table |
-| **6** | Cubicle Wall, File Boxes, Filing Cabinet, Filing Row, Meeting Table, Office Counter, Office Desk Bare, Office Plant, Office Rack, One Keyboard, One Mug, One Stapler, Waiting Chair, Wall Clock, Wall Notice, Wall Phone, Wall Socket, Wall Vent, Wet Spot Sign, Wreck Boxes, Wreck Cabinet, Wreck Copier, Wreck Cubicle, Wreck Filing, Wreck Rack IT |
-| **7** | Copier, Office Chair, Office Desk, Water Cooler |
-
 ### Shop
 
 Average 6.5 · [picture](../assets/previews/sheets/Shop.jpg). Full shelves look good from a distance, simple from close by
@@ -192,36 +182,6 @@ Average 7.1 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
 | **7** | Beans, Cat Idol, Cheese, Egg, Mug |
 | **8** | Briefcase, Cash, Parcel, Pineapple, Plush, Register |
 
-### Hospital
-
-Average 7.2 · [picture](../assets/previews/sheets/Hospital.jpg). Clean and friendly, everything belongs together
-
-| Mark | Models |
-| ---: | --- |
-| **6** | Clinic Poster, Eye Chart, Glove Boxes, Soap Box, Wall Monitor |
-| **7.5** | Call Button, Clinic Counter, Clinic Desk, Drip Stand, Med Cabinet, Med Shelf, Plant Cast, Surgery Lamp, Surgery Table, Waiting Bench, Ward Curtain |
-| **8** | Instrument Cart, Scanner, Ward Bed, Wheelchair |
-
-### School
-
-Average 7.3 · [picture](../assets/previews/sheets/School.jpg). Clear and friendly
-
-| Mark | Models |
-| ---: | --- |
-| **6** | Coat Hooks, Hall Poster, School Clock |
-| **7.5** | Ball Cart, Book Shelf, Canteen Counter, Canteen Table, Chalk Board, Fire Alarm, Globe, Lab Table, Paper Stars, Pupil Desk, School Bell, School Chair, School Locker, Teacher Desk |
-| **8** | School Lockers, Skeleton, Trophy Case |
-
-### Prison
-
-Average 7.4 · [picture](../assets/previews/sheets/Prison.jpg). Clear, good small jokes
-
-| Mark | Models |
-| ---: | --- |
-| **6** | Height Chart, Rules Board, Tally Marks |
-| **7.5** | Barrier, Bunk Bed, Cell Lever, Guard Desk, Laundry Cart, Mess Counter, Mess Table, Prison Locker, Prison Lockers, Search Light, Siren Light, Stool Bolted, Visit Booth, Wall Camera, Warehouse Crates |
-| **8** | Cell Toilet, Laundry Machine, Weight Bench |
-
 ### Capsule
 
 Average 7.4 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and metal since 31 December, inside and outside
@@ -231,26 +191,32 @@ Average 7.4 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and 
 | **6** | Cap Ceiling, Cap Floor, Hull Clock, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape |
 | **8** | Cap Back, Cap Cargo, Cap Console, Cap Door, Cap Front, Cap Locker, Cap Seat, Cap Side L, Cap Side R, Hull Door, Top Clock, Top Globe, Top Lunchbox, Top Stapler, Top Tape |
 
+### Hospital
+
+Average 7.5 · [picture](../assets/previews/sheets/Hospital.jpg). Clean and friendly, soft wear, everything belongs together. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **6** | Clinic Poster, Eye Chart, Glove Boxes, Soap Box, Wall Monitor |
+| **8** | Call Button, Clinic Counter, Clinic Desk, Drip Stand, Instrument Cart, Med Cabinet, Med Shelf, Plant Cast, Scanner, Surgery Lamp, Surgery Table, Waiting Bench, Ward Bed, Ward Curtain, Wheelchair |
+
 ### Station
 
-Average 7.4 · [picture](../assets/previews/sheets/Station.jpg). The best set of the older places, one style
+Average 7.6 · [picture](../assets/previews/sheets/Station.jpg). One style, scuffed panels. Looked at again on 31 December with worn surfaces
 
 | Mark | Models |
 | ---: | --- |
 | **6** | Station Screen, Station Sign, Station Vent |
-| **7.5** | Cargo Crate, Cryo Pod, Galley Unit, Pipe Bank, Plant Rack, Sleep Pod, Station Kit, Station Port, Station Stool |
-| **8** | Holo Table, Lab Tank, Reactor, Station Console, Suit Locker |
+| **8** | Cargo Crate, Cryo Pod, Galley Unit, Holo Table, Lab Tank, Pipe Bank, Plant Rack, Reactor, Sleep Pod, Station Console, Station Kit, Station Port, Station Stool, Suit Locker |
 
-### Mansion
+### Office
 
-Average 7.4 · [picture](../assets/previews/sheets/Mansion.jpg). Rich shapes and good colours, no wood grain
+Average 7.7 · [picture](../assets/previews/sheets/Office.jpg). Wood, worn metal and paper, right proportions. Looked at again on 31 December with worn surfaces
 
 | Mark | Models |
 | ---: | --- |
-| **5.5** | Antlers |
-| **6** | Long Table, Side Table |
-| **7.5** | Bookcase, Candle Stand, Fern Stand, Folding Screen, Four Poster, Grandfather, Great Bookcase, Oval Mirror, Portrait, Secret Painting, Tapestry, Wall Candle, Wine Rack |
-| **8** | Armchair, Armour, Coffer, Fireplace, Piano Grand, Velvet Sofa |
+| **7** | Copier, Office Chair, Office Desk, One Binder, One Folder, One Paper, Water Cooler, Wreck Office Counter, Wreck Office Desk, Wreck Table |
+| **8** | Cubicle Wall, File Boxes, Filing Cabinet, Filing Row, Meeting Table, Office Counter, Office Desk Bare, Office Plant, Office Rack, One Keyboard, One Mug, One Stapler, Waiting Chair, Wall Clock, Wall Notice, Wall Phone, Wall Socket, Wall Vent, Wet Spot Sign, Wreck Boxes, Wreck Cabinet, Wreck Copier, Wreck Cubicle, Wreck Filing, Wreck Rack IT |
 
 ### Items
 
@@ -265,6 +231,26 @@ Average 7.8
 | **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure |
 | **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud |
 | **8.4** | Circus Treasure |
+
+### School
+
+Average 7.8 · [picture](../assets/previews/sheets/School.jpg). Wood grain, scuffed lockers, clear and friendly. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **6** | Coat Hooks, Hall Poster, School Clock |
+| **8** | School Lockers, Skeleton, Trophy Case |
+| **8.2** | Ball Cart, Book Shelf, Canteen Counter, Canteen Table, Chalk Board, Fire Alarm, Globe, Lab Table, Paper Stars, Pupil Desk, School Bell, School Chair, School Locker, Teacher Desk |
+
+### Prison
+
+Average 7.9 · [picture](../assets/previews/sheets/Prison.jpg). Worn steel, wooden crates, good small jokes. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **6** | Height Chart, Rules Board, Tally Marks |
+| **8** | Cell Toilet, Laundry Machine, Weight Bench |
+| **8.3** | Barrier, Bunk Bed, Cell Lever, Guard Desk, Laundry Cart, Mess Counter, Mess Table, Prison Locker, Prison Lockers, Search Light, Siren Light, Stool Bolted, Visit Booth, Wall Camera, Warehouse Crates |
 
 ### Finds
 
@@ -378,6 +364,14 @@ Average 8.4
 | **8.8** | Ferris Wheel, Carousel, Popcorn Wagon, Balloon Crate |
 | **9** | Circus Tent, Circus Lantern |
 | **9.2** | Star Drum |
+
+### Mansion
+
+Average 8.4 · [picture](../assets/previews/sheets/Mansion.jpg). Rich shapes, wood grain, velvet and leather. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **8.4** | Antlers, Armchair, Armour, Bookcase, Candle Stand, Coffer, Fern Stand, Fireplace, Folding Screen, Four Poster, Grandfather, Great Bookcase, Long Table, Oval Mirror, Piano Grand, Portrait, Secret Painting, Side Table, Tapestry, Velvet Sofa, Wall Candle, Wine Rack |
 
 ### Graveyard
 

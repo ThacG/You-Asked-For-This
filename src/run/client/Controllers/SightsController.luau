@@ -771,7 +771,7 @@ local function burn(part: Instance)
 end
 
 -- The whale of the museum: its ropes groan, then it falls. When it lands, SmashController has it.
-type Whale = { starts: number, drop: number, parts: { BasePart }, frames: { CFrame }, fell: boolean }
+type Whale = { starts: number, drop: number, parts: { BasePart }, frames: { CFrame }, fell: boolean, bounce: boolean }
 local whales: { [Instance]: Whale } = {}
 local GROAN, PULL = 0.8, 65
 local function whale(home: Instance)
@@ -787,7 +787,7 @@ local function whale(home: Instance)
 			end
 		end
 		if list[1] then
-			whales[home] = { starts = starts, drop = (home:GetAttribute("Drop") or 26) :: number, parts = list, frames = frames, fell = false }
+			whales[home] = { starts = starts, drop = (home:GetAttribute("Drop") or 26) :: number, parts = list, frames = frames, fell = false, bounce = home:GetAttribute("Bounce") == true }
 			Sfx.at(frames[1].Position, "CeilingCreak", 1, 160)
 		end
 	end
@@ -797,12 +797,17 @@ end
 local function drops(t: number)
 	for home, one in whales do
 		local since = t - one.starts - GROAN
-		if since > 1.4 or not home.Parent or not one.parts[1].Parent then
+		if since > (if one.bounce then 3.4 else 1.4) or not home.Parent or not one.parts[1].Parent then
 			whales[home] = nil
 			continue
 		end
 		local down = if since > 0 then math.min(one.drop, PULL / 2 * since * since) else 0
-		local tilt = if since > 0 then math.min(since, 0.9) * 0.16 elseif calm() then 0 else math.sin(t * 22) * 0.012
+		local hit = math.sqrt(2 * one.drop / PULL) -- when it first touches the ground
+		if one.bounce and since > hit then -- smaller and smaller hops, then it rests
+			local left = since - hit
+			down = one.drop - math.abs(math.sin(left * 5)) * math.max(0, 7 - left * 4)
+		end
+		local tilt = if one.bounce then 0 elseif since > 0 then math.min(since, 0.9) * 0.16 elseif calm() then 0 else math.sin(t * 22) * 0.012
 		local middle = one.frames[1]
 		local move = CFrame.new(0, -down, 0) * middle * CFrame.Angles(tilt, 0, tilt * 0.5) * middle:Inverse()
 		for i, part in one.parts do

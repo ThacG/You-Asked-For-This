@@ -7,10 +7,12 @@
 --   corners  these fill corners that are still free, with this chance
 -- A quarter turn of 0 looks along v, or into the room for a side. Whatever does not fit is left out.
 -- A room with a hide in it needs nothing here: a piece called SchoolLocker is one, see PlaceService.
+local Halls = require(game:GetService("ReplicatedStorage").Run.Halls)
+
 local Themes = {}
 
 export type Piece = { any }
-export type Room = { name: string, inner: string?, sets: { { Piece } }?, sides: { { Piece } }?, great: { Piece }?, corners: { string }?, chance: number?, clear: boolean? }
+export type Room = { name: string, inner: string?, sets: { { Piece } }?, sides: { { Piece } }?, great: { Piece }?, corners: { string }?, chance: number?, clear: boolean?, fixed: boolean? }
 -- clear: a hall wide against its back wall. lifts: doors on corridor walls. single: rooms with one door. extra: rooms on top. locked: that
 -- kind starts shut. standIn: its solids are shown while there is no model.
 export type Theme = { id: string, rooms: { [string]: Room }, levers: boolean?, lifts: number?, single: { [string]: boolean }?, extra: { string }?, locked: string?, standIn: boolean? }
@@ -270,5 +272,24 @@ Themes.List = {
 		Guest = { name = "GUEST ROOM", sets = { { { "QuiltBed", 0, 0, 0, true }, { "NightTable", 8, -4, 0 }, { "MiniBar", -8, -4, 0 } } }, sides = { { { "VelvetChair", -6 }, { "TallWardrobe", 5 } }, { { "TallWardrobe", -5 }, { "SuitcaseStack", 6 } } }, corners = { "BrassPalm", "SuitcaseStack" }, chance = 1 },
 	} },
 } :: { [string]: Theme }
+
+-- The tall halls, see shared/Halls. They take the place of the old big room, which stays for the game outside Studio while the models of
+-- a hall are missing.
+local old: { [string]: Room } = {}
+for id in Halls.List do
+	old[id] = Themes.List[id].rooms.Hall
+	Themes.List[id].rooms.Hall = Halls.role(id)
+end
+
+function Themes.plain(id: string): Theme
+	local theme = Themes.List[id]
+	if not old[id] then
+		return theme
+	end
+	local copy, rooms = table.clone(theme), table.clone(theme.rooms)
+	rooms.Hall = old[id]
+	copy.rooms = rooms
+	return copy
+end
 
 return Themes

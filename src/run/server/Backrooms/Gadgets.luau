@@ -312,7 +312,19 @@ function Gadgets.weightless(plan: any, seed: number, round: number, share: numbe
 		end
 	end
 	random:Shuffle(rooms)
-	return table.move(rooms, 1, math.max(1, math.floor(#plan.rooms * share)), 1, {})
+	local list = table.move(rooms, 1, math.max(1, math.floor(#plan.rooms * share)), 1, {})
+	-- The tall hall of the station floats every second time, so that its grip bars are of use.
+	for _, room in plan.rooms do
+		if (room :: any).great then
+			local at = table.find(list, room.id)
+			if round % 2 == 0 and not at then
+				table.insert(list, room.id)
+			elseif round % 2 == 1 and at then
+				table.remove(list, at)
+			end
+		end
+	end
+	return list
 end
 
 return Gadgets
