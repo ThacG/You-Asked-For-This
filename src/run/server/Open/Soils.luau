@@ -22,23 +22,26 @@ Soils.List = {
 	Track = { slot = 25, base = Enum.Material.Mud, variant = "Track", plain = Enum.Material.Sand, color = "B9804E", tint = "FFE8C2" },
 	Paving = { slot = 26, base = Enum.Material.Sandstone, variant = "Paving", plain = Enum.Material.Cobblestone, color = "D2AC7C", tint = "FFEED2" },
 	Clay = { slot = 27, base = Enum.Material.Salt, variant = "Clay", plain = Enum.Material.Sand, color = "CF9A6C", tint = "FFEACA" },
-	ChurchLawn = { slot = 38, base = Enum.Material.Grass, variant = "ChurchLawn", plain = Enum.Material.Grass, color = "6E7A4C", tint = "FFFFFF" },
-	DryLawn = { slot = 39, base = Enum.Material.LeafyGrass, variant = "DryLawn", plain = Enum.Material.Ground, color = "9A8250", tint = "FFFFFF" },
+	ChurchLawn = { slot = 38, base = Enum.Material.Grass, variant = "ChurchLawn", plain = Enum.Material.Grass, color = "94874A", tint = "FFFFFF" },
+	DryLawn = { slot = 39, base = Enum.Material.LeafyGrass, variant = "DryLawn", plain = Enum.Material.Ground, color = "B08C4C", tint = "FFFFFF" },
 	GravePath = { slot = 40, base = Enum.Material.Pavement, variant = "GravePath", plain = Enum.Material.Cobblestone, color = "A09A92", tint = "FFFFFF" },
 	GraveEarth = { slot = 41, base = Enum.Material.Mud, variant = "GraveEarth", plain = Enum.Material.Ground, color = "6A5240", tint = "FFFFFF" },
 	Courtyard = { slot = 42, base = Enum.Material.Cobblestone, variant = "Courtyard", plain = Enum.Material.Cobblestone, color = "7C746E", tint = "FFFFFF" },
 	TownSquare = { slot = 43, base = Enum.Material.Pavement, variant = "TownSquare", plain = Enum.Material.Pavement, color = "8A817C", tint = "FFFFFF" },
+	CaveRock = { slot = 44, base = Enum.Material.Rock, variant = "CaveRock", plain = Enum.Material.Rock, color = "8C6C56", tint = "FFFFFF" },
+	Flowstone = { slot = 45, base = Enum.Material.Rock, variant = "Flowstone", plain = Enum.Material.Rock, color = "B8895F", tint = "FFFFFF" },
 } :: { [string]: Soil }
 
 -- Which soil lies where. rest: everywhere else. zones: by the kind of room. path: the worn way from the capsule to the safe buildings.
--- edge: along the border. How long grass grows is a setting of the place, scripts may not change it.
+-- edge: along the border. bare: nothing grows inside the safe buildings. How long grass grows is a setting of the place, scripts may not change it.
 Soils.Land = {
 	Beach = { rest = "BeachSand", zones = { Headland = "Rock" }, path = "Boardwalk", edge = "DuneSand", water = "WetSand" },
-	Forest = { rest = "ForestFloor", zones = { Grove = "Moss", Hollow = "Moss", Stones = "Moss", Birches = "Leaves", Camp = "Leaves" }, path = "Trail", edge = "Rock", water = "Stream" },
+	Forest = { rest = "ForestFloor", bare = true, zones = { Grove = "Moss", Hollow = "Moss", Stones = "Moss", Birches = "Leaves", Camp = "Leaves" }, path = "Trail", edge = "Rock", water = "Stream" },
 	Desert = { rest = "Dune", zones = { Canyon = "RedSand", Ruins = "Paving", Market = "Paving", Oasis = "Clay", Bones = "Clay", Cacti = "Clay" }, path = "Track", edge = "RedSand" },
-	Graveyard = { rest = "ChurchLawn", zones = { Rows = "DryLawn", Family = "DryLawn", Chapel = "GravePath", Plot = "GraveEarth", Angels = "GravePath" }, path = "GravePath", edge = "DryLawn" },
+	Graveyard = { rest = "ChurchLawn", bare = true, zones = { Rows = "DryLawn", Family = "DryLawn", Chapel = "GravePath", Plot = "GraveEarth", Angels = "GravePath" }, path = "GravePath", edge = "DryLawn" },
 	City = { rest = "Courtyard", zones = { Entrance = "TownSquare", Fountain = "TownSquare", Cinema = "TownSquare" }, path = "TownSquare", edge = "Courtyard" }, -- the streets are parts, see Maps/Streets
-} :: { [string]: { rest: string, zones: { [string]: string }, path: string, edge: string, water: string? } }
+	Cavern = { rest = "CaveRock", zones = { Flow = "Flowstone" }, path = "Stream", edge = "CaveRock" }, -- walls and roof, see Maps/Rock
+} :: { [string]: { rest: string, zones: { [string]: string }, path: string, edge: string, water: string?, bare: boolean? } }
 
 function Soils.Load(land: string)
 	local want = Soils.Land[land]

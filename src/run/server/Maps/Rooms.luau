@@ -10,6 +10,7 @@ local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
 local Lands = require(script.Parent.Parent.Open.Lands)
 local Maze = require(script.Parent.Parent.Backrooms.Maze)
 local Outdoors = require(script.Parent.Outdoors)
+local Rock = require(script.Parent.Rock)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
 local Styles = require(script.Parent.Styles)
@@ -157,7 +158,12 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	end
 
 	local function paper(part: BasePart, alongX: boolean, tall: number?)
-		cover(part, style.wall, UP, if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right }, tall or HIGH, style.wobble)
+		cover(part, style.wall, UP, if style.rock then { Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right, Enum.NormalId.Bottom } elseif alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right }, tall or HIGH, style.wobble)
+	end
+	local lake = if style.rock then Rock.lake(plan) else nil
+	local clear: { Rock.Clear } = {} -- where a cave has to leave the wall bare
+	local function keep(at: Vector3, r: number)
+		table.insert(clear, { x = at.X, y = at.Y, z = at.Z, r = r })
 	end
 	local function ground(part: BasePart)
 		cover(part, style.floor, style.floor.high or style.floor.wide, { Enum.NormalId.Top }, nil, style.wobble)
@@ -169,7 +175,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		local box = room.box
 		local home = group(room.kind)
 		places[room.id] = home
-		ground(block(home, "Floor", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, -0.6, box.z), if style.soft then TRIM else FLOOR, { Material = if style.soft then Enum.Material.Fabric else Enum.Material.SmoothPlastic }))
+		if not lake or lake.room ~= room.id then -- the bed of a lake is terrain
+			ground(block(home, "Floor", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, -0.6, box.z), if style.soft then TRIM else FLOOR, { Material = if style.soft then Enum.Material.Fabric else Enum.Material.SmoothPlastic }))
+		end
 		local ceiling = block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, ROOF + 0.4, box.z), CEILING, { CastShadow = false })
 		if style.tops then -- nobody sees it, but nobody jumps over the trees
 			ceiling.Transparency, ceiling.CanQuery = 1, false
@@ -195,6 +203,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				end
 				local lamp: Part
 				for i, spot in SPOTS do
+					if style.rock and i ~= pick then -- one lantern on a rope, and no dead ones
+						continue
+					end
 					local at = Vector3.new(left + spot[1], (if style.tops then LAMPS - 1.8 else LAMPS - 0.02) - style.lamp.Y / 2, top + spot[2])
 					if style.tops and i % 2 == 1 then
 						block(home, "Wire", Vector3.new(Maze.Cell, 0.12, 0.12), Vector3.new(left + Maze.Cell / 2, HIGH - 1.75, top + spot[2]), GONE, LOOSE)
@@ -207,8 +218,16 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 						lamp = panel
 					end
 				end
-				local light = Instance.new("SurfaceLight")
-				light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, LAMPS * 3, 140, 1.5, GLOW, false, lamp
+				if style.rock then -- a lantern lights the vault too
+					for _, y in { -0.95, 0.95 } do
+						block(home, "LampCap", Vector3.new(1.8, 0.3, 1.8), Vector3.new(left + SPOTS[pick][1], LAMPS - 0.02 - style.lamp.Y / 2 + y, top + SPOTS[pick][2]), GONE, LOOSE)
+					end
+					local light = Instance.new("PointLight")
+					light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 36, 1.5, Color3.fromHex("FFC387"), false, lamp
+				else
+					local light = Instance.new("SurfaceLight")
+					light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, LAMPS * 3, 140, 1.5, GLOW, false, lamp
+				end
 				lamp:SetAttribute("State", state)
 				CollectionService:AddTag(lamp, "ShopLamp")
 			end
@@ -221,6 +240,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		local alongX = rect.w >= rect.d
 		local part = block(parent, "Wall", Vector3.new(rect.w, high, rect.d), Vector3.new(rect.x, high / 2 - 0.1, rect.z), EDGE)
 		paper(part, alongX, high)
+		if style.rock then
+			return part
+		end
 		block(part, "Skirting", Vector3.new(rect.w + 0.24, 0.9, rect.d + 0.24), Vector3.new(rect.x, 0.35, rect.z), TRIM, LOOSE)
 		if HIGH > LAMPS then
 			block(part, "Beam", Vector3.new(rect.w + 0.4, 0.8, rect.d + 0.4), Vector3.new(rect.x, LAMPS, rect.z), TRIM, LOOSE)
@@ -254,7 +276,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	for _, link in plan.links do
 		local from, alongX = (OPEN :: any)[link.kind], link.along == "X"
 		paper(block(shell, "Lintel", flat(alongX, link.width, HIGH - from, 1), Vector3.new(link.x, (from + HIGH) / 2 - 0.1, link.z), EDGE), alongX)
-		if HIGH > LAMPS then
+		if HIGH > LAMPS and not style.rock then
 			block(shell, "Beam", flat(alongX, link.width, 0.8, 1.4), Vector3.new(link.x, LAMPS, link.z), TRIM, LOOSE)
 		end
 		if link.kind == "Door" then -- too narrow for anything that hunts
@@ -276,6 +298,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		local alongX, from = link.along == "X", (OPEN :: any)[link.kind]
 		local toRoom = if alongX then Vector3.new(0, 0, math.sign(room.box.z - link.z)) else Vector3.new(math.sign(room.box.x - link.x), 0, 0)
 		local plate = block(places[id], "Exit", flat(alongX, 5, 1.3, 0.3), Vector3.new(link.x, from + math.min(HIGH - from, 2) / 2 - 0.1, link.z) + toRoom * 0.75, INK, LOOSE)
+		keep(Vector3.new(link.x, from + 1, link.z) + toRoom * 3, 4.5)
 		for _, face in if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right } do
 			sign(plate, face, style.exit, MINT)
 		end
@@ -294,6 +317,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 					end
 					local side = (link.width / 2 + 3.4) * (if (link.x + link.z) % 80 == 0 then 1 else -1)
 					local plate = block(places[from], "Exit", flat(alongX, 5.4, 1.2, 0.2), Vector3.new(link.x, 8.6, link.z) + (if alongX then Vector3.xAxis else Vector3.zAxis) * side + out * 0.62, TRIM, LOOSE)
+					keep(Vector3.new(link.x, 8.6, link.z) + (if alongX then Vector3.xAxis else Vector3.zAxis) * side + out * 3, 4.8)
 					local face = if alongX then (if out.Z > 0 then Enum.NormalId.Back else Enum.NormalId.Front) else (if out.X > 0 then Enum.NormalId.Left else Enum.NormalId.Right)
 					sign(plate, face, (there :: any).name or theme.rooms[there.kind].name, PAPER)
 				end
@@ -331,7 +355,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			paper(core, true, core.Size.Y)
 			paper(core, false, core.Size.Y)
 			block(core, "Skirting", Vector3.new(thing.w + 0.24, 0.9, thing.d + 0.24), Vector3.new(thing.x, 0.35, thing.z), TRIM, LOOSE)
-		elseif ready then
+		elseif ready and not (lake and thing.kind == "LakeWater" and thing.room == lake.room) then
 			local room, across = plan.rooms[thing.room], thing.d > thing.w
 			local toMiddle = if across then thing.x - room.box.x else room.box.z - thing.z -- the map runs mirrored along X
 			local turn = (if across then math.pi / 2 else 0) + (if toMiddle < 0 then HALF_TURN else 0)
@@ -424,6 +448,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		end
 		on:SetAttribute("Gadget", one.kind) -- clients light it, see PlaceController
 		CollectionService:AddTag(on, "PlaceGadget")
+		keep(Vector3.new(one.x, 4, one.z) + out * 2, 5)
 		gadgets[i] = { part = on, at = one, stand = place(Vector3.new(one.x, 0, one.z) + out * 3) * face, name = if theme then theme.rooms[plan.rooms[one.room].kind].name else "" }
 	end
 
@@ -446,9 +471,59 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				continue
 			end
 			ShopDress.Put(shell, name, place(at) * CFrame.Angles(0, math.atan2(-into.X, into.Z), 0), nil, true)
+			keep(at + into * 2.4, 5)
 		end
 	end
 	mapBoard(block(shell, "MapBoard", Vector3.new(10.4, 9, 0.3), Vector3.new(20, 6.2, Maze.Cell - 0.75), INK), random, style.map, WALL)
+
+	local cave: Rock.Cave?
+	if style.rock then
+		keep(Vector3.new(20, 6.2, Maze.Cell - 3), 8)
+		local made = Rock.Build(threshold, plan, HIGH, OPEN :: any, clear)
+		cave = made
+		folder.Destroying:Once(function()
+			workspace.Terrain:Clear()
+		end)
+		-- Dripstones, the ones of the floor turned over. They hang where the vault is high enough.
+		for _, room in plan.rooms do
+			for x = room.box.x - room.box.w / 2 + 5, room.box.x + room.box.w / 2, 10 do
+				for z = room.box.z - room.box.d / 2 + 5, room.box.z + room.box.d / 2, 10 do
+					local px, pz = x + random:NextNumber(-3.5, 3.5), z + random:NextNumber(-3.5, 3.5)
+					local top, long = made.roof(px, pz), random:NextNumber(0.7, 1.25)
+					if random:NextNumber() < 0.5 and top - long * 10 > 10 and made.side(px, pz) > 6 and px * px + pz * pz > 900 and not (lake and (px - lake.x) ^ 2 + (pz - lake.z) ^ 2 < 200) then
+						ShopDress.Put(places[room.id], if random:NextNumber() < 0.6 then "StalagmiteTall" else "StalagmiteGroup", place(Vector3.new(px, top + 1.6, pz)) * CFrame.Angles(math.pi, random:NextNumber(0, 6.28), 0), Vector3.new(1.1, long, 1.1), true)
+					end
+				end
+			end
+		end
+		if lake then -- daylight falls through a hole in the roof
+			local home, day = places[lake.room], Color3.fromHex("7C9C86")
+			local sky = block(home, "Sky", Vector3.new(0.4, 19, 19), Vector3.new(lake.x, HIGH - 0.4, lake.z), day, { Material = Enum.Material.Neon, Shape = Enum.PartType.Cylinder, CanCollide = false, CanQuery = false, CastShadow = false })
+			local water = block(home, "Water", Vector3.new(76, 0.2, 76), Vector3.new(lake.x, Rock.Water - 0.1, lake.z), Color3.fromHex("137C7E"), { Transparency = 0.25, Reflectance = 0.08, CanCollide = false, CanQuery = false, CastShadow = false })
+			for i, wide in { 23, 37 } do -- clients let them drift apart, see SightsController
+				local art = Instance.new("Texture")
+				art.Name, art.Texture, art.Face, art.StudsPerTileU, art.StudsPerTileV = "Waves", Art.of("PlaceSurfaceTideWater.png"), Enum.NormalId.Top, wide, wide
+				art.Transparency, art.ZIndex, art.Parent = if i == 1 then 0.6 else 0.74, i, water
+			end
+			sky.CFrame *= CFrame.Angles(0, 0, math.pi / 2)
+			local spot = block(home, "Sun", Vector3.new(1, 1, 1), Vector3.new(lake.x, HIGH - 2, lake.z), day, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
+			local sun = Instance.new("SpotLight")
+			sun.Face, sun.Angle, sun.Range, sun.Brightness, sun.Color, sun.Shadows, sun.Parent = Enum.NormalId.Bottom, 74, 56, 5, Color3.fromHex("FFF0CC"), true, spot
+			for i = 1, 3 do -- shafts of light, lying a little askew
+				local ends = {}
+				for j, off in { Vector3.new((i - 2) * 4, HIGH - 1, 0), Vector3.new((i - 2) * 7 + 5, 0, (i - 2) * 3 + 3) } do
+					local hook = Instance.new("Attachment")
+					hook.Parent = spot
+					hook.WorldPosition = place(Vector3.new(lake.x + off.X, off.Y, lake.z + off.Z)).Position
+					ends[j] = hook
+				end
+				local shaft = Instance.new("Beam")
+				shaft.Attachment0, shaft.Attachment1, shaft.Width0, shaft.Width1, shaft.FaceCamera = ends[1], ends[2], 4, 9, true
+				shaft.Color, shaft.LightEmission, shaft.LightInfluence, shaft.Transparency = ColorSequence.new(Color3.fromHex("FFF0CC")), 1, 0, NumberSequence.new(0.86, 1)
+				shaft.Parent = spot
+			end
+		end
+	end
 
 	if want.slick then
 		for _, part in folder:GetDescendants() do
@@ -471,6 +546,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		folder = folder, place = place, loot = loot, plan = plan, layout = layout, homes = homes, roofs = roofs, tops = tops, open = style.tops ~= nil, top = HIGH,
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
+		carve = if cave then cave.carve else nil,
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = HIGH - 3,
 		wall = if theme then nil else wall, -- only the offices move their walls
 		id = id, gadgets = gadgets, gate = gate, rooms = places,

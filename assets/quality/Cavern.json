@@ -906,5 +906,31 @@
     }
    ]
   }
+ },
+ "map": {
+  "picture": "Concept_Cavern_A.png",
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.5,
+     "match": 8.7,
+     "landmarks": 9.0,
+     "life": 8.2,
+     "light": 8.8,
+     "ground": 8.6,
+     "play": 8.2
+    },
+    "faults": [
+     "The hole over the lake shows a plain bright disc instead of trees. No stairs and no upper paths as in the picture. Beside doors the wall is flat."
+    ],
+    "shots": [
+     "assets/previews/Cavern_Play1.jpg",
+     "assets/previews/Cavern_Play2.jpg",
+     "assets/previews/Cavern_Play3.jpg"
+    ]
+   }
+  ]
  }
 }

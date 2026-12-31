@@ -102,4 +102,10 @@ Furniture.Glows = {
 	StationConsole = { "5FD0FF", 14, 0.8 }, HoloTable = { "5FD0FF", 18, 1 }, Reactor = { "6FFFC8", 28, 1.6 }, PlantRack = { "B07CFF", 18, 1 }, CryoPod = { "A8ECFF", 12, 0.7 },
 } :: { [string]: { any } }
 
+-- What stands inside a safe building of the open places: piece, to the side, to the back, turned by. All of it along the walls.
+Furniture.Inside = {
+	KeepersShed = { { "KeepersBarrow", -14, -11, 25 }, { "GraveLantern", 15, -15, 0 }, { "StoneUrn", 15, -9, 0 }, { "StoneUrn", 11, -15.5, 0 }, { "LeafHeap", -13, 4, 90 } },
+	Mausoleum = { { "OfferingStone", 0, -14.5, 0 }, { "StoneUrn", -8, -15, 0 }, { "StoneUrn", 8, -15, 0 }, { "GraveFlowers", -14.5, -3, 90 }, { "GraveFlowers", 14.5, -3, -90 } },
+} :: { [string]: { { any } } }
+
 return Furniture

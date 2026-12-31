@@ -606,8 +606,19 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 	return yard
 end
 
-local function litter(random: Random, land: Lands.Land, board: Board, yard: Yard): { any }
-	local list = {}
+-- roofs: what stands hollow on the ground, where nothing grows.
+local function litter(random: Random, land: Lands.Land, board: Board, yard: Yard, homes: { any }): { any }
+	local list, roofs = {}, {}
+	for _, home in homes do
+		table.insert(roofs, { x = home.x, z = home.z, w = 40, d = 40 })
+	end
+	for _, piece in yard.pieces do
+		if piece.kind == "Chapel" then
+			local row = Furniture.List.Chapel
+			local turned = math.abs(math.sin(piece.turn)) > 0.5
+			table.insert(roofs, { x = piece.x, z = piece.z, w = if turned then row.d else row.w, d = if turned then row.w else row.d })
+		end
+	end
 	for _, room in board.rooms do
 		for c = room.c, if room.wide then room.c + room.w - 1 else 0 do
 			for r = room.r, room.r + room.h - 1 do
@@ -625,6 +636,9 @@ local function litter(random: Random, land: Lands.Land, board: Board, yard: Yard
 					for _, i in yard.nearby[key(math.floor(px / CELL), math.floor(pz / CELL))] or {} do
 						local thing = yard.things[i]
 						clear = clear and not (math.abs(thing.x - px) < thing.w / 2 + 0.6 and math.abs(thing.z - pz) < thing.d / 2 + 0.6)
+					end
+					for _, roof in roofs do
+						clear = clear and not (math.abs(roof.x - px) < roof.w / 2 + 1 and math.abs(roof.z - pz) < roof.d / 2 + 1)
 					end
 					if clear then
 						table.insert(list, { kind = kind, room = room.id, x = px, z = pz, turn = turn, scale = scale })
@@ -764,7 +778,7 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 	if Field.covered(plan) < 0.8 then
 		return nil, "too open"
 	end
-	plan.litter = litter(random, land, board, yard)
+	plan.litter = litter(random, land, board, yard, homes)
 	local flats: { Ground.Flat } = { { x = 0, z = -4, w = 44, d = 30, level = 0, soft = 26 } }
 	for _, home in homes do
 		table.insert(flats, { x = home.x + home.outX * 2, z = home.z + home.outZ * 2, w = 42, d = 42, soft = if board.shore then 21 else 9, level = if board.shore then Places.List.Beach.deep + 0.4 else nil })

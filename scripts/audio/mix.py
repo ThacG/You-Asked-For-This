@@ -4,7 +4,8 @@
     python scripts/audio/mix.py out.mp3 "in.mp3" loud=-20              only the loudness
     python scripts/audio/mix.py music assets/.local/Music [names] loud=-20     every track of a folder in stereo: silence cut off both ends, all equally loud
 
-For one layer: pitch in semitones, slower when lower. gain in dB, at in seconds, low and high cut in Hz, from and to in seconds, fade in seconds.
+For one layer: pitch in semitones, slower when lower. glide moves the pitch by so many more semitones until the end. trem makes it rattle, so many times a second. above and by make all
+above above Hz louder or quieter by by dB. gain in dB, at in seconds, low and high cut in Hz, from and to in seconds, fade in seconds.
 For everything: sub adds a bass one octave below, hall an echo, drive roughness, loud the loudness in dB, floor the lowest tone in Hz, long the length in seconds. For a loop, seam
 blends the last seconds into the first ones, with fade=0 on the layers. A file that exists is only replaced with replace=1, and the old one goes into a folder called before."""
 import pathlib
@@ -43,7 +44,16 @@ def main(out, layers, all_):
         x = load(name)
         x = x[int(k.get("from", 0) * RATE):int(k["to"] * RATE) if "to" in k else None]
         speed = 2 ** (k.get("pitch", 0) / 12)
-        x = np.interp(np.arange(0, len(x) - 1, speed), np.arange(len(x)), x)
+        if k.get("glide"):
+            where = np.cumsum(speed * 2 ** (np.linspace(0, k["glide"], int(len(x) / speed * 1.6)) / 12))
+            x = np.interp(where[where < len(x) - 1], np.arange(len(x)), x)
+        else:
+            x = np.interp(np.arange(0, len(x) - 1, speed), np.arange(len(x)), x)
+        if k.get("above"):
+            low = cut(x, high=k["above"])
+            x = low + (x - low) * 10 ** (k.get("by", 0) / 20)
+        if k.get("trem"):
+            x = x * (.55 + .45 * np.sin(2 * np.pi * k["trem"] * np.arange(len(x)) / RATE))
         x = cut(x, k.get("low"), k.get("high"))
         n = min(int(k.get("fade", .02) * RATE), len(x) // 2)
         if n:
@@ -83,7 +93,7 @@ def main(out, layers, all_):
         y[:k] *= np.linspace(0, 1, k)
         y[-k:] *= np.linspace(1, 0, k)
     if all_.get("floor"):                                         # what small speakers cannot play only eats loudness
-        y = cut(y, all_["floor"])
+        y = cut(y, high=all_["floor"])
     y *= 10 ** ((all_.get("loud", -14) - level(y)) / 20)
     y = np.where(np.abs(y) > .8, np.sign(y) * (.8 + .17 * np.tanh((np.abs(y) - .8) / .17)), y)   # peaks bend, they do not break
     at = pathlib.Path(out)

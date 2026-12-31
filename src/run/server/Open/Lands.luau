@@ -115,7 +115,7 @@ Lands.List = {
 	},
 	-- Dusk. The stones stand in rows, because somebody was paid by the row. The names on them are in shared/Trades, and none is a real one.
 	Graveyard = {
-		id = "Graveyard", lamp = "F0A24A", wide = 8, deep = 8, bites = { 3, 6 }, landmark = "Chapel", rest = "Lawn",
+		id = "Graveyard", lamp = "C87028", wide = 8, deep = 8, bites = { 3, 6 }, landmark = "Chapel", rest = "Lawn",
 		houses = { "Mausoleum", "KeepersShed" }, homes = { 3, 4 },
 		spread = { { kind = "OfferingStone", count = 6, least = 6, apart = 52, square = true } },
 		zones = {

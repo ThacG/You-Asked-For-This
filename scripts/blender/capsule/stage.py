@@ -107,7 +107,7 @@ def main():
         sounds.stage(where, dst)
     for f in (ROOT / "vfx/SpaceSky/baked").glob("*.png"):           # six faces per sky, Ft has a second one for when the crew is parked
         shutil.copyfile(f, dst / f"{f.stem if f.stem.startswith('Planet') else 'Sky' + f.stem}.png")
-    for f in (ROOT / "vfx/DesertSky/baked").glob("*.png"):
+    for f in [*(ROOT / "vfx/DesertSky/baked").glob("*.png"), *(ROOT / "vfx/EveningSky/baked").glob("*.png")]:
         shutil.copyfile(f, dst / f"Sky{f.name}")
     for f in (ROOT / "vfx/DesertStorm/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"Sand{f.name}")
@@ -115,6 +115,8 @@ def main():
         shutil.copyfile(f, dst / f"ShopSurface{f.name}")
     for f in (ROOT / "vfx/OfficeSurfaces/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"OfficeSurface{f.name}")
+    for f in [*(LOCAL / "Foam").glob("Fx*.png"), *(LOCAL / "Foam").glob("PlaceSurface*.png")]:   # scripts/materials: foam.py, gleam.py, cave.py
+        shutil.copyfile(f, dst / f.name)
     for f in (ROOT / "vfx/PlaceSurfaces/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"PlaceSurface{f.name}")
     for f in (ROOT / "vfx/CapsuleRun/baked").glob("*.png"):

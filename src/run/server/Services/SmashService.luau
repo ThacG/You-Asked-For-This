@@ -268,7 +268,10 @@ local function breach(now: Scene, breaches: { Smash.Breach }, x: number, z: numb
 				item.part:Destroy()
 			end
 		end
-		for _, piece in one.left do -- a torn edge where the wall goes on
+		if now.map.carve then
+			now.map.carve({ x = gone.x, z = gone.z, w = gone.w, d = gone.d }, false)
+		end
+		for _, piece in if now.map.carve then {} else one.left do -- a torn edge where the wall goes on, but not in rock
 			local side = if alongX then math.sign(piece.x - gone.x) else math.sign(piece.z - gone.z)
 			local at = if side > 0 then to else from
 			local spot = now.map.place(if alongX then Vector3.new(at, -0.1, gone.z) else Vector3.new(gone.x, -0.1, at)).Position
@@ -370,6 +373,9 @@ function SmashService.Roof(x: number, z: number, size: number)
 	local list = fixtures(now)
 	local top = now.map.top
 	for _, tile in new do
+		if now.map.carve then
+			now.map.carve({ x = tile.x, z = tile.z, w = TILE, d = TILE }, true)
+		end
 		for i = #list, 1, -1 do
 			local item = list[i]
 			if not item.wall and item.y - item.h / 2 > 8 and math.abs(item.x - tile.x) < TILE / 2 + math.min(item.w / 2, 6) and math.abs(item.z - tile.z) < TILE / 2 + math.min(item.d / 2, 6) then
@@ -384,7 +390,7 @@ function SmashService.Roof(x: number, z: number, size: number)
 				now.edges[theirs]:Destroy()
 				now.edges[theirs] = nil
 			end
-			if not now.open[other] then
+			if not now.open[other] and not now.map.carve then
 				local home = Instance.new("Folder")
 				home.Name, home.Parent = "Edge", now.map.folder
 				local spot = now.map.place(Vector3.new(tile.x + way[1] * TILE / 2, top, tile.z + way[2] * TILE / 2)).Position

@@ -42,6 +42,21 @@
       "the roof tiles are a little too colourful"
      ],
      "stamp": "883403173a43"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the roof tiles are a little too colourful"
+     ],
+     "stamp": "883403173a43"
     }
    ]
   },
@@ -70,6 +85,21 @@
      },
      "faults": [
       "The angular leaves leave gaps between stalks at ground level."
+     ],
+     "stamp": "eb9e934404fa"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "angular leaves, thin seen from the side"
      ],
      "stamp": "eb9e934404fa"
     },
@@ -116,6 +146,21 @@
      },
      "faults": [
       "The engine cylinders are more regular than the exposed plumbing in the painting."
+     ],
+     "stamp": "b265c43bb1c8"
+    },
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the lugs stick out of the tyre at the sides, and the wear is round spots"
      ],
      "stamp": "b265c43bb1c8"
     },

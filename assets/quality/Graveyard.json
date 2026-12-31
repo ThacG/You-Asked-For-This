@@ -667,5 +667,31 @@
     }
    ]
   }
+ },
+ "map": {
+  "picture": "Concept_Graveyard_A.png",
+  "rounds": [
+   {
+    "on": "2026-12-31",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.3,
+     "match": 8.6,
+     "landmarks": 8.8,
+     "life": 8.2,
+     "light": 9.2,
+     "ground": 8.4,
+     "play": 8.3
+    },
+    "faults": [
+     "The hills behind are bare and the rear walls of the sheds are plain. The mist is thinner than in the picture."
+    ],
+    "shots": [
+     "assets/previews/Graveyard_Play1.jpg",
+     "assets/previews/Graveyard_Play2.jpg",
+     "assets/previews/Graveyard_Play3.jpg"
+    ]
+   }
+  ]
  }
 }

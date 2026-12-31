@@ -17,13 +17,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 16 | 6.9 | 4 | 2 | 0 |
+| [Places](#places) | 18 | 7.1 | 6 | 2 | 0 |
 | [Characters](#characters) | 54 | 8.3 | 54 | 0 | 0 |
 | [Models](#models) | 825 | 7.3 | 309 | 89 | 37 |
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 10 | 7.4 | 3 | 0 | 0 |
 | [Film](#film) | 1 | 7.0 | 0 | 0 | 0 |
-| [Sounds](#sounds) | 218 | 8.7 | 211 | 7 | 0 |
+| [Sounds](#sounds) | 226 | 8.7 | 211 | 7 | 8 |
 | [Music](#music) | 26 | 8.0 | 22 | 0 | 4 |
 | [Concept art](#concept-art) | 79 | 8.9 | 79 | 0 | 0 |
 
@@ -60,8 +60,10 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **7** | [Supermarket](../assets/previews/Place_Supermarket.jpg) | the best of the older places: wet floor, red emergency light, full shelves. The outer walls are plain. | first look |
 | **7.5** | [Capsule](../assets/previews/Capsule_Docked.jpg) | full of detail and jokes, and you know it is yours. Metal and paint have no wear yet. | first look |
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
+| **8.7** | [Cavern](../assets/previews/Cavern_Play1.jpg) | The hole over the lake shows a plain bright disc instead of trees. No stairs and no upper paths as in the picture. Beside doors the wall is flat. | gate |
 | **8.7** | [Desert](../assets/previews/Desert_Play1.jpg) | far dunes have a white sheen against the sun; the back of the trading post is a plain wall; played by one player only | gate |
 | **8.7** | [Forest](../assets/previews/Place_Forest.jpg) | leaves of the big pines are large flat faces when you stand right under them | gate |
+| **8.7** | [Graveyard](../assets/previews/Graveyard_Play1.jpg) | The hills behind are bare and the rear walls of the sheds are plain. The mist is thinner than in the picture. | gate |
 | **8.7** | Town | the cinema, the subway entrance and the green traffic lights of the picture are not there; the menu board in the diner is a plain orange plate; not tried with two players or on a phone | gate |
 
 ## Characters
@@ -480,6 +482,14 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **4** | Sand Pour Loop | sounds like plastic bag crinkling 67%, not like sand pouring | computer |
 | **4** | Scorpion Nest | sounds like a snake hissing 100%, not like many insects skittering | computer |
 | **4** | Shop Power Cut | sounds like a cannon 97%, not like the power of a building failing | computer |
+| **–** | Ceiling Creak | nobody has judged it yet | computer |
+| **–** | Ceiling Rumble | nobody has judged it yet | computer |
+| **–** | Dust Trickle | nobody has judged it yet | computer |
+| **–** | Grave Bell | nobody has judged it yet | computer |
+| **–** | Grave Thinks | nobody has judged it yet | computer |
+| **–** | Room Cavern | nobody has judged it yet | computer |
+| **–** | Room Graveyard | nobody has judged it yet | computer |
+| **–** | Stone Fall | nobody has judged it yet | computer |
 
 <details><summary>211 sounds that are good enough</summary>
 

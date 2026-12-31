@@ -132,6 +132,12 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 			if out > 14 then
 				name = soil.rest
 			end
+			for _, home in if soil.bare then plan.homes else {} do
+				if math.max(math.abs(x - home.x), math.abs(z - home.z)) < 20 then
+					name = soil.path
+					top += 0.35 -- over the floor of the model, so the two do not cut through each other
+				end
+			end
 			if plan.shore and plan.shore.line - x * plan.shore.side < 23 + wobble then
 				name = "WetSand"
 			elseif plan.stream and Field.distance(plan.stream, x, z) <= Field.Bank + 1 then
@@ -410,7 +416,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		if Trades.Stones[one.kind] then
 			local row = Furniture.List[one.kind]
 			stones += 1
-			carve(home, front * CFrame.new(0, row.h * 0.52, row.d / 2 + 0.06), row.w * 0.74, row.h * 0.4, { words[(stones - 1) % #words + 1] }, INK)
+			carve(home, front * CFrame.new(0, row.h * 0.52, row.d / 2 + 0.06), row.w * (if one.kind == "GraveObelisk" then 0.54 else 0.74), row.h * 0.4, { words[(stones - 1) % #words + 1] }, INK)
 		elseif one.kind == "OfferingStone" then
 			carve(home, front * CFrame.new(0, 1.75, 2.02), 6.2, 2.5, Trades.Sign, MINT, INK)
 		elseif one.kind == "Cinema" then
@@ -454,6 +460,16 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		table.insert(shelters, home)
 		local at = place(Vector3.new(one.x, FEET, one.z)) * CFrame.Angles(0, -math.atan2(one.outX, one.outZ), 0)
 		piece(home, one.kind, at, true)
+		for _, own in Furniture.Inside[one.kind] or {} do
+			local spot = at * CFrame.new(own[2], 0, own[3])
+			local free = true
+			for _, find in plan.loot do
+				free = free and (place(Vector3.new(find.x, FEET, find.z)).Position - spot.Position).Magnitude > 5
+			end
+			if free then
+				piece(home, own[1], spot * CFrame.Angles(0, math.rad(own[4]), 0))
+			end
+		end
 		if ShopDress.Has(one.kind, "Glow_mint") then -- the model brings its own frame and lamps
 			local sun = block(home, "Bulb", Vector3.one, at * CFrame.new(0, 10, 0), INK, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
 			local light = Instance.new("PointLight")

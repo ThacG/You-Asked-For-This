@@ -12,6 +12,7 @@ export type Style = {
 	map: string, -- over the floor plan opposite the capsule
 	space: number?, -- how high the rooms are where gravity fails: a jump goes 21 studs up there, see pull in Places
 	puddles: number?, soft: boolean?, wobble: boolean?, -- soft: carpet. wobble: shift the pictures, so nobody sees the same stain in every room
+	rock: boolean?, -- a cave: terrain grows over the walls, see Rock
 	tops: { string }?, -- outdoors: no ceiling, the lamps hang on wires, and these models stand on the walls
 	hang: { string }, at: { [string]: number }, -- what hangs on long walls, and how high
 }
@@ -85,9 +86,9 @@ Styles.List = {
 	},
 	-- High enough for the biggest hunter that comes inside and for a jump without gravity. The lamps hang down from the rock.
 	Cavern = {
-		mood = "Cavern", high = 16, space = 29, open = { Wide = 14, Door = 8.5 }, names = true, puddles = 0.6, wobble = true,
-		wall = { art = "ShopSurfaceConcrete", wide = 22, high = 22, color = "8A7565" }, floor = { art = "ShopSurfaceConcrete", wide = 26, high = 26, color = "75685C" }, ceiling = { art = "ShopSurfaceConcrete", wide = 30, high = 30, color = "5B4F49" },
-		edge = "6E5C50", trim = "5A4334", glow = "FFC98A", lamp = Vector3.new(1.3, 1.6, 1.3), exit = "DAYLIGHT", map = "MIND YOUR HEAD",
+		mood = "Cavern", high = 16, space = 29, open = { Wide = 14, Door = 8.5 }, names = true, puddles = 0.6, wobble = true, rock = true,
+		wall = { art = "PlaceSurfaceCavernWall", wide = 22, high = 22, color = "8A6E58" }, floor = { art = "PlaceSurfaceCavernFloor", wide = 26, high = 26, color = "6E5646" }, ceiling = { art = "ShopSurfaceConcrete", wide = 30, high = 30, color = "5B4F49" },
+		edge = "8A6E58", trim = "5A4334", glow = "CC7430", lamp = Vector3.new(1.3, 1.6, 1.3), exit = "DAYLIGHT", map = "MIND YOUR HEAD",
 		hang = { "CaveLantern", "CaveLantern", "RockLedge", "HangingRoots", "CaveMapBoard", "BatRow" }, at = { CaveLantern = 7.4, RockLedge = 8, HangingRoots = 11, CaveMapBoard = 6, BatRow = 12 },
 	},
 } :: { [string]: Style }

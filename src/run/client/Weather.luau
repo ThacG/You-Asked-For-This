@@ -56,10 +56,11 @@ Weather.Places = {
 	},
 	-- Dusk that never ends: orange behind the hills, violet above, a big moon, and fog around your knees, see OutdoorController.
 	Graveyard = {
-		day = look("6A5A70", "8E7A98", 2.5, 17.75, 0.36, 2.2, "E0A080", "6E4E78", 0.3, 0.35, "D89AA0", 0.04),
-		dusk = look("4C4664", "6A5E88", 2, 18.4, 0.42, 2.6, "8A6C98", "3E3458", 0.25, 0.3, "7E6A98", 0.08),
+		-- The sun is painted into vfx/EveningSky, so the clock has to stay near 17.2.
+		day = look("5E4C62", "8A7088", 2.7, 17.2, 0.27, 1.5, "D88E78", "70486E", 0.3, 0, "FFE6D2", 0.02),
+		dusk = look("40385A", "5E4E76", 1.7, 17.35, 0.36, 2.1, "9A6484", "40305A", 0.35, 0, "D8A8B8", 0.05),
 		dark = look("12131F", "1A1A2A", 0.12, 0.2, 0.46, 1.6, "221F36", "0C0A18", 0, 0, "221E34"),
-		moon = 18,
+		sky = "Dusk", lean = 30,
 		drone = "RoomGraveyard", loud = 0.35,
 	},
 } :: { [string]: Place }

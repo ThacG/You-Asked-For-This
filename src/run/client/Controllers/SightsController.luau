@@ -530,12 +530,30 @@ local function unhang()
 	end
 end
 
+local lake: { Texture }? -- its waves
+
+local function drift(dt: number)
+	local water = map and map:FindFirstChild("Water", true)
+	if not lake and water then
+		local new: { Texture } = {}
+		for _, art in water:GetChildren() do
+			table.insert(new, art :: Texture)
+		end
+		lake = new
+	end
+	for i, art in lake or {} do
+		art.OffsetStudsU += dt * (if i == 1 then 0.9 else -0.6)
+		art.OffsetStudsV += dt * (if i == 1 then 0.5 else 0.8)
+	end
+end
+
 local function hearken(t: number, dt: number)
 	local loud = map and map:GetAttribute("Loud") :: number?
 	if not loud then
 		unhang()
 		return
 	end
+	drift(dt)
 	local now = meter or hang()
 	meter = now
 	now.shown += (loud - now.shown) * math.min(1, dt * 8)
@@ -793,6 +811,7 @@ function SightsController.Start()
 			table.clear(shots)
 			drain()
 			unhang()
+			lake = nil
 		end
 	end)
 	CollectionService:GetInstanceAddedSignal("PlaceGadget"):Connect(gadget)
