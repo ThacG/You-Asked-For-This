@@ -1,0 +1,635 @@
+{
+ "models": {
+  "PolarStation": {
+   "class": "hero",
+   "most": 20000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.00781,
+    0.0,
+    0.19141,
+    0.27083
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "stilts taller and thinner than the picture, snow and weathering lighter, windows smaller and paler"
+     ],
+     "stamp": "e7f90c8d7995"
+    }
+   ]
+  },
+  "RadioMast": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.26562,
+    0.0,
+    0.34766,
+    0.27083
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "mast narrower than the picture, dishes and red lamp too small"
+     ],
+     "stamp": "d3bb4540c4c8"
+    }
+   ]
+  },
+  "BigIgloo": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.39453,
+    0.0,
+    0.58594,
+    0.27083
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "blocks flatter and squarer than the picture, no warm glow in the door without a game light"
+     ],
+     "stamp": "46c7b08e1362"
+    }
+   ]
+  },
+  "ParcelCabin": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.59766,
+    0.0,
+    0.80078,
+    0.27083
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "open front narrow and dark, table and parcels hardly seen, icicles thinner than the picture"
+     ],
+     "stamp": "677fae78815f"
+    }
+   ]
+  },
+  "IceHut": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.02734,
+    0.27778,
+    0.1875,
+    0.54167
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "less frost on the walls than the picture"
+     ],
+     "stamp": "be60f06c3241"
+    }
+   ]
+  },
+  "IceCliff": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.19922,
+    0.27778,
+    0.41406,
+    0.54167
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 6.0,
+      "detail": 6.0,
+      "surface": 6.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "reads as separate square columns, not one craggy wall of ice, no inner blue"
+     ],
+     "stamp": "2666a96a1b93"
+    }
+   ]
+  },
+  "SnowFir": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.44922,
+    0.27778,
+    0.55859,
+    0.54167
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "branch snow in separate pads, narrower crown than the picture"
+     ],
+     "stamp": "0791cd368a6a"
+    }
+   ]
+  },
+  "FestiveFir": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.64062,
+    0.27778,
+    0.75391,
+    0.54167
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "garland angular, fairy lights small, narrower crown"
+     ],
+     "stamp": "fc076bdcd7e0"
+    }
+   ]
+  },
+  "IceBerg": {
+   "class": "small",
+   "most": 3000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.81641,
+    0.27778,
+    0.97266,
+    0.54167
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.5,
+      "match": 6.0,
+      "detail": 6.0,
+      "surface": 6.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "pale crystal cluster with snow lumps, not one craggy snowy peak"
+     ],
+     "stamp": "3d0658ea04f1"
+    }
+   ]
+  },
+  "IceFloe": {
+   "class": "small",
+   "most": 500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.00391,
+    0.75,
+    0.15625,
+    0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.5,
+      "match": 7.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "plates separate and pale, little inner blue"
+     ],
+     "stamp": "485b3da927e5"
+    }
+   ]
+  },
+  "SnowRock": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.625,
+    0.75,
+    0.76172,
+    0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "front stones small and pointed"
+     ],
+     "stamp": "a52405606410"
+    }
+   ]
+  },
+  "MammothBlock": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.80859,
+    0.75,
+    0.98438,
+    0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 6.5,
+      "detail": 6.5,
+      "surface": 6.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "block is a plain cube with thin ice, no cracks or blue depth"
+     ],
+     "stamp": "b500a25ae1e9"
+    }
+   ]
+  },
+  "Mammoth": {
+   "class": "normal",
+   "most": 8000,
+   "hangs": true,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.82422,
+    0.77778,
+    0.96875,
+    0.95833
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 6.5,
+      "surface": 6.5,
+      "clean": 7.0
+     },
+     "faults": [
+      "fur reads as stuck-on spikes, legs as posts, eyes closed where the picture has them open"
+     ],
+     "stamp": "32c83afb432e"
+    }
+   ]
+  },
+  "SnowCat": {
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.80469,
+    0.0,
+    0.99219,
+    0.27083
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "cab flatter and boxier than the picture, little wear and snow on the body"
+     ],
+     "stamp": "452656e2a362"
+    }
+   ]
+  },
+  "IronBrazier": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.03125,
+    0.56944,
+    0.12891,
+    0.75694
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "iron flat grey, stones faceted"
+     ],
+     "stamp": "6a851ece06ea"
+    }
+   ]
+  },
+  "CampRing": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.1875,
+    0.56944,
+    0.375,
+    0.75694
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "logs and stones plainer than the picture, little snow"
+     ],
+     "stamp": "83e3340af897"
+    }
+   ]
+  },
+  "FurSledge": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.40234,
+    0.56944,
+    0.57812,
+    0.75694
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "fur roll smooth, no frost on the runners"
+     ],
+     "stamp": "7ee78f10e0ff"
+    }
+   ]
+  },
+  "ParcelBelt": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.61328,
+    0.56944,
+    0.80859,
+    0.75694
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "less wear and snow than the picture"
+     ],
+     "stamp": "d3e124d43337"
+    }
+   ]
+  },
+  "StripedPole": {
+   "class": "small",
+   "most": 800,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.88281,
+    0.56944,
+    0.93359,
+    0.75694
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "snow mound at the foot smaller"
+     ],
+     "stamp": "c65e37c94800"
+    }
+   ]
+  },
+  "ParcelStack": {
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.25,
+    0.75,
+    0.36328,
+    0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 7.0,
+      "surface": 7.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "paper plain without creases and string"
+     ],
+     "stamp": "1081c82ce948"
+    }
+   ]
+  },
+  "RopeFence": {
+   "class": "small",
+   "most": 800,
+   "turn": 30,
+   "height": 14,
+   "picture": "Concept_Arctic_Models1.png",
+   "box": [
+    0.39453,
+    0.75,
+    0.58984,
+    0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2026-12-31",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "rope smooth without twist"
+     ],
+     "stamp": "131414c30bed"
+    }
+   ]
+  }
+ }
+}
