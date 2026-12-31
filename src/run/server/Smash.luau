@@ -39,6 +39,7 @@ Smash.Rock = {
 	DesertRock = 2, DesertSlab = 2, MossBoulder = 2, BeachRock = 2, SeaweedRock = 2, TidePool = 2,
 	Hoodoo = 3, RockArch = 3, StoneHead = 3, DesertWell = 3, SmileStone = 3,
 	RedBarn = 4, GrainSilo = 4,
+	CraterDrill = 4, TickleHead = 3,
 	Keep = 4, GateHouse = 4, CornerTower = 4, RingWall = 4, RingWallBroken = 3, StableRow = 3, BlacksmithHouse = 3, -- only a giant gets through the wall
 	ClockTower = 4, BakeryHouse = 4, BarberHouse = 4, FireEscapeHouse = 4, BrownstoneHouse = 4, Cinema = 4, -- what a town is made of
 	Lighthouse = 4, ShipWreck = 4, OldBus = 4, Pyramid = math.huge, DigMound = math.huge,

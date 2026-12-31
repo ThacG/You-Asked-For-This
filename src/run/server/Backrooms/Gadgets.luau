@@ -2,6 +2,7 @@
 -- Where the special things of a place go: lockers to hide in, call buttons, levers and secret paintings. Everybody can reach them, nothing
 -- stands in front of them. Pure rules in map space.
 local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
+local Volcano = require(game:GetService("ReplicatedStorage").Run.Volcano)
 local Places = require(game:GetService("ReplicatedStorage").Run.Places)
 
 local Gadgets = {}
@@ -12,7 +13,7 @@ export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: n
 local STAND = 3 -- how far in front of it people stand
 
 -- Places whose special thing is a piece of furniture, and what it becomes.
-local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "StarCannon", "Cannon" }, Siege = { "BigCatapult", "Catapult" }, Cold = { "SnowBrazier", "Brazier" }, Dig = { "DigMound", "Dig" }, Trades = { "OfferingStone", "Trade" }, Traffic = { "CallBox", "Taxi" } } :: { [string]: { string } }
+local FURNITURE = { Fires = { "CampfireRing", "Fire" }, Tide = { "BoardStand", "Surf" }, Cannons = { "StarCannon", "Cannon" }, Siege = { "BigCatapult", "Catapult" }, Cold = { "SnowBrazier", "Brazier" }, Dig = { "DigMound", "Dig" }, Trades = { "OfferingStone", "Trade" }, Traffic = { "CallBox", "Taxi" }, Lava = { "LavaPump", "Pump" } } :: { [string]: { string } }
 
 -- Is a place about this piece? Then nothing else may take its spot.
 function Gadgets.special(kind: string): boolean
@@ -160,7 +161,15 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 		end
 		return list
 	elseif FURNITURE[only] then
-		local list, foot = {}, layout.walk(plan, layout.Body.Player)
+		local solid = plan
+		if only == "Lava" then -- nobody reaches anything across a stream
+			solid = table.clone(plan)
+			solid.walls = table.clone(plan.walls)
+			for _, cell in Volcano.cells(plan.volcano) do
+				table.insert(solid.walls, cell)
+			end
+		end
+		local list, foot = {}, layout.walk(solid, layout.Body.Player)
 		for i, thing in plan.things do
 			if thing.kind == FURNITURE[only][1] and (not plan.pieces or plan.pieces[thing.piece].things[1] == i) then
 				local found = side(plan, layout, foot, thing, only)
@@ -210,6 +219,34 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 							table.insert(list, { kind = "Horn", x = x, z = z, outX = outX, outZ = outZ, room = piece.room, thing = piece.things[1] })
 							break
 						end
+					end
+				end
+			end
+		end
+		if only == "Lava" then -- besides the pumps, the barrels on the banks and the cage of the lift. The vents blow by themselves
+			local kinds = { CoolingBarrel = "Barrel", MineLift = "Lift" }
+			for _, piece in plan.pieces do
+				local kind = kinds[piece.kind]
+				if not kind then
+					continue
+				end
+				-- A barrel that stands for itself only is one of the ones on a bank.
+				local bank = kind ~= "Barrel"
+				for _, one in plan.volcano.barrels do
+					bank = bank or (math.abs(one.x - piece.x) < 0.1 and math.abs(one.z - piece.z) < 0.1)
+				end
+				if not bank then
+					continue
+				end
+				local row = Furniture.List[piece.kind]
+				local i = piece.things[1]
+				local first = if piece.kind == "MineLift" then math.pi else 0
+				for _, turn in { first, first + math.pi, first + math.pi / 2, first - math.pi / 2 } do
+					local outX, outZ = math.round(math.sin(turn)), math.round(math.cos(turn))
+					local x, z = piece.x + outX * (row.w / 2), piece.z + outZ * (row.d / 2)
+					if reach(layout, foot, x + outX * STAND, z + outZ * STAND) then
+						table.insert(list, { kind = kind, x = x, z = z, outX = outX, outZ = outZ, room = piece.room, thing = i })
+						break
 					end
 				end
 			end
