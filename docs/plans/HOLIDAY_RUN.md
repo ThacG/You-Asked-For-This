@@ -35,7 +35,7 @@ Every item keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate, a
 | What | Why it needs you |
 | --- | --- |
 | Upload to Roblox: 27 lobby pictures and the pass icons (assets/ui), the ground pictures, three small effect pictures (foam, surf, wet street), two evening skies, the stone of the cavern, the paintings of the museum, the sounds, and the models of city, graveyard, cavern, farm and museum once they have passed | Uploads need your yes. Your yes to the models on 31 December covered beach, forest, items and characters. Those 604 files are uploaded |
-| Keep in mind when publishing: city, graveyard, cavern, farm, museum and castle need their uploads first. Without them they would show plain blocks | A release made before your yes has to leave these six out |
+| Keep in mind when publishing: city, graveyard, cavern, farm, museum and castle need their uploads first. Without them they would show plain blocks | The game holds these six and the five newest creatures and targets back by itself outside Studio, until your yes |
 | Create five gamepasses on Roblox and send their five numbers | Names, texts and prices (99 to 249 Robux) are in src/common/shared/Passes.luau, icons in assets/ui/passes |
 | Publish lobby and run together | They share new saved data, so one without the other does not fit |
 | Answer the content questionnaire again | Purchases change from no to yes. There are no paid random items |

@@ -21,7 +21,7 @@ from studio_folder import textures
 
 FOLDERS = ("doubleg_run", "doubleg_bossdesk", "flare/CapsuleLaunch", "flare/DeskLife", "doubleg_loading")
 SKIP = re.compile(r"^(Pbr_|Test|TintTest)")                          # tests that nothing in the game uses
-HOLD = re.compile(r"(Town|Graveyard|Cavern|Farm)Pieces-|Sheet[-_](Town|City|Graveyard|Cavern|Farm|Museum)_|SurfacePainting|Office|Ground|Fx(Foam|Surf|Gleam)|SkyDusk|SkyHarvest|SurfaceCavern|MuseumPieces-")  # no yes from Thac for these yet, see "Waiting for Thac" in the plan
+from waiting import FILES as HOLD                                    # no yes from Thac for these yet
 LUAU = """local A, Http = game:GetService("AssetService"), game:GetService("HttpService")
 local TODO = Http:JSONDecode([==[__DATA__]==])
 return function()

@@ -301,7 +301,11 @@ def hold():
     """Writes down which places nobody can be sent to yet."""
     places = re.search(r"Contract\.places = \{(.+?)\}", (ROOT/"src/shared/Contract.lua").read_text(encoding="utf-8")).group(1)
     out = [p for p in re.findall(r'"(\w+)"', places) if (p not in OLDER or book(p)) and (not book(p) or state(p, "map")[0] != "PASS")]
-    text = "--!strict\n-- Written by scripts/quality/gate.py, never by hand. These places have not passed the quality gate, so only Studio offers them.\nreturn { Place = { "+", ".join(f'"{p}"' for p in out)+" } } :: { [string]: { string } }\n"
+    sys.path.insert(0, str(ROOT/"scripts/publish"))
+    import waiting                                                  # passed or not, their models are not on Roblox yet
+    kinds = {"Place": sorted({*out, *waiting.PLACES}), "Monster": waiting.MONSTERS, "Target": waiting.TARGETS}
+    rows = ", ".join(f"{k} = {{ " + ", ".join(f'"{n}"' for n in v) + " }" for k, v in kinds.items())
+    text = "--!strict\n-- Written by scripts/quality/gate.py, never by hand. These have not passed the quality gate or are not uploaded yet, so only Studio offers them.\nreturn { " + rows + " } :: { [string]: { string } }\n"
     if not HELD.exists() or HELD.read_text(encoding="utf-8") != text:
         HELD.write_text(text, encoding="utf-8", newline="\n")
     return out

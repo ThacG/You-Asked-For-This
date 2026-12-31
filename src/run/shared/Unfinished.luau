@@ -1,3 +1,3 @@
 --!strict
--- Written by scripts/quality/gate.py, never by hand. These places have not passed the quality gate, so only Studio offers them.
-return { Place = {  } } :: { [string]: { string } }
+-- Written by scripts/quality/gate.py, never by hand. These have not passed the quality gate or are not uploaded yet, so only Studio offers them.
+return { Place = { "Castle", "Cavern", "City", "Farm", "Graveyard", "Museum" }, Monster = { "Teacher", "Scarecrow" }, Target = { "Balloon", "Football", "Magnet" } } :: { [string]: { string } }
