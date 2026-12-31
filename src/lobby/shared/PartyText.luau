@@ -51,6 +51,7 @@ PartyText.Notices = {
 	TripMissing = { title = "TEST LAUNCH DONE", line = "The trip to the job is not built yet.", tone = "Info" },
 	TripFailed = { title = "ENGINE TROUBLE", line = "The capsule would not leave. Nothing was lost. Try again.", tone = "Refused" },
 	Goods = { title = "HOME SAFE", line = "%s things of yours wait at the buyer on the plaza.", tone = "Info" },
+	RunOver = { title = "RUN OVER", line = "Everybody has left that run, so there is no way back in.", tone = "Info" },
 	PaidLate = { title = "BACK PAY", line = "$%s from your last run is in the bank.", tone = "Info" },
 } :: { [string]: Notice }
 

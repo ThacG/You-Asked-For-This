@@ -147,6 +147,10 @@ local function enter(run: Run, phase: Phase, seconds: number?, now: number)
 	run.loaded, run.shown = false, false
 end
 
+local function finish(run: Run, outcome: Outcome)
+	run.phase, run.outcome, run.endsAt, run.settleAt = "Ended", outcome, nil, nil
+end
+
 -- Returns the player's seat, or nil when they are not part of this crew.
 function Run.arrive(run: Run, id: any, now: number): number?
 	local mate = Run.mate(run, id)
@@ -165,8 +169,9 @@ function Run.arrive(run: Run, id: any, now: number): number?
 	return mate.seat
 end
 
--- Returns true when that was the last player. The run then waits at the last safe room.
-function Run.leave(run: Run, id: any, now: number): boolean
+-- Returns true when that was the last player. Then the run is over for good and nobody can come back to it (Thac, 1 January 2027).
+-- coming: somebody of the crew is still on the way in. Only then it waits for them, as long as at the start.
+function Run.leave(run: Run, id: any, now: number, coming: boolean?): boolean
 	local mate = Run.mate(run, id)
 	if not mate or not mate.here or run.phase == "Ended" then
 		return false
@@ -179,8 +184,12 @@ function Run.leave(run: Run, id: any, now: number): boolean
 		hurry(run, now)
 		return false
 	end
+	if not coming then
+		finish(run, "Failed")
+		return true
+	end
 	local resume = Run.save(run).resume
-	enter(run, "Boarding", run.rules.EmptyWait, now)
+	enter(run, "Boarding", run.rules.BoardWait, now)
 	run.resume, run.sheet = resume, plain(run.sheet)
 	return true
 end
@@ -254,10 +263,6 @@ function Run.ready(run: Run, now: number?)
 	if now and run.endsAt then
 		run.endsAt = math.max(run.endsAt, now + 2)
 	end
-end
-
-local function finish(run: Run, outcome: Outcome)
-	run.phase, run.outcome, run.endsAt, run.settleAt = "Ended", outcome, nil, nil
 end
 
 -- result: "won", "missed" (doors shut before the job was done) or "wiped". forced: the clock ran out. After the last two the run is over.

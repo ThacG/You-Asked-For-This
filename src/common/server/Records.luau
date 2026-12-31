@@ -1,6 +1,7 @@
 --!strict
 -- The saved state of every run, under its run ID. The lobby writes a ticket, the run server writes everything after that.
--- Status: Running, Waiting (everyone left, until waitUntil), then finally Returned, Failed or Closed with the pay per player.
+-- Status: Running, Waiting (nobody aboard but a mate is still on the way in, until waitUntil), then finally Returned, Failed or Closed
+-- with the pay per player. When the last player leaves, the run is Failed at once: there is no way back into an empty run.
 local Vault = require(script.Parent.Vault)
 
 local Records = {}

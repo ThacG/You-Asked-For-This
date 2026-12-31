@@ -309,17 +309,15 @@ end
 
 export type Desk = { panel: Frame, show: (boolean) -> () }
 
--- The table an office screen lies on: the world behind it darkens to teal and takes no clicks. Everything is drawn into panel.
+-- An office screen. Only the paper itself takes clicks: the world around it stays bright and nothing invisible lies over it (Thac, 1 January 2027).
 function Kit.desk(gui: ScreenGui, name: string): Desk
 	gui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets -- a phone needs the height beside Roblox's own buttons
-	local wash = make("TextButton", { Name = name .. "Wash", Size = UDim2.new(1, 0, 1, 200), Position = UDim2.fromOffset(0, -100), BackgroundColor3 = hex("0F3F44"), BackgroundTransparency = 0.24, AutoButtonColor = false, Text = "", Selectable = false, Visible = false }, gui)
 	local home = UDim2.fromScale(0.5, 0.5)
-	local panel = make("Frame", { Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Position = home, Size = UDim2.fromOffset(Kit.Wide, Kit.High), BackgroundTransparency = 1, Visible = false }, gui)
+	local panel = make("Frame", { Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Position = home, Size = UDim2.fromOffset(Kit.Wide, Kit.High), BackgroundTransparency = 1, Active = true, Visible = false }, gui)
 	Kit.fill(gui, panel)
 	return {
 		panel = panel,
 		show = function(on: boolean)
-			wash.Visible = on
 			Ui.show(panel, home, on, Vector2.new(0, 46))
 		end,
 	}

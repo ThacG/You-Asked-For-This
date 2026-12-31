@@ -33,7 +33,11 @@ function ReturnService.Check(player: Player)
 	local ok, problem = pcall(function()
 		local runId = Bank.read(player.UserId).run
 		if not runId then
+			local open = waiting[player] ~= nil
 			offer(player)
+			if open and ReturnService.Paid then
+				ReturnService.Paid(player) -- the run ended while they thought about it and paid them itself
+			end
 			return
 		end
 		local verdict, record = Records.settle(runId, workspace:GetServerTimeNow())
@@ -66,6 +70,12 @@ local function onRequest(player: Player, action: any)
 		return -- the card gets small. The seat stays theirs until the run ends, and it still pays them then.
 	elseif action == "Rejoin" then
 		busy[player] = true
+		ReturnService.Check(player) -- the others may have left since the card came up, and an empty run is over
+		if waiting[player] ~= runId then
+			tell(player, "RunOver")
+			busy[player] = nil
+			return
+		end
 		offer(player)
 		if not TravelService.Rejoin(player, runId) and player.Parent then
 			tell(player, "TripFailed")

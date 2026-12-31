@@ -27,6 +27,8 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 
 **Failing** costs every item. What the crew had earned with its contracts is shared out, and everybody gets at least 10, or more from deeper levels.
 
+**Leaving:** whoever drops out may come back as long as somebody of the crew is still in the run. When the last one leaves, the run is over at once. It counts as failed, there is no way back and no second try.
+
 ## Floors and time
 
 A map can have more than one floor, upwards or downwards. How many is decided for every new place by what makes sense for the real one.

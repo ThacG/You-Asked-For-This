@@ -8,7 +8,6 @@ local RunConfig = {
 
 	-- Seconds
 	BoardWait = 40, -- how long the run waits for late players
-	EmptyWait = 600, -- how long it waits at the last safe room when everyone is gone
 	TravelTime = 6,
 	FirstTravel = 3, -- the film has already landed, so this is only a breath before the doors open
 	LoadWait = 45, -- nobody writes until everybody has loaded and seen the film, but it never waits longer than this

@@ -4,7 +4,7 @@ How the game gets from this repository to testers. The lobby and the capsule run
 
 ## What Thac clicks
 
-1. **Sounds.** Done on 30 December 2026: all six packs are uploaded and both files have their numbers. For new sounds, the folder `assets/.local/Upload` has to stay allowed in Studio under MCP → Permissions → Local file access.
+1. **Sounds.** Done on 30 December 2026: all six packs are uploaded and both files have their numbers. For new sounds, the folder `assets/.local/Upload` has to stay allowed in Studio under MCP → Permissions → Local file access. **Every new pack also needs the right to be used in our experience**, otherwise it is silent in the live game although it plays in Studio (pack 7, 1 January 2027: 38 sounds and the lobby music). PATCH `/asset-permissions-api/v1/assets/permissions` with subjectType Universe, action Use, scope asset-permissions:write. Afterwards look for "does not have permission" in the log of the Roblox player.
 2. **Capsule run.** Open `assets/.local/Release/Capsule Run.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → Add as a new place. The name has to be exactly `Capsule Run`, because the lobby finds it by that name.
 3. **Lobby.** Open `assets/.local/Release/Lobby.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → choose the start place → overwrite. This replaces the old baseplate prototype. Its earlier versions stay in the version history.
 4. **Settings.** Creator Hub → the experience → Security: allow HTTP requests, which the word count needs. Server size: 4 for Capsule Run. The agent can set that once the place exists.

@@ -23,8 +23,8 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 18 | 8.8 | 18 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 228 | 8.8 | 220 | 1 | 0 |
-| [Music](#music) | 26 | 7.9 | 23 | 0 | 1 |
+| [Sounds](#sounds) | 228 | 7.2 | 61 | 37 | 0 |
+| [Music](#music) | 26 | 7.9 | 24 | 1 | 0 |
 | [Concept art](#concept-art) | 114 | 8.9 | 114 | 0 | 0 |
 
 ## Make these again first
@@ -33,7 +33,44 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak |
 | ---: | --- | --- |
-| **5.6** | Room (sounds) | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. |
+| **4.2** | Room Museum (sounds) | Astra: remove regular pulses, establish cavernous reverberation |
+| **4.4** | Monkey Scream (sounds) | Astra: replace whistles with sustained raspy primate shrieks |
+| **4.5** | Gate Slam (sounds) | Astra: precede massive ground impact with descending chains and grinding iron |
+| **4.5** | Saucer Hum (sounds) | Astra: add propulsion rumble and evolving modulation |
+| **4.6** | Spider Land (sounds) | Astra: precede with falling rush, follow with staggered leg impacts |
+| **4.8** | Passage Whoosh (sounds) | Astra: add sustained stone grinding, grit and dusty exhalation |
+| **4.8** | Room (sounds) | Astra: add indoor reflections, computer fans and occasional desk ticks |
+| **4.8** | Room School (sounds) | Astra: randomise creaks, introduce fluorescent ballast buzz |
+| **5.1** | Film 1 (music) | Astra: separate launch, weightlessness and landing dramatically |
+| **5.2** | Chicken Pant (sounds) | Astra: add wheezing inhalations, breathless pauses and fatigue |
+| **5.2** | Pad Step (sounds) | Astra: add cushioned foot contact and metallic depression before illumination |
+| **5.2** | Robot Scan (sounds) | Astra: introduce a continuous directional pitch sweep |
+| **5.3** | Snake Gulp (sounds) | Astra: add deep throat contraction and substantial wet descent |
+| **5.3** | Statue Scrape (sounds) | Astra: replace metallic ringing with deep granular stone drag |
+| **5.5** | Bear Slam (sounds) | Astra: remove hollow metallic resonance and add ground displacement |
+| **5.5** | Gate Bonk (sounds) | Astra: add bodily thump and loosely rattling iron bars |
+| **5.5** | Ninja Star (sounds) | Astra: add metallic rotation and unmistakable wooden impact |
+| **5.5** | Room Desert (sounds) | Astra: remove watery wash, add granular sand skitter and dry whistles |
+| **5.5** | Spider Hiss (sounds) | Astra: introduce organic rasp, threatening pulses and mandible chatter |
+| **5.6** | Clown Pop (sounds) | Astra: add latex rupture and scattering paper flutter |
+| **5.6** | Dog Whine (sounds) | Astra: remove background noise, sustain a more canine nasal whimper |
+| **5.6** | Film Land (sounds) | Astra: establish braking thrust before touchdown, add chassis settling |
+| **5.6** | Office Shift (sounds) | Astra: filter distance, add structural rumble and corridor reverberation |
+| **5.7** | Fire Light (sounds) | Astra: add match friction and sustained growing flame crackle |
+| **5.7** | Goose Honk (sounds) | Astra: use two substantial, differently inflected, deeper goose honks |
+| **5.7** | Mutation Sparkle (sounds) | Astra: introduce discrete pitched glass chimes and an uncanny harmonic twist |
+| **5.8** | Dinosaur Step (sounds) | Astra: distinct ground contact, gritty soil compression, longer seismic decay |
+| **5.8** | Mummy Wrap (sounds) | Astra: separate outward whip, circling wraps and tight final tug |
+| **5.8** | Rabbit Squeak (sounds) | Astra: replace rubbery chirps with breathier, softer animal vocalisation |
+| **5.8** | Smash Glass (sounds) | Astra: add unmistakable glass fracture and sparkling shard rain |
+| **5.8** | Snow Roll (sounds) | Astra: build accelerating snowy compression and growing mass |
+| **5.8** | Stapler (sounds) | Astra: enlarge spring tension and housing resonance |
+| **5.9** | Bear Roar (sounds) | Astra: build into an explosive, deeper open-mouth roar |
+| **5.9** | Cannon Fire (sounds) | Astra: add a cheeky cork-like launch pop and brighter report |
+| **5.9** | Kaiju Tail (sounds) | Astra: add directional destruction, snapping beams and cascading debris |
+| **5.9** | Orb Hum (sounds) | Astra: animate the hum with beating harmonics and airborne shimmer |
+| **5.9** | Saucer Beam (sounds) | Astra: underpin whistle with rising magnetic suction |
+| **5.9** | Zombie Spot (sounds) | Astra: turn the rounded groan into a piercing alarm scream |
 
 ## Places
 
@@ -666,239 +703,239 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **5.6** | Room | Codex: Reduce the isolated thump near 7 seconds by 10–12 dB. Roll off rumble below 65 Hz and introduce a faint warm ventilation layer around 150–400 Hz. Match the beginning and ending levels and crossfade the loop over 1.5 seconds. | Codex |
-| **6** | Double Giggle | Codex: The evil-laugh and witch classifications suggest the sinister character is too prominent. Keep the first 1.05 seconds entirely natural and friendly. Duplicate only the penultimate chuckle at minus 10 dB, delayed 35 ms and pitched down 1.5 semitones. End with a quiet human breath. | Codex |
-| **6** | Goose Hiss | Codex: Reduce the initial sub-100 Hz thump by 8–10 dB. Add a 15–30 ms hard beak clack and a low, raspy avian throat sound underneath the hiss at about −8 dB relative to it. Give the airflow a more aggressive initial attack and slightly uneven pressure. | Codex |
-| **6** | Goose Honk | Codex: Each group currently has three pronounced pulses. Merge them into two unmistakable sustained honks of roughly 350 and 500 ms with a 180 ms gap. Add a deep throaty resonance around 180–300 Hz, preserve a piercing nasal edge around 1–2 kHz and make the second honk 2 dB louder. | Codex |
-| **6** | Penguin Honk | Codex: Replace the duck-like attack and sustained brass-like tone with a rough, double-voiced penguin bray. Add irregular 6–9 Hz throat pulses and a falling pitch over the final 200 ms. | Codex |
-| **6.4** | Alien Chatter | Codex: Break up the cackling quality with two or three contrasting consonants and a short breath between phrases. Add a subtly detuned throat resonance 12 dB below the voice for creepiness. Allow 80–120 ms for the final syllable to decay. | Codex |
-| **7.6** | Shop Power Cut | Codex: Reduce the sustained electrical buzz by 4 dB. Add five distinct fluorescent lamp ticks spaced 300–500 ms apart, with progressively quieter room reflections. Finish with a heavy 65 Hz breaker thump and a 300 ms decay. | Codex |
-| **7.8** | Room Graveyard | Codex: Make the distant owl identifiable with a paired rounded hoot around 350–500 Hz, the second note 2–3 semitones lower. Reduce the strongest wind swell by 2 dB and vary the spacing of the three broad gusts to avoid a surf-like rhythm. Smooth the first 15 ms with a wraparound crossfade. | Codex |
+| **4.2** | Room Museum | Astra: remove regular pulses, establish cavernous reverberation | Astra |
+| **4.4** | Monkey Scream | Astra: replace whistles with sustained raspy primate shrieks | Astra |
+| **4.5** | Gate Slam | Astra: precede massive ground impact with descending chains and grinding iron | Astra |
+| **4.5** | Saucer Hum | Astra: add propulsion rumble and evolving modulation | Astra |
+| **4.6** | Spider Land | Astra: precede with falling rush, follow with staggered leg impacts | Astra |
+| **4.8** | Passage Whoosh | Astra: add sustained stone grinding, grit and dusty exhalation | Astra |
+| **4.8** | Room | Astra: add indoor reflections, computer fans and occasional desk ticks | Astra |
+| **4.8** | Room School | Astra: randomise creaks, introduce fluorescent ballast buzz | Astra |
+| **5.2** | Chicken Pant | Astra: add wheezing inhalations, breathless pauses and fatigue | Astra |
+| **5.2** | Pad Step | Astra: add cushioned foot contact and metallic depression before illumination | Astra |
+| **5.2** | Robot Scan | Astra: introduce a continuous directional pitch sweep | Astra |
+| **5.3** | Snake Gulp | Astra: add deep throat contraction and substantial wet descent | Astra |
+| **5.3** | Statue Scrape | Astra: replace metallic ringing with deep granular stone drag | Astra |
+| **5.5** | Bear Slam | Astra: remove hollow metallic resonance and add ground displacement | Astra |
+| **5.5** | Gate Bonk | Astra: add bodily thump and loosely rattling iron bars | Astra |
+| **5.5** | Ninja Star | Astra: add metallic rotation and unmistakable wooden impact | Astra |
+| **5.5** | Room Desert | Astra: remove watery wash, add granular sand skitter and dry whistles | Astra |
+| **5.5** | Spider Hiss | Astra: introduce organic rasp, threatening pulses and mandible chatter | Astra |
+| **5.6** | Clown Pop | Astra: add latex rupture and scattering paper flutter | Astra |
+| **5.6** | Dog Whine | Astra: remove background noise, sustain a more canine nasal whimper | Astra |
+| **5.6** | Film Land | Astra: establish braking thrust before touchdown, add chassis settling | Astra |
+| **5.6** | Office Shift | Astra: filter distance, add structural rumble and corridor reverberation | Astra |
+| **5.7** | Fire Light | Astra: add match friction and sustained growing flame crackle | Astra |
+| **5.7** | Goose Honk | Astra: use two substantial, differently inflected, deeper goose honks | Astra |
+| **5.7** | Mutation Sparkle | Astra: introduce discrete pitched glass chimes and an uncanny harmonic twist | Astra |
+| **5.8** | Dinosaur Step | Astra: distinct ground contact, gritty soil compression, longer seismic decay | Astra |
+| **5.8** | Mummy Wrap | Astra: separate outward whip, circling wraps and tight final tug | Astra |
+| **5.8** | Rabbit Squeak | Astra: replace rubbery chirps with breathier, softer animal vocalisation | Astra |
+| **5.8** | Smash Glass | Astra: add unmistakable glass fracture and sparkling shard rain | Astra |
+| **5.8** | Snow Roll | Astra: build accelerating snowy compression and growing mass | Astra |
+| **5.8** | Stapler | Astra: enlarge spring tension and housing resonance | Astra |
+| **5.9** | Bear Roar | Astra: build into an explosive, deeper open-mouth roar | Astra |
+| **5.9** | Cannon Fire | Astra: add a cheeky cork-like launch pop and brighter report | Astra |
+| **5.9** | Kaiju Tail | Astra: add directional destruction, snapping beams and cascading debris | Astra |
+| **5.9** | Orb Hum | Astra: animate the hum with beating harmonics and airborne shimmer | Astra |
+| **5.9** | Saucer Beam | Astra: underpin whistle with rising magnetic suction | Astra |
+| **5.9** | Zombie Spot | Astra: turn the rounded groan into a piercing alarm scream | Astra |
+| **6** | Ceiling Creak | Astra: emphasize spreading fractures and ominous overhead resonance | Astra |
+| **6** | Problem Lava | Astra: thicken bubbling, add sustained sizzling and subterranean rumble | Astra |
+| **6.1** | Bees Angry | Astra: layer independent buzzing pitches and multiple darting passes | Astra |
+| **6.1** | Smash Pots | Astra: replace bright ringing with chunky ceramic impacts | Astra |
+| **6.2** | Penguin Honk | Astra: introduce penguin braying resonance and less human laughter cadence | Astra |
+| **6.2** | Robot Alarm | Astra: add harsher robotic modulation and threatening lower harmonics | Astra |
+| **6.2** | Room Castle | Astra: establish stone reflections, torch crackle and longer timber creaks | Astra |
+| **6.3** | Kaiju Step | Astra: define foot contact and environmental rattling | Astra |
+| **6.3** | Problem Meteor | Astra: replace metallic clang with crushing rock and debris | Astra |
+| **6.3** | Room Circus | Astra: introduce an unmistakable wheezing organ and spacious tent reflections | Astra |
+| **6.3** | Spider Step | Astra: layer overlapping claw patterns and heavier foot contacts | Astra |
+| **6.3** | Toilet Flush | Astra: precede the gulp with sustained swirling water | Astra |
+| **6.4** | Clown Step | Astra: anchor squeaks with a heavy footfall | Astra |
+| **6.4** | Coin Jingle | Astra: add distinct pitched coin strikes and ringing decay | Astra |
+| **6.4** | Dinosaur Breath | Astra: replace motorlike pulses with continuous wet respiratory cycles | Astra |
+| **6.4** | Dinosaur Crash | Astra: add charging footsteps, shelf collapse and dazed vocalization | Astra |
+| **6.4** | Dinosaur Grunt | Astra: articulate nasal sniffs and explosive snorting | Astra |
+| **6.4** | Fuse Hiss | Astra: replace mechanical surges with continuous fizz and individual sparks | Astra |
+| **6.6** | Grave Thinks | Astra: build three seconds of unresolved anticipation rather than repeated flourishes | Astra |
+| **6.6** | Ice Break | Astra: add substantial ice rupture, bodily movement and falling chunks | Astra |
+| **6.6** | Monkey Chatter | Astra: add rhythmic monkey chatter and remove background rustle | Astra |
+| **6.6** | Robot Roll | Astra: isolate electric whine and rubber contact | Astra |
+| **6.6** | Room Forest | Astra: replace daytime chirps with crickets and distant owl calls | Astra |
+| **6.7** | Chest Loot | Astra: separate hinge creak from unmistakable bright coin jingles | Astra |
+| **6.7** | Dinosaur Scream | Astra: immediate shrieking attack, less engine-like modulation | Astra |
+| **6.7** | Film Tear | Astra: stretch the rupture into an expanding spatial tear | Astra |
+| **6.7** | Mirror Turn Loop | Astra: replace metallic squeals with granular stone friction | Astra |
+| **6.7** | Zombie Grab | Astra: add grabbing contact and a wetter undead snarl | Astra |
+| **6.8** | Clown Jingle | Astra: introduce detuning, unsettling intervals and tiny bells | Astra |
+| **6.8** | Contract Stamp | Astra: add rubber contact, paper movement and stamp recoil | Astra |
+| **6.8** | Dragon Fire | Astra: add ignition, flame crackle and forceful exhalation | Astra |
+| **6.8** | Film Arrive | Astra: distinct friendly bell and clearer opening movement | Astra |
+| **6.8** | Flask Smash | Astra: add throwing whistle, wet splash and unmistakable bubbling | Astra |
+| **6.8** | Globe | Astra: soften gear chatter, add hollow wooden resonance and axle squeak | Astra |
+| **6.8** | Goose Hiss | Astra: introduce goose throat rasp and a distinct beak snap | Astra |
+| **6.8** | Gravity Off | Astra: transition into suspended airy harmonics to convey weightlessness | Astra |
+| **6.8** | Kaiju Beam | Astra: add monster vocalisation, atomic charge and destructive building impact | Astra |
+| **6.8** | Office Hum | Astra: foreground electrical ballast buzz and empty-room reflections | Astra |
+| **6.8** | Shop Closing | Astra: flatten delivery and exaggerate weary pauses | Astra |
+| **6.8** | Surprise Rumble | Astra: sustain deeper structural tremors beneath varied interior rattles | Astra |
+| **6.8** | Thing Caught | Astra: add vocal resistance and struggling syllables | Astra |
+| **6.8** | Wolf Howl | Astra: deepen the throat resonance and introduce threatening growl | Astra |
+| **6.9** | Cat Meow | Astra: soften the attack and lift the pitch for sweetness | Astra |
+| **6.9** | Chicken Squawk | Astra: add frantic wingbeats and feather rustle | Astra |
+| **6.9** | Dinosaur Step 2 | Astra: unify impacts, replace blast with ground resonance | Astra |
+| **6.9** | Dragon Roar | Astra: deeper vocal foundation, longer evolving roar, less metallic wash | Astra |
+| **6.9** | Film Launch | Astra: connect ignition to sustained rising rocket thrust | Astra |
+| **6.9** | Sand Dig | Astra: add granular scoops and cascading sand | Astra |
+| **6.9** | Shark Burst | Astra: add ascending rush and creature movement | Astra |
+| **6.9** | Surprise Beep | Astra: soften shrill edge and add playful upward inflection | Astra |
+| **6.9** | Witch Cackle | Astra: add aged rasp and harsher cackling accents | Astra |
+| **6.9** | Zombie Step | Astra: extend the dragging scrape and emphasize uneven weight transfer | Astra |
+| **7** | Alien Chatter | Astra: add unsettling vocal texture and finish the phrase | Astra |
+| **7** | Catapult Throw | Astra: precede release with tension creak and extend projectile whoosh | Astra |
+| **7** | Dinosaur Grunt 2 | Astra: sustain the growl and develop richer throat movement | Astra |
+| **7** | Gorilla Roar | Astra: extend roar and overlap heavier, fleshier pounding | Astra |
+| **7** | Kaiju Bite | Astra: distinguish jaw closure, concrete fracture and falling rubble | Astra |
+| **7** | Loot Thud | Astra: reduce bounce and establish shelf material | Astra |
+| **7** | Smash Wall | Astra: precede debris with massive structural rupture and bass impact | Astra |
+| **7** | Wolf Sniff | Astra: add canine snuffling and irregular investigative pauses | Astra |
+| **7.1** | Bone Throw | Astra: deepen each air displacement to suggest heavier material | Astra |
+| **7.1** | Cat Hiss | Astra: add feline throat rasp and a sharper spit onset | Astra |
+| **7.1** | Chicken Caught | Astra: escalate into a frantic sustained squawk with struggling wingbeats | Astra |
+| **7.1** | Room City | Astra: replace horn cluster with distant passing siren sweeps | Astra |
+| **7.1** | Room Hospital | Astra: give beeps clinical timbre, corridor echoes and intermittent dropouts | Astra |
+| **7.1** | Shark Rumble | Astra: add travelling gravel displacement and uneven pulses | Astra |
+| **7.1** | Shop Power Cut | Astra: stagger distinct lamp failures across space | Astra |
+| **7.1** | Storm Loop | Astra: add abrasive sand impacts and turbulent bass | Astra |
+| **7.2** | Bats Swarm | Astra: add circling passes and sharper ultrasonic-like squeaks | Astra |
+| **7.2** | Cannon Fly | Astra: sustain turbulent wind to convey prolonged airborne travel | Astra |
+| **7.2** | Dinosaur Snap 2 | Astra: add fleshy compression and deeper jaw resonance | Astra |
+| **7.2** | Lunchbox | Astra: add hollow tin resonance and lid contact | Astra |
+| **7.2** | Problem Flip | Astra: suggest inversion with reversing pitch and scattered ceiling impacts | Astra |
+| **7.2** | Wizard Cast | Astra: add magical buildup and weightier discharge | Astra |
+| **7.3** | Dinosaur Munch | Astra: add massive jaw closures and deeper bone crunches | Astra |
+| **7.3** | Frog Ribbit | Astra: give it wetter, more distinctly amphibian resonance | Astra |
+| **7.3** | Gravity On | Astra: add staggered falling objects and floor resonance | Astra |
+| **7.3** | Robot Zap | Astra: replace explosive onset with branching electrical crackles | Astra |
+| **7.3** | Skeleton Rattle | Astra: add hollow joint knocks and movement rhythm | Astra |
+| **7.3** | Smash Shelf | Astra: add tipping creak and cascading shelf contents | Astra |
+| **7.3** | Surprise Jam | Astra: add strained mechanism abruptly catching before impact | Astra |
+| **7.3** | Wizard Mumble | Astra: give syllables a deliberate ritual cadence | Astra |
+| **7.4** | Film Drift | Astra: add subtle capsule ventilation and interior resonance | Astra |
+| **7.4** | Guest Cough | Astra: strengthen cough and suggest door obstruction with muffled room reflections | Astra |
+| **7.4** | Lever Pull | Astra: extend the lever travel before the locking impact | Astra |
+| **7.4** | Mummy Groan | Astra: add desiccated throat crackle and unsettling breath | Astra |
+| **7.4** | Problem Gust | Astra: add irregular gusts, architectural whistling and enclosed reflections | Astra |
+| **7.4** | Room Prison | Astra: add heavy distant door slams | Astra |
+| **7.4** | Shark Swim | Astra: sustain slicing wake instead of splash | Astra |
+| **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
+| **7.4** | Zombie Groan | Astra: introduce decaying breath and irregular throat rattles | Astra |
+| **7.5** | Blast | Astra: shorten cavernous exhaust and suggest smaller machinery | Astra |
+| **7.5** | Chicken Cluck | Astra: soften the excited opening call | Astra |
+| **7.5** | Find Mythic | Astra: distinguish gong and choir, reduce metallic congestion | Astra |
+| **7.5** | Ice Freeze | Astra: add crystalline pitch rise and a solid frozen endpoint | Astra |
+| **7.5** | Room Mansion | Astra: sustain clock ticking, lengthen timber groans | Astra |
+| **7.5** | Slime Squish | Astra: distinguish springy takeoff from soft landing | Astra |
+| **7.5** | Surprise Crash | Astra: sharpen initial structural rupture and deepen impact | Astra |
+| **7.6** | Devil Laugh | Astra: reduce processed grain and vary repetitive laugh pulses | Astra |
+| **7.6** | Dinosaur Snap | Astra: heavier jaw collision, more displaced air | Astra |
+| **7.6** | Room Station | Astra: introduce distinctive futuristic machinery textures | Astra |
+| **7.6** | Skeleton Spot | Astra: separate bone chatter from vocal rasp | Astra |
+| **7.6** | Wade Step | Astra: add submerged foot contact and trailing droplets | Astra |
+| **7.6** | Waterfall | Astra: broaden cascade, add ceramic resonance | Astra |
+| **7.6** | Yeti Roar | Astra: develop a fiercer roar peak and icy breath tail | Astra |
+| **7.7** | Ghost Wail | Astra: add close passing turbulence and a pronounced perspective shift | Astra |
+| **7.7** | Laser On | Astra: layer distinct beam activations and sustained hum | Astra |
+| **7.7** | Offer Chime | Astra: shorten resonance and introduce subtle office-speaker coloration | Astra |
+| **7.7** | Orb Pop | Astra: add magical pitch dispersion and fuller burst | Astra |
+| **7.7** | Pig Squeal | Astra: soften abrasive peaks and give the release more room | Astra |
+| **7.7** | Problem Splash | Astra: soften initial crack and articulate sole contact | Astra |
+| **7.7** | Problem Yawn | Astra: precede groan with unmistakable yawning inhalation | Astra |
+| **7.7** | Robot Charge | Astra: build toward a more distinct charged holding tone | Astra |
+| **7.7** | Smash Cans | Astra: add thinner tin rattles and individual rolling cans | Astra |
+| **7.7** | Stone Fall | Astra: anchor with one deeper impact and cavern reflections | Astra |
+| **7.8** | Clown Honk | Astra: add rubber compression and a wobblier release | Astra |
+| **7.8** | Dinosaur Munch 2 | Astra: add predatory breathing and a swallowing finish | Astra |
+| **7.8** | Dinosaur Scream 2 | Astra: integrate the oddly electronic final trill | Astra |
+| **7.8** | Problem Swap | Astra: add paired crossing zaps and distinct rematerialisation pops | Astra |
+| **7.8** | Robot Beep | Astra: add deliberate scanning pulses and subtle mechanical movement | Astra |
+| **7.8** | Shop Heartbeat | Astra: accelerate slightly, differentiate valve impacts | Astra |
+| **7.8** | Slime Blorp | Astra: deepen the landing to suggest greater mass | Astra |
+| **7.8** | Slime Splat | Astra: extend viscous runoff and scattered droplets | Astra |
+| **7.8** | Snake Hiss | Astra: sustain more distinctly serpentine sibilance | Astra |
+| **7.8** | Tape | Astra: distinguish dispenser blade snap from peeling | Astra |
+| **7.8** | Thing Pant | Astra: introduce uneven pauses and a weary final exhale | Astra |
+| **7.9** | Deeper Lift | Astra: emphasize downward acceleration and braking | Astra |
+| **7.9** | Phone Ring | Astra: strengthen mechanical chatter and extend natural bell decay | Astra |
+| **7.9** | Purchase Denied | Astra: lower pitch and round off the nasal buzz | Astra |
+| **7.9** | Thing Scream | Astra: add a breaking voice and breathless release | Astra |
 
-<details><summary>220 sounds that are good enough</summary>
+<details><summary>61 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
+| **8** | Car Bump | Astra: excellent comic timing | Astra |
+| **8** | Cat Yowl | Astra: expressive pitch break | Astra |
+| **8** | Ceiling Rumble | Astra: varied debris sizes | Astra |
+| **8** | Clown Giggle | Astra: wonderfully unhinged pitch contour | Astra |
 | **8** | Dinosaur Roar 2 | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
-| **8** | Grave Bell | Codex: The single strong onset, distinct sustained partials and smooth decay provide a clear decision cue with room for pitch variation. | Codex |
-| **8** | Grave Thinks | Codex: Three progressively rising magical pulses establish a clear countdown. The sustained harmonic layers connect the pulses and build anticipation. | Codex |
-| **8** | Lift Bell | Codex: The distinct strike and two-second shimmering decay suit a hotel lift. The sustained metallic partials give it a convincing bell structure. | Codex |
-| **8** | Monkey Scream | sounds like a crocodile hissing 86%, not like a monkey screaming | computer |
-| **8** | Problem Whistle | sounds like a monkey screaming 71%, not like a referee whistle | computer |
-| **8** | Surprise Rumble | sounds like metal crashing 88%, not like a building rumbling and shaking | computer |
-| **8** | Tag You | Codex: The three clearly separated pitches and upward turn on the last note give this a readable, cheeky notification shape. The final note has room to ring out. | Codex |
-| **8** | Teacher Whistle | Codex: The concentrated 3.02 kHz tone, rapid amplitude fluctuations and decisive stop fit a short authoritative sports whistle. The duration is well suited to a teacher getting attention. | Codex |
-| **8** | Zombie Step | sounds like a drum hit 84%, not like a dragging footstep | computer |
-| **8.2** | Guest Cough | Codex: The two uneven cough gestures and restricted upper frequencies strongly support a person behind a closed door. The low-frequency emphasis helps establish the obstruction. | Codex |
-| **8.2** | Room Cavern | Codex: The continuous low air bed and scattered resonant droplets support a spacious, quiet cave. The level remains consistent across the loop. | Codex |
-| **8.4** | Ceiling Creak | Codex: Several sharply separated fractures build into a denser burst before fading quickly. The short envelope suits an immediate warning. | Codex |
-| **8.4** | Clown Jingle | too quiet, 0.18 of 1 at its loudest | computer |
-| **8.4** | Door Knock | Codex: Two distinct impacts roughly 280 ms apart create a convincing polite knocking rhythm. Both have a substantial hollow body and a natural-looking decay. | Codex |
-| **8.4** | Snake Hiss | too quiet, 0.19 of 1 at its loudest | computer |
-| **8.4** | Stone Fall | Codex: The concentrated initial impact and progressively separated debris transients give the event convincing weight and a clear aftermath. | Codex |
-| **8.5** | Bear Roar |  | computer |
-| **8.5** | Bees Angry |  | computer |
-| **8.5** | Call Bell |  | computer |
-| **8.5** | Camera Shutter |  | computer |
-| **8.5** | Car Bump |  | computer |
-| **8.5** | Cat Caught |  | computer |
-| **8.5** | Cat Meow | too quiet, 0.14 of 1 at its loudest | computer |
-| **8.5** | Cat Purr |  | computer |
-| **8.5** | Cat Yowl |  | computer |
-| **8.5** | Chest Loot |  | computer |
-| **8.5** | Chicken Caught |  | computer |
-| **8.5** | Chicken Cluck |  | computer |
-| **8.5** | Chicken Pant |  | computer |
-| **8.5** | Chicken Squawk |  | computer |
-| **8.5** | Chicken Startle |  | computer |
-| **8.5** | Clock |  | computer |
-| **8.5** | Clown Giggle |  | computer |
-| **8.5** | Clown Honk |  | computer |
-| **8.5** | Clown Pop |  | computer |
-| **8.5** | Clown Step |  | computer |
-| **8.5** | Coin Jingle |  | computer |
-| **8.5** | Contract Stamp |  | computer |
-| **8.5** | Dinosaur Snap 2 |  | computer |
-| **8.5** | Dog Bark |  | computer |
-| **8.5** | Dog Whine |  | computer |
-| **8.5** | Double Tag |  | computer |
-| **8.5** | Dragon Roar |  | computer |
-| **8.5** | Duck Quack |  | computer |
-| **8.5** | Film Arrive |  | computer |
-| **8.5** | Film Drift |  | computer |
-| **8.5** | Find Epic |  | computer |
-| **8.5** | Find Legendary |  | computer |
-| **8.5** | Fire Light |  | computer |
-| **8.5** | Flask Smash |  | computer |
-| **8.5** | Frog Ribbit |  | computer |
-| **8.5** | Gate Bonk |  | computer |
-| **8.5** | Gate Slam |  | computer |
-| **8.5** | Globe |  | computer |
-| **8.5** | Gravity On |  | computer |
-| **8.5** | Ice Break |  | computer |
-| **8.5** | Invite Knock |  | computer |
-| **8.5** | Laser Alarm |  | computer |
-| **8.5** | Lever Pull |  | computer |
-| **8.5** | Light Lock |  | computer |
-| **8.5** | Locker Door |  | computer |
-| **8.5** | Loot Thud |  | computer |
-| **8.5** | Lunchbox |  | computer |
-| **8.5** | Machine Wake |  | computer |
-| **8.5** | Monkey Chatter |  | computer |
-| **8.5** | Mummy Groan |  | computer |
-| **8.5** | Mummy Wrap |  | computer |
-| **8.5** | Mutation Sparkle |  | computer |
-| **8.5** | Ninja Hiya |  | computer |
-| **8.5** | Ninja Star |  | computer |
-| **8.5** | Offer Chime |  | computer |
-| **8.5** | Office Hum |  | computer |
-| **8.5** | Orb Hum | too quiet, 0.17 of 1 at its loudest | computer |
-| **8.5** | Orb Pop |  | computer |
-| **8.5** | Pad Step |  | computer |
-| **8.5** | Phone Ring |  | computer |
-| **8.5** | Pig Oink |  | computer |
-| **8.5** | Pig Squeal |  | computer |
-| **8.5** | Pirate Arr |  | computer |
-| **8.5** | Problem Splash |  | computer |
-| **8.5** | Problem Swap |  | computer |
-| **8.5** | Problem Yawn |  | computer |
-| **8.5** | Purchase Denied |  | computer |
-| **8.5** | Purchase Done |  | computer |
-| **8.5** | Rabbit Squeak |  | computer |
-| **8.5** | Robot Alarm |  | computer |
-| **8.5** | Robot Beep |  | computer |
-| **8.5** | Robot Roll |  | computer |
-| **8.5** | Room Hospital |  | computer |
-| **8.5** | Room Museum |  | computer |
-| **8.5** | Room Station |  | computer |
-| **8.5** | Saucer Beam |  | computer |
-| **8.5** | Saucer Hum |  | computer |
-| **8.5** | Shop Closing |  | computer |
-| **8.5** | Skeleton Spot |  | computer |
-| **8.5** | Slime Blorp | too quiet, 0.16 of 1 at its loudest | computer |
-| **8.5** | Slime Splat |  | computer |
-| **8.5** | Slime Squish |  | computer |
-| **8.5** | Smash Cans |  | computer |
-| **8.5** | Smash Shelf |  | computer |
-| **8.5** | Smash Wood |  | computer |
-| **8.5** | Snake Gulp |  | computer |
-| **8.5** | Spider Step |  | computer |
-| **8.5** | Stapler |  | computer |
-| **8.5** | Surprise Beep |  | computer |
-| **8.5** | Surprise Chime |  | computer |
-| **8.5** | Tape |  | computer |
-| **8.5** | Taxi Horn |  | computer |
-| **8.5** | Thing Caught |  | computer |
-| **8.5** | Thing Gasp |  | computer |
-| **8.5** | Thing Mumble |  | computer |
-| **8.5** | Thing Pant |  | computer |
-| **8.5** | Thing Scream |  | computer |
-| **8.5** | Tide Horn | too quiet, 0.12 of 1 at its loudest | computer |
-| **8.5** | Vampire Hiss |  | computer |
-| **8.5** | Witch Cackle |  | computer |
-| **8.5** | Wizard Mumble |  | computer |
-| **8.5** | Wolf Sniff |  | computer |
-| **8.5** | Zombie Grab |  | computer |
-| **8.5** | Zombie Groan |  | computer |
-| **8.5** | Zombie Spot |  | computer |
-| **8.6** | Ceiling Rumble | Codex: The strong low-frequency energy, repeated impacts and extended decay convey substantial movement overhead and imminent danger. | Codex |
-| **8.6** | Skeleton Rattle |  | computer |
-| **8.8** | Ghost Boo |  | computer |
-| **8.8** | Room Castle |  | computer |
-| **9** | Dinosaur Grunt |  | computer |
+| **8** | Find Epic | Astra: bright reward character | Astra |
+| **8** | Find Legendary | Astra: proud melodic cadence | Astra |
+| **8** | Ghost Moan | Astra: convincing eerie distance | Astra |
+| **8** | Laser Alarm | Astra: urgent metallic repetition | Astra |
+| **8** | Locker Door | Astra: hollow sheet-metal impact | Astra |
+| **8** | Smash Cactus | Astra: layered fibrous tearing | Astra |
+| **8** | Thing Mumble | Astra: expressive nonsense syllables | Astra |
+| **8.1** | Devil Ring | Astra: powerful spreading ignition | Astra |
+| **8.1** | Film Seal | Astra: weighty metallic closure | Astra |
+| **8.1** | Ninja Smoke | Astra: rounded burst and dispersing air | Astra |
+| **8.1** | Storm Siren | Astra: convincing vintage rising wail | Astra |
+| **8.1** | Vampire Hiss | Astra: menacing throat texture | Astra |
+| **8.2** | Cat Caught | Astra: expressive nasal complaint | Astra |
+| **8.2** | Double Giggle | Astra: funny low-register twist | Astra |
+| **8.2** | Kaiju Roar | Astra: cavernous growl and distant decay | Astra |
+| **8.2** | Machine Wake | Astra: charming mechanical sequence | Astra |
+| **8.2** | Pig Oink | Astra: distinct nasal texture and relaxed spacing | Astra |
+| **8.2** | Room Beach | Astra: convincing swells and receding foam | Astra |
+| **8.2** | Room Graveyard | Astra: beautifully spaced hoots and ominous swells | Astra |
+| **8.2** | Smash Wood | Astra: convincing splintery cascade | Astra |
+| **8.2** | Stone Gate Open | Astra: sustained resistance and decisive stop | Astra |
+| **8.3** | Invite Knock | Astra: welcoming rhythm and bright ring | Astra |
+| **8.3** | Light Lock | Astra: unmistakable positive resolution | Astra |
+| **8.3** | Shark Spot | Astra: immediate danger cue | Astra |
+| **8.3** | Snack Crunch | Astra: juicy brittle crunch | Astra |
+| **8.3** | Taxi Horn | Astra: unmistakable brassy dual tone | Astra |
+| **8.3** | Teacher Whistle | Astra: sharp authoritative attack | Astra |
+| **8.3** | Thing Gasp | Astra: convincing startled intake | Astra |
+| **8.4** | Room Cavern | Astra: excellent depth and resonant decay | Astra |
+| **8.4** | Tomb Door Boom | Astra: enormous impact and cavernous decay | Astra |
+| **8.5** | Bees Buzz | Astra: convincing overlapping wing pitches | Astra |
+| **8.5** | Call Bell | Astra: bright unmistakable resonance | Astra |
+| **8.5** | Camera Shutter | Astra: crisp paired mechanical transients | Astra |
+| **8.5** | Cat Purr | Astra: believable breathing cycles and chest vibration | Astra |
+| **8.5** | Ghost Boo | Astra: startling entrance and spectral echo | Astra |
+| **8.5** | Pirate Arr | Astra: sustained gravelly vowel with character | Astra |
+| **8.5** | Problem Whistle | Astra: authentic piercing flutter and decisive cutoff | Astra |
+| **8.5** | Tide Horn | Astra: resonant sustained warning and spacious decay | Astra |
+| **8.5** | Tide Loop | Astra: convincing crest and foamy retreat | Astra |
+| **8.6** | Car Pass | Astra: convincing engine pitch transition | Astra |
+| **8.6** | Lift Bell | Astra: elegant ringing decay | Astra |
+| **8.6** | Ninja Hiya | Astra: spirited, decisive delivery | Astra |
+| **8.6** | Tide Rush | Astra: powerful swell and foamy retreat | Astra |
+| **8.7** | Cow Moo | Astra: unmistakable resonant vocal sweep | Astra |
+| **8.7** | Double Tag | Astra: excellent comic punctuation | Astra |
+| **8.7** | Grave Bell | Astra: solemn strike and lingering overtones | Astra |
+| **8.7** | Purchase Done | Astra: satisfying mechanical sequence and bell | Astra |
+| **8.7** | Tag You | Astra: cheeky bouncing pitch and crisp timing | Astra |
+| **8.8** | Chicken Startle | Astra: excellent startled inflection | Astra |
+| **8.8** | Clock | Astra: convincing vintage mechanism | Astra |
+| **8.8** | Surprise Chime | Astra: friendly melodic progression and ringing decay | Astra |
+| **8.9** | Fire Loop | Astra: wonderfully irregular sparks over continuous combustion | Astra |
 | **9** | Dinosaur Roar | Thac on 30 December: good, and better than DinosaurRoar2. No number was given | Thac |
-| **9** | Find Mythic |  | computer |
-| **9** | Ghost Moan |  | computer |
-| **9** | Office Shift |  | computer |
-| **9** | Robot Zap |  | computer |
-| **9** | Room Beach |  | computer |
-| **9** | Room Forest |  | computer |
-| **9** | Room Prison |  | computer |
-| **9** | Room School |  | computer |
-| **9.1** | Storm Siren |  | computer |
-| **9.1** | Wolf Howl |  | computer |
-| **9.2** | Cat Hiss |  | computer |
-| **9.2** | Robot Scan |  | computer |
-| **9.3** | Devil Laugh |  | computer |
-| **9.3** | Dinosaur Breath |  | computer |
-| **9.3** | Ghost Wail |  | computer |
-| **9.3** | Spider Hiss |  | computer |
-| **9.4** | Bats Swarm |  | computer |
-| **9.4** | Bees Buzz |  | computer |
-| **9.4** | Catapult Throw |  | computer |
-| **9.4** | Deeper Lift |  | computer |
-| **9.4** | Dinosaur Scream 2 |  | computer |
-| **9.4** | Dinosaur Step |  | computer |
-| **9.4** | Film Land |  | computer |
-| **9.4** | Film Seal |  | computer |
-| **9.4** | Fuse Hiss |  | computer |
-| **9.4** | Gorilla Roar |  | computer |
-| **9.4** | Gravity Off |  | computer |
-| **9.4** | Kaiju Beam |  | computer |
-| **9.4** | Kaiju Bite |  | computer |
-| **9.4** | Laser On |  | computer |
-| **9.4** | Mirror Turn Loop |  | computer |
-| **9.4** | Ninja Smoke |  | computer |
-| **9.4** | Problem Gust |  | computer |
-| **9.4** | Robot Charge |  | computer |
-| **9.4** | Room Circus |  | computer |
-| **9.4** | Room Desert |  | computer |
-| **9.4** | Room Mansion |  | computer |
-| **9.4** | Shark Rumble |  | computer |
-| **9.4** | Smash Glass |  | computer |
-| **9.4** | Snow Roll |  | computer |
-| **9.4** | Spider Land |  | computer |
-| **9.4** | Statue Scrape |  | computer |
-| **9.4** | Stone Gate Open |  | computer |
-| **9.4** | Storm Loop |  | computer |
-| **9.4** | Tide Rush |  | computer |
-| **9.4** | Tomb Door Boom |  | computer |
-| **9.4** | Wade Step |  | computer |
-| **9.4** | Wizard Cast |  | computer |
-| **9.5** | Bear Slam |  | computer |
-| **9.5** | Blast |  | computer |
-| **9.5** | Bone Throw |  | computer |
-| **9.5** | Cannon Fire |  | computer |
-| **9.5** | Cannon Fly |  | computer |
-| **9.5** | Car Pass |  | computer |
-| **9.5** | Cow Moo |  | computer |
-| **9.5** | Devil Ring |  | computer |
-| **9.5** | Dinosaur Crash |  | computer |
-| **9.5** | Dinosaur Grunt 2 |  | computer |
-| **9.5** | Dinosaur Munch |  | computer |
-| **9.5** | Dinosaur Munch 2 |  | computer |
-| **9.5** | Dinosaur Scream |  | computer |
-| **9.5** | Dinosaur Snap |  | computer |
-| **9.5** | Dinosaur Step 2 |  | computer |
-| **9.5** | Dragon Fire |  | computer |
-| **9.5** | Film Launch |  | computer |
-| **9.5** | Film Tear |  | computer |
-| **9.5** | Fire Loop |  | computer |
-| **9.5** | Ice Freeze |  | computer |
-| **9.5** | Kaiju Roar |  | computer |
-| **9.5** | Kaiju Step |  | computer |
-| **9.5** | Kaiju Tail |  | computer |
-| **9.5** | Passage Whoosh |  | computer |
-| **9.5** | Problem Flip |  | computer |
-| **9.5** | Problem Lava |  | computer |
-| **9.5** | Problem Meteor |  | computer |
-| **9.5** | Room City |  | computer |
-| **9.5** | Sand Dig |  | computer |
-| **9.5** | Shark Burst |  | computer |
-| **9.5** | Shark Spot |  | computer |
-| **9.5** | Shark Swim |  | computer |
-| **9.5** | Shop Heartbeat |  | computer |
-| **9.5** | Smash Cactus |  | computer |
-| **9.5** | Smash Pots |  | computer |
-| **9.5** | Smash Wall |  | computer |
-| **9.5** | Snack Crunch |  | computer |
-| **9.5** | Surprise Crash |  | computer |
-| **9.5** | Surprise Jam |  | computer |
-| **9.5** | Tide Loop |  | computer |
-| **9.5** | Toilet Flush |  | computer |
-| **9.5** | Waterfall |  | computer |
-| **9.5** | Wolf Claws |  | computer |
-| **9.5** | Yeti Roar |  | computer |
+| **9** | Dog Bark | Astra: unmistakable natural cadence | Astra |
+| **9.1** | Door Knock | Astra: restrained rhythm and hollow resonance | Astra |
+| **9.1** | Duck Quack | Astra: instantly readable nasal rasp | Astra |
 
 </details>
 
@@ -906,8 +943,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **6** | Brainrot Song | Codex: The main risk is that the voice and accordion resemble a single honking instrument. Bring a clearly articulated nasal male vocal 4 dB above the accordion. Add a distinct 60–90 ms handclap on every 600 ms beat, with its transient 3 dB above the accompaniment. Keep the final 150 ms of each beat quiet. | Codex |
-| **7.2** | Problem Music | Codex: Bring the kick and snare forward 2–3 dB against the brass-like lead. Reduce the jingling highs by 2 dB around 7–10 kHz. Check the flagged ending against the opening downbeat and wrap any remaining instrument tails across the loop boundary. | Codex |
+| **5.1** | Film 1 | Astra: separate launch, weightlessness and landing dramatically | Astra |
+| **7.4** | Brainrot Song | Astra: distinguish handclaps clearly; smooth vocal edits | Astra |
 | **8** | Backrooms | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Beach | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Capsule | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
@@ -930,8 +967,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Station | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Supermarket | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Win | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
-| **8.1** | Music | Codex: The steady instrumental arrangement and consistent loudness suit a waiting-room loop. There is no obvious gap at the loop boundary. | Codex |
-| **–** | Film 1 | nobody has judged it yet | computer |
+| **8.4** | Music | Astra: relaxed syncopation and warm chords | Astra |
+| **8.8** | Problem Music | Astra: infectious syncopation and playful melody | Astra |
 
 ## Concept art
 

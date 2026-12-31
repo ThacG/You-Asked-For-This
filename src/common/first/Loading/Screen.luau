@@ -67,7 +67,16 @@ function Screen.show(): Handle
 	local gui = make("ScreenGui", { Name = "Loading", DisplayOrder = 1000, ResetOnSpawn = false, ScreenInsets = Enum.ScreenInsets.None, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, playerGui)
 	-- Text and buttons keep clear of notches and rounded corners. The picture fills the whole screen.
 	local safe = make("ScreenGui", { Name = "LoadingInfo", DisplayOrder = 1001, ResetOnSpawn = false, ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, playerGui)
-	pcall(StarterGui.SetCore, StarterGui, "TopbarEnabled", false)
+	local closed = false
+	task.spawn(function() -- Roblox may not know this wish yet in the first moments, so it is asked until it does
+		while not closed and not pcall(StarterGui.SetCore, StarterGui, "TopbarEnabled", false) do
+			task.wait(0.1)
+		end
+	end)
+	-- The first person and shift lock hold the mouse in the middle, again in every frame. Skip needs it, so this runs after every camera.
+	RunService:BindToRenderStep("LoadingPointer", Enum.RenderPriority.Last.Value, function()
+		UserInputService.MouseBehavior, UserInputService.MouseIconEnabled = Enum.MouseBehavior.Default, true
+	end)
 
 	local back = make("Frame", { Name = "Backdrop", Size = UDim2.fromScale(1, 1), BackgroundColor3 = WHITE, Active = true, ClipsDescendants = true }, gui)
 	make("UIGradient", { Rotation = 12, Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, RED), ColorSequenceKeypoint.new(0.37, RED), ColorSequenceKeypoint.new(0.375, NAVY), ColorSequenceKeypoint.new(1, Color3.fromHex("2A3F77")) }) }, back)
@@ -194,7 +203,7 @@ function Screen.show(): Handle
 		painted = true
 	end)
 
-	local goal, shown, hintAt, closed = 0, 0, os.clock() + HINT_TIME, false
+	local goal, shown, hintAt = 0, 0, os.clock() + HINT_TIME
 	local steady = RunService.PreRender:Connect(function(dt)
 		shown += (goal - shown) * math.min(1, dt * 9)
 		if goal - shown < 0.004 then
@@ -253,6 +262,7 @@ function Screen.show(): Handle
 			dark:Play()
 			dark.Completed:Wait()
 			steady:Disconnect()
+			RunService:UnbindFromRenderStep("LoadingPointer")
 			if GuiService.SelectedObject == button then
 				GuiService.SelectedObject = nil
 			end

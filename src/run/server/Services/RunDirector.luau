@@ -46,6 +46,8 @@ local writes = 0 -- saves on their way to Roblox
 local watched: { [Player]: boolean } = {} -- has loaded and seen the film
 local holdUntil: number? -- the first contract waits for those who have not
 local greeted: { [Player]: Run.Run } = {} -- which run each player was last brought into
+local met: { [number]: boolean } = {} -- who has been aboard in this run, by user ID
+local finish: () -> ()
 
 local function clock(): number
 	return workspace:GetServerTimeNow()
@@ -197,11 +199,23 @@ function RunDirector.Arrive(player: Player)
 	if run ~= current or not player.Parent then
 		return
 	end
+	met[player.UserId] = true
 	local late = current.phase ~= "Boarding"
 	Run.arrive(current, player.UserId, clock())
 	if late then
 		StateService.Tell(player, "Late")
 	end
+end
+
+-- Is somebody of this crew still on the way in? At the start everybody who has not been here yet, later only who is loading here already.
+local function coming(current: Run.Run, gone: Player): boolean
+	for _, mate in current.crew do
+		local player = Players:GetPlayerByUserId(mate.id)
+		if player ~= gone and not mate.here and ((player and player.Parent) or (current.phase == "Boarding" and not met[mate.id])) then
+			return true
+		end
+	end
+	return false
 end
 
 -- A player is gone. Outside, they drop what they carry. In the capsule it stays theirs.
@@ -220,10 +234,16 @@ function RunDirector.Depart(player: Player)
 	if ContractService.IsOpen() and seen and not seen.inside then
 		StorageService.Lose(player.UserId, seen.at)
 	end
-	if not Run.leave(current, player.UserId, clock()) then
+	if not Run.leave(current, player.UserId, clock(), coming(current, player)) then
 		return
 	end
-	-- That was the last one. Back to the last safe room, and wait.
+	if current.phase == "Ended" then -- that was the last one: the run is over, everybody gets what they earned, and this server closes
+		CapsuleService.SetDoors(false)
+		ContractService.Unload()
+		finish()
+		return
+	end
+	-- Nobody is aboard, but somebody is still on the way in. Back to the last safe room until they are here.
 	if before == "Contract" or before == "Travel" then
 		CapsuleService.SetDoors(false)
 		ContractService.Unload()
@@ -231,7 +251,7 @@ function RunDirector.Depart(player: Player)
 	else
 		safe = StorageService.Snapshot()
 	end
-	save("Waiting", clock() + RunConfig.EmptyWait)
+	save("Waiting", clock() + RunConfig.BoardWait)
 end
 
 -- Handed in, or nothing to write.
@@ -296,7 +316,7 @@ local function publish()
 	choices.Deeper.Enabled = current.phase == "Vote"
 end
 
-local function finish()
+function finish()
 	local current = run :: Run.Run
 	local ledger = StorageService.Ledger()
 	local everyone, present = {}, Run.here(current)
@@ -323,6 +343,7 @@ local function finish()
 	end
 	-- The amounts are written down first. If a payment fails here, the lobby pays the same receipt later.
 	local record: Records.Record = { run = Run.save(current), items = {}, status = current.outcome :: string, at = clock(), pay = totals, goods = goods }
+	writes += 1 -- a closing server waits for this too
 	local kept, problem = pcall(Records.save, current.id, record)
 	if not kept then
 		warn("[RunDirector] the result could not be saved:", problem)
@@ -341,6 +362,7 @@ local function finish()
 			end
 		end)
 	end
+	writes -= 1
 	-- Pictures last, so nothing on screen can ever stand between a crew and its pay.
 	StateService.SetTable("Ending", { kind = kind, pay = shown, depth = current.depth, done = current.done })
 	StorageService.Use(ledger)
@@ -589,7 +611,7 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 end
 
 local function board(new: Run.Run, items: { Ledger.Item })
-	why, holdUntil = nil, nil
+	why, holdUntil, met = nil, nil, {}
 	CarryService.Reset()
 	ContractService.Unload()
 	CapsuleService.Build(new.capsule)
@@ -668,8 +690,8 @@ local function begin()
 	TravelService.ToLobby(Players:GetPlayers())
 end
 
--- An empty server is the crew's own choice and already saved as Waiting, so they can come back to it. Roblox does not always give
--- the reason, so what counts is whether anybody is still aboard. Any other shutdown is not their fault, so they are paid.
+-- An empty server is the crew's own choice, and the run ended when the last one left. Roblox does not always give the reason, so what
+-- counts is whether anybody is still aboard. Any other shutdown is not their fault, so they are paid.
 function RunDirector.Close(reason: Enum.CloseReason)
 	if run and run.phase ~= "Ended" and reason ~= Enum.CloseReason.ServerEmpty and #Run.here(run) > 0 then
 		Run.close(run)

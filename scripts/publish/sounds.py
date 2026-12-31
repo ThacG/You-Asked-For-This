@@ -4,7 +4,8 @@
     <ears python> scripts/publish/sounds.py done Pack1 1234567890    enters the number of an uploaded pack
 
 <ears python> is assets/.local/Tools/ears/venv/Scripts/python.exe. The book is assets/published_sounds.json. A sound that has not changed
-stays where it is, so new sounds make new packs and nothing is sent twice. Afterwards run book.py."""
+stays where it is, so new sounds make new packs and nothing is sent twice. Afterwards run book.py, and give our experience the right to
+use the new pack (docs/TESTER_RELEASE.md, step 1). Without it the pack plays in Studio and is silent in the live game."""
 import hashlib
 import json
 import pathlib
