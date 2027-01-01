@@ -437,7 +437,8 @@ local function buildCarry()
 	pointTouch = Hardware.round(gui, "Point", "Go", 76, point)
 	GaitController.Place(gui, pointTouch.base, "Point")
 	pointKey = button(gui, "POINT", 0, 0, 128, 44, Kit.CHARCOAL, Kit.IVORY, 16, point)
-	pointKey.AnchorPoint, pointKey.Position = Vector2.new(1, 1), UDim2.new(1, -24, 1, -24)
+	local base = pointKey.Parent :: Frame
+	base.AnchorPoint, base.Position, base.Visible = Vector2.new(1, 1), UDim2.new(1, -24, 1, -24), false
 end
 
 local function drawCarry(phase: string)
@@ -479,14 +480,16 @@ local function drawCarry(phase: string)
 	bothName.Text = if burden then prize(burden) else ""
 	local brolly = burden == "Umbrella" -- the two things with a key of their own
 	local chart = burden == "TreasureMap" and player:GetAttribute("Light") ~= nil or player:GetAttribute("MapOpen") ~= nil
-	spreadButton.Visible = brolly or chart
-	bothName.Size = UDim2.fromOffset(if spreadButton.Visible then 110 else 184, 28) -- up to the first button
+	local opens = brolly or chart
+	;(spreadButton.Parent :: Frame).Visible = opens -- its frame too, or a dark box stays over the words
+	bothName.Size = UDim2.fromOffset(if opens then 110 else 184, 28) -- up to the first button
+	bothNote.Size = UDim2.fromOffset(if opens then 112 else 190, 20)
 	bothNote.Text = if chart then (if onCross() then "Fold it and dig." elseif player:GetAttribute("MapOpen") then "Fold it to run." else "Open it to read.") elseif brolly then "Arms full." else "Arms full. No sprinting."
 	spreadButton.Text = (if player:GetAttribute("MapOpen") then "FOLD" elseif player:GetAttribute("Glide") then "SHUT" else "OPEN") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then ` {Keys.name("KeyOther")}` elseif keys == Enum.PreferredInput.Gamepad then ` {Keys.sign("PadOther")}` else "")
 	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then `DROP {Keys.name("KeyDrop")}` elseif keys == Enum.PreferredInput.Gamepad then `DROP {Keys.sign("PadDrop")}` else "DROP"
 	local points = player:GetAttribute("CanPoint") ~= nil and phase == "Contract" and not watching and not HudController.ShelfOpen
 	pointTouch.base.Visible = points and keys == Enum.PreferredInput.Touch
-	pointKey.Visible = points and keys ~= Enum.PreferredInput.Touch
+	;(pointKey.Parent :: Frame).Visible = points and keys ~= Enum.PreferredInput.Touch
 	pointKey.Text = if keys == Enum.PreferredInput.Gamepad then `POINT {Keys.sign("PadMain")}` else `POINT {Keys.name("KeyThird")}`
 	dropTouch.base.Visible = (loose or tool ~= nil) and not watching and not HudController.ShelfOpen and not both.Visible and keys == Enum.PreferredInput.Touch
 end
