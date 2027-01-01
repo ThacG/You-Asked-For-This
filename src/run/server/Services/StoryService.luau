@@ -247,7 +247,9 @@ local function person(player: Player): any
 	local lookX, lookZ = CreatureService.Facing(player)
 	local long = math.max(math.sqrt(lookX * lookX + lookZ * lookZ), 0.01)
 	local speed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
+	local toX, toZ = Floor.map(root.Position + root.AssemblyLinearVelocity * Vector3.new(1, 0, 1))
 	return {
+		moveX = toX - x, moveZ = toZ - z, -- studs a second, also what a moving floor does to them
 		id = player.UserId, name = player.DisplayName, x = x, z = z, lookX = lookX / long, lookZ = lookZ / long, speed = speed, gait = player:GetAttribute("Gait") or "Walk",
 		high = math.max(0, root.Position.Y - Floor.at(root.Position) - humanoid.HipHeight - root.Size.Y / 2), -- how far their feet are above the ground
 		loud = speed > 4 and player:GetAttribute("Gait") == "Sprint", aboard = CapsuleService.Contains(root.Position),
@@ -503,6 +505,16 @@ local function stage(now: Live): any
 		local player = Players:GetPlayerByUserId(id)
 		if not gone() and not now.home and player and person(player) and StoryService.Hit then
 			StoryService.Hit(player, damage, "Stomp")
+		end
+	end
+	function self.set(id: number, x: number, z: number) -- puts them down somewhere else
+		local player = Players:GetPlayerByUserId(id)
+		local root = if player then Body.root(player) else nil
+		if not gone() and player and player.Character and root and person(player) then
+			local fx, fz = self.free(x, z)
+			local _, turn = now.map.place(Vector3.zero):ToObjectSpace(root.CFrame):ToOrientation()
+			Body.unseat(player.Character)
+			player.Character:PivotTo(now.map.place(Vector3.new(fx, 3.2, fz)) * CFrame.Angles(0, turn, 0))
 		end
 	end
 	function self.flock(count: number, x: number, z: number): { any } -- more of the animal this chapter has, that nobody can catch
