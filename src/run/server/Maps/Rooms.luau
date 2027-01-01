@@ -20,6 +20,8 @@ local RunService = game:GetService("RunService")
 local Outdoors = require(script.Parent.Outdoors)
 local Rock = require(script.Parent.Rock)
 local MapBoard = require(script.Parent.MapBoard)
+local Pool = require(ReplicatedStorage.Run.Pool)
+local PoolHall = require(script.Parent.PoolHall)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
 local Storeys = require(script.Parent.Parent.Storeys)
@@ -264,6 +266,20 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		return plain + (best - 1) * Storeys.Shift
 	end
 	local hall: any = nil -- the museum, the hotel and the places in shared/Halls have one
+	local pool = (plan :: any).pool -- the water of the swimming pool, which lies in the floors, and its slides, which go through the ceilings
+	local wells = if pool then { floor = PoolHall.waters(pool), up = PoolHall.holes(pool, true), roof = PoolHall.holes(pool, false) } else nil
+	-- Puts a floor or a ceiling together from the pieces that are left beside these holes. The picture goes on from one to the next.
+	local function around(box: Maze.Rect, holes: { any }, make: (Maze.Rect) -> Part)
+		for _, rect in PoolHall.without(box, holes) do
+			local part = make(rect)
+			for _, art in part:GetChildren() do
+				if art:IsA("Texture") then
+					art.OffsetStudsU = (rect.x - rect.w / 2) - (box.x - box.w / 2)
+					art.OffsetStudsV = (rect.z - rect.d / 2) - (box.z - box.d / 2)
+				end
+			end
+		end
+	end
 	for _, room in plan.rooms do
 		local box = room.box
 		local home = group(room.kind)
@@ -280,7 +296,13 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			under = under or (base[k] < base[Storeys.of(box.z) + 1] and covered(k, x, z))
 		end
 		local REACH = if under then LAMPS * 1.35 else LAMPS * 3
-		if not lake or lake.room ~= room.id then -- the bed of a lake is terrain
+		if wells then
+			around(box, if Storeys.of(box.z) == 0 then wells.floor else wells.up, function(rect)
+				local part = block(home, "Floor", Vector3.new(rect.w, if Storeys.of(box.z) == 0 then PoolHall.Slab else 1, rect.d), Vector3.new(rect.x, -0.1 - (if Storeys.of(box.z) == 0 then PoolHall.Slab else 1) / 2, rect.z), FLOOR)
+				ground(part)
+				return part
+			end)
+		elseif not lake or lake.room ~= room.id then -- the bed of a lake is terrain
 			ground(block(home, "Floor", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, -0.6, box.z), if style.soft then TRIM else FLOOR, { Material = if style.soft then Enum.Material.Fabric else Enum.Material.SmoothPlastic }))
 		end
 		local back = (room :: any).great :: number?
@@ -295,6 +317,11 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			cover(hall.ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
 			table.insert(roofs, hall.ceiling)
 			continue
+		elseif back and pool then
+			hall = PoolHall.Build(home, box, HIGH, { place = place, block = block, paper = paper }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING })
+			cover(hall.ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
+			table.insert(roofs, hall.ceiling)
+			continue
 		elseif back and Halls.List[id] then
 			hall = HallBuild.Build(home, box, back, HIGH, { place = place, block = block, paper = paper, ground = ground }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING }, id)
 			if hall.ceiling then
@@ -306,8 +333,19 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			hall = Great.Build(home, box, back, HIGH, { place = place, block = block, paper = paper }, Random.new(seed + 31), { edge = EDGE, trim = TRIM, glow = GLOW })
 			continue
 		end
-		local ceiling = block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, ROOF + 0.4, box.z), CEILING, { CastShadow = false })
-		if style.tops then -- nobody sees it, but nobody jumps over the trees
+		if wells then
+			around(box, if Storeys.of(box.z) == 0 then wells.roof else {}, function(rect)
+				local part = block(home, "Ceiling", Vector3.new(rect.w, 1, rect.d), Vector3.new(rect.x, ROOF + 0.4, rect.z), CEILING, { CastShadow = false })
+				cover(part, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
+				table.insert(roofs, part)
+				roofAt[part] = rect
+				return part
+			end)
+		end
+		local ceiling = if wells then nil else block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, ROOF + 0.4, box.z), CEILING, { CastShadow = false })
+		if not ceiling then
+			-- done, in pieces
+		elseif style.tops then -- nobody sees it, but nobody jumps over the trees
 			ceiling.Transparency, ceiling.CanQuery = 1, false
 		else
 			cover(ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
@@ -412,8 +450,20 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	end
 	local net = (plan :: any).belts -- the airport has them, and one piece of its outer wall is glass
 	local window = if net then Airport.window(plan, Maze.Half) else nil
+	-- A wall or the piece over an opening, where a slide may go through it.
+	local function slid(name: string, rect: Maze.Rect, from: number, to: number)
+		for _, one in PoolHall.around(pool, rect, from, to) do
+			local part = block(shell, name, Vector3.new(one.rect.w, one.to - one.from, one.rect.d), Vector3.new(one.rect.x, (one.from + one.to) / 2 - 0.1, one.rect.z), EDGE)
+			paper(part, rect.w >= rect.d, one.to - one.from)
+			if one.from == 0 then
+				block(part, "Skirting", Vector3.new(one.rect.w + 0.24, 0.9, one.rect.d + 0.24), Vector3.new(one.rect.x, 0.35, one.rect.z), TRIM, LOOSE)
+			end
+		end
+	end
 	for _, rect in plan.walls do
-		if window and rect == window.wall then
+		if pool and not (rect :: any).well and rect.z > 1 and rect.z < 390 then
+			slid("Wall", rect, 0, HIGH)
+		elseif window and rect == window.wall then
 			BaggageHall.Window(shell, rect, window.side, high(rect.z), { place = place, block = block, paper = paper }, { edge = EDGE, trim = TRIM })
 		elseif not (rect :: any).well then
 			wall(shell, rect, if rect.z < 0 then DOCK else high(rect.z))
@@ -440,7 +490,11 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 
 	for _, link in plan.links do
 		local from, alongX, HIGH = (OPEN :: any)[link.kind], link.along == "X", high(link.z)
-		paper(block(shell, "Lintel", flat(alongX, link.width, HIGH - from, 1), Vector3.new(link.x, (from + HIGH) / 2 - 0.1, link.z), EDGE), alongX)
+		if pool and link.z < 390 then
+			slid("Lintel", { x = link.x, z = link.z, w = if alongX then link.width else 1, d = if alongX then 1 else link.width }, from, HIGH)
+		else
+			paper(block(shell, "Lintel", flat(alongX, link.width, HIGH - from, 1), Vector3.new(link.x, (from + HIGH) / 2 - 0.1, link.z), EDGE), alongX)
+		end
 		if HIGH > LAMPS and not style.rock then
 			block(shell, "Beam", flat(alongX, link.width, 0.8, 1.4), Vector3.new(link.x, LAMPS, link.z), TRIM, LOOSE)
 		end
@@ -608,6 +662,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		local model = if #look.models > 0 then look.models[random:NextInteger(1, #look.models)] else nil
 		local ready = model ~= nil and ShopDress.Has(model)
 		local row = if theme then Furniture.List[thing.kind] else nil
+		if thing.kind == "PoolBasin" then
+			continue -- only a place in the plan, see PoolHall
+		end
 		if thing.kind == "PictureWall" and theme then -- a piece of wall with a painting on both sides
 			local wide = thing.w > thing.d
 			local board = block(home, thing.kind, Vector3.new(if wide then 14 else 1.4, 11, if wide then 1.4 else 14), Vector3.new(thing.x, 5.4, thing.z), EDGE)
@@ -624,7 +681,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			local first: Part? = nil
 			for i, solid in row.solids do
 				local box = block(home, if i == 1 then thing.kind else "Solid", Vector3.new(solid[4], solid[5], solid[6]), Vector3.zero, if ready then EDGE else Color3.fromHex(row.color), { Transparency = if ready then 1 else 0, CastShadow = not ready })
-				box.CFrame = at * CFrame.new(solid[1], solid[2], solid[3])
+				box.CFrame = at * CFrame.new(solid[1], solid[2], solid[3]) * CFrame.Angles(math.rad(solid[7] or 0), 0, math.rad(solid[8] or 0))
 				first = first or box
 			end
 			if row.stand and not ready and first then
@@ -683,11 +740,23 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		hall.height = BaggageHall.Height(net)
 	end
 
+	local bath = if pool then PoolHall.Water(folder, plan, homes, { place = place, block = block, ground = ground }, { edge = EDGE, trim = TRIM, glow = GLOW }) else nil
+	if bath and hall then
+		hall.height = bath.height
+		if bath.top then -- the highest board of the tower comes off when a wall or the roof beside it does
+			for _, thing in plan.things do
+				if thing.kind == "DivingTower" then
+					table.insert(tops, { home = bath.top, kind = "TowerTop", x = thing.x, y = 36, z = thing.z, long = 10, alongX = true })
+				end
+			end
+		end
+	end
+
 	-- Water that nobody mopped up. Only a stain, nobody slips on it.
 	for _, room in plan.rooms do
 		if room.wide and room.id > 1 and room.kind ~= "Stairs" and random:NextNumber() < (style.puddles or 0) then
 			local x, z = room.box.x + random:NextInteger(-9, 9), room.box.z + random:NextInteger(-9, 9)
-			local clear = true
+			local clear = not (pool and Pool.near(pool, x, z, 9))
 			for _, list in { plan.things, plan.walls } :: { { any } } do
 				for _, item in list do
 					clear = clear and (math.abs(item.x - x) > item.w / 2 + 7 or math.abs(item.z - z) > item.d / 2 + 7)
@@ -914,6 +983,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		wall = if theme then nil else wall, -- only the offices move their walls
 		bays = if hall then hall.bays else nil, whale = if hall then hall.whale else nil,
 		id = id, gadgets = gadgets, gate = gate, rooms = places, hall = if hall and hall.row then hall else nil, finds = want.finds,
+		pool = bath, deck = if bath then bath.deck else nil,
 		belts = belts, arches = if net then function(link: any, index: number): Folder
 			return BaggageHall.Arches(folder, link, index, { place = place, block = block })
 		end else nil,

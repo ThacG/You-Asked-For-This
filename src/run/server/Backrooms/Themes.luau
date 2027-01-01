@@ -14,9 +14,9 @@ local Themes = {}
 export type Piece = { any }
 export type Room = { name: string, inner: string?, sets: { { Piece } }?, sides: { { Piece } }?, great: { Piece }?, corners: { string }?, chance: number?, clear: boolean?, fixed: boolean? }
 -- clear: a hall wide against its back wall. lifts: doors on corridor walls. single: rooms with one door. extra: rooms on top. locked: that
--- kind starts shut. standIn: its solids are shown while there is no model. belts: see Conveyors. tries: at most 64. upstairs: small rooms the storey above
+-- kind starts shut. standIn: its solids are shown while there is no model. belts: see Conveyors. basin: see Canals, with slides from upstairs. tries: at most 64. upstairs: small rooms the storey above
 -- has to have, and that are somewhere else only under another name.
-export type Theme = { id: string, rooms: { [string]: Room }, levers: boolean?, lifts: number?, single: { [string]: boolean }?, extra: { string }?, locked: string?, standIn: boolean?, belts: boolean?, tries: number?, upstairs: { string }? }
+export type Theme = { id: string, rooms: { [string]: Room }, levers: boolean?, lifts: number?, single: { [string]: boolean }?, extra: { string }?, locked: string?, standIn: boolean?, belts: boolean?, basin: boolean?, tries: number?, upstairs: { string }? }
 
 -- The same piece several times along u.
 local function rows(kind: string, turn: number, v: number, ...: number): { Piece }
@@ -290,6 +290,25 @@ Themes.List = {
 		Server = { name = "STAFF ROOM", sets = { { { "SideTable", 0, 0, 0, true }, { "SchoolChair", 0, 3.3, 2, true }, { "SchoolChair", 0, -3.3, 0, true } } }, sides = { { { "GateSeats", -4 }, { "NightTable", 6 } }, { { "SchoolLockers", 0 } }, { { "SweetsCabinet", -4 }, { "CoatRack", 7 } } }, corners = { "LuggageCart", "BrassPalm" }, chance = 0.9 },
 		Access = { name = "SERVICE WAY", inner = "Blank", corners = { "TerminalBags" }, chance = 0.5 },
 		Gate = { name = "BOARDING ROOM", sets = { { { "GateSeats", -9, -9, 0, true }, { "GateSeats", 9, -9, 0, true }, { "GateSeats", -9, 0, 0, true }, { "GateSeats", 9, 0, 0, true }, { "GateSeats", -9, 9, 0, true }, { "GateSeats", 9, 9, 0, true } } }, sides = { { { "NightTable", -4 }, { "BrassPalm", 4 } }, { { "PostcardRack", -6 }, { "LuggageCart", 6 } }, { { "TerminalBags", -4 }, { "NightTable", 6 } } }, corners = { "NightTable", "BrassPalm", "TerminalBags" }, chance = 0.9 },
+	} },
+	-- Its deep basin, tower and chair stand where Maze puts them, the sauna at a wall without an opening. Canals run through the middle of the rooms.
+	Pool = { id = "Pool", basin = true, tries = 128, single = { Storage = true }, standIn = true, rooms = {
+		Entrance = { name = "TICKET HALL", sets = { { { "TubPalm", -52, -12, 0 }, { "TubPalm", 52, -12, 0 }, { "PoolBench", -44, 17.5, 2 }, { "PoolBench", 44, 17.5, 2 }, { "TowelRail", -33, -17.5, 0 }, { "TowelRail", 33, -17.5, 0 } } }, sides = { { { "PoolLockers", -6 }, { "PoolBench", 6 } }, { { "PoolLockers", 0 } } }, corners = { "SwimRing", "TubPalm" }, chance = 0.6 },
+		Corridor = { name = "TILED PASSAGE", sides = { { { "PoolBench", -8 }, { "TowelRail", 6 } }, { { "ShowerColumn", -10 }, { "ShowerColumn", 0 }, { "ShowerColumn", 10 } }, { { "PoolLockers", -5 }, { "PoolBench", 8 } }, { { "SwimRing", -11 }, { "TowelRail", -3 }, { "PoolBench", 8 } } } },
+		Hall = { name = "DEEP BASIN", fixed = true },
+		Waiting = { name = "WAVE HALL", sets = { { { "WaveMachine", 0, -34.8, 0, true } }, { { "WaveMachine", 0, 34.8, 2, true } } }, sides = { { { "PoolBench", -9 }, { "TubPalm", 8 } }, { { "TowelRail", -8 }, { "PoolBench", 5 } }, { { "PoolBench", 0 }, { "SwimRing", 10 } } }, corners = { "TubPalm", "SwimRing" }, chance = 0.8 },
+		Office = { name = "SHOWER HALL", inner = "Corner", sets = { { { "ShowerColumn", -9, -9, 0 }, { "ShowerColumn", 9, -9, 0 }, { "ShowerColumn", -9, 9, 0 }, { "ShowerColumn", 9, 9, 0 }, { "ShowerColumn", -9, -28, 0 }, { "ShowerColumn", 9, -28, 0 }, { "ShowerColumn", -9, 28, 0 }, { "ShowerColumn", 9, 28, 0 } } }, sides = { { { "ShowerColumn", -9 }, { "ShowerColumn", 9 } }, { { "TowelRail", -6 }, { "PoolBench", 6 } }, { { "PoolLockers", 0 } } }, corners = { "TubPalm", "TowelRail" }, chance = 0.7 },
+		Cubicles = { name = "TOWEL ROOM", sides = { { { "TowelRail", -8 }, { "TowelRail", 2 }, { "SwimRing", 11 } }, { { "PoolBench", -6 }, { "TowelRail", 6 } } }, corners = { "TubPalm", "SwimRing" }, chance = 0.8 },
+		Archive = { name = "LOCKER ROOM", sides = { { { "PoolLockers", -6 }, { "PoolLockers", 6 } }, { { "PoolLockers", -6 }, { "PoolBench", 8 } } }, corners = { "TowelRail", "SwimRing" }, chance = 0.8 },
+		Meeting = { name = "PALM HALL", sides = { { { "TubPalm", -10 }, { "PoolBench", 3 } }, { { "TubPalm", 9 }, { "PoolBench", -4 } } }, corners = { "TubPalm" }, chance = 1 },
+		Kitchen = { name = "ICE CREAM", sides = { { { "IceKiosk", 0 } }, { { "PoolBench", -6 }, { "TubPalm", 7 } } }, corners = { "TubPalm", "SwimRing" }, chance = 0.7 },
+		Copy = { name = "SAUNA", sides = { { { "PoolBench", -6 }, { "TowelRail", 6 } }, { { "TowelRail", 0 } } }, corners = { "TowelRail" }, chance = 0.6 },
+		Payroll = { name = "FIRST AID", sides = { { { "PoolBench", -5 }, { "PoolLockers", 7 } }, { { "TowelRail", -6 }, { "PoolBench", 5 } } }, corners = { "TubPalm", "SwimRing" }, chance = 0.8 },
+		Annex = { name = "FOOT BATH", inner = "Stub", sides = { { { "PoolBench", -6 }, { "ShowerColumn", 6 } }, { { "TowelRail", -5 }, { "TubPalm", 7 } } }, corners = { "SwimRing", "TubPalm" }, chance = 0.8 },
+		Partition = { name = "SWIMMING CLUB", inner = "Split", sides = { { { "PoolLockers", -7 }, { "PoolBench", 6 } }, { { "PoolBench", -7 }, { "TubPalm", 7 } }, { { "SwimRing", -7 }, { "SwimRing", 0 }, { "TowelRail", 8 } } }, corners = { "TubPalm", "SwimRing" }, chance = 0.8 },
+		Storage = { name = "RING STORE", sides = { { { "SwimRing", -8 }, { "SwimRing", 0 }, { "SwimRing", 8 } }, { { "PoolLockers", 0 } } }, corners = { "SwimRing" }, chance = 1 },
+		Server = { name = "FILTER ROOM", sides = { { { "PoolLockers", -6 }, { "TowelRail", 6 } } }, corners = { "SwimRing", "TowelRail" }, chance = 1 },
+		Access = { name = "STAFF WAY", inner = "Blank", corners = { "SwimRing" }, chance = 0.5 },
 	} },
 } :: { [string]: Theme }
 

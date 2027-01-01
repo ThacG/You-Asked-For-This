@@ -13,6 +13,7 @@ local VolcanoActs = require(script.Parent.Parent.VolcanoActs)
 local DeepActs = require(script.Parent.Parent.DeepActs)
 local MoonActs = require(script.Parent.Parent.MoonActs)
 local JungleActs = require(script.Parent.Parent.JungleActs)
+local PoolActs = require(script.Parent.Parent.PoolActs)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CastleActs = require(script.Parent.Parent.CastleActs)
@@ -34,7 +35,7 @@ local PlaceService = {}
 PlaceService.Hit = nil :: ((Player, number, string, Vector3?) -> boolean)? -- set by ContractService, never deadly
 PlaceService.Uphill = nil :: (((number, number) -> (number?, number?)) -> ())? -- set by ContractService: moves the thing to catch
 
-PlaceService.Refloat = nil :: (((Vector3) -> CFrame?) -> ())? -- set by ContractService: the same once it has been caught and put down
+PlaceService.Refloat = nil :: (((Vector3) -> (CFrame?, boolean?)) -> ())? -- set by ContractService: the same once it has been caught and put down
 
 type Spot = { part: BasePart, at: Gadgets.Gadget, stand: CFrame, name: string, prompt: ProximityPrompt?, readyAt: number }
 type Car = { lane: number, long: number, back: boolean, starts: number, nose: number, by: Player?, hit: { [any]: boolean }, crushed: number }
@@ -626,13 +627,13 @@ local tools = {
 			PlaceService.Uphill(way)
 		end
 	end,
-	refloat = function(way: (Vector3) -> CFrame?)
+	refloat = function(way: (Vector3) -> (CFrame?, boolean?))
 		if PlaceService.Refloat then
 			PlaceService.Refloat(way)
 		end
 	end,
 }
-for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, CandyActs, VolcanoActs, DeepActs, MoonActs, AirportActs, JungleActs } do
+for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, CandyActs, VolcanoActs, DeepActs, MoonActs, AirportActs, JungleActs, PoolActs } do
 	for only, act in more(tools) do
 		acts[only] = act
 	end

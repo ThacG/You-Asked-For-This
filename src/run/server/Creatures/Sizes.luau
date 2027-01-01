@@ -16,6 +16,9 @@ Sizes.Walkers = { -- they have two legs to stomp with. Everybody else is Big at 
 	Dinosaur = true, Zombie = true, Clown = true, Skeleton = true, Vampire = true, Alien = true, Werewolf = true, Mummy = true, Witch = true, Pirate = true,
 	Ninja = true, Bear = true, Gorilla = true, Wizard = true, Devil = true, Yeti = true, Kaiju = true,
 } :: { [string]: boolean }
+Sizes.Swimmers = { -- deep water does not stop them, see the swimming pool. Everybody else goes round it.
+	Shark = true, Crocodile = true, Octopus = true, Frog = true, GiantCrab = true, Goose = true, Snake = true, Slime = true, Rat = true,
+} :: { [string]: boolean }
 Sizes.Words = require(game:GetService("ReplicatedStorage").Run.Blanks).Sizes
 
 -- Out of 100, before what does not fit is taken out.

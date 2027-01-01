@@ -186,7 +186,7 @@ local SUITES: { [string]: () -> string } = {
 	end,
 }
 
-local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "Beach", "Museum", "Circus", "Castle", "Cavern", "Hotel", "Airport" }
+local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "Beach", "Museum", "Circus", "Castle", "Cavern", "Hotel", "Airport", "Pool" }
 for _, id in PLACES do
 	SUITES[`maze-{string.lower(id)}`] = function()
 		return load("tests/maze.luau")(load(maze).of(id), 40, load(`{RUN}/Furniture.luau`).List)
@@ -196,7 +196,7 @@ end
 SUITES.decks = function()
 	return load("tests/decks.luau")(load(`{SERVER}/Shop/Decks.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Open/Field.luau`), load(layout))
 end
-for _, id in { "School", "Hospital", "Prison", "Mansion", "Station", "Hotel", "Museum", "Cavern", "Airport" } do -- every building with more than one storey
+for _, id in { "School", "Hospital", "Prison", "Mansion", "Station", "Hotel", "Museum", "Cavern", "Airport", "Pool" } do -- every building with more than one storey
 	SUITES[`storeys-{string.lower(id)}`] = function()
 		return load("tests/storeys.luau")(load(`{SERVER}/Storeys.luau`), load(maze), load(`{SERVER}/Backrooms/Secrets.luau`), load(creatures.Grid), load(creatures.Brain), load(creatures.Stimuli), load(`{RUN}/Places.luau`), id, 12, load(`{SERVER}/Toys.luau`), load(`{SERVER}/Train.luau`), load(`{SERVER}/Rolling.luau`))
 	end
@@ -219,7 +219,7 @@ for id in load(`{SERVER}/Open/Lands.luau`).List do
 	end
 end
 
-for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" }, ["-e"] = { "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland" }, ["-f"] = { "Airport" } } :: { [string]: { string } } do
+for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" }, ["-e"] = { "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland" }, ["-f"] = { "Airport" }, ["-g"] = { "Pool" } } :: { [string]: { string } } do
 	SUITES[`places{part}`] = function() -- in parts, so that they can run side by side
 		local function of(id: string): any
 			return if load(`{SERVER}/Open/Lands.luau`).List[id] then load(field).of(id) else load(maze).of(id)
@@ -406,7 +406,7 @@ end
 SUITES.finds = function()
 	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze))
 end
-for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland", "Underwater", "Airport" } do -- the plans with everything rare in them
+for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland", "Underwater", "Airport", "Pool" } do -- the plans with everything rare in them
 	SUITES[`finds-{string.lower(place)}`] = function()
 		return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { place })
 	end
@@ -521,6 +521,14 @@ local function theatre(studio: boolean): any
 			table.insert(links, { act = act, link = link })
 			return link
 		end
+		function item:Once(act: any)
+			local link: any
+			link = item:Connect(function(...)
+				link:Disconnect()
+				act(...)
+			end)
+			return link
+		end
 		function item:Fire(...: any)
 			for _, entry in table.clone(links) do
 				if entry.link.on then
@@ -531,7 +539,7 @@ local function theatre(studio: boolean): any
 		return item
 	end
 	local KINDS = { Part = { "BasePart", "PVInstance" }, Seat = { "BasePart", "PVInstance" }, TrussPart = { "BasePart", "PVInstance" }, Model = { "PVInstance" }, PointLight = { "Light" }, SurfaceLight = { "Light" } } :: { [string]: { string } }
-	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$" }
+	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$", "^Destroying$" }
 	local methods, meta = {}, {}
 	local function raw(item: any): any
 		return rawget(item, "_")
@@ -587,12 +595,18 @@ local function theatre(studio: boolean): any
 	function methods:GetAttribute(name: string): any
 		return raw(self).attributes[name]
 	end
+	function methods:GetAttributes(): { [string]: any }
+		return table.clone(raw(self).attributes)
+	end
 	function methods:SetAttribute(name: string, value: any)
 		assert(value == nil or type(value) == "string" or type(value) == "number" or type(value) == "boolean" or type(value) == "userdata", `attribute {name} cannot hold a {type(value)}`)
 		if raw(self).attributes[name] ~= value then
 			raw(self).attributes[name] = value
 			if raw(self).watch[name] then
 				raw(self).watch[name]:Fire()
+			end
+			if raw(self).signals.AttributeChanged then
+				raw(self).signals.AttributeChanged:Fire(name)
 			end
 		end
 	end
@@ -620,6 +634,14 @@ local function theatre(studio: boolean): any
 	function methods:FindFirstChildOfClass(class: string): any
 		return child(self, "ClassName", class)
 	end
+	function methods:FindFirstChildWhichIsA(class: string): any
+		for _, one in raw(self).children do
+			if one:IsA(class) then
+				return one
+			end
+		end
+		return nil
+	end
 	function methods:GetChildren(): { any }
 		return table.clone(raw(self).children)
 	end
@@ -627,6 +649,9 @@ local function theatre(studio: boolean): any
 		return self.ClassName == class or table.find(KINDS[self.ClassName] or {}, class) ~= nil
 	end
 	function methods:Destroy()
+		if raw(self).signals.Destroying then
+			raw(self).signals.Destroying:Fire()
+		end
 		self.Parent = nil
 		if raw(self).sitter then -- the weld of a seat
 			raw(self).sitter.SeatPart = nil
@@ -1129,6 +1154,23 @@ for part = 1, 4 do -- 240 seeds in all
 		return load("tests/jungle-map.luau")(node(RUN), node(SERVER), load(field), part * 60 - 59, part * 60)
 	end
 end
+for part = 1, 5 do -- 250 pools in all
+	SUITES[`pool-maps{part}`] = function()
+		return load("tests/pool-maps.luau")({
+			maze = load(maze).of("Pool"), Storeys = load(`{SERVER}/Storeys.luau`), Grid = load(`{SERVER}/Creatures/Grid.luau`), DepthMap = load(`{SERVER}/DepthMap.luau`),
+			TrapPlan = load(`{SERVER}/TrapPlan.luau`), Pool = load(`{RUN}/Pool.luau`), Furniture = load(`{RUN}/Furniture.luau`), Smash = load(`{SERVER}/Smash.luau`),
+		}, part * 50 - 49, part * 50)
+	end
+end
+later("pool", function(test)
+	return test(node(RUN), theatre)
+end)
+later("pool-client", function(test)
+	return test(theatre)
+end)
+later("pool-build", function(test)
+	return test(load(maze).of("Pool"), theatre)
+end)
 later("volcano", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
@@ -1151,7 +1193,7 @@ later("homeward", function(test) -- who may be moved by a problem or a monster, 
 	local Lands = load(`{SERVER}/Open/Lands.luau`)
 	return test(load(`{SERVER}/Homeward.luau`), load(`{SERVER}/Creatures/Grid.luau`), load(`{RUN}/Problems.luau`), load(`{RUN}/RunConfig.luau`), load(`{RUN}/Places.luau`), function(place: string): any
 		return if place == "Supermarket" then load(layout) elseif Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
-	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic", "Airport" }, theatre)
+	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic", "Airport", "Pool" }, theatre)
 end)
 later("storm", function(test) -- the tornado: its rules on real maps, and what it does on the pretend server
 	local Lands = load(`{SERVER}/Open/Lands.luau`)

@@ -443,7 +443,7 @@ return function(of: any): string
 			for _, part in ctx.parts do
 				local at = part.CFrame.Position
 				local x, z = -at.X, at.Z
-				if math.abs(at.X) > 12 or at.Z > 8 then
+				if (math.abs(at.X) > 12 or at.Z > 8) and part.Name ~= "HunterCard" then -- the card hangs on the pretend hunter, who stands at the same spot on every map, in a shelf or not
 					check(`{place}: {part.Name} can be reached`, Grid.nearest(ctx.sites.floor, x, z) ~= nil and x * x + z * z > ctx.sites.safe ^ 2)
 					for _, other in if part.Name == "TargetCrate" or part:GetAttribute("MainJob") then {} else crowd.taken do
 						check(`{place}: {part.Name} keeps away from the task`, (other.x - x) ^ 2 + (other.z - z) ^ 2 >= 24)

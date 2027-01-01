@@ -667,6 +667,8 @@ Typed as pool, swimming pool, water park, waterslide, slide, sauna, spa or bath.
 
 **Items:** Swim cap (Roll, common), Whistle of the head lifeguard (Loud, uncommon), Pool lamp (Glow, rare), Brass drain cover (Heavy, epic), Ice sculpture of a swan (Fragile, legendary), The golden bath duck (Treasure, mythic).
 
+**State:** rules, map, server and screen are written and tested without Studio, held back until the models are in. What is different from this text: the three good things lie at the bottom from the start, so good divers can fetch them early, and only the pump room needs the plug. "With a run-up" means sprinting, because everybody walks at 16. The crates of a task stay where they are put down; loot, mates who are down and the caught target float and slide. When the pump room's door closes, whoever is inside is set down on the edge. A heavy thing that arrives by water is set down on the floor beside the last canal, a few steps from the door. Every slide ends with 8 level studs, so that people land softly.
+
 ### Models
 
 Width, depth and height in studs. Three rows on the sheet.

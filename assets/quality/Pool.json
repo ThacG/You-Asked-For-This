@@ -1,0 +1,719 @@
+{
+ "models": {
+  "TiledColumn": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": -10,
+   "box": [
+    0.53906,
+    0.66667,
+    0.62656,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "missing tiles look slanted"
+     ],
+     "stamp": "4b7039783090"
+    }
+   ]
+  },
+  "PoolLadder": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 800,
+   "turn": 35,
+   "box": [
+    0.67031,
+    0.68056,
+    0.8,
+    0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "slimmer hand rails than in the picture, because it is 8 high and gets stretched"
+     ],
+     "stamp": "7ce6cc898aaa"
+    }
+   ]
+  },
+  "TowelRail": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 22,
+   "box": [
+    0.35938,
+    0.39167,
+    0.49844,
+    0.63194
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "towels are thin and the steel is paler than in the picture"
+     ],
+     "stamp": "5616320dd354"
+    }
+   ]
+  },
+  "PoolBench": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 22,
+   "box": [
+    0.18906,
+    0.42361,
+    0.36094,
+    0.63194
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "no back, unlike the picture, because the rules let people vault it"
+     ],
+     "stamp": "213cbec3af80"
+    }
+   ]
+  },
+  "PoolLockers": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 24,
+   "box": [
+    0.00937,
+    0.36806,
+    0.17813,
+    0.63889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "wear shows as round dark spots, not as chipped edges"
+     ],
+     "stamp": "d7bbe8486955"
+    }
+   ]
+  },
+  "LockerLeaf": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 800,
+   "turn": 20,
+   "hangs": true,
+   "over": 1.5,
+   "box": [
+    0.12891,
+    0.37778,
+    0.17813,
+    0.61806
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the same round spots, and a plain inner side"
+     ],
+     "stamp": "5e5855ef577e"
+    }
+   ]
+  },
+  "ShowerColumn": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 25,
+   "box": [
+    0.51719,
+    0.34444,
+    0.64219,
+    0.64167
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the heads hang close to the column"
+     ],
+     "stamp": "05cacb9702a9"
+    }
+   ]
+  },
+  "LifeguardChair": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 28,
+   "box": [
+    0.51172,
+    0.00694,
+    0.62344,
+    0.33333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the umbrella is small for the chair"
+     ],
+     "stamp": "af992dab18e8"
+    }
+   ]
+  },
+  "BathPlug": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 20,
+   "box": [
+    0.65781,
+    0.12778,
+    0.80625,
+    0.33333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "much flatter than in the picture, because the rules keep it 2 high"
+     ],
+     "stamp": "d11ae360d141"
+    }
+   ]
+  },
+  "PlugChain": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 40,
+   "hangs": true,
+   "swims": true,
+   "over": 3.6,
+   "box": [
+    0.70703,
+    0.13194,
+    0.80625,
+    0.33333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "links are angular from close by"
+     ],
+     "stamp": "22a791ae8d11"
+    }
+   ]
+  },
+  "WaveMachine": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -28,
+   "over": 0.8,
+   "box": [
+    0.82031,
+    0.02083,
+    0.99687,
+    0.32778
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the barrel lies free where the picture has it built in"
+     ],
+     "stamp": "3ddbc30ed4d4"
+    }
+   ]
+  },
+  "WaveWheel": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -62,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.92344,
+    0.08056,
+    0.99687,
+    0.26389
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "rim corners show from close by"
+     ],
+     "stamp": "0addb36d63db"
+    }
+   ]
+  },
+  "WaveBell": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 1000,
+   "turn": 0,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.82969,
+    0.06667,
+    0.87109,
+    0.13611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "rim is angular from close by"
+     ],
+     "stamp": "9d4a42bd0414"
+    }
+   ]
+  },
+  "SwimRing": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 1000,
+   "turn": 0,
+   "box": [
+    0.20938,
+    0.69167,
+    0.34219,
+    0.96111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "rope is angular and lies close to the ring"
+     ],
+     "stamp": "e31707a4af4a"
+    }
+   ]
+  },
+  "RubberDuck": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -38,
+   "box": [
+    0.35,
+    0.67778,
+    0.49609,
+    0.97222
+   ],
+   "over": 0.8,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the paint is cleaner than in the picture and the wings are only hinted at"
+     ],
+     "stamp": "5a327943f8c8"
+    }
+   ]
+  },
+  "TubPalm": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "box": [
+    0.81875,
+    0.64583,
+    0.99687,
+    0.97917
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "a small dark hole between two rings of the trunk"
+     ],
+     "stamp": "ce32f6e7fbd9"
+    }
+   ]
+  },
+  "DivingTower": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "hero",
+   "most": 20000,
+   "turn": -35,
+   "over": 0.6,
+   "box": [
+    0.025,
+    0.00278,
+    0.17813,
+    0.33056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "two free piers and landings on both sides, which the picture does not have"
+     ],
+     "stamp": "255296a188fe"
+    }
+   ]
+  },
+  "TowerTop": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -35,
+   "hangs": true,
+   "swims": true,
+   "over": 4.6,
+   "box": [
+    0.07031,
+    0.00278,
+    0.17344,
+    0.10417
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the beam under the board is plain"
+     ],
+     "stamp": "7e02dfa121d7"
+    }
+   ]
+  },
+  "SlideCurve": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -35,
+   "hangs": true,
+   "box": [
+    0.19531,
+    0.03056,
+    0.32344,
+    0.33333
+   ],
+   "over": 1.9,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "open trough instead of the tube in the picture, and a bare outside"
+     ],
+     "stamp": "84b0ce52f0b4"
+    }
+   ]
+  },
+  "SlideStraight": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -35,
+   "hangs": true,
+   "box": [
+    0.35547,
+    0.05556,
+    0.50391,
+    0.33333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the trough is smooth, with little wear inside"
+     ],
+     "stamp": "45ad02815fb7"
+    }
+   ]
+  },
+  "SlidePost": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 400,
+   "turn": -20,
+   "box": [
+    0.22656,
+    0.13194,
+    0.25156,
+    0.32222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "a plain post, the rust sits only on the foot"
+     ],
+     "stamp": "72bc424e702b"
+    }
+   ]
+  },
+  "SaunaHut": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 28,
+   "box": [
+    0.65,
+    0.35417,
+    0.81641,
+    0.63889
+   ],
+   "over": 0.95,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "open in front, where the picture has a closed door"
+     ],
+     "stamp": "37be21c3b8a9"
+    }
+   ]
+  },
+  "SaunaStove": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 28,
+   "box": [
+    0.83984,
+    0.34444,
+    0.98906,
+    0.63889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "soot streaks are strong and the stones a little angular"
+     ],
+     "stamp": "be99a95a1f07"
+    }
+   ]
+  },
+  "IceKiosk": {
+   "picture": "Concept_Pool_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 25,
+   "box": [
+    0.00781,
+    0.67361,
+    0.20938,
+    0.975
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the back is a plain tiled wall"
+     ],
+     "stamp": "1dc5e7e05c57"
+    }
+   ]
+  }
+ }
+}

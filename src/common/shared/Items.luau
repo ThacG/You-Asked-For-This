@@ -207,6 +207,14 @@ Items.Places = {
 		{ trait = "Fragile", name = "Orchid under glass", value = 170, size = Vector3.new(1.2, 1.9, 1.2), color = hex("D9A8E8") },
 		{ trait = "Treasure", name = "The golden sloth", value = 375, size = Vector3.new(1.2, 1.8, 1.1), color = hex("FFC933") },
 	},
+	Pool = {
+		{ trait = "Roll", name = "Flowery swim cap", value = 12, size = Vector3.new(1.3, 1.2, 1.3), color = hex("F0685A") },
+		{ trait = "Loud", name = "Whistle of the head lifeguard", value = 26, size = Vector3.new(1.8, 0.8, 1.1), color = hex("C9CDD0") },
+		{ trait = "Glow", name = "Pool lamp", value = 48, size = Vector3.new(1.3, 1.4, 0.8), color = hex("6FE3C0") },
+		{ trait = "Heavy", name = "Brass drain cover", value = 93, size = Vector3.new(2.2, 0.6, 2.2), color = hex("B08030") },
+		{ trait = "Fragile", name = "Ice sculpture of a swan", value = 170, size = Vector3.new(1.6, 1.6, 1.5), color = hex("BFE4F8") },
+		{ trait = "Treasure", name = "The golden bath duck", value = 372, size = Vector3.new(1.3, 1.9, 1.6), color = hex("FFC933") },
+	},
 	Arctic = {
 		{ trait = "Roll", name = "Perfect snowball", value = 12, size = Vector3.new(1.3, 1.3, 1.3), color = hex("EAF4FA") },
 		{ trait = "Loud", name = "Icebreaker bell", value = 27, size = Vector3.new(1.2, 1.5, 1.2), color = hex("B8893C") },
