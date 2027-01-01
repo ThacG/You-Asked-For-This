@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 376 | 8.1 | 285 | 8 | 65 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 165 | 9.0 | 165 | 0 | 0 |
+| [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
 
 ## Make these again first
 
@@ -1403,6 +1403,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.1** | [Targets 2 A](../assets/previews/Concept_Targets2_A.png) | The shoes of the football have three stripes like a brand, so the model gets plain shoes. The string of the balloon is too thin to build. | gate |
 | **9.1** | [Traps Models 1](../assets/previews/Concept_Traps_Models1.png) | the clip is half open and not flat | gate |
 | **9.1** | [Treasure Map A](../assets/previews/Concept_TreasureMap_A.png) | the hands are not the player's own avatar, so they are left out | gate |
+| **9.1** | [Western A](../assets/previews/Concept_Western_A.png) | the two workers run although everybody should stand still, houses only on one side of the street | gate |
 | **9.2** | [Airport Models 1](../assets/previews/Concept_Airport_Models1.png) | the glass cabinet shows bottles, in the game it holds sweets, teddies and perfume | gate |
 | **9.2** | [Boss A](../assets/previews/Concept_Boss_A.png) | the phone receiver changes sides between the views; soft fuzz has to become clean tufts | gate |
 | **9.2** | [Castle A](../assets/previews/Concept_Castle_A.png) | The keep and the ring wall need reusable stone modules, or the triangles run away | gate |
@@ -1423,6 +1424,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [Paintings A](../assets/previews/Concept_Paintings_A.png) | Six flat paintings, so nothing to build but frames. | gate |
 | **9.2** | [Panels A](../assets/previews/Concept_Panels_A.jpg) | domes and curled paper need many frames in the game, so they are built flatter; the tall sheet has to be split into three separate screens | gate |
 | **9.2** | [Paper A](../assets/previews/Concept_Paper_A.jpg) | tall sheet, so on a phone it has to become wide; TODAYS without an apostrophe, the game writes TODAY'S | gate |
+| **9.2** | [Park A](../assets/previews/Concept_Park_A.png) | the queues are one tangle and not one per ride, the trestles of the coaster are far finer than a repeated post may be | gate |
 | **9.2** | [Pool A](../assets/previews/Concept_Pool_A.png) | The water fills the round basin up to the floor, in the game it lies a little lower so that one sees the edge | gate |
 | **9.2** | [Pool Models 1](../assets/previews/Concept_Pool_Models1.png) | The slide pieces are whole slides and have to be cut into parts that fit together | gate |
 | **9.2** | [Props Extra](../assets/previews/Concept_Props_Extra.png) | the straw between the crates is finer than the models can be | gate |

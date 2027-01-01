@@ -232,7 +232,7 @@ Until then each one borrows from the sound book.
 
 ## Later
 
-Stadium, western town, library, theme park and skyscraper as places. A mermaid as a character. Zoo and cruise ship come next, see [zoo](#zoo-in-detail) and [cruise ship](#cruise-ship-in-detail).
+Stadium, library, cinema, toy shop, subway, skyscraper and restaurant as places. Next are the [theme park](#theme-park-in-detail) and the [western town](#western-town-in-detail). A mermaid as a character. Zoo and cruise ship come next, see [zoo](#zoo-in-detail) and [cruise ship](#cruise-ship-in-detail).
 
 ## Underwater in detail
 
@@ -814,6 +814,136 @@ Width, depth and height in studs, four rows on the sheet.
 | CargoCrate, SuitcasePair | 8 x 8 x 8, 5 x 3 x 5 | 1,500 | |
 | ShipWasher, TowelSwans | 6 x 5 x 7, 6 x 4 x 6 | 1,500 | |
 | SilverDome | 3 x 3 x 2.4 | 800 | Lid is a piece of its own |
+
+## Theme park in detail
+
+**State:** an idea with a [picture of the whole place](../../assets/previews/Concept_Park_A.png) that passed the gate. Nothing is built: no sheet of models, no items, no rules. Thac has not seen it yet.
+
+**The feeling:** closing time was years ago, and nobody told the rides. Every light still blinks, every queue is still fenced off, and the rules on the signs still count. For everybody.
+
+Typed as theme park, amusement park, rollercoaster, ferris wheel, fairground, water park ride or disneyland. These words move here from the circus.
+
+**The map.** Open ground, 8 by 8 squares, with a wide main street of little shops from the gate to the big wheel in the middle, the landmark. Around it lie the rides in an order from the seed: the rollercoaster around half of the park, the bumper cars, the log flume, the teacups, the ghost train and the prize stalls. Night, light bulbs everywhere.
+
+**The queue** is what the place is about. In front of every ride stand ribbons between brass posts, in a zigzag.
+
+- Hunters respect a queue. Whoever of them steps in at its entrance walks every bend of it to the front, politely, and comes out at the other end 9 to 14 seconds later.
+- People duck underneath, by crouching. Who runs through a ribbon tears it, and a torn queue is none any more.
+- Very big monsters do not see a ribbon that low. It is gone, and they never knew.
+
+**The height board.** A wooden bear with its paw held out stands at every ride: you have to be this tall. Hunters under 5 studs may not ride and stop there, offended, for 6 seconds. So do players that a problem has made small.
+
+**The rides.** A yellow lever in the booth switches each on for 40 seconds. The park's power is enough for two at once: switch on a third and the oldest goes dark. Music plays at a ride that runs, and hunters within 100 studs come to look.
+
+| Ride | What it is good for |
+| --- | --- |
+| Rollercoaster | Three cars with two seats. The fastest way to the other side of the park, over everything. Whatever you hold stays in your hands if you duck in the loop. A picture is taken at the drop, and the flash stuns hunters below for 4 seconds |
+| Big wheel | Eight cabins. At the top, 40 studs up, you see the target and all hunters for as long as you are there. Somebody at the lever can stop it there |
+| Bumper cars | Real steering. Whoever is bumped flies 20 studs, hunters too. They only run on their metal floor |
+| Log flume | Carries heavy things and people down to the gate, with a splash that leaves a slippery floor |
+| Teacups | Put a hunter's attention in them: whoever steps on while they turn walks in curls for 8 seconds |
+| Ghost train | A dark tunnel through the middle. Cardboard ghosts fold out at you. One of them is sometimes not cardboard |
+
+**Prize stalls.** Three balls at a pyramid of tins. Knock it down and choose: a snack, a balloon for one high jump, or a plush bear that is taller than you. Hunters take the bear for a person, once.
+
+**Breaking:** stalls, fences, booths, trees, lamp posts and the teacups. Whoever breaks a post of the coaster stops it for good.
+
+**Finds:** the lost child announcement (9%): a voice asks the crew's smallest member to come to the office, where a present with their name lies. The thirteenth car (6%): it stands on a siding behind the coaster. Push it onto the track, two people or one for longer, ride it alone, and it arrives with something in the seat beside you.
+
+**Treasure catch:** it hangs as the main prize at the stall in the far corner, and the game is honest for once: the whole crew has to hit the same bell within 3 seconds. Alone, one hit is enough, but the bell hangs further up.
+
+**Difficulty:** 5. **Floors:** 1. **Traps:** the spinning barrel, the loose ribbon.
+
+**Items:** Coconut that never fell (Roll, common), Little fairground organ (Loud, uncommon), Bulb star from the big wheel (Glow, rare), Coaster car bumper bell (Heavy, epic), Sugar glass carousel (Fragile, legendary), The golden season ticket (Treasure, mythic).
+
+### Models
+
+Width, depth and height in studs, four rows on the sheet.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| BigWheel | 52 x 16 x 56 | 20,000 | The landmark. Wheel and cabin are pieces of their own, the cabin stays level |
+| ParkGate | 40 x 6 x 24 | 8,000 | Arch with bulbs, two turnstiles |
+| CoasterTrain | 7 x 11 x 6 | 8,000 | One car, nose piece separate |
+| CoasterTrack, CoasterBend, CoasterPost | 8 x 24 x 3, 24 x 24 x 3, 8 x 4 x 20 | 800 | They repeat, so very light |
+| RideStation | 30 x 18 x 15 | 8,000 | Roofed platform with a booth |
+| BumperCar | 6 x 8 x 6 | 5,000 | Rubber ring, pole with a spark |
+| BumperHall | 56 x 44 x 18 | 8,000 | Hollow, open at two sides |
+| FlumeLog, FlumeTrough | 6 x 13 x 5, 8 x 24 x 6 | 3,000, 800 | |
+| TeacupRide | 34 x 34 x 9 | 8,000 | Plate, one cup and the teapot are pieces of their own |
+| GhostFront | 40 x 10 x 26 | 8,000 | Two doors that the cars push open |
+| CardboardGhost | 6 x 1 x 9 | 800 | Folds out |
+| PrizeStall | 18 x 12 x 15 | 8,000 | Striped roof, shelves full of plush |
+| TinPyramid | 4 x 2 x 4 | 800 | Six tins, each a piece of its own |
+| PlushBear | 8 x 6 x 10 | 3,000 | |
+| HeightBear | 4 x 2 x 8 | 1,500 | Paw held out at 5 studs |
+| QueuePost, QueueRibbon | 1 x 1 x 4, 8 x 0.2 x 1 | 500, 100 | |
+| RideLever | 4 x 3 x 6 | 1,500 | Arm is a piece of its own, two lamps for the power |
+| SnackCart | 9 x 6 x 11 | 3,000 | Popcorn, umbrella |
+| BulbLamp | 3 x 3 x 15 | 1,500 | |
+
+## Western town in detail
+
+**State:** an idea with a [picture of the whole place](../../assets/previews/Concept_Western_A.png) that passed the gate. Nothing is built: no sheet of models, no items, no rules. Thac has not seen it yet.
+
+**The feeling:** one street, two rows of false fronts, and a clock everybody is afraid of. The whole town is a stage set of wood, and a strong wind would prove it.
+
+Typed as western, wild west, cowboy town, saloon, ghost town, ranch or gold mine. Ghost town and saloon move here. Cowboy stays a monster.
+
+No guns, no drinks, no gallows. The saloon pours root beer, the sheriff has a whistle.
+
+**The map.** Open ground, 8 by 8 squares of dust and rock. The street runs through the middle with the saloon, the sheriff, the bank, the general store, the barber and the livery stable in an order from the seed. At its end stands the clock tower, the landmark. Outside: the railway with its water tower, a corral, the hill with the gold mine, cactus and red rock.
+
+**High noon** is what the place is about. Every 75 seconds the clock strikes twelve.
+
+- **Warning, 5 seconds:** the music stops, shutters bang shut, a tumbleweed crosses the street, the hands move to twelve.
+- **Then, for 6 seconds, whoever moves has lost.** That is true for everybody. Hunters stand still with one hand at the hip and stare. A player who moves more than half a stud has the nearest hunter's full attention, and it gets one free leap of speed.
+- Hunters that were in the middle of a step stop there. So stop beside the thing you want, not beside them. Who jumped lands first, falling does not count, and a hand on a prompt does not either.
+- Whoever stood still the whole time walks a fifth faster for 10 seconds.
+
+**The lasso.** Five of them hang in the livery stable and at the corral. Throw it up to 40 studs: a hunter is tied for 4 seconds, a teammate is pulled along, a thing comes flying into your arms, a barrel rolls to you. Each rope holds three throws.
+
+**The sheriff's office.** The cell has a door that falls shut when somebody is inside and the lever outside is pulled. A hunter sits for 30 seconds. On the wall hang wanted posters with the crew's faces. Tear off your own and for 20 seconds no hunter knows you.
+
+**The railway.** Every 90 seconds a train comes through without stopping. Three toots before. It takes along what stands on the track, to the end of the map. The **water tower** beside it has a chain: pull it and the street below turns to mud for 30 seconds, where hunters walk half as fast.
+
+**The mine.** A cart on rails runs from the hill down into the street and stops at the capsule's side of it. It carries two people or one very heavy thing. In the tunnel glitter veins: three hits with anything and a nugget falls out, small money, and the sound carries far.
+
+**The piano** in the saloon plays by itself. Lift its lid and hunters nearby sway for 10 seconds, once every 60.
+
+**Breaking:** everything but the clock tower's foot. The false fronts fall forward in one piece. Stand where the window is and it misses you.
+
+**Finds:** the stranger's hat (9%): it lies in the middle of the street. Whoever puts it on is greeted by every door, and hunters look away first at the next high noon. The eleventh stagecoach (7%): a coach without horses behind the stable, with a strongbox. Two people push it over the line in the sand and the lock gives up.
+
+**Treasure catch:** it is in the bank's vault. The dial clicks louder at the right number, three in a row, and the clock drowns it out: so not at noon.
+
+**Difficulty:** 6. **Floors:** 2. **Traps:** the rake, the loose floorboard.
+
+**Items:** Wanted poster of a chicken (Roll, common), Dinner triangle (Loud, uncommon), Miner's lamp (Glow, rare), Anvil with a horseshoe (Heavy, epic), Cactus in a crystal pot (Fragile, legendary), The golden sheriff's star (Treasure, mythic).
+
+### Models
+
+Width, depth and height in studs, four rows on the sheet.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| WestClock | 22 x 22 x 58 | 20,000 | The landmark. Hands are pieces of their own, a bell behind louvres |
+| Saloon | 44 x 34 x 30 | 20,000 | Two floors, hollow, swing doors, balcony |
+| SheriffHouse, WestBank | 28 x 24 x 20, 30 x 26 x 24 | 8,000 | Hollow. The cell and the vault door are pieces of their own |
+| GeneralStore, BarberFront | 26 x 22 x 20, 20 x 20 x 18 | 8,000 | Front is a piece of its own and falls |
+| LiveryStable | 40 x 34 x 26 | 8,000 | Hollow, hay, lassos on hooks |
+| WaterTower | 16 x 16 x 34 | 8,000 | Chain is a piece of its own |
+| WestEngine, WestWagon | 10 x 26 x 17, 9 x 20 x 9 | 8,000, 3,000 | |
+| MineMouth | 30 x 18 x 22 | 8,000 | Timber frame in red rock |
+| MineCart | 6 x 9 x 6 | 3,000 | |
+| Stagecoach | 9 x 18 x 14 | 8,000 | Wheels may stand still |
+| SaloonPiano | 9 x 4 x 8 | 5,000 | Lid is a piece of its own, keys move |
+| RootBeerBar | 24 x 5 x 8 | 5,000 | |
+| Corral fence, HitchingRail | 12 x 1 x 6, 10 x 2 x 4 | 800 | |
+| CactusTall, CactusRound | 8 x 5 x 16, 4 x 4 x 4 | 1,500 | |
+| WagonWheel, BarrelWest, Tumbleweed | 6 x 1 x 6, 4 x 4 x 5, 5 x 5 x 5 | 1,500 | |
+| WantedBoard | 7 x 1 x 8 | 800 | Faces come from the game |
+| WestVault | 10 x 3 x 11 | 5,000 | Dial and door are pieces of their own |
 
 ## Candyland in detail
 

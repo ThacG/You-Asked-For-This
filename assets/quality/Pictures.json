@@ -3024,5 +3024,39 @@
    "clean": 9.0
   },
   "stamp": "8a38744cd8fb"
+ },
+ "Concept_Park_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "the queues are one tangle and not one per ride, the trestles of the coaster are far finer than a repeated post may be"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.5,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "bb8f9663fca8"
+ },
+ "Concept_Western_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "the two workers run although everybody should stand still, houses only on one side of the street"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 8.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "ead29ae0486f"
  }
 }
