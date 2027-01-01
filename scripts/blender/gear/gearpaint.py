@@ -10,7 +10,8 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("gred", "9A251E", "red"), ("gredD", "7C1A16", "darkred"), ("gorange", "E0661C", "orange"), ("gorangeD", "A54612", "brick"),
     ("givory", "F7DDBA", "cream"), ("givoryD", "D6B48F", "tan"), ("givoryL", "F6E2C6", "cream"), ("gsteel", "9A9087", "steel"), ("gsteelD", "605A57", "gunmetal"),
     ("gwire", "A89E95", "steel"), ("ghole", "1B1A1D", "ink"), ("gfoil", "B6D0E6", "glazeL"), ("gfoilD", "A0C0DB", "glazeL"), ("gbub", "B4D5EA", "glazeL"),
-    ("gcard", "F1D5B2", "paper"), ("gcore", "B47A45", "tan"), ("gink", "22222A", "ink")]})
+    ("gcard", "F1D5B2", "paper"), ("gcore", "B47A45", "tan"), ("gglue", "F4D596", "cream"), ("gglueD", "C48F45", "tan"), ("gink", "22222A", "ink"),
+    ("gform", "FFF3DA", "paper"), ("gfold", "FFEFD0", "paper"), ("gcarbon", "2D3E88", "ink"), ("gsoot", "3B3941", "ink")]})
 F = looks.Finish
 FINISHES = {
     "lacquer": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
@@ -24,6 +25,10 @@ FINISHES = {
     "film": (F("leather_white", 3, .99, (.1, .25), 0, .25, "E6F3FB", .2), None),
     "layers": (F("leather_white", 3, .99, (.1, .25), 0, .1, "E6F3FB", .2), None),
     "bubble": (F("leather_white", 3, 1, (.04, .12), 0, 0, "", .05), None),
+    "glue": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
+    "dried": (F("leather_white", 3, .98, (.3, .5), 0, 0, "", .05), None),
+    "form": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
+    "carbon": (F("white_plaster_02", 3, .96, (.45, .7), 0, .15, "C9AE7C", .2), None),
     "stock": (F("white_plaster_02", 3, .96, (.7, .9), 0, .25, "C9AE7C", .2), None)}
 tones.FINISHES.update(FINISHES)
 tones.add()
@@ -187,11 +192,81 @@ def wet(x, k=1., print_=False):
     mix(c, 'F4EEFF', lit * .85)
 
 
+def glue(x, k=1., flat=False):
+    """Wood glue: light inside, amber where it is thick or turns away, and hard windows of light on everything round. flat: a puddle, seen from above."""
+    c, p, n = x['c'], x['p'] * k, x['n']
+    c[:] = rgb('F7DDA0')
+    mix(c, 'FFEFC6', step(.5, .75, fbm(p * np.array([.55, .55, 1.]), 101, 3)) * .6)
+    mix(c, 'E2AE5C', step(.62, .36, fbm(p * np.array([.8, .8, 1.]), 103, 3)) * .4)
+    mix(c, 'D99A45', step(.72, .25, n[:, 2]) * (.85 if flat else .26))                # the sides of the rim, and below
+    mix(c, 'A8641F' if flat else 'C98A42', step(.25, -.45, n[:, 2]) * (.85 if flat else .6))
+    if flat:
+        mix(c, 'FFF3D2', step(.9, .985, n[:, 2]) * np.exp(-((p[:, 2] / k - .46) / .09) ** 2) * .7)      # the back of the rim catches the lamp
+        mix(c, 'C7822F', np.exp(-((n[:, 2] - .8) / .07) ** 2) * (p[:, 2] / k < .4) * .5)            # a darker line inside it
+    else:                                                                          # light that has gone through it comes out on the lower side
+        mix(c, 'FFD98A', np.exp(-((n[:, 2] + .3) / .22) ** 2) * .55)
+        mix(c, 'FFF6DC', np.exp(-((n[:, 2] - .5) / .25) ** 2) * .5)
+    lit = spot(n, (-.5, -.6, .62), 60) + .8 * spot(n, (.58, .5, .64), 64) + .55 * spot(n, (.1, -.9, .35), 70) + (0 if flat else spot(n, (-.85, .45, .3), 50) + spot(n, (.9, -.35, .3), 50))
+    mix(c, 'FFFFFF', step(.3, .55, lit) * .95)
+    mix(c, 'FFF8E6', step(.08, .3, lit) * .5)
+
+
+def form(x, k=1., folded=False):
+    """A printed form: pale blue lines on ivory, browner towards its edge. q: where on its own sheet a pixel lies, -1 to 1 both ways, the long
+    way second. size: half of the sheet in studs. plain: only the paper."""
+    c, p, n, q, size = x['c'], x['p'] * k, x['n'], x['q'], x['half']
+    c *= (.95 + .1 * fbm(p * 1.1, 111, 3))[:, None]
+    far = np.minimum((1 - np.abs(q[:, 0])) * size[:, 0], (1 - np.abs(q[:, 1])) * size[:, 1])
+    mix(c, 'B98B50', step(.13, .0, far + (fbm(p * 3, 113, 3) - .5) * .1) * .6)
+    mix(c, 'D9BC88', step(.55, .8, fbm(p * .7, 115, 3)) * .22)
+    u, v = q[:, 0] * size[:, 0], q[:, 1] * size[:, 1]                                # in studs from its middle
+    line = lambda d, w=.006: step(w + .026, w, np.abs(d))                          # as thin as one pixel can show it
+    if folded:                                                                       # a bird: lines run over every fold, each its own way
+        gap = .27
+        ink = np.maximum(line((v + .05) / gap - np.round((v + .05) / gap), .03), line(u - .04) * .9)
+        ink = np.maximum(line(v - np.round(v / gap) * gap), ink * (np.abs(u - .04) < .05))
+    else:
+        w, h = size[:, 0] * .86, size[:, 1] * .88
+        count = np.maximum(np.round(h * 2 / .24), 4)
+        gap = h * 2 / count
+        rows = (v + h) / gap
+        head = h - 2 * gap
+        inside = (np.abs(u) < w) & (np.abs(v) < h)
+        ink = line((rows - np.round(rows)) * gap) * inside * .72
+        ink = np.maximum(ink, np.maximum(line(u + w * .62), line(u - w * .48)) * inside * (v < head) * .8)
+        ink = np.maximum(ink, np.maximum(line(np.abs(u) - w) * (np.abs(v) < h), line(np.abs(v) - h) * (np.abs(u) < w)))
+        ink = np.maximum(ink, line(v - head, .016) * inside)
+    mix(c, '6C9FC8', ink * (.56 + .34 * step(.3, .5, fbm(p * 2.4, 117, 2))))
+    mix(c, 'C7A570', step(.25, -.5, n[:, 2]) * .25)                                   # it turns away from the lamps
+    mix(c, 'FFF6DF', step(.3, .9, n[:, 2]) * .35)
+
+
+def carbon(x, k=1.):
+    """Carbon paper: dark, a little greasy, rubbed pale along its edge and in the creases."""
+    c, p, n, q, size = x['c'], x['p'] * k, x['n'], x['q'], x['half']
+    c *= (.72 + .5 * fbm(p * .9, 121, 4))[:, None]
+    far = np.minimum((1 - np.abs(q[:, 0])) * size[:, 0], (1 - np.abs(q[:, 1])) * size[:, 1])
+    rub = '7F92D8' if x['key'] == 'gcarbon' else '827D88'
+    mix(c, rub, step(.10, .02, far + (fbm(p * 3, 123, 3) - .5) * .09) * .85)
+    crease = np.abs(fbm(p * .55, 125, 3) - .5)
+    mix(c, rub, step(.022, .004, crease) * .5)
+    mix(c, rub, step(.2, .95, n[:, 2]) * .25)
+    mix(c, '15141B', step(.1, -.6, n[:, 2]) * .5)
+
+
+def dried(x, k=1.):
+    c, p, n = x['c'], x['p'] * k, x['n']
+    c *= (.74 + .5 * fbm(p * 1.2, 105, 3))[:, None]
+    mix(c, 'E3B872', step(.06, .2, p[:, 2] / k) * .8)
+    mix(c, '7A4A1C', step(.6, -.2, n[:, 2]) * .8)
+    mix(c, 'F6DDAA', step(.5, .72, fbm(p * 2.2, 107, 3)) * .35)
+
+
 def enamel(x, k=1.):
     """Paint with chips along its edges and a few scratches."""
     c, p, n = x['c'], x['p'] * k, x['n']
     kind = x['key'][:4]
-    chip, under, much = {'gred': ('CDAE92', '4A120E', .5), 'gora': ('F2B27A', '8A3A10', .3), 'givo': ('B58A52', '8A6234', .42)}[kind]
+    chip, under, much = {'gred': ('CDAE92', '4A120E', .5), 'gora': ('F2B27A', '8A3A10', .3), 'givo': ('B58A52', '8A6234', .42), 'gsoo': ('B59A78', '1B1A1E', .6)}[kind]
     c *= (.84 + .32 * fbm(p * .9, 31))[:, None]
     mix(c, under, step(.58, .8, fbm(p * .55, 35, 3)) * (.22 if kind != 'givo' else .1))                            # old and a little uneven
     if x['edge'] is not None:
@@ -200,10 +275,10 @@ def enamel(x, k=1.):
         e = x['edge'] * (.62 + .38 * place) + (rough - .6) * 1.3
         mix(c, under, step(.28, .5, e) * .7)
         mix(c, chip, step(.5, .72, e) * (.5 + much * .9))
-        mix(c, {'gred': 'DE5A46', 'gora': 'FFB374', 'givo': 'FFF3DC'}[kind], x['edge'] * .32)
+        mix(c, {'gred': 'DE5A46', 'gora': 'FFB374', 'givo': 'FFF3DC', 'gsoo': '8C8680'}[kind], x['edge'] * .32)
     line = np.abs(noise(np.column_stack([p[:, 0] * .8 + p[:, 2] * .5, p[:, 1] * .7, p[:, 2] * 3.2]), 37) - .5)
     mix(c, chip, step(.01, .002, line) * step(.6, .75, noise(p * .6, 39)) * much)
-    sheen(c, p, n, {'gred': 'E8705A', 'gora': 'FFC08A', 'givo': 'FFF6E2'}[kind], .4)
+    sheen(c, p, n, {'gred': 'E8705A', 'gora': 'FFC08A', 'givo': 'FFF6E2', 'gsoo': '8E8A92'}[kind], .4)
     lit = spot(n, (-.5, -.6, .65), 40) + .7 * spot(n, (.55, .6, .6), 44)
     mix(c, 'FFF1E2', lit * .5)
 

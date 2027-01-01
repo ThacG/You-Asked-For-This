@@ -27,6 +27,7 @@ local GearController = {}
 
 local me = Players.LocalPlayer
 local PADS = { Item1 = { Enum.KeyCode.ButtonL1, "L1" }, Item2 = { Enum.KeyCode.ButtonR1, "R1" }, Skill1 = { Enum.KeyCode.ButtonR2, "R2" }, Skill2 = { Enum.KeyCode.ButtonR3, "R3" } } :: { [string]: { any } }
+local SPREADS = { GlueBottle = true, Stamp = true } :: { [string]: boolean } -- these come down on a spot of the floor, so a ring shows how wide
 type Face = { base: Frame, key: TextLabel, count: TextLabel, shade: Frame, clock: TextLabel, button: TextButton }
 local faces: { [string]: Face } = {}
 local aiming: string?
@@ -97,7 +98,7 @@ local function aim()
 		return
 	end
 	local from, way, text = middle.Position + Sight.Eyes, camera.CFrame.LookVector, RunText.Gear
-	if row.id == "Stamp" then
+	if SPREADS[row.id] then
 		local at = Sight.spot(from, way, grade.range)
 		ring.Parent, dot.Parent, glow.Adornee = if at then workspace else nil, nil, nil
 		if at then

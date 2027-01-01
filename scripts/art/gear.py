@@ -1,6 +1,6 @@
 """The pictures of the items and abilities a player can buy, cut out of paper like those of faces.py and made from the models of scripts/blender/gear.
 
-    python scripts/art/gear.py            render, lay out the sheet, copy it into Studio's folder
+    python scripts/art/gear.py            render, lay out the sheet, copy it into Studio's folder (--keep leaves that folder alone)
 
 Writes assets/ui/OfficeGear.png, six in a row, 170 px each like OfficeGoods.png. ORDER is the order of GEAR in src/lobby/client/Icons.luau.
 Nothing is uploaded."""
@@ -14,8 +14,9 @@ ROOT = HERE.parents[2]
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(HERE.parent), str(ROOT / "scripts")]
 import faces  # noqa: E402
+from quality import gate  # noqa: E402
 
-faces.LOCAL = ROOT / "assets/.local/CapsuleRun/Gear"
+faces.LOCAL = gate.LOCAL / "CapsuleRun/Gear"                                               # the finished models lie in the main folder, also for a worktree
 faces.WORK = faces.LOCAL / "pictures"
 faces.CELL, ROW = 170, 6
 UP, NOSE = ((1, 0, 0), (0, 1, 0), (0, 0, 1)), ((-1, 0, 0), (0, -1, 0), (0, 0, 1))     # the stapler looks to -Z in the game, here to the front
@@ -29,8 +30,10 @@ def leaning(side, back=0.):
 
 # which models, how each is turned, and where it stands, in studs
 ORDER = {"BubbleWrap": [("GearWrapRoll", UP, (0, 0, 0))], "GrapplingStapler": [("GearStapler", NOSE, (0, 0, 0))],
-         "Overtime": [("GearClock", UP, (0, 0, 0)), ("GearCard", leaning(10, -8), (-.5, -.72, -.25))], "Stamp": [("GearStampHand", UP, (0, 0, 0))]}
-faces.TURN = {"BubbleWrap": 20, "GrapplingStapler": -52, "Overtime": -24, "Stamp": 32}
+         "Overtime": [("GearClock", UP, (0, 0, 0)), ("GearCard", leaning(10, -8), (-.5, -.72, -.25))], "Stamp": [("GearStampHand", UP, (0, 0, 0))],
+         "GlueBottle": [("GearGlueBottle", UP, (0, 0, 0))],
+         "PaperStorm": [("GearPaperStack", UP, (0, 0, 0))]}
+faces.TURN = {"BubbleWrap": 20, "GrapplingStapler": -52, "Overtime": -24, "Stamp": 32, "GlueBottle": -28, "PaperStorm": -32}
 
 
 def main():
@@ -52,7 +55,8 @@ def main():
         sheet[i // ROW * C:(i // ROW + 1) * C, i % ROW * C:(i % ROW + 1) * C] = one
     out = ROOT / "assets/ui/OfficeGear.png"
     cv2.imwrite(str(out), (sheet * 255 + .5).clip(0, 255).astype("uint8"))
-    shutil.copy(out, textures() / out.name)
+    if "--keep" not in sys.argv:
+        shutil.copy(out, textures() / out.name)
     print(out.name, sheet.shape[1], "x", sheet.shape[0])
 
 

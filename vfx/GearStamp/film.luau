@@ -1,6 +1,6 @@
 -- Plays the real scripts of the item and ability effects in a small pretend world and writes down what can be seen at chosen moments, for
 -- look.py to draw. It shows place, size, timing and overlap, not the light and the finish of Studio.
---   lune run vfx/GearStamp/film <scene> <out.json> [calm] [dark]
+--   lune run vfx/GearStamp/film <scene> <out.json> [calm] [dark] [models=<folder with the baked models>]
 local fs, serde, luau, process, rbx = require("@lune/fs"), require("@lune/serde"), require("@lune/luau"), require("@lune/process"), require("@lune/roblox")
 local V, CF, C3 = rbx.Vector3.new, rbx.CFrame, rbx.Color3
 local UP = rbx.Vector3.yAxis
@@ -388,6 +388,9 @@ local stands = {
 		part.Size, part.Color, part.Shape = size, color, shape
 		return part
 	end }, HandsController = { Jab = function() end },
+	Poses = { apply = function(character, pose, share) -- the joints are not there, so the whole body leans as far as its root would
+		raw[character].bent = pose.Root:Lerp(CF.new(), 1 - share)
+	end },
 } :: { [string]: any }
 local loaded = {}
 local token
@@ -438,6 +441,25 @@ local function need(item: any): any
 	return loaded[name]
 end
 
+-- The finished models, as the stage script puts them there, when the last argument before the words names their folder
+local function shelf(folder: string)
+	local set = make("Folder", "GearPieces", store)
+	for _, file in fs.readDir(folder) do
+		if string.sub(file, -5) == ".json" then
+			local row = serde.decode("json", fs.readFile(`{folder}/{file}`))
+			local body = row.parts.Body
+			local part = make("MeshPart", string.sub(file, 1, -6), set)
+			part.Size, part.Color, part.Model = V(unpack(body.size)), C3.new(1, 1, 1), string.sub(file, 1, -6)
+			part:SetAttribute("Centre", V(unpack(body.centre)))
+		end
+	end
+end
+for _, word in process.args do
+	if string.sub(word, 1, 7) == "models=" then
+		shelf(string.sub(word, 8))
+	end
+end
+
 -- The set ---------------------------------------------------------------------------------------------------------------------------------
 local function solid(size: any, at: any, color: string, material: any?): any
 	local part = make("Part", "Solid", world)
@@ -464,6 +486,10 @@ end
 local function stand(player: any, at: any, runs: number?) -- runs: how far the swing of the legs is
 	local body = player.Character
 	body.HumanoidRootPart.CFrame = at
+	if raw[body].bent then
+		at = at * CF.new(0, -3, 0) * raw[body].bent * CF.new(0, 3, 0)
+		raw[body].bent = nil
+	end
 	for _, row in LIMBS do
 		local swing = 0
 		if runs then
@@ -602,6 +628,137 @@ function scenes.stapler(eyes: string)
 	end }
 end
 
+-- A plain monster of blocks, which leans when the glue pulls at it
+local BEAST = { { V(4.4, 4, 6.4), V(0, 5, 0), "5E8C4A" }, { V(3, 3, 4), V(0, 8, 3.6), "6FA257" }, { V(1.3, 3.4, 1.6), V(-1.3, 1.7, 0.6), "4C753B" }, { V(1.3, 3.4, 1.6), V(1.3, 1.7, -0.4), "4C753B" }, { V(1.4, 1.4, 5), V(0, 4.6, -5), "4C753B" } }
+local function beast(at: any): (any, () -> ())
+	local body = make("Model", "Dinosaur", world)
+	local root = make("Part", "Root", body)
+	root.Size, root.Transparency, root.CFrame = V(4.4, 9, 6), 1, at * CF.new(0, 4.5, 0)
+	raw[body].values.PrimaryPart = root
+	local list = {}
+	for _, row in BEAST do
+		local part = make("Part", "Limb", body)
+		part.Size, part.Color = row[1], C3.fromHex(row[3])
+		table.insert(list, { part, row[2] })
+	end
+	return body, function()
+		local tug = need(token("GearFx")).Tugs[body]
+		local feet = if tug then CF.new(at.Position + tug.Position) * tug.Rotation * at.Rotation else at
+		for _, one in list do
+			one[1].CFrame = feet * CF.new(one[2])
+		end
+	end
+end
+local function lie(name: string, at: any, marks: { [string]: any }): any -- what the server puts into the world
+	local home = world:FindFirstChild("GearWorld") or make("Folder", "GearWorld", world)
+	local part = make("Part", name, home)
+	part.Size, part.Transparency, part.CFrame = V(1, 1, 1), 1, at
+	for key, value in marks do
+		part:SetAttribute(key, value)
+	end
+	return part
+end
+
+function scenes.glue(eyes: string)
+	if eyes == "slope" then
+		solid(V(60, 1, 120), V(0, -0.5, 0), "C9C2B2").CFrame = CF.Angles(-0.3, 0, 0) * CF.new(0, -0.5, 0)
+	elseif eyes == "giant" then
+		open()
+	else
+		corridor()
+	end
+	local thrower = person(1, CF.lookAlong(V(1, 3, -12), V(0, 0, 1)))
+	local other = person(2, CF.new(9, 3, -6))
+	me = if eyes == "own" then other else thrower
+	local lands = START + 0.45
+	local big = if eyes == "giant" then 8 else 4.5
+	local at, normal = V(0, 0, 4), if eyes == "slope" then CF.Angles(-0.3, 0, 0):VectorToWorldSpace(UP) else UP
+	if eyes == "slope" then
+		at = cast(V(0, 20, 4), V(0, -60, 0)).Position
+	end
+	local stops = lands + (if eyes == "dry" then 3.4 else 25)
+	local part = lie("Glue", CF.new(at), { Lands = lands, Until = stops, Radius = big, By = 1, Normal = normal })
+	if eyes == "dry" then
+		later(stops - START, function()
+			part:Destroy()
+		end)
+	end
+	play({ kind = "GlueBottle", what = "Cast", by = 1, at = at, when = lands, from = START, radius = big, normal = normal })
+	local creature, pose
+	if eyes == "side" or eyes == "beast" then
+		creature, pose = beast(CF.lookAlong(at + V(1.5, 0, 1), V(1, 0, 0.5)))
+		creature.Parent = nil
+		later(1.6, function()
+			creature.Parent = world
+			Show.Play({ kind = "GlueBottle", what = "Hold", by = 1, body = creature, at = at, when = START + 1.6, stops = START + 4.2, radius = big, level = 1 })
+		end)
+	elseif eyes == "own" or eyes == "mate" then
+		later(1.6, function()
+			other:SetAttribute("Stuck", START + 2.8)
+			Show.Play({ kind = "GlueBottle", what = "Hold", by = 1, who = 2, at = at, when = START + 1.6, stops = START + 2.8, radius = big, level = 1 })
+		end)
+	end
+	local giant: any
+	if eyes == "giant" then
+		giant = make("Part", "Giant", make("Folder", "ContractMap", world))
+		giant.Transparency, giant.CFrame = 1, CF.new(0, 30, 40)
+		giant:SetAttribute("FootL", V(0, 12, 5))
+		giant:SetAttribute("FootR", V(40, 0, 5))
+		later(1.6, function()
+			part:Destroy()
+			giant:SetAttribute("Flinch", START + 2.2)
+			Show.Play({ kind = "GlueBottle", what = "Giant", by = 1, at = at, when = START + 1.6, radius = big, level = 1 })
+		end)
+	end
+	local shoe = if giant then make("Part", "Shoe", world) else nil
+	local times = if eyes == "dry" then { 1.5, 1.8, 1.95, 2.3, 2.9, 3.2, 3.5, 3.8 } elseif eyes == "giant" then { 1.55, 1.65, 1.8, 1.95, 2.1, 2.25, 2.35, 2.5, 2.7, 2.9, 3.2, 3.6 }
+		elseif eyes == "own" or eyes == "mate" then { 1.63, 1.7, 1.8, 1.95, 2.1, 2.3, 2.5, 2.62, 2.72, 2.79, 2.82, 2.86, 2.95, 3.1, 3.6, 4.4 } elseif eyes == "beast" then { 1.62, 1.68, 1.76, 1.92, 2.05, 2.5, 3.0, 3.6, 3.95, 4.05, 4.12, 4.18, 4.22, 4.27, 4.35, 4.6 }
+		else { 0.06, 0.2, 0.32, 0.41, 0.455, 0.475, 0.5, 0.54, 0.6, 0.68, 0.8, 0.95, 1.1, 1.5, 3, 6 }
+	return { times = times, each = function(t)
+		stand(thrower, CF.lookAlong(V(1, 3, -12), V(0, 0, 1)))
+		local walks = math.max(0, t - 2.85) * 9
+		stand(other, if eyes == "own" or eyes == "mate" then CF.lookAlong(V(1 + walks, 3, 3), V(1, 0, -0.2)) else CF.new(9, 3, -6), if walks > 0 then walks * 0.55 else nil)
+		if pose then
+			pose()
+		end
+		if giant then
+			local y = if t < 1.5 then 12 * (1 - t / 1.5) elseif t < 1.72 then 0 else math.min(15, (t - 1.72) * 20)
+			giant:SetAttribute("FootL", V(0, y, 5 - math.max(0, t - 1.72) * 8))
+			shoe.Size, shoe.CFrame, shoe.Color = V(13, 7, 18), CF.new(giant:GetAttribute("FootL") + V(0, 3.5, 0)), C3.fromHex("4A5A48")
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "own" then CF.lookAlong(other.Character.HumanoidRootPart.Position + V(0, 1.6, 0.3), V(1, -0.25, -0.2)) elseif eyes == "giant" then CF.lookAt(V(18, 5, 20), V(0, 5, 2)) elseif eyes == "beast" then CF.lookAt(V(-3, 4.5, -7.5), V(1.5, 3, 5)) elseif eyes == "mate" then CF.lookAt(V(-4, 4, -4), V(0.7, 1.6, 3)) elseif eyes == "slope" then CF.lookAt(at + V(-9, 7, -9), at) elseif eyes == "thrower" then CF.lookAt(V(0, 4.6, -11.5), V(0, 2, 4)) else CF.lookAt(V(-7, 4.5, -4.5), V(0.5, 1.4, 4))
+	end }
+end
+
+-- Somebody walks inside a flock for a while. torn: a player who is the monster hits it.
+function scenes.paper(eyes: string)
+	corridor()
+	local inside = person(1, CF.lookAlong(V(0, 3, 0), V(0, 0, 1)))
+	local other = person(2, CF.lookAlong(V(-6, 3, -2), V(1, 0, 0)))
+	me = if eyes == "own" then inside else other
+	local hit, stops = START + 0.6, START + (if eyes == "drop" or eyes == "torn" then 1.6 else 5.6)
+	inside:SetAttribute("PaperFrom", hit)
+	inside:SetAttribute("PaperUntil", stops)
+	play({ kind = "PaperStorm", what = "Cast", by = 1, who = 1, at = V(0, 3, 0), when = hit, from = START, stops = stops })
+	if eyes == "torn" then
+		later(1.4, function()
+			inside:SetAttribute("PaperUntil", nil)
+			Show.Play({ kind = "PaperStorm", what = "Torn", by = 1, who = 1, at = V(0, 3, 0), when = clock, level = 1 })
+		end)
+	end
+	local times = if eyes == "drop" then { 1.55, 1.7, 1.84, 1.92, 1.99, 2.03, 2.1, 2.2, 2.5, 2.9, 3.4, 4.5 } elseif eyes == "torn" then { 1.38, 1.44, 1.5, 1.56, 1.63, 1.7, 1.85, 2.1 } elseif eyes == "own" then { 0.3, 0.55, 0.65, 0.75, 1.2, 2, 2.6, 3.1 }
+		else { 0.06, 0.16, 0.28, 0.36, 0.42, 0.55, 0.63, 0.66, 0.7, 0.78, 0.95, 1.2, 1.6, 2.1, 3, 4 }
+	return { times = times, each = function(t)
+		local z = if eyes == "walk" then math.max(0, t - 1) * 16 else 0
+		stand(inside, CF.lookAlong(V(0, 3, z), V(0, 0, 1)), if z > 0 then z * 0.55 else nil)
+		inside.Character.HumanoidRootPart.AssemblyLinearVelocity = V(0, 0, if z > 0 then 16 else 0)
+		stand(other, CF.lookAlong(V(-6, 3, -2), V(1, 0, 0.3)))
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "own" then CF.lookAlong(V(0, 4.6, 0.3), V(0, -0.05, 1)) elseif eyes == "throw" then CF.lookAt(V(5, 4, 9), V(0, 6, 0)) elseif eyes == "walk" then CF.lookAt(V(13, 7, z - 9), V(0, 5.5, z)) else CF.lookAt(V(12, 6, -13), V(0, 5.8, 0))
+	end }
+end
+
 -- The film --------------------------------------------------------------------------------------------------------------------------------
 local function list3(v: any): { number }
 	return { v.X, v.Y, v.Z }
@@ -628,8 +785,8 @@ local function seen(): any
 				return a.order < b.order
 			end)
 			local own = me and me.Character and item:IsDescendantOf(me.Character) and (me.Character.Head.Position - camera.CFrame.Position).Magnitude < 1.6
-			if not own and (item.Transparency < 0.99 or #pictures > 0) then
-				table.insert(out.parts, { shape = if class == "WedgePart" then "Wedge" elseif item.Shape then item.Shape.Name else "Block", size = list3(item.Size), at = frame(item.CFrame), color = rgb(item.Color), clear = item.Transparency, glows = item.Material.Name == "Neon", pictures = pictures })
+			if not own and (item.LocalTransparencyModifier or 0) < 0.5 and (item.Transparency < 0.99 or #pictures > 0) then
+				table.insert(out.parts, { shape = if class == "WedgePart" then "Wedge" elseif item.Shape then item.Shape.Name else "Block", mesh = item.Model, size = list3(item.Size), at = frame(item.CFrame), color = rgb(item.Color), clear = item.Transparency, glows = item.Material.Name == "Neon", pictures = pictures })
 			end
 		elseif class == "Beam" and item.Enabled ~= false then
 			local a, b = place(item.Attachment0), place(item.Attachment1)
@@ -657,7 +814,7 @@ local function seen(): any
 	for _, gui in if home then home:GetChildren() else {} do
 		for _, image in gui:GetChildren() do
 			if image.ClassName == "ImageLabel" and image.Visible ~= false then
-				table.insert(out.gui, { art = image.Image, at = { image.Position.X.Scale, image.Position.Y.Scale }, size = { image.Size.X.Scale, image.Size.Y.Scale }, pin = { (image.AnchorPoint or rbx.Vector2.zero).X, (image.AnchorPoint or rbx.Vector2.zero).Y }, clear = image.ImageTransparency or 0, turn = image.Rotation or 0, color = rgb(image.ImageColor3 or C3.new(1, 1, 1)),
+				table.insert(out.gui, { art = image.Image, at = { image.Position.X.Scale, image.Position.Y.Scale }, size = { image.Size.X.Scale * (if image.SizeConstraint and image.SizeConstraint.Name == "RelativeYY" then 9 / 16 else 1), image.Size.Y.Scale }, pin = { (image.AnchorPoint or rbx.Vector2.zero).X, (image.AnchorPoint or rbx.Vector2.zero).Y }, clear = image.ImageTransparency or 0, turn = image.Rotation or 0, color = rgb(image.ImageColor3 or C3.new(1, 1, 1)),
 					cut = if image.ImageRectSize then { image.ImageRectOffset.X, image.ImageRectOffset.Y, image.ImageRectSize.X, image.ImageRectSize.Y } else nil })
 			end
 		end

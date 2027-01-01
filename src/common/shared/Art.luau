@@ -28,7 +28,8 @@ function Art.either(new: string, old: string): string
 end
 
 -- What is heard for as long as the sound itself has not been uploaded, so that nothing ever happens in silence.
-local UNTIL = { TrollAsk = "ThingMumble", TurtleStep = "doubleg_bossdesk/PadStep", MirrorTurn = "LeverPull",
+local UNTIL = {
+	TrollAsk = "ThingMumble", TurtleStep = "doubleg_bossdesk/PadStep", MirrorTurn = "LeverPull",
 	WormDig = "SurpriseRumble", WormBurst = "KaijuRoar", WormDive = "SurpriseCrash", WormSpit = "SnakeGulp",
 	CyclopsGrunt = "YetiRoar", CyclopsPick = "ElephantLean", CyclopsThrow = "KaijuTail", CyclopsBlind = "TrollAsk", BoulderLand = "SurpriseCrash",
 	JellyHum = "BabySnore", JellyLift = "KaijuTail", JellyCharge = "SurpriseRumble", JellyShock = "RobotZap", JellyOut = "SnakeGulp", JellyHoist = "CeilingCreak", JellyDown = "KaijuTail",
@@ -36,6 +37,8 @@ local UNTIL = { TrollAsk = "ThingMumble", TurtleStep = "doubleg_bossdesk/PadStep
 	PlantGrow = "CeilingCreak", PlantWhip = "KaijuTail", PlantSnap = "KaijuBite", PlantSqueeze = "SmashWood", PlantShut = "doubleg_bossdesk/PadStep", PlantYawn = "BabySnore", PlantSpit = "SnakeGulp",
 	ColossusWake = "CeilingCreak", ColossusStep = "KaijuStep", ColossusRock = "SurpriseRumble", ColossusHum = "BabySnore", ColossusScratch = "ElephantLean",
 	HouseShutter = "doubleg_bossdesk/PadStep", HouseRise = "CeilingCreak", HouseStep = "ElephantLean", HouseSit = "SmashWood", HouseKnock = "DoorKnock", HouseSnore = "BabySnore", HouseThrow = "KaijuTail",
+	GlSquirt = "SlimeSquish", GlFly = "PassageWhoosh", GlSplat = "SlimeSplat", GlCreep = "SlimeBlorp", GlStep = "SlimeSquish", GlStretch = "SlimeBlorp", GlSnap = "SlimeSplat", GlDry = "SlimeBlorp",
+	PsThrow = "PageFlip1", PsFold = "ScrollPaper1", PsWrap = "PassageWhoosh", PsFlock = "BatsSwarm", PsDrop = "PageFlip3",
 } :: { [string]: string }
 
 -- Gives a player its sound, by name without an ending. Sounds that come with Roblox are named by their whole address.

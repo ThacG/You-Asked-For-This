@@ -3619,5 +3619,105 @@
    "clean": 8.5
   },
   "stamp": "5bd9663008cd"
+ },
+ "Concept_Effect_GearGlue_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the puddle fills the whole foreground and the monster has many more strings than a phone can draw"
+  ],
+  "change": [
+   "in the game six strings for each body, four on a phone, and a puddle of 9 to 16 studs"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "0876aded0134"
+ },
+ "Concept_Gear_Models3.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the fan and the bottle are more worn than the first four tools"
+  ],
+  "change": [
+   "wear only on edges, in the same strength as the stamp and the stapler"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.5,
+   "build": 8.5,
+   "clean": 9.5
+  },
+  "stamp": "afd5d738d59d"
+ },
+ "Concept_Effect_GearPaper_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The rings of birds get very small at the back"
+  ],
+  "change": [
+   ""
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.3,
+   "style": 9.5,
+   "design": 9.2,
+   "build": 8.7,
+   "clean": 9.2
+  },
+  "stamp": "ffa3b2f41c9b"
+ },
+ "Concept_Effect_GearFan_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The wind lines end in curls that are all alike"
+  ],
+  "change": [
+   ""
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.6,
+   "brief": 9.4,
+   "style": 9.4,
+   "design": 9.2,
+   "build": 8.8,
+   "clean": 9.2
+  },
+  "stamp": "65bacab38a82"
+ },
+ "Concept_Effect_GearSwap_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The arriving shapes stand in the air beside the corner marks"
+  ],
+  "change": [
+   ""
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.1,
+   "brief": 9.1,
+   "style": 9.4,
+   "design": 9.2,
+   "build": 8.6,
+   "clean": 8.9
+  },
+  "stamp": "a2ec2f340cc0"
  }
 }

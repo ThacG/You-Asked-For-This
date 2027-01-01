@@ -13,10 +13,10 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 PLACE = 'Gear'
-OUT = ROOT / 'assets/.local/CapsuleRun' / PLACE
 sys.path[:0] = [str(HERE), str(HERE.parent / 'city'), str(ROOT / 'scripts/materials'), str(ROOT / 'scripts/quality')]
 import numpy as np  # noqa: E402
 import bake, gate, surface  # noqa: E401,E402
+OUT = gate.LOCAL / 'CapsuleRun' / PLACE                              # in the main folder, also from a worktree
 import gearpaint as P  # noqa: E402
 sys.path.append(str(HERE.parent / 'farm'))
 exe = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
@@ -24,8 +24,11 @@ os.environ.update(BLENDER=exe, PYTHONDONTWRITEBYTECODE='1')
 BOOK = json.loads((HERE / 'sheet.json').read_text())
 # how many times too large, where the hand or the chain holds it (x, y, z in the large model), and whether it is turned: 'nose' -y looks to -Z, 'down' -z looks to -Z
 FIT = {'GearStampGiant': (1, (0, 0, 0), None), 'GearStampHand': (5, (0, 0, 4.4), None), 'GearWrapRoll': (5, (0, 0, 2.1), None), 'GearWrapWorn': (2, (0, 0, 4.9), None),
-       'GearStapler': (5, (0, .6, 9.0), 'nose'), 'GearHook': (5, (0, 0, 5.72), 'down'), 'GearClip': (5, (0, 0, 2.405), 'down'), 'GearCard': (5, (0, .07, .5), None), 'GearClock': (5, (0, .05, 1.4), None)}
+       'GearStapler': (5, (0, .6, 9.0), 'nose'), 'GearHook': (5, (0, 0, 5.72), 'down'), 'GearClip': (5, (0, 0, 2.405), 'down'), 'GearCard': (5, (0, .07, .5), None), 'GearClock': (5, (0, .05, 1.4), None),
+       'GearGlueBottle': (5, (0, 0, 2.9), None), 'GearGluePuddle': (1, (0, 0, 0), None), 'GearGlueDry': (1, (0, 0, 0), None), 'GearGlueCrown': (1, (0, 0, 0), None), 'GearGlueBlob': (1, (0, 0, 0), 'nose'), 'GearGlueLump': (1, (0, 0, 0), None),
+       'GearPaperStack': (5, (0, -1.2, .8), None), **{'GearPaper' + n: (1, (0, 0, 0), 'nose' if n in ('Bird', 'Sheet') else None) for n in ('Bird', 'Sheet', 'Core', 'Coat', 'Flock', 'Back', 'Litter')}}
 TURN = {None: np.eye(3), 'nose': np.diag([-1., 1, -1]), 'down': np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]])}      # rows give x, y, z of Roblox
+bake.LOCAL = gate.LOCAL
 original = surface.paint
 local_blender = bake.blender
 
@@ -88,6 +91,32 @@ def paint(model, baked, out):
                 P.layers(c, k)
             elif kind == 'hide':
                 P.hide(c, k)
+            elif kind == 'glue':
+                P.glue(c, 1, model.name == 'GearGluePuddle')
+            elif kind == 'dried':
+                P.dried(c, 1)
+            elif kind in ('form', 'carbon'):
+                piece = model.piece[tri]
+                own = model.frames[piece]                              # its long way, across, and through
+                if 'span' not in at:
+                    at['span'] = {}
+                c['q'], c['half'] = np.zeros((len(tri), 2), 'f'), np.zeros((len(tri), 2), 'f')
+                place = put(model.points)
+                for one in np.unique(piece):
+                    here = piece == one
+                    if one not in at['span']:
+                        corners_ = model.points[model.piece == one].reshape(-1, 3) @ model.frames[one][:, :2]
+                        at['span'][one] = (corners_.min(0) + corners_.max(0)) / 2, np.maximum(np.ptp(corners_, axis=0) / 2, 1e-3)
+                    mid, half = at['span'][one]
+                    c['q'][here] = ((place[here] @ model.frames[one][:, :2] - mid) / half)[:, ::-1]
+                    c['half'][here] = half[::-1]
+                size = FIT[model.name][0]
+                c['half'] = c['half'] / size
+                if kind == 'form':
+                    c['half'] = c['half'] * (2.4 if size > 1 else 1)        # the small sheets of the hand have as many lines
+                    P.form(c, k, key[0] == 'gfold')
+                else:
+                    P.carbon(c, k)
             elif kind == 'stock':
                 P.stock(c, k)
                 if model.name == 'GearCard':
@@ -156,7 +185,7 @@ def enter(names):
     path = gate.BOOK / f'{PLACE}.json'
     data = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'models': {}}
     for name in names:
-        row = {'picture': BOOK['picture'], **BOOK['models'][name]}
+        row = {'picture': BOOK['models'][name].get('picture', BOOK['picture']), **BOOK['models'][name]}
         row['box'] = [round(p / d, 5) for p, d in zip(row.pop('px'), BOOK['pixels'][row['picture']] * 2)]
         data['models'].setdefault(name, {}).update(row)
     path.write_text(json.dumps(data, indent=1), encoding='utf-8', newline='\n')

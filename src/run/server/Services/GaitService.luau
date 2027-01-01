@@ -67,7 +67,7 @@ local function apply(player: Player, mine: Legs)
 		end
 		speed *= player:GetAttribute("Glue") or 1 -- a puddle, see TrapService
 		speed *= GearRules.legs(player, workspace:GetServerTimeNow()) -- Overtime, and the panting after it
-		if player:GetAttribute("Frozen") or math.max(player:GetAttribute("Pinned") or 0, player:GetAttribute("Hugged") or 0) > workspace:GetServerTimeNow() then
+		if player:GetAttribute("Frozen") or math.max(player:GetAttribute("Pinned") or 0, player:GetAttribute("Hugged") or 0, player:GetAttribute("Stuck") or 0) > workspace:GetServerTimeNow() then
 			speed = 0
 		end
 		if humanoid.WalkSpeed ~= speed then

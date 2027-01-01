@@ -275,6 +275,50 @@ return function(theatre: any, Shop: any): string
 	_, lean = GearFx.stagger(giant)
 	check("and finds its feet", lean == 0 and #folders() == 0)
 	map:Destroy()
+	-- The glue: its puddle hangs on a part in the world, so it is there for whoever comes later, and goes with it
+	local world = here.make("Folder", "GearWorld", here.workspace)
+	local function pour(seconds: number): any
+		local part = here.make("Part", "Glue", world)
+		part.Position = V.new(0, 0, 75)
+		part.CFrame = CF.new(0, 0, 75)
+		for name, value in { Lands = now() - 3, Until = now() + seconds, Radius = 4.5, By = 2, Normal = V.new(0, 1, 0) } :: { [string]: any } do
+			part:SetAttribute(name, value)
+		end
+		return part
+	end
+	local glue = pour(20)
+	film(0.5)
+	check("a puddle that lies there already is seen, without a splash", #folders() == 1 and count("Beam") == 0)
+	local puddled = count("Part") + count("WedgePart")
+	check(`and has no more parts than planned, {puddled}`, puddled <= 18)
+	local mob = here.make("Model", "Mob", here.workspace)
+	local trunk = here.make("Part", "Root", mob)
+	trunk.Size, trunk.CFrame, mob.PrimaryPart = V.new(4, 9, 5), CF.new(0, 4.5, 75), trunk
+	remote.OnClientEvent:Fire({ kind = "GlueBottle", what = "Hold", by = 2, body = mob, at = V.new(0, 0, 75), when = now(), stops = now() + 2, level = 1, radius = 4.5 })
+	local tugged = false
+	for _ = 1, 60 do
+		film(1 / 30)
+		tugged = tugged or GearFx.Tugs[mob] ~= nil
+	end
+	check("a monster in it pulls", tugged and #folders() == 2)
+	mob:Destroy()
+	film(0.2)
+	check("and its strings go when it is gone", #folders() == 1 and GearFx.Tugs[mob] == nil)
+	ben:SetAttribute("Stuck", now() + 4)
+	before = #sounds
+	remote.OnClientEvent:Fire({ kind = "GlueBottle", what = "Hold", by = 2, who = 2, at = V.new(0, 0, 75), when = now(), stops = now() + 4, level = 1, radius = 4.5 })
+	film(1)
+	ben:SetAttribute("Stuck", nil)
+	film(0.3)
+	check("somebody who is pulled out is free at once", sounds[#sounds] == "GlSnap")
+	film(7)
+	glue:Destroy()
+	film(0.3)
+	check("a puddle that is taken away is gone", #folders() == 0)
+	pour(1.5)
+	film(2.4)
+	check("one that dries ends by itself", #folders() == 0)
+	world:Destroy()
 	check("still no effect broke: " .. tostring(here.warned[1]), #here.warned == 0)
 	check("an event nobody knows does no harm", pcall(function()
 		Show.Play({ kind = "Nonsense", what = "Cast", by = 9, at = V.new(0, 0, 0), when = 0, level = 1 })
@@ -292,6 +336,55 @@ return function(theatre: any, Shop: any): string
 	here.run(0.3)
 	check("the end of the contract lets go", human.PlatformStand == false)
 	check("nothing failed: " .. tostring(here.errors[1]), #here.errors == 0)
+
+	-- The paper storm: whoever is inside is not drawn, and comes back whatever happens
+	film(6)
+	local torso = ben.Character:FindFirstChild("RightHand")
+	local function storm(seconds: number, late: boolean?)
+		ben:SetAttribute("PaperFrom", now() + (if late then -2 else 0.6))
+		ben:SetAttribute("PaperUntil", now() + seconds)
+		if not late then
+			remote.OnClientEvent:Fire({ kind = "PaperStorm", what = "Cast", by = 2, who = 2, at = V.new(0, 0, 70), when = now() + 0.6, from = now(), stops = now() + seconds, level = 1 })
+		end
+	end
+	local function ends(what: string?)
+		ben:SetAttribute("PaperFrom", nil)
+		ben:SetAttribute("PaperUntil", nil)
+		if what then
+			remote.OnClientEvent:Fire({ kind = "PaperStorm", what = what, by = 2, who = 2, at = V.new(0, 0, 70), when = now(), level = 1 })
+		end
+	end
+	storm(3)
+	film(0.5)
+	check("they are seen until the flock has closed", #folders() == 1 and (torso.LocalTransparencyModifier or 0) == 0)
+	film(0.5)
+	check("then they are not", torso.LocalTransparencyModifier == 1 and #folders() == 1)
+	film(2.3)
+	ends()
+	check("they stand there again when it has dropped", torso.LocalTransparencyModifier == 0)
+	film(4)
+	check("the paper is swept up", #folders() == 0)
+	storm(6)
+	film(2)
+	ends("Torn")
+	film(0.2)
+	check("struck, they are seen at once", torso.LocalTransparencyModifier == 0)
+	film(4)
+	storm(6)
+	film(0.3)
+	ends("Off")
+	film(0.2)
+	check("nothing closes around somebody who is gone before the hit", #folders() == 0 and torso.LocalTransparencyModifier == 0)
+	storm(4, true)
+	film(0.5)
+	check("whoever comes later sees the flock too", #folders() == 1 and torso.LocalTransparencyModifier == 1)
+	phase = "Vote"
+	state:SetAttribute("Phase", "Vote")
+	film(0.2)
+	check("the end of the contract takes it away", #folders() == 0 and torso.LocalTransparencyModifier == 0)
+	ends()
+	state:SetAttribute("Phase", nil)
+	phase = "Contract"
 
 	-- The pages of the inventory and the shop, with things that take everything
 	local keys: { [string]: any } = {}

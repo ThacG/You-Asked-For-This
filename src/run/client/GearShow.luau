@@ -1,17 +1,19 @@
 --!strict
 -- What items and abilities look and sound like. The server tells every screen one event for each moment:
 --   { kind = "Stamp", what = "Cast", by = UserId, at = Vector3, when = time of the server, level = 1 to 3, ... }
--- and GearShow.List[kind][what] plays it. Each kind has its own file, GearFxStamp, GearFxOvertime, GearFxWrap and GearFxStapler, and they
--- share GearFx. What lasts (the wrap, the running, the panting) hangs on attributes of the player, so that somebody who comes later sees it
--- too. This file knows who holds what in the hand, and which sound belongs to a moment.
+-- and GearShow.List[kind][what] plays it. Each kind has its own file, such as GearFxStamp and GearFxGlue, and they share GearFx. What lasts (the
+-- wrap, the running, the panting) hangs on attributes of the player, and what lies in the world on the unseen parts in workspace.GearWorld, so
+-- that somebody who comes later sees it too. This file knows who holds what in the hand, and which sound belongs to a moment.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Client = script.Parent
 local Fx = require(Client:WaitForChild("GearFx"))
+local Glue = require(Client:WaitForChild("GearFxGlue"))
 local Hands = require(Client:WaitForChild("Controllers"):WaitForChild("HandsController"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Overtime = require(Client:WaitForChild("GearFxOvertime"))
+local Paper = require(Client:WaitForChild("GearFxPaper"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Stamp = require(Client:WaitForChild("GearFxStamp"))
 local Stapler = require(Client:WaitForChild("GearFxStapler"))
@@ -44,23 +46,31 @@ local function hand(id: number): Vector3?
 end
 
 Stamp.Sound, Overtime.Sound, Wrap.Sound, Stapler.Sound, Stapler.Hand = sound, sound, sound, sound, hand
+Glue.Sound, Glue.Hand, Paper.Sound = sound, hand, sound
 Overtime.Step = function(strength)
 	Hands.Jab(strength)
 end
+Glue.Step, Paper.Step = Overtime.Step, Overtime.Step
 
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
 -- there ---------------------------------------------------------------------------------------------------------------------------------
-local MODELS = { BubbleWrap = "GearWrapRoll", GrapplingStapler = "GearStapler", Overtime = "GearCard", Stamp = "GearStampHand" } :: { [string]: string }
+local MODELS = { BubbleWrap = "GearWrapRoll", GlueBottle = "GearGlueBottle", GrapplingStapler = "GearStapler", Overtime = "GearCard", PaperStorm = "GearPaperStack", Stamp = "GearStampHand" } :: { [string]: string }
 local HANDS = {
 	BubbleWrap = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.9, 1.1, 0.9), WRAP, Enum.Material.SmoothPlastic
 		base.Shape = Enum.PartType.Cylinder
+	end,
+	GlueBottle = function(base: Part)
+		base.Size, base.Color, base.Material = V(0.7, 1.4, 0.6), Kit.IVORY, Enum.Material.SmoothPlastic
 	end,
 	GrapplingStapler = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.45, 0.5, 1.7), RUN, Enum.Material.Metal
 	end,
 	Overtime = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.6, 0.9, 0.12), Kit.IVORY, Enum.Material.SmoothPlastic
+	end,
+	PaperStorm = function(base: Part)
+		base.Size, base.Color, base.Material = V(1.2, 0.35, 0.9), Kit.IVORY, Enum.Material.SmoothPlastic
 	end,
 	Stamp = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.7, 1, 0.7), INK, Enum.Material.Wood
@@ -107,12 +117,14 @@ end
 
 GearShow.List = {
 	BubbleWrap = { Cast = Wrap.Cast, Pop = Wrap.Pop, Off = Wrap.Off },
+	GlueBottle = { Cast = Glue.Cast, Hold = Glue.Hold, Giant = Glue.Giant, Off = Glue.Off },
 	GrapplingStapler = { Pull = Stapler.Pull, Loot = Stapler.Loot, Snag = Stapler.Snag },
 	Overtime = { Cast = Overtime.Cast, Off = Overtime.Off },
+	PaperStorm = { Cast = Paper.Cast, Torn = Paper.Torn, Off = Paper.Off },
 	Stamp = { Cast = Stamp.Cast, Bounce = Stamp.Bounce, Off = Stamp.Off },
 } :: { [string]: { [string]: (Event) -> () } }
 
-local HOLDS = { BubbleWrap = 1.1, GrapplingStapler = 1, Stamp = 1.1 } :: { [string]: number }
+local HOLDS = { BubbleWrap = 1.1, GlueBottle = 1, GrapplingStapler = 1, PaperStorm = 0.3, Stamp = 1.1 } :: { [string]: number }
 
 function GearShow.Play(event: Event)
 	local act = GearShow.List[event.kind] and GearShow.List[event.kind][event.what]
@@ -136,6 +148,7 @@ function GearShow.Start()
 	Players.PlayerRemoving:Connect(function(player)
 		Wrap.Gone(player)
 		Overtime.Gone(player)
+		Paper.Gone(player)
 	end)
 	task.spawn(Fx.ready)
 	while true do
@@ -143,13 +156,15 @@ function GearShow.Start()
 		for _, player in Players:GetPlayers() do
 			Wrap.Watch(player, clock)
 			Overtime.Watch(player, clock)
+			Paper.Watch(player, clock)
 		end
+		Glue.Watch(clock)
 		local map = workspace:FindFirstChild("ContractMap")
 		for _, part in if map then map:GetChildren() else {} do
 			local till = part:GetAttribute("Flinch")
 			if till and till > clock and flinched[part] ~= till then
 				flinched[part] = till
-				Stamp.Giant(part :: BasePart)
+				Stamp.Giant(part :: BasePart, clock - Glue.Trod > 0.5)
 			end
 		end
 		task.wait(0.1)

@@ -69,21 +69,22 @@ def tub():
     lean = at()                                                                   # one end is higher
     lean.m = Matrix(((1, 0, 0, 0), (0, 1, 0, 0), (.06, 0, 1, 1.9), (0, 0, 0, 1)))
     with lean:
-        with at((0, 0, 0), (0, 0, 0), (3.3, 1.95, 1)):
-            lathe([(0, -.75), (.55, -.74), (.74, -.6), (.84, -.2), (.9, .5), (.94, 1.35), (.95, 1.62)], [ENAMEL] * 6, n=22, angle=70)
-            lathe([(.95, 1.62), (1.04, 1.64), (1.07, 1.78), (1.03, 1.9), (.95, 1.9), (.91, 1.74), (.89, 1.3)], [ENAMEL] * 6, n=22, angle=70)
+        with at((0, 0, 0), (0, 0, 0), (3.3, 2.25, 1)):
+            lathe([(0, -1.05), (.55, -1.03), (.75, -.85), (.84, -.35), (.9, .5), (.94, 1.35), (.95, 1.62)], [ENAMEL] * 6, n=22, angle=70)
+        ring_ = lambda k, z: [(3.3 * k * cos(2 * pi * i / 24), 2.25 * k * sin(2 * pi * i / 24), z) for i in range(24)]
+        sweep(ring_(.98, 1.68), .2, ENAMEL, 6, closed=True)
         g, balls = random.Random(8), []
         for i in range(34):
             a, k = i * 2.4, math.sqrt((i + .5) / 34)
-            x, y = 2.75 * k * cos(a), 1.5 * k * sin(a)
+            x, y = 2.75 * k * cos(a), 1.75 * k * sin(a)
             r = g.uniform(.32, .52) * (1.45 if i in (3, 8, 13) else 1)
             balls.append(B((x, y, 1.62 + .28 * (1 - k) + .25 * r), r))
-        foam = S.join(*balls, B((0, 0, 1.45), (2.9, 1.66, .35)), k=.04)
-        mass(inter(foam, plane((0, 0, 1.35), (0, 0, -1)), k=.02), "snow:plaster", 560, fine=80)
+        foam = S.join(*balls, B((0, 0, 1.45), (2.95, 1.95, .35)), k=.04)
+        mass(inter(foam, plane((0, 0, 1.35), (0, 0, -1)), k=.02), "snow:plaster", 430, fine=80)
         duck()
         for sx in SIDES:
             for sy in SIDES:
-                paw(sx * 2.25, sy * 1.28, sx, sy)
+                paw(sx * 2.2, sy * 1.5, sx, sy)
         taps()
     return FREE
 
@@ -93,10 +94,10 @@ def paw(x, y, sx, sy):
     o = Vector((sx * .5, sy * .85, 0)).normalized()
     p = lambda f, z: (x + o.x * f, y + o.y * f, z)
     s = Vector((-o.y, o.x, 0))
-    toes_ = [B(tuple(Vector(p(.52, -1.72)) + s * (.3 * k)), (.17, .17, .17)) for k in (-1, 0, 1)]
-    form = S.join(P([p(-.02, .1), p(.26, -.45), p(.12, -1.1), p(.2, -1.62)], [.42, .44, .27, .33], .12), *toes_, k=.06)
-    mass(inter(form, plane((0, 0, -1.88), (0, 0, -1)), k=.03), GOLD_, 150, fine=44)
-    with toward(p(.34, -.12), tuple(o + Vector((0, 0, .1)))):
+    toes_ = [B(tuple(Vector(p(.58, -1.72)) + s * (.34 * k)), (.23, .23, .2)) for k in (-1, 0, 1)]
+    form = S.join(P([p(-.02, .1), p(.26, -.45), p(.12, -1.1), p(.2, -1.62)], [.42, .46, .33, .42], .12), *toes_, k=.06)
+    mass(inter(form, plane((0, 0, -1.88), (0, 0, -1)), k=.03), GOLD_, 128, fine=44)
+    with toward(p(.3, -.12), tuple(o + Vector((0, 0, .1)))):
         lathe([(.6, -.16), (.62, .02), (.44, .12), (0, .16)], GOLD_, n=8, angle=25)
         ball((0, -.06, .2), (.27, .27, .2), GOLD_, n=6)
 
@@ -105,7 +106,7 @@ def duck():
     with at((1.85, -.35, 2.15), (0, 0, 40)):                                        # it looks over the edge
         body = S.join(B((0, .05, .1), (.62, .8, .48)), S.path([(0, .7, .25), (0, 1.0, .6)], [.3, .08], .1), B((0, -.42, .95), .52), k=.14)
         form = S.join(body, *[B((s * .58, .12, .18), (.16, .48, .28)) for s in SIDES], k=.05)
-        mass(form, "yellow:plastic", 340, fine=56, lo=(-2, -2, -2), hi=(2, 2, 3))
+        mass(form, "yellow:plastic", 310, fine=56, lo=(-2, -2, -2), hi=(2, 2, 3))
         ball((0, -.98, .9), (.26, .26, .09), "orange:plastic", n=8), ball((0, -.9, .8), (.19, .2, .07), "orange:plastic", n=7)
         for s in SIDES:
             ball((s * .25, -.84, 1.1), (.09, .07, .12), "ink:eye", n=6)
@@ -164,20 +165,18 @@ def shed():
 
 def whole_shed():
     with at():
-        clod((0, 0, -2.0), (5.3, 4.9, 2.5), 560, 9, top=.38)
+        clod((0, 0, -2.0), (5.3, 4.9, 2.5), 480, 9, top=.38)
         turf = S.rough(B((0, 0, -1.8), (5.5, 5.1, .42)), .12, .8, 5)
-        mass(turf, "frond:moss", 280, fine=46)
+        mass(turf, "frond:moss", 190, fine=46)
         g = random.Random(3)
-        for i in range(44):                                                        # grass at the edge
-            a = 2 * pi * (i + g.uniform(-.3, .3)) / 44
+        for i in range(38):                                                        # grass at the edge
+            a = 2 * pi * (i + g.uniform(-.3, .3)) / 38
             k = g.uniform(.82, 1.0)
             c = (5.2 * k * sin(a), -4.8 * k * cos(a), -1.62)
             if abs(c[0] - .1) < 1.6 and c[1] < -3.4:
                 continue
             for j in range(2):
-                w, l = g.uniform(.09, .15), g.uniform(.55, 1.05)
-                with at(c, (g.uniform(-6, 24), 0, math.degrees(a) + g.uniform(-60, 60))):
-                    quad([(((-w, 0, 0), (w, 0, 0), (.1, -.3 * l, l)), 0, (0, -1, .2)), (((-w, 0, 0), (w, 0, 0), (.1, -.3 * l, l)), 0, (0, 1, -.2))], ["frond:leaf", "fern:leaf"][j:j + 1])
+                tuft(c, (g.uniform(5, 40), 0, math.degrees(a) + g.uniform(-60, 60)), g.uniform(.6, 1.1), g.uniform(.12, .18), ["frond:leaf", "fern:leaf"][j], .2, 3, .6, 1)
     with at((0, .35, 0), (2.5, -4, 0)):                                            # it is crooked
         house()
 
@@ -204,7 +203,7 @@ def house():
     for s in SIDES:                                                                # the boards along the edge of the roof
         for y in (-D - .42, D + .42):
             n = math.degrees(math.atan2(gable_ + .1, W + .35))
-            box((s * (W + .35) / 2, y, HIGH + (gable_ + .1) / 2 - .05), (math.hypot(W + .35, gable_ + .1) + .1, .2, .42), OLD, .03, (0, s * n, 0), 1)
+            box((s * (W + .35) / 2, y, HIGH + (gable_ + .1) / 2 - .05), (math.hypot(W + .35, gable_ + .1) + .1, .2, .42), OLD, 0, (0, s * n, 0), 1)
         roof(s, gable_)
     for i, y in enumerate((-2.15, 0, 2.15)):                                        # the ridge in three pieces
         with at((0, y, HIGH + gable_ + .38), (0, 0, 0)):
@@ -215,7 +214,7 @@ def house():
 
 
 def roof(s, high):
-    n, grid = 20, []
+    n, grid = 16, []
     for t in (-.02, .5, 1.0):
         x, z = (W + .55) * t, HIGH + high + .32 - (high + .36) * t
         grid.append([(s * x, -D - .7 + (2 * D + 1.4) * j / n, z + .1 * (1 if j % 2 else -1)) for j in range(n + 1)])

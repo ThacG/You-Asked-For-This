@@ -17,6 +17,7 @@ local Rat = require(script.Parent.Parent.Creatures.Rat)
 local Extras = require(game:GetService("ServerScriptService").Common.Extras)
 local Fit = require(game:GetService("ReplicatedStorage").Run.Fit)
 local Floor = require(script.Parent.Parent.Floor)
+local GearRules = require(game:GetService("ReplicatedStorage").Run.GearRules)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local Hunter = require(script.Parent.Parent.Creatures.Hunter)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
@@ -1339,7 +1340,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) and not (CreatureService.Overlooked and CreatureService.Overlooked(player)) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") and not player:GetAttribute("Whirled") and not player:GetAttribute("Bubble") and not player:GetAttribute("Turtle") then
+		if root and not CapsuleService.Contains(root.Position) and not (CreatureService.Overlooked and CreatureService.Overlooked(player)) and not GearRules.papered(player, workspace:GetServerTimeNow()) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") and not player:GetAttribute("Whirled") and not player:GetAttribute("Bubble") and not player:GetAttribute("Turtle") then
 			local x, z = toMap(root.Position)
 			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
 			local lookX, lookZ, seen = -look.X, look.Z, looks[player]

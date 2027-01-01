@@ -261,6 +261,419 @@
      "stamp": "b932274c0d4b"
     }
    ]
+  },
+  "GearGlueBottle": {
+   "picture": "Concept_Gear_Models3.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -14,
+   "box": [
+    0.03516,
+    0.00694,
+    0.1875,
+    0.47917
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "The dent in the side is softer than in the picture and the label has fewer scratches"
+     ],
+     "stamp": "a4bb83a17e48"
+    }
+   ]
+  },
+  "GearGluePuddle": {
+   "picture": "Concept_Gear_Models3.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 25,
+   "box": [
+    0.21484,
+    0.20833,
+    0.44922,
+    0.45139
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "It is not see-through as in the picture, and a low step runs along the rim"
+     ],
+     "stamp": "4f871a3c18c4"
+    }
+   ]
+  },
+  "GearGlueDry": {
+   "picture": "Concept_Gear_Models3.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 25,
+   "hangs": true,
+   "box": [
+    0.21484,
+    0.20833,
+    0.44922,
+    0.45139
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "Not on the sheet of models, built after the last line of the brief"
+     ],
+     "stamp": "16421091849c"
+    }
+   ]
+  },
+  "GearGlueCrown": {
+   "picture": "Concept_Gear_Models3.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 12,
+   "box": [
+    0.46094,
+    0.10417,
+    0.70312,
+    0.4375
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "The points are thinner than in the picture, two turned copies stand in each other in the effect to make up for it"
+     ],
+     "stamp": "2640f0bf39df"
+    }
+   ]
+  },
+  "GearGlueBlob": {
+   "picture": "Concept_Gear_Models3.png",
+   "class": "small",
+   "most": 500,
+   "turn": 60,
+   "box": [
+    0.46094,
+    0.10417,
+    0.70312,
+    0.4375
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "A plain shape, it is seen for less than half a second"
+     ],
+     "stamp": "a72430afe418"
+    }
+   ]
+  },
+  "GearGlueLump": {
+   "picture": "Concept_Gear_Models3.png",
+   "class": "small",
+   "most": 700,
+   "turn": 12,
+   "box": [
+    0.46094,
+    0.10417,
+    0.70312,
+    0.4375
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Its folds are a little regular"
+     ],
+     "stamp": "55d95fde116b"
+    }
+   ]
+  },
+  "GearPaperStack": {
+   "picture": "Concept_Gear_Models3.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -32,
+   "box": [
+    0.71484,
+    0.04861,
+    0.99219,
+    0.45833
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the lower sheets of the stack are bands and not single sheets"
+     ],
+     "stamp": "afa512f912b5"
+    }
+   ]
+  },
+  "GearPaperBird": {
+   "picture": "Concept_Gear_Models3.png",
+   "class": "small",
+   "most": 400,
+   "turn": -62,
+   "hangs": true,
+   "box": [
+    0.00391,
+    0.54861,
+    0.23828,
+    0.91667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the lines of the form are thick on the small wings"
+     ],
+     "stamp": "c4c373ec319b"
+    }
+   ]
+  },
+  "GearPaperSheet": {
+   "picture": "Concept_Gear_Models3.png",
+   "class": "small",
+   "most": 400,
+   "turn": -12,
+   "hangs": true,
+   "box": [
+    0.73438,
+    0.50694,
+    0.97656,
+    0.95139
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the torn edge is simpler than in the picture"
+     ],
+     "stamp": "edd02cf98bca"
+    }
+   ]
+  },
+  "GearPaperCore": {
+   "picture": "Concept_Effect_GearPaper_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 10,
+   "hangs": true,
+   "box": [
+    0.28906,
+    0.125,
+    0.67188,
+    0.81944
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "alone it is a pine cone, only the whole column reads as a flock"
+     ],
+     "stamp": "06924897c15e"
+    }
+   ]
+  },
+  "GearPaperCoat": {
+   "picture": "Concept_Effect_GearPaper_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 10,
+   "hangs": true,
+   "box": [
+    0.28906,
+    0.125,
+    0.67188,
+    0.81944
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "few sheets, they only work in front of the core"
+     ],
+     "stamp": "88fe3942d310"
+    }
+   ]
+  },
+  "GearPaperFlock": {
+   "picture": "Concept_Effect_GearPaper_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 40,
+   "hangs": true,
+   "box": [
+    0.21484,
+    0.15278,
+    0.75781,
+    0.59722
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "only three sizes of birds"
+     ],
+     "stamp": "c9d44051cbaf"
+    }
+   ]
+  },
+  "GearPaperBack": {
+   "picture": "Concept_Effect_GearPaper_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -40,
+   "hangs": true,
+   "box": [
+    0.21484,
+    0.15278,
+    0.75781,
+    0.59722
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the smallest birds are only specks from afar"
+     ],
+     "stamp": "64f1aed9ed7d"
+    }
+   ]
+  },
+  "GearPaperLitter": {
+   "picture": "Concept_Effect_GearPaper_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "box": [
+    0.23438,
+    0.66667,
+    0.82812,
+    0.95833
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the heap is flatter than one of real sheets"
+     ],
+     "stamp": "4128c3500847"
+    }
+   ]
   }
  }
 }

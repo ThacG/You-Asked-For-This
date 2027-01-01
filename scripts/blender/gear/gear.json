@@ -7,5 +7,19 @@
  "GearHook": {"size": [1.1, 0.25, 1.35], "material": "Metal", "limit": 3000},
  "GearClip": {"size": [0.4, 0.06, 1.0], "material": "Metal", "limit": 400},
  "GearCard": {"size": [0.62, 0.1, 0.95], "material": "Concrete", "limit": 3000},
- "GearClock": {"size": [1.1, 0.8, 1.3], "material": "Metal", "limit": 3000}
+ "GearClock": {"size": [1.1, 0.8, 1.3], "material": "Metal", "limit": 3000},
+ "GearGlueBottle": {"size": [0.8, 0.66, 1.56], "material": "Concrete", "limit": 3000},
+ "GearGluePuddle": {"size": [8.8, 9.0, 0.7], "material": "Concrete", "limit": 3000},
+ "GearGlueDry": {"size": [8.8, 9.0, 0.3], "material": "Concrete", "limit": 3000},
+ "GearGlueCrown": {"size": [5.8, 5.8, 4.5], "material": "Concrete", "limit": 3000},
+ "GearGlueBlob": {"size": [1.25, 3.1, 1.2], "material": "Concrete", "limit": 500},
+ "GearGlueLump": {"size": [2.5, 2.4, 1.27], "material": "Concrete", "limit": 700},
+ "GearPaperStack": {"size": [1.23, 0.92, 0.94], "material": "Concrete", "limit": 3000},
+ "GearPaperBird": {"size": [2.4, 2.3, 1.36], "material": "Concrete", "limit": 400},
+ "GearPaperSheet": {"size": [1.76, 0.98, 2.2], "material": "Concrete", "limit": 400},
+ "GearPaperCore": {"size": [5.66, 5.76, 6.34], "material": "Concrete", "limit": 3000},
+ "GearPaperCoat": {"size": [6.62, 6.6, 5.42], "material": "Concrete", "limit": 3000},
+ "GearPaperFlock": {"size": [6.76, 3.89, 2.11], "material": "Concrete", "limit": 3000},
+ "GearPaperBack": {"size": [7.35, 3.10, 2.12], "material": "Concrete", "limit": 3000},
+ "GearPaperLitter": {"size": [9.33, 10.08, 1.53], "material": "Concrete", "limit": 3000}
 }

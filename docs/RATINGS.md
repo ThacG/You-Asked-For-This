@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
 | [Characters](#characters) | 112 | 8.3 | 112 | 0 | 0 |
-| [Models](#models) | 1430 | 8.2 | 1186 | 0 | 0 |
+| [Models](#models) | 1444 | 8.2 | 1200 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 17 | 8.5 | 17 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 411 | 8.2 | 399 | 0 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 196 | 8.9 | 196 | 0 | 0 |
+| [Concept art](#concept-art) | 201 | 8.9 | 201 | 0 | 0 |
 
 ## Make these again first
 
@@ -802,13 +802,16 @@ Average 8.7 · [picture](../assets/previews/sheets/Beach.jpg)
 
 ### Gear
 
-Average 8.9
+Average 8.7
 
 | Mark | Models |
 | ---: | --- |
-| **8.6** | Gear Wrap Worn |
-| **8.7** | Gear Wrap Roll |
-| **8.8** | Gear Stapler, Gear Hook |
+| **8.3** | Gear Glue Lump |
+| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Back, Gear Paper Litter |
+| **8.5** | Gear Glue Dry, Gear Glue Blob |
+| **8.6** | Gear Wrap Worn, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core |
+| **8.7** | Gear Wrap Roll, Gear Glue Puddle |
+| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack |
 | **8.9** | Gear Clip |
 | **9** | Gear Stamp Hand, Gear Clock |
 | **9.1** | Gear Stamp Giant, Gear Card |
@@ -1454,8 +1457,10 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Desert Models 1](../assets/previews/Concept_Desert_Models1.png) | The plane shows its nose and its opening at once, which a straight plane cannot | gate |
 | **9** | [Desert Models 2](../assets/previews/Concept_Desert_Models2.png) | The ruin wall is only seen beside the stairs | gate |
 | **9** | [Desert Models 3](../assets/previews/Concept_Desert_Models3.png) | Only one cliff, although two are needed | gate |
+| **9** | [Effect Gear Glue A](../assets/previews/Concept_Effect_GearGlue_A.png) | the puddle fills the whole foreground and the monster has many more strings than a phone can draw | gate |
 | **9** | [Effect Gear Overtime A](../assets/previews/Concept_Effect_GearOvertime_A.png) | the toner wake is as large as the tapes | gate |
 | **9** | [Effect Gear Stamp A](../assets/previews/Concept_Effect_GearStamp_A.png) | the ink jets are as large as the stamp and fill a third of the picture | gate |
+| **9** | [Effect Gear Swap A](../assets/previews/Concept_Effect_GearSwap_A.png) | The arriving shapes stand in the air beside the corner marks | gate |
 | **9** | [Farm Feed Store](../assets/previews/Concept_Farm_FeedStore.png) | the shop is drawn smaller than the 36 studs it needs inside | gate |
 | **9** | [Finds Models](../assets/previews/Concept_Finds_Models.png) | The lace cloth and the vines need simple cards or a cut-out picture, or they cost too many triangles. | gate |
 | **9** | [Forest A](../assets/previews/Concept_Forest_A.png) | tiny garbled sign on the front of the bus, leave it blank in the model | gate |
@@ -1463,6 +1468,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Forest Models 2](../assets/previews/Concept_Forest_Models2.png) | the oak looks nearly like the giant hollow tree, build it slimmer and without the hollow | gate |
 | **9** | [Game Icon A](../assets/previews/Concept_Game_Icon_A.png) | at 64 pixels the dinosaur's helmet melts into the dark background | gate |
 | **9** | [Gear Models 2](../assets/previews/Concept_Gear_Models2.png) | the giant stamp is drawn narrower than 14 to 20, so the model has to be wider than the picture | gate |
+| **9** | [Gear Models 3](../assets/previews/Concept_Gear_Models3.png) | the fan and the bottle are more worn than the first four tools | gate |
 | **9** | [Graveyard A](../assets/previews/Concept_Graveyard_A.png) | the workers hold burning torches, the crew has electric ones | gate |
 | **9** | [Graveyard Models 1](../assets/previews/Concept_Graveyard_Models1.png) | grass and leaves grow round every model, keep those as separate small pieces | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
@@ -1505,6 +1511,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [City A](../assets/previews/Concept_City_A.png) | Many different fronts: build six house fronts and mix them. The reflections are the wet floor we have already | gate |
 | **9.2** | [City Models 1](../assets/previews/Concept_City_Models1.png) | House windows are many small panes, so they must be drawn on a texture and not modelled one by one | gate |
 | **9.2** | [Cruise A](../assets/previews/Concept_Cruise_A.png) | decks bend, in the game they stay level and only the things move; the cabin corridor is a ramp, in the game it is a floor of its own | gate |
+| **9.2** | [Effect Gear Paper A](../assets/previews/Concept_Effect_GearPaper_A.png) | The rings of birds get very small at the back | gate |
 | **9.2** | [Farm A](../assets/previews/Concept_Farm_A.png) | the corn stands too thick to build stalk by stalk, so it becomes clumps of 6 studs | gate |
 | **9.2** | [Farm Models 1](../assets/previews/Concept_Farm_Models1.png) | The silo is cut close to the top edge | gate |
 | **9.2** | [Huge Throws Sheet](../assets/previews/Concept_Huge_Throws_Sheet.png) | The lion heads on the tub, the ivy and the crackle of the enamel are finer than 3,000 triangles can carry, and the feet look a little different from behind | gate |
@@ -1535,6 +1542,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [ui/Stuff A](../assets/previews/ui/Concept_Stuff_A.png) | rarity word shows pink for legendary, the game's legendary is orange; search field has little use on a phone, so it stays small | gate |
 | **9.3** | [Arctic A](../assets/previews/Concept_Arctic_A.png) | the station is a big detailed build and the open water at the back needs a wall of ice in front of it | gate |
 | **9.3** | [Beach Models 2](../assets/previews/Concept_Beach_Models2.png) |  | gate |
+| **9.3** | [Effect Gear Fan A](../assets/previews/Concept_Effect_GearFan_A.png) | The wind lines end in curls that are all alike | gate |
 | **9.3** | [Hotel A](../assets/previews/Concept_Hotel_A.png) | The revolving door is seen from above and hides how it is entered. Take the door from the model sheet. The dial's marks must stay without digits | gate |
 | **9.3** | [Hotel Models 1](../assets/previews/Concept_Hotel_Models1.png) | The quilt hangs to the floor, so nobody sees that there is room under the bed. Lift it on both long sides | gate |
 | **9.3** | [Items Zoo Cruise](../assets/previews/Concept_Items_ZooCruise.png) | the ship in the bottle is fine work that has to be simplified | gate |

@@ -358,7 +358,7 @@ end
 
 -- Dust where a giant catches itself, and ink that runs down its shin. The body itself is turned by KaijuController, see Fx.stagger.
 local flinches = 0
-function GearFxStamp.Giant(part: BasePart)
+function GearFxStamp.Giant(part: BasePart, inked: boolean) -- inked: it was the stamp, not glue
 	flinches += 1
 	local till = part:GetAttribute("Flinch") :: number
 	local from, cast = workspace:GetServerTimeNow(), nil :: any
@@ -371,7 +371,7 @@ function GearFxStamp.Giant(part: BasePart)
 				local spot = Fx.spot(cast, CFrame.new(foot + UP * 1.2))
 				local strong = ({ 1, 0.65, 0.4 })[i]
 				Fx.throw(spot, "GearToner", math.ceil(8 * strong), { Color = Fx.ground(foot).color:Lerp(Color3.new(1, 1, 1), 0.3), EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(14, 30), SpreadAngle = Vector2.new(84, 84), Drag = 4, Lifetime = NumberRange.new(0.7, 1.2), Size = Fx.swell(2 * big, 7 * big * strong, 8 * big * strong, 0.3) })
-				if i == 1 then
+				if i == 1 and inked then
 					Fx.throw(spot, "GearDrops", 12, { EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(24, 60), SpreadAngle = Vector2.new(50, 50), Acceleration = UP * -90, Lifetime = NumberRange.new(0.5, 1), Orientation = Enum.ParticleOrientation.VelocityParallel, Size = NumberSequence.new(1.8 * big, 0.4), LightInfluence = 0.15 })
 				end
 			end)
