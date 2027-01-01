@@ -1,7 +1,7 @@
 --!strict
 -- Whoever came after the first three huge ones, on the pretend server: what is done with a prompt or a jump, who may do it, whoever is
 -- held comes back, somebody leaves in the middle, the red pen takes it away, and the next contract starts clean.
-local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra", "Jellyfish", "Centipede", "SkyWhale" }
+local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra", "Jellyfish", "Centipede", "SkyWhale", "WalkingVolcano" }
 return function(T: any)
 	local check, clean, stage = T.check, T.clean, T.stage
 	local function prompt(it: any, name: string): any
@@ -477,6 +477,64 @@ return function(T: any)
 		clean(it, one, name .. ": crossed out")
 		gone(it, name)
 		check(name .. ": a new one", it.again().sneezes == 0)
+		it.step(10)
+		it.Giant.Unload()
+		gone(it, name .. " at the end")
+		finish(it, name)
+	end
+
+	for _, place in { "Desert", "Backrooms" } do -- the walking volcano
+		local it = stage("WalkingVolcano", place)
+		local name = "volcano " .. place
+		local one, two = it.join(1, "One", it.V.new(0, 3, 24)), it.join(2, "Two", it.V.new(4, 3, 24))
+		it.begin()
+		it.state:SetAttribute("EndsAt", 9000)
+		local function lava(): number
+			local count = 0
+			for _, item in it.folder:GetChildren() do
+				count += if item.Name == "Zone" and item:GetAttribute("Kind") == "Lava" then 1 else 0
+			end
+			return count
+		end
+		check(name .. ": its steps are lakes", until_(it, 60, function()
+			return lava() >= 2
+		end))
+		local turn = 0
+		local function run() -- round it, or to and fro before its nose
+			turn += 0.07
+			local side = it.mind.side
+			if side then
+				local off = math.sin(turn * 1.7) * 14
+				it.at(one, side.x - side.outX * 15 + side.outZ * off, side.z - side.outZ * 15 + side.outX * off)
+			elseif place == "Desert" then
+				it.at(one, it.mind.x + math.sin(turn) * 26, it.mind.z + math.cos(turn) * 26)
+			end
+		end
+		check(`{name}: dizzy, {it.mind.mode}`, until_(it, 240, function()
+			return it.mind.mode == "Daze"
+		end, run))
+		check(name .. ": whoever does it learns that it works", (it.told[one].PeakTurns or 0) >= 1 and not (it.told[two] and it.told[two].PeakTurns))
+		it.step(3)
+		check(`{name}: it sleeps, {it.mind.mode}`, it.mind.mode == "Nap")
+		check(`{name}: loot and a trophy, {#it.spawned}`, #it.spawned == 4)
+		it.step(20)
+		check(name .. ": everything has cooled down", lava() == 0)
+		it.at(one, 0, 24)
+		it.step(20)
+		check(name .. ": up again", it.mind.mode ~= "Nap")
+		until_(it, 60, function()
+			return lava() > 0
+		end)
+		check(name .. ": loot only once", #it.spawned == 4)
+		it.Strike.Clear("Target")
+		check(name .. ": its lava is its own", lava() > 0)
+		it.Strike.Clear("Monster")
+		check(name .. ": and goes with it", lava() == 0)
+		it.here.quit(two)
+		it.step(0.5)
+		it.Giant.Leave()
+		gone(it, name)
+		check(name .. ": a new one", it.again().naps == 0)
 		it.step(10)
 		it.Giant.Unload()
 		gone(it, name .. " at the end")

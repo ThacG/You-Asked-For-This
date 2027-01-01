@@ -524,7 +524,7 @@ return function(only: string, load: (any) -> any, paths: any): string
 	end
 	test("its words are its own, and before it is ready they mean what they meant", function()
 		local Blanks, Unfinished, Fit = load(`{paths.run}/Blanks.luau`), load(`{paths.run}/Unfinished.luau`), load(`{paths.run}/Fit.luau`)
-		local words = { Sandworm = { "sandworm", "worm", "Earthworm" }, Cyclops = { "cyclops", "cyclop" }, HauntedHouse = { "hauntedhouse", "house", "babayaga" }, Colossus = { "colossus", "golem", "stonegiant" }, Flytrap = { "flytrap", "plant", "piranhaplant" }, Hydra = { "hydra", "ghidorah" }, Jellyfish = { "jellyfish", "blimp" }, Centipede = { "centipede", "caterpillar", "millipede" }, SkyWhale = { "whale", "skywhale", "wale" } }
+		local words = { Sandworm = { "sandworm", "worm", "Earthworm" }, Cyclops = { "cyclops", "cyclop" }, HauntedHouse = { "hauntedhouse", "house", "babayaga" }, Colossus = { "colossus", "golem", "stonegiant" }, Flytrap = { "flytrap", "plant", "piranhaplant" }, Hydra = { "hydra", "ghidorah" }, Jellyfish = { "jellyfish", "blimp" }, Centipede = { "centipede", "caterpillar", "millipede" }, SkyWhale = { "whale", "skywhale", "wale" }, WalkingVolcano = { "volcano", "lavamonster", "vulcano" } }
 		for _, word in words[only] do
 			local id = Blanks.match("Monster", word)
 			assert(id == only, `{word} is {id}`)
@@ -538,7 +538,7 @@ return function(only: string, load: (any) -> any, paths: any): string
 		Blanks.hold({ Monster = Unfinished.Monster })
 		local id = Blanks.match("Monster", words[only][1])
 		Blanks.Things = before
-		assert(id == ({ Sandworm = "Shark", Cyclops = "Kaiju", HauntedHouse = "Ghost", Colossus = "Kaiju", Flytrap = "Statue", Hydra = "Kaiju", Jellyfish = "Octopus", Centipede = "Spider", SkyWhale = "Kaiju" } :: any)[only], `held back it is {id}`)
+		assert(id == ({ Sandworm = "Shark", Cyclops = "Kaiju", HauntedHouse = "Ghost", Colossus = "Kaiju", Flytrap = "Statue", Hydra = "Kaiju", Jellyfish = "Octopus", Centipede = "Spider", SkyWhale = "Kaiju", WalkingVolcano = "Kaiju" } :: any)[only], `held back it is {id}`)
 		return nil
 	end)
 	test("a new one knows nothing of the last, and without anybody there it does no harm", function()

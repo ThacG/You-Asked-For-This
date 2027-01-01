@@ -51,7 +51,7 @@ type Hand = {
 	most: number?, -- seconds after which it lets go whatever happens
 	from: ((now: any, beast: any, player: Player) -> Vector3)?, -- where they fly off
 }
-local HANDS = { Centipede = require(script.Parent.Parent.HugeHands.Centipede), Colossus = require(script.Parent.Parent.HugeHands.Colossus), Flytrap = require(script.Parent.Parent.HugeHands.Flytrap), Hydra = require(script.Parent.Parent.HugeHands.Hydra), Jellyfish = require(script.Parent.Parent.HugeHands.Jellyfish), SkyWhale = require(script.Parent.Parent.HugeHands.SkyWhale) } :: { [string]: any }
+local HANDS = { Centipede = require(script.Parent.Parent.HugeHands.Centipede), Colossus = require(script.Parent.Parent.HugeHands.Colossus), Flytrap = require(script.Parent.Parent.HugeHands.Flytrap), Hydra = require(script.Parent.Parent.HugeHands.Hydra), Jellyfish = require(script.Parent.Parent.HugeHands.Jellyfish), SkyWhale = require(script.Parent.Parent.HugeHands.SkyWhale), WalkingVolcano = require(script.Parent.Parent.HugeHands.WalkingVolcano) } :: { [string]: any }
 for name, hand in HANDS do
 	KINDS[name] = hand.rules
 end

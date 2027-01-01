@@ -77,6 +77,7 @@ Jobs.Snacks = {
 	Hydra = "One very long hot dog",
 	Jellyfish = "Spare light bulb",
 	SkyWhale = "One roof tile with butter",
+	WalkingVolcano = "Peppermint tea, one bathtub",
 	Centipede = "A hundred tiny socks of sugar",
 } :: { [string]: string }
 -- The job is what the crew does anyway, or too close to it.

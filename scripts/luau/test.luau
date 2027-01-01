@@ -327,7 +327,7 @@ end
 SUITES["giant-sizes"] = function()
 	return load("tests/giant.luau")(load(layout), load(maze), load(creatures.Giant), "sizes")
 end
-for suite, part in { ["huge-sandworm"] = "Sandworm", ["huge-cyclops"] = "Cyclops", ["huge-house"] = "HauntedHouse", ["huge-colossus"] = "Colossus", ["huge-plant"] = "Flytrap", ["huge-hydra"] = "Hydra", ["huge-jellyfish"] = "Jellyfish", ["huge-centipede"] = "Centipede", ["huge-whale"] = "SkyWhale" } :: { [string]: string } do -- those that are huge by nature
+for suite, part in { ["huge-sandworm"] = "Sandworm", ["huge-cyclops"] = "Cyclops", ["huge-house"] = "HauntedHouse", ["huge-colossus"] = "Colossus", ["huge-plant"] = "Flytrap", ["huge-hydra"] = "Hydra", ["huge-jellyfish"] = "Jellyfish", ["huge-centipede"] = "Centipede", ["huge-whale"] = "SkyWhale", ["huge-volcano"] = "WalkingVolcano" } :: { [string]: string } do -- those that are huge by nature
 	SUITES[suite] = function()
 		return load("tests/huge.luau")(part, load, { layout = layout, maze = maze, field = field, server = SERVER, run = RUN, more = if fs.isFile(`tests/{suite}.luau`) then load(`tests/{suite}.luau`) else nil })
 	end

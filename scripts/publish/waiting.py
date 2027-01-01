@@ -9,7 +9,7 @@ import re
 BOOKS = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel", "Candyland": "Candy", "Volcano": "Volcano", "Underwater": "Underwater", "Moon": "Moon", "Airport": "Airport", "Jungle": "Jungle", "Pool": "Pool", "Zoo": "Zoo"}
 HELD: tuple[str, ...] = ("Zoo",)
 PLACES = {p: BOOKS[p] for p in HELD}
-MONSTERS: list[str] = ["Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra", "Jellyfish", "Centipede", "SkyWhale"]
+MONSTERS: list[str] = ["Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra", "Jellyfish", "Centipede", "SkyWhale", "WalkingVolcano"]
 OBJECTIVES: list[str] = []
 TARGETS: list[str] = []
 PROBLEMS: list[str] = []
@@ -18,6 +18,6 @@ PROBLEMS: list[str] = []
 SKIES = {"Moon": "SkyLunar", "Underwater": "SkySea", "Jungle": "SkyGolden"}
 SETS, WHOS = "|".join(PLACES.values()), "|".join([*MONSTERS, *TARGETS])
 # A character's file is called after it and the piece: SnowmanBall_Body_123.mesh
-WHO = rf"^({WHOS})_?(Body|Head|Lids|Eyes|Jaw|Ball|Paw|Tail|Arm|Fore|Leg|Shin|Wing|Eye|Lid|Hand|Petal|Seg|Mound|Door|Shut|Tongue|Chimney|Ladder|Chest|Pot|Stem|Leaf|Vine|Flower|Neck|Knot|Bell|Thread|Cord|Lamp|Hook|Bubble|Rim|Rock|Thing|Shed|Shoe|Feeler|Pincer|Glasses|Lace|Vane|Fin|Fluke|Room|Ribs|Mill)"
+WHO = rf"^({WHOS})_?(Body|Head|Lids|Eyes|Jaw|Ball|Paw|Tail|Arm|Fore|Leg|Shin|Wing|Eye|Lid|Hand|Petal|Seg|Mound|Door|Shut|Tongue|Chimney|Ladder|Chest|Pot|Stem|Leaf|Vine|Flower|Neck|Knot|Bell|Thread|Cord|Lamp|Hook|Bubble|Rim|Rock|Thing|Shed|Shoe|Feeler|Pincer|Glasses|Lace|Vane|Fin|Fluke|Room|Ribs|Mill|Crater|Brow|Cheek|Mouth|Smoke)"
 PARTS = ([rf"({SETS})Pieces-", rf"Sheet[-_]({SETS})_"] if SETS else []) + [SKIES[p] for p in HELD if p in SKIES] + ([WHO] if WHOS else [])
 FILES = re.compile("|".join(PARTS) or r"(?!)")                       # with nothing waiting it fits nothing
