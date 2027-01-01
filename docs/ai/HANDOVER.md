@@ -21,10 +21,11 @@ Update the section below before stopping and after each milestone, since a limit
 
 | In work | State |
 | --- | --- |
-| Airport | Rules, map and 20 models are merged and held back. Played in Studio: the belts carry people. Its look gets own surfaces (scripts/materials/airport.py), fuller rooms and luggage on the belts |
-| Jungle | Picture, models and rules in work, see [more words](../plans/MORE_WORDS.md) |
-| Wave 7 | 7 monsters, 4 objectives and 4 problems. Pictures pass, rules in work, models come after the jungle |
-| Sounds | 305 of 368 pass. Astra makes the rest |
+| Airport | Finished, passed with 8.5, uploaded, no longer held back. **Not in the three release files**, which were built before it. It comes with the next ones |
+| Jungle | Rules and map merged and held back, never seen in Studio. All models are built and get their marks now. OpenPieces.luau still has stand-in sizes for it on purpose: the land has to be adapted to the real models first, so do not run scripts/open_pieces.py before |
+| Swimming pool | Pictures pass, six items done, rules in work in a worktree, models come next |
+| Wave 7 | 7 monsters, 4 objectives and 4 problems. Rules merged and held back, models in work (scripts/blender/creatures/wave7*.py) |
+| Sounds | 307 of the first 368 pass. Astra makes the rest, and 34 for wave 7 |
 | Extras (20 to 26) | Built. Their content is not in Git, on purpose. It is in assets/.local/Lore on Thac's computer, has no backup, and must never get into code, docs, commit messages or file names |
 
 **Lab places:** assets/.local/RunLab, LobbyLab and Tutorial/TutorialLab. Load code with `sh scripts/publish/pack.sh run|lobby|tutorial`, models with the line that scripts/blender/capsule/stage.py prints. Studio stands on one window at a time, with about 7 GB of memory and 12 GB of disk free.

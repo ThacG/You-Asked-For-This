@@ -14,7 +14,7 @@ Airport.Pane = { from = 2, to = 13 } -- the glass, over the floor
 Airport.Lever = { aside = 5.1, high = 4.62, deep = -0.6 } -- where the lever is on the model of the desk
 Airport.Flaps = { x = -9, y = 4.8, out = 0.9, plain = 1.14, wide = 5.9, high = 7.7 } -- the field for the picture on the model of the board: two of its eight columns, all four rows. plain: in front of the block that stands in
 Airport.Gate = { out = 0.75, hinge = 3, deep = -0.5, lamp = Vector3.new(0, 8.95, 0.62), field = Vector3.new(0, 10.55, 0.52) } -- on the model of the gate, from the middle of its foot. out: how far the model stands out of the wall, so that its portal shows
-Airport.Case = 2 -- seconds to hold the suitcase that ticks
+Airport.Case = 2 -- seconds to hold the suitcase that rings
 
 local STAIRS = 390 -- further along Z begins the next storey, see Storeys
 

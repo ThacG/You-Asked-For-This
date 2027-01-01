@@ -41,7 +41,7 @@ It is worked through around the clock, with at most 5 helpers at once, until Tha
 | 27 | [Effects with Flare 2.0](#27-effects-with-flare-20) | Added by Thac | Tornado, storm, ash, fire, capsule steam and haze made with Flare 2.0, seen in Studio, passed with 8.3 to 8.7. Uploaded |
 | **Then** | **Without an end, until Thac says stop** | | |
 | 0 | [Sounds below 8](#0-sounds-below-8), beside everything else | Thac | In work |
-| 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | In work. The Moon and the underwater place are in the release files. The airport has its 20 models, its rules and map are in work |
+| 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | In work. The Moon and the underwater place are in the release files. The airport is finished with 8.5 and comes with the next release. Jungle and wave 7 have their rules, their models are in work. The swimming pool has its pictures |
 
 Left out, as Thac said: something to do while down (idea 9) and the weekly event (idea 10).
 
@@ -344,3 +344,4 @@ New effects for the other tasks use 2.0 from the start. Phones come first: every
 | 1 January 2027 | 52 more sounds pass. Sound packs 9 and 10 are ready for the upload by hand |
 | 1 January 2027 | Drive C: of the computer ran full twice. Most of it was our own test window: closing it gives about 14 GB back |
 | 1 January 2027 | All 686 rule suites on the merged code: three broken, all repaired. Tools out of a cabinet now show what they do, the lost intern walks, signs never hide buttons |
+| 1 January 2027 | The airport passed with 8.5 after carpets, more lamps, its own surfaces and riding luggage. 18 items for airport, jungle and pool are modelled. Jungle and wave 7 rules are merged and wait for their models |
