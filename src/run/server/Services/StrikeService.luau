@@ -252,13 +252,18 @@ function land.Crash(strike) -- HugeService takes the house down
 	SmashService.Clear(strike.x, strike.z, strike.radius)
 	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, true)
 end
+function land.Inhale(strike) -- HugeService takes what it is after, and the light things go along
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.5)
+end
+land.Crumb = land.Rubble
+land.Spout = land.Boulder
 function land.Lean(strike) -- a hole in the outer wall, and its door is in there
 	SmashService.Breach(strike.x, strike.z, 12, 4)
 	SmashService.Clear(strike.x, strike.z, strike.radius)
 	SmashService.Crush(strike.x, strike.z, strike.radius, true)
 end
 
-local LOUD = { March = 20, Tap = 18, Flop = 45, Crash = 65, Shock = 30, Hoist = 30, Cargo = 55, Peck = 30, Belly = 35, Tear = 60, Scrap = 50, Sprout = 18, Snatch = 20, Snap = 45, Squeeze = 65, Stomp = 45, Erupt = 70, Dive = 60, Boulder = 60, Tread = 35, Sit = 50, Lean = 50, Step = 45, Bite = 60, Rubble = 45, Parcel = 45, Burst = 70, Pounce = 40, Zap = 40, Meteor = 55, Ball = 60, Brew = 35, Wrap = 20, Gulp = 20, Hurl = 60, Abduct = 25, Ambush = 20 } :: { [string]: number }
+local LOUD = { Inhale = 40, Crumb = 25, Spout = 55, March = 20, Tap = 18, Flop = 45, Crash = 65, Shock = 30, Hoist = 30, Cargo = 55, Peck = 30, Belly = 35, Tear = 60, Scrap = 50, Sprout = 18, Snatch = 20, Snap = 45, Squeeze = 65, Stomp = 45, Erupt = 70, Dive = 60, Boulder = 60, Tread = 35, Sit = 50, Lean = 50, Step = 45, Bite = 60, Rubble = 45, Parcel = 45, Burst = 70, Pounce = 40, Zap = 40, Meteor = 55, Ball = 60, Brew = 35, Wrap = 20, Gulp = 20, Hurl = 60, Abduct = 25, Ambush = 20 } :: { [string]: number }
 
 local MOVES = { Roll = true, Bone = true, Bats = true, Star = true, Ring = true, Cage = true, Snowball = true, Breath = true } :: { [string]: boolean }
 

@@ -89,6 +89,17 @@ local ALL = {
 			end
 		end
 	end },
+	SkyWhale = { open = "Dizzy Sneeze Suck Swim", halls = "Away Dizzy Peek Sneeze Suck Swim", lure = function(it, one, tick)
+		if held(it, one) then
+			if tick > 700 and tick % 6 == 0 then
+				press(it, "Grind", one)
+			end
+		elseif it.mind.mouth then
+			it.at(one, it.mind.mouth.x, it.mind.mouth.z)
+		elseif tick % 60 == 0 and it.mind.x ^ 2 + it.mind.z ^ 2 > 50 ^ 2 then
+			it.at(one, it.mind.x, it.mind.z)
+		end
+	end },
 } :: { [string]: { open: string, halls: string, lure: (any, any, number) -> () } }
 return function(T: any)
 	for id, row in ALL do
@@ -124,7 +135,7 @@ return function(T: any)
 			here.services.MaterialService, here.services.Debris, here.services.Lighting = here.make("MaterialService"), here.make("Debris"), here.make("Lighting", "Lighting")
 			local Art = here.load(client .. "HugeArt.luau")
 			here.change(client .. "Controllers/HugeController.luau", function(source) -- it has to know everybody in the folder HugeBodies
-				return (string.gsub(source, 'for _, name in { "Colossus"[^}]*}', 'for _, name in { "Colossus", "Flytrap", "Hydra", "Jellyfish", "Centipede" }'))
+				return (string.gsub(source, 'for _, name in { "Colossus"[^}]*}', 'for _, name in { "Colossus", "Flytrap", "Hydra", "Jellyfish", "Centipede", "SkyWhale" }'))
 			end)
 			local Controller = here.load(client .. "Controllers/HugeController.luau")
 			Controller.Start()

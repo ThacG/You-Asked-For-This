@@ -1,7 +1,7 @@
 --!strict
 -- Whoever came after the first three huge ones, on the pretend server: what is done with a prompt or a jump, who may do it, whoever is
 -- held comes back, somebody leaves in the middle, the red pen takes it away, and the next contract starts clean.
-local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra", "Jellyfish", "Centipede" }
+local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra", "Jellyfish", "Centipede", "SkyWhale" }
 return function(T: any)
 	local check, clean, stage = T.check, T.clean, T.stage
 	local function prompt(it: any, name: string): any
@@ -417,6 +417,69 @@ return function(T: any)
 		check(name .. ": nobody is moved", (ox - x) ^ 2 + (oz - z) ^ 2 < 1)
 		it.Giant.Unload()
 		gone(it, name)
+		finish(it, name)
+	end
+
+	for _, place in { "Desert", "Backrooms" } do -- the sky whale
+		local it = stage("SkyWhale", place)
+		local name = "whale " .. place
+		local one, two = it.join(1, "One", it.V.new(0, 3, 24)), it.join(2, "Two", it.V.new(4, 3, 24))
+		it.begin()
+		it.state:SetAttribute("EndsAt", 9000)
+		local function into(player: any): boolean -- they stand where it breathes in
+			return until_(it, 90, function()
+				return it.Huge.Holds(player)
+			end, function()
+				local mouth = it.mind.mouth
+				if mouth then
+					it.at(player, mouth.x, mouth.z)
+				elseif it.mind.x ^ 2 + it.mind.z ^ 2 > 60 ^ 2 then
+					it.at(player, it.mind.x, it.mind.z)
+				end
+			end)
+		end
+		check(name .. ": up through the swirl", into(one) and it.dropped[one])
+		prompt(it, "Grind").Triggered:Fire(one)
+		check(name .. ": not on the way up", it.mind.turns == 0)
+		it.step(2)
+		check(name .. ": it sits up there", one.Character.PrimaryPart.Position.Y > 30 and it.told[one].WhaleIn == 1)
+		prompt(it, "Grind").Triggered:Fire(two)
+		check(name .. ": nobody grinds from below", it.mind.turns == 0)
+		check(name .. ": what it ate", type(T.part(it):GetAttribute("Belly")) == "string")
+		prompt(it, "Get off").Triggered:Fire(one)
+		it.step(2.5)
+		clean(it, one, name .. ": down again")
+		check(name .. ": once more", into(one))
+		it.step(2)
+		for _ = 1, 3 do
+			prompt(it, "Grind").Triggered:Fire(one)
+			prompt(it, "Grind").Triggered:Fire(one)
+			it.step(0.6)
+		end
+		check(`{name}: it has to sneeze, {it.mind.mode}`, it.mind.mode == "Sneeze" and it.told[one].WhalePepper == 2)
+		it.step(3)
+		check(name .. ": out", it.mind.mode == "Dizzy" and not T.part(it):GetAttribute("Mouth"))
+		it.step(1.5)
+		clean(it, one, name .. ": sneezed out")
+		check(`{name}: loot and a trophy, {#it.spawned}`, #it.spawned == 4)
+		it.at(one, 0, 24)
+		it.step(38)
+		check(name .. ": again, and with a friend", into(one) and into(two))
+		check(name .. ": loot only once", #it.spawned == 4)
+		if it.Huge.Holds(one) then
+			check(name .. ": an armchair each", one:GetAttribute("HugeVine") ~= two:GetAttribute("HugeVine"))
+		end
+		it.here.quit(two)
+		it.step(0.3)
+		check(name .. ": one of them left", it.mind.riders[2] == nil)
+		it.Strike.Clear("Monster")
+		it.Giant.Leave()
+		clean(it, one, name .. ": crossed out")
+		gone(it, name)
+		check(name .. ": a new one", it.again().sneezes == 0)
+		it.step(10)
+		it.Giant.Unload()
+		gone(it, name .. " at the end")
 		finish(it, name)
 	end
 

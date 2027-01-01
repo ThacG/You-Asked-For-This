@@ -33,6 +33,7 @@ local UNTIL = {
 	WormDig = "SurpriseRumble", WormBurst = "KaijuRoar", WormDive = "SurpriseCrash", WormSpit = "SnakeGulp",
 	CyclopsGrunt = "YetiRoar", CyclopsPick = "ElephantLean", CyclopsThrow = "KaijuTail", CyclopsBlind = "TrollAsk", BoulderLand = "SurpriseCrash",
 	JellyHum = "BabySnore", JellyLift = "KaijuTail", JellyCharge = "SurpriseRumble", JellyShock = "RobotZap", JellyOut = "SnakeGulp", JellyHoist = "CeilingCreak", JellyDown = "KaijuTail",
+	WhaleSuck = "TornadoLift", WhaleSlurp = "SnakeGulp", WhaleCrumb = "StoneFall", WhaleSpout = "SurpriseCrash", WhaleAhh = "YetiRoar", WhaleAchoo = "CannonFire", WhaleSong = "ElephantTrumpet", WhaleHic = "SlimeBlorp", WhaleMill = "PencilTick1", WhaleSpit = "TornadoFling",
 	LongRun = "CrabScuttle", LongPuff = "BabySnore", LongTap = "doubleg_bossdesk/PadStep", LongLace = "PageFlip1", LongTrip = "SmashWood", LongGiggle = "TrollAsk", LongWiggle = "CeilingCreak",
 	HydraPeck = "KaijuBite", HydraShuffle = "ElephantLean", HydraMutter = "TrollAsk", HydraQuarrel = "YetiRoar", HydraSulk = "BabySnore", HydraTear = "SmashWood",
 	PlantGrow = "CeilingCreak", PlantWhip = "KaijuTail", PlantSnap = "KaijuBite", PlantSqueeze = "SmashWood", PlantShut = "doubleg_bossdesk/PadStep", PlantYawn = "BabySnore", PlantSpit = "SnakeGulp",
