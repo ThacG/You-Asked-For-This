@@ -12,7 +12,7 @@ function RunText.clock(seconds: number): string
 end
 
 -- What things are called on screens and paper, when that is not their id.
-RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light", GiantCrab = "Giant crab", TreasureMap = "Treasure map", RobotDog = "Robot dog", HauntedHouse = "Haunted house", Colossus = "Stone colossus", Flytrap = "Hungry plant", Jellyfish = "Sky jellyfish" } :: { [string]: string }
+RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light", GiantCrab = "Giant crab", TreasureMap = "Treasure map", RobotDog = "Robot dog", HauntedHouse = "Haunted house", Colossus = "Stone colossus", Flytrap = "Hungry plant", Jellyfish = "Sky jellyfish", Centipede = "Giant centipede", SkyWhale = "Sky whale", WalkingVolcano = "Walking volcano" } :: { [string]: string }
 RunText.Other = nil :: { [string]: string }? -- what this one contract calls them instead, from sheet.extra
 function RunText.name(id: string): string
 	return (RunText.Other and RunText.Other[id]) or RunText.Names[id] or id
@@ -471,6 +471,33 @@ RunText.Notices = {
 	JellyShock = { "STATIC", "When it flickers, leave the threads alone.", "danger" },
 	JellyCargo = { "SPECIAL DELIVERY", "Whatever hangs up there comes down again.", "danger" },
 	JellyHoist = { "MIND YOUR HEAD", "It picks up what is in the ring.", "danger" },
+	LongComes = { "A HUNDRED SHOES", "All of it comes through the red rings.", "warn" },
+	LongRests = { "OUT OF BREATH", "Three laces are loose. Tie them!", "good" },
+	LongTied = { "DOUBLE KNOT", "%s more and it trips over itself.", "good" },
+	LongKnot = { "IT LIES IN A KNOT", "Look what fell out of its shoes!", "good" },
+	LongOn = { "IT IS LATE AGAIN", "All of it moves. Step away from it.", "warn" },
+	Marched = { "RUSH HOUR", "Wait until the last shoe has passed.", "danger" },
+	Tapped = { "STEPPED ON YOUR TOES", "It taps its feet. Leave the small ring.", "danger" },
+	MarchFlop = { "TIMBER", "Three laces tied? Get away from it.", "danger" },
+	MarchHouse = { "ONE SHOE TOO MANY", "Twice over the same roof is too much.", "danger" },
+	WhaleComes = { "IT SWIMS UP THERE", "Leave the swirl, or go up as a guest.", "warn" },
+	Inhaled = { "SLURP", "It does not eat you. You are a guest.", "warn" },
+	WhaleIn = { "MAKE YOURSELF AT HOME", "Is that a pepper mill? Turn it three times!", "good" },
+	WhaleOut = { "BACK ON EARTH", "You smell of plankton and old sofas.", "info" },
+	WhalePepper = { "ITS NOSE TICKLES", "%s more!", "good" },
+	WhaleAchoo = { "AH... AHH...", "Cover your head!", "warn" },
+	WhaleSneezed = { "BLESS YOU", "Everything it ate came out again!", "good" },
+	WhaleCrumb = { "TILE ON THE HEAD", "Crumbs fall off its belly. Leave the ring.", "danger" },
+	WhaleSpout = { "SECOND HAND FURNITURE", "It blows out what it ate. Leave the rings.", "danger" },
+	PeakComes = { "THE MOUNTAIN IS WALKING", "It watches you. Run round it in circles!", "warn" },
+	PeakTurns = { "ITS HEAD IS SPINNING", "It works! Keep going round.", "good" },
+	PeakHeaves = { "IT FEELS SICK", "Cheeks full? Look out for the rings!", "warn" },
+	PeakRests = { "IT HAS TO SIT DOWN", "It hurts nobody now. Run round it!", "info" },
+	PeakNaps = { "ROUND AND ROUND", "Too dizzy to stand. Look what fell out!", "good" },
+	PeakStep = { "HOT FOOT", "Every step is shown before it lands.", "danger" },
+	PeakSat = { "MOUNTAIN ON TOP", "Leave the big ring before it sits down.", "danger" },
+	LavaLake = { "HOT SOUP", "Step out of the lava, or jump.", "danger" },
+	Spewed = { "EXCUSE ME", "It burps where you run. Turn round!", "danger" },
 	HillStep = { "STEPPED ON", "It is sorry. It did not notice.", "danger" },
 	Rolled = { "ROCK AND ROLL", "They roll down the red lane. Step aside.", "danger" },
 	HillSat = { "MOUNTAIN ON TOP", "Leave the ring before it sits down.", "danger" },
@@ -933,6 +960,9 @@ RunText.MonsterTips = {
 	Cyclops = { "One eye. Shine a torch into it.", "Dazzled, it throws at whatever it hears.", "A shadow on the ground? Step aside.", "It cannot see you behind tall things." },
 	Colossus = { "A hill with a ladder? Climb it.", "Its rocks roll forward. Stay behind it.", "Nothing reaches you on its back.", "Scratch its ear three times. It sleeps." },
 	Jellyfish = { "Touch a thread and ride up. It is free.", "From up there your crew sees the target.", "Take its cord down. The spark follows it.", "It flickers? Get out of the rings." },
+	SkyWhale = { "A swirl on the ground? Out, or up you go.", "Inside it is a pepper mill. Use it!", "Three turns of pepper and it sneezes.", "Do not stand right under its belly." },
+	WalkingVolcano = { "Run round it. Its head begins to spin.", "Cheeks full? It is about to throw up.", "After that it has to sit down. Go!", "In lava? Jump, and get out." },
+	Centipede = { "It follows its own head. Get off the rings.", "It stops to rest. Look for loose laces.", "Tie three laces and it trips.", "It likes to circle people. Good for you." },
 	Hydra = { "Two rings on one spot? Step out. Bonk!", "Make a noise. Two heads want it.", "The blue head sleeps if you are quiet.", "The purple head pecks where you were." },
 	Flytrap = { "Sneak up to a flower and close it.", "Close three flowers and it all sleeps.", "Dark? Torch off. Flowers need light.", "Grabbed? Jump until it lets go." },
 	HauntedHouse = { "A house that blinks is not a house.", "Shaking? Out of the door, quick.", "Knock three times and it falls asleep.", "Asleep? Look what it has in the cupboard." },

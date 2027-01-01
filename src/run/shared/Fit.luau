@@ -55,6 +55,9 @@ Fit.Rows = {
 		HauntedHouse = { high = 44, wide = 20, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
 		Colossus = { high = 44, wide = 28, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
 		Jellyfish = { high = 70, wide = 34, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
+		Centipede = { high = 40, wide = 20, least = 0.8, needs = "Ground", outside = "Roof", power = 4 }, -- with its front up a wall, and 120 long
+		SkyWhale = { high = 64, wide = 34, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
+		WalkingVolcano = { high = 52, wide = 32, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
 		Hydra = { high = 42, wide = 26, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
 		Flytrap = { high = 42, wide = 20, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
 		Zombie = { high = 6.4, wide = 3, least = 0.6, needs = "Ground", power = 1 },

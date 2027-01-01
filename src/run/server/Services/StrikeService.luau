@@ -40,7 +40,7 @@ local OWNER = { Rubble = "Nobody", Parcel = "Nobody", Meteor = "Twist" } :: { [s
 function StrikeService.Clear(blank: string)
 	for i = #live, 1, -1 do
 		local strike = live[i].strike
-		local owner = if strike.kind == "Lava" then (if strike.why == "Lava" then "Twist" else "Target") else OWNER[strike.kind] or "Monster"
+		local owner = if strike.kind == "Lava" then (if strike.why == "Lava" then "Twist" elseif strike.why == "LavaLake" then "Monster" else "Target") else OWNER[strike.kind] or "Monster"
 		if owner == blank then
 			live[i].part:Destroy()
 			table.remove(live, i)
@@ -236,13 +236,39 @@ function land.Shock(strike) -- only what is light jumps
 end
 function land.Hoist() end -- HugeService takes it away
 land.Cargo = land.Boulder
+function land.March(strike) -- over the small things, and through the walls of a room
+	SmashService.Breach(strike.x, strike.z, strike.radius * 2, strike.power)
+	SmashService.Clear(strike.x, strike.z, strike.radius)
+	SmashService.Crush(strike.x, strike.z, strike.radius, true)
+end
+function land.Tap(strike) -- a shoe
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.7)
+end
+function land.Flop(strike)
+	SmashService.Breach(strike.x, strike.z, strike.radius * 1.6, 3)
+	SmashService.Crush(strike.x, strike.z, strike.radius, true)
+end
+function land.Crash(strike) -- HugeService takes the house down
+	SmashService.Clear(strike.x, strike.z, strike.radius)
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, true)
+end
+function land.Inhale(strike) -- HugeService takes what it is after, and the light things go along
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.5)
+end
+land.Crumb = land.Rubble
+land.Spout = land.Boulder
+land.Squash = land.Stomp
+function land.Spew(strike) -- hot enough for a cupboard
+	SmashService.Roof(strike.x, strike.z, strike.radius)
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, true)
+end
 function land.Lean(strike) -- a hole in the outer wall, and its door is in there
 	SmashService.Breach(strike.x, strike.z, 12, 4)
 	SmashService.Clear(strike.x, strike.z, strike.radius)
 	SmashService.Crush(strike.x, strike.z, strike.radius, true)
 end
 
-local LOUD = { Shock = 30, Hoist = 30, Cargo = 55, Peck = 30, Belly = 35, Tear = 60, Scrap = 50, Sprout = 18, Snatch = 20, Snap = 45, Squeeze = 65, Stomp = 45, Erupt = 70, Dive = 60, Boulder = 60, Tread = 35, Sit = 50, Lean = 50, Step = 45, Bite = 60, Rubble = 45, Parcel = 45, Burst = 70, Pounce = 40, Zap = 40, Meteor = 55, Ball = 60, Brew = 35, Wrap = 20, Gulp = 20, Hurl = 60, Abduct = 25, Ambush = 20 } :: { [string]: number }
+local LOUD = { Squash = 45, Spew = 35, Inhale = 40, Crumb = 25, Spout = 55, March = 20, Tap = 18, Flop = 45, Crash = 65, Shock = 30, Hoist = 30, Cargo = 55, Peck = 30, Belly = 35, Tear = 60, Scrap = 50, Sprout = 18, Snatch = 20, Snap = 45, Squeeze = 65, Stomp = 45, Erupt = 70, Dive = 60, Boulder = 60, Tread = 35, Sit = 50, Lean = 50, Step = 45, Bite = 60, Rubble = 45, Parcel = 45, Burst = 70, Pounce = 40, Zap = 40, Meteor = 55, Ball = 60, Brew = 35, Wrap = 20, Gulp = 20, Hurl = 60, Abduct = 25, Ambush = 20 } :: { [string]: number }
 
 local MOVES = { Roll = true, Bone = true, Bats = true, Star = true, Ring = true, Cage = true, Snowball = true, Breath = true } :: { [string]: boolean }
 
@@ -310,6 +336,11 @@ local function step(one: Live, clock: number)
 		end
 	elseif strike.kind == "Burn" or strike.kind == "Lava" or strike.kind == "Blaze" then
 		if clock <= one.over and clock >= one.burnAt then
+			one.burnAt = clock + 0.25
+			hurt(one, clock)
+		end
+	elseif strike.kind == "March" and one.landed then -- it goes on for as long as some of it passes. gone: it stopped
+		if not strike.gone and clock <= one.over and clock >= one.burnAt then
 			one.burnAt = clock + 0.25
 			hurt(one, clock)
 		end

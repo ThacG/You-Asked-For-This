@@ -40,7 +40,7 @@ local pupils: { [Player]: Pupil } = {} -- who sits in detention
 -- All four are set by HugeService, for whoever one of the huge ones has.
 CurseService.Worm = nil :: ((Player, string?) -> ())?
 CurseService.Kick = nil :: ((Player) -> ())?
-local GRABS = { Wormed = true, Vined = true } :: { [string]: boolean } -- these hits end in its hands
+local GRABS = { Wormed = true, Vined = true, Inhaled = true } :: { [string]: boolean } -- these hits end in its hands
 CurseService.Held = nil :: ((Player) -> boolean)?
 CurseService.Loose = nil :: ((Player) -> ())?
 CurseService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of the target or a colleague

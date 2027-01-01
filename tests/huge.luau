@@ -85,8 +85,14 @@ return function(only: string, load: (any) -> any, paths: any): string
 			table.clear(mind.strikes)
 			for i = #live, 1, -1 do
 				local one = live[i]
+				local stays = one.kind == "March" or one.kind == "Lava" -- these go on hurting until they are over
 				if now >= one.lands then
-					table.remove(live, i)
+					if not stays or one.gone or now >= one.lands + one.lasts then
+						table.remove(live, i)
+						if stays then
+							continue
+						end
+					end
 					for _, who in world.people do
 						if one.hurts > 0 and not who.safe and now >= who.mercy and Giant.hits(one, who.x, who.z, 0, now - DT, now) then
 							who.hits += 1
@@ -518,7 +524,7 @@ return function(only: string, load: (any) -> any, paths: any): string
 	end
 	test("its words are its own, and before it is ready they mean what they meant", function()
 		local Blanks, Unfinished, Fit = load(`{paths.run}/Blanks.luau`), load(`{paths.run}/Unfinished.luau`), load(`{paths.run}/Fit.luau`)
-		local words = { Sandworm = { "sandworm", "worm", "Earthworm" }, Cyclops = { "cyclops", "cyclop" }, HauntedHouse = { "hauntedhouse", "house", "babayaga" }, Colossus = { "colossus", "golem", "stonegiant" }, Flytrap = { "flytrap", "plant", "piranhaplant" }, Hydra = { "hydra", "ghidorah" }, Jellyfish = { "jellyfish", "blimp" } }
+		local words = { Sandworm = { "sandworm", "worm", "Earthworm" }, Cyclops = { "cyclops", "cyclop" }, HauntedHouse = { "hauntedhouse", "house", "babayaga" }, Colossus = { "colossus", "golem", "stonegiant" }, Flytrap = { "flytrap", "plant", "piranhaplant" }, Hydra = { "hydra", "ghidorah" }, Jellyfish = { "jellyfish", "blimp" }, Centipede = { "centipede", "caterpillar", "millipede" }, SkyWhale = { "whale", "skywhale", "wale" }, WalkingVolcano = { "volcano", "lavamonster", "vulcano" } }
 		for _, word in words[only] do
 			local id = Blanks.match("Monster", word)
 			assert(id == only, `{word} is {id}`)
@@ -532,7 +538,7 @@ return function(only: string, load: (any) -> any, paths: any): string
 		Blanks.hold({ Monster = Unfinished.Monster })
 		local id = Blanks.match("Monster", words[only][1])
 		Blanks.Things = before
-		assert(id == ({ Sandworm = "Shark", Cyclops = "Kaiju", HauntedHouse = "Ghost", Colossus = "Kaiju", Flytrap = "Statue", Hydra = "Kaiju", Jellyfish = "Octopus" } :: any)[only], `held back it is {id}`)
+		assert(id == ({ Sandworm = "Shark", Cyclops = "Kaiju", HauntedHouse = "Ghost", Colossus = "Kaiju", Flytrap = "Statue", Hydra = "Kaiju", Jellyfish = "Octopus", Centipede = "Spider", SkyWhale = "Kaiju", WalkingVolcano = "Kaiju" } :: any)[only], `held back it is {id}`)
 		return nil
 	end)
 	test("a new one knows nothing of the last, and without anybody there it does no harm", function()

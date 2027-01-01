@@ -79,6 +79,39 @@ local ALL = {
 			end
 		end
 	end },
+	Centipede = { open = "Away Knot Rest Run Trip", halls = "Away Knot Rest Run Trip", lure = function(it, one, tick)
+		for i, lace in if it.mind.mode == "Rest" and tick % 30 == 0 then it.mind.laces else {} do
+			if not lace.tied then
+				local at = it.load("Creatures/Huge/Centipede.luau").shoe(it.mind, lace.seg, lace.side)
+				it.at(one, at.x, at.z)
+				press(it, "Tie together", one)
+				return
+			end
+		end
+	end },
+	SkyWhale = { open = "Dizzy Sneeze Suck Swim", halls = "Away Dizzy Peek Sneeze Suck Swim", lure = function(it, one, tick)
+		if held(it, one) then
+			if tick > 700 and tick % 6 == 0 then
+				press(it, "Grind", one)
+			end
+		elseif it.mind.mouth then
+			it.at(one, it.mind.mouth.x, it.mind.mouth.z)
+		elseif tick % 60 == 0 and it.mind.x ^ 2 + it.mind.z ^ 2 > 50 ^ 2 then
+			it.at(one, it.mind.x, it.mind.z)
+		end
+	end },
+	WalkingVolcano = { open = "Daze Heave Nap Sit Walk", halls = "Away Daze Heave Lean Look Nap Sit", lure = function(it, one, tick)
+		local mind = it.mind
+		local side = mind.side
+		if side then
+			local off = math.sin(tick * 0.12) * 14
+			it.at(one, side.x - side.outX * 14 + side.outZ * off, side.z - side.outZ * 14 + side.outX * off)
+		elseif mind.mode == "Sit" or mind.mode == "Heave" or mind.mode == "Daze" then
+			it.at(one, mind.x + math.sin(tick * 0.07) * 26, mind.z + math.cos(tick * 0.07) * 26)
+		else
+			it.at(one, mind.x + 30, mind.z)
+		end
+	end },
 } :: { [string]: { open: string, halls: string, lure: (any, any, number) -> () } }
 return function(T: any)
 	for id, row in ALL do
@@ -113,6 +146,9 @@ return function(T: any)
 			end
 			here.services.MaterialService, here.services.Debris, here.services.Lighting = here.make("MaterialService"), here.make("Debris"), here.make("Lighting", "Lighting")
 			local Art = here.load(client .. "HugeArt.luau")
+			here.change(client .. "Controllers/HugeController.luau", function(source) -- it has to know everybody in the folder HugeBodies
+				return (string.gsub(source, 'for _, name in { "Colossus"[^}]*}', 'for _, name in { "Colossus", "Flytrap", "Hydra", "Jellyfish", "Centipede", "SkyWhale", "WalkingVolcano" }'))
+			end)
 			local Controller = here.load(client .. "Controllers/HugeController.luau")
 			Controller.Start()
 			it.begin()

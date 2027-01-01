@@ -1,7 +1,7 @@
 --!strict
 -- Whoever came after the first three huge ones, on the pretend server: what is done with a prompt or a jump, who may do it, whoever is
 -- held comes back, somebody leaves in the middle, the red pen takes it away, and the next contract starts clean.
-local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra", "Jellyfish" }
+local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra", "Jellyfish", "Centipede", "SkyWhale", "WalkingVolcano" }
 return function(T: any)
 	local check, clean, stage = T.check, T.clean, T.stage
 	local function prompt(it: any, name: string): any
@@ -345,6 +345,199 @@ return function(T: any)
 		check(name .. ": and it holds nobody", next(it.mind.riders) == nil)
 		it.Giant.Unload()
 		gone(it, name)
+		finish(it, name)
+	end
+
+	for _, place in { "Desert", "Backrooms" } do -- the giant centipede
+		local it = stage("Centipede", place)
+		local name = "centipede " .. place
+		local one, two = it.join(1, "One", it.V.new(0, 3, 24)), it.join(2, "Two", it.V.new(4, 3, 24))
+		it.begin()
+		it.state:SetAttribute("EndsAt", 9000)
+		local rules = it.load("Creatures/Huge/Centipede.luau")
+		local function solids(): number
+			local count = 0
+			for _, item in it.folder:GetChildren() do
+				count += if item.Name == "HugeLong" then 1 else 0
+			end
+			return count
+		end
+		local function to(mode: string, seconds: number): boolean
+			return until_(it, seconds, function()
+				return it.mind.mode == mode
+			end)
+		end
+		local function laces(): { any }
+			local list = {}
+			for _, item in T.part(it):GetDescendants() do
+				if item.ClassName == "ProximityPrompt" and item.Name == "Tie together" then
+					table.insert(list, item)
+				end
+			end
+			return list
+		end
+		it.step(1)
+		check(name .. ": nothing to tie yet", not laces()[1].Enabled)
+		check(name .. ": it comes to a rest", to("Rest", 90))
+		it.step(0.3)
+		check(`{name}: a wall, {solids()}`, solids() >= 4)
+		check(name .. ": every screen knows its way", type(T.part(it):GetAttribute("Trail")) == "string" and T.part(it):GetAttribute("Pace") == 0)
+		laces()[1].Triggered:Fire(two)
+		check(name .. ": not from the other end of the map", it.mind.ties == 0)
+		for i = 1, #it.mind.laces do
+			local lace = it.mind.laces[i]
+			local at = rules.shoe(it.mind, lace.seg, lace.side)
+			it.at(one, at.x, at.z)
+			local x, z = it.spot(one)
+			check(`{name}: the button is at the shoe, {i}`, laces()[i].Enabled and (laces()[i].Parent.WorldPosition - it.V.new(-x, 2, z)).Magnitude < 2)
+			laces()[i].Triggered:Fire(one)
+			laces()[i].Triggered:Fire(one)
+			it.step(0.5)
+		end
+		check(`{name}: it trips, {it.mind.ties}`, it.mind.mode == "Trip" and it.told[one].LongTied == 2)
+		check(name .. ": it lies there", to("Knot", 5))
+		it.step(0.3)
+		check(`{name}: loot and a trophy, {#it.spawned}`, #it.spawned == 4)
+		it.at(one, 0, 24)
+		check(name .. ": and up again", to("Run", 45))
+		it.step(0.2)
+		check(name .. ": nothing to bump into", solids() == 0)
+		-- Somebody who stands in it is not shut in and not moved
+		local seg = 6
+		check(name .. ": once more", to("Rest", 90))
+		it.Strike.Clear("Monster")
+		it.at(two, 0, 24)
+		check(name .. ": loot only once", #it.spawned == 4)
+		it.here.quit(two)
+		it.step(1)
+		local x, z = rules.piece(it.mind, seg)
+		it.at(one, x, z)
+		it.step(0.5)
+		local ox, oz = it.spot(one)
+		check(name .. ": nobody is moved", (ox - x) ^ 2 + (oz - z) ^ 2 < 1)
+		it.Giant.Unload()
+		gone(it, name)
+		finish(it, name)
+	end
+
+	for _, place in { "Desert", "Backrooms" } do -- the sky whale
+		local it = stage("SkyWhale", place)
+		local name = "whale " .. place
+		local one, two = it.join(1, "One", it.V.new(0, 3, 24)), it.join(2, "Two", it.V.new(4, 3, 24))
+		it.begin()
+		it.state:SetAttribute("EndsAt", 9000)
+		local function into(player: any): boolean -- they stand where it breathes in
+			return until_(it, 90, function()
+				return it.Huge.Holds(player)
+			end, function()
+				local mouth = it.mind.mouth
+				if mouth then
+					it.at(player, mouth.x, mouth.z)
+				elseif it.mind.x ^ 2 + it.mind.z ^ 2 > 60 ^ 2 then
+					it.at(player, it.mind.x, it.mind.z)
+				end
+			end)
+		end
+		check(name .. ": up through the swirl", into(one) and it.dropped[one])
+		prompt(it, "Grind").Triggered:Fire(one)
+		check(name .. ": not on the way up", it.mind.turns == 0)
+		it.step(2)
+		check(name .. ": it sits up there", one.Character.PrimaryPart.Position.Y > 30 and it.told[one].WhaleIn == 1)
+		prompt(it, "Grind").Triggered:Fire(two)
+		check(name .. ": nobody grinds from below", it.mind.turns == 0)
+		check(name .. ": what it ate", type(T.part(it):GetAttribute("Belly")) == "string")
+		prompt(it, "Get off").Triggered:Fire(one)
+		it.step(2.5)
+		clean(it, one, name .. ": down again")
+		check(name .. ": once more", into(one))
+		it.step(2)
+		for _ = 1, 3 do
+			prompt(it, "Grind").Triggered:Fire(one)
+			prompt(it, "Grind").Triggered:Fire(one)
+			it.step(0.6)
+		end
+		check(`{name}: it has to sneeze, {it.mind.mode}`, it.mind.mode == "Sneeze" and it.told[one].WhalePepper == 2)
+		it.step(3)
+		check(name .. ": out", it.mind.mode == "Dizzy" and not T.part(it):GetAttribute("Mouth"))
+		it.step(1.5)
+		clean(it, one, name .. ": sneezed out")
+		check(`{name}: loot and a trophy, {#it.spawned}`, #it.spawned == 4)
+		it.at(one, 0, 24)
+		it.step(38)
+		check(name .. ": again, and with a friend", into(one) and into(two))
+		check(name .. ": loot only once", #it.spawned == 4)
+		if it.Huge.Holds(one) then
+			check(name .. ": an armchair each", one:GetAttribute("HugeVine") ~= two:GetAttribute("HugeVine"))
+		end
+		it.here.quit(two)
+		it.step(0.3)
+		check(name .. ": one of them left", it.mind.riders[2] == nil)
+		it.Strike.Clear("Monster")
+		it.Giant.Leave()
+		clean(it, one, name .. ": crossed out")
+		gone(it, name)
+		check(name .. ": a new one", it.again().sneezes == 0)
+		it.step(10)
+		it.Giant.Unload()
+		gone(it, name .. " at the end")
+		finish(it, name)
+	end
+
+	for _, place in { "Desert", "Backrooms" } do -- the walking volcano
+		local it = stage("WalkingVolcano", place)
+		local name = "volcano " .. place
+		local one, two = it.join(1, "One", it.V.new(0, 3, 24)), it.join(2, "Two", it.V.new(4, 3, 24))
+		it.begin()
+		it.state:SetAttribute("EndsAt", 9000)
+		local function lava(): number
+			local count = 0
+			for _, item in it.folder:GetChildren() do
+				count += if item.Name == "Zone" and item:GetAttribute("Kind") == "Lava" then 1 else 0
+			end
+			return count
+		end
+		check(name .. ": its steps are lakes", until_(it, 60, function()
+			return lava() >= 2
+		end))
+		local turn = 0
+		local function run() -- round it, or to and fro before its nose
+			turn += 0.07
+			local side = it.mind.side
+			if side then
+				local off = math.sin(turn * 1.7) * 14
+				it.at(one, side.x - side.outX * 15 + side.outZ * off, side.z - side.outZ * 15 + side.outX * off)
+			elseif place == "Desert" then
+				it.at(one, it.mind.x + math.sin(turn) * 26, it.mind.z + math.cos(turn) * 26)
+			end
+		end
+		check(`{name}: dizzy, {it.mind.mode}`, until_(it, 240, function()
+			return it.mind.mode == "Daze"
+		end, run))
+		check(name .. ": whoever does it learns that it works", (it.told[one].PeakTurns or 0) >= 1 and not (it.told[two] and it.told[two].PeakTurns))
+		it.step(3)
+		check(`{name}: it sleeps, {it.mind.mode}`, it.mind.mode == "Nap")
+		check(`{name}: loot and a trophy, {#it.spawned}`, #it.spawned == 4)
+		it.step(20)
+		check(name .. ": everything has cooled down", lava() == 0)
+		it.at(one, 0, 24)
+		it.step(20)
+		check(name .. ": up again", it.mind.mode ~= "Nap")
+		until_(it, 60, function()
+			return lava() > 0
+		end)
+		check(name .. ": loot only once", #it.spawned == 4)
+		it.Strike.Clear("Target")
+		check(name .. ": its lava is its own", lava() > 0)
+		it.Strike.Clear("Monster")
+		check(name .. ": and goes with it", lava() == 0)
+		it.here.quit(two)
+		it.step(0.5)
+		it.Giant.Leave()
+		gone(it, name)
+		check(name .. ": a new one", it.again().naps == 0)
+		it.step(10)
+		it.Giant.Unload()
+		gone(it, name .. " at the end")
 		finish(it, name)
 	end
 

@@ -10,7 +10,7 @@ return function(theatre: any, more: any?): string
 		end
 	end
 	local base = "src/run/server/"
-	local GRABS = { Wormed = true, Vined = true }
+	local GRABS = { Wormed = true, Vined = true, Inhaled = true }
 	local function stage(id: string, place: string): any
 		local here = theatre(true)
 		local V, CF = here.Vector3, here.CFrame
