@@ -449,9 +449,12 @@ return function(tools: any): { [string]: any }
 			leaf.Transparency = if modelled then 1 else 0
 			leaf:SetAttribute("Mark", at.mark)
 			leaf:SetAttribute("Out", out)
-			local foot = CFrame.lookAlong(home.Position - Vector3.yAxis * 4.5, -out) -- its front looks out of the room
+			local foot = CFrame.lookAlong(home.Position - Vector3.yAxis * 4.5, -out) * CFrame.new(0, 0, Airport.Gate.out) -- its front looks out of the room, and the portal stands in front of the wall
 			if ShopDress.Has("GateDoor") then
 				ShopDress.Put(state.mark, "GateDoor", foot, nil, true)
+				for _, box in { { 5.2, 1.7, 0.95, 3.4, 3.4, 1.1 }, { -5.2, 1.5, 1.15, 2.8, 3, 0.3 } } do -- the clerk's desk and the rail, beside the way through
+					part(state.mark, "GateDesk", Vector3.new(box[4], box[5], box[6]), foot * CFrame.new(box[1], box[2], box[3]), NAVY, true).Transparency = 1
+				end
 			end
 			local lit = ShopDress.Has("GateLamp")
 			for _, lamp in if lit then ShopDress.Parts(state.mark, "GateLamp", foot * CFrame.new(Airport.Gate.lamp)) else {} do
@@ -681,6 +684,23 @@ return function(tools: any): { [string]: any }
 				for i, link in Belts.arches(plan, now.seed) do
 					table.insert(state.arches, { link = link, home = now.map.arches(link, i), rang = -100, count = 0, down = false })
 				end
+				for i, thing in plan.things do -- and those that stand in security, one by one. The way round them is part of the joke
+					local home = if thing.kind == "MetalArch" then now.map.homes[i] else nil
+					if home then
+						local alongX = thing.w > thing.d
+						local arch: Arch = { link = { x = thing.x, z = thing.z, along = if alongX then "X" else "Z", width = 7 }, home = home, rang = -100, count = 0, down = false }
+						home:SetAttribute("At", ground(now, thing.x, thing.z, 6.1))
+						home:SetAttribute("Axis", (ground(now, thing.x + (if alongX then 1 else 0), thing.z + (if alongX then 0 else 1)) - ground(now, thing.x, thing.z)).Unit)
+						if ShopDress.Has("ArchLamp") then
+							ShopDress.Put(home, "ArchLamp", now.map.place(Vector3.new(thing.x, -0.1, thing.z)) * CFrame.Angles(0, thing.turn or 0, 0) * CFrame.new(0, 10, 0), nil, true)
+						end
+						CollectionService:AddTag(home, "AirportArch")
+						table.insert(state.connections, home:GetAttributeChangedSignal("Broken"):Connect(function()
+							arch.down = true -- in pieces, and silent
+						end))
+						table.insert(state.arches, arch)
+					end
+				end
 				for i, thing in plan.things do
 					local home = if thing.kind == "FlapBoard" then now.map.homes[i] else nil
 					if home then
@@ -702,6 +722,9 @@ return function(tools: any): { [string]: any }
 					pilot(now, state)
 				end
 				speed(now, state)
+				local lines = Instance.new("StringValue") -- for the luggage that every screen lets ride along for itself
+				lines.Name, lines.Value, lines.Parent = "Net", HttpService:JSONEncode(Airport.lines(plan.belts)), mark
+				mark:SetAttribute("Base", now.map.place(Vector3.zero))
 				CollectionService:AddTag(mark, "Airport")
 				table.insert(state.connections, Players.PlayerRemoving:Connect(function(player)
 					state.pressed[player], state.went[player] = nil, nil

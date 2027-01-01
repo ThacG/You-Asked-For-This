@@ -14,6 +14,7 @@ export type Style = {
 	puddles: number?, soft: boolean?, wobble: boolean?, -- soft: carpet. wobble: shift the pictures, so nobody sees the same stain in every room
 	panels: number?, off: string?, -- panels: how many of the lamps beside the one that counts still glow, as light on the ceiling only. off: the colour of a dead one
 	brass: boolean?, full: number?, -- brass: one small lamp in a brass ring instead of four panels. full: the share of long walls with something on them
+	hung: number?, -- one lamp with a dark shade for every 40 studs, this far under the ceiling. It lights a pool on the floor and leaves the corners dark
 	stone: string?, matt: boolean?, -- stone: posts and a cornice round wide openings, in this colour. matt: walls that lamps leave no white spots on
 	rock: boolean?, -- a cave: terrain grows over the walls, see Rock
 	tops: { string }?, -- outdoors: no ceiling, the lamps hang on wires, and these models stand on the walls
@@ -85,9 +86,9 @@ Styles.List = {
 	},
 	Airport = {
 		mood = "Airport", high = 17, open = { Wide = 13, Door = 9 }, names = true,
-		stone = "C9C3B8", matt = true,
-		wall = { art = "PlaceSurfaceHospitalWall", wide = 17, color = "B9B4AA" }, floor = { art = "PlaceSurfaceMuseumFloor", wide = 16, high = 16, color = "BDB6AA" }, ceiling = { art = "PlaceSurfaceMansionCeiling", wide = 20, high = 20, color = "77777A" },
-		edge = "8B8F96", trim = "2F4A6B", glow = "FFDDA8", lamp = Vector3.new(6, 0.4, 2), full = 0.8, exit = "ARRIVALS", map = "ALL FLIGHTS LATE",
+		stone = "8E887E", matt = true, hung = 4.5,
+		wall = { art = "PlaceSurfaceAirportWall", wide = 17, color = "8F887C", older = { art = "PlaceSurfacePrisonWall", wide = 15, color = "8F887C" } }, floor = { art = "PlaceSurfaceAirportFloor", wide = 16, high = 16, color = "A39A8C", older = { art = "PlaceSurfaceMuseumFloor", wide = 16, high = 16, color = "A39A8C" } }, ceiling = { art = "PlaceSurfaceAirportCeiling", wide = 20, high = 20, color = "55545A", older = { art = "ShopSurfaceConcrete", wide = 24, high = 24, color = "55545A" } },
+		edge = "857F76", trim = "3A3F45", glow = "FFC98A", lamp = Vector3.new(1.7, 0.6, 1.7), full = 0.8, exit = "ARRIVALS", map = "ALL FLIGHTS LATE",
 		hang = { "WallClock", "WallNotice", "WallClock", "WallNotice" }, at = { WallClock = 9, WallNotice = 6 },
 	},
 	Circus = {

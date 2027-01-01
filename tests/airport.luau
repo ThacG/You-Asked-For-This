@@ -293,6 +293,7 @@ return function(maze: any, Storeys: any, theatre: any): string
 		player.Character:PivotTo(CF.new(-x, 3, z))
 	end
 
+	local secure = 0
 	for round = 1, 3 do -- the last one is flat and has the models
 		modelled = round == 3
 		put = {}
@@ -302,6 +303,15 @@ return function(maze: any, Storeys: any, theatre: any): string
 		local homes = {}
 		for i, thing in plan.things do
 			homes[i] = here.make("Folder", thing.kind, folder)
+		end
+		if round == 3 then
+			local home = here.make("Folder", "Hall", folder)
+			Hall.Build(home, plan.rooms[plan.belts.hall].box, 17, tools, {})
+			local lamps = 0
+			for _, part in home:GetChildren() do
+				lamps += if part.Name == "Lamp" and part:FindFirstChildOfClass("SurfaceLight") then 1 else 0
+			end
+			check("four pools of light round the tower", lamps == 4)
 		end
 		local belts = Hall.Belts(folder, plan.belts, 18, tools, { edge = nil })
 		local theNet = plan.belts
@@ -362,6 +372,37 @@ return function(maze: any, Storeys: any, theatre: any): string
 			check("hunters cannot plan through a gate", walls[gate.rect] == true)
 		end
 		check("things lie higher on a belt", Creatures.Ground(theNet.x, theNet.z + Belts.Ring.mid) == Belts.High and Creatures.Ground(0, 10) == 0)
+
+		-- The arches that stand in security ring like those in the doorways.
+		local stand = 0
+		for i, thing in plan.things do
+			if thing.kind == "MetalArch" then
+				stand += 1
+				check("an arch in security is one of them", homes[i]:HasTag("AirportArch") and math.abs(homes[i]:GetAttribute("Axis").Magnitude - 1) < 0.01 and homes[i]:GetAttribute("At") ~= nil)
+			end
+		end
+		secure += stand
+
+		-- Luggage that only rides along on the screens.
+		local traffic = Airport.traffic(Airport.lines(theNet), 12, Random.new(round))
+		local gone, close = 0, 0
+		for step = 1, 3000 do
+			local back = if step > 1500 then -1 else 1
+			Airport.ride(traffic, 0.05, back, function()
+				return true
+			end)
+			for i, load in traffic.rides do
+				gone += if load.gone then 1 else 0
+				check("it stays on the rubber", load.gone or Belts.near(theNet, load.x, load.z, 1))
+				for j = i + 1, 12 do
+					local other = traffic.rides[j]
+					close += if not load.gone and not other.gone and (load.x - other.x) ^ 2 + (load.z - other.z) ^ 2 < 2 ^ 2 then 1 else 0
+				end
+			end
+		end
+		check("some of it arrives", gone > 0)
+		check("hardly ever one in the other", close < 3000 * 12 * 0.05, `{close}`)
+		check("the screens get the lines", mark:FindFirstChild("Net") ~= nil and mark:GetAttribute("Base") ~= nil)
 
 		-- Before the doors open nothing moves.
 		local anvil = Ledger.add(ledger, PLAIN, 10)
@@ -624,6 +665,7 @@ return function(maze: any, Storeys: any, theatre: any): string
 		act.unload(now)
 		here.quit(late)
 	end
+	check("arches stand in security", secure >= 2)
 	check(`no errors: {here.errors[1] or ""}`, #here.errors == 0)
 
 	local list = {}

@@ -400,9 +400,10 @@ local function storey(plan: any, theme: any, random: Random, hostIndex: number, 
 				bx = outX + spot.dx * Storeys.Gate + math.abs(spot.dz) * off, bz = outZ + spot.dz * Storeys.Gate + math.abs(spot.dx) * off + (index - hostIndex) * Storeys.Shift,
 			})
 		end
-		-- Nothing stands in front of it.
+		-- Nothing stands in front of it. Rooms full of rows, as in the airport, need more room to turn.
+		local deep = if plan.belts then 24 else 14
 		for t = #new.things, 1, -1 do
-			if overlap(new.things[t], inX - spot.dx * 7, inZ - spot.dz * 7, if alongX then Storeys.Wide + 1 else 14, if alongX then 14 else Storeys.Wide + 1) then
+			if overlap(new.things[t], inX - spot.dx * deep / 2, inZ - spot.dz * deep / 2, if alongX then Storeys.Wide + 1 else deep, if alongX then deep else Storeys.Wide + 1) then
 				table.remove(new.things, t)
 			end
 		end

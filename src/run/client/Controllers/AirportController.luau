@@ -1,8 +1,9 @@
 --!strict
 -- What the airport looks like: rubber that runs, curtains that swing, the lever, the red lamps, the flap board and the pictures on the
--- gates, arches that ring and fall over, rain on the glass, the suitcase that ticks and the late pilot. Only looks and sounds, and the
+-- gates, arches that ring and fall over, rain on the glass, the suitcase that rings, luggage that rides along and the late pilot. Only looks and sounds, and the
 -- speed of the belts for this player's own body. What is open, what moves and what rings is the server's, see AirportActs.
 local CollectionService = game:GetService("CollectionService")
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -12,6 +13,7 @@ local Client = script.Parent.Parent
 local Airport = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Airport"))
 local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
 local Belts = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Belts"))
+local Obey = require(Client:WaitForChild("Obey"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -26,6 +28,8 @@ local REPEAT = 4 -- studs of belt in one picture
 -- On the models the picture lies along their own coordinates, so one tile is one picture of the mesh. Look at this once in Studio: if
 -- the picture is too small or runs against the belt, these two numbers are the only ones to change.
 local MESH_TILE, MESH_WAY = 1, 1
+local FLAPS, BLACK, MINT = Color3.fromHex("1B1C1E"), Color3.fromHex("08090A"), Color3.fromHex("77E6B6")
+local CASES = { Color3.fromHex("8C3B2E"), Color3.fromHex("36597A"), Color3.fromHex("9A7646"), Color3.fromHex("4D6B48") } -- while BeltCase1 to 4 have no model
 
 local AirportController = {}
 
@@ -47,6 +51,11 @@ local boards: { { frame: Frame, shown: string? } } = {}
 local looks: { Props.Prop } = {}
 local drops: { { part: BasePart, pane: BasePart, along: number, y: number, speed: number } } = {}
 local case: BasePart?
+local caseLook: Props.Prop?
+local traffic: Airport.Traffic? -- luggage that only rides along for the looks, every screen has its own
+local base: CFrame? -- where the middle of the map space is
+local cases: { { look: Props.Prop, face: Vector3 } } = {}
+local checked = 0 -- when the graphics level was last asked for
 local pilot: BasePart?
 local ticks, snores, blink, run = 0, 0, false, 0
 
@@ -59,12 +68,12 @@ local function follow(signal: RBXScriptSignal, act: (...any) -> ())
 	table.insert(links, signal:Connect(act))
 end
 
-local function picture(on: GuiObject, name: string?)
+local function picture(on: GuiObject, name: string?, color: Color3?)
 	on:ClearAllChildren()
 	for _, one in if name then Airport.Pictures[name] or {} else {} do
 		local shape = Instance.new("Frame")
 		shape.AnchorPoint, shape.Position, shape.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(one[1], one[2]), UDim2.fromScale(one[3], one[4])
-		shape.BackgroundColor3, shape.BorderSizePixel, shape.Rotation, shape.Parent = GOLD, 0, one[6], on
+		shape.BackgroundColor3, shape.BorderSizePixel, shape.Rotation, shape.Parent = color or GOLD, 0, one[6], on
 		if one[5] == 1 then
 			local round = Instance.new("UICorner")
 			round.CornerRadius, round.Parent = UDim.new(1, 0), shape
@@ -219,7 +228,7 @@ local function gate(part: Instance)
 	local modelled = Props.has("GateLeaf")
 	if modelled then -- two wings that swing, both the same model
 		local wing: Wing = { looks = { Props.make("GateLeaf", 1, NAVY), Props.make("GateLeaf", 1, NAVY) }, part = part, angle = if part:GetAttribute("Open") then OPENED else 0,
-			foot = CFrame.lookAlong(shut.Position - Vector3.yAxis * 4.5, -(part:GetAttribute("Out") :: Vector3)) }
+			foot = CFrame.lookAlong(shut.Position - Vector3.yAxis * 4.5, -(part:GetAttribute("Out") :: Vector3)) * CFrame.new(0, 0, Airport.Gate.out) }
 		table.move(wing.looks, 1, 2, #looks + 1, looks)
 		table.insert(wings, wing)
 		swing(wing)
@@ -229,11 +238,25 @@ local function gate(part: Instance)
 	end
 	-- And once more above the door, where it stays while the leaf is away.
 	local out = part:GetAttribute("Out") :: Vector3
+	local name = part:GetAttribute("Mark") :: string
 	local sign = keep(Instance.new("Part"))
-	sign.Size, sign.Color, sign.Anchored, sign.CanCollide, sign.CanQuery, sign.CastShadow = if modelled then Vector3.new(1.8, 1.8, 0.05) else Vector3.new(3.4, 3.4, 0.2), INK, true, false, false, false
-	sign.CFrame = CFrame.lookAlong(shut.Position + (if modelled then Vector3.yAxis * (Airport.Gate.field.Y - 4.5) + out * Airport.Gate.field.Z else Vector3.yAxis * 7 + out * 0.9), out) -- the dark field over the door
+	sign.Size, sign.Color, sign.Anchored, sign.CanCollide, sign.CanQuery, sign.CastShadow = if modelled then Vector3.new(8, 1.8, 0.05) else Vector3.new(8, 3.4, 0.2), INK, true, false, false, false
+	sign.CFrame = CFrame.lookAlong(shut.Position + (if modelled then Vector3.yAxis * (Airport.Gate.field.Y - 4.5) + out * (Airport.Gate.out + Airport.Gate.field.Z) else Vector3.yAxis * 7 + out * 0.9), out) -- the dark field over the door
 	sign.Parent = workspace
-	picture(panel(sign, Enum.NormalId.Front, 0.9, 0.5), part:GetAttribute("Mark") :: string)
+	local field = panel(sign, Enum.NormalId.Front, 0.86, 0.5)
+	local edge = Instance.new("Frame") -- a line of light round the whole plate
+	edge.AnchorPoint, edge.Position, edge.Size, edge.BackgroundTransparency = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), UDim2.new(1, -12, 1, -12), 1
+	local line = Instance.new("UIStroke")
+	line.Thickness, line.Color, line.Parent = 4, MINT, edge
+	edge.Parent = (field.Parent :: Instance).Parent
+	local shine = Instance.new("PointLight")
+	shine.Color, shine.Range, shine.Brightness, shine.Shadows, shine.Parent = MINT, 14, 1.2, false, sign
+	local function glow()
+		local open = part:GetAttribute("Open") == true
+		picture(field, name, if open then MINT else nil)
+		line.Enabled, shine.Enabled = open, open
+	end
+	glow()
 	local function stand(first: boolean)
 		local open = part:GetAttribute("Open") == true
 		local goal = shut + Vector3.yAxis * (if open then 8.6 else 0) -- up into the wall, so that nothing swings at anybody
@@ -252,6 +275,7 @@ local function gate(part: Instance)
 		stand(true)
 	end
 	follow(part:GetAttributeChangedSignal("Open"), function()
+		glow()
 		stand(false)
 	end)
 end
@@ -285,11 +309,31 @@ local function board(home: Instance)
 	if not at or not face then
 		return
 	end
+	-- Two flaps wide and four high, flat on the left end of the model's own rows. The others stay as they are.
+	local shape = Airport.Flaps
 	local sheet = keep(Instance.new("Part"))
-	sheet.Size, sheet.Color, sheet.Anchored, sheet.CanCollide, sheet.CanQuery, sheet.CastShadow = Vector3.new(24, 8, 0.2), INK, true, false, false, false
-	sheet.CFrame = CFrame.lookAlong(at + Vector3.yAxis * 7.6 + face * 1.4, face)
+	sheet.Size, sheet.Color, sheet.Anchored, sheet.CanCollide, sheet.CanQuery, sheet.CastShadow = Vector3.new(shape.wide, shape.high, 0.04), BLACK, true, false, false, false
+	sheet.CFrame = CFrame.lookAlong(at, -face) * CFrame.new(shape.x, shape.y, if Props.has("FlapBoard") then shape.out else shape.plain) * CFrame.Angles(0, math.pi, 0)
 	sheet.Parent = workspace
-	local one = { frame = panel(sheet, Enum.NormalId.Front, 0.9, 0.5), shown = nil :: string? }
+	local one = { frame = panel(sheet, Enum.NormalId.Front, 0.92, 0.5), shown = nil :: string? }
+	local plate = one.frame.Parent :: Frame
+	local gui = plate.Parent :: SurfaceGui
+	plate.BackgroundTransparency, plate.ZIndex = 1, 2
+	for column = 0, 1 do
+		for row = 0, 7 do -- two halves each
+			local leaf = Instance.new("Frame")
+			leaf.Position, leaf.Size = UDim2.new(column / 2, 3, row / 8, if row % 2 == 0 then 4 else 1), UDim2.new(1 / 2, -6, 1 / 8, -5)
+			leaf.BackgroundColor3, leaf.BorderSizePixel, leaf.ZIndex, leaf.Parent = FLAPS, 0, 1, gui
+			if column == 0 then -- the gap goes through the picture too, because the picture is painted on the flaps
+				local gap = Instance.new("Frame")
+				gap.AnchorPoint, gap.Position, gap.Size = Vector2.new(0, 0.5), UDim2.fromScale(0, row / 8), UDim2.new(1, 0, 0, if row % 2 == 0 then 5 else 2)
+				gap.BackgroundColor3, gap.BorderSizePixel, gap.ZIndex, gap.Parent = BLACK, 0, 3, gui
+			end
+		end
+	end
+	local seam = Instance.new("Frame")
+	seam.AnchorPoint, seam.Position, seam.Size = Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0), UDim2.new(0, 4, 1, 0)
+	seam.BackgroundColor3, seam.BorderSizePixel, seam.ZIndex, seam.Parent = BLACK, 0, 3, gui
 	table.insert(boards, one)
 	flap(one)
 	local function fell()
@@ -370,6 +414,10 @@ local TAGS = {
 	AirportCase = function(part: Instance)
 		if part:IsA("BasePart") and map and part:IsDescendantOf(map) then
 			case = part
+			if Props.has("RingingCase") then
+				caseLook = Props.make("RingingCase", 1, RED)
+				part.LocalTransparencyModifier = 1
+			end
 		end
 	end,
 	AirportPilot = function(part: Instance)
@@ -386,7 +434,14 @@ local TAGS = {
 } :: { [string]: (Instance) -> () }
 
 local function leave()
-	map, mark, case, pilot = nil, nil, nil, nil
+	map, mark, case, pilot, traffic, base = nil, nil, nil, nil, nil, nil
+	if caseLook then
+		Props.drop(caseLook)
+		caseLook = nil
+	end
+	for _, one in cases do
+		Props.drop(one.look)
+	end
 	for _, link in links do
 		link:Disconnect()
 	end
@@ -396,8 +451,54 @@ local function leave()
 	for _, look in looks do
 		Props.drop(look)
 	end
-	for _, list in { links, made, looks, rubber, runners, wings, strips, warnings, lamps, boards, drops } :: { any } do
+	for _, list in { links, made, looks, rubber, runners, wings, strips, warnings, lamps, boards, drops, cases } :: { any } do
 		table.clear(list)
+	end
+end
+
+-- A case as it lies on the belt: three studs wide, two deep, its middle on the rubber.
+local function plainCase(color: Color3): Props.Prop
+	local pieces = { { part = Props.plain(Vector3.new(3, 1.2, 2), color), at = CFrame.new(0, 0.6, 0) } }
+	for _, side in { -0.85, 0.85 } do
+		table.insert(pieces, { part = Props.plain(Vector3.new(0.3, 1.26, 2.06), color:Lerp(INK, 0.6)), at = CFrame.new(side, 0.6, 0) })
+	end
+	table.insert(pieces, { part = Props.plain(Vector3.new(0.8, 0.2, 0.2), INK), at = CFrame.new(0, 0.7, 1.1) })
+	return { pieces = pieces, scale = 1 }
+end
+
+-- On the lowest graphics level nothing rides along.
+local function luggage()
+	checked = os.clock()
+	local look = Obey.look()
+	local want = if traffic and look.extras then math.min(#traffic.rides, if look.mirror then 12 else 8) else 0
+	while #cases > want do
+		Props.drop((table.remove(cases) :: any).look)
+	end
+	while #cases < want do
+		local kind = #cases % #CASES + 1
+		table.insert(cases, { look = if Props.has(`BeltCase{kind}`) then Props.make(`BeltCase{kind}`, 1, CASES[kind]) else plainCase(CASES[kind]), face = Vector3.zero })
+	end
+end
+
+local function ride(dt: number)
+	if os.clock() - checked > 1 then
+		luggage()
+	end
+	if not traffic or not base or #cases == 0 then
+		return
+	end
+	Airport.ride(traffic, math.min(dt, 0.25), back(), runs)
+	for i, one in cases do
+		local at = traffic.rides[i]
+		local way = (base :: CFrame):VectorToWorldSpace(Vector3.new(-at.dx, 0, at.dz))
+		local face = one.face + way * math.min(1, dt * 6)
+		one.face = if one.face.Magnitude < 0.5 or face.Magnitude < 0.1 then way else face.Unit
+		if one.face.Magnitude > 0.5 then
+			Props.put(one.look, CFrame.lookAlong((base :: CFrame) * Vector3.new(-at.x, Belts.High - 0.05, at.z), one.face) * CFrame.Angles(0, at.turn, 0))
+		end
+		for _, piece in one.look.pieces do
+			piece.part.LocalTransparencyModifier = 1 - at.seen
+		end
 	end
 end
 
@@ -406,6 +507,14 @@ local function begin(folder: Instance) -- the server's folder is there, and with
 		return
 	end
 	mark = folder
+	task.spawn(function()
+		local net = folder:WaitForChild("Net", 20)
+		if net and mark == folder then
+			base = folder:GetAttribute("Base") :: CFrame
+			traffic = Airport.traffic(HttpService:JSONDecode((net :: StringValue).Value), 12, Random.new())
+			luggage()
+		end
+	end)
 	for tag, take in TAGS do
 		follow(CollectionService:GetInstanceAddedSignal(tag), take)
 		for _, item in CollectionService:GetTagged(tag) do
@@ -496,11 +605,18 @@ local function frame(dt: number)
 			table.insert(bodies, root)
 		end
 	end
+	ride(dt)
 	for _, one in strips do
 		if (one.home.Position - eye).Magnitude > NEAR then
 			continue
 		end
 		local goal = if calm then 0 else math.sin(now * 1.7 + one.phase) * 0.05
+		for _, item in cases do
+			local off = item.look.pieces[1].part.Position - one.home.Position
+			if off.Magnitude < 6.5 and math.abs(off:Dot(one.out)) < 3 then
+				goal = (if item.face:Dot(one.out) >= 0 then 1 else -1) * (3 - math.abs(off:Dot(one.out))) * 0.25
+			end
+		end
 		for _, root in bodies do
 			local off = root.Position - one.home.Position
 			if math.abs(off.Y) < 7 and off.Magnitude < 5.5 then
@@ -520,6 +636,9 @@ local function frame(dt: number)
 		end
 		local size = one.pane.Size
 		one.part.CFrame = one.pane.CFrame * CFrame.new(-0.25, (one.y - 0.5) * (size.Y - 1), one.along * size.Z)
+	end
+	if caseLook and case and case.Parent then
+		Props.put(caseLook, if case:GetAttribute("Stopped") then nil else case.CFrame * CFrame.new(0, -case.Size.Y / 2, 0))
 	end
 	if case and case.Parent and not case:GetAttribute("Stopped") and now >= ticks then
 		ticks = now + 1

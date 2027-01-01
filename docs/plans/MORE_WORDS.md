@@ -417,7 +417,7 @@ The [picture](../../assets/previews/Concept_Airport_A.png) and the [models](../.
 
 **Breaking:** the flap board falls when something big hits its wall, the arches can be knocked over and then stay silent.
 
-**Finds:** the suitcase that ticks (12%): it goes round on the carousel, hold E for 2 seconds and it turns out to be an alarm clock inside a treasure. The pilot who overslept (6%): a cap and a snore in the last row of the lounge. Lay something to eat or any glowing thing beside them, and they announce over the loudspeaker where the most valuable thing is.
+**Finds:** the suitcase that rings (12%): it goes round on the carousel, hold E for 2 seconds and it turns out to be an alarm clock inside a treasure. The pilot who overslept (6%): a cap and a snore in the last row of the lounge. Lay something to eat or any glowing thing beside them, and they announce over the loudspeaker where the most valuable thing is.
 
 **Treasure catch:** it is checked luggage. Put down anywhere on a floor, it rolls slowly to the nearest belt.
 
@@ -451,6 +451,22 @@ Width, depth and height in studs. Names in the order of the sheet.
 | SweetsCabinet | 12 x 4 x 10 | 3,000 | Sweets, teddies and perfume, no bottles to drink |
 | RopePosts | 9 x 1.5 x 4.5 | 800 | |
 | ControlDesk | 13 x 7 x 7 | 3,000 | Lever is a piece of its own |
+
+**Small things on the belts, and the items.** The names below are the ones the code looks for. Until a model is there, a plain shape of the same size stands in. The front is where the handle or the writing is.
+
+| Model | Width, depth, height | Limit | Pivot and remarks |
+| --- | --- | ---: | --- |
+| BeltCase1 | 3 x 2 x 1.2 | 400 | Middle of the underside, lying flat, handle to the front. Red leather with straps |
+| BeltCase2 | 3 x 2 x 1.2 | 400 | The same. Blue, metal corners |
+| BeltCase3 | 3 x 2 x 1.2 | 400 | The same. Tan, with blank stickers |
+| BeltCase4 | 3 x 2 x 1.2 | 400 | The same. Green, soft travel bag |
+| RingingCase | 3 x 2 x 2 | 1,500 | Middle of the underside. Open, a big alarm clock with two bells looks out to the front. Goes with the airport models, no collision, one piece that does not move by itself |
+| AirportRoll | 1.4 x 1.4 x 0.6 | 800 | Neck pillow. Items have their pivot in the middle of their box and go with the loot |
+| AirportLoud | 1.3 x 0.6 x 1.5 | 800 | Gate gong, looks to the front |
+| AirportGlow | 1 x 1 x 1.1 | 800 | Runway lamp, its blue glass is a Glow surface |
+| AirportHeavy | 2.6 x 1.7 x 1.8 | 1,500 | Overweight trunk, bulging |
+| AirportFragile | 1.2 x 1.2 x 1.4 | 1,500 | Snow globe with a little plane inside |
+| AirportTreasure | 1.7 x 0.15 x 0.9 | 800 | First class ticket, gold, upright and looking to the front. No words, only a picture of a plane |
 
 ## Jungle in detail
 

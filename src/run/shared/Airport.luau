@@ -12,7 +12,8 @@ Airport.Arch = { wide = 9, deep = 3, high = 11, way = 6.4 }
 Airport.Plane = { far = 46, turn = 0.5 } -- how far behind the glass its middle is
 Airport.Pane = { from = 2, to = 13 } -- the glass, over the floor
 Airport.Lever = { aside = 5.1, high = 4.62, deep = -0.6 } -- where the lever is on the model of the desk
-Airport.Gate = { hinge = 3, deep = -0.5, lamp = Vector3.new(0, 8.95, 0.62), field = Vector3.new(0, 10.55, 0.52) } -- on the model of the gate, from the middle of its foot
+Airport.Flaps = { x = -9, y = 4.8, out = 0.9, plain = 1.14, wide = 5.9, high = 7.7 } -- the field for the picture on the model of the board: two of its eight columns, all four rows. plain: in front of the block that stands in
+Airport.Gate = { out = 0.75, hinge = 3, deep = -0.5, lamp = Vector3.new(0, 8.95, 0.62), field = Vector3.new(0, 10.55, 0.52) } -- on the model of the gate, from the middle of its foot. out: how far the model stands out of the wall, so that its portal shows
 Airport.Case = 2 -- seconds to hold the suitcase that ticks
 
 local STAIRS = 390 -- further along Z begins the next storey, see Storeys
@@ -141,6 +142,98 @@ function Airport.roll(net: Belts.Net, layout: any, nexts: { [number]: number }, 
 		return x, z
 	end
 	return x + (gx - x) / far * go, z + (gz - z) / far * go
+end
+
+-- Where the name of a room hangs beside its doorway: on the side it would like, on the other one if a curtain has its frame there, and with
+-- curtains on both sides in the middle, which is above.
+function Airport.beside(net: Belts.Net, link: any, side: number): number
+	for _, try in { side, -side } do
+		local free = true
+		for _, hole in net.holes do
+			local along, off = hole.x - link.x, hole.z - link.z
+			if link.along ~= "X" then
+				along, off = off, along
+			end
+			free = free and not (hole.along == link.along and math.abs(off) < 2 and math.abs(along - try) < Airport.Hatch.wide / 2 + 3)
+		end
+		if free then
+			return try
+		end
+	end
+	return 0
+end
+
+-- Luggage that only rides along for the looks -----------------------------------------------------------------------
+-- Clients move it with the same rules as everything else. Nobody can take it, bump into it or trip over it.
+
+-- dx, dz: where it goes. turn: how it lies. seen: 0 to 1, it fades in where a belt begins and out where one ends.
+export type Load = { x: number, z: number, asked: boolean?, dx: number, dz: number, turn: number, seen: number, gone: boolean? }
+export type Traffic = { net: Belts.Net, rides: { Load }, random: Random }
+local APART = 3.8 -- studs from one to the next
+
+-- The part of a net that belts need to run.
+function Airport.lines(net: Belts.Net): any
+	return { x = net.x, z = net.z, out = net.out, pieces = net.pieces, belts = net.belts }
+end
+
+local function enter(traffic: Traffic, load: Load, back: number)
+	local net, random = traffic.net, traffic.random
+	local starts = {}
+	for _, belt in net.belts do
+		if (belt.to == "CheckIn") == (back < 0) then -- run backwards, everything comes from the check-in
+			table.insert(starts, belt)
+		end
+	end
+	local path = starts[random:NextInteger(1, #starts)].path
+	local a, b = path[if back < 0 then #path else 1], path[if back < 0 then #path - 1 else 2]
+	load.x, load.z = a.x + math.sign(b.x - a.x) * 1.5, a.z + math.sign(b.z - a.z) * 1.5
+	load.dx, load.dz, load.asked, load.gone, load.seen = math.sign(b.x - a.x), math.sign(b.z - a.z), nil, nil, 0
+end
+
+function Airport.traffic(net: Belts.Net, count: number, random: Random): Traffic
+	local traffic: Traffic = { net = net, rides = {}, random = random }
+	for i = 1, count do -- spread over everything that runs
+		local piece = net.pieces[random:NextInteger(1, #net.pieces)]
+		local angle = random:NextNumber(0, 2 * math.pi)
+		local load: Load = { x = piece.x, z = piece.z, dx = piece.dx, dz = piece.dz, turn = random:NextNumber(-0.35, 0.35) + math.pi / 2 * random:NextInteger(0, 3), seen = 1 }
+		if i % 3 == 0 or piece.kind ~= "Straight" then -- a third goes round on the carousel
+			load.x, load.z, load.dx, load.dz = net.x + math.cos(angle) * Belts.Ring.mid, net.z + math.sin(angle) * Belts.Ring.mid, -math.sin(angle), math.cos(angle)
+		end
+		table.insert(traffic.rides, load)
+	end
+	return traffic
+end
+
+-- One step of all of it. Whoever would run into the next one waits for it, so nothing lies inside anything for long.
+function Airport.ride(traffic: Traffic, dt: number, back: number, moving: (number) -> boolean)
+	local net, rides = traffic.net, traffic.rides
+	local function dice(): number
+		return traffic.random:NextNumber()
+	end
+	for i, load in rides do
+		if load.gone then
+			load.seen = math.max(0, load.seen - dt * 3)
+			if load.seen == 0 then
+				enter(traffic, load, back)
+			end
+			continue
+		end
+		load.seen = math.min(1, load.seen + dt * 3)
+		local dx, dz = Belts.way(net, load.x, load.z, back)
+		if dx and dz then
+			load.dx, load.dz = dx, dz
+		end
+		local waits = false
+		for j, other in rides do
+			local x, z = other.x - load.x, other.z - load.z
+			if i ~= j and not other.gone and x * x + z * z < APART * APART and x * load.dx + z * load.dz >= 0 then
+				waits = waits or i > j or x * other.dx + z * other.dz > 0 -- both see the other one ahead: the first goes first
+			end
+		end
+		if not waits and not Belts.step(net, load, dt, back, moving, dice) then
+			load.gone = true
+		end
+	end
 end
 
 -- The four pictures of the gates, as boxes and circles on a square of 1 by 1: { x, y, w, h, round, turn }. Shapes, so that nobody needs

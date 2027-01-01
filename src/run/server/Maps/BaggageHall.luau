@@ -19,7 +19,17 @@ local HATCH = Vector3.new(1, 1.2, 1) -- the frame is pulled up, so that somebody
 local CURTAIN = 9.4 -- where the strips begin, over the floor
 local TOP = Belts.High - 0.1 -- the floor lies at -0.1
 
--- The walls above the ordinary ones, a ceiling, and eight lamps.
+-- A dark shade over a lamp, and the rod it hangs on. lamp: the middle of the bulb.
+function BaggageHall.Shade(home: Instance, lamp: Vector3, roof: number, block: any, color: Color3)
+	for _, one in { { 3.6, 0.3, 0.42 }, { 2.4, 0.5, 0.8 }, { 1, 0.7, 1.35 } } do -- wide, high, over the bulb
+		local part = block(home, "LampCap", Vector3.new(one[2], one[1], one[1]), lamp + Vector3.yAxis * one[3], color, { Material = Enum.Material.Metal, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Shape = Enum.PartType.Cylinder })
+		part.CFrame *= CFrame.Angles(0, 0, math.pi / 2)
+	end
+	local long = roof - lamp.Y - 1.6
+	block(home, "Rod", Vector3.new(0.18, long, 0.18), lamp + Vector3.yAxis * (1.6 + long / 2), color, LOOSE)
+end
+
+-- The walls above the ordinary ones, a ceiling, and four hanging lamps round the tower.
 function BaggageHall.Build(home: Instance, box: any, low: number, tools: any, colors: { edge: Color3, trim: Color3, glow: Color3, ceiling: Color3 }): any
 	local block, paper, tall = tools.block, tools.paper, Airport.Tall
 	local middle = Vector3.new(box.x, 0, box.z)
@@ -30,10 +40,14 @@ function BaggageHall.Build(home: Instance, box: any, low: number, tools: any, co
 		local wall = block(home, "Wall", side * 80 + thick + Vector3.yAxis * (tall - low), out + Vector3.yAxis * ((tall + low) / 2 - 0.1), colors.edge, { CastShadow = false })
 		paper(wall, side.X > 0.5, tall - low)
 		block(home, "Ledge", side * 80 + Vector3.yAxis * 0.9 + thick * 2.2, out + face * 1.1 + Vector3.yAxis * (low - 0.5), colors.trim, { CastShadow = false })
-		for _, u in { -24, 24 } do
-			local lamp = block(home, "Lamp", side * 6 + thick * 0.6 + Vector3.yAxis * 0.8, out + face * 1.2 + side * u + Vector3.yAxis * 26, colors.glow, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
-			local light = Instance.new("PointLight")
-			light.Name, light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = "SurfaceLight", 48, 1.1, colors.glow, false, lamp
+	end
+	for _, x in { -27, 27 } do
+		for _, z in { -27, 27 } do
+			local at = Vector3.new(box.x + x, 19, box.z + z)
+			local lamp = block(home, "Lamp", Vector3.new(2.2, 0.8, 2.2), at, colors.glow, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
+			BaggageHall.Shade(home, at, tall - 0.1, block, colors.trim)
+			local light = Instance.new("SurfaceLight")
+			light.Face, light.Angle, light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, 130, 40, 2, colors.glow, false, lamp
 			lamp:SetAttribute("State", "On")
 			CollectionService:AddTag(lamp, "ShopLamp")
 		end

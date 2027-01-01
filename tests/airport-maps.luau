@@ -43,6 +43,7 @@ return function(modules: any, from: number, to: number): string
 			return (p.x - x) ^ 2 + (p.z - z) ^ 2 <= near ^ 2
 		end
 	end
+	local signs = { same = 0, other = 0, above = 0 }
 	local shortest, longest, merged, windows, pilots, slowest, slow, flat, controls = math.huge, 0, 0, 0, 0, 0, 0, 0, 0
 	for now = from, to do
 		seed = now
@@ -205,6 +206,15 @@ return function(modules: any, from: number, to: number): string
 			check("a task can be brought home on foot", player(spot.x, spot.z, 3))
 		end
 
+		for _, link in plan.links do -- the names beside the doorways
+			local side = Airport.beside(net, link, link.width / 2 + 3.4)
+			signs[if side == 0 then "above" elseif side < 0 then "other" else "same"] += 1
+			for _, hole in net.holes do
+				local x, z = link.x + (if link.along == "X" then side else 0), link.z + (if link.along == "X" then 0 else side)
+				check("no name hangs on a curtain", side == 0 or hole.along ~= link.along or math.abs(hole.x - x) + math.abs(hole.z - z) >= 8.7 or math.abs(if link.along == "X" then hole.z - z else hole.x - x) > 2)
+			end
+		end
+
 		-- Its own things.
 		local arches = Belts.arches(plan, seed)
 		check("six arches", #arches == 6, `{#arches}`)
@@ -254,6 +264,6 @@ return function(modules: any, from: number, to: number): string
 	for rule, number in kinds do
 		table.insert(list, `{number} x {rule}`)
 	end
-	return `airport maps {from} to {to}: {checks} checks, belts {math.round(shortest)} to {math.round(longest)} long, {merged} of {count * 5} join another, {windows} windows, {pilots} pilots, {flat} without an upper storey, {controls} levers upstairs, {math.round(slow / count * 1000)} ms on average and {math.round(slowest * 1000)} ms at worst to plan, `
+	return `airport maps {from} to {to}: {checks} checks, belts {math.round(shortest)} to {math.round(longest)} long, {merged} of {count * 5} join another, {windows} windows, {pilots} pilots, {flat} without an upper storey, {controls} levers upstairs, names beside {signs.same}, on the other side {signs.other}, above {signs.above}, {math.round(slow / count * 1000)} ms on average and {math.round(slowest * 1000)} ms at worst to plan, `
 		.. (if #failed == 0 then "all pass" else `FAILED\n{table.concat(list, "\n")}\n{table.concat(failed, "\n")}`)
 end
