@@ -1198,6 +1198,12 @@
    "sha": "1dc60e462fd916e7",
    "to": 121.4582
   },
+  "MirrorTurn": {
+   "from": 6.5739,
+   "pack": "Pack12",
+   "sha": "51e11136353c168c",
+   "to": 7.5099
+  },
   "MirrorTurnLoop": {
    "from": 44.3693,
    "loop": true,
@@ -1303,17 +1309,17 @@
    "to": 111.2983
   },
   "OfficeHum": {
-   "from": 6.6939,
+   "from": 7.9799,
    "loop": true,
    "pack": "Pack12",
    "sha": "d6c691a9ebaaa3fe",
-   "to": 18.6939
+   "to": 19.9799
   },
   "OfficeShift": {
-   "from": 19.1639,
+   "from": 20.4499,
    "pack": "Pack12",
    "sha": "fb7531554fed99db",
-   "to": 23.5559
+   "to": 24.8419
   },
   "OrbHum": {
    "from": 198.4831,
@@ -1359,10 +1365,10 @@
    "to": 131.7841
   },
   "PageFlip4": {
-   "from": 23.9059,
+   "from": 25.1919,
    "pack": "Pack12",
    "sha": "b31db2d810e44b5a",
-   "to": 25.1539
+   "to": 26.4399
   },
   "ParcelOpen": {
    "from": 208.489,
@@ -1377,10 +1383,10 @@
    "to": 210.855
   },
   "PassageWhoosh": {
-   "from": 133.228,
-   "pack": "Pack11",
-   "sha": "0debcebb30c7b321",
-   "to": 138.1001
+   "from": 26.7898,
+   "pack": "Pack12",
+   "sha": "56f878efcd804946",
+   "to": 27.8939
   },
   "PencilTick1": {
    "from": 138.45,
@@ -1395,10 +1401,10 @@
    "to": 139.592
   },
   "PencilTick3": {
-   "from": 25.5039,
+   "from": 28.2438,
    "pack": "Pack12",
    "sha": "275838af5a23cbc0",
-   "to": 25.8399
+   "to": 28.5798
   },
   "PenguinHonk": {
    "from": 211.205,
@@ -1468,10 +1474,10 @@
    "to": 120.6662
   },
   "ProblemLava": {
-   "from": 26.1898,
+   "from": 28.9298,
    "pack": "Pack12",
    "sha": "3984fa523a9caf2d",
-   "to": 29.8139
+   "to": 32.5538
   },
   "ProblemMeteor": {
    "from": 121.0162,
@@ -1602,10 +1608,10 @@
    "to": 161.5943
   },
   "RobotRoll": {
-   "from": 361.9399,
-   "pack": "Pack1",
-   "sha": "e1d9c6d19fb8a71d",
-   "to": 364.9701
+   "from": 32.9038,
+   "pack": "Pack12",
+   "sha": "0e6ca32fb78bbe69",
+   "to": 37.2958
   },
   "RobotScan": {
    "from": 168.1439,
@@ -1641,11 +1647,11 @@
    "to": 86.6953
   },
   "RoomCircus": {
-   "from": 170.6538,
+   "from": 37.7658,
    "loop": true,
-   "pack": "Pack11",
-   "sha": "b3bbfdc710b46789",
-   "to": 178.0938
+   "pack": "Pack12",
+   "sha": "cdbb8e6fa7a5dcb4",
+   "to": 49.7658
   },
   "RoomCity": {
    "from": 162.0642,
@@ -1690,11 +1696,11 @@
    "to": 298.4728
   },
   "RoomMuseum": {
-   "from": 85.8276,
+   "from": 50.3558,
    "loop": true,
-   "pack": "Pack2",
-   "sha": "3f3d90a40a9f7f6b",
-   "to": 93.8733
+   "pack": "Pack12",
+   "sha": "4d7ab24ac5e013ca",
+   "to": 62.3558
   },
   "RoomPrison": {
    "from": 172.0382,
@@ -1704,11 +1710,11 @@
    "to": 190.0382
   },
   "RoomSchool": {
-   "from": 107.0532,
+   "from": 62.9458,
    "loop": true,
-   "pack": "Pack2",
-   "sha": "2f0451de9595b3dc",
-   "to": 119.0957
+   "pack": "Pack12",
+   "sha": "6248627da268c58a",
+   "to": 74.9458
   },
   "RoomStation": {
    "from": 299.0628,
@@ -1718,10 +1724,10 @@
    "to": 313.1028
   },
   "SandDig": {
-   "from": 30.1638,
+   "from": 75.4157,
    "pack": "Pack12",
    "sha": "91ca03526ea67f96",
-   "to": 32.8038
+   "to": 78.0557
   },
   "SaucerBeam": {
    "from": 190.5082,
@@ -1786,10 +1792,10 @@
    "to": 152.1469
   },
   "SharkSwim": {
-   "from": 33.1538,
+   "from": 78.4057,
    "pack": "Pack12",
    "sha": "59ff2ca22081d7c4",
-   "to": 34.6898
+   "to": 79.9417
   },
   "ShopClosing": {
    "from": 201.7551,
@@ -1907,10 +1913,10 @@
    "to": 340.5887
   },
   "SnowRoll": {
-   "from": 208.9059,
-   "pack": "Pack2",
-   "sha": "9be41ce9171bc20c",
-   "to": 211.4137
+   "from": 80.2917,
+   "pack": "Pack12",
+   "sha": "dd48cbacf71d80ba",
+   "to": 82.6917
   },
   "SnowballHit": {
    "from": 206.5977,
@@ -1937,10 +1943,10 @@
    "to": 345.8007
   },
   "SpiderStep": {
-   "from": 35.0398,
+   "from": 83.0417,
    "pack": "Pack12",
    "sha": "0e892c32edaee85d",
-   "to": 38.8558
+   "to": 86.8577
   },
   "Station": {
    "from": 0.47,
@@ -1968,11 +1974,11 @@
    "to": 97.8387
   },
   "StormLoop": {
-   "from": 39.3258,
+   "from": 87.3277,
    "loop": true,
    "pack": "Pack12",
    "sha": "bcc21cd082f6cbcd",
-   "to": 51.3258
+   "to": 99.3277
   },
   "StormSiren": {
    "from": 232.1013,
@@ -2036,16 +2042,16 @@
    "to": 351.6407
   },
   "TabPull1": {
-   "from": 51.7958,
+   "from": 99.7976,
    "pack": "Pack12",
    "sha": "69726ee3238c2630",
-   "to": 52.3958
+   "to": 100.3976
   },
   "TabPull2": {
-   "from": 52.7457,
+   "from": 100.7476,
    "pack": "Pack12",
    "sha": "b048adda680247e9",
-   "to": 53.2978
+   "to": 101.2996
   },
   "TabPull3": {
    "from": 230.9495,
@@ -2145,11 +2151,11 @@
    "to": 357.4046
   },
   "TornadoLoop": {
-   "from": 53.7677,
+   "from": 101.7696,
    "loop": true,
    "pack": "Pack12",
    "sha": "b4db64de422c6693",
-   "to": 65.7677
+   "to": 113.7696
   },
   "TornadoSiren": {
    "from": 357.7546,
@@ -2158,10 +2164,10 @@
    "to": 363.7786
   },
   "TrollAsk": {
-   "from": 66.2377,
+   "from": 114.2396,
    "pack": "Pack12",
    "sha": "b9a4a1cd6826aff6",
-   "to": 67.3177
+   "to": 115.3196
   },
   "TrollPaid": {
    "from": 241.7775,
@@ -2188,10 +2194,10 @@
    "to": 247.0754
   },
   "TypeKey2": {
-   "from": 67.6677,
+   "from": 115.6696,
    "pack": "Pack12",
    "sha": "b5fb6651b501d38c",
-   "to": 68.0757
+   "to": 116.0776
   },
   "TypeKey3": {
    "from": 247.9914,
@@ -2212,16 +2218,16 @@
    "to": 249.4114
   },
   "UiClose": {
-   "from": 68.4257,
+   "from": 116.4276,
    "pack": "Pack12",
    "sha": "3acee1f93385bbee",
-   "to": 69.0977
+   "to": 117.0996
   },
   "UiHover1": {
-   "from": 69.4477,
+   "from": 117.4495,
    "pack": "Pack12",
    "sha": "d105b1b44dab38fc",
-   "to": 69.6397
+   "to": 117.6416
   },
   "UiHover2": {
    "from": 250.6393,
@@ -2230,10 +2236,10 @@
    "to": 250.8313
   },
   "UiHover3": {
-   "from": 69.9897,
+   "from": 117.9915,
    "pack": "Pack12",
    "sha": "901f024a99222e16",
-   "to": 70.2057
+   "to": 118.2076
   },
   "UiNo": {
    "from": 364.1286,
@@ -2260,10 +2266,10 @@
    "to": 252.6733
   },
   "UiTap3": {
-   "from": 70.5556,
+   "from": 118.5575,
    "pack": "Pack12",
    "sha": "35c2bb7a3d63b3da",
-   "to": 71.0117
+   "to": 119.0135
   },
   "UiTap4": {
    "from": 253.6853,
@@ -2320,10 +2326,10 @@
    "to": 261.3752
   },
   "WolfClaws": {
-   "from": 71.3616,
+   "from": 119.3635,
    "pack": "Pack12",
    "sha": "1a8583b420c9b88d",
-   "to": 73.0176
+   "to": 121.0195
   },
   "WolfHowl": {
    "from": 253.9958,
@@ -2350,10 +2356,10 @@
    "to": 262.5778
   },
   "ZombieGrab": {
-   "from": 73.3676,
+   "from": 121.3695,
    "pack": "Pack12",
    "sha": "aa4acf3fd59a84de",
-   "to": 74.2796
+   "to": 122.2815
   },
   "ZombieGroan": {
    "from": 371.1585,
@@ -2417,11 +2423,11 @@
    "to": 265.9972
   },
   "doubleg_bossdesk/Room": {
-   "from": 112.2459,
+   "from": 122.7515,
    "loop": true,
-   "pack": "Pack3",
-   "sha": "a4ef1f351eb37a86",
-   "to": 132.2459
+   "pack": "Pack12",
+   "sha": "254c1f77ffd0bec4",
+   "to": 134.7515
   },
   "doubleg_bossdesk/SnowStep1": {
    "from": 266.3471,
@@ -2460,10 +2466,10 @@
    "to": 272.0911
   },
   "doubleg_bossdesk/TurtleStep": {
-   "from": 74.6296,
+   "from": 135.2215,
    "pack": "Pack12",
    "sha": "d898fe2bc7cca2f9",
-   "to": 75.7336
+   "to": 136.3255
   },
   "doubleg_bossdesk/Waterfall": {
    "from": 0.47,

@@ -4,6 +4,7 @@ Thac's or Mint's ear is worth more than the listener.
     python scripts/quality/sounds.py hear [names]                       listens to what is new or changed and gives marks
     python scripts/quality/sounds.py check [names]                      what passes and what has to be made again
     python scripts/quality/sounds.py ear DinosaurRoar 9 "scary now"     what a person heard, by=Mint for Mint
+    python scripts/quality/sounds.py limit SnowRoll tries=12           its tries are used up, so this best take is used below 8 (Thac, 1 January 2027)
     python scripts/quality/sounds.py add Name kind=sound words="a cow mooing" kin="a cow mooing" [scary=1] [brief="..."] [like=GraveBell]
 
 kind: sound, loop, room (quiet background, a loop) or music. words: what it should be recognised as. kin: names from ears.py that are right as well.
@@ -82,6 +83,15 @@ def score(got):
 
 
 def state(name, row=None):
+    """PASS, FAIL, GONE, or LIMIT: below the target, but its tries are used up and this very file may go in."""
+    row = row or book().get(name)
+    s, got, why = judged(name, row)
+    if s == "FAIL" and got is not None and row.get("limit", {}).get("stamp") == print_of(find(name)):
+        return "LIMIT", got, why
+    return s, got, why
+
+
+def judged(name, row=None):
     row, at = row or book().get(name), find(name)
     if not row:
         return "FAIL", None, "not in the book, sounds.py add"
@@ -115,7 +125,7 @@ def refused(files):
         if row and old(f.stem, row, f):
             continue
         s, _, why = state(f.stem, row)
-        if s not in ("PASS", "EAR"):                              # music may be tried in Studio before somebody has judged it
+        if s not in ("PASS", "EAR", "LIMIT"):                     # music may be tried in Studio before somebody has judged it
             out[f.stem] = why
     return out
 
@@ -149,17 +159,18 @@ def hear(names=()):
 
 
 def check(names=(), quiet=False):
-    rows, bad, later, unheard = book(), 0, 0, []
+    rows, bad, later, used, unheard = book(), 0, 0, 0, []
     for n in names or rows:
         s, got, why = state(n, rows.get(n))
-        if s not in ("PASS", "EAR") and n in rows and old(n, rows[n]):
+        used += s == "LIMIT"
+        if s not in ("PASS", "EAR", "LIMIT") and n in rows and old(n, rows[n]):
             s, later = "OLD", later + 1
         bad += s in ("FAIL", "GONE")
         if rows.get(n, {}).get("kind") == "music" and not rows[n].get("ear") and not rows[n].get("judge"):
             unheard.append(n)
         if s not in ("PASS", "EAR") or names:
             print(f"  {s:<4}  {n:<18} {'  - ' if got is None else f'{got:4.1f}'} of {TARGET}  {why}")
-    print(f"Sounds: {bad} failed, {later} older than the gate and still to be made again." + (f" Music nobody has listened to yet: {', '.join(unheard)}" if unheard else ""))
+    print(f"Sounds: {bad} failed, {later} older than the gate and still to be made again, {used} at their limit and used as they are." + (f" Music nobody has listened to yet: {', '.join(unheard)}" if unheard else ""))
     return bad
 
 
@@ -172,6 +183,14 @@ if __name__ == "__main__":
     elif todo == "ear" and len(rest) >= 2:
         rows, by = book(), next((r[3:] for r in rest if r.startswith("by=")), "Thac")
         rows[rest[0]]["ear"] = {"by": by, "on": str(datetime.date.today()), "mark": float(rest[1]), "why": " ".join(r for r in rest[2:] if not r.startswith("by=")), "stamp": print_of(find(rest[0]))}
+        save(rows)
+        check([rest[0]])
+    elif todo == "limit" and rest:
+        rows = book()
+        tries = next((int(r[6:]) for r in rest if r.startswith("tries=")), 0)
+        if tries < 10 or judged(rest[0], rows[rest[0]])[1] is None:
+            sys.exit("Only after 10 finished versions or 3 in a row that do not beat the best, and only a file that was heard. See docs/QUALITY_GATE.md")
+        rows[rest[0]]["limit"] = {"stamp": print_of(find(rest[0])), "tries": tries, "on": str(datetime.date.today())}
         save(rows)
         check([rest[0]])
     elif todo == "add" and rest:

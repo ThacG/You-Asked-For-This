@@ -6,6 +6,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 | --- | --- | --- |
 | 2027-01-01 | Every key and every controller button can be changed, and the thumb buttons of a touch screen can be moved and resized. A choice that is taken swaps, so nothing ever has two jobs or none. Walking, jumping, looking and the buttons of the menus stay. | Thac asked for it on every device. Roblox owns the rest |
 | 2027-01-01 | The index has one page with a card for every map. A map they have not been to is "???", so the number of maps shows but no name. A card opens the items of its map. | Thac: the index gave all maps away |
+| 2027-01-01 | A sound gets at most 10 finished versions. Then the best one goes in with its real mark, also below 8. No sound in the game is silent. | Thac: three sounds had nearly 300 files each and went in circles |
 | 2027-01-01 | Friendly fire is allowed for everything that will be thrown, shot or cast, and it never costs health. There is no protection against griefing. | Thac |
 | 2027-01-01 | The shop only sells. What comes along on a run is chosen in the inventory: 2 items and 1 ability in slots apart from the 4 pockets for loot. Abilities and new items come later. | Thac |
 | 2027-01-01 | A failed contract only costs what it brought. Loot from the contracts before stays. This replaces the older rule that a failure costs every item. | Thac: what the first one brought home must survive a failed second one |
