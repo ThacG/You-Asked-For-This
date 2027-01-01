@@ -20,6 +20,7 @@ local CurseService = require(script.Parent.CurseService)
 local Cyclops = require(script.Parent.Parent.Creatures.Huge.Cyclops)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local Floor = require(script.Parent.Parent.Floor)
+local GearRules = require(ReplicatedStorage.Run.GearRules)
 local Giant = require(script.Parent.Parent.Creatures.Giant)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local HauntedHouse = require(script.Parent.Parent.Creatures.Huge.HauntedHouse)
@@ -579,7 +580,7 @@ local function people(now: Scene, clock: number): ({ Common.Person }, boolean)
 		local lookX, lookZ = CreatureService.Facing(player)
 		table.insert(list, {
 			id = player.UserId, x = x, z = z, vx = vx, vz = vz, loud = if safe then 0 else loud * echo, safe = safe, sneaks = sneaks,
-			open = SmashService.Open(x, z), covered = SmashService.Covered(x, z) or player:GetAttribute("Hidden") ~= nil,
+			open = SmashService.Open(x, z) and not GearRules.papered(player, workspace:GetServerTimeNow()), covered = SmashService.Covered(x, z) or player:GetAttribute("Hidden") ~= nil,
 			lamp = off == false or (off == nil and dark), face = math.atan2(lookX, lookZ),
 		})
 	end

@@ -34,6 +34,7 @@ return function(theatre: any, shared: any, part: string): string
 	local Service, Pen, Depth, Storage = of("ContractService"), of("PenService"), of("DepthService"), of("StorageService")
 	local Creatures, Curses, Problems, Tools, Strikes = of("CreatureService"), of("CurseService"), of("ProblemService"), of("ToolService"), of("StrikeService")
 	local Jobs, Lock, Giants, Words, Rewrites = of("JobService"), of("LockService"), of("GiantService"), of("WordService"), of("RewriteService")
+	local Rewrite = here.load("src/run/server/Rewrite.luau")
 	local Guard, Rules, Config = here.load("src/run/server/Guard.luau"), here.load(RUN .. "Pen.luau"), here.load(RUN .. "RunConfig.luau")
 	local Blanks, Fit, Tricks = here.load(RUN .. "Blanks.luau"), here.load(RUN .. "Fit.luau"), here.load(RUN .. "Tricks.luau")
 	local Kinds = here.load(RUN .. "Problems.luau").Kinds
@@ -351,10 +352,16 @@ return function(theatre: any, shared: any, part: string): string
 		cross(ann, "Monster", "dragon")
 		check("the old monster is gone at once", hunts("Zombie") == 0 and models("Zombie") == 0 and #Creatures.Hunters() == 0)
 		check("a harder word pays more", sheet.pay > before and sheet.pen.n == 1)
+		local early = table.clone(sheet)
+		Rewrite.settle(early)
+		check("but not to whoever leaves before it is there", early.pay == before and early.hard < sheet.hard and early.due == nil)
 		pass(9)
 		check("nobody comes too early", #Creatures.Hunters() == 0)
 		pass(2)
 		check("the new one is there after ten seconds", hunts("Dragon") == 1)
+		local dear = sheet.pay
+		Rewrite.settle(sheet)
+		check("from then on it counts", sheet.pay == dear and dear > before)
 		clean("the dragon")
 
 		-- Everybody who may be held by one: first it has them, then the other one crosses it out

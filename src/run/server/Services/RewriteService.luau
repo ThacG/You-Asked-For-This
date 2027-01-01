@@ -158,6 +158,9 @@ function RewriteService.Step(clock: number)
 		now.twistAt = nil
 		switch(now, table.clone(now.sheet.twists), clock)
 	end
+	if now.sheet.due and RewriteService.Ready() then
+		now.sheet.due = nil
+	end
 end
 
 return RewriteService

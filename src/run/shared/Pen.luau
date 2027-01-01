@@ -40,6 +40,8 @@ function Pen.refuses(blank: any, where: string?, locked: boolean?): string?
 		return "PenCarried"
 	elseif blank == "Target" and where == "Aboard" then
 		return "PenAboard"
+	elseif (blank == "Monster" or blank == "Twist") and where == "Aboard" then -- the work is done, so nobody is paid more for what never meets them
+		return "PenDone"
 	elseif blank == "Target" and locked then
 		return "PenLocked"
 	elseif not table.find(Pen.Lines, blank) then

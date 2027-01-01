@@ -60,7 +60,7 @@ One red pen lies in every contract, as far from the capsule as things can lie. I
 - **Problem:** the old one stops at once, the new one starts 5 seconds later. Problems that head office added go on.
 - **Target:** it turns into the new thing where it stands. Not while somebody carries it, once it is aboard or while it is locked away.
 - **Place:** cannot be changed. Head office answers "WE ALREADY PAID THE RENT."
-- The pay follows the difficulty of the new word, up and down. What was found before keeps its value.
+- The pay follows the difficulty of the new word, up and down. More is only paid once the new word is really there, so leaving before it arrives pays for the old one. What was found before keeps its value.
 - Everybody sees and hears it: the contract with the red line, the new word and who wrote it. Nobody is asked before.
 - Not in the last 60 seconds and not once the capsule is leaving. There is no pen in the contract of the day. There is none in a quick shift either, because those contracts are checked beforehand, have no writing and run on a hard limit of 6 minutes.
 - A giant that cannot fit into a building with several floors comes in its usual size. One that only exists as a giant is refused there, and the pen stays full.

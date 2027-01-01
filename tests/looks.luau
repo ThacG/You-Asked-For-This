@@ -188,6 +188,7 @@ return function(theatre: any, Shop: any, Ladder: any, Levels: any, Flair: any): 
 		end })
 		here.run(0.1)
 		here.count = function(): number
+			assert(#here.errors == 0, here.errors[1])
 			return #here.workspace:FindFirstChild("Flair"):GetChildren()
 		end
 		here.tick = function(seconds: number)

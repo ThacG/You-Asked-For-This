@@ -13,6 +13,7 @@ local Extras = require(ServerScriptService.Common.Extras)
 local PairService = require(script.Parent.PairService)
 local PaperService = require(script.Parent.PaperService)
 local PenService = require(script.Parent.PenService)
+local Rewrite = require(script.Parent.Parent.Rewrite)
 local Perks = require(ServerScriptService.Common.Perks)
 local Blanks = require(ReplicatedStorage.Run.Blanks)
 local Body = require(script.Parent.Parent.Body)
@@ -151,6 +152,9 @@ local function save(status: string, waitUntil: number?)
 	chapterPay(current, crashed, function(id, wages)
 		ifCrashed[tostring(id)] = (ifCrashed[tostring(id)] or 0) + wages
 	end)
+	for id, wages in if current.shift then current.shift.pay else {} do
+		ifCrashed[id] = (ifCrashed[id] or 0) + math.round(wages)
+	end
 	local record: Records.Record = {
 		run = Run.save(current), items = safe, status = status, at = now, waitUntil = waitUntil, server = home, ifCrashed = ifCrashed, crashGoods = crashGoods,
 		tally = Tally.save(), crashCareer = crashed,
@@ -297,6 +301,11 @@ function RunDirector.Arrive(player: Player)
 	local late = current.phase ~= "Boarding"
 	Run.arrive(current, player.UserId, clock())
 	StoryService.Join(player)
+	if not player:GetAttribute("ProfileReady") then
+		player:GetAttributeChangedSignal("ProfileReady"):Once(function()
+			StoryService.Join(player)
+		end)
+	end
 	if current.shift and current.phase == "Contract" then
 		Driver.park(player)
 		local at = current.shift.down[tostring(player.UserId)]
@@ -574,6 +583,7 @@ local function close(result: string)
 	why = reason
 	Guard.run("Doors", CapsuleService.SetDoors, false)
 	Guard.run("Pen", PenService.Reset)
+	Guard.run("Due", Rewrite.settle, current.sheet)
 	local left = Guard.run("Left", CarryService.Left) or 0
 	Guard.run("DepthEnds", Depth.Finish, result == "won", crew(true), clock())
 	Guard.run("GearRest", GearService.Rest)

@@ -219,10 +219,10 @@ for _, id in { "School", "Hospital", "Prison", "Mansion", "Station", "Hotel", "M
 end
 
 local field = `{SERVER}/Open/Field.luau`
-local function originalDesert(): any
+local function originalDesert(at: string?): any
 	local cache = loaded
 	-- The last commit before the open beach and forest, with the pyramid. Pinned so the check survives the next commit.
-	loaded, revision = {}, "6561f11"
+	loaded, revision = {}, at or "6561f11"
 	local before = load(field).of("Desert")
 	loaded, revision = cache, nil
 	return before
@@ -259,13 +259,8 @@ end
 
 -- Hunters and targets on open ground, a few that move in different ways.
 SUITES["desert-baseline"] = function()
-	-- The clear way up to the capsule is new since then and moves what stood there. Without it every plan has to be the old one.
-	local rules = load(field)
-	local lane = rules.Lane
-	rules.Lane = { w = 1, d = 1 }
-	local result = load("tests/desert.luau")(originalDesert(), rules.of("Desert"))
-	rules.Lane = lane
-	return result
+	-- Since 2 January 2027 the ground covered by what leans is right, which moved a few things in every desert. Pinned after that.
+	return load("tests/desert.luau")(originalDesert("d91e7939"), load(field).of("Desert"))
 end
 
 for id in load(`{SERVER}/Open/Lands.luau`).List do
@@ -772,6 +767,8 @@ local function theatre(studio: boolean): any
 	end
 	function methods:ChangeState() end -- of a Humanoid, which has no states in here
 	function methods:Emit() end -- of particles, which are not there
+	function methods:SetDistanceAttenuation() end -- of a sound in the room
+	function methods:Play() end
 	function methods:GetScale(): number
 		return raw(self).scale or 1
 	end

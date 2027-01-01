@@ -180,6 +180,7 @@ RunText.Notices = {
 	PenLate = { "TOO LATE", "Nothing is rewritten in the last minute.", "warn" },
 	PenCarried = { "SOMEBODY CARRIES IT", "Put it down first, then rewrite it.", "info" },
 	PenAboard = { "ALREADY DELIVERED", "That line is done. Pick another one.", "info" },
+	PenDone = { "THE WORK IS DONE", "Nothing is made harder now. Press LEAVE.", "info" },
 	PenLocked = { "IT IS LOCKED AWAY", "Open the lock first, then rewrite it.", "info" },
 	PenTooBig = { "IT WOULD NOT FIT IN", "There are people upstairs. Write something smaller.", "warn" },
 	PenSame = { "THAT IS WHAT IT SAYS", "Write another word.", "info" },

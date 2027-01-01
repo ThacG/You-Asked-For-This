@@ -3,8 +3,12 @@ return function(run: any, server: any)
 	local N = require(run.Nerve)
 	local K = require(server.Creatures.Kinds)
 	local H = require(server.Creatures.Hunter)
+	local H_ = require(run.Huge).List
 	local seen, count = {}, 0
 	for id in N.List do
+		if H_[id] then
+			continue -- the huge ones have their own suites
+		end
 		local s = N.new(id)
 		local r = s.kind
 		assert(id == "Dinosaur" or K.List[id])

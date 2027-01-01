@@ -114,6 +114,9 @@ function Rewrite.print(sheet: any, plan: Plan, number: number, at: number)
 	local _, i = lineOf(sheet, plan.blank)
 	sheet.lines = table.clone(sheet.lines)
 	sheet.lines[i] = plan.line
+	if plan.blank ~= "Target" and plan.pay > sheet.pay and not sheet.due then
+		sheet.due = { hard = sheet.hard, pay = sheet.pay } -- more is only paid once the new word is really there
+	end
 	sheet.hard, sheet.pay, sheet.penBase = plan.hard, plan.pay, plan.base
 	if plan.monster then
 		sheet.monster = plan.monster
@@ -127,6 +130,14 @@ function Rewrite.print(sheet: any, plan: Plan, number: number, at: number)
 		sheet.spec.target = plan.target
 	end
 	sheet.pen = { n = number, blank = plan.blank, by = plan.line.by, at = at }
+end
+
+-- The contract ends. Whoever leaves before the new word has arrived is paid for the old one.
+function Rewrite.settle(sheet: any)
+	local due = sheet.due
+	if due then
+		sheet.hard, sheet.pay, sheet.due = math.min(sheet.hard, due.hard), math.min(sheet.pay, due.pay), nil
+	end
 end
 
 return Rewrite

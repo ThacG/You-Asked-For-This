@@ -135,7 +135,10 @@ local ACTIONS: { [string]: (Player, any, any) -> (string?, { [string]: any }?) }
 	end,
 	Leaves = function(player) -- which loose leaves are in their binder, see Extras
 		local leaves = table.clone(Extras.call("Lobby", "Leaves", player) or {})
-		table.insert(leaves, 1, Strange.leaf(Perks.book(player)))
+		local strange = Strange.leaf(Perks.book(player))
+		if strange then
+			table.insert(leaves, 1, strange)
+		end
 		return nil, { leaves = leaves }
 	end,
 	Stash = function(player, from)

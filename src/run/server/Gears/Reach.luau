@@ -30,9 +30,11 @@ local BODY = Vector3.new(2, 4.4, 2)
 local HIPS = 3 -- from the feet up to the middle of a body
 local map: any
 local floor: Grid.Floor?
+local FRESH = 1.5 -- seconds: what can be reached from the door is asked often, by every piece of loot in a wind, and changes seldom
+local near: { [number]: number }?, nearAt = nil, -math.huge
 
 function Reach.Load(new: any)
-	map, floor = new, nil
+	map, floor, near = new, nil, nil
 end
 
 -- Tells every screen: kind is the thing, what is the moment. See src/run/client/GearShow for what each of them gets.
@@ -106,7 +108,11 @@ function Reach.home(feet: Vector3): boolean
 	if (at.x - x) ^ 2 + (at.z - z) ^ 2 > 10 ^ 2 then
 		return false
 	end
-	return Grid.path(sheet, at, { x = 0, z = 6 }) ~= nil
+	local now = os.clock()
+	if not near or now - nearAt > FRESH then -- one search from the door answers for everybody
+		near, nearAt = Grid.search(sheet, { x = 0, z = 6 }, math.huge).cost, now
+	end
+	return (near :: any)[id] ~= nil
 end
 
 -- A free spot on the ground in front of somebody, on the side of whatever comes. nil: no room.

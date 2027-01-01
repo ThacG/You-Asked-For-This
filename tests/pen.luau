@@ -25,7 +25,7 @@ return function(theatre: any): string
 	check("not in one of the extras, nor in a quick shift", Pen.closed({ left = 300, extra = true }) == "PenNot" and Pen.closed({ left = 300, quick = true }) == "PenNot")
 	check("the rent is paid", Pen.refuses("Place") == "PenRent")
 	check("not out of somebody's arms", Pen.refuses("Target", "Carried") == "PenCarried" and Pen.refuses("Target", "Aboard") == "PenAboard" and Pen.refuses("Target", "Free", true) == "PenLocked")
-	check("but the other lines", Pen.refuses("Monster", "Carried", true) == nil and Pen.refuses("Twist", "Aboard") == nil and Pen.refuses("Target", "Free") == nil)
+	check("but the other lines", Pen.refuses("Monster", "Carried", true) == nil and Pen.refuses("Twist", "Carried") == nil and Pen.refuses("Monster", "Aboard") == "PenDone" and Pen.refuses("Twist", "Aboard") == "PenDone" and Pen.refuses("Target", "Free") == nil)
 	check("no line of head office, and no nonsense", Pen.refuses("Office") == "PenNot" and Pen.refuses({}) == "PenNot" and Pen.refuses(nil) == "PenNot")
 
 	local function sheetOf(seed: number, words: any, depth: number?): any

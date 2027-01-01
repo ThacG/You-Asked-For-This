@@ -33,6 +33,10 @@ return function(theatre: any, Gear: any): string
 		return id
 	end, path = function()
 		return if way then {} else nil
+	end, search = function() -- asked anew each time, because the game keeps the answer for a moment
+		return { cost = setmetatable({}, { __index = function()
+			return if way then 0 else nil
+		end }) }
 	end })
 	here.stand(base .. "Services/CreatureService.luau", { Noise = function(_, _, loud)
 		table.insert(noises, loud)
