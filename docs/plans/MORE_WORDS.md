@@ -456,11 +456,11 @@ Width, depth and height in studs. Names in the order of the sheet.
 
 | Model | Width, depth, height | Limit | Pivot and remarks |
 | --- | --- | ---: | --- |
-| BeltCase1 | 3 x 2 x 1.2 | 400 | Middle of the underside, lying flat, handle to the front. Red leather with straps |
-| BeltCase2 | 3 x 2 x 1.2 | 400 | The same. Blue, metal corners |
-| BeltCase3 | 3 x 2 x 1.2 | 400 | The same. Tan, with blank stickers |
-| BeltCase4 | 3 x 2 x 1.2 | 400 | The same. Green, soft travel bag |
-| RingingCase | 3 x 2 x 2 | 1,500 | Middle of the underside. Open, a big alarm clock with two bells looks out to the front. Goes with the airport models, no collision, one piece that does not move by itself |
+| BeltCase1 | 3 x 2.3 x 1.2 | 2,000 | Built. Middle of the underside, as all of these. A red case lying flat, handle to the front |
+| BeltCase2 | 3 x 1.2 x 2.6 | 2,000 | Built. A teal case standing up |
+| BeltCase3 | 2.3 x 2.5 x 1.7 | 2,000 | Built. A hat box |
+| BeltCase4 | 4 x 2.3 x 0.9 | 2,000 | Built. A violin case |
+| RingingCase | 3.2 x 2.9 x 3.2 | 3,000 | Built. Open, the alarm clock looks out to the front. No collision, one piece that does not move by itself |
 | AirportRoll | 1.4 x 1.4 x 0.6 | 800 | Neck pillow. Items have their pivot in the middle of their box and go with the loot |
 | AirportLoud | 1.3 x 0.6 x 1.5 | 800 | Gate gong, looks to the front |
 | AirportGlow | 1 x 1 x 1.1 | 800 | Runway lamp, its blue glass is a Glow surface |
