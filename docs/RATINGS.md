@@ -21,7 +21,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
 | [Models](#models) | 1272 | 8.2 | 1028 | 0 | 0 |
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
-| [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
+| [Effects](#effects) | 12 | 8.3 | 12 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 342 | 8.1 | 279 | 8 | 37 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
@@ -764,7 +764,10 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Place Surfaces | walls and floors of the older places sculpted again: bevelled joints, rails that throw a shadow, padded panels with bolts, carved wood, chipped tiles. Seen in a corridor in Studio. City, circus and castle still have the older walls. | first look |
 | **8.3** | Capsule Launch | the stapler is one mesh, so its whole body rears up instead of only the lid; the smoke trail leans but hardly shows the S of the picture; low smoke covers the pad next door for about a second | gate |
 | **8.4** | Desert Sky | the cloud wall stands still until the storm itself comes; far mesas have flat outlines | gate |
-| **8.4** | Desert Storm | the sand snakes are thin beside the picture, not judged on a phone | gate |
+| **8.6** | Fire | the breath ends in round balls, the picture has tongues with dark smoke | gate |
+| **8.6** | Volcano | the steam of the vents is whiter than the rest; the column leans less than in the picture | gate |
+| **8.7** | Desert Storm | the shadows of the wall are greyer than in the picture | gate |
+| **8.7** | Tornado | the top ends in the open sky, the picture has a cloud there; not seen on a phone | gate |
 
 ## Film
 
