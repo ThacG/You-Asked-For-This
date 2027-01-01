@@ -9,10 +9,10 @@ A model people can walk into has a block as well: the one box the planner sees. 
 import glob, json, os, sys
 
 here = os.path.dirname(os.path.abspath(__file__))
-PLACES = ("desert", "beach", "farm", "graveyard", "forest", "museum", "castle", "arctic", "circus", "hotel", "candy", "volcano", "underwater", "moon")
+PLACES = ("desert", "beach", "farm", "graveyard", "forest", "museum", "castle", "arctic", "circus", "hotel", "candy", "volcano", "underwater", "moon", "airport")
 TOWN = os.path.join(here, "blender", "city", "town.json")
 HOMES = ("Diner", "LaunderetteHouse")                       # people walk in, so the planner has to see their walls
-NAMES = {"farm": {"StoneWell": "FarmWell"}, "arctic": {"IronBrazier": "SnowBrazier"}, "volcano": {"StoneHead": "TickleHead"}, "moon": {"CrystalCluster": "MoonCrystals"}}  # other places have those names, and pieces are found by name. stage.py uses this too
+NAMES = {"farm": {"StoneWell": "FarmWell"}, "arctic": {"IronBrazier": "SnowBrazier"}, "volcano": {"StoneHead": "TickleHead"}, "moon": {"CrystalCluster": "MoonCrystals"}, "airport": {"LuggagePile": "TerminalBags"}}  # other places have those names, and pieces are found by name. stage.py uses this too
 SQUARE = ("RedBarn",)
 
 

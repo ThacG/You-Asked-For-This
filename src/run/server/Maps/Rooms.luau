@@ -5,6 +5,8 @@
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Airport = require(ReplicatedStorage.Run.Airport)
+local BaggageHall = require(script.Parent.BaggageHall)
 local Floor = require(script.Parent.Parent.Floor)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
@@ -288,6 +290,11 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			table.insert(roofs, lobby.ceiling)
 			hall = lobby
 			continue
+		elseif back and (plan :: any).belts then
+			hall = BaggageHall.Build(home, box, HIGH, { place = place, block = block, paper = paper }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING })
+			cover(hall.ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
+			table.insert(roofs, hall.ceiling)
+			continue
 		elseif back and Halls.List[id] then
 			hall = HallBuild.Build(home, box, back, HIGH, { place = place, block = block, paper = paper, ground = ground }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING }, id)
 			if hall.ceiling then
@@ -388,8 +395,12 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		end
 		return part
 	end
+	local net = (plan :: any).belts -- the airport has them, and one piece of its outer wall is glass
+	local window = if net then Airport.window(plan, Maze.Half) else nil
 	for _, rect in plan.walls do
-		if not (rect :: any).well then
+		if window and rect == window.wall then
+			BaggageHall.Window(shell, rect, window.side, high(rect.z), { place = place, block = block, paper = paper }, { edge = EDGE, trim = TRIM })
+		elseif not (rect :: any).well then
 			wall(shell, rect, if rect.z < 0 then DOCK else high(rect.z))
 		end
 	end
@@ -644,6 +655,11 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		end
 	end
 
+	local belts = if net then BaggageHall.Belts(folder, net, HIGH, { place = place, block = block, paper = paper }, { edge = EDGE }) else nil
+	if net and hall then
+		hall.height = BaggageHall.Height(net)
+	end
+
 	-- Water that nobody mopped up. Only a stain, nobody slips on it.
 	for _, room in plan.rooms do
 		if room.wide and room.id > 1 and room.kind ~= "Stairs" and random:NextNumber() < (style.puddles or 0) then
@@ -722,7 +738,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 
 	-- A few things on long walls.
 	for _, rect in plan.walls do
-		if rect.z > 1 and not (rect :: any).well and math.max(rect.w, rect.d) >= 20 and random:NextNumber() < (style.full or if theme then 0.4 else 0.22) then
+		if rect.z > 1 and not (rect :: any).well and not (window and rect == window.wall) and math.max(rect.w, rect.d) >= 20 and random:NextNumber() < (style.full or if theme then 0.4 else 0.22) then
 			local alongX, side = rect.w > rect.d, if random:NextInteger(0, 1) == 1 then 1 else -1
 			local name = style.hang[random:NextInteger(1, #style.hang)]
 			local off = random:NextNumber(-0.3, 0.3) * math.max(rect.w, rect.d)
@@ -757,7 +773,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			keep(at + into * 2.4, 5)
 		end
 	end
-	mapBoard(block(shell, "MapBoard", Vector3.new(11.6, 9.4, 0.3), Vector3.new(20, 6.2, Maze.Cell - 0.75), INK), plan, theme, style.map, WALL)
+	mapBoard(block(shell, "MapBoard", Vector3.new(11.6, 9.4, 0.3), Vector3.new(if net and net.landing.x > 0 then -20 else 20, 6.2, Maze.Cell - 0.75), INK), plan, theme, style.map, WALL)
 
 	local cave: Rock.Cave?
 	if style.rock then
@@ -875,6 +891,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		wall = if theme then nil else wall, -- only the offices move their walls
 		bays = if hall then hall.bays else nil, whale = if hall then hall.whale else nil,
 		id = id, gadgets = gadgets, gate = gate, rooms = places, hall = if hall and hall.row then hall else nil, finds = want.finds,
+		belts = belts, arches = if net then function(link: any, index: number): Folder
+			return BaggageHall.Arches(folder, link, index, { place = place, block = block })
+		end else nil,
 	}
 end
 

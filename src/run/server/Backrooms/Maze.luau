@@ -1186,8 +1186,6 @@ function Maze.attempt(seed: number, try: number, theme: Themes.Theme?): (Plan?, 
 	else
 		links, shifts = connect(board, random, theme)
 	end
-	if net then local n=0 for _ in taken do n+=1 end
-	_G.P=_G.P or {}; local k = if not links then `no links, taken {n//4*4}` else `shifts {#shifts}`; _G.P[k]=(_G.P[k] or 0)+1 end
 	if not links or not shifts or #shifts < 4 then
 		return nil, "too few ways through"
 	end

@@ -5,6 +5,7 @@
 local Run = game:GetService("ReplicatedStorage").Run
 local Candy = require(Run.Candy)
 local Cold = require(Run.Cold)
+local Belts = require(Run.Belts)
 local Traps = require(Run.Traps)
 local Crater = require(script.Parent.Open.Crater)
 local DepthMap = require(script.Parent.DepthMap)
@@ -58,6 +59,17 @@ local function bad(plan: any, x: number, z: number): boolean
 	for _, thing in plan.things do
 		if (string.find(thing.kind, "Stair") or string.find(thing.kind, "Lift")) and math.abs(x - thing.x) < thing.w / 2 + 6 and math.abs(z - thing.z) < thing.d / 2 + 6 then
 			return true
+		end
+	end
+	local net = plan.belts
+	if net then -- a belt, and the spots where it lets go of things
+		if (x - net.x) ^ 2 + (z - net.z) ^ 2 < (Belts.Ring.out + 5) ^ 2 or (x - net.landing.x) ^ 2 + (z - net.landing.z) ^ 2 < 10 ^ 2 then
+			return true
+		end
+		for _, piece in net.pieces do
+			if math.abs(x - piece.x) < piece.w / 2 + 5 and math.abs(z - piece.z) < piece.d / 2 + 5 then
+				return true
+			end
 		end
 	end
 	local rig = plan.tractor

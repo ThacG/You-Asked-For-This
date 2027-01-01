@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local HallActs = require(script.Parent.Parent.HallActs)
 local HotelActs = require(script.Parent.Parent.HotelActs)
+local AirportActs = require(script.Parent.Parent.AirportActs)
 local ArcticActs = require(script.Parent.Parent.ArcticActs)
 local CandyActs = require(script.Parent.Parent.CandyActs)
 local VolcanoActs = require(script.Parent.Parent.VolcanoActs)
@@ -32,11 +33,13 @@ local PlaceService = {}
 PlaceService.Hit = nil :: ((Player, number, string, Vector3?) -> boolean)? -- set by ContractService, never deadly
 PlaceService.Uphill = nil :: (((number, number) -> (number?, number?)) -> ())? -- set by ContractService: moves the thing to catch
 
+PlaceService.Refloat = nil :: (((Vector3) -> CFrame?) -> ())? -- set by ContractService: the same once it has been caught and put down
+
 type Spot = { part: BasePart, at: Gadgets.Gadget, stand: CFrame, name: string, prompt: ProximityPrompt?, readyAt: number }
 type Car = { lane: number, long: number, back: boolean, starts: number, nose: number, by: Player?, hit: { [any]: boolean }, crushed: number }
 type Job = {
 	row: Places.Place, reward: number, map: any, seed: number, spots: { Spot }, now: number, opened: number?, lasts: number?, lava: any?, moon: any?, nextAt: number, round: number, on: any?,
-	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, bill: number?, hotel: any?, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, lanes: { Roads.Road }, cars: { Car }, random: Random,
+	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, bill: number?, hotel: any?, airport: any?, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, lanes: { Roads.Road }, cars: { Car }, random: Random,
 }
 type Act = { load: ((Job) -> ())?, step: ((Job, number) -> ())?, use: ((Job, number, Player) -> ())?, unload: ((Job) -> ())?, began: ((Job, number, Player) -> ())?, ended: ((Job, number, Player) -> ())?, action: string?, hold: number? }
 local job: Job?
@@ -622,8 +625,13 @@ local tools = {
 			PlaceService.Uphill(way)
 		end
 	end,
+	refloat = function(way: (Vector3) -> CFrame?)
+		if PlaceService.Refloat then
+			PlaceService.Refloat(way)
+		end
+	end,
 }
-for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, CandyActs, VolcanoActs, DeepActs, MoonActs } do
+for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, CandyActs, VolcanoActs, DeepActs, MoonActs, AirportActs } do
 	for only, act in more(tools) do
 		acts[only] = act
 	end

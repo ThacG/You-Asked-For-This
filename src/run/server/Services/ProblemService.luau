@@ -53,7 +53,7 @@ local function outside(): { { player: Player, root: BasePart } }
 	return list
 end
 
-local CARRIED = { "Current", "Surf" }
+local CARRIED = { "Current", "Surf", "Belt" }
 local STUCK = { "Swallowed", "Frozen", "Flight", "Detention", "Pawed", "Whirled", "Bubble", "Hidden", "Sheltered", "Pillowed", "Ride" }
 local function loose(player: Player): (Model?, BasePart?)
 	local root, humanoid = Body.root(player), Body.humanoid(player)

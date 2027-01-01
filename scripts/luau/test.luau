@@ -985,9 +985,6 @@ local function later(name: string, how: (any) -> string)
 		end
 	end
 end
-later("zz_probe", function(test)
-	return test(load(maze))
-end)
 later("trapservice", function(test) -- the server side of the company traps on the pretend server
 	return test(theatre, load(`{RUN}/Traps.luau`))
 end)

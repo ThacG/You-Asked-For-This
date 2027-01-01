@@ -49,6 +49,7 @@ local MOODS = {
 	Station = { day = light("2C3448", "060812", 45, 250), dusk = light("191D2A", "04050B", 32, 180), drone = "RoomStation", loud = 0.3 }, -- blue and clean
 	Beach = { day = light("3A5262", "123044", 70, 330), dusk = light("22333F", "0A1C28", 46, 230), drone = "RoomBeach", loud = 0.35 }, -- a warm night by the sea
 	Hotel = { day = light("5A4A44", "171210", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMansion", loud = 0.3 }, -- warm lamps, long corridors
+	Airport = { day = light("4E5058", "12151C", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomStation", loud = 0.25 }, -- warm lamps, a blue night behind the glass
 	Museum = { day = light("5E564F", "15110F", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMuseum", loud = 0.3 }, -- closed for the night, only the show cases are lit
 	Circus = { day = light("4A3850", "1A0E20", 55, 280), dusk = light("2A2032", "0D0712", 38, 200), drone = "RoomCircus", loud = 0.3 }, -- coloured bulbs and an organ far away
 	Candyland = { day = light("9A7A78", "E0A890", 90, 520), dusk = light("6A4A62", "A86C78", 60, 320), drone = "RoomCircus", loud = 0.25 }, -- a golden evening
@@ -217,7 +218,7 @@ local CUES = {
 	Beach = { "ProblemWhistle", 3, 0.9 }, Circus = { "ProblemWhistle", 2, 1 }, Castle = { "TideHorn", 1, 0 }, Cavern = { "CallBell", 4, 0.7 },
 	Forest = { "TideHorn", 1, 0 }, Desert = { "CallBell", 4, 0.6 }, Graveyard = { "GraveBell", 4, 1.9 }, Farm = { "CallBell", 5, 0.45 },
 	City = { "StormSiren", 1, 0 }, Arctic = { "TideHorn", 1, 0 }, Candyland = { "OfferChime", 3, 1.3 }, Underwater = { "TideHorn", 1, 0 },
-	Volcano = { "StormSiren", 1, 0 }, Moon = { "StormSiren", 1, 0 },
+	Volcano = { "StormSiren", 1, 0 }, Moon = { "StormSiren", 1, 0 }, Airport = { "OfferChime", 3, 1.1 },
 } :: { [string]: { any } }
 
 -- The rows die one after another, from the far end towards the way out. The entrance keeps its light.

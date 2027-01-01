@@ -101,7 +101,7 @@ local function show(item: Instance)
 	light()
 end
 
--- The marks: a yellow diamond over the objective, a red circle with an exclamation mark over whatever hunts. Shape and sign tell them
+-- The marks: a yellow diamond over the objective, a red circle with an exclamation mark over whatever hunts, a mint one with a dollar sign over the best find. Shape and sign tell them
 -- apart without the colour.
 type Mark = { part: Part, gui: BillboardGui, kind: string, goal: Vector3 }
 local marks: { Mark } = {}
@@ -113,11 +113,11 @@ local function mark(kind: string, at: Vector3): Mark
 	part.Position = at
 	local gui = Instance.new("BillboardGui")
 	gui.Size, gui.AlwaysOnTop, gui.LightInfluence, gui.StudsOffset = UDim2.fromOffset(34, 34), true, 0, Vector3.new(0, 4, 0)
-	local base = Ui.make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(22, 22), Rotation = if kind == "Goal" then 45 else 0, BackgroundColor3 = if kind == "Goal" then Kit.YELLOW else RED }, gui)
+	local base = Ui.make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(22, 22), Rotation = if kind == "Goal" then 45 else 0, BackgroundColor3 = if kind == "Goal" then Kit.YELLOW elseif kind == "Best" then MINT else RED }, gui)
 	Ui.make("UICorner", { CornerRadius = if kind == "Goal" then UDim.new(0, 4) else UDim.new(1, 0) }, base)
 	Ui.make("UIStroke", { Color = Color3.fromHex("192438"), Thickness = 2.5 }, base)
 	if kind ~= "Goal" then
-		Ui.make("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "!", TextScaled = true, TextColor3 = Color3.new(1, 1, 1), FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold) }, base)
+		Ui.make("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = if kind == "Best" then "$" else "!", TextScaled = true, TextColor3 = if kind == "Best" then Color3.fromHex("192438") else Color3.new(1, 1, 1), FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold) }, base)
 	end
 	gui.Parent = part
 	part.Parent = workspace

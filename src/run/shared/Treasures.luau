@@ -28,6 +28,7 @@ Treasures.Catches = {
 	City = { "Fare", "Drop a fare at pickup" },
 	Beach = { "Dig", "Dig it out of the sand" },
 	Hotel = { "Jingle", "The keys jingle every six seconds" },
+	Airport = { "Checked", "Rolls off to the nearest belt" },
 	Museum = { "Alarm", "Sets off the gallery alarm" },
 	Circus = { "Encore", "Laughs whenever you run" },
 	Castle = { "Crown", "Hunters always see the wearer" },
