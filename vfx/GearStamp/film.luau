@@ -870,6 +870,53 @@ function scenes.cyclops(eyes: string)
 	end }
 end
 
+-- rise: it gets up and takes its first steps. near: the same from the side of a foot. sit: it sits down and burps. sleep.
+function scenes.house(eyes: string)
+	field(if eyes == "rise" or eyes == "near" then "tiles" else "grass")
+	local who = person(1, CF.lookAlong(V(44, 3, 30), V(0, 0, -1)))
+	me = who
+	local legs = { V(-7, 0, 7), V(7, 0, -7), V(7, 0, 7), V(-7, 0, -7) } -- FR, BL, BR, FL as the server counts them
+	local part = huge("HauntedHouse", { Scale = 1, Mode = "Still", Open = true })
+	part.CFrame = CF.lookAlong(V(0, 0, 0), V(0.3, 0, 1))
+	for i, at in legs do
+		part:SetAttribute("Leg" .. i, at)
+	end
+	local up = eyes == "rise" or eyes == "near"
+	local given = 0
+	local function zone(kind: string, at: any, lands: number, radius: number, foot: number?)
+		local item = make("Part", "Zone", part.Parent)
+		item.Position, item.Transparency = at, 1
+		for key, value in { Kind = kind, Giant = 1, Lands = START + lands, Radius = radius, Foot = foot } do
+			item:SetAttribute(key, value)
+		end
+	end
+	return { times = if up then { 2.9, 3.4, 3.9, 4.3, 4.78, 4.86, 4.95, 5.1, 5.4, 5.8, 6.4, 7.0, 7.15, 7.3, 7.6, 8.4 } elseif eyes == "sleep" then { 2, 3, 4, 5 } else { 1.5, 2.95, 3.04, 3.1, 3.2, 3.4, 3.7, 4.1, 4.8, 5.1, 5.6, 6.4 }, each = function(t)
+		stand(who, CF.lookAlong(V(44, 3, 30), V(0, 0, -1)))
+		if up then
+			part:SetAttribute("Since", START + 3)
+			part:SetAttribute("Mode", if t < 3 then "Still" elseif t < 4.8 then "Stir" else "Walk")
+			if given == 0 and t > 5.4 then
+				given = 1
+				zone("Tread", V(-6, 0, 16), 6.95, 5, 1)
+				zone("Tread", V(8, 0, 2), 6.95, 5, 2)
+				part:SetAttribute("Leg1", V(-6, 0, 16))
+				part:SetAttribute("Leg2", V(8, 0, 2))
+				part.CFrame = CF.lookAlong(V(1, 0, 8), V(0.3, 0, 1))
+			end
+		elseif eyes == "sleep" then
+			part:SetAttribute("Mode", "Sleep")
+		else
+			part:SetAttribute("Mode", if t < 1.4 then "Walk" elseif t < 3 then "Sit" else "Still")
+			if given == 0 and t >= 1.4 then
+				given = 1
+				zone("Sit", V(0, 0, 0), 3, 11)
+			end
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "near" then CF.lookAt(V(-26, 6, 34), V(-2, 12, 6)) else CF.lookAt(V(30, 9, 46), V(3, 19, 0))
+	end }
+end
+
 -- The film --------------------------------------------------------------------------------------------------------------------------------
 local function list3(v: any): { number }
 	return { v.X, v.Y, v.Z }

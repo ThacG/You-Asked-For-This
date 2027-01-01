@@ -28,7 +28,7 @@ GearFx.VIOLET, GearFx.ORANGE, GearFx.IVORY, GearFx.INK, GearFx.CHAR = Color3.fro
 GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearFrame", "GearShade", "GearCracks", "GearJet", "GearDrops", "GearToner", "GearShock", "GearMarks", "GearTape", "GearTapeEnd", "GearTapeBurn", "GearScrap", "GearLines", "GearFoil", "GearPop", "GearChain",
 	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShine", "GlueShade", "GluePrint", "GlueEdge",
 	"PaperTurn", "PaperPuff", "PaperWind", "PaperShadow", "PaperDoodle", "PaperEdge",
-	"HugeJet", "HugeJetL", "HugePour", "HugeClods", "HugeHole", "HugeDust", "HugeStreak", "HugeOuch", "HugeStar", "HugeLeaf" }
+	"HugeJet", "HugeJetL", "HugePour", "HugeClods", "HugeHole", "HugeDust", "HugeStreak", "HugeOuch", "HugeStar", "HugeLeaf", "HugeCloud", "HugeCurl", "HugeRing" }
 
 -- Easing ----------------------------------------------------------------------------------------------------------------------------------
 
@@ -299,7 +299,7 @@ function GearFx.spot(cast: Cast, at: CFrame): Attachment
 end
 
 -- Particles that are thrown at once. props as in Studio, numbers and colours may be plain.
-local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2, GlueDrops = Enum.ParticleFlipbookLayout.Grid2x2, PaperTurn = Enum.ParticleFlipbookLayout.Grid4x4, PaperPuff = Enum.ParticleFlipbookLayout.Grid2x2, HugeClods = Enum.ParticleFlipbookLayout.Grid2x2, HugeDust = Enum.ParticleFlipbookLayout.Grid4x4, HugeLeaf = Enum.ParticleFlipbookLayout.Grid4x4 } :: { [string]: Enum.ParticleFlipbookLayout }
+local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2, GlueDrops = Enum.ParticleFlipbookLayout.Grid2x2, PaperTurn = Enum.ParticleFlipbookLayout.Grid4x4, PaperPuff = Enum.ParticleFlipbookLayout.Grid2x2, HugeClods = Enum.ParticleFlipbookLayout.Grid2x2, HugeCloud = Enum.ParticleFlipbookLayout.Grid2x2, HugeDust = Enum.ParticleFlipbookLayout.Grid4x4, HugeLeaf = Enum.ParticleFlipbookLayout.Grid4x4 } :: { [string]: Enum.ParticleFlipbookLayout }
 function GearFx.emitter(on: Instance, art: string, props: { [string]: any }): ParticleEmitter
 	local item = Instance.new("ParticleEmitter") :: any
 	item.Name, item.Texture, item.Enabled, item.Rate = art, Art.of(`Fx{art}.png`), false, 0

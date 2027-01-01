@@ -12,6 +12,7 @@ local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
 local HugeFxCyclops = require(Client:WaitForChild("HugeFxCyclops"))
+local HugeFxHouse = require(Client:WaitForChild("HugeFxHouse"))
 local HugeFxWorm = require(Client:WaitForChild("HugeFxWorm"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -351,6 +352,9 @@ local function house(now: Shown, time: number, dt: number)
 		for _, name in rig.order do
 			HugeArt.hide(rig, name)
 		end
+		if not now.done.Away then
+			HugeFxHouse.gone(now)
+		end
 		now.done.Away = 1
 		return
 	elseif now.done.Away then
@@ -359,7 +363,14 @@ local function house(now: Shown, time: number, dt: number)
 		now.low = 12
 	end
 	for _, zone in if map then map:GetChildren() else {} do
-		if zone.Name == "Zone" and zone:GetAttribute("Giant") == index and zone:GetAttribute("Kind") == "Tread" then
+		local kind = if zone.Name == "Zone" and zone:GetAttribute("Giant") == index then zone:GetAttribute("Kind") else nil
+		if kind == "Sit" or kind == "Lean" then
+			local lands = zone:GetAttribute("Lands") or 0
+			if time >= lands and lands > (now.own.sat or 0) then
+				now.own.sat = lands
+				HugeFxHouse.sit(now, (zone :: BasePart).Position, lands, zone:GetAttribute("Radius") or 8, kind == "Lean")
+			end
+		elseif kind == "Tread" then
 			local foot = now.feet[CORNERS[zone:GetAttribute("Foot") or 1]]
 			local lands = zone:GetAttribute("Lands") or 0
 			if foot and lands > foot.lands then
@@ -395,6 +406,7 @@ local function house(now: Shown, time: number, dt: number)
 	-- The end of its carpet lies in front of the door, and hangs out like a tongue as soon as it stands.
 	HugeArt.hang(rig, "Tongue", CFrame.Angles(-1.45 * (1 - math.clamp(now.lift / 7, 0, 1)) + (if walks then math.sin(now.clock * 5) * 0.18 - 0.15 else 0), 0, 0))
 	HugeArt.hang(rig, "Chimney", CFrame.Angles(0, 0, math.sin(now.clock * 13) * 0.08 * shake))
+	HugeFxHouse.breathe(now, mode)
 	-- Four legs, and none at all while it pretends.
 	for number, corner in CORNERS do
 		local foot = now.feet[corner]
@@ -404,6 +416,7 @@ local function house(now: Shown, time: number, dt: number)
 			if p >= 1 then
 				foot.at, foot.to = to, nil
 				thump(foot.at, 0.6, 110)
+				HugeFxHouse.step(now, corner, foot.at)
 			else
 				foot.at = foot.from:Lerp(to, p * p * (3 - 2 * p)) + Vector3.yAxis * 8 * math.sin(p * math.pi)
 			end
@@ -436,7 +449,7 @@ end
 local DRAW = { Sandworm = worm, Cyclops = cyclops, HauntedHouse = house } :: { [string]: (Shown, number, number) -> () }
 
 -- What one hears once, when it starts something else.
-local function changed(now: Shown, mode: string)
+local function changed(now: Shown, mode: string, was: string)
 	local body = BODIES[now.kind]
 	if body and body.changed then
 		body.changed(now, mode)
@@ -444,6 +457,11 @@ local function changed(now: Shown, mode: string)
 		Sfx.at(now.at, "CyclopsGrunt", 0.9, 260, 0.75, CHANNEL)
 	elseif now.kind == "HauntedHouse" and (mode == "Stir" or mode == "Lean") then
 		Sfx.at(now.at, "HouseRise", 1, 150, 0.7, CHANNEL)
+		if mode == "Stir" then
+			HugeFxHouse.stir(now, now.part:GetAttribute("Since") or workspace:GetServerTimeNow())
+		end
+	elseif now.kind == "HauntedHouse" and was == "Stir" and (mode == "Walk" or mode == "Carry") then
+		HugeFxHouse.rise(now, mode == "Walk")
 	end
 end
 
@@ -472,6 +490,8 @@ local function part(now: Shown)
 		HugeFxWorm.gone(now)
 	elseif now.kind == "Cyclops" then
 		HugeFxCyclops.gone(now)
+	elseif now.kind == "HauntedHouse" then
+		HugeFxHouse.gone(now)
 	end
 	HugeArt.destroy(now.rig)
 	if now.holding then
@@ -581,8 +601,9 @@ local function draw(dt: number)
 			now.clock += dt
 			local mode = item:GetAttribute("Mode") :: string
 			if mode ~= now.mode then
+				local was = now.mode
 				now.mode = mode
-				changed(now, mode)
+				changed(now, mode, was)
 			end
 			local body = BODIES[now.kind]
 			;(if body then body.draw else DRAW[now.kind])(now, time, dt)
