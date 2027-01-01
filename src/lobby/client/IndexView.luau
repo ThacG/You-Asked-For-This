@@ -393,7 +393,8 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 			line.Text = entry.line or Jokes[entry.of] or ""
 		else
 			unknown()
-			table.insert(list, { WORDS.Prize, Kit.money(Index.Prizes[spot.rank]) })
+			local gain = Index.Prizes[spot.rank]
+			table.insert(list, { WORDS.Prize, `{Kit.money(gain.money)} + {gain.xp} XP` })
 			line.Text = (WORDS.How :: any)[kind]
 		end
 		say(list)

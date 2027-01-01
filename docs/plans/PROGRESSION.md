@@ -33,7 +33,7 @@ Level n begins at `50 * (n - 1) ^ 1.8` experience. The hours assume about 1,300 
 - Every level brings `50 + 5 * level` money, all of them together $30,195. Levels 5, 15, 35, 55, 75 and 95 bring supplies, 25, 45, 65 and 85 a decoration. Decorations that still need a model (`Shop.Waiting`) are owned at once and show as coming soon.
 - What somebody owns already is paid out in money. Supplies without room on the shelf, too.
 - Stands: how many things an office shows, 6 for an intern.
-- Experience: a contract brings `100 * 2 ^ ((difficulty - 4.5) / 3)`, 15% more for each depth after the first up to three times, at least 60 when it was done and a third when it was missed. A side job brings 30, the first try of a day 50 to 200. Nothing else brings any: index, time clock and tutorial pay money and things only (Thac, 1 January 2027).
+- Experience: a contract brings `100 * 2 ^ ((difficulty - 4.5) / 3)`, 15% more for each depth after the first up to three times, at least 60 when it was done and a third when it was missed. A side job brings 30, the first try of a day 50 to 200, a new entry of the index 20 to 300. Nothing else brings any: time clock and tutorial pay money and things only (Thac, 1 January 2027).
 - Somebody who played before there were levels begins with 100 for each contract, 30 for each lost run and 50 for each depth, at most level 50. Once.
 
 ## Index
@@ -49,7 +49,7 @@ Level n begins at `50 * (n - 1) ^ 1.8` experience. The hours assume about 1,300 
 
 | Rarity | Common | Uncommon | Rare | Epic | Legendary | Mythic |
 | --- | --- | --- | --- | --- | --- | --- |
-| Money | $10 | $20 | $40 | $80 | $150 | $300 |
+| Experience and money | 20, $10 | 30, $20 | 50, $40 | 90, $80 | 150, $150 | 300, $300 |
 
 - What has no rarity of its own gets one from its difficulty: up to 3 common, 4 uncommon, 5 and 6 rare, 7 epic, 8 and 9 legendary, 10 mythic.
 - **Each full page:** +2% on everything sold, at most +30%. On top of Good manners.

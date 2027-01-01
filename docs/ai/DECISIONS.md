@@ -6,6 +6,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 | --- | --- | --- |
 | 2027-01-01 | Every key and every controller button can be changed, and the thumb buttons of a touch screen can be moved and resized. A choice that is taken swaps, so nothing ever has two jobs or none. Walking, jumping, looking and the buttons of the menus stay. | Thac asked for it on every device. Roblox owns the rest |
 | 2027-01-01 | The index has one page with a card for every map. A map they have not been to is "???", so the number of maps shows but no name. A card opens the items of its map. | Thac: the index gave all maps away |
+| 2027-01-01 | New entries of the index bring experience again, 20 to 300 by rarity. This changes the next line. Time clock and tutorial still bring none. | Thac: discovering something new should count |
 | 2027-01-01 | Experience only comes from contracts (done or missed), side jobs and the contract of the day. Index, time clock and tutorial pay money and things. | Thac wants levels to show work done |
 | 2027-01-01 | Task 0 goes on after the stop, nothing else does. All ElevenLabs credits that are left may go into it, up to a counter of 117,000 so that nothing costs extra, and recordings that are free for any use (CC0) may be used | Thac: use as much as you want, just get the task done. The stop at 117,000 and the recordings are Claude's choice |
 | 2027-01-01 | Mutations multiply the value of an item in full, also with each other: × 10 and × 20 are × 200. Bad ones make it cheaper, × 0.5. | Thac: crazy scaling is wanted |

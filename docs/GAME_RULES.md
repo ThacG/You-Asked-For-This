@@ -57,7 +57,7 @@ What somebody brought home stays in their stash until they sell it, without a li
 
 Nothing in here can be bought. The numbers are in [progression](plans/PROGRESSION.md).
 
-- **Experience** comes from contracts, more for harder and deeper ones. A failed one still brings a third. Side jobs and the contract of the day bring some, too. Nothing else does: the index, the time clock and the tutorial pay money and things, never experience.
+- **Experience** comes from contracts, more for harder and deeper ones. A failed one still brings a third. Side jobs, new entries of the index and the contract of the day bring some, too. Nothing else does: the time clock and the tutorial pay money and things, never experience.
 - **100 levels**, from Intern to The Boss, and golden stars after that. Every level pays money. Some bring supplies, titles, lamps, decorations and more stands for the office. Rewards come by themselves.
 - **Index:** items, mutations, monsters, objectives, problems and secrets. An entry stays hidden until they brought it home, met it or did it, and then it pays once. The page MAPS has one card for every place. It stays "???" until they worked there, or own something from there. Then it shows the name, how often they worked there and how much they found, and opens the items of that place. A thing counts for whoever has it in their hands or locker at the end, out of the cargo for whoever picked it up first.
 - **Full pages help:** each one makes everything sell for 2% more, up to 30%. A full page of a place makes better finds there likelier. Collecting mutations makes mutations likelier. Of a crew, the best bonus counts for everybody.

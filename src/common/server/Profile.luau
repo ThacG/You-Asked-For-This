@@ -135,12 +135,14 @@ end
 
 -- Entries of the index: how many and the best value of each. raise: they may have been counted before.
 local function learn(now: Shop.Profile, entries: { [string]: { number } }, raise: boolean): boolean
-	local fresh, day, new = nil, Index.day(os.time()), false
+	local fresh, day, xp, new = nil, Index.day(os.time()), 0, false
 	for id, row in entries do
 		local put = if raise then Index.raise else Index.add
 		if type(row) == "table" and put(now.index, id, math.min(whole(row[1]), 1e6), whole(row[2]), day) then
 			fresh = fresh or news(now)
-			give(now, fresh, nil, nil, Index.prize(id))
+			local prize = Index.prize(id)
+			xp += prize.xp
+			give(now, fresh, nil, nil, prize.money)
 			table.insert(fresh.entries, id)
 			new = true
 		end
@@ -150,6 +152,9 @@ local function learn(now: Shop.Profile, entries: { [string]: { number } }, raise
 			give(now, news(now), { id }, nil, 0)
 			new = true
 		end
+	end
+	if xp > 0 then
+		climb(now, xp)
 	end
 	return new
 end

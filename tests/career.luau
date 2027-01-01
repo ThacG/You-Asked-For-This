@@ -193,9 +193,9 @@ return function(theatre: any, run: any, server: any, common: any, Party: any, Ro
 		end)
 		here.run(2)
 		local now = profile(here, 1)
-		local xp = 300 -- entries bring money, never experience
+		local xp = 300 + Index.prize("IMug").xp + Index.prize("MGolden").xp + Index.prize("BZombie").xp
 		eq(now.xp, xp); eq(now.rewarded, Levels.steps(xp))
-		local money = Index.prize("IMug") + Index.prize("MGolden") + Index.prize("BZombie")
+		local money = Index.prize("IMug").money + Index.prize("MGolden").money + Index.prize("BZombie").money
 		for step = 2, now.rewarded do
 			money += Levels.reward(step).money
 		end
@@ -278,7 +278,7 @@ return function(theatre: any, run: any, server: any, common: any, Party: any, Ro
 		here.run(3)
 		local now = profile(here, 1)
 		local start = Levels.start({ contracts = 20, runs = 12, wins = 6, depth = 4 })
-		eq(now.xp, start); eq(ann:GetAttribute("Level"), Levels.state(now.xp).level); ok(ann:GetAttribute("Rank"), "rank")
+		ok(now.xp > start, "with the index"); eq(ann:GetAttribute("Level"), Levels.state(now.xp).level); ok(ann:GetAttribute("Rank"), "rank")
 		eq(now.index.IMug[1], 2); eq(now.index.IMug[2], 99); eq(now.stats.bestFind, 77); eq(now.owned.Trainers, 1)
 		eq(here.Perks.view(ann).cash, 700 + now.extra - 200)
 		here.quit(ann); here.run(3)
