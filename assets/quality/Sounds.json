@@ -115,13 +115,75 @@
   "kind": "sound",
   "words": "a big baby crying loudly and comically",
   "like": "ThingScream",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "f16f908be537",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.8,
+    "body": 7.7,
+    "shape": 8.5,
+    "clean": 8.0
+   },
+   "heard": "cartoon baby throwing a tantrum",
+   "good": "hilarious gasping between wails",
+   "improve": "add chest resonance and a trailing sob"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "f16f908be537",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a zombie groaning 84%, not like a big baby crying loudly and comically"
+   ]
+  }
  },
  "BabyLullaby": {
   "kind": "sound",
   "words": "somebody humming a lullaby, a little out of tune",
   "like": "ThingMumble",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "d4612e33804f",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 9.1,
+    "mood": 8.6,
+    "body": 8.0,
+    "shape": 8.5,
+    "clean": 8.3
+   },
+   "heard": "someone humming a sleepy tune",
+   "good": "believable breath and wandering pitch",
+   "improve": "soften the slightly buzzy sustained notes"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "d4612e33804f",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "BabySnore": {
   "kind": "loop",
@@ -2584,7 +2646,37 @@
   "words": "a broken distorted alarm",
   "like": "PhoneRing",
   "brief": "the endless offices close: a warped old alarm bends out of tune in the lamp buzz, wrong and uneasy",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "f6442b5aa5dc",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.7,
+    "mood": 8.5,
+    "body": 8.2,
+    "shape": 8.0,
+    "clean": 7.5
+   },
+   "heard": "malfunctioning evacuation horn",
+   "good": "unsettling sagging pitch and dying motor",
+   "improve": "establish a distinct fluorescent buzz underneath"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "f6442b5aa5dc",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ClosingBeach": {
   "kind": "sound",
@@ -7450,7 +7542,37 @@
   "kind": "sound",
   "words": "an eager happy mumble of a funny little character, no real words",
   "like": "ThingMumble",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "ca17a1d27813",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 8.7,
+    "body": 7.5,
+    "shape": 8.4,
+    "clean": 7.6
+   },
+   "heard": "excited little creature blurting gibberish",
+   "good": "eager pickup and springy finish",
+   "improve": "smooth the thin, pinched upper vowels"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "ca17a1d27813",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "NutCrack": {
   "kind": "sound",
@@ -13324,7 +13446,37 @@
   "kind": "sound",
   "words": "a short winner fanfare by a small brass band",
   "like": "RankUp",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "b8382422ac7c",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 9.2,
+    "mood": 9.0,
+    "body": 8.0,
+    "shape": 8.6,
+    "clean": 8.0
+   },
+   "heard": "jaunty brass band announcing a winner",
+   "good": "buoyant spacing and satisfying resolution",
+   "improve": "introduce subtle breath and tuning differences"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "b8382422ac7c",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "WitchCackle": {
   "kind": "sound",

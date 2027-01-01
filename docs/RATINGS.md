@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 315 | 6 | 45 |
+| [Sounds](#sounds) | 376 | 8.2 | 320 | 6 | 40 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
 
@@ -879,13 +879,10 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.9** | Zombie Step | Astra: extend the dragging scrape and emphasize uneven weight transfer | Astra |
 | **7.4** | Shark Swim | Astra: sustain slicing wake instead of splash | Astra |
 | **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
-| **–** | Baby Cry | nobody has judged it yet | computer |
-| **–** | Baby Lullaby | nobody has judged it yet | computer |
 | **–** | Baby Snore | nobody has judged it yet | computer |
 | **–** | Basket Drop | nobody has judged it yet | computer |
 | **–** | Boss Phone | nobody has judged it yet | computer |
 | **–** | Chest Up | nobody has judged it yet | computer |
-| **–** | Closing Backrooms | nobody has judged it yet | computer |
 | **–** | Closing Hospital | nobody has judged it yet | computer |
 | **–** | Crab Clicks | nobody has judged it yet | computer |
 | **–** | Crab Scuttle | nobody has judged it yet | computer |
@@ -897,7 +894,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Net Throw | nobody has judged it yet | computer |
 | **–** | Noob Hello 1 | nobody has judged it yet | computer |
 | **–** | Noob Hello 2 | nobody has judged it yet | computer |
-| **–** | Noob Hello 3 | nobody has judged it yet | computer |
 | **–** | Nut Crack | nobody has judged it yet | computer |
 | **–** | Nut Drum | nobody has judged it yet | computer |
 | **–** | Page Flip 2 | nobody has judged it yet | computer |
@@ -923,9 +919,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ui Hover 2 | nobody has judged it yet | computer |
 | **–** | Ui Tap 1 | nobody has judged it yet | computer |
 | **–** | Ui Tap 2 | nobody has judged it yet | computer |
-| **–** | Winner Fanfare | nobody has judged it yet | computer |
 
-<details><summary>315 sounds that are good enough</summary>
+<details><summary>320 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -936,6 +931,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Cat Yowl | Astra: expressive pitch break | Astra |
 | **8** | Ceiling Creak | Astra: pronounced initial fracture | Astra |
 | **8** | Ceiling Rumble | Astra: varied debris sizes | Astra |
+| **8** | Closing Backrooms | Astra: unsettling sagging pitch and dying motor | Astra |
 | **8** | Closing Castle | Astra: expressive horn bend and recoil | Astra |
 | **8** | Clown Giggle | Astra: wonderfully unhinged pitch contour | Astra |
 | **8** | Contract Stamp | Astra: decisive double action | Astra |
@@ -1078,6 +1074,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Level Up | Astra: immediately readable melodic ascent | Astra |
 | **8.2** | Lunchbox | Astra: satisfying metallic closure | Astra |
 | **8.2** | Machine Wake | Astra: charming mechanical sequence | Astra |
+| **8.2** | Noob Hello 3 | Astra: eager pickup and springy finish | Astra |
 | **8.2** | Pad Step | Astra: friendly activation feedback | Astra |
 | **8.2** | Page Flip 1 | Astra: clear sweep into a light landing | Astra |
 | **8.2** | Passage Whoosh | Astra: impressive scale and reveal | Astra |
@@ -1141,6 +1138,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Ui No | Astra: gentle unobtrusive refusal | Astra |
 | **8.3** | Wolf Howl | Astra: haunting pitch descent | Astra |
 | **8.3** | Wolf Sniff | Astra: purposeful sniff groups and final breath | Astra |
+| **8.4** | Baby Cry | Astra: hilarious gasping between wails | Astra |
 | **8.4** | Bear Slam | Astra: excellent weight and scattered debris | Astra |
 | **8.4** | Boss Angry 3 | Astra: wonderfully indignant rasp | Astra |
 | **8.4** | Boss Page | Astra: crisp papery attack | Astra |
@@ -1172,6 +1170,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Wade Step | Astra: convincing weight beneath splash | Astra |
 | **8.4** | Wizard Mumble | Astra: convincing incantation cadence | Astra |
 | **8.4** | Wrench Turn | Astra: satisfying mechanical resistance | Astra |
+| **8.5** | Baby Lullaby | Astra: believable breath and wandering pitch | Astra |
 | **8.5** | Bees Buzz | Astra: convincing overlapping wing pitches | Astra |
 | **8.5** | Boss Happy 4 | Astra: immediately readable enthusiasm | Astra |
 | **8.5** | Boss Mumble 1 | Astra: excellent grumpy inflection | Astra |
@@ -1215,6 +1214,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.6** | Thing Pant | Astra: expressive exhausted final breath | Astra |
 | **8.6** | Tide Rush | Astra: powerful swell and foamy retreat | Astra |
 | **8.6** | Tornado Lift | Astra: hilarious rising release | Astra |
+| **8.6** | Winner Fanfare | Astra: buoyant spacing and satisfying resolution | Astra |
 | **8.7** | Boss Mumble 3 | Astra: excellent grumpy personality | Astra |
 | **8.7** | Chicken Caught | Astra: wonderfully escalating panic | Astra |
 | **8.7** | Chicken Cluck | Astra: unmistakable relaxed rhythm | Astra |
