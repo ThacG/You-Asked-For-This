@@ -1,6 +1,5 @@
 """Resolve photo detail and weathering in the atlas tangent frame."""
 from functools import lru_cache
-from pathlib import Path
 from zlib import crc32
 
 import cv2
@@ -9,8 +8,9 @@ import numpy as np
 import looks
 import palette
 from atlas import dot, unit
+from home import LOCAL
 
-PHOTOS = Path(__file__).resolve().parents[2] / "assets/.local/Materials"
+PHOTOS = LOCAL/"Materials"
 
 
 def rgb(hexcode):

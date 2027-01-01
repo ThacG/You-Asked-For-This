@@ -24,8 +24,11 @@ import sys
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-KNOWN = ROOT/"assets/.local/tools/gate"
-BOOK, LOCAL, HELD = ROOT/"assets/quality", ROOT/"assets/.local", ROOT/"src/run/shared/Unfinished.luau"
+MAIN = ROOT                                                         # where models and pictures are. A worktree has neither, the main folder does
+if not (ROOT/"assets/.local").exists():
+    MAIN = pathlib.Path(subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()).parent
+KNOWN = MAIN/"assets/.local/tools/gate"
+BOOK, LOCAL, HELD = ROOT/"assets/quality", MAIN/"assets/.local", ROOT/"src/run/shared/Unfinished.luau"
 # What gets judged, from 0 to 10.
 MODEL = ("recognise", "match", "detail", "surface", "clean")
 MAP = ("recognise", "match", "landmarks", "life", "light", "ground", "play")
@@ -37,7 +40,7 @@ MADE = {"screen": (("match", "readable", "devices", "touch", "clean"), 2), "effe
 TARGET = {"hero": 9, "normal": 8, "small": 7, "map": 8, "art": 8}
 MOST = {"hero": 20000, "normal": 8000, "small": 3000}               # triangles, set by Thac. Roblox takes 20,000 per mesh.
 TRIES = 3
-PICTURES, WORKS, PREVIEWS = BOOK/"Pictures.json", BOOK/"Made.json", ROOT/"assets/previews"
+PICTURES, WORKS, PREVIEWS = BOOK/"Pictures.json", BOOK/"Made.json", MAIN/"assets/previews"
 # Effects that were finished before concept art had to pass.
 OLD_EFFECTS = {"CapsuleLaunch", "CapsuleRun", "DeskLife", "OfficeSurfaces", "PlaceSurfaces", "PodLaunch", "ShopSurfaces", "SpaceSky"}
 # In the game before the gate existed. They stay until they are built again, and have to pass then.
@@ -146,7 +149,7 @@ def made_state(row):
     why, got = [], score(row["marks"])
     if row["kind"] != "animation" and art_state(row.get("picture", ""))[0] != "PASS":
         why.append(f"{row.get('picture', 'no picture')} has not passed")
-    if len([s for s in row.get("shots", []) if (ROOT/s).exists()]) < MADE[row["kind"]][1]:
+    if len([s for s in row.get("shots", []) if (MAIN/s).exists()]) < MADE[row["kind"]][1]:
         why.append(f"fewer than {MADE[row['kind']][1]} captures")
     if got < 8:
         why.append("; ".join(row.get("faults", [])))
@@ -238,7 +241,7 @@ def stops(place, name, row):
         out.append(art_state(row["picture"])[2])
     if name == "map":
         shots = row["rounds"][-1].get("shots", []) if row.get("rounds") else []
-        if len([s for s in shots if (ROOT/s).exists()]) < 3:
+        if len([s for s in shots if (MAIN/s).exists()]) < 3:
             out.append("fewer than 3 pictures from the game")
         bad = [n for n in book(place)["models"] if state(place, n)[0] != "PASS"]
         if bad:
@@ -386,7 +389,7 @@ def compare(place, names):
         card[y:y+im.shape[0], x:x+im.shape[1]] = im
         return card
     for i, n in enumerate(names):
-        art = cv2.imread(str(ROOT/"assets/previews"/rows[n]["picture"]))
+        art = cv2.imread(str(PREVIEWS/rows[n]["picture"]))
         x0, y0, x1, y1 = np.array(rows[n]["box"])*np.tile(art.shape[1::-1], 2)
         mine = sheet[int(i//wide*h):int((i//wide+1)*h), int(i % wide*w):int((i % wide+1)*w)]
         pair = [art[int(y0):int(y1), int(x0):int(x1)], mine]

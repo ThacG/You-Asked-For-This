@@ -13,6 +13,7 @@ import hashlib
 import json
 import pathlib
 import shutil
+import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -20,6 +21,8 @@ import ears  # noqa: E402
 
 ROOT = ears.ROOT
 BOOK, LOCAL = ROOT / "assets/quality/Sounds.json", ROOT / "assets/.local"
+if not LOCAL.exists():  # a worktree, the sounds are in the main folder
+    LOCAL = pathlib.Path(subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()).parent / "assets/.local"
 FOLDERS = [LOCAL / p for p in ("Creatures/audio", "CapsuleRun/audio", "CapsuleRun/Film/audio", "Music", "BossDesk/audio")]
 KINDS, TARGET = ("sound", "loop", "room", "music"), 8
 

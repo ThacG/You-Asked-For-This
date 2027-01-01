@@ -15,15 +15,16 @@ import types
 sys.dont_write_bytecode = True
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-OUT, K = ROOT/"assets/.local/Items", 4
-BIG = OUT/"big"
-SET = BIG/"CapsuleRun/Items"
 sys.path[:0] = [str(HERE), str(ROOT/"scripts/materials"), str(ROOT/"scripts/quality"), str(ROOT/"scripts/blender/boss_desk")]
 import numpy as np
 import bake
 import colours
 import gate
 import palette
+
+OUT, K = gate.LOCAL/"Items", 4
+BIG = OUT/"big"
+SET = BIG/"CapsuleRun/Items"
 
 colours.add()
 bake.atlas.batches = lambda models: [models] if models else []      # one picture for each concept sheet, about 100 pixels for a stud
