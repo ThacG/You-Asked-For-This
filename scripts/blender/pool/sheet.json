@@ -1,0 +1,402 @@
+{
+ "picture": "Concept_Pool_Models1.png",
+ "pixels": {
+  "Concept_Pool_Models1.png": [
+   1280,
+   720
+  ]
+ },
+ "models": {
+  "DivingTower": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    32,
+    5,
+    228,
+    240
+   ],
+   "turn": 60,
+   "free": [
+    [
+     [
+      -3.4,
+      3.4
+     ],
+     [
+      -9,
+      -3.6
+     ],
+     [
+      12.1,
+      18
+     ]
+    ],
+    [
+     [
+      -3.4,
+      3.4
+     ],
+     [
+      -9,
+      -3.6
+     ],
+     [
+      24.1,
+      30
+     ]
+    ]
+   ]
+  },
+  "TowerTop": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    92,
+    5,
+    220,
+    72
+   ],
+   "turn": 60,
+   "hangs": true,
+   "swims": true
+  },
+  "SlideCurve": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    250,
+    25,
+    412,
+    240
+   ],
+   "turn": 0,
+   "joints": {
+    "in": [
+     8,
+     4.5,
+     4
+    ],
+    "out": [
+     -4.5,
+     -8,
+     1
+    ],
+    "radius": 12.5
+   }
+  },
+  "SlideStraight": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    455,
+    40,
+    645,
+    238
+   ],
+   "turn": 40,
+   "joints": {
+    "in": [
+     0,
+     8,
+     1
+    ],
+    "out": [
+     0,
+     -8,
+     1
+    ]
+   },
+   "free": [
+    [
+     [
+      -3,
+      3
+     ],
+     [
+      -8,
+      8
+     ],
+     [
+      1.05,
+      5
+     ]
+    ]
+   ]
+  },
+  "SlidePost": {
+   "class": "normal",
+   "most": 400,
+   "px": [
+    255,
+    95,
+    345,
+    232
+   ],
+   "turn": 0
+  },
+  "LifeguardChair": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    655,
+    8,
+    798,
+    238
+   ],
+   "turn": 25,
+   "free": [
+    [
+     [
+      -2,
+      2
+     ],
+     [
+      -2.4,
+      2.4
+     ],
+     [
+      6.9,
+      11
+     ]
+    ]
+   ]
+  },
+  "BathPlug": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    845,
+    95,
+    995,
+    220
+   ],
+   "turn": 0
+  },
+  "PlugChain": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    910,
+    95,
+    1030,
+    238
+   ],
+   "turn": 0,
+   "hangs": true
+  },
+  "WaveMachine": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    1052,
+    15,
+    1265,
+    232
+   ],
+   "turn": 20
+  },
+  "WaveWheel": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    1180,
+    55,
+    1262,
+    190
+   ],
+   "turn": 20,
+   "hangs": true,
+   "swims": true
+  },
+  "WaveBell": {
+   "class": "normal",
+   "most": 500,
+   "px": [
+    1068,
+    50,
+    1106,
+    95
+   ],
+   "turn": 20,
+   "hangs": true,
+   "swims": true
+  },
+  "PoolLockers": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    12,
+    265,
+    226,
+    460
+   ],
+   "turn": -15
+  },
+  "LockerLeaf": {
+   "class": "normal",
+   "most": 300,
+   "px": [
+    165,
+    275,
+    225,
+    440
+   ],
+   "turn": -15,
+   "hangs": true
+  },
+  "PoolBench": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    245,
+    305,
+    460,
+    455
+   ],
+   "turn": -25
+  },
+  "TowelRail": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    462,
+    285,
+    638,
+    455
+   ],
+   "turn": -15
+  },
+  "ShowerColumn": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    665,
+    250,
+    820,
+    462
+   ],
+   "turn": 0
+  },
+  "SaunaHut": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    835,
+    255,
+    1042,
+    458
+   ],
+   "turn": -30,
+   "free": [
+    [
+     [
+      -8,
+      8
+     ],
+     [
+      -8,
+      2.6
+     ],
+     [
+      0.05,
+      9.6
+     ]
+    ]
+   ]
+  },
+  "SaunaStove": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1078,
+    248,
+    1262,
+    458
+   ],
+   "turn": -15
+  },
+  "IceKiosk": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    12,
+    488,
+    265,
+    698
+   ],
+   "turn": -15
+  },
+  "SwimRing": {
+   "class": "normal",
+   "most": 1000,
+   "px": [
+    270,
+    500,
+    436,
+    688
+   ],
+   "turn": 0
+  },
+  "RubberDuck": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    452,
+    490,
+    632,
+    695
+   ],
+   "turn": 45,
+   "free": [
+    [
+     [
+      -4,
+      4
+     ],
+     [
+      1,
+      7.5
+     ],
+     [
+      6.1,
+      12
+     ]
+    ]
+   ]
+  },
+  "TiledColumn": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    692,
+    482,
+    802,
+    695
+   ],
+   "turn": 0
+  },
+  "PoolLadder": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    860,
+    492,
+    1022,
+    705
+   ],
+   "turn": -35
+  },
+  "TubPalm": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1056,
+    465,
+    1272,
+    705
+   ],
+   "turn": 0
+  }
+ }
+}
