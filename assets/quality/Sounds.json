@@ -236,7 +236,39 @@
   "words": "something dropped in a basket",
   "like": "LootThud",
   "brief": "an item is dropped into a wire shopping basket, a soft thud and a wire rattle",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "166e7aa66eaf",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.0,
+    "body": 8.3,
+    "shape": 8.1,
+    "clean": 7.6
+   },
+   "heard": "Heavy object bouncing in a metal container",
+   "good": "Distinct thump and springy rebound",
+   "improve": "Shorten the buzzy metallic tail"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "166e7aa66eaf",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 98%, not like something dropped in a basket"
+   ]
+  }
  },
  "BatPing": {
   "kind": "sound",
@@ -4554,7 +4586,39 @@
   "kind": "sound",
   "words": "a toy robot dog barking through a small tin speaker",
   "like": "DogBark",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "e1644ad5eeed",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.8,
+    "body": 8.0,
+    "shape": 8.6,
+    "clean": 8.4
+   },
+   "heard": "Clockwork puppy barking three times",
+   "good": "Regular robotic cadence and playful timbre",
+   "improve": "Add subtle speaker grille buzz"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "e1644ad5eeed",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a witch cackling 100%, not like a toy robot dog barking through a small tin speaker"
+   ]
+  }
  },
  "DogWhine": {
   "kind": "sound",
@@ -5504,7 +5568,37 @@
   "kind": "sound",
   "words": "a cloth flag snapping open in the wind",
   "like": "PageFlip1",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "489a7d8578d0",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 7.9,
+    "body": 8.0,
+    "shape": 8.4,
+    "clean": 7.8
+   },
+   "heard": "Cloth snapping outward then fluttering",
+   "good": "Convincing rush, taut crack and release",
+   "improve": "Trim residual airy noise slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "489a7d8578d0",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "FlaskSmash": {
   "kind": "sound",
@@ -7114,7 +7208,39 @@
   "kind": "sound",
   "words": "a stiff paper map being unfolded and folded again",
   "like": "PageFlip1",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "1dc60e462fd9",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 7.8,
+    "body": 8.4,
+    "shape": 8.3,
+    "clean": 8.3
+   },
+   "heard": "large paper sheet shaken and refolded",
+   "good": "broad papery movement",
+   "improve": "sharpen the final crease"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "1dc60e462fd9",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like rustling paper 100%, not like a stiff paper map being unfolded and folded again"
+   ]
+  }
  },
  "MirrorTurnLoop": {
   "kind": "loop",
@@ -7578,13 +7704,75 @@
   "kind": "sound",
   "words": "a wooden nutcracker jaw cracking a big nut",
   "like": "SnackCrunch",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "8fc9fa3f156c",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 7.8,
+    "body": 7.8,
+    "shape": 8.3,
+    "clean": 8.5
+   },
+   "heard": "brittle shell cracking in a clamp",
+   "good": "satisfying splintering double crack",
+   "improve": "deepen wooden jaw resonance"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "8fc9fa3f156c",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like biting and chewing 76%, not like a wooden nutcracker jaw cracking a big nut"
+   ]
+  }
  },
  "NutDrum": {
   "kind": "sound",
   "words": "one dry beat on a tin toy drum",
   "like": "ContractStamp",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "1047b8451834",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.2,
+    "body": 7.2,
+    "shape": 7.8,
+    "clean": 8.5
+   },
+   "heard": "short metallic drum bonk",
+   "good": "playful pitched attack",
+   "improve": "add a little drumhead tension and tin buzz"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "1047b8451834",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "OfferChime": {
   "kind": "sound",
@@ -7945,7 +8133,37 @@
   "words": "turning a page",
   "like": "ContractStamp",
   "brief": "one page of a ring binder is turned",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "75bd46ec923f",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.0,
+    "body": 8.4,
+    "shape": 8.2,
+    "clean": 7.9
+   },
+   "heard": "thick page turning",
+   "good": "satisfying substantial landing",
+   "improve": "distinguish metal rings from paper rustle"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "75bd46ec923f",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "PageFlip4": {
   "kind": "sound",
@@ -8119,7 +8337,39 @@
   "words": "a pencil writing on paper",
   "like": "ContractStamp",
   "brief": "an item is marked to be sold, a pencil makes a quick tick mark on paper",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "7ab3381d6e4d",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 8.0,
+    "body": 8.0,
+    "shape": 8.5,
+    "clean": 8.1
+   },
+   "heard": "pencil scratching a check",
+   "good": "dry grain and convincing reversal",
+   "improve": "soften slightly abrasive upper frequencies"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "7ab3381d6e4d",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a synthesizer chord 100%, not like a pencil writing on paper"
+   ]
+  }
  },
  "PencilTick3": {
   "kind": "sound",
@@ -10164,7 +10414,39 @@
   "words": "paper sliding on a desk",
   "like": "ContractStamp",
   "brief": "a list is scrolled a little, paper slides a short way over a desk",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "5ec6e93d994d",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 7.8,
+    "body": 7.9,
+    "shape": 8.2,
+    "clean": 8.0
+   },
+   "heard": "sheet sliding into a stop",
+   "good": "clear friction and arrest",
+   "improve": "soften the slightly mechanical closing knock"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "5ec6e93d994d",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 58%, not like paper sliding on a desk"
+   ]
+  }
  },
  "ScrollPaper3": {
   "kind": "sound",
@@ -11156,7 +11438,37 @@
   "kind": "sound",
   "words": "one boot step in deep snow",
   "like": "PadStep",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "742c50c6e8e4",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 7.9,
+    "body": 8.2,
+    "shape": 8.0,
+    "clean": 8.2
+   },
+   "heard": "heavy footfall in powder",
+   "good": "substantial cushioned impact",
+   "improve": "bring out a little more crystalline crunch"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "742c50c6e8e4",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "SnowStep4": {
   "kind": "sound",
@@ -12050,7 +12362,37 @@
   "words": "pulling out a cardboard card",
   "like": "ContractStamp",
   "brief": "another tab of the index is chosen, a card divider is pulled up",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "33a0ee3e2755",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 7.8,
+    "body": 8.1,
+    "shape": 8.0,
+    "clean": 7.9
+   },
+   "heard": "stiff card scraped out of a slot",
+   "good": "convincing resistance and release",
+   "improve": "tame the sharpest friction squeak"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "33a0ee3e2755",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "TagYou": {
   "kind": "sound",
@@ -12757,7 +13099,37 @@
   "kind": "sound",
   "words": "a turtle pulling its head into the shell and popping out again, comical",
   "like": "ClownPop",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "7614616f7a10",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 9.2,
+    "body": 7.9,
+    "shape": 9.0,
+    "clean": 8.9
+   },
+   "heard": "cartoon slurp, pause, then cork pop",
+   "good": "excellent comic anticipation",
+   "improve": "give the retraction slightly more physical substance"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "7614616f7a10",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "TurtleStep": {
   "kind": "sound",
@@ -13919,35 +14291,36 @@
   ],
   "older": "28655d3def66",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "04695ce02716",
+   "on": "2027-01-01",
+   "stamp": "21b0fe5167a5",
    "marks": {
-    "recognise": 7,
+    "recognise": 3,
     "loud": 9.5,
-    "real": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like a drum hit 84%, not like a dragging footstep"
+    "sounds like a pig grunting 43%, not like a dragging footstep"
    ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "04695ce02716",
    "listened": true,
-   "mark": 6.9,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "21b0fe5167a5",
+   "mark": 8.2,
    "marks": {
-    "recognise": 6.6,
-    "mood": 6.5,
-    "body": 7.1,
-    "shape": 6.4,
-    "clean": 7.9
+    "recognise": 8.4,
+    "mood": 8.0,
+    "body": 8.2,
+    "shape": 8.3,
+    "clean": 8.0
    },
-   "heard": "heavy footfall with a short scuff",
-   "good": "solid landing",
-   "improve": "extend the dragging scrape and emphasize uneven weight transfer",
-   "redo": ""
+   "heard": "solid footfall followed by a rough sliding scrape",
+   "good": "pronounced heel weight",
+   "improve": "slightly dull the hissy drag"
   }
  }
 }
