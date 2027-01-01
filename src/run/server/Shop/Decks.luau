@@ -80,9 +80,24 @@ function Decks.into(at: Place, x: number, z: number): (number, number)
 	return dx * cos - dz * sin, dx * sin + dz * cos
 end
 
+-- Every house people can walk into, with or without an upstairs.
+function Decks.houses(plan: any): { Place }
+	local list: { Place } = {}
+	for _, one in plan.homes or {} do
+		table.insert(list, { kind = one.kind, x = one.x, z = one.z, turn = -math.atan2(one.outX, one.outZ) })
+	end
+	return list
+end
+
 -- Nothing on the ground lies under the steps or in a counter of a house. The planner only knows its walls.
 function Decks.clear(plan: any)
-	for _, at in places(plan) do
+	local all = places(plan)
+	for _, at in Decks.houses(plan) do
+		if not Decks.Rows[at.kind] and Furniture.List[at.kind].shown then
+			table.insert(all, at)
+		end
+	end
+	for _, at in all do
 		for _, spots in { plan.loot, plan.food, plan.hides } do
 			for i = #spots, 1, -1 do
 				local x, z = Decks.into(at, spots[i].x, spots[i].z)
@@ -134,6 +149,53 @@ function Decks.level(plan: any, x: number, z: number, y: number): number?
 		end
 	end
 	return best
+end
+
+-- The roof, the porch or the rock somebody stands on in an open place, measured from the zero of the map. y: where their middle is.
+function Decks.roof(plan: any, x: number, z: number, y: number): number?
+	local best = nil :: number?
+	local function look(kind: string, at: Place)
+		local row = Furniture.List[kind]
+		local reach = (row.w + row.d) / 2 + 2
+		if math.abs(at.x - x) > reach or math.abs(at.z - z) > reach then
+			return
+		end
+		local lx, lz = Decks.into(at, x, z)
+		local base = if plan.height then plan.height(at.x, at.z) else 0
+		for _, solid in row.solids or {} do
+			local top = Decks.top(solid, lx, lz)
+			if top and top > Decks.High and y > base + top - 0.5 and base + top > (best or -math.huge) then
+				best = base + top
+			end
+		end
+	end
+	for _, one in plan.pieces or {} do
+		look(one.kind, one)
+	end
+	for _, at in Decks.houses(plan) do
+		look(at.kind, at)
+	end
+	return best
+end
+
+-- How high the upper side of a solid is over one point of its model, or nil beside it.
+function Decks.top(solid: Solid, x: number, z: number): number?
+	local a, b = math.rad(solid[7] or 0), math.rad(solid[8] or 0)
+	local rise = math.cos(a) * math.cos(b) -- how far the side that looks up does so
+	if rise < 0.2 then
+		return nil
+	end
+	-- the axes of the box, turned around X after Z
+	local half = solid[5] / 2
+	local up = { -math.sin(b), rise, math.sin(a) * math.cos(b) }
+	local dx, dz = x - solid[1] - up[1] * half, z - solid[3] - up[3] * half
+	local dy = -(up[1] * dx + up[3] * dz) / up[2]
+	local across = math.cos(b) * dx + math.cos(a) * math.sin(b) * dy + math.sin(a) * math.sin(b) * dz
+	local along = -math.sin(a) * dy + math.cos(a) * dz
+	if math.abs(across) > solid[4] / 2 or math.abs(along) > solid[6] / 2 then
+		return nil
+	end
+	return solid[2] + up[2] * half + dy
 end
 
 -- The staff loft of the supermarket --------------------------------------------------------------------------------

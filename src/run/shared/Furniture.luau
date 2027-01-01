@@ -8,7 +8,7 @@ local Furniture = {}
 
 export type Class = "Light" | "Firm" | "Tall" | "Fixed"
 export type Made = "Metal" | "Wood" | "Glass" | "Cloth" | "Paper" | "Food" | "Stone" | "Plant"
-export type Row = { w: number, d: number, h: number, class: Class, made: Made, color: string, solids: { { number } }?, block: { number }?, square: boolean?, floor: { number }?, moving: { { any } }?, stand: boolean? } -- floor: the numbers of the solids somebody walks on, they stay when the rest breaks. stand: the stand-in of a tall hall is drawn from its solids. The four before it only in the open places: what stops people, one box for the planner if they can walk in, only quarter turns, and parts that clients turn
+export type Row = { w: number, d: number, h: number, class: Class, made: Made, color: string, solids: { { number } }?, block: { number }?, square: boolean?, floor: { number }?, moving: { { any } }?, stand: boolean?, shown: number? } -- shown: how many of the solids a camera may stop at, the ones after it only carry people. floor: the numbers of the solids somebody walks on, they stay when the rest breaks. stand: the stand-in of a tall hall is drawn from its solids. The four before it only in the open places: what stops people, one box for the planner if they can walk in, only quarter turns, and parts that clients turn
 
 local function row(w: number, d: number, h: number, class: Class, made: Made, color: string): Row
 	return { w = w, d = d, h = h, class = class, made = made, color = color }

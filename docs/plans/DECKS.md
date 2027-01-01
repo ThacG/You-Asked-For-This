@@ -33,6 +33,6 @@ The spots are in `map.upper`, not in `map.loot`. Problems, traps and objectives 
 ## Adding one
 
 1. Model the floor, the opening and the steps. The opening has to lie fully inside the outline of the floor, otherwise the floor closes it.
-2. Add the solids with a ramp and the fill under it in the `solids.py` of the place, then run `scripts/open_pieces.py`.
+2. Add the solids with a ramp and the fill under it in the `solids.py` of the place, then run `scripts/open_pieces.py`. For roofs, stairs and walls nobody lists there, `python scripts/quality/solid_fit.py Piece` finds the boxes and writes them to `scripts/blender/more_solids.json`, which also takes boxes written by hand. `python scripts/quality/solid.py Piece` compares model and boxes, and the suite `solid` walks the stairs.
 3. Add a row to `Decks.Rows` with its floors, loot and lamps.
 4. Run the suites `decks` and the one of the place.

@@ -399,7 +399,13 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	check("the treasure of the deep floats", kind ~= nil)
 	-- In the middle of a current, where the water is open.
 	local band = plan.tide[1]
-	ax, az = math.round((band.x + band.tx) / 4) * 2, math.round((band.z + band.tz) / 4) * 2
+	local open = field.walk(plan, 2)
+	for _, t in { 0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65 } do -- the nearest to its middle where nothing stands
+		ax, az = math.round((band.x + (band.tx - band.x) * t) / 2) * 2, math.round((band.z + (band.tz - band.z) * t) / 2) * 2
+		if open[at(ax, az)] ~= nil then
+			break
+		end
+	end
 	check("that spot is open", field.walk(plan, 2)[at(ax, az)] ~= nil)
 	items = { [1] = { kind = kind, place = "World" }, [2] = { kind = "Stapler", place = "World" } }
 	lying = { { id = 1, position = V.new(-ax, 0.6, az), heavy = false }, { id = 2, position = V.new(-ax, 0.6, az), heavy = false } }

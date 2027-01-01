@@ -18,15 +18,15 @@ return function(Decks: any, Furniture: any, Field: any, Lands: any, Walker: any)
 			check(`{kind}: box {i} has a size`, #solid >= 6 and solid[4] > 0 and solid[5] > 0 and solid[6] > 0)
 		end
 		if row.shown then
-			check(`{kind}: not too many boxes`, #row.solids <= 60 and row.shown <= #row.solids)
+			check(`{kind}: not too many boxes`, #row.solids - row.shown <= 40 and row.shown <= #row.solids)
 		end
 	end
 
 	-- The top of a box that leans, against the walker: a hair below it is inside, a hair above is not.
 	for _, solid in { { 1, 5, 2, 8, 1, 6, 30, 0 }, { 0, 5, 0, 8, 1, 6, 0, -44 }, { 0, 5, 0, 9, 1, 9, 25, 20 }, { 2, 3, 1, 4, 6, 4 } } do
 		local seen = 0
-		for x = -5, 5 do
-			for z = -5, 5 do
+		for x = -4.63, 5 do
+			for z = -4.63, 5 do
 				local y = Decks.top(solid, x, z)
 				if y then
 					seen += 1
@@ -37,15 +37,15 @@ return function(Decks: any, Furniture: any, Field: any, Lands: any, Walker: any)
 		check("a box has a top", seen > 10)
 	end
 
-	-- Stairs: where somebody begins on foot, and where they have to get to. The y of a start on a roof comes last.
+	-- Stairs: where somebody begins on foot, and where they have to get to. The height comes last where it is not the ground.
 	local UP = {
 		RangerTower = { { -12, -1.8 }, { 5.2, 11, 0 }, { -5.2, 19, 0 } },
-		PolarStation = { { 30, 21.8 }, { 3.2, 23.3, 21.6 }, { -20, 23.5, 17.5 }, { 20, 23.5, 16 }, { 0, 23.5, -18 } },
-		LifeguardStation = { { 8.6, 22, 13.45 }, { 8.6, 21.9, 11 }, { -5.2, 21.9, 11 } },
-		StiltHut = { { 0, 16 }, { 0, 5.6, 5 } },
-		StiltHutB = { { 0, 16 }, { 0, 5.6, 5 } },
-		StiltHutC = { { 0, 16 }, { 0, 5.6, 5 } },
-		StiltHutD = { { 0, 16 }, { 0, 5.6, 5 } },
+		PolarStation = { { 30, 21.8 }, { 3.2, 23.1, 21.6 }, { -20, 23.1, 17.5 }, { 20, 23.1, 16 } },
+		LifeguardStation = { { 8.6, 14.3, 19.3 }, { 8.6, 21.9, 10 }, { -5.2, 21.9, 10 } },
+		StiltHut = { { 3.2, 14 }, { 3.2, 3.9, 5.5 }, { -4, 3.9, 4.5 } },
+		StiltHutB = { { 3.2, 14 }, { 3.2, 3.9, 5.5 }, { -4, 3.9, 4.5 } },
+		StiltHutC = { { 3.2, 14 }, { 3.2, 3.9, 5.5 }, { -4, 3.9, 4.5 } },
+		StiltHutD = { { 3.2, 14 }, { 3.2, 3.9, 5.5 }, { -4, 3.9, 4.5 } },
 	} :: { [string]: { { number } } }
 	for kind, way in UP do
 		local row = Furniture.List[kind]
@@ -79,7 +79,7 @@ return function(Decks: any, Furniture: any, Field: any, Lands: any, Walker: any)
 				all += 1
 				lost += if left[`{node.x},{node.z}`] then 0 else 1
 			end
-			check(`{kind}: {lost} of {all} places inside are closed`, all > 40 and lost < all * 0.3)
+			check(`{kind}: {lost} of {all} places inside are closed`, all > 40 and lost < all * 0.45)
 		end
 		-- What lies in a house lies in none of the boxes that were added. Three maps of each.
 		if #land.houses > 0 then

@@ -15,6 +15,6 @@ end
 
 local list = {}
 for kind, row in load("Furniture").List do
-	list[kind] = { w = row.w, d = row.d, h = row.h, class = row.class, made = row.made, solids = row.solids or false, block = row.block or false, moving = row.moving or false }
+	list[kind] = { w = row.w, d = row.d, h = row.h, class = row.class, made = row.made, solids = row.solids or false, shown = row.shown or false, block = row.block or false, moving = row.moving or false }
 end
 stdio.write(serde.encode("json", list))

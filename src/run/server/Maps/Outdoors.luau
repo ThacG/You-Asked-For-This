@@ -315,7 +315,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			local light = Instance.new("PointLight")
 			light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFC98A"), lamp[4], lamp[5], false, bulb
 		end
-		if upstairs then
+		if upstairs or (row.shown and row.h > 10) then -- what lies on a roof comes down with it
 			Decks.fall(home, at.Position, math.max(row.w, row.d) * 0.6)
 		end
 		for _, one in row.moving or {} do -- the hands of a clock and the water of a fountain, see OutdoorController

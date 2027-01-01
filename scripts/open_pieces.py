@@ -32,6 +32,9 @@ def town(name, row):
     return row
 
 
+# boxes for roofs, stairs and walls that the scripts of the models left open, in the axes of Studio. scripts/quality/solid_fit.py finds
+# more, hand is written by hand. without: the numbers of older boxes they replace
+MORE = json.load(open(os.path.join(here, "blender", "more_solids.json"), encoding="utf-8"))
 rows = {}
 for path in [f for p in PLACES for f in (os.path.join(here, "blender", "shop", p + ".json"), os.path.join(here, "blender", p, p + ".json"))] + [TOWN] + sys.argv[1:]:
     if os.path.exists(path):
@@ -47,12 +50,15 @@ for name in sorted(rows):
     w, d, h = row["size"]
     # Studio looks along +Z where Blender looks along -Y.
     # Tilted ones have two angles more. Around X they turn the same way in both, around Blender's Y the other way.
-    solids = ", ".join("{ %s }" % ", ".join(number(v) for v in (x, z, -y, sw, sh, sd, *([tilt[0], -(tilt + [0])[1]] if tilt else []))) for x, y, z, sw, sd, sh, *tilt in row.get("solid", []))
-    more = ""
+    own = [(x, z, -y, sw, sh, sd, *([tilt[0], -(tilt + [0])[1]] if tilt else [])) for x, y, z, sw, sd, sh, *tilt in row.get("solid", [])]
+    extra = MORE.get(name, {})
+    own = [s for i, s in enumerate(own) if i + 1 not in extra.get("without", [])]
+    solids = ", ".join("{ %s }" % ", ".join(number(v) for v in s) for s in own + extra.get("hand", []) + extra.get("more", []))
+    more = ", shown = %d" % len(own) if extra else ""   # how many of them a camera may stop at
     row = {**({"block": BLOCKS[name]} if name in BLOCKS else {}), **row}
     if "block" in row:                                      # one box for the planner, when people can walk into the model
         x, y, z, sw, sd, sh = row["block"]
-        more = ", block = { %s }" % ", ".join(number(v) for v in (x, z, -y, sw, sh, sd))
+        more += ", block = { %s }" % ", ".join(number(v) for v in (x, z, -y, sw, sh, sd))
     if name in FLOORS:                                      # which of the boxes, counted from 1
         near, high = FLOORS[name]
         more += ", floor = { %s }" % ", ".join(str(i + 1) for i, s in enumerate(row["solid"]) if abs(s[0]) - s[3] / 2 < near and s[2] + s[5] / 2 < high)

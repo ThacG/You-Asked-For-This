@@ -267,7 +267,7 @@ Lands.List = {
 			Entrance = { name = "BASE CAMP PARKING", w = 3, h = 1, count = { 1, 1 }, fill = 0.4, cover = { SnowRock = 1 }, clutter = { ParcelStack = 1, FurSledge = 1 } },
 			Lake = { name = "THE FROZEN LAKE", w = 3, h = 3, count = { 1, 1 }, fill = 0, sets = { { { "IceHut", -28, -28, 0 }, { "IceFloe", 28, 30, 20 }, { "IceFloe", 30, -22, -35 } } } },
 			Village = { name = "IGLOO VILLAGE", w = 1, h = 2, count = { 1, 1 }, fill = 0.2, sets = { { { "CampRing", 0, 0, 0 }, { "FurSledge", 0, -32, 0 }, { "StripedPole", 4, 33, 0 } } }, clutter = { SnowRock = 1, FurSledge = 1 } },
-			Station = { name = "RESEARCH STATION", w = 2, h = 2, count = { 1, 1 }, fill = 0.2, sets = { { { "PolarStation", 0, 0, 0 } } }, cover = { SnowRock = 1 }, clutter = { ParcelStack = 1, StripedPole = 1 } },
+			Station = { name = "RESEARCH STATION", w = 2, h = 2, count = { 1, 1 }, fill = 0.2, sets = { { { "PolarStation", 1, -1, 0 } } }, cover = { SnowRock = 1 }, clutter = { ParcelStack = 1, StripedPole = 1 } },
 			Workshop = { name = "PARCEL WORKSHOP", w = 2, h = 2, count = { 1, 1 }, fill = 0.3, sets = { { { "ParcelCabin", 0, 0, 0 }, { "ParcelBelt", 29, 8, 0 }, { "ParcelStack", -29, 10, 0 }, { "StripedPole", -27, -20, 0 } } }, clutter = { ParcelStack = 1 } },
 			Yard = { name = "SNOWCAT YARD", w = 2, h = 1, count = { 1, 1 }, fill = 0.4, sets = { { { "SnowCat", 0, 0, 90 }, { "ParcelStack", 22, 6, 0 }, { "FurSledge", -22, -4, 90 } } }, clutter = { ParcelStack = 1 } },
 			Wood = { name = "THE FIR WOOD", w = 2, h = 2, count = { 1, 1 }, fill = 1.3, cover = { SnowFir = 5, FestiveFir = 1 }, clutter = { SnowRock = 1 } },
