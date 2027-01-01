@@ -107,6 +107,11 @@ local function plain(row: Plain): Piece
 	return { part = part, at = NEW(row[2]) * (row[5] or CFrame.identity) }
 end
 
+-- Whoever came later brings its own plain blocks, see HugeBodies.
+function HugeArt.add(name: string, kind: any)
+	KINDS[name] = kind
+end
+
 -- Is there a body for this one at all?
 function HugeArt.has(kind: string): boolean
 	return KINDS[kind] ~= nil

@@ -1,0 +1,129 @@
+--!strict
+-- The real drawing of every huge one over the real server, on the pretend game: no mood it cannot draw, no piece that flies off or is
+-- nowhere, whoever it has is moved along on their own screen, and nothing stays when it goes.
+-- What somebody does so that it shows everything it can, and everything it has to show in the open and in a building.
+local function held(it: any, one: any): boolean
+	return it.Huge.Holds(one)
+end
+local function before(it: any, one: any, far: number) -- to a spot it looks at
+	local mind = it.mind
+	local yaw = mind.gaze or mind.yaw
+	it.at(one, mind.x + math.sin(yaw) * far, mind.z + math.cos(yaw) * far)
+	local x, z = it.spot(one)
+	it.face[one] = { mind.x - x, mind.z - z }
+end
+local function press(it: any, name: string, one: any)
+	for _, item in it.folder:GetDescendants() do
+		if item.ClassName == "ProximityPrompt" and item.Name == name and item.Enabled then
+			item.Triggered:Fire(one)
+		end
+	end
+end
+local ALL = {
+	Sandworm = { open = "Arc Deep Hunt Rise Roam", halls = "Arc Deep Hunt Rise Roam", lure = function(it, one, tick)
+		if not held(it, one) and tick % 200 < 120 then
+			it.at(one, math.sin(tick / 12) * 30, 100 + math.cos(tick / 12) * 30)
+		end
+	end },
+	Cyclops = { open = "Aim Blind Pick Rest Walk", halls = "Aim Away Blind Lean Pick Rest", lure = function(it, one, tick)
+		one:SetAttribute("TorchOff", tick < 900)
+		before(it, one, if it.mind.side then 24 else 45)
+	end },
+	HauntedHouse = { open = "Sit Sleep Still Stir Walk", halls = "Away Carry Lean Sleep Still Stir", lure = function(it, one, tick)
+		local mind = it.mind
+		if mind.mode == "Still" and not held(it, one) then
+			it.at(one, if mind.side then mind.side.x + mind.side.outX * 4 else mind.x, if mind.side then mind.side.z + mind.side.outZ * 4 else mind.z)
+		end
+		if tick > 800 and tick % 5 == 0 then
+			press(it, "Knock", one)
+		end
+	end },
+	Colossus = { open = "Sit Sleep Still Wake Walk", halls = "Away Hand Lift Reach Sleep", lure = function(it, one, tick)
+		if held(it, one) then
+			if tick > 900 and tick % 8 == 0 then
+				press(it, "Scratch", one)
+			end
+		elseif tick > 400 and tick % 10 == 0 then
+			local at = it.load("Creatures/Huge/Colossus.luau").ladder(it.mind)
+			it.at(one, at.x, at.z)
+			press(it, "Climb", one)
+		end
+	end },
+} :: { [string]: { open: string, halls: string, lure: (any, any, number) -> () } }
+return function(T: any)
+	for id, row in ALL do
+		for _, place in { "Desert", "Backrooms" } do
+			local it = T.stage(id, place)
+			local here, name = it.here, `{id} {place}`
+			local client, sounds = "src/run/client/", {}
+			for file, api in {
+				["Fx.luau"] = { Step = function() end, Roar = function() end, Chips = function() end },
+				["GearFx.luau"] = { stagger = function()
+					return here.CFrame.new(), 0
+				end },
+				["Sfx.luau"] = { at = function(_, sound)
+					sounds[sound] = true
+				end },
+				["Controllers/MoodController.luau"] = { Thump = function() end },
+			} do
+				here.stand(client .. file, api)
+			end
+			local one = it.join(1, "One", it.V.new(0, 3, 90))
+			here.players.LocalPlayer = one
+			local root = one.Character.PrimaryPart
+			here.workspace.CurrentCamera = here.workspace.CurrentCamera or here.make("Camera", "Camera", here.workspace)
+			here.workspace.CurrentCamera.CFrame = here.CFrame.new(0, 10, 60)
+			function here.workspace:BulkMoveTo(parts: { any }, frames: { any })
+				for i, part in parts do
+					part.CFrame = frames[i]
+				end
+			end
+			local Art = here.load(client .. "HugeArt.luau")
+			local Controller = here.load(client .. "Controllers/HugeController.luau")
+			Controller.Start()
+			it.begin()
+			it.state:SetAttribute("EndsAt", 4000)
+			local modes, worst, frames = {}, 0, 0
+			local rig: any
+			local build = Art.build
+			Art.build = function(...: any)
+				rig = build(...)
+				return rig
+			end
+			local shown = here.services.RunService.PreRender
+			for tick = 1, 1800 do
+				local body = T.part(it)
+				it.step(0.1)
+				local mind = it.mind
+				modes[mind.mode] = true
+				row.lure(it, one, tick)
+				shown:Fire(0.1)
+				local at = root.Position
+				T.check(`{name}: whoever it has is at {at}`, at.X == at.X and math.abs(at.X) < 400 and at.Y > -150 and at.Y < 120)
+				if rig and body then
+					frames += 1
+					for joint, row in rig.joints do
+						local at = row.frame.Position
+						T.check(`{name}: {joint} is nowhere in {mind.mode}`, at.X == at.X and at.Y == at.Y and at.Z == at.Z)
+						if at.Y > -400 then
+							worst = math.max(worst, (at - body.Position).Magnitude)
+						end
+					end
+				end
+			end
+			local list = {}
+			for mode in modes do
+				table.insert(list, mode)
+			end
+			T.check(`{name}: it was drawn`, frames > 500)
+			T.check(`{name}: a piece is {math.round(worst)} studs away from it`, worst < 170)
+			it.Giant.Unload()
+			shown:Fire(0.1)
+			T.check(`{name}: it stays on the screen`, rig and rig.folder.Parent == nil)
+			T.check(`{name}: {here.errors[1]}`, #here.errors == 0)
+			table.sort(list)
+			local want = if place == "Desert" then row.open else row.halls
+			T.check(`{name}: it only did {table.concat(list, " ")}`, table.concat(list, " ") == want)
+		end
+	end
+end

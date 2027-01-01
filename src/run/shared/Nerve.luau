@@ -79,10 +79,11 @@ Nerve.List = {
 	GiantCrab = row(94, "Slip", "Trap", "Left sock", 155, "It lived in the second drawer.", "Come round the side and say that."),
 	Bat = row(58, "Horn", "Flash", "Tiny headphones", 156, "Noise cancelling. Ironically.", "I cannot see what you mean."),
 	Nutcracker = row(98, "Furniture", "Glove", "Brass drum key", 157, "Wind until it salutes.", "At ease. I insist."),
-	-- Nobody knocks these three out. They leave their trophy when somebody has outwitted them, see HugeService.
+	-- Nobody knocks these out. They leave their trophy when somebody has outwitted them, see HugeService.
 	Sandworm = row(100, "Horn", "Glove", "Worm napkin ring", 159, "Fits a napkin, or a small car.", "Do I look like I have knees?"),
 	Cyclops = row(100, "Flash", "Glove", "Single contact lens", 160, "Sold alone, naturally.", "I saw that. Half of it."),
 	HauntedHouse = row(90, "Furniture", "Trap", "Front door key", 161, "Still warm. The door is somewhere else now.", "Come in, I insist."),
+	Colossus = row(110, "Crackers", "Glove", "Pocket hill", 162, "Water twice a week. It hums.", "I was furniture a minute ago."),
 	Noob = row(40, "Horn", "Crackers", "First day badge", 158, "The name is spelled wrong twice.", "Was that the right button?"),
 	Doppelganger = row(68, "Flash", "Slip", "Badge with your photo", 136, "Nobody at the front desk noticed.", "I was about to do that myself."),
 } :: { [string]: typeof(row(0, "", "", "", 0, "", "")) }

@@ -1,5 +1,5 @@
 --!strict
--- The three that are huge by nature, played out on the real maps without parts: do they get everywhere, is everything announced, does
+-- Everything that is huge by nature, played out on the real maps without parts: do they get everywhere, is everything announced, does
 -- the trick against each of them work on foot, and does it always end?
 return function(only: string, load: (any) -> any, paths: any): string
 	local Huge, Common = load(`{paths.run}/Huge.luau`), load(`{paths.server}/Creatures/Huge/Common.luau`)
@@ -368,7 +368,7 @@ return function(only: string, load: (any) -> any, paths: any): string
 			assert(done, "it never picked anything up")
 			return nil
 		end)
-	else
+	elseif only == "HauntedHouse" then
 		for _, id in open do
 			test(`{id}: there is room for it, it wanders and sits down every time`, function()
 				local seen, spots, longest, least = 0, 0, 0, math.huge
@@ -497,9 +497,15 @@ return function(only: string, load: (any) -> any, paths: any): string
 			return nil
 		end)
 	end
+	if paths.more then -- whoever came after these three has a file of its own
+		paths.more({
+			test = test, play = play, field = field, person = person, go = go, start = start, covers = covers, out = out, wander = wander, parts = parts, count = count,
+			open = open, Kind = Kind, Common = Common, Huge = Huge, Grid = Grid, DT = DT, log = log, load = load, paths = paths,
+		})
+	end
 	test("its words are its own, and before it is ready they mean what they meant", function()
 		local Blanks, Unfinished, Fit = load(`{paths.run}/Blanks.luau`), load(`{paths.run}/Unfinished.luau`), load(`{paths.run}/Fit.luau`)
-		local words = { Sandworm = { "sandworm", "worm", "Earthworm" }, Cyclops = { "cyclops", "cyclop" }, HauntedHouse = { "hauntedhouse", "house", "babayaga" } }
+		local words = { Sandworm = { "sandworm", "worm", "Earthworm" }, Cyclops = { "cyclops", "cyclop" }, HauntedHouse = { "hauntedhouse", "house", "babayaga" }, Colossus = { "colossus", "golem", "stonegiant" } }
 		for _, word in words[only] do
 			local id = Blanks.match("Monster", word)
 			assert(id == only, `{word} is {id}`)
@@ -510,10 +516,10 @@ return function(only: string, load: (any) -> any, paths: any): string
 		assert(table.find(Unfinished.Monster, only), "it is not held back any more: take this line out, and look at the whole list in ADDING_CONTENT")
 		local before = Blanks.Things
 		Blanks.Things = table.clone(before)
-		Blanks.hold({ Monster = { "Sandworm", "Cyclops", "HauntedHouse" } })
+		Blanks.hold({ Monster = Unfinished.Monster })
 		local id = Blanks.match("Monster", words[only][1])
 		Blanks.Things = before
-		assert(id == ({ Sandworm = "Shark", Cyclops = "Kaiju", HauntedHouse = "Ghost" } :: any)[only], `held back it is {id}`)
+		assert(id == ({ Sandworm = "Shark", Cyclops = "Kaiju", HauntedHouse = "Ghost", Colossus = "Kaiju" } :: any)[only], `held back it is {id}`)
 		return nil
 	end)
 	test("a new one knows nothing of the last, and without anybody there it does no harm", function()

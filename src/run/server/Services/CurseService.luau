@@ -37,8 +37,10 @@ local blaze, floorAt = 0, 0
 type Pupil = { kept: Detention.Kept, at: CFrame, part: BasePart }
 local pupils: { [Player]: Pupil } = {} -- who sits in detention
 
--- All three are set by HugeService, for whoever is in the sandworm or the haunted house.
-CurseService.Worm = nil :: ((Player) -> ())?
+-- All four are set by HugeService, for whoever one of the huge ones has.
+CurseService.Worm = nil :: ((Player, string?) -> ())?
+CurseService.Kick = nil :: ((Player) -> ())?
+local GRABS = { Wormed = true } :: { [string]: boolean } -- these hits end in its hands
 CurseService.Held = nil :: ((Player) -> boolean)?
 CurseService.Loose = nil :: ((Player) -> ())?
 CurseService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of the target or a colleague
@@ -319,6 +321,9 @@ end
 -- One kick against the inside of a snake.
 function CurseService.Wriggle(player: Player)
 	local meal, now = bellies[player], os.clock()
+	if not meal and CurseService.Kick then
+		CurseService.Kick(player)
+	end
 	if meal and now - meal.at > 0.2 then
 		meal.at = now
 		meal.wriggles += 1
@@ -505,9 +510,9 @@ function CurseService.Struck(player: Player, why: string)
 	elseif why == "Frogged" then
 		player:SetAttribute("Frog", now + Kinds.Frog.lasts)
 		ProblemService.Resize(player, Kinds.Frog.size)
-	elseif why == "Wormed" then
+	elseif GRABS[why] then
 		if CurseService.Worm then
-			CurseService.Worm(player)
+			CurseService.Worm(player, why)
 		end
 	elseif why == "Drained" then
 		CreatureService.Feed()

@@ -1,7 +1,9 @@
 --!strict
--- The three that are huge by nature: the sandworm, the cyclops and the haunted house on legs. What each one does is decided in
+-- Everything that is huge by nature, such as the sandworm, the cyclops and the haunted house on legs. What each one does is decided in
 -- Creatures/Huge, in map space. This makes it real: who is where, who can be heard, the torches, what breaks, whoever is swallowed or
 -- carried off, the knocking, and the loot. GiantService hands over to it, so a contract starts, steps and ends it like every giant.
+-- The sandworm, the cyclops and the house are made real right here. Whoever came after them has hands of their own in HugeHands, one
+-- module each, and this file calls them, see Hand.
 -- Clients draw everything from the part called Huge and the zones of StrikeService, see HugeController.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -33,6 +35,25 @@ local StrikeService = require(script.Parent.StrikeService)
 local HugeService = {}
 
 local KINDS = { Sandworm = Sandworm, Cyclops = Cyclops, HauntedHouse = HauntedHouse } :: { [string]: any }
+-- What a hand can do. All of it is optional but first. host is the table at the end of this file's helpers.
+type Hand = {
+	rules: any, -- its module in Creatures/Huge
+	first: number, -- seconds until it starts
+	more: ((map: any, monster: any) -> any)?, -- the fourth thing its rules are made with
+	start: ((now: any, beast: any, host: any) -> ())?, -- prompts and whatever else it needs on the map
+	show: ((now: any, beast: any, changed: boolean, host: any) -> ())?, -- ten times a second, after its rules. changed: it is up to something else
+	hold: ((now: any, player: Player, hold: any, clock: number, host: any) -> ())?, -- somebody it has, ten times a second or so
+	grab: ((now: any, player: Player, why: string, host: any) -> ())?, -- a strike of it hit somebody, see GRABS in CurseService
+	wriggle: ((now: any, player: Player, hold: any, host: any) -> ())?, -- they jumped
+	stop: ((now: any, beast: any, host: any) -> ())?,
+	took: string?, out: string?, -- what somebody reads when it takes them, and when they are back
+	most: number?, -- seconds after which it lets go whatever happens
+	from: ((now: any, beast: any, player: Player) -> Vector3)?, -- where they fly off
+}
+local HANDS = { Colossus = require(script.Parent.Parent.HugeHands.Colossus) } :: { [string]: any }
+for name, hand in HANDS do
+	KINDS[name] = hand.rules
+end
 local THINK = 0.1
 local LOUD = { Sprint = 150, Walk = 85 } -- how far somebody is heard, as for every giant
 local CRYING = 120
@@ -44,8 +65,8 @@ local WARNED = 25 -- seconds between two warnings of the same kind for somebody
 local GOODS = 2 -- so much lies in a house that sleeps, once
 local BUSY = { "Sheltered", "Passage", "Flight", "Bubble", "Swallowed", "Frozen", "Detention", "Pawed", "Turtle", "Pillowed", "Ride", "Whirled", "Vine", "Slide" }
 
-type Beast = { mind: any, part: BasePart, shown: string, index: number, solid: Model?, prompt: ProximityPrompt?, rewarded: boolean, emptied: boolean, goods: { number }, rattled: number }
-type Hold = { what: string, beast: Beast, root: BasePart, back: CFrame, to: CFrame?, flyAt: number?, over: number?, placed: number, landed: boolean, since: number }
+type Beast = { mind: any, part: BasePart, shown: string, index: number, solid: Model?, prompt: ProximityPrompt?, rewarded: boolean, emptied: boolean, goods: { number }, rattled: number, own: any }
+type Hold = { id: any, what: string, beast: Beast, root: BasePart, back: CFrame, to: CFrame?, flyAt: number?, over: number?, placed: number, landed: boolean, since: number }
 type Scene = { map: any, sheet: any, id: string, kind: any, field: Common.Field, beasts: { Beast }, at: number, before: { [Player]: any }, noises: { Common.Noise }, last: number, warned: { [Player]: { [string]: number } } }
 local scene: Scene?
 local holds: { [Player]: Hold } = {}
@@ -124,7 +145,7 @@ local function take(now: Scene, player: Player, beast: Beast): Hold?
 		StorageService.Lose(player.UserId, root.CFrame, held.slot)
 	end
 	Body.unseat(player.Character :: Model)
-	local hold: Hold = { what = now.id, beast = beast, root = root, back = root.CFrame, to = nil, flyAt = nil, over = nil, placed = 0, landed = false, since = workspace:GetServerTimeNow() }
+	local hold: Hold = { id = player.UserId, what = now.id, beast = beast, root = root, back = root.CFrame, to = nil, flyAt = nil, over = nil, placed = 0, landed = false, since = workspace:GetServerTimeNow() }
 	holds[player] = hold
 	root.AssemblyLinearVelocity = Vector3.zero
 	root.Anchored = true
@@ -145,9 +166,14 @@ local function let(now: Scene, player: Player, hold: Hold, from: Vector3, x: num
 end
 
 -- It came up right under somebody, see CurseService.Struck.
-function HugeService.Swallow(player: Player)
+function HugeService.Swallow(player: Player, why: string?)
 	local now = scene
 	local root = Body.root(player)
+	local hand = if now then HANDS[now.id] else nil
+	if now and hand and hand.grab and why then
+		hand.grab(now, player, why, HugeService.Host)
+		return
+	end
 	if not now or now.id ~= "Sandworm" or not root then
 		return
 	end
@@ -178,16 +204,21 @@ local function keep(now: Scene, clock: number)
 		local root, humanoid = Body.root(player), Body.humanoid(player)
 		if not player.Parent or root ~= hold.root or not humanoid or humanoid.Health <= 0 then
 			free(player, hold)
-		elseif not hold.flyAt and clock - hold.since > 30 then -- never, but nobody stays in there
+		elseif not hold.flyAt and clock - hold.since > (if HANDS[hold.what] then HANDS[hold.what].most or 30 else 30) then -- never, but nobody stays in there
 			HugeService.Settle(player)
 		elseif hold.landed then
 			if clock >= (hold.over :: number) + STAND then
 				free(player, hold)
-				StateService.Tell(player, if hold.what == "Sandworm" then "WormOut" else "HouseOut")
+				StateService.Tell(player, if HANDS[hold.what] then HANDS[hold.what].out or "HouseOut" elseif hold.what == "Sandworm" then "WormOut" else "HouseOut")
 			end
 		elseif hold.over and clock >= hold.over then
 			hold.landed = true;
 			(player.Character :: Model):PivotTo(hold.to :: CFrame)
+		elseif HANDS[hold.what] then
+			local hand = HANDS[hold.what]
+			if hand.hold and not hold.flyAt then
+				hand.hold(now, player, hold, clock, HugeService.Host)
+			end
 		elseif hold.what == "HauntedHouse" and not hold.flyAt and clock >= hold.placed then
 			hold.placed = clock + 0.4; -- so that the door can be knocked at from inside
 			(player.Character :: Model):PivotTo(hold.beast.part.CFrame * CFrame.new(0, (if hold.beast.mind.mode == "Walk" then Huge.House.legs else 1) + 3.5, 0))
@@ -319,6 +350,68 @@ local function knock(now: Scene, beast: Beast, player: Player)
 	end
 end
 
+-- For the hands ----------------------------------------------------------------------------------------------------
+
+-- May this player use something of it from here? reach: from this spot, in map space. Nothing when they are held, hurt or too quick.
+local function near(player: Player, x: number, z: number, reach: number): boolean
+	local root, humanoid, clock = Body.root(player), Body.humanoid(player), workspace:GetServerTimeNow()
+	if not root or not humanoid or humanoid.Health <= 0 or clock < (knocked[player] or 0) or holds[player] then
+		return false
+	end
+	for _, name in BUSY do
+		if player:GetAttribute(name) then
+			return false
+		end
+	end
+	local at = {} :: any
+	at.x, at.z = Floor.map(root.Position)
+	if Common.far(at, { x = x, z = z }) > reach then
+		return false
+	end
+	knocked[player] = clock + 0.3
+	return true
+end
+
+-- A button on the map. key: another one than E, when there are two in one place.
+local function button(parent: Instance, at: Vector3, action: string, object: string, hold: number, act: (Player) -> (), other: boolean?): ProximityPrompt
+	local prompt, bell = Instance.new("ProximityPrompt"), Instance.new("Attachment")
+	prompt.Name, prompt.ActionText, prompt.ObjectText = action, action, object
+	prompt.MaxActivationDistance, prompt.HoldDuration, prompt.RequiresLineOfSight, prompt.Enabled = 12, hold, false, false
+	if other then
+		prompt.KeyboardKeyCode, prompt.GamepadKeyCode, prompt.UIOffset = Enum.KeyCode.F, Enum.KeyCode.ButtonY, Vector2.new(0, 72)
+	end
+	bell.Name, bell.Position, bell.Parent = "Bell", at, parent
+	prompt.Parent = bell
+	prompt.Triggered:Connect(act)
+	return prompt
+end
+
+-- Loot for whoever outwitted it, on free spots around it. Once.
+local function gifts(now: Scene, beast: Beast, count: number, at: Common.Point, least: number, most: number)
+	if beast.emptied then
+		return
+	end
+	beast.emptied = true
+	local kinds, random, avoid = StorageService.Kinds(), beast.mind.random, {}
+	for _ = 1, if #kinds > 0 then count else 0 do
+		local kind = kinds[random:NextInteger(1, #kinds)]
+		local row = RunConfig.Loot[kind]
+		local spot = Common.landing(now.field, random, at, least, most, avoid, 5) or Common.anywhere(now.field, at, least)
+		if row and spot then
+			table.insert(avoid, spot)
+			StorageService.Spawn(kind, math.floor(row.value * RunConfig.depth(now.sheet.depth).reward * 1.5 + 0.5), now.map.place(Vector3.new(spot.x, 1.2, spot.z)))
+		end
+	end
+end
+
+local function current(now: any, beast: any): boolean -- a prompt may outlive its contract for a moment
+	return scene == now and table.find((now :: Scene).beasts, beast) ~= nil
+end
+local function of(player: Player): Hold?
+	return holds[player]
+end
+HugeService.Host = { way = way, ground = ground, around = around, warn = warn, take = take, let = let, reward = reward, gifts = gifts, near = near, button = button, current = current, of = of, holds = holds }
+
 -- Coming and going ----------------------------------------------------------------------------------------------------
 
 function HugeService.Unload()
@@ -330,12 +423,25 @@ function HugeService.Unload()
 	local now = scene
 	scene = nil
 	for _, beast in if now then now.beasts else {} do
+		local hand = HANDS[(now :: Scene).id]
+		if hand and hand.stop then
+			hand.stop(now, beast, HugeService.Host)
+		end
 		clear(beast)
 		beast.part:Destroy()
 	end
 end
 
--- Whether this monster is one of the three.
+-- The red pen crossed it out. The map stays, so whatever it carried around goes back to the floor first.
+function HugeService.Leave()
+	local now = scene
+	for _, beast in if now then now.beasts else {} do
+		spill(now :: Scene, beast)
+	end
+	HugeService.Unload()
+end
+
+-- Whether this monster is one of them.
 function HugeService.Load(map: any, sheet: any): boolean
 	HugeService.Unload()
 	local monster = sheet.monster
@@ -348,10 +454,29 @@ function HugeService.Load(map: any, sheet: any): boolean
 	local field = Common.field(map.plan, floor, map.open == true, Homeward.map(floor))
 	local high = Fit.Rows.Monsters[monster.id].high * (monster.scale or 1)
 	local now: Scene = { map = map, sheet = sheet, id = monster.id, kind = kind, field = field, beasts = {}, at = math.huge, before = {}, noises = {}, last = math.huge, warned = {} }
+	local hand = HANDS[monster.id]
+	local crew = {} -- whoever is out there already, because the red pen wrote it
+	for _, player in Players:GetPlayers() do
+		local root = Body.root(player)
+		if root and not CapsuleService.Contains(root.Position) then
+			local x, z = Floor.map(root.Position)
+			table.insert(crew, { x = x, z = z })
+		end
+	end
 	for i = 1, if table.find(sheet.twists or {}, "Double") then 2 else 1 do
-		local wait = FIRST[monster.id] + (i - 1) * APART
+		local wait = (if hand then hand.first else FIRST[monster.id]) + (i - 1) * APART
 		local more: any = if monster.id == "Cyclops" then high elseif monster.id == "HauntedHouse" and map.plan.chicken then { map.plan.chicken } else nil
+		if hand and hand.more then
+			more = hand.more(map, monster)
+		end
 		local mind = kind.new(field, sheet.seed + i * 53, wait, more)
+		if kind.apart and (#crew > 0 or #now.beasts > 0) then -- and not in the other one
+			local all = table.clone(crew)
+			for _, other in now.beasts do
+				table.insert(all, { x = other.mind.x, z = other.mind.z })
+			end
+			kind.apart(mind, all)
+		end
 		if i > 1 and mind.legs and mind.legs.feet then -- not in the other one
 			mind.legs.x += 56
 			for _, foot in mind.legs.feet do
@@ -365,7 +490,7 @@ function HugeService.Load(map: any, sheet: any): boolean
 		part:SetAttribute("Creature", monster.id)
 		part:SetAttribute("Scale", monster.scale or 1)
 		part:SetAttribute("Open", field.open)
-		local beast: Beast = { mind = mind, part = part, shown = "", index = i, solid = nil, prompt = nil, rewarded = false, emptied = false, goods = {}, rattled = 0 }
+		local beast: Beast = { mind = mind, part = part, shown = "", index = i, solid = nil, prompt = nil, rewarded = false, emptied = false, goods = {}, rattled = 0, own = {} }
 		if monster.id == "HauntedHouse" then
 			local prompt = Instance.new("ProximityPrompt")
 			prompt.Name, prompt.ActionText, prompt.ObjectText = "Knock", "Knock", "Front door"
@@ -377,6 +502,9 @@ function HugeService.Load(map: any, sheet: any): boolean
 				knock(now, beast, player)
 			end)
 			beast.prompt = prompt
+		end
+		if hand and hand.start then
+			hand.start(now, beast, HugeService.Host)
 		end
 		table.insert(now.beasts, beast)
 	end
@@ -390,7 +518,7 @@ function HugeService.Open(clock: number)
 		now.at, now.last = clock, CreatureService.Noises(math.huge, clock, now.noises)
 		for _, beast in now.beasts do
 			beast.mind.until_ += clock
-			for _, name in { "since", "mealAt", "houseAt", "boredAt", "heardAt" } do -- their clocks start now
+			for _, name in { "since", "mealAt", "houseAt", "boredAt", "heardAt", table.unpack(now.kind.Clocks or {}) } do -- their clocks start now
 				if beast.mind[name] then
 					beast.mind[name] += clock
 				end
@@ -400,7 +528,7 @@ function HugeService.Open(clock: number)
 end
 
 -- Everybody, with what they can be heard and seen by. Somebody who is out of reach is still there, so that nothing comes down on them.
-local function people(now: Scene, clock: number): { Common.Person }
+local function people(now: Scene, clock: number): ({ Common.Person }, boolean)
 	local list = {}
 	local twists = now.sheet.twists or {}
 	local echo = if table.find(twists, "Echoes") then RunConfig.Echo else 1
@@ -446,7 +574,7 @@ local function people(now: Scene, clock: number): { Common.Person }
 			lamp = off == false or (off == nil and dark), face = math.atan2(lookX, lookZ),
 		})
 	end
-	return list
+	return list, dark
 end
 
 local function light(kind: string): boolean
@@ -476,7 +604,8 @@ local function show(now: Scene, beast: Beast)
 			beast.prompt.Enabled = mind.mode == "Still" or mind.mode == "Stir" or mind.mode == "Walk" or mind.mode == "Carry"
 		end
 	end
-	if beast.shown ~= mind.mode then
+	local changed = beast.shown ~= mind.mode
+	if changed then
 		local mode = mind.mode
 		beast.shown = mode
 		part:SetAttribute("To", if mind.to then ground(now, mind.to.x, mind.to.z) else nil)
@@ -507,6 +636,10 @@ local function show(now: Scene, beast: Beast)
 	if now.id == "Sandworm" and mind.fooled >= 3 then
 		reward(now, beast, "WormFooled")
 	end
+	local hand = HANDS[now.id]
+	if hand and hand.show then
+		hand.show(now, beast, changed, HugeService.Host)
+	end
 	if not part.Parent then
 		part.Parent = now.map.folder
 	end
@@ -527,8 +660,9 @@ function HugeService.Step(clock: number)
 		table.remove(now.noises, 1)
 	end
 	local ends = closing()
+	local all, dark = people(now, clock)
 	local world: Common.World = {
-		now = clock, depth = now.sheet.depth or 1, rage = table.find(now.sheet.twists or {}, "Rage") ~= nil, people = people(now, clock), noises = now.noises,
+		now = clock, depth = now.sheet.depth or 1, rage = table.find(now.sheet.twists or {}, "Rage") ~= nil, people = all, dark = dark, noises = now.noises,
 		broken = SmashService.Broken(), stands = SmashService.Stands, left = if ends then ends - clock else nil,
 	}
 	local function blocked(x: number, z: number, radius: number): (boolean, boolean)
@@ -544,7 +678,7 @@ function HugeService.Step(clock: number)
 		for _, strike in mind.strikes do
 			if strike.kind == "Step" then
 				strike.bodyX, strike.bodyZ = mind.x, mind.z
-			elseif strike.kind == "Peek" then
+			elseif strike.kind == "Peek" and now.id == "Cyclops" then
 				around(now, strike.x, strike.z, 42, "EyePeek")
 			end
 			local zone = StrikeService.Add(strike, beast.index)
@@ -568,7 +702,7 @@ function HugeService.Step(clock: number)
 			local player = Players:GetPlayerByUserId(id)
 			local hold = if player then take(now, player, beast) else nil
 			if player and hold then
-				StateService.Tell(player, "HouseTaken")
+				StateService.Tell(player, if HANDS[now.id] then HANDS[now.id].took or "HouseTaken" else "HouseTaken")
 			else
 				mind.riders[id] = nil
 			end
@@ -581,13 +715,13 @@ function HugeService.Step(clock: number)
 				local player = Players:GetPlayerByUserId(to.id)
 				local hold = if player then holds[player] else nil
 				if player and hold and hold.beast == beast then
-					let(now, player, hold, beast.part.Position + Vector3.yAxis * ((if mind.field.open then Huge.House.legs else 0) + 5), to.x, to.z, clock)
+					let(now, player, hold, if HANDS[now.id] and HANDS[now.id].from then (HANDS[now.id].from :: any)(now, beast, player) else beast.part.Position + Vector3.yAxis * ((if mind.field.open then Huge.House.legs else 0) + 5), to.x, to.z, clock)
 				end
 			end
 			table.clear(mind.tosses)
 			spill(now, beast)
 		end
-		if beats and mind.beats > beats then -- another step: everything in there jumps
+		if beats and now.id == "HauntedHouse" and mind.beats > beats then -- another step: everything in there jumps
 			for player, hold in holds do
 				if hold.beast == beast and not hold.flyAt and StormService.Hurt then
 					StormService.Hurt(player, RATTLE)
@@ -634,6 +768,19 @@ function HugeService.Flinch(x: number, z: number, radius: number, seconds: numbe
 	return felt
 end
 
+-- Somebody who is held jumps, to get away.
+function HugeService.Wriggle(player: Player)
+	local now, hold = scene, holds[player]
+	local hand = if now then HANDS[now.id] else nil
+	if now and hold and hand and hand.wriggle and not hold.flyAt then
+		local clock = workspace:GetServerTimeNow()
+		if clock >= (knocked[player] or 0) then
+			knocked[player] = clock + 0.2
+			hand.wriggle(now, player, hold, HugeService.Host)
+		end
+	end
+end
+
 function HugeService.Look(): any -- for tests
 	return scene and scene.beasts[1].mind
 end
@@ -641,5 +788,6 @@ end
 CurseService.Worm = HugeService.Swallow
 CurseService.Held = HugeService.Holds
 CurseService.Loose = HugeService.Settle
+CurseService.Kick = HugeService.Wriggle
 
 return HugeService

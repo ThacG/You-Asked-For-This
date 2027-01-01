@@ -12,7 +12,7 @@ function RunText.clock(seconds: number): string
 end
 
 -- What things are called on screens and paper, when that is not their id.
-RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light", GiantCrab = "Giant crab", TreasureMap = "Treasure map", RobotDog = "Robot dog", HauntedHouse = "Haunted house" } :: { [string]: string }
+RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light", GiantCrab = "Giant crab", TreasureMap = "Treasure map", RobotDog = "Robot dog", HauntedHouse = "Haunted house", Colossus = "Stone colossus" } :: { [string]: string }
 RunText.Other = nil :: { [string]: string }? -- what this one contract calls them instead, from sheet.extra
 function RunText.name(id: string): string
 	return (RunText.Other and RunText.Other[id]) or RunText.Names[id] or id
@@ -434,6 +434,15 @@ RunText.Notices = {
 	HouseTaken = { "MOVING HOUSE", "Knock three times, or enjoy the ride.", "danger" },
 	HouseOut = { "EVICTED", "It threw you out. Rude.", "info" },
 	HouseKnock = { "KNOCK KNOCK", "%s more and it goes to sleep.", "info" },
+	HillWakes = { "THAT HILL HAS FEET", "Get behind it. Its rocks roll forward.", "warn" },
+	HillUp = { "ROOM WITH A VIEW", "Nothing gets you here. Scratch its ear!", "good" },
+	HillDown = { "GROUND FLOOR", "It put you down like an egg.", "info" },
+	HillEar = { "IT LIKES THAT", "%s more and it nods off.", "info" },
+	HillDrowsy = { "IT YAWNS", "It looks for a place to lie down.", "good" },
+	HillSleeps = { "THE HILL SLEEPS", "Its treasure chest fell over. Help yourself.", "good" },
+	Stomped = { "STEPPED ON", "It is sorry. It did not notice.", "danger" },
+	Rolled = { "ROCK AND ROLL", "They roll down the red lane. Step aside.", "danger" },
+	HillSat = { "MOUNTAIN ON TOP", "Leave the ring before it sits down.", "danger" },
 	HouseSleeps = { "IT SNORES", "Have a look inside. Quietly.", "good" },
 	SpatOut = { "PTOOEY", "You are out. A bit sticky.", "good" },
 	Stung = { "STUNG", "Stand still and they lose interest.", "danger" },
@@ -886,6 +895,7 @@ RunText.MonsterTips = {
 	Kaiju = { "It hears running. Sneak and it loses you.", "It aims ahead of you. Turn.", "Head through the roof? Freeze.", "Tail coming? Run to its feet.", "Under a hole in the roof it sees you." },
 	Sandworm = { "It hears steps. Stand still, let the hill pass.", "A ring on the ground? Walk out of it.", "Throw something. It eats the noise.", "It comes down somewhere else. Look for ring two." },
 	Cyclops = { "One eye. Shine a torch into it.", "Dazzled, it throws at whatever it hears.", "A shadow on the ground? Step aside.", "It cannot see you behind tall things." },
+	Colossus = { "A hill with a ladder? Climb it.", "Its rocks roll forward. Stay behind it.", "Nothing reaches you on its back.", "Scratch its ear three times. It sleeps." },
 	HauntedHouse = { "A house that blinks is not a house.", "Shaking? Out of the door, quick.", "Knock three times and it falls asleep.", "Asleep? Look what it has in the cupboard." },
 	Zombie = { "They are slow. Do not get cornered.", "Break one's sight and it forgets you.", "They call each other. Move on.", "Lead them away, then double back." },
 	Ghost = { "Walls do not stop it. Distance does.", "Sneak and it hardly sees you.", "It is slower than your sprint.", "It gives up. Just keep moving." },

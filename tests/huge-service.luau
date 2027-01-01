@@ -1,7 +1,7 @@
 --!strict
 -- HugeService on the pretend server: whoever is swallowed or carried off comes back, a stranger far away cannot knock, somebody leaves
 -- in the middle, a stamp and a camera are felt, and the next contract starts clean.
-return function(theatre: any): string
+return function(theatre: any, more: any?): string
 	local checks, failed = 0, {} :: { string }
 	local function check(rule: string, pass: any)
 		checks += 1
@@ -10,6 +10,7 @@ return function(theatre: any): string
 		end
 	end
 	local base = "src/run/server/"
+	local GRABS = { Wormed = true, Vined = true }
 	local function stage(id: string, place: string): any
 		local here = theatre(true)
 		local V, CF = here.Vector3, here.CFrame
@@ -88,6 +89,16 @@ return function(theatre: any): string
 		it.Row, it.House = here.load("src/run/shared/Huge.luau"), here.load(base .. "Creatures/Huge/HauntedHouse.luau")
 		it.layout = if place == "Backrooms" then here.load(base .. "Backrooms/Maze.luau").of(place) else here.load(base .. "Open/Field.luau").of(place)
 		it.plan = it.layout.plan(1)
+		function it.load(path: string): any
+			return here.load(base .. path)
+		end
+		-- The red pen wrote it into a contract that goes on.
+		function it.again(): any
+			Giant.Load(it.now, it.sheet)
+			Giant.Open(1000 + here.now)
+			it.mind = Giant.Look()
+			return it.mind
+		end
 		function it.join(number: number, name: string, at: any): any
 			local player = here.join(number, name, at)
 			player.Character.PrimaryPart.Size = V.new(2, 2, 1)
@@ -101,7 +112,8 @@ return function(theatre: any): string
 			end }
 			it.folder = folder
 			Strike.Load(new)
-			Giant.Load(new, { monster = { id = id, form = "Outside", scale = 1 }, twists = twists or {}, depth = 1, seed = 5, spec = { target = "Cat" } })
+			it.now, it.sheet = new, { monster = { id = id, form = "Outside", scale = 1 }, twists = twists or {}, depth = 1, seed = 5, spec = { target = "Cat" } }
+			Giant.Load(new, it.sheet)
 			Giant.Open(1000 + here.now)
 			it.mind = Giant.Look()
 			return it.mind
@@ -113,8 +125,8 @@ return function(theatre: any): string
 			it.hurt[player] = (it.hurt[player] or 0) + hurts
 			it.told[player] = it.told[player] or {}
 			it.told[player][why] = true
-			if why == "Wormed" then
-				it.Curse.Worm(player)
+			if GRABS[why] then
+				it.Curse.Worm(player, why)
 			end
 		end
 		function it.at(player: any, x: number, z: number) -- somebody goes there
@@ -149,6 +161,10 @@ return function(theatre: any): string
 		check(why .. ": on the ground", root.Position.Y < 8 and root.Position.Y > 0 and z > 0 and math.abs(x) < 200)
 	end
 
+	if more then
+		more({ stage = stage, check = check, clean = clean, part = part, failed = failed })
+		return `{checks} checks, {#failed} failed{if #failed > 0 then "\n" .. table.concat(failed, "\n") else ""}`
+	end
 	do -- the sandworm
 		local it = stage("Sandworm", "Desert")
 		local one, two = it.join(1, "One", it.V.new(0, 3, 90)), it.join(2, "Two", it.V.new(0, 3, -10))

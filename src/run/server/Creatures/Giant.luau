@@ -652,7 +652,7 @@ function Giant.hits(one: Strike, x: number, z: number, high: number, before: num
 		return false
 	elseif one.kind == "Star" and high > 5 then
 		return false
-	elseif one.kind == "Beam" or one.kind == "Bone" or one.kind == "Bats" or one.kind == "Star" or one.kind == "Breath" then
+	elseif one.kind == "Beam" or one.kind == "Bone" or one.kind == "Bats" or one.kind == "Star" or one.kind == "Breath" or one.kind == "Roll" then
 		local t = math.clamp((now - one.lands) / (one.lasts :: number), 0, 1)
 		local px, pz = one.x + ((one.toX :: number) - one.x) * t, one.z + ((one.toZ :: number) - one.z) * t
 		return (x - px) ^ 2 + (z - pz) ^ 2 <= one.radius ^ 2

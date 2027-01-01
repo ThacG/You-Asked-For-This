@@ -29,40 +29,8 @@ export type Mind = {
 	side: Common.Side?, last: number, stuck: number, at: number, flinchAt: number, slept: number, still: number, legs: { { x: number, z: number } },
 }
 
--- Every place where there is room for a whole house, on ground that is level enough, with a way round it.
 function HauntedHouse.spots(field: Common.Field, avoid: { Common.Point }?): { Common.Point }
-	local half, plan = Huge.House.half, field.plan
-	for _, strict in { { 2, 8 }, { 3.5, 7 }, { 6, 5 }, { 99, 4 } } do
-		local list = {}
-		for x = field.left + 16, field.right - 16, 8 do
-			for z = 16, field.far - 16, 8 do
-				if math.sqrt(x * x + z * z) < HauntedHouse.Far + 4 or Common.firm(field, x, z, half + 3) then
-					continue
-				end
-				local free, low, high = 0, math.huge, -math.huge
-				for i = 0, 7 do
-					local sx, sz = x + math.sin(i * math.pi / 4) * (half + 4), z + math.cos(i * math.pi / 4) * (half + 4)
-					free += if Common.stand(field, sx, sz) then 1 else 0
-					local level = if plan.height then plan.height(x + math.sin(i * math.pi / 4) * half, z + math.cos(i * math.pi / 4) * half) else 0
-					low, high = math.min(low, level), math.max(high, level)
-				end
-				local ok = free >= strict[2] and high - low <= strict[1]
-				for _, home in plan.homes or {} do
-					ok = ok and Common.far(home, { x = x, z = z }) > 26
-				end
-				for _, one in avoid or {} do
-					ok = ok and Common.far(one, { x = x, z = z }) > 22
-				end
-				if ok then
-					table.insert(list, { x = x, z = z })
-				end
-			end
-		end
-		if #list >= 6 then
-			return list
-		end
-	end
-	return {}
+	return Common.spots(field, Huge.House.half, HauntedHouse.Far + 4, avoid)
 end
 
 local function become(mind: Mind, now: number, mode: string)
@@ -134,6 +102,16 @@ function HauntedHouse.new(field: Common.Field, seed: number, wait: number, avoid
 	end
 	feet(mind)
 	return mind
+end
+
+-- It comes in the middle of a contract: not where somebody stands.
+function HauntedHouse.apart(mind: Mind, crew: { Common.Point })
+	local spot = Common.lonely(mind.spots, crew)
+	if spot then
+		mind.x, mind.z = spot.x, spot.z
+		face(mind)
+		feet(mind)
+	end
 end
 
 local function toss(mind: Mind)
