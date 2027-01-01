@@ -4,6 +4,7 @@
   "Pack10": 84426847891724,
   "Pack11": 115901599587604,
   "Pack12": 98752051500243,
+  "Pack13": 0,
   "Pack2": 114164658992990,
   "Pack3": 129365020372241,
   "Pack4": 114445140416370,
@@ -31,6 +32,18 @@
    "pack": "Pack9",
    "sha": "10e0592e7b5dad12",
    "to": 7.506
+  },
+  "BaChosen": {
+   "from": 0.35,
+   "pack": "Pack13",
+   "sha": "a23287310c05d278",
+   "to": 1.094
+  },
+  "BaPrint": {
+   "from": 1.444,
+   "pack": "Pack13",
+   "sha": "5bdbdb8178eff6c9",
+   "to": 2.692
   },
   "BabyCry": {
    "from": 0.35,
@@ -250,6 +263,12 @@
    "sha": "07d40ba62fa55044",
    "to": 30.3257
   },
+  "BoulderLand": {
+   "from": 3.042,
+   "pack": "Pack13",
+   "sha": "ecca6df9a178c35e",
+   "to": 6.066
+  },
   "BoxClose": {
    "from": 30.6757,
    "pack": "Pack9",
@@ -268,6 +287,30 @@
    "pack": "Pack9",
    "sha": "10abb66f2ba327c4",
    "to": 41.9837
+  },
+  "BwPip": {
+   "from": 6.4159,
+   "pack": "Pack13",
+   "sha": "1dbce52080466545",
+   "to": 6.5839
+  },
+  "BwPop": {
+   "from": 6.9339,
+   "pack": "Pack13",
+   "sha": "c14a65073c682ec8",
+   "to": 7.8939
+  },
+  "BwTug": {
+   "from": 8.2439,
+   "pack": "Pack13",
+   "sha": "22b787c18544b687",
+   "to": 8.6759
+  },
+  "BwWrap": {
+   "from": 9.0259,
+   "pack": "Pack13",
+   "sha": "b9964e44d5f2b1d5",
+   "to": 9.6259
   },
   "CallBell": {
    "from": 17.0602,
@@ -391,6 +434,18 @@
    "pack": "Pack4",
    "sha": "008063ed240ef889",
    "to": 47.9083
+  },
+  "CheerFirework": {
+   "from": 9.9759,
+   "pack": "Pack13",
+   "sha": "5d7d74d9091e51c3",
+   "to": 12.1359
+  },
+  "CheerPop": {
+   "from": 12.4859,
+   "pack": "Pack13",
+   "sha": "845a3aab91582add",
+   "to": 13.5659
   },
   "ChestLoot": {
    "from": 46.5376,
@@ -622,6 +677,37 @@
    "sha": "f0daad62cdbbeb9a",
    "to": 79.2036
   },
+  "ColossusHum": {
+   "from": 14.0358,
+   "loop": true,
+   "pack": "Pack13",
+   "sha": "ac620952e06d2b79",
+   "to": 20.0358
+  },
+  "ColossusRock": {
+   "from": 20.5058,
+   "pack": "Pack13",
+   "sha": "149f6243d99f8450",
+   "to": 22.5218
+  },
+  "ColossusScratch": {
+   "from": 22.8718,
+   "pack": "Pack13",
+   "sha": "0d63353ee9bec105",
+   "to": 24.8878
+  },
+  "ColossusStep": {
+   "from": 25.2378,
+   "pack": "Pack13",
+   "sha": "3966e629f7149229",
+   "to": 27.0138
+  },
+  "ColossusWake": {
+   "from": 27.3638,
+   "pack": "Pack13",
+   "sha": "9d5e6735aa98bc31",
+   "to": 30.4838
+  },
   "ContractStamp": {
    "from": 136.5634,
    "pack": "Pack9",
@@ -645,6 +731,30 @@
    "pack": "Pack11",
    "sha": "51feb360045f7be8",
    "to": 91.0155
+  },
+  "CyclopsBlind": {
+   "from": 30.8337,
+   "pack": "Pack13",
+   "sha": "b2721dbfe3b0e9d8",
+   "to": 32.8258
+  },
+  "CyclopsGrunt": {
+   "from": 33.1757,
+   "pack": "Pack13",
+   "sha": "3211794f9e25d25f",
+   "to": 35.0478
+  },
+  "CyclopsPick": {
+   "from": 35.3977,
+   "pack": "Pack13",
+   "sha": "3012a198d32bb066",
+   "to": 38.0617
+  },
+  "CyclopsThrow": {
+   "from": 38.4117,
+   "pack": "Pack13",
+   "sha": "43d2bc031477948e",
+   "to": 39.8517
   },
   "DailyStamp": {
    "from": 137.3934,
@@ -845,6 +955,30 @@
    "sha": "dca696901a42834e",
    "to": 150.9993
   },
+  "ExMiss": {
+   "from": 40.2017,
+   "pack": "Pack13",
+   "sha": "f9208b0f86cffc13",
+   "to": 40.7537
+  },
+  "ExNo": {
+   "from": 41.1037,
+   "pack": "Pack13",
+   "sha": "dd9cd9690350defc",
+   "to": 42.7117
+  },
+  "ExStamp": {
+   "from": 43.0617,
+   "pack": "Pack13",
+   "sha": "5f3e9f4c921d3381",
+   "to": 43.5897
+  },
+  "ExYes": {
+   "from": 43.9397,
+   "pack": "Pack13",
+   "sha": "6fa80eff0b341e7e",
+   "to": 45.2597
+  },
   "FileClose": {
    "from": 151.3493,
    "pack": "Pack9",
@@ -1010,6 +1144,54 @@
    "sha": "d8dfb3b61f0cd180",
    "to": 360.2994
   },
+  "GlCreep": {
+   "from": 45.6096,
+   "pack": "Pack13",
+   "sha": "2278129abd5c11e2",
+   "to": 46.5696
+  },
+  "GlDry": {
+   "from": 46.9196,
+   "pack": "Pack13",
+   "sha": "3b3a04d3b18e36d2",
+   "to": 47.0876
+  },
+  "GlFly": {
+   "from": 47.4376,
+   "pack": "Pack13",
+   "sha": "3a926fceda5bd4c0",
+   "to": 47.8456
+  },
+  "GlSnap": {
+   "from": 48.1956,
+   "pack": "Pack13",
+   "sha": "6190ed78f323030a",
+   "to": 48.5796
+  },
+  "GlSplat": {
+   "from": 48.9296,
+   "pack": "Pack13",
+   "sha": "51cffd2c55cb6251",
+   "to": 49.6736
+  },
+  "GlSquirt": {
+   "from": 50.0236,
+   "pack": "Pack13",
+   "sha": "14950b2ad56a2f60",
+   "to": 50.5516
+  },
+  "GlStep": {
+   "from": 50.9015,
+   "pack": "Pack13",
+   "sha": "20b55ee5b6c6fe84",
+   "to": 51.3576
+  },
+  "GlStretch": {
+   "from": 51.7075,
+   "pack": "Pack13",
+   "sha": "2fb08385abab8c8c",
+   "to": 52.2115
+  },
   "GooseHiss": {
    "from": 169.2652,
    "pack": "Pack9",
@@ -1052,6 +1234,24 @@
    "sha": "3e640f07d1f51181",
    "to": 177.8612
   },
+  "GsDrop": {
+   "from": 52.5615,
+   "pack": "Pack13",
+   "sha": "dcaff974829afe43",
+   "to": 53.4735
+  },
+  "GsPull": {
+   "from": 53.8235,
+   "pack": "Pack13",
+   "sha": "6245b75b6de6c94d",
+   "to": 54.9515
+  },
+  "GsTwang": {
+   "from": 55.3015,
+   "pack": "Pack13",
+   "sha": "8d6099ad25e043c6",
+   "to": 56.2375
+  },
   "GuestCough": {
    "from": 178.2112,
    "pack": "Pack9",
@@ -1065,11 +1265,89 @@
    "sha": "4ae462d1ce3597bb",
    "to": 60.1598
   },
+  "HouseKnock": {
+   "from": 56.5875,
+   "pack": "Pack13",
+   "sha": "4ce16b4591c3ecbe",
+   "to": 58.0515
+  },
+  "HouseRise": {
+   "from": 58.4015,
+   "pack": "Pack13",
+   "sha": "569f664ee55f7bfd",
+   "to": 62.6975
+  },
+  "HouseShutter": {
+   "from": 63.0475,
+   "pack": "Pack13",
+   "sha": "82d8ee8be2dd8638",
+   "to": 63.9595
+  },
+  "HouseSit": {
+   "from": 64.3095,
+   "pack": "Pack13",
+   "sha": "e250958ed7d05f61",
+   "to": 66.8535
+  },
+  "HouseSnore": {
+   "from": 67.2034,
+   "pack": "Pack13",
+   "sha": "3b406676795fff3f",
+   "to": 71.5955
+  },
+  "HouseStep": {
+   "from": 71.9454,
+   "pack": "Pack13",
+   "sha": "197d49f71b74904f",
+   "to": 73.0734
+  },
   "HouseTear": {
    "from": 180.6012,
    "pack": "Pack9",
    "sha": "b90b5159cd38c24a",
    "to": 184.4892
+  },
+  "HouseThrow": {
+   "from": 73.4234,
+   "pack": "Pack13",
+   "sha": "ca804f8cacfa479c",
+   "to": 75.0794
+  },
+  "HydraMutter": {
+   "from": 75.4294,
+   "pack": "Pack13",
+   "sha": "6e8ceb55cc24dce8",
+   "to": 77.6134
+  },
+  "HydraPeck": {
+   "from": 77.9634,
+   "pack": "Pack13",
+   "sha": "fe52445cd0adf7a5",
+   "to": 78.7794
+  },
+  "HydraQuarrel": {
+   "from": 79.1294,
+   "pack": "Pack13",
+   "sha": "9112901f8c0154e4",
+   "to": 81.2654
+  },
+  "HydraShuffle": {
+   "from": 81.6154,
+   "pack": "Pack13",
+   "sha": "8ab7a8e19902f861",
+   "to": 83.1514
+  },
+  "HydraSulk": {
+   "from": 83.5014,
+   "pack": "Pack13",
+   "sha": "d3f1d58c6b54ccac",
+   "to": 85.6854
+  },
+  "HydraTear": {
+   "from": 86.0354,
+   "pack": "Pack13",
+   "sha": "3e4277cb9c941fa7",
+   "to": 87.4274
   },
   "IceBreak": {
    "from": 184.8392,
@@ -1094,6 +1372,49 @@
    "pack": "Pack7",
    "sha": "7c3034c25fb11b67",
    "to": 36.2666
+  },
+  "JellyCharge": {
+   "from": 87.7773,
+   "pack": "Pack13",
+   "sha": "b5deb561ab9f5070",
+   "to": 90.6094
+  },
+  "JellyDown": {
+   "from": 90.9593,
+   "pack": "Pack13",
+   "sha": "e9262b1c08db65f5",
+   "to": 92.8554
+  },
+  "JellyHoist": {
+   "from": 93.2053,
+   "pack": "Pack13",
+   "sha": "a0c0c0d67db6048d",
+   "to": 95.1253
+  },
+  "JellyHum": {
+   "from": 95.5953,
+   "loop": true,
+   "pack": "Pack13",
+   "sha": "52690abba56f831c",
+   "to": 101.5953
+  },
+  "JellyLift": {
+   "from": 102.0653,
+   "pack": "Pack13",
+   "sha": "981f781ac6b55333",
+   "to": 103.4813
+  },
+  "JellyOut": {
+   "from": 103.8313,
+   "pack": "Pack13",
+   "sha": "330f5f69e3dd3298",
+   "to": 105.5353
+  },
+  "JellyShock": {
+   "from": 105.8853,
+   "pack": "Pack13",
+   "sha": "15982200a785bb0c",
+   "to": 106.3173
   },
   "KaijuBeam": {
    "from": 92.241,
@@ -1223,6 +1544,24 @@
    "sha": "1e092bb7bf96d97b",
    "to": 105.9985
   },
+  "MsPick": {
+   "from": 106.6673,
+   "pack": "Pack13",
+   "sha": "424c99cd1514869c",
+   "to": 107.9873
+  },
+  "MsSaved": {
+   "from": 108.3372,
+   "pack": "Pack13",
+   "sha": "d83340f10053ceec",
+   "to": 109.8012
+  },
+  "MsSwap": {
+   "from": 110.1512,
+   "pack": "Pack13",
+   "sha": "081b133aa0299202",
+   "to": 111.2552
+  },
   "MummyGroan": {
    "from": 106.3485,
    "pack": "Pack8",
@@ -1334,6 +1673,42 @@
    "sha": "587f1e6d3d9cdc5f",
    "to": 206.2011
   },
+  "OtGo": {
+   "from": 111.6052,
+   "pack": "Pack13",
+   "sha": "dae3a3f2a9f3be87",
+   "to": 112.4932
+  },
+  "OtInhale": {
+   "from": 112.8432,
+   "pack": "Pack13",
+   "sha": "ea064eff15b173fa",
+   "to": 113.2752
+  },
+  "OtPant": {
+   "from": 113.6252,
+   "pack": "Pack13",
+   "sha": "f2b2223ad31ba8d3",
+   "to": 114.4412
+  },
+  "OtPunch": {
+   "from": 114.7912,
+   "pack": "Pack13",
+   "sha": "0a9c072fa1553a0b",
+   "to": 115.7992
+  },
+  "OtRip": {
+   "from": 116.1492,
+   "pack": "Pack13",
+   "sha": "682ab42423aa1ec9",
+   "to": 117.3972
+  },
+  "OtTick": {
+   "from": 117.7471,
+   "pack": "Pack13",
+   "sha": "25d517d04607fd6c",
+   "to": 117.9632
+  },
   "PadlockOpen": {
    "from": 206.551,
    "pack": "Pack9",
@@ -1387,6 +1762,30 @@
    "pack": "Pack12",
    "sha": "56f878efcd804946",
    "to": 27.8939
+  },
+  "PenCross": {
+   "from": 118.3131,
+   "pack": "Pack13",
+   "sha": "d0b1ab69af6c57ca",
+   "to": 118.7691
+  },
+  "PenOpen": {
+   "from": 119.1191,
+   "pack": "Pack13",
+   "sha": "ba9c1df74e604596",
+   "to": 120.2951
+  },
+  "PenStamp": {
+   "from": 120.6451,
+   "pack": "Pack13",
+   "sha": "374f1780b51e86d7",
+   "to": 121.1971
+  },
+  "PenWord": {
+   "from": 121.5471,
+   "pack": "Pack13",
+   "sha": "fc55b206c2172b7c",
+   "to": 122.3391
   },
   "PencilTick1": {
    "from": 138.45,
@@ -1454,6 +1853,48 @@
    "sha": "cf3553d819e1aab6",
    "to": 301.5869
   },
+  "PlantGrow": {
+   "from": 122.6891,
+   "pack": "Pack13",
+   "sha": "3da64dd32cf14efc",
+   "to": 124.8491
+  },
+  "PlantShut": {
+   "from": 125.1991,
+   "pack": "Pack13",
+   "sha": "71d48cdb2aad6732",
+   "to": 125.5351
+  },
+  "PlantSnap": {
+   "from": 125.8851,
+   "pack": "Pack13",
+   "sha": "cc9fb9b7839cc9cb",
+   "to": 126.3891
+  },
+  "PlantSpit": {
+   "from": 126.739,
+   "pack": "Pack13",
+   "sha": "8cba33091541b94d",
+   "to": 127.6511
+  },
+  "PlantSqueeze": {
+   "from": 128.001,
+   "pack": "Pack13",
+   "sha": "f5d372341a2b3376",
+   "to": 129.609
+  },
+  "PlantWhip": {
+   "from": 129.959,
+   "pack": "Pack13",
+   "sha": "568efdb78f011577",
+   "to": 130.895
+  },
+  "PlantYawn": {
+   "from": 131.245,
+   "pack": "Pack13",
+   "sha": "2d8117a89ba7e55a",
+   "to": 133.717
+  },
   "Prison": {
    "from": 187.1711,
    "loop": true,
@@ -1515,6 +1956,36 @@
    "pack": "Pack8",
    "sha": "7e27898a88b1c518",
    "to": 159.2443
+  },
+  "PsDrop": {
+   "from": 134.067,
+   "pack": "Pack13",
+   "sha": "b51ca2c3d1216e94",
+   "to": 134.787
+  },
+  "PsFlock": {
+   "from": 135.137,
+   "pack": "Pack13",
+   "sha": "3de666ab1392cf94",
+   "to": 136.481
+  },
+  "PsFold": {
+   "from": 136.831,
+   "pack": "Pack13",
+   "sha": "ce34a73c9458bf6b",
+   "to": 137.311
+  },
+  "PsThrow": {
+   "from": 137.661,
+   "pack": "Pack13",
+   "sha": "5179f0d57b3e4a05",
+   "to": 138.309
+  },
+  "PsWrap": {
+   "from": 138.6589,
+   "pack": "Pack13",
+   "sha": "668a79b597b7cfd0",
+   "to": 139.5469
   },
   "PurchaseDenied": {
    "from": 218.9169,
@@ -1722,6 +2193,19 @@
    "pack": "Pack9",
    "sha": "22659cfe81c357fe",
    "to": 313.1028
+  },
+  "RoverMotor": {
+   "from": 140.0169,
+   "loop": true,
+   "pack": "Pack13",
+   "sha": "035ff9550c22897d",
+   "to": 155.4009
+  },
+  "RvPrint": {
+   "from": 155.8709,
+   "pack": "Pack13",
+   "sha": "5c82c6f9f434d7e5",
+   "to": 156.7829
   },
   "SandDig": {
    "from": 75.4157,
@@ -1948,6 +2432,54 @@
    "sha": "0e892c32edaee85d",
    "to": 86.8577
   },
+  "StBounce": {
+   "from": 157.1329,
+   "pack": "Pack13",
+   "sha": "2b43bc7e1785aede",
+   "to": 158.0929
+  },
+  "StCreak": {
+   "from": 158.4429,
+   "pack": "Pack13",
+   "sha": "7b169bded7138bf5",
+   "to": 158.9709
+  },
+  "StGrind": {
+   "from": 159.3209,
+   "pack": "Pack13",
+   "sha": "d0f9ecb0a8ff74ff",
+   "to": 160.3049
+  },
+  "StPeel": {
+   "from": 160.6549,
+   "pack": "Pack13",
+   "sha": "68db51410a3c324b",
+   "to": 162.0229
+  },
+  "StSlam": {
+   "from": 162.3728,
+   "pack": "Pack13",
+   "sha": "dfa766eba750bd5a",
+   "to": 163.9088
+  },
+  "StSnap": {
+   "from": 164.2588,
+   "pack": "Pack13",
+   "sha": "1b4fe0f02c0c151c",
+   "to": 164.8828
+  },
+  "StTick": {
+   "from": 165.2328,
+   "pack": "Pack13",
+   "sha": "363482cb45b04087",
+   "to": 165.8088
+  },
+  "StUp": {
+   "from": 166.1588,
+   "pack": "Pack13",
+   "sha": "bd3af834106952ff",
+   "to": 166.4948
+  },
   "Station": {
    "from": 0.47,
    "loop": true,
@@ -2028,6 +2560,36 @@
    "pack": "Pack8",
    "sha": "7f228fa98db77643",
    "to": 238.0027
+  },
+  "SwClick": {
+   "from": 166.8448,
+   "pack": "Pack13",
+   "sha": "1d075ebed7f3d1a2",
+   "to": 167.0848
+  },
+  "SwFlick": {
+   "from": 167.4348,
+   "pack": "Pack13",
+   "sha": "b9e6cabc44091e54",
+   "to": 167.7228
+  },
+  "SwInk": {
+   "from": 168.0727,
+   "pack": "Pack13",
+   "sha": "9ea46b4896e80b3e",
+   "to": 168.4568
+  },
+  "SwPop": {
+   "from": 168.8067,
+   "pack": "Pack13",
+   "sha": "ba20abf416a04c78",
+   "to": 168.9747
+  },
+  "SwTear": {
+   "from": 169.3247,
+   "pack": "Pack13",
+   "sha": "a64c7fe01965937a",
+   "to": 169.7807
   },
   "SwitchOff": {
    "from": 350.7387,
@@ -2162,6 +2724,13 @@
    "pack": "Pack9",
    "sha": "4e5c5452cf4bacd7",
    "to": 363.7786
+  },
+  "TractorMotor": {
+   "from": 170.2507,
+   "loop": true,
+   "pack": "Pack13",
+   "sha": "a24a42e038a3becb",
+   "to": 185.2507
   },
   "TrollAsk": {
    "from": 114.2396,
@@ -2343,6 +2912,30 @@
    "sha": "d82fb6a3794f2469",
    "to": 369.2346
   },
+  "WormBurst": {
+   "from": 185.7207,
+   "pack": "Pack13",
+   "sha": "4d51c4bd153f2459",
+   "to": 189.6087
+  },
+  "WormDig": {
+   "from": 189.9587,
+   "pack": "Pack13",
+   "sha": "071dc2171dbe5842",
+   "to": 195.9587
+  },
+  "WormDive": {
+   "from": 196.3086,
+   "pack": "Pack13",
+   "sha": "91f8d28ef4d53b7c",
+   "to": 199.3566
+  },
+  "WormSpit": {
+   "from": 199.7066,
+   "pack": "Pack13",
+   "sha": "65fed781b685ccb7",
+   "to": 201.2186
+  },
   "WrenchTurn": {
    "from": 369.5845,
    "pack": "Pack9",
@@ -2396,6 +2989,18 @@
    "pack": "Pack9",
    "sha": "1acd37e233d4850e",
    "to": 384.1845
+  },
+  "doubleg_bossdesk/GsHook": {
+   "from": 201.5686,
+   "pack": "Pack13",
+   "sha": "5d5db4b36d08f5ed",
+   "to": 202.3846
+  },
+  "doubleg_bossdesk/GsShoot": {
+   "from": 202.7346,
+   "pack": "Pack13",
+   "sha": "2dabbad6b4f954d5",
+   "to": 203.3346
   },
   "doubleg_bossdesk/KeyWind": {
    "from": 263.3232,
