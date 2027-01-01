@@ -1,11 +1,11 @@
 """Pictures of the haunted house: HugeLeaf a leaf that tumbles, four by four pictures that repeat, in greys so that the game makes it rust or
-amber. HugeRing the smoke ring of its burp. Everything else it borrows from HugeWorm, GearStamp and CapsuleRun. Run `flare bake vfx/HugeHouse`."""
+amber. HugeRing the smoke ring of its burp. HugeHit the lines of a blow, for behind a foot. Everything else it borrows from HugeWorm, GearStamp and CapsuleRun. Run `flare bake vfx/HugeHouse`."""
 import math
 import pathlib
 import runpy
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 from flare.bake import output_dir
 
@@ -99,3 +99,19 @@ for i in range(420):
         x, y, r = 500+f*math.cos(w), 440+f*math.sin(w), 78-40*u
     d.ellipse([x-r, y-r, x+r, y+r], fill=255)
 save(toon(round_off(im, 6), line=24, soft=34, **GREYS), out/"HugeCurl.png", (512, 512))
+
+# The lines of a blow: long and short wedges that fly up and out, with nothing in the middle, where the foot is ---------------------------------------------
+n = 2048
+rng = np.random.default_rng(19)
+im = blank(n, n)
+d = ImageDraw.Draw(im)
+turns = [-172, -152, -131, -112, -95, -76, -57, -38, -20, -6]
+for i, deg in enumerate(turns):
+    t = math.radians(deg+rng.uniform(-4, 4))
+    near, far, w = 430*rng.uniform(.94, 1.08), (960, 700, 900, 640, 980, 760, 930, 660, 880, 690)[i], (.075, .05, .066, .045, .08, .055, .07, .046, .064, .05)[i]
+    at = lambda a_, f: (n/2+math.cos(a_)*f, n*.56+math.sin(a_)*f)
+    d.polygon([at(t, near*.86), at(t-w, near*1.25), at(t, far), at(t+w*.8, near*1.18)], fill=255)
+im = round_off(im, 4)
+inner = shrink(im, 15)[..., None]
+side = a(ImageChops.offset(im, 14, 16))[..., None]
+save(np.dstack([rgb(LINE)*(1-inner)+(rgb("#ffffff")*side+rgb("#d9c9a4")*(1-side))*inner, a(im)]), out/"HugeHit.png", (512, 512))

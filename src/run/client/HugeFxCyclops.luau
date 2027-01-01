@@ -12,9 +12,11 @@ local V, NEW, TURN = Vector3.new, CFrame.new, CFrame.Angles
 local UP, FLAT = Vector3.yAxis, Vector3.new(1, 0, 1)
 local span, soft, out, over, roll = GearFx.span, GearFx.soft, GearFx.out, GearFx.over, GearFx.roll
 local STAYS = 3.4 -- seconds after it landed until nothing is left
+local TAIL = 0.95 -- seconds of its way that the streak behind something in the air is long
 local WIDE = { Rock = 1, Thing = 0.95, House = 1.25 } :: { [string]: number }
 local hex = Color3.fromHex
 local STONE, STONE2, MOSS = hex("8E8C93"), hex("77757E"), hex("7E9A3C")
+local STONE3, STONE4 = hex("B4B0B2"), hex("CBC6C4") -- where it broke
 local TUB, BRASS, FOAM, DUCK, BILL = hex("F1E6CF"), hex("B98B3E"), hex("FFFFFF"), hex("FFD42E"), hex("FF7F2A")
 local RED, RED2, TIMBER, RUST, RUST2, DOOR, DOOR2 = hex("A8433A"), hex("8C342F"), hex("C2A277"), hex("B9562F"), hex("94664F"), hex("6C9455"), hex("557A44")
 local CREAM = hex("FFF3DC")
@@ -44,7 +46,7 @@ function HugeFxCyclops.pick(now: any, at: Vector3, held: () -> Vector3?)
 			clods = HugeFx.clods(cast, soil, 9, at + UP, half * 0.6, 15, 34 * scale, 2 * scale)
 			hole, torn = HugeFx.hole(cast, at)
 			pour = HugeFx.pour(cast, soil, 7 * scale)
-			HugeFx.dust(cast, soil, at, half * 1.35, 8, 6.5 * scale, 14)
+			HugeFx.dust(cast, soil, at, half * 1.35, 7, 6 * scale, 14)
 			HugeFx.crumbs(cast, soil, NEW(at + UP * 2), 14, 1 * scale, 44, 50, 1.3)
 		end
 		local size = half * 2.9 * over(math.min(1, t / 0.12), 1)
@@ -108,17 +110,38 @@ local function duck(cast: GearFx.Cast, k: number): { Piece }
 		piece(cast, V(0.35, 0.35, 0.35) * k, NEW(-0.55 * k, 3.25 * k, -1.5 * k), GearFx.INK, SMOOTH, "Ball"), piece(cast, V(0.35, 0.35, 0.35) * k, NEW(0.55 * k, 3.25 * k, -1.5 * k), GearFx.INK, SMOOTH, "Ball"),
 	}
 end
--- One half of the rock, flat on its inner side. hand: which half.
+-- A piece of the real rock, if its model is here. share: how much of it, each way. k: how big the whole one was in the air.
+local function chip(cast: GearFx.Cast, share: Vector3, k: number): BasePart?
+	local set = game:GetService("ReplicatedStorage"):FindFirstChild("CreaturePieces")
+	local ready = set and set:FindFirstChild("CyclopsRock")
+	if not ready or not ready:IsA("BasePart") then
+		return nil
+	end
+	local part = ready:Clone() :: BasePart
+	part.Name, part.Size = "Shard", ready.Size * share * k
+	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, true
+	part.Parent = cast.folder
+	return part
+end
+-- One half of the rock: its old skin outside, and inside the clean light side where it broke. hand: which half.
 local function half(cast: GearFx.Cast, k: number, hand: number): { Piece }
 	local turn = TURN(0, if hand > 0 then -math.pi / 2 else math.pi / 2, 0) -- the high side of a wedge looks to its back
-	return {
+	local skin = chip(cast, V(0.62, 0.95, 0.95), 1.15 * k)
+	local list: { Piece } = if skin then { { part = skin, at = NEW(hand * 2.7 * k, 3.9 * k, 0) } } else {
 		piece(cast, V(7, 4.6, 3.8) * k, NEW(hand * 2 * k, 4.4 * k, 0) * turn, STONE, Enum.Material.Slate, "Wedge"), piece(cast, V(4.2, 2.3, 7.4) * k, NEW(hand * 2.2 * k, 1.1 * k, 0), STONE2, Enum.Material.Slate),
 		piece(cast, V(5, 3, 2.6) * k, NEW(hand * 1.5 * k, 5.9 * k, 0.4 * k) * turn, MOSS, Enum.Material.Grass, "Wedge"),
 	}
+	for _, row in { { V(5.4, 4.2, 1.7), 5.1, 0.3 }, { V(7.2, 3.4, 2.3), 1.9, -0.2 }, { V(3, 2.6, 2.6), 4.3, 2.4 } } :: { { any } } do -- the break, in three facets
+		table.insert(list, piece(cast, row[1] * k, NEW(hand * 0.5 * k, row[2] * k, row[3] * k) * turn * TURN(0, math.pi, 0), if row[3] > 1 then STONE3 else STONE4, SMOOTH, "Wedge"))
+	end
+	return list
 end
 
 local SHARDS = { -- what flies apart: how big, its colour, what it is made of
-	Rock = { { V(3.4, 2.6, 2.8), STONE, Enum.Material.Slate }, { V(2, 1.7, 2.3), STONE2, Enum.Material.Slate }, { V(2.8, 0.7, 2.4), MOSS, Enum.Material.Grass }, { V(1.5, 1.2, 1.3), STONE, Enum.Material.Slate }, { V(2.5, 2.1, 1.8), STONE2, Enum.Material.Slate }, { V(1.1, 1, 1.3), STONE, Enum.Material.Slate }, { V(1.8, 1.4, 2.1), STONE, Enum.Material.Slate } },
+	Rock = { -- a share of the model when it is there, and a wedge, a corner or a splinter of this size
+		{ V(3.4, 3, 2.8), STONE, Enum.Material.Slate, V(0.4, 0.36, 0.42) }, { V(3, 2.4, 3.2), STONE4, SMOOTH, nil, "CornerWedgePart" }, { V(1.1, 4.2, 1.5), STONE3, SMOOTH, nil, "WedgePart" }, { V(2, 1.7, 2), STONE2, Enum.Material.Slate, V(0.26, 0.24, 0.22) },
+		{ V(2.6, 2, 3.4), STONE4, SMOOTH, nil, "WedgePart" }, { V(2.5, 2.1, 2.2), STONE, Enum.Material.Slate, V(0.32, 0.26, 0.3) }, { V(2, 1.6, 1.4), STONE3, SMOOTH, nil, "CornerWedgePart" }, { V(2.8, 0.7, 2.4), MOSS, Enum.Material.Grass, nil, "WedgePart" }, { V(0.8, 2.8, 1.1), STONE4, SMOOTH, nil, "WedgePart" },
+	},
 	Thing = { { V(4.4, 0.55, 3.2), TUB, SMOOTH }, { V(0.7, 5.2, 0.7), BRASS, METAL }, { V(3.2, 0.55, 2.6), TUB, SMOOTH }, { V(1.5, 1.9, 1.5), BRASS, METAL }, { V(3.8, 0.55, 2), TUB, SMOOTH }, { V(2, 0.55, 2.2), TUB, SMOOTH }, { V(0.6, 2.8, 0.6), BRASS, METAL }, { V(1.5, 1.9, 1.5), BRASS, METAL }, { V(2.8, 0.55, 1.6), TUB, SMOOTH } },
 	House = { { V(1, 7.5, 0.9), TIMBER, WOOD }, { V(4.6, 0.4, 3.4), RUST, METAL }, { V(1.7, 5.8, 0.5), RED, WOOD }, { V(3.4, 0.4, 2.8), RUST2, METAL }, { V(1.6, 4.4, 0.5), RED2, WOOD }, { V(0.9, 5.4, 0.9), TIMBER, WOOD }, { V(1.7, 3.2, 0.5), RED, WOOD }, { V(3.9, 0.4, 2.2), RUST, METAL }, { V(1.5, 1.5, 1.5), RUST, SMOOTH }, { V(1.6, 5, 0.5), RED, WOOD }, { V(0.8, 3, 0.8), TIMBER, WOOD } },
 } :: { [string]: { { any } } }
@@ -139,7 +162,7 @@ function HugeFxCyclops.throw(now: any, one: any, what: string, radius: number, w
 	local list, k = SHARDS[what] or SHARDS.Rock, math.clamp(radius / 9, 0.6, 1.3) * (WIDE[what] or 1)
 	local way = (one.to - one.from) * FLAT
 	way = if way.Magnitude > 1 then way.Unit else Vector3.zAxis
-	local at: Vector3, lasts = one.to, one.lands - one.start
+	local at: Vector3, lasts = HugeFx.level(one.to), one.lands - one.start
 	local cast: GearFx.Cast
 	local soil = HugeFx.soil(at)
 	local front, back = nil :: Attachment?, nil :: Attachment?
@@ -153,14 +176,14 @@ function HugeFxCyclops.throw(now: any, one: any, what: string, radius: number, w
 			local share = 1 + t / lasts
 			if not streak then
 				front, back = GearFx.spot(cast, NEW(one.from)), GearFx.spot(cast, NEW(one.from))
-				streak = GearFx.beam(cast, "HugeStreak", front :: Attachment, back :: Attachment, { Width0 = 9 * k, Width1 = 7 * k, Segments = 10, LightInfluence = 0.3, Color = ColorSequence.new(CREAM) })
+				streak = GearFx.beam(cast, "HugeStreak", front :: Attachment, back :: Attachment, { Width0 = 15 * k, Width1 = 10 * k, Segments = 10, LightInfluence = 0.3, Color = ColorSequence.new(CREAM) })
 			end
 			local beam = streak :: Beam
 			beam.Enabled = share > 0.01
 			if share > 0.01 then
-				local head, tail = where(share), where(math.max(0, share - 0.34 / lasts))
+				local head, tail = where(share), where(math.max(0, share - TAIL / lasts))
 				local ahead = where(math.min(1, share + 0.01)) - head
-				local a, b = -ahead.Unit, tail - where(math.max(0, share - 0.34 / lasts) + 0.01)
+				local a, b = -ahead.Unit, tail - where(math.max(0, share - TAIL / lasts) + 0.01)
 				local side = if math.abs(a.Y) > 0.98 then Vector3.xAxis else UP
 				local long = (head - tail).Magnitude;
 				(front :: Attachment).WorldCFrame = CFrame.fromMatrix(head, a, side:Cross(a).Unit)
@@ -190,7 +213,7 @@ function HugeFxCyclops.throw(now: any, one: any, what: string, radius: number, w
 			for i = 1, HugeFx.some(#list) do
 				local row = list[i]
 				local a, b, c = roll(cast.seed, i + 400), roll(cast.seed, i + 420), roll(cast.seed, i + 440)
-				local part = GearFx.part(cast, "Shard", row[1] * k, row[2], row[3], if what == "Rock" and i % 2 == 0 then "WedgePart" else "Part")
+				local part = (if row[4] then chip(cast, row[4], 1.25 * k) else nil) or GearFx.part(cast, "Shard", row[1] * k * (if what == "Rock" then 1.2 else 1), row[2], row[3], row[5] or "Part")
 				part.CastShadow = true
 				local turn = (i + a * 0.7) / #list * math.pi * 2
 				local side = V(math.sin(turn), 0, math.cos(turn))
@@ -205,8 +228,8 @@ function HugeFxCyclops.throw(now: any, one: any, what: string, radius: number, w
 			end
 		end
 		GearFx.beat(cast, t, 0, "Crash", function()
-			HugeFx.dust(cast, soil, at, radius * 0.95, 11, 7 * k, 22)
-			HugeFx.dust(cast, soil, at - way * 0.5 + UP * 1.5, radius * 0.5, 4, 10 * k, 6) -- and a pile that stays a moment behind what is left
+			HugeFx.dust(cast, soil, at, radius * 1.1, 7, 5.5 * k, 24)
+			HugeFx.dust(cast, soil, at + way * radius * 0.7, radius * 0.45, 3, 7.5 * k, 7) -- and a pile that stays a moment behind what is left
 			if what == "Thing" then -- and all of its bubbles
 				local foam = table.clone(soil)
 				foam.dust = FOAM

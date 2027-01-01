@@ -21,7 +21,7 @@ end
 -- Things ----------------------------------------------------------------------------------------------------------------------------------
 local world: any
 local emitters = {}
-local PARTS = { Part = true, WedgePart = true, MeshPart = true }
+local PARTS = { Part = true, WedgePart = true, CornerWedgePart = true, MeshPart = true }
 local raw = setmetatable({}, { __mode = "k" })
 local make
 local methods = {}
@@ -390,7 +390,9 @@ local stands = {
 	Fx = setmetatable({ Step = function() end, Punch = function() end }, { __index = function()
 		return function() end
 	end }), MoodController = { Thump = function() end }, StarterFx = {}, Kit = { IVORY = C3.fromHex("FFF1D2"), MINT = C3.fromHex("7CF0C0"), YELLOW = C3.fromHex("FFD23C") },
-	Props = { flames = function() end, puffs = function() end, burst = function() end, plain = function(size, color, shape)
+	Props = { flames = function()
+		return {}
+	end, puffs = function() end, burst = function() end, plain = function(size, color, shape)
 		local part = make("Part")
 		part.Size, part.Color, part.Shape = size, color, shape
 		return part
@@ -509,7 +511,7 @@ local function stand(player: any, at: any, runs: number?) -- runs: how far the s
 end
 
 -- The pieces of a huge monster, as big as the stage script makes them
-local GROWN, DOWN = { Sandworm = 4.4, Cyclops = 4.45, HauntedHouse = 3.6, Sandworm_Mound = 2.6 } :: { [string]: number }, { HauntedHouse = 4.51 } :: { [string]: number }
+local GROWN, DOWN = { Sandworm = 4.4, Cyclops = 4.45, HauntedHouse = 3.6, Sandworm_Mound = 2.6, CyclopsRock = 1, CyclopsThing = 1, CyclopsShed = 1 } :: { [string]: number }, { HauntedHouse = 4.51 } :: { [string]: number }
 local function herd(kind: string)
 	for _, word in process.args do
 		if string.sub(word, 1, 10) == "creatures=" then
@@ -808,7 +810,7 @@ end
 local FLOORS = { grass = { "7C9A4E", "Grass" }, snow = { "DCE9F4", "Snow" }, tiles = { "9FD6DC", "Marble" }, sand = { "DDA56A", "Sand" } } :: { [string]: { string } }
 local function field(what: string)
 	local row = FLOORS[what] or FLOORS.sand
-	solid(V(600, 1, 600), V(0, -0.5, 0), row[1], (rbx.Enum.Material :: any)[row[2]])
+	solid(V(600, 1, 600), V(0, if what == "warn" then 0.2 else -0.5, 0), row[1], (rbx.Enum.Material :: any)[row[2]])
 	for i = 1, 9 do -- something to see how big it is
 		solid(V(5, 6 + i % 3 * 4, 5), V(-90 + i * 21, 3, 95 + i % 2 * 30), "B98A5E", rbx.Enum.Material.Rock)
 	end
@@ -820,20 +822,27 @@ function scenes.worm(eyes: string)
 	me = who
 	local from, to, digs = V(0, 0, 14), V(36, 0, 26), eyes == "dig"
 	local part = huge("Sandworm", { Scale = 1, Mode = "Hunt" })
-	return { times = if digs then { 0.8, 1.4, 1.9, 2.4 } elseif eyes == "near" then { 2.9, 3.4, 3.75, 3.98, 4.04, 4.1, 4.2, 4.35, 4.6, 5, 5.5, 5.96, 6.1, 6.4, 7, 8.6 } else { 1.6, 2.6, 3.9, 4.03, 4.08, 4.18, 4.4, 4.75, 5.3, 5.8, 5.95, 6.05, 6.3, 6.8, 8.05, 9 }, each = function(t)
+	return { times = if digs then { 0.8, 1.4, 1.9, 2.4 } elseif eyes == "warn" then { 2.1, 2.5, 2.8, 2.95, 3.25, 3.52, 3.7, 3.85, 4.1, 4.4, 5, 5.6 } elseif eyes == "near" then { 2.9, 3.4, 3.75, 3.98, 4.04, 4.1, 4.2, 4.35, 4.6, 5, 5.5, 5.96, 6.1, 6.4, 7, 8.6 } else { 1.6, 2.6, 3.9, 4.03, 4.08, 4.18, 4.4, 4.75, 5.3, 5.8, 5.95, 6.05, 6.3, 6.8, 8.05, 9 }, each = function(t)
 		stand(who, CF.lookAlong(V(-16, 3, -24), V(0.3, 0, 1)))
 		local at = V(-40, 0, 20):Lerp(from, math.clamp(t / 2, 0, 1))
 		if digs then
 			at = V(-60 + t * 26, 0, 12)
 		end
 		part.CFrame = CF.lookAlong(at, if t < 2 or digs then V(1, 0, if digs then 0 else -0.15) else (to - from))
+		if eyes == "warn" and t >= 2 and not world:FindFirstChild("Ring") then -- as large and as red as the real one
+			for i = 1, 40 do
+				local a = i / 40 * math.pi * 2
+				local piece = solid(V(1.9, 0.05, 0.5), from + V(math.sin(a) * 11, 0.84, math.cos(a) * 11), "E5484D")
+				piece.Name, piece.CFrame, piece.CanQuery = "Ring", CF.new(piece.CFrame.Position) * CF.Angles(0, a, 0), false
+			end
+		end
 		if t >= 2 and not digs then
 			part:SetAttribute("To", to)
 			part:SetAttribute("Until", START + 4)
 			part:SetAttribute("Mode", if t < 4 then "Rise" elseif t < 5.9 then "Arc" else "Deep")
 		end
 		camera.FieldOfView = 70
-		camera.CFrame = if digs then CF.lookAt(V(-16, 11, -20), V(-12, 0, 12)) elseif eyes == "near" then CF.lookAt(V(-20, 6, -27), V(3, 16, 14)) else CF.lookAt(V(2, 9, -36), V(17, 15, 20))
+		camera.CFrame = if digs then CF.lookAt(V(-16, 11, -20), V(-12, 0, 12)) elseif eyes == "warn" then CF.lookAt(V(-12, 6, -25), V(0, 4, 14)) elseif eyes == "near" then CF.lookAt(V(-20, 6, -27), V(3, 16, 14)) else CF.lookAt(V(2, 9, -36), V(17, 15, 20))
 	end }
 end
 
@@ -944,7 +953,7 @@ local function seen(): any
 			end)
 			local own = me and me.Character and item:IsDescendantOf(me.Character) and (me.Character.Head.Position - camera.CFrame.Position).Magnitude < 1.6
 			if not own and (item.LocalTransparencyModifier or 0) < 0.5 and (item.Transparency < 0.99 or #pictures > 0) then
-				table.insert(out.parts, { shape = if class == "WedgePart" then "Wedge" elseif item.Shape then item.Shape.Name else "Block", mesh = item.Model, size = list3(item.Size), at = frame(item.CFrame), color = rgb(item.Color), clear = item.Transparency, glows = item.Material.Name == "Neon", pictures = pictures })
+				table.insert(out.parts, { shape = if class == "WedgePart" or class == "CornerWedgePart" then "Wedge" elseif item.Shape then item.Shape.Name else "Block", mesh = item.Model, size = list3(item.Size), at = frame(item.CFrame), color = rgb(item.Color), clear = item.Transparency, glows = item.Material.Name == "Neon", pictures = pictures })
 			end
 		elseif class == "Beam" and item.Enabled ~= false then
 			local a, b = place(item.Attachment0), place(item.Attachment1)
