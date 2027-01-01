@@ -70,7 +70,7 @@ local function board(part: BasePart): () -> ()
 		rows[2].value.Text = if #monsters > 0 then table.concat(monsters, " + "):upper() else "Nobody. Suspicious."
 		rows[3].value.Text = if #problems > 0 then table.concat(problems, " + ") else "None"
 		rows[4].value.Text = RunText.money(sheet.pay)
-		rows[5].value.Text = RunText.clock(sheet.seconds)
+		rows[5].value.Text = if sheet.extra and sheet.extra.free then "–" else RunText.clock(sheet.seconds)
 	end
 end
 

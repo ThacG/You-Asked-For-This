@@ -233,7 +233,7 @@ function HandsController.Cradle(size: Vector3, body: number, place: number?): (C
 end
 
 local function held(character: Model): BasePart?
-	local kind = player:GetAttribute("Holding")
+	local kind = player:GetAttribute("Holding") or player:GetAttribute("Prop") -- Prop: something that is no item, see Optional modules
 	local body = kind and character:FindFirstChild(kind)
 	return if body and body:IsA("BasePart") then body else nil
 end

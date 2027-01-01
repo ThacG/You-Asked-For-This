@@ -38,6 +38,8 @@ ServerScriptService.Extras may hold modules called `Talk`, `Run` and `Lobby`. Th
 - A sheet with `extra.free` has nothing to do in it: no clock, LEAVE works from the start, and nobody can lose anything. With `extra.idle` as well it counts as no contract.
 - `Notes.reel` plays a short film on the devices of some players, as data that the server sends at that moment. Its fields are in [Reel.luau](../src/common/shared/Reel.luau). Everybody can skip it. In Studio the attribute `CinematicAt` on the player freezes it at one second.
 - The tags `OwnDoor` (a door that only some players see open) and `Figure` (somebody with a body of their own) are explained in Notes.luau. `MemoNote` on a player is a line by hand on their memo.
+- The attribute `Prop` on a player names a part in their character that shows in their own hands without being an item. A paper with `beside` lies at the left, so that the buttons of the vote stay free. The attribute `Air` of a map is its own light as JSON, with `sky` and `bounce`, see [Weather.luau](../src/run/client/Weather.luau).
+- If a map cannot be built three times, its sheet turns into an ordinary contract.
 - Tests: `reel` checks the rules of films, `extras` uses made-up modules. Modules that bring a tests folder are tested as `extras-<name>`.
 
 ## Traps found the hard way

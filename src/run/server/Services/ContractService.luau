@@ -930,7 +930,9 @@ function ContractService.Load(newSheet: any)
 		table.insert(spots, { x = x, z = z })
 		TrapService.Load(map, sheet, spots, around)
 	end
-	Guard.run("Rack", RackService.Load, sheet.task) -- a contract without its tools can still be done
+	if not (extra and extra.free) then
+		Guard.run("Rack", RackService.Load, sheet.task) -- a contract without its tools can still be done
+	end
 	if extra then
 		Extras.call("Run", "Load", map, sheet, bird)
 		return

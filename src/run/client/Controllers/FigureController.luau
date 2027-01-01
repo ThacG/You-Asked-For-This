@@ -1,7 +1,8 @@
 --!strict
 -- Somebody with a body of their own, drawn where the server says they stand. The server only moves a part with the tag "Figure", a few times a
 -- second, and every device walks the body there. Attributes of the part: Scale, Mood (a pose of BossBody), Talks, Looks (at whoever is nearest).
--- Models inside the part: "Plain" stands in for the body where its pieces are missing, and "Carries" goes along at its attribute At.
+-- Models inside the part: "Plain" stands in for the body where its pieces are missing, and "Carries" goes along at its attribute At. Every part of
+-- "Carries" says with its attribute Seat where it belongs in there, because a part may arrive long after the others have moved.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -67,12 +68,20 @@ function FigureController.Start()
 			end
 			for _, item in part:GetChildren() do
 				if item:IsA("Model") and item.Name == "Plain" then
-					item:PivotTo(if figure.body then figure.at * CFrame.new(0, -500, 0) else figure.at)
+					for _, piece in item:GetChildren() do
+						if piece:IsA("BasePart") then
+							piece.LocalTransparencyModifier = if figure.body then 1 else 0
+						end
+					end
 				elseif item:IsA("Model") and item.Name == "Carries" then
 					local at = item:GetAttribute("At")
 					if typeof(at) == "CFrame" then
 						figure.hold = (figure.hold or at):Lerp(at, 1 - math.exp(-5 * dt))
-						item:PivotTo(figure.at * (figure.hold :: CFrame))
+						for _, piece in item:GetChildren() do
+							if piece:IsA("BasePart") then
+								piece.CFrame = figure.at * (figure.hold :: CFrame) * ((piece:GetAttribute("Seat") or CFrame.identity) :: CFrame)
+							end
+						end
 					end
 				end
 			end

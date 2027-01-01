@@ -63,7 +63,7 @@ end
 -- A piece of paper in the middle. It closes with its button, with B, and by itself after a while, because somebody may be running away.
 local function sheets(): (any) -> ()
 	local gui = Kit.gui("NoteSheet", 27)
-	local home = UDim2.fromScale(0.5, 0.46)
+	local home, beside = UDim2.fromScale(0.5, 0.46), UDim2.fromScale(0.17, 0.52) -- note.beside: something in the middle has to stay free
 	local sheet = make("Frame", { Name = "Sheet", AnchorPoint = Vector2.new(0.5, 0.5), Position = home, Size = UDim2.fromOffset(440, 292), BackgroundTransparency = 1, Visible = false }, gui)
 	Kit.fit(gui, sheet)
 	Kit.piece(sheet, "Paper", 0, 0, 440, 228, CUT.White, -1, 3, 6)
@@ -71,7 +71,7 @@ local function sheets(): (any) -> ()
 	local words = Kit.text(sheet, "", 30, 32, 380, 176, 24, CUT.Ink, CENTER, Kit.HAND)
 	words.TextWrapped, words.TextTruncate, words.RichText = true, Enum.TextTruncate.None, true
 	local queue: { any } = {}
-	local now: any, turned = nil, false
+	local now: any, turned, place = nil, false, home
 	local turn: any
 	local draw: () -> ()
 	local function nextOne()
@@ -100,9 +100,13 @@ local function sheets(): (any) -> ()
 			title.Text = tostring(now.title or "")
 			;(title.Parent :: GuiObject).Visible = now.title ~= nil
 			turn.base.Visible = now.back ~= nil
+			place = if now.beside then beside else home
+			if sheet.Visible then
+				sheet.Position = place
+			end
 		end
 		if sheet.Visible ~= (now ~= nil) then
-			Ui.show(sheet, home, now ~= nil, Vector2.new(0, 16))
+			Ui.show(sheet, place, now ~= nil, Vector2.new(0, 16))
 		end
 	end
 	Kit.keys(gui, sheet, { [Enum.KeyCode.ButtonB] = nextOne }, 2400)
