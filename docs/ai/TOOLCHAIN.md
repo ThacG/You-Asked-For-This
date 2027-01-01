@@ -38,7 +38,7 @@ The `claude` command is not on PATH. The VS Code extension bundles it. After a p
 | --- | --- |
 | scripts/quality/ears.py | CLAP, a free listener on this computer. It says how well a sound fits words. It lives in assets/.local/Tools/ears. |
 | scripts/quality/sounds.py | The rating of sounds and music, see the [quality gate](../QUALITY_GATE.md) |
-| scripts/quality/hearing.py | gpt-6.3-astra hears sounds and music and rates them, through Codex (scripts/quality/astra.py) without credits, or through ElevenLabs. The average of three hearings counts. |
+| scripts/quality/hearing.py | gpt-6.3-astra hears sounds and music and rates them, through Codex (scripts/quality/astra.py) without credits, or through ElevenLabs. One hearing of 8 or more counts. |
 | scripts/audio/astra_make.py | Astra makes sounds in code from takes we have, hears them and improves them until a second Astra lets them pass. No credits, but Codex usage. |
 | scripts/quality/judge.py | A free first look by Codex from a picture of the sound. Passes nothing. |
 | scripts/audio/mix.py | Layers takes, changes pitch, adds bass and echo, and brings files to one loudness. `music` does a whole folder in stereo. |

@@ -2,7 +2,7 @@
 
     python scripts/quality/hearing.py tape OUT [names]        packs sounds into black videos with pauses. Without names: everything nobody has heard yet.
     python scripts/quality/hearing.py rate [3] OUT/tape1      sends a tape to Astra through Codex and writes OUT/tape1.answer.txt. Costs no credits.
-                                                              3: listens three times and takes the average, for everything that goes into the game. Then save or read it.
+                                                              One hearing of 8 or more is enough (Thac, 1 January 2027). 3: the average of three, when in doubt. Then save or read it.
     python scripts/quality/hearing.py save OUT/tape1 answer   writes the marks of an answer (a text file) into assets/quality/Sounds.json
     python scripts/quality/hearing.py try OUT DIR [names]     the same for new takes that are not in the game yet: files called Name_1.mp3, Name_b.mp3 ... in DIR
     python scripts/quality/hearing.py read OUT/tape1 answer   shows the marks of takes, best first for every name, and writes OUT/tape1.marks.json. Changes nothing else.
@@ -94,7 +94,7 @@ def pack(jobs):
 
 
 def rate(at, times=1):
-    """times: how often it listens. One hearing is off by up to half a mark, so what goes into the game is heard three times and gets the average."""
+    """times: how often it listens. One is enough for the game (Thac, 1 January 2027). One hearing is off by up to half a mark, three give a steadier average."""
     import astra
     answers = []
     with tempfile.TemporaryDirectory() as room:
@@ -146,7 +146,7 @@ def save(at, answer):
 
 
 def put(at, old, least):
-    """Takes that passed after three hearings go into the game with the mark of exactly that file. The file they replace is kept in old."""
+    """Takes that passed go into the game with the mark of exactly that file. The file they replace is kept in old."""
     old.mkdir(parents=True, exist_ok=True)
     jobs = {pathlib.Path(p).stem: pathlib.Path(p) for job in json.loads((at.parent / "jobs.json").read_text(encoding="utf-8")) for _, p, _ in job["clips"]}
     rows, done = sounds.book(), []
