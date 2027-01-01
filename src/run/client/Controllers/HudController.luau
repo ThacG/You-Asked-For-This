@@ -503,7 +503,7 @@ local function buildCarry()
 	-- Both arms full: one plate over all four bays.
 	both = plate(hands, LEFT, TOP + 6, STEP * 4, BAY + 4, Kit.YELLOW)
 	both.Name = "BothArms"
-	bothName = text(both, "", 26, 6, 184, 28, 20, Kit.CHARCOAL)
+	bothName = text(both, "", 26, 6, 174, 28, 20, Kit.CHARCOAL)
 	bothName.TextScaled = true
 	make("UITextSizeConstraint", { MaxTextSize = 20 }, bothName)
 	bothNote = text(both, "", 26, 33, 190, 20, 15, Kit.CHARCOAL, nil, Kit.BOLD)
@@ -856,8 +856,18 @@ local function notify(reason: string, value: any)
 	end
 	toastSign = Hardware.sign(toast:FindFirstChild("Paper") :: Frame, UDim2.fromOffset(34, 27), 40, words[3])
 	toast.Visible = false
-	Ui.show(toast, UDim2.new(0.5, 0, 0, below() + ClosingController.Takes()), true, Vector2.new(0, -14))
-	task.delay(3.2, function()
+	local at = below() + ClosingController.Takes()
+	Ui.show(toast, UDim2.new(0.5, 0, 0, at), true, Vector2.new(0, -14))
+	task.spawn(function()
+		local ends = os.clock() + 3.2
+		while toastTurn == turn and os.clock() < ends do
+			task.wait(0.1)
+			local now = below() + ClosingController.Takes()
+			if toastTurn == turn and math.abs(now - at) > 1 then -- the strip above it has only just appeared
+				at = now
+				TweenService:Create(toast, TweenInfo.new(0.15), { Position = UDim2.new(0.5, 0, 0, at) }):Play()
+			end
+		end
 		if toastTurn == turn then
 			toast.Visible = false
 		end

@@ -1,6 +1,7 @@
 --!strict
 -- What the thing they brought home thinks of them, on a slip under the clock while the crew votes: stars, its words and the tip. It is made
 -- of the same paper as the contract form, after assets/previews/Concept_Paper_A.jpg. The server writes it, see CareService.
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 
 local Client = script.Parent.Parent
@@ -32,7 +33,8 @@ local function build()
 	count = Kit.text(paper, "", 298, 5, 34, 22, 15, Kit.SLATE, nil, Kit.BOLD)
 	tip = Kit.text(paper, "", 326, 5, 92, 22, 15, GREEN, Enum.TextXAlignment.Right, Kit.BOLD)
 	words = Kit.text(paper, "", 12, 29, WIDE - 24, 40, 14, Kit.CHARCOAL, nil, Kit.BOLD)
-	words.Size = UDim2.new(1, -24, 1, -33)
+	words.Size = UDim2.new(0, WIDE - 24, 0, HIGH - 33)
+	CollectionService:AddTag(slip, "HudBoard") -- the tags of the buttons go under it
 	words.TextWrapped, words.TextYAlignment = true, Enum.TextYAlignment.Top
 	for _, label in { by, count, tip, words } do
 		label.ZIndex = 5
@@ -53,7 +55,6 @@ local function draw()
 	local scale = (slip:FindFirstChildOfClass("UIScale") :: UIScale).Scale
 	if on then
 		local high = gui.AbsoluteSize.Y / scale >= 382
-		slip.Size = UDim2.fromOffset(WIDE, if high then HIGH else LOW)
 		by.Text, count.Text, tip.Text = review.by, `{review.stars}/5`, if review.tip > 0 then `TIP {RunText.money(review.tip)}` else "NO TIP"
 		tip.TextColor3 = if review.tip > 0 then GREEN else Kit.SLATE
 		for i, one in stars do
@@ -64,6 +65,7 @@ local function draw()
 			Sfx.play("PageFlip1", 0.5) -- a stand-in
 		end
 		words.Text = if high then `{review.text} {review.own}` elseif (os.clock() - since) // PAGE % 2 == 0 then review.text else review.own
+		slip.Size = UDim2.fromOffset(WIDE, if high then math.clamp(41 + math.ceil(words.TextBounds.Y / scale), 60, HIGH) else LOW) -- no empty paper below the words
 	elseif State.get("Phase") ~= "Vote" then
 		since = 0
 	end
