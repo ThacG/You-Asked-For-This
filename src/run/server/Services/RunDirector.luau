@@ -6,11 +6,13 @@ local Players = game:GetService("Players")
 local PhysicsService = game:GetService("PhysicsService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
-local TextService = game:GetService("TextService")
 
 local Bank = require(ServerScriptService.Common.Bank)
 local Ending = require(ServerScriptService.Common.Ending)
 local Extras = require(ServerScriptService.Common.Extras)
+local PairService = require(script.Parent.PairService)
+local PaperService = require(script.Parent.PaperService)
+local PenService = require(script.Parent.PenService)
 local Perks = require(ServerScriptService.Common.Perks)
 local Blanks = require(ReplicatedStorage.Run.Blanks)
 local Body = require(script.Parent.Parent.Body)
@@ -28,7 +30,6 @@ local Fit = require(ReplicatedStorage.Run.Fit)
 local GaitService = require(script.Parent.GaitService)
 local GearService = require(script.Parent.GearService)
 local Guard = require(script.Parent.Parent.Guard)
-local GuessService = require(script.Parent.GuessService)
 local Index = require(ReplicatedStorage.Common.Index)
 local Clock = require(ServerScriptService.Common.Clock)
 local Daily = require(ReplicatedStorage.Common.Daily)
@@ -90,10 +91,13 @@ function desk.quick(seed: number, count: number)
 	return Quick.roll(compose, seed, count)
 end
 function desk.compose(...: any): any
-	return Extras.swap(compose(...), run)
+	local seed, depth, count, words, fixed = ...
+	local daily = run and run.daily
+	local sheet = PairService.Task(compose(seed, depth, count, words, fixed), daily, function(task)
+		return compose(seed, depth, count, words, task)
+	end)
+	return PairService.Meet(Extras.swap(sheet, run), daily)
 end
-local reading: { [Player]: boolean } = {} -- their form is at the filter
-local filteredAt: { [number]: number } = ExcuseService.FilteredAt -- when each player last sent a word of their own
 
 local function crew(onJob: boolean?): { Player }
 	local list = {}
@@ -524,6 +528,7 @@ local function close(result: string)
 	local forced, reason = ContractService.Ending()
 	why = reason
 	Guard.run("Doors", CapsuleService.SetDoors, false)
+	Guard.run("Pen", PenService.Reset)
 	local left = Guard.run("Left", CarryService.Left) or 0
 	Guard.run("DepthEnds", Depth.Finish, result == "won", crew(true), clock())
 	Guard.run("GearRest", GearService.Rest)
@@ -538,6 +543,10 @@ local function close(result: string)
 		Tally.shut()
 		if not (free() and (current.sheet :: any).extra.idle) then -- idle: it is no work, so it counts for nobody
 			Tally.contract(here, Tally.plain(current.sheet), result == "won")
+			local pair = PairService.Found()
+			for _, id in if pair then here else {} do
+				Tally.open(id, Index.strange(pair))
+			end
 		end
 		report(current, result)
 		if current.daily and Daily.open(current.daily, clock()) then -- played to its end. A win keeps at least a second on the clock.
@@ -718,6 +727,7 @@ local function step()
 	if current.phase == "Contract" then
 		Guard.run("Carry", CarryService.Step)
 		if current.shift then Guard.run("Monster", Driver.step, current.shift, Run.here(current), now, downUntil) end
+		Guard.run("Pen", PenService.Step, now)
 		Extras.call("Run", "Step", now, crew())
 		local result = Guard.run("Contract", ContractService.Step, crew(true), now)
 		if result then
@@ -779,61 +789,11 @@ end
 local function write(player: Player, raw: any)
 	local current = run :: Run.Run
 	local id = player.UserId
-	if current.phase ~= "Write" or reading[player] or current.sent[id] then
+	if current.phase ~= "Write" or PaperService.Busy(player) or current.sent[id] then
 		return
 	end
-	local left = (current.endsAt or clock()) - clock()
-	local words, new, refused = Desk.read(Blanks, current.asks, id, raw)
-	local spoiled: { [string]: boolean } = {} -- blanks with something in them that nobody may see
-	local typed: { [string]: string } = {} -- what stands in the others, as they spelled it
-	if refused > 0 then
-		StateService.Tell(player, "Censored")
-	end
-	if #new > 0 then
-		local passed: { string } = {}
-		local pause = (filteredAt[id] or -math.huge) + RunConfig.WriteAgain - clock()
-		if pause > 0 and pause < left - 1 then -- right after an excuse: their form lies there until the filter takes it
-			reading[player] = true
-			task.wait(pause)
-			reading[player] = nil
-		end
-		if clock() - (filteredAt[id] or -math.huge) >= RunConfig.WriteAgain then
-			filteredAt[id], reading[player] = clock(), true
-			local list = {}
-			for _, item in new do
-				table.insert(list, item.word)
-			end
-			local ok, text = pcall(function()
-				return TextService:FilterStringAsync(table.concat(list, " "), id):GetNonChatStringForBroadcastAsync()
-			end)
-			reading[player] = nil
-			passed = if ok then string.split(text, " ") else {}
-		end
-		for i, item in new do
-			local word = passed[i]
-			if #passed == #new and not string.find(word, "#", 1, true) and Blanks.clean(word) == word and word ~= "" then
-				words[item.blank] = { word = word }
-			else
-				StateService.Tell(player, "Censored")
-			end
-		end
-	end
-	for blank, owner in if type(raw) == "table" then current.asks else {} do
-		local word = if owner == id then Blanks.clean(raw[blank], blank) else ""
-		if word ~= "" then
-			typed[blank], spoiled[blank] = if words[blank] then word else nil, if words[blank] then nil else true
-		end
-	end
-	local others = Extras.read(player, words, { typed = typed, refused = spoiled, left = left, asks = current.asks, run = current })
-	if #new > 0 then
-		reading[player] = true
-		GuessService.Near(others, RunConfig.GuessTime)
-		reading[player] = nil
-	end
+	local words, others = PaperService.Read(player, current.asks, raw, (current.endsAt or clock()) - clock(), current, "Censored")
 	if run == current and player.Parent then
-		for _, word in words do
-			word.by = player.DisplayName
-		end
 		if Run.write(current, id, words, clock()) then
 			Watcher.join(player, "FirstContractWritten")
 			WordService.Count(others)
@@ -876,6 +836,12 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 		return
 	elseif action == "UseTool" and (run :: Run.Run).phase == "Contract" and ContractService.IsOpen() then
 		Depth.Use(player, first, second, third)
+	elseif action == "Pen" and (run :: Run.Run).phase == "Contract" then
+		if first == "Write" then
+			PenService.Write(player, second, third, run)
+		else
+			PenService.Close(player)
+		end
 	elseif action == "Gear" and (run :: Run.Run).phase == "Contract" and ContractService.IsOpen() then
 		GearService.Use(player, first, second, third)
 	elseif action == "Wriggle" then
@@ -930,6 +896,7 @@ local function board(new: Run.Run, items: { Ledger.Item }, tally: any)
 	StateService.Set("MonsterShift", nil)
 	Tally.start(tally)
 	CarryService.Reset()
+	PenService.Reset()
 	ContractService.Unload()
 	CapsuleService.Build(new.capsule)
 	StorageService.Use(Ledger.load(RunConfig, items))
@@ -1142,7 +1109,7 @@ function RunDirector.Start()
 	StateService.Hunt.OnServerEvent:Connect(Driver.request)
 	Players.PlayerAdded:Connect(RunDirector.Arrive)
 	Players.PlayerRemoving:Connect(function(player)
-		recent[player], watched[player], reading[player], homeward[player] = nil, nil, nil, nil
+		recent[player], watched[player], homeward[player] = nil, nil, nil
 		RunDirector.Depart(player)
 	end)
 	game:BindToClose(function(reason: Enum.CloseReason)

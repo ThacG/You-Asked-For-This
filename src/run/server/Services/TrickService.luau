@@ -48,6 +48,8 @@ type Job = {
 }
 type Near = { player: Player, root: BasePart, x: number, z: number, far: number }
 local job: Job?
+local giveBack: (Job, number, number) -> ()
+local letBe: (Job) -> ()
 
 local toMap = Floor.map
 
@@ -124,6 +126,23 @@ function TrickService.Unload()
 	end
 	CreatureService.Peace, CreatureService.Greedy, CreatureService.Hush, CreatureService.Glow = 0, false, nil, nil
 	job = nil
+end
+
+-- The red pen: this thing is something else from now on. What it had goes back, and what it left behind is gone.
+function TrickService.Clear()
+	local now = job
+	if now then
+		local x, z = toMap(now.model:GetPivot().Position)
+		giveBack(now, x, z)
+		letBe(now)
+		for _, one in now.messes do
+			one.part:Destroy()
+		end
+		if now.beam then
+			now.beam.part:Destroy()
+		end
+	end
+	TrickService.Unload()
 end
 
 -- An umbrella is slim until it is open. Clients draw the width from Build.
@@ -253,7 +272,7 @@ function grab.Kick(now, _, player, root)
 	return false
 end
 
-local function giveBack(now: Job, x: number, z: number)
+function giveBack(now: Job, x: number, z: number)
 	if now.loot then
 		StorageService.Return(now.loot, world(now, x, z))
 		now.loot = nil
@@ -535,7 +554,7 @@ local function rest(now: Job, id: number)
 	end
 end
 
-local function letBe(now: Job)
+function letBe(now: Job)
 	for id in now.pulled do
 		rest(now, id)
 	end

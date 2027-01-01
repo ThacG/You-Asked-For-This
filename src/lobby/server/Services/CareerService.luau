@@ -16,6 +16,7 @@ local PassDesk = require(ServerScriptService.Common.PassDesk)
 local Perks = require(ServerScriptService.Common.Perks)
 local Profile = require(ServerScriptService.Common.Profile)
 local Rows = require(ReplicatedStorage.Common.Rows)
+local Strange = require(script.Parent.Parent.Strange)
 local TimeCard = require(ReplicatedStorage.Common.TimeCard)
 local Watcher = require(ServerScriptService.Common.Watcher)
 
@@ -128,12 +129,14 @@ local ACTIONS: { [string]: (Player, any, any) -> (string?, { [string]: any }?) }
 		end
 		local page = Index.view(Perks.book(player), id)
 		if not page and type(id) == "string" and #id <= 20 then -- a loose leaf: its rows come along, only those this player has
-			page = Extras.call("Lobby", "Page", player, id)
+			page = if id == Index.Strange.id then Strange.page(Perks.book(player)) else Extras.call("Lobby", "Page", player, id)
 		end
 		return if page then nil else "NoPage", { page = page }
 	end,
 	Leaves = function(player) -- which loose leaves are in their binder, see Extras
-		return nil, { leaves = Extras.call("Lobby", "Leaves", player) or {} }
+		local leaves = table.clone(Extras.call("Lobby", "Leaves", player) or {})
+		table.insert(leaves, 1, Strange.leaf(Perks.book(player)))
+		return nil, { leaves = leaves }
 	end,
 	Stash = function(player, from)
 		local mine = of(player)

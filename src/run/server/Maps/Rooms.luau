@@ -23,6 +23,7 @@ local MapBoard = require(script.Parent.MapBoard)
 local Pool = require(ReplicatedStorage.Run.Pool)
 local PoolHall = require(script.Parent.PoolHall)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
+local Shine = require(script.Parent.Shine)
 local ShopDress = require(script.Parent.ShopDress)
 local SignBoard = require(script.Parent.SignBoard)
 local Signs = require(script.Parent.Parent.Signs)
@@ -908,16 +909,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	end
 
 	if want.slick then
-		for _, part in folder:GetDescendants() do
-			if part:IsA("BasePart") and part.Name == "Floor" then
-				part.Reflectance = 0.14
-				for _, art in part:GetChildren() do
-					if art:IsA("Texture") then
-						art.Transparency = 0.4
-					end
-				end
-			end
-		end
+		Shine.set(folder, true, 0.14, 0.4)
 	end
 
 	local loot = {}
@@ -949,6 +941,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		end)
 	end
 	return {
+		shine = { 0.14, 0.4 },
 		-- For whoever stands or lies there, so on stairs it follows the steps.
 		folder = folder, place = if #stairs == 0 then place else function(at: Vector3): CFrame
 			return place(at + Vector3.yAxis * rise(at.X, at.Z))

@@ -122,8 +122,16 @@ local function load(which: any): any
 		else
 			source = fs.readFile(path)
 		end
+		local home, scene = loaded, stage
+		local function need(other: any): any -- also later, in the middle of a play, it finds what belongs to this theatre
+			local before, beforeStage = loaded, stage
+			loaded, stage = home, scene
+			local result = load(other)
+			loaded, stage = before, beforeStage
+			return result
+		end
 		local environment: { [string]: any } = {
-			script = node(path), require = load, Random = Random, task = task, game = game, workspace = {}, warn = print,
+			script = node(path), require = need, Random = Random, task = task, game = game, workspace = {}, warn = print,
 			Vector3 = roblox.Vector3, Vector2 = roblox.Vector2, Color3 = roblox.Color3, CFrame = roblox.CFrame, UDim2 = roblox.UDim2, UDim = roblox.UDim, Font = roblox.Font, ColorSequence = roblox.ColorSequence, NumberSequence = roblox.NumberSequence, NumberRange = roblox.NumberRange, Enum = roblox.Enum, Region3 = roblox.Region3,
 		}
 		for key, value in stage or {} do
@@ -653,8 +661,8 @@ local function theatre(studio: boolean): any
 	function methods:FindFirstChildOfClass(class: string): any
 		return child(self, "ClassName", class)
 	end
-	function methods:FindFirstChildWhichIsA(class: string): any
-		for _, one in raw(self).children do
+	function methods:FindFirstChildWhichIsA(class: string, deep: boolean?): any
+		for _, one in if deep then self:GetDescendants() else raw(self).children do
 			if one:IsA(class) then
 				return one
 			end
@@ -697,6 +705,11 @@ local function theatre(studio: boolean): any
 		end
 		return copy
 	end
+	function methods:ClearAllChildren()
+		for _, one in table.clone(raw(self).children) do
+			one:Destroy()
+		end
+	end
 	function methods:GetDescendants(): { any }
 		local list = {}
 		for _, one in raw(self).children do
@@ -730,15 +743,22 @@ local function theatre(studio: boolean): any
 	end
 	function methods:GetPivot(): any
 		local root = self:FindFirstChild("HumanoidRootPart")
-		return (root or self).CFrame
+		return (root or self).CFrame or (self.PrimaryPart and self.PrimaryPart.CFrame)
 	end
 	function methods:ChangeState() end -- of a Humanoid, which has no states in here
 	function methods:GetScale(): number
-		return 1
+		return raw(self).scale or 1
+	end
+	function methods:ScaleTo(size: number)
+		raw(self).scale = size
 	end
 	function methods:PivotTo(at: any)
 		local root = self:FindFirstChild("HumanoidRootPart") or self
 		root.CFrame, root.Position = at, at.Position
+		local main = self.PrimaryPart
+		if main and main ~= root then
+			main.CFrame = at
+		end
 	end
 
 	-- Data stores. Every value is copied through text. here.fail(what, store, key) may raise an error before anything happens,
@@ -1139,6 +1159,23 @@ later("reel", function(test) -- short films as data, with made-up ones
 end)
 later("excuse", function(test) -- the excuse after a failed contract: the rules, and the service with an AI that answers, waits or talks nonsense
 	return test(theatre, node(RUN), node(SERVER))
+end)
+for _, part in { "rules", "monsters", "problems", "targets" } do -- the red pen on the pretend server, with the real contract and real maps
+	SUITES[`pen-{part}`] = function()
+		return load("tests/pen-service.luau")(theatre, node("src/shared"), part)
+	end
+end
+later("pen", function(test) -- the red pen: which words fit, what they pay, and when it may write
+	return test(theatre)
+end)
+later("pairs", function(test) -- two words that change each other, with a made-up module in the place of the real one
+	return test(theatre, node("src/shared"))
+end)
+later("pairs-client", function(test)
+	return test(theatre)
+end)
+later("pen-client", function(test)
+	return test(theatre)
 end)
 later("excuse-client", function(test)
 	return test(theatre)

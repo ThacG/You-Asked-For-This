@@ -7,6 +7,7 @@ local Layout = require(script.Parent.Parent.Shop.Layout)
 local Decks = require(script.Parent.Parent.Shop.Decks)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
+local Shine = require(script.Parent.Shine)
 local SignBoard = require(script.Parent.SignBoard)
 local Signs = require(script.Parent.Parent.Signs)
 
@@ -357,7 +358,12 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		sign(plate, if alongX then Enum.NormalId.Back else Enum.NormalId.Left, title(near), PAPER, 110)
 	end
 
-	if want.sealed then -- in low gravity people jump as high as the walls, so what is above them is closed too
+	local closed = false
+	local function seal() -- in low gravity people jump as high as the walls, so what is above them is closed too
+		if closed then
+			return
+		end
+		closed = true
 		local function lid(w: number, d: number, x: number, z: number)
 			local top = if z < 0 then 40 else ROOF
 			block(shell, "Lid", Vector3.new(w, top - HIGH, d), Vector3.new(x, (top + HIGH) / 2, z), WALLS, { Transparency = 1, CanQuery = false, CastShadow = false })
@@ -371,17 +377,11 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 			end
 		end
 	end
+	if want.sealed then
+		seal()
+	end
 	if want.slick then -- the lamps shine in it, phones included
-		for _, part in folder:GetDescendants() do
-			if part:IsA("BasePart") and part.Name == "Floor" then
-				part.Reflectance = 0.12
-				for _, art in part:GetChildren() do
-					if art:IsA("Texture") then
-						art.Transparency = 0.45
-					end
-				end
-			end
-		end
+		Shine.set(folder, true, 0.12, 0.45)
 	end
 
 	local homes: { Folder } = {} -- everything that belongs to one piece of furniture, so it can be smashed, see SmashService
@@ -410,6 +410,7 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		table.insert(loot, Vector3.new(spot.x, 1.1, spot.z))
 	end
 	return {
+		seal = seal, shine = { 0.12, 0.45 },
 		upper = if upstairs then Decks.loftLoot(upstairs) else {}, worth = Decks.worth, deck = function(x: number, z: number, y: number): number?
 			return Decks.level(plan, x, z, y)
 		end,

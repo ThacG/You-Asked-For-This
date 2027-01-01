@@ -380,20 +380,20 @@ function CurseService.Settle(player: Player)
 	StormService.Settle(player)
 end
 
-function CurseService.Unload()
-	StormService.Unload()
+local function clear(cold: boolean) -- cold: also what froze in the arctic and not by a monster
 	for player in table.clone(pupils) do
 		release(player)
 	end
-	map, chest = nil, nil
 	for player in table.clone(toys) do
 		drop(player)
 	end
 	for player in table.clone(bellies) do
 		spit(player, "SpatOut")
 	end
-	for player in table.clone(iced) do
-		thaw(player)
+	for player, ice in table.clone(iced) do
+		if cold or not ice.hard then
+			thaw(player)
+		end
 	end
 	for player in table.clone(knots) do
 		untie(player)
@@ -407,10 +407,38 @@ function CurseService.Unload()
 	end
 end
 
+function CurseService.Unload()
+	StormService.Unload()
+	clear(true)
+	map, chest = nil, nil
+end
+
+-- The monster was crossed out in the middle of a contract. Everybody it has is free, and nothing it did stays.
+function CurseService.Lift()
+	StormService.Calm()
+	for _, player in Players:GetPlayers() do
+		if player:GetAttribute("Frog") then
+			ProblemService.Resize(player, 1)
+		end
+		player:SetAttribute("SlowUntil", nil)
+	end
+	clear(false)
+	if chest then
+		chest.part:Destroy()
+		chest = nil
+	end
+end
+
 -- monster: from Fit. random: so that the chest is somewhere else every time.
 function CurseService.Load(new: any, monster: any, random: Random)
 	CurseService.Unload()
 	map = new
+	CurseService.Arrive(monster, random)
+end
+
+-- What this monster needs on the map. Also for one that comes later, see Lift.
+function CurseService.Arrive(monster: any, random: Random)
+	local new = map
 	StormService.Load(new)
 	if not monster or monster.id ~= "Pirate" or monster.form == "Outside" then
 		return

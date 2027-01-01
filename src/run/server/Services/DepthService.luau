@@ -19,6 +19,7 @@ local CareService = require(script.Parent.CareService)
 local Depth = {}
 local ctx: any
 Depth.Locked = Lock.Locked
+Depth.Pen = nil :: ((any) -> ())? -- lays down the red pen, see PenService
 function Depth.Hurt(player: Player)
 	Jobs.Hurt(player)
 	CareService.Hurt(player)
@@ -112,6 +113,9 @@ function Depth.Build(bird: Model, prompt: ProximityPrompt, release: () -> (), ta
 	Tools.Load(ctx)
 	Jobs.Load(ctx)
 	Trouble.Load(ctx)
+	if Depth.Pen then
+		Depth.Pen(ctx) -- last, so that everything else lies where it always did
+	end
 end
 
 -- More time on the clock.

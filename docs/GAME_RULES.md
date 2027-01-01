@@ -39,6 +39,21 @@ These steps describe Endless.
 
 Whoever is down watches the others. The bar at the bottom shows whose eyes they follow, and its arrows (or A and D, or the shoulder buttons) switch to somebody else. When the one they watch goes down too, it moves on by itself. Carried home, they get their own view back.
 
+## The red pen
+
+One red pen lies in every contract, as far from the capsule as things can lie. It glints red from a distance and takes one of the four slots. It can be handed on, dropped and stolen like any item. It stays in the contract when the capsule leaves.
+
+- Press the button of the pen and the contract unfolds in your hand. Nothing stops around you. Pick a line, cross it out and write a word within 15 seconds. The pen writes once and is then gone.
+- It is not used up when the time runs out, when the word is refused, when the line cannot be changed or when somebody else was faster. Words are filtered and matched as on the contract form.
+- **Monster:** the old one is gone at once and lets go of everybody, gives back what it holds and takes its curses with it. The new one comes 10 seconds later, at least 60 studs from everybody. When nowhere is that far it waits up to 8 more seconds and then takes the farthest place. Monsters that head office added or a surprise brought stay.
+- **Problem:** the old one stops at once, the new one starts 5 seconds later. Problems that head office added go on.
+- **Target:** it turns into the new thing where it stands. Not while somebody carries it, once it is aboard or while it is locked away.
+- **Place:** cannot be changed. Head office answers "WE ALREADY PAID THE RENT."
+- The pay follows the difficulty of the new word, up and down. What was found before keeps its value.
+- Everybody sees and hears it: the contract with the red line, the new word and who wrote it. Nobody is asked before.
+- Not in the last 60 seconds and not once the capsule is leaving. There is no pen in the contract of the day. There is none in a quick shift either, because those contracts are checked beforehand, have no writing and run on a hard limit of 6 minutes.
+- A giant that cannot fit into a building with several floors comes in its usual size. One that only exists as a giant is refused there, and the pen stays full.
+
 ## Tools of the task
 
 A tool for the task stands on the rack in the capsule: a net for catching, an instant camera for photographs, a whistle for rescues, a lunchbox, a basket, a wrench, a cosy that quiets a parcel, an air horn, a winding key, a detector, a party stick or a prism. A crew of three or four mostly gets two. [The list](plans/OBJECTIVES.md#tools) says what each one does.
@@ -86,6 +101,7 @@ Nothing in here can be bought. The numbers are in [progression](plans/PROGRESSIO
 - **Experience** comes from contracts, more for harder and deeper ones. A failed one still brings a third. Side jobs, new entries of the index and the contract of the day bring some, too. Nothing else does: the time clock and the tutorial pay money and things, never experience.
 - **100 levels**, from Intern to The Boss, and golden stars after that. Every level pays money. Some bring supplies, titles, lamps, decorations and more stands for the office. Rewards come by themselves.
 - **Index:** items, mutations, monsters, objectives, problems and secrets. An entry stays hidden until they brought it home, met it or did it, and then it pays once. The page MAPS has one card for every place. It stays "???" until they worked there, or own something from there. Then it shows the name, how often they worked there and how much they found, and opens the items of that place. A thing counts for whoever has it in their hands or locker at the end, out of the cargo for whoever picked it up first.
+- **Strange pairs:** certain two words on one contract change each other. Head office circles them in red and stamps "HEAD OFFICE ADVISED AGAINST THIS." The page STRANGE PAIRS has 12 dark cards. A found pair shows itself there and gives experience like any new entry. Nothing tells which ones exist. It does not matter who wrote the words, the red pen included. At most one a contract, none in the contract of the day or in quick shifts.
 - **Full pages help:** each one makes everything sell for 2% more, up to 30%. A full page of a place makes better finds there likelier. Collecting mutations makes mutations likelier. Of a crew, the best bonus counts for everybody.
 - **Crew awards:** after a run everybody gets one or more friendly titles for what they did.
 
@@ -417,6 +433,7 @@ The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares 
 
 | Rule | File |
 | --- | --- |
+| The red pen | [Pen.luau](../src/run/shared/Pen.luau), [Rewrite.luau](../src/run/server/Rewrite.luau), [PenService.luau](../src/run/server/Services/PenService.luau), [RewriteService.luau](../src/run/server/Services/RewriteService.luau) |
 | The excuse | [Excuse.luau](../src/run/shared/Excuse.luau), [ExcuseService.luau](../src/run/server/Services/ExcuseService.luau) |
 | The review | [Wishes.luau](../src/run/shared/Wishes.luau), [Care.luau](../src/run/server/Care.luau), [Reviews.luau](../src/run/shared/Reviews.luau), [CareService.luau](../src/run/server/Services/CareService.luau) |
 | Difficulty of every word | [Difficulty.luau](../src/run/shared/Difficulty.luau) |

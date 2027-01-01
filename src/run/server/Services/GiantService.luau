@@ -34,6 +34,16 @@ function GiantService.Unload()
 	scene = nil
 end
 
+-- The red pen: this one goes, with everything that shows it.
+function GiantService.Leave()
+	for _, beast in if scene then scene.beasts else {} do
+		if beast.part then
+			beast.part:Destroy()
+		end
+	end
+	scene = nil
+end
+
 function GiantService.Load(map: any, sheet: any)
 	GiantService.Unload()
 	if not (sheet.monster and sheet.monster.form == "Outside") or not map.plan then

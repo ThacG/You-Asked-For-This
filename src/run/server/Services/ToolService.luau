@@ -23,6 +23,7 @@ local devices: { any } = {}
 local stock: { [number]: any } = {}
 local used = 0
 Service.Buy = nil :: ((Player, number, () -> boolean) -> boolean)?
+Service.Write = nil :: ((Player, number) -> ())? -- somebody wants to use the red pen
 Service.Photo = nil :: ((Player, any) -> ())?
 
 local function give(p: Player, name: string): boolean
@@ -32,6 +33,11 @@ local function give(p: Player, name: string): boolean
 	end
 	stock[id] = Tools.new(name)
 	return true
+end
+
+-- The red pen is a tool as well, but it lies out there: with this it has its button and ends with the contract, see PenService.
+function Service.Lend(id: number, name: string)
+	stock[id] = Tools.new(name)
 end
 
 function Service.Load(context: any)
@@ -230,11 +236,17 @@ function Service.Use(p: Player, id: any, yaw: any, extra: any)
 		or item.id ~= id
 		or not stock[id]
 		or p:GetAttribute("Carrying")
-		or Capsule.Contains(root.Position)
+		or (stock[id].name ~= "Pen" and Capsule.Contains(root.Position))
 	then
 		return
 	end
 	local tool = stock[id]
+	if tool.name == "Pen" then
+		if Service.Write then
+			Service.Write(p, id)
+		end
+		return
+	end
 	local name, now = tool.name, workspace:GetServerTimeNow()
 	local aim, at = Vector3.new(math.sin(yaw), 0, math.cos(yaw)), root.Position
 	local row = Tools.List[name]

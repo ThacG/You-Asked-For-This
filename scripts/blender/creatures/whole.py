@@ -12,6 +12,7 @@ import sys
 import numpy as np
 
 import joints7
+import joints_huge
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 LOCAL = ROOT / "assets/.local/Creatures"
@@ -57,6 +58,13 @@ def parts(name):
         if name == "Bat":                                            # it hangs from something, so lift it off the ground
             poses = {k: np.array(joints7.shift(0, 0, 2.3)) @ m for k, m in poses.items()}
         return [(f"{name}_{k}", m[:3, :3], tuple(m[:3, 3])) for k, m in poses.items() if (LOCAL / f"models/{name}_{k}.json").exists()]
+    if name in joints_huge.JOINTS:
+        out = []
+        for k in joints_huge.JOINTS[name]:
+            like, (x, h, z) = joints_huge.model(name, k)                 # four legs, one model
+            m = np.array(joints_huge.place(name, k)) @ joints7.shift(x, -z, h)
+            out.append((f"{name}_{like}", m[:3, :3], tuple(m[:3, 3])))
+        return [p for p in out if (LOCAL / f"models/{p[0]}.json").exists()]
     if name in STORM:
         return storm(name)
     if name in PAIRS:

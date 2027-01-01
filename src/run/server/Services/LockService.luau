@@ -187,7 +187,7 @@ function Service.Build(bird: Model, prompt: ProximityPrompt, release: () -> ())
 						return
 					end
 					local back = hunter.model:GetPivot():PointToObjectSpace(root.Position).Z > 0
-					if not hunter.model:GetAttribute("DownUntil") and (not back or p:GetAttribute("Gait") ~= "Sneak") then
+					if not (hunter :: any).gone and not hunter.model:GetAttribute("DownUntil") and (not back or p:GetAttribute("Gait") ~= "Sneak") then
 						State.Tell(p, "SneakCard")
 						return
 					end
@@ -206,7 +206,9 @@ end
 function Service.Step()
 	if Service.Locked() and ctx.card then
 		local a = ctx.guard
-		if not a.model.Parent then
+		if a.gone then -- the red pen crossed it out: its card stays where it was, and nobody has to sneak any more
+			return
+		elseif not a.model.Parent then
 			ctx.card:Destroy()
 			ctx.card = nil
 			return

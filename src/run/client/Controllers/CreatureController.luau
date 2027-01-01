@@ -34,7 +34,7 @@ type Piece = { part: BasePart, joint: string, offset: CFrame, size: Vector3 }
 type Pose = { [string]: number } -- angles in radians, distances in studs
 type Reach = { low: Vector3, size: Vector3, trunk: number, turn: CFrame }
 type Animal = { gold: { [BasePart]: Color3 }?, trace: Model?, over: number?, dim: boolean?, wide: number?,
-	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
+	scale: number, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
 	run: AudioPlayer?, -- a long sound that stops when it stops
 	haul: BasePart?, hauls: string?, -- what it stole
@@ -188,7 +188,8 @@ local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?
 		player:Destroy()
 	end)
 	player:Play()
-	if animal.echo and kind ~= "Breath" and kind ~= "Run" and not echo then
+	local map = animal.model.Parent
+	if map and map:GetAttribute("Echoes") == true and kind ~= "Breath" and kind ~= "Run" and not echo then
 		task.delay(0.32, function()
 			if animal.body.Parent then
 				speak(animal, kind, (soft or 1) * 0.45, true)
@@ -240,7 +241,7 @@ local function add(model: Model)
 	local voice = Instance.new("AudioEmitter")
 	voice.Parent = body
 	local animal: Animal = {
-		flock = {}, scale = scale, echo = (model.Parent :: Instance):GetAttribute("Echoes") == true, rage = model:GetAttribute("Rage") == true, model = model, body = body, kind = kind, art = look, shimmer = nil, warning = nil, torch = torch(pieces, look.lamp), stars = nil, steps = 0, breath = 0, pieces = pieces, at = body.CFrame, phase = 0, clock = 0, since = 0, mode = "", say = -9, feather = body.Position, voice = voice,
+		flock = {}, scale = scale, rage = model:GetAttribute("Rage") == true, model = model, body = body, kind = kind, art = look, shimmer = nil, warning = nil, torch = torch(pieces, look.lamp), stars = nil, steps = 0, breath = 0, pieces = pieces, at = body.CFrame, phase = 0, clock = 0, since = 0, mode = "", say = -9, feather = body.Position, voice = voice,
 		pose = {}, seed = random:NextNumber(0, 60), near = 999, freeze = 0, heldAt = 0, rig = if look.rig then Rigs.All[look.rig] else nil, tall = if model:GetAttribute("Build") then 0 else 1, first = scale, fade = 0,
 	}
 	animals[model] = animal

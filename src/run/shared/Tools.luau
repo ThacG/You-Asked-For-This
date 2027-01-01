@@ -37,6 +37,8 @@ Tools.List = {
 	Detector = { name = "Truth detector", uses = 0, wait = 1, price = 0, reach = 90, hold = 0, source = "Signal", tip = "Beeps near the real one", pair = true, size = Vector3.new(0.9, 0.5, 1.6), color = "65F5BE" },
 	Stick = { name = "Party stick", uses = 0, wait = 1, price = 0, reach = 0, hold = 0, source = "Bonk", tip = "Every bonk counts twice", pair = true, size = Vector3.new(0.35, 0.35, 3), color = "E0439B" },
 	Prism = { name = "Company prism", uses = 0, wait = 1, price = 0, reach = 0, hold = 0, source = "Glow", tip = "Your end stays lit longer", pair = true, size = Vector3.new(1, 1, 1), color = "BFE3F2" },
+	-- One in every contract, lying far out. It is used up by writing, not by pressing, see Pen.
+	Pen = { name = "Red pen", uses = 1, wait = 0, price = 0, reach = 0, hold = 0, source = "Pen", tip = "Rewrites one line of the contract", size = Vector3.new(0.45, 0.45, 2.2), color = "C92F2F" },
 } :: { [string]: Row }
 Tools.Friendly, Tools.Push, Tools.Noise, Tools.Radius = 0.85, 12, 150, 4
 
