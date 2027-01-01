@@ -3058,5 +3058,73 @@
    "clean": 9.0
   },
   "stamp": "ead29ae0486f"
+ },
+ "Concept_Run_Icon_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "without its eyes the dinosaur is only a pair of jaws"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "ac210c2826d7"
+ },
+ "Concept_Run_Thumbnail_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "the kaiju's reaching arm starts a little far from its shoulder"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "2368690299ba"
+ },
+ "Concept_Tutorial_Icon_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "at 64 pixels the cardboard dinosaur and the tick are hard to make out"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 8.5,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "5321969ca234"
+ },
+ "Concept_Tutorial_Thumbnail_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "the worker runs past the capsule instead of towards it"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "6d584c48677c"
  }
 }

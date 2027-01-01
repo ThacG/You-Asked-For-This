@@ -131,6 +131,7 @@ What to try with two people: leave in the middle of a run and come back from the
 
 - Both places are published, and the experience belongs to the group DoubleG Studio. HTTP requests are allowed. Server size was 16 for both.
 - The icon is assets/previews/Concept_Game_Icon_A.png and the thumbnail Concept_Game_Thumbnail_A.png, in upload size in assets/.local/Upload.
+- Capsule Run and Tutorial have their own since 1 January 2027: Concept_Run_Icon_A, Concept_Run_Thumbnail_A, Concept_Tutorial_Icon_A and Concept_Tutorial_Thumbnail_A in assets/previews, drawn with gpt-image-2.6-sunburst on ElevenLabs. Upload sizes are in assets/.local/Upload. Thac sets them in Creator Hub.
 - **The agent cannot upload to the group.** Roblox answers 403 for the group although asset:write is granted. Everything uploaded before belongs to Thac's own account. The six sound packs still loaded in Studio after the transfer. Whether they do in the published game is open.
 - The content questionnaire is answered as in [all ages](ALL_AGES.md).
 - Still open: one full round in the published game, with the trip to the run and back, saved money and sound.

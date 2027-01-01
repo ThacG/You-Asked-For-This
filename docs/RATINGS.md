@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 376 | 8.2 | 363 | 4 | 1 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
+| [Concept art](#concept-art) | 171 | 9.0 | 171 | 0 | 0 |
 
 ## Make these again first
 
@@ -1385,6 +1385,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Monsters 7 A](../assets/previews/Concept_Monsters7_A.png) | fur of the rat and trim of Santa have to become chunky tufts | gate |
 | **9** | [Offices A](../assets/previews/Concept_Offices_A.png) | violet is stronger than in the lobby; two storeys need a wide stair for the camera | gate |
 | **9** | [Targets 6 A](../assets/previews/Concept_Targets6_A.png) | The trophy's legs are small, so its run has to be read from the whole cup | gate |
+| **9** | [Tutorial Icon A](../assets/previews/Concept_Tutorial_Icon_A.png) | at 64 pixels the cardboard dinosaur and the tick are hard to make out | gate |
 | **9** | [Underwater A](../assets/previews/Concept_Underwater_A.png) | very many corals, build few kinds and repeat them; light on the sand by texture | gate |
 | **9.1** | [Boss B](../assets/previews/Concept_Boss_B.png) | an angry moustached manager is the more common idea | gate |
 | **9.1** | [Boss C](../assets/previews/Concept_Boss_C.png) | more realistic wood than the rest of the lobby | gate |
@@ -1396,6 +1397,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.1** | [Monsters 3 A](../assets/previews/Concept_Monsters3_A.png) | The fingers of the teacher are finer than our people can have. The scarecrow stands on air beside its pole. | gate |
 | **9.1** | [Moon Models 1](../assets/previews/Concept_Moon_Models1.png) | the rocket's hold is drawn above the ground with a sloping ramp, in the game it stands on the ground and the ramp lies flat; the rocket is drawn less tall than it has to be | gate |
 | **9.1** | [Museum Models 1](../assets/previews/Concept_Museum_Models1.png) | the brass plates would be too small to read, so they stay blank | gate |
+| **9.1** | [Run Icon A](../assets/previews/Concept_Run_Icon_A.png) | without its eyes the dinosaur is only a pair of jaws | gate |
 | **9.1** | [Targets 2 A](../assets/previews/Concept_Targets2_A.png) | The shoes of the football have three stripes like a brand, so the model gets plain shoes. The string of the balloon is too thin to build. | gate |
 | **9.1** | [Traps Models 1](../assets/previews/Concept_Traps_Models1.png) | the clip is half open and not flat | gate |
 | **9.1** | [Treasure Map A](../assets/previews/Concept_TreasureMap_A.png) | the hands are not the player's own avatar, so they are left out | gate |
@@ -1424,11 +1426,13 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [Pool A](../assets/previews/Concept_Pool_A.png) | The water fills the round basin up to the floor, in the game it lies a little lower so that one sees the edge | gate |
 | **9.2** | [Pool Models 1](../assets/previews/Concept_Pool_Models1.png) | The slide pieces are whole slides and have to be cut into parts that fit together | gate |
 | **9.2** | [Props Extra](../assets/previews/Concept_Props_Extra.png) | the straw between the crates is finer than the models can be | gate |
+| **9.2** | [Run Thumbnail A](../assets/previews/Concept_Run_Thumbnail_A.png) | the kaiju's reaching arm starts a little far from its shoulder | gate |
 | **9.2** | [Targets 5 A](../assets/previews/Concept_Targets5_A.png) | the umbrella has no legs, it hops on its hook | gate |
 | **9.2** | [Task Models](../assets/previews/Concept_Task_Models.png) | The jackal lies instead of sitting, which suits the guard posts better. The tools on the board stay flat shapes. | gate |
 | **9.2** | [Task Models 2](../assets/previews/Concept_Task_Models2.png) | the pinata seems to hang from its neck, so the model hangs from a ring in the middle of its back | gate |
 | **9.2** | [Tools A](../assets/previews/Concept_Tools_A.png) | the prism needs its brass frame to read from far | gate |
 | **9.2** | [Tutorial A](../assets/previews/Concept_Tutorial_A.png) | rooms are narrow in the picture, make them wide enough for the camera | gate |
+| **9.2** | [Tutorial Thumbnail A](../assets/previews/Concept_Tutorial_Thumbnail_A.png) | the worker runs past the capsule instead of towards it | gate |
 | **9.2** | [ui/Boss Talk A](../assets/previews/ui/Concept_BossTalk_A.png) | the room behind is a stage instead of the shop corner, only the paper counts | gate |
 | **9.2** | [ui/Index A](../assets/previews/ui/Concept_Index_A.png) | the big die-cut stickers need a white outline the game cannot draw around a model, so a paper card goes behind | gate |
 | **9.2** | [ui/Profile A](../assets/previews/ui/Concept_Profile_A.png) | only one column, so more scrolling | gate |
