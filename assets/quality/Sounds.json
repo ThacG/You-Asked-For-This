@@ -10588,12 +10588,12 @@
   ],
   "older": "9dc3f4194e24",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "3f3d90a40a9f",
+   "on": "2027-01-01",
+   "stamp": "4d7ab24ac5e0",
    "marks": {
     "recognise": 9.5,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5
    },
    "faults": []
@@ -10601,20 +10601,21 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "3f3d90a40a9f",
    "listened": true,
-   "mark": 4.2,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "4d7ab24ac5e0",
+   "mark": 8.0,
    "marks": {
-    "recognise": 3.2,
-    "mood": 4.8,
-    "body": 4.5,
-    "shape": 3.8,
-    "clean": 7.2
+    "recognise": 8.1,
+    "mood": 7.8,
+    "body": 7.6,
+    "shape": 8.0,
+    "clean": 8.3
    },
-   "heard": "rhythmic mechanical clunks and wheezing",
-   "good": "audible reflections",
-   "improve": "remove regular pulses, establish cavernous reverberation",
-   "redo": ""
+   "heard": "heavy clock in a cavernous chamber",
+   "good": "convincing depth",
+   "improve": "soften mechanical knocks and ominous drone"
   }
  },
  "RoomPrison": {
@@ -10665,10 +10666,10 @@
   ],
   "older": "5c733415eb16",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "2f0451de9595",
+   "on": "2027-01-01",
+   "stamp": "6248627da268",
    "marks": {
-    "recognise": 8,
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
@@ -10678,20 +10679,21 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "2f0451de9595",
    "listened": true,
-   "mark": 4.8,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "6248627da268",
+   "mark": 8.1,
    "marks": {
-    "recognise": 3.8,
-    "mood": 5.5,
-    "body": 5.3,
-    "shape": 4.0,
-    "clean": 7.5
+    "recognise": 8.4,
+    "mood": 8.0,
+    "body": 7.8,
+    "shape": 8.2,
+    "clean": 7.9
    },
-   "heard": "machinery knocking rhythmically beside ventilation",
-   "good": "hollow resonance",
-   "improve": "randomise creaks, introduce fluorescent ballast buzz",
-   "redo": ""
+   "heard": "hollow wall clock in an empty buzzing corridor",
+   "good": "convincing corridor acoustics",
+   "improve": "naturalise the growling creak"
   }
  },
  "RoomStation": {
