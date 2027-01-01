@@ -296,6 +296,9 @@ local function bring(room: Room, player: Player, near: boolean?): boolean
 		end
 	end
 	local deck, place = room.deck, #room.party.members -- everybody a little further round the middle
+	if (root.Position - deck.Position).Magnitude > 300 then -- out of an office: start sending them the workshop at once
+		task.spawn(pcall, player.RequestStreamAroundAsync, player, deck.Position, 5)
+	end
 	local reach = math.min(deck.Size.X, deck.Size.Z) * 0.28
 	local at = deck.CFrame * Vector3.new(math.cos(place * 1.9) * reach, deck.Size.Y / 2 + 3.2, math.sin(place * 1.9) * reach)
 	if near then

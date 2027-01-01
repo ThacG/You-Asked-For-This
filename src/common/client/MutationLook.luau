@@ -17,11 +17,12 @@ local Settings = require(Common:WaitForChild("Settings")) :: any
 local MutationLook = {}
 
 type Skin = { color: Color3, material: Enum.Material, shine: number?, clear: number? }
-type Dress = { body: BasePart, side: number, k: number, locked: boolean, light: boolean, share: number, list: { Instance }, ticks: { (number, number) -> () } }
+type Dress = { body: BasePart, side: number, k: number, locked: boolean, light: boolean, glow: number, share: number, list: { Instance }, ticks: { (number, number) -> () } }
 export type Options = {
 	k: number?, -- how much smaller everything is drawn, for the view of your own hands
 	locked: boolean?, -- particles stay with the item
 	light: boolean?, -- may it shine
+	glow: number?, -- how strongly, 1 if nothing is said. Less close to walls
 	float: boolean?, -- may it leave its place. Only for something that lies in the world.
 }
 
@@ -245,7 +246,7 @@ local function shine(dress: Dress, color: Color3, range: number, bright: number)
 		return nil
 	end
 	local lamp = Instance.new("PointLight")
-	lamp.Name, lamp.Color, lamp.Range, lamp.Brightness, lamp.Shadows = "Mutation", color, range, bright, false
+	lamp.Name, lamp.Color, lamp.Range, lamp.Brightness, lamp.Shadows = "Mutation", color, range * math.min(1, 0.5 + dress.glow / 2), bright * dress.glow, false
 	lamp.Parent = dress.body
 	table.insert(dress.list, lamp)
 	return lamp
@@ -367,7 +368,7 @@ function FX.Electric(d)
 	local lamp = shine(d, hex("FFE75A"), 8, 0.8)
 	if lamp and not setting("NoFlash") and not calm() then
 		table.insert(d.ticks, function(now) -- uneven, gentle, less than three times a second
-			lamp.Brightness = 0.8 + 0.5 * math.noise(now * 2.4, d.side)
+			lamp.Brightness = d.glow * (0.8 + 0.5 * math.noise(now * 2.4, d.side))
 		end)
 	end
 end
@@ -476,7 +477,7 @@ function MutationLook.dress(body: BasePart, list: { string }?, options: Options?
 	local want = options or {} :: Options
 	local size = body.Size
 	local dress: Dress = {
-		body = body, side = math.max(size.X, size.Y, size.Z) / (want.k or 1), k = want.k or 1, locked = want.locked == true, light = want.light ~= false, share = MutationLook.share(), list = {}, ticks = {},
+		body = body, side = math.max(size.X, size.Y, size.Z) / (want.k or 1), k = want.k or 1, locked = want.locked == true, light = want.light ~= false, glow = want.glow or 1, share = MutationLook.share(), list = {}, ticks = {},
 	}
 	local best = {}
 	for _, id in list or {} do

@@ -11,7 +11,7 @@ local Offices = {}
 Offices.Count = 16 -- as many as there are places on a server
 Offices.Stands = 24 -- stand there in the model. How many of them somebody has depends on the rank
 Offices.Near, Offices.Far = 60, 70 -- studs from the camera: shown from here on, hidden from there on
-Offices.Ambient = Color3.fromRGB(88, 70, 116)
+Offices.Ambient = Color3.fromRGB(66, 52, 88)
 Offices.Ride = 3.2 -- seconds from floor to floor
 Offices.Home = Vector3.new(3000, 0, 0) -- where the model stands, far from the plaza
 

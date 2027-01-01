@@ -1,4 +1,30 @@
 {
+ "map": {
+  "picture": "Concept_Offices_A.png",
+  "rounds": [
+   {
+    "on": "2027-01-01",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.5,
+     "match": 9.0,
+     "landmarks": 9.0,
+     "life": 8.0,
+     "light": 8.5,
+     "ground": 9.0,
+     "play": 8.0
+    },
+    "faults": [
+     "the walls beside the lifts are large and plain; finds on the stands are small next to the big golden ones of the picture; played by one player only"
+    ],
+    "shots": [
+     "assets/previews/OfficeHall_Play1.jpg",
+     "assets/previews/OfficeHall_Play2.jpg",
+     "assets/previews/OfficeHall_Play3.jpg"
+    ]
+   }
+  ]
+ },
  "models": {
   "FrontLowA": {
    "class": "normal",

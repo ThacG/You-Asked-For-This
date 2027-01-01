@@ -17,7 +17,7 @@ OUT = 6.5                                              # the lift is this far fr
 
 END_DOOR = {"wide": 5.2, "high": 9, "gap": .24}        # one more door, between the stairs
 
-AMBIENT = (88, 70, 116)                                # what Lighting.Ambient should be in here
+AMBIENT = (66, 52, 88)                                 # what Lighting.Ambient should be in here
 P, SOLID, LIGHTS, ANCHORS = [], [], [], {}             # models, collision, lamps, named places
 
 
@@ -73,7 +73,7 @@ def office(n, side, floor, bay):
         stands.append([*spot(x, deep, up+TALL[model]), yaw+turn])
     ANCHORS[group] = {"side": side, "floor": floor+1, "bay": bay+1, "yaw": yaw, "Door": [*spot(0, -.2, 5.4), yaw], "Spawn": [*spot(0, -4.4, .1), yaw+180], "Inside": [*spot(-1, 9, .1), yaw+180], "Stands": stands,
                       "wall": WALLS[(bay+floor) % 4], "paint": FLOORS[(bay+side+floor) % 4]}
-    LIGHTS.append({"at": list(map(lambda v: round(v, 2), spot(0, 11, 11.6))), "colour": [255, 184, 104], "range": 24, "bright": 3.8, "name": "RoomLight", "group": group})
+    LIGHTS.append({"at": list(map(lambda v: round(v, 2), spot(0, 11, 11.6))), "colour": [255, 184, 104], "range": 24, "bright": 1.15, "name": "RoomLight", "group": group})
     # collision
     lo, hi = sorted((face, face+side*DEEP))
     front, back = (face, face+side*DEEP)
@@ -121,7 +121,7 @@ def build():
         solid("LiftSide", (min(side*33, side*76), 0, FIRST), (max(side*33, side*76), 30, FIRST+17.5))
         for k, zz in enumerate((FIRST-22, FIRST-68)):
             put("Yonder", side*66, 0, zz, yaw, "Yonder")
-            LIGHTS.append({"at": [side*58, 17, zz], "colour": [255, 190, 130], "range": 40, "bright": 1.1, "name": "DrawerLight", "group": "Hall"})
+            LIGHTS.append({"at": [side*58, 17, zz], "colour": [255, 190, 130], "range": 40, "bright": .46, "name": "DrawerLight", "group": "Hall"})
         solid("RoomEnd", (min(a, side*46), 0, LAST-1), (max(a, side*46), CLEAR+1.9, LAST), "cover")
         solid("RoomEndUp", (min(side*31, side*55), STOREY, LAST-1), (max(side*31, side*55), STOREY+CLEAR+3, LAST), "cover")
         solid("RoomStart", (min(a, side*46), 0, FIRST), (max(a, side*46), CLEAR+1.9, FIRST+.6), "cover")
@@ -152,8 +152,8 @@ def build():
     put("RoomWall", 0, 0, END-2, 0, "Wall", "EndRoom"), put("RoomFloor", 0, .04, END-2, 0, "Floor", "EndRoom"), put("EndRoom", 0, 0, END-2, 0, "Trim", "EndRoom")
     solid("DrawerBack", (-SIDE, -1, SOUTH), (SIDE, TOP, SOUTH+2), "wood")
     ANCHORS["Hall"] = {"Arrive": [0, .2, 6, 180], "Exit": [0, 5, SOUTH-1.2, 180], "EndSign": [0, 10.42, END+.84, 0], "EndGlow": [0, .12, END-.6, 0], "EndSpot": [0, .1, back+DEEP/2, 180]}
-    LIGHTS.extend([{"at": [0, 27.5, z], "colour": [255, 214, 150], "range": 60, "bright": b, "name": "HallLight", "group": "Hall"} for z, b in ((-40, 2.6), (-98, 1.7), (4, 1.4))])
-    LIGHTS.append({"at": [0, 26.5, -40], "colour": [255, 214, 150], "range": 60, "bright": 1.4, "name": "LampShadow", "group": "Hall", "spot": 150, "shadows": True})
+    LIGHTS.extend([{"at": [0, 27.5, z], "colour": [255, 214, 150], "range": 60, "bright": b, "name": "HallLight", "group": "Hall"} for z, b in ((-40, 1.1), (-98, .7), (4, .6))])
+    LIGHTS.append({"at": [0, 26.5, -40], "colour": [255, 214, 150], "range": 60, "bright": .6, "name": "LampShadow", "group": "Hall", "spot": 150, "shadows": True})
 
 
 build()

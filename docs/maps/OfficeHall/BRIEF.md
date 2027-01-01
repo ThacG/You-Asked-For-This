@@ -1,6 +1,8 @@
 # The hall with sixteen offices
 
-**Status, 1 January 2027:** models built, baked and rated, 8.1 to 8.9. The hall is staged for Studio but **has not been in Studio yet**. The routes were walked by script and the builder ran with stand-ins. The rating of the whole place needs captures from the game, so it is open. Nothing is uploaded. The code for it is written and tested on the pretend server (suite `offices`), not in Studio.
+**Status, 1 January 2027:** in the lobby and played in Studio by one player: home, finds on the stands, lift, upper walkway, stairs, back to the plaza. Rated 8.7 from three captures. Open: visits and likes with a second player, a phone, 16 full offices at once. Nothing is uploaded.
+
+![In the game](../../../assets/previews/OfficeHall_Play2.jpg)
 
 It is task 13 of the [big update](../../plans/BIG_UPDATE.md). The picture is [Concept_Offices_A](../../../assets/previews/Concept_Offices_A.png), rated 9.
 

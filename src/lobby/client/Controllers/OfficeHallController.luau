@@ -357,7 +357,7 @@ function OfficeHallController.Start()
 				one.stop()
 				one.stop = nil
 			elseif not one.stop and i <= DRESSED and entry.far < SPARKLE then
-				one.stop = MutationLook.dress(one.body, one.odd, { light = lit < LAMPS, float = true })
+				one.stop = MutationLook.dress(one.body, one.odd, { light = lit < LAMPS, glow = 0.3, float = true })
 			end
 			if one.stop then
 				lit += 1
