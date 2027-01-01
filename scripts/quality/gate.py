@@ -10,7 +10,8 @@
     python scripts/quality/sounds.py                                 sounds and music have their own gate, sounds.py
     python scripts/quality/gate.py check [Desert]                     what passes and what has to be done again
 
-QUALITY_MODELS=<folder> looks at models that are still being built somewhere else."""
+QUALITY_MODELS=<folder> looks at models that are still being built somewhere else.
+QUALITY_PREVIEWS=<folder> the same for pictures, such as assets/previews of a worktree."""
 import datetime
 import hashlib
 import inspect
@@ -40,7 +41,7 @@ MADE = {"screen": (("match", "readable", "devices", "touch", "clean"), 2), "effe
 TARGET = {"hero": 9, "normal": 8, "small": 7, "map": 8, "art": 8}
 MOST = {"hero": 20000, "normal": 8000, "small": 3000}               # triangles, set by Thac. Roblox takes 20,000 per mesh.
 TRIES = 3
-PICTURES, WORKS, PREVIEWS = BOOK/"Pictures.json", BOOK/"Made.json", MAIN/"assets/previews"
+PICTURES, WORKS, PREVIEWS = BOOK/"Pictures.json", BOOK/"Made.json", pathlib.Path(os.environ.get("QUALITY_PREVIEWS") or MAIN/"assets/previews")
 # Effects that were finished before concept art had to pass.
 OLD_EFFECTS = {"CapsuleLaunch", "CapsuleRun", "DeskLife", "OfficeSurfaces", "PlaceSurfaces", "PodLaunch", "ShopSurfaces", "SpaceSky"}
 # In the game before the gate existed. They stay until they are built again, and have to pass then.
