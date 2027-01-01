@@ -3482,6 +3482,35 @@
      "stamp": "227e68c59a6d"
     }
    ]
+  },
+  "Colossus": {
+   "class": "hero",
+   "picture": "Concept_Huge_Colossus_Sheet.png",
+   "box": [
+    0.28,
+    0.02,
+    0.51,
+    0.52
+   ],
+   "turn": -30,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "The locks of moss are cut simpler than the leafy moss of the sheet, and the fist has only hinted fingers"
+     ],
+     "stamp": "8993fc8daaee"
+    }
+   ]
   }
  }
 }

@@ -6,8 +6,8 @@ import math
 from joints7 import mul, shift, turn
 
 PI = math.pi
-GROWN = {"Sandworm": 4.4, "Cyclops": 4.45, "HauntedHouse": 3.6, "Sandworm_Mound": 2.6}      # the hill is smaller than the worm in it, or nobody could walk around it
-DOWN = {"HauntedHouse": 4.51}                                                     # this height is 0 in the game: a house that sits has its floor on the ground
+GROWN = {"Sandworm": 4.4, "Cyclops": 4.45, "HauntedHouse": 3.6, "Sandworm_Mound": 2.6, "Colossus": 4}      # the hill is smaller than the worm in it, or nobody could walk around it
+DOWN = {"HauntedHouse": 4.51, "Colossus": 5.25}                                                     # this height is 0 in the game: a house that sits has its floor on the ground
 WAKE = 1.25                                                                      # how far the lid of the cyclops opens
 
 # ---- the sandworm: how long and how thick each collar with its bellows is, from the head to the tail
@@ -32,7 +32,14 @@ def both(side):
     return {**side, **{k[:-1] + "R": (-x, h, z) for k, (x, h, z) in side.items() if k.endswith("L")}}
 
 
+def stone(x, h, z):
+    """A place on the colossus from studs of the game, where the ground it sits on is 0. Modelled standing, with its soles on 0."""
+    return x / 4, h / 4 + 5.25, z / 4
+
+
 JOINTS = {
+    "Colossus": both({"Body": stone(0, 8, 0), "Head": stone(-5.5, 21, 8), "Lids": stone(-5.5, 24, 14.6), "ArmL": stone(14, 18.5, .5), "HandL": stone(16.2, 2.6, 1.5), "LegL": stone(7, 8, 1), "ShinL": stone(8, -7, 2),
+                      "Ladder": stone(0, 24, -12), "Chest": stone(11.6, 24, 4.5)}),
     "Sandworm": {"Head": (0, AXIS, 0), **{f"Petal{k + 1}": (round(petal(k)[0] * HINGE[0], 3), round(AXIS + petal(k)[1] * HINGE[0], 3), HINGE[1]) for k in range(PETALS)},
                  **{f"Seg{i + 1}": (0, AXIS, round(front(i) - LONG[i] / 2, 3)) for i in range(10)}, "Mound": (0, 0, 3.8)},
     "Cyclops": both({"Body": (0, 5.393, 0), "Head": (0, 9.213, .225), "Eye": (0, 10.456, 1.338), "Lid": (0, 10.456, 1.338), "ArmL": (2.247, 8.539, 0), "HandL": (3.82, 4.9, .3), "LegL": (1.236, 5.393, 0), "ShinL": (1.5, 2.7, -.05)}),
@@ -45,6 +52,7 @@ SOLE = 2.9                                                                      
 # How the worm bends for the gate: one collar hangs on the next, at its front edge. In the game they follow each other along a line.
 BEND = {"Sandworm": {f"Seg{i + 1}": (0, AXIS, front(i)) for i in range(10)}}
 UP = {
+    "Colossus": {"Head": "Body", "Lids": "Head", "Ladder": "Body", "Chest": "Body", **{f"{a}{s}": b + (s if b != "Body" else "") for s in "LR" for a, b in (("Arm", "Body"), ("Hand", "Arm"), ("Leg", "Body"), ("Shin", "Leg"))}},
     "Sandworm": {**{f"Seg{i}": f"Seg{i - 1}" for i in range(2, 11)}, "Head": "Seg1", **{f"Petal{k + 1}": "Head" for k in range(PETALS)}},
     "Cyclops": {"Head": "Body", "Eye": "Head", "Lid": "Head", **{f"{a}{s}": b + (s if b != "Body" else "") for s in "LR" for a, b in (("Arm", "Body"), ("Hand", "Arm"), ("Leg", "Body"), ("Shin", "Leg"))}},
     "HauntedHouse": {**{k: "Body" for k in ("DoorL", "DoorR", "ShutOutL", "ShutInL", "ShutOutR", "ShutInR", "Chimney", "Tongue")},
@@ -91,6 +99,7 @@ def bow(c, lift=5.556, side=1.944):
 
 
 POSE = {
+    "Colossus": {"Lids": (0, 0, 0, 0, .85, 0)},
     # out of the ground with its mouth open, and the back half still in its furrow
     "Sandworm": {"Seg1": (-.72, 0, 0, 0, 2.9, 6.0), "Head": (.4, .1, 0), "Seg2": (.03, .06, 0), "Seg3": (.1, .07, 0), "Seg4": (.16, .07, 0), "Seg5": (.2, .07, 0), "Seg6": (.2, .07, 0), "Seg7": (.12, .05, 0),
                  "Seg8": (.02, .05, 0), "Seg9": (-.05, .04, 0), "Seg10": (-.1, .03, 0), **{f"Petal{k + 1}": opened(k, 1.35) for k in range(PETALS)}},

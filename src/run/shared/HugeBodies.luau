@@ -1,5 +1,5 @@
 --!strict
--- Joints of the three that are huge by nature, used through CreatureArt. In studs of the game at scale 1: left, up, front. The models are
+-- Joints of those that are huge by nature, used through CreatureArt. In studs of the game at scale 1: left, up, front. The models are
 -- smaller and grow when they are staged, see scripts/blender/creatures/joints_huge.py, which prints these numbers.
 -- Nothing stands in here. Until the models are in the place, HugeArt builds its plain blocks on the same joints.
 -- sole: how far the end of a lower leg is under its joint.
@@ -53,5 +53,14 @@ return {
 			LegFL = { V(6, 0, 6), "Body" }, LegBL = { V(6, 0, -6), "Body" }, ShinFL = { V(7.5, -10.5, 8), "LegFL" }, ShinBL = { V(7.5, -10.5, -8), "LegBL" },
 		}),
 		10.44
+	),
+	Colossus = kind( -- it sits on 0, and the grass its guests stand on is 24. Its legs hang down as if it stood
+		{ "Body", "Head", "Lids", "ArmL", "ArmR", "HandL", "HandR", "LegL", "LegR", "ShinL", "ShinR", "Ladder", "Chest" },
+		both({
+			Body = { V(0, 8, 0) }, Head = { V(-5.5, 21, 8), "Body" }, Lids = { V(-5.5, 24, 14.6), "Head" }, -- its head sits at its right side, the camp takes the rest
+			ArmL = { V(14, 18.5, 0.5), "Body" }, HandL = { V(16.2, 2.6, 1.5), "ArmL" }, LegL = { V(7, 8, 1), "Body" }, ShinL = { V(8, -7, 2), "LegL" },
+			Ladder = { V(0, 24, -12), "Body" }, Chest = { V(11.6, 24, 4.5), "Body" }, -- the chest falls over its left edge
+		}),
+		14
 	),
 } :: { [string]: any }
