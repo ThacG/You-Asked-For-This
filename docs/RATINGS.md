@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 352 | 5 | 11 |
+| [Sounds](#sounds) | 376 | 8.2 | 354 | 5 | 9 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
 
@@ -884,10 +884,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Turtle Step | nobody has judged it yet | computer |
 | **–** | Ui Hover 1 | nobody has judged it yet | computer |
 | **–** | Ui Hover 2 | nobody has judged it yet | computer |
-| **–** | Ui Tap 1 | nobody has judged it yet | computer |
-| **–** | Ui Tap 2 | nobody has judged it yet | computer |
 
-<details><summary>352 sounds that are good enough</summary>
+<details><summary>354 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -957,6 +955,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Type Key 3 | Astra: satisfying compact mechanism | Astra |
 | **8** | Type Key 4 | Astra: believable impact and release | Astra |
 | **8** | Ui Hover 3 | Astra: concise, dry, repeatable | Astra |
+| **8** | Ui Tap 1 | Astra: convincing layered contact | Astra |
 | **8** | Ui Tap 3 | Astra: pleasing cushioned weight | Astra |
 | **8** | Waterfall | Astra: sustained cascade with lively gurgles | Astra |
 | **8** | Yeti Roar | Astra: imposing scale and atmospheric decay | Astra |
@@ -1019,6 +1018,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Troll Paid | Astra: distinct cascading coins and expressive payoff | Astra |
 | **8.1** | Type Key 2 | Astra: satisfying mechanical bite | Astra |
 | **8.1** | Ui Open | Astra: convincing arrival and desk contact | Astra |
+| **8.1** | Ui Tap 2 | Astra: cohesive friction and rounded landing | Astra |
 | **8.1** | Vampire Hiss | Astra: menacing throat texture | Astra |
 | **8.1** | Wizard Cast | Astra: forceful rushing discharge | Astra |
 | **8.1** | Zombie Spot | Astra: expressive rising howl and ragged release | Astra |

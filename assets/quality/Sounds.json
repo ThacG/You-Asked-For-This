@@ -14068,14 +14068,78 @@
   "words": "tapping on cardboard",
   "like": "ContractStamp",
   "brief": "a button is pressed, a finger pushes thick card down on a desk, soft and satisfying",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "837a8a11e5be",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.1,
+    "body": 8.2,
+    "shape": 8.0,
+    "clean": 7.9
+   },
+   "heard": "thick folder pressed shut",
+   "good": "convincing layered contact",
+   "improve": "trim the loose rustle after compression"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "837a8a11e5be",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 99%, not like tapping on cardboard"
+   ]
+  }
  },
  "UiTap2": {
   "kind": "sound",
   "words": "tapping on cardboard",
   "like": "ContractStamp",
   "brief": "a button is pressed, a finger pushes thick card down on a desk, soft and satisfying",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "1f906d5464f0",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.1,
+    "body": 8.0,
+    "shape": 8.2,
+    "clean": 8.0
+   },
+   "heard": "soft book tapping a tabletop",
+   "good": "cohesive friction and rounded landing",
+   "improve": "add subtle cardboard grain"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "1f906d5464f0",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a slap 94%, not like tapping on cardboard"
+   ]
+  }
  },
  "UiTap3": {
   "kind": "sound",
