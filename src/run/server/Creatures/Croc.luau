@@ -1,6 +1,6 @@
 --!strict
 -- The crocodile is a log. It floats in water or lies on a dry floor and never moves while everybody stays six studs away. Somebody who
--- comes closer is snapped at, then it is quick for three seconds, and on land it has to lie down afterwards. Jumping over it is safe.
+-- comes closer (further off for a big one, whose snout reaches further) is snapped at, then it is quick for three seconds, and on land it has to lie down afterwards. Jumping over it is safe.
 -- Hunter runs this, numbers in Kinds.Croc. Pure rules in map space.
 local Brain = require(script.Parent.Brain)
 local Grid = require(script.Parent.Grid)
@@ -68,7 +68,7 @@ function Croc.think(mind: any, world: any)
 			prey, near = person, gap
 		end
 	end
-	local snaps = prey ~= nil and now >= (mind.quiet or 0) and near < (if mind.mode == "Dash" then row.attack.reach else rules.near)
+	local snaps = prey ~= nil and now >= (mind.quiet or 0) and near < (if mind.mode == "Dash" then row.attack.reach else rules.near * (mind.size or 1))
 	if snaps then
 		mind.target, mind.yaw = prey.id, math.atan2(prey.x - mind.x, prey.z - mind.z)
 		Brain.stop(mind)
