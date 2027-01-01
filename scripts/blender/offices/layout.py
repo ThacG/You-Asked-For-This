@@ -18,16 +18,27 @@ OUT = 6.5                                              # the lift is this far fr
 END_DOOR = {"wide": 5.2, "high": 9, "gap": .24}        # one more door, between the stairs
 
 AMBIENT = (66, 52, 88)                                 # what Lighting.Ambient should be in here
-P, SOLID, LIGHTS, ANCHORS = [], [], [], {}             # models, collision, lamps, named places
+P, SOLID, SHEETS, LIGHTS, ANCHORS = [], [], [], [], {}  # models, collision, wooden floors, lamps, named places
+DROP = .02                                             # a wooden floor lies this far above its block
 
 
 def put(model, x, y, z, yaw=0, name=None, group="Hall", scale=1):
     P.append({"m": model, "at": [round(x, 3), round(y, 3), round(z, 3)], "yaw": yaw, "name": name or model, "group": group, "scale": scale})
 
 
-def solid(name, lo, hi, look=None, tilt=0):
-    """A block from corner to corner. look: the tiled picture if one can see it, else it only stops people. tilt: degrees around Z."""
-    SOLID.append({"name": name, "size": [round(b-a, 3) for a, b in zip(lo, hi)], "at": [round((a+b)/2, 3) for a, b in zip(lo, hi)], "look": look, "tilt": tilt})
+def solid(name, lo, hi, look=None, tilt=0, faces=None):
+    """A block from corner to corner. look: the tiled picture if one can see it, else it only stops people. tilt: degrees around Z. faces: the ones
+    with the picture, both large ones if left out. Roblox draws such a picture towards the camera, .16 studs at 140 studs away: whatever lies flat and
+    close in front of it flickers. So floors are sheets, and clash.py looks for the rest."""
+    SOLID.append({"name": name, "size": [round(b-a, 3) for a, b in zip(lo, hi)], "at": [round((a+b)/2, 3) for a, b in zip(lo, hi)], "look": look, "tilt": tilt, "faces": faces})
+
+
+def sheet(lo, hi, y, nx, nz):
+    """A wooden floor as nx times nz flat meshes, which keep their place in depth. A mesh has three tiles each way, 16 studs is what a tile should measure."""
+    w, d = (hi[0]-lo[0])/nx, (hi[1]-lo[1])/nz
+    for i in range(nx):
+        for k in range(nz):
+            SHEETS.append({"at": [round(lo[0]+(i+.5)*w, 3), y, round(lo[1]+(k+.5)*d, 3)], "size": [round(w, 3), round(d, 3)]})
 
 
 def turned(x, z, yaw):
@@ -104,8 +115,9 @@ def build():
                 f = side*(HALF+floor*WALK)
                 solid("Between", (min(f, f+side*DEEP), floor*STOREY, max(z-1, LAST)), (max(f, f+side*DEEP), floor*STOREY+CLEAR+(0 if floor == 0 else 1), min(z+1, FIRST)))
         # the walk upstairs, with the part in front of the stairs
-        solid("Walk", tuple(sorted((a, a+side*WALK))[:1])+(STOREY-1.9, LAST-STRIP), (max(a, a+side*WALK), STOREY+.02, FIRST), "planks")
-        solid("WalkBack", (min(a+side*WALK, a+side*(WALK+13)), STOREY-1.9, LAST-STRIP), (max(a+side*WALK, a+side*(WALK+13)), STOREY+.02, LAST), "planks")
+        solid("Walk", tuple(sorted((a, a+side*WALK))[:1])+(STOREY-1.9, LAST-STRIP), (max(a, a+side*WALK), STOREY+.02-DROP, FIRST), "planks", faces=[])
+        solid("WalkBack", (min(a+side*WALK, a+side*(WALK+13)), STOREY-1.9, LAST-STRIP), (max(a+side*WALK, a+side*(WALK+13)), STOREY+.02-DROP, LAST), "planks", faces=[])
+        sheet((min(a, a+side*(WALK+DEEP)), END), (max(a, a+side*(WALK+DEEP)), FIRST), STOREY+.02, 1, 3)   # on below the rooms, so that its tiles stay nearly square
         put("RulerEdge", a-side*.45, STOREY, LAST-PITCH/2, yaw)
         solid("Rail", (min(a, a+side*.7), STOREY, LAST), (max(a, a+side*.7), STOREY+3.6, FIRST))
         # stairs
@@ -141,15 +153,15 @@ def build():
         solid("EntryBox", (side*16.6-4, 0, -2.4), (side*16.6+4, 5.5 if side < 0 else 7.5, 4.4))
     put("NoteBlock", 16.6, 7.5, 1, -30, scale=.62), put("Carpet", 0, 0, FIRST-46, 0), put("PencilLamp", 0, TOP, -40, 27)
     put("DrawerHandle", 0, 25, END, 0, scale=1.2), put("ExitDoor", 0, 0, SOUTH, 180)
-    solid("Ground", (-SIDE, -1, END), (SIDE, 0, SOUTH), "planks"), solid("Ceiling", (-SIDE, TOP, END), (SIDE, TOP+2, SOUTH), "wood")
+    solid("Ground", (-SIDE, -1, END), (SIDE, -DROP, SOUTH), "planks", faces=[]), sheet((-SIDE, END), (SIDE, SOUTH), 0, 3, 3), solid("Ceiling", (-SIDE, TOP, END), (SIDE, TOP+2, SOUTH), "wood")
     a, top, back = END_DOOR["wide"]/2, END_DOOR["high"], END-2-DEEP       # the end of the drawer with the way through. The long seam lies behind a beam.
-    solid("DrawerEnd", (-SIDE, 14.6, END-2), (SIDE, TOP, END), "wood"), solid("DrawerEnd", (-a, top, END-2), (a, 14.6, END), "wood")
+    solid("DrawerEnd", (-SIDE, 14.6, END-2), (SIDE, TOP, END), "wood", faces=["Back"]), solid("DrawerEnd", (-a, top, END-2), (a, 14.6, END), "wood", faces=["Back"])
     for s in (-1, 1):
-        solid("DrawerEnd", (min(s*a, s*SIDE), -1, END-2), (max(s*a, s*SIDE), 14.6, END), "wood")
+        solid("DrawerEnd", (min(s*a, s*SIDE), -1, END-2), (max(s*a, s*SIDE), 14.6, END), "wood", faces=["Back"])
         solid("EndSide", (min(s*12, s*13), 0, back), (max(s*12, s*13), CLEAR, END-2))
     solid("EndGround", (-13, -1, back-1), (13, .04, END)), solid("EndBack", (-13, 0, back-1), (13, CLEAR, back)), solid("EndTop", (-13, CLEAR, back-1), (13, CLEAR+1, END-2))
     put("EndDoor", 0, 0, END), put("EndDoorLeaf", -a, 0, END-.1)
-    put("RoomWall", 0, 0, END-2, 0, "Wall", "EndRoom"), put("RoomFloor", 0, .04, END-2, 0, "Floor", "EndRoom"), put("EndRoom", 0, 0, END-2, 0, "Trim", "EndRoom")
+    put("RoomWall", 0, 0, END-2, 0, "Wall", "EndRoom"), put("RoomFloor", 0, .04, END-2, 0, "Floor", "EndRoom"), put("EndRoom", 0, 0, END-2.06, 0, "Trim", "EndRoom")
     solid("DrawerBack", (-SIDE, -1, SOUTH), (SIDE, TOP, SOUTH+2), "wood")
     ANCHORS["Hall"] = {"Arrive": [0, .2, 6, 180], "Exit": [0, 5, SOUTH-1.2, 180], "EndSign": [0, 10.42, END+.84, 0], "EndGlow": [0, .12, END-.6, 0], "EndSpot": [0, .1, back+DEEP/2, 180]}
     LIGHTS.extend([{"at": [0, 27.5, z], "colour": [255, 214, 150], "range": 60, "bright": b, "name": "HallLight", "group": "Hall"} for z, b in ((-40, 1.1), (-98, .7), (4, .6))])

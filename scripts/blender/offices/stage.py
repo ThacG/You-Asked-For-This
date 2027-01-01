@@ -51,7 +51,7 @@ def main():
             models[name].append({"slot": slot, "file": file, "size": size, "centre": p["centre"], **({"sheet": sheets[sheet]} if slot == "Body" else {})})
     for f in (LOCAL/"tiles").glob("Office*.png"):
         shutil.copyfile(f, dst/f.name)
-    data = {"at": AT, "models": models, "place": L.P, "solid": L.SOLID, "lights": L.LIGHTS, "anchors": L.ANCHORS}
+    data = {"at": AT, "models": models, "place": L.P, "solid": L.SOLID, "sheet": L.SHEETS, "lights": L.LIGHTS, "anchors": L.ANCHORS}
     n = 1+max([int(f.stem[10:]) for f in dst.glob("OfficeHall*.rbxmx") if f.stem[10:].isdigit()] or [0])
     for f in dst.glob("OfficeHall*.rbxmx"):
         f.unlink()

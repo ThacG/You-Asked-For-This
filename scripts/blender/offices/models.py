@@ -417,7 +417,7 @@ def exit_door():
     """The way back to the desk: a folder with a lit door. The wall behind it is y = 0."""
     holed(rounded(17, 0, 16, 2, 5), rounded(9.6, -1, 10.5, 1.8, 4), .9, V, 0, .2, 2)
     holed(rounded(12, 0, 11.8, 2.4, 4), rounded(9.6, -1, 10.5, 1.8, 4), .4, BR, -.85, .1)
-    F(rounded(9.6, 0, 10.5, 1.8, 4), .06, "g_mint", -.06, 0)
+    F(rounded(9.6, 0, 10.5, 1.8, 4), .06, "g_mint", -.06, 0)      # build.luau brings it forward: FORWARD
     F(rounded(13.4, 12.5, 15.1, .6, 3, .6), .3, "opaper:paper", -.85, .08)
     text("BACK TO THE DESK", (0, -1.16, 13.75), 1.18, "oink:paper", depth=.015, fine=1)
     for s in (-1, 1):

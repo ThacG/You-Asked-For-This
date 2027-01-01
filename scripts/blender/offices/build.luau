@@ -7,6 +7,7 @@ local data = Http:JSONDecode([==[__DATA__]==])
 local GLOW = { warm = "FFD79A", yellow = "FFE2A0", mint = "3A8C6E" } -- neon burns brighter than its colour
 local TILE = { felt = "OfficeFelt", wall = "OfficeWallPlum", floor = "OfficeFloorOak" }
 local BLOCK = { planks = { "OfficePlanks", 16, "C98249" }, wood = { "OfficeWood", 24, "7E4648" }, cover = { "OfficeCover", 10, "7557B8" } } :: { [string]: { any } }
+local FORWARD = { ExitDoor = 0.45 } -- its glow stands clear of the wall, whose picture would show through it
 local STOPS = { Plinth = true, PlinthHigh = true, OfficeDesk = true, LiftCar = true, EndDoorLeaf = true } -- everything else has a simple block, or none
 local SHADOW = { OfficeDesk = true, OfficeChair = true, PencilLamp = true, FoldStairs = true, ArchiveBox = true, ArchiveBoxB = true }
 
@@ -50,7 +51,7 @@ return function(): string
 					else
 						part.Color, part.TextureID = Color3.new(1, 1, 1), BASE .. (if tile then TILE[tile] .. ".png" else v.sheet)
 					end
-					table.insert(made[name], { part = part, centre = Vector3.new(v.centre[1], v.centre[2], v.centre[3]), slot = v.slot })
+					table.insert(made[name], { part = part, centre = Vector3.new(v.centre[1], v.centre[2], v.centre[3] + (if glow then FORWARD[name] or 0 else 0)), slot = v.slot })
 				else
 					table.insert(failed, v.file .. ": " .. tostring(part))
 				end
@@ -165,7 +166,7 @@ return function(): string
 		if look then
 			part.Material, part.Color = Enum.Material.SmoothPlastic, Color3.fromHex(look[3])
 			local size = part.Size
-			local faces = if size.Y <= size.X and size.Y <= size.Z then { "Top", "Bottom" } elseif size.X <= size.Z then { "Left", "Right" } else { "Front", "Back" }
+			local faces = s.faces or if size.Y <= size.X and size.Y <= size.Z then { "Top", "Bottom" } elseif size.X <= size.Z then { "Left", "Right" } else { "Front", "Back" }
 			for _, face in faces do
 				local paint = Instance.new("Texture")
 				paint.Texture, paint.Face = BASE .. look[1] .. ".png", (Enum.NormalId :: any)[face]
@@ -176,6 +177,15 @@ return function(): string
 			part.Transparency, part.CastShadow, part.CanQuery = 1, false, false
 		end
 		part.Parent = solids
+	end
+
+	for _, s in data.sheet do -- the wooden floors
+		local part = made.RoomFloor[1].part:Clone()
+		part.Name, part.TextureID = "Planks", BASE .. BLOCK.planks[1] .. ".png"
+		part.Size = Vector3.new(s.size[1], part.Size.Y, s.size[2])
+		part.CFrame = home * CFrame.new(s.at[1], s.at[2], s.at[3])
+		part.Parent = groups.Hall
+		meshes += 1
 	end
 
 	for _, v in data.lights do
