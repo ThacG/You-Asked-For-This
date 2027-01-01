@@ -893,5 +893,70 @@
    "clean": 8.0
   },
   "before": []
+ },
+ "screen/IndexMaps": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Index_A.png",
+  "faults": [
+   "the name covers the lower part of each picture"
+  ],
+  "shots": [
+   "assets/previews/Screen_IndexMaps_Phone.jpg",
+   "assets/previews/Screen_IndexMaps_Desktop.jpg",
+   "assets/previews/Screen_IndexMaps_Open.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 9.0,
+   "readable": 8.0,
+   "devices": 8.0,
+   "touch": 9.0,
+   "clean": 8.0
+  },
+  "before": []
+ },
+ "screen/SettingsKeys": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Settings_A.png",
+  "faults": [
+   "the phone page is rather empty, pressing a real controller is untested"
+  ],
+  "shots": [
+   "assets/previews/Screen_Keys_Controller.jpg",
+   "assets/previews/Screen_Keys_Desktop.jpg",
+   "assets/previews/Screen_Keys_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 8.0,
+   "touch": 9.0,
+   "clean": 9.0
+  },
+  "before": []
+ },
+ "screen/MoveThumbs": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Settings_A.png",
+  "faults": [
+   "the shade stopped at the notch in this capture, tablet not looked at"
+  ],
+  "shots": [
+   "assets/previews/Screen_Thumbs_Phone.jpg",
+   "assets/previews/Screen_Keys_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 8.0,
+   "readable": 9.0,
+   "devices": 8.0,
+   "touch": 9.0,
+   "clean": 8.0
+  },
+  "before": []
  }
 }

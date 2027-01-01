@@ -20,7 +20,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
 | [Characters](#characters) | 108 | 8.3 | 108 | 0 | 0 |
 | [Models](#models) | 1404 | 8.2 | 1160 | 0 | 0 |
-| [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
+| [Screens](#screens) | 35 | 8.7 | 35 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 376 | 8.2 | 367 | 4 | 1 |
@@ -803,6 +803,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Crew Up | clear and funny, in the old green frame. Drawn before the new screens. | first look |
 | **8.4** | Bothers | On a phone the call lies over the pockets | gate |
 | **8.4** | Gift Page | the left page is empty below a single result | gate |
+| **8.4** | Index Maps | the name covers the lower part of each picture | gate |
+| **8.4** | Move Thumbs | the shade stopped at the notch in this capture, tablet not looked at | gate |
 | **8.4** | Watch | Tried with stand-ins only, not with two real players, a real phone or a real controller | gate |
 | **8.5** | Treasure Map | On a very low window a notice covers the top edge for a few seconds | gate |
 | **8.6** | Invite | touches the top edge on a flat window, controller only checked in code | gate |
@@ -818,6 +820,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.8** | Lobby HUD | tried with a simulated phone, not with a finger on a real one | gate |
 | **8.8** | Profile | tried with a simulated phone, not with a finger on a real one; a long award line wraps close to the edge of the paper | gate |
 | **8.8** | Receipt | On a phone its corner hides behind the clock plate | gate |
+| **8.8** | Settings Keys | the phone page is rather empty, pressing a real controller is untested | gate |
 | **8.8** | Shop | controller only checked in code, no real device | gate |
 | **8.9** | Contract | the steel frame below the slip is missing, because it would cover the room | gate |
 | **8.9** | Index | tried with a simulated phone, not with a finger on a real one; unknown things are one grey tile instead of their own outline | gate |
