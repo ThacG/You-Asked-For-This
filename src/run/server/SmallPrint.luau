@@ -1,9 +1,15 @@
 --!strict
 local Jobs = require(game:GetService("ReplicatedStorage").Run.Jobs)
 local Print = {}
+-- These never run after anybody in a way that a picture could show.
+local CALM = { Statue = true, Shark = true, Loafer = true, Tornado = true, Rat = true, Grandma = true } :: { [string]: boolean }
+
 function Print.fits(id: string, c: any): boolean
+	if c.task and Jobs.Same[id] == c.task then
+		return false
+	end
 	if id == "Evidence" then
-		return c.camera and c.monster ~= nil and c.monster ~= "Statue" and c.monster ~= "Shark"
+		return c.camera and c.monster ~= nil and not CALM[c.monster]
 	end
 	if id == "Feeding" then
 		return Jobs.Snacks[c.monster] ~= nil
@@ -36,18 +42,19 @@ local function sites(id: string, crew: number): number
 	return Jobs.count(id, crew)
 end
 
-function Print.plan(seed: number, c: any, previous: string?, force: string?): any
+-- count: how many there should be. It gives fewer when the map has no room for them. previous: what the last contract had.
+function Print.plan(seed: number, c: any, count: number, previous: string?, force: string?): any
 	local rng = Random.new(seed + 165)
 	local pool = table.clone(Jobs.Order)
 	rng:Shuffle(pool)
 	local picks = {}
-	local forced = 0
 	for id in string.gmatch(force or "", "%a+") do
-		if Print.fits(id, c) and not table.find(picks, id) and #picks < 3 then
+		if Print.fits(id, c) and not table.find(picks, id) and #picks < Jobs.Most then
 			table.insert(picks, id)
 		end
 	end
-	forced = #picks
+	local forced = #picks
+	count = math.min(math.max(count, forced), Jobs.Most)
 	local function key(): string
 		local copy = table.clone(picks)
 		table.sort(copy)
@@ -57,8 +64,8 @@ function Print.plan(seed: number, c: any, previous: string?, force: string?): an
 		if remaining < 0 then
 			return false
 		end
-		if #picks == 3 then
-			return forced == 3 or key() ~= previous
+		if #picks == count then
+			return count == 0 or forced == count or key() ~= previous
 		end
 		for i = index, #pool do
 			local id = pool[i]
@@ -76,8 +83,11 @@ function Print.plan(seed: number, c: any, previous: string?, force: string?): an
 	for _, id in picks do
 		available -= sites(id, c.crew)
 	end
-	if not choose(1, available) and forced > 0 then
-		return Print.plan(seed, c, previous, nil)
+	if not choose(1, available) then
+		if previous or forced > 0 then
+			return Print.plan(seed, c, count, nil, nil)
+		end
+		return Print.plan(seed, c, count - 1, nil, nil)
 	end
 	local list, byId = {}, {}
 	for _, id in picks do
@@ -101,6 +111,7 @@ function Print.add(s: any, id: string, fail: boolean?): boolean
 	return true
 end
 
+-- In points, see Jobs.Share.
 function Print.finish(s: any, won: boolean, all: boolean, left: number): number
 	Print.add(s, "Clean", not won)
 	Print.add(s, "Early", not won or not all or left < Jobs.Early)
@@ -113,7 +124,7 @@ function Print.finish(s: any, won: boolean, all: boolean, left: number): number
 			row.failed = true
 		end
 	end
-	return paid + (if count == 3 then Jobs.Bonus else 0)
+	return paid + (if count >= 2 and count == #s.list then Jobs.Bonus else 0)
 end
 
 function Print.code(seed: number, count: number): { number }

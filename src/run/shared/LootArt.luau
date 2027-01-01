@@ -11,11 +11,13 @@ local Treasures = require(script.Parent:WaitForChild("Treasures")) :: any
 
 local LootArt = {}
 
+local OTHER = { ToolFlash = "ToolCamera" } :: { [string]: string } -- the evidence camera is the same camera as the one on the rack
+
 local function models(kind: string): { BasePart }
-	local list = {}
+	local list, name = {}, OTHER[kind] or kind
 	local folder = ReplicatedStorage:FindFirstChild("LootPieces")
 	for _, piece in if folder then folder:GetChildren() else {} do
-		if piece.Name == kind and piece:IsA("BasePart") then
+		if piece.Name == name and piece:IsA("BasePart") then
 			if piece:GetAttribute("Surface") == "Body" then
 				table.insert(list, 1, piece)
 			else
@@ -28,8 +30,8 @@ end
 
 -- Has it a finished model? What has none only turns up in Studio.
 function LootArt.ready(kind: string): boolean
-	local folder, special = ReplicatedStorage:FindFirstChild("LootPieces"), ReplicatedStorage:FindFirstChild("DepthPieces")
-	return (folder ~= nil and folder:FindFirstChild(kind) ~= nil) or (special ~= nil and special:FindFirstChild(kind) ~= nil)
+	local folder = ReplicatedStorage:FindFirstChild("LootPieces")
+	return (folder ~= nil and folder:FindFirstChild(OTHER[kind] or kind) ~= nil) or Pieces.model(kind) ~= nil
 end
 
 -- Without mutations, in studs.

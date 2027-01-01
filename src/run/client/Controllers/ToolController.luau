@@ -20,7 +20,7 @@ function Controller.Caption(item: any): string?
 	if item.kind:sub(1, 4) == "Tool" then
 		return item.kind:sub(5)
 	end
-	return if item.points then `{item.value} pt` else nil
+	return nil
 end
 local me = Players.LocalPlayer
 local use: TextButton, second: TextButton, third: TextButton
@@ -45,8 +45,8 @@ local function held(): Held?
 		return nil
 	end
 	local kit, out = Controller.Kit()
-	if kit then
-		return if Tools.active(kit, true) and (out or (kit == "Cover" and me:GetAttribute("Carrying"))) then { name = kit, borrowed = true, id = "Kit" } else nil
+	if kit and (out or (kit == "Cover" and me:GetAttribute("Carrying"))) then
+		return if Tools.active(kit) then { name = kit, borrowed = true, id = "Kit" } else nil
 	elseif me:GetAttribute("Carrying") then
 		return nil
 	end
@@ -99,7 +99,7 @@ end
 -- Some tools make a hold shorter. Everybody has their own ring, the server counts the same time.
 local function shorten()
 	local kit = me:GetAttribute("Kit") :: string?
-	local row = kit and Tools.row(kit, true)
+	local row = kit and Tools.List[kit]
 	for _, prompt in CollectionService:GetTagged("Task") do
 		local full = prompt:GetAttribute("Full")
 		if prompt:IsA("ProximityPrompt") and type(full) == "number" then
@@ -128,7 +128,7 @@ end
 
 function Controller.Draw()
 	local tool = held()
-	local row = tool and Tools.row(tool.name, tool.borrowed)
+	local row = tool and Tools.List[tool.name]
 	local left = math.ceil(waits())
 	local uses = me:GetAttribute("ToolUses") or 0
 	local with = Input.PreferredInput
@@ -231,7 +231,7 @@ function Controller.Attach(gui: ScreenGui)
 	end)
 	ProximityPromptService.PromptButtonHoldBegan:Connect(function(prompt, player)
 		local kit = me:GetAttribute("Kit") :: string?
-		if player == me and kit and WORK[kit] and Tools.row(kit, true).on == prompt:GetAttribute("Work") then
+		if player == me and kit and WORK[kit] and Tools.List[kit].on == prompt:GetAttribute("Work") then
 			Sfx.play(WORK[kit], 0.6)
 		end
 	end)
@@ -249,7 +249,7 @@ function Controller.Attach(gui: ScreenGui)
 		local root = me.Character and me.Character.PrimaryPart
 		if root and tool and not tool.borrowed and waits() > 0 then
 			local loud = tool.name == "Crackers"
-			if loud or tool.name == "Camera" then
+			if loud or tool.name == "Flash" then
 				Fx.Sparkle(root.Position + root.CFrame.LookVector * 3)
 			end
 			Sfx.at(root.Position, if loud then "SmashCans" else "ProblemSwap", 0.55, 60)

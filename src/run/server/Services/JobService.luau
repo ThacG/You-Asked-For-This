@@ -13,6 +13,7 @@ local Tally = require(script.Parent.Parent.Tally)
 local Service = {}
 local ctx: any
 local previous: string?
+local SCREEN = CFrame.new(10.85, 8.9, 0.1) * CFrame.Angles(0, -math.pi / 2, 0) -- on the right wall, opposite the picture
 local function publish()
 	State.SetTable("SmallPrint", ctx.jobs.list)
 	local lines = { "SMALL PRINT" }
@@ -166,7 +167,8 @@ end
 
 function Service.Load(context: any)
 	Service.Unload()
-	if not context or World.dev("Jobs") == "Off" or #context.sites.free < 2 then
+	local wish = World.dev("Jobs")
+	if not context or wish == "Off" or context.load.jobs == 0 and not wish then
 		return
 	end
 	ctx = context
@@ -179,21 +181,23 @@ function Service.Load(context: any)
 		else nil
 	local options = {
 		crew = ctx.crew,
-		sites = #ctx.sites.free - 1,
+		sites = #ctx.sites.free,
 		grid = ctx.sites.floor ~= nil,
 		monster = ctx.monster,
 		camera = ctx.cameras and ctx.camera ~= nil,
 		place = sheet.spec.location,
+		task = sheet.task,
 		seconds = sheet.seconds,
 		slippery = table.find(sheet.twists, "Slippery") ~= nil,
 	}
-	ctx.jobs = Print.plan(sheet.seed, options, previous, World.dev("Jobs"))
-	if #ctx.jobs.list ~= 3 then
+	local daily = sheet.daily ~= nil -- the contract of the day is the same for everybody, whatever they did before
+	local jobs = Print.plan(sheet.seed, options, ctx.load.jobs, if daily then nil else previous, wish)
+	if #jobs.list == 0 then
 		ctx = nil
 		return
 	end
-	previous = ctx.jobs.key
-	local screen = World.part(ctx, "Briefing", Capsule.Origin * CFrame.new(-5, 4, -4), Vector3.new(5, 3, 0.3), nil, "20262D")
+	ctx.jobs, previous = jobs, if daily then previous else jobs.key
+	local screen = World.part(ctx, "Briefing", Capsule.Origin * SCREEN, Vector3.new(4, 2.4, 0.24), nil, "20262D")
 	local gui = Instance.new("SurfaceGui")
 	gui.Face, gui.CanvasSize, gui.Parent = Enum.NormalId.Back, Vector2.new(450, 270), screen
 	local label = Instance.new("TextLabel")
@@ -245,19 +249,16 @@ local function escort(now: number, a: any)
 	if not a.path or (u - x) ^ 2 + (v - z) ^ 2 < 3 ^ 2 then
 		return
 	end
-	local distance = dt * Jobs.Walk
+	local distance, at = dt * Jobs.Walk, { x = x, z = z }
 	while a.path[1] and distance > 0 do
-		local dest = a.path[1]
-		local dx, dz = dest.x - x, dest.z - z
-		local gap = math.sqrt(dx * dx + dz * dz)
-		local share = math.min(1, distance / math.max(0.001, gap))
-		x, z = x + dx * share, z + dz * share
-		if gap <= distance then
+		distance = Grid.step(at, a.path[1], distance) -- also up and down the stairs
+		if at.x == a.path[1].x and at.z == a.path[1].z then
 			table.remove(a.path, 1)
 		end
-		distance -= gap
 	end
-	a.part.CFrame = ctx.map.place(Vector3.new(x, 2, z))
+	local before, to = a.part.Position, ctx.map.place(Vector3.new(at.x, 2, at.z)).Position
+	local way = (to - before) * Vector3.new(1, 0, 1)
+	a.part:PivotTo(if way.Magnitude > 0.05 and way.Magnitude < 5 then CFrame.lookAt(to, to - way) else CFrame.new(to) * a.part.CFrame.Rotation) -- the model looks along +Z
 end
 
 function Service.Step(now: number)

@@ -13,10 +13,24 @@ return function(run: any, server: any, shop: any, maze: any)
 			seconds = if seed % 9 == 0 then 75 else 240,
 			slippery = seed % 8 == 0,
 		}
-		local s = P.plan(seed, c, previous)
+		local s = P.plan(seed, c, 3, previous)
 		assert(#s.list == 3 and previous ~= s.key)
 		previous = s.key
-		assert(P.plan(seed, c, previous).key ~= previous)
+		assert(P.plan(seed, c, 3, previous).key ~= previous)
+		for count = 0, 2 do
+			local few = P.plan(seed, c, count, previous)
+			assert(#few.list == count)
+			for _, row in few.list do
+				for _ = 1, row.need do
+					P.add(few, row.id)
+				end
+			end
+			local sum = if count == 2 then J.Bonus else 0 -- one job alone is not "all of them"
+			for _, row in few.list do
+				sum += row.pay
+			end
+			assert(P.finish(few, true, true, 61) == sum)
+		end
 		local paid = J.Bonus
 		for i, row in s.list do
 			assert(P.fits(row.id, c) and s.byId[row.id] == row and row.have == 0)
@@ -43,18 +57,25 @@ return function(run: any, server: any, shop: any, maze: any)
 	end
 	for seed = 1, 120 do
 		local c = { crew = 4, place = "School", seconds = 240, sites = 2 }
-		local limited = P.plan(seed, c, previous)
+		local limited = P.plan(seed, c, 3, previous)
 		assert(#limited.list == 3 and limited.key ~= previous)
 		previous = limited.key
 		for _, row in limited.list do
 			assert(row.id == "Early" or row.id == "Clean" or row.id == "Fragile" or row.id == "Delivery")
 		end
 	end
-	local forced = P.plan(81, { crew = 2, place = "Station", monster = "Zombie", camera = true, seconds = 240 }, nil, "Evidence,Safe,Inventory")
+	local forced = P.plan(81, { crew = 2, place = "Station", monster = "Zombie", camera = true, seconds = 240 }, 1, nil, "Evidence,Safe,Inventory")
 	assert(forced.key == "Evidence,Inventory,Safe")
-	local s = P.plan(1, { crew = 1, seconds = 240 }, nil, "Clean,Early,Fragile")
+	local s = P.plan(1, { crew = 1, seconds = 240 }, 1, nil, "Clean,Early,Fragile")
 	P.add(s, "Clean", true)
 	P.add(s, "Fragile", true)
 	assert(P.finish(s, true, false, 90) == 0)
+	-- Nothing that the crew does anyway, and no room is no error
+	for id, task in J.Same do
+		assert(J.List[id] and require(run.Objectives).List[task])
+		assert(not P.fits(id, { crew = 2, task = task, camera = true, monster = "Bear", grid = true, seconds = 240 }), id)
+	end
+	assert(#P.plan(5, { crew = 4, place = "Forest", seconds = 75, sites = 0 }, 3).list == 1)
+	assert(#P.plan(5, { crew = 4, place = "Forest", seconds = 75, sites = 0 }, 0).list == 0)
 	return `1500 contracts, ten jobs, {objects} connected sites`
 end

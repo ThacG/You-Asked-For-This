@@ -55,17 +55,6 @@ for place, list in Items.Own do
 	end
 end
 
--- With the harder contracts (DepthOn in RunConfig) these come on top of what is found anyway.
-function Treasures.roll(place: string, seed: number, count: number): { string }
-	local list = table.clone(Treasures.List[place] or {})
-	table.remove(list, 6)
-	Random.new(seed + 43):Shuffle(list)
-	while #list > math.max(0, math.min(5, math.ceil(count / 2))) do
-		table.remove(list)
-	end
-	return list
-end
-
 -- Tools, trophies and local things are no ordinary loot, so an offer or a job never asks for one.
 function Treasures.special(kind: string): boolean
 	return Treasures.Rows[kind] ~= nil or kind:sub(1, 6) == "Trophy" or kind:sub(1, 4) == "Tool"

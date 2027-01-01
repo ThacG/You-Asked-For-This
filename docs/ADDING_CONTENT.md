@@ -47,4 +47,5 @@ ServerScriptService.Extras may hold modules called `Talk`, `Run` and `Lobby`. Th
 - **A new place needs its own sign that it closes**, a row in `CUES` in MoodController. Without it the supermarket announcement plays.
 - **Nothing solid in front of the capsule.** Keep the width of the door free for the whole first room, in every place and for several seeds.
 - **The name of a problem is also an attribute on the map folder.** A place must not use the same name for something of its own. The volcano's level is called `LavaLevel`, because `Lava` is the problem.
+- **A monster** also needs its row in Nerve.List (weakness, trophy), a snack in Jobs.Snacks, and a place in `CALM` in SmallPrint.luau if it never chases anybody. **A place** without machines is left out of Maintenance there. A target that does not move like an animal goes into `LOOSE` in Lock.luau.
 - **Everything the round does each step goes through `Guard.run`** in [Guard.luau](../src/run/server/Guard.luau). A rule that fails is reported once by its name, and the clock, the doors and LEAVE go on.

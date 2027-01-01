@@ -21,36 +21,29 @@ return function(run: any)
 		for _, trait in T.Traits do
 			assert(seen[trait], `{place} has nothing {trait}`)
 		end
-		for seed = 1, 150 do
-			local rolls = T.roll(place, seed, 12)
-			assert(#rolls == 5 and table.concat(rolls) == table.concat(T.roll(place, seed, 12)))
-			for _, id in rolls do
-				assert(T.Rows[id].place == place and T.Rows[id].trait ~= "Treasure")
-			end
-		end
 	end
 	assert(n == 138, tostring(n))
 	local Pay = require(run.Parent.server.DepthPay)
 	local Ledger = require(run.Parent.server.Ledger)
-	for depth = 1, 3 do
+	for depth = 1, 3 do -- the receipt tells, and changes no price
 		local rate = C.depth(depth).reward
-		local base = math.round(C.ContractPay * C.TargetShare * rate)
-		assert(base < C.ContractPay * rate * 0.75)
+		local full = math.round(C.ContractPay * rate)
 		local old = Ledger.new(C)
 		local saved = Ledger.add(old, "Mug", 10)
 		assert(Ledger.grab(old, saved.id, 1, 1))
 		local past = { [saved.id] = true }
-		local simple = Pay.settle(old.items, past, depth, 0, base)
-		assert(simple.Jobs + simple.Loot + simple.Target == base)
+		local sum = {}
 		for i, id in { "TrophyDinosaur", "BeachTreasure", "Register" } do
 			local item = Ledger.add(old, id, math.round(C.Loot[id].value * rate))
 			assert(Ledger.grab(old, item.id, 1, i + 1))
+			sum[i] = item.value
 		end
-		local report = Pay.settle(old.items, past, depth, 13, base)
-		local pay = Ledger.bank(old, { 1 }, report.Target + report.Jobs)[1]
-		local actual = pay.own + pay.share - 10
-		assert(saved.value == 10 and actual == report.Loot + report.Treasure + report.Trophies + report.Target + report.Jobs)
-		assert(actual / base > 2.35 and actual / base < 2.65, tostring(actual / base))
+		Ledger.add(old, "Mug", 50) -- still lies out there
+		local report = Pay.receipt(old.items, past, 13, full, full)
+		assert(report.Target == full and report.Trophies == sum[1] and report.Treasure == sum[2] and report.Loot == sum[3])
+		assert(saved.value == 10 and old.items[2].value == sum[1])
+		assert(report.Jobs > full * 0.4 and report.Jobs < full * 0.5, "three jobs and the bonus are worth less than half a contract")
+		assert(Pay.receipt(old.items, past, 0, full, full).Jobs == 0)
 	end
-	return "138 items of their own, 23 unique catches, 3000 rolls"
+	return "138 items of their own, 23 unique catches"
 end

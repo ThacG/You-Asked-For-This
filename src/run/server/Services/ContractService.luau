@@ -746,6 +746,19 @@ function ContractService.Target(): string
 end
 
 -- Builds everything while the doors are still shut.
+-- Spots of this map that something has already, so that no side job comes there.
+local function busy(): { { x: number, z: number } }
+	local list = ObjectiveService.Spots()
+	for _, find in map.plan.finds or {} do
+		table.insert(list, { x = find.x, z = find.z })
+	end
+	local laid = TrapService.Look()
+	for _, trap in if laid then laid.traps else {} do
+		table.insert(list, { x = trap.x, z = trap.z })
+	end
+	return list
+end
+
 function ContractService.Load(newSheet: any)
 	ContractService.Unload()
 	sheet = newSheet
@@ -824,7 +837,10 @@ function ContractService.Load(newSheet: any)
 	end
 	local high = table.clone(map.upper or {}) -- spots on the upper floors of a house, worth the way up
 	local most = math.min(math.floor(sheet.loot * (map.lootShare or 1)), #spots + #high)
-	for _ = 1, if extra then most else Depth.Plan(map, sheet, most) do
+	if not extra then
+		Guard.run("Plan Depth", Depth.Plan, map, sheet)
+	end
+	for _ = 1, most do
 		local pool = if #high > 0 and (#spots == 0 or random:NextNumber() < 0.4) then high else spots
 		local at = table.remove(pool, random:NextInteger(1, #pool)) :: Vector3
 		local roll, pick = random:NextNumber(0, total), kinds[1]
@@ -928,6 +944,9 @@ function ContractService.Load(newSheet: any)
 		local around = if Toughness.of(sheet.spec.target).far then table.move(spots, 1, math.min(#spots, 8), 1, {}) else nil
 		local x, z = toMap(body and (body :: BasePart).Position or Vector3.zero)
 		table.insert(spots, { x = x, z = z })
+		for _, spot in Depth.Spots() do
+			table.insert(spots, spot)
+		end
 		TrapService.Load(map, sheet, spots, around)
 	end
 	Guard.run("Rack", RackService.Load, sheet.task) -- a contract without its tools can still be done
@@ -939,7 +958,7 @@ function ContractService.Load(newSheet: any)
 		if map.calm and (sheet.task == "Catch" or TrickService.Anytime(sheet.spec.target)) then -- most tricks are all about being caught
 			TrickService.Load(map, sheet.spec.target, bird :: Model, sheet.seed, sheet.depth)
 		end
-	end, addThreat)
+	end, if map.plan then busy() else {})
 	Extras.call("Run", "Load", map, sheet, bird)
 
 	if map.calm then

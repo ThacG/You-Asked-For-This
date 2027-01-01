@@ -69,13 +69,13 @@ function Controller.Attach(gui: ScreenGui)
 	info.AnchorPoint, info.Position = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 94)
 	info.BackgroundColor3, info.BackgroundTransparency = Kit.CHARCOAL, 0
 	info.Visible = false
-	State.on({ "Trouble", "Phase" }, function()
+	State.on({ "Trouble", "TroubleMost", "Phase" }, function()
 		local n = State.get("Trouble")
 		info.Visible = n ~= nil and State.get("Phase") == "Contract"
 		if not info.Visible then
 			return
 		end
-		info.Text = `{string.rep("▲", n)} TROUBLE {n} / 4`
+		info.Text = `{string.rep("▲", n)} TROUBLE {n} / {State.get("TroubleMost") or n}`
 	end)
 	State.Notice.OnClientEvent:Connect(function(reason)
 		local at = workspace.CurrentCamera
@@ -97,7 +97,7 @@ function Controller.Attach(gui: ScreenGui)
 	end
 	local title = Kit.button(panel, "SMALL PRINT", 0, 0, 202, 48, Kit.YELLOW, Kit.CHARCOAL, 16, toggle)
 	local paper = Kit.plate(panel, 0, 50, 202, 93, Kit.IVORY)
-	for i = 1, 3 do
+	for i = 1, Jobs.Most do
 		lines[i] = Kit.text(paper, "", 18, 4 + (i - 1) * 28, 172, 24, 13, Kit.CHARCOAL, nil, Kit.BOLD)
 	end
 	function Controller.Draw()
@@ -106,10 +106,15 @@ function Controller.Attach(gui: ScreenGui)
 		if not panel.Visible then
 			return
 		end
-		panel.Size = UDim2.fromOffset(202, if folded then 48 else 143)
+		local high = 9 + 28 * #jobs -- as many lines as there are jobs
+		panel.Size = UDim2.fromOffset(202, if folded then 48 else 50 + high)
+		paper.Size = UDim2.fromOffset(202, high)
 		panel.Position = UDim2.new(1, -8, 0, if gui.AbsoluteSize.X < 860 then 74 else 6)
 		paper.Visible = not folded
 		title.Text = if folded then "+ SMALL PRINT" else "− SMALL PRINT"
+		for i, line in lines do
+			line.Visible = i <= #jobs
+		end
 		for i, r in jobs do
 			local status = if r.failed then "X" elseif r.have == r.need then "✓" else `{r.have}/{r.need}`
 			lines[i].Text = `{status}  {Jobs.List[r.id].title}`

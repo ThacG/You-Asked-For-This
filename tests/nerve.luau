@@ -44,6 +44,9 @@ return function(run: any, server: any)
 		end
 		count += 1
 	end
+	for _, source in { "Horn", "Rover", "Something new" } do -- whatever hits a monster, it never stops the contract
+		assert(N.hit(N.new("Bear"), 0, source) > 0, source)
+	end
 	for id in K.List do
 		assert(N.List[id], id)
 	end

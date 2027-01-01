@@ -36,6 +36,23 @@ local function blocked(layout: any, plan: any, rect: any)
 	return Grid.new(layout, copy, 2)
 end
 
+-- A shutter needs a wall on both sides, so it only comes down in a real doorway.
+Trouble.Widest = 16
+local function doorway(plan: any, rect: any): boolean
+	local along = rect.w > rect.d
+	local half, sides = math.max(rect.w, rect.d) / 2 + 1, 0
+	for _, side in { -1, 1 } do
+		local x, z = rect.x + (if along then side * half else 0), rect.z + (if along then 0 else side * half)
+		for _, wall in plan.walls do
+			if math.abs(x - wall.x) <= wall.w / 2 + 0.5 and math.abs(z - wall.z) <= wall.d / 2 + 0.5 then
+				sides += 1
+				break
+			end
+		end
+	end
+	return sides == 2
+end
+
 -- Even if every moving door shuts, no walkable cell may be cut off.
 function Trouble.gate(layout: any, plan: any, to: any): (any, any)
 	local start = { x = 0, z = 0 }
@@ -47,7 +64,7 @@ function Trouble.gate(layout: any, plan: any, to: any): (any, any)
 	local reach = Grid.search(original, start, math.huge)
 	local options = {}
 	for _, link in plan.links do
-		if link.width and plan.rooms[link.a].kind ~= "Stairs" and plan.rooms[link.b].kind ~= "Stairs" and link.x ^ 2 + link.z ^ 2 > (layout.Safe + 12) ^ 2 then
+		if link.width and link.width <= Trouble.Widest and plan.rooms[link.a].kind ~= "Stairs" and plan.rooms[link.b].kind ~= "Stairs" and link.x ^ 2 + link.z ^ 2 > (layout.Safe + 12) ^ 2 then
 			local gap = math.huge
 			local from = start
 			for _, p in path do
@@ -69,7 +86,7 @@ function Trouble.gate(layout: any, plan: any, to: any): (any, any)
 			break
 		end
 		local rect = candidate.rect
-		if not Grid.open(original, rect.x, rect.z) then
+		if not doorway(plan, rect) or not Grid.open(original, rect.x, rect.z) then
 			continue
 		end
 		local floor = blocked(layout, plan, rect)

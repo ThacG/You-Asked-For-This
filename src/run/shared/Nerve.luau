@@ -16,6 +16,8 @@ Nerve.Loss = {
 	Whale = 48,
 	Hunter = 20,
 	Flash = 16,
+	Horn = 16,
+	Rover = 38,
 	Net = 24,
 	Glove = 21,
 	Trap = 27,
@@ -102,7 +104,7 @@ function Nerve.hit(s: State, now: number, source: string, by: number?): (number,
 	if s.wake > 0 or source == s.kind.laughs then
 		return 0, 0
 	end
-	local loss = Nerve.Loss[source] * (if source == s.kind.weak then 2 else 1) * (if now < s.missed then 2 else 1)
+	local loss = (Nerve.Loss[source] or Nerve.Loss.Trip) * (if source == s.kind.weak then 2 else 1) * (if now < s.missed then 2 else 1)
 	if by then
 		if by ~= s.helper and now - s.helped <= Nerve.Help then
 			loss *= 1.2

@@ -87,7 +87,6 @@ Shop.Perks = {
 -- Shown as COMING SOON and not for sale, because nothing in the game shows or uses them yet. Take an ID out as soon as it works.
 Shop.Waiting = {
 	Compass = true, -- needs an arrow on the screen
-	SpareTool = true, -- the tools are switched off, see DepthOn in RunConfig
 	MugBoss = true, MugDuck = true, BobbleBoss = true, BobbleDuck = true, LavaLamp = true, DeskPlant = true, PosterDuck = true, PosterCalm = true, CuckooClock = true, FilingCabinet = true, -- need a model
 } :: { [string]: boolean }
 

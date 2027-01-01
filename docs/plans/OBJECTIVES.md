@@ -60,7 +60,7 @@ For every task a tool stands on the rack under the contract board while the caps
 
 **Easier now:** Find, because the detector replaces most of the guessing. Collect alone at depth 1, because four fit into one basket and one trip is enough. Escort, because a whistle replaces walking back. If they are done too quickly in play, lower their number in Difficulty by one.
 
-**Where it is:** the list with every number is `src/run/shared/Tools.luau`, together with the six tools of the depths. Who has which one is `src/run/server/Rack.luau`, what they do `RackService`, the button `ToolController`, camera and pictures `PhotoController` and `src/run/shared/Photos.luau`.
+**Where it is:** the list with every number is `src/run/shared/Tools.luau`, together with the six [tools against trouble](../GAME_RULES.md#side-jobs-trouble-and-locks). Who has which one is `src/run/server/Rack.luau`, what they do `RackService`, the button `ToolController`, camera and pictures `PhotoController` and `src/run/shared/Photos.luau`.
 
 ## Models of the tools
 
@@ -68,8 +68,8 @@ Until a model is there, each is a few plain parts of its size. A finished one go
 
 | Name | Studs | What it looks like |
 | --- | --- | --- |
-| ToolCamera | 1.3 × 1.0 × 0.9 | Chunky instant camera, ivory with a yellow stripe, big round lens, flash cube, slot for the card in front. Also the evidence camera of the depths |
-| ToolNet | 1.4 × 0.3 × 3.0 | Butterfly net flat in the hand, mint net, wooden handle with tape |
+| ToolCamera | 1.3 × 1.0 × 0.9 | Chunky instant camera, ivory with a yellow stripe, big round lens, flash cube, slot for the card in front. Also the evidence camera (`ToolFlash`) |
+| ToolNet | 1.4 × 0.3 × 3.0 | Butterfly net (not the paper jam, that is `ToolJam`) flat in the hand, mint net, wooden handle with tape |
 | ToolNetCast | 4.0 × 0.5 × 4.0 | The same net spread out, lying over what it caught |
 | ToolWhistle | 0.9 × 0.5 × 0.5 | Yellow referee whistle on a company lanyard |
 | ToolLunchbox | 1.5 × 1.0 × 0.8 | Red tin lunchbox with a handle, a dent and a name sticker |

@@ -8,7 +8,7 @@ local open = false
 local page: Frame
 local tab: TextButton
 local rows: { TextLabel } = {}
-local labels = { "Target and bonus", "Loot", "Side jobs", "Trophies", "Treasure", "CREW TOTAL" }
+local labels = { "Target and bonus", "Loot aboard", "Side jobs", "Trophies aboard", "Treasure aboard", "CREW TOTAL" }
 local keys = { "Target", "Loot", "Jobs", "Trophies", "Treasure" }
 
 function Report.Draw()
@@ -52,7 +52,7 @@ function Report.Attach(gui: ScreenGui)
 		Kit.text(page, label, 18, 26 + i * 29, 228, 26, 17, Kit.CHARCOAL)
 		rows[i] = Kit.text(page, "", 244, 26 + i * 29, 96, 26, 18, Kit.CHARCOAL, Enum.TextXAlignment.Right)
 	end
-	Kit.text(page, "This stop only • before the crew splits pay", 18, 232, 328, 24, 14, Kit.SLATE, nil, Kit.BOLD)
+	Kit.text(page, "This stop only. Goods are paid for at home.", 18, 232, 328, 24, 14, Kit.SLATE, nil, Kit.BOLD)
 	State.on({ "Phase", "DepthReport" }, Report.Draw)
 	Input.InputBegan:Connect(function(key, used)
 		if not used and base.Visible and (key.KeyCode == Enum.KeyCode.DPadLeft or key.KeyCode == Enum.KeyCode.J) then

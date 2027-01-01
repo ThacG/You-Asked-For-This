@@ -27,11 +27,10 @@ local RunConfig = {
 	LeaveTogether = 3, -- the same when the whole crew is already aboard
 	DownTime = 12, -- a downed player wakes up in their seat after this
 	ContractTime = 75,
-	DepthOn = false, -- locks, tools, small print, local loot and trouble. Off until their models have passed.
+	DepthOn = true, -- side jobs, tools against trouble, locks, trophies and trouble. How often each comes up is in Workload.
 	LockPieces = { Keycards = { 1, 2, 2, 2 }, Generators = { 1, 2, 2, 3 }, Code = { 2, 3, 3, 3 }, Weight = { 1, 2, 2, 3 }, Bait = { 1, 1, 2, 3 } } :: { [string]: { number } },
 	StartGenerator = 4,
 	ScaleUnit = 12,
-	DepthTime = 240,
 	Trouble = { Loud = 65, Gap = 3, Noise = 0.025, MaxNoise = 0.24, Open = 0.15, Stolen = 0.22, Levels = { 0.18, 0.42, 0.72 }, Last = 25, Pace = 1.07, Sight = 1.15, Beacon = 4 },
 	LockBuffer = 18,
 	MinTime = 0.8, -- all the time cuts together never leave less than this share
@@ -58,9 +57,7 @@ local RunConfig = {
 
 	-- Pay
 	ContractPay = 40,
-	TargetShare = 0.6,
-	Salvage = { Loot = 7, Treasure = 8, Trophies = 9 } :: { [string]: number },
-	Exchange = { Loot = 0.095, Treasure = 0.2, Trophies = 0.08 } :: { [string]: number },
+	TrophyShare = 0.5, -- of the value in Nerve: what a monster that was knocked out leaves behind, times the depth's reward
 	LeftBehind = 0.2, -- share of a contract's pay lost for every downed teammate left outside
 	OvertimePay = 1.25,
 	OvertimeTime = 0.85,
@@ -134,7 +131,7 @@ for name, row in Nerve.List do
 end
 
 function RunConfig.lockTime(base: number, route: number): number
-	return math.max(RunConfig.DepthTime, base + RunConfig.LockBuffer, math.ceil(route * RunConfig.FairTime) + RunConfig.LockBuffer)
+	return math.max(base + RunConfig.LockBuffer, math.ceil(route * RunConfig.FairTime) + RunConfig.LockBuffer)
 end
 
 local made: { [number]: Depth } = {}

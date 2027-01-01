@@ -2,7 +2,7 @@
 -- The tools of the task: a rack in the capsule, and what the tool does in somebody's hand. Who has which one is decided in Rack, what
 -- each is good for in shared/Tools and Objectives/Rules. The player attribute Kit says what somebody borrowed. StorageService shows it in
 -- their hand whenever nothing else is in it, otherwise it hangs from their belt. It never uses a pocket, is never sold, and is gone with
--- the contract. The six tools of the depths are in ToolService, which passes on what comes from here.
+-- the contract. The six tools against trouble are in ToolService, which passes on what comes from here.
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -63,7 +63,7 @@ local function show(unit: Rack.Unit)
 	local body = LootArt.make("Tool" .. rack.name)
 	body:PivotTo(if unit.place == "Rack" then hook(unit.id) else unit.at)
 	local prompt = Instance.new("ProximityPrompt")
-	prompt.ObjectText, prompt.ActionText = Tools.row(rack.name, true).name, "Take"
+	prompt.ObjectText, prompt.ActionText = Tools.List[rack.name].name, "Take"
 	prompt.MaxActivationDistance, prompt.HoldDuration, prompt.RequiresLineOfSight = 8, 0, false
 	prompt.Triggered:Connect(function(player)
 		if bodies[unit.id] == body then
@@ -73,6 +73,12 @@ local function show(unit: Rack.Unit)
 	prompt.Parent = body
 	body.Parent = if unit.place == "Rack" then CapsuleService.Parts().model else workspace:FindFirstChild("ContractMap") or workspace
 	bodies[unit.id] = body
+end
+
+-- Is one of the six tools out of their pocket in their hand?
+local function armed(player: Player): boolean
+	local item = StorageService.Held(player)
+	return item ~= nil and item.kind:sub(1, 4) == "Tool"
 end
 
 local function strip(list: { [Player]: BasePart }, player: Player)
@@ -90,8 +96,10 @@ local function wear(player: Player)
 		player:SetAttribute("Kit", name)
 		StorageService.Refresh(player)
 	end
-	player:SetAttribute("ToolReady", if unit then unit.tool.ready else nil)
-	player:SetAttribute("ToolUses", if unit then math.ceil(unit.tool.left) else nil)
+	if not armed(player) then -- a tool out of a cabinet is in the hand, so the button shows that one, see ToolService
+		player:SetAttribute("ToolReady", if unit then unit.tool.ready else nil)
+		player:SetAttribute("ToolUses", if unit then math.ceil(unit.tool.left) else nil)
+	end
 	player:SetAttribute("ToolOn", if unit and unit.on then true else nil)
 	ObjectiveService.Gear(player.UserId, name, unit ~= nil and unit.on)
 	local root = Body.root(player)
@@ -166,11 +174,11 @@ function RackService.Unload()
 	end
 end
 
--- While the capsule is on its way. In the depths the tools come out of cabinets instead.
+-- While the capsule is on its way.
 function RackService.Load(task: string)
 	RackService.Unload()
 	best, before = -1, 0
-	if RunConfig.DepthOn or World.dev("Depth") == "On" or World.dev("Rack") == "Off" then
+	if World.dev("Rack") == "Off" then
 		return
 	end
 	rack = Rack.new(task, math.clamp(#Players:GetPlayers(), 1, RunConfig.MaxCrew))
@@ -221,14 +229,14 @@ local function heard(player: Player, name: string)
 end
 
 local function net(player: Player, root: BasePart, aim: Vector3): boolean
-	local row, look = Tools.row("Net", true), CreatureService.Look()
+	local row, look = Tools.List.Net, CreatureService.Look()
 	local x, z = Floor.map(root.Position)
 	if not look or ObjectiveService.Id() ~= "Catch" then
 		return false
 	end
 	local range = math.sqrt((look.x - x) ^ 2 + (look.z - z) ^ 2)
 	local at = CapsuleService.Threshold:PointToWorldSpace(Vector3.new(-look.x, 0, look.z)) - CapsuleService.Threshold:PointToWorldSpace(Vector3.new(-x, 0, z))
-	if not Tools.aim("Net", range, if range > 0.1 then (at * Vector3.new(1, 0, 1)).Unit:Dot(aim) else 1, true) or not CreatureService.Sees({ x = x, z = z }) then
+	if not Tools.aim("Net", range, if range > 0.1 then (at * Vector3.new(1, 0, 1)).Unit:Dot(aim) else 1) or not CreatureService.Sees({ x = x, z = z }) then
 		return false
 	end
 	local model = CreatureService.Slow(row.hold)
@@ -266,7 +274,7 @@ end
 function RackService.Use(player: Player, yaw: any, field: any)
 	local unit, root = mine(player), Body.root(player)
 	local name = rack.name
-	if not unit or not name or not root or not World.ready(FULL, player) or type(yaw) ~= "number" or not (math.abs(yaw) <= math.pi) or not Tools.active(name, true) then
+	if not unit or not name or not root or not World.ready(FULL, player) or type(yaw) ~= "number" or not (math.abs(yaw) <= math.pi) or not Tools.active(name) then
 		return
 	end
 	local inHand = player:GetAttribute("Holding") == "Tool" .. name
@@ -280,7 +288,7 @@ function RackService.Use(player: Player, yaw: any, field: any)
 		end
 		unit.on, unit.tool.ready = not unit.on, now + Tools.List.Cover.wait
 		drape(player)
-	elseif CapsuleService.Contains(root.Position) and name ~= "Camera" or not Tools.use(unit.tool, now, true) then
+	elseif CapsuleService.Contains(root.Position) and name ~= "Camera" or not Tools.use(unit.tool, now) then
 		return
 	elseif name == "Camera" then
 		ObjectiveService.Shoot(player, aim, Photos.field(field))

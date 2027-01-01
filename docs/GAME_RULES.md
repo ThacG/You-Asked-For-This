@@ -23,6 +23,26 @@ A tool for the task stands on the rack in the capsule: a net for catching, an in
 - They are borrowed: never sold, never a find, never taken home, gone with the contract.
 - The best photograph of a contract hangs in the capsule.
 
+## Side jobs, trouble and locks
+
+Head office adds something to every contract, and more of it the harder the contract is. It is rolled from the seed. Half a point of difficulty is added for every depth after the first. Nothing of it is needed to finish a contract, except opening a lock.
+
+| Contract | Side jobs | Troubles | Target locked away | Cabinets with a tool |
+| --- | --- | --- | --- | --- |
+| EASY, under 3.5 | none or 1 (80%) | none or 1 (50%) | never | 1 |
+| FAIR, under 6.5 | 1, a second one 50% | up to 2 (80%, then 30%) | 25% | 2 |
+| HARD, under 8.5 | 2, a third one 50% | 1 to 3 (70%, then 30%) | 40% | 2 |
+| BRUTAL | 3 | 2 to 4 (70%, then 40%) | 50% | 3 |
+
+- **Side jobs:** photograph the angry monster, lead the lost intern home, fix machines, crack the safe, walk a glass parcel to its desk, find company ducks, plant the flag, nobody goes down, all aboard with a minute left, feed the monster. They stand on the small print on the right wall of the capsule and on the screen. Only what fits the place, the monster and the crew comes up, and never what the task asks for anyway.
+- **Pay:** a side job is worth 10 to 13% of the contract's pay. Doing all of them brings another 10%, if there were at least two. A contract that fails pays none.
+- **Troubles** strike one after the other: hunters are 7% faster and see 15% further, a third of the lamps fails, a shutter closes one doorway, one more monster that fits in comes along (from FAIR), the target gets a beeper that hunters hear every 4 seconds (from HARD). Time, noise, a treasure and an open crate bring them closer, catching the target or the last 25 seconds bring all that are left. A shutter never cuts anything off, never comes down on anybody, and its emergency exit opens after holding it for 3 seconds.
+- **Locks** only come when the target has to be caught, and not for what moves in a way of its own, such as the football, the train or the toy car. Keycards, generators, a code, a scale or bait: 1 to 3 pieces, by the size of the crew. The crate shows red, then yellow, then mint. The contract gets at least 18 seconds more, and never less than 1.5 times what one person needs.
+- **Tools against trouble** lie in yellow cabinets and in the machine in the capsule, which sells them for 3 to 5 of the crew's pay until the doors open. They take a pocket and are gone after the contract: evidence camera, paper jam, staple trap, motivator, party crackers, squeaky duck. The spare tool from the shop is used up when the doors open and a pocket is free.
+- **Nerve:** traps, falling things and tools wear a monster down. At zero it lies flat for 14 seconds and leaves its trophy, worth 55 to 75 times the depth's reward. The second time it is 40% of that, then nothing. One thing counts double for each monster, and about one it only laughs.
+- Loot keeps its price and its rules. Trophies go home and are sold like everything else, and have a page in the index.
+- The first old shop, a contract that only the Extras know and a map that needed four tries to build have none of this.
+
 ## Getting a crew together
 
 Every pad in the lobby has invisible walls. Whoever touches them from outside joins and is put inside, whoever is not let in stays outside. Walking or jumping out does not work: only LEAVE lets somebody go. The host picks how many are going with − and +, and who may join with three keys: anyone, friends or invite only.
@@ -271,6 +291,10 @@ The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares 
 | Time, pay, levels, speed | [RunConfig.luau](../src/run/shared/RunConfig.luau) |
 | Tasks | [Objectives](plans/OBJECTIVES.md) |
 | Tools of the tasks | [Tools.luau](../src/run/shared/Tools.luau) |
+| Side jobs, trouble, locks: how often | [Workload.luau](../src/run/shared/Workload.luau) |
+| Side jobs: what they are and pay | [Jobs.luau](../src/run/shared/Jobs.luau), [SmallPrint.luau](../src/run/server/SmallPrint.luau) |
+| Trouble and its shutter, locks | [Trouble.luau](../src/run/server/Trouble.luau), [Lock.luau](../src/run/server/Lock.luau) |
+| Nerve and trophies | [Nerve.luau](../src/run/shared/Nerve.luau) |
 | Items and all mutations | [Items.luau](../src/common/shared/Items.luau), [Mutations.luau](../src/common/shared/Mutations.luau) |
 | Shop, passes, leaderboards, settings | [Lobby system](plans/LOBBY_SYSTEM.md) |
 | What fits into which place | [Fit.luau](../src/run/shared/Fit.luau) |

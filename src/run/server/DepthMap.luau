@@ -73,6 +73,18 @@ function DepthMap.take(s: any, far: boolean?): any
 	return p
 end
 
+-- Nothing new within so many studs of these.
+function DepthMap.avoid(s: any, taken: { any }, gap: number)
+	for i = #s.free, 1, -1 do
+		for _, other in taken do
+			if (s.free[i].x - other.x) ^ 2 + (s.free[i].z - other.z) ^ 2 < gap * gap then
+				table.remove(s.free, i)
+				break
+			end
+		end
+	end
+end
+
 function DepthMap.near(s: any, x: number, z: number): any
 	local best, gap = nil, math.huge
 	if s.floor then

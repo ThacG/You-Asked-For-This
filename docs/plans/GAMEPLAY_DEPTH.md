@@ -4,7 +4,12 @@ Thac on 30 December 2026: the game is far too easy. Beyond loot and the main job
 
 **Goal:** in a contract of 4 to 6 minutes a crew always has more worth doing than time to do it. Four players split up because it pays, and meet again because it gets dangerous.
 
-**Status:** parts 1 to 6 are built and merged, but switched off for players with `DepthOn` in RunConfig until their [150 models](DEPTH_MODELS.md) have passed the gate. In Studio the Workspace attribute `DevDepth = "On"` shows them with plain boxes. `DevLock`, `DevJobs` and `DevTool` pick one of each. A code lock was opened, the target caught and the pay settled in Studio with one player. Taking a tool from a cabinet did not work in that test: letting go of the button cancelled the hold just before it counted. That is fixed and tested in the rules, a second look in Studio is still due. Its six tools share the list, the button and the remote with the [tools of the tasks](OBJECTIVES.md#tools). The screens still need a rated picture. Parts 7 and 8 are ideas.
+**Status on 1 January 2027:** parts 1 to 6 are on for everybody (`DepthOn` in RunConfig), and tested by rules on the maps of all places. Their models have not been looked at in Studio yet. The numbers that count are in [game rules](../GAME_RULES.md#side-jobs-trouble-and-locks) and differ from this first plan: fewer jobs in easy contracts, each trouble on its own, other tasks and the rack stay, and loot keeps its price.
+
+- A published game only shows them once the pack `DepthPieces` is there, so nobody ever sees plain boxes.
+- In Studio these Workspace attributes force things, all of them text: `DevDepth` Off or On. `DevJobs` Off or up to three of Evidence, Intern, Maintenance, Safe, Fragile, Inventory, Delivery, Clean, Early, Feeding. `DevTrouble` Off or a list of Hurry, Dark, Shutter, Help, Beacon, which then strike every 10 seconds. `DevLock` Off, Keycards, Generators, Code, Weight or Bait. `DevTool` Off, Flash, Jam, Trap, Glove, Crackers or Duck.
+- Names: the evidence camera is `ToolFlash` and the paper jam `ToolJam`. `ToolCamera` and `ToolNet` are the instant camera and the butterfly net from the [rack](OBJECTIVES.md#tools).
+- The screens still need a rated picture. Parts 7 and 8 are ideas.
 
 ## A contract from start to end
 

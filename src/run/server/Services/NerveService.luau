@@ -70,7 +70,7 @@ function Service.Hit(a: any, now: number, source: string?, player: Player?): boo
 		a.model:SetAttribute("Aim", nil)
 		local p = DepthMap.near(ctx.sites, m.x, m.z)
 		if p and pay > 0 then
-			Storage.Spawn("Trophy" .. a.name, math.round(pay * Config.depth(ctx.sheet.depth).reward), ctx.map.place(Vector3.new(p.x, 0.8, p.z)))
+			Storage.Spawn("Trophy" .. a.name, math.max(1, math.round(pay * Config.TrophyShare * Config.depth(ctx.sheet.depth).reward)), ctx.map.place(Vector3.new(p.x, 0.8, p.z)))
 			World.tell("Trophy", s.kind.trophy.name)
 		end
 		return false

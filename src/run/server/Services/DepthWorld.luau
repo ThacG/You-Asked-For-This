@@ -7,6 +7,7 @@ local Run = game:GetService("ReplicatedStorage").Run
 local Config = require(Run.RunConfig)
 local Pieces = require(Run.DepthPieces)
 local State = require(script.Parent.StateService)
+local Workload = require(Run.Workload)
 local Access = require(script.Parent.Parent.DepthAccess)
 local World = {}
 World.Phase = function(): string?
@@ -21,15 +22,24 @@ function World.dev(name: string): string?
 	return if type(value) == "string" then value else nil
 end
 
+-- In Studio the Workspace attribute DevDepth says "Off" or "On". Players never see it without its models.
+function World.on(): boolean
+	local wish = World.dev("Depth")
+	return wish == "On" or wish ~= "Off" and Config.DepthOn and (RunService:IsStudio() or Pieces.model("ToolCabinet") ~= nil)
+end
+
+-- Nothing without a floor plan, as in the first shop, and nothing when a map could not be built otherwise, see RunDirector.
 function World.new(map: any, sheet: any)
-	-- Off for players until its models have passed. In Studio the Workspace attribute DevDepth = "On" shows it.
-	if not (Config.DepthOn or World.dev("Depth") == "On") then
+	if not World.on() or not map.calm or not map.plan or sheet.bare then
 		return nil
 	end
+	local level = Workload.level(sheet.hard, sheet.depth)
 	return {
 		map = map,
 		sheet = sheet,
 		sites = DepthMap.new(map.layout, map.plan, map.loot, sheet.seed),
+		level = level,
+		load = Workload.plan(level, sheet.seed),
 		crew = math.clamp(#Players:GetPlayers(), 1, 4),
 		open = false,
 		live = true,

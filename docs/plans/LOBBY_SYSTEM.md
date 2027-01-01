@@ -230,7 +230,7 @@ The server sets every value. These places have to read it. Lines are from 31 Dec
 | `PerkTorch`, `EquipTorch` | `MoodController.luau` drawHeadlamps(): `light.Range`, `light.Color` | `58 * PerkTorch` and the item's colour, set in the loop, not only when it is made |
 | `PerkWake`, `BagWakeCall` | `RunDirector.luau` down(): `RunConfig.DownTime` | `if Perks.use(player, "WakeCall") then 4 else DownTime * PerkWake`, only while a contract is open |
 | `PerkHands` | `Ledger.luau` pocket() and move(), `StorageService.luau` Select() and Lose(), `HudController.luau` (LEFT, the row of bays, the wheel), `ShelfController.luau` (POCKETS, crate) | slots per player, `RunConfig.HandSlots + PerkHands`. Give the ledger a `hands: { [who]: number }` |
-| `BagSpareTool` | `ToolService.Load` | for sale only once DepthOn is on. `if Perks.use(p, "SpareTool") then give(p, ...)` |
+| `BagSpareTool` | `ToolService.Open` | as the doors open, if a pocket is free |
 | Biscuit | nothing | done in Perks: heals 45 when health falls below 35 |
 | `CabinGlow` | `CapsuleService.luau` room(): the two `Lamp` parts and their SurfaceLight | colour of the item, also when the attribute changes |
 | `CabinDesk`, `CabinWall`, `EquipMug` | `CapsuleService.luau` dress(), lobby | need models first, see `Shop.Waiting` |

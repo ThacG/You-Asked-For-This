@@ -1,7 +1,9 @@
 --!strict
--- Every tool there is, and the rules they share: how often, how far, how long to wait. Order holds the six tools of the depths, which
+-- Every tool there is, and the rules they share: how often, how far, how long to wait. Order holds the six tools against trouble, which
 -- come out of cabinets and lie in a pocket. For names the tool of each task. It stands on the rack in the capsule, is only borrowed,
 -- and hangs from the belt while the hand holds something else. Who has which one right now is in Rack on the server.
+-- The two groups share no name: the paper jam is Jam and the butterfly net is Net, the evidence camera is Flash and the instant camera
+-- is Camera. Their models are found by DepthPieces and LootArt.
 local Tools = {}
 
 export type Row = {
@@ -14,15 +16,17 @@ export type Row = {
 }
 export type Tool = { name: string, left: number, ready: number }
 
-Tools.Order = { "Camera", "Net", "Trap", "Glove", "Crackers", "Duck" }
+Tools.Order = { "Flash", "Jam", "Trap", "Glove", "Crackers", "Duck" }
 Tools.List = {
-	Camera = { name = "Evidence camera", uses = 0, wait = 10, price = 5, reach = 32, hold = 2.2, source = "Flash", size = Vector3.new(1.3, 1, 0.9), color = "EFE6D2" },
-	Net = { name = "Paper jam", uses = 2, wait = 1.5, price = 4, reach = 46, hold = 4, source = "Net", size = Vector3.new(1.4, 0.3, 3), color = "65F5BE" },
+	Flash = { name = "Evidence camera", uses = 0, wait = 10, price = 5, reach = 32, hold = 2.2, source = "Flash", size = Vector3.new(1.3, 1, 0.9), color = "EFE6D2" },
+	Jam = { name = "Paper jam", uses = 2, wait = 1.5, price = 4, reach = 46, hold = 4, source = "Net", color = "65F5BE" },
 	Trap = { name = "Staple trap", uses = 2, wait = 1, price = 4, reach = 4, hold = 5, source = "Trap" },
 	Glove = { name = "Motivator", uses = 3, wait = 1.8, price = 5, reach = 10, hold = 1.2, source = "Glove" },
 	Crackers = { name = "Party crackers", uses = 2, wait = 2, price = 4, reach = 14, hold = 1, source = "Crackers" },
 	Duck = { name = "Squeaky duck", uses = 2, wait = 2, price = 3, reach = 38, hold = 10, source = "Duck" },
 	-- Of the tasks. What has no wait works by itself as long as it is yours.
+	Camera = { name = "Instant camera", uses = 0, wait = 1.5, price = 0, reach = 22, hold = 0, source = "Photo", tip = "Point it and take the picture", pair = true, size = Vector3.new(1.3, 1, 0.9), color = "EFE6D2" },
+	Net = { name = "Butterfly net", uses = 0, wait = 9, price = 0, reach = 20, hold = 2.5, source = "Slow", tip = "Slows it down for a moment", pair = true, size = Vector3.new(1.4, 0.3, 3), color = "65F5BE" },
 	Whistle = { name = "Staff whistle", uses = 0, wait = 6, price = 0, reach = 60, hold = 0, source = "Whistle", tip = "Calls it back to you", size = Vector3.new(0.9, 0.5, 0.5), color = "FFCA38" },
 	Horn = { name = "Air horn", uses = 3, wait = 3, price = 0, reach = 30, hold = 1.5, source = "Horn", tip = "Point it at a monster", pair = true, size = Vector3.new(0.7, 1.5, 0.7), color = "C92F2F" },
 	Cover = { name = "Parcel cosy", uses = 25, wait = 0.4, price = 0, reach = 0, hold = 0, source = "Cover", tip = "Keeps a parcel quiet", pair = true, size = Vector3.new(1.3, 0.6, 1.1), color = "398AFF" },
@@ -41,49 +45,40 @@ Tools.For = {
 	Catch = "Net", Photo = "Camera", Escort = "Whistle", Feed = "Lunchbox", Collect = "Basket", Assemble = "Wrench", Deliver = "Cover", Guard = "Horn",
 	Wake = "Key", Find = "Detector", Pinata = "Stick", Rainbow = "Prism",
 } :: { [string]: string }
--- The two that the depths have too are other models of the same thing when they are borrowed.
-local BORROWED = {
-	Camera = { name = "Instant camera", uses = 0, wait = 1.5, price = 0, reach = 22, hold = 0, source = "Photo", tip = "Point it and take the picture", pair = true },
-	Net = { name = "Butterfly net", uses = 0, wait = 9, price = 0, reach = 20, hold = 2.5, source = "Slow", tip = "Slows it down for a moment", pair = true },
-} :: { [string]: Row }
 
 Tools.Back = 20 -- seconds until a lost one is on the rack again
 Tools.Slow = 0.45 -- how fast something in the net still is
 Tools.Blow = 26 -- studs an air horn drives a monster back
 Tools.HornNoise, Tools.WhistleNoise = 60, 45
 
--- borrowed: from the rack.
-function Tools.row(name: string, borrowed: boolean?): Row
-	return if borrowed then BORROWED[name] or Tools.List[name] else Tools.List[name]
-end
-
 -- Does it do something when you press the button?
-function Tools.active(name: string, borrowed: boolean?): boolean
-	local source = Tools.row(name, borrowed).source
+function Tools.active(name: string): boolean
+	local source = Tools.List[name].source
 	return not (source == "Room" or source == "Quick" or source == "Signal" or source == "Bonk" or source == "Glow")
 end
 
 function Tools.many(name: string, crew: number): number
-	return if Tools.row(name, true).pair and crew >= 3 then 2 else 1
+	return if Tools.List[name].pair and crew >= 3 then 2 else 1
 end
 
-function Tools.cabinets(seed: number, force: string?): { string }
+-- What lies in the cabinets of a contract. count: how many of them there are, see Workload.
+function Tools.cabinets(seed: number, count: number, force: string?): { string }
 	local rng = Random.new(seed + 91)
 	local list = table.clone(Tools.Order)
 	rng:Shuffle(list)
 	local picks = {}
-	for i = 1, rng:NextInteger(2, 3) do
+	for i = 1, count do
 		table.insert(picks, if force and table.find(Tools.Order, force) then force else list[i])
 	end
 	return picks
 end
 
-function Tools.new(name: string, borrowed: boolean?): Tool
-	return { name = name, left = Tools.row(name, borrowed).uses, ready = 0 }
+function Tools.new(name: string): Tool
+	return { name = name, left = Tools.List[name].uses, ready = 0 }
 end
 
-function Tools.use(tool: Tool, now: number, borrowed: boolean?): boolean
-	local row = Tools.row(tool.name, borrowed)
+function Tools.use(tool: Tool, now: number): boolean
+	local row = Tools.List[tool.name]
 	if now < tool.ready or (row.uses > 0 and tool.left <= 0) then
 		return false
 	end
@@ -94,9 +89,9 @@ function Tools.use(tool: Tool, now: number, borrowed: boolean?): boolean
 	return true
 end
 
-function Tools.aim(name: string, range: number, dot: number, borrowed: boolean?): boolean
-	return range <= Tools.row(name, borrowed).reach
-		and (name == "Crackers" or name == "Trap" or range < 1 or dot >= (if name == "Net" and not borrowed then 0.99 elseif name == "Net" then 0.9 elseif name == "Camera" then 0.66 else 0.45))
+function Tools.aim(name: string, range: number, dot: number): boolean
+	return range <= Tools.List[name].reach
+		and (name == "Crackers" or name == "Trap" or range < 1 or dot >= (if name == "Jam" then 0.99 elseif name == "Net" then 0.9 elseif name == "Flash" then 0.66 else 0.45))
 end
 
 -- How strongly the detector answers, 0 to 1, in steps: nothing at the end of its reach and everything right beside it.

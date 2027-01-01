@@ -395,7 +395,7 @@ function ObjectiveService.Plan(map: any, sheet: any)
 	if wanted and Objectives.List[wanted] then
 		sheet.task = wanted
 	end
-	if not map.calm or not map.plan or RunConfig.DepthOn or World.dev("Depth") == "On" then -- the first shop has no floor plan, and a lock is a task of its own
+	if not map.calm or not map.plan then -- the first shop has no floor plan
 		sheet.task = "Catch"
 	end
 	sheet.task = sheet.task or "Catch"
