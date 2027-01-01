@@ -83,9 +83,10 @@ function Field.boxes(kind: string, x: number, z: number, angle: number): { Box }
 	local sin, cos = math.sin(angle), math.cos(angle)
 	local straight = math.abs(sin * cos) < 0.01
 	local list: { Box } = {}
-	for _, solid in if row.block then { row.block } else row.solids or { { 0, row.h / 2, 0, row.w, row.h, row.d } } do
+	local overhead = Field.Overhead + (if row.floor then 5 else 0) -- whoever stands on a raised floor is higher up
+	for i, solid in if row.block then { row.block } else row.solids or { { 0, row.h / 2, 0, row.w, row.h, row.d } } do
 		local sx, sy, sz, w, h, d = solid[1], solid[2], solid[3], solid[4], solid[5], solid[6]
-		if sy - h / 2 >= Field.Overhead or sy + h / 2 < 0.3 then -- and a floor is there to be walked on
+		if sy - h / 2 >= overhead or sy + h / 2 < 0.3 or (row.floor and table.find(row.floor, i)) then -- and a floor is there to be walked on
 			continue
 		end
 		local across, along = if straight then 1 else math.max(1, math.ceil(w / 5)), if straight then 1 else math.max(1, math.ceil(d / 5))

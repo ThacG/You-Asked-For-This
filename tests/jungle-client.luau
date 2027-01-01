@@ -87,6 +87,23 @@ return function(_: any, theatre: any): string
 
 		-- The client, on a phone that draws 30 frames a second.
 		local none = function() end
+		local drawn: { [string]: any } = {}
+		-- A plant as the server builds it, a flock, and the arm of the sloth.
+		local bed = here.make("Model", "SnapPlant", folder)
+		local foot = CF.new(20, 0, 110)
+		local mouth, jaw = here.make("Part", "Hook", bed), here.make("Part", "SnapJawTop", bed)
+		mouth.CFrame = foot * CF.new(0, 1, 0)
+		local hinge = foot * CF.new(0, 4.9, -3.1)
+		jaw.CFrame = hinge * CF.Angles(Jungle.Open, 0, 0) * CF.new(0, 1, 3)
+		here.tag(mouth, "JunglePlant")
+		local perch = here.make("Part", "Flock", folder)
+		perch.CFrame = CF.new(-20, 0.5, 110)
+		here.tag(perch, "JungleFlock")
+		local arm = here.make("Part", "BreakSlothArm", folder)
+		local shoulder = CF.new(30, 2.45, 110)
+		arm.CFrame = shoulder * CF.new(0, 0, 1)
+		arm:SetAttribute("Joint", shoulder)
+		here.tag(arm, "JungleLimb")
 		for name, value in {
 			Fx = { Step = none, Splash = none, Feathers = none }, Sfx = { at = none, play = none, share = function()
 				return 1
@@ -97,7 +114,11 @@ return function(_: any, theatre: any): string
 				return false
 			end, plain = function()
 				return here.make("Part", "Art")
-			end, burst = none, puffs = none },
+			end, burst = none, puffs = none, drop = none, make = function(name)
+				return { name = name, pieces = {} }
+			end, put = function(item, at)
+				drawn[item.name or "Wing"] = at
+			end },
 		} :: { [string]: any } do
 			here.stand(`{if name == "Ui" then "src/lobby/client/" else client}{name}.luau`, value)
 		end
@@ -163,6 +184,14 @@ return function(_: any, theatre: any): string
 		local function press()
 			here.services.UserInputService.JumpRequest:Fire()
 		end
+		local way = (jaw.CFrame.Position - hinge.Position)
+		check(say("a waiting plant is open, and turns in its hinge"), math.abs(way.Magnitude - math.sqrt(10)) < 0.01 and way.Y > 2 and way.Z > 0)
+		mouth:SetAttribute("State", "Hold")
+		pass(1)
+		way = jaw.CFrame.Position - hinge.Position
+		check(say("and shuts around somebody"), math.abs(way.Magnitude - math.sqrt(10)) < 0.01 and way.Y < 2.4)
+		check(say("parrots stand on the ground and wear their wings"), drawn.Parrot and math.abs((drawn.Parrot * V.new(0, 0.5, 0.1)).Y) < 0.05 and drawn.Wing and math.abs(drawn.Wing.Position.Y - 0.6) < 0.5)
+		check(say("the arm of the sloth hangs down until somebody has waited"), arm.CFrame.Position.Y < shoulder.Position.Y - 0.5)
 		press()
 		check(say("no vine, no swing"), humanoid.PlatformStand == false)
 		root.CFrame = CF.new(0, 3, 128)

@@ -4,7 +4,7 @@
 
 A model says: size, solid boxes as [x, y, z, w, d, h, tilt around X, tilt around Y] in Blender axes (front -Y, up +Z, degrees, tilts are optional), weight, material, colour, hides.
 moving: parts of their own, as name, at and turn around Z.
-A model people can walk into has a block as well: the one box the planner sees. square: it only ever stands in quarter turns.
+A model people can walk into has a block as well: the one box the planner sees. square: it only ever stands in quarter turns. floor: the numbers of the boxes somebody walks on.
 """
 import glob, json, os, sys
 
@@ -13,7 +13,9 @@ PLACES = ("desert", "beach", "farm", "graveyard", "forest", "museum", "castle", 
 TOWN = os.path.join(here, "blender", "city", "town.json")
 HOMES = ("Diner", "LaunderetteHouse")                       # people walk in, so the planner has to see their walls
 NAMES = {"farm": {"StoneWell": "FarmWell"}, "arctic": {"IronBrazier": "SnowBrazier"}, "volcano": {"StoneHead": "TickleHead"}, "moon": {"CrystalCluster": "MoonCrystals"}, "airport": {"LuggagePile": "TerminalBags"}, "jungle": {"FallenTrunk": "GorgeTrunk"}}  # other places have those names, and pieces are found by name. stage.py uses this too
-SQUARE = ("RedBarn",)
+SQUARE = ("RedBarn", "SlothTemple")
+BLOCKS = {"KapokTree": [0, 0, 15, 15, 15, 30]}             # its roots reach further, but they are low and everybody jumps over them. See Open/Vale
+FLOORS = {"SlothTemple": (7.4, 10.5)}                       # buildings with a raised floor: boxes that come closer to the middle than this and end below that are walked on
 
 
 def town(name, row):
@@ -47,9 +49,13 @@ for name in sorted(rows):
     # Tilted ones have two angles more. Around X they turn the same way in both, around Blender's Y the other way.
     solids = ", ".join("{ %s }" % ", ".join(number(v) for v in (x, z, -y, sw, sh, sd, *([tilt[0], -(tilt + [0])[1]] if tilt else []))) for x, y, z, sw, sd, sh, *tilt in row.get("solid", []))
     more = ""
+    row = {**({"block": BLOCKS[name]} if name in BLOCKS else {}), **row}
     if "block" in row:                                      # one box for the planner, when people can walk into the model
         x, y, z, sw, sd, sh = row["block"]
         more = ", block = { %s }" % ", ".join(number(v) for v in (x, z, -y, sw, sh, sd))
+    if name in FLOORS:                                      # which of the boxes, counted from 1
+        near, high = FLOORS[name]
+        more += ", floor = { %s }" % ", ".join(str(i + 1) for i, s in enumerate(row["solid"]) if abs(s[0]) - s[3] / 2 < near and s[2] + s[5] / 2 < high)
     if row.get("square"):
         more += ", square = true"
     if "moving" in row:                                     # parts that clients turn: where they sit, and which way they look

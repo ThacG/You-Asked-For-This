@@ -11,6 +11,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
 local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
+local Furniture = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Furniture"))
 local Fx = require(Client:WaitForChild("Fx"))
 local Jungle = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Jungle"))
 local Poses = require(Client:WaitForChild("Poses"))
@@ -23,6 +24,7 @@ local LEAF, GLOW, DUST = Color3.fromHex("4E8A3C"), Color3.fromHex("9BE26A"), Col
 local BIRDS = 4 -- in a flock
 local COLORS = { Color3.fromHex("E5483B"), Color3.fromHex("2F8FE0"), Color3.fromHex("F2C230"), Color3.fromHex("3FB55A") }
 local BELOW = 1.7 -- the middle of the body hangs this far under the hands
+local JAW = CFrame.new(0, Jungle.Hinge.y - 1, Jungle.Hinge.z) -- from the hook of a plant, which is one stud over its foot
 local AGAIN = 0.15 -- seconds without a jump until the next one counts as a new press
 
 local HANG = { -- both arms up, legs together and a little behind
@@ -37,6 +39,7 @@ type Rope = { hook: BasePart, vine: Jungle.Vine, art: Props.Prop?, line: Part?, 
 type Jaw = { part: BasePart, at: CFrame, top: boolean }
 type Plant = { hook: BasePart, jaws: { Jaw }, state: string, since: number, angle: number }
 type Flock = { hook: BasePart, birds: { { body: Props.Prop, wings: { Props.Prop }, at: Vector3, turn: number, phase: number } }, up: number?, hidden: boolean }
+type Limb = { joint: CFrame, at: CFrame } -- a wing or an arm of a find, and where it sits on its shoulder
 type Stone = { part: BasePart, home: CFrame, parts: { { part: BasePart, at: CFrame } }, dust: number, began: boolean, over: boolean }
 
 local me = Players.LocalPlayer
@@ -50,6 +53,8 @@ local plants: { [Instance]: Plant } = {}
 local flocks: { [Instance]: Flock } = {}
 local flows: { { layer: Texture, speed: number, side: boolean } } = {}
 local stone: Stone?
+local limbs: { [BasePart]: Limb } = {}
+local waited, chatter = 0, -99 -- how long somebody has kept the sloth company, 0 to 1, and when the parrot last said something
 local remote: RemoteEvent?
 
 -- Your own swing. flies: what you have left of it after letting go.
@@ -324,10 +329,12 @@ local function plant(hook: Instance)
 	if not hook:IsA("BasePart") or not home or plants[hook] then
 		return
 	end
-	local one: Plant = { hook = hook, jaws = {}, state = (hook:GetAttribute("State") :: string?) or "Open", since = os.clock(), angle = -1 }
+	local one: Plant = { hook = hook, jaws = {}, state = (hook:GetAttribute("State") :: string?) or "Open", since = os.clock(), angle = Jungle.Open }
+	local hinge = hook.CFrame * JAW
 	for _, part in home:GetDescendants() do
 		if part:IsA("BasePart") and (part.Name == "SnapJawTop" or part.Name == "SnapJawLow") then
-			table.insert(one.jaws, { part = part, at = part.CFrame, top = part.Name == "SnapJawTop" })
+			local top = part.Name == "SnapJawTop"
+			table.insert(one.jaws, { part = part, at = (if top then hinge * CFrame.Angles(Jungle.Open, 0, 0) else hinge):ToObjectSpace(part.CFrame), top = top })
 		end
 	end
 	plants[hook] = one
@@ -338,7 +345,7 @@ local function plant(hook: Instance)
 			Sfx.at(hook.Position, "Bite", 0.6, 90, 1.3)
 		elseif state == "Yawn" then
 			Sfx.at(hook.Position, "SlimeBlorp", 0.6, 90, 1.2)
-			Props.burst(hook.Position + Vector3.yAxis * 2, GLOW, if Ui.calm() then 3 else 9, 4)
+			Props.burst(hook.Position + Vector3.yAxis * 4, GLOW, if Ui.calm() then 3 else 9, 4)
 		end
 	end)
 end
@@ -349,7 +356,7 @@ local function chew(t: number, dt: number)
 		if (one.hook.Position - eye).Magnitude > CLOSE then
 			continue
 		end
-		local want = -1 + math.sin(t * 1.3 + one.hook.Position.X) * 0.06
+		local want = Jungle.Open + math.sin(t * 1.3 + one.hook.Position.X) * 0.06
 		if one.state == "Hold" or one.state == "Hunter" then
 			want = -0.35 + math.sin(t * 9) * 0.08 -- it tickles
 		elseif one.state == "Chew" then
@@ -357,15 +364,14 @@ local function chew(t: number, dt: number)
 		elseif one.state == "Sleep" then
 			want = -0.05 + math.sin(t * 0.8) * 0.04
 		elseif one.state == "Yawn" then
-			want = -1.35
+			want = -1.25
 		end
 		one.angle += (want - one.angle) * (1 - math.exp(-dt * (if one.state == "Open" then 5 else 18)))
 		for _, jaw in one.jaws do
-			local hinge = one.hook.CFrame * CFrame.new(0, if jaw.top then 0.4 else 0, -3.4)
-			jaw.part.CFrame = hinge * CFrame.Angles(if jaw.top then one.angle else -one.angle * 0.12, 0, 0) * hinge:ToObjectSpace(jaw.at)
+			jaw.part.CFrame = one.hook.CFrame * JAW * CFrame.Angles(if jaw.top then one.angle else -one.angle * 0.12, 0, 0) * jaw.at
 		end
 		if hook:GetAttribute("Gold") and not Ui.calm() and (t + one.hook.Position.X) % 2.5 < dt then
-			Props.burst(one.hook.Position + Vector3.yAxis, Color3.fromHex("FFCA38"), 2, 1.5) -- something shines through its teeth
+			Props.burst((one.hook.CFrame * JAW * CFrame.new(0, 0, 6)).Position, Color3.fromHex("FFCA38"), 2, 1.5) -- something shines through its teeth
 		end
 	end
 end
@@ -384,7 +390,7 @@ local function flock(hook: Instance)
 			if Props.has(name) then
 				table.insert(wings, Props.make(name, 1, COLORS[i % #COLORS + 1]))
 			else
-				table.insert(wings, { pieces = { { part = Props.plain(Vector3.new(1.3, 0.12, 0.8), COLORS[i % #COLORS + 1]), at = CFrame.new(if name == "ParrotWingL" then -0.75 else 0.75, 0, 0) } }, scale = 1 })
+				table.insert(wings, { pieces = { { part = Props.plain(Vector3.new(1.3, 0.12, 0.8), COLORS[i % #COLORS + 1]), at = CFrame.new(if name == "ParrotWingL" then 0.75 else -0.75, 0, 0) } }, scale = 1 })
 			end
 		end
 		table.insert(one.birds, { body = Props.make("Parrot", 1, COLORS[i % #COLORS + 1]), wings = wings, at = Vector3.new(math.sin(turn), 0, math.cos(turn)) * (1.2 + i * 0.7), turn = turn * 3, phase = i * 1.7 })
@@ -409,18 +415,21 @@ local function flutter(t: number)
 		end
 		one.hidden = hide
 		for _, bird in one.birds do
-			local at, flap = one.hook.CFrame * CFrame.new(bird.at) * CFrame.Angles(0, bird.turn, 0), 0.15
-			if left > 0 then -- up and away over the trees
-				local far = since * (12 + bird.phase)
-				at = one.hook.CFrame * CFrame.new(bird.at) * CFrame.Angles(0, bird.turn, 0) * CFrame.new(math.sin(since * 3 + bird.phase) * 3, since * 13, -far) * CFrame.Angles(0.3, 0, 0)
-				flap = math.sin(t * 26 + bird.phase) * 1.1
-			elseif not Ui.calm() then
-				at *= CFrame.Angles(math.max(0, math.sin(t * 2.2 + bird.phase)) ^ 6 * -0.6, 0, 0) -- pecks now and then
+			-- Everything looks along +Z. The model sits on a branch with its tail hanging, so on the ground it leans forward over its feet.
+			local at, up = one.hook.CFrame * CFrame.new(bird.at) * CFrame.Angles(0, bird.turn, 0), left > 0
+			if up then -- away over the trees
+				at *= CFrame.new(math.sin(since * 3 + bird.phase) * 3, since * 13, since * (12 + bird.phase)) * CFrame.Angles(-0.3, 0, 0)
+			else
+				local peck = if Ui.calm() then 0 else math.max(0, math.sin(t * 2.2 + bird.phase)) ^ 6 * 0.6 -- now and then
+				at *= CFrame.new(0, -0.5, 0) * CFrame.Angles(0.25 + peck, 0, 0) * CFrame.new(0, -0.5, -0.1)
 			end
 			Props.put(bird.body, if hide then nil else at)
 			for i, wing in bird.wings do
-				local side = if i == 1 then -1 else 1
-				Props.put(wing, if hide then nil else at * CFrame.new(side * 0.35, 0.35, 0) * CFrame.Angles(0, 0, side * (flap - 0.9 * (if left > 0 then 0 else 1))))
+				local side, seat = if i == 1 then 1 else -1, (Furniture.List.Parrot.moving :: any)[i]
+				local pose = if up
+					then CFrame.Angles(0, 0, side * math.sin(t * 26 + bird.phase) * 1.1)
+					else CFrame.Angles(-0.25, 0, 0) * CFrame.Angles(0, side * 1.4, 0) * CFrame.Angles(0.6, 0, 0) -- folded along the back
+				Props.put(wing, if hide then nil else at * CFrame.new(seat[2], seat[3], seat[4]) * pose)
 			end
 		end
 	end
@@ -456,8 +465,9 @@ local function rumble(dt: number)
 		if one.dust <= 0 then
 			one.dust = 0.45
 			Sfx.at(one.home.Position, "StoneFall", 0.8, 170, 0.7)
-			for i = 1, if Ui.calm() then 1 else 3 do -- it trickles from the ceiling, and comes out of the mouth
-				Fx.Step((one.home * CFrame.new(math.sin(i * 7 + since * 9) * 6, -3, -Jungle.Seat - Jungle.Front * i / 3)).Position, 1)
+			for i = 1, if Ui.calm() then 1 else 3 do -- it trickles onto the ramp, and comes out of the mouth
+				local z = z0 + 12 - (Jungle.Front + 12) * i / 3
+				Fx.Step((one.home * CFrame.new(math.sin(i * 7 + since * 9) * 6, Jungle.ramp(v, 0, z) + 0.5 - y0, z - z0 - Jungle.Seat)).Position, 1)
 			end
 		end
 		return
@@ -566,6 +576,32 @@ local function stream(part: Instance)
 	end
 end
 
+-- The wings of the parrot with the tie and the arm of the sloth. They come and go with the stream of the map.
+local function limb(part: Instance)
+	local joint = part:GetAttribute("Joint")
+	if part:IsA("BasePart") and typeof(joint) == "CFrame" and not limbs[part] then
+		limbs[part] = { joint = joint, at = joint:ToObjectSpace(part.CFrame) }
+	end
+end
+
+local function wave(t: number)
+	local eye, calm = workspace.CurrentCamera.CFrame.Position, Ui.calm()
+	for part, one in limbs do
+		if (one.joint.Position - eye).Magnitude > CLOSE then
+			continue
+		end
+		local pose
+		if part.Name == "BreakSlothArm" then -- hangs down, and comes up the longer somebody waits
+			pose = CFrame.Angles(0.9 * (1 - math.clamp(waited, 0, 1)) + (if calm then 0 else math.sin(t * 0.7) * 0.04), 0, 0)
+		else -- a shrug, and a lot of it while it talks
+			local side = if part.Name == "TieParrotWingL" then 1 else -1
+			local talks = t - chatter < 2.5
+			pose = CFrame.Angles(0, 0, side * (if talks then 0.35 + math.sin(t * (if calm then 3 else 14)) * 0.3 else 0))
+		end
+		part.CFrame = one.joint * pose * one.at
+	end
+end
+
 -- What a find has to say, and how long somebody has kept the sloth company.
 local function talk(part: Instance)
 	local kind = part:GetAttribute("Find")
@@ -587,6 +623,7 @@ local function talk(part: Instance)
 			turn += 1
 			local now = turn
 			words.Text, gui.Enabled = says, true
+			chatter = os.clock()
 			Sfx.at(part.Position, "RabbitSqueak", 0.6, 70, 0.6)
 			task.delay(7, function()
 				if turn == now and gui.Parent then
@@ -597,6 +634,7 @@ local function talk(part: Instance)
 	end)
 	link(part:GetAttributeChangedSignal("Waited"), function()
 		local share = (part:GetAttribute("Waited") or 0) :: number
+		waited = share
 		gui.Enabled = share > 0 and share < 1
 		words.Text = "He reaches into his bag. " .. string.rep(".", math.floor(share * 10))
 	end)
@@ -604,7 +642,7 @@ end
 
 -- ---------------------------------------------------------------------------------------------------------------------------
 
-local WHAT = { JungleVine = vine, JunglePlant = plant, JungleFlock = flock, JungleStone = boulder, JungleBridge = bridge, JungleNest = nest, JungleFall = stream, Find = talk } :: { [string]: (Instance) -> () }
+local WHAT = { JungleVine = vine, JunglePlant = plant, JungleFlock = flock, JungleStone = boulder, JungleBridge = bridge, JungleNest = nest, JungleFall = stream, JungleLimb = limb, Find = talk } :: { [string]: (Instance) -> () }
 
 local function leave()
 	stand()
@@ -629,10 +667,10 @@ local function leave()
 	for _, item in made do
 		item:Destroy()
 	end
-	for _, list in { links, ropes, flocks, plants, made, flows } :: { any } do
+	for _, list in { links, ropes, flocks, plants, made, flows, limbs } :: { any } do
 		table.clear(list)
 	end
-	stone, map, remote = nil, nil, nil
+	stone, map, remote, waited, chatter = nil, nil, nil, 0, -99
 end
 
 local function enter(new: Instance)
@@ -677,6 +715,7 @@ local function enter(new: Instance)
 				stone = nil
 			end
 			plants[item] = nil
+			limbs[item :: any] = nil
 		end)
 	end
 	for _, item in new:GetDescendants() do
@@ -701,6 +740,7 @@ local function enter(new: Instance)
 		hang(t)
 		chew(t, dt)
 		flutter(t)
+		wave(t)
 		rumble(dt)
 		if not Ui.calm() then
 			for _, flow in flows do

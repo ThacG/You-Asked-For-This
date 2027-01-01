@@ -1,7 +1,7 @@
 --!strict
 -- What only the jungle has on its land: the water in the gorge, what crosses it, the ladders, the vines, the platforms in the trees, the
--- plants that snap and the stone of the temple. Stand-in shapes until their models exist, with the names the models will have. Everything
--- here is for JungleActs to work and for JungleController to move.
+-- plants that snap and the stone of the temple. Where the models have to stand comes from scripts/blender/jungle/solids.py. Without them
+-- there are a few blocks instead. Everything here is for JungleActs to work and for JungleController to move.
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -54,7 +54,7 @@ function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: an
 	pool.Transparency, pool.Reflectance = 0.25, 0.08
 	local cliff = at(v.side * (Jungle.Edge + 3), bottom, Jungle.Middle) * CFrame.Angles(0, v.side * math.pi / 2, 0)
 	show(stream, "WaterfallCliff", cliff, { { 0, 15, -2, 38, 30, 12, Color3.fromHex("7E8468") }, { -11, 32, -2, 10, 4, 12, LEAF }, { 11, 32, -2, 10, 4, 12, LEAF } })
-	local fall = block(stream, "Waterfall", Vector3.new(11, 29, 0.6), cliff * CFrame.new(0, 15, 4.6), Color3.fromHex("CDEFF0"), LOOSE)
+	local fall = block(stream, "Waterfall", Vector3.new(7.1, 28.3, 0.6), cliff * CFrame.new(-0.55, 14.15, 1), Color3.fromHex("CDEFF0"), LOOSE)
 	fall.Transparency = 0.25
 	CollectionService:AddTag(fall, "JungleFall")
 
@@ -81,9 +81,12 @@ function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: an
 	for _, one in v.crossings do
 		if one.kind == "GorgeTrunk" then
 			local row, home = Furniture.List.GorgeTrunk, folder("Trunk")
-			block(home, "Crossing", Vector3.new(one.w, 1, one.d), at(one.x, -0.25, one.z), WOOD, if ShopDress.Has("GorgeTrunk") then HIDDEN else { Material = Enum.Material.Wood })
+			local foot = at(one.x, 0.25 - Jungle.Bark, one.z)
+			for _, solid in row.solids or {} do -- its back to walk on, its flanks a step lower, and nobody gets inside
+				block(home, "Crossing", Vector3.new(solid[4], solid[5], solid[6]), foot * CFrame.new(solid[1], solid[2], solid[3]), WOOD, HIDDEN)
+			end
 			if ShopDress.Has("GorgeTrunk") then
-				ShopDress.Put(home, "GorgeTrunk", at(one.x, 0.25 - row.h, one.z))
+				ShopDress.Put(home, "GorgeTrunk", foot)
 			else
 				local trunk = block(home, "Trunk", Vector3.new(row.d, row.h - 2, row.h - 2), at(one.x, -(row.h - 2) / 2 - 0.3, one.z) * CFrame.Angles(0, math.pi / 2, 0), Color3.fromHex(row.color), LOOSE)
 				trunk.Shape, trunk.Material = Enum.PartType.Cylinder, Enum.Material.Wood
@@ -92,18 +95,31 @@ function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: an
 		end
 		local home = folder("RopeBridge")
 		local deck = block(home, "Crossing", Vector3.new(one.w, 0.5, one.d), at(one.x, 0, one.z), WOOD, HIDDEN)
-		local planks, ropes, deep = {}, {}, one.d / Jungle.Planks
+		-- Four parts of rope with four boards each. Two boards are one plank of the rules, because they break together.
+		local row, planks, ropes, sets = Furniture.List.RopeBridgePart, {}, {}, {}
+		local sides, long = folder("Ropes", home), one.d / 4
 		for i = 1, Jungle.Planks do
-			local cf, set = at(one.x, 0, one.z - one.d / 2 + (i - 0.5) * deep), folder("Plank", home)
-			show(set, "BridgePlank", cf * CFrame.new(0, 0, 0), { { 0, 0.02, 0, one.w, 0.5, deep - 0.5, WOOD } }, Vector3.new(1, 1, deep / 7))
-			table.insert(planks, set:GetChildren())
+			sets[i] = folder("Plank", home)
 		end
-		local sides = folder("Ropes", home)
 		for i = 1, 4 do
-			local long = one.d / 4
-			show(sides, "RopeBridgePart", at(one.x, -0.3, one.z - one.d / 2 + (i - 0.5) * long), {
-				{ -3.3, 3.2, 0, 0.25, 0.25, long, ROPE }, { 3.3, 3.2, 0, 0.25, 0.25, long, ROPE }, { -3.3, 1.7, 0, 0.18, 3, 0.18, ROPE }, { 3.3, 1.7, 0, 0.18, 3, 0.18, ROPE },
-			}, Vector3.new(1, 1, long / 8))
+			local foot, scale = at(one.x, 0.25 - Jungle.Tread, one.z - one.d / 2 + (i - 0.5) * long), Vector3.new(1, 1, long / row.d)
+			show(sides, "RopeBridgePart", foot, {
+				{ -3.35, 4.55, 0, 0.25, 0.25, long, ROPE }, { 3.35, 4.55, 0, 0.25, 0.25, long, ROPE }, { -3.35, 2.4, 0, 0.18, 4.3, 0.18, ROPE }, { 3.35, 2.4, 0, 0.18, 4.3, 0.18, ROPE },
+			}, scale)
+			for _, board in row.moving or {} do
+				show(sets[i * 2 - (if board[4] < 0 then 1 else 0)], "BridgePlank", foot * CFrame.new(board[2], board[3], board[4] * scale.Z), { { 0, 0.2, 0, 6.2, 0.4, 1.9, WOOD } }, scale)
+			end
+		end
+		for i, set in sets do
+			planks[i] = set:GetChildren()
+		end
+		for _, solid in row.solids or {} do -- nobody steps through the ropes
+			block(sides, "Rope", Vector3.new(solid[4], solid[5], one.d), at(one.x + solid[1], 0.25 - Jungle.Tread + solid[2], one.z), ROPE, HIDDEN)
+		end
+		for _, side in { -1, 1 } do -- what the ropes are tied to. It stays when the bridge is gone
+			for _, way in { -1, 1 } do
+				block(home, "Post", Vector3.new(0.8, 6.4, 0.8), at(one.x + side * 3.5, 1.9, one.z + way * (one.d / 2 + 0.3)), Color3.fromHex("6E5238"), { Material = Enum.Material.Wood, CanCollide = false, CanQuery = false })
+			end
 		end
 		for _, part in sides:GetChildren() do
 			table.insert(ropes, part)
@@ -162,10 +178,11 @@ function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: an
 			end
 			if n < 3 and ShopDress.Has("TreeDeck") then
 				floor.Transparency, floor.CastShadow = 1, false
-				ShopDress.Put(body, "TreeDeck", at(rect.x, y - 1, rect.z) * CFrame.Angles(0, if n == 1 then 0 else math.pi, 0), nil, true)
+				-- The gaps in its railing look along z. One belongs to the bridge, the other to the ladder and the vine.
+				ShopDress.Put(body, "TreeDeck", at(rect.x, y - Jungle.Board, rect.z) * CFrame.Angles(0, math.pi * (n - 0.5), 0), nil, true)
 			elseif n < 3 then
-				for side = -1, 1, 2 do -- a railing on two sides, open towards the vine and the ladder
-					block(body, "Rail", Vector3.new(rect.w / 2 - 2, 0.3, 0.3), at(rect.x + side * (rect.w / 4 + 1), y + 2.6, rect.z + rect.d / 2 * (if n == 1 then 1 else -1)), ROPE, LOOSE)
+				for side = -1, 1, 2 do -- a railing on two sides, open towards the vine, the ladder and the bridge
+					block(body, "Rail", Vector3.new(rect.w, 0.3, 0.3), at(rect.x, y + 2.6, rect.z + side * rect.d / 2), ROPE, LOOSE)
 				end
 			else
 				for side = -1, 1, 2 do
@@ -177,11 +194,12 @@ function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: an
 			local way = if n == 1 then -1 else 1
 			local truss = Instance.new("TrussPart")
 			truss.Name, truss.Size, truss.Anchored, truss.Color, truss.CanQuery = "Ladder", Vector3.new(2, 18, 2), true, ROPE, false
-			truss.CFrame = at(deck.x, y - 9, deck.z + way * (Jungle.Deck / 2 + 1))
+			truss.CFrame = at(deck.x + way * Jungle.Rung, y - 9, deck.z)
 			truss.Transparency = if ShopDress.Has("RopeLadder") then 1 else 0
 			truss.Parent = body
-			show(body, "RopeLadder", at(deck.x, y - 19, deck.z + way * (Jungle.Deck / 2 + 2.1)) * CFrame.Angles(0, if way == 1 then 0 else math.pi, 0), {})
-			table.insert(upper, Vector3.new(deck.x + (if n == 1 then -6 else 6), 1.1 + y - plan.height(deck.x + (if n == 1 then -6 else 6), deck.z), deck.z))
+			show(body, "RopeLadder", at(deck.x + way * (Jungle.Rung + 1.1), y - 19, deck.z) * CFrame.Angles(0, -way * math.pi / 2, 0), {})
+			local ux, uz = deck.x + way * 5, deck.z + way * 5 -- beside the trunk
+			table.insert(upper, Vector3.new(ux, 1.1 + y - plan.height(ux, uz), uz))
 		end
 		body:SetAttribute("Nest", i)
 		body.Parent = parent
@@ -199,9 +217,10 @@ function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: an
 		hook.Transparency = 1
 		home.PrimaryPart = hook
 		local purple, green = Color3.fromHex("8C4FB0"), Color3.fromHex("6FB04A")
-		show(home, "SnapPlant", cf, { { 0, 0.3, 0, 9, 0.6, 9, green }, { 0, 1, -3.6, 2, 2, 2, green } })
-		show(home, "SnapJawLow", cf * CFrame.new(0, 1, -3.4), { { 0, 0, 3.4, 6.4, 0.8, 6.8, purple } })
-		show(home, "SnapJawTop", cf * CFrame.new(0, 1.4, -3.4), { { 0, 0, 3.4, 6.4, 0.8, 6.8, purple } })
+		show(home, "SnapPlant", cf, { { 0, 0.3, 0, 9, 0.6, 9, green }, { 0, 2, 0, 2, 4, 2, green } })
+		local hinge = cf * CFrame.new(0, Jungle.Hinge.y, Jungle.Hinge.z)
+		show(home, "SnapJawLow", hinge, { { 0, -0.5, 3.4, 6.4, 0.8, 6.8, purple } })
+		show(home, "SnapJawTop", hinge * CFrame.Angles(Jungle.Open, 0, 0), { { 0, 0.5, 3.4, 6.4, 0.8, 6.8, purple } }) -- open, as somebody sees it from afar
 		hook:SetAttribute("Plant", i)
 		CollectionService:AddTag(hook, "JunglePlant")
 		home.Parent = beds
@@ -228,17 +247,21 @@ function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: an
 	end
 	stone:SetAttribute("Z", v.temple.z) -- clients work out its way from here
 	CollectionService:AddTag(stone, "JungleStone")
-	local up, bx, bz = Jungle.Ramp.up, v.temple.x + Jungle.Stand.x, v.temple.z + Jungle.Stand.z
-	block(hall, "IdolStand", Vector3.new(3.6, 4, 3.6), at(bx, up + 2, bz), STONE, if ShopDress.Has("IdolStand") then HIDDEN else { Material = Enum.Material.Sandstone })
-	show(hall, "IdolStand", at(bx, up, bz), {})
-	local plate = block(hall, "IdolPlate", Vector3.new(3, 0.3, 3), at(bx, up + 4.15, bz), Color3.fromHex("FFC933"), LOOSE)
+	local up, bx, bz = Jungle.Hall.up, v.temple.x + Jungle.Stand.x, v.temple.z + Jungle.Stand.z
+	local stand, foot = Furniture.List.IdolStand, at(bx, up, bz)
+	for _, solid in stand.solids or {} do
+		block(hall, "IdolStand", Vector3.new(solid[4], solid[5], solid[6]), foot * CFrame.new(solid[1], solid[2], solid[3]), STONE, if ShopDress.Has("IdolStand") then HIDDEN else { Material = Enum.Material.Sandstone })
+	end
+	show(hall, "IdolStand", foot, {})
+	local flat = foot * CFrame.new(0, (stand.moving :: any)[1][3], 0)
+	local plate = block(hall, "IdolPlate", Vector3.new(3.4, 0.5, 3.4), flat * CFrame.new(0, 0.25, 0), Color3.fromHex("FFC933"), LOOSE)
 	if ShopDress.Has("IdolPlate") then
 		plate.Transparency = 1
-		ShopDress.Put(plate, "IdolPlate", at(bx, up + 4, bz), nil, true)
+		ShopDress.Put(plate, "IdolPlate", flat, nil, true)
 	end
 	CollectionService:AddTag(plate, "JunglePlate")
-	for _, side in { -1, 1 } do -- fire beside the mouth and light where the idol stands
-		local lamp = block(hall, "Bulb", Vector3.one, at(v.temple.x + side * 11, up + 8, v.temple.z + 4), STONE, LOOSE)
+	for _, spot in { { -11, up + 7.5, -8 }, { 11, up + 7.5, -8 }, { 0, Jungle.Ramp.up + 11, 11 } } do -- light in both bays and over the ramp
+		local lamp = block(hall, "Bulb", Vector3.one, at(v.temple.x + spot[1], spot[2], v.temple.z + spot[3]), STONE, LOOSE)
 		lamp.Transparency = 1
 		local light = Instance.new("PointLight")
 		light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFB35C"), 26, 1.3, false, lamp
