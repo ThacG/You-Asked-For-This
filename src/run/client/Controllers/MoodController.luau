@@ -222,12 +222,12 @@ end
 
 -- What says that time is running out, in every place something of its own: a sound, how often, and how many seconds lie between.
 local CUES = {
-	School = { "CallBell", 3, 0.8 }, Hospital = { "OfferChime", 2, 1.6 }, Prison = { "StormSiren", 1, 0 }, Mansion = { "GraveBell", 3, 1.9 },
-	Station = { "StormSiren", 1, 0 }, Hotel = { "LiftBell", 3, 1.1 }, Museum = { "OfferChime", 2, 1.8 }, Backrooms = { "PhoneRing", 1, 0 },
-	Beach = { "ProblemWhistle", 3, 0.9 }, Circus = { "ProblemWhistle", 2, 1 }, Castle = { "TideHorn", 1, 0 }, Cavern = { "CallBell", 4, 0.7 },
-	Forest = { "TideHorn", 1, 0 }, Desert = { "CallBell", 4, 0.6 }, Graveyard = { "GraveBell", 4, 1.9 }, Farm = { "CallBell", 5, 0.45 },
-	City = { "StormSiren", 1, 0 }, Arctic = { "TideHorn", 1, 0 }, Candyland = { "OfferChime", 3, 1.3 }, Underwater = { "TideHorn", 1, 0 },
-	Volcano = { "StormSiren", 1, 0 }, Moon = { "StormSiren", 1, 0 }, Airport = { "OfferChime", 3, 1.1 },
+	School = { "ClosingSchool", 1, 0 }, Hospital = { "OfferChime", 2, 1.6 }, Prison = { "ClosingPrison", 1, 0 }, Mansion = { "ClosingMansion", 1, 0 },
+	Station = { "ClosingStation", 1, 0 }, Hotel = { "ClosingHotel", 1, 0 }, Museum = { "ClosingMuseum", 1, 0 }, Backrooms = { "ClosingBackrooms", 1, 0 },
+	Beach = { "ClosingBeach", 1, 0 }, Circus = { "ClosingCircus", 1, 0 }, Castle = { "ClosingCastle", 1, 0 }, Cavern = { "ClosingCavern", 1, 0 },
+	Forest = { "ClosingForest", 1, 0 }, Desert = { "ClosingDesert", 1, 0 }, Graveyard = { "ClosingGraveyard", 1, 0 }, Farm = { "ClosingFarm", 1, 0 },
+	City = { "ClosingCity", 1, 0 }, Arctic = { "ClosingArctic", 1, 0 }, Candyland = { "ClosingCandyland", 1, 0 }, Underwater = { "ClosingUnderwater", 1, 0 },
+	Volcano = { "ClosingVolcano", 1, 0 }, Moon = { "ClosingMoon", 1, 0 }, Airport = { "OfferChime", 3, 1.1 },
 	Zoo = { "ProblemWhistle", 3, 1.2 }, -- the keeper blows, until it has a signal of its own
 	Jungle = { "TideHorn", 2, 1.6 }, -- like a horn from the temple, until it has a signal of its own
 	Pool = { "ProblemWhistle", 4, 0.55 }, -- closing time, everybody out
