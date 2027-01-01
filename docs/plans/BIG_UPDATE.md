@@ -159,8 +159,8 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 2 | Bubble wrap | Done, seen in Studio |
 | 6 | Glue bottle | A puddle that holds whatever steps in: monsters, loot, colleagues |
 | 10 | Grappling stapler | Shoots a chain of paper clips. Pulls you to a wall or a ledge, and light things or colleagues to you |
-| 14 | Desk fan | Done, written with in Studio by one player, looked at on a phone. Model and sounds finished |
-| 18 | Inflatable boss | System and first four done, seen in Studio and rated. Glue bottle and paper storm play well and are being made prettier, desk fan built, shift to the end in work |
+| 14 | Desk fan | Built with its model. Stands where you put it and blows everything away: loot, smoke, small monsters, people who jump |
+| 18 | Inflatable boss | Blows itself up where you throw it. Monsters argue with it, then it bursts and pushes everything away |
 | 24 | Emergency slide | Unrolls 30 studs as a bridge, a ramp or a slide from one floor to the next |
 | 30 | Revolving doors | Two doors for two walls. In through one, out of the other, monsters too |
 | 40 | Company magnet | Pulls loot from the whole room, and every robot and suit of armour with it |
@@ -172,8 +172,8 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 3 | Overtime | Six seconds of running like mad, then four of panting |
 | 8 | Stamp of approval | A house-sized stamp falls where you look. Monsters lie flat, colleagues bounce |
 | 12 | Paper storm | Paper whirls around you, and nobody sees who is inside |
-| 16 | Swap shift | Done, played in Studio with an answer from the AI, sounds made |
-| 22 | Going up | Done: forest, jungle and underwater currents carry people and items. Forest and jungle seen in Studio, underwater not yet |
+| 16 | Swap shift | Built. You and whoever you look at trade places, monster or colleague. Never into something solid |
+| 22 | Going up | A lift shoots out of the floor under you and carries whoever stands on it |
 | 28 | Fire drill | Bells and sprinklers. Every monster around leaves the building, and the floor is wet |
 | 36 | Ctrl+Z | You are back where you were six seconds ago, with the health you had then |
 | 32 | Hundred-hit shift (anime) | You blink from monster to monster with afterimages, and all the hits land at once at the end |
