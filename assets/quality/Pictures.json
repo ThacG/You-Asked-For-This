@@ -2546,5 +2546,65 @@
    "clean": 9.5
   },
   "stamp": "ec2d634aea13"
+ },
+ "Concept_FX_Tornado_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the face of our tornado is missing, and the cloud above it is larger than an effect may be"
+  ],
+  "change": [
+   "show the face"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 8.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "ce5e5e3a8fb7"
+ },
+ "Concept_FX_DustAndAsh_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the wall is denser than particles can be around a player"
+  ],
+  "change": [
+   "show the storm from inside too"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 8.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "c1824707bbad"
+ },
+ "Concept_FX_Fire_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the breath is so wide and dense at its end that it hides what stands behind it, and the strip on the floor looks like a second danger area"
+  ],
+  "change": [
+   "thin the far end of the breath and leave the strip on the floor out"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "cdd7ae10f63f"
  }
 }

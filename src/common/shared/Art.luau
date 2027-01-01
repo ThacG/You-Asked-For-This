@@ -22,6 +22,11 @@ function Art.known(file: string, folder: string?): boolean
 	return game:GetService("RunService"):IsStudio() or Published.Pictures[key(file, folder)] ~= nil
 end
 
+-- The newer picture as soon as it is uploaded, and until then the older one in a live game.
+function Art.either(new: string, old: string): string
+	return Art.of(if Art.known(new) then new else old)
+end
+
 -- Gives a player its sound, by name without an ending. Sounds that come with Roblox are named by their whole address.
 function Art.hear(player: AudioPlayer, name: string, folder: string?)
 	if string.find(name, "://", 1, true) then
