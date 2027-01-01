@@ -417,7 +417,38 @@
   "words": "an angry man grunting",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a cartoon boss who is angry, rough and falling. Many run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "73e57a86b941",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 8.57,
+    "body": 7.83,
+    "shape": 8.13,
+    "clean": 8.13
+   },
+   "heard": "angry little grunt",
+   "good": "convincing vocal aggression",
+   "improve": "soften the clipped ending slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "73e57a86b941",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a slap 87%, not like an angry man grunting"
+   ]
+  }
  },
  "BossAngry2": {
   "kind": "sound",
@@ -497,21 +528,114 @@
   "words": "a cheerful man saying one syllable",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a cartoon boss who is pleased, brighter and rising. Many run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "5db0401f6be8",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 8.87,
+    "body": 7.87,
+    "shape": 8.53,
+    "clean": 8.53
+   },
+   "heard": "cheerful little “ya!”",
+   "good": "immediately readable enthusiasm",
+   "improve": "retain more of the boss’s gravel"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "5db0401f6be8",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 56%, not like a cheerful man saying one syllable"
+   ]
+  }
  },
  "BossMumble1": {
   "kind": "sound",
   "words": "a man mumbling one syllable",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "22be35f687a4",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 8.83,
+    "mood": 8.77,
+    "body": 8.07,
+    "shape": 8.37,
+    "clean": 8.5
+   },
+   "heard": "dismissive “meh”",
+   "good": "excellent grumpy inflection",
+   "improve": "slightly soften the vowel cutoff"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "22be35f687a4",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a pig grunting 97%, not like a man mumbling one syllable"
+   ]
+  }
  },
  "BossMumble2": {
   "kind": "sound",
   "words": "a man mumbling one syllable",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "77d3f5448d64",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 8.2,
+    "body": 7.83,
+    "shape": 8.03,
+    "clean": 8.4
+   },
+   "heard": "low questioning mutter",
+   "good": "believable closed-mouth resonance",
+   "improve": "add a little throat texture"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "77d3f5448d64",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a pig grunting 98%, not like a man mumbling one syllable"
+   ]
+  }
  },
  "BossMumble3": {
   "kind": "sound",
@@ -672,7 +796,38 @@
   "words": "a surprised man saying huh",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a cartoon boss who is startled, the voice jumps up. Many run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "07d40ba62fa5",
+   "mark": 8.8,
+   "marks": {
+    "recognise": 9.17,
+    "mood": 9.13,
+    "body": 8.23,
+    "shape": 8.93,
+    "clean": 8.77
+   },
+   "heard": "surprised “wha?”",
+   "good": "unmistakable upward pitch jump",
+   "improve": "carry through a touch more gravel"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "07d40ba62fa5",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 100%, not like a surprised man saying huh"
+   ]
+  }
  },
  "BoxClose": {
   "kind": "sound",
@@ -1832,7 +1987,38 @@
   "brief": "the graveyard closes: an old cracked church bell tolls fast and a crow caws",
   "kin": [
    "a bell ringing"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "4169bf023ce8",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.6,
+    "body": 7.5,
+    "shape": 8.0,
+    "clean": 8.0
+   },
+   "heard": "metallic church bells and crows",
+   "good": "instantly establishes location",
+   "improve": "add heavier swinging resonance and uneven cracked overtones"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "4169bf023ce8",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a gong 51%, not like a church bell tolling"
+   ]
+  }
  },
  "ClosingHospital": {
   "kind": "sound",
@@ -1859,7 +2045,38 @@
   "brief": "a haunted mansion closes: the grandfather clock whirrs and strikes fast and heavy, with a spooky organ chord",
   "kin": [
    "a bell ringing"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "864729c740d2",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.07,
+    "mood": 8.9,
+    "body": 8.27,
+    "shape": 8.17,
+    "clean": 8.1
+   },
+   "heard": "clock mechanism triggering ominous church chimes",
+   "good": "wonderfully ominous harmonic decay",
+   "improve": "extend gear whirr and distinguish organ"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "864729c740d2",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 97%, not like a grandfather clock striking"
+   ]
+  }
  },
  "ClosingMoon": {
   "kind": "sound",
@@ -1868,7 +2085,36 @@
   "brief": "the moon base closes: a spaceship red alert whoops three times, clean and electronic",
   "kin": [
    "a siren"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "b5f9ba6a8c81",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 9.17,
+    "mood": 8.53,
+    "body": 7.8,
+    "shape": 8.8,
+    "clean": 9.1
+   },
+   "heard": "three cartoon spaceship sirens",
+   "good": "clean, playful electronic sweeps",
+   "improve": "add subtle harmonic grit for danger"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "b5f9ba6a8c81",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ClosingMuseum": {
   "kind": "sound",
@@ -1887,7 +2133,36 @@
   "kin": [
    "a siren",
    "a car horn"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "aba102c7fc0a",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 7.63,
+    "mood": 8.27,
+    "body": 8.23,
+    "shape": 8.13,
+    "clean": 8.3
+   },
+   "heard": "two long industrial foghorn blasts",
+   "good": "convincing reflected tails",
+   "improve": "replace smooth brass tone with rattling electrical buzz"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "aba102c7fc0a",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ClosingSchool": {
   "kind": "sound",
@@ -5961,7 +6236,38 @@
   "words": "a small padlock clicking shut",
   "like": "ContractStamp",
   "brief": "an item is locked so it cannot be sold, a tiny brass padlock clicks shut",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "283055c0ee33",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.63,
+    "mood": 7.93,
+    "body": 7.57,
+    "shape": 8.07,
+    "clean": 8.57
+   },
+   "heard": "small metal catch clicking",
+   "good": "decisive compact closure",
+   "improve": "add a muted brass seating knock"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "283055c0ee33",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a small metal click 100%, not like a small padlock clicking shut"
+   ]
+  }
  },
  "PageFlip1": {
   "kind": "sound",
@@ -8311,7 +8617,36 @@
   "words": "a tiny click",
   "like": "ContractStamp",
   "brief": "a slider moves one step, one tiny ratchet click",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "4d679a01341c",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.87,
+    "mood": 7.87,
+    "body": 7.27,
+    "shape": 8.4,
+    "clean": 8.73
+   },
+   "heard": "tiny plastic tick",
+   "good": "unobtrusive and repeatable",
+   "improve": "introduce a faint ratchet tooth scrape"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "4d679a01341c",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "SlimeBlorp": {
   "kind": "sound",
@@ -9466,7 +9801,36 @@
   "words": "a light switch",
   "like": "ContractStamp",
   "brief": "a setting is switched off, one lower click of an old light switch",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "d74418ccc7a1",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.07,
+    "mood": 7.97,
+    "body": 8.1,
+    "shape": 8.27,
+    "clean": 8.5
+   },
+   "heard": "chunky plastic button press",
+   "good": "satisfying low mechanical impact",
+   "improve": "add a spring toggle snapping past resistance"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "d74418ccc7a1",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "SwitchOn": {
   "kind": "sound",
