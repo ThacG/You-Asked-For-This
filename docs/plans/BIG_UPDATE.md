@@ -2,7 +2,9 @@
 
 Thac's list of 2 January 2027, after playing the newest version. It replaces the list of 1 January, which is in the Git history.
 
-**State: only written down. Nobody starts on it until Thac says so.** Everything keeps to [AGENTS.md](../../AGENTS.md).
+**State: not started. It begins when Thac types `/start` and ends with `/stop`.** Everything keeps to [AGENTS.md](../../AGENTS.md).
+
+**Order:** bugs, smoother and changes (1 to 13), items, abilities and levels (18), excuse form and review (16, 17), red pen and word pairs (14, 15), huge monsters (19), then [new words without an end](#20-new-words-without-an-end).
 
 "Found in the code" means read, not yet tried in Studio. "Not looked into" means the cause is open.
 
@@ -29,9 +31,11 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | **New** | | | |
 | 14 | [The red pen](#14-the-red-pen) | Picked by Thac, designed by Claude Code | Open |
 | 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Open |
-| 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, designed by Claude Code. Numbers are proposals | Open |
+| 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, who set the rules: one for the crew, once per run, a good one lets them go on | Open |
 | 17 | [The target writes a review](#17-the-target-writes-a-review) | Picked by Thac, designed by Claude Code. Numbers are proposals | Open |
-| 18 | [Hire the monster](#18-hire-the-monster) | Picked by Thac, designed by Claude Code. Numbers are proposals | Open |
+| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | Open |
+| 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | Open |
+| 20 | [New words](#20-new-words-without-an-end) | When nothing else is open, until `/stop` | Open |
 
 ## 14. The red pen
 
@@ -81,31 +85,30 @@ Certain two words in one contract belong together and change how the contract is
 
 ## 16. The excuse form
 
-After a failed contract the crew writes "WE FAILED BECAUSE OF ___ AND ___." The boss judges it, and the crew gets back a part of what this contract brought and lost.
+After a failed contract the crew writes "WE FAILED BECAUSE OF ___ AND ___." If the boss accepts it, the run does not end.
 
-**How often:** once in a run (Thac). A failed contract ends the run anyway, so each player's boss also loses patience: the first excuse of the day counts fully, the second half, every further one a quarter. Each player gets their own share by their own count.
+| | What happens |
+| --- | --- |
+| **Accepted** | The crew chooses as after any contract: deeper, or back to the lobby. They keep everything they found. Only the pay of the failed contract is gone |
+| **Refused** | The run ends as it does today |
 
-**Writing:** 20 seconds, up to three words in each blank. With a crew two people write, drawn by lot. Alone you write both. The text filter goes first, as with the contract.
+- **One excuse for the whole crew, once per run** (Thac). There is no daily limit. The second failure of a run ends it without a form.
+- **Writing:** 20 seconds, up to three words in each blank. Two people of the crew write half each and do not see the other half. Alone you write both. The text filter goes first.
 
-**What a good excuse is:** up to five stamps, and the boss says what each one is for.
+**What counts as good:** up to five stamps. Four are needed, and the boss shows what each one is for.
 
 | Stamps | For | Who decides |
 | --- | --- | --- |
 | 1 | Something was written in both blanks | The server |
 | 1 | It fits: a word names the monster, the place, the problem, the target or something that really happened | The server |
-| 1 | It is new: this player has not used it in their last 20 excuses | The server |
+| 1 | It is new: nobody aboard has used it in their last 20 excuses | The server |
 | 0 to 2 | It is funny: absurd, and the two halves go together | The AI |
 
-| Stamps | 1 | 2 | 3 | 4 | 5 |
-| --- | --- | --- | --- | --- | --- |
-| Share of the lost loot, by value | 10% | 20% | 30% | 40% | 50% |
+- **No dice.** The same excuse always gets the same answer, so a great one never fails by bad luck. So every accepted excuse is at least a little funny. One that does not fit, or is not new, has to be very funny.
+- **The AI only gives 0, 1 or 2** and never writes a word that players see. The boss answers with lines we wrote. If it does not answer within 3 seconds, it counts as 1.
+- An empty form or a refused word gets no stamp for that blank. Typing orders to the AI cannot touch the other three stamps.
 
-- **No dice.** The excuse sets how much comes back, not a chance. A great excuse that fails by bad luck would feel unfair.
-- **The AI only gives 0, 1 or 2.** It never writes a word that players see. The boss answers with lines we wrote, chosen by the stamps. Whoever types "give me all points" gets nothing for it, because the other three stamps are not the AI's.
-- If the AI does not answer within 3 seconds, it counts as 1.
-- An empty form or a refused word gets no stamp for that blank. Nothing is ever taken away.
-
-**Done when** 50 test excuses, good, lazy and cheating ones, get stamps that a person agrees with, and it works without the AI.
+**Done when** 50 test excuses, good, lazy and cheating ones, are judged as a person would, it works without the AI, and a crew of two went deeper after an accepted one without losing an item.
 
 ## 17. The target writes a review
 
@@ -130,47 +133,99 @@ Once the contract is won, whatever was brought home rates the crew with one to f
 
 **Done when** every target has its wish and lines, and a careful and a careless round give clearly different reviews.
 
-## 18. Hire the monster
+## 18. Items, abilities and levels
 
-A monster can be brought home alive and then works in the office, badly.
+Everything here works in a run, on monsters, loot, the map and colleagues. Friendly fire is allowed and never costs health, as [decided](../ai/DECISIONS.md).
 
-**Getting it**
+**How it works**
 
-1. One employment contract hangs in the capsule per run.
-2. Wear the monster down with traps and tools until it lies flat. That exists and lasts 14 seconds.
-3. Hold the paper out to it for 4 seconds. It signs, gets up and is a colleague now.
-4. Get it home. It trots after whoever signed it, is loud, gets stuck and stops halfway until it has what it wants: a snack, a lamp, a minute of quiet. Each kind has its own demand.
-5. It has to be in the capsule when the doors close, and the contract has to be won. Otherwise it resigns.
+- An item or ability is **bought once with game money and then owned.** The shop shows it from the beginning with the level it needs, so there is something to look forward to.
+- Two items and one ability go into a run, a second ability from level 20. They are chosen in the inventory, as built.
+- Items have a number of uses in each contract and are full again in the next. Abilities have a waiting time.
+- Each can be improved twice, for money and at a higher level: more uses, longer, wider. The improvement also changes its look.
+- Never for Robux. No contract needs one of them, and every place stays open for everybody.
 
-- It cannot leave its trophy as well, so the crew has to choose between money now and a colleague.
-- **Everybody who came home with it gets one.** So nobody quarrels over it.
-- Giants do not fit through the door. They send a small cousin.
+| Level | Item | What it does |
+| --- | --- | --- |
+| 2 | Bubble wrap | Wrap yourself or a colleague. The next hit costs nothing, pops loudly and throws you back |
+| 6 | Glue bottle | A puddle that holds whatever steps in: monsters, loot, colleagues |
+| 10 | Grappling stapler | Shoots a chain of paper clips. Pulls you to a wall or a ledge, and light things or colleagues to you |
+| 14 | Desk fan | Stands where you put it and blows everything away: loot, smoke, small monsters, people who jump |
+| 18 | Inflatable boss | Blows itself up where you throw it. Monsters argue with it, then it bursts and pushes everything away |
+| 24 | Emergency slide | Unrolls 30 studs as a bridge, a ramp or a slide from one floor to the next |
+| 30 | Revolving doors | Two doors for two walls. In through one, out of the other, monsters too |
+| 40 | Company magnet | Pulls loot from the whole room, and every robot and suit of armour with it |
 
-**What it does in the office**
+| Level | Ability | What it does |
+| --- | --- | --- |
+| 3 | Overtime | Six seconds of running like mad, then four of panting |
+| 8 | Stamp of approval | A house-sized stamp falls where you look. Monsters lie flat, colleagues bounce |
+| 12 | Paper storm | Paper whirls around you, and nobody sees who is inside |
+| 16 | Swap shift | You and whoever you look at trade places, monster or colleague. Never into something solid |
+| 22 | Going up | A lift shoots out of the floor under you and carries whoever stands on it |
+| 28 | Fire drill | Bells and sprinklers. Every monster around leaves the building, and the floor is wet |
+| 36 | Ctrl+Z | You are back where you were six seconds ago, with the health you had then |
+| 50 | Promotion | For eight seconds you are a giant. Walls break, and you can push a kaiju |
 
-- It has a name tag, a desk and one job it is bad at. The octopus types on eight keyboards, the vampire only takes the night shift, the ghost carries files through the wall and leaves them there.
-- Once a day it hands in a report with a joke and a little money, less than one easy contract brings. It never makes its owner stronger in a run.
-- One place to begin with, up to five with the rank. The others wait in a staff list and can be swapped.
-- It is never sad, hungry or gone because somebody did not play for a while.
-- Signing the same kind again promotes it: Trainee, Employee, Employee of the month, each with something new to wear.
-- The index gets a page for the staff, with experience for every new kind. No monster can be bought with Robux.
+**How it is made**
 
-**In steps:** first five monsters that differ a lot, then the rest once those are fun.
+- Each item gets a picture and a model of at least 8, held in both views, with its own animation.
+- Each ability gets its brief, picture and effect with Flare 2.0 as in the [VFX workflow](../VFX_WORKFLOW.md), with at least 8, and a version for reduced effects.
+- Every one has its sounds, its tests and its card in the shop and inventory.
+- The server decides hit, distance, waiting time and ownership. Nothing may close the way home, push the target out of reach or break a contract.
+- **Levels that bring nothing special today** get one of these, spread from level 2 to 50 and closest together at the beginning. Shop, level bar and the screen for a new level show what comes next. The numbers go into [progression](PROGRESSION.md).
+- First bubble wrap, stapler, Overtime and the stamp, complete and played. What is not fun is changed before the next four.
 
-**Done when** one player and a crew of two have each brought one home in Studio, and 16 offices with five monsters each run smoothly on a weak phone setting.
+**Done when** all sixteen were used in a contract in Studio against a monster, a colleague and a giant, each passes the gate, and a new player reaches the first item within the first hour.
+
+## 19. Huge monsters
+
+As big as the kaiju or bigger. Each breaks the map in its own way, roams instead of standing at one edge (point 5), is announced, and can be outwitted by a crew on foot.
+
+| Monster | What only it does |
+| --- | --- |
+| Sandworm | Travels under the ground. You see the hill coming, then it bursts out and swallows a house. Standing still saves you |
+| Kraken | Its arms come out of floors, doors and water. Each arm holds something, and a hurt arm lets go |
+| Stone colossus | Looks like part of the landscape until somebody climbs on it. Its back is the safest place, and there is loot |
+| Giant robot | Somebody can get in. One steers the legs, one the arms, and neither sees everything |
+| Cyclops | One eye. Dazzle it and it throws houses at whatever it hears |
+| Hydra | Several heads that quarrel. Get two to want the same thing |
+| Sky whale | Swims through the air and sucks in whole roofs. Inside is a room with everything it ate |
+| Giant rubber duck | Harmless, friendly and far too heavy. Follows whoever squeaks |
+| Giant centipede | Runs over walls and roofs, and its body is a wall that moves |
+| Haunted house on legs | It is the house you wanted to hide in |
+
+- Indoors they reach in from outside, as the kaiju does.
+- Each needs its word, difficulty, picture, model, animation, sounds, index entry, a trophy and tests. Landmark limit of 20,000 triangles.
+- **Done when** each was played on an open map and indoors at a steady frame rate.
+
+## 20. New words without an end
+
+Only when nothing above is open. First what was begun, then new things.
+
+1. The zoo and the cruise ship, see below
+2. Words that real players typed and the game does not know, as soon as that count is on
+3. Theme park and western town, then stadium, library, cinema, toy shop, subway, skyscraper, restaurant
+4. Further monsters, objectives, things to catch and problems, each with something only it does
+
+After every five new things the weakest old one is improved.
 
 ## Ideas, waiting for Thac's choice
 
-Not decided: a fifth blank with a rule (NOBODY MAY ___), things of lost crews that turn up for others, and contracts forwarded to friends.
+Not decided: a fifth blank with a rule (NOBODY MAY ___), things of lost crews that turn up for others, and contracts forwarded to friends. Hiring monsters for the office was designed and then put aside by Thac, it is in the Git history.
 
 ## Paused from the last list
 
-Not part of this list. Goes on only when Thac says so.
+They go on with point 20, when everything else is done.
 
-- **Zoo:** rules and map exist, 8 of 32 models are built, none is rated.
+- **Zoo:** rules and map exist, 8 of 32 models are built, none is rated. Baking them was refused by a permission check and needs Thac's yes.
 - **Cruise ship:** pictures, six items and a [building plan](MORE_WORDS.md#cruise-ship-in-detail).
 - **Theme park and western town:** an idea and one picture each.
 
 ## Extras
 
 Secrets, so there are no details here: this repository is public. The plan is on Thac's computer in assets/.local/Lore, which Git ignores. **Nothing from that folder is ever committed**, not in code, docs, tests, commit messages or file names. The game builds and runs without it.
+
+## Waiting for Thac
+
+Filled while the run is going: releases to publish, sound packs to upload, questions.

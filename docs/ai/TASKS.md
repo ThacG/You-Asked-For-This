@@ -21,7 +21,7 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
-| 1 | The big update, 13 points from Thac's playtest of 2 January | Planned | The [list](../plans/BIG_UPDATE.md). Waits for Thac's word. |
+| 1 | The big update, 20 points from Thac's playtest and wishes of 2 January | Planned | The [list](../plans/BIG_UPDATE.md). Begins when Thac types `/start`. |
 | 1 | More places, monsters, objectives and problems | Stopped by Thac | Airport, jungle, wave 7 and swimming pool done. Zoo: 8 of 32 models built, none rated. Cruise ship: items and plan only, see [more words](../plans/MORE_WORDS.md). |
 | 1 | Sounds at 8 or more by ear | Tested | 399 of 402 pass, three are used at the limit of ten versions. |
 | 1 | New lobby concept images | Implemented | Thac chose v4A, the Boss's Desk |

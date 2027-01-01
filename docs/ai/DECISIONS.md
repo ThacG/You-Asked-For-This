@@ -4,6 +4,9 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2027-01-02 | After a failed contract the crew writes one excuse together, once per run. A good one lets the run go on and only costs the pay of that contract. Hiring monsters is put aside. | Thac |
+| 2027-01-02 | Items and abilities are bought with game money from a certain level on and work in a run. Places stay open for everybody. | Thac wants levels to unlock something that matters |
+| 2027-01-02 | `/start` runs around the clock until `/stop`, with at most 5 helpers. When the list is empty it goes on with new words. | Thac |
 | 2027-01-01 | Every key and every controller button can be changed, and the thumb buttons of a touch screen can be moved and resized. A choice that is taken swaps, so nothing ever has two jobs or none. Walking, jumping, looking and the buttons of the menus stay. | Thac asked for it on every device. Roblox owns the rest |
 | 2027-01-01 | The index has one page with a card for every map. A map they have not been to is "???", so the number of maps shows but no name. A card opens the items of its map. | Thac: the index gave all maps away |
 | 2027-01-01 | A sound gets at most 10 finished versions. Then the best one goes in with its real mark, also below 8. No sound in the game is silent. | Thac: three sounds had nearly 300 files each and went in circles |

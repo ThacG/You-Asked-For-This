@@ -14,7 +14,7 @@ Thac and Mint's original Roblox co-op game serves 1–4 players. A capsule carri
   - The last 20% of the five hours belong to rating sounds and music. scripts/codex_job.sh keeps them free. Codex rates first with scripts/quality/judge.py, Antigravity is the fallback.
   - At the usage limit, note the reset time and keep working. The stopped work may be picked up automatically after the reset, one job at a time.
   - Every quality gate and check in this file applies to delegated work too.
-- Finish the tasks Thac gave, then stop and report. Do not go on to other things from the plan, or run around the clock, unless Thac says so. Asking is fine. (Thac, 30 December 2026)
+- Finish the tasks Thac gave, then stop and report. Do not go on to other things from the plan, or run around the clock, unless Thac says so. Asking is fine. (Thac, 30 December 2026) Typing `/start` in Claude Code says so: the run then follows [the big update](docs/plans/BIG_UPDATE.md) until `/stop`, with at most 5 helpers. (Thac, 2 January 2027)
 - Work independently within scope. Reuse working systems, diagnose failures, try safe alternatives and continue independent work. Report material assumptions, evidence, blockers and the smallest manual step left. Keep docs and progress current, including tools, verified work, open tasks and next milestone.
 - Read the installed skill and relevant local guide before using any purchased tool. Discover paths at run time and confirm syntax with local help. Prefer the following tools when suitable. Explain unavailable capabilities and fallbacks. Use native Luau, UI, lighting or tweens when simpler. Greybox layouts freely during validation. Explain limitations before substituting primitive Parts for a finished custom model.
 

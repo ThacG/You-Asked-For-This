@@ -15,7 +15,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 1 January 2027, evening · Claude Code
 
-**2 January 2027: the [big update](../plans/BIG_UPDATE.md) is a new list now, from Thac's latest playtest. It is only written down. Do not start on it until Thac says so.** The task numbers further down belong to the old list. Thac's screenshots show the newest run being played, but Thac has not said that all three files are published, and the servers were not restarted. One change to the extras is built after those files and needs a new Capsule Run file.
+**2 January 2027: the [big update](../plans/BIG_UPDATE.md) is a new list now, from Thac's latest playtest. It has 20 points and has not been started. It begins when Thac types `/start` and ends with `/stop`. The line at its top says whether it is running.** The task numbers further down belong to the old list. Thac's screenshots show the newest run being played, but Thac has not said that all three files are published, and the servers were not restarted. One change to the extras is built after those files and needs a new Capsule Run file.
 
 **The big update is online since 20:39**: Tutorial (place 124443130075415, one player per server), Capsule Run version 12, Lobby version 20, with the sound packs 9, 10 and 11. It contains the airport, the jungle, the swimming pool and wave 7. The trips between the three places and two real players are untested until Thac has played.
 
