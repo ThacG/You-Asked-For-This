@@ -2803,5 +2803,39 @@
    "clean": 8.0
   },
   "stamp": "b519243a191e"
+ },
+ "Concept_Monsters8_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "The new colleague is a blue monster and not a blocky beginner, so its name has to come from the overall and the upside-down map"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "b65a6f5d658c"
+ },
+ "Concept_Targets6_A.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The trophy's legs are small, so its run has to be read from the whole cup"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "3a8cb891fae7"
  }
 }
