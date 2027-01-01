@@ -51,7 +51,7 @@ type Thing = { part: BasePart, x: number, z: number, high: number, name: string,
 type Sign = { text: string, color: string, part: BasePart?, root: BasePart? }
 type Live = {
 	map: any, sheet: any, chapter: Chapters.Chapter, state: Story.State, folder: Instance, floor: Grid.Floor?, play: any, take: number, opened: number?, last: number, noise: number,
-	hands: { [number]: Thing }, later: { { at: number, act: () -> () } }, pressed: { [number]: number }, spot: { x: number, z: number }?, signs: { [number]: Sign }, home: boolean, hid: boolean, over: boolean, showing: boolean, wiped: boolean,
+	hands: { [number]: Thing }, later: { { at: number, act: () -> () } }, pressed: { [number]: number }, spot: { x: number, z: number }?, signs: { [number]: Sign }, torches: { [number]: { off: any } }, home: boolean, hid: boolean, over: boolean, showing: boolean, wiped: boolean,
 }
 local live: Live? = nil
 local getRun: () -> any = function()
@@ -125,7 +125,7 @@ function StoryService.Wages(state: Story.State, id: number): (number, number, an
 	end
 	local worth = Story.worth(state, id, chapter.minutes, chapter.checks)
 	local full = RunConfig.ContractPay * math.max(Difficulty.Least, 2 ^ ((chapter.hard - Difficulty.Middle) / Difficulty.Double))
-	return math.floor(full * worth + 0.5), math.floor(Levels.contract(chapter.hard, 1, true) * worth + 0.5), Story.report(state, id)
+	return math.floor(full * worth * (chapter.bonus or 1) + 0.5), math.floor(Levels.contract(chapter.hard, 1, true) * worth + 0.5), Story.report(state, id)
 end
 
 -- Somebody came aboard. Whoever has finished this chapter before gets less for it.
@@ -276,6 +276,22 @@ local function may(now: Live, take: number, player: Player, at: Vector3): boolea
 	return true
 end
 
+-- The torches of everybody, out or back to what they were.
+local function torches(now: Live, on: boolean)
+	for _, player in crew() do
+		local was = now.torches[player.UserId]
+		if not on and was == nil then
+			now.torches[player.UserId] = { off = player:GetAttribute("TorchOff") }
+			player:SetAttribute("TorchOff", true)
+		elseif on and was then
+			player:SetAttribute("TorchOff", was.off)
+		end
+	end
+	if on then
+		table.clear(now.torches)
+	end
+end
+
 local function stage(now: Live): any
 	local take, self = now.take, {} :: any
 	local function gone(): boolean -- a chapter that was cleared away can do nothing any more
@@ -346,6 +362,12 @@ local function stage(now: Live): any
 		end
 	end
 
+	function self.torches(on: boolean) -- out for a moment in which nobody is supposed to see anything, and then as they were. Everybody can still switch theirs on
+		if not gone() then
+			torches(now, on)
+		end
+	end
+
 	-- Things. Everything stands still, and nobody bumps into it unless solid is given
 	function self.block(name: string, size: Vector3, x: number, z: number, high: number, color: string, props: { [string]: any }?): BasePart
 		local part = Instance.new("Part")
@@ -409,9 +431,10 @@ local function stage(now: Live): any
 			end
 		end
 	end
-	function self.light(on: BasePart, color: string, range: number)
+	function self.light(on: BasePart, color: string, range: number): PointLight
 		local light = Instance.new("PointLight")
 		light.Color, light.Range, light.Shadows, light.Parent = Color3.fromHex(color), range, false, on
+		return light
 	end
 	function self.hum(on: BasePart, sound: string?, loud: number?, far: number?) -- it sounds for as long as it is there, or until it is told to stop
 		CollectionService:RemoveTag(on, "Humming")
@@ -428,8 +451,9 @@ local function stage(now: Live): any
 			now.map.air, now.map.refuge = rule, refuge
 		end
 	end
-	-- needs: an attribute of a player, such as Carrying. Only who has it gets to see the prompt, see PromptController.
-	function self.prompt(on: BasePart, object: string, action: string, hold: number, act: (number) -> (), needs: string?): any
+	-- needs: an attribute of a player, such as Carrying. Only who has it gets to see the prompt, and with a value only who has exactly that. With a minus
+	-- in front only who does not have it. See PromptController.
+	function self.prompt(on: BasePart, object: string, action: string, hold: number, act: (number) -> (), needs: string?, value: string?): any
 		local item = Instance.new("ProximityPrompt")
 		item.ObjectText, item.ActionText, item.HoldDuration, item.MaxActivationDistance, item.RequiresLineOfSight = object, action, hold, REACH, false
 		item.Triggered:Connect(function(player: Player)
@@ -446,6 +470,10 @@ local function stage(now: Live): any
 		end
 		if needs then
 			item:SetAttribute("Needs", needs)
+			item:SetAttribute("NeedsValue", value)
+			item:GetPropertyChangedSignal("Enabled"):Connect(function() -- every device has an Enabled of its own, so it is told what this one is
+				item:SetAttribute("On", item.Enabled)
+			end)
 			CollectionService:AddTag(item, "NeedsPrompt")
 		end
 		item.Parent = low
@@ -668,6 +696,7 @@ local function begin(now: Live)
 	now.folder:ClearAllChildren()
 	table.clear(now.later)
 	table.clear(now.signs)
+	torches(now, true)
 	now.wiped = false
 	plain(now)
 	CreatureService.Crumble(function()
@@ -722,7 +751,7 @@ function StoryService.Load(map: any, sheet: any, prey: Model?)
 	end
 	live = {
 		map = map, sheet = sheet, chapter = chapter, state = state, folder = folder, floor = nil, play = nil, take = 0, opened = nil, last = 0, noise = math.huge,
-		hands = {}, later = {}, pressed = {}, spot = nil, signs = {}, home = false, hid = false, over = false, showing = false, wiped = false,
+		hands = {}, later = {}, pressed = {}, spot = nil, signs = {}, torches = {}, home = false, hid = false, over = false, showing = false, wiped = false,
 	}
 end
 
@@ -884,6 +913,7 @@ function StoryService.Unload()
 	if one then
 		point(nil)
 		tell(nil)
+		torches(one, true)
 		plain(one)
 		for id in table.clone(one.hands) do
 			let(one, id)

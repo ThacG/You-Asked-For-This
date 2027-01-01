@@ -306,25 +306,36 @@ local function outlines()
 	end
 end
 
--- Prompts that are only there for whoever has something, such as full arms. The server checks it once more.
+-- Prompts that are only there for whoever has something, such as full arms, or for whoever does not. The server checks it once more.
 local function needs()
 	local me = Players.LocalPlayer
 	local function look(item: Instance)
 		local name = item:GetAttribute("Needs")
 		if item:IsA("ProximityPrompt") and type(name) == "string" then
-			item.Enabled = me:GetAttribute(name) ~= nil
+			local has, value = me:GetAttribute((string.gsub(name, "^-", ""))), item:GetAttribute("NeedsValue")
+			local fits = if string.sub(name, 1, 1) == "-" then has == nil else has ~= nil and (value == nil or has == value)
+			item.Enabled = fits and item:GetAttribute("On") ~= false
 		end
 	end
-	CollectionService:GetInstanceAddedSignal("NeedsPrompt"):Connect(look)
+	local function add(item: Instance)
+		look(item)
+		for _, signal in { item:GetAttributeChangedSignal("On"), (item :: any):GetPropertyChangedSignal("Enabled") } do -- On is what the server says, in whatever order the two arrive
+			signal:Connect(function()
+				look(item)
+			end)
+		end
+	end
+	CollectionService:GetInstanceAddedSignal("NeedsPrompt"):Connect(add)
 	me.AttributeChanged:Connect(function(name)
 		for _, item in CollectionService:GetTagged("NeedsPrompt") do
-			if item:GetAttribute("Needs") == name then
+			local needs = item:GetAttribute("Needs")
+			if needs == name or needs == `-{name}` then
 				look(item)
 			end
 		end
 	end)
 	for _, item in CollectionService:GetTagged("NeedsPrompt") do
-		look(item)
+		add(item)
 	end
 end
 

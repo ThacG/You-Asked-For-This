@@ -10,13 +10,13 @@ local Rows = require(ReplicatedStorage.Common.Rows)
 local Chapters = {}
 
 -- number: 1, 2, 3 ... without a gap. place and seed: always the same map. monster: who hunts from the start, or nobody.
--- minutes: what it is worth. hard: 1 to 10, like every word. checks: checkpoints after the start, one or two. lives: the place does what it always does, such as the air under water.
+-- minutes: what it is worth. bonus: times as much money, 1 without it. hard: 1 to 10, like every word. checks: checkpoints after the start, one or two. lives: the place does what it always does, such as the air under water.
 -- lines: the printed contract. goods: a row for what there is to wear, see Rows. wear: its id.
 -- build: build(threshold, sheet) gives a map of its own, as Maps/Outdoors returns one. Without it the place builds its usual one.
 -- film: film(when, facts) gives a film as data, see Reel, and the things that are in it. when: "before" or "after".
 -- play: play(stage) gives what happens out there, see StoryService.
 export type Chapter = {
-	number: number, title: string, place: string, seed: number, monster: { [string]: any }?, target: string?, minutes: number, hard: number, checks: number, lives: boolean?,
+	number: number, title: string, place: string, seed: number, monster: { [string]: any }?, target: string?, minutes: number, bonus: number?, hard: number, checks: number, lives: boolean?,
 	lines: { any }, goal: string, tips: { string }, names: { [string]: string }?, tune: string?, wear: string, goods: { [string]: any },
 	build: ((threshold: CFrame, sheet: any) -> any)?, film: (when: string, facts: any) -> (any, { Instance }?), play: (stage: any) -> any,
 }
