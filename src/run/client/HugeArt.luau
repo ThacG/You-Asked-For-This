@@ -129,14 +129,15 @@ function HugeArt.build(kind: string, scale: number): Rig
 		local piece = rig.joints.Body.pieces[1]
 		local spot, lamp = Instance.new("Attachment"), Instance.new("PointLight")
 		spot.CFrame = piece.at:Inverse() * NEW(0, 7.5 * scale, 0)
-		lamp.Color, lamp.Brightness, lamp.Range, lamp.Shadows = Color3.fromHex("FFC27A"), 1.6, 17 * scale, true
+		lamp.Color, lamp.Brightness, lamp.Range, lamp.Shadows = Color3.fromHex("FFC27A"), 0.85, 17 * scale, true
 		lamp.Parent, spot.Parent = spot, piece.part
-		for _, item in rig.joints.Body.pieces do -- neon burns brighter than its colour, so its windows are a deep amber. The small one is the fire
+		for _, item in rig.joints.Body.pieces do -- neon burns brighter than its colour, so its windows are a deep amber. The small one is the fireplace: dark, with flames in front
 			if item.part:IsA("MeshPart") and item.part.Material == Enum.Material.Neon then
 				local fire = item.part.Size.X < 8 * scale
-				item.part.Color = Color3.fromHex(if fire then "D9501A" else "C97A22")
+				item.part.Color = Color3.fromHex(if fire then "6A2A10" else "B3671B")
 				if fire then
-					Props.flames(item.part, 2.6 * scale, 5)
+					item.part.Material = Enum.Material.SmoothPlastic
+					Props.flames(item.part, 2 * scale, 7).ZOffset = 1.6 * scale
 				end
 			end
 		end
