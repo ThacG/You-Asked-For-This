@@ -412,11 +412,13 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	lying = { { id = 1, position = V.new(-ax, 0.6, az), heavy = false }, { id = 2, position = V.new(-ax, 0.6, az), heavy = false } }
 	table.clear(returned)
 	pass(3)
-	local top = 0
+	local top, slid = 0, false
 	for _, one in floated do
-		check("only the treasure floats", one.id == 1)
+		check("only the treasure rises, the rest slides along the floor", one.id == 1 or one.at.Y < 0.5)
+		slid = slid or one.id == 2
 		top = math.max(top, one.at.Y)
 	end
+	check("the current takes along what was let go of", slid)
 	check("it rises to eight", #floated > 0 and near(top, 7.9, 0.2))
 	pass(3.5)
 	local down = returned[1]

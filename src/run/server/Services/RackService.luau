@@ -1,8 +1,8 @@
 --!strict
 -- The tools of the task: a rack in the capsule, and what the tool does in somebody's hand. Who has which one is decided in Rack, what
 -- each is good for in shared/Tools and Objectives/Rules. The player attribute Kit says what somebody borrowed. StorageService shows it in
--- their hand whenever nothing else is in it, otherwise it hangs from their belt. It never uses a pocket, is never sold, and is gone with
--- the contract. The six tools against trouble are in ToolService, which passes on what comes from here.
+-- their hand while its pocket is in use, otherwise it hangs from their belt. It takes up one pocket, is never sold, and is gone with the
+-- contract. The six tools against trouble are in ToolService, which passes on what comes from here.
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -142,6 +142,7 @@ local function let(player: Player, at: CFrame?)
 		strip(covers, player)
 		show(unit)
 		if player.Parent == Players then
+			StorageService.Release(player)
 			wear(player)
 		end
 	end
@@ -166,7 +167,7 @@ function RackService.Unload()
 	for _, player in Players:GetPlayers() do
 		if player:GetAttribute("Kit") then
 			player:SetAttribute("Kit", nil)
-			StorageService.Refresh(player)
+			StorageService.Release(player)
 			for _, name in { "ToolReady", "ToolUses", "ToolOn", "Signal" } do
 				player:SetAttribute(name, nil)
 			end
@@ -199,11 +200,12 @@ function RackService.Take(player: Player, id: number)
 	if (phase ~= "Travel" and phase ~= "Contract") or not World.Member(player) or not body or not Body.near(player, body.Position, REACH) then
 		return
 	end
+	if not mine(player) and not StorageService.Reserve(player) then
+		StateService.Tell(player, "HandsFull")
+		return
+	end
 	local ok, why = Rack.take(rack, id, player)
 	if ok then
-		if not player:GetAttribute("Carrying") then
-			player:SetAttribute("Slot", 0) -- an empty hand is where it goes
-		end
 		show(rack.units[id])
 		wear(player)
 	elseif why then

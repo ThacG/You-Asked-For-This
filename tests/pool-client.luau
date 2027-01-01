@@ -289,13 +289,13 @@ return function(theatre: any): string
 		press()
 		check(say("holding on works at once"), humanoid.PlatformStand == true)
 		pass(0.6 + lag * 2)
-		check(say("the server agrees"), me:GetAttribute("Holding") == 1)
+		check(say("the server agrees"), me:GetAttribute("HandHold") == 1)
 		untilWave("Run")
 		local stays = root.Position
 		pass(6)
 		check(say("whoever holds on stays"), (root.Position - stays).Magnitude < 0.1 and humanoid.PlatformStand == true and backs == 0)
 		pass(3 + lag * 2)
-		check(say("and is free after the wave"), humanoid.PlatformStand == false and me:GetAttribute("Holding") == nil)
+		check(say("and is free after the wave"), humanoid.PlatformStand == false and me:GetAttribute("HandHold") == nil)
 
 		-- The duck
 		local function duck(): (number, number)

@@ -1,6 +1,8 @@
 --!strict
 -- The rules of the moon: the prints people leave and how a monster follows them, the silence outside, the meteors, the rover, the shy
 -- alien and the golden ball. Pure, so tests/moon.luau can play them. Everything is in map space: z grows away from the capsule.
+local Vehicles = require(script.Parent.Vehicles)
+
 local Moon = {}
 
 Moon.Gravity = 196.2 / 5
@@ -192,20 +194,15 @@ end
 
 -- The rover -----------------------------------------------------------------------------------------------------
 
-Moon.Rover = { speed = 34, reverse = 12, gain = 26, brake = 60, turn = 1.1, half = 4.5, long = 6.5, wipe = 5, stun = 3, again = 4, rate = 30, grip = 0.6, yard = 30, small = 5, push = 7, reach = 16 }
+Moon.Rover = { half = 4.5, long = 6.5, wipe = 5, stun = 3, again = 4, rate = 30, grip = 0.6, yard = 30, small = 5, push = 7, reach = 16 } -- how it drives is in Vehicles
 -- Seats, from its middle: to its left, up and to its front. Driver first.
 Moon.Seats = { { 1.28, 4, 0.5 }, { -1.28, 4, 0.5 } }
 
-export type Rover = { x: number, z: number, yaw: number, speed: number }
+export type Rover = { x: number, z: number, yaw: number, speed: number, wheel: number, stop: number } -- stop: which way something holds it, 1, -1 or 0
 export type Solid = (x: number, z: number) -> boolean
 
 function Moon.rover(x: number, z: number, yaw: number): Rover
-	return { x = x, z = z, yaw = yaw, speed = 0 }
-end
-
--- A number from a driver, or nothing if it is not one.
-function Moon.input(value: any): number?
-	return if type(value) == "number" and value == value and math.abs(value) < 1e6 then math.clamp(value, -1, 1) else nil
+	return { x = x, z = z, yaw = yaw, speed = 0, wheel = 0, stop = 0 }
 end
 
 local OUTLINE: { { number } } = { { 0, 0 } }
@@ -243,25 +240,25 @@ end
 
 -- One moment of driving. steer: -1 left to 1 right. gas: -1 back to 1 ahead. Says what it did: "Still", "Drive" or "Bump".
 function Moon.drive(rover: Rover, dt: number, steer: number, gas: number, solid: Solid): string
-	local row = Moon.Rover
-	local want = if gas >= 0 then gas * row.speed else gas * row.reverse
-	local change = (if math.abs(want) < math.abs(rover.speed) or want * rover.speed < 0 then row.brake else row.gain) * dt
-	rover.speed += math.clamp(want - rover.speed, -change, change)
-	if math.abs(rover.speed) < 0.2 then
-		rover.speed = 0
+	local row = Vehicles.List.Rover
+	rover.wheel = Vehicles.wheel(rover.wheel, steer, dt)
+	rover.speed = Vehicles.pace(row, rover.speed, gas, dt)
+	if gas == 0 and math.abs(rover.speed) < 0.2 then
+		rover.speed, rover.stop = 0, 0
 		return "Still"
 	end
 	-- It turns wide, and never on the spot. Right is towards larger x when it looks along z, see CapsuleService for the map.
-	local turn = row.turn * dt * math.clamp(rover.speed / 12, -1, 1) * steer
+	local turn = Vehicles.turn(row, rover.speed, rover.wheel) * dt
 	local far = rover.speed * dt
 	-- In short pieces, so that nothing thin is jumped over.
 	local pieces = math.max(1, math.ceil(math.abs(far) / 1.5))
 	for _ = 1, pieces do
 		if not try(rover, far / pieces, turn / pieces, solid) and not (turn ~= 0 and try(rover, far / pieces, 0, solid)) then
-			rover.speed = 0
+			rover.stop, rover.speed = math.sign(rover.speed), 0
 			return "Bump"
 		end
 	end
+	rover.stop = 0
 	return "Drive"
 end
 

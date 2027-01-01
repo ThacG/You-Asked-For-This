@@ -140,12 +140,18 @@ return function(run: any, server: any, Field: any, theatre: any): string
 			rig = Tractor.new(plan.tractor.x, plan.tractor.z, plan.tractor.turn, solid)
 			rig.fuel = 120
 			local steer, still, longest, corner = 0, 0, 0, { x = rig.x, z = rig.z }
+			local back = 0 -- a driver who bumps into something backs up for a moment and tries another way
 			local x, z = rig.x, rig.z
 			for tick = 1, 120 * 20 do
 				if tick % 20 == 0 then
 					steer = if style == 1 then 0 elseif style == 2 then -1 elseif style == 3 then dice:NextNumber(-1, 1) else (if dice:NextNumber() < 0.7 then 0 else dice:NextInteger(-1, 1))
 				end
-				local done = Tractor.step(rig, 0.05, steer, solid, nobody)
+				back -= 1
+				local done = Tractor.step(rig, 0.05, steer, if back > 0 then -1 else 1, solid, nobody)
+				if done == "Bump" then
+					back = if back > 0 then 0 else dice:NextInteger(40, 120)
+					steer = dice:NextInteger(0, 1) * 2 - 1
+				end
 				check("never inside anything solid", Tractor.stuck(rig, solid) == 0)
 				local step = math.sqrt((rig.x - x) ^ 2 + (rig.z - z) ^ 2)
 				check("never a jump", step <= 3) -- one stud is usual, rolling back in its own tracks can take a little more
@@ -266,6 +272,18 @@ return function(run: any, server: any, Field: any, theatre: any): string
 			return Grid.open(now.farm.foot, x, z) and not Tractor.under(now.farm.rig, x, z, 0)
 		end
 
+		local number = 0
+		local function send(i: number, steer: any, gas: any)
+			number += 1
+			remote.OnServerEvent:Fire(crew[i], steer, gas, number)
+		end
+		local function held(i: number, steer: number, gas: number, seconds: number) -- as a screen sends it
+			for _ = 1, math.floor(seconds * 10 + 0.5) do
+				send(i, steer, gas)
+				live(0.1)
+			end
+		end
+
 		open()
 		live(0.2)
 		check("solid while it is parked", now.farm.body.CanCollide)
@@ -281,30 +299,54 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		check("four seats and no more", #now.farm.riders == 4 and crew[5]:GetAttribute("Ride") == nil)
 		root(5).CFrame = map.place(V.new(0, 3, 10))
 		-- What they send
-		remote.OnServerEvent:Fire(crew[2], 1)
-		check("only the driver steers", now.farm.steer == 0)
+		send(2, 1, 1)
+		check("only the driver steers", now.farm.steer == 0 and now.farm.gas == 0)
 		for _, wrong in { 0 / 0, math.huge, "left", true, {} } :: { any } do
-			remote.OnServerEvent:Fire(crew[1], wrong)
-			check("nonsense is ignored", now.farm.steer == 0)
+			send(1, wrong, 1)
+			send(1, 1, wrong)
+			remote.OnServerEvent:Fire(crew[1], 1, 1, wrong)
+			check("nonsense is ignored", now.farm.steer == 0 and now.farm.gas == 0)
 		end
-		remote.OnServerEvent:Fire(crew[1], 50)
-		check("never more than all the way", now.farm.steer == 1)
+		send(1, 50, 50)
+		check("never more than all the way", now.farm.steer == 1 and now.farm.gas == 1)
+		remote.OnServerEvent:Fire(crew[1], -1, -1, number)
+		remote.OnServerEvent:Fire(crew[1], -1, -1, number - 1)
+		check("a message that was overtaken does not count", now.farm.steer == 1 and now.farm.gas == 1)
 		live(1.1)
-		check("an old message fades", now.farm.steer == 0)
+		check("an old message fades", now.farm.steer == 0 and now.farm.gas == 0)
+		local top = 0
+		local past = now.farm.rig
+		local px, pz = past.x, past.z
+		held(1, 0, 1, 1)
+		top = now.farm.rig.speed
+		check("nobody can make it faster than it is", top > 3 and top <= 20 and math.sqrt((past.x - px) ^ 2 + (past.z - pz) ^ 2) < 25)
+		live(4)
+		check("without gas it rolls out and stands", now.farm.rig.speed == 0 and now.farm.model:GetAttribute("State") == "Still")
+		local parked = now.farm.rig.fuel
+		live(1)
+		check("standing costs no fuel", now.farm.rig.fuel == parked)
+		send(1, "Horn")
+		send(1, "Horn")
+		check("one honk at a time", now.farm.model:GetAttribute("Horns") == 1)
+		send(2, "Horn")
+		live(1.1)
+		send(2, "Horn")
+		check("passengers have no horn", now.farm.model:GetAttribute("Horns") == 1)
 		for _ = 1, 100 do
-			remote.OnServerEvent:Fire(crew[1], 0.5)
+			send(1, 0.5, 1)
 		end
-		remote.OnServerEvent:Fire(crew[1], -0.5)
+		send(1, -0.5, 1)
 		check("too many messages", now.farm.steer == 0.5)
 		local before = now.farm.rig.fuel
-		live(4)
+		live(1.1) -- the next second has messages again
+		held(1, 0, 1, 4)
 		check("it drives and burns", now.farm.rig.fuel < before - 2 and now.farm.model:GetAttribute("Driver") == 1)
 		check("it does not push while it drives", not now.farm.body.CanCollide)
 		check("everybody hears it", noises >= 1)
 		-- A hunter
 		local rig = now.farm.rig
 		beasts = { { x = rig.x + math.sin(rig.yaw) * 9, z = rig.z + math.cos(rig.yaw) * 9, body = 2 } }
-		live(1.5)
+		held(1, 0, 1, 1.5)
 		check("a hunter is thrown aside once", #trips == 1 and trips[1].source == "Tractor" and trips[1].by == crew[1] and folder:GetAttribute("Bumps") == 1)
 		beasts = {}
 		-- Somebody jumps off, dies, leaves
@@ -331,8 +373,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		to(2, now.farm.body)
 		climb(2)
 		rig.fuel = 0.3
-		remote.OnServerEvent:Fire(crew[2], 0)
-		live(1)
+		held(2, 0, 1, 1)
 		check("an empty tank puts everybody off", next(now.farm.riders) == nil and heard(crew[2], "TractorEmpty") and free(2))
 		climb(2)
 		check("nobody drives without fuel", next(now.farm.riders) == nil)
@@ -371,7 +412,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		root(5).CFrame = map.place(V.new(rig.x + math.sin(rig.yaw) * 10, 3, rig.z + math.cos(rig.yaw) * 10))
 		x, z = rig.x, rig.z
 		before = rig.fuel
-		live(1)
+		held(2, 0, 1, 1)
 		check("it waits for people on foot", rig.x == x and rig.z == z and rig.fuel == before and now.farm.model:GetAttribute("State") == "Brake")
 		root(5).CFrame = map.place(V.new(0, 3, 10))
 		-- A long wild ride never leaves anybody in something solid
@@ -382,8 +423,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 				to(2, now.farm.body)
 				climb(2)
 			end
-			remote.OnServerEvent:Fire(crew[2], dice:NextNumber(-1, 1))
-			live(1.5)
+			held(2, dice:NextNumber(-1, 1), if dice:NextNumber() < 0.75 then 1 else -1, 1.5)
 			remote.OnServerEvent:Fire(crew[2], "Off")
 			check("off again wherever that is", not now.farm.riders[1] and free(2) and Grid.nearest(now.farm.foot, -root(2).Position.X, root(2).Position.Z) ~= nil)
 		end
@@ -405,7 +445,8 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		live(0.2)
 		to(5, now.farm.body)
 		climb(5)
-		live(2)
+		number = 0 -- somebody else counts on their own
+		held(5, 0, 1, 2)
 		check("the second round starts afresh", now.farm.rig.fuel < Tractor.Fuel and now.farm.riders[1].player == crew[5] and not now.farm.cans[1].used)
 		act.unload(now)
 		check("no errors " .. table.concat(here.errors, " / "), #here.errors == 0)

@@ -1,6 +1,7 @@
 --!strict
 -- The tractor of the farm. The rules of the drive are in shared/Tractor, where it stands comes from the plan. The server moves it and decides
--- who sits on it. A driver sends one number, everything else they send is ignored. FarmController draws it. PlaceService runs this.
+-- who sits on it. A driver sends where to steer and how much gas, everything else they send is ignored. VehicleController draws it.
+-- PlaceService runs this.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -15,6 +16,7 @@ local Smash = require(script.Parent.Smash)
 local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local Tractor = require(ReplicatedStorage.Run.Tractor)
+local Vehicles = require(ReplicatedStorage.Run.Vehicles)
 
 local SOFT = { Light = true, Firm = true, Tall = true } -- what it drives through. Trees, houses and the barn are none of these
 local YARD = 32 -- it stays this far away from the capsule
@@ -27,7 +29,7 @@ type Rider = { player: Player, seat: number, since: number }
 type Can = { by: Player?, part: BasePart?, used: boolean }
 type Farm = {
 	rig: Tractor.Rig, floor: Grid.Floor, foot: Grid.Floor, model: Model, body: Part, bed: Part, seats: { Seat }, riders: { [number]: Rider },
-	cans: { Can }, steer: number, steerAt: number, sent: { [Player]: { at: number, count: number } }, hit: { [number]: number },
+	cans: { Can }, steer: number, gas: number, steerAt: number, ack: number, ackAt: number, drove: number, honkAt: number, sent: { [Player]: { at: number, count: number } }, hit: { [number]: number },
 	time: number, steppedAt: number, due: number, roarAt: number, links: { RBXScriptConnection }, solid: Tractor.Solid,
 }
 
@@ -63,6 +65,16 @@ return function(tools: any): { [string]: any }
 			local spot = Tractor.Seats[i]
 			seat.CFrame = (if i == 1 then at else bed) * CFrame.new(spot[1], spot[2], spot[3]) * CFrame.Angles(0, math.pi, 0)
 		end
+	end
+
+	-- What VehicleController draws it from. stop: which way something holds it.
+	local function tell(now: any, stop: number)
+		local farm: Farm = now.farm
+		local rig = farm.rig
+		farm.model:SetAttribute("Motion", Vehicles.pack({
+			t = workspace:GetServerTimeNow(), x = rig.x, z = rig.z, yaw = rig.yaw, speed = rig.speed, wheel = rig.wheel,
+			ack = farm.ack, held = farm.drove - farm.ackAt, stop = stop, bend = rig.tyaw, high = now.map.place(Vector3.new(rig.x, -0.1, rig.z)).Y,
+		}))
 	end
 
 	local function say(farm: Farm, name: string, value: any)
@@ -103,7 +115,8 @@ return function(tools: any): { [string]: any }
 		local player, seat = rider.player, farm.seats[index]
 		player:SetAttribute("Ride", nil)
 		if index == 1 then
-			farm.steer, farm.rig.speed = 0, 0
+			farm.steer, farm.gas, farm.rig.speed = 0, 0, 0
+			tell(now, 0)
 			say(farm, "Driver", nil)
 		end
 		local character, root, humanoid = player.Character, Body.root(player), Body.humanoid(player)
@@ -141,7 +154,7 @@ return function(tools: any): { [string]: any }
 		player:SetAttribute("Ride", if index == 1 then "Drive" else "Trailer")
 		farm.seats[index]:Sit(humanoid)
 		if index == 1 then
-			farm.steer, farm.steerAt = 0, farm.time
+			farm.steer, farm.gas, farm.steerAt, farm.ack, farm.ackAt = 0, 0, farm.time, 0, farm.drove
 			say(farm, "Driver", player.UserId)
 			StateService.Tell(player, "TractorDrive")
 		end
@@ -274,7 +287,7 @@ return function(tools: any): { [string]: any }
 	end
 
 	-- What a client sends. Only the driver's counts, and only so many a second.
-	local function steer(now: any, player: Player, value: any)
+	local function steer(now: any, player: Player, value: any, ahead: any, number: any)
 		local farm: Farm = now.farm
 		local sent = farm.sent[player] or { at = farm.time, count = 0 }
 		farm.sent[player] = sent
@@ -290,10 +303,15 @@ return function(tools: any): { [string]: any }
 			if farm.time - farm.riders[index].since > 0.5 then -- the same press that let them climb on
 				off(now, index)
 			end
+		elseif index == 1 and value == "Horn" then
+			if farm.time - farm.honkAt >= Vehicles.Horn then
+				farm.honkAt = farm.time
+				say(farm, "Horns", (farm.model:GetAttribute("Horns") or 0) + 1)
+			end
 		elseif index == 1 then
-			local want = Tractor.steer(value)
-			if want then
-				farm.steer, farm.steerAt = want, farm.time
+			local want, gas = Vehicles.input(value), Vehicles.input(ahead)
+			if want and gas and Vehicles.newer(number, farm.ack) then
+				farm.steer, farm.gas, farm.steerAt, farm.ack, farm.ackAt = want, gas, farm.time, number, farm.drove
 			end
 		end
 	end
@@ -317,9 +335,12 @@ return function(tools: any): { [string]: any }
 			return false
 		end
 		if farm.time - farm.steerAt > Tractor.Grip then
-			farm.steer = 0 -- nothing came for a while, so it goes straight on
+			farm.steer, farm.gas = 0, 0 -- nothing came for a while, so it rolls out
 		end
-		local done = Tractor.step(rig, Tractor.Beat, farm.steer, farm.solid, crowd)
+		local fast = rig.speed
+		local done = Tractor.step(rig, Tractor.Beat, farm.steer, farm.gas, farm.solid, crowd)
+		farm.drove += Tractor.Beat
+		tell(now, if done == "Bump" or done == "Brake" then math.sign(if fast ~= 0 then fast else farm.gas) else 0)
 		say(farm, "State", done)
 		say(farm, "Fuel", math.max(0, math.ceil(rig.fuel)))
 		if done == "Empty" then
@@ -328,13 +349,13 @@ return function(tools: any): { [string]: any }
 			end
 			empty(now)
 			return
-		elseif done == "Brake" then
-			return
-		elseif done == "Bump" then
+		elseif done == "Bump" and math.abs(fast) > 4 then
 			say(farm, "Thuds", (farm.model:GetAttribute("Thuds") or 0) + 1)
 		end
 		show(now)
-		if done == "Drive" then
+		if done == "Still" or done == "Brake" then
+			return
+		elseif done == "Drive" then
 			local x, z = rig.x + math.sin(rig.yaw) * (Tractor.Long - 1), rig.z + math.cos(rig.yaw) * (Tractor.Long - 1)
 			SmashService.Crush(x, z, Tractor.Break)
 			SmashService.Mow(x, z, Tractor.Mow)
@@ -428,6 +449,8 @@ return function(tools: any): { [string]: any }
 				local model = Instance.new("Model")
 				model.Name = "Tractor"
 				model.ModelStreamingMode = Enum.ModelStreamingMode.Persistent -- everybody should be able to see and hear where it is
+				model:SetAttribute("Kind", "Tractor")
+				model:SetAttribute("Origin", map.place(Vector3.zero)) -- from the numbers of Motion to the world
 				local body = part(model, "Body", Vector3.new(7.6, 6, 14), "547339", ShopDress.Has("FarmTractor"))
 				local bed = part(model, "Bed", Vector3.new(8.6, 1.2, 12), "A16B38", ShopDress.Has("FarmTrailer"))
 				local seats = {}
@@ -440,7 +463,7 @@ return function(tools: any): { [string]: any }
 				end
 				local farm: Farm = {
 					rig = Tractor.new(spot.x, spot.z, spot.turn, solid), floor = floor, foot = foot, model = model, body = body, bed = bed, seats = seats, riders = {},
-					cans = {}, steer = 0, steerAt = 0, sent = {}, hit = {}, time = 0, steppedAt = 0, due = 0, roarAt = 0, links = {}, solid = solid,
+					cans = {}, steer = 0, gas = 0, steerAt = 0, ack = 0, ackAt = 0, drove = 0, honkAt = -1, sent = {}, hit = {}, time = 0, steppedAt = 0, due = 0, roarAt = 0, links = {}, solid = solid,
 				}
 				now.farm = farm
 				for i in now.spots do
@@ -449,6 +472,7 @@ return function(tools: any): { [string]: any }
 				say(farm, "State", "Off")
 				say(farm, "Fuel", Tractor.Fuel)
 				show(now)
+				tell(now, 0)
 				for _, on in { body, bed } do
 					local trailer = on == bed
 					local prompt = Instance.new("ProximityPrompt")
@@ -460,10 +484,11 @@ return function(tools: any): { [string]: any }
 						end
 					end))
 				end
-				CollectionService:AddTag(model, "FarmTractor")
+				CollectionService:AddTag(model, "FarmTractor") -- its prompts, see FarmController
+				CollectionService:AddTag(model, "Vehicle")
 				model.Parent = map.folder
-				table.insert(farm.links, StateService.Steer.OnServerEvent:Connect(function(player, value)
-					steer(now, player, value)
+				table.insert(farm.links, StateService.Steer.OnServerEvent:Connect(function(player, value, ahead, number)
+					steer(now, player, value, ahead, number)
 				end))
 				table.insert(farm.links, RunService.Heartbeat:Connect(function(dt)
 					beat(now, dt)

@@ -6,7 +6,7 @@ local Ledger = {}
 export type Place = "World" | "Hand" | "Locker" | "Cargo" | "Banked" | "Lost"
 export type Item = { id: number, kind: string, value: number, place: Place, owner: any?, slot: number?, m: { string }?, first: any? } -- m: its mutations. The value contains them already. first: who picked it up before anybody else
 export type Rules = { HandSlots: number, LockerSlots: number, CargoSlots: number, Loot: { [string]: any } }
-export type Ledger = { rules: Rules, items: { Item }, hands: { [any]: number }? } -- hands: extra pockets somebody has, from the shop
+export type Ledger = { rules: Rules, items: { Item }, hands: { [any]: number }?, kits: { [any]: number }? } -- hands: extra pockets somebody has, from the shop. kits: the pocket that a borrowed tool takes up
 export type Goods = { { k: string, v: number, m: { string }? } } -- kind, value and mutations, the way they are saved
 export type Pay = { own: number, share: number, total: number, goods: Goods } -- own: what the goods they bring home are worth. total: money only
 
@@ -78,14 +78,37 @@ function Ledger.at(ledger: Ledger, place: Place, owner: any?, slot: number): Ite
 	return nil
 end
 
+local function free(ledger: Ledger, place: Place, owner: any?, slot: number): boolean
+	return not Ledger.at(ledger, place, owner, slot) and not (place == "Hand" and ledger.kits ~= nil and ledger.kits[owner] == slot)
+end
+
+-- A borrowed tool is no loot, but it takes up a pocket like everything else. Gives the pocket, or nothing when all are full.
+function Ledger.reserve(ledger: Ledger, who: any, want: number?): number?
+	for slot = 0, Ledger.hands(ledger, who) do
+		local try = if slot == 0 then want else slot
+		if try and try >= 1 and try <= Ledger.hands(ledger, who) and free(ledger, "Hand", who, try) then
+			ledger.kits = ledger.kits or {};
+			(ledger.kits :: any)[who] = try
+			return try
+		end
+	end
+	return nil
+end
+
+function Ledger.release(ledger: Ledger, who: any)
+	if ledger.kits then
+		ledger.kits[who] = nil
+	end
+end
+
 -- Into the slot they are using when that is free, otherwise into the first free one. With empty hands (0) also the first free one. Full arms cannot pick up anything.
 local function pocket(ledger: Ledger, item: Item, who: any, want: number?): (boolean, string?)
 	if Ledger.heavy(ledger, who) then
 		return false, "ArmsFull"
 	end
-	local slot = if want and want >= 1 and not Ledger.at(ledger, "Hand", who, want) then want else nil
-	for free = 1, Ledger.hands(ledger, who) do
-		slot = slot or (if Ledger.at(ledger, "Hand", who, free) then nil else free)
+	local slot = if want and want >= 1 and free(ledger, "Hand", who, want) then want else nil
+	for i = 1, Ledger.hands(ledger, who) do
+		slot = slot or (if free(ledger, "Hand", who, i) then i else nil)
 	end
 	if not slot then
 		return false, "HandsFull"
@@ -126,11 +149,17 @@ function Ledger.move(ledger: Ledger, who: any, id: any, place: any, slot: any?):
 	end
 	local owner = if place == "Cargo" then nil else who
 	local to: number? = slot
-	for free = 1, size do
-		to = to or (if Ledger.at(ledger, place, owner, free) then nil else free)
+	for i = 1, size do
+		to = to or (if free(ledger, place, owner, i) then i else nil)
 	end
 	if not to then
 		return false, if place == "Hand" then "HandsFull" else "Full"
+	end
+	if place == "Hand" and ledger.kits and ledger.kits[who] == to then -- the tool makes room when it can go where this comes from
+		if item.place ~= "Hand" then
+			return false, "HandsFull"
+		end
+		ledger.kits[who] = item.slot :: number
 	end
 	local other = Ledger.at(ledger, place, owner, to)
 	if other == item then

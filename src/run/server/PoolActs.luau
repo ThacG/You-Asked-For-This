@@ -33,7 +33,8 @@ local AGAINST = 14 -- studs up the stream in one wave that nobody can walk
 local SPILLS = 6 -- puddles from a broken wall at most
 local SINKS, HEAVY = 0.5, 1 -- studs that floating things lie in the water
 local UP = 390 -- from here on along Z it is the floor upstairs
-local ATTRIBUTES = { "Wade", "Hushed", "Wet", "Ride", "Slide", "SlideFast", "Holding", "Duck", "Sauna", "Cough", "Steamed" }
+-- HandHold is the rail somebody clings to. Holding would be the thing in their hand, which belongs to StorageService.
+local ATTRIBUTES = { "Wade", "Hushed", "Wet", "Ride", "Slide", "SlideFast", "HandHold", "Duck", "Sauna", "Cough", "Steamed" }
 -- No hands free, or somewhere else altogether.
 local BUSY = { "Swallowed", "Frozen", "Flight", "Whirled", "Detention", "Pawed", "Bubble", "Hidden", "Pillowed", "Turtle", "Sheltered" }
 local WATER, WOOD = Color3.fromHex("5CC6C8"), Color3.fromHex("C08A4E")
@@ -454,7 +455,7 @@ return function(tools: any): { [string]: any }
 	local function board(now: any, player: Player): boolean
 		local state: State = now.pool
 		local root = Body.root(player)
-		if not root or root.Anchored or not able(now, state, player) or state.riders[player] or player:GetAttribute("Duck") or player:GetAttribute("Holding") then
+		if not root or root.Anchored or not able(now, state, player) or state.riders[player] or player:GetAttribute("Duck") or player:GetAttribute("HandHold") then
 			return false
 		end
 		local x, y, z = raw(root.Position)
@@ -519,7 +520,7 @@ return function(tools: any): { [string]: any }
 		if z > UP or y > 12 or (x - at.x) ^ 2 + (z - at.z) ^ 2 > (Pool.Hold.reach + 3) ^ 2 then
 			return false
 		end
-		player:SetAttribute("Holding", index)
+		player:SetAttribute("HandHold", index)
 		return true
 	end
 
@@ -530,7 +531,7 @@ return function(tools: any): { [string]: any }
 			local root, x, z, low, water = feet(state, player)
 			if not one then
 				continue
-			elseif not runs or not root or water == 0 or still(state) or player:GetAttribute("Ride") or player:GetAttribute("Holding") or busy(player) then
+			elseif not runs or not root or water == 0 or still(state) or player:GetAttribute("Ride") or player:GetAttribute("HandHold") or busy(player) then
 				one.from = nil
 				continue
 			end
@@ -566,16 +567,16 @@ return function(tools: any): { [string]: any }
 		end
 		if not what then
 			for _, player in Players:GetPlayers() do
-				set(player, "Holding", nil)
+				set(player, "HandHold", nil)
 			end
 			return
 		end
 		for _, player in Players:GetPlayers() do
-			local index = player:GetAttribute("Holding")
+			local index = player:GetAttribute("HandHold")
 			local at = index and state.holds[index :: number]
 			local root, x, z = feet(state, player)
 			if at and (not root or busy(player) or (x - at.x) ^ 2 + (z - at.z) ^ 2 > (Pool.Hold.reach + 4) ^ 2) then
-				player:SetAttribute("Holding", nil)
+				player:SetAttribute("HandHold", nil)
 			end
 		end
 	end
@@ -1145,7 +1146,7 @@ return function(tools: any): { [string]: any }
 			good = board(now, player)
 		elseif what == "Off" then
 			hop(state, player)
-			set(player, "Holding", nil)
+			set(player, "HandHold", nil)
 		end
 		if not good then
 			StateService.Pool:FireClient(player, "No", what) -- their screen has begun already, and stops again

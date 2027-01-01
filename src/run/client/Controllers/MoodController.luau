@@ -87,6 +87,7 @@ local hum: AudioPlayer? -- what a place sounds like all the time
 local lights: { [Player]: { head: BasePart, light: SpotLight } } = {}
 local mine: Part?
 local drawTorch: () -> () = function() end
+local lit = false -- would the torches burn by themselves here?
 
 local OPEN = {} :: { [string]: any } -- stands for the sky of an open place, which Weather looks after
 
@@ -331,7 +332,11 @@ end
 
 -- Everyone has a lamp on their head. Your own follows your eyes, the others follow their heads.
 local function drawHeadlamps()
-	local on = worn ~= nil and worn ~= FLIGHT and (worn ~= OPEN or Weather.Dim > 0.35)
+	local auto = worn ~= nil and worn ~= FLIGHT and (worn ~= OPEN or Weather.Dim > 0.35)
+	if lit ~= auto then
+		lit = auto
+		drawTorch()
+	end
 	for _, player in Players:GetPlayers() do
 		local character = player.Character
 		local head = character and character:FindFirstChild("Head") :: BasePart?
@@ -359,7 +364,8 @@ local function drawHeadlamps()
 			local torch = Shop.get(player:GetAttribute("EquipTorch"))
 			known.light.Range, known.light.Color = 58 * (player:GetAttribute("PerkTorch") or 1), Color3.fromHex(if torch and torch.color and torch.color ~= "Rainbow" then torch.color else "FFF0D2")
 			known.light.Shadows = player == Players.LocalPlayer and Obey.look().lamps ~= "None" -- one shadow is enough, and it is the one you notice
-			known.light.Enabled, known.light.Brightness = on and not player:GetAttribute("TorchOff") and not aboard(known.head.Position), if closedAt or dark then 2.6 else 1.9
+			local off = player:GetAttribute("TorchOff") -- nothing: by itself, where it is dark. Otherwise as they switched it
+			known.light.Enabled, known.light.Brightness = if off == nil then auto and not aboard(known.head.Position) else not off, if closedAt or dark then 2.6 else 1.9
 			if player == Players.LocalPlayer and mine then
 				local look = workspace.CurrentCamera.CFrame.LookVector
 				mine.CFrame = CFrame.lookAlong(known.head.Position + look * 1.2 + Vector3.yAxis * 0.4, look)
@@ -374,18 +380,24 @@ local function drawHeadlamps()
 	end
 end
 
--- In a blackout you may switch your torch off. They see you much later, and so do you.
+-- Until somebody touches the switch, the torch burns by itself wherever it is dark.
+local function burning(): boolean
+	local off = Players.LocalPlayer:GetAttribute("TorchOff")
+	return if off == nil then lit else not off
+end
+
+-- On and off at any time. In a blackout they see you much later without it, and so do you.
 function MoodController.Torch()
-	if dark and State.get("Phase") == "Contract" then
+	if State.get("Phase") == "Contract" then
 		local me = Players.LocalPlayer
-		local off = not me:GetAttribute("TorchOff")
+		local off = burning()
 		me:SetAttribute("TorchOff", off) -- at once, the server follows
 		State.ask("Torch", off)
 		Sfx.play("rbxasset://sounds/volume_slider.ogg", 1, if off then 0.8 else 1.1)
 	end
 end
 
--- Only in a blackout: a round button above SPRINT on a phone, the same one with its key for everyone else.
+-- A round button above SPRINT on a phone, the same one with its key for everyone else.
 local function buildTorch()
 	local gui = Kit.gui("RunTorch", 4)
 	local touch, key = Hardware.round(gui, "Torch", "Torch", 76, MoodController.Torch), Hardware.round(gui, "Torch", "Torch", 76, MoodController.Torch)
@@ -394,12 +406,12 @@ local function buildTorch()
 	Kit.fit(gui, key.base)
 	local function draw()
 		local input = UserInputService.PreferredInput
-		local on = dark and State.get("Phase") == "Contract"
+		local on = State.get("Phase") == "Contract"
 		touch.base.Visible, key.base.Visible = on and input == Enum.PreferredInput.Touch, on and input ~= Enum.PreferredInput.Touch
 		key.label.Text = if input == Enum.PreferredInput.Gamepad then `TORCH {Keys.sign("PadTorch")}` else `TORCH {Keys.name("KeyTorch")}`
 		key.label.TextSize = 12
 		for _, button in { touch, key } do
-			button.set(not Players.LocalPlayer:GetAttribute("TorchOff"))
+			button.set(burning())
 		end
 	end
 	drawTorch = draw

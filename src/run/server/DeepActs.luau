@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Body = require(script.Parent.Body)
 local CapsuleService = require(script.Parent.Services.CapsuleService)
 local CarryService = require(script.Parent.Services.CarryService)
+local Currents = require(script.Parent.Currents)
 local CurseService = require(script.Parent.Services.CurseService)
 local Deep = require(ReplicatedStorage.Run.Deep)
 local SmashService = require(script.Parent.Services.SmashService)
@@ -17,6 +18,7 @@ local Treasures = require(ReplicatedStorage.Run.Treasures)
 
 local ATTRIBUTES = { "Air", "Stream", "Wade", "Turtle", "Clammed" }
 local DOME = 18 -- this far from the middle of a dome is inside it
+local STAYS = { Parcel = true, Mug = true, Cash = true } -- what a task needs lies where somebody put it
 local GLIDE = 3 -- seconds loot needs on its way in the whale's song
 -- These anchor whoever they take and let go of them again, so the turtle leaves the anchor to them.
 local ANCHORED_BY = { "Swallowed", "Frozen", "Whirled", "Detention" }
@@ -27,7 +29,7 @@ type Glide = { from: Vector3, to: Vector3, since: number }
 type Floating = { since: number, x: number, z: number }
 type Sea = {
 	who: { [Player]: One }, foot: { [number]: number }, bells: { { x: number, z: number, stand: Vector3 } }, vents: { { x: number, z: number } },
-	away: { [number]: boolean }, floats: { [number]: Floating }, glides: { [number]: Glide }, song: number?, last: number?,
+	away: { [number]: boolean }, floats: { [number]: Floating }, glides: { [number]: Glide }, song: number?, last: number?, held: { [number]: boolean }, -- held: what somebody has had in their hands
 }
 
 return function(tools: any): { [string]: any }
@@ -267,6 +269,23 @@ return function(tools: any): { [string]: any }
 			end
 		end
 		local clock = workspace:GetServerTimeNow()
+
+		-- A current takes along what somebody let go of in it. What has lain there from the start is stuck in the sand.
+		for id, item in items do
+			if item.place ~= "World" and not STAYS[item.kind] then
+				state.held[id] = true
+			end
+		end
+		for id, position in lying do
+			if state.held[id] and not state.floats[id] and not state.glides[id] and not CapsuleService.Home(position) then
+				local x, z = toMap(position)
+				local dx, dz = Deep.current(now.map.plan.tide or {}, x, z, clock)
+				local nx, nz = x + dx * Deep.Loose * dt, z + dz * Deep.Loose * dt
+				if (dx ~= 0 or dz ~= 0) and position.Y < ground(now, x, z, 4).Y and walkable(now, nx, nz) then -- so everybody gets to it at any time
+					StorageService.Float(id, ground(now, nx, nz, 0))
+				end
+			end
+		end
 		for id, one in state.floats do
 			if not lying[id] then
 				state.floats[id] = nil
@@ -331,7 +350,7 @@ return function(tools: any): { [string]: any }
 	return { Air = {
 		load = function(now: any)
 			local plan, layout = now.map.plan, now.map.layout
-			local state: Sea = { who = {}, foot = layout.walk(plan, layout.Body.Player), bells = {}, vents = {}, away = {}, floats = {}, glides = {} }
+			local state: Sea = { who = {}, foot = layout.walk(plan, layout.Body.Player), bells = {}, vents = {}, away = {}, floats = {}, glides = {}, held = {} }
 			now.deep = state
 			for _, gadget in now.map.gadgets or {} do
 				if gadget.at.kind == "Bell" then
@@ -375,6 +394,9 @@ return function(tools: any): { [string]: any }
 				end
 			end
 			glide(now, dt)
+			Currents.creatures(function(x: number, z: number): (number, number)
+				return Deep.current(now.map.plan.tide or {}, x, z, workspace:GetServerTimeNow())
+			end, dt)
 		end,
 		unload = function(now: any)
 			local state: Sea? = now.deep

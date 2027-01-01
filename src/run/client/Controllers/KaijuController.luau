@@ -183,11 +183,12 @@ end
 
 -- Inside ------------------------------------------------------------------------------------------------------
 
-local SWING = 0.85 -- seconds that a foot is in the air
+local SWING = 0.85 -- seconds that a foot is in the air, when the server does not say
 local LIFT = 20 -- and how high
 local ANKLE = 0.14 -- above the sole, as a share of how high the hip is. The kaiju: 0.75
-type Foot = { from: Vector3, at: Vector3, zone: Instance?, lands: number }
-type Visitor = { beast: Beast, part: BasePart, feet: { [string]: Foot }, middle: Vector3, yaw: number, lean: number, jaw: number, hot: number, look: number, clock: number, mode: string, sweep: Instance?, beam: Instance?, peek: Instance?, bite: Instance?, ray: BasePart?, hum: AudioPlayer?, bob: number }
+local SETTLE = 1 -- seconds until a foot that stands in the wrong place takes a step to the right one
+type Foot = { from: Vector3, at: Vector3, to: Vector3?, lands: number, swing: number, wrong: number } -- to: where it comes down, while it is on its way
+type Visitor = { beast: Beast, part: BasePart, feet: { [string]: Foot }, middle: Vector3, yaw: number, lean: number, jaw: number, hot: number, look: number, clock: number, mode: string, sweep: Instance?, beam: Instance?, peek: Instance?, bite: Instance?, ray: BasePart?, hum: AudioPlayer?, bob: number, landed: number }
 local visitors: { [Instance]: Visitor } = {}
 
 -- Turns what pointed one way so that it points the other.
@@ -268,7 +269,7 @@ local function drawInside(now: Visitor, time: number, dt: number)
 			if kind == "Step" then
 				local foot = now.feet[if zone:GetAttribute("Foot") == 1 then "R" else "L"]
 				if lands > foot.lands then
-					foot.from, foot.zone, foot.lands = foot.at, zone, lands
+					foot.from, foot.to, foot.lands, foot.swing = foot.at, (zone :: BasePart).Position, lands, zone:GetAttribute("Swing") or SWING
 				end
 			elseif kind == "Sweep" and time < over + 0.5 then
 				now.sweep = zone
@@ -285,7 +286,8 @@ local function drawInside(now: Visitor, time: number, dt: number)
 
 	local want, hot, lean, jaw, twist = facing(part.CFrame.LookVector), 0, 0.12, 0.05, 0
 	local sweep, beam, peek, bite = now.sweep, now.beam, now.peek, now.bite
-	local turnSpeed, lunge = 3, 0
+	local calm = mode == "Away" -- between two attacks it only walks about
+	local turnSpeed, lunge = if calm then 1.1 else 3, 0
 	if sweep then -- it turns on the spot, tail first
 		local lands, lasts, half, way = sweep:GetAttribute("Lands") :: number, sweep:GetAttribute("Lasts") :: number, sweep:GetAttribute("Half") :: number, sweep:GetAttribute("Way") :: number
 		local p = (time - lands) / lasts
@@ -337,15 +339,21 @@ local function drawInside(now: Visitor, time: number, dt: number)
 	-- Feet: each one flies from where it stood to where the server said it lands.
 	local sum, tilt = Vector3.zero, 0
 	for side, foot in now.feet do
-		local zone = foot.zone :: BasePart?
-		if zone then
-			local p = math.clamp(1 - (foot.lands - time) / SWING, 0, 1)
+		-- A step that this screen never heard of, because it was too far away: it catches up with one of its own.
+		local stands = part:GetAttribute("Foot" .. side) :: Vector3?
+		foot.wrong = if stands and not foot.to and not sweep and (stands - foot.at).Magnitude > 3 * size then foot.wrong + dt else 0
+		if stands and foot.wrong > SETTLE then
+			foot.from, foot.to, foot.lands, foot.swing, foot.wrong = foot.at, stands, math.max(time + SWING, foot.lands), SWING, 0
+		end
+		local to = foot.to
+		if to then
+			local p = math.clamp(1 - (foot.lands - time) / foot.swing, 0, 1)
 			if p >= 1 then
-				foot.at, foot.zone = zone.Position, nil
+				foot.at, foot.to, now.landed = to, nil, t
 			else
 				local along = math.clamp(p / 0.8, 0, 1)
 				along = along * along * (3 - 2 * along)
-				foot.at = foot.from:Lerp(zone.Position, along) + Vector3.yAxis * LIFT * size * (if p < 0.72 then math.sin(p / 0.72 * math.pi / 2) else 1 - ((p - 0.72) / 0.28) ^ 1.6)
+				foot.at = foot.from:Lerp(to, along) + Vector3.yAxis * LIFT * size * (if p < 0.72 then math.sin(p / 0.72 * math.pi / 2) else 1 - ((p - 0.72) / 0.28) ^ 1.6)
 				tilt += (if side == "L" then -1 else 1) * math.sin(p * math.pi) * 0.09
 			end
 		end
@@ -373,11 +381,15 @@ local function drawInside(now: Visitor, time: number, dt: number)
 		drop = math.max(drop, hip.Y - spot.Y - sole - math.sqrt(math.max((long * 0.15) ^ 2, long ^ 2 - flat ^ 2)))
 	end
 	now.bob += (math.clamp(drop, 0, joints.LegL.at.Y * 0.45) - now.bob) * (1 - math.exp(-10 * dt))
-	root *= CFrame.new(0, -now.bob * SCALE, 0)
+	local after = (t - now.landed) / 0.2 -- its weight comes down after the foot, and the knees give way a little
+	local sinks = if after < 8 then after * math.exp(1 - after) * 1.3 * size else 0
+	root *= CFrame.new(0, -now.bob * SCALE - sinks, 0)
 
 	local head = math.sin(t * 1.7) * 0.1
 	local player = Players.LocalPlayer.Character
-	if peek and not bite then -- left, right, and then at you
+	if calm then -- it looks around, and nobody can tell from its head whether it has seen them
+		head = math.sin(t * 0.55) * 0.4
+	elseif peek and not bite then -- left, right, and then at you
 		head = math.sin(t * 1.5) * 0.45
 	elseif player and player.PrimaryPart then
 		head = math.clamp(wrap(facing(player.PrimaryPart.Position - now.middle) - now.yaw), -0.7, 0.7)
@@ -453,16 +465,16 @@ local function draw(dt: number)
 				local feet = {}
 				for _, side in { "L", "R" } do
 					local at = part:GetAttribute("Foot" .. side) :: Vector3
-					feet[side] = { from = at, at = at, zone = nil, lands = 0 }
+					feet[side] = { from = at, at = at, to = nil, lands = 0, swing = SWING, wrong = 0 }
 				end
-				now = { beast = build(kind, part:GetAttribute("Scale") or 1, part:GetAttribute("High") or HIGH, part:GetAttribute("Build") or 1, 0.15), part = part, feet = feet, middle = part.Position, yaw = facing(part.CFrame.LookVector), lean = 0.12, jaw = 0, hot = 0, look = 0, clock = math.random() * 9, mode = "", bob = 0 } :: Visitor
+				now = { beast = build(kind, part:GetAttribute("Scale") or 1, part:GetAttribute("High") or HIGH, part:GetAttribute("Build") or 1, 0.15), part = part, feet = feet, middle = part.Position, yaw = facing(part.CFrame.LookVector), lean = 0.12, jaw = 0, hot = 0, look = 0, clock = math.random() * 9, mode = "", bob = 0, landed = -9 } :: Visitor
 				visitors[part] = now
 			end
 			drawInside(now, time, dt)
 		end
 	end
 	KaijuController.Near = false
-	for part in visitors do -- in the open it also stands at the edge and does nothing
+	for part in visitors do -- in the open it also walks about and does nothing
 		KaijuController.Near = KaijuController.Near or part:GetAttribute("Mode") ~= "Away"
 	end
 	drawOutside(dt, next(visitors) ~= nil)

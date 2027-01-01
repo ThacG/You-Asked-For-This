@@ -164,8 +164,8 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	local k2 = Volcano.warning(clock, 60)
 	check("next warning only when close", k2 == nil)
 
-	check("it costs twenty", Volcano.cost(100) == 20)
-	check("never the last fifteen", Volcano.cost(25) == 10 and Volcano.cost(15) == 0 and Volcano.cost(1) == 0)
+	check("four bites cost a second", near(Volcano.cost(0) * 4, Volcano.Hurt))
+	check("deep down it costs double", near(Volcano.cost(6), Volcano.cost(1) * 2))
 	local blows, wait = Volcano.blows(25)
 	check("vents every twelve seconds", blows == 2 and near(wait, 11))
 
@@ -233,7 +233,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		rest = function(_, index, seconds)
 			rests[index] = seconds
 		end,
-		hit = function(player, damage)
+		burn = function(player, damage)
 			table.insert(hurt, damage)
 			player.Character:FindFirstChildOfClass("Humanoid").Health -= damage
 			return true
@@ -274,9 +274,12 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	check("the thing to catch is given a way up", walk ~= nil and select(2, walk(0, 290)) < 290)
 	pass(10)
 	check("the lowest terrace is gone", Volcano.flooded(4, 0.36) and folder:GetAttribute("LavaLevel") > Volcano.floor(4))
-	check("caught once, for twenty", #hurt == 1 and hurt[1] == 20 and low:GetAttribute("Smoke") ~= nil)
-	local x, z = where(low)
-	check("and lands dry", not Volcano.burns(land, 0.37, x, z))
+	local bites, x, z = #hurt, where(low)
+	check("it hurts for as long as somebody stands in it", bites >= 4 and low:GetAttribute("Smoke") ~= nil and low:GetAttribute("Wade") == Volcano.Pace)
+	check("and leaves them where they are", near(x, 0) and near(z, 290))
+	low.Character:PivotTo(CFrame.new(place(V.new(0, Volcano.height(land, 0, 30) + 2.9, 30)).Position))
+	pass(1)
+	check("out of it nothing hurts any more", #hurt == bites and low:GetAttribute("Wade") == nil)
 	check("the top one is left alone", select(2, where(top)) == 30)
 	check("loot sinks, the parcel does not", gone[1] == true and not gone[2] and returned[2] ~= nil)
 	lying = {}

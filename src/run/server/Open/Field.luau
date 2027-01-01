@@ -19,6 +19,7 @@ local Fair = require(script.Parent.Fair)
 local Frozen = require(script.Parent.Frozen)
 local Sweets = require(script.Parent.Sweets)
 local Candy = require(game:GetService("ReplicatedStorage").Run.Candy)
+local River = require(game:GetService("ReplicatedStorage").Run.River)
 local Town = require(script.Parent.Town)
 local Vale = require(script.Parent.Vale)
 local Jungle = require(game:GetService("ReplicatedStorage").Run.Jungle)
@@ -28,7 +29,7 @@ local Zoo = require(game:GetService("ReplicatedStorage").Run.Zoo)
 export type Rect = Maze.Rect
 export type Piece = { kind: string, room: number, x: number, z: number, turn: number, things: { number }, scale: number? }
 export type Tractor = { x: number, z: number, turn: number, cans: { any } } -- where it is parked, and where its fuel lies
-export type Plan = Maze.Plan & { river: Candy.Line?, bridges: { Rect }?, jellies: { any }?, caramel: { any }?, corn: Corn.Corn?, tractor: Tractor?, wading: ((number, number) -> boolean)?, shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }?, town: Town.Town?, breach: { x: number, z: number }?, scenery: { any }?, volcano: any?, vale: Jungle.Vale?, zoo: Zoo.Park?, moon: Lunar.Ground?, pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
+export type Plan = Maze.Plan & { current: River.Bed?, river: Candy.Line?, bridges: { Rect }?, jellies: { any }?, caramel: { any }?, corn: Corn.Corn?, tractor: Tractor?, wading: ((number, number) -> boolean)?, shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }?, town: Town.Town?, breach: { x: number, z: number }?, scenery: { any }?, volcano: any?, vale: Jungle.Vale?, zoo: Zoo.Park?, moon: Lunar.Ground?, pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
 
 local Field = { distance = Ground.distance, Bank = Ground.Bank } :: any
 local CELL, GRID, HALF, STEP, SIDE = Maze.Cell, Maze.Grid, Maze.Half, Maze.Step, Maze.Side
@@ -91,6 +92,7 @@ function Field.boxes(kind: string, x: number, z: number, angle: number): { Box }
 		if sy - h / 2 >= overhead or sy + h / 2 < 0.3 or (row.floor and table.find(row.floor, i)) then -- and a floor is there to be walked on
 			continue
 		end
+		w, d = w * math.cos(math.rad(solid[8] or 0)) + h * math.abs(math.sin(math.rad(solid[8] or 0))), d * math.cos(math.rad(solid[7] or 0)) + h * math.abs(math.sin(math.rad(solid[7] or 0))) -- what leans covers less ground
 		local across, along = if straight then 1 else math.max(1, math.ceil(w / 5)), if straight then 1 else math.max(1, math.ceil(d / 5))
 		for i = 1, across do
 			for j = 1, along do
@@ -1208,6 +1210,9 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 			return not Field.onDeck(board.crossings, x, z) and Ground.distance(stream, x, z) < Ground.Bank
 		end
 		local start = stream[1]
+		if not land.walled then -- a moat stands still. The stream ends at the edge of the land, and what floats comes ashore before that
+			plan.current = { line = stream, half = Ground.Bank, speed = 6, push = 5, stop = River.length(stream) - 16 }
+		end
 		plan.scenery = if land.walled then nil else { { kind = "Waterfall", x = start.x - Furniture.List.Waterfall.d / 2, z = start.z, turn = -math.pi / 2, y = -Ground.Bed } }
 	end
 	if board.vale then

@@ -14,6 +14,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	local here = theatre(true)
 	local base = "src/run/server/"
 	local Moon = here.load("src/run/shared/Moon.luau")
+	local Vehicles = here.load("src/run/shared/Vehicles.luau")
 	local Grid = here.load(base .. "Creatures/Grid.luau")
 	local Stimuli = here.load(base .. "Creatures/Stimuli.luau")
 
@@ -167,7 +168,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		done = if result == "Bump" then "Bump" else done
 	end
 	check("it stops at stones", done == "Bump" and walled.z + Moon.Rover.long <= 30.01)
-	check("driver input is checked", Moon.input(5) == 1 and Moon.input(-0.5) == -0.5 and Moon.input("1") == nil and Moon.input(0 / 0) == nil)
+	check("driver input is checked", Vehicles.input(5) == 1 and Vehicles.input(-0.5) == -0.5 and Vehicles.input("1") == nil and Vehicles.input(0 / 0) == nil)
 	local ax, az = Moon.aside(Moon.rover(0, 0, 0), 1, 2)
 	check("people are pushed aside, not under", not Moon.under(Moon.rover(0, 0, 0), ax, az, 0.5))
 
@@ -388,19 +389,25 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		move(one, wx, wz)
 		local rover_ = folder:FindFirstChild("Rover") -- the pretend server moves a model, not its parts
 		local start = rover_.Position
-		steer.OnServerEvent:Fire(three, 0, 1)
+		local number = 0
+		local function send(player: any, side: any, gas: any)
+			number += 1
+			steer.OnServerEvent:Fire(player, side, gas, number)
+		end
+		send(three, 0, 1)
 		pass(0.5)
 		check("a passenger does not drive", (rover_.Position - start).Magnitude < 0.1)
-		steer.OnServerEvent:Fire(two, "fast", 1)
+		send(two, "fast", 1)
+		steer.OnServerEvent:Fire(two, 0, 1)
 		pass(0.3)
 		check("nonsense is ignored", (rover_.Position - start).Magnitude < 0.1)
 		for _ = 1, 10 do
-			steer.OnServerEvent:Fire(two, 0, 1)
+			send(two, 0, 1)
 			pass(0.1)
 		end
 		local forth = (rover_.Position - start).Magnitude
 		for _ = 1, 10 do
-			steer.OnServerEvent:Fire(two, 0, -1)
+			send(two, 0, -1)
 			pass(0.1)
 		end
 		check("the driver does", forth > 1 or (rover_.Position - start).Magnitude > 1)
@@ -411,7 +418,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 			shoved = shoved and near(one_.dx ^ 2 + one_.dz ^ 2, 1) and math.sqrt(dx * dx + dz * dz) < 60
 		end
 		check("it knocks light things aside", shoved)
-		pass(1) -- it rolls out
+		pass(3) -- it rolls out
 		bumps = {}
 		pass(1)
 		check("but not when it stands", #bumps == 0)
@@ -419,7 +426,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		beasts = { { hunter = "x", x = -rover_.Position.X, z = rover_.Position.Z, body = 6 } }
 		start = rover_.Position
 		for _ = 1, 10 do
-			steer.OnServerEvent:Fire(two, 0, if forth > 1 then 1 else -1)
+			send(two, 0, if forth > 1 then 1 else -1)
 			pass(0.1)
 		end
 		check("a big monster under it does not hold it", (rover_.Position - start).Magnitude > 4)

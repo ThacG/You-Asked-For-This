@@ -78,7 +78,9 @@ local function draw()
 			local item = found[`{cell.place}{cell.slot}`]
 			local before = held[cell]
 			held[cell] = item
-			cell.bay.set(if item then item.kind else nil, if item then item.value else nil, if item then ToolController.Caption(item) else nil, if item then item.m else nil)
+			local me = Players.LocalPlayer
+			local tool = if not item and cell.place == "Hand" and cell.slot == me:GetAttribute("KitSlot") then me:GetAttribute("Kit") else nil
+			cell.bay.set(if item then item.kind elseif tool then "Tool" .. tool else nil, if item then item.value else nil, if item then ToolController.Caption(item) elseif tool then "TASK" else nil, if item then item.m else nil)
 			if item and (not before or before.id ~= item.id) then
 				Drag.hop(cell.bay.view)
 			end
@@ -88,7 +90,7 @@ local function draw()
 		crate.all.Visible = place == "Hand" or place == open
 	end
 	local shelf, count, carried = SHELVES[open], #State.items(open), #State.items("Hand")
-	crates.Hand.title.Text = `POCKETS  {carried}/{RunConfig.HandSlots + (Players.LocalPlayer:GetAttribute("PerkHands") or 0)}`
+	crates.Hand.title.Text = `POCKETS  {carried + (if Players.LocalPlayer:GetAttribute("KitSlot") then 1 else 0)}/{RunConfig.HandSlots + (Players.LocalPlayer:GetAttribute("PerkHands") or 0)}`
 	pockets()
 	crates[open].title.Text = `{shelf.title}  {count}/{shelf.size}`
 	local over = pointed and held[pointed]

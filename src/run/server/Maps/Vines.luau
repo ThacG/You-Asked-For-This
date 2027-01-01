@@ -49,7 +49,7 @@ function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: an
 	local stream = folder("Stream")
 	local water = block(stream, "Water", Vector3.new(Jungle.Edge * 2 + 5, 0.3, Jungle.Half * 2 - 4), at(0, bottom + Jungle.Water, Jungle.Middle), WATER, LOOSE)
 	water.Transparency, water.Reflectance = 0.25, 0.08
-	water:SetAttribute("JungleStream", -v.side) -- clients let it flow this way, see JungleController
+	water:SetAttribute("JungleStream", v.side) -- clients let it flow this way, see JungleController. Its X runs against the one of the map
 	local pool = block(stream, "Water", Vector3.new(Jungle.Pool.w + 6, 0.3, 12), at(v.pool, bottom + Jungle.Water + 0.02, near), WATER, LOOSE)
 	pool.Transparency, pool.Reflectance = 0.25, 0.08
 	local cliff = at(v.side * (Jungle.Edge + 3), bottom, Jungle.Middle) * CFrame.Angles(0, v.side * math.pi / 2, 0)

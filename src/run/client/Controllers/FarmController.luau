@@ -1,7 +1,7 @@
 --!strict
--- The farm on this screen: the tractor glides between what the server says, corn shakes where something walks through it, far fields are
--- drawn as plain blocks, the wind pump turns, and the crop circle hums and lifts you. FarmActs decides everything that counts. The only
--- thing sent from here is where the driver steers.
+-- The farm on this screen: what the prompts of the tractor say, corn shakes where something walks through it, far fields are
+-- drawn as plain blocks, the wind pump turns, and the crop circle hums and lifts you. FarmActs decides everything that counts.
+-- The tractor itself is drawn and driven in VehicleController.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -10,7 +10,6 @@ local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
 local Finds = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Finds"))
-local Furniture = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Furniture"))
 local Fx = require(Client:WaitForChild("Fx"))
 local Obey = require(Client:WaitForChild("Obey"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -22,8 +21,6 @@ local FarmController = {}
 
 local me = Players.LocalPlayer
 local FLAT = Vector3.new(1, 0, 1)
-local GLIDE = 11 -- how quickly the drawing follows the server
-local SEND = 1 / 15 -- seconds between two messages of the driver
 local SHAKE = { near = 7, walk = 0.055, run = 0.11, calm = 0.5, fades = 0.7, slow = 1.5, fast = 18 } -- running shakes it twice as far
 local FIELD = { near = 150, touch = 80, slack = 12, high = 8.2, every = 0.25 } -- from here on a block is drawn plainly
 local FAR = "CornFar"
@@ -31,28 +28,10 @@ local CORN = Color3.fromHex("A8913E") -- what the block looks like from far away
 
 -- Tractor ---------------------------------------------------------------------------------------------------------
 
-type Wheel = { part: BasePart, centre: Vector3, at: CFrame, round: number, way: number }
-type Piece = { part: BasePart, centre: Vector3, trailer: boolean }
 type Rig = {
-	model: Model, body: BasePart, bed: BasePart, art: Folder, pieces: { Piece }, wheels: { Wheel }, seats: { BasePart }, at: CFrame, behind: CFrame,
-	rolled: number, puffAt: number, soundAt: number, links: { RBXScriptConnection },
+	model: Model, body: BasePart, bed: BasePart, links: { RBXScriptConnection },
 }
 local rig: Rig?
-local steer: UnreliableRemoteEvent?
-local controls: any
-local sentAt = 0
-
-local function copies(name: string, home: Instance, act: (BasePart, Vector3) -> ())
-	local set = ReplicatedStorage:FindFirstChild("FarmPieces")
-	for _, ready in if set then set:GetChildren() else {} do
-		if ready.Name == name and ready:IsA("BasePart") then
-			local part = ready:Clone()
-			part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
-			part.Parent = home
-			act(part, (ready:GetAttribute("Centre") or Vector3.zero) :: Vector3)
-		end
-	end
-end
 
 local function words(one: Rig) -- the prompts say what they would do for you
 	local can, rides = me:GetAttribute("FuelCan") == true, me:GetAttribute("Ride") ~= nil
@@ -74,7 +53,6 @@ local function drop()
 		for _, link in one.links do
 			link:Disconnect()
 		end
-		one.art:Destroy()
 	end
 end
 
@@ -84,24 +62,7 @@ local function meet(model: Instance)
 		return
 	end
 	drop()
-	local art = Instance.new("Folder")
-	art.Name = "TractorArt"
-	local low = CFrame.new(0, -3, 0) -- both parts hang this far above the ground, see FarmActs
-	local new: Rig = { model = model, body = body, bed = bed, art = art, pieces = {}, wheels = {}, seats = {}, at = body.CFrame * low, behind = bed.CFrame * low, rolled = 0, puffAt = 0, soundAt = 0, links = {} }
-	for name, trailer in { FarmTractor = false, FarmTrailer = true } do
-		copies(name, art, function(part, centre)
-			table.insert(new.pieces, { part = part, centre = centre, trailer = trailer })
-		end)
-	end
-	for _, one in Furniture.List.FarmTractor.moving or {} :: { any } do
-		copies(one[1], art, function(part, centre)
-			table.insert(new.wheels, { part = part, centre = centre, at = CFrame.new(one[2], one[3], one[4]) * CFrame.Angles(0, math.rad(one[5]), 0), round = one[3], way = if one[5] == 180 then -1 else 1 })
-		end)
-	end
-	for i = 1, #Tractor.Seats do
-		new.seats[i] = model:WaitForChild(`Seat{i}`, 10) :: BasePart
-	end
-	art.Parent = workspace
+	local new: Rig = { model = model, body = body, bed = bed, links = {} }
 	rig = new
 	local function on(name: string, act: () -> ())
 		table.insert(new.links, model:GetAttributeChangedSignal(name):Connect(act))
@@ -113,82 +74,20 @@ local function meet(model: Instance)
 	on("Driver", function()
 		refresh()
 		if model:GetAttribute("Driver") then
-			Sfx.at(new.at.Position, "TaxiHorn", 0.7, 170, 0.6)
+			Sfx.at(body.Position, "TaxiHorn", 0.7, 170, 0.6)
 		end
 	end)
 	on("Thuds", function()
-		local nose = new.at * CFrame.new(0, 3, Tractor.Long)
+		local nose = body.CFrame * CFrame.new(0, 0, Tractor.Long)
 		Sfx.at(nose.Position, "CarBump", 0.7, 120, 0.8)
 		Fx.Chips(nose.Position, Vector3.yAxis)
 	end)
 	on("Glugs", function()
-		Sfx.at(new.at.Position, "SlimeBlorp", 0.6, 60, 0.8)
+		Sfx.at(body.Position, "SlimeBlorp", 0.6, 60, 0.8)
 	end)
 	table.insert(new.links, me:GetAttributeChangedSignal("FuelCan"):Connect(refresh))
 	table.insert(new.links, me:GetAttributeChangedSignal("Ride"):Connect(refresh))
 	refresh()
-end
-
-local function wish(): number -- thumbstick, stick or keys, to the left and to the right
-	if not controls then
-		local scripts = me:FindFirstChild("PlayerScripts")
-		local module = scripts and scripts:FindFirstChild("PlayerModule")
-		if module then
-			local ok, found = pcall(function()
-				return (require :: any)(module):GetControls()
-			end)
-			controls = if ok then found else nil
-		end
-	end
-	return if controls then (controls:GetMoveVector() :: Vector3).X else 0
-end
-
-local function drive(dt: number)
-	local one = rig
-	if not one then
-		return
-	elseif not one.body.Parent then
-		drop()
-		return
-	end
-	local low, share = CFrame.new(0, -3, 0), 1 - math.exp(-GLIDE * dt)
-	local goal, behind = one.body.CFrame * low, one.bed.CFrame * low
-	local before = one.at.Position
-	if (goal.Position - before).Magnitude > 30 then
-		one.at, one.behind = goal, behind
-	else
-		one.at, one.behind = one.at:Lerp(goal, share), one.behind:Lerp(behind, share)
-	end
-	local far = (one.at.Position - before):Dot(one.at.LookVector) * -1 -- it looks along +Z
-	one.rolled += far
-	local state, now = one.model:GetAttribute("State"), os.clock()
-	local runs = state == "Drive" or state == "Back" or state == "Brake" or state == "Bump"
-	local shiver = if runs and not Ui.calm() then CFrame.new(0, math.abs(math.sin(now * 26)) * 0.06, 0) else CFrame.identity
-	for _, piece in one.pieces do
-		piece.part.CFrame = (if piece.trailer then one.behind else one.at) * shiver * CFrame.new(piece.centre)
-	end
-	for _, wheel in one.wheels do
-		wheel.part.CFrame = one.at * wheel.at * CFrame.Angles(wheel.way * one.rolled / wheel.round, 0, 0) * CFrame.new(wheel.centre)
-	end
-	for i, seat in one.seats do -- so that whoever sits there glides along with it
-		local spot = Tractor.Seats[i]
-		seat.CFrame = (if i == 1 then one.at else one.behind) * CFrame.new(spot[1], spot[2], spot[3]) * CFrame.Angles(0, math.pi, 0)
-	end
-	if runs then
-		local rough = ((one.model:GetAttribute("Fuel") or 0) :: number) < 8 -- it coughs before it stops
-		if now > one.soundAt then
-			one.soundAt = now + (if rough then 1.3 else 0.85)
-			Sfx.at(one.at.Position + Vector3.yAxis * 4, "CarPass", 0.5, 190, if state == "Drive" then 0.55 else 0.42)
-		end
-		if now > one.puffAt then
-			one.puffAt = now + (if Ui.calm() or not Obey.look().extras then 0.6 else 0.22)
-			Fx.Step((one.at * CFrame.new(0, 0.3, -Tractor.Long)).Position, if rough then 0.6 else 0.3)
-		end
-	end
-	if me:GetAttribute("Ride") == "Drive" and now - sentAt > SEND and steer then
-		sentAt = now
-		steer:FireServer(wish())
-	end
 end
 
 -- Corn ------------------------------------------------------------------------------------------------------------
@@ -448,9 +347,6 @@ local function tagged(tag: string, come: (Instance) -> (), go: ((Instance) -> ()
 end
 
 function FarmController.Start()
-	task.spawn(function()
-		steer = ReplicatedStorage:WaitForChild("RunState"):WaitForChild("Steer") :: UnreliableRemoteEvent
-	end)
 	workspace.ChildAdded:Connect(enter)
 	workspace.ChildRemoved:Connect(leave)
 	local now = workspace:FindFirstChild("ContractMap")
@@ -464,19 +360,12 @@ function FarmController.Start()
 	end)
 	tagged("CornRow", sow, forget)
 	tagged("Find", found)
-	UserInputService.JumpRequest:Connect(function() -- works on a keyboard, a controller and a phone
-		local ride = me:GetAttribute("Ride")
-		if (ride == "Drive" or ride == "Trailer" or ride == "RoverDrive" or ride == "RoverSeat") and steer then -- a slide or the duck has its own way off
-			steer:FireServer("Off")
-		end
-	end)
 	Players.PlayerRemoving:Connect(function(player)
 		if player.Character then
 			paces[player.Character] = nil
 		end
 	end)
 	RunService.PreRender:Connect(function(dt)
-		drive(dt)
 		sway(dt)
 		local turn = os.clock() * (if Ui.calm() then 0.5 else 1.4)
 		for i = #fans, 1, -1 do

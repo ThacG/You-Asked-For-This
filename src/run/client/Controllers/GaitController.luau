@@ -14,6 +14,7 @@ local Problems = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Pro
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
 local State = require(Client:WaitForChild("State"))
 local Thumbs = require(Client:WaitForChild("Thumbs"))
+local Vehicles = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Vehicles"))
 local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
 
 local GaitController = {}
@@ -109,11 +110,12 @@ local function build(): ScreenGui
 	end
 	local function show()
 		for _, button in buttons do
-			button.base.Visible = UserInputService.PreferredInput == Enum.PreferredInput.Touch and State.get("Phase") == "Contract" and not GaitController.Covered
+			button.base.Visible = UserInputService.PreferredInput == Enum.PreferredInput.Touch and State.get("Phase") == "Contract" and not GaitController.Covered and not Vehicles.of(player:GetAttribute("Ride")) -- a driver has pedals there
 		end
 	end
 	redraw = show
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(show)
+	player:GetAttributeChangedSignal("Ride"):Connect(show)
 	State.on({ "Phase" }, function()
 		show()
 		if State.get("Phase") ~= "Contract" then

@@ -294,17 +294,43 @@ local function float()
 	end
 end
 
+-- Backwards legs become normal at the door of the capsule. Whoever walks through keeps the legs they came with until they let go or turn
+-- the stick: otherwise the key that took them in takes them straight out again, and nobody gets past the door.
+local stride = { inside = false, flipped = false, way = nil :: Vector3? }
+local function backwards(inside: boolean, on: boolean, want: Vector3): boolean
+	local flipped = on and not inside
+	local way = if want.Magnitude > 0.1 then workspace.CurrentCamera.CFrame:VectorToObjectSpace(want).Unit else nil
+	if inside ~= stride.inside and on and way then
+		stride.way = way -- over the sill in the middle of a step
+	elseif not on or not way or (stride.way and stride.way:Dot(way) < 0.6) then
+		stride.way = nil
+	end
+	stride.inside = inside
+	if not stride.way then
+		stride.flipped = flipped
+	end
+	return stride.flipped
+end
+
 -- Runs right after the controls, in the same way as SlipController.
 local function legs()
 	local folder = map()
 	local root, humanoid = body()
-	if not folder or not root or not humanoid or humanoid.Sit or aboard(root.Position) then
+	if not folder or not root or not humanoid or humanoid.Sit then
 		return
 	end
-	local flip, wind = wave(folder, "Backwards"), wave(folder, "Wind")
+	local flip, inside = wave(folder, "Backwards"), aboard(root.Position)
+	local turned = backwards(inside, flip ~= nil and flip.step == "On", wish(humanoid))
+	if inside then
+		if turned then
+			humanoid:Move(-wish(humanoid), false)
+		end
+		return
+	end
+	local wind = wave(folder, "Wind")
 	local move: Vector3? = nil
 	if flip and flip.step == "On" then
-		move = -wish(humanoid)
+		move = if turned then -wish(humanoid) else nil
 	elseif wind and wind.step == "On" then
 		local way = blow(folder, wind)
 		if not sheltered(root, way) then

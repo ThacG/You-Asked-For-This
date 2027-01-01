@@ -10,6 +10,7 @@ local Client = script.Parent.Parent
 local Common = ReplicatedStorage:WaitForChild("Common")
 local Fx = require(Client:WaitForChild("Fx")) :: any
 local HandsController = require(script.Parent:WaitForChild("HandsController")) :: any
+local Motion = require(Client:WaitForChild("Motion")) :: any
 local MutationLook = require(Common:WaitForChild("Client"):WaitForChild("MutationLook")) :: any
 local Sfx = require(Client:WaitForChild("Sfx")) :: any
 
@@ -66,7 +67,7 @@ local function look()
 		if not dressed[one.body] then
 			local lit = lights < LIT
 			lights += if lit then 1 else 0
-			dressed[one.body] = { stop = MutationLook.dress(one.body, one.list, { light = lit, float = one.body.Anchored }), lit = lit }
+			dressed[one.body] = { stop = MutationLook.dress(one.body, one.list, { light = lit, float = one.body.Anchored and not Motion.On(one.body) }), lit = lit }
 		end
 	end
 end
@@ -96,6 +97,8 @@ local function celebrate(player: Player)
 end
 
 function LootController.Start()
+	Motion.Started = undress -- what hovers over its place would fight with whatever carries it. It is dressed again in a moment
+	Motion.Start()
 	Players.PlayerAdded:Connect(celebrate)
 	for _, player in Players:GetPlayers() do
 		celebrate(player)

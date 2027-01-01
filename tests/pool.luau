@@ -375,7 +375,7 @@ return function(run: any, theatre: any): string
 		local hold = 1
 		spot(one, state.holds[hold].x + net.ladders[1].dx * 2, -2.4, state.holds[hold].z + net.ladders[1].dz * 2)
 		remote.OnServerEvent:Fire(one, "Hold", hold)
-		check(say("held"), one:GetAttribute("Holding") == hold)
+		check(say("held"), one:GetAttribute("HandHold") == hold)
 		spot(two, b.x, -2.4, b.z - 12)
 		local furthest = 0
 		pass(6, function(dt)
@@ -388,9 +388,9 @@ return function(run: any, theatre: any): string
 		check(say("loose things go to the shallow end"), floor[raft.id].Z < from - 20)
 		check(say("and so do monsters"), (wader.x - wading.x) ^ 2 + (wader.z - wading.z) ^ 2 > 16)
 		pass(4)
-		check(say("nobody holds on after it"), one:GetAttribute("Holding") == nil)
+		check(say("nobody holds on after it"), one:GetAttribute("HandHold") == nil)
 		remote.OnServerEvent:Fire(one, "Hold", hold)
-		check(say("nor before the next bell"), one:GetAttribute("Holding") == nil)
+		check(say("nor before the next bell"), one:GetAttribute("HandHold") == nil)
 		beasts = {}
 
 		-- Slides ------------------------------------------------------------------------------------------------------
@@ -612,7 +612,7 @@ return function(run: any, theatre: any): string
 		check(say("no wading without water"), one:GetAttribute("Wade") == nil and creatures.Drag(canal.x, canal.z) == 1)
 		check(say("the heavy thing lies on the bottom now"), math.abs(floor[held.id].Y - DECK - 2 + Pool.depth(net, -floor[held.id].X, floor[held.id].Z)) < 0.3)
 		check(say("the duck waits"), map.pool.ducks:GetAttribute("Drifts") == false)
-		check(say("no wave in an empty pool"), one:GetAttribute("Holding") == nil)
+		check(say("no wave in an empty pool"), one:GetAttribute("HandHold") == nil)
 		-- One and a parcel stay in the pump room until it closes, two stands on the bottom.
 		local stray = storage.Spawn(light, 20, CF.new(0, 0, 0))
 		storage.Return(stray.id, V.new(-net.pump.x, DECK - Pool.Basin.deep, net.pump.z + 4))
@@ -718,7 +718,7 @@ return function(run: any, theatre: any): string
 		remote.OnServerEvent:Fire(one, "Slide", 1)
 		act.unload(now)
 		for _, player in { one, two } do
-			for _, name in { "Wade", "Hushed", "Wet", "Ride", "Slide", "SlideFast", "Holding", "Duck", "Sauna", "Cough", "Steamed" } do
+			for _, name in { "Wade", "Hushed", "Wet", "Ride", "Slide", "SlideFast", "HandHold", "Duck", "Sauna", "Cough", "Steamed" } do
 				check(say(`{name} is gone at the end`), player:GetAttribute(name) == nil)
 			end
 		end

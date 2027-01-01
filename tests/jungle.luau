@@ -272,6 +272,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		return part
 	end
 	local Vines = here.load(base .. "Maps/Vines.luau")
+	local bird: any = nil -- the thing to catch, once somebody has put it down
 	local acts = here.load(base .. "JungleActs.luau")({
 		toMap = function(position)
 			return -position.X, position.Z
@@ -283,6 +284,12 @@ return function(run: any, server: any, Field: any, theatre: any): string
 			table.insert(hurt, damage)
 			player.Character:FindFirstChildOfClass("Humanoid").Health -= damage
 			return true
+		end,
+		refloat = function(way)
+			local to = bird and way(bird)
+			if to then
+				bird = to.Position
+			end
 		end,
 	})
 	local act = acts.Vines
@@ -504,6 +511,30 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		pass(0.2)
 		check(say("whoever is down gets washed to the bank"), refloat[1].at.Y > -1)
 		refloat = {}
+		local current = one:GetAttribute("Current")
+		check(say("the water pulls towards the pool"), current ~= nil and -current.X * (v.pool - wetX) > 0 and current.Magnitude <= Jungle.Tow + 0.2 and current.Magnitude > 3)
+		spot(one, wetX, 160 - Jungle.Half + Jungle.Lip + 2, -Jungle.Deep)
+		pass(0.2)
+		local slack = one:GetAttribute("Current")
+		check(say("less at the ladders"), slack == nil or slack.Magnitude < current.Magnitude * 0.6)
+		spot(one, v.pool, 156, -Jungle.Deep)
+		pass(0.2)
+		check(say("and not at all where the way out is"), one:GetAttribute("Current") == nil)
+		spot(one, wetX, 160, 0.25)
+		pass(0.2)
+		check(say("nor high above it"), one:GetAttribute("Current") == nil)
+		spot(one, wetX, 160, -Jungle.Deep)
+		bird = V.new(-wetX, -18, 160)
+		pass(1)
+		check(say("the put down target floats"), math.abs(-bird.X - wetX) > 5 and bird.Y < -15)
+		pass(45)
+		check(say("and comes ashore at the slope"), math.abs(-bird.X - v.pool) < 10 and bird.Z < 149)
+		bird = nil
+		beasts = { { hunter = "imp", x = wetX, z = 160, body = 2 } }
+		carried.imp, dunked.imp = nil, nil
+		pass(4)
+		check(say("a small monster drifts while it looks for a way out"), carried.imp and math.abs(carried.imp.x - wetX) > math.min(25, math.abs(v.pool - wetX) - 3))
+		beasts = {}
 		local boat = storage.Spawn("JungleHeavy", 93, CF.new(-v.side * 170, -10, 158))
 		pass(1)
 		check(say("heavy loot floats, too"), math.abs(floor[boat.id].Y + Jungle.Deep - Jungle.Water) < 1)

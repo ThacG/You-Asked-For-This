@@ -24,6 +24,7 @@ Jungle.Middle, Jungle.Half, Jungle.Deep = 160, 17, 20 -- z of its middle, half i
 Jungle.Cliff = 3.5 -- studs over which the sides come down
 Jungle.Water = 1.8 -- how deep the stream is
 Jungle.Flow = 9 -- studs a second
+Jungle.Tow = 6 -- and what it does to somebody who stands in it, less at the sides, where the ladders are
 Jungle.Pool = { w = 24, from = 123, to = 149 } -- a slope beside the pool, where everybody can walk out
 Jungle.Edge = 186 -- how far to the sides the water runs
 Jungle.Lip = 5 -- the plate at the top of a ladder

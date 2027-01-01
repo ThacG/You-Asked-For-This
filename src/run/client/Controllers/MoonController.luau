@@ -1,7 +1,7 @@
 --!strict
 -- What the moon looks and sounds like: the blue planet in the black sky, round helmets, the footprints, falling meteors and their craters,
--- red lamps before a shower and a world that is hardly heard outdoors. Also sends what the driver of the rover wants. Only looks and
--- input: the prints, the hits and the rover itself are the server's.
+-- red lamps before a shower and a world that is hardly heard outdoors. Only looks: the prints and
+-- the hits are the server's, and the rover is drawn and driven in VehicleController.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -13,7 +13,6 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
 local Moon = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Moon"))
 
-local SEND = 1 / 15 -- seconds between two messages of the driver
 local PRINT, DUST = Color3.fromHex("55545C"), Color3.fromHex("B6B5BC")
 local SEA, LAND = Color3.fromHex("2E6FD8"), Color3.fromHex("4FA864")
 local RED = Color3.fromHex("FF3B30")
@@ -31,9 +30,7 @@ local prints: { [string]: BasePart } = {}
 local falling: { [Instance]: { shadow: BasePart, rock: BasePart, at: Vector3, since: number } } = {}
 local lamps: { [Light]: Color3 } = {}
 local helmets: { [Model]: BasePart } = {}
-local steer: UnreliableRemoteEvent?
-local controls: any
-local sentAt, checked = 0, 0
+local checked = 0
 
 local function make(size: Vector3, color: Color3, shape: Enum.PartType?, material: Enum.Material?): Part
 	local part = Props.plain(size, color, shape)
@@ -206,21 +203,6 @@ local function enter(new: Instance)
 	end)
 end
 
-local function wish(): Vector2 -- thumbstick, stick or keys: to the side, and ahead
-	if not controls then
-		local scripts = LocalPlayer:FindFirstChild("PlayerScripts")
-		local module = scripts and scripts:FindFirstChild("PlayerModule")
-		if module then
-			local ok, found = pcall(function()
-				return (require :: any)(module):GetControls()
-			end)
-			controls = if ok then found else nil
-		end
-	end
-	local way: Vector3 = if controls then controls:GetMoveVector() else Vector3.zero
-	return Vector2.new(way.X, -way.Z)
-end
-
 local function frame()
 	if not map then
 		return
@@ -238,11 +220,6 @@ local function frame()
 		one.rock.CFrame = CFrame.new(one.at + Vector3.new(20, 90, 0) * (1 - share))
 	end
 	Sfx.quiet(if LocalPlayer:GetAttribute("Airless") then Moon.Muffle else 1)
-	if LocalPlayer:GetAttribute("Ride") == "RoverDrive" and steer and now - sentAt > SEND then
-		sentAt = now
-		local way = wish()
-		steer:FireServer(way.X, way.Y)
-	end
 	if now - checked > 1 then
 		checked = now
 		for _, player in Players:GetPlayers() do
@@ -254,9 +231,6 @@ local function frame()
 end
 
 function MoonController.Start()
-	task.spawn(function()
-		steer = ReplicatedStorage:WaitForChild("RunState"):WaitForChild("Steer") :: UnreliableRemoteEvent
-	end)
 	workspace.ChildAdded:Connect(enter)
 	local existing = workspace:FindFirstChild("ContractMap")
 	if existing then

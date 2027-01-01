@@ -18,6 +18,7 @@ Deep.Turtle = 3 -- seconds the ride takes
 Deep.TurtleAir = 30
 Deep.Wide = 14 -- of a current
 Deep.Push = 12 -- studs a second
+Deep.Loose = 0.5 -- loot goes this much of it
 Deep.Turn = 40 -- seconds until a current turns round
 Deep.Warn = 5
 Deep.Jump = 2 -- times as high

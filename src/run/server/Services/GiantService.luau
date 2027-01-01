@@ -1,5 +1,5 @@
 --!strict
--- The monster that is too big for the place walks through it. What it does is decided in Creatures/Giant, StrikeService makes it hurt,
+-- The monster that is too big for the place walks through it, and in the open also over the whole map between two attacks. What it does is decided in Creatures/Giant, StrikeService makes it hurt,
 -- and clients draw the whole animal from its body part and its steps, see KaijuController.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local Floor = require(script.Parent.Parent.Floor)
+local Smash = require(script.Parent.Parent.Smash)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local Giant = require(script.Parent.Parent.Creatures.Giant)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
@@ -20,6 +21,10 @@ local THINK = 0.1
 local LOUD = { Sprint = 150, Walk = 85 } -- how far its ears reach
 local CRYING = 120 -- whoever carries the target is easy to find
 local FIRST, APART = 14, 11 -- seconds until the first visit, and until the second one of two
+
+local function light(kind: string): boolean
+	return Smash.Class[kind] == "Light"
+end
 
 type Beast = { mind: Giant.Mind, part: BasePart?, mode: string }
 type Scene = { map: any, sheet: any, beasts: { Beast }, at: number, before: { [Player]: { x: number, z: number, vx: number, vz: number, at: number } } }
@@ -140,9 +145,18 @@ function GiantService.Step(clock: number)
 	now.at = clock + THINK
 	local crowd = people(now, clock)
 	local rage = table.find(now.sheet.twists, "Rage") ~= nil
+	local function blocked(x: number, z: number, radius: number): (boolean, boolean)
+		return Giant.crowded(now.map.plan, SmashService.Broken() or {}, light, x, z, radius)
+	end
 	for i, beast in now.beasts do
 		local mind = beast.mind
-		Giant.step(mind, { now = clock, people = crowd, depth = now.sheet.depth, rage = rage })
+		local others = {}
+		for j, other in now.beasts do
+			if j ~= i then
+				table.insert(others, other.mind)
+			end
+		end
+		Giant.step(mind, { now = clock, people = crowd, depth = now.sheet.depth, rage = rage, others = others, blocked = blocked })
 		show(now, beast, i)
 		for _, strike in mind.strikes :: { any } do
 			if strike.kind == "Step" then
@@ -155,7 +169,15 @@ function GiantService.Step(clock: number)
 					end
 				end
 			end
-			StrikeService.Add(strike, i)
+			local zone = StrikeService.Add(strike, i)
+			if strike.kind == "Step" then
+				if zone then
+					zone:SetAttribute("Swing", strike.swing)
+				end
+				if beast.part then -- for whoever comes later, or was too far away to see the step
+					beast.part:SetAttribute(if strike.foot == 1 then "FootR" else "FootL", now.map.place(Vector3.new(strike.x, 0, strike.z)).Position)
+				end
+			end
 		end
 		table.clear(mind.strikes)
 	end

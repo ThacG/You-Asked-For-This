@@ -341,6 +341,8 @@ function Vale.height(seed: number, land: any, plan: any, flats: { any }): (numbe
 	for _, vine in v.vines do
 		vine.y = if vine.deck then v.nests[vine.deck].y + Jungle.Up + 26 elseif vine.line then Jungle.Tied else height(vine.x, vine.z) + Jungle.Tied
 	end
+	-- From the waterfall to the pool. Behind the pool the water is calm.
+	plan.current = { line = { { x = v.side * Jungle.Edge, z = Jungle.Middle }, { x = v.pool, z = Jungle.Middle } }, half = Jungle.Half - Jungle.Cliff, speed = Jungle.Flow, push = Jungle.Tow }
 	plan.wading = function(x: number, z: number): boolean
 		return Jungle.down(v, x, z) > Jungle.Deep - Jungle.Water + 0.2
 	end

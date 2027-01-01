@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 376 | 8.3 | 373 | 0 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 171 | 9.0 | 171 | 0 | 0 |
+| [Concept art](#concept-art) | 172 | 9.0 | 172 | 0 | 0 |
 
 ## Make these again first
 
@@ -1384,6 +1384,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Monsters 7 A](../assets/previews/Concept_Monsters7_A.png) | fur of the rat and trim of Santa have to become chunky tufts | gate |
 | **9** | [Offices A](../assets/previews/Concept_Offices_A.png) | violet is stronger than in the lobby; two storeys need a wide stair for the camera | gate |
 | **9** | [Targets 6 A](../assets/previews/Concept_Targets6_A.png) | The trophy's legs are small, so its run has to be read from the whole cup | gate |
+| **9** | [Tornado B](../assets/previews/Concept_Tornado_B.png) | arms end in big hands that the wind cannot hold, they need their own movement | gate |
 | **9** | [Tutorial Icon A](../assets/previews/Concept_Tutorial_Icon_A.png) | at 64 pixels the cardboard dinosaur and the tick are hard to make out | gate |
 | **9** | [Underwater A](../assets/previews/Concept_Underwater_A.png) | very many corals, build few kinds and repeat them; light on the sand by texture | gate |
 | **9.1** | [Boss B](../assets/previews/Concept_Boss_B.png) | an angry moustached manager is the more common idea | gate |

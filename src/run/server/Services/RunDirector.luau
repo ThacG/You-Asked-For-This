@@ -347,6 +347,9 @@ local function publish()
 	end
 	StateService.Set("EndsAt", ends)
 	StateService.Set("Soon", soon)
+	if not soon then
+		StateService.Set("LeftBy", nil)
+	end
 	StateService.Set("Job", ContractService.Phase())
 	StateService.Set("Target", ContractService.Target())
 	StateService.Set("Phase", current.phase)
@@ -760,9 +763,7 @@ local function leave(player: Player)
 	if run and run.phase == "Contract" then
 		local was = select(2, ContractService.EndsAt())
 		if ContractService.Leave(player, crew(), clock()) and not was then
-			for _, other in crew() do
-				StateService.Tell(other, "Leaving")
-			end
+			StateService.Set("LeftBy", player.DisplayName) -- the plate that counts down says who it was
 		end
 	end
 end
@@ -825,7 +826,7 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 	elseif action == "Drop" then
 		-- What fills both arms first, then what the screen shows in the hand, small things for the task, and a borrowed tool last.
 		StorageService.Select(player, first) -- the screen may be a moment ahead
-		local tool = player:GetAttribute("Kit") ~= nil and StorageService.Held(player) == nil
+		local tool = player:GetAttribute("KitSlot") ~= nil and player:GetAttribute("Slot") == player:GetAttribute("KitSlot")
 		local done = CarryService.PutDown(player) or (player:GetAttribute("Carrying") ~= nil and ContractService.PutDown(player, true)) or (not tool and StorageService.Drop(player, first))
 		if not done and not ContractService.PutDown(player, true) then
 			RackService.PutDown(player)

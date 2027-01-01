@@ -13,8 +13,10 @@ Volcano.Pause = 25 -- what one pump buys
 Volcano.Turn = 4 -- seconds at its wheel
 Volcano.Pumps = 3
 Volcano.Loud = 260 -- how far a pump carries
-Volcano.Hurt = 20 -- what the lava costs
-Volcano.Spare = 15 -- health it never takes
+Volcano.Hurt = 14 -- what a second in the lava costs, for as long as somebody stands in it
+Volcano.Bite = 0.25 -- seconds between two bites of it
+Volcano.Deep = 3 -- over this many studs of it cost double, so nobody walks along the bottom
+Volcano.Pace = 0.6 -- how fast people wade
 Volcano.Stone = 8 -- seconds a monster stands as black stone
 Volcano.Big = 5 -- a body this large wades through
 Volcano.Vent = 12 -- seconds between two blows
@@ -249,9 +251,9 @@ function Volcano.way(land: Land, rim: number, x: number, z: number): number?
 	return best
 end
 
--- What one touch costs.
-function Volcano.cost(health: number): number
-	return math.max(0, math.min(Volcano.Hurt, health - Volcano.Spare))
+-- What one bite costs, with so many studs of lava above the feet.
+function Volcano.cost(deep: number): number
+	return Volcano.Hurt * Volcano.Bite * (if deep > Volcano.Deep then 2 else 1)
 end
 
 -- Vents blow together: how often by now, and how long until the next one.

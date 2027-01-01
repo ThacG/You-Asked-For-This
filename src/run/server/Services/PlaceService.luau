@@ -19,6 +19,7 @@ local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CastleActs = require(script.Parent.Parent.CastleActs)
 local CreatureService = require(script.Parent.CreatureService)
+local Currents = require(script.Parent.Parent.Currents)
 local FarmActs = require(script.Parent.Parent.FarmActs)
 local Floor = require(script.Parent.Parent.Floor)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
@@ -33,6 +34,7 @@ local StorageService = require(script.Parent.StorageService)
 
 local PlaceService = {}
 
+PlaceService.Burn = nil :: ((Player, number) -> ())? -- what hurts for as long as somebody stands in it
 PlaceService.Hit = nil :: ((Player, number, string, Vector3?) -> boolean)? -- set by ContractService, never deadly
 PlaceService.Uphill = nil :: (((number, number) -> (number?, number?)) -> ())? -- set by ContractService: moves the thing to catch
 
@@ -42,7 +44,7 @@ type Spot = { part: BasePart, at: Gadgets.Gadget, stand: CFrame, name: string, p
 type Car = { lane: number, long: number, back: boolean, starts: number, nose: number, by: Player?, hit: { [any]: boolean }, crushed: number }
 type Job = {
 	row: Places.Place, reward: number, map: any, seed: number, spots: { Spot }, now: number, opened: number?, lasts: number?, lava: any?, moon: any?, nextAt: number, round: number, on: any?,
-	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, bill: number?, hotel: any?, airport: any?, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, lanes: { Roads.Road }, cars: { Car }, random: Random,
+	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, bill: number?, hotel: any?, airport: any?, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, water: any?, lanes: { Roads.Road }, cars: { Car }, random: Random,
 }
 type Act = { load: ((Job) -> ())?, step: ((Job, number) -> ())?, use: ((Job, number, Player) -> ())?, unload: ((Job) -> ())?, began: ((Job, number, Player) -> ())?, ended: ((Job, number, Player) -> ())?, action: string?, hold: number? }
 local job: Job?
@@ -278,6 +280,13 @@ acts.Gates = {
 		pull(now, now.spots[index].at.shift :: number, player)
 	end,
 }
+
+local function refloat(way: (Vector3) -> (CFrame?, boolean?)) -- the thing to catch, once somebody has put it down
+	if PlaceService.Refloat then
+		PlaceService.Refloat(way)
+	end
+end
+
 -- Forest ----------------------------------------------------------------------------------------------------------
 
 local function warm(now: Job) -- where nothing that hunts may go
@@ -310,6 +319,7 @@ local function wade(now: Job)
 		if player:GetAttribute("Wade") ~= slow then
 			player:SetAttribute("Wade", slow)
 		end
+		Currents.person(now, player, slow ~= nil)
 	end
 end
 
@@ -318,10 +328,14 @@ local function dry()
 	for _, player in Players:GetPlayers() do
 		player:SetAttribute("Wade", nil)
 	end
+	Currents.clear()
 end
 
 acts.Fires = {
-	load = soak,
+	load = function(now)
+		now.water = Currents.new()
+		soak(now)
+	end,
 	action = "Light fire", hold = 0.6,
 	use = function(now, index, player)
 		now.fires[index] = now.now + now.row.lasts
@@ -332,6 +346,7 @@ acts.Fires = {
 	end,
 	step = function(now, clock)
 		wade(now)
+		Currents.step(now, now.water, clock, { refloat = refloat })
 		for index, over in now.fires do
 			if clock >= over then
 				now.fires[index] = nil
@@ -623,16 +638,17 @@ local tools = {
 	hit = function(player: Player, hurts: number, why: string): boolean
 		return PlaceService.Hit ~= nil and PlaceService.Hit(player, hurts, why, nil)
 	end,
+	burn = function(player: Player, hurts: number)
+		if PlaceService.Burn then
+			PlaceService.Burn(player, hurts)
+		end
+	end,
 	uphill = function(way: (number, number) -> (number?, number?))
 		if PlaceService.Uphill then
 			PlaceService.Uphill(way)
 		end
 	end,
-	refloat = function(way: (Vector3) -> (CFrame?, boolean?))
-		if PlaceService.Refloat then
-			PlaceService.Refloat(way)
-		end
-	end,
+	refloat = refloat,
 }
 for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, CandyActs, VolcanoActs, DeepActs, MoonActs, AirportActs, JungleActs, PoolActs, ZooActs } do
 	for only, act in more(tools) do

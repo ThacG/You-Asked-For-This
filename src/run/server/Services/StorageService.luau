@@ -10,6 +10,7 @@ local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local Floor = require(script.Parent.Parent.Floor)
 local Ledger = require(script.Parent.Parent.Ledger)
+local Glide = require(ReplicatedStorage.Run.Glide)
 local Items = require(ReplicatedStorage.Common.Items)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local Mutations = require(ReplicatedStorage.Common.Mutations)
@@ -133,7 +134,9 @@ local hands: { [Player]: { id: any, character: Model, body: BasePart } } = {} --
 local heavy: { [Player]: boolean } = {} -- whose arms are full because of loot
 local floor: { [number]: CFrame } = {} -- where loose items lie
 local dropped: { [number]: boolean } = {} -- loose items that somebody put down
-local hung: { [number]: boolean } = {} -- loose items that were put into the air on purpose: no gravity, a bubble, a claw
+local hung: { [number]: boolean } = {} -- loose items that were put into the air on purpose: a bubble, a claw
+local moving: { [number]: number } = {} -- what something carries or pushes along, and when it did so last
+local REST = 1.2 -- seconds without a step, and it lies still again
 
 -- 0 means empty hands: everything stays in the pockets.
 local function slotOf(player: Player): number
@@ -154,8 +157,12 @@ local function hold(player: Player)
 	if item and not big and player:GetAttribute("Carrying") then -- a teammate or the chicken is in the way
 		item = nil
 	end
-	-- A borrowed tool has no pocket: it is in the hand whenever nothing else is, and hangs from the belt otherwise, see RackService.
-	local kit = if not item and not player:GetAttribute("Carrying") then player:GetAttribute("Kit") else nil
+	-- A borrowed tool takes up a pocket. It is in the hand while that one is in use, and hangs from the belt otherwise, see RackService.
+	local kitSlot = if ledger.kits then ledger.kits[player.UserId] else nil
+	if player:GetAttribute("KitSlot") ~= kitSlot then
+		player:SetAttribute("KitSlot", kitSlot)
+	end
+	local kit = if not item and kitSlot and kitSlot == slotOf(player) and not player:GetAttribute("Carrying") then player:GetAttribute("Kit") else nil
 	local kind: string?, id: any = if item then item.kind elseif kit then "Tool" .. kit else nil, if item then item.id else kit
 	player:SetAttribute("Holding", kind)
 	local root, character = Body.root(player), player.Character
@@ -196,15 +203,43 @@ local function under(at: Vector3): number?
 	return if hit then hit.Position.Y else nil
 end
 
+local function hangs(item: Ledger.Item, spot: CFrame): boolean
+	local solid = under(spot.Position)
+	return solid == nil or solid < spot.Y - high(item) / 2 - 0.6
+end
+
+-- Something moves it in steps from now on. Every screen draws that smoothly, see the client's Motion.
+local function glides(id: number, body: BasePart)
+	if not moving[id] then
+		CollectionService:AddTag(body, Glide.Moves)
+	end
+	moving[id] = os.clock()
+	if body:GetAttribute("Toss") then -- whatever it was falling from, this is stronger
+		body:SetAttribute("Toss", nil)
+	end
+end
+
+-- It is let go of here and ends up where it lies already. Only for the eye: whoever is quick picks it up in the air.
+local function tosses(id: number, from: Vector3, hop: number?)
+	local body, to = bodies[id], floor[id]
+	if body and to and (from - to.Position).Magnitude > 0.5 then
+		body:SetAttribute("TossFrom", from)
+		body:SetAttribute("TossTo", to)
+		body:SetAttribute("TossTime", Glide.toss(from, to.Position, workspace.Gravity, hop))
+		body:SetAttribute("Toss", workspace:GetServerTimeNow()) -- last, because screens wait for it
+		CollectionService:AddTag(body, Glide.Falls)
+	end
+end
+
 local function show(item: Ledger.Item)
 	if bodies[item.id] then
 		bodies[item.id]:Destroy()
 		bodies[item.id] = nil
 	end
+	moving[item.id] = nil
 	local spot = floor[item.id]
 	if item.place == "World" and spot then
-		local solid = under(spot.Position)
-		hung[item.id] = solid == nil or solid < spot.Y - high(item) / 2 - 0.6
+		hung[item.id] = hangs(item, spot)
 		local body = make(item)
 		body:SetAttribute("Item", item.id)
 		body:PivotTo(spot)
@@ -267,6 +302,7 @@ function StorageService.Use(new: Ledger.Ledger)
 	table.clear(floor)
 	table.clear(dropped)
 	table.clear(hung)
+	table.clear(moving)
 	table.clear(born)
 	for _, item in ledger.items do
 		if item.m then -- a save may be older or newer than this server
@@ -525,7 +561,22 @@ end
 
 -- Is there a pocket left?
 function StorageService.Free(player: Player): boolean
-	return #Ledger.carried(ledger, player.UserId) < Ledger.hands(ledger, player.UserId) and not Ledger.heavy(ledger, player.UserId)
+	local kit = if ledger.kits and ledger.kits[player.UserId] then 1 else 0
+	return #Ledger.carried(ledger, player.UserId) + kit < Ledger.hands(ledger, player.UserId) and not Ledger.heavy(ledger, player.UserId)
+end
+
+-- A pocket for a borrowed tool, the one in use when it is empty. False when all are full.
+function StorageService.Reserve(player: Player): boolean
+	local slot = Ledger.reserve(ledger, player.UserId, slotOf(player))
+	if slot and not player:GetAttribute("Carrying") then
+		player:SetAttribute("Slot", slot)
+	end
+	return slot ~= nil
+end
+
+function StorageService.Release(player: Player)
+	Ledger.release(ledger, player.UserId)
+	hold(player)
 end
 
 -- A disconnect aboard must not strand the only evidence camera.
@@ -604,17 +655,8 @@ function StorageService.Settle(at: Vector3, reach: number)
 			continue
 		end
 		floor[item.id] = to
-		task.spawn(function()
-			local starts, deep = workspace:GetServerTimeNow(), spot.Y - to.Y
-			while floor[item.id] == to and bodies[item.id] == body do -- until somebody takes it or moves it elsewhere
-				local fell = math.min(60 * (workspace:GetServerTimeNow() - starts) ^ 2, deep)
-				body:PivotTo(spot - Vector3.yAxis * fell)
-				if fell >= deep then
-					return
-				end
-				task.wait()
-			end
-		end)
+		body:PivotTo(to)
+		tosses(item.id, spot.Position, 0)
 	end
 end
 
@@ -669,6 +711,7 @@ function StorageService.Lose(userId: number, at: CFrame, slot: number?): boolean
 			floor[item.id] = laid(item, floor[item.id], Vector3.new(floor[item.id].X, at.Y, floor[item.id].Z))
 			dropped[item.id] = true
 			show(item)
+			tosses(item.id, (at * CFrame.new(0, 0, -1.3)).Position)
 		end
 	end
 	if any then
@@ -689,9 +732,11 @@ function StorageService.Fling(player: Player, at: CFrame): number?
 	if StorageService.Landed then
 		StorageService.Landed(at.Position, player)
 	end
+	local root = Body.root(player)
 	floor[item.id] = laid(item, CFrame.new(at.X, at.Y + high(item) / 2 - 2.9, at.Z) * at.Rotation, at.Position)
 	dropped[item.id] = true
 	show(item)
+	tosses(item.id, if root then root.Position else at.Position)
 	publish()
 	return item.id
 end
@@ -843,8 +888,19 @@ end
 function StorageService.Return(id: number, at: Vector3)
 	local item = Ledger.get(ledger, id)
 	if item and item.place == "World" then
-		floor[id] = CFrame.new(at + Vector3.yAxis * (high(item) / 2))
-		show(item)
+		local spot, body = CFrame.new(at + Vector3.yAxis * (high(item) / 2)), bodies[id]
+		floor[id] = spot
+		if body and moving[id] then -- the end of its way. The same model, so that it does not jump there
+			hung[id] = hangs(item, spot)
+			body:PivotTo(spot)
+			glides(id, body)
+		else
+			local from = if body and body.Position.Y > -400 then body.Position else nil
+			show(item)
+			if from and (from - spot.Position).Magnitude < 30 then -- knocked over there, and not conjured up
+				tosses(id, from)
+			end
+		end
 	end
 end
 
@@ -860,6 +916,19 @@ function StorageService.Float(id: number, at: Vector3)
 	if item and body and item.place == "World" then
 		floor[id] = CFrame.new(at + Vector3.yAxis * (high(item) / 2)) * floor[id].Rotation
 		body:PivotTo(floor[id])
+		glides(id, body)
+	end
+end
+
+-- Whatever has not been moved for a moment lies still, and no screen has to look at it any more.
+function StorageService.Still(now: number)
+	for id, last in moving do
+		if now - last > REST then
+			moving[id] = nil
+			if bodies[id] then
+				CollectionService:RemoveTag(bodies[id], Glide.Moves)
+			end
+		end
 	end
 end
 
@@ -867,6 +936,9 @@ end
 function StorageService.Moved(id: number, at: CFrame)
 	if floor[id] then
 		floor[id] = at
+		if bodies[id] then
+			glides(id, bodies[id])
+		end
 	end
 end
 
@@ -1001,6 +1073,7 @@ function StorageService.Start()
 	task.spawn(function() -- without the harder rules nobody calls Step
 		while true do
 			task.wait(0.25)
+			StorageService.Still(os.clock())
 			if not context and next(beat) then
 				beats(workspace:GetServerTimeNow())
 			end

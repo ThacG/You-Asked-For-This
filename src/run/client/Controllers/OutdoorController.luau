@@ -4,10 +4,12 @@
 local GuiService = game:GetService("GuiService")
 local Lighting = game:GetService("Lighting")
 local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
 local UserInputService = game:GetService("UserInputService")
 
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
+local Sfx = require(script.Parent.Parent:WaitForChild("Sfx"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local Wet = require(script.Parent.Parent:WaitForChild("Wet"))
@@ -42,7 +44,8 @@ end
 -- Where on a model it happens, in the axes of the model: x to its right side, y up, z out of its front.
 type Ray = { part: BasePart, from: Attachment, to: Attachment, beam: Beam, at: Vector3, heading: number, sweep: number?, long: number, dip: number }
 local rays: { Ray } = {}
-local waters: { { layer: Texture, speed: number } } = {}
+local waters: { { layer: Texture, speed: number, from: number } } = {} -- speed: nothing for a moat, which only rocks. from: so that the pieces of a stream join
+local brook: AudioPlayer? -- one sound for the whole stream, heard from several places along it
 local hands: { { part: BasePart, at: CFrame, turn: number } } = {} -- of the clock tower. turn: how much of a circle one contract is
 local total, tickAt = 0, 0 -- how long the contract is, and when the hands move next
 local map: Instance?
@@ -101,12 +104,36 @@ local LIFE: { [string]: (BasePart) -> () } = {
 	end,
 }
 
+local function murmur(part: BasePart)
+	local sound = brook
+	if not sound then
+		sound = Instance.new("AudioPlayer")
+		local new = sound :: AudioPlayer
+		new.Name, new.Looping, new.Volume = "Brook", true, 0.2 * Sfx.share()
+		Art.hear(new, "TideLoop")
+		new.Parent = SoundService
+		new:Play()
+		brook = new
+	end
+	local mouth, voice, wire = Instance.new("Attachment"), Instance.new("AudioEmitter"), Instance.new("Wire")
+	voice:SetDistanceAttenuation({ [0] = 1, [12] = 0.7, [45] = 0 })
+	wire.SourceInstance, wire.TargetInstance = sound :: AudioPlayer, voice
+	voice.Parent, wire.Parent, mouth.Parent = mouth, mouth, part
+end
+
 local function flow(part: BasePart) -- two layers that drift apart, down the stream
+	if part:FindFirstChildOfClass("Texture") then -- it streamed out and came back
+		return
+	end
+	local speed, along = (part:GetAttribute("Stream") or 0) :: number, (part:GetAttribute("Along") or 0) :: number
+	if speed > 0 and math.round(along / 20) % 2 == 0 then
+		murmur(part)
+	end
 	for i, wide in { 19, 31 } do
 		local layer = Instance.new("Texture")
 		layer.Texture, layer.Face, layer.StudsPerTileU, layer.StudsPerTileV = Art.of("PlaceSurfaceTideWater.png"), Enum.NormalId.Top, wide, wide
 		layer.Transparency, layer.ZIndex, layer.Parent = if i == 1 then 0.76 else 0.84, i, part
-		table.insert(waters, { layer = layer, speed = if i == 1 then 3.4 else 2.3 })
+		table.insert(waters, { layer = layer, speed = if i == 1 then speed else speed * 0.7, from = along })
 	end
 end
 
@@ -114,7 +141,7 @@ local function meet(item: Instance)
 	if not item:IsA("BasePart") then
 		return
 	end
-	if item:GetAttribute("Stream") then
+	if item:GetAttribute("Stream") or item:GetAttribute("Still") then
 		flow(item)
 	elseif item:GetAttribute("Steam") then
 		steam(item, 1.6, { Size = S({ K(0, 1.6), K(1, 6) }), Lifetime = N(2.4, 3.6), Speed = N(2, 3.4), SpreadAngle = Vector2.new(10, 10), EmissionDirection = Enum.NormalId.Right, Color = ColorSequence.new(hex("D8CCDC")), Transparency = S({ K(0, 0.7), K(1, 1) }) }) -- a lid is a cylinder that lies down
@@ -221,6 +248,10 @@ local function leave()
 	table.clear(gulls)
 	table.clear(rays)
 	table.clear(waters)
+	if brook then
+		brook:Destroy()
+		brook = nil
+	end
 	table.clear(hands)
 	total, tickAt = 0, 0
 	map = nil
@@ -280,7 +311,7 @@ function OutdoorController.Start()
 			strike()
 		end
 		for _, one in waters do
-			one.layer.OffsetStudsU = -t * one.speed * slow % one.layer.StudsPerTileU
+			one.layer.OffsetStudsU = if one.speed > 0 then (one.from - t * one.speed * slow) % one.layer.StudsPerTileU else math.sin(t * 0.25 * slow + one.layer.StudsPerTileU) * 1.2
 		end
 		local night = Lighting.ClockTime > 17.4 or Lighting.ClockTime < 6.6
 		for _, one in rays do

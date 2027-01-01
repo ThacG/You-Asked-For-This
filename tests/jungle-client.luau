@@ -81,7 +81,7 @@ return function(_: any, theatre: any): string
 		}
 		local act = here.load(base .. "JungleActs.luau")({ toMap = function(position)
 			return -position.X, position.Z
-		end, everybody = function() end, hit = function() end }).Vines
+		end, everybody = function() end, hit = function() end, refloat = function() end }).Vines
 		act.load(now)
 		now.jungle.idol = nil -- no temple here
 

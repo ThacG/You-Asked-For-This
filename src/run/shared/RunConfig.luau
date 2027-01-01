@@ -88,7 +88,6 @@ local RunConfig = {
 	Slip = { Grip = 1.5, Glide = 1.1 }, -- slippery floors: how quickly you get going, and how quickly you stop. Lower is worse.
 	LowGravity = 55,
 	LowGravityJump = 15,
-	FloatHeight = 13, -- how far loot drifts up in low gravity. Too high to reach without a jump.
 
 	-- What gets harder the deeper you go. twists: problems head office adds to the one the crew wrote. lamps: share that still works.
 	-- Monsters get faster and busier with every depth too, see Creatures. Surprises come more often, see Surprises. threats only count in the old shop.

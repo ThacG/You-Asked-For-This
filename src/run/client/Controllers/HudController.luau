@@ -27,6 +27,7 @@ local Ui = require(Client:WaitForChild("Ui"))
 local DepthReport = require(script.Parent:WaitForChild("DepthReport"))
 local JobController = require(script.Parent:WaitForChild("JobController"))
 local Tools = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Tools"))
+local ClosingController = require(script.Parent:WaitForChild("ClosingController"))
 local ToolController = require(script.Parent:WaitForChild("ToolController"))
 local Nerve = require(ReplicatedStorage.Run:WaitForChild("Nerve"))
 local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
@@ -184,7 +185,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 	if phase == "Contract" and sheet then
 		local lock = State.list("Lock")
 		if lock then
-			return `{lock.kind:upper()}  {lock.have}/{lock.need}`, RunText.Locks[lock.kind]
+			return `{RunText.LockGoals[lock.kind]}  {lock.have}/{lock.need}`, RunText.Locks[lock.kind]
 		end
 		local free = if sheet.extra and sheet.extra.free and not State.get("Soon") then sheet.extra else nil
 		if free then -- nothing has to be done here
@@ -526,7 +527,8 @@ local function drawCarry(phase: string)
 		slot.bay.base.Position = UDim2.fromOffset((WIDE - STEP * count) / 2 + (i - 1) * STEP + (STEP - BAY) / 2, TOP + 6 - (if on then 8 else 0))
 		slot.bay.base.ZIndex = if on then 3 else 2
 		slot.frame.Visible, slot.arrow.Visible = on, on and phase == "Contract"
-		slot.bay.set(if item then item.kind else nil, if item then item.value else nil, if item then ToolController.Caption(item) else nil, if item then item.m else nil)
+		local tool = if not item and i == player:GetAttribute("KitSlot") then player:GetAttribute("Kit") else nil -- borrowed for the task
+		slot.bay.set(if item then item.kind elseif tool then "Tool" .. tool else nil, if item then item.value else nil, if item then ToolController.Caption(item) elseif tool then "TASK" else nil, if item then item.m else nil)
 	end
 	drawGear()
 	local now = items[slotNow]
@@ -656,7 +658,7 @@ local function drawVote(phase: string)
 end
 
 -- Middle: a pay slip from the machine, with how it ended stamped on it
-local another: TextButton, toLobby: TextButton, chosen: { Hardware.Lamp }
+local another: TextButton, again: TextLabel, toLobby: TextButton, chosen: { Hardware.Lamp }
 local ending: Frame, stamp: Frame, stampLine: UIStroke, endTitle: TextLabel, endLine: TextLabel, endPay: { TextLabel }, endNext: TextLabel
 local function buildEnding()
 	ending = group("Ending", 580, 342, Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5))
@@ -714,6 +716,8 @@ local function buildEnding()
 	for i = 1, RunConfig.MaxCrew do -- one lamp for everybody who goes on
 		chosen[i] = Hardware.lamp(another, UDim2.new(1, -18 - (i - 1) * 22, 0.5, 0), 17)
 	end
+	again = text(another, RunText.After.Again, 18, 0, 200, 60, 27, Hardware.INK, CENTER) -- beside the lamps and never under them
+	another.Text = ""
 	for i, wide in { 3, 1, 2, 4, 1, 1, 3, 2, 1, 4, 2, 1, 3, 1, 2, 3 } do -- a bar code that says nothing
 		box(slip, 332 + i * 5, 180, wide, 24, Hardware.INK).ZIndex = 4
 	end
@@ -739,6 +743,8 @@ local function drawEnding(phase: string)
 	endNext.Text = if mine == "Lobby" then RunText.After.Flying elseif not choice then RunText.After.Next elseif mine and choice.here > 1 then RunText.After.Wait:format(left) elseif mine then RunText.After.Next else RunText.After.Ask:format(left)
 	local open = choice ~= nil and mine ~= "Lobby"
 	;(toLobby.Parent :: Frame).Visible, (another.Parent :: Frame).Visible = open, open
+	local lamps = if choice and choice.here > 1 then choice.here * 22 + 10 else 0
+	again.Size = UDim2.new(1, -36 - lamps, 1, 0)
 	local going = 0
 	for _, one in if choice then choice.picks else {} do
 		going += if one == "Again" then 1 else 0
@@ -819,7 +825,7 @@ local function notify(reason: string, value: any)
 	end
 	toastSign = Hardware.sign(toast:FindFirstChild("Paper") :: Frame, UDim2.fromOffset(34, 27), 40, words[3])
 	toast.Visible = false
-	Ui.show(toast, UDim2.new(0.5, 0, 0, strip.AbsoluteSize.Y + 24), true, Vector2.new(0, -14))
+	Ui.show(toast, UDim2.new(0.5, 0, 0, strip.AbsoluteSize.Y + 24 + ClosingController.Takes()), true, Vector2.new(0, -14))
 	task.delay(3.2, function()
 		if toastTurn == turn then
 			toast.Visible = false
@@ -919,6 +925,7 @@ function HudController.Start()
 	ToolController.Attach(gui)
 	DepthReport.Attach(gui)
 	JobController.Attach(gui)
+	ClosingController.Attach(gui)
 	buildHurt()
 	buildStrip()
 	buildCrew()
@@ -931,7 +938,7 @@ function HudController.Start()
 	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "After", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("AwardsOpen"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
-	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "Glide", "MapOpen", "CanPoint", "Light", "Item1", "Item2", "ItemLeft1", "ItemLeft2" } do
+	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "KitSlot", "Glide", "MapOpen", "CanPoint", "Light", "Item1", "Item2", "ItemLeft1", "ItemLeft2" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
 	end
 	Keys.follow(draw)
@@ -953,6 +960,7 @@ function HudController.Start()
 		local left = State.left()
 		setClock(if left then RunText.clock(left) else "–", if left and left <= 10 then Kit.Signal.danger:Lerp(Kit.WHITE, 0.3) else Kit.YELLOW)
 		drawBreath()
+		ClosingController.Step(strip.AbsoluteSize.Y + 24)
 		task.wait(0.1)
 	end
 end

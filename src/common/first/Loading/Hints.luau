@@ -9,5 +9,5 @@ return {
 	"Four pockets, two arms. A chicken needs both arms.",
 	"One LEAVE button for the whole crew. Trust them.",
 	"More danger on the board means more loot on the floor.",
-	"Low gravity makes loot float. Jump for it.",
+	"In low gravity everything falls slowly. You too.",
 }

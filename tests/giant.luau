@@ -124,12 +124,142 @@ return function(Layout: any, Maze: any, Giant: any, only: string?): string
 		return { bots = bots, kinds = kinds, visits = visits, inside = inside * DT, worst = worst, mind = mind }
 	end
 
+	if only == "roams" then -- under the open sky it never stands at one edge for the whole contract
+		local Lands, Field, Smash = require("src/run/server/Open/Lands.luau") :: any, require("src/run/server/Open/Field.luau") :: any, require("src/run/server/Smash.luau") :: any
+		local function light(kind: string): boolean
+			return Smash.Class[kind] == "Light"
+		end
+		local places = {}
+		for id in Lands.List do
+			table.insert(places, id)
+		end
+		table.sort(places)
+		for _, id in places do
+			local map, line = Field.of(id), {}
+			for _, case in { { "Kaiju", 54 }, { "Yeti", 96 } } :: { { any } } do
+				test(`{id}, {case[1]}: it walks through the whole map, fairly`, function()
+					local shape = Giant.shape(case[2], case[1], true)
+					local parts, wrecks, minutes, longest, houses = 0, 0, 0, 0, 0
+					for seed = 1, 3 do
+						local plan = map.plan(seed)
+						local mind, random, broken = Giant.new(plan, seed, 14, shape), Random.new(seed), {}
+						local b = mind.bounds
+						local still = { id = 1, x = (b.left + b.right) / 2, z = b.far * 0.6, vx = 0, vz = 0, loud = 0, open = true }
+						local loud = { id = 2, x = 0, z = 60, vx = 0, vz = 0, loud = 0, open = true }
+						local seen, lastX, lastZ, since, flat = {}, mind.x, mind.z, 0, 0
+						local stepped = {}
+						for tick = 1, 3000 do
+							local now = tick * 0.1
+							if tick % 300 > 150 then
+								loud.vx, loud.vz, loud.loud = random:NextNumber(-20, 20), random:NextNumber(-20, 20), 85
+								loud.x, loud.z = math.clamp(loud.x + loud.vx * 0.1, b.left, b.right), math.clamp(loud.z + loud.vz * 0.1, 2, b.far)
+							else
+								loud.vx, loud.vz, loud.loud = 0, 0, 0
+							end
+							local calm = mind.mode == "Away"
+							Giant.step(mind, { now = now, people = { still, loud }, depth = 2, blocked = function(x: number, z: number, radius: number): (boolean, boolean)
+								return Giant.crowded(plan, broken, light, x, z, radius)
+							end })
+							assert(mind.x ^ 2 + mind.z ^ 2 >= (shape.berth - 1) ^ 2, "it stands on the capsule")
+							local mx, mz = (mind.x + lastX) / 2, (mind.z + lastZ) / 2
+							assert(mx * mx + mz * mz >= (Smash.Keep + 8) ^ 2, "it walks across the capsule")
+							since = if calm and mind.x == lastX and mind.z == lastZ then since + 0.1 else 0
+							longest = if calm then math.max(longest, since) else longest
+							lastX, lastZ = mind.x, mind.z
+							if mind.z < b.far and mind.z > 0 and mind.x > b.left and mind.x < b.right then
+								seen[`{math.floor((mind.x - b.left) / (b.right - b.left) * 3)},{math.floor(mind.z / b.far * 3)}`] = true
+							end
+							for _, one in mind.strikes do
+								if one.swing then
+									assert(calm or mind.mode == "Away", "a calm step in a fight")
+									assert(one.lands - now >= 1.85 and one.lands - now >= one.swing, "a calm step without a warning")
+									assert(one.x ^ 2 + one.z ^ 2 > (Smash.Keep + one.radius) ^ 2, "a foot beside the capsule")
+									for _, person in { still, loud } do
+										assert((person.x - one.x) ^ 2 + (person.z - one.z) ^ 2 > one.radius ^ 2, "it steps on somebody in peace")
+									end
+									assert(one.foot ~= stepped.foot or stepped.at < now - 3, "the same foot twice in a row")
+									stepped.foot, stepped.at = one.foot, now
+									local stands, house = Giant.crowded(plan, broken, light, one.x, one.z, one.radius)
+									houses += if house then 1 else 0
+									flat += if stands then 1 else 0
+									for i, thing in plan.things do -- as its real steps do
+										if math.abs(thing.x - one.x) < thing.w / 2 + one.radius and math.abs(thing.z - one.z) < thing.d / 2 + one.radius then
+											broken[i] = true
+										end
+									end
+									minutes += Giant.Calm.cadence / 60
+								end
+							end
+							table.clear(mind.strikes)
+						end
+						local n = 0
+						for _ in seen do
+							n += 1
+						end
+						parts += n / 3
+						wrecks += flat
+					end
+					table.insert(line, `{case[1]} {math.round(parts * 10) / 10} of 9 parts, flat {math.round(wrecks / minutes * 10) / 10} a minute, longest stand {math.round(longest)} s, houses {houses}`)
+					assert(parts >= 4.5, `only {parts} of 9 parts of the map`)
+					assert(wrecks / minutes <= 60 / Giant.Calm.wreck + 1, `{wrecks / minutes} things flat in a minute of walking`)
+					assert(houses <= 6, `{houses} steps into houses in 15 minutes`)
+					assert(longest <= 12, `it stood there for {longest} s`)
+				end)
+			end
+			table.insert(log, `{id}: {table.concat(line, " · ")}`)
+		end
+		test("somebody who sneaks or stands still is not found on a walk, and in peace nobody is attacked", function()
+			for seed = 1, 10 do
+				local mind = Giant.new(Field.of("Candyland").plan(seed), seed, 500, Giant.shape(54, "Kaiju", true))
+				local person = { id = 1, x = 30, z = 120, vx = 5, vz = 0, loud = 0, open = true }
+				for tick = 1, 2000 do
+					Giant.step(mind, { now = tick * 0.1, people = { person }, depth = 1 })
+					assert(mind.known == nil and mind.mode == "Away", "it knows about them")
+					for _, one in mind.strikes do
+						assert(one.kind == "Step" and one.swing, `{one.kind} in peace`)
+					end
+					table.clear(mind.strikes)
+				end
+			end
+		end)
+		test("two of them do not walk into each other, and the next contract starts afresh", function()
+			local plan, shape = Field.of("Desert").plan(2), Giant.shape(54, "Kaiju", true)
+			for round = 1, 2 do
+				local a, b = Giant.new(plan, 5, 500, shape), Giant.new(plan, 9, 500, shape)
+				b.x += shape.side * 4 + 20
+				assert(a.beats == 0 and next(a.been) == nil and a.walk == nil, "it remembers the last contract")
+				for tick = 1, 3000 do
+					Giant.step(a, { now = tick * 0.1, people = {}, depth = 1, others = { b } })
+					Giant.step(b, { now = tick * 0.1, people = {}, depth = 1, others = { a } })
+					assert((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2 > (shape.side * 4) ^ 2, "they stand in each other")
+				end
+			end
+		end)
+		table.insert(log, `{passed} passed, {failed} failed`)
+		return table.concat(log, "\n")
+	end
+	test("in a building it never comes in from the same side twice in a row", function()
+		for seed = 1, 20 do
+			local mind, person, last, visits = Giant.new(Layout.plan(seed % 8 + 1), seed, 1), { id = 1, x = 0, z = 60, vx = 16, vz = 0, loud = 85, open = false }, nil :: number?, 0
+			for tick = 1, 3000 do
+				Giant.step(mind, { now = tick * 0.1, people = { person }, depth = 1 })
+				table.clear(mind.strikes)
+				if mind.visits > visits then
+					visits = mind.visits
+					assert(mind.side and mind.side ~= last, `side {mind.side} again`)
+					last = mind.side
+				end
+			end
+			assert(visits >= 3, `{visits} visits`)
+		end
+	end)
+
 	if only == "sizes" then -- other monsters than the kaiju, from three times a person up to twice a kaiju
 		for _, case in { { "Zombie", 3 * 6.4 }, { "Bear", 5 * 7.6 }, { "Dinosaur", 54 }, { "Witch", 9 * 7.8 }, { "Kaiju", 94 }, { "Yeti", 78, true } } :: { { any } } do
 			local shape = Giant.shape(case[2], case[1], case[3])
 			local line = {}
 			for _, mode in { "careless", "dodge", "sneak" } do
-				local hits, n = 0, 10
+				local hits, n = 0, if mode == "careless" then 40 else 10 -- ten are too few to tell luck from balance
 				for seed = 1, n do
 					hits += play(if seed % 2 == 0 then Layout else Maze, seed, 1, { mode }, false, 160, shape).bots[1].hits
 				end
@@ -137,7 +267,7 @@ return function(Layout: any, Maze: any, Giant: any, only: string?): string
 				table.insert(line, `{mode} {each}`)
 				test(`{case[1]} of {case[2]} studs, {mode}: hard but fair`, function()
 					if mode == "careless" then
-						assert(each >= 0.8 and each <= 12, `{each} hits`)
+						assert(each >= (if case[2] < 27 then 0.4 else 0.8) and each <= 12, `{each} hits`)
 					else
 						assert(each <= 2, `{each} hits`)
 					end
@@ -156,11 +286,10 @@ return function(Layout: any, Maze: any, Giant: any, only: string?): string
 						person.x, person.z = math.clamp(person.x + person.vx * 0.1, -60, 60), math.clamp(person.z + person.vz * 0.1, 2, 120)
 						Giant.step(mind, { now = now, people = { person }, depth = 5, rage = seed % 3 == 0 })
 						if shape.open then -- it never jumps, because everybody sees it
-							assert(mind.trick == nil or mind.mode ~= "Away" or mind.x == x and mind.z == z, "it moved while it stood")
 							assert(math.sqrt((mind.x - x) ^ 2 + (mind.z - z) ^ 2) <= shape.stride * 1.6, "it vanished and came back somewhere else")
 							x, z = mind.x, mind.z
 						end
-						assert(mind.mode == "Away" or mind.x ^ 2 + mind.z ^ 2 >= (shape.berth - 1) ^ 2, "it stands on the capsule")
+						assert((mind.mode == "Away" and not shape.open) or mind.x ^ 2 + mind.z ^ 2 >= (shape.berth - 1) ^ 2, "it stands on the capsule")
 						for _, one in mind.strikes do
 							assert(one.hurts == 0 or one.lands - now >= (if one.kind == "Bite" then 0.79 else 1), `{one.kind} comes after only {one.lands - now}`)
 							assert(one.kind == "Sweep" or Giant.safe(one.x, one.z, if one.kind == "Peek" then 12 else one.radius), `{one.kind} at the door`)

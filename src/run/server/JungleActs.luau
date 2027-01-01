@@ -11,6 +11,7 @@ local Body = require(script.Parent.Body)
 local CapsuleService = require(script.Parent.Services.CapsuleService)
 local CarryService = require(script.Parent.Services.CarryService)
 local CreatureService = require(script.Parent.Services.CreatureService)
+local Currents = require(script.Parent.Currents)
 local Finds = require(ReplicatedStorage.Run.Finds)
 local Items = require(ReplicatedStorage.Common.Items)
 local Jungle = require(ReplicatedStorage.Run.Jungle)
@@ -22,7 +23,7 @@ local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
 
 local BEAT = 1 / 15 -- what moves does so this often, which is smoother than the steps of a contract
-local ATTRIBUTES = { "Vine", "Wade", "Rolled" }
+local ATTRIBUTES = { "Vine", "Wade", "Current", "Rolled" }
 local STAYS = { Parcel = true, Mug = true, Cash = true } -- no plant eats what a task needs
 local AWAY = Vector3.new(0, -500, 0) -- where things are that somebody chews on, as with everything a monster holds
 local ORDER = { 4, 6, 2, 7, 3, 5, 1, 8 } -- which plank breaks first, so that the gaps lie apart
@@ -31,7 +32,7 @@ type Rider = { vine: number, since: number, from: Vector3, last: Vector3, lastX:
 type Flyer = { vine: number, x: number, z: number, since: number, from: Vector3 }
 type Plant = { state: string, over: number, who: Player?, hook: Instance?, pinned: number?, item: number?, spot: Vector3?, gold: number? } -- gold: the treasure asleep in it
 type State = {
-	time: number, quiet: number, wait: number, links: { RBXScriptConnection },
+	time: number, quiet: number, wait: number, last: number?, links: { RBXScriptConnection },
 	riders: { [Player]: Rider }, flyers: { [Player]: Flyer }, sent: { [Player]: number }, gone: { [number]: boolean }, things: { [number]: { number } }, logs: { number },
 	spans: { Jungle.Span }, decks: { any }, sunk: { [any]: { x: number, z: number, out: number, goal: number } },
 	lifts: { Jungle.Lift }, fallen: { [number]: boolean }, plants: { Plant }, full: { [any]: number }, polished: { [number]: boolean },
@@ -381,7 +382,7 @@ return function(tools: any): { [string]: any }
 		return best.x, best.z - best.way * 8
 	end
 
-	local function beasts(now: any)
+	local function beasts(now: any, dt: number)
 		local state: State = now.jungle
 		local there: { [any]: boolean } = {}
 		for _, beast in CreatureService.Hunters() do
@@ -395,6 +396,9 @@ return function(tools: any): { [string]: any }
 				state.sunk[beast.hunter] = sunk
 			end
 			if sunk and state.time < sunk.out then
+				if Currents.light(beast) then -- the water takes the small ones along while they look for a way out
+					sunk.x, sunk.z = Jungle.float(now.map.plan.vale, sunk.x, sunk.z, dt)
+				end
 				CreatureService.Carry(beast.hunter, sunk.x, sunk.z)
 			elseif sunk then
 				state.sunk[beast.hunter] = nil
@@ -428,6 +432,31 @@ return function(tools: any): { [string]: any }
 		end)
 	end
 
+	-- Where the river leaves things: on the slope beside the pool. It is dry there and everybody gets to it.
+	local function ashore(now: any, n: number): Vector3
+		return ground(now, now.map.plan.vale.pool + (n % 7 - 3) * 2.4, Jungle.Pool.to - 5 - n % 3 * 1.5)
+	end
+
+	-- The thing to catch, once somebody has put it down in the water.
+	local function adrift(now: any, dt: number)
+		if CreatureService.Loose() then
+			return
+		end
+		local v = now.map.plan.vale
+		tools.refloat(function(position: Vector3): (CFrame?, boolean?)
+			local x, z = toMap(position)
+			if up(position) > 5 - Jungle.Deep or not now.map.plan.wading(x, z) then
+				return nil, nil
+			end
+			local nx, nz, done = Jungle.float(v, x, z, dt)
+			if done then
+				return CFrame.new(ashore(now, 3) + Vector3.yAxis), false
+			end
+			local spot = ground(now, nx, nz)
+			return CFrame.new(spot.X, CapsuleService.Threshold.Y - Jungle.Deep + Jungle.Water + 1, spot.Z), true
+		end)
+	end
+
 	-- Things float to the pool, and what was let go in the air comes down.
 	local function loot(now: any)
 		local state: State = now.jungle
@@ -447,7 +476,7 @@ return function(tools: any): { [string]: any }
 				local fx, fz, done = Jungle.float(v, one.x, one.z, state.time - one.since)
 				if done then -- washed up on the slope beside the pool
 					state.afloat[item.id] = nil
-					StorageService.Return(item.id, ground(now, v.pool + (item.id % 7 - 3) * 2.4, Jungle.Pool.to - 5 - item.id % 3 * 1.5))
+					StorageService.Return(item.id, ashore(now, item.id))
 				else
 					StorageService.Float(item.id, Vector3.new(ground(now, fx, fz).X, CapsuleService.Threshold.Y - Jungle.Deep + Jungle.Water - 0.4, ground(now, fx, fz).Z))
 				end
@@ -788,7 +817,9 @@ return function(tools: any): { [string]: any }
 	local function wade(now: any)
 		for _, player in Players:GetPlayers() do
 			local root, _, x, z, low = feet(player)
-			set(player, "Wade", if root and low < 1 - Jungle.Deep and now.map.plan.wading and now.map.plan.wading(x, z) then now.row.wade else nil)
+			local wet = root ~= nil and low < 1 - Jungle.Deep and now.map.plan.wading ~= nil and now.map.plan.wading(x, z)
+			set(player, "Wade", if wet then now.row.wade else nil)
+			Currents.person(now, player, wet)
 		end
 	end
 
@@ -853,19 +884,22 @@ return function(tools: any): { [string]: any }
 				end
 			end))
 		end,
-		step = function(now: any, _: number)
+		step = function(now: any, clock: number)
 			local state: State? = now.jungle
 			if not state then
 				return
 			end
 			state.quiet = 0
+			local dt = math.clamp(clock - (state.last or clock), 0, 0.5)
+			state.last = clock
 			if not state.known then
 				asleep(now)
 			end
 			trees(now)
 			bridges(now)
-			beasts(now)
+			beasts(now, dt)
 			downed(now)
+			adrift(now, dt)
 			plants(now) -- before the loot, so that nothing thrown to a plant counts as dropped in the air
 			loot(now)
 			parrots(now)

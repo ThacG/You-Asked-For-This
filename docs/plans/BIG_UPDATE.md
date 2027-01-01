@@ -4,7 +4,7 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 
 **State: running since 02 January 2027, 01:35, started with /start.** It ends with `/stop`. Everything keeps to [AGENTS.md](../../AGENTS.md).
 
-**Order:** bugs, smoother and changes (1 to 13), items, abilities and levels (18), excuse form and review (16, 17), red pen and word pairs (14, 15), huge monsters (19), then [new words without an end](#20-new-words-without-an-end).
+**Order:** bugs, smoother and changes (1 to 13 and 21 to 25), items, abilities, levels and the shop (18, 26), Quick shift and Monster shift (27), excuse form and review (16, 17), red pen and word pairs (14, 15), huge monsters (19), the story (27), then [new words without an end](#20-new-words-without-an-end).
 
 "Found in the code" means read, not yet tried in Studio. "Not looked into" means the cause is open.
 
@@ -28,13 +28,21 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | 11 | Items of the objective use one of the four slots. The party stick uses none today | No bug: on 1 January tools were kept out of the slots on purpose. Thac has changed that for all of them. What needs both hands stays in both hands | Open |
 | 12 | The torch can always be switched on and off, not only in the dark | Found in the code: the button only exists during a blackout (MoodController) | Open |
 | 13 | One change to the extras | Details in the private folder on Thac's computer | Built, rule tests pass, needs a new Capsule Run file |
+| **Added on 2 January** | | | |
+| 21 | The tornado looks like a problem, not like a monster. Give it an identity, such as a face | It has a small face on a band (StormController), which nobody notices. Needs a new picture, rated, before anything is built | Open |
+| 22 | The chocolate river of Candyland carries players and items. The rivers of all other maps do nothing | Every place with flowing water or lava has to be looked at one by one. Still water stays still | Open |
+| 23 | Things you walk or fall through: the stairs to the second storey of a house, roofs of some houses. Forest, jungle or moon, Thac is not sure. Check collisions thoroughly, on every map | Not looked into. Needs a check that goes over every model of every place, so that it cannot come back | Open |
+| 24 | Lava hurts for as long as somebody stands in it. It no longer moves them away. Seen in the volcano | Found in the code: 20 health and a jump to the shore (VolcanoActs). Everything else that puts people somewhere else when they touch something has to be looked at too | Open |
+| 25 | Thac gets lost a lot. Finding the way has to be easier | Not designed yet. Something that tells where the capsule and the task are without giving away the map, such as a compass strip on top | Open |
 | **New** | | | |
 | 14 | [The red pen](#14-the-red-pen) | Picked by Thac, designed by Claude Code | Open |
 | 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Open |
 | 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, who set the rules: one for the crew, once per run, a good one lets them go on | Open |
 | 17 | [The target writes a review](#17-the-target-writes-a-review) | Picked by Thac, designed by Claude Code. Numbers are proposals | Open |
 | 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | Open |
+| 26 | More in the shop, and cosmetics that unlock by level like items and abilities | Asked for by Thac, see [section 18](#18-items-abilities-and-levels) | Open |
 | 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | Open |
+| 27 | [More modes](#27-more-modes): Quick shift, Monster shift and Story | Picked by Thac on 2 January, designed by Claude Code | Open |
 | 20 | [New words](#20-new-words-without-an-end) | When nothing else is open, until `/stop` | Open |
 
 ## 14. The red pen
@@ -171,6 +179,13 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 42 | Final deadline (anime) | Charge a ball of light between your hands, the longer the bigger, and let go: a beam that goes through the whole map |
 | 50 | Promotion | For eight seconds you are a giant. Walls break, and you can push a kaiju |
 
+**More in the shop, by level (Thac, 2 January 2027)**
+
+- There is a lot more to spend money on, and **every kind of thing unlocks by level**, looks included: suits, hats, trails, lamps for the helmet, mugs, stamps, capsule decorations, ways of celebrating, name plates.
+- Something new can be had at nearly every level. Not yet reached things are shown greyed out with their level, never hidden.
+- Each has a picture and a model of at least 8, and is visible to the others during a run.
+- Looks never help in a contract. What somebody already owns stays theirs, whatever their level.
+
 **How it is made**
 
 - Each item gets a picture and a model of at least 8, held in both views, with its own animation.
@@ -205,6 +220,47 @@ As big as the kaiju or bigger. Each breaks the map in its own way, roams instead
 - Indoors they reach in from outside, as the kaiju does.
 - Each needs its word, difficulty, picture, model, animation, sounds, index entry, a trophy and tests. Landmark limit of 20,000 triangles.
 - **Done when** each was played on an open map and indoors at a steady frame rate.
+
+## 27. More modes
+
+Thac picked Quick shift, Monster shift and Story on 2 January 2027. What exists today is called **Endless**. Overtime, Inside job and Rival crews were proposed as well and not picked.
+
+**For all modes**
+
+- The leader picks the mode on the party panel, and everybody sees it above the pad. Endless is the usual one.
+- Level, money, items, abilities and index are shared. Every mode pays money and experience for the time it takes, so none is the clever way to earn.
+- The mode travels with the run, so that somebody who comes back lands in the right one. A mode is data and hooks around the run that exists, never a second run.
+
+### Quick shift
+
+One contract, 5 to 8 minutes from seat to result. For phones, new players and short breaks.
+
+- No form. Head office has written three contracts, easy, medium and hard, and the crew votes in 10 seconds. Every one is made from words that fit together and that were played.
+- Small maps only, and the clock is never above 6 minutes. No going deeper.
+- It pays like a contract at depth 1, 2 or 3. Afterwards: ANOTHER SHIFT with three new ones, or LOBBY.
+- From the seat to the open door it takes at most 30 seconds.
+
+### Monster shift
+
+2 to 4 players. One of them is the monster, the others do the contract. Everybody is the monster once.
+
+- **A round** is one contract of 4 minutes. The crew wins when it delivers and leaves. The monster scores for every catch and for every second the target is not aboard.
+- **The monster** picks one of three that are dealt, such as dinosaur, ghost, clown, werewolf or chef. Later more. It plays in third person, with the monster's own pace, attack and sound, and with one special move that has a waiting time.
+- **What it sees:** noise. Running, doors and dropped things show as rings through walls, and whoever sneaks is invisible to it. So it hunts with its ears, and hiding works.
+- **Fair:** it starts 20 seconds later, cannot come within 30 studs of the capsule door for longer than 5 seconds, and never stands over somebody who is down. Caught players are back after 15 seconds, or sooner when a colleague helps.
+- **The end** after everybody's turn: points, a winner, a title such as MONSTER OF THE MONTH, and pay for everybody.
+- With 2 players it is a duel, and the crew's player gets one of the interns as a helper.
+
+**Done when** all five monsters were played against by real or simulated players, indoors and outdoors, without lag in the attack and without anybody being caught at the door.
+
+### Story
+
+About 10 chapters of 10 to 15 minutes for 1 to 4 players, with films, saved progress and an ending.
+
+- Every chapter has one rule that exists nowhere else, its own goal, and is a fixed map with a fixed monster, not a random one.
+- Chapters open one after another, and each opens for everybody who was in the crew. They can be played again.
+- Each brings money, experience and something to wear that exists nowhere else. Nothing in Endless needs it.
+- **What happens in it, the titles of the chapters and its texts are never written down in this repository.** They lie with the other extras in the private folder, and the game builds and runs without them.
 
 ## 20. New words without an end
 

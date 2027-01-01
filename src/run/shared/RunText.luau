@@ -31,7 +31,7 @@ function RunText.with(line: string, id: string): string
 end
 
 RunText.Twists = { -- short is for the line under the clock, which holds about 36 characters
-	LowGravity = { name = "LOW GRAVITY", tip = "Loot floats. Jump for it.", short = "Jump for the loot." },
+	LowGravity = { name = "LOW GRAVITY", tip = "High jumps. Whatever you drop falls slowly.", short = "Jump high, land softly." },
 	Slippery = { name = "SLIPPERY FLOORS", tip = "Brake early. Everything else slides too.", short = "Brake early." },
 	Blackout = { name = "BLACKOUT", tip = "Your torch gives you away. Switch it off to hide.", short = "Torch off to hide." },
 	Overtime = { name = "OVERTIME", tip = "15% less time, 25% more pay.", short = "Hurry up." },
@@ -129,11 +129,21 @@ RunText.Phases = {
 	Ended = "RUN OVER",
 }
 
+-- The plate that drops down when the doors are about to shut. Left: with the name of whoever pressed the button.
+RunText.Closing = {
+	Left = "%s IS LEAVING", Last = "DOORS CLOSING", Half = "30 SECONDS LEFT", Minute = "ONE MINUTE LEFT",
+	Run = "Run to the capsule!", Back = "Time to head back.", Aboard = "You are aboard.",
+}
+
+-- What is locked away has to be opened first. What to do, and below it how.
+RunText.LockGoals = { Code = "FIND THE CODE", Keycards = "FIND THE KEYCARDS", Generators = "START THE GENERATORS", Weight = "FILL THE SCALE", Bait = "FIND THE BAIT" } :: { [string]: string }
+RunText.LockSigns = { Code = "Locked • needs a code", Keycards = "Locked • needs keycards", Generators = "Locked • needs power", Weight = "Locked • needs weight" } :: { [string]: string }
+
 -- One line per notice: title, body, and which signal colour to use.
 RunText.Locks = {
 	Code = "Read the signs. Start with the star.",
 	Keycards = "Find cards. A hunter may carry one.",
-	Generators = "Hold for four seconds. Loud.",
+	Generators = "Find the red machine. Hold to start.",
 	Weight = "Loan loot to the scale. Get it back.",
 	Bait = "Find the food and lay it on the tray.",
 } :: { [string]: string }
@@ -182,6 +192,8 @@ RunText.Notices = {
 	TroubleShutter = { "DETOUR", "A shutter came down. Hold its emergency exit.", "warn" },
 	TroubleBeacon = { "TRACKING ON", "Your target has a beeper. Hunters hear it.", "danger" },
 	Treasure = { "VALUABLE PROBLEM", "%s", "warn" },
+	CratePower = { "NO POWER", "Start the red machine. It is marked now, also behind walls.", "info" },
+	CrateCards = { "LOCKED", "It wants keycards. They are marked for a moment.", "info" },
 	NeedBait = { "EMPTY TRAY", "Find all the bait first.", "info" },
 	SneakCard = { "CAUGHT LOOKING", "Sneak behind it or knock it down.", "info" },
 	ScaleEmpty = { "NO WEIGHT", "Hold loot to put it on the scale.", "info" },
@@ -598,7 +610,7 @@ RunText.Notices = {
 	TradeUp = { "GOOD DEAL", "%s. One rarity better.", "good" },
 	TradeSame = { "FAIR ENOUGH", "%s. Just as good as yours.", "info" },
 	Fare = { "DIRECT HIT", "It did not look left and right.", "good" },
-	TractorDrive = { "KEEP ROLLING", "It drives by itself. You only steer.", "info" },
+	TractorDrive = { "KEEP ROLLING", "You have the wheel. Keep off the trees.", "info" },
 	TractorEmpty = { "OUT OF FUEL", "Look for a yellow can. It holds 40 seconds.", "warn" },
 	TractorFull = { "FILLED UP", "40 more seconds of very loud driving.", "good" },
 	TractorCan = { "SMELLS LIKE WORK", "Take the can to the tractor.", "info" },
@@ -614,7 +626,6 @@ RunText.Notices = {
 	Forced = { "DOOR OPEN", "That will leave a mark.", "good" },
 	BonusReady = { "BONUS SAFE", "That is enough extra loot. Now bring it home.", "good" },
 	BonusPaid = { "BONUS PAID", "Head office liked the extra loot.", "good" },
-	Leaving = { "DOORS CLOSING", "Get aboard now.", "danger" },
 	NotDone = { "NOT YET", "Finish the objective first.", "info" },
 	Late = { "WELCOME BACK", "Your seat and locker are where you left them.", "good" },
 	Censored = { "HEAD OFFICE SAID NO", "Your word was not printed. The dice picked one.", "info" },

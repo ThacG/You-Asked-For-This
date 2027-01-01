@@ -13,7 +13,7 @@ local StorageService = require(script.Parent.Services.StorageService)
 local Treasures = require(ReplicatedStorage.Run.Treasures)
 local Volcano = require(ReplicatedStorage.Run.Volcano)
 
-local AGAIN = 1.5 -- seconds before the lava can catch the same one again
+local AGAIN = 4 -- seconds before somebody is told again that it is hot
 local SMOKE = 3 -- and how long the trousers smoke
 local STONE = 8 -- seconds a caught hunter stands as black stone
 local UPHILL = 18 -- studs a second of the thing to catch
@@ -21,7 +21,7 @@ local STAYS = { Parcel = true, Mug = true, Cash = true } -- what a task needs ne
 
 type State = {
 	land: any, clock: any, foot: { [number]: number }, began: number?, crusts: { { rect: any, over: number, part: BasePart } },
-	stones: { { part: BasePart, over: number } }, warned: { [number]: boolean }, gone: { [number]: boolean }, smoked: { [Player]: number },
+	stones: { { part: BasePart, over: number } }, warned: { [number]: boolean }, gone: { [number]: boolean }, smoked: { [Player]: number }, bites: { [Player]: number },
 	lift: { riders: { Player }, item: number?, since: number, basket: BasePart }?, blown: number, last: number?, looked: number, prey: { x: number, z: number }?,
 	cage: { [BasePart]: CFrame }, -- the model of the cage and where it stands at the bottom
 	off: Vector3, -- how far the model hangs beside the middle of the tower. Riders and the floor go by it
@@ -150,27 +150,26 @@ return function(tools: any): { [string]: any }
 		local state: State = now.lava
 		for _, player in Players:GetPlayers() do
 			local root, humanoid = Body.root(player), Body.humanoid(player)
-			if not root or not humanoid or humanoid.Health <= 0 or busy(player) then
-				continue
+			local wades = false
+			if root and humanoid and humanoid.Health > 0 and not busy(player) and not (state.lift and table.find(state.lift.riders, player)) then
+				local x, z = toMap(root.Position)
+				local feet = root.Position.Y - humanoid.HipHeight - root.Size.Y / 2 - floorY(now)
+				wades = burns(state, x, z, feet)
+				if wades and now.now >= (state.bites[player] or 0) then
+					state.bites[player] = now.now + Volcano.Bite
+					player:SetAttribute("Smoke", workspace:GetServerTimeNow() + SMOKE)
+					if now.now - (state.smoked[player] or -AGAIN) >= AGAIN then
+						state.smoked[player] = now.now
+						StateService.Tell(player, "LavaHop")
+					end
+					local deep = if Volcano.flooded(Volcano.terrace(z), share(state)) then Volcano.level(share(state)) - feet else 0
+					tools.burn(player, Volcano.cost(deep))
+				end
 			end
-			if now.now - (state.smoked[player] or -AGAIN) < AGAIN or (state.lift and table.find(state.lift.riders, player)) then
-				continue
+			local pace = if wades then Volcano.Pace else nil
+			if player:GetAttribute("Wade") ~= pace then
+				player:SetAttribute("Wade", pace)
 			end
-			local x, z = toMap(root.Position)
-			local feet = root.Position.Y - humanoid.HipHeight - root.Size.Y / 2 - floorY(now)
-			if not burns(state, x, z, feet) then
-				continue
-			end
-			state.smoked[player] = now.now
-			local sx, sz = shore(now, x, z)
-			put(now, player, sx, sz)
-			local cost = Volcano.cost(humanoid.Health)
-			if cost > 0 then
-				tools.hit(player, cost, "LavaHop")
-			else
-				StateService.Tell(player, "LavaHop")
-			end
-			player:SetAttribute("Smoke", workspace:GetServerTimeNow() + SMOKE)
 		end
 		-- Somebody who is down rides a black slab to the new shore.
 		CarryService.Refloat(function(position: Vector3): CFrame?
@@ -422,7 +421,7 @@ return function(tools: any): { [string]: any }
 			end
 			now.lava = {
 				land = land, clock = Volcano.clock(300), foot = layout.walk(solid, layout.Body.Player), crusts = {}, stones = {}, warned = {}, gone = {},
-				smoked = {}, blown = 0, looked = 0, parts = {}, cage = {}, off = Vector3.new(0, 0, 0), cells = Volcano.cells(land),
+				smoked = {}, bites = {}, blown = 0, looked = 0, parts = {}, cage = {}, off = Vector3.new(0, 0, 0), cells = Volcano.cells(land),
 			}
 			local state: State = now.lava
 			for _, cell in state.cells do
@@ -510,6 +509,7 @@ return function(tools: any): { [string]: any }
 			end
 			for _, player in Players:GetPlayers() do
 				player:SetAttribute("Smoke", nil)
+				player:SetAttribute("Wade", nil)
 				player:SetAttribute("EggGlow", nil)
 			end
 		end,

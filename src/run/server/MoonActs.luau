@@ -2,6 +2,7 @@
 -- What the moon does: low gravity, silence outdoors, the footprints that hunters follow, the rover and the meteor showers. The rules are
 -- in shared/Moon, what lies where comes from Open/Lunar. The server alone keeps the prints and decides who is hit and who drives.
 -- MoonController only draws. PlaceService runs this.
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -17,6 +18,7 @@ local ShopDress = require(script.Parent.Maps.ShopDress)
 local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
+local Vehicles = require(ReplicatedStorage.Run.Vehicles)
 
 local BEAT = 1 / 30 -- the rover moves this often, which is smoother than the steps of a contract
 local JUMP = 7.2 -- how high everybody jumps anywhere else
@@ -28,8 +30,9 @@ type State = {
 	prints: any, noses: { [any]: any }, marks: Folder, meteors: Folder, craters: { Instance }, falling: { Falling }, shower: number, phase: string?, nextRock: number,
 	crystals: number, known: { [number]: boolean }?, sinking: { Sinking }, gravity: number,
 	rover: any, floor: any, model: Model, body: BasePart, seats: { Seat }, riders: { [number]: Rider },
-	steer: number, gas: number, steerAt: number, sent: { [Player]: { at: number, count: number } }, hit: { [any]: number },
-	links: { RBXScriptConnection }, quiet: number, wait: number, -- seconds since the last step of the contract, and until the next move of the rover
+	steer: number, gas: number, steerAt: number, time: number, ack: number, ackAt: number, honkAt: number, -- time: seconds the rover has lived. ack: the last message of the driver, and when it came
+	sent: { [Player]: { at: number, count: number } }, hit: { [any]: number },
+	links: { RBXScriptConnection }, moved: boolean, quiet: number, wait: number, -- seconds since the last step of the contract, and until the next move of the rover
 }
 
 return function(tools: any): { [string]: any }
@@ -61,6 +64,10 @@ return function(tools: any): { [string]: any }
 		local ahead = ground(now, rover.x + math.sin(rover.yaw), rover.z + math.cos(rover.yaw), 0)
 		local way = Vector3.new(ahead.X - at.X, 0, ahead.Z - at.Z)
 		state.model:PivotTo(CFrame.lookAt(at + Vector3.yAxis * 2.5, at + Vector3.yAxis * 2.5 + way))
+		state.model:SetAttribute("Motion", Vehicles.pack({ -- what VehicleController draws it from
+			t = workspace:GetServerTimeNow(), x = rover.x, z = rover.z, yaw = rover.yaw, speed = rover.speed, wheel = rover.wheel,
+			ack = state.ack, held = state.time - state.ackAt, stop = rover.stop, bend = 0, high = at.Y,
+		}))
 	end
 
 	-- Somebody is no longer on it. Whoever has been taken elsewhere in the meantime stays there.
@@ -74,7 +81,7 @@ return function(tools: any): { [string]: any }
 		local player, seat = rider.player, state.seats[index]
 		player:SetAttribute("Ride", nil)
 		if index == 1 then
-			state.steer, state.gas, state.rover.speed = 0, 0, 0
+			state.steer, state.gas = 0, 0 -- it brakes by itself, see drive
 		end
 		local character, root, humanoid = player.Character, Body.root(player), Body.humanoid(player)
 		if not character or not root or not humanoid then
@@ -111,13 +118,13 @@ return function(tools: any): { [string]: any }
 		player:SetAttribute("Ride", if index == 1 then "RoverDrive" else "RoverSeat")
 		state.seats[index]:Sit(humanoid)
 		if index == 1 then
-			state.steer, state.gas, state.steerAt = 0, 0, now.now
+			state.steer, state.gas, state.steerAt, state.ack, state.ackAt = 0, 0, now.now, 0, state.time
 		end
 		StateService.Tell(player, if index == 1 then "RoverOn" else "RoverSeat")
 	end
 
-	-- What a client sends: "Off", or steering and gas. Only the driver's counts, and only so many a second.
-	local function steer(now: any, player: Player, value: any, ahead: any)
+	-- What a client sends: "Off", "Horn", or steering, gas and the number of the message. Only the driver's counts, and only so many a second.
+	local function steer(now: any, player: Player, value: any, ahead: any, number: any)
 		local state: State = now.moon
 		local index = sits(state, player)
 		if not index then
@@ -136,10 +143,15 @@ return function(tools: any): { [string]: any }
 			if now.now - state.riders[index].since > 0.5 then -- the same press that let them climb on
 				off(now, index)
 			end
+		elseif index == 1 and value == "Horn" then
+			if state.time - state.honkAt >= Vehicles.Horn then
+				state.honkAt = state.time
+				state.model:SetAttribute("Horns", (state.model:GetAttribute("Horns") or 0) + 1)
+			end
 		elseif index == 1 then
-			local way, gas = Moon.input(value), Moon.input(ahead)
-			if way and gas then
-				state.steer, state.gas, state.steerAt = way, gas, now.now
+			local way, gas = Vehicles.input(value), Vehicles.input(ahead)
+			if way and gas and Vehicles.newer(number, state.ack) then
+				state.steer, state.gas, state.steerAt, state.ack, state.ackAt = way, gas, now.now, number, state.time
 			end
 		end
 	end
@@ -184,6 +196,7 @@ return function(tools: any): { [string]: any }
 
 	local function drive(now: any, dt: number)
 		local state: State = now.moon
+		state.time += dt
 		for index, rider in state.riders do
 			local humanoid = Body.humanoid(rider.player)
 			if not rider.player.Parent or not humanoid or humanoid.Health <= 0 or busy(rider.player) or (now.now - rider.since > 0.5 and humanoid.SeatPart ~= state.seats[index]) or (index == 1 and rider.player:GetAttribute("Carrying")) then
@@ -194,22 +207,29 @@ return function(tools: any): { [string]: any }
 			state.steer, state.gas = 0, 0 -- nothing came for a while
 		end
 		local rover = state.rover
-		if rover.speed ~= 0 or state.gas ~= 0 then -- lamps, crates and tanks fly aside, rocks and houses stop it
-			local way = math.sign(if rover.speed ~= 0 then rover.speed else state.gas)
+		local gas = state.gas
+		if not state.riders[1] and math.abs(rover.speed) > 1 then
+			gas = -math.sign(rover.speed) -- whoever jumps off leaves it braking
+		end
+		if rover.speed ~= 0 or gas ~= 0 then -- lamps, crates and tanks fly aside, rocks and houses stop it
+			local way = math.sign(if rover.speed ~= 0 then rover.speed else gas)
 			local dx, dz = math.sin(rover.yaw) * way, math.cos(rover.yaw) * way
 			for _, side in { -0.6, 0.6 } do
 				local out = side * Moon.Rover.half
 				SmashService.Bump(rover.x + dx * Moon.Rover.long + math.cos(rover.yaw) * out, rover.z + dz * Moon.Rover.long - math.sin(rover.yaw) * out, 3, dx, dz)
 			end
 		end
-		local done = Moon.drive(rover, dt, state.steer, state.gas, function(x: number, z: number): boolean
+		local done = Moon.drive(rover, dt, state.steer, gas, function(x: number, z: number): boolean
 			return x * x + z * z < Moon.Rover.yard ^ 2 or not Grid.open(state.floor, x, z)
 		end)
 		if done ~= "Still" then
 			Moon.wipe(state.prints, rover.x, rover.z, Moon.Rover.wipe)
 			shove(now)
+		end
+		if done ~= "Still" or state.riders[1] or state.moved then
 			show(now)
 		end
+		state.moved = done ~= "Still" -- once more after it has come to rest
 	end
 
 	-- A chassis on four wheels. The model replaces it once it is there.
@@ -217,6 +237,8 @@ return function(tools: any): { [string]: any }
 		local model = Instance.new("Model")
 		model.Name = "Rover"
 		model.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+		model:SetAttribute("Kind", "Rover")
+		model:SetAttribute("Origin", now.map.place(Vector3.zero)) -- from the numbers of Motion to the world
 		local function part(name: string, size: Vector3, at: CFrame, color: string): Part
 			local new = Instance.new("Part")
 			new.Name, new.Size, new.CFrame, new.Color = name, size, at, Color3.fromHex(color)
@@ -227,10 +249,7 @@ return function(tools: any): { [string]: any }
 		local body = part("Body", Vector3.new(7, 1.4, 12), centre, "E8C04A")
 		model.PrimaryPart = body
 		if ShopDress.Has("MoonRover") then
-			body.Transparency = 1
-			for _, name in { "MoonRover", "Wheels" } do
-				ShopDress.Put(model, name, CFrame.new() * CFrame.Angles(0, math.pi, 0), nil, true)
-			end
+			body.Transparency = 1 -- every client puts the model there, see VehicleController
 		else
 			for _, x in { -4, 4 } do
 				for _, z in { -4.5, 4.5 } do
@@ -250,6 +269,7 @@ return function(tools: any): { [string]: any }
 			seat.Anchored, seat.CanCollide, seat.CanTouch, seat.Color, seat.Parent = true, false, false, Color3.fromHex("2A2A30"), model
 			seats[i] = seat
 		end
+		CollectionService:AddTag(model, "Vehicle")
 		model.Parent = now.map.folder
 		return model, body, seats
 	end
@@ -418,7 +438,7 @@ return function(tools: any): { [string]: any }
 					prints = Moon.prints(), noses = {}, marks = folder("Prints"), meteors = folder("Meteors"), craters = {}, falling = {}, shower = 0, nextRock = 0,
 					crystals = 0, sinking = {}, gravity = workspace.Gravity,
 					rover = Moon.rover(spot.x, spot.z, spot.yaw), floor = floor, model = model, body = body, seats = seats, riders = {},
-					steer = 0, gas = 0, steerAt = 0, sent = {}, hit = {}, links = {}, quiet = 0, wait = 0,
+					steer = 0, gas = 0, steerAt = 0, time = 0, ack = 0, ackAt = 0, honkAt = -1, moved = false, sent = {}, hit = {}, links = {}, quiet = 0, wait = 0,
 				}
 				now.moon = state
 				show(now)
@@ -453,9 +473,9 @@ return function(tools: any): { [string]: any }
 						drive(now, passed)
 					end
 				end))
-				table.insert(state.links, StateService.Steer.OnServerEvent:Connect(function(player, value, ahead)
+				table.insert(state.links, StateService.Steer.OnServerEvent:Connect(function(player, value, ahead, number)
 					if now.moon == state then
-						steer(now, player, value, ahead)
+						steer(now, player, value, ahead, number)
 					end
 				end))
 			end,

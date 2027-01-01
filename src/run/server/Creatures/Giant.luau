@@ -3,14 +3,20 @@
 -- and leaves again. Its head is above the roof: it hears running and walking, and only sees people under a hole it made itself.
 -- Fair play: every attack is announced with the spot where it lands, sneaking and standing still really hide you, nothing lands near the
 -- capsule, and between two visits there is peace. The kaiju is the measure of it, and every other monster that is too big moves like it, in
--- its own size. Under the open sky it does not vanish between two visits, it stands at the edge and looks. Pure rules in map space. GiantService makes the attacks real.
+-- its own size. Under the open sky it does not vanish between two visits. It wanders over the whole map, slowly, and the next visit begins
+-- wherever it is then, see amble. Pure rules in map space. GiantService makes the attacks real.
 local Giant = {}
 
 export type Person = { id: any, x: number, z: number, vx: number, vz: number, loud: number, open: boolean } -- loud: how far they are heard. open: no roof over them
-export type World = { now: number, people: { Person }, depth: number, rage: boolean? }
+export type World = {
+	now: number, people: { Person }, depth: number, rage: boolean?,
+	others: { { x: number, z: number, [any]: any } }?, -- where the other giants are
+	blocked: ((x: number, z: number, radius: number) -> (boolean, boolean?))?, -- does something stand here that a foot would flatten, and is it a house?
+}
 export type Strike = {
 	kind: string, x: number, z: number, radius: number, lands: number, hurts: number, why: string,
 	foot: number?, -- Step: 1 is its right foot, -1 the left
+	swing: number?, -- Step: seconds the foot is in the air, when it is not in a hurry
 	mid: number?, half: number?, inner: number?, way: number?, -- Sweep: the tail passes from one side of mid to the other
 	gap: number?, -- Cage: which way is out, and half says how wide
 	w: number?, d: number?, -- Blaze: the furniture that burns
@@ -37,6 +43,20 @@ Giant.Rubble = 1.7
 Giant.Rest = 15 -- seconds of peace between two visits
 Giant.Long = 45 -- it never stays longer than this
 Giant.Hurts = { Step = 45, Sweep = 35, Bite = 50, Beam = 30, Burn = 10, Rubble = 25 }
+
+-- How it walks between two visits. Slower and shorter steps, announced for longer. It never comes down where somebody is, and it only
+-- flattens something every few seconds, so that the map is still one at the end.
+Giant.Calm = {
+	cadence = 1.7, notice = 1.9, swing = 1.25, stride = 0.8, turn = math.rad(38), hurts = 0.5,
+	pause = { 2, 4 }, -- seconds it stands and looks when it has got somewhere
+	wreck = 8, -- seconds between two things it steps on
+	room = 6, -- studs around a foot that are free of people when it chooses the spot
+	keep = 26, -- no foot closer to the capsule door than this, as in Smash.Keep
+	edge = 10, -- its middle stays this far inside the map
+	beats = 16, -- steps it gives one goal
+	nosy = 0.35, -- how often it goes to see who made that noise
+	rest = 2, -- peace is longer than in a building, because nobody has to wait for it to walk in and out
+}
 
 local function far(a: { x: number, z: number, [any]: any }, b: { x: number, z: number, [any]: any }): number
 	return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2)
@@ -76,8 +96,8 @@ function Giant.new(plan: any, seed: number, wait: number, shape: Shape?): Mind
 		x = 0, z = bounds.far + 60, yaw = math.pi, foot = 1, feet = {}, mode = "Away", since = 0, until_ = wait, nextAt = 0,
 		paces = 0, tricks = 0, last = nil, visits = 0, strikes = {}, random = Random.new(seed), known = nil, goal = nil, look = nil, bounds = bounds, shape = shape or Giant.shape(Giant.High),
 	}
-	if mind.shape.open then -- it stands there from the start
-		mind.stands = true
+	mind.been, mind.beats, mind.wreckAt, mind.stuck = {}, 0, 0, 0
+	if mind.shape.open then -- it is there from the start
 		for _, foot in { -1, 1 } do
 			mind.feet[foot] = { x = -mind.shape.side * foot, z = mind.z }
 		end
@@ -87,6 +107,21 @@ end
 
 local function become(mind: Mind, now: number, mode: string)
 	mind.mode, mind.since = mode, now
+end
+
+-- Is something there that would be flat afterwards, and is it a wall? broken: what already is. light: kinds that only fly aside and count for nothing.
+function Giant.crowded(plan: any, broken: { [number]: boolean }, light: (string) -> boolean, x: number, z: number, radius: number): (boolean, boolean)
+	for _, wall in plan.walls or {} do
+		if math.abs(wall.x - x) < wall.w / 2 + radius and math.abs(wall.z - z) < wall.d / 2 + radius then
+			return true, true
+		end
+	end
+	for i, thing in plan.things or {} do
+		if not broken[i] and math.abs(thing.x - x) < thing.w / 2 + radius and math.abs(thing.z - z) < thing.d / 2 + radius and not light(thing.kind) then
+			return true, false
+		end
+	end
+	return false, false
 end
 
 local function strike(mind: Mind, one: Strike)
@@ -177,6 +212,129 @@ local function stride(mind: Mind, world: World, to: Point, exact: boolean)
 	end
 	mind.nextAt = now + shape.cadence / pace(world)
 	mind.landed = now + warn
+end
+
+local CELLS = 3 -- the map in three by three parts, to remember where it has been
+local function cell(mind: Mind, x: number, z: number): number
+	local b = mind.bounds
+	local column = math.clamp(math.floor((x - b.left) / (b.right - b.left) * CELLS), 0, CELLS - 1)
+	return math.clamp(math.floor(z / b.far * CELLS), 0, CELLS - 1) * CELLS + column + 1
+end
+
+-- Whom it can hear from here. Nobody who sneaks or stands still.
+local function heard(mind: Mind, world: World): Person?
+	local best, near = nil :: Person?, math.huge
+	for _, person in world.people do
+		local gap = far(mind, person)
+		if gap < person.loud and gap < near then
+			best, near = person, gap
+		end
+	end
+	return best
+end
+
+-- Where to next: to a noise now and then, but not on top of it, and otherwise to a part of the map it has not seen for the longest time.
+local function somewhere(mind: Mind, world: World): Point
+	local b, random, calm = mind.bounds, mind.random, Giant.Calm
+	local clear = mind.shape.berth + 12
+	local function fit(x: number, z: number): Point
+		x, z = math.clamp(x, b.left + calm.edge + 4, b.right - calm.edge - 4), math.clamp(z, calm.edge + 4, b.far - calm.edge - 4)
+		local gap = math.sqrt(x * x + z * z)
+		if gap < clear then
+			x, z = if gap < 1 then 0 else x / gap * clear, if gap < 1 then clear else z / gap * clear
+		end
+		return { x = x, z = z }
+	end
+	local person = heard(mind, world)
+	if person and random:NextNumber() < calm.nosy then
+		local away = math.atan2(mind.x - person.x, mind.z - person.z)
+		local off = 34 + mind.shape.foot
+		return fit(person.x + math.sin(away) * off, person.z + math.cos(away) * off)
+	end
+	local here, best, bestScore = cell(mind, mind.x, mind.z), 1, -math.huge
+	for i = 1, CELLS * CELLS do
+		local score = math.min(world.now - (mind.been[i] or -400), 400) + random:NextNumber(0, 40)
+		if i ~= here and score > bestScore then
+			best, bestScore = i, score
+		end
+	end
+	local column, row = (best - 1) % CELLS, (best - 1) // CELLS
+	return fit(b.left + (b.right - b.left) * (column + random:NextNumber(0.2, 0.8)) / CELLS, b.far * (row + random:NextNumber(0.2, 0.8)) / CELLS)
+end
+
+-- One beat of its walk between two visits, under the open sky.
+local function amble(mind: Mind, world: World)
+	local now, shape, calm, b = world.now, mind.shape, Giant.Calm, mind.bounds
+	if now < mind.nextAt then
+		return
+	end
+	mind.been[cell(mind, mind.x, mind.z)] = now
+	local function stop(seconds: number)
+		mind.walk, mind.beats = nil, 0
+		local person = heard(mind, world)
+		local want = if person then math.atan2(person.x - mind.x, person.z - mind.z) else mind.yaw + mind.random:NextNumber(-0.6, 0.6)
+		mind.yaw += math.clamp(wrap(want - mind.yaw), -calm.turn, calm.turn)
+		mind.nextAt = now + seconds
+	end
+	local goal: Point = mind.walk or somewhere(mind, world)
+	for _ = 1, if mind.walk then 0 else 5 do -- somewhere else, and not where it stands already
+		if far(mind, goal) < shape.stride * 2 then
+			goal = somewhere(mind, world)
+		end
+	end
+	mind.walk = goal
+	if far(mind, goal) < shape.stride or mind.beats >= calm.beats then
+		stop(mind.random:NextNumber(calm.pause[1], calm.pause[2]))
+		return
+	end
+	local function beyond(x: number, z: number): number -- how far outside the map
+		return math.max(0, b.left + calm.edge - x, x - b.right + calm.edge, calm.edge - z, z - b.far + calm.edge)
+	end
+	local foot = -mind.foot
+	local base = mind.yaw + math.clamp(wrap(math.atan2(goal.x - mind.x, goal.z - mind.z) - mind.yaw), -calm.turn, calm.turn)
+	local function try(turns: number, wreck: boolean): boolean
+		for i = 0, turns do
+			local yaw = base + math.ceil(i / 2) * math.rad(22) * (if i % 2 == 0 then 1 else -1)
+			for _, share in { 1, 0.75, 1.25, 0.5 } do
+				local long = shape.stride * calm.stride * share
+				local x, z = mind.x + math.sin(yaw) * long, mind.z + math.cos(yaw) * long
+				local fx, fz = x + math.cos(yaw) * shape.side * foot, z - math.sin(yaw) * shape.side * foot
+				local ok = far({ x = x, z = z }, CAPSULE) >= shape.berth + 1 and math.sqrt(fx * fx + fz * fz) >= calm.keep + shape.foot + 1
+				local out = beyond(x, z)
+				ok = ok and (out == 0 or out < beyond(mind.x, mind.z) - 1)
+				for _, other in if ok then world.others or {} else {} do
+					local gap = far({ x = x, z = z }, other)
+					ok = ok and (gap > shape.side * 4 + 14 or gap > far(mind, other))
+				end
+				for _, person in if ok then world.people else {} do
+					ok = ok and far({ x = fx, z = fz }, person) > shape.foot + calm.room
+				end
+				if ok and world.blocked then -- no house, unless it is stuck between them: somebody may have run inside
+					local stands, house = world.blocked(fx, fz, shape.foot)
+					ok = not stands or (wreck and (not house or mind.stuck >= 2))
+				end
+				if ok then
+					mind.x, mind.z, mind.yaw, mind.foot = x, z, yaw, foot
+					mind.feet[foot] = { x = fx, z = fz }
+					strike(mind, { kind = "Step", x = fx, z = fz, radius = shape.foot, lands = now + calm.notice, hurts = math.round(Giant.Hurts.Step * shape.hurt * calm.hurts), why = "Stomp", foot = foot, swing = calm.swing })
+					mind.landed = now + calm.notice
+					mind.nextAt = now + calm.cadence * shape.cadence / Giant.Cadence
+					mind.beats += 1
+					mind.stuck = 0
+					return true
+				end
+			end
+		end
+		return false
+	end
+	if try(6, false) then
+		return
+	elseif now >= mind.wreckAt and try(6, true) then -- no way around it
+		mind.wreckAt = now + calm.wreck
+	elseif not try(15, mind.stuck >= 2) then -- it looks for another way
+		mind.stuck += 1
+		stop(1)
+	end
 end
 
 -- The specials. Each one says how long it takes. nil: not from here.
@@ -290,30 +448,29 @@ local function watch(mind: Mind, world: World)
 	end
 end
 
--- Where it comes in: from the side that is a few steps away from somebody, never past the capsule.
+-- Where it comes in: from a side that is a few steps away from somebody, never past the capsule and never the same side twice in a row.
 local function enter(mind: Mind, world: World)
 	local bounds, best, bestScore = mind.bounds, nil :: Point?, math.huge
 	local person = if #world.people > 0 then world.people[mind.random:NextInteger(1, #world.people)] else { x = 0, z = bounds.far / 2 }
-	for _ = 1, 12 do
-		local side, along = mind.random:NextInteger(1, 3), mind.random:NextNumber(0.25, 0.95)
+	local last, came = mind.side, nil :: number?
+	for _ = 1, if mind.shape.open then 0 else 12 do
+		local side, along = if last then (last - 1 + mind.random:NextInteger(1, 2)) % 3 + 1 else mind.random:NextInteger(1, 3), mind.random:NextNumber(0.25, 0.95)
 		local at = if side == 1 then { x = bounds.left - 24, z = bounds.far * along } elseif side == 2 then { x = bounds.right + 24, z = bounds.far * along } else { x = bounds.left + (bounds.right - bounds.left) * along, z = bounds.far + 24 }
 		local score = math.abs(far(at, person) - 95) + mind.random:NextNumber(0, 25)
 		if score < bestScore then
-			best, bestScore = at, score
+			best, bestScore, came = at, score, side
 		end
 	end
-	local at = best :: Point
-	if mind.shape.open then -- everybody saw it standing there
-		at = { x = mind.x, z = mind.z }
-	end
+	mind.side = came
+	local at = best or { x = mind.x, z = mind.z } -- under the open sky everybody sees where it is
 	mind.x, mind.z, mind.yaw = at.x, at.z, math.atan2(person.x - at.x, person.z - at.z)
 	mind.visits += 1
 	mind.tricks, mind.paces, mind.last = math.min(1 + mind.visits, 1 + math.min(world.depth, 3)) + (if world.rage then 1 else 0), 3, nil
-	mind.known, mind.goal, mind.look, mind.feet, mind.again = nil, nil, nil, {}, nil
-	for _, foot in { -1, 1 } do
+	mind.known, mind.goal, mind.look, mind.again, mind.walk = nil, nil, nil, nil, nil
+	for _, foot in if mind.shape.open then {} else { -1, 1 } do
 		mind.feet[foot] = { x = at.x + math.cos(mind.yaw) * mind.shape.side * foot, z = at.z - math.sin(mind.yaw) * mind.shape.side * foot }
 	end
-	mind.gone = world.now + Giant.Long + (if mind.shape.open then math.max(0, far(at, person) - 95) / 20 else 0)
+	mind.gone = world.now + Giant.Long + math.max(0, far(at, person) - 95) / 20
 	mind.nextAt = world.now
 	become(mind, world.now, "March")
 end
@@ -322,8 +479,20 @@ local function outside(mind: Mind): boolean
 	return mind.x < mind.bounds.left - 14 or mind.x > mind.bounds.right + 14 or mind.z > mind.bounds.far + 14
 end
 
-local function leave(mind: Mind, now: number)
-	local bounds = mind.bounds
+-- From now on there is peace for a while.
+local function rest(mind: Mind, world: World)
+	become(mind, world.now, "Away")
+	mind.until_ = world.now + (Giant.Rest - 2 * math.clamp(world.depth - 1, 0, 3)) * (if world.rage then 0.65 else 1) * mind.random:NextNumber(0.8, 1.2) * (if mind.shape.open then Giant.Calm.rest else 1)
+end
+
+local function leave(mind: Mind, world: World)
+	local now, bounds = world.now, mind.bounds
+	if mind.shape.open then -- it stays, and goes for a walk as soon as both feet are down
+		mind.goal, mind.known, mind.look, mind.walk, mind.beats = nil, nil, nil, nil, 0
+		mind.nextAt = math.max(now, mind.landed or 0) + 1
+		rest(mind, world)
+		return
+	end
 	local ways = { { x = bounds.left - 40, z = math.max(mind.z, 40) }, { x = bounds.right + 40, z = math.max(mind.z, 40) }, { x = mind.x, z = bounds.far + 40 } }
 	table.sort(ways, function(a, b)
 		return far(a, mind) < far(b, mind)
@@ -336,8 +505,10 @@ end
 function Giant.step(mind: Mind, world: World)
 	local now = world.now
 	if mind.mode == "Away" then
-		if now >= mind.until_ and #world.people > 0 then
+		if now >= mind.until_ and #world.people > 0 and now >= (mind.landed or 0) then
 			enter(mind, world)
+		elseif mind.shape.open then
+			amble(mind, world)
 		end
 		return
 	end
@@ -355,20 +526,18 @@ function Giant.step(mind: Mind, world: World)
 		end
 		mind.look = nil
 		if mind.tricks <= 0 or now > mind.gone or #world.people == 0 then
-			leave(mind, now)
-		else
-			become(mind, now, "March")
-			mind.paces = mind.random:NextInteger(2, 4)
+			leave(mind, world)
+			return
 		end
+		become(mind, now, "March")
+		mind.paces = mind.random:NextInteger(2, 4)
 		mind.nextAt = now
 	end
 	if now < mind.nextAt then
 		return
 	elseif mind.mode == "Leave" then
 		if outside(mind) then
-			become(mind, now, "Away")
-			mind.yaw = if mind.shape.open then math.atan2(-mind.x, mind.bounds.far / 2 - mind.z) else mind.yaw
-			mind.until_ = now + (Giant.Rest - 2 * math.clamp(world.depth - 1, 0, 3)) * (if world.rage then 0.65 else 1) * mind.random:NextNumber(0.8, 1.2)
+			rest(mind, world)
 			return
 		end
 		stride(mind, world, mind.goal :: Point, false)
@@ -399,7 +568,7 @@ function Giant.step(mind: Mind, world: World)
 		end
 	end
 	if now > mind.gone or #world.people == 0 then
-		leave(mind, now)
+		leave(mind, world)
 		return
 	end
 	mind.paces -= 1

@@ -97,8 +97,9 @@ end
 local function press()
 	local kit, out = Controller.Kit()
 	if kit and not out and not me:GetAttribute("Carrying") then
-		me:SetAttribute("Slot", 0) -- at once, the server follows
-		State.ask("Slot", 0)
+		local slot = me:GetAttribute("KitSlot") or 0
+		me:SetAttribute("Slot", slot) -- at once, the server follows
+		State.ask("Slot", slot)
 	else
 		fire()
 	end
@@ -167,7 +168,7 @@ function Controller.Draw()
 			third.Text = (if pad then "R3 " elseif mouse then "WHEEL: " else "") .. "ZOOM"
 		end
 	elseif belt then
-		use.Text = if mouse then `KEY {me:GetAttribute("Slot") or 0}: TOOL` elseif pad then "RB: TOOL" else "TAKE TOOL"
+		use.Text = if mouse then `KEY {Keys.name("KeySlot" .. (me:GetAttribute("KitSlot") or 1))}: TOOL` elseif pad then "RB: TOOL" else "TAKE TOOL"
 	end
 	shorten()
 	beep()

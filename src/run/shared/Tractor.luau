@@ -1,22 +1,22 @@
 --!strict
--- The tractor of the farm: how it drives, turns, backs off and pulls its trailer. Pure rules in map space, see Open/Corn for the axes. The
--- server moves it, the driver only says where to. It never goes through anything solid, and it stops for people on foot.
+-- The tractor of the farm: how it drives, turns, backs up and pulls its trailer. Pure rules in map space, see Open/Corn for the axes. How fast
+-- and how sharp is in Vehicles. The server moves it, the driver only says where to. It never goes through anything solid, and it stops for
+-- people on foot.
+local Vehicles = require(script.Parent.Vehicles)
+
 local Tractor = {}
 
 export type Pose = { number } -- x, z and yaw of the tractor, then of the trailer
 export type Rig = {
 	x: number, z: number, yaw: number, -- the tractor. It looks along (sin, cos)
 	tx: number, tz: number, tyaw: number, -- the trailer
-	speed: number, fuel: number,
-	back: number, hold: number, aim: number, -- after a bump: studs backwards, then studs forwards and to which side
-	fresh: number, least: number, -- how far it came since the last bump, and how far it has to back off if that was not far
-	trail: { Pose }, gone: number, roll: number, -- where it has just been, one for every stud
+	speed: number, wheel: number, fuel: number,
+	trail: { Pose }, gone: number, -- where it has just been, one for every stud, and how far it came since the last one
 }
 export type Solid = (x: number, z: number) -> boolean
-export type Done = "Drive" | "Bump" | "Back" | "Brake" | "Empty"
+export type Done = "Still" | "Drive" | "Bump" | "Back" | "Brake" | "Empty"
 
-Tractor.Speed, Tractor.Reverse, Tractor.Gain, Tractor.Turn = 20, 9, 14, 2 -- studs and radians in a second
-Tractor.Fuel, Tractor.Can, Tractor.Cans = 40, 40, 3 -- seconds in the tank at the start, in a can, and how many cans there are
+Tractor.Fuel, Tractor.Can, Tractor.Cans = 40, 40, 3 -- seconds of driving in the tank at the start, in a can, and how many cans there are. Standing costs nothing
 Tractor.Room = 35 -- a can only goes in when there is no more than this in the tank
 Tractor.Half, Tractor.Long = 4, 7 -- half of its width and length, as far as it counts for walls
 Tractor.Tracks = 60 -- it remembers its way for so many studs
@@ -30,11 +30,6 @@ Tractor.Stun, Tractor.Again = 4, 4 -- a hunter it hits lies there for so long, a
 Tractor.Rate, Tractor.Grip = 30, 0.6 -- messages in a second from the driver, and how long one of them counts
 -- Seats, from the middle of the tractor or of the trailer: to its left, up and to its front. Driver first.
 Tractor.Seats = { { 0, 5.2, -2.4 }, { 0, 3.4, 2.6 }, { -2.2, 3.4, -2.6 }, { 2.2, 3.4, -2.6 } }
-
--- A number from a driver, or nothing if it is not one.
-function Tractor.steer(value: any): number?
-	return if type(value) == "number" and value == value and math.abs(value) < 1e6 then math.clamp(value, -1, 1) else nil
-end
 
 local OUTLINE: { { number } } = {} -- on the tractor and, with 1 in front, on the trailer
 for body, long in { Tractor.Long, Tractor.Bed } do
@@ -63,8 +58,12 @@ function Tractor.stuck(rig: Rig, solid: Solid): number
 	return count
 end
 
-local function fold(angle: number): number
-	return (angle + math.pi) % (2 * math.pi) - math.pi
+local fold = Vehicles.fold
+
+-- Puts the trailer where its pole holds it: behind the tractor, pointing along tyaw.
+function Tractor.hang(rig: Rig)
+	local hx, hz = rig.x - math.sin(rig.yaw) * Tractor.Hitch, rig.z - math.cos(rig.yaw) * Tractor.Hitch
+	rig.tx, rig.tz = hx - math.sin(rig.tyaw) * Tractor.Pole, hz - math.cos(rig.tyaw) * Tractor.Pole
 end
 
 -- Where it would be after rolling this far and turning this much. The trailer follows on its pole.
@@ -75,7 +74,7 @@ local function roll(rig: Rig, far: number, turn: number): Rig
 	local hx, hz = new.x - math.sin(new.yaw) * Tractor.Hitch, new.z - math.cos(new.yaw) * Tractor.Hitch
 	local yaw = math.atan2(hx - rig.tx, hz - rig.tz)
 	new.tyaw = new.yaw + math.clamp(fold(yaw - new.yaw), -Tractor.Bend, Tractor.Bend)
-	new.tx, new.tz = hx - math.sin(new.tyaw) * Tractor.Pole, hz - math.cos(new.tyaw) * Tractor.Pole
+	Tractor.hang(new)
 	return new
 end
 
@@ -94,42 +93,41 @@ local function take(rig: Rig, pose: Pose)
 	rig.x, rig.z, rig.yaw, rig.tx, rig.tz, rig.tyaw = pose[1], pose[2], pose[3], pose[4], pose[5], pose[6]
 end
 
--- How to get away from whatever it ran into. Nobody can push a trailer backwards round a corner, so it rolls back in its own tracks, where
--- there is always room, and then turns off another way. It thinks a few of them through and takes the one that leads furthest. Where the
--- driver points to counts for more.
-local STEP = 0.12
-local function escape(rig: Rig, steer: number, solid: Solid)
-	local best, back, aim = -1, #rig.trail, if rig.aim > 0 then -1 else 1
-	local least = if rig.fresh > 12 then 0 else rig.least + 8 -- the last idea did not get it far
-	rig.fresh, rig.least = 0, if least > #rig.trail then 0 else least
-	for _, long in { 0, 5, 10, 16, 24, 40, #rig.trail } do
-		if long > #rig.trail or long < least then
-			continue
+-- Backwards it rolls in its own tracks. Nobody can push a trailer round a corner, and where it came from there is always room. Returns how far
+-- it got, which is less at the end of what it remembers.
+local function retrace(rig: Rig, far: number, solid: Solid): number
+	local left = far
+	while left > 1e-4 do
+		local pose = rig.trail[#rig.trail]
+		if not pose then
+			break
 		end
-		for _, way in if long > 10 then { -1, 0, 1 } else { -1, -0.5, 0, 0.5, 1 } do
-			local ahead, free = table.clone(rig), 0
-			if long > 0 then
-				take(ahead, rig.trail[#rig.trail - long + 1])
-			end
-			while free < 3.6 and try(ahead, Tractor.Speed * STEP, Tractor.Turn * STEP * way * (if free < 1.6 then 1 else 0), solid) do
-				free += STEP
-			end
-			if long < 3 and free < 0.5 then
-				continue -- it would only scrape along
-			end
-			local score = free * Tractor.Speed - long * 0.7 + (if math.abs(steer) > 0.2 and way * steer > 0 then 30 else 0)
-			if score > best then
-				best, back, aim = score, long, way
+		local dx, dz = pose[1] - rig.x, pose[2] - rig.z
+		local away = math.sqrt(dx * dx + dz * dz)
+		if away <= left then
+			take(rig, pose)
+			table.remove(rig.trail)
+			left -= away
+		else
+			local share = left / away
+			rig.x, rig.z, rig.yaw = rig.x + dx * share, rig.z + dz * share, rig.yaw + fold(pose[3] - rig.yaw) * share
+			rig.tyaw += fold(pose[6] - rig.tyaw) * share
+			Tractor.hang(rig)
+			left = 0
+			if Tractor.stuck(rig, solid) > 0 then -- halfway between two places that were free, a corner can still touch something
+				take(rig, pose)
+				table.remove(rig.trail)
 			end
 		end
 	end
-	rig.back, rig.hold, rig.aim = back, 1.6 * Tractor.Speed, aim
+	rig.gone = 0
+	return far - left
 end
 
 -- Parked, with a straight trailer. It could roll straight back from there, as far as there is room.
 function Tractor.new(x: number, z: number, yaw: number, solid: Solid): Rig
 	local far = Tractor.Hitch + Tractor.Pole
-	local rig: Rig = { x = x, z = z, yaw = yaw, tx = x - math.sin(yaw) * far, tz = z - math.cos(yaw) * far, tyaw = yaw, speed = 0, fuel = Tractor.Fuel, back = 0, hold = 0, aim = 0, fresh = 100, least = 0, trail = {}, gone = 0, roll = 0 }
+	local rig: Rig = { x = x, z = z, yaw = yaw, tx = x - math.sin(yaw) * far, tz = z - math.cos(yaw) * far, tyaw = yaw, speed = 0, wheel = 0, fuel = Tractor.Fuel, trail = {}, gone = 0 }
 	local ghost = table.clone(rig)
 	while #rig.trail < 40 and try(ghost, -1, 0, solid) do
 		table.insert(rig.trail, 1, { ghost.x, ghost.z, ghost.yaw, ghost.tx, ghost.tz, ghost.tyaw })
@@ -137,10 +135,10 @@ function Tractor.new(x: number, z: number, yaw: number, solid: Solid): Rig
 	return rig
 end
 
--- One moment of driving. steer: -1 left to 1 right. solid: what stops it. crowd: is anybody on foot here?
-function Tractor.step(rig: Rig, dt: number, steer: number, solid: Solid, crowd: Solid): Done
+-- One moment of driving. steer: -1 left to 1 right. gas: -1 back to 1 ahead. solid: what stops it. crowd: is anybody on foot here?
+function Tractor.step(rig: Rig, dt: number, steer: number, gas: number, solid: Solid, crowd: Solid): Done
 	if rig.fuel <= 0 then
-		rig.speed, rig.back = 0, 0
+		rig.speed = 0
 		return "Empty"
 	end
 	local function anybody(first: boolean, from: number): boolean -- in front of it, or behind the trailer
@@ -154,43 +152,36 @@ function Tractor.step(rig: Rig, dt: number, steer: number, solid: Solid, crowd: 
 		end
 		return false
 	end
-	if rig.back > 0 then
+	local row = Vehicles.List.Tractor
+	rig.wheel = Vehicles.wheel(rig.wheel, steer, dt)
+	rig.speed = Vehicles.pace(row, rig.speed, gas, dt)
+	if gas == 0 and math.abs(rig.speed) < 0.2 then
 		rig.speed = 0
+		return "Still"
+	end
+	local far = rig.speed * dt
+	if rig.speed < 0 then
 		if anybody(false, Tractor.Bed) then
+			rig.speed = 0
 			return "Brake"
 		end
-		rig.fuel -= dt
-		rig.roll += Tractor.Reverse * dt
-		while rig.roll >= 1 and rig.back > 0 do -- one of its own tracks after the other
-			rig.roll -= 1
-			rig.back -= 1
-			local pose = table.remove(rig.trail)
-			if pose then
-				take(rig, pose)
-			else
-				rig.back = 0
-			end
+		if retrace(rig, -far, solid) < -far * 0.5 then
+			rig.speed = 0
+			return "Bump" -- it does not remember any further
 		end
+		rig.fuel -= dt
 		return "Back"
-	end
-	if anybody(true, Tractor.Long) then
+	elseif anybody(true, Tractor.Long) then
 		rig.speed = 0
 		return "Brake"
 	end
-	rig.fuel -= dt
-	rig.speed = math.min(Tractor.Speed, rig.speed + Tractor.Gain * dt)
-	local want = steer
-	if rig.hold > 0 then -- on its way out
-		rig.hold -= rig.speed * dt
-		want = rig.aim
-	end
-	local far, turn = rig.speed * dt, Tractor.Turn * dt * rig.speed / Tractor.Speed -- the same bend at every speed
+	local turn = Vehicles.turn(row, rig.speed, rig.wheel) * dt
 	local last: Pose = { rig.x, rig.z, rig.yaw, rig.tx, rig.tz, rig.tyaw }
-	if try(rig, far, turn * want, solid) or (want ~= 0 and try(rig, far, 0, solid)) then
+	if try(rig, far, turn, solid) or (turn ~= 0 and try(rig, far, 0, solid)) then
+		rig.fuel -= dt
 		rig.gone += far
-		rig.fresh += far
-		if rig.gone >= 1 then
-			rig.gone -= 1
+		if rig.gone >= 1 or #rig.trail == 0 then
+			rig.gone = 0
 			table.insert(rig.trail, last)
 			if #rig.trail > Tractor.Tracks then
 				table.remove(rig.trail, 1)
@@ -199,7 +190,6 @@ function Tractor.step(rig: Rig, dt: number, steer: number, solid: Solid, crowd: 
 		return "Drive"
 	end
 	rig.speed = 0
-	escape(rig, steer, solid)
 	return "Bump"
 end
 

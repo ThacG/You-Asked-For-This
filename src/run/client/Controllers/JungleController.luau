@@ -750,9 +750,9 @@ local function enter(new: Instance)
 		if not Ui.calm() then
 			for _, flow in flows do
 				if flow.side then
-					flow.layer.OffsetStudsU = (flow.layer.OffsetStudsU + flow.speed * dt) % 24
+					flow.layer.OffsetStudsU = (flow.layer.OffsetStudsU + flow.speed * dt) % flow.layer.StudsPerTileU
 				else
-					flow.layer.OffsetStudsV = (flow.layer.OffsetStudsV - flow.speed * dt) % 24
+					flow.layer.OffsetStudsV = (flow.layer.OffsetStudsV - flow.speed * dt) % flow.layer.StudsPerTileV
 				end
 			end
 		end

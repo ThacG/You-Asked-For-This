@@ -864,8 +864,7 @@ function ContractService.Load(newSheet: any)
 				break
 			end
 		end
-		local lift = if has("LowGravity") then Vector3.yAxis * math.min(RunConfig.FloatHeight, map.float or math.huge) else Vector3.zero
-		StorageService.Spawn(pick, math.floor(RunConfig.Loot[pick].value * RunConfig.depth(sheet.depth).reward * (if map.worth then map.worth(at) else 1) + 0.5), map.place(Vector3.new(at.X, math.max(0, at.Y - 1.1) + LootArt.height(pick) / 2 - 0.05, at.Z) + lift) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
+		StorageService.Spawn(pick, math.floor(RunConfig.Loot[pick].value * RunConfig.depth(sheet.depth).reward * (if map.worth then map.worth(at) else 1) + 0.5), map.place(Vector3.new(at.X, math.max(0, at.Y - 1.1) + LootArt.height(pick) / 2 - 0.05, at.Z)) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
 	end
 
 	Floor.Deck = map.deck
@@ -1418,6 +1417,13 @@ function ContractService.Start()
 		return trick(player, damage, why, away)
 	end
 	PlaceService.Hit = trick
+	PlaceService.Burn = function(player, damage) -- bite after bite without the short mercy, until they get out or go down
+		local humanoid = Body.humanoid(player)
+		if ContractService.IsOpen() and humanoid and humanoid.Health > 0 and not CurseService.Safe(player) then
+			Depth.Hurt(player)
+			humanoid:TakeDamage(pain(damage))
+		end
+	end
 	PlaceService.Uphill = function(way)
 		local body = bird
 		if not body or not body.Parent or carrier or delivered or not map then

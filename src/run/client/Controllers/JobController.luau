@@ -45,17 +45,36 @@ end
 -- The server moves the lost intern in steps and in one piece. On the screen it walks: smooth, with a waddle, and it trembles when it panics.
 local function walk(part: BasePart)
 	local body = Instance.new("Model")
-	local root = part:Clone()
-	for _, item in root:GetDescendants() do
-		if item:IsA("BasePart") then
-			item.Anchored, item.CanCollide, item.CanQuery, item.CanTouch = true, false, false, false
-		elseif item:IsA("WeldConstraint") or item:IsA("ProximityPrompt") or item:IsA("LayerCollector") then
-			item:Destroy()
+	body.Name, body.Parent = "Walker", workspace
+	local stale = false
+	-- Its pieces may arrive one after another, and a copy of the first few would be somebody nobody can see. So every new piece means a new copy.
+	local function copy()
+		stale = false
+		if not part:IsDescendantOf(workspace) then
+			return
+		end
+		local root = part:Clone()
+		for _, item in root:GetDescendants() do
+			if item:IsA("BasePart") then
+				item.Anchored, item.CanCollide, item.CanQuery, item.CanTouch = true, false, false, false
+				item.LocalTransparencyModifier = 0
+			elseif item:IsA("WeldConstraint") or item:IsA("ProximityPrompt") or item:IsA("LayerCollector") then
+				item:Destroy()
+			end
+		end
+		root.Name, root.Anchored, root.CanCollide, root.CanQuery, root.CanTouch, root.LocalTransparencyModifier = "Walker", true, false, false, false, 0
+		root:SetAttribute("DepthLabel", nil)
+		for _, tag in root:GetTags() do
+			root:RemoveTag(tag)
+		end
+		local old = body.PrimaryPart
+		root.Parent = body
+		body.PrimaryPart = root
+		if old then
+			old:Destroy()
 		end
 	end
-	root.Name, root.Anchored, root.CanCollide, root.CanQuery, root.CanTouch, root.Parent = "Walker", true, false, false, false, body
-	root:SetAttribute("DepthLabel", nil)
-	body.Name, body.PrimaryPart, body.Parent = "Walker", root, workspace.CurrentCamera
+	copy()
 	local function hide(item: Instance)
 		if item:IsA("BasePart") then
 			item.LocalTransparencyModifier = 1
@@ -65,7 +84,13 @@ local function walk(part: BasePart)
 	for _, item in part:GetDescendants() do
 		hide(item)
 	end
-	part.DescendantAdded:Connect(hide)
+	part.DescendantAdded:Connect(function(item)
+		hide(item)
+		if item:IsA("BasePart") and not stale then
+			stale = true
+			task.delay(0.1, copy)
+		end
+	end)
 	local at, step, pace = part.CFrame, 0, 0
 	local link: RBXScriptConnection
 	link = RunService.PreRender:Connect(function(dt)
@@ -113,6 +138,19 @@ local function mark(part: Instance)
 	end
 	update()
 	part:GetAttributeChangedSignal("DepthLabel"):Connect(update)
+	local function ping() -- for a moment it can be seen from everywhere, through walls too
+		local left = ((part:GetAttribute("Ping") or 0) :: number) - workspace:GetServerTimeNow()
+		if left > 0 then
+			tag.AlwaysOnTop, tag.MaxDistance = true, 2000
+			task.delay(left, function()
+				if ((part:GetAttribute("Ping") or 0) :: number) <= workspace:GetServerTimeNow() then
+					tag.AlwaysOnTop, tag.MaxDistance = false, RunConfig.LabelReach.Work
+				end
+			end)
+		end
+	end
+	part:GetAttributeChangedSignal("Ping"):Connect(ping)
+	ping()
 	if part.Name == "Intern" then
 		task.defer(walk, part) -- once all of it is here
 	elseif part.Name == "Decoy" then

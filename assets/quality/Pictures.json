@@ -3126,5 +3126,22 @@
    "clean": 9.0
   },
   "stamp": "6d584c48677c"
+ },
+ "Concept_Tornado_B.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "arms end in big hands that the wind cannot hold, they need their own movement"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 8.0,
+   "design": 10.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "59cfd5411343"
  }
 }

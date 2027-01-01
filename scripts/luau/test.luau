@@ -86,6 +86,9 @@ local function node(path: string): any
 				if path == "src/run/client" then -- both places share their screens' building blocks
 					return node(`src/lobby/client/{name}.luau`)
 				end
+				if path == "src/common/shared" and name == "Client" then -- it hangs below Common in both places
+					return node("src/common/client")
+				end
 				error(`{path} has no {name}`)
 			end,
 		})
@@ -194,7 +197,10 @@ for _, id in PLACES do
 end
 
 SUITES.decks = function()
-	return load("tests/decks.luau")(load(`{SERVER}/Shop/Decks.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Open/Field.luau`), load(layout))
+	return load("tests/decks.luau")(load(`{SERVER}/Shop/Decks.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Open/Field.luau`), load(layout), load("tests/walker.luau"))
+end
+SUITES.solid = function()
+	return load("tests/solid.luau")(load(`{SERVER}/Shop/Decks.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Open/Field.luau`), load(`{SERVER}/Open/Lands.luau`), load("tests/walker.luau"))
 end
 for _, id in { "School", "Hospital", "Prison", "Mansion", "Station", "Hotel", "Museum", "Cavern", "Airport", "Pool" } do -- every building with more than one storey
 	SUITES[`storeys-{string.lower(id)}`] = function()
@@ -310,6 +316,9 @@ for _, part in { "", "small a", "small b", "small c", "small d", "big a", "big b
 end
 SUITES["giant-sizes"] = function()
 	return load("tests/giant.luau")(load(layout), load(maze), load(creatures.Giant), "sizes")
+end
+SUITES["giant-roams"] = function() -- its walk over every open map
+	return load("tests/giant.luau")(load(layout), load(maze), load(creatures.Giant), "roams")
 end
 
 SUITES.hotel = function()
@@ -545,7 +554,7 @@ local function theatre(studio: boolean): any
 		return item
 	end
 	local KINDS = { Part = { "BasePart", "PVInstance" }, Seat = { "BasePart", "PVInstance" }, TrussPart = { "BasePart", "PVInstance" }, Model = { "PVInstance" }, PointLight = { "Light" }, SurfaceLight = { "Light" } } :: { [string]: { string } }
-	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$", "^Destroying$" }
+	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$", "^Destroying$", "^Pressed$", "^Released$", "^MouseButton1", "^MouseLeave$", "^Activated$", "^Input%u%l+ed$", "^InputBegan$", "FocusReleased$" }
 	local methods, meta = {}, {}
 	local function raw(item: any): any
 		return rawget(item, "_")
@@ -594,6 +603,8 @@ local function theatre(studio: boolean): any
 			raw(item).values.CFrame, raw(item).values.Position = roblox.CFrame.new(), roblox.Vector3.zero
 		elseif class == "ProximityPrompt" then
 			raw(item).values.Enabled = true
+		elseif class == "ScreenGui" then
+			raw(item).values.AbsoluteSize, raw(item).values.AbsolutePosition = roblox.Vector2.new(1280, 720), roblox.Vector2.zero
 		end
 		item.Parent = parent
 		return item
@@ -699,7 +710,10 @@ local function theatre(studio: boolean): any
 		end
 		return above ~= nil
 	end
-	function methods:GetState(): any -- of a humanoid: always on its feet
+	function methods:GetState(): any -- of a humanoid: always on its feet. Of a key: whether a test holds it down
+		if self.ClassName == "InputAction" then
+			return raw(self).values.Held == true
+		end
 		return roblox.Enum.HumanoidStateType.Running
 	end
 	function methods:AddTag(tag: string)
@@ -795,6 +809,7 @@ local function theatre(studio: boolean): any
 
 	-- Services
 	local players, replicated, world = make("Players"), make("ReplicatedStorage"), make("Workspace")
+	world.Gravity = 196.2
 	function methods:GetPlayers(): { any }
 		return players:GetChildren()
 	end
@@ -991,7 +1006,7 @@ local function theatre(studio: boolean): any
 	here.Vector3, here.CFrame = roblox.Vector3, roblox.CFrame
 
 	local env = {
-		workspace = world, task = clock, Instance = { new = make }, ColorSequence = roblox.ColorSequence, ColorSequenceKeypoint = roblox.ColorSequenceKeypoint, NumberSequence = roblox.NumberSequence,
+		workspace = world, task = clock, Instance = { new = make }, TweenInfo = { new = function() end }, Rect = roblox.Rect, NumberSequenceKeypoint = roblox.NumberSequenceKeypoint, ColorSequence = roblox.ColorSequence, ColorSequenceKeypoint = roblox.ColorSequenceKeypoint, NumberSequence = roblox.NumberSequence,
 		game = {
 			BindToClose = function(_, act)
 				here.close = act
@@ -1026,7 +1041,7 @@ local function theatre(studio: boolean): any
 		loaded, stage, revision = own, env, old
 		local ok, result = pcall(load, path)
 		loaded, stage, revision = before, beforeStage, nil
-		assert(ok, result)
+		assert(ok, if ok then nil else tostring(result))
 		return result
 	end
 	return here
@@ -1144,6 +1159,12 @@ end
 later("airport", function(test)
 	return test(load(maze).of("Airport"), load(`{SERVER}/Storeys.luau`), theatre)
 end)
+SUITES.vehicles = function()
+	return load("tests/vehicles.luau")(node(RUN))
+end
+later("vehicles-client", function(test) -- the screen of a driver and of an onlooker
+	return test(theatre)
+end)
 later("moon", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
@@ -1201,6 +1222,20 @@ end)
 later("farm", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
+later("glide", function(test) -- loot that the server moves: drops, throws, the river
+	return test(load(`{RUN}/Glide.luau`), theatre, function(pretend: any): any -- the client's side, in a world of its own
+		local environment = table.clone(pretend)
+		environment.CFrame, environment.Vector3 = roblox.CFrame, roblox.Vector3
+		environment.typeof = function(value: any): string
+			return typeof(value)
+		end
+		local code = luau.compile(fs.readFile("src/run/client/Motion.luau"), { optimizationLevel = 1, debugLevel = 1 })
+		return luau.load(code, { debugName = "Motion", environment = environment })()
+	end)
+end)
+later("rivers", function(test) -- which places have water that runs, and what it carries where
+	return test(node(RUN), node(SERVER), load(field), theatre)
+end)
 later("trades", function(test)
 	return test(node(RUN), theatre, node("src/common/shared").Items)
 end)
@@ -1212,6 +1247,9 @@ later("homeward", function(test) -- who may be moved by a problem or a monster, 
 	return test(load(`{SERVER}/Homeward.luau`), load(`{SERVER}/Creatures/Grid.luau`), load(`{RUN}/Problems.luau`), load(`{RUN}/RunConfig.luau`), load(`{RUN}/Places.luau`), function(place: string): any
 		return if place == "Supermarket" then load(layout) elseif Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
 	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic", "Airport", "Pool" }, theatre)
+end)
+later("storm-face", function(test) -- the face of the tornado, as the real script of a client draws it
+	return test(theatre)
 end)
 later("storm", function(test) -- the tornado: its rules on real maps, and what it does on the pretend server
 	local Lands = load(`{SERVER}/Open/Lands.luau`)

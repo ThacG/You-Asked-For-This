@@ -2,6 +2,7 @@
 local Run = game:GetService("ReplicatedStorage").Run
 local Config = require(Run.RunConfig)
 local Pieces = require(Run.DepthPieces)
+local RunText = require(Run.RunText)
 local Lock = require(script.Parent.Parent.Lock)
 local Print = require(script.Parent.Parent.SmallPrint)
 local Body = require(script.Parent.Parent.Body)
@@ -47,7 +48,7 @@ local function update()
 	local s = ctx.lock
 	local part = ctx.crate
 	Pieces.light(part, if s.open then "mint" elseif s.have > 0 then "yellow" else "red")
-	part:SetAttribute("DepthLabel", if s.open then "OPEN" elseif s.kind == "Bait" then "Lay bait" else "Target • " .. s.kind)
+	part:SetAttribute("DepthLabel", if s.open then "OPEN" elseif s.kind == "Bait" then "Lay bait" else RunText.LockSigns[s.kind])
 	if not s.open then
 		State.SetTable("Lock", { kind = s.kind, have = s.have, need = s.need })
 		return
@@ -153,6 +154,16 @@ function Service.Build(bird: Model, prompt: ProximityPrompt, release: () -> ())
 					end
 					update()
 				end
+			end)
+		end
+		if not bait then -- whoever tries the crate itself is shown where to go
+			World.prompt(ctx, crate, "Crate", "Open", 0, function(p)
+				for _, obj in ctx.lockObjects do
+					if obj.Parent and obj:GetAttribute("DepthLabel") then
+						obj:SetAttribute("Ping", workspace:GetServerTimeNow() + 20)
+					end
+				end
+				State.Tell(p, if generator then "CratePower" else "CrateCards")
 			end)
 		end
 		if bait then

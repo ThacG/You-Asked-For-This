@@ -279,7 +279,7 @@ local function move(dt: number)
 	-- Does the server see it the same way?
 	local theirs: any
 	if one.kind == "Hold" then
-		theirs = me:GetAttribute("Holding")
+		theirs = me:GetAttribute("HandHold")
 	else
 		theirs = if me:GetAttribute("Ride") == one.kind then me:GetAttribute(one.kind) else nil
 	end
@@ -332,7 +332,7 @@ local function pose()
 	for _, player in Players:GetPlayers() do
 		local character = player.Character
 		if character then
-			local kind = if player == me and mine then mine.kind elseif player:GetAttribute("Holding") then "Hold" else player:GetAttribute("Ride")
+			local kind = if player == me and mine then mine.kind elseif player:GetAttribute("HandHold") then "Hold" else player:GetAttribute("Ride")
 			if kind == "Slide" or kind == "Duck" or kind == "Hold" then
 				Poses.apply(character, if kind == "Slide" then SLIDE elseif kind == "Duck" then SIT else HOLD, 1)
 			end

@@ -1,10 +1,12 @@
 --!strict
 -- The rules of Candyland: the chocolate river and its current, the wafer bridges, jelly, caramel, the gumball sweets and the cake. Pure,
 -- in map space, so tests/candyland.luau can play them. CandyActs runs them on the server, CandyController only draws.
+local River = require(script.Parent.River)
+
 local Candy = {}
 
-export type Point = { x: number, z: number }
-export type Line = { Point } -- the river, from the factory to the landing. Every stretch runs along X or along Z.
+export type Point = River.Point
+export type Line = River.Line -- the river, from the factory to the landing. Every stretch runs along X or along Z.
 export type Rect = { x: number, z: number, w: number, d: number }
 
 Candy.Half = 6 -- the river is 12 studs wide
@@ -27,46 +29,8 @@ Candy.Gum = 60 -- seconds before the same machine gives the same person another
 Candy.Candles, Candy.Window = 8, 12
 Candy.Spring = { reach = 6, high = 30, rest = 6, glide = 4 }
 
--- Where the line is closest: how far off, and how far along it.
-function Candy.near(line: Line, x: number, z: number): (number, number)
-	local best, along, before = math.huge, 0, 0
-	for i = 2, #line do
-		local a, b = line[i - 1], line[i]
-		local dx, dz = b.x - a.x, b.z - a.z
-		local long = math.sqrt(dx * dx + dz * dz)
-		local t = math.clamp(((x - a.x) * dx + (z - a.z) * dz) / (long * long), 0, 1)
-		local far = (x - a.x - t * dx) ^ 2 + (z - a.z - t * dz) ^ 2
-		if far < best then
-			best, along = far, before + t * long
-		end
-		before += long
-	end
-	return math.sqrt(best), along
-end
-
-function Candy.length(line: Line): number
-	local total = 0
-	for i = 2, #line do
-		total += math.sqrt((line[i].x - line[i - 1].x) ^ 2 + (line[i].z - line[i - 1].z) ^ 2)
-	end
-	return total
-end
-
--- The point so far along, and which way the river runs there.
-function Candy.at(line: Line, along: number): (number, number, number, number)
-	local left = math.max(0, along)
-	for i = 2, #line do
-		local a, b = line[i - 1], line[i]
-		local dx, dz = b.x - a.x, b.z - a.z
-		local long = math.sqrt(dx * dx + dz * dz)
-		if left <= long or i == #line then
-			local t = math.min(1, left / long)
-			return a.x + dx * t, a.z + dz * t, dx / long, dz / long
-		end
-		left -= long
-	end
-	return line[1].x, line[1].z, 0, 0
-end
+-- How the chocolate runs is the same as for every other river, see River.
+Candy.near, Candy.length, Candy.at = River.near, River.length, River.at
 
 function Candy.wet(line: Line, x: number, z: number): boolean
 	return (Candy.near(line, x, z)) < Candy.Half - 0.5
@@ -90,13 +54,7 @@ end
 
 -- Where something that lies in the river is dt seconds later, and whether it has arrived.
 function Candy.drift(line: Line, x: number, z: number, dt: number): (number, number, boolean)
-	local _, along = Candy.near(line, x, z)
-	local total = Candy.length(line)
-	local far = math.min(total, along + Candy.Speed * dt)
-	local ax, az = Candy.at(line, along)
-	local bx, bz = Candy.at(line, far)
-	local keep = math.max(0, 1 - 1.5 * dt)
-	return bx + (x - ax) * keep, bz + (z - az) * keep, far >= total - 0.01
+	return River.drift(line, x, z, dt, Candy.Speed)
 end
 
 -- The landing: dry ground beside the end of the river, away from the capsule's own way. n spreads what arrives.

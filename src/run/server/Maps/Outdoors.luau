@@ -283,11 +283,14 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		for i, solid in row.solids or {} do
 			local size = Vector3.new(solid[4], solid[5], solid[6])
 			-- Walls of a building stay visible inside the walls of the model, because the camera only stops at what it can see.
-			local wall = whole and solid[3] <= math.max(PORCH, PORCHES[kind] or 0) + 1 and not HOLLOW[kind] and Decks.shown(kind, solid)
+			local wall = whole and i <= (row.shown or i) and solid[3] <= math.max(PORCH, PORCHES[kind] or 0) + 1 and not HOLLOW[kind] and Decks.shown(kind, solid)
 			if wall and ready and plan.town then -- thin walls and a floor somebody stands on
 				size -= Vector3.new(math.min(TIDY, size.X * 0.15), math.min(TIDY, size.Y * 0.15), math.min(TIDY, size.Z * 0.15)) * 2
 			elseif wall and ready then
-				size -= Vector3.new(if size.X > 4 then ROUND else TIDY, if size.Y > 4 then ROUND else TIDY, if size.Z > 4 then ROUND else TIDY) * 2
+				local function less(wide: number): number -- a thin floor or roof has to stay thick enough to stand on
+					return math.min(if wide > 4 then ROUND else TIDY, wide * 0.15)
+				end
+				size -= Vector3.new(less(size.X), less(size.Y), less(size.Z)) * 2
 			end
 			local spot = at * CFrame.new(solid[1], solid[2], solid[3]) * CFrame.Angles(math.rad(solid[7] or 0), 0, math.rad(solid[8] or 0))
 			if row.floor and table.find(row.floor, i) then -- it stays when the rest breaks, or whoever is inside would fall. A plain copy a hair below it shows then
@@ -331,7 +334,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		ShopDress.Put(shell, one.kind, threshold * CFrame.new(-one.x, FEET + one.y, one.z) * CFrame.Angles(0, one.turn, 0))
 	end
 	if plan.stream then
-		local stream = plan.stream
+		local stream, gone = plan.stream, 0
 		for i = 2, #stream do
 			local a, b = stream[i - 1], stream[i]
 			local dx, dz = b.x - a.x, b.z - a.z
@@ -340,7 +343,13 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			local wet = { CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Reflectance = 0.06 }
 			local long, broad = math.sqrt(dx * dx + dz * dz), Field.Bank * 2 + 3
 			local water = block(shell, "Water", Vector3.new(long, 0.2, broad), at, STREAM, wet)
-			water:SetAttribute("Stream", true) -- clients let it flow, see OutdoorController
+			gone += long
+			if plan.current then -- clients let it flow as fast as it carries, see OutdoorController
+				water:SetAttribute("Along", gone)
+				water:SetAttribute("Stream", plan.current.speed)
+			else
+				water:SetAttribute("Still", true)
+			end
 			if i > 2 then
 				local bend = block(shell, "Water", Vector3.new(0.2, broad, broad), threshold * CFrame.new(-a.x, FEET - 0.15, a.z) * CFrame.Angles(0, 0, math.pi / 2), STREAM, wet)
 				bend.Shape = Enum.PartType.Cylinder
@@ -843,10 +852,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	end
 	return {
 		upper = if wild then wild.upper else Decks.upper(plan), deck = function(x: number, z: number, y: number): number?
-			if wild then
-				return wild.deck(x, z, y)
-			end
-			return Decks.level(plan, x, z, y)
+			return (if wild then wild.deck(x, z, y) else Decks.level(plan, x, z, y)) or Decks.roof(plan, x, z, y)
 		end,
 		folder = folder, place = place, loot = loot, plan = plan, layout = layout, homes = homes, roofs = {}, top = 30, open = true,
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
