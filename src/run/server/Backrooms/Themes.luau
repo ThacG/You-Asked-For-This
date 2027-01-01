@@ -14,8 +14,9 @@ local Themes = {}
 export type Piece = { any }
 export type Room = { name: string, inner: string?, sets: { { Piece } }?, sides: { { Piece } }?, great: { Piece }?, corners: { string }?, chance: number?, clear: boolean?, fixed: boolean? }
 -- clear: a hall wide against its back wall. lifts: doors on corridor walls. single: rooms with one door. extra: rooms on top. locked: that
--- kind starts shut. standIn: its solids are shown while there is no model.
-export type Theme = { id: string, rooms: { [string]: Room }, levers: boolean?, lifts: number?, single: { [string]: boolean }?, extra: { string }?, locked: string?, standIn: boolean? }
+-- kind starts shut. standIn: its solids are shown while there is no model. belts: see Conveyors. tries: at most 64. upstairs: small rooms the storey above
+-- has to have, and that are somewhere else only under another name.
+export type Theme = { id: string, rooms: { [string]: Room }, levers: boolean?, lifts: number?, single: { [string]: boolean }?, extra: { string }?, locked: string?, standIn: boolean?, belts: boolean?, tries: number?, upstairs: { string }? }
 
 -- The same piece several times along u.
 local function rows(kind: string, turn: number, v: number, ...: number): { Piece }
@@ -270,6 +271,25 @@ Themes.List = {
 		Server = { name = "LUGGAGE ROOM", sides = { { { "LuggageTrolley", -6 }, { "SuitcaseStack", 4 } } }, corners = { "SuitcaseStack" }, chance = 1 },
 		Access = { name = "STAFF STAIRS", inner = "Blank", corners = { "CleaningCart" }, chance = 0.4 },
 		Guest = { name = "GUEST ROOM", sets = { { { "QuiltBed", 0, 0, 0, true }, { "NightTable", 8, -4, 0 }, { "MiniBar", -8, -4, 0 } } }, sides = { { { "VelvetChair", -6 }, { "TallWardrobe", 5 } }, { { "TallWardrobe", -5 }, { "SuitcaseStack", 6 } } }, corners = { "BrassPalm", "SuitcaseStack" }, chance = 1 },
+	} },
+	Airport = { id = "Airport", belts = true, tries = 64, upstairs = { "Payroll", "Kitchen" }, single = { Gate = true, Storage = true, Server = true }, extra = { "Gate", "Gate", "Gate", "Gate" }, locked = "Gate", standIn = true, rooms = {
+		Entrance = { name = "CHECK-IN", sides = { { { "CheckInDesk", 0 } }, { { "RopePosts", -6, 0, 3 }, { "LuggageCart", 5 } } }, corners = { "LuggageCart", "TerminalBags" }, chance = 0.5 },
+		Corridor = { name = "WALKWAY", sides = { { { "GateSeats", 0 } }, { { "LuggageCart", -10 }, { "GateSeats", 4 } }, { { "TerminalBags", -8 }, { "RopePosts", 6 } } } },
+		Hall = { name = "BAGGAGE HALL", great = { { "BaggageTower", 0, 40 }, { "BaggageTug", -33, 30, 0, true }, { "BaggageCart", -33, 43, 0, true }, { "TerminalBags", 33, 74, 2, true }, { "TerminalBags", -33, 74, 2, true }, { "LuggageCart", 34, 7, 0, true }, { "BaggageCart", -34, 7, 0, true }, { "TerminalBags", 34, 50, 1, true } } },
+		Waiting = { name = "GATE LOUNGE", sets = { { { "GateSeats", -10, -13, 0 }, { "GateSeats", 10, -13, 0 }, { "GateSeats", -10, 0, 0 }, { "GateSeats", 10, 0, 0 }, { "GateSeats", -10, 13, 0 }, { "GateSeats", 10, 13, 0 } } }, sides = { { { "GateSeats", 0 } }, { { "LuggageCart", -6 }, { "RopePosts", 4 } } }, corners = { "TerminalBags", "LuggageCart" }, chance = 0.6 },
+		Office = { name = "SECURITY", inner = "Corner", sets = { { { "ScannerTunnel", -11, 0, 0 }, { "ScannerTunnel", 11, 0, 0 }, { "RopePosts", -11, -14, 0 }, { "RopePosts", 11, -14, 0 } } }, sides = { { { "RopePosts", -6, 0, 3 }, { "CheckInDesk", 7 } }, { { "TerminalBags", 0 } } }, corners = { "TerminalBags" }, chance = 0.7 },
+		Cubicles = { name = "SWEETS AND TOYS", sets = { double("SweetsCabinet", 4, -14, 0, 14) }, sides = { { { "SweetsCabinet", 0 } } }, corners = { "LuggageCart" }, chance = 0.5 },
+		Archive = { name = "CUSTOMS", sets = { { { "CheckInDesk", -14, 0, 0, true }, { "ScannerTunnel", 0, 0, 1, true }, { "CheckInDesk", 15, 0, 0, true } } }, sides = { { { "TerminalBags", -5 }, { "RopePosts", 5 } } }, corners = { "TerminalBags" }, chance = 0.8 },
+		Meeting = { name = "LONG LOUNGE", sets = { { { "GateSeats", -14, -4, 0, true }, { "GateSeats", 0, -4, 0, true }, { "GateSeats", 14, -4, 0, true } } }, sides = { { { "GateSeats", 0 } }, { { "LuggageCart", 0 } } }, corners = { "TerminalBags", "LuggageCart" }, chance = 0.7 },
+		Kitchen = { name = "CAFE", sets = { { { "CheckInDesk", 0, 0, 0, true } } }, sides = { { { "SweetsCabinet", 0 } }, { { "GateSeats", 0 } } }, corners = { "LuggageCart" }, chance = 0.5 },
+		Copy = { name = "HAT SHOP", sets = { { { "RopePosts", 0, 0, 0, true } } }, sides = { { { "SweetsCabinet", 0 } } }, corners = { "LuggageCart", "TerminalBags" }, chance = 0.7 },
+		Payroll = { name = "CONTROL ROOM", sets = { { { "ControlDesk", 0, 0, 0, true } } }, sides = { { { "GateSeats", 0 } } }, corners = { "TerminalBags" }, chance = 0.5 },
+		Annex = { name = "TRANSIT", inner = "Stub", sides = { { { "GateSeats", 0 } }, { { "LuggageCart", -4 }, { "TerminalBags", 6 } } }, corners = { "TerminalBags" }, chance = 0.7 },
+		Partition = { name = "CARGO", inner = "Split", sides = { { { "BaggageCart", -6, 1 }, { "TerminalBags", 6 } }, { { "BaggageTug", 0, 1 } }, { { "TerminalBags", -6 }, { "TerminalBags", 6 } } }, corners = { "BaggageCart" }, chance = 0.6 },
+		Storage = { name = "LOST PROPERTY", sides = { { { "TerminalBags", -6 }, { "LuggageCart", 5 } } }, corners = { "TerminalBags" }, chance = 1 },
+		Server = { name = "STAFF ROOM", sides = { { { "GateSeats", 0 } }, { { "SweetsCabinet", 0 } } }, corners = { "LuggageCart" }, chance = 0.8 },
+		Access = { name = "SERVICE WAY", inner = "Blank", corners = { "TerminalBags" }, chance = 0.5 },
+		Gate = { name = "BOARDING ROOM", sides = { { { "GateSeats", 0 } }, { { "TerminalBags", -5 }, { "LuggageCart", 6 } } }, corners = { "TerminalBags" }, chance = 0.6 },
 	} },
 } :: { [string]: Theme }
 

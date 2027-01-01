@@ -1,6 +1,7 @@
 --!strict
 -- Every piece of furniture in the themed places: how big it is in studs, how it breaks and what it is made of. The server plans with the
 -- sizes, Smash with the class, and clients with the material. The older places have their own lists in Layout, Maze and Smash.
+local AirportPieces = require(script.Parent.AirportPieces)
 local DeepPieces = require(script.Parent.DeepPieces)
 local OpenPieces = require(script.Parent.OpenPieces)
 
@@ -94,7 +95,7 @@ Furniture.List = {
 	Stocks = row(7, 3, 6, "Firm", "Wood", "8A5C42"), SupplySacks = row(6, 4, 4, "Light", "Cloth", "D9B98A"), CannonBalls = row(4, 4, 3.2, "Light", "Metal", "2A313B"),
 } :: { [string]: Row }
 
-for _, list in { DeepPieces, OpenPieces } do -- a piece that has its model wins
+for _, list in { AirportPieces, DeepPieces, OpenPieces } do -- a piece that has its model wins
 	for kind, one in list do
 		Furniture.List[kind] = one
 	end
@@ -125,6 +126,7 @@ Furniture.Glows = {
 	PolarStation = { "FFC36A", 40, 1.2, 8, 13 }, ParcelCabin = { "FFC98A", 24, 1, 10, 6 }, CampRing = { "FFA85C", 30, 1.6, 3, 0 }, RadioMast = { "FF6A5A", 14, 0.8, 56, 0 },
 	LandingLamp = { "FFF0C8", 16, 0.9, 4, 0 }, MoonCrystals = { "9FEBFF", 16, 1 }, FreightRocket = { "FFD9A0", 28, 1, 9, 6 }, BaseDome = { "FFD9A0", 30, 1, 10, 0 },
 	WarningLamp = { "FFA040", 14, 0.9, 10, 0 }, CraterDrill = { "FFB060", 40, 1.1, 18, 10 }, ResearchHut = { "FFC98A", 26, 1, 8, 13 },
+	BaggageTower = { "FFC98A", 46, 1.2, 24 }, FlapBoard = { "FFD9A0", 16, 0.8, 8, 3 }, SweetsCabinet = { "FFD0B0", 14, 0.8 }, CheckInDesk = { "FFDDA6", 14, 0.7, 7 }, ScannerTunnel = { "8FE6FF", 12, 0.6 }, ControlDesk = { "7FE0D0", 16, 0.9 },
 	SeaDome = { "B8F0FF", 28, 1, 10, 17 }, DiverLamp = { "FFE8A0", 18, 1.1, 8 }, DivingBell = { "8FF0CC", 16, 1, 5 },
 } :: { [string]: { any } }
 

@@ -497,6 +497,9 @@ function Layout.blocked(plan: Shop, body: number, from: number?): { boolean }
 			paint(item.x, item.z, item.w + edge, item.d + edge, true)
 		end
 	end
+	for _, item in if body == 0 then (plan :: any).curtains or {} else {} do -- one walks through a curtain, but nobody sees through it
+		paint(item.x, item.z, item.w, item.d, true)
+	end
 	return blocked
 end
 
