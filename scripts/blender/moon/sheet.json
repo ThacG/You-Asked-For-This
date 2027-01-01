@@ -1,0 +1,260 @@
+{
+ "picture": "Concept_Moon_Models1.png",
+ "pixels": {
+  "Concept_Moon_Models1.png": [
+   2048,
+   1152
+  ]
+ },
+ "models": {
+  "FreightRocket": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    100,
+    10,
+    350,
+    345
+   ],
+   "turn": 28,
+   "over": 4.6
+  },
+  "BaseDome": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    450,
+    80,
+    810,
+    312
+   ],
+   "turn": 22,
+   "over": 1.1
+  },
+  "GlassTunnel": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    858,
+    118,
+    1225,
+    322
+   ],
+   "turn": 40
+  },
+  "AirLock": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1290,
+    65,
+    1570,
+    330
+   ],
+   "turn": 28
+  },
+  "MoonRover": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    1650,
+    45,
+    2000,
+    348
+   ],
+   "turn": -38,
+   "hangs": true
+  },
+  "Wheels": {
+   "class": "normal",
+   "most": 5000,
+   "px": [
+    1650,
+    45,
+    2000,
+    348
+   ],
+   "turn": -38,
+   "hangs": true
+  },
+  "SolarPanel": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    90,
+    390,
+    385,
+    625
+   ],
+   "turn": -25
+  },
+  "RadarDish": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    510,
+    340,
+    750,
+    632
+   ],
+   "turn": 30
+  },
+  "Dish": {
+   "class": "normal",
+   "most": 4000,
+   "px": [
+    510,
+    340,
+    750,
+    632
+   ],
+   "turn": 30,
+   "hangs": true
+  },
+  "CraterRim": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    812,
+    422,
+    1232,
+    605
+   ],
+   "turn": 25,
+   "over": 0.8
+  },
+  "MoonRockA": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    1258,
+    400,
+    1608,
+    610
+   ],
+   "turn": 25
+  },
+  "MoonRockB": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1730,
+    518,
+    1945,
+    600
+   ],
+   "turn": 25
+  },
+  "CrystalCluster": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    75,
+    650,
+    355,
+    890
+   ],
+   "turn": 20
+  },
+  "MoonDrill": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    485,
+    645,
+    755,
+    895
+   ],
+   "turn": 25
+  },
+  "BlankFlag": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    935,
+    640,
+    1130,
+    898
+   ],
+   "turn": 10,
+   "over": 0.65
+  },
+  "OxygenTank": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1295,
+    668,
+    1565,
+    896
+   ],
+   "turn": 15
+  },
+  "LandingLamp": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1748,
+    665,
+    1905,
+    896
+   ],
+   "turn": 20
+  },
+  "StrapCrate": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    78,
+    955,
+    355,
+    1140
+   ],
+   "turn": 35
+  },
+  "LunarLander": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    468,
+    895,
+    782,
+    1146
+   ],
+   "turn": 28
+  },
+  "Telescope": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    905,
+    895,
+    1160,
+    1145
+   ],
+   "turn": -40
+  },
+  "WalkPlate": {
+   "class": "small",
+   "most": 300,
+   "px": [
+    1278,
+    968,
+    1600,
+    1135
+   ],
+   "turn": 35
+  },
+  "ShyAlien": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1760,
+    920,
+    1905,
+    1135
+   ],
+   "turn": -15
+  }
+ }
+}
