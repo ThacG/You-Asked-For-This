@@ -708,7 +708,7 @@ local function inMyArms(animal: Animal, scale: number): (CFrame?, number)
 		whisper(animal, true)
 	end
 	local size = reach.size
-	local ground, small = HandsController.Cradle(size * scale, math.min(reach.trunk, size.X) * scale, if hold.Name == "Ride" then animal.body:GetAttribute("Place") :: number? else nil)
+	local ground, small = HandsController.Cradle(size * scale, math.min(animal.art.grip or reach.trunk, size.X) * scale, if hold.Name == "Ride" then animal.body:GetAttribute("Place") :: number? else nil)
 	local middle = reach.low + size / 2
 	return ground * CFrame.new(-Vector3.new(middle.X, reach.low.Y, middle.Z) * scale * small) * reach.turn, small
 end

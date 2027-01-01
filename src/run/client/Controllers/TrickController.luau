@@ -192,26 +192,6 @@ local function follow(model: Model)
 			end)
 		end
 	end)
-	local function mine(item: Instance) -- the key of the umbrella only shows for whoever holds it
-		if item.Name == "Brolly" and item:IsA("ProximityPrompt") then
-			local function own()
-				local wanted = Players.LocalPlayer:GetAttribute("Carrying") == model.Name
-				if item.Enabled ~= wanted then
-					item.Enabled = wanted
-				end
-			end
-			item:GetPropertyChangedSignal("Enabled"):Connect(own)
-			local changed = Players.LocalPlayer:GetAttributeChangedSignal("Carrying"):Connect(own)
-			item.Destroying:Once(function()
-				changed:Disconnect()
-			end)
-			own()
-		end
-	end
-	body.ChildAdded:Connect(mine)
-	for _, item in body:GetChildren() do
-		mine(item)
-	end
 	model:GetAttributeChangedSignal("Flash"):Connect(function()
 		flash(body)
 	end)

@@ -59,7 +59,7 @@ local function leave()
 	table.clear(feet)
 	wheel, map = nil, nil
 	if gui then
-		gui.Enabled = false
+		Kit.show(gui, false)
 	end
 end
 
@@ -280,7 +280,7 @@ local function frame(_: number)
 	end
 	local rush, crash = ((player:GetAttribute("Rush") :: number?) or 0) - clock, ((player:GetAttribute("Crash") :: number?) or 0) - clock
 	if gui and sign then
-		gui.Enabled = crash > 0
+		Kit.show(gui, crash > 0)
 		if crash > 0 then
 			sign.Text = if rush > 0 then `SUGAR RUSH {math.ceil(rush)}` else `SUGAR CRASH {math.ceil(crash)}`
 			sign.TextColor3 = if rush > 0 then Kit.MINT else Kit.YELLOW

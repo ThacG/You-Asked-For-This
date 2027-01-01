@@ -129,7 +129,8 @@ local function hide()
 		end
 	end
 	local gui = slats or buildSlats()
-	slats, gui.Enabled = gui, inside
+	slats = gui
+	Kit.show(gui, inside)
 	if inside and not stowed then
 		stowed = true
 		local character = player.Character

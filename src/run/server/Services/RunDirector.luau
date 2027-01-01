@@ -39,6 +39,7 @@ local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local Tally = require(script.Parent.Parent.Tally)
 local TravelService = require(script.Parent.TravelService)
+local TrickService = require(script.Parent.TrickService)
 local Underfoot = require(script.Parent.Parent.Underfoot)
 local Vault = require(ServerScriptService.Common.Vault)
 local Watcher = require(ServerScriptService.Common.Watcher)
@@ -797,6 +798,8 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 		StorageService.Move(player, first, second, third)
 	elseif action == "StoreAll" then
 		StorageService.StoreAll(player, first)
+	elseif action == "Spread" then
+		TrickService.Toggle(player)
 	elseif action == "Drop" then
 		-- What fills both arms first, then what the screen shows in the hand, small things for the task, and a borrowed tool last.
 		StorageService.Select(player, first) -- the screen may be a moment ahead

@@ -19,7 +19,9 @@ local function meter(model: Model)
 		return
 	end
 	local bar = Instance.new("BillboardGui")
-	bar.Name, bar.Size, bar.MaxDistance, bar.StudsOffset = "Nerve", UDim2.fromOffset(148, 22), 48, Vector3.yAxis * 3.5
+	local bubble = root:FindFirstChild("Bubble") -- what it says hangs over its head, and this right below
+	local high = if bubble and bubble:IsA("BillboardGui") then math.max(3.5, bubble.StudsOffset.Y - 1.3) else 3.5
+	bar.Name, bar.Size, bar.MaxDistance, bar.StudsOffset = "Nerve", UDim2.fromOffset(148, 22), 48, Vector3.yAxis * high
 	local words = Instance.new("TextLabel")
 	words.Size, words.TextSize, words.Font = UDim2.fromScale(1, 1), 13, Enum.Font.GothamBold
 	words.BackgroundColor3, words.TextColor3, words.Parent = Kit.CHARCOAL, Kit.YELLOW, bar

@@ -88,11 +88,17 @@ function Kit.gui(name: string, order: number): ScreenGui
 	local me = game:GetService("Players").LocalPlayer :: Player
 	local gui = make("ScreenGui", { Name = name, ResetOnSpawn = false, DisplayOrder = order, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, me:WaitForChild("PlayerGui"))
 	local function update()
-		gui.Enabled = not me:GetAttribute("InCinematic")
+		gui.Enabled = not me:GetAttribute("InCinematic") and not gui:GetAttribute("Off")
 	end
 	me:GetAttributeChangedSignal("InCinematic"):Connect(update)
 	update()
 	return gui
+end
+
+-- For a display that is only there sometimes. Set Enabled by hand and the end of the next film switches it on again.
+function Kit.show(gui: ScreenGui, on: boolean)
+	gui:SetAttribute("Off", if on then nil else true)
+	gui.Enabled = on and not (game:GetService("Players").LocalPlayer :: Player):GetAttribute("InCinematic")
 end
 
 -- Cut paper, after assets/previews/ui/Concept_*.png -----------------------------------------------------------------------------------

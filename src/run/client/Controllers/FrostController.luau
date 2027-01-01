@@ -281,13 +281,13 @@ local function frame(dt: number)
 	local warmth = me:GetAttribute("Warmth") :: number?
 	if not warmth then
 		if screen then
-			screen.gui.Enabled = false
+			Kit.show(screen.gui, false)
 		end
 		return
 	end
 	local now = screen or hang()
 	screen = now
-	now.gui.Enabled = true
+	Kit.show(now.gui, true)
 	now.fill.Size = UDim2.fromScale(math.clamp(warmth / Cold.Full, 0, 1), 1)
 	local tone = if warmth < Cold.Low then Color3.fromHex("8FD4FF") elseif warmth < 60 then Kit.YELLOW else Kit.MINT
 	local word = if (me:GetAttribute("Cocoa") or 0) > workspace:GetServerTimeNow() then "COCOA WARM" elseif me:GetAttribute("Warmed") then "LIT UP" elseif warmth < Cold.Low then "FREEZING" elseif me:GetAttribute("Wet") then "WET AND COLD" else "WARMTH"

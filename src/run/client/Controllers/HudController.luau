@@ -319,7 +319,7 @@ local MOST = RunConfig.HandSlots + 1 -- with the extra pocket from the shop
 local function pockets(): number
 	return RunConfig.HandSlots + (Players.LocalPlayer:GetAttribute("PerkHands") or 0)
 end
-local hands: Frame, belt: Frame, slots: { Slot }, held: TextLabel, both: Frame, bothName: TextLabel, dropButton: TextButton, dropTouch: Hardware.Push
+local hands: Frame, belt: Frame, slots: { Slot }, held: TextLabel, both: Frame, bothName: TextLabel, dropButton: TextButton, bothNote: TextLabel, spreadButton: TextButton, dropTouch: Hardware.Push
 
 local function using(): number
 	return Players.LocalPlayer:GetAttribute("Slot") or 0
@@ -340,6 +340,10 @@ end
 
 local function drop()
 	State.ask("Drop", using())
+end
+
+local function spread()
+	State.ask("Spread")
 end
 
 -- The metal belt the bays sit in: ivory rails, a worn plate, corner brackets and rivets.
@@ -393,7 +397,8 @@ local function buildCarry()
 	both = plate(hands, LEFT, TOP + 6, STEP * 4, BAY + 4, Kit.YELLOW)
 	both.Name = "BothArms"
 	bothName = text(both, "", 26, 6, 184, 28, 20, Kit.CHARCOAL)
-	text(both, "Arms full. No sprinting.", 26, 33, 190, 20, 15, Kit.CHARCOAL, nil, Kit.BOLD)
+	bothNote = text(both, "", 26, 33, 190, 20, 15, Kit.CHARCOAL, nil, Kit.BOLD)
+	spreadButton = button(both, "OPEN", STEP * 4 - 188, 6, 78, 52, Kit.CHARCOAL, Kit.IVORY, 16, spread)
 	dropButton = button(both, "DROP", STEP * 4 - 102, 6, 78, 52, Kit.CHARCOAL, Kit.IVORY, 16, drop)
 	-- A phone has no key for it, so it gets a thumb button beside SPRINT.
 	dropTouch = Hardware.round(gui, "Drop", "Drop", 76, drop)
@@ -437,6 +442,10 @@ local function drawCarry(phase: string)
 	held.Visible = (now ~= nil or tool ~= nil) and not both.Visible and phase == "Contract"
 	held.Text = if now then Mutations.rich(RunConfig.Loot[now.kind].name, now.kind, now.m) .. (if loose then key else "") elseif tool then tool.name .. ": " .. string.lower(tool.tip or "") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then "   G puts it down" else "") else ""
 	bothName.Text = if burden then RunText.name(burden) else ""
+	local brolly = burden == "Umbrella" -- the one thing with a key of its own
+	spreadButton.Visible = brolly
+	bothNote.Text = if brolly then "Arms full." else "Arms full. No sprinting."
+	spreadButton.Text = (if player:GetAttribute("Glide") then "SHUT" else "OPEN") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then " F" elseif keys == Enum.PreferredInput.Gamepad then " Y" else "")
 	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then "DROP G" elseif keys == Enum.PreferredInput.Gamepad then "DROP ▼" else "DROP"
 	dropTouch.base.Visible = (loose or tool ~= nil) and not watching and not HudController.ShelfOpen and not both.Visible and keys == Enum.PreferredInput.Touch
 end
@@ -749,6 +758,11 @@ local function bindHands()
 			drop()
 		end
 	end)
+	bind("Spread", { Enum.KeyCode.F, Enum.KeyCode.ButtonY }, function()
+		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and Players.LocalPlayer:GetAttribute("Carrying") == "Umbrella" then
+			spread()
+		end
+	end)
 	for i, key in { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four, Enum.KeyCode.Five } do
 		bind(`Slot{i}`, { key }, function()
 			if i <= pockets() then
@@ -785,7 +799,7 @@ function HudController.Start()
 	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("AwardsOpen"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
-	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit" } do
+	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "Glide" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
 	end
 	State.Notice.OnClientEvent:Connect(notify)

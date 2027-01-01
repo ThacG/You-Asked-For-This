@@ -262,15 +262,8 @@ function Shop.fill(old: any): Profile
 	now.xp = tonumber(now.xp)
 	now.best = if type(now.best) == "table" and type(now.best.k) == "string" and type(now.best.v) == "number" then now.best else nil
 	now.fresh = if type(now.fresh) == "table" then now.fresh else nil
-	now.best = if type(now.best) == "table" and type(now.best.k) == "string" and type(now.best.v) == "number" then now.best else nil
-	now.fresh = if type(now.fresh) == "table" then now.fresh else nil
 	for _, key in { "owned", "equipped", "supplies", "bag", "settings", "stats", "posted", "receipts", "index", "awards", "daily", "tutorial", "clock", "marks" } do
 		now[key] = if type(now[key]) == "table" then table.clone(now[key]) else {}
-	end
-	for id, row in table.clone(now.index) do
-		if type(row) ~= "table" or type(row[1]) ~= "number" then
-			now.index[id] = nil
-		end
 	end
 	for id, row in table.clone(now.index) do
 		if type(row) ~= "table" or type(row[1]) ~= "number" then

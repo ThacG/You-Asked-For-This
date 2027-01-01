@@ -1,0 +1,348 @@
+{
+ "picture": "Concept_Airport_Models1.png",
+ "pixels": {
+  "Concept_Airport_Models1.png": [
+   1280,
+   720
+  ]
+ },
+ "models": {
+  "BaggageTower": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    15,
+    0,
+    255,
+    198
+   ],
+   "turn": 18
+  },
+  "BeltStraight": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    300,
+    55,
+    525,
+    182
+   ],
+   "turn": 52
+  },
+  "BeltStraightRubber": {
+   "class": "normal",
+   "most": 200,
+   "px": [
+    300,
+    55,
+    525,
+    182
+   ],
+   "turn": 52,
+   "hangs": true
+  },
+  "BeltCorner": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    568,
+    48,
+    738,
+    190
+   ],
+   "turn": 135
+  },
+  "BeltCornerRubber": {
+   "class": "normal",
+   "most": 200,
+   "px": [
+    568,
+    48,
+    738,
+    190
+   ],
+   "turn": 135,
+   "hangs": true
+  },
+  "CarouselRing": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    785,
+    52,
+    1020,
+    172
+   ],
+   "turn": 0
+  },
+  "CarouselRubber": {
+   "class": "normal",
+   "most": 500,
+   "px": [
+    785,
+    52,
+    1020,
+    172
+   ],
+   "turn": 0,
+   "hangs": true
+  },
+  "BeltHatch": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    1055,
+    5,
+    1262,
+    195
+   ],
+   "turn": -24,
+   "over": 0.9
+  },
+  "HatchStrips": {
+   "class": "normal",
+   "most": 500,
+   "px": [
+    1105,
+    62,
+    1230,
+    188
+   ],
+   "turn": -24,
+   "hangs": true
+  },
+  "HatchLamp": {
+   "class": "normal",
+   "most": 300,
+   "px": [
+    1145,
+    5,
+    1180,
+    52
+   ],
+   "turn": -24,
+   "hangs": true
+  },
+  "CheckInDesk": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    15,
+    212,
+    258,
+    372
+   ],
+   "turn": 20
+  },
+  "FlapBoard": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    285,
+    200,
+    498,
+    365
+   ],
+   "turn": -14
+  },
+  "MetalArch": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    558,
+    205,
+    705,
+    378
+   ],
+   "turn": 20
+  },
+  "ArchLamp": {
+   "class": "normal",
+   "most": 300,
+   "px": [
+    622,
+    205,
+    650,
+    232
+   ],
+   "turn": 20
+  },
+  "ScannerTunnel": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    770,
+    210,
+    1008,
+    385
+   ],
+   "turn": 38
+  },
+  "GateSeats": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    1055,
+    240,
+    1272,
+    372
+   ],
+   "turn": -24
+  },
+  "GateDoor": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    15,
+    382,
+    245,
+    540
+   ],
+   "turn": 14
+  },
+  "GateLeaf": {
+   "class": "normal",
+   "most": 500,
+   "px": [
+    82,
+    418,
+    138,
+    525
+   ],
+   "turn": 14
+  },
+  "GateLamp": {
+   "class": "normal",
+   "most": 200,
+   "px": [
+    50,
+    390,
+    172,
+    420
+   ],
+   "turn": 14,
+   "hangs": true
+  },
+  "BoardingBridge": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    265,
+    398,
+    482,
+    532
+   ],
+   "turn": 60
+  },
+  "OldAirliner": {
+   "class": "normal",
+   "most": 20000,
+   "px": [
+    482,
+    386,
+    765,
+    522
+   ],
+   "turn": 50
+  },
+  "BaggageTug": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    775,
+    428,
+    905,
+    522
+   ],
+   "turn": 42
+  },
+  "BaggageCart": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    888,
+    425,
+    1027,
+    498
+   ],
+   "turn": 50
+  },
+  "StairTruck": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1080,
+    386,
+    1260,
+    538
+   ],
+   "turn": 55
+  },
+  "LuggagePile": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    12,
+    555,
+    248,
+    708
+   ],
+   "turn": 14
+  },
+  "LuggageCart": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    300,
+    555,
+    475,
+    708
+   ],
+   "turn": -125
+  },
+  "SweetsCabinet": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    535,
+    540,
+    735,
+    712
+   ],
+   "turn": 16
+  },
+  "RopePosts": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    788,
+    575,
+    1002,
+    698
+   ],
+   "turn": 0
+  },
+  "ControlDesk": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1030,
+    540,
+    1260,
+    712
+   ],
+   "turn": 22
+  },
+  "ControlLever": {
+   "class": "normal",
+   "most": 300,
+   "px": [
+    1200,
+    585,
+    1238,
+    625
+   ],
+   "turn": 22
+  }
+ }
+}
