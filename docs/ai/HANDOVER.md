@@ -22,17 +22,19 @@ Update the section below before stopping and after each milestone, since a limit
 | In work | State |
 | --- | --- |
 | Airport | Finished, passed with 8.5, uploaded, no longer held back. **Not in the three release files**, which were built before it. It comes with the next ones |
-| Jungle | Rules and map merged and held back, never seen in Studio. All models are built and get their marks now. OpenPieces.luau still has stand-in sizes for it on purpose: the land has to be adapted to the real models first, so do not run scripts/open_pieces.py before |
-| Swimming pool | Pictures pass, six items done, rules in work in a worktree, models come next |
-| Wave 7 | 7 monsters, 4 objectives and 4 problems. Rules merged and held back, models in work (scripts/blender/creatures/wave7*.py) |
-| Sounds | 307 of the first 368 pass. Astra makes the rest, and 34 for wave 7 |
+| Jungle | Finished with 8.4, uploaded. Not in the three release files |
+| Swimming pool | Finished with 8.4, uploaded. Not in the three release files. Waves, slides and duck not tested with two players |
+| Zoo | Rules and map merged and held back. Its six items pass and wait for the next upload. Models come next, after Concept_Zoo_Models1.png. Sizes in scripts/blender/zoo/solids.py |
+| Cruise ship | Map, models and items are drawn and pass. Items first, then rules |
+| Wave 7 | Finished, uploaded, no longer held back |
+| Sounds | 311 of 402 pass. Astra makes the rest |
 | Extras (20 to 26) | Built. Their content is not in Git, on purpose. It is in assets/.local/Lore on Thac's computer, has no backup, and must never get into code, docs, commit messages or file names |
 
 **Lab places:** assets/.local/RunLab, LobbyLab and Tutorial/TutorialLab. Load code with `sh scripts/publish/pack.sh run|lobby|tutorial`, models with the line that scripts/blender/capsule/stage.py prints. Studio stands on one window at a time, with about 7 GB of memory and 12 GB of disk free.
 
 **A release file** is made from the last one in Release/New: load the newest pack and model packs, run `scripts/publish/release.py Run|Lobby|Tutorial`, run its two lines in Studio, save, play it. It may contain no RunDrive, no LabHelp and no `rbxasset://textures/doubleg`.
 
-**Traps:** ViewportFrames only draw on a SurfaceGui in PlayerGui with an Adornee. Kit.gui shows every screen again after a film, so a display that is only there sometimes needs `Kit.show`. Words and models of two places may not share a name. The loading screen is called Common in ReplicatedFirst in all three places.
+**Traps:** ViewportFrames only draw on a SurfaceGui in PlayerGui with an Adornee. Kit.gui shows every screen again after a film, so a display that is only there sometimes needs `Kit.show`. Words and models of two places may not share a name. The loading screen is called Common in ReplicatedFirst in all three places. Run rule suites with JOBS=3 and by name, all at once overload the computer. DevMonster has to be the id of a real hunter, Chicken is not one. A MeshPart with a picture never shows its Color, so coloured versions need a picture each.
 
 ## The holiday run · 31 December 2026 · Claude Code
 

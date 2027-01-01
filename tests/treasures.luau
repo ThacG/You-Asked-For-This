@@ -22,7 +22,7 @@ return function(run: any)
 			assert(seen[trait], `{place} has nothing {trait}`)
 		end
 	end
-	assert(n == 156, tostring(n))
+	assert(n == 162, tostring(n))
 	local Pay = require(run.Parent.server.DepthPay)
 	local Ledger = require(run.Parent.server.Ledger)
 	for depth = 1, 3 do -- the receipt tells, and changes no price

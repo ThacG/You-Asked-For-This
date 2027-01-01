@@ -2,7 +2,7 @@
 
 Item 11 of the [holiday run](HOLIDAY_RUN.md): add what people of all ages type, without an end. How an entry is added is in [adding content](../ADDING_CONTENT.md). Everything needs something only it does, a picture first and a mark of 8.
 
-**State on 1 January 2027:** everything in this list up to wave 6 is built with models, rules and sounds and lies in the release files. In work are the airport (merged, held back until its look has passed), the jungle, wave 7 and the swimming pool. What is held back outside Studio is in `Unfinished.luau`, written by `python scripts/publish/waiting.py`.
+**State on 1 January 2027:** everything in this list up to wave 6 is built with models, rules and sounds and lies in the release files. The airport, the jungle, wave 7 and the swimming pool are finished since then and come with the next release files. In work are the zoo (rules and map merged, held back until it has models) and the cruise ship (pictures pass). What is held back outside Studio is in `Unfinished.luau`, written by `python scripts/publish/waiting.py`.
 
 Checked on 31 December with 420 common words. "Nothing" means the contract does not know the word, "nearest" that it takes something similar.
 
@@ -688,6 +688,8 @@ Width, depth and height in studs. Three rows on the sheet.
 | TiledColumn, PoolLadder, TubPalm | 4 x 4 x 17, 3 x 2 x 8, 10 x 10 x 15 | 1,500, 800, 3,000 | |
 
 ## Zoo in detail
+
+**State:** rules, map, server and screen are written and tested without Studio. Different from this text: ten yards stand around the aviary, the kitchen and the treasure are two of them, its openings are 16 wide, the staff doors are at the side, and the ticket booth is called ZooBooth. New pieces are ZooWall, ZooWallHalf, ZooStaffDoor, ZooTrack and HabitatSign.
 
 **The feeling:** the visitors are gone, the animals are awake, and every one of them has an opinion about you. Nothing behind a gate is dangerous. What hunts you is outside.
 

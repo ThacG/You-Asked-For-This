@@ -27,6 +27,7 @@ Some maps have something that others do not. A row in `src/run/shared/Finds.luau
 | Underwater | BigPearl, PassingWhale | 12%, 6% | A giant clam that opens now and then, a whale whose song gives everybody air and brings loot closer |
 | Jungle | TieParrot, BreakSloth | 12%, 6% | A parrot with a tie that repeats a joke and marks where the most valuable thing lies, a sloth on its break that gives something legendary to whoever stands still beside it for 20 seconds |
 | Swimming pool | PoolDiver, LostKey | 10%, 8% | A diver who holds his breath since opening day: 10 seconds beside him, and he points at the best thing under water. A key on a swim ring that fits one locker with two epic things |
+| Zoo, later | KeeperWhistle, EmptyEnclosure | 10%, 7% | A whistle under a bench that shuts every gate at once. An empty enclosure whose sign describes you: press the button, listen to the end and something epic comes out |
 | Cavern, later | CavernHoard | 20% | Chest |
 | Graveyard, later | UnderTheOak, FirstPayslip | 5%, 1% | Buried |
 | Farm, later | GoldenEgg, CropCircle | 15%, 8% | Chest, lifts you above the corn |

@@ -22,8 +22,8 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
 | 1 | The big update, 28 tasks | In progress | The [list](../plans/BIG_UPDATE.md) has the state of each. Releases 1 to 5 are built and wait for Thac to upload two sound packs and publish three places. |
-| 1 | More places, monsters, objectives and problems | In progress | Airport done. Jungle, wave 7 and swimming pool in work, see [more words](../plans/MORE_WORDS.md). |
-| 1 | Sounds at 8 or more by ear | In progress | 305 of 368 pass. Astra makes and rates the rest through Codex. |
+| 1 | More places, monsters, objectives and problems | In progress | Airport, jungle, wave 7 and swimming pool done. Zoo has its rules and waits for models, then the cruise ship, see [more words](../plans/MORE_WORDS.md). |
+| 1 | Sounds at 8 or more by ear | In progress | 311 of 402 pass. Astra makes and rates the rest through Codex. |
 | 1 | New lobby concept images | Implemented | Thac chose v4A, the Boss's Desk |
 | 1 | Boss's Desk lobby | Tested | [Built](../maps/BossDeskLobby/BRIEF.md) with one desktop client in a private place. Waiting for Thac's review. Uploading needs a separate yes. |
 | 1 | penui setup and UI workflow | Implemented | Ping and usage work. 1 of 3 weekly builds used. [UI style](../art/UI_STYLE.md) and two HUD ideas wait for Thac's choice. |
