@@ -171,7 +171,7 @@ function Colossus.draw(now: any, time: number, dt: number)
 	HugeArt.hang(rig, "Lids", CFrame.new(0, 3.4 * (1 - now.shut) * scale, 0))
 	-- Its arms: folded over its knees, swinging as it walks, and one through the wall of a building.
 	local reach = mode == "Reach" or mode == "Hand" or mode == "Lift"
-	now.lean = ease(now.lean, if reach then (if mode == "Lift" then 2.2 else 1.25) elseif stands then 0 else 0.55, 3, dt)
+	now.lean = ease(now.lean, if reach then (if mode == "Lift" then 2.2 else 0.95) elseif stands then 0 else 0.85, 3, dt)
 	local swing = if stands then math.sin(now.clock * 1.65) * 0.3 else 0
 	HugeArt.hang(rig, "ArmR", CFrame.Angles(-now.lean + swing, 0, 0))
 	HugeArt.hang(rig, "HandR", CFrame.Angles(if reach then -0.35 else -0.4, 0, 0))

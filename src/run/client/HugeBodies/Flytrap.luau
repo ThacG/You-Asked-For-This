@@ -184,7 +184,7 @@ function Flytrap.draw(now: any, time: number, dt: number)
 	now.look = ease(now.look, grown, 1.2, dt)
 	local foot = CFrame.new(now.at) * CFrame.Angles(0, now.yaw, 0) * (GearFx.stagger(part))
 	local top = foot * CFrame.new(math.sin(now.clock * 0.7) * 2.4, (Huge.Plant.head * (1 - 0.6 * now.lean) + math.sin(now.clock * 1.3)) * scale * now.look, (4 + 9 * now.lean) * scale)
-	local aim, open = top, 0.25 + math.sin(now.clock * 1.9) * 0.08 + now.lean * 0.5
+	local aim, open = top, 0.25 + math.sin(now.clock * 1.9) * 0.08 * (1 - now.lean) - now.lean * 0.2
 	if bite then
 		local zone = bite :: BasePart
 		local lands = zone:GetAttribute("Lands") :: number
@@ -201,8 +201,9 @@ function Flytrap.draw(now: any, time: number, dt: number)
 	HugeArt.set(rig, "Pot", CFrame.new(now.at) * CFrame.identity)
 	local from, to = now.at + Vector3.yAxis * 7 * scale, aim.Position
 	local bend = from + Vector3.yAxis * 15 * scale + (from - to) * Vector3.new(0.5, 0, 0.5)
-	local function at(t: number): Vector3
-		return from:Lerp(bend, t):Lerp(bend:Lerp(to, t), t)
+	local side = foot.RightVector * 2.2 * scale
+	local function at(t: number): Vector3 -- a bow, and an S across it
+		return from:Lerp(bend, t):Lerp(bend:Lerp(to, t), t) + side * math.sin(t * 2 * math.pi)
 	end
 	for i = 1, STEMS do
 		local a, b = at((i - 1) / STEMS), at(i / STEMS)
