@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 342 | 8.0 | 158 | 9 | 132 |
+| [Sounds](#sounds) | 342 | 8.0 | 171 | 9 | 119 |
 | [Music](#music) | 26 | 8.1 | 25 | 0 | 1 |
 | [Concept art](#concept-art) | 138 | 8.9 | 138 | 0 | 0 |
 
@@ -784,7 +784,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Boss Angry 3 | nobody has judged it yet | computer |
 | **–** | Boss Angry 4 | nobody has judged it yet | computer |
 | **–** | Boss Happy 1 | nobody has judged it yet | computer |
-| **–** | Boss Happy 2 | nobody has judged it yet | computer |
 | **–** | Boss Happy 3 | nobody has judged it yet | computer |
 | **–** | Boss Happy 4 | nobody has judged it yet | computer |
 | **–** | Boss Mumble 1 | nobody has judged it yet | computer |
@@ -792,17 +791,13 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Boss Mumble 3 | nobody has judged it yet | computer |
 | **–** | Boss Mumble 4 | nobody has judged it yet | computer |
 | **–** | Boss Mumble 5 | nobody has judged it yet | computer |
-| **–** | Boss Mumble 6 | nobody has judged it yet | computer |
 | **–** | Boss Mumble 7 | nobody has judged it yet | computer |
 | **–** | Boss Mumble 8 | nobody has judged it yet | computer |
 | **–** | Boss Page | nobody has judged it yet | computer |
-| **–** | Boss Surprised 1 | nobody has judged it yet | computer |
-| **–** | Boss Surprised 2 | nobody has judged it yet | computer |
 | **–** | Boss Surprised 3 | nobody has judged it yet | computer |
 | **–** | Box Close | nobody has judged it yet | computer |
 | **–** | Box Open | nobody has judged it yet | computer |
 | **–** | Card Out | nobody has judged it yet | computer |
-| **–** | Card Punch | nobody has judged it yet | computer |
 | **–** | Catalog Open | nobody has judged it yet | computer |
 | **–** | Clipboard Open | nobody has judged it yet | computer |
 | **–** | Closing Arctic | nobody has judged it yet | computer |
@@ -850,8 +845,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Page Flip 2 | nobody has judged it yet | computer |
 | **–** | Page Flip 3 | nobody has judged it yet | computer |
 | **–** | Page Flip 4 | nobody has judged it yet | computer |
-| **–** | Parcel Open | nobody has judged it yet | computer |
-| **–** | Parcel Ready | nobody has judged it yet | computer |
 | **–** | Pencil Tick 1 | nobody has judged it yet | computer |
 | **–** | Pencil Tick 2 | nobody has judged it yet | computer |
 | **–** | Pencil Tick 3 | nobody has judged it yet | computer |
@@ -862,9 +855,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Problem Swap | not heard yet | computer |
 | **–** | Purchase Denied | not heard yet | computer |
 | **–** | Rank Up | nobody has judged it yet | computer |
-| **–** | Reward Pop 1 | nobody has judged it yet | computer |
-| **–** | Reward Pop 2 | nobody has judged it yet | computer |
-| **–** | Reward Pop 3 | nobody has judged it yet | computer |
 | **–** | Room Graveyard | not heard yet | computer |
 | **–** | Scroll Paper 1 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 2 | nobody has judged it yet | computer |
@@ -877,7 +867,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Spider Hiss | not heard yet | computer |
 | **–** | Streak Reward | nobody has judged it yet | computer |
 | **–** | Switch Off | nobody has judged it yet | computer |
-| **–** | Switch On | nobody has judged it yet | computer |
 | **–** | Tab Pull 1 | nobody has judged it yet | computer |
 | **–** | Tab Pull 2 | nobody has judged it yet | computer |
 | **–** | Tab Pull 3 | nobody has judged it yet | computer |
@@ -893,8 +882,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ui Hover 1 | nobody has judged it yet | computer |
 | **–** | Ui Hover 2 | nobody has judged it yet | computer |
 | **–** | Ui Hover 3 | nobody has judged it yet | computer |
-| **–** | Ui No | nobody has judged it yet | computer |
-| **–** | Ui Open | nobody has judged it yet | computer |
 | **–** | Ui Tap 1 | nobody has judged it yet | computer |
 | **–** | Ui Tap 2 | nobody has judged it yet | computer |
 | **–** | Ui Tap 3 | nobody has judged it yet | computer |
@@ -903,7 +890,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Whistle | nobody has judged it yet | computer |
 | **–** | Wrench Turn | nobody has judged it yet | computer |
 
-<details><summary>158 sounds that are good enough</summary>
+<details><summary>171 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -926,6 +913,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Lever Pull | Astra: satisfying mechanical lock | Astra |
 | **8** | Locker Door | Astra: hollow sheet-metal impact | Astra |
 | **8** | Mummy Groan | Astra: strained, decaying voice | Astra |
+| **8** | Parcel Ready | Astra: distinct notification and material sounds | Astra |
 | **8** | Pig Squeal | Astra: convincing frightened escalation | Astra |
 | **8** | Problem Gust | Astra: powerful swelling gust | Astra |
 | **8** | Robot Charge | Astra: layered mechanical acceleration | Astra |
@@ -933,6 +921,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Shop Power Cut | Astra: convincing cascading shutdown | Astra |
 | **8** | Smash Cactus | Astra: layered fibrous tearing | Astra |
 | **8** | Stone Fall | Astra: massive impact and convincing reflections | Astra |
+| **8** | Switch On | Astra: decisive compact snap | Astra |
 | **8** | Thing Caught | Astra: hilarious protesting cadence | Astra |
 | **8** | Thing Mumble | Astra: expressive nonsense syllables | Astra |
 | **8** | Yeti Roar | Astra: imposing scale and atmospheric decay | Astra |
@@ -954,9 +943,13 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Snake Gulp | Astra: wonderfully exaggerated wet throat movement | Astra |
 | **8.1** | Storm Siren | Astra: convincing vintage rising wail | Astra |
 | **8.1** | Tornado Fling | Astra: excellent comic release and retreat | Astra |
+| **8.1** | Ui Open | Astra: convincing arrival and desk contact | Astra |
 | **8.1** | Vampire Hiss | Astra: menacing throat texture | Astra |
 | **8.1** | Wizard Cast | Astra: forceful rushing discharge | Astra |
 | **8.1** | Zombie Spot | Astra: expressive rising howl and ragged release | Astra |
+| **8.2** | Boss Mumble 6 | Astra: economical characterful complaint | Astra |
+| **8.2** | Boss Surprised 2 | Astra: immediate comic surprise | Astra |
+| **8.2** | Card Punch | Astra: authoritative clunk and rebound | Astra |
 | **8.2** | Cat Caught | Astra: expressive nasal complaint | Astra |
 | **8.2** | Closing Candyland | Astra: charming deceleration | Astra |
 | **8.2** | Clown Jingle | Astra: unsettling intervals and mechanical ticks | Astra |
@@ -978,6 +971,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Spider Land | Astra: complete dramatic sequence | Astra |
 | **8.2** | Stone Gate Open | Astra: sustained resistance and decisive stop | Astra |
 | **8.3** | Bear Roar | Astra: convincing guttural aggression | Astra |
+| **8.3** | Boss Happy 2 | Astra: unmistakably upbeat inflection | Astra |
 | **8.3** | Cat Hiss | Astra: convincing initial spit and rasp | Astra |
 | **8.3** | Chicken Squawk | Astra: excellent escalating panic | Astra |
 | **8.3** | Clown Honk | Astra: playful nasal tone | Astra |
@@ -998,6 +992,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Taxi Horn | Astra: unmistakable brassy dual tone | Astra |
 | **8.3** | Teacher Whistle | Astra: sharp authoritative attack | Astra |
 | **8.3** | Thing Gasp | Astra: convincing startled intake | Astra |
+| **8.3** | Ui No | Astra: gentle unobtrusive refusal | Astra |
 | **8.3** | Wolf Howl | Astra: haunting pitch descent | Astra |
 | **8.3** | Wolf Sniff | Astra: purposeful sniff groups and final breath | Astra |
 | **8.4** | Bear Slam | Astra: excellent weight and scattered debris | Astra |
@@ -1005,6 +1000,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Ghost Wail | Astra: expressive pitch sweep and spectral decay | Astra |
 | **8.4** | Goose Hiss | Astra: immediately identifiable character | Astra |
 | **8.4** | Loot Thud | Astra: compact double contact | Astra |
+| **8.4** | Parcel Open | Astra: delightful release after tearing | Astra |
+| **8.4** | Reward Pop 2 | Astra: concise cheerful punctuation | Astra |
+| **8.4** | Reward Pop 3 | Astra: clean buoyant release | Astra |
 | **8.4** | Robot Alarm | Astra: intelligible and menacing | Astra |
 | **8.4** | Room Cavern | Astra: excellent depth and resonant decay | Astra |
 | **8.4** | Room City | Astra: convincing siren movement | Astra |
@@ -1024,11 +1022,13 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Ghost Boo | Astra: startling entrance and spectral echo | Astra |
 | **8.5** | Pirate Arr | Astra: sustained gravelly vowel with character | Astra |
 | **8.5** | Problem Whistle | Astra: authentic piercing flutter and decisive cutoff | Astra |
+| **8.5** | Reward Pop 1 | Astra: rounded playful pitch sweep | Astra |
 | **8.5** | Room Forest | Astra: layered calls create depth | Astra |
 | **8.5** | Shop Closing | Astra: deadpan delivery and believable loudspeaker | Astra |
 | **8.5** | Tide Horn | Astra: resonant sustained warning and spacious decay | Astra |
 | **8.5** | Tide Loop | Astra: convincing crest and foamy retreat | Astra |
 | **8.5** | Toilet Flush | Astra: unmistakable swirling suction | Astra |
+| **8.6** | Boss Surprised 1 | Astra: clear questioning pitch leap | Astra |
 | **8.6** | Car Pass | Astra: convincing engine pitch transition | Astra |
 | **8.6** | Clown Step | Astra: delightful weight-to-squeak contrast | Astra |
 | **8.6** | Deeper Lift | Astra: clear arrival sequence | Astra |

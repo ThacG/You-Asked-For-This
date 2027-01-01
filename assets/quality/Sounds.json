@@ -320,6 +320,20 @@
    "redo": ""
   }
  },
+ "BinderClose": {
+  "kind": "sound",
+  "words": "closing a ring binder",
+  "like": "ContractStamp",
+  "brief": "the index closes, the rings of a ring binder snap shut",
+  "kin": []
+ },
+ "BinderOpen": {
+  "kind": "sound",
+  "words": "opening a ring binder",
+  "like": "ContractStamp",
+  "brief": "the index opens, the rings of a ring binder snap open",
+  "kin": []
+ },
  "Blast": {
   "kind": "sound",
   "brief": "a small capsule launching from a pad in the lobby",
@@ -436,7 +450,38 @@
   "words": "a cheerful man saying one syllable",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a cartoon boss who is pleased, brighter and rising. Many run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "3866b524f69d",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.7,
+    "body": 7.57,
+    "shape": 8.07,
+    "clean": 8.43
+   },
+   "heard": "squeaky excited “yeah” / squeaky little yeah / squeaky affirmative “yeah!”",
+   "good": "unmistakably upbeat inflection",
+   "improve": "retain more of the boss's gravel // retain more of the boss's gravel // retain more of the boss’s gravel underneath"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "3866b524f69d",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a slap 90%, not like a cheerful man saying one syllable"
+   ]
+  }
  },
  "BossHappy3": {
   "kind": "sound",
@@ -492,7 +537,38 @@
   "words": "a man mumbling one syllable",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "95dc3d9d94c5",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 8.5,
+    "body": 7.8,
+    "shape": 8.0,
+    "clean": 8.47
+   },
+   "heard": "little disapproving “meh” / unimpressed little meh / curt, nasal “meh”",
+   "good": "economical characterful complaint",
+   "improve": "slightly round out the release // slightly soften the consonant for repetition // add a little throat texture for character continuity"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "95dc3d9d94c5",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a duck quacking 100%, not like a man mumbling one syllable"
+   ]
+  }
  },
  "BossMumble7": {
   "kind": "sound",
@@ -522,20 +598,92 @@
   "words": "a surprised man saying huh",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a cartoon boss who is startled, the voice jumps up. Many run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "65da98c5dd52",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 8.9,
+    "mood": 8.67,
+    "body": 7.93,
+    "shape": 8.67,
+    "clean": 8.6
+   },
+   "heard": "surprised cartoon “huh?” / surprised huh / questioning “huh?”",
+   "good": "clear questioning pitch leap",
+   "improve": "preserve more low-register character // preserve a little more chest resonance // sharper initial catch of breath for genuine surprise"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "65da98c5dd52",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "BossSurprised2": {
   "kind": "sound",
   "words": "a surprised man saying huh",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a cartoon boss who is startled, the voice jumps up. Many run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "d02c6bb1caa9",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 8.47,
+    "body": 7.73,
+    "shape": 7.87,
+    "clean": 8.33
+   },
+   "heard": "startled “wha?” / startled wah / startled “wah?”",
+   "good": "immediate comic surprise",
+   "improve": "let the upward vowel resolve slightly longer // extend the upward inflection before release // push the upward leap a little further"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "d02c6bb1caa9",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "BossSurprised3": {
   "kind": "sound",
   "words": "a surprised man saying huh",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a cartoon boss who is startled, the voice jumps up. Many run in a row while his text types, like a talking blip",
+  "kin": []
+ },
+ "BoxClose": {
+  "kind": "sound",
+  "words": "closing a cardboard box",
+  "like": "ContractStamp",
+  "brief": "the storage screen closes, the flaps of a cardboard box are pushed shut",
+  "kin": []
+ },
+ "BoxOpen": {
+  "kind": "sound",
+  "words": "opening a cardboard box",
+  "like": "ContractStamp",
+  "brief": "the storage screen opens, the flaps of a cardboard box are pulled open",
   "kin": []
  },
  "BrainrotSong": {
@@ -824,6 +972,51 @@
    "redo": ""
   }
  },
+ "CardOut": {
+  "kind": "sound",
+  "words": "pulling a card out of a slot",
+  "like": "ContractStamp",
+  "brief": "the time card is pulled out of the slot of the punch clock",
+  "kin": []
+ },
+ "CardPunch": {
+  "kind": "sound",
+  "words": "a punch clock stamping a card",
+  "like": "ContractStamp",
+  "brief": "the daily reward is taken, a punch clock stamps the time card, chunky and satisfying",
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "8ab964b464a7",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 7.83,
+    "mood": 8.07,
+    "body": 8.6,
+    "shape": 8.23,
+    "clean": 8.4
+   },
+   "heard": "heavy mechanical stamp and metallic slide / heavy mechanical slam and metallic slide / heavy mechanical clunk and sliding latch",
+   "good": "authoritative clunk and rebound",
+   "improve": "introduce a little card friction // add a distinct spring-loaded stamp rebound // add card feed and a distinct stamp impression"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "8ab964b464a7",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like metal crashing 98%, not like a punch clock stamping a card"
+   ]
+  }
+ },
  "Castle": {
   "kind": "music",
   "brief": "dark, old and slightly pompous medieval stealth music in a castle, a loop",
@@ -1037,6 +1230,13 @@
    "improve": "add receding movement and hurried paw sounds",
    "redo": ""
   }
+ },
+ "CatalogOpen": {
+  "kind": "sound",
+  "words": "flipping through a magazine",
+  "like": "ContractStamp",
+  "brief": "the shop catalogue opens, a magazine is flicked open",
+  "kin": []
  },
  "CatapultThrow": {
   "kind": "sound",
@@ -1454,6 +1654,13 @@
    "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
    "stamp": "bf7c8d6d468e"
   }
+ },
+ "ClipboardOpen": {
+  "kind": "sound",
+  "words": "a clipboard clip snapping",
+  "like": "ContractStamp",
+  "brief": "the contract sheet opens, the clip of a clipboard snaps softly",
+  "kin": []
  },
  "Clock": {
   "kind": "sound",
@@ -3061,6 +3268,27 @@
    "improve": "retain a touch more natural release",
    "redo": ""
   }
+ },
+ "ErrorRip": {
+  "kind": "sound",
+  "words": "ripping paper",
+  "like": "ContractStamp",
+  "brief": "something did not work, a short rip of paper",
+  "kin": []
+ },
+ "FileClose": {
+  "kind": "sound",
+  "words": "closing a paper folder",
+  "like": "ContractStamp",
+  "brief": "the staff file closes, a card folder falls shut",
+  "kin": []
+ },
+ "FileOpen": {
+  "kind": "sound",
+  "words": "opening a paper folder",
+  "like": "ContractStamp",
+  "brief": "the staff file opens, a card folder is flipped open with a small paper clip",
+  "kin": []
  },
  "FilmArrive": {
   "kind": "sound",
@@ -5727,6 +5955,124 @@
    "redo": ""
   }
  },
+ "PadlockOpen": {
+  "kind": "sound",
+  "words": "a small padlock opening",
+  "like": "ContractStamp",
+  "brief": "an item is unlocked, a tiny brass padlock springs open",
+  "kin": []
+ },
+ "PadlockShut": {
+  "kind": "sound",
+  "words": "a small padlock clicking shut",
+  "like": "ContractStamp",
+  "brief": "an item is locked so it cannot be sold, a tiny brass padlock clicks shut",
+  "kin": []
+ },
+ "PageFlip1": {
+  "kind": "sound",
+  "words": "turning a page",
+  "like": "ContractStamp",
+  "brief": "one page of a ring binder is turned",
+  "kin": []
+ },
+ "PageFlip2": {
+  "kind": "sound",
+  "words": "turning a page",
+  "like": "ContractStamp",
+  "brief": "one page of a ring binder is turned",
+  "kin": []
+ },
+ "PageFlip3": {
+  "kind": "sound",
+  "words": "turning a page",
+  "like": "ContractStamp",
+  "brief": "one page of a ring binder is turned",
+  "kin": []
+ },
+ "PageFlip4": {
+  "kind": "sound",
+  "words": "turning a page",
+  "like": "ContractStamp",
+  "brief": "one page of a ring binder is turned",
+  "kin": []
+ },
+ "ParcelOpen": {
+  "kind": "sound",
+  "words": "tearing open wrapping paper",
+  "like": "ContractStamp",
+  "brief": "a parcel is opened, paper is torn open and something pops out happily",
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "bce40420b78d",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.53,
+    "mood": 8.73,
+    "body": 8.23,
+    "shape": 8.5,
+    "clean": 8.17
+   },
+   "heard": "crunchy tearing followed by a bubble pop / crunchy rip and bubbly plop / wrapper ripping, wet bubbly pop, little knock",
+   "good": "delightful release after tearing",
+   "improve": "reduce the brittle splashy texture // make tearing less plastic and brittle // make the pop less liquid"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "bce40420b78d",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like slime squishing 100%, not like tearing open wrapping paper"
+   ]
+  }
+ },
+ "ParcelReady": {
+  "kind": "sound",
+  "words": "a small bell and rustling paper",
+  "like": "ContractStamp",
+  "brief": "a parcel is ready to be opened, a small friendly bell and a rustle of paper",
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "5d7b372ddfaf",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 7.87,
+    "body": 8.1,
+    "shape": 7.77,
+    "clean": 8.2
+   },
+   "heard": "bright metal ding followed by crumpling / bright counter bell over rummaging / bright metal ding followed by crumpling paper",
+   "good": "distinct notification and material sounds",
+   "improve": "soften the bell's piercing attack // soften metallic sharpness and lighten the rummaging // gentler bell attack, less aggressive crumpling"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "5d7b372ddfaf",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like glass breaking 96%, not like a small bell and rustling paper"
+   ]
+  }
+ },
  "PassageWhoosh": {
   "kind": "sound",
   "brief": "a secret stone passage opening with old air rushing",
@@ -5764,6 +6110,27 @@
    "improve": "add sustained stone grinding, grit and dusty exhalation",
    "redo": ""
   }
+ },
+ "PencilTick1": {
+  "kind": "sound",
+  "words": "a pencil writing on paper",
+  "like": "ContractStamp",
+  "brief": "an item is marked to be sold, a pencil makes a quick tick mark on paper",
+  "kin": []
+ },
+ "PencilTick2": {
+  "kind": "sound",
+  "words": "a pencil writing on paper",
+  "like": "ContractStamp",
+  "brief": "an item is marked to be sold, a pencil makes a quick tick mark on paper",
+  "kin": []
+ },
+ "PencilTick3": {
+  "kind": "sound",
+  "words": "a pencil writing on paper",
+  "like": "ContractStamp",
+  "brief": "an item is marked to be sold, a pencil makes a quick tick mark on paper",
+  "kin": []
  },
  "PenguinHonk": {
   "kind": "sound",
@@ -5923,6 +6290,20 @@
    "improve": "shorten the piercing sustained squeal for repeated gameplay",
    "redo": ""
   }
+ },
+ "PinIn": {
+  "kind": "sound",
+  "words": "pushing a pin into cork",
+  "like": "ContractStamp",
+  "brief": "an item is put on show, a drawing pin is pushed into a cork board",
+  "kin": []
+ },
+ "PinOut": {
+  "kind": "sound",
+  "words": "pulling a pin out of cork",
+  "like": "ContractStamp",
+  "brief": "an item is taken down, a drawing pin is pulled out of a cork board",
+  "kin": []
  },
  "PirateArr": {
   "kind": "sound",
@@ -6474,6 +6855,120 @@
    "mark": 8.0,
    "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
    "stamp": "baaa39c4ad39"
+  }
+ },
+ "RewardPop1": {
+  "kind": "sound",
+  "words": "a cheerful pop",
+  "like": "ContractStamp",
+  "brief": "a reward flies out of the parcel, one tiny cheerful pop",
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "e1230b456740",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 8.47,
+    "mood": 8.57,
+    "body": 8.03,
+    "shape": 8.53,
+    "clean": 8.87
+   },
+   "heard": "little liquid plop / little bubble popping upward / rounded bubble popping upward",
+   "good": "rounded playful pitch sweep",
+   "improve": "add a hint of airborne sparkle // add a touch of sparkling attack // slightly less watery resonance"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "e1230b456740",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 100%, not like a cheerful pop"
+   ]
+  }
+ },
+ "RewardPop2": {
+  "kind": "sound",
+  "words": "a cheerful pop",
+  "like": "ContractStamp",
+  "brief": "a reward flies out of the parcel, one tiny cheerful pop",
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "1b1b959509b8",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.43,
+    "body": 8.03,
+    "shape": 8.43,
+    "clean": 8.83
+   },
+   "heard": "cartoon bubble popping / rounded cartoon water plop / springy little water plop",
+   "good": "concise cheerful punctuation",
+   "improve": "differentiate its pitch more from the previous pop // differentiate pitch more clearly from neighboring pops // differentiate its contour more from the first"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "1b1b959509b8",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 99%, not like a cheerful pop"
+   ]
+  }
+ },
+ "RewardPop3": {
+  "kind": "sound",
+  "words": "a cheerful pop",
+  "like": "ContractStamp",
+  "brief": "a reward flies out of the parcel, one tiny cheerful pop",
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "40c4cb3c1702",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.47,
+    "body": 7.9,
+    "shape": 8.47,
+    "clean": 8.87
+   },
+   "heard": "tiny hollow water drop / tiny high bubble pop / another bright bubble plip",
+   "good": "clean buoyant release",
+   "improve": "vary the attack and vowel-like resonance // vary the opening transient across the set // stronger pitch variation for successive rewards"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "40c4cb3c1702",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 100%, not like a cheerful pop"
+   ]
   }
  },
  "RobotAlarm": {
@@ -7433,6 +7928,34 @@
    "stamp": "70e7d9d61eae"
   }
  },
+ "ScrollPaper1": {
+  "kind": "sound",
+  "words": "paper sliding on a desk",
+  "like": "ContractStamp",
+  "brief": "a list is scrolled a little, paper slides a short way over a desk",
+  "kin": []
+ },
+ "ScrollPaper2": {
+  "kind": "sound",
+  "words": "paper sliding on a desk",
+  "like": "ContractStamp",
+  "brief": "a list is scrolled a little, paper slides a short way over a desk",
+  "kin": []
+ },
+ "ScrollPaper3": {
+  "kind": "sound",
+  "words": "paper sliding on a desk",
+  "like": "ContractStamp",
+  "brief": "a list is scrolled a little, paper slides a short way over a desk",
+  "kin": []
+ },
+ "SelectAll": {
+  "kind": "sound",
+  "words": "riffling through a stack of cards",
+  "like": "ContractStamp",
+  "brief": "everything is marked at once, a quick riffle through index cards",
+  "kin": []
+ },
  "SharkBurst": {
   "kind": "sound",
   "brief": "a shark bursting up through the floor or water",
@@ -7785,6 +8308,13 @@
    "improve": "separate bone chatter from vocal rasp",
    "redo": ""
   }
+ },
+ "SliderTick": {
+  "kind": "sound",
+  "words": "a tiny click",
+  "like": "ContractStamp",
+  "brief": "a slider moves one step, one tiny ratchet click",
+  "kin": []
  },
  "SlimeBlorp": {
   "kind": "sound",
@@ -8936,6 +9466,72 @@
    "redo": ""
   }
  },
+ "SwitchOff": {
+  "kind": "sound",
+  "words": "a light switch",
+  "like": "ContractStamp",
+  "brief": "a setting is switched off, one lower click of an old light switch",
+  "kin": []
+ },
+ "SwitchOn": {
+  "kind": "sound",
+  "words": "a light switch",
+  "like": "ContractStamp",
+  "brief": "a setting is switched on, one click of an old light switch",
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "083b8ff3af66",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.07,
+    "mood": 7.7,
+    "body": 7.73,
+    "shape": 8.2,
+    "clean": 8.47
+   },
+   "heard": "hard plastic switch clicking / short hard mechanical clack / single hard toggle clack",
+   "good": "decisive compact snap",
+   "improve": "add a subtle spring and housing resonance // add the switch lever's springy over-center movement // add a faint spring rebound for vintage character"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "083b8ff3af66",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a drum hit 100%, not like a light switch"
+   ]
+  }
+ },
+ "TabPull1": {
+  "kind": "sound",
+  "words": "pulling out a cardboard card",
+  "like": "ContractStamp",
+  "brief": "another tab of the index is chosen, a card divider is pulled up",
+  "kin": []
+ },
+ "TabPull2": {
+  "kind": "sound",
+  "words": "pulling out a cardboard card",
+  "like": "ContractStamp",
+  "brief": "another tab of the index is chosen, a card divider is pulled up",
+  "kin": []
+ },
+ "TabPull3": {
+  "kind": "sound",
+  "words": "pulling out a cardboard card",
+  "like": "ContractStamp",
+  "brief": "another tab of the index is chosen, a card divider is pulled up",
+  "kin": []
+ },
  "TagYou": {
   "kind": "sound",
   "words": "a short happy jingle",
@@ -9556,6 +10152,178 @@
    },
    "faults": []
   }
+ },
+ "TypeBack": {
+  "kind": "sound",
+  "words": "a typewriter key",
+  "like": "ContractStamp",
+  "brief": "a letter is deleted, the backspace of a typewriter, a soft double clack",
+  "kin": []
+ },
+ "TypeKey1": {
+  "kind": "sound",
+  "words": "a typewriter key",
+  "like": "ContractStamp",
+  "brief": "a letter is typed, one soft stroke of a typewriter key",
+  "kin": []
+ },
+ "TypeKey2": {
+  "kind": "sound",
+  "words": "a typewriter key",
+  "like": "ContractStamp",
+  "brief": "a letter is typed, one soft stroke of a typewriter key",
+  "kin": []
+ },
+ "TypeKey3": {
+  "kind": "sound",
+  "words": "a typewriter key",
+  "like": "ContractStamp",
+  "brief": "a letter is typed, one soft stroke of a typewriter key",
+  "kin": []
+ },
+ "TypeKey4": {
+  "kind": "sound",
+  "words": "a typewriter key",
+  "like": "ContractStamp",
+  "brief": "a letter is typed, one soft stroke of a typewriter key",
+  "kin": []
+ },
+ "TypeKey5": {
+  "kind": "sound",
+  "words": "a typewriter key",
+  "like": "ContractStamp",
+  "brief": "a letter is typed, one soft stroke of a typewriter key",
+  "kin": []
+ },
+ "UiClose": {
+  "kind": "sound",
+  "words": "sliding a sheet of paper",
+  "like": "ContractStamp",
+  "brief": "a screen closes, a sheet of paper is swished off a desk",
+  "kin": []
+ },
+ "UiHover1": {
+  "kind": "sound",
+  "words": "a tiny tap on paper",
+  "like": "ContractStamp",
+  "brief": "the pointer moves over a paper button, one faint soft paper tick, heard all the time",
+  "kin": []
+ },
+ "UiHover2": {
+  "kind": "sound",
+  "words": "a tiny tap on paper",
+  "like": "ContractStamp",
+  "brief": "the pointer moves over a paper button, one faint soft paper tick, heard all the time",
+  "kin": []
+ },
+ "UiHover3": {
+  "kind": "sound",
+  "words": "a tiny tap on paper",
+  "like": "ContractStamp",
+  "brief": "the pointer moves over a paper button, one faint soft paper tick, heard all the time",
+  "kin": []
+ },
+ "UiNo": {
+  "kind": "sound",
+  "words": "a dull thud",
+  "like": "ContractStamp",
+  "brief": "a greyed out button is pressed, a dull soft thud with a small rubbery note. Tells: not now, friendly",
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "e3dbd30f2805",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.07,
+    "mood": 8.33,
+    "body": 8.0,
+    "shape": 8.27,
+    "clean": 8.77
+   },
+   "heard": "muted hollow knock / muted rounded bonk / low rubbery hollow bonk",
+   "good": "gentle unobtrusive refusal",
+   "improve": "make the rubbery descending note more apparent // slightly accentuate the rubbery downward bend // slightly clearer downward pitch bend"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "e3dbd30f2805",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a drum hit 100%, not like a dull thud"
+   ]
+  }
+ },
+ "UiOpen": {
+  "kind": "sound",
+  "words": "sliding a sheet of paper",
+  "like": "ContractStamp",
+  "brief": "a screen opens, a sheet of paper is swished onto a desk",
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "f2069bd4fe8d",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.13,
+    "mood": 7.9,
+    "body": 7.93,
+    "shape": 8.33,
+    "clean": 8.3
+   },
+   "heard": "paper sliding into a soft slap / brisk shuffle landing with a slap / broad paper shuffle landing with a slap",
+   "good": "convincing arrival and desk contact",
+   "improve": "add a faint settling flutter // add delicate sheet flutter and reduce impact density // finer sheet flutter before landing"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "f2069bd4fe8d",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "UiTap1": {
+  "kind": "sound",
+  "words": "tapping on cardboard",
+  "like": "ContractStamp",
+  "brief": "a button is pressed, a finger pushes thick card down on a desk, soft and satisfying",
+  "kin": []
+ },
+ "UiTap2": {
+  "kind": "sound",
+  "words": "tapping on cardboard",
+  "like": "ContractStamp",
+  "brief": "a button is pressed, a finger pushes thick card down on a desk, soft and satisfying",
+  "kin": []
+ },
+ "UiTap3": {
+  "kind": "sound",
+  "words": "tapping on cardboard",
+  "like": "ContractStamp",
+  "brief": "a button is pressed, a finger pushes thick card down on a desk, soft and satisfying",
+  "kin": []
+ },
+ "UiTap4": {
+  "kind": "sound",
+  "words": "tapping on cardboard",
+  "like": "ContractStamp",
+  "brief": "a button is pressed, a finger pushes thick card down on a desk, soft and satisfying",
+  "kin": []
  },
  "VampireHiss": {
   "kind": "sound",
