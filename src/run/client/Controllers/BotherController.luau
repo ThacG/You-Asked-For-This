@@ -9,6 +9,7 @@ local Client = script.Parent.Parent
 local Run = ReplicatedStorage:WaitForChild("Run")
 local Bothers = require(Run:WaitForChild("Bothers"))
 local Fx = require(Client:WaitForChild("Fx"))
+local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
 local Kit = require(Client:WaitForChild("Kit")) :: any
 local Obey = require(Client:WaitForChild("Obey"))
 local Problems = require(Run:WaitForChild("Problems"))
@@ -346,8 +347,8 @@ local function buttons()
 	local a, b = main.Parent :: GuiObject, second.Parent :: GuiObject
 	a.Visible = open and (me:GetAttribute("Call") == "Talk" or not talks and ball)
 	b.Visible = open and talks
-	main.Text = named(if talks then "MM-HM" else "THROW", "Q", "▶")
-	second.Text = named("HANG UP", "X", "◀")
+	main.Text = named(if talks then "MM-HM" else "THROW", Keys.name("KeyMain"), "▶")
+	second.Text = named("HANG UP", Keys.name("KeyHang"), "◀")
 end
 
 local function build()
@@ -394,12 +395,11 @@ local function build()
 	end
 	local context = Instance.new("InputContext")
 	context.Name = "BotherInput"
-	for name, keys in { Main = { Enum.KeyCode.Q, Enum.KeyCode.DPadRight }, Second = { Enum.KeyCode.X, Enum.KeyCode.DPadLeft } } do
+	for name, keys in { Main = { "KeyMain", Enum.KeyCode.DPadRight }, Second = { "KeyHang", Enum.KeyCode.DPadLeft } } do
 		local action = Instance.new("InputAction")
 		action.Name, action.Type = name, Enum.InputActionType.Bool
 		for _, key in keys do
-			local binding = Instance.new("InputBinding")
-			binding.KeyCode, binding.Parent = key, action
+			Keys.attach(action, key)
 		end
 		action.Pressed:Connect(function()
 			if (if name == "Main" then a else b).Visible then

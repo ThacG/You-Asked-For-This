@@ -2,6 +2,7 @@
 local Input = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local Jobs = require(game:GetService("ReplicatedStorage").Run:WaitForChild("Jobs"))
+local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
 local Sfx = require(script.Parent.Parent:WaitForChild("Sfx"))
@@ -236,7 +237,7 @@ function Controller.Attach(gui: ScreenGui)
 	end
 	State.on({ "SmallPrint", "Phase" }, Controller.Draw)
 	Input.InputBegan:Connect(function(key, used)
-		if not used and panel.Visible and (key.KeyCode == Enum.KeyCode.DPadLeft or key.KeyCode == Enum.KeyCode.J) then
+		if not used and panel.Visible and (key.KeyCode == Enum.KeyCode.DPadLeft or key.KeyCode == Keys.code("KeyPrint") and not game:GetService("Players").LocalPlayer:GetAttribute("SettingsOpen")) then
 			toggle()
 		end
 	end)

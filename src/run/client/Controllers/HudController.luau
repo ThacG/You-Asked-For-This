@@ -9,6 +9,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
+local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
 local GaitController = require(script.Parent:WaitForChild("GaitController"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
@@ -157,7 +158,7 @@ end
 
 local function leaving(): string
 	local input = UserInputService.PreferredInput
-	return if input == Enum.PreferredInput.Touch then "Tap the green button when all are ready" elseif input == Enum.PreferredInput.Gamepad then "Press X at the green button when ready" else "Press E at the green button when ready"
+	return if input == Enum.PreferredInput.Touch then "Tap the green button when all are ready" elseif input == Enum.PreferredInput.Gamepad then "Press X at the green button when ready" else `Press {Keys.name("KeyUse")} at the green button when ready`
 end
 
 -- What to do for the task right now.
@@ -400,7 +401,12 @@ local function buildBay(i: number): Slot
 	for _, x in { 5, 29 } do
 		box(plate_, x - 1, 7, 3, 3, Hardware.INK, 2)
 	end
-	text(plate_, tostring(i), 0, 0, 34, 17, 14, Kit.IVORY, CENTER).Name = "Number"
+	local number = text(plate_, tostring(i), 0, 0, 34, 17, 14, Kit.IVORY, CENTER)
+	number.Name = "Number"
+	Keys.follow(function()
+		number.Text = Keys.name(`KeySlot{i}`)
+		number.TextSize = if #number.Text > 3 then 9 else 14
+	end)
 	local arrow = text(base, "▼", 0, -30, BAY, 16, 17, Kit.YELLOW, CENTER)
 	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, arrow)
 	return { bay = bay, frame = frame, arrow = arrow }
@@ -766,17 +772,16 @@ local function draw()
 end
 HudController.Draw = draw
 
--- G or down on the D-pad drops. 1 to 4 choose a slot, the same number again empties the hands. The shoulder buttons go through
+-- Every key can be changed in the settings, see Keys. G or down on the D-pad drops. 1 to 4 choose a slot, the same number again empties the hands. The shoulder buttons go through
 -- the slots and empty hands. Touch uses the slots and buttons on screen.
 local function bindHands()
 	local context = Instance.new("InputContext")
 	context.Name = "RunInput"
-	local function bind(name: string, keys: { Enum.KeyCode }, act: () -> ())
+	local function bind(name: string, keys: { any }, act: () -> ())
 		local action = Instance.new("InputAction")
 		action.Name, action.Type = name, Enum.InputActionType.Bool
 		for _, key in keys do
-			local binding = Instance.new("InputBinding")
-			binding.KeyCode, binding.Parent = key, action
+			Keys.attach(action, key)
 		end
 		action.Pressed:Connect(function()
 			if not Players.LocalPlayer:GetAttribute("SettingsOpen") then -- the D-pad moves through the settings then
@@ -788,29 +793,29 @@ local function bindHands()
 	local function turn(by: number)
 		pick((using() + by) % (pockets() + 1))
 	end
-	bind("Drop", { Enum.KeyCode.G, Enum.KeyCode.DPadDown }, function()
+	bind("Drop", { "KeyDrop", Enum.KeyCode.DPadDown }, function()
 		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and (Players.LocalPlayer:GetAttribute("Holding") or Players.LocalPlayer:GetAttribute("Carrying") or Players.LocalPlayer:GetAttribute("TaskBag")) then
 			drop()
 		end
 	end)
-	bind("Spread", { Enum.KeyCode.F, Enum.KeyCode.ButtonY }, function()
+	bind("Spread", { "KeyOther", Enum.KeyCode.ButtonY }, function()
 		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and (Players.LocalPlayer:GetAttribute("Carrying") == "Umbrella" or Players.LocalPlayer:GetAttribute("Carrying") == "TreasureMap") then
 			spread()
 		end
 	end)
-	bind("Point", { Enum.KeyCode.R, Enum.KeyCode.DPadRight }, function()
+	bind("Point", { "KeyThird", Enum.KeyCode.DPadRight }, function()
 		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and Players.LocalPlayer:GetAttribute("CanPoint") and not (UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and (Players.LocalPlayer:GetAttribute("Snowball") or Players.LocalPlayer:GetAttribute("Call"))) then -- the same button says Mm-hm
 			point()
 		end
 	end)
-	for i, key in { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four, Enum.KeyCode.Five } do
-		bind(`Slot{i}`, { key }, function()
+	for i = 1, 5 do
+		bind(`Slot{i}`, { `KeySlot{i}` }, function()
 			if i <= pockets() then
 				toggle(i)
 			end
 		end)
 	end
-	bind("Torch", { Enum.KeyCode.T, Enum.KeyCode.DPadUp }, function()
+	bind("Torch", { "KeyTorch", Enum.KeyCode.DPadUp }, function()
 		MoodController.Torch()
 	end)
 	bind("Before", { Enum.KeyCode.ButtonL1 }, function()

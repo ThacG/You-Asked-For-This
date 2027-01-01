@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local Common = ReplicatedStorage:WaitForChild("Common")
 local Art = require(Common:WaitForChild("Art"))
 local Published = require(Common:WaitForChild("Published"))
+local Keys = require(Common:WaitForChild("Client"):WaitForChild("Keys"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 
 local Kit = {}
@@ -373,14 +374,15 @@ function Kit.close(parent: Instance, x: number, y: number, act: () -> ()): TextB
 end
 
 -- Keys that only work while a panel is up. They swallow the press, so nothing else happens with it.
--- priority: give a higher one to what has to win while it is open.
-function Kit.keys(gui: ScreenGui, panel: GuiObject, list: { [Enum.KeyCode]: () -> () }, priority: number?)
+-- list: by key code, or by the setting of a key such as "KeyUse". priority: give a higher one to what has to win while it is open.
+function Kit.keys(gui: ScreenGui, panel: GuiObject, list: { [any]: () -> () }, priority: number?)
 	local context = Instance.new("InputContext")
 	context.Name, context.Priority, context.Sink, context.Enabled = panel.Name .. "Keys", priority or 2100, true, panel.Visible
 	for code, act in list do
-		local action, binding = Instance.new("InputAction"), Instance.new("InputBinding")
-		action.Name, action.Type, binding.KeyCode = code.Name, Enum.InputActionType.Bool, code
-		binding.Parent, action.Parent = action, context
+		local action = Instance.new("InputAction")
+		action.Name, action.Type = if type(code) == "string" then code else code.Name, Enum.InputActionType.Bool
+		Keys.attach(action, code)
+		action.Parent = context
 		action.Pressed:Connect(act)
 	end
 	context.Parent = gui

@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
+local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
 local Hardware = require(Client:WaitForChild("Hardware")) :: any
 local Kit = require(Client:WaitForChild("Kit")) :: any
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig")) :: any
@@ -55,12 +56,11 @@ function PocketController.Start()
 
 	local context = Instance.new("InputContext")
 	context.Name = "Pockets"
-	for name, entry in { Slot = { act = slot, keys = { Enum.KeyCode.One, Enum.KeyCode.ButtonR1, Enum.KeyCode.ButtonL1 } }, Drop = { act = drop, keys = { Enum.KeyCode.G, Enum.KeyCode.DPadDown } } } :: { [string]: any } do
+	for name, entry in { Slot = { act = slot, keys = { "KeySlot1", Enum.KeyCode.ButtonR1, Enum.KeyCode.ButtonL1 } }, Drop = { act = drop, keys = { "KeyDrop", Enum.KeyCode.DPadDown } } } :: { [string]: any } do
 		local action = Instance.new("InputAction")
 		action.Name, action.Type = name, Enum.InputActionType.Bool
 		for _, key in entry.keys do
-			local binding = Instance.new("InputBinding")
-			binding.KeyCode, binding.Parent = key, action
+			Keys.attach(action, key)
 		end
 		action.Pressed:Connect(entry.act)
 		action.Parent = context

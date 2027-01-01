@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
+local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
 local Hardware = require(Client:WaitForChild("Hardware")) :: any
 local Kit = require(Client:WaitForChild("Kit")) :: any
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig")) :: any
@@ -61,14 +62,12 @@ end
 local function bind(gui: ScreenGui)
 	local context = Instance.new("InputContext")
 	context.Name = "Legs"
-	for name, keys in { Sprint = { Enum.KeyCode.LeftShift, Enum.KeyCode.ButtonL3 }, Sneak = { Enum.KeyCode.LeftControl, Enum.KeyCode.C, Enum.KeyCode.ButtonB } } :: { [string]: { Enum.KeyCode } } do
+	for name, keys in { Sprint = { "KeySprint", Enum.KeyCode.ButtonL3 }, Sneak = { "KeySneak", Keys.Spare, Enum.KeyCode.ButtonB } } :: { [string]: { any } } do
 		local hold, press = Instance.new("InputAction"), Instance.new("InputAction")
 		hold.Name, press.Name = name, name .. "Toggle"
 		hold.Type, press.Type = Enum.InputActionType.Bool, Enum.InputActionType.Bool
 		for _, key in keys do
-			local binding = Instance.new("InputBinding")
-			binding.KeyCode = key
-			binding.Parent = if key == Enum.KeyCode.ButtonL3 or key == Enum.KeyCode.ButtonB then press else hold
+			Keys.attach(if type(key) == "string" then hold else press, key)
 		end
 		hold.Pressed:Connect(function()
 			if Settings.of(me, name) == "Toggle" then

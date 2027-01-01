@@ -3,14 +3,14 @@
 -- The server checks and saves (src/common/server/Perks), a client may show its own choice at once. Which file obeys which setting stands
 -- in docs/plans/LOBBY_SYSTEM.md.
 export type Setting = {
-	id: string, section: string, kind: "Percent" | "Number" | "Switch" | "Choice", name: string, text: string, default: any, place: "Both" | "Run" | "Lobby",
+	id: string, section: string, kind: "Percent" | "Number" | "Switch" | "Choice" | "Key", name: string, text: string, default: any, place: "Both" | "Run" | "Lobby",
 	min: number?, max: number?, step: number?, -- Percent and Number
 	options: { { id: string, name: string } }?, -- Choice
 }
 
 local Settings = {}
 
-Settings.Sections = { "Sound", "Picture", "Comfort", "Controls", "Players" }
+Settings.Sections = { "Sound", "Picture", "Comfort", "Controls", "Keys", "Players" }
 
 local function percent(id: string, section: string, name: string, text: string, place: any, min: number?, max: number?): Setting
 	return { id = id, section = section, kind = "Percent", name = name, text = text, default = 100, place = place, min = min or 0, max = max or 100, step = 5 }
@@ -25,6 +25,28 @@ local function choice(id: string, section: string, name: string, text: string, p
 		list[index] = { id = option[1], name = option[2] }
 	end
 	return { id = id, section = section, kind = "Choice", name = name, text = text, default = list[1].id, place = place, options = list }
+end
+
+-- key: the name of an Enum.KeyCode
+local function key(id: string, key_: string, name: string, text: string, place: any): Setting
+	return { id = id, section = "Keys", kind = "Key", name = name, text = text, default = key_, place = place }
+end
+
+Settings.Digits = { One = "1", Two = "2", Three = "3", Four = "4", Five = "5", Six = "6", Seven = "7", Eight = "8", Nine = "9", Zero = "0" } :: { [string]: string }
+-- Every key that may be chosen. Missing on purpose, because Roblox uses them itself: W A S D, arrows, Space, I and O (zoom), Escape, Tab,
+-- the slash of the chat and the F keys.
+Settings.Keys = {} :: { [string]: boolean }
+for letter in string.gmatch("BCEFGHJKLMNPQRTUVXYZ", "%a") do
+	Settings.Keys[letter] = true
+end
+for name in Settings.Digits do
+	Settings.Keys[name] = true
+end
+for _, name in {
+	"LeftShift", "RightShift", "LeftControl", "RightControl", "LeftAlt", "RightAlt", "Comma", "Period", "Semicolon", "Quote", "LeftBracket", "RightBracket",
+	"Minus", "Equals", "Insert", "Delete", "Home", "End", "PageUp", "PageDown",
+} do
+	Settings.Keys[name] = true
 end
 
 Settings.List = {
@@ -48,8 +70,25 @@ Settings.List = {
 
 	percent("Mouse", "Controls", "Mouse speed", "How fast the mouse turns your head.", "Both", 20, 300),
 	percent("Pad", "Controls", "Controller look speed", "How fast the right stick turns your head.", "Run", 50, 200),
-	choice("Sprint", "Controls", "Sprint key", "Hold it down, or press once to start and once to stop.", "Run", { { "Hold", "Hold" }, { "Toggle", "Press once" } }),
-	choice("Sneak", "Controls", "Sneak key", "Hold it down, or press once to start and once to stop.", "Run", { { "Hold", "Hold" }, { "Toggle", "Press once" } }),
+	choice("Sprint", "Controls", "Sprint", "Hold the key down, or press once to start and once to stop.", "Run", { { "Hold", "Hold" }, { "Toggle", "Press once" } }),
+	choice("Sneak", "Controls", "Sneak", "Hold the key down, or press once to start and once to stop.", "Run", { { "Hold", "Hold" }, { "Toggle", "Press once" } }),
+
+	key("KeyUse", "E", "Use", "Picks up, opens, talks, helps.", "Both"),
+	key("KeyOther", "F", "Second action", "When a thing offers two. Also opens umbrella and map.", "Both"),
+	key("KeyThird", "R", "Third action", "When a thing offers three. Also points at things.", "Run"),
+	key("KeyDrop", "G", "Drop", "Puts down what is in your hands.", "Run"),
+	key("KeySprint", "LeftShift", "Sprint", "Be quick. They hear it.", "Run"),
+	key("KeySneak", "C", "Sneak", "Be quiet. Ctrl works, too, until you choose another key.", "Run"),
+	key("KeyTorch", "T", "Torch", "Your lamp, off and on.", "Run"),
+	key("KeyMain", "Q", "Throw and answer", "Snowballs, and the boss on the phone.", "Run"),
+	key("KeyHang", "X", "Hang up", "Ends a call with the boss.", "Run"),
+	key("KeyPrint", "J", "Small print", "Folds the list of side jobs.", "Run"),
+	key("KeySlot1", "One", "Pocket 1", "Takes it in your hand, or puts it away.", "Run"),
+	key("KeySlot2", "Two", "Pocket 2", "Takes it in your hand, or puts it away.", "Run"),
+	key("KeySlot3", "Three", "Pocket 3", "Takes it in your hand, or puts it away.", "Run"),
+	key("KeySlot4", "Four", "Pocket 4", "Only with a larger bag.", "Run"),
+	key("KeySlot5", "Five", "Pocket 5", "Only with a larger bag.", "Run"),
+	key("KeySettings", "P", "Settings", "Opens this form.", "Run"),
 
 	choice("Invites", "Players", "Who can invite me", "To a capsule in the lobby.", "Lobby", { { "Everybody", "Everybody" }, { "Friends", "Friends" }, { "Nobody", "Nobody" } }),
 	choice("Profile", "Players", "Who can see my profile", "Your numbers and awards. Your office is always open.", "Both", { { "Everybody", "Everybody" }, { "Friends", "Friends" }, { "Nobody", "Nobody" } }),
@@ -99,6 +138,8 @@ function Settings.clean(id: any, value: any): any
 		return nil
 	elseif setting.kind == "Switch" then
 		return if type(value) == "boolean" then value else nil
+	elseif setting.kind == "Key" then
+		return if type(value) == "string" and Settings.Keys[value] then value else nil
 	elseif setting.kind == "Choice" then
 		for _, option in setting.options :: { any } do
 			if option.id == value then
@@ -111,6 +152,16 @@ function Settings.clean(id: any, value: any): any
 	end
 	local min, max, step = setting.min :: number, setting.max :: number, setting.step :: number
 	return math.clamp(min + math.round((value - min) / step) * step, min, max)
+end
+
+-- Which setting has this key. read: gives the value of a setting.
+function Settings.holder(read: (string) -> any, key_: string): string?
+	for _, setting in Settings.List do
+		if setting.kind == "Key" and read(setting.id) == key_ then
+			return setting.id
+		end
+	end
+	return nil
 end
 
 -- Everything, with what was saved where it still makes sense.

@@ -186,6 +186,26 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 			eq(Settings.clean(setting.id, setting.default), setting.default)
 		end
 	end)
+	test("keys: no two start alike, none belongs to Roblox, and nonsense is refused", function()
+		local at, count = {}, 0
+		for _, setting in Settings.List do
+			if setting.kind == "Key" then
+				count += 1
+				assert(not at[setting.default], `{setting.id} and {at[setting.default]} start with the same key`)
+				at[setting.default] = setting.id
+			end
+		end
+		eq(count, 16)
+		for _, bad in { "W", "Space", "I", "Slash", "Escape", "Tab", "F9", "ButtonA", "e", "", 5, true, {} } :: { any } do
+			eq(Settings.clean("KeyUse", bad), nil)
+		end
+		eq(Settings.clean("KeyUse", "V"), "V"); eq(Settings.all({ KeyUse = "V", KeyDrop = "Space" }).KeyUse, "V"); eq(Settings.all({ KeyDrop = "Space" }).KeyDrop, "G")
+		local all = Settings.all({ KeyUse = "V" })
+		local function read(id: string): any
+			return all[id]
+		end
+		eq(Settings.holder(read, "V"), "KeyUse"); eq(Settings.holder(read, "E"), nil); eq(Settings.holder(read, "G"), "KeyDrop"); eq(Settings.holder(read, "High"), nil)
+	end)
 	test("nonsense from a client is not a setting", function()
 		for _, bad in { "loud", {}, 0 / 0, true } :: { any } do
 			eq(Settings.clean("Music", bad), nil)

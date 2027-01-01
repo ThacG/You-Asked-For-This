@@ -10,6 +10,7 @@ local Client = script.Parent.Parent
 local Steps = require(ReplicatedStorage:WaitForChild("Tutorial"):WaitForChild("Steps"))
 local Settings = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Settings")) :: any
 local Text = require(ReplicatedStorage.Common:WaitForChild("TutorialText"))
+local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
 local BossTalk = require(Client:WaitForChild("BossTalk"))
 local Kit = require(Client:WaitForChild("Kit")) :: any
 local Ui = require(Client:WaitForChild("Ui")) :: any
@@ -32,7 +33,7 @@ local function fill(line: string): string
 	local once = { Sprint = Settings.of(me, "Sprint") == "Toggle", Sneak = Settings.of(me, "Sneak") == "Toggle" }
 	return Text.fill(line, device, once, function(code)
 		local ok, name = pcall(function()
-			return UserInputService:GetStringForKeyCode((Enum.KeyCode :: any)[code])
+			return if device == "Keyboard" then Keys.told(code) else UserInputService:GetStringForKeyCode((Enum.KeyCode :: any)[code])
 		end)
 		return if ok then name else ""
 	end)

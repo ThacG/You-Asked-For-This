@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local Settings = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Settings"))
+local Keys = require(ReplicatedStorage.Common:WaitForChild("Client"):WaitForChild("Keys"))
 local TutorialText = require(ReplicatedStorage.Common:WaitForChild("TutorialText"))
 local Kit = require(script.Parent:WaitForChild("Kit"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
@@ -26,12 +27,13 @@ export type Data = {
 export type View = { show: (boolean) -> (), draw: () -> (), pick: (string) -> (), panel: Frame }
 type Row = { base: Frame, draw: () -> () }
 
-local TABS = { Sound = CUT.Sun, Picture = CUT.Leaf, Comfort = CUT.Lilac, Controls = CUT.Sky, Players = CUT.Orange } :: { [string]: Color3 }
+local TABS = { Sound = CUT.Sun, Picture = CUT.Leaf, Comfort = CUT.Lilac, Controls = CUT.Sky, Keys = CUT.Coral, Players = CUT.Orange } :: { [string]: Color3 }
 local LINES = {
 	Sound = "The band has been told. It did not listen either.",
 	Picture = "We can change the picture, not the view.",
 	Comfort = "Your comfort is our second highest cost.",
 	Controls = "Please keep your hands on the job at all times.",
+	Keys = "For keyboards. Choose a key, then press the new one.",
 	Players = "Colleagues can be turned down, not off.",
 } :: { [string]: string }
 local WHERE = { Run = "During a run.", Lobby = "In the lobby." } :: { [string]: string }
@@ -202,7 +204,59 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 		end
 	end
 
+	-- A keycap. Press it, then the new key. Whoever had that key before gets the old one, so no key ever does two things.
+	local function keycap(base: Frame, setting: Settings.Setting): () -> ()
+		local waiting_ = false
+		local cap: Kit.Press
+		local function put(new: string)
+			local old, other = data.read(setting.id), Settings.holder(data.read, new)
+			if new == old then
+				return
+			end
+			if other then
+				change(other, old)
+				hint.Text = `{(Settings.get(other) :: any).name} is now {Keys.word((Enum.KeyCode :: any)[old])}. They have swapped.`
+			else
+				hint.Text = "Noted. We have told your fingers."
+			end
+			change(setting.id, new)
+		end
+		cap = Kit.press(base, "", LEFT, 7, 172, ROW - 16, CUT.White, CUT.Ink, 20, function()
+			waiting_ = true
+			draw()
+			hint.Text = `Press the new key for {setting.name}. Escape leaves it as it is.`
+			Keys.ask(function(name, why)
+				waiting_ = false
+				if name then
+					put(name)
+				elseif why == "Taken" then
+					hint.Text = "Roblox needs that key itself. Please take another one."
+				else
+					explain(setting)
+				end
+				if base.Parent then
+					draw()
+				end
+			end)
+		end)
+		cap.key.Name = setting.id
+		cap.key:SetAttribute("Sfx", "PencilTick")
+		watch(cap.key, setting)
+		local usual = (Enum.KeyCode :: any)[setting.default]
+		local back = Kit.press(base, `BACK TO {Keys.word(usual)}`, LEFT + 184, 7, 168, ROW - 16, CUT.Grey, CUT.Ink, 16, function()
+			put(setting.default)
+			draw()
+		end)
+		back.key.Name = `{setting.id}Back`
+		return function()
+			local now = data.read(setting.id)
+			cap.set(true, if waiting_ then "PRESS A KEY" else Keys.word((Enum.KeyCode :: any)[now]), if waiting_ then CUT.Sun else CUT.White)
+			back.base.Visible = now ~= setting.default
+		end
+	end
+
 	local function fill(id: string)
+		Keys.cancel()
 		tabs.set(id)
 		for _, row in rows do
 			row.base:Destroy()
@@ -241,6 +295,8 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 					table.insert(options, { value = option.id, name = option.name, color = CUT.Sun })
 				end
 				paint = chips(base, setting, options)
+			elseif setting.kind == "Key" then
+				paint = keycap(base, setting)
 			else
 				paint = slider(base, setting)
 			end
@@ -310,6 +366,8 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 		show = function(on)
 			if on then
 				draw()
+			else
+				Keys.cancel()
 			end
 			desk.show(on)
 		end,

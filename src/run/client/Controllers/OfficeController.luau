@@ -1,5 +1,5 @@
 --!strict
--- What a run takes from the lobby's office: the settings with their gear button, key P and D-pad right, everything that obeys them,
+-- What a run takes from the lobby's office: the settings with their gear button, its key (P unless it was changed) and D-pad right, everything that obeys them,
 -- and the colour of the cabin lamps bought in the shop.
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
@@ -8,6 +8,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
 local Icons = require(Client:WaitForChild("Icons"))
+local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Obey = require(Client:WaitForChild("Obey"))
 local SettingsView = require(Client:WaitForChild("SettingsView"))
@@ -53,24 +54,25 @@ function OfficeController.Start()
 	Ui.make("UICorner", { CornerRadius = UDim.new(0, 5) }, tag)
 	local function input()
 		local kind = UserInputService.PreferredInput
-		tag.Visible, tag.Text = kind ~= Enum.PreferredInput.Touch, if kind == Enum.PreferredInput.Gamepad then ">" else "P"
+		tag.Visible, tag.Text = kind ~= Enum.PreferredInput.Touch, if kind == Enum.PreferredInput.Gamepad then ">" else Keys.name("KeySettings")
+		tag.Size, tag.TextSize = UDim2.fromOffset(if #tag.Text > 2 then 44 else 22, 18), if #tag.Text > 5 then 10 else 13
 	end
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(input)
-	input()
+	Keys.follow(input)
 
 	local context = Instance.new("InputContext")
 	context.Name = "RunOffice"
 	for key, act in {
-		[Enum.KeyCode.P] = handle.toggle,
-		[Enum.KeyCode.DPadRight] = function() -- only opens: inside, the same button pushes a slider. B closes.
+		["KeySettings"] = handle.toggle,
+		[Enum.KeyCode.DPadRight :: any] = function() -- only opens: inside, the same button pushes a slider. B closes.
 			if not GuiService.SelectedObject then -- on another screen it moves between the buttons
 				handle.set(true)
 			end
 		end,
 	} do
-		local action, binding = Instance.new("InputAction"), Instance.new("InputBinding")
-		action.Name, action.Type = "Settings" .. key.Name, Enum.InputActionType.Bool
-		binding.KeyCode, binding.Parent = key, action
+		local action = Instance.new("InputAction")
+		action.Name, action.Type = if type(key) == "string" then key else "SettingsPad", Enum.InputActionType.Bool
+		Keys.attach(action, key)
 		action.Pressed:Connect(act)
 		action.Parent = context
 	end

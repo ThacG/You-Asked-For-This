@@ -419,7 +419,7 @@ local function onSetting(player: Player, id: any, value: any)
 		table.remove(guest.asked, 1)
 	end
 	local good = Settings.clean(id, value)
-	if #guest.asked >= 20 or good == nil then
+	if #guest.asked >= 60 or good == nil then
 		return
 	end
 	table.insert(guest.asked, now)

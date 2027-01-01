@@ -7,6 +7,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent
 local Common = game:GetService("ReplicatedStorage"):WaitForChild("Common")
+local Keys = require(Common:WaitForChild("Client"):WaitForChild("Keys"))
 local Published = require(Common:WaitForChild("Published")) :: any
 local TutorialText = require(Common:WaitForChild("TutorialText"))
 local Typing = require(Common:WaitForChild("Typing"))
@@ -199,7 +200,7 @@ function BossTalk.new(options: Options?): Talk
 	-- Talking ------------------------------------------------------------------------------------------------------------------------
 	local function label()
 		local with = UserInputService.PreferredInput
-		key.Text = if with == Enum.PreferredInput.Touch then "" elseif with == Enum.PreferredInput.Gamepad then TutorialText.key("ButtonA", UserInputService:GetStringForKeyCode(Enum.KeyCode.ButtonA)) else "E"
+		key.Text = if with == Enum.PreferredInput.Touch then "" elseif with == Enum.PreferredInput.Gamepad then TutorialText.key("ButtonA", UserInputService:GetStringForKeyCode(Enum.KeyCode.ButtonA)) else Keys.name("KeyUse")
 		key.TextSize = if #key.Text > 1 then 9 else 16
 	end
 	local function complete()
@@ -257,7 +258,7 @@ function BossTalk.new(options: Options?): Talk
 		end
 	end
 	tap.Activated:Connect(onward)
-	Kit.keys(gui, strip, { [Enum.KeyCode.E] = onward, [Enum.KeyCode.Return] = onward, [Enum.KeyCode.ButtonA] = onward })
+	Kit.keys(gui, strip, { ["KeyUse"] = onward, [Enum.KeyCode.Return] = onward, [Enum.KeyCode.ButtonA] = onward })
 
 	local function speak(dt: number)
 		local now = plan

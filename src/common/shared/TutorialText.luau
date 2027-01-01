@@ -22,7 +22,8 @@ Text.Ways = {
 } :: { [string]: Way }
 
 local NAMES = {
-	Space = "SPACE", LeftShift = "SHIFT", LeftControl = "CTRL", One = "1", DPadDown = "DOWN on the pad",
+	Space = "SPACE", LeftShift = "SHIFT", LeftControl = "CTRL", One = "1", RightShift = "R SHIFT", RightControl = "R CTRL", LeftAlt = "ALT", RightAlt = "R ALT",
+	Insert = "INS", Delete = "DEL", Home = "HOME", End = "END", PageUp = "PG UP", PageDown = "PG DN", DPadDown = "DOWN on the pad",
 	ButtonA = "A", ButtonB = "B", ButtonX = "X", ButtonY = "Y", ButtonR1 = "RB", ButtonL1 = "LB",
 	ButtonCross = "CROSS", ButtonCircle = "CIRCLE", ButtonSquare = "SQUARE", ButtonTriangle = "TRIANGLE",
 } :: { [string]: string }

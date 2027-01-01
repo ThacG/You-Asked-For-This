@@ -17,6 +17,7 @@ local Ui = require(Client:WaitForChild("Ui")) :: any
 local Common = game:GetService("ReplicatedStorage"):WaitForChild("Common")
 local Items = require(Common:WaitForChild("Items")) :: any
 local Mutations = require(Common:WaitForChild("Mutations")) :: any
+local Keys = require(Common:WaitForChild("Client"):WaitForChild("Keys"))
 local RunConfig = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("RunConfig"))
 
 local PromptController = {}
@@ -54,11 +55,8 @@ local function label(face: Frame, prompt: ProximityPrompt)
 		Ui.make("ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(26, 28), BackgroundTransparency = 1, Image = picture, ImageColor3 = Kit.IVORY, ScaleType = Enum.ScaleType.Fit, ZIndex = 9 }, face)
 		return
 	end
-	local letter = UserInputService:GetStringForKeyCode(prompt.KeyboardKeyCode)
-	if letter == "" or letter == " " then
-		letter = prompt.KeyboardKeyCode.Name
-	end
-	Ui.make("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = letter:upper(), TextSize = if #letter > 1 then 13 else 25, TextColor3 = Kit.IVORY, FontFace = Kit.HEAVY, ZIndex = 9, AutoLocalize = false }, face)
+	local letter = Keys.word(prompt.KeyboardKeyCode)
+	Ui.make("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = letter:upper(), TextSize = if #letter > 5 then 10 elseif #letter > 2 then 13 elseif #letter > 1 then 18 else 25, TextColor3 = Kit.IVORY, FontFace = Kit.HEAVY, ZIndex = 9, AutoLocalize = false }, face)
 end
 
 -- Loot has its name in the colour of its rarity. Everything else stays as it is written.
@@ -330,6 +328,7 @@ function PromptController.Start()
 	for _, item in workspace:GetDescendants() do
 		ours(item)
 	end
+	Keys.prompts()
 	ProximityPromptService.PromptShown:Connect(function(prompt)
 		hide(prompt)
 		build(prompt)
