@@ -2,7 +2,7 @@
 
 ## Story, 2 January 2027
 
-Start a chapter in Studio with the Workspace attributes DevMode = Story, DevChapter and DevCheckpoint. Look at the chapter note on the party panel (phone, tablet, desktop, controller), films and skipping, checkpoints, going down alone and together, leaving and coming back with two players, and the result screen. The note on the panel was built without a picture of its own, so it needs a rating. That picture is still open: ElevenLabs had reached its daily limit on 2 January. The prompt and the list of models for the chapters lie with the private chapters.
+Start a chapter in Studio with the Workspace attributes DevMode = Story, DevChapter and DevCheckpoint. Look at the chapter note on the party panel (phone, tablet, desktop, controller), films and skipping, checkpoints, going down alone and together, leaving and coming back with two players, and the result screen. The picture of the note is [Concept_Party_D_Chapter](../../assets/previews/Concept_Party_D_Chapter.png) and passes. The note was built before it, so compare the two in Studio, bring the note up to it and rate the finished screen. The list of models for the chapters lies with the private chapters.
 
 ## Quick shift, 2 January 2027
 
