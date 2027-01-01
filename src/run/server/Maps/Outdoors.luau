@@ -33,6 +33,7 @@ local Town = require(script.Parent.Parent.Open.Town)
 local TombPlan = require(ReplicatedStorage.Run.Tomb)
 local Trades = require(ReplicatedStorage.Run.Trades)
 local Volcano = require(ReplicatedStorage.Run.Volcano)
+local Zoo = require(ReplicatedStorage.Run.Zoo)
 
 local Outdoors = {}
 
@@ -179,6 +180,9 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 				name = soil.water
 			elseif plan.vale and Jungle.down(plan.vale, x, z) > 1 then -- bare rock, and mud below
 				name = if Jungle.down(plan.vale, x, z) > Jungle.Deep - 1 then soil.water else soil.edge
+			end
+			if plan.zoo and out == 0 then
+				name = Zoo.soil(plan.zoo, x, z, math.noise(x / 23, z / 23, 7.5)) or name
 			end
 			if Field.bare(x, z) and z > -34 then
 				name = soil.path

@@ -20,6 +20,17 @@ return function(run: any, _: any, Field: any, theatre: any): string
 	for seed = 1, 6 do
 		local park = land.plan(seed).zoo
 		local ring, long = park.track, Zoo.length(park.track)
+		for _, yard in park.yards do
+			for _, lawn in { -1, 1 } do
+				check("every enclosure has ground of its own", Zoo.soil(park, yard.x, yard.z, lawn) == (Zoo.Soils[yard.kind] or "TownSquare"))
+			end
+			local x, z = Zoo.spot(yard, 0, -12)
+			check("in front of it there is paving", Zoo.soil(park, x, z, 0) == "Paving")
+			for n = 1, Zoo.Planted[yard.kind] or 0 do
+				check("plants stand inside the walls", Zoo.inside(yard, Zoo.spot(yard, Zoo.Green[n][2], Zoo.Green[n][3])))
+			end
+		end
+		check("outside the track there is grass", Zoo.soil(park, ring.x + ring.half + 12, 150, 0) == nil and Zoo.soil(park, 0, 10, 0) == nil)
 		local last, fastest, jump = 0, 0, 0
 		for t = 0, Zoo.Round * 2, 0.1 do
 			local gone, speed = Zoo.gone(ring, t)

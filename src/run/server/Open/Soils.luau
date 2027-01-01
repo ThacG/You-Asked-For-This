@@ -75,7 +75,7 @@ Soils.Land = {
 	Jungle = { rest = "FairGrass", zones = { Temple = "ForestFloor", Ruins = "ForestFloor", Camp = "Leaves", Jeep = "Leaves" }, path = "Trail", edge = "Rock", water = "Stream", bare = true },
 	Volcano = { rest = "AshGround", zones = { Steps = "BasaltStep", Heads = "BasaltStep", Pumps = "CinderTrack", Rails = "CinderTrack", Entrance = "CinderTrack" }, path = "CinderTrack", edge = "AshGround", bare = true },
 	Moon = { rest = "MoonDust", zones = { Plain = "MoonDark", Crystal = "MoonDark", Garage = "MoonTrack", Entrance = "MoonTrack" }, path = "MoonTrack", edge = "MoonDark", bare = true },
-	Zoo = { rest = "FairGrass", zones = { Aviary = "TownSquare", Entrance = "TownSquare", Yards = "Courtyard" }, path = "TownSquare", edge = "FairGrass", water = "Trail", bare = true },
+	Zoo = { rest = "FairGrass", zones = { Aviary = "TownSquare", Entrance = "TownSquare", Lawns = "Paving", Lion = "Sawdust" }, path = "TownSquare", edge = "FairGrass", water = "Trail", bare = true }, -- see Zoo.soil
 } :: { [string]: { rest: string, zones: { [string]: string }, path: string, edge: string, water: string?, bare: boolean? } }
 
 function Soils.Load(land: string)

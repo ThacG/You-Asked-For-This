@@ -104,8 +104,8 @@ function ZooBuild.build(parent: Folder, threshold: CFrame, feet: number, plan: a
 		item.Parent = home
 		return item
 	end
-	local function pool(yard: Zoo.Yard, spot: { u: number, v: number, wide: number })
-		local water = block(pond, "Water", Vector3.new(0.3, spot.wide * 2, spot.wide * 2), within(yard, spot.u, spot.v, 0.08) * CFrame.Angles(0, 0, math.pi / 2), WATER, LOOSE)
+	local function pool(yard: Zoo.Yard, spot: { u: number, v: number, wide: number }, color: string?)
+		local water = block(pond, "Water", Vector3.new(0.3, spot.wide * 2, spot.wide * 2), within(yard, spot.u, spot.v, 0.08) * CFrame.Angles(0, 0, math.pi / 2), if color then Color3.fromHex(color) else WATER, LOOSE)
 		water.Shape, water.Transparency, water.Reflectance = Enum.PartType.Cylinder, 0.15, 0.1
 	end
 	for i, yard in park.yards do
@@ -126,6 +126,7 @@ function ZooBuild.build(parent: Folder, threshold: CFrame, feet: number, plan: a
 			end
 		end
 		if yard.kind == "Hippo" then
+			pool(yard, Zoo.Mud, "4A4630")
 			mouth = block(moving, "Shut", Vector3.new(11, 9, 8), within(yard, 0, Zoo.Mouth.v, 4.5), Color3.fromHex("8C7C88"), { CanQuery = false, CastShadow = false, Transparency = 1 })
 		elseif yard.kind == "Giraffes" then
 			for n = 1, 2 do
@@ -133,17 +134,26 @@ function ZooBuild.build(parent: Folder, threshold: CFrame, feet: number, plan: a
 				head[n].CFrame = within(yard, Zoo.Head.from[1], Zoo.Head.from[2], Zoo.Head.from[3])
 			end
 		elseif yard.kind == "Flamingos" then
-			pool(yard, Zoo.Pond)
+			pool(yard, Zoo.Pond, "C98AA6") -- pink, like everything they eat
 		elseif yard.kind == "Penguins" then
 			pool(yard, Zoo.Pool)
 		elseif yard.kind == "Vault" then
 			block(moving, "Plinth", Vector3.new(4, 0.8, 4), within(yard, Zoo.Plinth[1], Zoo.Plinth[2], 0.4), Color3.fromHex("9A968C"), { Material = Enum.Material.Slate })
 			lamp(moving, within(yard, Zoo.Plinth[1], Zoo.Plinth[2], 9), 22)
 		end
-		lamp(moving, within(yard, yard.off * yard.side, -2, 9), 20)
+		lamp(moving, within(yard, yard.off * yard.side, -2, 9), 26)
+		lamp(moving, within(yard, 0, 12, 11), 30) -- and one for whoever lives there
+		for n = 1, Zoo.Planted[yard.kind] or 0 do
+			local one = Zoo.Green[n]
+			show(pond, one[1] :: string, within(yard, one[2] :: number, one[3] :: number, 0) * CFrame.Angles(0, n * 1.7, 0))
+		end
 		note.Parent = parent
 		CollectionService:AddTag(note, "ZooYard")
 		yards[i] = note
+	end
+
+	for n = 1, 4 do -- the great cage glows from inside
+		lamp(moving, at(park.aviary.x + math.cos(n * math.pi / 2 + 0.8) * 16, 15, park.aviary.z + math.sin(n * math.pi / 2 + 0.8) * 16), 42)
 	end
 
 	-- The train. What the server moves is clear, clients draw the models over it at every frame.
