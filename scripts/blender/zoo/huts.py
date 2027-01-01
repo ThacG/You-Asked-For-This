@@ -14,7 +14,7 @@ def pane(w, h, z, r, y=0., n=3):
     return [(x, y, q + z) for x, q in arch(w, h, min(r, w / 2 - .01), n)]
 
 
-def hole(W, H, z, w, h, z0, r, y, deep, m, m2, n=3, back=None):
+def hole(W, H, z, w, h, z0, r, y, deep, m, m2, n=3, back=None, corners=False):
     """A wall W by H with an arched opening in it: its face, and the thickness of the wall around the opening."""
     a = pane(w, h, z0, r, y, n)
     k = len(a)
@@ -29,6 +29,15 @@ def hole(W, H, z, w, h, z0, r, y, deep, m, m2, n=3, back=None):
     skin([((a[i], a[(i + 1) % k], Vector(a[(i + 1) % k]) + Vector((0, deep, 0)), Vector(a[i]) + Vector((0, deep, 0))), mid - (Vector(a[i]) + Vector(a[(i + 1) % k])) / 2) for i in range(k)], m2, 50)
     if back:
         skin([([Vector(p) + Vector((0, deep, 0)) for p in (a[i], a[(i + 1) % k], b[(i + 1) % k], b[i])], -F_) for i in range(k)], back, 20)
+    if corners:                                             # the four corners, where no beam hides them
+        for i in range(k):
+            p, q = b[i], b[(i + 1) % k]
+            on = lambda v: abs(abs(v[0]) - W / 2) < 1e-4
+            if on(p) != on(q):
+                c = (p[0] if on(p) else q[0], y, q[2] if on(p) else p[2])
+                plane([p, c, q], m, F_)
+                if back:
+                    plane([(v[0], v[1] + deep, v[2]) for v in (p, c, q)], back, -F_)
     return a
 
 

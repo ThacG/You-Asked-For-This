@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
 | [Characters](#characters) | 121 | 8.3 | 121 | 0 | 0 |
-| [Models](#models) | 1486 | 8.2 | 1241 | 0 | 0 |
+| [Models](#models) | 1495 | 8.2 | 1250 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
@@ -836,11 +836,11 @@ Average 8.7
 | Mark | Models |
 | ---: | --- |
 | **8.4** | Zoo Gate, Habitat Sign, Zoo Staff Door |
-| **8.5** | Monkey Tyre, Meerkat Mound |
-| **8.6** | Lookout Tower, Monkey Hut, Zoo Wall, Zoo Wall Half |
-| **8.7** | Hippo Jaw, Reptile House, Lion Cave, Ice Rock |
-| **8.8** | Hippo, Stone Elephant, Zoo Booth |
-| **9** | Zoo Giraffe, Zoo Flamingo, Sleeping Lion, Zoo Aviary |
+| **8.5** | Monkey Tyre, Meerkat Mound, Zoo Track, Feed Bucket Fish, Feed Bucket Leaves |
+| **8.6** | Lookout Tower, Monkey Hut, Zoo Wall, Zoo Wall Half, Cage Gate Leaf, Gate Lever Arm, Zoo Wagon |
+| **8.7** | Hippo Jaw, Reptile House, Lion Cave, Ice Rock, Feed Bucket Fruit |
+| **8.8** | Hippo, Stone Elephant, Zoo Booth, Gate Lever |
+| **9** | Zoo Giraffe, Zoo Flamingo, Sleeping Lion, Zoo Aviary, Zoo Engine |
 | **9.1** | Giraffe Neck, Zoo Meerkat, Lion Head |
 
 ### Lobby

@@ -190,7 +190,7 @@ def gate():
         ivy([(x - s * .9, -1.5, .2), (x - s * .4, -1.52, 3.2), (x - s * 1.0, -1.52, 6.2), (x - s * .3, -1.52, 9.4)], 22, .85)
         ivy([(x + s * 1.1, -1.5, .2), (x + s * 1.0, -1.52, 2.4), (x + s * .6, -1.52, 4.6)], 10, .75)
         for k in range(3):                                 # the leaves, folded like a screen against the pier
-            a, b = (Vector((x - s * (1.6 + .62 * (k + e)), (-1.3, 1.3)[(k + e) % 2], 0)) for e in (0, 1))
+            a, b = (Vector((x - s * (1.62 + .3 * (k + e)), (-1.3, 1.3)[(k + e) % 2], 0)) for e in (0, 1))
             for z in (.7, 3.2, 9.9):
                 rod(a + Z * z, b + Z * z, .11, IR, 3)
             for j in range(0 if k == 0 else 1, 5):
@@ -225,4 +225,85 @@ def gate():
     lathe([(.3, 0), (.34, .3), (0, .85)], IRL, (0, 0, 15.5), n=5, angle=70)
 
 
-MODELS = {"ZooAviary": aviary, "ZooGate": gate}
+
+YE, YED = "zye:zpaint", "zyeD:zpaint"
+
+
+def leaf_():
+    """One of the two leaves of an enclosure, seven wide, the same from both sides so that it hangs left or right."""
+    for x in (-3.28, 3.28):
+        box((x, 0, 5.0), (.42, .42, 9.6), GP, .07, seg=1)
+        knob((x, 0, 9.8), .42, GPL, 8)
+    top = lambda x: 9.2 + 1.0 * cos(rad(x / 3.28 * 90))
+    for z, t in ((.75, .17), (2.5, .14)):
+        box((0, 0, z), (6.3, t * 2, t * 2), GP, 0, seg=1)
+    sweep([(-3.2 + 6.4 * i / 8, 0, top(-3.2 + 6.4 * i / 8)) for i in range(9)], .18, GP, 4, caps=False, angle=70)
+    for k in range(7):
+        x = -2.43 + .81 * k
+        rod((x, 0, .7), (x, 0, top(x) + .1), .1, IR, 4)
+        if k % 2 == 1:
+            knob((x, 0, top(x) + .1), .2, IRL, 6, False)
+        else:
+            lathe([(.1, 0), (.22, .2), (0, .62)], IRL, (x, 0, top(x) + .1), n=4, angle=70)
+    for k in range(6):
+        x = -2.43 + .81 * (k + .5)
+        torus((x, 0, 1.62), .3, .07, IRL, (90, 0, 0), n=8, k=3)
+    box((0, 0, 5.4), (6.3, .24, .24), GP, 0, seg=1)
+    for y in SIDES:                                            # a paw on a shield
+        with at((0, 0, 0), (0, 0, 0 if y < 0 else 180)):
+            xz([(-.8, 5.0), (-.55, 4.55), (.55, 4.55), (.8, 5.0), (.8, 6.1), (-.8, 6.1)], -.1, .12, GPD, .04)
+            dome((0, -.2, 5.15), (.3, .08, .25), "zbra:zpaint", 7, 1)
+            for q, z in ((-.38, 5.5), (-.13, 5.7), (.13, 5.7), (.38, 5.5)):
+                dome((q, -.2, z), (.11, .06, .14), "zbra:zpaint", 5, 1)
+
+
+def lever():
+    """The switch that opens a gate: yellow iron on a stone, its slot runs the way the gate goes."""
+    block((0, 0, .42), (2.7, 2.7, .84), ZS, .14, .03)
+    box((0, 0, .94), (1.9, 2.3, .2), YED, .05, seg=1)
+    arc = [(1.12 * cos(rad(a)), 1.02 + 1.12 * sin(rad(a))) for a in range(0, 181, 20)]
+    big = [(1.3 * cos(rad(a)), 1.02 + 1.3 * sin(rad(a))) for a in range(0, 181, 20)]
+    for s in SIDES:
+        yz(arc, (.34 if s > 0 else -.62), .28, YE, .06)
+        with at((s * .62, 0, 1.55), (0, 90 * s, 0)):
+            lathe([(.3, 0), (.3, .1), (.18, .18), (0, .18)], "zgun:ziron", n=8)
+        for y in (-.85, .85):
+            with at((s * .74, y, 1.02)):
+                lathe([(.15, 0), (.15, .12), (0, .17)], "zgun:ziron", n=6)
+        with at((s * .625, 0, 0), (0, 0, 90 * s)):                # a paw, so that everybody knows what it is for
+            dome((0, 0, 1.28), (.2, .03, .14), "zblk:zpaint", 6, 1)
+            for q, z in ((-.6, 1.3), (.6, 1.3)):
+                stud(q, 0, z, .07, "zgun:ziron", 5)
+    for s in SIDES:                                            # the rim with the slot for the arm
+        sweep([(s * .27, y, z) for y, z in big], .1, YED, 4, angle=70)
+    skin([(((-.34, y0, z0), (.34, y0, z0), (.34, y1, z1), (-.34, y1, z1)), Vector((0, y0 + y1, z0 + z1 - 2.04))) for (y0, z0), (y1, z1) in zip(arc, arc[1:])], "zblkD:zpaint", 60)
+    pad((-.9, -1.0, .8), .4, .3, .1, ZM, n=7)
+
+
+def arm():
+    """The arm of the switch, its origin is the hinge."""
+    with at((0, 0, 0), (0, 90, 0)):
+        lathe([(0, -.26), (.34, -.26), (.34, .26), (0, .26)], YED, n=9, angle=40)
+    box((0, 0, 1.45), (.34, .42, 2.9), YE, .08, seg=1)
+    lathe([(.26, 0), (.34, .12), (.26, .24)], "zgun:ziron", (0, 0, 2.78), n=8, angle=60)
+    lathe([(0, 0), (.3, .07), (.5, .25), (.58, .55), (.5, .85), (.3, 1.05), (0, 1.12)], "zblk:zglossy", (0, 0, 2.92), n=11, angle=80)
+
+
+def track():
+    """Ten studs of narrow rails on sleepers in gravel. Its ends are flat, pieces follow each other."""
+    xs = [-4.5, -3.9, -2.6, -1.0, 1.0, 2.6, 3.9, 4.5]
+    zs = [.0, .2, .3, .24, .24, .3, .2, .0]
+    ys = [-5 + 10 * j / 7 for j in range(8)]
+    lump = [[z + (0 if i in (0, 7) or j in (0, 7) else rnd.uniform(-.06, .07)) for i, z in enumerate(zs)] for j in range(8)]
+    for j in range(7):
+        for i in range(7):
+            skin([(((xs[i], ys[j], lump[j][i]), (xs[i + 1], ys[j], lump[j][i + 1]), (xs[i + 1], ys[j + 1], lump[j + 1][i + 1]), (xs[i], ys[j + 1], lump[j + 1][i])), (0, 0, 1))], "zballast:zsandy", 40)
+    for k in range(5):
+        box((rnd.uniform(-.1, .1), -4 + 2 * k, .28), (6.6, .95, .34), (LGB, LG, LGD, LG, LGB)[k], .07, (0, 0, rnd.uniform(-1.5, 1.5)), seg=1)
+        for s in SIDES:
+            box((s * 2.15, -4 + 2 * k, .47), (.75, .5, .06), "zgun:ziron", 0, seg=1)
+    for s in SIDES:
+        box((s * 2.15, 0, .53), (.24, 10, .14), "zgun:zpaint", 0, seg=1)
+
+
+MODELS = {"ZooAviary": aviary, "ZooGate": gate, "CageGateLeaf": leaf_, "GateLever": lever, "GateLeverArm": arm, "ZooTrack": track}

@@ -298,6 +298,21 @@
       "The two leaves are folded away at the piers because twenty studs stay free, so the closed wrought gate of the sheet is only hinted at"
      ],
      "stamp": "3fe65d36851d"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.9,
+      "detail": 8.3,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "The two leaves are folded away at the piers because people walk through, so the closed wrought gate of the sheet is only hinted at"
+     ],
+     "stamp": "29473e331ac0"
     }
    ]
   },
@@ -690,6 +705,23 @@
     0.8,
     0.62969,
     0.96944
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.3,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.7
+     },
+     "faults": [
+      "Higher and narrower than the gate of the sheet, because the map needs leaves of 7 by 11"
+     ],
+     "stamp": "99845d4277bd"
+    }
    ]
   },
   "GateLever": {
@@ -702,6 +734,23 @@
     0.77778,
     0.7875,
     0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 8.8,
+      "detail": 8.6,
+      "surface": 8.6,
+      "clean": 8.7
+     },
+     "faults": [
+      "The yellow paint is hardly chipped, the sheet shows bare metal at the edges"
+     ],
+     "stamp": "b642d5639641"
+    }
    ]
   },
   "GateLeverArm": {
@@ -716,6 +765,23 @@
     0.77222,
     0.77812,
     0.88889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.8,
+      "detail": 8.3,
+      "surface": 8.4,
+      "clean": 8.7
+     },
+     "faults": [
+      "The ball is even and dark, without the scratches of the sheet"
+     ],
+     "stamp": "cfc93de49ad6"
+    }
    ]
   },
   "ZooTrack": {
@@ -728,6 +794,23 @@
     0.77778,
     0.75,
     0.91667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.3,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "The gravel is a painted surface, no stones stand out of it"
+     ],
+     "stamp": "8c0e1f94634f"
+    }
    ]
   },
   "ZooEngine": {
@@ -740,6 +823,23 @@
     0.76111,
     0.18906,
     0.98889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.4,
+      "match": 8.9,
+      "detail": 9.0,
+      "surface": 8.8,
+      "clean": 8.7
+     },
+     "faults": [
+      "The round parts are a little angular and the paint is less worn than in the sheet"
+     ],
+     "stamp": "c725cc4423f4"
+    }
    ]
   },
   "ZooWagon": {
@@ -752,6 +852,23 @@
     0.81111,
     0.40625,
     0.98056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.3,
+      "detail": 8.6,
+      "surface": 8.7,
+      "clean": 8.6
+     },
+     "faults": [
+      "The benches look forward because people sit that way, the sheet shows them along the side, and the sides are higher"
+     ],
+     "stamp": "e48094dbfe3b"
+    }
    ]
   },
   "FeedBucketFruit": {
@@ -764,6 +881,23 @@
     0.77222,
     0.9625,
     0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.8,
+      "detail": 8.6,
+      "surface": 8.3,
+      "clean": 8.5
+     },
+     "faults": [
+      "The zinc has almost no rust and the bail has visible corners"
+     ],
+     "stamp": "57dc4b5ae4fc"
+    }
    ]
   },
   "FeedBucketFish": {
@@ -776,6 +910,23 @@
     0.77222,
     0.9625,
     0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.2,
+      "detail": 8.4,
+      "surface": 8.4,
+      "clean": 8.5
+     },
+     "faults": [
+      "The sheet only shows the bucket with fruit, the fish are made up, and the zinc has almost no rust"
+     ],
+     "stamp": "1ae32a9a6dfb"
+    }
    ]
   },
   "FeedBucketLeaves": {
@@ -788,6 +939,23 @@
     0.77222,
     0.9625,
     0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.2,
+      "detail": 8.4,
+      "surface": 8.4,
+      "clean": 8.5
+     },
+     "faults": [
+      "The sheet only shows the bucket with fruit, the leaves are made up, and the zinc has almost no rust"
+     ],
+     "stamp": "d20bc30fe6ee"
+    }
    ]
   }
  },

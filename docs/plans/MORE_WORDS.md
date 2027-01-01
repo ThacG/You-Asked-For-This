@@ -2,7 +2,7 @@
 
 Add what people of all ages type, without an end. How an entry is added is in [adding content](../ADDING_CONTENT.md). Everything needs something only it does, a picture first and a mark of 8.
 
-**State on 1 January 2027:** everything in this list up to wave 6 is built with models, rules and sounds and lies in the release files. The airport, the jungle, wave 7 and the swimming pool are finished since then and come with the next release files. Stopped in the middle: the zoo (rules and map merged, 8 of 32 models built, none rated, held back) and the cruise ship (pictures and items pass, nothing else built). What is held back outside Studio is in `Unfinished.luau`, written by `python scripts/publish/waiting.py`.
+**State on 1 January 2027:** everything in this list up to wave 6 is built with models, rules and sounds and lies in the release files. The airport, the jungle, wave 7 and the swimming pool are finished since then and come with the next release files. Stopped in the middle: the zoo (rules and map merged, all 32 models built and rated from 8.4 to 9.1 on 2 January, not yet seen in Studio, held back) and the cruise ship (pictures and items pass, nothing else built). What is held back outside Studio is in `Unfinished.luau`, written by `python scripts/publish/waiting.py`.
 
 Checked on 31 December with 420 common words. "Nothing" means the contract does not know the word, "nearest" that it takes something similar.
 
@@ -689,7 +689,7 @@ Width, depth and height in studs. Three rows on the sheet.
 
 ## Zoo in detail
 
-**State:** rules, map, server and screen are written and tested without Studio. Different from this text: ten yards stand around the aviary, the kitchen and the treasure are two of them, its openings are 16 wide, the staff doors are at the side, and the ticket booth is called ZooBooth. New pieces are ZooWall, ZooWallHalf, ZooStaffDoor, ZooTrack and HabitatSign.
+**State:** rules, map, server and screen are written and tested without Studio. Different from this text: ten yards stand around the aviary, the kitchen and the treasure are two of them, its openings are 16 wide, the staff doors are at the side, and the ticket booth is called ZooBooth. New pieces are ZooWall, ZooWallHalf, ZooStaffDoor, ZooTrack and HabitatSign. **Models:** all 32 are built and rated. Three sizes changed in scripts/blender/zoo/solids.py and reach the game with `python scripts/open_pieces.py`: the lookout is 33 high so that people fit under its roof, the tyre hangs on 12 studs of rope, and the lever is measured without its arm. The arm the tyre hangs on ends 9 in front of the middle of the hut, so Zoo.Tyre.v should be 22 instead of 17.
 
 **The feeling:** the visitors are gone, the animals are awake, and every one of them has an opinion about you. Nothing behind a gate is dangerous. What hunts you is outside.
 
