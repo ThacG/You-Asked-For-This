@@ -79,7 +79,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 			end
 			table.insert(minds, born(name, at.x, at.z, seed + i * 31))
 		end
-		local result = { hits = 0, attacks = 0, early = math.huge, close = 0, stuck = 0, first = nil :: number?, moved = 0, capsule = math.huge, slowest = 0, freed = 0 }
+		local result = { hits = 0, attacks = 0, early = math.huge, close = 0, stuck = 0, first = nil :: number?, moved = 0, capsule = math.huge, slowest = 0, freed = 0, wedged = 0, bodies = 0 }
 		local strikes, safeAt, energy, thinkAt = {}, 0, 1, 0
 		local pastUntil = 0 -- who gets hit in a dead end runs past it, instead of staying in the corner
 		local way, step = {}, 1
@@ -248,6 +248,10 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 				-- Between gravestones it also cuts corners while it chases, which the limit below leaves room for
 				if not (row.walls or row.under) and mind.mode ~= "Air" and mind.mode ~= "Windup" and not still and not Grid.open(place.floor, mind.x, mind.z) then
 					result.stuck += 1
+					mind.wedged = (mind.wedged or 0) + DT
+					result.wedged = math.max(result.wedged, mind.wedged)
+				else
+					mind.wedged = 0
 				end
 				if mind.mode ~= "Gone" then
 					result.capsule = math.min(result.capsule, Brain.away(mind, { x = 0, z = 0 }))
@@ -284,6 +288,7 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 				end
 			end
 		end
+		result.bodies = #minds
 		return result
 	end
 
@@ -298,19 +303,22 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 		local ways = if size then { "careless", "clever" } elseif part == "endless" then { "careless", "endless" } elseif part then { "careless", "clever", "deep" } else { "careless", "clever", "deep", "endless" }
 		for _, how in ways do
 			local hits, attacks, first, met, capsule, stuck, moved, early, slowest = 0, 0, 0, 0, math.huge, 0, 0, math.huge, 0
+			local wedged, bodies = 0, 0
 			-- The pirate's cannon hits by luck, clever or not. Eight rounds say nothing about it: over 40 he is as easy to beat big as usual.
 		local rounds = if size then (if name == "Pirate" then 40 else count or 8) elseif Layout.Hunt then 120 else 10 -- open maps differ more from each other
 			for seed = 1, rounds do
 				local one = play(name, seed, how == "clever", if how == "deep" then 3 elseif how == "endless" then 25 else 1)
 				hits, attacks, stuck, moved = hits + one.hits, attacks + one.attacks, stuck + one.stuck, moved + one.moved
 				capsule, early, slowest = math.min(capsule, one.capsule), math.min(early, one.early), math.max(slowest, one.slowest)
+				wedged, bodies = math.max(wedged, one.wedged), bodies + one.bodies
 				if one.first then
 					first, met = first + one.first, met + 1
 				end
 			end
 			sum[how] = hits / rounds
 			table.insert(notes, `{name} {how}: {math.round(hits / rounds * 10) / 10} hits, {math.round(attacks / rounds * 10) / 10} attacks, met after {if met > 0 then math.round(first / met) else "-"} s in {met} of {rounds}, slowest {math.round(slowest * 1000)} ms`)
-			check(`{name} {how}: never stuck in a wall, {stuck}`, stuck < rounds * 12) -- a corner it cuts for a moment is fine
+			-- A corner it cuts for a moment is fine, and several bodies cut more corners. What counts is that nobody stays in there
+			check(`{name} {how}: never stuck in a wall, {stuck} of {bodies} bodies, {math.round(wedged * 10) / 10} s at most`, stuck < bodies * 12 and wedged < 3)
 			check(`{name} {how}: stays away from the capsule, {math.round(capsule)}`, capsule >= (if Layout.Hunt then 10 else 11))
 			check(`{name} {how}: is always announced, {early}`, early >= 0.35)
 			check(`{name}: still while somebody looks, {moved}`, moved == 0)

@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 23 | 8.5 | 23 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
-| [Models](#models) | 1158 | 8.2 | 914 | 0 | 0 |
+| [Models](#models) | 1202 | 8.2 | 958 | 0 | 0 |
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
@@ -491,6 +491,20 @@ Average 8.4 · [picture](../assets/previews/sheets/Museum.jpg)
 | **9** | Marble Bust |
 | **9.1** | Rex Skeleton |
 
+### Underwater
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **8.2** | Kelp Block, Coral Fan, Giant Clam, Bubble Vent, Flipper L, Flipper R |
+| **8.3** | Lid, Reef Shelf, Sea Turtle |
+| **8.4** | Sea Dome, Diver Lamp, Temple Column, Coral Arch |
+| **8.5** | Ship Stern, Anchor, Coral Tubes, Sea Rock, Find Whale |
+| **8.6** | Treasure Crate, Temple Gate, Whale Bones |
+| **8.8** | Diving Bell |
+| **9** | Sunken Ship |
+
 ### StationHall
 
 Average 8.4
@@ -587,11 +601,11 @@ Average 8.6
 | ---: | --- |
 | **8.2** | Plant Pot, Cardboard Crowd |
 | **8.3** | Desk Tape, Desk Lamp |
-| **8.4** | Front Desk, Book Row, Book Row High, Tape Roll, Mug Stand, Flag, Painted Ring, Floor Arrow, Door Flap, Banner, Lantern String |
-| **8.5** | Boss Door, Carpet, Wall Lamp, Ruler, Awning, Hanging Lamp, Painted Trees, Desk Books |
-| **8.6** | Bell, Bell Dome, Jump Board, Wind Up Dinosaur Wheel Front, Wind Up Dinosaur Wheel Back, Wind Up Dinosaur Jaw, Floor Star, Pencil Rest, Desk Pencil, Desk Mug |
-| **8.7** | Computer, Wall Clock, Rope Post, Shelf Blue, Shelf Green, Shelf Purple, Checkout, Mug, Wind Up Dinosaur, Wind Up Dinosaur Key, Crate Middle, Crate Side, Locker |
-| **8.8** | Home Pad, Lantern |
+| **8.4** | Front Desk, Book Row, Book Row High, Tape Roll, Mug Stand, Flag, Painted Ring, Floor Arrow, Door Flap, Banner, Lantern String, Floor Reception, Floor Capsule, Door Top |
+| **8.5** | Boss Door, Carpet, Wall Lamp, Ruler, Awning, Hanging Lamp, Painted Trees, Desk Books, Wall Yard, Wall Capsule, Floor Toys, Floor Yard, Divider A, Divider B, Box End Left, Box End Right, Office Window, Office Window Side |
+| **8.6** | Bell, Bell Dome, Jump Board, Wind Up Dinosaur Wheel Front, Wind Up Dinosaur Wheel Back, Wind Up Dinosaur Jaw, Floor Star, Pencil Rest, Desk Pencil, Desk Mug, Wall Books, Wall Shop, Box Front, Box Top |
+| **8.7** | Computer, Wall Clock, Rope Post, Shelf Blue, Shelf Green, Shelf Purple, Checkout, Mug, Wind Up Dinosaur, Wind Up Dinosaur Key, Crate Middle, Crate Side, Locker, Wall Toys, Floor Books, Floor Shop |
+| **8.8** | Home Pad, Lantern, Wall Reception |
 | **9** | Lunch Capsule |
 
 ### Desert
