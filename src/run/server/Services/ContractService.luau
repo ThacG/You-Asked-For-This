@@ -765,7 +765,8 @@ function ContractService.Load(newSheet: any)
 	local beast = sheet.monster
 	local tall = workspace:GetAttribute("DevGiant") ~= nil
 		or beast ~= nil and (beast.form == "Outside" or Sizes.power((Fit.Rows.Monsters[beast.id] or {} :: any).power or 2, beast.size) >= 4)
-	map = (require :: any)(builder).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery"), finds = if extra then nil else FindService.Roll(sheet), flat = tall, land = extra and extra.land }, sheet.spec.location)
+	local own = if extra then Extras.call("Run", "Build", CapsuleService.Threshold, sheet) else nil -- a place of their own, as Maps/Supermarket returns one
+	map = if type(own) == "table" and own.folder and own.place and own.loot and own.objective then own else (require :: any)(builder).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery"), finds = if extra then nil else FindService.Roll(sheet), flat = tall, land = extra and extra.land }, sheet.spec.location)
 	if not map.seconds and sheet.spec.target ~= "Duck" then -- the first shop only has birds
 		sheet.spec = table.clone(sheet.spec)
 		sheet.spec.target = "Chicken"
@@ -979,6 +980,10 @@ function ContractService.Open(now: number)
 	Guard.run("Start GiantService", GiantService.Open, now)
 	Guard.run("Start ProblemService", ProblemService.Open, now)
 	Extras.call("Run", "Open", now, round.deadline)
+	if sheet.extra and sheet.extra.free then -- nothing has to be done, so LEAVE works from the start
+		Contract.step(round, now, "catch", true)
+		delivered = true
+	end
 	talkAt, rolledAt = now + 4, now
 	table.clear(hitAt)
 	if has("LowGravity") then
@@ -1245,7 +1250,11 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	end
 	Guard.run("Strike", StrikeService.Step, now)
 	Guard.run("Curse", CurseService.Step, now)
-	local result = Contract.watch(round, now, count(crew))
+	local counted = count(crew)
+	if counted.alive == 0 and sheet.extra and sheet.extra.free then -- they wake up in the capsule
+		return nil
+	end
+	local result = Contract.watch(round, now, counted)
 	return if result == "search" or result == "returning" then nil else result
 end
 

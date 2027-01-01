@@ -31,10 +31,14 @@ For whoever adds a target, a monster, a problem or a place, person or agent. One
 ServerScriptService.Extras may hold modules called `Talk`, `Run` and `Lobby`. They lie outside Git, [extras.py](../scripts/publish/extras.py) packs them, and the game builds, runs and passes its tests without them.
 
 - The game calls them through [Extras.luau](../src/common/server/Extras.luau). A missing module, a missing function or an error in one changes nothing.
-- Hooks of `Run`: Start, Arrive, Depart, Read, Swap, Phase, Kind, Map, Load, Open, Struck, Step, Close, Unload. Hooks of `Lobby`: Start, Arrive, Depart, Step, Page, Leaves, Sold, Launch, Room.
+- Hooks of `Run`: Start, Arrive, Depart, Read, Swap, Phase, Kind, Build, Map, Load, Open, Struck, Step, Close, Unload. Hooks of `Lobby`: Start, Arrive, Depart, Step, Page, Leaves, Sold, Launch, Room.
 - Things and rewards of their own get kinds that begin with `X_`, see [Rows.luau](../src/common/shared/Rows.luau). They never stand in one of our lists, so nothing can roll or sell them by accident.
 - Clients only draw what the server sends at that moment: [Notes.luau](../src/common/server/Notes.luau) for a line, a paper or a sound, and attributes and tags on models.
-- Tests: `extras` uses made-up modules. Modules that bring a tests folder are tested as `extras-<name>`.
+- `Build` may return a map of its own, as [Supermarket.luau](../src/run/server/Maps/Supermarket.luau) does. `Phase` is called with `leaving` before the map is built. If it returns true, the trip may be longer: it can move `run.endsAt`, and the clock of the contract only starts when the doors open.
+- A sheet with `extra.free` has nothing to do in it: no clock, LEAVE works from the start, and nobody can lose anything. With `extra.idle` as well it counts as no contract.
+- `Notes.reel` plays a short film on the devices of some players, as data that the server sends at that moment. Its fields are in [Reel.luau](../src/common/shared/Reel.luau). Everybody can skip it. In Studio the attribute `CinematicAt` on the player freezes it at one second.
+- The tags `OwnDoor` (a door that only some players see open) and `Figure` (somebody with a body of their own) are explained in Notes.luau. `MemoNote` on a player is a line by hand on their memo.
+- Tests: `reel` checks the rules of films, `extras` uses made-up modules. Modules that bring a tests folder are tested as `extras-<name>`.
 
 ## Traps found the hard way
 

@@ -118,7 +118,7 @@ local function load(which: any): any
 		end
 		local environment: { [string]: any } = {
 			script = node(path), require = load, Random = Random, task = task, game = game, workspace = {}, warn = print,
-			Vector3 = roblox.Vector3, Vector2 = roblox.Vector2, Color3 = roblox.Color3, CFrame = roblox.CFrame, UDim2 = roblox.UDim2, UDim = roblox.UDim, Font = roblox.Font, Enum = roblox.Enum,
+			Vector3 = roblox.Vector3, Vector2 = roblox.Vector2, Color3 = roblox.Color3, CFrame = roblox.CFrame, UDim2 = roblox.UDim2, UDim = roblox.UDim, Font = roblox.Font, ColorSequence = roblox.ColorSequence, NumberSequence = roblox.NumberSequence, NumberRange = roblox.NumberRange, Enum = roblox.Enum,
 		}
 		for key, value in stage or {} do
 			environment[key] = value
@@ -999,6 +999,9 @@ later("timecard", function(test) -- the time clock: its rules, then on the prete
 end)
 later("progression", function(test) -- levels, index, numbers, awards and the contract of the day
 	return test(node(RUN), node("src/common"))
+end)
+later("reel", function(test) -- short films as data, with made-up ones
+	return test(theatre)
 end)
 later("extras", function(test) -- optional modules: with pretend ones, and without any
 	return test(theatre, node(RUN), node(SERVER), node("src/common"))

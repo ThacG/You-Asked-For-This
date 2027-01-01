@@ -2,6 +2,7 @@
 -- Draws what the server sends at the moment it is needed, see Common.Notes on the server: lines somebody says, sheets to read, sounds, and
 -- things that fly past the window. It knows no words of its own beyond its buttons. Runs and the lobby both use it.
 local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
@@ -158,6 +159,38 @@ local function hum(part: Instance)
 	humming[part] = { voice, player }
 end
 
+-- Doors that stand open for some players only -----------------------------------------------------------------------------------------------
+-- Every device turns its own copy. The server's stays shut, and so does everybody else's.
+local hinged: { [Instance]: RBXScriptConnection } = {}
+
+local function unhinge(door: Instance) -- also when it is too far away to be there
+	if hinged[door] then
+		hinged[door]:Disconnect()
+		hinged[door] = nil
+	end
+end
+
+local function hinge(door: Instance)
+	local key, me = door:GetAttribute("Key"), Players.LocalPlayer
+	if type(key) ~= "string" or not door:IsA("PVInstance") or not me or hinged[door] then
+		return
+	end
+	local shut, open = door:GetPivot(), false
+	local function look()
+		if (me:GetAttribute(key) ~= nil) ~= open and door.Parent then
+			open = not open
+			door:PivotTo(if open then shut * CFrame.Angles(0, math.rad((door:GetAttribute("Swing") or 100) :: number), 0) else shut)
+			for _, item in door:GetDescendants() do -- nobody knocks at an open door
+				if item:IsA("ProximityPrompt") then
+					item.Enabled = not open
+				end
+			end
+		end
+	end
+	hinged[door] = me:GetAttributeChangedSignal(key):Connect(look)
+	look()
+end
+
 -- What flies past ---------------------------------------------------------------------------------------------------------------------------
 local function pass(note: any)
 	local from, to = note.from, note.to
@@ -226,6 +259,11 @@ function NoteController.Start()
 	CollectionService:GetInstanceRemovedSignal("Humming"):Connect(quiet)
 	for _, part in CollectionService:GetTagged("Humming") do
 		hum(part)
+	end
+	CollectionService:GetInstanceAddedSignal("OwnDoor"):Connect(hinge)
+	CollectionService:GetInstanceRemovedSignal("OwnDoor"):Connect(unhinge)
+	for _, door in CollectionService:GetTagged("OwnDoor") do
+		hinge(door)
 	end
 	local line, paper = speech(), sheets()
 	local acts: { [string]: (any) -> () } = {

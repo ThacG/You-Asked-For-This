@@ -85,6 +85,12 @@ local function crew(): { Player }
 	return list
 end
 
+-- A contract of the Extras in which nothing has to be done: no clock, nobody loses anything, and everybody may leave at any time.
+local function free(): boolean
+	local sheet = run and run.sheet :: any
+	return sheet ~= nil and sheet.extra ~= nil and sheet.extra.free == true
+end
+
 local function save(status: string, waitUntil: number?)
 	local now = clock()
 	local current = run :: Run.Run
@@ -136,7 +142,7 @@ local function down(player: Player)
 	local seen = ContractService.LastSeen(player.UserId)
 	Guard.run("CarryDown", CarryService.PutDown, player)
 	if ContractService.IsOpen() then
-		if seen and not seen.inside then
+		if seen and not seen.inside and not free() then
 			Guard.run("Lose", StorageService.Lose, player.UserId, seen.at)
 		end
 		if ContractService.Rescues() and seen then
@@ -256,7 +262,7 @@ function RunDirector.Depart(player: Player)
 	end
 	local before = current.phase
 	local seen = ContractService.LastSeen(player.UserId)
-	if ContractService.IsOpen() and seen and not seen.inside then
+	if ContractService.IsOpen() and seen and not seen.inside and not free() then
 		StorageService.Lose(player.UserId, seen.at)
 	end
 	if not Run.leave(current, player.UserId, clock(), coming(current, player)) then
@@ -325,6 +331,9 @@ local function publish()
 	end
 	if current.phase == "Contract" and ContractService.IsOpen() then
 		ends, soon = ContractService.EndsAt()
+		if free() and not soon then
+			ends = nil
+		end
 	end
 	if holdUntil and ends and ends < clock() then
 		ends = nil -- the clock has nothing to count
@@ -424,9 +433,11 @@ local function gather(player: Player, wiped: boolean)
 	if not root then
 		task.spawn(wake, player)
 	elseif not CapsuleService.Contains(root.Position) then
-		StorageService.Lose(player.UserId, root.CFrame)
+		if not free() then
+			StorageService.Lose(player.UserId, root.CFrame)
+			StateService.Tell(player, "LeftOutside")
+		end
 		sit(player)
-		StateService.Tell(player, "LeftOutside")
 	end
 end
 
@@ -472,7 +483,9 @@ local function close(result: string)
 	Guard.run("Count", function()
 		local here = Run.here(current)
 		Tally.shut()
-		Tally.contract(here, Tally.plain(current.sheet), result == "won")
+		if not (free() and (current.sheet :: any).extra.idle) then -- idle: it is no work, so it counts for nobody
+			Tally.contract(here, Tally.plain(current.sheet), result == "won")
+		end
 		report(current, result)
 		if current.daily and Daily.open(current.daily, clock()) then -- played to its end. A win keeps at least a second on the clock.
 			for _, id in here do
@@ -572,6 +585,10 @@ local function step()
 	local current, now = run :: Run.Run, clock()
 	local event = Run.tick(current, now)
 	if event == "travel" then
+		if Extras.call("Run", "Phase", "leaving", current) == true then -- they show something on the way, and may move current.endsAt. The contract's clock starts later
+			publish()
+			task.wait(0.1) -- it has to be out before the map takes all of the server's time
+		end
 		Guard.wait("Save", saveHere)
 		build(current.sheet)
 		if current.depth == 1 then

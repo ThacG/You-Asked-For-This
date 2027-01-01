@@ -465,7 +465,8 @@ function MoodController.Start()
 	end
 	State.on({ "Target" }, function()
 		local target = State.get("Target")
-		if shop and not closedAt and target and target ~= "Loose" then
+		local sheet = State.list("Sheet")
+		if shop and not closedAt and target and target ~= "Loose" and not (sheet and sheet.extra and sheet.extra.free) then -- where nothing has to be done, nothing closes
 			close()
 		end
 	end)

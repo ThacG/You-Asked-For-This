@@ -51,7 +51,7 @@ function MemoController.Start()
 			me:SetAttribute("IndexNew", true)
 		end
 		Kit.open("Memo")
-		view.draw({ name = me.DisplayName, xp = now.xp, news = news })
+		view.draw({ name = me.DisplayName, xp = now.xp, news = news, note = me:GetAttribute("MemoNote") :: string? })
 		me:SetAttribute("MemoDue", nil)
 		Career.call("Seen", shown)
 	end)

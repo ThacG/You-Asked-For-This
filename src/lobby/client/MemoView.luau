@@ -24,7 +24,7 @@ local WORDS = OfficeText.Memo
 local ACROSS, DOWN, SIDE = 5, 3, 72
 
 export type News = { xp: number, money: number, entries: { string }, items: { string }, awards: { string }, daily: { streak: number, money: number, xp: number }? } -- xp: what they had before
-export type State = { name: string, xp: number, news: News }
+export type State = { name: string, xp: number, news: News, note: string? } -- note: written at the foot by hand. RichText
 export type View = { panel: Frame, show: (boolean) -> (), draw: (State) -> () }
 type Thing = { words: string, draw: (Instance) -> () }
 
@@ -109,6 +109,9 @@ function MemoView.new(gui: ScreenGui, act: { close: () -> (), sound: (string) ->
 	local coins = Icons.paper(panel, "Coins", UDim2.fromOffset(76, 378), 74)
 	local money = Kit.text(panel, "", 122, 350, 204, 56, 38, CUT.Pine, LEFT, Kit.COMIC)
 
+	local hand = Kit.text(panel, "", 34, 408, 292, 26, 20, CUT.Ink, CENTER, Kit.HAND)
+	hand.RichText = true
+
 	-- What is new
 	Kit.piece(panel, "Paper", 358, 78, 402, 284, Kit.WHITE, 0.3, 0, 5)
 	local head = Kit.marker(panel, "", 376, 86, 220, 34, 22, CUT.Leaf)
@@ -154,6 +157,7 @@ function MemoView.new(gui: ScreenGui, act: { close: () -> (), sound: (string) ->
 			local steps = (now.level + now.stars) - (before.level + before.stars)
 			local higher = now.rank > before.rank
 			name.Text, name.TextSize = state.name, Kit.size(state.name, 236, 28)
+			hand.Text = state.note or ""
 			level.Text = tostring(now.level)
 			up.Text = if higher then WORDS.Promoted elseif steps > 0 then WORDS.Up else `+{plain(state.xp - news.xp)} XP`
 			up.TextSize = Kit.size(up.Text, 160, 25)
