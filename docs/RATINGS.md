@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 366 | 4 | 1 |
+| [Sounds](#sounds) | 376 | 8.2 | 367 | 4 | 1 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 171 | 9.0 | 171 | 0 | 0 |
 
@@ -866,13 +866,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **4.8** | Room School | Astra: randomise creaks, introduce fluorescent ballast buzz | Astra |
 | **5.8** | Snow Roll | Astra: build accelerating snowy compression and growing mass | Astra |
 | **6.6** | Robot Roll | Astra: isolate electric whine and rubber contact | Astra |
-| **7.4** | Problem Lava | Astra: add sharper intermittent steam escapes | Astra |
 | **7.5** | Passage Whoosh | Astra: add loose stone debris | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
 | **7.8** | Room Circus | Astra: distinguish canvas snaps from wooden clattering | Astra |
 | **–** | Mirror Turn | nobody has judged it yet | computer |
 
-<details><summary>366 sounds that are good enough</summary>
+<details><summary>367 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -918,6 +917,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Pig Squeal | Astra: convincing frightened escalation | Astra |
 | **8** | Pin In | Astra: crisp penetration and firm stop | Astra |
 | **8** | Problem Gust | Astra: powerful swelling gust | Astra |
+| **8** | Problem Lava | Astra: convincing heat and viscosity | Astra |
 | **8** | Quiz Question | Astra: immediately readable sequence | Astra |
 | **8** | Rabbit Squeak | Astra: lively upward pitch break | Astra |
 | **8** | Robot Charge | Astra: layered mechanical acceleration | Astra |
