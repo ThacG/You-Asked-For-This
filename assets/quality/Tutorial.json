@@ -1614,6 +1614,21 @@
       "the worn spots come back every 26 studs"
      ],
      "stamp": "52830f6354fe"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the worn spots come back every 26 studs"
+     ],
+     "stamp": "c0893fea9520"
     }
    ]
   },
@@ -1643,6 +1658,21 @@
       "five boards take turns"
      ],
      "stamp": "104c15520f9f"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "five boards take turns"
+     ],
+     "stamp": "47bb6f7ad73e"
     }
    ]
   },
@@ -1672,6 +1702,21 @@
       "four tiles take turns"
      ],
      "stamp": "f10f5cc20b86"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "white arrows stand out only weakly on the pale tiles"
+     ],
+     "stamp": "fb68b24d52fb"
     }
    ]
   },
@@ -1701,6 +1746,21 @@
       "plain, as in the picture"
      ],
      "stamp": "b2dfc56016b4"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain, as in the picture"
+     ],
+     "stamp": "3e99c4cded2c"
     }
    ]
   },
@@ -1730,6 +1790,21 @@
       "plain, as in the picture"
      ],
      "stamp": "9fe6f1644c8f"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain, as in the picture"
+     ],
+     "stamp": "f0dbeab739d6"
     }
    ]
   },
@@ -1759,6 +1834,21 @@
       "the worn spots come back every 26 studs"
      ],
      "stamp": "0b844ce2b1ed"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the worn spots come back every 26 studs"
+     ],
+     "stamp": "c5ddd351cd12"
     }
    ]
   },
