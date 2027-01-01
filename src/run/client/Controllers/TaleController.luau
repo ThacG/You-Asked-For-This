@@ -57,7 +57,7 @@ end
 
 function looks.Flag(mark)
 	local at = CFrame.new(mark.Position)
-	local made = if Props.stand(mark, "RaceFlag_Pole", at) then Props.stand(mark, "RaceFlag_Cloth", at) else nil
+	local made = if Props.stand(mark, "RaceFlagPole", at) then Props.stand(mark, "RaceFlagCloth", at) else nil
 	if not made then
 		piece(mark, Vector3.new(0.5, 2.4, 2.4), at * CFrame.new(0, 0.25, 0) * CFrame.Angles(0, 0, math.pi / 2), INK, Enum.PartType.Cylinder)
 		piece(mark, Vector3.new(0.3, 7, 0.3), at * CFrame.new(0, 3.5, 0), Color3.fromHex("F1ECE0"))

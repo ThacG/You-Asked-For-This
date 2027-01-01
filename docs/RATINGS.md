@@ -18,9 +18,9 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 28 | 8.5 | 28 | 0 | 0 |
-| [Characters](#characters) | 107 | 8.3 | 107 | 0 | 0 |
+| [Characters](#characters) | 108 | 8.3 | 108 | 0 | 0 |
 | [Models](#models) | 1372 | 8.2 | 1128 | 0 | 0 |
-| [Screens](#screens) | 30 | 8.8 | 30 | 0 | 0 |
+| [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 376 | 8.1 | 285 | 8 | 65 |
@@ -98,6 +98,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8** | Pirate | full of detail | first look |
 | **8** | Robot | good parts, the sad screen | first look |
 | **8** | Skeleton | good bones and face | first look |
+| **8** | Snow Drift | No picture of its own, judged as the white beach it makes | gate |
 | **8** | Snowball | No picture of its own, judged beside the perfect snowball of the arctic. The thumb mark has a ragged edge | gate |
 | **8** | Spider | scary and funny in its shoes | first look |
 | **8** | Statue | looks like stone, the bird on the hat | first look |
@@ -785,8 +786,10 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **8** | Crew Up | clear and funny, in the old green frame. Drawn before the new screens. | first look |
+| **8.4** | Bothers | On a phone the call lies over the pockets | gate |
 | **8.4** | Gift Page | the left page is empty below a single result | gate |
 | **8.4** | Watch | Tried with stand-ins only, not with two real players, a real phone or a real controller | gate |
+| **8.5** | Treasure Map | On a very low window a notice covers the top edge for a few seconds | gate |
 | **8.6** | Invite | touches the top edge on a flat window, controller only checked in code | gate |
 | **8.6** | Party | tabs without the small line below the word, controller only checked in code | gate |
 | **8.6** | Time Clock | tried with a simulated phone, not with a finger on a real one; shares the base picture of the staff file | gate |

@@ -3194,6 +3194,50 @@
      "stamp": "c0ca0b522eb9"
     }
    ]
+  },
+  "SnowDrift": {
+   "class": "small",
+   "picture": "Concept_Items_Arctic.png",
+   "box": [
+    0.0391,
+    0.0875,
+    0.2859,
+    0.4389
+   ],
+   "turn": 10,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "No picture of its own, judged as the white beach it makes"
+     ],
+     "stamp": "122720bbb129"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "No picture of its own, judged as the white beach it makes"
+     ],
+     "stamp": "122720bbb129"
+    }
+   ]
   }
  }
 }

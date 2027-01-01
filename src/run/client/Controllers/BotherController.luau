@@ -17,6 +17,7 @@ local Quiz = require(Run:WaitForChild("Quiz"))
 local RunConfig = require(Run:WaitForChild("RunConfig"))
 local RunText = require(Run:WaitForChild("RunText"))
 local Sfx = require(Client:WaitForChild("Sfx"))
+local SnowCover = require(Client:WaitForChild("SnowCover"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
 
@@ -61,30 +62,7 @@ local function clear()
 end
 
 -- Snow ---------------------------------------------------------------------------------------------------------------------------------
-local cover: Part?, flakes: ParticleEmitter?, paths: { [string]: Part } = nil, nil, {}
-
-local function trod(folder: Instance, on: Instance, feet: number)
-	local seen: { [string]: boolean } = {}
-	local turn = folder:GetAttribute("Turn") :: CFrame?
-	for key in string.gmatch(tostring(folder:GetAttribute("Trod") or ""), "[^;]+") do
-		seen[key] = true
-		if not paths[key] and turn then
-			local x, z = key:match("(%-?%d+),(%-?%d+)")
-			local cell = Bothers.Snow.cell
-			local long = (tonumber(z) :: number + 0.5) * cell
-			if x and long < 380 then -- the ground plan. Further up the slower steps say where it is deep
-				local at = turn * CFrame.new(-((tonumber(x) :: number) + 0.5) * cell, 0, long)
-				paths[key] = part("Path", Vector3.new(0.06, cell * 1.25, cell * 1.25), CFrame.new(at.X, feet + 0.34, at.Z) * CFrame.Angles(0, 0, math.pi / 2), Color3.fromHex("B9CBDD"), on, Enum.PartType.Cylinder)
-			end
-		end
-	end
-	for key, patch in paths do
-		if not seen[key] then
-			patch:Destroy()
-			paths[key] = nil
-		end
-	end
-end
+local flakes: ParticleEmitter? = nil
 
 local function snow(folder: Instance, on: Instance)
 	local body, camera = root(me), workspace.CurrentCamera
@@ -93,30 +71,20 @@ local function snow(folder: Instance, on: Instance)
 		return
 	end
 	local humanoid = me.Character and me.Character:FindFirstChildOfClass("Humanoid")
-	local door = folder:GetAttribute("Turn") :: CFrame?
 	if not flakes then
 		local box = part("Flakes", Vector3.new(50, 1, 50), CFrame.new(), WHITE, on)
 		box.Transparency = 1
 		local new = Instance.new("ParticleEmitter")
-		new.Texture, new.Color, new.LightInfluence = "rbxasset://textures/particles/sparkles_main.dds", ColorSequence.new(WHITE), 0.3
-		new.Size, new.Lifetime, new.Speed, new.EmissionDirection = NumberSequence.new(0.28), NumberRange.new(4, 6), NumberRange.new(3, 5), Enum.NormalId.Bottom
+		new.Texture, new.Color, new.LightInfluence = "rbxasset://textures/particles/smoke_main.dds", ColorSequence.new(WHITE), 0.3
+		new.Size, new.Lifetime, new.Speed, new.EmissionDirection = NumberSequence.new(0.34), NumberRange.new(4, 6), NumberRange.new(3, 5), Enum.NormalId.Bottom
 		new.SpreadAngle, new.Drag, new.Parent = Vector2.new(25, 25), 0.2, box
 		flakes = new
 	end
 	local lines = flakes :: ParticleEmitter
 	lines.Rate = (40 + deep * 12) * Obey.look().particles * (if Ui.calm() then 0.4 else 1);
 	(lines.Parent :: BasePart).CFrame = CFrame.new(camera.CFrame.Position + Vector3.yAxis * 9)
-	if door and humanoid then -- a white floor round you, one sheet, as deep as it is
-		local feet = body.Position.Y - body.Size.Y / 2 - humanoid.HipHeight
-		if humanoid.FloorMaterial ~= Enum.Material.Air or not cover then
-			if not cover then
-				cover = part("Snow", Vector3.new(0.1, 240, 240), CFrame.new(), WHITE, on, Enum.PartType.Cylinder)
-			end
-			local sheet = cover :: Part
-			sheet.Transparency = math.max(0.25, 0.75 - deep * 0.08)
-			sheet.CFrame = CFrame.new(body.Position.X, feet + 0.06 + deep * 0.03, body.Position.Z) * CFrame.Angles(0, 0, math.pi / 2)
-			trod(folder, on, feet)
-		end
+	if humanoid then
+		SnowCover.step(folder, on, body.Position.Y - body.Size.Y / 2 - humanoid.HipHeight, body.Position)
 	end
 end
 
@@ -160,8 +128,8 @@ end
 local function horn(mark: BasePart, on: Instance)
 	local at = mark.CFrame
 	local foot = at * CFrame.new(0, -3.1, 0)
-	local ready = Props.has("OfficeHorn_Bell") and Props.stand(mark, "OfficeHorn_Pole", foot) ~= nil
-	local real = if ready then Props.make("OfficeHorn_Bell", 1, YELLOW) else nil
+	local ready = Props.has("OfficeHornBell") and Props.stand(mark, "OfficeHornPole", foot) ~= nil
+	local real = if ready then Props.make("OfficeHornBell", 1, YELLOW) else nil
 	for _, one in if real then real.pieces else {} do
 		one.part.Parent = mark
 	end
@@ -420,8 +388,8 @@ function BotherController.Start()
 		if not folder or State.get("Phase") ~= "Contract" or me:GetAttribute("Sheltered") then
 			if stage then
 				clear()
-				cover, flakes = nil, nil
-				table.clear(paths)
+				flakes = nil
+				SnowCover.clear()
 				table.clear(pads)
 				table.clear(rang)
 				table.clear(horns)

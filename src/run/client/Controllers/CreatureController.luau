@@ -23,6 +23,7 @@ local Rigs = require(script.Parent.Parent:WaitForChild("Rigs"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
 local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
 local Sfx = require(script.Parent.Parent:WaitForChild("Sfx"))
+local SnowCover = require(script.Parent.Parent:WaitForChild("SnowCover"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
@@ -595,7 +596,7 @@ local function warn(animal: Animal, feet: CFrame)
 	end
 	if animal.mode == "Windup" then
 		local part = strip :: BasePart
-		part.CFrame = feet * CFrame.new(0, 0.12, LONG / 2 + 3)
+		part.CFrame = feet * CFrame.new(0, 0.12 + SnowCover.rise(), LONG / 2 + 3)
 		part.Transparency = 0.85 - 0.4 * math.min(1, animal.clock - animal.since)
 		part.Parent = art
 	end
@@ -771,7 +772,7 @@ local function runLine(animal: Animal, feet: CFrame)
 		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, false
 		part.Parent, strip = animal.model, part
 	end
-	local high = from.Y + 0.15
+	local high = from.Y + 0.15 + SnowCover.rise()
 	local start = Vector3.new(from.X, high, from.Z)
 	local line = strip :: BasePart
 	line.Size = Vector3.new(2.4, 0.08, flat.Magnitude)

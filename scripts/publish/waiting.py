@@ -7,12 +7,12 @@ import re
 
 # Every place with a set of models of its own, and the name of that set. HELD are the ones that are not finished.
 BOOKS = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel", "Candyland": "Candy", "Volcano": "Volcano", "Underwater": "Underwater", "Moon": "Moon", "Airport": "Airport", "Jungle": "Jungle"}
-HELD: tuple[str, ...] = ("Jungle",)
+HELD: tuple[str, ...] = ()
 PLACES = {p: BOOKS[p] for p in HELD}
-MONSTERS: list[str] = ["Baby", "Elephant", "Troll", "GiantCrab", "Bat", "Nutcracker", "Noob"]
+MONSTERS: list[str] = []
 OBJECTIVES: list[str] = []
-TARGETS: list[str] = ["Trophy", "Turtle", "TreasureMap", "RobotDog"]
-PROBLEMS: list[str] = ["Snow", "Loudspeaker", "Quiz", "Meeting"]  # their horn, phone and buzzer are stand-ins
+TARGETS: list[str] = []
+PROBLEMS: list[str] = []
 
 # The skies of places that wait go with them.
 SKIES = {"Moon": "SkyLunar", "Underwater": "SkySea", "Jungle": "SkyGolden"}

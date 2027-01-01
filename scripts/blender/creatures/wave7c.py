@@ -8,11 +8,13 @@ Usage: BOSSDESK=assets/.local/Creatures bash scripts/blender/boss_desk/make.sh b
 import os
 import sys
 
+import bmesh
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wave7a import *  # noqa: F403
 from wave7a import moss_on, overgrown, look_in  # noqa: E402,F401
 from wave5b import arm, boot, crack  # noqa: E402
-from party import mesh  # noqa: E402
+from party import emit, mesh  # noqa: E402
 
 GOLD = "bus:alloy"
 
@@ -471,6 +473,22 @@ def snowball():
     mass(S.cut(clumps, thumb, k=.05), "snow:plaster", 980, (B((.13, -.68, .64), (.17, .22, .23)), "water:plaster"), lo=(-.8, -.8, 0), hi=(.8, .8, 1.3), fine=60)
 
 
+def snow_drift():
+    """Snow that stays lying: flat, soft at the rim, one of many that overlap. The client lays them out, see SnowCover."""
+    r, n = random.Random(4), 15
+    wide = [1 + .1 * sin(a * 2 * pi / n * 3 + .6) + r.uniform(-.05, .05) for a in range(n)]
+    rings = [(1.3, .56), (2.6, .42), (3.5, .2), (4.15, -.12)]
+    at_ = lambda i, j: Vector((rings[j][0] * wide[i % n] * sin(2 * pi * i / n), -rings[j][0] * wide[i % n] * cos(2 * pi * i / n), rings[j][1] * (1 + .22 * sin(i * 2.1 + j))))
+    bm = bmesh.new()                                                           # shared corners, so that the light runs over it softly
+    top, v = bm.verts.new((.1, .1, .6)), [[bm.verts.new(at_(i, j)) for j in range(len(rings))] for i in range(n)]
+    for i in range(n):
+        a, b = v[i], v[(i + 1) % n]
+        bm.faces.new((top, a[0], b[0]))
+        for j in range(len(rings) - 1):
+            bm.faces.new((a[j], a[j + 1], b[j + 1], b[j]))
+    emit(bm, "snow:plaster", 120)
+
+
 MODELS_C = {
     **part("Trophy", {"Body": trophy, "Eyes": trophy_face}, {"Wing": trophy_ear, "Leg": trophy_leg}),
     **part("Turtle", {"Body": turtle_body, "Head": turtle_head, "Lids": turtle_lids, "Tail": turtle_tail}, {"PawF": lambda s: turtle_paw(s, -1.0), "PawB": lambda s: turtle_paw(s, 1.4)}),
@@ -478,7 +496,7 @@ MODELS_C = {
     **part("Chest", {"Body": chest, "Eyes": chest_eyes, "Lids": chest_lids}, {"Wing": lambda s: hand(s, 1.5, 1.6), "Leg": shoe}),
     **part("RobotDog", {"Body": dog_body, "Head": dog_head, "Tail": dog_key}, {"PawF": lambda s: dog_paw(s, -.85), "PawB": lambda s: dog_paw(s, 1.1)}),
     "WinnerPodium": podium, "RaceBell": race_bell, "RaceFlag_Pole": race_pole, "RaceFlag_Cloth": race_cloth, "TreasureMound": treasure_mound,
-    "OfficeHorn_Pole": horn_pole, "OfficeHorn_Bell": horn_bell, "PhoneHandset": handset, "Snowball": snowball}
+    "OfficeHorn_Pole": horn_pole, "OfficeHorn_Bell": horn_bell, "PhoneHandset": handset, "Snowball": snowball, "SnowDrift": snow_drift}
 
 if __name__ == "__main__":
     build(MODELS_C)
