@@ -26,7 +26,6 @@ OfficeText.Reasons = {
 	NoPage = "This page is missing.",
 	Changed = "The shelf has changed. Have another look.",
 	NotYours = "That is not yours yet.",
-	BagFull = "Three kinds fit into the bag.",
 	NoSuchItem = "The shop does not know this.",
 	Busy = "One moment, please.",
 	Failed = "The register is stuck. Nothing was taken. Please try again.",
@@ -84,7 +83,7 @@ OfficeText.Closed = {
 OfficeText.Ask = { title = "YOU ARE INVITED", line = "%s saved you a seat on %r.", yes = "JOIN", no = "NOT NOW" }
 
 -- The names on the buttons around the edges of the lobby.
-OfficeText.Hud = { Shop = "SHOP", Stuff = "ITEMS", Index = "INDEX", File = "PROFILE", Clock = "TIME CLOCK", Daily = "DAILY", Invite = "INVITE", Ready = "READY!" } :: { [string]: string }
+OfficeText.Hud = { Shop = "SHOP", Stuff = "INVENTORY", Index = "INDEX", File = "PROFILE", Clock = "TIME CLOCK", Daily = "DAILY", Invite = "INVITE", Ready = "READY!" } :: { [string]: string }
 
 -- The time clock: a stamp a day, and parcels for the time played today.
 OfficeText.Clock = {
@@ -157,7 +156,7 @@ OfficeText.Hall = {
 
 -- Everything one owns, and selling it at the buyer.
 OfficeText.Stuff = {
-	Title = "MY STUFF",
+	Title = "MY LOOT",
 	SellTitle = "SELL STUFF",
 	Things = "THINGS",
 	Search = "mug, epic, golden",
@@ -170,7 +169,7 @@ OfficeText.Stuff = {
 	Show = "SHOW IN OFFICE",
 	Hide = "TAKE IT DOWN",
 	Office = "MY OFFICE",
-	Locked = "Locked. Unlock it in MY STUFF first.",
+	Locked = "Locked. Unlock it in MY LOOT first.",
 	Shown = "It stands in your office. Take it down first.",
 	Common = "ALL COMMON",
 	All = "ALL",
@@ -184,6 +183,16 @@ OfficeText.Stuff = {
 	Down = "Back in the box.",
 	Failed = "That did not work. Nothing is lost. Please try again.",
 	Old = "Something old",
+}
+
+-- The two other pages of the inventory: what was bought, and the abilities.
+OfficeText.Kit = {
+	Items = "MY ITEMS", Skills = "ABILITIES", Things = "THINGS", Along = "COMES ALONG ON THE NEXT RUN", Slot = "SLOT %d", Empty = "EMPTY", Level = "LEVEL %d",
+	Filters = { All = "ALL", Supplies = "FOR RUNS", Gear = "GEAR", Looks = "LOOKS" },
+	None = "Nothing like that yet.\nThe staff shop has plenty.", Shop = "TO THE SHOP", Have = "YOU HAVE %d", OneEach = "One is used up each run.", Works = "ALWAYS ON", Out = "ALL USED UP",
+	Put = "TAKE ALONG", Away = "LEAVE AT HOME", Wear = "USE IT", Off = "TAKE OFF", Into = "INTO SLOT %d",
+	NoSkills = "No abilities yet.\nHead office is still testing them on the interns.", SkillText = "Abilities get a slot of their own. They never take one from your loot or your items.",
+	Full = "Both slots are taken. Press the slot it should go into.",
 }
 
 -- The index. Count: what is counted on the right page, by the letter of an entry in Index.

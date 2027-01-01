@@ -402,8 +402,8 @@ function Kit.follow(name: string, set: (boolean) -> ())
 	end)
 end
 
--- The three office screens about yourself. They share their tabs, so one leads to the other.
-Kit.Own = { { id = "Stuff", name = "ITEMS", color = CUT.Sun }, { id = "Index", name = "INDEX", color = CUT.Leaf }, { id = "File", name = "PROFILE", color = CUT.Sky } }
+-- The office screens about yourself. They share their tabs, so one leads to the other.
+Kit.Own = { { id = "Stuff", name = "LOOT", color = CUT.Sun }, { id = "Items", name = "ITEMS", color = CUT.Orange }, { id = "Skills", name = "ABILITIES", color = CUT.Lilac }, { id = "Index", name = "INDEX", color = CUT.Leaf }, { id = "File", name = "PROFILE", color = CUT.Sky } }
 
 -- A size at which these words fit into so many lines of this width. Counted here, since a limit on scaled text would not grow with the screen.
 function Kit.size(words: string, room: number, most: number, lines: number?): number

@@ -64,12 +64,9 @@ end
 function Perks.view(player: Player): { [string]: any }
 	local guest = guests[player]
 	local profile = if guest then guest.profile else Shop.fill(nil)
-	local passes, bag = PassDesk.owned(player), {}
-	for id, on in profile.bag do
-		bag[id] = on and (profile.supplies[id] or 0) > 0
-	end
+	local passes = PassDesk.owned(player)
 	local coins = if guest then guest.coins else 0
-	return { cash = Profile.purse(profile, coins), earned = Profile.earned(profile, coins), owned = profile.owned, supplies = profile.supplies, bag = bag, equipped = Shop.worn(profile, passes), passes = passes, stats = profile.stats, credits = profile.credits, best = profile.best, daily = profile.daily }
+	return { cash = Profile.purse(profile, coins), earned = Profile.earned(profile, coins), owned = profile.owned, supplies = profile.supplies, kit = profile.kit, skills = profile.skills, equipped = Shop.worn(profile, passes), passes = passes, stats = profile.stats, credits = profile.credits, best = profile.best, daily = profile.daily }
 end
 
 -- Their own way up: level, index, bonuses and what is new. See docs/plans/PROGRESSION.md.
@@ -201,6 +198,12 @@ local function apply()
 		end
 		for _, id in Shop.Moments do
 			set(player, "Bag" .. id, if me.pack and (me.pack.items[id] or 0) > 0 then me.pack.items[id] else nil)
+		end
+		for slot = 1, Shop.Fits.Items do -- the item slots on the screen of a run: what it is, and 0 once it is used up
+			local id = guest.profile.kit[tostring(slot)]
+			local left = if id and me.pack then me.pack.items[id] else nil
+			set(player, "Item" .. slot, if left then id else nil)
+			set(player, "ItemLeft" .. slot, left)
 		end
 		set(player, "ProfileReady", guest.loaded or nil)
 		if guest.loaded then

@@ -12,6 +12,8 @@ local Client = script.Parent.Parent
 local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
 local GaitController = require(script.Parent:WaitForChild("GaitController"))
 local Hardware = require(Client:WaitForChild("Hardware"))
+local Icons = require(Client:WaitForChild("Icons"))
+local Shop = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Shop"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Mutations = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Mutations"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
@@ -342,6 +344,8 @@ local MOST = RunConfig.HandSlots + 1 -- with the extra pocket from the shop
 local function pockets(): number
 	return RunConfig.HandSlots + (Players.LocalPlayer:GetAttribute("PerkHands") or 0)
 end
+type Gear = { base: Frame, face: Frame, word: TextLabel, shown: string? }
+local gear: { Gear } -- the two items and the ability, beside the loot
 local hands: Frame, belt: Frame, slots: { Slot }, held: TextLabel, both: Frame, bothName: TextLabel, dropButton: TextButton, bothNote: TextLabel, spreadButton: TextButton, dropTouch: Hardware.Push, pointTouch: Hardware.Push, pointKey: TextButton
 
 local function using(): number
@@ -416,6 +420,52 @@ local function buildBay(i: number): Slot
 	return { bay = bay, frame = frame, arrow = arrow }
 end
 
+-- What was chosen in the inventory. It has bays of its own, so it never costs room for loot.
+local GEAR = 50
+local function buildGear(i: number): Gear
+	local skill = i > Shop.Fits.Items
+	local base = box(hands, 0, TOP + 14, GEAR, GEAR, Hardware.STEEL, if skill then GEAR / 2 else 8)
+	base.Name = if skill then "Ability" else `Item{i}`
+	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, base)
+	local face = box(base, 4, 4, GEAR - 8, GEAR - 8, Color3.fromHex("1C2329"), if skill then GEAR / 2 - 4 else 5)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, face)
+	local word = text(base, if skill then "ABILITY" else `ITEM {i}`, -10, -15, GEAR + 20, 13, 11, Kit.IVORY, CENTER)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, word)
+	return { base = base, face = face, word = word, shown = nil }
+end
+
+local function drawGear()
+	local me, count = Players.LocalPlayer, pockets()
+	for i, one in gear do
+		one.base.Position = UDim2.fromOffset((WIDE - STEP * count) / 2 - 20 - (#gear - i + 1) * (GEAR + 9) + 9, TOP + 14)
+		local id = me:GetAttribute(`Item{i}`)
+		local used = id ~= nil and me:GetAttribute(`ItemLeft{i}`) == 0
+		local key = if id then `{id}{used}` else nil
+		if key ~= one.shown or one.shown == nil and #one.face:GetChildren() < 3 then
+			one.shown = key
+			for _, old in one.face:GetChildren() do
+				if old:IsA("GuiObject") then
+					old:Destroy()
+				end
+			end
+			local item = Shop.get(id)
+			if item then
+				local picture = Icons.goods(one.face, item, UDim2.fromScale(0.5, 0.5), GEAR - 12)
+				for _, part in picture:GetDescendants() do
+					if used and part:IsA("ImageLabel") then
+						part.ImageTransparency = 0.65
+					end
+				end
+				if used then
+					Hardware.icon(one.face, "Tick", UDim2.fromScale(0.5, 0.5), 24, Kit.MINT)
+				end
+			else -- a faint mark, so that an empty one does not look broken
+				box(one.face, GEAR / 2 - 12, GEAR / 2 - 6, 16, 4, Color3.fromHex("3E4851"), 2)
+			end
+		end
+	end
+end
+
 local function buildCarry()
 	hands = group("Hands", WIDE, 208, Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -4))
 	held = text(hands, "", 0, 68, WIDE, 22, 17, Kit.IVORY, CENTER)
@@ -425,6 +475,10 @@ local function buildCarry()
 	slots = {}
 	for i = 1, MOST do
 		slots[i] = buildBay(i)
+	end
+	gear = {}
+	for i = 1, Shop.Fits.Items + 1 do
+		gear[i] = buildGear(i)
 	end
 	-- Both arms full: one plate over all four bays.
 	both = plate(hands, LEFT, TOP + 6, STEP * 4, BAY + 4, Kit.YELLOW)
@@ -474,6 +528,7 @@ local function drawCarry(phase: string)
 		slot.frame.Visible, slot.arrow.Visible = on, on and phase == "Contract"
 		slot.bay.set(if item then item.kind else nil, if item then item.value else nil, if item then ToolController.Caption(item) else nil, if item then item.m else nil)
 	end
+	drawGear()
 	local now = items[slotNow]
 	local loose = now ~= nil and phase == "Contract" and not (me and me.aboard)
 	local key = if keys == Enum.PreferredInput.KeyboardAndMouse then `   {Keys.name("KeyDrop")} drops it, {Keys.name("KeySlot" .. math.max(1, slotNow))} puts it away` elseif keys == Enum.PreferredInput.Gamepad then `   {Keys.sign("PadDrop")} drops it` else "   Tap it to put it away"
@@ -876,7 +931,7 @@ function HudController.Start()
 	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "After", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("AwardsOpen"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
-	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "Glide", "MapOpen", "CanPoint", "Light" } do
+	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "Glide", "MapOpen", "CanPoint", "Light", "Item1", "Item2", "ItemLeft1", "ItemLeft2" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
 	end
 	Keys.follow(draw)

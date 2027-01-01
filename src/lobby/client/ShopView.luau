@@ -23,9 +23,9 @@ local make, CUT = Ui.make, Kit.CUT
 local CENTER = Enum.TextXAlignment.Center
 local ROBUX = utf8.char(0xE002)
 
-export type Seen = { cash: number, owned: { [string]: number }, supplies: { [string]: number }, bag: { [string]: boolean }, equipped: { [string]: string }, passes: { [string]: boolean }, stats: Shop.Stats, [string]: any }
+export type Seen = { cash: number, owned: { [string]: number }, supplies: { [string]: number }, kit: { [string]: string }, equipped: { [string]: string }, passes: { [string]: boolean }, stats: Shop.Stats, [string]: any }
 export type Act = {
-	buy: (id: string, have: number) -> (), wear: (slot: string, id: string | false) -> (), bag: (id: string, on: boolean) -> (),
+	buy: (id: string, have: number) -> (), wear: (slot: string, id: string | false) -> (), items: () -> (), -- to the inventory, where things are taken along
 	pass: (id: string) -> (), close: () -> (),
 	passes: () -> (), -- the page with the passes was opened
 	people: (id: string) -> (), -- the gift page of this pass was opened, or wants its list once more
@@ -114,7 +114,7 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			return "WORN", CUT.Leaf
 		elseif what.section == "Supplies" then
 			local count = now.supplies[id] or 0
-			return if count > 0 then `x{count}  {if now.bag[id] then "PACKED" else "HOME"}` else Kit.money(what.price[1]), if count > 0 then CUT.Leaf else CUT.Sun
+			return if count > 0 then `YOU HAVE {count}` else Kit.money(what.price[1]), if count > 0 then CUT.Leaf else CUT.Sun
 		elseif what.pass then
 			return if mine(what, now) then "YOURS" else "PASS", if mine(what, now) then CUT.Leaf else CUT.Lilac
 		end
@@ -144,11 +144,11 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 	main = Kit.press(panel, "", X + 9, 351, W - 18, 60, CUT.Coral, CUT.White, 27, mainPress, nil, -1)
 	main.key.Name = "Buy"
 	side = Kit.press(panel, "", X + 118, 351, 91, 60, CUT.Leaf, CUT.Ink, 17, function()
-		if seen and not waiting then
-			act.bag(chosen, not seen.bag[chosen])
+		if not waiting then
+			act.items()
 		end
 	end, nil, 1)
-	side.key.Name = "Bag"
+	side.key.Name = "Inventory"
 	present = Kit.press(panel, "", X + 149, 351, 60, 60, CUT.Sun, CUT.Ink, 17, function()
 		if not waiting then
 			openGift()
@@ -216,7 +216,7 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		if what.needs then
 			fact.Text = `{(OfficeText.Stats :: any)[what.needs.stat]}: {(now.stats :: any)[what.needs.stat] or 0} of {what.needs.at}`
 		elseif what.section == "Supplies" then
-			fact.Text = if have > 0 then `At home: {have}` else "One is used up each run."
+			fact.Text = if have > 0 then `In your inventory: {have}` else "One is used up each run."
 		elseif what.levels then
 			fact.Text = if price then `Next: {what.levels[have + 1]}` else `All of it: {what.levels[#what.levels]}`
 		end
@@ -242,7 +242,7 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		main.set((why == nil or why == "PassOnly") and not waiting, words, if why == "PassOnly" then CUT.Plum else CUT.Coral)
 		main.key.TextSize = if section == "Supplies" then 20 elseif large then 27 else 22
 		if section == "Supplies" then
-			side.set(have > 0 and not waiting, if now.bag[what.id] and have > 0 then "IN MY BAG" else "PACK IT", if now.bag[what.id] then CUT.Leaf else CUT.White)
+			side.set(have > 0 and not waiting, "MY ITEMS", if have > 0 then CUT.Leaf else CUT.White)
 		end
 	end
 
@@ -537,7 +537,7 @@ function ShopView.example(gui: ScreenGui, section: string?, id: string?, say: st
 	})
 	local coffee = tostring((Passes.get("CrewCoffee") :: Passes.Pass).number)
 	view.draw({
-		cash = 1240, owned = { Trainers = 2, AlarmClock = 3, GlowMint = 1, Coffee = 1, TrailMint = 1 }, supplies = { Biscuit = 3, EnergyBar = 1 }, bag = { Biscuit = true },
+		cash = 1240, owned = { Trainers = 2, AlarmClock = 3, GlowMint = 1, Coffee = 1, TrailMint = 1 }, supplies = { Biscuit = 3, EnergyBar = 1 }, kit = { ["1"] = "Biscuit" },
 		equipped = { Glow = "GlowMint", Title = "Coffee" }, passes = { NightShift = true }, stats = { depth = 3, contracts = 14, objectives = 9, bestRun = 420, runs = 11, wins = 6 },
 		credits = { [coffee] = 1 },
 	})

@@ -51,8 +51,8 @@ local WISHES: { [string]: (Player, any, any) -> (string?, { [string]: any }?) } 
 		Perks.update(player, profile)
 		return reason
 	end,
-	Bag = function(player, id, on)
-		local reason, profile = Profile.bag(player.UserId, id, on)
+	Item = function(player, slot, id)
+		local reason, profile = Profile.item(player.UserId, slot, id)
 		Perks.update(player, profile)
 		return reason
 	end,

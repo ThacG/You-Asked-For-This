@@ -182,7 +182,7 @@ Text.Diploma = {
 	Next = "WHAT NOW?",
 	Rows = { -- a picture of Icons.paper, and what it is about
 		{ "Coins", "Sell your finds to the raccoon at the stall." },
-		{ "Box", "ITEMS shows all your things and the best of them." },
+		{ "Box", "INVENTORY has your loot and what you take along." },
 		{ "Monster", "INDEX is a book of everything you have found." },
 		{ "Contract", "DAILY is one odd job, new every day." },
 		{ "Clock", "TIME CLOCK has a stamp and parcels for you." },

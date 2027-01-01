@@ -30,7 +30,8 @@ export type Profile = {
 	owned: { [string]: number }, -- level, or 1
 	equipped: { [string]: string }, -- slot -> item
 	supplies: { [string]: number }, -- how many are left at home
-	bag: { [string]: boolean }, -- which supplies come along on the next run
+	kit: { [string]: string }, -- item slot, "1" or "2" -> what comes along on the next run. Chosen in the inventory, never in the shop
+	skills: { [string]: string }, -- ability slot -> ability. There are none yet
 	pack: Pack?, -- what came along on the last run, and what of it is left
 	settings: { [string]: any }, -- only what was changed
 	stats: Stats,
@@ -68,7 +69,7 @@ Shop.Slots = { "Title", "Trail", "Torch", "Mug", "Glow", "Desk", "Wall", "Office
 Shop.Cabin = { "Glow", "Desk", "Wall" } -- slots that dress the capsule for the whole crew
 Shop.Room = { "OfficeWall", "OfficeFloor", "OfficeDesk", "OfficeLamp" } -- slots that dress the own office in the lobby
 Shop.Stack = 9 -- of one kind of supply
-Shop.Kinds = 3 -- different supplies in one bag
+Shop.Fits = { Items = 2, Skills = { 1, 20 } } -- what fits into a run beside the loot: items, and the level at which each ability slot opens
 Shop.Moments = { "Biscuit", "WakeCall", "SpareTool" } -- supplies that wait for their moment, as the attribute "Bag" .. id
 
 -- base: without any help. limit: never better than this. Up or down, whichever way is better.
@@ -262,9 +263,22 @@ function Shop.fill(old: any): Profile
 	now.xp = tonumber(now.xp)
 	now.best = if type(now.best) == "table" and type(now.best.k) == "string" and type(now.best.v) == "number" then now.best else nil
 	now.fresh = if type(now.fresh) == "table" then now.fresh else nil
-	for _, key in { "owned", "equipped", "supplies", "bag", "settings", "stats", "posted", "receipts", "index", "awards", "daily", "tutorial", "clock", "marks" } do
+	for _, key in { "owned", "equipped", "supplies", "settings", "stats", "posted", "receipts", "index", "awards", "daily", "tutorial", "clock", "marks" } do
 		now[key] = if type(now[key]) == "table" then table.clone(now[key]) else {}
 	end
+	if type(now.kit) ~= "table" then -- from before the slots: the first things of their bag
+		now.kit = {}
+		local at = 0
+		for _, item in Shop.List do
+			if item.section == "Supplies" and type(now.bag) == "table" and now.bag[item.id] == true and (now.supplies[item.id] or 0) > 0 and at < Shop.Fits.Items then
+				at += 1
+				now.kit[tostring(at)] = item.id
+			end
+		end
+	else
+		now.kit = table.clone(now.kit)
+	end
+	now.skills = if type(now.skills) == "table" then table.clone(now.skills) else {}
 	for id, row in table.clone(now.index) do
 		if type(row) ~= "table" or type(row[1]) ~= "number" then
 			now.index[id] = nil
@@ -337,16 +351,6 @@ function Shop.refuse(seen: Seen, purse: number, id: any, have: any): string?
 	return nil
 end
 
-function Shop.bagged(profile: Profile): number
-	local count = 0
-	for id, on in profile.bag do
-		if on and (profile.supplies[id] or 0) > 0 then
-			count += 1
-		end
-	end
-	return count
-end
-
 -- Takes the money and gives the thing, both in the same profile, so they are saved together or not at all. Returns why not, or nil.
 function Shop.buy(profile: Profile, purse: number, id: any, have: any): string?
 	local problem = Shop.refuse(profile, purse, id, have)
@@ -354,15 +358,9 @@ function Shop.buy(profile: Profile, purse: number, id: any, have: any): string?
 		return problem
 	end
 	local item = byId[id]
-	local room = Shop.bagged(profile) < Shop.Kinds
 	profile.spent += Shop.next(profile, id) :: number
 	if item.section == "Supplies" then
 		profile.supplies[id] = (profile.supplies[id] or 0) + 1
-		if profile.bag[id] == nil and room then -- packed at once, unless they took it out before
-			profile.bag[id] = true
-		elseif profile.supplies[id] == 1 and not room then
-			profile.bag[id] = nil
-		end
 	else
 		profile.owned[id] = (profile.owned[id] or 0) + 1
 		if item.slot and not profile.equipped[item.slot] then
@@ -372,16 +370,28 @@ function Shop.buy(profile: Profile, purse: number, id: any, have: any): string?
 	return nil
 end
 
-function Shop.setBag(profile: Profile, id: any, on: any): string?
-	local item = Shop.get(id)
-	if not item or item.section ~= "Supplies" or type(on) ~= "boolean" then
+-- Puts an item into a slot for the next run, or false for nothing. What lay there goes home, and an item is never in two slots: it swaps.
+function Shop.setItem(profile: Profile, slot: any, id: any): string?
+	if type(slot) ~= "number" or slot % 1 ~= 0 or slot < 1 or slot > Shop.Fits.Items then
 		return "NoSuchItem"
-	elseif on and (profile.supplies[id] or 0) < 1 then
-		return "NotYours"
-	elseif on and not profile.bag[id] and Shop.bagged(profile) >= Shop.Kinds then
-		return "BagFull"
 	end
-	profile.bag[id] = on
+	local key = tostring(slot)
+	if id == false then
+		profile.kit[key] = nil
+		return nil
+	end
+	local item = Shop.get(id)
+	if not item or item.section ~= "Supplies" or Shop.Waiting[item.id] then
+		return "NoSuchItem"
+	elseif (profile.supplies[item.id] or 0) < 1 then
+		return "NotYours"
+	end
+	for other, there in profile.kit do
+		if there == item.id and other ~= key then
+			profile.kit[other] = profile.kit[key]
+		end
+	end
+	profile.kit[key] = item.id
 	return nil
 end
 
@@ -430,7 +440,7 @@ function Shop.gifted(profile: Profile): { [string]: boolean }
 	return list
 end
 
--- Takes one of each bagged supply along on this run. Asking again for the same run gives the same pack, whatever happened in between.
+-- Takes one of each item in the slots along on this run. Asking again for the same run gives the same pack, whatever happened in between.
 -- Only a pass that is new since then still adds its supply. A supply that comes with a pass is not taken from home.
 function Shop.pack(profile: Profile, runId: string, passes: { [string]: boolean }): Pack
 	local now, gifts = profile.pack, Shop.gifted(profile)
@@ -444,11 +454,10 @@ function Shop.pack(profile: Profile, runId: string, passes: { [string]: boolean 
 	if same then
 		return pack
 	end
-	local kinds = 0
-	for _, item in Shop.List do -- in the order of the list, so it is the same everywhere
-		local left = profile.supplies[item.id] or 0
-		if item.section == "Supplies" and profile.bag[item.id] and left > 0 and kinds < Shop.Kinds and not Shop.Waiting[item.id] and not pack.items[item.id] then
-			kinds += 1
+	for slot = 1, Shop.Fits.Items do
+		local item = Shop.get(profile.kit[tostring(slot)])
+		local left = if item then profile.supplies[item.id] or 0 else 0
+		if item and item.section == "Supplies" and left > 0 and not Shop.Waiting[item.id] and not pack.items[item.id] then
 			pack.items[item.id] = 1
 			profile.supplies[item.id] = if left > 1 then left - 1 else nil
 		end

@@ -101,7 +101,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 		end
 	end)
 	test("every reason the shop gives has words", function()
-		for _, reason in { "Money", "Owned", "Full", "Locked", "Soon", "PassOnly", "Changed", "NotYours", "BagFull", "NoSuchItem", "Busy", "Failed", "Has", "Empty" } do
+		for _, reason in { "Money", "Owned", "Full", "Locked", "Soon", "PassOnly", "Changed", "NotYours", "NoSuchItem", "Busy", "Failed", "Has", "Empty" } do
 			assert(OfficeText.Reasons[reason], reason)
 		end
 	end)
@@ -133,17 +133,28 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 		eq(Shop.buy(profile({ owned = { Pocket = 1 } }), 99999, "Pocket", 1), "Owned")
 		eq(Shop.buy(profile({ supplies = { Biscuit = Shop.Stack } }), 99999, "Biscuit", Shop.Stack), "Full")
 	end)
-	test("three kinds of supplies fit into the bag", function()
+	test("two items come along, chosen in the inventory and never by buying", function()
 		local p = profile()
 		for _, id in { "EnergyBar", "Batteries", "Biscuit", "WakeCall" } do
 			eq(Shop.buy(p, 9999, id, 0), nil)
 		end
-		eq(Shop.bagged(p), 3); eq(Shop.setBag(p, "WakeCall", true), "BagFull")
-		eq(Shop.setBag(p, "Biscuit", false), nil); eq(Shop.setBag(p, "WakeCall", true), nil)
-		eq(Shop.setBag(p, "Doughnuts", true), "NotYours"); eq(Shop.setBag(p, "Trainers", true), "NoSuchItem"); eq(Shop.setBag(p, "Biscuit", "yes"), "NoSuchItem")
+		eq(next(p.kit), nil); eq(Shop.setItem(p, 1, "Biscuit"), nil); eq(Shop.setItem(p, 2, "WakeCall"), nil)
+		eq(Shop.setItem(p, 1, "WakeCall"), nil); eq(p.kit["1"], "WakeCall"); eq(p.kit["2"], "Biscuit") -- never twice: they swap
+		eq(Shop.setItem(p, 2, false), nil); eq(p.kit["2"], nil); eq(Shop.setItem(p, 2, "WakeCall"), nil); eq(p.kit["1"], nil)
+		eq(Shop.setItem(p, 1, "Doughnuts"), "NotYours"); eq(Shop.setItem(p, 1, "Trainers"), "NoSuchItem")
+		for _, slot in { 0, 3, 1.5, "1", {}, 0 / 0 } :: { any } do
+			eq(Shop.setItem(p, slot, "Biscuit"), "NoSuchItem")
+		end
+		eq(Shop.setItem(p, 1, {}), "NoSuchItem"); eq(Shop.setItem(p, 1, nil), "NoSuchItem")
+	end)
+	test("an old bag becomes the two slots, once", function()
+		local p = profile({ supplies = { Biscuit = 1, Batteries = 3, EnergyBar = 1 }, bag = { Biscuit = true, Batteries = true, EnergyBar = true, WakeCall = true } })
+		eq(p.kit["1"], "EnergyBar"); eq(p.kit["2"], "Batteries"); eq(p.kit["3"], nil)
+		p.kit = {}
+		eq(next(Shop.fill(p).kit), nil); eq(type(Shop.fill({ kit = 5, skills = "x" }).kit), "table"); eq(type(Shop.fill({ kit = 5, skills = "x" }).skills), "table")
 	end)
 	test("the bag is packed once per run, whatever is asked", function()
-		local p = profile({ supplies = { Biscuit = 1, Batteries = 3 }, bag = { Biscuit = true, Batteries = true } })
+		local p = profile({ supplies = { Biscuit = 1, Batteries = 3 }, kit = { ["1"] = "Biscuit", ["2"] = "Batteries" } })
 		Shop.pack(p, "one", NONE)
 		eq(p.supplies.Biscuit, nil); eq(p.supplies.Batteries, 2)
 		eq(Shop.use(p, "one", "Biscuit"), true); eq(Shop.use(p, "one", "Biscuit"), false)
@@ -153,7 +164,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 		eq(p.supplies.Batteries, 1); eq(p.pack.items.Biscuit, nil)
 	end)
 	test("a packed lunch does not eat the biscuits at home", function()
-		local p = profile({ supplies = { Biscuit = 2 }, bag = { Biscuit = true } })
+		local p = profile({ supplies = { Biscuit = 2 }, kit = { ["1"] = "Biscuit" } })
 		Shop.pack(p, "one", { PackedLunch = true })
 		eq(p.pack.items.Biscuit, 1); eq(p.supplies.Biscuit, 2)
 	end)
@@ -388,7 +399,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 		rich(here, 1, 500)
 		local ann = here.join(1, "Ann")
 		here.run(2)
-		for _, args in { { 5 }, { "Grant", "Pocket" }, { "Buy" }, { "Buy", {}, {} }, { "Wear", "Trail", "TrailSun" }, { "Bag", "Biscuit", true }, { "Pass", {} } } :: { { any } } do
+		for _, args in { { 5 }, { "Grant", "Pocket" }, { "Buy" }, { "Buy", {}, {} }, { "Wear", "Trail", "TrailSun" }, { "Item", 1, "Biscuit" }, { "Pass", {} } } :: { { any } } do
 			eq(here.shop(ann, table.unpack(args)).ok, false)
 		end
 		here.run(6)
@@ -467,8 +478,9 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 			here.Perks.pack(ann, "run-1"); here.Perks.pack(ann, "run-1")
 		end)
 		eq(ann:GetAttribute("BagBiscuit"), 1); near(ann:GetAttribute("PerkRefill"), 1.25); eq(saved(here, 1).supplies.Biscuit, 1)
+		eq(ann:GetAttribute("Item1"), "EnergyBar"); eq(ann:GetAttribute("ItemLeft1"), 1); eq(ann:GetAttribute("Item2"), "Biscuit"); eq(ann:GetAttribute("ItemLeft2"), 1)
 		ann.Character.Humanoid.Health = 20
-		eq(ann.Character.Humanoid.Health, 65); eq(ann:GetAttribute("BagBiscuit"), nil)
+		eq(ann.Character.Humanoid.Health, 65); eq(ann:GetAttribute("BagBiscuit"), nil); eq(ann:GetAttribute("ItemLeft2"), 0)
 		ann.Character.Humanoid.Health = 20
 		eq(ann.Character.Humanoid.Health, 20)
 		here.run(2)

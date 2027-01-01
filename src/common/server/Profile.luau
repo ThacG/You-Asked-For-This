@@ -448,10 +448,11 @@ function Profile.mark(userId: number, ids: { string }, day: number, goods: { str
 	return new, profile
 end
 
-function Profile.bag(userId: number, id: any, on: any): (string?, Shop.Profile)
+-- slot: 1 or 2. id: an item, or false for nothing.
+function Profile.item(userId: number, slot: any, id: any): (string?, Shop.Profile)
 	local reason: string?
 	local profile = change(userId, function(now)
-		reason = Shop.setBag(now, id, on)
+		reason = Shop.setItem(now, slot, id)
 		return reason == nil
 	end)
 	return reason, profile
@@ -504,7 +505,7 @@ function Profile.finish(userId: number, runId: string, summary: Summary): (boole
 	return new, profile
 end
 
--- Takes the bagged supplies along. The same run always gets the same pack, also on another server or after coming back.
+-- Takes what is in the item slots along. The same run always gets the same pack, also on another server or after coming back.
 function Profile.pack(userId: number, runId: string, passes: { [string]: boolean }): Shop.Profile
 	local function count(pack: Shop.Pack?): number
 		local kinds = 0

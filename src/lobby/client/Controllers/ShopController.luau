@@ -204,8 +204,8 @@ function ShopController.Start()
 		wear = function(slot, id)
 			ask(nil, "Wear", slot, id)
 		end,
-		bag = function(id, on)
-			ask(nil, "Bag", id, on)
+		items = function()
+			Kit.open("Items")
 		end,
 		pass = function(id)
 			ask(nil, "Pass", id)

@@ -41,7 +41,7 @@ function StuffView.new(gui: ScreenGui, act: Act): View
 
 	-- From the back to the front: the boss, the tabs, the box, its papers.
 	Kit.art(panel, "CrewMonster", 474, -20, 112, 77)
-	local tabs = Kit.tabs(panel, 688, 112, Kit.Own, act.tab)
+	local tabs = Kit.tabs(panel, 688, 66, Kit.Own, act.tab)
 	tabs.set("Stuff")
 	local box = Kit.art(panel, "Box", 4, 38, 706, 406)
 	box.BackgroundTransparency, box.BackgroundColor3 = if box.Image == "" then 0 else 1, CUT.Brown
@@ -143,7 +143,7 @@ function StuffView.new(gui: ScreenGui, act: Act): View
 
 	local go: Kit.Press? = nil
 	if act.office then
-		local new = Kit.press(panel, WORDS.Office, 704, 376, 120, 50, CUT.Coral, CUT.White, 19, act.office, nil, -1)
+		local new = Kit.press(panel, WORDS.Office, 704, 384, 120, 48, CUT.Coral, CUT.White, 19, act.office, nil, -1)
 		new.key.Name = "Office"
 		go = new
 	end
