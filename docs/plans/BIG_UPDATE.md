@@ -1,6 +1,6 @@
 # The big update
 
-Thac's list of 1 January 2027, put together from the ideas Thac picked (1 to 8) and Thac's own list of points. **State: approved by Thac on 1 January 2027 and in work.**
+Thac's list of 1 January 2027, put together from the ideas Thac picked (1 to 8) and Thac's own list of points. **State: stopped by Thac on 1 January 2027 in the evening. Go on only when Thac says so.**
 
 It is worked through around the clock, with at most 5 helpers at once, until Thac says stop. `/stop` then finishes the piece in progress, saves everything and gives a summary. Everything keeps to [AGENTS.md](../../AGENTS.md): picture first, quality gate of 8, all ages, the server decides, tests before a release. Numbers below are proposals and can be changed in one place later.
 
@@ -21,7 +21,7 @@ It is worked through around the clock, with at most 5 helpers at once, until Tha
 | 9 | [Levels, ranks and rewards](#9-levels-and-ranks) | Idea 6 | Built, tried |
 | 10 | [Player profile](#10-player-profile) | Point 7 | Built, screen passed with 8.8 |
 | 11 | [Funny crew awards](#11-crew-awards) | Idea 7 | Built, shown after a run, tried with one player |
-| 17 | [A sound for every button and screen](#17-sounds-for-every-screen) | Added by Thac | Built. 305 of 368 sounds pass, packs 9 and 10 wait for the upload, 63 to go |
+| 17 | [A sound for every button and screen](#17-sounds-for-every-screen) | Added by Thac | Built. Packs 9 and 10 wait for the upload, the sounds still to go are counted in task 0 |
 | 18 | [Daily rewards and playtime rewards](#18-daily-and-playtime-rewards) | Added by Thac | Built, screen passed with 8.6 |
 | 19 | [Buttons where other games have them](#19-where-the-buttons-are) | Added by Thac | Built, screen passed with 8.8 |
 | **Release 3** | **The lobby comes alive** | | |
@@ -40,8 +40,8 @@ It is worked through around the clock, with at most 5 helpers at once, until Tha
 | 26 | The last extra | Added by Thac | Built and seen in Studio with its models, one player. Phone size fits |
 | 27 | [Effects with Flare 2.0](#27-effects-with-flare-20) | Added by Thac | Tornado, storm, ash, fire, capsule steam and haze made with Flare 2.0, seen in Studio, passed with 8.3 to 8.7. Uploaded |
 | **Then** | **Without an end, until Thac says stop** | | |
-| 0 | [Sounds below 8](#0-sounds-below-8), beside everything else | Thac | In work |
-| 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | In work. The Moon and the underwater place are in the release files. The airport is finished with 8.5 and comes with the next release. Jungle (8.4), wave 7 and the swimming pool (8.4) are finished and uploaded and come with it. The zoo has its rules and waits for models, the cruise ship has its pictures |
+| 0 | [Sounds below 8](#0-sounds-below-8), beside everything else | Thac | Stopped. 311 of 402 pass, with the 34 of wave 7 |
+| 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | Stopped. The Moon and the underwater place are in the release files. The airport is finished with 8.5 and comes with the next release. Jungle (8.4), wave 7 and the swimming pool (8.4) are finished and uploaded and come with it. The zoo has its rules and 8 of 32 models, none of them rated. The cruise ship has pictures, items and a building plan |
 
 Left out, as Thac said: something to do while down (idea 9) and the weekly event (idea 10).
 
@@ -347,3 +347,4 @@ New effects for the other tasks use 2.0 from the start. Phones come first: every
 | 1 January 2027 | The airport passed with 8.5 after carpets, more lamps, its own surfaces and riding luggage. 18 items for airport, jungle and pool are modelled. Jungle and wave 7 rules are merged and wait for their models |
 | 1 January 2027 | The jungle passed with 8.4, wave 7 is finished with 7 monsters, 4 objectives and 4 problems, snow stays lying on any ground |
 | 1 January 2027 | The swimming pool passed with 8.4: hall with arches, clear green water, waves with foam, three slides, a duck to ride, a plug to pull and a man who holds his breath. Everything is uploaded. The rules of the zoo are merged and wait for models |
+| 1 January 2027 | The six finds of the cruise ship pass with 8.2 to 8.5. Theme park and western town have an idea and a picture. **Thac said stop.** Zoo models and cruise ship rules stay unfinished and out of the game |

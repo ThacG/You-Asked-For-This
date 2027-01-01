@@ -13,21 +13,22 @@ Codex and Claude Code alternate on this repository. When one reaches its usage l
 
 Update the section below before stopping and after each milestone, since a limit can arrive without warning. Record what is verified, what is only assumed, the next step, anything waiting on Thac or Mint, and local files outside Git. Leave uncommitted work described here. Name the agent in the commit trailer. Never record keys, tokens or session IDs.
 
-## Latest session · 1 January 2027, afternoon · Claude Code
+## Latest session · 1 January 2027, evening · Claude Code
 
-**The [big update](../plans/BIG_UPDATE.md) is in work around the clock until Thac says stop.** 28 tasks, the state of each is in that list. Up to 5 helpers at once. Codex is free again, its week resets on 8 January 09:16.
+**The [big update](../plans/BIG_UPDATE.md) is stopped, on Thac's word.** Do not go on with it unless Thac says so. No timer, helper or waiting Codex job is left. The state of every task is in that list.
 
 **Three release files wait for Thac**: Tutorial (a new place), Capsule Run and Lobby, with the clicks in the [tester release](../TESTER_RELEASE.md). Before that two sound packs, Pack9.ogg and Pack10.ogg in Downloads/DoubleG Upload, which only Thac can upload. With the two numbers: copy assets/.local/Upload/published_sounds.with_pack9.json over assets/published_sounds.json, run `sounds.py done` for both, `book.py`, give the experience the right to use them, point `CUES` in MoodController to `Closing<Place>` for the 16 places that have one, pack again and put the code into the three files.
 
-| In work | State |
+| Work | State when it stopped |
 | --- | --- |
 | Airport | Finished, passed with 8.5, uploaded, no longer held back. **Not in the three release files**, which were built before it. It comes with the next ones |
 | Jungle | Finished with 8.4, uploaded. Not in the three release files |
 | Swimming pool | Finished with 8.4, uploaded. Not in the three release files. Waves, slides and duck not tested with two players |
-| Zoo | Rules and map merged and held back. Its six items pass and wait for the next upload. Models come next, after Concept_Zoo_Models1.png. Sizes in scripts/blender/zoo/solids.py |
-| Cruise ship | Map, models and items are drawn and pass. Items first, then rules |
+| Zoo | Rules, map, server and screen merged and tested without Studio, held back. Its six items pass and are not uploaded. **Models unfinished:** 8 of 32 are built (the animals, scripts/blender/zoo/animals.py), none is rated. Hippo, meerkat, lion and lion's head break the strict size or triangle check of `go.py --audit`. The last bake of the helper was blocked by auto mode because it had loosened that check just before. The check is strict again, and baking needs Thac's yes. Some triangle limits in solids.py were raised, look at them first. 24 pieces are not begun |
+| Cruise ship | Pictures pass, the six items are built and pass (8.2 to 8.5), not uploaded. No rules, no map, no models. The building plan is in [more words](../plans/MORE_WORDS.md#cruise-ship-in-detail), untried |
+| Theme park, western town | Only an idea and one picture each (9.2 and 9.1). Thac has not seen them |
 | Wave 7 | Finished, uploaded, no longer held back |
-| Sounds | 311 of 402 pass. Astra makes the rest |
+| Sounds | 311 of 402 pass. Jobs for 42 of the open ones are written and lie in assets/.local/SoundRound_2027-01-01 (x3 and x4). Start them there in the folder credits with `STOP=27 ROUNDS=5 sh queue.sh x4 x3`. 34 passing sounds are in neither pack 9 nor 10 and wait for a Pack11. First takes for pool and zoo are in pool_zoo, nobody has heard them |
 | Extras (20 to 26) | Built. Their content is not in Git, on purpose. It is in assets/.local/Lore on Thac's computer, has no backup, and must never get into code, docs, commit messages or file names |
 
 **Lab places:** assets/.local/RunLab, LobbyLab and Tutorial/TutorialLab. Load code with `sh scripts/publish/pack.sh run|lobby|tutorial`, models with the line that scripts/blender/capsule/stage.py prints. Studio stands on one window at a time, with about 7 GB of memory and 12 GB of disk free.
