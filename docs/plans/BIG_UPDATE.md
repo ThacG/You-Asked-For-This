@@ -2,7 +2,7 @@
 
 Thac's list of 2 January 2027, after playing the newest version. It replaces the list of 1 January, which is in the Git history.
 
-**State: not started. It begins when Thac types `/start` and ends with `/stop`.** Everything keeps to [AGENTS.md](../../AGENTS.md).
+**State: running since 02 January 2027, 01:35, started with /start.** It ends with `/stop`. Everything keeps to [AGENTS.md](../../AGENTS.md).
 
 **Order:** bugs, smoother and changes (1 to 13), items, abilities and levels (18), excuse form and review (16, 17), red pen and word pairs (14, 15), huge monsters (19), then [new words without an end](#20-new-words-without-an-end).
 
@@ -155,6 +155,8 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 24 | Emergency slide | Unrolls 30 studs as a bridge, a ramp or a slide from one floor to the next |
 | 30 | Revolving doors | Two doors for two walls. In through one, out of the other, monsters too |
 | 40 | Company magnet | Pulls loot from the whole room, and every robot and suit of armour with it |
+| 20 | Letter opener of legend (anime) | A glowing blade for one swing: a crescent of light flies through the room, cuts walls and throws everything in its way |
+| 45 | Forbidden stapler scroll (anime) | Unroll it, seals light up on the floor, and a storm of glowing staples pins down every monster in the circle |
 
 | Level | Ability | What it does |
 | --- | --- | --- |
@@ -165,34 +167,39 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 22 | Going up | A lift shoots out of the floor under you and carries whoever stands on it |
 | 28 | Fire drill | Bells and sprinklers. Every monster around leaves the building, and the floor is wet |
 | 36 | Ctrl+Z | You are back where you were six seconds ago, with the health you had then |
+| 32 | Hundred-hit shift (anime) | You blink from monster to monster with afterimages, and all the hits land at once at the end |
+| 42 | Final deadline (anime) | Charge a ball of light between your hands, the longer the bigger, and let go: a beam that goes through the whole map |
 | 50 | Promotion | For eight seconds you are a giant. Walls break, and you can push a kaiju |
 
 **How it is made**
 
 - Each item gets a picture and a model of at least 8, held in both views, with its own animation.
-- Each ability gets its brief, picture and effect with Flare 2.0 as in the [VFX workflow](../VFX_WORKFLOW.md), with at least 8, and a version for reduced effects.
+- **The effects are the main thing (Thac, 2 January 2027): of extremely high quality, the abilities above all.** They aim at 9 and go in with no less than 8.5. The measure is what [KlerBuilds](https://www.youtube.com/@KlerBuilds) makes with Flare. Anime style is welcome.
+- Each ability gets its brief, picture and effect with Flare 2.0 as in the [VFX workflow](../VFX_WORKFLOW.md), and a version for reduced effects. Items get one wherever it makes them better.
 - Every one has its sounds, its tests and its card in the shop and inventory.
 - The server decides hit, distance, waiting time and ownership. Nothing may close the way home, push the target out of reach or break a contract.
 - **Levels that bring nothing special today** get one of these, spread from level 2 to 50 and closest together at the beginning. Shop, level bar and the screen for a new level show what comes next. The numbers go into [progression](PROGRESSION.md).
 - First bubble wrap, stapler, Overtime and the stamp, complete and played. What is not fun is changed before the next four.
 
-**Done when** all sixteen were used in a contract in Studio against a monster, a colleague and a giant, each passes the gate, and a new player reaches the first item within the first hour.
+**Done when** all twenty were used in a contract in Studio against a monster, a colleague and a giant, each passes the gate, and a new player reaches the first item within the first hour.
 
 ## 19. Huge monsters
+
+**No giant versions of something the game already has (Thac, 2 January 2027).** So no kraken beside the octopus, no giant robot and no giant duck.
 
 As big as the kaiju or bigger. Each breaks the map in its own way, roams instead of standing at one edge (point 5), is announced, and can be outwitted by a crew on foot.
 
 | Monster | What only it does |
 | --- | --- |
 | Sandworm | Travels under the ground. You see the hill coming, then it bursts out and swallows a house. Standing still saves you |
-| Kraken | Its arms come out of floors, doors and water. Each arm holds something, and a hurt arm lets go |
 | Stone colossus | Looks like part of the landscape until somebody climbs on it. Its back is the safest place, and there is loot |
-| Giant robot | Somebody can get in. One steers the legs, one the arms, and neither sees everything |
 | Cyclops | One eye. Dazzle it and it throws houses at whatever it hears |
 | Hydra | Several heads that quarrel. Get two to want the same thing |
 | Sky whale | Swims through the air and sucks in whole roofs. Inside is a room with everything it ate |
-| Giant rubber duck | Harmless, friendly and far too heavy. Follows whoever squeaks |
 | Giant centipede | Runs over walls and roofs, and its body is a wall that moves |
+| Carnivorous plant | Grows out of one spot and through the whole map. Its vines grab, its flowers sleep when it is dark |
+| Walking volcano | Every step leaves a burning lake, and it has to sit down when it has thrown up |
+| Jellyfish of the sky | Hangs over the map like a lamp. Its threads carry you up, and from up there you see everything |
 | Haunted house on legs | It is the house you wanted to hide in |
 
 - Indoors they reach in from outside, as the kaiju does.
@@ -218,7 +225,7 @@ Not decided: a fifth blank with a rule (NOBODY MAY ___), things of lost crews th
 
 They go on with point 20, when everything else is done.
 
-- **Zoo:** rules and map exist, 8 of 32 models are built, none is rated. Baking them was refused by a permission check and needs Thac's yes.
+- **Zoo:** rules and map exist, 8 of 32 models are built, none is rated. Thac allowed exporting and checking the eight animals again on 2 January, with the strict size check.
 - **Cruise ship:** pictures, six items and a [building plan](MORE_WORDS.md#cruise-ship-in-detail).
 - **Theme park and western town:** an idea and one picture each.
 
