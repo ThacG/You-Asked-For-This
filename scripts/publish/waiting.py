@@ -7,13 +7,16 @@ import re
 
 # Every place with a set of models of its own, and the name of that set. HELD are the ones that are not finished.
 BOOKS = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel", "Candyland": "Candy", "Volcano": "Volcano", "Underwater": "Underwater", "Moon": "Moon"}
-HELD = ("Underwater", "Moon")
+HELD: tuple[str, ...] = ()
 PLACES = {p: BOOKS[p] for p in HELD}
-MONSTERS = ["Octopus", "Frog", "Grandma", "Crocodile", "Santa", "Rat"]
+MONSTERS: list[str] = []
 OBJECTIVES: list[str] = []
-TARGETS = ["Potato", "NestEgg", "Unicorn", "Teddy", "ToyCar", "LuckyBlock", "Umbrella", "Star", "Crown"]
+TARGETS: list[str] = []
 
-SETS = "|".join(PLACES.values())
+# The skies of places that wait go with them.
+SKIES = {"Moon": "SkyLunar", "Underwater": "SkySea"}
+SETS, WHOS = "|".join(PLACES.values()), "|".join([*MONSTERS, *TARGETS])
 # A character's file is called after it and the piece: SnowmanBall_Body_123.mesh
-WHO = rf"^({'|'.join([*MONSTERS, *TARGETS])})_?(Body|Head|Lids|Eyes|Jaw|Ball|Paw|Tail|Arm|Fore|Leg|Shin|Wing)"
-FILES = re.compile(rf"({SETS})Pieces-|Sheet[-_]({SETS})_|SkyLunar|SkySea|{WHO}")
+WHO = rf"^({WHOS})_?(Body|Head|Lids|Eyes|Jaw|Ball|Paw|Tail|Arm|Fore|Leg|Shin|Wing)"
+PARTS = ([rf"({SETS})Pieces-", rf"Sheet[-_]({SETS})_"] if SETS else []) + [SKIES[p] for p in HELD if p in SKIES] + ([WHO] if WHOS else [])
+FILES = re.compile("|".join(PARTS) or r"(?!)")                       # with nothing waiting it fits nothing
