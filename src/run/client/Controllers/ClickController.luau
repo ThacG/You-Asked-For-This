@@ -45,6 +45,12 @@ local function say(name: string, rest: number?)
 	if count > 1 then
 		local pick = math.random(1, count)
 		pick = if pick == last[name] then pick % count + 1 else pick
+		for _ = 1, count do -- a version that is not uploaded is passed over, if another one is
+			if Published.Sounds[name .. pick] ~= nil then
+				break
+			end
+			pick = pick % count + 1
+		end
 		last[name] = pick
 		file = name .. pick
 	end
