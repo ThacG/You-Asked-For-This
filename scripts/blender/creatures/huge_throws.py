@@ -80,7 +80,7 @@ def tub():
             r = g.uniform(.32, .52) * (1.45 if i in (3, 8, 13) else 1)
             balls.append(B((x, y, 1.62 + .28 * (1 - k) + .25 * r), r))
         foam = S.join(*balls, B((0, 0, 1.45), (2.95, 1.95, .35)), k=.04)
-        mass(inter(foam, plane((0, 0, 1.35), (0, 0, -1)), k=.02), "snow:plaster", 430, fine=80)
+        mass(inter(foam, plane((0, 0, 1.35), (0, 0, -1)), k=.02), "snow:plaster", 380, fine=80)
         duck()
         for sx in SIDES:
             for sy in SIDES:
@@ -167,7 +167,7 @@ def whole_shed():
     with at():
         clod((0, 0, -2.0), (5.3, 4.9, 2.5), 480, 9, top=.38)
         turf = S.rough(B((0, 0, -1.8), (5.5, 5.1, .42)), .12, .8, 5)
-        mass(turf, "frond:moss", 190, fine=46)
+        mass(turf, "frond:moss", 165, fine=46)
         g = random.Random(3)
         for i in range(38):                                                        # grass at the edge
             a = 2 * pi * (i + g.uniform(-.3, .3)) / 38

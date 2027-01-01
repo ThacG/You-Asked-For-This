@@ -65,8 +65,19 @@ local function along(at: Vector3, way: Vector3): CFrame
 	return CFrame.lookAlong(at, way, up) * CFrame.Angles(0, math.pi, 0)
 end
 
--- Something in a hand or in the air: a rock, a piece of furniture, or a whole house.
+-- Something in a hand or in the air: a rock, a bathtub, or a garden shed. Each model is one mesh around its own middle. Blocks without them.
+local THROWN = { House = "CyclopsShed", Thing = "CyclopsThing" } :: { [string]: string }
+local GROWN = { CyclopsShed = 1.35, CyclopsThing = 1.7, CyclopsRock = 1.5 } :: { [string]: number } -- its fist hides anything smaller
 local function lump(what: string?): BasePart
+	local set = ReplicatedStorage:FindFirstChild("CreaturePieces")
+	local ready = set and set:FindFirstChild(what and THROWN[what] or "CyclopsRock")
+	if ready and ready:IsA("BasePart") then
+		local model = ready:Clone()
+		model.Size *= GROWN[model.Name]
+		model.Anchored, model.CanCollide, model.CanTouch, model.CanQuery = true, false, false, false
+		model.Parent = workspace
+		return model
+	end
 	local part = Instance.new("Part")
 	part.Name, part.Material = "Lump", Enum.Material.SmoothPlastic
 	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
@@ -277,10 +288,15 @@ local function cyclops(now: Shown, time: number, dt: number)
 
 	-- What it has in its hand.
 	local holds = part:GetAttribute("Holds") :: string?
+	local function palm(item: BasePart): CFrame -- its fingers hold the lower end, and it stands upright
+		local at = (hand * CFrame.new(0, -7 * scale - item.Size.Y * 0.42, 0)).Position
+		return CFrame.lookAlong(at, (root.LookVector * Vector3.new(1, 0, 1)).Unit)
+	end
 	if thrown then
 		local zone = thrown :: BasePart
 		local lands = zone:GetAttribute("Lands") :: number
-		throws[zone] = { part = now.holding or lump(zone:GetAttribute("Holds") :: string?), from = (hand * CFrame.new(0, -6 * scale, 0)).Position, to = zone.Position, start = time + 0.18, lands = lands, spin = CFrame.Angles(0, math.random() * 6, 0) }
+		local item = now.holding or lump(zone:GetAttribute("Holds") :: string?)
+		throws[zone] = { part = item, from = palm(item).Position, to = zone.Position, start = time + 0.18, lands = lands, spin = CFrame.Angles(0, math.random() * 6, 0) }
 		now.holding, now.holds, now.throwAt = nil, nil, time
 		Sfx.at(now.at, "CyclopsThrow", 1, 260, 0.8, CHANNEL)
 	elseif holds and time > (part:GetAttribute("Until") or 0) - 0.5 then -- it has reached the ground
@@ -293,7 +309,7 @@ local function cyclops(now: Shown, time: number, dt: number)
 		now.holding, now.holds = nil, nil
 	end
 	if now.holding then
-		now.holding.CFrame = hand * CFrame.new(0, -6 * scale, 0)
+		now.holding.CFrame = palm(now.holding)
 	end
 	if blind and now.clock >= now.nextAt then
 		now.nextAt = now.clock + 2.6

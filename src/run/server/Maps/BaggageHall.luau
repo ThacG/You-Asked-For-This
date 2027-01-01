@@ -260,7 +260,7 @@ function BaggageHall.Arches(folder: Instance, link: any, index: number, tools: a
 		end
 		local post = (step - shape.way) / 2
 		for _, side in { -1, 1 } do
-			block(home, "Post", size(post, shape.high - 1.6, shape.deep), at(side * (step - post) / 2, (shape.high - 1.6) / 2 - 0.1, 0), STEEL, { Transparency = if modelled then 1 else 0, CastShadow = not modelled })
+			block(home, "Post", size(post, shape.high - 1.6, shape.deep), at(side * (step - post) / 2, (shape.high - 1.6) / 2 - 0.1), STEEL, { Transparency = if modelled then 1 else 0, CastShadow = not modelled })
 		end
 		block(home, "Top", size(step, 1.6, shape.deep), at(0, shape.high - 0.9), STEEL, { Transparency = if modelled then 1 else 0, CanCollide = false, CastShadow = not modelled })
 		if modelled then

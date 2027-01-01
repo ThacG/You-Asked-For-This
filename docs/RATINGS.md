@@ -18,7 +18,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
-| [Characters](#characters) | 112 | 8.3 | 112 | 0 | 0 |
+| [Characters](#characters) | 115 | 8.3 | 115 | 0 | 0 |
 | [Models](#models) | 1444 | 8.2 | 1200 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 17 | 8.5 | 17 | 0 | 0 |
@@ -106,6 +106,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.1** | Troll | Less moss and fewer toadstools than in the picture, and the skin is smoother | gate |
 | **8.1** | Unicorn | Mane is stiff locks without the curls of the picture, colours are stronger, coat is bare of fur | gate |
 | **8.2** | Alien | The suit is slimmer and shows less quilting than in the picture | gate |
+| **8.2** | Cyclops Rock | the moss is a flat green skin, in the sheet it is a thick cushion | gate |
 | **8.2** | Giant Crab | Paint peels less than in the picture, the claws are smoother and close like hooks | gate |
 | **8.2** | Phone Handset | No worn edges and no cord | gate |
 | **8.2** | Rabbit | The body has no single hairs and the ears have straight edges | gate |
@@ -148,6 +149,8 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.4** | Coffee | Steam is solid, the splash is stubbier than drawn and the cup has no dents | gate |
 | **8.4** | Cow | The hair is spiky and the legs have no knees | gate |
 | **8.4** | Crocodile | moss sits in whole tiles instead of growing over the bark, teeth more even than in the picture, plain belly | gate |
+| **8.4** | Cyclops Shed | thin grass blades and hardly any chipped paint | gate |
+| **8.4** | Cyclops Thing | the feet are plain paws without the lion faces of the sheet, and the foam is a little angular | gate |
 | **8.4** | Donut | The sprinkles sit in a more even pattern than in the picture and the left rim shows little dough | gate |
 | **8.4** | Fish | The bowl is solid because the game has no clear glass for it, and the fins are stiffer than the veils in the picture | gate |
 | **8.4** | Football | cleaner than the picture, no grass stain | gate |
