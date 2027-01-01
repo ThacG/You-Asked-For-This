@@ -2,7 +2,7 @@
 -- The words of the shop, the boards and the invitations, for every answer the server can give.
 local OfficeText = {}
 
-OfficeText.Sections = { Gear = "GEAR", Supplies = "SUPPLIES", Capsule = "CAPSULE", Style = "STYLE", Passes = "GAME PASSES" }
+OfficeText.Sections = { Gear = "GEAR", Supplies = "SUPPLIES", Capsule = "CAPSULE", Style = "STYLE", Office = "OFFICE", Passes = "GAME PASSES" }
 OfficeText.Soon = "COMING SOON"
 OfficeText.Boards = { Depth = "DEEPEST DEPTH", Money = "MOST MONEY", Contracts = "MOST CONTRACTS", Find = "MOST EXPENSIVE FIND", Daily = "CONTRACT OF THE DAY", DailyBefore = "YESTERDAY'S CONTRACT", Before = "YESTERDAY" }
 OfficeText.Circles = { Global = "EVERYBODY", Friends = "FRIENDS" }
@@ -41,6 +41,16 @@ OfficeText.Reasons = {
 	GiftMaybe = "Roblox did not answer. Your gift may still arrive, so please wait a minute.",
 	GiftShut = "This gift is not for sale yet.",
 	GiftName = "Type a username or a user ID.",
+	NoOffice = "Every office is taken. You get the next free one.",
+	NoneThere = "They have no office here right now.",
+	Closed = "The offices are closed today.",
+	Seated = "Stand up first. Jump!",
+	Aboard = "Not now. Your capsule is waiting.",
+	NoCharacter = "You need both feet on the ground first.",
+	TooFar = "Come a little closer.",
+	Taken = "Somebody sits there already.",
+	LikeSelf = "That is your own office. We like it too.",
+	Liked = "You liked this one today. Come back tomorrow!",
 } :: { [string]: string }
 
 -- To the host, about somebody they asked. %s is the guest.
@@ -127,6 +137,24 @@ OfficeText.Memo = {
 	Fine = "NICE!",
 }
 
+-- The hall with the sixteen offices. Nothing is said about the end of the hall.
+OfficeText.Hall = {
+	Door = "THE OFFICES", Open = "OPEN", Line = "please knock. or do not.", -- on the sign in the drawer
+	Enter = "My office", EnterAt = "Office hall",
+	Exit = "Leave", ExitAt = "Back to the desk",
+	Like = "Like it", LikeAt = "%s's office", LikeEmpty = "Empty office",
+	Sit = "Sit down", SitAt = "Office chair",
+	Call = "Call the lift", Up = "Go up", Down = "Go down", Lift = "Lift",
+	Home = "MY OFFICE", Back = "TO THE PLAZA",
+	Number = "OFFICE %d",
+	Empty = "VACANT",
+	Level = "LEVEL %d",
+	Likes = "%d LIKES", LikesOne = "1 LIKE", LikesNone = "NO LIKES YET",
+	Moved = "Office %d is yours now!",
+	Thanks = "%s's office has one more like now.",
+	Got = "%s likes your office!",
+}
+
 -- Everything one owns, and selling it at the buyer.
 OfficeText.Stuff = {
 	Title = "MY STUFF",
@@ -141,6 +169,7 @@ OfficeText.Stuff = {
 	Unlock = "UNLOCK",
 	Show = "SHOW IN OFFICE",
 	Hide = "TAKE IT DOWN",
+	Office = "MY OFFICE",
 	Locked = "Locked. Unlock it in MY STUFF first.",
 	Shown = "It stands in your office. Take it down first.",
 	Common = "ALL COMMON",
@@ -183,6 +212,7 @@ OfficeText.Index = {
 OfficeText.File = {
 	Title = "STAFF FILE",
 	Read = "Staff file", -- on the prompt beside a colleague
+	Visit = "VISIT",
 	Numbers = "NUMBERS",
 	Awards = "AWARDS",
 	NoAwards = "No awards yet.\nEvery run brings one.",

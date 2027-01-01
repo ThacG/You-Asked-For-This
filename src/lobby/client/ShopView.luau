@@ -39,7 +39,7 @@ type Card = { id: string, key: TextButton, edge: Frame, face: Frame, sticker: Te
 
 local TABS = {
 	{ id = "Gear", name = "GEAR", color = CUT.Sun }, { id = "Supplies", name = "SUPPLIES", color = CUT.Leaf }, { id = "Capsule", name = "CAPSULE", color = CUT.Sky },
-	{ id = "Style", name = "STYLE", color = CUT.Lilac }, { id = "Passes", name = "PASSES", color = CUT.Mustard, gap = 22 },
+	{ id = "Style", name = "STYLE", color = CUT.Lilac }, { id = "Office", name = "OFFICE", color = CUT.Orange }, { id = "Passes", name = "PASSES", color = CUT.Mustard, gap = 12 },
 }
 
 function ShopView.new(gui: ScreenGui, act: Act): View
@@ -56,7 +56,7 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 	Kit.piece(panel, "Scrap", 26, 74, 676, 364, CUT.Mustard, 0.6, 0, 7)
 	Kit.piece(panel, "Scrap", 16, 82, 680, 364, CUT.Coral, -0.4, 0, 5)
 	Kit.art(panel, "Reader", 512, 2, 126, 87)
-	local tabs = Kit.tabs(panel, 684, 96, TABS, function(id)
+	local tabs = Kit.tabs(panel, 684, 72, TABS, function(id)
 		pick(id)
 	end)
 	Kit.piece(panel, "Paper", 22, 78, 672, 360, Kit.WHITE, 0, 0, 4)

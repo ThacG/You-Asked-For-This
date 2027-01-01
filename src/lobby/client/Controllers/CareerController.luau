@@ -8,6 +8,7 @@ local OfficeText = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild(
 local Client = script.Parent.Parent
 local Career = require(Client:WaitForChild("Career"))
 local FileView = require(Client:WaitForChild("FileView"))
+local Hall = require(Client:WaitForChild("Hall"))
 local IndexView = require(Client:WaitForChild("IndexView"))
 local Kit = require(Client:WaitForChild("Kit"))
 local StuffView = require(Client:WaitForChild("StuffView"))
@@ -53,6 +54,9 @@ local function startStuff()
 		tab = Kit.open :: any,
 		close = close,
 		sell = function() end,
+		office = if Hall.open() then function()
+			Hall.go("Home")
+		end else nil,
 		lock = function(i, on)
 			ask(function()
 				return Career.call("Lock", { i }, on)
@@ -158,7 +162,12 @@ end
 
 -- The attribute OfficeFile names the player whose file it is. Nothing: one's own.
 local function startFile()
-	local view = FileView.new(Kit.gui("FileUI", 12), { tab = Kit.open :: any, close = close })
+	local view = FileView.new(Kit.gui("FileUI", 12), {
+		tab = Kit.open :: any, close = close, lives = Hall.lives,
+		visit = function(id)
+			Hall.go("Visit", id)
+		end,
+	})
 	local turn = 0
 	Kit.follow("File", function(on)
 		local who = me:GetAttribute("OfficeFile") or me.UserId

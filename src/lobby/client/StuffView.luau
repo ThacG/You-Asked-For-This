@@ -23,7 +23,7 @@ local CENTER, LEFT = Enum.TextXAlignment.Center, Enum.TextXAlignment.Left
 local WORDS = OfficeText.Stuff
 local COLUMNS, WIDE, HIGH = 6, 76, 88
 
-export type Act = { tab: (string) -> (), close: () -> (), lock: (i: number, on: boolean) -> (), show: ((i: number, on: boolean) -> ())?, sell: (list: { number }) -> () }
+export type Act = { tab: (string) -> (), close: () -> (), lock: (i: number, on: boolean) -> (), show: ((i: number, on: boolean) -> ())?, sell: (list: { number }) -> (), office: (() -> ())? } -- office: takes them to their office
 export type View = {
 	panel: Frame, show: (boolean) -> (), selling: (boolean) -> (), rate: (factor: number) -> (), -- rate: what the buyer pays on top, 1 is nothing
 	draw: (list: { Pile.Thing }?) -> (), -- nil while they are still being fetched
@@ -141,6 +141,13 @@ function StuffView.new(gui: ScreenGui, act: Act): View
 	end, nil, -0.8)
 	trade.key.Name = "Trade"
 
+	local go: Kit.Press? = nil
+	if act.office then
+		local new = Kit.press(panel, WORDS.Office, 704, 376, 120, 50, CUT.Coral, CUT.White, 19, act.office, nil, -1)
+		new.key.Name = "Office"
+		go = new
+	end
+
 	local note = Kit.piece(panel, "Strip", 214, 382, 464, 34, CUT.Red, -0.6, 0, 3)
 	local noteText = Kit.text(note.face, "", 12, 0, 440, 34, 16, CUT.White, CENTER, Kit.PLAIN)
 	note.base.Visible, note.base.ZIndex = false, 5
@@ -180,6 +187,9 @@ function StuffView.new(gui: ScreenGui, act: Act): View
 		price.Text = if one then Kit.money(one.v) else ""
 		price.Position = UDim2.fromOffset(10, if sell then 169 else 199)
 		own.Visible, buy.Visible = not sell and one ~= nil, sell
+		if go then
+			go.base.Visible = not sell
+		end
 		lock.key:SetAttribute("Sfx", if one and one.lock then "PadlockOpen" else "PadlockShut")
 		shown.key:SetAttribute("Sfx", if one and one.s then "PinOut" else "PinIn")
 		lock.set(not waiting, if one and one.lock then WORDS.Unlock else WORDS.Lock, if one and one.lock then CUT.Sun else CUT.White)

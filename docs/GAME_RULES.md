@@ -31,6 +31,8 @@ The money board shows what everybody owns right now, so spending moves you down.
 
 What somebody brought home stays in their stash until they sell it, without a limit. A thing can be locked or put on a stand in their office, and then it cannot be sold.
 
+**Offices** (built, not online yet): a hall with sixteen offices behind the workshop door in the drawer of the desk. Everybody in the lobby has one from the moment they arrive until they leave, and gets the same one back when they return to that server and it is still free. It shows their finds with name and price on 6 stands for an intern, up to 24 for the boss. The door in the drawer and MY OFFICE in MY STUFF lead to one's own, VISIT in somebody's staff file to theirs. Nobody can go while they are in a crew, at a capsule or on a chair. Every visitor can like each office once a day, never their own, and the plate over the door counts the likes for good. Wallpaper, floor, desk and lamp come from the shop for game money. None of it helps on a run.
+
 ## Getting better
 
 Nothing in here can be bought. The numbers are in [progression](plans/PROGRESSION.md).

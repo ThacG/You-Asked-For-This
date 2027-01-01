@@ -93,7 +93,7 @@ return function(Invites: any, Party: any, theatre: any): string
 	local function lobby(): any
 		local here = theatre(false)
 		local rooms = here.load("src/lobby/server/Services/RoomService.luau")
-		here.decks = {}
+		here.rooms, here.decks = rooms, {}
 		for id = 1, 5 do
 			local deck, capsule = here.make("Part", "Deck"), here.make("Part", "Capsule")
 			deck.Size, deck.CFrame, deck.Position = here.Vector3.new(16, 1, 16), here.CFrame.new(id * 300, 0, 0), here.Vector3.new(id * 300, 0, 0)
@@ -156,6 +156,20 @@ return function(Invites: any, Party: any, theatre: any): string
 		eq(members(here, 1), "1,2"); eq(here.letters(ann, "State")[1][3], "Joined"); eq(here.letters(bob, "Close")[1][3], "Joined")
 		here.reply(bob, card.id, true)
 		eq(members(here, 1), "1,2")
+		quiet(here)
+	end)
+	test("whoever is in a crew or at a deck is held, others are free to go", function()
+		local here = lobby()
+		local ann, bob = here.join(1, "Ann"), here.join(2, "Bob")
+		eq(here.rooms.Holds(ann), false)
+		here.host(ann, 1, 4, "Friends")
+		eq(here.rooms.Holds(ann), true); eq(here.rooms.Holds(bob), false)
+		bob.Character:PivotTo(here.CFrame.new(300 + 8 + 2, 3, 0)) -- touches the wall
+		eq(here.rooms.Holds(bob), true)
+		bob.Character:PivotTo(here.CFrame.new(300 + 8 + 4, 3, 0))
+		eq(here.rooms.Holds(bob), false)
+		here.ask(ann, "Leave")
+		eq(here.rooms.Holds(ann), false)
 		quiet(here)
 	end)
 	test("the guest stays aboard while their computer is still catching up", function()

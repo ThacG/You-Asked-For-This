@@ -145,7 +145,7 @@ A third place of its own with exactly the name **Tutorial**. `Atlas.find(Atlas.T
 
 | Store | Entry | What is new |
 | --- | --- | --- |
-| `Profiles` | `User_<id>` | `xp`, `rewarded` (last level that was paid out), `extra` (money given in the lobby), `index`, `awards`, `best`, `daily`, `tutorial`, `clock`, `fresh`, `visit`, more in `stats` |
+| `Profiles` | `User_<id>` | `xp`, `rewarded` (last level that was paid out), `extra` (money given in the lobby), `index`, `awards`, `best`, `daily`, `tutorial`, `clock`, `fresh`, `visit`, `likes` (of the office: `{ n, day, from }`, see Likes), more in `stats` |
 | `Players` | `User_<id>` | Things in the stash may have `lock` and `s`, the stand they are on. No limit of 60 any more |
 | `TopFind2` | ordered | Best finds of the first finder. `TopFind` stays as it is and is not read any more |
 | `TopDaily0`, `TopDaily1` | ordered | Even and odd days, `day * 10000 + score`. A day reads only its own range, so nothing has to be deleted |

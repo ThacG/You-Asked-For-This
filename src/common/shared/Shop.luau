@@ -13,6 +13,7 @@ export type Item = {
 	crew: boolean?, -- for everybody in the capsule, not only for the owner
 	slot: string?, -- looks: only one per slot is worn, as the attribute "Equip" .. slot
 	color: string?, color2: string?, words: string?, -- looks: hex colours, and what a title says
+	picture: string?, material: string?, -- looks of an office: a picture that is laid over the surface, or else a material of Roblox in color
 	needs: { stat: string, at: number }?, -- a record that has to be reached first
 	pass: string?, -- free for as long as somebody has this pass
 	earned: string?, -- never for sale: it comes with a level ("Level"), with the index ("Index") or with the time clock ("Clock"). Show it only to those who own it.
@@ -60,9 +61,10 @@ export type Seen = { owned: { [string]: number }, supplies: { [string]: number }
 
 local Shop = {}
 
-Shop.Sections = { "Gear", "Supplies", "Capsule", "Style" }
-Shop.Slots = { "Title", "Trail", "Torch", "Mug", "Glow", "Desk", "Wall" }
+Shop.Sections = { "Gear", "Supplies", "Capsule", "Style", "Office" }
+Shop.Slots = { "Title", "Trail", "Torch", "Mug", "Glow", "Desk", "Wall", "OfficeWall", "OfficeFloor", "OfficeDesk", "OfficeLamp" }
 Shop.Cabin = { "Glow", "Desk", "Wall" } -- slots that dress the capsule for the whole crew
+Shop.Room = { "OfficeWall", "OfficeFloor", "OfficeDesk", "OfficeLamp" } -- slots that dress the own office in the lobby
 Shop.Stack = 9 -- of one kind of supply
 Shop.Kinds = 3 -- different supplies in one bag
 Shop.Moments = { "Biscuit", "WakeCall", "SpareTool" } -- supplies that wait for their moment, as the attribute "Bag" .. id
@@ -98,6 +100,9 @@ local function title(id: string, words: string, text: string, price: number, col
 end
 local function look(section: string, slot: string, id: string, name: string, text: string, price: number, color: string?, color2: string?): Item
 	return { id = id, section = section, name = name, text = text, price = { price }, slot = slot, color = color, color2 = color2 }
+end
+local function room(slot: string, id: string, name: string, text: string, price: number, color: string, material: string?, picture: string?): Item
+	return { id = id, section = "Office", name = name, text = text, price = { price }, slot = slot, color = color, material = material, picture = picture }
 end
 local function prize(from: string, slot: string, id: string, name: string, text: string, color: string?, color2: string?): Item
 	return {
@@ -164,6 +169,30 @@ Shop.List = {
 	look("Style", "Torch", "LampViolet", "Violet light", "A headlamp for mysterious people.", 450, "D6C2FF"),
 	look("Style", "Mug", "MugBoss", "World's okayest boss mug", "Carried around the lobby with pride.", 350),
 	look("Style", "Mug", "MugDuck", "Duck mug", "It looks back at you.", 900),
+
+	-- Office: one's own room in the lobby. Nothing chosen: what the room came with
+	room("OfficeWall", "PaperPlum", "Plum wallpaper", "Hides jam very well.", 500, "83487A", "Fabric", "OfficeWallPlum.png"),
+	room("OfficeWall", "PaperTeal", "Dotted wallpaper", "Nobody has ever counted the dots.", 500, "3F7F86", "Fabric", "OfficeWallTeal.png"),
+	room("OfficeWall", "PaperStripe", "Striped wallpaper", "Makes you look taller in meetings.", 800, "7A4D9A", "Fabric", "OfficeWallStripe.png"),
+	room("OfficeWall", "WallBoxes", "Moving boxes", "For people who never quite unpacked.", 1000, "C79A62", "Cardboard"),
+	room("OfficeWall", "WallBrick", "Brick wall", "Talks back about as much as the boss.", 1800, "B4674A", "Brick"),
+	room("OfficeWall", "WallMarble", "Marble wall", "Cold, shiny and very important.", 4500, "EFE6E0", "Marble"),
+	room("OfficeFloor", "FloorOak", "Oak floor", "Creaks when you have a good idea.", 500, "B9773F", "WoodPlanks", "OfficeFloorOak.png"),
+	room("OfficeFloor", "FloorPlum", "Plum carpet", "Your feet will say thank you.", 500, "7E4E8C", "Carpet", "OfficeFloorPlum.png"),
+	room("OfficeFloor", "FloorCheck", "Checked floor", "Your move.", 900, "C4A6AE", "CeramicTiles", "OfficeFloorCheck.png"),
+	room("OfficeFloor", "FloorLawn", "Office lawn", "Please water it before the weekend.", 1500, "6FAE4E", "Grass"),
+	room("OfficeFloor", "FloorPool", "Pool tiles", "The water is still in the post.", 2000, "7CCBD8", "CeramicTiles"),
+	room("OfficeFloor", "FloorMarble", "Marble floor", "Good for sliding in socks.", 5000, "E6DEE4", "Marble"),
+	room("OfficeDesk", "DeskPine", "Pine desk", "Smells like a forest with deadlines.", 600, "D9A668", "Wood"),
+	room("OfficeDesk", "DeskMint", "Mint desk", "Fresh. Do not lick it.", 900, "8FDCC0", "SmoothPlastic"),
+	room("OfficeDesk", "DeskNight", "Midnight desk", "For very late ideas.", 1600, "3B3557", "Wood"),
+	room("OfficeDesk", "DeskStone", "Stone desk", "It took nine people and a lunch break.", 3200, "9AA0A8", "Slate"),
+	room("OfficeDesk", "DeskGold", "Golden desk", "Your pens feel underdressed.", 12000, "E8B23A", "Metal"),
+	room("OfficeLamp", "LightMint", "Mint office light", "Everybody looks a little healthier.", 300, "B4FFE0"),
+	room("OfficeLamp", "LightSky", "Sky office light", "Like a window, without the pigeons.", 300, "B8DCFF"),
+	room("OfficeLamp", "LightRose", "Rose office light", "Even the bills look pretty.", 600, "FFB4CE"),
+	room("OfficeLamp", "LightViolet", "Violet office light", "Makes every drawer mysterious.", 600, "C8A8FF"),
+	room("OfficeLamp", "LightGold", "Golden office light", "It is always payday in here.", 1500, "FFD064"),
 
 	-- With the golden badge
 	{ id = "GoldTitle", section = "Style", name = "Golden Employee", words = "Golden Employee", text = "Comes with the golden badge.", price = {}, slot = "Title", color = "FFD24A", pass = "GoldBadge" },
