@@ -1077,6 +1077,9 @@ for part, seeds in { ["-a"] = { 1, 50 }, ["-b"] = { 51, 100 }, ["-c"] = { 101, 1
 		}, seeds[1], seeds[2])
 	end
 end
+later("airport", function(test)
+	return test(load(maze).of("Airport"), load(`{SERVER}/Storeys.luau`), theatre)
+end)
 later("moon", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
@@ -1102,7 +1105,7 @@ later("homeward", function(test) -- who may be moved by a problem or a monster, 
 	local Lands = load(`{SERVER}/Open/Lands.luau`)
 	return test(load(`{SERVER}/Homeward.luau`), load(`{SERVER}/Creatures/Grid.luau`), load(`{RUN}/Problems.luau`), load(`{RUN}/RunConfig.luau`), load(`{RUN}/Places.luau`), function(place: string): any
 		return if place == "Supermarket" then load(layout) elseif Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
-	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic" }, theatre)
+	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic", "Airport" }, theatre)
 end)
 later("storm", function(test) -- the tornado: its rules on real maps, and what it does on the pretend server
 	local Lands = load(`{SERVER}/Open/Lands.luau`)
