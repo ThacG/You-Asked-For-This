@@ -36,9 +36,18 @@ local function stand(at: CFrame, seconds: number): Part
 	return part
 end
 
+-- The clouds that were filmed in 3D, and what stands in for them in a live game until they are uploaded. Both have 8 by 8 frames.
+local OLD = { Puff = "DustPuff", Billow = "DustPuff" } :: { [string]: string }
+local function picture(art: string): string
+	if art == "Jet" then -- the same puff, but it is steam, so the older steam stands in for it
+		return Art.either("FxPuff.png", "FxSteam.png")
+	end
+	return if OLD[art] then Art.either(`Fx{art}.png`, `Fx{OLD[art]}.png`) else Art.of(`Fx{art}.png`)
+end
+
 local function emit(on: Instance, art: string, count: number, props: { [string]: any })
 	local item = Instance.new("ParticleEmitter") :: any
-	item.Texture, item.Enabled, item.Rate = Art.of(`Fx{art}.png`), false, 0
+	item.Texture, item.Enabled, item.Rate = picture(art), false, 0
 	for key, value in props do
 		item[key] = value
 	end
@@ -311,6 +320,16 @@ function Fx.Hot(at: Vector3, heat: number)
 	end
 end
 
+-- Steam out of a crack in the ground. strength 1 is a sigh, 3 is the blow itself.
+function Fx.Vent(at: Vector3, strength: number)
+	if seen(at) then
+		gas(stand(CFrame.new(at), 1.4), "Puff", if strength > 2 then 3 else 1, 1.5 * strength, 1.1, {
+			EmissionDirection = Enum.NormalId.Top, Speed = N(6 * strength, 9 * strength), SpreadAngle = Vector2.new(7, 7), Drag = 2.2, Rotation = N(-20, 20), RotSpeed = N(0), LightInfluence = 0.5, ZOffset = 0,
+			Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.3), NumberSequenceKeypoint.new(0.1, 0.1), NumberSequenceKeypoint.new(0.5, 0.35), NumberSequenceKeypoint.new(1, 1) }),
+		})
+	end
+end
+
 -- Dust that flies through a box, the way the box looks. The caller sets how much.
 function Fx.Wind(box: BasePart): ParticleEmitter
 	local lines = Instance.new("ParticleEmitter")
@@ -337,7 +356,7 @@ function Fx.Lamp(lamp: BasePart)
 	local art = if Art.known("FxEmber.png") then "Ember" else "Streak"
 	local function embers(on: Instance, props: { [string]: any }): ParticleEmitter
 		local item = Instance.new("ParticleEmitter") :: any
-		item.Texture, item.Enabled, item.Rate = Art.of(`Fx{art}.png`), false, 0
+		item.Texture, item.Enabled, item.Rate = picture(art), false, 0
 		item.Orientation, item.LightInfluence, item.LightEmission, item.Brightness = Enum.ParticleOrientation.VelocityParallel, 0, 0.35, 1.7
 		item.Color = ColorSequence.new(Color3.new(1, 1, 1), if art == "Ember" then Color3.fromHex("FFB27A") else Color3.fromHex("FF8A2A"))
 		for key, value in props do
@@ -401,7 +420,8 @@ function Fx.Doors(frame: CFrame, half: number, high: number)
 				local jet = Instance.new("Attachment")
 				jet.CFrame = CFrame.lookAt(V(spot[1] * half, spot[2], -0.6), V(spot[1] * half * 1.45, spot[2] + 0.8, -5))
 				jet.Parent = part
-				gas(jet, "Steam", 3, spot[3], 1.4, { EmissionDirection = Enum.NormalId.Front, Speed = N(4, 15), SpreadAngle = Vector2.new(13, 13), Transparency = S(0.1), Acceleration = V(0, 3, 0), Drag = 2.6 })
+				local wide = spot[3]
+				gas(jet, "Jet", 3, wide, 1.5, { Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, wide * 0.45), NumberSequenceKeypoint.new(0.3, wide * 1.3, wide * 0.15), NumberSequenceKeypoint.new(1, wide * 2, wide * 0.3) }), FlipbookBlendFrames = true, EmissionDirection = Enum.NormalId.Front, Speed = N(5, 18), SpreadAngle = Vector2.new(8, 8), Rotation = N(-16, 16), RotSpeed = N(0), Color = ColorSequence.new(Color3.fromHex("F1F4F4")), Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.15), NumberSequenceKeypoint.new(0.5, 0.3), NumberSequenceKeypoint.new(1, 1) }), Acceleration = V(0, 3, 0), Drag = 2.6 })
 			end
 		end)
 	end

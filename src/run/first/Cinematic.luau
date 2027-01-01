@@ -70,13 +70,24 @@ local function grow(from: number, to: number): NumberSequence
 end
 
 local FADING = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(0.5, 0.35), NumberSequenceKeypoint.new(1, 1) })
-local SMOKE = { FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4, FlipbookMode = Enum.ParticleFlipbookMode.OneShot, Transparency = FADING, Rotation = NumberRange.new(-50, 50), RotSpeed = NumberRange.new(-20, 20), Drag = 2.4 }
+-- Steam, filmed in 3D with Flare 2.0 (vfx/CapsuleSteam, and the puff of vfx/Tornado). Its light is part of the film, so it is hardly turned.
+local SMOKE = { FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8, FlipbookMode = Enum.ParticleFlipbookMode.OneShot, FlipbookBlendFrames = true, Transparency = FADING, Rotation = NumberRange.new(-16, 16), Drag = 2.8, EmissionDirection = Enum.NormalId.Front }
 local function smoke(more: { [string]: any }): { [string]: any }
 	local all = table.clone(SMOKE) :: { [string]: any }
 	for key, value in more do
 		all[key] = value
 	end
 	return all
+end
+
+-- A ring of steam that rolls away over the ground from the middle. The older steam stands in until the film is uploaded.
+local function ring(parent: Instance, middle: CFrame, art: string, ways: number, each: number, out: number, more: { [string]: any })
+	for i = 1, ways do
+		local turn = CFrame.Angles(0, (i + 0.25 * math.sin(i * 7)) / ways * math.pi * 2, 0)
+		local one = smoke(more)
+		one.Texture = Sets.Art.either(`{art}.png`, "FxSteam.png")
+		burst(parent, middle * turn * CFrame.new(0, 0, -out), art, each, one)
+	end
 end
 
 -- A copy of the real capsule, without anything that could act on the real game.
@@ -490,11 +501,14 @@ function Cinematic.prepare(): () -> ()
 		{ LAUNCH + 0.05, function()
 			say("FilmLaunch", 1)
 		end },
+		{ 2.26, function() -- it holds its breath and lets some out on both sides
+			ring(desk, DESK * CFrame.new(0, 2, 2) * CFrame.Angles(0, math.pi / 2, 0), "FxPuff", 2, 5, 6, { Size = grow(3, 9), Lifetime = NumberRange.new(0.6, 1), Speed = NumberRange.new(10, 30), SpreadAngle = Vector2.new(5, 5), Color = ColorSequence.new(Color3.fromHex("F2E4DC")) })
+		end },
 		{ 2.45, function()
 			burst(desk, DESK * CFrame.new(0, 3, 0), "FilmFxignite", 9, { FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8, FlipbookMode = Enum.ParticleFlipbookMode.OneShot, Size = grow(9, 24), Lifetime = NumberRange.new(0.5, 0.85), Speed = NumberRange.new(4, 16), SpreadAngle = Vector2.new(80, 80), Rotation = NumberRange.new(0, 360), Transparency = FADING, LightEmission = 0.2, Brightness = 1.4 })
-			for i, turn in { 30, 95, 170, 235, 310 } do
-				burst(desk, DESK * CFrame.Angles(0, math.rad(turn), 0) * CFrame.new(0, 2, -5), "FilmFxsmoke", 5 + i, smoke({ Size = grow(3, 13), Lifetime = NumberRange.new(1, 2), Speed = NumberRange.new(18, 48), SpreadAngle = Vector2.new(9, 22), EmissionDirection = Enum.NormalId.Front, Color = ColorSequence.new(Color3.fromHex("FFC08A"), Color3.fromHex("F2DCCB")) }))
-			end
+			-- The engines light the cloud from below. One ring runs along the desk, a slower one fills its middle.
+			ring(desk, DESK * CFrame.new(0, 4, 0), "FxBlast", 13, 2, 5, { Size = grow(9, 23), Lifetime = NumberRange.new(1.2, 1.8), Speed = NumberRange.new(26, 54), SpreadAngle = Vector2.new(8, 8) })
+			ring(desk, DESK * CFrame.new(0, 4, 0), "FxBlast", 6, 2, 3, { Size = grow(9, 19), Lifetime = NumberRange.new(0.9, 1.4), Speed = NumberRange.new(12, 24), SpreadAngle = Vector2.new(12, 12) })
 		end },
 		{ 2.8, function() -- every capsule loses something of its own
 			burst(desk, DESK * CFrame.new(0, 6, 3), `FilmFx{own}`, 26, { FlipbookLayout = Enum.ParticleFlipbookLayout.Grid2x2, FlipbookMode = Enum.ParticleFlipbookMode.Random, FlipbookStartRandom = true, FlipbookFramerate = NumberRange.new(0), Size = grow(1.6, 1.3), Lifetime = NumberRange.new(0.8, 1.5), Speed = NumberRange.new(14, 38), SpreadAngle = Vector2.new(75, 75), Acceleration = Vector3.new(0, -60, 0), Rotation = NumberRange.new(0, 360), RotSpeed = NumberRange.new(-260, 260) })
@@ -518,21 +532,19 @@ function Cinematic.prepare(): () -> ()
 			end
 		end },
 		{ TOUCHDOWN - 0.45, function() -- the flames reach the ground before the capsule does
-			for i, turn in { 10, 70, 128, 190, 250, 312 } do
-				burst(moon, MOON * CFrame.new(3, 1.2, -27) * CFrame.Angles(0, math.rad(turn), 0) * CFrame.new(0, 0, -4), "FilmFxsmoke", 4 + i % 3, smoke({ Size = grow(2.5, 9), Lifetime = NumberRange.new(0.8, 1.5), Speed = NumberRange.new(16, 34), SpreadAngle = Vector2.new(6, 24), EmissionDirection = Enum.NormalId.Front, Color = ColorSequence.new(Color3.fromHex("CFC6D8")) }))
-			end
+			ring(moon, MOON * CFrame.new(3, 2, -27), "FxPuff", 9, 2, 4, { Size = grow(5, 12), Lifetime = NumberRange.new(0.8, 1.3), Speed = NumberRange.new(22, 30), SpreadAngle = Vector2.new(8, 8), Color = ColorSequence.new(Color3.fromHex("CDBBE6")) })
 		end },
 		{ TOUCHDOWN, function()
-			for i = 1, 11 do
-				local turn = i * 0.571 + math.sin(i * 7) * 0.2
-				burst(moon, MOON * CFrame.new(4, 1.4, -27) * CFrame.Angles(0, turn, 0) * CFrame.new(0, 0, -7), if i % 3 == 0 then "FxDustBurst" else "FilmFxsmoke", 5 + i % 4 * 2, smoke({ FlipbookLayout = if i % 3 == 0 then Enum.ParticleFlipbookLayout.Grid8x8 else Enum.ParticleFlipbookLayout.Grid4x4, Size = grow(4, 12 + i % 4 * 3), Lifetime = NumberRange.new(0.9, 1.9), Speed = NumberRange.new(24, 62), SpreadAngle = Vector2.new(6, 16), EmissionDirection = Enum.NormalId.Front, Color = ColorSequence.new(Color3.fromHex("DDD6E6")) }))
+			ring(moon, MOON * CFrame.new(4, 2.6, -27), "FxPuff", 15, 2, 7, { Size = grow(7, 16), Lifetime = NumberRange.new(1.2, 1.9), Speed = NumberRange.new(44, 56), SpreadAngle = Vector2.new(7, 7), Color = ColorSequence.new(Color3.fromHex("DDCFEF")) })
+			for turn = 20, 300, 93 do -- grains of the ground itself
+				burst(moon, MOON * CFrame.new(4, 1.4, -27) * CFrame.Angles(0, math.rad(turn), 0) * CFrame.new(0, 0, -7), "FxDustBurst", 2, smoke({ Size = grow(4, 12), Lifetime = NumberRange.new(0.8, 1.2), Speed = NumberRange.new(20, 40), SpreadAngle = Vector2.new(16, 16), Color = ColorSequence.new(Color3.fromHex("DDD6E6")) }))
 			end
 		end },
 		{ ARRIVE + 0.1, function()
 			say("FilmArrive", 0.8)
-			for _, x in { -4.6, 4.6 } do
-				for _, y in { 0.6, 8 } do
-					burst(set, STAGE * CFrame.new(x, y, 6.6), "FxSteam", 3, { FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8, FlipbookMode = Enum.ParticleFlipbookMode.OneShot, Size = grow(3, 7), Lifetime = NumberRange.new(0.6, 1), Speed = NumberRange.new(3, 9), SpreadAngle = Vector2.new(35, 35), EmissionDirection = Enum.NormalId.Front, Transparency = NumberSequence.new(0.35, 1), Rotation = NumberRange.new(-40, 40) })
+			for _, x in { -4.6, 4.6 } do -- the pressure goes out beside the door, never across it
+				for _, y in { 0.9, 7.6 } do
+					burst(set, STAGE * CFrame.lookAt(Vector3.new(x, y, 6.6), Vector3.new(x * 1.5, y + 0.6, 12)), "FxPuff", 3, smoke({ Texture = Sets.Art.either("FxPuff.png", "FxSteam.png"), Size = grow(1.6, 6), Lifetime = NumberRange.new(0.7, 1.1), Speed = NumberRange.new(4, 16), SpreadAngle = Vector2.new(6, 6), Acceleration = Vector3.new(0, 3, 0), Color = ColorSequence.new(Color3.fromHex("E6EFEA")) }))
 				end
 			end
 		end },

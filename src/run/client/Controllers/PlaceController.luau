@@ -10,6 +10,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
+local Props = require(script.Parent.Parent:WaitForChild("Props"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Furniture = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Furniture"))
 local Obey = require(Client:WaitForChild("Obey"))
@@ -286,10 +287,15 @@ function gadgets.Fire(part)
 			end
 			item.Parent = bed
 		end
-		-- Three or four tongues at a time, each a painted loop of 16 frames.
-		stream("FxFlame", 3.2, { FlipbookLayout = Enum.ParticleFlipbookLayout.Grid4x4, FlipbookMode = Enum.ParticleFlipbookMode.Loop, FlipbookFramerate = NumberRange.new(13, 16), FlipbookStartRandom = true, Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 6.6, 0.8), NumberSequenceKeypoint.new(1, 6.6, 0.8) }), Lifetime = NumberRange.new(1, 1.5), Speed = NumberRange.new(0.2), LightEmission = 0.35, LightInfluence = 0, Brightness = 1.5, LockedToPart = true, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, 0), NumberSequenceKeypoint.new(0.75, 0), NumberSequenceKeypoint.new(1, 1) }) })
+		-- A wide fire behind and a small bright one in front of it, about five pictures together.
+		local function fire(size: number, rate: number, front: number)
+			local flame = Props.flames(bed, size, rate, NumberRange.new(1.6, 2.2))
+			flame.LockedToPart, flame.Speed, flame.ZOffset = true, NumberRange.new(0.1), front
+		end
+		fire(7.6, 1.8, 0)
+		fire(4.8, 1.2, 0.8)
 		stream("FxSpark", 7, { Size = NumberSequence.new(0.35, 0.05), Lifetime = NumberRange.new(1, 2), Speed = NumberRange.new(5, 9), SpreadAngle = Vector2.new(25, 25), Color = ColorSequence.new(Color3.fromHex("FFC24A")), LightEmission = 1, LightInfluence = 0, Acceleration = Vector3.new(0, 1, 0) })
-		stream("FxSteam", 1.2, { FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8, FlipbookMode = Enum.ParticleFlipbookMode.OneShot, Size = NumberSequence.new(4, 9), Lifetime = NumberRange.new(2.4, 3.4), Speed = NumberRange.new(4, 6), Color = ColorSequence.new(Color3.fromHex("77727C")), Transparency = NumberSequence.new(0.6, 1) })
+		stream("FxPuff", 1.6, { Texture = Art.either("FxPuff.png", "FxSteam.png"), FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8, FlipbookMode = Enum.ParticleFlipbookMode.OneShot, FlipbookBlendFrames = true, Size = NumberSequence.new(3, 9), Lifetime = NumberRange.new(2.8, 3.8), Speed = NumberRange.new(4, 6), Rotation = NumberRange.new(-20, 20), LightInfluence = 0.6, Color = ColorSequence.new(Color3.fromHex("77727C")), Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.25, 0.68), NumberSequenceKeypoint.new(1, 1) }) })
 		local light = Furniture.Glows.CampfireRing
 		local glow = lamp(bed, Color3.fromHex(light[1]), light[2], light[3])
 		Sfx.at(ground + Vector3.yAxis, "FireLight", 0.9, 90)

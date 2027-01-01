@@ -21,6 +21,7 @@ local OCHRE, PALE, DAMP, GOLD, SCORPION = Color3.fromHex("DDA868"), Color3.fromH
 local WARN = 6 -- seconds of warning, see Places
 local GUST = 4 -- seconds from one gust to the next
 local SWING = 0.42 -- and from one throw of the spade to the next
+local COMES, PASSES, WIDE = 4, 1.6, 170 -- the wall is seen this long before it hits, needs this long to roll over you, and is this wide
 local UPWIND = 46 -- how far away the sand starts to fly
 local N, S, K, V = NumberRange.new, NumberSequence.new, NumberSequenceKeypoint.new, Vector3.new
 local random = Random.new()
@@ -51,7 +52,7 @@ end
 -- Storm -----------------------------------------------------------------------------------------------------------
 
 type Snake = { part: Part, decal: Decal, at: number, lasts: number, x: number, z: number, speed: number }
-type Storm = { box: Part, low: Part, streaks: ParticleEmitter, banks: ParticleEmitter, papers: ParticleEmitter, front: ParticleEmitter, frontLeft: ParticleEmitter, pale: ParticleEmitter, snakes: { Snake }, loop: AudioPlayer, gust: number, roof: number, under: boolean, share: number }
+type Storm = { box: Part, low: Part, wall: Part, heaps: ParticleEmitter, filled: boolean, streaks: ParticleEmitter, banks: ParticleEmitter, papers: ParticleEmitter, front: ParticleEmitter, frontLeft: ParticleEmitter, pale: ParticleEmitter, snakes: { Snake }, loop: AudioPlayer, gust: number, roof: number, under: boolean, share: number }
 local storm: Storm?
 
 local function invisible(name: string, size: Vector3): Part
@@ -63,12 +64,23 @@ local function invisible(name: string, size: Vector3): Part
 end
 
 local function rise(): Storm
-	local box, low = invisible("Sand", V(96, 20, 4)), invisible("SandLow", V(80, 3, 4))
+	local box, low, wall = invisible("Sand", V(96, 20, 4)), invisible("SandLow", V(80, 3, 4)), invisible("SandWall", V(WIDE, 22, 12))
+	-- Lit billows that turn over themselves, filmed in 3D. They are hardly turned, so the light always comes from the same side.
+	local film = { FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8, FlipbookMode = Enum.ParticleFlipbookMode.Loop, FlipbookStartRandom = true, FlipbookBlendFrames = true, FlipbookFramerate = N(9, 14), Rotation = N(-14, 14) }
+	local function billow(parent: Instance, props: { [string]: any }): ParticleEmitter
+		for key, value in film :: { [string]: any } do
+			props[key] = value
+		end
+		local item = emitter(parent, "FxBillow", props)
+		item.Texture = Art.either("FxBillow.png", "FxDustPuff.png")
+		return item
+	end
 	local gust = { Size = S({ K(0, 9), K(0.3, 17, 3), K(1, 25, 4) }), Lifetime = N(1.3, 1.7), Speed = N(52, 60), Transparency = S({ K(0, 1), K(0.2, 0.25), K(0.65, 0.35), K(1, 1) }), Color = ColorSequence.new(PALE), Rotation = N(-8, 8), SpreadAngle = Vector2.new(2, 1) }
 	local new: Storm = {
-		box = box, low = low,
+		box = box, low = low, wall = wall, filled = false,
+		heaps = billow(wall, { Size = S(44, 9), Lifetime = N(COMES + PASSES + 0.4), Speed = N(0), LockedToPart = true, Transparency = S({ K(0, 1), K(0.16, 0.06), K(0.8, 0.12), K(1, 1) }), Squash = S(-0.15) }),
 		streaks = emitter(box, "FxStreak", { Size = S({ K(0, 0.3, 0.15), K(1, 0.45, 0.2) }), Squash = S(-3), Orientation = Enum.ParticleOrientation.VelocityParallel, Lifetime = N(0.7, 1.1), Speed = N(88, 120), SpreadAngle = Vector2.new(3, 3), Transparency = S({ K(0, 1), K(0.15, 0.35), K(0.8, 0.45), K(1, 1) }), Color = ColorSequence.new(PALE, OCHRE) }),
-		banks = emitter(box, "SandBank", { Size = S({ K(0, 14, 4), K(1, 27, 6) }), Lifetime = N(2.4, 3.4), Speed = N(26, 38), SpreadAngle = Vector2.new(4, 2), Rotation = N(-30, 30), RotSpeed = N(-9, 9), Transparency = S({ K(0, 1), K(0.25, 0.62), K(0.7, 0.7), K(1, 1) }) }),
+		banks = billow(box, { Size = S({ K(0, 16, 4), K(1, 31, 6) }), Lifetime = N(2.4, 3.4), Speed = N(26, 38), SpreadAngle = Vector2.new(4, 2), Transparency = S({ K(0, 1), K(0.25, 0.5), K(0.7, 0.62), K(1, 1) }) }),
 		papers = emitter(box, "SandPaper", { Size = S(1.1), Lifetime = N(2.2, 2.8), Speed = N(34, 46), SpreadAngle = Vector2.new(9, 9), Rotation = N(0, 360), RotSpeed = N(-420, 420), Color = ColorSequence.new(Color3.fromHex("F4E8D0")), LightInfluence = 0.8, Squash = S({ K(0, 0), K(0.2, -0.7), K(0.45, 0.3), K(0.7, -0.5), K(1, 0.2) }) }),
 		front = emitter(low, "SandGust", gust), frontLeft = emitter(low, "SandGustLeft", gust),
 		pale = emitter(low, "SandBank", { Size = S({ K(0, 8, 2), K(1, 18, 4) }), Lifetime = N(1.2, 1.7), Speed = N(48, 60), SpreadAngle = Vector2.new(3, 3), Rotation = N(-40, 40), Transparency = S({ K(0, 1), K(0.2, 0.45), K(0.6, 0.6), K(1, 1) }), Color = ColorSequence.new(PALE) }),
@@ -95,6 +107,7 @@ local function settle()
 		end
 		old.box:Destroy()
 		old.low:Destroy()
+		old.wall:Destroy()
 		old.loop:Destroy()
 	end
 end
@@ -162,6 +175,20 @@ local function blow(dt: number)
 	now.low.CFrame = CFrame.lookAlong(V(at.X, (if low then low.Y else eye.Y - 6) + 6, at.Z), wind)
 	now.streaks.Rate = 95 * full * open * much
 	now.banks.Rate = (2.2 * build * build * (if full > 0 then 0 else 1) + 8 * full) * open * much
+	-- The wall itself: it stands at the horizon four seconds before, comes straight at you and rolls over you as the storm hits.
+	if since >= -COMES and since < PASSES then
+		if not now.filled then
+			now.filled = true
+			now.heaps:Emit(math.max(14, math.ceil(26 * much)))
+		end
+		local away = UPWIND * 2.6 * math.clamp(-since / COMES, -PASSES / COMES, 1)
+		local foot = eye - wind * away
+		now.wall.CFrame = CFrame.lookAlong(V(foot.X, (if low then low.Y else eye.Y - 6) + 19, foot.Z), wind);
+		(now.heaps :: any).LocalTransparencyModifier = 1 - open * math.clamp(0.4 + math.abs(away) / 34, 0, 1) -- thinner around your own eyes
+	elseif since >= PASSES and now.filled then
+		now.filled = false
+		now.heaps:Clear()
+	end
 	now.papers.Rate = 1.6 * full * open * much
 	creep(now, t, eye, wind, (if since < 0 then build * 0.8 else full) * open, dt)
 	now.loop.Volume = (0.25 * build * (if since < 0 then 1 else 0) + 0.85 * full) * (0.3 + 0.7 * open)
