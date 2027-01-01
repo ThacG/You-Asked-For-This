@@ -232,7 +232,7 @@ Until then each one borrows from the sound book.
 
 ## Later
 
-Zoo, stadium, western town, library and theme park as places. A mermaid as a character.
+Stadium, western town, library, theme park and skyscraper as places. A mermaid as a character. Zoo and cruise ship come next, see [zoo](#zoo-in-detail) and [cruise ship](#cruise-ship-in-detail).
 
 ## Underwater in detail
 
@@ -684,6 +684,82 @@ Width, depth and height in studs. Three rows on the sheet.
 | IceKiosk | 14 x 9 x 12 | 8,000 | |
 | SwimRing, RubberDuck | 5 x 5 x 1.4, 14 x 16 x 13 | 1,000, 8,000 | Both float. The duck's back is free |
 | TiledColumn, PoolLadder, TubPalm | 4 x 4 x 17, 3 x 2 x 8, 10 x 10 x 15 | 1,500, 800, 3,000 | |
+
+## Zoo in detail
+
+**The feeling:** the visitors are gone, the animals are awake, and every one of them has an opinion about you. Nothing behind a gate is dangerous. What hunts you is outside.
+
+Typed as zoo, animal park, petting zoo, wildlife park, reptile house or aviary. Zoo moves here from the forest.
+
+**The map.** Open ground, 8 by 8 squares, with paths, hedges and low walls. In the middle the aviary, a round hall of glass and iron, the landmark. Around it eight enclosures in an order from the seed, the entrance with two stone elephants at the capsule, the keepers' kitchen, and the little railway round everything.
+
+**Gates and levers** are what the place is about. Every enclosure has an iron gate and a yellow lever beside it, outside on the path.
+
+- A gate opens or shuts in 2 seconds and is as loud as a shutter.
+- **Swap the cage:** a hunter who stands inside when the gate shuts stays there for 25 seconds. It shakes the bars, gets angrier, and the same enclosure holds it only once.
+- A player inside is never locked in. There is a small door for staff, and no hunter fits through it.
+
+**Feeding time.** In the kitchen stand buckets: fruit, fish and leaves. One bucket per person, carried in both hands. Put the right one in front of a gate and the animals do the crew a favour for 60 seconds:
+
+| Animal | Eats | What it does |
+| --- | --- | --- |
+| Hippo | Fruit | Opens its mouth and keeps it open. Inside lies what visitors dropped: two to four good things. It shuts after 60 seconds, and whoever is inside comes out wet |
+| Giraffes | Leaves | Stand on the head and it lifts you to the lookout, 24 studs up. From there you see every hunter and the target for 10 seconds |
+| Penguins | Fish | March round the zoo in a line of twelve. No hunter dares to step over them, they wait until the line is past |
+| Flamingos | Fish | Stand on one leg like they do, and hunters think you are one. Works in the pond only |
+| Meerkats | Fruit | Stand up and point at the nearest hunter, all of them at once. Seen from 90 studs away |
+| Lion | Fish | Sleeps on. Without food he snores. Make a noise above 100 studs beside him and he roars: every hunter within 120 studs runs away from him for 8 seconds, once per contract |
+| Reptile house | Nothing | The chameleon is the wall. Stand still against the back wall for 2 seconds and nobody sees you while you stay |
+| Monkeys | Fruit | Without food they take one light thing from your pocket and hang it in the tyre. With food they bring one |
+
+**The little train** goes round once in 80 seconds. Jump on and ride, three wagons with two seats each. Heavy things fit on the last one. It whistles 3 seconds before every crossing, and it does not brake: whoever stands on the track, hunters too, is carried along on its nose to the next bend.
+
+**The aviary:** inside everything echoes, so noise carries twice as far. Run through it and the parrots fly up: for 6 seconds nobody in there can be seen, and everybody outside knows somebody is in there.
+
+**Breaking:** hedges, walls, the glass of the aviary, kiosks and gates. A broken gate lets the animals out: they stroll around, still friendly, always in the way.
+
+**Finds:** the keeper's whistle under a bench (10%): one blow, and every gate on the map shuts at once. The empty enclosure with the sign that describes you (7%): step in, press the button, and the recorded voice explains your habits to the crew. Who listens to the end finds a coin machine full of coins.
+
+**Treasure catch:** it sits in an enclosure of its own, and both levers, one at each end, have to be held at the same time. Alone, a bucket on one lever does it.
+
+**Difficulty:** 4. **Floors:** 1. **Traps:** the banana skin at the monkeys, the sprinkler.
+
+**Items:** Feeding schedule (Roll, common), Recording of a peacock (Loud, uncommon), Firefly jar (Glow, rare), Stone elephant, small (Heavy, epic), Ostrich egg (Fragile, legendary), The golden giraffe (Treasure, mythic).
+
+## Cruise ship in detail
+
+**The feeling:** the music still plays, the buffet is set, the ship leans. Nobody has been on board for years, and it has never missed a stop.
+
+Typed as cruise ship, cruise, ship, boat, ocean liner, ferry, yacht or titanic. Ship, boat and cruise move here from the space station and the beach. The ship leans, but it never sinks.
+
+**The map.** Halls and corridors on three decks: the engine room and the hold below, cabins, buffet, stage and laundry in the middle, the sun deck with pool, lifeboats and bridge on top. The ballroom with the stairs and the chandelier goes through all three, it is the landmark and the way between them. Two narrow staircases at the ends, and a dumb waiter for things from the hold to the buffet.
+
+**The swell** is what the place is about. Every 45 seconds the ship leans to one side for 7 seconds.
+
+- **Warning, 5 seconds:** the lamps swing, glasses ring, the horn sounds once, and an arrow on the brass plate beside each door shows the side.
+- **Then** everything loose slides to the lower side at 14 studs a second: carts, chairs, loot on the floor, the objective, people and hunters. A rail, a pillar or a door frame within 3 studs holds you, just jump at it or crouch. Whatever weighs more than a person slides faster.
+- Doors on the lower side fall shut and stay shut until it is over.
+- The swell never pushes anybody over the railing or down the stairs. Crouching beside a wall is always safe.
+
+**The wheel.** On the bridge somebody can turn it: then the crew decides to which side the next swell leans. So the heaviest piano comes home by itself, if the person at the wheel and the person at the piano understand each other. Each turn lasts for one swell.
+
+**The ship's horn.** A rope on the sun deck. One pull and for 10 seconds nobody hears anything else: hunters walk towards the funnels. Once every 90 seconds.
+
+**The chandelier.** In the ballroom it swings with the ship. Jump on it from the upper gallery and it carries you to the other side, over everything that stands below.
+
+**The leak.** After 3 minutes ankle-deep water comes into the lowest deck, after 6 minutes knee-deep. Everybody wades a third slower there, and what floats is easy to push. Two pumps, 8 seconds on the handle each, and it is dry for 2 minutes. It never gets deeper.
+
+**The buffet.** Silver domes. Lift one: food, which makes you faster or quieter for 30 seconds, or something good, or something that was sleeping there. Towel swans in the laundry are perfect cover: crouch among them.
+
+**Breaking:** cabin walls, the stage, deck chairs, railings inside, crates and portholes. A broken porthole lets in spray, and the floor in front of it is slippery.
+
+**Finds:** the band that never stopped (9%): three instruments play by themselves, and whoever holds the fourth and plays along for 12 seconds gets an encore: all hunters on that deck sway for 15 seconds. The guest who never checked out (7%): a cabin with light under the door and a tray outside. Bring the tray in from the buffet and he tips, generously.
+
+**Treasure catch:** it lies in the ship's safe, which slides with the swell. It only opens when it stands on the brass mark in the floor, so wait for the right wave, or steer.
+
+**Difficulty:** 6. **Floors:** 3. **Traps:** the loose carpet, the swinging door.
+
+**Items:** Paper napkin swan (Roll, common), Dinner gong (Loud, uncommon), Port lantern (Glow, rare), Anchor, hand luggage size (Heavy, epic), Ship in a bottle (Fragile, legendary), The captain's golden compass (Treasure, mythic).
 
 ## Candyland in detail
 
