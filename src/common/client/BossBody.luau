@@ -14,12 +14,14 @@ BossBody.Poses = {
 	Happy = { LidL = V(47, 0, 0), LidR = V(47, 0, 0), Head = V(-9, 0, 0), ArmL = V(0, 0, 40), ArmR = V(0, 0, -40), ForeL = V(0, 0, 50), ForeR = V(0, 0, -50), Jaw = V(8, 0, 0) },
 	Angry = { LidL = V(10, 0, 26), LidR = V(10, 0, -26), Head = V(3, 0, 0), ArmL = V(0, 0, 34), ArmR = V(0, 0, -34), ForeL = V(-38, 0, -92), ForeR = V(-38, 0, 92) },
 	Surprised = { Jaw = V(14, 0, 0), LidL = V(-68, 0, 0), LidR = V(-68, 0, 0), ArmL = V(0, 0, 60), ArmR = V(0, 0, -60) },
-	Cup = { ArmL = V(-40, -42, 0), ArmR = V(-40, 42, 0), ForeL = V(-50, -45, 0), ForeR = V(-50, 45, 0), LegL = V(-62, 0, 0), LegR = V(-62, 0, 0), LidL = V(-6, 0, 0), LidR = V(-6, 0, 0), Head = V(3, 0, 0) }, -- sitting, with something warm in both hands
+	Cup = { ArmL = V(-52, -4, -22), ArmR = V(-52, 4, 22), ForeL = V(-37, 4, -37), ForeR = V(-37, -4, 37), LegL = V(-62, 0, 0), LegR = V(-62, 0, 0), LidL = V(-6, 0, 0), LidR = V(-6, 0, 0), Head = V(3, 0, 0) }, -- sitting, with something warm in both hands
+	Hold = { ArmR = V(-14, 0, -10), ForeR = V(-88, 0, 14) }, -- something in his right hand, see hand
 	Point = { ArmR = V(-80, -8, 0), ForeR = V(-8, 0, 0), Head = V(0, -8, 0), Tie = V(-6, 0, 4) },
 	Wave = { ArmL = V(0, 0, 98), ForeL = V(0, 0, 62), LidL = V(-20, 0, 0), LidR = V(-20, 0, 0) },
 	Phone = { ArmR = V(-30, 0, -40), ForeR = V(-110, 0, 0), Head = V(0, 0, 6) },
 } :: { [string]: Turns }
 BossBody.High = 9.3 -- studs at scale 1, horns included
+local FIST = V(-0.45, -2, 0.45) -- from his elbow, the arm hanging down
 local OPEN = 47 -- turn of a lid that is shut
 
 export type Body = {
@@ -28,6 +30,7 @@ export type Body = {
 	talk: (boolean) -> (), -- his jaw moves
 	look: (Vector3?) -> (), -- his head turns there, as far as a neck goes
 	step: (CFrame, number, boolean?) -> (), -- where his feet are, the time since, and calm for no bouncing. He faces along +Z of it
+	hand: () -> CFrame?, -- the middle of his right fist, upright. nil before the first step
 	destroy: () -> (),
 }
 type Piece = { part: BasePart, name: string, joint: Vector3, offset: Vector3, under: string }
@@ -78,6 +81,7 @@ function BossBody.new(parent: Instance, scale: number?): Body?
 	local now: Turns = {}
 	local speaking, mouth, time, blink, stride, pace = false, 0, math.random() * 10, 2, 0, 0
 	local target: Vector3? = nil
+	local fist: CFrame? = nil
 	local last: Vector3? = nil
 	local phone = pieces.Phone and pieces.Phone.part
 	local function feel(name: string)
@@ -142,6 +146,10 @@ function BossBody.new(parent: Instance, scale: number?): Body?
 				world[name] = at
 				piece.part.CFrame = at * CFrame.new(piece.offset * size)
 			end
+			fist = if world.ForeR then root.Rotation + world.ForeR * (FIST * size) else nil
+		end,
+		hand = function()
+			return fist
 		end,
 		destroy = function()
 			model:Destroy()

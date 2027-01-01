@@ -202,6 +202,13 @@ local function build(film: Reel.Film, home: Instance): { Thing }
 				label.Parent, gui.Parent = gui, model
 				thing.label = label
 			end
+			for _, side in if row.paper and model:IsA("BasePart") then Enum.NormalId:GetEnumItems() else {} do
+				local skin = Instance.new("Texture")
+				skin.Texture, skin.Face, skin.StudsPerTileU, skin.StudsPerTileV, skin.Parent = row.paper :: string, side, 12, 12, model
+				if side == Enum.NormalId.Back and row.at and row.size then -- pieces of one wall go on where the other one ends
+					skin.OffsetStudsU, skin.OffsetStudsV = (row.at.X - row.size.X / 2) % 12, -(row.at.Y + row.size.Y / 2) % 12
+				end
+			end
 			if row.light then
 				local lamp = Instance.new("PointLight")
 				lamp.Range, lamp.Color, lamp.Shadows = row.light.range, row.light.color, false

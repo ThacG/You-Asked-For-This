@@ -16,12 +16,12 @@ Reel.Most = { length = 60, set = 400, shots = 40, lines = 40, sounds = 40, cover
 export type Key = { t: number, at: CFrame?, clear: number?, size: Vector3?, color: Color3?, glow: number?, ease: string? }
 -- on: it moves with that row. instead: only there when the model of that row is missing on this device. piece: folder in ReplicatedStorage and
 -- name. flame: { wide, long } engine fire that shoots down from it while it is not clear. door: a capsule is shut until this second.
--- model: a name among the things sent along. figure: a body that moves by itself. person: a player's character.
+-- paper: a picture that covers it all over, in tiles of 12 studs. model: a name among the things sent along. figure: a body that moves by itself. person: a player's character.
 export type Row = {
 	name: string?, at: CFrame?, clear: number?, size: Vector3?, color: Color3?, glow: number?, keys: { Key }?, on: string?, instead: string?,
 	shape: string?, material: string?, piece: { string }?, model: string?, scale: number?, figure: string?, mood: string?, person: number?, sits: boolean?,
 	text: string?, ink: Color3?, face: string?, hand: boolean?, light: { range: number, color: Color3 }?, outline: Color3?, rain: boolean?,
-	flame: { number }?, door: number?,
+	flame: { number }?, door: number?, paper: string?,
 }
 export type Shot = { t: number, from: CFrame, to: CFrame?, fov: number?, till: number?, ease: string? }
 export type Line = { t: number, seconds: number, name: string?, text: string }

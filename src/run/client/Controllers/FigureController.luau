@@ -3,6 +3,7 @@
 -- second, and every device walks the body there. Attributes of the part: Scale, Mood (a pose of BossBody), Talks, Looks (at whoever is nearest).
 -- Models inside the part: "Plain" stands in for the body where its pieces are missing, and "Carries" goes along at its attribute At. Every part of
 -- "Carries" says with its attribute Seat where it belongs in there, because a part may arrive long after the others have moved.
+-- With the attribute Grip it goes along with the right fist of a body that has one, that far from it.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -77,6 +78,10 @@ function FigureController.Start()
 					local at = item:GetAttribute("At")
 					if typeof(at) == "CFrame" then
 						figure.hold = (figure.hold or at):Lerp(at, 1 - math.exp(-5 * dt))
+						local grip, fist = item:GetAttribute("Grip"), if figure.body then figure.body.hand() else nil
+						if typeof(grip) == "CFrame" and fist then
+							figure.hold = figure.at:ToObjectSpace(fist * grip)
+						end
 						for _, piece in item:GetChildren() do
 							if piece:IsA("BasePart") then
 								piece.CFrame = figure.at * (figure.hold :: CFrame) * ((piece:GetAttribute("Seat") or CFrame.identity) :: CFrame)
