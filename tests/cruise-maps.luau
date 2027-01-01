@@ -127,12 +127,12 @@ return function(run: any, server: any, from: number, to: number): string
 			check("only what is known", Furniture.List[thing.kind] ~= nil and Smash.Class[thing.kind] ~= nil, thing.kind)
 			check("nothing solid in front of the capsule", thing.room ~= 1 or not overlap(thing, { x = 0, z = 14, w = 34, d = 28 }), thing.kind)
 		end
-		for _, name in { "GrandStairs", "ShipHatch", "ShipVoid", "ShowStage", "ShipBridge", "ShipFunnel", "Lifeboat", "SunPool" } do
+		for _, name in { "ShipStairs", "ShipHatch", "ShipVoid", "ShowStage", "ShipBridge", "ShipFunnel", "Lifeboat", "SunPool" } do
 			check(`one {name}`, many[name] == 1, tostring(many[name]))
 		end
 		check("two tables, two pumps, two engines, two ends of the lift", many.BuffetTable == 2 and many.ShipPump == 2 and many.ShipEngine == 2 and many.DumbWaiter == 2)
-		if pieces.ShipHatch and pieces.GrandStairs then
-			check("the way down begins between the stairs", pieces.ShipHatch.x == pieces.GrandStairs.x and pieces.ShipHatch.z - 400 == pieces.GrandStairs.z and math.abs((pieces.ShipHatch.turn - pieces.GrandStairs.turn) % (math.pi * 2)) < 0.01)
+		if pieces.ShipHatch and pieces.ShipStairs then
+			check("the way down begins between the stairs", pieces.ShipHatch.x == pieces.ShipStairs.x and pieces.ShipHatch.z - 400 == pieces.ShipStairs.z and math.abs((pieces.ShipHatch.turn - pieces.ShipStairs.turn) % (math.pi * 2)) < 0.01)
 		end
 
 		-- Whatever slides stays on the floor, away from stairs, and comes to rest where people get to.

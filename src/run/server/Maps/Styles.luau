@@ -20,6 +20,7 @@ export type Style = {
 	stone: string?, matt: boolean?, -- stone: posts and a cornice round wide openings, in this colour. matt: walls that lamps leave no white spots on
 	rock: boolean?, -- a cave: terrain grows over the walls, see Rock
 	tops: { string }?, -- outdoors: no ceiling, the lamps hang on wires, and these models stand on the walls
+	below: { wall: Surface, floor: Surface }?, above: { wall: Surface, floor: Surface }?, -- other walls and floors on a deck under the ground or over it
 	hang: { string }, at: { [string]: number }, -- what hangs on long walls, and how high
 }
 
@@ -104,6 +105,16 @@ Styles.List = {
 		wall = { art = "PlaceSurfacePoolWall", wide = 17, color = "8FBDB4", older = { art = "PlaceSurfaceHospitalWall", wide = 15, color = "B9D2C6" } }, floor = { art = "PlaceSurfacePoolFloor", wide = 16, high = 16, color = "CFC9B4", older = { art = "PlaceSurfaceHospitalFloor", wide = 16, high = 16, color = "CFC9B4" } }, ceiling = { art = "PlaceSurfacePoolCeiling", wide = 20, high = 20, color = "8C9A94", older = { art = "PlaceSurfaceMansionCeiling", wide = 20, high = 20, color = "8C9A94" } },
 		edge = "D9D2BE", trim = "6FA697", glow = "FFD9A0", lamp = Vector3.new(2, 2, 2), hung = 2, round = true, off = "8C8672", full = 0.85, exit = "DRY LAND", map = "NO RUNNING",
 		hang = { "LifeRing", "WallClock", "LifeRing", "WallNotice" }, at = { LifeRing = 6, WallClock = 9, WallNotice = 6 },
+	},
+	-- White above, mahogany and teal inside, warm lamps in brass. The sun deck has no ceiling, see ShipHall.
+	Cruise = {
+		mood = "Cruise", high = 17, open = { Wide = 13, Door = 9 }, names = true, puddles = 0.15,
+		stone = "6B3A26", matt = true,
+		wall = { art = "PlaceSurfaceCruiseWall", wide = 17, color = "2E6E73", older = { art = "PlaceSurfaceHotelWall", wide = 17, color = "2E6E73" } }, floor = { art = "PlaceSurfaceCruiseFloor", wide = 18, high = 18, color = "A8703F", older = { art = "PlaceSurfaceMansionFloor", wide = 18, high = 18, color = "A8703F" } }, ceiling = { art = "PlaceSurfaceCruiseCeiling", wide = 20, high = 20, color = "D8CDB4", older = { art = "PlaceSurfaceHotelCeiling", wide = 20, high = 20, color = "D8CDB4" } },
+		edge = "E9E2D0", trim = "C99B3A", glow = "FFCF92", lamp = Vector3.new(2, 2, 2), hung = 2, round = true, off = "8C8672", full = 0.8, exit = "GANGWAY", map = "ALL ABOARD, MOSTLY",
+		below = { wall = { art = "PlaceSurfacePrisonWall", wide = 15, high = 17, color = "6F7F78" }, floor = { art = "ShopSurfaceConcrete", wide = 24, high = 24, color = "5E6864" } },
+		above = { wall = { art = "PlaceSurfaceStationWall", wide = 13, high = 17, color = "F4F1E8" }, floor = { art = "PlaceSurfaceMansionFloor", wide = 18, high = 18, color = "D2A66E" } },
+		hang = { "LifeRing", "PaintingSmall", "LifeRing", "WallClock" }, at = { LifeRing = 6, PaintingSmall = 6, WallClock = 9 },
 	},
 	Circus = {
 		mood = "Circus", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.2, tops = { "BigTop", "FlagTop", "WheelTop" },

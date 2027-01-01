@@ -121,7 +121,7 @@ local function fixtures(now: Scene): { Fixture }
 	end
 	local function look(folder: Instance)
 		for _, item in folder:GetChildren() do
-			if item:IsA("Folder") and item.Name ~= "Thing" and item.Name ~= "Corn" and item.Name ~= "Can" and item.Name ~= "Lift" and item.Name ~= "Pool" then
+			if item:IsA("Folder") and item.Name ~= "Thing" and item.Name ~= "Corn" and item.Name ~= "Can" and item.Name ~= "Lift" and item.Name ~= "Pool" and item.Name ~= "Ship" then
 				look(item)
 			elseif item:IsA("BasePart") and item.Name ~= "Floor" and item.Name ~= "Roof" and item.Name ~= "Ceiling" and item.Name ~= "Lid" and item.Name ~= "MapBoard" and item.Name ~= "Food" then
 				for _, inner in item:GetChildren() do -- a skirting board stays when only the next piece of its wall goes
@@ -135,7 +135,7 @@ local function fixtures(now: Scene): { Fixture }
 		end
 	end
 	for _, item in now.map.folder:GetChildren() do
-		if item:IsA("Folder") and item.Name ~= "Corn" and item.Name ~= "Can" and item.Name ~= "Lift" and item.Name ~= "Pool" then
+		if item:IsA("Folder") and item.Name ~= "Corn" and item.Name ~= "Can" and item.Name ~= "Lift" and item.Name ~= "Pool" and item.Name ~= "Ship" then
 			look(item)
 		end
 	end
@@ -397,7 +397,7 @@ end
 SmashService.Landed = nil :: ((number, number, number) -> ())? -- set by whoever knows what is under it
 
 function SmashService.Open(x: number, z: number): boolean -- is there a hole in the roof up here?
-	return scene ~= nil and (scene.map.open or scene.open[`{(x + 0) // TILE},{(z + 0) // TILE}`] == true)
+	return scene ~= nil and (scene.map.open or (scene.map.sky ~= nil and scene.map.sky(z)) or scene.open[`{(x + 0) // TILE},{(z + 0) // TILE}`] == true)
 end
 
 -- Opens the roof around this spot, in whole tiles. The sky shines in from now on.

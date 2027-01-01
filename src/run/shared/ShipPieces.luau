@@ -26,7 +26,7 @@ do -- two flights that rise towards the back and meet the gallery, and between t
 		table.insert(solids, { side * 6.8, 1.9, 0, 1, 3.8, 28 }) -- the rail along the hatch
 	end
 	table.insert(solids, { 0, 1.9, -13.5, 14.6, 3.8, 1 })
-	row("GrandStairs", 50, 30, 19, "Fixed", "Wood", "7A3A26", solids)
+	row("ShipStairs", 50, 30, 19, "Fixed", "Wood", "7A3A26", solids)
 end
 row("ShipChandelier", 20, 20, 18, "Fixed", "Glass", "F2D9A0", {})
 row("BuffetTable", 26, 6, 8, "Firm", "Cloth", "F4EFE2", { { 0, 2, 0, 26, 4, 6 } }, { { "BuffetJelly", -9, 4, 0, 0 } })

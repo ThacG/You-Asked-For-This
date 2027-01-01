@@ -118,7 +118,7 @@ function Ship.lay(plan: any, seed: number): any?
 			table.insert(list, { x = x, z = z, turn = thing.turn or 0, thing = i, room = thing.room })
 		end
 		local kind = thing.kind
-		if kind == "GrandStairs" or kind == "ShipHatch" then -- with the floor in front of the way down
+		if kind == "ShipStairs" or kind == "ShipHatch" then -- with the floor in front of the way down
 			local x, z = Ship.at(thing, 0, 4)
 			local across = math.abs(math.sin(thing.turn or 0)) > 0.5
 			shut(x, z, thing.w + (if across then 8 else 0), thing.d + (if across then 0 else 8))

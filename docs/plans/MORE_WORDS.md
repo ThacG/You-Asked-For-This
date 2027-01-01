@@ -795,7 +795,7 @@ Typed as cruise ship, cruise, ship, boat, ocean liner, ferry, yacht or titanic. 
 **State on 1 January 2027:** nothing of it is in the game. Stopped before the first line of code. This is the plan that came out of reading the generator. None of it has been tried.
 
 - **Decks:** the entry deck is the ground, the lower one lies at -19 and the upper one at +19, so `Storeys.Levels.Cruise = { -1, 1 }`. Storeys.add has to start the upper deck from the ground and not from the lower deck, and Rooms has to put level 1 at `ROOF + 2` although it is the third entry. A deck without two stairwells far apart or without one of its rooms means another ground, as for the pool.
-- **Ballroom:** 80 x 80 and 46 high, with a gallery at 19 on all sides. Doors lead from it into the upper deck. The middle of GrandStairs (50 x 30) is open and leads down into the hold, which always lies under the ballroom. Only people use these ways, hunters take the stairwells.
+- **Ballroom:** 80 x 80 and 46 high, with a gallery at 19 on all sides. Doors lead from it into the upper deck. The middle of ShipStairs (50 x 30) is open and leads down into the hold, which always lies under the ballroom. Only people use these ways, hunters take the stairwells.
 - **The lean:** the map never turns. The server moves loot, the objective and hunters (`CreatureService.Drift`) and never into a wall, a stairwell or the hatch. Every client pushes its own body, as with the waves of the pool. The camera tips by about 2 degrees, and not at all with reduced effects. Nothing is pushed within 26 studs of the capsule.
 - **Doors** only shut when nobody and nothing stands in them, and not in the last 30 seconds.
 - **Safe:** it has two places in one wide room, and the map counts as good only if hunters get through with the safe at either end. The treasure is parked until the safe opens.
@@ -807,7 +807,7 @@ Width, depth and height in studs, four rows on the sheet.
 
 | Model | Size | Limit | Remarks |
 | --- | --- | ---: | --- |
-| GrandStairs | 50 x 30 x 19 | 20,000 | The landmark with the chandelier. Two arms that meet, steps to walk on |
+| ShipStairs | 50 x 30 x 19 | 20,000 | The landmark with the chandelier. Two arms that meet, steps to walk on |
 | ShipChandelier | 20 x 20 x 18 | 8,000 | Hangs from its top, swings, a ring to stand on |
 | BuffetTable | 26 x 6 x 8 | 8,000 | Jelly is a piece of its own and wobbles. Domes are SilverDome |
 | ShowStage | 34 x 16 x 16 | 8,000 | Drum kit, saxophone and bass are pieces of their own |
