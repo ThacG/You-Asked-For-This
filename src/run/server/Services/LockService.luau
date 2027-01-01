@@ -4,6 +4,7 @@ local Config = require(Run.RunConfig)
 local Pieces = require(Run.DepthPieces)
 local RunText = require(Run.RunText)
 local Lock = require(script.Parent.Parent.Lock)
+local Pings = require(script.Parent.Parent.Pings)
 local Print = require(script.Parent.Parent.SmallPrint)
 local Body = require(script.Parent.Parent.Body)
 local Creatures = require(script.Parent.CreatureService)
@@ -161,6 +162,7 @@ function Service.Build(bird: Model, prompt: ProximityPrompt, release: () -> ())
 				for _, obj in ctx.lockObjects do
 					if obj.Parent and obj:GetAttribute("DepthLabel") then
 						obj:SetAttribute("Ping", workspace:GetServerTimeNow() + 20)
+						Pings.add(obj, obj.Position, workspace:GetServerTimeNow() + 20)
 					end
 				end
 				State.Tell(p, if generator then "CratePower" else "CrateCards")

@@ -709,6 +709,11 @@ function CreatureService.Chased(id: number, x: number, z: number, near: number):
 	return false
 end
 
+-- How many copies of the target run about.
+function CreatureService.Doubles(): number
+	return if scene then #scene.fakes else 0
+end
+
 -- Takes away every copy that this says yes to.
 function CreatureService.Crumble(gone: (Model) -> boolean): number
 	local count = 0

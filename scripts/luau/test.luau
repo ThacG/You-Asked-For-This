@@ -124,7 +124,7 @@ local function load(which: any): any
 		end
 		local environment: { [string]: any } = {
 			script = node(path), require = load, Random = Random, task = task, game = game, workspace = {}, warn = print,
-			Vector3 = roblox.Vector3, Vector2 = roblox.Vector2, Color3 = roblox.Color3, CFrame = roblox.CFrame, UDim2 = roblox.UDim2, UDim = roblox.UDim, Font = roblox.Font, ColorSequence = roblox.ColorSequence, NumberSequence = roblox.NumberSequence, NumberRange = roblox.NumberRange, Enum = roblox.Enum,
+			Vector3 = roblox.Vector3, Vector2 = roblox.Vector2, Color3 = roblox.Color3, CFrame = roblox.CFrame, UDim2 = roblox.UDim2, UDim = roblox.UDim, Font = roblox.Font, ColorSequence = roblox.ColorSequence, NumberSequence = roblox.NumberSequence, NumberRange = roblox.NumberRange, Enum = roblox.Enum, Region3 = roblox.Region3,
 		}
 		for key, value in stage or {} do
 			environment[key] = value
@@ -1296,6 +1296,27 @@ end)
 later("difficulty", function(test)
 	return test(node(RUN), node(SERVER))
 end)
+-- The way back: the strip on top, what the crew knows about the task, and the signs of every building.
+later("compass", function(test)
+	return test(load(`{RUN}/Compass.luau`), load(`{SERVER}/Seeking.luau`), load(`{SERVER}/Pings.luau`))
+end)
+later("compass-service", function(test)
+	return test(theatre)
+end)
+later("compass-client", function(test)
+	return test(theatre)
+end)
+for _, id in { "Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mansion", "Station", "Museum", "Hotel", "Airport", "Pool", "Cavern" } do
+	SUITES[`signs-{string.lower(id)}`] = function()
+		local shop = id == "Supermarket"
+		return load("tests/signs.luau")(load(`{SERVER}/Signs.luau`), if shop then load(layout) else load(maze).of(id), if shop then nil else load(`{SERVER}/Storeys.luau`), load(`{SERVER}/Backrooms/Secrets.luau`), if shop then nil else load(`{SERVER}/Maps/Styles.luau`), id, 30)
+	end
+end
+for _, id in { "Supermarket", "Backrooms", "Mansion", "Hospital", "Airport", "Cavern", "City" } do
+	SUITES[`signs-built-{string.lower(id)}`] = function()
+		return load("tests/signs-built.luau")(theatre, id, if id == "City" then load(`{SERVER}/Open/Field.luau`).of(id) else nil)
+	end
+end
 later("watch", function(test) -- whom somebody who is down may watch, and that a broken rule never stops the clock
 	stage = { task = {
 		spawn = function(act: any, ...: any): thread

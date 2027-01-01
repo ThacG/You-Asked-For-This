@@ -599,8 +599,8 @@ function ProblemController.Start()
 	bar = Kit.box(plate, 8, 34, 328, 7, Kit.YELLOW, 4)
 	Kit.fit(gui, sign)
 	local scale = sign:FindFirstChildOfClass("UIScale") :: UIScale
-	local function below() -- the clock and a message
-		sign.Position = UDim2.new(0.5, 0, 0, 8 + 164 * scale.Scale)
+	local function below() -- the clock, the compass and a message
+		sign.Position = UDim2.new(0.5, 0, 0, 8 + 190 * scale.Scale)
 	end
 	scale:GetPropertyChangedSignal("Scale"):Connect(below)
 	below()

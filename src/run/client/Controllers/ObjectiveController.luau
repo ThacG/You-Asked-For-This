@@ -47,7 +47,7 @@ local function build(i: number): Mark
 	return { base = base, gem = gem, arrow = arrow, words = words, at = nil, text = "" }
 end
 
--- What the server says. The capsule never gets a marker: finding the way back is part of the job (Thac, 1 January 2027).
+-- What the server says. The capsule gets no marker here, it is on the strip of CompassController.
 local function read()
 	table.clear(goals)
 	if State.get("Phase") ~= "Contract" then

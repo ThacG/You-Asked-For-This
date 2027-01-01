@@ -129,6 +129,8 @@ RunText.Phases = {
 	Ended = "RUN OVER",
 }
 
+RunText.Capsule = "CAPSULE" -- on every sign outdoors that points there
+
 -- The plate that drops down when the doors are about to shut. Left: with the name of whoever pressed the button.
 RunText.Closing = {
 	Left = "%s IS LEAVING", Last = "DOORS CLOSING", Half = "30 SECONDS LEFT", Minute = "ONE MINUTE LEFT",

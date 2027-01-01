@@ -20,7 +20,7 @@ These steps describe Endless.
 2. The crew fills in a contract in 20 seconds: a thing, a place, a monster and a problem. Words the game does not know become the closest thing it has.
 3. Head office picks a random task for the thing: catch, photograph, rescue, feed, round up, assemble, deliver, guard, wake up, replace, find the real one, throw a party or make a rainbow. The pinata of a party has to be bonked until it bursts, and then every sweet that rolled out counts, picked up by walking over it. A rainbow has two ends far apart, and both have to be lit at once: an end stays lit while somebody stands there and a little longer, for one person alone long enough to run to the other.
 4. The sheet in the capsule names the place, every monster and every problem, also the ones head office adds. Right outside, every place has a map of itself with its rooms, its safe houses and what lies on the other floors. One minute before the end each place gives its own sign, only the supermarket has its closing announcement.
-5. Finish the task and be back in the capsule before the doors shut. Nothing on the screen points to the capsule: finding the way back is part of the job. Outdoors its column of light and the HOME signs still help.
+5. Finish the task and be back in the capsule before the doors shut. A [compass](#finding-the-way) shows which way it is, and signs lead there on foot.
 6. Vote: end the run and get paid, or go deeper. Then choose: another run or the lobby.
 
 Whoever is down watches the others. The bar at the bottom shows whose eyes they follow, and its arrows (or A and D, or the shoulder buttons) switch to somebody else. When the one they watch goes down too, it moves on by itself. Carried home, they get their own view back.
@@ -323,6 +323,23 @@ Held back outside Studio until the models are there. Until then the words mean w
 - Each level after the first adds 3% to the chance that a find is one rarity better, up to 30%.
 - **Mutations** roll on their own, so 5% and 10% together are 0.5%. They change the size, the surface or both and multiply the value. A bad one makes it cheaper, such as Rusty (2.5%, × 0.5), the rarest is Boss's Own (0.015%, × 40). Several on one item multiply each other in full, so × 10 and × 20 are × 200. Some are five times as likely where they fit, such as Frozen with a yeti.
 
+## Finding the way
+
+A strip below the clock turns with the camera. Whatever is out of view waits at its end behind an arrow, and a small arrow says above or below. It can be switched off in the settings.
+
+| On the strip | When |
+| --- | --- |
+| The capsule, a mint house with its distance in metres | Always, except aboard |
+| The thing of the contract, a yellow diamond | Once somebody of the crew has seen it: within 40 studs on the same floor, or in a clear line up to 140 studs (60 in the dark). A find that shows everything counts too. It stays where it was last seen, with a question mark, until somebody gets there and it has gone |
+| A wide yellow zone with a question mark | After 60 seconds without finding it, and never narrower than 35 degrees to either side. It is made from a circle of 70 studs the thing is somewhere in, and it is off by a little for everybody. The true place never leaves the server |
+| Where a task goes on | As before, from the start of that step |
+| Colleagues, a lamp in their colour with their first letter | While they are outside. Red with an exclamation mark when they are down |
+| What somebody pointed out, a blue lamp | 8 seconds for POINT, 20 for the switches of a locked crate |
+
+While copies of the thing run about, nobody can tell which one it is, so none of them is shown.
+
+**Signs.** In every building a sign with somebody running hangs over the opening that leads back, in every room, and a second one beside it where there is a choice. They follow the shortest walk, also over stairs, never through a wall that can move and through a staff room only when there is no other way. They light themselves, so they work in a blackout, and they fall with the wall they hang on. The mansion and the cavern have wooden ones. Outdoors a lamp and a column of mint light stand over the capsule, signs with CAPSULE point straight there, and at the crossings of the city road signs follow the streets.
+
 ## Money
 
 - Money from runs buys things in the office shop.
@@ -362,6 +379,8 @@ The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares 
 | Time, pay, levels, speed | [RunConfig.luau](../src/run/shared/RunConfig.luau) |
 | Tasks | [Objectives](plans/OBJECTIVES.md) |
 | Tools of the tasks | [Tools.luau](../src/run/shared/Tools.luau) |
+| The compass, and what the crew may know | [Compass.luau](../src/run/shared/Compass.luau), [Seeking.luau](../src/run/server/Seeking.luau), [Pings.luau](../src/run/server/Pings.luau) |
+| Signs on the way back | [Signs.luau](../src/run/server/Signs.luau) |
 | Side jobs, trouble, locks: how often | [Workload.luau](../src/run/shared/Workload.luau) |
 | Side jobs: what they are and pay | [Jobs.luau](../src/run/shared/Jobs.luau), [SmallPrint.luau](../src/run/server/SmallPrint.luau) |
 | Trouble and its shutter, locks | [Trouble.luau](../src/run/server/Trouble.luau), [Lock.luau](../src/run/server/Lock.luau) |

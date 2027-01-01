@@ -270,6 +270,7 @@ Items and abilities: Z, B, V and H on a keyboard, held to aim and let go to use.
 | Shake | run `MoodController.Thump()`: strength times the share, `SurpriseController` (rumble) goes through it |
 | Bob | run `CameraController` eyes(), `HandsController` (calm) |
 | Text | lobby `Ui.fit` and `Kit.fit` (`scale.Scale` times `Settings.TextScale[...]`, but never wider than the screen) |
+| Compass | run `CompassController` draw() |
 | Hints | run `HudController`: the line with tips. Warnings and problems stay. |
 | Mouse | both: `UserInputService.MouseDeltaSensitivity = value / 100` |
 | Pad | run `CameraController` eyes(): turn the camera by the right stick times `(value - 100) / 100` on top of Roblox's own |
