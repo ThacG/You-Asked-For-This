@@ -1,0 +1,144 @@
+--!strict
+-- The rules of active items and abilities that need neither parts nor players: uses, waiting, aiming, the way through the air and how fast
+-- somebody runs. The server decides with them, the client uses the same ones to show at once what will happen. The numbers are in Gear.
+local Gear = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Gear")) :: any
+
+local Rules = {}
+
+Rules.Slots = { "Item1", "Item2", "Skill1", "Skill2" }
+Rules.Every = 0.15 -- seconds between two presses of one person, whatever they press
+Rules.Door = 14 -- nothing large lands this close to the capsule, as for the giants
+Rules.Late = 20 -- in the last seconds nobody is pulled away from the capsule
+
+-- What somebody has used in this contract. Kept by user, so that leaving and coming back fills nothing up.
+export type Hand = { used: { [string]: number }, ready: { [string]: number }, asked: number }
+
+function Rules.hand(): Hand
+	return { used = {}, ready = {}, asked = 0 }
+end
+
+-- Uses left, or nil for what has none to run out of.
+function Rules.left(hand: Hand, id: string, grade: number): number?
+	local now = Gear.grade(id, grade)
+	return if now and now.uses then math.max(0, now.uses - (hand.used[id] or 0)) else nil
+end
+
+-- Why not now, or nil.
+function Rules.refuse(hand: Hand, id: string, grade: number, clock: number): string?
+	if Rules.left(hand, id, grade) == 0 then
+		return "GearEmpty"
+	elseif clock < (hand.ready[id] or 0) then
+		return "GearWait"
+	end
+	return nil
+end
+
+function Rules.spend(hand: Hand, id: string, grade: number, clock: number)
+	hand.used[id] = (hand.used[id] or 0) + 1
+	hand.ready[id] = clock + Gear.wait(id, grade)
+end
+
+-- Where somebody looks, from two angles. nil for anything that is no angle.
+function Rules.way(yaw: any, pitch: any): Vector3?
+	if type(yaw) ~= "number" or type(pitch) ~= "number" or not (math.abs(yaw) <= 3.15) or not (math.abs(pitch) <= 1.58) then
+		return nil
+	end
+	return Vector3.new(math.sin(yaw) * math.cos(pitch), math.sin(pitch), math.cos(yaw) * math.cos(pitch))
+end
+
+function Rules.angles(way: Vector3): (number, number)
+	return math.atan2(way.X, way.Z), math.asin(math.clamp(way.Y, -1, 1))
+end
+
+-- Which of these somebody looks at. wide: how many degrees beside it still count. What is close is large, so there it may be more.
+-- list: anything with a place. seen: is nothing in between? Only asked for the best ones.
+function Rules.pick(list: { any }, from: Vector3, way: Vector3, reach: number, wide: number, seen: ((any) -> boolean)?): any
+	local near = {}
+	for _, one in list do
+		local to = one.at - from
+		local far = to.Magnitude
+		if far <= reach and far > 0.1 then
+			local off = math.deg(math.acos(math.clamp(to.Unit:Dot(way), -1, 1)))
+			if off <= math.max(wide, math.deg(math.atan(2 / far))) then
+				table.insert(near, { one = one, score = off + far * 0.1 })
+			end
+		end
+	end
+	table.sort(near, function(a, b)
+		return a.score < b.score
+	end)
+	for _, entry in near do
+		if not seen or seen(entry.one) then
+			return entry.one
+		end
+	end
+	return nil
+end
+
+-- The way through the air -------------------------------------------------------------------------------------------------------------
+
+-- How long a way of several points is.
+function Rules.long(points: { Vector3 }): number
+	local far = 0
+	for i = 2, #points do
+		far += (points[i] - points[i - 1]).Magnitude
+	end
+	return far
+end
+
+-- Where on it somebody is. share: 0 at the start, 1 at the end.
+function Rules.along(points: { Vector3 }, share: number): Vector3
+	local left = Rules.long(points) * math.clamp(share, 0, 1)
+	for i = 2, #points do
+		local leg = points[i] - points[i - 1]
+		if left <= leg.Magnitude then
+			return if leg.Magnitude > 0 then points[i - 1] + leg * (left / leg.Magnitude) else points[i]
+		end
+		left -= leg.Magnitude
+	end
+	return points[#points]
+end
+
+-- Seconds for it. Never so short that nobody sees it.
+function Rules.flight(points: { Vector3 }, speed: number): number
+	return math.max(0.25, Rules.long(points) / speed)
+end
+
+-- Overtime ----------------------------------------------------------------------------------------------------------------------------
+
+-- What Overtime does to every speed right now. The times are attributes of the player, in the time of the server.
+function Rules.legs(player: Player, clock: number): number
+	local from = player:GetAttribute("OverFrom") :: number?
+	if not from or clock < from then
+		return 1
+	elseif clock < (player:GetAttribute("OverUntil") :: number? or 0) then
+		return player:GetAttribute("OverFast") :: number? or 1
+	elseif clock < (player:GetAttribute("PantUntil") :: number? or 0) then
+		return player:GetAttribute("OverSlow") :: number? or 1
+	end
+	return 1
+end
+
+-- Nobody gets tired while it lasts. The bill comes afterwards.
+function Rules.running(player: Player, clock: number): boolean
+	return Rules.legs(player, clock) > 1
+end
+
+-- Anything that keeps somebody from using their hands and head. Shared, so that the client does not ask for nothing.
+local HELD = { "Swallowed", "Frozen", "Hidden", "Flight", "Whirled", "Turtle", "Detention", "Bubble", "Frog", "Vine", "Slide", "Balloon", "Ride", "Pulled" }
+function Rules.held(player: Player, clock: number): boolean
+	for _, name in HELD do
+		local value = player:GetAttribute(name)
+		if value ~= nil and value ~= false and (type(value) ~= "number" or name ~= "Pulled" or value > clock) then
+			return true
+		end
+	end
+	for _, name in { "Pinned", "Hugged", "Clammed", "Fallen" } do -- until then
+		if (tonumber(player:GetAttribute(name)) or 0) > clock then
+			return true
+		end
+	end
+	return false
+end
+
+return Rules

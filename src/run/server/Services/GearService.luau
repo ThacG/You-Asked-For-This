@@ -1,0 +1,163 @@
+--!strict
+-- Active items and abilities in a contract. A client only says which slot it pressed and where it looks. Everything else is decided here:
+-- what lies in the slot, whether it is ready, whether somebody is able to use it, and then by the rules of the thing itself in Gears.
+-- The numbers are in Common.Gear, what the screens do with it is in GearController and GearShow.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
+
+local Body = require(script.Parent.Parent.Body)
+local CapsuleService = require(script.Parent.CapsuleService)
+local Gear = require(ReplicatedStorage.Common.Gear)
+local Gears = script.Parent.Parent.Gears
+local Guard = require(script.Parent.Parent.Guard)
+local Perks = require(ServerScriptService.Common.Perks)
+local Reach = require(Gears.Reach)
+local Rules = require(ReplicatedStorage.Run.GearRules)
+local StateService = require(script.Parent.StateService)
+
+local GearService = {}
+
+-- use: returns why not, or nil when it happened. step: some times a second. drop: this person went down or left. clear: the contract is over.
+type Act = { use: (Reach.Ask) -> string?, step: (number) -> (), drop: (Player, number) -> (), clear: () -> () }
+local BubbleWrap = require(Gears.BubbleWrap)
+local ACTS: { [string]: Act } = {
+	BubbleWrap = BubbleWrap :: any, GrapplingStapler = require(Gears.GrapplingStapler) :: any, Overtime = require(Gears.Overtime) :: any, Stamp = require(Gears.Stamp) :: any,
+}
+
+local hands: { [number]: Rules.Hand } = {}
+local open = false
+
+local function handOf(player: Player): Rules.Hand
+	local hand = hands[player.UserId] or Rules.hand()
+	hands[player.UserId] = hand
+	return hand
+end
+
+local function set(player: Player, name: string, value: any)
+	if player:GetAttribute(name) ~= value then
+		player:SetAttribute(name, value)
+	end
+end
+
+-- For the slots on the screen: how many uses are left, and when it works again.
+local function show(player: Player)
+	local along, hand = Perks.loadout(player), handOf(player)
+	for _, slot in Rules.Slots do
+		local one = along[slot]
+		local ready = if one then hand.ready[one.id] else nil
+		set(player, "Ready" .. slot, ready)
+		if one and string.sub(slot, 1, 4) == "Item" then
+			set(player, "ItemLeft" .. string.sub(slot, 5), Rules.left(hand, one.id, one.grade))
+		end
+	end
+end
+
+-- Everything that is going on ends. What lies in the slots stays.
+function GearService.Rest()
+	open = false
+	for id, act in ACTS do
+		Guard.run(`End {id}`, act.clear)
+	end
+	for _, player in Players:GetPlayers() do
+		set(player, "Pulled", nil)
+	end
+end
+
+function GearService.Unload()
+	GearService.Rest()
+	Reach.Load(nil)
+end
+
+-- A new contract: everything is full again.
+function GearService.Load(map: any)
+	GearService.Unload()
+	Reach.Load(map)
+	StateService.Set("Door", CapsuleService.Threshold.Position) -- for the colour of the aim
+	table.clear(hands)
+	for _, player in Players:GetPlayers() do
+		show(player)
+	end
+end
+
+-- ends: when the doors shut, which can change.
+function GearService.Open(ends: (() -> ...number)?)
+	open = true
+	if ends then
+		Reach.Left = function(now)
+			return (ends()) - now
+		end
+	end
+end
+
+function GearService.Step(now: number)
+	if not open then
+		return
+	end
+	for id, act in ACTS do
+		Guard.run(id, act.step, now)
+	end
+	for _, player in Players:GetPlayers() do
+		show(player)
+	end
+end
+
+-- Went down, or is gone.
+function GearService.Drop(player: Player)
+	local now = workspace:GetServerTimeNow()
+	for id, act in ACTS do
+		Guard.run(`Drop {id}`, act.drop, player, now)
+	end
+end
+
+-- A hit is about to hurt somebody. True when something of theirs takes it.
+function GearService.Takes(player: Player, away: Vector3?): boolean
+	return open and BubbleWrap.pops(player, away)
+end
+
+-- Why this person cannot use anything right now, or nil.
+local function unable(player: Player, kind: string, now: number): string?
+	local root, humanoid = Body.root(player), Body.humanoid(player)
+	if not root or not humanoid then
+		return "GearNot"
+	elseif CapsuleService.Contains(root.Position) then
+		return "GearInside"
+	elseif not Reach.able(player, now) then
+		return "GearNot"
+	elseif kind == "Item" and player:GetAttribute("Carrying") and not player:GetAttribute("Light") then
+		return "GearArms"
+	end
+	return nil
+end
+
+-- A press. slot: one of Rules.Slots. yaw, pitch: where they look. Only called while the contract runs, see RunDirector.
+function GearService.Use(player: Player, slot: any, yaw: any, pitch: any)
+	local now, way = workspace:GetServerTimeNow(), Rules.way(yaw, pitch)
+	if not open or type(slot) ~= "string" or not way then
+		return
+	end
+	local one, hand = Perks.loadout(player)[slot], handOf(player)
+	local act, row = one and ACTS[one.id], one and Gear.get(one.id)
+	local grade = one and Gear.grade(one.id, one.grade)
+	if not one or not act or not row or not row.ready or not grade or now - hand.asked < Rules.Every then
+		return
+	end
+	hand.asked = now
+	local why = Rules.refuse(hand, one.id, one.grade, now) or unable(player, row.kind, now)
+	if not why then
+		local root = Body.root(player) :: BasePart
+		local ask: Reach.Ask = { player = player, root = root, from = root.Position + Reach.Eyes, way = way, now = now, grade = grade, level = one.grade }
+		why = act.use(ask)
+	end
+	if why then
+		StateService.Gear:FireClient(player, { kind = one.id, what = "No", by = player.UserId, slot = slot, why = why, when = now, level = one.grade })
+		if why ~= "GearWait" then -- that one the slot shows by itself
+			StateService.Tell(player, why)
+		end
+		return
+	end
+	Rules.spend(hand, one.id, one.grade, now)
+	show(player)
+end
+
+return GearService

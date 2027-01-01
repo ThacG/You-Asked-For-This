@@ -22,6 +22,9 @@ Nerve.Loss = {
 	Glove = 21,
 	Trap = 27,
 	Crackers = 25,
+	Stamp = 24,
+	Staple = 12,
+	Bubble = 10,
 } :: { [string]: number }
 
 local function row(nerve: number, weak: string, laughs: string, name: string, value: number, line: string, joke: string)
