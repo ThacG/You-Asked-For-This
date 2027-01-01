@@ -1588,6 +1588,7 @@ function ContractService.Start()
 		end
 	end
 	SmashService.Hit = crush
+	StoryService.Hit = crush
 	SmashService.Gone = StorageService.Settle
 	ProblemService.Hit = crush
 	ProblemService.Extend = ContractService.Extend

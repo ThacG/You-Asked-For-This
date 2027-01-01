@@ -58,6 +58,7 @@ local getRun: () -> any = function()
 	return nil
 end
 StoryService.Home = nil :: (() -> ())? -- the job is done, LEAVE works. Set by ContractService
+StoryService.Hit = nil :: ((Player, number, string) -> ())? -- something fell on somebody. Set by ContractService
 
 function StoryService.Bind(get: () -> any)
 	getRun = get
@@ -496,6 +497,12 @@ local function stage(now: Live): any
 			CreatureService.Unseen = if rule then function(_mind: any, person: any): boolean
 				return rule(person.id)
 			end else nil
+		end
+	end
+	function self.hurt(id: number, damage: number) -- something of the chapter fell on them. The same short mercy as after every other hit
+		local player = Players:GetPlayerByUserId(id)
+		if not gone() and not now.home and player and person(player) and StoryService.Hit then
+			StoryService.Hit(player, damage, "Stomp")
 		end
 	end
 	function self.flock(count: number, x: number, z: number): { any } -- more of the animal this chapter has, that nobody can catch
