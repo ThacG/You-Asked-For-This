@@ -311,7 +311,7 @@ Held back outside Studio until the models are there. Until then the words mean w
 
 - Money from runs buys things in the office shop.
 - Robux only buys gamepasses, which help or look good and never win a run. Nothing that is bought is random.
-- Gear has levels and always helps. Supplies are used up, one bag goes along on each run. Looks for the capsule and the torch only look good.
+- Gear has levels and always helps. Supplies are used up. Two of them come along on a run, chosen in the inventory (MY ITEMS) and never in the shop. They lie in two slots of their own and take no room from loot. A third slot is for an ability. There are no abilities yet, and a second one opens at level 20. Looks for the capsule and the torch only look good.
 - The five passes say SOON until they exist on Roblox.
 
 ## For everybody

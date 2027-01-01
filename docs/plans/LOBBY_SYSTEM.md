@@ -38,7 +38,8 @@ type View = {
 	earned: number,                     -- all money ever earned
 	owned: { [string]: number },        -- item ID -> level (1 for looks)
 	supplies: { [string]: number },     -- supply ID -> how many at home
-	bag: { [string]: boolean },         -- supplies that come along on the next run, 3 kinds at most
+	kit: { [string]: string },          -- item slot "1" or "2" -> supply that comes along on the next run. An older `bag` is turned into it once
+	skills: { [string]: string },       -- ability slot -> ability. There are none yet
 	equipped: { [string]: string },     -- slot -> item ID, only what is really worn
 	passes: { [string]: boolean },      -- pass ID (our name) -> has it now
 	credits: { [string]: number },      -- pass number as text -> paid gifts that could not be delivered and may go to somebody else for free
@@ -53,7 +54,7 @@ type View = {
 | `InvokeServer("Open")` | `{ ok = true, view = View }` |
 | `InvokeServer("Buy", itemId, have)` | `{ ok, reason?, view }` |
 | `InvokeServer("Wear", slot, itemId or false)` | `{ ok, reason?, view }`. `false` takes it off. |
-| `InvokeServer("Bag", supplyId, true or false)` | `{ ok, reason?, view }` |
+| `InvokeServer("Item", slot 1 or 2, supplyId or false)` | `{ ok, reason?, view }` |
 | `InvokeServer("Pass", passId)` | `{ ok, reason? }`. The server opens Roblox's own purchase window. The result comes as News. |
 | `InvokeServer("GiftList")` | `{ ok, reason?, view, people }`. Everybody else in this server, each `{ id, name, display, has }` |
 | `InvokeServer("GiftFind", text)` | `{ ok, reason?, view, person }`. A user name or a user ID, also of somebody who is not in the game. At most 6 a minute. |
@@ -61,7 +62,7 @@ type View = {
 
 `have` is what the screen shows before the press: the level or count, `view.owned[id] or 0` for gear and looks, `view.supplies[id] or 0` for supplies. If it no longer fits, the answer is `Changed` with a fresh view, so a double press buys once. After a refusal simply draw the new view.
 
-Reasons: `Money`, `Owned` (highest level), `Full` (9 of a supply), `Locked` (a record is missing, see `item.needs`), `Soon` (not for sale yet), `PassOnly`, `Changed`, `NotYours`, `BagFull`, `NoSuchItem`, `Busy` (the last request still runs, or too many), `Failed` (Roblox did not answer, nothing was taken), `Has` (pass is owned already). For gifts: `GiftSelf`, `GiftHas`, `GiftNobody`, `GiftName` (nothing usable typed), `GiftAsk` (Roblox did not answer, so nothing was charged), `GiftBusy` (somebody is giving them this pass right now), `GiftShut` (not for sale yet), `GiftWait` (the last gift of this pass was for somebody else and is less than 5 minutes old, its receipt may still come), `GiftMaybe` (a credit was sent but Roblox gave no answer, it may still arrive).
+Reasons: `Money`, `Owned` (highest level), `Full` (9 of a supply), `Locked` (a record is missing, see `item.needs`), `Soon` (not for sale yet), `PassOnly`, `Changed`, `NotYours`, `NoSuchItem`, `Busy` (the last request still runs, or too many), `Failed` (Roblox did not answer, nothing was taken), `Has` (pass is owned already). For gifts: `GiftSelf`, `GiftHas`, `GiftNobody`, `GiftName` (nothing usable typed), `GiftAsk` (Roblox did not answer, so nothing was charged), `GiftBusy` (somebody is giving them this pass right now), `GiftShut` (not for sale yet), `GiftWait` (the last gift of this pass was for somebody else and is less than 5 minutes old, its receipt may still come), `GiftMaybe` (a credit was sent but Roblox gave no answer, it may still arrive).
 
 Useful for drawing, all pure: `Shop.List`, `Shop.Sections` (the tabs `Gear`, `Supplies`, `Capsule`, `Style`), `Shop.get(id)`, `Shop.Waiting[id]` (draw as COMING SOON), and with the view `Shop.next(view, id)` for the price of the next level (nil when finished) and `Shop.refuse(view, view.cash, id, have)` for the reason a button is grey.
 
@@ -163,6 +164,7 @@ On every player, set by the server in both places. Never trust them from a clien
 | `PerkHands` 0 or 1 | extra pockets |
 | `PerkHaggle` 1 to 1.1 | what the buyer pays (done, in StallService) |
 | `PerkCompass` 0 or 1 | shows the way home (not for sale yet) |
+| `Item1`, `Item2`, `ItemLeft1`, `ItemLeft2` | in a run: what lies in the item slots, and 0 once it is used up |
 | `BagBiscuit`, `BagWakeCall`, `BagSpareTool` | in a run: 1 while the supply is still there |
 | `EquipTitle`, `EquipTrail`, `EquipTorch`, `EquipMug`, `EquipOfficeWall`, `EquipOfficeFloor`, `EquipOfficeDesk`, `EquipOfficeLamp` | ID of the item worn, look it up with `Shop.get` |
 | `PassCrewCoffee` and so on | true while the pass is owned |
@@ -191,13 +193,13 @@ What stands in an office comes from the player: `Shown`, `Level`, `Stars`.
 
 ```lua
 Perks.start("Lobby" | "Run")                 -- once per server
-Perks.pack(player, runId)                    -- run: takes the bagged supplies along. Yields. As often as you like for the same run.
+Perks.pack(player, runId)                    -- run: takes what is in the item slots along. Yields. As often as you like for the same run.
 Perks.use(player, "WakeCall"): boolean       -- run: true when it was still there. Does not yield, saves in the background.
 Perks.flush(players)                         -- before a teleport: unsaved settings are written now. Yields, 5 s at most.
 Perks.refresh(player)                        -- reads the profile again and tells the client. Yields.
 Ending.settle(userId, runId, total, goods, summary): boolean -- statistics, pay and leaderboards of one finished run, once per run
 Ending.summary(record, total, goods): Summary?  -- { depth, contracts, objectives, value, won }
-Profile.read / buy / equip / bag / settings / finish / pack / use -- every change is one atomic save
+Profile.read / buy / equip / item / settings / finish / pack / use -- every change is one atomic save
 Boards.post(userId, stats)                   -- used by Ending and on joining the lobby
 ```
 

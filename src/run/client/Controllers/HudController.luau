@@ -437,7 +437,7 @@ end
 local function drawGear()
 	local me, count = Players.LocalPlayer, pockets()
 	for i, one in gear do
-		one.base.Position = UDim2.fromOffset((WIDE - STEP * count) / 2 - 20 - (#gear - i + 1) * (GEAR + 9) + 9, TOP + 14)
+		one.base.Position = UDim2.fromOffset((WIDE - STEP * count) / 2 - 20 - (#gear - i + 1) * (GEAR + 9) + 9, if UserInputService.PreferredInput == Enum.PreferredInput.Touch then TOP - 112 else TOP + 14) -- over the walking stick
 		local id = me:GetAttribute(`Item{i}`)
 		local used = id ~= nil and me:GetAttribute(`ItemLeft{i}`) == 0
 		local key = if id then `{id}{used}` else nil
