@@ -27,8 +27,8 @@ export type Seen = { id: string, count: number, best: number, day: number }
 export type Page = { id: string, open: { Seen }, locked: { number } }
 export type Totals = { have: number, of: number, pages: { [string]: { have: number, of: number } } }
 export type Act = { tab: (string) -> (), close: () -> (), page: (id: string) -> () }
-export type View = { panel: Frame, show: (boolean) -> (), totals: (Totals, bonus: any) -> (), draw: (Page?) -> (), at: () -> string, step: (by: number) -> () }
-type Spot = { seen: Seen?, rank: number }
+export type View = { panel: Frame, show: (boolean) -> (), totals: (Totals, bonus: any) -> (), draw: (Page?) -> (), leaves: ({ any }) -> (), at: () -> string, step: (by: number) -> () }
+type Spot = { seen: Seen?, rank: number, own: any? } -- own: the row of a loose leaf, as the server sent it
 
 -- The tabs along the upper edge, each opens the first page of its kind.
 local PARTS = {
@@ -77,7 +77,8 @@ end
 function IndexView.new(gui: ScreenGui, act: Act): View
 	local desk = Kit.desk(gui, "Index")
 	local panel = desk.panel
-	local at = 1 -- the page, as a number in Index.Pages
+	local pages: { any } = table.clone(Index.Pages) -- and the loose leaves behind them, see leaves
+	local at = 1 -- the page, as a number in pages
 	local spots: { Spot } = {}
 	local chosen = 1
 	local totals: Totals? = nil
@@ -88,7 +89,7 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 	local open: (number) -> ()
 	for i, one in PARTS do
 		local key = Kit.press(panel, "", 214 + (i - 1) * 50, 42, 46, 52, one.color, CUT.Ink, 15, function()
-			for number, page in Index.Pages do
+			for number, page in pages do
 				if one.page == page.id or (one.page == "@" and page.group == "Places") then
 					open(number)
 					return
@@ -118,7 +119,7 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 	local name = Kit.marker(panel, "", 66, 92, 236, 36, 22)
 	local function arrow(x: number, turn: number, by: number): Kit.Press
 		local press = Kit.press(panel, "", x, 89, 42, 42, CUT.White, CUT.Ink, 20, function()
-			open((at - 1 + by) % #Index.Pages + 1)
+			open((at - 1 + by) % #pages + 1)
 		end)
 		press.key.Name = if by > 0 then "Next" else "Before"
 		press.key:SetAttribute("Sfx", "PageFlip")
@@ -141,7 +142,11 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 		local function plain(spot: Spot) -- everything that has no model here: its sign, and the dark card of what is unknown
 			cover:ClearAllChildren()
 			local entry = if spot.seen then Index.Rows[spot.seen.id] else nil
-			if not entry then
+			if spot.own then
+				Icons.paper(cover, spot.own.icon or "Contract", UDim2.new(0.5, 0, 0, 28), 44)
+				local label = Kit.text(cover, tostring(spot.own.name):upper(), 3, 47, W - 12, 26, Kit.size(tostring(spot.own.name), W - 14, 14, 2), CUT.Ink, CENTER, Kit.COMIC)
+				label.TextWrapped, label.TextTruncate = true, Enum.TextTruncate.None
+			elseif not entry then
 				local dark = Kit.box(cover, 14, 8, W - 34, H - 46, DARK, 14)
 				dark.Rotation = -2
 				Kit.text(dark, WORDS.Unknown, 0, 0, W - 34, H - 46, 26, CUT.White, CENTER, Kit.HAND)
@@ -212,12 +217,31 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 		view:ClearAllChildren()
 		large:ClearAllChildren()
 		local spot = spots[chosen]
-		local page = Index.Pages[at]
-		local kind = string.sub(page.entries[1], 1, 1)
+		local page = pages[at]
+		local kind = if page.leaf then "" else string.sub(page.entries[1], 1, 1)
 		if not spot then
 			title.Text, line.Text = "", if loading then WORDS.Loading else ""
 			for _, row in rows do
 				row.all.Visible = false
+			end
+			return
+		end
+		if page.leaf then -- nothing here is worth anything, so there is only what it says
+			local own = spot.own
+			title.Text = if own then tostring(own.name):upper() else WORDS.Unknown
+			title.TextSize = Kit.size(title.Text, 268, 24)
+			line.Text = ""
+			for _, row in rows do
+				row.all.Visible = false
+			end
+			if own then
+				Icons.paper(large, own.icon or "Contract", UDim2.fromScale(0.5, 0.5), 96)
+				local words = Kit.text(large, tostring(own.line or ""), -58, 150, 296, 190, Kit.size(tostring(own.line or ""), 290, 21, 6), CUT.Ink, CENTER, Kit.HAND)
+				words.TextWrapped, words.TextTruncate, words.TextYAlignment, words.RichText = true, Enum.TextTruncate.None, Enum.TextYAlignment.Top, true
+			else
+				local dark = Kit.box(large, 48, 4, 84, 96, DARK, 18)
+				dark.Rotation = -3
+				Kit.text(dark, WORDS.Unknown, 0, 0, 84, 96, 34, CUT.White, CENTER, Kit.HAND)
 			end
 			return
 		end
@@ -264,15 +288,16 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 	end
 
 	local function drawLeft()
-		local page = Index.Pages[at]
+		local page = pages[at]
 		local mine = if totals then totals.pages[page.id] else nil
 		name.Text = page.name:upper()
 		name.TextSize = Kit.size(page.name, 206, 23)
-		local have, of = if mine then mine.have else 0, #page.entries
+		local have, of = if page.leaf then page.have elseif mine then mine.have else 0, if page.leaf then page.of else #page.entries
 		count.Text = `{have}/{of}`
 		count.TextSize = Kit.size(count.Text, 72, 26)
 		fill.Size, fill.Visible = UDim2.fromOffset(math.max(20, 124 * have / math.max(1, of)), 20), have > 0
 		prize.Text = (if have >= of then WORDS.Full else WORDS.Sales):format(percent(Index.PageSell))
+		burst.Visible = not page.leaf -- it is worth nothing, and says so
 		burst.ImageColor3 = if have >= of then CUT.Leaf else CUT.White
 		local here = part(page)
 		for i, key in parts do
@@ -286,7 +311,7 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 		shelf.set(spots, true)
 		drawLeft()
 		drawRight()
-		act.page(Index.Pages[at].id)
+		act.page(pages[at].id)
 	end
 
 	Kit.keys(gui, panel, {
@@ -298,10 +323,10 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 			tabs.step(1)
 		end,
 		[Enum.KeyCode.ButtonL2] = function()
-			open((at - 2) % #Index.Pages + 1)
+			open((at - 2) % #pages + 1)
 		end,
 		[Enum.KeyCode.ButtonR2] = function()
-			open(at % #Index.Pages + 1)
+			open(at % #pages + 1)
 		end,
 	})
 	if Players.LocalPlayer then
@@ -329,10 +354,14 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 		end,
 		draw = function(page) -- nil: something went wrong, the page stays empty
 			loading = false
-			if page and page.id ~= Index.Pages[at].id then
+			if page and page.id ~= pages[at].id then
 				return -- somebody has turned the page meanwhile
 			end
 			spots = {}
+			for _, own in if page then (page :: any).rows or {} else {} do
+				table.insert(spots, { seen = { id = tostring(own.name), count = 1, best = 0, day = 0 }, rank = 1, own = own })
+			end
+			local leaf = spots[1] ~= nil
 			for _, seen in if page then page.open else {} do
 				if Index.Rows[seen.id] then
 					table.insert(spots, { seen = seen, rank = Index.Rows[seen.id].rank })
@@ -347,17 +376,29 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 				elseif a.rank ~= b.rank then
 					return a.rank < b.rank
 				end
-				return if a.seen and b.seen then a.seen.id < b.seen.id else false
+				return if a.seen and b.seen and not leaf then a.seen.id < b.seen.id else false
 			end)
 			chosen = math.clamp(chosen, 1, math.max(1, #spots))
 			shelf.set(spots)
 			drawRight()
 		end,
+		leaves = function(list) -- { id, name, have, of }, what the server says is in this binder besides the index
+			local id = pages[at].id
+			pages = table.clone(Index.Pages)
+			for _, one in list do
+				table.insert(pages, { id = one.id, name = one.name, group = "Leaves", entries = {}, leaf = true, have = one.have, of = one.of })
+			end
+			at = 1
+			for number, page in pages do
+				at = if page.id == id then number else at
+			end
+			drawLeft()
+		end,
 		at = function()
-			return Index.Pages[at].id
+			return pages[at].id
 		end,
 		step = function(by)
-			open((at - 1 + by) % #Index.Pages + 1)
+			open((at - 1 + by) % #pages + 1)
 		end,
 	}
 end

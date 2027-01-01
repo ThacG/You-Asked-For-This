@@ -10,6 +10,7 @@ local Index = require(ReplicatedStorage.Common.Index)
 local Items = require(ReplicatedStorage.Common.Items)
 local Levels = require(ReplicatedStorage.Common.Levels)
 local Mutations = require(ReplicatedStorage.Common.Mutations)
+local Rows = require(ReplicatedStorage.Common.Rows)
 
 export type Thing = { k: string, v: number, m: { string }? }
 type Person = { n: { [string]: number }, xp: number, won: number, lost: number, places: { [string]: number }, open: { [string]: number } } -- open: entries of the index they met or did
@@ -117,6 +118,11 @@ function Tally.jobs(everybody: { any }, rows: { any })
 	end
 end
 
+-- What a contract counts as. One that only the Extras know is work like any other, but opens nothing in the index.
+function Tally.plain(sheet: any): any
+	return if sheet and sheet.extra then { hard = sheet.hard, depth = sheet.depth, task = "Extra", spec = {} } else sheet
+end
+
 -- A contract is settled. everybody: who is still on the crew. won: done and home. sheet: from the desk.
 function Tally.contract(everybody: { any }, sheet: any, won: boolean)
 	local xp = Levels.contract(tonumber(sheet.hard) or Levels.Middle, sheet.depth or 1, won)
@@ -180,7 +186,7 @@ function Tally.close(crew: { number }, items: { any }?, seed: number?): { [strin
 			continue
 		end
 		local first, taker = out[tostring(item.first)], out[tostring(if item.place == "Cargo" then item.first else item.owner)]
-		if first and Items.Rows[item.kind] then
+		if first and Items.Rows[item.kind] and not Rows.is(item.kind) then
 			first.n.Best = math.max(first.n.Best or 0, item.value)
 			first.n.Odd = (first.n.Odd or 0) + (if item.m then 1 else 0)
 			first.n.Cargo = (first.n.Cargo or 0) + (if item.place == "Cargo" then 1 else 0)

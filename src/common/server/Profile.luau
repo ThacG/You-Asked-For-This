@@ -12,6 +12,7 @@ local Daily = require(ReplicatedStorage.Common.Daily)
 local Index = require(ReplicatedStorage.Common.Index)
 local Levels = require(ReplicatedStorage.Common.Levels)
 local Likes = require(ReplicatedStorage.Common.Likes)
+local Rows = require(ReplicatedStorage.Common.Rows)
 local Settings = require(ReplicatedStorage.Common.Settings)
 local Shop = require(ReplicatedStorage.Common.Shop)
 local Stats = require(ReplicatedStorage.Common.Stats)
@@ -425,6 +426,34 @@ function Profile.like(ownerId: number, visitorId: number, day: number): (string?
 		return likes ~= nil
 	end)
 	return reason, profile
+end
+
+-- Remembers small things for the Extras: no money, no experience, and not part of the index. goods: rewards that only they know, see Rows.
+-- Returns what was new of ids.
+local MARKS = 80
+function Profile.mark(userId: number, ids: { string }, day: number, goods: { string }?): ({ string }, Shop.Profile)
+	local new: { string } = {}
+	local profile = change(userId, function(now)
+		new = {}
+		local count, got = 0, false
+		for _ in now.marks do
+			count += 1
+		end
+		for _, id in ids do
+			if not now.marks[id] and count < MARKS then
+				now.marks[id] = day
+				count += 1
+				table.insert(new, id)
+			end
+		end
+		for _, id in goods or {} do
+			if Rows.good(id) and (now.owned[id] or 0) == 0 then
+				now.owned[id], got = 1, true
+			end
+		end
+		return #new > 0 or got
+	end)
+	return new, profile
 end
 
 function Profile.bag(userId: number, id: any, on: any): (string?, Shop.Profile)

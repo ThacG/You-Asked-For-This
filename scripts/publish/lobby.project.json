@@ -49,6 +49,9 @@
           },
           "ClickController": {
             "$path": "../../src/run/client/Controllers/ClickController.luau"
+          },
+          "NoteController": {
+            "$path": "../../src/run/client/Controllers/NoteController.luau"
           }
         }
       }

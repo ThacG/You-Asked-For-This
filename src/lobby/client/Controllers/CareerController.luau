@@ -148,6 +148,12 @@ local function startIndex()
 		if career.rev ~= rev then
 			rev = career.rev
 			table.clear(pages)
+			task.spawn(function()
+				local answer = Career.call("Leaves")
+				if answer.ok and type(answer.leaves) == "table" then
+					view.leaves(answer.leaves)
+				end
+			end)
 		end
 		view.totals(career.index, career.bonus)
 	end)

@@ -10,10 +10,12 @@ local Bank = require(ServerScriptService.Common.Bank)
 local Boards = require(ServerScriptService.Common.Boards)
 local Career = require(ServerScriptService.Common.Career)
 local Daily = require(ReplicatedStorage.Common.Daily)
+local Extras = require(ServerScriptService.Common.Extras)
 local Index = require(ReplicatedStorage.Common.Index)
 local PassDesk = require(ServerScriptService.Common.PassDesk)
 local Perks = require(ServerScriptService.Common.Perks)
 local Profile = require(ServerScriptService.Common.Profile)
+local Rows = require(ReplicatedStorage.Common.Rows)
 local TimeCard = require(ReplicatedStorage.Common.TimeCard)
 local Watcher = require(ServerScriptService.Common.Watcher)
 
@@ -122,7 +124,13 @@ local ACTIONS: { [string]: (Player, any, any) -> (string?, { [string]: any }?) }
 	end,
 	Page = function(player, id)
 		local page = Index.view(Perks.book(player), id)
+		if not page and type(id) == "string" and #id <= 20 then -- a loose leaf: its rows come along, only those this player has
+			page = Extras.call("Lobby", "Page", player, id)
+		end
 		return if page then nil else "NoPage", { page = page }
+	end,
+	Leaves = function(player) -- which loose leaves are in their binder, see Extras
+		return nil, { leaves = Extras.call("Lobby", "Leaves", player) or {} }
 	end,
 	Stash = function(player, from)
 		local mine = of(player)
@@ -186,6 +194,9 @@ local ACTIONS: { [string]: (Player, any, any) -> (string?, { [string]: any }?) }
 			local profile, account = Profile.read(userId), Bank.read(userId)
 			known = { at = os.clock(), view = { profile = profile, public = Career.public(userId, name, profile, account.coins, Bank.shown(account, Career.view(profile).stands), {}) } }
 			away[userId] = known
+			for _, thing in known.view.public.shown do
+				Rows.show({ thing.k })
+			end
 		end
 		if not Career.may(known.view.profile, function()
 			return friends(player, userId)

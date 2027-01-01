@@ -217,6 +217,10 @@ local function goalText(phase: string, sheet: any): (string, string)
 			tip = `Try {nerves.weak}. It laughs at {nerves.laughs}.`
 		end
 		local twist = if turn % 2 == 0 or not sheet.big then RunText.Twists[sheet.twists[1 + math.floor(turn / 2) % math.max(1, #sheet.twists)]] else nil
+		local extra = sheet.extra
+		if extra and extra.tips then
+			return extra.goal or "", if news then news else extra.tips[1 + turn % #extra.tips]
+		end
 		local title = Objectives.title(sheet.task, RunText.name(sheet.spec.target):upper())
 		if task and (turn % 2 == 0 or task.mood == "Scared" or Players.LocalPlayer:GetAttribute("TaskBag")) then -- the task comes first, everything else in between
 			return `{title}  {task.have}/{task.need}{row.unit or ""}`, taskText(row, task)
@@ -661,13 +665,13 @@ local function notify(reason: string, value: any)
 		TweenService:Create(hurt, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play()
 	end
 	local news = if reason == "Surprise" then RunText.Surprises[value] else nil
-	local words = if news then { news.title, news.warn, if value == "Bonus" then "info" else "warn" } elseif reason == "TaskDone" or reason == "TaskStart" then taskNews(reason, value) else RunText.Notices[reason]
+	local words = if reason == "Note" and type(value) == "table" then { value.title, value.line, value.sign or "info" } elseif news then { news.title, news.warn, if value == "Bonus" then "info" else "warn" } elseif reason == "TaskDone" or reason == "TaskStart" then taskNews(reason, value) else RunText.Notices[reason]
 	if not words or State.get("Phase") == "Ended" then -- the pay slip says it all
 		return
 	end
 	toastTurn += 1
 	local turn = toastTurn
-	toastTitle.Text, toastLine.Text = words[1], if words[2]:find("%%") and not news then words[2]:format(value) else words[2]
+	toastTitle.Text, toastLine.Text = words[1], if words[2]:find("%%") and not news and reason ~= "Note" then words[2]:format(value) else words[2]
 	if toastSign then
 		toastSign:Destroy()
 	end

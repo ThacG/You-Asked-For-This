@@ -44,6 +44,9 @@ local function pick(): string?
 		return if not ending then nil elseif GOOD[ending.kind] then "Win" else "Lose"
 	elseif phase ~= "Contract" or not sheet then
 		return "Capsule"
+	elseif sheet.extra then -- its map says what plays, if anything
+		local map = workspace:FindFirstChild("ContractMap")
+		return map and map:GetAttribute("Tune") :: string?
 	elseif table.find(sheet.twists, "Freeze") then
 		return nil -- in this one the music is the problem, and nobody may mistake another song for it
 	elseif os.clock() - giantAt < HOLD then

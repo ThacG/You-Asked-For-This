@@ -12,6 +12,7 @@ local Fair = require(script.Parent.Parent.Open.Fair)
 local Field = require(script.Parent.Parent.Open.Field)
 local Floor = require(script.Parent.Parent.Floor)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
+local Lands = require(script.Parent.Parent.Open.Lands)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
 local MapBoard = require(script.Parent.MapBoard)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
@@ -182,10 +183,11 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 	workspace.Terrain:WriteVoxelChannels(region, VOXEL, { SolidOccupancy = solid, SolidMaterialIndex = kind })
 end
 
-export type Options = { lamps: number?, sealed: boolean?, slick: boolean?, finds: { string }? }
+export type Options = { lamps: number?, sealed: boolean?, slick: boolean?, finds: { string }?, land: string? }
 
 function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: string): any
-	local layout = Field.of(id)
+	local own = if options and options.land and Lands.List[options.land] then options.land else id -- a land of its own under the name of a known place
+	local layout = Field.of(own)
 	local plan: Field.Plan = Secrets.add(layout.plan(seed), layout, if options then options.finds else nil, seed)
 	Decks.clear(plan)
 	local land, height = plan.land, plan.height
@@ -243,7 +245,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		Floor.set(nil)
 		workspace.Terrain:Clear()
 	end)
-	earth(threshold, plan, id, tomb)
+	earth(threshold, plan, own, tomb)
 
 	local function group(name: string): Folder
 		local item = Instance.new("Folder")

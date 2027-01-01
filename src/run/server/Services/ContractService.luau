@@ -20,6 +20,7 @@ local Floor = require(script.Parent.Parent.Floor)
 local Giant = require(script.Parent.Parent.Creatures.Giant)
 local Guard = require(script.Parent.Parent.Guard)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
+local Extras = require(game:GetService("ServerScriptService").Common.Extras)
 local Lifting = require(ReplicatedStorage.Run.Lifting)
 local Rolling = require(script.Parent.Parent.Rolling)
 local Train = require(script.Parent.Parent.Train)
@@ -342,6 +343,8 @@ end
 
 -- Every part ends by itself. One that fails must not keep the next map from being built.
 function ContractService.Unload()
+	Extras.call("Run", "Unload")
+	RunText.Other = nil
 	Guard.run("End Depth.Reset", Depth.Reset)
 	Guard.run("End RackService.Unload", RackService.Unload)
 	Guard.run("End ObjectiveService.Unload", ObjectiveService.Unload)
@@ -752,12 +755,17 @@ function ContractService.Load(newSheet: any)
 		sheet.spec.location = "Supermarket"
 	end
 	local maps = script.Parent.Parent.Maps
+	local extra = sheet.extra -- a contract that only the Extras know: nothing of ours gets mixed into it
+	if extra then
+		StateService.Set("DepthReport", nil)
+	end
+	RunText.Other = extra and extra.names
 	local builder = if sheet.spec.location ~= "Supermarket" then maps.Rooms elseif big then maps.BigShop else maps.Supermarket
 	-- Something this strong comes through the ceiling, so its building has the ground floor only.
 	local beast = sheet.monster
 	local tall = workspace:GetAttribute("DevGiant") ~= nil
 		or beast ~= nil and (beast.form == "Outside" or Sizes.power((Fit.Rows.Monsters[beast.id] or {} :: any).power or 2, beast.size) >= 4)
-	map = (require :: any)(builder).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery"), finds = FindService.Roll(sheet), flat = tall }, sheet.spec.location)
+	map = (require :: any)(builder).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery"), finds = if extra then nil else FindService.Roll(sheet), flat = tall, land = extra and extra.land }, sheet.spec.location)
 	if not map.seconds and sheet.spec.target ~= "Duck" then -- the first shop only has birds
 		sheet.spec = table.clone(sheet.spec)
 		sheet.spec.target = "Chicken"
@@ -786,15 +794,25 @@ function ContractService.Load(newSheet: any)
 		player:SetAttribute("SlowUntil", nil)
 	end
 	map.folder:SetAttribute("Turn", CapsuleService.Threshold) -- clients need it to place threats
+	Extras.call("Run", "Map", map, sheet)
 	map.folder.Parent = workspace
 
 	local kinds, total = {}, 0
+	local odds: { [string]: number } = {}
 	for kind, look in RunConfig.Loot do
-		if look.odds == 0 then
-			continue
+		if look.odds ~= 0 then
+			odds[kind] = look.odds
 		end
+	end
+	if extra and extra.items and #extra.items > 0 then
+		odds = {}
+		for _, kind in extra.items do
+			odds[kind] = 1
+		end
+	end
+	for kind, share in odds do
 		table.insert(kinds, kind)
-		total += look.odds
+		total += share
 	end
 	table.sort(kinds)
 	local spots = {}
@@ -804,12 +822,13 @@ function ContractService.Load(newSheet: any)
 		end
 	end
 	local high = table.clone(map.upper or {}) -- spots on the upper floors of a house, worth the way up
-	for _ = 1, Depth.Plan(map, sheet, math.min(math.floor(sheet.loot * (map.lootShare or 1)), #spots + #high)) do
+	local most = math.min(math.floor(sheet.loot * (map.lootShare or 1)), #spots + #high)
+	for _ = 1, if extra then most else Depth.Plan(map, sheet, most) do
 		local pool = if #high > 0 and (#spots == 0 or random:NextNumber() < 0.4) then high else spots
 		local at = table.remove(pool, random:NextInteger(1, #pool)) :: Vector3
 		local roll, pick = random:NextNumber(0, total), kinds[1]
 		for _, kind in kinds do
-			roll -= RunConfig.Loot[kind].odds
+			roll -= odds[kind]
 			if roll <= 0 then
 				pick = kind
 				break
@@ -821,7 +840,9 @@ function ContractService.Load(newSheet: any)
 
 	Floor.Deck = map.deck
 	StrikeService.Load(map)
-	SurpriseService.Load(map, sheet, if #spots > 0 then spots else map.loot)
+	if not extra then
+		SurpriseService.Load(map, sheet, if #spots > 0 then spots else map.loot)
+	end
 	ProblemService.Load(map, sheet, map.loot)
 
 	if map.calm then
@@ -833,9 +854,13 @@ function ContractService.Load(newSheet: any)
 		CurseService.Load(map, sheet.monster, Random.new(sheet.seed + 77))
 		ShiftService.Load(map, sheet.seed)
 		map.depth = sheet.depth
-		PlaceService.Load(map, sheet.spec.location, sheet.seed, RunConfig.depth(sheet.depth).reward)
+		if not extra then
+			PlaceService.Load(map, sheet.spec.location, sheet.seed, RunConfig.depth(sheet.depth).reward)
+		end
 		PyramidService.Load(map, sheet.seed, RunConfig.depth(sheet.depth).reward)
-		FindService.Load(map, sheet)
+		if not extra then
+			FindService.Load(map, sheet)
+		end
 		GiantService.Load(map, sheet)
 		map.folder:SetAttribute("Echoes", has("Echoes"))
 	else
@@ -897,7 +922,7 @@ function ContractService.Load(newSheet: any)
 	if ball or train then -- it has no legs of its own: it is kicked, or it follows
 		CreatureService.Confine()
 	end
-	if map.calm and map.plan then
+	if map.calm and map.plan and not extra then
 		local spots = ObjectiveService.Spots()
 		local around = if Toughness.of(sheet.spec.target).far then table.move(spots, 1, math.min(#spots, 8), 1, {}) else nil
 		local x, z = toMap(body and (body :: BasePart).Position or Vector3.zero)
@@ -905,11 +930,16 @@ function ContractService.Load(newSheet: any)
 		TrapService.Load(map, sheet, spots, around)
 	end
 	Guard.run("Rack", RackService.Load, sheet.task) -- a contract without its tools can still be done
+	if extra then
+		Extras.call("Run", "Load", map, sheet, bird)
+		return
+	end
 	Depth.Build(bird :: Model, prompt, function()
 		if map.calm and (sheet.task == "Catch" or TrickService.Anytime(sheet.spec.target)) then -- most tricks are all about being caught
 			TrickService.Load(map, sheet.spec.target, bird :: Model, sheet.seed, sheet.depth)
 		end
 	end, addThreat)
+	Extras.call("Run", "Load", map, sheet, bird)
 
 	if map.calm then
 		return
@@ -948,6 +978,7 @@ function ContractService.Open(now: number)
 	Guard.run("Start SurpriseService", SurpriseService.Open, now, sheet.seconds)
 	Guard.run("Start GiantService", GiantService.Open, now)
 	Guard.run("Start ProblemService", ProblemService.Open, now)
+	Extras.call("Run", "Open", now, round.deadline)
 	talkAt, rolledAt = now + 4, now
 	table.clear(hitAt)
 	if has("LowGravity") then
@@ -1060,6 +1091,7 @@ local function strike(player: Player, how: string, away: Vector3, share: number?
 		StateService.Tell(player, if CurseService.Spares(player, how) then "LetGo" else how, away)
 		CurseService.Struck(player, how)
 	end
+	Extras.call("Run", "Struck", player, how)
 end
 
 local function dangers(crew: { Player }, now: number)

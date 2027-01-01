@@ -182,9 +182,21 @@ function Weather.clear()
 	Weather.Dim, indoors = 0, 0
 end
 
+-- A map that brings its own air: the same numbers as above, as text. Returns whether they could be used.
+function Weather.learn(id: string, text: any): boolean
+	local ok, place = pcall(function(): any
+		local raw = game:GetService("HttpService"):JSONDecode(text)
+		return { day = look(table.unpack(raw.day)), dusk = look(table.unpack(raw.dusk)), dark = look(table.unpack(raw.dark)), drone = raw.drone, loud = raw.loud }
+	end)
+	if ok then
+		Weather.Places[id] = place
+	end
+	return ok
+end
+
 -- Called every frame while an open place is outside. evening: 0 to 1. storm and fog: how thick they are, 0 to 1.
 function Weather.draw(id: string, evening: number, dark: boolean, fog: number, storm: number, dt: number)
-	local place = Weather.Places[id]
+	local place = Weather.Places[id] or Weather.Places.Beach
 	local want = mix(place.day, place.dusk, evening)
 	if dark then
 		want = place.dark

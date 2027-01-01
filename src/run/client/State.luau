@@ -4,6 +4,8 @@ local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local RunText = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunText"))
+
 local State = {}
 local folder = ReplicatedStorage:WaitForChild("RunState") :: Configuration
 local cache: { [string]: { text: string, value: any } } = {}
@@ -18,12 +20,18 @@ end
 function State.list(name: string): any
 	local text = folder:GetAttribute(name)
 	if type(text) ~= "string" then
+		if name == "Sheet" then
+			RunText.Other = nil
+		end
 		return nil
 	end
 	local known = cache[name]
 	if not known or known.text ~= text then
 		known = { text = text, value = HttpService:JSONDecode(text) }
 		cache[name] = known
+		if name == "Sheet" then -- a contract may have names of its own
+			RunText.Other = known.value and known.value.extra and known.value.extra.names
+		end
 	end
 	return known.value
 end

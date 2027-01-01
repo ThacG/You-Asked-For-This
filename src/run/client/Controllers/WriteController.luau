@@ -185,6 +185,7 @@ local LINE = 39 -- the height of one printed line
 local SMALL = 21 -- and of two short ones side by side
 local ROOM = 2 -- this many extra lines from head office are printed in full. More of them share their lines, so that the paper still fits a phone
 local MOST = #Blanks.Order + RunConfig.MostTwists + RunConfig.MostCompany
+local extraNote: TextLabel
 local rows: { Row } = {}
 local printed = 0
 
@@ -219,6 +220,8 @@ local function buildPaper()
 		box(foot, dash * 12, 2, 7, 2, Kit.SLATE)
 	end
 	pay = text(foot, "", 6, 11, 170, 36, 25, Hardware.INK)
+	extraNote = text(slip, "", 120, 60, 348, 64, 27, INK_RED, Enum.TextXAlignment.Center) -- stamped across the slip, only when a contract brings one
+	extraNote.Rotation, extraNote.ZIndex, extraNote.TextWrapped, extraNote.TextTruncate = -7, 9, true, Enum.TextTruncate.None
 	local depthBox = box(foot, 180, 12, 112, 34, Kit.YELLOW, 6)
 	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, depthBox)
 	depthText = text(depthBox, "", 0, 0, 112, 34, 21, Hardware.INK, Enum.TextXAlignment.Center)
@@ -252,6 +255,13 @@ local function shape(row: Row, x: number, y: number, short: boolean)
 end
 
 local function writeRow(row: Row, line: any, index: number, seed: number, short: boolean)
+	if line.lead then -- it brings its own words, all of them
+		row.lead.Text, row.word.Text, row.note.Text, row.by.Text, row.hard.Text = line.lead, line.word or "", line.note or "", "", ""
+		row.lead.Size = UDim2.fromOffset(146, 24)
+		row.note.TextColor3 = Kit.SLATE
+		row.strike.Visible, row.stamp.Visible = false, false
+		return
+	end
 	local twist = RunText.Twists[line.id]
 	local task = if line.task then Objectives.row(line.task) else nil
 	if line.blank == "Office" then
@@ -278,8 +288,11 @@ local function writeRow(row: Row, line: any, index: number, seed: number, short:
 			row.note.Text = if twist then `{RunText.NoSuchPlace} {twist.name}. {twist.tip}` else RunText.with(RunText.Fits[line.fit], line.id)
 		end
 	end
+	if line.say then -- a word of head office about this one word
+		row.note.Text = line.say
+	end
 	local office = line.blank == "Office" or line.blank == "Company"
-	row.note.TextColor3 = if line.swap or line.fit or office then INK_RED else Color3.fromHex("17694A")
+	row.note.TextColor3 = if line.swap or line.fit or line.say or office then INK_RED else Color3.fromHex("17694A")
 	local of = line.hard or 1 -- how hard this word is, as a number and as a word, so that nothing depends on the colour
 	row.hard.Text = if short then `{of}` else `{Difficulty.word(of)} {of}/10`
 	row.hard.TextColor3 = if of < 6.5 then Kit.SLATE else INK_RED
@@ -300,7 +313,8 @@ local function drawPaper()
 			slip.Size = UDim2.fromOffset(588, 10)
 			foot.Position = UDim2.fromOffset(14, (select(4, spot(sheet.lines, #sheet.lines))))
 			pay.Text, depthText.Text = `PAYS {RunText.money(sheet.pay)}`, `DEPTH {sheet.depth}`
-			hardText.Text = `{Difficulty.word(sheet.hard or 1)} {sheet.hard or 1}`
+			hardText.Text = if sheet.extra then "-" else `{Difficulty.word(sheet.hard or 1)} {sheet.hard or 1}`
+			extraNote.Text = ""
 			foot.Visible = false
 			for i, row in rows do
 				row.base.Visible = false
@@ -332,6 +346,11 @@ local function drawPaper()
 		end
 		writeRow(rows[printed], sheet.lines[printed], printed, sheet.seed, short) -- again, now that its width is known
 		Sfx.play(CLICK, if printed == upTo then 1 else 0.4, if sheet.lines[printed].blank == "Office" then 0.5 else 0.9)
+	end
+	if sheet.stamp and printed == #sheet.lines and extraNote.Text == "" and left <= RunConfig.RevealRest - (if State.get("Shown") then 0 else 0.9) then -- a word of its own, after a moment of silence
+		extraNote.Text = sheet.stamp
+		extraNote.Visible = true
+		Sfx.play(CLICK, 1, 0.5)
 	end
 	-- Nothing left to skip once it is all there.
 	local base = skip.Parent :: Frame

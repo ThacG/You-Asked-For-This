@@ -4,6 +4,7 @@
 -- the best ones after many hours. Helps stay small: every perk has a limit, whatever is stacked on it.
 -- Which file reads which attribute stands in docs/plans/LOBBY_SYSTEM.md.
 local Passes = require(script.Parent.Passes)
+local Rows = require(script.Parent.Rows)
 
 export type Item = {
 	id: string, section: string, name: string, text: string,
@@ -44,6 +45,7 @@ export type Profile = {
 	held: { [string]: { by: number, at: number } }, -- who is about to give this to them
 	turned: { string }, -- tickets of gifts that came when they had the pass already
 	-- The way up, see docs/plans/PROGRESSION.md. Older servers do not know these fields and hand them on as they are.
+	marks: { [string]: number }, -- small things the Extras remember, and the day each of them happened. Worth nothing
 	clock: any, -- the time clock, see TimeCard.State
 	extra: number, -- money that was given in here and not by the Bank: for levels, the index, the contract of the day, the time clock
 	xp: number?, -- nil: never counted yet
@@ -241,6 +243,9 @@ local byId: { [string]: Item } = {}
 for _, item in Shop.List do
 	byId[item.id] = item
 end
+setmetatable(byId, { __index = function(_, id): Item?
+	return Rows.good(id) -- a reward that is in no list, see Rows
+end } :: any)
 
 function Shop.get(id: any): Item?
 	return if type(id) == "string" then byId[id] else nil
@@ -258,7 +263,7 @@ function Shop.fill(old: any): Profile
 	now.xp = tonumber(now.xp)
 	now.best = if type(now.best) == "table" and type(now.best.k) == "string" and type(now.best.v) == "number" then now.best else nil
 	now.fresh = if type(now.fresh) == "table" then now.fresh else nil
-	for _, key in { "owned", "equipped", "supplies", "bag", "settings", "stats", "posted", "receipts", "index", "awards", "daily", "tutorial", "clock" } do
+	for _, key in { "owned", "equipped", "supplies", "bag", "settings", "stats", "posted", "receipts", "index", "awards", "daily", "tutorial", "clock", "marks" } do
 		now[key] = if type(now[key]) == "table" then table.clone(now[key]) else {}
 	end
 	for id, row in table.clone(now.index) do

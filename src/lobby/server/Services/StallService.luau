@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 
 local Bank = require(ServerScriptService.Common.Bank)
+local Extras = require(ServerScriptService.Common.Extras)
 local Perks = require(ServerScriptService.Common.Perks)
 local CareerService = require(script.Parent.CareerService)
 local Index = require(ReplicatedStorage.Common.Index)
@@ -76,9 +77,10 @@ local function onRequest(player: Player, action: any, list: any)
 	if numbers and near(player) then
 		once(player, function()
 			local factor = (player:GetAttribute("PerkHaggle") or 1) * (1 + Index.bonus(Perks.book(player)).sell) -- good manners, and full pages of the index
-			local earned, count, account = Bank.sell(player.UserId, numbers, factor)
+			local earned, count, account, sold = Bank.sell(player.UserId, numbers, factor)
 			remote:FireClient(player, "Sold", newest(account), show(player, account), earned, count, #account.stash)
 			if count > 0 then
+				Extras.call("Lobby", "Sold", player, sold)
 				Watcher.join(player, "FirstSale")
 				Watcher.money(player, earned, Perks.view(player).cash, "Shop", "Buyer")
 			end

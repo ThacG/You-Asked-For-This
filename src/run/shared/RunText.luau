@@ -13,8 +13,9 @@ end
 
 -- What things are called on screens and paper, when that is not their id.
 RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light" } :: { [string]: string }
+RunText.Other = nil :: { [string]: string }? -- what this one contract calls them instead, from sheet.extra
 function RunText.name(id: string): string
-	return RunText.Names[id] or id
+	return (RunText.Other and RunText.Other[id]) or RunText.Names[id] or id
 end
 
 -- Puts something into a sentence that says "a %s".

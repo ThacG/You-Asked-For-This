@@ -1,6 +1,8 @@
 --!strict
 -- Every item somebody can bring home, and how rare it is. Balance the finds here and nowhere else, docs/plans/ITEMS.md explains it.
 -- General items appear anywhere. Every place has six of its own, one of each rarity. Pure rules, shared by runs and the lobby.
+local Rows = require(script.Parent.Rows)
+
 local Items = {}
 local hex = Color3.fromHex
 
@@ -276,6 +278,8 @@ for place, rows in Items.Places do
 		Items.Rows[kind], Items.Home[kind], Items.Own[place][rank] = row, place, kind
 	end
 end
+
+setmetatable(Items.Rows, Rows.meta) -- answers for things that are in no list of ours, see Rows
 
 -- Nil for tools and whatever else has no rarity.
 function Items.rarity(kind: string): Rarity?

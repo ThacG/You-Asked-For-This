@@ -121,6 +121,8 @@ for kind, row in Items.Rows do
 	}
 end
 
+setmetatable(RunConfig.Loot, require(game:GetService("ReplicatedStorage").Common.Rows).meta) -- and whatever is in no list, see Rows
+
 local Tools = require(script.Parent.Tools)
 for id, row in Tools.List do
 	RunConfig.Loot["Tool" .. id] = { name = row.name, value = 0, odds = 0, shape = "Block", size = row.size or Vector3.new(1.1, 0.85, 1.45), color = Color3.fromHex(row.color or "FFCA38") }
