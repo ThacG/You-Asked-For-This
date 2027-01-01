@@ -49,3 +49,9 @@ All sounds are made with ElevenLabs or by our own scripts, except that these als
 | The same: Gusty desert wind, Blizzard wind | SSE Library on archive.org | StormLoop |
 | [SSE Library, Geothermal](https://archive.org/details/SSE_Library_GEOTHERMAL): Volcano and lava flow | SSE Library on archive.org | TornadoLoop |
 | [Red Library, Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1): R10-12 Heavy Leather and Wood Foley | Red Library on archive.org | TurtleStep |
+| [Red Library, Foley Props 5](https://archive.org/details/Red_Library_Foley_Props_5): R27-32 Heavy Cloth Fluttering or Torch | Red Library on archive.org | CannonFly |
+| [SSE Library, Swooshes](https://archive.org/details/SSE_Library_SWOOSHES): Scifi swish by | SSE Library on archive.org | CannonFly |
+| [Red Library, Foley Props 2](https://archive.org/details/Red_Library_Foley_Props_2): R18-38 Move and Scrape Large Wood, R18-40 Scrape or Sweep Wood Surface | Red Library on archive.org | OfficeShift |
+| [SSE Library, Creatures](https://archive.org/details/SSE_Library_CREATURES): Werewolf growls | SSE Library on archive.org | WolfClaws |
+| [Designer's Choice, Paper](https://archive.org/details/Designers-Choice-Collection-Paper): two paper rips | Nicholas A. Judy | WolfClaws |
+| [Designer's Choice, Swooshes](https://archive.org/details/Designers-Choice-Collection-Swooshes): Nails On Plastic Tray 04 | Nicholas A. Judy | WolfClaws |
