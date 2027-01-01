@@ -38,7 +38,7 @@ local function answers(): boolean
 		end
 		return false
 	end
-	return phase == "Reveal" or phase == "Vote"
+	return phase == "Reveal" or phase == "Vote" or phase == "Ended" -- after a run everybody chooses between another one and the lobby
 end
 
 -- Whose eyes. Changes a few times per run, so it is only looked at a few times per second.
@@ -67,7 +67,7 @@ local function choose()
 			end)
 		end
 	end
-	pointing = HudController.ShelfOpen or player:GetAttribute("SettingsOpen") == true or film or answers() or (humanoid ~= nil and humanoid.Health <= 0) -- the film has a button to skip it
+	pointing = HudController.ShelfOpen or player:GetAttribute("SettingsOpen") == true or film or answers() or Ui.wantsMouse("CapsulePointer") or (humanoid ~= nil and humanoid.Health <= 0) -- the film has a button to skip it
 	local mouse = UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse
 	UserInputService.MouseIconEnabled = not (own and mouse and not pointing) or GuiService.MenuIsOpen
 	dot.Visible = own and not pointing and State.get("Phase") == "Contract" and Settings.of(player, "Dot")

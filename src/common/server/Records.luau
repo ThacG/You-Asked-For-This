@@ -10,13 +10,14 @@ export type Pay = { [string]: number } -- user ID as text -> money
 export type Goods = { [string]: { { k: string, v: number, m: { string }? } } } -- user ID as text -> what they take home to sell
 export type Record = {
 	run: any, items: { any }, status: string, at: number, waitUntil: number?, pay: Pay?,
-	ifLost: Pay?, -- owed when nobody comes back in time
-	ifCrashed: Pay?, -- owed when the server dies: everything from the last safe room
+	ifCrashed: Pay?, -- owed when the server dies or nobody comes back in time: everything from the last safe room
 	goods: Goods?, -- goes with pay
 	crashGoods: Goods?, -- goes with ifCrashed
 	tally: any?, -- what everybody did so far, see Tally in the run
 	career: { [string]: any }?, -- what the profiles get, by user ID as text. Goes with pay.
 	crashCareer: { [string]: any }?, -- goes with ifCrashed
+	server: string?, -- the private server it is played on, when that is not the one with its own ID: the crew went for another run there
+	next: string?, -- the run that is played on this server now, see Records.follow
 }
 
 Records.Store = Vault.open("Runs") :: Vault.Store
@@ -34,11 +35,23 @@ end
 
 -- A ticket: which capsule, who sits where, and the number all its contracts are dealt from. The run server makes the run out of it.
 -- daily: the day, for a contract of the day. The run server checks it and works the contract out itself.
-function Records.open(runId: string, capsule: string, crew: { number }, seed: number, now: number, daily: number?)
-	local ticket: Record = { run = { fresh = true, capsule = capsule, crew = crew, seed = seed, daily = daily }, items = {}, status = "Running", at = now }
+-- server: for a run on a server that is there already.
+function Records.open(runId: string, capsule: string, crew: { number }, seed: number, now: number, daily: number?, server: string?)
+	local ticket: Record = { run = { fresh = true, capsule = capsule, crew = crew, seed = seed, daily = daily }, items = {}, status = "Running", at = now, server = server }
 	Records.Store.change(runId, function(old)
 		return if old then nil else ticket
 	end, crew)
+end
+
+-- The server of this first run plays another one now. Should it stop and start again, it finds the way from here.
+function Records.follow(first: string, runId: string)
+	Records.Store.change(first, function(old)
+		if not old then
+			return nil
+		end
+		old.next = runId
+		return old
+	end)
 end
 
 -- Nobody ever left the lobby.
@@ -91,21 +104,6 @@ function Records.owed(record: Record?, userId: number): (number, { { k: string, 
 	return if record and record.pay then record.pay[id] or 0 else 0, if record and record.goods then record.goods[id] or {} else {}
 end
 
--- The same without what lay in the capsule, for a run whose things are lost.
-local function bare(all: { [string]: any }?): { [string]: any }?
-	local copy = {}
-	for id, career in all or {} do
-		local one, index = table.clone(career), {}
-		for entry, row in if type(career.index) == "table" then career.index else {} do
-			local kind = string.sub(entry, 1, 1)
-			index[entry] = if kind == "I" or kind == "M" or kind == "T" then nil else row
-		end
-		one.index, one.best, one.home = index, nil, 0
-		copy[id] = one
-	end
-	return copy
-end
-
 -- Closes a run nobody can finish any more and says what is owed. Returns the verdict and the record as it is now.
 function Records.settle(runId: string, now: number): (string, Record?)
 	local verdict, record = "gone", nil
@@ -116,8 +114,8 @@ function Records.settle(runId: string, now: number): (string, Record?)
 		end
 		verdict = Records.judge(old, now)
 		if verdict == "expired" then
-			old.status, old.pay, old.goods = "Failed", old.ifLost or {}, nil
-			old.career = bare(old.crashCareer)
+			old.status, old.pay, old.goods = "Failed", old.ifCrashed or {}, old.crashGoods
+			old.career = old.crashCareer
 			return old
 		elseif verdict == "crashed" then
 			old.status, old.pay, old.goods = "Closed", old.ifCrashed or {}, old.crashGoods

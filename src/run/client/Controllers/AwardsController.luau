@@ -65,6 +65,11 @@ function AwardsController.Start()
 			show(true)
 			view.draw(rows, math.min(before or now, now), now)
 			before = now
+			task.delay(RunConfig.AwardTime, function() -- the choice between another run and the lobby waits behind it
+				if mine == turn and view.panel.Visible then
+					show(false)
+				end
+			end)
 		end)
 	end)
 end

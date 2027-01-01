@@ -260,7 +260,7 @@ function Run.ready(run: Run, now: number?)
 end
 
 -- result: "won", "missed" (doors shut before the job was done) or "wiped". forced: the clock ran out. After the last two the run is over.
--- Every item aboard is lost then, and the pot stays the crew's, see RunConfig.failed.
+-- Only what this contract brought is lost then: what was aboard when its doors opened and the pot stay the crew's (Thac, 1 January 2027).
 -- share: how much of the pay is left, after teammates were left behind.
 function Run.settleContract(run: Run, result: string, forced: boolean, now: number, share: number?): boolean
 	if run.phase ~= "Contract" then

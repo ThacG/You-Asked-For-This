@@ -125,7 +125,7 @@ RunText.Phases = {
 	Reveal = "THE CONTRACT",
 	Travel = "ON THE WAY",
 	Contract = "ON THE JOB",
-	Vote = "RETURN OR GO DEEPER?",
+	Vote = "END THE RUN OR GO DEEPER?",
 	Ended = "RUN OVER",
 }
 
@@ -623,13 +623,14 @@ RunText.Notices = {
 
 RunText.Awards = { Title = "STAFF AWARDS", Level = "LEVEL", Up = "LEVEL UP!", Promoted = "NOW %s!", Fine = "NICE!" }
 
+RunText.After = { Again = "ANOTHER RUN", Lobby = "LOBBY", Ask = "What now? Lobby in %d s.", Wait = "Waiting for the crew: %d s.", Flying = "Flying back to the lobby.", Next = "The next run is on its way." }
 RunText.Endings = {
 	Returned = { "SHIFT OVER", "Everything aboard is banked." },
-	Missed = { "CONTRACT MISSED", "Everything aboard was confiscated. What you earned before stays yours." },
+	Missed = { "CONTRACT MISSED", "What you found in this one is gone. Everything from before is yours." },
 	Closed = { "SERVER CLOSING", "Not your fault. Everything aboard is banked." },
-	Down = { "THE WHOLE CREW IS DOWN", "Every item is lost. What you earned before stays yours." },
-	LeftBehind = { "THE CAPSULE LEFT EMPTY", "Every item is lost. What you earned before stays yours." },
-	Abandoned = { "RUN ABANDONED", "Every item is lost. What you earned before stays yours." },
+	Down = { "THE WHOLE CREW IS DOWN", "What you found in this one is gone. Everything from before is yours." },
+	LeftBehind = { "THE CAPSULE LEFT EMPTY", "What you found in this one is gone. Everything from before is yours." },
+	Abandoned = { "RUN ABANDONED", "What you found in this one is gone. Everything from before is yours." },
 }
 
 -- What the chicken's bubble says. The sound carries the feeling, the words are for anyone who cannot hear it.

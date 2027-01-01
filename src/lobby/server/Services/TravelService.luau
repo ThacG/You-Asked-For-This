@@ -47,9 +47,9 @@ function TravelService.Send(players: { Player }, roomId: number, daily: boolean?
 	return left
 end
 
--- Back into a run that is still going.
-function TravelService.Rejoin(player: Player, runId: string): boolean
-	return not TravelService.IsStub and #Flight.send(TravelService.RunPlace, { player }, runId) == 0
+-- Back into a run that is still going. server: where it is played, when that is not the server with its own ID.
+function TravelService.Rejoin(player: Player, runId: string, server: string?): boolean
+	return not TravelService.IsStub and #Flight.send(TravelService.RunPlace, { player }, if server and server ~= "" then server else runId) == 0
 end
 
 function TravelService.Start()

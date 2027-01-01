@@ -260,7 +260,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 	elseif phase == "Travel" and sheet then
 		return RunText.Phases.Travel, if State.get("EndsAt") then `Depth {State.get("Depth")} · {RunText.name(sheet.spec.location)}` else "Waiting for the rest of the crew"
 	elseif phase == "Vote" then
-		return RunText.Phases.Vote, if (State.get("Risk") or 0) > 0 then "If the next one fails, every item is gone" else "If the next one fails, your money stays"
+		return RunText.Phases.Vote, "All of this is yours already, either way."
 	elseif phase == "Write" then
 		local me, writing = Players.LocalPlayer.UserId, State.list("Writing")
 		if not writing or not writing.open then
@@ -298,7 +298,11 @@ end
 
 local GREY = Hardware.STEEL_LIGHT
 local function crewState(mate: any, phase: string): (string, Color3, string?)
-	if not mate.here then
+	local after = if phase == "Ended" then State.list("After") else nil
+	if after and mate.here then -- the run is over, and everybody sees who goes on
+		local choice = after.picks[tostring(mate.id)]
+		return if choice == "Again" then "ANOTHER RUN" elseif choice == "Lobby" then "TO THE LOBBY" else "THINKING", if choice == "Again" then Kit.MINT elseif choice == "Lobby" then GREY else Kit.YELLOW, if choice == "Again" then "Tick" elseif choice == "Lobby" then "House" else nil
+	elseif not mate.here then
 		return "AWAY", GREY, nil
 	elseif mate.down and mate.saved then
 		return "SAVED", Kit.MINT, "Tick"
@@ -308,7 +312,7 @@ local function crewState(mate: any, phase: string): (string, Color3, string?)
 		if mate.vote == nil then
 			return "THINKING", Kit.YELLOW, nil
 		end
-		return if mate.vote == "Deeper" then "DEEPER" else "RETURN", if mate.vote == "Deeper" then Kit.RED else Kit.MINT, if mate.vote == "Deeper" then "Down" else "House"
+		return if mate.vote == "Deeper" then "DEEPER" else "END RUN", if mate.vote == "Deeper" then Kit.RED else Kit.MINT, if mate.vote == "Deeper" then "Down" else "House"
 	elseif phase == "Write" then
 		return if mate.wrote then "DONE" else "WRITING", if mate.wrote then Kit.MINT else Kit.YELLOW, if mate.wrote then "Tick" else nil
 	end
@@ -317,7 +321,7 @@ end
 
 local function drawCrew(phase: string)
 	local crew = State.list("Crew") or {}
-	crewList.Visible = #crew > 0 and phase ~= "Ended" and phase ~= "Reveal" and not HudController.ShelfOpen
+	crewList.Visible = #crew > 0 and (phase ~= "Ended" or State.list("After") ~= nil) and phase ~= "Reveal" and not HudController.ShelfOpen
 	for i, row in rows do
 		local mate = crew[i]
 		row.base.Visible = mate ~= nil
@@ -494,7 +498,7 @@ local function drawCarry(phase: string)
 	dropTouch.base.Visible = (loose or tool ~= nil) and not watching and not HudController.ShelfOpen and not both.Visible and keys == Enum.PreferredInput.Touch
 end
 
--- Bottom: the control desk with RETURN and GO DEEPER. A lamp over each button for everyone who chose it.
+-- Bottom: the control desk with END RUN and GO DEEPER. A lamp over each button for everyone who chose it.
 type Choice = { face: TextButton, lip: Frame, tick: Frame, rail: Frame, lamps: { Hardware.Lamp }, color: Color3 }
 local voteDock: Frame, keep: TextLabel, risk: TextLabel, bonus: TextLabel, harder: { TextLabel }, choices: { [string]: Choice }
 
@@ -516,7 +520,7 @@ local function buildChoice(desk: Frame, x: number, name: string, icon: string, c
 	make("UICorner", { CornerRadius = UDim.new(0, 28) }, face)
 	make("UIGradient", { Color = ColorSequence.new(Kit.WHITE, Color3.new(0.84, 0.84, 0.84)), Rotation = 90 }, face)
 	Hardware.icon(face, icon, UDim2.new(0, 38, 0.5, 0), 30, ink)
-	text(face, if name == "Return" then "RETURN" else "GO DEEPER", 62, 0, 166, 55, 25, ink)
+	text(face, if name == "Return" then "END RUN" else "GO DEEPER", 62, 0, 166, 55, 25, ink)
 	local tick = Hardware.lamp(face, UDim2.new(1, -28, 0.5, 0), 30) -- your own choice
 	tick.set(Kit.IVORY, "Tick")
 	face.Activated:Connect(function()
@@ -536,9 +540,9 @@ local function buildVote()
 		limit(money, 27)
 		return money
 	end
-	-- What is yours whatever happens, what a failed contract costs, and what the next one pays.
-	keep, risk, bonus = window(20, 98, "YOU KEEP"), window(124, 98, "AT RISK"), window(228, 98, "NEXT PAY")
-	keep.TextColor3, risk.TextColor3 = Kit.MINT, Kit.RED:Lerp(Kit.WHITE, 0.35)
+	-- What is yours whatever happens, the money and the things aboard, and what the next one pays.
+	keep, risk, bonus = window(20, 98, "YOUR PAY"), window(124, 98, "YOUR LOOT"), window(228, 98, "NEXT PAY")
+	keep.TextColor3, risk.TextColor3 = Kit.MINT, Kit.MINT
 	local tag = Hardware.tag(desk, 332, 6, 214, 55, 12, 3, 2)
 	Hardware.string(tag, 12)
 	harder = {}
@@ -597,9 +601,10 @@ local function drawVote(phase: string)
 end
 
 -- Middle: a pay slip from the machine, with how it ended stamped on it
+local another: TextButton, toLobby: TextButton, chosen: { Hardware.Lamp }
 local ending: Frame, stamp: Frame, stampLine: UIStroke, endTitle: TextLabel, endLine: TextLabel, endPay: { TextLabel }, endNext: TextLabel
 local function buildEnding()
-	ending = group("Ending", 580, 286, Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5))
+	ending = group("Ending", 580, 342, Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5))
 	Hardware.steel(ending, 0, 18, 580, 190, 12)
 	local machine = Hardware.steel(ending, 26, 0, 528, 62)
 	for side = 0, 1 do
@@ -643,6 +648,17 @@ local function buildEnding()
 	endLine.TextWrapped, endLine.TextYAlignment, endLine.ZIndex = true, Enum.TextYAlignment.Top, 4
 	endNext = text(slip, "", 24, 180, 300, 24, 15, Kit.SLATE, nil, Kit.BOLD)
 	endNext.ZIndex = 4
+	-- Nobody is sent home: another run with whoever wants to, or the lobby.
+	toLobby = button(ending, RunText.After.Lobby, 26, 276, 176, 60, Kit.CHARCOAL, Kit.IVORY, 23, function()
+		State.ask("After", "Lobby")
+	end)
+	another = button(ending, RunText.After.Again, 214, 276, 340, 60, Kit.MINT, Hardware.INK, 27, function()
+		State.ask("After", "Again")
+	end)
+	chosen = {}
+	for i = 1, RunConfig.MaxCrew do -- one lamp for everybody who goes on
+		chosen[i] = Hardware.lamp(another, UDim2.new(1, -18 - (i - 1) * 22, 0.5, 0), 17)
+	end
 	for i, wide in { 3, 1, 2, 4, 1, 1, 3, 2, 1, 4, 2, 1, 3, 1, 2, 3 } do -- a bar code that says nothing
 		box(slip, 332 + i * 5, 180, wide, 24, Hardware.INK).ZIndex = 4
 	end
@@ -662,7 +678,20 @@ local function drawEnding(phase: string)
 	endTitle.Text, endTitle.TextColor3, stampLine.Color = if short then (words[1]:gsub(" ", "\n")) else words[1], color, color
 	endLine.Text = words[2]
 	endPay[1].Text, endPay[2].Text, endPay[3].Text = RunText.money(pay.own), RunText.money(pay.share), RunText.money(pay.total)
-	endNext.Text = if State.get("Practice") then "Practice run. A new one starts soon." else "Flying back to the lobby."
+	local choice = State.list("After")
+	local mine = choice and choice.picks[tostring(Players.LocalPlayer.UserId)]
+	local left = if choice then math.max(0, math.ceil(choice.endsAt - workspace:GetServerTimeNow())) else 0
+	endNext.Text = if mine == "Lobby" then RunText.After.Flying elseif not choice then RunText.After.Next elseif mine and choice.here > 1 then RunText.After.Wait:format(left) elseif mine then RunText.After.Next else RunText.After.Ask:format(left)
+	local open = choice ~= nil and mine ~= "Lobby"
+	;(toLobby.Parent :: Frame).Visible, (another.Parent :: Frame).Visible = open, open
+	local going = 0
+	for _, one in if choice then choice.picks else {} do
+		going += if one == "Again" then 1 else 0
+	end
+	for i, lamp in chosen do
+		lamp.base.Visible = choice ~= nil and choice.here > 1 and i <= choice.here
+		lamp.set(if i <= going then Kit.YELLOW else Hardware.STEEL_DARK, "Person")
+	end
 end
 
 -- Under the strip: one short message at a time
@@ -747,7 +776,7 @@ local focused: GuiObject?
 local function focus(phase: string)
 	local want: GuiObject? = nil
 	if UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and not HudController.ShelfOpen then
-		want = if phase == "Vote" then choices.Return.face else nil
+		want = if phase == "Vote" then choices.Return.face elseif phase == "Ended" and ending.Visible and (another.Parent :: Frame).Visible then another else nil
 	end
 	if want ~= focused then
 		if want or GuiService.SelectedObject == focused then
@@ -844,7 +873,7 @@ function HudController.Start()
 	buildToast()
 	bindHands()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) -- it listens to the same keys
-	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus", "Lock", "Task" }, draw)
+	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "After", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("AwardsOpen"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
 	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "Glide", "MapOpen", "CanPoint", "Light" } do
@@ -862,6 +891,9 @@ function HudController.Start()
 	while true do
 		if State.get("Phase") == "Contract" then -- the tips take turns
 			goal.Text, detail.Text = goalText("Contract", State.list("Sheet"))
+		end
+		if State.get("Phase") == "Ended" and ending.Visible then
+			drawEnding("Ended") -- the seconds to choose
 		end
 		local left = State.left()
 		setClock(if left then RunText.clock(left) else "–", if left and left <= 10 then Kit.Signal.danger:Lerp(Kit.WHITE, 0.3) else Kit.YELLOW)

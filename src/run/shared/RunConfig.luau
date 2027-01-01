@@ -21,8 +21,9 @@ local RunConfig = {
 	RevealSkip = 3, -- the same after a skip, when every line appears at once
 	VoteTime = 30,
 	SettleTime = 3, -- once everyone has voted, this long to change their mind
-	ResultTime = 17, -- the pay slip and then the awards
-	SlipTime = 6, -- of it for the pay slip
+	AfterTime = 60, -- to choose between another run and the lobby. Whoever says nothing goes to the lobby
+	SlipTime = 5, -- the pay slip alone, before the awards
+	AwardTime = 14, -- then they make room for the choice by themselves
 	LeaveTime = 10, -- from pressing LEAVE until the doors shut
 	LeaveTogether = 3, -- the same when the whole crew is already aboard
 	DownTime = 12, -- a downed player wakes up in their seat after this
@@ -174,7 +175,7 @@ function RunConfig.consolation(depth: number): number
 	return RunConfig.Consolation + RunConfig.ConsolationStep * (math.min(depth, 10) - 1)
 end
 
--- What each of a crew takes home from a failed run: every item is gone, the money they had earned with their contracts is not.
+-- The money each of a crew takes home at least from a failed run. What they had aboard before that contract is theirs, too.
 function RunConfig.failed(depth: number, pot: number, crew: number): number
 	return math.max(RunConfig.consolation(depth), pot // math.max(1, crew))
 end

@@ -121,12 +121,25 @@ end
 
 -- Gives the mouse back while a screen wants an answer. In the first person and with shift lock Roblox locks it in the middle again in every
 -- frame, and a modal button outside the screen does not stop that, so this runs right after the camera. The right button still looks around.
+local asking: { [string]: () -> boolean } = {}
 function Ui.freeMouse(name: string, asked: () -> boolean)
+	asking[name] = asked
 	RunService:BindToRenderStep(name, Enum.RenderPriority.Camera.Value + 5, function()
 		if UserInputService.MouseBehavior ~= Enum.MouseBehavior.Default and asked() and not UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2) then
 			UserInputService.MouseBehavior = Enum.MouseBehavior.Default
 		end
 	end)
+end
+
+-- Does any screen want the mouse right now? The run hides the pointer in the first person, and nobody can click what they cannot aim at.
+-- but: the one who asks.
+function Ui.wantsMouse(but: string?): boolean
+	for name, asked in asking do
+		if name ~= but and asked() then
+			return true
+		end
+	end
+	return false
 end
 
 function Ui.face(id: number): string

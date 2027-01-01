@@ -385,6 +385,13 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 		Run.vote(run, "ann", "Deeper", now); Run.vote(run, "bob", "Deeper", now); Run.tick(run, now + 3)
 		toDoors(run, now + 3); Run.settleContract(run, "wiped", false, now + 60)
 		eq(run.pot, before)
+		local Encore = (M :: any).Encore
+		local after = Encore.new(0, 60)
+		eq(Encore.tick(after, { "ann", "bob" }, 1), nil); eq(Encore.pick(after, "ann", "Nonsense"), false); eq(Encore.pick(after, "ann", "Again"), true)
+		eq(Encore.tick(after, { "ann", "bob" }, 2), nil); eq(Encore.pick(after, "bob", "Lobby"), true); eq(Encore.pick(after, "bob", "Again"), false)
+		eq(table.concat(Encore.tick(after, { "ann", "bob" }, 3) :: any, " "), "ann")
+		after = Encore.new(0, 60); Encore.pick(after, "bob", "Again")
+		eq(table.concat(Encore.tick(after, { "ann", "bob" }, 60) :: any, " "), "bob"); eq(#(Encore.tick(Encore.new(0, 60), { "ann" }, 60) :: any), 0); eq(#(Encore.tick(Encore.new(0, 60), {}, 1) :: any), 0)
 		eq(Config.failed(4, 900, 3), 300); eq(Config.failed(1, 0, 4), Config.consolation(1)); eq(Config.failed(2, 10, 4), Config.consolation(2))
 	end)
 	test("ruined food is gone, and only from the floor", function()

@@ -230,7 +230,7 @@ return function(theatre: any, run: any, server: any, common: any, Party: any, Ro
 		end)
 		eq(profile(one, 1).stats.runs, 1); eq(#bank(one, 1).stash, 1); eq(bank(one, 1).coins, 100)
 	end)
-	test("a crashed run pays what was safe, a run nobody came back to brings no things home", function()
+	test("a crashed run and one nobody came back to both pay what was safe", function()
 		local here = world()
 		local items = { { id = 1, kind = "Mug", value = 70, place = "Hand", owner = 1, slot = 1, first = 1 } }
 		Tally.start(nil); Tally.contract({ 1 }, sheet(), true)
@@ -244,7 +244,7 @@ return function(theatre: any, run: any, server: any, common: any, Party: any, Ro
 			local other, expired = here.Records.settle("c2", 9999)
 			eq(other, "expired")
 			local career = here.Ending.summary(expired, 0, nil, 1).career
-			eq(career.best, nil); eq(career.index.IMug, nil); eq(career.index.BZombie[1], 1); eq(career.xp, 100)
+			eq(career.best.v, 70); assert(career.index.IMug, "the mug is theirs"); eq(career.index.BZombie[1], 1); eq(career.xp, 100)
 			eq(safe["1"].best.v, 70)
 		end)
 	end)

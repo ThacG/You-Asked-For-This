@@ -13,6 +13,7 @@ local TravelService = require(script.Parent.TravelService)
 
 local ReturnService = {}
 local waiting: { [Player]: string } = {} -- the run each player may return to
+local servers: { [Player]: string? } = {} -- where that run is played
 local busy: { [Player]: boolean } = {}
 local AGAIN = 20 -- seconds between two looks at a run that somebody may go back to
 
@@ -43,6 +44,7 @@ function ReturnService.Check(player: Player)
 		local verdict, record = Records.settle(runId, workspace:GetServerTimeNow())
 		if verdict == "play" and record then
 			local capsule = Capsules.get(record.run.capsule)
+			servers[player] = record.server
 			offer(player, runId, if capsule then capsule.name else "")
 			return
 		end
@@ -77,7 +79,7 @@ local function onRequest(player: Player, action: any)
 			return
 		end
 		offer(player)
-		if not TravelService.Rejoin(player, runId) and player.Parent then
+		if not TravelService.Rejoin(player, runId, servers[player]) and player.Parent then
 			tell(player, "TripFailed")
 			ReturnService.Check(player) -- ask again, or pay if the run ended meanwhile
 		end
@@ -93,7 +95,7 @@ end
 
 function ReturnService.Start()
 	Players.PlayerRemoving:Connect(function(player)
-		waiting[player], busy[player] = nil, nil
+		waiting[player], busy[player], servers[player] = nil, nil, nil
 	end)
 	Players.PlayerAdded:Connect(ReturnService.Check)
 	for _, player in Players:GetPlayers() do

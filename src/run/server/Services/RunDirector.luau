@@ -1,6 +1,7 @@
 --!strict
 -- Conducts one run: brings the crew aboard, moves the run along, checks every request and pays out at the end.
 -- The rules are in Run, Ledger and Contract. This file connects them to players, doors and saved data.
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local PhysicsService = game:GetService("PhysicsService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -20,6 +21,7 @@ local ContractService = require(script.Parent.ContractService)
 local CreatureService = require(script.Parent.CreatureService)
 local CurseService = require(script.Parent.CurseService)
 local Desk = require(script.Parent.Parent.Desk)
+local Encore = require(script.Parent.Parent.Encore)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local GaitService = require(script.Parent.GaitService)
 local Guard = require(script.Parent.Parent.Guard)
@@ -62,6 +64,10 @@ local watched: { [Player]: boolean } = {} -- has loaded and seen the film
 local holdUntil: number? -- the first contract waits for those who have not
 local greeted: { [Player]: Run.Run } = {} -- which run each player was last brought into
 local met: { [number]: boolean } = {} -- who has been aboard in this run, by user ID
+local after: Encore.Encore? -- once a run is over: who wants another one
+local settled: { [number]: boolean } = {} -- whose last run is paid, by user ID
+local homeward: { [Player]: boolean } = {} -- on the way to the lobby
+local home = game.PrivateServerId -- this server
 local finish: () -> ()
 
 local function clock(): number
@@ -98,16 +104,15 @@ local function save(status: string, waitUntil: number?)
 	local current = run :: Run.Run
 	savedAt = now
 	-- What the lobby pays out if this server never speaks again.
-	local everyone, ifLost, ifCrashed, crashGoods = {}, {}, {}, {}
+	local everyone, ifCrashed, crashGoods = {}, {}, {}
 	for _, mate in current.crew do
 		table.insert(everyone, mate.id)
-		ifLost[tostring(mate.id)] = RunConfig.failed(current.depth, current.pot, #current.crew)
 	end
 	for id, entry in Ledger.bank(Ledger.load(RunConfig, safe), everyone, current.pot) do
-		ifCrashed[tostring(id)], crashGoods[tostring(id)] = entry.total, entry.goods
+		ifCrashed[tostring(id)], crashGoods[tostring(id)] = math.max(entry.total, RunConfig.consolation(current.depth)), entry.goods
 	end
 	local record: Records.Record = {
-		run = Run.save(current), items = safe, status = status, at = now, waitUntil = waitUntil, ifLost = ifLost, ifCrashed = ifCrashed, crashGoods = crashGoods,
+		run = Run.save(current), items = safe, status = status, at = now, waitUntil = waitUntil, server = home, ifCrashed = ifCrashed, crashGoods = crashGoods,
 		tally = Tally.save(), crashCareer = Tally.close(everyone, safe),
 	}
 	writes += 1
@@ -206,7 +211,7 @@ function RunDirector.Arrive(player: Player)
 		player:GetPropertyChangedSignal("Presence"):Wait()
 	end
 	local current = run
-	if not current or not player.Parent or greeted[player] == current then
+	if not current or not player.Parent or homeward[player] or greeted[player] == current then
 		return
 	end
 	greeted[player] = current
@@ -347,7 +352,7 @@ local function publish()
 	StateService.Set("Phase", current.phase)
 
 	local choices = CapsuleService.Parts().choices
-	choices.Return.ActionText = if current.phase == "Contract" then "Leave" else "Return"
+	choices.Return.ActionText = if current.phase == "Contract" then "Leave" else "End the run"
 	choices.Return.Enabled = current.phase == "Vote" or (current.phase == "Contract" and ContractService.IsOpen() and ContractService.Target() == "Aboard")
 	choices.Deeper.Enabled = current.phase == "Vote"
 end
@@ -361,7 +366,7 @@ function finish()
 	end
 	local kind = if current.outcome == "Failed" then why or "Abandoned" elseif current.missed then "Missed" else current.outcome
 	local comes = current.outcome ~= "Failed" and not current.missed
-	local career = Guard.run("Career", Tally.close, everyone, if comes then Ledger.save(ledger) else nil, current.seed) or {}
+	local career = Guard.run("Career", Tally.close, everyone, if comes then Ledger.save(ledger) else safe, current.seed) or {}
 	for id, result in score do
 		if career[tostring(id)] then
 			local loot = 0
@@ -372,12 +377,12 @@ function finish()
 		end
 	end
 	local pay: { [any]: Ledger.Pay }
-	if current.outcome == "Failed" or current.missed then -- a failed contract costs every item. What the contracts before it paid is theirs.
+	if not comes then -- a failed contract costs what it brought. Whatever was aboard when its doors opened is theirs, like the pay before it.
 		Ledger.lose(ledger)
-		pay = {}
-		local sum = RunConfig.failed(current.depth, current.pot, #everyone)
-		for _, id in everyone do
-			pay[id] = { own = 0, share = sum, total = sum, goods = {} }
+		pay = Ledger.bank(Ledger.load(RunConfig, safe), everyone, current.pot)
+		for _, entry in pay do
+			entry.total = math.max(entry.total, RunConfig.consolation(current.depth))
+			entry.share = entry.total
 		end
 	else
 		pay = Ledger.bank(ledger, if #present > 0 then present else everyone, current.pot)
@@ -389,18 +394,20 @@ function finish()
 		shown[tostring(id)] = entry
 	end
 	-- The amounts are written down first. If a payment fails here, the lobby pays the same receipt later.
-	local record: Records.Record = { run = Run.save(current), items = {}, status = current.outcome :: string, at = clock(), pay = totals, goods = goods, career = career }
+	local record: Records.Record = { run = Run.save(current), items = {}, status = current.outcome :: string, at = clock(), pay = totals, goods = goods, career = career, server = home }
 	writes += 1 -- a closing server waits for this too
 	local kept, problem = pcall(Records.save, current.id, record)
 	if not kept then
 		warn("[RunDirector] the result could not be saved:", problem)
 	end
+	settled = {}
 	for id, entry in pay do
 		writes += 1
 		task.spawn(function()
 			-- Statistics, pay and leaderboards, once per run. When this fails the lobby does it later.
 			local paid, _, profile, coins = pcall(Ending.settle, id, current.id, entry.total, entry.goods, Ending.summary(record, entry.total, entry.goods, id))
 			writes -= 1
+			settled[id] = paid
 			local player = Players:GetPlayerByUserId(id)
 			if player and not paid then
 				StateService.Tell(player, "SaveFailed")
@@ -774,6 +781,12 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 		watched[player] = true
 		return
 	end
+	if action == "After" then
+		if after and allowed(player) and Encore.pick(after, player.UserId, first) and first == "Lobby" then
+			RunDirector.Home(player)
+		end
+		return
+	end
 	local mate = run and Run.mate(run, player.UserId)
 	if not allowed(player) or not mate or not mate.here or (run :: Run.Run).phase == "Ended" then
 		return
@@ -843,12 +856,34 @@ local function board(new: Run.Run, items: { Ledger.Item }, tally: any)
 	StateService.Set("Capsule", new.capsule)
 	StateService.Set("RunId", new.id)
 	StateService.Set("Ending", nil)
+	StateService.Set("After", nil)
 	StateService.Set("DepthReport", nil)
 	StateService.Set("Practice", Vault.IsStandIn)
 	run = new
 	for _, player in Players:GetPlayers() do
 		task.spawn(RunDirector.Arrive, player)
 	end
+end
+
+-- To the lobby, and nowhere else any more. Roblox may refuse for a while, so it tries until they are gone.
+function RunDirector.Home(player: Player)
+	if homeward[player] then
+		return
+	end
+	homeward[player] = true
+	task.spawn(function()
+		local limit = os.clock() + 10
+		while settled[player.UserId] == nil and player.Parent and os.clock() < limit do -- it is nicer when the money is there first
+			task.wait(0.1)
+		end
+		while player.Parent and homeward[player] do
+			if not TravelService.ToLobby({ player }) then
+				homeward[player] = nil -- practice in Studio: there is no lobby to go to
+				return
+			end
+			task.wait(5)
+		end
+	end)
 end
 
 -- Continues the saved run with this ID, or starts it from the lobby's ticket. False when there is nothing left to play.
@@ -885,8 +920,8 @@ local function begin()
 		practice()
 		return
 	end
-	local id = game.PrivateServerId
-	if id ~= "" and game.PrivateServerOwnerId == 0 and resume(id) then
+	local first = if home ~= "" and game.PrivateServerOwnerId == 0 then Records.read(home) else nil
+	if first and resume(first.next or home) then
 		return
 	end
 	-- Nothing to continue: this server was opened by accident or too late. The lobby settles any pay.
@@ -894,6 +929,83 @@ local function begin()
 		TravelService.ToLobby({ player })
 	end)
 	TravelService.ToLobby(Players:GetPlayers())
+end
+
+-- The run is over. Everybody chooses, and whoever wants to goes on at once on this server, with a run of its own that has its own record
+-- and its own pay. Returns when the next run has begun or nobody is left.
+local function onward(last: Run.Run)
+	local state = Encore.new(clock(), RunConfig.AfterTime)
+	after = state
+	local list: { any }?
+	repeat
+		local here = {}
+		for _, mate in last.crew do
+			local player = Players:GetPlayerByUserId(mate.id)
+			if player and not homeward[player] then
+				table.insert(here, mate.id)
+			end
+		end
+		local picks = {}
+		for id, choice in state.picks do
+			picks[tostring(id)] = choice
+		end
+		StateService.SetTable("After", { endsAt = state.endsAt, here = #here, picks = picks })
+		Guard.run("Publish", publish)
+		for player, at in downUntil do -- also somebody who went down gets up again to choose
+			if clock() >= at then
+				task.spawn(wake, player)
+			end
+		end
+		list = Encore.tick(state, here, clock())
+		task.wait(0.1)
+	until list
+	after = nil
+	local crew_ = list :: { any }
+	for _, player in Players:GetPlayers() do
+		if not table.find(crew_, player.UserId) then
+			RunDirector.Home(player)
+		end
+	end
+	if #crew_ == 0 then
+		if Vault.IsStandIn then
+			practice()
+		else
+			task.wait(5)
+		end
+		return
+	end
+	local limit = os.clock() + 15
+	while os.clock() < limit do -- the last run is paid before the next one is theirs
+		local open = false
+		for _, id in crew_ do
+			open = open or settled[id] == nil
+		end
+		if not open then
+			break
+		end
+		task.wait(0.1)
+	end
+	local id = HttpService:GenerateGUID(false)
+	local daily = if last.daily and Daily.open(last.daily, clock()) then last.daily else nil
+	local ok, problem = pcall(function()
+		Records.open(id, last.capsule, crew_, math.random(1, 99999), clock(), daily, home)
+		if home ~= "" then
+			Records.follow(home, id)
+		end
+		for _, who in crew_ do
+			if settled[who] then -- otherwise the lobby still has to find the last run
+				Bank.enlist(who, id)
+			end
+		end
+		assert(resume(id), "the new run is not there")
+	end)
+	if not ok then
+		warn("[RunDirector] no other run:", problem)
+		for _, player in Players:GetPlayers() do
+			RunDirector.Home(player)
+		end
+		task.wait(5)
+	end
 end
 
 -- An empty server is the crew's own choice, and the run ended when the last one left. Roblox does not always give the reason, so what
@@ -930,7 +1042,7 @@ function RunDirector.Start()
 	StateService.Request.OnServerEvent:Connect(onRequest)
 	Players.PlayerAdded:Connect(RunDirector.Arrive)
 	Players.PlayerRemoving:Connect(function(player)
-		recent[player], watched[player], reading[player] = nil, nil, nil
+		recent[player], watched[player], reading[player], homeward[player] = nil, nil, nil, nil
 		RunDirector.Depart(player)
 	end)
 	game:BindToClose(function(reason: Enum.CloseReason)
@@ -950,10 +1062,7 @@ function RunDirector.Start()
 		Guard.wait("Step", step)
 		Guard.run("Publish", publish)
 		if (run :: Run.Run).phase == "Ended" then
-			task.wait(RunConfig.ResultTime)
-			if not TravelService.ToLobby(Players:GetPlayers()) then
-				practice()
-			end
+			Guard.wait("Onward", onward, run :: Run.Run)
 		end
 		task.wait(0.1)
 	end

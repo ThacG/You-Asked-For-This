@@ -99,7 +99,7 @@ local function status(part: BasePart): () -> ()
 	for i = 1, 5 do
 		lamps[i] = Hardware.lamp(rail, UDim2.new(i / 5 - 0.1, 0, 0.5, 0), 20)
 	end
-	local risk = text(window(132, 48, "LOOT AT RISK"), "", 0, 0, W - 48, 42, 36, Kit.YELLOW, CENTER)
+	local risk = text(window(132, 48, "LOOT ABOARD"), "", 0, 0, W - 48, 42, 36, Kit.YELLOW, CENTER)
 	text(desk, "CAPSULE", 18, 204, W - 42, 20, 16, Kit.IVORY, CENTER)
 	local tag = Hardware.tag(desk, 14, 228, W - 34, 38, 10, 3, 2)
 	local lamp = Hardware.lamp(tag, UDim2.fromOffset(28, 18), 22)

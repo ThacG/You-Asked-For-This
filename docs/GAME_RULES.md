@@ -9,7 +9,7 @@ What is true in the game today, on one page. The numbers come from the code, and
 3. Head office picks a random task for the thing: catch, photograph, rescue, feed, round up, assemble, deliver, guard, wake up, replace, find the real one, throw a party or make a rainbow. The pinata of a party has to be bonked until it bursts, and then every sweet that rolled out counts, picked up by walking over it. A rainbow has two ends far apart, and both have to be lit at once: an end stays lit while somebody stands there and a little longer, for one person alone long enough to run to the other.
 4. The sheet in the capsule names the place, every monster and every problem, also the ones head office adds. Right outside, every place has a map of itself with its rooms, its safe houses and what lies on the other floors. One minute before the end each place gives its own sign, only the supermarket has its closing announcement.
 5. Finish the task and be back in the capsule before the doors shut. Nothing on the screen points to the capsule: finding the way back is part of the job. Outdoors its column of light and the HOME signs still help.
-6. Vote: go home with everything, or go deeper.
+6. Vote: end the run and get paid, or go deeper. Then choose: another run or the lobby.
 
 Whoever is down watches the others. The bar at the bottom shows whose eyes they follow, and its arrows (or A and D, or the shoulder buttons) switch to somebody else. When the one they watch goes down too, it moves on by itself. Carried home, they get their own view back.
 
@@ -82,7 +82,9 @@ There is no last level.
 
 Monsters also get faster, and hits get harder, up to twice as hard.
 
-**Failing** costs every item. What the crew had earned with its contracts is shared out, and everybody gets at least 10, or more from deeper levels.
+**Failing** costs what this contract brought. What was aboard when its doors opened stays with its owners, what the crew had earned is shared out, and everybody gets at least 10, or more from deeper levels.
+
+**After a run**, passed or failed, everybody chooses: another run on the spot with whoever wants to go on, or the lobby. Each run is saved and paid before the next one begins. Whoever says nothing for 60 seconds goes to the lobby.
 
 **Leaving:** whoever drops out may come back as long as somebody of the crew is still in the run. When the last one leaves, the run is over at once. It counts as failed, there is no way back and no second try.
 
