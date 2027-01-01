@@ -3927,7 +3927,37 @@
   "kind": "loop",
   "words": "many hard little crab feet scuttling sideways over a floor",
   "like": "SkeletonRattle",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "51feb360045f",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.2,
+    "body": 8.0,
+    "shape": 7.8,
+    "clean": 8.0
+   },
+   "heard": "a swarm of hard little feet",
+   "good": "excellent density and momentum",
+   "improve": "vary the recurring heavy clacks"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "51feb360045f",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "DailyStamp": {
   "kind": "sound",
@@ -5209,7 +5239,37 @@
   "words": "opening a paper folder",
   "like": "ContractStamp",
   "brief": "the staff file opens, a card folder is flipped open with a small paper clip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "5d183828a63f",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 7.6,
+    "body": 7.8,
+    "shape": 8.2,
+    "clean": 8.5
+   },
+   "heard": "paper sliding with a metal snap",
+   "good": "convincing material contrast",
+   "improve": "give the cardboard more flex"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "5d183828a63f",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "FilmArrive": {
   "kind": "sound",
@@ -8882,7 +8942,39 @@
   "words": "pushing a pin into cork",
   "like": "ContractStamp",
   "brief": "an item is put on show, a drawing pin is pushed into a cork board",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "a25db92fa4c6",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 7.6,
+    "body": 7.8,
+    "shape": 8.1,
+    "clean": 8.4
+   },
+   "heard": "sharp tack driven into wood",
+   "good": "crisp penetration and firm stop",
+   "improve": "soften the board resonance slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "a25db92fa4c6",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 99%, not like pushing a pin into cork"
+   ]
+  }
  },
  "PinOut": {
   "kind": "sound",
@@ -13495,7 +13587,39 @@
   "kind": "sound",
   "words": "coins dropping into a big hand and a satisfied deep grunt",
   "like": "CoinJingle",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "d35e340d2f10",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.6,
+    "body": 7.4,
+    "shape": 8.3,
+    "clean": 8.2
+   },
+   "heard": "handful of coins jingling, smug chuckle",
+   "good": "distinct cascading coins and expressive payoff",
+   "improve": "add weight beneath the catch"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "d35e340d2f10",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a chain rattling 81%, not like coins dropping into a big hand and a satisfied deep grunt"
+   ]
+  }
  },
  "TurtlePop": {
   "kind": "sound",

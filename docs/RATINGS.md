@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 348 | 5 | 15 |
+| [Sounds](#sounds) | 376 | 8.2 | 352 | 5 | 11 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
 
@@ -875,23 +875,19 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.9** | Sand Dig | Astra: add granular scoops and cascading sand | Astra |
 | **7.4** | Shark Swim | Astra: sustain slicing wake instead of splash | Astra |
 | **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
-| **–** | Crab Scuttle | nobody has judged it yet | computer |
 | **–** | Elephant Lean | nobody has judged it yet | computer |
-| **–** | File Open | nobody has judged it yet | computer |
 | **–** | Net Throw | nobody has judged it yet | computer |
-| **–** | Pin In | nobody has judged it yet | computer |
 | **–** | Pin Out | nobody has judged it yet | computer |
 | **–** | Scroll Paper 1 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 3 | nobody has judged it yet | computer |
 | **–** | Troll Ask | nobody has judged it yet | computer |
-| **–** | Troll Paid | nobody has judged it yet | computer |
 | **–** | Turtle Step | nobody has judged it yet | computer |
 | **–** | Ui Hover 1 | nobody has judged it yet | computer |
 | **–** | Ui Hover 2 | nobody has judged it yet | computer |
 | **–** | Ui Tap 1 | nobody has judged it yet | computer |
 | **–** | Ui Tap 2 | nobody has judged it yet | computer |
 
-<details><summary>348 sounds that are good enough</summary>
+<details><summary>352 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -913,6 +909,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Dinosaur Step 2 | Astra: grounded thud and settling texture | Astra |
 | **8** | Dragon Roar | Astra: powerful rising bellow | Astra |
 | **8** | File Close | Astra: tactile papery attack | Astra |
+| **8** | File Open | Astra: convincing material contrast | Astra |
 | **8** | Find Epic | Astra: bright reward character | Astra |
 | **8** | Find Legendary | Astra: proud melodic cadence | Astra |
 | **8** | Frog Ribbit | Astra: amusing throaty trill | Astra |
@@ -930,6 +927,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Parcel Ready | Astra: distinct notification and material sounds | Astra |
 | **8** | Pencil Tick 3 | Astra: compact connected gesture | Astra |
 | **8** | Pig Squeal | Astra: convincing frightened escalation | Astra |
+| **8** | Pin In | Astra: crisp penetration and firm stop | Astra |
 | **8** | Problem Gust | Astra: powerful swelling gust | Astra |
 | **8** | Rabbit Squeak | Astra: lively upward pitch break | Astra |
 | **8** | Robot Charge | Astra: layered mechanical acceleration | Astra |
@@ -978,6 +976,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Closing Graveyard | Astra: instantly establishes location | Astra |
 | **8.1** | Closing Prison | Astra: convincing reflected tails | Astra |
 | **8.1** | Closing Volcano | Astra: excellent sweeping warning | Astra |
+| **8.1** | Crab Scuttle | Astra: excellent density and momentum | Astra |
 | **8.1** | Devil Ring | Astra: powerful spreading ignition | Astra |
 | **8.1** | Dinosaur Crash | Astra: convincing collision sequence | Astra |
 | **8.1** | Dinosaur Scream | Astra: startling onset | Astra |
@@ -1017,6 +1016,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Storm Loop | Astra: powerful surging pressure | Astra |
 | **8.1** | Storm Siren | Astra: convincing vintage rising wail | Astra |
 | **8.1** | Surprise Jam | Astra: convincing mechanical struggle | Astra |
+| **8.1** | Troll Paid | Astra: distinct cascading coins and expressive payoff | Astra |
 | **8.1** | Type Key 2 | Astra: satisfying mechanical bite | Astra |
 | **8.1** | Ui Open | Astra: convincing arrival and desk contact | Astra |
 | **8.1** | Vampire Hiss | Astra: menacing throat texture | Astra |
