@@ -242,6 +242,122 @@
      "stamp": "8243787abd5a"
     }
    ]
+  },
+  "ZooAviary": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "hero",
+   "most": 20000,
+   "turn": -8,
+   "box": [
+    0.02187,
+    0.00278,
+    0.22812,
+    0.28611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.8,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Lantern on top is wider and flatter than in the sheet, and four open doorways replace the small green door because people walk through"
+     ],
+     "stamp": "854b6efe6e30"
+    }
+   ]
+  },
+  "ZooGate": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "box": [
+    0.24375,
+    0.03333,
+    0.43438,
+    0.28611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.9,
+      "detail": 8.3,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "The two leaves are folded away at the piers because twenty studs stay free, so the closed wrought gate of the sheet is only hinted at"
+     ],
+     "stamp": "3fe65d36851d"
+    }
+   ]
+  },
+  "StoneElephant": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 55,
+   "box": [
+    0.46563,
+    0.00833,
+    0.6,
+    0.29167
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.6,
+      "detail": 8.5,
+      "surface": 8.8,
+      "clean": 8.7
+     },
+     "faults": [
+      "The carved blanket is plain, without the ornaments and the collar of the sheet"
+     ],
+     "stamp": "f785a4e33098"
+    }
+   ]
+  },
+  "ZooBooth": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "box": [
+    0.65625,
+    0.01111,
+    0.79688,
+    0.29444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.8,
+      "detail": 8.8,
+      "surface": 8.7,
+      "clean": 8.8
+     },
+     "faults": [
+      "Roof is an even green, the brown wear at the edges of the sheet is weak"
+     ],
+     "stamp": "2917b7117d34"
+    }
+   ]
   }
  },
  "map": {

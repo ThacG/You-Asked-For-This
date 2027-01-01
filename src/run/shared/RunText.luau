@@ -732,7 +732,7 @@ RunText.After = { Again = "ANOTHER RUN", Lobby = "LOBBY", Ask = "What now? Lobby
 RunText.Story = {
 	Next = "NEXT CHAPTER", Retry = "GO ON", Replay = "PLAY AGAIN", Done = "CHAPTER\nDONE", DoneText = "Filed, stamped and put back.",
 	Open = "TO BE\nCONTINUED", OpenText = "It goes on from your last checkpoint.",
-	Wear = "NEW TO WEAR", WearText = "%s is waiting in your office. Nobody can buy it.",
+	Wear = "New to wear: %s. It waits in your office.",
 }
 RunText.Endings = {
 	Returned = { "SHIFT OVER", "Everything aboard is banked." },

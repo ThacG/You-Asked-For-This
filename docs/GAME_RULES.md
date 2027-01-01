@@ -30,7 +30,7 @@ The rules live in `MonsterShift.luau`, with `Run.luau` advancing the same run an
 
 Story is played in chapters. They are not in this repository: they are added when the game is packed, and without them the mode does not exist. Until they are finished it is only offered in Studio.
 
-- A chapter always has the same map, monster and printed contract, one goal, one rule of its own and a short film before and after, which everybody can skip.
+- A chapter always has the same map and printed contract, the same monster if it has one, one goal, one rule of its own and a short film before and after, which everybody can skip.
 - Chapters open one after another. The leader picks from those the leader has opened, and everybody who is there at the end has finished it, also whoever joined late. Every chapter can be played again.
 - There is no clock and nobody loses anything. Whoever goes down gets up at the last checkpoint after 6 seconds. When everybody is down the chapter goes on from the last checkpoint after 3 seconds, and the monster comes back from far away.
 - Progress is saved per player at every checkpoint. Whoever comes back to a running chapter stands where the crew is.

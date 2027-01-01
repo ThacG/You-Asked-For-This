@@ -3771,6 +3771,26 @@
   },
   "stamp": "733f34d532b5"
  },
+ "Concept_Party_D_Chapter.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "the card and CREATE PARTY pull at the eye equally hard, and the line under STORY is small for a phone"
+  ],
+  "change": [
+   "build it with a quieter burst behind the title and the line under STORY a third larger"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 8.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "05aaae5269c9"
+ },
  "Concept_Effect_HugeColossus_A.png": {
   "kind": "effect",
   "by": "gpt-image-2.6-sunburst on ElevenLabs",

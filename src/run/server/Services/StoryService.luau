@@ -143,18 +143,20 @@ end
 
 -- The next run on this server: the chapter after one that was finished, or the same one again. The last one starts over.
 function StoryService.Next(state: Story.State): any
+	for _, player in Players:GetPlayers() do
+		player:SetAttribute("NewToWear", nil)
+	end
 	if not state.won then
 		return { n = state.n, k = state.k }
 	end
 	return { n = if Chapters.get(state.n + 1) then state.n + 1 else state.n, k = 0 }
 end
 
--- What there is to wear for it is theirs. Told once, after it was saved.
+-- What there is to wear for it is theirs. It stands on the pay slip once, after it was saved.
 function StoryService.Dress(player: Player, state: Story.State)
 	local chapter = Chapters.get(state.n)
 	if chapter and state.won and not state.again[tostring(player.UserId)] and (Perks.profile(player).owned[chapter.wear] or 0) > 0 then
-		local row = chapter.goods[chapter.wear]
-		Notes.send(player, { kind = "Paper", title = RunText.Story.Wear, text = RunText.Story.WearText:format(row.name), seconds = 8, beside = true })
+		player:SetAttribute("NewToWear", chapter.goods[chapter.wear].name)
 	end
 end
 
@@ -247,7 +249,9 @@ local function person(player: Player): any
 	local lookX, lookZ = CreatureService.Facing(player)
 	local long = math.max(math.sqrt(lookX * lookX + lookZ * lookZ), 0.01)
 	local speed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
+	local toX, toZ = Floor.map(root.Position + root.AssemblyLinearVelocity * Vector3.new(1, 0, 1))
 	return {
+		moveX = toX - x, moveZ = toZ - z, -- studs a second, also what a moving floor does to them
 		id = player.UserId, name = player.DisplayName, x = x, z = z, lookX = lookX / long, lookZ = lookZ / long, speed = speed, gait = player:GetAttribute("Gait") or "Walk",
 		high = math.max(0, root.Position.Y - Floor.at(root.Position) - humanoid.HipHeight - root.Size.Y / 2), -- how far their feet are above the ground
 		loud = speed > 4 and player:GetAttribute("Gait") == "Sprint", aboard = CapsuleService.Contains(root.Position),
@@ -503,6 +507,16 @@ local function stage(now: Live): any
 		local player = Players:GetPlayerByUserId(id)
 		if not gone() and not now.home and player and person(player) and StoryService.Hit then
 			StoryService.Hit(player, damage, "Stomp")
+		end
+	end
+	function self.set(id: number, x: number, z: number) -- puts them down somewhere else
+		local player = Players:GetPlayerByUserId(id)
+		local root = if player then Body.root(player) else nil
+		if not gone() and player and player.Character and root and person(player) then
+			local fx, fz = self.free(x, z)
+			local _, turn = now.map.place(Vector3.zero):ToObjectSpace(root.CFrame):ToOrientation()
+			Body.unseat(player.Character)
+			player.Character:PivotTo(now.map.place(Vector3.new(fx, 3.2, fz)) * CFrame.Angles(0, turn, 0))
 		end
 	end
 	function self.flock(count: number, x: number, z: number): { any } -- more of the animal this chapter has, that nobody can catch

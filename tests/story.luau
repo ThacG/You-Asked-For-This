@@ -209,7 +209,7 @@ return function(theatre: any, shared: any, part: string, Run: any, Config: any, 
 		local profile = play.Perks.profile(ann)
 		check("the profile remembers", profile.story.done["1"] == 1 and profile.story.at == nil and profile.owned.X_Test1 == 1)
 		check("experience", (profile.xp or 0) > 20, profile.xp)
-		check("they hear what there is to wear", string.find(play.texts(), "Test hat 1") ~= nil)
+		check("the slip says what there is to wear", ann:GetAttribute("NewToWear") == "Test hat 1", ann:GetAttribute("NewToWear"))
 		play.ask(ann, "After", "Again")
 		play.pass(3)
 		play.ask(ann, "Loaded")
