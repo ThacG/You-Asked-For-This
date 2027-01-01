@@ -12,6 +12,7 @@ PLACES = {p: BOOKS[p] for p in HELD}
 MONSTERS: list[str] = ["Baby", "Elephant", "Troll", "GiantCrab", "Bat", "Nutcracker", "Noob"]
 OBJECTIVES: list[str] = []
 TARGETS: list[str] = ["Trophy", "Turtle", "TreasureMap", "RobotDog"]
+PROBLEMS: list[str] = ["Snow", "Loudspeaker", "Quiz", "Meeting"]  # their horn, phone and buzzer are stand-ins
 
 # The skies of places that wait go with them.
 SKIES = {"Moon": "SkyLunar", "Underwater": "SkySea"}

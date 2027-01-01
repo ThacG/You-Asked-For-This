@@ -142,6 +142,24 @@ return function(_: any, _: any, shared: any): string
 		check("every ring is louder", Bothers.Call.loud[1] < Bothers.Call.loud[2] and Bothers.Call.loud[2] < Bothers.Call.loud[3] and #Bothers.Call.loud == Bothers.Call.rings)
 	end
 
+	-- Until their models are there, nobody outside Studio gets any of it, and the words mean what they meant before
+	do
+		shared.Blanks.hold(shared.Unfinished)
+		shared.Contract.hold(shared.Unfinished.Twist)
+		for blank, ids in { Monster = shared.Unfinished.Monster, Target = shared.Unfinished.Target, Twist = shared.Unfinished.Twist } do
+			for _, thing in shared.Blanks.Things[blank] do
+				check(`{thing.id} is not offered`, not table.find(ids, thing.id))
+			end
+		end
+		for _, id in shared.Unfinished.Twist do
+			check(`head office does not send {id} either`, not table.find(shared.Contract.twists, id))
+		end
+		check("the old problems are still there", table.find(shared.Contract.twists, "Sneeze") and #shared.Contract.twists == #shared.Blanks.Things.Twist)
+		for word, was in { snow = { "Twist", "Slippery" }, megaphone = { "Twist", "Echoes" }, exam = { "Twist", "Overtime" }, trophy = { "Target", "Diamond" }, turtle = { "Target", "Capybara" }, robot = { "Target", "Phone" } } do
+			check(`{word} means {was[2]} again`, shared.Blanks.match(was[1], word) == was[2])
+		end
+	end
+
 	for _, rule in failed do
 		print(`failed: {rule}`)
 	end

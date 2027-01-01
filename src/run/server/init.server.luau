@@ -6,5 +6,6 @@ if not game:GetService("RunService"):IsStudio() then -- places that have not pas
 	;(require(run:WaitForChild("Blanks")) :: any).hold(unfinished)
 	;(require(run:WaitForChild("Objectives")) :: any).hold(unfinished.Objective or {})
 	;(require(run:WaitForChild("Fit")) :: any).hold(unfinished.Monster or {})
+	;(require(game:GetService("ReplicatedStorage"):WaitForChild("Contracts"):WaitForChild("Contract")) :: any).hold(unfinished.Twist or {})
 end
 Loader.run(script.Services)

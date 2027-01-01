@@ -51,6 +51,13 @@ function Contract.step(round, now, event, nearby)
     return round.phase
 end
 
+-- The live game leaves out problems that are not ready, see Unfinished.
+function Contract.hold(ids)
+    for i = #Contract.twists, 1, -1 do
+        if table.find(ids, Contract.twists[i]) then table.remove(Contract.twists, i) end
+    end
+end
+
 -- Capsule runs. config is RunConfig, crew is {alive=, aboard=} as counted by the server.
 Contract.twists = {"LowGravity","Slippery","Blackout","Overtime","Echoes","Rage","Double",
     "Fog","Flood","Lava","Meteors","Tiny","Speed","Sleepy","Backwards","Wind","Invisible","Freeze","Swap",

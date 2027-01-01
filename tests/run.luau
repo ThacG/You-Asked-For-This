@@ -196,7 +196,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 	end)
 	test("nobody is sent to a place that has not passed the quality gate", function()
 		local all = Blanks.Things.Place
-		Blanks.hold(M.Unfinished)
+		Blanks.hold({ Place = M.Unfinished.Place })
 		Blanks.hold({ Place = { "Castle" } })
 		eq(Blanks.match("Place", "castle"), nil); eq(Blanks.sorted("Place", "Castle"), nil); eq(Blanks.match("Place", "school"), "School")
 		for _, id in M.Unfinished.Place do eq(#all > #Blanks.Things.Place, true); assert(not string.find(Blanks.brief("Place"), id .. ":", 1, true), id) end
