@@ -1,7 +1,7 @@
 """The cyclops of Concept_Huge_Cyclops_Sheet.png: shoulders like a hill, one tired eye, a circus tent for a kilt and two rowing boats for shoes.
 
-Modelled at a sixth of its size, standing, feet on z 0, front towards -Y, L is +X. The eye looks straight ahead, the lid hangs half over it. Joints are in
-joints_huge.py and in src/run/shared/HugeArt.luau. Usage: BOSSDESK=assets/.local/Creatures bash scripts/blender/boss_desk/make.sh build ../creatures/huge_cyclops.py [names]
+Modelled at a sixth of its size, standing, feet on z 0, front towards -Y, L is +X. The eye looks straight ahead, the lid is shut. Joints are in
+joints_huge.py and in src/run/shared/HugeBodies.luau. Usage: BOSSDESK=assets/.local/Creatures bash scripts/blender/boss_desk/make.sh build ../creatures/huge_cyclops.py [names]
 Then whole.py Cyclops, and bake the pieces with scripts/materials/bake.py.
 """
 import os
@@ -138,8 +138,8 @@ def eye():
 
 
 def lids():
-    """The upper lid, half shut. Turned further around the middle of the eye it closes."""
-    with at(EYE_C, (-27, 0, 0)):
+    """The upper lid, shut. Turned back by WAKE around the middle of the eye it hangs half over it, as in the picture."""
+    with at(EYE_C, (-27 + math.degrees(H.WAKE), 0, 0)):
         rows = [(.9, -.03), (.99, -.06), (1.06, .0), (1.06, .1), (1.0, .17), (.97, .32), (.85, .58), (.62, .82), (.32, .97), (0, 1.02)]
         lathe(rows, [LID_] * 9, n=26, angle=70)
         lathe([(.9, -.03), (.88, .3), (.6, .66), (0, .9)], "hatblue:skin", n=20, inside=True, angle=80)
@@ -240,4 +240,4 @@ def shin(s):
 
 
 if __name__ == "__main__":
-    run({k: piece(f) for k, f in part("Cyclops", {"Body": body, "Kilt": kilt, "Head": larger(head), "Eye": larger(eye), "Lids": larger(lids)}, {"Arm": arm, "Fore": fore, "Hand": hand, "Leg": leg, "Shin": shin}).items()})
+    run({k: piece(f) for k, f in part("Cyclops", {"Body": lambda: (body(), kilt()), "Head": larger(head), "Eye": larger(eye), "Lid": larger(lids)}, {"Arm": lambda s: (arm(s), fore(s)), "Hand": hand, "Leg": leg, "Shin": shin}).items()})

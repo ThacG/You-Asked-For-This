@@ -147,4 +147,22 @@ function Ui.face(id: number): string
 	return if id > 0 then `rbxthumb://type=AvatarHeadShot&id={id}&w=100&h=100` else ""
 end
 
+-- Where something that follows the world goes when it would be behind a board of the HUD: below it. Such boards have the tag HudBoard.
+-- x: its middle, half: half its width, y: its lower edge, high: its height, all counted from the corner of gui.
+function Ui.below(gui: ScreenGui, x: number, half: number, y: number, high: number): number
+	local corner = gui.AbsolutePosition
+	for _ = 1, 2 do -- under the clock there may be another board
+		for _, board in game:GetService("CollectionService"):GetTagged("HudBoard") do
+			if board:IsA("GuiObject") and board.Visible and board.AbsoluteSize.Y > 0 then
+				local from = board.AbsolutePosition - corner
+				local to = from + board.AbsoluteSize
+				if x + half > from.X and x - half < to.X and y > from.Y and y - high < to.Y + 4 then
+					y = to.Y + 4 + high
+				end
+			end
+		end
+	end
+	return y
+end
+
 return Ui

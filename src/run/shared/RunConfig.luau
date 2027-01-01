@@ -22,6 +22,7 @@ local RunConfig = {
 	-- The excuse after a failed contract, see Excuse
 	ExcuseWait = 1.6, -- the doors shut and everybody is back in their seat
 	ExcuseTime = 20,
+	ExcuseAlone = 30, -- for somebody who writes both blanks
 	ExcuseGrace = 1.5, -- words sent at the last moment may arrive this late
 	ExcuseMore = 10, -- somebody who takes over a blank gets at least this long
 	ExcuseThink = 3, -- how long the AI may take to laugh

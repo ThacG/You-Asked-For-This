@@ -2,7 +2,7 @@
 pushes up when it travels under the ground.
 
 Modelled at a sixth of its size, stretched out straight, front towards -Y, L is +X. The petals are modelled shut. Joints are in joints_huge.py and in
-src/run/shared/HugeArt.luau. Usage: BOSSDESK=assets/.local/Creatures bash scripts/blender/boss_desk/make.sh build ../creatures/huge_worm.py [names]
+src/run/shared/HugeBodies.luau. Usage: BOSSDESK=assets/.local/Creatures bash scripts/blender/boss_desk/make.sh build ../creatures/huge_worm.py [names]
 Then whole.py Sandworm, and bake the pieces with scripts/materials/bake.py.
 """
 import os
@@ -314,4 +314,4 @@ def mound():
 
 if __name__ == "__main__":
     W = "Sandworm_"
-    run({W + "Head": piece(head), W + "Body": piece(segment(0)), **{f"{W}Seg{i + 1}": piece(segment(i)) for i in range(1, 10)}, **{f"{W}Petal{k + 1}": piece(petal(k)) for k in range(H.PETALS)}, W + "Mound": piece(mound)})
+    run({W + "Head": piece(head), **{f"{W}Seg{i + 1}": piece(segment(i)) for i in range(10)}, **{f"{W}Petal{k + 1}": piece(petal(k)) for k in range(H.PETALS)}, W + "Mound": piece(mound)})

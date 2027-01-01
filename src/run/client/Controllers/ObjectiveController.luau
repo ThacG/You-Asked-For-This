@@ -137,6 +137,8 @@ local function draw(dt: number)
 		mark.arrow.Visible = not inside
 		local before = mark.at
 		local now = if before and (before - spot).Magnitude < 160 then before:Lerp(spot, 1 - math.exp(-22 * dt)) else spot
+		local big = mark.base.AbsoluteSize.Y / 58
+		now = Vector2.new(now.X, Ui.below(gui, now.X, 30 * big, now.Y + 30 * big, 50 * big) - 30 * big) -- not behind the clock
 		mark.at = now
 		mark.base.Position = UDim2.fromOffset(math.round(now.X), math.round(now.Y))
 		mark.gem.Size = UDim2.fromOffset(20 + beat, 20 + beat)

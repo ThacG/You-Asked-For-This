@@ -18,9 +18,9 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
-| [Characters](#characters) | 111 | 8.3 | 111 | 0 | 0 |
+| [Characters](#characters) | 112 | 8.3 | 112 | 0 | 0 |
 | [Models](#models) | 1414 | 8.2 | 1170 | 0 | 0 |
-| [Screens](#screens) | 37 | 8.7 | 37 | 0 | 0 |
+| [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 17 | 8.5 | 17 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 411 | 8.2 | 399 | 0 | 0 |
@@ -183,8 +183,9 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.7** | Sock | The smile sits half behind the eyes and the knit is finer than drawn | gate |
 | **8.7** | Teddy | Fur is a surface and not tufts, bare forehead seam is short | gate |
 | **8.9** | Homework | Worn edges are only at two corners | gate |
-| **9** | Cyclops | The pale belly ends in a hard line where the picture fades, and the skin is plainer than the freckled skin in the picture | gate |
-| **9** | Sandworm | Petals are thinner than in the picture and stand apart at their roots, and the lower two cut a little into the mound in this pose | gate |
+| **9** | Cyclops | The pale belly ends in a hard line, and the skin is plainer than in the picture | gate |
+| **9** | Haunted House | The legs have no wood grain, flowers and moss are coarse, and there are far fewer roots than in the picture | gate |
+| **9** | Sandworm | Petals are thinner than in the picture and stand apart at their roots, the lower two cut a little into the mound | gate |
 
 ## Models
 
@@ -827,6 +828,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.7** | Boss Talk | not tried with a real controller or a real phone | gate |
 | **8.7** | Daily | tried with a simulated phone, not with a finger on a real one; shares the base picture of the staff file | gate |
 | **8.7** | Passes | every pass says SOON until Thac makes them, controller only checked in code | gate |
+| **8.7** | Red Pen | The paper covers the lower half of the clock on a small phone while somebody writes, and the sheet behind it shows only as a thin edge | gate |
 | **8.7** | Settings | monster hides half its eyes behind the board, controller only checked in code | gate |
 | **8.7** | Small Print | On a phone its corner hides behind the clock plate | gate |
 | **8.7** | Storage | the contract sign peeks out behind the panel on a phone; no worn paint and no handles as in the picture; not tried with a finger on a real phone | gate |

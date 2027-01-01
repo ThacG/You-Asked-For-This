@@ -1,12 +1,14 @@
 """The joints of the monsters that are bigger than houses, in the units they are modelled in: to the side, height, to the front. L is +x. The same numbers
-stand in src/run/shared/HugeArt.luau, where GROWN says how many studs one unit is. POSE is how each one is put together for the quality gate, in the game's own
+stand in src/run/shared/HugeBodies.luau, where GROWN says how many studs one unit is. POSE is how each one is put together for the quality gate, in the game's own
 turns (radians around x, y, z) and, where there are six numbers, moved by the last three. Needs nothing but Python."""
 import math
 
 from joints7 import mul, shift, turn
 
 PI = math.pi
-GROWN = {"Sandworm": 6, "Cyclops": 6, "HauntedHouse": 6}
+GROWN = {"Sandworm": 4.4, "Cyclops": 4.45, "HauntedHouse": 3.6, "Sandworm_Mound": 2.6}      # the hill is smaller than the worm in it, or nobody could walk around it
+DOWN = {"HauntedHouse": 4.51}                                                     # this height is 0 in the game: a house that sits has its floor on the ground
+WAKE = 1.25                                                                      # how far the lid of the cyclops opens
 
 # ---- the sandworm: how long and how thick each collar with its bellows is, from the head to the tail
 LONG = (1.62, 1.66, 1.64, 1.56, 1.45, 1.3, 1.16, 1.02, .9, 1.25)
@@ -31,19 +33,22 @@ def both(side):
 
 
 JOINTS = {
-    "Sandworm": {"Body": (0, AXIS, 0), **{f"Seg{i + 1}": (0, AXIS, round(front(i), 3)) for i in range(1, 10)}, "Head": (0, AXIS, 0),
-                 **{f"Petal{k + 1}": (round(petal(k)[0] * HINGE[0], 3), round(AXIS + petal(k)[1] * HINGE[0], 3), HINGE[1]) for k in range(PETALS)}, "Mound": (0, 0, 0)},
-    "Cyclops": both({"Body": (0, 6.2, 0), "Kilt": (0, 6.4, 0), "Head": (0, 9.0, .2), "Eye": (0, 10.456, 1.338), "Lids": (0, 10.456, 1.338), "ArmL": (2.5, 8.5, -.3), "ForeL": (3.66, 6.45, -.15), "HandL": (3.82, 4.9, .3),
-                     "LegL": (1.42, 4.3, -.1), "ShinL": (1.5, 2.5, -.1)}),
-    "HauntedHouse": {"Body": (0, 4.5, 0), **both({"DoorL": (.95, 4.66, 1.0), "ShutOutL": (2.54, 8.42, 1.33), "ShutInL": (1.42, 8.42, 1.33)}), "Chimney": (2.72, 9.5, -1.2), "Carpet": (0, 4.7, .95), "Tongue": (0, 4.7, 2.76),
-                     **{f"{k}{f}{s}": (x if s == "L" else -x, h, z if f == "F" else z - 3.5) for f in "FB" for s in "LR" for k, (x, h, z) in (("Leg", (2.55, 4.3, 1.75)), ("Shin", (2.55, 2.85, 2.09)), ("Foot", (2.55, 1.4, 1.75)))}},
+    "Sandworm": {"Head": (0, AXIS, 0), **{f"Petal{k + 1}": (round(petal(k)[0] * HINGE[0], 3), round(AXIS + petal(k)[1] * HINGE[0], 3), HINGE[1]) for k in range(PETALS)},
+                 **{f"Seg{i + 1}": (0, AXIS, round(front(i) - LONG[i] / 2, 3)) for i in range(10)}, "Mound": (0, 0, 3.8)},
+    "Cyclops": both({"Body": (0, 5.393, 0), "Head": (0, 9.213, .225), "Eye": (0, 10.456, 1.338), "Lid": (0, 10.456, 1.338), "ArmL": (2.247, 8.539, 0), "HandL": (3.82, 4.9, .3), "LegL": (1.236, 5.393, 0), "ShinL": (1.5, 2.7, -.05)}),
+    "HauntedHouse": {"Body": (0, 4.51, 0), **both({"DoorL": (.9, 4.66, 2.58), "ShutOutL": (2.54, 8.42, 2.96), "ShutInL": (1.42, 8.42, 2.96)}), "Chimney": (2.72, 9.5, -1.2), "Tongue": (0, 4.7, 3.96),
+                     **{f"{k}{f}{s}": (x if s == "L" else -x, h, z if f == "F" else -z) for f in "FB" for s in "LR" for k, (x, h, z) in (("Leg", (1.667, 4.51, 1.667)), ("Shin", (2.083, 1.593, 2.222)))}},
 }
-LIKE = {"HauntedHouse": {f"{k}{c}": f"{k}FL" for k in ("Leg", "Shin", "Foot") for c in ("FR", "BL", "BR")}}      # one model stands for all four
+CORNERS = ("FL", "FR", "BL", "BR")
+OPEN = 2.75                                                                      # how far the shutters turn between open and shut
+SOLE = 2.9                                                                       # from the knee of the house down to the ground
+# How the worm bends for the gate: one collar hangs on the next, at its front edge. In the game they follow each other along a line.
+BEND = {"Sandworm": {f"Seg{i + 1}": (0, AXIS, front(i)) for i in range(10)}}
 UP = {
-    "Sandworm": {"Seg2": "Body", **{f"Seg{i}": f"Seg{i - 1}" for i in range(3, 11)}, "Head": "Body", **{f"Petal{k + 1}": "Head" for k in range(PETALS)}},
-    "Cyclops": {"Kilt": "Body", "Head": "Body", "Eye": "Head", "Lids": "Head", **{f"{a}{s}": b + (s if b != "Body" else "") for s in "LR" for a, b in (("Arm", "Body"), ("Fore", "Arm"), ("Hand", "Fore"), ("Leg", "Body"), ("Shin", "Leg"))}},
-    "HauntedHouse": {**{k: "Body" for k in ("DoorL", "DoorR", "ShutOutL", "ShutInL", "ShutOutR", "ShutInR", "Chimney", "Carpet")}, "Tongue": "Carpet",
-                     **{f"{k}{c}": b + (c if b != "Body" else "") for c in ("FL", "FR", "BL", "BR") for k, b in (("Leg", "Body"), ("Shin", "Leg"), ("Foot", "Shin"))}},
+    "Sandworm": {**{f"Seg{i}": f"Seg{i - 1}" for i in range(2, 11)}, "Head": "Seg1", **{f"Petal{k + 1}": "Head" for k in range(PETALS)}},
+    "Cyclops": {"Head": "Body", "Eye": "Head", "Lid": "Head", **{f"{a}{s}": b + (s if b != "Body" else "") for s in "LR" for a, b in (("Arm", "Body"), ("Hand", "Arm"), ("Leg", "Body"), ("Shin", "Leg"))}},
+    "HauntedHouse": {**{k: "Body" for k in ("DoorL", "DoorR", "ShutOutL", "ShutInL", "ShutOutR", "ShutInR", "Chimney", "Tongue")},
+                     **{f"{k}{c}": b + (c if b != "Body" else "") for c in ("FL", "FR", "BL", "BR") for k, b in (("Leg", "Body"), ("Shin", "Leg"))}},
 }
 
 
@@ -60,11 +65,37 @@ def opened(k, a):
     return around((-y, x, 0), a)
 
 
+def bow(c, lift=5.556, side=1.944):
+    """A leg of the house like HugeArt.leg bends it: the floor lift above the ground, the knee away from the middle."""
+    hip, knee = JOINTS["HauntedHouse"]["Leg" + c], JOINTS["HauntedHouse"]["Shin" + c]
+    sx, sz = math.copysign(1, hip[0]), math.copysign(1, hip[2])
+    sub, dot = lambda a, b: [p - q for p, q in zip(a, b)], lambda a, b: sum(p * q for p, q in zip(a, b))
+    size = lambda a: math.sqrt(dot(a, a))
+    thigh, to = sub(knee, hip), [sx * side - hip[0], -lift, sz * side - hip[2]]
+    a, b, far = size(thigh), SOLE, min(size(to), size(thigh) + SOLE - .01)
+    way = [q / size(to) for q in to]
+    out = [sx / math.sqrt(2), 0, sz / math.sqrt(2)]
+    out = sub(out, [q * dot(out, way) for q in way])
+    out = [q / size(out) for q in out]
+    co = (a * a + far * far - b * b) / (2 * a * far)
+    bent = [w * a * co + o * a * math.sqrt(max(0, 1 - co * co)) for w, o in zip(way, out)]
+    shin = sub([w * far for w in way], bent)
+
+    def between(p, q):
+        p, q = [v / size(p) for v in p], [v / size(q) for v in q]
+        ax = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]
+        return around([v / (size(ax) or 1) for v in ax], math.acos(max(-1, min(1, dot(p, q)))))
+    up = between(thigh, bent)
+    back = [[up[j][i] for j in range(3)] + [0] for i in range(3)] + [[0, 0, 0, 1]]
+    return {"Leg" + c: up, "Shin" + c: mul(back, between([0, -1, 0], shin))}
+
+
 POSE = {
     # out of the ground with its mouth open, and the back half still in its furrow
-    "Sandworm": {"Body": (-.72, 0, 0, 0, 2.9, 6.0), "Head": (.4, .1, 0), "Seg2": (.03, .06, 0), "Seg3": (.1, .07, 0), "Seg4": (.16, .07, 0), "Seg5": (.2, .07, 0), "Seg6": (.2, .07, 0), "Seg7": (.12, .05, 0),
+    "Sandworm": {"Seg1": (-.72, 0, 0, 0, 2.9, 6.0), "Head": (.4, .1, 0), "Seg2": (.03, .06, 0), "Seg3": (.1, .07, 0), "Seg4": (.16, .07, 0), "Seg5": (.2, .07, 0), "Seg6": (.2, .07, 0), "Seg7": (.12, .05, 0),
                  "Seg8": (.02, .05, 0), "Seg9": (-.05, .04, 0), "Seg10": (-.1, .03, 0), **{f"Petal{k + 1}": opened(k, 1.35) for k in range(PETALS)}},
-    "HauntedHouse": {"DoorL": (0, -1.95, 0), "DoorR": (0, 1.95, 0), "ShutOutL": (0, 2.75, 0), "ShutInL": (0, -2.75, 0), "ShutOutR": (0, -2.75, 0), "ShutInR": (0, 2.75, 0)},
+    "Cyclops": {"Lid": (-WAKE, 0, 0)},
+    "HauntedHouse": {"Body": (0, 0, 0, 0, 1.045, 0), "DoorL": (0, 1.95, 0), "DoorR": (0, -1.95, 0), **{k: m for c in CORNERS for k, m in bow(c).items()}},
 }
 
 
@@ -76,14 +107,27 @@ def place(who, joint, pose=None):
         joint = UP[who].get(joint)
     for j in chain[::-1]:
         if j in pose:
-            p, (x, h, z) = pose[j], JOINTS[who][j]
+            p, (x, h, z) = pose[j], BEND.get(who, {}).get(j, JOINTS[who][j])
             t = p if isinstance(p[0], list) else mul(shift(*p[3:]), turn(*p[:3])) if len(p) == 6 else turn(*p)
             m = mul(m, mul(shift(x, h, z), mul(t, shift(-x, -h, -z))))
     a, b = [[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]], [[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]]      # x, height, front -> x, y, z and back
     return mul(mul(a, m), b)
 
 
-def model(who, joint):
-    """Which model a joint shows, and how far it was modelled from there (x, height, front)."""
-    k = LIKE.get(who, {}).get(joint, joint)
-    return k, tuple(a - b for a, b in zip(JOINTS[who][joint], JOINTS[who][k]))
+
+def grown(piece):
+    """How big a piece is in the game, and the height that is 0 there: (times, height). For stage.py and the upload."""
+    who = piece.split("_")[0]
+    return GROWN.get(piece, GROWN.get(who, 1)), DOWN.get(who, 0)
+
+
+def studs(who, joint):
+    """Where a joint is in the game: left, up, front."""
+    k, down = grown(f"{who}_{joint}")
+    x, h, z = JOINTS[who][joint]
+    return round(x * k, 2), round((h - down) * k, 2), round(z * k, 2)
+
+
+if __name__ == "__main__":                                                     # the numbers of src/run/shared/HugeBodies.luau
+    for w in JOINTS:
+        print(w, {j: studs(w, j) for j in JOINTS[w]})

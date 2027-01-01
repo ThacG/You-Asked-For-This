@@ -137,7 +137,7 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 
 **Failing** costs what this contract brought. What was aboard when its doors opened stays with its owners, what the crew had earned is shared out, and everybody gets at least 10, or more from deeper levels.
 
-**The excuse** (built, not online yet): once in a run a failed contract does not end it at once. The boss wants to know why, and the crew fills in WE FAILED BECAUSE OF ___ AND ___, up to three words in each blank, in 20 seconds. Two of them write one half each without seeing the other, somebody alone writes both, and when a writer leaves, their half goes to somebody else. Then his stamps fall, and four of five are enough:
+**The excuse** (built, not online yet): once in a run a failed contract does not end it at once. The boss wants to know why, and the crew fills in WE FAILED BECAUSE OF ___ AND ___, up to three words in each blank, in 20 seconds. Two of them write one half each without seeing the other, somebody alone writes both and has 30 seconds, and when a writer leaves, their half goes to somebody else. Then his stamps fall, and four of five are enough:
 
 | Stamp | When |
 | --- | --- |

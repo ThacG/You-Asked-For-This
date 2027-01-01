@@ -12,13 +12,14 @@ import sys
 
 sys.dont_write_bytecode = True
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-LOCAL, FOLDER = gate.LOCAL/"Items", "doubleg_run"
 sys.path[:0] = [str(ROOT/"scripts/blender/capsule"), str(ROOT/"scripts/quality")]
 import stage as capsule                                           # the same way of building the parts
 import gate
 import numpy as np
 from dress import item, mesh_bytes
 from studio_folder import textures
+
+LOCAL, FOLDER = gate.LOCAL/"Items", "doubleg_run"
 
 OLD = """		local old = home:FindFirstChild(set)
 		if old then

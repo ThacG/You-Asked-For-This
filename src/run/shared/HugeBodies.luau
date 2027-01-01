@@ -1,0 +1,57 @@
+--!strict
+-- Joints of the three that are huge by nature, used through CreatureArt. In studs of the game at scale 1: left, up, front. The models are
+-- smaller and grow when they are staged, see scripts/blender/creatures/joints_huge.py, which prints these numbers.
+-- Nothing stands in here. Until the models are in the place, HugeArt builds its plain blocks on the same joints.
+-- sole: how far the end of a lower leg is under its joint.
+local V = Vector3.new
+
+local function kind(order: { string }, joints: { [string]: { any } }, sole: number?): any
+	local art = { pace = 1, order = order, joints = {} :: { [string]: any }, plain = {} :: { [string]: { any } }, sounds = {}, sole = sole }
+	for _, name in order do
+		art.joints[name] = { at = joints[name][1], parent = joints[name][2] }
+		art.plain[name] = {}
+	end
+	return art
+end
+
+-- L and R, and what is the same on both sides only once.
+local function both(joints: { [string]: { any } }): { [string]: { any } }
+	local out = table.clone(joints)
+	for name, joint in joints do
+		if string.sub(name, -1) == "L" then
+			local at, parent = joint[1], joint[2]
+			out[string.sub(name, 1, -2) .. "R"] = { V(-at.X, at.Y, at.Z), if parent and string.sub(parent, -1) == "L" then string.sub(parent, 1, -2) .. "R" else parent }
+		end
+	end
+	return out
+end
+
+return {
+	Sandworm = kind( -- every collar is centred on itself, so that it can follow the one before it along a line
+		{ "Head", "Petal1", "Petal2", "Petal3", "Petal4", "Petal5", "Seg1", "Seg2", "Seg3", "Seg4", "Seg5", "Seg6", "Seg7", "Seg8", "Seg9", "Seg10", "Mound" },
+		{
+			Head = { V(0, 11, 0) },
+			Petal1 = { V(0, 19.71, 4.4), "Head" }, Petal2 = { V(8.29, 13.69, 4.4), "Head" }, Petal3 = { V(5.12, 3.95, 4.4), "Head" }, Petal4 = { V(-5.12, 3.95, 4.4), "Head" }, Petal5 = { V(-8.29, 13.69, 4.4), "Head" },
+			Seg1 = { V(0, 11, -3.56) }, Seg2 = { V(0, 11, -10.78) }, Seg3 = { V(0, 11, -18.04) }, Seg4 = { V(0, 11, -25.08) }, Seg5 = { V(0, 11, -31.7) },
+			Seg6 = { V(0, 11, -37.75) }, Seg7 = { V(0, 11, -43.16) }, Seg8 = { V(0, 11, -47.96) }, Seg9 = { V(0, 11, -52.18) }, Seg10 = { V(0, 11, -56.91) },
+			Mound = { V(0, 0, 9.88) }, -- its steep end is in front
+		}
+	),
+	Cyclops = kind(
+		{ "Body", "Head", "Eye", "Lid", "ArmL", "ArmR", "HandL", "HandR", "LegL", "LegR", "ShinL", "ShinR" },
+		both({
+			Body = { V(0, 24, 0) }, Head = { V(0, 41, 1), "Body" }, Eye = { V(0, 46.53, 5.95), "Head" }, Lid = { V(0, 46.53, 5.95), "Head" },
+			ArmL = { V(10, 38, 0), "Body" }, HandL = { V(17, 21.81, 1.33), "ArmL" }, LegL = { V(5.5, 24, 0) }, ShinL = { V(6.68, 12.02, -0.22), "LegL" },
+		}),
+		12.02
+	),
+	HauntedHouse = kind( -- its floor is on 0, and the legs hang down from there
+		{ "Body", "DoorL", "DoorR", "ShutOutL", "ShutInL", "ShutOutR", "ShutInR", "Chimney", "Tongue", "LegFL", "LegFR", "LegBL", "LegBR", "ShinFL", "ShinFR", "ShinBL", "ShinBR" },
+		both({
+			Body = { V(0, 0, 0) }, DoorL = { V(3.24, 0.54, 9.29), "Body" }, ShutOutL = { V(9.14, 14.08, 10.66), "Body" }, ShutInL = { V(5.11, 14.08, 10.66), "Body" },
+			Chimney = { V(9.79, 17.96, -4.32), "Body" }, Tongue = { V(0, 0.68, 14.26), "Body" }, -- the end of the carpet
+			LegFL = { V(6, 0, 6), "Body" }, LegBL = { V(6, 0, -6), "Body" }, ShinFL = { V(7.5, -10.5, 8), "LegFL" }, ShinBL = { V(7.5, -10.5, -8), "LegBL" },
+		}),
+		10.44
+	),
+} :: { [string]: any }

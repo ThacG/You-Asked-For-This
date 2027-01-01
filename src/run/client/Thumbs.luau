@@ -8,7 +8,7 @@ local Ui = require(script.Parent:WaitForChild("Ui")) :: any
 local Thumbs = {}
 Thumbs.SIZE = 76 -- of every button, before its scale
 -- The name of the button, which is also its setting with "Spot" before it, and its picture.
-Thumbs.List = { { "Sprint", "Shoe" }, { "Sneak", "Sneak" }, { "Drop", "Drop" }, { "Torch", "Torch" }, { "Point", "Go" } }
+Thumbs.List = { { "Sprint", "Shoe" }, { "Sneak", "Sneak" }, { "Drop", "Drop" }, { "Torch", "Torch" }, { "Point", "Go" }, { "Use", "Use" } }
 
 -- Roblox's own jump button: how far its middle is from the right and the bottom edge, and half its width.
 function Thumbs.jump(gui: ScreenGui, found: ((GuiObject) -> ())?): (number, number, number)
@@ -29,7 +29,8 @@ function Thumbs.jump(gui: ScreenGui, found: ((GuiObject) -> ())?): (number, numb
 end
 
 -- Where a button goes: its middle on the screen and its scale. saved: what its setting says. Usually the buttons lie around the jump button,
--- so nothing hides behind anything. SPRINT above it, TORCH above that, SNEAK to its left, DROP over SNEAK and POINT over DROP.
+-- so nothing hides behind anything. SPRINT above it, TORCH above that, SNEAK to its left, DROP over SNEAK, POINT over DROP and USE,
+-- which works the tool in the hand, to the left of DROP.
 function Thumbs.where(gui: ScreenGui, name: string, saved: any, found: ((GuiObject) -> ())?): (Vector2, number)
 	local view = gui.AbsoluteSize
 	local scale = math.max(0.4, math.min(view.X / 830, view.Y / 345, math.clamp(view.Y / 660, 1, 1.5) * Ui.text())) -- like the rest of the HUD
@@ -42,7 +43,7 @@ function Thumbs.where(gui: ScreenGui, name: string, saved: any, found: ((GuiObje
 	local x, y, half = Thumbs.jump(gui, found)
 	local size = Thumbs.SIZE * scale
 	local side = half + 9 + size / 2
-	local across = if name == "Sprint" or name == "Torch" then 0 else side
+	local across = if name == "Sprint" or name == "Torch" then 0 elseif name == "Use" then side + size + 8 else side
 	local up = if name == "Sneak" then 0 elseif name == "Torch" or name == "Point" then side + size + 8 else side
 	return Vector2.new(view.X - x - across, view.Y - y - up), scale
 end
