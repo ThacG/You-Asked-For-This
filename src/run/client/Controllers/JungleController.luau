@@ -289,7 +289,8 @@ local function hang(t: number)
 		local down = -Vector3.yAxis
 		local id = rope.hook:GetAttribute("Rider")
 		if mine and mine.rope == rope and root then
-			down = (root.Position + Vector3.yAxis * BELOW - top).Unit
+			local beside = if (eye - root.Position).Magnitude < 4 then workspace.CurrentCamera.CFrame.RightVector * 1.7 else Vector3.zero -- your own one must not hide where you are going
+			down = (root.Position + Vector3.yAxis * BELOW + beside - top).Unit
 		elseif id then
 			local who = Players:GetPlayerByUserId(id :: number)
 			local theirs = who and who.Character and who.Character:FindFirstChild("HumanoidRootPart")
@@ -553,15 +554,19 @@ local function stream(part: Instance)
 		return
 	end
 	local layer = Instance.new("Texture")
-	layer.Texture, layer.Face, layer.Transparency = Art.of("PlaceSurfaceTideWater.png"), if falls then Enum.NormalId.Front else Enum.NormalId.Top, 0.35
-	layer.StudsPerTileU, layer.StudsPerTileV, layer.Parent = 24, 24, part
+	layer.Texture, layer.Face, layer.Transparency = Art.of(if falls then "PlaceSurfaceFall.png" else "PlaceSurfaceRiver.png"), if falls then Enum.NormalId.Front else Enum.NormalId.Top, 0.05
+	layer.StudsPerTileU, layer.StudsPerTileV, layer.Parent = if falls then 9 else 34, if falls then 22 else 26, part
 	table.insert(made, layer)
 	if falls then
-		local back = layer:Clone()
+		local back, veil = layer:Clone(), layer:Clone()
 		back.Face, back.Parent = Enum.NormalId.Back, part
+		veil.StudsPerTileU, veil.StudsPerTileV, veil.Transparency, veil.Parent = 13, 34, 0.45, part -- a second one that falls faster, so it never looks like a picture that slides
 		table.insert(made, back)
+		table.insert(made, veil)
 		table.insert(flows, { layer = layer, speed = 26, side = false })
 		table.insert(flows, { layer = back, speed = 26, side = false })
+		table.insert(flows, { layer = veil, speed = 41, side = false })
+		table.insert(made, Fx.Fall(part))
 		local mouth, voice, sound, wire = Instance.new("Attachment"), Instance.new("AudioEmitter"), Instance.new("AudioPlayer"), Instance.new("Wire")
 		mouth.Position = Vector3.new(0, -part.Size.Y / 2, 0)
 		voice:SetDistanceAttenuation({ [0] = 1, [30] = 0.7, [130] = 0 })

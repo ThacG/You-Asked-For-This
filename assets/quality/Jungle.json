@@ -963,6 +963,123 @@
      "stamp": "7f6a02c10306"
     }
    ]
+  },
+  "VineBough": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 2000,
+   "turn": -60,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.22266,
+    0.0,
+    0.42578,
+    0.26389
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the leaf caps are rounder than the flat layers of the big tree"
+     ],
+     "stamp": "76e3ba0aa652"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the leaf caps are rounder than the flat layers of the big tree"
+     ],
+     "stamp": "76e3ba0aa652"
+    }
+   ]
+  },
+  "CanopyTree": {
+   "picture": "Concept_Jungle_A.png",
+   "class": "normal",
+   "most": 1900,
+   "turn": 0,
+   "box": [
+    0.44922,
+    0.04167,
+    0.525,
+    0.34722
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "slimmer than the giant in the picture, on purpose"
+     ],
+     "stamp": "20e6eaa5ddfe"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "slimmer than the giant in the picture, on purpose"
+     ],
+     "stamp": "14b60e499d4d"
+    }
+   ]
   }
+ },
+ "map": {
+  "picture": "Concept_Jungle_A.png",
+  "rounds": [
+   {
+    "on": "2027-01-01",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.0,
+     "landmarks": 9.0,
+     "life": 8.0,
+     "light": 8.5,
+     "ground": 8.0,
+     "play": 8.0
+    },
+    "faults": [
+     "airier than the picture: no mist over the gorge, no lanterns on the decks, the camp and the jeep stand apart"
+    ],
+    "shots": [
+     "assets/previews/Jungle_Play1.jpg",
+     "assets/previews/Jungle_Play2.jpg",
+     "assets/previews/Jungle_Play3.jpg",
+     "assets/previews/Jungle_Play4.jpg"
+    ]
+   }
+  ]
  }
 }

@@ -15,7 +15,7 @@ TARGETS: list[str] = ["Trophy", "Turtle", "TreasureMap", "RobotDog"]
 PROBLEMS: list[str] = ["Snow", "Loudspeaker", "Quiz", "Meeting"]  # their horn, phone and buzzer are stand-ins
 
 # The skies of places that wait go with them.
-SKIES = {"Moon": "SkyLunar", "Underwater": "SkySea"}
+SKIES = {"Moon": "SkyLunar", "Underwater": "SkySea", "Jungle": "SkyGolden"}
 SETS, WHOS = "|".join(PLACES.values()), "|".join([*MONSTERS, *TARGETS])
 # A character's file is called after it and the piece: SnowmanBall_Body_123.mesh
 WHO = rf"^({WHOS})_?(Body|Head|Lids|Eyes|Jaw|Ball|Paw|Tail|Arm|Fore|Leg|Shin|Wing)"

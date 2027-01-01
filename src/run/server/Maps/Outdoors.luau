@@ -391,6 +391,9 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 
 	-- The gorge of the jungle with everything that crosses it, the vines, the platforms, the plants and the stone. JungleActs works them.
 	local wild = if plan.vale then Vines.build(group("Jungle"), threshold, FEET, plan, place, block) else nil
+	if wild then -- the bed of the stream rises towards the edge of the map, and the waterfall must not end on it
+		workspace.Terrain:FillBlock(wild.foot, Vector3.new(13, 14.5, 12), Enum.Material.Air)
+	end
 
 	-- The ice of the lake, one slab for every square that can give way, and the dark water under it. ArcticActs opens and closes them.
 	local ice: { [number]: BasePart } = {}

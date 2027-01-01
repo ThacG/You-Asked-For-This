@@ -285,6 +285,25 @@ function Fx.Mist(room: BasePart)
 	mist.Parent = room
 end
 
+-- Where a waterfall meets the water: white spray that is thrown up, and haze that drifts away from it. Returns the part they come from.
+function Fx.Fall(fall: BasePart): BasePart
+	local foot = Instance.new("Part")
+	foot.Name, foot.Anchored, foot.CanCollide, foot.CanQuery, foot.CanTouch, foot.Transparency = "FallFoot", true, false, false, false, 1
+	foot.Size, foot.CFrame = Vector3.new(fall.Size.X + 2, 1, 4), fall.CFrame * CFrame.new(0, 2.3 - fall.Size.Y / 2, 2.4) -- its back side faces the gorge
+	local less = Obey.look().particles * (if Ui.calm() then 0.5 else 1)
+	for _, kind in { "Spray", "Haze" } do
+		local puff, spray = Instance.new("ParticleEmitter"), kind == "Spray"
+		puff.Name, puff.Texture, puff.Rate = kind, Art.of("FxDustPuff.png"), (if spray then 22 else 5) * less
+		puff.FlipbookLayout, puff.FlipbookMode, puff.FlipbookFramerate, puff.FlipbookStartRandom = Enum.ParticleFlipbookLayout.Grid8x8, Enum.ParticleFlipbookMode.Loop, N(if spray then 20 else 7), true
+		puff.Size, puff.Lifetime, puff.Speed = if spray then S(2.2, 4.5) else S(7, 15), if spray then N(0.6, 1.1) else N(4, 7), if spray then N(4, 9) else N(1, 2.5)
+		puff.SpreadAngle, puff.Acceleration, puff.Rotation, puff.RotSpeed = Vector2.new(38, 38), if spray then V(0, -9, 0) else Vector3.zero, N(0, 360), N(-20, 20)
+		puff.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, if spray then 0.35 else 0.84), NumberSequenceKeypoint.new(1, 1) })
+		puff.Color, puff.LightInfluence, puff.LightEmission, puff.Parent = ColorSequence.new(Color3.fromHex("F2FFFC")), 0.25, 0.35, foot
+	end
+	foot.Parent = workspace
+	return foot
+end
+
 -- Knee deep in water, one step.
 function Fx.Splash(at: Vector3)
 	if seen(at) then

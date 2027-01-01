@@ -73,6 +73,21 @@ function Props.put(item: Prop, at: CFrame?)
 	end
 end
 
+-- A model that stays where it is and goes together with the part it belongs to. False if there is none, then the caller builds something plain.
+function Props.stand(on: Instance, name: string, at: CFrame): { BasePart }?
+	if not Props.has(name) then
+		return nil
+	end
+	local item = Props.make(name, 1, Color3.new(1, 1, 1))
+	Props.put(item, at)
+	local parts = {}
+	for i, piece in item.pieces do
+		piece.part.Parent = on
+		parts[i] = piece.part
+	end
+	return parts
+end
+
 function Props.drop(item: Prop)
 	for _, piece in item.pieces do
 		piece.part:Destroy()

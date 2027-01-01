@@ -434,6 +434,8 @@ return {
 	Tumbleweed = { w = 3.4, d = 3.5, h = 3.2, class = "Light", made = "Cloth", color = "C9A27A", solids = { { -0.06, 1.33, -0.04, 2.64, 2.67, 2.6 } } },
 	TuskStand = { w = 7, d = 3, h = 7, class = "Firm", made = "Metal", color = "B68A47", solids = { { 0, 3.22, 0, 6.02, 6.44, 2.52 } } },
 	VelvetChair = { w = 5, d = 5, h = 6, class = "Light", made = "Wood", color = "2F7F7A", solids = { { 0, 1.3, 0.3, 5, 2.6, 4.4 }, { 0, 3, -2, 5, 6, 1 } } },
+	CanopyTree = { w = 24, d = 25, h = 48, class = "Tall", made = "Wood", color = "8E6B47", solids = { { 0, 12, 0, 3.4, 24, 3.4 } } },
+	VineBough = { w = 14, d = 22, h = 8.2, class = "Light", made = "Wood", color = "8E6B47", solids = {  } },
 	Vine = { w = 1.6, d = 1.6, h = 24, class = "Light", made = "Wood", color = "75703A", solids = {  } },
 	VolcanoFern = { w = 6, d = 6, h = 4, class = "Light", made = "Plant", color = "4C8A5A", solids = {  } },
 	VolleyballNet = { w = 24, d = 4.8, h = 9.8, class = "Tall", made = "Cloth", color = "E6DCC2", solids = { { 0, 4.24, 0.85, 20.98, 8.48, 2.83 } } },

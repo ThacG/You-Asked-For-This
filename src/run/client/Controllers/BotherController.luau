@@ -12,6 +12,7 @@ local Fx = require(Client:WaitForChild("Fx"))
 local Kit = require(Client:WaitForChild("Kit")) :: any
 local Obey = require(Client:WaitForChild("Obey"))
 local Problems = require(Run:WaitForChild("Problems"))
+local Props = require(Client:WaitForChild("Props"))
 local Quiz = require(Run:WaitForChild("Quiz"))
 local RunConfig = require(Run:WaitForChild("RunConfig"))
 local RunText = require(Run:WaitForChild("RunText"))
@@ -131,12 +132,22 @@ local function throw(folder: Instance)
 	end
 	local from, to = Vector3.new(list[1], list[2], list[3]), Vector3.new(list[4], list[5], list[6])
 	local ball = part("Ball", Vector3.one * 0.9, CFrame.new(from), WHITE, on, Enum.PartType.Ball)
+	local real = if Props.has("Snowball") then Props.make("Snowball", 0.8, WHITE) else nil
+	if real then
+		ball.Transparency = 1
+	end
 	Sfx.at(from, "ProblemGust", 0.3, 40, 1.8)
 	local lasts = math.clamp((to - from).Magnitude / 60, 0.15, 0.8)
 	local t = 0
 	while t < 1 and ball.Parent do
 		t = math.min(1, t + task.wait() / lasts)
 		ball.Position = from:Lerp(to, t) + Vector3.yAxis * 2.5 * 4 * t * (1 - t)
+		if real then
+			Props.put(real, ball.CFrame * CFrame.Angles(-t * 9, 0, 0) * CFrame.new(0, -0.45, 0)) -- it stands on its foot, and turns round its middle
+		end
+	end
+	if real then
+		Props.drop(real)
 	end
 	if ball.Parent then
 		ball:Destroy()
@@ -148,12 +159,24 @@ end
 -- The loudspeaker ------------------------------------------------------------------------------------------------------------------------
 local function horn(mark: BasePart, on: Instance)
 	local at = mark.CFrame
-	part("Pole", Vector3.new(0.35, 7, 0.35), at * CFrame.new(0, 0.4, 0), INK, mark)
-	local bell = part("Bell", Vector3.new(1.6, 2, 2), at * CFrame.new(0, 3.4, 0), YELLOW, mark, Enum.PartType.Cylinder)
+	local foot = at * CFrame.new(0, -3.1, 0)
+	local ready = Props.has("OfficeHorn_Bell") and Props.stand(mark, "OfficeHorn_Pole", foot) ~= nil
+	local real = if ready then Props.make("OfficeHorn_Bell", 1, YELLOW) else nil
+	for _, one in if real then real.pieces else {} do
+		one.part.Parent = mark
+	end
+	local bell = if real then nil else part("Bell", Vector3.new(1.6, 2, 2), at * CFrame.new(0, 3.4, 0), YELLOW, mark, Enum.PartType.Cylinder)
+	if bell then
+		part("Pole", Vector3.new(0.35, 7, 0.35), at * CFrame.new(0, 0.4, 0), INK, mark)
+	end
 	local words = label(mark, "HornSign", 5.6, UDim2.fromScale(7, 1.6))
 	local function update()
 		local turned = mark:GetAttribute("Turned") == true
-		bell.CFrame = at * CFrame.new(0, 3.4, 0) * CFrame.Angles(0, if turned then math.pi * 0.85 else 0, 0.3)
+		if real then
+			Props.put(real, foot * CFrame.Angles(0, if turned then math.pi * 0.85 else 0, 0))
+		elseif bell then
+			bell.CFrame = at * CFrame.new(0, 3.4, 0) * CFrame.Angles(0, if turned then math.pi * 0.85 else 0, 0.3)
+		end
 		words.Text = if turned then "TURNED ROUND" else "LOUDSPEAKER"
 		words.BackgroundColor3 = if turned then MINT else PAPER
 		if turned then

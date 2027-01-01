@@ -387,10 +387,10 @@ Lands.List = {
 			Ruins = { name = "OLD RUINS", w = 1, h = 1, count = { 1, 1 }, fill = 1, cover = { BrokenColumn = 2, TempleWall = 1 }, clutter = { FlameBowl = 1, BrokenColumn = 1 } },
 			Thicket = { name = "THE THICKET", w = 1, h = 1, count = { 0, 0 } },
 		},
-		cover = { BananaPlant = 6, FernRock = 4, BrokenColumn = 2, TempleWall = 1.5 },
+		cover = { CanopyTree = 7, BananaPlant = 6, FernRock = 4, BrokenColumn = 2, TempleWall = 1.5 },
 		clutter = { FernRock = 3, FlameBowl = 2, BananaPlant = 2 },
-		litter = { GiantLeaves = 3, FernPatch = 3 }, thick = 4, dense = { 1.8, 1 },
-		edge = { "FernRock", "TempleWall" }, foot = { "BananaPlant", "FernRock", "GiantLeaves" }, rows = 2, rocks = 0.5, reach = 20,
+		litter = { GiantLeaves = 1, FernPatch = 2 }, thick = 6, dense = { 1.8, 1 },
+		edge = { "FernRock", "TempleWall" }, foot = { "CanopyTree", "CanopyTree", "BananaPlant", "GiantLeaves" }, rows = 2, rocks = 0.12, reach = 20,
 		ground = { swell = 1.8, long = 100, ripple = 0.05, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
 } :: { [string]: Land }

@@ -18,7 +18,7 @@ local Moods: { [string]: { [string]: Mood } } = {}
 
 local function hang(pose: Pose, _: number, t: number) -- upside down, wrapped up in its own wings
 	local sway = sin(t * 1.1) * 0.08
-	set(pose, { lean = PI + sway, head = PI / 2, look = sin(t * 0.7) * 0.5, tilt = 0, roll = 0, lift = 2, wideL = -0.9, wideR = -0.9, armL = PI * 0.7, armR = PI * 0.7, foreL = 0, foreR = 0, stride = 0 })
+	set(pose, { lean = sway, head = 0, look = sin(t * 0.7) * 0.5, tilt = 0, roll = PI, lift = 2, wideL = -0.8, wideR = -0.8, armL = -0.25, armR = -0.25, foreL = 0, foreR = 0, stride = 0 }) -- turned round its front, as in joints7.py
 end
 local function flap(pose: Pose, _: number, t: number)
 	local beat = sin(t * 17)
