@@ -45,6 +45,24 @@ function Reach.tell(kind: string, what: string, by: Player, at: Vector3, when: n
 	end
 end
 
+-- Something that stays for a while, where everybody can see it, also somebody who comes later: an unseen part with its times as attributes.
+-- GearShow finds it in the folder GearWorld and draws it. Whoever lays it down takes it away again.
+function Reach.lay(name: string, at: CFrame, marks: { [string]: any }): Part
+	local home = workspace:FindFirstChild("GearWorld")
+	if not home then
+		home = Instance.new("Folder")
+		home.Name, home.Parent = "GearWorld", workspace
+	end
+	local part = Instance.new("Part")
+	part.Name, part.Size, part.CFrame, part.Transparency = name, Vector3.one, at, 1
+	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, false
+	for key, value in marks do
+		part:SetAttribute(key, value)
+	end
+	part.Parent = home
+	return part
+end
+
 -- Is there room for a whole body here? middle: of it.
 function Reach.free(middle: Vector3): boolean
 	for _, part in workspace:GetPartBoundsInBox(CFrame.new(middle + UP * 0.2), BODY) do

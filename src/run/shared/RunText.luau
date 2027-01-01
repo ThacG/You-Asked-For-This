@@ -195,6 +195,7 @@ RunText.Notices = {
 	GearFar = { "TOO FAR", "There is nothing to hold on to.", "info" },
 	GearClose = { "TOO CLOSE", "Two steps back.", "info" },
 	GearRoom = { "NO ROOM", "Nobody could land there.", "info" },
+	GearEdge = { "IT WOULD RUN OFF", "Glue needs a level floor.", "info" },
 	GearHome = { "NOT THERE", "The way home stays free.", "warn" },
 	GearBig = { "TOO BIG", "It did not even notice the staple.", "warn" },
 	Clipped = { "CLIPPED", "An attention test. A friend can open it.", "warn" },

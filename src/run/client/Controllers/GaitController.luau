@@ -47,7 +47,7 @@ local function set(new: string, hold: boolean?)
 		end
 		humanoid.WalkSpeed *= ((player:GetAttribute("Glue") or 1) :: number) * ((player:GetAttribute("SnowPace") or 1) :: number) * (if player:GetAttribute("Carrying") then (player:GetAttribute("Heft") or 1) :: number else 1)
 		humanoid.WalkSpeed *= GearRules.legs(player, workspace:GetServerTimeNow())
-		if math.max((player:GetAttribute("Pinned") or 0) :: number, (player:GetAttribute("Hugged") or 0) :: number) > workspace:GetServerTimeNow() then
+		if math.max((player:GetAttribute("Pinned") or 0) :: number, (player:GetAttribute("Hugged") or 0) :: number, (player:GetAttribute("Stuck") or 0) :: number) > workspace:GetServerTimeNow() then
 			humanoid.WalkSpeed = 0
 		end
 		humanoid.WalkSpeed *= math.max(Problems.Golden.least, 1 - Problems.Golden.slower * ((player:GetAttribute("Golden") or 0) :: number))

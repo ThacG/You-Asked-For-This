@@ -41,7 +41,12 @@ Gear.List = {
 		{ price = 700, level = 9, uses = 3, words = "3 sheets, lasts longer", reach = 16, lasts = 90, hits = 1, near = 10, flat = 2 },
 		{ price = 2200, level = 21, uses = 3, words = "3 sheets, two hits each", reach = 20, lasts = 120, hits = 2, near = 12, flat = 2.5 },
 	}, true),
-	soon("Item", "GlueBottle", "Glue bottle", 6, 600, { 2, 3, 4 }, "A puddle that holds whatever steps in.", { "2 puddles", "3 puddles, wider", "4 puddles, much wider" }),
+	-- range: how far it flies. lands: seconds until it is there. radius: of the puddle. lasts: seconds it lies there. hold: seconds a small monster stands still, large ones less. mate: the same for people
+	item("GlueBottle", "Glue bottle", "A puddle that holds whatever steps in.", "FFE3A6", {
+		{ price = 600, level = 6, uses = 2, wait = 1.5, words = "2 puddles, 9 studs wide", range = 30, lands = 0.45, radius = 4.5, lasts = 25, hold = 4, mate = 1.2 },
+		{ price = 1200, level = 14, uses = 3, wait = 1.5, words = "3 puddles, 12 studs wide", range = 34, lands = 0.45, radius = 6, lasts = 30, hold = 5, mate = 1.2 },
+		{ price = 2400, level = 26, uses = 4, wait = 1.5, words = "4 puddles, 16 studs wide", range = 38, lands = 0.45, radius = 8, lasts = 35, hold = 6, mate = 1.2 },
+	}, true),
 	-- range: how far the chain flies. speed: studs a second on the way. trip: seconds a small monster stumbles when it is hit
 	item("GrapplingStapler", "Grappling stapler", "Pulls you to a wall or a ledge, and light things to you.", "FF8A3C", {
 		{ price = 1200, level = 10, uses = 5, wait = 1.5, words = "5 clips, 45 studs", range = 45, speed = 60, trip = 1.2 },

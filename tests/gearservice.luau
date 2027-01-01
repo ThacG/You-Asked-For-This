@@ -18,6 +18,7 @@ return function(theatre: any, Gear: any): string
 	local noises, flat, crushed, flinched, safe, beasts, left = {} :: { number }, {} :: { any }, {} :: { any }, {} :: { any }, {} :: { any }, {} :: { any }, 200
 	local loot: { [number]: any } = {}
 	local landed, blocked, way = {} :: { any }, false, true
+	local held, giants = {} :: { any }, true
 	here.stand(base .. "Services/CapsuleService.luau", { Threshold = CF.new(0, 0, 0), Contains = function(at)
 		return at.Z < 0
 	end })
@@ -46,13 +47,17 @@ return function(theatre: any, Gear: any): string
 		return nil
 	end, Apply = function(beast, by, cause, seconds)
 		table.insert(flat, { beast = beast, by = by, cause = cause, seconds = seconds })
+	end, Stick = function(beast, seconds)
+		table.insert(held, { beast = beast, seconds = seconds })
 	end })
 	here.stand(base .. "Services/CurseService.luau", { Safe = function(player)
 		return safe[player] == true
 	end })
 	here.stand(base .. "Services/GiantService.luau", { Flinch = function(x, z, radius, seconds)
-		table.insert(flinched, { x = x, z = z, radius = radius, seconds = seconds })
-		return true
+		if giants then
+			table.insert(flinched, { x = x, z = z, radius = radius, seconds = seconds })
+		end
+		return giants
 	end })
 	here.stand(base .. "Services/SmashService.luau", { Watch = function() end, Crush = function(x, z, radius)
 		table.insert(crushed, { x = x, z = z, radius = radius })
@@ -186,8 +191,8 @@ return function(theatre: any, Gear: any): string
 	local FULL = { Item1 = { id = "BubbleWrap", grade = 1 }, Item2 = { id = "GrapplingStapler", grade = 1 }, Skill1 = { id = "Overtime", grade = 1 }, Skill2 = { id = "Stamp", grade = 1 } }
 	local function fresh(open: boolean?)
 		along = { [ann] = FULL, [ben] = FULL }
-		table.clear(beasts); table.clear(flat); table.clear(crushed); table.clear(flinched); table.clear(noises); table.clear(loot); table.clear(landed); table.clear(safe)
-		blocked, way, left = false, true, 200
+		table.clear(beasts); table.clear(flat); table.clear(crushed); table.clear(flinched); table.clear(noises); table.clear(loot); table.clear(landed); table.clear(safe); table.clear(held)
+		blocked, way, left, giants = false, true, 200, true
 		move(ann, 0, 40)
 		move(ben, 60, 40)
 		for _, player in { ann, ben } do
@@ -215,7 +220,7 @@ return function(theatre: any, Gear: any): string
 		Service.Use(ann, odd[1], odd[2], odd[3])
 	end
 	check("odd requests do nothing", ann:GetAttribute("Wrapped") == nil and #events(ann) == 0)
-	along[ann] = { Item1 = { id = "GlueBottle", grade = 1 } }
+	along[ann] = { Item1 = { id = "InflatableBoss", grade = 1 } }
 	use(ann, "Item1", ahead)
 	use(ann, "Item2", ahead)
 	check("what is not finished or not with them does nothing", #events(ann) == 0)
@@ -402,6 +407,87 @@ return function(theatre: any, Gear: any): string
 	Service.Drop(ann)
 	step(2)
 	check("whoever goes down takes it along", #crushed == 0 and last(ben, "Off") ~= nil)
+
+	-- Glue bottle ---------------------------------------------------------------------------------------------------------------------
+	local GLUE = { Item1 = { id = "GlueBottle", grade = 1 }, Item2 = { id = "GrapplingStapler", grade = 1 } }
+	local function glue()
+		fresh()
+		along, giants = { [ann] = GLUE, [ben] = GLUE }, false
+	end
+	local function lies(): { any }
+		local home = here.workspace:FindFirstChild("GearWorld")
+		return if home then home:GetChildren() else {}
+	end
+	glue()
+	wolf, big, prey = beast(1, 60), beast(-2, 61, { big = true }), beast(0, 62, { prey = true })
+	local ghost, mole, bird, above = beast(1, 59, { kind = { walls = true } }), beast(0, 59, { kind = { under = true } }), beast(2, 60, { mode = "Air" }), beast(-1, 60)
+	above.model:PivotTo(CF.new(-1, 18, 60))
+	beast(0, 70)
+	move(ben, 2, 58)
+	use(ann, "Item1", V.new(0, 0, 60))
+	cast = last(ben, "Cast")
+	check("a blob flies, and the puddle is there for whoever comes later", cast and cast.radius == 4.5 and #lies() == 1 and math.abs(lies()[1]:GetAttribute("Lands") - cast.when) < 0.01 and ann:GetAttribute("ItemLeft1") == 1)
+	step(0.3)
+	check("it holds nobody before it lands", #held == 0)
+	step(1)
+	local stands = {}
+	for _, one in held do
+		stands[one.beast] = one.seconds
+	end
+	check("a small one is held for long, a large one and the target shortly", stands[wolf] == 4 and stands[big] == 1.6 and stands[prey] == 2)
+	check("nothing without feet on this floor, and nothing beside it", #held == 3 and not stands[ghost] and not stands[mole] and not stands[bird] and not stands[above])
+	check("a colleague too, for a moment and unhurt", ben:GetAttribute("Stuck") ~= nil and ben.Character:FindFirstChild("Humanoid").Health == 100 and ben.Character:FindFirstChild("Humanoid").JumpHeight == 0)
+	check("the slap is heard", noises[1] == 30)
+	step(1.2)
+	check("then the colleague is free", ben:GetAttribute("Stuck") == nil and ben.Character:FindFirstChild("Humanoid").JumpHeight ~= 0)
+	step(6)
+	check("who stands in it is not held again", #held == 3 and ben:GetAttribute("Stuck") == nil)
+	wolf.model:PivotTo(CF.new(20, 2, 60))
+	step(3.5)
+	wolf.model:PivotTo(CF.new(1, 2, 60))
+	step(0.2)
+	check("but who comes back later is", #held == 4)
+	step(20)
+	check("it dries up", #lies() == 0)
+	glue()
+	use(ann, "Item1", V.new(0, 0, 60))
+	giants = true
+	step(0.3)
+	check("a giant notices nothing before it is there", #lies() == 1)
+	step(0.5)
+	check("and carries it away on a sole", #lies() == 0 and last(ben, "Giant") ~= nil and flinched[1].seconds < 1)
+	glue()
+	move(ann, 0, 25)
+	use(ann, "Item1", V.new(0, 0, 16))
+	check("no glue at the door", (last(ann, "No") or {}).why == "GearHome" and ann:GetAttribute("ItemLeft1") == 2)
+	move(ann, 0, 88, 13)
+	here.now += 1
+	use(ann, "Item1", V.new(0, 10, 101))
+	check("where the floor ends the puddle is smaller or there is none", #lies() == 0 and (last(ann, "No") or {}).why == "GearEdge")
+	glue()
+	move(ben, 0, 60)
+	left = 12
+	use(ann, "Item1", V.new(0, 0, 60))
+	step(1)
+	check("in the last seconds it holds no people", #lies() == 1 and ben:GetAttribute("Stuck") == nil)
+	glue()
+	move(ben, 0, 60)
+	use(ann, "Item1", V.new(0, 0, 60))
+	step(0.8)
+	here.now += 1
+	check("who is stuck can still use things", ben:GetAttribute("Stuck") ~= nil)
+	ben:SetAttribute("Pulled", now() + 2)
+	step(0.1)
+	check("and a staple pulls them out", ben:GetAttribute("Stuck") == nil)
+	ben:SetAttribute("Pulled", nil)
+	use(ann, "Item1", V.new(0, 0, 70))
+	Service.Drop(ann)
+	check("whoever goes down leaves the puddle, but not the blob in the air", #lies() == 1 and last(ben, "Off") ~= nil)
+	local Glue = here.load(base .. "Gears/GlueBottle.luau")
+	check("what lies in it sticks", Glue.sticks(V.new(1, 0.5, 61)) and not Glue.sticks(V.new(9, 0.5, 61)))
+	move(ben, 1, 60)
+	Service.Rest()
+	check("the end of the contract takes all of it", #lies() == 0 and ben:GetAttribute("Stuck") == nil and not Glue.sticks(V.new(1, 0.5, 61)))
 
 	-- The end, and the next contract ------------------------------------------------------------------------------------------------
 	fresh()

@@ -4,6 +4,10 @@
   "Concept_Gear_Models2.png": [
    2048,
    1152
+  ],
+  "Concept_Gear_Models3.png": [
+   1280,
+   720
   ]
  },
  "models": {
@@ -106,6 +110,79 @@
     1055
    ],
    "turn": 28
+  },
+  "GearGlueBottle": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    45,
+    5,
+    240,
+    345
+   ],
+   "turn": -14,
+   "picture": "Concept_Gear_Models3.png"
+  },
+  "GearGluePuddle": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    275,
+    150,
+    575,
+    325
+   ],
+   "turn": 25,
+   "picture": "Concept_Gear_Models3.png"
+  },
+  "GearGlueDry": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    275,
+    150,
+    575,
+    325
+   ],
+   "turn": 25,
+   "hangs": true,
+   "picture": "Concept_Gear_Models3.png"
+  },
+  "GearGlueCrown": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    590,
+    75,
+    900,
+    315
+   ],
+   "turn": 12,
+   "picture": "Concept_Gear_Models3.png"
+  },
+  "GearGlueBlob": {
+   "class": "small",
+   "most": 500,
+   "px": [
+    590,
+    75,
+    900,
+    315
+   ],
+   "turn": 60,
+   "picture": "Concept_Gear_Models3.png"
+  },
+  "GearGlueLump": {
+   "class": "small",
+   "most": 700,
+   "px": [
+    590,
+    75,
+    900,
+    315
+   ],
+   "turn": 12,
+   "picture": "Concept_Gear_Models3.png"
   }
  }
 }

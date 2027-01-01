@@ -10,7 +10,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("gred", "9A251E", "red"), ("gredD", "7C1A16", "darkred"), ("gorange", "E0661C", "orange"), ("gorangeD", "A54612", "brick"),
     ("givory", "F7DDBA", "cream"), ("givoryD", "D6B48F", "tan"), ("givoryL", "F6E2C6", "cream"), ("gsteel", "9A9087", "steel"), ("gsteelD", "605A57", "gunmetal"),
     ("gwire", "A89E95", "steel"), ("ghole", "1B1A1D", "ink"), ("gfoil", "B6D0E6", "glazeL"), ("gfoilD", "A0C0DB", "glazeL"), ("gbub", "B4D5EA", "glazeL"),
-    ("gcard", "F1D5B2", "paper"), ("gcore", "B47A45", "tan"), ("gink", "22222A", "ink")]})
+    ("gcard", "F1D5B2", "paper"), ("gcore", "B47A45", "tan"), ("gglue", "F4D596", "cream"), ("gglueD", "C48F45", "tan"), ("gink", "22222A", "ink")]})
 F = looks.Finish
 FINISHES = {
     "lacquer": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
@@ -24,6 +24,8 @@ FINISHES = {
     "film": (F("leather_white", 3, .99, (.1, .25), 0, .25, "E6F3FB", .2), None),
     "layers": (F("leather_white", 3, .99, (.1, .25), 0, .1, "E6F3FB", .2), None),
     "bubble": (F("leather_white", 3, 1, (.04, .12), 0, 0, "", .05), None),
+    "glue": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
+    "dried": (F("leather_white", 3, .98, (.3, .5), 0, 0, "", .05), None),
     "stock": (F("white_plaster_02", 3, .96, (.7, .9), 0, .25, "C9AE7C", .2), None)}
 tones.FINISHES.update(FINISHES)
 tones.add()
@@ -185,6 +187,33 @@ def wet(x, k=1., print_=False):
         mix(c, 'D9C8FF', top * step(.6, .7, fbm(p * 1.9, 79, 2)) * .7)
     lit = spot(n, (-.45, -.75, .45), 34) + spot(n, (.6, .55, .5), 34) + .8 * spot(n, (.5, -.8, .15), 60)
     mix(c, 'F4EEFF', lit * .85)
+
+
+def glue(x, k=1., flat=False):
+    """Wood glue: light inside, amber where it is thick or turns away, and hard windows of light on everything round. flat: a puddle, seen from above."""
+    c, p, n = x['c'], x['p'] * k, x['n']
+    c[:] = rgb('F7DDA0')
+    mix(c, 'FFEFC6', step(.5, .75, fbm(p * np.array([.55, .55, 1.]), 101, 3)) * .6)
+    mix(c, 'E2AE5C', step(.62, .36, fbm(p * np.array([.8, .8, 1.]), 103, 3)) * .4)
+    mix(c, 'D99A45', step(.72, .25, n[:, 2]) * (.85 if flat else .26))                # the sides of the rim, and below
+    mix(c, 'A8641F' if flat else 'C98A42', step(.25, -.45, n[:, 2]) * (.85 if flat else .6))
+    if flat:
+        mix(c, 'FFF3D2', step(.9, .985, n[:, 2]) * np.exp(-((p[:, 2] / k - .46) / .09) ** 2) * .7)      # the back of the rim catches the lamp
+        mix(c, 'C7822F', np.exp(-((n[:, 2] - .8) / .07) ** 2) * (p[:, 2] / k < .4) * .5)            # a darker line inside it
+    else:                                                                          # light that has gone through it comes out on the lower side
+        mix(c, 'FFD98A', np.exp(-((n[:, 2] + .3) / .22) ** 2) * .55)
+        mix(c, 'FFF6DC', np.exp(-((n[:, 2] - .5) / .25) ** 2) * .5)
+    lit = spot(n, (-.5, -.6, .62), 60) + .8 * spot(n, (.58, .5, .64), 64) + .55 * spot(n, (.1, -.9, .35), 70) + (0 if flat else spot(n, (-.85, .45, .3), 50) + spot(n, (.9, -.35, .3), 50))
+    mix(c, 'FFFFFF', step(.3, .55, lit) * .95)
+    mix(c, 'FFF8E6', step(.08, .3, lit) * .5)
+
+
+def dried(x, k=1.):
+    c, p, n = x['c'], x['p'] * k, x['n']
+    c *= (.74 + .5 * fbm(p * 1.2, 105, 3))[:, None]
+    mix(c, 'E3B872', step(.06, .2, p[:, 2] / k) * .8)
+    mix(c, '7A4A1C', step(.6, -.2, n[:, 2]) * .8)
+    mix(c, 'F6DDAA', step(.5, .72, fbm(p * 2.2, 107, 3)) * .35)
 
 
 def enamel(x, k=1.):
