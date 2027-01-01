@@ -839,6 +839,1266 @@
      "stamp": "df940db1414c"
     }
    ]
+  },
+  "TrophyDinosaur": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.0,
+    0.0521,
+    0.1685,
+    0.3646
+   ],
+   "turn": 30,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "scales are flat diamonds, no stitched leather edge"
+     ],
+     "stamp": "90f1e6617e4b"
+    }
+   ]
+  },
+  "TrophyZombie": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.1953,
+    0.0,
+    0.3442,
+    0.3646
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "flat stripes instead of knitting, the bulb has no filament"
+     ],
+     "stamp": "f66192931311"
+    }
+   ]
+  },
+  "TrophyGhost": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.3833,
+    0.0174,
+    0.5469,
+    0.3646
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "cloth hangs smoother and cleaner than in the picture"
+     ],
+     "stamp": "3e2f3c539ec7"
+    }
+   ]
+  },
+  "TrophyStatue": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.5713,
+    0.0,
+    0.7227,
+    0.3646
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "stone is blurred, the pigeon is simplified"
+     ],
+     "stamp": "968e064777c6"
+    }
+   ]
+  },
+  "TrophyClown": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models5.png",
+   "box": [
+    0.0156,
+    0.2569,
+    0.3164,
+    0.9306
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "tassels are small spikes, the whistle is tiny"
+     ],
+     "stamp": "632cd006914b"
+    }
+   ]
+  },
+  "TrophySpider": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.7446,
+    0.0043,
+    0.9155,
+    0.3646
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "socks are angular and one thing like the other"
+     ],
+     "stamp": "da0909fd44d1"
+    }
+   ]
+  },
+  "TrophyShark": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.9009,
+    0.1215,
+    0.9985,
+    0.3646
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the foam is a plain tube"
+     ],
+     "stamp": "2d27cdffaaea"
+    }
+   ]
+  },
+  "TrophyRobot": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.0098,
+    0.3776,
+    0.1196,
+    0.6727
+   ],
+   "turn": -25,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "small under its bell, few scratches"
+     ],
+     "stamp": "afc920f4305c"
+    }
+   ]
+  },
+  "TrophySlime": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.1514,
+    0.395,
+    0.2661,
+    0.6727
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the slime is one plain green block with few bubbles"
+     ],
+     "stamp": "da15a3c22c4a"
+    }
+   ]
+  },
+  "TrophySkeleton": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.2832,
+    0.3689,
+    0.4224,
+    0.6727
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "brows are spiky, the bone has few pores"
+     ],
+     "stamp": "558d320c2aed"
+    }
+   ]
+  },
+  "TrophyVampire": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.437,
+    0.3819,
+    0.5444,
+    0.6727
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain and empty behind, flat from the side"
+     ],
+     "stamp": "727334a3707d"
+    }
+   ]
+  },
+  "TrophyAlien": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.5615,
+    0.3863,
+    0.708,
+    0.6727
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "arms are short, plain white behind"
+     ],
+     "stamp": "157e0205cd1b"
+    }
+   ]
+  },
+  "TrophyWerewolf": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.7153,
+    0.3689,
+    0.8521,
+    0.6727
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "fingers are lumpy and the fur coarse"
+     ],
+     "stamp": "26cadfac812f"
+    }
+   ]
+  },
+  "TrophyMummy": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.8691,
+    0.3993,
+    0.9961,
+    0.6727
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "no open weave in the cloth, few threads at the end"
+     ],
+     "stamp": "650adec73e17"
+    }
+   ]
+  },
+  "TrophyWitch": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.0146,
+    0.6814,
+    0.1099,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "bristles are broad strips"
+     ],
+     "stamp": "6cb78141c7d1"
+    }
+   ]
+  },
+  "TrophyPirate": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.1392,
+    0.7031,
+    0.2466,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "only slightly rolled, plain behind"
+     ],
+     "stamp": "e5c989dc3f24"
+    }
+   ]
+  },
+  "TrophyNinja": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.2832,
+    0.6858,
+    0.415,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "a shoe only from the side and behind"
+     ],
+     "stamp": "b9ba3c968838"
+    }
+   ]
+  },
+  "TrophyDragon": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.4199,
+    0.6814,
+    0.5371,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the burnt edge is drawn in rings, no holes"
+     ],
+     "stamp": "fc950276c0a7"
+    }
+   ]
+  },
+  "TrophyBear": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.5566,
+    0.6858,
+    0.6787,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "few marks on the clay"
+     ],
+     "stamp": "504858834985"
+    }
+   ]
+  },
+  "TrophyGorilla": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models3.png",
+   "box": [
+    0.6909,
+    0.6988,
+    0.8545,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "ends of the peel are angular, inside is as yellow as outside"
+     ],
+     "stamp": "a195047e64a1"
+    }
+   ]
+  },
+  "TrophySnake": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models5.png",
+   "box": [
+    0.5586,
+    0.1181,
+    0.7656,
+    0.8958
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "shorter and wider than in the picture"
+     ],
+     "stamp": "b195406fb8f4"
+    }
+   ]
+  },
+  "TrophyBees": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.0122,
+    0.0043,
+    0.188,
+    0.3602
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the bee is small, plain behind"
+     ],
+     "stamp": "0dd149058e66"
+    }
+   ]
+  },
+  "TrophyWizard": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.188,
+    0.0217,
+    0.376,
+    0.3602
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the star wears too much dirt, plain behind"
+     ],
+     "stamp": "32eb5fdff71b"
+    }
+   ]
+  },
+  "TrophyDevil": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.3931,
+    0.0043,
+    0.542,
+    0.3602
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the flame is stiff, the clip simple"
+     ],
+     "stamp": "35eafc6e925d"
+    }
+   ]
+  },
+  "TrophyYeti": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.564,
+    0.0174,
+    0.7446,
+    0.3602
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "fur of the handle is smooth with a few tips"
+     ],
+     "stamp": "03127f4b25a4"
+    }
+   ]
+  },
+  "TrophyBrainrot": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.7471,
+    0.026,
+    0.9082,
+    0.3602
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the croissant is a stack of rings"
+     ],
+     "stamp": "d1ce72dc1387"
+    }
+   ]
+  },
+  "TrophyGoose": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models5.png",
+   "box": [
+    0.3047,
+    0.1319,
+    0.5508,
+    0.8889
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "feathers are hard plates, a light eyelid stands out"
+     ],
+     "stamp": "947498c40fdb"
+    }
+   ]
+  },
+  "TrophyTeacher": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.8862,
+    0.0825,
+    0.9985,
+    0.3602
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain behind"
+     ],
+     "stamp": "807e0c77d909"
+    }
+   ]
+  },
+  "TrophyScarecrow": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.0024,
+    0.3776,
+    0.1636,
+    0.6684
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "no woven straw and no frayed brim"
+     ],
+     "stamp": "ebc1731df220"
+    }
+   ]
+  },
+  "TrophySnowman": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.1685,
+    0.3733,
+    0.2856,
+    0.6684
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the ice has no cracks and its look depends on Studio"
+     ],
+     "stamp": "0001e25aec67"
+    }
+   ]
+  },
+  "TrophyLoafer": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.2881,
+    0.4253,
+    0.4517,
+    0.6684
+   ],
+   "turn": 0,
+   "height": 22,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "cushion is smooth, the cord is not twisted"
+     ],
+     "stamp": "2c5570d56828"
+    }
+   ]
+  },
+  "TrophyTiger": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.4541,
+    0.3689,
+    0.5811,
+    0.6684
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "string is flat bands"
+     ],
+     "stamp": "038bffcba6b4"
+    }
+   ]
+  },
+  "TrophyGingerbread": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.5933,
+    0.395,
+    0.7202,
+    0.6684
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "sugar is loose squares, holes do not go through"
+     ],
+     "stamp": "f2629ff7f990"
+    }
+   ]
+  },
+  "TrophyGnome": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.73,
+    0.3776,
+    0.8618,
+    0.6684
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the lace lies in rings, only two strands cross"
+     ],
+     "stamp": "2c7b3cb92566"
+    }
+   ]
+  },
+  "TrophyTornado": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.8789,
+    0.3776,
+    0.9961,
+    0.6684
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the funnel looks folded, bits of dirt float"
+     ],
+     "stamp": "10a693a2c3cd"
+    }
+   ]
+  },
+  "TrophyOctopus": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.0098,
+    0.6901,
+    0.1294,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "no folds and no wear in the skin"
+     ],
+     "stamp": "477c2160a02e"
+    }
+   ]
+  },
+  "TrophyFrog": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.1392,
+    0.7031,
+    0.2808,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "petals are flat and hard"
+     ],
+     "stamp": "396033bb067c"
+    }
+   ]
+  },
+  "TrophyGrandma": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.2808,
+    0.6858,
+    0.4126,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "pleats instead of stitches, band-wrapped ball is rough"
+     ],
+     "stamp": "9fb82732d3e0"
+    }
+   ]
+  },
+  "TrophyCrocodile": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.4346,
+    0.6771,
+    0.5444,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the tooth is smooth, almost no cracks"
+     ],
+     "stamp": "b6b915fbb865"
+    }
+   ]
+  },
+  "TrophySanta": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.5591,
+    0.6858,
+    0.7031,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "stripes of the cane run straight"
+     ],
+     "stamp": "827e3c811bf9"
+    }
+   ]
+  },
+  "TrophyRat": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.7056,
+    0.6771,
+    0.8301,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "holes of the cheese are painted"
+     ],
+     "stamp": "ae023bcfb8bc"
+    }
+   ]
+  },
+  "TrophyDoppelganger": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.8423,
+    0.6727,
+    0.9985,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "faces are simple, the strap is thin"
+     ],
+     "stamp": "69ef6f127ecc"
+    }
+   ]
   }
  }
 }

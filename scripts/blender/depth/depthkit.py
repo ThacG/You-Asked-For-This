@@ -240,3 +240,114 @@ def see(form, x, z, r, n=8, deep=.45, glint=True):
 def blush(form, x, z, a, b, m="xblush"):
     for s in (-1, 1):
         skin(form, [(s*x+a*cos(2*pi*i/8), z+b*sin(2*pi*i/8)) for i in range(8)], m, .004)
+
+
+def tube(pts, radii, ms, k=6, squash=1, angle=60):
+    """Like a sweep, but every piece between two points may have a colour of its own. Closed at both ends."""
+    P_, T_, X_ = kit.frames(pts)
+    bm, rows = bmesh.new(), []
+    for p, t, x, r_ in zip(P_, T_, X_, radii if isinstance(radii, (list, tuple)) else [radii]*len(P_)):
+        p, t, x = Vector(p), Vector(t).normalized(), Vector(x).normalized()
+        y = t.cross(x)
+        rows.append([bm.verts.new(p+x*r_*cos(2*pi*i/k)+y*r_*squash*sin(2*pi*i/k)) for i in range(k)])
+    for j, (a, b_) in enumerate(zip(rows, rows[1:])):
+        for i in range(k):
+            bm.faces.new((a[i], a[(i+1) % k], b_[(i+1) % k], b_[i])).material_index = j % len(ms)
+    bm.faces.new(rows[0][::-1]).material_index = 0
+    bm.faces.new(rows[-1]).material_index = (len(rows)-2) % len(ms)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    emit(bm, ms, angle)
+
+
+def scales(f, n, rows, ms, pick, angle=70):
+    """A skin of diamonds around a form. f(degrees, 0..1) gives its points, pick(i, row) the colour of a scale."""
+    bm = bmesh.new()
+    V = [[bm.verts.new(f(360*(i+.5*(r % 2))/n, r/rows)) for i in range(n)] for r in range(rows+1)]
+    at_ = lambda i, r: V[r][i % n]
+    for r in range(-1, rows):
+        for i in range(n):
+            o = (r % 2)                                               # the row above a shifted row begins half a step later
+            l, q = (at_(i, r+1), at_(i+1, r+1)) if o else (at_(i-1, r+1), at_(i, r+1))
+            vs = [v for v in ((at_(i, r) if r >= 0 else None), q, (at_(i, r+2) if r+2 <= rows else None), l) if v]
+            if len(vs) > 2:
+                bm.faces.new(vs).material_index = pick(i, r) % len(ms)
+    bmesh.ops.triangulate(bm, faces=[g for g in bm.faces if len(g.verts) > 3])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mid = sum((v.co for v in bm.verts), Vector())/len(bm.verts)
+    if sum((g.calc_center_median()-mid).dot(g.normal)*g.calc_area() for g in bm.faces) < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    emit(bm, ms, angle)
+
+
+def torn(w, h, amp=.02, n=5, seed=1, cut=()):
+    """Outline of a worn sheet of paper around the origin."""
+    out, k = [], 0
+    for (x0, y0), (x1, y1) in zip([(-w/2, -h/2), (w/2, -h/2), (w/2, h/2), (-w/2, h/2)], [(w/2, -h/2), (w/2, h/2), (-w/2, h/2), (-w/2, -h/2)]):
+        for i in range(n):
+            k += 1
+            d = amp*sin(k*2.7+seed)*(1 if i else .6)
+            q = (-d, 0) if x0 == x1 else (0, d)
+            out.append((x0+(x1-x0)*i/n+q[0], y0+(y1-y0)*i/n+q[1]))
+    return out
+
+
+def seal(x, z, y, r, m="xred:gloss", d="xredD:gloss"):
+    """Sealing wax with a rim."""
+    F([((1+.1*(i % 2))*r*cos(2*pi*i/14), (1+.1*(i % 2))*r*sin(2*pi*i/14)) for i in range(14)], r*.28, m, (x, y, z), r*.08)
+    pr(disc(r*.6, 10), d, x, z, y-r*.28-.003)
+    pr(STAR, m, x, z, y-r*.28-.007, r*.38)
+
+
+def sign_(x, z, w, y, m="xred", r=.008):
+    """A signature in a hurry."""
+    pts = [(-.5, -.1), (-.42, .25), (-.34, .3), (-.34, -.05), (-.24, -.12), (-.14, .14), (-.1, -.1), (0, .1), (.06, -.1), (.16, .08), (.24, -.08), (.5, .02)]
+    scrib([(x+q[0]*w, z+q[2]*w) for q in curve([(a, 0, b) for a, b in pts], 2)], r, m, y)
+
+
+def pleats(profile, ms, shape=None, n=20, angle=40):
+    """Like spun, but the colours run from bottom to top, one for each strip around: straw, ribs of wool, a striped drum."""
+    bm, rows = bmesh.new(), []
+    for i, (r, z) in enumerate(profile):
+        q = [shape(360*k/n, i, r, z) if shape else (r, z) for k in range(n)]
+        rows.append([bm.verts.new((a*cos(2*pi*k/n), a*sin(2*pi*k/n), b_)) for k, (a, b_) in enumerate(q)])
+    for a, b_ in zip(rows, rows[1:]):
+        for k in range(n):
+            bm.faces.new((a[k], a[(k+1) % n], b_[(k+1) % n], b_[k])).material_index = k % len(ms)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0005)
+    emit(bm, ms, angle)
+
+
+def film(rows, m, way=(0, -1, 0), angle=60):
+    """One side of a sheet without any thickness that looks about that way."""
+    bm = bmesh.new()
+    V = [[bm.verts.new(p) for p in r] for r in rows]
+    for a, b_ in zip(V, V[1:]):
+        for i in range(len(a)-1):
+            bm.faces.new((a[i], a[i+1], b_[i+1], b_[i]))
+    bm.normal_update()
+    if sum(f.normal.dot(Vector(way))*f.calc_area() for f in bm.faces) < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    emit(bm, m, angle)
+
+
+def yarn(c, r, ms, n=14, k=16, w=.05, grow=.0022):
+    """String wound around a ball every way: flat bands, each one a little further out than the one before."""
+    bm = bmesh.new()
+    for i in range(n):
+        t, p = rad(i*67.3+11), rad(i*111.2+25)
+        axis = Vector((sin(t)*cos(p), sin(t)*sin(p), cos(t)))
+        x = axis.orthogonal().normalized()
+        y, off = axis.cross(x), .32*((i*.618) % 1-.5)*r*2
+        rows = []
+        for q in range(k):
+            a = 2*pi*q/k
+            d = x*cos(a)+y*sin(a)
+            rows.append([bm.verts.new((axis*(off+s*w)+d*math.sqrt(max(.01, r*r-(off+s*w)**2))).normalized()*(r+grow*i)) for s in (-1, 1)])
+        for a, b_ in zip(rows, rows[1:]+rows[:1]):
+            bm.faces.new((a[0], b_[0], b_[1], a[1])).material_index = i % len(ms)
+    bm.normal_update()
+    for f in list(bm.faces):
+        if f.normal.dot(f.calc_center_median()) < 0:
+            f.normal_flip()
+    with at(c):
+        emit(bm, ms, 80)
