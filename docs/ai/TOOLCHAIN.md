@@ -9,7 +9,7 @@ Last checked 29 December 2026 on the Windows 11 workstation with an RTX 5070 Ti.
 | Roblox Studio MCP | Bundled with Studio | List Studio instances | Connected |
 | Asset Studio | 0.8.3 | `asset.bat doctor` | No failures. Companion on 3077, plugin paired, upload configured. |
 | Anim Studio | 0.8.3 | `anim.cmd doctor` | All good. Companion on 3078. FFmpeg missing from PATH, so previews use mp4v. |
-| Flare | 1.8.1 | `flare.bat doctor` | Activated. Its own cloud upload is not configured. |
+| Flare | 2.0.0 | `flare.bat doctor` | Updated from 1.8.1 on 1 January 2027, activated, skills new for Claude Code, Codex and Antigravity. CapsuleLaunch and DeskLife bake to the same files as before. Update with `flare update`. Its own cloud upload is not configured. A terminal that was open before the update still starts 1.8.1. |
 | ElevenLabs | claude.ai connector | `claude mcp list` | Connected for Claude Code on 29 December 2026. Drew three lobby concept images and made the ten lobby sounds, for about 983 credits. On 30 December it drew the last cat and kaiju pictures (623 credits) and made seven sounds (about 58). Codex access is not set up or checked. |
 | penui | 1.4.0 | `ping` and `usage` tools | Works in Claude Code. Codex: installed, not yet verified. See [penui notes](#penui-notes). |
 | PhotoCraft | 0.25.0 | `claude mcp get photocraft`, or `python scripts/art/photocraft.py` from a script | Works, tested on 30 December 2026. Local scope for Claude Code in this folder. See [PhotoCraft notes](#photocraft-notes). |

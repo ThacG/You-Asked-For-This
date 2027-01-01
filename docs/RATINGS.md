@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 342 | 8.0 | 171 | 9 | 119 |
+| [Sounds](#sounds) | 342 | 8.0 | 171 | 9 | 123 |
 | [Music](#music) | 26 | 8.1 | 25 | 0 | 1 |
 | [Concept art](#concept-art) | 138 | 8.9 | 138 | 0 | 0 |
 
@@ -753,16 +753,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.4** | Shark Swim | Astra: sustain slicing wake instead of splash | Astra |
 | **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
 | **7.4** | Zombie Groan | Astra: introduce decaying breath and irregular throat rattles | Astra |
-| **7.5** | Room Mansion | Astra: sustain clock ticking, lengthen timber groans | Astra |
 | **7.6** | Ceiling Creak | Astra: lead with stressed stone fractures before smaller fragments fall | Astra |
 | **7.6** | Coin Jingle | Astra: more distinct overlapping coin rings | Astra |
 | **7.6** | Dinosaur Snap | Astra: heavier jaw collision, more displaced air | Astra |
 | **7.6** | Ice Freeze | Astra: add expanding ice fractures beneath the hiss | Astra |
 | **7.6** | Ninja Star | Astra: replace bell-like impact with wood splitting and blade vibration | Astra |
-| **7.6** | Problem Flip | Astra: broaden the airborne movement and diversify landing objects | Astra |
-| **7.6** | Room Station | Astra: introduce distinctive futuristic machinery textures | Astra |
 | **7.6** | Skeleton Spot | Astra: separate bone chatter from vocal rasp | Astra |
-| **7.6** | Slime Blorp | Astra: slow the rebounds, give each landing more mass | Astra |
 | **7.7** | Laser On | Astra: layer distinct beam activations and sustained hum | Astra |
 | **7.7** | Pad Step | Astra: add yielding metal movement beneath the footfall | Astra |
 | **7.7** | Robot Scan | Astra: add pulsing beam texture and reduce siren character | Astra |
@@ -851,11 +847,14 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Photo Print | nobody has judged it yet | computer |
 | **–** | Pin In | nobody has judged it yet | computer |
 | **–** | Pin Out | nobody has judged it yet | computer |
+| **–** | Problem Flip | not heard yet | computer |
 | **–** | Problem Splash | not heard yet | computer |
 | **–** | Problem Swap | not heard yet | computer |
 | **–** | Purchase Denied | not heard yet | computer |
 | **–** | Rank Up | nobody has judged it yet | computer |
 | **–** | Room Graveyard | not heard yet | computer |
+| **–** | Room Mansion | not heard yet | computer |
+| **–** | Room Station | not heard yet | computer |
 | **–** | Scroll Paper 1 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 2 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 3 | nobody has judged it yet | computer |
@@ -863,6 +862,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Shop Heartbeat | not heard yet | computer |
 | **–** | Skeleton Rattle | not heard yet | computer |
 | **–** | Slider Tick | nobody has judged it yet | computer |
+| **–** | Slime Blorp | not heard yet | computer |
 | **–** | Slime Squish | not heard yet | computer |
 | **–** | Spider Hiss | not heard yet | computer |
 | **–** | Streak Reward | nobody has judged it yet | computer |

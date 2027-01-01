@@ -35,6 +35,17 @@ Draw the big moment, or a strip of the beats, from the story. Save it as assets/
 
 **Judging.** Watch a recording at normal speed, never only still frames. A note says first what to keep, then the one or two weakest things in plain words, with the moment they happen, and asks for one change that can be pointed at on screen. Flare's fresh-eyes critic rounds follow the same form.
 
+**What Flare 2.0 adds.** Use these where they fit the story, never as decoration:
+
+| Tool | For |
+| --- | --- |
+| `gasfire.lit_reel` with `gasfire.dye`, cold smoke lit from a chosen side | Tornado, dust storm, volcano, smoke of the capsule, steam |
+| `gasfire.bake`, burning gas | Campfires, dragon breath, explosions, engines |
+| `haze`, mist and dust around something that glows | Crystals, treasures, portals, lamps in the dark |
+| Scale up to buildings | Kaiju and giants |
+
+Flare sets "anime" as its art direction by default. Ours is in the [art direction](ART_DIRECTION.md) and goes into every brief. Our own [quality gate](QUALITY_GATE.md) decides, not Flare's score.
+
 Limits: at most 14 effect parts alive at once per place, nothing drawn past 130 studs, reduced motion halves the particles and drops flash and shake. Name cancellation and who cleans up. Sound gets named slots with exact times.
 
 ## Dispatch Authorised

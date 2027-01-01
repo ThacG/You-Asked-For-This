@@ -25,9 +25,9 @@ It is worked through around the clock, with at most 5 helpers at once, until Tha
 | 18 | [Daily rewards and playtime rewards](#18-daily-and-playtime-rewards) | Added by Thac | Built, tried |
 | 19 | [Buttons where other games have them](#19-where-the-buttons-are) | Added by Thac | Built, tried |
 | **Release 3** | **The lobby comes alive** | | |
-| 12 | [Tutorial with the boss](#12-tutorial-with-the-boss) | Idea 2 | Rules and code in work |
+| 12 | [Tutorial with the boss](#12-tutorial-with-the-boss) | Idea 2 | Played through with one player. Real models being made |
 | 20 | [The boss corrects himself](#20-to-26-extras) while he types, together with task 12 | Added by Thac | In work |
-| 13 | [16 offices to show your items](#13-sixteen-offices) | Idea 8 | Hall being modelled |
+| 13 | [16 offices to show your items](#13-sixteen-offices) | Idea 8 | Merged, seen in Studio with one player |
 | 14 | [Contract of the day](#14-contract-of-the-day) | Idea 4 | Built with button and boards, tried with one player |
 | **Release 4** | **More to do in a contract** | | |
 | 15 | [Side jobs, locks, tools and trophies](#15-side-jobs-and-locks) | Idea 1 | Planned |
@@ -38,6 +38,7 @@ It is worked through around the clock, with at most 5 helpers at once, until Tha
 | 24 | An extra kind of contract | Added by Thac | Planned |
 | 25 | Details in the world. One of them together with task 13 | Added by Thac | Planned |
 | 26 | The last extra | Added by Thac | Planned |
+| 27 | [Effects with Flare 2.0](#27-effects-with-flare-20) | Added by Thac | Flare 2.0 installed, effects planned |
 | **Then** | **Without an end, until Thac says stop** | | |
 | 0 | [Sounds below 8](#0-sounds-below-8), beside everything else | Thac | In work |
 | 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | In work, the held back words first |
@@ -285,6 +286,19 @@ Secrets, so there are no details here: this repository is public. The full plan 
 - Nothing about them can be bought.
 - 20 is built with task 12 and a part of 25 with task 13. The rest comes after Release 3 and before task 16.
 
+### 27. Effects with Flare 2.0
+
+Flare 2.0 came out on 1 January 2027 and is installed. Effects that gain most are made again, one at a time, each with its story, a picture and the quality gate. The rest stays as it is.
+
+1. Tornado: a funnel of real dust, lit from one side, with a skirt of debris
+2. Volcano and dust storm: smoke and dust with depth
+3. Fire: campfires, torches, dragon breath
+4. Capsule: smoke and steam at launch and landing
+5. Glow with air around it: moon crystal, treasures, mutated finds, portals
+6. Kaiju and giants: steps, roar and breaking buildings at their size
+
+New effects for the other tasks use 2.0 from the start. Phones come first: every effect is measured and has its reduced version.
+
 ## Order and why
 
 - **The repairs come first,** because they spoil rounds today. The counting of task 6 goes with them, so we can compare before and after.
@@ -324,3 +338,5 @@ Secrets, so there are no details here: this repository is public. The full plan 
 | 1 January 2027 | **Found on the way:** the published game only ever finds 14 kinds of items, because the other finished models were never put into the file. The lobby shows those 14 with the wrong picture. The extra pocket from the shop was lost after the first contract. All three are repaired for the next release |
 | 1 January 2027 | Thac added tasks 17 to 19 |
 | 1 January 2027 | Thac added tasks 20 to 26 |
+| 1 January 2027 | The tutorial can be played from hello to diploma, the 16 offices are merged and seen in Studio |
+| 1 January 2027 | Thac asked for Flare 2.0. Installed and checked, task 27 added |
