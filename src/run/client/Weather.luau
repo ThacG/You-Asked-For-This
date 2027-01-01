@@ -79,12 +79,12 @@ Weather.Places = {
 		sky = "Harvest", lean = 34,
 		drone = "RoomCircus", loud = 0.25, -- until it has a sound of its own
 	},
-	-- Blue light on pale sand. Its own sky comes later, the one of the beach hides in the blue.
+	-- Turquoise water over warm sand. The surface with its net of light is painted in vfx/SeaSky, DeepController hangs shafts of light into it.
 	Underwater = {
-		day = look("3A6A88", "4A8AA8", 2.2, 13.5, 0.42, 2.6, "2A6E94", "0E3450", 0, 0, "C8F0FF", 0),
-		dusk = look("2C5470", "386E8C", 1.5, 14, 0.46, 3, "205876", "0A2A42", 0, 0, "B0E0F4", -0.02),
+		day = look("4C7E90", "74B0B8", 2, 13.5, 0.36, 1.2, "1F8C9C", "0E5866", 0, 0, "C8F0FF", 0.02),
+		dusk = look("365E78", "4A8296", 1.35, 14, 0.42, 1.8, "1A6478", "0A3A4C", 0, 0, "B0E0F4", 0),
 		dark = look("0C1C2A", "122838", 0.12, 14, 0.5, 2.4, "0E2E44", "04101C", 0, 0, "18344A"),
-		sky = "Desert", lean = 40,
+		sky = "Sea", lean = 40,
 		drone = "RoomForest", loud = 0.3, -- until it has a sound of its own
 	},
 	-- Dusk inside an old crater: a violet evening over it, some ash in the air and the glow of the lake from below.

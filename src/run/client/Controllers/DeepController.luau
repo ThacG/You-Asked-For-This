@@ -8,9 +8,11 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Client = script.Parent.Parent
+local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
 local Deep = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Deep"))
 local Drift = require(Client:WaitForChild("Drift"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Obey = require(Client:WaitForChild("Obey"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -21,6 +23,11 @@ local BUBBLE = Color3.fromHex("9ADCFF") -- blue is information
 local PER_VENT, PER_LANE = 6, 24
 local SHOULDER = 2.2 -- studs from the middle of the turtle to where a flipper begins
 local PARTS = { SeaTurtle = { "FlipperL", "FlipperR" } } :: { [string]: { string } } -- models that belong to another one and move
+
+local SHAFTS, WRAP = 14, 230 -- shafts of light, and after how many studs the pattern of them comes again
+local LIGHT = ColorSequence.new(Color3.fromHex("BFF6E8"))
+local ALONG = CFrame.Angles(0, -math.pi / 2, 0) -- turns the model so that its head looks ahead
+local SCHOOLS, EACH = 3, 8 -- schools of fish around you, and how many swim in each
 
 local DeepController = {}
 
@@ -34,6 +41,8 @@ local pearls: { [BasePart]: Part } = {}
 local lids: { [BasePart]: { part: BasePart, foot: CFrame, centre: CFrame, up: number } } = {} -- the upper shells, once the clam has its model
 local whale: { { part: BasePart, at: CFrame } }? = nil
 local sung = 0
+local shafts: { { beam: Beam, top: Attachment, foot: Attachment, x: number, z: number, lean: number } } = {}
+local fish: { { part: BasePart, school: number, k: number } } = {}
 local meter: { gui: ScreenGui, word: TextLabel, rounds: { Frame } }?
 local wasLow = false
 
@@ -132,6 +141,72 @@ local function water(eye: Vector3, time: number)
 			-- About to turn: every other one goes, so it is seen without colour as well.
 			part.Transparency = if (at - eye).Magnitude > NEAR or (warns and k % 2 == 0) then 1 else 0.55
 		end
+	end
+end
+
+-- Light from the surface, in the same places for as long as you stay. It comes again every WRAP studs, where nobody sees it change.
+local function beams()
+	local anchor = Props.plain(Vector3.one, BUBBLE)
+	anchor.Transparency, anchor.Position = 1, Vector3.zero
+	table.insert(made, anchor)
+	local random = Random.new(7)
+	for i = 1, if Obey.look().extras then SHAFTS else SHAFTS // 2 do
+		local top, foot, beam = Instance.new("Attachment"), Instance.new("Attachment"), Instance.new("Beam")
+		beam.Attachment0, beam.Attachment1, beam.FaceCamera, beam.Segments = top, foot, true, 1
+		beam.Width0, beam.Width1 = random:NextNumber(3, 7), random:NextNumber(13, 30)
+		beam.Texture, beam.TextureMode, beam.TextureSpeed = Art.of("FxStreak.png"), Enum.TextureMode.Stretch, 0 -- its sides fade out
+		beam.LightEmission, beam.LightInfluence, beam.Color = 0.8, 0, LIGHT
+		top.Parent, foot.Parent, beam.Parent = anchor, anchor, anchor
+		shafts[i] = { beam = beam, top = top, foot = foot, x = random:NextNumber(0, WRAP), z = random:NextNumber(0, WRAP), lean = random:NextNumber(18, 26) }
+	end
+end
+
+-- The fish are the one from the shelf. Without its model there are none.
+local function swarm()
+	local loot = ReplicatedStorage:FindFirstChild("LootPieces")
+	local model = loot and loot:FindFirstChild("Fish")
+	if not model or not Obey.look().extras then
+		return
+	end
+	for school = 1, SCHOOLS do
+		for k = 1, EACH do
+			local part = (model :: BasePart):Clone()
+			part.Size *= 1.4 + (k * 7 % 5) * 0.15
+			part.CastShadow, part.Parent = false, workspace
+			table.insert(made, part)
+			table.insert(fish, { part = part, school = school, k = k })
+		end
+	end
+end
+
+-- The nearest place to where you are that this one of the pattern can have.
+local function wrap(at: number, eye: number): number
+	return at + math.round((eye - at) / WRAP) * WRAP
+end
+
+local function light(eye: Vector3, time: number)
+	local calm, floor = Ui.calm(), (map and map:GetAttribute("FloorY") :: number?) or 20
+	for i, one in shafts do
+		local x, z = wrap(one.x, eye.X), wrap(one.z, eye.Z)
+		local far = Vector2.new(x - eye.X, z - eye.Z).Magnitude
+		-- Weak right at your eyes and gone where the next one of the pattern takes over.
+		local seen = math.clamp((far - 10) / 25, 0, 1) * math.clamp((WRAP / 2 - far) / 30, 0, 1)
+		local strong = seen * (if calm then 0.3 else 0.3 + 0.12 * math.sin(time * 0.5 + i * 1.9))
+		one.top.WorldPosition, one.foot.WorldPosition = Vector3.new(x + one.lean * 0.4, floor + 78, z + one.lean), Vector3.new(x, floor - 1, z)
+		one.beam.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.3, 1 - strong), NumberSequenceKeypoint.new(0.7, 1 - strong * 0.7), NumberSequenceKeypoint.new(1, 1) })
+		one.beam.Enabled = seen > 0.01
+	end
+	for _, one in fish do
+		-- Every school goes round in a wide loop of its own, high over everybody's head.
+		local home = one.school * 2.1
+		local cx, cz = wrap(one.school * 71, eye.X), wrap(one.school * 113, eye.Z)
+		local turn = time * 0.11 + home - (one.k // 2) * 0.05
+		local wide, high = 38 + one.school * 7, floor + 19 + one.school * 5
+		local side, up = ((one.k * 5) % 7 - 3) * 1.5, math.sin(time * 1.3 + one.k * 1.7) * 0.7 + ((one.k * 3) % 5 - 2) * 1.1
+		local at = Vector3.new(cx + math.cos(turn) * (wide + side), high + up, cz + math.sin(turn) * (wide + side))
+		local ahead = Vector3.new(-math.sin(turn), 0, math.cos(turn))
+		one.part.CFrame = CFrame.lookAlong(at, ahead) * CFrame.Angles(0, math.sin(time * 7 + one.k * 2) * 0.16, 0) * ALONG
+		one.part.Transparency = if Vector2.new(cx - eye.X, cz - eye.Z).Magnitude > WRAP / 2 - 12 then 1 else 0
 	end
 end
 
@@ -291,6 +366,8 @@ local function leave()
 	table.clear(turtles)
 	table.clear(pearls)
 	table.clear(lids)
+	table.clear(shafts)
+	table.clear(fish)
 	if meter then
 		meter.gui.Enabled = false
 	end
@@ -309,6 +386,8 @@ local function enter(new: Instance)
 	for _, item in CollectionService:GetTagged("Find") do
 		find(item)
 	end
+	beams()
+	swarm()
 end
 
 local function frame()
@@ -318,6 +397,7 @@ local function frame()
 	local time, eye = workspace:GetServerTimeNow(), workspace.CurrentCamera.CFrame.Position
 	read()
 	water(eye, time)
+	light(eye, time)
 	creatures(time)
 	breathe()
 end

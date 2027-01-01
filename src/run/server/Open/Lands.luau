@@ -308,7 +308,7 @@ Lands.List = {
 	},
 	-- The floor of the sea. Pale sand, a wreck in two halves, and air is what it is about, see shared/Deep and DeepActs.
 	Underwater = {
-		id = "Underwater", kelp = true, tide = true, wide = 8, deep = 8, bites = { 2, 4 }, landmark = "Ship", rest = "Sand",
+		id = "Underwater", kelp = true, tide = true, lamp = "D9782C", wide = 8, deep = 8, bites = { 2, 4 }, landmark = "Ship", rest = "Sand",
 		houses = { "SeaDome" }, homes = { 2, 2 },
 		spread = { { kind = "DivingBell", count = 8, least = 8, apart = 46, square = true }, { kind = "BubbleVent", count = 4, least = 3, apart = 60 } },
 		zones = {

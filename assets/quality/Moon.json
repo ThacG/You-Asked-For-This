@@ -1,4 +1,30 @@
 {
+ "map": {
+  "picture": "Concept_Moon_A.png",
+  "rounds": [
+   {
+    "on": "2027-01-01",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.5,
+     "match": 8.0,
+     "landmarks": 9.0,
+     "life": 8.0,
+     "light": 9.0,
+     "ground": 8.0,
+     "play": 8.0
+    },
+    "faults": [
+     "few round craters on the open ground compared with the picture, and the mine is a rocky rim instead of a deep pit"
+    ],
+    "shots": [
+     "assets/previews/Moon_Play1.jpg",
+     "assets/previews/Moon_Play2.jpg",
+     "assets/previews/Moon_Play3.jpg"
+    ]
+   }
+  ]
+ },
  "models": {
   "FreightRocket": {
    "picture": "Concept_Moon_Models1.png",

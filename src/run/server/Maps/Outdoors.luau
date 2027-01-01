@@ -44,7 +44,7 @@ local ROUND = 0.8 -- and this far from its corners, which are never sharp
 local FILMS = { "MONDAY, PART 2", "THE LONG MEETING", "INBOX OF DOOM", "LUNCH: THE MOVIE", "STAPLER: ORIGINS" } -- what the cinema shows
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
 local HOLLOW = { BigIgloo = true, BaseDome = true, SeaDome = true } -- round, so their square boxes would show
-local DECKS = { BaseDome = 17, SeaDome = 19 } :: { [string]: number } -- round floors of metal, this far from the middle
+local DECKS = { BaseDome = 17 } :: { [string]: number } -- round floors of metal, this far from the middle
 local PORCHES = { GingerHouse = 19, BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1, ResearchHut = 11.9, SeaDome = 19.2 } :: { [string]: number } -- safe buildings whose door is further out
 local ICE, DARK = Color3.fromHex("8FC4DE"), Color3.fromHex("123450")
 local SHELF = Color3.fromHex("E8F0F6")
@@ -161,7 +161,7 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 			for _, home in if soil.bare then plan.homes else {} do
 				if math.max(math.abs(x - home.x), math.abs(z - home.z)) < 20 then
 					name = soil.path
-					top += 0.35 -- over the floor of the model, so the two do not cut through each other
+					top += if home.kind == "SeaDome" and math.max(math.abs(x - home.x), math.abs(z - home.z)) < 18.5 then -0.7 else 0.35 -- over the floor of the model, so the two do not cut through each other. The dome has boards to walk on
 				end
 			end
 			if plan.shore and plan.shore.line - x * plan.shore.side < 23 + wobble then

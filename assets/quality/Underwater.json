@@ -1,4 +1,8 @@
 {
+ "map": {
+  "picture": "Concept_Underwater_A.png",
+  "rounds": []
+ },
  "models": {
   "SunkenShip": {
    "picture": "Concept_Underwater_Models1.png",
