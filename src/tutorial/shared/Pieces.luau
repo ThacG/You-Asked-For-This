@@ -151,6 +151,7 @@ Pieces.PencilRest = { bit(-0.8, 1.2, 0, 12, 1.8, 1.8, GOLD), bit(6.2, 1.2, 0, 2,
 
 -- Around the course
 Pieces.Banner = { bit(0, 4, 0, 44, 7, 0.3, WHITE), bit(0, 7, 0.2, 42, 0.2, 0.1, RED), bit(0, 1, 0.2, 42, 0.2, 0.1, RED) }
+Pieces.LanternString = { bit(0, 14, 0, 292, 0.2, 0.2, INK) }
 Pieces.Lantern = { bit(0, 3, 0, 5, 5, 5, "FFC56B", { shape = "Ball", material = "Neon", light = 40 }), round(0, 6.2, 0, 1.6, 1, INK), round(0, 0.4, 0, 1.4, 0.6, INK) }
 Pieces.DeskPencil = { bit(-3, 3, 0, 46, 5, 5, GOLD), bit(23, 3, 0, 8, 3.6, 3.6, CARD), bit(28, 3, 0, 3, 1.6, 1.6, INK), bit(-28, 3, 0, 4, 5, 5, "E68A9A") }
 Pieces.DeskTape = { round(0, 6, 0, 26, 12, "D9B06C"), round(0, 6.1, 0, 15, 11.8, WHITE) }

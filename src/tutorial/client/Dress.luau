@@ -14,6 +14,16 @@ local function still(part: BasePart, shadow: boolean)
 	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, shadow
 end
 
+local function dim(model: Model, lamps: boolean?)
+	if lamps == false then
+		for _, light in model:GetDescendants() do
+			if light:IsA("Light") then
+				light.Enabled = false
+			end
+		end
+	end
+end
+
 -- Parts that move by themselves keep their name: Key, Wheel, Jaw, Dome, Light.
 function Dress.make(piece: string, parent: Instance, lamps: boolean?): Model
 	local folder = ReplicatedStorage:FindFirstChild("CoursePieces")
@@ -25,6 +35,7 @@ function Dress.make(piece: string, parent: Instance, lamps: boolean?): Model
 				still(part, part.CastShadow)
 			end
 		end
+		dim(model, lamps)
 		model.Parent = parent
 		return model
 	end
@@ -41,6 +52,7 @@ function Dress.make(piece: string, parent: Instance, lamps: boolean?): Model
 				part.Parent = model
 			end
 		end
+		dim(model, lamps)
 	else
 		for _, bit in Pieces[piece] or {} do
 			local part = Instance.new(if bit.shape == "Wedge" then "WedgePart" else "Part") :: BasePart

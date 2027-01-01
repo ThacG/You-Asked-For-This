@@ -171,6 +171,7 @@ Text.Choice = {
 	Deeper = "DEEPER", DeeperLines = "More money. A harder job.\nYou could lose your finds.",
 }
 Text.Clock = "CAPSULE LEAVES"
+Text.Banner = "YOUR FIRST DAY!" -- hangs over the whole course
 
 -- The end
 Text.Diploma = {
