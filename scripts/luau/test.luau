@@ -995,6 +995,25 @@ end)
 later("progression", function(test) -- levels, index, numbers, awards and the contract of the day
 	return test(node(RUN), node("src/common"))
 end)
+later("extras", function(test) -- optional modules: with pretend ones, and without any
+	return test(theatre, node(RUN), node(SERVER), node("src/common"))
+end)
+-- The optional modules themselves bring their own suites, when they lie on this computer. EXTRAS is another folder with src and tests in it.
+for _, place in { process.env.EXTRAS or "assets/.local/Lore", "../../../assets/.local/Lore" } do
+	if fs.isDir(`{place}/src`) and fs.isDir(`{place}/tests`) then
+		walk(`{place}/src`)
+		walk(`{place}/tests`)
+		for _, file in fs.readDir(`{place}/tests`) do
+			local name = string.match(file, "^([%w%-]+)%.luau$")
+			if name then
+				SUITES[`extras-{name}`] = function()
+					return load(`{place}/tests/{file}`)(theatre, node(`{place}/src`), node(RUN), node(SERVER), node("src/common"))
+				end
+			end
+		end
+		break
+	end
+end
 SUITES.travel = function() -- with pretend time, so the waiting between two teleports costs nothing
 	local here = theatre(true)
 	local modules = {}
