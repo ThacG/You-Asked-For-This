@@ -142,8 +142,10 @@ return function(_: any, _: any, shared: any): string
 		check("every ring is louder", Bothers.Call.loud[1] < Bothers.Call.loud[2] and Bothers.Call.loud[2] < Bothers.Call.loud[3] and #Bothers.Call.loud == Bothers.Call.rings)
 	end
 
-	-- Until their models are there, nobody outside Studio gets any of it, and the words mean what they meant before
+	-- While they wait for their models, nobody outside Studio gets any of it, and the words mean what they meant before. They are in the game
+	-- by now, so the list is written here instead of read.
 	do
+		shared.Unfinished = { Monster = {}, Target = { "Trophy", "Turtle", "TreasureMap", "RobotDog" }, Twist = { "Snow", "Loudspeaker", "Quiz", "Meeting" } }
 		shared.Blanks.hold(shared.Unfinished)
 		shared.Contract.hold(shared.Unfinished.Twist)
 		for blank, ids in { Monster = shared.Unfinished.Monster, Target = shared.Unfinished.Target, Twist = shared.Unfinished.Twist } do

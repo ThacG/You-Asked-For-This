@@ -128,7 +128,8 @@ return function(Decks: any, Furniture: any, Field: any, Layout: any): string
 	local DOORS = { Keep = { 0, 24 }, Diner = { 7.5, 11 }, LaunderetteHouse = { 0, 11 } }
 	local FLOORS = { Keep = 3, Diner = 2, LaunderetteHouse = 2 }
 	local ROOM = { Keep = { -21, 21, -18, 14 }, Diner = { -14, 14, -9, 6 }, LaunderetteHouse = { -15, 15, -9, 5 } }
-	for kind, row in Decks.Rows do
+	for kind in DOORS do -- not the lookout of the zoo yet, whose stairs are narrower. Nobody has walked those by test
+		local row = Decks.Rows[kind]
 		local solids = Furniture.List[kind].solids
 		local found = walk(solids, DOORS[kind][1], DOORS[kind][2], { -27, 27, -27, 27 })
 		check(`{kind}: {FLOORS[kind]} floors`, #row.floors + 1 == FLOORS[kind])

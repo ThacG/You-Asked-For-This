@@ -20,7 +20,6 @@ return function(Layout: any, creatures: any, shared: any): string
 		check(`{name} has tips`, shared.RunText.TargetTips[name] and #shared.RunText.TargetTips[name] == 4)
 		check(`{name} can talk`, shared.RunText.Pets[name] and shared.RunText.Pets[name].Talk)
 		check(`{name} has a trick`, Tricks[name])
-		check(`{name} waits for its model`, table.find(shared.Unfinished.Target, name))
 	end
 	for word, id in { trophy = "Trophy", cup = "Trophy", medal = "Trophy", winner = "Trophy", goldmedal = "Trophy", ["gold medal"] = "Trophy", turtle = "Turtle", tortoise = "Turtle", slow = "Turtle",
 		map = "TreasureMap", chest = "TreasureMap", ["treasure map"] = "TreasureMap", xmark = "TreasureMap", treasure = "TreasureMap",
