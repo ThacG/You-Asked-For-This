@@ -72,14 +72,14 @@ local function breathe()
 	local air = player:GetAttribute("Air") :: number?
 	if not map or not air then
 		if meter then
-			meter.gui.Enabled = false
+			Kit.show(meter.gui, false)
 		end
 		wasLow = false
 		return
 	end
 	local now = meter or hang()
 	meter = now
-	now.gui.Enabled = true
+	Kit.show(now.gui, true)
 	local full, low = Deep.bubbles(air), air <= Deep.Low
 	local blink = low and not Ui.calm() and os.clock() % 0.8 < 0.4
 	for i, round in now.rounds do -- full and empty differ in shape of fill, not only in colour
@@ -369,7 +369,7 @@ local function leave()
 	table.clear(shafts)
 	table.clear(fish)
 	if meter then
-		meter.gui.Enabled = false
+		Kit.show(meter.gui, false)
 	end
 end
 
