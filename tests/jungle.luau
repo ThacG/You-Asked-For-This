@@ -623,7 +623,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		told, all, hurt, trips = {}, {}, {}, {}
 		local prize = ledger.items[state.idol]
 		local class = RunConfig.Loot[prize.kind].heavy == true
-		spot(one, v.temple.x + 6, v.temple.z + 1)
+		spot(one, v.temple.x + 8, v.temple.z - 4)
 		if round == 1 then -- a fair swap first
 			local stand = floor[prize.id]
 			local wrong = storage.Spawn(if class then "JungleGlow" else "JungleHeavy", 20, CF.new(stand.X, stand.Y, stand.Z))
@@ -643,8 +643,8 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		local starts = made.stone:GetAttribute("Starts") - (1000 + clock)
 		check(say("two seconds of warning"), starts > 1.5 and starts <= 2)
 		legs.Health = 30
-		spot(one, v.lane, v.temple.z - 8)
-		spot(two, v.temple.x + 10, v.temple.z - 17)
+		spot(one, v.lane, v.temple.z + 6) -- on the ramp
+		spot(two, v.temple.x + 9.6, v.temple.z + 2.9)
 		beasts = { { hunter = "bull", x = v.lane, z = v.temple.z - 50, body = 3 } }
 		pass(1.4)
 		check(say("nobody is hit before"), #hurt == 0)

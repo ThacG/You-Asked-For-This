@@ -48,7 +48,7 @@ def review(names, quick):
                     parts.append((data, tex, part))
         return parts
     r.whole = whole
-    r.CUT = {'SlothTemple': -7, 'JungleTrunk': 0}
+    r.CUT = {'SlothTemple': -7, 'GorgeTrunk': 0}
     r.GLOWS['Glow_fire'] = (40, 140, 255)
     r.compare('Jungle', names, quick)
     if {'SnapPlant', 'SnapJawTop', 'SnapJawLow'} & set(names):

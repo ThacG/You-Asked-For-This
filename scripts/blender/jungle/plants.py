@@ -14,7 +14,7 @@ def snapplant():
         a = i * 40 + rnd.uniform(-6, 6)
         k = .9 if i % 2 else 1.06
         p = dirv(a) * 1.0 + Z * .5
-        leaf(tuple(p), a, 66 if i % 2 else 50, 6.3 * k, 2.55 * k, (LF, LFL, LFD)[i % 3] if i % 4 != 3 else "jlfR:jwaxy", 152 if i % 2 else 128, 4, .26, .5, RED_BACK)
+        leaf(tuple(p), a, 66 if i % 2 else 50, 6.4 * k, 2.9 * k, (LF, LFL, LFD)[i % 3] if i % 4 != 3 else "jlfR:jwaxy", 152 if i % 2 else 128, 7, .3, .46, RED_BACK, angle=27)
     for i in range(6):
         a = 20 + i * 60
         rosette(tuple(dirv(a) * 2.9), 5, 1.5, .62, (LFD, LF), (24, 52), (40, 70))
@@ -89,7 +89,7 @@ def bananaplant():
 
 
 def banana_():
-    lathe([(1.2, 0), (1.55, 1.25), (1.12, 1.3), (1.42, 2.5), (1.0, 2.55), (1.24, 3.75), (.86, 3.8), (.76, 5.2), (.55, 6.6)], ["jbkL:jlog", WDL, "jbkL:jlog", WDL, "jlimeD:jwaxy", LFY, "jlimeD:jwaxy", LFY], n=8, angle=35)
+    lathe([(1.3, 0), (1.65, 1.15), (1.2, 1.2), (1.5, 2.2), (1.08, 2.25), (1.3, 3.2), (.9, 3.25), (.78, 4.4), (.55, 5.5)], ["jbkL:jlog", WDL, "jbkL:jlog", WDL, "jlimeD:jwaxy", LFY, "jlimeD:jwaxy", LFY], n=8, angle=35)
     for k, (z, r, l) in enumerate(((.5, 1.36, 1.7), (1.8, 1.24, 1.7))):                 # old sheaths
         for i in range(5):
             a = i * 72 + k * 36
@@ -97,19 +97,19 @@ def banana_():
     for i in range(8):
         a = 18 + i * 45 + rnd.uniform(-6, 6)
         low = i % 2
-        bananaleaf(tuple(dirv(a) * .25 + Z * (6.1 if low else 6.5)), a, 58 if low else 76, 6.9 if low else 7.6, 3.1, 112 if low else 84, (LF, LFL, LFD, LFL)[i % 4])
-    stalk = [(.35, -.2, 6.6), (1.5, -.9, 7.9), (2.7, -1.5, 7.5), (2.9, -1.6, 6.2), (2.9, -1.6, 2.7)]
+        bananaleaf(tuple(dirv(a) * .25 + Z * (5.0 if low else 5.4)), a, 64 if low else 79, 7.2 if low else 8.1, 3.9, 128 if low else 84, (LF, LFL, LFD, LFL)[i % 4])
+    stalk = [(.35, -.2, 5.5), (1.5, -.9, 7.4), (2.7, -1.5, 7.2), (2.9, -1.6, 6.0), (2.9, -1.6, 2.5)]
     sweep(curve(stalk, 2), .17, "jlimeD:jwaxy", 5, caps=False)
-    for t, (z, n, r) in enumerate(((6.0, 6, .66), (5.15, 6, .72), (4.3, 5, .62), (3.6, 4, .42))):
+    for t, (z, n, r) in enumerate(((5.5, 6, .84), (4.7, 6, .9), (3.9, 5, .74), (3.25, 4, .5))):
         for i in range(n):
             a = i * 360 / n + t * 25
             o = Vector((2.9, -1.6, z))
-            sweep([o + dirv(a) * .14 + Z * -.05, o + dirv(a) * r + Z * .1, o + dirv(a) * (r + .16) + Z * .85], [.17, .31, .17], "jban:jsmooth", 4, caps=False, angle=50)
+            sweep([o + dirv(a) * .1 + Z * -.05, o + dirv(a) * r + Z * .1, o + dirv(a) * (r + .1) + Z * .95], [.2, .46, .16], "jban:jsmooth", 4, caps=False, angle=95)
     for i in range(4):
         leaf((2.9, -1.6, 2.95), i * 90 + 20, -70 if i % 2 else -48, 1.15, .62, "jbud:jwaxy", 50 if i % 2 == 0 else 30, 2, .35, .4)
     lathe([(0, 1.75), (.3, 2.2), (.34, 2.6), (0, 3.05)], "jbud:jwaxy", (2.9, -1.6, 0), n=6, angle=70)
     for a, l in ((-50, 2.2), (70, 2.1), (170, 2.1)):
-        rosette(tuple(dirv(a) * 1.9), 6, l, l * .4, (LFD, LF, LFL), (26, 58))
+        rosette(tuple(dirv(a) * 1.9), 5, l, l * .4, (LFD, LF, LFL), (26, 58))
     pad((.5, -1.1, 0), 1.3, .8, .3, MO, n=8)
     pebble((-1.2, -1.3, 0), (.8, .7, .5), ST, 3, 8, False)
 

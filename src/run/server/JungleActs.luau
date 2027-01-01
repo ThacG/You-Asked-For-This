@@ -702,7 +702,7 @@ return function(tools: any): { [string]: any }
 		end
 		local plate: BasePart = now.map.jungle.plate
 		local item = StorageService.Spawn(kind, math.floor(RunConfig.Loot[kind].value * now.reward + 0.5), plate.CFrame, nil, true)
-		StorageService.Return(item.id, plate.Position + Vector3.yAxis * 0.15)
+		StorageService.Return(item.id, plate.Position + Vector3.yAxis * 0.25)
 		state.idol, state.heavy, state.polished[item.id] = item.id, RunConfig.Loot[kind].heavy == true, true
 	end
 
@@ -759,7 +759,7 @@ return function(tools: any): { [string]: any }
 			end
 		end
 		for _, beast in CreatureService.Hunters() do
-			if not beast.walls and not beast.under and not state.hit[beast.hunter] and not state.sunk[beast.hunter] and Jungle.hit(v, since, beast.x, beast.z, 0, beast.body or 3) then
+			if not beast.walls and not beast.under and not state.hit[beast.hunter] and not state.sunk[beast.hunter] and Jungle.hit(v, since, beast.x, beast.z, up(ground(now, beast.x, beast.z)), beast.body or 3) then
 				state.hit[beast.hunter] = true
 				CreatureService.Trip(beast.x, beast.z, 1.5, Jungle.Flat, "Stone")
 			end

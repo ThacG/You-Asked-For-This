@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 27 | 8.5 | 27 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
-| [Models](#models) | 1325 | 8.2 | 1081 | 0 | 0 |
+| [Models](#models) | 1357 | 8.2 | 1113 | 0 | 0 |
 | [Screens](#screens) | 30 | 8.8 | 30 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.1 | 284 | 8 | 66 |
+| [Sounds](#sounds) | 376 | 8.1 | 285 | 8 | 65 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 162 | 9.0 | 162 | 0 | 0 |
+| [Concept art](#concept-art) | 163 | 9.0 | 163 | 0 | 0 |
 
 ## Make these again first
 
@@ -380,6 +380,18 @@ Average 8.2
 | **8.3** | Cave Ticket Hut, Lake Jetty, Mine Frame, Pick Rack, Hanging Roots |
 | **8.4** | Lake Boat, Powder Crates, Bat Row |
 | **8.5** | Drip Column, Cave Helmet Rack, Cave Rope Fence, Mine Lift, Cave Map Board, Flowstone Shelf |
+
+### Jungle
+
+Average 8.2
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Kapok Tree, Idol Stand, Golden Sloth, Waterfall Cliff, Tie Parrot Wing L, Tie Parrot Wing R |
+| **8.2** | Rope Bridge Part, Bridge Plank, Vine, Rope Ladder, Banana Plant, Giant Leaves, Fern Rock, Temple Boulder, Broken Column, Temple Wall, Hammock Camp, Parrot, Parrot Wing L, Parrot Wing R, Tie Parrot, Break Sloth, Break Sloth Arm, Gorge Trunk |
+| **8.4** | Tree Deck, Snap Jaw Top, Snap Jaw Low, Idol Plate, Flame Bowl, Lost Jeep |
+| **8.6** | Snap Plant |
+| **9** | Sloth Temple |
 
 ### Farm
 
@@ -872,7 +884,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Pin Out | nobody has judged it yet | computer |
 | **–** | Quiz Question | nobody has judged it yet | computer |
 | **–** | Quiz Right | nobody has judged it yet | computer |
-| **–** | Race Bell | nobody has judged it yet | computer |
 | **–** | Scroll Paper 1 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 2 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 3 | nobody has judged it yet | computer |
@@ -902,7 +913,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ui Tap 4 | nobody has judged it yet | computer |
 | **–** | Winner Fanfare | nobody has judged it yet | computer |
 
-<details><summary>284 sounds that are good enough</summary>
+<details><summary>285 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -1155,6 +1166,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.6** | Ninja Hiya | Astra: spirited, decisive delivery | Astra |
 | **8.6** | Offer Chime | Astra: familiar and friendly | Astra |
 | **8.6** | Quiz Wrong | Astra: comically dismissive rhythm | Astra |
+| **8.6** | Race Bell | Astra: crisp strike, shimmering resonance | Astra |
 | **8.6** | Rank Up | Astra: funny office punctuation | Astra |
 | **8.6** | Surprise Beep | Astra: delightful questioning pitch jump | Astra |
 | **8.6** | Surprise Crash | Astra: substantial layered destruction | Astra |
@@ -1345,6 +1357,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.1** | [Museum Models 1](../assets/previews/Concept_Museum_Models1.png) | the brass plates would be too small to read, so they stay blank | gate |
 | **9.1** | [Targets 2 A](../assets/previews/Concept_Targets2_A.png) | The shoes of the football have three stripes like a brand, so the model gets plain shoes. The string of the balloon is too thin to build. | gate |
 | **9.1** | [Traps Models 1](../assets/previews/Concept_Traps_Models1.png) | the clip is half open and not flat | gate |
+| **9.1** | [Treasure Map A](../assets/previews/Concept_TreasureMap_A.png) | the hands are not the player's own avatar, so they are left out | gate |
 | **9.2** | [Airport Models 1](../assets/previews/Concept_Airport_Models1.png) | the glass cabinet shows bottles, in the game it holds sweets, teddies and perfume | gate |
 | **9.2** | [Boss A](../assets/previews/Concept_Boss_A.png) | the phone receiver changes sides between the views; soft fuzz has to become clean tufts | gate |
 | **9.2** | [Castle A](../assets/previews/Concept_Castle_A.png) | The keep and the ring wall need reusable stone modules, or the triangles run away | gate |

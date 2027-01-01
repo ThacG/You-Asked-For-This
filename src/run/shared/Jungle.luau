@@ -194,6 +194,8 @@ end
 -- Rope bridges ---------------------------------------------------------------------------------------------------
 
 Jungle.Planks = 8
+Jungle.Bark = 13.2 -- where somebody walks on the fallen trunk, over its foot
+Jungle.Tread = 0.72 -- how high the planks are over the foot of a part of the bridge
 Jungle.Heavy = 3 -- what a heavy load costs
 Jungle.Brute = 4 -- a body this big tears it at once
 Jungle.Climb = 12 -- seconds until a hunter that fell in is out again
@@ -234,23 +236,47 @@ Jungle.Gain, Jungle.Top = 11, 30 -- how it gets faster, and how fast at most
 Jungle.Hurts, Jungle.Spares = 25, 10 -- what it costs, and the health it never takes
 Jungle.Flat = 8 -- seconds a hunter lies under it
 Jungle.Breaks = 3 -- how strong it is, see Smash
-Jungle.Front, Jungle.Seat = 32, 6.5 -- how far the mouth is in front of the middle of the temple, and the stone behind it
-Jungle.Stand = { x = 11, z = 5 } -- the stand of the idol, beside the stone
-Jungle.Ramp = { low = 26, high = 4, up = 5, w = 7 } -- where the floor of the temple climbs, by how much, and half the way in
-Jungle.Room = { from = 4, to = -13, w = 15 } -- the room behind it
-Jungle.Niche = { from = 21, to = 13, w = 13 }
+-- The numbers of its model, see scripts/blender/jungle/solids.py. Counted from its middle, towards the mouth. Steps lead up to the hall with
+-- a bay on both sides, behind it a ramp climbs between the niches to the place of the stone.
+Jungle.Front, Jungle.Seat = 32, 20.2 -- how far the steps are in front of the middle of the temple, and the stone behind it
+Jungle.Steps = { from = 32, to = 23, w = 7.5 }
+Jungle.Hall = { from = 23, to = 2, w = 15, up = 4, mouth = 14.2 } -- mouth: from here on it is as wide as w
+Jungle.Ramp = { from = 2, to = -14, w = 7.3, up = 10.4 }
+Jungle.Back = -26.4 -- the wall behind the stone
+Jungle.Niches = { { from = -0.4, to = -5.4, up = 5.96 }, { from = -8, to = -13, up = 9 } } -- on both sides of the ramp
+Jungle.Niche = 12 -- how far they reach from the middle
+Jungle.Stand = { x = 11.2, z = -8 } -- the stand of the idol, in a bay of the hall and out of the way of the stone
 Jungle.End = 167 -- where it comes to rest, on the far side of the stream
 
--- How high the floor of the temple is over the ground.
+-- How high the floor of the temple is over the ground. It is the floor of the model, the ground below stays flat.
 function Jungle.ramp(v: Vale, x: number, z: number): number
 	local out, side = v.temple.z - z, math.abs(x - v.temple.x) -- out: studs towards the mouth
-	local r, room = Jungle.Ramp, Jungle.Room
-	if out <= room.from and out >= room.to - 1 and side <= room.w + 1 then
-		return r.up
-	elseif out > r.high and out < r.low and side <= r.w + 1 then
-		return r.up * (r.low - out) / (r.low - r.high)
+	local steps, hall, ramp = Jungle.Steps, Jungle.Hall, Jungle.Ramp
+	if out >= steps.from or out < Jungle.Back then
+		return 0
+	elseif out > steps.to then
+		return if side <= steps.w then hall.up * (steps.from - out) / (steps.from - steps.to) else 0
+	elseif out >= hall.to then
+		return if side <= hall.w then hall.up else 0
+	elseif side <= ramp.w then
+		return hall.up + (ramp.up - hall.up) * math.min(1, (ramp.from - out) / (ramp.from - ramp.to))
+	end
+	for _, one in if side <= Jungle.Niche then Jungle.Niches else {} do
+		if out <= one.from and out >= one.to then
+			return one.up
+		end
 	end
 	return 0
+end
+
+-- How high the middle of the stone is when it lies here, so that it rolls over every edge without sinking in.
+function Jungle.lies(v: Vale, z: number): number
+	local high = 0
+	for i = -12, 12 do
+		local off = i / 12 * Jungle.Stone
+		high = math.max(high, Jungle.ramp(v, v.temple.x, z + off) + math.sqrt(Jungle.Stone ^ 2 - off * off))
+	end
+	return high
 end
 
 -- Where the stone is so many seconds after it broke loose: x, height of its middle, z, how far it has turned, and if it lies still.
@@ -262,7 +288,7 @@ function Jungle.roll(v: Vale, seconds: number): (number, number, number, number,
 	local lip = Jungle.Middle + Jungle.Half
 	local z = start - gone
 	if z > lip then
-		return v.lane, Jungle.ramp(v, v.lane, z) + Jungle.Stone, z, gone / Jungle.Stone, false
+		return v.lane, Jungle.lies(v, z), z, gone / Jungle.Stone, false
 	end
 	-- Over the edge: it falls in a curve and comes to rest in the stream.
 	local late = (lip - z) / Jungle.Top
@@ -289,7 +315,7 @@ end
 
 -- Is somebody in the temple, close enough to know its plate?
 function Jungle.inside(v: Vale, x: number, z: number): boolean
-	return math.abs(x - v.temple.x) <= Jungle.Room.w and z > v.temple.z - Jungle.Front and z < v.temple.z + 13
+	return math.abs(x - v.temple.x) <= Jungle.Hall.w and z > v.temple.z - Jungle.Front and z < v.temple.z - Jungle.Back
 end
 
 -- Snapping plants ------------------------------------------------------------------------------------------------
@@ -301,6 +327,9 @@ Jungle.Chews, Jungle.Shine = 20, 1.25 -- seconds it polishes, and what that is w
 Jungle.Yawn = 3 -- seconds until it snaps again
 Jungle.Full = 25 -- seconds it leaves a hunter alone that it has just let go
 
+Jungle.Hinge = { y = 4.9, z = -3.1 } -- where both jaws turn, from the foot of the plant. They are modelled shut
+Jungle.Open = math.rad(-52) -- how the upper one waits
+
 -- Parrots --------------------------------------------------------------------------------------------------------
 
 Jungle.Flocks, Jungle.Flutter, Jungle.Loud = 12, 14, 130 -- how many, how close somebody runs past, and how far it is heard
@@ -311,6 +340,8 @@ Jungle.Away = 25 -- seconds until they sit again
 
 Jungle.Up, Jungle.Deck, Jungle.Apart = 18, 18, 34 -- how high they are, how wide, and from one trunk to the other
 Jungle.Path = 6 -- how wide the bridge between the two is
+Jungle.Rung = Jungle.Deck / 2 + 1 -- how far from the trunk the ladder stands, on the side away from the bridge
+Jungle.Board = 1.9 -- how high the boards of its model are over its foot
 Jungle.Last, Jungle.Creak, Jungle.Sink, Jungle.Rest, Jungle.Rise = 40, 5, 7, 20, 7 -- seconds it holds, the last of them with a creak, how long it goes down, stays there and comes up
 
 export type Lift = { used: number, phase: string, since: number, low: number } -- low: 0 up in the tree, 1 on the ground

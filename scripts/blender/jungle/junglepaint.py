@@ -15,7 +15,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("jrope", "C0924B", "tan"), ("jropeD", "95692F", "crust"),
     ("jpink", "A23C60", "pink"), ("jpinkD", "7E2A4A", "pink"), ("jlime", "A3B32E", "lettuce"), ("jlimeD", "84942A", "leafA"), ("jgum", "B23A52", "red"), ("jgumD", "6C1E33", "darkred"), ("jtongue", "D9607E", "pink"),
     ("jban", "F0B822", "yellow"), ("jbanD", "C98F1C", "crust"), ("jbud", "7E2B48", "pink"), ("jred", "D8452C", "red"), ("jredL", "EE7A42", "orange"), ("jorch", "B548C0", "pink"), ("jorchL", "DF8BE2", "pink"),
-    ("jgold", "CF9122", "gold"), ("jgoldL", "E9B848", "gold"), ("jgoldD", "7E5416", "crust"),
+    ("jgold", "CF9122", "gold"), ("jgoldL", "E9B848", "gold"), ("jgoldD", "7E5416", "crust"), ("jgoldM", "8C5F1E", "crust"),
     ("jol", "77713F", "leafC"), ("jolD", "565230", "leafC"), ("jolL", "8C8650", "moss"), ("jseat", "8C4B2E", "leather"), ("jseatD", "63331F", "leather"), ("jtire", "453D36", "ink"), ("jiron", "4D443C", "charcoal"), ("jrust", "8A5433", "crust"), ("jpane", "8E9C80", "glazeL"), ("jpaneD", "5D6B58", "glazeL"),
     ("jhamR", "B94A30", "red"), ("jhamY", "D3AA6B", "tan"), ("jmach", "A83A26", "red"), ("jmachD", "70251A", "darkred"), ("jchr", "A9A49B", "steel"), ("jcup", "E8D3A4", "cream"), ("jcof", "40271A", "coffee"),
     ("jfur", "9B7F58", "fur"), ("jfurL", "D9C59A", "cream"), ("jfurD", "66503A", "furD"), ("jfurM", "836849", "fur"),

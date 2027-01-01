@@ -116,7 +116,7 @@ def idolplate():
 
 def goldensloth():
     """Asleep on its own pedestal. Drawn ten times as big."""
-    G, GL, GD = "jgold:jgilt", "jgoldL:jgilt", "jgoldD:jgilt"
+    G, GL, GD, GM = "jgold:jgilt", "jgoldL:jgilt", "jgoldD:jgilt", "jgoldM:jgilt"
     with at((0, 0, 0), (0, 0, 0), .1):
         box((0, 0, 2.4), (23.4, 15.4, 4.8), STB, .5, seg=1)
         for z, h, w in ((.55, 1.1, .6), (5.1, 1.4, .7)):
@@ -143,31 +143,36 @@ def goldensloth():
         shape = B.join(shape, *lids, k=.15)
         mask = lambda p: .62 - np.minimum(*(B.ball((-5.6 + s * 3.1, -6.0, 11.9 - s * .6), (2.5, 3.0, 1.5), (0, s * 24 + 12, 0))(p) for s in SIDES)) - .62
         S.sculpt(lambda p: np.maximum(shape(p), 5.75 - p[:, 2]), (-12.5, -8.6, 5.6), (12.3, 7.6, 17.4), G, 1750, 104,
-                 tone=lambda m: GD if mask(np.array([m], np.float32))[0] > 0 and m[1] < -4.5 else GL if (m[2] > 14.6 and m[0] < 0) or muzzle(np.array([m], np.float32))[0] < .25 else G, lines=(mask,))
+                 tone=lambda m: GM if mask(np.array([m], np.float32))[0] > 0 and m[1] < -4.5 else GL if muzzle(np.array([m], np.float32))[0] < .25 else G, lines=(mask,))
         ico((-5.45, -8.25, 11.35), (1.05, .62, .72), "jnose:jsmooth", 1)
         for s in SIDES:                                       # closed eyes and a smile
             c = Vector((-5.6 + s * 2.7, -6.78, 11.75 - s * .5))
             sweep([c + Vector((-s * 1.1 * k, .22 * abs(k) + .0, -.42 + .38 * k * k - s * s * 0 + .12 * k)) for k in (-1, -.5, 0, .5, 1)], [.06, .15, .17, .15, .06], "jnose:jsmooth", 4)
         sweep([(-7.5, -7.15, 10.3), (-6.7, -7.85, 9.75), (-5.4, -8.2, 9.65), (-4.0, -7.9, 9.55), (-3.2, -7.2, 9.95)], [.05, .13, .15, .13, .05], "jnose:jsmooth", 4)
         for i in range(3):
-            sweep([(-4.4 - .2 * i, -7.3 + .75 * i, 7.75 + .2 * i), (-6.2, -7.75 + .7 * i, 7.5 + .2 * i), (-7.7, -7.7 + .7 * i, 6.4 + .25 * i)], [.7, .6, .15], GL, 5)
-            sweep([(3.2, -7.0 + .7 * i, 7.2), (1.7, -7.5 + .7 * i, 6.9), (.5, -7.4 + .7 * i, 6.1)], [.65, .55, .15], GL, 5)
-        for i in range(9):                                    # old lines cut into the back
-            x, pts = -.8 + 1.35 * i, []
-            for e in (18, 48, 78, 108):
+            z = 8.5 - 1.05 * i                                # three long claws on the paw, side by side from above to below
+            sweep([(-4.9, -6.9 - .3 * (i == 1), z), (-6.3, -8.15 - .2 * (i == 1), z + .1), (-7.6, -8.45, z - .2), (-8.7, -8.0, z - .75)], [.5, .5, .36, .08], GL, 5)
+            z = 7.9 - .85 * i
+            sweep([(2.9, -7.3, z), (1.6, -8.1, z), (.4, -8.0, z - .4)], [.45, .42, .08], GL, 5)
+        for i in range(5):                                    # old lines cut into the back
+            x, pts = 2.3 + 1.9 * i, []
+            for e in (28, 42, 56, 70, 84, 98, 112):
                 way = Vector((0, cos(rad(e)), -sin(rad(e))))
                 p = S.touch(shape, tuple(Vector((x, 1.2, 10.0)) - way * 11), tuple(way))
                 if p is not None:
-                    pts.append(tuple(Vector(p) - way * .07))
+                    pts.append(tuple(Vector(p) - way * .05))
             if len(pts) > 2:
-                sweep(pts, [.05] + [.16] * (len(pts) - 2) + [.05], GD, 3, caps=False)
-        for i in range(7):                                    # combed fur on the head and the back, as thin ridges
+                sweep(pts, [.05] + [.2] * (len(pts) - 2) + [.05], GM, 3, caps=False)
+        for i in range(6):                                    # combed fur on the head and the back, as thin ridges
             a = -48 + i * 16
             pts = []
-            for e in (54, 74, 96, 118):
-                v = Vector((5.3 * sin(rad(a)) * 1.0, -4.7 * cos(rad(e)), 4.6 * sin(rad(e)) * cos(rad(a))))
-                pts.append(tuple(Vector(head_c) + Matrix.Rotation(rad(14), 3, 'Y') @ v * 1.01))
-            sweep(pts, [.08, .2, .2, .06], GL, 3, caps=False)
+            for e in (52, 66, 80, 94, 108, 122):
+                v = Matrix.Rotation(rad(14), 3, 'Y') @ Vector((5.3 * sin(rad(a)), -4.7 * cos(rad(e)), 4.6 * sin(rad(e)) * cos(rad(a)))).normalized()
+                p = S.touch(shape, tuple(Vector(head_c) + v * 9), tuple(-v), 9)
+                if p is not None:
+                    pts.append(tuple(Vector(p) + v * .05))
+            if len(pts) > 2:
+                sweep(pts, [.06] + [.2] * (len(pts) - 2) + [.06], GM, 3, caps=False)
         for a, b in (((-11.9, -7.8, 5.8), (-7, -7.8, 5.8)), ((7.6, -7.9, 5.8), (11.6, -7.9, 5.8))):
             fringe(a, b, 1.6, 2.6, MO, 5, out=(0, -1, 0))
         fringe((11.95, -2, 5.8), (11.95, 6, 5.8), 1.6, 2.4, MO, 6, out=(1, 0, 0))

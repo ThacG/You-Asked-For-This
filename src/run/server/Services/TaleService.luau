@@ -314,6 +314,11 @@ local function dig(now: Job, player: Player)
 	now.dig:Destroy()
 	now.dig = nil
 	now.model:SetAttribute("Stage", "Chest") -- clients draw a chest from now on
+	local body = now.model.PrimaryPart
+	local item = if body then body:FindFirstChild("Catch") :: ProximityPrompt? else nil
+	if item then
+		item.ObjectText = "Treasure chest"
+	end
 	took(now, "ChestUp")
 	if TaleService.Hold then
 		TaleService.Hold(nil, at)

@@ -355,10 +355,16 @@ local function build()
 		Kit.fit(gui, item)
 		local scale = item:FindFirstChildOfClass("UIScale") :: UIScale
 		local function put()
+			if (item == a or item == b) and phone.Visible then -- right under what the phone says, never on it
+				item.AnchorPoint = Vector2.new(if item == a then 0 else 1, 0)
+				item.Position = UDim2.new(0.5, if item == a then 8 else -8, 0, 8 + (234 + 82) * scale.Scale)
+				return
+			end
 			item.AnchorPoint = if item == a or item == b then Vector2.new(if item == a then 0 else 1, 1) else Vector2.new(0.5, 0)
 			item.Position = if item == a then UDim2.new(0.5, 8, 1, -4 - 215 * scale.Scale) elseif item == b then UDim2.new(0.5, -8, 1, -4 - 215 * scale.Scale) else UDim2.new(0.5, 0, 0, 8 + 234 * scale.Scale) -- under the clock, a message and the sign
 		end
 		scale:GetPropertyChangedSignal("Scale"):Connect(put)
+		phone:GetPropertyChangedSignal("Visible"):Connect(put)
 		put()
 	end
 	local context = Instance.new("InputContext")

@@ -8518,7 +8518,36 @@
   "kind": "sound",
   "words": "one ring of a boxing ring bell",
   "like": "CallBell",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "b7c54accdf4f",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 9.1,
+    "mood": 8.53,
+    "body": 8.23,
+    "shape": 8.5,
+    "clean": 8.4
+   },
+   "heard": "metal bell struck once",
+   "good": "crisp strike, shimmering resonance",
+   "improve": "give the decay a little more warmth"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "b7c54accdf4f",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "RankUp": {
   "kind": "sound",

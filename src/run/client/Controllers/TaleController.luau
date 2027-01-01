@@ -1,5 +1,6 @@
 --!strict
 -- The podium, the flags, the cross in the ground and the open map in front of your face. What they do is decided in TaleService.
+local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -9,6 +10,7 @@ local Fx = require(Client:WaitForChild("Fx"))
 local Kit = require(Client:WaitForChild("Kit")) :: any
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
 local Sfx = require(Client:WaitForChild("Sfx"))
+local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
 
 local TaleController = {}
@@ -87,8 +89,11 @@ local function lie(mark: BasePart)
 	end
 end
 
--- The map ------------------------------------------------------------------------------------------------------------------------------
-local screen: ScreenGui?, sheet: Frame?, cross: TextLabel?, note: TextLabel?
+-- The map, after assets/previews/Concept_TreasureMap_A.png. The sheet is a picture, everything that moves or has to be read is drawn here.
+-- Whoever reads it sees only a blur behind it, so a colleague has to lead.
+local BROWN, WARM = Color3.fromHex("5B3416"), Color3.fromHex("2E2013")
+local screen: ScreenGui?, paper: GuiObject?, sheet: Frame?, shape: UIAspectRatioConstraint?, cross: TextLabel?, note: TextLabel?, hour: TextLabel?
+local blur: BlurEffect?
 local dots: { [Player]: Frame } = {}
 
 local function flat(folder: Instance, at: Vector3): (number, number)
@@ -97,35 +102,83 @@ local function flat(folder: Instance, at: Vector3): (number, number)
 	return -spot.X, spot.Z
 end
 
+local function ink(parent: Instance, name: string, text: string, size: UDim2, color: Color3?): TextLabel
+	return Ui.make("TextLabel", { Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Size = size, BackgroundTransparency = 1, Text = text, TextScaled = true, FontFace = Kit.HAND, TextColor3 = color or BROWN, ZIndex = 7 }, parent)
+end
+
+-- Between the clock and the plate with FOLD and DROP. On a phone there is no room for that, so there the sheet lies over the clock and
+-- carries the time itself.
+local function fit()
+	local gui, page, time = screen, paper, hour
+	if not gui or not page or not time then
+		return
+	end
+	local room = gui.AbsoluteSize
+	local scale = math.max(0.4, math.min(room.X / 830, room.Y / 345, math.clamp(room.Y / 660, 1, 1.5) * Ui.text())) -- as in Kit.fit
+	local top, foot = 64 + 94 * scale, 100 * scale
+	local short = room.Y - top - foot < 250
+	if short then
+		top = 10
+	end
+	local high = math.min(room.Y - top - foot, room.X * 0.8 / 1.75)
+	page.Size = UDim2.fromOffset(high * 1.75, high)
+	page.Position = UDim2.new(0.5, 0, 0, top + (room.Y - top - foot - high) / 2)
+	time.Visible = short
+	gui.DisplayOrder = if short then 7 else 4
+end
+
 local function build()
 	local gui = Kit.gui("TreasureMap", 4) -- under the buttons, over the world
 	gui.IgnoreGuiInset = true
-	local cover = Ui.make("Frame", { Name = "Cover", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromHex("3A2C1E") }, gui)
-	local paper = Ui.make("Frame", { Name = "Paper", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.84, 0.84), BackgroundColor3 = PAPER, ClipsDescendants = true }, cover)
-	Ui.make("UIAspectRatioConstraint", { AspectRatio = 1 }, paper)
-	Ui.make("UICorner", { CornerRadius = UDim.new(0.03, 0) }, paper)
-	Ui.make("UIStroke", { Color = INK, Thickness = 3 }, paper)
-	local plan = Ui.make("Frame", { Name = "Plan", Position = UDim2.fromScale(0.05, 0.05), Size = UDim2.fromScale(0.9, 0.8), BackgroundTransparency = 1 }, paper)
-	cross = Ui.make("TextLabel", { Name = "Cross", AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromScale(0.11, 0.11), BackgroundTransparency = 1, Text = "X", TextScaled = true, FontFace = FONT, TextColor3 = RED, ZIndex = 8 }, plan)
-	Ui.make("UIStroke", { Color = PAPER, Thickness = 2 }, cross)
-	note = Ui.make("TextLabel", { Name = "Note", Position = UDim2.fromScale(0.05, 0.87), Size = UDim2.fromScale(0.9, 0.09), BackgroundTransparency = 1, TextScaled = true, FontFace = FONT, TextColor3 = INK, Text = "" }, paper)
-	screen, sheet = gui, plan
+	local cover = Kit.gui("TreasureMapCover", 2)
+	cover.IgnoreGuiInset = true
+	Ui.make("Frame", { Name = "Cover", Size = UDim2.fromScale(1, 1), BackgroundColor3 = WARM, BackgroundTransparency = 0.14 }, cover)
+	gui:GetPropertyChangedSignal("Enabled"):Connect(function()
+		Kit.show(cover, gui.Enabled)
+	end)
+	local page = Kit.art(gui, "Map", 0, 0, 100, 57, Color3.fromHex("FFF3DC"))
+	page.AnchorPoint = Vector2.new(0.5, 0)
+	if page.Image == "" then -- not uploaded yet
+		page.BackgroundTransparency, page.BackgroundColor3 = 0, PAPER
+	end
+	local field = Ui.make("Frame", { Name = "Field", Position = UDim2.fromScale(0.2, 0.07), Size = UDim2.fromScale(0.62, 0.72), BackgroundTransparency = 1 }, page)
+	local plan = Ui.make("Frame", { Name = "Plan", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, field)
+	shape = Ui.make("UIAspectRatioConstraint", { AspectRatio = 1 }, plan)
+	local mark = ink(page, "Cross", "X", UDim2.fromScale(0.09, 0.19), RED)
+	mark.Parent, mark.SizeConstraint, mark.Size, mark.ZIndex = plan, Enum.SizeConstraint.RelativeYY, UDim2.fromScale(0.2, 0.2), 8
+	local words = ink(page, "Note", "", UDim2.fromScale(0.62, 0.1))
+	words.Position, words.Rotation = UDim2.fromScale(0.5, 0.87), -1
+	local time = ink(page, "Time", "", UDim2.fromScale(0.14, 0.13), RED)
+	time.Position = UDim2.fromScale(0.895, 0.47)
+	screen, paper, sheet, cross, note, hour = gui, page, plan, mark, words, time
+	local soft = Instance.new("BlurEffect")
+	soft.Name, soft.Size, soft.Enabled, soft.Parent = "MapBlur", 40, false, Lighting
+	blur = soft
+	Ui.sized(gui, fit)
 end
 
 local function dot(plan: Frame, who: Player): Frame
 	local me = who == Players.LocalPlayer
-	local spot = Ui.make("Frame", { Name = who.Name, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromScale(0.06, 0.06), SizeConstraint = Enum.SizeConstraint.RelativeXX, BackgroundColor3 = if me then MINT else YELLOW, ZIndex = 6 }, plan)
+	local spot = Ui.make("Frame", { Name = who.Name, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromScale(0.085, 0.085), SizeConstraint = Enum.SizeConstraint.RelativeYY, BackgroundColor3 = if me then MINT else YELLOW, ZIndex = 9 }, plan)
 	Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, spot)
-	Ui.make("UIStroke", { Color = INK, Thickness = 2 }, spot)
-	Ui.make("TextLabel", { Name = "Way", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "▲", TextScaled = true, FontFace = FONT, TextColor3 = INK, ZIndex = 7 }, spot)
-	Ui.make("TextLabel", { Name = "Who", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 1), Size = UDim2.fromScale(4, 0.9), BackgroundTransparency = 1, Text = if me then "YOU" else who.DisplayName, TextScaled = true, FontFace = FONT, TextColor3 = INK, ZIndex = 7 }, spot)
+	Ui.make("UIStroke", { Color = BROWN, Thickness = 2 }, spot)
+	local way = ink(spot, "Way", "▲", UDim2.fromScale(0.7, 0.7), if me then Color3.new(1, 1, 1) else BROWN)
+	way.Position, way.ZIndex, way.FontFace = UDim2.fromScale(0.5, 0.5), 10, FONT
+	local name = ink(spot, "Who", if me then "YOU" else who.DisplayName, UDim2.fromScale(4.4, 1))
+	name.Position, name.ZIndex = UDim2.fromScale(0.5, 1.5), 9
+	Ui.make("UIStroke", { Color = PAPER, Thickness = 2 }, name)
 	return spot
 end
 
 local drawn: Instance?
-local left, wide, far = -60, 120, 120 -- of the plan, in studs
+local left, wide, deep = -60, 120, 120 -- of the plan, in studs
+local STRIP = 24 -- in front of the first room, where the capsule stands
 
--- The rooms, faintly, so that up and left mean something.
+local function spotOf(x: number, z: number): UDim2
+	return UDim2.fromScale(math.clamp((x - left) / wide, 0, 1), math.clamp(1 - (z + STRIP) / deep, 0, 1))
+end
+
+-- The rooms, in ink, so that up and left mean something.
 local function rooms(plan: Frame, folder: Instance)
 	drawn = folder
 	for _, old in plan:GetChildren() do
@@ -134,20 +187,24 @@ local function rooms(plan: Frame, folder: Instance)
 		end
 	end
 	local list = {}
-	local right = 40
-	left, far = -40, 80
+	local right, far = 40, 80
+	left = -40
 	for x, z, w, d in tostring(folder:GetAttribute("Plan") or ""):gmatch("([^,;]+),([^,;]+),([^,;]+),([^,;]+)") do
 		local room = { x = tonumber(x) or 0, z = tonumber(z) or 0, w = tonumber(w) or 0, d = tonumber(d) or 0 }
 		table.insert(list, room)
 		left, right, far = math.min(left, room.x - room.w / 2), math.max(right, room.x + room.w / 2), math.max(far, room.z + room.d / 2)
 	end
-	far += 20 -- the strip with the capsule
-	wide = math.max(right - left, far)
-	left = (left + right) / 2 - wide / 2
-	for _, room in list do
-		local box = Ui.make("Frame", { Name = "Room", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale((room.x - left) / wide, 1 - (room.z + 20) / wide), Size = UDim2.new(room.w / wide, -3, room.d / wide, -3), BackgroundColor3 = Color3.fromHex("CDB27A"), BackgroundTransparency = 0.45 }, plan)
-		Ui.make("UIStroke", { Color = Color3.fromHex("8C6B3E"), Thickness = 1.5 }, box)
+	wide, deep = right - left, far + STRIP;
+	(shape :: UIAspectRatioConstraint).AspectRatio = wide / deep
+	for i, room in list do
+		local box = Ui.make("Frame", { Name = "Room", AnchorPoint = Vector2.new(0.5, 0.5), Position = spotOf(room.x, room.z), Size = UDim2.new(room.w / wide, -5, room.d / deep, -5), BackgroundColor3 = BROWN, BackgroundTransparency = 0.93, Rotation = (i * 37 % 5 - 2) * 0.35, ZIndex = 3 }, plan)
+		Ui.make("UICorner", { CornerRadius = UDim.new(0, 2) }, box)
+		Ui.make("UIStroke", { Color = BROWN, Thickness = 2 }, box)
 	end
+	local home = Ui.make("Frame", { Name = "Room", AnchorPoint = Vector2.new(0.5, 0.5), Position = spotOf(0, -12), Size = UDim2.fromScale(0.2, 0.085), SizeConstraint = Enum.SizeConstraint.RelativeYY, BackgroundColor3 = MINT, BackgroundTransparency = 0.35, ZIndex = 4 }, plan)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0.35, 0) }, home)
+	Ui.make("UIStroke", { Color = BROWN, Thickness = 2 }, home)
+	ink(home, "Home", "HOME", UDim2.fromScale(0.9, 0.86)).Position = UDim2.fromScale(0.5, 0.5)
 end
 
 local function draw()
@@ -161,10 +218,12 @@ local function draw()
 	if not gui or not plan then
 		return
 	end
-	if gui.Enabled ~= open then
-		gui.Enabled = open
+	if (gui:GetAttribute("Off") ~= true) ~= open or drawn == nil and open then
 		Sfx.play("ContractStamp", 0.4, if open then 1.5 else 1.2)
+		fit()
 	end
+	Kit.show(gui, open);
+	(blur :: BlurEffect).Enabled = gui.Enabled
 	if not open or not folder then
 		return
 	end
@@ -175,15 +234,17 @@ local function draw()
 	local at = me:GetAttribute("Cross") :: Vector3?
 	local mark, words = cross :: TextLabel, note :: TextLabel
 	mark.Visible = at ~= nil
-	words.Text = if at then "X marks the spot. Dig there." else "Stand still to see the cross."
+	words.Text = if at then "X MARKS THE SPOT. DIG THERE." else "STAND STILL TO SEE THE CROSS."
+	local ends = State.get("EndsAt")
+	local rest = if type(ends) == "number" then math.max(0, math.ceil(ends - workspace:GetServerTimeNow())) else 0;
+	(hour :: TextLabel).Text = string.format("%d:%02d", rest // 60, rest % 60)
 	if at then
-		local x, z = flat(folder, at)
-		mark.Position = UDim2.fromScale((x - left) / wide, 1 - (z + 20) / wide)
+		mark.Position = spotOf(flat(folder, at))
 		local rise = if root then at.Y - root.Position.Y else 0
 		if rise > 8 then
-			words.Text = "The cross is on a floor above you."
+			words.Text = "THE CROSS IS ON A FLOOR ABOVE YOU."
 		elseif rise < -12 then
-			words.Text = "The cross is on a floor below you."
+			words.Text = "THE CROSS IS ON A FLOOR BELOW YOU."
 		end
 	end
 	for _, who in Players:GetPlayers() do
@@ -197,8 +258,7 @@ local function draw()
 			spot.Visible = body ~= nil
 		end
 		if spot and body then
-			local x, z = flat(folder, body.Position)
-			spot.Position = UDim2.fromScale(math.clamp((x - left) / wide, 0, 1), math.clamp(1 - (z + 20) / wide, 0, 1))
+			spot.Position = spotOf(flat(folder, body.Position))
 			local look = (folder:GetAttribute("Turn") :: CFrame? or CFrame.identity):VectorToObjectSpace(body.CFrame.LookVector);
 			(spot:FindFirstChild("Way") :: TextLabel).Rotation = math.deg(math.atan2(-look.X, look.Z))
 		end

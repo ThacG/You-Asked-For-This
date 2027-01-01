@@ -10,6 +10,23 @@
     0.0,
     0.42578,
     0.26389
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "much slimmer than in the picture, crown only 34 wide, leaves are simple facets"
+     ],
+     "stamp": "80897f4298eb"
+    }
    ]
   },
   "TreeDeck": {
@@ -23,6 +40,23 @@
     0.0,
     0.62891,
     0.27778
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the braces below are short, gap of up to 1 stud between boards and trunk"
+     ],
+     "stamp": "8d11f9cc93ab"
+    }
    ]
   },
   "RopeBridgePart": {
@@ -36,6 +70,23 @@
     0.01667,
     0.85938,
     0.27083
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "only the ropes, without the end posts of the picture"
+     ],
+     "stamp": "4dd9a9f1c923"
+    }
    ]
   },
   "BridgePlank": {
@@ -49,6 +100,23 @@
     0.13194,
     0.83594,
     0.22917
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "a plain board, the grain is soft close up"
+     ],
+     "stamp": "b531ab5f78ca"
+    }
    ]
   },
   "Vine": {
@@ -63,6 +131,23 @@
     0.0,
     0.96094,
     0.28472
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "slim and rather straight, small leaves"
+     ],
+     "stamp": "cdb1d180125d"
+    }
    ]
   },
   "RopeLadder": {
@@ -76,6 +161,23 @@
     0.74306,
     0.33437,
     0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "rungs are flatter than the round logs of the picture"
+     ],
+     "stamp": "24116912a8d7"
+    }
    ]
   },
   "SnapPlant": {
@@ -89,7 +191,24 @@
     0.59375,
     0.51667
    ],
-   "over": 1.3
+   "over": 1.3,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "stripes have corners, fewer freckles than in the picture"
+     ],
+     "stamp": "7e19039589b7"
+    }
+   ]
   },
   "SnapJawTop": {
    "picture": "Concept_Jungle_Models1.png",
@@ -104,7 +223,24 @@
     0.37344,
     0.40278
    ],
-   "over": 3.6
+   "over": 3.6,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "stripes have corners, fewer freckles than in the picture"
+     ],
+     "stamp": "f7daacc06b4f"
+    }
+   ]
   },
   "SnapJawLow": {
    "picture": "Concept_Jungle_Models1.png",
@@ -119,7 +255,24 @@
     0.39062,
     0.45833
    ],
-   "over": 3.6
+   "over": 3.6,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "stripes have corners, the cup below is plain"
+     ],
+     "stamp": "9b70c7f8008a"
+    }
+   ]
   },
   "BananaPlant": {
    "picture": "Concept_Jungle_Models1.png",
@@ -131,6 +284,23 @@
     0.27083,
     0.80078,
     0.50694
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "bananas are faceted, trunk taller than in the picture"
+     ],
+     "stamp": "00f280a703bf"
+    }
    ]
   },
   "GiantLeaves": {
@@ -143,6 +313,23 @@
     0.28889,
     0.99375,
     0.50694
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "leaves stand steeper than in the picture, edge is angular"
+     ],
+     "stamp": "5422f89ba668"
+    }
    ]
   },
   "FernRock": {
@@ -155,6 +342,23 @@
     0.75,
     0.99609,
     0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "orchids are faceted, fern leaflets coarse"
+     ],
+     "stamp": "59f619a226f9"
+    }
    ]
   },
   "TempleBoulder": {
@@ -169,6 +373,23 @@
     0.51389,
     0.1875,
     0.73333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "spirals are simpler than in the picture, flat moss patches"
+     ],
+     "stamp": "a812835909d4"
+    }
    ]
   },
   "IdolStand": {
@@ -181,6 +402,23 @@
     0.55278,
     0.40625,
     0.72917
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "much higher than in the picture because of its size in the table"
+     ],
+     "stamp": "249630cfb766"
+    }
    ]
   },
   "IdolPlate": {
@@ -194,6 +432,23 @@
     0.55278,
     0.36328,
     0.61389
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "one ring of stones less than in the picture"
+     ],
+     "stamp": "93d8092a87c9"
+    }
    ]
   },
   "GoldenSloth": {
@@ -206,6 +461,23 @@
     0.53472,
     0.59219,
     0.73611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "no green patina, the texture is soft when held close to the camera"
+     ],
+     "stamp": "e4ed333f666c"
+    }
    ]
   },
   "BrokenColumn": {
@@ -219,7 +491,24 @@
     0.70703,
     0.72917
    ],
-   "over": 0.85
+   "over": 0.85,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "slimmer than in the picture, roots are angular"
+     ],
+     "stamp": "aa3c67363fd3"
+    }
+   ]
   },
   "TempleWall": {
    "picture": "Concept_Jungle_Models1.png",
@@ -232,7 +521,24 @@
     0.82188,
     0.725
    ],
-   "over": 0.85
+   "over": 0.85,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "roots thinner and less moss than in the picture"
+     ],
+     "stamp": "e80fb5cda46c"
+    }
+   ]
   },
   "FlameBowl": {
    "picture": "Concept_Jungle_Models1.png",
@@ -244,6 +550,23 @@
     0.5,
     0.94922,
     0.73889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "fewer leaves, needs its flame as an effect to match"
+     ],
+     "stamp": "98665666ecff"
+    }
    ]
   },
   "WaterfallCliff": {
@@ -257,7 +580,24 @@
     0.22656,
     0.98611
    ],
-   "over": 0.85
+   "over": 0.85,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "narrower and higher than in the picture, rock browner, ferns at the foot small"
+     ],
+     "stamp": "c7401572db23"
+    }
+   ]
   },
   "LostJeep": {
    "picture": "Concept_Jungle_Models1.png",
@@ -269,6 +609,23 @@
     0.75694,
     0.5875,
     0.98611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "less overgrown than in the picture, tyres with few lugs"
+     ],
+     "stamp": "229620a4415d"
+    }
    ]
   },
   "HammockCamp": {
@@ -282,7 +639,24 @@
     0.8125,
     0.97222
    ],
-   "over": 0.85
+   "over": 0.85,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "cloth hangs shorter, coffee machine simpler than in the picture"
+     ],
+     "stamp": "c64ae0662bc4"
+    }
+   ]
   },
   "Parrot": {
    "picture": "Concept_Jungle_A.png",
@@ -295,7 +669,24 @@
     0.40234,
     0.15556
    ],
-   "over": 0.85
+   "over": 0.85,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "round body, feathers only on wings and tail"
+     ],
+     "stamp": "f2422420bc82"
+    }
+   ]
   },
   "ParrotWingL": {
    "picture": "Concept_Jungle_A.png",
@@ -310,7 +701,24 @@
     0.40234,
     0.15556
    ],
-   "over": 1.5
+   "over": 1.5,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "few feathers, flat from the side"
+     ],
+     "stamp": "76b4d2ab6bd1"
+    }
+   ]
   },
   "ParrotWingR": {
    "picture": "Concept_Jungle_A.png",
@@ -325,7 +733,24 @@
     0.40234,
     0.15556
    ],
-   "over": 1.5
+   "over": 1.5,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "few feathers, flat from the side"
+     ],
+     "stamp": "356e55cffb10"
+    }
+   ]
   },
   "TieParrot": {
    "picture": "Concept_Jungle_A.png",
@@ -338,7 +763,24 @@
     0.40234,
     0.15556
    ],
-   "over": 0.85
+   "over": 0.85,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "round body, feathers only on wings and tail"
+     ],
+     "stamp": "2af54e98b968"
+    }
+   ]
   },
   "TieParrotWingL": {
    "picture": "Concept_Jungle_A.png",
@@ -352,6 +794,23 @@
     0.05833,
     0.40234,
     0.15556
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "only a handful of feathers, seen small"
+     ],
+     "stamp": "f5d32ca8e30e"
+    }
    ]
   },
   "TieParrotWingR": {
@@ -366,6 +825,23 @@
     0.05833,
     0.40234,
     0.15556
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "only a handful of feathers, seen small"
+     ],
+     "stamp": "b921a0f380bd"
+    }
    ]
   },
   "BreakSloth": {
@@ -378,6 +854,23 @@
     0.05833,
     0.19141,
     0.15556
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "fur is only painted, hands are simple"
+     ],
+     "stamp": "b4806ac4d949"
+    }
    ]
   },
   "BreakSlothArm": {
@@ -393,7 +886,24 @@
     0.19141,
     0.15556
    ],
-   "over": 1.5
+   "over": 1.5,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "fur is only painted"
+     ],
+     "stamp": "635f6ad2cefb"
+    }
+   ]
   },
   "SlothTemple": {
    "picture": "Concept_Jungle_Models1.png",
@@ -406,7 +916,24 @@
     0.23438,
     0.27222
    ],
-   "over": 0.85
+   "over": 0.85,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "texture is soft right beside it (6.5 pixels per stud), pyramid taller and steeper than in the picture"
+     ],
+     "stamp": "c72e03ae9965"
+    }
+   ]
   },
   "GorgeTrunk": {
    "picture": "Concept_Jungle_Models1.png",
@@ -418,6 +945,23 @@
     0.28889,
     0.22656,
     0.5
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "few mushrooms and ferns compared with the picture, moss lies flat"
+     ],
+     "stamp": "7f6a02c10306"
+    }
    ]
   }
  }
