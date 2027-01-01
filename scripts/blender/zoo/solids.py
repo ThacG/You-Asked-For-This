@@ -9,41 +9,42 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SHEET, WIDE = "Concept_Zoo_Models1.png", "Concept_Zoo_A.png"
 S = (-1, 1)
-# name, width, depth, height, triangle limit, how it breaks, material, colour
+# name, width, depth, height, triangle limit, how it breaks, material, colour, piece of the picture, turn it is seen at there
 rows = """
-ZooAviary 64 64 48 20000 Fixed Glass 3E6B52
-ZooGate 26 3 16 3000 Fixed Metal 3E6B52
-StoneElephant 9 8 13 3000 Fixed Stone 9A968C
-TicketBooth 10 10 14 3000 Firm Wood B5483A
-LookoutTower 14 14 30 8000 Fixed Wood 8A6540
-Hippo 16 24 13 8000 Fixed Plastic 8C7C88
-HippoJaw 11 11 5 3000 Fixed Plastic 8C7C88
-ZooGiraffe 8 16 14 5000 Fixed Plastic D9A24A
-GiraffeNeck 5 9 17 3000 Fixed Plastic D9A24A
-ZooFlamingo 3 4 8 1500 Light Plastic F08CA0
-ZooMeerkat 2 2 5 1500 Light Plastic C99A62
-SleepingLion 12 9 6 3500 Fixed Plastic D9A24A
-LionHead 5 5 5 1500 Fixed Plastic A8622C
-LionCave 30 20 16 8000 Fixed Stone 8E8C88
-MeerkatMound 20 16 7 3000 Fixed Stone C9A06A
-ReptileHouse 34 14 13 8000 Fixed Wood 5E7A4A
-MonkeyHut 24 18 18 7500 Fixed Wood 8A6540
-MonkeyTyre 4 1.4 4 500 Light Plastic 2E2E32
-IceRock 24 16 12 5000 Fixed Stone CFE6EE
-ZooEngine 6 14 9 8000 Fixed Metal B5342C
-ZooWagon 6 11 5 3000 Fixed Metal 2F7F5C
-CageGateLeaf 7 2 11 1500 Fixed Metal 3A4A44
-GateLever 3 3 5 1200 Fixed Metal F2B92C
-GateLeverArm 1 1 4 300 Light Metal F2B92C
-FeedBucketFruit 2.6 2.6 2.6 1500 Light Metal D9503F
-FeedBucketFish 2.6 2.6 2.6 1500 Light Metal 7FA9C0
-FeedBucketLeaves 2.6 2.6 2.6 1500 Light Metal 6FA83C
-ZooWall 16 2 8 1500 Fixed Stone 9A968C
-ZooWallHalf 8 2 8 900 Fixed Stone 9A968C
-ZooStaffDoor 8 2 10 1200 Fixed Stone 9A968C
-ZooTrack 9 10 .6 600 Fixed Metal 6A6058
-HabitatSign 6 2 6 1500 Firm Wood 8A6540
+ZooAviary 64 64 48 20000 Fixed Glass 3E6B52 28 2 292 206 8
+ZooGate 26 3 16 3000 Fixed Metal 3E6B52 312 24 556 206 0
+StoneElephant 9 8 13 3000 Fixed Stone 9A968C 596 6 768 210 -55
+ZooBooth 10 10 14 3000 Firm Wood B5483A 840 8 1020 212 0
+LookoutTower 14 14 30 8000 Fixed Wood 8A6540 1062 6 1256 212 24
+Hippo 16 24 13 8000 Fixed Plastic 8C7C88 48 228 250 390 -52
+HippoJaw 11 11 5 3000 Fixed Plastic 8C7C88 156 228 250 320 -52
+ZooGiraffe 8 16 14 8000 Fixed Plastic D9A24A 328 200 436 392 -40
+GiraffeNeck 5 9 17 5000 Fixed Plastic D9A24A 372 200 436 310 -40
+ZooFlamingo 3 4 8 3000 Light Plastic F08CA0 600 216 704 392 68
+ZooMeerkat 2 2 5 3000 Light Plastic C99A62 798 226 896 390 -25
+SleepingLion 12 9 6 6000 Fixed Plastic D9A24A 990 262 1266 384 0
+LionHead 5 5 5 3000 Fixed Plastic A8622C 990 262 1110 380 -10
+LionCave 30 20 16 8000 Fixed Stone 8E8C88 0 410 244 544 0
+MeerkatMound 20 16 7 3000 Fixed Stone C9A06A 1042 426 1276 544 0
+ReptileHouse 34 14 13 8000 Fixed Wood 5E7A4A 246 404 530 544 0
+MonkeyHut 24 18 18 7500 Fixed Wood 8A6540 532 394 806 544 14
+MonkeyTyre 4 1.4 4 500 Light Plastic 2E2E32 728 444 772 524 20
+IceRock 24 16 12 5000 Fixed Stone CFE6EE 806 394 1040 544 0
+ZooEngine 6 14 9 8000 Fixed Metal B5342C 28 548 242 712 58
+ZooWagon 6 11 5 3000 Fixed Metal 2F7F5C 284 584 520 706 62
+CageGateLeaf 7 2 11 1500 Fixed Metal 3A4A44 548 576 806 698 12
+GateLever 3 3 5 1200 Fixed Metal F2B92C 856 560 1008 710 52
+GateLeverArm 1 1 4 300 Light Metal F2B92C 926 556 996 640 52
+FeedBucketFruit 2.6 2.6 2.6 1500 Light Metal D9503F 1096 556 1232 710 0
+FeedBucketFish 2.6 2.6 2.6 1500 Light Metal 7FA9C0 1096 556 1232 710 0
+FeedBucketLeaves 2.6 2.6 2.6 1500 Light Metal 6FA83C 1096 556 1232 710 0
+ZooWall 16 2 8 1500 Fixed Stone 9A968C 60 170 360 330 20
+ZooWallHalf 8 2 8 900 Fixed Stone 9A968C 60 170 360 330 20
+ZooStaffDoor 8 2 10 1200 Fixed Stone 9A968C 1040 0 1260 160 25
+ZooTrack 9 10 .6 600 Fixed Metal 6A6058 430 560 960 660 30
+HabitatSign 6 2 6 1500 Firm Wood 8A6540 300 510 415 670 20
 """
+FROM_A = ("ZooWall", "ZooWallHalf", "ZooStaffDoor", "ZooTrack", "HabitatSign")
 
 
 def st(x, y, z, w, h, d, tx=0, tz=0):
@@ -87,7 +88,7 @@ BOX = {
     "ZooAviary": aviary(),
     "ZooGate": [st(a * 11.5, 8, 0, 3, 16, 3) for a in S] + [st(0, 14, 0, 20, 3, 1)],
     "StoneElephant": [st(0, 1, 0, 9, 2, 8), st(0, 7.5, 0, 7, 11, 7)],
-    "TicketBooth": [st(0, 6, 0, 9, 12, 9)],
+    "ZooBooth": [st(0, 6, 0, 9, 12, 9)],
     "LookoutTower": tower(),
     "Hippo": [st(0, 6.5, -4, 15, 13, 16), st(0, .4, 8, 11, .8, 8)],                         # the body, and the lower jaw somebody stands on
     "ZooGiraffe": [st(0, 7, 0, 7, 14, 13)],
@@ -105,19 +106,26 @@ BOX = {
 }
 # One box for the planner, where people can walk into the model.
 BLOCK = {"LookoutTower": st(0, 15, 0, 14, 30, 14), "Hippo": st(0, 6.5, 0, 15, 13, 24), "LionCave": st(0, 8, 0, 30, 16, 20), "MeerkatMound": st(0, 3.5, 0, 20, 7, 16), "IceRock": st(0, 6, 0, 24, 12, 16)}
-# Where the parts with a life of their own are hung up on the model they belong to, in Blender axes. ZooBuild puts them there.
-HINGES = {"HippoJaw": ("Hippo", [0, -4, 5]), "GiraffeNeck": ("ZooGiraffe", [0, -5, 13]), "LionHead": ("SleepingLion", [4, -3, 3]), "MonkeyTyre": ("MonkeyHut", [0, -14, 5]), "GateLeverArm": ("GateLever", [0, 0, 2])}
+# Where the parts with a life of their own are on the model they belong to, in Studio axes as in ZooController: the hinge, the turn around X in
+# radians (the pose of the pictures) and the way from the hinge to the origin of the part.
+HINGES = {"HippoJaw": ("Hippo", (0, 5, 4), -.95, (0, 0, 5.5)), "GiraffeNeck": ("ZooGiraffe", (0, 13, 5), .35, (0, 0, 0)), "LionHead": ("SleepingLion", (4, 3, 3), 0, (0, -2.5, 1.5)),
+          "MonkeyTyre": ("MonkeyHut", (0, 13, 14), 0, (0, -12, 0)), "GateLeverArm": ("GateLever", (0, 2, 0), .6, (0, 0, 0))}
 SQUARE = ("ZooAviary",)
+HANGS = (*HINGES, "ZooFlamingo")
+MORE = {"HippoJaw": {"over": 2.2}, "ZooGiraffe": {"over": .8}, "GiraffeNeck": {"over": 1.2}, "SleepingLion": {"over": .8}, "LionHead": {"over": .8}}
+# what has to stay empty, measured in the finished mesh by go.py --audit: (x0, x1), (y0, y1), (z0, z1) in Blender axes
+FREE = {"Hippo": [((-4.4, 4.4), (-10.6, -4.6), (1.3, 7)), ((-2, 2), (-13, -4.6), (1.5, 7))]}
 
 made, book = {}, {}
 for line in rows.strip().splitlines():
-    n, w, d, h, most, weight, material, colour = line.split()
+    n, w, d, h, most, weight, material, colour, *px, turn = line.split()
     made[n] = dict(size=[float(w), float(d), float(h)], solid=[[round(v, 2) for v in b] for b in BOX.get(n, [])], weight=weight, material=material, colour=colour, hides=False)
     if n in BLOCK:
         made[n]["block"] = BLOCK[n]
     if n in SQUARE:
         made[n]["square"] = True
-    book[n] = {"class": "hero" if n == "ZooAviary" else "normal", "most": int(most), **({"hinge": dict(on=HINGES[n][0], at=HINGES[n][1])} if n in HINGES else {})}
+    book[n] = {"class": "hero" if n == "ZooAviary" else "normal", "most": int(most), "px": [int(v) for v in px], "turn": int(turn), **({"picture": WIDE} if n in FROM_A else {}),
+               **({"hangs": True, "swims": True} if n in HANGS else {}), **MORE.get(n, {})}
 if __name__ == "__main__":
     (HERE / "zoo.json").write_text(json.dumps(made, indent=1) + "\n", encoding="utf-8")
-    (HERE / "sheet.json").write_text(json.dumps({"picture": SHEET, "models": book}, indent=1) + "\n", encoding="utf-8")
+    (HERE / "sheet.json").write_text(json.dumps({"picture": SHEET, "pixels": {SHEET: [1280, 720], WIDE: [1280, 720]}, "models": book}, indent=1) + "\n", encoding="utf-8")

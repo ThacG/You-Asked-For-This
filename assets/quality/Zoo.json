@@ -1,0 +1,117 @@
+{
+ "models": {
+  "Hippo": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 52,
+   "box": [
+    0.0375,
+    0.31667,
+    0.19531,
+    0.54167
+   ]
+  },
+  "HippoJaw": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 52,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.12187,
+    0.31667,
+    0.19531,
+    0.44444
+   ],
+   "over": 2.2
+  },
+  "ZooGiraffe": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 40,
+   "box": [
+    0.25625,
+    0.27778,
+    0.34063,
+    0.54444
+   ],
+   "over": 0.8
+  },
+  "GiraffeNeck": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 5000,
+   "turn": 40,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.29063,
+    0.27778,
+    0.34063,
+    0.43056
+   ],
+   "over": 1.2
+  },
+  "ZooFlamingo": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -68,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.46875,
+    0.3,
+    0.55,
+    0.54444
+   ]
+  },
+  "ZooMeerkat": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 25,
+   "box": [
+    0.62344,
+    0.31389,
+    0.7,
+    0.54167
+   ]
+  },
+  "SleepingLion": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 6000,
+   "turn": 0,
+   "box": [
+    0.77344,
+    0.36389,
+    0.98906,
+    0.53333
+   ],
+   "over": 0.8
+  },
+  "LionHead": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 10,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.77344,
+    0.36389,
+    0.86719,
+    0.52778
+   ],
+   "over": 0.8
+  }
+ },
+ "map": {
+  "picture": "Concept_Zoo_A.png",
+  "rounds": []
+ }
+}
