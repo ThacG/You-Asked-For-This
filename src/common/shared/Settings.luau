@@ -135,6 +135,7 @@ Settings.List = {
 	spot("SpotDrop", "Drop"),
 	spot("SpotTorch", "Torch"),
 	spot("SpotPoint", "Point"),
+	spot("SpotUse", "Use"),
 
 	choice("Invites", "Players", "Who can invite me", "To a capsule in the lobby.", "Lobby", { { "Everybody", "Everybody" }, { "Friends", "Friends" }, { "Nobody", "Nobody" } }),
 	choice("Profile", "Players", "Who can see my profile", "Your numbers and awards. Your office is always open.", "Both", { { "Everybody", "Everybody" }, { "Friends", "Friends" }, { "Nobody", "Nobody" } }),

@@ -1089,5 +1089,28 @@
    "clean": 9.0
   },
   "before": []
+ },
+ "screen/RedPen": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Paper_A.jpg",
+  "faults": [
+   "The paper covers the lower half of the clock on a small phone while somebody writes, and the sheet behind it shows only as a thin edge"
+  ],
+  "shots": [
+   "assets/previews/Screen_RedPen_Form.jpg",
+   "assets/previews/Screen_RedPen_Slip.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.6,
+   "readable": 9.0,
+   "devices": 8.6,
+   "touch": 8.8,
+   "clean": 8.6
+  },
+  "before": [
+   8.7
+  ]
  }
 }
