@@ -28,7 +28,7 @@ type Trap = {
 type Parcel = { part: BasePart, at: Vector3, lands: number, gone: number, landed: boolean }
 type Scene = { map: any, difficulty: number, traps: { Trap }, parcels: { Parcel }, next: { [Player]: number }, hit: { [Player]: number }, random: any }
 local scene: Scene?
-local NEVER = { "Swallowed", "Frozen", "Flight", "Whirled", "Hidden", "Bubble", "Turtle", "Detention", "Pawed", "Pillowed" }
+local NEVER = { "Swallowed", "Frozen", "Flight", "Whirled", "Hidden", "Bubble", "Turtle", "Detention", "Pawed", "Pillowed", "Vine" }
 
 local function free(player: Player)
 	player:SetAttribute("Pinned", nil)

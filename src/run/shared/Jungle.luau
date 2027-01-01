@@ -295,6 +295,7 @@ end
 -- Snapping plants ------------------------------------------------------------------------------------------------
 
 Jungle.Plants, Jungle.Mouth = 9, 3.4 -- how many, and how far from its middle it snaps
+Jungle.Throw = 6 -- how close something has to come down for it to eat it. Nobody has to step into it for that
 Jungle.Held, Jungle.Hunter = 6, 9 -- seconds it holds a person, and a hunter
 Jungle.Chews, Jungle.Shine = 20, 1.25 -- seconds it polishes, and what that is worth
 Jungle.Yawn = 3 -- seconds until it snaps again
