@@ -1,5 +1,5 @@
 -- Turns a private work place into the one that gets published. Run by the line that release.py prints, in Studio, in Edit.
--- The place must hold the newest code and pieces already. KIND is "Run" or "Lobby".
+-- The place must hold the newest code and pieces already. KIND is "Run", "Lobby" or "Tutorial".
 local KIND, FILES = "__KIND__", game:GetService("HttpService"):JSONDecode([==[__DATA__]==])
 return function()
 	local log = {}
@@ -12,7 +12,7 @@ return function()
 			workspace:SetAttribute(name, nil)
 		end
 	end
-	for _, at in { { "ServerScriptService", "RunDrive" }, { "ServerScriptService", "Drive" }, { "ServerStorage", "LabInstall" }, { "ServerStorage", "LookBuild" }, { "ReplicatedStorage", "BossDeskSkin" } } do
+	for _, at in { { "ServerScriptService", "RunDrive" }, { "ServerScriptService", "Drive" }, { "ServerScriptService", "LabHelp" }, { "ServerStorage", "LabInstall" }, { "ServerStorage", "LookBuild" }, { "ReplicatedStorage", "BossDeskSkin" } } do
 		local old = game:GetService(at[1]):FindFirstChild(at[2])
 		if old then
 			old:Destroy()
@@ -25,7 +25,7 @@ return function()
 	if before then
 		before:Destroy()
 	end
-	if next(FILES.__extras) then
+	if next(FILES.__extras) and (KIND ~= "Tutorial" or before) then -- the tutorial only has them when its pack did
 		local folder = Instance.new("Folder")
 		folder.Name, folder.Parent = "Extras", scripts
 		for name, source in FILES.__extras do

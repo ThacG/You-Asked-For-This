@@ -1,6 +1,6 @@
 """Prepares a place for publishing. See docs/TESTER_RELEASE.md.
 
-    python scripts/publish/release.py Run|Lobby      prints two lines to run in Studio, in Edit, one after the other: the swap, then the clean-up
+    python scripts/publish/release.py Run|Lobby|Tutorial      prints two lines to run in Studio, in Edit, one after the other: the swap, then the clean-up
 """
 import json
 import pathlib
@@ -44,4 +44,4 @@ def main(kind):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1]) if sys.argv[1:] in (["Run"], ["Lobby"]) else sys.exit(__doc__)
+    main(sys.argv[1]) if sys.argv[1:] in (["Run"], ["Lobby"], ["Tutorial"]) else sys.exit(__doc__)
