@@ -30,7 +30,7 @@ Level n begins at `50 * (n - 1) ^ 1.8` experience. The hours assume about 1,300 
 | 100 | The Boss | 195,480 | 150 | $550, title, lamps, 24 stands |
 | each star | | 3,600 more | 2.8 more | $500, a biscuit |
 
-- **Something new to buy at nearly every level from 2 to 50.** Looks carry a level in `Shop.From`, items and abilities in `Gear.luau` with one more for each improvement. Levels 23, 29 and 31 bring an improvement only. What is not reached is grey and says its level, what somebody owns stays theirs. The bar with the level names the next thing (`Shop.ahead`). The suite `gear` checks that no level is empty.
+- **Something new to buy at every level from 2 to 50 and at most of them up to 99.** Looks carry a level in `Shop.From`, items and abilities in `Gear.luau` with one more for each improvement. After level 50 twelve levels bring money only, never two in a row. What is not reached is grey and says its level, what somebody owns stays theirs. The bar with the level names the next thing (`Shop.ahead`). The suites `gear` and `looks` check that.
 - Items and abilities begin at level 2 with the bubble wrap for $250: the first contract brings level 2, and one or two runs the money. Overtime follows at level 3 for $400, the stamp at 8 for $900, the stapler at 10 for $1,200. An estimate from the usual pay, not measured with players.
 - Every level brings `50 + 5 * level` money, all of them together $30,195. Levels 5, 15, 35, 55, 75 and 95 bring supplies, 25, 45, 65 and 85 a decoration. Decorations that still need a model (`Shop.Waiting`) are owned at once and show as coming soon.
 - What somebody owns already is paid out in money. Supplies without room on the shelf, too.

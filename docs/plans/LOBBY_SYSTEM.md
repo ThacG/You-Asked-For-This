@@ -73,7 +73,7 @@ type Item = {
 	price: { number },            -- one number per level
 	levels: { string }?,          -- "+10% sprint", one per level
 	crew: boolean?,               -- helps the whole crew
-	slot: string?,                -- looks: Title, Trail, Torch, Mug, Glow, Desk or Wall
+	slot: string?,                -- looks: one of Shop.Slots, such as Title, Trail, Steps, Cheer or Glow
 	color: string?, color2: string?, -- hex, color can be "Rainbow"
 	words: string?,               -- what a title says
 	level: number?, better: { number }?, -- the level it asks for, and the one for each improvement
@@ -165,13 +165,14 @@ On every player, set by the server in both places. Never trust them from a clien
 | `PerkCarry` 1 to 1.15 | walking speed with full arms |
 | `PerkHands` 0 or 1 | extra pockets |
 | `PerkHaggle` 1 to 1.1 | what the buyer pays (done, in StallService) |
-| `PerkCompass` 0 or 1 | shows the way home (not for sale yet) |
+| `PerkCompass` 0 or 1 | the nearest open side job on the strip, see [nosy compass](#looks-by-level) |
+| `CompassJob` | in a run, only for who has the nosy compass: where that side job is, as "x,y,z" |
 | `Item1`, `Item2`, `ItemLeft1`, `ItemLeft2` | in a run: what lies in the item slots, and 0 once it is used up |
 | `Skill1`, `Skill2`, `ItemGrade1`, `SkillGrade1` and so on | in a run: the abilities, and how far each thing is improved |
 | `ReadyItem1`, `ReadySkill1` and so on | in a run: when it works again, in the time of the server |
 | `Wrapped`, `Pulled`, `OverFrom`, `OverUntil`, `PantUntil` | in a run: bubble wrap around them, in the air on a chain, running and panting. See `GearRules` |
 | `BagBiscuit`, `BagWakeCall`, `BagSpareTool` | in a run: 1 while the supply is still there |
-| `EquipTitle`, `EquipTrail`, `EquipTorch`, `EquipMug`, `EquipOfficeWall`, `EquipOfficeFloor`, `EquipOfficeDesk`, `EquipOfficeLamp` | ID of the item worn, look it up with `Shop.get` |
+| `EquipTitle`, `EquipTrail`, `EquipTorch`, `EquipSteps`, `EquipCheer`, `EquipMug`, `EquipOfficeWall`, `EquipOfficeFloor`, `EquipOfficeDesk`, `EquipOfficeLamp` | ID of the item worn, look it up with `Shop.get` |
 | `PassCrewCoffee` and so on | true while the pass is owned |
 | `Set...` | every setting, see `Settings.List` |
 
@@ -217,7 +218,7 @@ Two stores, one key per player (`User_<id>`), so Roblox can delete a player's da
 - Every change reads the newest state and writes it in one step (UpdateAsync). Lobby and run can take turns in any order. Nothing is kept in memory and written back later, except settings, which are written after 4 seconds, on leaving and before a teleport.
 - A purchase carries a ticket. If Roblox saved it but the answer got lost, the next try sees the ticket and does not charge again.
 - Statistics carry the run ID as a receipt, like the pay.
-- Studio uses memory only. The Workspace attributes `DevCoins` (number) and `DevPasses` ("All" or a list like "NightShift,GoldBadge") help with testing there.
+- Studio uses memory only. The Workspace attributes `DevCoins` (number), `DevLevel` (1 to 100, lifts whoever arrives to this level with all its rewards) and `DevPasses` ("All" or a list like "NightShift,GoldBadge") help with testing there.
 
 ## What has to be connected
 
@@ -242,9 +243,20 @@ The server sets every value. These places have to read it. Lines are from 31 Dec
 | `CabinGlow` | `CapsuleService.luau` room(): the two `Lamp` parts and their SurfaceLight | colour of the item, also when the attribute changes |
 | `CabinDesk`, `CabinWall`, `EquipMug` | `CapsuleService.luau` dress(), lobby | need models first, see `Shop.Waiting` |
 | `EquipTitle` | a client in both places | label over the head within sight, `Shop.get(id).words` and `.color`, not over your own |
+| `EquipSteps`, `EquipCheer` | `FlairShow.luau` in Common.Client, started by Obey | drawn by every device for itself, in both places |
 | `EquipTrail` | nothing | the server makes a Trail with the tag `StyleTrail` in both places |
 
 Take an ID out of `Shop.Waiting` once it can be seen or felt. Nothing in that list can be bought.
+
+### Looks by level
+
+`Shop.From` holds the level of every look for sale, and the suite `looks` checks the spread: from level 2 to 50 each level brings something, above that never two in a row bring nothing. To add one: a line in `Shop.List`, its level in `Shop.From`, and for footprints or confetti its shape in `Flair.luau`.
+
+- A look with `color = "Rainbow"` runs through all colours as a trail, lamps of the capsule or a headlamp. Capsule lamps with a `color2` change slowly between two.
+- New rooms have only a `material`. As soon as a picture is uploaded, its name as the last argument of `room(...)` is enough.
+- Prices after level 50 add up to about what is earned on the way from 50 to 100 (1,800 an hour, an estimate).
+
+**The compass (2 January 2027).** "Way-home compass" promised what everybody has had for free since the strip came. It was never sold: its ID was in `Shop.Waiting` from the first version on, so there is nobody to pay back. It keeps its ID and price and now shows the nearest open side job. That is the only thing of the three ideas that the strip does not show yet: colleagues who are down are there for everybody, and hiding that behind money would be unkind. A side job is optional, so no contract needs it. The server finds the place (`JobService.Nearest`) and tells only its owner.
 
 ### Keys
 
@@ -276,7 +288,7 @@ Items and abilities: Z, B, V and H on a keyboard, held to aim and let go to use.
 | Pad | run `CameraController` eyes(): turn the camera by the right stick times `(value - 100) / 100` on top of Roblox's own |
 | Sprint, Sneak | run `GaitController` bind(): with `Toggle`, `hold.Pressed` calls toggle(name) and `hold.Released` does nothing |
 | Invites | done on the server in RoomService. A screen may grey out a guest by `SetInvites == "Nobody"`. |
-| Trails | both: `CollectionService:GetTagged("StyleTrail")`, `trail.Enabled = false` on this client unless it is your own (attribute `Owner`) |
+| Trails | both: `CollectionService:GetTagged("StyleTrail")`, `trail.Enabled = false` on this client unless it is your own (attribute `Owner`). `FlairShow` leaves out footprints and confetti of others |
 
 ## For Thac on the Creator page
 
