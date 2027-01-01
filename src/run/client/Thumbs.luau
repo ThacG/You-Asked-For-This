@@ -5,7 +5,7 @@ local Kit = require(script.Parent:WaitForChild("Kit")) :: any
 local Thumbs = {}
 
 -- Where the thumb buttons go: around Roblox's own jump button, so nothing hides behind anything. SPRINT above it, TORCH above that,
--- SNEAK to its left and DROP over SNEAK.
+-- SNEAK to its left, DROP over SNEAK and POINT over DROP.
 function Thumbs.place(gui: ScreenGui, item: GuiObject, spot: string)
 	Kit.fit(gui, item)
 	local scale = item:FindFirstChildOfClass("UIScale") :: UIScale
@@ -29,6 +29,7 @@ function Thumbs.place(gui: ScreenGui, item: GuiObject, spot: string)
 		local side, up = half + 9 + size / 2, half + 9 + size / 2
 		item.Position = if spot == "Sprint" then UDim2.new(1, -x, 1, -y - up)
 			elseif spot == "Torch" then UDim2.new(1, -x, 1, -y - up - size - 8)
+			elseif spot == "Point" then UDim2.new(1, -x - side, 1, -y - up - size - 8)
 			elseif spot == "Sneak" then UDim2.new(1, -x - side, 1, -y)
 			else UDim2.new(1, -x - side, 1, -y - up)
 	end

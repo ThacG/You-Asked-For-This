@@ -364,11 +364,12 @@ SUITES.wave6 = function() -- the crocodile, Santa and the rats, and the four thi
 	})
 end
 
-for _, group in { "monsters" } do -- the baby to the noob, the trophy to the robot dog, the snow to the meeting
+for _, group in { "monsters", "targets" } do -- the baby to the noob, the trophy to the robot dog, the snow to the meeting
 	SUITES[`wave7-{group}`] = function()
 		return load(`tests/wave7-{group}.luau`)(load(maze), creatures, {
 			Blanks = load(`{RUN}/Blanks.luau`), RunText = load(`{RUN}/RunText.luau`), Fit = load(`{RUN}/Fit.luau`), Contract = load("src/shared/Contract.lua"),
 			Toys = load(`{SERVER}/Toys.luau`), Tricks = load(`{RUN}/Tricks.luau`), Problems = load(`{RUN}/Problems.luau`),
+			Tales = load(`{SERVER}/Tales.luau`), Unfinished = load(`{RUN}/Unfinished.luau`),
 		})
 	end
 end
@@ -1062,6 +1063,9 @@ SUITES["wave4-server"] = function() -- laces and the tornado, with pretend time
 end
 SUITES.halls = function() -- the five tall halls, and the mansion's rule on the pretend server
 	return load("tests/halls.luau")(load(maze), load(`{RUN}/Halls.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Backrooms/Gadgets.luau`), 40, theatre)
+end
+SUITES["wave7-tales"] = function() -- the trophy to the robot dog on the pretend server
+	return load("tests/wave7-tales.luau")(theatre, load(maze))
 end
 SUITES["wave6-server"] = function() -- the lucky block, umbrella and crown and the three problems, with pretend time
 	return load("tests/wave6-server.luau")(theatre)

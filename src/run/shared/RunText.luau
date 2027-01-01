@@ -12,7 +12,7 @@ function RunText.clock(seconds: number): string
 end
 
 -- What things are called on screens and paper, when that is not their id.
-RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light", GiantCrab = "Giant crab" } :: { [string]: string }
+RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light", GiantCrab = "Giant crab", TreasureMap = "Treasure map", RobotDog = "Robot dog" } :: { [string]: string }
 RunText.Other = nil :: { [string]: string }? -- what this one contract calls them instead, from sheet.extra
 function RunText.name(id: string): string
 	return (RunText.Other and RunText.Other[id]) or RunText.Names[id] or id
@@ -227,6 +227,25 @@ RunText.Notices = {
 	Snapped = { "SNAP", "That was not a log.", "danger" },
 	Listed = { "ON THE LIST", "He is checking it twice.", "info" },
 	Nibbled = { "NIBBLED", "Something ran over your shoe.", "info" },
+	BellRung = { "RUN!", "Five flags. The first one is lit.", "warn" },
+	FlagDone = { "NEXT FLAG", "Flag %s is lit. Run.", "good" },
+	RaceLate = { "TOO SLOW", "Ring the bell and try again.", "warn" },
+	RaceRest = { "STILL RINGING", "Give the bell a moment.", "info" },
+	TrophyWon = { "WINNER", "It comes along now. Carry it home.", "good" },
+	TurtleGoes = { "OFF IT GOES", "It knows the way. Keep it calm.", "good" },
+	TurtleHeavy = { "IT WALKS ITSELF", "Nobody lifts a turtle.", "info" },
+	TurtleHides = { "HEAD IN", "Something scared it. Six seconds.", "warn" },
+	TurtleSalad = { "SALAD", "It walks a little faster now.", "good" },
+	MapHeld = { "YOU HAVE THE MAP", "Press OPEN to read it.", "info" },
+	MapAlone = { "STAND STILL", "Then the map shows you the cross.", "info" },
+	MapHelp = { "FOLLOW A DOT", "The dots are your crew. Let one lead you.", "info" },
+	MapLead = { "LEAD THE WAY", "%s sees only the map. Walk ahead.", "info" },
+	ChestUp = { "FOUND IT", "A whole chest. Carry it home.", "good" },
+	DogRuns = { "TOO FAST", "Wait until its battery is flat.", "info" },
+	DogWound = { "WOUND UP", "It is yours until the key stops.", "good" },
+	DogLow = { "KEY RUNS DOWN", "Wind it up again soon.", "warn" },
+	DogStopped = { "OUT OF SPRING", "It stands there. Wind it up.", "warn" },
+	DogBusy = { "ONE AT A TIME", "It is still fetching or resting.", "info" },
 	Hugged = { "GROUP HUG", "It lets go in five seconds.", "warn" },
 	Trampled = { "EXCUSE ME", "The elephant did not look.", "danger" },
 	Tolled = { "NO TICKET", "You owe him two things now.", "danger" },
@@ -530,6 +549,10 @@ RunText.Cat = {
 } :: { [string]: { string } }
 -- Everybody else. Any: for whoever has nothing of their own to say about it. The sounds are the same for all, see PetArt.
 RunText.Pets = {
+	Trophy = { Talk = { "Only for winners.", "Ring the bell." }, Yell = { "AND THEY ARE OFF!" }, Carried = { "WE ARE THE CHAMPIONS!", "WAVE TO THE CROWD!" } },
+	Turtle = { Talk = { "No hurry.", "I know the way." }, Yell = { "OH DEAR." }, Peep = { "...is it gone?" }, Carried = { "NEARLY THERE!", "ONE FOOT. THEN THE OTHER." }, Salad = { "Ooh. Lettuce." } },
+	TreasureMap = { Talk = { "X marks the spot.", "Fold me nicely." }, Yell = { "I AM TEARING!" }, Carried = { "LEFT! NO, YOUR LEFT!", "ARR, PAPERWORK!" } },
+	RobotDog = { Talk = { "BEEP.", "WOOF.EXE" }, Yell = { "ZOOMIES: ON" }, Pant = { "BATTERY: 1 PERCENT" }, Carried = { "GOOD HUMAN." }, Warn = { "BARK! MONSTER NEAR!" }, Low = { "KEY... PLEASE..." }, Fetch = { "FETCHING." } },
 	LuckyBlock = { Talk = { "Something is in here.", "Shake me?" }, Yell = { "NOT YET!" }, Carried = { "SURPRISE SOON!" } },
 	Umbrella = { Talk = { "Looks like rain.", "Open me." }, Yell = { "TOO WINDY!" }, Carried = { "MIND THE DOOR!", "UP WE GO!" } },
 	Star = { Talk = { "Make a wish.", "Twinkle." }, Yell = { "I FELL!" }, Carried = { "I AM SHINING!" } },
@@ -680,6 +703,10 @@ RunText.TargetTips = {
 	Teddy = { "On the floor in the dark it cries.", "In your arms it keeps quiet.", "It takes one hit for you.", "Do not put it down for long." },
 	ToyCar = { "Stand in its way and it turns round.", "Two people at both ends trap it.", "Alone? Put something heavy across.", "It drives you while you hold it." },
 	Train = { "Blow its whistle and it follows you.", "It does not turn corners by itself.", "Stuck on a wall? Whistle from the side.", "Lead it into the capsule." },
+	Trophy = { "Nobody can lift it yet. Ring the bell.", "Touch all five flags in time.", "Split up. One waits at every flag.", "Then it comes along by itself. Almost." },
+	Turtle = { "It walks home by itself. Slowly.", "Keep noise and monsters away from it.", "Food on the floor makes it faster.", "Nobody lifts it. Nobody." },
+	TreasureMap = { "Unfold it and you see only the map.", "The dots on it are your crew. Follow one.", "Alone? Stand still to see the cross.", "Folding it moves the cross a little." },
+	RobotDog = { "Let it run until the battery is flat.", "Wind it up. Two seconds.", "Look at a thing and press POINT.", "It barks before you see a monster." },
 } :: { [string]: { string } }
 RunText.MonsterTips = {
 	Dinosaur = { "Nothing that hunts fits a staff door.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Drop what you carry and run." },

@@ -58,6 +58,17 @@ Tricks.List = {
 	-- reigns: seconds on one head. rest: before a lone wearer may again. bow: how close a small one bows, for bows seconds, once in again
 	-- seconds. wants: how far a big one notices the king.
 	Crown = { trick = "Reign", reigns = 30, rest = 6, bow = 12, bows = 4, again = 14, wants = 90 },
+	-- flags: in one round. least, most: studs on foot between two. apart: no two closer than this. pace: how fast somebody has to run.
+	-- start, grace: seconds on top, once and for every flag. touch: how close counts. rest: until the bell works again. shines: the spotlight.
+	Trophy = { trick = "Podium", flags = 5, least = 22, most = 58, apart = 16, pace = 13, start = 4, grace = 2.5, touch = 6, rest = 4, shines = 60, loud = 90 },
+	-- pace: studs a second. scared: how close something loud or something with teeth is. hides: seconds with its head in, brave: seconds
+	-- until it is scared again. salad: how much quicker food makes it, for fast seconds, from eats studs away.
+	Turtle = { trick = "Slow", pace = 3.8, scared = 30, loud = 60, hides = 6, brave = 7, salad = 1.9, fast = 20, eats = 9 },
+	-- least, most: studs on foot from the map to the cross. drift: how far the cross moves when it is folded. still: what counts as standing.
+	TreasureMap = { trick = "Cross", least = 55, most = 130, drift = 10, still = 1.5, digs = 3, near = 9 },
+	-- winds: seconds on one key. low: when it starts to stumble. every: seconds between two things it fetches. barks: how far it smells
+	-- what hunts, bark: seconds between two warnings.
+	RobotDog = { trick = "Key", winds = 75, low = 15, turns = 2, pace = 17, every = 12, barks = 75, bark = 6, longest = 30 },
 } :: { [string]: Trick }
 
 -- Does somebody at x, z stand behind a body that looks along yaw?

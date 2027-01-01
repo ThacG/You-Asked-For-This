@@ -977,6 +977,20 @@ function CreatureService.Noise(kind: string, position: Vector3, loud: number, by
 	end
 end
 
+-- Was there something this loud within so many studs of this spot? after: the last noise that counted, from the last time.
+function CreatureService.Heard(x: number, z: number, near: number, loud: number, after: number): (boolean, number)
+	if not scene then
+		return false, 0
+	end
+	local list, last = Stimuli.heard(scene.noises, x, z, after)
+	for _, noise in list do
+		if noise.loud >= loud and noise.by ~= scene.prey.mind and (noise.x - x) ^ 2 + (noise.z - z) ^ 2 < near ^ 2 then
+			return true, last
+		end
+	end
+	return false, last
+end
+
 -- A place without air. It lasts as long as the scene does.
 function CreatureService.Airless(moon: Moon)
 	if scene then

@@ -128,6 +128,10 @@ return {
 	Unicorn = make({ like = Cat, run = 25, stamina = 9, rest = 3, fear = 1.1, walk = 5, loud = 50, nature = { nap = 0.3, toys = 0.3 }, nerve = function(known: any): number
 		return if known.holds or known.gait == "Sprint" then 1.8 else 0.2 -- it trusts empty hands
 	end }),
+	Trophy = make({ like = Chicken, run = 18, stamina = 5, rest = 4, fear = 0.5, walk = 4, loud = 60 }), -- never runs: see TaleService
+	Turtle = make({ like = Chicken, run = 7, stamina = 9, rest = 4, fear = 0.3, walk = 3, loud = 40, nature = { hide = 0 } }),
+	TreasureMap = make({ like = Chicken, run = 18, stamina = 5, rest = 4, fear = 0.5, walk = 4, loud = 40 }),
+	RobotDog = make({ like = Chicken, run = 27, stamina = 9, rest = 9, fear = 1.1, loud = 70, yell = 100, nature = { hide = 0, dash = true } }), -- until its battery is flat
 	LuckyBlock = make({ like = Chicken, run = 17, stamina = 5, rest = 4, fear = 0.8, walk = 4, loud = 60 }),
 	Umbrella = make({ like = Chicken, run = 18, stamina = 9, rest = 3.2, fear = 0.85, loud = 45, floats = true }),
 	Star = make({ like = Chicken, run = 20, stamina = 5, rest = 3, fear = 1 }), -- in a contract it never flees: it falls and glows

@@ -32,7 +32,7 @@ local function beast(name: string, color: string, look: any)
 		return { { size = V(0.9, legs[1], 0.9), at = V(x, legs[1] / 2, z), color = color } }
 	end
 	Art[name] = {
-		moves = "Cat", pace = look.pace or 0.95, pitch = look.pitch, hop = look.hop, wag = look.wag, awake = look.awake, trail = look.trail, order = order, sounds = look.sounds,
+		moves = "Cat", pace = look.pace or 0.95, pitch = look.pitch, hop = look.hop, shell = look.shell, wag = look.wag, awake = look.awake, trail = look.trail, order = order, sounds = look.sounds,
 		joints = {
 			Body = { at = V(0, 1.5, -0.4) }, Head = { parent = "Body", at = V(0, look.head[1], look.head[2]) }, Lids = { parent = "Head", at = V(0, look.eye[1], look.eye[2]) },
 			Tail = { parent = "Body", at = V(0, look.tail[1], look.tail[2]) }, TailTip = { parent = "Tail", at = V(0, look.tail[3] or 4, look.tail[4] or -2.7) },
@@ -133,5 +133,14 @@ Art.Umbrella.grip = 0.5 -- carried by its handle, not by its skirt
 Art.Umbrella.order = { "Body", "Eyes", "Lids", "WingL", "WingR" } -- its hook is all it stands on
 thing("Star", "FFC933", { 2.5, 0.88 }, { 1.18, 1.85 }, { own = true, pitch = 1.5, trail = "FFF4D3", glow = "FFE9A0" })
 thing("Crown", "F2B630", { 2.16, 1.3 }, { 1.4, 1.85 }, { own = true, pitch = 0.9 })
+
+-- Stand-ins until they have models, see "Wave 7 in detail" in docs/plans/MORE_WORDS.md.
+thing("Trophy", "F2B630", { 2.5, 0.95 }, { 1.2, 2 }, { own = true, pitch = 1 })
+beast("Turtle", "6B8E4E", { eye = { 2.1, 2.5 }, head = { 1.6, 1.5 }, tail = { 1.1, -2 }, without = { "TailTip" }, shell = true, legs = { 0.9, 1.2, 1, 1.2, -1.4 }, pace = 1.3, pitch = 0.6, sounds = voices("ThingMumble", "ThingGasp", "ProblemYawn", "ThingMumble") })
+thing("TreasureMap", "D9C08C", { 2.2, 0.4 }, { 1, 1.7 }, { own = true, pitch = 0.8 })
+thing("Chest", "B5793A", { 2.2, 1 }, { 1.5, 1.6 }, { own = true, pitch = 0.7, trail = "FFC933" }) -- what is under the cross of the map
+beast("RobotDog", "8FD9C0", { eye = { 2.9, 2 }, head = { 2.3, 1 }, tail = { 2.2, -1.5 }, without = { "TailTip" }, legs = { 1.3, 0.7, 0.85, 0.7, -1.1 }, wag = true, awake = 0.6, trail = "8FD9C0", sounds = voices("RobotBeep", "DogBark", "RobotCharge", "RobotBeep") })
+Art.RobotDog.sounds.Warn, Art.RobotDog.sounds.Low, Art.RobotDog.sounds.Fetch = { "DogBark", 1, 140 }, { "DogWhine", 0.8, 90 }, { "RobotBeep", 0.8, 90 }
+Art.Turtle.sounds.Salad = { "SnackCrunch", 0.7, 60 }
 
 return Art

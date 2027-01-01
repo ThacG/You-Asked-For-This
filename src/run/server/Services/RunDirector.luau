@@ -39,6 +39,7 @@ local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local Tally = require(script.Parent.Parent.Tally)
 local TravelService = require(script.Parent.TravelService)
+local TaleService = require(script.Parent.TaleService)
 local TrickService = require(script.Parent.TrickService)
 local Underfoot = require(script.Parent.Parent.Underfoot)
 local Vault = require(ServerScriptService.Common.Vault)
@@ -799,11 +800,13 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 	elseif action == "StoreAll" then
 		StorageService.StoreAll(player, first)
 	elseif action == "Point" then -- at whatever they look at. Nothing comes with it, so there is nothing to believe
-		if not TrickService.Point(player) then
+		if not TaleService.Point(player) then
 			CreatureService.Point(player)
 		end
 	elseif action == "Spread" then
-		TrickService.Toggle(player)
+		if not TrickService.Toggle(player) then
+			TaleService.Toggle(player)
+		end
 	elseif action == "Drop" then
 		-- What fills both arms first, then what the screen shows in the hand, small things for the task, and a borrowed tool last.
 		StorageService.Select(player, first) -- the screen may be a moment ahead

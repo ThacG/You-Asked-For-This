@@ -161,11 +161,6 @@ function TrickService.Toggle(player: Player): boolean
 	return true
 end
 
--- Somebody points at a thing for the target that belongs to them. True when it was meant for it.
-function TrickService.Point(_: Player): boolean
-	return false
-end
-
 -- An open umbrella stops what falls from above.
 function TrickService.Shades(player: Player, why: string): boolean
 	local now = job

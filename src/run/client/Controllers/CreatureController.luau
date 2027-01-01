@@ -247,6 +247,18 @@ local function add(model: Model)
 		local light = Instance.new("PointLight")
 		light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex(look.glow), 13, 0.7, false, body
 	end
+	local function stage() -- the map is a chest from now on
+		local new = model:GetAttribute("Stage")
+		if type(new) == "string" and CreatureArt.Kinds[new] and animal.kind ~= new and animals[model] == animal then
+			for _, piece in animal.pieces do
+				piece.part:Destroy()
+			end
+			animal.kind = new
+			animal.pieces, animal.art = dress(new, scale)
+		end
+	end
+	model:GetAttributeChangedSignal("Stage"):Connect(stage)
+	stage()
 	model:GetAttributeChangedSignal("Say"):Connect(function()
 		local said = (model:GetAttribute("Say") :: string):match("^%a+") :: string
 		speak(animal, said)
@@ -409,6 +421,7 @@ function poses.Cat(animal: Animal, speed: number): Pose
 	if animal.art.wag then
 		pose.sway, pose.tail = sin(t * 13) * 0.5, 0.1
 	end
+	pose.shell = 0
 	if animal.art.hop and speed > 1 then
 		pose.walk, pose.bound, pose.lift, pose.lean = 0, 0.6, math.max(0, sin(step)) * (0.25 + speed * 0.02), math.cos(step) * 0.12
 	end
@@ -429,6 +442,9 @@ function poses.Cat(animal: Animal, speed: number): Pose
 		pose.lean, pose.head, pose.lids = 0.16, 0.42 + sin(t * 8) * 0.07, 0.35
 	elseif mode == "Hide" then
 		pose.lift, pose.tuck, pose.head, pose.tail, pose.roll, pose.lids = -0.6, 0.85, 0.15, -1.1, sin(t * 38) * 0.01, -0.5
+		if animal.art.shell then
+			pose.shell = 1
+		end
 	elseif mode == "Tired" then
 		pose.lift, pose.tuck, pose.head, pose.tail, pose.lids = -0.66 + sin(t * 9) * 0.06, 0.8, 0.3 + sin(t * 9) * 0.05, -1.15, 0.45
 	elseif mode == "Carried" then -- every cat owner knows this one
@@ -452,7 +468,7 @@ function turns.Cat(animal: Animal, pose: Pose): { [string]: CFrame }
 	end
 	return {
 		Body = CFrame.new(0, pose.lift, 0) * CFrame.Angles(pose.lean, pose.turn, pose.roll),
-		Head = CFrame.Angles(pose.head - pose.lean * 0.6, pose.look, pose.tilt),
+		Head = CFrame.new(0, 0, -1.7 * (pose.shell or 0)) * CFrame.Angles(pose.head - pose.lean * 0.6, pose.look, pose.tilt), -- shell: right in
 		Lids = CFrame.Angles(pose.lids - (animal.art.awake or 0), 0, 0),
 		Tail = CFrame.Angles(pose.tail, 0, pose.sway),
 		TailTip = CFrame.Angles(pose.tail * 0.35, 0, pose.curl),

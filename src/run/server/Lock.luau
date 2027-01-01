@@ -10,7 +10,7 @@ Lock.Order = { "Keycards", "Generators", "Code", "Weight", "Bait" }
 local wild = { Beach = true, Desert = true, Forest = true, Graveyard = true, Farm = true, Castle = true, Arctic = true, Circus = true, Candyland = true, Volcano = true, Underwater = true, Moon = true } :: { [string]: boolean }
 
 -- What moves in a way of its own, such as the ball, the train and the toy car, cannot wait in a crate.
-local LOOSE = { Ball = true, Follow = true, Race = true, Trust = true, Shell = true, Falls = true } :: { [string]: boolean }
+local LOOSE = { Ball = true, Follow = true, Race = true, Trust = true, Shell = true, Falls = true, Podium = true, Slow = true, Cross = true, Key = true } :: { [string]: boolean }
 function Lock.fits(target: string): boolean
 	local row = Tricks.List[target]
 	return not (row and LOOSE[row.trick])
