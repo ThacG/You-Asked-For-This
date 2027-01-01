@@ -85,6 +85,7 @@ Nerve.List = {
 	HauntedHouse = row(90, "Furniture", "Trap", "Front door key", 161, "Still warm. The door is somewhere else now.", "Come in, I insist."),
 	Colossus = row(110, "Crackers", "Glove", "Pocket hill", 162, "Water twice a week. It hums.", "I was furniture a minute ago."),
 	Flytrap = row(95, "Slip", "Fire", "Toothbrush for plants", 163, "The instructions were eaten.", "You look well watered."),
+	Hydra = row(115, "Crackers", "Slip", "Five-way name tag", 164, "Every head signed it. Over each other.", "We did not laugh. Well, one of us."),
 	Noob = row(40, "Horn", "Crackers", "First day badge", 158, "The name is spelled wrong twice.", "Was that the right button?"),
 	Doppelganger = row(68, "Flash", "Slip", "Badge with your photo", 136, "Nobody at the front desk noticed.", "I was about to do that myself."),
 } :: { [string]: typeof(row(0, "", "", "", 0, "", "")) }

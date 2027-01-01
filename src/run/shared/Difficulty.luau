@@ -30,6 +30,7 @@ Difficulty.List = {
 		Statue = 7, Werewolf = 7, Wizard = 7, Yeti = 7, Tornado = 7,
 		Ninja = 8, Dragon = 8, Devil = 8,
 		HauntedHouse = 8, Colossus = 8, Flytrap = 8,
+		Hydra = 9,
 		Sandworm = 9, Cyclops = 9,
 		Kaiju = 10,
 	},

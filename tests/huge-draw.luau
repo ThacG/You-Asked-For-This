@@ -60,6 +60,12 @@ local ALL = {
 			press(it, "Close", one)
 		end
 	end },
+	Hydra = { open = "Quarrel Roam Sulk", halls = "Away Lean Sulk Visit", lure = function(it, one, tick)
+		if tick > 300 then -- stands there until two of them want it
+			local side = it.mind.side
+			it.at(one, if side then side.x - side.outX * 16 else it.mind.x, if side then side.z - side.outZ * 16 else math.max(30, it.mind.z - 24))
+		end
+	end },
 } :: { [string]: { open: string, halls: string, lure: (any, any, number) -> () } }
 return function(T: any)
 	for id, row in ALL do

@@ -74,6 +74,7 @@ Jobs.Snacks = {
 	HauntedHouse = "Gingerbread roof tile",
 	Colossus = "Gravel muesli",
 	Flytrap = "Bottled flies",
+	Hydra = "One very long hot dog",
 } :: { [string]: string }
 -- The job is what the crew does anyway, or too close to it.
 Jobs.Same = { Evidence = "Photo", Intern = "Escort", Feeding = "Feed", Fragile = "Deliver", Inventory = "Collect" } :: { [string]: string }

@@ -372,7 +372,7 @@ function Flytrap.step(mind: Mind, world: Common.World)
 			mind.snapAt = now + Flytrap.Chew / Common.pace(world)
 			local x, z = prey.x + prey.vx * 0.4, prey.z + prey.vz * 0.4
 			if Common.clear(x, z, 7.5) then
-				table.insert(mind.strikes, { kind = "Snap", x = x, z = z, radius = 7, lands = now + 1.7, hurts = Flytrap.Hurts.Snap, why = "Snapped" })
+				table.insert(mind.strikes, { kind = "Snap", x = x, z = z, radius = 7, lands = now + 1.7, hurts = Flytrap.Hurts.Snap, why = "Chomped" })
 			end
 		end
 	end

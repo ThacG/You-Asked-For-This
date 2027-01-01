@@ -1,7 +1,7 @@
 --!strict
 -- Whoever came after the first three huge ones, on the pretend server: what is done with a prompt or a jump, who may do it, whoever is
 -- held comes back, somebody leaves in the middle, the red pen takes it away, and the next contract starts clean.
-local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap" }
+local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra" }
 return function(T: any)
 	local check, clean, stage = T.check, T.clean, T.stage
 	local function prompt(it: any, name: string): any
@@ -224,6 +224,53 @@ return function(T: any)
 			holds = holds or vine.holds ~= nil
 		end
 		check(name .. ": it holds nobody who left", not holds)
+		it.Giant.Unload()
+		gone(it, name)
+		finish(it, name)
+	end
+
+	for _, place in { "Desert", "Backrooms" } do -- the hydra
+		local it = stage("Hydra", place)
+		local name = "hydra " .. place
+		local one, two = it.join(1, "One", it.V.new(0, 3, 24)), it.join(2, "Two", it.V.new(4, 3, 24))
+		it.begin()
+		it.state:SetAttribute("EndsAt", 9000)
+		it.step(12)
+		local function beside(player: any)
+			local side = it.mind.side
+			it.at(player, if side then side.x - side.outX * 14 else it.mind.x + 4, if side then side.z - side.outZ * 14 else math.max(30, it.mind.z - 26))
+		end
+		local pairs_ = 0
+		check(`{name}: standing still makes two of them quarrel, {it.mind.mode}`, until_(it, 60, function()
+			return it.mind.total >= 1
+		end, function()
+			beside(one)
+		end))
+		it.step(0.2)
+		for i = 1, 5 do
+			local with = it.mind.heads[i].with
+			pairs_ += if with then 1 else 0
+			check(`{name}: the screens know who is tied to whom, {i}`, T.part(it):GetAttribute("Knot" .. i) == with)
+		end
+		check(name .. ": one knot", pairs_ == 2)
+		check(name .. ": they are told", it.told[one].HydraComes and (it.told[one].HydraKnot or it.mind.mode == "Sulk"))
+		check(name .. ": nobody else is hurt", not it.hurt[two])
+		check(name .. ": in the end it sulks", until_(it, 120, function()
+			return it.mind.mode == "Sulk"
+		end, function()
+			beside(one)
+		end))
+		it.step(0.3)
+		check(`{name}: loot and a trophy, {#it.spawned}`, #it.spawned == 4 and it.told[one].HydraSulks)
+		check(name .. ": it hurts", (it.hurt[one] or 0) > 0 and not it.Huge.Holds(one))
+		local hurt = it.hurt[one] or 0
+		it.step(20, function()
+			beside(one)
+		end)
+		check(name .. ": while it sulks one may stand beside it", it.hurt[one] - hurt <= 60 and it.mind.mode == "Sulk")
+		it.here.quit(one)
+		it.step(20)
+		check(`{name}: and it goes on, {it.mind.mode}`, it.mind.mode ~= "Sulk")
 		it.Giant.Unload()
 		gone(it, name)
 		finish(it, name)
