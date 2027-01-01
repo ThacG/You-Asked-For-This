@@ -36,4 +36,5 @@ All sounds are made with ElevenLabs or by our own scripts, except that these als
 | [Water splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) | Peludo | SandDig |
 | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) | TinyWorlds | TurtleStep |
 | [Red Library, Impacts](https://archive.org/details/Red_Library_Impacts): R28-56 Sand Bags Dropped onto Wood Floor | Red Library on archive.org | TurtleStep |
+| [Designer's Choice, Objects](https://archive.org/details/Designers-Choice-Collection-Objects): Book, Page, Turn 03 | Nicholas A. Judy | UiHover1 |
 | [Red Library, Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1): R10-12 Heavy Leather and Wood Foley | Red Library on archive.org | TurtleStep |
