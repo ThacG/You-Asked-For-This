@@ -1,66 +1,51 @@
 --!strict
-local Input = game:GetService("UserInputService")
-local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
-local State = require(script.Parent.Parent:WaitForChild("State"))
+-- The receipt while the crew votes: what this stop brought. It hangs where the small print hung before, and names only what brought money.
+local Client = script.Parent.Parent
+local Hardware = require(Client:WaitForChild("Hardware"))
+local Kit = require(Client:WaitForChild("Kit"))
+local State = require(Client:WaitForChild("State"))
+local Ui = require(Client:WaitForChild("Ui"))
 local Text = require(game:GetService("ReplicatedStorage").Run:WaitForChild("RunText"))
 local Report = {}
-local open = false
-local page: Frame
-local tab: TextButton
-local rows: { TextLabel } = {}
-local labels = { "Target and bonus", "Loot", "Side jobs", "Trophies", "Treasure", "CREW TOTAL" }
-local keys = { "Target", "Loot", "Jobs", "Trophies", "Treasure" }
-
-function Report.Draw()
-	local report, phase = State.list("DepthReport"), State.get("Phase")
-	local show = report ~= nil and (phase == "Vote" or phase == "Ended")
-	if not show then
-		open = false
-	end
-	local base = tab.Parent :: Frame
-	base.Visible = show
-	page.Visible = show and open
-	tab.Text = if open then "CLOSE  ◀" else "REPORT  ◀"
-	if not page.Visible then
-		return
-	end
-	local sum = 0
-	for i, k in keys do
-		rows[i].Text = Text.money(report[k])
-		sum += report[k]
-	end
-	rows[6].Text = Text.money(sum)
-end
+local WIDE, ROW = 196, 24
+local ROWS = { { "Target", "Contract" }, { "Jobs", "Side jobs" }, { "Loot", "Loot aboard" }, { "Treasure", "Treasure" }, { "Trophies", "Trophies" } }
 
 -- The HUD calls this once its screen is there. Not Start, because the loader calls that by itself.
 function Report.Attach(gui: ScreenGui)
-	local screen = Kit.gui("ContractReport", 7)
-	local function toggle()
-		open = not open
-		Report.Draw()
-	end
-	tab = Kit.button(screen, "REPORT", 0, 0, 128, 48, Kit.YELLOW, Kit.CHARCOAL, 16, toggle)
-	local base = tab.Parent :: Frame
-	base.AnchorPoint, base.Position = Vector2.new(1, 0), UDim2.new(1, -8, 0, 8)
-	page = Instance.new("Frame")
-	page.Name, page.BackgroundTransparency, page.Size = "Receipt", 1, UDim2.fromOffset(360, 274)
-	page.Position, page.AnchorPoint, page.Parent = UDim2.fromScale(0.5, 0.5), Vector2.new(0.5, 0.5), screen
-	Kit.fit(screen, page)
-	Kit.plate(page, 0, 0, 360, 274, Kit.IVORY)
-	Kit.text(page, "CONTRACT RECEIPT", 18, 10, 310, 32, 24, Kit.CHARCOAL)
-	for i, label in labels do
-		Kit.text(page, label, 18, 26 + i * 29, 228, 26, 17, Kit.CHARCOAL)
-		rows[i] = Kit.text(page, "", 244, 26 + i * 29, 96, 26, 18, Kit.CHARCOAL, Enum.TextXAlignment.Right)
-	end
-	Kit.text(page, "This stop only • before the crew splits pay", 18, 232, 328, 24, 14, Kit.SLATE, nil, Kit.BOLD)
-	State.on({ "Phase", "DepthReport" }, Report.Draw)
-	Input.InputBegan:Connect(function(key, used)
-		if not used and base.Visible and (key.KeyCode == Enum.KeyCode.DPadLeft or key.KeyCode == Enum.KeyCode.J) then
-			toggle()
+	local sheet: Frame? = nil
+	State.on({ "Phase", "DepthReport" }, function()
+		if sheet then
+			sheet:Destroy()
+			sheet = nil
 		end
-	end)
-	gui.Destroying:Once(function()
-		screen:Destroy()
+		local report = State.list("DepthReport")
+		if not report or State.get("Phase") ~= "Vote" then
+			return
+		end
+		local lines, sum = {}, 0
+		for i, row in ROWS do
+			local money = report[row[1]] or 0
+			sum += money
+			if i == 1 or money > 0 then
+				table.insert(lines, { row[2], money })
+			end
+		end
+		local high = 34 + ROW * #lines + 30
+		local all = Ui.make("Frame", { Name = "Receipt", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 72), Size = UDim2.fromOffset(WIDE, high), BackgroundTransparency = 1 }, gui)
+		sheet = all
+		local paper = Hardware.paper(all, 0, 0, WIDE, high, 12)
+		Hardware.clip(all, WIDE * 0.68, 6, 36)
+		local function put(name: string, money: number, y: number, size: number, color: Color3)
+			Kit.text(paper, name, 11, y, WIDE - 86, ROW, 14, color, nil, Kit.BOLD).ZIndex = 5
+			Kit.text(paper, Text.money(money), WIDE - 90, y, 80, ROW, size, color, Enum.TextXAlignment.Right, Kit.BOLD).ZIndex = 5
+		end
+		Kit.text(paper, "RECEIPT", 11, 9, 110, 18, 13, Kit.SLATE, nil, Kit.BOLD).ZIndex = 5
+		for i, line in lines do
+			put(line[1], line[2], 28 + (i - 1) * ROW, 14, Hardware.INK)
+		end
+		local y = 31 + #lines * ROW
+		Kit.box(paper, 11, y, WIDE - 22, 2, Hardware.INK).ZIndex = 5
+		put("This stop", sum, y + 4, 17, Hardware.INK)
 	end)
 end
 return Report

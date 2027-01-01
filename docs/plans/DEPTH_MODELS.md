@@ -13,8 +13,9 @@ What the code has to know:
 
 - A model in one part is a MeshPart. One with glass, ice or lamps is a Model with parts called Body, Glass, Ice or Glow_colour.
 - TargetCrate has three lamps: Glow_red with a cross, Glow_yellow with a bar and Glow_mint with a check mark. Red is lit at first. The signs stay visible without light.
-- Shutter is 12 wide and is not stretched by `Pieces.make`, so the code has to fit it to the opening.
-- ToolNet is also the name of the butterfly net in `LootPieces`, which LootArt finds first.
+- `Pieces.light` lights one of these lamps and darkens the others.
+- Shutter is 12 wide. `Pieces.make` stretches it to its doorway and turns it, and makes Vending and Briefing smaller, see `Pieces.Built`. Everything else is asked for in exactly its own size, which tests/depth.luau checks against table.py.
+- The model ToolNet of this pack is the paper jam, which the game calls `ToolJam`, because `ToolNet` is the butterfly net in `LootPieces`. Nothing has to be staged again for that.
 
 Each one is a Model or BasePart under `ReplicatedStorage.DepthPieces`, exactly named below. Every pivot is the bounding-box centre. Dimensions are X × Y × Z in studs. The runtime supplies the root, welds, prompts and collision. Author a rigid assembly without scripts or constraints. The shutter is the only blocking root. All colours need a readable silhouette or symbol as well.
 

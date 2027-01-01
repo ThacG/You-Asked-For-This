@@ -26,7 +26,7 @@ return function(run: any, server: any, shop: any, maze: any)
 		local wall, floor = T.gate(layout, plan, pool.spots[1])
 		if wall then
 			gates += 1
-			assert(wall.x ^ 2 + wall.z ^ 2 > layout.Safe ^ 2)
+			assert(wall.x ^ 2 + wall.z ^ 2 > layout.Safe ^ 2 and math.max(wall.w, wall.d) <= T.Widest and math.min(wall.w, wall.d) == 1)
 			local reach = G.search(floor, { x = 0, z = 0 }, math.huge)
 			for _, p in pool.spots do
 				local id = G.nearest(floor, p.x, p.z)

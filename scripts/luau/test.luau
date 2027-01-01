@@ -510,8 +510,8 @@ local function theatre(studio: boolean): any
 		end
 		return item
 	end
-	local KINDS = { Part = { "BasePart", "PVInstance" }, Seat = { "BasePart", "PVInstance" }, Model = { "PVInstance" } } :: { [string]: { string } }
-	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$" }
+	local KINDS = { Part = { "BasePart", "PVInstance" }, Seat = { "BasePart", "PVInstance" }, Model = { "PVInstance" }, PointLight = { "Light" }, SurfaceLight = { "Light" } } :: { [string]: { string } }
+	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$" }
 	local methods, meta = {}, {}
 	local function raw(item: any): any
 		return rawget(item, "_")
@@ -556,6 +556,11 @@ local function theatre(studio: boolean): any
 	end
 	local function make(class: string, name: string?, parent: any?): any
 		local item: any = setmetatable({ _ = { values = { ClassName = class, Name = name or class }, children = {}, attributes = {}, signals = {}, watch = {}, tags = {} } }, meta)
+		if class == "Part" or class == "Seat" then -- as in Roblox, a new one lies in the middle of everything
+			raw(item).values.CFrame, raw(item).values.Position = roblox.CFrame.new(), roblox.Vector3.zero
+		elseif class == "ProximityPrompt" then
+			raw(item).values.Enabled = true
+		end
 		item.Parent = parent
 		return item
 	end
@@ -635,6 +640,16 @@ local function theatre(studio: boolean): any
 			table.move(one:GetDescendants(), 1, #one:GetDescendants(), #list + 1, list)
 		end
 		return list
+	end
+	function methods:IsDescendantOf(other: any): boolean
+		local above = self.Parent
+		while above and above ~= other do
+			above = above.Parent
+		end
+		return above ~= nil
+	end
+	function methods:GetState(): any -- of a humanoid: always on its feet
+		return roblox.Enum.HumanoidStateType.Running
 	end
 	function methods:AddTag(tag: string)
 		raw(self).tags[tag] = true
@@ -797,7 +812,7 @@ local function theatre(studio: boolean): any
 				end
 			end,
 		}),
-		Players = players, ReplicatedStorage = replicated, ServerScriptService = here.scripts, MarketplaceService = make("MarketplaceService"), TeleportService = make("TeleportService"), AssetService = make("AssetService"), GuiService = make("GuiService"), UserInputService = make("UserInputService"),
+		Players = players, ServerStorage = make("ServerStorage"), ReplicatedStorage = replicated, ServerScriptService = here.scripts, MarketplaceService = make("MarketplaceService"), TeleportService = make("TeleportService"), AssetService = make("AssetService"), GuiService = make("GuiService"), UserInputService = make("UserInputService"),
 		RunService = {
 			Heartbeat = signal(),
 			IsStudio = function()
@@ -1089,6 +1104,16 @@ later("storm", function(test) -- the tornado: its rules on real maps, and what i
 	}, function(place: string): any
 		return if Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
 	end, theatre)
+end)
+later("depth", function(test) -- side jobs, tools against trouble, locks and trouble on the real maps of every place, with four pretend players
+	local Lands = load(`{SERVER}/Open/Lands.luau`)
+	return test({
+		theatre = theatre, node = node, rows = fs.readFile("scripts/blender/depth/table.py"), Places = load(`{RUN}/Places.luau`), Workload = load(`{RUN}/Workload.luau`), Nerve = load(`{RUN}/Nerve.luau`),
+		Tools = load(`{RUN}/Tools.luau`), RunConfig = load(`{RUN}/RunConfig.luau`), Fit = load(`{RUN}/Fit.luau`), Grid = load(`{SERVER}/Creatures/Grid.luau`), Desk = load(`{SERVER}/Desk.luau`),
+		layout = function(place: string): any
+			return if place == "Supermarket" then load(layout) elseif Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
+		end,
+	})
 end)
 later("difficulty", function(test)
 	return test(node(RUN), node(SERVER))

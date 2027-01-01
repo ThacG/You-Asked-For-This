@@ -1,6 +1,7 @@
 --!strict
 local Run = game:GetService("ReplicatedStorage").Run
 local Config = require(Run.RunConfig)
+local Pieces = require(Run.DepthPieces)
 local Lock = require(script.Parent.Parent.Lock)
 local Print = require(script.Parent.Parent.SmallPrint)
 local Body = require(script.Parent.Parent.Body)
@@ -20,8 +21,11 @@ function Service.Plan(context: any)
 	if not context then
 		return
 	end
-	local sheet = context.sheet
-	local kind = Lock.choose(sheet.seed, sheet.spec.location, sheet.spec.target, sheet.monster and sheet.monster.form == "Outside", World.dev("Lock"))
+	local sheet, wish = context.sheet, World.dev("Lock")
+	if sheet.task ~= "Catch" or not (wish or context.load.lock) or not Lock.fits(sheet.spec.target) then
+		return
+	end
+	local kind = Lock.choose(sheet.seed, sheet.spec.location, sheet.spec.target, sheet.monster and sheet.monster.form == "Outside", wish)
 	if not kind then
 		return
 	end
@@ -40,7 +44,7 @@ end
 local function update()
 	local s = ctx.lock
 	local part = ctx.crate
-	part.Color = Color3.fromHex(if s.open then "65F5BE" elseif s.have > 0 then "FFCA38" else "FF4949")
+	Pieces.light(part, if s.open then "mint" elseif s.have > 0 then "yellow" else "red")
 	part:SetAttribute("DepthLabel", if s.open then "OPEN" elseif s.kind == "Bait" then "Lay bait" else "Target • " .. s.kind)
 	if not s.open then
 		State.SetTable("Lock", { kind = s.kind, have = s.have, need = s.need })
@@ -48,7 +52,11 @@ local function update()
 	end
 	State.Set("Lock", nil)
 	for _, obj in ctx.lockObjects do
-		obj:Destroy()
+		if obj.Name == "Generator" and obj.Parent then
+			World.done(obj) -- it runs on, in its place
+		else
+			obj:Destroy()
+		end
 	end
 	for i, id in ctx.deposits do
 		local p = s.parts[(i - 1) % #s.parts + 1]
@@ -96,7 +104,7 @@ function Service.Build(bird: Model, prompt: ProximityPrompt, release: () -> ())
 			Creatures.Noise("Clatter", crate.Position, 100)
 		end, s.parts)
 	elseif s.kind == "Weight" then
-		local scale = objective("Scale", crate.CFrame * CFrame.new(0, -2, 3), Vector3.new(3, 1, 2), "Scale")
+		local scale = objective("Scale", crate.CFrame * CFrame.new(0, -2, 3.75), Vector3.new(3, 1, 2), "Scale")
 		World.prompt(ctx, scale, "Loan loot", "Weigh", 0.4, function(p)
 			local item = Storage.Held(p)
 			if not item or item.owner ~= p.UserId or item.value <= 0 or s.used[item.id] or ctx.old[item.id] then
@@ -126,8 +134,10 @@ function Service.Build(bird: Model, prompt: ProximityPrompt, release: () -> ())
 				if Lock.add(s, i) then
 					if generator then
 						Creatures.Noise("Clatter", part.Position, 155)
+						World.done(part, "mint")
+					else
+						part:Destroy()
 					end
-					part:Destroy()
 					update()
 				end
 			end)

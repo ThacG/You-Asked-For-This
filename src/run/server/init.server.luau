@@ -5,5 +5,6 @@ if not game:GetService("RunService"):IsStudio() then -- places that have not pas
 	local unfinished = require(run:WaitForChild("Unfinished")) :: any
 	;(require(run:WaitForChild("Blanks")) :: any).hold(unfinished)
 	;(require(run:WaitForChild("Objectives")) :: any).hold(unfinished.Objective or {})
+	;(require(run:WaitForChild("Fit")) :: any).hold(unfinished.Monster or {})
 end
 Loader.run(script.Services)

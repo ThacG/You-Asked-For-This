@@ -211,11 +211,18 @@ end
 
 -- Who else comes along, deeper down. Only what fits as it is, nobody twice, and no packs: one of those is enough for anybody.
 Fit.Packs = { Zombie = true, Skeleton = true, Bees = true, Rat = true } :: { [string]: boolean }
+local held: { [string]: boolean } = {}
+function Fit.hold(ids: { string }) -- the live game leaves out monsters that are not ready, see Unfinished
+	for _, id in ids do
+		held[id] = true
+	end
+end
+
 function Fit.company(place: string, monster: string, count: number, seed: number, rows: Rows?): { string }
 	local all = rows or Fit.Rows
 	local pool, list, random = {}, {}, Random.new(seed * 13 + 5)
 	for _, id in if count > 0 then sorted(all.Monsters) else {} do
-		if id ~= monster and not Fit.Packs[id] and Fit.size(all.Places[place], all.Monsters[id]) == "Whole" then
+		if id ~= monster and not Fit.Packs[id] and not held[id] and Fit.size(all.Places[place], all.Monsters[id]) == "Whole" then
 			table.insert(pool, id)
 		end
 	end

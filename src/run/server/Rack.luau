@@ -18,7 +18,7 @@ end
 function Rack.grow(rack: Rack, crew: number): boolean
 	local name, more = rack.name, false
 	while name and #rack.units < Tools.many(name, crew) do
-		table.insert(rack.units, { id = #rack.units + 1, place = "Rack", by = nil, at = nil, back = nil, tool = Tools.new(name, true), on = false })
+		table.insert(rack.units, { id = #rack.units + 1, place = "Rack", by = nil, at = nil, back = nil, tool = Tools.new(name), on = false })
 		more = true
 	end
 	return more

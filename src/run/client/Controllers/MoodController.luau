@@ -264,7 +264,7 @@ end
 local function drawLamps(now: number, beasts: { Beast })
 	local calm = Ui.calm()
 	for _, lamp in lamps do
-		local dead = lamp.state == "Dead" or (dark and lamp.state ~= "Exit") -- the way home keeps its light
+		local dead = lamp.state == "Dead" or lamp.part:GetAttribute("Out") or (dark and lamp.state ~= "Exit") -- the way home keeps its light
 		local level = if dead or now > lamp.diesAt then 0 else 1
 		if now > lamp.diesAt and not lamp.popped then
 			lamp.popped = true

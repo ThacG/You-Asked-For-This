@@ -263,13 +263,13 @@ end
 
 -- How many things for the task fit into somebody's arms.
 function Rules.room(s: State, who: any): number
-	local tool = s.kit[who] and Tools.row(s.kit[who], true)
+	local tool = s.kit[who] and Tools.List[s.kit[who]]
 	return (s.row.room or 1) + (if tool and tool.room and not s.row.big then tool.room else 0)
 end
 
 -- How long somebody has to hold E there.
 function Rules.hold(s: State, who: any, post: Post): number
-	local tool = s.kit[who] and Tools.row(s.kit[who], true)
+	local tool = s.kit[who] and Tools.List[s.kit[who]]
 	return post.hold * (if tool and tool.quick and tool.on == post.kind and not post.needs then tool.quick else 1)
 end
 

@@ -432,7 +432,7 @@ local function drawCarry(phase: string)
 	local loose = now ~= nil and phase == "Contract" and not (me and me.aboard)
 	local key = if keys == Enum.PreferredInput.KeyboardAndMouse then `   G drops it, {slotNow} puts it away` elseif keys == Enum.PreferredInput.Gamepad then "   ▼ drops it" else "   Tap it to put it away"
 	local kit, out = ToolController.Kit() -- borrowed from the rack. It is in the hand when no pocket is in use
-	local tool = if out and kit then Tools.row(kit, true) else nil
+	local tool = if out and kit then Tools.List[kit] else nil
 	held.Visible = (now ~= nil or tool ~= nil) and not both.Visible and phase == "Contract"
 	held.Text = if now then Mutations.rich(RunConfig.Loot[now.kind].name, now.kind, now.m) .. (if loose then key else "") elseif tool then tool.name .. ": " .. string.lower(tool.tip or "") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then "   G puts it down" else "") else ""
 	bothName.Text = if burden then RunText.name(burden) else ""

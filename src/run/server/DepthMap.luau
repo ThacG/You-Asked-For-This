@@ -54,13 +54,57 @@ function DepthMap.new(layout: any, plan: any, loot: { Vector3 }, seed: number)
 		end
 	end
 	Random.new(seed + 812):Shuffle(spots)
-	return { spots = spots, free = table.clone(spots), floor = floor, used = {} :: { [number]: number }, safe = safe }
+	return { spots = spots, free = table.clone(spots), floor = floor, used = {} :: { [number]: number }, taken = {} :: { any }, safe = safe }
 end
 
-function DepthMap.take(s: any, far: boolean?): any
+-- The nearest wall or shelf of a place: which way to go, and how far the floor is free that way.
+local LEAN = 16 -- no thing is pushed further than this to stand against something
+local function wall(s: any, p: any): (number, number, number?)
+	local floor = s.floor
+	local bx, bz, best = 0, 1, nil :: number? -- out in the open it looks back to the capsule
+	for _, way in if floor then { { 0, -1 }, { 1, 0 }, { 0, 1 }, { -1, 0 } } else {} do
+		local dx, dz = way[1], way[2]
+		for step = 1, LEAN / floor.step do
+			local x, z = p.x + dx * floor.step * step, p.z + dz * floor.step * step
+			if Grid.solid(floor, x, z) then
+				-- It has to be flat on both sides, or the thing would stand at a corner or beside a door.
+				if Grid.solid(floor, x + dz * 2, z + dx * 2) and Grid.solid(floor, x - dz * 2, z - dx * 2) and (not best or step * floor.step < best) then
+					bx, bz, best = dx, dz, step * floor.step
+				end
+				break
+			end
+		end
+	end
+	return bx, bz, best
+end
+
+-- Turns a place away from the nearest wall. deep: how deep the thing is that will stand with its back against that wall, nil for what stands free.
+local function settle(s: any, p: any, deep: number?)
+	local dx, dz, room = wall(s, p)
+	p.turn = math.atan2(dx, -dz) -- the front of every model looks along Z, and the map is mirrored in X
+	if not deep or not room then
+		return
+	end
+	local go = math.max(0, room - 1 - deep / 2)
+	local x, z = p.x + dx * go, p.z + dz * go
+	for _, other in s.taken do
+		if other ~= p and (other.x - x) ^ 2 + (other.z - z) ^ 2 < 25 then
+			return
+		end
+	end
+	if x ^ 2 + z ^ 2 >= (s.safe + 4) ^ 2 then
+		p.x, p.z = x, z
+	end
+end
+
+-- deep: for what stands against a wall, see settle.
+function DepthMap.take(s: any, far: boolean?, deep: number?): any
 	local best, score = nil, -math.huge
 	for i, p in s.free do
 		local value = if far then p.walk else -(s.used[p.room] or 0)
+		if deep and value + 0.5 > score and select(3, wall(s, p)) then
+			value += 0.5 -- of two rooms with as little in them, the one where there is something to lean on
+		end
 		if value > score then
 			best, score = i, value
 		end
@@ -70,7 +114,22 @@ function DepthMap.take(s: any, far: boolean?): any
 	end
 	local p = table.remove(s.free, best)
 	s.used[p.room] = (s.used[p.room] or 0) + 1
+	settle(s, p, deep)
+	table.insert(s.taken, p)
 	return p
+end
+
+-- Nothing new within so many studs of these.
+function DepthMap.avoid(s: any, taken: { any }, gap: number)
+	table.move(taken, 1, #taken, #s.taken + 1, s.taken)
+	for i = #s.free, 1, -1 do
+		for _, other in taken do
+			if (s.free[i].x - other.x) ^ 2 + (s.free[i].z - other.z) ^ 2 < gap * gap then
+				table.remove(s.free, i)
+				break
+			end
+		end
+	end
 end
 
 function DepthMap.near(s: any, x: number, z: number): any

@@ -101,7 +101,7 @@ return function(run: any, common: any): string
 	local general, sum = Index.page("General"), 0
 	eq(#general.entries, 24, "24 general items")
 	eq(#Index.page("Mutations").entries, #Mutations.List, "all mutations")
-	eq(Index.page("Trophies"), nil, "no trophies as long as the tools are off")
+	eq(#Index.page("Trophies").entries > 30, true, "a page for the trophies")
 	for _, page in Index.Pages do
 		sum += #page.entries
 		ok(#page.entries > 0, page.id)

@@ -2,11 +2,19 @@
 local Run = game:GetService("ReplicatedStorage").Run
 local Config = require(Run.RunConfig)
 local Fit = require(Run.Fit)
+local Tricks = require(Run.Tricks)
 local Grid = require(script.Parent.Creatures.Grid)
 local DepthMap = require(script.Parent.DepthMap)
 local Lock = {}
 Lock.Order = { "Keycards", "Generators", "Code", "Weight", "Bait" }
 local wild = { Beach = true, Desert = true, Forest = true, Graveyard = true, Farm = true, Castle = true, Arctic = true, Circus = true, Candyland = true, Volcano = true, Underwater = true, Moon = true } :: { [string]: boolean }
+
+-- What moves in a way of its own, such as the ball, the train and the toy car, cannot wait in a crate.
+local LOOSE = { Ball = true, Follow = true, Race = true, Trust = true, Shell = true, Falls = true } :: { [string]: boolean }
+function Lock.fits(target: string): boolean
+	local row = Tricks.List[target]
+	return not (row and LOOSE[row.trick])
+end
 
 function Lock.choose(seed: number, place: string, target: string, outside: boolean, force: string?): string?
 	if force == "Off" then
@@ -23,11 +31,17 @@ function Lock.choose(seed: number, place: string, target: string, outside: boole
 	return list[Random.new(seed + 301):NextInteger(1, #list)]
 end
 
+-- How deep the things are that stand against a wall.
+Lock.Deep = { Keycards = 1, Generators = 3, Code = 0.5 } :: { [string]: number }
+
 function Lock.new(kind: string, crew: number, sites: any)
 	local count = Config.LockPieces[kind][crew]
 	local s = { kind = kind, need = count, have = 0, open = false, crate = DepthMap.take(sites), parts = {} :: { any }, used = {} :: { [number]: boolean } }
+	if not s.crate then
+		return nil
+	end
 	for _ = 1, count do
-		local p = DepthMap.take(sites)
+		local p = DepthMap.take(sites, false, Lock.Deep[kind])
 		if not p then
 			return nil
 		end
@@ -73,10 +87,12 @@ function Lock.measure(s: any, sites: any): number
 		local path = if sites.floor then Grid.path(sites.floor, at, to) else { to }
 		assert(path, "Disconnected lock")
 		for _, p in path do
-			seconds += math.sqrt((p.x - at.x) ^ 2 + (p.z - at.z) ^ 2) / speed
+			local dx, dz = Grid.between(at, p)
+			seconds += math.sqrt(dx * dx + dz * dz) / speed
 			at = p
 		end
-		seconds += math.sqrt((to.x - at.x) ^ 2 + (to.z - at.z) ^ 2) / speed
+		local dx, dz = Grid.between(at, to)
+		seconds += math.sqrt(dx * dx + dz * dz) / speed
 		at = to
 	end
 	for _, p in s.parts do

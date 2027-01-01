@@ -116,6 +116,12 @@ function Grid.open(floor: Floor, x: number, z: number): boolean
 	return id ~= nil and not floor.blocked[id]
 end
 
+-- Is there a wall, a shelf or a counter right here?
+function Grid.solid(floor: Floor, x: number, z: number): boolean
+	local id = index(floor, x, z)
+	return id ~= nil and floor.low[id] == true
+end
+
 -- The closest point a body can stand on.
 function Grid.nearest(floor: Floor, x: number, z: number): number?
 	local best, near = nil, math.huge

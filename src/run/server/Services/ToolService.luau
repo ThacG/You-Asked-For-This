@@ -13,7 +13,9 @@ local Storage = require(script.Parent.StorageService)
 local World = require(script.Parent.DepthWorld)
 local State = require(script.Parent.StateService)
 local Tally = require(script.Parent.Parent.Tally)
--- The tools of the depths: out of cabinets, into a pocket. Those of the tasks stand on a rack and belong to RackService. Both share the
+local Perks = require(game:GetService("ServerScriptService").Common.Perks)
+local MACHINE = CFrame.new(6.35, 1.6, -6.36) -- under the status board, opposite the rack
+-- The tools against trouble: out of cabinets, into a pocket. Those of the tasks stand on a rack and belong to RackService. Both share the
 -- list, the waiting, the aiming, the remote and the button.
 local Service = {}
 local ctx: any
@@ -44,10 +46,10 @@ function Service.Load(context: any)
 	elseif forced and not table.find(Tools.Order, forced) then
 		forced = nil
 	end
-	local picks = Tools.cabinets(ctx.sheet.seed, forced)
-	ctx.cameras = not (forced and Tools.List[forced] and forced ~= "Camera")
+	local picks = Tools.cabinets(ctx.sheet.seed, ctx.load.cabinets, forced)
+	ctx.cameras = not (forced and Tools.List[forced] and forced ~= "Flash")
 	for i, name in picks do
-		local site = DepthMap.take(ctx.sites)
+		local site = DepthMap.take(ctx.sites, false, 2)
 		if not site then
 			ctx.cameras = false
 			break
@@ -55,18 +57,18 @@ function Service.Load(context: any)
 		local part = World.part(ctx, "ToolCabinet", site, Vector3.new(3, 5, 2), "Tools")
 		local prompt = World.prompt(ctx, part, Tools.List[name].name, "Take", 0.35, function(p)
 			if give(p, picks[i]) then
-				part:Destroy()
+				World.done(part)
 			end
 		end)
 		if i == 1 then
 			ctx.camera = function()
-				picks[1] = "Camera"
-				prompt.ObjectText = Tools.List.Camera.name
+				picks[1] = "Flash"
+				prompt.ObjectText = Tools.List.Flash.name
 				part:SetAttribute("DepthLabel", "Camera")
 			end
 		end
 	end
-	local machine = World.part(ctx, "Vending", Capsule.Origin * CFrame.new(5, 2.5, -3), Vector3.new(3, 5, 2), "Supplies")
+	local machine = World.part(ctx, "Vending", Capsule.Origin * MACHINE, Vector3.new(1.92, 3.2, 1.28), "Supplies")
 	local index = 1
 	local list = if forced and Tools.List[forced] then { forced } else Tools.Order
 	local buy = World.prompt(ctx, machine, "", "Buy", 0.3, function(p)
@@ -88,6 +90,16 @@ function Service.Load(context: any)
 	end, true)
 	cycle.KeyboardKeyCode, cycle.GamepadKeyCode, cycle.UIOffset = Enum.KeyCode.R, Enum.KeyCode.ButtonY, Vector2.new(0, 75)
 	ctx.machine = machine
+end
+
+-- As the doors open: a spare tool from the shop, when there is a pocket free for it.
+function Service.Open()
+	local random = Random.new(ctx.sheet.seed + 97)
+	for _, p in Players:GetPlayers() do
+		if (p:GetAttribute("BagSpareTool") or 0) > 0 and World.Member(p) and Storage.Free(p) and Perks.use(p, "SpareTool") then
+			give(p, Tools.Order[random:NextInteger(1, #Tools.Order)])
+		end
+	end
 end
 
 function Service.Remove(p: Player)
@@ -145,7 +157,7 @@ local function affect(p: Player, name: string, at: Vector3, aim: Vector3): boole
 		if math.abs(pos.Y - at.Y) > 8 or not Tools.aim(name, range, delta.Unit:Dot(aim)) or not clear(at, pos) then
 			continue
 		end
-		if name == "Camera" then
+		if name == "Flash" then
 			if target.model:GetPivot().LookVector:Dot(-delta.Unit) < 0.25 then
 				continue
 			end
@@ -153,13 +165,13 @@ local function affect(p: Player, name: string, at: Vector3, aim: Vector3): boole
 				Service.Photo(p, target)
 			end
 		end
-		if name == "Camera" or name == "Crackers" then
+		if name == "Flash" or name == "Crackers" then
 			Creatures.Apply(target, p, row.source, row.hold, aim)
 		elseif range < near then
 			best, near = target, range
 		end
 	end
-	if name == "Net" or name == "Trap" or name == "Glove" then
+	if name == "Jam" or name == "Trap" or name == "Glove" then
 		for _, other in Players:GetPlayers() do
 			local root = Body.root(other)
 			if
@@ -261,8 +273,10 @@ function Service.Step(now: number)
 	for _, p in Players:GetPlayers() do
 		local item = Storage.Held(p)
 		local tool = item and stock[item.id]
-		p:SetAttribute("ToolReady", if tool then tool.ready else nil)
-		p:SetAttribute("ToolUses", if tool then tool.left else nil)
+		if tool or not p:GetAttribute("Kit") then -- otherwise RackService writes what was borrowed
+			p:SetAttribute("ToolReady", if tool then tool.ready else nil)
+			p:SetAttribute("ToolUses", if tool then tool.left else nil)
+		end
 	end
 	for i = #devices, 1, -1 do
 		local d = devices[i]

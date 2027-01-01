@@ -40,14 +40,14 @@ return function(run: any, server: any, shop: any, maze: any)
 			assert(not T.use(s, i * 10 + 0.1))
 		end
 		assert(T.new(name).left == row.uses)
-		assert(not table.find(T.Order, name) or T.cabinets(83, name)[1] == name)
+		assert(not table.find(T.Order, name) or T.cabinets(83, 1, name)[1] == name)
 		assert(C.Loot["Tool" .. name].value == 0 and C.Loot["Tool" .. name].odds == 0)
 		assert(not T.aim(name, row.reach + 1, 1))
 	end
-	assert(not T.aim("Net", 30, 0.92) and T.aim("Net", 30, 0.995))
+	assert(not T.aim("Jam", 30, 0.92) and T.aim("Jam", 30, 0.995))
 	for seed = 1, 500 do
-		local t = T.cabinets(seed)
-		assert(#t >= 2 and #t <= 3 and t[1] ~= t[2] and t[2] ~= t[3])
+		local t = T.cabinets(seed, seed % 3 + 1)
+		assert(#t == seed % 3 + 1 and t[1] ~= t[2] and (not t[3] or t[2] ~= t[3] and t[1] ~= t[3]))
 		if seed <= 16 then
 			local layout = if seed % 2 == 0 then shop else maze
 			local s = D.new(layout, layout.plan(seed), {}, seed)
@@ -60,9 +60,9 @@ return function(run: any, server: any, shop: any, maze: any)
 	-- The rack: borrowed, put back, lost, and there again
 	local Rack, Photos, Objectives = require(server.Rack), require(run.Photos), require(run.Objectives)
 	for task, name in T.For do
-		local row = T.row(name, true)
+		local row = T.List[name]
 		assert(Objectives.List[task] and row and row.tip and #row.tip <= 32 and #row.name <= 20, task)
-		assert(not table.find(T.Order, name) or T.row(name) ~= row, name)
+		assert(not table.find(T.Order, name), `{name} is both in a cabinet and on the rack`)
 		for crew = 1, 4 do
 			local r = Rack.new(task, crew)
 			assert(#r.units == (if row.pair and crew > 2 then 2 else 1))
@@ -83,22 +83,22 @@ return function(run: any, server: any, shop: any, maze: any)
 		end
 		local late = Rack.new(task, 1)
 		assert(Rack.grow(late, 4) == (row.pair == true) and not Rack.grow(late, 4))
-		assert(T.active(name, true) == (row.source ~= "Room" and row.source ~= "Quick" and row.source ~= "Signal" and row.source ~= "Bonk" and row.source ~= "Glow"))
+		assert(T.active(name) == (row.source ~= "Room" and row.source ~= "Quick" and row.source ~= "Signal" and row.source ~= "Bonk" and row.source ~= "Glow"))
 	end
 	assert(#Rack.new("Swap", 4).units == 0)
 	local horn = Rack.new("Guard", 1)
 	Rack.take(horn, 1, "A")
 	for i = 1, 3 do
-		assert(T.use(horn.units[1].tool, i * 10, true) and not T.use(horn.units[1].tool, i * 10 + 1, true))
+		assert(T.use(horn.units[1].tool, i * 10) and not T.use(horn.units[1].tool, i * 10 + 1))
 	end
 	Rack.leave(horn, "A", false, 40, "floor")
 	Rack.step(horn, 70)
-	assert(not T.use(horn.units[1].tool, 80, true), "a lost horn comes back full")
+	assert(not T.use(horn.units[1].tool, 80), "a lost horn comes back full")
 	local cover = Rack.new("Deliver", 1).units[1]
 	assert(not Rack.run(cover, 5) and cover.tool.left == 25)
 	cover.on = true
 	assert(not Rack.run(cover, 10) and not Rack.run(cover, 14.9) and Rack.run(cover, 1) and not cover.on and cover.tool.left == 0)
-	assert(T.aim("Net", 20, 0.95, true) and not T.aim("Net", 21, 1, true) and not T.aim("Net", 10, 0.5, true))
+	assert(T.aim("Net", 20, 0.95) and not T.aim("Net", 21, 1) and not T.aim("Net", 10, 0.5))
 	local before = 2
 	for far = 0, 100, 5 do
 		local signal = T.signal(far)
@@ -114,5 +114,5 @@ return function(run: any, server: any, shop: any, maze: any)
 		local score = Photos.score(range, range, 40, 4)
 		assert(score >= 0 and score <= 100)
 	end
-	return "Six tools of the depths, twelve on the rack, 500 rolls, 16 connected cabinet layouts"
+	return "Six tools against trouble, twelve on the rack, 500 rolls, 16 connected cabinet layouts"
 end

@@ -493,7 +493,7 @@ local function close(result: string)
 			end
 		end
 	end)
-	Run.settleContract(current, result, forced, clock(), (CarryService.Share(left) + bonus) * (Guard.run("Factor", Depth.Factor) or 1))
+	Run.settleContract(current, result, forced, clock(), CarryService.Share(left) + bonus)
 	if result ~= "wiped" then
 		current.pot = math.max(before, current.pot - (Guard.run("Bill", ContractService.Bill) or 0)) -- the minibar is paid out of this pay, never out of older savings
 		current.pot += Guard.run("Settle", Depth.Settle, current.pot - before) or 0
@@ -527,7 +527,7 @@ local function close(result: string)
 end
 
 -- Builds the map. The crew sits in a shut capsule until it stands, so this never gives up. It is always the place the crew asked for:
--- first exactly as planned, then laid out anew, and from the fourth try on without the extras (problems, company, special task).
+-- first exactly as planned, then laid out anew, and from the fourth try on without the extras (problems, company, special task, side jobs).
 local function build(sheet: any)
 	local try = 0
 	local books = {}
@@ -542,7 +542,7 @@ local function build(sheet: any)
 			task.wait(math.min(try / 10, 2)) -- a new slice of time, in case the server was too slow
 		end
 		if try > 3 then
-			sheet.twists, sheet.company, sheet.task = {}, {}, "Catch"
+			sheet.twists, sheet.company, sheet.task, sheet.bare = {}, {}, "Catch", true
 			sheet.spec = table.clone(sheet.spec)
 			if sheet.extra then -- whatever the Extras wanted does not work here, so it becomes an ordinary contract
 				sheet.extra, sheet.monster, sheet.seconds, sheet.spec.target = nil, nil, RunConfig.ContractTime, "Chicken"

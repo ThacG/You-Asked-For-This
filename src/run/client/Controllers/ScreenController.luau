@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Client = script.Parent.Parent
 local Hardware = require(Client:WaitForChild("Hardware"))
+local Jobs = require(ReplicatedStorage.Run:WaitForChild("Jobs"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Objectives = require(ReplicatedStorage.Run:WaitForChild("Objectives"))
 local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
@@ -41,12 +42,14 @@ local function board(part: BasePart): () -> ()
 		rows[i] = { head = head, words = at[1], value = put(64, at[2], W - 116, at[3], at[4], at[5]) }
 		rows[i].value.TextYAlignment = Enum.TextYAlignment.Top
 	end
+	local small = put(12, 150, W - 64, 25, 10, Kit.SLATE) -- the small print really is small
 	local rule = box(paper, 12, 177, W - 64, 2, Hardware.INK)
 	rule.ZIndex = 5
 	return function()
 		local sheet = State.list("Sheet")
 		local ready = sheet ~= nil and State.get("Phase") ~= "Reveal" -- the paper comes first
-		rule.Visible = ready
+		rule.Visible, small.Text = ready, ""
+		rows[3].value.Size = UDim2.fromOffset(W - 116, 52)
 		for _, row in rows do
 			row.head.Text, row.value.Text = if ready then row.words else "", ""
 		end
@@ -69,6 +72,15 @@ local function board(part: BasePart): () -> ()
 		rows[1].value.Text = RunText.name(sheet.spec.location)
 		rows[2].value.Text = if #monsters > 0 then table.concat(monsters, " + "):upper() else "Nobody. Suspicious."
 		rows[3].value.Text = if #problems > 0 then table.concat(problems, " + ") else "None"
+		local jobs, phase = State.list("SmallPrint"), State.get("Phase")
+		if jobs and #jobs > 0 and (phase == "Travel" or phase == "Contract") then
+			local words = {}
+			for _, job in jobs do
+				table.insert(words, Jobs.List[job.id].title)
+			end
+			small.Text = `Small print: {table.concat(words, ". ")}.`
+			rows[3].value.Size = UDim2.fromOffset(W - 116, 27)
+		end
 		rows[4].value.Text = RunText.money(sheet.pay)
 		rows[5].value.Text = if sheet.extra and sheet.extra.free then "–" else RunText.clock(sheet.seconds)
 	end
@@ -125,7 +137,7 @@ function ScreenController.Start()
 	if now then
 		attach(now)
 	end
-	State.on({ "Phase", "Depth", "Sheet", "Risk", "Pot", "Damage" }, function()
+	State.on({ "Phase", "Depth", "Sheet", "Risk", "Pot", "Damage", "SmallPrint" }, function()
 		for _, draw in draws do
 			draw()
 		end

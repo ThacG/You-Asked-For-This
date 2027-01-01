@@ -37,5 +37,9 @@ return function(run: any, server: any, shop: any, maze: any)
 			end
 		end
 	end
+	for _, target in { "Football", "Train", "ToyCar", "Star", "Unicorn", "NestEgg" } do
+		assert(not L.fits(target), target)
+	end
+	assert(L.fits("Chicken") and L.fits("Duck") and L.fits("Balloon"))
 	return `{routes} solo round trips. Longest {longest}s. Four crew sizes, 1200 rolls.`
 end

@@ -7,6 +7,7 @@ local Run = game:GetService("ReplicatedStorage").Run
 local Config = require(Run.RunConfig)
 local Pieces = require(Run.DepthPieces)
 local State = require(script.Parent.StateService)
+local Workload = require(Run.Workload)
 local Access = require(script.Parent.Parent.DepthAccess)
 local World = {}
 World.Phase = function(): string?
@@ -21,15 +22,24 @@ function World.dev(name: string): string?
 	return if type(value) == "string" then value else nil
 end
 
+-- In Studio the Workspace attribute DevDepth says "Off" or "On". Players never see it without its models.
+function World.on(): boolean
+	local wish = World.dev("Depth")
+	return wish == "On" or wish ~= "Off" and Config.DepthOn and (RunService:IsStudio() or Pieces.model("ToolCabinet") ~= nil)
+end
+
+-- Nothing without a floor plan, as in the first shop, and nothing when a map could not be built otherwise, see RunDirector.
 function World.new(map: any, sheet: any)
-	-- Off for players until its models have passed. In Studio the Workspace attribute DevDepth = "On" shows it.
-	if not (Config.DepthOn or World.dev("Depth") == "On") then
+	if not World.on() or not map.calm or not map.plan or sheet.bare then
 		return nil
 	end
+	local level = Workload.level(sheet.hard, sheet.depth)
 	return {
 		map = map,
 		sheet = sheet,
 		sites = DepthMap.new(map.layout, map.plan, map.loot, sheet.seed),
+		level = level,
+		load = Workload.plan(level, sheet.seed),
 		crew = math.clamp(#Players:GetPlayers(), 1, 4),
 		open = false,
 		live = true,
@@ -46,7 +56,7 @@ end
 
 function World.part(ctx: any, id: string, site: any, size: Vector3, label: string?, hex: string?): BasePart
 	local part = Pieces.make(id, size, Color3.fromHex(hex or "FFCA38"))
-	part:PivotTo(if typeof(site) == "CFrame" then site else ctx.map.place(Vector3.new(site.x, size.Y / 2, site.z)))
+	part:PivotTo(if typeof(site) == "CFrame" then site else ctx.map.place(Vector3.new(site.x, size.Y / 2, site.z)) * CFrame.Angles(0, site.turn or 0, 0))
 	part:SetAttribute("DepthLabel", label)
 	part.Parent = ctx.map.folder
 	table.insert(ctx.parts, part)
@@ -107,6 +117,20 @@ function World.guard(ctx: any, part: BasePart, prompt: ProximityPrompt, act: (Pl
 	end)
 end
 
+-- Done with it: it stays where it stands, but there is nothing more to do there. lamp: the one that is on from now on.
+function World.done(part: BasePart, lamp: string?)
+	if lamp then
+		Pieces.light(part, lamp)
+	end
+	part:SetAttribute("DepthLabel", nil)
+	part:SetAttribute("MainJob", nil)
+	for _, item in part:GetChildren() do
+		if item:IsA("ProximityPrompt") then
+			item:Destroy()
+		end
+	end
+end
+
 function World.prompt(ctx: any, part: BasePart, what: string, action: string, seconds: number, act: (Player) -> (), before: boolean?, quick: ((Player) -> number)?): ProximityPrompt
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.ObjectText, prompt.ActionText, prompt.HoldDuration, prompt.MaxActivationDistance, prompt.RequiresLineOfSight = what, action, seconds, 8, false
@@ -118,7 +142,7 @@ function World.code(ctx: any, part: BasePart, label: string, digits: { number },
 	local jobs = require(game:GetService("ReplicatedStorage").Run.Jobs)
 	local at, signs = 1, {}
 	for i, digit in digits do
-		local site = if sites then sites[i] else DepthMap.take(ctx.sites)
+		local site = if sites then sites[i] else DepthMap.take(ctx.sites, false, 0.5)
 		local sign = World.part(ctx, "CodeSign", site, Vector3.new(2, 3, 0.5), label .. " clue")
 		sign:SetAttribute("MainJob", sites ~= nil)
 		local clue = `{label} • {jobs.Symbols[i]} = {digit}`

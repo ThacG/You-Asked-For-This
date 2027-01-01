@@ -8,6 +8,9 @@ local Controller = {}
 local folded = false
 local Run = game:GetService("ReplicatedStorage"):WaitForChild("Run")
 local RunConfig = require(Run:WaitForChild("RunConfig"))
+local Hardware = require(script.Parent.Parent:WaitForChild("Hardware"))
+local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
+local WIDE, ROW = 196, 24 -- of the small print at the side
 
 local function meter(model: Model)
 	local root = model.PrimaryPart or model:FindFirstChild("Body")
@@ -47,7 +50,10 @@ local function mark(part: Instance)
 	tag.Name, tag.Size, tag.StudsOffset, tag.LightInfluence, tag.MaxDistance = "WorkTag", UDim2.fromOffset(135, 24), Vector3.yAxis * (part.Size.Y / 2 + 1.4), 0, RunConfig.LabelReach.Work
 	local label = Instance.new("TextLabel")
 	label.Size, label.Font, label.TextSize = UDim2.fromScale(1, 1), Enum.Font.GothamBold, 13
-	label.BackgroundColor3, label.TextColor3, label.Parent = Kit.CHARCOAL, Kit.YELLOW, tag
+	label.BackgroundColor3, label.TextColor3, label.Parent = Hardware.INK, Kit.YELLOW, tag
+	label.AutomaticSize, label.AnchorPoint, label.Position, label.Size = Enum.AutomaticSize.X, Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0), UDim2.fromScale(0, 1)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0, 6) }, label)
+	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 9) }, label)
 	local function update()
 		local title = part:GetAttribute("DepthLabel")
 		tag.Enabled = title ~= nil
@@ -63,19 +69,43 @@ local function mark(part: Instance)
 	tag.Parent = part
 end
 
+-- A little plate below the clock with one lamp for every trouble there is. Those that have struck are red.
+local function alarms(gui: ScreenGui, count: number): (Frame, { any })
+	local wide = 86 + count * 24
+	local holder = Ui.make("Frame", { Name = "Trouble", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 98), Size = UDim2.fromOffset(wide, 26), BackgroundTransparency = 1, ZIndex = 0 }, gui)
+	local plate = Hardware.steel(holder, 0, 0, wide, 26, 8, true)
+	Kit.text(plate, "TROUBLE", 11, 0, 66, 26, 13, Kit.IVORY, nil, Kit.BOLD).ZIndex = 4
+	local lamps = {}
+	for i = 1, count do
+		lamps[i] = Hardware.lamp(plate, UDim2.new(0, 72 + i * 24 - 10, 0.5, 0), 18)
+	end
+	return holder, lamps
+end
+
 -- The trouble level below the clock and the small print at the side. The lock and the hints are in the HUD.
 function Controller.Attach(gui: ScreenGui)
-	local info = Kit.text(gui, "", 0, 0, 200, 26, 15, Kit.YELLOW, Enum.TextXAlignment.Center, Kit.BOLD)
-	info.AnchorPoint, info.Position = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 94)
-	info.BackgroundColor3, info.BackgroundTransparency = Kit.CHARCOAL, 0
-	info.Visible = false
-	State.on({ "Trouble", "Phase" }, function()
+	local most, lamps = 0, {} :: { any }
+	local strip: Frame? = nil
+	State.on({ "Trouble", "TroubleMost", "Phase" }, function()
 		local n = State.get("Trouble")
-		info.Visible = n ~= nil and State.get("Phase") == "Contract"
-		if not info.Visible then
-			return
+		local count = if n ~= nil and State.get("Phase") == "Contract" then State.get("TroubleMost") or n else 0
+		if count ~= most then
+			most = count
+			if strip then
+				strip:Destroy()
+			end
+			strip = nil
+			if count > 0 then
+				strip, lamps = alarms(gui, count)
+			end
 		end
-		info.Text = `{string.rep("▲", n)} TROUBLE {n} / 4`
+		for i, lamp in if most > 0 then lamps else {} do
+			if i <= n then
+				lamp.set(Kit.RED, "Bang")
+			else
+				lamp.set(Hardware.STEEL_LIGHT)
+			end
+		end
 	end)
 	State.Notice.OnClientEvent:Connect(function(reason)
 		local at = workspace.CurrentCamera
@@ -88,35 +118,54 @@ function Controller.Attach(gui: ScreenGui)
 			Sfx.at(at.CFrame.Position, "ProblemSwap", 0.55, 35, 0.8)
 		end
 	end)
-	local panel = Instance.new("Frame")
-	panel.Name, panel.AnchorPoint, panel.Position, panel.BackgroundTransparency, panel.Parent = "WorkOrder", Vector2.new(1, 0), UDim2.new(1, -8, 0, 6), 1, gui
-	local lines = {}
+	local panel = Ui.make("Frame", { Name = "WorkOrder", AnchorPoint = Vector2.new(1, 0), Size = UDim2.fromOffset(WIDE, 30), BackgroundTransparency = 1 }, gui)
 	local function toggle()
 		folded = not folded
 		Controller.Draw()
 	end
-	local title = Kit.button(panel, "SMALL PRINT", 0, 0, 202, 48, Kit.YELLOW, Kit.CHARCOAL, 16, toggle)
-	local paper = Kit.plate(panel, 0, 50, 202, 93, Kit.IVORY)
-	for i = 1, 3 do
-		lines[i] = Kit.text(paper, "", 18, 4 + (i - 1) * 28, 172, 24, 13, Kit.CHARCOAL, nil, Kit.BOLD)
-	end
+	local push = Ui.make("TextButton", { Name = "SmallPrint", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", ZIndex = 8 }, panel)
+	push.Activated:Connect(toggle)
+	local sheet: Frame? = nil
 	function Controller.Draw()
 		local phase, jobs = State.get("Phase"), State.list("SmallPrint")
-		panel.Visible = jobs ~= nil and (phase == "Travel" or phase == "Contract")
+		panel.Visible = jobs ~= nil and #jobs > 0 and (phase == "Travel" or phase == "Contract")
+		if sheet then
+			sheet:Destroy()
+			sheet = nil
+		end
 		if not panel.Visible then
 			return
 		end
-		panel.Size = UDim2.fromOffset(202, if folded then 48 else 143)
-		panel.Position = UDim2.new(1, -8, 0, if gui.AbsoluteSize.X < 860 then 74 else 6)
-		paper.Visible = not folded
-		title.Text = if folded then "+ SMALL PRINT" else "− SMALL PRINT"
-		for i, r in jobs do
-			local status = if r.failed then "X" elseif r.have == r.need then "✓" else `{r.have}/{r.need}`
-			lines[i].Text = `{status}  {Jobs.List[r.id].title}`
+		local high = if folded then 30 else 34 + ROW * #jobs
+		panel.Position, panel.Size = UDim2.new(1, -12, 0, 72), UDim2.fromOffset(WIDE, high) -- below the gear
+		sheet = Ui.make("Frame", { Name = "Sheet", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, panel)
+		local paper = Hardware.paper(sheet :: Frame, 0, 0, WIDE, high, 12)
+		Hardware.clip(sheet :: Frame, WIDE * 0.68, 6, 36) -- beside the heading
+		local done = 0
+		for i, job in jobs do
+			local good = not job.failed and job.have == job.need
+			done += if good then 1 else 0
+			if folded then
+				continue
+			end
+			local y = 28 + (i - 1) * ROW
+			local tick = Kit.box(paper, 11, y + 4, 15, 15, Hardware.INK, 3)
+			tick.ZIndex = 4
+			local inner = Kit.box(tick, 1.5, 1.5, 12, 12, if good then Kit.MINT elseif job.failed then Kit.RED else Kit.WHITE, 2)
+			inner.ZIndex = 5
+			if good or job.failed then
+				Hardware.icon(inner, if good then "Tick" else "Cross", UDim2.fromScale(0.5, 0.5), 10, if good then Hardware.INK else Kit.WHITE)
+			end
+			local line = Kit.text(paper, Jobs.List[job.id].title, 33, y, WIDE - 74, ROW, 14, if good or job.failed then Kit.SLATE else Hardware.INK, nil, Kit.BOLD)
+			line.ZIndex = 5
+			if job.need > 1 and not good and not job.failed then
+				Kit.text(paper, `{job.have}/{job.need}`, WIDE - 42, y, 32, ROW, 14, Hardware.INK, Enum.TextXAlignment.Right, Kit.BOLD).ZIndex = 5
+			end
 		end
+		Kit.text(paper, "SMALL PRINT", 11, 9, 110, 18, 13, Kit.SLATE, nil, Kit.BOLD).ZIndex = 5
+		Kit.text(paper, if folded then `{done}/{#jobs} +` else `{done}/{#jobs}`, WIDE - 62, 9, 52, 18, 13, Kit.SLATE, Enum.TextXAlignment.Right, Kit.BOLD).ZIndex = 5
 	end
 	State.on({ "SmallPrint", "Phase" }, Controller.Draw)
-	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(Controller.Draw)
 	Input.InputBegan:Connect(function(key, used)
 		if not used and panel.Visible and (key.KeyCode == Enum.KeyCode.DPadLeft or key.KeyCode == Enum.KeyCode.J) then
 			toggle()

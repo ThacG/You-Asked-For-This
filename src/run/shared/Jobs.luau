@@ -13,6 +13,9 @@ Jobs.List = {
 	Early = { title = "All aboard • 1m left", pay = 3 },
 	Feeding = { title = "Feed the hunter", pay = 4 },
 } :: { [string]: { title: string, pay: number } }
+Jobs.Most = 3 -- lines on the small print
+Jobs.Share = 1 / 30 -- what one point of pay is worth: this much of the contract. So a side job is a tenth of it or a little more.
+-- Jobs.Bonus: for doing all of them, if there are two or more.
 Jobs.Bonus, Jobs.Panic, Jobs.Walk, Jobs.Photo, Jobs.Early = 3, 28, 9, 22, 60
 Jobs.Symbols = { "Star", "Moon", "Sun" }
 Jobs.Snacks = {
@@ -59,6 +62,9 @@ Jobs.Snacks = {
 	Santa = "Mince pie",
 	Rat = "Cheese rind",
 } :: { [string]: string }
+-- The job is what the crew does anyway, or too close to it.
+Jobs.Same = { Evidence = "Photo", Intern = "Escort", Feeding = "Feed", Fragile = "Deliver", Inventory = "Collect" } :: { [string]: string }
+
 function Jobs.count(id: string, crew: number): number
 	if id == "Inventory" then
 		return math.min(5, crew + 2)
