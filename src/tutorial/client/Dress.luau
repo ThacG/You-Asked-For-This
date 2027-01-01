@@ -91,7 +91,7 @@ function Dress.course(origin: Vector3, parent: Instance, lamps: boolean): Folder
 	all.Name = "CourseLooks"
 	for _, thing in Course.Things do
 		local model = Dress.make(thing.piece, all, lamps)
-		if thing.solid or (thing :: any).glass then
+		if thing.solid or thing.glass then
 			clear(model)
 		end
 		if thing.piece == "PaintedRing" then
@@ -101,7 +101,7 @@ function Dress.course(origin: Vector3, parent: Instance, lamps: boolean): Folder
 	end
 	for _, item in Course.Scenery do
 		local model = Dress.make(item.piece, all, lamps)
-		if (item :: any).glass then
+		if item.glass then
 			clear(model)
 		end
 		model:PivotTo(CFrame.new(origin + item.at))

@@ -43,7 +43,7 @@ local TIDY = 0.34 -- solid cores stay this far inside the walls of a model, deep
 local ROUND = 0.8 -- and this far from its corners, which are never sharp
 local FILMS = { "MONDAY, PART 2", "THE LONG MEETING", "INBOX OF DOOM", "LUNCH: THE MOVIE", "STAPLER: ORIGINS" } -- what the cinema shows
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
-local HOLLOW = { BigIgloo = true } -- round inside, so its square boxes would stand in the room
+local HOLLOW = { BigIgloo = true, BaseDome = true, SeaDome = true } -- round, so their square boxes would show
 local PORCHES = { GingerHouse = 19, BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1, ResearchHut = 11.9, SeaDome = 19.2 } :: { [string]: number } -- safe buildings whose door is further out
 local ICE, DARK = Color3.fromHex("8FC4DE"), Color3.fromHex("123450")
 local SHELF = Color3.fromHex("E8F0F6")
@@ -565,7 +565,8 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	end
 	local clutter = group("Litter")
 	for _, one in plan.litter do
-		ShopDress.Put(clutter, one.kind, place(Vector3.new(one.x, FEET - 0.05, one.z)) * CFrame.Angles(0, one.turn, 0), Vector3.one * one.scale, true)
+		local chip = land.moon and one.kind == "Pebbles" -- nothing is brown up there: crumbs of its own rocks
+		ShopDress.Put(clutter, if chip then "MoonRockB" else one.kind, place(Vector3.new(one.x, FEET - 0.05, one.z)) * CFrame.Angles(0, one.turn, 0), Vector3.one * one.scale * (if chip then 0.16 else 1), true)
 	end
 
 	-- Corn. Nobody bumps into it. What lies down is replaced by stubble and stays that way, see SmashService.Mow.

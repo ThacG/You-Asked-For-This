@@ -16,4 +16,4 @@ TARGETS = ["Potato", "NestEgg", "Unicorn", "Teddy", "ToyCar", "LuckyBlock", "Umb
 SETS = "|".join(PLACES.values())
 # A character's file is called after it and the piece: SnowmanBall_Body_123.mesh
 WHO = rf"^({'|'.join([*MONSTERS, *TARGETS])})_?(Body|Head|Lids|Eyes|Jaw|Ball|Paw|Tail|Arm|Fore|Leg|Shin|Wing)"
-FILES = re.compile(rf"({SETS})Pieces-|Sheet[-_]({SETS})_|SkyMoon|{WHO}")
+FILES = re.compile(rf"({SETS})Pieces-|Sheet[-_]({SETS})_|SkyLunar|{WHO}")

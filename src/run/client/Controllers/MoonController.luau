@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Client = script.Parent.Parent
+local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -179,7 +180,9 @@ local function enter(new: Instance)
 		end
 		leave()
 		map = new
-		sky()
+		if not Art.known("SkyLunarBk.png") then -- the painted sky has the planet in it
+			sky()
+		end
 		local marks, meteors = new:WaitForChild("Prints", 20), new:WaitForChild("Meteors", 20)
 		if map ~= new or not marks or not meteors then
 			return

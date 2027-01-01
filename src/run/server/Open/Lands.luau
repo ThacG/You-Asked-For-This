@@ -353,7 +353,7 @@ Lands.List = {
 	},
 	-- Grey dust that remembers feet, and a rocket that has not left yet.
 	Moon = {
-		id = "Moon", moon = true, lamp = "FFD9A0", wide = 8, deep = 8, bites = { 3, 6 }, landmark = "Rocket", rest = "Plain",
+		id = "Moon", moon = true, lamp = "CC7229", wide = 8, deep = 8, bites = { 3, 6 }, landmark = "Rocket", rest = "Plain",
 		houses = { "BaseDome" }, homes = { 2, 2 }, spread = {},
 		zones = {
 			Entrance = { name = "LANDING PAD", w = 3, h = 1, count = { 1, 1 }, fill = 0.3, clutter = { StrapCrate = 1, LandingLamp = 1 } },

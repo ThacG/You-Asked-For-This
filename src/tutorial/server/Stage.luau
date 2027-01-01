@@ -36,8 +36,10 @@ function Stage.new(player: Player, copy: number, used: (Player, string) -> ()): 
 	model.ModelStreamingMode = Enum.ModelStreamingMode.PersistentPerPlayer
 	model:SetAttribute("Origin", origin)
 	local stage: Stage = { player = player, origin = origin, model = model, anchors = {}, prompts = {}, doors = {}, died = nil }
+	local pieces = ReplicatedStorage:FindFirstChild("CoursePieces")
+	local painted = pieces ~= nil and pieces:FindFirstChild("WallReception") ~= nil -- the client puts the painted cardboard there
 	for _, wall in Course.walls() do
-		local part = block(model, wall.name, origin + wall.at, wall.size, wall.shown, wall.color)
+		local part = block(model, wall.name, origin + wall.at, wall.size, wall.shown and not painted, wall.color)
 		local door = tonumber(string.match(wall.name, "^Door(%d)$"))
 		if door then
 			stage.doors[door] = part

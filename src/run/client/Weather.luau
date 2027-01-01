@@ -100,7 +100,7 @@ Weather.Places = {
 		day = look("50546E", "7C809C", 2.4, 14.5, 0, 0, "101018", "08080E", 0, 0, "FFFFFF"),
 		dusk = look("3A3E58", "585C7A", 1.5, 16.4, 0, 0, "101018", "08080E", 0, 0, "FFFFFF"),
 		dark = look("12131E", "1A1C2A", 0.12, 0.2, 0, 0, "08080E", "040408", 0, 0, "101018"),
-		sky = "Hole", lean = 40, -- the sky of the flight, until it has a black one of its own
+		sky = "Lunar", lean = 40, -- black, with the blue planet straight ahead. Painted in vfx/LunarSky
 		drone = "RoomStation", loud = 0.25,
 	},
 	-- A clear polar night: deep blue, a big moon on the snow. Moon and northern lights are painted in vfx/PolarSky, and the clock puts the sun where that moon is.
