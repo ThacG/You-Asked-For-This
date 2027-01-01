@@ -50,7 +50,7 @@ type Hand = {
 	most: number?, -- seconds after which it lets go whatever happens
 	from: ((now: any, beast: any, player: Player) -> Vector3)?, -- where they fly off
 }
-local HANDS = { Colossus = require(script.Parent.Parent.HugeHands.Colossus) } :: { [string]: any }
+local HANDS = { Colossus = require(script.Parent.Parent.HugeHands.Colossus), Flytrap = require(script.Parent.Parent.HugeHands.Flytrap) } :: { [string]: any }
 for name, hand in HANDS do
 	KINDS[name] = hand.rules
 end
@@ -111,7 +111,7 @@ end
 
 local function free(player: Player, hold: Hold)
 	holds[player] = nil
-	for _, name in { "HugeOut", "HugeFrom", "HugeTo", "HugeBy", "Swallowed" } do
+	for _, name in { "HugeOut", "HugeFrom", "HugeTo", "HugeBy", "HugeVine", "Swallowed" } do
 		player:SetAttribute(name, nil)
 	end
 	local root = hold.root

@@ -49,6 +49,17 @@ local ALL = {
 			press(it, "Climb", one)
 		end
 	end },
+	Flytrap = { open = "Awake Droop Seed", halls = "Awake Droop Seed", lure = function(it, one, tick)
+		if held(it, one) or #it.mind.vines < 4 then
+			return
+		end
+		local vines = it.mind.vines
+		local vine = vines[tick // 60 % #vines + 1]
+		it.at(one, vine.x + 3, vine.z)
+		if tick > 1000 and tick % 4 == 0 then
+			press(it, "Close", one)
+		end
+	end },
 } :: { [string]: { open: string, halls: string, lure: (any, any, number) -> () } }
 return function(T: any)
 	for id, row in ALL do
@@ -85,10 +96,15 @@ return function(T: any)
 			it.state:SetAttribute("EndsAt", 4000)
 			local modes, worst, frames = {}, 0, 0
 			local rig: any
+			local rigs = {} -- with all the smaller ones, such as vines
 			local build = Art.build
 			Art.build = function(...: any)
-				rig = build(...)
-				return rig
+				local new = build(...)
+				table.insert(rigs, new)
+				if ... == id then
+					rig = new
+				end
+				return new
 			end
 			local shown = here.services.RunService.PreRender
 			for tick = 1, 1800 do
@@ -120,6 +136,9 @@ return function(T: any)
 			it.Giant.Unload()
 			shown:Fire(0.1)
 			T.check(`{name}: it stays on the screen`, rig and rig.folder.Parent == nil)
+			for _, other in rigs do
+				T.check(`{name}: a piece stays on the screen`, other.folder.Parent == nil)
+			end
 			T.check(`{name}: {here.errors[1]}`, #here.errors == 0)
 			table.sort(list)
 			local want = if place == "Desert" then row.open else row.halls

@@ -1,7 +1,7 @@
 --!strict
 -- Whoever came after the first three huge ones, on the pretend server: what is done with a prompt or a jump, who may do it, whoever is
 -- held comes back, somebody leaves in the middle, the red pen takes it away, and the next contract starts clean.
-local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus" }
+local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap" }
 return function(T: any)
 	local check, clean, stage = T.check, T.clean, T.stage
 	local function prompt(it: any, name: string): any
@@ -124,6 +124,108 @@ return function(T: any)
 		it.step(20)
 		it.Giant.Unload()
 		gone(it, name .. " at the end")
+		finish(it, name)
+	end
+
+	for _, place in { "Desert", "Backrooms" } do -- the hungry plant
+		local it = stage("Flytrap", place)
+		local name = "plant " .. place
+		local one, two = it.join(1, "One", it.V.new(0, 3, 24)), it.join(2, "Two", it.V.new(4, 3, 24))
+		it.begin()
+		it.state:SetAttribute("EndsAt", 9000)
+		it.step(40)
+		local parts = 0
+		for _, item in it.folder:GetChildren() do
+			parts += if item.Name == "HugeVine" then 1 else 0
+		end
+		check(name .. ": a part for every piece", parts == #it.mind.vines and parts > 6)
+		local function flower(): any
+			for _, vine in it.mind.vines do
+				local away = (vine.x - it.mind.x) ^ 2 + (vine.z - it.mind.z) ^ 2
+				if vine.flower and vine.open and vine.holds == nil and away > 30 ^ 2 and vine.x ^ 2 + vine.z ^ 2 > 50 ^ 2 then
+					return vine
+				end
+			end
+			return nil
+		end
+		local function caught(): boolean
+			return until_(it, 60, function()
+				return it.Huge.Holds(one)
+			end, function()
+				local vine = flower()
+				if vine then
+					it.at(one, vine.x + 6, vine.z)
+				end
+			end)
+		end
+		check(name .. ": a flower sees somebody who stands there", caught() and it.told[one].PlantWakes)
+		it.step(1)
+		check(name .. ": up in the air", one.Character.PrimaryPart.Position.Y > 9)
+		check(name .. ": not for long", until_(it, 8, function()
+			return not it.Huge.Holds(one)
+		end))
+		clean(it, one, name .. ": thrown away")
+		it.at(one, 0, 24)
+		it.step(5)
+		check(name .. ": again", caught())
+		it.step(0.5)
+		local since = it.here.now
+		for _ = 1, 5 do
+			it.Huge.Wriggle(one)
+			it.Huge.Wriggle(one)
+			it.step(0.3)
+		end
+		check(name .. ": kicking helps", until_(it, 3, function()
+			return not it.Huge.Holds(one)
+		end) and it.here.now - since < 4.5)
+		clean(it, one, name .. ": kicked")
+		-- Flowers, by hand
+		local function close(id: number, who: any)
+			for _, item in it.folder:GetChildren() do
+				if item.Name == "HugeVine" and item:GetAttribute("Vine") == id then
+					for _, deep in item:GetDescendants() do
+						if deep.ClassName == "ProximityPrompt" then
+							deep.Triggered:Fire(who)
+						end
+					end
+				end
+			end
+		end
+		it.at(one, 0, 24)
+		it.at(two, 4, 24)
+		it.step(1)
+		close(flower().id, two)
+		check(name .. ": not from afar", it.mind.closed == 0)
+		for _ = 1, 3 do
+			local vine
+			until_(it, 30, function()
+				vine = flower()
+				return vine
+			end)
+			if vine then
+				it.at(two, vine.x + 2, vine.z)
+				close(vine.id, two)
+				close(vine.id, two)
+				it.at(two, 4, 24)
+				it.step(0.5)
+			end
+		end
+		check(`{name}: three closed and it sleeps, {it.mind.closed}`, it.mind.mode == "Droop" and it.mind.closed == 3)
+		check(`{name}: loot and a trophy, {#it.spawned}`, #it.spawned == 4 and it.told[two].PlantShut)
+		it.step(38)
+		check(name .. ": awake again", it.mind.mode == "Awake")
+		check(name .. ": loot only once", #it.spawned == 4)
+		-- Leaves while it has them
+		check(name .. ": a third time", caught())
+		it.here.quit(one)
+		it.step(0.5)
+		local holds = false
+		for _, vine in it.mind.vines do
+			holds = holds or vine.holds ~= nil
+		end
+		check(name .. ": it holds nobody who left", not holds)
+		it.Giant.Unload()
+		gone(it, name)
 		finish(it, name)
 	end
 

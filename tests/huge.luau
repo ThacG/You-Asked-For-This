@@ -112,6 +112,19 @@ return function(only: string, load: (any) -> any, paths: any): string
 	local function out(one: any, strike: any): number
 		return if (one.x - strike.x) ^ 2 + (one.z - strike.z) ^ 2 < 0.1 then 0 else math.atan2(one.x - strike.x, one.z - strike.z)
 	end
+	-- On foot to there. The way is only looked for now and then.
+	local function towards(one: any, map: any, to: any, now: number, speed: number)
+		local way = one.way
+		if not way or now >= way.again or Common.far(way.to, to) > 6 then
+			way = { again = now + 1.5, to = { x = to.x, z = to.z }, path = Grid.path(map.floor, one, to) or {}, next = 2 }
+			one.way = way
+		end
+		while way.path[way.next] and Common.far(way.path[way.next], one) < 2 do
+			way.next += 1
+		end
+		local spot = way.path[way.next] or to
+		go(one, map, math.atan2(spot.x - one.x, spot.z - one.z), speed)
+	end
 	local function wander(one: any, map: any, random: any, now: number, speed: number)
 		if now >= (one.turnAt or 0) then
 			one.turn, one.turnAt = random:NextNumber(0, 6.28), now + random:NextNumber(1.5, 5)
@@ -499,13 +512,13 @@ return function(only: string, load: (any) -> any, paths: any): string
 	end
 	if paths.more then -- whoever came after these three has a file of its own
 		paths.more({
-			test = test, play = play, field = field, person = person, go = go, start = start, covers = covers, out = out, wander = wander, parts = parts, count = count,
+			test = test, play = play, field = field, person = person, go = go, start = start, covers = covers, out = out, wander = wander, towards = towards, parts = parts, count = count,
 			open = open, Kind = Kind, Common = Common, Huge = Huge, Grid = Grid, DT = DT, log = log, load = load, paths = paths,
 		})
 	end
 	test("its words are its own, and before it is ready they mean what they meant", function()
 		local Blanks, Unfinished, Fit = load(`{paths.run}/Blanks.luau`), load(`{paths.run}/Unfinished.luau`), load(`{paths.run}/Fit.luau`)
-		local words = { Sandworm = { "sandworm", "worm", "Earthworm" }, Cyclops = { "cyclops", "cyclop" }, HauntedHouse = { "hauntedhouse", "house", "babayaga" }, Colossus = { "colossus", "golem", "stonegiant" } }
+		local words = { Sandworm = { "sandworm", "worm", "Earthworm" }, Cyclops = { "cyclops", "cyclop" }, HauntedHouse = { "hauntedhouse", "house", "babayaga" }, Colossus = { "colossus", "golem", "stonegiant" }, Flytrap = { "flytrap", "plant", "piranhaplant" } }
 		for _, word in words[only] do
 			local id = Blanks.match("Monster", word)
 			assert(id == only, `{word} is {id}`)
@@ -519,7 +532,7 @@ return function(only: string, load: (any) -> any, paths: any): string
 		Blanks.hold({ Monster = Unfinished.Monster })
 		local id = Blanks.match("Monster", words[only][1])
 		Blanks.Things = before
-		assert(id == ({ Sandworm = "Shark", Cyclops = "Kaiju", HauntedHouse = "Ghost", Colossus = "Kaiju" } :: any)[only], `held back it is {id}`)
+		assert(id == ({ Sandworm = "Shark", Cyclops = "Kaiju", HauntedHouse = "Ghost", Colossus = "Kaiju", Flytrap = "Statue" } :: any)[only], `held back it is {id}`)
 		return nil
 	end)
 	test("a new one knows nothing of the last, and without anybody there it does no harm", function()

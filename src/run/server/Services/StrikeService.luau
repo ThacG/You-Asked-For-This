@@ -196,13 +196,34 @@ function land.Stomp(strike) -- a foot of stone, and everything above it comes al
 	SmashService.Clear(strike.x, strike.z, strike.radius)
 	SmashService.Crush(strike.x, strike.z, strike.radius, true)
 end
+function land.Sprout(strike) -- along the whole piece, through furniture and inner walls
+	local long = math.sqrt((strike.x - strike.fromX) ^ 2 + (strike.z - strike.fromZ) ^ 2)
+	for off = 0, long, 4 do
+		local x, z = strike.fromX + (strike.x - strike.fromX) * off / long, strike.fromZ + (strike.z - strike.fromZ) * off / long
+		if Giant.safe(x, z, 4) then
+			SmashService.Breach(x, z, 5, 3)
+			SmashService.Crush(x, z, 2.5, true)
+		end
+	end
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, true)
+end
+function land.Snatch() end
+function land.Snap(strike)
+	SmashService.Breach(strike.x, strike.z, strike.radius * 1.3, 3)
+	SmashService.Clear(strike.x, strike.z, strike.radius * 0.7)
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.9, true)
+end
+function land.Squeeze(strike) -- a whole house
+	SmashService.Breach(strike.x, strike.z, 22, 4)
+	SmashService.Crush(strike.x, strike.z, strike.radius, true)
+end
 function land.Lean(strike) -- a hole in the outer wall, and its door is in there
 	SmashService.Breach(strike.x, strike.z, 12, 4)
 	SmashService.Clear(strike.x, strike.z, strike.radius)
 	SmashService.Crush(strike.x, strike.z, strike.radius, true)
 end
 
-local LOUD = { Stomp = 45, Erupt = 70, Dive = 60, Boulder = 60, Tread = 35, Sit = 50, Lean = 50, Step = 45, Bite = 60, Rubble = 45, Parcel = 45, Burst = 70, Pounce = 40, Zap = 40, Meteor = 55, Ball = 60, Brew = 35, Wrap = 20, Gulp = 20, Hurl = 60, Abduct = 25, Ambush = 20 } :: { [string]: number }
+local LOUD = { Sprout = 18, Snatch = 20, Snap = 45, Squeeze = 65, Stomp = 45, Erupt = 70, Dive = 60, Boulder = 60, Tread = 35, Sit = 50, Lean = 50, Step = 45, Bite = 60, Rubble = 45, Parcel = 45, Burst = 70, Pounce = 40, Zap = 40, Meteor = 55, Ball = 60, Brew = 35, Wrap = 20, Gulp = 20, Hurl = 60, Abduct = 25, Ambush = 20 } :: { [string]: number }
 
 local MOVES = { Roll = true, Bone = true, Bats = true, Star = true, Ring = true, Cage = true, Snowball = true, Breath = true } :: { [string]: boolean }
 

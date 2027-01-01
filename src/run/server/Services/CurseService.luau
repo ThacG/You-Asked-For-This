@@ -40,7 +40,7 @@ local pupils: { [Player]: Pupil } = {} -- who sits in detention
 -- All four are set by HugeService, for whoever one of the huge ones has.
 CurseService.Worm = nil :: ((Player, string?) -> ())?
 CurseService.Kick = nil :: ((Player) -> ())?
-local GRABS = { Wormed = true } :: { [string]: boolean } -- these hits end in its hands
+local GRABS = { Wormed = true, Vined = true } :: { [string]: boolean } -- these hits end in its hands
 CurseService.Held = nil :: ((Player) -> boolean)?
 CurseService.Loose = nil :: ((Player) -> ())?
 CurseService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of the target or a colleague
@@ -491,7 +491,7 @@ end
 
 -- Monsters that put somebody down elsewhere let go of whoever is close to the capsule, and some of whoever has their arms full. The bite
 -- still hurts. See Homeward.
-local AWAY = { Abducted = Homeward.moves, Detained = Homeward.moves, Pawed = Homeward.grabs, Swallowed = Homeward.grabs, Tongued = Homeward.grabs, Wormed = Homeward.grabs } :: { [string]: (Homeward.Who) -> boolean }
+local AWAY = { Abducted = Homeward.moves, Detained = Homeward.moves, Pawed = Homeward.grabs, Swallowed = Homeward.grabs, Tongued = Homeward.grabs, Wormed = Homeward.grabs, Vined = Homeward.grabs } :: { [string]: (Homeward.Who) -> boolean }
 function CurseService.Spares(player: Player, why: string): boolean
 	local may, root = AWAY[why], Body.root(player)
 	if not may or not root then

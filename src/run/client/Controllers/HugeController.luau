@@ -25,7 +25,7 @@ type Body = {
 	part: ((now: any) -> ())?, -- it is gone
 }
 local BODIES: { [string]: Body } = {}
-for _, name in { "Colossus" } do
+for _, name in { "Colossus", "Flytrap" } do
 	BODIES[name] = require(Client:WaitForChild("HugeBodies"):WaitForChild(name)) :: any
 	for kind, row in BODIES[name].kinds do
 		HugeArt.add(kind, row)
