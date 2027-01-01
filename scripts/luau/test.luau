@@ -865,6 +865,11 @@ local function theatre(studio: boolean): any
 				end
 			end,
 		},
+		TweenService = { -- nothing moves in here
+			Create = function()
+				return { Play = function() end, Cancel = function() end, Destroy = function() end }
+			end,
+		},
 		UserService = {
 			GetUserInfosByUserIdsAsync = function(_, ids) -- here.nobody: ID -> true when there is no such account
 				here.asked += 1

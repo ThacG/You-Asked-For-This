@@ -561,7 +561,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 			mind.lands = math.huge -- until StormService has sounded the siren
 			mind.bare = Grid.new(Layout, Smash.without(plan, BREAKS), 0)
 		end
-		if row and row ~= usual then
+		if row and row ~= Kinds.List[want.id] then
 			mind.kind, mind.push, mind.twist = row, (row.push or 60) * want.scale ^ -0.3, (row.twist or 6) * want.scale ^ -0.4
 		end
 		mind.size, mind.power = scale, math.min(4, Sizes.power(Fit.Rows.Monsters[want.id].power or 2, want.size) + (if odd.rage then 1 else 0)) -- an angry one goes through walls

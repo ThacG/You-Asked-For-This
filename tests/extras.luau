@@ -111,6 +111,8 @@ return function(theatre: any, shared: any, server: any, common: any): string
 		for _, item in Shop.List do
 			ok(not Rows.is(item.id), item.id)
 		end
+		Rows.learn({ X_Vase = { name = "A vase", slot = "Keepsake" } })
+		eq(Shop.get("X_Vase").section, "Keepsake"); eq(next(Shop.get("X_Vase").price), nil)
 		eq(#Rows.goods({}), 0); eq(Rows.goods({ X_Sir = 1 })[1].id, "X_Sir")
 	end)
 	test("marks are saved once, without money, levels or anything in the index", function()

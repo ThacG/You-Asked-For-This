@@ -31,7 +31,7 @@ local CreatureController = {}
 type Piece = { part: BasePart, joint: string, offset: CFrame, size: Vector3 }
 type Pose = { [string]: number } -- angles in radians, distances in studs
 type Reach = { low: Vector3, size: Vector3, trunk: number, turn: CFrame }
-type Animal = { gold: { [BasePart]: Color3 }?, trace: Model?, dim: boolean?, wide: number?,
+type Animal = { gold: { [BasePart]: Color3 }?, trace: Model?, over: number?, dim: boolean?, wide: number?,
 	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
 	haul: BasePart?, hauls: string?, -- what it stole
@@ -816,6 +816,16 @@ local function draw(animal: Animal, dt: number)
 	elseif animal.reach then
 		animal.reach = nil
 		whisper(animal, false)
+	end
+	if animal.model:GetAttribute("Over") then -- it came upside down, and lives with it
+		if not animal.over then
+			local top = 0
+			for _, piece in animal.pieces do
+				top = math.max(top, (placed[piece.joint] * piece.offset).Y + piece.size.Y / animal.first / 2)
+			end
+			animal.over = top
+		end
+		feet *= CFrame.new(0, animal.over * scale, 0) * CFrame.Angles(0, 0, math.pi)
 	end
 	local tall = pose.tall or 1
 	local wide = (animal.model:GetAttribute("Build") or 1) :: number / math.sqrt(tall)

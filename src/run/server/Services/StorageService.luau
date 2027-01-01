@@ -392,6 +392,21 @@ function StorageService.Trade(id: number, kind: string, value: number, at: CFram
 	show(item)
 end
 
+-- What somebody holds turns into something else. Its mutations and its finder stay.
+function StorageService.Become(item: Ledger.Item, kind: string, value: number)
+	item.kind, item.value = kind, value
+	for player, hand in hands do
+		if hand.id == item.id then
+			hand.body:Destroy()
+			hands[player] = nil
+		end
+	end
+	if item.place == "World" then
+		show(item)
+	end
+	publish()
+end
+
 -- The weights of a lock belong to its scale and are nothing to trade.
 function StorageService.Weight(id: number): boolean
 	return context ~= nil and context.scaleItems ~= nil and context.scaleItems[id] == true

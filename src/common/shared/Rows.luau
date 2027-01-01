@@ -33,7 +33,7 @@ end
 local function add(kind: string, raw: Raw)
 	if raw.slot then
 		goods[kind] = {
-			id = kind, section = if raw.slot == "Title" then "Style" else "Capsule", name = raw.name, words = if raw.slot == "Title" then raw.name else nil,
+			id = kind, section = if raw.slot == "Title" then "Style" elseif raw.slot == "Keepsake" then "Keepsake" else "Capsule", name = raw.name, words = if raw.slot == "Title" then raw.name else nil,
 			text = raw.text or "", price = {}, slot = raw.slot, color = raw.color, earned = raw.from or "",
 		}
 	else

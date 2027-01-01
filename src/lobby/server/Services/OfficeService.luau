@@ -10,6 +10,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 
 local Art = require(ReplicatedStorage.Common.Art)
 local Clock = require(ServerScriptService.Common.Clock)
+local Extras = require(ServerScriptService.Common.Extras)
 local Likes = require(ReplicatedStorage.Common.Likes)
 local OfficeText = require(ReplicatedStorage.Lobby.OfficeText)
 local Offices = require(ReplicatedStorage.Lobby.Offices)
@@ -244,6 +245,7 @@ local function dress(room: Room)
 	for _, note in room.vacant do
 		note.Transparency = if owner then 1 else 0
 	end
+	Extras.call("Lobby", "Room", room.folder, owner)
 end
 
 local function count(room: Room)

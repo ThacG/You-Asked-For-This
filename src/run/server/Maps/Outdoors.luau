@@ -15,6 +15,7 @@ local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Lands = require(script.Parent.Parent.Open.Lands)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
 local MapBoard = require(script.Parent.MapBoard)
+local RunText = require(ReplicatedStorage.Run.RunText)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
 local Soils = require(script.Parent.Parent.Open.Soils)
@@ -516,7 +517,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		end
 	end
 	for _, one in plan.pieces do
-		local home = Instance.new("Folder")
+		local home = Instance.new(if own ~= id then "Model" else "Folder") :: any -- only a model can have a line around it, see EdgeController
 		home.Name, home.Parent = "Thing", places[one.room]
 		local core = piece(home, one.kind, place(Vector3.new(one.x, FEET, one.z)) * CFrame.Angles(0, one.turn, 0))
 		for _, index in one.things do
@@ -698,7 +699,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 				color = if room.kind == "Home" then MINT else MapBoard.tone(Color3.fromHex("C9B27A"), room.kind),
 			})
 		end
-		MapBoard.draw(board, areas, { title = `{string.upper(id)} · VISITOR MAP` })
+		MapBoard.draw(board, areas, { title = `{string.upper(if own ~= id then RunText.name(id) else id)} · VISITOR MAP` })
 	end
 	local beacon = block(shell, "Beacon", Vector3.new(150, 1.6, 1.6), threshold * CFrame.new(0, 88, -10) * CFrame.Angles(0, 0, math.pi / 2), FRAME, { Shape = Enum.PartType.Cylinder, Material = Enum.Material.Neon, Transparency = 0.45, CanCollide = false, CanQuery = false, CastShadow = false })
 	beacon:SetAttribute("Home", true)

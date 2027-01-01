@@ -144,6 +144,17 @@ local function hum(part: Instance)
 	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, voice, player
 	voice.Parent, player.Parent = part, part
 	player:Play()
+	local since = part:GetAttribute("Since") -- several loops of one length that have to keep time with each other
+	if type(since) == "number" then
+		task.spawn(function()
+			while not player.IsReady and player.Parent do
+				task.wait(0.1)
+			end
+			if player.TimeLength > 0 then
+				player.TimePosition = (workspace:GetServerTimeNow() - since) % player.TimeLength
+			end
+		end)
+	end
 	humming[part] = { voice, player }
 end
 
