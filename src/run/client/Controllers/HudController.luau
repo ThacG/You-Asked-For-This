@@ -423,10 +423,22 @@ end
 
 -- What was chosen in the inventory. It has bays of its own, so it never costs room for loot.
 local GEAR = 50
+local function gearName(i: number): string -- as the server calls the slot
+	return if i > Shop.Fits.Items then `Skill{i - Shop.Fits.Items}` else `Item{i}`
+end
+-- The slot itself, for GearController, which puts keys, uses and the waiting time on it.
+function HudController.Gear(name: string): Frame?
+	for i, one in gear or {} do
+		if gearName(i) == name then
+			return one.base
+		end
+	end
+	return nil
+end
 local function buildGear(i: number): Gear
 	local skill = i > Shop.Fits.Items
 	local base = box(hands, 0, TOP + 14, GEAR, GEAR, Hardware.STEEL, if skill then GEAR / 2 else 8)
-	base.Name = if skill then "Ability" else `Item{i}`
+	base.Name = gearName(i)
 	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, base)
 	local face = box(base, 4, 4, GEAR - 8, GEAR - 8, Color3.fromHex("1C2329"), if skill then GEAR / 2 - 4 else 5)
 	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, face)
@@ -437,9 +449,11 @@ end
 
 local function drawGear()
 	local me, count = Players.LocalPlayer, pockets()
+	local many = if me:GetAttribute("Skill2") then #gear else #gear - 1 -- the second ability has a slot once it is there
 	for i, one in gear do
-		one.base.Position = UDim2.fromOffset((WIDE - STEP * count) / 2 - 20 - (#gear - i + 1) * (GEAR + 9) + 9, if UserInputService.PreferredInput == Enum.PreferredInput.Touch then TOP - 112 else TOP + 14) -- over the walking stick
-		local id = me:GetAttribute(`Item{i}`)
+		one.base.Visible = i <= many
+		one.base.Position = UDim2.fromOffset((WIDE - STEP * count) / 2 - 20 - (many - i + 1) * (GEAR + 9) + 9, if UserInputService.PreferredInput == Enum.PreferredInput.Touch then TOP - 112 else TOP + 14) -- over the walking stick
+		local id = me:GetAttribute(gearName(i))
 		local used = id ~= nil and me:GetAttribute(`ItemLeft{i}`) == 0
 		local key = if id then `{id}{used}` else nil
 		if key ~= one.shown or one.shown == nil and #one.face:GetChildren() < 3 then
@@ -478,7 +492,7 @@ local function buildCarry()
 		slots[i] = buildBay(i)
 	end
 	gear = {}
-	for i = 1, Shop.Fits.Items + 1 do
+	for i = 1, Shop.Fits.Items + #Shop.Fits.Skills do
 		gear[i] = buildGear(i)
 	end
 	-- Both arms full: one plate over all four bays.
@@ -938,7 +952,7 @@ function HudController.Start()
 	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "After", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("AwardsOpen"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
-	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "KitSlot", "Glide", "MapOpen", "CanPoint", "Light", "Item1", "Item2", "ItemLeft1", "ItemLeft2" } do
+	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "KitSlot", "Glide", "MapOpen", "CanPoint", "Light", "Item1", "Item2", "ItemLeft1", "ItemLeft2", "Skill1", "Skill2" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
 	end
 	Keys.follow(draw)
