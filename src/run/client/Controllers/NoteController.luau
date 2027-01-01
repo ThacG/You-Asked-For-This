@@ -2,6 +2,7 @@
 -- Draws what the server sends at the moment it is needed, see Common.Notes on the server: lines somebody says, sheets to read, sounds, and
 -- things that fly past the window. It knows no words of its own beyond its buttons. Runs and the lobby both use it.
 local CollectionService = game:GetService("CollectionService")
+local ContentProvider = game:GetService("ContentProvider")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -110,6 +111,9 @@ local function sheets(): (any) -> ()
 		end
 	end
 	Kit.keys(gui, sheet, { [Enum.KeyCode.ButtonB] = nextOne }, 2400)
+	task.spawn(function() -- or the words of the first one stand there without their paper
+		ContentProvider:PreloadAsync({ gui })
+	end)
 	Ui.focus(sheet, function()
 		return shut.key
 	end)
