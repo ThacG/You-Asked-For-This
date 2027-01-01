@@ -5397,6 +5397,180 @@
      "stamp": "4e12f35c613c"
     }
    ]
+  },
+  "PoolRoll": {
+   "class": "small",
+   "picture": "Concept_Items_JunglePool.png",
+   "box": [
+    0,
+    0.56,
+    0.17,
+    0.87
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.4,
+      "surface": 8.2,
+      "clean": 8.5
+     },
+     "faults": [
+      "the petals have corners where the picture has round ones"
+     ],
+     "stamp": "951cb79e1a79"
+    }
+   ]
+  },
+  "PoolLoud": {
+   "class": "small",
+   "picture": "Concept_Items_JunglePool.png",
+   "box": [
+    0.155,
+    0.58,
+    0.315,
+    0.89
+   ],
+   "turn": 48,
+   "height": 22,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.3,
+      "detail": 8.2,
+      "surface": 8.0,
+      "clean": 8.4
+     },
+     "faults": [
+      "cold clean metal, the picture shows warm worn metal"
+     ],
+     "stamp": "94b1720d1dee"
+    }
+   ]
+  },
+  "PoolGlow": {
+   "class": "small",
+   "picture": "Concept_Items_JunglePool.png",
+   "box": [
+    0.315,
+    0.55,
+    0.475,
+    0.89
+   ],
+   "turn": 24,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.2,
+      "clean": 8.5
+     },
+     "faults": [
+      "the lens glows evenly, its depth is only drawn by the bars"
+     ],
+     "stamp": "91e7e2a6ad59"
+    }
+   ]
+  },
+  "PoolHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_JunglePool.png",
+   "box": [
+    0.475,
+    0.6,
+    0.65,
+    0.89
+   ],
+   "turn": 0,
+   "height": 46,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.2,
+      "surface": 8.1,
+      "clean": 8.6
+     },
+     "faults": [
+      "the holes are dark discs, not openings"
+     ],
+     "stamp": "93ee84a64a3a"
+    }
+   ]
+  },
+  "PoolFragile": {
+   "class": "small",
+   "picture": "Concept_Items_JunglePool.png",
+   "box": [
+    0.645,
+    0.53,
+    0.835,
+    0.89
+   ],
+   "turn": -8,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.4,
+      "detail": 8.5,
+      "surface": 8.2,
+      "clean": 8.3
+     },
+     "faults": [
+      "the ice is one even blue, without cracks inside"
+     ],
+     "stamp": "2c6588c9947b"
+    }
+   ]
+  },
+  "PoolTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_JunglePool.png",
+   "box": [
+    0.83,
+    0.54,
+    0.995,
+    0.9
+   ],
+   "turn": -58,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.6,
+      "detail": 8.4,
+      "surface": 8.3,
+      "clean": 8.5
+     },
+     "faults": [
+      "the wings are only hinted at"
+     ],
+     "stamp": "03be850422ff"
+    }
+   ]
   }
  }
 }

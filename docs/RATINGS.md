@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 26 | 8.5 | 26 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
-| [Models](#models) | 1319 | 8.2 | 1075 | 0 | 0 |
+| [Models](#models) | 1325 | 8.2 | 1081 | 0 | 0 |
 | [Screens](#screens) | 30 | 8.8 | 30 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
@@ -246,25 +246,6 @@ Average 8.0 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and 
 | **7.5** | Cap Ceiling, Cap Floor |
 | **8** | Cap Back, Cap Cargo, Cap Console, Cap Door, Cap Front, Cap Locker, Cap Seat, Cap Side L, Cap Side R, Hull Clock, Hull Door, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape, Top Clock, Top Globe, Top Lunchbox, Top Stapler, Top Tape |
 
-### Items
-
-Average 8.0
-
-| Mark | Models |
-| ---: | --- |
-| **7.2** | Museum Roll, Prison Fragile, Beach Roll, Beach Heavy, Circus Fragile, Desert Roll, Desert Loud, Desert Treasure, Farm Treasure |
-| **7.4** | Lava Lamp, Hospital Roll, Castle Glow, Prison Heavy, Station Treasure, Forest Fragile, City Roll, Beach Glow |
-| **7.6** | Plant, Poster, Parachute, Supermarket Heavy, Backrooms Fragile, Backrooms Loud, School Roll, Hospital Heavy, Museum Glow, Prison Roll, Mansion Fragile, Mansion Treasure, Beach Fragile, Circus Heavy, Desert Glow, Farm Heavy, Farm Glow, Graveyard Loud, Graveyard Treasure |
-| **7.8** | Coffee, Supermarket Roll, Backrooms Roll, Hospital Fragile, Hospital Glow, Castle Fragile, Museum Fragile, Museum Treasure, Prison Loud, Station Glow, Station Roll, Station Fragile, Mansion Heavy, Forest Glow, City Fragile, City Heavy, Circus Glow, Desert Fragile, Farm Roll, Graveyard Roll, Graveyard Glow, Graveyard Heavy, Cavern Roll |
-| **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure, Tool Cover, Tool Prism |
-| **8.1** | Tool Net, Tool Lunchbox, Tool Basket, Tool Wrench, Tool Stick, Tool Net Cast, Arctic Glow, Arctic Heavy, Candyland Loud, Candyland Fragile, Volcano Glow, Volcano Fragile, Volcano Treasure, Moon Glow, Moon Heavy |
-| **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud, Tool Camera, Tool Cover On, Tool Key, Arctic Roll, Candyland Treasure, Hotel Roll, Hotel Fragile, Volcano Heavy, Warm Egg, Moon Fragile, Underwater Loud, Underwater Glow, Underwater Fragile |
-| **8.3** | Tool Whistle, Tool Horn, Tool Detector, Arctic Loud, Arctic Fragile, Candyland Roll, Hotel Loud, Hotel Glow, Hotel Heavy, Hotel Treasure, Volcano Loud, Moon Crystal, Moon Roll, Underwater Heavy, Underwater Treasure, Airport Roll, Jungle Roll, Jungle Glow |
-| **8.4** | Circus Treasure, Tool Rack, Photo Frame, Arctic Treasure, Candyland Glow, Candyland Heavy, Volcano Roll, Moon Treasure, Underwater Roll, Airport Loud, Airport Glow, Airport Treasure, Jungle Loud, Jungle Treasure |
-| **8.5** | Airport Fragile, Jungle Heavy, Jungle Fragile |
-| **8.6** | Moon Loud |
-| **8.7** | Airport Heavy |
-
 ### Hospital
 
 Average 8.0 · [picture](../assets/previews/sheets/Hospital.jpg). Clean and friendly, soft wear, everything belongs together. Looked at again on 31 December with worn surfaces
@@ -280,6 +261,25 @@ Average 8.0 · [picture](../assets/previews/sheets/Station.jpg). One style, scuf
 | Mark | Models |
 | ---: | --- |
 | **8** | Cargo Crate, Cryo Pod, Galley Unit, Holo Table, Lab Tank, Pipe Bank, Plant Rack, Reactor, Sleep Pod, Station Console, Station Kit, Station Port, Station Screen, Station Sign, Station Stool, Station Vent, Suit Locker |
+
+### Items
+
+Average 8.0
+
+| Mark | Models |
+| ---: | --- |
+| **7.2** | Museum Roll, Prison Fragile, Beach Roll, Beach Heavy, Circus Fragile, Desert Roll, Desert Loud, Desert Treasure, Farm Treasure |
+| **7.4** | Lava Lamp, Hospital Roll, Castle Glow, Prison Heavy, Station Treasure, Forest Fragile, City Roll, Beach Glow |
+| **7.6** | Plant, Poster, Parachute, Supermarket Heavy, Backrooms Fragile, Backrooms Loud, School Roll, Hospital Heavy, Museum Glow, Prison Roll, Mansion Fragile, Mansion Treasure, Beach Fragile, Circus Heavy, Desert Glow, Farm Heavy, Farm Glow, Graveyard Loud, Graveyard Treasure |
+| **7.8** | Coffee, Supermarket Roll, Backrooms Roll, Hospital Fragile, Hospital Glow, Castle Fragile, Museum Fragile, Museum Treasure, Prison Loud, Station Glow, Station Roll, Station Fragile, Mansion Heavy, Forest Glow, City Fragile, City Heavy, Circus Glow, Desert Fragile, Farm Roll, Graveyard Roll, Graveyard Glow, Graveyard Heavy, Cavern Roll |
+| **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure, Tool Cover, Tool Prism |
+| **8.1** | Tool Net, Tool Lunchbox, Tool Basket, Tool Wrench, Tool Stick, Tool Net Cast, Arctic Glow, Arctic Heavy, Candyland Loud, Candyland Fragile, Volcano Glow, Volcano Fragile, Volcano Treasure, Moon Glow, Moon Heavy |
+| **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud, Tool Camera, Tool Cover On, Tool Key, Arctic Roll, Candyland Treasure, Hotel Roll, Hotel Fragile, Volcano Heavy, Warm Egg, Moon Fragile, Underwater Loud, Underwater Glow, Underwater Fragile |
+| **8.3** | Tool Whistle, Tool Horn, Tool Detector, Arctic Loud, Arctic Fragile, Candyland Roll, Hotel Loud, Hotel Glow, Hotel Heavy, Hotel Treasure, Volcano Loud, Moon Crystal, Moon Roll, Underwater Heavy, Underwater Treasure, Airport Roll, Jungle Roll, Jungle Glow |
+| **8.4** | Circus Treasure, Tool Rack, Photo Frame, Arctic Treasure, Candyland Glow, Candyland Heavy, Volcano Roll, Moon Treasure, Underwater Roll, Airport Loud, Airport Glow, Airport Treasure, Jungle Loud, Jungle Treasure, Pool Loud |
+| **8.5** | Airport Fragile, Jungle Heavy, Jungle Fragile, Pool Roll, Pool Glow, Pool Heavy, Pool Fragile |
+| **8.6** | Moon Loud, Pool Treasure |
+| **8.7** | Airport Heavy |
 
 ### School
 
