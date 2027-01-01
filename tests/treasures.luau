@@ -45,5 +45,5 @@ return function(run: any)
 		assert(report.Jobs > full * 0.4 and report.Jobs < full * 0.5, "three jobs and the bonus are worth less than half a contract")
 		assert(Pay.receipt(old.items, past, 0, full, full).Jobs == 0)
 	end
-	return "150 items of their own, 25 unique catches"
+	return "156 items of their own, 26 unique catches"
 end

@@ -39,9 +39,9 @@ Pool.Waves = { first = 40, every = 70, bell = 4, run = 8, push = 15, hunters = 1
 Pool.Hold = { reach = 6, near = 7 } -- how close a ladder or column is, and how close to the water it has to be
 Pool.Plug = { two = 3, one = 8, reach = 9, sink = 5, dry = 50, fill = 20, leave = 7, rest = 45, gifts = 3 } -- seconds. sink is part of dry. leave: the door to the pump room stays open so long while it fills
 Pool.Whistle = { lasts = 4, again = 40, loud = 130, reach = 8 }
-Pool.Sauna = { sits = 20, lasts = 60, pace = 1.2, reach = 9, steam = 15, sight = 15, again = 30 }
-Pool.Duck = { pace = 5, seats = 3, reach = 11, high = 6.2, long = 16, again = 0.6, loud = 45 }
-Pool.Slide = { speed = 45, top = 19, lip = 1.5, half = 3.5, fly = 20, glide = 4, land = 24, run = 12, up = 3, mouth = 5, hole = 13, again = 1.5, high = 7.5 } -- top: the floor upstairs. hole: how long the hole in it is. run: who is faster than this flies. up: seconds a hunter sits there. high: under more than this one walks through
+Pool.Sauna = { sits = 20, lasts = 60, pace = 1.2, reach = 9, steam = 15, sight = 15, again = 30, cloud = 26 } -- cloud: how far around the hut it hangs
+Pool.Duck = { pace = 5, seats = 3, reach = 11, high = 6.2, long = 16, again = 0.6, loud = 45, sinks = 0.35 }
+Pool.Slide = { speed = 45, top = 19, lip = 1.5, half = 3.5, fly = 20, glide = 4, land = 24, run = 17, up = 3, mouth = 5, hole = 13, again = 1.5, high = 7.5 } -- top: the floor upstairs. hole: how long the hole in it is. run: who is faster than this flies. up: seconds a hunter sits there. high: under more than this one walks through
 Pool.Radius, Pool.Drop = 12.5, 3 -- the middle line of a curve, and how far it goes down
 Pool.Piece = 16 -- a straight piece
 Pool.Diver = { chance = 0.10, holds = 10, near = 9 }
@@ -155,6 +155,47 @@ function Pool.wave(since: number): (string?, number, number)
 		return "Run", into - w.bell, round
 	end
 	return nil, 0, round
+end
+
+-- The same, but there are no waves while the basin is empty or still filling. out: seconds since the plug came out.
+function Pool.now(since: number, out: number?): (string?, number, number)
+	local what, into, round = Pool.wave(since)
+	if what and Pool.level(out) < 0.9 then
+		return nil, 0, round
+	end
+	return what, into, round
+end
+
+-- Where somebody can hold on: every ladder, and every column that stands close to the water.
+function Pool.holds(net: Net, things: { any }): { Point }
+	local list: { Point } = {}
+	for _, one in net.ladders do
+		table.insert(list, { x = one.x, z = one.z })
+	end
+	for _, thing in things do
+		if thing.kind == "TiledColumn" and thing.z < 390 then
+			local wet = within(net.basin, thing.x, thing.z, Pool.Hold.near) or net.spread ~= nil and within(net.spread, thing.x, thing.z, Pool.Hold.near)
+			for _, one in net.canals do
+				wet = wet or within(one, thing.x, thing.z, Pool.Hold.near)
+			end
+			if wet then
+				table.insert(list, { x = thing.x, z = thing.z })
+			end
+		end
+	end
+	return list
+end
+
+-- The nearest of them in reach.
+function Pool.hold(holds: { Point }, x: number, z: number, reach: number): number?
+	local best, near = nil :: number?, reach * reach
+	for i, one in holds do
+		local far = (one.x - x) ^ 2 + (one.z - z) ^ 2
+		if far <= near then
+			best, near = i, far
+		end
+	end
+	return best
 end
 
 -- The way the waves run there: to the shallow end and on along the canals to the capsule. Towards the middle of a canal as well, so that
@@ -276,6 +317,11 @@ function Pool.step(net: Net, x: number, z: number, dt: number, people: { Point }
 	return x, z
 end
 
+-- How high over the deck the underside of something that floats is. Without water it lies on the bottom. sink: how deep it lies in the water.
+function Pool.lies(net: Net, x: number, z: number, level: number, sink: number): number
+	return math.max(-Pool.depth(net, x, z), Pool.surface(level) - sink)
+end
+
 function Pool.home(net: Net, x: number, z: number): boolean
 	return (x - net.home.x) ^ 2 + (z - net.home.z) ^ 2 < 3.5 ^ 2
 end
@@ -367,19 +413,28 @@ function Pool.cover(one: Chute): (Rect, number)
 	return { x = one.x + one.dx * 8 - one.dz * 4.5, z = one.z + one.dz * 8 + one.dx * 4.5, w = 16, d = 16 }, low
 end
 
--- The slide whose mouth this is, for somebody on the floor upstairs. storey: how much further along Z that floor lies.
-function Pool.mouth(net: Net, x: number, z: number, more: number): number?
-	for i, slide in net.slides do
-		local m = slide.mouth
-		local along, aside = (x - m.x) * m.dx + (z - m.z) * m.dz, math.abs((x - m.x) * m.dz - (z - m.z) * m.dx)
-		if along > -2.5 - more and along < 3 + more and aside < 3 + more then
-			return i
-		end
+-- How far somebody upstairs has come past the edge of a mouth, and how far off its middle line they are.
+function Pool.along(slide: Slide, x: number, z: number): (number, number)
+	local m = slide.mouth
+	return (x - m.x) * m.dx + (z - m.z) * m.dz, math.abs((x - m.x) * m.dz - (z - m.z) * m.dx)
+end
+
+-- How far a point of the ground floor's map is from where somebody on the slide could be, between these two places on it.
+function Pool.off(slide: Slide, x: number, y: number, z: number, from: number, to: number, fast: boolean?): number
+	local best = math.huge
+	for far = math.max(0, from), math.max(0, to) + 2, 3 do
+		local sx, sz, sy = Pool.at(slide, math.min(far, Pool.whole(slide, fast)), fast)
+		best = math.min(best, (sx - x) ^ 2 + (sz - z) ^ 2 + (sy - y) ^ 2)
 	end
-	return nil
+	return math.sqrt(best)
 end
 
 -- The duck --------------------------------------------------------------------------------------------------------
+
+-- How far it has drifted by now. It stands still without water, and while the whistle blows.
+function Pool.drifted(far: number, at: number, drifts: boolean, clock: number): number
+	return if drifts then far + math.max(0, clock - at) * Pool.Duck.pace else far
+end
 
 -- Back and forth along its way. far: studs it has drifted. The answer is where it is and the way it looks.
 function Pool.duck(net: Net, far: number): (number, number, number, number)
@@ -402,6 +457,14 @@ end
 
 -- Where the three sit on its back, in the space of the model: behind the head, which looks along +Z.
 Pool.Seats = { Vector3.new(0, Pool.Duck.high, -2), Vector3.new(-3, Pool.Duck.high - 0.3, -5), Vector3.new(3, Pool.Duck.high - 0.3, -5) }
+
+-- Where that seat is, over the deck, when the duck has drifted so far, and the way it looks.
+function Pool.seat(net: Net, far: number, level: number, number: number): (number, number, number, number, number)
+	local x, z, dx, dz = Pool.duck(net, far)
+	local spot = Pool.Seats[number]
+	-- The model looks along +Z and the map runs mirrored along X, so its left is our right.
+	return x - spot.X * dz + spot.Z * dx, Pool.lies(net, x, z, level, Pool.Duck.sinks) + spot.Y, z + spot.X * dx + spot.Z * dz, dx, dz
+end
 
 -- Walking on the tower --------------------------------------------------------------------------------------------
 

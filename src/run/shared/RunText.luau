@@ -452,6 +452,7 @@ RunText.Notices = {
 	PoolCough = { "COUGH, COUGH", "You were down there for very long.", "warn" },
 	PoolWarm = { "WELL DONE", "A fifth faster for a minute.", "good" },
 	PoolSteam = { "STEAM", "Nobody sees further than 15 studs.", "info" },
+	PoolFloats = { "IT FLOATS", "Too heavy to swim with. Push it instead.", "info" },
 	PoolDry = { "DRY AGAIN", "No more prints.", "good" },
 	PoolHome = { "WASHED HOME", "It floated all the way to the capsule.", "good" },
 	PoolDiver = { "NEW RECORD", "Yellow: the best thing under water.", "good" },

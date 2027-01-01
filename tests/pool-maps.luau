@@ -155,7 +155,7 @@ return function(modules: any, from: number, to: number): string
 			rooms[slide.room] = true
 			local m = slide.mouth
 			check("it begins upstairs", m.z > 380 and plan.rooms[slide.top].box.z > 380 and foot[id(math.round((m.x - m.dx * 4) / 2) * 2, math.round((m.z - m.dz * 4) / 2) * 2)] ~= nil)
-			check("somebody in the mouth is found", Pool.mouth(net, m.x, m.z, 0) ~= nil)
+			check("somebody in the mouth is found", Pool.along(slide, m.x + m.dx, m.z + m.dz) == 1)
 			local box = plan.rooms[slide.room].box
 			check("it ends in a large room, not in the basin or beside the capsule", slide.room ~= net.hall and slide.room ~= 1 and box.w * box.d >= 3200)
 			local _, _, _, dx, dz = Pool.at(slide, slide.long)

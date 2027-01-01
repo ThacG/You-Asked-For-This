@@ -77,9 +77,9 @@ local function drop(prints: Prints, slot: number)
 	prints.changed[slot] = true
 end
 
-function Moon.fade(prints: Prints, now: number)
+function Moon.fade(prints: Prints, now: number, life: number?) -- life: wet ones at the swimming pool dry sooner
 	for slot, one in prints.slots do
-		if now - one.born >= Moon.Life then
+		if now - one.born >= (life or Moon.Life) then
 			drop(prints, slot)
 		end
 	end

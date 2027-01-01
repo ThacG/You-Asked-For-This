@@ -17,6 +17,8 @@ function StateService.Init()
 	StateService.Steer.Name, StateService.Steer.Parent = "Steer", folder
 	StateService.Vine = Instance.new("RemoteEvent") -- "Grab" with the number of a vine, or "Drop". Back comes "No", see JungleActs
 	StateService.Vine.Name, StateService.Vine.Parent = "Vine", folder
+	StateService.Pool = Instance.new("RemoteEvent") -- "Slide" with its number and whether they ran, "Hold" with a number, "Duck", "Off". Back comes "No", see PoolActs
+	StateService.Pool.Name, StateService.Pool.Parent = "Pool", folder
 	notice = Instance.new("RemoteEvent")
 	notice.Name, notice.Parent = "Notice", folder
 	folder.Parent = ReplicatedStorage
@@ -25,6 +27,7 @@ end
 StateService.Look = nil :: any
 StateService.Steer = nil :: any
 StateService.Vine = nil :: any
+StateService.Pool = nil :: any
 StateService.Request = nil :: any -- set in Init, listened to by RunDirector
 
 function StateService.Set(name: string, value: any)

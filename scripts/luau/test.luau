@@ -595,12 +595,18 @@ local function theatre(studio: boolean): any
 	function methods:GetAttribute(name: string): any
 		return raw(self).attributes[name]
 	end
+	function methods:GetAttributes(): { [string]: any }
+		return table.clone(raw(self).attributes)
+	end
 	function methods:SetAttribute(name: string, value: any)
 		assert(value == nil or type(value) == "string" or type(value) == "number" or type(value) == "boolean" or type(value) == "userdata", `attribute {name} cannot hold a {type(value)}`)
 		if raw(self).attributes[name] ~= value then
 			raw(self).attributes[name] = value
 			if raw(self).watch[name] then
 				raw(self).watch[name]:Fire()
+			end
+			if raw(self).signals.AttributeChanged then
+				raw(self).signals.AttributeChanged:Fire(name)
 			end
 		end
 	end
@@ -627,6 +633,14 @@ local function theatre(studio: boolean): any
 	end
 	function methods:FindFirstChildOfClass(class: string): any
 		return child(self, "ClassName", class)
+	end
+	function methods:FindFirstChildWhichIsA(class: string): any
+		for _, one in raw(self).children do
+			if one:IsA(class) then
+				return one
+			end
+		end
+		return nil
 	end
 	function methods:GetChildren(): { any }
 		return table.clone(raw(self).children)
@@ -1145,6 +1159,12 @@ for part = 1, 5 do -- 250 pools in all
 		}, part * 50 - 49, part * 50)
 	end
 end
+later("pool", function(test)
+	return test(node(RUN), theatre)
+end)
+later("pool-client", function(test)
+	return test(theatre)
+end)
 later("pool-build", function(test)
 	return test(load(maze).of("Pool"), theatre)
 end)
@@ -1170,7 +1190,7 @@ later("homeward", function(test) -- who may be moved by a problem or a monster, 
 	local Lands = load(`{SERVER}/Open/Lands.luau`)
 	return test(load(`{SERVER}/Homeward.luau`), load(`{SERVER}/Creatures/Grid.luau`), load(`{RUN}/Problems.luau`), load(`{RUN}/RunConfig.luau`), load(`{RUN}/Places.luau`), function(place: string): any
 		return if place == "Supermarket" then load(layout) elseif Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
-	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic", "Airport" }, theatre)
+	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic", "Airport", "Pool" }, theatre)
 end)
 later("storm", function(test) -- the tornado: its rules on real maps, and what it does on the pretend server
 	local Lands = load(`{SERVER}/Open/Lands.luau`)

@@ -33,7 +33,7 @@ SmashService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractSe
 SmashService.Noise = nil :: ((Vector3, number, any?) -> ())? -- set by CreatureService: where, how loud, and which creature made it
 
 -- set by whoever minds what breaks, in map space: a piece of furniture, a piece of wall or something hanging
-SmashService.Broke = nil :: ((number, number) -> ())?
+SmashService.Broke = nil :: ((number, number, boolean?) -> ())? -- the last one: it was a wall
 
 local LOUD = { Light = 45, Firm = 80, Tall = 95 } :: { [string]: number }
 local BUMP = 18 -- running into small things at this speed knocks them over
@@ -263,7 +263,7 @@ local function breach(now: Scene, breaches: { Smash.Breach }, x: number, z: numb
 		end
 		local gone = one.gone
 		if SmashService.Broke then
-			SmashService.Broke(gone.x, gone.z)
+			SmashService.Broke(gone.x, gone.z, true)
 		end
 		local alongX = one.wall.w >= one.wall.d
 		local from, to = if alongX then gone.x - gone.w / 2 else gone.z - gone.d / 2, if alongX then gone.x + gone.w / 2 else gone.z + gone.d / 2

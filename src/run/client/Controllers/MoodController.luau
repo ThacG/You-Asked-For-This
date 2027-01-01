@@ -13,6 +13,7 @@ local Fx = require(Client:WaitForChild("Fx"))
 local GaitController = require(script.Parent:WaitForChild("GaitController"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Pool = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("Pool"))
 local RunConfig = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("RunConfig"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local SceneryController = require(script.Parent:WaitForChild("SceneryController"))
@@ -75,7 +76,7 @@ local shop: Instance?
 local dark = false -- a blackout, for the whole contract or until somebody restarts the generator
 local before: { [string]: any }?
 local worn: { [string]: any }? -- NIGHT, FLIGHT or nothing
-local misty = false
+local misty, steamy = false, false
 local closedAt: number? -- when the power went
 local glowing = 0 -- the red lamps
 local thump = 0
@@ -107,10 +108,11 @@ local function dress()
 	local docked, mood = SceneryController.Docked(), shop and MOODS[shop:GetAttribute("Mood") or ""]
 	local want: { [string]: any }? = if Players.LocalPlayer:GetAttribute("InCinematic") then nil elseif not docked or not workspace:FindFirstChild("ContractMap") then FLIGHT elseif shop then (if shop:GetAttribute("Open") then OPEN elseif dark then PITCH elseif not mood then NIGHT elseif closedAt and os.clock() - closedAt > 2 then mood.dusk else mood.day) else nil
 	local fog = shop ~= nil and want ~= nil and want ~= FLIGHT and want ~= OPEN and shop:GetAttribute("Fog") == true
-	if want == worn and fog == misty then
+	local steam = want ~= nil and Players.LocalPlayer:GetAttribute("InSteam") == true -- see PoolController
+	if want == worn and fog == misty and steam == steamy then
 		return
 	end
-	worn, misty = want, fog
+	worn, misty, steamy = want, fog, steam
 	SceneryController.Open(want == OPEN)
 	if want ~= OPEN then
 		Weather.clear()
@@ -118,6 +120,10 @@ local function dress()
 	if want and fog then -- a grey wall that comes along with you
 		want = table.clone(want)
 		want.FogStart, want.FogEnd, want.FogColor = 4, 52, want.FogColor:Lerp(Color3.fromRGB(150, 158, 160), 0.42)
+	end
+	if want and steam then
+		want = table.clone(want)
+		want.FogStart, want.FogEnd, want.FogColor = 3, Pool.Sauna.sight + 2, Color3.fromRGB(196, 210, 206)
 	end
 	for key, value in before or {} :: { [string]: any } do
 		(Lighting :: any)[key] = value
