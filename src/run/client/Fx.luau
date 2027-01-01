@@ -39,6 +39,9 @@ end
 -- The clouds that were filmed in 3D, and what stands in for them in a live game until they are uploaded. Both have 8 by 8 frames.
 local OLD = { Puff = "DustPuff", Billow = "DustPuff" } :: { [string]: string }
 local function picture(art: string): string
+	if art == "Jet" then -- the same puff, but it is steam, so the older steam stands in for it
+		return Art.either("FxPuff.png", "FxSteam.png")
+	end
 	return if OLD[art] then Art.either(`Fx{art}.png`, `Fx{OLD[art]}.png`) else Art.of(`Fx{art}.png`)
 end
 
@@ -417,7 +420,8 @@ function Fx.Doors(frame: CFrame, half: number, high: number)
 				local jet = Instance.new("Attachment")
 				jet.CFrame = CFrame.lookAt(V(spot[1] * half, spot[2], -0.6), V(spot[1] * half * 1.45, spot[2] + 0.8, -5))
 				jet.Parent = part
-				gas(jet, "Steam", 3, spot[3], 1.4, { EmissionDirection = Enum.NormalId.Front, Speed = N(4, 15), SpreadAngle = Vector2.new(13, 13), Transparency = S(0.1), Acceleration = V(0, 3, 0), Drag = 2.6 })
+				local wide = spot[3]
+				gas(jet, "Jet", 3, wide, 1.5, { Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, wide * 0.45), NumberSequenceKeypoint.new(0.3, wide * 1.3, wide * 0.15), NumberSequenceKeypoint.new(1, wide * 2, wide * 0.3) }), FlipbookBlendFrames = true, EmissionDirection = Enum.NormalId.Front, Speed = N(5, 18), SpreadAngle = Vector2.new(8, 8), Rotation = N(-16, 16), RotSpeed = N(0), Color = ColorSequence.new(Color3.fromHex("F1F4F4")), Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.15), NumberSequenceKeypoint.new(0.5, 0.3), NumberSequenceKeypoint.new(1, 1) }), Acceleration = V(0, 3, 0), Drag = 2.6 })
 			end
 		end)
 	end
