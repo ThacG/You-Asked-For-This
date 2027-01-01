@@ -4,7 +4,7 @@ What is true in the game today, on one page. The numbers come from the code, and
 
 ## Modes
 
-The leader picks the mode when creating a party. Everyone can see it above the pad. The crew stays in that mode after a disconnect or another shift. Levels, money, items, abilities and the index carry across modes. Endless is the usual run and the default for older tickets. The contract of the day stays a separate choice on the Endless form. Monster shift and Story are previews in Studio only.
+The leader picks the mode when creating a party. Everyone can see it above the pad. The crew stays in that mode after a disconnect or another shift. Levels, money, items, abilities and the index carry across modes. Endless is the usual run and the default for older tickets. The contract of the day stays a separate choice on the Endless form. Monster shift and [Story](#story) are previews in Studio only.
 
 **Quick shift** is one contract for one to four people. Head office offers three finished contracts in different places. Vote for easy, medium or hard within 10 seconds. You may change your vote. Only votes from people still aboard count. A tie goes to the easier choice and no votes means easy. There is no writing and no vote to go deeper.
 
@@ -25,6 +25,17 @@ Two to four players take one turn each as the monster in seeded order. In Studio
 - A disconnected hunter stops until they return. The clock continues. Returning players keep their role and scores. Absent turns move behind present players, and late practice arrivals take the next unused seat and join the end of the order. If fewer than two remain between rounds, the capsule waits a boarding interval before settling. ANOTHER SHIFT starts a fresh order and score.
 
 The rules live in `MonsterShift.luau`, with `Run.luau` advancing the same run and `MonsterDriver.luau` driving the hunter. The screens are in `MonsterDesk.luau` and follow `assets/previews/Concept_MonsterShift_A.png`: three files to pick from, the sign with the bar that shows the line in front of the door, two round buttons, and the plaque with the points between rounds and at the end. Existing attack sounds are DinosaurSnap, GhostWail, ClownHonk, WolfClaws and ZombieGrab. A separate Chef would need its own attack and special sounds. MsPick and MsSwap start a round, MsSaved says that somebody is back up.
+
+### Story
+
+Story is played in chapters. They are not in this repository: they are added when the game is packed, and without them the mode does not exist. Until they are finished it is only offered in Studio.
+
+- A chapter always has the same map, monster and printed contract, one goal, one rule of its own and a short film before and after, which everybody can skip.
+- Chapters open one after another. The leader picks from those the leader has opened, and everybody who is there at the end has finished it, also whoever joined late. Every chapter can be played again.
+- There is no clock and nobody loses anything. Whoever goes down gets up at the last checkpoint after 6 seconds. When everybody is down the chapter goes on from the last checkpoint after 3 seconds, and the monster comes back from far away.
+- Progress is saved per player at every checkpoint. Whoever comes back to a running chapter stands where the crew is.
+- Money and experience follow the time played, like a contract of that length and difficulty, and only for stretches that were finished. Waiting earns nothing, and a chapter that somebody has finished before pays a third.
+- Each chapter gives something to wear that exists nowhere else. It changes nothing but the looks.
 
 ## A run
 

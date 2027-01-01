@@ -1,5 +1,9 @@
 # Tasks
 
+## Story, 2 January 2027
+
+Start a chapter in Studio with the Workspace attributes DevMode = Story, DevChapter and DevCheckpoint. Look at the chapter note on the party panel (phone, tablet, desktop, controller), films and skipping, checkpoints, going down alone and together, leaving and coming back with two players, and the result screen. The note on the panel was built without a picture of its own, so it needs a rating.
+
 ## Quick shift, 2 January 2027
 
 Quick shift is implemented. Check the paper ballot in Studio on phone, tablet and desktop, with gamepad and first-person mouse. Measure opening within 30 seconds with four clients, verify teleport return and repeated shifts, and review the finished screen before release.
