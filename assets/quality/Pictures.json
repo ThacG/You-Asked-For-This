@@ -3720,6 +3720,57 @@
   },
   "stamp": "a2ec2f340cc0"
  },
+ "Concept_Effect_HugeWorm_A.png": {
+  "kind": "effect",
+  "by": "gpt-image-2.6-sunburst on ElevenLabs",
+  "faults": [
+   "the streams of sand are thin dotted lines and will be lost against a bright sky"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "27cbc1b960b9"
+ },
+ "Concept_Effect_HugeCyclops_A.png": {
+  "kind": "effect",
+  "by": "Codex",
+  "faults": [
+   "the ring of dust in the smash is one wall behind the door, it should have gaps"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "c2c57bef3431"
+ },
+ "Concept_Effect_HugeHouse_A.png": {
+  "kind": "effect",
+  "by": "Codex",
+  "faults": [
+   "the skirt of dust should be wider than the house on every side"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "733f34d532b5"
+ },
  "Concept_Party_D_Chapter.png": {
   "kind": "screen",
   "by": "Claude Code",

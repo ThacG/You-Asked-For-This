@@ -14,7 +14,7 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | --- | --- | --- | --- |
 | **Bugs** | | | |
 | 1 | The words ANOTHER RUN overlap with the crew's dots on the button | Seen in Thac's screenshot | Done, seen in Studio. Lamps for a crew of four only reckoned |
-| 2 | An item in the hand disappears at once, together with the hand. Seen in the swimming pool with the alarm clocks | Not looked into | Done, rule tests. Not yet looked at in Studio |
+| 2 | An item in the hand disappears at once, together with the hand. Seen in the swimming pool with the alarm clocks | Not looked into | Done, seen in Studio |
 | 3 | The capsule cannot be entered or left walking backwards | Not looked into | Done, both ways walked in Studio |
 | 4 | The intern of the side job is invisible, only the label shows | Likely cause found in the code: the screen copies the intern before all of its parts have arrived and hides the original (walk in JobController) | Done, seen in Studio |
 | 5 | Kaiju stay at one edge, seen in Candyland. They should roam, on every map | Found in the code: under the open sky giants are made to stand at the edge between two attacks (Giant.luau) | Done, seen in Studio with the kaiju, rule tests on every open map |
@@ -30,19 +30,19 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | 13 | One change to the extras | Details in the private folder on Thac's computer | Built, rule tests pass, needs a new Capsule Run file |
 | **Added on 2 January** | | | |
 | 21 | The tornado looks like a problem, not like a monster. Give it an identity, such as a face | It has a small face on a band (StormController), which nobody notices. Needs a new picture, rated, before anything is built | Done: new character with a face, seen in Studio. Its index picture has to be drawn again |
-| 22 | The chocolate river of Candyland carries players and items. The rivers of all other maps do nothing | Every place with flowing water or lava has to be looked at one by one. Still water stays still | Forest, jungle and underwater currents carry people and items. Jungle seen in Studio, forest and underwater not yet |
-| 23 | Things you walk or fall through: the stairs to the second storey of a house, roofs of some houses. Forest, jungle or moon, Thac is not sure. Check collisions thoroughly, on every map | Not looked into. Needs a check that goes over every model of every place, so that it cannot come back | Every place is checked by a test, faults repaired. Some houses still have to be walked in Studio |
+| 22 | The chocolate river of Candyland carries players and items. The rivers of all other maps do nothing | Every place with flowing water or lava has to be looked at one by one. Still water stays still | Done: forest, jungle and underwater currents carry people and items. Forest and jungle seen in Studio, underwater not yet |
+| 23 | Things you walk or fall through: the stairs to the second storey of a house, roofs of some houses. Forest, jungle or moon, Thac is not sure. Check collisions thoroughly, on every map | Not looked into. Needs a check that goes over every model of every place, so that it cannot come back | Every place is checked by a test. Three stairs rebuilt and climbed in Studio. Some other houses still have to be walked |
 | 24 | Lava hurts for as long as somebody stands in it. It no longer moves them away. Seen in the volcano | Found in the code: 20 health and a jump to the shore (VolcanoActs). Everything else that puts people somewhere else when they touch something has to be looked at too | Done, measured in Studio: 14 health a second, nobody is moved |
 | 25 | Thac gets lost a lot. Finding the way has to be easier | A compass strip below the clock, signs along the way home in every building and at the crossings of the city, a soft light over the capsule outdoors. See [game rules](../GAME_RULES.md#finding-the-way) | Done, seen in Studio. No mark from the gate yet |
 | **New** | | | |
-| 14 | [The red pen](#14-the-red-pen) | Picked by Thac, designed by Claude Code | Done, written with in Studio by one player. Its model and four sounds are being made |
-| 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Rules and code done, rule tests. Pictures being drawn, not yet played |
-| 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, who set the rules: one for the crew, once per run, a good one lets them go on | Done, form seen in Studio, sounds made. Not yet played with an answer from the AI |
+| 14 | [The red pen](#14-the-red-pen) | Picked by Thac, designed by Claude Code | Done, written with in Studio by one player, looked at on a phone. Model and sounds finished |
+| 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Rules and code done, rule tests. Most pictures drawn, not yet played |
+| 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, who set the rules: one for the crew, once per run, a good one lets them go on | Done, played in Studio with an answer from the AI, sounds made |
 | 17 | [The target writes a review](#17-the-target-writes-a-review) | Picked by Thac, designed by Claude Code. Numbers are proposals | Done, seen in Studio, sounds made |
-| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | System and first four done, seen in Studio and rated, sounds made. Next four being built |
-| 26 | More in the shop, and cosmetics that unlock by level like items and abilities | Asked for by Thac, see [section 18](#18-items-abilities-and-levels) | 40 looks by level, a better compass and ten decorations built. Models of the decorations being made, looks not yet seen in Studio |
-| 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | All ten being drawn. Rules for the sandworm, cyclops and haunted house done, their models being built |
-| 27 | [More modes](#27-more-modes): Quick shift, Monster shift and Story | Picked by Thac on 2 January, designed by Claude Code | Quick shift done with one player. Monster shift done with one player, both need two. Story designed |
+| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | System and first four done, seen in Studio and rated. Glue bottle and paper storm play well and are being made prettier, desk fan built, shift to the end in work |
+| 26 | More in the shop, and cosmetics that unlock by level like items and abilities | Asked for by Thac, see [section 18](#18-items-abilities-and-levels) | 40 looks by level, a better compass and ten decorations built with their models. Looks and decorations not yet seen in Studio |
+| 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | Sandworm, cyclops, haunted house, stone colossus and hungry plant: rules, models and sounds done, played or filmed in Studio. Effects of the first three in their second round. Hydra and jellyfish: rules done, models in work. Centipede, sky whale and walking volcano: pictures only |
+| 27 | [More modes](#27-more-modes): Quick shift, Monster shift and Story | Picked by Thac on 2 January, designed by Claude Code | Quick shift and Monster shift done with one player, both need two. Story: first six chapters built, the first played to its end |
 | 20 | [New words](#20-new-words-without-an-end) | When nothing else is open, until `/stop` | Open |
 
 ## 14. The red pen
@@ -155,11 +155,11 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 
 | Level | Item | What it does |
 | --- | --- | --- |
-| 2 | Bubble wrap | Wrap yourself or a colleague. The next hit costs nothing, pops loudly and throws you back |
+| 2 | Bubble wrap | Done, seen in Studio |
 | 6 | Glue bottle | A puddle that holds whatever steps in: monsters, loot, colleagues |
 | 10 | Grappling stapler | Shoots a chain of paper clips. Pulls you to a wall or a ledge, and light things or colleagues to you |
-| 14 | Desk fan | Stands where you put it and blows everything away: loot, smoke, small monsters, people who jump |
-| 18 | Inflatable boss | Blows itself up where you throw it. Monsters argue with it, then it bursts and pushes everything away |
+| 14 | Desk fan | Done, written with in Studio by one player, looked at on a phone. Model and sounds finished |
+| 18 | Inflatable boss | System and first four done, seen in Studio and rated. Glue bottle and paper storm play well and are being made prettier, desk fan built, shift to the end in work |
 | 24 | Emergency slide | Unrolls 30 studs as a bridge, a ramp or a slide from one floor to the next |
 | 30 | Revolving doors | Two doors for two walls. In through one, out of the other, monsters too |
 | 40 | Company magnet | Pulls loot from the whole room, and every robot and suit of armour with it |
@@ -171,8 +171,8 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 3 | Overtime | Six seconds of running like mad, then four of panting |
 | 8 | Stamp of approval | A house-sized stamp falls where you look. Monsters lie flat, colleagues bounce |
 | 12 | Paper storm | Paper whirls around you, and nobody sees who is inside |
-| 16 | Swap shift | You and whoever you look at trade places, monster or colleague. Never into something solid |
-| 22 | Going up | A lift shoots out of the floor under you and carries whoever stands on it |
+| 16 | Swap shift | Done, played in Studio with an answer from the AI, sounds made |
+| 22 | Going up | Done: forest, jungle and underwater currents carry people and items. Forest and jungle seen in Studio, underwater not yet |
 | 28 | Fire drill | Bells and sprinklers. Every monster around leaves the building, and the floor is wet |
 | 36 | Ctrl+Z | You are back where you were six seconds ago, with the health you had then |
 | 32 | Hundred-hit shift (anime) | You blink from monster to monster with afterimages, and all the hits land at once at the end |

@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Common = ReplicatedStorage:WaitForChild("Common")
+local Art = require(Common:WaitForChild("Art"))
 local Flair = require(Common:WaitForChild("Flair"))
 local Settings = require(Common:WaitForChild("Settings"))
 local Shop = require(Common:WaitForChild("Shop"))
@@ -106,6 +107,21 @@ local function walk(player: Player, walker: Walker)
 end
 
 -- Cheers ------------------------------------------------------------------------------------------------------------------------------------
+-- One sound where they stand, as loud as this player wants effects.
+local function hear(at: Vector3, name: string, volume: number)
+	local stand, voice = Instance.new("Attachment"), Instance.new("AudioEmitter")
+	stand.Name, stand.Parent, stand.WorldPosition = "Cheer", workspace.Terrain, at
+	voice:SetDistanceAttenuation({ [0] = 1, [12] = 0.75, [Flair.Reach] = 0 })
+	voice.Parent = stand
+	local player, wire = Instance.new("AudioPlayer"), Instance.new("Wire")
+	player.Volume = volume * Settings.of(Players.LocalPlayer, "Effects") / 100
+	Art.hear(player, name)
+	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, voice, player
+	player.Parent = stand
+	player:Play()
+	task.delay(8, stand.Destroy, stand)
+end
+
 function FlairShow.cheer(player: Player)
 	local walker, item = walkers[player], Shop.get(player:GetAttribute("EquipCheer"))
 	local cheer = item and Flair.Cheers[item.id]
@@ -116,6 +132,7 @@ function FlairShow.cheer(player: Player)
 		return
 	end
 	walker.cheered = os.clock()
+	hear(root.Position, if cheer.out > 10 then "CheerFirework" else "CheerPop", if cheer.up < 5 then 0.3 else 0.6)
 	local colors, bits = Flair.colors(item.id, item), {}
 	for i = 1, math.max(4, math.floor(cheer.count * share() * (if calm() then 0.4 else 1))) do
 		local part = piece(Vector3.new(cheer.size[1], cheer.size[2], cheer.size[3]), Color3.fromHex(colors[(i - 1) % #colors + 1]));

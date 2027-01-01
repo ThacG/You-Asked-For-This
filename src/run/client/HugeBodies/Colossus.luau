@@ -10,13 +10,14 @@ local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
 local MoodController = require(Client:WaitForChild("Controllers"):WaitForChild("MoodController"))
+local Poses = require(Client:WaitForChild("Poses"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 
 local V = Vector3.new
 local ROCK, DARK, MOSS, WOOD, CLOTH, GOLD, EYE = "8C8A86", "6F6D6A", "6E8F3A", "7A5636", "D9C39A", "E8C45A", "7FF0C4"
 local CHANNEL = "Creatures"
 
-local Colossus = { busy = { Wake = true, Walk = true, Sit = true }, out = "ColossusStep" }
+local Colossus = { pose = Poses.Bench, busy = { Wake = true, Walk = true, Sit = true }, out = "ColossusStep" }
 Colossus.kinds = {
 	Colossus = {
 		order = { "Body", "Head", "Lids", "ArmL", "ArmR", "HandL", "HandR", "LegL", "LegR", "ShinL", "ShinR", "Ladder", "Chest" },
@@ -101,9 +102,9 @@ end
 
 function Colossus.changed(now: any, mode: string)
 	if mode == "Wake" then
-		Sfx.at(now.at, "ColossusWake", 1, 240, 0.6, CHANNEL)
+		Sfx.at(now.at, "ColossusWake", 1, 240, 1, CHANNEL)
 	elseif mode == "Reach" then
-		Sfx.at(now.at, "ColossusWake", 1, 200, 0.75, CHANNEL)
+		Sfx.at(now.at, "ColossusWake", 1, 200, 1.1, CHANNEL)
 	end
 end
 
@@ -170,7 +171,7 @@ function Colossus.draw(now: any, time: number, dt: number)
 	HugeArt.hang(rig, "Lids", CFrame.new(0, 3.4 * (1 - now.shut) * scale, 0))
 	-- Its arms: folded over its knees, swinging as it walks, and one through the wall of a building.
 	local reach = mode == "Reach" or mode == "Hand" or mode == "Lift"
-	now.lean = ease(now.lean, if reach then (if mode == "Lift" then 2.2 else 1.25) elseif stands then 0 else 0.55, 3, dt)
+	now.lean = ease(now.lean, if reach then (if mode == "Lift" then 2.2 else 0.95) elseif stands then 0 else 0.85, 3, dt)
 	local swing = if stands then math.sin(now.clock * 1.65) * 0.3 else 0
 	HugeArt.hang(rig, "ArmR", CFrame.Angles(-now.lean + swing, 0, 0))
 	HugeArt.hang(rig, "HandR", CFrame.Angles(if reach then -0.35 else -0.4, 0, 0))
@@ -196,16 +197,16 @@ function Colossus.draw(now: any, time: number, dt: number)
 	end
 	if (sleeps or mode == "Still") and now.clock >= now.nextAt then -- whoever listens hears that the hill hums
 		now.nextAt = now.clock + 7
-		Sfx.at(now.at + Vector3.yAxis * 8, "ColossusHum", if sleeps then 0.8 else 0.25, if sleeps then 90 else 40, 0.5, CHANNEL)
+		Sfx.at(now.at + Vector3.yAxis * 8, "ColossusHum", if sleeps then 0.8 else 0.25, if sleeps then 90 else 40, 1, CHANNEL)
 	elseif mode == "Wake" then
 		thump(now.at, 0.5, 70)
 	end
 end
 
--- On the bench, side by side.
+-- On the bench, side by side, with the view behind it. The bench stands at 25.9 above the ground it sits on, and the body is at 8.
 function Colossus.seat(now: any, player: Player): CFrame?
 	local body = now.own.up
-	return body and body * CFrame.new(((player.UserId % Huge.Stone.seats) - 1.5) * 3.4 * now.scale, 19 * now.scale, -3.4 * now.scale)
+	return body and body * CFrame.new(((player.UserId % Huge.Stone.seats) - 1.5) * Huge.Stone.apart * now.scale, (Huge.Stone.bench - 8) * now.scale + 1.7, -1.6 * now.scale)
 end
 
 return Colossus

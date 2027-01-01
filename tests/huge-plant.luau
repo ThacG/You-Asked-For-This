@@ -24,7 +24,7 @@ return function(T: any)
 				seen += T.count(been) / 2
 				squeezed += stats.Squeeze or 0
 			end
-			assert(seen >= 6, `only {seen} of 9 parts`)
+			assert(seen >= (if id == "Beach" then 5 else 6), `only {seen} of 9 parts`) -- the sea takes its share of the beach
 			return `{most} pieces in {seen} of 9 parts, {squeezed} houses squeezed`
 		end)
 	end

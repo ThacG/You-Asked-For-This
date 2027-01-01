@@ -27,13 +27,6 @@ local BELOW = 1.7 -- the middle of the body hangs this far under the hands
 local JAW = CFrame.new(0, Jungle.Hinge.y - 1, Jungle.Hinge.z) -- from the hook of a plant, which is one stud over its foot
 local AGAIN = 0.15 -- seconds without a jump until the next one counts as a new press
 
-local HANG = { -- both arms up, legs together and a little behind
-	Root = CFrame.identity, Waist = CFrame.Angles(0.08, 0, 0), Neck = CFrame.Angles(0.2, 0, 0),
-	LeftHip = CFrame.Angles(-0.25, 0, 0.04), RightHip = CFrame.Angles(0.15, 0, -0.04), LeftKnee = CFrame.Angles(-0.7, 0, 0), RightKnee = CFrame.Angles(-0.4, 0, 0),
-	LeftShoulder = CFrame.Angles(2.95, 0, 0.12), RightShoulder = CFrame.Angles(3.05, 0, -0.12), LeftElbow = CFrame.Angles(0.15, 0, 0), RightElbow = CFrame.Angles(0.1, 0, 0),
-	LeftAnkle = CFrame.Angles(-0.4, 0, 0), RightAnkle = CFrame.Angles(-0.4, 0, 0),
-} :: Poses.Pose
-
 type Swing = Jungle.Swing
 type Rope = { hook: BasePart, vine: Jungle.Vine, art: Props.Prop?, line: Part?, bright: boolean, phase: number, hidden: boolean }
 type Jaw = { part: BasePart, at: CFrame, top: boolean }
@@ -245,11 +238,11 @@ local function pose()
 		local id = rope.hook:GetAttribute("Rider")
 		local who = if mine and mine.rope == rope then me elseif id then Players:GetPlayerByUserId(id :: number) else nil
 		if who and who.Character then
-			Poses.apply(who.Character, HANG, 1)
+			Poses.apply(who.Character, Poses.Hang, 1)
 		end
 	end
 	if flies and me.Character then
-		Poses.apply(me.Character, Poses.Hero, math.clamp((os.clock() - flies.since) * 6, 0, 1), HANG)
+		Poses.apply(me.Character, Poses.Hero, math.clamp((os.clock() - flies.since) * 6, 0, 1), Poses.Hang)
 	end
 end
 

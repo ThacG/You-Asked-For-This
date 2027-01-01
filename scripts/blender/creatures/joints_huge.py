@@ -6,7 +6,7 @@ import math
 from joints7 import mul, shift, turn
 
 PI = math.pi
-GROWN = {"Sandworm": 4.4, "Cyclops": 4.45, "HauntedHouse": 3.6, "Sandworm_Mound": 2.6, "Colossus": 4}      # the hill is smaller than the worm in it, or nobody could walk around it
+GROWN = {"Sandworm": 4.4, "Cyclops": 4.45, "HauntedHouse": 3.6, "Sandworm_Mound": 2.6, "Colossus": 4, "Flytrap": 4, "FlytrapVine": 4}      # the hill is smaller than the worm in it, or nobody could walk around it
 DOWN = {"HauntedHouse": 4.51, "Colossus": 5.25}                                                     # this height is 0 in the game: a house that sits has its floor on the ground
 WAKE = 1.25                                                                      # how far the lid of the cyclops opens
 
@@ -38,6 +38,8 @@ def stone(x, h, z):
 
 
 JOINTS = {
+    "Flytrap": {"Pot": (0, 0, 0), **{f"Stem{i + 1}": (0, (7 + 4.6 * i) / 4, 0) for i in range(5)}, "Head": (0, 7.5, 0), "Jaw": (0, 7.25, .125), "Leaf1": (0, 1.75, 1), "Leaf2": (.9, 1.75, -.5), "Leaf3": (-.9, 1.75, -.5)},
+    "FlytrapVine": {"VineA": (0, .15, 0), "VineB": (0, .15, 3), "Flower": (0, .5, 5.5), "Bud": (0, .5, 5.5)},
     "Colossus": both({"Body": stone(0, 8, 0), "Head": stone(-5.5, 21, 8), "Lids": stone(-5.5, 24, 14.6), "ArmL": stone(14, 18.5, .5), "HandL": stone(16.2, 2.6, 1.5), "LegL": stone(7, 8, 1), "ShinL": stone(8, -7, 2),
                       "Ladder": stone(0, 24, -12), "Chest": stone(11.6, 24, 4.5)}),
     "Sandworm": {"Head": (0, AXIS, 0), **{f"Petal{k + 1}": (round(petal(k)[0] * HINGE[0], 3), round(AXIS + petal(k)[1] * HINGE[0], 3), HINGE[1]) for k in range(PETALS)},
@@ -52,6 +54,7 @@ SOLE = 2.9                                                                      
 # How the worm bends for the gate: one collar hangs on the next, at its front edge. In the game they follow each other along a line.
 BEND = {"Sandworm": {f"Seg{i + 1}": (0, AXIS, front(i)) for i in range(10)}}
 UP = {
+    "Flytrap": {"Jaw": "Head", "Leaf1": "Pot", "Leaf2": "Pot", "Leaf3": "Pot"}, "FlytrapVine": {},
     "Colossus": {"Head": "Body", "Lids": "Head", "Ladder": "Body", "Chest": "Body", **{f"{a}{s}": b + (s if b != "Body" else "") for s in "LR" for a, b in (("Arm", "Body"), ("Hand", "Arm"), ("Leg", "Body"), ("Shin", "Leg"))}},
     "Sandworm": {**{f"Seg{i}": f"Seg{i - 1}" for i in range(2, 11)}, "Head": "Seg1", **{f"Petal{k + 1}": "Head" for k in range(PETALS)}},
     "Cyclops": {"Head": "Body", "Eye": "Head", "Lid": "Head", **{f"{a}{s}": b + (s if b != "Body" else "") for s in "LR" for a, b in (("Arm", "Body"), ("Hand", "Arm"), ("Leg", "Body"), ("Shin", "Leg"))}},
@@ -98,7 +101,25 @@ def bow(c, lift=5.556, side=1.944):
     return {"Leg" + c: up, "Shin" + c: mul(back, between([0, -1, 0], shin))}
 
 
+def stems(to=(.3, 6.5, 1), open_=.5):
+    """The plant as src/run/client/HugeBodies/Flytrap.luau draws it: five pieces along a bow from the pot to the head, and its leaves around it."""
+    a, far = (0, 1.75, 0), lambda p, q, t: [x + (y - x) * t for x, y in zip(p, q)]
+    bend = (a[0] - to[0] * .5, a[1] + 3.75, -to[2] * .5)
+    at = lambda t: far(far(a, bend, t), far(bend, to, t), t)
+    out = {}
+    for i in range(5):
+        p, q = at(i / 5), at((i + 1) / 5)
+        d = [y - x for x, y in zip(p, q)]
+        n = math.sqrt(sum(v * v for v in d))
+        d = [v / n for v in d]                                                   # its front looks along d
+        yaw, tip = math.atan2(d[0], d[2]), -math.asin(d[1])
+        out[f"Stem{i + 1}"] = mul(shift(*[u - v for u, v in zip(p, JOINTS["Flytrap"][f"Stem{i + 1}"])]), mul(turn(0, yaw, 0), turn(tip, 0, 0)))
+    return {**out, "Head": (.1, .5, 0, *[u - v for u, v in zip(to, JOINTS["Flytrap"]["Head"])]), "Jaw": (open_, 0, 0), **{f"Leaf{i + 1}": mul(turn(0, i * 2.1, 0), turn(.35, 0, 0)) for i in range(3)}}
+
+
 POSE = {
+    "Flytrap": stems(),
+    "FlytrapVine": {"VineA": (0, PI / 2, 0, -3, .45, 0), "VineB": (0, PI / 2, 0, 0, .45, -3), "Flower": (0, 0, 0, -1.2, 1.5, -5.3), "Bud": (PI, 0, 0, 1.5, 1.4, -5.3)},
     "Colossus": {"Lids": (0, 0, 0, 0, .85, 0)},
     # out of the ground with its mouth open, and the back half still in its furrow
     "Sandworm": {"Seg1": (-.72, 0, 0, 0, 2.9, 6.0), "Head": (.4, .1, 0), "Seg2": (.03, .06, 0), "Seg3": (.1, .07, 0), "Seg4": (.16, .07, 0), "Seg5": (.2, .07, 0), "Seg6": (.2, .07, 0), "Seg7": (.12, .05, 0),
@@ -122,6 +143,16 @@ def place(who, joint, pose=None):
     a, b = [[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]], [[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]]      # x, height, front -> x, y, z and back
     return mul(mul(a, m), b)
 
+
+
+SAME = {"Flytrap_Leaf2": "Leaf1", "Flytrap_Leaf3": "Leaf1"}                       # one model for several joints
+
+
+def laid(who, joint):
+    """Which piece a joint shows, and where it goes in the picture."""
+    like, m = SAME.get(f"{who}_{joint}", joint), place(who, joint)
+    (x, h, z), (a, b, c) = JOINTS[who][joint], JOINTS[who][like]
+    return f"{who}_{like}", mul(m, shift(x - a, c - z, h - b)) if like != joint else m
 
 
 def grown(piece):

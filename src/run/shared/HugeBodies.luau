@@ -8,7 +8,7 @@ local V = Vector3.new
 local function kind(order: { string }, joints: { [string]: { any } }, sole: number?): any
 	local art = { pace = 1, order = order, joints = {} :: { [string]: any }, plain = {} :: { [string]: { any } }, sounds = {}, sole = sole }
 	for _, name in order do
-		art.joints[name] = { at = joints[name][1], parent = joints[name][2] }
+		art.joints[name] = { at = joints[name][1], parent = joints[name][2], like = joints[name][3] } -- like: whose model it shows
 		art.plain[name] = {}
 	end
 	return art
@@ -62,5 +62,17 @@ return {
 			Ladder = { V(0, 24, -12), "Body" }, Chest = { V(11.6, 24, 4.5), "Body" }, -- the chest falls over its left edge
 		}),
 		14
+	),
+	Flytrap = kind( -- every piece of the stem begins at its joint and goes to the front, as the code lays them along a bow
+		{ "Pot", "Stem1", "Stem2", "Stem3", "Stem4", "Stem5", "Head", "Jaw", "Leaf1", "Leaf2", "Leaf3" },
+		{
+			Pot = { V(0, 0, 0) }, Head = { V(0, 30, 0) }, Jaw = { V(0, 29, 0.5), "Head" },
+			Stem1 = { V(0, 7, 0) }, Stem2 = { V(0, 11.6, 0) }, Stem3 = { V(0, 16.2, 0) }, Stem4 = { V(0, 20.8, 0) }, Stem5 = { V(0, 25.4, 0) },
+			Leaf1 = { V(0, 7, 4), "Pot" }, Leaf2 = { V(3.6, 7, -2), "Pot", "Leaf1" }, Leaf3 = { V(-3.6, 7, -2), "Pot", "Leaf1" }, -- one model for all three
+		}
+	),
+	FlytrapVine = kind( -- one piece of vine, and up to 46 of it on a map
+		{ "VineA", "VineB", "Flower", "Bud" },
+		{ VineA = { V(0, 0.6, 0) }, VineB = { V(0, 0.6, 12) }, Flower = { V(0, 2, 22) }, Bud = { V(0, 2, 22) } }
 	),
 } :: { [string]: any }

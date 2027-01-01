@@ -10,6 +10,7 @@ local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
 local HugeThrow = require(Client:WaitForChild("HugeThrow"))
+local Poses = require(Client:WaitForChild("Poses"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 
 local V = Vector3.new
@@ -18,7 +19,7 @@ local CHANNEL = "Creatures"
 local THREADS, PIECES, CORDS = Huge.Jelly.threads, 5, 6
 local RIM, WIDE = 48, 13 -- how high its rim is, and how far from the middle the threads begin
 
-local Jellyfish = { busy = { Charge = true }, out = "JellyDown" }
+local Jellyfish = { pose = Poses.Hang, busy = { Charge = true }, out = "JellyDown" }
 local kind: any = {
 	order = { "Bell", "Rim", "Lamp", "LampOff" },
 	joints = { Bell = { V(0, 52, 0) }, Rim = { V(0, RIM, 0), "Bell" }, Lamp = { V(0, 50, 0), "Bell" }, LampOff = { V(0, 50, 0), "Bell" } },
@@ -75,9 +76,9 @@ function Jellyfish.changed(now: any, mode: string)
 	if mode == "Charge" then
 		Sfx.at(at, "JellyCharge", 1, 200, 1, CHANNEL)
 	elseif mode == "Dim" then
-		Sfx.at(at, "JellyOut", 1, 220, 0.8, CHANNEL)
+		Sfx.at(at, "JellyOut", 1, 220, 1, CHANNEL)
 	elseif mode == "Peek" then
-		Sfx.at(at, "JellyHum", 1, 160, 0.8, CHANNEL)
+		Sfx.at(at, "JellyHum", 1, 160, 1, CHANNEL)
 	end
 end
 
@@ -185,14 +186,14 @@ function Jellyfish.draw(now: any, time: number, dt: number)
 	end
 	if now.clock >= now.nextAt and not charge then
 		now.nextAt = now.clock + 8
-		Sfx.at(now.at + Vector3.yAxis * 30, "JellyHum", if dim then 0.3 else 0.5, 110, if dim then 0.6 else 1, CHANNEL)
+		Sfx.at(now.at + Vector3.yAxis * 30, "JellyHum", if dim then 0.3 else 0.5, 110, if dim then 0.85 else 1, CHANNEL)
 	end
 end
 
 -- On the handle of their thread, turning slowly so that they see all of it.
 function Jellyfish.seat(now: any, player: Player): CFrame?
 	local one = (now.own.threads or {})[player:GetAttribute("HugeVine") or 0]
-	return if one then CFrame.new(one.at - Vector3.yAxis * 3.4) * CFrame.Angles(0, now.clock * 0.25, 0) else nil
+	return if one then CFrame.new(one.at - Vector3.yAxis * 2.7) * CFrame.Angles(0, now.clock * 0.25, 0) else nil
 end
 
 return Jellyfish

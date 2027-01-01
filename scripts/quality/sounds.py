@@ -4,7 +4,7 @@ Thac's or Mint's ear is worth more than the listener.
     python scripts/quality/sounds.py hear [names]                       listens to what is new or changed and gives marks
     python scripts/quality/sounds.py check [names]                      what passes and what has to be made again
     python scripts/quality/sounds.py ear DinosaurRoar 9 "scary now"     what a person heard, by=Mint for Mint
-    python scripts/quality/sounds.py limit SnowRoll tries=12           its tries are used up, so this best take is used below 8 (Thac, 1 January 2027)
+    python scripts/quality/sounds.py limit SnowRoll tries=7 stopped           its tries are used up, so this best take is used below 8 (Thac, 1 January 2027)
     python scripts/quality/sounds.py add Name kind=sound words="a cow mooing" kin="a cow mooing" [scary=1] [brief="..."] [like=GraveBell]
 
 kind: sound, loop, room (quiet background, a loop) or music. words: what it should be recognised as. kin: names from ears.py that are right as well.
@@ -188,9 +188,10 @@ if __name__ == "__main__":
     elif todo == "limit" and rest:
         rows = book()
         tries = next((int(r[6:]) for r in rest if r.startswith("tries=")), 0)
-        if tries < 10 or judged(rest[0], rows[rest[0]])[1] is None:
+        early = "stopped" in rest and tries >= 4                     # three in a row did not beat the best one
+        if not (tries >= 10 or early) or judged(rest[0], rows[rest[0]])[1] is None:
             sys.exit("Only after 10 finished versions or 3 in a row that do not beat the best, and only a file that was heard. See docs/QUALITY_GATE.md")
-        rows[rest[0]]["limit"] = {"stamp": print_of(find(rest[0])), "tries": tries, "on": str(datetime.date.today())}
+        rows[rest[0]]["limit"] = {"stamp": print_of(find(rest[0])), "tries": tries, **({"stopped": True} if early and tries < 10 else {}), "on": str(datetime.date.today())}
         save(rows)
         check([rest[0]])
     elif todo == "add" and rest:
