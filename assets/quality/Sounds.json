@@ -5115,7 +5115,37 @@
   "kind": "sound",
   "words": "a wall creaking and groaning under something heavy that leans on it",
   "like": "CeilingCreak",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "4bb14a5ff3cb",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 7.8,
+    "body": 8.2,
+    "shape": 8.0,
+    "clean": 8.1
+   },
+   "heard": "timber cracking under pressure",
+   "good": "progressive structural failure",
+   "improve": "add deeper wall resonance"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "4bb14a5ff3cb",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ElephantTrumpet": {
   "kind": "sound",
@@ -14073,7 +14103,39 @@
   "words": "a tiny tap on paper",
   "like": "ContractStamp",
   "brief": "the pointer moves over a paper button, one faint soft paper tick, heard all the time",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "feaf2de109bd",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 7.8,
+    "body": 7.8,
+    "shape": 8.0,
+    "clean": 8.2
+   },
+   "heard": "stiff paper flick",
+   "good": "short natural friction and release",
+   "improve": "soften the central knock slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "feaf2de109bd",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 97%, not like a tiny tap on paper"
+   ]
+  }
  },
  "UiHover3": {
   "kind": "sound",
