@@ -432,7 +432,7 @@ local function dome(model: Instance)
 			table.insert(parts, one)
 		end
 	end
-	domes[model] = { model = model, parts = parts, up = if model:GetAttribute("Lifted") then 1 else 0 }
+	domes[model] = { model = model, parts = parts, up = 0 } -- whoever comes later sees it lift at once
 	link(model:GetAttributeChangedSignal("Lifted"), function()
 		if model:GetAttribute("Lifted") then
 			Sfx.at(pivot.Position, SOUNDS.Dome, 0.6, 60, 1.4)

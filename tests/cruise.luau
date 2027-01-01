@@ -504,7 +504,6 @@ return function(run: any, theatre: any): string
 			end
 		end
 		local lx, lz = Floor.map(floor[held.id])
-		print(lx, lz, net.lift[2].x, net.lift[2].z, net.lift[2].turn, state.phase, floor[held.id].Y, from.x, from.z)
 check(say("it arrives on the other deck"), (lx - net.lift[2].x) ^ 2 + (lz - net.lift[2].z) ^ 2 < 36)
 		pass(8)
 		lifts[1].Triggered:Fire(one)

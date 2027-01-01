@@ -1448,7 +1448,7 @@ for _, id in { "Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mans
 		return load("tests/signs.luau")(load(`{SERVER}/Signs.luau`), if shop then load(layout) else load(maze).of(id), if shop then nil else load(`{SERVER}/Storeys.luau`), load(`{SERVER}/Backrooms/Secrets.luau`), if shop then nil else load(`{SERVER}/Maps/Styles.luau`), id, 30)
 	end
 end
-for _, id in { "Supermarket", "Backrooms", "Mansion", "Hospital", "Airport", "Cavern", "City" } do
+for _, id in { "Supermarket", "Backrooms", "Mansion", "Hospital", "Airport", "Cruise", "Cavern", "City" } do
 	SUITES[`signs-built-{string.lower(id)}`] = function()
 		return load("tests/signs-built.luau")(theatre, id, if id == "City" then load(`{SERVER}/Open/Field.luau`).of(id) else nil)
 	end
