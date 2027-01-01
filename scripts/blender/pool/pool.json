@@ -795,5 +795,47 @@
   "material": "Plant",
   "colour": "5E9A4A",
   "hides": false
+ },
+ "PoolArch": {
+  "size": [
+   13.33,
+   3.3,
+   24.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    12,
+    13.33,
+    1.4,
+    24
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "E6DCC4",
+  "hides": false
+ },
+ "PoolDiver": {
+  "size": [
+   6.6,
+   5.0,
+   6.2
+  ],
+  "solid": [
+   [
+    0,
+    -0.4,
+    2.4,
+    3,
+    3,
+    4.8
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Cloth",
+  "colour": "2C6F70",
+  "hides": false
  }
 }

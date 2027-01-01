@@ -1,4 +1,31 @@
 {
+ "map": {
+  "picture": "Concept_Pool_A.png",
+  "rounds": [
+   {
+    "on": "2027-01-01",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.2,
+     "landmarks": 8.7,
+     "life": 8.2,
+     "light": 8.6,
+     "ground": 8.0,
+     "play": 8.2
+    },
+    "faults": [
+     "No railing round the basin because people jump in, and the basin has corners instead of a round edge"
+    ],
+    "shots": [
+     "assets/previews/Pool_Play_Hall.jpg",
+     "assets/previews/Pool_Play_Waves.jpg",
+     "assets/previews/Pool_Play_Drained.jpg",
+     "assets/previews/Pool_Play_Diver.jpg"
+    ]
+   }
+  ]
+ },
  "models": {
   "TiledColumn": {
    "picture": "Concept_Pool_Models1.png",
@@ -712,6 +739,64 @@
       "the back is a plain tiled wall"
      ],
      "stamp": "1dc5e7e05c57"
+    }
+   ]
+  },
+  "PoolArch": {
+   "picture": "Concept_Pool_A.png",
+   "class": "normal",
+   "most": 2000,
+   "turn": -12,
+   "box": [
+    0.67812,
+    0.01667,
+    0.77187,
+    0.17778
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.2,
+      "surface": 8.4,
+      "clean": 8.3
+     },
+     "faults": [
+      "The dark behind the arch is five flat bands when you stand close, and the wall is plainer than in the picture"
+     ],
+     "stamp": "fcac91849924"
+    }
+   ]
+  },
+  "PoolDiver": {
+   "picture": "Concept_PoolDiver.png",
+   "class": "normal",
+   "most": 6500,
+   "turn": 20,
+   "box": [
+    0.11719,
+    0.0,
+    0.47656,
+    0.91667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Moustache is smooth and shorter than drawn, hair curls are round balls"
+     ],
+     "stamp": "a603160d1b1b"
     }
    ]
   }

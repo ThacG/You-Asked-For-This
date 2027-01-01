@@ -5,20 +5,22 @@
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Art = require(ReplicatedStorage.Common.Art)
 local BaggageHall = require(script.Parent.BaggageHall)
 local OpenPieces = require(ReplicatedStorage.Run.OpenPieces) :: any
 local Pool = require(ReplicatedStorage.Run.Pool)
 local ShopDress = require(script.Parent.ShopDress)
 local Smash = require(script.Parent.Parent.Smash)
 
-local PoolHall = {}
+local PoolHall = { Brass = Color3.fromHex("8A6A38") }
 
 type Rect = Pool.Rect
 type Slab = { rect: Rect, from: number, to: number } -- a piece of a wall, and from where to where it goes up
 
 local TILE, DEEP, DARK, STEEL = Color3.fromHex("7FC7C0"), Color3.fromHex("4FA9A6"), Color3.fromHex("2C6F70"), Color3.fromHex("9AA0A2")
-local WATER, MINT = Color3.fromHex("5CC6C8"), Color3.fromHex("4FD6A0")
-local COLORS = { Color3.fromHex("E8B930"), Color3.fromHex("E07060"), Color3.fromHex("6FD0B0") } -- the three slides, each another one
+local WATER, MINT = Color3.fromHex("3E9C92"), Color3.fromHex("4FD6A0")
+local ARCH = { wide = 13.333, back = 0.9, corner = 1.6 } -- one bay, from its origin to the wall, and how far it stays from a corner
+local COLORS = { Color3.fromHex("E8B930"), Color3.fromHex("E07060"), Color3.fromHex("6FC0A4") } -- the three slides, each another one
 PoolHall.Slab = 2 -- how thick a floor with water in it is, so that nobody sees under it
 local LOOSE = { CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false }
 local UNSEEN = { Transparency = 1, CastShadow = false }
@@ -97,6 +99,30 @@ end
 -- The hall --------------------------------------------------------------------------------------------------------
 
 -- The walls above the ordinary ones, a ceiling, and the lamps that hang from it.
+-- High up, a row of arches runs round the hall, with a round lamp on every pillar. Nobody gets there, so it is only for the eye.
+local function gallery(home: Instance, box: any, low: number, place: (Vector3) -> CFrame, glow: Color3)
+	for _, face in { Vector3.new(0, 0, 1), Vector3.new(0, 0, -1), Vector3.new(1, 0, 0), Vector3.new(-1, 0, 0) } do
+		local long, far = (if face.X == 0 then box.w else box.d) - 2 * ARCH.corner, if face.X == 0 then box.d / 2 else box.w / 2
+		local count = math.round(long / ARCH.wide)
+		local wide = long / count
+		local along = Vector3.new(math.abs(face.Z), 0, math.abs(face.X))
+		for i = 1, count do
+			local spot = Vector3.new(box.x, low, box.z) - face * (far - 0.5 - ARCH.back) + along * ((i - 0.5) * wide - long / 2)
+			local from, to = place(spot), place(spot - face)
+			for _, part in ShopDress.Parts(home, "PoolArch", CFrame.lookAt(from.Position, to.Position), Vector3.new(wide / ARCH.wide, 1, 1)) do
+				part.CastShadow = false
+				if part:GetAttribute("Surface") == "Glow_warm" then
+					part.Color = glow
+					local light = Instance.new("PointLight")
+					light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 20, 0.8, glow, false, part
+					part:SetAttribute("State", "On")
+					CollectionService:AddTag(part, "ShopLamp")
+				end
+			end
+		end
+	end
+end
+
 function PoolHall.Build(home: Instance, box: any, low: number, tools: any, colors: { edge: Color3, trim: Color3, glow: Color3, ceiling: Color3 }): any
 	local block, paper, tall = tools.block, tools.paper, Pool.Hall.tall
 	local middle = Vector3.new(box.x, 0, box.z)
@@ -112,13 +138,16 @@ function PoolHall.Build(home: Instance, box: any, low: number, tools: any, color
 	for _, x in { -46, -16, 16, 46 } do
 		for _, z in { -29, 29 } do
 			local at = Vector3.new(box.x + x, 21, box.z + z)
-			local lamp = block(home, "Lamp", Vector3.new(2.4, 1.6, 2.4), at, colors.glow, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
-			BaggageHall.Shade(home, at + Vector3.yAxis * 0.4, tall - 0.1, block, colors.trim)
+			local lamp = block(home, "Lamp", Vector3.one * 2.8, at, colors.glow, { Shape = Enum.PartType.Ball, Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
+			BaggageHall.Shade(home, at + Vector3.yAxis * 0.9, tall - 0.1, block, PoolHall.Brass)
 			local light = Instance.new("SurfaceLight")
 			light.Face, light.Angle, light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, 130, 44, 1.8, colors.glow, false, lamp
 			lamp:SetAttribute("State", "On")
 			CollectionService:AddTag(lamp, "ShopLamp")
 		end
+	end
+	if ShopDress.Has("PoolArch") then
+		gallery(home, box, low, tools.place, colors.glow)
 	end
 	local ceiling = block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, tall + 0.4, box.z), colors.ceiling, { CastShadow = false })
 	return { bays = {}, ceiling = ceiling, loot = {}, box = box }
@@ -190,10 +219,10 @@ function PoolHall.Water(folder: Instance, plan: any, homes: { Folder }, tools: a
 	for _, one in { { x1 + 0.1, 8, -1 }, { x1 + 0.1, 20, -1 }, { x2 - 0.1, 8, 1 }, { x2 - 0.1, 20, 1 } } do -- lamps under water
 		local lamp = block(home, "Lamp", Vector3.new(0.3, 1.8, 1.8), Vector3.new(one[1], -6, basin.z + one[2]), Color3.fromHex("C9FFF2"), { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false })
 		local light = Instance.new("PointLight")
-		light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 34, 1.2, Color3.fromHex("8FF0E0"), false, lamp
+		light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 34, 1, Color3.fromHex("BCEFD8"), false, lamp
 	end
 
-	-- The pump room, and its door. It slides up into the wall.
+	-- The pump room, and its door. It sinks into the floor.
 	local pump = net.pump
 	local px, pz, ph = pump.x, pump.z, Pool.Pump.high
 	block(home, "Floor", Vector3.new(pump.w, 1, pump.d + 1), Vector3.new(px, -depth - 0.6, pz - 0.5), STEEL, { Material = Enum.Material.DiamondPlate })
@@ -210,7 +239,7 @@ function PoolHall.Water(folder: Instance, plan: any, homes: { Folder }, tools: a
 	local shine = Instance.new("PointLight")
 	shine.Range, shine.Brightness, shine.Color, shine.Shadows, shine.Parent = 24, 1.2, colors.glow, false, bulb
 	local door = block(home, "PumpDoor", Vector3.new(way, high, 0.8), Vector3.new(net.door.x, -depth + high / 2 - 0.1, net.door.z + 0.5), colors.trim, { Material = Enum.Material.Metal })
-	door:SetAttribute("Lift", high - 0.6)
+	door:SetAttribute("Lift", -high - 0.2) -- down into the floor: over it the deck is too thin to hide it
 	CollectionService:AddTag(door, "PoolDoor")
 	block(home, "DoorLamp", Vector3.new(1.4, 0.6, 0.3), Vector3.new(net.door.x, -depth + high + 1, net.door.z - 0.1), MINT, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
 
@@ -254,7 +283,7 @@ function PoolHall.Water(folder: Instance, plan: any, homes: { Folder }, tools: a
 			end
 			for _, part in if ready then ShopDress.Parts(lane, name, at, scale) else {} do
 				if part:GetAttribute("Surface") == "Slide" then -- the one surface that takes the colour
-					part.Color = color
+					(part :: MeshPart).TextureID = Art.of(`Pool{name}{slide.color}.png`)
 				end
 			end
 		end
@@ -283,7 +312,9 @@ function PoolHall.Water(folder: Instance, plan: any, homes: { Folder }, tools: a
 			block(lane, "Rail", Vector3.new(ax * hole + az * 0.3, 3.6, az * hole + ax * 0.3), Vector3.new(m.x + m.dx * hole / 2 + az * off, 1.7, m.z + m.dz * hole / 2 + ax * off), color, { CastShadow = false })
 		end
 		block(lane, "Rail", Vector3.new(ax * 0.5 + az * 7.6, 3.6, az * 0.5 + ax * 7.6), Vector3.new(m.x + m.dx * (hole + 0.25), 1.7, m.z + m.dz * (hole + 0.25)), color, { CastShadow = false })
-		block(lane, "Mouth", Vector3.new(ax * 3 + az * 6, 0.1, az * 3 + ax * 6), Vector3.new(m.x - m.dx * 2, -0.06, m.z - m.dz * 2), color, { Material = Enum.Material.Neon, Transparency = 0.35, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false })
+		local mat = block(lane, "Mouth", Vector3.new(4, 0.12, 6), Vector3.new(m.x - m.dx * 2.4, -0.05, m.z - m.dz * 2.4), color:Lerp(Color3.new(0, 0, 0), 0.12), { Material = Enum.Material.Rubber, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false })
+		mat.CFrame *= turnOf(m.dx, m.dz) * CFrame.Angles(0, math.pi / 2, 0) -- writing on top reads towards its side
+		tools.sign(mat, Enum.NormalId.Top, "▲  SLIDE  ▲", Color3.fromHex("F4E9D0"))
 	end
 
 	-- What moves on the pieces of the plan, each in a folder that clients turn, swing or open.

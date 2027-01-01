@@ -299,4 +299,67 @@ def icekiosk():
     face([(-6, -2.9, 9.34), (-6, 3.2, 9.34), (6, 3.2, 9.34), (6, -2.9, 9.34)], "ptC2:pcream")
 
 
-MODELS = {"SaunaHut": saunahut, "SaunaStove": saunastove, "IceKiosk": icekiosk}
+def poolarch():
+    """One bay of the gallery high up in the hall: a tiled arch before the dark, a railing, and a round lamp on the pillar. It hangs on the wall
+    behind it (+Y), the next bay follows without a gap."""
+    W, H, B = 13.333 / 2, 24.0, .9                            # B: the wall behind
+    r, c, pier, back = 5.1, 15.6, 13.333 / 2 - 5.1, .8         # radius, where the arch begins, half a pillar, how deep the dark lies
+    F_ = -1.1                                                  # the front of the wall
+    n = 16
+    arc = [(r * cos(pi * k / n), c + r * sin(pi * k / n)) for k in range(n + 1)]
+    # the dark behind it: a passage whose light fades upwards
+    steps = (1.2, 3.2, 5.4, 7.8, 10.6, 14, c + r)
+    for k, (a, b) in enumerate(zip(steps, steps[1:])):
+        skin([(((-r, back, a), (r, back, a), (r, back, b), (-r, back, b)), Vector((0, -1, 0)))], f"pvoid{k}:pcream", 5)
+    # inside of the arch and of the pillars
+    path = [(r, 1.2)] + arc + [(-r, 1.2)]
+    skin([(((x0, F_, z0), (x1, F_, z1), (x1, back, z1), (x0, back, z0)), Vector((-(x0 + x1), 0, 2 * c - z0 - z1 if z0 + z1 > 2 * c else 0))) for (x0, z0), (x1, z1) in zip(path, path[1:])], "ptM2:ptile", 40)
+    # the face of the wall around the opening, mortar first
+    top = 21.9
+    quads = [(((s * r, F_, 1.2), (s * W, F_, 1.2), (s * W, F_, c), (s * r, F_, c)), Vector((0, -1, 0))) for s in SIDES]
+    for (x0, z0), (x1, z1) in zip(arc, arc[1:]):
+        quads.append((((x0, F_, z0), (x1, F_, z1), (x1 * W / r, F_, top), (x0 * W / r, F_, top)), Vector((0, -1, 0))))
+    quads += [(((s * r, F_, c), (s * W, F_, c), (s * W, F_, top)), Vector((0, -1, 0))) for s in SIDES]
+    skin(quads, GR, 5)
+    # tiles of the pillars and of the wall over them
+    tw, th = pier / 2, 1.02
+    for s in SIDES:
+        x0 = r if s > 0 else -W
+        tiles((x0, F_, 1.2), (1, 0, 0), (0, 0, 1), 2, 14, tw, (c - 1.2) / 14, lambda j: "M" if j < 2 else "R" if j == 2 else "C", miss=.02)
+    nx, sx = fit(2 * W, 1.02)
+    nz, sz = fit(top - c, 1.02)
+    R1 = r + 1.05
+    tiles((-W, F_, c), (1, 0, 0), (0, 0, 1), nx, nz, sx, sz, lambda j: "C", miss=.015,
+          skip=lambda i, j: min(math.hypot(-W + (i + a) * sx, (j + b) * sz) for a in (0, 1) for b in (0, 1)) < r + .08)
+    # a ring of coral tiles around the arch, and a keystone
+    for k in range(n):
+        a, b = pi * (k + .06) / n, pi * (k + .94) / n
+        q = [(cos(a) * r, F_ - .1, c + sin(a) * r), (cos(a) * R1, F_ - .1, c + sin(a) * R1), (cos(b) * R1, F_ - .1, c + sin(b) * R1), (cos(b) * r, F_ - .1, c + sin(b) * r)]
+        m = ("ptR:ptile", "ptR2:ptile", "ptC2:ptile")[0 if k % 2 == 0 else 2]
+        skin([(q, Vector((0, -1, 0)))], m, 5)
+        o = [Vector(q[1]), Vector(q[2])]
+        skin([((o[0], o[1], o[1] + Vector((0, .1, 0)), o[0] + Vector((0, .1, 0))), Vector((cos(a), 0, sin(a))))], GR, 5)
+    box((0, F_ - .12, c + r + .62), (1.0, .5, 1.5), CONL, .08, seg=1)
+    for s in SIDES:                                            # where the arch rests on the pillar
+        box((s * (r + pier / 2), F_ + .25, c - .1), (pier + .16, 1.1, .5), CON, .06, seg=1)
+    # foot and cornice run through
+    box((0, -.28, .6), (2 * W, 2.36, 1.2), CON, 0, seg=1)
+    box((0, -.3, 1.25), (2 * W, 2.2, .14), CONL, 0, seg=1)
+    box((0, -.25, 22.25), (2 * W, 2.1, .7), CON, 0, seg=1)
+    box((0, -.3, 23.3), (2 * W, 2.4, 1.4), MI, 0, seg=1)
+    # railing between the pillars
+    for z in (2.5, 3.5, 4.6):
+        bar((-r, -.6, z), (r, -.6, z), .1 if z < 4 else .16, CH if z > 4 else CHD)
+    for k in range(1, 4):
+        x = -r + 2 * r * k / 4
+        bar((x, -.6, 1.3), (x, -.6, 4.6), .12, CHD)
+    # the lamp on the right pillar
+    with at((r + pier / 2, F_, 10.2), (0, 0, 0)):
+        flange((0, 0, 0), .42, .16, BRD, (90, 0, 0), 10)
+        bar((0, 0, 0), (0, -.34, -.1), .22, BR)
+    with at((r + pier / 2, F_ - .34, 11.1), (0, 0, 0)):
+        lathe([(.2, -1.1), (.5, -.95), (.55, -.75), (.3, -.7)], BR, n=10, angle=40)
+        lathe([(0, -.82), (.45, -.72), (.78, -.35), (.86, .05), (.72, .5), (.42, .78), (0, .88)], "g_warm", n=12, angle=70)
+
+
+MODELS = {"SaunaHut": saunahut, "SaunaStove": saunastove, "IceKiosk": icekiosk, "PoolArch": poolarch}

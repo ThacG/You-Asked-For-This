@@ -122,6 +122,7 @@ return function(theatre: any): string
 			return ""
 		end })
 		here.services.UserInputService.JumpRequest = here.signal()
+		here.services.ProximityPromptService.PromptButtonHoldBegan, here.services.ProximityPromptService.PromptButtonHoldEnded = here.signal(), here.signal()
 		here.players.LocalPlayer = me
 		local state = here.make("Configuration", "RunState", here.replicated)
 		remote.Name = "Pool"

@@ -51,7 +51,7 @@ local MOODS = {
 	Beach = { day = light("3A5262", "123044", 70, 330), dusk = light("22333F", "0A1C28", 46, 230), drone = "RoomBeach", loud = 0.35 }, -- a warm night by the sea
 	Hotel = { day = light("5A4A44", "171210", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMansion", loud = 0.3 }, -- warm lamps, long corridors
 	Airport = { day = light("4E4C4A", "10131A", 70, 320), dusk = light("16171D", "050609", 30, 170), drone = "RoomStation", loud = 0.25 }, -- warm lamps, a blue night behind the glass
-	Pool = { day = light("3E5A58", "0E2A2C", 60, 300), dusk = light("1E3032", "07181A", 32, 180), drone = "RoomHospital", loud = 0.2 }, -- warm lamps over green tiles, and a little steam
+	Pool = { day = light("857E6C", "3B5A54", 90, 420), dusk = light("2C3634", "0B1E1F", 36, 200), drone = "RoomHospital", loud = 0.2 }, -- warm lamps over green tiles, and a little steam
 	Museum = { day = light("5E564F", "15110F", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMuseum", loud = 0.3 }, -- closed for the night, only the show cases are lit
 	Circus = { day = light("4A3850", "1A0E20", 55, 280), dusk = light("2A2032", "0D0712", 38, 200), drone = "RoomCircus", loud = 0.3 }, -- coloured bulbs and an organ far away
 	Candyland = { day = light("9A7A78", "E0A890", 90, 520), dusk = light("6A4A62", "A86C78", 60, 320), drone = "RoomCircus", loud = 0.25 }, -- a golden evening

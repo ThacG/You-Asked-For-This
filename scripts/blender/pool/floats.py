@@ -95,6 +95,70 @@ def rubberduck():
     skin([((line(3.7) + Vector((-.1, 0, 0)), line(3.7) + Vector((.1, 0, 0)), line(3.72)), Vector((0, -1, 0)))], CLW)
 
 
+def pooldiver():
+    """He sits at the bottom with crossed legs and holds his breath. A striped bathing suit, a big moustache, a mask, and a slate with a line
+    for every day. Looks to the front, 6 high."""
+    SK, SKD, HAIR, BAND = "pskin:pcream", "pskinD:pcream", "phair:pterry", "pcl:pcanvas"
+    LINE = ("pcl:pterry", "pclR:pterry")
+    body = [(.95, .04), (1.2, .2), (1.3, .5), (1.36, .9), (1.37, 1.26), (1.32, 1.62), (1.23, 1.98), (1.14, 2.34), (1.06, 2.7), (.98, 3.02), (.84, 3.3), (.58, 3.52)]
+    with at((0, .12, 0), (0, 0, 0), (1, .86, 1)):
+        lathe(body, [LINE[k % 2] for k in range(len(body) - 1)], n=24, angle=80)
+        torus((0, 0, 3.5), .58, .07, BAND, n=18, k=4)
+    for s in SIDES:                                           # the short legs of the suit
+        with at((s * .42, .0, .68), (0, 90, -37.4 if s > 0 else -142.6)):
+            lathe([(.64, .25), (.68, .5), (.68, .76), (.66, 1.02), (.64, 1.28)], [LINE[1], LINE[0], LINE[1], LINE[0]], n=14, angle=80)
+            torus((0, 0, 1.28), .62, .07, BAND, n=14, k=4)
+    for s in SIDES:
+        low = .3 if s > 0 else 0                              # the right shin lies over the left one
+        leg = S.join(S.rod((s * .95, -.42, .68), (s * 1.72, -1.02, .66), .56, .58), S.ball((s * 1.78, -1.08, .66), (.58, .58, .56)), S.rod((s * 1.78, -1.15, .62), (-s * .5, -1.9 - low, .44 + low * .4), .44, .3),
+                     S.ball((-s * .98, -2.02 - low, .36 + low * .4), (.66, .36, .32), (0, 0, s * 16)), k=.2)
+        S.sculpt(leg, (-2.6, -3.1, 0), (2.6, -.3, 1.4), SK, 270, 70)
+        for k in range(4):                                    # toes
+            ico((-s * (1.56 - .03 * k), -2.28 - low + .15 * k + .06, .36 + low * .4), (.15, .1, .13), SK, 1)
+        up = .26 if s > 0 else 0
+        arm = S.join(S.ball((s * 1.14, .1, 3.0), (.52, .5, .5)), S.rod((s * 1.2, .05, 2.9), (s * 1.52, -.62, 2.0), .42, .36),
+                     S.rod((s * 1.5, -.66, 1.98), (-s * .35, -1.32 - up * .5, 2.06 + up), .36, .25), S.ball((-s * .62, -1.24 - up * .5, 2.1 + up), (.36, .24, .25)), k=.14)
+        S.sculpt(arm, (-2.3, -2.1, 1.2), (2.3, .9, 3.8), SK, 290, 72)
+    # the head: bald, with cheeks full of air
+    head = S.join(S.ball((0, -.05, 4.5), (1.0, .95, 1.0)), S.ball((-.62, -.5, 4.06), (.52, .48, .44)), S.ball((.62, -.5, 4.06), (.52, .48, .44)), S.pipe((0, .05, 3.5), .5, .5), k=.16)
+    S.sculpt(head, (-1.3, -1.3, 3.2), (1.3, 1.1, 5.7), SK, 560, 72)
+    for s in SIDES:
+        ico((s * 1.04, .0, 4.36), (.15, .27, .34), SKD, 2)
+        S.sculpt(S.join(*[S.ball((s * (.14 + .24 * k), -1.2 + .05 * k * k, 4.08 - .05 * k + .075 * max(0, k - 2) ** 2), (.24 - .03 * k, .2 - .02 * k, .22 - .03 * k)) for k in range(5)], k=.14), (-1.5, -1.6, 3.5), (1.5, 0, 4.8), HAIR, 130, 64)     # moustache
+        sweep([(s * (.2 + .13 * k), -.9 + .02 * k * k, 5.17 - .02 * k * k) for k in range(4)], .085, HAIR, 5)                               # brows
+        for a, b in ((28, 4.72), (52, 4.5), (80, 4.72), (34, 4.3), (66, 4.16)):                                                          # curls round the back
+            r = a * pi / 180
+            ico((s * 1.02 * cos(r), .12 + .92 * sin(r), b), (.35, .35, .32), HAIR, 2, bump=.05, seed=a)
+    ico((0, 1.02, 4.42), (.38, .32, .34), HAIR, 2, bump=.05)
+    ico((0, -1.14, 4.36), (.25, .25, .21), "pskinD:pcream", 2)
+    # mask: a frame, a pane with closed eyes on it, a strap, and the snorkel from the mouth up past the ear
+    with at((0, -.9, 4.78), (90, 0, 0), (1.36, .74, 1)):
+        torus((0, 0, 0), .64, .15, "pbell:pglossy", n=20, k=6)
+        lathe([(0, .02), (.6, .02)], "ppaneL:pglossy", n=18)
+    for s in SIDES:
+        sweep([(s * (.26 + .085 * k), -.96, 4.8 - .09 * sin(pi * k / 4)) for k in range(5)], .032, EYE, 4)
+    torus((0, -.02, 4.78), 1.0, .09, RB, n=18, k=5, arc=268, start=-44)
+    pipe([(.5, -1.0, 3.72), (.95, -.86, 3.66), (1.22, -.5, 3.95), (1.24, -.34, 4.7), (1.2, -.3, 5.95)], .15, "pbell:pglossy", .3, 8, 3)
+    torus((1.2, -.3, 5.92), .15, .045, "pbellD:pglossy", n=10, k=4)
+    box((1.16, -.34, 4.78), (.22, .42, .26), BR, .04, seg=1)
+    # the slate stands beside him: five strokes to a bundle
+    with at((2.72, -.5, 0), (-12, 0, 16)):
+        box((0, .05, 1.14), (1.72, .1, 2.1), DK, .0, seg=1)
+        for x in (-.88, .88):
+            box((x, 0, 1.16), (.2, .24, 2.32), PWB, .05, seg=1)
+        for z in (.12, 2.22):
+            box((0, 0, z), (1.9, .22, .2), PWB, .05, seg=1)
+        for r in range(4):
+            for c in range(3):
+                last = (r, c) == (3, 2)
+                x0, z0 = -.62 + c * .5, 1.86 - r * .46
+                for k in range(2 if last else 4):
+                    box((x0 + k * .085, -.012, z0), (.035, .02, .28), WH, 0, seg=1)
+                if not last:
+                    box((x0 + .13, -.016, z0), (.4, .02, .035), WH, 0, seg=1, rot=(0, -24, 0))
+    box((2.9, .62, .98), (.2, .14, 2.0), PWB, .03, seg=1, rot=(20, 0, 16))
+
+
 def frond(p, a, pitch, L, bend, n=11, W=1.75, ms=("plf:pleafy", "plfL:pleafy", "plfD:pleafy")):
     """A long leaf of many small ones on both sides of a rib that bends down."""
     way, sd = dirv(a), dirv(a + 90)
@@ -168,4 +232,4 @@ def tubpalm():
             leaf(p, a * 90 + p[0] * 50, 66, .75, .16, "plfL:pleafy", 40, 1 + 1, both=False)
 
 
-MODELS = {"SwimRing": swimring, "RubberDuck": rubberduck, "TubPalm": tubpalm}
+MODELS = {"SwimRing": swimring, "RubberDuck": rubberduck, "TubPalm": tubpalm, "PoolDiver": pooldiver}

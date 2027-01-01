@@ -465,7 +465,8 @@ function FarmController.Start()
 	tagged("CornRow", sow, forget)
 	tagged("Find", found)
 	UserInputService.JumpRequest:Connect(function() -- works on a keyboard, a controller and a phone
-		if me:GetAttribute("Ride") and steer then
+		local ride = me:GetAttribute("Ride")
+		if (ride == "Drive" or ride == "Trailer" or ride == "RoverDrive" or ride == "RoverSeat") and steer then -- a slide or the duck has its own way off
 			steer:FireServer("Off")
 		end
 	end)

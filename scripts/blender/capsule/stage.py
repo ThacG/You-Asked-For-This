@@ -73,6 +73,18 @@ return function()
 end"""
 
 
+SLIDES = ("E8B930", "E07060", "6FC0A4")                          # the same order as COLORS in PoolHall.luau
+
+
+def painted(picture, piece, dst):
+    """A part with a picture never shows its own colour. So a piece of a slide gets its picture three times: yellow, coral and mint."""
+    import cv2
+    light = cv2.imread(str(picture)).astype("f4")
+    for i, tone in enumerate(SLIDES, 1):
+        paint = np.array(list(bytes.fromhex(tone))[::-1]) / 255
+        cv2.imwrite(str(dst / f"Pool{piece}{i}.png"), np.clip(light * 1.05 * paint, 0, 255).astype("u1"))
+
+
 def main():
     dst = textures(FOLDER)
     data, sheets, trial = {}, {}, "--trial" in sys.argv
@@ -105,10 +117,12 @@ def main():
                 for stale in dst.glob(f"Sheet-{sheet}-*.png"):
                     stale.unlink()
                 shutil.copyfile(picture, dst / sheets[sheet])
+            if sheet and "Slide" in row["parts"]:
+                painted(f.parents[1] / f"textures/{sheet}_color.png", f.stem, dst)
             for surface, p in row["parts"].items():
                 file = f"{name}-{f.stem}-{surface}-{tag}.mesh"
                 (dst / file).write_bytes(mesh_bytes(blob[surface]))
-                rows.append({"name": NAMES.get(name, {}).get(f.stem, f.stem), "surface": "Orb" if (f.stem, surface) == ("FindCrystalBall", "Glow_cyan") else surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet], "dull": made.get(f.stem, {}).get("material") not in SHINY} if sheet and surface in ("Body", "Slide") else {})})
+                rows.append({"name": NAMES.get(name, {}).get(f.stem, f.stem), "surface": "Orb" if (f.stem, surface) == ("FindCrystalBall", "Glow_cyan") else surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet], "dull": surface != "Slide" and made.get(f.stem, {}).get("material") not in SHINY} if sheet and surface in ("Body", "Slide") else {})})
     for f in (ROOT / "vfx/CapsuleLaunch/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"FilmFx{f.name}")
     for name, art in {"City": "CityA", "Wood": "Wood", "WoodDark": "WoodDark", "Desk": "Desk", "Cork": "Cork"}.items():

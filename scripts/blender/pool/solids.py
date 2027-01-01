@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SHEET, WIDE = "Concept_Pool_Models1.png", "Concept_Pool_A.png"
+SHEET, WIDE, DIVER = "Concept_Pool_Models1.png", "Concept_Pool_A.png", "Concept_PoolDiver.png"
 S = (-1, 1)
 # name, width, depth, height, triangle limit, how it breaks, material, colour, piece of the sheet, turn it is seen at there
 rows = """
@@ -34,6 +34,8 @@ RubberDuck 14 16 13 8000 Fixed Plastic F2C02E 448 488 635 700 38
 TiledColumn 4 4 17 1500 Firm Stone E6DCC4 690 480 802 700 10
 PoolLadder 3 2 8 800 Fixed Metal A9ADAE 858 490 1024 710 -35
 TubPalm 10 10 15 3000 Firm Plant 5E9A4A 1048 465 1276 705 0
+PoolArch 13.33 3.3 24 2000 Fixed Stone E6DCC4 868 12 988 128 12
+PoolDiver 6.6 5 6.2 6500 Fixed Cloth 2C6F70 150 0 610 660 -20
 """
 # --- the tower: the script of the model uses these numbers too
 RUN, LANES, LEVELS = 7.0, (7.0, 3.4), (12.0, 24.0, 36.0)               # flights go from -RUN to RUN, along these two lanes
@@ -58,6 +60,8 @@ BOX = {
     "IceKiosk": [[0, .6, 2, 13, 7, 4], [0, 3.6, 6.6, 13, 1, 5.2]] + [[s * 6.2, .6, 6.6, .6, 7, 5.2] for s in S] + [[0, 0, 10.6, 14, 9, 2.8]],
     "RubberDuck": [[0, 1, 3, 12, 13, 6]],
     "TiledColumn": [[0, 0, 8.5, 3.4, 3.4, 17]],
+    "PoolDiver": [[0, -.4, 2.4, 3, 3, 4.8]],
+    "PoolArch": [[0, 0, 12, 13.33, 1.4, 24]],
     "TubPalm": [[0, 0, 1.6, 6, 6, 3.2], [0, 0, 7, 1.6, 1.6, 8]],
 }
 # parts of their own: where their origin sits, see the scripts of the models
@@ -70,7 +74,7 @@ MOVING = {
 HANGS = ("PlugChain", "WaveBell", "WaveWheel", "TowerTop", "LockerLeaf", "SlideCurve", "SlideStraight")
 CENTRED = ("WaveWheel", "WaveBell", "PlugChain", "TowerTop")                # their origin is not at the foot
 MORE = {"PlugChain": {"over": 4.4}, "TowerTop": {"over": 4.6}, "LockerLeaf": {"over": 1.5}, "WaveMachine": {"over": .8}, "DivingTower": {"over": .6}, "SaunaHut": {"over": .95}, "SlideCurve": {"over": 1.9}, "RubberDuck": {"over": .8}}
-PICTURE = {}
+PICTURE = {"PoolArch": WIDE, "PoolDiver": DIVER}
 # what has to stay empty, measured in the finished mesh by go.py --audit: (x0, x1), (y0, y1), (z0, z1)
 FREE = {
     "DivingTower": [((-RUN + i * 2, -RUN + i * 2 + 2), (5.75, 8.25), ((i + 1) * 12 / 7 + .2 + up, (i + 1) * 12 / 7 + 8 + up)) for up in (0, 24) for i in range(7)]
@@ -94,4 +98,4 @@ for line in rows.strip().splitlines():
                **({"hangs": True} if n in HANGS else {}), **({"swims": True} if n in CENTRED else {}), **MORE.get(n, {})}
 if __name__ == "__main__":
     (HERE / "pool.json").write_text(json.dumps(made, indent=1) + "\n", encoding="utf-8")
-    (HERE / "sheet.json").write_text(json.dumps({"picture": SHEET, "pixels": {SHEET: [1280, 720], WIDE: [1280, 720]}, "models": book}, indent=1) + "\n", encoding="utf-8")
+    (HERE / "sheet.json").write_text(json.dumps({"picture": SHEET, "pixels": {SHEET: [1280, 720], WIDE: [1280, 720], DIVER: [1280, 720]}, "models": book}, indent=1) + "\n", encoding="utf-8")

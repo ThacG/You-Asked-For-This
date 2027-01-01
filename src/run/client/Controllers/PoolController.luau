@@ -7,6 +7,7 @@
 local CollectionService = game:GetService("CollectionService")
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -66,9 +67,12 @@ local rings: { [Instance]: { part: BasePart, art: Props.Prop?, plain: Part?, at:
 local divers: { [Instance]: { part: BasePart, words: TextLabel, gui: BillboardGui, bubble: number } } = {}
 local leaves: { [Instance]: Moving } = {}
 local prints: { [string]: BasePart } = {}
+local grip: Attachment? -- your hand on the chain of the plug
 local crests: { Part } = {}
+local foams: { Part } = {} -- the foam on each of them
 local plugs: { { part: BasePart, at: CFrame } } = {}
 local door: { part: BasePart, at: CFrame, up: number }? = nil
+local CLEAR = Color3.fromRGB(38, 140, 128)
 local waves: { [string]: any }? = nil -- how the real water looked before
 local heard: string? = nil
 local drops: { [Player]: number } = {}
@@ -368,7 +372,8 @@ local function water(t: number, dt: number, eye: Vector3, calm: boolean)
 	local real = workspace:FindFirstChildOfClass("Terrain")
 	if real then
 		if not waves then
-			waves = { size = real.WaterWaveSize, speed = real.WaterWaveSpeed }
+			waves = { WaterWaveSize = real.WaterWaveSize, WaterWaveSpeed = real.WaterWaveSpeed, WaterColor = real.WaterColor, WaterTransparency = real.WaterTransparency, WaterReflectance = real.WaterReflectance }
+			real.WaterColor, real.WaterTransparency, real.WaterReflectance = CLEAR, 0.85, 0.15 -- green and clear, one sees to the bottom
 		end
 		real.WaterWaveSize = if calm or still() then 0.02 elseif runs then 0.6 else 0.08
 		real.WaterWaveSpeed = if runs then 30 else 6
@@ -378,11 +383,12 @@ local function water(t: number, dt: number, eye: Vector3, calm: boolean)
 	for i, crest in crests do
 		local way = (into * Pool.Waves.push + i * long / #crests) % long
 		if not runs or calm or way > into * Pool.Waves.push then -- it has not come out of the machine yet
-			crest.CFrame = CFrame.new(0, -500, 0)
+			crest.CFrame, foams[i].CFrame = CFrame.new(0, -500, 0), CFrame.new(0, -500, 0)
 		else
 			local swell = math.sin(way / long * math.pi)
-			crest.Size = Vector3.new(b.w - 2, 0.4 + swell * 1.5, 3)
-			crest.CFrame = base * CFrame.new(-b.x, -Pool.Top + swell * 0.4, b.z + b.d / 2 - 2 - way)
+			crest.Size = Vector3.new(b.w - 2, 0.6 + swell * 2.6, 7)
+			crest.CFrame = base * CFrame.new(-b.x, -Pool.Top, b.z + b.d / 2 - 2 - way)
+			foams[i].CFrame = base * CFrame.new(-b.x, -Pool.Top + 0.3 + swell * 1.3, b.z + b.d / 2 - 2 - way - 1.5) * CFrame.Angles(0, math.pi / 2, 0) * CFrame.Angles(0, 0, 0.12 * swell)
 		end
 	end
 	if runs and t > splash then
@@ -483,7 +489,7 @@ local function machines(t: number, dt: number, eye: Vector3, calm: boolean)
 	if shut then
 		local goal = if shut.part:GetAttribute("Open") then (shut.part:GetAttribute("Lift") or 8) :: number else 0
 		if math.abs(goal - shut.up) > 0.01 then
-			shut.up += math.clamp(goal - shut.up, -8 * dt, 5 * dt)
+			shut.up += math.clamp(goal - shut.up, -5 * dt, 8 * dt)
 			shut.part.CFrame = shut.at + Vector3.yAxis * shut.up
 		end
 	end
@@ -646,7 +652,15 @@ local function drop(item: Instance) -- it streams out, or it is over
 	end
 end
 
+local function ungrip()
+	if grip then
+		grip:Destroy()
+		grip = nil
+	end
+end
+
 local function leave()
+	ungrip()
 	stand()
 	for _, one in links do
 		one:Disconnect()
@@ -661,9 +675,11 @@ local function leave()
 	end
 	local real = workspace:FindFirstChildOfClass("Terrain")
 	if real and waves then
-		real.WaterWaveSize, real.WaterWaveSpeed = waves.size, waves.speed
+		for name, was in waves do
+			(real :: any)[name] = was
+		end
 	end
-	for _, list in { links, made, prints, crests, plates, moving, divers, leaves, plugs, drops, holds } :: { any } do
+	for _, list in { links, made, prints, crests, foams, plates, moving, divers, leaves, plugs, drops, holds } :: { any } do
 		table.clear(list)
 	end
 	door, waves, heard, map, home, remote = nil, nil, nil, nil, nil, nil
@@ -717,8 +733,16 @@ local function enter(new: Instance)
 	end
 	for _ = 1, 3 do
 		local crest = Props.plain(Vector3.new(net.basin.w - 2, 1, 3), FOAM)
-		crest.Transparency, crest.CFrame = 0.35, CFrame.new(0, -500, 0)
+		crest.Transparency, crest.CFrame, crest.Color = 0.25, CFrame.new(0, -500, 0), WATER
+		local round = Instance.new("SpecialMesh") -- a long flat swell instead of a beam
+		round.MeshType, round.Parent = Enum.MeshType.Cylinder, crest
 		table.insert(crests, crest)
+		local foam = Props.plain(Vector3.new(7, 0.05, net.basin.w - 2), FOAM)
+		foam.Transparency, foam.CFrame = 1, CFrame.new(0, -500, 0)
+		local layer = Instance.new("Texture")
+		layer.Texture, layer.Face, layer.StudsPerTileU, layer.StudsPerTileV, layer.Parent = Art.of("FxFoam.png"), Enum.NormalId.Top, 7, 24, foam
+		table.insert(made, foam)
+		table.insert(foams, foam)
 	end
 	local marks = middle:FindFirstChild("PoolPrints")
 	if marks then
@@ -749,6 +773,23 @@ local function enter(new: Instance)
 		end
 	end)
 	link(UserInputService.JumpRequest, jump)
+	-- Whoever pulls at the plug holds on to its chain. Otherwise the water lifts one out of reach before it is out.
+	link(ProximityPromptService.PromptButtonHoldBegan, function(prompt)
+		local root = me.Character and me.Character.PrimaryPart
+		if prompt.Name == "Plug" and root and not grip then
+			grip = Instance.new("Attachment")
+			local pull = Instance.new("AlignPosition")
+			local aside = (root.Position - world(net.plug.x, 0, net.plug.z)) * Vector3.new(1, 0, 1)
+			pull.Mode, pull.Attachment0, pull.MaxForce, pull.Responsiveness = Enum.PositionAlignmentMode.OneAttachment, grip, 1e5, 12
+			pull.Position = world(net.plug.x, 3.2 - Pool.Basin.deep, net.plug.z) + (if aside.Magnitude > 0.5 then aside.Unit else Vector3.xAxis) * 4
+			pull.Parent, (grip :: Attachment).Parent = grip, root
+		end
+	end)
+	link(ProximityPromptService.PromptButtonHoldEnded, function(prompt)
+		if prompt.Name == "Plug" then
+			ungrip()
+		end
+	end)
 	link(RunService.PreSimulation, move)
 	link(RunService.Stepped, pose)
 	link(me.CharacterAdded, function()

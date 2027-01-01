@@ -386,13 +386,13 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 					end
 					local at = Vector3.new(left + spot[1], (if style.tops then LAMPS - 1.8 else LAMPS - 0.02 - (style.hung or 0)) - style.lamp.Y / 2, top + spot[2])
 					if style.hung then
-						BaggageHall.Shade(home, at, ROOF - 0.1, block, TRIM)
+						BaggageHall.Shade(home, at + Vector3.yAxis * (if style.round then 0.5 else 0), ROOF - 0.1, block, if style.round then PoolHall.Brass else TRIM)
 					end
 					if style.tops and i % 2 == 1 then
 						block(home, "Wire", Vector3.new(Maze.Cell, 0.12, 0.12), Vector3.new(left + Maze.Cell / 2, HIGH - 1.75, top + spot[2]), GONE, LOOSE)
 					end
 					local faint = i ~= pick and style.panels ~= nil and state ~= "Dead" and lit:NextNumber() < style.panels * working
-					local panel = block(home, if i == pick then "Lamp" else "DeadLamp", style.lamp, at, if i == pick or faint then GLOW else DEAD, { Material = if i == pick or faint then Enum.Material.Neon else Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false })
+					local panel = block(home, if i == pick then "Lamp" else "DeadLamp", style.lamp, at, if i == pick or faint then GLOW else DEAD, { Material = if i == pick or faint then Enum.Material.Neon else Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false, Shape = if style.round then Enum.PartType.Ball else nil })
 					if style.brass then
 						block(home, "LampCap", style.lamp + Vector3.new(0.9, 0, 0.9), at + Vector3.yAxis * 0.12, TRIM, { Material = Enum.Material.Metal, CanCollide = false, CanQuery = false, CastShadow = false })
 					end
@@ -740,7 +740,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		hall.height = BaggageHall.Height(net)
 	end
 
-	local bath = if pool then PoolHall.Water(folder, plan, homes, { place = place, block = block, ground = ground }, { edge = EDGE, trim = TRIM, glow = GLOW }) else nil
+	local bath = if pool then PoolHall.Water(folder, plan, homes, { place = place, block = block, ground = ground, sign = sign }, { edge = EDGE, trim = TRIM, glow = GLOW }) else nil
 	if bath and hall then
 		hall.height = bath.height
 		if bath.top then -- the highest board of the tower comes off when a wall or the roof beside it does

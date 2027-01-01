@@ -18,6 +18,7 @@ local LootArt = require(ReplicatedStorage.Run.LootArt)
 local Moon = require(ReplicatedStorage.Run.Moon)
 local Pool = require(ReplicatedStorage.Run.Pool)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
+local ShopDress = require(script.Parent.Maps.ShopDress)
 local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
@@ -973,10 +974,15 @@ return function(tools: any): { [string]: any }
 		local basin, deep = state.net.basin, Pool.Basin.deep
 		local at = CFrame.new(world(basin.x - state.net.tower * 20, -deep, basin.z + basin.d / 2 - 7)) * CapsuleService.Threshold.Rotation
 		local body = part(state.home, "PoolDiver", Vector3.new(2, 2.2, 1.2), at * CFrame.new(0, 2.6, 0), Color3.fromHex("2C6F70"))
-		part(state.home, "DiverHead", Vector3.new(1.3, 1.3, 1.3), at * CFrame.new(0, 4.4, 0), Color3.fromHex("E8B48A"))
-		part(state.home, "DiverMask", Vector3.new(1.1, 0.6, 0.3), at * CFrame.new(0, 4.5, -0.6), Color3.fromHex("C4504A"))
-		part(state.home, "DiverLegs", Vector3.new(1.8, 1.5, 1.8), at * CFrame.new(0, 0.75, -0.3), Color3.fromHex("2C6F70"))
-		part(state.home, "DiverSign", Vector3.new(3, 1.6, 0.2), at * CFrame.new(2.6, 1.2, 0), WOOD)
+		if ShopDress.Has("PoolDiver") then
+			body.Transparency = 1
+			ShopDress.Put(state.home, "PoolDiver", at * CFrame.Angles(0, math.pi, 0), nil, true)
+		else
+			part(state.home, "DiverHead", Vector3.new(1.3, 1.3, 1.3), at * CFrame.new(0, 4.4, 0), Color3.fromHex("E8B48A"))
+			part(state.home, "DiverMask", Vector3.new(1.1, 0.6, 0.3), at * CFrame.new(0, 4.5, -0.6), Color3.fromHex("C4504A"))
+			part(state.home, "DiverLegs", Vector3.new(1.8, 1.5, 1.8), at * CFrame.new(0, 0.75, -0.3), Color3.fromHex("2C6F70"))
+			part(state.home, "DiverSign", Vector3.new(3, 1.6, 0.2), at * CFrame.new(2.6, 1.2, 0), WOOD)
+		end
 		body:SetAttribute("Needs", Pool.Diver.holds)
 		CollectionService:AddTag(body, "PoolDiver")
 		state.diver = { part = body, met = false, held = {} }

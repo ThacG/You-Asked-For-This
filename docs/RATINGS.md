@@ -17,15 +17,15 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 28 | 8.5 | 28 | 0 | 0 |
+| [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
 | [Characters](#characters) | 108 | 8.3 | 108 | 0 | 0 |
-| [Models](#models) | 1372 | 8.2 | 1128 | 0 | 0 |
+| [Models](#models) | 1398 | 8.2 | 1154 | 0 | 0 |
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 376 | 8.1 | 285 | 8 | 65 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 164 | 9.0 | 164 | 0 | 0 |
+| [Concept art](#concept-art) | 165 | 9.0 | 165 | 0 | 0 |
 
 ## Make these again first
 
@@ -58,6 +58,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **8.4** | Candy | river narrow next to the pool in the picture, only jelly cubes; bitten corner of the gingerbread house looks bare from the side | gate |
 | **8.4** | [Jungle](../assets/previews/Jungle_Play1.jpg) | airier than the picture: no mist over the gorge, no lanterns on the decks, the camp and the jeep stand apart | gate |
 | **8.4** | Keep | walls inside the keep are a little blurred close up | gate |
+| **8.4** | Pool | No railing round the basin because people jump in, and the basin has corners instead of a round edge | gate |
 | **8.4** | School Hall | no lockers up on the galleries as in the picture, ceiling without beams | gate |
 | **8.5** | [Airport](../assets/previews/Airport_Play1.jpg) | no glass front with the rain and the plane seen from the halls; walkways away from the hall are plain; lamp shades of the side tables glow lemon yellow | gate |
 | **8.5** | [Moon](../assets/previews/Moon_Play1.jpg) | few round craters on the open ground compared with the picture, and the mine is a rocky rim instead of a deep pit | gate |
@@ -587,6 +588,24 @@ Average 8.4
 | **8.6** | Planet Window, Hanging Satellite |
 | **8.7** | Ring Planet |
 | **9** | Reactor Column |
+
+### Pool
+
+Average 8.5
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Pool Bench |
+| **8.1** | Pool Ladder, Slide Post |
+| **8.2** | Pool Lockers, Locker Leaf, Slide Curve, Slide Straight |
+| **8.3** | Bath Plug, Plug Chain, Pool Diver |
+| **8.4** | Sauna Hut |
+| **8.5** | Tiled Column, Towel Rail, Swim Ring, Pool Arch |
+| **8.6** | Wave Bell, Rubber Duck, Tub Palm |
+| **8.7** | Shower Column, Lifeguard Chair, Tower Top, Sauna Stove |
+| **8.8** | Wave Machine, Wave Wheel |
+| **8.9** | Ice Kiosk |
+| **9** | Diving Tower |
 
 ### Flights
 
@@ -1335,6 +1354,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Monsters 6 A](../assets/previews/Concept_Monsters6_A.png) | The far tools are hidden behind the head in profile, so use the front view for arm spacing. | gate |
 | **8.8** | [Monsters 8 A](../assets/previews/Concept_Monsters8_A.png) | The new colleague is a blue monster and not a blocky beginner, so its name has to come from the overall and the upside-down map | gate |
 | **8.8** | [Party B Seats](../assets/previews/Concept_Party_B_Seats.jpg) | the door has to be drawn three times, and the cabin once for every kind of capsule | gate |
+| **8.8** | [Pool Diver](../assets/previews/Concept_PoolDiver.png) | Hair curls are finer than the model can show; build them as chunky balls | gate |
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
 | **8.8** | [Shop C](../assets/previews/Concept_Shop_C.png) | shelves are four storeys high, the game keeps its low ceiling | gate |

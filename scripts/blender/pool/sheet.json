@@ -8,6 +8,10 @@
   "Concept_Pool_A.png": [
    1280,
    720
+  ],
+  "Concept_PoolDiver.png": [
+   1280,
+   720
   ]
  },
  "models": {
@@ -293,6 +297,30 @@
     705
    ],
    "turn": 0
+  },
+  "PoolArch": {
+   "class": "normal",
+   "most": 2000,
+   "px": [
+    868,
+    12,
+    988,
+    128
+   ],
+   "turn": 12,
+   "picture": "Concept_Pool_A.png"
+  },
+  "PoolDiver": {
+   "class": "normal",
+   "most": 6500,
+   "px": [
+    150,
+    0,
+    610,
+    660
+   ],
+   "turn": -20,
+   "picture": "Concept_PoolDiver.png"
   }
  }
 }

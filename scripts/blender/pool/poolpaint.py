@@ -18,7 +18,8 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("pcl", "F5E6CA", "cream"), ("pclR", "E37A5E", "red"), ("pclM", "98B493", "mint"), ("pred", "C8402F", "red"), ("pbell", "CC4836", "red"), ("pbellD", "9E3527", "darkred"), ("prope", "C39B60", "tan"), ("propeD", "9E7843", "crust"),
     ("pst", "868079", "stone"), ("pstB", "767069", "stone"), ("pstC", "98928A", "stone"), ("psoil", "5A4028", "soil"), ("ptrunk", "8A5C38", "bark"), ("ptrunkD", "65412A", "bark"), ("ptrunkL", "A3724A", "bark"),
     ("plf", "7E8C36", "leafA"), ("plfL", "9BA648", "lettuce"), ("plfD", "64742C", "leafC"), ("pcone", "D69A52", "crust"), ("pconeD", "AD7436", "crust"),
-    ("pice1", "F2E4BC", "cream"), ("pice2", "E88E96", "pink"), ("pice3", "9CCBA0", "mint"), ("pice4", "7A4A30", "coffee"), ("ppane", "8FA9A2", "glazeL"), ("ppaneD", "5C736E", "glazeL"), ("pdark", "2E2823", "ink")]})
+    ("pice1", "F2E4BC", "cream"), ("pice2", "E88E96", "pink"), ("pice3", "9CCBA0", "mint"), ("pice4", "7A4A30", "coffee"), ("ppane", "8FA9A2", "glazeL"), ("ppaneD", "5C736E", "glazeL"), ("ppaneL", "D9B296", "tan"), ("pdark", "2E2823", "ink"),
+    ("pskin", "E0A683", "tan"), ("pskinD", "C98667", "crust"), ("phair", "EFE8DA", "cream"), ("pvoid0", "3F6A62", "teal"), ("pvoid1", "355A54", "teal"), ("pvoid2", "2B4A46", "teal"), ("pvoid3", "233B39", "teal"), ("pvoid4", "1C2E2E", "ink"), ("pvoid5", "172424", "ink")]})
 tones.FINISHES.update({
     "ptile": (F("white_plaster_02", 2.4, .985, (.1, .28), 0, .55, "FFF9EC", .1), (.3, .0, 4.6, .12, None)),                         # glazed, a few hairline cracks
     "pgrouty": (F("concrete_floor_worn_001", 5, .95, (.7, .95), 0, 0, "", .5), None),
