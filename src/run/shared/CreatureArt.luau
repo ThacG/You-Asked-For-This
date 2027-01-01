@@ -159,7 +159,7 @@ local Art: { [string]: any } = {
 	},
 }
 
-for _, more in { require(script.Parent:WaitForChild("CrowdArt")) :: any, require(script.Parent:WaitForChild("PetArt")) :: any } do
+for _, more in { require(script.Parent:WaitForChild("CrowdArt")) :: any, require(script.Parent:WaitForChild("PetArt")) :: any, require(script.Parent:WaitForChild("HugeBodies")) :: any } do
 	for name, look in more do
 		Art[name] = look
 	end

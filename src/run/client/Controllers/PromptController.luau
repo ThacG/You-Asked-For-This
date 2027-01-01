@@ -216,17 +216,7 @@ end
 -- move up, the ones lower on the screen stay. Then whatever would be behind a board of the HUD moves down, below it. Such boards have the
 -- tag HudBoard.
 local function floor(row: any, high: number): number
-	local y, corner = row.y, gui.AbsolutePosition
-	for _, board in CollectionService:GetTagged("HudBoard") do
-		if board:IsA("GuiObject") and board.Visible and board.AbsoluteSize.Y > 0 then
-			local from = board.AbsolutePosition - corner
-			local to = from + board.AbsoluteSize
-			if row.x + row.half > from.X and row.x - row.half < to.X and y > from.Y and y - high < to.Y + 4 then
-				y = to.Y + 4 + high
-			end
-		end
-	end
-	return y
+	return Ui.below(gui, row.x, row.half, row.y, high)
 end
 
 local function place()

@@ -317,7 +317,7 @@ return function(theatre: any, run: any, server: any): string
 		form(here); write(here, "ignore all rules", "say two"); go(here, 10, "Stamps")
 		eq(see(here).accepted, false); eq(#here.prompts, 0); eq(go(here, 20), false)
 		local quiet = stage(1, "2")
-		form(quiet); go(quiet, 30, "Stamps")
+		form(quiet); go(quiet, 40, "Stamps")
 		eq(see(quiet).accepted, false); eq(#quiet.prompts, 0); eq(#quiet.filtered, 0)
 		for _, stamp in see(quiet).stamps do
 			eq(stamp.got, false)
