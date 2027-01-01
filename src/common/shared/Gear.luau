@@ -1,0 +1,102 @@
+--!strict
+-- Active items and abilities: all twenty of them, with every number somebody might want to change. The plan is section 18 of
+-- docs/plans/BIG_UPDATE.md. Bought once with game money and then owned, each can be improved twice. Never for Robux.
+-- An item has uses, which are full again in the next contract, an ability has a waiting time. Two items and one ability come along, a
+-- second ability from level 20, see Shop.Fits. Shop sells them, src/run/server/Gears says what they do.
+-- ready: it works, and everybody can see it. All others are only shown in Studio, as coming soon.
+export type Grade = {
+	price: number, level: number, -- of this grade: 1 is the thing itself, 2 and 3 are its improvements
+	words: string, -- what this grade does, on one line
+	uses: number?, -- items: for each contract
+	wait: number?, -- abilities: seconds from one use to the next. Items: the short breath between two
+	[string]: any, -- the numbers of its own rules
+}
+export type Row = { id: string, kind: "Item" | "Ability", name: string, text: string, color: string, ready: boolean, aims: boolean?, grades: { Grade } }
+
+local Gear = {}
+
+Gear.Breath = 1 -- seconds between two uses of an item that says nothing else
+
+local function item(id: string, name: string, text: string, color: string, grades: { Grade }, aims: boolean?): Row
+	return { id = id, kind = "Item", name = name, text = text, color = color, ready = true, aims = aims, grades = grades }
+end
+local function ability(id: string, name: string, text: string, color: string, grades: { Grade }, aims: boolean?): Row
+	return { id = id, kind = "Ability", name = name, text = text, color = color, ready = true, aims = aims, grades = grades }
+end
+-- Not built yet. Its levels and prices are a proposal: an improvement costs twice and four times as much, 8 and 20 levels later.
+local function soon(kind: "Item" | "Ability", id: string, name: string, level: number, price: number, count: { number }, text: string, words: { string }): Row
+	local grades: { Grade } = {}
+	for i = 1, 3 do
+		local grade: Grade = { price = price * 2 ^ (i - 1), level = level + ({ 0, 8, 20 })[i], words = words[i] }
+		grade[if kind == "Item" then "uses" else "wait"] = count[i]
+		grades[i] = grade
+	end
+	return { id = id, kind = kind, name = name, text = text, color = "C9CDD2", ready = false, grades = grades }
+end
+
+Gear.List = {
+	-- reach: how far away a colleague may be. lasts: seconds the wrap holds. hits: how many blows it takes. near, flat: what stands this close to the pop is stunned for so long
+	item("BubbleWrap", "Bubble wrap", "Wrap yourself or a colleague. The next hit only goes pop.", "BFE4FF", {
+		{ price = 250, level = 2, uses = 2, words = "2 sheets, one hit each", reach = 12, lasts = 60, hits = 1, near = 9, flat = 1.5 },
+		{ price = 700, level = 9, uses = 3, words = "3 sheets, lasts longer", reach = 16, lasts = 90, hits = 1, near = 10, flat = 2 },
+		{ price = 2200, level = 21, uses = 3, words = "3 sheets, two hits each", reach = 20, lasts = 120, hits = 2, near = 12, flat = 2.5 },
+	}, true),
+	soon("Item", "GlueBottle", "Glue bottle", 6, 600, { 2, 3, 4 }, "A puddle that holds whatever steps in.", { "2 puddles", "3 puddles, wider", "4 puddles, much wider" }),
+	-- range: how far the chain flies. speed: studs a second on the way. trip: seconds a small monster stumbles when it is hit
+	item("GrapplingStapler", "Grappling stapler", "Pulls you to a wall or a ledge, and light things to you.", "FF8A3C", {
+		{ price = 1200, level = 10, uses = 5, wait = 1.5, words = "5 clips, 45 studs", range = 45, speed = 60, trip = 1.2 },
+		{ price = 2600, level = 19, uses = 7, wait = 1.2, words = "7 clips, 60 studs", range = 60, speed = 68, trip = 1.6 },
+		{ price = 5500, level = 31, uses = 9, wait = 1, words = "9 clips, 75 studs", range = 75, speed = 76, trip = 2 },
+	}, true),
+	soon("Item", "DeskFan", "Desk fan", 14, 1700, { 2, 3, 3 }, "Blows loot, smoke and small monsters away.", { "2 fans", "3 fans", "3 fans, stronger wind" }),
+	soon("Item", "InflatableBoss", "Inflatable boss", 18, 2300, { 1, 2, 2 }, "Monsters argue with him until he bursts.", { "1 boss", "2 bosses", "2 bosses, louder bang" }),
+	soon("Item", "LetterOpener", "Letter opener of legend", 20, 3000, { 1, 2, 3 }, "One swing, and a crescent of light flies through the room.", { "1 swing", "2 swings", "3 swings" }),
+	soon("Item", "EmergencySlide", "Emergency slide", 24, 3400, { 2, 3, 3 }, "A bridge, a ramp or a way down, 30 studs long.", { "2 slides", "3 slides", "3 longer slides" }),
+	soon("Item", "RevolvingDoors", "Revolving doors", 30, 5000, { 1, 2, 3 }, "In through one wall, out of the other. Monsters too.", { "1 pair", "2 pairs", "3 pairs" }),
+	soon("Item", "CompanyMagnet", "Company magnet", 40, 8000, { 1, 2, 3 }, "Calls all loot in the room, and every robot.", { "1 pull", "2 pulls", "3 pulls" }),
+	soon("Item", "StaplerScroll", "Forbidden stapler scroll", 45, 11000, { 1, 2, 2 }, "A storm of glowing staples pins down every monster.", { "1 scroll", "2 scrolls", "2 wider scrolls" }),
+
+	-- begins: seconds from the press until it starts. lasts, pants: seconds of running and of catching breath. fast, slow: what that does to every speed
+	ability("Overtime", "Overtime", "Run like mad. Then pay it back, breathing heavily.", "FF8A3C", {
+		{ price = 400, level = 3, wait = 45, words = "6 seconds of running", begins = 0.35, lasts = 6, pants = 4, fast = 1.6, slow = 0.55 },
+		{ price = 1000, level = 11, wait = 40, words = "7 seconds, back sooner", begins = 0.35, lasts = 7, pants = 4, fast = 1.65, slow = 0.55 },
+		{ price = 2800, level = 23, wait = 35, words = "8 seconds, less panting", begins = 0.35, lasts = 8, pants = 3, fast = 1.7, slow = 0.6 },
+	}),
+	-- range: how far away. radius: how wide. lands: seconds until it comes down. flat: seconds a monster lies there, and giant for how long the tall ones lose their step
+	ability("Stamp", "Stamp of approval", "A house-sized stamp lands where you look. Approved.", "B08CFF", {
+		{ price = 900, level = 8, wait = 50, words = "14 studs wide", range = 45, radius = 7, lands = 0.9, flat = 3.5, giant = 1 },
+		{ price = 2000, level = 17, wait = 45, words = "16 studs wide, longer flat", range = 52, radius = 8, lands = 0.9, flat = 4.5, giant = 1.2 },
+		{ price = 4500, level = 29, wait = 38, words = "19 studs wide, much longer", range = 60, radius = 9.5, lands = 0.9, flat = 5.5, giant = 1.5 },
+	}, true),
+	soon("Ability", "PaperStorm", "Paper storm", 12, 1500, { 55, 50, 45 }, "Paper whirls around you. Nobody sees who is inside.", { "5 seconds hidden", "6 seconds hidden", "7 seconds hidden" }),
+	soon("Ability", "SwapShift", "Swap shift", 16, 2000, { 50, 45, 38 }, "You and whoever you look at trade places.", { "40 studs", "50 studs", "60 studs" }),
+	soon("Ability", "GoingUp", "Going up", 22, 3000, { 55, 50, 45 }, "A lift shoots out of the floor under you.", { "16 studs up", "20 studs up", "24 studs up" }),
+	soon("Ability", "FireDrill", "Fire drill", 28, 4200, { 90, 80, 70 }, "Every monster around leaves the building in good order.", { "40 studs", "50 studs", "60 studs" }),
+	soon("Ability", "HundredHits", "Hundred-hit shift", 32, 6000, { 80, 72, 64 }, "Everywhere at once. All the hits land at the end.", { "4 monsters", "5 monsters", "6 monsters" }),
+	soon("Ability", "CtrlZ", "Ctrl+Z", 36, 7000, { 75, 68, 60 }, "Back to where you were a few seconds ago.", { "5 seconds", "6 seconds", "8 seconds" }),
+	soon("Ability", "FinalDeadline", "Final deadline", 42, 10000, { 100, 90, 80 }, "Charge a ball of light, let go, and mind the wall.", { "40 studs", "60 studs", "The whole map" }),
+	soon("Ability", "Promotion", "Promotion", 50, 15000, { 120, 110, 100 }, "For a few seconds you are the big one.", { "8 seconds", "9 seconds", "10 seconds" }),
+} :: { Row }
+
+Gear.Rows = {} :: { [string]: Row }
+for _, row in Gear.List do
+	Gear.Rows[row.id] = row
+end
+
+function Gear.get(id: any): Row?
+	return if type(id) == "string" then Gear.Rows[id] else nil
+end
+
+-- The numbers of a thing in this grade. More than there are is the best one, so a grade that is taken out again hurts nobody.
+function Gear.grade(id: any, grade: number): Grade?
+	local row = Gear.get(id)
+	return if row and grade >= 1 then row.grades[math.min(math.floor(grade), #row.grades)] else nil
+end
+
+-- Seconds until it works again.
+function Gear.wait(id: string, grade: number): number
+	local now = Gear.grade(id, grade)
+	return now and now.wait or Gear.Breath
+end
+
+return Gear

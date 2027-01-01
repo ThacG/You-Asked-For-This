@@ -3,6 +3,10 @@
 -- Prices: a run brings one player about 150 to 250 at first and much more deeper down. The first thing is bought after a run or two,
 -- the best ones after many hours. Helps stay small: every perk has a limit, whatever is stacked on it.
 -- Which file reads which attribute stands in docs/plans/LOBBY_SYSTEM.md.
+local RunService = game:GetService("RunService") :: any
+
+local Gear = require(script.Parent.Gear)
+local Ladder = require(script.Parent.Ladder)
 local Passes = require(script.Parent.Passes)
 local Rows = require(script.Parent.Rows)
 
@@ -16,6 +20,8 @@ export type Item = {
 	color: string?, color2: string?, words: string?, -- looks: hex colours, and what a title says
 	picture: string?, material: string?, -- looks of an office: a picture that is laid over the surface, or else a material of Roblox in color
 	needs: { stat: string, at: number }?, -- a record that has to be reached first
+	level: number?, -- from this level on. What somebody owns already stays theirs
+	better: { number }?, -- the level each further step of price asks for
 	pass: string?, -- free for as long as somebody has this pass
 	earned: string?, -- never for sale: it comes with a level ("Level"), with the index ("Index") or with the time clock ("Clock"). Show it only to those who own it.
 }
@@ -30,8 +36,8 @@ export type Profile = {
 	owned: { [string]: number }, -- level, or 1
 	equipped: { [string]: string }, -- slot -> item
 	supplies: { [string]: number }, -- how many are left at home
-	kit: { [string]: string }, -- item slot, "1" or "2" -> what comes along on the next run. Chosen in the inventory, never in the shop
-	skills: { [string]: string }, -- ability slot -> ability. There are none yet
+	kit: { [string]: string }, -- item slot, "1" or "2" -> what comes along on the next run, a supply or an item of Gear. Chosen in the inventory, never in the shop
+	skills: { [string]: string }, -- ability slot, "1" or "2" -> ability
 	pack: Pack?, -- what came along on the last run, and what of it is left
 	settings: { [string]: any }, -- only what was changed
 	stats: Stats,
@@ -64,7 +70,8 @@ export type Seen = { owned: { [string]: number }, supplies: { [string]: number }
 
 local Shop = {}
 
-Shop.Sections = { "Gear", "Supplies", "Capsule", "Style", "Office" }
+Shop.Sections = { "Items", "Abilities", "Gear", "Supplies", "Capsule", "Style", "Office" }
+Shop.Tabs = { Items = "Gear", Abilities = "Gear" } :: { [string]: string } -- sections that stand on the page of another one
 Shop.Slots = { "Title", "Trail", "Torch", "Mug", "Glow", "Desk", "Wall", "OfficeWall", "OfficeFloor", "OfficeDesk", "OfficeLamp" }
 Shop.Cabin = { "Glow", "Desk", "Wall" } -- slots that dress the capsule for the whole crew
 Shop.Room = { "OfficeWall", "OfficeFloor", "OfficeDesk", "OfficeLamp" } -- slots that dress the own office in the lobby
@@ -111,6 +118,29 @@ local function prize(from: string, slot: string, id: string, name: string, text:
 		id = id, section = if table.find(Shop.Cabin, slot) then "Capsule" else "Style", name = name, words = if slot == "Title" then name else nil,
 		text = text, price = {}, slot = slot, color = color, color2 = color2, earned = from,
 	}
+end
+
+-- Items and abilities that are used with a key. Their numbers are in Gear. What is not finished is only there in Studio.
+local function active(): { Item }
+	local list = {}
+	local studio = RunService.IsStudio ~= nil and RunService:IsStudio()
+	for _, row in Gear.List do
+		if row.ready or studio then
+			local price, words, better = {}, {}, {}
+			for i, grade in row.grades do
+				price[i], words[i] = grade.price, grade.words
+				if i > 1 then
+					better[i - 1] = grade.level
+				end
+			end
+			table.insert(list, { id = row.id, section = if row.kind == "Item" then "Items" else "Abilities", name = row.name, text = row.text, price = price, levels = words, color = row.color, level = row.grades[1].level, better = better })
+			Shop.Waiting[row.id] = if row.ready then nil else true
+		end
+	end
+	table.sort(list, function(a, b)
+		return a.level < b.level
+	end)
+	return list
 end
 
 Shop.List = {
@@ -239,8 +269,23 @@ Shop.List = {
 	prize("Clock", "Title", "ClockLegend", "Part of the Furniture", "The chairs say hello.", "D9A066"),
 } :: { Item }
 
+local used = active()
+table.move(Shop.List, 1, #Shop.List, #used + 1)
+table.move(used, 1, #used, 1, Shop.List)
+
+-- The level at which each look can be bought, so that nearly every level from 2 to 50 has something new. Items and abilities have theirs in
+-- Gear, ranks and prizes in Levels. Without a number: from the start.
+Shop.From = {
+	LampSky = 2, Minute = 3, TrailMint = 4, LampRose = 5, MugBoss = 5, LightSky = 6, Snacks = 6, GlowMint = 7, PosterCalm = 7, PaperPlum = 8, TrailSun = 9, FloorOak = 10,
+	LampViolet = 11, PaperTeal = 12, PaperJam = 13, PosterDuck = 13, FloorPlum = 14, DeskPine = 15, LightRose = 16, DeskPlant = 16, TrailOcean = 17, LightViolet = 18, TrailGum = 19, PaperStripe = 20, BobbleBoss = 20,
+	Whisperer = 21, DeskMint = 22, GlowMovie = 24, MugDuck = 24, GlowSunset = 25, FloorCheck = 26, WallBoxes = 27, Panic = 28, BobbleDuck = 30,
+	LightGold = 32, TrailInk = 33, FloorLawn = 34, LavaLamp = 34, DeepEnd = 35, DeskNight = 36, WallBrick = 37, GlowParty = 38, NightShift = 39, CuckooClock = 40,
+	FloorPool = 41, DeskStone = 42, TrailRainbow = 43, Manager = 44, WallMarble = 45, FloorMarble = 46, TooDeep = 47, Ducks = 48, DeskGold = 49, Stapler = 50,
+} :: { [string]: number }
+
 local byId: { [string]: Item } = {}
 for _, item in Shop.List do
+	item.level = Shop.From[item.id] or item.level
 	byId[item.id] = item
 end
 setmetatable(byId, { __index = function(_, id): Item?
@@ -323,6 +368,32 @@ function Shop.next(seen: Seen, id: string): number?
 	return if item.section == "Supplies" then item.price[1] else item.price[(seen.owned[id] or 0) + 1]
 end
 
+-- Everybody's own level. What a client gets has it as a number, a profile has the experience.
+function Shop.level(seen: Seen): number
+	return tonumber(seen.level) or Ladder.level(tonumber(seen.xp) or 0)
+end
+
+-- The level that the next step of this thing asks for. 1 when it asks for none.
+function Shop.from(item: Item, have: number): number
+	return (if have > 0 then item.better and item.better[have] else item.level) or 1
+end
+
+-- What the next levels bring: the first things that are still closed, the nearest first. Only what can be bought then.
+function Shop.ahead(seen: Seen, most: number): { { item: Item, level: number } }
+	local list, mine = {}, Shop.level(seen)
+	for _, item in Shop.List do
+		local have = Shop.has(seen, item.id)
+		local at = Shop.from(item, have)
+		if at > mine and Shop.next(seen, item.id) and not Shop.Waiting[item.id] and not item.earned and not item.pass then
+			table.insert(list, { item = item, level = at, order = #list })
+		end
+	end
+	table.sort(list, function(a, b)
+		return if a.level == b.level then a.order < b.order else a.level < b.level
+	end)
+	return table.move(list, 1, math.min(most, #list), 1, {})
+end
+
 -- Why this cannot be bought right now, or nil. have: what the buyer saw when they pressed, so that a second press or a repeated message
 -- cannot buy twice.
 function Shop.refuse(seen: Seen, purse: number, id: any, have: any): string?
@@ -343,6 +414,8 @@ function Shop.refuse(seen: Seen, purse: number, id: any, have: any): string?
 		return "Full"
 	elseif not price then
 		return "Owned"
+	elseif Shop.level(seen) < Shop.from(item, count) then
+		return "Level"
 	elseif item.needs and ((seen.stats :: any)[item.needs.stat] or 0) < item.needs.at then
 		return "Locked"
 	elseif purse < price then
@@ -366,8 +439,24 @@ function Shop.buy(profile: Profile, purse: number, id: any, have: any): string?
 		if item.slot and not profile.equipped[item.slot] then
 			profile.equipped[item.slot] = id
 		end
+		for slot = 1, if profile.owned[id] > 1 then 0 elseif item.section == "Items" then Shop.Fits.Items elseif item.section == "Abilities" then #Shop.Fits.Skills else 0 do -- new and room for it: it comes along
+			local list = if item.section == "Items" then profile.kit else profile.skills
+			if Shop.get(list[tostring(slot)]) == nil and (item.section == "Items" or Shop.level(profile) >= Shop.Fits.Skills[slot]) then
+				list[tostring(slot)] = id
+				break
+			end
+		end
 	end
 	return nil
+end
+
+local function put(list: { [string]: string }, key: string, id: string)
+	for other, there in list do
+		if there == id and other ~= key then
+			list[other] = list[key]
+		end
+	end
+	list[key] = id
 end
 
 -- Puts an item into a slot for the next run, or false for nothing. What lay there goes home, and an item is never in two slots: it swaps.
@@ -381,18 +470,54 @@ function Shop.setItem(profile: Profile, slot: any, id: any): string?
 		return nil
 	end
 	local item = Shop.get(id)
-	if not item or item.section ~= "Supplies" or Shop.Waiting[item.id] then
+	if not item or (item.section ~= "Supplies" and item.section ~= "Items") or Shop.Waiting[item.id] then
 		return "NoSuchItem"
-	elseif (profile.supplies[item.id] or 0) < 1 then
+	elseif Shop.has(profile, item.id) < 1 then
 		return "NotYours"
 	end
-	for other, there in profile.kit do
-		if there == item.id and other ~= key then
-			profile.kit[other] = profile.kit[key]
+	put(profile.kit, key, item.id)
+	return nil
+end
+
+-- The same for an ability. The second slot opens with a level.
+function Shop.setSkill(profile: Profile, slot: any, id: any): string?
+	if type(slot) ~= "number" or slot % 1 ~= 0 or slot < 1 or slot > #Shop.Fits.Skills then
+		return "NoSuchItem"
+	end
+	local key, item = tostring(slot), Shop.get(id)
+	if id == false then
+		profile.skills[key] = nil
+		return nil
+	elseif not item or item.section ~= "Abilities" or Shop.Waiting[item.id] then
+		return "NoSuchItem"
+	elseif (profile.owned[item.id] or 0) < 1 then
+		return "NotYours"
+	elseif Shop.level(profile) < Shop.Fits.Skills[slot] then
+		return "Level"
+	end
+	put(profile.skills, key, item.id)
+	return nil
+end
+
+-- What of Gear comes along, by slot: "Item1", "Item2", "Skill1", "Skill2". Only what is theirs, works, and has an open slot.
+function Shop.loadout(profile: Profile): { [string]: { id: string, grade: number } }
+	local list = {}
+	local function take(name: string, id: any, section: string)
+		local item = Shop.get(id)
+		local have = if item and item.section == section and not Shop.Waiting[item.id] then profile.owned[item.id] or 0 else 0
+		if item and have > 0 then
+			list[name] = { id = item.id, grade = math.min(have, #item.price) }
 		end
 	end
-	profile.kit[key] = item.id
-	return nil
+	for slot = 1, Shop.Fits.Items do
+		take(`Item{slot}`, profile.kit[tostring(slot)], "Items")
+	end
+	for slot, opens in Shop.Fits.Skills do
+		if Shop.level(profile) >= opens then
+			take(`Skill{slot}`, profile.skills[tostring(slot)], "Abilities")
+		end
+	end
+	return list
 end
 
 local function mine(profile: Profile, item: Item, passes: { [string]: boolean }): boolean

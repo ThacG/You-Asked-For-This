@@ -327,8 +327,26 @@ Held back outside Studio until the models are there. Until then the words mean w
 
 - Money from runs buys things in the office shop.
 - Robux only buys gamepasses, which help or look good and never win a run. Nothing that is bought is random.
-- Gear has levels and always helps. Supplies are used up. Two of them come along on a run, chosen in the inventory (MY ITEMS) and never in the shop. They lie in two slots of their own and take no room from loot. A third slot is for an ability. There are no abilities yet, and a second one opens at level 20. Looks for the capsule and the torch only look good.
+- Gear has levels and always helps. Supplies are used up. Two things, supplies or active items, come along on a run and lie in two slots of their own that take no room from loot. Another slot is for an ability, a second one opens at level 20. All of it is chosen in the inventory. Something new goes into a free slot by itself. Looks for the capsule and the torch only look good.
 - The five passes say SOON until they exist on Roblox.
+
+## Active items and abilities
+
+Bought once with game money and then owned, never for Robux. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Sixteen more are planned there and only shown in Studio.
+
+| Thing | Level | Price | Limit | What it does |
+| --- | --- | --- | --- | --- |
+| Bubble wrap (item) | 2, 9, 21 | $250, 700, 2,200 | 2, 3, 3 in a contract | Around yourself or a colleague you look at, up to 12 studs away, for 60 s. The next hit costs no health. It pops, throws them back, stuns small monsters beside them for 1.5 s and is heard 45 studs away. |
+| Grappling stapler (item) | 10, 19, 31 | $1,200, 2,600, 5,500 | 5, 7, 9 in a contract | 45 studs. Pulls you to a wall or onto a ledge, pulls a colleague or light loot to you, or makes a small monster stumble. |
+| Overtime (ability) | 3, 11, 23 | $400, 1,000, 2,800 | every 45, 40, 35 s | 6 s at 1.6 times the speed without getting tired, then 4 s of panting at 0.55. |
+| Stamp of approval (ability) | 8, 17, 29 | $900, 2,000, 4,500 | every 50, 45, 38 s | Lands where you look, up to 45 studs away, 0.9 s after its shadow. Monsters lie flat for 3.5 s, colleagues bounce, loose things break. |
+
+- Uses are full again in the next contract. Leaving and coming back fills nothing up.
+- Nothing works in the capsule, on a seat, while somebody is down, or while something else holds them. Full arms hold no item, abilities still work.
+- Colleagues can be hit by all of it and it never costs them health.
+- Large monsters are stunned for about a third of the time. Giants only lose their step for a second, never an attack that was announced, and not again for 6 seconds. The target lies flat for 2 seconds at most.
+- The way home stays free: no stamp within 14 studs of the door, nobody is pulled away from the capsule near it or in the last 20 seconds, and every landing has room for a body and a way home on foot.
+- A use that is refused costs nothing.
 
 ## For everybody
 
@@ -350,6 +368,7 @@ The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares 
 | Nerve and trophies | [Nerve.luau](../src/run/shared/Nerve.luau) |
 | Items and all mutations | [Items.luau](../src/common/shared/Items.luau), [Mutations.luau](../src/common/shared/Mutations.luau) |
 | Shop, passes, leaderboards, settings | [Lobby system](plans/LOBBY_SYSTEM.md) |
+| Active items and abilities | [Gear.luau](../src/common/shared/Gear.luau), [GearRules.luau](../src/run/shared/GearRules.luau), [Gears](../src/run/server/Gears) |
 | What fits into which place | [Fit.luau](../src/run/shared/Fit.luau) |
 | What breaks | [Smash.luau](../src/run/server/Smash.luau) |
 | Why something was decided | [Decisions](ai/DECISIONS.md) |

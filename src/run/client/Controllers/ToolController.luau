@@ -279,7 +279,7 @@ function Controller.Attach(gui: ScreenGui)
 		end
 	end)
 	Input.InputBegan:Connect(function(input, processed)
-		if processed or me:GetAttribute("SettingsOpen") then
+		if processed or me:GetAttribute("SettingsOpen") or me:GetAttribute("GearHeld") then -- the same buttons choose an item while L2 is held
 			return
 		elseif input.UserInputType == Enum.UserInputType.MouseButton1 or input.KeyCode == Keys.code("PadTool") then
 			fire()

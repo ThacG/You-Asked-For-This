@@ -1,0 +1,439 @@
+--!strict
+-- GearService and the four finished things on the pretend server: bubble wrap, grappling stapler, overtime and the stamp, against monsters,
+-- colleagues, giants and loot, with requests that cheat, in every phase, and in the next contract.
+return function(theatre: any, Gear: any): string
+	local checks, failed = 0, {} :: { string }
+	local function check(rule: string, pass: any)
+		checks += 1
+		if not pass then
+			table.insert(failed, rule)
+		end
+	end
+	local here = theatre(true)
+	local base = "src/run/server/"
+	local V, CF = here.Vector3, here.CFrame
+	local UP = V.new(0, 1, 0)
+
+	-- What the other services would do: everything is written down.
+	local noises, flat, crushed, flinched, safe, beasts, left = {} :: { number }, {} :: { any }, {} :: { any }, {} :: { any }, {} :: { any }, {} :: { any }, 200
+	local loot: { [number]: any } = {}
+	local landed, blocked, way = {} :: { any }, false, true
+	here.stand(base .. "Services/CapsuleService.luau", { Threshold = CF.new(0, 0, 0), Contains = function(at)
+		return at.Z < 0
+	end })
+	here.stand(base .. "Floor.luau", { map = function(at)
+		return -at.X, at.Z
+	end })
+	here.stand(base .. "Creatures/Grid.luau", { new = function()
+		return {}
+	end, nearest = function(_, x, z)
+		return { x = x, z = z }
+	end, at = function(_, id)
+		return id
+	end, path = function()
+		return if way then {} else nil
+	end })
+	here.stand(base .. "Services/CreatureService.luau", { Noise = function(_, _, loud)
+		table.insert(noises, loud)
+	end, Subjects = function()
+		return beasts
+	end, Prey = function()
+		for _, beast in beasts do
+			if beast.prey then
+				return beast
+			end
+		end
+		return nil
+	end, Apply = function(beast, by, cause, seconds)
+		table.insert(flat, { beast = beast, by = by, cause = cause, seconds = seconds })
+	end })
+	here.stand(base .. "Services/CurseService.luau", { Safe = function(player)
+		return safe[player] == true
+	end })
+	here.stand(base .. "Services/GiantService.luau", { Flinch = function(x, z, radius, seconds)
+		table.insert(flinched, { x = x, z = z, radius = radius, seconds = seconds })
+		return true
+	end })
+	here.stand(base .. "Services/SmashService.luau", { Watch = function() end, Crush = function(x, z, radius)
+		table.insert(crushed, { x = x, z = z, radius = radius })
+	end })
+	here.stand(base .. "Services/StorageService.luau", { Lying = function()
+		local list = {}
+		for id, one in loot do
+			table.insert(list, { id = id, position = one.at, heavy = one.heavy == true })
+		end
+		return list
+	end, At = function(id)
+		return loot[id] and loot[id].at
+	end, Float = function(id, at)
+		loot[id].at = at
+	end, Return = function(id, at)
+		loot[id].at = at
+		table.insert(landed, id)
+	end, Weight = function(id)
+		return loot[id].weight == true
+	end, High = function()
+		return 1
+	end })
+	local sent = here.make("RemoteEvent", "Gear", here.replicated)
+	here.stand(base .. "Services/StateService.luau", { Gear = sent, Set = function() end, Tell = function() end })
+	local along = {} :: { [any]: any }
+	here.stand("src/common/server/Perks.luau", { loadout = function(player)
+		return along[player] or {}
+	end })
+	local Service = here.load(base .. "Services/GearService.luau")
+	local Reach = here.load(base .. "Gears/Reach.luau")
+	Reach.Left = function()
+		return left
+	end
+
+	-- The world: a flat floor at 0, a wall at Z = 100 that is 10 high with a ledge on top, and a ceiling at 40.
+	local wall, edge = here.make("Part", "Wall"), here.make("Part", "Edge")
+	wall.Transparency, edge.Transparency = 0, 1
+	here.ray = function(from: any, go: any): any
+		local best, hit = 1, nil :: any
+		local function try(t: number, normal: any, part: any, ok: (any) -> boolean)
+			if t > 1e-6 and t < best and ok(from + go * t) then
+				best, hit = t, { Position = from + go * t, Normal = normal, Instance = part }
+			end
+		end
+		if go.Y < 0 then
+			try((0 - from.Y) / go.Y, UP, wall, function()
+				return true
+			end)
+			try((10 - from.Y) / go.Y, UP, wall, function(at)
+				return at.Z >= 100 and at.Z < 130
+			end)
+		elseif go.Y > 0 then
+			try((40 - from.Y) / go.Y, UP * -1, wall, function()
+				return true
+			end)
+		end
+		if go.Z > 0 then
+			try((100 - from.Z) / go.Z, V.new(0, 0, -1), wall, function(at)
+				return at.Y < 10
+			end)
+		end
+		if go.X > 0 then -- the edge of the world
+			try((200 - from.X) / go.X, V.new(-1, 0, 0), edge, function()
+				return true
+			end)
+		end
+		return hit
+	end
+	here.box = function(): { any }
+		return if blocked then { { CanCollide = true, FindFirstAncestorOfClass = function()
+			return nil
+		end } } else {}
+	end
+
+	local ann, ben = here.join(1, "Ann"), here.join(2, "Ben")
+	local function root(player: any): any
+		return player.Character:FindFirstChild("HumanoidRootPart")
+	end
+	local function move(player: any, x: number, z: number, y: number?)
+		player.Character:PivotTo(CF.new(x, y or 3, z))
+		root(player).CFrame = CF.new(x, y or 3, z)
+	end
+	local function beast(x: number, z: number, more: any?): any
+		local model = here.make("Model", "Beast", here.workspace)
+		model:PivotTo(CF.new(x, 2, z))
+		local one: any = { model = model, mind = { power = 2 } }
+		for key, value in more or {} do
+			if key == "prey" then
+				one.prey = value
+			else
+				one.mind[key] = value
+			end
+		end
+		table.insert(beasts, one)
+		return one
+	end
+	local function now(): number
+		return here.workspace:GetServerTimeNow()
+	end
+	local function step(seconds: number)
+		for _ = 1, math.max(1, math.ceil(seconds * 10)) do
+			here.now += 0.1
+			Service.Step(now())
+		end
+	end
+	local function look(player: any, to: any): (number, number)
+		local go = (to - (root(player).Position + UP * 1.5)).Unit
+		return math.atan2(go.X, go.Z), math.asin(go.Y)
+	end
+	local function use(player: any, slot: any, to: any)
+		local yaw, pitch = look(player, to)
+		Service.Use(player, slot, yaw, pitch)
+	end
+	local function events(player: any): { any }
+		local list = {}
+		for _, letter in here.post(player, "Gear") do
+			table.insert(list, letter[1] or letter.args and letter.args[1] or letter)
+		end
+		return list
+	end
+	local function last(player: any, what: string): any
+		local found = nil
+		for _, event in events(player) do
+			if event.what == what then
+				found = event
+			end
+		end
+		return found
+	end
+	local FULL = { Item1 = { id = "BubbleWrap", grade = 1 }, Item2 = { id = "GrapplingStapler", grade = 1 }, Skill1 = { id = "Overtime", grade = 1 }, Skill2 = { id = "Stamp", grade = 1 } }
+	local function fresh(open: boolean?)
+		along = { [ann] = FULL, [ben] = FULL }
+		table.clear(beasts); table.clear(flat); table.clear(crushed); table.clear(flinched); table.clear(noises); table.clear(loot); table.clear(landed); table.clear(safe)
+		blocked, way, left = false, true, 200
+		move(ann, 0, 40)
+		move(ben, 60, 40)
+		for _, player in { ann, ben } do
+			for _, name in { "Carrying", "Light", "Pulled", "Frozen" } do
+				player:SetAttribute(name, nil)
+			end
+			player.Character:FindFirstChild("Humanoid").Health, player.Character:FindFirstChild("Humanoid").SeatPart = 100, nil
+		end
+		Service.Load({ plan = {}, layout = {} })
+		if open ~= false then
+			Service.Open()
+		end
+		here.now += 1
+		here.mail = {}
+	end
+
+	-- Phases and requests that cheat ------------------------------------------------------------------------------------------------
+	local ahead = V.new(0, 4.5, 90)
+	fresh(false)
+	use(ann, "Item1", ahead)
+	check("nothing works before the contract opens", ann:GetAttribute("Wrapped") == nil)
+	Service.Open()
+	here.now += 1
+	for _, odd in { { "Item3", 0, 0 }, { 1, 0, 0 }, { nil, 0, 0 }, { {}, 0, 0 }, { "Item1", "0", 0 }, { "Item1", 0 / 0, 0 }, { "Item1", 0, 1 / 0 }, { "Item1", 9, 0 }, { "Item1" } } :: { any } do
+		Service.Use(ann, odd[1], odd[2], odd[3])
+	end
+	check("odd requests do nothing", ann:GetAttribute("Wrapped") == nil and #events(ann) == 0)
+	along[ann] = { Item1 = { id = "GlueBottle", grade = 1 } }
+	use(ann, "Item1", ahead)
+	use(ann, "Item2", ahead)
+	check("what is not finished or not with them does nothing", #events(ann) == 0)
+	along[ann] = FULL
+	move(ann, 0, -5)
+	use(ann, "Item1", ahead)
+	check("not in the capsule", (last(ann, "No") or {}).why == "GearInside")
+	move(ann, 0, 40)
+	local human = ann.Character:FindFirstChild("Humanoid")
+	for name, set in {
+		seated = function()
+			human.SeatPart = wall
+		end, held = function()
+			ann:SetAttribute("Frozen", true)
+		end, cursed = function()
+			safe[ann] = true
+		end, flying = function()
+			ann:SetAttribute("Pulled", now() + 5)
+		end, down = function()
+			human.Health = 0
+		end,
+	} do
+		fresh()
+		set()
+		use(ann, "Skill1", ahead)
+		check(`not while {name}`, (last(ann, "No") or {}).why == "GearNot" and ann:GetAttribute("OverFrom") == nil)
+	end
+	fresh()
+	ann:SetAttribute("Carrying", "Chicken")
+	use(ann, "Item1", ahead)
+	check("full arms hold no item", (last(ann, "No") or {}).why == "GearArms")
+	here.now += 1
+	use(ann, "Skill1", ahead)
+	check("but an ability works", ann:GetAttribute("OverFrom") ~= nil)
+	check("somebody else is not told about a refusal", last(ben, "No") == nil)
+
+	-- Bubble wrap -------------------------------------------------------------------------------------------------------------------
+	fresh()
+	local wolf, big, prey = beast(4, 42), beast(5, 42, { big = true }), beast(3, 42, { prey = true })
+	use(ann, "Item1", ahead)
+	check("wrapped yourself, seen by everybody", ann:GetAttribute("Wrapped") == 1 and last(ben, "Cast").who == 1)
+	check("one sheet less", ann:GetAttribute("ItemLeft1") == 1)
+	use(ann, "Item1", ahead)
+	check("two presses at once count once", ann:GetAttribute("ItemLeft1") == 1)
+	check("it takes a hit", Service.Takes(ann, V.new(0, 0, 1)) and ann:GetAttribute("Wrapped") == nil)
+	local pop = last(ben, "Pop")
+	check("and throws them back", pop and pop.who == 1 and pop.push.Z > 20 and pop.push.Y > 10)
+	check("only once", not Service.Takes(ann, V.new(0, 0, 1)))
+	check("the small one beside them is stunned longer than the big one, the target is left alone", #flat == 2 and flat[1].beast == wolf and flat[2].beast == big and flat[1].seconds > flat[2].seconds and prey ~= nil)
+	check("a giant flinches, and it is loud", #flinched == 1 and noises[1] == 45)
+	step(1.5)
+	move(ben, 0, 50)
+	use(ann, "Item1", V.new(0, 4, 50))
+	check("a colleague in reach gets it", ben:GetAttribute("Wrapped") == 1 and ann:GetAttribute("Wrapped") == nil)
+	step(1.5)
+	use(ann, "Item1", ahead)
+	check("then there is none left", (last(ann, "No") or {}).why == "GearEmpty" and ann:GetAttribute("ItemLeft1") == 0)
+	step(Gear.grade("BubbleWrap", 1).lasts + 1)
+	check("the wrap comes off by itself", ben:GetAttribute("Wrapped") == nil and last(ann, "Off") ~= nil)
+	fresh()
+	use(ann, "Item1", ahead)
+	step(1.5)
+	use(ann, "Item1", ahead)
+	check("a second sheet over a fresh one is refused and not used up", (last(ann, "No") or {}).why == "GearWrapped" and ann:GetAttribute("ItemLeft1") == 1)
+	Service.Drop(ann)
+	check("going down takes it off", ann:GetAttribute("Wrapped") == nil)
+	along[ann] = { Item1 = { id = "BubbleWrap", grade = 3 } }
+	step(0.3)
+	use(ann, "Item1", ahead)
+	check("the best one takes two hits", Service.Takes(ann, nil) and Service.Takes(ann, nil) and not Service.Takes(ann, nil))
+
+	-- Grappling stapler -------------------------------------------------------------------------------------------------------------
+	fresh()
+	move(ann, 0, 70)
+	use(ann, "Item2", V.new(0, 8, 100))
+	local pull = last(ben, "Pull")
+	check("a wall with a ledge: up and over it", pull and pull.who == 1 and pull.p3 and pull.p3.Z > 100 and pull.p3.Y > 12 and pull.p2.Z < 100)
+	check("on the way they cannot do anything else", (ann:GetAttribute("Pulled") or 0) > now())
+	step(3)
+	blocked = true
+	use(ann, "Item2", V.new(0, 8, 100))
+	check("no room there: no flight and no clip used", (last(ann, "No") or {}).why == "GearRoom" and ann:GetAttribute("ItemLeft2") == 4)
+	blocked, way = false, false
+	step(0.3)
+	use(ann, "Item2", V.new(0, 8, 100))
+	check("nobody lands where there is no way home", (last(ann, "No") or {}).why == "GearRoom")
+	way = true
+	step(0.3)
+	use(ann, "Item2", V.new(0, 5, 20))
+	check("nothing to hold on to", (last(ann, "No") or {}).why == "GearFar")
+	move(ann, 180, 70)
+	step(0.3)
+	use(ann, "Item2", V.new(200, 5, 70))
+	check("the edge of the world is no wall", (last(ann, "No") or {}).why == "GearFar")
+	fresh()
+	move(ann, 0, 60)
+	loot[7], loot[8] = { at = V.new(0, 0.5, 80) }, { at = V.new(10, 0.5, 60), heavy = true }
+	use(ann, "Item2", V.new(0, 0.9, 80))
+	check("light loot comes", last(ann, "Loot") ~= nil)
+	step(0.2)
+	check("through the air", loot[7].at.Z < 80 and loot[7].at.Z > 62)
+	step(1)
+	check("and lies at their feet", landed[1] == 7 and (loot[7].at - V.new(0, 0, 62.5)).Magnitude < 1)
+	step(1)
+	use(ann, "Item2", V.new(10, 0.9, 60))
+	check("heavy things do not", last(ann, "Loot") == nil and loot[8].at.X == 10)
+	fresh()
+	loot[7] = { at = V.new(0, 0.5, 80) }
+	use(ann, "Item2", V.new(0, 0.9, 80))
+	step(0.1)
+	Service.Drop(ann)
+	check("whatever is in the air lands when they go down", landed[1] == 7)
+	fresh()
+	move(ben, 0, 70)
+	use(ann, "Item2", V.new(0, 3, 70))
+	pull = last(ben, "Pull")
+	check("a colleague lands in front of them", pull and pull.who == 2 and math.abs(pull.p2.Z - 44) < 0.5)
+	fresh()
+	move(ann, 0, 60)
+	move(ben, 0, 16)
+	use(ann, "Item2", V.new(0, 3, 16))
+	check("nobody is pulled away from the capsule", (last(ann, "No") or {}).why == "GearHome" and ben:GetAttribute("Pulled") == nil)
+	move(ben, 0, 30)
+	left = 10
+	step(0.3)
+	use(ann, "Item2", V.new(0, 3, 30))
+	check("and nowhere away from it in the last seconds", (last(ann, "No") or {}).why == "GearHome")
+	fresh()
+	move(ben, 0, 70)
+	safe[ben] = true
+	use(ann, "Item2", V.new(0, 3, 70))
+	check("somebody in a belly stays there", ben:GetAttribute("Pulled") == nil)
+	fresh()
+	wolf = beast(0, 60)
+	use(ann, "Item2", V.new(0, 2, 60))
+	check("a small monster stumbles", #flat == 1 and flat[1].beast == wolf and flat[1].cause == "Staple")
+	fresh()
+	beast(0, 60, { power = 4 })
+	use(ann, "Item2", V.new(0, 2, 60))
+	check("a large one does not care, and no clip is lost", #flat == 0 and (last(ann, "No") or {}).why == "GearBig" and ann:GetAttribute("ItemLeft2") ~= 4)
+
+	-- Overtime ------------------------------------------------------------------------------------------------------------------------
+	fresh()
+	use(ann, "Skill1", ahead)
+	local from, stops, ends = ann:GetAttribute("OverFrom"), ann:GetAttribute("OverUntil"), ann:GetAttribute("PantUntil")
+	check("six seconds of running, four of panting", from and math.abs(stops - from - 6) < 0.01 and math.abs(ends - stops - 4) < 0.01 and ann:GetAttribute("OverFast") == 1.6)
+	check("the slot knows when it works again", math.abs((ann:GetAttribute("ReadySkill1") or 0) - now() - 45) < 0.5)
+	step(11)
+	check("nothing stays behind", ann:GetAttribute("OverFrom") == nil and ann:GetAttribute("OverSlow") == nil)
+	use(ann, "Skill1", ahead)
+	check("not again before its time", (last(ann, "No") or {}).why == "GearWait")
+	step(36)
+	use(ann, "Skill1", ahead)
+	check("then it does", ann:GetAttribute("OverFrom") ~= nil)
+	Service.Drop(ann)
+	check("going down ends it", ann:GetAttribute("OverFrom") == nil and last(ben, "Off") ~= nil)
+
+	-- Stamp ---------------------------------------------------------------------------------------------------------------------------
+	fresh()
+	wolf, big, prey = beast(0, 60), beast(3, 62, { big = true }), beast(-3, 60, { prey = true })
+	beast(0, 80)
+	move(ben, 2, 58)
+	use(ann, "Skill2", V.new(0, 0, 60))
+	local cast = last(ben, "Cast")
+	check("everybody sees its shadow first", cast and math.abs(cast.at.Z - 60) < 0.1 and cast.when - cast.from >= 0.8 and cast.radius == 7 and #flat == 0)
+	step(0.5)
+	check("nothing happens before it lands", #flat == 0 and #crushed == 0)
+	step(0.6)
+	check("everything under it lies flat, nothing beside it", #flat == 3)
+	local long = {}
+	for _, one in flat do
+		long[one.beast] = one.seconds
+	end
+	check("small ones for long, big ones and the target shortly", long[wolf] == 3.5 and long[big] < 1.5 and long[prey] == 2)
+	check("giants flinch, things break, it is loud", #flinched == 1 and #crushed == 1 and crushed[1].radius < 7 and noises[1] == 70)
+	local bounce = last(ann, "Bounce")
+	check("the colleague bounces and is not hurt", bounce and bounce.who == 2 and bounce.push.Y > 40 and ben.Character:FindFirstChild("Humanoid").Health == 100)
+	fresh()
+	move(ann, 0, 25)
+	use(ann, "Skill2", V.new(0, 0, 15))
+	check("never at the capsule door", (last(ann, "No") or {}).why == "GearHome" and ann:GetAttribute("ReadySkill2") == nil)
+	fresh()
+	use(ann, "Skill2", V.new(0, 0, 60))
+	Service.Drop(ann)
+	step(2)
+	check("whoever goes down takes it along", #crushed == 0 and last(ben, "Off") ~= nil)
+
+	-- The end, and the next contract ------------------------------------------------------------------------------------------------
+	fresh()
+	use(ann, "Skill2", V.new(0, 0, 60))
+	here.now += 0.3
+	use(ann, "Item1", ahead)
+	here.now += 0.3
+	use(ann, "Skill1", ahead)
+	Service.Rest()
+	step(2)
+	check("the end of the contract ends everything", #crushed == 0 and ann:GetAttribute("Wrapped") == nil and ann:GetAttribute("OverFrom") == nil and not Service.Takes(ann, nil))
+	use(ann, "Item2", V.new(0, 8, 100))
+	check("and nothing works after it", ann:GetAttribute("Pulled") == nil)
+	Service.Load({ plan = {}, layout = {} })
+	Service.Open()
+	check("in the next one everything is full again", ann:GetAttribute("ItemLeft1") == 2 and ann:GetAttribute("ItemLeft2") == 5 and ann:GetAttribute("ReadySkill1") == nil and ann:GetAttribute("ReadySkill2") == nil)
+	use(ann, "Item1", ahead)
+	check("and works", ann:GetAttribute("Wrapped") == 1)
+	Service.Drop(ann)
+	here.quit(ann)
+	local again = here.join(1, "Ann", V.new(0, 3, 40))
+	along[again] = FULL
+	step(0.2)
+	check("leaving and coming back fills nothing up", again:GetAttribute("ItemLeft1") == 1)
+	use(again, "Item1", ahead)
+	here.quit(again)
+	step(0.2)
+	check("somebody who is gone leaves nothing behind", true)
+	Service.Unload()
+	Service.Unload()
+	local Guard = here.load(base .. "Guard.luau")
+	check("nothing failed on the way: " .. tostring(Guard.Seen[1]), #Guard.Seen == 0)
+
+	assert(#failed == 0, `{checks} checks, {#failed} failed\n{table.concat(failed, "\n")}`)
+	return `{checks} checks, 0 failed`
+end

@@ -24,7 +24,7 @@ local LEFT, LEFT_HIGH = 180, 236
 local RIGHT, RIGHT_HIGH = 88, 286
 local BAR, BAR_HIGH = 380, 46
 
-export type Level = { level: number, stars: number, rank: string, into: number, need: number }
+export type Level = { level: number, stars: number, rank: string, into: number, need: number, soon: { name: string, level: number }? } -- soon: the next thing the shop sells them
 export type View = {
 	money: (number) -> (), show: (on: boolean, party: boolean?) -> (), wide: () -> number,
 	-- show, party: the strip of a waiting crew lies where the level is
@@ -163,6 +163,9 @@ function HudView.new(gui: ScreenGui, open: (string) -> ()): View
 	make("UIStroke", { Color = CUT.Ink, Thickness = 2.5 }, groove)
 	local fill = Kit.box(groove, 0, 0, 0, 16, CUT.Pine, 8)
 	fill.Size = UDim2.fromScale(0, 1)
+	local next_ = Kit.piece(bar, "Scrap", 176, -18, BAR - 196, 22, CUT.White, 0.5, 0, 3)
+	local coming = Kit.text(next_.face, "", 4, 0, BAR - 204, 22, 14, CUT.Ink, CENTER, Kit.COMIC)
+	next_.base.Name, next_.base.Visible = "Soon", false
 	local stamp = Kit.box(bar, 2, 0, 46, 46, CUT.White, 23)
 	make("UIStroke", { Color = CUT.Red, Thickness = 3.5 }, stamp)
 	local number = Kit.text(stamp, "", 0, 1, 46, 46, 22, CUT.Red, CENTER, Kit.COMIC)
@@ -258,6 +261,9 @@ function HudView.new(gui: ScreenGui, open: (string) -> ()): View
 			end
 			rank.Text = row.name:upper()
 			rank.TextSize = Kit.size(rank.Text, 118, 18)
+			next_.base.Visible = now.soon ~= nil
+			coming.Text = if now.soon then `{OfficeText.Kit.Level:format(now.soon.level)}: {now.soon.name:upper()}` else ""
+			coming.TextSize = Kit.size(coming.Text, BAR - 212, 14)
 			local goal = UDim2.fromScale(if now.need > 0 then math.clamp(now.into / now.need, 0.04, 1) else 1, 1)
 			if playing then
 				playing:Cancel()
@@ -289,7 +295,7 @@ end
 function HudView.example(gui: ScreenGui): View
 	local view = HudView.new(gui, function() end)
 	view.money(12480)
-	view.level({ level = 36, stars = 0, rank = "Employee", into = 1100, need = 1570 })
+	view.level({ level = 36, stars = 0, rank = "Employee", into = 1100, need = 1570, soon = { name = "Deep desk", level = 36 } })
 	view.news("Clock", true)
 	view.news("Index", true)
 	view.clock("4:32")

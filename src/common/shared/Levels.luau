@@ -1,6 +1,7 @@
 --!strict
 -- Experience, levels, ranks and what a level brings. All balance of the way up is here, docs/plans/PROGRESSION.md has the table.
 -- Nothing in here can be bought. Pure rules, shared by runs and the lobby.
+local Ladder = require(script.Parent.Ladder)
 local Shop = require(script.Parent.Shop)
 
 local Levels = {}
@@ -9,9 +10,9 @@ export type Rank = { id: string, name: string, from: number, color: string, titl
 export type Reward = { money: number, supplies: { [string]: number }?, items: { string }?, stands: number? } -- stands: how many things the office shows from now on
 export type State = { level: number, stars: number, rank: number, into: number, need: number, xp: number } -- into, need: how far on the way to the next level or star
 
-Levels.Most = 100 -- after that every further step is a golden star, without an end
-Levels.Step, Levels.Bend = 50, 1.8 -- level n begins at Step * (n - 1) ^ Bend
-Levels.Star = 3600 -- experience for each star
+-- How much experience each level takes is in Ladder.
+Levels.Most, Levels.Step, Levels.Bend, Levels.Star = Ladder.Most, Ladder.Step, Ladder.Bend, Ladder.Star
+Levels.at, Levels.steps = Ladder.at, Ladder.steps
 
 Levels.Ranks = {
 	{ id = "Intern", name = "Intern", from = 1, color = "D9DCE0" },
@@ -48,33 +49,6 @@ Levels.Depth, Levels.Deepest = 0.15, 3 -- more for each depth after the first, u
 Levels.Least = 60 -- for a finished contract, so that the first one always brings level 2
 Levels.Lost = 1 / 3 -- of it for a failed one
 Levels.Job = 30 -- each side job
-
--- The experience at which a level begins. After level 100: the stars.
-function Levels.at(level: number): number
-	if level <= 1 then
-		return 0
-	elseif level > Levels.Most then
-		return Levels.at(Levels.Most) + (level - Levels.Most) * Levels.Star
-	end
-	return math.floor(Levels.Step * (level - 1) ^ Levels.Bend / 10 + 0.5) * 10
-end
-
--- How many steps somebody has made: 1 to 100 are levels, everything above is a star.
-function Levels.steps(xp: number): number
-	xp = if xp == xp then math.clamp(xp, 0, 1e12) else 0
-	local top = Levels.at(Levels.Most)
-	if xp >= top then
-		return Levels.Most + (xp - top) // Levels.Star
-	end
-	local level = math.clamp(math.floor((xp / Levels.Step) ^ (1 / Levels.Bend)) + 1, 1, Levels.Most)
-	while level < Levels.Most and xp >= Levels.at(level + 1) do -- the rounding above is off by one at most
-		level += 1
-	end
-	while xp < Levels.at(level) do
-		level -= 1
-	end
-	return level
-end
 
 function Levels.rank(level: number): number
 	local at = 1

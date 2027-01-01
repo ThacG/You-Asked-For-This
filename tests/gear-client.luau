@@ -1,0 +1,290 @@
+--!strict
+-- The screens of items and abilities on the pretend client: keys, aim, slots, the own body in the air, every named moment, and the pages of
+-- the inventory. It shows that they run and ask for the right things, not how they look.
+return function(theatre: any, Shop: any): string
+	local checks, failed = 0, {} :: { string }
+	local function check(rule: string, pass: any)
+		checks += 1
+		if not pass then
+			table.insert(failed, rule)
+		end
+	end
+	local here = theatre(true)
+	local client = "src/run/client/"
+	local V, CF = here.Vector3, here.CFrame
+	local none = function() end
+	local function class(name: string): (...any) -> any
+		return function()
+			local item = here.make(name, name)
+			item.Size = { X = { Offset = 50 }, Y = { Offset = 50 } }
+			return item
+		end
+	end
+	local calm, sounds, asked, hands = false, {} :: { string }, {} :: { any }, 0
+	here.stand(client .. "Fx.luau", { Step = none, Punch = none })
+	here.stand(client .. "Sfx.luau", { at = function(_, file)
+		table.insert(sounds, file)
+	end, play = none })
+	here.stand(client .. "Props.luau", { plain = function(size, color)
+		local part = here.make("Part", "Plain", here.workspace)
+		part.Size, part.Color, part.CFrame = size, color, CF.new()
+		return part
+	end, puffs = none, burst = none })
+	here.stand("src/lobby/client/Ui.luau", { calm = function()
+		return calm
+	end })
+	local white = { Lerp = function(a)
+		return a
+	end }
+	here.stand("src/lobby/client/Kit.luau", { MINT = "mint", YELLOW = "yellow", IVORY = white, gui = class("ScreenGui"), text = class("TextLabel") })
+	here.stand(client .. "Hardware.luau", { INK = white })
+	here.stand(client .. "Controllers/HandsController.luau", { Jab = function()
+		hands += 1
+	end })
+	local slots: { [string]: any } = {}
+	for _, name in { "Item1", "Item2", "Skill1", "Skill2" } do
+		slots[name] = class("Frame")()
+	end
+	here.stand(client .. "Controllers/HudController.luau", { Gear = function(name)
+		return slots[name]
+	end })
+	local phase = "Contract"
+	here.stand(client .. "State.luau", { get = function(name)
+		return if name == "Phase" then phase elseif name == "Door" then V.new(0, 0, 0) else nil
+	end, ask = function(...)
+		table.insert(asked, { ... })
+	end })
+	local actions: { [string]: any } = {}
+	here.stand("src/common/client/Keys.luau", { attach = function(action, key)
+		actions[tostring(key)] = action
+	end, name = function(id)
+		return id
+	end })
+	local state = here.make("Configuration", "RunState", here.replicated)
+	local remote = here.make("RemoteEvent", "Gear", state)
+	local frames = {} :: { () -> () }
+	here.services.RunService.BindToRenderStep = function(_, _, _, act)
+		table.insert(frames, act)
+	end
+	here.services.Debris = { AddItem = none }
+	here.ray = function(from: any, way: any): any
+		if way.Y >= 0 or from.Y + way.Y > 0 then
+			return nil
+		end
+		return { Position = from + way * (from.Y / -way.Y), Normal = V.new(0, 1, 0), Instance = { Transparency = 0 } }
+	end
+	local me, ben = here.join(1, "me", V.new(0, 3, 60)), here.join(2, "Ben", V.new(0, 3, 70))
+	here.make("PlayerGui", "PlayerGui", me)
+	here.players.LocalPlayer = me
+	for _, player in { me, ben } do
+		local root = player.Character:FindFirstChild("HumanoidRootPart")
+		root.AssemblyLinearVelocity, root.AssemblyAngularVelocity = V.new(0, 0, 0), V.new(0, 0, 0)
+		local hand = here.make("Part", "RightHand", player.Character)
+		hand.CFrame = CF.new(0, 3, 60)
+	end
+	local camera = { CFrame = CF.lookAt(V.new(0, 5, 60), V.new(0, 0, 85)) }
+	here.workspace.CurrentCamera, here.workspace.Gravity = camera, 196.2
+	for slot, id in { Item1 = "BubbleWrap", Item2 = "GrapplingStapler", Skill1 = "Overtime", Skill2 = "Stamp" } do
+		me:SetAttribute(slot, id)
+	end
+	me:SetAttribute("ItemLeft1", 2)
+	me:SetAttribute("ItemLeft2", 5)
+	local Controller = here.load(client .. "Controllers/GearController.luau")
+	local Show = here.load(client .. "GearShow.luau")
+	local started = pcall(here.begin, Controller.Start)
+	check("it starts", started)
+	here.run(0.3)
+	local function frame()
+		for _, act in frames do
+			act()
+		end
+	end
+	local function key(name: string): any
+		return actions["Key" .. name]
+	end
+
+	key("Skill1").Pressed:Fire()
+	check("overtime goes off with the press", #asked == 1 and asked[1][1] == "Gear" and asked[1][2] == "Skill1" and hands == 1)
+	key("Skill1").Released:Fire()
+	key("Skill1").Pressed:Fire()
+	check("a second press asks nothing while the first has no answer", #asked == 1)
+	key("Skill2").Pressed:Fire()
+	frame()
+	check("the stamp aims first", #asked == 1)
+	key("Skill2").Released:Fire()
+	check("and is used when the key is let go", #asked == 2 and asked[2][2] == "Skill2" and math.abs(asked[2][3]) <= math.pi and asked[2][4] < 0)
+	for _, slot in { "Item1", "Item2" } do
+		key(slot).Pressed:Fire()
+		frame()
+		key(slot).Released:Fire()
+	end
+	check("both items ask", #asked == 4)
+	me:SetAttribute("ReadySkill1", here.workspace:GetServerTimeNow() + 30)
+	here.run(1)
+	key("Skill1").Pressed:Fire()
+	check("nothing is asked while it waits", #asked == 4)
+	phase = "Vote"
+	me:SetAttribute("ReadySkill1", nil)
+	key("Skill1").Pressed:Fire()
+	check("nor outside a contract", #asked == 4)
+	phase = "Contract"
+	key("Skill2").Pressed:Fire()
+	me.Character:FindFirstChild("Humanoid").Health = 0
+	frame()
+	key("Skill2").Released:Fire()
+	check("going down ends the aim", #asked == 4)
+	me.Character:FindFirstChild("Humanoid").Health = 100
+
+	-- Every moment, with all effects and with fewer
+	local now = function(): number
+		return here.workspace:GetServerTimeNow()
+	end
+	for _, less in { false, true } do
+		calm = less
+		for kind, moments in Show.List do
+			for what in moments do
+				remote.OnClientEvent:Fire({ kind = kind, what = what, by = 2, who = 2, at = V.new(0, 0, 70), when = now() + 0.5, level = 1, from = now(), stops = now() + 0.6, hook = V.new(0, 8, 90), to = V.new(0, 0, 62), radius = 7, high = 30 })
+				here.run(0.2)
+			end
+		end
+		here.run(8)
+	end
+	check("every moment is heard", #sounds > 20)
+	check("an event nobody knows does no harm", pcall(function()
+		Show.Play({ kind = "Nonsense", what = "Cast", by = 9, at = V.new(0, 0, 0), when = 0, level = 1 })
+	end))
+	local root, human = me.Character:FindFirstChild("HumanoidRootPart"), me.Character:FindFirstChild("Humanoid")
+	remote.OnClientEvent:Fire({ kind = "Stamp", what = "Bounce", by = 2, who = 1, at = V.new(0, 3, 60), when = now(), level = 1, push = V.new(0, 50, 0) })
+	here.run(0.1)
+	check("a bounce moves the own body", root.AssemblyLinearVelocity.Y > 40 and human.PlatformStand == true)
+	here.run(1)
+	check("and they stand up again", human.PlatformStand == false)
+	remote.OnClientEvent:Fire({ kind = "GrapplingStapler", what = "Pull", by = 1, who = 1, at = V.new(0, 3, 60), when = now(), stops = now() + 1, level = 1, hook = V.new(0, 8, 90), p1 = V.new(0, 3, 60), p2 = V.new(0, 11, 88) })
+	here.run(0.1)
+	check("a pull moves it along the way", root.AssemblyLinearVelocity.Z > 0)
+	phase = "Vote"
+	here.run(0.3)
+	check("the end of the contract lets go", human.PlatformStand == false)
+	check("nothing failed: " .. tostring(here.errors[1]), #here.errors == 0)
+
+	-- The pages of the inventory and the shop, with things that take everything
+	local keys: { [string]: any } = {}
+	local function thing(): any
+		local own: { [any]: any } = {}
+		own.Activated = { Connect = function(_, act)
+			own.press = act
+		end }
+		for _, name in { "SelectionGained", "Focused", "FocusLost" } do
+			own[name] = { Connect = none }
+		end
+		return setmetatable({}, { __index = function(_, name)
+			if own[name] == nil then
+				if name == "GetDescendants" or name == "GetChildren" then
+					return function()
+						return {}
+					end
+				elseif name == "IsDescendantOf" or name == "IsFocused" or name == "FindFirstChild" then
+					return function()
+						return false
+					end
+				elseif name == "Destroy" or name == "ClearAllChildren" or name == "SetAttribute" then
+					return none
+				end
+				own[name] = thing()
+			end
+			return own[name]
+		end, __newindex = function(_, name, value)
+			own[name] = value
+		end, __call = function()
+			return thing()
+		end })
+	end
+	local stage = theatre(true)
+	local who = stage.join(1, "me")
+	stage.players.LocalPlayer = who
+	who:SetAttribute("Level", 5)
+	local said: { [string]: any } = {}
+	stage.stand("src/lobby/client/Ui.luau", { make = function(_, props)
+		local item = thing()
+		for name, value in props do
+			item[name] = value
+		end
+		keys[props.Name or ""] = item
+		return item
+	end, focus = none })
+	stage.stand("src/lobby/client/Icons.luau", { goods = function()
+		return thing()
+	end, sign = thing, paper = thing, pass = thing })
+	stage.stand("src/lobby/client/GiftPage.luau", { new = function()
+		return { pass = none, typing = thing, credits = none, price = none, close = none }
+	end, count = function()
+		return 0
+	end })
+	local shelf: { any } = {}
+	local cell: any
+	stage.stand("src/lobby/client/Shelf.luau", { new = function(_, _, _, _, _, _, _, _, make)
+		return { set = function(list)
+			shelf = list
+			cell = cell or make(thing())
+			for _, item in list do
+				cell.bind(item)
+			end
+		end, cell = none }
+	end })
+	local main: any
+	stage.stand("src/lobby/client/Kit.luau", setmetatable({ CUT = thing(), Own = {}, size = function()
+		return 14
+	end, money = tostring, tabs = function()
+		return { set = none, step = none, keys = {} }
+	end, marker = function()
+		return thing(), thing()
+	end, desk = function()
+		return { panel = thing(), show = none }
+	end, note = function()
+		return none
+	end, press = function(_, _, _, _, _, _, _, _, _, act)
+		local key_: any = { key = thing(), base = thing(), face = thing() }
+		key_.act = act
+		key_.set = function(on, words)
+			key_.on, key_.words = on, words or key_.words
+		end
+		main = main or key_
+		return key_
+	end }, { __index = function()
+		return thing
+	end }))
+	local Bag, Store = stage.load("src/lobby/client/BagView.luau"), stage.load("src/lobby/client/ShopView.luau")
+	local function act(): any
+		return setmetatable({}, { __index = function(_, name)
+			return function(...)
+				said[name] = { ... }
+			end
+		end })
+	end
+	local seen = { cash = 5000, owned = { BubbleWrap = 2, Overtime = 1, Stamp = 1 }, supplies = { Biscuit = 1 }, kit = { ["1"] = "BubbleWrap" }, skills = {}, equipped = {}, passes = {}, stats = {}, level = 5 }
+	main = nil
+	local skills = Bag.new(thing(), "Skills", act())
+	local take = main
+	skills.draw(seen)
+	check("the page of the abilities lists them and nothing else", #shelf == 2 and shelf[1].section == "Abilities")
+	take.act()
+	check("and the key puts the first one into its slot", said.skill and said.skill[1] == 1 and said.skill[2] == shelf[1].id)
+	main = nil
+	local items = Bag.new(thing(), "Items", act())
+	items.draw(seen)
+	check("the page of the items has no abilities", #shelf == 2 and shelf[1].section ~= "Abilities" and shelf[2].section ~= "Abilities")
+	main = nil
+	local shop = Store.new(thing(), act())
+	shop.draw(seen)
+	local buy = main
+	shop.pick("Gear", "GrapplingStapler")
+	check("the shop says from which level", buy.on == false and string.find(buy.words, "LEVEL 10") ~= nil)
+	shop.pick("Gear", "Overtime")
+	check("an improvement too", buy.on == false and string.find(buy.words, "LEVEL 11") ~= nil)
+	shop.pick("Style")
+	shop.pick("Office")
+	check("all pages can be turned", Shop ~= nil)
+
+	assert(#failed == 0, `{checks} checks, {#failed} failed\n{table.concat(failed, "\n")}`)
+	return `{checks} checks, 0 failed`
+end

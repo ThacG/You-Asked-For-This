@@ -730,6 +730,7 @@ local function theatre(studio: boolean): any
 		local root = self:FindFirstChild("HumanoidRootPart")
 		return (root or self).CFrame
 	end
+	function methods:ChangeState() end -- of a Humanoid, which has no states in here
 	function methods:GetScale(): number
 		return 1
 	end
@@ -823,8 +824,8 @@ local function theatre(studio: boolean): any
 	function methods:Raycast(from: any, way: any): any -- here.ray: what a test wants to be hit
 		return if here.ray then here.ray(from, way) else nil
 	end
-	function methods:GetPartBoundsInBox(): { any }
-		return {}
+	function methods:GetPartBoundsInBox(at: any, size: any): { any } -- here.box: the parts a test puts there
+		return if here.box then here.box(at, size) else {}
 	end
 	function methods:IsFriendsWithAsync(id: number): boolean -- here.friends: a list by ID, here.down.Friends: Roblox does not answer
 		clock.wait(0.3)
@@ -1032,6 +1033,10 @@ local function theatre(studio: boolean): any
 			end,
 		},
 	}
+	here.time = env.os.time
+	function here.begin(what: () -> ()) -- starts something that never ends, such as the loop of a controller
+		clock.spawn(what)
+	end
 	local own: { [string]: any } = {}
 	function here.stand(path: string, value: any) -- a stand-in for a module, for everything that is loaded after this
 		own[path] = value
@@ -1075,6 +1080,15 @@ later("invites", function(test)
 end)
 later("shopkeeper", function(test)
 	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Settings.luau"), load("src/common/shared/Passes.luau"), load("src/lobby/shared/OfficeText.luau"))
+end)
+later("gear", function(test) -- active items and abilities: catalogue, buying, what comes along, old profiles, and the rules of using them
+	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Gear.luau"), load("src/common/shared/Ladder.luau"), load(`{RUN}/GearRules.luau`), load(`{SERVER}/Creatures/Giant.luau`))
+end)
+later("gear-client", function(test) -- keys, aim, slots and every named moment on the pretend client, and the pages of inventory and shop
+	return test(theatre, load("src/common/shared/Shop.luau"))
+end)
+later("gearservice", function(test) -- the same on the pretend server: requests, monsters, colleagues, giants, loot and the next contract
+	return test(theatre, load("src/common/shared/Gear.luau"))
 end)
 later("items", function(test)
 	return test(node(RUN), node(SERVER), node("src/common"))

@@ -13,6 +13,7 @@ local GiftDesk = require(script.Parent.GiftDesk)
 local PassDesk = require(script.Parent.PassDesk)
 local Profile = require(script.Parent.Profile)
 local Daily = require(ReplicatedStorage.Common.Daily)
+local Gear = require(ReplicatedStorage.Common.Gear)
 local Levels = require(ReplicatedStorage.Common.Levels)
 local Passes = require(ReplicatedStorage.Common.Passes)
 local Rows = require(ReplicatedStorage.Common.Rows)
@@ -66,7 +67,7 @@ function Perks.view(player: Player): { [string]: any }
 	local profile = if guest then guest.profile else Shop.fill(nil)
 	local passes = PassDesk.owned(player)
 	local coins = if guest then guest.coins else 0
-	return { cash = Profile.purse(profile, coins), earned = Profile.earned(profile, coins), owned = profile.owned, supplies = profile.supplies, kit = profile.kit, skills = profile.skills, equipped = Shop.worn(profile, passes), passes = passes, stats = profile.stats, credits = profile.credits, best = profile.best, daily = profile.daily }
+	return { cash = Profile.purse(profile, coins), earned = Profile.earned(profile, coins), owned = profile.owned, supplies = profile.supplies, kit = profile.kit, skills = profile.skills, equipped = Shop.worn(profile, passes), passes = passes, stats = profile.stats, credits = profile.credits, best = profile.best, daily = profile.daily, level = Shop.level(profile) }
 end
 
 -- Their own way up: level, index, bonuses and what is new. See docs/plans/PROGRESSION.md.
@@ -173,6 +174,29 @@ local function set(on: Instance, name: string, value: any)
 	end
 end
 
+-- What of Gear they have with them on this run, by slot. In Studio the Workspace attribute DevGear puts other things in, such as
+-- "BubbleWrap,GrapplingStapler:3,Overtime,Stamp:2", a number for the grade.
+function Perks.loadout(player: Player): { [string]: { id: string, grade: number } }
+	local guest = guests[player]
+	local wish = if Vault.IsStandIn then workspace:GetAttribute("DevGear") else nil
+	if type(wish) ~= "string" then
+		return if guest then Shop.loadout(guest.profile) else {}
+	end
+	local list, items, skills = {}, 0, 0
+	for id, grade in string.gmatch(wish, "(%a+):?(%d*)") do
+		local row = Gear.get(id)
+		if row and row.ready then
+			if row.kind == "Item" then
+				items += 1
+			else
+				skills += 1
+			end
+			list[if row.kind == "Item" then `Item{items}` else `Skill{skills}`] = { id = id, grade = math.clamp(tonumber(grade) or 1, 1, #row.grades) }
+		end
+	end
+	return list
+end
+
 -- Writes down everything that follows from who is here and what they have. Cheap, so it is done for everybody after every change.
 local function apply()
 	local crew, order = {}, {}
@@ -199,11 +223,20 @@ local function apply()
 		for _, id in Shop.Moments do
 			set(player, "Bag" .. id, if me.pack and (me.pack.items[id] or 0) > 0 then me.pack.items[id] else nil)
 		end
+		local along = if guest.run then Perks.loadout(player) else {}
 		for slot = 1, Shop.Fits.Items do -- the item slots on the screen of a run: what it is, and 0 once it is used up
-			local id = guest.profile.kit[tostring(slot)]
+			local id, active = guest.profile.kit[tostring(slot)], along[`Item{slot}`]
 			local left = if id and me.pack then me.pack.items[id] else nil
-			set(player, "Item" .. slot, if left then id else nil)
-			set(player, "ItemLeft" .. slot, left)
+			set(player, "Item" .. slot, if active then active.id elseif left then id else nil)
+			set(player, "ItemGrade" .. slot, if active then active.grade else nil)
+			if not active then -- an item of Gear has uses in each contract, GearService counts them
+				set(player, "ItemLeft" .. slot, left)
+			end
+		end
+		for slot = 1, #Shop.Fits.Skills do
+			local active = along[`Skill{slot}`]
+			set(player, "Skill" .. slot, if active then active.id else nil)
+			set(player, "SkillGrade" .. slot, if active then active.grade else nil)
 		end
 		set(player, "ProfileReady", guest.loaded or nil)
 		if guest.loaded then
@@ -422,7 +455,7 @@ local function onSetting(player: Player, id: any, value: any)
 		table.remove(guest.asked, 1)
 	end
 	local good = Settings.clean(id, value)
-	if #guest.asked >= 60 or good == nil then
+	if #guest.asked >= 80 or good == nil then
 		return
 	end
 	table.insert(guest.asked, now)

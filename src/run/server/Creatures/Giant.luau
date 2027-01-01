@@ -502,8 +502,28 @@ local function leave(mind: Mind, world: World)
 end
 
 -- Call about 10 times a second. What it does next is in mind.strikes, for the caller to take out.
+-- Something hit its feet. It loses its step for a moment, never an attack that has already been announced. Not again for a while.
+Giant.Flinch = 6
+function Giant.flinch(mind: Mind, now: number, x: number, z: number, radius: number, seconds: number): boolean
+	if (mind.mode == "Away" and not mind.shape.open) or now < (mind.flinchAt or 0) then
+		return false
+	end
+	local near = far(mind, { x = x, z = z }) <= radius + mind.shape.side
+	for _, foot in mind.feet do
+		near = near or far(foot, { x = x, z = z }) <= radius + mind.shape.foot
+	end
+	if near then
+		mind.flinchAt = now + seconds + Giant.Flinch
+		mind.still = if mind.mode == "Trick" then 0 else now + seconds
+	end
+	return near
+end
+
 function Giant.step(mind: Mind, world: World)
 	local now = world.now
+	if now < (mind.still or 0) then
+		return
+	end
 	if mind.mode == "Away" then
 		if now >= mind.until_ and #world.people > 0 and now >= (mind.landed or 0) then
 			enter(mind, world)

@@ -15,6 +15,7 @@ OfficeText.Reasons = {
 	Full = "Your shelf is full of these.",
 	Locked = "Not yet. A record is missing.",
 	Soon = "Coming soon.",
+	Level = "Not yet. Your level has to be higher.",
 	PassOnly = "Comes with a game pass.",
 	Earned = "Not for sale. This one has to be earned.",
 	Private = "They keep their numbers to themselves.",
@@ -189,9 +190,10 @@ OfficeText.Stuff = {
 OfficeText.Kit = {
 	Items = "MY ITEMS", Skills = "ABILITIES", Things = "THINGS", Along = "COMES ALONG ON THE NEXT RUN", Slot = "SLOT %d", Empty = "EMPTY", Level = "LEVEL %d",
 	Filters = { All = "ALL", Supplies = "FOR RUNS", Gear = "GEAR", Looks = "LOOKS" },
+	Grade = "GRADE %d", Again = "Full again in every contract.", Uses = "%d IN EACH CONTRACT", Wait = "READY AFTER %d SECONDS",
 	None = "Nothing like that yet.\nThe staff shop has plenty.", Shop = "TO THE SHOP", Have = "YOU HAVE %d", OneEach = "One is used up each run.", Works = "ALWAYS ON", Out = "ALL USED UP",
 	Put = "TAKE ALONG", Away = "LEAVE AT HOME", Wear = "USE IT", Off = "TAKE OFF", Into = "INTO SLOT %d",
-	NoSkills = "No abilities yet.\nHead office is still testing them on the interns.", SkillText = "Abilities get a slot of their own. They never take one from your loot or your items.",
+	NoSkills = "No abilities yet.\nThe staff shop sells the first one from level 3.", SkillText = "Abilities get a slot of their own. They never take one from your loot or your items.",
 	Full = "Both slots are taken. Press the slot it should go into.",
 }
 

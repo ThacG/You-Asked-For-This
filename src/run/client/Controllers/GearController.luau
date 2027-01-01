@@ -1,0 +1,376 @@
+--!strict
+-- Using active items and abilities: keys, controller and thumbs, the aim, what the slots show, and moving the own body when something throws
+-- or pulls it. The client only says which slot and where it looks. GearService decides, GearShow draws it.
+-- Hold to aim, let go to use it. What needs no aim works at once. On a controller L2 is held, and then the buttons above it choose.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local Client = script.Parent.Parent
+local Common = ReplicatedStorage:WaitForChild("Common")
+local Run = ReplicatedStorage:WaitForChild("Run")
+local Gear = require(Common:WaitForChild("Gear"))
+local GearShow = require(Client:WaitForChild("GearShow"))
+local HandsController = require(script.Parent:WaitForChild("HandsController"))
+local Hardware = require(Client:WaitForChild("Hardware"))
+local HudController = require(script.Parent:WaitForChild("HudController"))
+local Keys = require(Common:WaitForChild("Client"):WaitForChild("Keys"))
+local Kit = require(Client:WaitForChild("Kit"))
+local Rules = require(Run:WaitForChild("GearRules"))
+local RunText = require(Run:WaitForChild("RunText"))
+local Sfx = require(Client:WaitForChild("Sfx"))
+local Sight = require(Run:WaitForChild("GearSight"))
+local State = require(Client:WaitForChild("State"))
+
+local GearController = {}
+
+local me = Players.LocalPlayer
+local PADS = { Item1 = { Enum.KeyCode.ButtonL1, "L1" }, Item2 = { Enum.KeyCode.ButtonR1, "R1" }, Skill1 = { Enum.KeyCode.ButtonR2, "R2" }, Skill2 = { Enum.KeyCode.ButtonR3, "R3" } } :: { [string]: { any } }
+type Face = { base: Frame, key: TextLabel, count: TextLabel, shade: Frame, clock: TextLabel, button: TextButton }
+local faces: { [string]: Face } = {}
+local aiming: string?
+local asked: { [string]: number } = {} -- pressed here, no answer yet: until when the slot looks busy
+local ring: Part, dot: Part, glow: Highlight, words: TextLabel
+local pad: InputContext
+
+local function now(): number
+	return workspace:GetServerTimeNow()
+end
+
+local function root(): BasePart?
+	local character = me.Character
+	return character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+end
+
+-- What lies in a slot, when it is something that can be used.
+local function what(slot: string): (Gear.Row?, Gear.Grade?)
+	local id = me:GetAttribute(slot)
+	local row = Gear.get(id)
+	return row, if row then Gear.grade(id, me:GetAttribute((string.gsub(slot, "%d", "Grade%0"))) or 1) else nil
+end
+
+local function playing(): boolean
+	local human = me.Character and me.Character:FindFirstChildOfClass("Humanoid")
+	return State.get("Phase") == "Contract" and human ~= nil and human.Health > 0 and not human.SeatPart and not HudController.ShelfOpen and not me:GetAttribute("SettingsOpen") and not me:GetAttribute("Watching") and not me:GetAttribute("Ride")
+end
+
+local function waits(slot: string): number
+	return math.max((me:GetAttribute("Ready" .. slot) or 0) - now(), (asked[slot] or 0) - now(), 0)
+end
+
+-- Aiming --------------------------------------------------------------------------------------------------------------------------------
+
+local function hide()
+	ring.Parent, dot.Parent, glow.Adornee, words.Visible = nil, nil, nil, false
+end
+
+local function say(text: string, good: boolean)
+	words.Text, words.TextColor3, words.Visible = text, if good then Kit.MINT else Kit.YELLOW, true
+	local color = if good then Kit.MINT else Kit.YELLOW
+	ring.Color, dot.Color, glow.FillColor = color, color, color
+end
+
+local function colleague(from: Vector3, way: Vector3, reach: number, wide: number): any
+	local list = {}
+	for _, player in Players:GetPlayers() do
+		local part = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if player ~= me and part then
+			table.insert(list, { at = part.Position, player = player })
+		end
+	end
+	return Rules.pick(list, from, way, reach, wide, function(one)
+		return Sight.clear(from, one.at)
+	end)
+end
+
+local function aim()
+	local slot = aiming
+	if not slot then
+		return
+	end
+	local row, grade = what(slot)
+	local middle, camera = root(), workspace.CurrentCamera
+	if not row or not grade or not middle or not camera or not playing() then
+		aiming = nil
+		hide()
+		return
+	end
+	local from, way, text = middle.Position + Sight.Eyes, camera.CFrame.LookVector, RunText.Gear
+	if row.id == "Stamp" then
+		local at = Sight.spot(from, way, grade.range)
+		ring.Parent, dot.Parent, glow.Adornee = if at then workspace else nil, nil, nil
+		if at then
+			local good = ((at - (State.get("Door") or Vector3.yAxis * -1e4)) * Vector3.new(1, 0, 1)).Magnitude >= Rules.Door + grade.radius
+			ring.Size, ring.CFrame = Vector3.new(0.15, grade.radius * 2, grade.radius * 2), CFrame.new(at + Vector3.yAxis * 0.15) * CFrame.Angles(0, 0, math.pi / 2)
+			say(if good then text.Here else text.GearHome, good)
+		else
+			say(text.GearFar, false)
+		end
+		return
+	end
+	local mate = colleague(from, way, grade.reach or grade.range, if row.id == "BubbleWrap" then 9 else 3)
+	local hit = if mate or row.id == "BubbleWrap" then nil else Sight.cast(from, way * grade.range)
+	ring.Parent, dot.Parent, glow.Adornee = nil, if hit then workspace else nil, if mate then mate.player.Character else nil
+	if mate then
+		say(string.upper(mate.player.DisplayName), true)
+	elseif row.id == "BubbleWrap" then
+		say(text.Yourself, true)
+	else
+		local why = Sight.holds(from, hit)
+		if hit then
+			dot.CFrame = CFrame.new(hit.Position)
+		end
+		say(if why then (text :: any)[why] else text.Hold, why == nil)
+	end
+end
+
+-- Pressing ------------------------------------------------------------------------------------------------------------------------------
+
+local function use(slot: string)
+	local row = what(slot)
+	local camera = workspace.CurrentCamera
+	if not row or not camera or not playing() then
+		return
+	end
+	if waits(slot) > 0 then
+		Sfx.play("PurchaseDenied", 0.25, 1.3)
+		return
+	end
+	-- At once, before the server has answered. What it refuses, the slot takes back.
+	if me:GetAttribute("ItemLeft" .. string.sub(slot, 5)) ~= 0 or row.kind == "Ability" then
+		asked[slot] = now() + 0.6
+		GearShow.Hand(me, row.id, 1)
+		HandsController.Jab(if row.id == "GrapplingStapler" then 1.6 else 0.9)
+		Sfx.play("LeverPull", 0.3, 1.4)
+	end
+	local yaw, pitch = Rules.angles(camera.CFrame.LookVector)
+	State.ask("Gear", slot, yaw, pitch)
+end
+
+local function press(slot: string)
+	local row = what(slot)
+	if not row or not playing() then
+		return
+	elseif row.aims and waits(slot) <= 0 and me:GetAttribute("ItemLeft" .. string.sub(slot, 5)) ~= 0 then
+		aiming = slot -- a second slot while the first is held takes the aim over
+	else
+		use(slot)
+	end
+end
+
+local function release(slot: string)
+	if aiming == slot then
+		aiming = nil
+		hide()
+		use(slot)
+	end
+end
+
+local function bind()
+	local keys = Instance.new("InputContext")
+	keys.Name = "Gear"
+	pad = Instance.new("InputContext")
+	pad.Name, pad.Priority, pad.Sink, pad.Enabled = "GearPad", 1700, true, false -- only while L2 is held, and then the pockets do not turn
+	for slot, button in PADS do
+		for context, key in { [keys] = "Key" .. slot, [pad] = button[1] } :: { [InputContext]: any } do
+			local action = Instance.new("InputAction")
+			action.Name, action.Type = slot, Enum.InputActionType.Bool
+			Keys.attach(action, key)
+			action.Pressed:Connect(function()
+				press(slot)
+			end)
+			action.Released:Connect(function()
+				release(slot)
+			end)
+			action.Parent = context
+		end
+	end
+	local hold = Instance.new("InputAction")
+	hold.Name, hold.Type = "Hold", Enum.InputActionType.Bool
+	Keys.attach(hold, "PadAim")
+	local function held(on: boolean)
+		if not on and pad.Enabled and aiming then -- letting go of L2 first takes it back
+			aiming = nil
+			hide()
+		end
+		pad.Enabled = on
+		me:SetAttribute("GearHeld", on or nil)
+	end
+	hold.Pressed:Connect(function()
+		held(playing() and me:GetAttribute("Holding") ~= "ToolCamera" and (what("Item1") or what("Item2") or what("Skill1") or what("Skill2")) ~= nil)
+	end)
+	hold.Released:Connect(function()
+		held(false)
+	end)
+	hold.Parent = keys
+	keys.Parent, pad.Parent = me:WaitForChild("PlayerGui"), me:WaitForChild("PlayerGui")
+end
+
+-- The slots -----------------------------------------------------------------------------------------------------------------------------
+
+local function label(parent: Instance, x: number, y: number, w: number, h: number, size: number, color: Color3): TextLabel
+	local item = Kit.text(parent, "", x, y, w, h, size, color, Enum.TextXAlignment.Center)
+	item.ZIndex = 8
+	local stroke = Instance.new("UIStroke")
+	stroke.Color, stroke.Thickness, stroke.Parent = Hardware.INK, 2, item
+	return item
+end
+
+local function dress(slot: string, base: Frame): Face
+	local size = base.Size.X.Offset
+	local shade = Instance.new("Frame")
+	shade.Name, shade.AnchorPoint, shade.Position, shade.Size = "Wait", Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -4), UDim2.fromOffset(size - 8, 0)
+	shade.BackgroundColor3, shade.BackgroundTransparency, shade.BorderSizePixel, shade.ZIndex, shade.Parent = Hardware.INK, 0.3, 0, 7, base
+	local button = Instance.new("TextButton")
+	button.Name, button.Size, button.BackgroundTransparency, button.Text, button.ZIndex, button.Selectable, button.Parent = "Use", UDim2.fromScale(1, 1), 1, "", 9, false, base
+	button.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+			press(slot)
+			local link: RBXScriptConnection
+			link = UserInputService.InputEnded:Connect(function(ended) -- also when the thumb has moved away from the slot
+				if ended == input then
+					link:Disconnect()
+					release(slot)
+				end
+			end)
+		end
+	end)
+	return { base = base, shade = shade, button = button, key = label(base, -6, size - 12, size + 12, 15, 13, Kit.YELLOW), count = label(base, size - 20, -4, 24, 18, 15, Kit.IVORY), clock = label(base, 0, 0, size, size, 20, Kit.IVORY) }
+end
+
+local function draw()
+	for slot in PADS do
+		local base = HudController.Gear(slot)
+		if not base then
+			continue
+		end
+		local face = faces[slot]
+		if not face or face.base ~= base then
+			face = dress(slot, base)
+			faces[slot] = face
+		end
+		local row, grade = what(slot)
+		local wait_, left = waits(slot), me:GetAttribute("ItemLeft" .. string.sub(slot, 5))
+		local full = if row and grade then Gear.wait(row.id, me:GetAttribute((string.gsub(slot, "%d", "Grade%0"))) or 1) else 1
+		local share = if row then math.clamp(wait_ / math.max(full, 0.6), 0, 1) else 0
+		face.shade.Size = UDim2.new(0, face.shade.Size.X.Offset, 0, (base.Size.Y.Offset - 8) * share)
+		face.clock.Text = if row and wait_ > 1 then tostring(math.ceil(wait_)) else ""
+		face.count.Text = if row and row.kind == "Item" and left then `{left}` else ""
+		local input = UserInputService.PreferredInput
+		face.key.Text = if not row or input == Enum.PreferredInput.Touch then "" elseif input == Enum.PreferredInput.Gamepad then `L2 {PADS[slot][2]}` else Keys.name("Key" .. slot)
+		face.button.Visible = row ~= nil
+	end
+end
+
+-- Moving the own body -------------------------------------------------------------------------------------------------------------------
+
+local flight = 0 -- a new one ends the old one
+
+local function able(): (BasePart?, Humanoid?)
+	local middle = root()
+	local human = me.Character and me.Character:FindFirstChildOfClass("Humanoid")
+	if middle and human and human.Health > 0 and not human.SeatPart and not middle.Anchored then
+		return middle, human
+	end
+	return nil, nil
+end
+
+local function stand(human: Humanoid)
+	if human.Parent and human.Health > 0 then
+		human.PlatformStand = false
+		human:ChangeState(Enum.HumanoidStateType.GettingUp)
+	end
+end
+
+local function thrown(push: Vector3)
+	local middle, human = able()
+	if not middle or not human then
+		return
+	end
+	flight += 1
+	local mine = flight
+	human.PlatformStand = true
+	middle.AssemblyLinearVelocity = push * Vector3.new(1, math.sqrt(workspace.Gravity / 196.2), 1) -- as high in low gravity
+	task.delay(0.45, function()
+		if mine == flight then
+			stand(human)
+		end
+	end)
+end
+
+-- Along the points the server has checked. Anything else that takes hold of the body ends it.
+local function fly(event: GearShow.Event)
+	local middle, human = able()
+	if not middle or not human then
+		return
+	end
+	local points: { Vector3 } = { middle.Position }
+	for i = 2, 9 do
+		local point = event["p" .. i]
+		if not point then
+			break
+		end
+		table.insert(points, point)
+	end
+	local seconds = math.max(0.2, event.stops - now())
+	local began = os.clock()
+	flight += 1
+	local mine = flight
+	human.PlatformStand = true
+	while mine == flight do
+		local dt = task.wait()
+		local still = able()
+		local t = (os.clock() - began) / seconds
+		if still ~= middle or State.get("Phase") ~= "Contract" or t >= 1 or (middle.Position - Rules.along(points, t)).Magnitude > 16 then
+			break
+		end
+		middle.AssemblyLinearVelocity = (Rules.along(points, math.min(1, t + dt / seconds)) - middle.Position) / dt * 0.6 + Vector3.yAxis * workspace.Gravity * dt
+		middle.AssemblyAngularVelocity = Vector3.zero
+	end
+	if mine == flight then
+		if able() == middle then
+			middle.AssemblyLinearVelocity = Vector3.zero
+		end
+		stand(human)
+	end
+end
+
+local function hear(event: GearShow.Event)
+	if event.what == "No" then
+		asked[event.slot] = nil
+		return
+	end
+	GearShow.Play(event)
+	if event.who ~= me.UserId then
+		return
+	elseif event.what == "Pull" then
+		task.spawn(fly, event)
+	elseif event.push then
+		thrown(event.push)
+	end
+end
+
+function GearController.Start()
+	ring, dot, glow = Instance.new("Part"), Instance.new("Part"), Instance.new("Highlight")
+	ring.Shape, dot.Shape, dot.Size = Enum.PartType.Cylinder, Enum.PartType.Ball, Vector3.one * 0.9
+	for _, part in { ring, dot } do
+		part.Name, part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = "GearAim", true, false, false, false, false
+		part.Material, part.Transparency = Enum.Material.Neon, 0.55
+	end
+	local gui = Kit.gui("RunGear", 6)
+	glow.FillTransparency, glow.OutlineColor, glow.Parent = 0.7, Kit.IVORY, gui
+	words = label(gui, 0, 0, 340, 26, 20, Kit.MINT)
+	words.AnchorPoint, words.Position, words.Visible = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0.5, 34), false
+	bind()
+	RunService:BindToRenderStep("GearAim", Enum.RenderPriority.Camera.Value + 1, aim)
+	local remote = ReplicatedStorage:WaitForChild("RunState"):WaitForChild("Gear") :: RemoteEvent
+	remote.OnClientEvent:Connect(hear)
+	task.spawn(GearShow.Start)
+	while true do
+		draw()
+		task.wait(0.1)
+	end
+end
+
+return GearController

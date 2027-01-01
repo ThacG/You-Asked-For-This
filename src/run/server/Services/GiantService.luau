@@ -183,6 +183,20 @@ function GiantService.Step(clock: number)
 	end
 end
 
+-- Something landed here. Gives whether one of them felt it.
+function GiantService.Flinch(x: number, z: number, radius: number, seconds: number): boolean
+	local felt, clock = false, workspace:GetServerTimeNow()
+	for _, beast in if scene then scene.beasts else {} do
+		if Giant.flinch(beast.mind, clock, x, z, radius, seconds) then
+			felt = true
+			if beast.part then
+				beast.part:SetAttribute("Flinch", clock + seconds) -- until then it stumbles on the screens
+			end
+		end
+	end
+	return felt
+end
+
 function GiantService.Look(): any -- for tests
 	return scene and scene.beasts[1].mind
 end

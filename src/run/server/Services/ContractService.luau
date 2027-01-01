@@ -27,6 +27,7 @@ local Train = require(script.Parent.Parent.Train)
 local Toys = require(script.Parent.Parent.Toys)
 local RollingRow = require(ReplicatedStorage.Run.Rolling)
 local Tricks = require(ReplicatedStorage.Run.Tricks)
+local GearService = require(script.Parent.GearService)
 local GiantService = require(script.Parent.GiantService)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
@@ -352,6 +353,7 @@ function ContractService.Unload()
 	Extras.call("Run", "Unload")
 	RunText.Other = nil
 	Guard.run("End Depth.Reset", Depth.Reset)
+	Guard.run("End GearService.Unload", GearService.Unload)
 	Guard.run("End RackService.Unload", RackService.Unload)
 	Guard.run("End ObjectiveService.Unload", ObjectiveService.Unload)
 	if carrier then
@@ -970,6 +972,7 @@ function ContractService.Load(newSheet: any)
 	if not (extra and extra.free) then
 		Guard.run("Rack", RackService.Load, sheet.task) -- a contract without its tools can still be done
 	end
+	Guard.run("Gear", GearService.Load, map)
 	if extra then
 		Extras.call("Run", "Load", map, sheet, bird)
 		return
@@ -1010,6 +1013,7 @@ function ContractService.Open(now: number)
 		map.folder:SetAttribute("Lasts", sheet.seconds) -- the tower clock of the city goes once around in this time
 	end
 	Guard.run("Start Depth", Depth.Open, now, round.deadline)
+	Guard.run("Start GearService", GearService.Open, ContractService.EndsAt)
 	Guard.run("Start ObjectiveService", ObjectiveService.Open, round.deadline)
 	Guard.run("Start CreatureService", CreatureService.Open)
 	Guard.run("Start ShiftService", ShiftService.Open, now)
@@ -1104,7 +1108,7 @@ end
 local function hit(player: Player, now: number)
 	hitAt[player] = now
 	local root, humanoid = Body.root(player), Body.humanoid(player)
-	if not root or not humanoid then
+	if not root or not humanoid or GearService.Takes(player, nil) then
 		return
 	end
 	popped(player) -- before anybody is moved
@@ -1128,7 +1132,10 @@ local function strike(player: Player, how: string, away: Vector3, share: number?
 		return
 	end
 	local hurts = Kinds.Hurts[how]
-	if hurts[1] > 0 and TrickService.Braces(player) then -- the teddy takes it
+	if hurts[1] > 0 and GearService.Takes(player, away) then
+		hitAt[player] = now
+		return
+	elseif hurts[1] > 0 and TrickService.Braces(player) then -- the teddy takes it
 		hitAt[player] = now
 		StateService.Tell(player, "Braver")
 		return
@@ -1299,6 +1306,7 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	Guard.run("Find", FindService.Step, now)
 	Guard.run("Surprise", SurpriseService.Step, now, ContractService.Target() ~= "Loose", round.leaveAt ~= nil)
 	Guard.run("Giant", GiantService.Step, now)
+	Guard.run("Gear", GearService.Step, now)
 	Guard.run("Trap", TrapService.Step, now)
 	Guard.run("Wriggle", wriggle, now)
 	Guard.run("Problem", ProblemService.Step, now)
@@ -1325,7 +1333,9 @@ local function crush(player: Player, damage: number, why: string, away: Vector3?
 			StateService.Tell(player, "Shaded")
 			return
 		end
-		if damage > 0 and TrickService.Braces(player) then
+		if damage > 0 and GearService.Takes(player, away) then
+			return
+		elseif damage > 0 and TrickService.Braces(player) then
 			StateService.Tell(player, "Braver")
 			return
 		end
@@ -1351,6 +1361,9 @@ local function trick(player: Player, damage: number, why: string, away: Vector3?
 	end
 	if now - (hitAt[player] or 0) >= RunConfig.HitRest then
 		hitAt[player] = now
+		if damage > 0 and GearService.Takes(player, away) then
+			return true
+		end
 		Depth.Hurt(player)
 		humanoid:TakeDamage(math.min(damage, humanoid.Health - 1)) -- catching something never kills
 		if damage > 0 then
@@ -1397,6 +1410,9 @@ function ContractService.Start()
 		local humanoid = Body.humanoid(player)
 		if ContractService.IsOpen() and humanoid then
 			hitAt[player] = workspace:GetServerTimeNow()
+			if GearService.Takes(player, nil) then
+				return
+			end
 			Depth.Hurt(player)
 			humanoid:TakeDamage(Whirl.hurt(humanoid.Health, pain(hurts)))
 			popped(player)

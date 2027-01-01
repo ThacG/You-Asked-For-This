@@ -38,7 +38,7 @@ type View = {
 	earned: number,                     -- all money ever earned
 	owned: { [string]: number },        -- item ID -> level (1 for looks)
 	supplies: { [string]: number },     -- supply ID -> how many at home
-	kit: { [string]: string },          -- item slot "1" or "2" -> supply that comes along on the next run. An older `bag` is turned into it once
+	kit: { [string]: string },          -- item slot "1" or "2" -> supply or active item that comes along on the next run. An older `bag` is turned into it once
 	skills: { [string]: string },       -- ability slot -> ability. There are none yet
 	equipped: { [string]: string },     -- slot -> item ID, only what is really worn
 	passes: { [string]: boolean },      -- pass ID (our name) -> has it now
@@ -54,7 +54,8 @@ type View = {
 | `InvokeServer("Open")` | `{ ok = true, view = View }` |
 | `InvokeServer("Buy", itemId, have)` | `{ ok, reason?, view }` |
 | `InvokeServer("Wear", slot, itemId or false)` | `{ ok, reason?, view }`. `false` takes it off. |
-| `InvokeServer("Item", slot 1 or 2, supplyId or false)` | `{ ok, reason?, view }` |
+| `InvokeServer("Item", slot 1 or 2, id or false)` | `{ ok, reason?, view }`. A supply or an active item |
+| `InvokeServer("Skill", slot 1 or 2, abilityId or false)` | `{ ok, reason?, view }`. Slot 2 from level 20 |
 | `InvokeServer("Pass", passId)` | `{ ok, reason? }`. The server opens Roblox's own purchase window. The result comes as News. |
 | `InvokeServer("GiftList")` | `{ ok, reason?, view, people }`. Everybody else in this server, each `{ id, name, display, has }` |
 | `InvokeServer("GiftFind", text)` | `{ ok, reason?, view, person }`. A user name or a user ID, also of somebody who is not in the game. At most 6 a minute. |
@@ -62,9 +63,9 @@ type View = {
 
 `have` is what the screen shows before the press: the level or count, `view.owned[id] or 0` for gear and looks, `view.supplies[id] or 0` for supplies. If it no longer fits, the answer is `Changed` with a fresh view, so a double press buys once. After a refusal simply draw the new view.
 
-Reasons: `Money`, `Owned` (highest level), `Full` (9 of a supply), `Locked` (a record is missing, see `item.needs`), `Soon` (not for sale yet), `PassOnly`, `Changed`, `NotYours`, `NoSuchItem`, `Busy` (the last request still runs, or too many), `Failed` (Roblox did not answer, nothing was taken), `Has` (pass is owned already). For gifts: `GiftSelf`, `GiftHas`, `GiftNobody`, `GiftName` (nothing usable typed), `GiftAsk` (Roblox did not answer, so nothing was charged), `GiftBusy` (somebody is giving them this pass right now), `GiftShut` (not for sale yet), `GiftWait` (the last gift of this pass was for somebody else and is less than 5 minutes old, its receipt may still come), `GiftMaybe` (a credit was sent but Roblox gave no answer, it may still arrive).
+Reasons: `Money`, `Owned` (highest level), `Full` (9 of a supply), `Level` (see `Shop.from(item, have)`), `Locked` (a record is missing, see `item.needs`), `Soon` (not for sale yet), `PassOnly`, `Changed`, `NotYours`, `NoSuchItem`, `Busy` (the last request still runs, or too many), `Failed` (Roblox did not answer, nothing was taken), `Has` (pass is owned already). For gifts: `GiftSelf`, `GiftHas`, `GiftNobody`, `GiftName` (nothing usable typed), `GiftAsk` (Roblox did not answer, so nothing was charged), `GiftBusy` (somebody is giving them this pass right now), `GiftShut` (not for sale yet), `GiftWait` (the last gift of this pass was for somebody else and is less than 5 minutes old, its receipt may still come), `GiftMaybe` (a credit was sent but Roblox gave no answer, it may still arrive).
 
-Useful for drawing, all pure: `Shop.List`, `Shop.Sections` (the tabs `Gear`, `Supplies`, `Capsule`, `Style`), `Shop.get(id)`, `Shop.Waiting[id]` (draw as COMING SOON), and with the view `Shop.next(view, id)` for the price of the next level (nil when finished) and `Shop.refuse(view, view.cash, id, have)` for the reason a button is grey.
+Useful for drawing, all pure: `Shop.List`, `Shop.Sections` (`Shop.Tabs` says which of them share the page of another: items and abilities stand on the page of the gear), `Shop.get(id)`, `Shop.Waiting[id]` (draw as COMING SOON), and with the view `Shop.next(view, id)` for the price of the next level (nil when finished) and `Shop.refuse(view, view.cash, id, have)` for the reason a button is grey.
 
 ```lua
 type Item = {
@@ -75,6 +76,7 @@ type Item = {
 	slot: string?,                -- looks: Title, Trail, Torch, Mug, Glow, Desk or Wall
 	color: string?, color2: string?, -- hex, color can be "Rainbow"
 	words: string?,               -- what a title says
+	level: number?, better: { number }?, -- the level it asks for, and the one for each improvement
 	needs: { stat: string, at: number }?, -- show as "depth 5"
 	pass: string?,                -- comes with this gamepass, never sold for money
 }
@@ -165,6 +167,9 @@ On every player, set by the server in both places. Never trust them from a clien
 | `PerkHaggle` 1 to 1.1 | what the buyer pays (done, in StallService) |
 | `PerkCompass` 0 or 1 | shows the way home (not for sale yet) |
 | `Item1`, `Item2`, `ItemLeft1`, `ItemLeft2` | in a run: what lies in the item slots, and 0 once it is used up |
+| `Skill1`, `Skill2`, `ItemGrade1`, `SkillGrade1` and so on | in a run: the abilities, and how far each thing is improved |
+| `ReadyItem1`, `ReadySkill1` and so on | in a run: when it works again, in the time of the server |
+| `Wrapped`, `Pulled`, `OverFrom`, `OverUntil`, `PantUntil` | in a run: bubble wrap around them, in the air on a chain, running and panting. See `GearRules` |
 | `BagBiscuit`, `BagWakeCall`, `BagSpareTool` | in a run: 1 while the supply is still there |
 | `EquipTitle`, `EquipTrail`, `EquipTorch`, `EquipMug`, `EquipOfficeWall`, `EquipOfficeFloor`, `EquipOfficeDesk`, `EquipOfficeLamp` | ID of the item worn, look it up with `Shop.get` |
 | `PassCrewCoffee` and so on | true while the pass is owned |
@@ -244,6 +249,8 @@ Take an ID out of `Shop.Waiting` once it can be seen or felt. Nothing in that li
 ### Keys
 
 Nothing names a key or a button in code. `src/common/client/Keys.luau` knows what each player has chosen: `Keys.attach(action, "KeyDrop")` for an InputAction, `Keys.code("PadDrop")` to compare, `Keys.name` and `Keys.sign` for labels, `Keys.follow(draw)` to draw them again. Prompts keep E, F and R and X, Y and B on the server, every client puts its own there. A setting of the kind Key is for keyboards, Pad for controllers and Spot for a thumb button, which `Thumbs.place` puts where it belongs and `ThumbView` moves. To add one: a line in `Settings.List`. A controller has 13 buttons to choose from and each has exactly one job, so a new action there has to share one.
+
+Items and abilities: Z, B, V and H on a keyboard, held to aim and let go to use. On a controller the button that raises the camera is held (`PadAim`), and then L1, R1, R2 and R3 stand for the four slots. On a phone the slots themselves are pressed. `GearController` does all of it. In Studio the Workspace attribute `DevGear` fills the slots, such as `BubbleWrap,GrapplingStapler:3,Overtime,Stamp:2`.
 
 ### Settings
 

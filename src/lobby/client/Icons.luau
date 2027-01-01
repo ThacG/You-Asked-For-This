@@ -167,6 +167,18 @@ function Icons.goods(parent: Instance, item: Shop.Item, at: UDim2, size: number)
 			brush.AnchorPoint, brush.Position, brush.Size, brush.Rotation = Vector2.new(0.5, 0.5), UDim2.fromScale(stroke[1], stroke[2]), UDim2.fromScale(stroke[3], 0.2), -8 + i * 2
 			make("UIGradient", { Color = Icons.colors(item) }, brush)
 		end
+	elseif item.section == "Items" or item.section == "Abilities" then -- a stand-in with its initials, until each has a picture of its own
+		local plate = Kit.box(all, 0, 0, 1, 1, Color3.fromHex(item.color or "FFFFFF"), 6)
+		plate.AnchorPoint, plate.Position, plate.Size = Vector2.new(0.5, 0.5), middle, UDim2.fromScale(0.86, 0.86)
+		if item.section == "Abilities" then
+			(plate:FindFirstChildOfClass("UICorner") or make("UICorner", {}, plate)).CornerRadius = UDim.new(0.5, 0)
+		end
+		make("UIStroke", { Color = Kit.CUT.Ink, Thickness = 2.5 }, plate)
+		local letters = ""
+		for word in string.gmatch(item.name, "%a+") do
+			letters ..= if #letters < 2 and #word > 2 then string.upper(string.sub(word, 1, 1)) else ""
+		end
+		make("TextLabel", { Position = UDim2.fromScale(0.1, 0.15), Size = UDim2.fromScale(0.8, 0.7), BackgroundTransparency = 1, Text = letters, TextColor3 = Kit.CUT.Ink, FontFace = Kit.HEAVY, TextScaled = true }, plate)
 	elseif item.slot == "Title" then
 		local badge = Kit.piece(all, "Scrap", 0, size * 0.24, size, size * 0.52, Kit.CUT.Ink, -3, 2, 3)
 		make("TextLabel", { Position = UDim2.fromScale(0.05, 0.08), Size = UDim2.fromScale(0.9, 0.84), BackgroundTransparency = 1, Text = item.words or item.name, TextColor3 = Color3.fromHex(item.color or "FFFFFF"), FontFace = Kit.HEAVY, TextScaled = true, TextWrapped = true }, badge.face)

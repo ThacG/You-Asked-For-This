@@ -8,6 +8,7 @@ local UserInputService = game:GetService("UserInputService")
 local Client = script.Parent.Parent
 local Ailments = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("Ailments"))
 local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
+local GearRules = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("GearRules"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Problems = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Problems"))
@@ -45,6 +46,7 @@ local function set(new: string, hold: boolean?)
 			humanoid.WalkSpeed *= Problems.Shake.slow
 		end
 		humanoid.WalkSpeed *= ((player:GetAttribute("Glue") or 1) :: number) * ((player:GetAttribute("SnowPace") or 1) :: number) * (if player:GetAttribute("Carrying") then (player:GetAttribute("Heft") or 1) :: number else 1)
+		humanoid.WalkSpeed *= GearRules.legs(player, workspace:GetServerTimeNow())
 		if math.max((player:GetAttribute("Pinned") or 0) :: number, (player:GetAttribute("Hugged") or 0) :: number) > workspace:GetServerTimeNow() then
 			humanoid.WalkSpeed = 0
 		end

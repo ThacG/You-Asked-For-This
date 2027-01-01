@@ -158,7 +158,20 @@ RunText.Photos = {
 	NoView = { "NICE WALL", "Something is in the way." },
 } :: { [string]: { string } }
 
+-- On the slots and beside the aim of an item or ability. Wait and the rest of the reasons are in Notices.
+RunText.Gear = { Yourself = "YOURSELF", Here = "HERE", Hold = "HOLD ON HERE", GearFar = "TOO FAR", GearHome = "TOO CLOSE TO THE DOOR", GearClose = "TOO CLOSE", Cancel = "LET GO TO USE IT" }
+
 RunText.Notices = {
+	GearEmpty = { "ALL USED UP", "It is full again in the next contract.", "info" },
+	GearNot = { "NOT NOW", "Get free first.", "info" },
+	GearInside = { "NOT IN HERE", "The boss has just cleaned the capsule.", "info" },
+	GearArms = { "ARMS FULL", "Put it down first.", "warn" },
+	GearWrapped = { "WRAPPED UP", "This one is well packed already.", "info" },
+	GearFar = { "TOO FAR", "There is nothing to hold on to.", "info" },
+	GearClose = { "TOO CLOSE", "Two steps back.", "info" },
+	GearRoom = { "NO ROOM", "Nobody could land there.", "info" },
+	GearHome = { "NOT THERE", "The way home stays free.", "warn" },
+	GearBig = { "TOO BIG", "It did not even notice the staple.", "warn" },
 	Clipped = { "CLIPPED", "An attention test. A friend can open it.", "warn" },
 	Unclipped = { "FREE", "A colleague opened it.", "good" },
 	HornTurned = { "HORN TURNED", "Next time it praises the wrong corner.", "good" },

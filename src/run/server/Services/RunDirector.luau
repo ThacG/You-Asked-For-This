@@ -24,6 +24,7 @@ local Desk = require(script.Parent.Parent.Desk)
 local Encore = require(script.Parent.Parent.Encore)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local GaitService = require(script.Parent.GaitService)
+local GearService = require(script.Parent.GearService)
 local Guard = require(script.Parent.Parent.Guard)
 local GuessService = require(script.Parent.GuessService)
 local Index = require(ReplicatedStorage.Common.Index)
@@ -149,6 +150,7 @@ end
 
 local function down(player: Player)
 	Guard.run("DepthRemove", Depth.Remove, player, true)
+	Guard.run("GearDrop", GearService.Drop, player)
 	Tally.add(player, "Down", if ContractService.IsOpen() then 1 else 0)
 	local seen = ContractService.LastSeen(player.UserId)
 	Guard.run("CarryDown", CarryService.PutDown, player)
@@ -262,6 +264,7 @@ end
 -- A player is gone. Outside, they drop what they carry. In the capsule it stays theirs.
 function RunDirector.Depart(player: Player)
 	Depth.Remove(player, false)
+	Guard.run("GearDrop", GearService.Drop, player)
 	greeted[player] = nil
 	downUntil[player] = nil
 	CarryService.PutDown(player)
@@ -490,6 +493,7 @@ local function close(result: string)
 	Guard.run("Doors", CapsuleService.SetDoors, false)
 	local left = Guard.run("Left", CarryService.Left) or 0
 	Guard.run("DepthEnds", Depth.Finish, result == "won", crew(), clock())
+	Guard.run("GearRest", GearService.Rest)
 	for _, player in crew() do
 		Guard.run("Gather", gather, player, result == "wiped")
 	end
@@ -798,6 +802,8 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 		return
 	elseif action == "UseTool" and (run :: Run.Run).phase == "Contract" and ContractService.IsOpen() then
 		Depth.Use(player, first, second, third)
+	elseif action == "Gear" and (run :: Run.Run).phase == "Contract" and ContractService.IsOpen() then
+		GearService.Use(player, first, second, third)
 	elseif action == "Wriggle" then
 		CurseService.Wriggle(player)
 	elseif action == "Pop" then
