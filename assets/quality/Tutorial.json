@@ -1,0 +1,1418 @@
+{
+ "models": {
+  "FrontDesk": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.05859,
+    0.53472,
+    0.15625,
+    0.63889
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the light strip is pale until it glows in the game, the counter top is plain"
+     ],
+     "stamp": "dfd256864a39"
+    }
+   ]
+  },
+  "Computer": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.06094,
+    0.47639,
+    0.125,
+    0.57222
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the plastic is very even"
+     ],
+     "stamp": "b2d3bdfaf4bc"
+    }
+   ]
+  },
+  "Bell": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.10547,
+    0.52778,
+    0.13125,
+    0.56944
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the foot is plain"
+     ],
+     "stamp": "64124880c37d"
+    }
+   ]
+  },
+  "Bell_Dome": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.10547,
+    0.52778,
+    0.13125,
+    0.56944
+   ],
+   "turn": 20,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "slight facets on the button"
+     ],
+     "stamp": "63faa51d8fa1"
+    }
+   ]
+  },
+  "PlantPot": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.125,
+    0.47917,
+    0.15781,
+    0.55556
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "fewer and narrower leaves than in the picture, the front ones crease"
+     ],
+     "stamp": "6e818f9c008c"
+    }
+   ]
+  },
+  "WallClock": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.10156,
+    0.38194,
+    0.15,
+    0.46528
+   ],
+   "turn": 15,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the back is a plain disc"
+     ],
+     "stamp": "a68940435e90"
+    }
+   ]
+  },
+  "BossDoor": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.01953,
+    0.47222,
+    0.06094,
+    0.69722
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "two leaves where the picture shows one wide one, the back is plain"
+     ],
+     "stamp": "ff25ee24c248"
+    }
+   ]
+  },
+  "Carpet": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.03516,
+    0.625,
+    0.13437,
+    0.71528
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "little weave to see from close up"
+     ],
+     "stamp": "bff25e7d47eb"
+    }
+   ]
+  },
+  "RopePost": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.05312,
+    0.57639,
+    0.07422,
+    0.64583
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "no rope between the posts"
+     ],
+     "stamp": "549f025671ef"
+    }
+   ]
+  },
+  "WallLamp": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.05859,
+    0.42778,
+    0.07969,
+    0.48889
+   ],
+   "turn": 35,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the cap has visible facets"
+     ],
+     "stamp": "a1b5cf2b1746"
+    }
+   ]
+  },
+  "BookRow": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.15781,
+    0.63889,
+    0.22656,
+    0.70833
+   ],
+   "turn": 62,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "three books of the same kind, little wear on the spines"
+     ],
+     "stamp": "d8d207eabdb6"
+    }
+   ]
+  },
+  "BookRowHigh": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.17969,
+    0.50694,
+    0.25781,
+    0.59722
+   ],
+   "turn": 62,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the books are all the same width"
+     ],
+     "stamp": "343119a219df"
+    }
+   ]
+  },
+  "Ruler": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.21094,
+    0.56667,
+    0.27734,
+    0.65278
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "flat, where the picture shows a bent end"
+     ],
+     "stamp": "7d417b5c83ae"
+    }
+   ]
+  },
+  "JumpBoard": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.20156,
+    0.40278,
+    0.27969,
+    0.51667
+   ],
+   "turn": 12,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the chalk stands out a little from the board"
+     ],
+     "stamp": "e9527bcf118d"
+    }
+   ]
+  },
+  "TapeRoll": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.25391,
+    0.54167,
+    0.28125,
+    0.61111
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "hardly any shine on the side"
+     ],
+     "stamp": "06e744f14874"
+    }
+   ]
+  },
+  "ShelfBlue": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.30469,
+    0.49306,
+    0.36875,
+    0.64167
+   ],
+   "turn": -30,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "all tins are red and alike, as in the picture"
+     ],
+     "stamp": "b24e5db8e2c0"
+    }
+   ]
+  },
+  "ShelfGreen": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.38125,
+    0.48611,
+    0.44531,
+    0.63889
+   ],
+   "turn": -30,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the cabinet paint is very even"
+     ],
+     "stamp": "e124145f693e"
+    }
+   ]
+  },
+  "ShelfPurple": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.42969,
+    0.5,
+    0.48828,
+    0.625
+   ],
+   "turn": -30,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the cabinet paint is very even"
+     ],
+     "stamp": "9956895d6c6a"
+    }
+   ]
+  },
+  "MugStand": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.34219,
+    0.63194,
+    0.39062,
+    0.70139
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the light band is pale until it glows in the game"
+     ],
+     "stamp": "7a3d6d5a401f"
+    }
+   ]
+  },
+  "Checkout": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.42422,
+    0.57639,
+    0.49609,
+    0.70833
+   ],
+   "turn": 15,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the back is plain"
+     ],
+     "stamp": "be4eb11a1825"
+    }
+   ]
+  },
+  "Awning": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.30078,
+    0.37778,
+    0.46094,
+    0.4375
+   ],
+   "turn": 12,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the cloth has no folds"
+     ],
+     "stamp": "90aa8d765b9a"
+    }
+   ]
+  },
+  "CardboardCrowd": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.39453,
+    0.44444,
+    0.49609,
+    0.56944
+   ],
+   "turn": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the glasses of the older man read as dark rings, the shoulders are simple"
+     ],
+     "stamp": "785ea2568282"
+    }
+   ]
+  },
+  "Mug": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.35,
+    0.58056,
+    0.39219,
+    0.65
+   ],
+   "turn": 15,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "no wear on the glaze"
+     ],
+     "stamp": "fe85fab4d69f"
+    }
+   ]
+  },
+  "WindUpDinosaur": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.55469,
+    0.44167,
+    0.6875,
+    0.61111
+   ],
+   "turn": -58,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "shorter and taller than in the picture, because of its given size"
+     ],
+     "stamp": "a4694428b77c"
+    }
+   ]
+  },
+  "WindUpDinosaur_Key": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.62891,
+    0.44167,
+    0.67188,
+    0.52083
+   ],
+   "turn": 15,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain shaft"
+     ],
+     "stamp": "261f06b486cd"
+    }
+   ]
+  },
+  "WindUpDinosaur_WheelFront": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.58984,
+    0.55556,
+    0.66016,
+    0.61111
+   ],
+   "turn": -58,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the tyre has no scratches"
+     ],
+     "stamp": "d22d7c6c5db7"
+    }
+   ]
+  },
+  "WindUpDinosaur_WheelBack": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.58984,
+    0.55556,
+    0.66016,
+    0.61111
+   ],
+   "turn": -58,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the tyre has no scratches"
+     ],
+     "stamp": "21cbe5f19592"
+    }
+   ]
+  },
+  "WindUpDinosaur_Jaw": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.56641,
+    0.51389,
+    0.60547,
+    0.5625
+   ],
+   "turn": -58,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "teeth are simple pyramids"
+     ],
+     "stamp": "9bd3b121bb19"
+    }
+   ]
+  },
+  "CrateMiddle": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.50156,
+    0.60833,
+    0.56406,
+    0.70833
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "boards lie across where the picture has them upright"
+     ],
+     "stamp": "ccb400be3d03"
+    }
+   ]
+  },
+  "CrateSide": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.50156,
+    0.60833,
+    0.56406,
+    0.70833
+   ],
+   "turn": 25,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "boards lie across where the picture has them upright"
+     ],
+     "stamp": "1d4255b34fbc"
+    }
+   ]
+  },
+  "Locker": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.51562,
+    0.44167,
+    0.55156,
+    0.57639
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the back is plain"
+     ],
+     "stamp": "c1780af959e7"
+    }
+   ]
+  },
+  "Flag": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.84609,
+    0.60417,
+    0.92188,
+    0.68472
+   ],
+   "turn": 15,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "not in the picture, drawn in its style from the description"
+     ],
+     "stamp": "75f03b5b6633"
+    }
+   ]
+  },
+  "HangingLamp": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.55703,
+    0.375,
+    0.59531,
+    0.45139
+   ],
+   "turn": 20,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "small uneven spots in the shine of the shade"
+     ],
+     "stamp": "9d9fef1f6f0a"
+    }
+   ]
+  },
+  "PaintedTrees": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.70469,
+    0.38611,
+    0.82344,
+    0.5625
+   ],
+   "turn": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "wider than in the picture, so the scene is stretched out"
+     ],
+     "stamp": "ac7122f1a955"
+    }
+   ]
+  },
+  "FloorStar": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.71484,
+    0.5625,
+    0.74219,
+    0.6
+   ],
+   "turn": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "straighter than a line drawn by hand"
+     ],
+     "stamp": "97d884342da7"
+    }
+   ]
+  },
+  "PaintedRing": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.54688,
+    0.55556,
+    0.69141,
+    0.69444
+   ],
+   "turn": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the arrowheads are small next to the dashes"
+     ],
+     "stamp": "aef9ede11719"
+    }
+   ]
+  },
+  "FloorArrow": {
+   "class": "small",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.70937,
+    0.66667,
+    0.74844,
+    0.69444
+   ],
+   "turn": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the head is open where the picture has it filled"
+     ],
+     "stamp": "e5b5910297d7"
+    }
+   ]
+  },
+  "DoorFlap": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.69141,
+    0.55556,
+    0.7125,
+    0.70556
+   ],
+   "turn": 60,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "neater than the torn flap of the picture"
+     ],
+     "stamp": "e791acb4d051"
+    }
+   ]
+  },
+  "LunchCapsule": {
+   "class": "hero",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.8375,
+    0.37778,
+    0.9875,
+    0.65
+   ],
+   "turn": 65,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "faint bands in the paint on the side"
+     ],
+     "stamp": "bdbc149c552d"
+    }
+   ]
+  },
+  "HomePad": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.84609,
+    0.60417,
+    0.92188,
+    0.68472
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "flatter than in the picture, because of its given height"
+     ],
+     "stamp": "98e568e1f3d5"
+    }
+   ]
+  },
+  "PencilRest": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.03516,
+    0.88889,
+    0.22656,
+    0.99722
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "slight seams in the colour along the faces"
+     ],
+     "stamp": "202ecc779dd9"
+    }
+   ]
+  },
+  "Banner": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.38281,
+    0.21528,
+    0.70312,
+    0.38194
+   ],
+   "turn": 8,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the cloth hangs rather straight"
+     ],
+     "stamp": "6b849c211c64"
+    }
+   ]
+  },
+  "Lantern": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.20938,
+    0.26389,
+    0.25391,
+    0.36111
+   ],
+   "turn": 20,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the paper has no grain of its own, it is a glowing part"
+     ],
+     "stamp": "67c62fed28d2"
+    }
+   ]
+  },
+  "LanternString": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.19531,
+    0.23611,
+    0.4375,
+    0.36111
+   ],
+   "turn": 0,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "a plain cord"
+     ],
+     "stamp": "7cc559a2d06a"
+    }
+   ]
+  },
+  "DeskPencil": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.03516,
+    0.88889,
+    0.22656,
+    0.99722
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "slight seams in the colour along the faces"
+     ],
+     "stamp": "d324540a74a0"
+    }
+   ]
+  },
+  "DeskTape": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.78125,
+    0.83333,
+    0.95937,
+    0.99722
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the tape is not see-through, the bands of light look like strips"
+     ],
+     "stamp": "6d0d4ccad7f9"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the tape is not see-through, the torn end is one even colour"
+     ],
+     "stamp": "79e1301088ca"
+    }
+   ]
+  },
+  "DeskMug": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.91563,
+    0.07222,
+    1.0,
+    0.22222
+   ],
+   "turn": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "very plain, as in the picture"
+     ],
+     "stamp": "e55279bd03d8"
+    }
+   ]
+  },
+  "DeskBooks": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.73438,
+    0.07639,
+    0.92578,
+    0.18056
+   ],
+   "turn": -20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "one pile, where the picture has two smaller ones"
+     ],
+     "stamp": "71146cdd7374"
+    }
+   ]
+  },
+  "DeskLamp": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.0,
+    0.0,
+    0.20469,
+    0.22222
+   ],
+   "turn": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "more arms and joints than the lamp in the picture"
+     ],
+     "stamp": "b776d9b4d91e"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "more arms and joints than the lamp in the picture"
+     ],
+     "stamp": "cd33c984d8cf"
+    }
+   ]
+  }
+ }
+}
