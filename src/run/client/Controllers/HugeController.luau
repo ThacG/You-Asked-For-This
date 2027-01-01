@@ -11,6 +11,7 @@ local Fx = require(Client:WaitForChild("Fx"))
 local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
+local HugeFxCyclops = require(Client:WaitForChild("HugeFxCyclops"))
 local HugeFxWorm = require(Client:WaitForChild("HugeFxWorm"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -40,7 +41,7 @@ type Shown = {
 	rig: HugeArt.Rig, part: BasePart, kind: string, mode: string, at: Vector3, yaw: number, clock: number, feet: { [string]: Foot }, scale: number,
 	own: any, nextAt: number, lift: number, lean: number, look: number, shut: number, door: number, cover: number, throwAt: number, holding: BasePart?, holds: string?, knock: number, low: number, done: { [string]: number }, arc: { from: Vector3, to: Vector3, at: number, out: boolean?, down: boolean? }?,
 }
-type Throw = { part: BasePart, from: Vector3, to: Vector3, start: number, lands: number, spin: CFrame }
+type Throw = { part: BasePart, from: Vector3, to: Vector3, start: number, lands: number, spin: CFrame, fx: string? }
 type Held = { parts: { BasePart }, hidden: boolean, sparks: { ParticleEmitter }, flew: boolean }
 local shown: { [Instance]: Shown } = {}
 local throws: { [Instance]: Throw } = {}
@@ -178,6 +179,11 @@ end
 
 -- The cyclops ---------------------------------------------------------------------------------------------------
 
+-- Where something it threw is, at this share of its way.
+local function place(one: Throw, t: number): Vector3
+	return one.from:Lerp(one.to, t) + Vector3.yAxis * (14 + (one.to - one.from).Magnitude * 0.12) * 4 * t * (1 - t)
+end
+
 local SWING = 0.85
 
 local function cyclops(now: Shown, time: number, dt: number)
@@ -257,9 +263,11 @@ local function cyclops(now: Shown, time: number, dt: number)
 
 	-- Its arms. The right one picks up and throws, both cover the eye.
 	local fling = math.clamp((time - now.throwAt) / 0.5, 0, 1)
-	local raise = if now.holds then -2.5 elseif fling < 1 then -2.5 + fling * 3 else 0
+	local bent = -now.lean - 0.25
+	local heave = math.clamp((time - (now.own.got or 0)) / 0.75, 0, 1) -- it is heavy, so it comes up slowly and then all the way
+	local raise = if now.holds then bent + (-2.5 - bent) * heave * heave * (3 - 2 * heave) elseif fling < 1 then -2.5 + fling * 3 else 0
 	local swing = math.sin(now.clock * 1.3) * 0.12
-	local reach = if mode == "Pick" and not now.holding then -now.lean - 0.25 else raise + swing
+	local reach = if mode == "Pick" and not now.holding then bent else raise + swing
 	local right = CFrame.Angles(reach * (1 - now.cover) - 1.78 * now.cover, 0, 0.1 * (1 - now.cover) + 0.74 * now.cover)
 	local left = CFrame.Angles((-swing - now.lean * 0.5) * (1 - now.cover) - 1.78 * now.cover, 0, -0.1 * (1 - now.cover) - 0.74 * now.cover)
 	HugeArt.hang(rig, "ArmR", right)
@@ -277,12 +285,19 @@ local function cyclops(now: Shown, time: number, dt: number)
 	if thrown then
 		local zone = thrown :: BasePart
 		local lands = zone:GetAttribute("Lands") :: number
-		throws[zone] = { part = now.holding or lump(zone:GetAttribute("Holds") :: string?), from = (hand * CFrame.new(0, -6 * scale, 0)).Position, to = zone.Position, start = time + 0.18, lands = lands, spin = CFrame.Angles(0, math.random() * 6, 0) }
+		local one: Throw = { part = now.holding or lump(zone:GetAttribute("Holds") :: string?), from = (hand * CFrame.new(0, -6 * scale, 0)).Position, to = zone.Position, start = time + 0.18, lands = lands, spin = CFrame.Angles(0, math.random() * 6, 0) }
+		throws[zone] = one
+		one.fx = HugeFxCyclops.throw(now, one, zone:GetAttribute("Holds") or "Rock", zone:GetAttribute("Radius") or 7.5, function(t)
+			return place(one, t)
+		end)
 		now.holding, now.holds, now.throwAt = nil, nil, time
 		Sfx.at(now.at, "CyclopsThrow", 1, 260, 0.8, CHANNEL)
 	elseif holds and time > (part:GetAttribute("Until") or 0) - 0.5 then -- it has reached the ground
 		if not now.holding then
-			now.holding, now.holds = lump(holds), holds
+			now.holding, now.holds, now.own.got = lump(holds), holds, time
+			HugeFxCyclops.pick(now, Vector3.new(hand.X, part.Position.Y, hand.Z), function()
+				return now.holding and now.holding.Position
+			end)
 			Sfx.at(now.at, "CyclopsPick", 0.9, 180, 0.8, CHANNEL)
 		end
 	elseif not holds and now.holding then
@@ -292,6 +307,14 @@ local function cyclops(now: Shown, time: number, dt: number)
 	if now.holding then
 		now.holding.CFrame = hand * CFrame.new(0, -6 * scale, 0)
 	end
+	if blind and not now.own.dizzy then
+		HugeFxCyclops.blind(now, part:GetAttribute("Since") or time, part:GetAttribute("Until") or time + Huge.Eye.blind, function()
+			return rig.joints.Head.frame
+		end)
+	elseif now.own.dizzy and not blind then
+		HugeFxCyclops.sees(now)
+	end
+	now.own.dizzy = blind
 	if blind and now.clock >= now.nextAt then
 		now.nextAt = now.clock + 2.6
 		Sfx.at(now.at, "CyclopsBlind", 0.9, 240, 0.6, CHANNEL)
@@ -303,12 +326,14 @@ local function fly(time: number)
 		local t = (time - one.start) / math.max(0.2, one.lands - one.start)
 		if t >= 1 or not zone.Parent then
 			one.part:Destroy()
+			if t < 1 and one.fx then -- it never came down
+				GearFx.stop(one.fx)
+			end
 			if time > one.lands + 1 or not zone.Parent then
 				throws[zone] = nil
 			end
 		elseif t > 0 then
-			local high = 14 + (one.to - one.from).Magnitude * 0.12
-			one.part.CFrame = CFrame.new(one.from:Lerp(one.to, t) + Vector3.yAxis * high * 4 * t * (1 - t)) * one.spin * CFrame.Angles(t * 7, t * 2, 0)
+			one.part.CFrame = CFrame.new(place(one, t)) * one.spin * CFrame.Angles(t * 7, t * 2, 0)
 		end
 	end
 end
@@ -445,6 +470,8 @@ local function part(now: Shown)
 		body.part(now)
 	elseif now.kind == "Sandworm" then
 		HugeFxWorm.gone(now)
+	elseif now.kind == "Cyclops" then
+		HugeFxCyclops.gone(now)
 	end
 	HugeArt.destroy(now.rig)
 	if now.holding then

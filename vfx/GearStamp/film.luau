@@ -837,6 +837,39 @@ function scenes.worm(eyes: string)
 	end }
 end
 
+-- pick, rock, tub, shed, blind: what he does, from the eyes of somebody he does it to.
+function scenes.cyclops(eyes: string)
+	field("grass")
+	local who = person(1, CF.lookAlong(V(24, 3, 62), V(0, 0, -1)))
+	me = who
+	local holds = if eyes == "tub" then "Thing" elseif eyes == "rock" then "Rock" else "House"
+	local part = huge("Cyclops", { Scale = 1, Mode = "Walk", FootL = V(7, 0, 0), FootR = V(-7, 0, 0), Look = V(0, -0.3, 1) })
+	part.CFrame = CF.lookAlong(V(0, 0, 0), V(0, 0, 1))
+	local to, zone = V(-4, 0, 48), nil
+	local close = eyes ~= "pick" and eyes ~= "blind"
+	return { times = if eyes == "pick" then { 1.6, 1.95, 2.05, 2.2, 2.4, 2.7, 3.1, 3.5, 4, 4.2, 4.4, 4.7 } elseif eyes == "blind" then { 1.03, 1.08, 1.15, 1.3, 1.45, 1.6, 2, 3, 4, 4.5, 4.7, 4.9 } else { 4.5, 5, 5.85, 5.93, 6, 6.1, 6.25, 6.5, 6.8, 7.1, 7.4, 7.6, 7.8, 8, 8.6, 9.1 }, each = function(t)
+		stand(who, CF.lookAlong(V(24, 3, 62), V(0, 0, -1)))
+		if eyes == "blind" then
+			part:SetAttribute("Since", START + 1)
+			part:SetAttribute("Until", START + 5)
+			part:SetAttribute("Mode", if t < 1 then "Aim" else "Blind")
+		else
+			part:SetAttribute("Until", START + 2.4)
+			part:SetAttribute("Mode", if t < 1 then "Walk" elseif t < 2.4 then "Pick" else "Aim")
+			part:SetAttribute("Holds", if t >= 1 and t < 4 then holds else nil)
+			if t >= 4 and not zone then
+				zone = make("Part", "Zone", part.Parent)
+				zone.Position, zone.Transparency = to, 1
+				for key, value in { Kind = "Boulder", Giant = 1, Lands = START + 5.9, Radius = if holds == "House" then 9 else 7.5, Holds = holds } do
+					zone:SetAttribute(key, value)
+				end
+			end
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if close then CF.lookAt(V(14, 7, 76), V(-3, 7, 48)) elseif eyes == "pick" then CF.lookAt(V(-34, 8, 50), V(-4, 18, 6)) else CF.lookAt(V(6, 6, 64), V(0, 36, 0))
+	end }
+end
+
 -- The film --------------------------------------------------------------------------------------------------------------------------------
 local function list3(v: any): { number }
 	return { v.X, v.Y, v.Z }
@@ -885,6 +918,10 @@ local function seen(): any
 			table.insert(out.lights, { at = list3(place(item.Parent).Position), color = rgb(item.Color), bright = item.Brightness, range = item.Range })
 		elseif class == "BillboardGui" and item.Enabled ~= false then
 			local image = item:GetChildren()[1]
+			if not image.ImageRectSize then -- it has a place in the room like a cloud has
+				table.insert(out.particles, { art = image.Image, at = list3(item.Adornee.WorldPosition), move = { 0, 0, 0 }, size = item.Size.X.Scale, clear = image.ImageTransparency or 0, turn = image.Rotation or 0, color = { 1, 1, 1 }, sheet = 1, cell = 0, along = "FacingCamera", lit = 0.1, front = 0 })
+				continue
+			end
 			table.insert(out.boards, { at = list3(item.Adornee.WorldPosition), size = item.Size.X.Scale, art = image.Image, cut = { image.ImageRectOffset.X, image.ImageRectOffset.Y, image.ImageRectSize.X, image.ImageRectSize.Y }, turn = image.Rotation or 0 })
 		end
 	end

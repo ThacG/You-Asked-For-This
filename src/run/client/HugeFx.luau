@@ -194,13 +194,15 @@ end
 -- Clods --------------------------------------------------------------------------------------------------------------------------------------------------
 
 -- Solid pieces that fly, bounce once and lie until they sink. Their way is worked out from the time alone, so it is the same on every screen.
-export type Clod = { part: BasePart, from: Vector3, move: Vector3, size: number, spin: Vector3, floor: number, lands: number, hop: number, rest: CFrame?, stays: number }
+export type Clod = { part: BasePart, from: Vector3, move: Vector3, size: number, spin: Vector3, floor: number, lands: number, hop: number, rest: CFrame, stays: number }
 local FALL = 62 -- slower than the real thing, because what is big seems to fall slowly
 function HugeFx.clod(cast: Cast, part: BasePart, from: Vector3, move: Vector3, floor: number, stays: number, which: number): Clod
-	local half = math.min(part.Size.X, part.Size.Y, part.Size.Z) * 0.4
+	local size = part.Size
+	local half = math.min(size.X, size.Y, size.Z) * 0.4
+	local flat = if size.X <= size.Y and size.X <= size.Z then CFrame.Angles(0, 0, math.pi / 2) elseif size.Z < size.Y then CFrame.Angles(math.pi / 2, 0, 0) else CFrame.identity -- it ends on its broad side
 	local drop = math.max(0, from.Y - floor - half)
 	local lands = (move.Y + math.sqrt(move.Y * move.Y + 2 * FALL * drop)) / FALL
-	return { part = part, from = from, move = move, size = half, spin = V(roll(cast.seed, which) - 0.5, roll(cast.seed, which + 9) - 0.5, roll(cast.seed, which + 18) - 0.5) * 16, floor = floor, lands = lands, hop = lands * 0.28, rest = nil, stays = stays }
+	return { part = part, from = from, move = move, size = half, spin = V(roll(cast.seed, which) - 0.5, roll(cast.seed, which + 9) - 0.5, roll(cast.seed, which + 18) - 0.5) * 16, floor = floor, lands = lands, hop = lands * 0.28, rest = CFrame.Angles(0, roll(cast.seed, which + 27) * 6.28, 0) * flat * CFrame.Angles(0.06, 0, 0.05), stays = stays }
 end
 function HugeFx.clods(cast: Cast, soil: Soil, count: number, at: Vector3, far: number, speed: number, lift: number, big: number, way: Vector3?): { Clod }
 	local list = {}
@@ -224,9 +226,8 @@ function HugeFx.fly(list: { Clod }, t: number)
 		part.Transparency = 0
 		local u, v = math.min(t, one.lands), math.clamp(t - one.lands, 0, one.hop * 2)
 		local at = one.from + one.move * u - UP * (FALL * 0.5 * u * u) + one.move * FLAT * 0.3 * v + UP * (FALL * 0.5 * v * (one.hop * 2 - v) * 0.6)
-		local turned = u + v * 0.4
 		local sinks = math.max(0, t - one.lands - one.hop * 2 - one.stays)
-		part.CFrame = CFrame.new(at - UP * sinks * one.size * 4) * CFrame.Angles(one.spin.X * turned, one.spin.Y * turned, one.spin.Z * turned)
+		part.CFrame = CFrame.new(at - UP * sinks * one.size * 4) * CFrame.Angles(one.spin.X * u, one.spin.Y * u, one.spin.Z * u):Lerp(one.rest, soft(v / math.max(0.01, one.hop * 1.7)))
 		if sinks > 0.8 then
 			part.Transparency = 1
 		end
