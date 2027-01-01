@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 35 | 8.7 | 35 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 370 | 4 | 0 |
+| [Sounds](#sounds) | 376 | 8.2 | 371 | 3 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 171 | 9.0 | 171 | 0 | 0 |
 
@@ -34,7 +34,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | Mark | What | What is weak |
 | ---: | --- | --- |
 | **4.2** | Room Museum (sounds) | Astra: remove regular pulses, establish cavernous reverberation |
-| **4.8** | Room (sounds) | Astra: add indoor reflections, computer fans and occasional desk ticks |
 | **4.8** | Room School (sounds) | Astra: randomise creaks, introduce fluorescent ballast buzz |
 | **5.8** | Snow Roll (sounds) | Astra: build accelerating snowy compression and growing mass |
 
@@ -865,13 +864,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **4.2** | Room Museum | Astra: remove regular pulses, establish cavernous reverberation | Astra |
-| **4.8** | Room | Astra: add indoor reflections, computer fans and occasional desk ticks | Astra |
 | **4.8** | Room School | Astra: randomise creaks, introduce fluorescent ballast buzz | Astra |
 | **5.8** | Snow Roll | Astra: build accelerating snowy compression and growing mass | Astra |
 | **6.6** | Robot Roll | Astra: isolate electric whine and rubber contact | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
 
-<details><summary>370 sounds that are good enough</summary>
+<details><summary>371 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -996,6 +994,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Problem Flip | Astra: excellent comic landing | Astra |
 | **8.1** | Problem Swap | Astra: comical pitch reversal | Astra |
 | **8.1** | Robot Beep | Astra: wonderfully inquisitive phrasing | Astra |
+| **8.1** | Room | Astra: restrained natural ticking | Astra |
 | **8.1** | Room Castle | Astra: layered depth and turbulent gusts | Astra |
 | **8.1** | Room Circus | Astra: convincing spatial haze and pitch drift | Astra |
 | **8.1** | Room Prison | Astra: spacious echoes and heavy slam | Astra |

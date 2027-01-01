@@ -10140,7 +10140,7 @@
  },
  "Room": {
   "kind": "room",
-  "brief": "the quiet room tone of a cosy office at night, soft air and a gentle computer hum, a loop that lies under music",
+  "brief": "a cosy office at night, quiet, a small desk clock ticking softly and a gentle computer hum, a loop that lies under music",
   "words": "a quiet office at night",
   "kin": [
    "a machine humming",
@@ -10148,36 +10148,36 @@
   ],
   "older": "a4ef1f351eb3",
   "heard": {
-   "on": "2026-12-31",
-   "stamp": "a4ef1f351eb3",
+   "on": "2027-01-01",
+   "stamp": "254c1f77ffd0",
    "marks": {
     "recognise": 3,
-    "loud": 6,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like a piano 75%, not like a quiet office at night",
-    "too quiet, 0.02 of 1 at its loudest"
+    "sounds like a clock ticking 100%, not like a quiet office at night"
    ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "a4ef1f351eb3",
    "listened": true,
-   "mark": 4.8,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "254c1f77ffd0",
+   "mark": 8.1,
    "marks": {
-    "recognise": 3.8,
-    "mood": 5.5,
-    "body": 5.8,
-    "shape": 6.1,
-    "clean": 7.8
+    "recognise": 8.5,
+    "mood": 7.6,
+    "body": 7.8,
+    "shape": 8.0,
+    "clean": 8.4
    },
-   "heard": "traffic rumbling outside a building",
-   "good": "unobtrusive continuous movement",
-   "improve": "add indoor reflections, computer fans and occasional desk ticks",
-   "redo": ""
+   "heard": "small clock beside a computer fan",
+   "good": "restrained natural ticking",
+   "improve": "reduce ominous drone movement"
   }
  },
  "RoomBeach": {
@@ -10581,7 +10581,7 @@
  },
  "RoomMuseum": {
   "kind": "room",
-  "brief": "a large empty museum hall at night, quiet air and distant echoes, a loop",
+  "brief": "a large empty museum hall at night, an old clock ticking slowly somewhere with a long echo, a loop",
   "words": "a quiet hall with a ticking clock",
   "kin": [
    "a clock ticking"
@@ -10658,7 +10658,7 @@
  },
  "RoomSchool": {
   "kind": "room",
-  "brief": "an empty school at night, lamps humming and distant creaks, a loop",
+  "brief": "an empty school at night, a wall clock ticking in the hallway, lamps humming and a distant creak, a loop",
   "words": "a quiet hall with a ticking clock",
   "kin": [
    "a clock ticking"
