@@ -397,6 +397,7 @@ return function(theatre: any): string
 	-- The bodies: every joint hangs on one that is placed before it, and has blocks for a place without the models.
 	do
 		local here = theatre(true)
+		here.services.MaterialService, here.services.Debris = here.make("MaterialService"), here.make("Debris")
 		local Art, Kinds = here.load("src/run/client/HugeArt.luau"), here.load("src/run/shared/HugeBodies.luau")
 		for _, kind in { "Sandworm", "Cyclops", "HauntedHouse" } do
 			local rig = Art.build(kind, 1)
