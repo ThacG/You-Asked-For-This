@@ -575,6 +575,9 @@ local function theatre(studio: boolean): any
 		raw(self).watch[name] = raw(self).watch[name] or signal()
 		return raw(self).watch[name]
 	end
+	function methods:GetPropertyChangedSignal(name: string): any -- only ever fired by a test: part:GetPropertyChangedSignal(name):Fire()
+		return self:GetAttributeChangedSignal("." .. name)
+	end
 	local function child(item: any, key: string, value: string): any
 		for _, one in raw(item).children do
 			if one[key] == value then
@@ -982,6 +985,9 @@ later("career", function(test) -- the same on the pretend server: saving, counti
 end)
 later("tutorial", function(test) -- the lesson with the boss: its rules, its words, and the service on the pretend server
 	return test(theatre, node("src/common"), node("src/tutorial"))
+end)
+later("offices", function(test) -- who gets which office, likes and lifts, then the service on the pretend server
+	return test(theatre, load("src/lobby/shared/Offices.luau"), load("src/common/shared/Likes.luau"), load("src/common/shared/Shop.luau"), load("src/common/shared/Levels.luau"))
 end)
 later("timecard", function(test) -- the time clock: its rules, then on the pretend server
 	return test(theatre, node(RUN), node(SERVER), node("src/common"))

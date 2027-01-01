@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
 local Lobby = ReplicatedStorage:WaitForChild("Lobby")
+local OfficeText = require(Lobby:WaitForChild("OfficeText"))
 local PartyText = require(Lobby:WaitForChild("PartyText"))
 local RoomConfig = require(Lobby:WaitForChild("RoomConfig"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
@@ -176,7 +177,14 @@ function SignController.Start()
 	each("RoomScreen", bindRoom)
 	each("RoomConsole", bindConsole)
 	each("ShopScreen", notice("COMPANY SHOP", "OPEN", "please stop licking the window", Color3.fromRGB(255, 141, 185)))
-	each("WorkScreen", notice("WORKSHOP", "OPENING SOON", "the spanner is on its lunch break", YELLOW))
+	each("WorkScreen", function(screen)
+		local office = ReplicatedStorage:WaitForChild("Office")
+		if office:GetAttribute("Hall") then -- the offices are behind this door, see OfficeService
+			notice(OfficeText.Hall.Door, OfficeText.Hall.Open, OfficeText.Hall.Line, RoomConfig.StateColors.Open)(screen)
+		else
+			notice("WORKSHOP", "OPENING SOON", "the spanner is on its lunch break", YELLOW)(screen)
+		end
+	end)
 end
 
 return SignController

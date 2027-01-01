@@ -189,6 +189,19 @@ function RoomService.Busy(player: Player): boolean
 	return roomOf(player) ~= nil
 end
 
+-- Is somebody in a crew, or on a deck or about to be taken onto one? Then nothing else may move them.
+function RoomService.Holds(player: Player): boolean
+	if roomOf(player) then
+		return true
+	end
+	for _, room in rooms do
+		if within(room, player, TOUCH) then
+			return true
+		end
+	end
+	return false
+end
+
 -- Invitations. The rules are in Invites, this part knows the rooms and moves people. To the guest go "Ask" with a card and "Close", to
 -- the host goes "State" with what became of it.
 local function say(host: Player, guest: Player, state: string, more: any?)

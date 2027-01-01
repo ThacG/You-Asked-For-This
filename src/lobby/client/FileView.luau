@@ -26,7 +26,7 @@ export type Profile = {
 	id: number, name: string, level: number, stars: number, rank: string, title: string?, stats: { [string]: any }, awards: { [string]: number },
 	index: { have: number, of: number },
 }
-export type Act = { tab: (string) -> (), close: () -> () }
+export type Act = { tab: (string) -> (), close: () -> (), visit: ((id: number) -> ())?, lives: ((id: number) -> boolean)? } -- lives: has this player an office here
 export type View = { panel: Frame, show: (boolean) -> (), draw: (profile: Profile?, way: { into: number, need: number }?, why: string?) -> () } -- way: only for one's own file
 
 local ICONS: { [string]: string } = {
@@ -145,6 +145,13 @@ function FileView.new(gui: ScreenGui, act: Act): View
 			return chips[at].key
 		end)
 	end
+	local id = 0
+	local knock = Kit.press(panel, WORDS.Visit, 714, 376, 108, 50, CUT.Coral, CUT.White, 22, function()
+		if act.visit then
+			act.visit(id)
+		end
+	end, nil, -1)
+	knock.key.Name, knock.base.Visible = "Visit", false
 	local all: { GuiObject } = { frame.base, name.Parent :: GuiObject, plate.base, stamp, medals, way.base }
 	return {
 		panel = panel,
@@ -165,9 +172,11 @@ function FileView.new(gui: ScreenGui, act: Act): View
 			for _, key in tabs.keys do
 				key.Visible = not profile or own ~= nil
 			end
+			knock.base.Visible = profile ~= nil and own == nil and act.visit ~= nil and act.lives ~= nil and act.lives(profile.id)
 			if not profile then
 				return
 			end
+			id = profile.id
 			photo.Image = Avatars.photo(profile.id)
 			name.Text = profile.name:upper()
 			name.TextSize = Kit.size(name.Text, 162, 23)

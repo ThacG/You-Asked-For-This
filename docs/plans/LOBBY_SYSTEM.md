@@ -164,11 +164,28 @@ On every player, set by the server in both places. Never trust them from a clien
 | `PerkHaggle` 1 to 1.1 | what the buyer pays (done, in StallService) |
 | `PerkCompass` 0 or 1 | shows the way home (not for sale yet) |
 | `BagBiscuit`, `BagWakeCall`, `BagSpareTool` | in a run: 1 while the supply is still there |
-| `EquipTitle`, `EquipTrail`, `EquipTorch`, `EquipMug` | ID of the item worn, look it up with `Shop.get` |
+| `EquipTitle`, `EquipTrail`, `EquipTorch`, `EquipMug`, `EquipOfficeWall`, `EquipOfficeFloor`, `EquipOfficeDesk`, `EquipOfficeLamp` | ID of the item worn, look it up with `Shop.get` |
 | `PassCrewCoffee` and so on | true while the pass is owned |
 | `Set...` | every setting, see `Settings.List` |
 
 On `ReplicatedStorage.Office`: `CabinGlow`, `CabinDesk`, `CabinWall`, the item that dresses the capsule for this crew, and the three boards.
+
+## The hall with the offices
+
+Rules in `Offices` (src/lobby/shared) and `Likes` (src/common/shared), service `OfficeService`, drawing in `OfficeHallController`, the way there in `Hall.luau` on the client. Suite `offices`. The model is `workspace.OfficeHall`, see its [brief](../maps/OfficeHall/BRIEF.md). Without it in the place nothing of this starts and the sign keeps saying WORKSHOP.
+
+| On | Attributes |
+| --- | --- |
+| `ReplicatedStorage.Office` | `Hall` is true when the hall is there |
+| `OfficeHall.Office1` to `Office16` | `Owner` (user ID, nil: vacant), `Likes` |
+| `OfficeHall.LiftL`, `LiftR` | `Up`, `Since` (server time it set off), `Home` and `Rise`. Every client moves the car itself |
+
+What stands in an office comes from the player: `Shown`, `Level`, `Stars`.
+
+- RemoteFunction `Office.Hall`: `"Home"`, `"Visit", userId` and `"Leave"`, at most 6 in 4 seconds. Answer `{ ok, reason }`, reasons in `OfficeText.Reasons`: NoOffice, NoneThere, Closed, Seated, Aboard, NoCharacter, Gone, Busy, Failed.
+- `News "Hall", what, more`: `Moved` with the number of the office, `Thanks` and `Got` with a name, or a reason.
+- Liking, sitting and the lifts are prompts that the server answers. `RoomService.Holds(player)` says whether somebody is in a crew or at a deck. Whatever moves people in the lobby has to ask it first.
+- `Shop.Room` lists the slots of an office. An item there has a `picture` or else a `material` in its `color`. Without the uploaded picture the material shows.
 
 ## Server functions
 

@@ -11,6 +11,7 @@ local Bank = require(script.Parent.Bank)
 local Daily = require(ReplicatedStorage.Common.Daily)
 local Index = require(ReplicatedStorage.Common.Index)
 local Levels = require(ReplicatedStorage.Common.Levels)
+local Likes = require(ReplicatedStorage.Common.Likes)
 local Settings = require(ReplicatedStorage.Common.Settings)
 local Shop = require(ReplicatedStorage.Common.Shop)
 local Stats = require(ReplicatedStorage.Common.Stats)
@@ -410,6 +411,18 @@ function Profile.equip(userId: number, slot: any, id: any, passes: { [string]: b
 	local profile = change(userId, function(now)
 		reason = Shop.equip(now, slot, id, passes)
 		return reason == nil
+	end)
+	return reason, profile
+end
+
+-- A thumbs up for somebody's office. Returns why not, or nil, and the profile of its owner. day: in UTC.
+function Profile.like(ownerId: number, visitorId: number, day: number): (string?, Shop.Profile)
+	local reason: string?
+	local profile = change(ownerId, function(now)
+		local likes, why = Likes.give(now.likes, ownerId, visitorId, day)
+		reason = why
+		now.likes = likes or now.likes
+		return likes ~= nil
 	end)
 	return reason, profile
 end

@@ -43,7 +43,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 				assert(#item.by == #item.price and #item.levels == #item.price, item.id .. " has odd levels")
 			end
 			assert(not item.slot or table.find(Shop.Slots, item.slot), item.id .. " fits nowhere")
-			assert(item.slot == nil or item.section == (if table.find(Shop.Cabin, item.slot) then "Capsule" else "Style"), item.id .. " is on the wrong shelf")
+			assert(item.slot == nil or item.section == (if table.find(Shop.Cabin, item.slot) then "Capsule" elseif table.find(Shop.Room, item.slot) then "Office" else "Style"), item.id .. " is on the wrong shelf")
 			for _, hex in { item.color, item.color2 } do
 				assert(hex == "Rainbow" or string.match(hex, "^%x%x%x%x%x%x$"), item.id .. " has an odd colour")
 			end

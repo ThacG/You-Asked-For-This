@@ -3,6 +3,7 @@
 -- as cells of two sheets that scripts/art/lobby_parts.py writes.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Common = ReplicatedStorage:WaitForChild("Common")
+local Art = require(Common:WaitForChild("Art"))
 local Shop = require(Common:WaitForChild("Shop"))
 local Faces = require(script.Parent:WaitForChild("Faces")) :: { string }
 local Kit = require(script.Parent:WaitForChild("Kit"))
@@ -136,6 +137,30 @@ function Icons.goods(parent: Instance, item: Shop.Item, at: UDim2, size: number)
 		make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, halo)
 		make("UIGradient", { Color = Icons.colors(item) }, halo)
 		cell(all, "Goods", GOODS, if item.slot == "Glow" then "Glow" else "Headlamp", 6, 170, middle, size * 0.78)
+	elseif item.slot == "OfficeLamp" then
+		local halo = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = middle, Size = UDim2.fromScale(0.96, 0.96), BackgroundColor3 = Color3.fromHex(item.color or "FFFFFF") }, all)
+		make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, halo)
+		cell(all, "Goods", GOODS, "Glow", 6, 170, middle, size * 0.78)
+	elseif item.slot == "OfficeWall" or item.slot == "OfficeFloor" or item.slot == "OfficeDesk" then -- a piece cut off the roll, a desk as a board on two legs
+		local color, desk = Color3.fromHex(item.color or "FFFFFF"), item.slot == "OfficeDesk"
+		for _, x in if desk then { 0.2, 0.8 } else {} do
+			local leg = Kit.box(all, 0, 0, 1, 1, color:Lerp(Kit.CUT.Ink, 0.35))
+			leg.AnchorPoint, leg.Position, leg.Size = Vector2.new(0.5, 0), UDim2.fromScale(x, 0.45), UDim2.fromScale(0.13, 0.42)
+			make("UIStroke", { Color = Kit.CUT.Ink, Thickness = 2.5 }, leg)
+		end
+		local sheet = Kit.box(all, 0, 0, 1, 1, color, 4)
+		sheet.AnchorPoint, sheet.Position = Vector2.new(0.5, 0.5), if desk then UDim2.fromScale(0.5, 0.42) else middle
+		sheet.Size, sheet.Rotation = if desk then UDim2.fromScale(0.94, 0.22) else UDim2.fromScale(0.8, 0.8), if desk then 0 else -4
+		make("UIStroke", { Color = Kit.CUT.Ink, Thickness = 2.5 }, sheet)
+		if item.picture and Art.known(item.picture) then
+			local print_ = make("ImageLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Image = Art.of(item.picture), ScaleType = Enum.ScaleType.Crop }, sheet)
+			make("UICorner", { CornerRadius = UDim.new(0, 4) }, print_)
+		elseif not desk then -- the same stripes for every plain material, so that it reads as a sample
+			for i = 1, 3 do
+				local stripe = Kit.box(sheet, 0, 0, 1, 1, color:Lerp(Kit.CUT.White, 0.3))
+				stripe.Position, stripe.Size = UDim2.fromScale(0, i * 0.25 - 0.02), UDim2.new(1, 0, 0, 2)
+			end
+		end
 	elseif item.slot == "Trail" then
 		for i, stroke in { { 0.52, 0.28, 0.8 }, { 0.48, 0.52, 0.94 }, { 0.54, 0.76, 0.7 } } do
 			local brush = Kit.art(all, "Strip", 0, 0, 1, 1)
