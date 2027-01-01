@@ -663,5 +663,136 @@
    "clean": 8.8
   },
   "before": []
+ },
+ "screen/Stuff": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Stuff_A.png",
+  "faults": [
+   "tried with a simulated phone, not with a finger on a real one",
+   "the rarity label is smaller than in the picture"
+  ],
+  "shots": [
+   "assets/previews/Screen_Stuff_Desktop.jpg",
+   "assets/previews/Screen_Stuff_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 8.5,
+   "clean": 9.0
+  },
+  "before": []
+ },
+ "screen/Index": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Index_A.png",
+  "faults": [
+   "tried with a simulated phone, not with a finger on a real one",
+   "unknown things are one grey tile instead of their own outline"
+  ],
+  "shots": [
+   "assets/previews/Screen_Index_Desktop.jpg",
+   "assets/previews/Screen_Index_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 8.5,
+   "clean": 9.0
+  },
+  "before": []
+ },
+ "screen/Profile": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Profile_A.png",
+  "faults": [
+   "tried with a simulated phone, not with a finger on a real one",
+   "a long award line wraps close to the edge of the paper"
+  ],
+  "shots": [
+   "assets/previews/Screen_Profile_Desktop.jpg",
+   "assets/previews/Screen_Profile_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 8.5,
+   "clean": 8.5
+  },
+  "before": []
+ },
+ "screen/Daily": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Profile_A.png",
+  "faults": [
+   "tried with a simulated phone, not with a finger on a real one",
+   "shares the base picture of the staff file"
+  ],
+  "shots": [
+   "assets/previews/Screen_Daily_Desktop.jpg",
+   "assets/previews/Screen_Daily_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 8.5,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 8.5,
+   "clean": 8.5
+  },
+  "before": []
+ },
+ "screen/TimeClock": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_Profile_A.png",
+  "faults": [
+   "tried with a simulated phone, not with a finger on a real one",
+   "shares the base picture of the staff file"
+  ],
+  "shots": [
+   "assets/previews/Screen_TimeClock_Desktop.jpg",
+   "assets/previews/Screen_TimeClock_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 8.5,
+   "readable": 8.5,
+   "devices": 9.0,
+   "touch": 8.5,
+   "clean": 8.5
+  },
+  "before": []
+ },
+ "screen/LobbyHUD": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_HUD_A.jpg",
+  "faults": [
+   "tried with a simulated phone, not with a finger on a real one"
+  ],
+  "shots": [
+   "assets/previews/Screen_LobbyHUD_Desktop.jpg",
+   "assets/previews/Screen_LobbyHUD_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 8.5,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 8.5,
+   "clean": 9.0
+  },
+  "before": []
  }
 }
