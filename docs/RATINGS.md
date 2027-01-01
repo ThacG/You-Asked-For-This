@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 342 | 8.1 | 228 | 8 | 72 |
+| [Sounds](#sounds) | 342 | 8.1 | 251 | 8 | 49 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 148 | 8.9 | 148 | 0 | 0 |
 
@@ -819,43 +819,24 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.8** | Tape | Astra: distinguish dispenser blade snap from peeling | Astra |
 | **7.9** | Surprise Jam | Astra: add brief motor strain and buckling to communicate jamming | Astra |
 | **–** | Basket Drop | nobody has judged it yet | computer |
-| **–** | Binder Close | nobody has judged it yet | computer |
-| **–** | Binder Open | nobody has judged it yet | computer |
-| **–** | Boss Angry 2 | nobody has judged it yet | computer |
 | **–** | Boss Angry 3 | nobody has judged it yet | computer |
-| **–** | Boss Angry 4 | nobody has judged it yet | computer |
-| **–** | Boss Happy 1 | nobody has judged it yet | computer |
-| **–** | Boss Happy 3 | nobody has judged it yet | computer |
-| **–** | Boss Mumble 3 | nobody has judged it yet | computer |
 | **–** | Boss Mumble 4 | nobody has judged it yet | computer |
 | **–** | Boss Mumble 5 | nobody has judged it yet | computer |
 | **–** | Boss Mumble 7 | nobody has judged it yet | computer |
-| **–** | Boss Mumble 8 | nobody has judged it yet | computer |
-| **–** | Box Close | nobody has judged it yet | computer |
-| **–** | Box Open | nobody has judged it yet | computer |
 | **–** | Card Out | nobody has judged it yet | computer |
 | **–** | Catalog Open | nobody has judged it yet | computer |
 | **–** | Clipboard Open | nobody has judged it yet | computer |
 | **–** | Closing Arctic | nobody has judged it yet | computer |
 | **–** | Closing Backrooms | nobody has judged it yet | computer |
-| **–** | Closing Beach | nobody has judged it yet | computer |
 | **–** | Closing Cavern | nobody has judged it yet | computer |
-| **–** | Closing City | nobody has judged it yet | computer |
 | **–** | Closing Desert | nobody has judged it yet | computer |
 | **–** | Closing Forest | nobody has judged it yet | computer |
 | **–** | Closing Hospital | nobody has judged it yet | computer |
-| **–** | Closing Volcano | nobody has judged it yet | computer |
-| **–** | Daily Stamp | nobody has judged it yet | computer |
 | **–** | Detector Beep | nobody has judged it yet | computer |
-| **–** | Error Rip | nobody has judged it yet | computer |
-| **–** | File Close | nobody has judged it yet | computer |
 | **–** | File Open | nobody has judged it yet | computer |
-| **–** | House Tear | nobody has judged it yet | computer |
 | **–** | Index New | nobody has judged it yet | computer |
 | **–** | Key Wind | nobody has judged it yet | computer |
 | **–** | Net Throw | nobody has judged it yet | computer |
-| **–** | Padlock Open | nobody has judged it yet | computer |
-| **–** | Page Flip 1 | nobody has judged it yet | computer |
 | **–** | Page Flip 2 | nobody has judged it yet | computer |
 | **–** | Page Flip 3 | nobody has judged it yet | computer |
 | **–** | Page Flip 4 | nobody has judged it yet | computer |
@@ -865,15 +846,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Photo Print | nobody has judged it yet | computer |
 | **–** | Pin In | nobody has judged it yet | computer |
 | **–** | Pin Out | nobody has judged it yet | computer |
-| **–** | Rank Up | nobody has judged it yet | computer |
 | **–** | Scroll Paper 1 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 2 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 3 | nobody has judged it yet | computer |
-| **–** | Select All | nobody has judged it yet | computer |
 | **–** | Tab Pull 1 | nobody has judged it yet | computer |
 | **–** | Tab Pull 2 | nobody has judged it yet | computer |
 | **–** | Tab Pull 3 | nobody has judged it yet | computer |
-| **–** | Tornado Lift | nobody has judged it yet | computer |
 | **–** | Tornado Loop | nobody has judged it yet | computer |
 | **–** | Type Back | nobody has judged it yet | computer |
 | **–** | Type Key 1 | nobody has judged it yet | computer |
@@ -889,9 +867,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ui Tap 2 | nobody has judged it yet | computer |
 | **–** | Ui Tap 3 | nobody has judged it yet | computer |
 | **–** | Ui Tap 4 | nobody has judged it yet | computer |
-| **–** | Wrench Turn | nobody has judged it yet | computer |
 
-<details><summary>228 sounds that are good enough</summary>
+<details><summary>251 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -902,9 +879,11 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Closing Castle | Astra: expressive horn bend and recoil | Astra |
 | **8** | Clown Giggle | Astra: wonderfully unhinged pitch contour | Astra |
 | **8** | Contract Stamp | Astra: decisive double action | Astra |
+| **8** | Daily Stamp | Astra: delightful bounce | Astra |
 | **8** | Dinosaur Roar 2 | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Dinosaur Step 2 | Astra: grounded thud and settling texture | Astra |
 | **8** | Dragon Roar | Astra: powerful rising bellow | Astra |
+| **8** | File Close | Astra: tactile papery attack | Astra |
 | **8** | Find Epic | Astra: bright reward character | Astra |
 | **8** | Find Legendary | Astra: proud melodic cadence | Astra |
 | **8** | Frog Ribbit | Astra: amusing throaty trill | Astra |
@@ -937,15 +916,21 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Yeti Roar | Astra: imposing scale and atmospheric decay | Astra |
 | **8.1** | Alien Chatter | Astra: animated inflection and convincing final grunt | Astra |
 | **8.1** | Bats Swarm | Astra: layered wings and distinct squeaks | Astra |
+| **8.1** | Binder Close | Astra: satisfying mechanical bite | Astra |
+| **8.1** | Binder Open | Astra: convincing bright release | Astra |
+| **8.1** | Boss Angry 4 | Astra: unmistakable attitude | Astra |
+| **8.1** | Boss Mumble 8 | Astra: distinctive rolling onset | Astra |
 | **8.1** | Chest Loot | Astra: satisfying material contrast | Astra |
 | **8.1** | Closing Farm | Astra: Excellent comic urgency | Astra |
 | **8.1** | Closing Graveyard | Astra: instantly establishes location | Astra |
 | **8.1** | Closing Prison | Astra: convincing reflected tails | Astra |
+| **8.1** | Closing Volcano | Astra: excellent sweeping warning | Astra |
 | **8.1** | Devil Ring | Astra: powerful spreading ignition | Astra |
 | **8.1** | Dinosaur Crash | Astra: convincing collision sequence | Astra |
 | **8.1** | Dinosaur Scream | Astra: startling onset | Astra |
 | **8.1** | Dinosaur Snap 2 | Astra: immediate aggressive bite | Astra |
 | **8.1** | Dragon Fire | Astra: convincing creature breath | Astra |
+| **8.1** | Error Rip | Astra: crisp continuous tear | Astra |
 | **8.1** | Film Land | Astra: resonant touchdown and mechanical settling | Astra |
 | **8.1** | Film Launch | Astra: convincing combustion | Astra |
 | **8.1** | Film Seal | Astra: weighty metallic closure | Astra |
@@ -970,13 +955,19 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Zombie Spot | Astra: expressive rising howl and ragged release | Astra |
 | **8.2** | Blast | Astra: powerful ignition and receding exhaust | Astra |
 | **8.2** | Boss Angry 1 | Astra: convincing vocal aggression | Astra |
+| **8.2** | Boss Angry 2 | Astra: punchy gravelly delivery | Astra |
+| **8.2** | Boss Happy 1 | Astra: expressive upward flick | Astra |
+| **8.2** | Boss Happy 3 | Astra: instantly cheerful | Astra |
 | **8.2** | Boss Mumble 2 | Astra: believable closed-mouth resonance | Astra |
 | **8.2** | Boss Mumble 6 | Astra: economical characterful complaint | Astra |
 | **8.2** | Boss Surprised 2 | Astra: immediate comic surprise | Astra |
+| **8.2** | Box Close | Astra: convincing fibrous crunch | Astra |
+| **8.2** | Box Open | Astra: readable release and outward motion | Astra |
 | **8.2** | Card Punch | Astra: authoritative clunk and rebound | Astra |
 | **8.2** | Cat Caught | Astra: expressive nasal complaint | Astra |
 | **8.2** | Closing Candyland | Astra: charming deceleration | Astra |
 | **8.2** | Closing Circus | Astra: lively phrasing and comic punctuation | Astra |
+| **8.2** | Closing City | Astra: spacious solemn resonance | Astra |
 | **8.2** | Closing Station | Astra: Excellent hall perspective | Astra |
 | **8.2** | Clown Jingle | Astra: unsettling intervals and mechanical ticks | Astra |
 | **8.2** | Clown Pop | Astra: exuberant celebratory cascade | Astra |
@@ -987,14 +978,17 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Film Tear | Astra: elastic pitch sweep | Astra |
 | **8.2** | Gate Slam | Astra: convincing scrape, crash and chain resonance | Astra |
 | **8.2** | Gravity Off | Astra: layered descending resonance | Astra |
+| **8.2** | House Tear | Astra: layered destructive impacts | Astra |
 | **8.2** | Ice Break | Astra: distinct fracture and scatter | Astra |
 | **8.2** | Kaiju Roar | Astra: cavernous growl and distant decay | Astra |
 | **8.2** | Level Up | Astra: immediately readable melodic ascent | Astra |
 | **8.2** | Lunchbox | Astra: satisfying metallic closure | Astra |
 | **8.2** | Machine Wake | Astra: charming mechanical sequence | Astra |
+| **8.2** | Page Flip 1 | Astra: clear sweep into a light landing | Astra |
 | **8.2** | Pig Oink | Astra: distinct nasal texture and relaxed spacing | Astra |
 | **8.2** | Problem Meteor | Astra: excellent anticipation and debris | Astra |
 | **8.2** | Room Beach | Astra: convincing swells and receding foam | Astra |
+| **8.2** | Select All | Astra: lively cascading texture | Astra |
 | **8.2** | Smash Wall | Astra: convincing debris progression | Astra |
 | **8.2** | Smash Wood | Astra: convincing splintery cascade | Astra |
 | **8.2** | Spider Land | Astra: complete dramatic sequence | Astra |
@@ -1023,6 +1017,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Monkey Scream | Astra: unmistakable escalating animal calls | Astra |
 | **8.3** | Mummy Wrap | Astra: lively rhythmic wrapping | Astra |
 | **8.3** | Orb Hum | Astra: luminous harmonic shimmer | Astra |
+| **8.3** | Padlock Open | Astra: delightful bright mechanical punctuation | Astra |
 | **8.3** | Problem Splash | Astra: delightful trailing droplet | Astra |
 | **8.3** | Room Graveyard | Astra: peaceful mystery and convincing owl | Astra |
 | **8.3** | Room Mansion | Astra: excellent wind movement and mechanical detail | Astra |
@@ -1059,6 +1054,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Thing Scream | Astra: immediate comic panic | Astra |
 | **8.4** | Tomb Door Boom | Astra: enormous impact and cavernous decay | Astra |
 | **8.4** | Tornado Siren | Astra: convincing pitch climb and ominous carry | Astra |
+| **8.4** | Wrench Turn | Astra: satisfying mechanical resistance | Astra |
 | **8.5** | Bees Buzz | Astra: convincing overlapping wing pitches | Astra |
 | **8.5** | Boss Happy 4 | Astra: immediately readable enthusiasm | Astra |
 | **8.5** | Boss Mumble 1 | Astra: excellent grumpy inflection | Astra |
@@ -1083,6 +1079,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Zombie Groan | Astra: ominous descending growl | Astra |
 | **8.6** | Boss Surprised 1 | Astra: clear questioning pitch leap | Astra |
 | **8.6** | Car Pass | Astra: convincing engine pitch transition | Astra |
+| **8.6** | Closing Beach | Astra: unmistakable sequence | Astra |
 | **8.6** | Clown Step | Astra: delightful weight-to-squeak contrast | Astra |
 | **8.6** | Deeper Lift | Astra: clear arrival sequence | Astra |
 | **8.6** | Dinosaur Grunt | Astra: expressive nostrils and guttural vibration | Astra |
@@ -1092,10 +1089,13 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.6** | Monkey Chatter | Astra: instantly cheeky performance | Astra |
 | **8.6** | Ninja Hiya | Astra: spirited, decisive delivery | Astra |
 | **8.6** | Offer Chime | Astra: familiar and friendly | Astra |
+| **8.6** | Rank Up | Astra: funny office punctuation | Astra |
 | **8.6** | Surprise Beep | Astra: delightful questioning pitch jump | Astra |
 | **8.6** | Surprise Crash | Astra: substantial layered destruction | Astra |
 | **8.6** | Thing Pant | Astra: expressive exhausted final breath | Astra |
 | **8.6** | Tide Rush | Astra: powerful swell and foamy retreat | Astra |
+| **8.6** | Tornado Lift | Astra: hilarious rising release | Astra |
+| **8.7** | Boss Mumble 3 | Astra: excellent grumpy personality | Astra |
 | **8.7** | Chicken Caught | Astra: wonderfully escalating panic | Astra |
 | **8.7** | Chicken Cluck | Astra: unmistakable relaxed rhythm | Astra |
 | **8.7** | Closing Moon | Astra: clean, playful electronic sweeps | Astra |

@@ -383,14 +383,76 @@
   "words": "closing a ring binder",
   "like": "ContractStamp",
   "brief": "the index closes, the rings of a ring binder snap shut",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "9873477523ea",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 7.67,
+    "mood": 8.03,
+    "body": 7.97,
+    "shape": 8.33,
+    "clean": 8.43
+   },
+   "heard": "chunky metal latch snapping",
+   "good": "satisfying mechanical bite",
+   "improve": "add a faint sympathetic ring"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "9873477523ea",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a small metal click 92%, not like closing a ring binder"
+   ]
+  }
  },
  "BinderOpen": {
   "kind": "sound",
   "words": "opening a ring binder",
   "like": "ContractStamp",
   "brief": "the index opens, the rings of a ring binder snap open",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "d1cdfbcdb632",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.07,
+    "mood": 8.23,
+    "body": 7.83,
+    "shape": 8.2,
+    "clean": 8.17
+   },
+   "heard": "spring-loaded metal clasp releasing",
+   "good": "convincing bright release",
+   "improve": "soften the brittle metallic splash"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "d1cdfbcdb632",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like glass breaking 98%, not like opening a ring binder"
+   ]
+  }
  },
  "Blast": {
   "kind": "sound",
@@ -513,7 +575,38 @@
   "words": "an angry man grunting",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a cartoon boss who is angry, rough and falling. Many run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "f3f227534396",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.23,
+    "mood": 8.5,
+    "body": 8.13,
+    "shape": 8.13,
+    "clean": 8.1
+   },
+   "heard": "cartoon dog barking “bah”",
+   "good": "punchy gravelly delivery",
+   "improve": "exaggerate the downward pitch"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "f3f227534396",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a duck quacking 100%, not like an angry man grunting"
+   ]
+  }
  },
  "BossAngry3": {
   "kind": "sound",
@@ -527,14 +620,76 @@
   "words": "an angry man grunting",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a cartoon boss who is angry, rough and falling. Many run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "1f330006abf9",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.13,
+    "mood": 8.33,
+    "body": 7.8,
+    "shape": 8.07,
+    "clean": 7.93
+   },
+   "heard": "raspy creature snapping “nah”",
+   "good": "unmistakable attitude",
+   "improve": "smooth the scratchy ending slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "1f330006abf9",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a duck quacking 100%, not like an angry man grunting"
+   ]
+  }
  },
  "BossHappy1": {
   "kind": "sound",
   "words": "a cheerful man saying one syllable",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a cartoon boss who is pleased, brighter and rising. Many run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "44b7cdebc40d",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.13,
+    "mood": 8.53,
+    "body": 7.8,
+    "shape": 8.17,
+    "clean": 8.27
+   },
+   "heard": "cheeky cartoon “heh”",
+   "good": "expressive upward flick",
+   "improve": "retain slightly more of the boss’s gravel"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "44b7cdebc40d",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a duck quacking 100%, not like a cheerful man saying one syllable"
+   ]
+  }
  },
  "BossHappy2": {
   "kind": "sound",
@@ -579,7 +734,38 @@
   "words": "a cheerful man saying one syllable",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a cartoon boss who is pleased, brighter and rising. Many run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "371448c5d9e7",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.33,
+    "mood": 8.73,
+    "body": 7.33,
+    "shape": 8.37,
+    "clean": 8.03
+   },
+   "heard": "excited little “yeah”",
+   "good": "instantly cheerful",
+   "improve": "lower the squeaky peak for repeated playback"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "371448c5d9e7",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a duck quacking 74%, not like a cheerful man saying one syllable"
+   ]
+  }
  },
  "BossHappy4": {
   "kind": "sound",
@@ -700,7 +886,36 @@
   "words": "a man mumbling one syllable",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "028c54799a50",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 8.97,
+    "mood": 8.93,
+    "body": 8.47,
+    "shape": 8.63,
+    "clean": 8.63
+   },
+   "heard": "dismissive old man muttering “meh”",
+   "good": "excellent grumpy personality",
+   "improve": "preserve this texture across variants"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "028c54799a50",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "BossMumble4": {
   "kind": "sound",
@@ -766,7 +981,38 @@
   "words": "a man mumbling one syllable",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "9ed6c46705ec",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.13,
+    "mood": 8.27,
+    "body": 8.07,
+    "shape": 7.83,
+    "clean": 8.2
+   },
+   "heard": "gravelly questioning “ruh”",
+   "good": "distinctive rolling onset",
+   "improve": "make the ending less inquisitive"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "9ed6c46705ec",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a duck quacking 60%, not like a man mumbling one syllable"
+   ]
+  }
  },
  "BossPage": {
   "kind": "sound",
@@ -921,14 +1167,72 @@
   "words": "closing a cardboard box",
   "like": "ContractStamp",
   "brief": "the storage screen closes, the flaps of a cardboard box are pushed shut",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "689001fb4a9f",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.23,
+    "mood": 8.03,
+    "body": 8.2,
+    "shape": 8.23,
+    "clean": 8.2
+   },
+   "heard": "cardboard being folded and shoved down",
+   "good": "convincing fibrous crunch",
+   "improve": "give the final flap a clearer landing"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "689001fb4a9f",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "BoxOpen": {
   "kind": "sound",
   "words": "opening a cardboard box",
   "like": "ContractStamp",
   "brief": "the storage screen opens, the flaps of a cardboard box are pulled open",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "3903e135938b",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.1,
+    "body": 8.03,
+    "shape": 8.37,
+    "clean": 8.23
+   },
+   "heard": "box lid popping and scraping open",
+   "good": "readable release and outward motion",
+   "improve": "add a brief cardboard flex"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "3903e135938b",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "BrainrotSong": {
   "kind": "music",
@@ -1966,7 +2270,36 @@
   "brief": "the beach closes: a lifeguard blows the whistle hard, twice, and a megaphone horn honks over the waves",
   "kin": [
    "a whistle"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "b15c81d80f73",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 9.07,
+    "mood": 8.43,
+    "body": 8.07,
+    "shape": 8.67,
+    "clean": 8.57
+   },
+   "heard": "referee whistles and air horn beside surf",
+   "good": "unmistakable sequence",
+   "improve": "give horn more megaphone distortion"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "b15c81d80f73",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ClosingCandyland": {
   "kind": "sound",
@@ -2098,7 +2431,36 @@
   "brief": "a big city clock tower striking three times over distant streets",
   "kin": [
    "a bell ringing"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "dd07bcd8e2c3",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.63,
+    "mood": 8.23,
+    "body": 7.8,
+    "shape": 8.17,
+    "clean": 8.2
+   },
+   "heard": "three distant church bells",
+   "good": "spacious solemn resonance",
+   "improve": "add identifiable passing traffic and richer bell overtones"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "dd07bcd8e2c3",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ClosingDesert": {
   "kind": "sound",
@@ -2521,7 +2883,38 @@
   "brief": "the volcano closes: an evacuation siren wails over a deep rumbling mountain",
   "kin": [
    "a siren"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "b5c41aaf9fe3",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.03,
+    "body": 8.33,
+    "shape": 7.97,
+    "clean": 8.07
+   },
+   "heard": "air raid siren over explosions",
+   "good": "excellent sweeping warning",
+   "improve": "sustain geological rumbling between explosive bursts"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "b5c41aaf9fe3",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an explosion 48%, not like an evacuation siren"
+   ]
+  }
  },
  "ClownGiggle": {
   "kind": "sound",
@@ -2837,7 +3230,36 @@
   "words": "a rubber stamp",
   "like": "ContractStamp",
   "brief": "the calendar of the day is stamped, one happy springy stamp on paper with a tiny ding",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "4f9a8b0fab14",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 6.97,
+    "mood": 8.87,
+    "body": 7.13,
+    "shape": 8.57,
+    "clean": 8.6
+   },
+   "heard": "cartoon spring pop and bell",
+   "good": "delightful bounce",
+   "improve": "establish rubber stamp contact and paper compression"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "4f9a8b0fab14",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "DeeperLift": {
   "kind": "sound",
@@ -3843,14 +4265,76 @@
   "words": "ripping paper",
   "like": "ContractStamp",
   "brief": "something did not work, a short rip of paper",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "dca696901a42",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.33,
+    "mood": 7.97,
+    "body": 7.83,
+    "shape": 8.3,
+    "clean": 8.13
+   },
+   "heard": "quick strip of tape ripping",
+   "good": "crisp continuous tear",
+   "improve": "reduce the plasticky hiss"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "dca696901a42",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like slime squishing 99%, not like ripping paper"
+   ]
+  }
  },
  "FileClose": {
   "kind": "sound",
   "words": "closing a paper folder",
   "like": "ContractStamp",
   "brief": "the staff file closes, a card folder falls shut",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "444242472de4",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.87,
+    "mood": 7.93,
+    "body": 7.73,
+    "shape": 8.17,
+    "clean": 8.3
+   },
+   "heard": "stiff envelope flicked against a desk",
+   "good": "tactile papery attack",
+   "improve": "extend the folding motion before contact"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "444242472de4",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 61%, not like closing a paper folder"
+   ]
+  }
  },
  "FileOpen": {
   "kind": "sound",
@@ -5096,7 +5580,38 @@
   "brief": "a building is ripped apart by a tornado, beams crack and the roof tears off",
   "kin": [
    "wood breaking"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "b90b5159cd38",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.23,
+    "mood": 8.07,
+    "body": 8.53,
+    "shape": 8.27,
+    "clean": 7.7
+   },
+   "heard": "collapsing wooden structure in heavy wind",
+   "good": "layered destructive impacts",
+   "improve": "distinguish roof peeling upward from falling debris"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "b90b5159cd38",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 98%, not like a wooden house being ripped apart"
+   ]
+  }
  },
  "IceBreak": {
   "kind": "sound",
@@ -6521,7 +7036,38 @@
   "words": "a small padlock opening",
   "like": "ContractStamp",
   "brief": "an item is unlocked, a tiny brass padlock springs open",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "5f24e238ddc0",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.47,
+    "body": 7.97,
+    "shape": 8.5,
+    "clean": 8.47
+   },
+   "heard": "tiny metal catch popping free",
+   "good": "delightful bright mechanical punctuation",
+   "improve": "let the brass resonance linger slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "5f24e238ddc0",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a small metal click 100%, not like a small padlock opening"
+   ]
+  }
  },
  "PadlockShut": {
   "kind": "sound",
@@ -6566,7 +7112,36 @@
   "words": "turning a page",
   "like": "ContractStamp",
   "brief": "one page of a ring binder is turned",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "d2d6d98ab6ed",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.27,
+    "mood": 8.03,
+    "body": 7.9,
+    "shape": 8.33,
+    "clean": 8.23
+   },
+   "heard": "crisp page flicking over",
+   "good": "clear sweep into a light landing",
+   "improve": "add subtle friction around the rings"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "d2d6d98ab6ed",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "PageFlip2": {
   "kind": "sound",
@@ -7423,7 +7998,36 @@
   "words": "a brass fanfare",
   "like": "FindEpic",
   "brief": "a promotion to a new rank, a proud and slightly silly office fanfare",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "4f16c1eead81",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 8.9,
+    "mood": 9.17,
+    "body": 8.07,
+    "shape": 8.83,
+    "clean": 8.1
+   },
+   "heard": "brass victory jingle with typewriter clicks",
+   "good": "funny office punctuation",
+   "improve": "soften synthetic brass and enrich room resonance"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "4f16c1eead81",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "Return": {
   "kind": "music",
@@ -8549,7 +9153,38 @@
   "words": "riffling through a stack of cards",
   "like": "ContractStamp",
   "brief": "everything is marked at once, a quick riffle through index cards",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "7a1916c9ce86",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.57,
+    "mood": 8.43,
+    "body": 8.13,
+    "shape": 8.13,
+    "clean": 7.8
+   },
+   "heard": "stack of cards rapidly shuffled",
+   "good": "lively cascading texture",
+   "improve": "separate individual flicks slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "7a1916c9ce86",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 100%, not like riffling through a stack of cards"
+   ]
+  }
  },
  "SharkBurst": {
   "kind": "sound",
@@ -10788,7 +11423,38 @@
   "brief": "a tornado sucks somebody up, suction and a spiralling whoosh that rises, comic",
   "kin": [
    "a whoosh"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "ac183b0d3230",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 9.13,
+    "body": 7.8,
+    "shape": 8.97,
+    "clean": 8.33
+   },
+   "heard": "cartoon suction vortex ending in a squeal",
+   "good": "hilarious rising release",
+   "improve": "deepen initial suction and emphasize rotation"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "ac183b0d3230",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 96%, not like a person being sucked up by wind"
+   ]
+  }
  },
  "TornadoLoop": {
   "kind": "loop",
@@ -11423,7 +12089,36 @@
   "brief": "a wrench tightens a big bolt, a ratchet and a metal creak",
   "kin": [
    "a small metal click"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "25c2af972039",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 8.03,
+    "body": 8.3,
+    "shape": 8.5,
+    "clean": 8.33
+   },
+   "heard": "socket wrench ratcheting into a heavy clunk",
+   "good": "satisfying mechanical resistance",
+   "improve": "extend strained metal creak slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "25c2af972039",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "YetiRoar": {
   "kind": "sound",
