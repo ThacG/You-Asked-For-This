@@ -1,0 +1,715 @@
+{
+ "models": {
+  "SunkenShip": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "hero",
+   "most": 20000,
+   "turn": 50,
+   "over": 3.2,
+   "box": [
+    0.02686,
+    0.00868,
+    0.20752,
+    0.28212
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.5
+     },
+     "faults": [
+      "stands straight and has a blunter bow than drawn, because of the solid parts"
+     ],
+     "stamp": "5f25ff34ed18"
+    }
+   ]
+  },
+  "ShipStern": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 40,
+   "over": 2.7,
+   "box": [
+    0.22705,
+    0.01042,
+    0.40039,
+    0.28212
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "straight walls instead of a round broken hull"
+     ],
+     "stamp": "295b378101b1"
+    }
+   ]
+  },
+  "SeaDome": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 22,
+   "over": 2.2,
+   "box": [
+    0.42969,
+    0.01302,
+    0.64941,
+    0.27951
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "squarer than drawn, without the tunnel at its side"
+     ],
+     "stamp": "0095b2ab5838"
+    }
+   ]
+  },
+  "DivingBell": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "box": [
+    0.67871,
+    0.0,
+    0.77637,
+    0.27604
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "only two links of the chain"
+     ],
+     "stamp": "b4e5b16a339e"
+    }
+   ]
+  },
+  "DiverLamp": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "small",
+   "most": 800,
+   "turn": -50,
+   "box": [
+    0.03906,
+    0.74219,
+    0.13184,
+    0.98524
+   ],
+   "over": 0.8,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "few sides on the round parts"
+     ],
+     "stamp": "5bf67a4c5fa7"
+    }
+   ]
+  },
+  "TreasureCrate": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "small",
+   "most": 800,
+   "turn": 35,
+   "box": [
+    0.81787,
+    0.55122,
+    0.97412,
+    0.73785
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "few rivets"
+     ],
+     "stamp": "08a9fa8f8888"
+    }
+   ]
+  },
+  "Anchor": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 15,
+   "box": [
+    0.60059,
+    0.5191,
+    0.78125,
+    0.74653
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the flukes are plain points"
+     ],
+     "stamp": "f07b999b6f66"
+    }
+   ]
+  },
+  "TempleGate": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 15,
+   "box": [
+    0.77393,
+    0.28212,
+    0.99121,
+    0.52344
+   ],
+   "over": 0.9,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "no steps, and the broken columns at the sides are left out"
+     ],
+     "stamp": "97f1b0784caf"
+    }
+   ]
+  },
+  "TempleColumn": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 20,
+   "box": [
+    0.04395,
+    0.5191,
+    0.11719,
+    0.73785
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "slimmer than drawn, without the scrolls"
+     ],
+     "stamp": "e3947d5dd0d4"
+    }
+   ]
+  },
+  "KelpBlock": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 15,
+   "box": [
+    0.83008,
+    0.00434,
+    0.97412,
+    0.27778
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "coarser waves than drawn"
+     ],
+     "stamp": "c10df33c15c7"
+    }
+   ]
+  },
+  "CoralFan": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 10,
+   "box": [
+    0.01465,
+    0.29514,
+    0.16113,
+    0.51042
+   ],
+   "over": 0.8,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "few sides and small branches"
+     ],
+     "stamp": "064cfd498581"
+    }
+   ]
+  },
+  "CoralTubes": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 10,
+   "box": [
+    0.19287,
+    0.31076,
+    0.33203,
+    0.51042
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "few sides on the tubes"
+     ],
+     "stamp": "754e65c6bd4d"
+    }
+   ]
+  },
+  "CoralArch": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 20,
+   "box": [
+    0.35645,
+    0.29514,
+    0.57373,
+    0.51215
+   ],
+   "over": 0.9,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "moss with straight edges"
+     ],
+     "stamp": "dc958185a2e3"
+    }
+   ]
+  },
+  "GiantClam": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 155,
+   "box": [
+    0.59082,
+    0.30816,
+    0.74951,
+    0.51042
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the back of the shell is open beside the hinge"
+     ],
+     "stamp": "ca74ea19e286"
+    }
+   ]
+  },
+  "Lid": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 155,
+   "hangs": true,
+   "box": [
+    0.59082,
+    0.30816,
+    0.74951,
+    0.51042
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "flat shading on the ribs"
+     ],
+     "stamp": "f92414fc67f2"
+    }
+   ]
+  },
+  "BubbleVent": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 15,
+   "box": [
+    0.17334,
+    0.57726,
+    0.32715,
+    0.74479
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "lower than drawn, and the corals are large"
+     ],
+     "stamp": "b90e7f2055da"
+    }
+   ]
+  },
+  "SeaRock": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 15,
+   "box": [
+    0.16846,
+    0.78559,
+    0.32959,
+    0.97396
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "barnacles are simpler than drawn"
+     ],
+     "stamp": "e85e479d7d4e"
+    }
+   ]
+  },
+  "ReefShelf": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 20,
+   "box": [
+    0.34912,
+    0.76823,
+    0.54932,
+    0.97656
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "no corals on the top, because people walk there"
+     ],
+     "stamp": "26c19aa7f000"
+    }
+   ]
+  },
+  "WhaleBones": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 35,
+   "box": [
+    0.35645,
+    0.52517,
+    0.57861,
+    0.74479
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "four pairs of ribs instead of seven"
+     ],
+     "stamp": "4c27826bcd86"
+    }
+   ]
+  },
+  "SeaTurtle": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 125,
+   "swims": true,
+   "box": [
+    0.57373,
+    0.78993,
+    0.74219,
+    0.96788
+   ],
+   "over": 1.2,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the head is simpler than drawn"
+     ],
+     "stamp": "b10234c81755"
+    }
+   ]
+  },
+  "FlipperL": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "normal",
+   "most": 400,
+   "turn": 125,
+   "hangs": true,
+   "box": [
+    0.57373,
+    0.78993,
+    0.74219,
+    0.96788
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "few sides at the tip"
+     ],
+     "stamp": "cb7af89e0ce3"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "few sides at the tip"
+     ],
+     "stamp": "1630e03813d4"
+    }
+   ]
+  },
+  "FlipperR": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "normal",
+   "most": 400,
+   "turn": 125,
+   "hangs": true,
+   "box": [
+    0.57373,
+    0.78993,
+    0.74219,
+    0.96788
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "few sides at the tip"
+     ],
+     "stamp": "74dd22d602c4"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "few sides at the tip"
+     ],
+     "stamp": "e00c3555b949"
+    }
+   ]
+  },
+  "FindWhale": {
+   "picture": "Concept_Underwater_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -50,
+   "along": true,
+   "box": [
+    0.76172,
+    0.75521,
+    0.99854,
+    0.97656
+   ],
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "calmer colours and fewer barnacles than drawn"
+     ],
+     "stamp": "afa0972bf178"
+    }
+   ]
+  }
+ }
+}

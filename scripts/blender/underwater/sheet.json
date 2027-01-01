@@ -1,0 +1,278 @@
+{
+ "picture": "Concept_Underwater_Models1.png",
+ "pixels": {
+  "Concept_Underwater_Models1.png": [
+   2048,
+   1152
+  ]
+ },
+ "models": {
+  "SunkenShip": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    55,
+    10,
+    425,
+    325
+   ],
+   "turn": 50,
+   "over": 3.2
+  },
+  "ShipStern": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    465,
+    12,
+    820,
+    325
+   ],
+   "turn": 40,
+   "over": 2.7
+  },
+  "SeaDome": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    880,
+    15,
+    1330,
+    322
+   ],
+   "turn": 22,
+   "over": 2.2
+  },
+  "DivingBell": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1390,
+    0,
+    1590,
+    318
+   ],
+   "turn": 0
+  },
+  "KelpBlock": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    1700,
+    5,
+    1995,
+    320
+   ],
+   "turn": 15
+  },
+  "CoralFan": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    30,
+    340,
+    330,
+    588
+   ],
+   "turn": 10,
+   "over": 0.8
+  },
+  "CoralTubes": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    395,
+    358,
+    680,
+    588
+   ],
+   "turn": 10
+  },
+  "CoralArch": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    730,
+    340,
+    1175,
+    590
+   ],
+   "turn": 20,
+   "over": 0.9
+  },
+  "GiantClam": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1210,
+    355,
+    1535,
+    588
+   ],
+   "turn": 155
+  },
+  "Lid": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    1210,
+    355,
+    1535,
+    588
+   ],
+   "turn": 155,
+   "hangs": true
+  },
+  "TempleGate": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    1585,
+    325,
+    2030,
+    603
+   ],
+   "turn": 15,
+   "over": 0.9
+  },
+  "TempleColumn": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    90,
+    598,
+    240,
+    850
+   ],
+   "turn": 20
+  },
+  "BubbleVent": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    355,
+    665,
+    670,
+    858
+   ],
+   "turn": 15
+  },
+  "WhaleBones": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    730,
+    605,
+    1185,
+    858
+   ],
+   "turn": 35
+  },
+  "Anchor": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    1230,
+    598,
+    1600,
+    860
+   ],
+   "turn": 15
+  },
+  "TreasureCrate": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1675,
+    635,
+    1995,
+    850
+   ],
+   "turn": 35
+  },
+  "DiverLamp": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    80,
+    855,
+    270,
+    1135
+   ],
+   "turn": -50,
+   "over": 0.8
+  },
+  "SeaRock": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    345,
+    905,
+    675,
+    1122
+   ],
+   "turn": 15
+  },
+  "ReefShelf": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    715,
+    885,
+    1125,
+    1125
+   ],
+   "turn": 20
+  },
+  "SeaTurtle": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1175,
+    910,
+    1520,
+    1115
+   ],
+   "turn": 125,
+   "swims": true,
+   "over": 1.2
+  },
+  "FlipperL": {
+   "class": "normal",
+   "most": 400,
+   "px": [
+    1175,
+    910,
+    1520,
+    1115
+   ],
+   "turn": 125,
+   "hangs": true
+  },
+  "FlipperR": {
+   "class": "normal",
+   "most": 400,
+   "px": [
+    1175,
+    910,
+    1520,
+    1115
+   ],
+   "turn": 125,
+   "hangs": true
+  },
+  "FindWhale": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    1560,
+    870,
+    2045,
+    1125
+   ],
+   "turn": -50,
+   "along": true,
+   "hangs": true
+  }
+ }
+}
