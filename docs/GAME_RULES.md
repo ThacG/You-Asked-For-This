@@ -84,6 +84,17 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 
 **Failing** costs what this contract brought. What was aboard when its doors opened stays with its owners, what the crew had earned is shared out, and everybody gets at least 10, or more from deeper levels.
 
+**The excuse** (built, not online yet): once in a run a failed contract does not end it at once. The boss wants to know why, and the crew fills in WE FAILED BECAUSE OF ___ AND ___, up to three words in each blank, in 20 seconds. Two of them write one half each without seeing the other, somebody alone writes both, and when a writer leaves, their half goes to somebody else. Then his stamps fall, and four of five are enough:
+
+| Stamp | When |
+| --- | --- |
+| Both blanks | There is something in both, and not the same twice |
+| It fits | Something in it has to do with this contract: its thing, place, monster, problem or task, or what really happened |
+| It is new | Nobody aboard had it among their last 20. Small words and the order do not make it new |
+| Funny, very funny | An AI gives 0, 1 or 2 points and knows nothing else. No answer within 3 seconds counts as 1. The same excuse always gets the same points. Orders to the AI get 0 |
+
+Accepted, the crew votes as after any contract and keeps what is aboard. Only the pay of that contract is gone. Refused, the run ends as described above. There is no form for the contract of the day. What was typed goes through Roblox's text filter first and never into the word lists.
+
 **After a run**, passed or failed, everybody chooses: another run on the spot with whoever wants to go on, or the lobby. Each run is saved and paid before the next one begins. Whoever says nothing for 60 seconds goes to the lobby.
 
 **Leaving:** whoever drops out may come back as long as somebody of the crew is still in the run. When the last one leaves, the run is over at once. It counts as failed, there is no way back and no second try.
@@ -326,6 +337,7 @@ The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares 
 
 | Rule | File |
 | --- | --- |
+| The excuse | [Excuse.luau](../src/run/shared/Excuse.luau), [ExcuseService.luau](../src/run/server/Services/ExcuseService.luau) |
 | Difficulty of every word | [Difficulty.luau](../src/run/shared/Difficulty.luau) |
 | Traps | [Traps.luau](../src/run/shared/Traps.luau), [TrapPlan.luau](../src/run/server/TrapPlan.luau) |
 | What a hard thing does to its job | [Toughness.luau](../src/run/shared/Toughness.luau) |

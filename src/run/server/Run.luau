@@ -1,16 +1,17 @@
 --!strict
 -- Pure rules for one run: who is aboard, votes, depth and how it ends. The caller supplies the clock.
 -- Boarding -> Write -> Reveal -> Travel -> Contract -> Vote -> Write ... -> Ended
+-- Once a run a contract that failed leads to Excuse, and from there to Vote or Ended.
 -- Items live in Ledger and the job itself in Contract. Nothing here knows about Roblox.
 local Run = {}
 
-export type Phase = "Boarding" | "Write" | "Reveal" | "Travel" | "Contract" | "Vote" | "Ended"
+export type Phase = "Boarding" | "Write" | "Reveal" | "Travel" | "Contract" | "Excuse" | "Vote" | "Ended"
 export type Outcome = "Returned" | "Failed" | "Closed"
 export type Mate = { id: any, seat: number, here: boolean }
 export type Sheet = { depth: number, pay: number, [string]: any }
 -- Who fills which blank, and the job that comes out of the words. Both come from the caller.
 export type Desk = { share: (crew: { any }, turn: number) -> { [string]: any }, compose: (seed: number, depth: number, crew: number, words: { [string]: any }) -> Sheet, daily: ((day: number, crew: number) -> Sheet)? }
-export type Saved = { id: string, capsule: string, crew: { any }, depth: number, damage: number, done: number, pot: number, seed: number, resume: Phase, sheet: Sheet?, status: string, missed: boolean?, daily: number? } -- daily: the day of a contract of the day, see Daily
+export type Saved = { id: string, capsule: string, crew: { any }, depth: number, damage: number, done: number, pot: number, seed: number, resume: Phase, sheet: Sheet?, status: string, missed: boolean?, daily: number?, excused: number? } -- daily: the day of a contract of the day, see Daily. excused: see Run
 export type Run = {
 	rules: any,
 	desk: Desk,
@@ -35,6 +36,8 @@ export type Run = {
 	shown: boolean, -- more than half skipped: the whole contract is on the table at once
 	outcome: Outcome?,
 	missed: boolean,
+	excused: number?, -- the depth whose contract they wrote an excuse for. There is one in a run.
+	failed: string?, -- how that contract ended
 	daily: number?, -- the contract of this day: nothing to write, one contract, and home
 	notes: { [string]: any }, -- what the Extras remember for the length of a run. Saved with it, never shown
 }
@@ -48,7 +51,7 @@ local function build(rules: any, desk: Desk, saved: Saved, now: number, wait: nu
 		rules = rules, desk = desk, id = saved.id, capsule = saved.capsule, crew = crew,
 		depth = saved.depth, damage = saved.damage, done = saved.done, pot = saved.pot, seed = saved.seed,
 		phase = "Boarding", resume = saved.resume, endsAt = now + wait, settleAt = nil, votes = {},
-		asks = {}, words = {}, sent = {}, sheet = saved.sheet, loaded = false, shown = false, outcome = nil, missed = false, daily = saved.daily, notes = (saved :: any).notes or {},
+		asks = {}, words = {}, sent = {}, sheet = saved.sheet, loaded = false, shown = false, outcome = nil, missed = false, excused = saved.excused, failed = nil, daily = saved.daily, notes = (saved :: any).notes or {},
 	}
 end
 
@@ -80,12 +83,12 @@ function Run.save(run: Run): Saved
 	local resume = run.phase
 	if resume == "Boarding" then
 		resume = run.resume
-	elseif resume == "Contract" or resume == "Reveal" then
+	elseif resume == "Contract" or resume == "Reveal" or resume == "Excuse" then
 		resume = "Travel"
 	end
 	return {
 		id = run.id, capsule = run.capsule, crew = crew, depth = run.depth, damage = run.damage, done = run.done, pot = run.pot,
-		seed = run.seed, resume = resume, sheet = plain(run.sheet), status = run.outcome or "Running", missed = run.missed or nil, daily = run.daily,
+		seed = run.seed, resume = resume, sheet = plain(run.sheet), status = run.outcome or "Running", missed = run.missed or nil, excused = run.excused, daily = run.daily,
 		notes = if next(run.notes) then table.clone(run.notes) else nil,
 	} :: any
 end
@@ -178,7 +181,7 @@ function Run.leave(run: Run, id: any, now: number, coming: boolean?): boolean
 		hurry(run, now)
 		return false
 	end
-	if not coming then
+	if not coming or run.phase == "Excuse" then -- that contract is lost, so nobody gets to play it again
 		finish(run, "Failed")
 		return true
 	end
@@ -251,6 +254,12 @@ function Run.count(run: Run, choice: any): number
 	return n
 end
 
+-- A failed contract ends the run.
+local function lost(run: Run, result: string)
+	run.missed = result == "missed"
+	finish(run, if run.missed then "Returned" else "Failed")
+end
+
 -- The map for the next contract is ready, and so is the crew. After a wait there is a moment before the doors open.
 function Run.ready(run: Run, now: number?)
 	run.loaded = true
@@ -262,7 +271,8 @@ end
 -- result: "won", "missed" (doors shut before the job was done) or "wiped". forced: the clock ran out. After the last two the run is over.
 -- Only what this contract brought is lost then: what was aboard when its doors opened and the pot stay the crew's (Thac, 1 January 2027).
 -- share: how much of the pay is left, after teammates were left behind.
-function Run.settleContract(run: Run, result: string, forced: boolean, now: number, share: number?): boolean
+-- excuse: this crew may write one when it failed. Only the first time in a run, and then nothing is decided yet.
+function Run.settleContract(run: Run, result: string, forced: boolean, now: number, share: number?, excuse: boolean?): boolean
 	if run.phase ~= "Contract" then
 		return false
 	end
@@ -275,11 +285,23 @@ function Run.settleContract(run: Run, result: string, forced: boolean, now: numb
 		else
 			enter(run, "Vote", run.rules.VoteTime, now)
 		end
-	elseif result == "missed" then
-		run.missed = true
-		finish(run, "Returned")
+	elseif excuse and not run.excused and not run.daily then
+		run.excused, run.failed = run.depth, result
+		enter(run, "Excuse", run.rules.ExcuseMost, now)
 	else
-		finish(run, "Failed")
+		lost(run, result)
+	end
+	return true
+end
+
+-- The boss has read it. Accepted: they choose as after any contract, and only the pay of this one is missing.
+function Run.excuse(run: Run, accepted: boolean, now: number): boolean
+	if run.phase ~= "Excuse" then
+		return false
+	elseif accepted then
+		enter(run, "Vote", run.rules.VoteTime, now)
+	else
+		lost(run, run.failed :: string)
 	end
 	return true
 end
@@ -298,6 +320,7 @@ function Run.paper(run: Run, now: number)
 end
 
 -- Call often. Returns what just happened: "write", "reveal", "travel", "open", "vote", "returned" or "failed".
+-- During Excuse the caller has the clock. What stands here is only for a boss who never answers.
 function Run.tick(run: Run, now: number): string?
 	local due = math.min(run.endsAt or math.huge, run.settleAt or math.huge)
 	if run.phase == "Write" and not written(run) then
@@ -343,6 +366,9 @@ function Run.tick(run: Run, now: number): string?
 		local lines = #((run.sheet :: Sheet).lines or {})
 		enter(run, "Reveal", run.rules.RevealStep * lines + run.rules.RevealRest, now)
 		return "reveal"
+	elseif run.phase == "Excuse" then
+		Run.excuse(run, false, now)
+		return if run.outcome == "Returned" then "returned" else "failed"
 	elseif run.phase == "Reveal" then
 		enter(run, "Travel", if run.depth == 1 then run.rules.FirstTravel else run.rules.TravelTime, now)
 		return "travel"

@@ -125,6 +125,7 @@ RunText.Phases = {
 	Reveal = "THE CONTRACT",
 	Travel = "ON THE WAY",
 	Contract = "ON THE JOB",
+	Excuse = "EXPLAIN YOURSELF",
 	Vote = "END THE RUN OR GO DEEPER?",
 	Ended = "RUN OVER",
 }
@@ -628,6 +629,7 @@ RunText.Notices = {
 	BonusPaid = { "BONUS PAID", "Head office liked the extra loot.", "good" },
 	NotDone = { "NOT YET", "Finish the objective first.", "info" },
 	Late = { "WELCOME BACK", "Your seat and locker are where you left them.", "good" },
+	ExcuseCensored = { "HEAD OFFICE SAID NO", "Some of your words are not on the form.", "info" },
 	Censored = { "HEAD OFFICE SAID NO", "Your word was not printed. The dice picked one.", "info" },
 	SaveFailed = { "PAY IS LATE", "It is safe and arrives in the lobby.", "warn" },
 } :: { [string]: { string } }

@@ -554,7 +554,7 @@ local function theatre(studio: boolean): any
 		return item
 	end
 	local KINDS = { Part = { "BasePart", "PVInstance" }, Seat = { "BasePart", "PVInstance" }, TrussPart = { "BasePart", "PVInstance" }, Model = { "PVInstance" }, PointLight = { "Light" }, SurfaceLight = { "Light" } } :: { [string]: { string } }
-	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$", "^Destroying$", "^Pressed$", "^Released$", "^MouseButton1", "^MouseLeave$", "^Activated$", "^Input%u%l+ed$", "^InputBegan$", "FocusReleased$" }
+	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$", "^Destroying$", "^Pressed$", "^Released$", "^MouseButton1", "^MouseLeave$", "^Activated$", "^Input%u%l+ed$", "^InputBegan$", "FocusReleased$", "^FocusLost$", "^TextBoxFocused$" }
 	local methods, meta = {}, {}
 	local function raw(item: any): any
 		return rawget(item, "_")
@@ -591,7 +591,7 @@ local function theatre(studio: boolean): any
 		if name == "CFrame" then
 			own.values.Position = value.Position
 		end
-		if name == "Parent" and value then
+		if name == "Parent" and value and raw(value) then -- the script of a module is no thing in here
 			table.insert(raw(value).children, item)
 		elseif name == "Health" and before and before ~= value then
 			item.HealthChanged:Fire(value)
@@ -859,6 +859,15 @@ local function theatre(studio: boolean): any
 		assert(not here.down.Names, "HTTP 429 (Too Many Requests)")
 		return here.accounts[string.lower(name)] or error("Players:GetUserIdFromNameAsync() failed: Unknown user")
 	end
+	function methods:CaptureFocus() end
+	function methods:ReleaseFocus() end
+	function methods:GetFocusedTextBox(): any
+		return nil
+	end
+	function methods:GenerateTextAsync(ask: any): any -- here.think: what the AI answers. It may wait with here.wait
+		return { GeneratedText = here.think(ask.UserPrompt) }
+	end
+	here.wait = clock.wait
 	here.scripts = { Common = node("src/common/server"), FindFirstChild = function(all: any, name: string)
 		return rawget(all, name)
 	end }
@@ -1086,6 +1095,12 @@ later("progression", function(test) -- levels, index, numbers, awards and the co
 	return test(node(RUN), node("src/common"))
 end)
 later("reel", function(test) -- short films as data, with made-up ones
+	return test(theatre)
+end)
+later("excuse", function(test) -- the excuse after a failed contract: the rules, and the service with an AI that answers, waits or talks nonsense
+	return test(theatre, node(RUN), node(SERVER))
+end)
+later("excuse-client", function(test)
 	return test(theatre)
 end)
 later("extras", function(test) -- optional modules: with pretend ones, and without any

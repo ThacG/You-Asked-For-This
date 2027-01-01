@@ -242,6 +242,14 @@ function Blanks.sized(word: string): (string, string?)
 	return alone, Blanks.Sizes[string.lower(alone)]
 end
 
+-- Every gap as an ordinary space.
+function Blanks.spaced(text: string): string
+	for _, gap in GAPS do
+		text = string.gsub(text, gap, " ")
+	end
+	return text
+end
+
 -- One word: the first one, whatever else was typed or pasted. "gravity is low" becomes "gravity". Only a monster may have its size in
 -- front of it. The space after the size stays, or nobody could type the second word.
 function Blanks.clean(text: any, blank: string?): string
@@ -254,9 +262,7 @@ function Blanks.clean(text: any, blank: string?): string
 	if type(text) ~= "string" or #text > 400 or not utf8.len(text) then
 		return ""
 	end
-	for _, gap in GAPS do
-		text = string.gsub(text, gap, " ")
-	end
+	text = Blanks.spaced(text)
 	text = string.gsub(string.gsub(text, "['’`]", ""), "^[%s%p%d%c]+", "")
 	text = string.gsub(text, "^(%a)[%-_%.](%a)", "%1%2") -- T-Rex is one word
 	local word = string.match(text, "^[^%s%p%d%c]+") or ""

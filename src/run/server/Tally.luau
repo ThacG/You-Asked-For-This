@@ -226,9 +226,25 @@ export type Look = { x: number, y: number, z: number, inside: boolean, air: bool
 local tracks: { [string]: Look } = {}
 local cameIn: { [string]: number } = {} -- when each of them last came back in, in looks since the doors opened
 local looked, anybody = 0, false -- anybody: somebody has gone out
+local atDoors: { [string]: number } = {} -- what the whole crew had counted by then
+
+local function together(): { [string]: number }
+	local sum = {}
+	for _, one in state.people do
+		for name, value in one.n do
+			sum[name] = (sum[name] or 0) + value
+		end
+	end
+	return sum
+end
 
 function Tally.doors() -- they open for a new contract
-	tracks, cameIn, looked, anybody = {}, {}, 0, false
+	tracks, cameIn, looked, anybody, atDoors = {}, {}, 0, false, together()
+end
+
+-- How much the whole crew has counted of something in this contract.
+function Tally.since(what: string): number
+	return (together()[what] or 0) - (atDoors[what] or 0)
 end
 
 local JUMP, NEAR, FAR = 40, 30, 90 -- studs: a larger step is a teleport. Colleagues closer than NEAR are company, further than FAR is alone.
