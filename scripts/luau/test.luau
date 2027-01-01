@@ -1103,6 +1103,12 @@ end)
 later("excuse-client", function(test)
 	return test(theatre)
 end)
+later("reviews", function(test) -- what the target thinks of the crew: wishes, stars, lines, and the service on the pretend server
+	return test(theatre, node(RUN), node(SERVER), node("src/common"))
+end)
+later("reviews-client", function(test)
+	return test(theatre)
+end)
 later("extras", function(test) -- optional modules: with pretend ones, and without any
 	return test(theatre, node(RUN), node(SERVER), node("src/common"))
 end)

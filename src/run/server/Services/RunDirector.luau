@@ -15,6 +15,7 @@ local Perks = require(ServerScriptService.Common.Perks)
 local Blanks = require(ReplicatedStorage.Run.Blanks)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
+local CareService = require(script.Parent.CareService)
 local CarryService = require(script.Parent.CarryService)
 local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local ContractService = require(script.Parent.ContractService)
@@ -510,10 +511,12 @@ local function close(result: string)
 		end
 	end)
 	Run.settleContract(current, result, forced, clock(), CarryService.Share(left) + bonus, #crew() > 0 and not (current.sheet :: any).extra)
+	local tip = if result == "won" then Guard.run("Review", CareService.Close, current.sheet, current.pot - before, crew()) or 0 else 0
 	if result ~= "wiped" then
 		current.pot = math.max(before, current.pot - (Guard.run("Bill", ContractService.Bill) or 0)) -- the minibar is paid out of this pay, never out of older savings
 		current.pot += Guard.run("Settle", Depth.Settle, current.pot - before) or 0
 	end
+	current.pot += tip -- last, so that it is a share of the pay alone
 	if result == "won" and bonus > 0 then
 		for _, player in crew() do
 			StateService.Tell(player, "BonusPaid")

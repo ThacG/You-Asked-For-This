@@ -99,6 +99,22 @@ Accepted, the crew votes as after any contract and keeps what is aboard. Only th
 
 **Leaving:** whoever drops out may come back as long as somebody of the crew is still in the run. When the last one leaves, the run is over at once. It counts as failed, there is no way back and no second try.
 
+**The review** (built, not online yet): once a contract is won, whatever was brought home rates the crew with one to five stars. No AI, the server counts what really happened to it.
+
+| | Stars |
+| --- | --- |
+| Begins with | 3 |
+| Brought home without being dropped once | +1 |
+| Its own wish fulfilled | +1 |
+| Dropped or thrown three times or more | -1 |
+| Hit by a monster, a trap or a colleague while carried | -1 |
+
+- Put down gently, standing still, is not dropped. What wriggles free or hurts somebody by itself is its own fault. The potato likes being thrown.
+- **Every target has one wish,** and no two have the same: the cat wants somebody to sneak with it, the ice cream no jumping, the piano no needless stairs. Nobody says so before, but it grumbles or cheers on the way, three times at most. Once a wish is found out, its card in the index tells it for good.
+- **The tip** is 0, 0, 5, 10 or 20% of the pay for one to five stars. There is never a fine.
+- With nothing to carry, the customer writes the review, by time left, damage and noise. An escort rates like something that is carried.
+- It stands over the vote, the tip on the receipt, and the last one on the end screen. The profile shows the average.
+
 ## Floors and time
 
 A map can have more than one floor, upwards or downwards. How many is decided for every new place by what makes sense for the real one.
@@ -338,6 +354,7 @@ The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares 
 | Rule | File |
 | --- | --- |
 | The excuse | [Excuse.luau](../src/run/shared/Excuse.luau), [ExcuseService.luau](../src/run/server/Services/ExcuseService.luau) |
+| The review | [Wishes.luau](../src/run/shared/Wishes.luau), [Care.luau](../src/run/server/Care.luau), [Reviews.luau](../src/run/shared/Reviews.luau), [CareService.luau](../src/run/server/Services/CareService.luau) |
 | Difficulty of every word | [Difficulty.luau](../src/run/shared/Difficulty.luau) |
 | Traps | [Traps.luau](../src/run/shared/Traps.luau), [TrapPlan.luau](../src/run/server/TrapPlan.luau) |
 | What a hard thing does to its job | [Toughness.luau](../src/run/shared/Toughness.luau) |

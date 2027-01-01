@@ -738,7 +738,8 @@ local function drawEnding(phase: string)
 	local color = if result.kind == "Returned" or result.kind == "Closed" then GREEN else INK_RED
 	local short = select(2, words[1]:gsub(" ", "")) == 1 -- two words get a line each and fill the stamp
 	endTitle.Text, endTitle.TextColor3, stampLine.Color = if short then (words[1]:gsub(" ", "\n")) else words[1], color, color
-	endLine.Text = words[2]
+	local review = if result.kind == "Returned" then State.list("Review") else nil -- only of a last contract that was won
+	endLine.Text = if review then `{review.stars} of 5 stars from {string.lower(review.by)}: "{review.own}"` else words[2]
 	endPay[1].Text, endPay[2].Text, endPay[3].Text = RunText.money(pay.own), RunText.money(pay.share), RunText.money(pay.total)
 	local choice = State.list("After")
 	local mine = choice and choice.picks[tostring(Players.LocalPlayer.UserId)]

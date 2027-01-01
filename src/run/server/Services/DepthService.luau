@@ -15,10 +15,14 @@ local Capsule = require(script.Parent.CapsuleService)
 local Body = require(script.Parent.Parent.Body)
 local DepthMap = require(script.Parent.Parent.DepthMap)
 local Access = require(script.Parent.Parent.DepthAccess)
+local CareService = require(script.Parent.CareService)
 local Depth = {}
 local ctx: any
 Depth.Locked = Lock.Locked
-Depth.Hurt = Jobs.Hurt
+function Depth.Hurt(player: Player)
+	Jobs.Hurt(player)
+	CareService.Hurt(player)
+end
 Depth.Use = Tools.Use
 Depth.Blocked = Nerve.Blocked
 

@@ -167,17 +167,19 @@ function Tally.close(crew: { number }, items: { any }?, seed: number?): { [strin
 	for _, who in crew do
 		local one = person(who)
 		local n, index = {}, {} :: { [string]: { number } }
-		local clock = {}
+		local clock, wishes = {}, {}
 		for name, value in one.n do
 			local day = string.match(name, "^Day(%d+)$")
 			if day then
 				clock[day] = math.floor(value)
+			elseif string.sub(name, 1, 4) == "Wish" then
+				wishes["C" .. string.sub(name, 5)] = true
 			else
 				n[name] = math.floor(value + 0.5)
 			end
 		end
 		for entry, count in one.open do
-			index[entry] = { count, 0 }
+			index[entry] = { count, if wishes[entry] then 1 else 0 } -- a thing to catch has no price, so 1 says that its wish was found
 		end
 		out[id(who)] = { n = n, xp = one.xp, won = one.won, lost = one.lost, places = table.clone(one.places), index = index, home = 0, clock = clock }
 	end

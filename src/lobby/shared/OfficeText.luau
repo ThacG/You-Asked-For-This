@@ -205,6 +205,7 @@ OfficeText.Index = {
 	Worth = "VALUE",
 	Chance = "CHANCE",
 	Prize = "PRIZE",
+	Wish = "It has a wish. Nobody has found it out yet.",
 	Count = { I = "FOUND", T = "FOUND", M = "FOUND", B = "MET", C = "DONE", O = "DONE", P = "SURVIVED", F = "SEEN" },
 	How = {
 		I = "Bring it home to find out.", T = "Bring it home to find out.", M = "Bring home something odd like this.", B = "Meet it on a contract.",

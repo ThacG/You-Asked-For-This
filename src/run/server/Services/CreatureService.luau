@@ -988,7 +988,11 @@ function CreatureService.Feed()
 end
 
 -- A noise somewhere in the shop. Every creature in earshot hears it.
+CreatureService.Ear = nil :: ((number, Vector3) -> ())? -- whoever counts noises, see CareService
 function CreatureService.Noise(kind: string, position: Vector3, loud: number, by: any?)
+	if CreatureService.Ear then
+		CreatureService.Ear(loud, position)
+	end
 	if CreatureService.Alert and not (scene and scene.moon and scene.moon.hush(toMap(position))) then
 		CreatureService.Alert(loud)
 	end
