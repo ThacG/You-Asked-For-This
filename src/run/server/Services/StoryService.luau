@@ -143,18 +143,20 @@ end
 
 -- The next run on this server: the chapter after one that was finished, or the same one again. The last one starts over.
 function StoryService.Next(state: Story.State): any
+	for _, player in Players:GetPlayers() do
+		player:SetAttribute("NewToWear", nil)
+	end
 	if not state.won then
 		return { n = state.n, k = state.k }
 	end
 	return { n = if Chapters.get(state.n + 1) then state.n + 1 else state.n, k = 0 }
 end
 
--- What there is to wear for it is theirs. Told once, after it was saved.
+-- What there is to wear for it is theirs. It stands on the pay slip once, after it was saved.
 function StoryService.Dress(player: Player, state: Story.State)
 	local chapter = Chapters.get(state.n)
 	if chapter and state.won and not state.again[tostring(player.UserId)] and (Perks.profile(player).owned[chapter.wear] or 0) > 0 then
-		local row = chapter.goods[chapter.wear]
-		Notes.send(player, { kind = "Paper", title = RunText.Story.Wear, text = RunText.Story.WearText:format(row.name), seconds = 8, beside = true })
+		player:SetAttribute("NewToWear", chapter.goods[chapter.wear].name)
 	end
 end
 
