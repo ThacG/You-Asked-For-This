@@ -131,6 +131,14 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 	local todayTick = Kit.piece(today.base, "Scrap", 84, -10, 32, 32, CUT.Red, 6, 2, 2)
 	Kit.text(todayTick.face, "✓", 0, 0, 32, 32, 24, CUT.White, CENTER, Kit.PLAIN)
 
+	-- In the story the same note says which chapter. Only those they have opened take turns
+	local part = Kit.press(form, "", 706, 150, 106, 118, CUT.Sun, CUT.Ink, 15, act.pickChapter, nil, 3)
+	part.key.Name = "Chapter"
+	local partNumber = Kit.text(part.face, "", 4, 8, 98, 22, 16, CUT.Teal, CENTER, Kit.BOLD)
+	local partTitle = Kit.text(part.face, "", 6, 32, 94, 60, 18, CUT.Ink, CENTER, Kit.COMIC)
+	partTitle.TextWrapped, partTitle.TextTruncate = true, Enum.TextTruncate.None
+	local partState = Kit.text(part.face, "", 4, 94, 98, 20, 15, CUT.Red, CENTER, Kit.BOLD)
+
 	-- The waiting crew ------------------------------------------------------------------------------------------
 	local W, H = 640, 172
 	local STRIP_HOME = UDim2.new(0.5, 0, 1, -8)
@@ -248,12 +256,17 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 			key.tick.base.Visible = on
 		end
 		rule.Text = (PartyText.Access :: any)[model.access].line
-		local mode = Modes.find(model.mode, game:GetService("RunService"):IsStudio()) or Modes.Endless
+		local mode = Modes.find(model.mode, true) or Modes.Endless
 		modeName.Text, line.Text = mode.name:upper(), mode.line
-		local preview = mode.unfinished and mode.id ~= "Monster"
-		create.set(not preview and model.max >= mode.from, if preview then PartyText.Preview elseif model.max < mode.from then "NEEDS TWO" else "CREATE PARTY")
+		local tale, chapter = mode.id == "Story", model.chapter
+		local preview = tale and not chapter
+		create.set(not preview and model.max >= mode.from, if preview then PartyText.Loading elseif model.max < mode.from then "NEEDS TWO" else "CREATE PARTY")
 		today.set(true, nil, if model.daily then CUT.Lilac else PALE)
 		todayTick.base.Visible = model.daily
+		today.base.Visible, part.base.Visible = not tale, tale
+		partNumber.Text = if chapter then PartyText.Chapter:format(chapter.n) else ""
+		partTitle.Text = if chapter then chapter.title else PartyText.Loading
+		partState.Text = if not chapter then "" elseif chapter.going then PartyText.Going elseif chapter.done then "✓" else ""
 	end
 
 	local function drawParty(model: Ui.Model)
@@ -264,7 +277,7 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 		capsule.Text = model.roomName
 		stubTitle.Text, stubClock.Text = words.title, if moving then words.line else PartyText.clock(model.seconds)
 		stubClock.TextSize = if moving then 27 else 40
-		chip.Text = if model.daily then PartyText.DailyChip elseif model.mode == "Monster" then "MONSTER" elseif model.mode == "Quick" then "QUICK" else (PartyText.Access :: any)[model.access].title
+		chip.Text = if model.daily then PartyText.DailyChip elseif model.mode == "Monster" then "MONSTER" elseif model.mode == "Quick" then "QUICK" elseif model.mode == "Story" then "STORY" else (PartyText.Access :: any)[model.access].title
 		count.Text = `{#model.members} OF {model.max}`
 		for k, place in seats do
 			local member = model.members[k]
@@ -320,7 +333,7 @@ end
 -- To look at it without a server: PartyView.example(gui, "form"), "daily", "party", "guest", "moving", "invite" or "notice". people are real user IDs.
 function PartyView.example(gui: ScreenGui, which: string?, people: { number }?): Ui.View
 	local none = function() end
-	local view = PartyView.new(gui, { pickMax = none, pickAccess = none, pickDaily = none, pickMode = none, create = none, start = none, leave = none, invite = none } :: any)
+	local view = PartyView.new(gui, { pickMax = none, pickAccess = none, pickDaily = none, pickMode = none, pickChapter = none, create = none, start = none, leave = none, invite = none } :: any)
 	local ids, names = people or { 1, 2, 3 }, { "Mint", "Pickle", "AVeryLongDisplayName", "Waffle" }
 	local kind = which or "form"
 	local members = {}

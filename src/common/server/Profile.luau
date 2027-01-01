@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Awards = require(ReplicatedStorage.Common.Awards)
 local Bank = require(script.Parent.Bank)
+local Chapters = require(script.Parent.Chapters)
 local Daily = require(ReplicatedStorage.Common.Daily)
 local Index = require(ReplicatedStorage.Common.Index)
 local Levels = require(ReplicatedStorage.Common.Levels)
@@ -198,6 +199,21 @@ local function spend(now: Shop.Profile, state: TimeCard.State, visit: string, da
 end
 
 -- One finished run on the way up. Only called for a run that is not in the receipts.
+-- What there is to wear for every chapter of the story they finished. owed: only ask. Returns whether anything was missing. Also later, for
+-- somebody whose run was settled by a server that did not know the chapters.
+local function wardrobe(now: Shop.Profile, owed: boolean?): boolean
+	local progress, any = Chapters.clean((now :: any).story), false
+	for number, chapter in if next(progress.done) then Chapters.list() else {} do
+		if Chapters.done(progress, number) > 0 and (now.owned[chapter.wear] or 0) == 0 and Rows.good(chapter.wear) then
+			any = true
+			if not owed then
+				now.owned[chapter.wear] = 1
+			end
+		end
+	end
+	return any
+end
+
 local function career(now: Shop.Profile, one: any, runId: string)
 	local stats = now.stats
 	for what, count in if type(one.n) == "table" then one.n else {} do
@@ -245,6 +261,10 @@ local function career(now: Shop.Profile, one: any, runId: string)
 			xp += reward.xp
 		end
 	end
+	if type(one.story) == "table" then
+		(now :: any).story = Chapters.take(Chapters.clean((now :: any).story), one.story)
+		wardrobe(now)
+	end
 	climb(now, xp)
 	learn(now, if type(one.index) == "table" then one.index else {}, false)
 	if type(one.clock) == "table" then
@@ -287,11 +307,12 @@ function Profile.welcome(userId: number, stash: { Bank.Kept }, known: Shop.Profi
 	for id in seen do
 		any = any or known.index[id] == nil
 	end
-	if not any then
+	if not any and not wardrobe(known, true) then
 		return known
 	end
 	return change(userId, function(now)
 		local new, missing = wake(now), {}
+		new = wardrobe(now) or new
 		for id, row in seen do
 			missing[id] = if now.index[id] then nil else row
 		end

@@ -8,9 +8,11 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local Chapters = require(game:GetService("ServerScriptService").Common.Chapters)
 local Extras = require(game:GetService("ServerScriptService").Common.Extras)
 local Invites = require(script.Parent.Parent.Invites)
 local Party = require(script.Parent.Parent.Party)
+local Perks = require(game:GetService("ServerScriptService").Common.Perks)
 local ReturnService = require(script.Parent.ReturnService)
 local RoomConfig = require(ReplicatedStorage.Lobby.RoomConfig)
 local Settings = require(ReplicatedStorage.Common.Settings)
@@ -22,7 +24,7 @@ type Room = { id: number, deck: BasePart, capsule: PVInstance, value: Configurat
 local RoomService = {}
 local rooms: { Room } = {}
 local folder: Folder
-local request: RemoteEvent, notice: RemoteEvent, cards: RemoteEvent
+local request: RemoteEvent, notice: RemoteEvent, cards: RemoteEvent, shelf: RemoteEvent
 local book = Invites.new()
 local EDGE = 1 -- studs a member may lean over the edge before counting as outside
 local WALL = 1 -- how thick the invisible walls are
@@ -146,6 +148,14 @@ local function stepOff(room: Room, player: Player)
 	character:PivotTo(CFrame.lookAlong(floor + Vector3.yAxis * 3.2, -out.Unit))
 end
 
+-- Where this player may begin a chapter of the story, or nothing: see Chapters. wanted: what their screen asked for.
+local function chapter(player: Player, wanted: any): { n: number, k: number }?
+	if not Chapters.ready(RunService:IsStudio()) then
+		return nil
+	end
+	return Chapters.start(Chapters.clean((Perks.profile(player) :: any).story), wanted)
+end
+
 local function launch(room: Room)
 	room.freeAt = workspace:GetServerTimeNow() + RoomConfig.LaunchTime
 	local effects = ReplicatedStorage:FindFirstChild("FlareVFX")
@@ -161,7 +171,9 @@ local function launch(room: Room)
 	room.flying = true
 	Extras.call("Lobby", "Launch", room.capsule, table.clone(room.party.members))
 	task.spawn(function()
-		TravelService.Send(table.clone(room.party.members), room.id, room.party.daily, room.party.mode)
+		local party = room.party -- whoever is the host now: with a new one it is a chapter that they have opened
+		local story = if party.mode == "Story" then chapter(party.host, party.story) else nil
+		TravelService.Send(table.clone(party.members), room.id, party.daily, if party.mode == "Story" and not story then "Endless" else party.mode, story)
 		room.flying = false
 	end)
 end
@@ -445,7 +457,7 @@ local function allowed(player: Player): boolean
 	return true
 end
 
-local function onRequest(player: Player, action: any, max: any, access: any, daily: any, mode: any)
+local function onRequest(player: Player, action: any, max: any, access: any, daily: any, mode: any, wanted: any)
 	if not allowed(player) then
 		return
 	end
@@ -464,7 +476,8 @@ local function onRequest(player: Player, action: any, max: any, access: any, dai
 	end
 	local party, now = room.party, workspace:GetServerTimeNow()
 	if action == "Create" then
-		Party.create(party, player, max, access, now, daily, mode, game:GetService("RunService"):IsStudio())
+		local story = if mode == "Story" then chapter(player, wanted) else nil
+		Party.create(party, player, max, access, now, daily, mode, RunService:IsStudio(), if story then story.n else nil)
 	elseif action == "Invite" and type(max) == "number" then
 		local guest = Players:GetPlayerByUserId(max)
 		if not guest or guest == player then
@@ -489,6 +502,9 @@ function RoomService.Init()
 	request, notice, cards = Instance.new("RemoteEvent"), Instance.new("RemoteEvent"), Instance.new("RemoteEvent")
 	request.Name, notice.Name, cards.Name = "Request", "Notice", "Invite"
 	request.Parent, notice.Parent, cards.Parent = folder, folder, folder
+	shelf = Instance.new("RemoteEvent") -- the chapters somebody has opened, only to them and only when they ask
+	shelf.Name, shelf.Parent = "Chapters", folder
+	folder:SetAttribute("Story", Chapters.ready(RunService:IsStudio()) or nil)
 	for id in RoomConfig.Names do
 		local deck, capsule = find(id, "BoardingDeck"), find(id, "Capsule")
 		if deck and deck:IsA("BasePart") and capsule and capsule:IsA("PVInstance") then
@@ -508,6 +524,12 @@ end
 
 function RoomService.Start()
 	request.OnServerEvent:Connect(onRequest)
+	shelf.OnServerEvent:Connect(function(player: Player)
+		if Chapters.ready(RunService:IsStudio()) and allowed(player) then
+			local progress = Chapters.clean((Perks.profile(player) :: any).story)
+			shelf:FireClient(player, Chapters.shelf(progress), Chapters.newest(progress))
+		end
+	end)
 	cards.OnServerEvent:Connect(function(player: Player, action: any, id: any, yes: any)
 		if action == "Answer" and allowed(player) then
 			answer(player, id, yes)

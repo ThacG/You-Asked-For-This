@@ -14,7 +14,7 @@ Modes.Quick = { id = "Quick", name = "Quick shift", line = "Vote for one short c
 Modes.List = { Modes.Endless, Modes.Quick,
 	{ id = "Monster", name = "Monster shift", line = "Take turns as the monster.", from = 2, to = 4,
 		form = false, small = false, deeper = false, unfinished = true },
-	{ id = "Story", name = "Story", line = "Follow the story.", from = 1, to = 4,
+	{ id = "Story", name = "Story", line = "Play one chapter after the other.", from = 1, to = 4, -- only where there are chapters, see common/server/Chapters
 		form = false, small = false, deeper = false, unfinished = true },
 } :: { Mode }
 

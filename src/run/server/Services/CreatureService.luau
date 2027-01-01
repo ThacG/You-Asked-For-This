@@ -833,13 +833,15 @@ end
 CreatureService.Peace, CreatureService.Greedy = 0, false
 CreatureService.Hush = nil :: (() -> boolean)? -- is somebody keeping it quiet?
 
--- Copies of the target that run off on their own.
-function CreatureService.Fake(count: number): { Model }
+-- Copies of the target that run off on their own. x, z: from there, instead of from where it is.
+function CreatureService.Fake(count: number, x: number?, z: number?): { Model }
 	local list = {}
 	if scene then
 		local old = scene.prey
+		local near = if x and z then Grid.nearest(old.world.floor, x, z) else nil
+		local from = if near then Grid.at(old.world.floor, near) else old.mind
 		for _ = 1, count do
-			local mind = old.brain.new(old.mind.x, old.mind.z, math.random(1, 1e6), old.mind.nature)
+			local mind = old.brain.new(from.x, from.z, math.random(1, 1e6), old.mind.nature)
 			mind.tough = old.mind.tough
 			mind.yaw, mind.known, mind.mode, mind.since, mind.fledAt = old.mind.yaw, table.clone(old.mind.known), "Startle", scene.now, scene.now
 			local fake = hatch(old.name, old.brain, mind, table.clone(old.world), old.tall, scene.map, old.scale)
@@ -885,6 +887,19 @@ end
 -- How many copies of the target run about.
 function CreatureService.Doubles(): number
 	return if scene then #scene.fakes else 0
+end
+
+-- Where the target and all its copies are, while nobody holds it.
+function CreatureService.Flock(): { { x: number, z: number } }
+	local list = {}
+	for _, fake in if scene then scene.fakes else {} do
+		table.insert(list, { x = fake.mind.x, z = fake.mind.z })
+	end
+	local x, z = CreatureService.Loose()
+	if x and z and not (scene :: Scene).prey.mind.lockedAway then
+		table.insert(list, { x = x, z = z })
+	end
+	return list
 end
 
 -- Takes away every copy that this says yes to.

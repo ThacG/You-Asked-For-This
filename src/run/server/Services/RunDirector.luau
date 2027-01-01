@@ -42,6 +42,7 @@ local RackService = require(script.Parent.RackService)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local ProblemService = require(script.Parent.ProblemService)
 local StateService = require(script.Parent.StateService)
+local StoryService = require(script.Parent.StoryService)
 local StorageService = require(script.Parent.StorageService)
 local Tally = require(script.Parent.Parent.Tally)
 local TravelService = require(script.Parent.TravelService)
@@ -87,6 +88,7 @@ if game:GetService("RunService"):IsStudio() then
 	local Levels = require(ReplicatedStorage.Common.Levels)
 	desk.monster = { compose = compose, xp = function(sheet: any) return Levels.contract(sheet.hard, 1, true) end }
 end
+desk.story = { checks = StoryService.Checks, sheet = StoryService.Sheet }
 function desk.quick(seed: number, count: number)
 	return Quick.roll(compose, seed, count)
 end
@@ -111,10 +113,26 @@ local function crew(onJob: boolean?): { Player }
 	return list
 end
 
--- A contract of the Extras in which nothing has to be done: no clock, nobody loses anything, and everybody may leave at any time.
+-- A contract without a clock, in which nobody loses anything: one of the Extras where nothing has to be done, or a chapter of the story.
 local function free(): boolean
 	local sheet = run and run.sheet :: any
-	return sheet ~= nil and sheet.extra ~= nil and sheet.extra.free == true
+	return sheet ~= nil and sheet.extra ~= nil and (sheet.extra.free == true or sheet.extra.lasting == true)
+end
+
+-- A chapter of the story pays for the time it took. pay: gives somebody that much more.
+local function chapterPay(current: Run.Run, career: { [string]: any }, pay: (number, number) -> ())
+	local state = current.story
+	for _, mate in if state then current.crew else {} do
+		local key = tostring(mate.id)
+		if (state :: any).here[key] then
+			local wages, xp, told = StoryService.Wages(state :: any, mate.id)
+			pay(mate.id, wages)
+			if career[key] then
+				career[key].xp += xp
+				career[key].story = told
+			end
+		end
+	end
 end
 
 local function save(status: string, waitUntil: number?)
@@ -129,9 +147,13 @@ local function save(status: string, waitUntil: number?)
 	for id, entry in Ledger.bank(Ledger.load(RunConfig, safe), everyone, current.pot) do
 		ifCrashed[tostring(id)], crashGoods[tostring(id)] = math.max(entry.total, RunConfig.consolation(current.depth)), entry.goods
 	end
+	local crashed = Tally.close(everyone, safe)
+	chapterPay(current, crashed, function(id, wages)
+		ifCrashed[tostring(id)] = (ifCrashed[tostring(id)] or 0) + wages
+	end)
 	local record: Records.Record = {
 		run = Run.save(current), items = safe, status = status, at = now, waitUntil = waitUntil, server = home, ifCrashed = ifCrashed, crashGoods = crashGoods,
-		tally = Tally.save(), crashCareer = Tally.close(everyone, safe),
+		tally = Tally.save(), crashCareer = crashed,
 	}
 	writes += 1
 	task.spawn(function()
@@ -167,6 +189,15 @@ local function down(player: Player)
 	Tally.add(player, "Down", if ContractService.IsOpen() then 1 else 0)
 	local seen = ContractService.LastSeen(player.UserId)
 	Guard.run("CarryDown", CarryService.PutDown, player)
+	if run and run.story and ContractService.IsOpen() then -- nobody is carried here: a few seconds later they stand at the last checkpoint
+		StateService.Tell(player, "DownStory")
+		local rest, all = StoryService.Rest(player)
+		downUntil[player] = clock() + rest
+		for other, at in if all then downUntil else {} do -- that was the last one, so they all get up together
+			downUntil[other] = math.min(at, clock() + rest)
+		end
+		return
+	end
 	if ContractService.IsOpen() then
 		if seen and not seen.inside and not free() then
 			Guard.run("Lose", StorageService.Lose, player.UserId, seen.at)
@@ -211,7 +242,9 @@ local function wake(player: Player)
 	humanoid.BreakJointsOnDeath = false -- teammates may have to carry the body
 	humanoid.Died:Once(function()
 		Guard.run("Down", down, player)
-		if run and run.shift and ContractService.IsOpen() then
+		if run and run.story then
+			return
+		elseif run and run.shift and ContractService.IsOpen() then
 			downUntil[player] = clock() + Shift.Down
 			run.shift.down[tostring(player.UserId)] = downUntil[player]
 		elseif downUntil[player] and ContractService.IsOpen() then -- the alarm clock and the wake-up call from the shop
@@ -223,7 +256,9 @@ local function wake(player: Player)
 		end
 	end)
 	ContractService.Prepare(player)
-	sit(player)
+	if not (run and run.story and ContractService.IsOpen() and StoryService.Land(player)) then
+		sit(player)
+	end
 	StorageService.Refresh(player)
 end
 
@@ -261,6 +296,7 @@ function RunDirector.Arrive(player: Player)
 	end
 	local late = current.phase ~= "Boarding"
 	Run.arrive(current, player.UserId, clock())
+	StoryService.Join(player)
 	if current.shift and current.phase == "Contract" then
 		Driver.park(player)
 		local at = current.shift.down[tostring(player.UserId)]
@@ -435,6 +471,12 @@ function finish()
 			if career[key] then career[key].xp += math.round(current.shift.xp[key] or 0) end
 		end
 	end
+	chapterPay(current, career, function(id, wages)
+		local entry = pay[id] or { own = 0, share = 0, total = 0, goods = {} } -- also for whoever had to go before the end
+		entry.share += wages
+		entry.total += wages
+		pay[id] = entry :: any
+	end)
 	local totals, goods, shown = {}, {}, {}
 	for id, entry in pay do
 		totals[tostring(id)], goods[tostring(id)] = entry.total, entry.goods
@@ -462,6 +504,9 @@ function finish()
 				Perks.update(player, profile, coins)
 				Watcher.money(player, entry.total, Perks.view(player).cash, "Gameplay", "RunPay")
 				Perks.tell(player) -- levels, new entries and awards for the result screen
+				if current.story then
+					StoryService.Dress(player, current.story)
+				end
 			end
 		end)
 	end
@@ -471,7 +516,7 @@ function finish()
 	for id, one in career do
 		awards[id] = one.awards
 	end
-	StateService.SetTable("Ending", { kind = kind, pay = shown, depth = current.depth, done = current.done, awards = awards, daily = current.daily })
+	StateService.SetTable("Ending", { kind = kind, pay = shown, depth = current.depth, done = current.done, awards = awards, daily = current.daily, chapter = if current.story then StoryService.Result(current.story) else nil })
 	StorageService.Use(ledger)
 end
 
@@ -592,7 +637,9 @@ local function close(result: string)
 			end
 		end)
 	end
-	Extras.call("Run", "Close", result, current, crew())
+	if not current.story then
+		Extras.call("Run", "Close", result, current, crew())
+	end
 	if current.phase == "Vote" then
 		saveHere()
 	elseif current.phase == "Ended" then
@@ -602,7 +649,8 @@ end
 
 -- Builds the map. The crew sits in a shut capsule until it stands, so this never gives up. It is always the place the crew asked for:
 -- first exactly as planned, then laid out anew, and from the fourth try on without the extras (problems, company, special task, side jobs).
-local function build(sheet: any)
+-- Only a chapter of the story has no other map than its own. False when that cannot be built.
+local function build(sheet: any): boolean
 	local try = 0
 	local books = {}
 	for _, player in crew() do
@@ -612,10 +660,13 @@ local function build(sheet: any)
 	repeat
 		try += 1
 		if try > 1 then
-			sheet.seed += 1009
+			if sheet.story and try > 4 then
+				return false
+			end
+			sheet.seed += if sheet.story then 0 else 1009
 			task.wait(math.min(try / 10, 2)) -- a new slice of time, in case the server was too slow
 		end
-		if try > 3 then
+		if try > 3 and not sheet.story then
 			sheet.twists, sheet.company, sheet.task, sheet.bare = {}, {}, "Catch", true
 			sheet.spec = table.clone(sheet.spec)
 			if sheet.extra then -- whatever the Extras wanted does not work here, so it becomes an ordinary contract
@@ -630,6 +681,7 @@ local function build(sheet: any)
 			return true
 		end)
 	until built
+	return true
 end
 
 -- Where everybody is and how they are, for the numbers in their profiles.
@@ -671,13 +723,28 @@ local function step()
 			holdUntil = now + RunConfig.LoadWait
 		end
 	elseif event == "travel" then
-		if Extras.call("Run", "Phase", "leaving", current) == true then -- they show something on the way, and may move current.endsAt. The contract's clock starts later
+		if current.story then
+			local length = StoryService.Ride(current.story, function() -- as soon as everybody has seen it
+				if current.phase == "Travel" then
+					current.endsAt = math.min(current.endsAt or math.huge, clock() + 1)
+				end
+			end)
+			if length > 0 then
+				current.endsAt = now + length + 1
+			end
+			publish()
+			task.wait(0.1)
+		elseif Extras.call("Run", "Phase", "leaving", current) == true then -- they show something on the way, and may move current.endsAt. The contract's clock starts later
 			publish()
 			task.wait(0.1) -- it has to be out before the map takes all of the server's time
 		end
 		Guard.wait("Save", saveHere)
 		Driver.bind(current.shift)
-		build(current.sheet)
+		if not build(current.sheet) then -- nobody did anything wrong, and it goes on from the same checkpoint another time
+			Run.close(current)
+			finish()
+			return
+		end
 		if current.depth == 1 and not current.mode.ballot and not current.shift then
 			holdUntil = now + RunConfig.LoadWait
 		else
@@ -707,7 +774,7 @@ local function step()
 	elseif event == "returned" or event == "failed" then
 		finish()
 	end
-	if event then
+	if event and not current.story then
 		Extras.call("Run", "Phase", event, current)
 	end
 	if holdUntil then
@@ -882,7 +949,7 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 		-- What fills both arms first, then what the screen shows in the hand, small things for the task, and a borrowed tool last.
 		StorageService.Select(player, first) -- the screen may be a moment ahead
 		local tool = player:GetAttribute("KitSlot") ~= nil and player:GetAttribute("Slot") == player:GetAttribute("KitSlot")
-		local done = CarryService.PutDown(player) or (player:GetAttribute("Carrying") ~= nil and ContractService.PutDown(player, true)) or (not tool and StorageService.Drop(player, first))
+		local done = StoryService.PutDown(player) or CarryService.PutDown(player) or (player:GetAttribute("Carrying") ~= nil and ContractService.PutDown(player, true)) or (not tool and StorageService.Drop(player, first))
 		if not done and not ContractService.PutDown(player, true) then
 			RackService.PutDown(player)
 		end
@@ -956,14 +1023,14 @@ local function resume(id: string): boolean
 		return false
 	end
 	local saved = record.run
-	local new = if saved.fresh then Run.new(RunConfig, desk, id, saved.capsule, saved.crew, saved.seed, clock(), if Daily.open(saved.daily, clock()) then saved.daily else nil, saved.mode) else Run.load(RunConfig, desk, saved, clock())
+	local new = if saved.fresh then Run.new(RunConfig, desk, id, saved.capsule, saved.crew, saved.seed, clock(), if Daily.open(saved.daily, clock()) then saved.daily else nil, saved.mode, (saved :: any).story) else Run.load(RunConfig, desk, saved, clock())
 	board(new, record.items, record.tally)
 	save("Running")
 	return true
 end
 
 -- Studio has no lobby in front of this place, so whoever is here gets a ticket.
--- Workspace attributes for testing: DevCrew (players to wait for), DevCapsule, DevSeed, DevMode.
+-- Workspace attributes for testing: DevCrew (players to wait for), DevCapsule, DevSeed, DevMode. With DevMode Story: DevChapter and DevCheckpoint.
 local function practice()
 	local minimum = if workspace:GetAttribute("DevMode") == "Monster" then 2 else 1
 	while #Players:GetPlayers() < math.max(minimum, workspace:GetAttribute("DevCrew") or 1) do
@@ -975,7 +1042,7 @@ local function practice()
 	end
 	local seed = workspace:GetAttribute("DevSeed") or os.time() % 100000
 	local id = `practice-{seed}-{math.floor(clock())}`
-	Records.open(id, workspace:GetAttribute("DevCapsule") or "Stapler", ids, seed, clock(), if workspace:GetAttribute("DevDaily") then Daily.day(clock()) else nil, nil, workspace:GetAttribute("DevMode"))
+	Records.open(id, workspace:GetAttribute("DevCapsule") or "Stapler", ids, seed, clock(), if workspace:GetAttribute("DevDaily") then Daily.day(clock()) else nil, nil, workspace:GetAttribute("DevMode"), if workspace:GetAttribute("DevMode") == "Story" then { n = workspace:GetAttribute("DevChapter") or 1, k = workspace:GetAttribute("DevCheckpoint") or 0 } else nil)
 	resume(id)
 end
 
@@ -1054,7 +1121,7 @@ local function onward(last: Run.Run)
 	local ok, problem = pcall(function()
 		local seed = math.random(1, 99999)
 		if last.mode.ballot and seed == last.notes.ballotSeed then seed += 1 end
-		Records.open(id, last.capsule, crew_, seed, clock(), daily, home, last.mode.id)
+		Records.open(id, last.capsule, crew_, seed, clock(), daily, home, last.mode.id, if last.story then StoryService.Next(last.story) else nil)
 		if home ~= "" then
 			Records.follow(home, id)
 		end
@@ -1103,6 +1170,13 @@ function RunDirector.Start()
 	end, function()
 		return run
 	end, allowed)
+	StoryService.Bind(function()
+		return run
+	end)
+	StoryService.Saved = function() -- a server that stops now goes on from here
+		safe = StorageService.Snapshot()
+		save("Running")
+	end
 	Perks.start("Run")
 	Underfoot.Start()
 	StateService.Request.OnServerEvent:Connect(onRequest)

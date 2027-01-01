@@ -20,12 +20,13 @@ export type Model = {
 	isHost: boolean,
 	max: number,
 	access: string,
+	chapter: { n: number, title: string, done: boolean, going: boolean }?, -- the one of the story that is picked
 	mode: string?, daily: boolean, -- the contract of the day instead of their own words
 	members: { Member },
 	guests: { Guest }, -- players in this server who are not in this party
 	seconds: number,
 }
-export type Actions = { pickMax: (number) -> (), pickAccess: (string) -> (), pickDaily: () -> (), pickMode: () -> (), create: () -> (), start: () -> (), leave: () -> (), invite: (number) -> () }
+export type Actions = { pickMax: (number) -> (), pickAccess: (string) -> (), pickDaily: () -> (), pickMode: () -> (), pickChapter: () -> (), create: () -> (), start: () -> (), leave: () -> (), invite: (number) -> () }
 export type View = { render: (Model) -> (), notice: (string, string, string) -> (), focus: () -> GuiObject? }
 
 function Ui.make(class: string, props: { [string]: any }, parent: Instance?): any
