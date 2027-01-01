@@ -255,7 +255,7 @@ end
 for id in load(`{SERVER}/Open/Lands.luau`).List do
 	local land = load(field).of(id)
 	local prefix = if id == "Desert" then "open-" else "open-" .. string.lower(id) .. "-"
-	for _, name in { "Zombie", "Dragon", "Snake", "Bees", "Ninja", "Yeti", "Goose", "Octopus", "Frog", "Grandma", "Crocodile", "Santa", "Rat" } do
+	for _, name in { "Zombie", "Dragon", "Snake", "Bees", "Ninja", "Yeti", "Goose", "Octopus", "Frog", "Grandma", "Crocodile", "Santa", "Rat", "Baby", "Elephant", "Troll", "GiantCrab", "Bat", "Nutcracker", "Noob" } do
 		for tail, part in { [""] = "usual", ["-endless"] = "endless" } do
 			SUITES[`{prefix}hunter-{string.lower(name)}{tail}`] = function()
 				return load("tests/hunters.luau")(land, creatures, load(`{SERVER}/Smash.luau`), name, part)
@@ -293,7 +293,7 @@ for _, part in { "solo, careful", "two, careful", "four, careful", "brave", "rag
 	end
 end
 
-for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot", "Slime", "Skeleton", "Vampire", "Alien", "Werewolf", "Mummy", "Witch", "Pirate", "Ninja", "Dragon", "Bear", "Gorilla", "Snake", "Bees", "Wizard", "Devil", "Yeti", "Doppelganger", "Brainrot", "Goose", "Snowman", "Octopus", "Frog", "Grandma", "Crocodile", "Santa", "Rat" } do
+for _, name in { "Zombie", "Ghost", "Statue", "Clown", "Spider", "Shark", "Robot", "Slime", "Skeleton", "Vampire", "Alien", "Werewolf", "Mummy", "Witch", "Pirate", "Ninja", "Dragon", "Bear", "Gorilla", "Snake", "Bees", "Wizard", "Devil", "Yeti", "Doppelganger", "Brainrot", "Goose", "Snowman", "Octopus", "Frog", "Grandma", "Crocodile", "Santa", "Rat", "Baby", "Elephant", "Troll", "GiantCrab", "Bat", "Nutcracker", "Noob" } do
 	for where, map in { [""] = layout, ["maze-"] = maze } do
 		SUITES[`{where}hunter-{string.lower(name)}`] = function()
 			return load("tests/hunters.luau")(load(map), creatures, load(`{SERVER}/Smash.luau`), name)
@@ -365,6 +365,16 @@ SUITES.wave6 = function() -- the crocodile, Santa and the rats, and the four thi
 		Blanks = load(`{RUN}/Blanks.luau`), RunText = load(`{RUN}/RunText.luau`), Fit = load(`{RUN}/Fit.luau`), Contract = load("src/shared/Contract.lua"),
 		Toys = load(`{SERVER}/Toys.luau`), Tricks = load(`{RUN}/Tricks.luau`), Problems = load(`{RUN}/Problems.luau`),
 	})
+end
+
+for _, group in { "monsters", "targets", "problems" } do -- the baby to the noob, the trophy to the robot dog, the snow to the meeting
+	SUITES[`wave7-{group}`] = function()
+		return load(`tests/wave7-{group}.luau`)(load(maze), creatures, {
+			Blanks = load(`{RUN}/Blanks.luau`), RunText = load(`{RUN}/RunText.luau`), Fit = load(`{RUN}/Fit.luau`), Contract = load("src/shared/Contract.lua"),
+			Toys = load(`{SERVER}/Toys.luau`), Tricks = load(`{RUN}/Tricks.luau`), Problems = load(`{RUN}/Problems.luau`),
+			Tales = load(`{SERVER}/Tales.luau`), Bothers = load(`{RUN}/Bothers.luau`), Quiz = load(`{RUN}/Quiz.luau`), Unfinished = load(`{RUN}/Unfinished.luau`),
+		})
+	end
 end
 
 SUITES.bonds = function() -- the friendship ribbon and tag
@@ -1066,6 +1076,15 @@ SUITES["wave4-server"] = function() -- laces and the tornado, with pretend time
 end
 SUITES.halls = function() -- the five tall halls, and the mansion's rule on the pretend server
 	return load("tests/halls.luau")(load(maze), load(`{RUN}/Halls.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Backrooms/Gadgets.luau`), 40, theatre)
+end
+SUITES["wave7-tales"] = function() -- the trophy to the robot dog on the pretend server
+	return load("tests/wave7-tales.luau")(theatre, load(maze))
+end
+SUITES["wave7-visitors"] = function() -- what the seven monsters do to people and their things on the pretend server
+	return load("tests/wave7-visitors.luau")(theatre, load(maze))
+end
+SUITES["wave7-bothers"] = function() -- snow, loudspeaker, quiz and meeting on the pretend server
+	return load("tests/wave7-bothers.luau")(theatre, load(maze))
 end
 SUITES["wave6-server"] = function() -- the lucky block, umbrella and crown and the three problems, with pretend time
 	return load("tests/wave6-server.luau")(theatre)

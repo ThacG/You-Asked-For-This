@@ -61,6 +61,13 @@ Jobs.Snacks = {
 	Crocodile = "Rubber duck",
 	Santa = "Mince pie",
 	Rat = "Cheese rind",
+	Baby = "Carrot mash",
+	Elephant = "Bag of peanuts",
+	Troll = "Moss biscuit",
+	GiantCrab = "Pickled onion",
+	Bat = "Mango slice",
+	Nutcracker = "Salted walnut",
+	Noob = "Packed lunch",
 } :: { [string]: string }
 -- The job is what the crew does anyway, or too close to it.
 Jobs.Same = { Evidence = "Photo", Intern = "Escort", Feeding = "Feed", Fragile = "Deliver", Inventory = "Collect" } :: { [string]: string }

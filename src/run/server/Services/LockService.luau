@@ -7,8 +7,10 @@ local Print = require(script.Parent.Parent.SmallPrint)
 local Body = require(script.Parent.Parent.Body)
 local Creatures = require(script.Parent.CreatureService)
 local Storage = require(script.Parent.StorageService)
+local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local State = require(script.Parent.StateService)
 local World = require(script.Parent.DepthWorld)
+local Visitors = require(script.Parent.VisitorService)
 local Service = {}
 local ctx: any
 
@@ -71,6 +73,17 @@ local function update()
 	World.tell("Unlocked")
 	task.delay(2, part.Destroy, part)
 end
+
+-- The jaw of the nutcracker at the crate of the target. True when there was a lock there, and now there is none.
+function Service.Crack(x: number, z: number): boolean
+	if not Service.Locked() or not ctx.crate or (ctx.lock.crate.x - x) ^ 2 + (ctx.lock.crate.z - z) ^ 2 > Kinds.Drum.locks ^ 2 then
+		return false
+	end
+	ctx.lock.open = true
+	update()
+	return true
+end
+Visitors.Crack = Service.Crack
 
 local function objective(name: string, site: any, size: Vector3, label: string): BasePart
 	local part = World.part(ctx, name, site, size, label)

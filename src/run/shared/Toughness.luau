@@ -23,7 +23,7 @@ Toughness.Settles = 1 -- standing still for this long at the end calms it
 Toughness.Still = 1.5 -- studs a second that count as standing still
 Toughness.Longer = 10 -- seconds of guarding for each one more
 -- Their own trick already gets them out of your arms, or nobody carries them at all.
-Toughness.Own = { Flops = true, Hot = true, Heat = true, Ball = true, Follow = true, Trust = true } :: { [string]: boolean }
+Toughness.Own = { Flops = true, Hot = true, Heat = true, Ball = true, Follow = true, Trust = true, Slow = true, Cross = true, Key = true } :: { [string]: boolean }
 
 function Toughness.at(number: number): Tough
 	local of = math.clamp(math.floor(number + 0.5), 1, 10)

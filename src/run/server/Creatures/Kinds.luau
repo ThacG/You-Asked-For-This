@@ -40,7 +40,7 @@ export type Kind = {
 	rolls: boolean?, -- grows while it rolls and melts in the warm, see Snow
 	lies: boolean?, -- does nothing but lie in the way, see Loaf
 	toyed: boolean?, -- plays with whoever it catches, see Tease
-	own: string?, -- has rules of its own in place of hunting: Ginger, Gnome or Whirl
+	own: string?, -- has rules of its own in place of hunting: see OWN in Hunter
 }
 
 Kinds.List = {
@@ -242,6 +242,34 @@ Kinds.List = {
 		end,
 		own = "Rat", attack = { way = "Nibble", reach = 1, warn = 1, jaw = 1, rest = 1, why = "Nibbled" },
 	},
+	Baby = { -- asleep until somebody is loud
+		body = 4, sight = 60, crouched = 40, view = 180, close = 8, roam = 8, run = 13, notice = 0, patience = 1, peace = 12, push = 40, twist = 3,
+		own = "Baby", attack = { way = "Hug", reach = 5, warn = 1.5, jaw = 5, rest = 5, why = "Hugged" },
+	},
+	Elephant = {
+		body = 4, sight = 70, crouched = 45, view = 150, close = 12, roam = 7, run = 11.5, notice = 0, patience = 1, peace = 1, push = 20, twist = 1.8,
+		own = "Trunk", attack = { way = "Parade", reach = 6, warn = 1, jaw = 5, rest = 3, why = "Trampled" },
+	},
+	Troll = { -- he never comes after anybody
+		body = 4, sight = 40, crouched = 40, view = 180, close = 12, roam = 6, run = 6, notice = 0, patience = 1, peace = 1, push = 30, twist = 4,
+		own = "Troll", attack = { way = "Toll", reach = 5, warn = 1, jaw = 5, rest = 2, why = "Tolled" },
+	},
+	GiantCrab = {
+		body = 4, sight = 60, crouched = 34, view = 180, close = 10, roam = 8, run = 36, notice = 0, patience = 1, peace = 3, push = 90, twist = 5,
+		own = "Crab", attack = { way = "Pinch", reach = 46, warn = 3, jaw = 6, rest = 2.5, why = "Snipped" },
+	},
+	Bat = { -- blind: it only finds what moves while its ring comes past
+		body = 2, sight = 1, crouched = 1, view = 180, close = 0, roam = 15, run = 24, notice = 0, patience = 1, peace = 4, push = 120, twist = 8,
+		climbs = true, own = "Bat", deaf = true, attack = { way = "Echo", reach = 60, warn = 0.8, jaw = 4.5, rest = 2, why = "Echoed" },
+	},
+	Nutcracker = {
+		body = 3, sight = 64, crouched = 64, view = 50, close = 0, roam = 9, run = 17, notice = 0, patience = 1, peace = 6, push = 90, twist = 6,
+		own = "Drummer", deaf = true, attack = { way = "Drum", reach = 64, warn = 1.2, jaw = 4.5, rest = 3, why = "Drummed" },
+	},
+	Noob = { -- on your side, as far as he understands it
+		body = 2, sight = 60, crouched = 60, view = 180, close = 8, roam = 9, run = 17, notice = 0, patience = 1, peace = 1, push = 90, twist = 8,
+		own = "Noob", deaf = true, attack = { way = "Help", reach = 1, warn = 1, jaw = 1, rest = 1, why = "Helped" },
+	},
 } :: { [string]: Kind }
 
 -- What a hit costs. slow: seconds in which you are slower.
@@ -255,6 +283,7 @@ Kinds.Hurts = {
 	Crumbed = { 30 }, Laced = { 0 }, Whirled = { 0 }, -- laces cost time, not health
 	Tentacled = { 0 }, Tongued = { 10, slow = 2.5 }, Handbagged = { 6 },
 	Snapped = { 28, slow = 1.5 }, Listed = { 0 }, Nibbled = { 0 },
+	Hugged = { 0 }, Trampled = { 8, slow = 1 }, Tolled = { 0 }, Snipped = { 6, slow = 1 }, Echoed = { 16 }, Drummed = { 20 }, Helped = { 0 },
 } :: { [string]: { [any]: number } }
 Kinds.Slow = 0.6 -- of your usual speed
 Kinds.Frog = { lasts = 7, size = 0.5, legs = 0.9 } -- what a flask turns you into
@@ -310,6 +339,28 @@ Kinds.Santa = { again = 25, sack = 8, keeps = 75, present = 30, door = 34 }
 -- The rats. scatter, loud: a noise this loud or running steps this close send one off. grabs, stash: reach of a paw. pile: what lies this close
 -- to the nest stays. door: nothing is taken this close to the capsule.
 Kinds.Rats = { scatter = 12, loud = 60, running = 18, flees = 20, hides = 4, grabs = 3, stash = 3.5, pile = 7, door = 34, far = 70 }
+-- The baby. sleep: how many noises it sleeps through, loud: how far a noise has to carry to count, again: seconds until the next one counts,
+-- beat: the shortest and longest pause between two bows of the lullaby, verses: how many bows, tired: how long it sits around alone.
+Kinds.Baby = { sleep = 3, loud = 90, again = 1.5, warn = 1.5, cry = 120, cries = 1.6, hugs = 5, peace = 14, reach = 5, beside = 13, beat = { 0.5, 2.6 }, verses = 3, tired = 40, door = 34 }
+-- The elephant. gap: how close it follows, smells: from how far it finds food, thanks: who stood this close brought it, unload: how far from
+-- the capsule it puts its load down, leans: how long it pushes before the wall goes, waits: for somebody who is gone, body: how far its head reaches.
+Kinds.Trunk = { gap = 9, smells = 34, mouth = 5, thanks = 24, chews = 2.5, unload = 17, leans = 1.2, detour = 6, waits = 12, body = 2, door = 34 }
+-- The troll. asks and stops: how close to his door he asks and how close is too close, fine: what it costs then, passes: how long the way is
+-- free, sighs: how long somebody with nothing has to stand there, mercy: how long he looks away for that, throw: studs.
+Kinds.Toll = { asks = 15, stops = 6, fine = 2, passes = 60, sighs = 6, mercy = 15, throw = 20, door = 40 }
+-- The giant crab. turns: how long it turns before it runs, locks: the end of that, in which it has made up its mind, turn: how fast, far: how
+-- far it runs in one go, nose: what still counts as beside it, as a cosine.
+Kinds.Crab = { turns = 3, locks = 0.7, turn = 1.1, far = 52, nose = 0.72, door = 42 }
+-- The bat. every: seconds between two rings, pace and ring: how fast and how far one runs, still: slower than this is furniture, moves: rings
+-- on one spot, ceiling: how high it hangs.
+Kinds.Bat = { every = 4, pace = 40, ring = 60, still = 1.5, moves = 3, ceiling = 9, door = 34 }
+-- The nutcracker. near: how close to bow, twice: seconds for both bows, serves: how long he marches behind you, alarm: how far the drum
+-- carries, angry: how long he marches after a runner, view: a cosine.
+Kinds.Drum = { beat = 0.6, near = 15, twice = 3, view = 0.64, salutes = 1.1, serves = 40, behind = 6, waits = 8, sulk = 5, alarm = 150, angry = 9, running = 18, locks = 14, door = 34 }
+-- The new colleague. wrong: how often he brings something else, home: how often he carries his own finds to the capsule, greets: how close to
+-- bow, breaks: seconds between two ideas, step: where he puts things down at the capsule.
+Kinds.Noob = { wrong = 0.5, home = 0.5, greets = 14, gap = 7, grabs = 3, gives = 5, looks = 70, breaks = 12, longest = 40, waits = 15, loud = 80, step = 14, door = 34 }
+Kinds.Point = { far = 70, view = 0.9, rest = 1.2 } -- pointing at a thing, for him and for the robot dog. view: a cosine
 Kinds.Still = 4 -- slower than this, and bees think you are a flower
 Kinds.Orb = { pace = 14.6, deeper = 0.5, turn = 1.5, lasts = 5.5, daze = 5 } -- the wizard's ball of magic. daze: how long he is out when it comes back to him
 Kinds.Cage = { half = 0.6, closes = 2.3, room = 5 } -- half: of the gap in the ring, as an angle. room: how much free ground has to be behind the gap

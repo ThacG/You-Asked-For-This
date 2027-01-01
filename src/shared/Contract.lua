@@ -14,7 +14,7 @@ Contract.targets = {"Chicken", "Duck", "Cat",
     "Cake", "IceCream", "Cheese", "Coffee", "Phone", "Toilet", "Money", "Diamond", "Sock", "Homework", "Fish",
     "Balloon", "Football", "Magnet", "Pumpkin", "Piano", "Train",
     "Potato", "NestEgg", "Unicorn", "Teddy", "ToyCar",
-    "LuckyBlock", "Umbrella", "Star", "Crown"}
+    "LuckyBlock", "Umbrella", "Star", "Crown", "Trophy", "Turtle", "TreasureMap", "RobotDog"}
 
 function Contract.roll(seed)
     local out = {}
@@ -51,12 +51,20 @@ function Contract.step(round, now, event, nearby)
     return round.phase
 end
 
+-- The live game leaves out problems that are not ready, see Unfinished.
+function Contract.hold(ids)
+    for i = #Contract.twists, 1, -1 do
+        if table.find(ids, Contract.twists[i]) then table.remove(Contract.twists, i) end
+    end
+end
+
 -- Capsule runs. config is RunConfig, crew is {alive=, aboard=} as counted by the server.
 Contract.twists = {"LowGravity","Slippery","Blackout","Overtime","Echoes","Rage","Double",
     "Fog","Flood","Lava","Meteors","Tiny","Speed","Sleepy","Backwards","Wind","Invisible","Freeze","Swap",
     "GiantHeads","Hiccups","Sticky","Friendship","Tag","Bubbles","Birthday",
     "Earthquake","Gold","Dance",
-    "Lag","TrafficLight","Sneeze"}
+    "Lag","TrafficLight","Sneeze",
+    "Snow","Loudspeaker","Quiz","Meeting"}
 
 -- One job as shown on the contract board. Everything in it can be saved and sent.
 -- written: what the crew asked for, {target=, location=, twist=}. Deeper down head office adds twists of its own.

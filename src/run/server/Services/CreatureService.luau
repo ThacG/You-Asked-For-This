@@ -38,6 +38,7 @@ local Trades = require(game:GetService("ReplicatedStorage").Run.Trades)
 
 local NerveService = require(script.Parent.NerveService)
 local Ailments = require(game:GetService("ReplicatedStorage").Run.Ailments)
+local VisitorService = require(script.Parent.VisitorService)
 local Volcano = require(game:GetService("ReplicatedStorage").Run.Volcano)
 local DepthPieces = require(game:GetService("ReplicatedStorage").Run.DepthPieces)
 local CreatureService = {}
@@ -289,6 +290,7 @@ end
 
 function CreatureService.Unload()
 	scene = nil
+	VisitorService.Unload()
 	table.clear(last)
 	table.clear(looks)
 end
@@ -606,6 +608,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 			local own = animal.world :: any
 			own.claims, own.nest = shared.claims, shared.nest
 		end
+		VisitorService.Bring(new, animal, i == 1 and not extra)
 		animal.thinkAt = THINK * i / (count + 1) -- they take turns thinking
 		animal.model.Parent = map.folder
 		table.insert(new.hunters, animal)
@@ -664,6 +667,10 @@ end
 
 -- How well feet grip at this spot: 1 is normal. Set while some rooms have no gravity, see PlaceService.
 CreatureService.Drag = nil :: ((number, number) -> number)?
+CreatureService.Snow = nil :: ((number, number) -> number)? -- and how deep the snow lies there, see BotherService
+local function wade(x: number, z: number): number
+	return (if CreatureService.Drag then CreatureService.Drag(x, z) else 1) * (if CreatureService.Snow then CreatureService.Snow(x, z) else 1)
+end
 CreatureService.Wards = {} :: { { x: number, z: number, wide: number } } -- fires that keep hunters away
 CreatureService.Glow = nil :: { x: number, z: number, wide: number }? -- the candle of the pumpkin, which moves
 
@@ -980,6 +987,20 @@ function CreatureService.Noise(kind: string, position: Vector3, loud: number, by
 	end
 end
 
+-- Was there something this loud within so many studs of this spot? after: the last noise that counted, from the last time.
+function CreatureService.Heard(x: number, z: number, near: number, loud: number, after: number): (boolean, number)
+	if not scene then
+		return false, 0
+	end
+	local list, last = Stimuli.heard(scene.noises, x, z, after)
+	for _, noise in list do
+		if noise.loud >= loud and noise.by ~= scene.prey.mind and (noise.x - x) ^ 2 + (noise.z - z) ^ 2 < near ^ 2 then
+			return true, last
+		end
+	end
+	return false, last
+end
+
 -- A place without air. It lasts as long as the scene does.
 function CreatureService.Airless(moon: Moon)
 	if scene then
@@ -1021,6 +1042,22 @@ function CreatureService.Looks(player: Player, yaw: any)
 		local way = CapsuleService.Threshold:VectorToObjectSpace(Vector3.new(math.sin(yaw), 0, math.cos(yaw)))
 		looks[player] = { x = -way.X, z = way.Z, at = os.clock() }
 	end
+end
+
+-- Somebody points something out to whoever listens to them. Where they look is what the server knows, never what a client claims.
+function CreatureService.Point(player: Player): boolean
+	local x, z = CreatureService.Facing(player)
+	return VisitorService.Point(scene, player, x, z)
+end
+
+-- Which way somebody looks, in map space.
+function CreatureService.Facing(player: Player): (number, number)
+	local root, seen = Body.root(player), looks[player]
+	if seen and os.clock() - seen.at < 0.7 then
+		return seen.x, seen.z
+	end
+	local look = if root then CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector) else Vector3.zero
+	return -look.X, look.Z
 end
 
 -- Has a target got a brain of its own yet?
@@ -1138,7 +1175,9 @@ end
 local function events(animal: Animal)
 	local mind = animal.mind
 	for _, event in mind.events :: { any } do
-		if event[1] == "Ate" then
+		if scene and mind.kind and VisitorService.Event(scene, animal, event) then
+			continue
+		elseif event[1] == "Ate" then
 			StorageService.Eat(event[2])
 		elseif event[1] == "Knock" then -- a paw, and something falls
 			SmashService.Knock(event[2], math.sin(mind.yaw), math.cos(mind.yaw), mind)
@@ -1297,6 +1336,7 @@ local function think(now: Scene, animal: Animal)
 		end
 		;(world :: any).heat = all
 	end
+	VisitorService.Think(now, animal)
 	if mind.kind and mind.kind.own == "Rat" then
 		local prizes = {}
 		for _, one in StorageService.Lying() do
@@ -1451,7 +1491,7 @@ local function step(now: Scene)
 		events(fake)
 	end
 	if not now.caught and not prey.mind.lockedAway and now.now >= (prey.mind.pinned or 0) then
-		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1) * (if CreatureService.Drag then CreatureService.Drag(prey.mind.x, prey.mind.z) else 1) * (if now.now < ((prey.mind :: any).netted or 0) then Tools.Slow else 1))
+		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1) * wade(prey.mind.x, prey.mind.z) * (if now.now < ((prey.mind :: any).netted or 0) then Tools.Slow else 1))
 		if prey.world.hop then
 			local over = if prey.mind.mode == "Run" then SmashService.Top(prey.mind.x, prey.mind.z) else 0
 			prey.mind.over = (prey.mind.over or 0) + (over - (prey.mind.over or 0)) * 0.4
@@ -1497,7 +1537,7 @@ local function step(now: Scene)
 				hunter.mind.floats, hunter.mind.over = nil, 0
 			end
 		end
-		if hunter.mind.kind and (hunter.mind.kind.own == "Ginger" or hunter.mind.kind.own == "Frog") then -- every screen draws his line, and the tongue
+		if hunter.mind.kind and (hunter.mind.kind.own == "Ginger" or hunter.mind.kind.own == "Frog" or hunter.mind.kind.own == "Crab") then -- every screen draws his line, and the tongue
 			local mind = hunter.mind
 			local line = if (mind.mode == "Windup" or mind.mode == "Charge") and mind.to then now.map.place(Vector3.new(mind.to.x, 0, mind.to.z)).Position else nil
 			hunter.model:SetAttribute("Line", line)
@@ -1513,6 +1553,7 @@ local function step(now: Scene)
 			end
 		end
 		hunter.struck = nil
+		VisitorService.Step(now, hunter, helpless)
 		if helpless then
 			hunter.mind.paw = nil
 			continue
@@ -1526,7 +1567,7 @@ local function step(now: Scene)
 			think(now, hunter)
 		end
 		local mind = hunter.mind
-		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
+		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, if CreatureService.Snow then wade else CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
 		local circles = wards()
 		if #circles > 0 and not (mind.kind and mind.kind.rolls) then -- a snowman walks right up to a fire, and regrets it
 			Shy.step(mind, circles, hunter.world.floor, STEP, now.now)
@@ -1535,6 +1576,7 @@ local function step(now: Scene)
 		end
 		if NerveService.Down(hunter) then
 			letGo(now, hunter)
+			VisitorService.Empty(now, hunter)
 			dropArms(hunter) -- beaten, so it hands everything back
 			continue
 		end
@@ -1578,6 +1620,13 @@ local function step(now: Scene)
 end
 
 function CreatureService.Start()
+	VisitorService.Voice = voice :: any
+	VisitorService.Hit = function(player, why, away, share)
+		if CreatureService.Hit then
+			CreatureService.Hit(player, why, away, share)
+		end
+	end
+	Players.PlayerRemoving:Connect(VisitorService.Forget)
 	SmashService.Noise = function(position, loud, by)
 		CreatureService.Noise("Clatter", position, loud, by)
 		local x, z = toMap(position)

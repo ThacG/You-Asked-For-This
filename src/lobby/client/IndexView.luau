@@ -44,6 +44,7 @@ local OBJECTIVES = {
 local PROBLEMS = {
 	Gold = "Coins", Speed = "Run", Slippery = "Spill", Overtime = "Clock", Swap = "Bag", Friendship = "Heart", Invisible = "Ghost", Double = "Monster", Birthday = "Burger", Dance = "Steps", Bubbles = "Sparkles",
 	GiantHeads = "Crown", LowGravity = "Mountain", Earthquake = "Broken", Lag = "Wrench", Tag = "Paw", Flood = "Lifebuoy", TrafficLight = "Calendar",
+	Snow = "Mountain", Loudspeaker = "Steps", Quiz = "Contract", Meeting = "Clock",
 }
 
 local function icon(entry: Index.Entry): string

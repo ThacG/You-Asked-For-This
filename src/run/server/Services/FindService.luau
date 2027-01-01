@@ -727,6 +727,13 @@ function FindService.Load(map: any, sheet: any)
 	scene = now
 end
 
+-- More time on the clock.
+function FindService.Extend(seconds: number)
+	if scene and scene.ctx.open then
+		scene.ctx.deadline += seconds
+	end
+end
+
 function FindService.Open(deadline: number)
 	if scene then
 		scene.ctx.open, scene.ctx.deadline = true, deadline

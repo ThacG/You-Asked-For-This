@@ -37,6 +37,11 @@ Problems.Kinds = {
 	-- A traffic light: calm is green, warn is yellow, on is red.
 	TrafficLight = { wave = { first = 0, every = 26, warn = 2, lasts = 4, shaky = 0, calm = { 12, 20 } } },
 	Sneeze = {}, -- everybody in turn, see Problems.Sneeze
+	-- These four are in Bothers, done by BotherService.
+	Snow = {},
+	Loudspeaker = { wave = { first = 18, every = 30, warn = 4, lasts = 5, shaky = 0 } },
+	Quiz = { wave = { first = 20, every = 50, warn = 3, lasts = 8, shaky = 4 } },
+	Meeting = {},
 } :: { [string]: Kind }
 
 -- Soap bubbles. most: how many float about. lives: seconds until an empty one bursts by itself. reach: how close counts as stepping in.

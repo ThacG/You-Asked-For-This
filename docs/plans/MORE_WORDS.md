@@ -136,6 +136,100 @@ In work since 1 January 2027. The number is the difficulty.
 
 Words that move here from others: baby (Monkey, Zombie), elephant (Pig, Dinosaur), troll (Zombie), crab and lobster (Spider, Fish), bat (Vampire, Chicken), noob (Monkey, Zombie), trophy (Diamond), turtle (Capybara, Shark), snow and blizzard (Slippery).
 
+## Wave 7 in detail
+
+The rules, poses and texts are built and tested without Studio. Everything here waits for its models: [the held list](../../src/run/shared/Unfinished.luau) keeps it out of the published game, and until then its words mean what they meant before. In Studio the stand-in shapes show up at once.
+
+### What was decided while building
+
+- **Baby:** it falls asleep again where it is then, not where it sat.
+- **Elephant:** fed means food on the floor within 34 studs of it. Whoever stands closest is the friend, and the friend loads one heavy thing by a button on the elephant.
+- **Troll:** somebody with nothing to give stands still in front of him for 6 seconds. He sighs and lets everybody pass for 15, so nobody is ever stuck.
+- **Giant crab:** what falls out of a snipped pocket lies on the floor in front of it and can be picked up.
+- **Bat:** outdoors it hangs in the air, because there is no ceiling.
+- **Nutcracker:** without a lock in the contract he cracks a piece of furniture with a little money in it.
+- **Noob:** he is called "New colleague" everywhere a player reads it. He opens no doors. Instead of buttons he tries small things, and they fall over.
+- **Pointing** (Noob and robot dog) has one button for both: R, right on the cross of a controller, or a round button on the screen. Nobody needs a voice.
+- **Trophy:** the five flags lie 22 to 58 studs apart on foot, and the time follows the way. Whoever is late waits 4 seconds and rings again. Afterwards it is carried like anything else, and the winner stands in a light for 60 seconds that hunters see.
+- **Turtle:** it is brave for 7 seconds after hiding, so that one noise after another cannot hold it forever. Food within 9 studs makes it almost twice as fast for 20 seconds.
+- **Treasure map:** the map covers the whole screen of its holder with a plan, the cross, and arrows for everybody. Alone, the cross only shows while standing still. Everybody else reads in the strip where to stand.
+- **Robot dog:** it runs 75 seconds on one key. If its leader is down or gone, it goes with the nearest person.
+- In other jobs than catching, trophy and map are ordinary things. Turtle and dog keep their own way. All of it stays on the floor where it starts.
+- **Snow:** 5% slower every 20 seconds, 35% at most. A path needs feet twice. Crouch and stand still for 0.9 seconds for a snowball. A monster stands for 2 seconds and cannot be hit again for 7.
+- **Loudspeaker:** up to three horns stand on poles in the building. Turning any of them around after one announcement makes the next one praise the opposite corner.
+- **Quiz:** left and right are measured from where each person stands and looks when the question comes. The crew answers with most feet. 32 questions in src/run/shared/Quiz.luau, read from pictures, arrows and shapes, never from colour alone. Right is 15 seconds more, wrong or nobody is a buzzer of 150 studs.
+- **Meeting:** standing still takes the call, no button needed. "Mm-hm" is a button for 1.9 seconds, three times. Hanging up is allowed and rings every phone.
+- Extra time from the quiz moves every other clock of the contract too, and is not given once the capsule is leaving.
+
+### Model pieces of the monsters
+
+Studs, at scale 1. Width, height and depth, feet on 0, looking along +Z as the stand-ins do. People built by people.py look along its own front, like the older ones. Names are the ones of the rig: Body, Head, Jaw, ArmL, ArmR, ForeL, ForeR, LegL, LegR. Each is a piece of its own, and L is +X. The pivots are the joints in src/run/shared/CrowdArt.luau, and a model with other proportions changes the numbers there.
+
+| Model | Size | Pivots that matter (x, height, z) | Remarks |
+| --- | --- | --- | --- |
+| Baby | 8 x 10 x 7 | Head 0, 5.2, 0. Jaw 0, 6.4, 1.6. Arms 2, 4.4, 0. Forearms 3.1, 3.4, 0.4. Legs 1.3, 1.1, 0.8 | Modelled sitting, legs to the front. The dummy belongs to Jaw and drops when it cries. Eyelids closed or open have to read from 60 studs |
+| Elephant | 6 x 9 x 11 | Head 0, 6, 2.8. Jaw 0, 5.2, 4.9. Front legs 1.4, 3.4, 1.9 are ArmL and ArmR. Back legs 1.4, 3.4, -2 | The trunk is Jaw, without forearms. The flat place on the vest is at 6.4 high, 0.6 behind the middle: loads lie there |
+| Troll | 7 x 8 x 6 | Head 0, 4.9, 0.4. Jaw 0, 5.3, 1. Arms 2, 4.2, 0. Forearms 2.7, 2.8, 0.3. Legs 1.3, 1.2, 0.6 | Modelled sitting. The right hand is open, palm up |
+| GiantCrab | 9 x 7 x 5 | Head 0, 2.4, 1.6. Jaw 0, 5, 1.2. Claw arms 2, 2.2, 1.2. Claws 3.6, 2.6, 1.8. Legs 1.8, 1.6, 0 | The chest of drawers is part of Body, its top drawer is Jaw, the eyes on stalks are Head. All legs of a side are one piece |
+| Bat | 8 x 5.5 x 2 | Head 0, 2.9, 0. Jaw 0, 3.3, 0.7. Wings 0.8, 2.6, 0. Wing tips 2.5, 2.7, 0. Feet 0.4, 1.1, 0 | Head band with a yellow ear cup on each side. Hanging is the same model turned over |
+| Nutcracker | 4 x 7.5 x 3, built as a person of 5.4 | The joints of a person, as in people.py | The drum hangs on Body at his left. The lower jaw is Jaw and really opens |
+| Noob | 4 x 5.2 x 3 | The joints of a person, as in people.py | Helmet back to front on Head, backpack on Body, the map upside down on ForeL |
+
+### Model pieces of the targets and props
+
+| Model | Size | Pieces and pivots | Remarks |
+| --- | --- | --- | --- |
+| Trophy | 2.4 x 4 x 1.6 | Body 0, 1.3, 0. Eyes and Lids 0, 2.5, 0.95. WingL and WingR 1.2, 2, 0. Legs of the Walker | The handles may be the arms |
+| Turtle | 3.4 x 3.4 x 5 | Body 0, 1.5, -0.4. Head 0, 1.6, 1.5. Lids 0, 2.1, 2.5. Tail 0, 1.1, -2. Paws 1.2, 0.9 at 1 and -1.4 | Without TailTip. Head slides 1 back into the shell, so the shell is open in front |
+| TreasureMap | 2.4 x 3 x 0.8 | Body, Eyes and Lids 0, 2.2, 0.4. Arms 1, 1.7, 0. Legs of the Walker | Folded, with the edge curled |
+| Chest | 3 x 2.8 x 2 | Body, Eyes and Lids 0, 2.2, 1. Arms 1.5, 1.6, 0. Legs of the Walker | Takes the place of the map when it has been dug up |
+| RobotDog | 2.6 x 3.6 x 5 | Body 0, 1.5, -0.4. Head 0, 2.3, 1. Lids 0, 2.9, 2. Tail 0, 2.2, -1.5. Paws 0.7, 1.3 at 0.85 and -1.1 | Tail is the key and turns. Without TailTip |
+| WinnerPodium | 6.6 x 2.4 x 2.4 | Pivot on the floor in the middle | Three steps, the first place in the middle. Empty top, the trophy stands on it |
+| RaceBell | 1 x 1.2 x 1 | Pivot at its foot | Beside the podium, for a hand |
+| RaceFlag | 3 x 7.2 x 2.4 | Pivot on the floor. Cloth is a piece of its own, hinge at the pole | The number sits on a sign above, drawn by the game |
+| DigMound | 3 x 0.4 x 3 | Pivot on the floor | The earth under the cross, looks the same in every place |
+| OfficeHorn | 2 x 7.5 x 2 | Pivot on the floor. Bell is a piece of its own, turns round its upright axis at 7 high | Stands on a pole |
+| PhoneHandset | 0.5 x 1.6 x 0.6 | Pivot in the grip | In the hand during a meeting. Nothing is drawn there yet |
+| Snowball | 1 x 1 x 1 | Middle | A plain ball does it too |
+
+The pads and the board of the quiz, the snow and its paths are drawn by the game and need no model.
+
+### Sounds worth making
+
+Until then each one borrows from the sound book.
+
+| Sound | What it is |
+| --- | --- |
+| BabySnore | Slow, whistling through a dummy, loops |
+| BabyCry | Big and funny, not in pain, 2 seconds |
+| BabyLullaby | Three lines hummed by an office worker who is bad at it |
+| ElephantTrumpet | Short and friendly, when it has made a friend |
+| ElephantLean | A wall creaking under something heavy, 1.2 seconds, before it breaks |
+| TrollAsk | A deep "hm?" and two fingers rubbing together |
+| TrollPaid | Coins into a big palm, satisfied grunt |
+| CrabClicks | Claws clicking faster and faster for 3 seconds. This is the warning |
+| CrabScuttle | Many hard feet sideways, loops |
+| BatPing | One clear sonar note with a tail, soft enough for every 4 seconds |
+| NutDrum | One dry beat on a tin drum. He turns on it, so it has to be exact |
+| NutCrack | Wooden jaw shutting on a big nut |
+| NoobHello | Cheerful mumble of somebody on his first day, three versions |
+| RaceBell | One ring of a boxing bell |
+| FlagSnap | Cloth snapping up, five pitches, one per flag |
+| WinnerFanfare | Two seconds of brass from the office band |
+| TurtleStep | One slow heavy plod |
+| TurtlePop | Head into the shell, and out again |
+| MapUnfold | Stiff paper, open and shut |
+| ChestUp | Earth, a thump, and a lid that rattles |
+| DogWind | Ratchet of a big key, 2 seconds |
+| DogBarkTin | A bark out of a tin speaker |
+| SnowStep | Deep snow under a boot, four versions |
+| SnowballHit | Soft and wet, never hard |
+| SpeakerChime | Three notes before an announcement |
+| QuizQuestion | Short jingle with a ticking end of 8 seconds |
+| QuizRight, QuizWrong | Small applause, and a rude buzzer |
+| PhoneRing | Old office phone, gets louder with every ring |
+| BossMumble | The boss through a phone, no words to understand, with three clear pauses for the "Mm-hm" |
+
 ## Later
 
 Zoo, stadium, western town, library and theme park as places. A mermaid as a character.

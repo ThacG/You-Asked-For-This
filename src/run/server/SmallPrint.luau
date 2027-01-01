@@ -2,7 +2,7 @@
 local Jobs = require(game:GetService("ReplicatedStorage").Run.Jobs)
 local Print = {}
 -- These never run after anybody in a way that a picture could show.
-local CALM = { Statue = true, Shark = true, Loafer = true, Tornado = true, Rat = true, Grandma = true } :: { [string]: boolean }
+local CALM = { Statue = true, Shark = true, Loafer = true, Tornado = true, Rat = true, Grandma = true, Baby = true, Elephant = true, Troll = true, Bat = true, Noob = true } :: { [string]: boolean }
 
 function Print.fits(id: string, c: any): boolean
 	if c.task and Jobs.Same[id] == c.task then

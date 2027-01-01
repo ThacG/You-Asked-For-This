@@ -9,9 +9,10 @@ import re
 BOOKS = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel", "Candyland": "Candy", "Volcano": "Volcano", "Underwater": "Underwater", "Moon": "Moon", "Airport": "Airport", "Jungle": "Jungle"}
 HELD: tuple[str, ...] = ("Airport", "Jungle")
 PLACES = {p: BOOKS[p] for p in HELD}
-MONSTERS: list[str] = []
+MONSTERS: list[str] = ["Baby", "Elephant", "Troll", "GiantCrab", "Bat", "Nutcracker", "Noob"]
 OBJECTIVES: list[str] = []
-TARGETS: list[str] = []
+TARGETS: list[str] = ["Trophy", "Turtle", "TreasureMap", "RobotDog"]
+PROBLEMS: list[str] = ["Snow", "Loudspeaker", "Quiz", "Meeting"]  # their horn, phone and buzzer are stand-ins
 
 # The skies of places that wait go with them.
 SKIES = {"Moon": "SkyLunar", "Underwater": "SkySea"}

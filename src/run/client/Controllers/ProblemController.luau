@@ -27,8 +27,8 @@ local StormController = require(script.Parent:WaitForChild("StormController"))
 local ProblemController = {}
 
 local FLAT = Vector3.new(1, 0, 1)
-local WAVES = { "Backwards", "Wind", "Freeze", "Swap", "Earthquake", "Dance", "Lag", "TrafficLight" }
-local CUES = { Backwards = { "Warn", "ProblemFlip" }, Wind = { "Warn", "ProblemGust" }, Freeze = { "On", "ProblemWhistle" }, Swap = { "On", "ProblemSwap" }, Earthquake = { "Warn", "SurpriseRumble" }, Dance = { "On", "ProblemMusic" }, Lag = { "Warn", "ProblemSwap" }, TrafficLight = { "On", "ProblemWhistle" } } :: { [string]: { string } }
+local WAVES = { "Backwards", "Wind", "Freeze", "Swap", "Earthquake", "Dance", "Lag", "TrafficLight", "Loudspeaker", "Quiz" }
+local CUES = { Loudspeaker = { "Warn", "CallBell" }, Quiz = { "Warn", "OfferChime" }, Backwards = { "Warn", "ProblemFlip" }, Wind = { "Warn", "ProblemGust" }, Freeze = { "On", "ProblemWhistle" }, Swap = { "On", "ProblemSwap" }, Earthquake = { "Warn", "SurpriseRumble" }, Dance = { "On", "ProblemMusic" }, Lag = { "Warn", "ProblemSwap" }, TrafficLight = { "On", "ProblemWhistle" } } :: { [string]: { string } }
 local DEEP = 1.7 -- how high the water stands
 
 local player = Players.LocalPlayer
@@ -468,6 +468,8 @@ local function show(folder: Instance?)
 			text, color = "SHOES TIED: HOP", Kit.YELLOW
 		elseif player:GetAttribute("Bubble") then
 			text, color = "JUMP TO POP", Kit.YELLOW
+		elseif player:GetAttribute("SnowPace") then
+			text, color = "DEEP SNOW. FIND A PATH.", Kit.YELLOW
 		elseif player:GetAttribute("Candle") == false then
 			text, color, share = "CANDLE OUT", Kit.RED, 0
 		elseif player:GetAttribute("Candle") and wax and wax <= 20 then

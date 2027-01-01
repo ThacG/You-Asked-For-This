@@ -189,6 +189,10 @@ local function goalText(phase: string, sheet: any): (string, string)
 				return `BRING THE {target} HOME`, if news then news else "It follows you. Do not run, and pick nothing up."
 			elseif where == "Floor" and follows then
 				return `BRING THE {target} HOME`, if news then news else "Whistle, and it follows you. Mind the corners."
+			elseif where == "Floor" and sheet.spec.target == "Turtle" then
+				return "THE TURTLE WALKS HOME", if news then news elseif body and body:GetAttribute("Mode") == "Hide" then "Head in. It needs a moment of peace." else "Keep noise and monsters away from it."
+			elseif where == "Floor" and sheet.spec.target == "RobotDog" then
+				return "BRING THE ROBOT DOG HOME", if body and body:GetAttribute("Mode") == "Tired" then "The key has run down. Wind it up." elseif news then news else "It follows you. Look at a thing and press POINT."
 			elseif where == "Floor" and rolls then
 				return `KICK THE {target} HOME`, if news then news else "All the way into the capsule. Kicks are loud."
 			elseif where == "Floor" then
@@ -199,6 +203,9 @@ local function goalText(phase: string, sheet: any): (string, string)
 				return "DOORS CLOSING", if me and me.aboard then "You are aboard" else "Run to the capsule!"
 			end
 			return "BACK TO THE CAPSULE", if news then news elseif me and me.aboard then leaving() else "Grab more loot, or go inside"
+		end
+		if Players.LocalPlayer:GetAttribute("Carrying") == "TreasureMap" then -- not caught yet, but in somebody's hands
+			return "FIND THE CROSS", if Players.LocalPlayer:GetAttribute("MapOpen") then "Let a colleague lead you, or stand still." else "Open the map to read it. Folded, you can run."
 		end
 		local row, task = Objectives.row(sheet.task), State.list("Task")
 		if task and task.stage == "Carry" and Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Follow" then
@@ -319,7 +326,7 @@ local MOST = RunConfig.HandSlots + 1 -- with the extra pocket from the shop
 local function pockets(): number
 	return RunConfig.HandSlots + (Players.LocalPlayer:GetAttribute("PerkHands") or 0)
 end
-local hands: Frame, belt: Frame, slots: { Slot }, held: TextLabel, both: Frame, bothName: TextLabel, dropButton: TextButton, bothNote: TextLabel, spreadButton: TextButton, dropTouch: Hardware.Push
+local hands: Frame, belt: Frame, slots: { Slot }, held: TextLabel, both: Frame, bothName: TextLabel, dropButton: TextButton, bothNote: TextLabel, spreadButton: TextButton, dropTouch: Hardware.Push, pointTouch: Hardware.Push, pointKey: TextButton
 
 local function using(): number
 	return Players.LocalPlayer:GetAttribute("Slot") or 0
@@ -344,6 +351,11 @@ end
 
 local function spread()
 	State.ask("Spread")
+end
+
+-- Somebody listens to them: a new colleague or a robot dog. It goes to whatever they look at.
+local function point()
+	State.ask("Point")
 end
 
 -- The metal belt the bays sit in: ivory rails, a worn plate, corner brackets and rivets.
@@ -403,6 +415,10 @@ local function buildCarry()
 	-- A phone has no key for it, so it gets a thumb button beside SPRINT.
 	dropTouch = Hardware.round(gui, "Drop", "Drop", 76, drop)
 	GaitController.Place(gui, dropTouch.base, "Drop")
+	pointTouch = Hardware.round(gui, "Point", "Go", 76, point)
+	GaitController.Place(gui, pointTouch.base, "Point")
+	pointKey = button(gui, "POINT", 0, 0, 128, 44, Kit.CHARCOAL, Kit.IVORY, 16, point)
+	pointKey.AnchorPoint, pointKey.Position = Vector2.new(1, 1), UDim2.new(1, -24, 1, -24)
 end
 
 local function drawCarry(phase: string)
@@ -442,11 +458,16 @@ local function drawCarry(phase: string)
 	held.Visible = (now ~= nil or tool ~= nil) and not both.Visible and phase == "Contract"
 	held.Text = if now then Mutations.rich(RunConfig.Loot[now.kind].name, now.kind, now.m) .. (if loose then key else "") elseif tool then tool.name .. ": " .. string.lower(tool.tip or "") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then "   G puts it down" else "") else ""
 	bothName.Text = if burden then RunText.name(burden) else ""
-	local brolly = burden == "Umbrella" -- the one thing with a key of its own
-	spreadButton.Visible = brolly
-	bothNote.Text = if brolly then "Arms full." else "Arms full. No sprinting."
-	spreadButton.Text = (if player:GetAttribute("Glide") then "SHUT" else "OPEN") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then " F" elseif keys == Enum.PreferredInput.Gamepad then " Y" else "")
+	local brolly = burden == "Umbrella" -- the two things with a key of their own
+	local chart = burden == "TreasureMap" and player:GetAttribute("Light") ~= nil or player:GetAttribute("MapOpen") ~= nil
+	spreadButton.Visible = brolly or chart
+	bothNote.Text = if chart then (if player:GetAttribute("MapOpen") then "Fold it to run." else "Open it to read.") elseif brolly then "Arms full." else "Arms full. No sprinting."
+	spreadButton.Text = (if player:GetAttribute("MapOpen") then "FOLD" elseif player:GetAttribute("Glide") then "SHUT" else "OPEN") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then " F" elseif keys == Enum.PreferredInput.Gamepad then " Y" else "")
 	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then "DROP G" elseif keys == Enum.PreferredInput.Gamepad then "DROP ▼" else "DROP"
+	local points = player:GetAttribute("CanPoint") ~= nil and phase == "Contract" and not watching and not HudController.ShelfOpen
+	pointTouch.base.Visible = points and keys == Enum.PreferredInput.Touch
+	pointKey.Visible = points and keys ~= Enum.PreferredInput.Touch
+	pointKey.Text = if keys == Enum.PreferredInput.Gamepad then "POINT ▶" else "POINT R"
 	dropTouch.base.Visible = (loose or tool ~= nil) and not watching and not HudController.ShelfOpen and not both.Visible and keys == Enum.PreferredInput.Touch
 end
 
@@ -759,8 +780,13 @@ local function bindHands()
 		end
 	end)
 	bind("Spread", { Enum.KeyCode.F, Enum.KeyCode.ButtonY }, function()
-		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and Players.LocalPlayer:GetAttribute("Carrying") == "Umbrella" then
+		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and (Players.LocalPlayer:GetAttribute("Carrying") == "Umbrella" or Players.LocalPlayer:GetAttribute("Carrying") == "TreasureMap") then
 			spread()
+		end
+	end)
+	bind("Point", { Enum.KeyCode.R, Enum.KeyCode.DPadRight }, function()
+		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and Players.LocalPlayer:GetAttribute("CanPoint") and not (UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and (Players.LocalPlayer:GetAttribute("Snowball") or Players.LocalPlayer:GetAttribute("Call"))) then -- the same button says Mm-hm
+			point()
 		end
 	end)
 	for i, key in { Enum.KeyCode.One, Enum.KeyCode.Two, Enum.KeyCode.Three, Enum.KeyCode.Four, Enum.KeyCode.Five } do
@@ -799,7 +825,7 @@ function HudController.Start()
 	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("AwardsOpen"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
-	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "Glide" } do
+	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "Glide", "MapOpen", "CanPoint", "Light" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
 	end
 	State.Notice.OnClientEvent:Connect(notify)

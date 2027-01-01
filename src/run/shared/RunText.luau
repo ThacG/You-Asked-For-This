@@ -12,7 +12,7 @@ function RunText.clock(seconds: number): string
 end
 
 -- What things are called on screens and paper, when that is not their id.
-RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light" } :: { [string]: string }
+RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light", GiantCrab = "Giant crab", TreasureMap = "Treasure map", RobotDog = "Robot dog" } :: { [string]: string }
 RunText.Other = nil :: { [string]: string }? -- what this one contract calls them instead, from sheet.extra
 function RunText.name(id: string): string
 	return (RunText.Other and RunText.Other[id]) or RunText.Names[id] or id
@@ -63,6 +63,10 @@ RunText.Twists = { -- short is for the line under the clock, which holds about 3
 	Lag = { name = "LAG", tip = "A stutter puts you 4 seconds back.", short = "Not with your arms full." },
 	TrafficLight = { name = "TRAFFIC LIGHT", tip = "Red means stand still. Yellow warns.", short = "Red means stop." },
 	Sneeze = { name = "SNEEZE", tip = "Feel a tickle? Turn away from the crew.", short = "Turn away to sneeze." },
+	Snow = { name = "SNOW", tip = "It gets deeper. Walk where others walked.", short = "Stay on the trodden paths." },
+	Loudspeaker = { name = "LOUDSPEAKER", tip = "It tells on you. Stand still, hands empty.", short = "Turn the horn the other way." },
+	Quiz = { name = "QUIZ", tip = "Step to the side of the right answer.", short = "Step to the right answer." },
+	Meeting = { name = "MEETING", tip = "Phone rings? Stand still and say Mm-hm.", short = "Stand still. Say Mm-hm." },
 }
 
 -- The sign while something happens to your own body.
@@ -78,6 +82,8 @@ RunText.Signals = {
 	Dance = { Warn = "A SONG IS COMING", On = "KEEP MOVING" },
 	Lag = { Warn = "IT STUTTERS", On = "LAG" },
 	TrafficLight = { Warn = "YELLOW. SLOW DOWN.", On = "RED. STAND STILL." },
+	Loudspeaker = { Warn = "ATTENTION. LOOK IDLE.", On = "THEY HEARD THAT" },
+	Quiz = { Warn = "QUIZ TIME", On = "STEP TO THE ANSWER" },
 } :: { [string]: { [string]: string } }
 
 -- When something had to be made to fit the place. Outside keeps its full size.
@@ -102,6 +108,16 @@ RunText.Substitutes = { "Out of stock. You get a %s.", "Never heard of it. A %s 
 RunText.Near = { "Close enough. You get a %s.", "Filed under: %s.", "Our nearest match is a %s." }
 RunText.NoSuchProblem = "Not a listed problem, so:"
 RunText.NoSuchPlace = "Cannot happen there, so:"
+
+-- What the loudspeaker says. # is the thing, %s the corner of the map.
+RunText.Loud = {
+	Carry = "Somebody is carrying # in the %s.", Hold = "Somebody is holding # in the %s.", Run = "Somebody is running in the %s.",
+	Walk = "Somebody is taking a walk in the %s.", Sneak = "Somebody is sneaking in the %s. Nicely done.",
+	Praise = "Excellent work in the %s. Keep it up.", Nobody = "Nobody is doing anything. Thank you.",
+	Where = { North = "north", South = "south", East = "east", West = "west", Middle = "middle" },
+} :: any
+-- The boss on the phone, one line after the other.
+RunText.Call = { "So, about the numbers.", "Can you hear me?", "Let us circle back.", "I will be quick.", "As I said last time.", "One more small thing.", "This could be a letter." }
 
 RunText.Phases = {
 	Boarding = "WAITING FOR THE CREW",
@@ -135,6 +151,18 @@ RunText.Photos = {
 RunText.Notices = {
 	Clipped = { "CLIPPED", "An attention test. A friend can open it.", "warn" },
 	Unclipped = { "FREE", "A colleague opened it.", "good" },
+	HornTurned = { "HORN TURNED", "Next time it praises the wrong corner.", "good" },
+	SnowHit = { "SNOWBALL", "Somebody got you. Get them back.", "info" },
+	SnowThrown = { "GOT THEM", "%s has snow down the neck.", "info" },
+	SnowStopped = { "RIGHT ON THE NOSE", "It shakes its head. Two seconds.", "good" },
+	SnowUsed = { "NOT AGAIN", "It saw that one coming.", "info" },
+	QuizRight = { "CORRECT", "%s more seconds on the clock.", "good" },
+	QuizWrong = { "WRONG", "Everything nearby heard the buzzer.", "danger" },
+	QuizNobody = { "NO ANSWER", "Step to one side, all of you.", "warn" },
+	CallRings = { "YOUR PHONE", "Stand still to answer it.", "warn" },
+	CallHello = { "HELLO? ANYBODY?", "Stand still. Mm-hm when he pauses.", "warn" },
+	CallDone = { "GOOD TALK", "He feels heard. Carry on.", "good" },
+	BossAngry = { "HE CALLS EVERYBODY", "All phones ring. Move.", "danger" },
 	BellRung = { "DING", "That was loud. Sneak over bells.", "warn" },
 	HandDried = { "WHOOSH", "Listen for the hum, or jump over it.", "warn" },
 	Delivery = { "DELIVERY", "Signed for with your head. Watch shadows.", "warn" },
@@ -227,6 +255,52 @@ RunText.Notices = {
 	Snapped = { "SNAP", "That was not a log.", "danger" },
 	Listed = { "ON THE LIST", "He is checking it twice.", "info" },
 	Nibbled = { "NIBBLED", "Something ran over your shoe.", "info" },
+	RaceStarted = { "RUN!", "Five flags. The first one is lit.", "warn" },
+	FlagDone = { "NEXT FLAG", "Flag %s is lit. Run.", "good" },
+	RaceLate = { "TOO SLOW", "Ring the bell and try again.", "warn" },
+	RaceRest = { "STILL RINGING", "Give the bell a moment.", "info" },
+	TrophyWon = { "WINNER", "It comes along now. Carry it home.", "good" },
+	TurtleGoes = { "OFF IT GOES", "It knows the way. Keep it calm.", "good" },
+	TurtleHeavy = { "IT WALKS ITSELF", "Nobody lifts a turtle.", "info" },
+	TurtleHides = { "HEAD IN", "Something scared it. Six seconds.", "warn" },
+	TurtleSalad = { "SALAD", "It walks a little faster now.", "good" },
+	MapHeld = { "YOU HAVE THE MAP", "Press OPEN to read it.", "info" },
+	MapAlone = { "STAND STILL", "Then the map shows you the cross.", "info" },
+	MapHelp = { "FOLLOW A DOT", "The dots are your crew. Let one lead you.", "info" },
+	MapLead = { "LEAD THE WAY", "%s sees only the map. Walk ahead.", "info" },
+	ChestUp = { "FOUND IT", "A whole chest. Carry it home.", "good" },
+	DogRuns = { "TOO FAST", "Wait until its battery is flat.", "info" },
+	DogWound = { "WOUND UP", "It is yours until the key stops.", "good" },
+	DogLow = { "KEY RUNS DOWN", "Wind it up again soon.", "warn" },
+	DogStopped = { "OUT OF SPRING", "It stands there. Wind it up.", "warn" },
+	DogBusy = { "ONE AT A TIME", "It is still fetching or resting.", "info" },
+	Hugged = { "GROUP HUG", "It lets go in five seconds.", "warn" },
+	Trampled = { "EXCUSE ME", "The elephant did not look.", "danger" },
+	Tolled = { "NO TICKET", "You owe him two things now.", "danger" },
+	Snipped = { "SNIP", "It only reaches sideways.", "danger" },
+	Echoed = { "FOUND YOU", "Stand still when the ring comes.", "danger" },
+	Drummed = { "NO RUNNING", "He takes it very seriously.", "danger" },
+	Helped = { "HELPED", "He meant well.", "info" },
+	BabyAsleep = { "SHHH", "It is asleep again.", "good" },
+	ElephantFriend = { "FRIEND", "It carries one heavy thing for you.", "good" },
+	ElephantHeavy = { "TOO LIGHT", "Only heavy things go on its back.", "info" },
+	ElephantStranger = { "WHO ARE YOU?", "Feed it first.", "info" },
+	ElephantLoaded = { "LOADED", "It walks to the capsule now.", "good" },
+	ElephantUnloaded = { "DELIVERED", "It is lying by the capsule door.", "good" },
+	TollEmpty = { "NOTHING TO GIVE", "Stand still in front of him.", "info" },
+	TollPaid = { "TOLL PAID", "Everybody may pass for a minute.", "good" },
+	TollMore = { "ONE MORE", "You still owe him something.", "warn" },
+	TollMercy = { "GO ON THEN", "The way is free, but not for long.", "good" },
+	PocketOpen = { "POCKET OPEN", "Your thing fell on the floor.", "warn" },
+	BatFound = { "IT HEARD YOU MOVE", "Stand still. Now.", "danger" },
+	BatFurniture = { "YOU ARE A CHAIR", "Well done. Keep it up.", "good" },
+	Saluted = { "AT EASE", "He marches behind you. Find a lock.", "good" },
+	NotYourGuard = { "NOT YOUR GUARD", "Duck twice in front of him.", "info" },
+	NutCracked = { "CRACKED", "The nutcracker opened it.", "good" },
+	NothingToCrack = { "NO NUT HERE", "Take him to a lock or a crate.", "info" },
+	NoobFriend = { "NEW COLLEAGUE", "Look at a thing and press POINT.", "good" },
+	PointedAt = { "ON IT", "Let us see what comes back.", "good" },
+	PointedNowhere = { "WHICH ONE?", "Look at something light on the floor.", "info" },
 	Naughty = { "NAUGHTY LIST", "Santa took it. Hit his sack.", "warn" },
 	Present = { "A PRESENT", "Empty hands are nice hands.", "good" },
 	SackOpen = { "THE SACK BURST", "Everything rolled out.", "good" },
@@ -529,6 +603,10 @@ RunText.Cat = {
 } :: { [string]: { string } }
 -- Everybody else. Any: for whoever has nothing of their own to say about it. The sounds are the same for all, see PetArt.
 RunText.Pets = {
+	Trophy = { Talk = { "Only for winners.", "Ring the bell." }, Yell = { "AND THEY ARE OFF!" }, Carried = { "WE ARE THE CHAMPIONS!", "WAVE TO THE CROWD!" } },
+	Turtle = { Talk = { "No hurry.", "I know the way." }, Yell = { "OH DEAR." }, Peep = { "...is it gone?" }, Carried = { "NEARLY THERE!", "ONE FOOT. THEN THE OTHER." }, Salad = { "Ooh. Lettuce." } },
+	TreasureMap = { Talk = { "X marks the spot.", "Fold me nicely." }, Yell = { "I AM TEARING!" }, Carried = { "LEFT! NO, YOUR LEFT!", "ARR, PAPERWORK!" } },
+	RobotDog = { Talk = { "BEEP.", "WOOF.EXE" }, Yell = { "ZOOMIES: ON" }, Pant = { "BATTERY: 1 PERCENT" }, Carried = { "GOOD HUMAN." }, Warn = { "BARK! MONSTER NEAR!" }, Low = { "KEY... PLEASE..." }, Fetch = { "FETCHING." } },
 	LuckyBlock = { Talk = { "Something is in here.", "Shake me?" }, Yell = { "NOT YET!" }, Carried = { "SURPRISE SOON!" } },
 	Umbrella = { Talk = { "Looks like rain.", "Open me." }, Yell = { "TOO WINDY!" }, Carried = { "MIND THE DOOR!", "UP WE GO!" } },
 	Star = { Talk = { "Make a wish.", "Twinkle." }, Yell = { "I FELL!" }, Carried = { "I AM SHINING!" } },
@@ -623,6 +701,13 @@ RunText.Frog = { Attack = { "RIBBIT!" }, Idle = { "Croak.", "Hop." } }
 RunText.Crocodile = { Attack = { "SNAP!" }, Idle = { "...", "Just a log." } }
 RunText.Santa = { Attack = { "Let me look in your bags." }, Idle = { "Ho ho ho.", "Who has been naughty?" } }
 RunText.Rat = { Idle = { "Squeak." } }
+RunText.Baby = { Stir = { "Mmh?", "Nnn." }, Attack = { "WAAAH!" }, Cry = { "WAAAH!", "UP! UP!" }, Lullaby1 = { "Mmm." }, Lullaby2 = { "*yawn*" }, Asleep = { "Zzz." } }
+RunText.Elephant = { Spot = { "Oh. Shopping?" }, Attack = { "Excuse me, wall." }, Friend = { "I will remember this." }, Done = { "There you go." }, Idle = { "Hmm, peanuts." } }
+RunText.Troll = { Ask = { "TOLL!", "ONE THING." }, Attack = { "NO TICKET!" }, Paid = { "PLEASURE DOING BUSINESS." }, More = { "AND ANOTHER." }, Sigh = { "Oh, go on then." } }
+RunText.GiantCrab = { Attack = { "ROUND WE GO!", "SIDEWAYS!" }, Idle = { "Mind the drawers." } }
+RunText.Bat = { Ping = { "eek?" }, Attack = { "THAT MOVED!" }, Furniture = { "Oh. A chair." } }
+RunText.Nutcracker = { Salute = { "SIR!", "MADAM!" }, Attack = { "NO RUNNING!" }, Crack = { "CRACK!" }, Dismissed = { "Back to my round." } }
+RunText.Noob = { Friend = { "Hi! First day!", "Are you my boss?" }, Attack = { "What does this do?", "Oops!" }, PickUp = { "Found one!" }, Done = { "Is this right?", "Delivery!" }, Wrong = { "It looked like this." }, Nod = { "On it!" }, Huh = { "Which one?" }, Idle = { "Where is the toilet?" } }
 RunText.Grandma = { Ask = { "Give me your arm, dear?" }, Tut = { "Tut. Young people." }, Attack = { "MIND YOUR MANNERS!" }, Idle = { "Lovely weather.", "Where did I put my glasses?" } }
 RunText.Snowman = { Spot = { "SNOW TIME!" }, Attack = { "SNOWBALL!" }, Melt = { "Oh. Puddle." }, Idle = { "Just a snowman.", "Lovely and cold.", "Nothing to see here." } }
 RunText.Loafer = { Idle = { "Mm.", "This is my spot.", "No rush." }, Sniff = { "Snack?" }, Munch = { "Munch. Munch." } }
@@ -672,6 +757,10 @@ RunText.TargetTips = {
 	Teddy = { "On the floor in the dark it cries.", "In your arms it keeps quiet.", "It takes one hit for you.", "Do not put it down for long." },
 	ToyCar = { "Stand in its way and it turns round.", "Two people at both ends trap it.", "Alone? Put something heavy across.", "It drives you while you hold it." },
 	Train = { "Blow its whistle and it follows you.", "It does not turn corners by itself.", "Stuck on a wall? Whistle from the side.", "Lead it into the capsule." },
+	Trophy = { "Nobody can lift it yet. Ring the bell.", "Touch all five flags in time.", "Split up. One waits at every flag.", "Then it comes along by itself. Almost." },
+	Turtle = { "It walks home by itself. Slowly.", "Keep noise and monsters away from it.", "Food on the floor makes it faster.", "Nobody lifts it. Nobody." },
+	TreasureMap = { "Unfold it and you see only the map.", "The dots on it are your crew. Follow one.", "Alone? Stand still to see the cross.", "Folding it moves the cross a little." },
+	RobotDog = { "Let it run until the battery is flat.", "Wind it up. Two seconds.", "Look at a thing and press POINT.", "It barks before you see a monster." },
 } :: { [string]: { string } }
 RunText.MonsterTips = {
 	Dinosaur = { "Nothing that hunts fits a staff door.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Drop what you carry and run." },
@@ -709,6 +798,13 @@ RunText.MonsterTips = {
 	Crocodile = { "A log with eyes is no log.", "Stay six steps away.", "Jump over it.", "On land it soon lies down." },
 	Santa = { "He takes from the fullest bags.", "Empty hands get a present.", "Drop something beside his sack.", "A tool hit empties it too." },
 	Rat = { "They carry loot to their nest.", "Run, and they scatter.", "Follow one to find the pile.", "A torch scares them in the dark." },
+	Baby = { "It sleeps. Loud noises wake it.", "Three loud noises and it crawls.", "Duck beside it, slowly, three times.", "A hug lasts five seconds. Then run." },
+	Elephant = { "It follows whoever carries things.", "It walks through walls. Mind your head.", "Put food down and it is your friend.", "A friend carries one heavy thing home." },
+	Troll = { "Any one thing pays for the whole crew.", "Do not squeeze past. That costs two.", "Nothing to give? Stand still and wait.", "Monsters have to pay too." },
+	GiantCrab = { "It only runs sideways.", "Stand right in front of its nose.", "It turns for three seconds first.", "A snip opens one pocket." },
+	Bat = { "Stand still when the ring comes past.", "It cannot see you, or your torch.", "A ring comes every four seconds.", "Found? Freeze and it thinks again." },
+	Nutcracker = { "Never run where he can see you.", "Duck twice in front of him. He salutes.", "He opens one lock for you.", "He only turns on the beat." },
+	Noob = { "Duck or say hello and he follows you.", "Point at a thing and he fetches it.", "He brings things home. Sometimes.", "He is loud. He means well." },
 	Grandma = { "Hold E and give her your arm.", "Walk her to a seat. She pays in biscuits.", "Do not run past her.", "Three times ignored: the handbag." },
 	Gingerbread = { "A line on the floor? Step off it sideways.", "It cannot turn while it runs.", "Make it hit a wall. It falls to crumbs.", "Wet floor makes it slow." },
 	Gnome = { "Turn round. It runs when you look at it.", "It goes for your shoelaces from behind.", "A friend holds E to untie you.", "Alone, you are free after 6 seconds." },

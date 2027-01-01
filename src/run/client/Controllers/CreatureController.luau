@@ -247,6 +247,18 @@ local function add(model: Model)
 		local light = Instance.new("PointLight")
 		light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex(look.glow), 13, 0.7, false, body
 	end
+	local function stage() -- the map is a chest from now on
+		local new = model:GetAttribute("Stage")
+		if type(new) == "string" and CreatureArt.Kinds[new] and animal.kind ~= new and animals[model] == animal then
+			for _, piece in animal.pieces do
+				piece.part:Destroy()
+			end
+			animal.kind = new
+			animal.pieces, animal.art = dress(new, scale)
+		end
+	end
+	model:GetAttributeChangedSignal("Stage"):Connect(stage)
+	stage()
 	model:GetAttributeChangedSignal("Say"):Connect(function()
 		local said = (model:GetAttribute("Say") :: string):match("^%a+") :: string
 		speak(animal, said)
@@ -409,6 +421,7 @@ function poses.Cat(animal: Animal, speed: number): Pose
 	if animal.art.wag then
 		pose.sway, pose.tail = sin(t * 13) * 0.5, 0.1
 	end
+	pose.shell = 0
 	if animal.art.hop and speed > 1 then
 		pose.walk, pose.bound, pose.lift, pose.lean = 0, 0.6, math.max(0, sin(step)) * (0.25 + speed * 0.02), math.cos(step) * 0.12
 	end
@@ -429,6 +442,9 @@ function poses.Cat(animal: Animal, speed: number): Pose
 		pose.lean, pose.head, pose.lids = 0.16, 0.42 + sin(t * 8) * 0.07, 0.35
 	elseif mode == "Hide" then
 		pose.lift, pose.tuck, pose.head, pose.tail, pose.roll, pose.lids = -0.6, 0.85, 0.15, -1.1, sin(t * 38) * 0.01, -0.5
+		if animal.art.shell then
+			pose.shell = 1
+		end
 	elseif mode == "Tired" then
 		pose.lift, pose.tuck, pose.head, pose.tail, pose.lids = -0.66 + sin(t * 9) * 0.06, 0.8, 0.3 + sin(t * 9) * 0.05, -1.15, 0.45
 	elseif mode == "Carried" then -- every cat owner knows this one
@@ -452,7 +468,7 @@ function turns.Cat(animal: Animal, pose: Pose): { [string]: CFrame }
 	end
 	return {
 		Body = CFrame.new(0, pose.lift, 0) * CFrame.Angles(pose.lean, pose.turn, pose.roll),
-		Head = CFrame.Angles(pose.head - pose.lean * 0.6, pose.look, pose.tilt),
+		Head = CFrame.new(0, 0, -1.7 * (pose.shell or 0)) * CFrame.Angles(pose.head - pose.lean * 0.6, pose.look, pose.tilt), -- shell: right in
 		Lids = CFrame.Angles(pose.lids - (animal.art.awake or 0), 0, 0),
 		Tail = CFrame.Angles(pose.tail, 0, pose.sway),
 		TailTip = CFrame.Angles(pose.tail * 0.35, 0, pose.curl),
@@ -762,6 +778,29 @@ local function runLine(animal: Animal, feet: CFrame)
 	line.CFrame = CFrame.lookAt(start + flat / 2, start + flat)
 end
 
+-- The ring of a bat's squeak: light that runs over the floor, and through walls. The server says when it began, see Kinds.Bat.
+local RING = { pace = 40, far = 60 }
+local function ringOf(animal: Animal, feet: CFrame)
+	local began = animal.model:GetAttribute("Ring") :: number?
+	local wide = if began then (workspace:GetServerTimeNow() - began) * RING.pace else 0
+	local ring = animal.model:FindFirstChild("Ring") :: CylinderHandleAdornment?
+	if not began or wide <= 0 or wide > RING.far then
+		if ring then
+			ring:Destroy()
+		end
+		return
+	end
+	if not ring then
+		local new = Instance.new("CylinderHandleAdornment")
+		new.Name, new.Color3, new.Height, new.Adornee = "Ring", Color3.fromHex("BFE9FF"), 1.6, workspace.Terrain
+		new.Parent, ring = animal.model, new
+	end
+	local one = ring :: CylinderHandleAdornment
+	one.Radius, one.InnerRadius = wide, math.max(0, wide - 1.4)
+	one.Transparency = 0.25 + 0.6 * wide / RING.far
+	one.CFrame = CFrame.new(feet.Position + Vector3.yAxis * 0.6) * CFrame.Angles(math.pi / 2, 0, 0)
+end
+
 local function draw(animal: Animal, dt: number)
 	local last = animal.mode
 	local mode = animal.model:GetAttribute("Mode") :: string
@@ -926,8 +965,10 @@ local function draw(animal: Animal, dt: number)
 	if animal.art.beak then
 		haul(animal, world, placed)
 	end
-	if animal.kind == "Gingerbread" or animal.kind == "Frog" then
+	if animal.kind == "Gingerbread" or animal.kind == "Frog" or animal.kind == "GiantCrab" then
 		runLine(animal, feet)
+	elseif animal.kind == "Bat" then
+		ringOf(animal, feet)
 	end
 	local gold = ((animal.model:GetAttribute("Gilded") or 0) :: number) > workspace:GetServerTimeNow()
 	if gold ~= (animal.gold ~= nil) then -- a golden statue for a moment
@@ -996,7 +1037,7 @@ local function draw(animal: Animal, dt: number)
 end
 
 -- A charge throws you. The server took the health already, the push is only for the feeling.
-local THROWS = { Charge = 1, Kicked = 1, Flushed = 0.95, Slipped = 0.6, RunOver = 1.35, Quaked = 0.7, Hurled = 0.8, Handbagged = 1.3, Draught = 0.45, Sneezed = 0.5, Blown = 0.45, HandDried = 0.85 } :: { [string]: number }
+local THROWS = { Charge = 1, Kicked = 1, Flushed = 0.95, Slipped = 0.6, RunOver = 1.35, Quaked = 0.7, Hurled = 0.8, Handbagged = 1.3, Draught = 0.45, Sneezed = 0.5, Blown = 0.45, HandDried = 0.85, Tolled = 1.35, Trampled = 0.7, Drummed = 0.6 } :: { [string]: number }
 local function thrown(away: Vector3, force: number)
 	local character = Players.LocalPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?

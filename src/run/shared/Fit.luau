@@ -89,6 +89,13 @@ Fit.Rows = {
 		Crocodile = { high = 2.5, wide = 4, least = 0.6, needs = "Ground", power = 1 },
 		Santa = { high = 7, wide = 4, least = 0.6, needs = "Ground", power = 1 },
 		Rat = { high = 1.5, wide = 1.5, least = 0.6, needs = "Ground", power = 0 },
+		Baby = { high = 10, wide = 8, least = 0.6, needs = "Ground", power = 1 },
+		Elephant = { high = 9, wide = 6, least = 0.6, needs = "Ground", power = 4 },
+		Troll = { high = 8, wide = 6, least = 0.6, needs = "Ground", power = 2 },
+		GiantCrab = { high = 7, wide = 8, least = 0.6, needs = "Ground", power = 2 },
+		Bat = { high = 5, wide = 5, least = 0.6, power = 0 },
+		Nutcracker = { high = 8, wide = 4, least = 0.6, needs = "Ground", power = 1 },
+		Noob = { high = 5, wide = 4, least = 0.6, needs = "Ground", power = 0 },
 	},
 	Targets = {
 		Chicken = { high = 4.4, wide = 3, least = 0.6, needs = "Ground" },
@@ -129,6 +136,10 @@ Fit.Rows = {
 		Teddy = { high = 3.6, wide = 2.8, least = 0.6, needs = "Ground" },
 		ToyCar = { high = 3, wide = 3.4, least = 0.6, needs = "Ground" },
 		LuckyBlock = { high = 3, wide = 3, least = 0.6, needs = "Ground" },
+		Trophy = { high = 3.6, wide = 2.6, least = 0.6, needs = "Ground" },
+		Turtle = { high = 3, wide = 4, least = 0.6, needs = "Ground" },
+		TreasureMap = { high = 3, wide = 3, least = 0.6, needs = "Ground" },
+		RobotDog = { high = 3.4, wide = 2.6, least = 0.6, needs = "Ground" },
 		Umbrella = { high = 4, wide = 3.6, least = 0.6, needs = "Ground" },
 		Star = { high = 2.6, wide = 2.6, least = 0.6, needs = "Ground" },
 		Crown = { high = 2.4, wide = 2.6, least = 0.6, needs = "Ground" },
@@ -166,6 +177,10 @@ Fit.Rows = {
 		Lag = { clash = { "Swap" } },
 		TrafficLight = { clash = { "Freeze", "Dance", "Slippery", "Wind", "Lava", "Meteors", "Backwards" } }, -- one of them says stop at a time, and standing still has to be possible
 		Sneeze = {},
+		Snow = { needs = "Ground", clash = { "Flood", "Lava", "Slippery", "Sleepy" } },
+		Loudspeaker = {},
+		Quiz = { clash = { "Freeze", "TrafficLight", "Dance", "Backwards", "Meeting" } }, -- one of them wants a step to the side, the others something else
+		Meeting = { clash = { "Dance", "Wind", "Lava", "Meteors", "Quiz" } }, -- standing still has to be possible
 	},
 } :: Rows
 

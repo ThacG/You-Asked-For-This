@@ -250,7 +250,7 @@ return function(run: any, common: any): string
 	for _ in seenPlaces do
 		count += 1
 	end
-	eq(count, 23, "every open place comes")
+	eq(count, #Blanks.Things.Place - #Unfinished.Place, "every open place comes")
 	eq(Daily.sheet(20500).monster, Daily.sheet(20500).monster, "the same everywhere")
 	local midnight = 20500 * 86400
 	eq(Daily.day(midnight), 20500, "a day begins at midnight")

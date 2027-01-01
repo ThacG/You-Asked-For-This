@@ -48,6 +48,7 @@ local Whirl = require(script.Parent.Parent.Creatures.Whirl)
 local StrikeService = require(script.Parent.StrikeService)
 local SurpriseService = require(script.Parent.SurpriseService)
 local Threats = require(ReplicatedStorage.Run.Threats)
+local TaleService = require(script.Parent.TaleService)
 local TrickService = require(script.Parent.TrickService)
 local Toughness = require(ReplicatedStorage.Run.Toughness)
 local TrapService = require(script.Parent.TrapService)
@@ -354,6 +355,7 @@ function ContractService.Unload()
 	Guard.run("End PlaceService.Unload", PlaceService.Unload)
 	Guard.run("End PyramidService.Unload", PyramidService.Unload)
 	Guard.run("End FindService.Unload", FindService.Unload)
+	Guard.run("End TaleService.Unload", TaleService.Unload)
 	Guard.run("End TrickService.Unload", TrickService.Unload)
 	Guard.run("End TrapService.Unload", TrapService.Unload)
 	arms = Toughness.arms()
@@ -723,6 +725,10 @@ function ContractService.Catch(player: Player): boolean
 		StateService.Tell(player, "ArmsFull")
 		return false
 	end
+	local own = TaleService.Catch(player)
+	if own ~= nil then
+		return own
+	end
 	if round.phase == "search" then
 		if not TrickService.Grab(player) then -- not that easily
 			return false
@@ -924,6 +930,11 @@ function ContractService.Load(newSheet: any)
 			Toys.place(car :: Toys.Car, x, z)
 		end
 	end
+	if (habit() == "Podium" or habit() == "Slow" or habit() == "Cross" or habit() == "Key") and map.calm then
+		local floor = Grid.new(map.layout, map.plan, RollingRow.Body)
+		SmashService.Watch(floor, RollingRow.Body)
+		TaleService.Load(map, sheet.spec.target, bird :: Model, sheet.seed, floor, sheet.task)
+	end
 	local body = (bird :: Model).PrimaryPart
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "Catch"
@@ -1013,6 +1024,17 @@ function ContractService.Open(now: number)
 	for _, player in Players:GetPlayers() do
 		Guard.run("Prepare", ContractService.Prepare, player)
 	end
+end
+
+-- More time, for everything that looks at the clock. Not once somebody has pulled the lever to leave.
+function ContractService.Extend(seconds: number)
+	if not ContractService.IsOpen() or round.leaveAt then
+		return
+	end
+	round.deadline += seconds
+	Depth.Extend(seconds)
+	ObjectiveService.Extend(seconds)
+	FindService.Extend(seconds)
 end
 
 function ContractService.IsOpen(): boolean
@@ -1211,7 +1233,9 @@ local function bring(crew: { Player })
 				end
 			end
 		elseif CapsuleService.Contains(root.Position) then
-			deliver()
+			if TaleService.Ready() then -- a map is not a treasure yet
+				deliver()
+			end
 		elseif habit() == "Lifts" and humanoid then
 			if humanoid.Health < health then -- hurt by anything at all
 				pop()
@@ -1234,6 +1258,9 @@ function ContractService.Step(crew: { Player }, now: number): string?
 		Guard.run("Train", drive, now)
 	elseif pace then
 		Guard.run("Pace", walk, now)
+	end
+	if map.calm and not delivered then
+		Guard.run("Tale", TaleService.Step, now, carrier, ObjectiveService.Catchable())
 	end
 	if has("Echoes") and not map.calm then
 		Guard.run("Echoes", chatter, crew, now)
@@ -1326,6 +1353,17 @@ local function trick(player: Player, damage: number, why: string, away: Vector3?
 end
 
 function ContractService.Start()
+	TaleService.Took = function(reason)
+		if round and round.phase == "search" then
+			Contract.step(round, workspace:GetServerTimeNow(), "catch", true)
+			CreatureService.Caught()
+			CreatureService.Held(false)
+			for _, other in if reason then Players:GetPlayers() else {} do
+				StateService.Tell(other, reason :: string)
+			end
+		end
+	end
+	TaleService.Deliver, TaleService.Hold = deliver, place
 	CreatureService.Hit = strike
 	CreatureService.Golden = ProblemService.Golden
 	CreatureService.Drop = function(player)
@@ -1362,6 +1400,7 @@ function ContractService.Start()
 	end
 	SmashService.Hit = crush
 	ProblemService.Hit = crush
+	ProblemService.Extend = ContractService.Extend
 	TrickService.Hit = trick
 	TrapService.Hit = function(player, damage, why, away)
 		if TrickService.Shades(player, why) then
