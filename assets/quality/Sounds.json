@@ -8167,33 +8167,36 @@
   "kin": [],
   "older": "5b18df164180",
   "heard": {
-   "on": "2026-12-31",
-   "stamp": "c3f8b013bad7",
+   "on": "2027-01-01",
+   "stamp": "fb7531554fed",
    "marks": {
-    "recognise": 8,
+    "recognise": 3,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a huge dinosaur roaring 100%, not like a heavy wall grinding over the floor"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "c3f8b013bad7",
    "listened": true,
-   "mark": 5.6,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "fb7531554fed",
+   "mark": 8.0,
    "marks": {
-    "recognise": 4.6,
-    "mood": 6.1,
-    "body": 6.8,
-    "shape": 6.3,
-    "clean": 6.5
+    "recognise": 7.3,
+    "mood": 8.4,
+    "body": 8.1,
+    "shape": 8.0,
+    "clean": 8.3
    },
-   "heard": "heavy motor revving past nearby",
-   "good": "forceful grinding movement",
-   "improve": "filter distance, add structural rumble and corridor reverberation",
-   "redo": ""
+   "heard": "enormous rusty door groaning underground",
+   "good": "convincing distant resonance",
+   "improve": "add structural cracking and masonry friction"
   }
  },
  "OrbHum": {
@@ -14792,33 +14795,36 @@
   ],
   "older": "41f033f1c9b3",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "41f033f1c9b3",
+   "on": "2027-01-01",
+   "stamp": "1a8583b420c9",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 3,
     "loud": 9.5,
-    "real": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a dragon roaring 58%, not like claws slashing three times"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "41f033f1c9b3",
    "listened": true,
-   "mark": 7.4,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "1a8583b420c9",
+   "mark": 8.0,
    "marks": {
-    "recognise": 6.8,
-    "mood": 7.6,
-    "body": 7.3,
-    "shape": 7.5,
-    "clean": 7.6
+    "recognise": 8.0,
+    "mood": 8.1,
+    "body": 7.8,
+    "shape": 8.2,
+    "clean": 7.7
    },
-   "heard": "two whipping strikes with an animal grunt",
-   "good": "aggressive motion",
-   "improve": "add parallel claw scrapes and tearing texture",
-   "redo": ""
+   "heard": "snarling creature swiping three times",
+   "good": "clear accelerating gesture",
+   "improve": "vary scratch textures, soften synthetic hiss"
   }
  },
  "WolfHowl": {

@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 361 | 5 | 1 |
+| [Sounds](#sounds) | 376 | 8.2 | 363 | 4 | 1 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
 
@@ -36,7 +36,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **4.2** | Room Museum (sounds) | Astra: remove regular pulses, establish cavernous reverberation |
 | **4.8** | Room (sounds) | Astra: add indoor reflections, computer fans and occasional desk ticks |
 | **4.8** | Room School (sounds) | Astra: randomise creaks, introduce fluorescent ballast buzz |
-| **5.6** | Office Shift (sounds) | Astra: filter distance, add structural rumble and corridor reverberation |
 | **5.8** | Snow Roll (sounds) | Astra: build accelerating snowy compression and growing mass |
 
 ## Places
@@ -865,20 +864,18 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **4.2** | Room Museum | Astra: remove regular pulses, establish cavernous reverberation | Astra |
 | **4.8** | Room | Astra: add indoor reflections, computer fans and occasional desk ticks | Astra |
 | **4.8** | Room School | Astra: randomise creaks, introduce fluorescent ballast buzz | Astra |
-| **5.6** | Office Shift | Astra: filter distance, add structural rumble and corridor reverberation | Astra |
 | **5.8** | Snow Roll | Astra: build accelerating snowy compression and growing mass | Astra |
 | **6.3** | Spider Step | Astra: layer overlapping claw patterns and heavier foot contacts | Astra |
 | **6.6** | Robot Roll | Astra: isolate electric whine and rubber contact | Astra |
 | **6.7** | Zombie Grab | Astra: add grabbing contact and a wetter undead snarl | Astra |
 | **7.4** | Problem Lava | Astra: add sharper intermittent steam escapes | Astra |
-| **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
 | **7.5** | Passage Whoosh | Astra: add loose stone debris | Astra |
 | **7.6** | Cannon Fly | Astra: add playful flutter and continued wind | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
 | **7.8** | Room Circus | Astra: distinguish canvas snaps from wooden clattering | Astra |
 | **–** | Mirror Turn | nobody has judged it yet | computer |
 
-<details><summary>361 sounds that are good enough</summary>
+<details><summary>363 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -916,6 +913,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Mummy Groan | Astra: strained, decaying voice | Astra |
 | **8** | Nut Drum | Astra: playful pitched attack | Astra |
 | **8** | Office Hum | Astra: convincing electrical fizz | Astra |
+| **8** | Office Shift | Astra: convincing distant resonance | Astra |
 | **8** | Padlock Shut | Astra: decisive compact closure | Astra |
 | **8** | Page Flip 2 | Astra: distinct rustle and landing | Astra |
 | **8** | Parcel Ready | Astra: distinct notification and material sounds | Astra |
@@ -955,6 +953,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Ui Hover 2 | Astra: short natural friction and release | Astra |
 | **8** | Ui Tap 1 | Astra: convincing layered contact | Astra |
 | **8** | Waterfall | Astra: sustained cascade with lively gurgles | Astra |
+| **8** | Wolf Claws | Astra: clear accelerating gesture | Astra |
 | **8** | Yeti Roar | Astra: imposing scale and atmospheric decay | Astra |
 | **8.1** | Alien Chatter | Astra: animated inflection and convincing final grunt | Astra |
 | **8.1** | Bats Swarm | Astra: layered wings and distinct squeaks | Astra |
