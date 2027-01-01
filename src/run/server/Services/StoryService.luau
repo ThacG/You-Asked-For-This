@@ -110,6 +110,12 @@ function StoryService.Sheet(state: Story.State): any
 	}
 end
 
+-- A chapter can bring a map of its own. Nothing for all the others.
+function StoryService.Build(threshold: CFrame, sheet: any): any
+	local chapter = Chapters.get(sheet.story)
+	return if chapter and chapter.build then chapter.build(threshold, sheet) else nil
+end
+
 -- What one player gets for their time, on top of anything else, the experience, and what their profile hears about the chapter.
 function StoryService.Wages(state: Story.State, id: number): (number, number, any)
 	local chapter = Chapters.get(state.n)
@@ -242,6 +248,7 @@ local function person(player: Player): any
 	local speed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
 	return {
 		id = player.UserId, name = player.DisplayName, x = x, z = z, lookX = lookX / long, lookZ = lookZ / long, speed = speed, gait = player:GetAttribute("Gait") or "Walk",
+		high = math.max(0, root.Position.Y - Floor.at(root.Position) - humanoid.HipHeight - root.Size.Y / 2), -- how far their feet are above the ground
 		loud = speed > 4 and player:GetAttribute("Gait") == "Sprint", aboard = CapsuleService.Contains(root.Position),
 	}
 end

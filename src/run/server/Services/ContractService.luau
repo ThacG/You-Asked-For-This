@@ -891,7 +891,7 @@ function ContractService.Load(newSheet: any)
 	local beast = sheet.monster
 	local tall = workspace:GetAttribute("DevGiant") ~= nil
 		or beast ~= nil and (beast.form == "Outside" or Sizes.power((Fit.Rows.Monsters[beast.id] or {} :: any).power or 2, beast.size) >= 4)
-	local own = if extra and not sheet.story then Extras.call("Run", "Build", CapsuleService.Threshold, sheet) else nil -- a place of their own, as Maps/Supermarket returns one
+	local own = if sheet.story then StoryService.Build(CapsuleService.Threshold, sheet) elseif extra then Extras.call("Run", "Build", CapsuleService.Threshold, sheet) else nil -- a place of their own, as Maps/Supermarket returns one
 	map = if type(own) == "table" and own.folder and own.place and own.loot and own.objective then own else (require :: any)(builder).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery"), finds = if extra then nil else FindService.Roll(sheet), flat = tall, land = extra and extra.land }, sheet.spec.location)
 	if not map.seconds and sheet.spec.target ~= "Duck" then -- the first shop only has birds
 		sheet.spec = table.clone(sheet.spec)
