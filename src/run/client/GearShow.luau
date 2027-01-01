@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Client = script.Parent
 local Fx = require(Client:WaitForChild("GearFx"))
+local Fan = require(Client:WaitForChild("GearFxFan"))
 local Glue = require(Client:WaitForChild("GearFxGlue"))
 local Hands = require(Client:WaitForChild("Controllers"):WaitForChild("HandsController"))
 local Kit = require(Client:WaitForChild("Kit"))
@@ -17,6 +18,7 @@ local Paper = require(Client:WaitForChild("GearFxPaper"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Stamp = require(Client:WaitForChild("GearFxStamp"))
 local Stapler = require(Client:WaitForChild("GearFxStapler"))
+local Swap = require(Client:WaitForChild("GearFxSwap"))
 local Wrap = require(Client:WaitForChild("GearFxWrap"))
 
 local GearShow = {}
@@ -46,19 +48,23 @@ local function hand(id: number): Vector3?
 end
 
 Stamp.Sound, Overtime.Sound, Wrap.Sound, Stapler.Sound, Stapler.Hand = sound, sound, sound, sound, hand
-Glue.Sound, Glue.Hand, Paper.Sound = sound, hand, sound
+Fan.Sound, Fan.Hand, Glue.Sound, Glue.Hand, Paper.Sound = sound, hand, sound, hand, sound
 Overtime.Step = function(strength)
 	Hands.Jab(strength)
 end
+Swap.Sound = sound
 Glue.Step, Paper.Step = Overtime.Step, Overtime.Step
 
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
 -- there ---------------------------------------------------------------------------------------------------------------------------------
-local MODELS = { BubbleWrap = "GearWrapRoll", GlueBottle = "GearGlueBottle", GrapplingStapler = "GearStapler", Overtime = "GearCard", PaperStorm = "GearPaperStack", Stamp = "GearStampHand" } :: { [string]: string }
+local MODELS = { BubbleWrap = "GearWrapRoll", DeskFan = "GearFanHand", GlueBottle = "GearGlueBottle", GrapplingStapler = "GearStapler", Overtime = "GearCard", PaperStorm = "GearPaperStack", Stamp = "GearStampHand", SwapShift = "GearSwapCards" } :: { [string]: string }
 local HANDS = {
 	BubbleWrap = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.9, 1.1, 0.9), WRAP, Enum.Material.SmoothPlastic
 		base.Shape = Enum.PartType.Cylinder
+	end,
+	DeskFan = function(base: Part)
+		base.Size, base.Color, base.Material = V(1.1, 1.3, 0.6), RUN, Enum.Material.Metal
 	end,
 	GlueBottle = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.7, 1.4, 0.6), Kit.IVORY, Enum.Material.SmoothPlastic
@@ -74,6 +80,9 @@ local HANDS = {
 	end,
 	Stamp = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.7, 1, 0.7), INK, Enum.Material.Wood
+	end,
+	SwapShift = function(base: Part)
+		base.Size, base.Color, base.Material = V(0.6, 0.9, 0.08), INK, Enum.Material.SmoothPlastic
 	end,
 } :: { [string]: (Part) -> () }
 
@@ -117,14 +126,16 @@ end
 
 GearShow.List = {
 	BubbleWrap = { Cast = Wrap.Cast, Pop = Wrap.Pop, Off = Wrap.Off },
+	DeskFan = { Cast = Fan.Cast, Push = Fan.Push, Over = Fan.Over, Flat = Fan.Flat, Off = Fan.Off },
 	GlueBottle = { Cast = Glue.Cast, Hold = Glue.Hold, Giant = Glue.Giant, Off = Glue.Off },
 	GrapplingStapler = { Pull = Stapler.Pull, Loot = Stapler.Loot, Snag = Stapler.Snag },
 	Overtime = { Cast = Overtime.Cast, Off = Overtime.Off },
 	PaperStorm = { Cast = Paper.Cast, Torn = Paper.Torn, Off = Paper.Off },
 	Stamp = { Cast = Stamp.Cast, Bounce = Stamp.Bounce, Off = Stamp.Off },
+	SwapShift = { Cast = Swap.Cast, Swap = Swap.Swap, Off = Swap.Off },
 } :: { [string]: { [string]: (Event) -> () } }
 
-local HOLDS = { BubbleWrap = 1.1, GlueBottle = 1, GrapplingStapler = 1, PaperStorm = 0.3, Stamp = 1.1 } :: { [string]: number }
+local HOLDS = { BubbleWrap = 1.1, DeskFan = 0.12, GlueBottle = 1, GrapplingStapler = 1, PaperStorm = 0.3, Stamp = 1.1, SwapShift = 0.9 } :: { [string]: number }
 
 function GearShow.Play(event: Event)
 	local act = GearShow.List[event.kind] and GearShow.List[event.kind][event.what]
@@ -159,6 +170,7 @@ function GearShow.Start()
 			Paper.Watch(player, clock)
 		end
 		Glue.Watch(clock)
+		Fan.Watch(clock)
 		local map = workspace:FindFirstChild("ContractMap")
 		for _, part in if map then map:GetChildren() else {} do
 			local till = part:GetAttribute("Flinch")

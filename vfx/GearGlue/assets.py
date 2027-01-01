@@ -1,7 +1,7 @@
 """Pictures of the glue bottle. Run `flare bake vfx/GearGlue`.
 
 GlueString is one strand, its length down the picture, thick at both ends. GlueTorn is half of one that has snapped, its tip at the bottom.
-GlueDrops are four drops, GlueRing a ripple, GlueShine the light of a window on something wet, GluePrint a pale shoe print, and GlueEdge what
+GlueDrops are four drops, GlueRing a ripple, GluePrint a pale shoe print, and GlueEdge what
 somebody who is stuck sees at the lower edge of their own view."""
 import math
 import pathlib
@@ -84,13 +84,6 @@ lip = smooth(np.abs(far-at), wide, wide-.014)
 trough = smooth(np.abs(far-at+.085), wide*.9, wide*.9-.02)*.55
 c = rgb("#fff3cf")*lip[..., None]+rgb("#b06f22")*(1-lip)[..., None]
 save(np.dstack([c, np.maximum(lip, trough)]), out/"GlueRing.png", (256, 256))
-
-# The window in the shine: four panes, bent round the rim
-n = 1024
-yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)/n*2-1
-u, v = xx, yy+.34*xx*xx-.10
-pane = smooth(np.abs(u), .80, .77)*smooth(np.abs(v), .40, .37)*smooth(np.abs(u+.06), .035, .055)*smooth(np.abs(v), .028, .048)
-save(np.dstack([np.broadcast_to(rgb("#fffdf4"), (n, n, 3)), pane*(.95-.25*smooth(xx, -.2, .9))]), out/"GlueShine.png", (128, 128))
 
 # The shade under it: dark close by, soft outside, and nowhere square
 n = 512

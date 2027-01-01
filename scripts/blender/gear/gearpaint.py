@@ -2,16 +2,19 @@
 of the time card. The game only shows the colour picture, so gloss has to be in it. Everything is painted in the space of the model."""
 import numpy as np
 import looks
+import gluepool
 import tones
 
 tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("glacq", "741E12", "brick"), ("glacqD", "6A311D", "woodD"), ("glacqL", "C98F58", "woodL"), ("gbrass", "B9822F", "brass"), ("gbrassD", "8A5F1E", "crust"),
     ("grub", "33313B", "charcoal"), ("grubD", "26242E", "ink"), ("ggrip", "3A3634", "ink"), ("gviolet", "6B3FD4", "violet"), ("gvioletL", "8A63EA", "violet"),
-    ("gred", "9A251E", "red"), ("gredD", "7C1A16", "darkred"), ("gorange", "E0661C", "orange"), ("gorangeD", "A54612", "brick"),
+    ("gred", "9A251E", "red"), ("gredD", "7C1A16", "darkred"), ("gorange", "E0661C", "orange"), ("gorangeD", "A54612", "brick"), ("gorangeL", "F57A22", "orange"),
     ("givory", "F7DDBA", "cream"), ("givoryD", "D6B48F", "tan"), ("givoryL", "F6E2C6", "cream"), ("gsteel", "9A9087", "steel"), ("gsteelD", "605A57", "gunmetal"),
     ("gwire", "A89E95", "steel"), ("ghole", "1B1A1D", "ink"), ("gfoil", "B6D0E6", "glazeL"), ("gfoilD", "A0C0DB", "glazeL"), ("gbub", "B4D5EA", "glazeL"),
     ("gcard", "F1D5B2", "paper"), ("gcore", "B47A45", "tan"), ("gglue", "F4D596", "cream"), ("gglueD", "C48F45", "tan"), ("gink", "22222A", "ink"),
-    ("gform", "FFF3DA", "paper"), ("gfold", "FFEFD0", "paper"), ("gcarbon", "2D3E88", "ink"), ("gsoot", "3B3941", "ink")]})
+    ("gform", "FFF3DA", "paper"), ("gfold", "FFEFD0", "paper"), ("gcarbon", "2D3E88", "ink"), ("gsoot", "3B3941", "ink"),
+    ("gshine", "FFF6E2", "cream"), ("gair", "F3DDAE", "cream"), ("gamber", "B8701F", "tan"), ("gdust", "D8BE93", "tan"),
+    ("gswap", "8E42E6", "violet"), ("gswapD", "2B2634", "ink"), ("gswapL", "FFF0D2", "paper"), ("gswapC", "B79BD6", "violet")]})
 F = looks.Finish
 FINISHES = {
     "lacquer": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
@@ -26,8 +29,13 @@ FINISHES = {
     "layers": (F("leather_white", 3, .99, (.1, .25), 0, .1, "E6F3FB", .2), None),
     "bubble": (F("leather_white", 3, 1, (.04, .12), 0, 0, "", .05), None),
     "glue": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
+    "shine": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
+    "air": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
+    "dust": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "dried": (F("leather_white", 3, .98, (.3, .5), 0, 0, "", .05), None),
     "form": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
+    "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
+    "torn": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "carbon": (F("white_plaster_02", 3, .96, (.45, .7), 0, .15, "C9AE7C", .2), None),
     "stock": (F("white_plaster_02", 3, .96, (.7, .9), 0, .25, "C9AE7C", .2), None)}
 tones.FINISHES.update(FINISHES)
@@ -193,22 +201,54 @@ def wet(x, k=1., print_=False):
 
 
 def glue(x, k=1., flat=False):
-    """Wood glue: light inside, amber where it is thick or turns away, and hard windows of light on everything round. flat: a puddle, seen from above."""
+    """Wood glue, like honey: dark amber where it is thick or turns away, pale where it is thin. Nothing in it is as bright as the light on it,
+    or a strong lamp makes yellow plastic of it. flat: the puddle, seen from above."""
     c, p, n = x['c'], x['p'] * k, x['n']
-    c[:] = rgb('F7DDA0')
-    mix(c, 'FFEFC6', step(.5, .75, fbm(p * np.array([.55, .55, 1.]), 101, 3)) * .6)
-    mix(c, 'E2AE5C', step(.62, .36, fbm(p * np.array([.8, .8, 1.]), 103, 3)) * .4)
-    mix(c, 'D99A45', step(.72, .25, n[:, 2]) * (.85 if flat else .26))                # the sides of the rim, and below
-    mix(c, 'A8641F' if flat else 'C98A42', step(.25, -.45, n[:, 2]) * (.85 if flat else .6))
+    flow = fbm(p * np.array([.55, .55, 1.]) + 1.6 * fbm(p * .35, 109, 2)[:, None], 101, 3)
     if flat:
-        mix(c, 'FFF3D2', step(.9, .985, n[:, 2]) * np.exp(-((p[:, 2] / k - .46) / .09) ** 2) * .7)      # the back of the rim catches the lamp
-        mix(c, 'C7822F', np.exp(-((n[:, 2] - .8) / .07) ** 2) * (p[:, 2] / k < .4) * .5)            # a darker line inside it
-    else:                                                                          # light that has gone through it comes out on the lower side
-        mix(c, 'FFD98A', np.exp(-((n[:, 2] + .3) / .22) ** 2) * .55)
-        mix(c, 'FFF6DC', np.exp(-((n[:, 2] - .5) / .25) ** 2) * .5)
+        d = gluepool.inland(x['p'])
+        c[:] = rgb('D69F4B')
+        mix(c, 'E8BE78', step(.55, 1.5, d))                                         # paler the thinner it is
+        mix(c, 'F0D29B', step(1.3, 2.9, d))
+        mix(c, 'F8E6BD', step(.52, .60, flow) * step(.69, .60, flow) * step(.9, 1.5, d) * .6)      # slow folds in the middle
+        mix(c, 'D39B4A', step(.45, .30, flow) * step(.9, 1.5, d) * .45)
+        mix(c, 'EDC47A', np.exp(-((d - .50) / .15) ** 2) * step(.6, .95, n[:, 2]) * .6)          # light that comes through its crest
+        mix(c, 'B8701C', step(.42, .16, d) * .8)
+        mix(c, 'A45A10', step(.20, .04, d) * .85)                                    # and the dark amber at its foot
+        mix(c, '74390A', step(.07, -.01, d) * .7)
+        mix(c, 'F0A23C', np.exp(-((n[:, 2] - .30) / .13) ** 2) * step(.35, .12, d) * .5)          # with a warm glow just above
+    else:
+        c[:] = rgb('DCA857')
+        mix(c, 'F0CC8C', step(.5, .72, flow) * .55)
+        mix(c, 'B8741F', step(.45, -.35, n[:, 2]) * .6)
+        mix(c, '8A4A10', step(-.35, -.95, n[:, 2]) * .6)
+        mix(c, 'F2C97E', np.exp(-((n[:, 2] + .25) / .18) ** 2) * .45)                  # light that has gone through it comes out on the lower side
+        mix(c, 'EFCB8A', np.exp(-((n[:, 2] - .5) / .22) ** 2) * .5)
+        if x['key'] == 'gamber':
+            mix(c, '9A5A16', np.full(len(c), .7, 'f'))
     lit = spot(n, (-.5, -.6, .62), 60) + .8 * spot(n, (.58, .5, .64), 64) + .55 * spot(n, (.1, -.9, .35), 70) + (0 if flat else spot(n, (-.85, .45, .3), 50) + spot(n, (.9, -.35, .3), 50))
-    mix(c, 'FFFFFF', step(.3, .55, lit) * .95)
-    mix(c, 'FFF8E6', step(.08, .3, lit) * .5)
+    mix(c, 'FFF6E0', step(.3, .55, lit) * (.35 if flat else .9))
+    mix(c, 'FFEBC2', step(.06, .32, lit) * (.35 if flat else .5))
+
+
+def air(x, k=1.):
+    """The skin of a clear bubble: nothing in the middle, a darker line where it stands in the glue."""
+    c, p = x['c'], x['p']
+    c[:] = rgb('F6E6C2')
+    mix(c, 'C98B3C', step(.42, .02, p[:, 2]) * .8)
+    mix(c, '8F5518', step(.12, .0, p[:, 2]) * .8)
+
+
+def dust(x, k=1.):
+    """Puffs as somebody would draw them: three steps of sand, darkest where two of them meet."""
+    c, p, n = x['c'], x['p'], x['n']
+    way = n @ np.array([-.35, -.40, .85], 'f') + (fbm(p * 1.2, 141, 3) - .5) * .3
+    c[:] = rgb('CBAE80')
+    mix(c, '9E8058', step(.16, .08, way))
+    mix(c, '7C6242', step(-.18, -.28, way))
+    mix(c, 'E6D0A2', step(.56, .64, way))
+    mix(c, 'F6E8C6', step(.86, .92, way))
+    mix(c, '8A6D48', step(.16, .03, p[:, 2]) * .6)
 
 
 def form(x, k=1., folded=False):
@@ -221,6 +261,9 @@ def form(x, k=1., folded=False):
     mix(c, 'D9BC88', step(.55, .8, fbm(p * .7, 115, 3)) * .22)
     u, v = q[:, 0] * size[:, 0], q[:, 1] * size[:, 1]                                # in studs from its middle
     line = lambda d, w=.006: step(w + .026, w, np.abs(d))                          # as thin as one pixel can show it
+    if folded and k < 1:                                                             # every side of a fold has its own tone, or a bird is one white spot
+        mix(c, 'B58E58', step(.35, -.25, n @ np.array([-.45, -.35, .82], 'f')) * .5)
+        mix(c, '4A3524', step(.055, .02, far) * .8)
     if folded:                                                                       # a bird: lines run over every fold, each its own way
         gap = .27
         ink = np.maximum(line((v + .05) / gap - np.round((v + .05) / gap), .03), line(u - .04) * .9)
@@ -239,6 +282,25 @@ def form(x, k=1., folded=False):
     mix(c, '6C9FC8', ink * (.56 + .34 * step(.3, .5, fbm(p * 2.4, 117, 2))))
     mix(c, 'C7A570', step(.25, -.5, n[:, 2]) * .25)                                   # it turns away from the lamps
     mix(c, 'FFF6DF', step(.3, .9, n[:, 2]) * .35)
+    inked(x, k, far)
+
+
+def inked(x, k, far):
+    """The sheets of the column: some are older than others, each lies in the shade of the one above it, and ink runs round all of them."""
+    if 'tone' not in x:
+        return
+    c, p, q, tone = x['c'], x['p'] * k, x['q'], x['tone']
+    mix(c, 'D2AE74', step(.5, 1, tone) * .5)
+    mix(c, 'FFF8E6', step(.35, 0, tone) * .5)
+    mix(c, '5A4028', step(.3, 1., q[:, 1]) * .28)                                    # under the next one
+    mix(c, '1E1719', step(.105, .06, far + (fbm(p * 2, 151, 2) - .5) * .05))
+
+
+def stroke(x, k=1.):
+    """A line of wind, as with a dry brush: ivory, a little warmer where the brush ran out."""
+    c, p = x['c'], x['p'] * k
+    c[:] = rgb('FFF6DF')
+    mix(c, 'EBCF9C', step(.58, .7, fbm(p * np.array([2.2, .5, 2.2]), 131, 3)) * .55)
 
 
 def carbon(x, k=1.):
@@ -252,6 +314,10 @@ def carbon(x, k=1.):
     mix(c, rub, step(.022, .004, crease) * .5)
     mix(c, rub, step(.2, .95, n[:, 2]) * .25)
     mix(c, '15141B', step(.1, -.6, n[:, 2]) * .5)
+    if 'tone' in x:
+        if x['key'] == 'gcarbon':
+            mix(c, '2F4FC4', np.full(len(c), .55, 'f'))
+        inked(x, k, far)
 
 
 def dried(x, k=1.):
@@ -362,6 +428,21 @@ def card_print(back=False, size=(3.1, 4.75), px=170):
             if t:
                 write(t, x, 1.3 + 3.05 * (i + .5) / 9 + (i * 37 % 5 - 2) * .008, .13, (96, 62, 190, 255), 4)
     return im.astype('f')
+
+
+def torn(x, k=1.):
+    """Coloured paper that was torn along its fibres: light and dark streaks the long way, and a pale soft edge."""
+    c, p = x['c'], x['p'] * k
+    f = fbm(p * np.array([2.6, .6, 2.6]), 141, 3)
+    if x['key'] == 'gswapL':
+        c[:] = rgb('FFF2D8')
+        mix(c, 'E2C79A', step(.52, .72, f) * .6)
+    else:
+        a, lo, hi = ('9B47F2', '7432CE', 'BF8EFF') if x['key'] == 'gswap' else ('2C2735', '1A1720', '4A4258')
+        c[:] = rgb(a)
+        mix(c, lo, step(.50, .34, f) * .8)
+        mix(c, hi, step(.56, .72, f) * .7)
+        mix(c, hi, np.exp(-((np.mod(p[:, 1] * .9 + f * .8, 1.) - .5) / .05) ** 2) * .28)     # creases across it
 
 
 _CARD = None

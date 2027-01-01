@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
 | [Characters](#characters) | 121 | 8.3 | 121 | 0 | 0 |
-| [Models](#models) | 1444 | 8.2 | 1200 | 0 | 0 |
+| [Models](#models) | 1471 | 8.2 | 1226 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 17 | 8.5 | 17 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
@@ -607,6 +607,26 @@ Average 8.4
 | **8.7** | Ring Planet |
 | **9** | Reactor Column |
 
+### Gear
+
+Average 8.5
+
+| Mark | Models |
+| ---: | --- |
+| **7.8** | Gear Glue Blot |
+| **8** | Gear Glue Lump, Gear Glue Core, Gear Glue Bubble, Gear Glue Bubble Gleam, Gear Glue String, Gear Glue Torn, Gear Paper Dust, Gear Swap Rag |
+| **8.1** | Gear Swap Twist |
+| **8.2** | Gear Glue Dry, Gear Glue Mound |
+| **8.3** | Gear Swap Figure |
+| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note |
+| **8.5** | Gear Glue Blob, Gear Swap Cards |
+| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl |
+| **8.7** | Gear Wrap Roll |
+| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan |
+| **8.9** | Gear Clip |
+| **9** | Gear Stamp Hand, Gear Clock |
+| **9.1** | Gear Stamp Giant, Gear Card |
+
 ### Pool
 
 Average 8.5
@@ -809,21 +829,16 @@ Average 8.7 · [picture](../assets/previews/sheets/Beach.jpg)
 | **9.1** | Lighthouse, Tiki Bar, Giant Sandcastle, Pier Wheel |
 | **9.2** | Ship Wreck |
 
-### Gear
+### Zoo
 
-Average 8.7
+Average 9.0
 
 | Mark | Models |
 | ---: | --- |
-| **8.3** | Gear Glue Lump |
-| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Back, Gear Paper Litter |
-| **8.5** | Gear Glue Dry, Gear Glue Blob |
-| **8.6** | Gear Wrap Worn, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core |
-| **8.7** | Gear Wrap Roll, Gear Glue Puddle |
-| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack |
-| **8.9** | Gear Clip |
-| **9** | Gear Stamp Hand, Gear Clock |
-| **9.1** | Gear Stamp Giant, Gear Card |
+| **8.7** | Hippo Jaw |
+| **8.8** | Hippo |
+| **9** | Zoo Giraffe, Zoo Flamingo, Sleeping Lion |
+| **9.1** | Giraffe Neck, Zoo Meerkat, Lion Head |
 
 ### Lobby
 
