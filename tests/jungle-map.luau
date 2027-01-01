@@ -84,10 +84,19 @@ return function(run: any, server: any, Field: any, from: number, to: number)
 			check(say(`body {body} gets in front of the temple`), steps[id(v.lane, 230)] ~= nil)
 		end
 		local foot = Maze.walk(alone, 2)
-		check(say("the idol can be reached on foot"), foot[id(v.temple.x + 6, v.temple.z + 1)] ~= nil)
+		check(say("the idol can be reached on foot"), foot[id(v.temple.x + 8, v.temple.z - 4)] ~= nil)
+		local slim = Maze.walk(alone, 1) -- a niche is 5 studs wide, somebody fits and the grid of the planner is coarse
 		for _, side in { -1, 1 } do
-			check(say("the niches of the temple are open"), foot[id(v.temple.x + side * 10, v.temple.z - 17)] ~= nil)
-			check(say("and safe"), not Jungle.hit(v, 2, v.temple.x + side * 10, v.temple.z - 17, 2, 2))
+			for _, niche in Jungle.Niches do
+				local z = v.temple.z - (niche.from + niche.to) / 2
+				check(say(`the niches of the temple are open, {side} {niche.from}`), slim[id(v.temple.x + side * 10, z)] ~= nil)
+				for t = 0, 6, 0.1 do
+					check(say("and safe"), not Jungle.hit(v, t, v.temple.x + side * 8.5, z, niche.up, 2))
+				end
+			end
+			for t = 0, 6, 0.1 do
+				check(say("so are the bays of the hall"), not Jungle.hit(v, t, v.temple.x + side * 8.5, v.temple.z + Jungle.Stand.z, Jungle.Hall.up, 2))
+			end
 		end
 
 		-- Out of the gorge.
@@ -132,7 +141,7 @@ return function(run: any, server: any, Field: any, from: number, to: number)
 		-- Where things lie.
 		for name, list in { loot = plan.loot, hides = plan.hides, food = plan.food, start = { plan.chicken, plan.hunter } } do
 			for _, spot in list do
-				check(say(`{name} lies where anybody gets at it`), not Jungle.off(v, spot.x, spot.z) and foot[id(spot.x, spot.z)] ~= nil)
+				check(say(`{name} lies where anybody gets at it`), not Jungle.off(v, spot.x, spot.z) and (name == "start" or not Vale.rooted(plan, spot.x, spot.z, 1)) and foot[id(spot.x, spot.z)] ~= nil)
 			end
 		end
 		check(say("there is enough to find"), #plan.loot >= 40)
@@ -142,7 +151,7 @@ return function(run: any, server: any, Field: any, from: number, to: number)
 		local over = 0
 		for _, vine in v.vines do
 			over += if vine.line then 1 else 0
-			check(say("every vine hangs from a tree that stands"), plan.pieces[vine.tree].kind == "KapokTree" and near(plan.pieces[vine.tree], vine) < 23)
+			check(say("every vine hangs from a tree that stands"), plan.pieces[vine.tree].kind == "KapokTree" and near(plan.pieces[vine.tree], vine) < 26)
 			local ground = plan.height(vine.x, vine.z)
 			check(say("its end is within reach"), vine.line or vine.deck or math.abs(vine.y - Jungle.Hang - ground - 5) < 0.1)
 			if not vine.line then
@@ -172,13 +181,41 @@ return function(run: any, server: any, Field: any, from: number, to: number)
 		for t = 0, 9, 0.1 do
 			local x, y, z, _, still = Jungle.roll(v, t)
 			check(say("the stone never comes near the capsule"), z >= 165)
-			check(say("it rolls on the ground"), still or z < 177 or math.abs(y - Jungle.Stone - plan.height(x, z)) < 0.9)
+			if not still and z > 183 then -- it touches what is under it, and never sinks in
+				local gap = math.huge
+				for off = -6, 6, 0.1 do
+					gap = math.min(gap, y - plan.height(x, z + off) - math.sqrt(math.max(0, 36 - off * off)))
+				end
+				check(say(`it rolls on the ground, {gap}`), math.abs(gap) < 0.25)
+			end
 			for _, thing in if z > 178 and z < 290 then plan.things else {} do
 				check(say(`nothing is in its way, {thing.kind}`), math.abs(thing.x - x) > thing.w / 2 + 5.9 or math.abs(thing.z - z) > thing.d / 2 + 5.9)
 			end
 		end
 		check(say("and comes to rest"), select(5, Jungle.roll(v, 9)))
 		check(say("the numbers are those of the model"), Furniture.List.SlothTemple.d / 2 == Jungle.Front and Vale.Trees == 4)
+		-- The floor somebody walks on in the temple is the top of its solid boxes, everywhere.
+		for dx = -11.5, 11.5, 0.5 do
+			for dz = -31.5, 26, 0.5 do
+				local rules = Jungle.ramp(v, v.temple.x + dx, v.temple.z + dz)
+				if seed == from and rules > 0 then
+					local top, covered = 0, false
+					for i, s in Furniture.List.SlothTemple.solids :: any do
+						local tilt = math.rad(s[7] or 0)
+						local z = -dz -- its mouth looks at the capsule
+						if math.abs(dx - s[1]) <= s[4] / 2 and math.abs(z - s[3]) <= s[6] / 2 * math.cos(tilt) + s[5] / 2 * math.sin(tilt) then
+							local high = if s[7] then s[2] + s[5] / 2 / math.cos(tilt) - (z - s[3]) * math.tan(tilt) else s[2] + s[5] / 2
+							if table.find(Furniture.List.SlothTemple.floor :: any, i) then
+								top = math.max(top, math.min(high, 10.4))
+							elseif s[2] - s[5] / 2 < rules + 5 then
+								covered = true -- a wall
+							end
+						end
+					end
+					check(`the floor of the temple at {dx} {dz} is {top}, not {rules}`, covered or math.abs(top - rules) < 0.3)
+				end
+			end
+		end
 		check(say("the clock fits"), plan.seconds >= 200)
 	end
 	return `{passed + #failed} checks, {#failed} failed. Seeds {from} to {to}, {math.round(tries / (to - from + 1) * 10) / 10} tries each, at most {worst}` .. (if #failed > 0 then "\nFAILED: " .. table.concat(failed, " | ") else "")

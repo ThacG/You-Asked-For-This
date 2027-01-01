@@ -153,8 +153,8 @@ function Vale.fixed(random: any, board: any, pieces: { any }, things: { any }, t
 	end
 
 	-- Two vines over the gorge, so that there is one to jump at from both sides. Each hangs from a tree on its bank.
-	local lean = random:NextInteger(0, 1) * 22 - 11
-	local one, two = tree(v.line + lean, NEAR - 9), tree(v.line - lean, FAR + 9)
+	local lean = random:NextInteger(0, 1) * 32 - 16 -- their roots reach 12 studs, and the run-up stays free
+	local one, two = tree(v.line + lean, NEAR - 12.5), tree(v.line - lean, FAR + 12.5)
 	if not one or not two then
 		return false
 	end
@@ -175,18 +175,18 @@ function Vale.fixed(random: any, board: any, pieces: { any }, things: { any }, t
 			if not a or not b then
 				continue
 			end
-			local mark = #pieces
-			if not try("KapokTree", x - half, z, 0, a) then
+			local mark, own = #pieces, #things + 1 -- the two stand closer together than others
+			if not try("KapokTree", x - half, z, math.pi / 4, a) then
 				continue
 			end
-			if not try("KapokTree", x + half, z, 0, b) then
+			if not try("KapokTree", x + half, z, math.pi / 4, b, own) then
 				-- The first one may stay: a tree is a tree, and it gets vines below.
 				table.insert(v.trees, { x = x - half, z = z, index = mark + 1 })
 				continue
 			end
 			table.insert(v.nests, { x = x, z = z, y = 0, decks = { { x = x - half, z = z }, { x = x + half, z = z } }, trees = { mark + 1, mark + 2 } })
 			for _, side_ in { -1, 1 } do -- the feet of the two ladders
-				table.insert(v.doors, { x = x + side_ * half, z = z + side_ * 11, w = 7, d = 8 })
+				table.insert(v.doors, { x = x + side_ * (half + Jungle.Rung + 3), z = z, w = 8, d = 7 })
 			end
 			hang(x - half - 16, z, mark + 1, #v.nests)
 			hang(x + half + 16, z, mark + 2, #v.nests)
@@ -218,7 +218,7 @@ function Vale.fixed(random: any, board: any, pieces: { any }, things: { any }, t
 			local found = false
 			for spin = 0, 11 do -- a place for the vine with a little room around it, over open ground
 				local a = turn + way * math.pi + spin * math.pi / 12 * (if way == 0 then 1 else -1)
-				local x, z = at.x + math.sin(a) * 13, at.z + math.cos(a) * 13
+				local x, z = at.x + math.sin(a) * 16, at.z + math.cos(a) * 16
 				if room(x, z) and math.abs(x) < 168 and z < 312 and Vale.clear(v, { x = x, z = z, w = 6, d = 6 }) and (x * x + z * z > 40 * 40) then
 					hang(x, z, at.index)
 					found = true
@@ -245,7 +245,7 @@ function Vale.fixed(random: any, board: any, pieces: { any }, things: { any }, t
 			fine = fine and (other.x - x) ^ 2 + (other.z - z) ^ 2 > 34 ^ 2
 		end
 		for _, nest in v.nests do
-			fine = fine and not (math.abs(nest.x - x) < 32 and math.abs(nest.z - z) < 15)
+			fine = fine and not (math.abs(nest.x - x) < 40 and math.abs(nest.z - z) < 15)
 		end
 		for _, thing in if fine then things else {} do
 			fine = fine and (math.abs(thing.x - x) > thing.w / 2 + 6.5 or math.abs(thing.z - z) > thing.d / 2 + 6.5)
@@ -258,15 +258,29 @@ function Vale.fixed(random: any, board: any, pieces: { any }, things: { any }, t
 	return #v.plants == Jungle.Plants
 end
 
+-- Is this on a root of a big tree? The planner only knows the trunk, because everybody jumps over the rest.
+function Vale.rooted(plan: any, x: number, z: number, more: number): boolean
+	for _, piece in plan.pieces do
+		if piece.kind == "KapokTree" and (piece.x - x) ^ 2 + (piece.z - z) ^ 2 < (14 + more) ^ 2 then
+			local sin, cos = math.sin(piece.turn), math.cos(piece.turn)
+			local a, b = math.abs((x - piece.x) * cos - (z - piece.z) * sin), math.abs((x - piece.x) * sin + (z - piece.z) * cos)
+			if math.max(a, b) < 12 + more and math.min(a, b) < 4 + more then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 -- Takes away what would lie where nobody gets at it, and sends up the parrots. Says what is wrong, if anything is.
 function Vale.settle(random: any, plan: any): string?
 	local v: Jungle.Vale = plan.vale
-	if Jungle.off(v, plan.chicken.x, plan.chicken.z, 2) or Jungle.off(v, plan.hunter.x, plan.hunter.z, 4) then
+	if Jungle.off(v, plan.chicken.x, plan.chicken.z, 2) or Jungle.off(v, plan.hunter.x, plan.hunter.z, 4) or Vale.rooted(plan, plan.chicken.x, plan.chicken.z, 2) then
 		return "a start in the gorge, in the temple or in front of the stone"
 	end
 	for _, spots in { plan.loot, plan.hides, plan.food } do
 		for i = #spots, 1, -1 do
-			if Jungle.off(v, spots[i].x, spots[i].z) then
+			if Jungle.off(v, spots[i].x, spots[i].z) or Vale.rooted(plan, spots[i].x, spots[i].z, 1) then
 				table.remove(spots, i)
 			end
 		end
@@ -309,7 +323,7 @@ function Vale.height(seed: number, land: any, plan: any, flats: { any }): (numbe
 	local v: Jungle.Vale = plan.vale
 	table.insert(flats, { x = v.temple.x, z = v.temple.z, w = 82, d = 70, level = 0, soft = 16 })
 	for _, nest in v.nests do
-		table.insert(flats, { x = nest.x, z = nest.z, w = Jungle.Apart + 20, d = 20, soft = 12 })
+		table.insert(flats, { x = nest.x, z = nest.z, w = Jungle.Apart + 28, d = 20, soft = 12 })
 	end
 	table.insert(flats, { x = v.lane, z = 220, w = 18, d = 90, level = 0, soft = 10 })
 	table.insert(flats, { x = 0, z = (Jungle.Pool.from + FAR + 14) / 2, w = 420, d = FAR + 14 - Jungle.Pool.from, level = 0, soft = 14 })
@@ -319,7 +333,7 @@ function Vale.height(seed: number, land: any, plan: any, flats: { any }): (numbe
 		if z > Jungle.Pool.from - 1 and z < FAR then
 			return hills(x, z) - Jungle.down(v, x, z)
 		end
-		return hills(x, z) + Jungle.ramp(v, x, z)
+		return hills(x, z) + Jungle.ramp(v, x, z) -- the floor of the temple is part of its model, see earth in Maps/Outdoors
 	end
 	for _, nest in v.nests do
 		nest.y = height(nest.x, nest.z)

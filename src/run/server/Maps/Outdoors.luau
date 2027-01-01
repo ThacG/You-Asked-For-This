@@ -127,7 +127,7 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 			local at = threshold:PointToObjectSpace(Vector3.new(from.X + (i - 0.5) * VOXEL, threshold.Y, from.Z + (k - 0.5) * VOXEL))
 			local x, z = -at.X, at.Z
 			local out = beyond(plan, x, z)
-			local top = threshold.Y + FEET + (if plan.town then Streets.bed(plan.town, x, z) else rise(plan, x, z, out))
+			local top = threshold.Y + FEET + (if plan.town then Streets.bed(plan.town, x, z) else rise(plan, x, z, out)) - (if plan.vale then Jungle.ramp(plan.vale, x, z) else 0) -- the temple brings its own floor
 			if tomb then
 				local under = tomb:PointToObjectSpace(Vector3.new(from.X + (i - 0.5) * VOXEL, tomb.Y, from.Z + (k - 0.5) * VOXEL))
 				if math.abs(under.X) < 6 and under.Z > 0 and under.Z < 41 then
@@ -287,7 +287,15 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			elseif wall and ready then
 				size -= Vector3.new(if size.X > 4 then ROUND else TIDY, if size.Y > 4 then ROUND else TIDY, if size.Z > 4 then ROUND else TIDY) * 2
 			end
-			local part = block(home, if i == 1 then kind else "Solid", size, at * CFrame.new(solid[1], solid[2], solid[3]) * CFrame.Angles(math.rad(solid[7] or 0), 0, math.rad(solid[8] or 0)), color, { Transparency = if ready and not wall then 1 else 0, CastShadow = not ready })
+			local spot = at * CFrame.new(solid[1], solid[2], solid[3]) * CFrame.Angles(math.rad(solid[7] or 0), 0, math.rad(solid[8] or 0))
+			if row.floor and table.find(row.floor, i) then -- it stays when the rest breaks, or whoever is inside would fall. A plain copy a hair below it shows then
+				block(shell, "Floor", size, spot, color, { Transparency = if ready then 1 else 0, CastShadow = false })
+				if ready then
+					block(shell, "Floor", size - Vector3.one * 0.3, spot, color, { Material = Enum.Material.Slate, CanCollide = false, CanQuery = false, CastShadow = false })
+				end
+				continue
+			end
+			local part = block(home, if not first then kind else "Solid", size, spot, color, { Transparency = if ready and not wall then 1 else 0, CastShadow = not ready })
 			first = first or part
 		end
 		ShopDress.Put(home, kind, at)
@@ -304,7 +312,15 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			Decks.fall(home, at.Position, math.max(row.w, row.d) * 0.6)
 		end
 		for _, one in row.moving or {} do -- the hands of a clock and the water of a fountain, see OutdoorController
-			ShopDress.Put(home, one[1], at * CFrame.new(one[2], one[3], one[4]) * CFrame.Angles(0, math.rad(one[5]), 0), nil, true)
+			local joint = at * CFrame.new(one[2], one[3], one[4]) * CFrame.Angles(0, math.rad(one[5]), 0)
+			if plan.vale then -- the wings and the arm of the finds, see JungleController
+				for _, part in ShopDress.Parts(home, one[1], joint) do
+					part:SetAttribute("Joint", joint)
+					CollectionService:AddTag(part, "JungleLimb")
+				end
+			else
+				ShopDress.Put(home, one[1], joint, nil, true)
+			end
 		end
 		return first :: Part
 	end
@@ -533,7 +549,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	for _, one in plan.pieces do
 		local home = Instance.new(if own ~= id then "Model" else "Folder") :: any -- only a model can have a line around it, see EdgeController
 		home.Name, home.Parent = "Thing", places[one.room]
-		local base = if one.kind == "SlothTemple" then threshold * CFrame.new(-one.x, FEET, one.z) else place(Vector3.new(one.x, FEET, one.z)) -- the floor climbs inside the temple
+		local base = if one.kind == "SlothTemple" then threshold * CFrame.new(-one.x, FEET, one.z) else place(Vector3.new(one.x, FEET, one.z)) -- it stands on the flat ground, and its floor is higher
 		local core = piece(home, one.kind, base * CFrame.Angles(0, one.turn, 0))
 		for _, index in one.things do
 			homes[index] = home
