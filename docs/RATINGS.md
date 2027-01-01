@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 354 | 5 | 9 |
+| [Sounds](#sounds) | 376 | 8.2 | 356 | 5 | 7 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
 
@@ -876,8 +876,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.4** | Shark Swim | Astra: sustain slicing wake instead of splash | Astra |
 | **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
 | **–** | Elephant Lean | nobody has judged it yet | computer |
-| **–** | Net Throw | nobody has judged it yet | computer |
-| **–** | Pin Out | nobody has judged it yet | computer |
 | **–** | Scroll Paper 1 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 3 | nobody has judged it yet | computer |
 | **–** | Troll Ask | nobody has judged it yet | computer |
@@ -885,7 +883,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ui Hover 1 | nobody has judged it yet | computer |
 | **–** | Ui Hover 2 | nobody has judged it yet | computer |
 
-<details><summary>354 sounds that are good enough</summary>
+<details><summary>356 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -992,6 +990,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Flag Snap | Astra: Convincing rush, taut crack and release | Astra |
 | **8.1** | Guest Cough | Astra: believable enclosed distance | Astra |
 | **8.1** | Laser On | Astra: clear sustained energy tone | Astra |
+| **8.1** | Net Throw | Astra: delightful weighted finish | Astra |
 | **8.1** | Ninja Smoke | Astra: rounded burst and dispersing air | Astra |
 | **8.1** | Nut Crack | Astra: satisfying splintering double crack | Astra |
 | **8.1** | Orb Pop | Astra: satisfying rupture and sparkle | Astra |
@@ -1069,6 +1068,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Pencil Tick 2 | Astra: dry grain and convincing reversal | Astra |
 | **8.2** | Photo Print | Astra: excellent mechanical sequence | Astra |
 | **8.2** | Pig Oink | Astra: distinct nasal texture and relaxed spacing | Astra |
+| **8.2** | Pin Out | Astra: convincing tension and release | Astra |
 | **8.2** | Problem Meteor | Astra: excellent anticipation and debris | Astra |
 | **8.2** | Quiz Right | Astra: energetic swell and convincing finish | Astra |
 | **8.2** | Room Beach | Astra: convincing swells and receding foam | Astra |

@@ -7751,7 +7751,39 @@
   "brief": "a catching net is thrown, a soft rope whoosh and it drops over something",
   "kin": [
    "a whoosh"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "8c45934367f0",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.2,
+    "body": 8.0,
+    "shape": 8.3,
+    "clean": 8.1
+   },
+   "heard": "quick swing then a bag dropping",
+   "good": "delightful weighted finish",
+   "improve": "add subtle cord flutter"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "8c45934367f0",
+   "marks": {
+    "recognise": 7,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like plastic bag crinkling 66%, not like a net being thrown"
+   ]
+  }
  },
  "NinjaHiya": {
   "kind": "sound",
@@ -8981,7 +9013,39 @@
   "words": "pulling a pin out of cork",
   "like": "ContractStamp",
   "brief": "an item is taken down, a drawing pin is pulled out of a cork board",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "e9c2319f85ff",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.2,
+    "body": 8.1,
+    "shape": 8.3,
+    "clean": 8.1
+   },
+   "heard": "little peg popping loose",
+   "good": "convincing tension and release",
+   "improve": "soften the final sharp tick"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "e9c2319f85ff",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a small metal click 87%, not like pulling a pin out of cork"
+   ]
+  }
  },
  "PirateArr": {
   "kind": "sound",
