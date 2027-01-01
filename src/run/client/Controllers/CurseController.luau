@@ -139,6 +139,22 @@ looks.Abduct = {
 
 local FIRE, SNOW, MUD = Color3.fromHex("FF9A3C"), Color3.fromHex("EAF6FF"), Color3.fromHex("8A6A4C")
 
+-- Dragons come in every size, and the fire has to leave the mouth of this one.
+local AHEAD, UP = 4.5, 6.2 -- where the mouth of the usual one is
+local function grown(at: Vector3): number
+	local map = workspace:FindFirstChild("ContractMap")
+	local best, scale = 16, 1
+	for _, model in if map then map:GetChildren() else {} do
+		if model:IsA("Model") and model:GetAttribute("Creature") == "Dragon" then
+			local away = ((model:GetPivot().Position - at) * Vector3.new(1, 0, 1)).Magnitude
+			if away < best then
+				best, scale = away, (model:GetAttribute("Scale") or 1) :: number
+			end
+		end
+	end
+	return scale
+end
+
 looks.Breath = {
 	count = 0, name = "", scale = 1, color = FIRE,
 	start = function(one)
@@ -146,10 +162,13 @@ looks.Breath = {
 		local way = one.to - one.from
 		local whole = math.max(way.Magnitude, 5)
 		local speed = whole / math.max(one.lasts, 0.1) -- as fast as the danger on the server
-		local mouth = one.from + way.Unit * 4.5 + Vector3.yAxis * 5
+		local scale = grown(one.from)
+		local ahead = math.min(AHEAD * scale, whole * 0.6)
+		local mouth = one.from + way.Unit * ahead + Vector3.yAxis * UP * scale
 		local jet = plain(Vector3.new(0.6, 0.6, 0.6), FIRE)
 		jet.Transparency, jet.CFrame = 1, CFrame.lookAt(mouth, one.to + Vector3.yAxis * 2.8)
-		Props.breath(jet, speed, math.max((whole - 4.5) / speed, 0.15) * 1.12, one.radius * 1.9).Enabled = false
+		Props.breath(jet, speed, math.max((whole - ahead) / speed, 0.15) * 1.12, one.radius * 1.9).Enabled = false
+		jet:SetAttribute("Ahead", ahead)
 		local front = plain(Vector3.one, FIRE) -- the light flies along with the first ball
 		front.Transparency, front.CFrame = 1, jet.CFrame
 		Props.lamp(front, FIRE, 30, 1.8)
@@ -158,9 +177,9 @@ looks.Breath = {
 	fly = function(one, t)
 		local jet, front = one.parts[1], one.parts[2]
 		if jet and front then
-			local long = math.max((one.to - one.from).Magnitude, 5);
-			(jet:FindFirstChildOfClass("ParticleEmitter") :: ParticleEmitter).Enabled = t * long >= 4.5 and t < 0.6 -- then its tail leaves the mouth
-			front.CFrame = jet.CFrame * CFrame.new(0, 0, -math.max(0, t * long - 4.5))
+			local long, ahead = math.max((one.to - one.from).Magnitude, 5), (jet:GetAttribute("Ahead") or AHEAD) :: number;
+			(jet:FindFirstChildOfClass("ParticleEmitter") :: ParticleEmitter).Enabled = t * long >= ahead and t < math.max(0.6, ahead / long + 0.3) -- then its tail leaves the mouth
+			front.CFrame = jet.CFrame * CFrame.new(0, 0, -math.max(0, t * long - ahead))
 			MoodController.Thump(near(front.Position, 50) * 0.5)
 		end
 	end,

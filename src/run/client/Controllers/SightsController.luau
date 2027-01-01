@@ -756,7 +756,7 @@ local function gadget(part: Instance)
 end
 
 -- Torches and fire baskets: real flames instead of the glowing lump they were modelled with.
-local FIRES = { IronBrazier = 3.4, WallTorch = 1.9, TikiTorch = 2.4 } :: { [string]: number }
+local FIRES = { IronBrazier = 3.4, WallTorch = 1.9, TikiTorch = 2.4, FireBasket = 3.4, TikiFlame = 2.6 } :: { [string]: number }
 local function burn(part: Instance)
 	local size = FIRES[part.Name]
 	if size and part:IsA("BasePart") and part:IsDescendantOf(workspace) then

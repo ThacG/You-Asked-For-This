@@ -25,7 +25,8 @@ local StormController = {}
 local FLAT = Vector3.new(1, 0, 1)
 local FAR, GONE = 260, 700 -- from here on only the funnel moves, and every fourth frame. Then nothing does
 local GROW = 1.6 -- seconds from the clouds to the ground
-local CLEAR = 0.32 -- how much shines through the body inside the dust
+local CLEAR = 0.32 -- how much shines through the body inside the dust, where there is little dust. In thick dust the body is not needed
+local COVER = 2 -- seconds after the landing until the dust is thick
 local LIVES = 4 -- seconds that a billow circles
 local HEAPS, FEWER = 7, 5 -- billows round each band, and on a phone
 local DUST = { Color3.fromHex("E8BE8A"), Color3.fromHex("C4AC98"), Color3.fromHex("8E94A0") } -- at the foot, in the middle and under the clouds
@@ -258,7 +259,9 @@ local function draw(storm: Storm, dt: number)
 			(item :: any).LocalTransparencyModifier = thin
 		end
 	end
-	local clear = if hidden then 1 else 1 - (1 - CLEAR) * grown * (if down then 0.4 else 1) * (1 - thin * 1.2)
+	local thick = storm.heaps == HEAPS and part >= 1 and not down
+	local bare = if thick then CLEAR + (1 - CLEAR) * math.clamp((since - GROW) / COVER, 0, 1) else CLEAR
+	local clear = if hidden then 1 else 1 - (1 - bare) * grown * (if down then 0.4 else 1) * (1 - thin * 1.2)
 	if math.abs(clear - storm.seen) > 0.01 then
 		storm.seen = clear
 		for i = 1, storm.rings do

@@ -31,6 +31,39 @@ local function lamp(on: BasePart, color: Color3, range: number, bright: number):
 	return light
 end
 
+-- A ring of light on the ground that follows every bump of it. It closes one piece after the other. Nothing hunts inside.
+local EMBERS = 36
+local soil = RaycastParams.new()
+soil.FilterType, soil.FilterDescendantsInstances = Enum.RaycastFilterType.Include, { workspace.Terrain }
+local function emberRing(home: BasePart, middle: Vector3, wide: number, calm: boolean)
+	local ends: { Attachment } = {}
+	for i = 1, EMBERS do
+		local turn = i / EMBERS * math.pi * 2
+		local out = Vector3.new(math.cos(turn), 0, math.sin(turn))
+		local hit = workspace:Raycast(middle + out * wide + Vector3.yAxis * 8, Vector3.yAxis * -20, soil)
+		local up = if hit then hit.Normal else Vector3.yAxis
+		local along = Vector3.new(out.Z, 0, -out.X)
+		along = (along - up * along:Dot(up)).Unit
+		local spot = Instance.new("Attachment")
+		spot.Parent = home
+		spot.WorldCFrame = CFrame.fromMatrix((if hit then hit.Position else middle + out * wide) + up * 0.25, along, along:Cross(up))
+		ends[i] = spot
+	end
+	for i, spot in ends do
+		local beam = Instance.new("Beam")
+		beam.Attachment0, beam.Attachment1, beam.FaceCamera, beam.Segments = spot, ends[i % EMBERS + 1], false, 1
+		beam.Width0, beam.Width1, beam.Texture, beam.TextureMode = 2.6, 2.6, Art.of("FxGleam.png"), Enum.TextureMode.Stretch
+		beam.Color, beam.LightEmission, beam.LightInfluence, beam.Brightness = ColorSequence.new(Color3.fromHex("FF9A3C")), 0.6, 0, 1.6
+		beam.Transparency, beam.Parent = NumberSequence.new(0.15), home
+		if not calm then
+			task.wait()
+			if not home.Parent then
+				return
+			end
+		end
+	end
+end
+
 -- Lockers -------------------------------------------------------------------------------------------------------
 
 local slats: ScreenGui?
@@ -276,8 +309,8 @@ function gadgets.Fire(part)
 			return item
 		end
 		local wide = Places.List.Forest.wide
-		local circle = flat(Vector3.new(0.06, wide * 2, wide * 2), CFrame.new(ground + Vector3.yAxis * 0.16) * CFrame.Angles(0, 0, math.pi / 2), Enum.PartType.Cylinder, 1)
-		TweenService:Create(circle, TweenInfo.new(0.6), { Transparency = 0.88 }):Play()
+		local circle = flat(Vector3.one, CFrame.new(ground), Enum.PartType.Block, 1)
+		task.spawn(emberRing, circle, ground, wide, calm)
 		local bed = flat(Vector3.new(1.5, 0.3, 1.5), CFrame.new(ground + Vector3.yAxis * 3.5), Enum.PartType.Block, 1)
 		local function stream(art: string, rate: number, props: { [string]: any })
 			local item = Instance.new("ParticleEmitter")

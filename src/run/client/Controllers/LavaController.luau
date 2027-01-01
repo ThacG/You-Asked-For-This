@@ -26,11 +26,12 @@ local NEAR = 140 -- smoke and steam are only made this close to the camera
 
 local LavaController = {}
 
+type Plume = { part: Part, all: { ParticleEmitter }, rates: { number }, tall: Part, body: ParticleEmitter, count: number, seen: number }
 local map: Instance?
 local sheet: Part?
 local band: Part?
 local sea: Part?
-local plume: { part: Part, all: { ParticleEmitter }, rates: { number } }?
+local plume: Plume?
 local coming: RBXScriptConnection?
 local skins: { { layer: Texture, speed: number, from: number } } = {}
 local shown, warned, smoke, steam = Volcano.Low, 0, 0, 0
@@ -51,6 +52,7 @@ local function leave()
 	end
 	if plume then
 		plume.part:Destroy()
+		plume.tall:Destroy()
 	end
 	map, sheet, band, sea, plume = nil, nil, nil, nil, nil
 	table.clear(skins)
@@ -90,19 +92,23 @@ local function dress(part: Instance)
 end
 
 -- One slow column of ash over the lake, a landmark. Its foot is filmed with the light of the lava from below, see vfx/Volcano.
-local function column(): { part: Part, all: { ParticleEmitter }, rates: { number } }
+-- Roblox stops particles that nobody looks at, and then the sky is empty at the next look. So "body" fills the whole column once.
+local BODY, UNSEEN = 130, 5 -- how high that is, and after how many seconds without a look
+local function column(): Plume
 	local part = flat("AshColumn", LAVA, 1)
 	part.Size = Vector3.new(34, 1, 34)
 	local few = UserInputService.PreferredInput == Enum.PreferredInput.Touch or not Obey.look().extras
 	local calm = Ui.calm()
-	local function heap(art: string, props: { [string]: any }): ParticleEmitter
+	local tall = flat("AshBody", LAVA, 1)
+	tall.Size = Vector3.new(30, BODY, 30)
+	local function heap(art: string, props: { [string]: any }, parent: Part?): ParticleEmitter
 		local item = Instance.new("ParticleEmitter") :: any
 		item.Texture, item.EmissionDirection, item.SpreadAngle = Art.either(art, "FxDustPuff.png"), Enum.NormalId.Top, Vector2.new(5, 5)
 		item.FlipbookLayout, item.FlipbookMode, item.FlipbookStartRandom, item.FlipbookBlendFrames = Enum.ParticleFlipbookLayout.Grid8x8, Enum.ParticleFlipbookMode.Loop, true, true
 		for key, value in props do
 			item[key] = value
 		end
-		item.Parent = part
+		item.Parent = parent or part
 		return item
 	end
 	local slow = if calm then 0.6 else 1
@@ -117,7 +123,12 @@ local function column(): { part: Part, all: { ParticleEmitter }, rates: { number
 		}),
 	}
 	local share = (if few then 0.55 else 1) * (if calm then 0.5 else 1)
-	return { part = part, all = all, rates = { 1.5 * share, 1.2 * share } }
+	local body = heap("FxBillow.png", {
+		Size = S({ K(0, 62, 12), K(1, 104, 14) }), Transparency = S({ K(0, 1), K(0.06, 0.14), K(0.5, 0.2), K(1, 1) }), Color = ColorSequence.new(Color3.fromHex("6A5962"), Color3.fromHex("A58FB0")),
+		Lifetime = N(8, 11), Speed = N(11 * slow, 14 * slow), Acceleration = Vector3.new(0.7, 0.1, 0) * slow, FlipbookFramerate = N(6, 8), Rotation = N(-20, 20), LightInfluence = 0.45, Rate = 0,
+		Shape = Enum.ParticleEmitterShape.Box, ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume,
+	}, tall)
+	return { part = part, all = all, rates = { 1.5 * share, 1.2 * share }, tall = tall, body = body, count = math.ceil(13 * share), seen = -math.huge }
 end
 
 local function enter(new: Instance)
@@ -170,7 +181,6 @@ local function frame(dt: number)
 		ash.part.CFrame = middle * CFrame.new(0, 0, PLUME)
 		for i, item in ash.all do
 			item.Rate = ash.rates[i]
-			item:Emit(2) -- so that there is something from the first second
 		end
 	end
 	-- The level follows what the server says, so somebody who joins late sees the same.
@@ -178,6 +188,17 @@ local function frame(dt: number)
 	local foot = middle * CFrame.new(0, floor + shown + 3 - middle.Y, PLUME)
 	if math.abs(ash.part.Position.Y - foot.Y) > 0.2 then
 		ash.part.CFrame = CFrame.new(foot.Position)
+	end
+	local _, looked = workspace.CurrentCamera:WorldToViewportPoint(foot.Position + Vector3.yAxis * 40)
+	if looked then
+		if t - ash.seen > UNSEEN then
+			ash.tall.CFrame = CFrame.new(foot.Position + Vector3.yAxis * (BODY / 2 + 14))
+			ash.body:Emit(ash.count)
+			for _, item in ash.all do
+				item:Emit(2)
+			end
+		end
+		ash.seen = t
 	end
 	lava.Size = Vector3.new(WIDE, 0.4, WIDE)
 	lava.CFrame = middle + Vector3.yAxis * (floor + shown - 0.2 - middle.Y + (if calm then 0 else math.sin(t * 1.3) * 0.08))
