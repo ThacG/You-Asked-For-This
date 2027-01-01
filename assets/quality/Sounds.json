@@ -10305,39 +10305,35 @@
   "older": "b1dd2686ca9f",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "b3bbfdc710b4",
+   "stamp": "cdbb8e6fa7a5",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
-    "real": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like an elephant trumpeting 56%, not like canvas flapping in the wind"
+    "sounds like a trombone 79%, not like an old fairground organ far away"
    ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 7.5 and 8.1, made again",
-   "hearings": 2,
-   "others": [
-    7.5,
-    8.1
-   ],
-   "stamp": "b3bbfdc710b4",
-   "mark": 7.8,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "cdbb8e6fa7a5",
+   "mark": 8.1,
    "marks": {
     "recognise": 8.3,
-    "mood": 8.4,
-    "body": 7.7,
-    "shape": 7.5,
-    "clean": 7.2
+    "mood": 8.5,
+    "body": 7.5,
+    "shape": 8.0,
+    "clean": 8.0
    },
-   "heard": "haunted fairground in gusty weather",
-   "good": "wonderfully crooked organ",
-   "improve": "distinguish canvas snaps from wooden clattering"
+   "heard": "ghostly carnival organ echoing outdoors",
+   "good": "convincing spatial haze and pitch drift",
+   "improve": "add subtle wheezing pipe texture"
   }
  },
  "RoomCity": {
