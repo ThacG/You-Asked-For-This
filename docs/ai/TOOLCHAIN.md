@@ -8,12 +8,12 @@ Last checked 29 December 2026 on the Windows 11 workstation with an RTX 5070 Ti.
 | Blender and rust-blender-mcp | 5.2 LTS and 0.7.0 | `rust-blender-mcp doctor` | Connected in guarded mode |
 | Roblox Studio MCP | Bundled with Studio | List Studio instances | Connected |
 | Asset Studio | 0.8.3 | `asset.bat doctor` | No failures. Companion on 3077, plugin paired, upload configured. |
-| Anim Studio | 0.8.3 | `anim.cmd doctor` | All good. Companion on 3078. FFmpeg missing from PATH, so previews use mp4v. |
-| Flare | 1.8.1 | `flare.bat doctor` | Activated. Its own cloud upload is not configured. |
+| Anim Studio | 0.8.4 | `anim.cmd doctor` | Updated on 1 January 2027, all good. To update, run `anim service uninstall`, rename the old folder in the home folder and run the new installer. Companion on 3078. FFmpeg missing from PATH, so previews use mp4v. |
+| Flare | 2.0.0 | `flare.bat doctor` | Updated from 1.8.1 on 1 January 2027, activated, skills new for Claude Code, Codex and Antigravity. CapsuleLaunch and DeskLife bake to the same files as before. Update with `flare update`. Its own cloud upload is not configured. A terminal that was open before the update still starts 1.8.1. |
 | ElevenLabs | claude.ai connector | `claude mcp list` | Connected for Claude Code on 29 December 2026. Drew three lobby concept images and made the ten lobby sounds, for about 983 credits. On 30 December it drew the last cat and kaiju pictures (623 credits) and made seven sounds (about 58). Codex access is not set up or checked. |
 | penui | 1.4.0 | `ping` and `usage` tools | Works in Claude Code. Codex: installed, not yet verified. See [penui notes](#penui-notes). |
 | PhotoCraft | 0.25.0 | `claude mcp get photocraft`, or `python scripts/art/photocraft.py` from a script | Works, tested on 30 December 2026. Local scope for Claude Code in this folder. See [PhotoCraft notes](#photocraft-notes). |
-| Draft Pro | 1.0.5 | `draft.bat tier` | Works. Installed under Downloads, so do not move or clean that folder. |
+| Draft Pro | 1.0.7 | `draft.bat tier` | Updated on 1 January 2027, checks and draws the Boss's Desk map. Installed under Downloads, so do not move or clean that folder. Use `draft.bat`, the launcher for Git Bash does not find its Python. Its installer cannot replace an existing skill file, so move the old SKILL.md files away first. |
 | Codex CLI and Claude Code | 0.170.0 and 2.1.358 | `--version` | Codex signed in |
 | Studio Mode for Claude Code | Own skill | `python ~/.claude/skills/studio/scripts/test_studio.py` | On Thac's computer, not in Git. `/studio help` lists the commands. See [working together](TEAMWORK.md#studio-mode). |
 | Node, Git, Git LFS | 26.13.0, 2.55.0, 3.7.1 | `--version` | LFS patterns are in .gitattributes |
