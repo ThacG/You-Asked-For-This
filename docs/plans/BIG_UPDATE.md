@@ -4,7 +4,7 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 
 **State: running since 02 January 2027, 01:35, started with /start.** It ends with `/stop`. Everything keeps to [AGENTS.md](../../AGENTS.md).
 
-**Order:** bugs, smoother and changes (1 to 13 and 21 to 25), items, abilities, levels and the shop (18, 26), Quick shift and Monster shift (27), excuse form and review (16, 17), red pen and word pairs (14, 15), huge monsters (19), the story (27), then [new words without an end](#20-new-words-without-an-end).
+**Order:** bugs, smoother and changes (1 to 13, 21 to 25 and 28), items, abilities, levels and the shop (18, 26), Quick shift and Monster shift (27), excuse form and review (16, 17), red pen and word pairs (14, 15), huge monsters (19), the story (27), then [new words without an end](#20-new-words-without-an-end).
 
 "Found in the code" means read, not yet tried in Studio. "Not looked into" means the cause is open.
 
@@ -34,6 +34,7 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | 23 | Things you walk or fall through: the stairs to the second storey of a house, roofs of some houses. Forest, jungle or moon, Thac is not sure. Check collisions thoroughly, on every map | Not looked into. Needs a check that goes over every model of every place, so that it cannot come back | Every place is checked by a test. Three stairs rebuilt and climbed in Studio. Some other houses still have to be walked |
 | 24 | Lava hurts for as long as somebody stands in it. It no longer moves them away. Seen in the volcano | Found in the code: 20 health and a jump to the shore (VolcanoActs). Everything else that puts people somewhere else when they touch something has to be looked at too | Done, measured in Studio: 14 health a second, nobody is moved |
 | 25 | Thac gets lost a lot. Finding the way has to be easier | A compass strip below the clock, signs along the way home in every building and at the crossings of the city, a soft light over the capsule outdoors. See [game rules](../GAME_RULES.md#finding-the-way) | Done, seen in Studio. No mark from the gate yet |
+| 28 | Monsters find a way to whoever they hunt, instead of pressing against a wall | On floors joined by stairs they do. In single houses, towers and on roofs they are planned on the ground only and wait below, see [upper floors](DECKS.md) | In work |
 | **New** | | | |
 | 14 | [The red pen](#14-the-red-pen) | Picked by Thac, designed by Claude Code | Done, written with in Studio by one player, looked at on a phone. Model and sounds finished |
 | 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Rules and code done, rule tests. Most pictures drawn, not yet played |
