@@ -162,7 +162,7 @@ function HugeFxHouse.rise(now: any, open: boolean)
 	cast = GearFx.start(name(now, "Rise"), workspace:GetServerTimeNow(), 5.4, function(t)
 		local frame, lifted = now.rig.joints.Body.frame, math.max(0, now.lift)
 		if not plates then
-			plates = if open then HugeFx.plates(cast, soil, 12, half * 1.02, true) else {}
+			plates = if open then HugeFx.plates(cast, soil, 8, half * 1.02, true) else {}
 			hole, torn = HugeFx.hole(cast, at)
 			clods = if open then HugeFx.clods(cast, soil, 9, at + UP, half * 0.9, 15, 36 * scale, 2.6 * scale) else {}
 			waves, pours = {}, {}
@@ -216,7 +216,7 @@ end
 
 -- It walks ------------------------------------------------------------------------------------------------------------------------------------------------------
 
-local KICK = { { 1, 6, 8, 7, 0, 0.16 }, { -1.3, 6, 7, 6.5, 0.02, 0.14 }, { 3, 5, 9, 7, 0.03, 0.18 } }
+local KICK = { { 1, 8, 10, 9, 0, 0.2 }, { -1.3, 8, 9, 8.5, 0.02, 0.18 }, { 3, 7, 11, 9, 0.03, 0.22 } }
 -- One foot is down.
 function HugeFxHouse.step(now: any, corner: string, at: Vector3)
 	if not GearFx.on() or not HugeFx.seen(at) then
@@ -225,23 +225,26 @@ function HugeFxHouse.step(now: any, corner: string, at: Vector3)
 	local scale, calm = now.scale, GearFx.calm()
 	local cast: GearFx.Cast
 	local soil = HugeFx.soil(at)
-	local middle = NEW(at)
-	local plates, hole, torn, waves
-	cast = GearFx.start(name(now, "Step" .. corner), workspace:GetServerTimeNow(), 2.3, function(t)
+	local low = HugeFx.level(at)
+	local middle = NEW(low) * TURN(0, now.yaw + 0.5, 0)
+	local plates, cracks, waves
+	cast = GearFx.start(name(now, "Step" .. corner), workspace:GetServerTimeNow(), 2.6, function(t)
 		if not plates then
-			plates, waves = HugeFx.plates(cast, soil, 4, 3.6 * scale), {}
-			hole, torn = HugeFx.hole(cast, at)
+			plates, waves = HugeFx.plates(cast, soil, 4, 7 * scale), {}
+			cracks = HugeFx.cracks(cast, soil, low, 6, 3 * scale, 15 * scale, 1.35 * scale)
 			for i = 1, HugeFx.some(#KICK) do
 				local row = KICK[i]
-				waves[i] = HugeFx.jet(cast, soil, row[1], 2.6 * scale, row[2] * scale, row[3] * scale, row[4] * scale, row[5], row[6])
+				waves[i] = HugeFx.jet(cast, soil, row[1], 3.4 * scale, row[2] * scale, row[3] * scale, row[4] * scale, row[5], row[6])
 			end
-			HugeFx.dust(cast, soil, at, 4.6 * scale, 7, 4.2 * scale, 15)
-			leaves(cast, NEW(at + UP), 4, 17, 50, 8 * scale, 1.3)
+			HugeFx.dust(cast, soil, low, 8 * scale, 12, 6.4 * scale, 19)
+			leaves(cast, NEW(low + UP), 5, 19, 50, 8 * scale, 1.3)
+			if not GearFx.far(low) then -- the lines of the blow, behind the foot, for a fifth of a second
+				GearFx.throw(GearFx.spot(cast, NEW(low + UP * 4.2 * scale)), "HugeHit", 1, { Lifetime = N(0.24), Rotation = N(-6, 6), ZOffset = -4 * scale, Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 11 * scale), NumberSequenceKeypoint.new(0.3, 21 * scale), NumberSequenceKeypoint.new(1, 23 * scale) }), Color = ColorSequence.new(CREAM), LightInfluence = 0.2, Transparency = NumberSequence.new(if GearFx.flashes() then 0 else 0.45) })
+			end
 		end
-		local size = 13 * scale * over(math.min(1, t / 0.1), 1)
-		hole.Size, torn.Transparency = V(size, 0.05, size), soft(span(t, 1.4, 2.2))
+		HugeFx.split(cracks, if calm then soft(t / 0.3) else span(t, 0, 0.12), soft(span(t, 1.8, 2.5)))
 		HugeFx.open(plates, middle, function(one)
-			return 0.8 * HugeFx.settle(t, one, 0.9, calm)
+			return HugeFx.settle(t, one, 1.1, calm)
 		end)
 		for _, wave in waves do
 			HugeFx.spout(wave, middle, t)

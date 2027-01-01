@@ -10,6 +10,23 @@
     0.31667,
     0.19531,
     0.54167
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.8,
+      "surface": 8.6,
+      "clean": 8.8
+     },
+     "faults": [
+      "stands with the lower jaw on the ground because people walk in, and the change from grey to peach shows as steps"
+     ],
+     "stamp": "8f5654990966"
+    }
    ]
   },
   "HippoJaw": {
@@ -25,12 +42,29 @@
     0.19531,
     0.44444
    ],
-   "over": 2.2
+   "over": 2.2,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.6,
+      "detail": 8.6,
+      "surface": 8.6,
+      "clean": 8.6
+     },
+     "faults": [
+      "back edge of the palate is plain where it meets the throat"
+     ],
+     "stamp": "15fb0381a812"
+    }
+   ]
   },
   "ZooGiraffe": {
    "picture": "Concept_Zoo_Models1.png",
    "class": "normal",
-   "most": 8000,
+   "most": 5000,
    "turn": 40,
    "box": [
     0.25625,
@@ -38,12 +72,29 @@
     0.34063,
     0.54444
    ],
-   "over": 0.8
+   "over": 0.8,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "legs a little short and thick beside the picture"
+     ],
+     "stamp": "1e1bbd5be071"
+    }
+   ]
   },
   "GiraffeNeck": {
    "picture": "Concept_Zoo_Models1.png",
    "class": "normal",
-   "most": 5000,
+   "most": 3000,
    "turn": 40,
    "hangs": true,
    "swims": true,
@@ -53,7 +104,24 @@
     0.34063,
     0.43056
    ],
-   "over": 1.2
+   "over": 1.2,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "the mane is one comb and not single hairs"
+     ],
+     "stamp": "8e52d53c6e70"
+    }
+   ]
   },
   "ZooFlamingo": {
    "picture": "Concept_Zoo_Models1.png",
@@ -67,6 +135,23 @@
     0.3,
     0.55,
     0.54444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.8,
+      "detail": 8.8,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the shoulder of the wing is one smooth patch without feathers"
+     ],
+     "stamp": "31114e4d37e0"
+    }
    ]
   },
   "ZooMeerkat": {
@@ -79,12 +164,27 @@
     0.31389,
     0.7,
     0.54167
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [],
+     "stamp": "276a548859ac"
+    }
    ]
   },
   "SleepingLion": {
    "picture": "Concept_Zoo_Models1.png",
    "class": "normal",
-   "most": 6000,
+   "most": 5000,
    "turn": 0,
    "box": [
     0.77344,
@@ -92,7 +192,24 @@
     0.98906,
     0.53333
    ],
-   "over": 0.8
+   "over": 0.8,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.6,
+      "detail": 8.8,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "front paws reach up instead of folding on the chest"
+     ],
+     "stamp": "a05e145f0525"
+    }
+   ]
   },
   "LionHead": {
    "picture": "Concept_Zoo_Models1.png",
@@ -107,7 +224,140 @@
     0.86719,
     0.52778
    ],
-   "over": 0.8
+   "over": 0.8,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.8,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "locks of the mane are broad, the picture has finer strands"
+     ],
+     "stamp": "8243787abd5a"
+    }
+   ]
+  },
+  "ZooAviary": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "hero",
+   "most": 20000,
+   "turn": -8,
+   "box": [
+    0.02187,
+    0.00278,
+    0.22812,
+    0.28611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.8,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Lantern on top is wider and flatter than in the sheet, and four open doorways replace the small green door because people walk through"
+     ],
+     "stamp": "854b6efe6e30"
+    }
+   ]
+  },
+  "ZooGate": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "box": [
+    0.24375,
+    0.03333,
+    0.43438,
+    0.28611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.9,
+      "detail": 8.3,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "The two leaves are folded away at the piers because twenty studs stay free, so the closed wrought gate of the sheet is only hinted at"
+     ],
+     "stamp": "3fe65d36851d"
+    }
+   ]
+  },
+  "StoneElephant": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 55,
+   "box": [
+    0.46563,
+    0.00833,
+    0.6,
+    0.29167
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.6,
+      "detail": 8.5,
+      "surface": 8.8,
+      "clean": 8.7
+     },
+     "faults": [
+      "The carved blanket is plain, without the ornaments and the collar of the sheet"
+     ],
+     "stamp": "f785a4e33098"
+    }
+   ]
+  },
+  "ZooBooth": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "box": [
+    0.65625,
+    0.01111,
+    0.79688,
+    0.29444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.8,
+      "detail": 8.8,
+      "surface": 8.7,
+      "clean": 8.8
+     },
+     "faults": [
+      "Roof is an even green, the brown wear at the edges of the sheet is weak"
+     ],
+     "stamp": "2917b7117d34"
+    }
+   ]
   }
  },
  "map": {

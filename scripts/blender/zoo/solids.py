@@ -18,11 +18,11 @@ ZooBooth 10 10 14 3000 Firm Wood B5483A 840 8 1020 212 0
 LookoutTower 14 14 30 8000 Fixed Wood 8A6540 1062 6 1256 212 24
 Hippo 16 24 13 8000 Fixed Plastic 8C7C88 48 228 250 390 -52
 HippoJaw 11 11 5 3000 Fixed Plastic 8C7C88 156 228 250 320 -52
-ZooGiraffe 8 16 14 8000 Fixed Plastic D9A24A 328 200 436 392 -40
-GiraffeNeck 5 9 17 5000 Fixed Plastic D9A24A 372 200 436 310 -40
+ZooGiraffe 8 16 14 5000 Fixed Plastic D9A24A 328 200 436 392 -40
+GiraffeNeck 5 9 17 3000 Fixed Plastic D9A24A 372 200 436 310 -40
 ZooFlamingo 3 4 8 3000 Light Plastic F08CA0 600 216 704 392 68
 ZooMeerkat 2 2 5 3000 Light Plastic C99A62 798 226 896 390 -25
-SleepingLion 12 9 6 6000 Fixed Plastic D9A24A 990 262 1266 384 0
+SleepingLion 12 9 6 5000 Fixed Plastic D9A24A 990 262 1266 384 0
 LionHead 5 5 5 3000 Fixed Plastic A8622C 990 262 1110 380 -10
 LionCave 30 20 16 8000 Fixed Stone 8E8C88 0 410 244 544 0
 MeerkatMound 20 16 7 3000 Fixed Stone C9A06A 1042 426 1276 544 0
@@ -112,9 +112,9 @@ HINGES = {"HippoJaw": ("Hippo", (0, 5, 4), -.95, (0, 0, 5.5)), "GiraffeNeck": ("
           "MonkeyTyre": ("MonkeyHut", (0, 13, 14), 0, (0, -12, 0)), "GateLeverArm": ("GateLever", (0, 2, 0), .6, (0, 0, 0))}
 SQUARE = ("ZooAviary",)
 HANGS = (*HINGES, "ZooFlamingo")
-MORE = {"HippoJaw": {"over": 2.2}, "ZooGiraffe": {"over": .8}, "GiraffeNeck": {"over": 1.2}, "SleepingLion": {"over": .8}, "LionHead": {"over": .8}}
 # what has to stay empty, measured in the finished mesh by go.py --audit: (x0, x1), (y0, y1), (z0, z1) in Blender axes
-FREE = {"Hippo": [((-4.4, 4.4), (-10.6, -4.6), (1.3, 7)), ((-2, 2), (-13, -4.6), (1.5, 7))]}
+FREE = {"Hippo": [((-4.4, 4.4), (-10.6, -4.6), (1.3, 7)), ((-2, 2), (-13, -4.6), (1.5, 7))],
+        "ZooAviary": [((-7.8, 7.8), (-32, -23), (.3, 11)), ((-7.8, 7.8), (23, 32), (.3, 11)), ((-32, -23), (-7.8, 7.8), (.3, 11)), ((23, 32), (-7.8, 7.8), (.3, 11)), ((-17, 17), (-17, -6.5), (.3, 12)), ((-17, 17), (6.5, 17), (.3, 12))]}
 
 made, book = {}, {}
 for line in rows.strip().splitlines():
@@ -125,7 +125,7 @@ for line in rows.strip().splitlines():
     if n in SQUARE:
         made[n]["square"] = True
     book[n] = {"class": "hero" if n == "ZooAviary" else "normal", "most": int(most), "px": [int(v) for v in px], "turn": int(turn), **({"picture": WIDE} if n in FROM_A else {}),
-               **({"hangs": True, "swims": True} if n in HANGS else {}), **MORE.get(n, {})}
+               **({"hangs": True, "swims": True} if n in HANGS else {})}
 if __name__ == "__main__":
     (HERE / "zoo.json").write_text(json.dumps(made, indent=1) + "\n", encoding="utf-8")
     (HERE / "sheet.json").write_text(json.dumps({"picture": SHEET, "pixels": {SHEET: [1280, 720], WIDE: [1280, 720]}, "models": book}, indent=1) + "\n", encoding="utf-8")

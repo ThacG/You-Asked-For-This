@@ -14,8 +14,8 @@ Huge monster 2. Picture: assets/previews/Concept_Effect_HugeCyclops_A.png. The m
 | --- | --- | --- |
 | Pick -0.5 | Trigger | The hand is down. The floor bulges. |
 | Pick -0.45 | It tears | His arm comes up slowly, because it is heavy. Seven slabs fold up round the hand, a hole stays. Under the thing hang crumbs, which pour for 1.2 s while the arm goes up. |
-| Throw 0 to 0.15 | The swing | A torn cream streak starts in the hand and stays behind the thing, never longer than a fifth of a second of its way. Crumbs fall off it. |
-| LANDS | The break | The thing is gone in one frame, its pieces fly: rock splits into halves and chunks, the bathtub into shards, pipes and foam, a shed into boards and roof sheets. Five short waves of the ground, low slabs, cracks, a ring of dust with gaps. |
+| Throw 0 to 0.15 | The swing | A torn cream streak starts in the hand and stays behind the thing, for the whole flight. It is as long as the last second of its way, so it always shows where the thing came from. Crumbs fall off it. |
+| LANDS | The break | The thing is gone in one frame, its pieces fly: rock splits into two halves of the real model with a light break, and the three broken pieces that were modelled for it (CyclopsRock_BitA to C) fly off, with two splinters, the bathtub into shards, pipes and foam, a shed into boards and roof sheets. Five short waves of the ground, low slabs, cracks, little dust, so that the break is seen. |
 | 0.1 to 0.9 | Pieces | They bounce once and lie. |
 | 0.6 to 1.9 | The joke | Shed: its door is still standing. It tips over at 1.1 and falls flat with a puff. Bathtub: its rubber duck comes down last, sits where the tub was, looks left and right and hops once. Rock: the two halves rock to rest. |
 | 2.0 to 2.6 | It ages | The pieces sink into their own dust. |
@@ -28,6 +28,6 @@ Huge monster 2. Picture: assets/previews/Concept_Effect_HugeCyclops_A.png. The m
 
 **Sounds it lines up with.** CyclopsPick at -0.5, CyclopsThrow at the start of the flight, BoulderLand at LANDS, CyclopsBlind at the star.
 
-**Budget.** At once: pick 26 parts, 26 particles, 2 beams. Landing 62 parts, 43 particles, 6 beams, with the torn ground of the pick still there. Blind 6 billboards and 5 beams, no particles. No light anywhere.
+**Budget.** At once: pick 40 parts, 25 particles, 2 beams. Landing 89 parts, 32 particles, 6 beams, with the torn ground of the pick still there. Blind 6 billboards and 5 beams, no particles. No light anywhere.
 
-**Looking at it without Studio.** `lune run vfx/GearStamp/film cyclops-pick out.json creatures=<folder of the baked creatures> [calm]` and `python vfx/GearStamp/look.py out.json out.png 4 480`. Other views: cyclops-rock, cyclops-tub, cyclops-shed, cyclops-blind. What he holds is still a plain block there.
+**Looking at it without Studio.** `lune run vfx/GearStamp/film cyclops-pick out.json creatures=<folder of the baked creatures> [calm]` and `python vfx/GearStamp/look.py out.json out.png 4 480`. Other views: cyclops-rock, cyclops-tub, cyclops-shed, cyclops-blind.

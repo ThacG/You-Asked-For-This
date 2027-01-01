@@ -30,6 +30,7 @@ end
 -- The ground ------------------------------------------------------------------------------------------------------------------------------------
 
 -- top: what one walks on. light, mid, dark: what is under it, when it flies. dust: what stays in the air.
+-- material: of what one walks on. Sand on a part has wavy lines like wood, so a piece of sand is made of fine concrete.
 export type Soil = { top: Color3, material: Enum.Material, pictures: { Texture }, light: Color3, mid: Color3, dark: Color3, dust: Color3, loose: Enum.Material }
 local EARTH, PLASTER, SNOW, WOOD = Color3.fromHex("A96C38"), Color3.fromHex("D9CCB4"), Color3.fromHex("F2F8FF"), Color3.fromHex("B98A58")
 local CREAM = Color3.fromHex("FFF3DC")
@@ -37,15 +38,22 @@ local KINDS: { [string]: string } = {
 	Grass = "Earth", LeafyGrass = "Earth", Mud = "Earth", Snow = "Snow", Glacier = "Snow", Ice = "Snow", Wood = "Wood", WoodPlanks = "Wood",
 	Fabric = "Built", Carpet = "Built", SmoothPlastic = "Built", Plastic = "Built", Marble = "Built", Concrete = "Built", CeramicTiles = "Built", Metal = "Built", DiamondPlate = "Built", Granite = "Built", Plaster = "Built", Glass = "Built",
 }
+local PAVED: { [string]: boolean } = { Cobblestone = true, Sandstone = true, Pavement = true, Brick = true, Asphalt = true, Limestone = true, Slate = true }
 
 -- The colour of a place that is terrain. Its soils are slots, so the material alone does not say which one it is: Soils writes the colour of
 -- each slot onto the terrain, and the voxel under the spot says its slot.
 local function soilOf(at: Vector3, material: Enum.Material): Color3?
 	local terrain = workspace.Terrain :: any
 	local good, color = pcall(function(): Color3?
-		local corner = V(math.floor(at.X / 4) * 4, math.floor((at.Y - 1) / 4) * 4, math.floor(at.Z / 4) * 4)
-		local read = terrain:ReadVoxelChannels(Region3.new(corner, corner + Vector3.one * 4), 4, { "SolidMaterialIndex" })
-		return terrain:GetAttribute(`Soil{read.SolidMaterialIndex[1][1][1]}`)
+		local corner = V(math.floor(at.X / 4) * 4, math.floor((at.Y - 1) / 4) * 4 - 4, math.floor(at.Z / 4) * 4)
+		local read = terrain:ReadVoxelChannels(Region3.new(corner, corner + V(4, 12, 4)), 4, { "SolidMaterialIndex" })
+		for _, y in { 2, 3, 1 } do -- its surface can be a voxel higher or lower than the spot
+			local found = terrain:GetAttribute(`Soil{read.SolidMaterialIndex[1][y][1]}`)
+			if found then
+				return found
+			end
+		end
+		return nil
 	end)
 	if good and color then
 		return color
@@ -53,7 +61,8 @@ local function soilOf(at: Vector3, material: Enum.Material): Color3?
 	local fine, tint = pcall(function(): Color3
 		return terrain:GetMaterialColor(material)
 	end)
-	return if fine then tint else nil
+	-- without a slot the engine only knows its own pale sand, and its olive stones
+	return if material == Enum.Material.Sand or material == Enum.Material.Sandstone then Color3.fromHex("DDA56A") else terrain:GetAttribute("SoilRest") or (if fine then tint else nil)
 end
 
 function HugeFx.soil(at: Vector3): Soil
@@ -72,13 +81,22 @@ function HugeFx.soil(at: Vector3): Soil
 	if kind == "Same" and top.G > top.R then -- ground that is green is overgrown
 		kind = "Earth"
 	end
-	local hue, full, bright = top:ToHSV() -- in the air it is a little stronger than lying there, or it looks grey against the sky
-	local rich = Color3.fromHSV(hue, math.min(1, full * 1.15), math.min(1, bright * 1.12))
-	local mid = if kind == "Earth" then EARTH:Lerp(top, 0.12) elseif kind == "Snow" then SNOW:Lerp(top, 0.4) elseif kind == "Wood" then WOOD:Lerp(top, 0.4) elseif kind == "Built" then PLASTER:Lerp(top, 0.3) else rich
-	local dark = if kind == "Snow" then mid:Lerp(Color3.fromHex("6F97C4"), 0.45) else mid:Lerp(Color3.fromHex("4A2A1E"), if kind == "Built" then 0.3 else 0.42)
+	local under = top -- what is below it. Under the stones of a road it is the ground of the whole place, see Soils
+	local rest: Color3? = if PAVED[material.Name] and part and part.ClassName == "Terrain" then part:GetAttribute("SoilRest") :: any else nil
+	if rest then
+		under, kind = rest, KINDS[part:GetAttribute("SoilRestMaterial") or ""] or (if rest.G > rest.R then "Earth" else "Same")
+	end
+	local hue, full, bright = under:ToHSV()
+	local sand = kind == "Same" and hue > 0.03 and hue < 0.16 and full > 0.15 -- warm sand and clay. In the air it is a deep orange, or it looks grey against the sky
+	local rich = if sand then Color3.fromHSV(math.max(0.055, hue - 0.018), math.clamp(full * 1.5, 0.6, 0.78), math.min(0.95, bright * 1.05)) else Color3.fromHSV(hue, math.min(1, full * 1.2), math.min(1, bright * 1.1))
+	local mid = if kind == "Earth" then EARTH:Lerp(under, 0.12) elseif kind == "Snow" then SNOW:Lerp(under, 0.4) elseif kind == "Wood" then WOOD:Lerp(under, 0.4) elseif kind == "Built" then PLASTER:Lerp(under, 0.3) else rich
+	local dark = if kind == "Snow" then mid:Lerp(Color3.fromHex("6F97C4"), 0.45) elseif sand then mid:Lerp(Color3.fromHex("9A4A1C"), 0.55) else mid:Lerp(Color3.fromHex("4A2A1E"), if kind == "Built" then 0.3 else 0.34)
+	if sand and under == top then
+		top = top:Lerp(rich, 0.18)
+	end
 	return {
-		top = top, material = if material == Enum.Material.Glass then Enum.Material.SmoothPlastic else material, pictures = pictures,
-		light = mid:Lerp(CREAM, 0.38), mid = mid, dark = dark, dust = mid:Lerp(CREAM, 0.42), loose = if kind == "Snow" then Enum.Material.Snow elseif kind == "Built" then Enum.Material.Concrete else Enum.Material.Ground,
+		top = top, material = if material == Enum.Material.Glass then Enum.Material.SmoothPlastic elseif material == Enum.Material.Sand or material == Enum.Material.Sandstone then Enum.Material.Concrete else material, pictures = pictures,
+		light = mid:Lerp(if sand then Color3.fromHex("FFDFA0") else CREAM, if sand then 0.5 else 0.38), mid = mid, dark = dark, dust = mid:Lerp(CREAM, if sand then 0.58 else 0.42), loose = Enum.Material.SmoothPlastic,
 	}
 end
 
@@ -88,10 +106,68 @@ function HugeFx.floor(at: Vector3, deep: number?): number?
 	return hit and hit.Position.Y
 end
 
+-- The same spot, but lying on the ground. Dunes are higher in some places than the map says, and what is flat would be buried in them.
+function HugeFx.level(at: Vector3): Vector3
+	local hit = GearFx.ray(at + UP * 7, UP * -16)
+	return if hit then V(at.X, hit.Position.Y, at.Z) else at
+end
+-- And how something wide lies there: over the middle and four spots round it, leaning with them.
+function HugeFx.lay(at: Vector3, reach: number): CFrame
+	local middle = HugeFx.level(at)
+	local a, b = HugeFx.level(at + V(reach, 0, 0)), HugeFx.level(at - V(reach, 0, 0))
+	local c, d = HugeFx.level(at + V(0, 0, reach)), HugeFx.level(at - V(0, 0, reach))
+	local right, back = (a - b).Unit, (c - d).Unit
+	return CFrame.fromMatrix(V(at.X, math.max(middle.Y, (a.Y + b.Y + c.Y + d.Y) / 4) + 0.13, at.Z), right, back:Cross(right).Unit)
+end
+
+-- Cracks ----------------------------------------------------------------------------------------------------------------------------------------------
+
+-- They run out from a spot in bends, each piece lying on the ground where it is. Dark, and wide enough to be seen from far.
+export type Crack = { parts: { { part: BasePart, from: Vector3, to: Vector3, wide: number, begins: number } }, late: number }
+function HugeFx.cracks(cast: Cast, soil: Soil, at: Vector3, count: number, near: number, reach: number, wide: number): { Crack }
+	local list = {}
+	local color = soil.dark:Lerp(Color3.fromHex("1E120E"), 0.72)
+	for i = 1, HugeFx.some(count) do
+		local a, b = roll(cast.seed, i + 500), roll(cast.seed, i + 530)
+		local turn = (i + a * 0.6) / HugeFx.some(count) * math.pi * 2
+		local long = reach * ({ 1, 0.66, 0.9, 0.55, 0.8 })[(i - 1) % 5 + 1]
+		local crack: Crack = { parts = {}, late = 0.25 * b }
+		local from = HugeFx.level(at + V(math.sin(turn), 0, math.cos(turn)) * near)
+		for k = 1, 3 do
+			turn += (if (k + i) % 2 == 0 then 1 else -1) * (0.16 + 0.2 * roll(cast.seed, i * 5 + k + 560))
+			local far = near + (long - near) * k / 3
+			local to = HugeFx.level(at + V(math.sin(turn), 0, math.cos(turn)) * far)
+			table.insert(crack.parts, { part = GearFx.part(cast, "Crack", Vector3.one * 0.1, color), from = from, to = to, wide = wide * ({ 1, 0.66, 0.36 })[k], begins = (k - 1) / 3 })
+			from = to
+		end
+		table.insert(list, crack)
+	end
+	return list
+end
+-- share: how far they have run, 0 to 1. clear: how much of them has gone.
+function HugeFx.split(list: { Crack }, share: number, clear: number?)
+	for _, crack in list do
+		local mine = math.clamp(share * (1 + crack.late) - crack.late, 0, 1)
+		for _, one in crack.parts do
+			local long = math.clamp((mine - one.begins) * 3, 0, 1)
+			local way = (one.to - one.from) * long
+			if long > 0.02 and way.Magnitude > 0.05 then
+				one.part.Size = V(one.wide * (0.5 + 0.5 * long), 0.34, way.Magnitude + one.wide * 0.3)
+				one.part.CFrame = CFrame.lookAt(one.from + way / 2 - UP * 0.04, one.from + way)
+				one.part.Transparency = clear or 0
+			else
+				one.part.Transparency = 1
+			end
+		end
+	end
+end
+
 -- Plates of floor -----------------------------------------------------------------------------------------------------------------------------------
 
 -- One of the pieces a hole folds open into: what was the floor on top, earth below. It turns round its outer edge, so its inner one rises.
-export type Plate = { cap: BasePart, block: BasePart, size: Vector3, turn: number, far: number, lean: number, roll: number, late: number, back: number }
+-- Its outline is broken: a slab, a slanted tooth at its inner end and on every other one a splinter at one side, no two alike. The earth under it is smaller, so
+-- that it looks torn out, and the others have a crumb on their edge.
+export type Plate = { pieces: { { part: BasePart, at: CFrame } }, size: Vector3, turn: number, far: number, lean: number, roll: number, late: number, back: number, high: number? }
 function HugeFx.plates(cast: Cast, soil: Soil, count: number, half: number, square: boolean?): { Plate }
 	local list = {}
 	for i = 1, HugeFx.some(count) do
@@ -99,14 +175,36 @@ function HugeFx.plates(cast: Cast, soil: Soil, count: number, half: number, squa
 		local wide = half * ({ 0.82, 0.5, 0.95, 0.42, 0.7, 0.88, 0.55 })[(i - 1) % 7 + 1] * 7 / math.max(7, count)
 		local size = V(wide, half * (0.24 + 0.14 * b), half * (0.5 + 0.3 * c))
 		local turn = (i + a * 0.45) / HugeFx.some(count) * math.pi * 2
-		local cap = GearFx.part(cast, "Plate", V(size.X * 1.03, math.max(0.3, size.Y * 0.24), size.Z * 1.03), soil.top, soil.material)
-		local block = GearFx.part(cast, "Plate", V(size.X, size.Y, size.Z), soil.dark, soil.loose)
-		cap.CastShadow = true
-		for _, picture in soil.pictures do
-			picture:Clone().Parent = cap
+		local pieces = {}
+		local function piece(what: string, big: Vector3, at: CFrame, color: Color3, material: Enum.Material, class: string?, face: Enum.NormalId?)
+			local part = GearFx.part(cast, what, big, color, material, class)
+			if face then
+				part.CastShadow = true
+				for _, picture in soil.pictures do
+					local copy = picture:Clone()
+					copy.Face, copy.Parent = face, part
+				end
+			end
+			table.insert(pieces, { part = part, at = at })
+		end
+		local thick = math.max(0.35, size.Y * 0.36)
+		local hand, other = if i % 2 == 0 then 1 else -1, if b > 0.5 then 1 else -1 -- to which side the tooth is long, and which side has the splinter
+		local across, deep = size.X * (0.7 + 0.14 * c), size.Z * (0.56 + 0.16 * a)
+		local x, y = -other * (size.X - across) / 2, size.Y / 2 - thick / 2 + 0.1
+		local tooth, splinter = size.Z * 1.08 - deep, size.X - across
+		piece("Plate", V(across, thick, deep), CFrame.new(x, y, (size.Z - deep) / 2), soil.top, soil.material, nil, Enum.NormalId.Top)
+		piece("Plate", V(thick, tooth, across), CFrame.fromMatrix(V(x, y, size.Z / 2 - deep - tooth / 2), V(0, -hand, 0), V(0, 0, -1), V(hand, 0, 0)), soil.top, soil.material, "WedgePart", if hand > 0 then Enum.NormalId.Left else Enum.NormalId.Right)
+		if i % 2 == 0 then
+			piece("Plate", V(thick, splinter * 1.2, deep * (0.7 + 0.25 * b)), CFrame.fromMatrix(V(x + other * (across + splinter * 1.2) / 2, y, size.Z / 2 - deep / 2), V(0, -other * hand, 0), V(other, 0, 0), V(0, 0, hand)), soil.top:Lerp(soil.dark, 0.1), soil.material, "WedgePart", if other * hand > 0 then Enum.NormalId.Left else Enum.NormalId.Right)
+		end
+		-- the earth gets thinner towards the inner end, as it does when something is torn out
+		piece("Earth", V(size.X * 0.76, size.Y - thick, size.Z * 0.86), CFrame.new(x * 0.5, -thick / 2 + 0.1, size.Z * 0.05) * CFrame.Angles(0, (a - 0.5) * 0.24, math.pi), soil.dark, soil.loose, "WedgePart")
+		if i % 2 == 1 then
+			local crumb = size.X * (0.16 + 0.1 * c)
+			piece("Crumb", V(crumb, crumb * 0.7, crumb * 1.2), CFrame.new(x + (b - 0.5) * across * 0.7, size.Y / 2 + crumb * 0.3, -size.Z * 0.02) * CFrame.Angles(0.2, a * 6, 0.15), soil.mid, soil.loose)
 		end
 		local reach = if square then half / math.max(math.abs(math.cos(turn)), math.abs(math.sin(turn))) else half * (0.96 + 0.14 * b)
-		table.insert(list, { cap = cap, block = block, size = size, turn = turn, far = reach, lean = math.rad(24 + 34 * c), roll = (a - 0.5) * 0.5, late = a, back = b })
+		table.insert(list, { pieces = pieces, size = size, turn = turn, far = reach, lean = math.rad(28 + 32 * c), roll = (a - 0.5) * 0.5, late = a, back = b })
 	end
 	return list
 end
@@ -114,11 +212,16 @@ end
 function HugeFx.open(list: { Plate }, middle: CFrame, up: (Plate) -> number)
 	for _, one in list do
 		local out = up(one)
+		if not one.high then
+			local foot = (middle * CFrame.Angles(0, one.turn, 0) * CFrame.new(0, 0, one.far + one.size.Z * 0.5)).Position
+			one.high = HugeFx.level(foot).Y - foot.Y
+		end
 		local open, size = math.max(out, 0), one.size
-		local frame = middle * CFrame.Angles(0, one.turn, 0) * CFrame.new(0, 0, one.far + size.Z * 0.5) * CFrame.Angles(one.lean * open, 0, one.roll * open)
-			* CFrame.new(0, size.Y * (open * 0.55 - 0.5 + math.min(out, 0) * 1.6) - 0.06, -size.Z * 0.5)
-		one.block.CFrame = frame
-		one.cap.CFrame = frame * CFrame.new(0, size.Y * 0.5 + one.cap.Size.Y * 0.3, 0)
+		local frame = middle * CFrame.new(0, one.high :: number, 0) * CFrame.Angles(0, one.turn, 0) * CFrame.new(0, 0, one.far + size.Z * 0.5) * CFrame.Angles(one.lean * open, 0, one.roll * open)
+			* CFrame.new(0, size.Y * (open * 0.95 - 0.5 + math.min(out, 0) * 1.6) - 0.06, -size.Z * 0.5)
+		for _, piece in one.pieces do
+			piece.part.CFrame = frame * piece.at
+		end
 	end
 end
 
@@ -129,8 +232,8 @@ export type Jet = { beam: Beam, root: Attachment, tip: Attachment, turn: number,
 function HugeFx.jet(cast: Cast, soil: Soil, turn: number, from: number, out: number, high: number, wide: number, late: number, long: number): Jet
 	local root, tip = GearFx.spot(cast, CFrame.identity), GearFx.spot(cast, CFrame.identity)
 	local beam = GearFx.beam(cast, "HugeJet", root, tip, {
-		Width0 = wide, Width1 = wide, Segments = 12, LightInfluence = 0.45, Brightness = 1.2, Enabled = false,
-		Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, soil.dark:Lerp(soil.mid, 0.6)), ColorSequenceKeypoint.new(0.3, soil.mid), ColorSequenceKeypoint.new(1, soil.light) }),
+		Width0 = wide, Width1 = wide, Segments = 12, LightInfluence = 0.55, Enabled = false,
+		Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, soil.dark:Lerp(soil.mid, 0.6)), ColorSequenceKeypoint.new(0.28, soil.mid), ColorSequenceKeypoint.new(0.72, soil.mid), ColorSequenceKeypoint.new(1, soil.light) }),
 	})
 	return { beam = beam, root = root, tip = tip, turn = turn, from = from, out = out, high = high, wide = wide, late = late, long = long }
 end
@@ -212,7 +315,8 @@ function HugeFx.clods(cast: Cast, soil: Soil, count: number, at: Vector3, far: n
 		local part = GearFx.part(cast, "Clod", V(size, size * (0.6 + 0.35 * b), size * (0.7 + 0.4 * c)), if i % 3 == 0 then soil.top else soil.dark:Lerp(soil.mid, b), if i % 3 == 0 then soil.material else soil.loose, if i % 2 == 0 then "WedgePart" else "Part")
 		local turn = (i + a * 0.8) / count * math.pi * 2
 		local out = V(math.sin(turn), 0, math.cos(turn))
-		table.insert(list, HugeFx.clod(cast, part, at + out * far * (0.7 + 0.4 * b), out * speed * (0.35 + 0.8 * c) + (way or Vector3.zero) + UP * lift * (0.45 + 0.65 * a), at.Y, 1.1 + 1.4 * b, i))
+		local from, move = at + out * far * (0.7 + 0.4 * b), out * speed * (0.35 + 0.8 * c) + (way or Vector3.zero) + UP * lift * (0.45 + 0.65 * a)
+		table.insert(list, HugeFx.clod(cast, part, from, move, HugeFx.level(from + move * FLAT * (move.Y * 2.2 / FALL)).Y, 1.1 + 1.4 * b, i))
 	end
 	return list
 end
@@ -243,15 +347,15 @@ function HugeFx.dust(cast: Cast, soil: Soil, at: Vector3, far: number, count: nu
 	end
 	local many = HugeFx.some(count)
 	for i = 1, many do
-		local a = roll(cast.seed, i + 200)
+		local a, b, c = roll(cast.seed, i + 200), roll(cast.seed, i + 230), roll(cast.seed, i + 260)
 		if a > 0.16 then -- the gaps
-			local turn = (i + a * 0.7) / many * math.pi * 2
+			local turn = (i + a * 1.1) / many * math.pi * 2
 			local way = V(math.sin(turn), 0, math.cos(turn))
-			local reach = if square then far / math.max(math.abs(way.X), math.abs(way.Z)) else far
-			local size = wide * (0.65 + 0.6 * roll(cast.seed, i + 230))
-			GearFx.throw(GearFx.spot(cast, CFrame.lookAlong(at + way * reach + UP * size * 0.24, way)), "HugeDust", 1, {
-				EmissionDirection = Enum.NormalId.Front, SpreadAngle = Vector2.new(5, 2), Speed = N(speed * 0.8, speed * 1.2), Drag = 3.2, Lifetime = N(0.9, 1.5), Rotation = N(-4, 4), RotSpeed = N(0),
-				Size = GearFx.swell(size * 0.7, size * 1.15, size * 1.5), Color = ColorSequence.new(soil.dust), LightInfluence = 0.5, ZOffset = 1.5,
+			local reach = (if square then far / math.max(math.abs(way.X), math.abs(way.Z)) else far) * (0.86 + 0.3 * c)
+			local size = wide * ({ 1.3, 0.75, 1.1, 0.6, 1.2, 0.9 })[(i - 1) % 6 + 1] * (0.85 + 0.35 * b) -- big and small ones side by side
+			GearFx.throw(GearFx.spot(cast, CFrame.lookAlong(HugeFx.level(at + way * reach) + UP * size * 0.27, way)), if c > 0.5 then "HugeDust" else "HugeDustB", 1, {
+				EmissionDirection = Enum.NormalId.Front, SpreadAngle = Vector2.new(5, 2), Speed = N(speed * (0.5 + 0.9 * b)), Drag = 3.2, Lifetime = N(0.9 + 0.8 * a), Rotation = N(-7, 7), RotSpeed = N(0),
+				Size = GearFx.swell(size * 0.75, size * 1.15, size * 1.35), Color = ColorSequence.new(soil.dust), LightInfluence = 0.5, ZOffset = 1.2 + 1.5 * c,
 			})
 		end
 	end
@@ -269,7 +373,7 @@ end
 -- The hole that stays, on a thin plate on the floor.
 function HugeFx.hole(cast: Cast, at: Vector3): (BasePart, Decal)
 	local part = GearFx.part(cast, "Hole", V(1, 0.05, 1), Color3.new(1, 1, 1), Enum.Material.Fabric)
-	part.Transparency, part.CFrame = 1, CFrame.new(at + UP * 0.09) * CFrame.Angles(0, roll(cast.seed, 77) * 6.28, 0)
+	part.Transparency, part.CFrame = 1, HugeFx.lay(at, 6) * CFrame.Angles(0, roll(cast.seed, 77) * 6.28, 0)
 	return part, GearFx.picture(part, "HugeHole", Enum.NormalId.Top)
 end
 

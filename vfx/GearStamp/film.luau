@@ -1,12 +1,13 @@
 -- Plays the real scripts of the item and ability effects in a small pretend world and writes down what can be seen at chosen moments, for
 -- look.py to draw. It shows place, size, timing and overlap, not the light and the finish of Studio.
---   lune run vfx/GearStamp/film <scene> <out.json> [calm] [dark] [models=<folder with the baked models>]
+--   lune run vfx/GearStamp/film <scene> <out.json> [calm] [dark] [shop] [models=<folder with the baked models>]
 local fs, serde, luau, process, rbx = require("@lune/fs"), require("@lune/serde"), require("@lune/luau"), require("@lune/process"), require("@lune/roblox")
 local V, CF, C3 = rbx.Vector3.new, rbx.CFrame, rbx.Color3
 local UP = rbx.Vector3.yAxis
-local calm, dark = false, false
+local calm, dark, shop = false, false, false -- shop: dark, with the greenish lamps of the supermarket
 for i, word in process.args do
-	calm, dark = calm or word == "calm", dark or word == "dark"
+	shop = shop or word == "shop"
+	calm, dark = calm or word == "calm", dark or word == "dark" or shop
 end
 local clock, START = 1000, 1000
 local seed = 7
@@ -21,7 +22,7 @@ end
 -- Things ----------------------------------------------------------------------------------------------------------------------------------
 local world: any
 local emitters = {}
-local PARTS = { Part = true, WedgePart = true, MeshPart = true }
+local PARTS = { Part = true, WedgePart = true, CornerWedgePart = true, MeshPart = true }
 local raw = setmetatable({}, { __mode = "k" })
 local make
 local methods = {}
@@ -390,7 +391,9 @@ local stands = {
 	Fx = setmetatable({ Step = function() end, Punch = function() end }, { __index = function()
 		return function() end
 	end }), MoodController = { Thump = function() end }, StarterFx = {}, Kit = { IVORY = C3.fromHex("FFF1D2"), MINT = C3.fromHex("7CF0C0"), YELLOW = C3.fromHex("FFD23C") },
-	Props = { flames = function() end, puffs = function() end, burst = function() end, plain = function(size, color, shape)
+	Props = { flames = function()
+		return {}
+	end, puffs = function() end, burst = function() end, plain = function(size, color, shape)
 		local part = make("Part")
 		part.Size, part.Color, part.Shape = size, color, shape
 		return part
@@ -509,15 +512,15 @@ local function stand(player: any, at: any, runs: number?) -- runs: how far the s
 end
 
 -- The pieces of a huge monster, as big as the stage script makes them
-local GROWN, DOWN = { Sandworm = 4.4, Cyclops = 4.45, HauntedHouse = 3.6, Sandworm_Mound = 2.6 } :: { [string]: number }, { HauntedHouse = 4.51 } :: { [string]: number }
+local GROWN, DOWN = { Sandworm = 4.4, Cyclops = 4.45, HauntedHouse = 3.6, Sandworm_Mound = 2.6, CyclopsRock = 1, CyclopsThing = 1, CyclopsShed = 1, Colossus = 4 } :: { [string]: number }, { HauntedHouse = 4.51, Colossus = 5.25 } :: { [string]: number }
 local function herd(kind: string)
 	for _, word in process.args do
 		if string.sub(word, 1, 10) == "creatures=" then
-			local set, folder = make("Folder", "CreaturePieces", store), string.sub(word, 11)
+			local set, folder = store:FindFirstChild("CreaturePieces") or make("Folder", "CreaturePieces", store), string.sub(word, 11)
 			for _, file in fs.readDir(folder) do
 				local bare = string.match(file, "^(.+)%.json$")
 				if bare and string.sub(bare, 1, #kind) == kind and bare ~= kind then
-					local k, down = GROWN[bare] or GROWN[kind] or 1, DOWN[kind] or 0
+					local k, down = GROWN[string.match(bare, "^%a+") :: string] or GROWN[bare] or GROWN[kind] or 1, DOWN[kind] or 0
 					for slot, row in serde.decode("json", fs.readFile(`{folder}/{file}`)).parts do
 						local part = make("MeshPart", (string.gsub(bare, "_", "")), set)
 						part.Size, part.Color, part.Model = V(row.size[1], row.size[2], row.size[3]) * k, C3.new(1, 1, 1), `{bare}#{slot}`
@@ -545,6 +548,16 @@ local function corridor()
 	solid(V(30, 16, 1), V(0, 8, 40), "CFC2A6")
 	if dark then
 		solid(V(30, 1, 120), V(0, 16.5, 0), "B9B2A4")
+	end
+	for z = -14, if shop then 22 else -99, 18 do
+		local lamp = make("Part", "Lamp", world)
+		lamp.Size, lamp.CFrame, lamp.Color, lamp.Material = V(3, 0.3, 1), CF.new(0, 14, z), C3.fromHex("E8FFD8"), rbx.Enum.Material.Neon
+		local light = make("PointLight", "Light", lamp)
+		light.Color, light.Range, light.Brightness, light.Enabled = C3.fromHex("DCFFB8"), 30, 3.2, true
+	end
+	for i = 0, if shop then 14 else -1 do -- the joints of its tiles
+		solid(V(30, 0.02, 0.08), V(0, 0, -18 + i * 3), "8E887A")
+		solid(V(0.08, 0.02, 60), V(-14 + i * 3, 0, 4), "8E887A")
 	end
 end
 local function open()
@@ -661,7 +674,7 @@ end
 
 -- A plain monster of blocks, which leans when the glue pulls at it
 local BEAST = { { V(4.4, 4, 6.4), V(0, 5, 0), "5E8C4A" }, { V(3, 3, 4), V(0, 8, 3.6), "6FA257" }, { V(1.3, 3.4, 1.6), V(-1.3, 1.7, 0.6), "4C753B" }, { V(1.3, 3.4, 1.6), V(1.3, 1.7, -0.4), "4C753B" }, { V(1.4, 1.4, 5), V(0, 4.6, -5), "4C753B" } }
-local function beast(at: any): (any, () -> ())
+local function beast(at: any): (any, (any?) -> ())
 	local body = make("Model", "Dinosaur", world)
 	local root = make("Part", "Root", body)
 	root.Size, root.Transparency, root.CFrame = V(4.4, 9, 6), 1, at * CF.new(0, 4.5, 0)
@@ -672,7 +685,22 @@ local function beast(at: any): (any, () -> ())
 		part.Size, part.Color = row[1], C3.fromHex(row[3])
 		table.insert(list, { part, row[2] })
 	end
-	return body, function()
+	local cut
+	return body, function(to)
+		at = to or at
+		root.CFrame = at * CF.new(0, 4.5, 0)
+		local shown = (need(token("GearFx")).Shown or {})[body] -- as CreatureController does it
+		if not cut then
+			cut = make("Highlight", "Cut", body)
+			cut.OutlineColor = C3.fromHex("FFF1D4")
+		end
+		cut.Enabled = shown ~= nil and not shown.hide
+		if cut.Enabled then
+			cut.FillColor, cut.FillTransparency, cut.OutlineTransparency = shown.fill, 1 - shown.share, 1 - shown.line
+		end
+		for _, one in list do
+			one[1].LocalTransparencyModifier = if shown and shown.hide then 1 else 0
+		end
 		local tug = need(token("GearFx")).Tugs[body]
 		local feet = if tug then CF.new(at.Position + tug.Position) * tug.Rotation * at.Rotation else at
 		for _, one in list do
@@ -716,8 +744,8 @@ function scenes.glue(eyes: string)
 	end
 	play({ kind = "GlueBottle", what = "Cast", by = 1, at = at, when = lands, from = START, radius = big, normal = normal })
 	local creature, pose
-	if eyes == "side" or eyes == "beast" then
-		creature, pose = beast(CF.lookAlong(at + V(1.5, 0, 1), V(1, 0, 0.5)))
+	if eyes == "side" or eyes == "beast" or eyes == "picture" then
+		creature, pose = beast(if eyes == "picture" then CF.lookAlong(at + V(-2, 0, 1), V(-1, 0, 0.1)) else CF.lookAlong(at + V(1.5, 0, 1), V(1, 0, 0.5)))
 		creature.Parent = nil
 		later(1.6, function()
 			creature.Parent = world
@@ -742,8 +770,8 @@ function scenes.glue(eyes: string)
 		end)
 	end
 	local shoe = if giant then make("Part", "Shoe", world) else nil
-	local times = if eyes == "dry" then { 1.5, 1.8, 1.95, 2.3, 2.9, 3.2, 3.5, 3.8 } elseif eyes == "giant" then { 1.55, 1.65, 1.8, 1.95, 2.1, 2.25, 2.35, 2.5, 2.7, 2.9, 3.2, 3.6 }
-		elseif eyes == "own" or eyes == "mate" then { 1.63, 1.7, 1.8, 1.95, 2.1, 2.3, 2.5, 2.62, 2.72, 2.79, 2.82, 2.86, 2.95, 3.1, 3.6, 4.4 } elseif eyes == "beast" then { 1.62, 1.68, 1.76, 1.92, 2.05, 2.5, 3.0, 3.6, 3.95, 4.05, 4.12, 4.18, 4.22, 4.27, 4.35, 4.6 }
+	local times = if eyes == "lies" then { 1.2, 2.4, 3.4, 5, 6.5, 8 } elseif eyes == "dry" then { 1.5, 1.8, 1.95, 2.3, 2.9, 3.2, 3.5, 3.8 } elseif eyes == "giant" then { 1.55, 1.65, 1.8, 1.95, 2.1, 2.25, 2.35, 2.5, 2.7, 2.9, 3.2, 3.6 }
+		elseif eyes == "own" or eyes == "mate" then { 1.63, 1.7, 1.8, 1.95, 2.1, 2.3, 2.5, 2.62, 2.72, 2.79, 2.82, 2.86, 2.95, 3.1, 3.6, 4.4 } elseif eyes == "beast" or eyes == "picture" then { 1.62, 1.68, 1.76, 1.92, 2.05, 2.5, 3.0, 3.6, 3.95, 4.05, 4.12, 4.18, 4.22, 4.27, 4.35, 4.6 }
 		else { 0.06, 0.2, 0.32, 0.41, 0.455, 0.475, 0.5, 0.54, 0.6, 0.68, 0.8, 0.95, 1.1, 1.5, 3, 6 }
 	return { times = times, each = function(t)
 		stand(thrower, CF.lookAlong(V(1, 3, -12), V(0, 0, 1)))
@@ -758,7 +786,7 @@ function scenes.glue(eyes: string)
 			shoe.Size, shoe.CFrame, shoe.Color = V(13, 7, 18), CF.new(giant:GetAttribute("FootL") + V(0, 3.5, 0)), C3.fromHex("4A5A48")
 		end
 		camera.FieldOfView = 70
-		camera.CFrame = if eyes == "own" then CF.lookAlong(other.Character.HumanoidRootPart.Position + V(0, 1.6, 0.3), V(1, -0.25, -0.2)) elseif eyes == "giant" then CF.lookAt(V(18, 5, 20), V(0, 5, 2)) elseif eyes == "beast" then CF.lookAt(V(-3, 4.5, -7.5), V(1.5, 3, 5)) elseif eyes == "mate" then CF.lookAt(V(-4, 4, -4), V(0.7, 1.6, 3)) elseif eyes == "slope" then CF.lookAt(at + V(-9, 7, -9), at) elseif eyes == "thrower" then CF.lookAt(V(0, 4.6, -11.5), V(0, 2, 4)) else CF.lookAt(V(-7, 4.5, -4.5), V(0.5, 1.4, 4))
+		camera.CFrame = if eyes == "own" then CF.lookAlong(other.Character.HumanoidRootPart.Position + V(0, 1.6, 0.3), V(1, -0.25, -0.2)) elseif eyes == "picture" then CF.lookAt(V(1, 4.4, -5.6), V(1.2, 1.5, 4)) elseif eyes == "lies" then CF.lookAt(V(-3.5, 3.6, -3), V(0.2, 0, 3.6)) elseif eyes == "giant" then CF.lookAt(V(18, 5, 20), V(0, 5, 2)) elseif eyes == "beast" then CF.lookAt(V(-3, 4.5, -7.5), V(1.5, 3, 5)) elseif eyes == "mate" then CF.lookAt(V(-4, 4, -4), V(0.7, 1.6, 3)) elseif eyes == "slope" then CF.lookAt(at + V(-9, 7, -9), at) elseif eyes == "thrower" then CF.lookAt(V(0, 4.6, -11.5), V(0, 2, 4)) else CF.lookAt(V(-7, 4.5, -4.5), V(0.5, 1.4, 4))
 	end }
 end
 
@@ -786,7 +814,87 @@ function scenes.paper(eyes: string)
 		inside.Character.HumanoidRootPart.AssemblyLinearVelocity = V(0, 0, if z > 0 then 16 else 0)
 		stand(other, CF.lookAlong(V(-6, 3, -2), V(1, 0, 0.3)))
 		camera.FieldOfView = 70
-		camera.CFrame = if eyes == "own" then CF.lookAlong(V(0, 4.6, 0.3), V(0, -0.05, 1)) elseif eyes == "throw" then CF.lookAt(V(5, 4, 9), V(0, 6, 0)) elseif eyes == "walk" then CF.lookAt(V(13, 7, z - 9), V(0, 5.5, z)) else CF.lookAt(V(12, 6, -13), V(0, 5.8, 0))
+		camera.CFrame = if eyes == "own" then CF.lookAlong(V(0, 4.6, 0.3), V(0, -0.05, 1)) elseif eyes == "picture" then CF.lookAt(V(-1, 3.6, -13.5), V(-0.6, 5.2, 0)) elseif eyes == "throw" then CF.lookAt(V(5, 4, 9), V(0, 6, 0)) elseif eyes == "walk" then CF.lookAt(V(13, 7, z - 9), V(0, 5.5, z)) else CF.lookAt(V(12, 6, -13), V(0, 5.8, 0))
+	end }
+end
+
+-- A desk fan that blows along the hall. over: a large one kicks it. flat: a giant treads on it.
+function scenes.fan(eyes: string)
+	corridor()
+	local caster = person(1, CF.lookAlong(V(2, 3, -14), V(0, 0, 1)))
+	local sails = person(2, CF.lookAlong(V(-3, 7, 9), V(0, 0, 1)))
+	local stands = person(3, CF.lookAlong(V(3.2, 3, 2), V(0, 0, -1)))
+	me = if eyes == "own" then sails else caster
+	local at, face = V(0, 0, -9), V(0, 0, 1)
+	local begins = START + 0.6
+	local stops = begins + (if eyes == "end" then 1.4 else 10)
+	local part = lie("Fan", CF.lookAlong(at, face), { From = START, Begins = begins, Until = stops, Long = 24, Wide = 20, Push = 13, By = 1 })
+	play({ kind = "DeskFan", what = "Cast", by = 1, at = at, when = begins, from = START, stops = stops, face = face, long = 24, wide = 20 })
+	if eyes == "end" then
+		later(stops - START, function()
+			part:Destroy()
+		end)
+	elseif eyes == "over" or eyes == "flat" then
+		later(1.6, function()
+			part:Destroy()
+			Show.Play({ kind = "DeskFan", what = if eyes == "over" then "Over" else "Flat", by = 1, at = at, when = clock, face = face, way = V(0.8, 0, 0.6), level = 1 })
+		end)
+	end
+	local pose
+	if eyes ~= "over" and eyes ~= "flat" then
+		local creature
+		creature, pose = beast(CF.lookAlong(if eyes == "picture" then V(5, 0, 6) elseif eyes == "own" then V(7, 0, 12) else V(-4, 0, 3), V(0, 0, -1)))
+		for i = 0, 20 do
+			later(0.7 + 0.4 * i, function()
+				if clock < stops then
+					Show.Play({ kind = "DeskFan", what = "Push", by = 1, body = creature, at = V(-4, 0, 3), when = clock, face = face, much = 0.55, level = 1 })
+				end
+			end)
+		end
+	end
+	local times = if eyes == "over" or eyes == "flat" then { 1.58, 1.64, 1.7, 1.78, 1.84, 1.9, 2.0, 2.2, 2.4, 2.7, 3.1, 3.5, 3.7, 4.2 } elseif eyes == "end" then { 1.95, 2.05, 2.15, 2.3, 2.5, 2.7, 2.95, 3.1, 3.3, 3.4, 3.5, 3.6, 4, 4.8 } elseif eyes == "picture" then { 1.2, 2, 3 }
+		else { 0.06, 0.16, 0.28, 0.33, 0.42, 0.52, 0.58, 0.62, 0.66, 0.72, 0.8, 0.95, 1.15, 1.6, 2.4, 4 }
+	return { times = times, each = function(t)
+		stand(caster, CF.lookAlong(V(2, 3, -14), V(0, 0, 1)))
+		stand(sails, CF.lookAlong(V(-3, if eyes == "picture" then 8.4 else 7, if eyes == "picture" then 9 else 2 + t * 3), V(0, 0, 1)))
+		stand(stands, CF.lookAlong(V(3.2, 3, 2), V(0, 0, -1)))
+		if pose then
+			pose()
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "own" then CF.lookAlong(sails.Character.HumanoidRootPart.Position + V(0, 1.6, 0.3), V(0, -0.2, 1)) elseif eyes == "caster" then CF.lookAlong(V(2, 4.6, -13.7), V(-0.1, -0.2, 1)) elseif eyes == "picture" then CF.lookAt(V(-12.5, 6, -3.5), V(0, 2.8, 2)) elseif eyes == "over" or eyes == "flat" or eyes == "end" then CF.lookAt(V(-6.5, 4.6, -3), V(0.5, 2, -8)) else CF.lookAt(V(-11, 7, -13), V(0.5, 2.4, -2))
+	end }
+end
+
+-- Two trade places. mate: with a colleague. own: through the eyes of whoever pressed. off: it does not happen in the end.
+function scenes.swap(eyes: string)
+	corridor()
+	local here, there = V(-8, 0, 4), if eyes == "far" then V(6, 0, 34) else V(8, 0, 6)
+	local caster = person(1, CF.lookAlong(here + V(0, 3, 0), V(1, 0, 0)))
+	local mate = person(2, CF.lookAlong(there + V(0, 3, 0), V(-1, 0, 0)))
+	me = if eyes == "own" or eyes == "far" then caster else person(3, CF.new(0, 3, -16))
+	local body, pose
+	if eyes ~= "mate" then
+		body, pose = beast(CF.lookAlong(there, V(-1, 0, 0)))
+	end
+	local hit, swapped = START + 0.45, false
+	play({ kind = "SwapShift", what = "Cast", by = 1, at = here, to = there, when = hit, from = START, who = if body then nil else 2, body = body })
+	later(0.52, function()
+		if eyes ~= "off" then
+			swapped = true
+		end
+		Show.Play({ kind = "SwapShift", what = if swapped then "Swap" else "Off", by = 1, at = here, to = there, when = clock, who = if body then nil else 2, body = body, level = 1 })
+	end)
+	return { times = if eyes == "off" then { 0.1, 0.3, 0.5, 0.6, 1, 2 } else { 0.04, 0.1, 0.18, 0.25, 0.4, 0.5, 0.535, 0.57, 0.6, 0.64, 0.69, 0.75, 0.8, 0.95, 1.1, 1.3, 1.45, 1.7, 1.85, 2.4 }, each = function(t)
+		local a, b = if swapped then there else here, if swapped then here else there
+		local back = if swapped then -1 else 1
+		stand(caster, CF.lookAlong(a + V(0, 3, 0), ((there - here) * V(1, 0, 1)).Unit))
+		stand(mate, if body then CF.new(0, 3, -90) else CF.lookAlong(b + V(0, 3, 0), V(-back, 0, 0)))
+		if pose then
+			pose(CF.lookAlong(b, ((here - there) * V(1, 0, 1)).Unit * back))
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "own" or eyes == "far" then CF.lookAlong(a + V(0, 4.6, 0), ((there - here) * V(1, 0, 1)).Unit + V(0, -0.1, 0)) elseif eyes == "near" then CF.lookAt(V(-3, 5, -5), V(-8, 3, 4)) else CF.lookAt(if eyes == "picture" then V(0, 5.4, 17.5) else V(0, 5.4, -11), V(0, 4, 5))
 	end }
 end
 
@@ -808,7 +916,7 @@ end
 local FLOORS = { grass = { "7C9A4E", "Grass" }, snow = { "DCE9F4", "Snow" }, tiles = { "9FD6DC", "Marble" }, sand = { "DDA56A", "Sand" } } :: { [string]: { string } }
 local function field(what: string)
 	local row = FLOORS[what] or FLOORS.sand
-	solid(V(600, 1, 600), V(0, -0.5, 0), row[1], (rbx.Enum.Material :: any)[row[2]])
+	solid(V(600, 1, 600), V(0, if what == "warn" then 0.2 else -0.5, 0), row[1], (rbx.Enum.Material :: any)[row[2]])
 	for i = 1, 9 do -- something to see how big it is
 		solid(V(5, 6 + i % 3 * 4, 5), V(-90 + i * 21, 3, 95 + i % 2 * 30), "B98A5E", rbx.Enum.Material.Rock)
 	end
@@ -820,20 +928,27 @@ function scenes.worm(eyes: string)
 	me = who
 	local from, to, digs = V(0, 0, 14), V(36, 0, 26), eyes == "dig"
 	local part = huge("Sandworm", { Scale = 1, Mode = "Hunt" })
-	return { times = if digs then { 0.8, 1.4, 1.9, 2.4 } elseif eyes == "near" then { 2.9, 3.4, 3.75, 3.98, 4.04, 4.1, 4.2, 4.35, 4.6, 5, 5.5, 5.96, 6.1, 6.4, 7, 8.6 } else { 1.6, 2.6, 3.9, 4.03, 4.08, 4.18, 4.4, 4.75, 5.3, 5.8, 5.95, 6.05, 6.3, 6.8, 8.05, 9 }, each = function(t)
+	return { times = if digs then { 0.8, 1.4, 1.9, 2.4 } elseif eyes == "warn" then { 2.1, 2.5, 2.8, 2.95, 3.25, 3.52, 3.7, 3.85, 4.1, 4.4, 5, 5.6 } elseif eyes == "near" then { 2.9, 3.4, 3.75, 3.98, 4.04, 4.1, 4.2, 4.35, 4.6, 5, 5.5, 5.96, 6.1, 6.4, 7, 8.6 } else { 1.6, 2.6, 3.9, 4.03, 4.08, 4.18, 4.4, 4.75, 5.3, 5.8, 5.95, 6.05, 6.3, 6.8, 8.05, 9 }, each = function(t)
 		stand(who, CF.lookAlong(V(-16, 3, -24), V(0.3, 0, 1)))
 		local at = V(-40, 0, 20):Lerp(from, math.clamp(t / 2, 0, 1))
 		if digs then
 			at = V(-60 + t * 26, 0, 12)
 		end
 		part.CFrame = CF.lookAlong(at, if t < 2 or digs then V(1, 0, if digs then 0 else -0.15) else (to - from))
+		if eyes == "warn" and t >= 2 and not world:FindFirstChild("Ring") then -- as large and as red as the real one
+			for i = 1, 40 do
+				local a = i / 40 * math.pi * 2
+				local piece = solid(V(1.9, 0.05, 0.5), from + V(math.sin(a) * 11, 0.84, math.cos(a) * 11), "E5484D")
+				piece.Name, piece.CFrame, piece.CanQuery = "Ring", CF.new(piece.CFrame.Position) * CF.Angles(0, a, 0), false
+			end
+		end
 		if t >= 2 and not digs then
 			part:SetAttribute("To", to)
 			part:SetAttribute("Until", START + 4)
 			part:SetAttribute("Mode", if t < 4 then "Rise" elseif t < 5.9 then "Arc" else "Deep")
 		end
 		camera.FieldOfView = 70
-		camera.CFrame = if digs then CF.lookAt(V(-16, 11, -20), V(-12, 0, 12)) elseif eyes == "near" then CF.lookAt(V(-20, 6, -27), V(3, 16, 14)) else CF.lookAt(V(2, 9, -36), V(17, 15, 20))
+		camera.CFrame = if digs then CF.lookAt(V(-16, 11, -20), V(-12, 0, 12)) elseif eyes == "warn" then CF.lookAt(V(-12, 6, -25), V(0, 4, 14)) elseif eyes == "near" then CF.lookAt(V(-20, 6, -27), V(3, 16, 14)) else CF.lookAt(V(2, 9, -36), V(17, 15, 20))
 	end }
 end
 
@@ -917,6 +1032,61 @@ function scenes.house(eyes: string)
 	end }
 end
 
+-- wake: it gets up. step: its feet and a boulder that rolls. sit, sleep: and somebody on the bench scratches it. bench: what that one sees.
+function scenes.stone(eyes: string)
+	field("grass")
+	local bench, rolls = eyes == "bench", eyes == "step" or eyes == "roll"
+	local who = person(1, CF.lookAlong(V(30, 3, 46), V(0, 0, -1)))
+	me = who
+	local part = huge("Colossus", { Scale = 1, Mode = "Still", Leg1 = V(8.5, 0, 0), Leg2 = V(-8.5, 0, 0) })
+	herd("CyclopsRoc")
+	part.CFrame = CF.lookAlong(V(0, 0, 0), V(0, 0, 1))
+	local given = {} :: { [string]: boolean }
+	local function zone(id: string, kind: string, at: any, lands: number, radius: number, more: { [string]: any }?)
+		if not given[id] then
+			given[id] = true
+			local item = make("Part", "Zone", part.Parent)
+			item.Position, item.Transparency = at, 1
+			for key, value in { Kind = kind, Giant = 1, Lands = START + lands, Radius = radius } do
+				item:SetAttribute(key, value)
+			end
+			for key, value in more or {} do
+				item:SetAttribute(key, value)
+			end
+		end
+	end
+	local times = { wake = { 0.95, 1.15, 1.45, 1.8, 2.2, 2.7, 3.2, 3.8, 4.4, 5, 5.8, 6.6 }, step = { 4.95, 5.05, 5.15, 5.3, 5.6, 6, 6.5, 7, 7.5, 8, 8.4, 9 }, sit = { 3, 4, 4.9, 5.05, 5.2, 5.5, 5.8, 6.2, 6.8, 7.4, 8.2, 9 }, sleep = { 1, 2, 3, 3.2, 4, 5, 6, 8 }, bench = { 1, 2.1, 2.25, 2.6, 4.3, 6.3, 7, 8 }, roll = { 5.5, 6, 6.4, 6.8, 7.2, 7.6, 7.9, 8, 8.1, 8.3, 8.7, 9.6 } } :: { [string]: { number } }
+	return { times = times[eyes], each = function(t)
+		stand(who, CF.lookAlong(V(30, 3, 46), V(0, 0, -1)))
+		part.CFrame = CF.lookAlong(V(0, 0, if rolls then math.clamp((t - 3.2) * 4.2, 0, 15) else 0), V(0, 0, 1)) -- the server moves it with its feet
+		local mode
+		if eyes == "wake" then
+			mode = if t < 1 then "Still" elseif t < 3.4 then "Wake" else "Walk"
+		elseif rolls or eyes == "sit" then
+			mode = if t < 2.6 or rolls then "Walk" elseif t < 5 then "Sit" else "Still"
+			if rolls then
+				if t > 3.2 then
+					zone("foot", "Stomp", V(8.5, 0, 13), 5, 7.5, { Foot = 1 })
+				end
+				if t > 4.4 then
+					zone("rock", "Roll", V(2, 0, 22), 6.1, 4.5, { To = V(-12, 0, 66), Lasts = 1.8 })
+				end
+				if t > 5.1 then
+					zone("foot2", "Stomp", V(-8.5, 0, 20), 6.9, 7.5, { Foot = 2 })
+				end
+			elseif t > 2.6 then
+				zone("sit", "Sit", V(0, 0, 0), 5, 15)
+			end
+		else
+			mode = "Sleep"
+			part:SetAttribute("Knock", START + (if t < 2 then -1 elseif t < 4 then 2 elseif t < 6 then 4 else 6))
+		end
+		part:SetAttribute("Mode", mode)
+		camera.FieldOfView = 70
+		camera.CFrame = if bench then CF.lookAlong(V(-1.6, 29.6, -2.2), V(0, -0.35, -1)) elseif eyes == "roll" then CF.lookAt(V(-38, 7, 74), V(-4, 5, 44)) elseif rolls then CF.lookAt(V(-32, 7, 44), V(0, 13, 10)) elseif eyes == "sleep" then CF.lookAt(V(-24, 42, 30), V(-1, 22, 0)) else CF.lookAt(V(-34, 9, 46), V(0, 17, 0))
+	end }
+end
+
 -- The film --------------------------------------------------------------------------------------------------------------------------------
 local function list3(v: any): { number }
 	return { v.X, v.Y, v.Z }
@@ -928,6 +1098,14 @@ local function frame(at: any): { number }
 	return { at:GetComponents() }
 end
 local function seen(): any
+	local marked = {} -- what stands under a Highlight takes some of its colour, whatever the lamps do, and gets a line round it
+	for _, item in world:GetDescendants() do
+		if item.ClassName == "Highlight" and item.Enabled ~= false then
+			for _, part in (item.Adornee or item.Parent):GetDescendants() do
+				marked[part] = { fill = rgb(item.FillColor or C3.new(1, 0, 0)), clear = item.FillTransparency or 0.5, line = rgb(item.OutlineColor or C3.new(1, 1, 1)), lineClear = item.OutlineTransparency or 0, id = tostring(item):sub(-6) }
+			end
+		end
+	end
 	local out = { parts = {}, beams = {}, particles = {}, lights = {}, gui = {}, boards = {}, ink = false, t = clock - START, camera = frame(camera.CFrame), view = camera.FieldOfView }
 	for _, item in world:GetDescendants() do
 		local class = item.ClassName
@@ -944,7 +1122,7 @@ local function seen(): any
 			end)
 			local own = me and me.Character and item:IsDescendantOf(me.Character) and (me.Character.Head.Position - camera.CFrame.Position).Magnitude < 1.6
 			if not own and (item.LocalTransparencyModifier or 0) < 0.5 and (item.Transparency < 0.99 or #pictures > 0) then
-				table.insert(out.parts, { shape = if class == "WedgePart" then "Wedge" elseif item.Shape then item.Shape.Name else "Block", mesh = item.Model, size = list3(item.Size), at = frame(item.CFrame), color = rgb(item.Color), clear = item.Transparency, glows = item.Material.Name == "Neon", pictures = pictures })
+				table.insert(out.parts, { shape = if class == "WedgePart" or class == "CornerWedgePart" then "Wedge" elseif item.Shape then item.Shape.Name else "Block", mesh = item.Model, size = list3(item.Size), at = frame(item.CFrame), color = rgb(item.Color), clear = item.Transparency, glows = item.Material.Name == "Neon", pictures = pictures, marked = marked[item] })
 			end
 		elseif class == "Beam" and item.Enabled ~= false then
 			local a, b = place(item.Attachment0), place(item.Attachment1)

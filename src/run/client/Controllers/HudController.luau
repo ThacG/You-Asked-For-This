@@ -766,7 +766,8 @@ local function drawEnding(phase: string)
 		endLine.Text = RunText.Shift.Wins:format(if winner then winner.DisplayName else RunText.Shift.Away)
 	end
 	if result.chapter then
-		endTitle.TextScaled, endLine.Text = true, if result.chapter.won then RunText.Story.DoneText else RunText.Story.OpenText
+		local wear = Players.LocalPlayer:GetAttribute("NewToWear") -- only the first time
+		endTitle.TextScaled, endLine.Text = true, if result.chapter.won and type(wear) == "string" then RunText.Story.Wear:format(wear) elseif result.chapter.won then RunText.Story.DoneText else RunText.Story.OpenText
 		endTitle.Text, endTitle.TextColor3, stampLine.Color = if result.chapter.won then RunText.Story.Done else RunText.Story.Open, GREEN, GREEN
 	end
 	endPay[1].Text, endPay[2].Text, endPay[3].Text = RunText.money(pay.own), RunText.money(pay.share), RunText.money(pay.total)
@@ -1001,6 +1002,7 @@ function HudController.Start()
 	State.on({ "MonsterShift", "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Excuse", "Ending", "After", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("AwardsOpen"):Connect(draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("MonsterAward"):Connect(draw)
+	Players.LocalPlayer:GetAttributeChangedSignal("NewToWear"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
 	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "KitSlot", "Glide", "Zoom", "MapOpen", "CanPoint", "Light", "Item1", "Item2", "ItemLeft1", "ItemLeft2", "Skill1", "Skill2" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)

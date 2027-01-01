@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
 | [Characters](#characters) | 121 | 8.3 | 121 | 0 | 0 |
-| [Models](#models) | 1444 | 8.2 | 1200 | 0 | 0 |
+| [Models](#models) | 1475 | 8.2 | 1230 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 17 | 8.5 | 17 | 0 | 0 |
+| [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 476 | 8.2 | 435 | 0 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 204 | 9.0 | 204 | 0 | 0 |
+| [Concept art](#concept-art) | 205 | 8.9 | 205 | 0 | 0 |
 
 ## Make these again first
 
@@ -607,6 +607,26 @@ Average 8.4
 | **8.7** | Ring Planet |
 | **9** | Reactor Column |
 
+### Gear
+
+Average 8.5
+
+| Mark | Models |
+| ---: | --- |
+| **7.8** | Gear Glue Blot |
+| **8** | Gear Glue Lump, Gear Glue Core, Gear Glue Bubble, Gear Glue Bubble Gleam, Gear Glue String, Gear Glue Torn, Gear Paper Dust, Gear Swap Rag |
+| **8.1** | Gear Swap Twist |
+| **8.2** | Gear Glue Dry, Gear Glue Mound |
+| **8.3** | Gear Swap Figure |
+| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note |
+| **8.5** | Gear Glue Blob, Gear Swap Cards |
+| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl |
+| **8.7** | Gear Wrap Roll |
+| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan |
+| **8.9** | Gear Clip |
+| **9** | Gear Stamp Hand, Gear Clock |
+| **9.1** | Gear Stamp Giant, Gear Card |
+
 ### Pool
 
 Average 8.5
@@ -809,21 +829,17 @@ Average 8.7 · [picture](../assets/previews/sheets/Beach.jpg)
 | **9.1** | Lighthouse, Tiki Bar, Giant Sandcastle, Pier Wheel |
 | **9.2** | Ship Wreck |
 
-### Gear
+### Zoo
 
-Average 8.7
+Average 8.9
 
 | Mark | Models |
 | ---: | --- |
-| **8.3** | Gear Glue Lump |
-| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Back, Gear Paper Litter |
-| **8.5** | Gear Glue Dry, Gear Glue Blob |
-| **8.6** | Gear Wrap Worn, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core |
-| **8.7** | Gear Wrap Roll, Gear Glue Puddle |
-| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack |
-| **8.9** | Gear Clip |
-| **9** | Gear Stamp Hand, Gear Clock |
-| **9.1** | Gear Stamp Giant, Gear Card |
+| **8.4** | Zoo Gate |
+| **8.7** | Hippo Jaw |
+| **8.8** | Hippo, Stone Elephant, Zoo Booth |
+| **9** | Zoo Giraffe, Zoo Flamingo, Sleeping Lion, Zoo Aviary |
+| **9.1** | Giraffe Neck, Zoo Meerkat, Lion Head |
 
 ### Lobby
 
@@ -892,9 +908,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Capsule Launch | the papers that float in the cabin are plain blocks | gate |
 | **8.6** | Fire | the breath ends in round balls, the picture has tongues with dark smoke | gate |
 | **8.6** | Gear Wrap | The bands look a little dull in warm evening light | gate |
+| **8.6** | Huge Worm | The slabs of ground look like planks: straight boxes with a wavy grain. Being rebuilt as broken chunks; The jets are olive where it dives on a road | gate |
 | **8.6** | Volcano | the steam of the vents is whiter than the rest; the column leans less than in the picture | gate |
 | **8.7** | Desert Storm | the shadows of the wall are greyer than in the picture | gate |
 | **8.7** | Gear Stapler | From afar the chain and its hook are thin | gate |
+| **8.7** | Huge Cyclops | The slabs round the hole are straight boxes | gate |
+| **8.7** | Huge House | Slabs beside the feet stand up like boxes | gate |
 | **8.7** | Tornado | the top ends in the open sky, the picture has a cloud there; not seen on a phone | gate |
 | **8.9** | Gear Overtime | The tape curls less than in the picture | gate |
 | **9.1** | Gear Stamp | On terrain the slabs are plainer than the ground around them | gate |
@@ -1438,6 +1457,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.5** | [FX Capsule Run A](../assets/previews/Concept_FX_CapsuleRun_A.png) | The dinosaur has much longer forelimbs in the windup than in the charge. | gate |
 | **8.5** | [Mansion Models 1](../assets/previews/Concept_Mansion_Models1.png) | The canopy hides the far bedpost and the secret door and organ have very little vertical separation. | gate |
 | **8.5** | [Party A Phone](../assets/previews/Concept_Party_A_Phone.jpg) | the small line under each key is too small for a phone, and the chosen key is hard to tell apart in grey | gate |
+| **8.5** | [Party D Chapter](../assets/previews/Concept_Party_D_Chapter.png) | the card and CREATE PARTY pull at the eye equally hard, and the line under STORY is small for a phone | gate |
 | **8.5** | [School Hall Models 1](../assets/previews/Concept_SchoolHall_Models1.png) | Dot scoreboard resembles a button panel without the court context | gate |
 | **8.5** | [Station Hall Models 1](../assets/previews/Concept_StationHall_Models1.png) | Planet window reads as a standalone display more than a repeating pane | gate |
 | **8.6** | [Depth Models 3](../assets/previews/Concept_Depth_Models3.png) | the clown nose is missing and the snake has two trouser legs: both are on sheet 5; eight socks are a lot for 1200 triangles | gate |

@@ -2,8 +2,8 @@
 Run `flare bake vfx/HugeWorm`. The cyclops, the house and the later ones use them too.
 
 HugeJet and HugeJetL a wave of earth that shoots up, its tip curled to the right or to the left, for beams. HugePour earth that pours off
-something, for beams that run, no seam. HugeClods four clods. HugeHole the torn hole with its cracks, on the floor. HugeDust a low wide
-cloud, four by four pictures from its birth to its last crescents."""
+something, for beams that run, no seam. HugeClods four clods. HugeHole the torn hole with its cracks, on the floor. HugeDust and HugeDustB two low
+wide clouds, four by four pictures from their birth until they are a few puffs that get small."""
 import math
 import pathlib
 import runpy
@@ -183,40 +183,59 @@ earth = rgb("#8e8480")*(1-.45*wall[..., None])
 c = np.where((hole > .5)[..., None], earth*(1-depth[..., None])+rgb("#1b1319")*depth[..., None], c)
 save(np.dstack([c, np.maximum(dark, pale*.8)]), out/"HugeHole.png", (1024, 1024))
 
-# A low, wide cloud that rolls out over the floor: lumps with a flat foot, eaten from behind until only crescents are left ----------------------
-n = 1024
-rng = np.random.default_rng(41)
-yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)
-lumps = [dict(x=rng.uniform(-1, 1), size=s*rng.uniform(.9, 1.1), late=rng.uniform(0, .18), eat=rng.uniform(.36, .66), turn=rng.uniform(-.9, .9)) for s in (205, 180, 165, 150, 125, 112, 88, 74, 62)]
-for i, q in enumerate(lumps):
-    q["x"] = (i*.618 % 1*2-1)*(.55 if i < 4 else .95)
-FOOT = n*.74
-cells = []
-for frame in range(16):
-    t = .08+.92*frame/15
-    c, alpha = np.zeros((n, n, 3), np.float32), np.zeros((n, n), np.float32)
-    for q in lumps:
-        age = (t-q["late"]*.5)/(1-q["late"]*.5)
-        if age < 0:
-            continue
-        go, grow = 1-(1-age)**2.4, .42+.70*(1-(1-age)**2.2)
-        r = q["size"]*grow
-        px, py = n/2+q["x"]*330*(.42+.68*go), FOOT-r*.62-95*age**1.6*(1-abs(q["x"])*.5)
-        at = (slice(int(max(0, py-r-9)), int(min(n, py+r+9))), slice(int(max(0, px-r-9)), int(min(n, px+r+9))))
-        gx, gy = xx[at], yy[at]
-        if not gx.size:
-            continue
-        dist = np.hypot(gx-px, gy-py)
-        bite = smooth(age, q["eat"], 1.03)
-        ex, ey = px+math.sin(q["turn"])*r*1.1*(1.5-1.25*bite), py+r*1.1*(1.5-1.25*bite)
-        eaten = r*1.06-np.hypot(gx-ex, gy-ey) if bite > 0 else np.full(gx.shape, -999., np.float32)
-        inside = np.maximum(np.maximum(dist-r, eaten), (gy-FOOT-10*np.sin(gx*.02))*(1-.6*age))
-        m = smooth(inside, 1.5, -1.5)
-        line = smooth(inside, -17, -13)
-        lit = np.hypot(gx-px+.30*r, gy-py+.44*r)/r
-        tone = np.where(lit < .86, 1.0, np.where(lit < 1.2, .87, .74))
-        tone = (tone*(1-line)+.30*line)[..., None]
-        c[at] = c[at]*(1-m[..., None])+tone*m[..., None]
-        alpha[at] = np.maximum(alpha[at], m)
-    cells.append(np.dstack([c, alpha]))
-save(np.vstack([np.hstack(cells[i:i+4]) for i in range(0, 16, 4)]), out/"HugeDust.png", (1024, 1024))
+# Low, wide clouds that roll out over the floor. One outline round all of it, shade along the foot and the far side, and a few curls inside that
+# end free. It goes by falling apart into puffs that get small, never into crescents. Two that look different ------------------------------------------
+n = 512
+FOOT = n*.80
+
+
+def burst(seed, lumps):
+    """lumps: where along the cloud, how big, how high, when it begins to shrink."""
+    rng = np.random.default_rng(seed)
+    cells = []
+    for frame in range(16):
+        t = .06+.94*frame/15
+        grow, drift = .50+.50*(1-(1-min(1, t/.42))**2.2), smooth(t, .50, 1)
+        im, whole = blank(n, n), blank(n, n)
+        d, now = ImageDraw.Draw(im), []
+        for i, (x, size, high, late) in enumerate(lumps):
+            left = 1-smooth(t, late, late+.50)**1.15
+            r = size*grow*left
+            if r < 4:
+                continue
+            px = n/2+x*(.55+.45*grow+.30*drift)
+            py = FOOT-r*.72-high*grow*(1+.35*drift)-34*drift*((i*2) % 3)
+            d.ellipse([px-r, py-r, px+r, py+r], fill=255)
+            now.append((px, py, r))
+        if t < .62:                                                  # it stands on the floor for as long as it is one cloud
+            d.rectangle([0, FOOT, n, n], fill=0)
+        im = round_off(im, 3.5)
+        m = a(im)
+        inner = shrink(im, 9)
+        k = 44*grow*(1-.5*drift)
+        lit = a(ImageChops.offset(im, int(-k*.8), int(-k*1.1)))      # what is not covered by itself, moved to the light, is in the shade
+        shade = smooth(blur(image(1-lit), 2), .45, .55)*m
+        deep = smooth(blur(image(1-a(ImageChops.offset(im, int(-k*.3), int(-k*.45)))), 2), .45, .55)*m
+        curls = blank(n, n)
+        c_ = ImageDraw.Draw(curls)
+        for i, (px, py, r) in enumerate(sorted(now, key=lambda q: -q[2])[:3]):   # a pen stroke that rolls in and ends
+            if r < 34:
+                continue
+            start, steps = (200, 250, 170)[i], 40
+            for q in range(steps):
+                u = q/steps
+                w = math.radians(start+215*u) if i % 2 == 0 else math.radians(180-start-215*u)
+                f = r*(.60-.36*u)
+                s_ = 4.4*math.sin(math.pi*min(1, .12+u*.95))**.7
+                x_, y_ = px+r*.10+math.cos(w)*f, py+r*.04+math.sin(w)*f
+                c_.ellipse([x_-s_, y_-s_, x_+s_, y_+s_], fill=255)
+        c = np.ones((n, n, 3), np.float32)
+        for where, tone in ((shade, .84), (deep, .70), (a(curls)*.85, .34)):
+            c = c*(1-where[..., None])+tone*where[..., None]
+        c = c*inner[..., None]+rgb(LINE)*(1-inner[..., None])
+        cells.append(np.dstack([c, m]))
+    return np.vstack([np.hstack(cells[i:i+4]) for i in range(0, 16, 4)])
+
+
+save(burst(41, [(-20, 98, 34, .62), (-112, 74, 6, .50), (96, 84, 12, .56), (34, 66, 78, .46), (-172, 46, 0, .44), (172, 52, 0, .50), (-66, 54, 70, .54), (128, 40, 60, .40)]), out/"HugeDust.png", (1024, 1024))
+save(burst(43, [(52, 90, 20, .58), (-70, 86, 24, .62), (-10, 60, 96, .48), (142, 62, 0, .48), (-160, 58, 4, .54), (-104, 44, 82, .42), (196, 34, 0, .44), (88, 48, 84, .52)]), out/"HugeDustB.png", (1024, 1024))

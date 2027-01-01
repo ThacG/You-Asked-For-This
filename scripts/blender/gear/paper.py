@@ -1,5 +1,5 @@
-"""The paper storm: the stack for the hand, one bird and one sheet, a piece of the dark column, a piece of the coat of loose forms over it,
-a quarter of each flock, and what lies on the floor afterwards. Only the stack is modelled five times too large.
+"""The paper storm: the stack for the hand, one bird and one sheet, a piece of the column, a piece of the coat of loose forms over it,
+a quarter of an orbit of birds, the dust at its foot, and what lies on the floor afterwards. Only the stack is modelled five times too large.
 Three cores and three coats stand on top of each other, four quarters make a ring, and each turns for itself. Front -Y, Z up."""
 import numpy as np
 from gearkit import *  # noqa: F403
@@ -103,44 +103,57 @@ HIGH = 4.9                                                                      
 
 
 def core():
-    """Dark sheets like the scales of a cone, each lifts off where the one before ends. They all run upwards to the right."""
+    """Forms like the scales of a cone, each lies over where the one before ends, so nothing can be seen between them. One in four is carbon paper."""
     q = np.random.default_rng(11)
-    lathe([(1.45, 0), (1.72, .8), (1.78, HIGH - 1), (1.5, HIGH)], SOOT, n=12)
-    for row in range(5):
-        z = .55 + row * .92
-        for i in range(9):
-            a = 40 * i + 19 * row + q.uniform(-6, 6)
-            r = 1.98 + .22 * sin(row * 2.1 + i) + q.uniform(-.08, .12)
-            m = FORM if (i * 2 + row * 3) % 11 == 0 else BLUE if (i + row * 2) % 5 < 2 else SOOT
-            with at((r * sin(rad(a)), -r * cos(rad(a)), z), (q.uniform(4, 15), 0, a + q.uniform(8, 20))):
-                with at((0, 0, 0), (0, -24 + q.uniform(-9, 9), 0)):
-                    paper(2.35 * q.uniform(.85, 1.2), 1.5, m, .30, .75 * q.random() ** 2, q.uniform(-.1, .12), 3, 2, False)
+    lathe([(1.5, 0), (1.72, .8), (1.78, HIGH - 1), (1.5, HIGH)], "givoryD:stock", n=12)
+    for row in range(6):
+        z = .36 + row * .80
+        for i in range(10):
+            a = 36 * i + 17 * row + q.uniform(-5, 5)
+            r = 1.98 + .20 * sin(row * 2.1 + i) + q.uniform(-.08, .12)
+            m = BLUE if (i + row * 3) % 4 == 0 else SOOT if (i * 3 + row * 7) % 23 == 5 else FORM
+            with at((r * sin(rad(a)), -r * cos(rad(a)), z), (q.uniform(6, 17), 0, a + q.uniform(8, 20))):
+                with at((0, 0, 0), (0, -24 + q.uniform(-8, 8), 0)):
+                    paper(2.3 * q.uniform(.9, 1.2), 1.55, m, .30, .75 * q.random() ** 2, q.uniform(-.1, .12), 3, 2, False)
 
 
 def coat():
-    """Forms that are blown along on the outside, one corner always in the air."""
+    """Large forms over the whole of it, all running upwards to the right, one corner of each in the air."""
     q = np.random.default_rng(23)
-    for i in range(13):
-        a, z = 137.5 * i + q.uniform(-10, 10), .5 + (HIGH - 1.1) * (0, 7, 3, 11, 5, 9, 1, 12, 4, 8, 2, 10, 6)[i] / 12
-        r = 2.42 + q.uniform(0, .38)
-        k = q.uniform(.72, 1.12)
-        with at((r * sin(rad(a)), -r * cos(rad(a)), z), (q.uniform(0, 16), 0, a + q.uniform(10, 34))):
-            with at((0, 0, 0), (0, -28 + q.uniform(-14, 14), 0)):
-                paper(1.95 * k, 1.45 * k, FORM, .20, q.uniform(.2, .95), q.uniform(-.1, .2), 3, 3)
-    for a, z, k in ((62, 3.9, .62), (205, 1.5, .7), (318, 3.0, .55)):                     # a few birds ride along
-        with at((2.9 * sin(rad(a)), -2.9 * cos(rad(a)), z), (0, 0, a + 90)):
-            bird(k, .25)
+    for i in range(24):
+        a, z = 137.5 * i + q.uniform(-8, 8), .25 + (HIGH - .9) * ((i * 7) % 24) / 23
+        r = 2.34 + q.uniform(0, .26)
+        k = q.uniform(.86, 1.2)
+        with at((r * sin(rad(a)), -r * cos(rad(a)), z), (q.uniform(4, 16), 0, a + q.uniform(10, 26))):
+            with at((0, 0, 0), (0, -27 + q.uniform(-10, 10), 0)):
+                paper(1.95 * k, 1.45 * k, BLUE if i % 6 == 4 else FORM, .24, q.uniform(.25, .95), q.uniform(-.1, .2), 3, 3)
 
 
-def flock(back=False):
-    """A quarter of a ring. They fly against the clock seen from above, back: with it."""
-    q = np.random.default_rng(31 + back)
-    way = -1 if back else 1
-    for i, k in enumerate((1.3, .72, 1.02, .62, .9)):
-        a = (i + .5) * 18 + q.uniform(-4, 4) - 45
-        r = 4.0 + q.uniform(-.35, .4)
-        with at((r * sin(rad(a)), -r * cos(rad(a)), q.uniform(-.42, .42)), (0, way * q.uniform(-16, -4), a + way * 90 + q.uniform(-10, 10))):
-            bird(k, (.55, -.1, .35, .6, .05)[i])
+def flock():
+    """A quarter of an orbit: three birds, one behind the other, all the same way round, against the clock seen from above."""
+    for i in range(3):
+        a = (i + .5) * 30 - 45
+        with at((5.3 * sin(rad(a)), -5.3 * cos(rad(a)), 0), (0, -20, a + 90)):         # leaning into the curve
+            bird(1.06, .34)
+
+
+def dust():
+    """The collar of dust round its foot, as round puffs."""
+    q = np.random.default_rng(6)
+    balls = []
+    for count, far, size, high in ((17, 2.75, .80, .55), (25, 3.45, .56, .28), (23, 4.05, .36, .10)):      # high and close, lower, and crumbs in front
+        for i in range(count):
+            a, k = 360 / count * i + q.uniform(-7, 7), size * q.uniform(.68, 1.28)
+            r = far + q.uniform(-.16, .2)
+            balls.append((r * sin(rad(a)), -r * cos(rad(a)), high * k, k))
+    balls = np.array(balls)
+
+    def heap(p):
+        out = np.full(len(p), 9., np.float32)
+        for x, y, z, k in balls:
+            out = np.minimum(out, np.sqrt((p[:, 0] - x) ** 2 + (p[:, 1] - y) ** 2 + ((p[:, 2] - z) * 1.12) ** 2) - k)
+        return np.maximum(out, -p[:, 2])
+    S.sculpt(heap, (-4.9, -4.9, -.05), (4.9, 4.9, 1.6), "gdust:dust", 2200, 120, keep=lambda c: c[2] > .012)
 
 
 def litter():
@@ -157,4 +170,4 @@ def litter():
 
 
 MODELS = {"GearPaperStack": stack, "GearPaperBird": one_bird, "GearPaperSheet": one_sheet, "GearPaperCore": core, "GearPaperCoat": coat,
-          "GearPaperFlock": flock, "GearPaperBack": lambda: flock(True), "GearPaperLitter": litter}
+          "GearPaperFlock": flock, "GearPaperDust": dust, "GearPaperLitter": litter}

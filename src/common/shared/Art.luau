@@ -43,6 +43,8 @@ local UNTIL = {
 	GlSquirt = "SlimeSquish", GlFly = "PassageWhoosh", GlSplat = "SlimeSplat", GlCreep = "SlimeBlorp", GlStep = "SlimeSquish", GlStretch = "SlimeBlorp", GlSnap = "SlimeSplat", GlDry = "SlimeBlorp",
 	PenOpen = "PageFlip1", PenCross = "ErrorRip", PenWord = "ContractStamp", PenStamp = "ContractStamp", CheerPop = "RewardPop1", CheerFirework = "ClownPop",
 	PsThrow = "PageFlip1", PsFold = "ScrollPaper1", PsWrap = "PassageWhoosh", PsFlock = "BatsSwarm", PsDrop = "PageFlip3",
+	DfThud = "LootThud", DfClick = "SwitchOn", DfGust = "ProblemGust", DfBlow = "ProblemGust", DfStop = "SwitchOff", DfCrash = "ErrorRip",
+	SwFlick = "PageFlip2", SwInk = "SlimeSquish", SwTear = "ErrorRip", SwPop = "NinjaSmoke", SwClick = "TypeBack",
 } :: { [string]: string }
 
 -- Gives a player its sound, by name without an ending. Sounds that come with Roblox are named by their whole address.

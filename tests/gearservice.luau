@@ -1,5 +1,5 @@
 --!strict
--- GearService and the four finished things on the pretend server: bubble wrap, grappling stapler, overtime and the stamp, against monsters,
+-- GearService and the finished things on the pretend server: bubble wrap, grappling stapler, overtime and the stamp, against monsters,
 -- colleagues, giants and loot, with requests that cheat, in every phase, and in the next contract.
 return function(theatre: any, Gear: any): string
 	local checks, failed = 0, {} :: { string }
@@ -49,6 +49,20 @@ return function(theatre: any, Gear: any): string
 		table.insert(flat, { beast = beast, by = by, cause = cause, seconds = seconds })
 	end, Stick = function(beast, seconds)
 		table.insert(held, { beast = beast, seconds = seconds })
+	end, Dunk = function(beast, x, z, seconds)
+		beast.model:PivotTo(CF.new(-x, 3, z))
+		table.insert(held, { beast = beast, seconds = seconds, dunked = true })
+	end, Move = function(x, z)
+		for _, beast in beasts do
+			if beast.prey then
+				beast.model:PivotTo(CF.new(-x, 3, z))
+			end
+		end
+		return true
+	end, Clock = function()
+		return 0
+	end, Drift = function(beast, dx, dz)
+		beast.model:PivotTo(beast.model:GetPivot() + V.new(-dx, 0, dz))
 	end })
 	here.stand(base .. "Services/CurseService.luau", { Safe = function(player)
 		return safe[player] == true
@@ -539,6 +553,170 @@ return function(theatre: any, Gear: any): string
 		check(`and everybody is told: {why}`, why == "over" or last(ben, "Off") ~= nil)
 		ann:SetAttribute("Swallowed", nil)
 	end
+
+	-- Desk fan ------------------------------------------------------------------------------------------------------------------------
+	local FAN = { Item1 = { id = "DeskFan", grade = 1 }, Item2 = { id = "GlueBottle", grade = 1 } }
+	local function fan()
+		fresh()
+		along, giants = { [ann] = FAN, [ben] = FAN }, false
+	end
+	local function z(one: any): number
+		return one.model:GetPivot().Position.Z
+	end
+	fan()
+	local small, middle, large, aim_ = beast(1, 62, { power = 1 }), beast(-1, 62), beast(3, 64, { big = true }), beast(0, 64, { prey = true })
+	local behind, under, flies, glued = beast(0, 46, { power = 1 }), beast(1, 60, { power = 1, kind = { under = true } }), beast(1, 60, { power = 1, mode = "Air" }), beast(2, 62, { power = 1, pinned = 9 })
+	loot[1], loot[2], loot[3], loot[4] = { at = V.new(0, 0.5, 58) }, { at = V.new(1, 0.5, 58), heavy = true }, { at = V.new(-1, 0.5, 58), weight = true }, { at = V.new(0, 0.5, 44) }
+	use(ann, "Item1", V.new(0, 0, 50))
+	cast = last(ben, "Cast")
+	check("a fan stands there and looks where its owner looked", cast and math.abs(cast.at.Z - 50) < 0.1 and cast.face.Z > 0.99 and math.abs(cast.when - cast.from - 0.6) < 0.01 and math.abs(cast.stops - cast.when - 10) < 0.01)
+	check("whoever comes later finds it, with all its numbers", #lies() == 1 and lies()[1].Name == "Fan" and lies()[1]:GetAttribute("Long") == 24 and lies()[1]:GetAttribute("Begins") == cast.when and ann:GetAttribute("ItemLeft1") == 1)
+	step(0.5)
+	check("no wind before it has started", z(small) == 62 and loot[1].at.Z == 58 and #noises == 0)
+	step(1)
+	check("a small one is pushed away, a middle one and the target half as far", z(small) > 65 and z(middle) > 62.5 and z(middle) - 62 < (z(small) - 62) * 0.7 and z(aim_) > 64.3)
+	check("a large one only squints, and so does what stands in glue", z(large) == 64 and z(glued) == 62 and last(ben, "Push") ~= nil)
+	check("nothing behind it, below the floor or in the air", z(behind) == 46 and z(under) == 60 and z(flies) == 60)
+	check("light loot slides, heavy things, weights and what lies behind do not", loot[1].at.Z > 61 and loot[2].at.Z == 58 and loot[3].at.Z == 58 and loot[4].at.Z == 44)
+	check("it can be heard", noises[1] == 26)
+	step(7)
+	check("the wind ends where its reach ends", z(small) < 75.5 and loot[1].at.Z < 75.5)
+	step(3)
+	check("and it stops by itself", #lies() == 0)
+	local rests = z(small)
+	step(1)
+	check("then nothing moves any more", z(small) == rests)
+	fan()
+	loot[1] = { at = V.new(0, 0.5, 96) }
+	use(ann, "Item1", V.new(0, 0, 50))
+	move(ann, 0, 75)
+	here.now += 2
+	use(ann, "Item1", V.new(0, 0, 84))
+	step(6)
+	check("loot stops at a wall", loot[1].at.Z > 96.5 and loot[1].at.Z < 99.5)
+	fan()
+	loot[1] = { at = V.new(0, 0.5, 56) }
+	way = false
+	use(ann, "Item1", V.new(0, 0, 50))
+	step(4)
+	check("loot never goes where nobody can fetch it", loot[1].at.Z == 56)
+	fan()
+	move(ann, 0, 91)
+	use(ann, "Item1", V.new(0, 0, 96))
+	check("not right in front of a wall", (last(ann, "No") or {}).why == "GearWind" and ann:GetAttribute("ItemLeft1") == 2)
+	move(ann, 0, 22)
+	here.now += 1
+	use(ann, "Item1", V.new(0, 0, 14))
+	check("and not at the door", (last(ann, "No") or {}).why == "GearHome")
+	fan()
+	big = beast(2, 52, { big = true })
+	use(ann, "Item1", V.new(0, 0, 50))
+	step(0.8)
+	local over_ = last(ben, "Over")
+	check("a large one kicks it over", #lies() == 0 and over_ and over_.way.Z < 0)
+	fan()
+	use(ann, "Item1", V.new(0, 0, 50))
+	giants = true
+	step(0.8)
+	check("a giant flattens it", #lies() == 0 and last(ben, "Flat") ~= nil and flinched[1].seconds < 0.5)
+	fan()
+	loot[1] = { at = V.new(0, 0.5, 60) }
+	use(ann, "Item2", V.new(0, 0, 60))
+	here.now += 1
+	use(ann, "Item1", V.new(0, 0, 50))
+	step(2)
+	check("what lies in glue stays there", loot[1].at.Z == 60)
+	Service.Drop(ann)
+	check("a fan that runs stays when its owner goes down", #lies() == 2)
+	use(ben, "Item1", V.new(60, 0, 50))
+	Service.Drop(ben)
+	check("one that has not begun goes with them", #lies() == 2 and last(ann, "Off") ~= nil)
+	Service.Rest()
+	check("the end of the contract takes them all", #lies() == 0)
+
+	-- Swap shift ----------------------------------------------------------------------------------------------------------------------
+	local SWAP = { Skill1 = { id = "SwapShift", grade = 1 }, Skill2 = { id = "Stamp", grade = 1 } }
+	local function swap(benAt: any?)
+		fresh()
+		along, giants = { [ann] = SWAP, [ben] = SWAP }, false
+		move(ann, 0, 50)
+		move(ben, if benAt then benAt.X else 0, if benAt then benAt.Z else 75)
+	end
+	local function where(player: any): number
+		return player.Character.HumanoidRootPart.Position.Z
+	end
+	swap()
+	use(ann, "Skill1", V.new(0, 3, 75))
+	cast = last(ben, "Cast")
+	check("a swap is announced with both places", cast and cast.who == 2 and math.abs(cast.to.Z - 75) < 0.1 and math.abs(cast.at.Z - 50) < 0.1 and math.abs(cast.when - cast.from - 0.45) < 0.01)
+	step(0.3)
+	check("nobody moves before it is time", where(ann) == 50 and where(ben) == 75)
+	step(0.3)
+	check("then they have traded places", math.abs(where(ann) - 75) < 0.1 and math.abs(where(ben) - 50) < 0.1 and last(ben, "Swap") ~= nil)
+	check("they stand on the floor", ann.Character.HumanoidRootPart.Position.Y > 1 and ann.Character.HumanoidRootPart.Position.Y < 4)
+	use(ann, "Skill1", V.new(0, 3, 50))
+	check("and it takes a while until the next one", (last(ann, "No") or {}).why == "GearWait")
+	swap()
+	use(ann, "Skill1", V.new(0, 3, 75))
+	ben:SetAttribute("Frozen", true)
+	step(0.6)
+	check("somebody who is held by then stays, and it is ready again", where(ann) == 50 and where(ben) == 75 and last(ann, "Off") ~= nil and ann:GetAttribute("ReadySkill1") == nil)
+	ben:SetAttribute("Frozen", nil)
+	swap()
+	use(ann, "Skill1", V.new(0, 3, 75))
+	Service.Drop(ben)
+	step(0.6)
+	check("nobody trades places with somebody who went down", where(ann) == 50 and last(ann, "Off") ~= nil and ann:GetAttribute("ReadySkill1") == nil)
+	swap(V.new(0, 0, 95))
+	use(ann, "Skill1", V.new(0, 3, 95))
+	check("not further than it reaches", (last(ann, "No") or {}).why == "GearFar")
+	swap()
+	blocked = true
+	use(ann, "Skill1", V.new(0, 3, 75))
+	check("not where there is no room", (last(ann, "No") or {}).why == "GearRoom")
+	blocked, way = false, false
+	here.now += 1
+	use(ann, "Skill1", V.new(0, 3, 75))
+	check("and not where nobody finds home", (last(ann, "No") or {}).why == "GearRoom" and where(ann) == 50)
+	way = true
+	swap(V.new(0, 0, 16))
+	use(ann, "Skill1", V.new(0, 3, 16))
+	check("nobody is taken away from the door", (last(ann, "No") or {}).why == "GearHome")
+	swap(V.new(0, 0, 35))
+	left = 10
+	use(ann, "Skill1", V.new(0, 3, 35))
+	check("and nobody away from home in the last seconds", (last(ann, "No") or {}).why == "GearHome")
+	left = 200
+	swap(V.new(60, 0, 50))
+	local foe = beast(0, 72, { power = 2 })
+	foe.world = { floor = {} }
+	use(ann, "Skill1", V.new(0, 3, 72))
+	cast = last(ben, "Cast")
+	step(0.6)
+	check("a monster trades places too, and needs a moment", cast and cast.body == foe.model and math.abs(where(ann) - 72) < 0.1 and math.abs(z(foe) - 50) < 0.1 and held[#held].dunked and held[#held].seconds == 1.2)
+	swap(V.new(60, 0, 50))
+	local aim2 = beast(0, 72, { prey = true })
+	aim2.world = { floor = {} }
+	use(ann, "Skill1", V.new(0, 3, 72))
+	step(0.6)
+	check("and so does the target", math.abs(where(ann) - 72) < 0.1 and math.abs(z(aim2) - 50) < 0.1)
+	swap(V.new(60, 0, 50))
+	beast(0, 72, { lockedAway = true })
+	beast(0, 70, { kind = { under = true } })
+	beast(0, 68, { mode = "Air" })
+	use(ann, "Skill1", V.new(0, 3, 72))
+	check("nothing that is locked away, below the floor or in the air", (last(ann, "No") or {}).why == "GearFar")
+	swap(V.new(60, 0, 50))
+	move(ann, 0, 10)
+	foe = beast(0, 30)
+	foe.world = { floor = {} }
+	use(ann, "Skill1", V.new(0, 3, 30))
+	check("no monster is brought to the door", (last(ann, "No") or {}).why == "GearHome")
+	swap()
+	use(ann, "Skill1", V.new(0, 3, 75))
+	Service.Rest()
+	step(0.6)
+	check("the end of the contract ends it", where(ann) == 50 and where(ben) == 75)
 
 	-- The end, and the next contract ------------------------------------------------------------------------------------------------
 	fresh()

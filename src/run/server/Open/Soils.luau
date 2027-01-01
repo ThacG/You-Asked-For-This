@@ -96,6 +96,8 @@ function Soils.Load(land: string)
 		workspace.Terrain:SetMaterialSlot(soil.slot, if real then soil.base else soil.plain, if real then soil.variant else "", Color3.fromHex(if real then soil.tint else soil.color))
 		workspace.Terrain:SetAttribute("Soil" .. soil.slot, Color3.fromHex(soil.color)) -- for the screens, which throw it about, see HugeFx
 	end
+	workspace.Terrain:SetAttribute("SoilRest", Color3.fromHex(Soils.List[want.rest].color)) -- what lies under its roads
+	workspace.Terrain:SetAttribute("SoilRestMaterial", Soils.List[want.rest].plain.Name)
 	-- The colours of the slots only show once the terrain has looked at its colours again.
 	workspace.Terrain:SetMaterialColor(Enum.Material.Asphalt, workspace.Terrain:GetMaterialColor(Enum.Material.Asphalt))
 end

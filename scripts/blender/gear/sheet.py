@@ -15,6 +15,18 @@ GearClip small 400 835 790 950 1020 -20
 GearCard small 3000 940 720 1150 1045 14
 GearClock small 3000 1155 720 1440 1055 28
 """
+POOL = """
+GearGlueCore small 3000 20 370 1260 700 25
+GearGlueGleam small 1000 20 370 1260 700 25
+GearGlueGleamB small 1000 20 370 1260 700 25
+GearGlueBubble small 400 650 485 820 570 0
+GearGlueBubbleGleam small 600 650 485 820 570 0
+GearGlueNote small 300 805 515 960 585 40
+GearGlueString small 600 420 225 690 425 118
+GearGlueBlot small 200 275 150 575 325 25
+GearGlueMound small 400 430 350 560 430 30
+GearGlueTorn small 400 505 350 615 470 118
+"""
 LATER = """
 GearGlueBottle small 3000 45 5 240 345 -14
 GearGluePuddle small 3000 275 150 575 325 25
@@ -32,13 +44,32 @@ STORM = """
 GearPaperCore small 3000 370 90 860 590 10
 GearPaperCoat small 3000 370 90 860 590 10
 GearPaperFlock small 3000 275 110 970 430 40
-GearPaperBack small 3000 275 110 970 430 -40
+GearPaperDust small 3000 300 470 890 605 0
 GearPaperLitter small 3000 300 480 1060 690 0
 """
-THIRD = 'Concept_Effect_GearPaper_A.png'
-LOOSE = ('GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'GearPaperCore', 'GearPaperCoat', 'GearPaperFlock', 'GearPaperBack')
+FAN = '''
+GearFan small 5000 318 345 618 695 148
+GearFanBlades small 1500 318 345 548 588 148
+GearFanHand small 3000 318 345 618 695 148
+'''
+WIND = '''
+GearFanBurst small 3000 220 10 1280 500 118
+GearFanCurl small 400 1110 15 1275 100 92
+'''
+SWAP = '''
+GearSwapCards small 3000 640 378 918 682 -24
+'''
+TEAR = '''
+GearSwapTwist small 3000 620 70 980 300 118
+GearSwapFigure small 800 950 35 1118 235 12
+GearSwapRag small 800 1030 255 1235 455 12
+'''
+SIXTH = 'Concept_Effect_GearSwap_A.png'
+FOURTH = 'Concept_Effect_GearFan_A.png'
+THIRD, FIFTH = 'Concept_Effect_GearPaper_A.png', 'Concept_Effect_GearGlue_A.png'
+LOOSE = ('GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'GearPaperCore', 'GearPaperCoat', 'GearPaperFlock', 'GearGlueCore', 'GearGlueGleam', 'GearGlueGleamB', 'GearGlueString', 'GearGlueTorn', 'GearFanBlades', 'GearFanBurst', 'GearFanCurl', 'GearSwapTwist', 'GearSwapCards')
 models = {}
-for line in (ROWS.strip() + LATER + PAPER.strip() + STORM).strip().splitlines():
+for line in (ROWS.strip() + LATER + POOL.strip() + '\n' + PAPER.strip() + STORM + FAN.strip() + WIND + SWAP.strip() + TEAR).strip().splitlines():
     n, kind, most, *px, turn = line.split()
-    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER + PAPER else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
-(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720]}, 'models': models}, indent=1) + '\n', encoding='utf-8')
+    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER + PAPER + FAN + SWAP else {'picture': SIXTH} if n in TEAR else {'picture': FIFTH} if n in POOL else {'picture': FOURTH} if n in WIND else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
+(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720], FOURTH: [1280, 720], FIFTH: [1280, 720], SIXTH: [1280, 720]}, 'models': models}, indent=1) + '\n', encoding='utf-8')

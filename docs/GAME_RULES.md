@@ -30,7 +30,7 @@ The rules live in `MonsterShift.luau`, with `Run.luau` advancing the same run an
 
 Story is played in chapters. They are not in this repository: they are added when the game is packed, and without them the mode does not exist. Until they are finished it is only offered in Studio.
 
-- A chapter always has the same map, monster and printed contract, one goal, one rule of its own and a short film before and after, which everybody can skip.
+- A chapter always has the same map and printed contract, the same monster if it has one, one goal, one rule of its own and a short film before and after, which everybody can skip.
 - Chapters open one after another. The leader picks from those the leader has opened, and everybody who is there at the end has finished it, also whoever joined late. Every chapter can be played again.
 - There is no clock and nobody loses anything. Whoever goes down gets up at the last checkpoint after 6 seconds. When everybody is down the chapter goes on from the last checkpoint after 3 seconds, and the monster comes back from far away.
 - Progress is saved per player at every checkpoint. Whoever comes back to a running chapter stands where the crew is.
@@ -433,16 +433,18 @@ While copies of the thing run about, nobody can tell which one it is, so none of
 
 ## Active items and abilities
 
-Bought once with game money and then owned, never for Robux. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Fourteen more are planned there and only shown in Studio.
+Bought once with game money and then owned, never for Robux. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Twelve more are planned there and only shown in Studio.
 
 | Thing | Level | Price | Limit | What it does |
 | --- | --- | --- | --- | --- |
 | Bubble wrap (item) | 2, 9, 21 | $250, 700, 2,200 | 2, 3, 3 in a contract | Around yourself or a colleague you look at, up to 12 studs away, for 60 s. The next hit costs no health. It pops, throws them back, stuns small monsters beside them for 1.5 s and is heard 45 studs away. |
+| Desk fan (item) | 14, 22, 34 | $1,700, 3,400, 6,800 | 2, 3, 3 in a contract | Stands where you look, up to 12 studs away, and blows that way for 10, 12 or 14 s, 24, 28 or 34 studs far. It pushes small monsters away, slows middle ones, moves light loot along, and carries whoever jumps into it. |
 | Glue bottle (item) | 6, 14, 26 | $600, 1,200, 2,400 | 2, 3, 4 in a contract | A puddle 9, 12 or 16 studs wide where you look, up to 30 studs away, for 25 to 35 s. Whoever walks in with feet on the floor is stuck: small monsters 4 to 6 s, large ones 2 s, colleagues and you 1.2 s. |
 | Grappling stapler (item) | 10, 19, 31 | $1,200, 2,600, 5,500 | 5, 7, 9 in a contract | 45 studs. Pulls you to a wall or onto a ledge, pulls a colleague or light loot to you, or makes a small monster stumble. |
 | Overtime (ability) | 3, 11, 23 | $400, 1,000, 2,800 | every 45, 40, 35 s | 6 s at 1.6 times the speed without getting tired, then 4 s of panting at 0.55. |
 | Paper storm (ability) | 12, 20, 32 | $1,500, 3,000, 6,000 | every 55, 50, 45 s | A flock of paper closes around you 0.6 s after the throw and hides you from every hunter and giant for 5, 6 or 7 s. |
 | Stamp of approval (ability) | 8, 17, 29 | $900, 2,000, 4,500 | every 50, 45, 38 s | Lands where you look, up to 45 studs away, 0.9 s after its shadow. Monsters lie flat for 3.5 s, colleagues bounce, loose things break. |
+| Swap shift (ability) | 16, 24, 36 | $2,000, 4,000, 8,000 | every 50, 45, 38 s | You trade places with the colleague, the monster or the target you look at, up to 40, 50 or 60 studs away, 0.45 s after both are marked. The monster is dizzy for 1.2, 1.5 or 2 s, a large one half as long. |
 
 - Uses are full again in the next contract. Leaving and coming back fills nothing up.
 - Nothing works in the capsule, on a seat, while somebody is down, or while something else holds them. Full arms hold no item, abilities still work.
@@ -450,7 +452,9 @@ Bought once with game money and then owned, never for Robux. Each asks for a lev
 - Large monsters are stunned for about a third of the time. Giants only lose their step for a second, never an attack that was announced, and not again for 6 seconds. The target lies flat for 2 seconds at most.
 - The way home stays free: no stamp within 14 studs of the door, nobody is pulled away from the capsule near it or in the last 20 seconds, and every landing has room for a body and a way home on foot.
 - Glue holds each of them once, until they have been out of it for 3 seconds. Ghosts, whatever flies, tunnels or walks on walls, and vehicles do not stick. A giant carries the whole puddle away on its shoe. A staple pulls a colleague out. No wind moves what lies in it, and nobody sticks in the last 20 seconds.
+- The wind of a fan moves people only while they are in the air. Loot never slides into a wall, into the capsule or to where nobody can fetch it, and what lies in glue stays. A large monster that comes close kicks the fan over, a giant treads it flat. It keeps blowing when whoever put it there goes down.
 - In a paper storm nobody is seen, but noise is still heard, and whatever comes down on a whole area still hits. A colleague who plays the monster sees the paper and can strike it apart. It also ends in the capsule and when something takes hold of you.
+- A swap needs a free view, room for both where the other one stands, and a way home from there. Nobody brings a monster to within 16 studs of the door, and no colleague is moved away from the capsule near it or in the last 20 seconds. Giants, ghosts, whatever lives below the floor or on walls and a target behind a lock cannot be swapped. When it does not fit any more at the last moment, nobody moves and the ability is ready again at once.
 - A use that is refused costs nothing.
 
 ## For everybody

@@ -124,6 +124,21 @@ function Rules.running(player: Player, clock: number): boolean
 	return Rules.legs(player, clock) > 1
 end
 
+-- How hard a desk fan blows at a place, 0 to 1. from: its foot. face: the way it looks. long: how many studs it reaches. wide: degrees to either side.
+function Rules.blown(from: Vector3, face: Vector3, long: number, wide: number, at: Vector3): number
+	local way = at - from
+	local far = way:Dot(face)
+	if far < 0.5 or far > long then
+		return 0
+	end
+	local side = way - face * far
+	local half = 2 + far * math.tan(math.rad(wide))
+	if Vector3.new(side.X, 0, side.Z).Magnitude > half or side.Y < -3 or side.Y > 5 + far * 0.35 then
+		return 0
+	end
+	return 1 - 0.65 * far / long
+end
+
 -- Is this person inside a paper storm right now? Then nothing that hunts sees them.
 function Rules.papered(player: Player, clock: number): boolean
 	local from, till = player:GetAttribute("PaperFrom") :: number?, player:GetAttribute("PaperUntil") :: number?
