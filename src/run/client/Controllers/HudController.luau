@@ -114,6 +114,7 @@ end
 
 local function buildStrip()
 	strip = group("Strip", 480, 80, Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 8))
+	strip:AddTag("HudBoard") -- tags of things in the world stay below it
 	Hardware.chains(strip, 480, 44)
 	local back = Hardware.steel(strip, 0, 0, 480, 80)
 	buildClock(Hardware.window(back, 20, 8, 122, 50), 116, 44)

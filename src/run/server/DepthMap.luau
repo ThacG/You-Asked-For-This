@@ -78,9 +78,31 @@ local function wall(s: any, p: any): (number, number, number?)
 	return bx, bz, best
 end
 
+-- What stands free shows its front to the side with the most room, so that it is seen from afar and nothing hides it.
+local VIEW = 32
+local function openest(s: any, p: any, dx: number, dz: number): (number, number)
+	local floor, bx, bz, most = s.floor, dx, dz, -1
+	for _, way in if floor then { { -dx, -dz }, { dz, dx }, { -dz, -dx }, { dx, dz } } else {} do
+		local free = 0
+		for step = 1, VIEW / floor.step do
+			if Grid.solid(floor, p.x + way[1] * floor.step * step, p.z + way[2] * floor.step * step) then
+				break
+			end
+			free = step
+		end
+		if free > most then
+			bx, bz, most = -way[1], -way[2], free
+		end
+	end
+	return bx, bz
+end
+
 -- Turns a place away from the nearest wall. deep: how deep the thing is that will stand with its back against that wall, nil for what stands free.
 local function settle(s: any, p: any, deep: number?)
 	local dx, dz, room = wall(s, p)
+	if not deep then
+		dx, dz = openest(s, p, dx, dz)
+	end
 	p.turn = math.atan2(dx, -dz) -- the front of every model looks along Z, and the map is mirrored in X
 	if not deep or not room then
 		return

@@ -98,6 +98,10 @@ local function make(item: Ledger.Item, longest: number?): BasePart
 		body:SetAttribute("Mutations", table.concat(item.m, ","))
 		CollectionService:AddTag(body, "Mutated")
 	end
+	if (item :: any).gilded then -- it only looks golden, see MutationLook.of
+		body:SetAttribute("Gilded", true)
+		CollectionService:AddTag(body, "Mutated")
+	end
 	local data = Treasures.Rows[item.kind]
 	if data and (data.trait == "Glow" or data.catch == "Watch" or data.catch == "Crown") then
 		local lamp = Instance.new("PointLight")
@@ -388,6 +392,12 @@ function StorageService.Become(item: Ledger.Item, kind: string, value: number)
 		show(item)
 	end
 	publish()
+end
+
+-- What somebody holds turns to gold: another look and another value, but no mutation.
+function StorageService.Gild(item: Ledger.Item, value: number)
+	(item :: any).gilded = true
+	StorageService.Become(item, item.kind, value)
 end
 
 -- The weights of a lock belong to its scale and are nothing to trade.

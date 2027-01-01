@@ -69,35 +69,50 @@ local function mark(part: Instance)
 	tag.Parent = part
 end
 
+-- As large as the rest of the HUD on this screen, and as far down. Tags of things in the world stay clear of it, see PromptController.
+function Controller.Board(gui: ScreenGui, name: string, across: UDim, down: number): Frame
+	local item = Ui.make("Frame", { Name = name, AnchorPoint = Vector2.new(across.Scale, 0), Position = UDim2.new(across, UDim.new()), BackgroundTransparency = 1, Visible = false }, gui)
+	Kit.fit(gui, item)
+	local scale = item:FindFirstChildOfClass("UIScale") :: UIScale
+	local function place()
+		item.Position = UDim2.new(across, UDim.new(0, down * scale.Scale))
+	end
+	scale:GetPropertyChangedSignal("Scale"):Connect(place)
+	place()
+	item:AddTag("HudBoard")
+	return item
+end
+
 -- A little plate below the clock with one lamp for every trouble there is. Those that have struck are red.
-local function alarms(gui: ScreenGui, count: number): (Frame, { any })
+local function alarms(holder: Frame, count: number): { any }
 	local wide = 86 + count * 24
-	local holder = Ui.make("Frame", { Name = "Trouble", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 98), Size = UDim2.fromOffset(wide, 26), BackgroundTransparency = 1, ZIndex = 0 }, gui)
+	holder.Size = UDim2.fromOffset(wide, 26)
 	local plate = Hardware.steel(holder, 0, 0, wide, 26, 8, true)
 	Kit.text(plate, "TROUBLE", 11, 0, 66, 26, 13, Kit.IVORY, nil, Kit.BOLD).ZIndex = 4
 	local lamps = {}
 	for i = 1, count do
 		lamps[i] = Hardware.lamp(plate, UDim2.new(0, 72 + i * 24 - 10, 0.5, 0), 18)
 	end
-	return holder, lamps
+	return lamps
 end
 
 -- The trouble level below the clock and the small print at the side. The lock and the hints are in the HUD.
 function Controller.Attach(gui: ScreenGui)
 	local most, lamps = 0, {} :: { any }
-	local strip: Frame? = nil
+	local strip = Controller.Board(gui, "Trouble", UDim.new(0.5, 0), 98)
+	strip.ZIndex = 0
 	State.on({ "Trouble", "TroubleMost", "Phase" }, function()
 		local n = State.get("Trouble")
 		local count = if n ~= nil and State.get("Phase") == "Contract" then State.get("TroubleMost") or n else 0
 		if count ~= most then
 			most = count
-			if strip then
-				strip:Destroy()
+			for _, old in strip:GetChildren() do
+				if old:IsA("GuiObject") then
+					old:Destroy()
+				end
 			end
-			strip = nil
-			if count > 0 then
-				strip, lamps = alarms(gui, count)
-			end
+			strip.Visible = count > 0
+			lamps = if count > 0 then alarms(strip, count) else {}
 		end
 		for i, lamp in if most > 0 then lamps else {} do
 			if i <= n then
@@ -118,7 +133,7 @@ function Controller.Attach(gui: ScreenGui)
 			Sfx.at(at.CFrame.Position, "ProblemSwap", 0.55, 35, 0.8)
 		end
 	end)
-	local panel = Ui.make("Frame", { Name = "WorkOrder", AnchorPoint = Vector2.new(1, 0), Size = UDim2.fromOffset(WIDE, 30), BackgroundTransparency = 1 }, gui)
+	local panel = Controller.Board(gui, "WorkOrder", UDim.new(1, -12), 72) -- below the gear
 	local function toggle()
 		folded = not folded
 		Controller.Draw()
@@ -137,7 +152,7 @@ function Controller.Attach(gui: ScreenGui)
 			return
 		end
 		local high = if folded then 30 else 34 + ROW * #jobs
-		panel.Position, panel.Size = UDim2.new(1, -12, 0, 72), UDim2.fromOffset(WIDE, high) -- below the gear
+		panel.Size = UDim2.fromOffset(WIDE, high)
 		sheet = Ui.make("Frame", { Name = "Sheet", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, panel)
 		local paper = Hardware.paper(sheet :: Frame, 0, 0, WIDE, high, 12)
 		Hardware.clip(sheet :: Frame, WIDE * 0.68, 6, 36) -- beside the heading
@@ -156,13 +171,14 @@ function Controller.Attach(gui: ScreenGui)
 			if good or job.failed then
 				Hardware.icon(inner, if good then "Tick" else "Cross", UDim2.fromScale(0.5, 0.5), 10, if good then Hardware.INK else Kit.WHITE)
 			end
-			local line = Kit.text(paper, Jobs.List[job.id].title, 33, y, WIDE - 74, ROW, 14, if good or job.failed then Kit.SLATE else Hardware.INK, nil, Kit.BOLD)
+			local counts = job.need > 1 and not good and not job.failed
+			local line = Kit.text(paper, Jobs.List[job.id].title, 33, y, WIDE - (if counts then 74 else 41), ROW, 14, if good or job.failed then Kit.SLATE else Hardware.INK, nil, Kit.BOLD)
 			line.ZIndex = 5
-			if job.need > 1 and not good and not job.failed then
+			if counts then
 				Kit.text(paper, `{job.have}/{job.need}`, WIDE - 42, y, 32, ROW, 14, Hardware.INK, Enum.TextXAlignment.Right, Kit.BOLD).ZIndex = 5
 			end
 		end
-		Kit.text(paper, "SMALL PRINT", 11, 9, 110, 18, 13, Kit.SLATE, nil, Kit.BOLD).ZIndex = 5
+		Kit.text(paper, "SMALL PRINT", 38, 9, 90, 18, 13, Kit.SLATE, nil, Kit.BOLD).ZIndex = 5
 		Kit.text(paper, if folded then `{done}/{#jobs} +` else `{done}/{#jobs}`, WIDE - 62, 9, 52, 18, 13, Kit.SLATE, Enum.TextXAlignment.Right, Kit.BOLD).ZIndex = 5
 	end
 	State.on({ "SmallPrint", "Phase" }, Controller.Draw)

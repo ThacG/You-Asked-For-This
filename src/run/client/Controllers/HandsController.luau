@@ -204,7 +204,11 @@ end
 -- Several small things of a task lie side by side in your arms, further left and smaller when the right hand holds something else.
 local ROOM, ASIDE = { 2.3, 1.25, 0.88, 0.88 }, { { 0 }, { 0.66, -0.66 }, { 0, -0.92, 0.92 }, { 0, -0.92, 0.92, 0 } } -- a fourth one sits on top of the first
 local function bagged(): number
-	return math.clamp((player:GetAttribute("TaskBag") or 0) :: number, 0, 4)
+	local most = (player:GetAttribute("TaskBag") or 0) :: number
+	for from in bag do -- also what belongs to a side job
+		most = math.max(most, (from:GetAttribute("Place") or 1) :: number)
+	end
+	return math.clamp(most, 0, 4)
 end
 local function slot(size: Vector3, place: number): (Vector3, number)
 	local count, busy = math.max(bagged(), math.min(place, 4)), item ~= nil and not item.big
@@ -244,7 +248,7 @@ local function whole(body: BasePart): BasePart
 	for _, child in copy:GetDescendants() do
 		if child:IsA("BasePart") then
 			child.Anchored, child.CanCollide, child.CanTouch, child.CanQuery, child.CastShadow = true, false, false, false, false
-		elseif not (child:IsA("SurfaceAppearance") or child:IsA("SpecialMesh") or child:IsA("Decal") or child:IsA("Texture")) then
+		elseif not (child:IsA("Model") or child:IsA("SurfaceAppearance") or child:IsA("SpecialMesh") or child:IsA("Decal") or child:IsA("Texture")) then
 			child:Destroy()
 		end
 	end
@@ -278,7 +282,7 @@ local function take(body: BasePart?, model: Model)
 		item = nil
 	end
 	if body then
-		local copy, odd = whole(body), Mutations.clean(body:GetAttribute("Mutations"))
+		local copy, odd = whole(body), MutationLook.of(body)
 		MutationLook.paint(copy, odd)
 		local extras = {}
 		for _, part in copy:GetDescendants() do

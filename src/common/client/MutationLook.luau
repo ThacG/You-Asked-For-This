@@ -77,6 +77,15 @@ local function calm(): boolean
 	return GuiService.ReducedMotionEnabled or setting("Calm") == true
 end
 
+-- The mutations of a body that can be seen. What a problem turned to gold looks like the mutation and is none.
+function MutationLook.of(body: BasePart): { string }
+	local list = Mutations.clean(body:GetAttribute("Mutations"))
+	if body:GetAttribute("Gilded") and not table.find(list, "Golden") then
+		table.insert(list, "Golden")
+	end
+	return list
+end
+
 -- How it stands: something weightless is upside down.
 function MutationLook.pose(list: { string }?): CFrame
 	return if list and table.find(list, "Weightless") then CFrame.Angles(math.pi, 0, 0) else CFrame.identity

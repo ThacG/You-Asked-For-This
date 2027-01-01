@@ -108,7 +108,7 @@ function Service.Build(bird: Model, prompt: ProximityPrompt, release: () -> ())
 		World.prompt(ctx, scale, "Loan loot", "Weigh", 0.4, function(p)
 			local item = Storage.Held(p)
 			if not item or item.owner ~= p.UserId or item.value <= 0 or s.used[item.id] or ctx.old[item.id] then
-				State.Tell(p, "ScaleEmpty")
+				State.Tell(p, if item and ctx.old[item.id] then "ScaleOld" else "ScaleEmpty")
 				return
 			end
 			local id = Storage.Steal(p)

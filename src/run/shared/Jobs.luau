@@ -7,7 +7,7 @@ Jobs.List = {
 	Maintenance = { title = "Fix machines", pay = 3 },
 	Safe = { title = "Crack the safe", pay = 4 },
 	Fragile = { title = "Walk the parcel", pay = 4 },
-	Inventory = { title = "Find company ducks", pay = 3 },
+	Inventory = { title = "Find the ducks", pay = 3 },
 	Delivery = { title = "Plant the flag", pay = 3 },
 	Clean = { title = "No crew down", pay = 3 },
 	Early = { title = "All aboard • 1m left", pay = 3 },

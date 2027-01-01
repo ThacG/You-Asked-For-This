@@ -3,7 +3,6 @@
 -- It only draws. The engine still decides which prompt shows and when it counts, and the server checks what it does.
 -- The tags are on the screen and not in the world, so they stay sharp, never leave the screen and never lie on top of each other.
 local CollectionService = game:GetService("CollectionService")
-local GuiService = game:GetService("GuiService")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local RunService = game:GetService("RunService")
 local TextService = game:GetService("TextService")
@@ -24,6 +23,7 @@ local PromptController = {}
 
 local HIGH, KEY, LEFT = 60, 42, 84 -- height of the tag, size of the key, where the words start
 local ACTION, OBJECT = 21, 14.5
+local GAP = 8 -- between tags of one thing
 
 type Card = { frame: Frame, scale: UIScale, wide: number, key: Hardware.Keycap, look: () -> (), stop: () -> () }
 local gui: ScreenGui
@@ -214,31 +214,58 @@ local function hide(prompt: ProximityPrompt)
 	end
 end
 
--- Follows the things in the world. Tags that would overlap move up, the ones lower on the screen stay.
+-- Follows the things in the world. Several tags of one thing stand side by side, such as the numbers of a safe. Tags that would overlap
+-- move up, the ones lower on the screen stay. Then whatever would be behind a board of the HUD moves down, below it. Such boards have the
+-- tag HudBoard.
+local function floor(row: any, high: number): number
+	local y, corner = row.y, gui.AbsolutePosition
+	for _, board in CollectionService:GetTagged("HudBoard") do
+		if board:IsA("GuiObject") and board.Visible and board.AbsoluteSize.Y > 0 then
+			local from = board.AbsolutePosition - corner
+			local to = from + board.AbsoluteSize
+			if row.x + row.half > from.X and row.x - row.half < to.X and y > from.Y and y - high < to.Y + 4 then
+				y = to.Y + 4 + high
+			end
+		end
+	end
+	return y
+end
+
 local function place()
 	local camera = workspace.CurrentCamera
 	if not next(cards) or not camera then
 		return
 	end
 	local big, room = size(), gui.AbsoluteSize
-	local list = {}
+	local list, rows = {} :: { any }, {} :: { [Instance]: any }
 	for prompt, card in cards do
-		local at = anchor(prompt)
+		local at, on = anchor(prompt), prompt.Parent
 		local point, seen = Vector3.zero, false
 		if at then
 			point, seen = camera:WorldToViewportPoint(at)
 		end
 		local fresh = not card.frame.Visible
 		card.frame.Visible = seen and card.wide > 0
-		if card.frame.Visible then
+		if card.frame.Visible and on then
 			card.scale.Scale = big
-			local half = card.wide * big / 2
-			table.insert(list, { card = card, half = half, x = math.clamp(point.X, math.min(half + 28, room.X / 2), math.max(room.X - half - 10, room.X / 2)), y = math.clamp(point.Y, room.Y * 0.32, room.Y * 0.74) })
+			local row = rows[on]
+			if row and row.half * 2 + card.wide * big < room.X - 50 then
+				row.half += (card.wide * big + GAP) / 2
+				table.insert(row.tags, { card = card, order = prompt.UIOffset.Y })
+			else
+				row = { tags = { { card = card, order = prompt.UIOffset.Y } }, half = card.wide * big / 2, point = point } :: any
+				rows[on] = row
+				table.insert(list, row)
+			end
 			if fresh and not Ui.calm() then
 				card.key.base.Position = UDim2.fromOffset(29, 1) -- the key drops into its place
 				TweenService:Create(card.key.base, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.fromOffset(29, 9) }):Play()
 			end
 		end
+	end
+	for _, row in list do
+		row.x = math.clamp(row.point.X, math.min(row.half + 28, room.X / 2), math.max(room.X - row.half - 10, room.X / 2))
+		row.y = math.clamp(row.point.Y, room.Y * 0.32, room.Y * 0.74)
 	end
 	table.sort(list, function(a, b)
 		return a.y > b.y
@@ -250,7 +277,28 @@ local function place()
 				one.y = other.y - (HIGH + 14) * big
 			end
 		end
-		one.card.frame.Position = UDim2.fromOffset(one.x, one.y)
+	end
+	table.sort(list, function(a, b)
+		return a.y < b.y
+	end)
+	for i, row in list do
+		for j = 1, i do -- twice over, because a board can be right below another one
+			row.y = floor(row, HIGH * big)
+			local other = list[j]
+			if j < i and math.abs(row.x - other.x) < row.half + other.half + 6 and row.y < other.y + (HIGH + 14) * big then
+				row.y = other.y + (HIGH + 14) * big
+			end
+		end
+		row.y = floor(row, HIGH * big)
+		table.sort(row.tags, function(a, b)
+			return a.order < b.order
+		end)
+		local x = row.x - row.half
+		for _, one in row.tags do
+			local across = one.card.wide * big
+			one.card.frame.Position = UDim2.fromOffset(x + across / 2, row.y)
+			x += across + GAP
+		end
 	end
 end
 

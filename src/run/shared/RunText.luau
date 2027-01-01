@@ -115,7 +115,7 @@ RunText.Phases = {
 
 -- One line per notice: title, body, and which signal colour to use.
 RunText.Locks = {
-	Code = "Read the signs. Enter Star first.",
+	Code = "Read the signs. Start with the star.",
 	Keycards = "Find cards or sneak behind the hunter.",
 	Generators = "Hold for four seconds. Loud.",
 	Weight = "Loan loot to the scale. Get it back.",
@@ -157,11 +157,12 @@ RunText.Notices = {
 	NeedBait = { "EMPTY TRAY", "Find all the bait first.", "info" },
 	SneakCard = { "CAUGHT LOOKING", "Sneak behind it or knock it down.", "info" },
 	ScaleEmpty = { "NO WEIGHT", "Hold loot to put it on the scale.", "info" },
+	ScaleOld = { "NOT FROM HERE", "Only loot from this stop counts.", "info" },
 	Unlocked = { "OFF THE LEASH", "Catch the target before it gets away.", "good" },
 	WrongCode = { "WRONG NUMBER", "The alarm works. Start with Star again.", "warn" },
 	Clue = { "FILE COPY", "%s", "info" },
 	Glass = { "FRAGILE", "Walk to the parcel desk. No jumping or hits.", "info" },
-	FeedNow = { "SNACK DUTY", "Get within seven studs of the hunter.", "info" },
+	FeedNow = { "SNACK DUTY", "Carry it right up to the hunter.", "info" },
 	InternPanic = { "INTERN SCREAMED", "Your position has been shared with management.", "warn" },
 	ToolShort = { "NO CREDIT", "Earn more contract pay first.", "warn" },
 	ToolCaught = { "PAPERWORK", "Please remain on file for one second.", "info" },

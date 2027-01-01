@@ -2,6 +2,7 @@
 -- The receipt while the crew votes: what this stop brought. It hangs where the small print hung before, and names only what brought money.
 local Client = script.Parent.Parent
 local Hardware = require(Client:WaitForChild("Hardware"))
+local Jobs = require(script.Parent:WaitForChild("JobController"))
 local Kit = require(Client:WaitForChild("Kit"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -12,11 +13,11 @@ local ROWS = { { "Target", "Contract" }, { "Jobs", "Side jobs" }, { "Loot", "Loo
 
 -- The HUD calls this once its screen is there. Not Start, because the loader calls that by itself.
 function Report.Attach(gui: ScreenGui)
-	local sheet: Frame? = nil
+	local board, sheet = Jobs.Board(gui, "Receipt", UDim.new(1, -12), 72), nil :: Frame?
 	State.on({ "Phase", "DepthReport" }, function()
 		if sheet then
 			sheet:Destroy()
-			sheet = nil
+			sheet, board.Visible = nil, false
 		end
 		local report = State.list("DepthReport")
 		if not report or State.get("Phase") ~= "Vote" then
@@ -31,7 +32,8 @@ function Report.Attach(gui: ScreenGui)
 			end
 		end
 		local high = 34 + ROW * #lines + 30
-		local all = Ui.make("Frame", { Name = "Receipt", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 72), Size = UDim2.fromOffset(WIDE, high), BackgroundTransparency = 1 }, gui)
+		board.Size, board.Visible = UDim2.fromOffset(WIDE, high), true
+		local all = Ui.make("Frame", { Name = "Sheet", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, board)
 		sheet = all
 		local paper = Hardware.paper(all, 0, 0, WIDE, high, 12)
 		Hardware.clip(all, WIDE * 0.68, 6, 36)
@@ -39,7 +41,7 @@ function Report.Attach(gui: ScreenGui)
 			Kit.text(paper, name, 11, y, WIDE - 86, ROW, 14, color, nil, Kit.BOLD).ZIndex = 5
 			Kit.text(paper, Text.money(money), WIDE - 90, y, 80, ROW, size, color, Enum.TextXAlignment.Right, Kit.BOLD).ZIndex = 5
 		end
-		Kit.text(paper, "RECEIPT", 11, 9, 110, 18, 13, Kit.SLATE, nil, Kit.BOLD).ZIndex = 5
+		Kit.text(paper, "RECEIPT", 38, 9, 90, 18, 13, Kit.SLATE, nil, Kit.BOLD).ZIndex = 5
 		for i, line in lines do
 			put(line[1], line[2], 28 + (i - 1) * ROW, 14, Hardware.INK)
 		end

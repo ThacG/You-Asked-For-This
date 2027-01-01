@@ -96,9 +96,9 @@ local RunConfig = {
 	Depths = {
 		{ reward = 1, time = 1, threats = 0, twists = 0, lamps = 1, hurt = 1, company = 0, harder = { "Only what you wrote" } },
 		{ reward = 1.5, time = 0.95, threats = 1, twists = 0, lamps = 0.8, hurt = 1, company = 0, harder = { "Everything hunts harder", "More surprises", "Less light, less time" } },
-		{ reward = 2, time = 0.9, threats = 1, twists = 1, lamps = 0.6, hurt = 1.1, company = 0, harder = { "Head office adds a problem", "Nothing out there rests", "Hardly any light" } },
+		{ reward = 2, time = 0.9, threats = 1, twists = 1, lamps = 0.6, hurt = 1.1, company = 0, harder = { "An extra problem", "Nothing out there rests", "Hardly any light" } },
 		{ reward = 2.6, time = 0.9, threats = 1, twists = 1, lamps = 0.5, hurt = 1.15, company = 1, harder = { "A second monster", "Every hit is harder", "Even less light" } },
-		{ reward = 3.2, time = 0.88, threats = 1, twists = 2, lamps = 0.4, hurt = 1.2, company = 1, harder = { "Two problems from head office", "Still a second monster", "Less time" } },
+		{ reward = 3.2, time = 0.88, threats = 1, twists = 2, lamps = 0.4, hurt = 1.2, company = 1, harder = { "Two extra problems", "Still a second monster", "Less time" } },
 	} :: { Depth },
 	RewardStep = 0.6, -- for each depth after the last row
 	TwistEvery = 4, -- one more problem after this many depths, up to MostTwists

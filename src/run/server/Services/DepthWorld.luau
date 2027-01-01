@@ -54,12 +54,25 @@ function World.tell(reason: string, detail: any?)
 	end
 end
 
+-- Plants close to a thing go, or tall grass hides it.
+local function weed(ctx: any, part: BasePart)
+	local clutter = ctx.map.folder:FindFirstChild("Litter")
+	local room = math.max(part.Size.X, part.Size.Z) / 2 + 3.5
+	for _, plant in if clutter then clutter:GetChildren() else {} do
+		local away = plant:GetPivot().Position - part.Position
+		if away.X * away.X + away.Z * away.Z < room * room then
+			plant:Destroy()
+		end
+	end
+end
+
 function World.part(ctx: any, id: string, site: any, size: Vector3, label: string?, hex: string?): BasePart
 	local part = Pieces.make(id, size, Color3.fromHex(hex or "FFCA38"))
 	part:PivotTo(if typeof(site) == "CFrame" then site else ctx.map.place(Vector3.new(site.x, size.Y / 2, site.z)) * CFrame.Angles(0, site.turn or 0, 0))
 	part:SetAttribute("DepthLabel", label)
 	part.Parent = ctx.map.folder
 	table.insert(ctx.parts, part)
+	weed(ctx, part)
 	return part
 end
 

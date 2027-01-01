@@ -1,4 +1,5 @@
 --!strict
+local CollectionService = game:GetService("CollectionService")
 local Jobs = require(game:GetService("ReplicatedStorage").Run.Jobs)
 local Print = require(script.Parent.Parent.SmallPrint)
 local DepthMap = require(script.Parent.Parent.DepthMap)
@@ -30,6 +31,33 @@ local function offer(part: BasePart, on: boolean)
 	end
 end
 
+-- Before the chest, where everybody sees it. HandsController draws the arms of whoever holds it.
+local function hold(p: Player, root: BasePart, part: BasePart)
+	part:FindFirstChildOfClass("ProximityPrompt"):Destroy()
+	part:SetAttribute("DepthLabel", nil)
+	part.CFrame = root.CFrame * CFrame.new(0, -0.4, -1.3 - part.Size.Z / 2)
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0, weld.Part1, weld.Parent = root, part, part
+	for _, one in { part, table.unpack(part:GetDescendants()) } :: { any } do
+		if one:IsA("BasePart") then
+			one.CanCollide, one.Massless, one.Anchored = false, true, false
+		end
+	end
+	part:SetAttribute("By", p.UserId)
+	part:SetAttribute("Place", if (p:GetAttribute("TaskBag") or 0) :: number > 0 then 4 else 1) -- on top of what they carry for the main job
+	CollectionService:AddTag(part, "InArms")
+end
+
+-- Whatever became of the snack, nobody holds it any more.
+local function fed(well: boolean)
+	add("Feeding", not well)
+	ctx.feeder = nil
+	if ctx.meal then
+		ctx.meal:Destroy()
+		ctx.meal = nil
+	end
+end
+
 function Service.Remove(p: Player, down: boolean)
 	if not ctx then
 		return
@@ -42,8 +70,7 @@ function Service.Remove(p: Player, down: boolean)
 		ctx.intern = nil
 	end
 	if ctx.feeder == p then
-		add("Feeding", true)
-		ctx.feeder = nil
+		fed(false)
 	end
 	Service.Hurt(p)
 end
@@ -123,23 +150,22 @@ local function build(r: any)
 		end
 	elseif id == "Feeding" then
 		pickup(id, "Snack", Jobs.Snacks[ctx.monster], "Take snack", function(p, part)
-			ctx.feeder = p
-			part:Destroy()
+			local root = Body.root(p)
+			if not root or p:GetAttribute("Carrying") or ctx.parcel == p then
+				return
+			end
+			ctx.feeder, ctx.meal = p, part
+			hold(p, root, part)
 			State.Tell(p, "FeedNow")
 		end)
 	elseif id == "Fragile" then
 		pickup(id, "Fragile", "Glass parcel", "Carry", function(p, part)
 			local root = Body.root(p)
-			if not root or p:GetAttribute("Carrying") or p:GetAttribute("Gait") == "Sprint" then
+			if not root or p:GetAttribute("Carrying") or p:GetAttribute("Gait") == "Sprint" or ctx.feeder == p then
 				return
 			end
 			ctx.parcel, ctx.box = p, part
-			part:FindFirstChildOfClass("ProximityPrompt"):Destroy()
-			part:SetAttribute("DepthLabel", nil)
-			part.CFrame = root.CFrame * CFrame.new(0, 0, 1.5)
-			local weld = Instance.new("WeldConstraint")
-			weld.Part0, weld.Part1, weld.Parent = root, part, part
-			part.Anchored = false
+			hold(p, root, part)
 			State.Tell(p, "Glass")
 		end)
 		pickup(id, "ParcelDesk", "Parcel desk", "Deliver", function(p, part)
@@ -276,16 +302,14 @@ function Service.Step(now: number)
 	if ctx.feeder then
 		local root = Body.root(ctx.feeder)
 		if not root then
-			add("Feeding", true)
-			ctx.feeder = nil
+			fed(false)
 			return
 		end
 		local x, z = Creatures.Map(root.Position)
 		local m = Creatures.Closest(ctx.monster, x, z)
 		if m and (m.x - x) ^ 2 + (m.z - z) ^ 2 <= 7 ^ 2 and m.mode ~= "Gone" and Grid.sees(ctx.sites.floor, m, { x = x, z = z }) then
 			Creatures.Trip(m.x, m.z, 2, 2, "Trip", ctx.feeder)
-			add("Feeding")
-			ctx.feeder = nil
+			fed(true)
 		end
 	end
 	if ctx.intern then

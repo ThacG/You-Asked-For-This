@@ -11,7 +11,6 @@ local Common = ReplicatedStorage:WaitForChild("Common")
 local Fx = require(Client:WaitForChild("Fx")) :: any
 local HandsController = require(script.Parent:WaitForChild("HandsController")) :: any
 local MutationLook = require(Common:WaitForChild("Client"):WaitForChild("MutationLook")) :: any
-local Mutations = require(Common:WaitForChild("Mutations")) :: any
 local Sfx = require(Client:WaitForChild("Sfx")) :: any
 
 local LootController = {}
@@ -39,7 +38,7 @@ local function look()
 		end
 		local far = (body.Position - eye).Magnitude
 		if far < PAINT then
-			local list = Mutations.clean(body:GetAttribute("Mutations"))
+			local list = MutationLook.of(body)
 			MutationLook.paint(body, list) -- also what streamed in since the last time
 			if far < DRESS and not (mine and body:IsDescendantOf(mine) and HandsController.On()) then
 				table.insert(near, { body = body, far = far, list = list })
