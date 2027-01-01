@@ -21,7 +21,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
 | [Models](#models) | 1272 | 8.2 | 1028 | 0 | 0 |
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
-| [Effects](#effects) | 12 | 8.3 | 12 | 0 | 0 |
+| [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 342 | 8.1 | 279 | 8 | 37 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
@@ -762,8 +762,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Capsule Run | from the side the dust still covers the feet and some rubble for half a second; the wet floor loses its reflections for two seconds under dust or sparks; shown on a posed dinosaur, not in a real charge | gate |
 | **8.2** | Desk Life | the coffee lands in a teal pool, only the brown patch around it fits the picture; yellow pad curtain is hard to see from across the plaza; big flakes sometimes overlap in the globe | gate |
 | **8.2** | Place Surfaces | walls and floors of the older places sculpted again: bevelled joints, rails that throw a shadow, padded panels with bolts, carved wood, chipped tiles. Seen in a corridor in Studio. City, circus and castle still have the older walls. | first look |
-| **8.3** | Capsule Launch | the stapler is one mesh, so its whole body rears up instead of only the lid; the smoke trail leans but hardly shows the S of the picture; low smoke covers the pad next door for about a second | gate |
+| **8.3** | Glow | in bright rooms the haze can hardly be seen; the haze stands behind the thing and not around its foot | gate |
 | **8.4** | Desert Sky | the cloud wall stands still until the storm itself comes; far mesas have flat outlines | gate |
+| **8.5** | Capsule Launch | the papers that float in the cabin are plain blocks | gate |
 | **8.6** | Fire | the breath ends in round balls, the picture has tongues with dark smoke | gate |
 | **8.6** | Volcano | the steam of the vents is whiter than the rest; the column leans less than in the picture | gate |
 | **8.7** | Desert Storm | the shadows of the wall are greyer than in the picture | gate |

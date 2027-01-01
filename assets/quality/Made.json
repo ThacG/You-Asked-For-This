@@ -175,24 +175,26 @@
  "effect/DesertStorm": {
   "kind": "effect",
   "by": "Claude Code",
-  "picture": "Concept_DesertStorm_A.png",
+  "picture": "Concept_FX_DustAndAsh_A.png",
   "faults": [
-   "the sand snakes are thin beside the picture, not judged on a phone"
+   "the shadows of the wall are greyer than in the picture"
   ],
   "shots": [
-   "assets/previews/DesertStorm_Play1.jpg",
-   "assets/previews/DesertStorm_Play2.jpg",
-   "assets/previews/DesertStorm_Play3.jpg"
+   "assets/previews/FX_Storm_Wall.jpg",
+   "assets/previews/FX_Storm_Hits.jpg",
+   "assets/previews/FX_Storm_Gust.jpg"
   ],
-  "on": "2026-12-30",
+  "on": "2027-01-01",
   "marks": {
-   "match": 8.0,
+   "match": 8.5,
    "story": 9.0,
    "timing": 9.0,
-   "readable": 8.0,
-   "clean": 8.0
+   "readable": 8.5,
+   "clean": 8.5
   },
-  "before": []
+  "before": [
+   8.4
+  ]
  },
  "effect/DesertSky": {
   "kind": "effect",
@@ -422,25 +424,24 @@
   "by": "Claude Code",
   "picture": "Concept_FX_CapsuleLaunch_A.png",
   "faults": [
-   "the stapler is one mesh, so its whole body rears up instead of only the lid",
-   "the smoke trail leans but hardly shows the S of the picture",
-   "low smoke covers the pad next door for about a second"
+   "the papers that float in the cabin are plain blocks"
   ],
   "shots": [
-   "assets/previews/FX_CapsuleLaunch_Rear.jpg",
-   "assets/previews/FX_CapsuleLaunch_Lift.jpg",
-   "assets/previews/FX_CapsuleLaunch_Staples.jpg",
-   "assets/previews/FX_CapsuleLaunch_Four.jpg"
+   "assets/previews/FX_CapsuleLaunch_Smoke.jpg",
+   "assets/previews/FX_CapsuleLaunch_Jets.jpg",
+   "assets/previews/FX_CapsuleLaunch_Rear.jpg"
   ],
-  "on": "2026-12-31",
+  "on": "2027-01-01",
   "marks": {
-   "match": 8.0,
+   "match": 8.5,
    "story": 8.5,
    "timing": 8.5,
-   "readable": 8.0,
+   "readable": 8.5,
    "clean": 8.5
   },
-  "before": []
+  "before": [
+   8.3
+  ]
  },
  "effect/DeskLife": {
   "kind": "effect",
@@ -546,6 +547,97 @@
    "devices": 8.0,
    "touch": 8.0,
    "clean": 9.0
+  },
+  "before": []
+ },
+ "effect/Tornado": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_FX_Tornado_A.png",
+  "faults": [
+   "the top ends in the open sky, the picture has a cloud there",
+   "not seen on a phone"
+  ],
+  "shots": [
+   "assets/previews/FX_Tornado_Near.jpg",
+   "assets/previews/FX_Tornado_Far.jpg",
+   "assets/previews/FX_Tornado_Side.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 8.5,
+   "story": 9.0,
+   "timing": 8.5,
+   "readable": 9.0,
+   "clean": 8.5
+  },
+  "before": []
+ },
+ "effect/Volcano": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_FX_DustAndAsh_A.png",
+  "faults": [
+   "the steam of the vents is whiter than the rest",
+   "the column leans less than in the picture"
+  ],
+  "shots": [
+   "assets/previews/FX_Ash_First.jpg",
+   "assets/previews/FX_Ash_Column.jpg",
+   "assets/previews/FX_Ash_Near.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 8.5,
+   "story": 8.5,
+   "timing": 8.5,
+   "readable": 9.0,
+   "clean": 8.5
+  },
+  "before": []
+ },
+ "effect/Fire": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_FX_Fire_A.png",
+  "faults": [
+   "the breath ends in round balls, the picture has tongues with dark smoke"
+  ],
+  "shots": [
+   "assets/previews/FX_Fire_Camp.jpg",
+   "assets/previews/FX_Fire_Basket.jpg",
+   "assets/previews/FX_Fire_Dragon.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 8.5,
+   "story": 8.5,
+   "timing": 8.5,
+   "readable": 9.0,
+   "clean": 8.5
+  },
+  "before": []
+ },
+ "effect/Glow": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_FX_Glow_A.png",
+  "faults": [
+   "in bright rooms the haze can hardly be seen",
+   "the haze stands behind the thing and not around its foot"
+  ],
+  "shots": [
+   "assets/previews/FX_Glow_Moon.jpg",
+   "assets/previews/FX_Glow_Item.jpg",
+   "assets/previews/FX_Glow_Mushrooms.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 8.0,
+   "story": 8.0,
+   "timing": 8.5,
+   "readable": 8.5,
+   "clean": 8.5
   },
   "before": []
  }

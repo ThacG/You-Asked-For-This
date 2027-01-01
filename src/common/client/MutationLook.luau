@@ -16,7 +16,7 @@ local Settings = require(Common:WaitForChild("Settings")) :: any
 
 local MutationLook = {}
 
-type Skin = { color: Color3, material: Enum.Material, shine: number?, clear: number? }
+type Skin = { color: Color3, material: Enum.Material, shine: number?, clear: number?, film: number? } -- film: how clear the coat is that lies over the painted model. Without it the model gets the skin itself
 type Dress = { body: BasePart, side: number, k: number, locked: boolean, light: boolean, glow: number, share: number, list: { Instance }, ticks: { (number, number) -> () } }
 export type Options = {
 	k: number?, -- how much smaller everything is drawn, for the view of your own hands
@@ -44,11 +44,11 @@ local SKINS = {
 	Chrome = { color = hex("D5DEE6"), material = Enum.Material.Metal, shine = 0.8 },
 	Chocolate = { color = hex("5E351D"), material = Enum.Material.SmoothPlastic, shine = 0.08 },
 	Slimy = { color = hex("6CC832"), material = Enum.Material.SmoothPlastic, shine = 0.2, clear = 0.22 },
-	Neon = { color = hex("F23DC0"), material = Enum.Material.Neon },
+	Neon = { color = hex("F23DC0"), material = Enum.Material.Neon, film = 0.5 },
 	Marble = { color = hex("EDEAE2"), material = Enum.Material.Marble, shine = 0.05 },
 	Glass = { color = hex("CFF1F7"), material = Enum.Material.Glass, shine = 0.25, clear = 0.55 },
 	Ghostly = { color = hex("CBE4F2"), material = Enum.Material.SmoothPlastic, clear = 0.58 },
-	Radioactive = { color = hex("6FB61A"), material = Enum.Material.Neon },
+	Radioactive = { color = hex("6FB61A"), material = Enum.Material.Neon, film = 0.5 },
 	Shadow = { color = hex("0D0B12"), material = Enum.Material.SmoothPlastic },
 	Lava = { color = hex("FF6A22"), material = Enum.Material.CrackedLava },
 	Disco = { color = hex("E59CFF"), material = Enum.Material.Foil, shine = 0.35 },
@@ -118,14 +118,14 @@ local function ride(body: BasePart, part: BasePart, at: CFrame)
 end
 
 -- A thin film over the surface, because the picture of a mesh cannot be tinted.
-local function coat(body: BasePart, color: Color3, clear: number)
+local function coat(body: BasePart, color: Color3, clear: number, material: Enum.Material?)
 	for _, part in surfaces(body) do
 		local film = part:Clone()
 		film:ClearAllChildren()
 		if film:IsA("MeshPart") then
 			film.TextureID = ""
 		end
-		film.Name, film.Size, film.Color, film.Material, film.Transparency, film.Reflectance = "Film", part.Size * 1.025, color, Enum.Material.SmoothPlastic, clear, 0
+		film.Name, film.Size, film.Color, film.Material, film.Transparency, film.Reflectance = "Film", part.Size * 1.025, color, material or Enum.Material.SmoothPlastic, clear, 0
 		ride(body, film, body.CFrame:ToObjectSpace(part.CFrame))
 	end
 end
@@ -158,7 +158,7 @@ function MutationLook.paint(body: BasePart, list: { string }?)
 			continue
 		end
 		part:SetAttribute("Painted", true)
-		if skin then
+		if skin and not skin.film then
 			local lit = part.Material == Enum.Material.Neon -- what shines goes on shining, in the new colour
 			strip(part)
 			part.Color = if lit then skin.color:Lerp(Color3.new(1, 1, 1), 0.35) else skin.color
@@ -173,7 +173,9 @@ function MutationLook.paint(body: BasePart, list: { string }?)
 	end
 	if not body:GetAttribute("Trimmed") then
 		body:SetAttribute("Trimmed", true)
-		if not skin and table.find(list, "Toasted") then
+		if skin and skin.film then
+			coat(body, skin.color, skin.film, skin.material)
+		elseif not skin and table.find(list, "Toasted") then
 			coat(body, hex("2A150A"), 0.42)
 		elseif not skin and table.find(list, "Wet") then
 			coat(body, hex("2F6FA8"), 0.78)

@@ -58,7 +58,7 @@ local MOODS = {
 	Arctic = { day = light("3A4C74", "0C1630", 60, 300), dusk = light("22304E", "080E20", 42, 220), drone = "RoomForest", loud = 0.3 }, -- blue night, warm windows
 	Castle = { day = light("364056", "0E1424", 55, 280), dusk = light("20273A", "080C16", 38, 200), drone = "RoomCastle", loud = 0.35 }, -- blue stone and orange fire
 	Forest = { day = light("33454C", "0C171B", 50, 260), dusk = light("1C272D", "060C0F", 34, 190), drone = "RoomForest", loud = 0.35 }, -- moonlight and paper lanterns
-	Cavern = { day = light("5A4A42", "1A1210", 60, 330), dusk = light("342A2E", "0C0908", 40, 230), drone = "RoomCavern", loud = 0.35 }, -- lamps on brown stone, and mint where the mushrooms grow
+	Cavern = { day = light("403638", "1A1210", 60, 330), dusk = light("342A2E", "0C0908", 40, 230), drone = "RoomCavern", loud = 0.35 }, -- lamps on brown stone, and mint where the mushrooms grow
 } :: { [string]: Mood }
 -- On the way only the lamps and the window light the capsule.
 local FLIGHT = { Ambient = Color3.fromRGB(66, 64, 74), OutdoorAmbient = Color3.fromRGB(66, 64, 74), Brightness = 0 } :: { [string]: any }

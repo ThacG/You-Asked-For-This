@@ -358,7 +358,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 						block(home, "LampCap", Vector3.new(1.8, 0.3, 1.8), Vector3.new(left + SPOTS[pick][1], LAMPS - 0.02 - style.lamp.Y / 2 + y, top + SPOTS[pick][2]), GONE, LOOSE)
 					end
 					local light = Instance.new("PointLight")
-					light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 36, 1.5, Color3.fromHex("FFC387"), false, lamp
+					light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 36, 0.95, Color3.fromHex("FFC387"), false, lamp
 				else
 					local light = Instance.new("SurfaceLight")
 					light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, REACH, 140, if under then 2.2 else 1.5, GLOW, false, lamp

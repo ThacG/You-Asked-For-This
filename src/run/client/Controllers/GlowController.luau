@@ -19,6 +19,7 @@ local STRANGE = {
 	MoonCrystals = true, CrystalCluster = true, CrystalGiant = true, GemCluster = true, MintMushrooms = true, GiantMushroom = true,
 	MushroomRing = true, OfferingStone = true, Reactor = true, HoloTable = true,
 } :: { [string]: boolean }
+local BARE = { MoonCrystals = Color3.fromHex("4FE3F0") } :: { [string]: Color3 } -- these glow without a light in the map, so the haze brings one
 local NEAR, LEAVE = 60, 70 -- studs: where it begins, and where it ends, so that it does not flicker on the edge
 local MOST, TOUCH = 4, 2 -- things at the same time
 local EVERY = 0.5
@@ -42,7 +43,7 @@ local function thin(color: Color3): ColorSequence
 	return ColorSequence.new(color:Lerp(Color3.new(1, 1, 1), 0.12))
 end
 
-local function raise(body: BasePart, lamp: Light): Haze
+local function raise(body: BasePart, color: Color3): Haze
 	local calm, size = Ui.calm(), body.Size
 	local wide = math.clamp(math.max(size.X, size.Z, size.Y * 0.7), 2.4, 13)
 	local part = Instance.new("Part")
@@ -56,10 +57,14 @@ local function raise(body: BasePart, lamp: Light): Haze
 	item.Lifetime, item.Rate, item.Speed = NumberRange.new(4.5, 6), 0.75 * math.max(0.5, Obey.look().particles), if calm then NumberRange.new(0) else NumberRange.new(wide * 0.03, wide * 0.07)
 	item.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, wide * 1.4, wide * 0.15), NumberSequenceKeypoint.new(1, wide * 2.1, wide * 0.25) })
 	item.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.3, 0.5, 0.06), NumberSequenceKeypoint.new(0.65, 0.58, 0.06), NumberSequenceKeypoint.new(1, 1) })
-	item.Color, item.LightEmission, item.LightInfluence, item.Brightness = thin(lamp.Color), 0.5, 0, 1
+	item.Color, item.LightEmission, item.LightInfluence, item.Brightness = thin(color), 0.5, 0, 1
 	item.Rotation, item.ZOffset = NumberRange.new(-12, 12), -wide * 0.3 -- behind the thing, so its own outline stays clear
+	if BARE[body.Name] then
+		local glow = Instance.new("PointLight")
+		glow.Color, glow.Range, glow.Brightness, glow.Shadows, glow.Parent = color, 16, 1.6, false, part
+	end
 	item.Parent, part.Parent = part, workspace
-	return { part = part, item = item, color = lamp.Color }
+	return { part = part, item = item, color = color }
 end
 
 -- soft: no new haze comes, and what is there thins out by itself.
@@ -79,21 +84,22 @@ end
 
 local function look()
 	local eye = workspace.CurrentCamera.CFrame.Position
-	local near: { { body: BasePart, far: number, lamp: Light } } = {}
+	local near: { { body: BasePart, far: number, color: Color3 } } = {}
 	local allowed = Obey.look().extras and Art.known("FxHaze.png")
-	local function add(body: BasePart, lamp: Light?)
+	local function add(body: BasePart, lamp: Light?, bare: Color3?)
 		local far = (body.Position - eye).Magnitude
 		if far < (if hazes[body] then LEAVE else NEAR) then
 			local lit = lamp or light(body)
-			if lit then
-				table.insert(near, { body = body, far = far - (if hazes[body] then 4 else 0), lamp = lit }) -- the one that has it keeps it
+			local color = if lit then lit.Color else bare
+			if color then
+				table.insert(near, { body = body, far = far - (if hazes[body] then 4 else 0), color = color }) -- the one that has it keeps it
 			end
 		end
 	end
 	if allowed then
 		for body in known do
 			if body:IsDescendantOf(workspace) then
-				add(body)
+				add(body, nil, if body:GetAttribute("Surface") == "Body" then BARE[body.Name] else nil)
 			else
 				known[body] = nil
 			end
@@ -122,13 +128,13 @@ local function look()
 		end
 	end
 	for i = 1, math.min(most, #near) do
-		local body, lamp = near[i].body, near[i].lamp
+		local body, color = near[i].body, near[i].color
 		local one = hazes[body]
 		if not one then
-			hazes[body] = raise(body, lamp)
+			hazes[body] = raise(body, color)
 		else
-			if one.color ~= lamp.Color then -- a disco ball changes its mind twice a second, its haze follows slowly
-				one.color = one.color:Lerp(lamp.Color, 0.35)
+			if one.color ~= color then -- a disco ball changes its mind twice a second, its haze follows slowly
+				one.color = one.color:Lerp(color, 0.35)
 				one.item.Color = thin(one.color)
 			end
 			if (one.part.Position - body.Position).Magnitude > 0.5 then -- somebody carries it
