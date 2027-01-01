@@ -141,6 +141,26 @@ A third place of its own with exactly the name **Tutorial**. `Atlas.find(Atlas.T
 
 `ServerScriptService.Common.Lesson`: `read(userId)`, `offer(userId)`, `begin(userId)`, `finish(userId)`. All yield. `finish` returns true only the first time and gives $150 and 50 experience then. State: `profile.tutorial = { offered, begun, done, paid }`. Nothing else in that place writes progress.
 
+`reach(userId, room)` writes down how many of its six rooms are finished, as `room` in the same table. `finish` takes it away again, so the next tour begins at the door.
+
+**The place itself** is src/tutorial, built with tutorial.project.json or `sh scripts/publish/pack.sh tutorial`. Suite `tutorial` covers the rules, the words and the service.
+
+| Part | Where |
+| --- | --- |
+| What is learned when, and the clock | src/tutorial/shared/Steps.luau |
+| Measures of the course, its things and their stand-ins | Course.luau and Pieces.luau beside it |
+| The wind-up dinosaur and the chicken | Toy.luau and Hen.luau beside it |
+| The service and a player's copy of the course | src/tutorial/server, LessonService and Stage |
+| All words, also of the card in the lobby | src/common/shared/TutorialText.luau |
+| The boss talking, for every place | src/lobby/client/BossTalk.luau, timing in src/common/shared/Typing.luau |
+| The card in the lobby and the row in the settings | TutorialService and TutorialController in src/lobby |
+
+- Everybody is alone in a copy of their own, 1,400 studs from the next. The server only builds what is solid, the client draws the rest.
+- A Model in ReplicatedStorage.CoursePieces takes the place of the stand-in with the same name. Its pivot is the middle of its underside.
+- `~~words~~` in a line are typed and deleted again. Hints and cards show only what is left.
+- ServerScriptService.Extras.Talk is an optional module that returns other lines under the same keys, see src/common/server/Talk.luau. Without it nothing changes.
+- In Studio, the Workspace attribute `DevRoom` (1 to 6) starts in that room. `DevTour` shows the card in a lobby without a tutorial place.
+
 ## How it is saved
 
 | Store | Entry | What is new |
